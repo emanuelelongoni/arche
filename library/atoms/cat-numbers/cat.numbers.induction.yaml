@@ -1,0 +1,37 @@
+id: cat.numbers.induction
+kind: statement
+cluster: cat-numbers
+status: draft
+body: |-
+  **Theorem (induction for subobjects).** Let $C$ be a category with a terminal object $1$, and let $(N, z, s)$ be a natural numbers object of $C$. Let $a \colon A \to N$ be monic. Suppose that there are arrows $z' \colon 1 \to A$ and $s' \colon A \to A$ with
+  $$a \circ z' = z, \qquad a \circ s' = s \circ a .$$
+  Then $a$ is an isomorphism. So $A \cong N$, and $(A, a)$ is equivalent to the greatest subobject $(N, 1_N)$.
+
+  *How this is induction.* Read $(A, a)$ as the part of $N$ where some property holds. The first equation says that zero lies in this part. The second says that the successor of a member of the part lies in it again. The conclusion says that the part is everything. In sets let $A \subseteq N$ with its inclusion $a$. Then $a$ is a bijection, so $A = N$. This is induction for subsets ([[cat.numbers.postulates]], 5′).
+
+  *What is used.* Only the natural numbers object and that $a$ is monic. No product, no classifier and no condition of non-triviality is needed.
+
+  *The conclusion is about $a$.* That $A$ and $N$ are isomorphic in some way would say less. In sets the even numbers form a subset $A$ of $\mathbb{N}$ with $A \cong \mathbb{N}$, and $A \ne \mathbb{N}$. This does not contradict the theorem, because the successor of an even number is odd.
+
+  *Monic cannot be dropped.* In sets let $A = \mathbb{N} \times \lbrace 0, 1 \rbrace$, $a(n, i) = n$, $z' = (0, 0)$ and $s'(n, i) = (n + 1, i)$. Both equations hold, and $a$ is not injective.
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.numbers.postulates
+annotations:
+  provenance:
+  - 'Written by Archē for #526.'
+requires:
+- atom: cat.recursion.nno
+  capability: read
+  reason: It defines natural numbers objects.
+- atom: cat.subobjects.subobject
+  capability: read
+  reason: It defines subobjects and their equivalence.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The conclusion is that an arrow is an isomorphism.
+relations:
+- relation: illuminates
+  target: cat.numbers.sets
+  reason: In sets the same argument excludes stray members.

@@ -1,0 +1,49 @@
+id: cat.numbers.induction.proof
+kind: proof
+cluster: cat-numbers
+status: draft
+body: |-
+  *Idea.* The sequence $(A, z', s')$ receives an arrow from $N$. Going from $N$ to $A$ and back to $N$ changes nothing, because $N$ has only one arrow of sequences to itself.
+
+  *Step 1: from $N$ to $A$.* $(A, z', s')$ is a sequence object. So there is an arrow $u \colon N \to A$ with $u \circ z = z'$ and $u \circ s = s' \circ u$.
+
+  *Step 2: and back.* The two equations for $a$ say that $a$ is an arrow from $(A, z', s')$ to $(N, z, s)$. So $a \circ u$ is an arrow from $(N, z, s)$ to itself ([[cat.numbers.sequences]], clause 1). The identity $1_N$ is another one. There is only one, so
+  $$a \circ u = 1_N .$$
+  This is the decisive step.
+
+  *Step 3: $a$ is invertible.* By step 2 the arrow $a$ has a right inverse, and it is monic. So it is an isomorphism ([[cat.cancel.iso-criteria]]). Here is the reason. We have $a \circ u \circ a = a = a \circ 1_A$, and $a$ can be cancelled. So $u \circ a = 1_A$.
+
+  Since $1_N \circ a = a$ and $a \circ u = 1_N$, each of $(A, a)$ and $(N, 1_N)$ is included in the other. So they are equivalent. $\blacksquare$
+
+  *A longer way.* Smith's proof has the same steps 1 and 2. Then it notes that $a$, having a right inverse, is epic, and it uses that in a category with a subobject classifier every monic and epic arrow is an isomorphism ([[cat.classifiers.equaliser]]). Step 3 does not pass through "epic". So the theorem needs no subobject classifier.
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.cancel.iso-criteria
+- cat.classifiers.equaliser
+- cat.numbers.sequences
+proves: cat.numbers.induction
+annotations:
+  provenance:
+  - 'Written by Archē for #526.'
+requires:
+- atom: cat.recursion.nno
+  capability: apply
+  reason: Use existence in step 1 and uniqueness in step 2.
+- atom: cat.numbers.sequences
+  capability: apply
+  reason: Arrows of sequence objects can be composed.
+- atom: cat.cancel.iso-criteria
+  capability: apply
+  reason: A monic arrow with a right inverse is an isomorphism.
+steps:
+- id: section
+  output: An arrow u from N to A.
+- id: identity
+  output: a ∘ u = 1, by uniqueness.
+  after:
+  - section
+- id: invert
+  output: Cancel a to get u ∘ a = 1.
+  after:
+  - identity

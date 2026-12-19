@@ -1,0 +1,51 @@
+id: cat.numbers.sets.proof
+kind: proof
+cluster: cat-numbers
+status: draft
+body: |-
+  Write $\mathbb{N}$ for the ordinary numbers with $0$ and $n \mapsto n + 1$.
+
+  *Step 1: an initial sequence does not repeat.* Let (a) hold. There is an arrow from $(N, z, s)$ to $(\mathbb{N}, 0, +1)$. In the target the $n$th element is $n$, so $n$ steps and $m$ steps lead to different elements if $m \ne n$. By [[cat.numbers.sequences]], clause 3, also $[m] \ne [n]$.
+
+  *Step 2: an initial sequence has no stray members.* Let (a) hold, and let $A = \lbrace [0], [1], [2], \dots \rbrace \subseteq N$. Then $z \in A$, and $s$ sends $A$ into $A$, since $s([n]) = [n + 1]$. So $A$ with $z$ and the restriction of $s$ is a sequence object. Hence there is an arrow $u \colon N \to A$ to it. Follow $u$ by the inclusion $a \colon A \to N$. Then $a \circ u$ and $1_N$ are both arrows from $(N, z, s)$ to itself, so they are equal. Every $x \in N$ is therefore $a(u(x))$, an element of $A$. This is the decisive step. A stray member $x$ would be moved into $A$ by $a \circ u$ and fixed by $1_N$, and there would be two different arrows. So (b) holds.
+
+  *Step 3: (b) implies (a).* By (b) the function $\nu \colon \mathbb{N} \to N$ with $\nu(n) = [n]$ is a bijection. Let $(Y, j, g)$ be a sequence object. A function $u \colon N \to Y$ satisfies $u(z) = j$ and $u(s(x)) = g(u(x))$ for all $x$ if and only if $r = u \circ \nu$ satisfies $r(0) = j$ and $r(n + 1) = g(r(n))$ for all $n$. This holds because every $x$ is some $[n]$ and $s([n]) = [n + 1]$. By [[cat.recursion.iterator]] there is exactly one such $r$. So there is exactly one such $u$, namely $r \circ \nu^{-1}$.
+
+  *Step 4: (b) implies (c).* Every element is some $[n]$, and its successor is $[n + 1]$. Since $[n + 1] \ne [0]$, the element $z$ is not a successor. If $s([m]) = s([n])$, then $[m + 1] = [n + 1]$, so $m = n$. Let $A \subseteq N$ contain $z$ and with each element its successor. By ordinary induction $[n] \in A$ for every $n$. So $A = N$.
+
+  *Step 5: (c) implies (b).* Suppose that $[m] = [n]$ with $m < n$. By postulate 4 we can remove one $s$ on both sides, $m$ times. This gives $z = [n - m]$. But $n - m \ge 1$, so $z$ is a successor, against postulate 3. So the elements $[n]$ are all different. Their set $A$ contains $z$ and is closed under $s$. By postulate 5′ we have $A = N$. $\blacksquare$
+
+  *Where the ordinary numbers enter.* We use them, with recursion and induction, as background. So the theorem does not prove that an infinite set exists. It says which sets are natural numbers objects.
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.numbers.sequences
+- cat.recursion.iterator
+proves: cat.numbers.sets
+annotations:
+  provenance:
+  - 'Written by Archē for #526.'
+requires:
+- atom: cat.numbers.sequences
+  capability: apply
+  reason: An arrow of sequences keeps every coincidence.
+- atom: cat.recursion.iterator
+  capability: apply
+  reason: On the ordinary numbers iteration exists and is unique.
+- atom: cat.numbers.postulates
+  capability: apply
+  reason: Use the postulates, with induction for subsets.
+- atom: cat.recursion.nno
+  capability: apply
+  reason: Use existence in steps 1 and 2 and uniqueness in step 2.
+steps:
+- id: repeat
+  output: An arrow to the ordinary numbers excludes repetitions.
+- id: stray
+  output: Two arrows N → N would differ at a stray member.
+- id: transport
+  output: The numerals match the ordinary numbers, so iteration is carried over.
+- id: read
+  output: The postulates hold for numerals.
+- id: cancel
+  output: Cancel successors and use induction.

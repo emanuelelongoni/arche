@@ -1,0 +1,42 @@
+id: cat.numbers.peano
+kind: statement
+cluster: cat-numbers
+status: draft
+body: |-
+  **Theorem (the first four postulates for a natural numbers object).** Let $C$ be a category with a terminal object $1$, and let $(N, z, s)$ be a natural numbers object of $C$. Read "a number" as "a point $1 \to N$".
+
+  1. Zero is a number: $z$ is a point of $N$.
+  2. If $x$ is a point of $N$, so is its successor $s \circ x$.
+  3. If $s \circ z \ne z$, then zero is not a successor: $s \circ x \ne z$ for every point $x$ of $N$.
+  4. If $N$ has a product $N \times N$ with itself, then $s$ is monic. In particular, if $s \circ x = s \circ y$ for points $x$ and $y$, then $x = y$.
+
+  In a Cartesian closed category that is not degenerate and has an initial object and a subobject classifier, the assumptions of clauses 3 and 4 hold ([[cat.numbers.not-trivial]]). So there all four clauses hold for every natural numbers object.
+
+  *Different clauses need different things.* Clause 3 fails for a trivial natural numbers object, since there $z = s \circ z$. Clause 4 does not exclude it. The fifth postulate, induction, is [[cat.numbers.induction]]. It needs neither of the two assumptions.
+
+  *Clause 4 says more than the postulate.* To be monic means that $s$ can be cancelled in $s \circ g = s \circ h$ for all arrows $g, h \colon X \to N$, and not only for points. In a category with few points this is a real difference ([[cat.points.compare]]).
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.numbers.induction
+- cat.numbers.not-trivial
+- cat.points.compare
+annotations:
+  provenance:
+  - 'Written by Archē for #526.'
+requires:
+- atom: cat.recursion.nno
+  capability: read
+  reason: It defines natural numbers objects.
+- atom: cat.numbers.non-trivial
+  capability: read
+  reason: Clause 3 assumes that the natural numbers object is non-trivial.
+- atom: cat.cancel.mono
+  capability: read
+  reason: Clause 4 says that the successor is monic.
+- atom: cat.products.binary
+  capability: read
+  reason: Clause 4 assumes one product.
+- atom: cat.numbers.postulates
+  capability: read
+  reason: The clauses translate the first four postulates.

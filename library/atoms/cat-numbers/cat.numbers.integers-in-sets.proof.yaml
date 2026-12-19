@@ -1,0 +1,70 @@
+id: cat.numbers.integers-in-sets.proof
+kind: proof
+cluster: cat-numbers
+status: draft
+body: |-
+  *Step 1: numerals.* Let $\rho_1, \rho_2$ be the projections of $(N \times N) \times (N \times N)$. By definition $\pi_1 \times \pi_2 = \langle \pi_1 \circ \rho_1, \pi_2 \circ \rho_2 \rangle$. An arrow before a pair may be moved inside ([[cat.pairing.precompose]]). So
+  $$(\pi_1 \times \pi_2) \circ w = \langle [m_1], [n_2] \rangle, \qquad (\pi_2 \times \pi_1) \circ w = \langle [n_1], [m_2] \rangle .$$
+  By [[cat.recursion.numbers]] the arrow $add$ sends these to $[m_1 + n_2]$ and $[n_1 + m_2]$. The last one is $[m_2 + n_1]$, since $n_1 + m_2 = m_2 + n_1$ for ordinary numbers. This proves clause 1.
+
+  *Step 2: the relation in sets.* In sets the function $add$ is the usual addition ([[cat.recursion.addition]]). So the same calculation with elements shows that $f$ and $g$ agree at $((m_1, n_1), (m_2, n_2))$ if and only if $m_1 + n_2 = m_2 + n_1$. This set with its inclusion is an equaliser of $f$ and $g$ ([[cat.forks.equaliser]]). By their definition $p$ and $q$ give the first and the second pair.
+
+  *Step 3: the difference decides.* Let $d(m, n) = m - n$, an integer. Then
+  $$m_1 + n_2 = m_2 + n_1 \iff m_1 - n_1 = m_2 - n_2 .$$
+  So two pairs are related if and only if $d$ has the same value at both. This is the decisive step. To have the same value under a function is a reflexive, symmetric and transitive relation. So $\sim$ is an equivalence relation. This proves clause 2.
+
+  *Step 4: the quotient.* By [[cat.forks.kernel-pair]] the equivalence projection of the two projections of an equivalence relation is this relation, and the projection onto its classes is a coequaliser. This proves clause 3.
+
+  *Step 5: the integers.* The function $d$ has the same value at related pairs. So $[(m, n)] \mapsto m - n$ is well defined. It is injective, because pairs with the same difference are related and lie in one class. It is surjective, because $k = d(k, 0)$ for $k \ge 0$ and $k = d(0, -k)$ for $k < 0$. This proves clause 4. $\blacksquare$
+
+  *Without integers.* That $\sim$ is transitive can also be seen in $\mathbb{N}$ alone. If $m_1 + n_2 = m_2 + n_1$ and $m_2 + n_3 = m_3 + n_2$, add the two equations. The terms $m_2 + n_2$ occur on both sides. Cancel them to get $m_1 + n_3 = m_3 + n_1$. This matters if the integers are not yet known and are to be constructed.
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.forks.equaliser
+- cat.forks.kernel-pair
+- cat.pairing.precompose
+- cat.recursion.addition
+- cat.recursion.numbers
+proves: cat.numbers.integers-in-sets
+annotations:
+  provenance:
+  - 'Written by Archē for #526.'
+requires:
+- atom: cat.recursion.numbers
+  capability: apply
+  reason: Addition on numerals is the ordinary sum.
+- atom: cat.recursion.addition
+  capability: apply
+  reason: In sets the addition arrow is ordinary addition.
+- atom: cat.pairing.precompose
+  capability: apply
+  reason: Evaluate the two arrows at a pair of pairs.
+- atom: cat.forks.equaliser
+  capability: apply
+  reason: The set where two functions agree is an equaliser.
+- atom: cat.forks.kernel-pair
+  capability: apply
+  reason: An equivalence relation comes back from its two projections.
+- atom: cat.quotients.class-test
+  capability: apply
+  reason: Two pairs have the same class if and only if they are related.
+steps:
+- id: numerals
+  output: Evaluate both arrows at numerals.
+- id: agree
+  output: In sets E is the relation m₁ + n₂ = m₂ + n₁.
+  after:
+  - numerals
+- id: difference
+  output: Two pairs are related if and only if their differences agree.
+  after:
+  - agree
+- id: quotient
+  output: The equivalence projection of p and q is the relation itself.
+  after:
+  - difference
+- id: integers
+  output: The difference is a bijection from the classes to the integers.
+  after:
+  - difference

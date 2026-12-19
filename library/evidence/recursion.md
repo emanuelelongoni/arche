@@ -144,7 +144,10 @@ ticket are Archē contributions. All three surveys remain open under
 The slice `M023/S.p242-245/sequence/maps` and what follows it up to
 Theorems 125 and 126 are covered since #525, in the cluster
 [cat-numbers](../clusters/cat-numbers.json). See
-[the guide to Chapter 26](smith-numbers.md).
+[the guide to Chapter 26](smith-numbers.md). The slices
+`M023/S.p246-249/induction/subobject` and `M023/S.p250-253/integers/quotient`
+are covered there since #526. The question which primitive recursive functions
+can be obtained, with updates that depend on the argument, remains open.
 
 ## Reproduce
 

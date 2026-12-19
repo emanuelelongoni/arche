@@ -1,0 +1,44 @@
+id: cat.numbers.postulates
+kind: definition
+cluster: cat-numbers
+status: draft
+body: |-
+  **Definition (the Dedekind–Peano postulates).** Let $N$ be a set with an element $0$ and a function $s \colon N \to N$. We call the elements of $N$ *numbers* and $s(n)$ the *successor* of $n$. The postulates say:
+
+  1. $0$ is a number.
+  2. If $n$ is a number, so is $s(n)$.
+  3. $0$ is not the successor of a number.
+  4. Two numbers with the same successor are equal: $s(m) = s(n)$ implies $m = n$.
+  5. *Induction.* Let $P$ be a property of numbers. If $0$ has $P$, and if $s(n)$ has $P$ whenever $n$ has it, then every number has $P$.
+
+  The first two are already contained in the data: $0$ is an element of $N$, and $s$ is a function from $N$ to $N$.
+
+  *Induction for subsets.* Instead of 5 one can ask:
+
+  - 5′. Let $A \subseteq N$. If $0 \in A$, and if $n \in A$ implies $s(n) \in A$, then $A = N$.
+
+  The two say the same if every subset counts as a property. From 5 to 5′, take for $P$ the property of being an element of $A$. From 5′ to 5, take for $A$ the set of all numbers that have $P$. If only some properties are admitted in 5, for instance those that can be expressed in a fixed language, then 5 gives 5′ only for the subsets that they cut out.
+
+  *None of the last three can be dropped.* In each line the two others hold.
+
+  - *3 fails.* Let $N = \lbrace 0, 1, 2 \rbrace$ with $s$ running round the circle $0 \to 1 \to 2 \to 0$. Here $0 = s(2)$.
+  - *4 fails.* Let $N = \lbrace 0, 1, 2 \rbrace$ with $0 \to 1 \to 2 \to 1$. Here $s(0) = s(2)$.
+  - *5 fails.* Let $N$ consist of the ordinary numbers and one more element $\infty$ with $s(\infty) = \infty$. The subset of the ordinary numbers contains $0$ and is closed under $s$, and it is not all of $N$.
+
+  Which sets with $0$ and $s$ satisfy all five postulates is answered in [[cat.numbers.sets]]. Versions for categories are in [[cat.numbers.peano]] and [[cat.numbers.induction]].
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.numbers.induction
+- cat.numbers.peano
+- cat.numbers.sets
+annotations:
+  provenance:
+  - 'Written by Archē for #526.'
+requires:
+- atom: cat.quotients.sets
+  capability: read
+  reason: It explains membership and inclusion of sets.
+- atom: cat.recursion.naturals
+  capability: read
+  reason: The examples use the ordinary numbers.

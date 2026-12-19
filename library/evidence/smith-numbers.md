@@ -23,6 +23,7 @@ Ticket #525. Cluster [cat-numbers](../clusters/cat-numbers.json).
 | `S.t126` | 245–247 | [The predecessor arrow](../atoms/cat-numbers/cat.numbers.predecessor.yaml) and the [proof](../atoms/cat-numbers/cat.numbers.predecessor.proof.yaml). Without the product it is [refuted](../atoms/cat-numbers/cat.numbers.predecessor-always.yaml) by a [witness](../atoms/cat-numbers/cat.numbers.predecessor-always.witness.yaml) |
 | `S.n26.0.finord` | 242 | [Everything except infinity](../atoms/cat-numbers/cat.numbers.finite-ordinals.yaml) with the [proof](../atoms/cat-numbers/cat.numbers.finite-ordinals.proof.yaml) |
 | `S.n26.2.finset` | 245 | [Problem](../atoms/cat-numbers/x.cat.numbers.finite-sets.yaml) and [solution](../atoms/cat-numbers/x.cat.numbers.finite-sets.solution.yaml). In general, clause 6 of the theorem in the line above |
+| `S.n26.0.assumptions` | 242 | [Problem](../atoms/cat-numbers/x.cat.numbers.assumptions.yaml) and [solution](../atoms/cat-numbers/x.cat.numbers.assumptions.solution.yaml), with a table for Theorems 123 to 128 and addition |
 
 ### What each theorem uses
 
@@ -65,3 +66,39 @@ Where our argument differs from the book:
 N × N intuitively sends the initial object to a pair of zeros. The source 1 is
 the terminal object. What is meant is its one element, or the initial member of
 the sequence.
+
+## Peano's postulates and the integers
+
+Ticket #526. Cluster [cat-numbers](../clusters/cat-numbers.json).
+
+| Unit | PDF | Atoms |
+|---|---|---|
+| `S.n26.1.why` | 244 | [Natural numbers objects in sets](../atoms/cat-numbers/cat.numbers.sets.yaml), from (a) to (b), with the [proof](../atoms/cat-numbers/cat.numbers.sets.proof.yaml), steps 1 and 2 |
+| `S.n26.3.postulates` | 247 | [The Dedekind-Peano postulates](../atoms/cat-numbers/cat.numbers.postulates.yaml), with both forms of induction |
+| `S.n26.3.categorial` | 247 | [The first four postulates](../atoms/cat-numbers/cat.numbers.peano.yaml) and the [proof](../atoms/cat-numbers/cat.numbers.peano.proof.yaml) |
+| `S.t127` | 248 | [Induction for subobjects](../atoms/cat-numbers/cat.numbers.induction.yaml) and the [proof](../atoms/cat-numbers/cat.numbers.induction.proof.yaml) |
+| `S.n26.5.integers` | 251 | [Construction](../atoms/cat-numbers/cat.numbers.integers.yaml), [check in sets](../atoms/cat-numbers/cat.numbers.integers-in-sets.yaml) with the [proof](../atoms/cat-numbers/cat.numbers.integers-in-sets.proof.yaml), [problem](../atoms/cat-numbers/x.cat.numbers.integers.yaml) and [solution](../atoms/cat-numbers/x.cat.numbers.integers.solution.yaml) |
+
+Assumptions, besides the terminal object:
+
+* The first two postulates use nothing. Zero is not a successor if the
+  natural numbers object is non-trivial. The successor is monic if N × N exists.
+* Theorem 127 uses nothing. In particular it needs no subobject classifier.
+* The construction of the integers uses binary products, the exponential of N by
+  N for addition, one equaliser and one coequaliser.
+
+Where our argument differs from the book:
+
+* In the proof of Theorem 127 the book goes from "right inverse" to "epic", and
+  from "monic and epic" to "isomorphism" by the subobject classifier (Theorem
+  118). We cancel the monic arrow at once. The first two steps are the same.
+* We conclude that the given arrow is an isomorphism. The book states that the
+  two objects are isomorphic, which says less. Its proof gives the arrow.
+* That an initial sequence in sets has no stray members is a remark in the book.
+  We prove it, with the sequence itself as the target, and we add the converse.
+* For the fourth postulate we prove that the successor is monic. The book cancels it at
+  points.
+* For the integers the book asks why the relation is the expected one. We prove
+  it, and we add the bijection with the usual integers. The second cross sum
+  is, read literally, n₁ + m₂. The book writes m₂ + n₁. For
+  ordinary numbers this is the same.

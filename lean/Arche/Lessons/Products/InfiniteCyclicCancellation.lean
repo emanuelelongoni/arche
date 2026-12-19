@@ -172,7 +172,7 @@ theorem shape (θ : G two ≃* G eight) : ∃ (u y : ZMod 11) (j : ℤ), u ≠ 0
   -- θ preserves finite order, so it maps the (x, 0) to elements (x', 0).
   have torsion (x : ZMod 11) : ∃ u, θ (pt two x 0) = pt eight u 0 := by
     have h : IsOfFinOrder (θ (pt two x 0)) :=
-      
+
       θ.toMonoidHom.isOfFinOrder ((finite_order_iff two x 0).mpr rfl)
     have zero := (finite_order_iff eight (θ (pt two x 0)).left.toAdd
       (θ (pt two x 0)).right.toAdd).mp h

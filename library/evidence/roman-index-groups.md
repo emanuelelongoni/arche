@@ -11,13 +11,10 @@ page as its source.
 Ticket #396, unit `RG.n9.infinite-cyclic-not-cancellable`. The book says in
 one sentence that infinite cyclic groups cannot be cancelled, and gives no
 example. The two groups come from the gap recorded in the index. The change of
-basis and both halves of the argument are ours.
+basis and both halves of the argument are not from the book.
 
 * [The claim that ℤ can be cancelled](../atoms/products/grp.products.false-infinite-cyclic-is-cancellable.yaml)
 * [The witness, with both halves](../atoms/products/grp.products.false-infinite-cyclic-is-cancellable.witness.yaml)
-
-A short script multiplied out the map of the witness and its inverse on a
-range of elements. That is a check of the formulas, not a proof.
 
 ## Orders of products of several commuting elements
 
@@ -27,9 +24,6 @@ the hypothesis, left out in the book, that the orders are finite.
 
 * [The order divides the least common multiple](../atoms/foundations/grp.foundations.order-of-several-commuting-product.yaml), with its [proof](../atoms/foundations/grp.foundations.order-of-several-commuting-product.proof-raise-to-the-common-multiple.yaml)
 * [If the order is the product of the orders, these are coprime in pairs](../atoms/foundations/grp.foundations.product-order-forces-pairwise-coprime.yaml), with its [proof](../atoms/foundations/grp.foundations.product-order-forces-pairwise-coprime.proof-a-smaller-common-multiple.yaml)
-
-A script tested both statements on 6,400 random lists of one to four residues
-modulo 12, 30, 36 and 60.
 
 ## Alternating groups and finitary permutations
 
@@ -44,7 +38,3 @@ The printed answer to exercise 17 multiplies transpositions that match the
 two lists point by point. This fails when the lists overlap. Our proof chooses
 one permutation that carries the whole list, and corrects its parity with the
 two targets that are left over.
-
-A script listed all even permutations for n from 2 to 7. It found
-k-transitivity exactly for k ≤ n − 2, and every set of n − 2 points among the
-images of one of them.

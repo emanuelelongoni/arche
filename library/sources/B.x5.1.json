@@ -42,7 +42,7 @@
       "printed": [92, 92],
       "y": 151.8,
       "summary": "Adjunction as a bijection from D(LX, Y) to C(X, RY) for each pair of objects, natural in both. The text then explains naturality by hom-functors, with one variable fixed at a time. Misprint: the sentence at y 409.2 writes the bijection as one from C(LX, Y) to D(X, RY). The two categories are interchanged there, since LX is an object of D and RY an object of C. Equation (5.1) and the hom-functors displayed before and after that sentence are correct. The general definition is the atom cat.adjoint.hom.",
-      "parts": ["intact"]
+      "parts": ["hom", "intact"]
     },
     "B.x5.1.unit": {
       "order": 4,
@@ -52,8 +52,8 @@
       "pdf": [92, 92],
       "printed": [93, 93],
       "y": 161.8,
-      "summary": "Put Y = LX and X = RY in the bijection and take the images of the two identities. The text states that both families are natural and leaves the check to the reader. Steps 2 and 3 of the solution supply it.",
-      "parts": ["solution"]
+      "summary": "Put Y = LX and X = RY in the bijection and take the images of the two identities. The text states that both families are natural and leaves the check to the reader. The statement for the unit is the atom cat.adjoint.unit. Its proof, cat.adjoint.unit.proof, was written from Smith and is not attributed to this book. Steps 2 and 3 of the solution supply both checks.",
+      "parts": ["unit", "solution"]
     },
     "B.x5.1.transpose": {
       "order": 5,
@@ -86,9 +86,15 @@
     }
   },
   "successors": {
+    "hom": "cat.adjoint.hom",
+    "unit": "cat.adjoint.unit",
     "unit-counit": "cat.adjoint.unit-counit",
     "intact": "x.cat.adjoint.two-definitions",
     "solution": "x.cat.adjoint.two-definitions.solution"
+  },
+  "reuses": {
+    "hom": "S.p400-403.arrows",
+    "unit": "S.p416-419.triangles"
   },
   "gaps": {
     "uniqueness": "The uniqueness claim at y 437.2 of physical page 92, read for arbitrary arrows from RLX to RY, has no refuting atom here.",

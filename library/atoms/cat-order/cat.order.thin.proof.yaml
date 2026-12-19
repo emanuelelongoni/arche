@@ -11,11 +11,11 @@ body: |-
 
   *Step 3: an arrow is determined by its ends.* An arrow from $a$ to $b$ can only be the pair $(a, b)$. So two arrows with the same source and the same target are equal. This is part 3, and it holds for every relation.
 
-  *Step 4: the equations hold.* This is the decisive step. Let $f : a \to b$, $g : b \to c$ and $h : c \to d$. The arrows $f \circ 1_a$, $f$ and $1_b \circ f$ all go from $a$ to $b$, so by step 3 they are equal. The arrows $h \circ (g \circ f)$ and $(h \circ g) \circ f$ both go from $a$ to $d$, so they are equal too. These are the two identity laws and associativity, and part 1 is proved.
+  *Step 4: the equations hold.* This is the decisive step. First take any arrow $f : a \to b$. The arrows $f \circ 1_a$, $f$ and $1_b \circ f$ all go from $a$ to $b$, so by step 3 they are equal. Now take any three composable arrows $f : a \to b$, $g : b \to c$ and $h : c \to d$. The arrows $h \circ (g \circ f)$ and $(h \circ g) \circ f$ both go from $a$ to $d$, so they are equal too. These are the two identity laws and associativity, and part 1 is proved.
 
   *Step 5: the converse.* Take any category. Each object $A$ has an identity arrow from $A$ to $A$. If there are an arrow from $A$ to $B$ and an arrow from $B$ to $C$, their composite is an arrow from $A$ to $C$. So the relation "there is an arrow from $A$ to $B$" is reflexive and transitive. When the arrows are those of $\preccurlyeq$, there is an arrow from $a$ to $b$ exactly when $a \preccurlyeq b$, so this relation is $\preccurlyeq$ itself. This is part 2.
 
-  *Step 6: size.* By step 3, sending each arrow to the pair of its source and target never identifies two arrows. So there are no more arrows than pairs of objects, and if the objects form a set, the arrows form a set. $\blacksquare$
+  *Step 6: size.* By step 3, sending each arrow to the pair of its source and target never identifies two arrows. So all the arrows together correspond to a part of the collection of pairs of objects, and this lies in the same universe as $P$. In particular, if the objects form a set, the arrows form a set. $\blacksquare$
 
   *Where the hypotheses enter.* Reflexivity is used in step 1 only, and transitivity in step 2 only. Steps 3 and 4 use neither. They say that identities and composites of these arrows, once they exist, cannot fail the axioms. Step 5 uses the existence of identities and composites and none of the equations. Antisymmetry is not used anywhere. If there are no objects, there is nothing to check, and the result is the empty category.
 source:
@@ -48,7 +48,7 @@ steps:
   output: In any category the existence of an arrow is a reflexive and transitive relation, and for the arrows
     of ≼ it is ≼.
 - id: size
-  output: The pair of source and target determines an arrow, so a set of objects gives a set of arrows.
+  output: The pair of source and target determines an arrow, so the arrows lie in the same universe as the objects.
   after:
   - ends
 lean:

@@ -13,7 +13,9 @@ body: |-
 
   *Step 4: the quotient is abelian.* By part 3 of [[fld.radical.step-embeds-in-roots-of-unity]], $\operatorname{Gal}(L/K)$ is abelian. So $st$ and $ts$ have the same image for any two cosets $s, t$ in $G_K/G_L$. By the injectivity in step 3, $st = ts$.
 
-  *Step 5: restriction is onto when $E/F$ is normal.* If $E/F$ is normal, so is $E/K$. Indeed, every element of $E$ is a root of its minimal polynomial over $F$. That polynomial splits in $E$, and the minimal polynomial over $K$ divides it. For a normal extension $E/K$, every automorphism of the intermediate field $L$ over $K$ extends to an automorphism of $E$ over $K$. So $\rho$ is surjective, and the injective homomorphism in step 3 is an isomorphism. $\blacksquare$
+  *Step 5: restriction is onto when $E/F$ is normal.* If $E/F$ is normal, so is $E/K$. Indeed, every element of $E$ is a root of its minimal polynomial over $F$. That polynomial splits in $E$, and the minimal polynomial over $K$ divides it. For a normal extension $E/K$, every automorphism of the intermediate field $L$ over $K$ extends to an automorphism of $E$ over $K$. So $\rho$ is surjective, and the injective homomorphism in step 3 is an isomorphism.
+
+  *Step 6: the trivial step.* Let $L = K$. An automorphism fixes every element of $L$ exactly when it fixes every element of $K$, because these are the same elements. So $G_L = G_K$. Every $\sigma \in G_K$ then lies in $G_L$, its coset is $G_L$ itself, and the quotient $G_K/G_L$ has one element. $\blacksquare$
 
   *Where the hypotheses enter.* The roots of unity and the condition $a^n \in K$ are used only through the earlier theorem. It gives the normality of $L/K$ for step 1 and the commutativity for step 4. The normality of $E/F$ is used only in step 5. Separability is not used, and $E/F$ may be infinite.
 source:
@@ -62,6 +64,8 @@ steps:
   output: If E/F is normal, automorphisms of L extend to E and the embedding is an isomorphism.
   after:
   - kernel
+- id: trivial
+  output: If L = K, then G_L = G_K and the quotient has one element.
 lean:
   path: lean/Arche/Lessons/RadicalStep.lean
   declaration: Arche.RadicalStep.step_quotient
@@ -70,5 +74,5 @@ lean:
     n ≥ 1 with Xⁿ − 1 split over K, L = K(a) and aⁿ in K. G_K and G_L are the fixing subgroups in Gal(E/F), and
     the map on the quotient is given with its values. It is bijective if E/F is normal, and no other part assumes
     this. Step 1 is stable, step 2 is restrict, step 3 is restrict_ker and descend, step 4 is quotient_abelian,
-    and step 5 is normal_over_middle and restrict_surjective. The trivial step is trivial_step. The extension of
+    step 5 is normal_over_middle and restrict_surjective, and step 6 is trivial_step. The extension of
     automorphisms in step 5 is quoted from Mathlib.

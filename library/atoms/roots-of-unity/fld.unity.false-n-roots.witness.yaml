@@ -11,7 +11,11 @@ body: |-
   $$X^p = \bigl((X - 1) + 1\bigr)^p = (X - 1)^p + 1.$$
   Hence $X^p - 1 = (X - 1)^p$.
 
-  *Step 3: one root is left.* Let $a$ be a root in an algebraic closure of $\mathbb{F}_p$. Then $(a - 1)^p = 0$. A field has no zero divisors, so $a = 1$. Conversely, $1$ is a root. There is exactly one root, and $1 < p = n$. $\blacksquare$
+  *Step 3: one root is left.* Let $a$ be a root in an algebraic closure of $\mathbb{F}_p$. Then $(a - 1)^p = 0$. A field has no zero divisors, so $a = 1$. Conversely, $1$ is a root. There is exactly one root, and $1 < p = n$. This refutes the claim.
+
+  *Step 4: every exponent divisible by the characteristic.* The choice $n = p$ is not special. Let $F$ be any field of characteristic $p$, let $n \ge 1$ be divisible by $p$, and let $K$ be any extension of $F$. Then $n = 0$ in $F$, and step 4 of [[fld.unity.separable-iff.proof]] gives
+  $$X^n - 1 = (X - 1)^2 g, \qquad \deg g = n - 2.$$
+  A root $a \ne 1$ in $K$ satisfies $(a - 1)^2 g(a) = 0$ with $a - 1 \ne 0$, so it is a root of $g$. The nonzero polynomial $g$ has at most $n - 2$ roots in $K$. Together with $1$ this makes at most $n - 1$ distinct roots, which is less than $n$. In particular the count $n$ is never reached in an algebraic closure. $\blacksquare$
 
   *What fails.* The polynomial still splits into $p$ linear factors, and they are all equal. The smallest case is $X^2 - 1 = (X - 1)^2$ over $\mathbb{F}_2$, where $-1 = 1$.
 source:
@@ -21,19 +25,23 @@ refutes: fld.unity.false-n-roots
 references:
 - arche.unity.divisible
 - fld.unity.separable-iff
+- fld.unity.separable-iff.proof
 requires:
 - atom: fld.unity.separable-iff
   capability: read
   reason: Identify the condition n ≠ 0 in F, which this example violates.
+- atom: fld.unity.separable-iff.proof
+  capability: apply
+  reason: Its step 4 gives the factor (X − 1)² when n = 0 in F, which step 4 here uses.
 - atom: ring.forced.reduction
   capability: read
   reason: Take the integers modulo p as a field in which p = 0.
 - atom: ring.witt.field
   capability: apply
-  reason: Conclude a = 1 from (a − 1)ᵖ = 0, because a field has no zero divisors.
+  reason: Conclude a = 1 from (a − 1)ᵖ = 0 in step 3 and g(a) = 0 in step 4, because a field has no zero divisors.
 - atom: ring.content.polynomials
   capability: apply
-  reason: Expand the p-th power of a formal polynomial.
+  reason: Expand the p-th power of a formal polynomial, and add degrees in step 4.
 - atom: fld.choices.splitting
   capability: read
   reason: The roots are counted in an algebraic closure.
@@ -46,6 +54,9 @@ steps:
   output: The only root in an algebraic closure is 1, and 1 < p.
   after:
   - power
+- id: divisible
+  output: If the characteristic p divides n, then 1 is a double root of Xⁿ − 1, so there are at most n − 1 distinct
+    roots in any extension.
 relations:
 - relation: illuminates
   target: fld.unity.separable-iff
@@ -54,6 +65,7 @@ relations:
 annotations:
   quoted:
   - 'The power rule for formal derivatives and the binomial theorem. See Polynomial.derivative_X_pow and add_pow.'
+  - 'A nonzero polynomial of degree m over a field has at most m roots. See Polynomial.card_roots_le_degree.'
   - 'A prime dividing a product of integers divides one of the factors. See Nat.Prime.dvd_mul.'
 lean:
   path: lean/Arche/Lessons/RootsOfUnity.lean

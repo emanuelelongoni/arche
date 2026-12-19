@@ -5,11 +5,11 @@ status: draft
 body: |-
   *Idea.* The vector $e_v(p)$ is the combination of $v, Tv, T^2v, \dots$ whose coefficients are those of $p$. Adding one to every exponent is the same as applying $T$ once more. All the claims come from these two remarks.
 
-  *Step 1: $e_v$ is linear.* Let $p = \sum a_n x^n$ and $q = \sum b_n x^n$, and let $r \in K$. The coefficients of $p + q$ are $a_n + b_n$ and those of $rp$ are $r a_n$. Hence
+  *Step 1: $e_v$ is linear.* Let $p = \sum a_n x^n$ and $q = \sum b_n x^n$, and let $r \in K$. Polynomials are added and scaled coefficient by coefficient, so the coefficients of $p + q$ are $a_n + b_n$ and those of $rp$ are $r a_n$. Hence
   $$e_v(p+q) = \sum (a_n + b_n) T^n v = e_v(p) + e_v(q), \qquad e_v(rp) = \sum r a_n T^n v = r\, e_v(p).$$
   Also $e_v(x^n) = T^n v$ for every $n \ge 0$, and in particular $e_v(1) = v$.
 
-  *Step 2: multiplication by $x$ becomes $T$.* This is the decisive step. Both $e_v(xp)$ and $T e_v(p)$ are linear in $p$, by step 1 and because $T$ is linear. Every polynomial is a combination of powers of $x$, so it is enough to compare them at $p = x^n$. There
+  *Step 2: multiplication by $x$ becomes $T$.* This is the decisive step. Multiplication by $x$ is distributive and lets scalars through. So both $e_v(xp)$ and $T e_v(p)$ are linear in $p$, by step 1 and because $T$ is linear. Every polynomial is a combination of powers of $x$, so it is enough to compare them at $p = x^n$. There
   $$e_v(x \cdot x^n) = e_v(x^{n+1}) = T^{n+1} v = T(T^n v) = T e_v(x^n).$$
 
   *Step 3: multiplication by $q$ becomes $q(T)$.* Applying step 2 $m$ times gives $e_v(x^m p) = T^m e_v(p)$. Now fix $p$. Both $e_v(qp)$ and $q(T) e_v(p)$ are linear in $q$. For the second, this is step 1 with the vector $e_v(p)$ in place of $v$. The two sides agree at each $q = x^m$, so they agree at every $q$. This completes part 1.
@@ -53,6 +53,14 @@ requires:
 - atom: lin.coords.basis
   capability: apply
   reason: The span in step 4 consists of the finite combinations of the family of vectors Tⁿv.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Add and multiply formal polynomials in steps 1 to 3.
+annotations:
+  entry:
+  - Polynomials in K[x] are added and multiplied by scalars coefficient by coefficient. Every polynomial is a
+    finite combination of the powers of x. Multiplication is associative and distributive, a scalar can be taken
+    out of a product, and xᵐ · xⁿ = xᵐ⁺ⁿ.
 steps:
 - id: linear
   output: The map e_v is K-linear, with e_v(xⁿ) = Tⁿv and e_v(1) = v.

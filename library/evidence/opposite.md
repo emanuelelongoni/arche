@@ -66,7 +66,7 @@ own task and stays distinct from a well-formed false equation.
 
 M015 under [#178](https://github.com/emanuelelongoni/arche/issues/178)
 and [#170](https://github.com/emanuelelongoni/arche/issues/170).
-Opening key `M015/S.p071-074/square/temperature`. All 29 `cat.square.*`
+Opening key `M015/S.p071-074/square/temperature`. All 33 `cat.square.*`
 drafts live in one cluster. The passage map owns these results and
 retains the later printed occurrences in reading order. Its edition
 digest was checked against Peter Smith, *Introducing Category Theory*,
@@ -78,7 +78,7 @@ question, whole passage or independent reading has been marked complete.
 | Unit | Use and continuing work |
 | --- | --- |
 | S.p071-074 (53–56) | Definitions 18, 20 and 20* plus the path convention. `M015/S.p071-074/pasting/two-squares` is next. On PDF 73 paste two commuting squares by rebracketing and substituting both inner equations. Preserve the earlier associativity picture, the distinction of Definition 19, repeated labels and identity example, the warning about mere drawings, and the fork motivating 20*. The wider planar claim needs a precise domain before a proof. |
-| S.p075-078 (57–60) | Definition 25 supplies the opposite construction. `M015/S.p075-078/quotient/monoid` addresses the challenge on 77. Compare quotienting before and after passing to one object. Specify the sense of sameness. Keep the subcategory cautions, products, congruences, homotopy example, opposite laws, double opposite and source/target remarks open. |
+| S.p075-078 (57–60) | Definition 25 supplies the opposite construction. `M015/S.p075-078/quotient/monoid` addresses the challenge on 77. Compare quotienting before and after passing to one object. Specify the sense of sameness. Keep the subcategory cautions, products, congruences, homotopy example and source/target remarks open. The laws of the opposite category are drafted in [`cat.square.opposite-laws`](../atoms/cat-square/cat.square.opposite-laws.yaml) and the double opposite in [`cat.square.twice`](../atoms/cat-square/cat.square.twice.yaml). |
 | S.p079-082 (61–64) | Definition 26, both versions of Definition 27 and the coslice discussion. `M015/S.p079-082/slice/tagged-identities` is the next independent task here. Explain why bare identities collide in the untyped presentation, repair identity and composition with complete triangles and check the laws including the coslice. Keep the coloured and pointed examples, the language of duality and both arguments for Theorem 11 distinct. |
 | S.p083-083 (65) | No completed result. Definition 28 begins on 82. `M015/S.p079-082/arrow/square-pasting` owns the identity and composition questions overleaf, with a backlink here. `M015/S.p083-083/variable/two-stages` then interprets the two stages in Set. |
 

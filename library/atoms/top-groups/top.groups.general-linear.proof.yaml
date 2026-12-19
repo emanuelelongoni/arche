@@ -1,0 +1,64 @@
+id: top.groups.general-linear.proof
+kind: proof
+cluster: top-groups
+status: draft
+proves: top.groups.general-linear
+body: |-
+  *Idea.* A map into a space of matrices is continuous when each entry is. The entries of $A B$ are polynomials in the entries of $A$ and $B$. The entries of $A^{-1}$ are polynomials in the entries of $A$, divided by $\det A$. On $GL_n(\mathbb{R})$ this denominator is never $0$.
+
+  Write $G = GL_n(\mathbb{R})$.
+
+  *Step 1: what has to be checked.* Let $W$ be a space and let $\varphi \colon W \to G$ be a map. The subspace topology on $G$ makes $\varphi$ continuous exactly when it is continuous as a map $W \to M_n(\mathbb{R})$. The product topology on $M_n(\mathbb{R})$ makes this true exactly when for all $i, j$ the entry $w \mapsto \varphi(w)_{ij}$ is a continuous function $W \to \mathbb{R}$. Applied to the identity of $G$, this shows that each entry $A \mapsto a_{ij}$ is continuous on $G$.
+
+  We also use that sums and products of continuous functions $u, v \colon W \to \mathbb{R}$ are continuous. Indeed $u + v$ is the pair $w \mapsto (u(w), v(w))$ followed by the addition of $\mathbb{R}$, and $u v$ is the same pair followed by the multiplication. If $v$ has no zero on $W$, then $u / v$ is continuous in the same way. Constants are continuous. So every polynomial in finitely many continuous functions is continuous.
+
+  *Step 2: multiplication.* Take $W = G \times G$. By step 1 and the continuity of the two projections, $(A, B) \mapsto a_{ik}$ and $(A, B) \mapsto b_{kj}$ are continuous functions on $G \times G$. The entry
+  $$(A B)_{ij} = \sum_{k=1}^{n} a_{ik} b_{kj}$$
+  is a finite sum of products of them, so it is continuous. A product of invertible matrices is invertible, so the map has its values in $G$. By step 1 it is continuous. This proves part 1.
+
+  *Step 3: inversion.* This is the part that needs more than the product formula. Take $W = G$. The determinant
+  $$\det A = \sum_{\sigma \in S_n} \operatorname{sgn}(\sigma)\, a_{1 \sigma(1)} \cdots a_{n \sigma(n)}$$
+  is a polynomial in the entries of $A$, so it is continuous on $G$. Let $\operatorname{adj}(A)$ be the adjugate matrix. Its entry in position $(i, j)$ is $(-1)^{i + j}$ times the determinant of the matrix left when row $j$ and column $i$ of $A$ are deleted. For $n = 1$ nothing is left, and this determinant is $1$. So each entry of $\operatorname{adj}(A)$ is also a polynomial in the entries of $A$, and is continuous on $G$.
+
+  From linear algebra we quote $A\, \operatorname{adj}(A) = \operatorname{adj}(A)\, A = (\det A)\, I$. An invertible matrix has $\det A \ne 0$. Dividing by it gives
+  $$(A^{-1})_{ij} = \frac{\operatorname{adj}(A)_{ij}}{\det A} \qquad (A \in G).$$
+  The denominator has no zero on $G$. So each entry of $A^{-1}$ is a continuous function of $A \in G$. The inverse of an invertible matrix is invertible, so the map has its values in $G$. By step 1 it is continuous. This proves part 2. $\blacksquare$
+
+  *Where the hypotheses enter.* That the matrices are invertible is used in step 3, where $\det A$ is a denominator. Invertibility also keeps the values of both maps inside $G$. Continuity of division by a nonzero real number is the only fact used here that is not about polynomials.
+source:
+  path: library/evidence/topological-groups.md
+references:
+- grp.linear.eg-integer-matrices
+requires:
+- atom: top.groups.definition
+  capability: apply
+  reason: Steps 2 and 3 verify the two conditions in this definition.
+- atom: grp.foundations.eg-invertible-matrices
+  capability: apply
+  reason: The invertible matrices form a group, and each has a nonzero determinant.
+- atom: top.limits.quoted-subspace
+  capability: apply
+  reason: Step 1 tests continuity into the subset of invertible matrices inside the space of all matrices.
+- atom: fld.frobenius.indexed-product
+  capability: apply
+  reason: Step 1 tests continuity into the space of matrices one entry at a time.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: Step 1 pairs two real functions, and step 2 uses the two projections of G × G.
+- atom: top.family.line
+  capability: apply
+  reason: It gives the continuity of addition, multiplication and division by nonzero numbers on the real line.
+annotations:
+  quoted:
+  - The adjugate identity A adj(A) = adj(A) A = det(A) I is quoted from linear algebra. See Matrix.mul_adjugate and Matrix.adjugate_mul in the pinned Mathlib.
+steps:
+- id: entries
+  output: A map into GLₙ(ℝ) is continuous exactly when its entries are, and polynomials and quotients with nonzero denominator of continuous functions are continuous.
+- id: multiplication
+  output: The entries of AB are polynomials in the entries of A and B, so multiplication is continuous.
+  after:
+  - entries
+- id: inversion
+  output: The entries of the inverse are entries of the adjugate divided by the determinant, which has no zero on GLₙ(ℝ), so inversion is continuous.
+  after:
+  - entries

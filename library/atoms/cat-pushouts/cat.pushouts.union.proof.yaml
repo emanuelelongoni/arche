@@ -46,3 +46,12 @@ steps:
   output: Without common elements there is no condition.
   after:
   - unique
+lean:
+  path: lean/Arche/Lessons/Category/Pushouts.lean
+  declaration: Arche.Lessons.Category.Pushouts.union
+  scope: >-
+    Both clauses and the case of disjoint subsets. The pullback, the pushout and the coproduct are in
+    the category of sets in any one universe, and the gluing is also for test sets in any universe. Step
+    1 uses the certificate of cat.pullback-laws.sets, clause 3, for the subsets of the set that contains
+    both: two elements of the union are equal if they are equal there. Steps 3 and 4 are glueFunctions,
+    and step 5 is noCondition.

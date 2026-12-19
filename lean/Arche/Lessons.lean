@@ -62,6 +62,7 @@ import Arche.Lessons.Category.ProductExamples
 import Arche.Lessons.Category.ProductSwap
 import Arche.Lessons.Category.PullbackForms
 import Arche.Lessons.Category.PullbackLaws
+import Arche.Lessons.Category.Pushouts
 import Arche.Lessons.Category.QuotientSchemes
 import Arche.Lessons.Category.Receipts
 import Arche.Lessons.Category.Recursion

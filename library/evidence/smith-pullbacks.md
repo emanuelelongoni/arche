@@ -111,3 +111,19 @@ Where we differ from the book:
 **A fault in print, PDF 205.** The last sentence of Chapter 21 speaks of a
 pullback and an equaliser. The construction on the page uses a pushout and an
 equaliser.
+
+## Lean certificates
+
+Every proof, solution and witness above that is new on this page has a `lean:`
+block with its declaration and scope. So have the definition, the statements and
+the refuted claims with examples or remarks that needed a check of their own. The
+files are in `lean/Arche/Lessons/Category/`. Pullbacks, pushouts, products and
+equalisers are those of `Universal.lean`, and Mathlib's limits and colimits are not
+used. For groups the free product and its universal property come from Mathlib.
+
+| Ticket | Files |
+|---|---|
+| #511 | [PullbackLaws.lean](../../lean/Arche/Lessons/Category/PullbackLaws.lean) |
+| #512 | [PastingAndSlices.lean](../../lean/Arche/Lessons/Category/PastingAndSlices.lean) |
+| #513 | [TradingLimits.lean](../../lean/Arche/Lessons/Category/TradingLimits.lean) |
+| #517 | [Pushouts.lean](../../lean/Arche/Lessons/Category/Pushouts.lean) |

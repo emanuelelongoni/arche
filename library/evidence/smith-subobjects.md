@@ -40,7 +40,7 @@ Ticket #518.
 | `S.d91`, `S.n23.2.grp` | 218 | [Definition](../atoms/cat-subobjects/cat.subobjects.subobject.yaml), with sets and groups as examples |
 | `S.n23.2.inclusion-monic` | 217–218 | [Injections and inclusions](../atoms/cat-subobjects/cat.subobjects.inclusions.yaml) |
 | `S.n23.3.mediating`, `S.t107.1`, `S.t107.2`, `S.t107.3`, `S.t108.1` | 219–220 | [How subobjects compare](../atoms/cat-subobjects/cat.subobjects.order.yaml), parts 1 to 5 in this order |
-| `S.t109` | 221 | [Subobjects of a set are its subsets](../atoms/cat-receipts/cat.receipts.image.yaml), held before as a quotation, now with a [proof](../atoms/cat-receipts/cat.receipts.image.proof.yaml) |
+| `S.t109` | 221 | [Classes of subobjects of a set match its subsets](../atoms/cat-receipts/cat.receipts.image.yaml), held before as a quotation, now with a [proof](../atoms/cat-receipts/cat.receipts.image.proof.yaml) |
 | `S.n23.5.singleton` | 221 | [Subobjects of a one-element set](../atoms/cat-subobjects/cat.subobjects.singleton.yaml) |
 | `S.n23.5.grp-vect` | 221 | [Subobjects of groups and of vector spaces](../atoms/cat-subobjects/cat.subobjects.subgroups-and-subspaces.yaml) |
 | `S.n23.5.top` | 221 | [Problem](../atoms/cat-subobjects/x.cat.subobjects.spaces.yaml) and [solution](../atoms/cat-subobjects/x.cat.subobjects.spaces.solution.yaml) |

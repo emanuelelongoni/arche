@@ -10,7 +10,7 @@ body: |-
     $$r = s \circ h .$$
   - If $(R, r) \preccurlyeq (S, s)$ and $(S, s) \preccurlyeq (R, r)$, the two subobjects are *equivalent*, written $(R, r) \equiv (S, s)$.
 
-  A subobject is not a part of $X$ in the literal sense. It is an object together with a way to place it in $X$ without collisions.
+  A subobject is not a part of $X$ in the literal sense. It is an object together with a chosen arrow into $X$ that can be cancelled. In the category of sets this arrow is an injective function. In other categories whose arrows are functions it need not be injective ([[cat.cancel.monic-not-injective]]).
 
   *Sets.* Here a subobject of $X$ is a set $S$ with an injective function $S \to X$ ([[cat.cues.subobject]]). Let $X = \lbrace 1, 2, 3 \rbrace$ and $S = \lbrace a, b \rbrace$ with $a \neq b$. The function with $a \mapsto 1$ and $b \mapsto 3$ makes $S$ a subobject of $X$, even if $a$ and $b$ are not elements of $X$. It is equivalent to the subset $\lbrace 1, 3 \rbrace$ with its inclusion.
 
@@ -21,6 +21,7 @@ source:
   path: library/evidence/smith-subobjects.md
 references:
 - cat.cues.subobject
+- cat.cancel.monic-not-injective
 - cat.cancel.monic-groups
 - cat.receipts.sub
 annotations:

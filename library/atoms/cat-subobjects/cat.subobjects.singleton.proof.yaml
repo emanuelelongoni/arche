@@ -57,5 +57,7 @@ lean:
     step 2, and it adds that subobjects with nonempty sources are equivalent. The second clause is part 2 for
     Mathlib's model ZFSet of set theory, where functions are graphs, with pointSubobject and pointsEquivalent
     for step 3 and singletonReached and noSetOfSubobjects for step 4. It uses the cited theorem on singletons.
-    The remark on size is noSetInUniverse, which uses of a universe only that it is closed under pairs, unions
-    and subsets of its elements.
+    The last paragraph is noSetAnyInhabited and subobjectOfEmpty in the same file. The remark on size is
+    noSetInUniverse. It assumes that the universe is closed under pairs, unions and subsets of its elements, and
+    that the element x of X lies in it. The last condition follows from the others when X lies in the universe,
+    since x is the union of {x}.

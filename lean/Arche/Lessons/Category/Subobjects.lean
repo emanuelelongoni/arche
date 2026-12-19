@@ -144,7 +144,7 @@ theorem namesOfTwo {S : Type} (a b : S) (all : ∀ x, x = a ∨ x = b) (s : S �
       rw [ite_eq_right ne]
       exact Subtype.ext (hb.trans hy.symm)
 
-/-! ### Subobjects of a set are its subsets -/
+/-! ### Classes of subobjects of a set match its subsets -/
 
 section Sets
 
@@ -398,6 +398,37 @@ theorem noSetOfSubobjects (x B : ZFSet.{u}) : ¬ ∀ z, IsSubobject {x} z → z 
   apply no_set_of_singletons (⋃₀ (⋃₀ B))
   intro a
   exact singletonReached (h _ ⟨{a}, point x a, rfl, (pointSubobject x a).1⟩)
+
+/-- cat.subobjects.singleton.proof, the last paragraph, for a set `X` with an element `x`. -/
+theorem noSetAnyInhabited (X x B : ZFSet.{u}) (hx : x ∈ X) : ¬ ∀ z, IsSubobject X z → z ∈ B := by
+  intro h
+  apply no_set_of_singletons (ZFSet.sUnion (ZFSet.sUnion B))
+  intro a
+  have g := (pointSubobject x a).1
+  refine singletonReached (x := x) (h _ ⟨{a}, point x a, rfl, ⟨fun z hz => ?_, g.value, g.injective⟩⟩)
+  obtain ⟨p, hp, q, hq, e⟩ := g.pairs z hz
+  exact ⟨p, hp, q, ZFSet.mem_singleton.mp hq ▸ hx, e⟩
+
+/-- cat.subobjects.singleton.proof, the last paragraph, for the empty set. The empty set is also the
+graph of its identity function. -/
+theorem subobjectOfEmpty (z : ZFSet.{u}) : IsSubobject ∅ z ↔ z = kpair ∅ ∅ := by
+  constructor
+  · rintro ⟨S, s, rfl, g⟩
+    have hs : s = ∅ := by
+      ext w
+      refine ⟨fun hw => ?_, fun hw => absurd hw (ZFSet.notMem_empty w)⟩
+      obtain ⟨_, _, q, hq, _⟩ := g.pairs w hw
+      exact absurd hq (ZFSet.notMem_empty q)
+    have hS : S = ∅ := by
+      ext w
+      refine ⟨fun hw => ?_, fun hw => absurd hw (ZFSet.notMem_empty w)⟩
+      obtain ⟨b, hb, _⟩ := g.value w hw
+      rw [hs] at hb
+      exact absurd hb (ZFSet.notMem_empty _)
+    rw [hs, hS]
+  · rintro rfl
+    exact ⟨∅, ∅, rfl, fun w hw => absurd hw (ZFSet.notMem_empty w),
+      fun w hw => absurd hw (ZFSet.notMem_empty w), fun _ _ _ hw => absurd hw (ZFSet.notMem_empty _)⟩
 
 /-- cat.subobjects.singleton, the remark on size. `U` is a universe that contains `x`. Three of its
 properties are used: it is closed under pairs, under unions and under subsets of its elements. -/

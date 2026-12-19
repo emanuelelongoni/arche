@@ -1,0 +1,47 @@
+id: cat.transpose.points.proof
+kind: proof
+cluster: cat-transpose
+status: draft
+body: |-
+  *Idea.* Take the object $1$ as parameter. Then $1 \times B$ is only another copy of $B$.
+
+  *Step 1: from $B$ to $1 \times B$.* Since $\pi$ is an isomorphism, $f \mapsto f \circ \pi$ matches the arrows $B \to K$ with the arrows $1 \times B \to K$, and $f' \mapsto f' \circ \pi^{-1}$ leads back ([[cat.iso.hom-bijections]]).
+
+  *Step 2: transpose.* By clause 1 of [[cat.transpose.correspondence]], with $A = 1$, $\sharp$ matches the arrows $1 \times B \to K$ with the arrows $1 \to K^B$, and $\flat$ leads back.
+
+  *Step 3: compose.* The composite sends $f$ to $(f \circ \pi)^\sharp$. The composite of the two ways back sends $p$ to $p^\flat \circ \pi^{-1}$, and $p^\flat = ev \circ (p \times 1_B)$ by definition. $\blacksquare$
+
+  *Where the hypothesis on $1$ enters.* Only in step 1. For another object $A$ the arrows $A \to K^B$ match the arrows $A \times B \to K$. In general these do not match the arrows $B \to K$. For instance, in sets with $A = K = \lbrace 0, 1 \rbrace$ and $B = \lbrace \ast \rbrace$ there are four arrows $A \to K^B$ and two arrows $B \to K$.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.iso.hom-bijections
+- cat.transpose.correspondence
+proves: cat.transpose.points
+annotations:
+  provenance:
+  - 'Written by Archē for #505.'
+requires:
+- atom: cat.transpose.correspondence
+  capability: apply
+  reason: Transposing with parameter 1 is a bijection.
+- atom: cat.terminal.product-with-terminal
+  capability: apply
+  reason: The projection from 1 × B to B is an isomorphism.
+- atom: cat.iso.hom-bijections
+  capability: apply
+  reason: Composition with an isomorphism is a bijection.
+steps:
+- id: projection
+  output: Arrows from B match arrows from 1 × B.
+- id: transpose
+  output: These match the points of the exponential.
+- id: compose
+  output: The composite and its inverse are the stated rules.
+  after:
+  - projection
+  - transpose
+lean:
+  path: lean/Arche/Lessons/Category/Transposes.lean
+  declaration: Arche.Lessons.Category.Transposes.points
+  scope: "Any category in any universes with a chosen product of every two objects. Both round trips, for any inverse of the second projection, which is shown to be an isomorphism. The formula with evaluation holds by the definition of the flat."

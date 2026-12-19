@@ -1,0 +1,77 @@
+id: x.cat.closed.initial.solution
+kind: solution
+cluster: cat-closed
+status: draft
+body: |-
+  *Part (a).* Count arrows out of $0 \times A$. For every object $K$ the arrows $0 \times A \to K$ match the arrows $0 \to K^A$, and there is exactly one of these. So $0 \times A$ is initial. Its copy $A \times 0$ is initial too. Initial objects are isomorphic to each other.
+
+  *Part (b).* Count arrows into $A^0$. For every object $X$ the arrows $X \to A^0$ match the arrows $X \times 0 \to A$. By part (a) there is exactly one. So $A^0$ is terminal, like $1$.
+
+  *Part (c).* Put $t = \langle 1_A, f \rangle \colon A \to A \times 0$. Then $p_1 \circ t = 1_A$. And $t \circ p_1$ is the identity, because it is an arrow from the initial object $A \times 0$ to itself. So $A \cong A \times 0$, and $A$ is initial. An arrow between two initial objects is an isomorphism, because there is only one such arrow, and some isomorphism exists. So $f$ is an isomorphism.
+
+  *Part (d).* Let $g, h \colon X \to 0$ have the same composite with the given arrow. By part (c) the object $X$ is a copy of $0$, hence initial. So $g = h$.
+
+  *Part (e).* Let $f \colon 1 \to 0$. For every $X$ the composite $X \to 1 \to 0$ is an isomorphism by part (c). So every object is isomorphic to $0$, and any two objects are isomorphic. Conversely, if all objects are isomorphic, there is an isomorphism $1 \to 0$.
+
+  *Part (f).* The group with one element is initial and terminal ([[cat.terminal.trivial-group]]), so there is an arrow $1 \to 0$. If groups formed a Cartesian closed category, all groups would be isomorphic, by part (e). But the group with one element and the group of integers are not isomorphic. The pointed set with one element is initial and terminal too ([[cat.terminal.null]]), and a pointed set with two elements is not isomorphic to it. $\blacksquare$
+
+  The statements are proved in detail in [[cat.closed.initial]], [[cat.closed.strict]], [[cat.closed.collapse]] and [[cat.closed.null-object]].
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.closed.collapse
+- cat.closed.initial
+- cat.closed.null-object
+- cat.closed.strict
+- cat.terminal.null
+- cat.terminal.trivial-group
+solves: x.cat.closed.initial
+annotations:
+  provenance:
+  - 'Written by Archē for #508.'
+requires:
+- atom: cat.transpose.correspondence
+  capability: apply
+  reason: Transposing is a bijection.
+- atom: cat.products.crossed
+  capability: apply
+  reason: A × 0 is a copy of 0 × A.
+- atom: cat.terminal.closed-under-iso
+  capability: apply
+  reason: A copy of an initial object is initial.
+- atom: cat.quotients.initial-iso
+  capability: apply
+  reason: Two initial objects are isomorphic.
+- atom: cat.terminal.trivial-group
+  capability: apply
+  reason: The group with one element is initial and terminal.
+- atom: cat.terminal.null
+  capability: apply
+  reason: The pointed set with one element is initial and terminal.
+steps:
+- id: product
+  output: 0 × A is initial.
+- id: power
+  output: A⁰ is terminal.
+  after:
+  - product
+- id: into
+  output: Arrows into 0 are isomorphisms.
+  after:
+  - product
+- id: out
+  output: Arrows out of 0 are monic.
+  after:
+  - into
+- id: collapse
+  output: An arrow 1 → 0 makes all objects isomorphic.
+  after:
+  - into
+- id: examples
+  output: Groups and pointed sets have such an arrow.
+  after:
+  - collapse
+lean:
+  path: lean/Arche/Lessons/Category/InitialInClosed.lean
+  declaration: Arche.Lessons.Category.InitialInClosed.solution
+  scope: "Parts (a) to (e) in any Cartesian closed category in any universes. Part (f) applies part (e) to the group with one element and the integers, and to the pointed sets with one and two elements."

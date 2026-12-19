@@ -56,3 +56,15 @@ steps:
   output: For trivial Z nothing is divided out.
   after:
   - pushout
+lean:
+  path: lean/Arche/Lessons/Category/Pushouts.lean
+  declaration: Arche.Lessons.Category.Pushouts.groups
+  scope: >-
+    Steps 1 to 4 for any free product, that is, any coproduct in the category of groups in one universe.
+    A free product exists by freeProduct, which takes the construction and its universal property from
+    Mathlib's Monoid.Coprod, where the prose cites grp.free.free-product-normal-form. Step 2 is the
+    certificate of cat.coequalisers.groups, step 3 is groupPushout, and step 4 is trivialGroup. Also the
+    remark that the leg from a nontrivial Y need not be injective. The last conjunct has the remark on
+    the normal closure and the universal property for groups in independent universes, if the free
+    product has its property for the test group. For Monoid.Coprod it has, for test groups in any
+    universe, by freeFactor. Mathlib's amalgamated products are not used.

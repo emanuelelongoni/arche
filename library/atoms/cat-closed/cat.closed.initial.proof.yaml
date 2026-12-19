@@ -1,0 +1,62 @@
+id: cat.closed.initial.proof
+kind: proof
+cluster: cat-closed
+status: draft
+body: |-
+  *Idea.* Being initial is a statement about arrows *out of* an object. Transposing moves the factor $A$ from the source of an arrow to its target. Then only $0$ is left as source.
+
+  *Step 1: $0 \times A$ is initial.* Let $K$ be any object. By clause 1 of [[cat.transpose.correspondence]] the arrows $0 \times A \to K$ match the arrows $0 \to K^A$ one to one. Since $0$ is initial, there is exactly one arrow $0 \to K^A$. So there is exactly one arrow $0 \times A \to K$. This holds for every $K$, so $0 \times A$ is initial. This is the decisive step.
+
+  *Step 2: $A \times 0$ is initial.* The swap is an isomorphism $0 \times A \to A \times 0$ ([[cat.products.crossed]]). A copy of an initial object is initial ([[cat.terminal.closed-under-iso]]). Two initial objects are isomorphic ([[cat.quotients.initial-iso]]). This proves clause 1.
+
+  *Step 3: $A^0$ is terminal.* Let $X$ be any object. The arrows $X \to A^0$ match the arrows $X \times 0 \to A$ one to one. By step 2 the object $X \times 0$ is initial, so there is exactly one. Hence $A^0$ is terminal.
+
+  *Step 4: compare with $1$.* Both $1$ and $A^0$ are terminal. So there is an arrow from each to the other, and both composites are identities, since there is only one arrow from a terminal object to itself. This proves clause 2. $\blacksquare$
+
+  *Where the hypotheses enter.* Step 1 uses that the exponential $K^A$ exists for every object $K$. If this fails, clause 1 can fail.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.products.crossed
+- cat.quotients.initial-iso
+- cat.terminal.closed-under-iso
+- cat.transpose.correspondence
+proves: cat.closed.initial
+annotations:
+  provenance:
+  - 'Written by Archē for #508.'
+requires:
+- atom: cat.transpose.correspondence
+  capability: apply
+  reason: Transposing is a bijection.
+- atom: cat.cancel.initial
+  capability: apply
+  reason: Count the arrows out of an initial object and into a terminal one.
+- atom: cat.products.crossed
+  capability: apply
+  reason: The swap is an isomorphism.
+- atom: cat.terminal.closed-under-iso
+  capability: apply
+  reason: A copy of an initial object is initial.
+- atom: cat.quotients.initial-iso
+  capability: apply
+  reason: Two initial objects are isomorphic.
+steps:
+- id: left
+  output: Transposing shows that 0 × A is initial.
+- id: right
+  output: The swap carries this to A × 0.
+  after:
+  - left
+- id: power
+  output: Transposing shows that A⁰ is terminal.
+  after:
+  - right
+- id: compare
+  output: Two terminal objects are isomorphic.
+  after:
+  - power
+lean:
+  path: lean/Arche/Lessons/Category/InitialInClosed.lean
+  declaration: Arche.Lessons.Category.InitialInClosed.initial
+  scope: "Any Cartesian closed category in any universes, any choice of products, and any exponential of A by 0. Both clauses with the isomorphisms. The reading in sets is initialSets. That exponentials are needed is cat.terminal.zero-times."

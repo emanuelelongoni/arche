@@ -60,6 +60,7 @@ import Arche.Lessons.Category.OppositeLaws
 import Arche.Lessons.Category.OppositeOfSets
 import Arche.Lessons.Category.PairCodes
 import Arche.Lessons.Category.PairingSchemes
+import Arche.Lessons.Category.PastingAndSlices
 import Arche.Lessons.Category.PointsAndProbes
 import Arche.Lessons.Category.PointwiseBijections
 import Arche.Lessons.Category.Polarity
@@ -68,6 +69,8 @@ import Arche.Lessons.Category.ProductArrows
 import Arche.Lessons.Category.ProductExamples
 import Arche.Lessons.Category.ProductSwap
 import Arche.Lessons.Category.PullbackForms
+import Arche.Lessons.Category.PullbackLaws
+import Arche.Lessons.Category.Pushouts
 import Arche.Lessons.Category.QuotientSchemes
 import Arche.Lessons.Category.Receipts
 import Arche.Lessons.Category.Recursion
@@ -76,6 +79,12 @@ import Arche.Lessons.Category.Retractions
 import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Category.ArrowLaws
 import Arche.Lessons.Category.ArrowsOnly
+import Arche.Lessons.Category.CartesianClosedLaws
+import Arche.Lessons.Category.CoreCompact
+import Arche.Lessons.Category.CountableExponentials
+import Arche.Lessons.Category.ExponentialExamples
+import Arche.Lessons.Category.FixedPoints
+import Arche.Lessons.Category.InitialInClosed
 import Arche.Lessons.Category.SeparatingTerminal
 import Arche.Lessons.Category.SetQuotients
 import Arche.Lessons.Category.SetsWithAction
@@ -90,6 +99,8 @@ import Arche.Lessons.Category.TerminalFactors
 import Arche.Lessons.Category.TerminalObjects
 import Arche.Lessons.Category.Thin
 import Arche.Lessons.Category.TotalComplex
+import Arche.Lessons.Category.Transposes
+import Arche.Lessons.Category.TradingLimits
 import Arche.Lessons.Category.UndoNatural
 import Arche.Lessons.Category.Universal
 import Arche.Lessons.Category.Yoneda

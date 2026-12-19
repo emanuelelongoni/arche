@@ -25,6 +25,12 @@ requires:
 - atom: grp.free.free-product
   capability: read
   reason: The construction starts with a free product.
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: N is the smallest normal subgroup that contains the given elements.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The pushout is the quotient of the free product by N.
 - atom: grp.homs.homomorphism
   capability: read
   reason: The arrows are homomorphisms.

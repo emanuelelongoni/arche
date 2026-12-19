@@ -44,3 +44,13 @@ steps:
   output: The equation on the diagonal follows from the one on p.
   after:
   - compare
+lean:
+  path: lean/Arche/Lessons/Category/PullbackLaws.lean
+  declaration: Arche.Lessons.Category.PullbackLaws.unique
+  scope: >-
+    For any two pullbacks of one corner in any category. The category, its objects and its arrows lie in
+    independent universes. Step 1 is pullback_iff_limit: it goes through PullbackForms.two_forms, the
+    certificate of cat.pullback.two-forms, to a limit of the corner as a diagram with three indices and
+    two edges. Step 2 is LimitCones.uniqueArrow, the certificate of cat.limits.unique. Step 3 is the
+    local lemma third. The last conjunct is the closing remark: the equation for p gives the one for q
+    only after g.

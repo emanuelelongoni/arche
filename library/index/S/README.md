@@ -28,16 +28,16 @@ python3 tools/source.py cat.cancel.mono  # an atom: see book_index in the report
 | [15. Groups in categories](chapter-15.md) | 13 | 13 | 0 | 0 | 0 | 2 of 2 | 5 of 5 | 13 of 13 | 0 of 13 | 0 |
 | [16. Quotients, pre-categorially](chapter-16.md) | 15 | 14 | 1 | 0 | 0 | 1 of 1 | 6 of 7 | 15 of 15 | 0 of 15 | 2 |
 | [17. Equalizers and co-equalizers](chapter-17.md) | 33 | 32 | 1 | 0 | 0 | 10 of 10 | 13 of 15 | 30 of 33 | 0 of 33 | 1 |
-| [18. Exponentials](chapter-18.md) | 32 | 7 | 1 | 8 | 16 | 0 of 0 | 1 of 15 | 12 of 32 | 0 of 32 | 0 |
-| [19. Cartesian closed categories](chapter-19.md) | 24 | 1 | 0 | 4 | 19 | 0 of 9 | 1 of 14 | 3 of 24 | 0 of 24 | 2 |
+| [18. Exponentials](chapter-18.md) | 32 | 29 | 2 | 0 | 1 | 0 of 0 | 14 of 15 | 27 of 32 | 0 of 32 | 0 |
+| [19. Cartesian closed categories](chapter-19.md) | 24 | 23 | 0 | 0 | 1 | 9 of 9 | 13 of 13 | 23 of 24 | 0 of 24 | 2 |
 | [20. Limits and colimits defined](chapter-20.md) | 31 | 29 | 0 | 0 | 2 | 10 of 10 | 11 of 11 | 21 of 31 | 0 of 31 | 5 |
-| [21. Pullbacks and pushouts](chapter-21.md) | 28 | 4 | 5 | 7 | 12 | 0 of 9 | 4 of 20 | 11 of 28 | 0 of 28 | 4 |
-| [22. The existence of limits](chapter-22.md) | 19 | 1 | 0 | 7 | 11 | 0 of 0 | 1 of 14 | 5 of 19 | 0 of 19 | 2 |
+| [21. Pullbacks and pushouts](chapter-21.md) | 28 | 28 | 0 | 0 | 0 | 9 of 9 | 15 of 16 | 27 of 28 | 0 of 28 | 4 |
+| [22. The existence of limits](chapter-22.md) | 19 | 2 | 0 | 7 | 10 | 0 of 0 | 2 of 14 | 6 of 19 | 0 of 19 | 2 |
 | [23. Subobjects](chapter-23.md) | 26 | 24 | 0 | 0 | 2 | 2 of 2 | 12 of 15 | 21 of 26 | 0 of 26 | 0 |
 | [24. Subobject classifiers](chapter-24.md) | 34 | 3 | 3 | 9 | 19 | 0 of 4 | 3 of 23 | 12 of 34 | 1 of 34 | 3 |
 | [25. Power objects](chapter-25.md) | 8 | 2 | 0 | 1 | 5 | 0 of 1 | 1 of 4 | 2 of 8 | 1 of 8 | 0 |
 | [26. An axiom of infinity: NNOs](chapter-26.md) | 26 | 7 | 1 | 4 | 14 | 3 of 6 | 2 of 12 | 6 of 26 | 0 of 26 | 1 |
-| **Chapters indexed** | 642 | 466 | 26 | 44 | 106 | 72 of 104 | 179 of 284 | 400 of 642 | 8 of 642 | 36 |
+| **Chapters indexed** | 642 | 535 | 22 | 25 | 60 | 90 of 104 | 216 of 279 | 452 of 642 | 8 of 642 | 36 |
 | Interlude and Chapters 27 onwards, PDF 252–528 (234–510) | not indexed |  |  |  |  |  |  |  |  |  |
 <!-- /table -->
 

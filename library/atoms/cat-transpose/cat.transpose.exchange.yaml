@@ -1,0 +1,29 @@
+id: cat.transpose.exchange
+kind: statement
+cluster: cat-transpose
+status: draft
+body: |-
+  **Theorem (exchanging the two inputs).** Let $C$ be a category with binary products. Let $A$, $B$, $K$ be objects such that $K^B$ and $K^A$ exist. Let $s \colon B \times A \to A \times B$ be the swap, and let $s^{-1} \colon A \times B \to B \times A$ be its inverse, the swap in the other direction. Then
+  $$g \mapsto (g^\flat \circ s)^\sharp \qquad \text{and} \qquad h \mapsto (h^\flat \circ s^{-1})^\sharp$$
+  are inverse to each other. They match the arrows $g \colon A \to K^B$ one to one with the arrows $h \colon B \to K^A$.
+
+  In the first rule $\flat$ belongs to $K^B$ and $\sharp$ to $K^A$. In the second rule it is the other way round.
+
+  *In sets* the rule sends $g$ to $h$ with $h(b)(a) = g(a)(b)$. A family of functions on $B$ with labels in $A$ is read as a family of functions on $A$ with labels in $B$. A table can be read by rows or by columns.
+source:
+  path: library/evidence/smith-exponentials.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #505.'
+requires:
+- atom: cat.transpose.all
+  capability: read
+  reason: It fixes the two marks.
+- atom: cat.products.crossed
+  capability: read
+  reason: It gives the swap and its inverse.
+relations:
+- relation: generalises
+  target: x.cat.exponentials.log
+  reason: There the two inputs of one table of sets are exchanged.

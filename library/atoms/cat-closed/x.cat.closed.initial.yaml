@@ -1,0 +1,47 @@
+id: x.cat.closed.initial
+kind: problem
+cluster: cat-closed
+status: draft
+body: |-
+  Let $C$ be a Cartesian closed category with an initial object $0$ and a terminal object $1$. Let $A$ be an object. Show the following. You may use that transposing is a bijection.
+
+  (a) $A \times 0 \cong 0 \cong 0 \times A$.
+
+  (b) $A^0 \cong 1$.
+
+  (c) Every arrow $f \colon A \to 0$ is an isomorphism.
+
+  (d) Every arrow $0 \to A$ is monic.
+
+  (e) There is an arrow $1 \to 0$ if and only if all objects of $C$ are isomorphic to each other.
+
+  (f) The categories of groups and of pointed sets are not Cartesian closed.
+source:
+  path: library/evidence/smith-exponentials.md
+references: []
+task:
+  level: 2
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #508.'
+requires:
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Parts (a), (b), (c) and (e) are about isomorphisms.
+- atom: cat.closed.category
+  capability: read
+  reason: It is the hypothesis on C.
+- atom: cat.transpose.correspondence
+  capability: read
+  reason: It states that transposing is a bijection.
+- atom: cat.cancel.initial
+  capability: read
+  reason: It defines initial and terminal objects.
+- atom: cat.cancel.mono
+  capability: read
+  reason: Part (d) is about monic arrows.
+- atom: cat.examples.pointed-sets
+  capability: read
+  reason: Part (f) is about pointed sets.

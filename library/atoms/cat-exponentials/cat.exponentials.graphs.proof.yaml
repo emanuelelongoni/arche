@@ -1,0 +1,47 @@
+id: cat.exponentials.graphs.proof
+kind: proof
+cluster: cat-exponentials
+status: draft
+body: |-
+  *Idea.* To find the right definition, ask what a single vertex and a single edge of $H^G$ must be. A single vertex $\bullet$ is a graph without edges. Homomorphisms $\bullet \to H^G$ have to match homomorphisms $\bullet \times G \to H$. The graph $\bullet \times G$ has the vertices of $G$ and no edges, so these are the functions $G_V \to H_V$. In the same way an edge of $H^G$ has to be a homomorphism from $I \times G$, where $I$ is a single edge from $0$ to $1$. This gives the triples $(\sigma, \theta, \tau)$. The proof below does not need this, it checks the result.
+
+  *Step 1: evaluation is a homomorphism.* Take an edge of $H^G \times G$. It is a pair of $(\sigma, \theta, \tau)$ and an edge $e \colon x \to y$ of $G$. It goes from $(\sigma, x)$ to $(\tau, y)$, by [[cat.product-examples.graphs]]. The map $ev$ sends it to $\theta(e)$, and sends its ends to $\sigma(x)$ and $\tau(y)$. By definition $\theta(e) \colon \sigma(x) \to \tau(y)$. This proves clause 1.
+
+  *Step 2: the only candidate.* Let $A$ be a graph and $f \colon A \times G \to H$ a homomorphism. Suppose that $h \colon A \to H^G$ satisfies $ev \circ (h \times 1_G) = f$. For a vertex $a$ of $A$ let $\sigma_a = h_V(a)$. The equation at the vertex $(a, x)$ says
+  $$\sigma_a(x) = f_V(a, x) .$$
+  For an edge $d \colon a \to a'$ of $A$, $h_E(d)$ is an edge from $\sigma_a$ to $\sigma_{a'}$, because $h$ is a homomorphism. So $h_E(d) = (\sigma_a, \theta_d, \sigma_{a'})$, and the equation at the edge $(d, e)$ says
+  $$\theta_d(e) = f_E(d, e) .$$
+  So $h$ is fixed by $f$.
+
+  *Step 3: the candidate is a homomorphism.* Define $\sigma_a$ and $\theta_d$ by these formulas. Let $d \colon a \to a'$ be an edge of $A$ and $e \colon x \to y$ an edge of $G$. Then $(d, e)$ is an edge of $A \times G$ from $(a, x)$ to $(a', y)$. Since $f$ is a homomorphism, $f_E(d, e)$ goes from $f_V(a, x) = \sigma_a(x)$ to $f_V(a', y) = \sigma_{a'}(y)$. So $(\sigma_a, \theta_d, \sigma_{a'})$ is an edge of $H^G$ from $\sigma_a$ to $\sigma_{a'}$. This is the decisive step. It says that $h_V(a) = \sigma_a$ and $h_E(d) = (\sigma_a, \theta_d, \sigma_{a'})$ define a homomorphism $A \to H^G$. The equations in step 2 say that $ev \circ (h \times 1_G) = f$. This proves clause 2. $\blacksquare$
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.product-examples.graphs
+proves: cat.exponentials.graphs
+annotations:
+  provenance:
+  - 'Written by Archē for #506.'
+requires:
+- atom: cat.graphs.multigraph
+  capability: apply
+  reason: Check sources and targets, and compare homomorphisms on vertices and on edges.
+- atom: cat.product-examples.graphs
+  capability: apply
+  reason: An edge of a product is a pair of edges, with the pairs of ends as its ends.
+- atom: cat.transpose.all
+  capability: apply
+  reason: Check that there is exactly one transpose.
+steps:
+- id: evaluation
+  output: Evaluation respects sources and targets.
+- id: candidate
+  output: The transpose is fixed on vertices and on edges.
+- id: homomorphism
+  output: The candidate respects sources and targets.
+  after:
+  - candidate
+lean:
+  path: lean/Arche/Lessons/Category/ExponentialExamples.lean
+  declaration: Arche.Lessons.Category.ExponentialExamples.graphs
+  scope: "Both clauses, with the transposes for graphs of any universes and the exponential in the category of graphs with vertices and edges in one universe. Loops are exactly the homomorphisms, and the example with one vertex and no edge. The idea at the start, by which the definition is found, is not certified."

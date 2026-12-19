@@ -40,7 +40,7 @@ Ticket #518.
 | `S.d91`, `S.n23.2.grp` | 218 | [Definition](../atoms/cat-subobjects/cat.subobjects.subobject.yaml), with sets and groups as examples |
 | `S.n23.2.inclusion-monic` | 217–218 | [Injections and inclusions](../atoms/cat-subobjects/cat.subobjects.inclusions.yaml) |
 | `S.n23.3.mediating`, `S.t107.1`, `S.t107.2`, `S.t107.3`, `S.t108.1` | 219–220 | [How subobjects compare](../atoms/cat-subobjects/cat.subobjects.order.yaml), parts 1 to 5 in this order |
-| `S.t109` | 221 | [Classes of subobjects of a set match its subsets](../atoms/cat-receipts/cat.receipts.image.yaml), held before as a quotation, now with a [proof](../atoms/cat-receipts/cat.receipts.image.proof.yaml) |
+| `S.t109` | 221 | [Classes of subobjects of a set match its subsets](../atoms/cat-receipts/cat.receipts.image.yaml), held before as a quotation, now with a [proof](../atoms/cat-receipts/cat.receipts.image.proof.yaml) and a [proof from subsets to classes](../atoms/cat-receipts/cat.receipts.image.proof-from-subsets.yaml), #466 |
 | `S.n23.5.singleton` | 221 | [Subobjects of a one-element set](../atoms/cat-subobjects/cat.subobjects.singleton.yaml) |
 | `S.n23.5.grp-vect` | 221 | [Subobjects of groups and of vector spaces](../atoms/cat-subobjects/cat.subobjects.subgroups-and-subspaces.yaml) |
 | `S.n23.5.top` | 221 | [Problem](../atoms/cat-subobjects/x.cat.subobjects.spaces.yaml) and [solution](../atoms/cat-subobjects/x.cat.subobjects.spaces.solution.yaml) |
@@ -53,9 +53,10 @@ Where we differ from the book:
 * The book shows in two pictures how injections and inclusions correspond. We
   state this as two rules that are inverse to each other.
 * For Theorem 109 the book goes from subsets to classes, calls it evident that
-  every class occurs, and tells classes apart by their images. We go from
-  classes to subsets. Our main step says when one injection factors through
-  another, in terms of the images. This gives the order as well.
+  every class occurs, and tells classes apart by their images. The proof under
+  #466 takes this route. It proves the evident part, and adds a last step for
+  the order. Our other proof goes from classes to subsets. Its main step says
+  when one injection factors through another, in terms of the images.
 * The book says that a singleton has more subobjects than a set can hold. We
   derive it from the theorem that no set contains every singleton.
 * It mentions groups and vector spaces without a proof. We prove that the
@@ -98,6 +99,7 @@ and scope. So do the three definitions, for their examples. The files are in
 | --- | --- |
 | #482 | [Factorisations.lean](../../lean/Arche/Lessons/Category/Factorisations.lean) |
 | #518 | [Subobjects.lean](../../lean/Arche/Lessons/Category/Subobjects.lean) |
+| #466 | [SecondProofs.lean](../../lean/Arche/Lessons/Category/SecondProofs.lean) |
 | #519 | [ImagesInCategories.lean](../../lean/Arche/Lessons/Category/ImagesInCategories.lean) |
 
 The declarations use no axioms beyond `propext`, `Classical.choice` and

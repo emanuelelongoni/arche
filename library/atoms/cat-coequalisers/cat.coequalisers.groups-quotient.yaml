@@ -1,0 +1,39 @@
+id: cat.coequalisers.groups-quotient
+kind: statement
+cluster: cat-coequalisers
+status: draft
+body: |-
+  **Theorem (a coequaliser of groups is a quotient).** Let $(Q, q)$ be a coequaliser of two homomorphisms $f, g \colon X \to Y$ in the category of groups. For $y, y' \in Y$ let $y \sim y'$ mean that $q(y) = q(y')$.
+
+  1. The relation $\sim$ is a congruence on $Y$.
+  2. The map $q$ is surjective. So $(Q, q)$ is a scheme for quotienting $Y$ by $\sim$.
+  3. The multiplication of $Q$ is the only operation $\star$ on $Q$ with $q(y) \star q(y') = q(y y')$ for all $y, y' \in Y$.
+
+  So $Q$ is the quotient group of $Y$ by $\sim$ that belongs to this scheme ([[cat.forks.scheme-group]]).
+
+  Nothing is said here about the existence of coequalisers, or about which elements $\sim$ relates. Both questions are answered in [[cat.coequalisers.groups]].
+source:
+  path: library/evidence/smith-equalisers.md
+references:
+- cat.forks.scheme-group
+- cat.coequalisers.groups
+annotations:
+  provenance:
+  - 'Written by Archē for #466.'
+requires:
+- atom: cat.coequalisers.coequaliser
+  capability: read
+  reason: The pair (Q, q) is a coequaliser in the category of groups.
+- atom: cat.forks.scheme
+  capability: read
+  reason: Clause 2 says that q is a quotient scheme.
+- atom: grp.order.well-defined-operation
+  capability: read
+  reason: It defines a congruence.
+relations:
+- relation: illuminates
+  target: cat.coequalisers.groups
+  reason: Clause 2 there says more. It names the congruence, by a normal subgroup. This theorem needs no normal subgroup.
+- relation: same-idea-as
+  target: cat.forks.scheme-coequaliser
+  reason: For sets a coequaliser is a quotient scheme for the equivalence relation that the two maps generate.

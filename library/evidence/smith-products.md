@@ -1,6 +1,6 @@
 # Products in Smith, Introducing Category Theory
 
-The atoms below close places in Chapters 2 and 11 to 15 of Peter Smith,
+The atoms below close places in Chapters 2 and 11 to 16 of Peter Smith,
 *Introducing Category Theory*, third edition 3.4a (edition code `S`). Pages
 are PDF pages. The printed numbers are 18 lower. The atoms were written for
 the tickets named here, in our own words. Each one gives this page as its
@@ -111,6 +111,8 @@ Ticket #488. Clusters [cat-pairing](../clusters/cat-pairing.json),
 | `S.n2.3.remainder-scheme` | 28 | [Remainders as a quotient scheme](../atoms/cat-forks/cat.forks.remainders.yaml) |
 | `S.n2.5.same-table` | 33 | [One table, two groups](../atoms/foundations/grp.foundations.same-table.yaml) and the [proof](../atoms/foundations/grp.foundations.same-table.proof.yaml) |
 | `S.n2.5.schemes-agree` | 33 | Part 2 of the atom on products, and part 3 of the atom on quotients |
+| `S.t9.1` | 36 | [The image is a quotient](../atoms/cat-forks/cat.forks.image-scheme.yaml) and the [proof](../atoms/cat-forks/cat.forks.image-scheme.proof.yaml), both #466. Held before as the [first isomorphism theorem](../atoms/homomorphisms/grp.homs.first-isomorphism.yaml) |
+| `S.t65` | 152 | [Two schemes for one relation](../atoms/cat-forks/cat.forks.scheme-comparison.yaml) and the [proof](../atoms/cat-forks/cat.forks.scheme-comparison.proof.yaml), both #466. Held before for [initial pairs](../atoms/cat-quotients/cat.quotients.compare-initial.yaml) |
 | `S.n12.2.grp-needs-pairing` | 118 | [Products of groups need pairs](../atoms/cat-pairing/cat.pairing.needs-pairs.yaml) |
 
 The book leaves the group laws in Definitions 4 and 7 to the reader. One
@@ -129,6 +131,10 @@ Where our argument differs from the book:
   correct.
 * Theorem 36 is proved in print by showing that the map is injective and
   surjective. We name the inverse map and check both composites.
+* For Theorem 9 and Theorem 65 the proofs under #466 follow the book. The
+  older proofs take other routes: cosets of the kernel for the first, and
+  initial objects for the second. For Theorem 65 we add that no other map of
+  any kind fits, not only no other bijection.
 * We add that every faithful coding gives a scheme on its set of values. This
   serves for both examples on PDF 110.
 * The caution about groups without a pairing scheme is words in the book. We
@@ -142,6 +148,7 @@ its declaration and scope. The files are in `lean/Arche/Lessons/Category/`.
 | Ticket | Files |
 | --- | --- |
 | #488 | [PairingSchemes.lean](../../lean/Arche/Lessons/Category/PairingSchemes.lean) and, for `cat.pairing.needs-pairs`, [GroupObjects.lean](../../lean/Arche/Lessons/Category/GroupObjects.lean) |
+| #466 | [SecondProofs.lean](../../lean/Arche/Lessons/Category/SecondProofs.lean) |
 | #494 | [ProductArrows.lean](../../lean/Arche/Lessons/Category/ProductArrows.lean) |
 | #497 | [FamilyProducts.lean](../../lean/Arche/Lessons/Category/FamilyProducts.lean) |
 | #501 | [GroupObjects.lean](../../lean/Arche/Lessons/Category/GroupObjects.lean) |

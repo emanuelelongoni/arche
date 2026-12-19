@@ -1,0 +1,54 @@
+id: cat.coequalisers.groups-quotient.proof
+kind: proof
+cluster: cat-coequalisers
+status: draft
+body: |-
+  The proof [[cat.coequalisers.groups.proof]] first constructs one coequaliser, with a normal closure, and then compares every other one with it. This proof starts from the given coequaliser and constructs nothing. It shows that being a quotient by a congruence follows from the definition alone.
+
+  *Step 1: apply the theorem on images.* The map $q$ is a homomorphism. By [[cat.forks.image-scheme]] the relation $\sim$ is a congruence on $Y$, and the image $I = q(Y)$, with the map $e \colon Y \to I$, $e(y) = q(y)$, is a scheme for quotienting $Y$ by $\sim$. The multiplication of $I$ is the only operation with $e(y) \star e(y') = e(y y')$. This proves clause 1. It speaks of $I$ only, and $Q$ might still be larger.
+
+  *Step 2: $q$ is onto.* Let $m \colon I \to Q$ be the inclusion, so $m \circ e = q$. Then
+  $$m \circ e \circ f = q \circ f = q \circ g = m \circ e \circ g .$$
+  As $m$ is injective, $e \circ f = e \circ g$. So $e$ is a cofork, and there is a homomorphism $u \colon Q \to I$ with $u \circ q = e$. Now
+  $$(m \circ u) \circ q = m \circ e = q = 1_Q \circ q .$$
+  So $m \circ u$ and $1_Q$ are two factors of the cofork $q$ through $q$ itself. There is only one such factor, hence $m \circ u = 1_Q$. This is the decisive step. Every $z \in Q$ is now $z = m(u(z))$, which is a member of $I$. So $I = Q$.
+
+  *Step 3: conclusion.* With $I = Q$ we have $e = q$, and what step 1 says about $I$ and $e$ is clauses 2 and 3. $\blacksquare$
+
+  *Our addition.* The book applies the theorem on images and then speaks of $Q$ as the quotient. Step 2 is not mentioned there. It is needed, because the theorem on images holds for every homomorphism $q$, also for one that is not onto.
+source:
+  path: library/evidence/smith-equalisers.md
+proves: cat.coequalisers.groups-quotient
+references:
+- cat.coequalisers.groups.proof
+- cat.forks.image-scheme
+annotations:
+  provenance:
+  - 'Written by Archē for #466.'
+requires:
+- atom: cat.forks.image-scheme
+  capability: apply
+  reason: The image of q is a quotient of Y by the relation of having equal values.
+- atom: cat.coequalisers.coequaliser
+  capability: apply
+  reason: The map onto the image factors through q, and q has only one factor through itself.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image is a group, and its inclusion is a homomorphism.
+steps:
+- id: image
+  output: The relation is a congruence, and the image of q is a quotient of Y by it.
+- id: onto
+  output: The image of q is all of Q.
+- id: conclusion
+  output: Q itself is the quotient.
+  after:
+  - image
+  - onto
+lean:
+  path: lean/Arche/Lessons/Category/SecondProofs.lean
+  declaration: Arche.Lessons.Category.SecondProofs.coequaliserQuotient
+  scope: >-
+    Clauses 1 to 3 for Mathlib's category of groups of one arbitrary universe. Step 1 is imageScheme applied
+    to q, and step 2 is coequaliserOnto, where both factors of q through q are compared. Step 3 is in
+    the declaration itself. No normal subgroup and no construction of a coequaliser is used.

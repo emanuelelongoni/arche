@@ -1,0 +1,43 @@
+id: cat.exponentials.preorder.proof
+kind: proof
+cluster: cat-exponentials
+status: draft
+body: |-
+  *Idea.* There is at most one arrow from one element to another. So all equations between arrows hold by themselves, and only the existence of arrows remains.
+
+  *Step 1: what an exponential means here.* By [[cat.product-examples.preorder]], $x \wedge b$ is a product of $x$ and $b$. An arrow $f \colon x \wedge b \to k$ exists exactly when $x \wedge b \preccurlyeq k$, and then there is one. An arrow $h \colon x \to e$ exists exactly when $x \preccurlyeq e$, and then there is one. The equation $ev \circ (h \times 1_b) = f$ holds whenever both sides exist, because they are arrows $x \wedge b \to k$. So (a) says:
+  $$e \wedge b \preccurlyeq k, \quad \text{and } x \wedge b \preccurlyeq k \text{ implies } x \preccurlyeq e \text{ for every } x .$$
+  The first part is the evaluation arrow. The second part is the existence of transposes. Their uniqueness is automatic. This is exactly (c), so (a) and (c) are equivalent.
+
+  *Step 2: (c) implies (b).* Let $e$ be as in (c). If $x \wedge b \preccurlyeq k$, then $x \preccurlyeq e$ by (c). Conversely let $x \preccurlyeq e$. Then $x \wedge b$ is below $x$, hence below $e$, and it is below $b$. So $x \wedge b \preccurlyeq e \wedge b \preccurlyeq k$.
+
+  *Step 3: (b) implies (c).* Put $x = e$ in (b). Since $e \preccurlyeq e$, we get $e \wedge b \preccurlyeq k$. The other half of (c) is one direction of (b). $\blacksquare$
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.product-examples.preorder
+proves: cat.exponentials.preorder
+annotations:
+  provenance:
+  - 'Written by Archē for #506.'
+requires:
+- atom: cat.order.thin
+  capability: apply
+  reason: There is at most one arrow between two elements.
+- atom: cat.product-examples.preorder
+  capability: apply
+  reason: Use greatest lower bounds as products.
+- atom: cat.transpose.all
+  capability: apply
+  reason: Translate evaluation and transposes into inequalities.
+steps:
+- id: translate
+  output: In a preorder an exponential is condition (c).
+- id: two-way
+  output: The condition (c) gives the two-way test.
+- id: back
+  output: The test at e itself gives the evaluation arrow.
+lean:
+  path: lean/Arche/Lessons/Category/ExponentialExamples.lean
+  declaration: Arche.Lessons.Category.ExponentialExamples.preorder
+  scope: "Any relation that is reflexive and transitive on a type in any universe, with one chosen greatest lower bound for every two elements. (a), (b) and (c) are equivalent, where (a) is Universal.Exponential in the thin category, for every product of the parameter with b. The example of subsets is the second part. The reading as logic is cat.exponentials.entailment."

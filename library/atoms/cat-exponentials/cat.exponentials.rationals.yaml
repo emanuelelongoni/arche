@@ -1,0 +1,20 @@
+id: cat.exponentials.rationals
+kind: statement
+cluster: cat-exponentials
+status: draft
+body: |-
+  **Theorem (the rational numbers are not core-compact).** Let $\mathbb{Q}$ be the space of rational numbers, with the topology of a subspace of the real line. If $U$ is an open set of $\mathbb{Q}$ with $U \ll \mathbb{Q}$, in the notation of [[cat.exponentials.core-compact]], then $U = \varnothing$. So $\mathbb{Q}$ is not core-compact.
+
+  By the quoted theorem [[cat.exponentials.spaces]] the space $\mathbb{Q}$ is therefore not exponentiable: there is a space $Y$ for which $Y^{\mathbb{Q}}$ does not exist in the category of topological spaces.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.exponentials.core-compact
+- cat.exponentials.spaces
+annotations:
+  provenance:
+  - 'Written by Archē for #506.'
+requires:
+- atom: cat.exponentials.core-compact
+  capability: read
+  reason: It defines the relation between open sets and core-compactness.

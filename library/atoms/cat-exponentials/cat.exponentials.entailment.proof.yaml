@@ -1,0 +1,49 @@
+id: cat.exponentials.entailment.proof
+kind: proof
+cluster: cat-exponentials
+status: draft
+body: |-
+  *Idea.* Entailment is a preorder. So we only have to check a two-way test, and this can be done in one structure at a time.
+
+  *Step 1: what to check.* By [[cat.product-examples.entailment]], $X \wedge B$ is a product of $X$ and $B$. By [[cat.exponentials.preorder]] it is enough to show for every sentence $X$:
+  $$X \wedge B \vDash K \quad \text{if and only if} \quad X \vDash (B \to K) .$$
+
+  *Step 2: from left to right.* Let $X \wedge B \vDash K$. Take a structure in which $X$ is true. If $B$ is true there, then $X \wedge B$ is true, so $K$ is true. If $B$ is not true there, nothing more is needed. In both cases $B \to K$ is true. So $X \vDash (B \to K)$.
+
+  *Step 3: from right to left.* Let $X \vDash (B \to K)$. Take a structure in which $X \wedge B$ is true. Then $X$ is true, so $B \to K$ is true. Hence $B$ is not true or $K$ is true. But $B$ is true. So $K$ is true. This is modus ponens. $\blacksquare$
+
+  *What was used about $L$.* Only the meaning of the two connectives. It does not matter how structures are built, or whether $L$ has quantifiers.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.exponentials.preorder
+- cat.product-examples.entailment
+proves: cat.exponentials.entailment
+annotations:
+  provenance:
+  - 'Written by Archē for #506.'
+requires:
+- atom: cat.exponentials.preorder
+  capability: apply
+  reason: Use the two-way test in place of the universal property.
+- atom: cat.product-examples.entailment
+  capability: apply
+  reason: Conjunctions are products.
+- atom: cat.examples.entailment
+  capability: apply
+  reason: Read entailment in each structure.
+steps:
+- id: test
+  output: An exponential is a two-way test for entailment.
+- id: drop
+  output: Dropping the assumption B.
+  after:
+  - test
+- id: ponens
+  output: Modus ponens.
+  after:
+  - test
+lean:
+  path: lean/Arche/Lessons/Category/ExponentialExamples.lean
+  declaration: Arche.Lessons.Category.ExponentialExamples.entailment
+  scope: "Any relation between structures and sentences, with the meaning of the two connectives as hypotheses. The two-way test, modus ponens, the exponential and that all exponentials exist. How sentences and structures are built is not modelled."

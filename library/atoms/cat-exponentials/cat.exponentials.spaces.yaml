@@ -1,0 +1,45 @@
+id: cat.exponentials.spaces
+kind: statement
+cluster: cat-exponentials
+status: draft
+body: |-
+  **Theorem (which spaces are exponentiable). Quoted, not proved here.** Call a topological space $X$ *exponentiable* if for every space $Y$ there is an exponential $Y^X$ in the category of topological spaces and continuous maps. Then $X$ is exponentiable if and only if it is core-compact ([[cat.exponentials.core-compact]]).
+
+  A Hausdorff space is core-compact if and only if it is locally compact. So a Hausdorff space is exponentiable if and only if it is locally compact.
+
+  *Source.* M. Escardó and R. Heckmann, *Topologies on spaces of continuous functions*, version of 9 October 2001, Theorem 5.3 and the remark after it.
+
+  *What we prove elsewhere.* If $X$ is locally compact and Hausdorff, the set of continuous maps $X \to Y$ with the compact-open topology is an exponential ([[top.exponential.trips]]). The space of rational numbers is not core-compact ([[cat.exponentials.rationals]]). So with the quoted theorem it is an example of a space that is not exponentiable.
+
+  *Why only the topology is in question.* The space with one point is terminal. By [[cat.transpose.points]] the points of $Y^X$ match the continuous maps $X \to Y$. So there is no choice for the set. What may be missing is a topology on it with the right continuous maps into it. For a given space $Y$ such a topology can exist even if $X$ is not core-compact. If $Y$ has one point, it always does ([[cat.transpose.trivial]]).
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.exponentials.core-compact
+- cat.exponentials.rationals
+- cat.transpose.points
+- cat.transpose.trivial
+- top.exponential.trips
+annotations:
+  provenance:
+  - 'Written by Archē for #506.'
+  quoted:
+  - Escardó and Heckmann, Topologies on spaces of continuous functions, 2001, Theorem 5.3. The proof is not given
+    here.
+requires:
+- atom: cat.exponentials.core-compact
+  capability: read
+  reason: It defines the condition in the theorem.
+- atom: cat.transpose.all
+  capability: read
+  reason: It says what an exponential is.
+- atom: cat.transpose.points
+  capability: apply
+  reason: The points of an exponential are the arrows.
+- atom: cat.transpose.trivial
+  capability: apply
+  reason: Exponentials of a terminal object always exist.
+relations:
+- relation: generalises
+  target: top.exponential.trips
+  reason: That statement constructs the exponential for locally compact Hausdorff spaces, without the converse.

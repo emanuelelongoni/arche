@@ -1,0 +1,39 @@
+id: cat.transpose.correspondence
+kind: statement
+cluster: cat-transpose
+status: draft
+body: |-
+  **Theorem (transposing is a bijection).** Let $C$ be a category with binary products, and let $K^B$ with $ev$ be an exponential of $K$ by $B$. Let $A$ be any object.
+
+  1. *Two round trips.* For every $f \colon A \times B \to K$ and every $g \colon A \to K^B$,
+     $$(f^\sharp)^\flat = f \qquad \text{and} \qquad (g^\flat)^\sharp = g .$$
+     So $f \mapsto f^\sharp$ is a bijection from the arrows $A \times B \to K$ to the arrows $A \to K^B$, and its inverse is $g \mapsto g^\flat$.
+  2. *Evaluation and the identity.* $(1_{K^B})^\flat = ev$ and $ev^\sharp = 1_{K^B}$.
+  3. *Changing the parameter.* For $h \colon A' \to A$, $g \colon A \to K^B$ and $f \colon A \times B \to K$,
+     $$(g \circ h)^\flat = g^\flat \circ (h \times 1_B) \qquad \text{and} \qquad (f \circ (h \times 1_B))^\sharp = f^\sharp \circ h .$$
+
+  The marks $\sharp$ and $\flat$ are those of [[cat.transpose.all]]. By clause 1, two arrows $g, g' \colon A \to K^B$ are equal as soon as $g^\flat = g'^\flat$. We use this test all the time.
+
+  *In sets*, $f^\sharp(a)(b) = f(a, b)$ and $g^\flat(a, b) = g(a)(b)$. There clause 1 says that a table can be read as the list of its rows ([[cat.exponentials.trips]]).
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.exponentials.trips
+- cat.transpose.all
+annotations:
+  provenance:
+  - 'Written by Archē for #505.'
+requires:
+- atom: cat.transpose.all
+  capability: read
+  reason: It fixes the exponential and the two marks.
+- atom: cat.recursion.reader
+  capability: read
+  reason: It states the property that defines an exponential.
+- atom: cat.pairing.times
+  capability: read
+  reason: The equations use componentwise arrows.
+relations:
+- relation: generalises
+  target: cat.exponentials.trips
+  reason: That statement is clause 1 and half of clause 2 for functions between sets.

@@ -1,0 +1,30 @@
+id: cat.closed.same-exponent
+kind: statement
+cluster: cat-closed
+status: draft
+body: |-
+  **Theorem (isomorphic exponents give isomorphic exponentials).** Let $C$ be a category with binary products. Let $j \colon B \to D$ be an isomorphism, and let $K$ be an object such that $K^B$ and $K^D$ exist, with evaluations $ev_B$ and $ev_D$. Put
+  $$u = \bigl(ev_B \circ (1 \times j^{-1})\bigr)^\sharp \colon K^B \to K^D, \qquad v = \bigl(ev_D \circ (1 \times j)\bigr)^\sharp \colon K^D \to K^B .$$
+  Then $v \circ u = 1$ and $u \circ v = 1$. So $K^B \cong K^D$.
+
+  In a Cartesian closed category all these exponentials exist. There $B \cong D$ implies $K^B \cong K^D$ for every $K$.
+
+  *In sets*, $u$ sends a function $h \colon B \to K$ to $h \circ j^{-1} \colon D \to K$, and $v$ sends $h'$ to $h' \circ j$. The inputs are renamed by $j$.
+
+  *The direction changes.* The arrow $v \colon K^D \to K^B$ is built from $j \colon B \to D$ alone. Its formula makes sense for every arrow $j$. The inverse of $j$ is needed for $u$.
+source:
+  path: library/evidence/smith-exponentials.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #507.'
+requires:
+- atom: cat.transpose.all
+  capability: read
+  reason: It fixes the marks for transposes.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The theorem is about isomorphisms.
+- atom: cat.pairing.times
+  capability: read
+  reason: The formulas use componentwise arrows.

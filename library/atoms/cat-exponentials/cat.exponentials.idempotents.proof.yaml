@@ -1,0 +1,54 @@
+id: cat.exponentials.idempotents.proof
+kind: proof
+cluster: cat-exponentials
+status: draft
+body: |-
+  *Idea.* A parameter $a$ comes together with the parameter $\alpha(a)$ to which the idempotent moves it. So one parameter gives two functions $X \to Y$: one for $a$, and one for $\alpha(a)$. These are $p$ and $q$.
+
+  *Step 1: an object and a map.* If $(p, q)$ is in $E$, then $(q, q)$ satisfies both conditions, because both become $d \circ q = q \circ e$. So $\varepsilon$ is a function $E \to E$, and $\varepsilon(\varepsilon(p, q)) = (q, q) = \varepsilon(p, q)$. The idempotent of the product $(E, \varepsilon) \times (X, e)$ sends $((p, q), x)$ to $((q, q), e(x))$, by [[cat.product-examples.idempotents]]. We have to compare
+  $$ev((q, q), e(x)) = q(e(x)) \qquad \text{and} \qquad d(ev((p, q), x)) = d(p(x)) .$$
+  They are equal by the first condition on $(p, q)$. This proves clause 1.
+
+  *Step 2: the only candidate.* Let $(A, \alpha)$ be an object of $\mathsf{M}_2$ and $f \colon A \times X \to Y$ a map, so that
+  $$f(\alpha(a), e(x)) = d(f(a, x)) \qquad \text{for all } a \text{ and } x .$$
+  For $a \in A$ let $f_a$ be the function $x \mapsto f(a, x)$. Suppose that $h \colon (A, \alpha) \to (E, \varepsilon)$ satisfies $ev(h(a), x) = f(a, x)$ for all $a$ and $x$. Write $h(a) = (p, q)$. Then $p = f_a$. Since $h$ is a map, $h(\alpha(a)) = \varepsilon(h(a)) = (q, q)$. The first entry of $h(\alpha(a))$ is $f_{\alpha(a)}$, so $q = f_{\alpha(a)}$. Hence
+  $$h(a) = (f_a, f_{\alpha(a)}) .$$
+
+  *Step 3: the candidate has values in $E$.* The displayed equation for $f$ says $q \circ e = d \circ p$ for $p = f_a$ and $q = f_{\alpha(a)}$. Use it once more with $\alpha(a)$ in place of $a$. Since $\alpha(\alpha(a)) = \alpha(a)$, it says $q \circ e = d \circ q$. So $(f_a, f_{\alpha(a)})$ is in $E$. This is the decisive step, and it uses that $\alpha$ is idempotent.
+
+  *Step 4: the candidate is a map and works.* We have $h(\alpha(a)) = (f_{\alpha(a)}, f_{\alpha(\alpha(a))}) = (f_{\alpha(a)}, f_{\alpha(a)}) = \varepsilon(h(a))$. And $ev(h(a), x) = f_a(x) = f(a, x)$. So there is exactly one transpose. This proves clause 2. $\blacksquare$
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.product-examples.idempotents
+proves: cat.exponentials.idempotents
+annotations:
+  provenance:
+  - 'Written by Archē for #506.'
+requires:
+- atom: cat.graphs.idempotent-set
+  capability: apply
+  reason: Check that functions respect the idempotents.
+- atom: cat.product-examples.idempotents
+  capability: apply
+  reason: The idempotent of a product acts on both entries.
+- atom: cat.transpose.all
+  capability: apply
+  reason: Check that there is exactly one transpose.
+steps:
+- id: object
+  output: E is an object and evaluation is a map.
+- id: candidate
+  output: The transpose of f sends a to the functions for a and for α(a).
+- id: member
+  output: This pair satisfies both conditions.
+  after:
+  - candidate
+- id: map
+  output: The candidate respects the idempotents and gives f.
+  after:
+  - member
+lean:
+  path: lean/Arche/Lessons/Category/ExponentialExamples.lean
+  declaration: Arche.Lessons.Category.ExponentialExamples.idempotents
+  scope: "Both clauses, with the transposes for sets of any universes and the exponential in the category for sets of one universe. The fixed elements are the pairs (q, q) with q a map. In the example the value of p is a bijection from E to Y that respects the idempotents, and the fixed elements give only the fixed elements of Y."

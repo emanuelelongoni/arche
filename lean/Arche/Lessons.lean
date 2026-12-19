@@ -70,6 +70,12 @@ import Arche.Lessons.Category.Retractions
 import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Category.ArrowLaws
 import Arche.Lessons.Category.ArrowsOnly
+import Arche.Lessons.Category.CartesianClosedLaws
+import Arche.Lessons.Category.CoreCompact
+import Arche.Lessons.Category.CountableExponentials
+import Arche.Lessons.Category.ExponentialExamples
+import Arche.Lessons.Category.FixedPoints
+import Arche.Lessons.Category.InitialInClosed
 import Arche.Lessons.Category.SeparatingTerminal
 import Arche.Lessons.Category.SetQuotients
 import Arche.Lessons.Category.SetsWithAction
@@ -84,6 +90,7 @@ import Arche.Lessons.Category.TerminalFactors
 import Arche.Lessons.Category.TerminalObjects
 import Arche.Lessons.Category.Thin
 import Arche.Lessons.Category.TotalComplex
+import Arche.Lessons.Category.Transposes
 import Arche.Lessons.Category.UndoNatural
 import Arche.Lessons.Category.Universal
 import Arche.Lessons.Category.Yoneda

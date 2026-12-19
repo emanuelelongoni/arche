@@ -1,0 +1,36 @@
+id: cat.closed.examples
+kind: statement
+cluster: cat-closed
+status: draft
+body: |-
+  **Theorem (examples of Cartesian closed categories).** The following categories are Cartesian closed.
+
+  1. The category $\mathsf{Set}$ of sets, and the category $\mathsf{FinSet}$ of finite sets.
+  2. The category $\mathsf{Preord}$ of preordered sets, and the category $\mathsf{Pos}$ of partially ordered sets.
+  3. The category $\mathsf{Graph}$ of directed multigraphs.
+  4. The category $\mathsf{M}_2$ of sets with an idempotent.
+  5. The category $\mathsf{Prop}_L$ of the sentences of a language $L$ under entailment, if $L$ has at least one sentence and has $\wedge$ and $\to$ with their usual meaning, as in [[cat.exponentials.entailment]].
+  6. Every degenerate category ([[cat.closed.degenerate]]), and in particular the category with one object and one arrow.
+
+  *Not on the list.* Groups and pointed sets have all finite products, but they are not Cartesian closed ([[cat.closed.null-object]]). Countable sets have all finite products and not all exponentials ([[cat.exponentials.countable]]). Topological spaces also lack some exponentials. This rests on a theorem that we quote and do not prove ([[cat.exponentials.spaces]]).
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.closed.degenerate
+- cat.closed.null-object
+- cat.exponentials.countable
+- cat.exponentials.entailment
+- cat.exponentials.spaces
+annotations:
+  provenance:
+  - 'Written by Archē for #507.'
+requires:
+- atom: cat.closed.category
+  capability: read
+  reason: It says what has to be checked.
+- atom: cat.closed.degenerate
+  capability: read
+  reason: It describes the categories in clause 6.
+- atom: cat.exponentials.entailment
+  capability: read
+  reason: It says what is asked of the language in clause 5.

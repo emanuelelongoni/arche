@@ -1,0 +1,79 @@
+id: x.top.homotopy.cylinder.solution
+kind: solution
+cluster: top-homotopy
+status: draft
+solves: x.top.homotopy.cylinder
+body: |-
+  *Idea.* Going from $X$ into the cylinder and back changes nothing. Going from the cylinder to $X$ and back moves every point along its own segment $\lbrace x \rbrace \times I$ to one end. The first coordinate never changes, so the only thing to undo is a motion inside $I$, and a straight line in $I$ undoes it. One map $s$ serves as homotopy inverse for both ends.
+
+  *Step 1: the three maps are continuous.* The map $s$ is a projection of the product. The coordinates of $d_0$ are the identity of $X$ and the constant $0$, and those of $d_1$ are the identity and the constant $1$. A map into a product is continuous when its coordinates are, so $d_0$ and $d_1$ are continuous.
+
+  *Step 2: the composites on $X$ are identities.* For $x \in X$ we have $s(d_0(x)) = s(x, 0) = x$ and $s(d_1(x)) = s(x, 1) = x$. So $s \circ d_0 = \mathrm{id}_X = s \circ d_1$ exactly. The projection $K(x, u) = x$ is continuous and equals $\mathrm{id}_X$ at both times $u = 0$ and $u = 1$, so it is a homotopy from each of these composites to $\mathrm{id}_X$.
+
+  *Step 3: from the end $0$ to the identity.* On the cylinder, $d_0(s(x,t)) = (x, 0)$. Put
+  $$H_0 : (X \times I) \times I \to X \times I, \qquad H_0\bigl((x, t), u\bigr) = (x, ut) .$$
+  - *Values.* Since $0 \le u \le 1$ and $0 \le t \le 1$, also $0 \le ut \le 1$. So $(x, ut)$ lies in the cylinder.
+  - *Continuity.* The first coordinate is a composite of projections. The second is the product of the two continuous real functions $u$ and $t$, so it is continuous into $\mathbb R$, and its values lie in $I$, so it is continuous into $I$.
+  - *Boundary.* $H_0((x,t),0) = (x, 0) = d_0(s(x,t))$ and $H_0((x,t),1) = (x, t)$.
+
+  So $H_0$ is a homotopy from $d_0 \circ s$ to $\mathrm{id}_{X \times I}$.
+
+  *Step 4: from the end $1$ to the identity.* Now $d_1(s(x,t)) = (x, 1)$. The distance from $t$ to the end $1$ is $1 - t$, and this is what we scale by $u$:
+  $$H_1 : (X \times I) \times I \to X \times I, \qquad H_1\bigl((x, t), u\bigr) = \bigl(x,\; 1 - u(1 - t)\bigr) .$$
+  - *Values.* Both $u$ and $1 - t$ lie in $[0,1]$, hence so does $u(1-t)$, and so does $1 - u(1-t)$.
+  - *Continuity.* As in step 3, the first coordinate is a composite of projections. The second is built from $u$ and $t$ by subtraction and multiplication, and its values lie in $I$.
+  - *Boundary.* $H_1((x,t),0) = (x, 1) = d_1(s(x,t))$ and $H_1((x,t),1) = (x, 1 - (1 - t)) = (x, t)$.
+
+  So $H_1$ is a homotopy from $d_1 \circ s$ to $\mathrm{id}_{X \times I}$.
+
+  *Step 5: read off the three equivalences.* By steps 2 and 3, $s \circ d_0 \simeq \mathrm{id}_X$ and $d_0 \circ s \simeq \mathrm{id}_{X \times I}$. So $d_0$ is a homotopy equivalence with homotopy inverse $s$. By steps 2 and 4 the same holds for $d_1$, again with homotopy inverse $s$. The two conditions for $d_0$ and $s$ are also the two conditions for $s$ and $d_0$. So $s$ is a homotopy equivalence, with homotopy inverse $d_0$, and in the same way $d_1$ is another homotopy inverse of $s$. $\blacksquare$
+
+  *Where the hypotheses enter.* Nothing about $X$ is used except that it is a topological space, because $H_0$ and $H_1$ leave the first coordinate alone. What matters is that $I$ is a segment of real numbers: the point between $t$ and an end at proportion $u$ is again in $I$, and it depends continuously on $t$ and $u$ together. If $X$ is empty then so is the cylinder, and all the maps above are the empty map.
+source:
+  path: library/sources/B.x6.1.json
+  part: intact.solution
+references:
+- arche.cylinder.two-ends
+- B.x6.1.top-end
+- B.x6.1.scaling
+- B.x6.1.free-paths
+requires:
+- atom: top.homotopy.equivalence
+  capability: apply
+  reason: Check the two boundary equations of each homotopy and then the two conditions for each map.
+- atom: top.limits.continuity
+  capability: apply
+  reason: Identity maps, constant maps and composites of continuous maps are continuous, by inverse images of open
+    sets.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: The projections are continuous, and a map into the cylinder is continuous when both its coordinates are.
+- atom: top.limits.quoted-subspace
+  capability: apply
+  reason: In steps 3 and 4 the second coordinate is continuous into the reals with values in I, so it is continuous
+    into I.
+- atom: top.loops.interval
+  capability: apply
+  reason: Use continuity of addition and multiplication of real numbers for the functions ut and 1 − u(1 − t).
+steps:
+- id: maps
+  output: The maps d₀, d₁ and s are continuous.
+- id: retract
+  output: s ∘ d₀ and s ∘ d₁ are the identity of X, and the projection K is a homotopy from each to the identity.
+  after:
+  - maps
+- id: lower
+  output: H₀((x,t),u) = (x, ut) is a homotopy from d₀ ∘ s to the identity of the cylinder.
+  after:
+  - maps
+- id: upper
+  output: H₁((x,t),u) = (x, 1 − u(1 − t)) is a homotopy from d₁ ∘ s to the identity of the cylinder.
+  after:
+  - maps
+- id: conclude
+  output: d₀ and d₁ are homotopy equivalences with homotopy inverse s, and s is one with homotopy inverse d₀, and
+    also with d₁.
+  after:
+  - retract
+  - lower
+  - upper

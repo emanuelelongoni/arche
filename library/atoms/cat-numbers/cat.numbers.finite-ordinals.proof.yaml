@@ -15,9 +15,7 @@ body: |-
 
   *Step 5: the classifier.* $\mathsf{FinOrd}$ is a full subcategory of the category of sets. It contains the one-element set $1 = \lbrace 0 \rbrace$ and the two-element set $2 = \lbrace 0, 1 \rbrace$. Read $0$ in $1$ as $\ast$, and $1$ and $0$ in $2$ as $\mathsf{yes}$ and $\mathsf{no}$. Then [[cat.classifiers.some-sets]], clause 2, gives clause 3. For clause 4, the empty set is initial among all sets, and it is an object of both categories. There are two arrows $1 \to 2$, so the categories are not degenerate.
 
-  *Step 6: finitely many points.* Let $C$ be as in clause 6, and suppose that $(N, z, s)$ were a natural numbers object. Some object has two different points, so $s \circ z \ne z$ by [[cat.numbers.trivial]], clause 2. By [[cat.numbers.infinite]], clause 2, the numerals are infinitely many different points of $N$. But $N$ has only finitely many. So there is no natural numbers object. This is the decisive step.
-
-  *Step 7: finite sets have none.* A set with $k$ elements has $k$ points ([[cat.points.sets]]), and $\lbrace 0, 1 \rbrace$ has two. So clause 6 applies to $\mathsf{FinSet}$ and to $\mathsf{FinOrd}$. $\blacksquare$
+  *Step 6: no natural numbers object.* A set with $k$ elements has $k$ points ([[cat.points.sets]]), so every object of the two categories has only finitely many. The set $\lbrace 0, 1 \rbrace$ has two. By [[cat.numbers.finitely-many-points]] neither category has a natural numbers object. This proves clause 5. $\blacksquare$
 source:
   path: library/evidence/smith-numbers.md
 references:
@@ -28,8 +26,7 @@ references:
 - cat.forks.coequaliser
 - cat.limits.copy
 - cat.limits.dual
-- cat.numbers.infinite
-- cat.numbers.trivial
+- cat.numbers.finitely-many-points
 - cat.points.sets
 - cat.product-examples.disjoint-union
 proves: cat.numbers.finite-ordinals
@@ -61,12 +58,9 @@ requires:
 - atom: cat.limits.dual
   capability: apply
   reason: The same for colimits.
-- atom: cat.numbers.trivial
+- atom: cat.numbers.finitely-many-points
   capability: apply
-  reason: Two points of one object exclude a trivial natural numbers object.
-- atom: cat.numbers.infinite
-  capability: apply
-  reason: The numerals are all different.
+  reason: Finitely many points in every object leave no natural numbers object.
 - atom: cat.points.sets
   capability: apply
   reason: The points of a set match its members.
@@ -88,13 +82,9 @@ steps:
   output: The ordinal 2 has the two values.
   after:
   - sets
-- id: points
-  output: Numerals would be infinitely many points.
 - id: none
-  output: Finite sets have finitely many points.
-  after:
-  - points
+  output: Finite sets have finitely many points, so there is no natural numbers object.
 lean:
   path: lean/Arche/Lessons/Category/FiniteOrdinals.lean
   declaration: Arche.Lessons.Category.FiniteOrdinals.finiteOrdinals
-  scope: "All six clauses, for finite sets of any universe and for the finite ordinals, where the ordinal n is the type Fin n. Finite shapes lie in any two universes, and any terminal object may be used in clause 5. The renaming steps are proved for every full subcategory that contains a copy of each object. The last paragraph of the statement follows from the examples in NumbersObjects.nonTrivialExamples and NumbersObjects.trivialExamples."
+  scope: "All five clauses, for finite sets of any universe and for the finite ordinals, where the ordinal n is the type Fin n. Finite shapes lie in any two universes, and any terminal object may be used in clause 5. The renaming steps are proved for every full subcategory that contains a copy of each object. Step 6 uses finitelyManyPoints, the certificate of cat.numbers.finitely-many-points."

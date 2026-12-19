@@ -13,7 +13,8 @@ Ticket #492. Cluster [cat-ends-examples](../clusters/cat-ends-examples.json).
 | Unit | PDF | Atoms |
 |---|---|---|
 | `S.n10.1.pos`, `S.n10.1.m2`, `S.n10.1.top` | 100, 101, 101 | [Ordered sets, spaces and sets with an idempotent](../atoms/cat-ends-examples/cat.ends-examples.structured-sets.yaml) and the [proof](../atoms/cat-ends-examples/cat.ends-examples.structured-sets.proof.yaml) |
-| `S.n10.1.preorder`, `S.n10.3.no-elements`, `S.n10.1.prop` | 100, 103, 101 | [Least and greatest objects](../atoms/cat-ends-examples/cat.ends-examples.preorder.yaml), clauses 1 and 4, clause 2, and clause 5, with the [proof](../atoms/cat-ends-examples/cat.ends-examples.preorder.proof.yaml) |
+| `S.n10.1.preorder`, `S.n10.3.no-elements` | 100, 103 | [Least and greatest objects](../atoms/cat-ends-examples/cat.ends-examples.preorder.yaml), clauses 1 and 4, and clause 2, with the [proof](../atoms/cat-ends-examples/cat.ends-examples.preorder.proof.yaml) |
+| `S.n10.1.prop` | 101 | [Contradictions and tautologies](../atoms/cat-ends-examples/cat.ends-examples.sentences.yaml) and the [proof](../atoms/cat-ends-examples/cat.ends-examples.sentences.proof.yaml) |
 | `S.n10.1.pointed-sets`, `S.n10.1.rel`, `S.n10.1.pfn` | 100, 101, 101 | [Three categories with a null object](../atoms/cat-ends-examples/cat.ends-examples.null-objects.yaml), clauses 1, 2 and 3, with the [proof](../atoms/cat-ends-examples/cat.ends-examples.null-objects.proof.yaml) |
 | `S.n10.1.grp` | 101 | [The one-element groups](../atoms/cat-terminal/cat.terminal.trivial-group.yaml), written with ticket #491 |
 | `S.n10.1.ring`, `S.n10.1.bool` | 101 | [Rings and Boolean algebras](../atoms/cat-ends-examples/cat.ends-examples.algebras.yaml), clauses 1 and 2, and clauses 3 and 4, with the [proof](../atoms/cat-ends-examples/cat.ends-examples.algebras.proof.yaml) |
@@ -69,3 +70,16 @@ Where our argument differs from the book:
   category.
 * For sets with an idempotent the book says that the idempotent must map the
   agreement set into itself if its cube of maps is to commute (PDF 161). This is right, because the faces of the cube on the right say that both maps commute with the idempotents. The book does not write out the equations. Step 1 of our proof does, for every element of the set.
+
+## Lean certificates
+
+Every proof, solution and witness written for this page has a `lean:` block with
+its declaration and scope. The files are in `lean/Arche/Lessons/Category/`.
+
+| Ticket | Files |
+| --- | --- |
+| #492 | [EndsExamples.lean](../../lean/Arche/Lessons/Category/EndsExamples.lean) |
+| #503 | [EqualiserExamples.lean](../../lean/Arche/Lessons/Category/EqualiserExamples.lean) |
+
+The declarations use no axioms beyond `propext`, `Classical.choice` and
+`Quot.sound`.

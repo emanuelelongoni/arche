@@ -92,3 +92,17 @@ Where our argument differs from the book:
 
 The examples on groups and spaces in §12.2 and §12.7 have atoms elsewhere, and
 are not part of this ticket.
+
+## Lean certificates
+
+Every proof, solution and witness written for this page has a `lean:` block with
+its declaration and scope. The files are in `lean/Arche/Lessons/Category/`.
+
+| Ticket | Files |
+| --- | --- |
+| #485 | [SliceCategories.lean](../../lean/Arche/Lessons/Category/SliceCategories.lean) |
+| #490 | [OppositeOfSets.lean](../../lean/Arche/Lessons/Category/OppositeOfSets.lean) |
+| #498 | [ProductExamples.lean](../../lean/Arche/Lessons/Category/ProductExamples.lean) |
+
+The declarations use no axioms beyond `propext`, `Classical.choice` and
+`Quot.sound`.

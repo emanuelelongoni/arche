@@ -253,14 +253,14 @@ macro_rules
       (rcases $p:ident with _ | ⟨q, e⟩ <;> try (cases e <;> list_paths q)))
 
 /-- Four nodes and five edges: the path `f`, `g`, `h` and the chords `u`, `v`. -/
-inductive FourNode | a | b | c | d
-inductive FourEdge : FourNode → FourNode → Type
-  | f : FourEdge .a .b | g : FourEdge .b .c | h : FourEdge .c .d
-  | u : FourEdge .a .c | v : FourEdge .b .d
-instance : Quiver FourNode := ⟨FourEdge⟩
+inductive ChordNode | a | b | c | d
+inductive ChordEdge : ChordNode → ChordNode → Type
+  | f : ChordEdge .a .b | g : ChordEdge .b .c | h : ChordEdge .c .d
+  | u : ChordEdge .a .c | v : ChordEdge .b .d
+instance : Quiver ChordNode := ⟨ChordEdge⟩
 
 def fourDrawing {A B E F : C} (f : A ⟶ B) (g : B ⟶ E) (h : E ⟶ F) (u : A ⟶ E) (v : B ⟶ F) :
-    Diagram FourNode C where
+    Diagram ChordNode C where
   obj | .a => A | .b => B | .c => E | .d => F
   map | .f => f | .g => g | .h => h | .u => u | .v => v
 
@@ -312,12 +312,12 @@ theorem pasting :
       (f ≫ g) ≫ h = j ≫ (k ≫ l) ∧ Commutes (sixDrawing f g k l j c h)) ∧
     (∀ {A B : C} (f : A ⟶ B), 𝟙 A ≫ f = f ∧ f ≫ 𝟙 B = f ∧
       Commutes (fourDrawing (𝟙 A) f (𝟙 B) f f) ∧
-      ∀ p : Path FourNode.a FourNode.d, composite (fourDrawing (𝟙 A) f (𝟙 B) f f) p = f) := by
+      ∀ p : Path ChordNode.a ChordNode.d, composite (fourDrawing (𝟙 A) f (𝟙 B) f f) p = f) := by
   refine ⟨fun h₁ h₂ => ⟨pasteTriangles h₁ h₂, (fourCommutes h₁ h₂).commutes⟩,
     fun l r => ⟨(pasteSquares l r).2, (sixCommutes l r).commutes⟩, fun {A B} f => ?_⟩
   have all := fourCommutes (Category.id_comp f) (Category.comp_id f)
   refine ⟨Category.id_comp f, Category.comp_id f, all.commutes, fun p => ?_⟩
-  refine (all _ _ p (.cons (.cons .nil FourEdge.u) FourEdge.h)).trans ?_
+  refine (all _ _ p (.cons (.cons .nil ChordEdge.u) ChordEdge.h)).trans ?_
   exact (congrArg (· ≫ 𝟙 B) (Category.id_comp f)).trans (Category.comp_id f)
 
 /-! ### cat.diagrams.polygons -/

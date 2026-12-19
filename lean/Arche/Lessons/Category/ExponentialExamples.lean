@@ -365,15 +365,6 @@ end Ordered
 
 section Graphs
 
-/-- Homomorphisms with equal components are equal, for graphs of any universes. -/
-theorem homEq {G : Graph.{u, w}} {H : Graph.{u', w'}} {f g : Hom G H} (hV : f.onV = g.onV)
-    (hE : f.onE = g.onE) : f = g := by
-  obtain ⟨fV, fE, _, _⟩ := f
-  obtain ⟨gV, gE, _, _⟩ := g
-  obtain rfl : fV = gV := hV
-  obtain rfl : fE = gE := hE
-  rfl
-
 /-- cat.exponentials.graphs. An edge is a triple `(σ, θ, τ)`. -/
 def expGraph (G : Graph.{u, w}) (H : Graph.{u', w'}) : Graph.{max u u', max u u' w w'} where
   V := G.V → H.V
@@ -402,7 +393,7 @@ theorem graph_transpose (A : Graph.{v, t}) (G : Graph.{u, w}) (H : Graph.{u', w'
   -- Step 2. The only candidate.
   rintro k ⟨onV, onE⟩
   have vertices : k.onV = fun a x => f.onV (a, x) := funext fun a => funext (onV a)
-  refine homEq vertices (funext fun d => Subtype.ext (Prod.ext ?_ (Prod.ext ?_ ?_)))
+  refine Hom.eq vertices (funext fun d => Subtype.ext (Prod.ext ?_ (Prod.ext ?_ ?_)))
   · exact (congrFun k.source d).trans (congrFun vertices (A.s d))
   · exact funext (onE d)
   · exact (congrFun k.target d).trans (congrFun vertices (A.t d))
@@ -457,7 +448,7 @@ theorem graphs :
     obtain rfl : σ = τ := same
     refine ⟨⟨σ, θ, funext fun e => (h e).1, funext fun e => (h e).2⟩, rfl, fun φ hφ => ?_⟩
     have whole := congrArg Subtype.val hφ
-    exact homEq (congrArg Prod.fst whole) (congrArg (fun p => p.2.1) whole)
+    exact Hom.eq (congrArg Prod.fst whole) (congrArg (fun p => p.2.1) whole)
   · intro σ τ
     refine ⟨⟨(σ, fun e => e.elim, τ), fun e => e.elim⟩, ⟨rfl, rfl⟩, ?_⟩
     rintro ⟨⟨σ', θ, τ'⟩, h⟩ ⟨rfl, rfl⟩

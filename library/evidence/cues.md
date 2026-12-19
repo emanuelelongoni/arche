@@ -83,9 +83,7 @@ proof by transport of a square.
 
 * [216–219 (198–201)](../sources/S.p216-219.triangles.json).
   Use Definitions 91–92 and the inverse direction of Theorem 107(3)
-  in Set. Keep `M022/S.p216-219/order/factorisation` for the
-  opening two questions and the argument against a preferred inclusion.
-  The image comparison, examples, the mediator’s monicity and uniqueness,
+  in Set. The place `M022/S.p216-219/order/factorisation`, the image comparison, examples, the mediator’s monicity and uniqueness,
   both relation laws and the full categorical biconditional are covered
   since #518 by the atoms of [smith-subobjects.md](smith-subobjects.md).
 * **220–223 (202–205)**. Theorem 108 (2) is covered
@@ -97,15 +95,16 @@ proof by transport of a square.
   Preserve the alternate conventions for subobjects. Definition 94 and
   Theorem 111 are drafted in [the pullback as a meet](../atoms/cat-receipts/cat.receipts.meet.yaml),
   and Theorem 110 in [the meet of classes](../atoms/cat-receipts/cat.receipts.meet-classes.yaml)
-  (#363, [map](../sources/S.p220-223.meet.json)). Smith’s route to 110
-  through the uniqueness of pullbacks remains.
+  (#363, [map](../sources/S.p220-223.meet.json)). Our proof of 110 takes
+  another route than Smith’s, which goes through the uniqueness of pullbacks.
 * [224–227 (206–209)](../sources/S.p224-227.classifier.json).
   The row rule, Definition 95 and only the first assertion of 112
   are used in Set. The question on 226 about a strict superset, the
   three arguments of 112 for any category and Definition 96 are covered
   since #520 and #521 by the atoms of
   [smith-classifiers.md](smith-classifiers.md). The footnote on 227
-  about where classes of subobjects are to be found remains.
+  says that arrows into the classifier can stand for classes of subobjects.
+  That they match is [Theorem 112](../atoms/cat-classifiers/cat.classifiers.matching.yaml).
   §24.1’s fork argument with the change of diagram is now
   [a second proof](../atoms/cat-cues/cat.cues.classifier.proof-equaliser.yaml)
   of the Set case, under #357.
@@ -127,9 +126,10 @@ proof by transport of a square.
   exponentials that the book omits, are covered since #524 by the atoms
   of [smith-classifiers.md](smith-classifiers.md).
 
-All seven surveys remain open under #185, including the diagrams,
-informal questions, notes, missing arguments, practice and review.
-Reconcile claims and current results before commissioning a successor.
+The claims, examples and reader questions of these pages that the
+[index of Chapters 1 to 26](../index/S/README.md) lists are held by atoms
+since issue #466. The surveys under #185 of diagrams, notes and practice, and the
+independent review, are not recorded as done.
 
 ## Reproduce
 

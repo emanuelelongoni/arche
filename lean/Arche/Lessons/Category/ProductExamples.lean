@@ -415,14 +415,10 @@ end Sets
 
 section FiniteOrdinals
 
-/-- cat.examples.finite-sets. The object `n` of `FinOrd`. -/
-def FinOrd : Type := ℕ
-
-instance : Category.{0} FinOrd := (cat (finite_sets.{0, 0}.1 ℕ Fin)).toCategory
+open IsomorphismRules (FinOrd)
 
 /-- A function between finite ordinals, as an arrow. -/
-def arrow {m n : ℕ} (f : Fin m → Fin n) : (show FinOrd from m) ⟶ (show FinOrd from n) :=
-  (⟨f, trivial⟩ : Arrow (U := Fin) (fun _ _ _ => True) m n)
+def arrow {m n : ℕ} (f : Fin m → Fin n) : (⟨m⟩ : FinOrd) ⟶ ⟨n⟩ := f
 
 /-- cat.product-examples.finite-ordinals, part 1. The numbers below `m`, and `m + j` for `j < n`. -/
 def first (m n : ℕ) (i : Fin m) : Fin (m + n) := ⟨i.1, by omega⟩
@@ -491,37 +487,36 @@ theorem mul_function (m n : ℕ) {S : Type w} (a : S → Fin m) (b : S → Fin n
   exact funext fun x => Fin.ext (rows m n (w x).1 (w x).2).1.2.2
 
 /-- cat.product-examples.finite-ordinals.proof step 4. Count the arrows from `1`. -/
-theorem only_product (m n s : ℕ) (p₁ : (show FinOrd from s) ⟶ (show FinOrd from m))
-    (p₂ : (show FinOrd from s) ⟶ (show FinOrd from n)) (h : Binary p₁ p₂) : s = m * n := by
+theorem only_product (m n s : ℕ) (p₁ : (⟨s⟩ : FinOrd) ⟶ (⟨m⟩ : FinOrd))
+    (p₂ : (⟨s⟩ : FinOrd) ⟶ (⟨n⟩ : FinOrd)) (h : Binary p₁ p₂) : s = m * n := by
   let test : (Fin 1 → Fin s) → (Fin 1 → Fin m) × (Fin 1 → Fin n) :=
-    fun u => (Arrow.fn p₁ ∘ u, Arrow.fn p₂ ∘ u)
+    fun u => ((p₁ : Fin s → Fin m) ∘ u, (p₂ : Fin s → Fin n) ∘ u)
   have matched : Function.Bijective test := by
     constructor
     · intro u u' e
       have same := sameReadings h (arrow u) (arrow u')
-        (Arrow.eq (congrFun (congrArg Prod.fst e))) (Arrow.eq (congrFun (congrArg Prod.snd e)))
-      exact congrArg Arrow.fn same
+        (congrArg Prod.fst e) (congrArg Prod.snd e)
+      exact same
     · rintro ⟨a, b⟩
-      obtain ⟨u, ⟨one, two⟩, _⟩ := h (show FinOrd from (1 : ℕ)) (arrow a) (arrow b)
-      exact ⟨Arrow.fn u, Prod.ext (congrArg Arrow.fn one) (congrArg Arrow.fn two)⟩
+      obtain ⟨u, ⟨one, two⟩, _⟩ := h (⟨1⟩ : FinOrd) (arrow a) (arrow b)
+      exact ⟨u, Prod.ext one two⟩
   have count := Fintype.card_of_bijective matched
   simpa using count
 
 /-- cat.product-examples.finite-ordinals.proof step 5. Count the arrows to `2`. -/
-theorem only_coproduct (m n s : ℕ) (i₁ : (show FinOrd from m) ⟶ (show FinOrd from s))
-    (i₂ : (show FinOrd from n) ⟶ (show FinOrd from s)) (h : Coproduct i₁ i₂) : s = m + n := by
+theorem only_coproduct (m n s : ℕ) (i₁ : (⟨m⟩ : FinOrd) ⟶ (⟨s⟩ : FinOrd))
+    (i₂ : (⟨n⟩ : FinOrd) ⟶ (⟨s⟩ : FinOrd)) (h : Coproduct i₁ i₂) : s = m + n := by
   let test : (Fin s → Fin 2) → (Fin m → Fin 2) × (Fin n → Fin 2) :=
-    fun u => (u ∘ Arrow.fn i₁, u ∘ Arrow.fn i₂)
+    fun u => (u ∘ (i₁ : Fin m → Fin s), u ∘ (i₂ : Fin n → Fin s))
   have matched : Function.Bijective test := by
     constructor
     · intro u u' e
-      have same := (h (show FinOrd from (2 : ℕ)) (i₁ ≫ arrow u) (i₂ ≫ arrow u)).unique (y₁ := arrow u)
-        (y₂ := arrow u') ⟨rfl, rfl⟩ ⟨Arrow.eq (congrFun (congrArg Prod.fst e).symm),
-          Arrow.eq (congrFun (congrArg Prod.snd e).symm)⟩
-      exact congrArg Arrow.fn same
+      have same := (h (⟨2⟩ : FinOrd) (i₁ ≫ arrow u) (i₂ ≫ arrow u)).unique (y₁ := arrow u)
+        (y₂ := arrow u') ⟨rfl, rfl⟩ ⟨(congrArg Prod.fst e).symm, (congrArg Prod.snd e).symm⟩
+      exact same
     · rintro ⟨a, b⟩
-      obtain ⟨u, ⟨one, two⟩, _⟩ := h (show FinOrd from (2 : ℕ)) (arrow a) (arrow b)
-      exact ⟨Arrow.fn u, Prod.ext (congrArg Arrow.fn one) (congrArg Arrow.fn two)⟩
+      obtain ⟨u, ⟨one, two⟩, _⟩ := h (⟨2⟩ : FinOrd) (arrow a) (arrow b)
+      exact ⟨u, Prod.ext one two⟩
   have count := Fintype.card_of_bijective matched
   have powers : 2 ^ s = 2 ^ (m + n) := by
     rw [pow_add]
@@ -544,25 +539,21 @@ theorem finite_ordinals :
     (∀ m n k : ℕ, k < m * n → ∃! ij : ℕ × ℕ, (ij.1 < m ∧ ij.2 < n) ∧ k = ij.1 * n + ij.2) ∧
     (∀ m n : ℕ, (∀ k, k.1 = (row m n k).1 * n + (place m n k).1) ∧
       Binary (arrow (row m n)) (arrow (place m n))) ∧
-    (∀ (m n s : ℕ) (i₁ : (show FinOrd from m) ⟶ (show FinOrd from s))
-      (i₂ : (show FinOrd from n) ⟶ (show FinOrd from s)), Coproduct i₁ i₂ → s = m + n) ∧
-    (∀ (m n s : ℕ) (p₁ : (show FinOrd from s) ⟶ (show FinOrd from m))
-      (p₂ : (show FinOrd from s) ⟶ (show FinOrd from n)), Binary p₁ p₂ → s = m * n) ∧
+    (∀ (m n s : ℕ) (i₁ : (⟨m⟩ : FinOrd) ⟶ (⟨s⟩ : FinOrd))
+      (i₂ : (⟨n⟩ : FinOrd) ⟶ (⟨s⟩ : FinOrd)), Coproduct i₁ i₂ → s = m + n) ∧
+    (∀ (m n s : ℕ) (p₁ : (⟨s⟩ : FinOrd) ⟶ (⟨m⟩ : FinOrd))
+      (p₂ : (⟨s⟩ : FinOrd) ⟶ (⟨n⟩ : FinOrd)), Binary p₁ p₂ → s = m * n) ∧
     (∀ m n : ℕ, Binary (arrow (first m n)).op (arrow (second m n)).op) ∧
     ((∀ k, row 2 3 k = ![0, 0, 0, 1, 1, 1] k) ∧ ∀ k, place 2 3 k = ![0, 1, 2, 0, 1, 2] k) ∧
     ((∀ a b c : ℕ, a * (b + c) = a * b + a * c) ∧ 1 + 1 * 1 = 2 ∧ (1 + 1) * (1 + 1) = 4) := by
   have sums (m n : ℕ) : Coproduct (arrow (first m n)) (arrow (second m n)) :=
-    coproduct_of _ _ _ fun S f g _ _ => by
-      obtain ⟨v, hv, only⟩ := add_function m n f g
-      exact ⟨v, ⟨trivial, hv⟩, fun w hw => only w hw.2⟩
+    fun _ f g => add_function m n f g
   refine ⟨sums, fun m n k hk => ?_, fun m n => ⟨fun k => (rows m n k.1 k.2).1.2.2, ?_⟩, only_coproduct,
     only_product, fun m n => coproduct_op (sums m n), ⟨by decide, by decide⟩, Nat.mul_add, rfl, rfl⟩
   · obtain ⟨⟨hi, hj, e⟩, only⟩ := rows m n k hk
     exact ⟨(k / n, k % n), ⟨⟨hi, hj⟩, e⟩, fun ij h =>
       Prod.ext (only _ _ h.1.2 h.2).1 (only _ _ h.1.2 h.2).2⟩
-  · exact binary_of _ _ _ fun S a b _ _ => by
-      obtain ⟨u, hu, only⟩ := mul_function m n a b
-      exact ⟨u, ⟨trivial, hu⟩, fun w hw => only w hw.2⟩
+  · exact fun _ a b => mul_function m n a b
 
 end FiniteOrdinals
 

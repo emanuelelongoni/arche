@@ -209,14 +209,17 @@
       "about": "If $(E,e)$ is an equalizer and $e\\circ u=e$, then $u=1_E$.",
       "status": "stronger",
       "atoms": [
-        "cat.pullback.cancel"
+        "cat.pullback.cancel",
+        "cat.equalisers.unique"
       ],
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "cat.pullback.cancel.proof"
-        ]
-      }
+          "cat.equalisers.unique.proof"
+        ],
+        "note": "Step 1. Both u and the identity factor e through itself, and there is only one factor."
+      },
+      "note": "An equaliser is monic, so it can be cancelled in e∘u = e∘1. The claim itself is step 1 of the proof that equalisers are unique."
     },
     {
       "id": "S.d69",

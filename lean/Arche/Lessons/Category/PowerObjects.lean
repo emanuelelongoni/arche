@@ -351,7 +351,7 @@ variable {C : Type u} [Category.{v} C]
 
 /-- A finitely complete category has all pullbacks. Its finite shapes may lie in any two universes. -/
 theorem hasPullbacks (h : FinitelyComplete.{v, u, w, t} C) : TradingLimits.HasPullbacks C :=
-  fun f g => (smallShapes h).2.2.2 _ _ _ f g
+  (smallShapes h).2.2.2
 
 /-- A finitely complete category has a product of any two objects. -/
 theorem hasChoice (h : FinitelyComplete.{v, u, w, t} C) : Nonempty (Choice C) := by

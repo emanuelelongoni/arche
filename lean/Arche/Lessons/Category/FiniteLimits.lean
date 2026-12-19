@@ -1,5 +1,6 @@
 import Arche.Lessons.Category.EqualiserExamples
 import Arche.Lessons.Category.FamiliarLimits
+import Arche.Lessons.Category.TradingLimits
 import Arche.Lessons.Category.Transposes
 
 /-!
@@ -18,6 +19,8 @@ open Equalisers (HasEqualisers)
 open FiniteProducts (HasBinaryProducts HasFiniteProducts)
 open FamilyProducts (HasSmallProducts)
 open Transposes (HasExponentials CartesianClosed)
+open PullbackLaws (Cor CorEdge corner cornerLegs corner_cone)
+open TradingLimits (HasPullbacks)
 
 universe v u w t s
 
@@ -128,47 +131,13 @@ end Construction
 
 /-! ### A corner as a diagram -/
 
-/-- The three indices of a corner. -/
-inductive Cor
-  | left
-  | right
-  | corner
-
-/-- Its two edges. -/
-inductive CorEdge : Cor → Cor → Type
-  | f : CorEdge .left .corner
-  | g : CorEdge .right .corner
-
-instance : Quiver.{0} Cor := ⟨CorEdge⟩
-
-/-- A corner as a diagram. -/
-def cor {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) : Diagram Cor C where
-  obj | .left => X | .right => Y | .corner => Z
-  map | .f => f | .g => g
-
-/-- Three arrows as the legs of a cone over a corner. -/
-def corLegs {X Y Z S : C} (f : X ⟶ Z) (g : Y ⟶ Z) (a : S ⟶ X) (b : S ⟶ Y) (c : S ⟶ Z) :
-    ∀ j, S ⟶ (cor f g).obj j
-  | .left => a
-  | .right => b
-  | .corner => c
-
-theorem corCone {X Y Z S : C} (f : X ⟶ Z) (g : Y ⟶ Z) (a : ∀ j, S ⟶ (cor f g).obj j) :
-    Cone (cor f g) a ↔
-      (a .left : S ⟶ X) ≫ f = a .corner ∧ (a .right : S ⟶ Y) ≫ g = a .corner := by
-  constructor
-  · exact fun h => ⟨h CorEdge.f, h CorEdge.g⟩
-  · rintro ⟨hf, hg⟩ i j (_ | _)
-    · exact hf
-    · exact hg
-
 /-- cat.pullback.two-forms, clause 3, for the corner as a diagram. The leg to the corner is forced. -/
-theorem corLimit {X Y Z L : C} (f : X ⟶ Z) (g : Y ⟶ Z) {l : ∀ j, L ⟶ (cor f g).obj j}
-    (h : Limit (cor f g) l) : Pullback f g (l .left : L ⟶ X) (l .right : L ⟶ Y) := by
-  have legs := (corCone f g l).mp h.cone
+theorem corLimit {X Y Z L : C} (f : X ⟶ Z) (g : Y ⟶ Z) {l : ∀ j, L ⟶ (corner f g).obj j}
+    (h : Limit (corner f g) l) : Pullback f g (l .left : L ⟶ X) (l .right : L ⟶ Y) := by
+  have legs := (corner_cone f g l).mp h.cone
   refine ⟨legs.1.trans legs.2.symm, fun T a b same => ?_⟩
-  obtain ⟨z, hz, only⟩ := h.mediate T (corLegs f g a b (a ≫ f))
-    ((corCone f g _).mpr ⟨rfl, same.symm⟩)
+  obtain ⟨z, hz, only⟩ := h.mediate T (cornerLegs f g a b (a ≫ f))
+    ((corner_cone f g _).mpr ⟨rfl, same.symm⟩)
   refine ⟨z, ⟨hz .left, hz .right⟩, fun z' hz' => only z' fun
     | .left => hz'.1 | .right => hz'.2 | .corner => ?_⟩
   change z' ≫ (l .corner : L ⟶ Z) = a ≫ f
@@ -179,7 +148,7 @@ theorem corLimit {X Y Z L : C} (f : X ⟶ Z) (g : Y ⟶ Z) {l : ∀ j, L ⟶ (co
 
 /-- The targets of the two edges of a corner, as a family over its edges. -/
 theorem corTargets {X Y Z Q : C} (f : X ⟶ Z) (g : Y ⟶ Z) {q₁ q₂ : Q ⟶ Z} (hQ : Product q₁ q₂) :
-    ∃ q : ∀ e : Edge Cor, Q ⟶ (cor f g).obj e.2.1,
+    ∃ q : ∀ e : Edge Cor, Q ⟶ (corner f g).obj e.2.1,
       q ⟨_, _, CorEdge.f⟩ = q₁ ∧ q ⟨_, _, CorEdge.g⟩ = q₂ ∧ FamilyProduct q := by
   refine ⟨fun | ⟨_, _, .f⟩ => q₁ | ⟨_, _, .g⟩ => q₂, rfl, rfl, fun S a => ?_⟩
   obtain ⟨z, hz, only⟩ := hQ S (a ⟨_, _, CorEdge.f⟩) (a ⟨_, _, CorEdge.g⟩)
@@ -194,23 +163,23 @@ theorem cornerOfThree {X Y Z P Q E : C} (f : X ⟶ Z) (g : Y ⟶ Z) {x : P ⟶ X
     (r₁ : r ≫ q₁ = z) (r₂ : r ≫ q₂ = z) (s₁ : s ≫ q₁ = x ≫ f) (s₂ : s ≫ q₂ = y ≫ g) {e : E ⟶ P}
     (he : Equaliser e r s) : Pullback f g (e ≫ x) (e ≫ y) := by
   -- Step 1. The corner as a diagram, with the two products.
-  have hP' : FamilyProduct (X := (cor f g).obj) (corLegs f g x y z) := by
+  have hP' : FamilyProduct (X := (corner f g).obj) (cornerLegs f g x y z) := by
     intro S a
     obtain ⟨u, hu, only⟩ := (FiniteProducts.triple_iff x y z).mp hP S (a .left) (a .right) (a .corner)
     exact ⟨u, fun | .left => hu.1 | .right => hu.2.1 | .corner => hu.2.2,
       fun u' hu' => only u' ⟨hu' .left, hu' .right, hu' .corner⟩⟩
   obtain ⟨q, qf, qg, hQ'⟩ := corTargets f g hQ
   -- Step 2. The two arrows.
-  have reads : Reads (cor f g) (corLegs f g x y z) q r := by
+  have reads : Reads (corner f g) (cornerLegs f g x y z) q r := by
     rintro ⟨_, _, _ | _⟩
     · exact (congrArg (r ≫ ·) qf).trans r₁
     · exact (congrArg (r ≫ ·) qg).trans r₂
-  have sends : Sends (cor f g) (corLegs f g x y z) q s := by
+  have sends : Sends (corner f g) (cornerLegs f g x y z) q s := by
     rintro ⟨_, _, _ | _⟩
     · exact (congrArg (s ≫ ·) qf).trans s₁
     · exact (congrArg (s ≫ ·) qg).trans s₂
   -- Step 3. The limit, without its leg to the corner.
-  exact corLimit f g (limitOfEqualiser (cor f g) hP' hQ' reads sends he)
+  exact corLimit f g (limitOfEqualiser (corner f g) hP' hQ' reads sends he)
 
 /-! ### cat.complete.finitely-complete -/
 
@@ -218,10 +187,6 @@ theorem cornerOfThree {X Y Z P Q E : C} (f : X ⟶ Z) (g : Y ⟶ Z) {x : P ⟶ X
 edges has a limit. The indices and the edges are taken from any two universes. -/
 def FinitelyComplete (C : Type u) [Category.{v} C] : Prop :=
   ∀ (J : Type w) [Quiver.{t} J] [Finite J] [Finite (Edge J)] (D : Diagram J C), HasLimit D
-
-/-- Every corner has a pullback. -/
-def HasPullbacks (C : Type u) [Category.{v} C] : Prop :=
-  ∀ (X Y Z : C) (f : X ⟶ Z) (g : Y ⟶ Z), ∃ (P : C) (p : P ⟶ X) (q : P ⟶ Y), Pullback f g p q
 
 /-- cat.complete.finitely-complete, the second definition. -/
 def ProperlyCartesianClosed (C : Type u) [Category.{v} C] : Prop :=
@@ -278,7 +243,7 @@ instance : IsEmpty (Edge (Points Empty)) := ⟨fun e => isEmptyElim e.1⟩
 /-- The four small instances of a finite limit. -/
 theorem smallShapes (h : FinitelyComplete.{v, u, w, t} C) :
     (∃ T : C, Terminal T) ∧ HasBinaryProducts C ∧ HasEqualisers C ∧ HasPullbacks C := by
-  refine ⟨?_, fun X Y => ?_, fun X Y f g => ?_, fun X Y Z f g => ?_⟩
+  refine ⟨?_, fun X Y => ?_, fun X Y f g => ?_, fun f g => ?_⟩
   · obtain ⟨L, l, hl⟩ := lowest h (emptyDiagram C)
     exact ⟨L, ((noIndex _).2.2 l).mp hl⟩
   · obtain ⟨L, l, hl⟩ := lowest h (two X Y)
@@ -294,7 +259,7 @@ theorem smallShapes (h : FinitelyComplete.{v, u, w, t} C) :
     cases j
     · rfl
     · exact legs.1
-  · obtain ⟨L, l, hl⟩ := lowest h (cor f g)
+  · obtain ⟨L, l, hl⟩ := lowest h (corner f g)
     exact ⟨L, _, _, corLimit f g hl⟩
 
 /-! ### cat.complete.finite-limits -/
@@ -315,47 +280,11 @@ theorem finiteFromTwo (terminal : ∃ T : C, Terminal T) (binary : HasBinaryProd
   intro J _ _ _ D
   exact hasLimit D (finiteFamily products _) (finiteFamily products _) all
 
-/-- cat.pullback-laws.over-terminal, clause 1. A pullback over a terminal object is a product. -/
-theorem productOverTerminal {T X Y P : C} (h : Terminal T) {f : X ⟶ T} {g : Y ⟶ T} {p : P ⟶ X}
-    {q : P ⟶ Y} (hP : Pullback f g p q) : Product p q :=
-  fun S a b => hP.mediate S a b (TerminalObjects.sameInto h _ _)
-
-/-- cat.pullback-laws.equalisers, clause 1. A pullback of `⟨f, g⟩` and the diagonal arrow gives an
-equaliser. -/
-theorem equaliserFromPullback {X Y Q E : C} {f g : X ⟶ Y} {q₁ q₂ : Q ⟶ Y} (hQ : Product q₁ q₂)
-    {pair : X ⟶ Q} (p₁ : pair ≫ q₁ = f) (p₂ : pair ≫ q₂ = g) {diagonal : Y ⟶ Q}
-    (d₁ : diagonal ≫ q₁ = 𝟙 Y) (d₂ : diagonal ≫ q₂ = 𝟙 Y) {e : E ⟶ X} {q : E ⟶ Y}
-    (h : Pullback pair diagonal e q) : Equaliser e f g := by
-  have first : e ≫ f = q := by
-    rw [← p₁, ← Category.assoc, h.comm, Category.assoc, d₁, Category.comp_id]
-  have second : e ≫ g = q := by
-    rw [← p₂, ← Category.assoc, h.comm, Category.assoc, d₂, Category.comp_id]
-  refine ⟨first.trans second.symm, fun S k hk => ?_⟩
-  have square : k ≫ pair = (k ≫ f) ≫ diagonal := by
-    refine (hQ S (k ≫ f) (k ≫ f)).unique ⟨?_, ?_⟩ ⟨?_, ?_⟩
-    · rw [Category.assoc, p₁]
-    · rw [Category.assoc, p₂, hk]
-    · rw [Category.assoc, d₁, Category.comp_id]
-    · rw [Category.assoc, d₂, Category.comp_id]
-  obtain ⟨z, hz, only⟩ := h.mediate S k (k ≫ f) square
-  refine ⟨z, hz.1, fun z' hz' => only z' ⟨hz', ?_⟩⟩
-  rw [← first, ← Category.assoc, hz']
-
-/-- cat.complete.finite-limits.proof step 3 (back). -/
+/-- cat.complete.finite-limits.proof step 3 (back). Both parts are certificates of issue 513. -/
 theorem twoFromThree (terminal : ∃ T : C, Terminal T) (all : HasPullbacks C) :
     HasBinaryProducts C ∧ HasEqualisers C := by
   obtain ⟨T, hT⟩ := terminal
-  have products : HasBinaryProducts C := fun X Y => by
-    obtain ⟨f, _⟩ := hT X
-    obtain ⟨g, _⟩ := hT Y
-    obtain ⟨P, p, q, h⟩ := all X Y T f g
-    exact ⟨P, p, q, productOverTerminal hT h⟩
-  refine ⟨products, fun X Y f g => ?_⟩
-  obtain ⟨Q, q₁, q₂, hQ⟩ := products Y Y
-  obtain ⟨pair, hp, _⟩ := hQ X f g
-  obtain ⟨diagonal, hd, _⟩ := hQ Y (𝟙 Y) (𝟙 Y)
-  obtain ⟨E, e, q, h⟩ := all X Y Q pair diagonal
-  exact ⟨E, e, equaliserFromPullback hQ hp.1 hp.2 hd.1 hd.2 h⟩
+  exact ⟨TradingLimits.productsExist hT all, fun _ _ => TradingLimits.equalisersExist hT all⟩
 
 /-- cat.complete.finite-limits.proof, the three clauses. The finite shapes lie in any universes. -/
 theorem finiteLimits (C : Type u) [Category.{v} C] :

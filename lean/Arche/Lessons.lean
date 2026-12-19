@@ -101,6 +101,7 @@ import Arche.Lessons.Category.PeanoNumbers
 import Arche.Lessons.Category.SeparatingTerminal
 import Arche.Lessons.Category.SetQuotients
 import Arche.Lessons.Category.SetsWithAction
+import Arche.Lessons.Category.SetsWithProperty
 import Arche.Lessons.Category.SizeOfCategories
 import Arche.Lessons.Category.SliceCategories
 import Arche.Lessons.Category.SlipSquare

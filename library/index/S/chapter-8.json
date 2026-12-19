@@ -205,9 +205,6 @@
       "proof": {
         "compare": "not-printed"
       },
-      "question": {
-        "state": "none"
-      },
       "note": "The reason why the proof for sets fails is in the statement and at the end of its proof."
     },
     {
@@ -299,9 +296,6 @@
           "cat.cancel.epic-rules.proof"
         ],
         "note": "The book argues by duality and mentions the direct argument. Both are written out."
-      },
-      "question": {
-        "state": "none"
       }
     },
     {
@@ -342,9 +336,6 @@
           "cat.cancel.epic-rules.proof"
         ],
         "note": "By duality in the book. We also give the direct argument."
-      },
-      "question": {
-        "state": "none"
       }
     },
     {
@@ -587,6 +578,7 @@
       "status": "exact",
       "atoms": [
         "grp.order.choice-formulations",
+        "cat.cancel.surjective",
         "cat.receipts.choice"
       ],
       "proof": {
@@ -594,7 +586,8 @@
         "atoms": [
           "grp.order.choice-formulations.proof-choose-from-the-fibres"
         ]
-      }
+      },
+      "note": "Clause (c) of the first atom is about surjections. By the second atom these are the epic arrows of sets."
     },
     {
       "id": "S.n8.2.many-left-inverses",
@@ -710,9 +703,11 @@
       "about": "The axiom of choice can be read as the statement that every epimorphism of sets splits.",
       "status": "exact",
       "atoms": [
-        "cat.receipts.choice",
-        "grp.order.choice-formulations"
-      ]
+        "grp.order.choice-formulations",
+        "cat.cancel.surjective",
+        "cat.receipts.choice"
+      ],
+      "note": "Clause (c) of the first atom is about surjections. By the second atom these are the epic arrows of sets."
     }
   ]
 }

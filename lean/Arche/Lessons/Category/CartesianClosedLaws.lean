@@ -2,6 +2,7 @@ import Arche.Lessons.Category.Equalisers
 import Arche.Lessons.Category.ExponentialExamples
 import Arche.Lessons.Category.FiniteProducts
 import Arche.Lessons.Category.ProductSwap
+import Arche.Lessons.Category.SetsWithProperty
 
 /-!
 Certificates for Cartesian closed categories, their first examples and the laws of exponents
@@ -400,27 +401,11 @@ theorem lawsSolution :
 
 section Examples
 
-open ConcreteCategories StructuredCategories ProductExamples ExponentialExamples MultigraphCategory
-  SetsWithAction
-
-/-- The sets with a property `P`, with all functions between them. -/
-def Some (P : Type u → Prop) : Type (u + 1) := {X : Type u // P X}
-
-instance (P : Type u → Prop) : Category.{u} (Some P) :=
-  (cat (finite_sets.{u + 1, u}.1 {X : Type u // P X} Subtype.val)).toCategory
+open ConcreteCategories StructuredCategories ExponentialExamples MultigraphCategory SetsWithAction
+open ProductExamples hiding arrow
+open SetsWithProperty
 
 variable {P : Type u → Prop}
-
-/-- Any function is an arrow. -/
-def arrow {X Y : Some P} (f : X.1 → Y.1) : X ⟶ Y :=
-  (⟨f, trivial⟩ : Arrow (U := fun X : {X : Type u // P X} => X.1) (fun _ _ _ => True) X Y)
-
-/-- The function of an arrow. -/
-def fn {X Y : Some P} (f : X ⟶ Y) : X.1 → Y.1 :=
-  Arrow.fn (U := fun X : {X : Type u // P X} => X.1) (Adm := fun _ _ _ => True) f
-
-theorem arrow_eq {X Y : Some P} {f g : X ⟶ Y} (h : ∀ x, fn f x = fn g x) : f = g :=
-  Arrow.eq (U := fun X : {X : Type u // P X} => X.1) (Adm := fun _ _ _ => True) h
 
 /-- If `P` holds for one-element sets, for products and for sets of functions, the sets with `P` form a
 Cartesian closed category, with the usual products and exponentials. -/

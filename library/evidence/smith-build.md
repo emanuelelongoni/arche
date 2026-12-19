@@ -89,3 +89,18 @@ functions have to be homomorphisms. Our proof is a known argument, with the
 cosets of the image and one further point. It works for all groups at once.
 The remark that the two functions used for sets are homomorphisms only if the
 image has index two is ours.
+
+## Lean certificates
+
+Every proof, solution and witness written for this page has a `lean:` block with
+its declaration and scope. The files are in `lean/Arche/Lessons/Category/`.
+
+| Ticket | Files |
+| --- | --- |
+| #480 | [GroupEpis.lean](../../lean/Arche/Lessons/Category/GroupEpis.lean) |
+| #481 | [OneObjectMonoids.lean](../../lean/Arche/Lessons/Category/OneObjectMonoids.lean) |
+| #483 | [BuildCategories.lean](../../lean/Arche/Lessons/Category/BuildCategories.lean) |
+| #484 | [CommutingDrawings.lean](../../lean/Arche/Lessons/Category/CommutingDrawings.lean) |
+
+The declarations use no axioms beyond `propext`, `Classical.choice` and
+`Quot.sound`.

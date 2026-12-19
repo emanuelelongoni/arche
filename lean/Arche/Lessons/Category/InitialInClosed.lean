@@ -315,7 +315,7 @@ theorem notOnTheList :
     ⟨FiniteProducts.finiteProducts.{u, u + 1, 0}.2.2.2.mpr ⟨⟨_, pointNull.2⟩, pointedProducts⟩,
       (nullObject.{0, u, 0}.2.2.1).2⟩,
     FiniteProducts.finiteProducts.{u, u + 1, 0}.2.2.2.mpr ⟨⟨⟨PUnit, inferInstance⟩, fun X =>
-      ⟨CountableExponentials.arrow fun _ => PUnit.unit, fun g => CountableExponentials.arrow_eq fun _ => rfl⟩⟩,
+      ⟨SetsWithProperty.arrow fun _ => PUnit.unit, fun g => SetsWithProperty.arrow_eq fun _ => rfl⟩⟩,
       fun X Y => ⟨_, _, _, CountableExponentials.countChoice.binary X Y⟩⟩,
     CountableExponentials.countableSets.1⟩
 

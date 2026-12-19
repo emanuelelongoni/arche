@@ -244,17 +244,21 @@ theorem outOfMaximum (ht : ∀ a b c, r a b → r b c → r a c) {m x : P} (max 
   have first : r y m := max y
   exact ht y m x first arrow
 
-/-- cat.ends-examples.preorder.proof clause 5. `truth m X` says that `X` is true in the structure `m`.
-Negation is used only for the converses. -/
+/-- cat.ends-examples.sentences.proof. `truth m X` says that `X` is true in the structure `m`. Negation is
+used only for clause 2. The last two conjuncts are the remarks: a language with one sentence, and the two
+sentences with equality. -/
 theorem sentences {M : Type v} {S : Type u} (truth : M → S → Prop) :
     (∀ X : Sentences truth, (∀ m, ¬ truth m X) → Initial X) ∧
     (∀ X : Sentences truth, (∀ m, truth m X) → Terminal X) ∧
     ((∀ X : S, ∃ N : S, ∀ m, truth m N ↔ ¬ truth m X) →
       (∀ X : Sentences truth, Initial X → ∀ m, ¬ truth m X) ∧
-      ∀ X : Sentences truth, Terminal X → ∀ m, truth m X) := by
+      ∀ X : Sentences truth, Terminal X → ∀ m, truth m X) ∧
+    ((∀ X Y : S, X = Y) → ∀ X : Sentences truth, Initial X ∧ Terminal X) ∧
+    ∀ N : Type w, (¬ ∃ x : N, x ≠ x) ∧ ∀ x : N, x = x := by
   have min (X : Sentences truth) := minimum_iff (entails_preorder truth).1 (entails_preorder truth).2 X
   refine ⟨fun X h => (min X).1.mpr fun Y m hm => absurd hm (h m),
-    fun X h => (min X).2.mpr fun Y m _ => h m, fun negation => ⟨fun X h m hm => ?_, fun X h m => ?_⟩⟩
+    fun X h => (min X).2.mpr fun Y m _ => h m, fun negation => ⟨fun X h m hm => ?_, fun X h m => ?_⟩,
+    fun all X => ?_, fun N => ⟨fun ⟨_, h⟩ => h rfl, fun _ => rfl⟩⟩
   · obtain ⟨N, meaning⟩ := negation X
     have entails : Entails truth X N := (min X).1.mp h N
     exact (meaning m).mp (entails m hm) hm
@@ -262,6 +266,8 @@ theorem sentences {M : Type v} {S : Type u} (truth : M → S → Prop) :
     have entails : Entails truth N X := (min X).2.mp h N
     by_contra no
     exact no (entails m ((meaning m).mpr no))
+  · have entails (A B) : Entails truth A B := all A B ▸ (entails_preorder truth).1 A
+    exact ⟨(min X).1.mpr (entails X), (min X).2.mpr fun Y => entails Y X⟩
 
 /-- The natural numbers with ≤, as a category. -/
 abbrev Naturals : Type := ThinOb (r := fun a b : ℕ => a ≤ b) le_refl fun _ _ _ => le_trans
@@ -286,8 +292,8 @@ theorem numbers :
   · have above : n + 1 ≤ n := (wholes n).2.mp h (n + 1)
     omega
 
-/-- cat.ends-examples.preorder.proof, all clauses, and the remarks of the statement: divisibility, a
-language with one sentence, and the two sentences with equality. -/
+/-- cat.ends-examples.preorder.proof, all clauses, and the remark on
+divisibility. -/
 theorem preorder :
     (∀ {P : Type u} {r : P → P → Prop} (hr : ∀ a, r a a) (ht : ∀ a b c, r a b → r b c → r a c),
       (∀ a : ThinOb hr ht, (Initial a ↔ ∀ x, r a x) ∧ (Terminal a ↔ ∀ x, r x a)) ∧
@@ -297,26 +303,14 @@ theorem preorder :
         ∀ a b : ThinOb hr ht, Terminal a → Terminal b → a = b)) ∧
     ((∀ n : ℕ, (Initial (C := Naturals) n ↔ n = 0) ∧ ¬ Terminal (C := Naturals) n) ∧
       ∀ n : ℤ, ¬ Initial (C := Wholes) n ∧ ¬ Terminal (C := Wholes) n) ∧
-    (∀ {M : Type v} {S : Type u} (truth : M → S → Prop),
-      (∀ X : Sentences truth, (∀ m, ¬ truth m X) → Initial X) ∧
-      (∀ X : Sentences truth, (∀ m, truth m X) → Terminal X) ∧
-      ((∀ X : S, ∃ N : S, ∀ m, truth m N ↔ ¬ truth m X) →
-        (∀ X : Sentences truth, Initial X → ∀ m, ¬ truth m X) ∧
-        ∀ X : Sentences truth, Terminal X → ∀ m, truth m X) ∧
-      ((∀ X Y : S, X = Y) → ∀ X : Sentences truth, Initial X ∧ Terminal X)) ∧
-    (((∀ x : ℤ, 1 ∣ x) ∧ ∀ x : ℤ, -1 ∣ x) ∧ ∀ m : ℤ, (∀ x : ℤ, x ∣ m) ↔ m = 0) ∧
-    ∀ M : Type v, (¬ ∃ x : M, x ≠ x) ∧ ∀ x : M, x = x := by
+    ((∀ x : ℤ, 1 ∣ x) ∧ ∀ x : ℤ, -1 ∣ x) ∧ ∀ m : ℤ, (∀ x : ℤ, x ∣ m) ↔ m = 0 := by
   refine ⟨fun hr ht => ⟨minimum_iff hr ht, fun m x max ⟨f⟩ => outOfMaximum ht max f.holds,
     fun m x h ⟨f⟩ => (minimum_iff hr ht x).2.mpr
       (outOfMaximum ht ((minimum_iff hr ht m).2.mp h) f.holds),
     fun anti => ⟨fun a b h k => ?_, fun a b h k => ?_⟩⟩, numbers,
-    fun truth => ⟨(sentences truth).1, (sentences truth).2.1, (sentences truth).2.2, fun all X => ?_⟩,
-    ⟨⟨one_dvd, fun x => ⟨-x, by ring⟩⟩, fun m => ⟨fun h => zero_dvd_iff.mp (h 0), ?_⟩⟩,
-    fun M => ⟨fun ⟨_, h⟩ => h rfl, fun _ => rfl⟩⟩
+    ⟨one_dvd, fun x => ⟨-x, by ring⟩⟩, fun m => ⟨fun h => zero_dvd_iff.mp (h 0), ?_⟩⟩
   · exact anti a b ((minimum_iff hr ht a).1.mp h b) ((minimum_iff hr ht b).1.mp k a)
   · exact anti a b ((minimum_iff hr ht b).2.mp k a) ((minimum_iff hr ht a).2.mp h b)
-  · have entails (A B) : Entails truth A B := all A B ▸ (entails_preorder truth).1 A
-    exact ⟨(minimum_iff _ _ X).1.mpr (entails X), (minimum_iff _ _ X).2.mpr fun Y => entails Y X⟩
   · rintro rfl
     exact dvd_zero
 
@@ -432,37 +426,12 @@ end NullObjects
 
 section Algebras
 
-/-- cat.ends-examples.algebras.proof step 2. Multiples are moved out of a product. -/
-theorem products {R : Type u} [Ring R] (m n : ℤ) :
-    (m • (1 : R)) * (n • (1 : R)) = (m * n) • (1 : R) := by
-  have out (b : R) : (m • (1 : R)) * b = m • (1 * b) := map_zsmul (AddMonoidHom.mulRight b) m 1
-  calc
-    (m • (1 : R)) * (n • (1 : R)) = m • (1 * (n • (1 : R))) := out _
-    _ = m • (n • (1 : R)) := by rw [one_mul]
-    _ = (m * n) • (1 : R) := (mul_zsmul 1 m n).symm
-
-/-- cat.ends-examples.algebras.proof steps 1 and 2. Rings in any universe. -/
-theorem fromIntegers (R : Type u) [Ring R] :
-    ∃ f : ℤ →+* R, (∀ n : ℤ, f n = n • (1 : R)) ∧ ∀ g : ℤ →+* R, g = f := by
-  let f : ℤ →+* R :=
-    { toFun := fun n => n • (1 : R)
-      map_one' := one_zsmul 1
-      map_zero' := zero_zsmul 1
-      map_add' := fun m n => add_zsmul 1 m n
-      map_mul' := fun m n => (products m n).symm }
-  refine ⟨f, fun _ => rfl, fun g => RingHom.ext fun n => ?_⟩
-  -- Step 1. The value at 1 fixes a homomorphism of additive groups.
-  calc
-    g n = g (n • (1 : ℤ)) := by rw [smul_eq_mul, mul_one]
-    _ = n • g 1 := map_zsmul g n 1
-    _ = n • (1 : R) := by rw [map_one]
-
 /-- The ring of integers in the universe `u`. -/
 def integers : RingCat.{u} := RingCat.of (ULift.{u} ℤ)
 
 theorem integersEnd : Initial integers.{u} := by
   intro R
-  obtain ⟨f, _, only⟩ := fromIntegers R
+  obtain ⟨f, _, only⟩ := integersInitial R
   let up : ULift.{u} ℤ ≃+* ℤ := ULift.ringEquiv
   refine ⟨RingCat.ofHom (f.comp up.toRingHom), fun g => RingCat.hom_ext (RingHom.ext fun x => ?_)⟩
   have same := only (g.hom.comp up.symm.toRingHom)
@@ -518,7 +487,7 @@ theorem rings :
   have carry {R : Type u} {S : Type v} [Ring R] [Ring S] (f : R →+* S) :
       (∃ a : R, ∀ x, x = a) → ∃ a : S, ∀ x, x = a := fun ⟨a, ha⟩ =>
     ⟨0, collapseRing (carryRing f ((ha 1).trans (ha 0).symm))⟩
-  refine ⟨fromIntegers, initial, fun T => ⟨terminal T, fun h => ?_⟩, carry, ?_⟩
+  refine ⟨integersInitial, initial, fun T => ⟨terminal T, fun h => ?_⟩, carry, ?_⟩
   · obtain ⟨a, ha⟩ := (terminal T).mp h
     exact (ha 1).trans (ha 0).symm
   · rintro ⟨R, i, h⟩
@@ -553,22 +522,11 @@ attribute [instance] BA.algebra
 instance : Category.{u} BA.{u} :=
   (cat (rings_and_boolean_algebras.{u + 1, u}.2.1 BA.{u} fun A => A.carrier)).toCategory
 
-/-- The conditions on a homomorphism of Boolean algebras, for algebras in two universes. -/
-structure Keeps {A : Type u} {B : Type v} [BooleanAlgebra A] [BooleanAlgebra B] (f : A → B) : Prop where
-  meet : ∀ x y, f (x ⊓ y) = f x ⊓ f y
-  join : ∀ x y, f (x ⊔ y) = f x ⊔ f y
-  compl : ∀ x, f xᶜ = (f x)ᶜ
-  bot : f ⊥ = ⊥
-  top : f ⊤ = ⊤
-
-theorem Keeps.map {A B : Type u} [BooleanAlgebra A] [BooleanAlgebra B] {f : A → B} (h : Keeps f) :
-    BoolMap f := ⟨h.meet, h.join, h.compl, h.bot, h.top⟩
-
 /-- cat.ends-examples.algebras.proof step 3, for any algebra `{0, 1}` with 0 ≠ 1. The target lies in any
 universe. -/
 theorem fromTwo {A : Type u} [BooleanAlgebra A] (two : ∀ x : A, x = ⊥ ∨ x = ⊤) (differ : (⊥ : A) ≠ ⊤)
     (B : Type v) [BooleanAlgebra B] :
-    ∃ f : A → B, Keeps f ∧ ∀ g : A → B, g ⊥ = ⊥ → g ⊤ = ⊤ → g = f := by
+    ∃ f : A → B, BoolMap f ∧ ∀ g : A → B, g ⊥ = ⊥ → g ⊤ = ⊤ → g = f := by
   classical
   let f : A → B := fun x => if x = ⊥ then ⊥ else ⊤
   have zero : f ⊥ = ⊥ := ite_eq_left rfl
@@ -635,13 +593,13 @@ theorem endOfTwo {A : BA.{u}} (two : ∀ x : A.carrier, x = ⊥ ∨ x = ⊤) (di
     Initial A := by
   intro B
   obtain ⟨f, keeps, only⟩ := fromTwo two differ B.carrier
-  exact ⟨⟨f, keeps.map⟩, fun g => Arrow.eq (congrFun (only _ (Arrow.adm g).bot (Arrow.adm g).top))⟩
+  exact ⟨⟨f, keeps⟩, fun g => Arrow.eq (congrFun (only _ (Arrow.adm g).bot (Arrow.adm g).top))⟩
 
 /-- cat.ends-examples.algebras, clauses 3 and 4, and the remark for Boolean algebras. -/
 theorem algebras :
     (∀ {A : Type u} [BooleanAlgebra A], (∀ x : A, x = ⊥ ∨ x = ⊤) → (⊥ : A) ≠ ⊤ →
       ∀ (B : Type v) [BooleanAlgebra B],
-        ∃ f : A → B, Keeps f ∧ ∀ g : A → B, g ⊥ = ⊥ → g ⊤ = ⊤ → g = f) ∧
+        ∃ f : A → B, BoolMap f ∧ ∀ g : A → B, g ⊥ = ⊥ → g ⊤ = ⊤ → g = f) ∧
     (∀ B : BA.{u}, Initial B ↔ ∃ a b : B.carrier, a ≠ b ∧ ∀ x, x = a ∨ x = b) ∧
     (∀ T : BA.{u}, Terminal T ↔ ∃ a : T.carrier, ∀ x, x = a) ∧
     (∀ {A B : BA.{u}}, (A ⟶ B) → (∃ a : A.carrier, ∀ x, x = a) → ∃ a : B.carrier, ∀ x, x = a) ∧
@@ -670,8 +628,8 @@ theorem algebras :
       obtain ⟨f, kf, _⟩ := fromTwo truthTwo.{u}.1 truthTwo.2 B.carrier
       obtain ⟨g, kg, _⟩ := fromTwo two proper truthValues.{u}.carrier
       have copy : truthValues.{u} ≅ B :=
-        { hom := (⟨f, kf.map⟩ : Arrow _ truthValues B)
-          inv := (⟨g, kg.map⟩ : Arrow _ B truthValues)
+        { hom := (⟨f, kf⟩ : Arrow _ truthValues B)
+          inv := (⟨g, kg⟩ : Arrow _ B truthValues)
           hom_inv_id := Arrow.eq fun x => by
             change g (f x) = x
             rcases truthTwo.1 x with rfl | rfl
@@ -709,7 +667,7 @@ theorem ringsAndAlgebras :
       ∀ T : RingCat.{u}, (Terminal T ↔ ∃ a : T, ∀ x, x = a) ∧ (Terminal T → (1 : T) = 0)) ∧
     (∀ {A : Type u} [BooleanAlgebra A], (∀ x : A, x = ⊥ ∨ x = ⊤) → (⊥ : A) ≠ ⊤ →
       ∀ (B : Type v) [BooleanAlgebra B],
-        ∃ f : A → B, Keeps f ∧ ∀ g : A → B, g ⊥ = ⊥ → g ⊤ = ⊤ → g = f) ∧
+        ∃ f : A → B, BoolMap f ∧ ∀ g : A → B, g ⊥ = ⊥ → g ⊤ = ⊤ → g = f) ∧
     (∀ B : BA.{u}, Initial B ↔ ∃ a b : B.carrier, a ≠ b ∧ ∀ x, x = a ∨ x = b) ∧
     ∀ T : BA.{u}, Terminal T ↔ ∃ a : T.carrier, ∀ x, x = a :=
   ⟨⟨rings.{u, v}.1, rings.{u, v}.2.1, rings.{u, v}.2.2.1⟩, algebras.{u, v}.1, algebras.{u, v}.2.1,
@@ -824,29 +782,21 @@ section Graphs
 
 open MultigraphCategory
 
-/-- Homomorphisms with equal components are equal, for graphs in any universes. -/
-theorem homEq {G : Graph.{u, w}} {H : Graph.{v, t}} {f g : MultigraphCategory.Hom G H}
-    (hV : ∀ x, f.onV x = g.onV x) (hE : ∀ e, f.onE e = g.onE e) : f = g := by
-  obtain ⟨fV, fE, _, _⟩ := f
-  obtain ⟨gV, gE, _, _⟩ := g
-  obtain rfl : fV = gV := funext hV
-  obtain rfl : fE = gE := funext hE
-  rfl
-
 /-- cat.ends-examples.graph.proof step 1. The target lies in any universes. -/
 theorem fromEmptyGraph (G : Graph.{u, w}) (none : IsEmpty G.V) :
     IsEmpty G.E ∧ ∀ H : Graph.{v, t}, ∃ f : MultigraphCategory.Hom G H,
       ∀ g : MultigraphCategory.Hom G H, g = f := by
   have edges : IsEmpty G.E := ⟨fun e => none.false (G.s e)⟩
   refine ⟨edges, fun H => ⟨⟨fun x => none.elim x, fun e => edges.elim e, funext fun e => edges.elim e,
-    funext fun e => edges.elim e⟩, fun g => homEq (fun x => none.elim x) fun e => edges.elim e⟩⟩
+    funext fun e => edges.elim e⟩, fun g => Hom.eq (funext fun x => none.elim x) (funext fun e => edges.elim e)⟩⟩
 
 /-- cat.ends-examples.graph.proof step 2. The source lies in any universes. -/
 theorem toLoop (L : Graph.{u, w}) {v₀ : L.V} {l : L.E} (hv : ∀ x, x = v₀) (hl : ∀ e, e = l) :
     (L.s l = v₀ ∧ L.t l = v₀) ∧ ∀ G : Graph.{v, t}, ∃ f : MultigraphCategory.Hom G L,
       ∀ g : MultigraphCategory.Hom G L, g = f :=
   ⟨⟨hv _, hv _⟩, fun _ => ⟨⟨fun _ => v₀, fun _ => l, funext fun _ => hv _, funext fun _ => (hv _)⟩,
-    fun _ => homEq (fun _ => (hv _).trans (hv _).symm) fun _ => (hl _).trans (hl _).symm⟩⟩
+    fun _ => Hom.eq (funext fun _ => (hv _).trans (hv _).symm)
+      (funext fun _ => (hl _).trans (hl _).symm)⟩⟩
 
 /-- The graph with one vertex and one edge. -/
 def oneLoop : Graph.{u, w} := ⟨PUnit, PUnit, fun _ => .unit, fun _ => .unit⟩
@@ -882,7 +832,7 @@ theorem graphs :
     let into (k : H.E) : MultigraphCategory.Hom G H :=
       ⟨fun _ => x, fun _ => k, funext fun _ => hx _, funext fun _ => hx _⟩
     have shape (h : MultigraphCategory.Hom G H) : h = into (h.onE e) :=
-      homEq (fun _ => (hx _).trans (hx _).symm) fun d => by rw [he d]
+      Hom.eq (funext fun _ => (hx _).trans (hx _).symm) (funext fun d => by rw [he d])
     refine ⟨into l, into m, fun same => differ (congrFun (congrArg MultigraphCategory.Hom.onE same) e), fun h => ?_⟩
     rw [shape h]
     exact (all (h.onE e)).imp (fun k => by rw [k]) fun k => by rw [k]
@@ -904,7 +854,7 @@ theorem threeCategories :
       Terminal oneLoop.{u, w} ∧
       ∀ G : MultigraphCategory.Graph.{u, w}, (∃! _x : G.V, True) → IsEmpty G.E →
         IsEmpty (MultigraphCategory.Hom oneLoop.{u, w} G) ∧ ¬ Terminal G) := by
-  refine ⟨⟨fun none => ?_, fun one => ?_⟩, ⟨fromIntegers, fun {Z} _ zero => ⟨fun R _ => ?_, ⟨fun f => ?_⟩⟩,
+  refine ⟨⟨fun none => ?_, fun one => ?_⟩, ⟨integersInitial, fun {Z} _ zero => ⟨fun R _ => ?_, ⟨fun f => ?_⟩⟩,
     withoutOne.{u, v}.1, withoutOne.2⟩, ⟨fun G none H => (fromEmptyGraph G none).2 H,
       fun G => (toLoop oneLoop (v₀ := .unit) (l := .unit) (fun _ => rfl) fun _ => rfl).2 G, fun G _ none => ?_⟩⟩
   · exact initialArrow (f := still _) ((initialSet _).mpr none) ((initialSet _).mpr none)

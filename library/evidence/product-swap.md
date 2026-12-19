@@ -114,14 +114,9 @@ The earlier comparison and desks additionally report Classical.choice.
 `M017/S.p132-135/swap/triangles` contributes the two challenges, the
 comparison in §12.4(b) and the original tests above as drafts. Independent
 mathematical and assembled reading review on the proposed revision remain
-open. Owner acceptance is unassessed. The next suggested claim under
-[#180](https://github.com/emanuelelongoni/arche/issues/180) is
-`M017/S.p132-135/terminal/both-orders`. Preserve the intact 49, the
-contrast with 50 and the projection question in 51 before the first
-proof. Start by deriving existence in both orders from terminality alone
-and recover the two isomorphisms. Keep 50, both sides of 51, 52 and its
-answer on 136, and 53 onward open. Since #494 and #495 Theorems 49 to 58 are
+open. Owner acceptance is unassessed. The place
+`M017/S.p132-135/terminal/both-orders`, named here as the next one, is covered. Since #494 and #495 Theorems 49 to 58 are
 covered in [`cat-terminal`](../clusters/cat-terminal.json) and
 [`cat-pairing`](../clusters/cat-pairing.json). The
-[earlier handoff](pair-codes.md) retains the other survey obligations,
-including the alternative argument for 39.
+[earlier handoff](pair-codes.md) says where the other
+passages of Chapters 11 to 14 are, including the second argument for 39.

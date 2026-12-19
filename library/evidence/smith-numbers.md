@@ -22,7 +22,7 @@ Ticket #525. Cluster [cat-numbers](../clusters/cat-numbers.json).
 | `S.t125.1`, `S.t125.2` | 245–246 | [A non-trivial natural numbers object is infinite](../atoms/cat-numbers/cat.numbers.infinite.yaml), clause 2 and clauses 1 and 3, with the [proof](../atoms/cat-numbers/cat.numbers.infinite.proof.yaml) |
 | `S.t126` | 245–247 | [The predecessor arrow](../atoms/cat-numbers/cat.numbers.predecessor.yaml) and the [proof](../atoms/cat-numbers/cat.numbers.predecessor.proof.yaml). Without the product it is [refuted](../atoms/cat-numbers/cat.numbers.predecessor-always.yaml) by a [witness](../atoms/cat-numbers/cat.numbers.predecessor-always.witness.yaml) |
 | `S.n26.0.finord` | 242 | [Everything except infinity](../atoms/cat-numbers/cat.numbers.finite-ordinals.yaml) with the [proof](../atoms/cat-numbers/cat.numbers.finite-ordinals.proof.yaml) |
-| `S.n26.2.finset` | 245 | [Problem](../atoms/cat-numbers/x.cat.numbers.finite-sets.yaml) and [solution](../atoms/cat-numbers/x.cat.numbers.finite-sets.solution.yaml). In general, clause 6 of the theorem in the line above |
+| `S.n26.2.finset` | 245 | [Problem](../atoms/cat-numbers/x.cat.numbers.finite-sets.yaml) and [solution](../atoms/cat-numbers/x.cat.numbers.finite-sets.solution.yaml). In general, [finitely many points leave no room](../atoms/cat-numbers/cat.numbers.finitely-many-points.yaml) with the [proof](../atoms/cat-numbers/cat.numbers.finitely-many-points.proof.yaml) |
 | `S.n26.0.assumptions` | 242 | [Problem](../atoms/cat-numbers/x.cat.numbers.assumptions.yaml) and [solution](../atoms/cat-numbers/x.cat.numbers.assumptions.solution.yaml), with a table for Theorems 123 to 128 and addition |
 
 ### What each theorem uses

@@ -136,8 +136,8 @@ def boolOps (A : Type v) [BooleanAlgebra A] : ∀ o : BoolSymbol, (o.Places → 
   | .bot, _ => ⊥
   | .top, _ => ⊤
 
-/-- cat.examples.rings-and-boolean-algebras, part 2. -/
-structure BoolMap {A B : Type v} [BooleanAlgebra A] [BooleanAlgebra B] (f : A → B) : Prop where
+/-- cat.examples.rings-and-boolean-algebras, part 2. The two algebras may lie in different universes. -/
+structure BoolMap {A : Type v} {B : Type w} [BooleanAlgebra A] [BooleanAlgebra B] (f : A → B) : Prop where
   meet : ∀ x y, f (x ⊓ y) = f x ⊓ f y
   join : ∀ x y, f (x ⊔ y) = f x ⊔ f y
   compl : ∀ x, f xᶜ = (f x)ᶜ

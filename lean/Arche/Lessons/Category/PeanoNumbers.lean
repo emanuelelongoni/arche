@@ -168,7 +168,7 @@ theorem postulates :
 /-! ### cat.numbers.sets -/
 
 /-- (b). No repetition and no stray members. -/
-def Complete (z : N) (s : N → N) : Prop :=
+def EachReachedOnce (z : N) (s : N → N) : Prop :=
   (∀ m n, m ≠ n → s^[m] z ≠ s^[n] z) ∧ ∀ x, ∃ n, s^[n] z = x
 
 /-- Step 1. Compare with the ordinary numbers. -/
@@ -202,7 +202,7 @@ theorem noStray {z : N} {s : N → N} (h : Naturals (pick One z) (↾s)) (x : N)
   exact (u x).2
 
 /-- Step 3. Move the question to the ordinary numbers. The target may lie in any universe. -/
-theorem recursion {z : N} {s : N → N} (h : Complete z s) (Y : Type w) (j : Y) (g : Y → Y) :
+theorem recursion {z : N} {s : N → N} (h : EachReachedOnce z s) (Y : Type w) (j : Y) (g : Y → Y) :
     ∃! u : N → Y, u z = j ∧ ∀ x, u (s x) = g (u x) := by
   let ν : ℕ → N := fun n => s^[n] z
   have step (n : ℕ) : ν (n + 1) = s (ν n) := Function.iterate_succ_apply' s n z
@@ -229,7 +229,7 @@ theorem recursion {z : N} {s : N → N} (h : Complete z s) (Y : Type w) (j : Y) 
       _ = r (e.symm x) := congrFun same _
 
 /-- Step 4. (b) implies (c). -/
-theorem toPostulates {z : N} {s : N → N} (h : Complete z s) : Postulates z s := by
+theorem toPostulates {z : N} {s : N → N} (h : EachReachedOnce z s) : Postulates z s := by
   have next (n : ℕ) : s (s^[n] z) = s^[n + 1] z := (Function.iterate_succ_apply' s n z).symm
   refine ⟨fun x hx => ?_, fun x y same => ?_, fun P h0 hs x => ?_⟩
   · obtain ⟨n, rfl⟩ := h.2 x
@@ -248,7 +248,7 @@ theorem toPostulates {z : N} {s : N → N} (h : Complete z s) : Postulates z s :
     | succ n ih => rw [← next]; exact hs _ ih
 
 /-- Step 5. (c) implies (b). -/
-theorem ofPostulates {z : N} {s : N → N} (h : Postulates z s) : Complete z s := by
+theorem ofPostulates {z : N} {s : N → N} (h : Postulates z s) : EachReachedOnce z s := by
   have next (n : ℕ) : s (s^[n] z) = s^[n + 1] z := (Function.iterate_succ_apply' s n z).symm
   -- Remove one `s` on both sides, `m` times.
   have remove : ∀ m k, s^[m] z = s^[m + k] z → z = s^[k] z := by
@@ -276,8 +276,8 @@ theorem ofPostulates {z : N} {s : N → N} (h : Postulates z s) : Complete z s :
 /-- cat.numbers.sets.proof. For (a) the targets lie in the universe of `N`. The last conjunct says that
 the property then holds for targets in any universe. -/
 theorem sets (z : N) (s : N → N) :
-    (Naturals (pick One z) (↾s) ↔ Complete z s) ∧ (Complete z s ↔ Postulates z s) ∧
-    (Complete z s → ∀ (Y : Type w) (j : Y) (g : Y → Y), ∃! u : N → Y, u z = j ∧ ∀ x, u (s x) = g (u x)) :=
+    (Naturals (pick One z) (↾s) ↔ EachReachedOnce z s) ∧ (EachReachedOnce z s ↔ Postulates z s) ∧
+    (EachReachedOnce z s → ∀ (Y : Type w) (j : Y) (g : Y → Y), ∃! u : N → Y, u z = j ∧ ∀ x, u (s x) = g (u x)) :=
   ⟨⟨fun h => ⟨fun _ _ ne => noRepetition h ne, noStray h⟩, fun h => (setNaturals z s).mpr (recursion h)⟩,
     ⟨toPostulates, ofPostulates⟩, fun h => recursion h⟩
 

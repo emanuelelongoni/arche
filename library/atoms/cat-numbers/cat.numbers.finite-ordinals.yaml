@@ -11,18 +11,14 @@ body: |-
   4. has an initial object, the empty set, and is not degenerate,
   5. has no natural numbers object.
 
-  More generally:
-
-  6. Let $C$ be a category with a terminal object. Suppose that every object of $C$ has only finitely many points, and that some object has two different points. Then $C$ has no natural numbers object.
-
   So clauses 1 to 4 do not force a category to contain an infinite object. Each object of $\mathsf{FinOrd}$ is finite, although there are infinitely many objects. If we want an object that behaves like the set of all natural numbers, we have to ask for it. The axiom that a natural numbers object exists is such a request, and by clause 5 it does not follow from the other assumptions.
 
-  *Both assumptions in clause 6 are needed.* Sets have objects with two points, and they have a natural numbers object. In a preorder with a greatest element no object has two points, and there is a trivial natural numbers object ([[cat.numbers.trivial]]).
+  The reason for clause 5 is general. It applies to every category in which each object has only finitely many points and some object has two ([[cat.numbers.finitely-many-points]]).
 source:
   path: library/evidence/smith-numbers.md
 references:
 - cat.examples.finite-sets
-- cat.numbers.trivial
+- cat.numbers.finitely-many-points
 annotations:
   provenance:
   - 'Written by Archē for #525.'

@@ -94,10 +94,9 @@ checked against the supplied copy. The public route is self-contained.
   (Theorem 61(2)) and the three squares of
   `M018/S.p147-148/hom/three-diagrams` (§15.4). The atoms are listed in
   [Products in Smith](smith-products.md).
-* **Still open.** The comments of §15.4 on quotients, on other structures and
-  on categories of internal groups. Both passage surveys also remain open,
-  including cross-references, qualifications, motivations and concluding
-  discussion.
+* **Not indexed.** The outlook of §15.4 on quotients, on other structures and
+  on categories of internal groups. It states no result, and no atom takes it up.
+  The other claims of Chapter 15 are in [Chapter 15](../index/S/chapter-15.md).
 
 ## Reproduce
 

@@ -435,16 +435,16 @@ theorem intervals :
     exact cd.ne (congrArg Subtype.val same)
 
 /-- The finite ordinals, with all functions between them. -/
-structure Ordinal where
+structure FinOrd where
   size : ℕ
 
-instance : Category Ordinal where
+instance : Category FinOrd where
   Hom m n := Fin m.size → Fin n.size
   id _ := id
   comp f g := g ∘ f
 
 /-- The arrows of this category are functions. -/
-@[reducible] def ordinalFunctions : Functions Ordinal where
+@[reducible] def ordinalFunctions : Functions FinOrd where
   carrier n := Fin n.size
   fn f := f
   ext _ _ h := funext h
@@ -463,7 +463,7 @@ theorem noShorter {m n : ℕ} (g : Fin n → Fin m) (inj : Function.Injective g)
   exact misses i hi
 
 /-- cat.iso.isomorphic-examples.proof, step 3 (ordinals). -/
-theorem ordinalsSkeletal (m n : Ordinal) (iso : Nonempty (m ≅ n)) : m = n := by
+theorem ordinalsSkeletal (m n : FinOrd) (iso : Nonempty (m ≅ n)) : m = n := by
   obtain ⟨f, g, hg⟩ := isomorphic_iff.mp iso
   have both := ((criterion ordinalFunctions f).1 g).mp hg
   have sizes : m.size = n.size := by
@@ -473,10 +473,10 @@ theorem ordinalsSkeletal (m n : Ordinal) (iso : Nonempty (m ≅ n)) : m = n := b
     · exact noShorter f both.1.injective gt
   cases m
   cases n
-  exact congrArg Ordinal.mk sizes
+  exact congrArg FinOrd.mk sizes
 
 /-- cat.iso.isomorphic-examples.proof, step 4 (swap). -/
-theorem swap : ∃ f : (⟨2⟩ : Ordinal) ⟶ ⟨2⟩, IsIso f ∧ f ≠ 𝟙 _ ∧
+theorem swap : ∃ f : (⟨2⟩ : FinOrd) ⟶ ⟨2⟩, IsIso f ∧ f ≠ 𝟙 _ ∧
     (f : Fin 2 → Fin 2) 0 = 1 ∧ (f : Fin 2 → Fin 2) 1 = 0 := by
   let s : Fin 2 → Fin 2 := fun i => if i = 0 then 1 else 0
   have twice : s ∘ s = id := by
@@ -495,8 +495,8 @@ theorem isomorphicExamples :
       ∀ t, (intervalMap ab cd t : ℝ) = c + (d - c) / (b - a) * (t - a)) ∧
     (∀ {a c d : ℝ}, c < d →
       ¬ Nonempty (TopCat.of (Set.Icc a a) ≅ TopCat.of (Set.Icc c d))) ∧
-    (∀ m n : Ordinal, Nonempty (m ≅ n) → m = n) ∧
-    (∃ f : (⟨2⟩ : Ordinal) ⟶ ⟨2⟩, IsIso f ∧ f ≠ 𝟙 _ ∧
+    (∀ m n : FinOrd, Nonempty (m ≅ n) → m = n) ∧
+    (∃ f : (⟨2⟩ : FinOrd) ⟶ ⟨2⟩, IsIso f ∧ f ≠ 𝟙 _ ∧
       (f : Fin 2 → Fin 2) 0 = 1 ∧ (f : Fin 2 → Fin 2) 1 = 0) :=
   ⟨isomorphicSets, fun ab cd => ⟨intervals.1 ab cd, fun _ => rfl⟩, intervals.2,
     ordinalsSkeletal, swap⟩

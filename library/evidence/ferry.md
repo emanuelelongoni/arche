@@ -85,34 +85,35 @@ alongside the question-first order in the preview.
 * [M019, 154–155 (136–137)](../sources/S.p153-156.rows.json).
   Definitions 66–67 each have one location pointing to both the
   [general test](../atoms/cat-pullback/cat.pullback.equaliser.yaml) and its
-  [Set instance](../atoms/cat-forks/cat.forks.fork.yaml). Reuse the general test under
-  `M019/S.p153-156/structured/entering`. Other structured examples
-  remain. [159–160 (141–142)](../sources/S.p157-160.cancel.json)
+  [Set instance](../atoms/cat-forks/cat.forks.fork.yaml). The other structured
+  examples are in [`cat-equaliser-examples`](../clusters/cat-equaliser-examples.json).
+  [159–160 (141–142)](../sources/S.p157-160.cancel.json)
   supplies monicity. The epic clause is in
   [an epic equaliser is an isomorphism](../atoms/cat-equalisers/cat.equalisers.epic.yaml),
   and a [problem](../atoms/cat-equalisers/x.cat.equalisers.parallel.yaml)
   sets both parts as (c) and (d) (#502).
 * [S.p182-185](../sources/S.p182-185.cones.json) · Definitions 78–79
-  on 183–184 (165–166) supply the cone and limit tests. Retain
-  `M021/S.p182-185/examples/cones` for the motivation, Definition 19*,
-  diagrams, notes and the empty, discrete and parallel examples. Theorem
+  on 183–184 (165–166) supply the cone and limit tests. Definition 19*
+  is in [`cat.limits.diagram`](../atoms/cat-limits/cat.limits.diagram.yaml) and the
+  empty, discrete and parallel examples in
+  [`cat.limits.familiar`](../atoms/cat-limits/cat.limits.familiar.yaml). Theorem
   84 begins on 185 and continues into the next block.
-* **S.p186-189** · `M021/S.p186-189/uniqueness/cones` keeps both proofs
-  of Theorem 84, Definitions 80–81 and the category checks. Preserve
-  §20.4 questions (a)–(e) and Theorems 85–87 with §20.5 replies and
-  Definition 82. The last proof continues on 190.
+* **S.p186-189** · Both proofs of Theorem 84, Definitions 80–81, the
+  questions (a)–(e) of §20.4, Theorems 85–87 and Definition 82 are covered by
+  the atoms of [smith-limits.md](smith-limits.md).
 * [S.p190-193](../sources/S.p190-193.corner.json) · 192–193 (174–175)
   supply the corner, diagonal and Definition 85. Keep the [M076 map](../sources/S.p190-193.cocone.json)
-  of Definitions 83–84 distinct. `M021/S.p190-193/dual/cocones` keeps
-  the completion of 87, cocone category, examples and commentary.
+  of Definitions 83–84 distinct. The completion of 87, the
+  category of cocones and the examples are covered by the atoms of
+  [smith-limits.md](smith-limits.md).
   Theorem 88 with its precise compatibility conditions, and the warning
   about the notation, are now [drafted](smith-pullbacks.md) (#511).
 * [S.p194-197](../sources/S.p194-197.tickets.json) · 194 (176) supplies
   the Set square. The factorisation proof here fills in the check.
   195–196 (177–178) give the kernel with the singleton on the other
   side. The general group argument, timetable and empty cases are
-  Archē’s. **Next independent slice** `M021/S.p194-197/intersection/diagonal`
-  starts on 194 at the two inclusions. That the diagonal of a pullback of
+  Archē’s. The place
+  `M021/S.p194-197/intersection/diagonal` starts on 194 at the two inclusions. That the diagonal of a pullback of
   two monics is their meet is drafted for any category in
   [`cat.receipts.meet`](../atoms/cat-receipts/cat.receipts.meet.yaml) (#363). The
   identification in Set, with disjoint subsets, and both inverse-image
@@ -131,8 +132,9 @@ alongside the question-first order in the preview.
   The closing suggestion about the product of all three objects is
   [drafted](../atoms/cat-complete/cat.complete.corner-of-three.yaml), with
   the condition that the extra coordinate needs. So are Definition 87 and
-  Theorems 99, 101 and 102 ([guide](smith-complete.md), #514, #515). Retain
-  the introductory distinctions and the set-theoretic caveats.
+  Theorems 99, 101 and 102 ([guide](smith-complete.md), #514, #515). The
+  introductory remark on exponentials and subobjects is in
+  [`cat.limits.common-ground`](../atoms/cat-limits/cat.limits.common-ground.yaml).
 * **S.p210-213** · Theorems 99, 99* and 101, with each arrow occurrence,
   the empty diagram and uniqueness, are now [drafted](smith-complete.md)
   (#514). Theorem 100 with the diagonal construction is
@@ -142,9 +144,10 @@ alongside the question-first order in the preview.
   final example of a partial order are now [drafted](smith-complete.md)
   (#514, #515, #516).
 
-All nine passage surveys remain open under #184. The named residuals
-include their diagrams, omitted arguments, notes, practice, formal work
-and review. Check claims and linked work before taking the next key.
+The claims, examples and reader questions of these pages that the
+[index of Chapters 1 to 26](../index/S/README.md) lists are held by atoms
+since issue #466. The surveys under #184 of diagrams, notes and practice are not
+recorded as done.
 
 ## Reproduce
 

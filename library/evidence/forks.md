@@ -97,8 +97,11 @@ There is no separate Sage replay.
 Peter Smith, *Introducing Category Theory*, third edition 3.4a.
 The supplied PDF matched edition S by SHA-256. The three public records
 give the physical pages, printed pages and positions in points from the
-top. The numbers below are physical, with print in parentheses. All four
-passage surveys stay open. Continue under #182 with the indicated keys.
+top. The numbers below are physical, with print in parentheses. The
+claims, examples and reader questions of these pages that the
+[index of Chapters 1 to 26](../index/S/README.md) lists are held by atoms
+since issue #466. The surveys under #182 of diagrams, notes and practice are not
+recorded as done.
 
 * [S.p149-152](../sources/S.p149-152.forks.json) (131–134).
   §16.1(a–c), Definitions 62–65, Theorem 63 with its kernel proof,
@@ -114,12 +117,11 @@ passage surveys stay open. Continue under #182 with the indicated keys.
   product of all pairs.
   [The scheme](../atoms/cat-forks/cat.forks.scheme.yaml) of Definition 5* and
   [both directions of Theorem 64](../atoms/cat-forks/cat.forks.scheme-law.yaml)
-  are drafted (#354, [map](../sources/S.p149-152.schemes.json)). Next
-  independent unit `M019/S.p149-152/schemes/triangle` starts on 152 with
-  the unique bijection of Theorem 65. §16.1(c)’s kernel question and constant
+  are drafted (#354, [map](../sources/S.p149-152.schemes.json)). The
+  unique bijection of Theorem 65 is a case of
+  [the comparison of two quotients](../atoms/cat-quotients/cat.quotients.compare-initial.yaml). §16.1(c)’s kernel question and constant
   counterexample on 150 are settled in
-  [the exact kernel](../atoms/cat-forks/cat.forks.exact-kernel.yaml) (#502). Preserve the opening group
-  motivation, notes 1–2 and the diagrams.
+  [the exact kernel](../atoms/cat-forks/cat.forks.exact-kernel.yaml) (#502).
   [Theorem 66](../atoms/cat-forks/cat.forks.scheme-coequaliser.yaml) on 152–153
   is drafted for sets with its converse (#354), and includes the step from
   respect for the closure back to commutation.
@@ -128,18 +130,19 @@ passage surveys stay open. Continue under #182 with the indicated keys.
 * [S.p153-156](../sources/S.p153-156.rows.json) (135–138).
   Backlink to Theorem 66, its diagram, proof and note 3 on 153.
   Here §§17.1–2, Definitions 66–68 and Example (1) are specialised to
-  Set. `M019/S.p153-156/structured/entering` keeps general forks,
-  the initial duality motivation, note 1, Mon and its separation
-  assumption, Top with the subspace topology and the Grp kernel example
-  into 157. Coordinate the latter with M084.q02.
+  Set. General forks are in
+  [`cat.pullback.equaliser`](../atoms/cat-pullback/cat.pullback.equaliser.yaml). Mon with
+  its separation assumption, Top and the kernel in Grp are covered since #503 in
+  [`cat-equaliser-examples`](../clusters/cat-equaliser-examples.json).
 * **S.p157-160** (139–142) has no new source map.
-  Backlink on 157 to the kernel. `M019/S.p157-160/comparison/forks`
-  keeps the arrow convention and Theorem 67 by both routes. On 158,
-  preserve the fork category of Definition 69, notes 2–3 requiring the
-  entire commuting triangle as the arrow and Definition 67* identifying
-  an equaliser with a terminal fork. `M019/S.p157-160/challenges/parallel`
-  keeps the challenge on idempotents, answered on 161–162, and the two bonus
-  tasks in note 4. The preorder, the one-object group, monic and epic
+  Backlink on 157 to the kernel. Theorem 67 by both routes is in
+  [`cat.equalisers.unique`](../atoms/cat-equalisers/cat.equalisers.unique.yaml), the
+  fork category of Definition 69 with its arrows as whole triangles in
+  [`cat.limits.fork-category`](../atoms/cat-limits/cat.limits.fork-category.yaml), and
+  Definition 67* in [`cat.limits.familiar`](../atoms/cat-limits/cat.limits.familiar.yaml).
+  The challenge on idempotents and the two bonus tasks in note 4 are set in
+  [a problem](../atoms/cat-equaliser-examples/x.cat.equaliser-examples.three-categories.yaml)
+  (#503). The preorder, the one-object group, monic and epic
   equalisers and characteristic functions are drafted in
   [cat-equalisers](smith-equalisers.md) (#502).
 * [S.p161-163](../sources/S.p161-163.labels.json) (143–145).

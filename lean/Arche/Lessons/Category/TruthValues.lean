@@ -154,7 +154,7 @@ end General
 
 section Functions
 
-open FunctionCategories
+open FunctionCategories SubobjectMeets
 
 variable {C : Type u} [Category.{v} C]
 
@@ -171,9 +171,33 @@ theorem injectiveByElements (F : Functions.{u, v, w} C) {E : C} (t : F.carrier E
   have equal : a = b := mono.right_cancellation a b agree
   rw [← ha, equal, hb]
 
+/-- In a category of functions with such a `t`, the monic arrows are the injective ones. -/
+theorem monicByElements (F : Functions.{u, v, w} C) {E : C} (t : F.carrier E)
+    (element : ∀ (A : C) (x : F.carrier A), ∃ a : E ⟶ A, F.fn a t = x ∧ ∀ b : E ⟶ A, F.fn b t = x → b = a)
+    {A B : C} (f : A ⟶ B) : Mono f ↔ Function.Injective (F.fn f) :=
+  ⟨injectiveByElements F t element f, monicOfInjective F f⟩
+
+/-- A triangle commutes when it commutes on elements. -/
+theorem readComposite (F : Functions.{u, v, w} C) {A B D : C} (f : A ⟶ B) (g : B ⟶ D) (k : A ⟶ D) :
+    f ≫ g = k ↔ ∀ x, F.fn g (F.fn f x) = F.fn k x :=
+  ⟨fun e x => by rw [← F.comp, e], fun e => F.ext _ _ fun x => (F.comp f g x).trans (e x)⟩
+
 /-- A function whose values lie in the image of an injective function factors through it. -/
 theorem factor {S X T : Type*} (s : S → X) (a : T → X) (h : ∀ t, a t ∈ Set.range s) :
     ∃ f : T → S, ∀ t, s (f t) = a t := ⟨fun t => (h t).choose, fun t => (h t).choose_spec⟩
+
+/-- An arrow factors through `s` when its values lie in the image of `s`, if every function whose
+composite with `s` is an arrow is itself an arrow. -/
+theorem belowByValues (F : Functions.{u, v, w} C) {S X T : C} (s : S ⟶ X) (a : T ⟶ X)
+    (lift : ∀ f : F.carrier T → F.carrier S, (∀ t, F.fn s (f t) = F.fn a t) → ∃ g : T ⟶ S, F.fn g = f) :
+    Below a s ↔ ∀ t, F.fn a t ∈ Set.range (F.fn s) := by
+  constructor
+  · rintro ⟨f, rfl⟩ t
+    exact ⟨F.fn f t, (F.comp f s t).symm⟩
+  · intro h
+    obtain ⟨f, hf⟩ := factor (F.fn s) (F.fn a) h
+    obtain ⟨g, rfl⟩ := lift f hf
+    exact ⟨g, F.ext _ _ fun t => (F.comp g s t).trans (hf t)⟩
 
 end Functions
 
@@ -206,10 +230,6 @@ theorem marks {A B : TwoMarked.{u}} (f : A ⟶ B) : fn f A.p = B.p ∧ fn f A.q 
 
 theorem eq {A B : TwoMarked.{u}} {f g : A ⟶ B} (h : ∀ x, fn f x = fn g x) : f = g := Arrow.eq h
 
-theorem read {A B D : TwoMarked.{u}} (f : A ⟶ B) (g : B ⟶ D) (k : A ⟶ D) :
-    f ≫ g = k ↔ ∀ x, fn g (fn f x) = fn k x :=
-  ⟨fun e x => congrFun (congrArg fn e) x, fun e => eq e⟩
-
 /-- The underlying functions. -/
 @[reducible] def functions : Functions.{u + 1, u, u} TwoMarked.{u} where
   carrier A := A.carrier
@@ -217,6 +237,9 @@ theorem read {A B D : TwoMarked.{u}} (f : A ⟶ B) (g : B ⟶ D) (k : A ⟶ D) :
   ext _ _ h := eq h
   one _ _ := rfl
   comp _ _ _ := rfl
+
+theorem read {A B D : TwoMarked.{u}} (f : A ⟶ B) (g : B ⟶ D) (k : A ⟶ D) :
+    f ≫ g = k ↔ ∀ x, fn g (fn f x) = fn k x := readComposite functions f g k
 
 /-- The object 1 of step 1. -/
 def one : TwoMarked.{u} := ⟨PUnit, .unit, .unit⟩
@@ -253,8 +276,7 @@ theorem hat_only {A : TwoMarked.{u}} (x : A.carrier) :
 
 /-- cat.classifiers.false-always.witness step 2. -/
 theorem monic_iff {A B : TwoMarked.{u}} (f : A ⟶ B) : Mono f ↔ Function.Injective (fn f) :=
-  ⟨injectiveByElements functions (E := free) none (fun _ x => ⟨hat x, hat_only x⟩) f,
-    monicOfInjective functions f⟩
+  monicByElements functions (E := free) none (fun _ x => ⟨hat x, hat_only x⟩) f
 
 /-- cat.classifiers.false-always.witness step 3. -/
 theorem pullbacks : TradingLimits.HasPullbacks TwoMarked.{u} := by
@@ -290,14 +312,9 @@ theorem mark_yes {S X : TwoMarked.{u}} (s : S ⟶ X) (x : X.carrier) :
 /-- cat.classifiers.false-always.witness step 4, the factor respects the marks. -/
 theorem below_iff {S X T : TwoMarked.{u}} (s : S ⟶ X) (inj : Function.Injective (fn s)) (a : T ⟶ X) :
     Below a s ↔ ∀ t, fn a t ∈ Set.range (fn s) := by
-  constructor
-  · rintro ⟨f, rfl⟩ t
-    exact ⟨fn f t, rfl⟩
-  · intro h
-    obtain ⟨f, hf⟩ := factor (fn s) (fn a) h
-    refine ⟨arrow f (inj ?_) (inj ?_), eq hf⟩
-    · rw [hf, (marks a).1, (marks s).1]
-    · rw [hf, (marks a).2, (marks s).2]
+  refine belowByValues functions s a fun f hf => ⟨arrow f (inj ?_) (inj ?_), rfl⟩
+  · exact (hf _).trans ((marks a).1.trans (marks s).1.symm)
+  · exact (hf _).trans ((marks a).2.trans (marks s).2.symm)
 
 theorem membership {S X : TwoMarked.{u}} (s : S ⟶ X) (hs : Mono s) : Membership terminal yes s (mark s) := by
   intro T a

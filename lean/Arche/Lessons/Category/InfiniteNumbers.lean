@@ -410,10 +410,7 @@ end Witness
 
 section FiniteSets
 
-open CartesianClosedLaws
-
-/-- The category of finite sets. -/
-abbrev FinSets := Some (Finite : Type u → Prop)
+open SetsWithProperty
 
 /-- Its terminal objects, for instance `{∗}`. -/
 def single : FinSets.{u} := ⟨PUnit, inferInstance⟩

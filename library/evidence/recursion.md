@@ -106,36 +106,36 @@ physical PDF interval, printed interval, vertical position in points
 from the top of the first physical page and the role of each occurrence.
 There are no numbered exercise starts here. The two requests on pages
 250 and 251 remain distinct informal prompts. The lamps, railway and
-ticket are Archē contributions. All three surveys remain open under
-[#186](https://github.com/emanuelelongoni/arche/issues/186).
+ticket are Archē contributions. The claims and reader questions
+of Chapter 26 that the [index of Chapters 1 to 26](../index/S/README.md) lists are
+held by atoms. The surveys of notes and diagrams under
+[#186](https://github.com/emanuelelongoni/arche/issues/186) are not recorded as done.
 
 * [S.p242-245](../sources/S.p242-245.nno.json), printed 224–227.
-  Use Definitions 100–102 for the two equations. Preserve
-  `M023/S.p242-245/sequence/maps` for the opening infinity question,
-  Lawvere attribution, the category laws and corollary (C), repetition
-  and stray elements. The requested proof for the explicit set coding is
+  Use Definitions 100–102 for the two equations. The place
+  `M023/S.p242-245/sequence/maps` has the opening infinity question,
+  the category laws and corollary (C), repetition and stray elements. The requested proof for the explicit set coding is
   [this problem](../atoms/cat-recursion/x.cat.recursion.set-coding.yaml)
   with its [solution](../atoms/cat-recursion/x.cat.recursion.set-coding.solution.yaml)
   (#358), certified in
   [NaturalNumbersObject.lean](../../lean/Arche/Lessons/Category/NaturalNumbersObject.lean).
-  Also keep Theorem 123, the trivial example, Definition 103,
+  The unit also has Theorem 123, the trivial example, Definition 103,
   Theorem 124 with M022’s negation and non-degeneracy, Definition 104,
   the FinSet question and the start of Theorems 125–126 through 247.
 * [S.p246-249](../sources/S.p246-249.rules.json), printed 228–231.
-  Backlink to the predecessor lemma. Preserve
-  `M023/S.p246-249/induction/subobject` for the Dedekind–Peano
+  Backlink to the predecessor lemma. The place
+  `M023/S.p246-249/induction/subobject` has the Dedekind–Peano
   comparison, both readings of induction, the translated subobject
   diagram and Smith’s exact Theorem 127 proof using Theorem 118.
-  Keep a separate check of the need for its assumptions. The two rules
+  Which assumptions each theorem needs is set in
+  [a problem](../atoms/cat-numbers/x.cat.numbers.assumptions.yaml). The two rules
   of §26.4(a–b) motivate the ticket. Retain the larger question of
   which primitive recursive functions can be obtained, including
   argument-dependent updates. The (P) application continues on 250.
 * [S.p250-253](../sources/S.p250-253.parameter.json), printed 232–235.
   Use §26.4(c–d), the requested numeral calculation and the proof
-  sketch through 251. Preserve `M023/S.p250-253/integers/quotient`
-  for §26.5, both footnotes and the projection question. Check the
-  order of the two cross sums against the product arrows before
-  using commutativity. Preserve `M023/S.p250-253/interlude/functors`
+  sketch through 251. The place `M023/S.p250-253/integers/quotient`
+  has §26.5 with the projection question. Preserve `M023/S.p250-253/interlude/functors`
   for the construction inventory, Riehl and Johnstone attributions,
   comparisons of teaching order, footnote 3, notation change and
   the transition to M024. The page carries only the introductory

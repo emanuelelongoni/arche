@@ -124,8 +124,8 @@ remain open for kernels as equalisers, quotients in three categories,
 image factorisation and universal properties inside and outside
 abelian categories.
 
-Return `S.p116-119.q01` to [M017](https://github.com/emanuelelongoni/arche/issues/180)
-for the remaining §12.1 discussion and §12.2 examples. Hand
+The rest of §12.1 and the examples of §12.2 are covered, see
+[Chapter 12](../index/S/chapter-12.md). Hand
 `M091/M084.q01/product-test/return` to [#263](https://github.com/emanuelelongoni/arche/issues/263).
 The standalone link keeps two pages open. The
 [assembled reading](product-return.md) keeps both starts, attempts and

@@ -189,22 +189,15 @@ def HasBinaryProducts (C : Type u) [Category.{v} C] : Prop :=
 def HasFiniteProducts (C : Type u) [Category.{v} C] : Prop :=
   ∀ (n : ℕ) (X : Fin n → C), ∃ (P : C) (p : ∀ j, P ⟶ X j), FamilyProduct p
 
-/-- One chosen product for each pair of objects. -/
-structure Choice (C : Type u) [Category.{v} C] where
-  prod : C → C → C
-  fst : ∀ X Y, prod X Y ⟶ X
-  snd : ∀ X Y, prod X Y ⟶ Y
-  isProduct : ∀ X Y, Product (fst X Y) (snd X Y)
-
 variable {C : Type u} [Category.{v} C]
 
 /-- The object `(⋯((X₁ × X₂) × X₃)⋯) × Xₙ`, for `n ≥ 1`. -/
-def Choice.bracket (c : Choice C) : ∀ n : ℕ, (Fin (n + 1) → C) → C
+def _root_.Arche.Lessons.Category.ProductArrows.Choice.bracket (c : Choice C) : ∀ n : ℕ, (Fin (n + 1) → C) → C
   | 0, X => X 0
   | n + 1, X => c.prod (c.bracket n fun j => X j.castSucc) (X (Fin.last (n + 1)))
 
 /-- Its projections, composites of the given ones. -/
-def Choice.proj (c : Choice C) : ∀ (n : ℕ) (X : Fin (n + 1) → C) (j : Fin (n + 1)),
+def _root_.Arche.Lessons.Category.ProductArrows.Choice.proj (c : Choice C) : ∀ (n : ℕ) (X : Fin (n + 1) → C) (j : Fin (n + 1)),
     c.bracket n X ⟶ X j
   | 0, X, j => eqToHom (congrArg X (Subsingleton.elim (α := Fin 1) 0 j))
   | n + 1, X, j => Fin.lastCases (motive := fun j => c.bracket (n + 1) X ⟶ X j) (c.snd _ _)
@@ -228,7 +221,7 @@ theorem bracketProduct (c : Choice C) :
   | succ n ih =>
     intro X S a
     have step := oneMoreFactor (ih fun j => X j.castSucc)
-      (c.isProduct (c.bracket n fun j => X j.castSucc) (X (Fin.last (n + 1))))
+      (c.binary (c.bracket n fun j => X j.castSucc) (X (Fin.last (n + 1))))
     obtain ⟨z, hz, only⟩ := step S (fun | some j => a j.castSucc | none => a (Fin.last (n + 1)))
     have last : c.proj (n + 1) X (Fin.last (n + 1)) = c.snd _ _ := by
       simp only [Choice.proj]
@@ -627,8 +620,8 @@ bracketings are the same object. -/
 theorem skeletal {C : Type u} [Category.{v} C] (c : Choice C)
     (equal : ∀ X Y : C, Nonempty (X ≅ Y) → X = Y) (X Y Z : C) :
     c.prod (c.prod X Y) Z = c.prod X (c.prod Y Z) := by
-  obtain ⟨f, _⟩ := regroupOnly (c.isProduct X Y) (c.isProduct _ Z) (c.isProduct Y Z)
-    (c.isProduct X _)
+  obtain ⟨f, _⟩ := regroupOnly (c.binary X Y) (c.binary _ Z) (c.binary Y Z)
+    (c.binary X _)
   exact equal _ _ ⟨f⟩
 
 /-! ### Objects up to isomorphism -/
@@ -641,17 +634,17 @@ theorem monoidLike {C : Type u} [Category.{v} C] (c : Choice C) {T : C} (h : Ter
     (∀ X Y, Nonempty (c.prod X Y ≅ c.prod Y X)) ∧
     (∀ {X X' Y Y' : C} (f : X ⟶ X') (f' : X' ⟶ X) (g : Y ⟶ Y') (g' : Y' ⟶ Y),
       Inverse f f' → Inverse g g' →
-      Inverse (times (c.isProduct X Y) (c.isProduct X' Y') f g)
-        (times (c.isProduct X' Y') (c.isProduct X Y) f' g')) := by
+      Inverse (times (c.binary X Y) (c.binary X' Y') f g)
+        (times (c.binary X' Y') (c.binary X Y) f' g')) := by
   refine ⟨fun X Y Z => ?_, fun X => ?_, fun X Y => ?_, fun {X X' Y Y'} f f' g g' hf hg => ⟨?_, ?_⟩⟩
-  · obtain ⟨f, _⟩ := regroupOnly (c.isProduct X Y) (c.isProduct _ Z) (c.isProduct Y Z)
-      (c.isProduct X _)
+  · obtain ⟨f, _⟩ := regroupOnly (c.binary X Y) (c.binary _ Z) (c.binary Y Z)
+      (c.binary X _)
     exact ⟨f⟩
-  · exact (TerminalFactors.productWithTerminal h X).2.2.2 (c.isProduct T X) (c.isProduct X T)
-  · obtain ⟨f, _⟩ := comparison (c.isProduct X Y) (mirror (c.isProduct Y X))
+  · exact (TerminalFactors.productWithTerminal h X).2.2.2 (c.binary T X) (c.binary X T)
+  · obtain ⟨f, _⟩ := comparison (c.binary X Y) (mirror (c.binary Y X))
     exact ⟨f⟩
-  · rw [(interchange (c.isProduct X Y)).2.1, hf.1, hg.1, (interchange (c.isProduct X Y)).1]
-  · rw [(interchange (c.isProduct X' Y')).2.1, hf.2, hg.2, (interchange (c.isProduct X' Y')).1]
+  · rw [(interchange (c.binary X Y)).2.1, hf.1, hg.1, (interchange (c.binary X Y)).1]
+  · rw [(interchange (c.binary X' Y')).2.1, hf.2, hg.2, (interchange (c.binary X' Y')).1]
 
 /-- cat.families.monoid-like, partial orders. `m x y` is a greatest lower bound and `e` is the
 greatest element. -/

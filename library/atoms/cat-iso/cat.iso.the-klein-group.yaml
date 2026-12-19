@@ -1,0 +1,35 @@
+id: cat.iso.the-klein-group
+kind: explanation
+cluster: cat-iso
+status: draft
+body: |-
+  **Who is "the" Klein four-group?** There are many Klein four-groups. The residues $1, 3, 5, 7$ with multiplication modulo $8$ form one. The four symmetries of a rectangle that is not a square form another. The first consists of numbers and the second of motions. They are isomorphic and not the same. So what do we mean by the sentence "the Klein four-group is abelian"?
+
+  *First reading: a general statement.* It says that every Klein four-group is abelian. We then use "the" as in "the swallow flies south in autumn". This reading needs no new object. It works well for a property that passes from a group to its isomorphic copies ([[grp.homs.isomorphic-groups]]). Then it is enough to check one Klein four-group. Commutativity is such a property. To have numbers as elements is not, and in this reading the sentence "the elements of the Klein four-group are numbers" is false.
+
+  *Second reading: a group of its own.* Some philosophers hold that besides all these groups there is an abstract one. Its elements have no nature of their own, only the places that the multiplication table gives them. The other groups are then copies that fill these places. Views of this kind are called *non-eliminative* or *ante rem* structuralism. Smith mentions Dedekind as a possible origin.
+
+  *An objection that group theory makes vivid.* Let $V = \lbrace e, a, b, ab \rbrace$ be a Klein four-group. Every permutation of $a$, $b$, $ab$ that fixes $e$ is an automorphism of $V$ ([[grp.zoo.v4-automorphisms]]). So whatever can be said about $a$ in terms of the group operation alone can also be said about $b$ and about $ab$. If the elements of the abstract group had no other properties, nothing would tell these three apart, and one may ask why they are three and not one. In the literature this is called the *identity problem*. A well-known form of it concerns the complex numbers $i$ and $-i$, which conjugation exchanges. Defenders have answered, for instance, that the difference of two objects may be taken as basic and need not rest on a property.
+
+  *What this library does.* We use the first reading. No proof here depends on whether there is an abstract group over and above the others. The question is left open.
+source:
+  path: library/evidence/smith-cautions.md
+references:
+- grp.homs.isomorphic-groups
+- grp.zoo.v4-automorphisms
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+  quoted:
+  - "The views called non-eliminative and ante rem, the identity problem (with the references to Burgess 1999 and Keränen 2001 and the example of i and −i) and the reply that takes identity as primitive: E. Reck and G. Schiemer, Structuralism in the Philosophy of Mathematics, Stanford Encyclopedia of Philosophy, revised 17 September 2025, Sections 1.2, 1.3 and 2.1. The cited papers were not opened."
+requires:
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: "It defines isomorphic groups and properties that pass between them."
+- atom: grp.zoo.v4-automorphisms
+  capability: apply
+  reason: "All permutations of the three elements of order two are automorphisms."
+relations:
+- relation: illuminates
+  target: grp.homs.isomorphic-groups
+  reason: "It asks what the definite article means there."

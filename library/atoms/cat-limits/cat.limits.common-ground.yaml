@@ -1,0 +1,81 @@
+id: cat.limits.common-ground
+kind: explanation
+cluster: cat-limits
+status: draft
+body: |-
+  **Limits, colimits, exponentials and subobjects compared.** Limits and colimits are not the only things defined by arrows. It helps to see what exponentials share with them and what they do not.
+
+  *What they share.* Each is an initial or a terminal object of a category built for the purpose.
+
+  | In $C$ | is | in the category of |
+  |---|---|---|
+  | a limit of $D$ | terminal | cones over $D$ ([[cat.limits.cone-category]]) |
+  | a colimit of $D$ | initial | cocones under $D$ ([[cat.limits.dual]]) |
+  | an exponential of $K$ by $B$ | terminal | arrows $A \times B \to K$ with parameter $A$ ([[cat.transpose.terminal]]) |
+
+  So all three are unique up to exactly one isomorphism of the category in question. This is the pattern of a universal property ([[cat.limits.universal-property]]), and an exponential belongs to it.
+
+  *Where they differ.* Compare the arrows from an object $S$ into the new object.
+
+  - An arrow from $S$ into a limit of $D$ amounts to a cone, that is, to arrows that start at $S$ itself.
+  - An arrow from $S$ into $K^B$ amounts to an arrow $S \times B \to K$. It starts at a product with $S$ and not at $S$.
+
+  So evaluation $K^B \times B \to K$ is not a leg of a cone with vertex $K^B$, and the definition of an exponential names no diagram. In this sense exponentials are not defined as limits, nor as colimits. Whether the object $K^B$ is also a limit is another question. For sets it is ([[cat.limits.exponentials-apart]]).
+
+  *A slip to avoid.* Every cone factors through a limit cone by exactly one arrow. One would like to say in the same way that every $f \colon A \times B \to K$ factors through $ev$ by exactly one arrow $A \times B \to K^B \times B$. This is false ([[cat.transpose.factors-once]]). There is exactly one arrow *of the form* $h \times 1_B$.
+
+  *Subobjects.* The definition of a subobject of $X$ asks for a monic arrow $s \colon S \to X$ and names no diagram either ([[cat.subobjects.subobject]]). It does not single out one object up to isomorphism, since $X$ has in general many subobjects. In sets every subobject is an equaliser ([[cat.equalisers.subset]]). But this is not part of the definition, and it fails in other categories. Among monoids, the inclusion of the positive integers in the positive rational numbers, both with multiplication, is monic, because it is injective. It is also epic ([[cat.cancel.epic-not-surjective.witness]]), and it is not an isomorphism. So it is not an equaliser of any pair of arrows ([[cat.equalisers.epic]]).
+
+  So a proof that a category has all small limits says nothing yet about its exponentials. Nor does it make the monic arrows equalisers, as the category of monoids shows ([[cat.complete.standard]]).
+source:
+  path: library/evidence/smith-cautions.md
+references:
+- cat.cancel.epic-not-surjective.witness
+- cat.complete.standard
+- cat.equalisers.epic
+- cat.equalisers.subset
+- cat.limits.cone-category
+- cat.limits.dual
+- cat.limits.exponentials-apart
+- cat.limits.universal-property
+- cat.subobjects.subobject
+- cat.transpose.factors-once
+- cat.transpose.terminal
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+requires:
+- atom: cat.limits.universal-property
+  capability: read
+  reason: "It describes the common pattern."
+- atom: cat.limits.cone-category
+  capability: apply
+  reason: "Limits are terminal cones."
+- atom: cat.limits.dual
+  capability: apply
+  reason: "Colimits are initial cocones."
+- atom: cat.transpose.terminal
+  capability: apply
+  reason: "Exponentials are terminal objects of a category of parameterised arrows."
+- atom: cat.limits.exponentials-apart
+  capability: apply
+  reason: "Limits and exponentials do not give each other."
+- atom: cat.subobjects.subobject
+  capability: read
+  reason: "The last part is about subobjects."
+- atom: cat.equalisers.epic
+  capability: apply
+  reason: "An equaliser that is epic is an isomorphism."
+- atom: cat.cancel.epic-not-surjective.witness
+  capability: apply
+  reason: "It gives an epic inclusion of monoids."
+- atom: cat.equalisers.subset
+  capability: apply
+  reason: "In sets every subobject is an equaliser."
+- atom: cat.complete.standard
+  capability: apply
+  reason: "The category of monoids has all small limits."
+relations:
+- relation: illuminates
+  target: cat.limits.universal-property
+  reason: "Exponentials are a further row of the table there."

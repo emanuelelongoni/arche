@@ -1,0 +1,37 @@
+id: cat.coequalisers.quotients-compared
+kind: statement
+cluster: cat-coequalisers
+status: draft
+body: |-
+  **Theorem (epic arrows and coequalisers as quotients).** Quotient objects are those of [[cat.coequalisers.quotient-object]].
+
+  1. In any category, two quotient objects $(Q, e)$ and $(Q', e')$ of $X$ are equivalent if and only if there is an isomorphism $u \colon Q \to Q'$ with $u \circ e = e'$.
+  2. In any category, if $q \colon X \to Q$ is a coequaliser of some pair of arrows, then $(Q, q)$ is a quotient object of $X$.
+  3. *Sets.* For a surjective function $e \colon X \to Q$ let $x \sim_e x'$ mean $e(x) = e(x')$. Then $e$ is a coequaliser of the two projections from the set of pairs with $x \sim_e x'$. Sending the class of $(Q, e)$ to $\sim_e$ is a bijection from the classes of quotient objects of $X$ to the equivalence relations on $X$.
+  4. *Monoids.* Let $P$ be the positive integers and $L$ the positive rational numbers, both with multiplication. The inclusion $i \colon P \to L$ makes $L$ a quotient object of $P$ in the category of monoids. But $i$ is not a coequaliser of any pair of arrows.
+
+  So if we define quotients as epic arrows, the positive rational numbers are a quotient of the positive integers. Nothing has been divided out here, since $i$ is injective. This speaks for the definition by coequalisers when we want to generalise division by an equivalence relation.
+source:
+  path: library/evidence/smith-cautions.md
+references:
+- cat.coequalisers.quotient-object
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+requires:
+- atom: cat.coequalisers.quotient-object
+  capability: read
+  reason: "The theorem is about these."
+- atom: cat.coequalisers.coequaliser
+  capability: read
+  reason: "They are compared with coequalisers."
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: "Part 1 speaks of an isomorphism."
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: "Part 3 speaks of equivalence relations."
+relations:
+- relation: contrasts-with
+  target: cat.subobjects.image-of-function
+  reason: "There a subobject of a set is matched with a subset. Here a quotient object is matched with an equivalence relation."

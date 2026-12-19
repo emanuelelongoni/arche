@@ -1,0 +1,44 @@
+id: cat.limits.exponentials-apart
+kind: statement
+cluster: cat-limits
+status: draft
+body: |-
+  **Theorem (limits do not give exponentials, nor exponentials limits).**
+
+  1. *A set of functions is a limit.* Let $B$ and $K$ be sets, and let $K^B$ be the set of all functions $B \to K$. For $b \in B$ let $ev_b \colon K^B \to K$ send $h$ to $h(b)$. Then $K^B$ with the arrows $ev_b$ is a product of the family that gives $K$ to every $b \in B$. So it is a limit of a diagram with the members of $B$ as indices and without edges.
+  2. *All limits and colimits, and few exponentials.* The category of groups has all small limits and all small colimits. But if there is a nontrivial homomorphism $B \to K$, the exponential $K^B$ does not exist. So in particular the product of copies of $K$, one for each element of $B$, is then no exponential of $K$ by $B$.
+  3. *All exponentials, and not all limits.* The category of nonempty sets has all finite products and all exponentials, but it lacks some equalisers.
+
+  *What follows.* To show that a category has all small limits and colimits says nothing about exponentials, and conversely all exponentials with all finite products do not give all finite limits. The two have to be studied separately. This is why *properly Cartesian closed* names both conditions ([[cat.complete.finitely-complete]]).
+
+  *What does not follow.* People say that exponentials are not limits. This is a statement about the definitions. By part 1 the object $K^B$ can still be a limit. In sets the members of $B$ serve as the indices of a diagram. An object $B$ of another category need not have members, and if it has some, as in groups, the recipe of part 1 can fail, by part 2.
+source:
+  path: library/evidence/smith-cautions.md
+references:
+- cat.complete.finitely-complete
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+requires:
+- atom: cat.exponentials.set
+  capability: read
+  reason: "The set of functions is the exponential of two sets."
+- atom: cat.families.product
+  capability: read
+  reason: "Part 1 asserts a product of a family."
+- atom: cat.limits.limit
+  capability: read
+  reason: "Products without edges are limits."
+- atom: cat.complete.complete
+  capability: read
+  reason: "Part 2 speaks of all small limits."
+- atom: cat.cocomplete.cocomplete
+  capability: read
+  reason: "Part 2 speaks of all small colimits."
+- atom: cat.transpose.all
+  capability: read
+  reason: "Parts 2 and 3 speak of exponentials."
+relations:
+- relation: illuminates
+  target: cat.complete.finitely-complete
+  reason: "It shows that the two conditions in properly Cartesian closed are independent of each other."

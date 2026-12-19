@@ -1,0 +1,30 @@
+id: cat.pairing.two-arguments.proof
+kind: proof
+cluster: cat-pairing
+status: draft
+body: |-
+  *Idea.* Rule (I) of a scheme makes the formula work, and rule (II) leaves no other choice.
+
+  *Step 1: it exists.* Put $\bar c(o) = c(\pi_1(o), \pi_2(o))$. For $x \in X$ and $y \in Y$ rule (I) gives $\pi_1(\mathrm{pr}(x, y)) = x$ and $\pi_2(\mathrm{pr}(x, y)) = y$. So $\bar c(\mathrm{pr}(x, y)) = c(x, y)$.
+
+  *Step 2: it is the only one.* Let $d \colon O \to Z$ also satisfy $d(\mathrm{pr}(x, y)) = c(x, y)$ for all $x$ and $y$. Let $o \in O$. By rule (II), $o = \mathrm{pr}(\pi_1(o), \pi_2(o))$. So
+  $$d(o) = d(\mathrm{pr}(\pi_1(o), \pi_2(o))) = c(\pi_1(o), \pi_2(o)) = \bar c(o) .$$
+  Hence $d = \bar c$. $\blacksquare$
+
+  *Where rule (II) is needed.* If $O$ contained an object that is no code, $d$ could take any value there, as soon as $Z$ has two members.
+source:
+  path: library/evidence/smith-cautions.md
+references: []
+proves: cat.pairing.two-arguments
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+requires:
+- atom: cat.pairing.scheme
+  capability: apply
+  reason: "Rule (I) gives existence and rule (II) uniqueness."
+steps:
+- id: exists
+  output: "The formula has the required values."
+- id: unique
+  output: "Every object of O is a code, so the values are forced."

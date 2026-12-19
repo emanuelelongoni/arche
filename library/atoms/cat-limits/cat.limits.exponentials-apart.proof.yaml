@@ -1,0 +1,52 @@
+id: cat.limits.exponentials-apart.proof
+kind: proof
+cluster: cat-limits
+status: draft
+body: |-
+  *Idea.* For sets, a function $B \to K$ is the family of its values. That is a member of a product. For the other two parts it is enough to point to categories that have one thing and lack the other.
+
+  *Step 1: functions are families.* Let $a_b \colon S \to K$ be a function for every $b \in B$. A function $u \colon S \to K^B$ satisfies $ev_b \circ u = a_b$ for all $b$ if and only if
+  $$u(s)(b) = a_b(s) \qquad \text{for all } s \in S,\ b \in B .$$
+  This says which function $u(s)$ is, so there is exactly one such $u$. Hence $K^B$ with the $ev_b$ is a product of the family. A product of a family is a limit of the diagram without edges ([[cat.limits.familiar]]). This proves part 1. If $B$ is empty, there is one function $B \to K$, and $K^B$ is a terminal object, as a limit of the empty diagram must be.
+
+  *Step 2: groups.* Groups have all small limits by [[cat.complete.standard]] and all small colimits by [[cat.cocomplete.standard]]. If there is a homomorphism $B \to K$ other than the trivial one, the exponential does not exist by [[cat.closed.null-object]], part 3. An example is $B = K = \mathbb{Z}$ with the identity. The product of copies of $K$ exists, since it is a small limit. So it is not an exponential.
+
+  *Step 3: nonempty sets.* By [[cat.closed.nonempty-sets]] this category is Cartesian closed, and two functions from a set with one member to $\lbrace 0, 1 \rbrace$ have no equaliser in it. $\blacksquare$
+source:
+  path: library/evidence/smith-cautions.md
+references:
+- cat.closed.nonempty-sets
+- cat.closed.null-object
+- cat.cocomplete.standard
+- cat.complete.standard
+- cat.limits.familiar
+proves: cat.limits.exponentials-apart
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+requires:
+- atom: cat.exponentials.set
+  capability: read
+  reason: "Evaluation sends a function and an argument to a value."
+- atom: cat.limits.familiar
+  capability: apply
+  reason: "A product of a family is a limit of a diagram without edges."
+- atom: cat.complete.standard
+  capability: apply
+  reason: "Groups have all small limits."
+- atom: cat.cocomplete.standard
+  capability: apply
+  reason: "Groups have all small colimits."
+- atom: cat.closed.null-object
+  capability: apply
+  reason: "Most exponentials of groups do not exist."
+- atom: cat.closed.nonempty-sets
+  capability: apply
+  reason: "It gives the category for part 3."
+steps:
+- id: families
+  output: "A function is the family of its values."
+- id: groups
+  output: "Limits and colimits without exponentials."
+- id: nonempty
+  output: "Exponentials without equalisers."

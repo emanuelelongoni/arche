@@ -1,0 +1,49 @@
+id: cat.subobjects.monics-first.proof
+kind: proof
+cluster: cat-subobjects
+status: draft
+body: |-
+  *Idea.* A pullback has exactly one mediating arrow for each cone. A cone over $\chi$ and $t$ has only one interesting leg, since the leg to $1$ is forced.
+
+  *Step 1: pullbacks of a point are monic.* Let $a, b \colon T \to S$ satisfy $s \circ a = s \circ b$. Let $!_T \colon T \to 1$ and $!_S \colon S \to 1$ be the only arrows. Then $!_S \circ a = {!_T} = {!_S} \circ b$. So $a$ and $b$ are both mediating arrows for the cone with legs $s \circ a$ and $!_T$. There is only one, so $a = b$. This proves part 1.
+
+  *Step 2: the condition is sufficient.* Let $s$ be injective, and suppose $\chi(x) = \tau$ exactly for $x$ in the image of $s$. Then $\chi(s(v)) = \tau$ for all $v \in S$, so the square commutes. Let $a \colon T \to X$ satisfy $\chi(a(w)) = \tau$ for all $w \in T$. Then every $a(w)$ is in the image of $s$. Since $s$ is injective, there is exactly one $v \in S$ with $s(v) = a(w)$. So there is exactly one function $u \colon T \to S$ with $s \circ u = a$, and the square is a pullback.
+
+  *Step 3: it is necessary.* Let the square be a pullback. It commutes, so $\chi = \tau$ on the image of $s$. Let $\chi(x) = \tau$ for some $x \in X$. The function $\lbrace \ast \rbrace \to X$ that picks $x$ is a leg of a cone, so it is $s \circ u$ for some $u$. Hence $x = s(u(\ast))$ is in the image of $s$. This proves part 2.
+
+  *Step 4: count the functions.* By part 2 we must count the $\chi$ with value $\tau$ on the image of $s$ and with some other value at every $x$ outside the image. If $s$ is a bijection, nothing lies outside, and there is exactly one $\chi$. Suppose there is an $x$ outside the image.
+
+  - If $\Omega = \lbrace \tau \rbrace$, there is no value for $x$, so there is no $\chi$.
+  - If $\Omega$ has exactly one member besides $\tau$, this is the value at every $x$ outside, so there is exactly one $\chi$.
+  - If $\Omega$ has two other members, the constant choice of the one and the constant choice of the other give two different $\chi$.
+
+  This proves part 3. $\blacksquare$
+source:
+  path: library/evidence/smith-cautions.md
+references: []
+proves: cat.subobjects.monics-first
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+requires:
+- atom: cat.pullback.corner
+  capability: apply
+  reason: "Each cone has exactly one mediating arrow."
+- atom: cat.cancel.mono
+  capability: apply
+  reason: "Step 1 checks the definition."
+- atom: cat.cancel.initial
+  capability: apply
+  reason: "There is exactly one arrow to a terminal object."
+steps:
+- id: monic
+  output: "Two arrows with equal composites mediate the same cone."
+- id: sufficient
+  output: "The stated condition gives a pullback."
+- id: necessary
+  output: "A single point tests the condition."
+- id: count
+  output: "Count the values outside the image."
+  after:
+  - sufficient
+  - necessary

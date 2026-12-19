@@ -1,0 +1,49 @@
+id: cat.coequalisers.quotient-object
+kind: definition
+cluster: cat-coequalisers
+status: draft
+body: |-
+  **Definition (quotient object).** Let $X$ be an object of a category.
+
+  - A *quotient object* of $X$ is a pair $(Q, e)$ of an object $Q$ and an epic arrow $e \colon X \to Q$ ([[cat.cancel.epi]]).
+  - Two quotient objects $(Q, e)$ and $(Q', e')$ of $X$ are *equivalent* if each arrow factors through the other: there are arrows $h \colon Q \to Q'$ and $h' \colon Q' \to Q$ with $e' = h \circ e$ and $e = h' \circ e'$.
+
+  Many authors call the whole class of equivalent epic arrows a quotient object, or simply a quotient of $X$.
+
+  *It is the dual of a subobject.* In $C^{op}$ the arrow $e^\star$ goes from $Q$ to $X$, and it is monic there exactly when $e$ is epic in $C$ ([[cat.duality.notions]]). The equation $e' = h \circ e$ becomes $e'^\star = e^\star \circ h^\star$. So the quotient objects of $X$ in $C$ are the subobjects of $X$ in $C^{op}$, with the same equivalence ([[cat.subobjects.subobject]]).
+
+  *Example.* Let $X = \lbrace 1, 2, 3, 4 \rbrace$, and let $e \colon X \to \lbrace \text{odd}, \text{even} \rbrace$ send each number to its parity. This is surjective, hence epic in the category of sets ([[cat.cancel.surjective]]). The function $e' \colon X \to \lbrace 0, 1 \rbrace$ that gives the remainder modulo $2$ is an equivalent quotient object. Both describe the division of $X$ into $\lbrace 1, 3 \rbrace$ and $\lbrace 2, 4 \rbrace$.
+
+  *Two uses of the word quotient.* In sets one also calls the result of dividing by an equivalence relation a quotient, and this is a coequaliser ([[cat.forks.scheme-coequaliser]]). In sets the two uses agree. In other categories an epic arrow need not be a coequaliser ([[cat.coequalisers.quotients-compared]]).
+source:
+  path: library/evidence/smith-cautions.md
+references:
+- cat.cancel.epi
+- cat.cancel.surjective
+- cat.coequalisers.quotients-compared
+- cat.duality.notions
+- cat.forks.scheme-coequaliser
+- cat.subobjects.subobject
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+requires:
+- atom: cat.cancel.epi
+  capability: read
+  reason: "A quotient object is given by an epic arrow."
+- atom: cat.subobjects.subobject
+  capability: read
+  reason: "It is the notion whose dual is taken."
+- atom: cat.duality.notions
+  capability: apply
+  reason: "Monic and epic are dual."
+- atom: cat.cancel.surjective
+  capability: apply
+  reason: "In sets the epic arrows are the surjective functions."
+relations:
+- relation: contrasts-with
+  target: cat.subobjects.subobject
+  reason: "The dual notion, with epic arrows out of X."
+- relation: illuminates
+  target: cat.classifiers.quotient-classifier
+  reason: "It names the things that a quotient classifier would classify."

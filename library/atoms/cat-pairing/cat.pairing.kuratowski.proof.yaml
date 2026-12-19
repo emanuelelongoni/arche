@@ -1,0 +1,45 @@
+id: cat.pairing.kuratowski.proof
+kind: proof
+cluster: cat-pairing
+status: draft
+body: |-
+  *Idea.* The code has only two candidates for members, $\lbrace m \rbrace$ and $\lbrace m, n \rbrace$. So every question about its members is a question about these two sets.
+
+  *Step 1: count.* If $m = n$, then $\lbrace m, n \rbrace = \lbrace m \rbrace$, and the code is $\lbrace \lbrace m \rbrace \rbrace$. If $m \neq n$, then $\lbrace m \rbrace$ has one member and $\lbrace m, n \rbrace$ has two, so they are different. This proves part 1.
+
+  *Step 2: the first entry.* Suppose $m \in k(m, n)$. Then $m = \lbrace m \rbrace$ or $m = \lbrace m, n \rbrace$. In both cases $m \in m$, which is excluded. This proves part 2.
+
+  *Step 3: the second entry.* This is the decisive step. Suppose $n \in k(m, n)$. Then $n = \lbrace m \rbrace$ or $n = \lbrace m, n \rbrace$. The second case gives $n \in n$, which is excluded. The first case gives no contradiction, since $\lbrace m \rbrace$ does not mention $n$. So $n = \lbrace m \rbrace$. Conversely, if $n = \lbrace m \rbrace$, then $n$ is a member of $k(m, n)$ by the definition of the code. This proves part 3.
+
+  *Step 4: the other rule recovers both entries.* The set $\lbrace m \rbrace$ is not empty, so $\lbrace \lbrace m \rbrace, \varnothing \rbrace$ has exactly two members. The set $\lbrace \lbrace n \rbrace \rbrace$ has exactly one. So $w(m, n)$ has two members, and we can tell them apart by counting. The one with a single member gives $\lbrace n \rbrace$, hence $n$. The one with two members gives $\lbrace m \rbrace$ as its member that is not empty, hence $m$. So $w(m, n)$ determines $m$ and $n$.
+
+  *Step 5: the two codes differ.* Suppose $k(m, n) = w(m, n)$. The right side has two members, so $m \neq n$ by part 1. Compare the members with exactly one member, and then those with two:
+  $$\lbrace m \rbrace = \lbrace \lbrace n \rbrace \rbrace, \qquad \lbrace m, n \rbrace = \lbrace \lbrace m \rbrace, \varnothing \rbrace .$$
+  The first equation gives $m = \lbrace n \rbrace$, so $m$ is not empty. By the second equation $m$ is $\lbrace m \rbrace$ or $\varnothing$, so $m = \lbrace m \rbrace$. Hence $\lbrace n \rbrace = \lbrace m \rbrace$ and $n = m$, a contradiction. This proves part 4. $\blacksquare$
+
+  *Where the assumption is used.* Only steps 2 and 3 use that no set is a member of itself. If there were a set with $m = \lbrace m \rbrace$, then $k(m, m) = \lbrace \lbrace m \rbrace \rbrace = \lbrace m \rbrace = m$, and $m$ would be a member of its own code.
+source:
+  path: library/evidence/smith-cautions.md
+references: []
+proves: cat.pairing.kuratowski
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+requires:
+- atom: cat.size.graph-codes
+  capability: apply
+  reason: "It gives the notion of a pairing rule that step 4 checks."
+steps:
+- id: count
+  output: "The code has one member exactly when the entries are equal."
+- id: first
+  output: "The first entry is not a member."
+- id: second
+  output: "The second entry is a member exactly when it is {m}."
+- id: other
+  output: "The rule w determines both entries."
+- id: differ
+  output: "The two rules never give the same code."
+  after:
+  - count
+  - other

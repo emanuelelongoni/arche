@@ -1,0 +1,17 @@
+id: cat.transpose.factors-once
+kind: refuted-claim
+cluster: cat-transpose
+status: draft
+body: |-
+  Let $K^B$ with $ev \colon K^B \times B \to K$ be an exponential of $K$ by $B$ in a category with binary products. Then for every object $A$ and every arrow $f \colon A \times B \to K$ there is exactly one arrow $m \colon A \times B \to K^B \times B$ with
+  $$ev \circ m = f .$$
+source:
+  path: library/evidence/smith-cautions.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+requires:
+- atom: cat.transpose.all
+  capability: read
+  reason: "The claim is about evaluation."

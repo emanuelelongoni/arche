@@ -1,0 +1,43 @@
+id: cat.arrows.any-things
+kind: explanation
+cluster: cat-arrows
+status: draft
+body: |-
+  **What can be an element of a group?** Anything, as long as the operation applies to it. The definition of a group ([[grp.foundations.group]]) says how the elements combine and not what they are. The word *object* or *element* describes a role: the elements are the inputs and outputs of the operation.
+
+  *Elements that are functions.* The identity function and the swap of $\lbrace 0, 1 \rbrace$ form a group under composition. Each element sends numbers to numbers. Seen from $\lbrace 0, 1 \rbrace$ they are functions, and seen from the group they are elements.
+
+  *Elements that are sets.* Let $D = \lbrace p, q \rbrace$. The four subsets of $D$ form a group under symmetric difference, where $S + T$ consists of the members of exactly one of $S$ and $T$. The identity is $\varnothing$, and every subset is its own inverse.
+
+  *Elements that act on functions.* One level higher, let a permutation $\sigma$ of $\lbrace 1, 2, 3 \rbrace$ send each function $\varphi \colon \lbrace 1, 2, 3 \rbrace \to \mathbb{R}$ to $\varphi \circ \sigma$. These six rules take functions as inputs and give functions as values. They form a group under composition as well.
+
+  *Any material will do.* If a set $X$ is in bijection with the elements of a group, its members can be made into an isomorphic group by carrying the operation over ([[grp.foundations.transport-of-structure]]). So the nature of the elements puts no limit on the structure. There is one demand: inputs and outputs must be of the same kind, so that the operation can be applied again.
+
+  *The same in category theory.* The objects of a category can be whole groups or spaces, single members of an ordered set ([[cat.order.thin]]), or the arrows of another category ([[cat.slices.arrow-category]]). One thing can be an object here and an arrow there. To call it an object only says which part it plays in the category in question.
+source:
+  path: library/evidence/smith-cautions.md
+references:
+- cat.order.thin
+- cat.slices.arrow-category
+- grp.foundations.group
+- grp.foundations.transport-of-structure
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: "The elements enter only through the operation."
+- atom: grp.foundations.transport-of-structure
+  capability: apply
+  reason: "An operation can be carried along a bijection."
+- atom: cat.order.thin
+  capability: read
+  reason: "An example whose objects are members of one ordered set."
+- atom: cat.slices.arrow-category
+  capability: read
+  reason: "An example whose objects are arrows."
+relations:
+- relation: illuminates
+  target: cat.arrows.families
+  reason: "There whole groups are the objects. Here the point is that the word object describes a role."

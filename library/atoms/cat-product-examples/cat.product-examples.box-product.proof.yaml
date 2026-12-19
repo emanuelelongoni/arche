@@ -1,0 +1,46 @@
+id: cat.product-examples.box-product.proof
+kind: proof
+cluster: cat-product-examples
+status: draft
+body: |-
+  *Idea.* In $G \mathbin{\square} H$ we can walk along an edge of the first graph while standing still in the second. A homomorphism must send an edge to an edge, so standing still is possible only at a loop.
+
+  *Step 1: count.* There are $r p'$ pairs of an edge of $G$ with a vertex of $H$, and $p r'$ pairs of a vertex of $G$ with an edge of $H$. An edge of $G \times H$ is a pair of edges, and there are $r r'$ of them. This proves part 1. For $I$ with itself the numbers are $1 \cdot 2 + 2 \cdot 1 = 4$ and $1$.
+
+  *Step 2: no homomorphism to $I$.* This is the decisive step. In $I \mathbin{\square} I$ there are edges
+  $$(0, 0) \longrightarrow (1, 0) \longrightarrow (1, 1) .$$
+  Let $\varphi \colon I \mathbin{\square} I \to I$ be a homomorphism. The only edge of $I$ starts at $0$ and ends at $1$. Both edges above have to go to it. The first ends at $(1, 0)$, so $\varphi(1, 0) = 1$. The second starts there, so $\varphi(1, 0) = 0$. This is a contradiction. A product of $I$ with $I$ comes with homomorphisms to $I$, so $I \mathbin{\square} I$ cannot be one. This proves part 2.
+
+  *Step 3: when the first coordinate works.* An edge $(e, x') \colon (x, x') \to (y, x')$ can go to $e \colon x \to y$. An edge $(x, e') \colon (x, x') \to (x, y')$ has to go to an edge $x \to x$ of $G$, that is, to a loop at $x$.
+
+  - If $H$ has no edges, there are no edges of the second kind, and nothing more is needed.
+  - If every vertex of $G$ has a loop, choose a loop $l_x$ at each vertex $x$ and send $(x, e')$ to $l_x$. Sources and targets are respected.
+  - Conversely, suppose there is such a homomorphism, and $H$ has an edge $e'$. For every vertex $x$ of $G$ the edge $(x, e')$ goes to a loop at $x$. So every vertex of $G$ has a loop.
+
+  This proves part 3. $\blacksquare$
+
+  *Small cases.* If $G$ has no vertices, then $G \mathbin{\square} H$ has none either, and both sides of part 3 hold.
+source:
+  path: library/evidence/smith-cautions.md
+references: []
+proves: cat.product-examples.box-product
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+requires:
+- atom: cat.graphs.multigraph
+  capability: apply
+  reason: "A homomorphism sends the source and target of an edge to those of its image."
+- atom: cat.product-examples.graphs
+  capability: apply
+  reason: "The edges of the product are the pairs of edges."
+- atom: cat.products.binary
+  capability: apply
+  reason: "A product has arrows to both factors."
+steps:
+- id: count
+  output: "The two kinds of edges are counted."
+- id: square
+  output: "A path of two edges has no image in I."
+- id: coordinate
+  output: "Edges of the second kind must go to loops."

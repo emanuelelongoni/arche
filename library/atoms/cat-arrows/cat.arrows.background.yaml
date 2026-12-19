@@ -1,0 +1,44 @@
+id: cat.arrows.background
+kind: explanation
+cluster: cat-arrows
+status: draft
+body: |-
+  **What the laws for homomorphisms rest on.** Homomorphisms compose, composition is associative, and identity maps are homomorphisms ([[cat.arrows.composite]], [[cat.arrows.regroup]]). These facts are so easy that they seem to follow from the definitions of group and homomorphism. They do not follow from these alone. The group axioms speak of the elements of one group. They say nothing about functions. The proofs also use the following.
+
+  1. *Functions can be composed.* If $f \colon G \to H$ and $g \colon H \to K$ are functions, there is a function $g \circ f \colon G \to K$ with the values $g(f(x))$.
+  2. *There are identity functions*, with $1_G(x) = x$.
+  3. *Functions are equal if their values are equal.* If $f$ and $f'$ have the same source and the same target, and $f(x) = f'(x)$ for every $x$, then $f = f'$.
+
+  The group operation enters at one place only, when we check that $g \circ f$ and $1_G$ respect products. Associativity uses 1 and 3, and no law of groups.
+
+  *The third fact does real work.* Keep all groups and their homomorphisms, but let an arrow $G \to H$ be a pair $(f, k)$ of a homomorphism and an integer, for instance a label. Compose by
+  $$(g, l) \circ (f, k) = (g \circ f,\ l - k) .$$
+  The pairs $(f, 0)$ and $(f, 1)$ have the same values at every element of $G$, but they count as different arrows. Now composition is no longer associative:
+  $$\bigl((h, j) \circ (g, l)\bigr) \circ (f, k) = (h \circ g \circ f,\ j - l - k), \qquad (h, j) \circ \bigl((g, l) \circ (f, k)\bigr) = (h \circ g \circ f,\ j - l + k) .$$
+  These differ whenever $k \neq 0$. No group axiom was touched. What was given up is that an arrow is determined by its values.
+
+  *What to take from this.* The three facts are not in doubt, and every book uses them. But they are assumptions of a theory of functions, and group theory is done on this background. When we ask in which surroundings a category of groups can exist, the background becomes part of the question ([[cat.size.setting]]). For categories in general the matter is simpler. There composition, identities and associativity are the axioms themselves ([[cat.products.arrows]]).
+source:
+  path: library/evidence/smith-cautions.md
+references:
+- cat.arrows.composite
+- cat.arrows.regroup
+- cat.products.arrows
+- cat.size.setting
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+requires:
+- atom: cat.arrows.regroup
+  capability: apply
+  reason: "Its proof compares values and uses no law of groups."
+- atom: cat.arrows.composite
+  capability: read
+  reason: "Here the group operation is used."
+- atom: cat.products.arrows
+  capability: read
+  reason: "It lists the laws of a category and the rule for equality of functions."
+relations:
+- relation: illuminates
+  target: cat.arrows.regroup
+  reason: "It names the assumptions about functions behind that proof."

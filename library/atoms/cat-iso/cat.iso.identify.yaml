@@ -1,0 +1,45 @@
+id: cat.iso.identify
+kind: explanation
+cluster: cat-iso
+status: draft
+body: |-
+  **May we treat isomorphic objects as one?** Often, but not always. The definitions made with arrows fix an object only up to isomorphism, so "the" product of $X$ and $Y$ can be any of its copies. This does no harm if two conditions are met. The isomorphism has to respect everything that we go on to use, and we have to say which isomorphism it is.
+
+  *Where it is safe.* Any two sets with one member are isomorphic. For the purpose of picking out members of $X$ by arrows $1 \to X$ it does not matter which one is used for $1$ ([[cat.points.sets]], part 3). The unique bijection $1' \to 1$ turns the points of one kind into those of the other.
+
+  *Where the objects themselves matter.* The sets $\varnothing$, $\lbrace \varnothing \rbrace$, $\lbrace \lbrace \varnothing \rbrace \rbrace$, $\dots$ can serve as the natural numbers $0$, $1$, $2$, $\dots$, as Zermelo proposed. From the second on, all of them have exactly one member, so they are isomorphic in the category of sets. If we counted them as one, $1$ and $2$ would be the same number.
+
+  *Not every construction respects isomorphism.* The sets $\lbrace 1 \rbrace$ and $\lbrace 2 \rbrace$ are isomorphic. But $\lbrace 1 \rbrace \cup \lbrace 1 \rbrace$ has one member and $\lbrace 1 \rbrace \cup \lbrace 2 \rbrace$ has two, so the unions are not isomorphic. The union depends on which members the sets have in common. A disjoint union does not depend on this. If we replace each of the two sets by an isomorphic copy, the two bijections together give a bijection of the disjoint unions.
+
+  *Subobjects.* The sets $\lbrace 1 \rbrace$ and $\lbrace 2 \rbrace$ with their inclusions are different subobjects of $\lbrace 1, 2 \rbrace$, although they are isomorphic as objects ([[cat.subobjects.order]]). The arrow into $\lbrace 1, 2 \rbrace$ is part of the data, and no bijection between them respects it. Groups show the same. The subgroups $2\mathbb{Z}$ and $3\mathbb{Z}$ of $\mathbb{Z}$ are isomorphic, but $\mathbb{Z}/2\mathbb{Z}$ and $\mathbb{Z}/3\mathbb{Z}$ are not.
+
+  *Quotients.* A quotient of $Y$ is an object $Q$ with an arrow $q \colon Y \to Q$. Two quotients of $Y$ by the same relation are matched by exactly one bijection that respects these arrows ([[cat.quotients.compare-initial]]). Another bijection between the two objects can send a class to the wrong partner. So it is false that every bijection will do ([[cat.quotients.any]]).
+
+  *The rule.* First list the data that belong to the object: projections, inclusions, operations. Then replace the object together with its data, along an isomorphism that respects all of them. What has been stated and proved with these data alone carries over.
+source:
+  path: library/evidence/smith-cautions.md
+references:
+- cat.points.sets
+- cat.quotients.any
+- cat.quotients.compare-initial
+- cat.subobjects.order
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+requires:
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: "It defines isomorphic objects."
+- atom: cat.points.sets
+  capability: apply
+  reason: "Any set with one member can be used for the points of a set."
+- atom: cat.subobjects.order
+  capability: apply
+  reason: "Isomorphic objects can be inequivalent subobjects."
+- atom: cat.quotients.compare-initial
+  capability: apply
+  reason: "Exactly one bijection respects the two quotient maps."
+relations:
+- relation: illuminates
+  target: grp.zoo.false-isomorphic-subgroups-give-isomorphic-quotients
+  reason: "A wrong conclusion drawn from forgetting the inclusions."

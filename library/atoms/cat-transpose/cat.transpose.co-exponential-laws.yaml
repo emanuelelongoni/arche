@@ -1,0 +1,39 @@
+id: cat.transpose.co-exponential-laws
+kind: statement
+cluster: cat-transpose
+status: draft
+body: |-
+  **Theorem (on co-exponentials).**
+
+  1. *They are the exponentials of the opposite category.* Let $C$ be a category with binary coproducts, and let $coev \colon K \to E + B$ be an arrow of $C$. Then $E$ with $coev$ is a co-exponential of $K$ by $B$ in $C$ ([[cat.transpose.co-exponential]]) if and only if $E$ with $coev^\star$ is an exponential of $K$ by $B$ in $C^{op}$.
+  2. *Reversing the arrows and keeping the products gives nothing new.* Let $C$ be a category with binary products. Call $E$ with $d \colon K \to E \times B$ a *half-dual* of $K$ by $B$ if for every object $A$ and every $f \colon K \to A \times B$ there is exactly one $h \colon E \to A$ with $(h \times 1_B) \circ d = f$. A half-dual exists if and only if there is exactly one arrow $K \to B$. In that case $\pi_1 \circ d \colon K \to E$ is an isomorphism, where $\pi_1$ is the projection to $E$.
+  3. *Sets have few.* In the category of sets, a co-exponential of $K$ by $B$ exists if and only if $K$ or $B$ is empty.
+
+  So in general the co-exponential is missing in $\mathsf{Set}$, although $\mathsf{Set}$ has all exponentials and all binary coproducts. By part 1, the opposite of $\mathsf{Set}$ has binary products, but it does not have all exponentials.
+source:
+  path: library/evidence/smith-cautions.md
+references:
+- cat.transpose.co-exponential
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+requires:
+- atom: cat.transpose.co-exponential
+  capability: read
+  reason: "The theorem is about this notion."
+- atom: cat.transpose.all
+  capability: read
+  reason: "Part 1 speaks of exponentials."
+- atom: cat.square.opposite
+  capability: read
+  reason: "Part 1 speaks of the opposite category."
+- atom: cat.pairing.times
+  capability: read
+  reason: "Part 2 uses the componentwise arrow h × 1."
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: "Part 2 asserts an isomorphism."
+relations:
+- relation: illuminates
+  target: cat.duality.co-notions
+  reason: "An example of the rule that a co-widget of a category is a widget of its opposite."

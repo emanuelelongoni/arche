@@ -1,0 +1,42 @@
+id: cat.bidual.undo
+kind: statement
+cluster: cat-bidual
+status: draft
+body: |-
+  **Theorem (a natural isomorphism can be undone).** Let $F, G : \mathcal C \to \mathcal D$ be functors between any two categories, and let $\alpha : F \Rightarrow G$ be a natural transformation each of whose components $\alpha_X : FX \to GX$ has a two-sided inverse in $\mathcal D$. Then $\alpha_X$ has only one inverse, written $\alpha_X^{-1} : GX \to FX$, and the following hold.
+
+  1. *The inverses form a natural transformation.* For every arrow $f : X \to Y$ of $\mathcal C$,
+  $$F(f) \circ \alpha_X^{-1} = \alpha_Y^{-1} \circ G(f) \quad\text{as arrows } GX \to FY.$$
+  So there is a natural transformation $\alpha^{-1} : G \Rightarrow F$ with components $(\alpha^{-1})_X = \alpha_X^{-1}$.
+
+  2. *It undoes $\alpha$ on both sides.* With composites taken componentwise,
+  $$\alpha^{-1} \circ \alpha = 1_F \quad\text{and}\quad \alpha \circ \alpha^{-1} = 1_G.$$
+
+  The hypothesis speaks of one object at a time. The conclusion is about $\alpha$ as a whole.
+source:
+  path: library/sources/S.p301-304.iso.json
+  part: undo
+references:
+- S.p301-304.inverse
+requires:
+- atom: cat.bidual.iso
+  capability: read
+  reason: The hypothesis says that α is a natural isomorphism, that is, natural with invertible components.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: Part 1 is the naturality square for a transformation from G to F.
+- atom: cat.bidual.functors
+  capability: read
+  reason: Part 2 uses componentwise composites and the identity transformations of F and G.
+- atom: cat.forget.functor
+  capability: read
+  reason: Read F(f) and G(f) as arrows between the images of X and Y.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read what it means for a component to have a two-sided inverse.
+relations:
+- relation: generalises
+  target: cat.bidual.natural
+  reason: That statement concerns evaluation from a finite-dimensional space to its double dual. Once evaluation
+    is known to be natural with invertible components, its claim about the inverse is the case F = I, G = D
+    of this one.

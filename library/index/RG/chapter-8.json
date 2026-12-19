@@ -363,7 +363,13 @@
       "status": "exact",
       "atoms": [
         "grp.cosets.index-two-largest-proper"
-      ]
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.index-two-largest-proper.proof-a-second-coset"
+        ]
+      }
     },
     {
       "id": "RG.t8.3.centre",
@@ -428,9 +434,10 @@
       "proof": {
         "compare": "same",
         "atoms": [
+          "grp.cosets.coset-multiplication-well-defined.proof-through-compatible-partitions",
           "grp.cosets.coset-multiplication-well-defined.proof-change-representatives"
         ],
-        "note": "For a normal subgroup the book moves whole cosets; our proof moves one element at a time."
+        "note": "For a normal subgroup the book moves whole cosets, as at the end of the first proof; the second moves one element at a time."
       }
     },
     {
@@ -864,13 +871,16 @@
       "about": "The normal subgroups of $G$ form a complete lattice.",
       "status": "exact",
       "atoms": [
-        "grp.cosets.normal-intersection-and-product"
+        "grp.cosets.normal-intersection-and-product",
+        "grp.order.eg-closed-families-in-a-group"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.cosets.normal-intersection-and-product.proof-conjugate-the-join"
-        ]
+          "grp.order.intersection-structure.proof-infima-are-intersections",
+          "grp.order.eg-closed-families-in-a-group"
+        ],
+        "note": "The proof is for any family closed under intersections; the example applies it to normal subgroups."
       }
     },
     {
@@ -957,7 +967,7 @@
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.cosets.normal-intersection-and-product.proof-conjugate-the-join"
+          "grp.cosets.normal-intersection-and-product.proof-conjugate-each-factor"
         ]
       }
     },
@@ -1239,7 +1249,7 @@
       "print": {
         "where": "proof",
         "fault": "incomplete",
-        "note": "A typical element is written as a product of conjugates only. In an infinite group inverses of conjugates are needed too."
+        "note": "A typical element is written as a product of conjugates only. In an infinite group inverses of conjugates can be needed too."
       }
     },
     {
@@ -1486,7 +1496,7 @@
       "print": {
         "where": "proof",
         "fault": "false",
-        "note": "All three central subgroups of order 2 are said to work. Only $\\{e, a^n b^2\\}$ does: modulo $\\{e, a^n\\}$ the image of $a$ has order $n$, and modulo $\\{e, b^2\\}$ the image of $b$ has order 2. The printed test of the two orders is too weak.",
+        "note": "All three central subgroups of order 2 are said to work with the images of $a$ and $b$. Only $\\{e, a^n b^2\\}$ does: modulo $\\{e, a^n\\}$ the image of $a$ has order $n$, and modulo $\\{e, b^2\\}$ the image of $b$ has order 2. For odd $n$ the quotient by $\\{e, a^n\\}$ is still dicyclic, with other generators; for even $n$ it is not. The printed test of the two orders is too weak.",
         "corrected": [
           "grp.zoo.dicn-existence",
           "x.grp.zoo.dicyclic-groups.15"
@@ -2078,7 +2088,7 @@
       "print": {
         "where": "answer",
         "fault": "incomplete",
-        "note": "Elements of the subgroup are written as products of conjugates only. If the element has infinite order, inverses of conjugates are needed too."
+        "note": "Elements of the subgroup are written as products of conjugates only. If the element has infinite order, inverses of conjugates can be needed too."
       }
     },
     {
@@ -2147,7 +2157,7 @@
       ],
       "print": {
         "fault": "incomplete",
-        "note": "It is not said that $K$ and $L$ contain $H$. Without that the equivalence fails, for instance in $C_2^3$."
+        "note": "It is not said that $K$ and $L$ contain $H$. Without that the equivalence fails: for $K = \\{e\\}$ and $L = H \\ne \\{e\\}$ we have $K < L$, but both give the single coset $H$."
       }
     },
     {
@@ -2320,7 +2330,7 @@
       },
       "print": {
         "fault": "false",
-        "note": "It fails for $n = 4$: the normal subgroup $V_4$ has no such element. The answer uses a fifth point.",
+        "note": "It fails for $n = 4$: the normal subgroup $V_4$ has no such element. The answer uses a fifth point. Its conjugating product for four or more transpositions is also printed in the wrong order; $(a_1\\,a_3)(a_1\\,a_2)$ gives the printed conjugate.",
         "corrected": [
           "grp.permutations.a4-not-simple"
         ]
@@ -2447,6 +2457,19 @@
       "note": "We ask only that the normal subgroups be finite."
     },
     {
+      "id": "RG.n8.permutable-subgroup",
+      "kind": "definition",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "A subgroup is permutable when it permutes with every subgroup of $G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.permutable-subgroups"
+      ]
+    },
+    {
       "id": "RG.x8.27",
       "kind": "exercise",
       "pdf": [
@@ -2465,10 +2488,11 @@
           283,
           283
         ],
-        "compare": "same",
+        "compare": "different",
         "atoms": [
           "grp.cosets.maximal-permutable-normal.proof-product-with-a-conjugate"
-        ]
+        ],
+        "note": "Both write an element of $G$ as a product from $M$ and a conjugate of $M$. The book writes $a^{-1}$ so and cancels to get $a \\in M$; we show that the two conjugates are equal."
       }
     },
     {
@@ -2615,8 +2639,10 @@
       "about": "Let $H$ have prime index in $G$. If some left coset of $H$ other than $H$ is also a right coset, then $H$ is normal.",
       "status": "partial",
       "atoms": [
+        "x.grp.cosets.conjugation.13",
         "x.grp.cosets.cosets.18",
-        "grp.cosets.prime-index-maximal"
+        "grp.cosets.prime-index-maximal",
+        "x.grp.cosets.normal-subgroups.11"
       ],
       "gap": "The conclusion itself. We show that the left cosets that are right cosets fill the normaliser, and that a subgroup of prime index is maximal, but no atom combines the two.",
       "answer": {
@@ -2657,7 +2683,8 @@
       "atoms": [
         "grp.zoo.q-mod-z-torsion",
         "grp.cosets.eg-residues-and-circle",
-        "grp.abelian.false-torsion-abelian-group-finite"
+        "grp.abelian.false-torsion-abelian-group-finite",
+        "grp.cosets.eg-infinite-index"
       ],
       "answer": {
         "pdf": [
@@ -2666,7 +2693,8 @@
         ],
         "compare": "same",
         "atoms": [
-          "grp.zoo.q-mod-z-torsion.proof-clear-the-denominator"
+          "grp.zoo.q-mod-z-torsion.proof-clear-the-denominator",
+          "grp.cosets.eg-infinite-index"
         ]
       }
     },
@@ -2680,6 +2708,7 @@
       "about": "A subgroup $N$ of the centre is normal, and if $G/N$ is cyclic then $G$ is abelian.",
       "status": "exact",
       "atoms": [
+        "x.tech.lift-from-a-quotient.08",
         "grp.cosets.cyclic-over-central"
       ]
     },
@@ -2764,11 +2793,13 @@
       "about": "The intersection of all subgroups of finite index in $G$ is normal.",
       "status": "partial",
       "atoms": [
+        "x.grp.homs.characteristic-subgroups.05",
         "x.grp.cosets.poincare.16",
         "x.grp.actions.n-factorial.18",
-        "grp.cosets.conjugate-subgroup"
+        "grp.cosets.conjugate-subgroup",
+        "grp.cosets.normal-intersection-and-product"
       ],
-      "gap": "The statement for all subgroups of finite index in any group. We have it for the subgroups of index at most $n$ in a finitely generated group.",
+      "gap": "The statement for all finite indices together. We have it for the subgroups of one fixed index $n$ in any group, by the same permuting argument, and an intersection of normal subgroups is normal, but no atom combines the two.",
       "answer": {
         "pdf": [
           284,
@@ -2781,7 +2812,8 @@
         "fault": "false",
         "note": "It uses that a conjugate of the intersection has finite index in $G$, which can fail, as in $\\mathbb{Z}$. Conjugation permutes the subgroups of finite index, and that proves the claim.",
         "corrected": [
-          "grp.cosets.false-infinite-intersection-finite-index"
+          "grp.cosets.false-infinite-intersection-finite-index",
+          "x.grp.homs.characteristic-subgroups.05"
         ]
       }
     },

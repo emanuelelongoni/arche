@@ -1,0 +1,33 @@
+id: fld.symm.largest-marked-term
+kind: statement
+cluster: symmetric-polynomials
+status: draft
+body: |-
+  Let $R$ be a commutative ring with identity, let $n \ge 0$, and let
+  $$p(x_1, \dots, x_n) = \sum_e c_e\, x_1^{e_1} \cdots x_n^{e_n}$$
+  be a nonzero polynomial over $R$. Among the exponents $e$ with $c_e \neq 0$ there is exactly one, say $m$, whose marked exponent $T(m)$ is the largest in the lexicographic order. Then in $R[t_1, \dots, t_n]$
+
+  1. the coefficient of $p(s_1, \dots, s_n)$ at $T(m)$ is $c_m$, and
+  2. every other exponent that occurs in $p(s_1, \dots, s_n)$ precedes $T(m)$.
+
+  In particular $p(s_1, \dots, s_n) \neq 0$. So $s_1, \dots, s_n$ satisfy no nontrivial polynomial relation over $R$. They are algebraically independent.
+
+  For a field this is Roman's Theorem 3.7. The order decides which marked monomial to look at. For an arbitrary one the conclusion can fail ([[fld.symm.every-marked-term-survives]]).
+
+  For $n = 0$ the polynomial is a nonzero constant, and nothing is substituted.
+source:
+  path: library/sources/F.p084-087.symmetric.json
+  part: largest
+references:
+- F.symm.independence
+- arche.symm.marked
+requires:
+- atom: fld.symm.lex-order
+  capability: read
+  reason: The largest marked exponent is taken in the lexicographic order.
+- atom: fld.symm.elementary
+  capability: read
+  reason: The polynomials s_k and the marked exponent T(e) are defined there.
+- atom: fld.indets.independence
+  capability: read
+  reason: Algebraic independence means that no nonzero polynomial gives zero on substitution. It is read here with coefficients in a commutative ring.

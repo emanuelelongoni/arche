@@ -1,0 +1,22 @@
+id: fld.symm.every-marked-term-survives
+kind: refuted-claim
+cluster: symmetric-polynomials
+status: draft
+body: |-
+  Let $F$ be a field, let $n \ge 0$, and let $p(x_1, \dots, x_n) = \sum_e c_e\, x_1^{e_1} \cdots x_n^{e_n}$ be a polynomial over $F$. If $c_e \neq 0$, then the monomial $t^{T(e)}$ occurs in $p(s_1, \dots, s_n)$.
+
+  Roman's proof of Theorem 3.7 uses this inference. He picks any term of $p$ with $c_e \neq 0$. By Lemma 3.4 the marked monomial $t^{T(e)}$ appears exactly once in the expansion of $s^e$. Different exponents $e$ have different marked monomials. He concludes that $t^{T(e)}$ is left over in $p(s_1, \dots, s_n)$. But the marked monomial of one term can also appear, unmarked, in the expansion of another term, and the two can cancel.
+
+  The theorem itself is correct. The argument works for the largest marked monomial ([[fld.symm.largest-marked-term]]).
+source:
+  path: library/sources/F.p084-087.symmetric.json
+  part: survive
+references:
+- F.symm.independence
+requires:
+- atom: fld.symm.elementary
+  capability: read
+  reason: The marked exponent T(e) and the polynomials s_k are defined there.
+- atom: fld.symm.lex-order
+  capability: read
+  reason: The word occurs, for an exponent with nonzero coefficient, is fixed there.

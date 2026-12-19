@@ -84,9 +84,13 @@
       ],
       "y": 430.8,
       "order": 4,
-      "summary": "The elementary symmetric polynomials are algebraically independent over every field. The proof, from y 455.1 to the top of PDF page 87, applies part 2 of Lemma 3.4. It takes an arbitrary nonzero term, notes that the marked monomials of different terms are different, and concludes that the marked monomial of the chosen term is left over. The conclusion does not follow, because the marked monomial of one term can occur unmarked in the expansion of another term and cancel. The theorem is true, but neither it nor a repair of this step is written here. In the display that defines T for a term of the polynomial, the coefficient of the term is included, unlike in (3.6).",
+      "summary": "The elementary symmetric polynomials are algebraically independent over every field. The proof, from y 455.1 to the top of PDF page 87, applies part 2 of Lemma 3.4. It takes an arbitrary nonzero term, notes that the marked monomials of different terms are different, and concludes that the marked monomial of the chosen term is left over. The conclusion does not follow, because the marked monomial of one term can occur unmarked in the expansion of another term and cancel. The theorem is true, and the largest marked monomial repairs the proof. In the display that defines T for a term of the polynomial, the coefficient of the term is included, unlike in (3.6).",
       "parts": [
-        "leading"
+        "leading",
+        "survive",
+        "survive.witness",
+        "largest",
+        "largest.proof"
       ]
     },
     "F.symm.symmetric": {
@@ -170,6 +174,17 @@
         "cancel",
         "cancel.proof"
       ]
+    },
+    "arche.symm.marked": {
+      "role": "independent-solution",
+      "order": 10,
+      "origin": "Archē. Follow-up to MA039, the printed proof of Theorem 3.7",
+      "summary": "A marked monomial that cancels, for x₁² − 2x₂, and the repair of the proof of Theorem 3.7 by the largest marked monomial.",
+      "parts": [
+        "survive.witness",
+        "largest",
+        "largest.proof"
+      ]
     }
   },
   "successors": {
@@ -182,12 +197,15 @@
     "decreasing": "fld.symm.symmetric-leading-is-decreasing",
     "decreasing.proof": "fld.symm.symmetric-leading-is-decreasing.proof",
     "cancel": "fld.symm.cancel-one-term",
-    "cancel.proof": "fld.symm.cancel-one-term.proof"
+    "cancel.proof": "fld.symm.cancel-one-term.proof",
+    "survive": "fld.symm.every-marked-term-survives",
+    "survive.witness": "fld.symm.every-marked-term-survives.witness",
+    "largest": "fld.symm.largest-marked-term",
+    "largest.proof": "fld.symm.largest-marked-term.proof"
   },
   "gaps": {
     "newton-induction": "MA039/F.p084-087/theorem-3.11/printed-proof is open. The induction on the number of variables, the integrality clause and part 2 of the theorem are neither written nor certified here.",
     "termination": "That repeated cancellation of leading terms ends, and so proves Newton's theorem, is not claimed. It needs that there is no infinite descending chain of exponents.",
-    "general-polynomial": "Theorem 3.3, the general polynomial and its coefficients on PDF pages 84 and 85 remain open. Lemma 3.4, part 1, has no atom of its own and is proved inside the proof of part 2.",
-    "independence": "MA039/F.p084-087/theorem-3.7 is open. The algebraic independence of the elementary symmetric polynomials, a counterexample to the inference in the printed proof and a repair of that proof are neither written nor certified here."
+    "general-polynomial": "Theorem 3.3, the general polynomial and its coefficients on PDF pages 84 and 85 remain open. Lemma 3.4, part 1, has no atom of its own and is proved inside the proof of part 2."
   }
 }

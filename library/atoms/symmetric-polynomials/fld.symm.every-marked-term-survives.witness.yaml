@@ -25,6 +25,13 @@ requires:
 - atom: fld.symm.elementary
   capability: apply
   reason: Compute s₁, s₂ and T(0, 1) for two variables.
+lean:
+  path: lean/Arche/Lessons/SymmetricLeading.lean
+  declaration: Arche.SymmetricLeading.marked_term_cancels
+  scope: |-
+    The calculation over every field in which 2 ≠ 0, and the negation of the claim for all fields of one
+    universe, for every choice of that universe, by the rational numbers. The steps are hypothesis,
+    substitution with s1 and s2, and fails.
 steps:
 - id: hypothesis
   output: The coefficient of p at (0, 1) is −2 ≠ 0, and T(0, 1) = (1, 1).

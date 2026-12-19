@@ -4,13 +4,13 @@ cluster: symmetric-polynomials
 status: draft
 proves: fld.symm.leading-exponent
 body: |-
-  *Idea.* Read the product as a polynomial in $t_1$ alone. Its highest power of $t_1$ is multiplied by a product of the same kind in $t_2, \dots, t_n$. The lexicographic order also looks at the exponent of $t_1$ first, so induction on $n$ gives both parts together.
+  *Idea.* Read the product as a polynomial in $t_1$ alone. Its degree in $t_1$ is at most $N = e_1 + \dots + e_n$, and the coefficient of $t_1^N$ is a product of the same kind in $t_2, \dots, t_n$. The lexicographic order also looks at the exponent of $t_1$ first, so induction on $n$ gives both parts together.
 
   *Step 1: remove one variable.* Let $n \ge 1$ and write $s'_k = s_k(t_2, \dots, t_n)$. For $k \ge 1$ sort the $k$-element subsets $S$ of $\lbrace 1, \dots, n \rbrace$ by whether they contain $1$. If $1 \in S$, the remaining $k - 1$ elements form an arbitrary $(k-1)$-element subset of $\lbrace 2, \dots, n \rbrace$. If $1 \notin S$, then $S$ is a $k$-element subset of $\lbrace 2, \dots, n \rbrace$. So
   $$s_k = t_1 s'_{k-1} + s'_k .$$
   Here $s'_0 = 1$, and $s'_n = 0$ because $\lbrace 2, \dots, n \rbrace$ has only $n - 1$ elements.
 
-  *Step 2: the highest power of $t_1$.* This is the decisive step. View
+  *Step 2: the power $t_1^N$.* This is the decisive step. View
   $$s^e = \prod_{k=1}^{n} \bigl( t_1 s'_{k-1} + s'_k \bigr)^{e_k}$$
   as a polynomial in $t_1$ with coefficients in $R[t_2, \dots, t_n]$. Put $N = e_1 + \dots + e_n$. The product has $N$ factors, and each has degree at most $1$ in $t_1$. So no power of $t_1$ above $t_1^N$ occurs. The power $t_1^N$ arises only by taking the term $t_1 s'_{k-1}$ from every factor. Its coefficient is therefore
   $$\prod_{k=1}^{n} (s'_{k-1})^{e_k} = (s'_1)^{e_2} (s'_2)^{e_3} \cdots (s'_{n-1})^{e_n},$$
@@ -40,6 +40,13 @@ requires:
 - atom: fld.symm.elementary
   capability: apply
   reason: Step 1 sorts the subsets in the definition of s_k, and step 3 splits the sums that define T(e).
+lean:
+  path: lean/Arche/Lessons/SymmetricLeading.lean
+  declaration: Arche.SymmetricLeading.leading_exponent
+  scope: |-
+    Both parts for every commutative ring in every universe, every n and every e, the zero ring included.
+    Step 1 is elementary_succ and elementary_image, step 2 is top_power, step 3 is tail_succ, and step 4 is
+    the induction in leading_exponent, with the cases a₁ < N and a₁ = N.
 steps:
 - id: recursion
   output: s_k = t₁ s′_{k−1} + s′_k for k ≥ 1, with s′ the elementary symmetric polynomials in t₂, …, tₙ.

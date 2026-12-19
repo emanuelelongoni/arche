@@ -6,7 +6,7 @@ proves: fld.symm.cancel-one-term
 body: |-
   *Idea.* The exponent $e$ is chosen so that $c\, s^e$ has the same leading term as $p$. Subtracting removes it, and no new exponent above $a$ can appear.
 
-  *Step 1: the exponents fit.* By [[fld.symm.symmetric-leading-is-decreasing]], $a_{i+1} \le a_i$ for $i < n$. So the entries of $e$ are natural numbers, with $e_i + a_{i+1} = a_i$ for $i < n$ and $e_n = a_n$. Work from the last index down. First, $T(e)_n = e_n = a_n$. If $T(e)_{i+1} = a_{i+1}$, then
+  *Step 1: the exponents fit.* By [[fld.symm.symmetric-leading-is-decreasing]], $a_{i+1} \le a_i$ for $i < n$. So the entries of $e$ are natural numbers, with $e_i + a_{i+1} = a_i$ for $i < n$ and $e_n = a_n$. For $n = 0$ both $T(e)$ and $a$ are the empty exponent. For $n \ge 1$ work from the last index down. First, $T(e)_n = e_n = a_n$. If $T(e)_{i+1} = a_{i+1}$, then
   $$T(e)_i = e_i + T(e)_{i+1} = (a_i - a_{i+1}) + a_{i+1} = a_i .$$
   Hence $T(e) = a$.
 
@@ -36,6 +36,13 @@ requires:
 - atom: fld.symm.lex-order
   capability: apply
   reason: Step 4 uses that the other exponents in p precede a.
+lean:
+  path: lean/Arche/Lessons/SymmetricLeading.lean
+  declaration: Arche.SymmetricLeading.cancel_one_term
+  scope: |-
+    All three parts for every commutative ring and every n. steps a is the exponent e. It is formed with
+    truncated subtraction, and the first conclusion says that no truncation happens. Step 1 is dec and fit,
+    step 2 is symmetric with the reindexing perm, step 3 is cancel and step 4 is smaller.
 steps:
 - id: fit
   output: The differences are natural numbers and T(e) = a.

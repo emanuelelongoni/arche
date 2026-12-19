@@ -28,3 +28,10 @@ relations:
 - relation: illuminates
   target: grp.actions.eg-permuting-variables
   reason: The same renaming of variables, studied there as a group action over the rational numbers. Its fixed points are the symmetric polynomials.
+lean:
+  path: lean/Arche/Lessons/SymmetricLeading.lean
+  declaration: Arche.SymmetricLeading.marked_monomial
+  scope: |-
+    The last claim only: over every commutative ring and for every n, the product of the powers
+    (t₁⋯t_k)^{e_k} is the monomial with exponent T(e). In Lean the indices start at 0. The definitions
+    themselves are elementary, Symmetric, monomialIn for s^e and tail for T.

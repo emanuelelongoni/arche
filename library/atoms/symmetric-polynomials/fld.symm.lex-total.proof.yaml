@@ -22,6 +22,13 @@ requires:
 - atom: fld.symm.lex-order
   capability: apply
   reason: Every step works with the first index at which two exponents differ.
+lean:
+  path: lean/Arche/Lessons/SymmetricLeading.lean
+  declaration: Arche.SymmetricLeading.lex_total
+  scope: |-
+    All four parts, for every n. Before is the relation ≺. The steps are irreflexive, transitive with the
+    minimum of the two indices, compare with the least index where the exponents differ, and largest by
+    induction on the finite set, followed by uniqueness.
 steps:
 - id: irreflexive
   output: No exponent precedes itself.

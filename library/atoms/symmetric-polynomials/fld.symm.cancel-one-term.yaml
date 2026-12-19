@@ -6,11 +6,13 @@ body: |-
   Let $R$ be a commutative ring with identity and let $p \in R[t_1, \dots, t_n]$ be a nonzero symmetric polynomial with leading term $c\, t^a$ in the lexicographic order. Put
   $$e = (a_1 - a_2,\; a_2 - a_3,\; \dots,\; a_{n-1} - a_n,\; a_n), \qquad q = p - c\, s_1^{a_1 - a_2} s_2^{a_2 - a_3} \cdots s_{n-1}^{a_{n-1} - a_n} s_n^{a_n} .$$
 
+  For $n = 0$ read $e = ()$, so that $q = p - c$.
+
   1. The entries of $e$ are natural numbers, and $T(e) = a$.
   2. $q$ is symmetric.
   3. The leading term has been cancelled. The coefficient of $q$ at $a$ is $0$, and every exponent that occurs in $q$ precedes $a$.
 
-  So $q = 0$, or $q$ is a nonzero symmetric polynomial whose leading exponent precedes that of $p$.
+  So $q = 0$, or $q$ is a nonzero symmetric polynomial whose leading exponent ([[fld.symm.lex-total]]) precedes that of $p$.
 
   The coefficient $c$ is used as it stands and nothing is divided. So the step works over every commutative ring, and over $\mathbb{Z}$ it stays within integer coefficients.
 
@@ -24,6 +26,9 @@ references:
 - F.symm.newton
 - arche.symm.cancel
 requires:
+- atom: fld.symm.lex-total
+  capability: apply
+  reason: A nonzero remainder q has a leading exponent.
 - atom: fld.symm.lex-order
   capability: read
   reason: Leading terms are taken in the lexicographic order.

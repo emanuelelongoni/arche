@@ -28,6 +28,13 @@ requires:
 - atom: fld.symm.elementary
   capability: apply
   reason: Step 2 uses that a symmetric polynomial is unchanged by the interchange of two variables.
+lean:
+  path: lean/Arche/Lessons/SymmetricLeading.lean
+  declaration: Arche.SymmetricLeading.symmetric_decreasing
+  scope: |-
+    The full statement for every commutative ring, with the conclusion a_j ≤ a_i for all i < j. That a is the
+    leading exponent is written out as two hypotheses, that a occurs and that every other exponent that
+    occurs precedes it. The steps are swap, occurs and later.
 steps:
 - id: swap
   output: The coefficient of σp at the swapped exponent b is the coefficient of p at a.

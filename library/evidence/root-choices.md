@@ -170,6 +170,7 @@ export LEAN_NUM_THREADS=2
 lake exe cache get
 lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda
 lake env lean ../tests/root_choices.lean
+lake env lean ../tests/root_choices_unique.lean
 lake env lean --stdin < ../build/choices-import.lean
 ```
 

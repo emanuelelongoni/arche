@@ -8,7 +8,7 @@ body: |-
 
   *Step 1: equal values and equal classes.* This is the decisive step. For $m, m' \in M$,
   $$f(m) = f(m') \iff f(m' - m) = 0 \iff m' - m \in K \iff m + K = m' + K . \qquad (\ast)$$
-  The first equivalence holds because $f(m' - m) = f(m') - f(m)$.
+  The first equivalence holds because $f(m' - m) = f(m') - f(m)$: the map $f$ preserves sums, and therefore also negatives.
 
   *Step 2: the induced map.* Put $\tilde f(m + K) = f(m)$. If $m + K = m' + K$, then $f(m) = f(m')$ by $(\ast)$, so the value depends only on the class. It lies in $\operatorname{im} f$. By definition $\iota(\tilde f(\pi(m))) = f(m)$.
 
@@ -51,6 +51,9 @@ requires:
 - atom: mod.balance.linear
   capability: apply
   reason: Take f through differences, sums and scalar multiples, and use that its kernel and image are submodules.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The additive map f preserves negatives, so it preserves the difference in step 1.
 - atom: cat.quotients.bijection
   capability: apply
   reason: Check injectivity and surjectivity onto im f in step 4.
@@ -99,3 +102,15 @@ relations:
   target: cat.quotients.comparison.proof-elements
   reason: Both define the middle map on representatives. There the classes are those of equal outputs, and here step 1 identifies
     them with the classes modulo K.
+lean:
+  path: lean/Arche/Lessons/Modules/KernelFactor.lean
+  declaration: Arche.Lessons.Modules.KernelFactor.kernel_image
+  scope: >-
+    Every linear map f from M to P of left modules over any ring with 1, with independent universes, and the module
+    structure on M ⧸ ker f compared with mod.kernel.quotient in mathlib_action. One function and no other fits the
+    decomposition. The linear maps e and g are the induced map and its inverse, with their formulas, the bijectivity of
+    e and both composites equal to the identity. Then f as inclusion after e after projection, and at most one element
+    in the quotient and in the image for f = 0. Step 1 is equal_values. Steps 2 and 3 are induced, whose linearity
+    fields are step 3, and induced_unique. Step 4 is induced_bijective. Step 5 is preimageClass_mk, inverse,
+    inverse_induced and induced_inverse. Steps 6 and 7 are the haves step6 and step7. The definition imageEquiv
+    packages e and g as a linear equivalence.

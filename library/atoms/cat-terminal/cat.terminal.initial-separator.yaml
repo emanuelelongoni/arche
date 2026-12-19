@@ -1,0 +1,26 @@
+id: cat.terminal.initial-separator
+kind: statement
+cluster: cat-terminal
+status: draft
+body: |-
+  **Theorem (an initial separator).** Let $I$ be an initial object of a category $C$.
+
+  1. If $I$ is a separator ([[cat.receipts.separator]]), then any two parallel arrows of $C$ are equal. So $C$ is thin, that is, a preorder category ([[cat.order.thin]]).
+  2. Conversely, if any two parallel arrows of $C$ are equal, then every object of $C$ is a separator.
+
+  So a separator that is initial has nothing to separate.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.order.thin
+- cat.receipts.separator
+annotations:
+  provenance:
+  - 'Written by Archē for #491.'
+requires:
+- atom: cat.cancel.initial
+  capability: read
+  reason: The words initial and terminal are defined there.
+- atom: cat.receipts.separator
+  capability: read
+  reason: The hypothesis is that the initial object is a separator.

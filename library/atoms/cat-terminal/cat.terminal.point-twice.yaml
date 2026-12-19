@@ -1,0 +1,28 @@
+id: cat.terminal.point-twice
+kind: statement
+cluster: cat-terminal
+status: draft
+body: |-
+  **Theorem (a point, carried along and copied).** Let $1$ be a terminal object of a category and let $\vec x \colon 1 \to X$ be an arrow. Let a product $1 \times X$ with second projection $\pi \colon 1 \times X \to X$ be given, and a product $X \times X$. Then $\pi$ is an isomorphism, and
+  $$(\vec x \times 1_X) \circ \pi^{-1} \circ \vec x = \langle \vec x, \vec x \rangle \colon 1 \to X \times X .$$
+
+  *In sets*, with ordered pairs, let $\vec x$ pick the member $x$. The left side acts in three steps: $\ast \mapsto x \mapsto (\ast, x) \mapsto (x, x)$. The right side sends $\ast$ to $(x, x)$ at once.
+source:
+  path: library/evidence/smith-points.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #495.'
+requires:
+- atom: cat.cancel.initial
+  capability: read
+  reason: One factor is a terminal or an initial object.
+- atom: cat.products.binary
+  capability: read
+  reason: The statement is about products with their projections.
+- atom: cat.pairing.times
+  capability: read
+  reason: The statement uses the componentwise arrow x × 1.
+- atom: cat.terminal.product-with-terminal
+  capability: read
+  reason: It explains why the inverse of π exists.

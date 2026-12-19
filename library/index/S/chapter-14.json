@@ -88,17 +88,25 @@
         134
       ],
       "about": "With a terminal object, $1\\times X$ and $X\\times1$ exist and are isomorphic to $X$.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.terminal.product-with-terminal",
         "grp.products.product-commutative-associative"
       ],
-      "gap": "Held for groups and the right-hand factor. Missing in general: $(X,!,1_X)$ is a product of $1$ and $X$. No problem atom sets the challenge.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.terminal.product-with-terminal.proof"
+        ],
+        "note": "X with ! and the identity is shown to be a product as in the book. The book then uses uniqueness of products. We read the isomorphism off from Theorem 51."
       },
       "question": {
-        "state": "none"
-      }
+        "state": "set",
+        "atoms": [
+          "x.cat.terminal.product-with-an-end"
+        ]
+      },
+      "note": "Clause 1 and the last sentence."
     },
     {
       "id": "S.n14.2.monoid-like",
@@ -108,9 +116,12 @@
         134
       ],
       "about": "Products with $1$ behave like a monoid on objects, but only up to isomorphism.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The remark."
+      "status": "exact",
+      "atoms": [
+        "cat.families.monoid-like",
+        "cat.families.regroup",
+        "cat.terminal.product-with-terminal"
+      ]
     },
     {
       "id": "S.t50",
@@ -120,17 +131,25 @@
         134
       ],
       "about": "$0\\times X$ need not be isomorphic to $0$; in Grp it is isomorphic to $X$.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.terminal.zero-times",
+        "cat.terminal.zero-times.witness",
         "grp.products.product-commutative-associative"
       ],
-      "gap": "The group isomorphism $G\\cong G\\times1$ is held. The conclusion about an initial object is not. No problem atom sets the challenge.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.terminal.zero-times.witness"
+        ]
       },
       "question": {
-        "state": "none"
-      }
+        "state": "set",
+        "atoms": [
+          "x.cat.terminal.product-with-an-end"
+        ]
+      },
+      "note": "Stated as a refuted claim. The witness has both orders of the factors."
     },
     {
       "id": "S.t51",
@@ -140,15 +159,23 @@
         135
       ],
       "about": "The projection $1\\times X\\to X$ of any product is an isomorphism.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The statement, its proof by two factorisations, and the mirror case. No problem atom sets the challenge.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.product-with-terminal"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.terminal.product-with-terminal.proof"
+        ]
       },
       "question": {
-        "state": "none"
-      }
+        "state": "set",
+        "atoms": [
+          "x.cat.terminal.product-with-an-end"
+        ]
+      },
+      "note": "Clause 2."
     },
     {
       "id": "S.n14.2.projection-not-epic",
@@ -158,16 +185,26 @@
         135
       ],
       "about": "Projections need not be epic: a category with four objects has a product whose first projection identifies two distinct arrows.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The refuted claim and a witness. Set itself supplies one with an empty second factor.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.projections-epic",
+        "cat.terminal.projections-epic.witness"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "different",
+        "atoms": [
+          "cat.terminal.projections-epic.witness"
+        ],
+        "note": "The book builds a category with four objects. Our witness is in the category of sets, with an empty factor."
       },
       "print": {
         "where": "claim",
         "fault": "false",
-        "note": "The text says that in Set $f\\circ\\pi_1=g\\circ\\pi_1$ should give $f=g$. This fails when $Y$ is empty and $X$ is not: $X\\times\\varnothing=\\varnothing$, so any two $f,g:X\\to X^\\prime$ have equal composites with $\\pi_1$. The invented category is not needed. Projections in Set are epic when the other factor is non-empty."
+        "note": "The text says that in Set $f\\circ\\pi_1=g\\circ\\pi_1$ should give $f=g$. This fails when $Y$ is empty and $X$ is not: $X\\times\\varnothing=\\varnothing$, so any two $f,g:X\\to X^\\prime$ have equal composites with $\\pi_1$. The invented category is not needed. Projections in Set are epic when the other factor is non-empty.",
+        "corrected": [
+          "cat.terminal.projections-epic",
+          "cat.terminal.projections-epic.witness"
+        ]
       }
     },
     {
@@ -335,16 +372,25 @@
         139
       ],
       "about": "$f\\times1_Y=g\\times1_Y$ does not give $f=g$, by the same four-object category.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The refuted claim and a witness. In Set an empty $Y$ is enough.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.times-identity-faithful",
+        "cat.terminal.times-identity-faithful.witness"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "different",
+        "atoms": [
+          "cat.terminal.times-identity-faithful.witness"
+        ],
+        "note": "The book uses its category with four objects again. Our witness is in the category of sets, with an empty factor, where the two products needed clearly exist."
       },
       "print": {
         "where": "proof",
         "fault": "incomplete",
-        "note": "The definition of $f\\times1_Y$ needs a product $X^\\prime\\times Y$ in the four-object category, and the book does not check that there is one. It exists: $V$ with $f\\circ\\pi_1$ and $\\pi_2$ is the only wedge, so the example stands."
+        "note": "The definition of $f\\times1_Y$ needs a product $X^\\prime\\times Y$ in the four-object category, and the book does not check that there is one. It exists: $V$ with $f\\circ\\pi_1$ and $\\pi_2$ is the only wedge, so the example stands.",
+        "corrected": [
+          "cat.terminal.times-identity-faithful.witness"
+        ]
       }
     },
     {
@@ -410,14 +456,22 @@
         141
       ],
       "about": "For a point $\\vec x$ of $X$, $(\\vec x\\times1_X)\\circ\\pi^{-1}\\circ\\vec x=\\langle\\langle\\vec x,\\vec x\\rangle\\rangle$.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The statement. It needs Theorems 51 and 53. No problem atom sets the challenge.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.point-twice"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.terminal.point-twice.proof"
+        ],
+        "note": "The book reads the two components off a pasted diagram. We move the arrows inside the pairings by Theorems 52 and 53."
       },
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.terminal.product-with-an-end"
+        ]
       }
     },
     {

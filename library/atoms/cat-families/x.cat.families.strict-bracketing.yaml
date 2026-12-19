@@ -1,0 +1,36 @@
+id: x.cat.families.strict-bracketing
+kind: problem
+cluster: cat-families
+status: draft
+body: |-
+  In a category with binary products, choose one product for each pair of objects. We know that
+  $$(X \times Y) \times Z \cong X \times (Y \times Z) .$$
+  When can $\cong$ be replaced by $=$? There are two questions here. Are the two objects equal? And if they are, is the isomorphism that commutes with the projections the identity arrow?
+
+  (a) Let the category be a partial order in which any two elements have a greatest lower bound. Show that the answer to both questions is yes.
+
+  (b) In sets choose the set of ordered pairs $(x, y)$ as product. Let $a$ be something that is not an ordered pair. For $X = Y = Z = \lbrace a \rbrace$ show that the two objects are different.
+
+  (c) Take the category with the single object $\mathbb{N}$, with all functions $\mathbb{N} \to \mathbb{N}$ as arrows. Show that $\mathbb{N}$, with suitable arrows, is a product of $\mathbb{N}$ and $\mathbb{N}$. So both objects above are $\mathbb{N}$. Is the isomorphism the identity?
+
+  *Hint for (c).* Let $X$ with $p, q \colon X \to X$ be a product of $X$ and $X$, and suppose that the isomorphism is $1_X$. Read off three equations for $p$ and $q$, and compose them with a pairing $\langle a, b \rangle$.
+source:
+  path: library/evidence/smith-points.md
+references: []
+task:
+  level: 3
+  marking: judged
+  form: explore
+annotations:
+  provenance:
+  - 'Written by Archē for #496.'
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: The question is about chosen products with their projections.
+- atom: cat.families.regroup
+  capability: read
+  reason: It says which isomorphism is meant.
+- atom: cat.order.thin
+  capability: read
+  reason: Part (a) reads a partial order as a category.

@@ -442,12 +442,18 @@
         30
       ],
       "about": "Each group has exactly one homomorphism to, and exactly one from, a one-object group.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.terminal.trivial-group",
         "grp.homs.kinds-of-homomorphism",
-        "x.grp.products.point-requests"
+        "x.grp.products.point-requests.solution"
       ],
-      "gap": "Existence is held, and a problem takes for granted that only one homomorphism leaves the trivial group. Missing: the statement, with proof, that there is exactly one in each direction."
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.terminal.trivial-group.proof"
+        ]
+      }
     },
     {
       "id": "S.n2.4.collapse",
@@ -1016,12 +1022,18 @@
         39
       ],
       "about": "One-object groups are singled out by arrows alone: exactly one homomorphism to, and one from, every group.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.biproduct.additive",
-        "grp.homs.kinds-of-homomorphism"
+        "cat.terminal.trivial-group",
+        "cat.terminal.null"
       ],
-      "gap": "A zero object is defined in this way for additive categories. Missing: that in groups the objects with this property are exactly the one-element groups."
+      "note": "Clause 2, for every category of groups with all homomorphisms between its objects. The book speaks of homomorphisms to and from every other group. We count those from the group to itself too.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.terminal.trivial-group.proof"
+        ]
+      }
     },
     {
       "id": "S.n2.7.image-quotient-and-subgroup",

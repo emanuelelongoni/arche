@@ -1,0 +1,44 @@
+id: cat.points.epic-point-surjective.witness
+kind: witness
+cluster: cat-points
+status: draft
+body: |-
+  Take the order $D < S$ as a category. Besides the two identities it has one arrow $f \colon D \to S$.
+
+  *Well-pointed.* Each object has exactly one arrow to $S$, so $S$ is terminal. Any two parallel arrows are equal, so there is no difference that $S$ would have to show. So $S$ is a separator. This was seen in [[cat.receipts.split.witness]].
+
+  *Epic.* If $g \circ f = h \circ f$, then $g$ and $h$ are parallel arrows out of $S$, so they are equal.
+
+  *Not point-surjective.* The object $S$ has the point $1_S \colon S \to S$. To reach it we would need a point $S \to D$ of $D$, and there is no arrow $S \to D$. $\blacksquare$
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.receipts.split.witness
+refutes: cat.points.epic-point-surjective
+annotations:
+  provenance:
+  - 'Written by Archē for #493.'
+requires:
+- atom: cat.receipts.separator
+  capability: apply
+  reason: Use the definitions of a separator and of a well-pointed category.
+- atom: cat.points.point-maps
+  capability: apply
+  reason: Check the two conditions on points.
+- atom: cat.order.thin
+  capability: apply
+  reason: Parallel arrows of an order are equal.
+- atom: cat.cancel.epi
+  capability: apply
+  reason: The arrow can be cancelled because parallel arrows are equal.
+steps:
+- id: well-pointed
+  output: S is terminal and a separator.
+- id: epic
+  output: Every arrow of this category is epic.
+- id: missed
+  output: D has no points, so the point of S is not reached.
+lean:
+  path: lean/Arche/Lessons/Category/PointsAndProbes.lean
+  declaration: Arche.Lessons.Category.PointsAndProbes.epicWitness
+  scope: "Bool with false < true as the order D < S: S is terminal and a separator, the arrow is epic and not point-surjective. epicClaim draws the conclusion that the claim is false."

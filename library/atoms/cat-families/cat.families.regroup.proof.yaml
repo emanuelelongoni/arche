@@ -1,0 +1,49 @@
+id: cat.families.regroup.proof
+kind: proof
+cluster: cat-families
+status: draft
+body: |-
+  *Idea.* Do not look for the isomorphism. Show that both objects are products of the same three objects. Then they are isomorphic, because a product is unique.
+
+  *Step 1: the left bracketing.* Apply [[cat.families.one-more-factor]] to the family $X_1, X_2$ with product $P$ and the further factor $X_3$. It says that $Q$ with $p_1 \circ r$, $p_2 \circ r$ and $s$ is a product of $X_1, X_2, X_3$.
+
+  *Step 2: the right bracketing.* Now take the family $X_2, X_3$ with product $P'$ and the further factor $X_1$. The object $Q'$ with $s'$ first and $r'$ second is a product of $P'$ and $X_1$, since the definition of a product asks the same of both projections. So $Q'$ with $p_2' \circ s'$, $p_3' \circ s'$ and $r'$ is a product of $X_1, X_2, X_3$.
+
+  *Step 3: compare.* By [[cat.families.comparison]] there is exactly one isomorphism $f \colon Q \to Q'$ with
+  $$r' \circ f = p_1 \circ r, \qquad p_2' \circ s' \circ f = p_2 \circ r, \qquad p_3' \circ s' \circ f = s .$$
+
+  *Step 4: the formula.* The last two equations say that $s' \circ f$ has the components $p_2 \circ r$ and $s$ in $P'$. So $s' \circ f = \langle p_2 \circ r, s \rangle$. With the first equation this gives $f = \langle p_1 \circ r, \langle p_2 \circ r, s \rangle \rangle$. $\blacksquare$
+
+  *What the argument uses.* Only the four given products. The category need not have other products.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.families.comparison
+- cat.families.one-more-factor
+proves: cat.families.regroup
+annotations:
+  provenance:
+  - 'Written by Archē for #496.'
+requires:
+- atom: cat.families.one-more-factor
+  capability: apply
+  reason: Both bracketings are products of the three objects.
+- atom: cat.families.comparison
+  capability: apply
+  reason: Two products of one family are isomorphic by exactly one compatible isomorphism.
+- atom: cat.products.binary
+  capability: apply
+  reason: Use existence and uniqueness of the arrow with two given components.
+steps:
+- id: left
+  output: Q is a product of the three objects.
+- id: right
+  output: Q′ is a product of the three objects.
+- id: compare
+  output: Exactly one isomorphism respects the three projections.
+- id: formula
+  output: Its components are read off from the equations.
+lean:
+  path: lean/Arche/Lessons/Category/FiniteProducts.lean
+  declaration: Arche.Lessons.Category.FiniteProducts.regroup
+  scope: "Clauses 1 and 2, the isomorphism with its three equations, and the formula, for four given products in any category. regroupOnly proves that the three equations alone leave one isomorphism. The formula in sets is setRegroup."

@@ -41,18 +41,27 @@
         128
       ],
       "about": "Ternary products are unique up to exactly one isomorphism respecting the projections.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
-        "grp.products.product-universal-property-family",
-        "cat.products.comparison"
+        "cat.families.comparison",
+        "x.cat.families.three-factors",
+        "cat.products.comparison",
+        "grp.products.product-universal-property-family"
       ],
-      "gap": "Held for families of groups, and for two factors in any category. The case of three or more factors in an arbitrary category is missing, as is the exercise.",
       "proof": {
-        "compare": "not-printed"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.families.comparison.proof",
+          "x.cat.families.three-factors.solution"
+        ]
       },
       "question": {
-        "state": "none"
-      }
+        "state": "set",
+        "atoms": [
+          "x.cat.families.three-factors"
+        ]
+      },
+      "note": "The statement is for a family of any size. The problem and its solution treat three factors."
     },
     {
       "id": "S.t44",
@@ -62,19 +71,20 @@
         129
       ],
       "about": "$(X_1\\times X_2)\\times X_3$ with composite projections is a ternary product.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.products.product-commutative-associative.proof-by-universal-property.comparison",
-        "x.grp.products.direct-product.10",
-        "grp.products.product-commutative-associative"
+        "cat.families.regroup",
+        "cat.families.one-more-factor"
       ],
-      "gap": "Held for groups only. The route of the book is sketched there and uses nothing about groups, so it can be moved to any category. The general statement and a full proof are missing.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.products.product-commutative-associative.proof-by-universal-property.comparison"
-        ]
-      }
+          "cat.families.one-more-factor.proof",
+          "cat.families.regroup.proof"
+        ],
+        "note": "The two stages of the book are written for any family and one more factor."
+      },
+      "note": "Clause 1 of the first atom."
     },
     {
       "id": "S.t45",
@@ -84,19 +94,19 @@
         129
       ],
       "about": "$(X_1\\times X_2)\\times X_3\\cong X_1\\times(X_2\\times X_3)$.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.families.regroup",
         "cat.internal.regroup",
-        "grp.products.product-commutative-associative",
-        "grp.products.product-commutative-associative.proof-by-universal-property.comparison"
+        "grp.products.product-commutative-associative"
       ],
-      "gap": "In a general category we hold the case of three equal factors, by explicit inverse arrows. Three different factors are held for groups only, where a comparison also sketches the route of the book through ternary products.",
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "cat.internal.regroup.proof"
+          "cat.families.regroup.proof"
         ]
-      }
+      },
+      "note": "Clause 3, with a formula for the isomorphism."
     },
     {
       "id": "S.n13.1.identity-question",
@@ -106,11 +116,23 @@
         129
       ],
       "about": "In which categories with binary products is the rebracketing an identity?",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The question. Partial orders with binary meets are a first answer.",
+      "status": "exact",
+      "atoms": [
+        "x.cat.families.strict-bracketing",
+        "x.cat.families.strict-bracketing.solution"
+      ],
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.families.strict-bracketing"
+        ]
+      },
+      "note": "The question is set and answered by a sufficient condition and two examples. We do not classify all categories in which the answer is yes, and the book does not answer the question.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "x.cat.families.strict-bracketing.solution"
+        ]
       }
     },
     {
@@ -121,12 +143,18 @@
         129
       ],
       "about": "Binary products give $n$-ary products for every finite $n\\ge2$, by repeated bracketing.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The induction on the number of factors.",
+      "status": "exact",
+      "atoms": [
+        "cat.families.finite-products",
+        "cat.families.one-more-factor"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.families.finite-products.proof"
+        ]
+      },
+      "note": "Clause 2."
     },
     {
       "id": "S.n13.2.nullary",
@@ -156,12 +184,18 @@
         130
       ],
       "about": "$X$ with $1_X$ is a unary product of $X$, so unary products always exist.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The case of one factor.",
+      "status": "exact",
+      "atoms": [
+        "cat.families.finite-products",
+        "cat.families.product"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.families.finite-products.proof"
+        ]
+      },
+      "note": "Clause 1."
     },
     {
       "id": "S.d57",
@@ -171,12 +205,10 @@
         130
       ],
       "about": "Having all binary products, and having all finite products.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.products.swap",
-        "cat.pullback.square"
-      ],
-      "gap": "A category with binary products is used as a hypothesis. Having all finite products, with $n=0$ included, is not defined."
+        "cat.families.finite"
+      ]
     },
     {
       "id": "S.t46",
@@ -186,12 +218,19 @@
         130
       ],
       "about": "All finite products exist iff there are a terminal object and all binary products.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The equivalence. It combines the nullary, unary and inductive cases. Closest: `cat.products.empty-terminal`.",
+      "status": "exact",
+      "atoms": [
+        "cat.families.finite-products",
+        "cat.families.finite",
+        "cat.products.empty-terminal"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.families.finite-products.proof"
+        ]
+      },
+      "note": "Clause 3."
     },
     {
       "id": "S.n13.2.dualize",
@@ -201,11 +240,23 @@
         130
       ],
       "about": "How do the theorems on finite products dualize to coproducts?",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The dual of uniqueness, rebracketing and Theorem 46 for coproducts and initial objects. Closest: `cat.square.dual-rule`.",
+      "status": "exact",
+      "atoms": [
+        "cat.families.finite-coproducts",
+        "x.cat.families.dualize",
+        "cat.families.coproduct"
+      ],
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.families.dualize"
+        ]
+      },
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.families.finite-coproducts.proof-by-duality"
+        ]
       }
     },
     {

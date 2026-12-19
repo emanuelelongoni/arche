@@ -1,0 +1,68 @@
+id: cat.points.compare.proof
+kind: proof
+cluster: cat-points
+status: draft
+body: |-
+  *Idea.* To be monic is a test with arrows from all objects. To be point-injective is the same test with arrows from $1$ only. If $1$ is a separator, the small test is as strong as the large one.
+
+  *Step 1: changing the terminal object.* The arrow $j$ is an isomorphism, since $1$ and $1'$ are terminal ([[cat.quotients.initial-iso]] in the opposite category). So $\vec x \mapsto \vec x \circ j$ is a bijection, with inverse $\vec x' \mapsto \vec x' \circ j^{-1}$ ([[cat.iso.hom-bijections]]). The equation $f \circ (\vec x \circ j) = (f \circ \vec x) \circ j$ is associativity. It says that the bijections for $X$ and for $Y$ respect the action of $f$. So two points have the same image for $1$ exactly when the matching points have the same image for $1'$, and a point is reached for $1$ exactly when the matching point is reached for $1'$.
+
+  *Step 2: monic arrows.* Let $f$ be monic. The definition of monic, with the object $1$ as common source, says that $f \circ \vec x_1 = f \circ \vec x_2$ implies $\vec x_1 = \vec x_2$.
+
+  *Step 3: point-injective arrows.* Let $1$ be a separator and $f$ point-injective. Let $g, h \colon S \to X$ with $f \circ g = f \circ h$. Take any point $\vec s$ of $S$. Then $g \circ \vec s$ and $h \circ \vec s$ are points of $X$, and
+  $$f \circ (g \circ \vec s) = f \circ (h \circ \vec s) .$$
+  Since $f$ is point-injective, $g \circ \vec s = h \circ \vec s$. This holds for every point of $S$. Since $1$ is a separator, $g = h$ ([[cat.receipts.detect]]).
+
+  *Step 4: point-surjective arrows.* Let $1$ be a separator and $f$ point-surjective. Let $g, h \colon Y \to Z$ with $g \circ f = h \circ f$. Take any point $\vec y$ of $Y$. There is a point $\vec x$ of $X$ with $\vec y = f \circ \vec x$. Then
+  $$g \circ \vec y = g \circ f \circ \vec x = h \circ f \circ \vec x = h \circ \vec y .$$
+  So $g$ and $h$ agree on all points of $Y$, and again $g = h$. $\blacksquare$
+
+  *Where the hypotheses enter.* In steps 3 and 4 the separator is used once, at the end: it turns agreement on points into equality. Steps 1 and 2 do not need it.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.iso.hom-bijections
+- cat.quotients.initial-iso
+- cat.receipts.detect
+proves: cat.points.compare
+annotations:
+  provenance:
+  - 'Written by Archē for #493.'
+requires:
+- atom: cat.cancel.initial
+  capability: apply
+  reason: Exactly one arrow reaches a terminal object from each object.
+- atom: cat.points.point-maps
+  capability: apply
+  reason: Check the two conditions on points.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites and remove identity arrows.
+- atom: cat.quotients.initial-iso
+  capability: apply
+  reason: Its dual says that the only arrow between two terminal objects is an isomorphism.
+- atom: cat.iso.hom-bijections
+  capability: apply
+  reason: Composing with an isomorphism matches arrows one to one.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Test a monic arrow with two points, and show that an arrow is monic.
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Show that an arrow is epic.
+- atom: cat.receipts.detect
+  capability: apply
+  reason: If 1 is a separator, arrows that agree on all points are equal.
+steps:
+- id: change
+  output: Composing with j translates points and respects the action of f.
+- id: monic
+  output: A monic arrow passes the test for two points.
+- id: injective
+  output: Point-injectivity gives agreement on all points, and the separator gives equality.
+- id: surjective
+  output: Every point of Y comes from X, so g and h agree on all points.
+lean:
+  path: lean/Arche/Lessons/Category/PointsAndProbes.lean
+  declaration: Arche.Lessons.Category.PointsAndProbes.compare
+  scope: "All clauses, any category in any universes. Clause 1 names both inverses and covers both conditions on points. The separator is used only in clause 3, and the summary for well-pointed categories is included."

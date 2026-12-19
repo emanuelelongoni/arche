@@ -26,6 +26,7 @@ import Arche.Lessons.Category.EvaluationBoundary
 import Arche.Lessons.Category.ExactKernel
 import Arche.Lessons.Category.FamilyProducts
 import Arche.Lessons.Category.Ferry
+import Arche.Lessons.Category.FiniteProducts
 import Arche.Lessons.Category.Forget
 import Arche.Lessons.Category.FormalDuality
 import Arche.Lessons.Category.FormalDerivations
@@ -45,6 +46,7 @@ import Arche.Lessons.Category.OneObjectMonoids
 import Arche.Lessons.Category.OppositeLaws
 import Arche.Lessons.Category.PairCodes
 import Arche.Lessons.Category.PairingSchemes
+import Arche.Lessons.Category.PointsAndProbes
 import Arche.Lessons.Category.PointwiseBijections
 import Arche.Lessons.Category.Polarity
 import Arche.Lessons.Category.PosetLimits
@@ -67,6 +69,8 @@ import Arche.Lessons.Category.SlipSquare
 import Arche.Lessons.Category.StructuredCategories
 import Arche.Lessons.Category.SubobjectMeets
 import Arche.Lessons.Category.SwapByReadings
+import Arche.Lessons.Category.TerminalFactors
+import Arche.Lessons.Category.TerminalObjects
 import Arche.Lessons.Category.Thin
 import Arche.Lessons.Category.TotalComplex
 import Arche.Lessons.Category.UndoNatural

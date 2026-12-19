@@ -1,0 +1,39 @@
+id: cat.terminal.monic.proof
+kind: proof
+cluster: cat-terminal
+status: draft
+body: |-
+  *Idea.* An arrow is tested for being monic by two parallel arrows that end at its source. If the source is terminal, the two are equal before any test. If only the target is terminal, the test is always passed.
+
+  *Step 1: clause 1.* Let $g, h \colon Y \to 1$ with $f \circ g = f \circ h$. There is only one arrow $Y \to 1$. So $g = h$, and the equation was not even needed.
+
+  *Step 2: the condition in clause 2 is enough.* Let $g, h \colon Y \to 0$ with $! \circ g = ! \circ h$. By the condition, $g = h$. So $!$ is monic.
+
+  *Step 3: the condition is necessary.* Let $!$ be monic and let $g, h \colon Y \to 0$ be any two arrows. Then $! \circ g$ and $! \circ h$ are both arrows $Y \to 1$, so they are equal. This is the decisive remark: the test for monic is passed by every pair $g, h$. Since $!$ is monic, $g = h$. $\blacksquare$
+
+  *Where the hypotheses enter.* That $0$ is initial is used only to name the arrow $!$. The argument for clause 2 shows the same for any object $A$ and its only arrow $A \to 1$: it is monic if and only if every object has at most one arrow to $A$.
+source:
+  path: library/evidence/smith-points.md
+references: []
+proves: cat.terminal.monic
+annotations:
+  provenance:
+  - 'Written by Archē for #491.'
+requires:
+- atom: cat.cancel.initial
+  capability: apply
+  reason: Use that exactly one arrow leaves an initial object, or reaches a terminal one, for each object.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Test the arrow with two parallel arrows into its source.
+steps:
+- id: terminal-source
+  output: Two parallel arrows into 1 are equal, so every arrow out of 1 is monic.
+- id: enough
+  output: At most one arrow into 0 from each object makes ! monic.
+- id: necessary
+  output: If ! is monic, two arrows into 0 with the same source are equal.
+lean:
+  path: lean/Arche/Lessons/Category/TerminalObjects.lean
+  declaration: Arche.Lessons.Category.TerminalObjects.monic
+  scope: "Both clauses by testing two arrows, the closing remark for any object A, and the case of a null object. monicInSets is the example in sets, for the sets of any one universe. The example in rings is notMonic, with the solution of the exercise."

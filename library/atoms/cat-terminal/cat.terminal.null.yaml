@@ -1,0 +1,40 @@
+id: cat.terminal.null
+kind: definition
+cluster: cat-terminal
+status: draft
+body: |-
+  **Definition (null object).** An object $O$ of a category is a *null object* if it is both initial and terminal ([[cat.cancel.initial]]). So for every object $X$ there is exactly one arrow $O \to X$ and exactly one arrow $X \to O$. Many books say *zero object* instead.
+
+  The definition makes sense in every category. It does not ask that arrows can be added. An additive category has a zero object by definition ([[cat.biproduct.additive]]), and that is a null object in a category with more structure.
+
+  *Example.* In pointed sets ([[cat.examples.pointed-sets]]) let $O = (\lbrace a \rbrace, a)$ have only its base point. A pointed map from $O$ to $(B, b)$ has to send $a$ to $b$. A pointed map from $(B, b)$ to $O$ can only take the value $a$, and this map is pointed. So $O$ is a null object. In groups, the null objects are the groups with one element ([[cat.terminal.trivial-group]]).
+
+  *Non-example.* Sets have an initial object and terminal objects, but no null object. An initial set is empty ([[cat.cancel.empty]]) and a terminal set has one member ([[cat.cancel.singleton]]).
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.biproduct.additive
+- cat.cancel.empty
+- cat.cancel.initial
+- cat.cancel.singleton
+- cat.examples.pointed-sets
+- cat.terminal.trivial-group
+annotations:
+  provenance:
+  - 'Written by Archē for #491.'
+requires:
+- atom: cat.cancel.initial
+  capability: read
+  reason: The words initial and terminal are defined there.
+- atom: cat.examples.pointed-sets
+  capability: apply
+  reason: The example takes place in this category.
+relations:
+- relation: generalises
+  target: cat.biproduct.additive
+  reason: The zero object of an additive category is a null object, and no addition of arrows is needed to define
+    it.
+lean:
+  path: lean/Arche/Lessons/Category/TerminalObjects.lean
+  declaration: Arche.Lessons.Category.TerminalObjects.nullExamples
+  scope: "A pointed set with one element is a null object in Mathlib's category Pointed, and Type u has no null object, for every universe u. null_iff proves the reading with exactly one arrow each way. The sentence on groups is trivialGroup. The sentence on additive categories is not treated."

@@ -1,0 +1,32 @@
+id: cat.points.sets
+kind: statement
+cluster: cat-points
+status: draft
+body: |-
+  **Theorem (points of a set).** In the category of sets let $1$ be a set with exactly one member $\ast$. For a set $X$ and a member $x$ of $X$ let $\vec x \colon 1 \to X$ be the function with $\vec x(\ast) = x$.
+
+  1. The rule $x \mapsto \vec x$ matches the members of $X$ one to one with the points of $X$.
+  2. *Applying is composing.* For a function $f \colon X \to Y$ and $x \in X$ we have $f \circ \vec x = \vec y$ with $y = f(x)$.
+  3. *The choice of $1$ does not matter.* Let $1'$ be another set with exactly one member and $j \colon 1' \to 1$ the only function. Then $\vec x \circ j$ is the point $1' \to X$ that picks the same member $x$.
+  4. The category of sets is well-pointed: $1$ is a separator.
+  5. A function is point-injective if and only if it is injective, and if and only if it is monic. It is point-surjective if and only if it is surjective, and if and only if it is epic.
+source:
+  path: library/evidence/smith-points.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #493.'
+requires:
+- atom: cat.receipts.separator
+  capability: read
+  reason: Points, separators and well-pointed categories are defined there.
+- atom: cat.points.point-maps
+  capability: read
+  reason: Point-injective and point-surjective arrows are defined there.
+- atom: cat.cancel.singleton
+  capability: read
+  reason: The terminal sets are the sets with one member.
+relations:
+- relation: generalises
+  target: cat.internal.point
+  reason: Clause 1 is this statement for any one-member set.

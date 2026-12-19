@@ -1,0 +1,48 @@
+id: cat.terminal.arrows-to-initial.proof
+kind: proof
+cluster: cat-terminal
+status: draft
+body: |-
+  *Sets.* A set is initial if and only if it is empty ([[cat.cancel.empty]]). A function $X \to \varnothing$ sends each member of $X$ to a member of $\varnothing$. There is none, so $X$ has no members.
+
+  *Preorders.* For every $x$ we have $a \preccurlyeq x$, so there is an arrow $a \to x$, and in a preorder category there is never a second one. So $a$ is initial. Suppose that there is an arrow $x \to a$. The arrow $a \to x$ goes the other way, and this is the decisive point: in a preorder category, arrows in both directions are inverse to each other. Indeed both composites are parallel to identity arrows, so they are identity arrows. Hence $x \cong a$. Conversely, an isomorphism from $x$ to $a$ is an arrow $x \to a$. If the order is antisymmetric, $a \preccurlyeq x$ and $x \preccurlyeq a$ give $x = a$.
+
+  *The example with two elements.* The relation holds between all pairs, so it is reflexive and transitive. It gives $a \preccurlyeq a$ and $a \preccurlyeq b$, so $a$ is a minimum, and $b \preccurlyeq a$ is the arrow $b \to a$.
+
+  *Null objects.* A null object is terminal, so it receives exactly one arrow from each $X$. In groups a null object has one element ([[cat.terminal.trivial-group]]), and the only function to it is the one described. $\blacksquare$
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.cancel.empty
+- cat.terminal.trivial-group
+proves: cat.terminal.arrows-to-initial
+annotations:
+  provenance:
+  - 'Written by Archē for #491.'
+requires:
+- atom: cat.cancel.initial
+  capability: apply
+  reason: Use that exactly one arrow leaves an initial object, or reaches a terminal one, for each object.
+- atom: cat.cancel.empty
+  capability: apply
+  reason: The initial object of sets is the empty set.
+- atom: cat.terminal.null
+  capability: apply
+  reason: A null object is also terminal.
+- atom: cat.order.thin
+  capability: apply
+  reason: Parallel arrows of a preorder category are equal.
+- atom: cat.terminal.trivial-group
+  capability: apply
+  reason: The null objects among groups are the groups with one element.
+steps:
+- id: sets
+  output: Only the empty set has a function to the empty set.
+- id: preorder
+  output: An arrow into a minimum is an isomorphism, and for a partial order it is an identity arrow.
+- id: 'null'
+  output: A null object receives exactly one arrow from each object.
+lean:
+  path: lean/Arche/Lessons/Category/TerminalObjects.lean
+  declaration: Arche.Lessons.Category.TerminalObjects.arrowsToInitial
+  scope: "All clauses: sets in Type u, preorders and partial orders on a type in any universe, the order with two elements, null objects in any category, and the formula for a null object of GrpCat. In a preorder category Mathlib's arrow type has at most one element."

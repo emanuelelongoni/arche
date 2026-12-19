@@ -301,13 +301,17 @@
         102
       ],
       "about": "A category may have no, one or many initial objects, and independently no, one or many terminal ones.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.cancel.empty",
-        "cat.cancel.singleton",
-        "grp.order.eg-empty-join"
+        "cat.terminal.any-number"
       ],
-      "gap": "One initial and many terminal objects are seen in Set. The other combinations, and the independence, are not stated. The book does not show all combinations either."
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "cat.terminal.any-number.proof"
+        ],
+        "note": "The book points to its list of examples, which do not show every combination. We give one construction for all numbers."
+      }
     },
     {
       "id": "S.d39",
@@ -317,12 +321,11 @@
         102
       ],
       "about": "A null object is both initial and terminal.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.biproduct.additive",
-        "mod.columns.total-complex"
-      ],
-      "gap": "The words of the definition are held, but only for categories whose arrows between two objects form an abelian group. The definition in an arbitrary category is missing."
+        "cat.terminal.null",
+        "cat.biproduct.additive"
+      ]
     },
     {
       "id": "S.t28.1",
@@ -371,11 +374,15 @@
         102
       ],
       "about": "An object isomorphic to an initial object is initial, and dually for terminal objects.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The statement and its proof: compose with the inverse of the isomorphism, and cancel it for uniqueness.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.closed-under-iso"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.terminal.closed-under-iso.proof"
+        ]
       }
     },
     {
@@ -400,11 +407,15 @@
         103
       ],
       "about": "Every arrow out of a terminal object is monic.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The statement. Any two arrows into $1$ with the same source are equal, so there is nothing to cancel.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.monic"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.terminal.monic.proof"
+        ]
       }
     },
     {
@@ -415,11 +426,15 @@
         103
       ],
       "about": "The arrow $0\\to1$ is monic iff every object has at most one arrow to $0$.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The equivalence.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.monic"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.terminal.monic.proof"
+        ]
       }
     },
     {
@@ -445,14 +460,19 @@
         104
       ],
       "about": "In Set the arrows $1\\to X$ match the members of $X$, application of $f$ becomes composition, and the choice of $1$ does not matter.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.internal.point"
+        "cat.points.sets",
+        "cat.internal.point",
+        "cat.points.compare"
       ],
-      "gap": "The bijection is held for a fixed singleton. Missing are $\\overrightarrow{fx}=f\\circ\\vec x$ and the translation between two terminal objects $1$ and $1^\\prime$.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.points.sets.proof"
+        ]
+      },
+      "note": "Clauses 1 to 3. Clause 1 of the last atom gives the change of terminal object in any category."
     },
     {
       "id": "S.d41",
@@ -488,9 +508,10 @@
         104
       ],
       "about": "Point-injective and point-surjective arrows, defined by their action on point elements.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Both definitions."
+      "status": "exact",
+      "atoms": [
+        "cat.points.point-maps"
+      ]
     },
     {
       "id": "S.n10.3.monic-vs-point",
@@ -500,13 +521,23 @@
         104
       ],
       "about": "Monic and point-injective, epic and point-surjective, agree in Set-like categories but not in general.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.cancel.injective",
-        "cat.cancel.surjective",
-        "cat.internal.point"
+        "cat.points.compare",
+        "cat.points.groups",
+        "cat.points.epic-point-surjective",
+        "cat.points.epic-point-surjective.witness",
+        "cat.points.sets"
       ],
-      "gap": "For Set the matches monic with injective and epic with surjective, and of members with arrows from 1, are held. Missing in general: monic implies point-injective; if 1 is a separator, point-injective implies monic and point-surjective implies epic; and Grp, where every arrow is both point-injective and point-surjective, shows that both implications need that hypothesis."
+      "note": "The book does not say which categories are enough like sets. Well-pointed is enough for three of the four implications and not for the step from epic to point-surjective. Sets have all four.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.points.compare.proof",
+          "cat.points.groups.proof",
+          "cat.points.epic-point-surjective.witness"
+        ]
+      }
     },
     {
       "id": "S.d43",
@@ -544,16 +575,18 @@
         105
       ],
       "about": "Set is well-pointed.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.internal.point",
-        "cat.products.arrows",
+        "cat.points.sets",
         "cat.receipts.detect"
       ],
-      "gap": "The ingredients are held (members are arrows from $1$; functions with equal values are equal). The statement that Set is well-pointed is not.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "cat.points.sets.proof"
+        ]
+      },
+      "note": "Clause 4."
     },
     {
       "id": "S.t31.2",
@@ -563,14 +596,17 @@
         105
       ],
       "about": "Grp is not well-pointed: every point element hits the identity.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "x.grp.products.point-requests.solution"
+        "cat.points.groups"
       ],
-      "gap": "We hold that every map out of the trivial group has value the identity. The conclusion, with two distinct parallel homomorphisms, is not drawn.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.points.groups.proof"
+        ]
+      },
+      "note": "Clause 4, with two different homomorphisms named."
     },
     {
       "id": "S.t32",
@@ -580,16 +616,18 @@
         105
       ],
       "about": "$\\mathbb Z$ is a separator for Grp.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.free.pair-maps-out-of-z-and-z-squared",
-        "x.grp.homs.maps-from-cyclic.02",
-        "grp.products.cyclic-probe"
+        "cat.points.groups",
+        "grp.free.pair-maps-out-of-z-and-z-squared"
       ],
-      "gap": "We hold that homomorphisms $\\mathbb Z\\to G$ match the elements of $G$. The step to distinct homomorphisms being separated is not stated.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.points.groups.proof"
+        ]
+      },
+      "note": "Clause 5."
     },
     {
       "id": "S.n10.4.initial-separator",
@@ -599,11 +637,16 @@
         105
       ],
       "about": "If an initial object is a separator, the category has at most one arrow between any two objects.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The statement and its three-line proof. Closest: `cat.order.thin`.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.initial-separator",
+        "cat.order.thin"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.terminal.initial-separator.proof"
+        ]
       }
     },
     {
@@ -614,9 +657,10 @@
         106
       ],
       "about": "A generalized element of $X$ of shape $S$ is an arrow $S\\to X$.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The definition."
+      "status": "exact",
+      "atoms": [
+        "cat.points.generalised"
+      ]
     },
     {
       "id": "S.t33",
@@ -626,11 +670,15 @@
         106
       ],
       "about": "Parallel arrows are equal iff they agree on all generalized elements; test at $1_X$.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The statement, with the identity as the deciding generalized element.",
+      "status": "exact",
+      "atoms": [
+        "cat.points.all-probes"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.points.all-probes.proof"
+        ]
       }
     },
     {
@@ -641,9 +689,11 @@
         106
       ],
       "about": "In Top a generalized element of circular shape is a loop, so the word element can mislead.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The remark."
+      "status": "exact",
+      "atoms": [
+        "cat.points.generalised"
+      ],
+      "note": "The third example and the warning."
     },
     {
       "id": "S.n10.6.arrows-to-initial",
@@ -653,19 +703,31 @@
         107
       ],
       "about": "Arrows into an initial object: none from elsewhere in Set, always one in Grp; find more examples.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.cancel.empty.proof",
-        "cat.cancel.singleton.proof"
+        "cat.terminal.arrows-to-initial",
+        "x.cat.terminal.arrows-to-initial",
+        "cat.cancel.empty"
       ],
-      "gap": "That only the empty set maps to $\\varnothing$ appears inside two proofs. The comparison with Grp and other categories, and the task, are not held.",
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.terminal.arrows-to-initial"
+        ]
       },
       "print": {
         "where": "claim",
         "fault": "false",
-        "note": "The first example is false for preorders in general. If $a\\ne b$ with $a\\preccurlyeq b\\preccurlyeq a$ and $a$ a minimum, then $a$ is initial and receives an arrow from $b$. It holds for a partial order."
+        "note": "The first example is false for preorders in general. If $a\\ne b$ with $a\\preccurlyeq b\\preccurlyeq a$ and $a$ a minimum, then $a$ is initial and receives an arrow from $b$. It holds for a partial order.",
+        "corrected": [
+          "cat.terminal.arrows-to-initial"
+        ]
+      },
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.terminal.arrows-to-initial.proof"
+        ]
       }
     }
   ]

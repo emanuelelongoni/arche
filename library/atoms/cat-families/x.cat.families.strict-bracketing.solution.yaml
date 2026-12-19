@@ -1,0 +1,62 @@
+id: x.cat.families.strict-bracketing.solution
+kind: solution
+cluster: cat-families
+status: draft
+body: |-
+  *Part (a).* A product of $x$ and $y$ is their greatest lower bound: an element has arrows to $x$ and to $y$ exactly when it lies below both. The two bracketings are isomorphic ([[cat.families.regroup]]), and isomorphic objects of a partial order are equal ([[cat.order.antisymmetry]]). So they are the same object. The isomorphism is then an arrow from this object to itself. There is at most one arrow between two objects, so it is the identity.
+
+  *Part (b).* The only member of $(X \times Y) \times Z$ is $((a, a), a)$, and the only member of $X \times (Y \times Z)$ is $(a, (a, a))$. If the sets were equal, these pairs would be equal, and so would their first entries. Then $(a, a) = a$, and $a$ would be an ordered pair. So the sets are different.
+
+  *Part (c), the product.* By [[cat.pairing.cantor]] there is a bijection that codes each pair $(m, n)$ of natural numbers by one number $c(m, n)$. Let $p$ and $q$ be the functions that read off $m$ and $n$ from $c(m, n)$. Given $a, b \colon \mathbb{N} \to \mathbb{N}$, the function $s \mapsto c(a(s), b(s))$ is the only one with $p \circ u = a$ and $q \circ u = b$. So $\mathbb{N}$ with $p$ and $q$ is a product of $\mathbb{N}$ and $\mathbb{N}$, and $(\mathbb{N} \times \mathbb{N}) \times \mathbb{N} = \mathbb{N} = \mathbb{N} \times (\mathbb{N} \times \mathbb{N})$.
+
+  *Part (c), the isomorphism.* It is not the identity. We show more. Let $X$ with $p, q$ be a product of $X$ and $X$ in any category, and suppose that the isomorphism of [[cat.families.regroup]] is $1_X$. Then any two arrows $a, b \colon S \to X$ are equal.
+
+  By the formula in that theorem, $1_X = \langle p \circ p, \langle q \circ p, q \rangle \rangle$. Take components. The first one gives $p = p \circ p$. The second one gives $q = \langle q \circ p, q \rangle$, and the second component of this equation is $q \circ q = q$. (Its first component is not needed.)
+
+  Let $a, b \colon S \to X$, and let $u = \langle a, b \rangle$, so $p \circ u = a$ and $q \circ u = b$. Then
+  $$p \circ a = p \circ p \circ u = p \circ u = a, \qquad q \circ b = q \circ q \circ u = q \circ u = b .$$
+  This holds for all $a$ and $b$ and every $S$. With $S = X$ and $a = b = 1_X$ we get $p = 1_X$ and $q = 1_X$. So $a = p \circ u = u = q \circ u = b$.
+
+  But there are different functions $\mathbb{N} \to \mathbb{N}$. So the isomorphism is not the identity, although it goes from an object to itself. $\blacksquare$
+
+  *Summary.* This is a sufficient condition with two examples, not a list of all categories in which the answer is yes. The objects are equal whenever isomorphic objects of the category are equal, and in a partial order the isomorphism is an identity too. Part (c) shows that equality of the objects alone does not settle the second question.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.families.regroup
+- cat.order.antisymmetry
+- cat.pairing.cantor
+solves: x.cat.families.strict-bracketing
+annotations:
+  provenance:
+  - 'Written by Archē for #496.'
+requires:
+- atom: cat.families.regroup
+  capability: apply
+  reason: Use the formula for the isomorphism.
+- atom: cat.order.antisymmetry
+  capability: apply
+  reason: Isomorphic objects of a partial order are equal.
+- atom: cat.order.thin
+  capability: apply
+  reason: Parallel arrows of an order are equal.
+- atom: cat.pairing.cantor
+  capability: apply
+  reason: Pairs of natural numbers can be coded by natural numbers, each number used once.
+- atom: cat.products.binary
+  capability: apply
+  reason: Compare arrows into a product by their components.
+steps:
+- id: order
+  output: Isomorphic objects are equal and the isomorphism is an identity.
+- id: pairs
+  output: ((a, a), a) and (a, (a, a)) are different.
+- id: code
+  output: A code for pairs makes ℕ a product of ℕ and ℕ.
+- id: collapse
+  output: If the isomorphism were the identity, both projections would be identities and any two arrows into X would
+    be equal.
+lean:
+  path: lean/Arche/Lessons/Category/FiniteProducts.lean
+  declaration: Arche.Lessons.Category.FiniteProducts.strictBracketing
+  scope: "Part (a) for a partial order on a type in any universe. Part (b) for ZFSet with Kuratowski's pairs and every a that is not such a pair. The empty set is such an a (emptyNoPair). Part (c): the collapse in any category, and the category with the single object ℕ, where the isomorphism is not the identity. codedProduct proves the product from Cantor's coding. skeletal is the claim of the summary that the two objects are equal whenever isomorphic objects are, in any category with a choice of binary products."

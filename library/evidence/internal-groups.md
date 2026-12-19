@@ -85,7 +85,7 @@ checked against the supplied copy. The public route is self-contained.
   arrows and G1–G3, the calculation after G3, Definition 61, Theorem 60
   and converse, Theorem 61(1). Archē gives an explicit comparison and
   inverse for the case of three equal factors. The general Theorem 45
-  remains with #180. The unit argument supplies the use of Theorem 52
+  is covered since #496 by [regrouping](../atoms/cat-families/cat.families.regroup.yaml). The unit argument supplies the use of Theorem 52
   locally and extends the point argument to any finite-product category.
   The printed Top implication has no detailed proof there. The proof,
   converse and integer return here are Archē’s.

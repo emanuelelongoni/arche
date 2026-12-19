@@ -1,0 +1,35 @@
+id: cat.exponentials.addition
+kind: example
+cluster: cat-exponentials
+status: draft
+body: |-
+  *Addition, one number at a time.* Addition of natural numbers takes two inputs. We can write it as one function on ordered pairs,
+  $$s \colon \mathbb{N} \times \mathbb{N} \to \mathbb{N}, \qquad s(m, n) = m + n .$$
+
+  We can also feed in the numbers one after the other. After the first number $m$ we do not have a number yet. We have an instruction that waits for the second: "add $m$". This is a function $\mathbb{N} \to \mathbb{N}$. So the second form of addition is a function whose values are functions,
+  $$a \colon \mathbb{N} \to \mathbb{N}^{\mathbb{N}}, \qquad a(m)(n) = m + n .$$
+
+  For instance, $a(3)$ is the function $n \mapsto 3 + n$, and $a(3)(4) = 7$. The value $a(0)$ is the identity function.
+
+  *Both forms carry the same information.* In the notation of [[cat.exponentials.cards]], $a = K(s)$ and $s = U(a)$. Each is recovered from the other ([[cat.exponentials.trips]]). In every step of the second form there is only one input.
+
+  *The order of the inputs matters for the form.* Let $m - n$ be the difference of integers. Feeding in $m$ first gives the functions "subtract from $m$". Feeding in $n$ first gives the functions "subtract $n$". For addition the two ways give the same functions, because $m + n = n + m$.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.exponentials.cards
+- cat.exponentials.trips
+annotations:
+  provenance:
+  - 'Written by Archē for #506.'
+requires:
+- atom: cat.exponentials.cards
+  capability: read
+  reason: It defines currying and uncurrying in sets.
+- atom: cat.exponentials.trips
+  capability: apply
+  reason: The two forms are recovered from each other.
+relations:
+- relation: illuminates
+  target: cat.exponentials.trips
+  reason: Addition is one table and its list of rows.

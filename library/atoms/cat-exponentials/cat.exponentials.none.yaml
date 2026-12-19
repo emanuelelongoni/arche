@@ -1,0 +1,43 @@
+id: cat.exponentials.none
+kind: example
+cluster: cat-exponentials
+status: draft
+body: |-
+  Having an exponential of $K$ by $B$ asks for two things: a product $E \times B$, so that evaluation has a source, and exactly one transpose for every arrow. A category can fail at either point.
+
+  *No products, so no exponentials.* Take the group $\lbrace 1, s \rbrace$ with $s \circ s = 1$, read as a category with one object $\ast$ ([[cat.group.one-object]]). An exponential of $\ast$ by $\ast$ would need a product of $\ast$ with $\ast$. There is none. Suppose that $p_1, p_2 \colon \ast \to \ast$ were the projections of one. There are four pairs $(a, b)$ of arrows $\ast \to \ast$. For every pair there is an arrow $u$ with $p_1 \circ u = a$ and $p_2 \circ u = b$, and different pairs need different $u$. But there are only two arrows $u$. So this category has no exponential at all.
+
+  *Enough products, and still not all exponentials.* Take the natural numbers with $\le$ as a category ([[cat.order.thin]]). The product of $m$ and $n$ is the smaller of the two, $\min(m, n)$. By [[cat.exponentials.preorder]] an exponential of $k$ by $b$ is a greatest number $x$ with $\min(x, b) \le k$.
+
+  - If $k < b$, then $\min(x, b) \le k$ holds exactly when $x \le k$. So the exponential is $k$.
+  - If $b \le k$, then $\min(x, b) \le k$ holds for every $x$. There is no greatest natural number, so there is no exponential.
+
+  *One more element repairs it.* Add an element $\infty$ above all natural numbers. Then every two elements have an exponential, with the same calculation: it is $k$ if $k < b$, and $\infty$ if $b \le k$.
+
+  A category with binary products and a terminal object always has the two kinds of exponential in [[cat.transpose.trivial]]. The natural numbers have no greatest element, so they have no terminal object, and that result says nothing about them.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.exponentials.preorder
+- cat.group.one-object
+- cat.order.thin
+- cat.transpose.trivial
+annotations:
+  provenance:
+  - 'Written by Archē for #506.'
+requires:
+- atom: cat.recursion.reader
+  capability: read
+  reason: An exponential comes with a product and with exactly one transpose for each arrow.
+- atom: cat.products.binary
+  capability: apply
+  reason: Count the arrows into a product.
+- atom: cat.group.one-object
+  capability: read
+  reason: A group is a category with one object.
+- atom: cat.exponentials.preorder
+  capability: apply
+  reason: In a preorder an exponential is a greatest element of a certain collection.
+- atom: cat.product-examples.preorder
+  capability: apply
+  reason: In a preorder a product is a greatest lower bound.

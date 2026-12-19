@@ -1,0 +1,33 @@
+id: cat.exponentials.core-compact
+kind: definition
+cluster: cat-exponentials
+status: draft
+body: |-
+  **Definition (core-compact space).** Let $X$ be a topological space. For open sets $U$ and $V$ of $X$ write $U \ll V$ if every family of open sets that covers $V$ contains finitely many members that cover $U$. The space $X$ is *core-compact* if for every open set $V$ and every point $x \in V$ there is an open set $U$ with
+  $$x \in U \ll V .$$
+
+  If $U \ll V$, then $U \subseteq V$, because $V$ covers itself. So $U$ is a smaller neighbourhood of $x$, and it is small compared with $V$ in the sense of covers.
+
+  *Examples.*
+
+  - If there is a compact set $Q$ with $U \subseteq Q \subseteq V$, then $U \ll V$. A cover of $V$ covers $Q$, so finitely many members cover $Q$ and hence $U$. So a space is core-compact if inside every neighbourhood of a point there is a compact neighbourhood of the point. Locally compact Hausdorff spaces have this property ([[top.family.shrink]]), for instance the real line.
+  - A discrete space is core-compact: take $U = \lbrace x \rbrace$.
+  - The space of rational numbers is not core-compact ([[cat.exponentials.rationals]]).
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.exponentials.rationals
+- top.family.shrink
+annotations:
+  provenance:
+  - 'Written by Archē for #506.'
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: It defines open sets.
+- atom: top.family.compact
+  capability: read
+  reason: It defines compact sets and local compactness.
+- atom: top.family.shrink
+  capability: apply
+  reason: In a locally compact Hausdorff space a point has compact neighbourhoods inside each neighbourhood.

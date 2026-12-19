@@ -1,0 +1,47 @@
+id: cat.exponentials.rationals.proof
+kind: proof
+cluster: cat-exponentials
+status: draft
+body: |-
+  *Idea.* Between any two rational numbers there is an irrational number, a hole in $\mathbb{Q}$. Cover $\mathbb{Q}$ by open sets that come closer and closer to the hole. No finite part of this cover comes arbitrarily close.
+
+  *Step 1: choose a hole.* Let $U$ be a nonempty open set of $\mathbb{Q}$. It contains all rational numbers of some open interval $(a, b)$ with $a < b$. Choose an irrational number $r$ with $a < r < b$.
+
+  *Step 2: the cover.* For $n = 1, 2, 3, \dots$ let
+  $$U_n = \lbrace x \in \mathbb{Q} : |x - r| > 1/n \rbrace .$$
+  Each $U_n$ is open in $\mathbb{Q}$. If $x$ is rational, then $x \ne r$, so $|x - r| > 1/n$ for some $n$. So the sets $U_n$ cover $\mathbb{Q}$. This is where the hole is used. Also $U_1 \subseteq U_2 \subseteq \cdots$.
+
+  *Step 3: no finite part covers $U$.* Finitely many of the $U_n$ are all contained in one of them, say $U_N$. Between $r$ and the smaller of $b$ and $r + 1/N$ there is a rational number $x$. It lies in $(a, b)$, so it lies in $U$. But $|x - r| \le 1/N$, so it is not in $U_N$. So finitely many of the $U_n$ never cover $U$, and $U \ll \mathbb{Q}$ is false.
+
+  *Step 4: conclusion.* If $U \ll \mathbb{Q}$, then $U$ is empty. So no open $U$ with $0 \in U \ll \mathbb{Q}$ exists, and $\mathbb{Q}$ is not core-compact. $\blacksquare$
+
+  *Facts about real numbers.* We used that every open interval of positive length contains a rational and an irrational number.
+source:
+  path: library/evidence/smith-exponentials.md
+references: []
+proves: cat.exponentials.rationals
+annotations:
+  provenance:
+  - 'Written by Archē for #506.'
+  quoted:
+  - Every open interval of positive length contains a rational and an irrational number. A standard fact about the
+    real numbers, not proved here.
+requires:
+- atom: cat.exponentials.core-compact
+  capability: apply
+  reason: Find a cover without a finite part that covers U.
+steps:
+- id: hole
+  output: Choose an irrational number inside U.
+- id: cover
+  output: The complements of shrinking intervals cover the rationals.
+  after:
+  - hole
+- id: finite
+  output: A finite part misses rationals near r.
+  after:
+  - cover
+- id: none
+  output: Only the empty set is way below.
+  after:
+  - finite

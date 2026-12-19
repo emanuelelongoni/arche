@@ -39,3 +39,48 @@ Where our argument differs from the book:
   equation with the projection of A × 1 to A, and cancel this projection.
 * The book gives the rule for exchanging the inputs in one sentence. We write
   out both maps.
+
+## Exponentials in particular categories
+
+Ticket #506. Cluster [cat-exponentials](../clusters/cat-exponentials.json).
+
+| Unit | PDF | Atoms |
+|---|---|---|
+| `S.n18.1.addition` | 164 | [Addition, one number at a time](../atoms/cat-exponentials/cat.exponentials.addition.yaml) |
+| `S.n18.3.none` | 167 | [Categories without exponentials](../atoms/cat-exponentials/cat.exponentials.none.yaml) |
+| `S.n18.3.1-nf` | 167 | [Which sets?](../atoms/cat-exponentials/cat.exponentials.universe.yaml), quoted |
+| `S.n18.3.3-pos` | 167–168 | [Ordered sets](../atoms/cat-exponentials/cat.exponentials.ordered-sets.yaml) and the [proof](../atoms/cat-exponentials/cat.exponentials.ordered-sets.proof.yaml) |
+| `S.n18.3.4-graph` | 168 | [Graphs](../atoms/cat-exponentials/cat.exponentials.graphs.yaml) and the [proof](../atoms/cat-exponentials/cat.exponentials.graphs.proof.yaml) |
+| `S.n18.3.5-m2` | 168 | [Sets with an idempotent](../atoms/cat-exponentials/cat.exponentials.idempotents.yaml) and the [proof](../atoms/cat-exponentials/cat.exponentials.idempotents.proof.yaml) |
+| `S.n18.3.6-prop` | 168 | [The conditional](../atoms/cat-exponentials/cat.exponentials.entailment.yaml) and the [proof](../atoms/cat-exponentials/cat.exponentials.entailment.proof.yaml), from [preorders](../atoms/cat-exponentials/cat.exponentials.preorder.yaml) and their [proof](../atoms/cat-exponentials/cat.exponentials.preorder.proof.yaml) |
+| `S.n18.3.7-count` | 169 | [Countable sets](../atoms/cat-exponentials/cat.exponentials.countable.yaml) and the [proof](../atoms/cat-exponentials/cat.exponentials.countable.proof.yaml) |
+| `S.n18.3.8-top` | 169 | [Core-compact spaces](../atoms/cat-exponentials/cat.exponentials.core-compact.yaml), [exponentiable spaces](../atoms/cat-exponentials/cat.exponentials.spaces.yaml), quoted, and the [rational numbers](../atoms/cat-exponentials/cat.exponentials.rationals.yaml) with their [proof](../atoms/cat-exponentials/cat.exponentials.rationals.proof.yaml) |
+
+Where our argument differs from the book:
+
+* The book states the results on graphs and on sets with an idempotent without
+  proof. We prove both, directly from the definitions.
+* For sentences the book argues with the rules for the connectives. We use
+  what the connectives mean in a structure, and get the result from a theorem
+  on every preorder with greatest lower bounds.
+* For countable sets the book says that the set of all functions is
+  uncountable and that nothing smaller will do. The second part is the one
+  that needs an argument. We prove it for every countable candidate, every
+  infinite countable B and every K with two or more members. We also settle the
+  cases in between: B finite and K countable, and K with at most one member.
+* The book gives no example of a category without exponentials at this place,
+  and no space that is not core-compact. Both examples are ours.
+
+Two results are quoted. The sources were opened on 19 December 2026.
+
+* Exponentiable means core-compact: M. Escardó and R. Heckmann, *Topologies on
+  spaces of continuous functions*, 2001, Theorem 5.3
+  (<https://martinescardo.github.io/papers/newyork.pdf>).
+* Sets in NF: M. R. Holmes on the FOM list, 30 April 1999
+  (<https://fomarchive.ugent.be/1999-April/003077.html>), which is the note the
+  book refers to, and Section 3.2 of T. Forster, A. Lewicki and A. Vidrine,
+  *Category theory with stratified set theory*
+  (<https://www.dpmms.cam.ac.uk/~tef10/lewickinonce26_5.pdf>). McLarty's paper
+  was not opened. It is cited as these authors report it. Holmes names NFU as
+  well, but his counting argument is only a sketch. So our text claims the
+  theorem for NF only.

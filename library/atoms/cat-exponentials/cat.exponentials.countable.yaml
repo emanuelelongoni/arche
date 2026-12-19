@@ -1,0 +1,29 @@
+id: cat.exponentials.countable
+kind: statement
+cluster: cat-exponentials
+status: draft
+body: |-
+  **Theorem (exponentials of countable sets).** Let $\mathsf{Count}$ be the category of the sets with at most countably many members, with all functions between them. Let $B$ and $K$ be objects of $\mathsf{Count}$.
+
+  1. If $B$ is finite, the set $K^B$ of all functions $B \to K$ is countable. With the usual evaluation it is an exponential of $K$ by $B$ in $\mathsf{Count}$.
+  2. If $K$ has at most one member, the same holds for every $B$.
+  3. If $B$ is infinite and $K$ has at least two members, then $K$ has no exponential by $B$ in $\mathsf{Count}$.
+
+  So $K^B$ exists in $\mathsf{Count}$ if and only if $B$ is finite or $K$ has at most one member.
+
+  *What clause 3 does not presuppose.* It is true that the set of all functions $B \to K$ is uncountable here, so it is not an object of $\mathsf{Count}$. But that alone is not enough. Some other countable set $D$, with some other evaluation $D \times B \to K$, might still have the universal property in $\mathsf{Count}$. The clause says that no such $D$ exists.
+source:
+  path: library/evidence/smith-exponentials.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #506.'
+requires:
+- atom: cat.exponentials.test
+  capability: read
+  reason: It states the universal property in the category of countable sets.
+relations:
+- relation: generalises
+  target: cat.exponentials.count
+  reason: That claim is refuted for B the natural numbers and two signals. Clause 3 covers all infinite B and all
+    K with two or more members.

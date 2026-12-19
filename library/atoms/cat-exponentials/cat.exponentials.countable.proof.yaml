@@ -1,0 +1,58 @@
+id: cat.exponentials.countable.proof
+kind: proof
+cluster: cat-exponentials
+status: draft
+body: |-
+  *Idea.* For the positive cases the function set is small enough. For the negative case use a single label. Then every function $B \to K$ must have a code in $D$, and a diagonal argument excludes this.
+
+  *Step 1: function sets that are countable.* Let $B$ have $n$ members. A function $B \to K$ is a list of $n$ values in $K$. There is one empty list, and a list of length $n + 1$ is a pair of a list of length $n$ and a member of $K$. A product of two countable sets is countable ([[cat.exponentials.sizes]]). So by induction on $n$ the set $K^B$ is countable. If $K$ has at most one member, there is at most one function $B \to K$, so $K^B$ has at most one member.
+
+  *Step 2: they are exponentials.* In sets, $K^B$ with the usual evaluation passes the test for every source $A$ ([[cat.exponentials.set]]). So it passes it for every countable $A$. All functions between countable sets are arrows of $\mathsf{Count}$, and $K^B \times B$ and $A \times B$ are countable. This proves clauses 1 and 2.
+
+  *Step 3: every function has a code.* Let $B$ be infinite, and let $k_0 \ne k_1$ be members of $K$. Suppose that a countable set $D$ with $r \colon D \times B \to K$ is an exponential. Let $s \colon B \to K$ be any function. Apply the universal property to the source $\lbrace \ast \rbrace$ and the function $(\ast, b) \mapsto s(b)$. It gives $g \colon \lbrace \ast \rbrace \to D$. For $c = g(\ast)$ we get
+  $$r(c, b) = s(b) \quad \text{for every } b \in B .$$
+  Call such a $c$ a code of $s$. So every function $s \colon B \to K$ has a code.
+
+  *Step 4: list the codes along $B$.* Some function $B \to K$ exists, for example the constant one, so $D$ is not empty. The set $B$ is infinite and countable, so it can be listed as $b_0, b_1, b_2, \dots$ without repetition. The set $D$ is countable and not empty, so it can be listed as $c_0, c_1, c_2, \dots$, perhaps with repetitions ([[cat.exponentials.sizes]]).
+
+  *Step 5: the diagonal.* Let $j \colon K \to K$ send $k_0$ to $k_1$ and every other member to $k_0$. Then $j(k) \ne k$ for every $k \in K$. Define $s(b_n) = j(r(c_n, b_n))$. By step 3, $s$ has a code, and it is $c_n$ for some $n$. Then
+  $$r(c_n, b_n) = s(b_n) = j(r(c_n, b_n)) .$$
+  So $j$ leaves a member of $K$ where it is. This is a contradiction. It proves clause 3. $\blacksquare$
+
+  *Where the hypotheses enter.* That $K$ has two members is used for $j$. That $B$ is infinite is used in step 4, to have one place $b_n$ for every code. Uniqueness of transposes is not used in clause 3. So not even a weaker property, with existence only, can be satisfied.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.exponentials.set
+- cat.exponentials.sizes
+proves: cat.exponentials.countable
+annotations:
+  provenance:
+  - 'Written by Archē for #506.'
+requires:
+- atom: cat.exponentials.test
+  capability: apply
+  reason: Apply the universal property to a source with one member.
+- atom: cat.exponentials.sizes
+  capability: apply
+  reason: Products of two countable sets are countable, and a nonempty countable set can be listed.
+- atom: cat.exponentials.set
+  capability: apply
+  reason: The usual evaluation passes the test for all sets.
+steps:
+- id: small
+  output: The function set is countable.
+- id: usual
+  output: The usual evaluation works.
+  after:
+  - small
+- id: codes
+  output: A single label forces a code for every function.
+- id: lists
+  output: List the codes and the members of B.
+  after:
+  - codes
+- id: diagonal
+  output: Change the value of the nth code at the nth place.
+  after:
+  - lists

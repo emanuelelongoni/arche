@@ -34,7 +34,7 @@ Where we differ from the book:
   claims exactly one isomorphism. Both legs are needed. Over the corner of two
   arrows to a one-element set, from a one-element set and from a set with two
   elements, the two-element set is a pullback. Both of its bijections to itself
-  respect the leg to the one-element set.
+  respect the leg to the one-element set. The recap on PDF 202 says that the two pullbacks factor through each other. That is the right condition if both legs are meant.
 * Theorem 97, PDF 199 and 202, says that the isomorphism goes from the old
   vertex to the new one. The picture next to it and the proof on PDF 202–203 use the
   other direction. We state the theorem for that direction and say how to pass from
@@ -51,7 +51,7 @@ Ticket #512. Cluster [cat-pullback-laws](../clusters/cat-pullback-laws.json).
 |---|---|---|
 | `S.t92.1`, `S.t92.2` | 197–198 | [The pullback lemma](../atoms/cat-pullback-laws/cat.pullback-laws.pasting.yaml), parts 1 and 2, with the [proof](../atoms/cat-pullback-laws/cat.pullback-laws.pasting.proof.yaml), and for the second part a [problem](../atoms/cat-pullback-laws/x.cat.pullback-laws.cut-and-slice.yaml) (a) |
 | `S.n21.4.composite` | 198 | [Pulling back along a composite](../atoms/cat-pullback-laws/cat.pullback-laws.in-two-steps.yaml) with the [proof](../atoms/cat-pullback-laws/cat.pullback-laws.in-two-steps.proof.yaml) |
-| `S.t96` | 199–201 | [Products in a slice are pullbacks](../atoms/cat-product-examples/cat.product-examples.slice.yaml), written before for #490, with the [proof](../atoms/cat-product-examples/cat.product-examples.slice.proof.yaml). The same problem (b) sets it |
+| `S.t96` | 199–201 | [Products in a slice are pullbacks](../atoms/cat-product-examples/cat.product-examples.slice.yaml), written before for #498, with the [proof](../atoms/cat-product-examples/cat.product-examples.slice.proof.yaml). The same problem (b) sets it |
 
 Where we differ from the book:
 

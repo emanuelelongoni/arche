@@ -19,6 +19,7 @@ import Arche.Lessons.Category.EvaluationBoundary
 import Arche.Lessons.Category.Ferry
 import Arche.Lessons.Category.Forget
 import Arche.Lessons.Category.Forks
+import Arche.Lessons.Category.GroupObjects
 import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.HomotopicCohomology
 import Arche.Lessons.Category.InternalGroups

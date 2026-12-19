@@ -1,0 +1,27 @@
+id: mod.free.basis
+kind: definition
+cluster: free-modules
+status: draft
+body: |-
+  Let $R$ be a ring with $1$, not necessarily commutative, let $M$ be a left $R$-module, and let $b = (b_i)_{i \in I}$ be a family of elements of $M$. The index set $I$ may be infinite or empty, and the same element may occur at several indices.
+
+  *Finite support.* A **coefficient family** is a function $c \colon I \to R$ with $c_i \ne 0$ for only finitely many $i$. Its **combination** is
+  $$S_b(c) = \sum_{i \in I} c_i\, b_i .$$
+  Only finitely many terms are nonzero, so this is a finite sum. Each coefficient stands on the left of its element, where the scalars of a left module act. Coefficient families are added entry by entry and multiplied on the left by scalars, $(rc)_i = r\,c_i$. The **unit family** $\delta^j$ has entry $1$ at $j$ and $0$ elsewhere.
+
+  *Basis.* The family $b$ **generates** $M$ if every element of $M$ is $S_b(c)$ for some $c$. It is **linearly independent** if $S_b(c) = 0$ only for $c = 0$. It is a **basis** of $M$ if it generates $M$ and is linearly independent. A module with a basis is called **free**.
+source:
+  path: library/sources/A.p336-339.free-maps.json
+  part: basis
+references:
+- A.p328-331.independence
+- A.p328-331.basis
+- A.p328-331.free
+requires:
+- atom: mod.balance.linear
+  capability: read
+  reason: The scalars act on the left of the module, and the ring need not be commutative.
+relations:
+- relation: generalises
+  target: lin.coords.basis
+  reason: Over a field this is the same pair of conditions on a family of vectors.

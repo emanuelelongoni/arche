@@ -9,7 +9,7 @@
   "assignment": "M026",
   "unit": "S.p373-376.q01",
   "passage": "S.p373-376",
-  "conventions": "Use Smith’s direction I ⇒ Set(S, –) for the representation. The decoder runs the other way, the direction of the covariant Yoneda lemma. The stronger classification is an Archē question.",
+  "conventions": "Use Smith’s direction I ⇒ Set(S, –) for the representation. The decoder runs the other way, the direction of the covariant Yoneda lemma. The stronger classification is an Archē question. A family of bijections X → Set(1, X), one for each set, is called natural only if its squares commute.",
   "occurrences": {
     "S.p373-376.definition": {
       "order": 1,
@@ -121,6 +121,24 @@
         "forced.proof",
         "all.solution"
       ]
+    },
+    "arche.yoneda.pointwise": {
+      "order": 8,
+      "role": "original-practice",
+      "origin": "Archē MA079",
+      "summary": "Ask whether a bijection from X to Set(1, X) for each X is enough for the representation. On PDF 376 (printed 358) Smith asks for a suite of isomorphisms with commuting squares, finds the bijections first and then calls the squares trivial. The claim drops the squares.",
+      "parts": [
+        "pointwise"
+      ]
+    },
+    "arche.yoneda.pointwise.answer": {
+      "order": 9,
+      "role": "independent-solution",
+      "origin": "Archē MA079",
+      "summary": "Exchange two codes at one set. Every component keeps its inverse and one square fails. Smith’s slogan that pointwise isomorphism does not entail natural isomorphism is in §33.6(a), PDF 315–317 (printed 297–299), with two other examples. There no natural isomorphism exists between the two functors. Here the functors are naturally isomorphic and only the chosen family fails.",
+      "parts": [
+        "pointwise.witness"
+      ]
     }
   },
   "successors": {
@@ -133,7 +151,9 @@
     "forced": "cat.yoneda.forced",
     "forced.proof": "cat.yoneda.forced.proof",
     "all": "x.cat.yoneda.all",
-    "all.solution": "x.cat.yoneda.all.solution"
+    "all.solution": "x.cat.yoneda.all.solution",
+    "pointwise": "cat.yoneda.pointwise",
+    "pointwise.witness": "cat.yoneda.pointwise.witness"
   },
   "gaps": {}
 }

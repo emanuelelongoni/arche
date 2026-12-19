@@ -1,0 +1,33 @@
+id: lin.tensor.unique
+kind: statement
+cluster: tensor
+status: draft
+body: |-
+  Let $U$, $V$ and $W$ be vector spaces over a field $K$, and let $U \otimes V$ be the quotient in [[lin.tensor.quotient]].
+
+  1. If two linear maps $\tau, \tau' : U \otimes V \to W$ satisfy $\tau(u \otimes v) = \tau'(u \otimes v)$ for all $u \in U$ and $v \in V$, then $\tau = \tau'$.
+  2. Hence a function $f : U \times V \to W$ has at most one linearization: there is at most one linear $\tau : U \otimes V \to W$ with $\tau(u \otimes v) = f(u, v)$ for all $u \in U$ and $v \in V$. This holds in particular when $f$ is bilinear.
+  3. Consequently the pair $(U \otimes V, \otimes)$ satisfies the uniqueness half of the universal property in [[lin.tensor.universal]]. It has the universal property if and only if, for every vector space $W$ over $K$, every bilinear $f : U \times V \to W$ has at least one linearization.
+
+  This statement does not claim that a linearization exists.
+source:
+  path: library/sources/L.p429-432.tensor.json
+  part: unique
+references:
+- L.p429-432.tensor
+- L.p429-432.uniqueness
+requires:
+- atom: lin.tensor.quotient
+  capability: read
+  reason: The maps start from this quotient and are compared on elementary tensors.
+- atom: lin.maps.linear
+  capability: read
+  reason: The hypothesis is that both maps are linear over K.
+- atom: lin.tensor.universal
+  capability: read
+  reason: Parts 2 and 3 speak of linearizations and of the universal property.
+relations:
+- relation: same-idea-as
+  target: lin.maps.agreement
+  reason: Both compare two linear maps on vectors that give every vector as a finite combination. There the vectors
+    are a basis. Here they are the elementary tensors, which are only known to span.

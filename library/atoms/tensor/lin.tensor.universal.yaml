@@ -1,0 +1,26 @@
+id: lin.tensor.universal
+kind: definition
+cluster: tensor
+status: draft
+body: |-
+  Let $U$, $V$ and $W$ be vector spaces over a field $K$. A function $f : U \times V \to W$ is *bilinear* if it is linear in each variable while the other is held fixed, that is,
+  $$f(au + bu', v) = a f(u, v) + b f(u', v), \qquad f(u, av + bv') = a f(u, v) + b f(u, v')$$
+  for all $u, u' \in U$, $v, v' \in V$ and $a, b \in K$.
+
+  Let $X$ be a vector space over $K$ and $s : U \times V \to X$ a bilinear function. A *linearization* of a function $f : U \times V \to W$ through $s$ is a linear map $\sigma : X \to W$ with $\sigma(s(u, v)) = f(u, v)$ for all $u \in U$ and $v \in V$.
+
+  The pair $(X, s)$ has the *universal property for bilinear maps* on $U \times V$ if, for every vector space $W$ over $K$, every bilinear $f : U \times V \to W$ has exactly one linearization through $s$.
+
+  The property asks for two things. *Existence*: $f$ has at least one linearization. *Uniqueness*: it has at most one. They can be studied separately.
+source:
+  path: library/sources/L.p429-432.tensor.json
+  part: universal
+references:
+- L.p421-424.bilinear
+- L.p421-424.exchange
+- L.p425-428.universal
+- L.p429-432.tensor
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: Bilinearity is linearity in one variable at a time, and a linearization is a linear map.

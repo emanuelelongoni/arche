@@ -99,6 +99,9 @@ stated without proof. They also cover clauses 3 and 4 of Theorem 1.67 in Roman's
 | [Minimal spanning sets](../atoms/coordinates/lin.coords.minimal.yaml) | Both directions for every subset of every vector space, and the zero space. The proof leaves out one vector of a relation. |
 | [Maximal independent sets](../atoms/coordinates/lin.coords.maximal.yaml) | The same scope. The proof cites the [adjoining step](../atoms/coordinates/lin.coords.adjoin.yaml). The printed proof in *Linear Algebra* shows that a basis is maximal by way of minimal spanning sets. Ours writes down the relation directly. |
 
+One [Lean file](../../lean/Arche/Lessons/Linear/ExtremalBases.lean) certifies both proofs,
+with the zero space.
+
 ## Continuation under #192
 
 Preserve the 27 passage surveys and 50 exercise starts. Nothing here

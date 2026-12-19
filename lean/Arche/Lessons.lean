@@ -117,6 +117,7 @@ import Arche.Lessons.Linear.Closure
 import Arche.Lessons.Linear.Coordinates
 import Arche.Lessons.Linear.CyclicSpace
 import Arche.Lessons.Linear.DualKernel
+import Arche.Lessons.Linear.ExtremalBases
 import Arche.Lessons.Linear.IndependentEigenvectors
 import Arche.Lessons.Linear.LDU
 import Arche.Lessons.Linear.NextDirection

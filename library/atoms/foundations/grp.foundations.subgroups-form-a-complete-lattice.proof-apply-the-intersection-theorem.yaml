@@ -13,7 +13,7 @@ body: |-
 
   *Step 3: the join.* The join of $\mathcal{F}$ is the intersection $J$ of all subgroups of $G$ that contain $\bigcup_i H_i$, which are the subgroups that contain every $H_i$. It contains each $H_i$, and it lies in each subgroup that contains them all. By part 1 of [[grp.foundations.generated-subgroup]], $J = \langle \bigcup_i H_i \rangle$, which is $\bigvee_i H_i$ as defined in [[grp.foundations.join-of-subgroups]]. The description by products is [[grp.foundations.join-is-products-from-the-union]]. This is part 2. For the empty family every subgroup is an upper bound, so $J = \bigcap \operatorname{Sub}(G)$, which step 4 computes.
 
-  *Step 4: greatest and least.* $G$ is the greatest element by the general theorem. The least element is $\bigcap \operatorname{Sub}(G)$. It contains $e$, since every subgroup does, and it lies inside the subgroup $\lbrace e \rbrace$, so it is $\lbrace e \rbrace$. This is part 3, and it shows that the join of the empty family is $\lbrace e \rbrace$.
+  *Step 4: greatest and least.* $G$ is the greatest element by the general theorem. The least element is $\bigcap \operatorname{Sub}(G)$. It contains $e$, since every subgroup does, and it lies inside $\lbrace e \rbrace$, which is a subgroup because $e e^{-1} = e$ ([[grp.foundations.subgroup-tests]]), so it is $\lbrace e \rbrace$. This is part 3, and it shows that the join of the empty family is $\lbrace e \rbrace$.
 
   *Step 5: two subgroups.* For the family $H, K$, steps 2 and 3 read $H \wedge K = H \cap K$ and $H \vee K = \langle H \cup K \rangle$. If $H \vee K = H \cup K$, then $H \cup K$ is a subgroup, so $H \subseteq K$ or $K \subseteq H$ by [[grp.foundations.union-of-two-subgroups]]. $\blacksquare$
 
@@ -43,6 +43,7 @@ references:
 - grp.foundations.intersection-of-subgroups
 - grp.foundations.join-is-products-from-the-union
 - grp.foundations.join-of-subgroups
+- grp.foundations.subgroup-tests
 - grp.foundations.union-of-two-subgroups
 annotations:
   uses_note:
@@ -68,6 +69,9 @@ requires:
   capability: recognise
   reason: Step 3 identifies the least upper bound with the join as defined there, the subgroup generated
     by the union.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Step 4 uses that every subgroup contains the identity and that the identity alone forms a subgroup.
 - atom: grp.foundations.union-of-two-subgroups
   capability: apply
   reason: Step 5 uses that a union of two subgroups is a subgroup only when one contains the other.
@@ -94,3 +98,13 @@ steps:
   after:
   - meet
   - join
+lean:
+  path: lean/Arche/Lessons/Foundations/SubgroupMeets.lean
+  declaration: Arche.Lessons.Foundations.SubgroupMeets.subgroup_lattice
+  scope: The whole theorem for every group and every indexed family, with the group and the index type in
+    any two universes. Step 1 is closure_step. Steps 2 and 3 are the lemma indexed, which applies intersection_family
+    to the family of subgroups and never uses Mathlib's lattice structure on subgroups. The join is given
+    as the intersection of the subgroups containing every member, as the generated subgroup and as the set
+    of products, the last from the certificate of grp.foundations.join-is-products-from-the-union. The clauses
+    on the whole group and on the identity subgroup are step 4 and include the meet and the join of the empty
+    family. The clause on two subgroups is step 5.

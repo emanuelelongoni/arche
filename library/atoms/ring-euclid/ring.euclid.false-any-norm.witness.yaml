@@ -1,0 +1,48 @@
+id: ring.euclid.false-any-norm.witness
+kind: witness
+cluster: ring-euclid
+status: draft
+refutes: ring.euclid.false-any-norm
+body: |-
+  Take $R = \mathbb{Z}$, the constant function $\delta_1(a) = 1$ for $a \ne 0$, and the ideal $(2)$.
+
+  *Step 1: $\mathbb{Z}$ is a Euclidean domain.* Use the absolute value. If $a$ and $b$ are nonzero integers, then $|b| \ge 1$, so $|a| \le |a||b| = |ab|$. Division with remainder of $b$ by $a \ne 0$ gives integers $q$ and $r$ with $b = qa + r$ and $0 \le r < |a|$. So $r = 0$ or $|r| < |a|$.
+
+  *Step 2: $\delta_1$ is a Euclidean norm.* The inequality $\delta_1(a) \le \delta_1(ab)$ reads $1 \le 1$.
+
+  *Step 3: the element $4$ has least norm in $(2)$ and does not generate it.* All nonzero integers have the same norm, so $\delta_1(4) \le \delta_1(b)$ for every nonzero $b \in (2)$, and $4 = 2 \cdot 2$ lies in $(2)$. But $2 \notin (4)$, because $2 = 4k$ would give $1 = 2k$ with $k$ an integer. Hence $(4) \ne (2)$. $\blacksquare$
+
+  *What is missing.* The function $\delta_1$ does not have the division property. Divide $1$ by $2$. No integer $r$ has $\delta_1(r) < \delta_1(2) = 1$, so the remainder would have to be $0$, and $1$ is not a multiple of $2$.
+source:
+  path: library/sources/R.p127-130.principal.json
+  part: any-norm.witness
+references:
+- arche.euclid.any-norm
+requires:
+- atom: ring.euclid.norm
+  capability: apply
+  reason: Check the inequality and the division property for the absolute value, and test both for δ₁.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Test membership in (2) and (4) by writing multiples.
+lean:
+  path: lean/Arche/Lessons/Rings/Euclid.lean
+  declaration: Arche.Lessons.Rings.Euclid.any_norm_fails
+  scope: >-
+    The integers with the absolute value are a Euclidean pair (step 1, integers). The constant function 1 satisfies
+    the inequality (step 2, constant). The element 4 is least in (2), while 2 is not in (4) and the two ideals differ
+    (step 3, fails). The constant function does not have the division property, by dividing 1 by 2 (last paragraph,
+    missing). The final clause is the negation of the claim over all integral domains in the lowest universe, which
+    contains the integers. Integer division is taken from the library, as the annotation says.
+annotations:
+  quoted:
+  - Division with remainder for integers, with 0 ≤ r < |a|.
+steps:
+- id: integers
+  output: ℤ with the absolute value is a Euclidean pair.
+- id: constant
+  output: The constant function 1 satisfies δ(a) ≤ δ(ab).
+- id: fails
+  output: 4 has least norm among the nonzero elements of (2), but 2 is not a multiple of 4.
+- id: missing
+  output: The constant function has no division of 1 by 2.

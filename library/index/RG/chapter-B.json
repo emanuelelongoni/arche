@@ -80,7 +80,7 @@
         259,
         259
       ],
-      "about": "The usual orders on number sets are total. Divisibility is a partial order on $\\mathbb{N}$ that is not total.",
+      "about": "The usual orders on $\\mathbb{N}$, $\\mathbb{Z}$ and $\\mathbb{R}$ are total.",
       "status": "exact",
       "atoms": [
         "grp.order.eg-number-orders"
@@ -106,6 +106,10 @@
         "atoms": [
           "grp.order.eg-power-set"
         ]
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "The order is said to be total only when the set has one element. It is total for the empty set too, which has a single subset."
       }
     },
     {
@@ -222,7 +226,7 @@
         261,
         261
       ],
-      "about": "Covering, and the Hasse diagram of a finite poset.",
+      "about": "The Hasse diagram of a finite poset, in which $x < y$ exactly when an upward path leads from $x$ to $y$.",
       "status": "exact",
       "atoms": [
         "grp.order.covering-and-hasse",
@@ -237,7 +241,7 @@
         261
       ],
       "about": "The Hasse diagram of $\\lbrace 1, 2, 3, 4, 6, 8, 9, 27, 72 \\rbrace$ under divisibility, and bounds read from it.",
-      "status": "exact",
+      "status": "partial",
       "atoms": [
         "grp.order.eg-hasse-diagrams"
       ],
@@ -247,7 +251,8 @@
       "print": {
         "fault": "false",
         "note": "The text gives $72$ as the only upper bound of $\\lbrace 1, 2, 3, 6 \\rbrace$. The element $6$ is an upper bound too, and it is the least one."
-      }
+      },
+      "gap": "We have the diagram, the divisibilities read from it and the missing upper bound of $\\lbrace 2, 27 \\rbrace$. The upper bounds of $\\lbrace 1, 2, 3, 6 \\rbrace$ are not stated."
     },
     {
       "id": "RG.nB.extremal-elements",
@@ -301,7 +306,10 @@
         "grp.order.eg-power-set"
       ],
       "proof": {
-        "compare": "not-printed"
+        "compare": "same",
+        "atoms": [
+          "grp.order.eg-power-set"
+        ]
       }
     },
     {
@@ -359,6 +367,7 @@
       "about": "A lattice and a complete lattice.",
       "status": "exact",
       "atoms": [
+        "grp.foundations.lattice",
         "grp.order.lattice",
         "grp.order.complete-lattice"
       ]
@@ -421,6 +430,10 @@
       ],
       "proof": {
         "compare": "not-printed"
+      },
+      "print": {
+        "fault": "misprint",
+        "note": "The text points to Figure B.1. The two posets are drawn in Figure B.2."
       }
     },
     {
@@ -446,11 +459,12 @@
         264,
         264
       ],
-      "about": "The natural numbers under divisibility form a lattice, with least common multiples as joins and greatest common divisors as meets, that is not complete.",
+      "about": "The positive integers under divisibility form a lattice, with least common multiples as joins and greatest common divisors as meets, that is not complete.",
       "status": "exact",
       "atoms": [
-        "x.grp.order.lattice.02",
+        "grp.foundations.lattice",
         "grp.order.eg-divisibility-complete",
+        "x.grp.order.lattice.02",
         "grp.order.eg-number-orders"
       ],
       "proof": {
@@ -460,8 +474,9 @@
         "fault": "false",
         "note": "Example B.1 puts $0$ in $\\mathbb{N}$. Every number divides $0$, and with $0$ the lattice is complete. It is the positive integers that form a lattice which is not complete.",
         "corrected": [
-          "x.grp.order.lattice.02",
-          "grp.order.eg-divisibility-complete"
+          "grp.foundations.lattice",
+          "grp.order.eg-divisibility-complete",
+          "x.grp.order.lattice.02"
         ]
       }
     },
@@ -586,7 +601,7 @@
         266,
         266
       ],
-      "about": "The substructures of an algebraic structure, such as the subspaces of a vector space or the subgroups of a group, form a family closed under intersections.",
+      "about": "The substructures of a structure, such as the subspaces of a vector space or the subgroups of a group, form a family closed under intersections.",
       "status": "exact",
       "atoms": [
         "grp.foundations.closed-under-intersections",
@@ -595,7 +610,8 @@
       ],
       "proof": {
         "compare": "not-printed"
-      }
+      },
+      "note": "The book lists subfields too. Our general statement leaves them out, since inversion in a field is not defined at $0$."
     },
     {
       "id": "RG.eB.12",
@@ -799,7 +815,8 @@
       "about": "A finite nonempty poset has a maximal element.",
       "status": "exact",
       "atoms": [
-        "grp.order.finite-poset-has-maximal"
+        "grp.order.finite-poset-has-maximal",
+        "x.grp.order.poset.04"
       ],
       "answer": {
         "pdf": [
@@ -811,7 +828,7 @@
           "grp.order.finite-poset-has-maximal.proof-climb-until-stuck"
         ]
       },
-      "note": "Not set as a problem."
+      "note": "Part (d) of our problem asks for the same statement in the reversed order, a minimal element."
     },
     {
       "id": "RG.xB.2",
@@ -820,10 +837,11 @@
         269,
         269
       ],
-      "about": "$(\\mathbb{N}, \\mid)$ is a lattice that is not complete.",
+      "about": "The positive integers under divisibility form a lattice that is not complete.",
       "status": "exact",
       "atoms": [
         "x.grp.order.lattice.02",
+        "grp.foundations.lattice",
         "grp.order.eg-divisibility-complete"
       ],
       "print": {
@@ -831,6 +849,7 @@
         "note": "With $0$ in $\\mathbb{N}$, as in Example B.1, the lattice is complete. The claim holds for the positive integers.",
         "corrected": [
           "x.grp.order.lattice.02",
+          "grp.foundations.lattice",
           "grp.order.eg-divisibility-complete"
         ]
       }
@@ -1144,7 +1163,7 @@
       ],
       "print": {
         "fault": "vacuous",
-        "note": "If both are maximal among all chains of the poset, then $b$ is both maximal and minimal, so $a = b = c$. The useful statement takes each chain maximal among the chains between its own ends.",
+        "note": "If both are maximal among all chains of the poset, then $b$ is a maximal and a minimal element, so no chain runs from a smaller $a$ to a larger $c$ through it. The useful statement takes each chain maximal among the chains between its own ends.",
         "corrected": [
           "x.grp.order.chains-and-antichains.04"
         ]

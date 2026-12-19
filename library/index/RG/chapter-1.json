@@ -120,11 +120,9 @@
         "grp.foundations.eg-square-then-multiply"
       ],
       "proof": {
-        "compare": "same",
-        "atoms": [
-          "grp.foundations.eg-square-then-multiply"
-        ]
-      }
+        "compare": "not-printed"
+      },
+      "note": "The book states both failures without a calculation. We give the numbers."
     },
     {
       "id": "RG.n1.notation",
@@ -250,14 +248,6 @@
         "atoms": [
           "grp.foundations.eg-number-systems"
         ]
-      },
-      "print": {
-        "where": "proof",
-        "fault": "incomplete",
-        "note": "The printed reason mentions only $0$. Inversion fails in $\\mathbb{Z}$ at every integer except $1$ and $-1$.",
-        "corrected": [
-          "grp.foundations.eg-number-systems"
-        ]
       }
     },
     {
@@ -268,15 +258,16 @@
         20
       ],
       "about": "The integers form a ring under addition and multiplication.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.euclid.false-any-norm.witness",
         "grp.foundations.eg-number-systems",
         "grp.foundations.eg-integers-as-two-monoids"
       ],
-      "gap": "We have both structures on $\\mathbb{Z}$, the additive group and the multiplicative monoid, but no atom states that together they form a ring.",
       "proof": {
         "compare": "not-printed"
-      }
+      },
+      "note": "Step 1 of the first atom says that $\\mathbb{Z}$ is a Euclidean domain. The others give its additive group and its multiplicative monoid."
     },
     {
       "id": "RG.n1.function-ring",
@@ -288,9 +279,10 @@
       "about": "The functions $\\mathbb{R} \\to \\mathbb{R}$ form a ring under pointwise addition and multiplication.",
       "status": "partial",
       "atoms": [
-        "grp.products.eg-functions-into-a-group"
+        "grp.products.eg-functions-into-a-group",
+        "ring.seq.ambient"
       ],
-      "gap": "We have the group of functions under pointwise addition. Pointwise multiplication and the ring are not stated.",
+      "gap": "We have the group of real functions under addition, and the ring of sequences with entrywise operations. The ring of functions $\\mathbb{R} \\to \\mathbb{R}$ is not stated.",
       "proof": {
         "compare": "not-printed"
       },
@@ -345,9 +337,10 @@
       "about": "Real functions and real $n \\times n$ matrices do not form fields, because some nonzero ones have no inverse.",
       "status": "partial",
       "atoms": [
-        "grp.foundations.eg-invertible-matrices"
+        "grp.foundations.eg-invertible-matrices",
+        "grp.products.false-product-of-fields-is-a-field.witness"
       ],
-      "gap": "We have a nonzero singular matrix and no case of a nonzero function without an inverse.",
+      "gap": "We have a nonzero singular matrix, and the pair $(1,0)$ in $\\mathbb{R} \\times \\mathbb{R}$ without an inverse. No atom names a nonzero real function without one.",
       "proof": {
         "compare": "not-printed"
       },
@@ -364,15 +357,16 @@
         21
       ],
       "about": "The residues modulo a prime $p$ form a finite field, shown by tables for $p = 2$.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "grp.products.holomorph-of-cyclic.proof-automorphisms-are-multiplications",
         "grp.foundations.units-mod-n-form-a-group",
         "grp.foundations.eg-residues-under-addition"
       ],
       "proof": {
         "compare": "not-printed"
       },
-      "note": "Our theorem says which residues modulo any $n$ are invertible. For a prime modulus these are all the nonzero ones."
+      "note": "Part 2 of the first atom says that for a prime modulus every nonzero residue is a unit and the residues form a field. The others prove the two halves. We do not print the tables for $p = 2$."
     },
     {
       "id": "RG.n1.power-set-lattice",
@@ -584,6 +578,7 @@
       "status": "exact",
       "atoms": [
         "grp.order.eg-signatures",
+        "grp.homs.eg-other-structures",
         "grp.homs.homomorphism"
       ]
     },
@@ -647,11 +642,13 @@
       "about": "The bases of a vector space are exactly the minimal spanning sets, and exactly the maximal linearly independent sets.",
       "status": "partial",
       "atoms": [
+        "grp.order.basis-exists.proof-maximal-independent-set",
+        "grp.free.false-generating-set-of-free-group-is-a-basis",
         "grp.order.basis-exists",
         "lin.coords.between",
         "lin.coords.adjoin"
       ],
-      "gap": "We prove that a basis lies between any independent set and any spanning set that contains it. The two descriptions of a basis are not stated.",
+      "gap": "We prove that a maximal independent set spans, and state that a minimal spanning set is a basis. The converses, that every basis is maximal among independent sets and minimal among spanning sets, are not stated.",
       "proof": {
         "compare": "not-printed"
       },

@@ -15,7 +15,7 @@
         84,
         84
       ],
-      "about": "The symmetries of a regular pentagon are the products of one reflection and one rotation through 72 degrees, and they form a dihedral group.",
+      "about": "Every symmetry of a regular pentagon is a product of copies of one reflection and the rotation through 72 degrees, and the symmetries form a dihedral group.",
       "status": "exact",
       "atoms": [
         "grp.zoo.dn-normal-form",
@@ -166,7 +166,8 @@
       ],
       "proof": {
         "compare": "not-printed"
-      }
+      },
+      "note": "Part 5 of our theorem is the triangle inequality. The other two laws are immediate from the distance as a count of differing positions, and we do not use the word metric."
     },
     {
       "id": "RG.n4.nearest-neighbour",
@@ -176,9 +177,11 @@
         87
       ],
       "about": "Nearest neighbour decoding: replace a received word by a codeword at least Hamming distance from it.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "We state a decoding rule only for the Hamming codes, through the syndrome."
+      "status": "partial",
+      "atoms": [
+        "grp.pgroups.hamming-code"
+      ],
+      "gap": "We have the rule only for the Hamming codes, through the syndrome. Choosing a nearest codeword in an arbitrary code is not defined."
     },
     {
       "id": "RG.n4.maximum-likelihood",
@@ -251,15 +254,22 @@
       "status": "partial",
       "atoms": [
         "x.grp.pgroups.elementary-abelian.18",
-        "grp.pgroups.false-hamming-corrects-two-errors"
+        "grp.pgroups.false-hamming-corrects-two-errors",
+        "x.grp.pgroups.elementary-abelian.17"
       ],
       "gap": "We have each part for the Hamming code $H_3$, and no statement for an arbitrary code of distance 3.",
       "proof": {
         "compare": "same",
         "atoms": [
           "x.grp.pgroups.elementary-abelian.18.solution",
+          "x.grp.pgroups.elementary-abelian.17.solution",
           "grp.pgroups.false-hamming-corrects-two-errors.witness"
-        ]
+        ],
+        "note": "For the correction of one error the argument by distances is in the second atom. The first uses the syndrome."
+      },
+      "print": {
+        "fault": "false",
+        "note": "The text says that nearest neighbour decoding always decodes two errors wrongly. That holds for perfect codes such as $H_3$. In the code $\\lbrace 000000, 111000 \\rbrace$, of distance 3, the word $000011$ is two errors from $000000$ and is decoded correctly."
       }
     },
     {

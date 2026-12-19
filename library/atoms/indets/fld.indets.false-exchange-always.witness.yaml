@@ -1,0 +1,49 @@
+id: fld.indets.false-exchange-always.witness
+kind: witness
+cluster: indets
+status: draft
+refutes: fld.indets.false-exchange-always
+body: |-
+  Let $F$ be any field and let $E = F(t)$ be the fraction field of the polynomial ring $F[t]$. Take $S = \lbrace t \rbrace$, $s = t$ and $a = 1$.
+
+  *Step 1: the hypothesis holds.* The element $1$ is a root of $x - 1$, so it is algebraic over $F(S)$.
+
+  *Step 2: exchanging gains nothing.* Here $S \setminus \lbrace s \rbrace$ is empty, so $(S \setminus \lbrace s \rbrace) \cup \lbrace a \rbrace = \lbrace 1 \rbrace$. Since $1 \in F$, the field $F(1)$ is $F$.
+
+  *Step 3: the conclusion fails.* Let $p \in F[x]$ be a nonzero polynomial. Its value at $t$ is the same polynomial written in $t$, a nonzero element of $F[t]$. It stays nonzero in $E$, because $F[t]$ embeds in its fraction field. So $t$ is not a root of $p$. Hence $t$ is transcendental over $F = F(1)$. $\blacksquare$
+
+  *Which hypothesis is missing.* The element $1$ is also algebraic over $F(S \setminus \lbrace s \rbrace) = F$, by the polynomial of step 1. So $a$ satisfies an equation in which $s$ plays no part, and that equation says nothing about $s$.
+source:
+  path: library/sources/F.p180-183.exchange.json
+  part: always.witness
+references:
+- arche.exchange.independence
+requires:
+- atom: fld.indets.algebraic
+  capability: apply
+  reason: Exhibit a polynomial with root 1, and show that no nonzero polynomial over F has root t.
+- atom: ring.forced.arithmetic
+  capability: apply
+  reason: Use that F[t] embeds in its fraction field, so a nonzero polynomial in t is a nonzero element of E.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Evaluating p at the variable t gives the same formal polynomial.
+- atom: fld.tower.extension
+  capability: apply
+  reason: The least field between F and E that contains 1 is F, since 1 lies in F.
+lean:
+  path: lean/Arche/Lessons/AlgebraicExchange.lean
+  declaration: Arche.AlgebraicExchange.false_exchange_always
+  scope: |-
+    All three steps for every field F, with E the fraction field of F[X]. In witness, oneAlg is step 1 and also
+    gives that 1 is algebraic over F, he is step 2 and ht is step 3. The second part is the negation of the
+    claim for all fields F and E in one common universe, for every choice of that universe, with s in S.
+steps:
+- id: algebraic
+  output: 1 is algebraic over F(S), and already over F, as a root of x − 1.
+- id: field
+  output: F((S ∖ {s}) ∪ {a}) = F(1) = F.
+- id: transcendental
+  output: No nonzero polynomial over F vanishes at t, so t is transcendental over F(1).
+  after:
+  - field

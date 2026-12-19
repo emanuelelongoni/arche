@@ -1,0 +1,64 @@
+id: lin.closure.span.proof
+kind: proof
+cluster: subspace-closure
+status: draft
+body: |-
+  *Idea.* The closure is an intersection over all subspaces containing $S$. The span turns out to be one of the subspaces being intersected, and it lies inside each of the others. Such a set is equal to the intersection.
+
+  *Step 1: the subspaces satisfy the two conditions.* $V$ is a subspace of itself. Let $\mathcal{G}$ be a nonempty family of subspaces and $D = \bigcap \mathcal{G}$. The zero vector lies in every member of $\mathcal{G}$, so it lies in $D$. If $u, w \in D$ and $r \in K$, then $u$ and $w$ lie in every member of $\mathcal{G}$. So $u + w$ and $ru$ lie in every member, hence in $D$. So $D$ is a subspace. This is part 1.
+
+  *Step 2: the span is a subspace containing $S$.* The empty sum shows that $0 \in \operatorname{span}(S)$. The sum of $r_1 v_1 + \cdots + r_m v_m$ and $r'_1 v'_1 + \cdots + r'_n v'_n$ is again a combination of vectors of $S$, with $m + n$ terms. Multiplying the first by $r$ gives $(r r_1) v_1 + \cdots + (r r_m) v_m$, again a combination of vectors of $S$. And each $v \in S$ is the combination $1v$ with one term.
+
+  *Step 3: every subspace containing $S$ contains the span.* Let $W$ be a subspace with $S \subseteq W$, and let $r_1 v_1 + \cdots + r_n v_n$ be a combination of vectors of $S$. Each $v_i$ lies in $W$, so each $r_i v_i$ does. A subspace contains $0$ and is closed under addition, so it contains finite sums of its vectors. Hence the combination lies in $W$.
+
+  *Step 4: compare the two descriptions.* By step 2, $\operatorname{span}(S)$ is one of the subspaces being intersected. So the closure of $S$ lies inside $\operatorname{span}(S)$. By step 3, $\operatorname{span}(S)$ lies inside every subspace being intersected, so it lies inside their intersection, which is the closure of $S$. The two sets are equal. This is part 2.
+
+  *Step 5: read off part 3.* By step 1, [[lin.closure.least]] applies to $\operatorname{Sub}(V)$. It says that the closure of $S$ is the least subspace containing $S$, and that closing twice is the same as closing once. By step 4 the closure of any set is its span, so both sentences hold for the span. $\blacksquare$
+
+  *Where each fact enters.* Step 2 is needed for one inclusion in step 4 and step 3 for the other. If $S = \varnothing$, the empty sum is the only combination, so step 4 says that the intersection of all subspaces of $V$ is $\lbrace 0 \rbrace$.
+source:
+  path: library/sources/L.p451-454.closure.json
+  part: span.proof
+proves: lin.closure.span
+references:
+- L.p065-068.least-subspace
+- L.p053-056.subspace-family
+- L.p049-052.combinations
+requires:
+- atom: lin.closure.least
+  capability: apply
+  reason: Step 5 applies both parts to the family of all subspaces.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Check the conditions for a subspace in steps 1 and 2, and use them for W in step 3.
+- atom: grp.linear.linear-span
+  capability: apply
+  reason: Use the span as the set of finite linear combinations in steps 2 and 3.
+- atom: grp.foundations.closed-under-intersections
+  capability: apply
+  reason: A vector lies in an intersection exactly when it lies in every set intersected, in steps 1 and 4.
+steps:
+- id: family
+  output: The family of all subspaces contains V and is closed under nonempty intersections.
+- id: subspace
+  output: The set of finite linear combinations of vectors of S is a subspace containing S.
+- id: inside
+  output: Every subspace that contains S contains all these combinations.
+- id: compare
+  output: The closure of S in the family of all subspaces is the span of S.
+  after:
+  - subspace
+  - inside
+- id: transfer
+  output: The span of S is the least subspace containing S, and the span of the span is the span.
+  after:
+  - family
+  - compare
+lean:
+  path: lean/Arche/Lessons/Linear/Closure.lean
+  declaration: Arche.Lessons.Linear.Closure.span
+  scope: All three parts of lin.closure.span and the empty case, for an arbitrary subset S of a vector space
+    over a field, with no condition on the dimension. The span is the set combinations K S of finite sums
+    r₁v₁ + … + rₙvₙ with n ≥ 0, defined in the file. Mathlib's Submodule.span is not used. The haves family,
+    subspace, inside, compare and transfer are steps 1 to 5. Step 5 applies the declaration least to the
+    family of all subspaces.

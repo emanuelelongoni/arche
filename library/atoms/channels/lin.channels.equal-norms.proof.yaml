@@ -1,0 +1,62 @@
+id: lin.channels.equal-norms.proof
+kind: proof
+cluster: channels
+status: draft
+body: |-
+  *Idea.* Moving $T$ across the inner product puts $T^*T$ on one vector, and moving $T^*$ across puts $TT^*$ there. Normality says that these two operators are the same.
+
+  *Step 1: the adjoint moves in both directions.* The definition gives $\langle Tx, y \rangle = \langle x, T^*y \rangle$ for all $x, y$. Exchanging the two slots conjugates an inner product, so also
+  $$\langle T^*x, y \rangle = \overline{\langle y, T^*x \rangle} = \overline{\langle Ty, x \rangle} = \langle x, Ty \rangle.$$
+
+  *Step 2: pass through the product.* This is the decisive step. For $v, w \in V$,
+  $$\langle Tv, Tw \rangle = \langle T^*Tv, w \rangle = \langle TT^*v, w \rangle = \langle T^*v, T^*w \rangle.$$
+  The first equality is the second identity of step 1, read from right to left with $x = Tv$ and $y = w$. The middle one is normality. The last one is the definition of the adjoint with $x = T^*v$ and $y = w$. This is part 1.
+
+  *Step 3: take norms.* With $w = v$, part 1 reads $\lVert Tv \rVert^2 = \lVert T^*v \rVert^2$. Norms are nonnegative, so $\lVert Tv \rVert = \lVert T^*v \rVert$.
+
+  *Step 4: compare kernels.* A vector is zero exactly when its norm is zero. By step 3, $Tv = 0$ if and only if $T^*v = 0$, so $\ker T = \ker T^*$. $\blacksquare$
+
+  *Where the hypotheses enter.* Normality is used once, in the middle of step 2. Positive definiteness is used once, in step 4. Finite dimension is the standing assumption that provides the adjoint, and no step uses it in another way. If $V = 0$, all three parts are trivially true, and for $v = 0$ both sides of part 2 are $0$.
+source:
+  path: library/sources/L.p322-325.orthogonal.json
+  part: equal-norms.proof
+references:
+- L.p322-325.norms.proof
+proves: lin.channels.equal-norms
+requires:
+- atom: lin.rail.adjoint
+  capability: apply
+  reason: Move T from the first slot to the second as T* in steps 1 and 2.
+- atom: lin.rail.inner
+  capability: apply
+  reason: Exchange the slots at the cost of a conjugation in step 1, and conclude from ⟨x,x⟩ = 0 that x =
+    0 in step 4.
+- atom: lin.rail.length
+  capability: apply
+  reason: Read ⟨x,x⟩ as the square of the nonnegative number ‖x‖ in step 3.
+- atom: lin.channels.kernel
+  capability: apply
+  reason: Compare two kernels by testing each vector for membership in step 4.
+lean:
+  path: lean/Arche/Lessons/Linear/NormalEigenvectors.lean
+  declaration: Arche.Lessons.Linear.NormalEigenvectors.equalNorms
+  scope: All three parts of the statement, for every finite-dimensional inner product space over ℝ or ℂ,
+    dimension zero included, with T*T = TT* as the only hypothesis on T. Mathlib's inner product is linear
+    in the second slot, so ⟨x,y⟩ is written there with its arguments exchanged. The haves define and move are
+    step 1, where move is derived from define by conjugate symmetry. The three lines of pass are the three
+    equalities of step 2, norms is step 3 and kernels is step 4.
+steps:
+- id: move
+  output: ⟨T*x,y⟩ = ⟨x,Ty⟩ for all x and y, from the defining identity by exchanging the slots.
+- id: pass
+  output: ⟨Tv,Tw⟩ = ⟨T*Tv,w⟩ = ⟨TT*v,w⟩ = ⟨T*v,T*w⟩, with normality in the middle.
+  after:
+  - move
+- id: norms
+  output: The case w = v gives ‖Tv‖ = ‖T*v‖.
+  after:
+  - pass
+- id: kernels
+  output: Tv = 0 if and only if T*v = 0, so the kernels are equal.
+  after:
+  - norms

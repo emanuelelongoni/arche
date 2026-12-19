@@ -1,0 +1,33 @@
+id: lin.channels.equal-norms
+kind: statement
+cluster: channels
+status: draft
+body: |-
+  Let $V$ be a finite-dimensional inner product space over $\mathbb{R}$ or $\mathbb{C}$, with the inner product linear in the first slot. Let $T$ be a linear operator on $V$ with adjoint $T^*$, and suppose that $T$ is normal, that is, $T^*T = TT^*$. Then the following hold.
+
+  1. $\langle Tv, Tw \rangle = \langle T^*v, T^*w \rangle$ for all $v, w \in V$.
+  2. $\lVert Tv \rVert = \lVert T^*v \rVert$ for all $v \in V$.
+  3. $\ker T = \ker T^*$.
+source:
+  path: library/sources/L.p322-325.orthogonal.json
+  part: equal-norms
+references:
+- L.p322-325.norms
+- lin.channels.setting
+requires:
+- atom: lin.rail.adjoint
+  capability: read
+  reason: Read T* by its defining identity ⟨Tx,y⟩ = ⟨x,T*y⟩.
+- atom: lin.rail.inner
+  capability: read
+  reason: Read the inner product over ℝ or ℂ and its linear first slot.
+- atom: lin.rail.length
+  capability: read
+  reason: Read ‖v‖ as the nonnegative square root of ⟨v,v⟩ in part 2.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Read ker T as the set of vectors that T sends to 0 in part 3.
+relations:
+- relation: uses
+  target: lin.channels.normal
+  reason: Over ℂ the hypothesis T*T = TT* is this definition. Here the same equation is also read over ℝ.

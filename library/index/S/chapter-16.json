@@ -1,0 +1,316 @@
+{
+  "edition": "S",
+  "chapter": "16",
+  "expected": {
+    "results": [
+      "63",
+      "64",
+      "65",
+      "66"
+    ],
+    "examples": [],
+    "definitions": [
+      "62",
+      "63",
+      "64",
+      "65",
+      "5-star"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.d62",
+      "kind": "definition",
+      "pdf": [
+        149,
+        149
+      ],
+      "about": "The equivalence closure of a relation is its reflexive, symmetric, transitive closure.",
+      "status": "exact",
+      "atoms": [
+        "cat.forks.closure",
+        "grp.order.generated-equivalence"
+      ]
+    },
+    {
+      "id": "S.n16.1.smallest",
+      "kind": "argument",
+      "pdf": [
+        149,
+        149
+      ],
+      "about": "The equivalence closure is the smallest equivalence relation containing the given one.",
+      "status": "exact",
+      "atoms": [
+        "cat.forks.closure",
+        "grp.order.generated-equivalence",
+        "grp.order.generated-equivalence-by-intersection"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.d63",
+      "kind": "definition",
+      "pdf": [
+        149,
+        149
+      ],
+      "about": "The equivalence kernel $E_k$ of a function $k$ relates inputs with equal outputs.",
+      "status": "exact",
+      "atoms": [
+        "cat.quotients.same",
+        "grp.order.kernel-of-a-map"
+      ]
+    },
+    {
+      "id": "S.d64",
+      "kind": "definition",
+      "pdf": [
+        149,
+        149
+      ],
+      "about": "The projected relation $P_{fg}$ of two parallel functions, and the equivalence projection $E_{fg}$ as its closure.",
+      "status": "exact",
+      "atoms": [
+        "cat.forks.generated",
+        "cat.forks.row"
+      ],
+      "record": "S.p149-152.forks"
+    },
+    {
+      "id": "S.n16.1.every-relation-projected",
+      "kind": "argument",
+      "pdf": [
+        149,
+        149
+      ],
+      "about": "Every equivalence relation on $Y$ is the equivalence projection of the two coordinate maps from its set of related pairs.",
+      "status": "exact",
+      "atoms": [
+        "cat.forks.kernel-pair"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.forks.kernel-pair.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.d65",
+      "kind": "definition",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "A function respects a relation when related inputs have equal outputs.",
+      "status": "exact",
+      "atoms": [
+        "cat.forks.respects"
+      ]
+    },
+    {
+      "id": "S.t63",
+      "kind": "result",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "A function that respects a relation respects its equivalence closure.",
+      "status": "exact",
+      "atoms": [
+        "cat.forks.respects"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.forks.respects.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n16.1.necessary",
+      "kind": "argument",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "If $k\\circ f=k\\circ g$ then the kernel of $k$ contains the equivalence projection of $f,g$.",
+      "status": "exact",
+      "atoms": [
+        "cat.forks.labels"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.forks.labels.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n16.1.constant-not-enough",
+      "kind": "example",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "A constant $k$ closes the fork, but its kernel relates everything and is in general larger than $E_{fg}$.",
+      "status": "exact",
+      "atoms": [
+        "cat.forks.exact-kernel",
+        "cat.forks.discount.witness"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.forks.exact-kernel.proof"
+        ]
+      },
+      "note": "Clause 4. It also says when the kernel of a constant map is not too large."
+    },
+    {
+      "id": "S.n16.1.mini-challenge",
+      "kind": "question",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "For which $k$ closing the fork is the kernel of $k$ exactly $E_{fg}$?",
+      "status": "exact",
+      "atoms": [
+        "cat.forks.exact-kernel",
+        "cat.forks.scheme-coequaliser"
+      ],
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.forks.exact-kernel"
+        ]
+      },
+      "note": "The book answers on PDF 152–153 with a sufficient condition, the universal property. The atom gives a necessary and sufficient one.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.forks.exact-kernel.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.d5-star",
+      "kind": "definition",
+      "pdf": [
+        151,
+        151
+      ],
+      "about": "A scheme $(Q,q)$ for quotienting $Y$ by an equivalence relation: $q$ is onto and its kernel is the relation.",
+      "status": "exact",
+      "atoms": [
+        "cat.forks.scheme"
+      ]
+    },
+    {
+      "id": "S.n16.2.classes",
+      "kind": "example",
+      "pdf": [
+        151,
+        151
+      ],
+      "about": "Equivalence classes with the class map form a scheme, but a scheme need not consist of classes.",
+      "status": "exact",
+      "atoms": [
+        "cat.forks.scheme",
+        "grp.order.quotient-set"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.t64",
+      "kind": "result",
+      "pdf": [
+        151,
+        152
+      ],
+      "about": "A pair is a quotient scheme exactly when its map respects the relation and every respecting map factors uniquely through it.",
+      "status": "exact",
+      "atoms": [
+        "cat.forks.scheme-law",
+        "x.grp.order.well-defined-map.15",
+        "cat.quotients.class-law"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.forks.scheme-law.proof"
+        ]
+      },
+      "print": {
+        "where": "proof",
+        "fault": "edge-case",
+        "note": "In the proof of clause (iii), the extraneous members of $Q$ may go anywhere only if the target has at least two members. The argument must choose such a target, as cat.forks.scheme-law.proof does. The theorem stands.",
+        "corrected": [
+          "cat.forks.scheme-law.proof"
+        ]
+      },
+      "record": "S.p149-152.schemes"
+    },
+    {
+      "id": "S.t65",
+      "kind": "result",
+      "pdf": [
+        152,
+        152
+      ],
+      "about": "Two schemes for the same relation are related by exactly one bijection compatible with the two quotient maps.",
+      "status": "stronger",
+      "atoms": [
+        "cat.forks.scheme-comparison",
+        "cat.quotients.compare-initial",
+        "cat.forks.scheme-law",
+        "x.grp.order.well-defined-map.15"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.forks.scheme-comparison.proof",
+          "cat.quotients.compare-initial.proof"
+        ],
+        "note": "The first proof defines the bijection by the rule of the book and writes out the check that the book leaves to the reader. The second uses initial objects."
+      },
+      "note": "We show that no other map has this property, not only no other bijection."
+    },
+    {
+      "id": "S.t66",
+      "kind": "result",
+      "pdf": [
+        152,
+        153
+      ],
+      "about": "A fork through which every commuting fork on $f,g$ factors uniquely is a scheme for quotienting by $E_{fg}$, and $E_{fg}$ is the kernel of its map.",
+      "status": "exact",
+      "atoms": [
+        "cat.forks.scheme-coequaliser"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.forks.scheme-coequaliser.proof"
+        ]
+      },
+      "print": {
+        "where": "proof",
+        "fault": "incomplete",
+        "note": "The proof cites Theorem 64 after showing only that $q$ and each $k$ closing the fork respect $E_{fg}$. It also needs the converse, that every $k$ respecting $E_{fg}$ closes the fork. This is immediate and is supplied in step 1 of our proof.",
+        "corrected": [
+          "cat.forks.scheme-coequaliser.proof"
+        ]
+      }
+    }
+  ]
+}

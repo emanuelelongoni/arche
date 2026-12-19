@@ -1,0 +1,26 @@
+id: cat.subobjects.image-unique
+kind: statement
+cluster: cat-subobjects
+status: draft
+body: |-
+  **Theorem (an image is unique up to a unique isomorphism).** Let $f \colon X \to Y$ be an arrow of a category, and suppose that $(I, m)$ is an image of $f$.
+
+  1. There is exactly one arrow $e \colon X \to I$ with $f = m \circ e$.
+  2. Let $(I', m')$ be a subobject of $Y$ and let $f = m' \circ e'$. There is exactly one arrow $u \colon I \to I'$ with $m = m' \circ u$. It is monic, and it satisfies $u \circ e = e'$.
+  3. A subobject $(J, n)$ of $Y$ is an image of $f$ if and only if it is equivalent to $(I, m)$. The only arrow $u \colon I \to J$ with $m = n \circ u$ is then an isomorphism. So $I \cong J$.
+
+  Nothing is claimed about the existence of an image. An arrow may have none ([[cat.subobjects.always-has-image]]).
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.subobjects.always-has-image
+annotations:
+  provenance:
+  - 'Written by Archē for #519.'
+requires:
+- atom: cat.subobjects.image
+  capability: read
+  reason: The theorem is about the images defined there.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Part 3 says that two images have isomorphic sources.

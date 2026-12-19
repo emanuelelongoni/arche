@@ -1,0 +1,69 @@
+id: cat.complete.algebras.proof
+kind: proof
+cluster: cat-complete
+status: draft
+body: |-
+  *Idea.* For the underlying sets we know the product and the equaliser, so there is one candidate function in each case. It remains to check that the operations fit.
+
+  *Step 1: monoids.* Two families are equal if they agree at every index. At the index $j$ the laws of a monoid for $\prod_j M_j$ are laws of $M_j$. So they hold, and the product is a monoid. The projections preserve products and the identity element, by the definition of the operation. Let $a_j \colon W \to M_j$ be homomorphisms. By [[cat.families.sets]] only the function $u(s) = (a_j(s))_j$ has the composites $a_j$ with the projections. The $j$-th coordinate of $u(st)$ is $a_j(st) = a_j(s) a_j(t)$, and this is the $j$-th coordinate of $u(s) u(t)$. The $j$-th coordinate of $u(e)$ is $a_j(e) = e$. So $u$ is a homomorphism. This is clause 1.
+
+  *Step 2: abelian groups.* If $xy = yx$ holds in every $A_j$, it holds for families, index by index. So $\prod_j A_j$ is abelian. A subgroup of an abelian group is abelian, so the subgroup where $f$ and $g$ agree is an abelian group. In the category of *all* groups these two objects are a product and an equaliser ([[grp.products.product-universal-property-family]], clause 3 of [[cat.equaliser-examples.monoids]]). The abelian groups have the same homomorphisms between them as in that category. So the property that was tested with all groups $W$ holds in particular for the abelian ones. This is clause 2.
+
+  *Step 3: the subring.* Homomorphisms of rings preserve $1$, so $f(1) = 1 = g(1)$ and $1 \in E$. Let $r, s \in E$. Then
+  $$f(r - s) = f(r) - f(s) = g(r) - g(s) = g(r - s), \qquad f(rs) = f(r) f(s) = g(r) g(s) = g(rs) .$$
+  So $r - s$ and $rs$ are in $E$. Hence $E$ is a subring. If products commute in $R$, they commute in $E$.
+
+  *Step 4: the equaliser of rings.* By the choice of $E$, the inclusion $i$ satisfies $f \circ i = g \circ i$. Let $k \colon W \to R$ be a homomorphism with $f \circ k = g \circ k$. All its values lie in $E$. So exactly one function $u \colon W \to E$ has $i \circ u = k$, the function with the same values as $k$. Sums, products and $1$ in $E$ are those of $R$, so $u$ preserves them because $k$ does. This proves clause 3. Let $R$ and $S$ be commutative. Then $f$ and $g$ are arrows between commutative rings, $E$ is commutative by step 3, and the test with commutative $W$ is part of what was shown. $\blacksquare$
+
+  *Where the hypothesis on $1$ enters.* In step 3 it puts $1$ into $E$. Without it, $E$ could fail to contain the identity element of $R$.
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.equaliser-examples.monoids
+- cat.families.sets
+- grp.products.product-universal-property-family
+proves: cat.complete.algebras
+annotations:
+  provenance:
+  - 'Written by Archē for #515.'
+requires:
+- atom: cat.families.sets
+  capability: apply
+  reason: It gives the only candidate for the pairing.
+- atom: cat.families.product
+  capability: apply
+  reason: Check the product property.
+- atom: grp.products.product-universal-property-family
+  capability: apply
+  reason: The direct product is a product among all groups.
+- atom: cat.equaliser-examples.monoids
+  capability: apply
+  reason: Clause 3 is the equaliser among all groups.
+- atom: cat.pullback.equaliser
+  capability: apply
+  reason: Check the property of an equaliser.
+relations:
+- relation: same-idea-as
+  target: cat.families.rings-and-spaces.proof
+  reason: There the candidate for the pairing is checked for rings and for spaces.
+steps:
+- id: monoids
+  output: Products of monoids are formed coordinate by coordinate.
+- id: abelian
+  output: The constructions for groups stay inside the abelian groups.
+- id: subring
+  output: The set where two ring homomorphisms agree is a subring.
+- id: rings
+  output: It is an equaliser.
+  after:
+  - subring
+lean:
+  path: lean/Arche/Lessons/Category/CompleteCategories.lean
+  declaration: Arche.Lessons.Category.CompleteCategories.algebras
+  scope: >-
+    Clauses 1 to 3 and the example. The universal properties in clause 1 and of the equaliser in
+    clause 3 are proved for structures and test objects in any universes, and again as products and
+    equalisers in the categories of one universe, where the index set is taken from the same
+    universe. Clause 2 is proved for CommGrpCat, with the commutative law at each index, and clause
+    3 also for CommRingCat. Steps 3 and 4 are ringClosed, agreeRing and ringFactor, where closure
+    under differences gives zero, negatives and sums.

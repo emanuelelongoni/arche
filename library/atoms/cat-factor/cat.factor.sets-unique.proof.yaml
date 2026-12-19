@@ -1,0 +1,70 @@
+id: cat.factor.sets-unique.proof
+kind: proof
+cluster: cat-factor
+status: draft
+body: |-
+  *Idea.* An injective function into $B$ gives each element of its source a name in $B$. The names used by $m$ and the names used by $m'$ are the same: they are the values of $f$. So match the elements that have the same name.
+
+  *Step 1: the same names.* An epic function is surjective ([[cat.cancel.surjective]]), so $e[A] = I$. Hence
+  $$m[I] = m[e[A]] = f[A] .$$
+  In the same way $m'[I'] = f[A]$.
+
+  *Step 2: match the names.* This is the decisive step. Let $i$ be in $I$. By step 1, $m(i)$ is a value of $m'$. Since $m'$ is monic, it is injective ([[cat.cancel.injective]]). So there is exactly one $i'$ in $I'$ with $m'(i') = m(i)$. Put $u(i) = i'$. Then $m' \circ u = m$. Any function with this property has to send $i$ to this $i'$. So $u$ is the only one.
+
+  *Step 3: $u$ respects $e$ and $e'$.* We have
+  $$m' \circ (u \circ e) = m \circ e = f = m' \circ e' .$$
+  Cancel the monic function $m'$ to get $u \circ e = e'$.
+
+  *Step 4: $u$ is a bijection.* Exchange the two factorisations in step 2. This gives a function $v \colon I' \to I$ with $m \circ v = m'$. So the monic functions $m$ and $m'$ factor through each other, by $u$ and $v$. By [[cat.cancel.mutual-factors]] these are inverse to each other.
+
+  *The image.* The theorem applies to the factorisation through $f[A]$ in [[cat.factor.through-image]]. So $I$ is in bijection with $f[A]$. $\blacksquare$
+
+  *Where the hypotheses enter.* That $e$ and $e'$ are epic is used in step 1, and only there. Without it the names used by $m$ could include elements of $B$ that are not values of $f$. That $m'$ is monic is used in steps 2 and 3, and that both are monic in step 4.
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.cancel.surjective
+- cat.cancel.injective
+- cat.cancel.mutual-factors
+- cat.factor.through-image
+proves: cat.factor.sets-unique
+annotations:
+  provenance:
+  - 'Written by Archē for #482.'
+requires:
+- atom: cat.factor.epi-mono
+  capability: apply
+  reason: Use that e and e′ are epic and that m and m′ are monic.
+- atom: cat.cancel.surjective
+  capability: apply
+  reason: Read the epic functions as surjective.
+- atom: cat.cancel.injective
+  capability: apply
+  reason: Read the monic functions as injective.
+- atom: cat.cancel.mutual-factors
+  capability: apply
+  reason: The two comparison functions are inverse to each other.
+- atom: cat.factor.through-image
+  capability: apply
+  reason: It gives the factorisation through the image, for the last claim.
+steps:
+- id: names
+  output: m[I] = f[A] = m′[I′].
+- id: match
+  output: Exactly one function u satisfies m′ ∘ u = m.
+  after:
+  - names
+- id: epics
+  output: Cancelling m′ gives u ∘ e = e′.
+  after:
+  - match
+- id: inverse
+  output: The function v obtained by exchanging the factorisations is inverse to u.
+  after:
+  - match
+lean:
+  path: lean/Arche/Lessons/Category/Factorisations.lean
+  declaration: Arche.Lessons.Category.Factorisations.setsUnique
+  scope: The whole theorem for sets in one arbitrary universe. names is step 1, matching step 2, respects step 3 and
+    uniqueForSets step 4, which uses the certificate of the cited atom on monic arrows that factor through each
+    other. The last clause applies the theorem to the factorisation through the image.

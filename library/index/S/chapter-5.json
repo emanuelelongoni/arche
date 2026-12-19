@@ -1,0 +1,931 @@
+{
+  "edition": "S",
+  "chapter": "5",
+  "expected": {
+    "results": [
+      "10"
+    ],
+    "examples": [],
+    "definitions": [
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "categories": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25"
+    ],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.d14",
+      "kind": "definition",
+      "pdf": [
+        56,
+        56
+      ],
+      "about": "A category has objects and arrows, sources and targets, composites, identities, associativity and identity laws.",
+      "status": "exact",
+      "atoms": [
+        "cat.products.arrows",
+        "cat.size.ends"
+      ]
+    },
+    {
+      "id": "S.n5.1.empty-category",
+      "kind": "example",
+      "pdf": [
+        57,
+        57
+      ],
+      "about": "With no objects and no arrows the axioms hold trivially.",
+      "status": "stronger",
+      "atoms": [
+        "cat.size.discrete"
+      ]
+    },
+    {
+      "id": "S.n5.1.composition-is-data",
+      "kind": "argument",
+      "pdf": [
+        57,
+        57
+      ],
+      "about": "The objects and arrows alone need not settle which parallel arrow is the composite; composition is part of the data.",
+      "status": "exact",
+      "atoms": [
+        "cat.group.composition-is-data.witness",
+        "cat.group.composition-is-data"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.t10.1",
+      "kind": "result",
+      "pdf": [
+        58,
+        58
+      ],
+      "about": "Each object has only one identity arrow.",
+      "status": "exact",
+      "atoms": [
+        "cat.iso.identity-unique",
+        "cat.group.one-object"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.iso.identity-unique.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t10.2",
+      "kind": "result",
+      "pdf": [
+        58,
+        58
+      ],
+      "about": "Different objects have different identity arrows.",
+      "status": "exact",
+      "atoms": [
+        "cat.iso.identity-unique"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.iso.identity-unique.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n5.2.arrows-only",
+      "kind": "remark",
+      "pdf": [
+        58,
+        58
+      ],
+      "about": "Objects can be traded for identity arrows, giving a definition of category with arrows only.",
+      "status": "exact",
+      "atoms": [
+        "cat.iso.arrows-only-equivalent",
+        "cat.iso.arrows-only"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.iso.arrows-only-equivalent.proof"
+        ],
+        "note": "The book refers to another text for the details."
+      }
+    },
+    {
+      "id": "S.d15.1",
+      "kind": "definition",
+      "pdf": [
+        59,
+        59
+      ],
+      "about": "A monoid has an associative operation and a unit.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.monoid"
+      ]
+    },
+    {
+      "id": "S.d15.2",
+      "kind": "definition",
+      "pdf": [
+        59,
+        59
+      ],
+      "about": "A monoid homomorphism preserves products and the unit.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.eg-other-structures",
+        "grp.homs.false-monoid-map-preserves-identity"
+      ]
+    },
+    {
+      "id": "S.n5.3.strings",
+      "kind": "example",
+      "pdf": [
+        59,
+        59
+      ],
+      "about": "Strings over an alphabet form a monoid under joining.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.word-monoid"
+      ]
+    },
+    {
+      "id": "S.n5.3.choice-groups",
+      "kind": "argument",
+      "pdf": [
+        59,
+        59
+      ],
+      "about": "Any set can be made a monoid without choice, while making every set a group is equivalent to the axiom of choice.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.every-nonempty-set-a-monoid",
+        "grp.order.every-set-a-group"
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "grp.foundations.every-nonempty-set-a-monoid.proof-first-factor-that-counts"
+        ],
+        "note": "This proof is for monoids. The book gives another operation, with an identity and an absorbing element, and does not verify the laws."
+      },
+      "print": {
+        "where": "claim",
+        "fault": "edge-case",
+        "note": "The sentence on groups speaks of every set-sized collection; it must exclude the empty set, which carries no group structure for want of an identity. The sentence on monoids already says non-empty.",
+        "corrected": [
+          "grp.order.every-set-a-group",
+          "grp.foundations.every-nonempty-set-a-monoid"
+        ]
+      },
+      "note": "For groups the book states the equivalence with the axiom of choice without an argument. The library holds the statement, but its two proofs are outlines. They quote the Schröder–Bernstein theorem, Hartogs' lemma and a bijection between X × X and X for infinite X, and the library has proved none of these. Sources read: the equivalence is in Hajnal and Kertész, Publ. Math. Debrecen 19 (1972), 339–340, corollary, item (e), page 340. The three facts are proved in T. Banakh, Classical Set Theory, arXiv:2006.01613v6, Theorems 42.6 (page 100), 26.9 (page 49) and 45.10 (pages 109 and 110)."
+    },
+    {
+      "id": "S.c1",
+      "kind": "example",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "Monoids and monoid homomorphisms form a category.",
+      "status": "exact",
+      "atoms": [
+        "cat.group.monoids"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.d16",
+      "kind": "definition",
+      "pdf": [
+        60,
+        60
+      ],
+      "about": "A preorder is reflexive and transitive, and a monotone map preserves it.",
+      "status": "exact",
+      "atoms": [
+        "cat.examples.monotone-maps",
+        "grp.order.preorder-quotient",
+        "cat.order.thin",
+        "grp.order.order-preserving-map"
+      ]
+    },
+    {
+      "id": "S.c2",
+      "kind": "example",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "Preordered collections and monotone maps form a category.",
+      "status": "exact",
+      "atoms": [
+        "cat.examples.orders",
+        "cat.examples.monotone-maps"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.examples.orders.proof"
+        ],
+        "note": "The book says only that monotone maps compose."
+      }
+    },
+    {
+      "id": "S.c3.1",
+      "kind": "example",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "A monoid becomes a category with one object whose arrows are its elements.",
+      "status": "exact",
+      "atoms": [
+        "cat.group.monoid",
+        "cat.group.one-object"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.group.one-object"
+        ]
+      },
+      "note": "Part 1. The book leaves the axioms to the reader.",
+      "record": "S.p060-063.one-object"
+    },
+    {
+      "id": "S.c3.2",
+      "kind": "example",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "Conversely, the arrows of a one-object category form a monoid.",
+      "status": "exact",
+      "atoms": [
+        "cat.group.monoid"
+      ],
+      "note": "Part 2, with the round trips in part 3.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n5.4.other-order",
+      "kind": "remark",
+      "pdf": [
+        61,
+        61
+      ],
+      "about": "One could also define composition in the one-object category with the factors reversed.",
+      "status": "exact",
+      "atoms": [
+        "cat.group.monoid",
+        "cat.square.opposite"
+      ],
+      "note": "Part 4.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.c4.1",
+      "kind": "example",
+      "pdf": [
+        62,
+        62
+      ],
+      "about": "A preorder becomes a category with one arrow for each related pair.",
+      "status": "exact",
+      "atoms": [
+        "cat.order.thin"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.order.thin.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.c4.2",
+      "kind": "example",
+      "pdf": [
+        62,
+        62
+      ],
+      "about": "Conversely, a category with at most one arrow in each direction gives a preorder on its objects.",
+      "status": "exact",
+      "atoms": [
+        "cat.order.thin"
+      ]
+    },
+    {
+      "id": "S.d17",
+      "kind": "definition",
+      "pdf": [
+        62,
+        62
+      ],
+      "about": "A preorder category has at most one arrow from any object to any other.",
+      "status": "exact",
+      "atoms": [
+        "cat.order.thin"
+      ],
+      "record": "S.p060-063.preorder"
+    },
+    {
+      "id": "S.c5",
+      "kind": "example",
+      "pdf": [
+        62,
+        62
+      ],
+      "about": "A discrete category has only identity arrows.",
+      "status": "exact",
+      "atoms": [
+        "cat.size.discrete"
+      ]
+    },
+    {
+      "id": "S.n5.4.one",
+      "kind": "example",
+      "pdf": [
+        62,
+        62
+      ],
+      "about": "The category with one object and one arrow is unique up to the choice of what those are.",
+      "status": "exact",
+      "atoms": [
+        "cat.group.one-arrow",
+        "cat.size.discrete"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.c6",
+      "kind": "example",
+      "pdf": [
+        62,
+        63
+      ],
+      "about": "The category 2 has two objects and one arrow besides the identities.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.order",
+        "cat.cancel.moves"
+      ]
+    },
+    {
+      "id": "S.n5.4.ordinals",
+      "kind": "example",
+      "pdf": [
+        63,
+        63
+      ],
+      "about": "Finite ordinals, ordered as usual, give categories 3, 4 and so on.",
+      "status": "stronger",
+      "atoms": [
+        "cat.order.thin"
+      ]
+    },
+    {
+      "id": "S.c7",
+      "kind": "example",
+      "pdf": [
+        63,
+        63
+      ],
+      "about": "Abelian groups and homomorphisms form a category.",
+      "status": "stronger",
+      "atoms": [
+        "cat.size.ends",
+        "cat.arrows.laws"
+      ]
+    },
+    {
+      "id": "S.c8",
+      "kind": "example",
+      "pdf": [
+        63,
+        63
+      ],
+      "about": "Rings and ring homomorphisms form a category.",
+      "status": "exact",
+      "atoms": [
+        "cat.examples.rings-and-boolean-algebras",
+        "cat.examples.operations",
+        "grp.homs.eg-other-structures"
+      ],
+      "note": "We say that a ring homomorphism preserves 1; the book does not say which convention it uses.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.examples.rings-and-boolean-algebras.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.c9",
+      "kind": "example",
+      "pdf": [
+        63,
+        63
+      ],
+      "about": "Boolean algebras and homomorphisms form a category.",
+      "status": "exact",
+      "atoms": [
+        "cat.examples.rings-and-boolean-algebras",
+        "cat.examples.operations",
+        "grp.order.distributive-lattice"
+      ],
+      "note": "Part 2 is Bool and part 3 is CABool. The text runs on to PDF page 64. The book says inverses where we say complements.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.examples.rings-and-boolean-algebras.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.c10",
+      "kind": "example",
+      "pdf": [
+        64,
+        64
+      ],
+      "about": "Partially ordered sets and monotone maps form a category.",
+      "status": "exact",
+      "atoms": [
+        "cat.examples.orders",
+        "grp.order.order-preserving-map",
+        "grp.order.poset"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.examples.orders.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.c11",
+      "kind": "example",
+      "pdf": [
+        64,
+        64
+      ],
+      "about": "Topological spaces and continuous maps form a category.",
+      "status": "exact",
+      "atoms": [
+        "cat.internal.spaces",
+        "top.exponential.composite"
+      ]
+    },
+    {
+      "id": "S.c12",
+      "kind": "example",
+      "pdf": [
+        64,
+        64
+      ],
+      "about": "Metric spaces with distance-non-increasing maps form a category.",
+      "status": "exact",
+      "atoms": [
+        "cat.examples.metric-spaces"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.examples.metric-spaces.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.c13",
+      "kind": "example",
+      "pdf": [
+        64,
+        64
+      ],
+      "about": "Vector spaces over a fixed field and linear maps form a category.",
+      "status": "exact",
+      "atoms": [
+        "cat.bidual.level"
+      ]
+    },
+    {
+      "id": "S.c14",
+      "kind": "example",
+      "pdf": [
+        64,
+        64
+      ],
+      "about": "Sentences of a formal language form a category, with an arrow from a premise to each sentence it entails.",
+      "status": "exact",
+      "atoms": [
+        "cat.examples.entailment",
+        "cat.order.thin"
+      ],
+      "note": "The atom asks only that each sentence is true or not true in each structure. That entailment is not a partial order is our addition.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.examples.entailment.proof"
+        ],
+        "note": "The book names reflexivity and transitivity as the reason. We prove them through the models of a sentence."
+      }
+    },
+    {
+      "id": "S.c15",
+      "kind": "example",
+      "pdf": [
+        65,
+        65
+      ],
+      "about": "Sets and total functions form a category.",
+      "status": "exact",
+      "atoms": [
+        "cat.yoneda.level",
+        "cat.cancel.functions",
+        "cat.arrows.regroup"
+      ]
+    },
+    {
+      "id": "S.n5.6.codomain",
+      "kind": "argument",
+      "pdf": [
+        65,
+        65
+      ],
+      "about": "An arrow of Set must carry its target, so it is more than a graph.",
+      "status": "exact",
+      "atoms": [
+        "cat.quotients.maps"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n5.6.empty-set",
+      "kind": "argument",
+      "pdf": [
+        65,
+        66
+      ],
+      "about": "From the empty set there is exactly one function to any set, and this marks it out.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.empty",
+        "cat.cancel.edges"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.empty.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n5.6.singletons",
+      "kind": "question",
+      "pdf": [
+        66,
+        66
+      ],
+      "about": "A set receives exactly one function from each set exactly when it is a singleton; why does the converse hold?",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.singleton",
+        "cat.cancel.ends"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "cat.cancel.ends"
+        ]
+      }
+    },
+    {
+      "id": "S.n5.6.elements-as-arrows",
+      "kind": "argument",
+      "pdf": [
+        66,
+        66
+      ],
+      "about": "Elements of a set correspond to functions from a chosen singleton.",
+      "status": "exact",
+      "atoms": [
+        "cat.internal.point",
+        "cat.yoneda.singleton"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.internal.point.proof",
+          "cat.yoneda.singleton.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n5.6.other-universe",
+      "kind": "remark",
+      "pdf": [
+        66,
+        66
+      ],
+      "about": "The category of sets can be developed in a universe that is not set-theoretic in the usual sense.",
+      "status": "exact",
+      "atoms": [
+        "cat.size.other-settings",
+        "cat.size.small",
+        "cat.receipts.arena"
+      ]
+    },
+    {
+      "id": "S.n5.7.concrete",
+      "kind": "definition",
+      "pdf": [
+        66,
+        66
+      ],
+      "about": "A concrete category has structured sets as objects and some functions between them as arrows (informal here).",
+      "status": "exact",
+      "atoms": [
+        "cat.examples.concrete",
+        "cat.examples.concrete-laws"
+      ],
+      "note": "The passage is in section 5.6(c), PDF page 66, not in section 5.7. The informal idea is made precise by taking the underlying sets and admissible functions as data."
+    },
+    {
+      "id": "S.c16",
+      "kind": "example",
+      "pdf": [
+        67,
+        67
+      ],
+      "about": "Finite sets and functions form a category.",
+      "status": "exact",
+      "atoms": [
+        "cat.examples.finite-sets",
+        "cat.exponentials.test"
+      ]
+    },
+    {
+      "id": "S.c17",
+      "kind": "example",
+      "pdf": [
+        67,
+        67
+      ],
+      "about": "Finite ordinals and functions between them form a category.",
+      "status": "exact",
+      "atoms": [
+        "cat.examples.finite-sets"
+      ]
+    },
+    {
+      "id": "S.c18",
+      "kind": "example",
+      "pdf": [
+        67,
+        67
+      ],
+      "about": "Sets and partial functions form a category; the reader checks associativity.",
+      "status": "exact",
+      "atoms": [
+        "cat.examples.partial-functions",
+        "grp.order.eg-partial-functions"
+      ],
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.examples.composition",
+          "x.cat.examples.composition.solution"
+        ]
+      },
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.examples.partial-functions.proof"
+        ],
+        "note": "The book leaves the check to the reader."
+      }
+    },
+    {
+      "id": "S.c19",
+      "kind": "example",
+      "pdf": [
+        67,
+        67
+      ],
+      "about": "Pointed sets and functions preserving the chosen point form a category.",
+      "status": "exact",
+      "atoms": [
+        "cat.examples.pointed-sets",
+        "cat.examples.operations",
+        "grp.pointed.pointing"
+      ]
+    },
+    {
+      "id": "S.c20",
+      "kind": "example",
+      "pdf": [
+        67,
+        67
+      ],
+      "about": "Sets with a self-map, and functions commuting with the self-maps, form a category; the reader checks composition.",
+      "status": "exact",
+      "atoms": [
+        "cat.graphs.self-map",
+        "cat.examples.operations",
+        "cat.recursion.sequence"
+      ],
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.examples.composition",
+          "x.cat.examples.composition.solution"
+        ]
+      },
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "x.cat.examples.composition.solution",
+          "cat.examples.operations.proof"
+        ],
+        "note": "The book leaves the check to the reader. The check is also in the definition."
+      }
+    },
+    {
+      "id": "S.c21",
+      "kind": "example",
+      "pdf": [
+        68,
+        68
+      ],
+      "about": "Sets with an action of a fixed monoid, and equivariant functions, form a category.",
+      "status": "exact",
+      "atoms": [
+        "cat.graphs.monoid-action",
+        "cat.examples.operations",
+        "grp.actions.equivariant-map"
+      ]
+    },
+    {
+      "id": "S.c22",
+      "kind": "example",
+      "pdf": [
+        68,
+        68
+      ],
+      "about": "Taking the two-element monoid with an idempotent gives sets with an idempotent self-map.",
+      "status": "exact",
+      "atoms": [
+        "cat.graphs.idempotent-set",
+        "cat.graphs.idempotent-actions"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.graphs.idempotent-actions.proof"
+        ],
+        "note": "The book reads off the objects in one sentence. We prove that the passages are inverse functors."
+      }
+    },
+    {
+      "id": "S.c23",
+      "kind": "example",
+      "pdf": [
+        68,
+        68
+      ],
+      "about": "Sets and relations form a category under relational composition.",
+      "status": "exact",
+      "atoms": [
+        "cat.examples.relations",
+        "grp.order.binary-relation",
+        "grp.order.eg-relation-monoid"
+      ],
+      "note": "The book calls associativity easy to check. Part (c) of x.cat.examples.composition sets it.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.examples.relations.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.c24",
+      "kind": "example",
+      "pdf": [
+        68,
+        68
+      ],
+      "about": "Natural numbers as objects and matrices of matching sizes as arrows form a category.",
+      "status": "stronger",
+      "atoms": [
+        "cat.examples.matrices",
+        "mod.free.matrix"
+      ],
+      "note": "The entries lie in any commutative ring with 1. The book takes real numbers.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.examples.matrices.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.c25",
+      "kind": "example",
+      "pdf": [
+        69,
+        69
+      ],
+      "about": "Directed graphs and graph homomorphisms form a category.",
+      "status": "exact",
+      "atoms": [
+        "cat.graphs.multigraph",
+        "cat.graphs.category"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.graphs.category.proof"
+        ],
+        "note": "The book draws the two squares of one homomorphism and does not discuss composites."
+      }
+    },
+    {
+      "id": "S.n5.7.category-as-graph",
+      "kind": "argument",
+      "pdf": [
+        69,
+        70
+      ],
+      "about": "A category has an underlying directed multigraph, but composition and identities are further structure.",
+      "status": "exact",
+      "atoms": [
+        "cat.graphs.underlying",
+        "cat.graphs.multigraph"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.graphs.underlying.proof"
+        ],
+        "note": "The book says that the graph must admit a suitable composition. The two categories on one graph are ours."
+      }
+    }
+  ]
+}

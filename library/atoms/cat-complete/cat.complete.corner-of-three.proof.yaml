@@ -1,0 +1,45 @@
+id: cat.complete.corner-of-three.proof
+kind: proof
+cluster: cat-complete
+status: draft
+body: |-
+  *Step 1: read the corner as a diagram.* It has three indices with the objects $X$, $Y$, $Z$, and two edges, $f$ and $g$. Both edges end at $Z$. So $P$ is a product of its objects. A product of the targets of its edges has two factors, both equal to $Z$, and $Q$ is one.
+
+  *Step 2: the two arrows.* In [[cat.complete.equaliser-of-products]] the first arrow reads off the coordinate at the end of each edge. This is $z$ for both edges, so the first arrow is $v$. The second sends the coordinate at the beginning along the edge. This gives $f \circ x$ and $g \circ y$, so the second arrow is $w$.
+
+  *Step 3: the limit.* By clause 3 of that theorem, $E$ with the three legs $x \circ \varepsilon$, $y \circ \varepsilon$ and $z \circ \varepsilon$ is a limit of the corner. By clause 3 of [[cat.pullback.two-forms]] the leg to $Z$ can be left out: $E$ with $x \circ \varepsilon$ and $y \circ \varepsilon$ is a pullback. $\blacksquare$
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.complete.equaliser-of-products
+- cat.pullback.two-forms
+proves: cat.complete.corner-of-three
+annotations:
+  provenance:
+  - 'Written by Archē for #514.'
+requires:
+- atom: cat.complete.equaliser-of-products
+  capability: apply
+  reason: Use it for a diagram with three objects and two edges.
+- atom: cat.pullback.two-forms
+  capability: apply
+  reason: Pass from the limiting cone to the universal square.
+steps:
+- id: diagram
+  output: P and Q are the two products that belong to the corner.
+- id: arrows
+  output: The arrows v and w are those of the general theorem.
+  after:
+  - diagram
+- id: limit
+  output: The equaliser is a limit, and the third leg can be left out.
+  after:
+  - arrows
+lean:
+  path: lean/Arche/Lessons/Category/FiniteLimits.lean
+  declaration: Arche.Lessons.Category.FiniteLimits.cornerOfThree
+  scope: >-
+    The statement for any corner in any category and any products and equaliser as named. Triple is
+    a product of the family of three objects. Steps 1 and 2 fill the hypotheses of
+    limitOfEqualiser, step 3 uses that lemma and corLimit, which leaves out the leg to the corner.
+    The description in sets is setMatching with triples in CompleteCategories.lean.

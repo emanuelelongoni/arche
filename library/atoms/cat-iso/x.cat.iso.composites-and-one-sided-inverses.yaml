@@ -1,0 +1,27 @@
+id: x.cat.iso.composites-and-one-sided-inverses
+kind: problem
+cluster: cat-iso
+status: draft
+body: |-
+  Let $C$ be a category.
+
+  (a) Let $f \colon A \to B$ and $g \colon B \to D$ be isomorphisms. Show that $g \circ f$ is an isomorphism, and give its inverse in terms of $f^{-1}$ and $g^{-1}$.
+
+  (b) Now let $f \colon A \to B$ and $g \colon B \to A$ be arrows of which we know only that $g \circ f = 1_A$. Show that $e = f \circ g$ satisfies $e \circ e = e$.
+source:
+  path: library/evidence/smith-arrows.md
+references: []
+task:
+  level: 1
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Part (a) asks for an inverse in the sense of this definition.
+- atom: cat.products.arrows
+  capability: read
+  reason: Part (b) is about composites and an identity arrow.

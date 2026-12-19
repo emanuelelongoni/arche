@@ -1,0 +1,33 @@
+id: cat.examples.choices-of-groups
+kind: statement
+cluster: cat-examples
+status: draft
+body: |-
+  **Theorem (one family of groups, several categories).** Let $\mathcal{G}$ be any collection of groups. Take the groups in $\mathcal{G}$ as objects. With composition of functions, each of the following choices of arrows gives a category.
+
+  1. Only the identity homomorphism $1_G$ of each group. In particular, a single group with its identity homomorphism is a category.
+  2. All isomorphisms between groups in $\mathcal{G}$.
+  3. All homomorphisms between groups in $\mathcal{G}$.
+
+  There is an arrow from $G$ to $H$
+
+  - in 1 exactly when $G = H$;
+  - in 2 exactly when $G$ and $H$ are isomorphic;
+  - in 3 always, since the trivial homomorphism sends every element of $G$ to the identity of $H$.
+
+  Not every choice works. If $\mathcal{G}$ has at least one group, the homomorphisms that are *not* isomorphisms do not give a category in this way, since the identity homomorphisms are missing.
+
+  *Example.* Let $\mathcal{G}$ consist of all groups whose elements form a finite set of natural numbers. On the set $\lbrace 0, 1, 2, 3 \rbrace$ there is a cyclic group and there is a Klein four-group, and they are not isomorphic. In 2 there is no arrow between them. Each is joined only to its own isomorphic copies. In 3 every group is joined to every other.
+source:
+  path: library/evidence/smith-examples.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #486.'
+requires:
+- atom: cat.arrows.categories
+  capability: read
+  reason: It says what a category of groups is.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: It defines isomorphisms and the trivial homomorphism.

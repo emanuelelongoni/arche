@@ -1,0 +1,65 @@
+id: cat.pushouts.image.proof
+kind: proof
+cluster: cat-pushouts
+status: draft
+body: |-
+  *Idea.* The square makes $c_1$ and $c_2$ agree on the values of $f$. To see that they differ everywhere else, we need only one pair of test functions that can tell.
+
+  *Step 1: values of $f$.* The square commutes, so $c_1(f(x)) = c_2(f(x))$ for every $x \in X$. Hence $c_1$ and $c_2$ agree on $f[X]$.
+
+  *Step 2: other elements.* Let $a, b \colon Y \to \lbrace \mathsf{yes}, \mathsf{no} \rbrace$ be given as follows. The function $a$ says yes everywhere. The function $b$ says yes on $f[X]$ and no elsewhere. Then $a \circ f = b \circ f$, since both say yes at every $x$. So the pushout gives a function $u$ on $C$ with $u \circ c_1 = a$ and $u \circ c_2 = b$. If $c_1(y) = c_2(y)$, then
+  $$\mathsf{yes} = a(y) = u(c_1(y)) = u(c_2(y)) = b(y),$$
+  so $y \in f[X]$. This is the decisive step.
+
+  *Step 3: the equaliser.* In sets the subset on which two functions agree is an equaliser of them, with its inclusion ([[cat.forks.equaliser]]). By steps 1 and 2 this subset is $f[X]$. This proves clause 1.
+
+  *Step 4: the factorisation.* By step 1, $f$ is a fork. The equation $m \circ e = f$ holds for $e(x) = f(x)$, and it has only one solution. By part 1 of [[cat.factor.through-image]] the arrow $e$ is epic and $m$ is monic.
+
+  *Step 5: extreme cases.* If $f$ is surjective, then $f[X] = Y$, and $c_1 = c_2$ by step 1. If $X$ is empty, then $f[X]$ is empty, and $c_1(y) \ne c_2(y)$ for every $y$ by step 2. $\blacksquare$
+
+  *What is not used.* We did not need to know how the pushout is constructed. Step 1 uses that the square commutes, and step 2 uses that mediating functions exist.
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.factor.through-image
+- cat.forks.equaliser
+proves: cat.pushouts.image
+annotations:
+  provenance:
+  - 'Written by Archē for #517.'
+requires:
+- atom: cat.pushouts.pushout
+  capability: apply
+  reason: Use the commuting square and one mediating function.
+- atom: cat.forks.equaliser
+  capability: apply
+  reason: The subset where two functions agree is an equaliser.
+- atom: cat.factor.through-image
+  capability: apply
+  reason: The map onto the image is epic and the inclusion is monic.
+steps:
+- id: values
+  output: The legs agree on the values of f.
+- id: others
+  output: Two test functions show that they differ elsewhere.
+- id: equaliser
+  output: The subset of agreement is the image.
+  after:
+  - values
+  - others
+- id: factor
+  output: The factor of f through it is surjective.
+  after:
+  - equaliser
+- id: extreme
+  output: Surjective functions and the empty function.
+  after:
+  - values
+  - others
+lean:
+  path: lean/Arche/Lessons/Category/Pushouts.lean
+  declaration: Arche.Lessons.Category.Pushouts.image
+  scope: >-
+    Steps 1 to 5 for an arbitrary pushout of f and f in the category of sets in any one universe. Steps
+    1 and 2 are agreeOnImage, with the two test functions, and step 3 is agreement. The factor e is the
+    only arrow with m after e equal to f. Both extreme cases are included.

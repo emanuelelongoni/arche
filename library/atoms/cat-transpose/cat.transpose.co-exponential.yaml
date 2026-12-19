@@ -1,0 +1,45 @@
+id: cat.transpose.co-exponential
+kind: definition
+cluster: cat-transpose
+status: draft
+body: |-
+  **Definition (co-exponential).** Let $C$ be a category with binary coproducts ([[cat.biproduct.coproduct]]). Choose a coproduct $A + B$ with injections $i_A$ and $i_B$ for any two objects. For an arrow $h \colon E \to A$ let $h + 1_B \colon E + B \to A + B$ be the arrow $u$ with $u \circ i_E = i_A \circ h$ and $u \circ i_B = i_B$. A *co-exponential* of $K$ by $B$ is an object $E$ with an arrow
+  $$coev \colon K \to E + B$$
+  such that for every object $A$ and every arrow $f \colon K \to A + B$ there is exactly one arrow $h \colon E \to A$ with
+  $$(h + 1_B) \circ coev = f .$$
+
+  *Compare with an exponential* ([[cat.transpose.all]]). There evaluation goes from $E \times B$ to $K$, and $f$ goes from $A \times B$ to $K$. Two things have changed. All arrows are reversed, and the products have become coproducts. Both are needed if the notion is to be an exponential of $C^{op}$, because a product of $C^{op}$ is a coproduct of $C$. If the products stay, a useless notion results ([[cat.transpose.co-exponential-laws]], part 2).
+
+  *Example: what is left of $K$ outside $B$.* Let $D$ be a set and take its subsets as objects, with one arrow $X \to Y$ when $X \subseteq Y$ ([[cat.order.thin]]). A coproduct of $A$ and $B$ is their union. The condition becomes: $K \subseteq E \cup B$, and for every $A$ with $K \subseteq A \cup B$ we have $E \subseteq A$. The set $E = K \setminus B$ satisfies it. Indeed $K \subseteq (K \setminus B) \cup B$. And if $K \subseteq A \cup B$, an element of $K$ outside $B$ lies in $A$. So a co-exponential is here a difference of sets. For $K = \lbrace 1, 2, 3 \rbrace$ and $B = \lbrace 3, 4 \rbrace$ it is $\lbrace 1, 2 \rbrace$.
+source:
+  path: library/evidence/smith-cautions.md
+references:
+- cat.biproduct.coproduct
+- cat.order.thin
+- cat.transpose.all
+- cat.transpose.co-exponential-laws
+lean:
+  path: lean/Arche/Lessons/Category/CoExponentials.lean
+  declaration: Arche.Lessons.Category.CoExponentials.difference
+  scope: >-
+    Only the example. In the category of the subsets of any set D, with unions as coproducts, E is
+    a co-exponential of K by B if and only if the two stated inclusions hold, and the difference
+    of K and B is one. The numerical case is included. The definition is IsCoExp, for a choice of
+    coproducts in any category.
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+requires:
+- atom: cat.transpose.all
+  capability: read
+  reason: "The definition is the dual of the one for exponentials."
+- atom: cat.biproduct.coproduct
+  capability: read
+  reason: "The arrows go to coproducts with B."
+- atom: cat.order.thin
+  capability: read
+  reason: "The example is a partial order read as a category."
+relations:
+- relation: contrasts-with
+  target: cat.transpose.all
+  reason: "All arrows are reversed, and coproducts stand in place of products."

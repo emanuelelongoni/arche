@@ -1,0 +1,37 @@
+id: cat.group.monoids
+kind: statement
+cluster: cat-group
+status: draft
+body: |-
+  **Theorem (monoids form a category).** Let $(M, \ast, e)$ and $(N, \star, d)$ be monoids. A *monoid homomorphism* from $M$ to $N$ is a map $f : M \to N$ with
+  $$f(x \ast y) = f(x) \star f(y) \quad (x, y \in M) \qquad \text{and} \qquad f(e) = d.$$
+
+  1. *Composites.* If $f : M \to N$ and $g : N \to O$ are monoid homomorphisms, so is $g \circ f : M \to O$.
+  2. *Identities.* The identity map $1_M : M \to M$ is a monoid homomorphism.
+  3. *Laws.* For monoid homomorphisms $f : M \to N$, $g : N \to O$ and $h : O \to Q$,
+     $$h \circ (g \circ f) = (h \circ g) \circ f, \qquad f \circ 1_M = f = 1_N \circ f.$$
+
+  So we get a category from any choice of monoids and homomorphisms between them that contains the identity map of each chosen monoid and the composite of any two chosen homomorphisms that can be composed. In particular, all monoids whose elements form a set of one fixed universe, with all homomorphisms between them, form a category. It is called $\mathbf{Mon}$.
+
+  *Example.* The length of a word is a monoid homomorphism from the words in an alphabet, with concatenation, to $(\mathbb{N}, +, 0)$: the length of $uv$ is the sum of the two lengths, and the empty word has length $0$.
+
+  The condition $f(e) = d$ has to be asked for. For monoids it does not follow from the first condition, as [[grp.homs.false-monoid-map-preserves-identity]] shows.
+source:
+  path: library/evidence/smith-build.md
+references:
+- grp.free.word-monoid
+- grp.homs.false-monoid-map-preserves-identity
+annotations:
+  provenance:
+  - 'Written by Archē for #481.'
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The objects are monoids, with their operation and their identity element.
+- atom: cat.products.arrows
+  capability: read
+  reason: The conclusion is that composites and identities satisfy the category axioms.
+relations:
+- relation: illuminates
+  target: cat.arrows.laws
+  reason: The same three checks for groups, where the condition on the identity element comes free.

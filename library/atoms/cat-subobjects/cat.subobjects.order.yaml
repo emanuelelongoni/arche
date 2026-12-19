@@ -1,0 +1,37 @@
+id: cat.subobjects.order
+kind: statement
+cluster: cat-subobjects
+status: draft
+body: |-
+  **Theorem (how subobjects compare).** Let $X$ be an object of a category, and let $(R, r)$ and $(S, s)$ be subobjects of $X$.
+
+  1. *The comparing arrow.* If $r = s \circ h$, then $h$ is monic, and $h$ is the only arrow with this property.
+  2. *Preorder.* The relation $\preccurlyeq$ on the subobjects of $X$ is reflexive and transitive.
+  3. *Equivalence.* The relation $\equiv$ is reflexive, symmetric and transitive.
+  4. *Equivalent means isomorphic over $X$.* We have $(R, r) \equiv (S, s)$ if and only if there is an isomorphism $u \colon R \to S$ with $s \circ u = r$. Then $r \circ u^{-1} = s$ as well, and in particular $R \cong S$.
+  5. *A greatest subobject.* $(X, 1_X)$ is a subobject of $X$, and every subobject of $X$ is included in it.
+
+  In part 4 it is not enough that $R$ and $S$ are isomorphic objects. In the category of sets, $\lbrace 1 \rbrace$ and $\lbrace 2 \rbrace$ are isomorphic. With their inclusions they are subobjects of $\lbrace 1, 2 \rbrace$ that are not equivalent.
+source:
+  path: library/evidence/smith-subobjects.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #518.'
+requires:
+- atom: cat.subobjects.subobject
+  capability: read
+  reason: The theorem is about subobjects, inclusion and equivalence.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Part 4 describes equivalence by isomorphisms.
+relations:
+- relation: generalises
+  target: cat.cues.inverses
+  reason: One direction of part 4 is proved there for injections between sets.
+- relation: illuminates
+  target: cat.receipts.sub
+  reason: Parts 2 and 3 are what is needed to form the classes there and to order them.
+- relation: illuminates
+  target: grp.order.preorder-quotient
+  reason: A preorder becomes a partial order on its classes. For subobjects this is the order of Sub(X).

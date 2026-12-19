@@ -1,0 +1,40 @@
+id: cat.diagram-size.closure-laws
+kind: statement
+cluster: cat-diagram-size
+status: draft
+body: |-
+  **Theorem (the closure is the smallest closed diagram).** Let $D$ be a diagram in a category $C$, with closure $\overline{D}$ ([[cat.diagram-size.closure]]). Call a diagram *closed* if it has an edge with the arrow $1_{D_i}$ from $i$ to $i$ for each index $i$, and if for any two edges $i \to j$ and $j \to k$, with arrows $h$ and $h'$, it has an edge $i \to k$ with the arrow $h' \circ h$.
+
+  1. $\overline{D}$ is closed and contains $D$.
+  2. Every closed diagram that contains $D$ contains $\overline{D}$.
+  3. The indices of $D$, with the edges of $\overline{D}$ as arrows and the composition of $C$, form a category. Sending an index $i$ to $D_i$, and each edge to its arrow in $C$, is a functor to $C$. It is faithful: two different edges with the same ends go to different arrows.
+  4. Suppose that different indices carry different objects. Then the objects of $D$ and the arrows of $\overline{D}$ form a subcategory of $C$. It is the smallest subcategory of $C$ that contains all objects and arrows of $D$.
+
+  *Why clause 4 has a condition.* Let $X$, $Y$, $Z$ be three different objects. Take four indices that carry $X, Y, Y, Z$, with the edges $f \colon X \to Y$ from the first to the second and $g \colon Y \to Z$ from the third to the fourth. The arrows of the closure are $1_X, 1_Y, 1_Z, f, g$. The composite $g \circ f$ is missing, because no path leads from the first index to the fourth. So this is not a subcategory. What the difference means for limits is shown in [[cat.diagram-size.subcategory]].
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.diagram-size.closure
+- cat.diagram-size.subcategory
+annotations:
+  provenance:
+  - 'Written by Archē for #510.'
+requires:
+- atom: cat.diagram-size.closure
+  capability: read
+  reason: The theorem is about the closure and about containment.
+- atom: cat.build.subcategory
+  capability: read
+  reason: Clause 4 speaks of subcategories.
+relations:
+- relation: same-idea-as
+  target: grp.foundations.generated-subgroup
+  reason: The smallest subgroup that contains a set consists of the products of its elements and their inverses.
+    Here it is the composites of arrows.
+lean:
+  path: lean/Arche/Lessons/Category/DiagramClosure.lean
+  declaration: Arche.Lessons.Category.DiagramClosure.fourIndices
+  scope: >-
+    The paragraph on the condition of clause 4. For three different objects of any category the
+    edges of the closure are exactly the listed ones. The composite of f and g does not occur, and
+    no subcategory has exactly these arrows. The theorem itself is certified with its proof.

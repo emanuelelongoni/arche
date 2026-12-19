@@ -1,0 +1,537 @@
+{
+  "edition": "S",
+  "chapter": "23",
+  "expected": {
+    "results": [
+      "107",
+      "108",
+      "109",
+      "110",
+      "111"
+    ],
+    "examples": [],
+    "definitions": [
+      "91",
+      "92",
+      "93",
+      "94"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.n23.1.subset-limit",
+      "kind": "argument",
+      "pdf": [
+        216,
+        217
+      ],
+      "about": "In Set a subset with its inclusion is an equaliser of its characteristic function and the constant function true.",
+      "status": "exact",
+      "atoms": [
+        "cat.equalisers.subset",
+        "cat.cues.row"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.equalisers.subset.proof"
+        ]
+      },
+      "note": "Clause 1. The last paragraph factors the constant map through a one-element set, as the book does."
+    },
+    {
+      "id": "S.n23.2.inclusion-monic",
+      "kind": "argument",
+      "pdf": [
+        217,
+        218
+      ],
+      "about": "In Set a monic into $X$ is an inclusion up to an isomorphism of its source, and each such composite is monic.",
+      "status": "exact",
+      "atoms": [
+        "cat.subobjects.inclusions",
+        "cat.quotients.comparison"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.subobjects.inclusions.proof"
+        ],
+        "note": "That the two passages are inverse to each other is ours."
+      }
+    },
+    {
+      "id": "S.d91",
+      "kind": "definition",
+      "pdf": [
+        218,
+        218
+      ],
+      "about": "A subobject of $X$ is an object together with a monic into $X$.",
+      "status": "exact",
+      "atoms": [
+        "cat.subobjects.subobject",
+        "cat.cues.subobject"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n23.2.grp",
+      "kind": "example",
+      "pdf": [
+        218,
+        218
+      ],
+      "about": "In Grp a subobject of $G$ is a group with a monic homomorphism into $G$, whether or not it is literally a subgroup.",
+      "status": "exact",
+      "atoms": [
+        "cat.subobjects.subobject",
+        "cat.cancel.monic-groups"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.d92",
+      "kind": "definition",
+      "pdf": [
+        219,
+        219
+      ],
+      "about": "One subobject is included in another when it factors through it; mutual inclusion is equivalence.",
+      "status": "exact",
+      "atoms": [
+        "cat.receipts.sub",
+        "cat.receipts.meet-classes",
+        "cat.cues.equivalent"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n23.3.mediating",
+      "kind": "argument",
+      "pdf": [
+        219,
+        219
+      ],
+      "about": "The arrow that shows an inclusion of subobjects is itself monic and is the only one.",
+      "status": "exact",
+      "atoms": [
+        "cat.subobjects.order"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.subobjects.order.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t107.1",
+      "kind": "result",
+      "pdf": [
+        219,
+        219
+      ],
+      "about": "Inclusion of subobjects is a preorder.",
+      "status": "exact",
+      "atoms": [
+        "cat.subobjects.order"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.subobjects.order.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t107.2",
+      "kind": "result",
+      "pdf": [
+        219,
+        219
+      ],
+      "about": "Equivalence of subobjects is an equivalence relation.",
+      "status": "exact",
+      "atoms": [
+        "cat.subobjects.order",
+        "grp.order.preorder-quotient"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.subobjects.order.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t107.3",
+      "kind": "result",
+      "pdf": [
+        219,
+        219
+      ],
+      "about": "Two subobjects are equivalent exactly when they factor through each other by an isomorphism.",
+      "status": "exact",
+      "atoms": [
+        "cat.subobjects.order",
+        "cat.cancel.mutual-factors",
+        "cat.cues.inverses"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.subobjects.order.proof"
+        ]
+      },
+      "record": "S.p216-219.triangles"
+    },
+    {
+      "id": "S.t108.1",
+      "kind": "result",
+      "pdf": [
+        220,
+        220
+      ],
+      "about": "The identity of $X$ is a greatest subobject of $X$.",
+      "status": "exact",
+      "atoms": [
+        "cat.subobjects.order"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.subobjects.order.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t108.2",
+      "kind": "result",
+      "pdf": [
+        220,
+        220
+      ],
+      "about": "In a Cartesian closed category with an initial object, $0\\to X$ is a least subobject.",
+      "status": "exact",
+      "atoms": [
+        "cat.subobjects.least"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.subobjects.least.proof"
+        ]
+      },
+      "note": "Clauses 2 and 3. Only that 0 → 1 is monic is used."
+    },
+    {
+      "id": "S.n23.4.set-image",
+      "kind": "argument",
+      "pdf": [
+        220,
+        220
+      ],
+      "about": "In Set $f[X]$ lies below every subobject of $Y$ through which $f$ factors, and in general not above it.",
+      "status": "exact",
+      "atoms": [
+        "cat.subobjects.image-of-function"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.subobjects.image-of-function.proof"
+        ],
+        "note": "The book leaves to the reader why there is no arrow back."
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.subobjects.way-back"
+        ]
+      }
+    },
+    {
+      "id": "S.d93",
+      "kind": "definition",
+      "pdf": [
+        221,
+        221
+      ],
+      "about": "An image of $f$ is a least subobject of its target through which $f$ factors.",
+      "status": "exact",
+      "atoms": [
+        "cat.subobjects.image"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n23.4.unique",
+      "kind": "argument",
+      "pdf": [
+        221,
+        221
+      ],
+      "about": "An arrow need not have an image; if it has one, the factor $e$ and the comparison $u$ are unique.",
+      "status": "exact",
+      "atoms": [
+        "cat.subobjects.image-unique",
+        "cat.subobjects.always-has-image.witness",
+        "cat.subobjects.always-has-image"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.subobjects.image-unique.proof"
+        ],
+        "note": "The two cancellations are the book's. It gives no arrow without an image, so the witness is ours."
+      }
+    },
+    {
+      "id": "S.n23.5.singleton",
+      "kind": "example",
+      "pdf": [
+        221,
+        221
+      ],
+      "about": "In Set a singleton has more than a set of subobjects, but only two up to equivalence.",
+      "status": "exact",
+      "atoms": [
+        "cat.subobjects.singleton"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.subobjects.singleton.proof"
+        ],
+        "note": "The book uses without proof that the singletons do not form a set. The atom derives the size claim from cat.size.russell."
+      }
+    },
+    {
+      "id": "S.t109",
+      "kind": "result",
+      "pdf": [
+        221,
+        221
+      ],
+      "about": "In Set the subsets of $X$ correspond one-to-one with the classes of subobjects of $X$.",
+      "status": "exact",
+      "atoms": [
+        "cat.receipts.image",
+        "cat.cues.same"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.receipts.image.proof-from-subsets",
+          "cat.receipts.image.proof"
+        ],
+        "note": "The first proof goes from subsets to classes and tells classes apart by their images, as the book does. It also proves that every class occurs, which the book calls evident, and adds the order. The second goes from classes to subsets."
+      }
+    },
+    {
+      "id": "S.n23.5.grp-vect",
+      "kind": "example",
+      "pdf": [
+        221,
+        221
+      ],
+      "about": "Classes of subobjects in Grp correspond to subgroups, and in vector spaces to subspaces.",
+      "status": "exact",
+      "atoms": [
+        "cat.subobjects.subgroups-and-subspaces"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.subobjects.subgroups-and-subspaces.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n23.5.top",
+      "kind": "question",
+      "pdf": [
+        221,
+        221
+      ],
+      "about": "Explain why classes of subobjects in Top do not match subspaces.",
+      "status": "exact",
+      "atoms": [
+        "x.cat.subobjects.spaces",
+        "x.cat.subobjects.spaces.solution"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "x.cat.subobjects.spaces.solution"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.subobjects.spaces"
+        ]
+      }
+    },
+    {
+      "id": "S.n23.5.convention",
+      "kind": "remark",
+      "pdf": [
+        222,
+        222
+      ],
+      "about": "Some authors take classes of monics, and not single monics, as the subobjects.",
+      "status": "exact",
+      "atoms": [
+        "cat.receipts.sub",
+        "cat.receipts.meet-classes"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "record": "S.p220-223.meet"
+    },
+    {
+      "id": "S.d94",
+      "kind": "definition",
+      "pdf": [
+        222,
+        222
+      ],
+      "about": "An intersection of two subobjects is the diagonal of a pullback of their monics.",
+      "status": "exact",
+      "atoms": [
+        "cat.receipts.meet"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n23.6.monic",
+      "kind": "argument",
+      "pdf": [
+        223,
+        223
+      ],
+      "about": "The legs and the diagonal of that pullback are monic, so an intersection is a subobject.",
+      "status": "exact",
+      "atoms": [
+        "cat.receipts.meet"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.receipts.meet.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t110",
+      "kind": "result",
+      "pdf": [
+        223,
+        223
+      ],
+      "about": "Any two intersections of the same pair are equivalent.",
+      "status": "exact",
+      "atoms": [
+        "cat.receipts.meet-classes"
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "cat.receipts.meet-classes.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t111",
+      "kind": "result",
+      "pdf": [
+        223,
+        223
+      ],
+      "about": "The intersection is a greatest lower bound of the two subobjects.",
+      "status": "exact",
+      "atoms": [
+        "cat.receipts.meet"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.receipts.meet.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n23.6.subsets",
+      "kind": "remark",
+      "pdf": [
+        223,
+        223
+      ],
+      "about": "The subsets of a set form an algebra in which intersections are infima.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-power-set-lattice",
+        "cat.receipts.set"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n23.1.order",
+      "kind": "remark",
+      "pdf": [
+        216,
+        216
+      ],
+      "about": "Monics must be taken as subobjects before truth values are defined; subobjects cannot first be defined as pullbacks of true.",
+      "status": "exact",
+      "atoms": [
+        "cat.subobjects.monics-first",
+        "cat.classifiers.classifier"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.subobjects.monics-first.proof"
+        ],
+        "note": "The book says that a notion of truth value would be presupposed. We prove what other choices give."
+      }
+    },
+    {
+      "id": "S.n23.4.set-source",
+      "kind": "argument",
+      "pdf": [
+        221,
+        221
+      ],
+      "about": "In Set the source of a categorial image of $f$ is in bijection with $f[X]$.",
+      "status": "exact",
+      "atoms": [
+        "cat.subobjects.image-of-function"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.subobjects.image-of-function.proof"
+        ]
+      }
+    }
+  ]
+}

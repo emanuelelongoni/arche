@@ -1,0 +1,28 @@
+id: cat.transpose.unique
+kind: statement
+cluster: cat-transpose
+status: draft
+body: |-
+  **Theorem (exponentials are unique up to one isomorphism).** Let $C$ be a category with binary products. Let $(E, ev)$ and $(E', ev')$ both be exponentials of $K$ by $B$. Then there is exactly one arrow $u \colon E \to E'$ with
+  $$ev' \circ (u \times 1_B) = ev ,$$
+  and this $u$ is an isomorphism. Its inverse is the only arrow $v \colon E' \to E$ with $ev \circ (v \times 1_B) = ev'$.
+
+  So there is exactly one isomorphism $E \to E'$ that is compatible with the two evaluations.
+
+  *Compatibility matters.* There may be other isomorphisms $E \to E'$. In sets take $B = \lbrace \ast \rbrace$ and $K = \lbrace 0, 1 \rbrace$, and let $E = E'$ be the set of the two functions $B \to K$ with the usual evaluation. The bijection that exchanges the two functions is an isomorphism. It does not respect evaluation: it turns the function with value $0$ into the one with value $1$.
+source:
+  path: library/evidence/smith-exponentials.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #505.'
+requires:
+- atom: cat.transpose.all
+  capability: read
+  reason: It says what an exponential is.
+- atom: cat.pairing.times
+  capability: read
+  reason: Compatibility is stated with u × 1.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The conclusion is about an isomorphism.

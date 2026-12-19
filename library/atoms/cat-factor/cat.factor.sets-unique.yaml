@@ -1,0 +1,33 @@
+id: cat.factor.sets-unique
+kind: statement
+cluster: cat-factor
+status: draft
+body: |-
+  **Theorem (a function factors in one way, up to a bijection).** Let $f \colon A \to B$ be a function. Suppose that
+  $$f = m \circ e = m' \circ e' , \qquad e \colon A \to I, \quad m \colon I \to B, \qquad e' \colon A \to I', \quad m' \colon I' \to B ,$$
+  are two epi-mono factorisations of $f$ in the category of sets. Then there is exactly one function $u \colon I \to I'$ with
+  $$m' \circ u = m .$$
+  It is a bijection, and it also satisfies $u \circ e = e'$.
+
+  So $I \cong I'$, by an isomorphism that respects both factorisations. In particular the middle set of every epi-mono factorisation of $f$ is in bijection with the image $f[A]$.
+
+  In other categories the middle objects need not be isomorphic ([[cat.factor.same-middle]]).
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.factor.same-middle
+annotations:
+  provenance:
+  - 'Written by Archē for #482.'
+requires:
+- atom: cat.factor.epi-mono
+  capability: read
+  reason: The theorem compares two such factorisations.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The middle sets are isomorphic objects of the category of sets.
+relations:
+- relation: illuminates
+  target: cat.quotients.comparison
+  reason: The set of classes and the image are the middle sets of two factorisations of f, and the bijection between
+    them is the function u of this theorem.

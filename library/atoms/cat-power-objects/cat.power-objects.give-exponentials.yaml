@@ -1,0 +1,35 @@
+id: cat.power-objects.give-exponentials
+kind: statement
+cluster: cat-power-objects
+status: draft
+body: |-
+  **Theorem (finite limits and power objects give exponentials).** Let $C$ be a finitely complete category ([[cat.complete.finitely-complete]]).
+
+  1. If every object of $C$ has a power object, then $C$ has all exponentials.
+  2. The following are equivalent.
+     - (a) Every object of $C$ has a power object.
+     - (b) $C$ has all exponentials and a subobject classifier.
+
+  *In sets* the construction in the proof takes for $Z^Y$ the set of all $F \subseteq Y \times Z$ such that, for each $y \in Y$, exactly one pair $(y, z)$ lies in $F$. These are the graphs of the functions $Y \to Z$. So a function is replaced by a relation with one value at each place, and the proof expresses "exactly one" by an equation between arrows.
+
+  Many books call a finitely complete category with the two properties in (b) an *elementary topos*. Smith's definition asks for all finite colimits as well. He notes that they exist automatically.
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.complete.finitely-complete
+annotations:
+  provenance:
+  - 'Written by Archē for #524.'
+requires:
+- atom: cat.complete.finitely-complete
+  capability: read
+  reason: It is the hypothesis on C.
+- atom: cat.power-objects.power-object
+  capability: read
+  reason: It defines power objects.
+- atom: cat.transpose.all
+  capability: read
+  reason: It defines exponentials.
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: Clause 2 is about a subobject classifier.

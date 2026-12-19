@@ -1,0 +1,28 @@
+id: cat.internal.smooth
+kind: statement
+cluster: cat-internal
+status: draft
+body: |-
+  Let $G$ be a smooth manifold, and let $m : G \times G \to G$, $e : \lbrace \ast \rbrace \to G$ and $i : G \to G$ be functions. They are the arrows of an internal group in the category Man of smooth manifolds if and only if $G$ with the product $m$, the identity $e(\ast)$ and the inverses $i$ is a Lie group.
+
+  So the internal groups in Man are the Lie groups.
+source:
+  path: library/evidence/smith-products.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #501.'
+requires:
+- atom: cat.internal.group
+  capability: read
+  reason: "The five equations are read for smooth maps."
+- atom: cat.internal.manifolds
+  capability: read
+  reason: "It gives the products and the terminal object of Man."
+- atom: cat.internal.lie-group
+  capability: read
+  reason: "The other side of the equivalence."
+relations:
+- relation: contrasts-with
+  target: cat.internal.top
+  reason: "The same statement for spaces. Only the condition on the maps changes."

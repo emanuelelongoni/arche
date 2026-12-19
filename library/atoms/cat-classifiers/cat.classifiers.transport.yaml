@@ -1,0 +1,31 @@
+id: cat.classifiers.transport
+kind: statement
+cluster: cat-classifiers
+status: draft
+body: |-
+  **Theorem (carrying *true* along an isomorphism).** Let $\top \colon 1 \to \Omega$ be a subobject classifier of a category $C$, and let $j \colon \Omega \to \Omega'$ be an isomorphism.
+
+  1. The square with the sides $\top$ and $j \circ \top$, with $1_1$ above and $j$ below, is a pullback.
+  2. The arrow $j \circ \top \colon 1 \to \Omega'$ is a subobject classifier of $C$. If $\chi_s$ is the characteristic arrow of a monic $s$ for $\top$, then $j \circ \chi_s$ is its characteristic arrow for $j \circ \top$.
+
+  By both clauses together, $j$ is the characteristic arrow of the subobject $(1, \top)$ of $\Omega$ for the new classifier.
+source:
+  path: library/evidence/smith-classifiers.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #466.'
+requires:
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: The statement compares two classifiers of one category.
+- atom: cat.pullback.corner
+  capability: read
+  reason: Clause 1 says that a square is a pullback.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The arrow j is an isomorphism.
+relations:
+- relation: illuminates
+  target: cat.classifiers.unique
+  reason: Clause 2 here is clause 2 of that theorem. Clause 1 here is the square that carries the proof by pasting. The converse, that every classifier arises in this way, is there.

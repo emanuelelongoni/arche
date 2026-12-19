@@ -1,0 +1,54 @@
+id: cat.classifiers.terminal-monic.proof
+kind: proof
+cluster: cat-classifiers
+status: draft
+body: |-
+  *Idea.* For the first clause paste two pullback squares. For the third clause, read what it means that every object has exactly one arrow to $\top$.
+
+  *Step 1: identities.* Let $m \colon X \to Y$ be monic. We claim that $X$ with the legs $m$ and $1_X$ is a pullback of $1_Y$ and $m$. Let $c \colon T \to Y$ and $d \colon T \to X$ satisfy $1_Y \circ c = m \circ d$. An arrow $u$ with $1_X \circ u = d$ can only be $u = d$, and $m \circ d = c$.
+
+  *Step 2: composites.* Let $(a, b) \colon m \to m'$ and $(a', b') \colon m' \to m''$ be arrows. Both squares are pullbacks. By the pullback lemma ([[cat.pullback-laws.pasting]], part 1) the outer rectangle is a pullback of $b' \circ b$ and $m''$, with the legs $m$ and $a' \circ a$. So $(a' \circ a, b' \circ b)$ is an arrow $m \to m''$. By this and step 1 we have a choice of objects and arrows of $C^{\to}$ that contains the identities and the composites of its arrows. So it is a subcategory, and hence a category ([[cat.build.subcategory-laws]], clause 1).
+
+  *Step 3: $b$ determines $a$.* If $(a, b)$ and $(a_1, b)$ are arrows $m \to m'$, then $m' \circ a = b \circ m = m' \circ a_1$. Since $m'$ is monic, $a = a_1$.
+
+  *Step 4: terminal objects.* An arrow from $s \colon S \to X$ to $\top \colon Z \to \Omega$ is a pair $(g, \chi)$ for which $S$ with the legs $s$ and $g$ is a pullback of $\chi$ and $\top$. By step 3 the number of such arrows is the number of arrows $\chi$ that belong to such a pair. So $\top$ is terminal in $\mathsf{Monic}(C)$ if and only if for every monic $s$ there is exactly one $\chi$ for which some $g$ makes the square a pullback. This is the decisive step: the condition is the hypothesis of [[cat.classifiers.terminal-source]].
+
+  If $\top$ is terminal in $\mathsf{Monic}(C)$, that theorem says that $Z$ is terminal in $C$ and that $(\Omega, \top)$ is a subobject classifier. Conversely, let $Z$ be terminal in $C$ and $(\Omega, \top)$ a subobject classifier. Then the only candidate for $g$ is $!_S$, and for each $s$ exactly one $\chi$ gives a pullback. So $\top$ is terminal in $\mathsf{Monic}(C)$. $\blacksquare$
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.build.subcategory-laws
+- cat.classifiers.terminal-source
+- cat.pullback-laws.pasting
+proves: cat.classifiers.terminal-monic
+annotations:
+  provenance:
+  - 'Written by Archē for #520.'
+requires:
+- atom: cat.pullback-laws.pasting
+  capability: apply
+  reason: Two pullback squares side by side form a pullback.
+- atom: cat.slices.arrow-laws
+  capability: apply
+  reason: Commuting squares form a category.
+- atom: cat.build.subcategory-laws
+  capability: apply
+  reason: A choice closed under identities and composites is a category.
+- atom: cat.classifiers.terminal-source
+  capability: apply
+  reason: A generic monic has a terminal source.
+lean:
+  path: lean/Arche/Lessons/Category/Classifiers.lean
+  declaration: Arche.Lessons.Category.Classifiers.terminalMonic
+  scope: "All three clauses for any category. Clause 1 says which pairs are arrows of Monic(C), and that identities and composites are formed in each entry. The category comes from the arrow category through BuildCategories.Subcategory, whose conditions (monics) are steps 1 and 2. Step 3 is lower and step 4 is terminal_iff_generic."
+steps:
+- id: identity
+  output: The square of identities is a pullback.
+- id: compose
+  output: Pasting gives the composite.
+- id: lower
+  output: The lower side of a square determines the upper side.
+- id: terminal
+  output: Exactly one arrow to ⊤ means exactly one characteristic arrow.
+  after:
+  - lower

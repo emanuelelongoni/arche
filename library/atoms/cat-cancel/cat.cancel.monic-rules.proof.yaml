@@ -1,0 +1,45 @@
+id: cat.cancel.monic-rules.proof
+kind: proof
+cluster: cat-cancel
+status: draft
+body: |-
+  *Idea.* To show that an arrow is monic, let $u$ and $v$ be two arrows that agree after it. Then use what is known until $u = v$.
+
+  *Step 1: identities.* Let $u, v \colon X \to A$ satisfy $1_A \circ u = 1_A \circ v$. The two sides are $u$ and $v$. So $u = v$.
+
+  *Step 2: composites.* Let $f$ and $g$ be monic, and let $u, v \colon X \to A$ satisfy $(g \circ f) \circ u = (g \circ f) \circ v$. Regroup:
+  $$g \circ (f \circ u) = g \circ (f \circ v) .$$
+  Cancel $g$, which stands outermost, to get $f \circ u = f \circ v$. Then cancel $f$ to get $u = v$.
+
+  *Step 3: the first factor.* Let $g \circ f$ be monic, and let $u, v \colon X \to A$ satisfy $f \circ u = f \circ v$. We may not cancel $f$, but we may apply $g$ to both sides. This is the decisive step:
+  $$(g \circ f) \circ u = g \circ (f \circ u) = g \circ (f \circ v) = (g \circ f) \circ v .$$
+  Now $g \circ f$ can be cancelled, and $u = v$. $\blacksquare$
+
+  *Why clause 3 says nothing about $g$.* The test pairs $u, v$ end at $A$. So they meet $g$ only after $f$, and the hypothesis never tests $g$ on other arrows into $B$.
+source:
+  path: library/evidence/smith-arrows.md
+references: []
+proves: cat.cancel.monic-rules
+annotations:
+  provenance:
+  - 'Written by Archē for #477.'
+requires:
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Cancel a monic arrow, and check the definition for the arrow in question.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites and remove identity arrows.
+steps:
+- id: identity
+  output: 1_A ∘ u = 1_A ∘ v says u = v.
+- id: composite
+  output: Cancel g and then f.
+- id: factor
+  output: Applying g turns f ∘ u = f ∘ v into an equation for the monic composite.
+lean:
+  path: lean/Arche/Lessons/Category/CancelRules.lean
+  declaration: Arche.Lessons.Category.CancelRules.monicRules
+  scope: The three clauses for any two composable arrows of any category. Step 1 is Retractions.identityMonic, step
+    2 is monicComposite and step 3 is Retractions.firstFactor. No library rule for composites of monic arrows is
+    used.

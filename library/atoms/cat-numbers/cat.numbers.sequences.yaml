@@ -1,0 +1,42 @@
+id: cat.numbers.sequences
+kind: statement
+cluster: cat-numbers
+status: draft
+body: |-
+  **Theorem (the category of sequence objects).** Let $C$ be a category with a terminal object $1$. A sequence object $(X, i, f)$ has a start $i \colon 1 \to X$ and a step $f \colon X \to X$. An arrow from $(X, i, f)$ to $(Y, j, g)$ is an arrow $u \colon X \to Y$ of $C$ with
+  $$u \circ i = j, \qquad u \circ f = g \circ u .$$
+  We record it together with its two sequence objects.
+
+  1. *A category.* With the identity arrows and the composites of $C$, the sequence objects and these arrows form a category $C_{Seq}$. A natural numbers object of $C$ is the same as an initial object of $C_{Seq}$.
+  2. *Arrows keep places.* If $u$ is an arrow from $(X, i, f)$ to $(Y, j, g)$, then for every natural number $n$
+     $$u \circ f^n = g^n \circ u, \qquad u \circ f^n \circ i = g^n \circ j .$$
+     Here $f^0 = 1_X$ and $f^{n+1} = f \circ f^n$.
+  3. *Arrows keep coincidences.* If there is an arrow from $(X, i, f)$ to $(Y, j, g)$ and $f^m \circ i = f^n \circ i$, then $g^m \circ j = g^n \circ j$.
+
+  So the target repeats itself at least wherever the source does. Read the other way round: if $g^m \circ j \ne g^n \circ j$, then $f^m \circ i \ne f^n \circ i$. A natural numbers object has an arrow to every sequence object. So it can repeat itself only where all of them do.
+
+  *Example in sets.* A dial with the six marks $0, \dots, 5$ and a dial with the three marks $0, 1, 2$ both start at $0$ and move on by one mark, from the last mark back to $0$. Sending each mark to its remainder modulo $3$ is an arrow from the first dial to the second. There is no arrow from the second to the first. On the small dial three steps lead back to the start, and on the large one they do not.
+source:
+  path: library/evidence/smith-numbers.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.recursion.sequence
+  capability: read
+  reason: Sequence objects and the two equations for their arrows are defined there.
+- atom: cat.recursion.nno
+  capability: read
+  reason: It defines natural numbers objects.
+- atom: cat.cancel.initial
+  capability: read
+  reason: Initial and terminal objects are defined there.
+- atom: cat.products.arrows
+  capability: read
+  reason: It lists what a category consists of.
+relations:
+- relation: illuminates
+  target: cat.recursion.dial
+  reason: There one coincidence of a source, three steps lead back to the start, is tested against a lamp that does
+    not have it.

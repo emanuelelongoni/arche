@@ -1,0 +1,35 @@
+id: cat.pairing.components.proof
+kind: proof
+cluster: cat-pairing
+status: draft
+body: |-
+  *Idea.* The projections take a pairing apart again, and uniqueness puts it together.
+
+  *Clause 1.* If $a = a'$ and $b = b'$, both pairings answer the same request, so they are the same arrow. Conversely let $\langle a, b \rangle = \langle a', b' \rangle$. Follow both sides by $p_1$. Then $a = p_1 \circ \langle a, b \rangle = p_1 \circ \langle a', b' \rangle = a'$. Following by $p_2$ gives $b = b'$.
+
+  *Clause 2.* Put $a = p_1 \circ u$ and $b = p_2 \circ u$. By this choice $u$ is an arrow whose projections are $a$ and $b$. There is only one such arrow, and it is called $\langle a, b \rangle$. So $u = \langle p_1 \circ u, p_2 \circ u \rangle$. For $S = P$ and $u = \mathrm{id}_P$ the components are $p_1$ and $p_2$. $\blacksquare$
+
+  *Where the product property enters.* The second half of clause 1 uses only the two projection equations. Clause 2 uses uniqueness.
+source:
+  path: library/evidence/smith-products.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #494.'
+requires:
+- atom: cat.products.binary
+  capability: apply
+  reason: "Clause 1 uses the two projection equations of a pairing, clause 2 the uniqueness of the arrow with given projections."
+- atom: cat.products.arrows
+  capability: apply
+  reason: "The identity law gives the components of the identity arrow."
+proves: cat.pairing.components
+steps:
+- id: project
+  output: "Equal pairings have equal projections, which are the components."
+- id: rebuild
+  output: "u answers the request made of its own two projections, so it is their pairing."
+lean:
+  path: lean/Arche/Lessons/Category/ProductArrows.lean
+  declaration: Arche.Lessons.Category.ProductArrows.components
+  scope: "Both clauses and the identity of P, for a given product in any category, in any universes. Pairings are defined from existence in the product property."

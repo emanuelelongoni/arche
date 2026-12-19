@@ -1,0 +1,50 @@
+id: cat.transpose.correspondence.proof
+kind: proof
+cluster: cat-transpose
+status: draft
+body: |-
+  *Idea.* The definition of an exponential says that $g^\flat = f$ has exactly one solution $g$. Existence gives one round trip and uniqueness gives the other.
+
+  *Step 1: from $f$ and back.* By definition $f^\sharp$ satisfies $ev \circ (f^\sharp \times 1_B) = f$. The left side is $(f^\sharp)^\flat$.
+
+  *Step 2: from $g$ and back.* Put $f = g^\flat = ev \circ (g \times 1_B)$. This equation says that $g$ is an arrow whose $\flat$ is $f$. By definition $f^\sharp$ is another. There is only one such arrow, so $f^\sharp = g$, that is, $(g^\flat)^\sharp = g$. This is the decisive step, and it is where the uniqueness of transposes is used. Steps 1 and 2 together say that the two maps are inverse to each other. This proves clause 1.
+
+  *Step 3: the identity.* By [[cat.pairing.interchange]], $1_{K^B} \times 1_B$ is the identity of $K^B \times B$. So $(1_{K^B})^\flat = ev \circ 1_{K^B \times B} = ev$. Apply $\sharp$ to both sides. By clause 1, $1_{K^B} = ev^\sharp$. This proves clause 2.
+
+  *Step 4: a new parameter.* By the interchange law in [[cat.pairing.interchange]], $(g \circ h) \times 1_B = (g \times 1_B) \circ (h \times 1_B)$. So
+  $$(g \circ h)^\flat = ev \circ (g \times 1_B) \circ (h \times 1_B) = g^\flat \circ (h \times 1_B) .$$
+  For the second equation put $g = f^\sharp$. Then $g^\flat = f$ by clause 1, so $(f^\sharp \circ h)^\flat = f \circ (h \times 1_B)$. Apply $\sharp$ to both sides and use clause 1 once more. $\blacksquare$
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.pairing.interchange
+proves: cat.transpose.correspondence
+annotations:
+  provenance:
+  - 'Written by Archē for #505.'
+requires:
+- atom: cat.transpose.all
+  capability: apply
+  reason: Read the two marks, and use existence and uniqueness of the transpose.
+- atom: cat.pairing.interchange
+  capability: apply
+  reason: The product of identities is an identity, and componentwise arrows compose in each component.
+steps:
+- id: existence
+  output: The arrow with flat f returns f.
+- id: uniqueness
+  output: An arrow g is the transpose of its own flat.
+- id: identity
+  output: The identity corresponds to evaluation.
+  after:
+  - existence
+  - uniqueness
+- id: parameter
+  output: Precomposition with h corresponds to h × 1.
+  after:
+  - existence
+  - uniqueness
+lean:
+  path: lean/Arche/Lessons/Category/Transposes.lean
+  declaration: Arche.Lessons.Category.Transposes.correspondence
+  scope: "Any category in any universes with a chosen product of every two objects. All three clauses and the test by flats, in the order of the steps. The readings in sets are setSharp and setFlat."

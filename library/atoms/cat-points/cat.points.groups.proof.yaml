@@ -1,0 +1,63 @@
+id: cat.points.groups.proof
+kind: proof
+cluster: cat-points
+status: draft
+body: |-
+  *Idea.* A homomorphism sees the group structure of its source. The group $1$ has none to offer, so all homomorphisms out of it look alike. The integers have one free choice, the value at $1$.
+
+  *Step 1: one point.* By [[cat.terminal.trivial-group]], $1$ is terminal, and there is exactly one homomorphism $1 \to G$. It sends the only element to the identity of $G$.
+
+  *Step 2: every homomorphism passes both tests.* Let $f \colon G \to H$. The group $G$ has only one point, so there are no two different ones to compare, and $f$ is point-injective. The image of the point of $G$ is a point of $H$. Since $H$ has only one point, it is reached.
+
+  *Step 3: the two examples.* Let $i$ be the identity function of $\mathbb{Z}/2$ and $t$ the trivial homomorphism $\mathbb{Z}/2 \to \mathbb{Z}/2$. They differ at the element that is not the identity. Let $q \colon \mathbb{Z}/2 \to 1$ be the only homomorphism. Then $q \circ i = q \circ t$, because $1$ is terminal. So $q$ is not monic. Let $k \colon 1 \to \mathbb{Z}/2$ be the only homomorphism. Then $i \circ k = t \circ k$, because $1$ is initial. So $k$ is not epic.
+
+  *Step 4: not well-pointed.* Every terminal object of this category is a group with one element, again by [[cat.terminal.trivial-group]]. Let $1$ be any of them. The homomorphisms $i$ and $t$ are different, but $i \circ \vec x = t \circ \vec x$ for the only point $\vec x$ of $\mathbb{Z}/2$, by step 1. So $1$ is not a separator.
+
+  *Step 5: the integers.* Let $f, g \colon G \to H$ be different. There is an $x \in G$ with $f(x) \ne g(x)$. By the laws of exponents $x^{m+n} = x^m x^n$ ([[grp.foundations.laws-of-exponents]]), so $s(n) = x^n$ is a homomorphism $\mathbb{Z} \to G$. Now $s(1) = x$, so
+  $$(f \circ s)(1) = f(x) \ne g(x) = (g \circ s)(1) .$$
+  Hence $f \circ s \ne g \circ s$. $\blacksquare$
+
+  *Where the idea enters.* Step 5 works because there is a homomorphism out of $\mathbb{Z}$ through *every* element $x$. Out of $1$ there is one through the identity only, and any two homomorphisms agree there.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.terminal.trivial-group
+- grp.foundations.laws-of-exponents
+proves: cat.points.groups
+annotations:
+  provenance:
+  - 'Written by Archē for #493.'
+requires:
+- atom: cat.receipts.separator
+  capability: apply
+  reason: Use the definitions of a separator and of a well-pointed category.
+- atom: cat.points.point-maps
+  capability: apply
+  reason: Check the two conditions on points.
+- atom: cat.terminal.trivial-group
+  capability: apply
+  reason: One homomorphism leaves and one reaches a group with one element, and these groups are the terminal objects.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Show two different arrows that q does not distinguish.
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Show two different arrows that agree after k.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The powers of x give a homomorphism from the integers.
+steps:
+- id: one-point
+  output: Every group has exactly one point.
+- id: tests
+  output: Every homomorphism is point-injective and point-surjective.
+- id: examples
+  output: The identity and the trivial homomorphism of ℤ/2 refute monic and epic.
+- id: not-separator
+  output: They agree on the only point.
+- id: integers
+  output: The homomorphism n ↦ xⁿ shows a difference at x.
+lean:
+  path: lean/Arche/Lessons/Category/PointsAndProbes.lean
+  declaration: Arche.Lessons.Category.PointsAndProbes.groups
+  scope: "All five clauses in GrpCat.{u} for every universe u, with any group with one element. The groups of order two and of integers are lifted to that universe. integerProbe is step 5 with the homomorphism n ↦ xⁿ, for groups in any two universes."

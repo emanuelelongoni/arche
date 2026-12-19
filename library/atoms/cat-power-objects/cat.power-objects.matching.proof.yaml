@@ -1,0 +1,66 @@
+id: cat.power-objects.matching.proof
+kind: proof
+cluster: cat-power-objects
+status: draft
+body: |-
+  *Idea.* The arrow $f_r$ is the only one along which $\varepsilon$ pulls back to $r$. We need that pullbacks of the same corner are copies of each other, and that pullback squares can be pasted.
+
+  *Step 1: equivalence.* Let $f_r = f_{r'} = f$. Then $r$ and $r'$ are legs of two pullbacks of the same corner, $f \times 1_Y$ and $\varepsilon$. So there is an isomorphism $v \colon R' \to R$ with $r \circ v = r'$ ([[cat.pullback-laws.unique]]). By part 4 of [[cat.subobjects.order]] the two subobjects are equivalent. Conversely, let them be equivalent. The same part gives an isomorphism $v \colon R' \to R$ with $r \circ v = r'$. A copy of a pullback is a pullback ([[cat.pullback-laws.copy]]). So $r' = r \circ v$ is also a pullback of $\varepsilon$ along $f_r \times 1_Y$. Only $f_{r'}$ has this property. Hence $f_r = f_{r'}$.
+
+  *Step 2: changing $X$.* The arrow $r'$ is monic ([[cat.pullback-laws.monic]]). Put the pullback of $h \times 1_Y$ and $r$ to the left of the pullback of $f_r \times 1_Y$ and $\varepsilon$. By the pullback lemma ([[cat.pullback-laws.pasting]], part 1) $r'$ is a pullback of $\varepsilon$ along
+  $$(f_r \times 1_Y) \circ (h \times 1_Y) = (f_r \circ h) \times 1_Y$$
+  ([[cat.pairing.interchange]]). So $f_r \circ h$ has the property of $f_{r'}$, and they are equal. This is the decisive step.
+
+  *Step 3: every arrow.* Let $f \colon X \to PY$. Pull $\varepsilon$ back along $f \times 1_Y$. The leg $r$ to $X \times Y$ is monic, because $\varepsilon$ is. By construction $f$ has the property of $f_r$. So $f = f_r$. By clause 1 any two such $r$ are equivalent.
+
+  *Step 4: points.* Since $\pi$ is an isomorphism, $s \mapsto \pi^{-1} \circ s$ matches the monic arrows into $Y$ with the monic arrows into $1 \times Y$. The inverse rule is $r \mapsto \pi \circ r$. One monic arrow into $Y$ factors through another exactly when the same holds for the corresponding arrows into $1 \times Y$. So the rule respects equivalence in both directions. Now clause 4 is the case $X = 1$ of clauses 1 and 3. $\blacksquare$
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.pairing.interchange
+- cat.pullback-laws.copy
+- cat.pullback-laws.monic
+- cat.pullback-laws.pasting
+- cat.pullback-laws.unique
+- cat.subobjects.order
+proves: cat.power-objects.matching
+annotations:
+  provenance:
+  - 'Written by Archē for #524.'
+requires:
+- atom: cat.pullback-laws.unique
+  capability: apply
+  reason: Two pullbacks of one corner are copies of each other.
+- atom: cat.subobjects.order
+  capability: apply
+  reason: Equivalent subobjects are related by an isomorphism.
+- atom: cat.pullback-laws.copy
+  capability: apply
+  reason: A copy of a pullback is a pullback.
+- atom: cat.pullback-laws.monic
+  capability: apply
+  reason: A pullback of a monic arrow is monic.
+- atom: cat.pullback-laws.pasting
+  capability: apply
+  reason: Two pullback squares side by side form a pullback.
+- atom: cat.pairing.interchange
+  capability: apply
+  reason: Compose two arrows of the form h × 1.
+lean:
+  path: lean/Arche/Lessons/Category/PowerObjects.lean
+  declaration: Arche.Lessons.Category.PowerObjects.matching
+  scope: "All four clauses in every category, the isomorphism from 1 × Y to Y, and the two matchings of classes of subobjects with arrows. Steps 1 to 3 are equivalent, pulling and every. Only a pullback of f × 1 and ε is used in step 3. The paragraph on sets is the companion theorem matchingSets."
+steps:
+- id: equivalence
+  output: Copies of one pullback have the same arrow.
+- id: change
+  output: Pasting gives the arrow of a pulled back relation.
+- id: every
+  output: Pull back the membership relation.
+  after:
+  - equivalence
+- id: points
+  output: Take X = 1 and drop the factor 1.
+  after:
+  - equivalence
+  - every

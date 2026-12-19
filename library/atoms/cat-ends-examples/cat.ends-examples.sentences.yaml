@@ -1,0 +1,31 @@
+id: cat.ends-examples.sentences
+kind: statement
+cluster: cat-ends-examples
+status: draft
+body: |-
+  **Theorem (contradictions and tautologies).** Let $\mathsf{Prop}_L$ be the category of the sentences of a language $L$ under entailment ([[cat.examples.entailment]]).
+
+  1. A sentence that is false in every structure is initial. A sentence that is true in every structure is terminal.
+  2. Suppose that $L$ has negation: for every sentence $X$ there is a sentence $\neg X$ that is true exactly in the structures in which $X$ is false. Then there are no other initial and no other terminal objects.
+
+  *Example.* In a first-order language with equality, $\exists x\,(x \ne x)$ is false in every structure and $\forall x\,(x = x)$ is true in every structure. So the first is initial and the second is terminal.
+
+  *Why clause 2 needs negation.* If $L$ has only one sentence, that sentence is both initial and terminal, whatever it says.
+source:
+  path: library/evidence/smith-standard.md
+references:
+- cat.examples.entailment
+annotations:
+  provenance:
+  - 'Written by Archē for #492.'
+requires:
+- atom: cat.cancel.initial
+  capability: read
+  reason: "The words initial and terminal are defined there."
+- atom: cat.examples.entailment
+  capability: read
+  reason: "It defines the category of sentences."
+lean:
+  path: lean/Arche/Lessons/Category/EndsExamples.lean
+  declaration: Arche.Lessons.Category.EndsExamples.sentences
+  scope: "Both clauses, for any relation of truth between structures and sentences. Negation is assumed only for clause 2. The language with one sentence and the truth of the two sentences with equality in every structure are included."

@@ -1,0 +1,51 @@
+id: x.cat.pairing.groups-by-schemes.solution
+kind: solution
+cluster: cat-pairing
+status: draft
+body: |-
+  (a) Every member of $O$ is $\mathrm{pr}(x, y)$ for exactly one pair $x, y$, because the scheme recovers the two entries. So the rule gives each two codes exactly one product.
+
+  Each law holds in both entries, so it holds for the codes:
+  $$(\mathrm{pr}(x, y) \diamond \mathrm{pr}(x', y')) \diamond \mathrm{pr}(x'', y'') = \mathrm{pr}((xx')x'', (yy')y'') = \mathrm{pr}(x(x'x''), y(y'y'')) ,$$
+  which is $\mathrm{pr}(x, y) \diamond (\mathrm{pr}(x', y') \diamond \mathrm{pr}(x'', y''))$. The identity is $\mathrm{pr}(e, d)$, since $\mathrm{pr}(e, d) \diamond \mathrm{pr}(x, y) = \mathrm{pr}(ex, dy) = \mathrm{pr}(x, y)$, and in the same way on the other side. The inverse of $\mathrm{pr}(x, y)$ is $\mathrm{pr}(x^{-1}, y^{-1})$: both products are $\mathrm{pr}(e, d)$.
+
+  (b) Let $q(x) = q(x')$ and $q(y) = q(y')$. The scheme gives $x \sim x'$ and $y \sim y'$. A congruence respects products, so $xy \sim x'y'$, and then $q(xy) = q(x'y')$. Every member of $Q$ is a value of $q$. So $\star$ is an operation on all of $Q$.
+
+  The laws of $G$ pass to $Q$: for instance $(q(x) \star q(y)) \star q(z) = q((xy)z) = q(x(yz)) = q(x) \star (q(y) \star q(z))$. The identity is $q(e)$ and the inverse of $q(x)$ is $q(x^{-1})$, because $q(x) \star q(x^{-1}) = q(xx^{-1}) = q(e)$ and $q(x^{-1}) \star q(x) = q(e)$.
+
+  That different schemes give isomorphic groups is proved in [[cat.pairing.group-product]] and [[cat.forks.scheme-group]].
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.pairing.group-product
+- cat.forks.scheme-group
+annotations:
+  provenance:
+  - 'Written by Archē for #488.'
+requires:
+- atom: cat.pairing.scheme-laws
+  capability: apply
+  reason: "Every member of O is a code, and different pairs have different codes."
+- atom: cat.forks.scheme
+  capability: apply
+  reason: "Pass between equal values of q and related elements, and use that q is surjective."
+- atom: grp.order.well-defined-operation
+  capability: apply
+  reason: "A congruence respects products in both arguments."
+- atom: grp.foundations.group
+  capability: apply
+  reason: "Use the group laws in G and H."
+solves: x.cat.pairing.groups-by-schemes
+steps:
+- id: codes
+  output: "The rule on codes is an operation and satisfies the laws entry by entry."
+- id: representatives
+  output: "The product of two members of Q does not depend on the representatives."
+- id: descend
+  output: "The laws of G hold for the values of q."
+  after:
+  - representatives
+lean:
+  path: lean/Arche/Lessons/Category/PairingSchemes.lean
+  declaration: Arche.Lessons.Category.PairingSchemes.groupsBySchemes
+  scope: "Parts (a) and (b): one operation satisfies each rule, and every such operation satisfies the group laws with the stated identity and inverses. Any universes."

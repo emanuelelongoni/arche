@@ -1,0 +1,30 @@
+id: x.cat.numbers.integers
+kind: problem
+cluster: cat-numbers
+status: draft
+body: |-
+  On pairs of natural numbers let $(m_1, n_1) \sim (m_2, n_2)$ mean that $m_1 + n_2 = m_2 + n_1$. Carry out the construction [[cat.numbers.integers]] in the category of sets, with $N = \mathbb{N}$. It gives two functions $f, g$ on pairs of pairs, the set $E$ on which they agree, and two functions $p, q \colon E \to \mathbb{N} \times \mathbb{N}$.
+
+  (a) Compute $f$ and $g$ at $((4, 1), (5, 2))$ and at $((4, 1), (1, 4))$. Which of the two lies in $E$?
+
+  (b) Why is $\sim$ the equivalence projection of $p$ and $q$?
+
+  (c) Explain why the coequaliser $I$ of $p$ and $q$ can serve as a set of integers. Which pairs stand for $0$, and which for $-2$?
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.numbers.integers
+task:
+  level: 2
+  marking: judged
+  form: explain
+annotations:
+  provenance:
+  - 'Written by Archē for #526.'
+requires:
+- atom: cat.numbers.integers
+  capability: read
+  reason: It defines f, g, E, p, q and I.
+- atom: cat.forks.generated
+  capability: read
+  reason: It defines the equivalence projection of two functions.

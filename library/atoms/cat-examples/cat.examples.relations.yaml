@@ -1,0 +1,35 @@
+id: cat.examples.relations
+kind: statement
+cluster: cat-examples
+status: draft
+body: |-
+  **Theorem (the category of relations).** For sets $A$ and $B$, let an arrow from $A$ to $B$ be a triple $(A, R, B)$, where $R \subseteq A \times B$ is a relation from $A$ to $B$. As in [[grp.order.binary-relation]], the composite of $R$ from $A$ to $B$ and $S$ from $B$ to $C$ is
+  $$S \circ R = \lbrace (a, c) : a \mathrel{R} b \text{ and } b \mathrel{S} c \text{ for some } b \in B \rbrace ,$$
+  and the identity on $A$ is $\Delta_A = \lbrace (a, a) : a \in A \rbrace$.
+
+  1. If also $T$ is a relation from $C$ to $D$, then $T \circ (S \circ R) = (T \circ S) \circ R$.
+  2. $R \circ \Delta_A = R = \Delta_B \circ R$.
+  3. So sets and relations form a category, called $\mathsf{Rel}$. Its arrows need not be functions.
+
+  *Why an arrow is a triple.* The set $R$ alone does not say where the arrow starts and ends. The empty set, for instance, is a relation from any set to any other.
+
+  *Example.* Let $A = \lbrace 1, 2 \rbrace$, $B = \lbrace p, q, r \rbrace$ and $C = \lbrace u, v \rbrace$, each with distinct elements. Let $R = \lbrace (1,p), (1,q), (2,r) \rbrace$ and $S = \lbrace (p,u), (q,u), (q,v) \rbrace$. Then $S \circ R = \lbrace (1,u), (1,v) \rbrace$. There are two ways from $1$ to $u$, through $p$ and through $q$, but the pair $(1,u)$ occurs only once. The element $2$ is related to $r$, and $r$ is related to nothing, so $2$ drops out.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- grp.order.binary-relation
+annotations:
+  provenance:
+  - 'Written by Archē for #487.'
+requires:
+- atom: grp.order.binary-relation
+  capability: read
+  reason: It defines relations, their composites and the identity relation.
+- atom: cat.products.arrows
+  capability: read
+  reason: Part 3 states the axioms of a category.
+relations:
+- relation: generalises
+  target: grp.order.eg-relation-monoid
+  reason: The associative law and the identity law proved there are the case in which all the sets are
+    the same.

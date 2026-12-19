@@ -1,0 +1,51 @@
+id: x.cat.product-examples.two-categories.solution
+kind: solution
+cluster: cat-product-examples
+status: draft
+body: |-
+  In both categories an object is built from sets, and an arrow from functions. So the first thing to try is the set of pairs, with the structure taken in each entry.
+
+  (a) Given graphs $G$ and $H$, take as vertices the pairs $(x, x')$ of vertices and as edges the pairs $(e, e')$ of edges. Let $(e, e')$ go from $(x, x')$ to $(y, y')$ if $e \colon x \to y$ and $e' \colon x' \to y'$. The projections $\pi_1$ and $\pi_2$ keep the first or the second entry of each vertex and edge. They respect sources and targets, because these are taken in each entry.
+
+  Let $\varphi \colon K \to G$ and $\psi \colon K \to H$ be homomorphisms. A homomorphism $u$ with $\pi_1 \circ u = \varphi$ and $\pi_2 \circ u = \psi$ must send a vertex $z$ to $(\varphi_V(z), \psi_V(z))$ and an edge $d$ to $(\varphi_E(d), \psi_E(d))$. So there is at most one. These formulas do give a homomorphism. If $d \colon z \to w$ in $K$, then $\varphi_E(d) \colon \varphi_V(z) \to \varphi_V(w)$ and $\psi_E(d) \colon \psi_V(z) \to \psi_V(w)$. So the pair of these two edges goes from $u_V(z)$ to $u_V(w)$. The details are in [[cat.product-examples.graphs.proof]].
+
+  (b) Given $(X, e)$ and $(Y, d)$, take the set $X \times Y$ with the function $(e \times d)(x, y) = (e(x), d(y))$. Applying it twice gives $(e(e(x)), d(d(y))) = (e(x), d(y))$, so it is idempotent. The first entry of $(e \times d)(x, y)$ is $e(x)$, so the first projection is a map to $(X, e)$. In the same way the second is a map to $(Y, d)$.
+
+  Let $j \colon (S, s) \to (X, e)$ and $k \colon (S, s) \to (Y, d)$ be maps. The only function $S \to X \times Y$ with these two components is $u(z) = (j(z), k(z))$. It is a map, because
+  $$u(s(z)) = \bigl(j(s(z)), k(s(z))\bigr) = \bigl(e(j(z)), d(k(z))\bigr) = (e \times d)(u(z)) .$$
+  The middle equality holds because $j$ and $k$ are maps. In [[cat.product-examples.idempotents.proof]] the same steps are done without elements, with the laws for arrows into a product.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.product-examples.graphs.proof
+- cat.product-examples.idempotents.proof
+solves: x.cat.product-examples.two-categories
+annotations:
+  provenance:
+  - 'Written by Archē for #498.'
+requires:
+- atom: cat.products.binary
+  capability: apply
+  reason: In each part check existence and uniqueness of the mediating arrow.
+- atom: cat.graphs.multigraph
+  capability: apply
+  reason: Part (a) checks sources and targets.
+- atom: cat.graphs.idempotent-set
+  capability: apply
+  reason: Part (b) checks idempotence and the condition for a map.
+- atom: cat.internal.pair
+  capability: apply
+  reason: In both parts a function into pairs is fixed by its two components.
+steps:
+- id: graphs
+  output: Pairs of vertices and pairs of edges give the product of two graphs.
+- id: idempotents
+  output: Pairs with the componentwise idempotent give the product in the second category.
+lean:
+  path: lean/Arche/Lessons/Category/ProductExamples.lean
+  declaration: Arche.Lessons.Category.ProductExamples.two_categories
+  scope: >-
+    Parts (a) and (b). Any two graphs and any two sets with an idempotent have a product in their category,
+    for fixed universes. The written argument is also given for factors and test objects in independent
+    universes. For graphs this is graph_pair, and for idempotents it is idempotent_pair, element by element
+    as in the solution.

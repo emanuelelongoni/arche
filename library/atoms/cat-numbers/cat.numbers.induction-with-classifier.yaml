@@ -1,0 +1,42 @@
+id: cat.numbers.induction-with-classifier
+kind: statement
+cluster: cat-numbers
+status: draft
+body: |-
+  **Theorem (induction by way of epic arrows).** Let $C$ be a category with a terminal object $1$, and let $(N, z, s)$ be a natural numbers object of $C$. Let $a \colon A \to N$, $z' \colon 1 \to A$ and $s' \colon A \to A$ be arrows with
+  $$a \circ z' = z, \qquad a \circ s' = s \circ a .$$
+
+  1. The arrow $a$ has a right inverse, so it is epic. Here $a$ need not be monic.
+  2. Suppose that $C$ has a subobject classifier and that $a$ is monic. Then $a$ is an isomorphism, so $A \cong N$.
+
+  *Read in sets.* Clause 1 says that a family of numbers that contains zero and is carried along by the successor contains every number, possibly several times. Clause 2 adds that a subobject contains each number only once.
+
+  *The setting of the book.* Smith states clause 2 for a category that is Cartesian closed and not degenerate, with all finite limits, an initial object and a subobject classifier. Of all this only the terminal object and the classifier are used here. His definition of a subobject classifier asks in addition that every corner of arrows has a pullback. Ours does not ask for this ([[cat.classifiers.classifier]]), and the proof does not need it.
+
+  *The classifier is not needed.* By the theorem [[cat.numbers.induction]], clause 2 holds without it. Here it serves the route. All that the route takes from it is that every arrow that is monic and epic is an isomorphism. So the same proof works in every balanced category ([[cat.cancel.balanced]]).
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.cancel.balanced
+- cat.classifiers.classifier
+- cat.numbers.induction
+annotations:
+  provenance:
+  - 'Written by Archē for #466.'
+requires:
+- atom: cat.recursion.nno
+  capability: read
+  reason: It defines natural numbers objects.
+- atom: cat.cancel.epi
+  capability: read
+  reason: Clause 1 says that an arrow is epic.
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: Clause 2 assumes a subobject classifier.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The conclusion of clause 2 is that an arrow is an isomorphism.
+relations:
+- relation: specialises
+  target: cat.numbers.induction
+  reason: Clause 2 is the theorem there with a classifier as a further assumption.

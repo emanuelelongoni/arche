@@ -1,0 +1,29 @@
+id: cat.cancel.monic-rules
+kind: statement
+cluster: cat-cancel
+status: draft
+body: |-
+  **Theorem (rules for monic arrows).** Let $f \colon A \to B$ and $g \colon B \to D$ be arrows of a category.
+
+  1. The identity arrow $1_A$ is monic.
+  2. If $f$ and $g$ are monic, then $g \circ f$ is monic.
+  3. If $g \circ f$ is monic, then $f$ is monic.
+
+  In clause 3 the arrow applied *first* is the monic one. Nothing is claimed about $g$.
+source:
+  path: library/evidence/smith-arrows.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #477.'
+requires:
+- atom: cat.cancel.mono
+  capability: read
+  reason: The rules are about arrows that cancel on the left.
+- atom: cat.products.arrows
+  capability: read
+  reason: The rules are about identity arrows and composites.
+relations:
+- relation: implies-in-context
+  target: cat.cancel.retraction
+  reason: If r ∘ s is an identity, clause 1 makes it monic and clause 3 makes s monic.

@@ -1,0 +1,37 @@
+id: cat.diagrams.loops
+kind: statement
+cluster: cat-diagrams
+status: draft
+body: |-
+  **Proposition (what loops and round trips would force).** Consider two other ways to say that a drawing in a category $\mathcal{C}$ commutes. Paths are directed, have at least one edge, and may visit a node several times.
+
+  - *First reading:* any two paths with the same start and the same end have equal composites.
+  - *Revised reading:* the same, except that two paths with one edge each are not compared.
+
+  The first reading asks for at least as much as the revised one. Under the revised reading, and so under both:
+
+  1. If the drawing has a loop labelled $f : A \to A$, then $f \circ f = f$.
+  2. If the drawing has edges $f : X \to Y$ and $g : Y \to X$ between two nodes, then $f \circ g \circ f = f$ and $g \circ f \circ g = g$.
+  3. If the drawing has two edges $f, g : A \to B$ between the same nodes and also a loop $1_B$ at the node $B$, then $f = g$.
+
+  Under the convention of [[cat.diagrams.commute]], none of this is forced. The drawing in 1 with one node and one loop, the drawing in 2 with two nodes and two edges, and the drawing in 3 with two nodes and three edges all commute, whatever the arrows are.
+
+  *Example.* In $\mathbf{Set}$ let $f : \mathbb{Z} \to \mathbb{Z}$ be $f(n) = n + 1$. Then $f(f(0)) = 2 \ne 1 = f(0)$. So no drawing with $f$ as a loop commutes in either of the two other readings.
+source:
+  path: library/evidence/smith-build.md
+references:
+- cat.diagrams.commute
+annotations:
+  provenance:
+  - 'Written by Archē for #484.'
+requires:
+- atom: cat.diagrams.commute
+  capability: read
+  reason: The convention that is compared with the other two readings.
+- atom: cat.diagrams.drawing
+  capability: read
+  reason: Drawings may contain loops and several edges between two nodes.
+relations:
+- relation: illuminates
+  target: cat.diagrams.commute
+  reason: It gives the reason for comparing only simple paths between different nodes.

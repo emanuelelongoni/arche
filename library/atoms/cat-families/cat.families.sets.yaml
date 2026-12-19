@@ -1,0 +1,30 @@
+id: cat.families.sets
+kind: statement
+cluster: cat-families
+status: draft
+body: |-
+  The category of sets has all small products. Let $(X_j)_{j \in J}$ be a family of sets indexed by a set $J$. The Cartesian product $\prod_{j \in J} X_j$, the set of all families $(x_j)_{j \in J}$ with $x_j \in X_j$, together with the projections $\pi_k\big((x_j)_j\big) = x_k$, is a product of the family. Functions $a_j : S \to X_j$ have the pairing
+
+  $$u(s) = (a_j(s))_{j \in J} .$$
+
+  This includes the case that some $X_j$ is empty. Then the Cartesian product is empty. For $J$ empty it has one element, the empty family.
+source:
+  path: library/evidence/smith-products.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #497.'
+requires:
+- atom: cat.families.small
+  capability: read
+  reason: "The claim concerns families indexed by a set."
+- atom: grp.order.cartesian-product
+  capability: read
+  reason: "It defines the set of families and the projections."
+- atom: cat.families.product
+  capability: read
+  reason: "It states the property to be checked."
+relations:
+- relation: generalises
+  target: cat.internal.pair
+  reason: "Ordered pairs are the case of two factors."

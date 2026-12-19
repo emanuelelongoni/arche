@@ -1,0 +1,64 @@
+id: cat.limits.universal-property
+kind: explanation
+cluster: cat-limits
+status: draft
+body: |-
+  *The common pattern.* Many objects are defined by what arrows into them, or out of them, look like. Fix a *task*: say which data a candidate has to carry. Two candidates are compared by the arrows of $C$ that carry the data of one to the data of the other. The universal candidate is the one through which every candidate factors by exactly one arrow. One says that it is defined by a *universal property*, or a universal mapping property.
+
+  | Task: an object with | Universal object | Arrows between candidates | It is |
+  |---|---|---|---|
+  | nothing more | terminal object | all arrows | terminal in $C$ |
+  | arrows to $X$ and to $Y$ | product of $X$ and $Y$ | commute with both arrows | terminal in $C/XY$ |
+  | a fork on $f$ and $g$ | equaliser of $f$ and $g$ | commute with the forks | terminal in $C_{f \parallel g}$ |
+  | legs of a cone over $D$ | limit of $D$ | commute with the legs | terminal in $\mathrm{Cone}(D)$ |
+  | nothing more | initial object | all arrows | initial in $C$ |
+  | legs of a cocone under $D$ | colimit of $D$ | commute with the legs | initial in $\mathrm{Cocone}(D)$ |
+
+  The first three rows are cases of the fourth ([[cat.limits.familiar]]). The fifth is a case of the sixth ([[cat.limits.familiar-dual]]).
+
+  *What the pattern gives.* In each row the candidates form a category, whose arrows are arrows of $C$ with the composites of $C$. The universal object is initial or terminal in this category. Such objects are unique up to exactly one isomorphism ([[cat.quotients.initial-iso]], and its dual). So this holds in every row, and the isomorphism is also one in $C$. This is why people speak of *the* product or *the* equaliser.
+
+  *What it does not give.* Existence. Two different arrows of a group, read as a category with one object, have no equaliser ([[cat.equalisers.group]]). The natural numbers with $\le$ have no terminal object. Nor does the pattern say what the object is made of. It only says how it is related to the other objects.
+
+  *The pattern is wider than the table.* A free group on a set $X$ is a group $F$ with a map $X \to F$, through which every map from $X$ to a group factors by exactly one homomorphism ([[grp.free.free-group]]). So it is initial among the groups that carry a map from $X$. But this map starts at a set and not at a group. So the definition does not describe a cocone in the category of groups. Exponentials are a second example ([[cat.limits.common-ground]]).
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.equalisers.group
+- cat.limits.common-ground
+- cat.limits.familiar
+- cat.limits.familiar-dual
+- cat.quotients.initial-iso
+- grp.free.free-group
+annotations:
+  provenance:
+  - 'Written by Archē for #500.'
+requires:
+- atom: cat.limits.cone-category
+  capability: apply
+  reason: Limits are terminal objects in a category of cones.
+- atom: cat.limits.dual
+  capability: apply
+  reason: Colimits are initial objects in a category of cocones.
+- atom: cat.limits.familiar
+  capability: apply
+  reason: The first three rows of the table are limits.
+- atom: cat.limits.familiar-dual
+  capability: apply
+  reason: Initial objects are colimits.
+- atom: cat.quotients.initial-iso
+  capability: apply
+  reason: An initial object of a category is unique up to exactly one isomorphism.
+- atom: cat.equalisers.group
+  capability: apply
+  reason: An example in which the universal object does not exist.
+- atom: grp.free.free-group
+  capability: read
+  reason: An example of the pattern in which the data are not arrows of the category.
+relations:
+- relation: illuminates
+  target: cat.products.binary
+  reason: A product is one row of the table.
+- relation: illuminates
+  target: grp.products.product-universal-property
+  reason: There the phrase is used for groups.

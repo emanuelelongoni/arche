@@ -1,0 +1,30 @@
+id: cat.cancel.integers-in-reals
+kind: statement
+cluster: cat-cancel
+status: draft
+body: |-
+  **Theorem (an injective homomorphism that cannot be undone).** Let $A$ be a subgroup of the additive group $\mathbb{R}$ that contains $\mathbb{Z}$ and also $\frac1n$ for some integer $n \ge 2$. For instance, $A = \mathbb{Q}$ or $A = \mathbb{R}$. Let $i \colon \mathbb{Z} \to A$ be the inclusion. Then $i$ is an injective homomorphism, so it is monic in the category of groups, but no homomorphism $r \colon A \to \mathbb{Z}$ satisfies $r \circ i = 1_{\mathbb{Z}}$.
+
+  So "has a left inverse" is too strong a condition to describe the injective homomorphisms. The condition that does is "monic" ([[cat.cancel.monic-groups]]).
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.cancel.monic-groups
+annotations:
+  provenance:
+  - 'Written by Archē for #479.'
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The inclusion and its possible left inverse are homomorphisms.
+- atom: cat.cancel.section
+  capability: read
+  reason: The theorem says that the inclusion has no left inverse.
+- atom: cat.cancel.mono
+  capability: read
+  reason: The inclusion is monic.
+relations:
+- relation: same-idea-as
+  target: cat.cancel.monic-splits
+  reason: The inclusion of the integers is another monic arrow without a left inverse. A third is the
+    inclusion of the multiples of n in the integers.

@@ -1,0 +1,86 @@
+id: cat.internal.groups-in-groups.proof
+kind: proof
+cluster: cat-internal
+status: draft
+body: |-
+  *Idea.* The set $G$ now carries two operations: its own product, and $\star$ coming from $m$. That $m$ is a homomorphism says that the two operations satisfy interchange. Then they have to coincide and to be commutative.
+
+  **Part 1.**
+
+  *Step 1: interchange.* In $G \times G$ we have $(x, y)(z, w) = (xz, yw)$. Apply the homomorphism $m$:
+  $$(xz) \star (yw) = m\big( (x, y)(z, w) \big) = m(x, y)\, m(z, w) = (x \star y)(z \star w) .$$
+  This is the decisive step. Everything after it is calculation with two operations on one set.
+
+  *Step 2: the units.* Forget that the arrows are homomorphisms. By [[cat.internal.set]] the functions $m, e, i$ satisfy the ordinary group laws, so $\star$ has the two-sided unit $e(\ast)$. The product of $G$ has the two-sided unit $u$. By step 1 and [[top.interchange.units-agree]] the units are equal, $e(\ast) = u$.
+
+  *Step 3: the operations.* Write each factor with a unit and use step 1 twice:
+  $$xy = (x \star u)(u \star y) = (xu) \star (uy) = x \star y ,$$
+  $$x \star y = (ux) \star (yu) = (u \star y)(x \star u) = yx .$$
+  The first line says that the operations agree. Both lines together give $xy = yx$, so $G$ is abelian.
+
+  *Step 4: the inverse.* The inverse law for $\star$ is $x \star i(x) = e(\ast)$, which now reads $x\, i(x) = u$. So $i(x) = x^{-1}$.
+
+  **Part 2.** Let $G$ be abelian.
+
+  *Step 5: the operations are homomorphisms.* For $m$ we need $(xz)(yw) = (xy)(zw)$, and this holds because $zy = yz$. For $i$ we need $(xy)^{-1} = x^{-1} y^{-1}$, and this holds because $(xy)^{-1} = y^{-1} x^{-1}$. The map $e$ from the trivial group to $u$ is a homomorphism.
+
+  *Step 6: the five equations.* The projections, the pairings and the change of brackets in these equations are homomorphisms, by [[grp.products.product-universal-property]], and they have the same formulas as in sets. The group laws of $G$ give the five equations between functions, by [[cat.internal.set]]. Homomorphisms that are equal as functions are equal. So $(G, m, e, i)$ is an internal group in Grp.
+
+  *Conclusion.* Parts 1 and 2 show that the groups that occur are the abelian ones. By part 1 the arrows $m, e, i$ have only one possible value. $\blacksquare$
+
+  *Where the hypotheses enter.* Steps 1 to 3 use that $m$ is a homomorphism and that $e(\ast)$ is a unit for $\star$. They do not use associativity of $\star$ or the arrow $i$. In step 2 there is a shortcut, because $e$ is a homomorphism too: it sends the identity $\ast$ of the trivial group to $u$. The longer way shows that interchange alone forces the units to agree.
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.internal.set
+- top.interchange.units-agree
+- grp.products.product-universal-property
+annotations:
+  provenance:
+  - 'Written by Archē for #501.'
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: "m preserves products, which is interchange. Check the same equation for m and i in part 2."
+- atom: grp.products.direct-product
+  capability: apply
+  reason: "The product of two pairs is formed entry by entry."
+- atom: cat.internal.set
+  capability: apply
+  reason: "Pass between the five equations and the ordinary group laws for the underlying functions."
+- atom: top.interchange.units-agree
+  capability: apply
+  reason: "Step 2 applies it to the product of G and the internal operation."
+- atom: grp.products.product-universal-property
+  capability: apply
+  reason: "The pairings used in the diagrams are homomorphisms given by the usual formula."
+proves: cat.internal.groups-in-groups
+steps:
+- id: interchange
+  output: "That m preserves products is the interchange law."
+- id: units
+  output: "The two operations have the same unit."
+  after:
+  - interchange
+- id: operations
+  output: "Two uses of interchange give xy = x ⋆ y = yx."
+  after:
+  - units
+- id: inverse
+  output: "The internal inverse is the inverse of G."
+  after:
+  - operations
+- id: homomorphisms
+  output: "For abelian G the product, the unit and the inversion are homomorphisms."
+- id: equations
+  output: "They satisfy the five equations, since these hold for the functions."
+  after:
+  - homomorphisms
+relations:
+- relation: uses
+  target: top.interchange.laws.proof
+  reason: "Step 3 is this argument, with rows x, u and u, y for the first line."
+lean:
+  path: lean/Arche/Lessons/Category/GroupObjects.lean
+  declaration: Arche.Lessons.Category.GroupObjects.groupsInGroups
+  scope: "Both parts for a group in any universe, the equivalence with being abelian, and uniqueness of the triple m, e, i. Arrows are homomorphisms in Mathlib's GrpCat, products are direct products. Mathlib's EckmannHilton is not used."

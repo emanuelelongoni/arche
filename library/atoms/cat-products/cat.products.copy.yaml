@@ -1,0 +1,27 @@
+id: cat.products.copy
+kind: statement
+cluster: cat-products
+status: draft
+body: |-
+  **Theorem (copies of a product are products).** Let $P$ with projections $p_1 \colon P \to X$ and $p_2 \colon P \to Y$ be a product of $X$ and $Y$ in a category. Let $P'$ with arrows $p'_1 \colon P' \to X$ and $p'_2 \colon P' \to Y$ factor through it by $o \colon P' \to P$, so that $p'_1 = p_1 \circ o$ and $p'_2 = p_2 \circ o$. If $o$ is an isomorphism, then $P'$ with $p'_1$ and $p'_2$ is also a product of $X$ and $Y$.
+
+  The pairing of $a \colon S \to X$ and $b \colon S \to Y$ for $P'$ is $o^{-1} \circ \langle a, b \rangle$.
+
+  *Example.* In sets, the product need not consist of ordered pairs $(x, y)$. The pairs $(y, x)$ with $(y, x) \mapsto x$ and $(y, x) \mapsto y$ are a product of $X$ and $Y$ as well, by the bijection $(y, x) \mapsto (x, y)$.
+source:
+  path: library/evidence/smith-limits.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #500.'
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: The statement is about binary products.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The arrow o is an isomorphism.
+relations:
+- relation: specialises
+  target: cat.limits.copy
+  reason: That theorem is for any diagram and has the converse. A product is the case of two objects without edges.

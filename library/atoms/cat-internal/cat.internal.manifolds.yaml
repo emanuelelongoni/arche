@@ -1,0 +1,43 @@
+id: cat.internal.manifolds
+kind: construction
+cluster: cat-internal
+status: draft
+body: |-
+  *Convention.* A smooth manifold of dimension $n$ is a Hausdorff, second countable space with a maximal atlas of charts onto open subsets of $\mathbb{R}^n$, whose changes of charts are smooth. Smooth means differentiable any number of times. Manifolds have finite dimension and no boundary. A map between manifolds is smooth if it is smooth when written in charts. Man is the category of smooth manifolds and smooth maps.
+
+  *Quoted facts.* We do not prove the following.
+
+  1. Identities, composites and constant maps are smooth.
+  2. The one-point space is a smooth manifold of dimension $0$.
+  3. If $M$ and $N$ are smooth manifolds, the product space $M \times N$, with the maximal atlas that contains all products of a chart of $M$ and a chart of $N$, is a smooth manifold. Its dimension is the sum of the dimensions. Both coordinate projections are smooth.
+  4. If $a : S \to M$ and $b : S \to N$ are smooth, then $s \mapsto (a(s), b(s))$ is smooth.
+
+  *Consequence.* Man has a terminal object and binary products, with the same formulas as in sets. A map to the one-point manifold is the constant map, smooth by 1, and there is no other. By 3 and 4 the function $s \mapsto (a(s), b(s))$ is an arrow with the required projections. It is the only one, because already as a function it is the only one.
+source:
+  path: library/evidence/smith-products.md
+references: []
+requires:
+- atom: cat.internal.pair
+  capability: apply
+  reason: "The formula and the uniqueness of the pairing come from sets."
+- atom: cat.products.binary
+  capability: apply
+  reason: "Check the product property for smooth maps."
+- atom: cat.products.empty
+  capability: apply
+  reason: "Check that there is exactly one arrow to the one-point manifold."
+relations:
+- relation: same-idea-as
+  target: cat.internal.spaces
+  reason: "The products of spaces are handled in the same way, with continuity in place of smoothness."
+annotations:
+  provenance:
+  - 'Written by Archē for #501.'
+  quoted:
+  - "Convention for manifolds: Hausdorff, second countable, with a maximal smooth atlas, as in the sections “Manifolds” and “Atlases” of the Wikipedia article “Differentiable manifold”, read on 19 December 2026."
+  - "Identities, composites and constants: contMDiff_id, ContMDiff.comp and contMDiff_const in the pinned Mathlib. The one-point space: IsManifold.of_discreteTopology."
+  - "Products: IsManifold.prod and ModelWithCorners.BoundarylessManifold.prod in the pinned Mathlib. Projections: contMDiff_fst and contMDiff_snd. Pairing: ContMDiff.prodMk. Mathlib’s manifolds need not be Hausdorff or second countable. Both properties pass to products of two spaces."
+lean:
+  path: lean/Arche/Lessons/Category/GroupObjects.lean
+  declaration: Arche.Lessons.Category.GroupObjects.manifolds
+  scope: "The products and the terminal object of Man. Facts 1 to 4 are taken from Mathlib. Man asks for a Hausdorff, second countable space, smooth changes of charts and no boundary. A finite-dimensional real normed space stands for the space of n-tuples, and dimension is its finrank. productDimension proves the sum of dimensions."

@@ -1,0 +1,53 @@
+id: cat.forks.image-scheme.proof
+kind: proof
+cluster: cat-forks
+status: draft
+body: |-
+  The proof [[grp.homs.first-isomorphism.proof-check-the-induced-map]] starts from the kernel and its cosets and builds a map to the image. This proof uses neither, so it shows that the image is already a quotient before anything is known about normal subgroups.
+
+  *Idea.* A scheme only has to give equal values to related elements and different values to the others. For the relation "equal values under $f$" the map $f$ does this by definition. What has to be checked is that the relation respects the multiplication.
+
+  *Step 1: $\sim$ is a congruence.* Having equal values is reflexive, symmetric and transitive, because equality is. Let $x \sim y$, so $f(x) = f(y)$, and let $z \in G$. Then
+  $$f(xz) = f(x) f(z) = f(y) f(z) = f(yz), \qquad f(zx) = f(z) f(x) = f(z) f(y) = f(zy) .$$
+  So $xz \sim yz$ and $zx \sim zy$. This is the decisive step. It uses that $f$ preserves products, and it allows us to change one factor at a time. If $x \sim x'$ and $y \sim y'$, then $xy \sim x'y \sim x'y'$.
+
+  *Step 2: the image is a scheme.* If $x \sim y$ then $q(x) = q(y)$, and conversely, since both say that $f(x) = f(y)$. Every member of $\operatorname{im} f$ is $f(x) = q(x)$ for some $x$. These are the three clauses.
+
+  *Step 3: the operation.* The image is a subgroup of $H$ ([[grp.homs.kernel-image-subgroups]]), so its members can be multiplied in it. As $f$ is a homomorphism, $q(x)\, q(y) = f(x) f(y) = f(xy) = q(xy)$. Every pair of members of the image has the form $(q(x), q(y))$. So an operation with $q(x) \star q(y) = q(xy)$ agrees with this multiplication everywhere. $\blacksquare$
+source:
+  path: library/evidence/smith-products.md
+proves: cat.forks.image-scheme
+references:
+- grp.homs.first-isomorphism.proof-check-the-induced-map
+- grp.homs.kernel-image-subgroups
+annotations:
+  provenance:
+  - 'Written by Archē for #466.'
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Rewrite f(xz) as f(x)f(z).
+- atom: cat.forks.scheme
+  capability: apply
+  reason: Check the three clauses for the image.
+- atom: grp.order.well-defined-operation
+  capability: apply
+  reason: A congruence is an equivalence relation that respects products.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image is closed under the multiplication of H.
+steps:
+- id: congruence
+  output: Elements with equal values may be exchanged in a product.
+- id: scheme
+  output: The map onto the image identifies exactly the elements with equal values.
+- id: operation
+  output: The multiplication of the image is the one that the scheme carries.
+  after:
+  - scheme
+lean:
+  path: lean/Arche/Lessons/Category/SecondProofs.lean
+  declaration: Arche.Lessons.Category.SecondProofs.imageScheme
+  scope: >-
+    Both clauses, for groups in two independent universes. Step 1 is valuesCongruence, with one factor
+    changed at a time, and step 2 is valuesScheme. Step 3 is proved in the declaration itself. No kernel subgroup, coset or quotient group occurs. The example is the lemma powersOfI.

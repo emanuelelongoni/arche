@@ -1,0 +1,29 @@
+id: x.cat.examples.composition
+kind: problem
+cluster: cat-examples
+status: draft
+body: |-
+  Three kinds of arrow are composed by a rule of their own. Check that the rule works.
+
+  (a) *Partial functions.* Let $f \colon A \rightharpoonup B$, $g \colon B \rightharpoonup C$ and $h \colon C \rightharpoonup D$ be functions that are defined on parts of $A$, $B$ and $C$. Where should $g \circ f$ be defined? Show that $h \circ (g \circ f)$ and $(h \circ g) \circ f$ are defined at the same elements and have the same values there.
+
+  (b) *Sets with a self-map.* Let $f \colon X \to X$, $g \colon Y \to Y$ and $h \colon Z \to Z$ be functions. Suppose that $j \colon X \to Y$ and $k \colon Y \to Z$ satisfy $j \circ f = g \circ j$ and $k \circ g = h \circ k$. Show that $k \circ j$ satisfies the corresponding equation. Which equation must the identity function of $X$ satisfy, and does it? Why do sets with a self-map now form a category?
+
+  (c) *Relations.* Let $R$, $S$ and $T$ be relations from $A$ to $B$, from $B$ to $C$ and from $C$ to $D$. Put $a \mathrel{(S \circ R)} c$ when there is $b \in B$ with $a \mathrel{R} b$ and $b \mathrel{S} c$. Show that $T \circ (S \circ R) = (T \circ S) \circ R$.
+source:
+  path: library/evidence/smith-examples.md
+task:
+  level: 1
+  marking: judged
+  form: prove
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #487.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The task is to verify axioms of a category.
+- atom: grp.order.binary-relation
+  capability: read
+  reason: Part (c) is about relations between different sets.

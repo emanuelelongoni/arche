@@ -1,0 +1,27 @@
+id: x.cat.families.three-factors
+kind: problem
+cluster: cat-families
+status: draft
+body: |-
+  Let $X_1, X_2, X_3$ be objects of a category. Let $O$ with $\pi_j \colon O \to X_j$ and $O'$ with $\pi_j' \colon O' \to X_j$, for $j = 1, 2, 3$, both be products of these three objects.
+
+  Prove that there is exactly one isomorphism $f \colon O \to O'$ with $\pi_j' \circ f = \pi_j$ for $j = 1, 2, 3$.
+
+  Write the argument so that the number three plays no part in it.
+source:
+  path: library/evidence/smith-points.md
+references: []
+task:
+  level: 2
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #496.'
+requires:
+- atom: cat.families.product
+  capability: read
+  reason: The statement is about products of families.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The claim is about an isomorphism.

@@ -1,0 +1,27 @@
+id: cat.numbers.predecessor
+kind: statement
+cluster: cat-numbers
+status: draft
+body: |-
+  **Theorem (the predecessor arrow).** Let $C$ be a category with a terminal object, and let $(N, z, s)$ be a natural numbers object of $C$. Suppose that $N$ has a product $N \times N$ with itself. Then there is exactly one arrow $p \colon N \to N$ with
+  $$p \circ z = z, \qquad p \circ s = 1_N .$$
+
+  In sets $p(0) = 0$ and $p(n + 1) = n$. So $p$ takes one step back, and zero counts as its own predecessor.
+
+  *Why this needs a proof.* A natural numbers object gives arrows $u$ with $u \circ s = g \circ u$. Here the value at $n + 1$ is computed from the value at $n$, and not from $n$ itself. The equation $p \circ s = 1_N$ asks for $n$ itself. The product $N \times N$ makes it possible to remember $n$ for one more step.
+
+  *What is used.* Only the one product. No exponential, no initial object and no subobject classifier occurs. The theorem also holds for a trivial natural numbers object. Without the product the conclusion can fail ([[cat.numbers.predecessor-always]]).
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.numbers.predecessor-always
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.recursion.nno
+  capability: read
+  reason: It defines natural numbers objects.
+- atom: cat.products.binary
+  capability: read
+  reason: The product N × N is a hypothesis.

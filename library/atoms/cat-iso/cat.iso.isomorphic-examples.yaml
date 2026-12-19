@@ -1,0 +1,35 @@
+id: cat.iso.isomorphic-examples
+kind: statement
+cluster: cat-iso
+status: draft
+body: |-
+  **Theorem (isomorphic objects in three categories).**
+
+  1. *Sets.* Two sets are isomorphic if and only if there is a bijection between them.
+  2. *Spaces.* Let $a < b$ and $c < d$ be real numbers. The intervals $[a, b]$ and $[c, d]$, with their usual topology, are isomorphic in the category of topological spaces. An isomorphism is
+     $$h(t) = c + \frac{d - c}{b - a}\,(t - a) .$$
+     The condition $a < b$ cannot be dropped: the one-point interval $[a, a]$ is not isomorphic to $[c, d]$ when $c < d$.
+  3. *Finite ordinals.* For $n \ge 0$ let $\mathbf{n} = \{0, 1, \dots, n - 1\}$. Take these sets as objects and all functions between them as arrows. If $\mathbf{m} \cong \mathbf{n}$ in this category, then $m = n$. So isomorphic objects are equal. A category with this property is called *skeletal*.
+
+  For groups, any two groups of order four without an element of order four are isomorphic ([[grp.zoo.v4-characterisation]]). They are the Klein four-groups.
+
+  The category in clause 3 still has isomorphisms that are not identity arrows. The function that exchanges $0$ and $1$ is one, from $\mathbf{2}$ to itself.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- grp.zoo.v4-characterisation
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Each clause says when two objects are isomorphic.
+- atom: top.limits.continuity
+  capability: read
+  reason: The arrows in clause 2 are the continuous maps.
+relations:
+- relation: contrasts-with
+  target: cat.order.antisymmetry
+  reason: In the category of a partial order isomorphic objects are equal because only identity arrows
+    are isomorphisms. Here they are equal although there are other isomorphisms.

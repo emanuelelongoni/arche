@@ -1,0 +1,36 @@
+id: cat.iso.arrows-only
+kind: definition
+cluster: cat-iso
+status: draft
+body: |-
+  **Definition (a category given by its arrows alone).** Let $M$ be a collection whose members we call *arrows*. Let a rule assign an arrow $g \circ f$ to some of the ordered pairs $(g, f)$ of arrows. For these pairs we say that $g \circ f$ *is defined*. A *unit* is an arrow $u$ such that $u \circ f = f$ whenever $u \circ f$ is defined, and $g \circ u = g$ whenever $g \circ u$ is defined.
+
+  The collection $M$ with this rule is an *arrows-only category* if the following hold.
+
+  - (M1) For all arrows $f, g, h$ these three conditions are equivalent: both $g \circ f$ and $h \circ g$ are defined; $h \circ (g \circ f)$ is defined; $(h \circ g) \circ f$ is defined.
+  - (M2) If the arrows in (M1) are defined, then $h \circ (g \circ f) = (h \circ g) \circ f$.
+  - (M3) For every arrow $f$ there are units $u$ and $v$ such that $f \circ u$ and $v \circ f$ are defined.
+
+  No objects are mentioned. The units will play their part ([[cat.iso.arrows-only-equivalent]]).
+
+  *Smallest useful example.* Let $M = \{a, b, f\}$, where exactly the composites
+  $$a \circ a = a, \qquad b \circ b = b, \qquad f \circ a = f, \qquad b \circ f = f$$
+  are defined. The units are $a$ and $b$. The arrow $f$ is not a unit, because $f \circ a = f \neq a$. Here $f \circ a$ and $b \circ f$ show (M3) for $f$. This is the category with two objects and one arrow between them, with $a$ and $b$ standing for the objects.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.iso.arrows-only-equivalent
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The statement uses the source and target of an arrow, identity arrows, composites and the laws
+    of a category.
+lean:
+  path: lean/Arche/Lessons/Category/ArrowsOnly.lean
+  declaration: Arche.Lessons.Category.ArrowsOnly.smallExample
+  scope: Only the example. The table with four composites satisfies (M1) to (M3), a and b are units and f is not.
+    The checks are finite calculations. The definition itself is the structures Partial and Laws, where a partial
+    rule is a relation with at most one value.

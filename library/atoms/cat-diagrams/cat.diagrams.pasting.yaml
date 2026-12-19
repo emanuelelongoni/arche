@@ -1,0 +1,32 @@
+id: cat.diagrams.pasting
+kind: statement
+cluster: cat-diagrams
+status: draft
+body: |-
+  **Theorem (pasting triangles and squares).** Let $\mathcal{C}$ be a category. Drawings commute in the sense of [[cat.diagrams.commute]].
+
+  1. *Two triangles.* Let $f : A \to B$, $g : B \to C$, $h : C \to D$, $u : A \to C$ and $v : B \to D$ be arrows with
+     $$g \circ f = u, \qquad h \circ g = v.$$
+     Then $h \circ u = v \circ f$. The drawing with one node for each of $A$, $B$, $C$, $D$ and these five edges commutes.
+  2. *Two squares.* Let $f : A \to B$, $g : B \to C$ run along the top, $k : D \to E$, $l : E \to F$ along the bottom, and $j : A \to D$, $c : B \to E$, $h : C \to F$ downwards. If both squares commute, that is,
+     $$c \circ f = k \circ j, \qquad h \circ g = l \circ c,$$
+     then the outer rectangle commutes: $h \circ (g \circ f) = (l \circ k) \circ j$. The drawing with six nodes and these seven edges commutes.
+  3. *The identity laws as a drawing.* For $f : A \to B$, draw two nodes labelled $A$ and two labelled $B$, joined by
+     $$A \xrightarrow{\ 1_A\ } A \xrightarrow{\ f\ } B \xrightarrow{\ 1_B\ } B.$$
+     Add an edge $f$ from the first $A$ to the first $B$, and an edge $f$ from the second $A$ to the second $B$. The two triangles that arise commute, and they say $f \circ 1_A = f$ and $1_B \circ f = f$. The whole drawing commutes, and every path in it from the first $A$ to the last $B$ has composite $f$.
+
+  In part 1, taking $u = g \circ f$ and $v = h \circ g$ gives the associative law $h \circ (g \circ f) = (h \circ g) \circ f$ as a drawing.
+source:
+  path: library/evidence/smith-build.md
+references:
+- cat.diagrams.commute
+annotations:
+  provenance:
+  - 'Written by Archē for #484.'
+requires:
+- atom: cat.diagrams.commute
+  capability: read
+  reason: To commute means that simple paths between the same two nodes have equal composites.
+- atom: cat.products.arrows
+  capability: read
+  reason: The associative law and the identity laws are what the drawings express.

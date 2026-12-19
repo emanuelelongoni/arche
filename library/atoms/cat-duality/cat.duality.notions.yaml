@@ -1,0 +1,37 @@
+id: cat.duality.notions
+kind: statement
+cluster: cat-duality
+status: draft
+body: |-
+  **Theorem (dual notions).** Let $C$ be a category. For an arrow $f \colon A \to B$ of $C$ let $f^\star \colon B \to A$ be the same arrow in $C^{op}$, as in [[cat.square.opposite]].
+
+  1. $f$ is monic in $C$ if and only if $f^\star$ is epic in $C^{op}$. Also $f$ is epic in $C$ if and only if $f^\star$ is monic in $C^{op}$.
+  2. Let $g \colon B \to A$ be an arrow of $C$. Then $g$ is a left inverse of $f$ in $C$ if and only if $g^\star$ is a right inverse of $f^\star$ in $C^{op}$. The same holds with left and right exchanged.
+  3. $f$ is an isomorphism in $C$ if and only if $f^\star$ is an isomorphism in $C^{op}$, and then $(f^\star)^{-1} = (f^{-1})^\star$. So this notion is its own dual.
+  4. An object is initial in $C$ if and only if it is terminal in $C^{op}$, and terminal in $C$ if and only if it is initial in $C^{op}$.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.square.opposite
+annotations:
+  provenance:
+  - 'Written by Archē for #478.'
+requires:
+- atom: cat.square.opposite
+  capability: read
+  reason: Every clause compares a category with its opposite.
+- atom: cat.cancel.mono
+  capability: read
+  reason: Clause 1 is about monic arrows.
+- atom: cat.cancel.epi
+  capability: read
+  reason: Clause 1 is about epic arrows.
+- atom: cat.cancel.section
+  capability: read
+  reason: Clause 2 is about one-sided inverses.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Clause 3 is about isomorphisms.
+- atom: cat.cancel.initial
+  capability: read
+  reason: Clause 4 is about initial and terminal objects.

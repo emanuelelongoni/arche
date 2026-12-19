@@ -1,0 +1,42 @@
+id: cat.examples.rings-and-boolean-algebras
+kind: statement
+cluster: cat-examples
+status: draft
+body: |-
+  **Theorem (the categories of rings and of Boolean algebras).**
+
+  1. *Rings.* Here a ring has an identity element $1$, and a ring homomorphism $f \colon R \to S$ satisfies
+     $$f(a + b) = f(a) + f(b), \qquad f(ab) = f(a) f(b), \qquad f(1) = 1 .$$
+     The identity function of a ring is a ring homomorphism, and so is the composite of two ring homomorphisms. So rings and ring homomorphisms form a concrete category $\mathsf{Ring}$.
+  2. *Boolean algebras.* Let a homomorphism $f \colon A \to B$ of Boolean algebras ([[grp.order.distributive-lattice]]) be a function that preserves meets $x \wedge y$, joins $x \vee y$, complements $x'$, the least element $0$ and the greatest element $1$. Identity functions and composites are again homomorphisms. So Boolean algebras and their homomorphisms form a concrete category $\mathsf{Bool}$.
+  3. *Complete atomic Boolean algebras.* A Boolean algebra is *complete* if every subset $S$ has a least upper bound $\bigvee S$ and a greatest lower bound $\bigwedge S$, and *atomic* if below every $x \ne 0$ there is a minimal element among those different from $0$. Between such algebras take the functions that preserve complements and satisfy
+     $$f\bigl(\textstyle\bigvee S\bigr) = \bigvee f(S), \qquad f\bigl(\textstyle\bigwedge S\bigr) = \bigwedge f(S) \qquad \text{for every subset } S .$$
+     They too contain the identities and are closed under composition. So we get a concrete category $\mathsf{CABool}$.
+
+  *Preserving $1$ is a condition of its own.* On the ring $\mathbb{Z}/6$ the map $x \mapsto 3x$ preserves sums and products, but it sends $1$ to $3$ ([[grp.homs.eg-other-structures]]). So it is not an arrow of $\mathsf{Ring}$. That it preserves $0$ and negatives does follow from the rule for sums, as for any homomorphism of groups.
+
+  *Examples.* For $n \ge 1$, sending an integer to its class modulo $n$ is an arrow $\mathbb{Z} \to \mathbb{Z}/n$ of $\mathsf{Ring}$. For any function $u \colon X \to Y$ between sets, taking preimages, $V \mapsto u^{-1}(V)$, is an arrow $\mathcal{P}(Y) \to \mathcal{P}(X)$ of $\mathsf{Bool}$. For instance, $x \in u^{-1}(Y \setminus V)$ means that $u(x) \notin V$, which is to say that $x \notin u^{-1}(V)$. Intersections, unions, $\varnothing$ and $Y$ are checked in the same way.
+
+  *The conditions in part 3 include those in part 2.* A set $S$ with two elements gives the conditions on $x \wedge y$ and $x \vee y$. The empty set has least upper bound $0$ and greatest lower bound $1$, so $S = \varnothing$ gives the conditions on $0$ and $1$.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- grp.homs.eg-other-structures
+- grp.order.distributive-lattice
+annotations:
+  provenance:
+  - 'Written by Archē for #486.'
+requires:
+- atom: grp.order.distributive-lattice
+  capability: read
+  reason: It defines Boolean algebras and shows that complements are unique.
+- atom: cat.examples.concrete
+  capability: read
+  reason: Each part asserts that a concrete category is obtained.
+relations:
+- relation: uses
+  target: cat.examples.operations
+  reason: Parts 1 and 2 are two instances of that theorem.
+- relation: illuminates
+  target: grp.homs.eg-other-structures
+  reason: There the conditions on a ring homomorphism are stated. Here such maps are composed.

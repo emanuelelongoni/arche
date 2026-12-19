@@ -1,0 +1,35 @@
+id: cat.numbers.sets
+kind: statement
+cluster: cat-numbers
+status: draft
+body: |-
+  **Theorem (natural numbers objects in sets).** Let $N$ be a set with an element $z$ and a function $s \colon N \to N$. Put $[n] = s^n(z)$ for every ordinary natural number $n$. The following are equivalent.
+
+  - (a) $(N, z, s)$ is a natural numbers object in the category of sets.
+  - (b) *No repetition and no stray members.* The elements $[0], [1], [2], \dots$ are all different, and every element of $N$ is one of them.
+  - (c) $(N, z, s)$ satisfies the Dedekind–Peano postulates ([[cat.numbers.postulates]]), with $z$ as $0$.
+
+  So the universal property contains both the freedom of the sequence and its completeness. *Existence* of arrows to other sequences excludes repetitions. *Uniqueness* excludes stray members, once there is an arrow from $N$ to the part that contains only the $[n]$.
+
+  *Example of a stray member.* Add to the ordinary numbers one element $\infty$ with $s(\infty) = \infty$. There is an arrow to every sequence object $(Y, j, g)$ for which $g$ has a fixed point, since $\infty$ can be sent there. But it is not always the only one. If $Y = \lbrace 0, 1 \rbrace$ starts at $0$ and $g$ is the identity, then all ordinary numbers go to $0$, and $\infty$ may go to $0$ or to $1$.
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.numbers.postulates
+annotations:
+  provenance:
+  - 'Written by Archē for #526.'
+requires:
+- atom: cat.recursion.nno
+  capability: read
+  reason: It defines natural numbers objects.
+- atom: cat.numbers.postulates
+  capability: read
+  reason: It lists the postulates.
+relations:
+- relation: generalises
+  target: cat.recursion.iterator
+  reason: That is the case of the ordinary numbers.
+- relation: generalises
+  target: cat.recursion.dial
+  reason: There one sequence with a repetition is excluded by one target.

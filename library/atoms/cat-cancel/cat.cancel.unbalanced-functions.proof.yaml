@@ -1,0 +1,60 @@
+id: cat.cancel.unbalanced-functions.proof
+kind: proof
+cluster: cat-cancel
+status: draft
+body: |-
+  *Idea.* An injective arrow is monic and a surjective arrow is epic ([[cat.cancel.by-underlying-function]]). So a bijective arrow is both. For an inverse arrow there is only one candidate, the inverse function ([[cat.iso.concrete]]). In clauses 1 and 3 it breaks the structure. In clause 2 the arrow is not surjective, so there is no inverse function.
+
+  *Step 1: ordered sets.* Call the arrow $j$. It is monotone, because the only relations in its source are $0 \le 0$ and $1 \le 1$. It is a bijection, so it is monic and epic. Its inverse function is not monotone. In the chain $0 \le 1$ holds, and in the other order it does not. So $j$ is not an isomorphism. Both orders are partial orders, so the argument works in both categories.
+
+  *Step 2: monoids.* The inclusion is injective, hence monic. It is epic by the witness for [[cat.cancel.epic-not-surjective]]. It misses $\frac12$, so it is not a bijection and not an isomorphism.
+
+  *Step 3: the wrapping is a continuous bijection.* Sine and cosine are continuous, so $w$ is continuous. Each point of the unit circle is $(\cos \theta, \sin \theta)$ for exactly one angle $\theta$ with $0 \le \theta < 2\pi$, that is, $\theta = 2\pi t$ for exactly one $t$ in $[0, 1)$. So $w$ is a bijection, and it is monic and epic.
+
+  *Step 4: the inverse tears the circle.* Let $t_n = 1 - \frac1n$ for $n \ge 2$. Then $w(t_n) = (\cos \frac{2\pi}{n}, -\sin \frac{2\pi}{n})$, which tends to $(1, 0) = w(0)$ as $n$ grows. If the inverse function were continuous, $t_n$ would have to tend to $0$. But $t_n \ge \frac12$ for all $n \ge 2$. So the inverse function is not continuous at $(1, 0)$, and $w$ is not an isomorphism. $\blacksquare$
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.cancel.by-underlying-function
+- cat.iso.concrete
+- cat.cancel.epic-not-surjective
+proves: cat.cancel.unbalanced-functions
+annotations:
+  provenance:
+  - 'Written by Archē for #479.'
+requires:
+- atom: cat.cancel.by-underlying-function
+  capability: apply
+  reason: Injective arrows are monic and surjective arrows are epic.
+- atom: cat.iso.concrete
+  capability: apply
+  reason: An isomorphism must be a bijection whose inverse function is an arrow.
+- atom: cat.cancel.epic-not-surjective.witness
+  capability: apply
+  reason: It shows that the inclusion of the positive integers is epic and not surjective.
+- atom: grp.order.order-preserving-map
+  capability: apply
+  reason: Compare the relations of the two orders.
+- atom: top.limits.continuity
+  capability: apply
+  reason: Test the wrapping and its inverse for continuity.
+steps:
+- id: orders
+  output: The identity function is monotone and bijective, and its inverse does not preserve 0 ≤ 1.
+- id: monoids
+  output: The inclusion is injective and epic, but misses 1/2.
+- id: wrap
+  output: w is a continuous bijection.
+- id: tear
+  output: w(1 − 1/n) tends to w(0), but 1 − 1/n does not tend to 0.
+  after:
+  - wrap
+lean:
+  path: lean/Arche/Lessons/Category/FunctionCategories.lean
+  declaration: Arche.Lessons.Category.FunctionCategories.unbalancedFunctions
+  scope: Clauses 1 to 3, with the bijections of clauses 1 and 3, and the conclusion that the categories of partial
+    orders, preorders, monoids and topological spaces are not balanced. These are the categories of the objects in
+    the lowest universe. That each arrow cancels on both sides is also proved for test objects in any universe
+    (unbalancedTests). Step 1 is unbalancedOrders, step 2 is unbalancedMonoids, step 3 is wrapBijective, where the
+    angle comes from Mathlib's argument of a complex number, and step 4 is wrapNotIso with the printed points.
+    That the category of sets is balanced is not part of it.

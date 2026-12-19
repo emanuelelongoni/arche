@@ -1,0 +1,41 @@
+id: x.cat.pairing.feed.solution
+kind: solution
+cluster: cat-pairing
+status: draft
+body: |-
+  (a) Write $s = e(r)$. The first function sends $r$ to $\langle f, g \rangle (s) = (f(s), g(s))$. The second sends $r$ to $(f(e(r)), g(e(r)))$, which is the same pair. Whether $r$ is translated once and the result used twice, or translated separately for $f$ and for $g$, makes no difference.
+
+  (b) There are no elements now, but there are projections. Following the left side by them gives
+  $$p_1 \circ \langle f, g \rangle \circ e = f \circ e, \qquad p_2 \circ \langle f, g \rangle \circ e = g \circ e .$$
+  The arrow $\langle f \circ e, g \circ e \rangle$ is by definition the only arrow $R \to X \times Y$ with these two projections. So the left side is this arrow. This is the law [[cat.pairing.precompose]].
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.pairing.precompose
+annotations:
+  provenance:
+  - 'Written by Archē for #494.'
+requires:
+- atom: cat.products.binary
+  capability: apply
+  reason: "The two projection equations and uniqueness prove (b)."
+- atom: cat.internal.pair
+  capability: apply
+  reason: "Compute both values as ordered pairs in (a)."
+- atom: cat.products.arrows
+  capability: apply
+  reason: "Regroup the composites."
+solves: x.cat.pairing.feed
+steps:
+- id: values
+  output: "Both functions send r to the pair of f(e(r)) and g(e(r))."
+- id: projections
+  output: "The composite has projections f after e and g after e."
+- id: unique
+  output: "Only the pairing of these has such projections."
+  after:
+  - projections
+lean:
+  path: lean/Arche/Lessons/Category/ProductArrows.lean
+  declaration: Arche.Lessons.Category.ProductArrows.feedSolution
+  scope: "Part (a) gives both values at an element r. Part (b) is the law in every category, by the two projections and uniqueness."

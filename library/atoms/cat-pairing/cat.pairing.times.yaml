@@ -1,0 +1,39 @@
+id: cat.pairing.times
+kind: definition
+cluster: cat-pairing
+status: draft
+body: |-
+  In any category let $(X \times Y, p_1, p_2)$ be a product of $X$ and $Y$, and $(X' \times Y', p_1', p_2')$ a product of $X'$ and $Y'$. For arrows $f : X \to X'$ and $g : Y \to Y'$ put
+
+  $$f \times g = \langle f \circ p_1,\ g \circ p_2 \rangle : X \times Y \to X' \times Y' .$$
+
+  It is the only arrow $h : X \times Y \to X' \times Y'$ with
+
+  $$p_1' \circ h = f \circ p_1 \quad \text{and} \quad p_2' \circ h = g \circ p_2 .$$
+
+  These two equations say that $f \times g$ acts as $f$ in the first component and as $g$ in the second.
+
+  *In sets*, with ordered pairs, $(f \times g)(x, y) = (f(x), g(y))$. The two equations at the input $(x, y)$ fix the two coordinates of the value.
+
+  The notation does not show which two products are used. They are part of the data.
+source:
+  path: library/evidence/smith-products.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #494.'
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: "The arrow is a pairing into the second product, made from the projections of the first."
+- atom: cat.internal.pair
+  capability: apply
+  reason: "In sets the pairing is computed coordinate by coordinate."
+relations:
+- relation: generalises
+  target: cat.recursion.reader
+  reason: "The definition of an exponential uses the case in which g is an identity arrow."
+lean:
+  path: lean/Arche/Lessons/Category/ProductArrows.lean
+  declaration: Arche.Lessons.Category.ProductArrows.times_spec
+  scope: "times is the pairing in the definition. The theorem proves the two equations and that no other arrow satisfies them. setTimes proves the formula in sets."

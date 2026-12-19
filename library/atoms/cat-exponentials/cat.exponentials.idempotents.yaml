@@ -1,0 +1,32 @@
+id: cat.exponentials.idempotents
+kind: statement
+cluster: cat-exponentials
+status: draft
+body: |-
+  **Theorem (exponentials of sets with an idempotent).** Let $(X, e)$ and $(Y, d)$ be sets with an idempotent, objects of the category $\mathsf{M}_2$ of [[cat.graphs.idempotent-set]]. Let $E$ be the set of all pairs $(p, q)$ of functions $X \to Y$ with
+  $$d \circ p = q \circ e \qquad \text{and} \qquad d \circ q = q \circ e .$$
+  Let $\varepsilon \colon E \to E$ send $(p, q)$ to $(q, q)$, and let $ev((p, q), x) = p(x)$.
+
+  1. $(E, \varepsilon)$ is an object of $\mathsf{M}_2$, and $ev$ is a map from $(E, \varepsilon) \times (X, e)$ to $(Y, d)$.
+  2. $(E, \varepsilon)$ with $ev$ is an exponential of $(Y, d)$ by $(X, e)$ in $\mathsf{M}_2$. So $\mathsf{M}_2$ has all exponentials.
+
+  *How to read a pair.* The second condition says that $q$ is a map $(X, e) \to (Y, d)$. The function $p$ need not be a map. It describes a stage before the idempotent has acted, and $q$ the stage after. The fixed elements of $E$ are the pairs $(q, q)$, so they match the maps $(X, e) \to (Y, d)$.
+
+  *Example.* Let $X = \lbrace \ast \rbrace$ with the identity. Then $p$ and $q$ are elements of $Y$ with $d(p) = q$ and $d(q) = q$. So $p$ determines $q$, and $E$ is a copy of $(Y, d)$. It would be wrong to take only the maps $X \to Y$, or the pairs $(q, q)$. This would keep only the fixed elements of $Y$.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.graphs.idempotent-set
+annotations:
+  provenance:
+  - 'Written by Archē for #506.'
+requires:
+- atom: cat.graphs.idempotent-set
+  capability: read
+  reason: It defines the category.
+- atom: cat.product-examples.idempotents
+  capability: read
+  reason: The product carries the idempotent e × d.
+- atom: cat.transpose.all
+  capability: read
+  reason: It says what an exponential is.

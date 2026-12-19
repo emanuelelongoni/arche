@@ -1,0 +1,39 @@
+id: cat.iso.equivalence-relation.proof
+kind: proof
+cluster: cat-iso
+status: draft
+body: |-
+  *Idea.* Each clause asks for one isomorphism, and [[cat.iso.closure]] provides it.
+
+  *Step 1.* The identity arrow $1_A$ is an isomorphism from $A$ to $A$.
+
+  *Step 2.* Let $f \colon A \to B$ be an isomorphism. Then $f^{-1} \colon B \to A$ is one.
+
+  *Step 3.* Let $f \colon A \to B$ and $g \colon B \to D$ be isomorphisms. Then $g \circ f \colon A \to D$ is one. $\blacksquare$
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.iso.closure
+proves: cat.iso.equivalence-relation
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.iso.closure
+  capability: apply
+  reason: Each of its three clauses gives one property of the relation.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: One isomorphism is enough for two objects to be isomorphic.
+steps:
+- id: reflexive
+  output: 1_A shows A ≅ A.
+- id: symmetric
+  output: f⁻¹ shows B ≅ A.
+- id: transitive
+  output: g ∘ f shows A ≅ D.
+lean:
+  path: lean/Arche/Lessons/Category/IsomorphismRules.lean
+  declaration: Arche.Lessons.Category.IsomorphismRules.equivalenceRelation
+  scope: The three clauses for any objects of any category, where isomorphic means that Mathlib's type of isomorphisms
+    between them is not empty. Each clause uses the matching step of the closure proof.

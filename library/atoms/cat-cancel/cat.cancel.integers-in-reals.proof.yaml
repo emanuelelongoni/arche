@@ -1,0 +1,43 @@
+id: cat.cancel.integers-in-reals.proof
+kind: proof
+cluster: cat-cancel
+status: draft
+body: |-
+  *Idea.* In $A$ the number $1$ can be divided by $n$. A homomorphism $r$ would carry this division to $\mathbb{Z}$, where it is impossible.
+
+  *Step 1: $i$ is injective and monic.* The inclusion respects sums and sends different integers to different numbers. By [[cat.cancel.by-underlying-function]] it is monic.
+
+  *Step 2: no left inverse.* Suppose that $r \circ i = 1_{\mathbb{Z}}$. Then $r(1) = 1$. Since $1$ is the sum of $n$ copies of $\frac1n$ in $A$,
+  $$n \cdot r\bigl(\tfrac1n\bigr) = r(1) = 1 .$$
+  So the integer $r(\frac1n)$ times $n$ is $1$. This is impossible because $n \ge 2$. $\blacksquare$
+
+  *Where the hypothesis enters.* Only $\frac1n \in A$ with $n \ge 2$ was used. For $A = \mathbb{Z}$ the inclusion is the identity, and it has a left inverse.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.cancel.by-underlying-function
+proves: cat.cancel.integers-in-reals
+annotations:
+  provenance:
+  - 'Written by Archē for #479.'
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: A homomorphism sends a sum of n equal terms to n times the value.
+- atom: cat.cancel.section
+  capability: apply
+  reason: Use the equation of a left inverse at 1.
+- atom: cat.cancel.by-underlying-function
+  capability: apply
+  reason: An injective homomorphism is monic.
+steps:
+- id: monic
+  output: The inclusion is injective, hence monic.
+- id: no-left-inverse
+  output: n · r(1/n) = r(1) = 1 has no solution in integers.
+lean:
+  path: lean/Arche/Lessons/Category/FunctionCategories.lean
+  declaration: Arche.Lessons.Category.FunctionCategories.integersInReals
+  scope: The whole statement for any such subgroup A of the reals, in the category of groups written additively,
+    in the lowest universe. That the inclusion cancels is also proved for a test group in any universe. The check
+    that A may be the rationals or the reals is included. The remark on A equal to the integers is not part of it.

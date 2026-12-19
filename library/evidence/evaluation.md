@@ -98,24 +98,24 @@ Peter Smith, *Introducing Category Theory*, third edition 3.4a.
 See the [map](../sources/S.p164-167.cards.json) for the edition digest,
 ordered occurrences and coordinates from the top of each physical page.
 The occurrence on 169 gives a wider claim than the binary sequence
-instance proved here. The technique on 179–180 supplied the idea
-of flipping a diagonal. The general fixed point proof remains separate.
-The lamp questions and logbook are Archē practice. All five surveys
-remain open, including diagrams, footnotes and embedded challenges.
+instance proved here. Since #506 the wider claim is proved in
+[countable sets](../atoms/cat-exponentials/cat.exponentials.countable.yaml). The technique on 179–180 supplied the idea
+of flipping a diagonal. The general proof is the [fixed point theorem](../atoms/cat-transpose/cat.transpose.fixed-point.yaml).
+The lamp questions and logbook are Archē practice. The claims and
+challenges of these pages that the [index of Chapters 1 to 26](../index/S/README.md) lists
+are held by atoms. The surveys of diagrams and footnotes are not recorded as done.
 Prefix each proposed successor below with `M020/<unit>/`.
 
 | Unit and printed pages | Opening use | Further work |
 | --- | --- | --- |
-| S.p164-167 (146–149) | §18.1(a–b) on 164–165, §18.2 Def. 72 and remarks (i–iii) on 166, §18.3(a)(1–2) on 167. | `pos/monotone` Start example (3) on 167 and finish on 168. Also preserve the two preliminary diagrams, priority note, universe warning, abstract Defs 72–73 and convention for varying readers. |
-| S.p168-171 (150–153) | §18.3(b)(7) on 169 at ℕ and two signals. | `count/arbitrary-base` Extend to all countably infinite B and Count targets with at least two elements, and the positive finite case. Carry forward (3), treat (4–6), (8–9), both routes in §18.4 including Thms 74–75 and Def. 74, and Thm 76 into 172. |
-| S.p172-175 (154–157) | No completion claimed. | `points/transpose` Finish 76. Do Thms 77–78, the dual question, the convention in Def. 75 and all three parts of Thm 79, including the challenge deferred to §44.5 and continuation on 176. |
-| S.p176-179 (158–161) | §19.5(a) on 179, set prelude and diagonal move only. | `initial/six-challenges` Preserve the end of 79 and the whole challenge of Thm 80 before splitting its six parts. Treat degeneracy, naming and Thms 81–82. Start Thm 83 here, crossing to 180. |
-| S.p180-181 (162–163) | Backlink to the diagonal in 83 on 179. | `fixed-point/interpretation` Finish the general proof with its two paths, evaluate the commentary separately and record the λ-calculus discussion in §19.6. |
+| S.p164-167 (146–149) | §18.1(a–b) on 164–165, §18.2 Def. 72 and remarks (i–iii) on 166, §18.3(a)(1–2) on 167. | `pos/monotone` Example (3), the abstract Def. 73, the universe warning and addition in two steps are covered since #505 and #506 ([list](smith-exponentials.md)). The triangle for evaluation in sets and the notation for the evaluation arrow are covered too, see [Chapter 18](../index/S/chapter-18.md). |
+| S.p168-171 (150–153) | §18.3(b)(7) on 169 at ℕ and two signals. | `count/arbitrary-base` is covered since #505, #506 and #508 ([list](smith-exponentials.md)): the general Count example, (3–6), (8–9), both routes in §18.4 and Thm 76. |
+| S.p172-175 (154–157) | No completion claimed. | `points/transpose` Thms 76–78, Def. 75 with its two conventions and all three parts of Thm 79 are covered since #505 and #507 ([list](smith-exponentials.md)). The dual notion in §18.6 is covered since #527 by [`cat.transpose.co-exponential`](../atoms/cat-transpose/cat.transpose.co-exponential.yaml). |
+| S.p176-179 (158–161) | §19.5(a) on 179, set prelude and diagonal move only. | `initial/six-challenges` is covered since #508 and #509 ([list](smith-exponentials.md)): the challenge of Thm 80 with its six parts, degeneracy, names and Thms 81–83. |
+| S.p180-181 (162–163) | Backlink to the diagonal in 83 on 179. | `fixed-point/interpretation` The proof and the commentary in §19.5 are covered since #509 ([list](smith-exponentials.md)). The λ-calculus remark in §19.6 is in [`cat.closed.lambda`](../atoms/cat-closed/cat.closed.lambda.yaml), with quoted theorems. |
 
-The next independent slice is `M020/S.p164-167/pos/monotone`.
-Verify monotonicity in both inputs, the transpose, its uniqueness
-and the pointwise order on maps. Retain the place of the question
-in example (3). Check the current frontier before claiming it.
+The slice `M020/S.p164-167/pos/monotone` is covered since #506 by
+[ordered sets](../atoms/cat-exponentials/cat.exponentials.ordered-sets.yaml).
 
 ## Reproduce
 

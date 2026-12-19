@@ -1,0 +1,57 @@
+id: cat.examples.choices-of-groups.proof
+kind: proof
+cluster: cat-examples
+status: draft
+proves: cat.examples.choices-of-groups
+body: |-
+  *Idea.* The arrows are functions, so by [[cat.examples.concrete-laws]] only two things can go wrong: an identity may be missing, or a composite may be missing.
+
+  *Step 1: identities.* Each $1_G$ is a homomorphism and a bijection. So it belongs to all three choices.
+
+  *Step 2: composites.* In 1 the only composites are $1_G \circ 1_G = 1_G$. In 3 a composite of homomorphisms is a homomorphism ([[cat.arrows.laws]]). In 2 let $f \colon G \to H$ and $g \colon H \to K$ be isomorphisms. Then $g \circ f$ is a homomorphism, and it is a bijection with inverse $f^{-1} \circ g^{-1}$. So it is an isomorphism. By [[cat.examples.concrete-laws]] each choice gives a category.
+
+  *Step 3: where there are arrows.* For 1 and 2 the claims repeat the definitions. For 3 the function that sends all of $G$ to the identity $e$ of $H$ is a homomorphism, because $e = e \cdot e$.
+
+  *Step 4: a choice that fails.* Let $G$ be a group in $\mathcal{G}$. Its identity homomorphism is an isomorphism, so it is not among the homomorphisms that are not isomorphisms. $\blacksquare$
+
+  *The example.* In the cyclic group of order $4$ some element $x$ has $x^2 \ne e$. In the Klein four-group every element has $x^2 = e$. An isomorphism would carry one property to the other group, so there is none.
+
+  If $\mathcal{G}$ is empty, all three choices give the category with no objects and no arrows.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.arrows.laws
+- cat.examples.concrete-laws
+annotations:
+  provenance:
+  - 'Written by Archē for #486.'
+requires:
+- atom: cat.examples.concrete-laws
+  capability: apply
+  reason: Steps 1 and 2 verify the two conditions from which it obtains a category.
+- atom: cat.arrows.laws
+  capability: apply
+  reason: Step 2 uses that a composite of homomorphisms is a homomorphism.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: apply
+  reason: An isomorphism is a bijective homomorphism.
+steps:
+- id: identities
+  output: Identity homomorphisms belong to all three choices.
+- id: composites
+  output: Each choice is closed under composition.
+- id: arrows
+  output: The trivial homomorphism joins any two groups.
+- id: fails
+  after:
+  - identities
+  output: The homomorphisms that are not isomorphisms lack the identities.
+lean:
+  path: lean/Arche/Lessons/Category/ConcreteCategories.lean
+  declaration: Arche.Lessons.Category.ConcreteCategories.choices_of_groups
+  scope: >-
+    Any family of groups in any universe, where an index stands for one group of the collection, so G = H is
+    equality of indices. Steps 1 and 2 are onlyId_concrete, iso_concrete, with the inverse of the composite
+    named, and hom_concrete. The last three clauses are steps 3 and 4. four_elements certifies that ℤ/4 and
+    ℤ/2 × ℤ/2 have four elements each and are not isomorphic, by the written comparison of squares. It does
+    not place them on the set {0, 1, 2, 3}.

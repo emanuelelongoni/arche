@@ -1,0 +1,40 @@
+id: cat.examples.monotone-maps
+kind: definition
+cluster: cat-examples
+status: draft
+body: |-
+  **Definition (preordered collections and monotone maps).** A *preorder* on a collection $P$ is a relation $\preccurlyeq$ on $P$ such that, for all $a, b, c$ in $P$,
+
+  - $a \preccurlyeq a$ (*reflexive*);
+  - if $a \preccurlyeq b$ and $b \preccurlyeq c$, then $a \preccurlyeq c$ (*transitive*).
+
+  Then $(P, \preccurlyeq)$ is a *preordered collection*, or a *preordered set* when $P$ is a set. A function $f \colon P \to Q$ from $(P, \preccurlyeq)$ to $(Q, \sqsubseteq)$ is *monotone* if it respects the order:
+  $$a \preccurlyeq b \quad \text{implies} \quad f(a) \sqsubseteq f(b) \qquad \text{for all } a, b \text{ in } P .$$
+
+  Nothing is asked in the other direction. A monotone function may send two unrelated elements to related ones, and it need not be injective.
+
+  If $a \preccurlyeq b \preccurlyeq a$ always forces $a = b$, a preorder is a partial order ([[grp.order.poset]]). Between partially ordered sets, the monotone functions are the order-preserving maps of [[grp.order.order-preserving-map]].
+
+  *Example.* On the integers, divisibility is a preorder. It is not a partial order, because $1$ and $-1$ divide each other. The absolute value is monotone from the integers to the natural numbers, both ordered by divisibility. Adding $1$ is not monotone for divisibility: $1$ divides $2$, but $2$ does not divide $3$.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- grp.order.order-preserving-map
+- grp.order.poset
+annotations:
+  provenance:
+  - 'Written by Archē for #486.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: A monotone map is a function with a source and a target.
+relations:
+- relation: generalises
+  target: grp.order.order-preserving-map
+  reason: The first clause of that definition is this one for partial orders.
+lean:
+  path: lean/Arche/Lessons/Category/StructuredCategories.lean
+  declaration: Arche.Lessons.Category.StructuredCategories.divisibility
+  scope: >-
+    Only the example: divisibility on the integers is reflexive and transitive, 1 and -1 divide each other,
+    the absolute value is monotone, and adding 1 is not. Mono states the definition of a monotone map.

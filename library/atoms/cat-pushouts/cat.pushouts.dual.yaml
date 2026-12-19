@@ -1,0 +1,43 @@
+id: cat.pushouts.dual
+kind: statement
+cluster: cat-pushouts
+status: draft
+body: |-
+  **Theorem (pushouts are pullbacks in the opposite category).** Let $f \colon Z \to X$ and $g \colon Z \to Y$ be arrows of a category $C$. For an arrow $h$ of $C$ let $h^\star$ be the same arrow in $C^{op}$, with its ends exchanged ([[cat.square.opposite]]).
+
+  1. *Dictionary.* Let $i \colon X \to Q$ and $j \colon Y \to Q$ be arrows with $i \circ f = j \circ g$. The following are equivalent.
+     - $Q$ with $i$ and $j$ is a pushout of $f$ and $g$ in $C$.
+     - $Q$ with $i^\star$ and $j^\star$ is a pullback of $f^\star$ and $g^\star$ in $C^{op}$.
+     - $Q$ with the three legs $i$, $j$ and $i \circ f$ is a colimit of the diagram $X \xleftarrow{f} Z \xrightarrow{g} Y$ in $C$.
+  2. *Uniqueness.* Let $(Q, i, j)$ and $(Q', i', j')$ be pushouts of $f$ and $g$. Then there is exactly one arrow $v \colon Q \to Q'$ with $v \circ i = i'$ and $v \circ j = j'$, and it is an isomorphism.
+  3. *Copies.* If $(Q, i, j)$ is a pushout of $f$ and $g$ and $o \colon Q \to Q'$ is an isomorphism, then $(Q', o \circ i, o \circ j)$ is a pushout of $f$ and $g$.
+  4. *Isomorphisms.* If $f$ is an isomorphism, then $Y$ with the legs $g \circ f^{-1} \colon X \to Y$ and $1_Y$ is a pushout of $f$ and $g$. In every pushout $(Q, i, j)$ of $f$ and $g$ the arrow $j$ is then an isomorphism.
+  5. *Epic arrows.* If $f$ is epic, then $j$ is epic in every pushout $(Q, i, j)$ of $f$ and $g$.
+  6. *A test.* The arrow $f$ is epic if and only if $X$ with the legs $1_X$ and $1_X$ is a pushout of $f$ and $f$.
+  7. *Pasting.* Let $(Q, i, j)$ be a pushout of $f$ and $g$. Let $h \colon Y \to W$, $s \colon Q \to R$ and $t \colon W \to R$ satisfy $s \circ j = t \circ h$. Then $(R, s, t)$ is a pushout of $j$ and $h$ if and only if $(R, s \circ i, t)$ is a pushout of $f$ and $h \circ g$.
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.square.opposite
+annotations:
+  provenance:
+  - 'Written by Archē for #517.'
+requires:
+- atom: cat.pushouts.pushout
+  capability: read
+  reason: All clauses are about pushouts.
+- atom: cat.pullback.corner
+  capability: read
+  reason: Clause 1 compares with pullbacks.
+- atom: cat.limits.colimit
+  capability: read
+  reason: Clause 1 compares with the colimit of a wedge.
+- atom: cat.square.opposite
+  capability: read
+  reason: Clause 1 uses the opposite category.
+- atom: cat.cancel.epi
+  capability: read
+  reason: Clauses 5 and 6 are about epic arrows.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Clauses 2 to 4 are about isomorphisms.

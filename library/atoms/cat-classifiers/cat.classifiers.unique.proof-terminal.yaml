@@ -1,0 +1,51 @@
+id: cat.classifiers.unique.proof-terminal
+kind: proof
+cluster: cat-classifiers
+status: draft
+body: |-
+  *Idea.* A subobject classifier is a terminal object of $\mathsf{Monic}(C)$ ([[cat.classifiers.terminal-monic]]). Terminal objects are unique up to one isomorphism, and an isomorphic copy of a terminal object is terminal. We only have to translate.
+
+  *Step 1: isomorphisms of $\mathsf{Monic}(C)$.* Let $(a, b) \colon m \to m'$ be an isomorphism of $\mathsf{Monic}(C)$. Composites are formed separately in $a$ and in $b$, so $a$ and $b$ are isomorphisms of $C$. Conversely, let $b \colon Y \to Y'$ be an isomorphism of $C$ and let $m \colon X \to Y$ be monic. Then $b \circ m$ is monic, and $(1_X, b)$ is an isomorphism from $m$ to $b \circ m$. To see this, note that $X$ with $m$ and $1_X$ is a pullback of $b$ and $b \circ m$: if $b \circ c = b \circ m \circ d$, then $c = m \circ d$, and $d$ is the only factor. In the same way $(1_X, b^{-1})$ is an arrow from $b \circ m$ to $m$. The two composites are pairs of identities.
+
+  *Step 2: clause 1.* Both $\top$ and $\top'$ are terminal in $\mathsf{Monic}(C)$. So there is exactly one arrow $(g, j) \colon \top \to \top'$, and it is an isomorphism, because the composites with the arrow in the other direction are the only arrows $\top \to \top$ and $\top' \to \top'$, the identities. Here $g \colon 1 \to 1'$ can only be $t$. So $j$ is an isomorphism with $j \circ \top = \top' \circ t$, and by the meaning of the arrows it is the characteristic arrow of $\top$ for $(\Omega', \top')$. Let $i$ be another isomorphism with $i \circ \top = \top' \circ t$. Then $(t, i)$ is the composite of the isomorphism $(1_1, i)$ from $\top$ to $i \circ \top = \top' \circ t$ and the arrow $(t, 1_{\Omega'})$ from $\top' \circ t$ to $\top'$. The latter is a pullback square, since $t$ is an isomorphism: if $c = \top' \circ d$, then $c = (\top' \circ t) \circ (t^{-1} \circ d)$. So $(t, i)$ is an arrow $\top \to \top'$, and $i = j$.
+
+  *Step 3: clause 2.* Let $j \colon \Omega \to \Omega'$ be an isomorphism. By step 1, $(1_1, j)$ is an isomorphism from $\top$ to $j \circ \top$. A copy of a terminal object is terminal ([[cat.terminal.closed-under-iso]]). So $j \circ \top$ is terminal in $\mathsf{Monic}(C)$, and $(\Omega', j \circ \top)$ is a subobject classifier. The only arrow from $s$ to $j \circ \top$ is the only arrow $(!_S, \chi_s)$ from $s$ to $\top$ followed by $(1_1, j)$. So its second entry is $j \circ \chi_s$.
+
+  *Step 4: clause 3.* It follows from clauses 1 and 2. If $(\Omega, u)$ is a classifier, take for $j$ the isomorphism of clause 1 from $(\Omega, \top)$ to $(\Omega, u)$. The converse is clause 2. $\blacksquare$
+
+  *Compare.* The first proof ([[cat.classifiers.unique.proof]]) pastes the two squares by hand. Here the pasting is hidden in the fact that $\mathsf{Monic}(C)$ is a category.
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.terminal-monic
+- cat.classifiers.unique.proof
+- cat.terminal.closed-under-iso
+proves: cat.classifiers.unique
+annotations:
+  provenance:
+  - 'Written by Archē for #520.'
+requires:
+- atom: cat.classifiers.terminal-monic
+  capability: apply
+  reason: A subobject classifier is a terminal object among the monic arrows.
+- atom: cat.terminal.closed-under-iso
+  capability: apply
+  reason: A copy of a terminal object is terminal.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Recognise the isomorphisms of the new category.
+lean:
+  path: lean/Arche/Lessons/Category/Classifiers.lean
+  declaration: Arche.Lessons.Category.Classifiers.uniqueTerminal
+  scope: "The same three clauses, by the terminal object of Monic(C). Step 1 is isoParts and stretched. Step 2 factors (t, i) through the copy of true, and step 3 uses that a copy of a terminal object is terminal."
+steps:
+- id: isos
+  output: Isomorphisms of monic arrows are pairs of isomorphisms, and b gives one from m to b ∘ m.
+- id: compare
+  output: Two terminal objects are related by exactly one arrow, an isomorphism.
+  after:
+  - isos
+- id: copy
+  output: A copy of a terminal object is terminal.
+  after:
+  - isos

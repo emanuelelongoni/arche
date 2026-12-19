@@ -1,0 +1,32 @@
+id: x.cat.pushouts.sets
+kind: problem
+cluster: cat-pushouts
+status: draft
+body: |-
+  Let $f \colon Z \to X$ and $g \colon Z \to Y$ be functions.
+
+  (a) On the disjoint union $(X \times \lbrace 0 \rbrace) \cup (Y \times \lbrace 1 \rbrace)$ take the smallest equivalence relation that relates $(f(z), 0)$ to $(g(z), 1)$ for every $z \in Z$. Show that the set $Q$ of classes is a pushout of $f$ and $g$. What are the legs? Where does the proof use that the relation is the smallest one?
+
+  (b) Let $Z = \lbrace 1, 2, 3 \rbrace$, $X = \lbrace p, q, r \rbrace$ and $Y = \lbrace s, t \rbrace$. Let $f(1) = p$, $f(2) = f(3) = q$, $g(1) = g(2) = s$ and $g(3) = t$. How many elements does $Q$ have?
+
+  (c) Now let $h \colon A \to B$ be a function, and let $c_1, c_2 \colon B \to C$ be the legs of a pushout of $h$ and $h$. Show that an equaliser of $c_1$ and $c_2$ is the inclusion of the image of $h$. Which factorisation of $h$ do you get?
+source:
+  path: library/evidence/smith-pullbacks.md
+references: []
+task:
+  level: 2
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #517.'
+requires:
+- atom: cat.pushouts.pushout
+  capability: read
+  reason: All parts are about pushouts.
+- atom: cat.product-examples.disjoint-union
+  capability: read
+  reason: Part (a) starts with a disjoint union.
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: Part (c) asks for an equaliser.

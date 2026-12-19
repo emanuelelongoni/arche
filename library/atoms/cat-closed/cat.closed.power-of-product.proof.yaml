@@ -1,0 +1,50 @@
+id: cat.closed.power-of-product.proof
+kind: proof
+cluster: cat-closed
+status: draft
+body: |-
+  *Idea.* An arrow into a product is a pair of arrows. An arrow into an exponential is an arrow out of a product. The two descriptions do not disturb each other.
+
+  *Step 1: what composing with $v$ does.* Let $k \colon A \to K^D \times L^D$ have the components $k_1 = q_1 \circ k$ and $k_2 = q_2 \circ k$. Note that $v^\flat = \langle q_1^\flat, q_2^\flat \rangle$, because $q_1^\flat = ev_K \circ (q_1 \times 1_D)$ and $q_2^\flat = ev_L \circ (q_2 \times 1_D)$. By the rule for a new parameter ([[cat.transpose.correspondence]], clause 3) and by [[cat.pairing.precompose]],
+  $$(v \circ k)^\flat = \langle q_1^\flat, q_2^\flat \rangle \circ (k \times 1_D) = \langle (q_1 \circ k)^\flat, (q_2 \circ k)^\flat \rangle = \langle k_1^\flat, k_2^\flat \rangle .$$
+
+  *Step 2: $v \circ u$ is the identity.* The components of $u$ are $(p_1 \circ ev)^\sharp$ and $(p_2 \circ ev)^\sharp$. By step 1,
+  $$(v \circ u)^\flat = \langle p_1 \circ ev,\ p_2 \circ ev \rangle = ev .$$
+  The last equality holds because an arrow into a product is the pairing of its components ([[cat.pairing.components]]). Since $1^\flat = ev$ as well, $v \circ u = 1$.
+
+  *Step 3: $u \circ v$ is the identity.* It is enough to compare components. By the second rule in clause 3 of [[cat.transpose.correspondence]],
+  $$q_1 \circ u \circ v = (p_1 \circ ev)^\sharp \circ v = (p_1 \circ ev \circ (v \times 1_D))^\sharp = (p_1 \circ v^\flat)^\sharp = (q_1^\flat)^\sharp = q_1 .$$
+  Here $p_1 \circ v^\flat = q_1^\flat$, since $q_1^\flat$ is the first component of $v^\flat$. In the same way $q_2 \circ u \circ v = q_2$. So $u \circ v$ has the same components as the identity, and $u \circ v = 1$. $\blacksquare$
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.pairing.components
+- cat.pairing.precompose
+- cat.transpose.correspondence
+proves: cat.closed.power-of-product
+annotations:
+  provenance:
+  - 'Written by Archē for #507.'
+requires:
+- atom: cat.transpose.correspondence
+  capability: apply
+  reason: Compare arrows by their flats, and use the rule for a new parameter.
+- atom: cat.pairing.precompose
+  capability: apply
+  reason: An arrow can be moved inside a pairing.
+- atom: cat.pairing.components
+  capability: apply
+  reason: An arrow into a product is the pairing of its components.
+steps:
+- id: compose
+  output: The flat of v ∘ k is the pair of the flats of the components.
+- id: first
+  output: v ∘ u has flat ev.
+  after:
+  - compose
+- id: second
+  output: u ∘ v has the components of the identity.
+lean:
+  path: lean/Arche/Lessons/Category/CartesianClosedLaws.lean
+  declaration: Arche.Lessons.Category.CartesianClosedLaws.powerOfProduct
+  scope: "Any category in any universes with a chosen product of every two objects. Step 1 for every arrow into the product of the two powers, and both composites of the two arrows of the statement. The formulas in sets are in setLaws, and the law for numbers is numberLaws."

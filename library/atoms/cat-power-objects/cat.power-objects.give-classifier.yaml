@@ -1,0 +1,35 @@
+id: cat.power-objects.give-classifier
+kind: statement
+cluster: cat-power-objects
+status: draft
+body: |-
+  **Theorem (the power object of $1$ is a truth-value object).** Let $C$ be a category with a terminal object $1$. Let $P1$ with $\varepsilon \colon \ni_1 \to P1 \times 1$ be a power object of $1$, and let $\pi \colon P1 \times 1 \to P1$ be the projection. Put
+  $$\top = \pi \circ \varepsilon \colon \ni_1 \; \to P1 .$$
+  Then $\ni_1$ is a terminal object, and $P1$ with $\top$ is a subobject classifier of $C$.
+
+  In particular, a category with all finite limits and all power objects has a subobject classifier.
+
+  *Little is assumed.* The definition of a power object of $1$ uses only products with $1$, and these always exist ([[cat.terminal.product-with-terminal]]). Nothing else is asked of $C$.
+
+  *In sets* the set of all subsets of $\lbrace \ast \rbrace$ has the two members $\varnothing$ and $\lbrace \ast \rbrace$. The set $\ni_1$ has one member, the pair $(\lbrace \ast \rbrace, \ast)$. So $\top$ selects $\lbrace \ast \rbrace$. The whole set is *true* and the empty subset is *false*.
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.terminal.product-with-terminal
+annotations:
+  provenance:
+  - 'Written by Archē for #524.'
+requires:
+- atom: cat.power-objects.power-object
+  capability: read
+  reason: It defines power objects.
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: The conclusion is a subobject classifier.
+- atom: cat.terminal.product-with-terminal
+  capability: read
+  reason: Products with 1 always exist.
+relations:
+- relation: same-idea-as
+  target: cat.power-objects.from-classifier
+  reason: There a classifier and exponentials give power objects. For Y = 1 the exponential is a copy of Ω.

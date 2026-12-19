@@ -1,0 +1,51 @@
+id: cat.classifiers.true-and-false.proof
+kind: proof
+cluster: cat-classifiers
+status: draft
+body: |-
+  *Idea.* The square that defines $\bot$ has the arrow $0 \to 1$ on two of its sides. So it can be read in two ways: $0 \to 1$ is a pullback of $\top$ along $\bot$, and also a pullback of $\bot$ along $\top$.
+
+  *Step 1: $\neg \circ \bot = \top$.* The square that defines $\neg$ commutes. Its upper side is the only arrow $1 \to 1$, the identity. So $\neg \circ \bot = \top \circ 1_1 = \top$.
+
+  *Step 2: $\neg \circ \top = \bot$.* Exchange the two sides of the square that defines $\bot$. It says that $0 \to 1$ arises by pulling $\bot$ back along $\top \colon 1 \to \Omega$. By definition, $\neg$ is the characteristic arrow of $\bot$. So by clause 3 of [[cat.classifiers.matching]] the characteristic arrow of $0 \to 1$ is $\neg \circ \top$. This is the decisive step. But by definition the characteristic arrow of $0 \to 1$ is $\bot$. Hence $\neg \circ \top = \bot$. This proves clause 1.
+
+  *Step 3: when the two agree.* We use condition 2 of [[cat.classifiers.test]] for the subobject $0 \to 1$, its characteristic arrow $\bot$ and the arrow $a = 1_1$. It says that $\bot \circ 1_1 = \top_1$ if and only if $1_1$ factors through $0 \to 1$. Here $\top_1 = \top \circ 1_1 = \top$. And $1_1$ factors through $0 \to 1$ as soon as there is an arrow $u \colon 1 \to 0$, because there is only one arrow $1 \to 1$. So $\bot = \top$ if and only if there is an arrow $1 \to 0$.
+
+  Let $u \colon 1 \to 0$ be an arrow. The composite $1 \to 0 \to 1$ is the only arrow $1 \to 1$, and $0 \to 1 \to 0$ is the only arrow $0 \to 0$. Both are identities, so $0 \to 1$ is an isomorphism. Conversely, the inverse of $0 \to 1$ is an arrow $1 \to 0$. This proves clause 2.
+
+  *Step 4: Cartesian closed categories.* If $C$ is Cartesian closed and $\bot = \top$, then there is an arrow $1 \to 0$ by clause 2. So $C$ is degenerate ([[cat.closed.collapse]]). This proves clause 3. $\blacksquare$
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.matching
+- cat.classifiers.test
+- cat.closed.collapse
+proves: cat.classifiers.true-and-false
+annotations:
+  provenance:
+  - 'Written by Archē for #521.'
+requires:
+- atom: cat.classifiers.matching
+  capability: apply
+  reason: Pulling a subobject back corresponds to composing its characteristic arrow.
+- atom: cat.classifiers.test
+  capability: apply
+  reason: Test the square of false with the identity of 1.
+- atom: cat.closed.collapse
+  capability: apply
+  reason: An arrow from 1 to 0 makes a Cartesian closed category degenerate.
+lean:
+  path: lean/Arche/Lessons/Category/TruthValues.lean
+  declaration: Arche.Lessons.Category.TruthValues.trueAndFalse
+  scope: "All three clauses for any category with a classifier and an initial object, and the remark that 0 → 1 is monic by itself in clause 3. Step 4 uses the certificate of cat.closed.collapse. Pointed sets, named in the statement, are certified with cat.classifiers.pointed."
+steps:
+- id: not-false
+  output: The square of negation commutes.
+- id: not-true
+  output: The arrow 0 → 1 is a pullback of ⊥ along ⊤.
+- id: agree
+  output: ⊥ = ⊤ means that the identity of 1 factors through 0.
+- id: closed
+  output: Then a Cartesian closed category collapses.
+  after:
+  - agree

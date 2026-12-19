@@ -1,0 +1,54 @@
+id: cat.examples.rings-and-boolean-algebras.proof
+kind: proof
+cluster: cat-examples
+status: draft
+proves: cat.examples.rings-and-boolean-algebras
+body: |-
+  *Idea.* In parts 1 and 2 the maps are exactly the maps that preserve a short list of operations, so a general theorem applies. In part 3 the operations act on whole subsets, and the same calculation works.
+
+  *Step 1: rings.* Take two symbols with two places, for sum and product, and one symbol with no places, for $1$. The ring homomorphisms are then the maps between rings that preserve these three operations. By [[cat.examples.operations]] the identity functions are among them, and they are closed under composition. Written out for the product, the rule for composites is
+  $$g(f(ab)) = g(f(a) f(b)) = g(f(a))\, g(f(b)),$$
+  and for the identity element it is $g(f(1)) = g(1) = 1$.
+
+  *Step 2: Boolean algebras.* Take two symbols with two places, for $\wedge$ and $\vee$, one with one place, for the complement, and two with no places, for $0$ and $1$. Again [[cat.examples.operations]] applies.
+
+  *Step 3: the complete atomic case.* Identity functions preserve every least upper bound, every greatest lower bound and every complement. Let $f \colon A \to B$ and $g \colon B \to C$ be maps as in part 3, and let $S$ be a subset of $A$. Then $f(S)$ is a subset of $B$, so the condition on $g$ can be applied to it:
+  $$g\bigl(f(\textstyle\bigvee S)\bigr) = g\bigl(\bigvee f(S)\bigr) = \bigvee g(f(S)) = \bigvee (g \circ f)(S) .$$
+  The same holds with $\bigwedge$ for $\bigvee$. Also $g(f(x')) = g(f(x)') = g(f(x))'$. So $g \circ f$ is again such a map, and the conditions of [[cat.examples.concrete]] hold. $\blacksquare$
+
+  *What was not used.* The laws of rings and of Boolean algebras, completeness and atoms only decide which structures are objects. In part 3, completeness is also needed for the conditions on $\bigvee S$ and $\bigwedge S$ to make sense.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.examples.concrete
+- cat.examples.operations
+annotations:
+  provenance:
+  - 'Written by Archē for #486.'
+requires:
+- atom: cat.examples.operations
+  capability: apply
+  reason: Steps 1 and 2 are instances of it, with three and with five symbols.
+- atom: cat.examples.concrete
+  capability: apply
+  reason: Step 3 verifies its two conditions.
+- atom: grp.order.distributive-lattice
+  capability: read
+  reason: It supplies the operations of a Boolean algebra.
+steps:
+- id: rings
+  output: Ring homomorphisms are the maps that preserve sum, product and 1.
+- id: boolean
+  output: Homomorphisms of Boolean algebras are the maps that preserve five operations.
+- id: complete
+  output: Joins and meets of subsets pass through f and then through g.
+lean:
+  path: lean/Arche/Lessons/Category/StructuredCategories.lean
+  declaration: Arche.Lessons.Category.StructuredCategories.rings_and_boolean_algebras
+  scope: >-
+    Any family of rings, not necessarily commutative, or of Boolean algebras, in every universe. Steps 1 and
+    2 are ringMap_iff and boolMap_iff, which list three and five symbols, followed by the certificate of
+    cat.examples.operations. Step 3 is image_twice, completeMap_id and completeMap_comp. There f(⋁S) = ⋁f(S)
+    is stated as: if s is the least upper bound of S, then f(s) is that of f(S). completeMap_boolMap
+    certifies that the conditions in part 3 include those in part 2, and ring_and_boolean_examples the three
+    examples.

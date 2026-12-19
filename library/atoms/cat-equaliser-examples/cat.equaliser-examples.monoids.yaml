@@ -1,0 +1,45 @@
+id: cat.equaliser-examples.monoids
+kind: statement
+cluster: cat-equaliser-examples
+status: draft
+body: |-
+  **Theorem (equalisers of monoids and of groups).** Let $f, g \colon M \to N$ be homomorphisms of monoids. Let $E = \lbrace x \in M : f(x) = g(x) \rbrace$ be the set where they agree, with inclusion $i \colon E \to M$.
+
+  1. $E$ contains the identity element of $M$ and is closed under the operation of $M$. So $E$ is a monoid with the operation of $M$, and $i$ is a homomorphism.
+  2. $(E, i)$ is an equaliser of $f$ and $g$ in the category $\mathbf{Mon}$ of monoids. So this category has all equalisers.
+  3. If $M$ and $N$ are groups, then $E$ is a subgroup of $M$, and $(E, i)$ is an equaliser of $f$ and $g$ in the category of groups. So the category of groups has all equalisers.
+
+  *Example.* Let $M$ be the monoid of all words in the letters $a$ and $b$, with concatenation. Let $f$ count the letters $a$ in a word and let $g$ count the letters $b$. Both are homomorphisms to $(\mathbb{N}, +, 0)$. The equaliser consists of the words with as many $a$ as $b$, for instance the empty word, $ab$ and $baab$.
+source:
+  path: library/evidence/smith-standard.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #503.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: "It defines forks and equalisers in any category."
+- atom: cat.equalisers.all
+  capability: read
+  reason: "The theorem concludes that a category has all equalisers."
+- atom: cat.group.monoids
+  capability: read
+  reason: "It defines homomorphisms of monoids and their category."
+- atom: cat.arrows.laws
+  capability: read
+  reason: "Clause 3 is about the category of groups."
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: "Clause 3 says that E is a subgroup."
+relations:
+- relation: same-idea-as
+  target: cat.forks.equaliser
+  reason: "The underlying set and map are the equaliser in the category of sets. New is that the operation restricts to it."
+- relation: illuminates
+  target: grp.homs.determined-on-generators
+  reason: "Its first clause says that E is a subgroup. Here E gets a universal property."
+lean:
+  path: lean/Arche/Lessons/Category/EqualiserExamples.lean
+  declaration: Arche.Lessons.Category.EqualiserExamples.monoids
+  scope: "All clauses. The agreement set is closed, and a fork from a monoid or a group in any universe factors in exactly one way. Equaliser and all equalisers are stated for the categories of monoids and of groups of one universe. The subgroup of clause 3 is built by hand. The example with words is included, with three sample words."

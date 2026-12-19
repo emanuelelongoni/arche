@@ -1,0 +1,49 @@
+id: cat.numbers.finite-ordinals
+kind: statement
+cluster: cat-numbers
+status: draft
+body: |-
+  **Theorem (everything except infinity).** Let $\mathsf{FinOrd}$ be the category of the finite ordinals $n = \lbrace 0, 1, \dots, n - 1 \rbrace$ and all functions between them, and $\mathsf{FinSet}$ the category of finite sets ([[cat.examples.finite-sets]]). Each of the two categories
+
+  1. has a limit and a colimit for every finite diagram,
+  2. has all exponentials,
+  3. has a subobject classifier, in $\mathsf{FinOrd}$ the object $2 = \lbrace 0, 1 \rbrace$ with the arrow $\top \colon 1 \to 2$ that selects $1$,
+  4. has an initial object, the empty set, and is not degenerate,
+  5. has no natural numbers object.
+
+  So clauses 1 to 4 do not force a category to contain an infinite object. Each object of $\mathsf{FinOrd}$ is finite, although there are infinitely many objects. If we want an object that behaves like the set of all natural numbers, we have to ask for it. The axiom that a natural numbers object exists is such a request, and by clause 5 it does not follow from the other assumptions.
+
+  The reason for clause 5 is general. It applies to every category in which each object has only finitely many points and some object has two ([[cat.numbers.finitely-many-points]]).
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.examples.finite-sets
+- cat.numbers.finitely-many-points
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.examples.finite-sets
+  capability: read
+  reason: It defines the two categories.
+- atom: cat.recursion.nno
+  capability: read
+  reason: It defines natural numbers objects.
+- atom: cat.complete.finitely-complete
+  capability: read
+  reason: It defines finite diagrams.
+- atom: cat.limits.limit
+  capability: read
+  reason: It defines limits.
+- atom: cat.limits.colimit
+  capability: read
+  reason: It defines colimits.
+- atom: cat.transpose.all
+  capability: read
+  reason: It defines exponentials.
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: It defines subobject classifiers.
+- atom: cat.closed.degenerate
+  capability: read
+  reason: Clause 4 says that the categories are not degenerate.

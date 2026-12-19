@@ -1,0 +1,37 @@
+id: cat.build.quotient
+kind: statement
+cluster: cat-build
+status: draft
+body: |-
+  **Definition and theorem (the quotient category).** Let $\sim$ be a congruence on a category $\mathcal{C}$. Write $[f]$ for the class of an arrow $f$.
+
+  1. If $f \sim f'$ for arrows $A \to B$ and $g \sim g'$ for arrows $B \to D$, then $g \circ f \sim g' \circ f'$.
+  2. The *quotient category* $\mathcal{C}/{\sim}$ has the objects of $\mathcal{C}$. Its arrows from $A$ to $B$ are the classes $[f]$ of arrows $f : A \to B$ of $\mathcal{C}$. Composites and identities are
+     $$[g] \circ [f] = [g \circ f], \qquad 1_A^{\,\mathcal{C}/{\sim}} = [1_A].$$
+     These rules do not depend on the arrows chosen from the classes, and they make $\mathcal{C}/{\sim}$ a category.
+  3. Sending each object to itself and each arrow $f$ to $[f]$ is a functor $Q : \mathcal{C} \to \mathcal{C}/{\sim}$. The composition in part 2 is the only one for which this holds.
+
+  *The two extremes.* If $\sim$ is equality, each class has one member, and nothing changes except that $f$ is replaced by $\lbrace f \rbrace$. If $\sim$ relates all arrows with the same ends, then $\mathcal{C}/{\sim}$ has at most one arrow from $A$ to $B$, and it has one exactly when $\mathcal{C}$ has one.
+source:
+  path: library/evidence/smith-build.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #483.'
+requires:
+- atom: cat.build.congruence
+  capability: read
+  reason: The hypothesis on the relation is defined there.
+- atom: grp.order.quotient-set
+  capability: read
+  reason: The arrows of the quotient are classes.
+- atom: cat.products.arrows
+  capability: read
+  reason: Part 2 claims the axioms of a category.
+- atom: cat.forget.functor
+  capability: read
+  reason: Part 3 claims that Q is a functor.
+relations:
+- relation: same-idea-as
+  target: grp.cosets.quotient-group
+  reason: Classes are multiplied through representatives, and the same question of choice has to be settled.

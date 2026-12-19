@@ -1,0 +1,26 @@
+id: cat.terminal.projections-epic
+kind: refuted-claim
+cluster: cat-terminal
+status: draft
+body: |-
+  **False: "every projection $p_1 \colon X \times Y \to X$ of a product is epic."** In other words: if $f \circ p_1 = g \circ p_1$ for two arrows $f, g \colon X \to X'$, then $f = g$.
+
+  *Why it is tempting.* The projection forgets the second entry of a pair. So $f \circ p_1$ and $g \circ p_1$ seem to show everything that $f$ and $g$ do.
+
+  *What is missing.* A member $x$ of $X$ is reached by $p_1$ only if there is some $y$ to form a pair $(x, y)$. If $Y$ is empty, no $x$ is reached.
+
+  *When it is true.* If there is an arrow $h \colon X \to Y$, then $p_1 \circ \langle 1_X, h \rangle = 1_X$. So $p_1$ has a right inverse, and it is epic ([[cat.cancel.loop]]). In sets there is such an $h$ whenever $Y$ has a member. In groups there always is one, the trivial homomorphism.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.cancel.loop
+annotations:
+  provenance:
+  - 'Written by Archē for #495.'
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: The statement is about products with their projections.
+- atom: cat.cancel.epi
+  capability: read
+  reason: The claim says that a certain arrow is epic.

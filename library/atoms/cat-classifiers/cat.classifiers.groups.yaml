@@ -1,0 +1,31 @@
+id: cat.classifiers.groups
+kind: statement
+cluster: cat-classifiers
+status: draft
+body: |-
+  **Theorem (groups have no subobject classifier).** Let $\mathsf{Grp}$ be the category of groups.
+
+  1. $\mathsf{Grp}$ is balanced: a homomorphism that is monic and epic is an isomorphism.
+  2. Let $\Omega$ be a group, let $1$ be a group with one element, and let $\top \colon 1 \to \Omega$ be the only homomorphism. Let $S$ be a subgroup of $G$. If some homomorphism $\chi \colon G \to \Omega$ makes the inclusion of $S$ a pullback of $\top$, then $S$ is the kernel of $\chi$. So $S$ is normal.
+  3. $\mathsf{Grp}$ has no subobject classifier.
+
+  So the converse of clause 2 of [[cat.classifiers.equaliser]] is false: a balanced category with all pullbacks need not have a subobject classifier.
+
+  *The subgroup that is in the way* is $\lbrace e, (1\,2) \rbrace$ in the symmetric group $S_3$. It is not normal.
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.equaliser
+annotations:
+  provenance:
+  - 'Written by Archē for #523.'
+requires:
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: The claim is that none exists.
+- atom: cat.cancel.balanced
+  capability: read
+  reason: It defines balanced categories.
+- atom: grp.homs.kernel-normal
+  capability: read
+  reason: It relates kernels and normal subgroups.

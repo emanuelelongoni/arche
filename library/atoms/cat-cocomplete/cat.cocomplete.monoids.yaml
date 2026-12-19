@@ -1,0 +1,42 @@
+id: cat.cocomplete.monoids
+kind: statement
+cluster: cat-cocomplete
+status: draft
+body: |-
+  **Theorem (coequalisers and coproducts of monoids).** A *congruence* on a monoid $M$ is an equivalence relation $\sim$ on $M$ such that $a \sim a'$ and $b \sim b'$ imply $ab \sim a'b'$. Then the classes form a monoid $M/{\sim}$ with $[a][b] = [ab]$, and $\pi(a) = [a]$ defines a homomorphism $\pi \colon M \to M/{\sim}$.
+
+  1. *Forcing equations.* Let $R$ be a set of pairs of elements of $M$. There is a smallest congruence $\approx$ on $M$ with $a \approx b$ for every $(a, b) \in R$. A homomorphism $k \colon M \to N$ of monoids satisfies $k(a) = k(b)$ for all $(a, b) \in R$ if and only if $k = u \circ \pi$ for a homomorphism $u \colon M/{\approx} \to N$. There is then exactly one such $u$.
+  2. *Coequalisers.* Let $f, g \colon L \to M$ be homomorphisms of monoids, and let $R$ consist of the pairs $(f(x), g(x))$ with $x \in L$. Then $\pi \colon M \to M/{\approx}$ is a coequaliser of $f$ and $g$ in the category of monoids.
+  3. *Coproducts.* Let $(M_j)_{j \in J}$ be monoids, with $J$ a set. Let $A$ be the set of all pairs $(j, m)$ with $m \in M_j$, and let $A^\ast$ be the monoid of all words in the letters from $A$, with concatenation and the empty word $\epsilon$ ([[grp.free.words-over-an-alphabet]]). Let $R$ consist of the pairs
+     $$\bigl((j, m)(j, n),\ (j, mn)\bigr), \qquad \bigl((j, 1),\ \epsilon\bigr)$$
+     for all $j$ and all $m, n \in M_j$. Then $A^\ast/{\approx}$ with the maps $i_j(m) = [(j, m)]$ is a coproduct of the family in the category of monoids.
+
+  So the category of monoids has all coequalisers, and coproducts of all families that are indexed by a set.
+
+  *Example for clause 2.* Let $f, g \colon \mathbb{N} \to \mathbb{N}$ be $f(n) = 2n$ and $g(n) = 5n$, for the monoid $(\mathbb{N}, +, 0)$. The relation $\approx$ has $2 + k \approx 5 + k$ for every $k$. Its classes are $\lbrace 0 \rbrace$, $\lbrace 1 \rbrace$, $\lbrace 2, 5, 8, \dots \rbrace$, $\lbrace 3, 6, 9, \dots \rbrace$ and $\lbrace 4, 7, 10, \dots \rbrace$. So the coequaliser has five elements. It is not a group, since the class of $1$ has no inverse.
+
+  *Clause 3 in words.* An element of the coproduct is a product of elements of the given monoids. Neighbours from the same monoid may be multiplied there, and identity elements may be dropped. Nothing else is identified.
+source:
+  path: library/evidence/smith-complete.md
+references:
+- grp.free.words-over-an-alphabet
+annotations:
+  provenance:
+  - 'Written by Archē for #516.'
+requires:
+- atom: cat.coequalisers.coequaliser
+  capability: read
+  reason: Clause 2 describes coequalisers.
+- atom: cat.families.coproduct
+  capability: read
+  reason: Clause 3 describes coproducts of families.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: Clause 3 uses words and their concatenation.
+relations:
+- relation: same-idea-as
+  target: cat.forks.coequaliser
+  reason: For sets, divide by the smallest equivalence relation. Here the relation has to respect products as well.
+- relation: same-idea-as
+  target: grp.free.free-product
+  reason: For groups the coproduct is the free product. It is also made of words.

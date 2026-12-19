@@ -1,0 +1,42 @@
+id: cat.complete.poset
+kind: statement
+cluster: cat-complete
+status: draft
+body: |-
+  **Theorem (completeness of a partial order).** Let $P$ be a partial order, read as a category with one arrow $a \to b$ when $a \le b$ and none otherwise ([[cat.order.thin]]). For a collection $S$ of elements of $P$, a *greatest lower bound* of $S$ is an element $l$ with $l \le s$ for all $s \in S$ such that $b \le l$ for every $b$ with this property.
+
+  1. Let $D$ be a diagram in $P$ and let $S$ be the collection of the objects $D_j$ that occur in it. An element $l$ is the vertex of a limit of $D$ if and only if it is a greatest lower bound of $S$. The edges play no part. For the empty diagram, $l$ has to be a greatest element of $P$.
+  2. $P$ is finitely complete if and only if it has a greatest element and any two elements have a greatest lower bound.
+  3. $P$ is complete if and only if every collection of elements of $P$ that is a set has a greatest lower bound. If $P$ itself is a set, this says that $P$ is a complete lattice ([[grp.order.complete-lattice]]).
+
+  *Examples.*
+
+  - Let $P$ have two elements $a$ and $b$, and no relation between them. It is not finitely complete. There is no product of $a$ and $b$, because no element is below both. There is no terminal object either.
+  - In the natural numbers with $\le$ the smaller of two numbers is their product. But there is no greatest number, so finite completeness fails at the empty diagram.
+  - The integers $n \le 0$ with their usual order have the greatest element $0$, and the smaller of two numbers is their greatest lower bound. So they are finitely complete. They are not complete, because the set of all of them has no lower bound.
+
+  Every partial order has all equalisers ([[cat.equalisers.equal-pair]]). So what can be missing in a partial order is a product.
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.equalisers.equal-pair
+- cat.order.thin
+- grp.order.complete-lattice
+annotations:
+  provenance:
+  - 'Written by Archē for #515.'
+requires:
+- atom: cat.order.thin
+  capability: read
+  reason: A partial order is read as a category.
+- atom: cat.complete.finitely-complete
+  capability: read
+  reason: Clause 2 is about this property.
+- atom: cat.complete.complete
+  capability: read
+  reason: Clause 3 is about this property.
+relations:
+- relation: generalises
+  target: x.cat.order.poset-limit
+  reason: Clause 1 is its second part, for diagrams without any condition on composites, and for the empty diagram
+    as well.

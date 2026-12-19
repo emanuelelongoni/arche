@@ -1,0 +1,38 @@
+id: x.cat.duality.epic-rules
+kind: problem
+cluster: cat-duality
+status: draft
+body: |-
+  In every category, a composite of two monic arrows is monic. Also, if $g \circ f$ is monic, then $f$ is monic. Use these two facts, and the language of [[cat.duality.language]].
+
+  (a) Write each fact as a sentence of the language. You may use the formula $\operatorname{Mono}(f)$ given there.
+
+  (b) Write down the duals of the two sentences.
+
+  (c) Say in words what the duals assert about epic arrows. In the second, which arrow is epic, the one applied first or the one applied last?
+
+  (d) Why are the two dual sentences true in every category?
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.duality.language
+task:
+  level: 2
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #478.'
+requires:
+- atom: cat.duality.language
+  capability: read
+  reason: Part (a) asks for sentences of this language.
+- atom: cat.duality.dual-formula
+  capability: read
+  reason: Part (b) asks for dual sentences.
+- atom: cat.cancel.mono
+  capability: read
+  reason: The two given facts are about monic arrows.
+- atom: cat.cancel.epi
+  capability: read
+  reason: Part (c) asks about epic arrows.

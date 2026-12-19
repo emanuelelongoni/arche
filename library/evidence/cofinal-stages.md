@@ -39,7 +39,7 @@ Smith, *Introducing Category Theory*, third edition 3.4a, §20.6(a),
 Definitions 83 and 84, PDF 190, printed p. 172, supplies the [two definitions](../sources/S.p190-193.cocone.json).
 Use the equations to track the direction of the mediator. In this reading
 the test cocone factors through the universal one. Both occurrences
-remain attached to M021, S.p190-193. Its wider source survey stays open.
+remain attached to M021, S.p190-193. The rest of §20.6 is in [Chapter 20](../index/S/chapter-20.md).
 Roman IV, *Field and Galois Theory* 2.0.0, [11.19](../sources/F.x11.19.json),
 PDF 215, printed p. 222, is the return question. M047 retains the prompt,
 answer, repair, [factorial exhaustion](../atoms/finite-fields/fld.finite.factorials.proof.yaml)

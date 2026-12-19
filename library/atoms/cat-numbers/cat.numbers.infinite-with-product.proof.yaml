@@ -1,0 +1,58 @@
+id: cat.numbers.infinite-with-product.proof
+kind: proof
+cluster: cat-numbers
+status: draft
+body: |-
+  The proof of the wider theorem [[cat.numbers.infinite]] cuts the sequence off and compares even with odd places. This one takes steps back instead. The reader gains a short proof in which a single arrow, the predecessor, does all the work.
+
+  *Step 1: the predecessor.* Since $N \times N$ exists, there is an arrow $p \colon N \to N$ with
+  $$p \circ z = z, \qquad p \circ s = 1_N$$
+  ([[cat.numbers.predecessor]]). So $p \circ s \circ x = x$ for every point $x$ of $N$: one step forward and one step back lead to the same place.
+
+  *Step 2: $s$ is point-injective.* Let $s \circ x = s \circ y$ for points $x$ and $y$ of $N$. Apply $p$ to both sides. This gives $x = y$.
+
+  *Step 3: $s$ misses $z$.* Suppose that $s \circ x = z$ for a point $x$. Then
+  $$x = p \circ s \circ x = p \circ z = z .$$
+  So $s \circ z = s \circ x = z$, against the assumption. Hence $s$ is not point-surjective. With step 2 this proves clause 1.
+
+  *Step 4: the numerals.* Write $[n] = s^n \circ z$. Then $p \circ [k + 1] = p \circ s \circ [k] = [k]$. Suppose that $[m] = [n]$ with $m < n$. Apply $p$ to both sides $m$ times. Each time both numbers become smaller by $1$. At the end
+  $$z = [0] = [n - m] = s \circ [n - m - 1] .$$
+  This is the decisive step: a repetition anywhere would make zero a successor. Step 3 excludes this. So the numerals are all different, which proves clause 2. $\blacksquare$
+
+  *Where the assumptions enter.* The product is used once, for the predecessor in step 1. That $s \circ z \ne z$ is used once, at the end of step 3.
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.numbers.infinite
+- cat.numbers.predecessor
+proves: cat.numbers.infinite-with-product
+annotations:
+  provenance:
+  - 'Written by Archē for #466.'
+requires:
+- atom: cat.numbers.predecessor
+  capability: apply
+  reason: If N × N exists, there is an arrow p with p ∘ z = z and p ∘ s = 1.
+- atom: cat.recursion.naturals
+  capability: apply
+  reason: Apply the predecessor m times, by induction.
+steps:
+- id: back
+  output: An arrow with p ∘ z = z and p ∘ s = 1.
+- id: injective
+  output: The predecessor cancels the successor.
+  after:
+  - back
+- id: missed
+  output: If s ∘ x = z then x = z, which is excluded.
+  after:
+  - back
+- id: different
+  output: A repetition [m] = [n] goes back to z = [n − m], a successor.
+  after:
+  - back
+  - missed
+lean:
+  path: lean/Arche/Lessons/Category/InfiniteNumbers.lean
+  declaration: Arche.Lessons.Category.InfiniteNumbers.infiniteWithProduct
+  scope: "Both clauses, for any natural numbers object with s ∘ z ≠ z and any product N × N. That 1 is terminal is not used. Step 4 is stepBack. The lemmas of the proof of cat.numbers.infinite are not used. That both assumptions hold in the setting of the book is part of NonTrivialNumbers.bookSetting."

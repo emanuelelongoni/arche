@@ -1,0 +1,29 @@
+id: x.cat.classifiers.larger-subset
+kind: problem
+cluster: cat-classifiers
+status: draft
+body: |-
+  Work in the category of sets with the classifier $\Omega = \lbrace \mathsf{yes}, \mathsf{no} \rbrace$, where $\top \colon \lbrace \ast \rbrace \to \Omega$ selects $\mathsf{yes}$. Let $S$ be a subset of $X$ with inclusion $s \colon S \to X$. For a subset $A$ of $X$ let $\chi_A \colon X \to \Omega$ have the value $\mathsf{yes}$ on $A$ and $\mathsf{no}$ outside $A$.
+
+  (a) Let $S \subseteq S' \subseteq X$. Show that the square formed by $s$, the function $S \to \lbrace \ast \rbrace$, the function $\chi_{S'}$ and $\top$ commutes.
+
+  (b) Suppose that $S'$ has a member $x$ that is not in $S$. Why is the square in (a) not a pullback? Name a set $T$ and two functions out of it that show this.
+
+  (c) For which subsets $A$ of $X$ does $\chi_A$ give a commuting square with $s$ and $\top$? For which does it give a pullback?
+source:
+  path: library/evidence/smith-classifiers.md
+references: []
+task:
+  level: 2
+  marking: judged
+  form: explain
+annotations:
+  provenance:
+  - 'Written by Archē for #520.'
+requires:
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: The square is the one of the definition.
+- atom: cat.pullback.corner
+  capability: read
+  reason: It defines pullbacks.

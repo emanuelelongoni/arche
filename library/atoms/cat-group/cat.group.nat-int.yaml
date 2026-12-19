@@ -1,0 +1,38 @@
+id: cat.group.nat-int
+kind: statement
+cluster: cat-group
+status: draft
+body: |-
+  **Theorem (the natural numbers in the integers).** In the category $\mathbf{Mon}$ of monoids and monoid homomorphisms, let $i : (\mathbb{N}, +, 0) \to (\mathbb{Z}, +, 0)$ send each natural number to itself.
+
+  1. $i$ is monic.
+  2. $i$ is epic. So a monoid homomorphism from $\mathbb{Z}$ to any monoid is fixed by its values on $\mathbb{N}$.
+  3. $i$ is not an isomorphism, since it is not surjective.
+
+  So in $\mathbf{Mon}$ an arrow can be monic and epic without being an isomorphism, and an epic arrow need not be surjective.
+source:
+  path: library/evidence/smith-build.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #481.'
+requires:
+- atom: cat.group.monoids
+  capability: read
+  reason: Monoids and their homomorphisms are the objects and arrows.
+- atom: cat.cancel.mono
+  capability: read
+  reason: Part 1 claims left cancellation.
+- atom: cat.cancel.epi
+  capability: read
+  reason: Part 2 claims right cancellation.
+- atom: cat.products.arrows
+  capability: read
+  reason: An isomorphism has a two-sided inverse.
+relations:
+- relation: illuminates
+  target: cat.cancel.balance
+  reason: A second category that is not balanced, where the arrows are functions with structure.
+- relation: contrasts-with
+  target: cat.cancel.surjective
+  reason: In Set an epic function is surjective. Among monoids this fails.

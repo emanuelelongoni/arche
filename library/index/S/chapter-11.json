@@ -1,0 +1,292 @@
+{
+  "edition": "S",
+  "chapter": "11",
+  "expected": {
+    "results": [
+      "34",
+      "35",
+      "36",
+      "37",
+      "38"
+    ],
+    "examples": [],
+    "definitions": [
+      "3-star",
+      "46"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.n11.1.cantor",
+      "kind": "example",
+      "pdf": [
+        108,
+        108
+      ],
+      "about": "$(m,n)\\mapsto((m+n)^2+3m+n)/2$ codes pairs of naturals bijectively by naturals.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.cantor"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.pairing.cantor.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n11.1.prime-powers",
+      "kind": "example",
+      "pdf": [
+        108,
+        108
+      ],
+      "about": "$(m,n)\\mapsto2^m3^n$ codes pairs injectively, and the exponents decode them.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.number-codes"
+      ]
+    },
+    {
+      "id": "S.n11.1.kuratowski",
+      "kind": "remark",
+      "pdf": [
+        109,
+        109
+      ],
+      "about": "Kuratowski pairs are one arbitrary coding among others, no better founded than pair-numbers.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.kuratowski",
+        "cat.pairing.number-codes",
+        "cat.size.graph-codes"
+      ],
+      "print": {
+        "where": "claim",
+        "fault": "edge-case",
+        "note": "Clause (ii') claims that the members of $\\{\\{m\\},\\{m,n\\}\\}$ are not members of the pair, and argues this for $m$ only. It can fail for $n$: with $n=\\{m\\}$, for example von Neumann's $m=0$, $n=1$, the number $n$ is a member of the Kuratowski set.",
+        "corrected": [
+          "cat.pairing.kuratowski"
+        ]
+      },
+      "note": "Parts 2 and 3 say exactly when an entry is a member of the code. Part 4 compares the two rules for the same pair, and the statement adds that they can agree for different pairs. The comparison with number codes is the last paragraph.",
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "cat.pairing.kuratowski.proof"
+        ],
+        "note": "The book gives a reason for the first entry only. Our proof treats both entries."
+      }
+    },
+    {
+      "id": "S.d3-star",
+      "kind": "definition",
+      "pdf": [
+        110,
+        110
+      ],
+      "about": "A pairing scheme: a pairing function and two projections that undo each other.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.scheme"
+      ]
+    },
+    {
+      "id": "S.n11.2.number-scheme",
+      "kind": "example",
+      "pdf": [
+        110,
+        110
+      ],
+      "about": "Powers of two and three, and Kuratowski pairs, satisfy the definition of a pairing scheme.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.number-codes"
+      ]
+    },
+    {
+      "id": "S.t34",
+      "kind": "result",
+      "pdf": [
+        111,
+        111
+      ],
+      "about": "In a pairing scheme different pairs have different codes, and all three functions are surjective.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.scheme-laws"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.scheme-laws.proof"
+        ]
+      },
+      "note": "Clauses 1 and 2. For sets a projection is onto only if the other factor has a member. The plural wording of the book leaves the empty case out."
+    },
+    {
+      "id": "S.t35.1",
+      "kind": "result",
+      "pdf": [
+        111,
+        111
+      ],
+      "about": "The pairing function determines the projections.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.scheme-laws"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.scheme-laws.proof"
+        ]
+      },
+      "note": "Clause 3."
+    },
+    {
+      "id": "S.t35.2",
+      "kind": "result",
+      "pdf": [
+        111,
+        111
+      ],
+      "about": "The projections determine the pairing function.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.scheme-laws"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.scheme-laws.proof"
+        ]
+      },
+      "note": "Clause 4."
+    },
+    {
+      "id": "S.t36",
+      "kind": "result",
+      "pdf": [
+        112,
+        112
+      ],
+      "about": "Two pairing schemes for the same factors are related by exactly one bijection that respects pairing.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.scheme-comparison",
+        "cat.products.comparison"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.scheme-comparison.proof"
+        ],
+        "note": "The same map. The book shows that it is injective and surjective, and we give the inverse map."
+      }
+    },
+    {
+      "id": "S.t37",
+      "kind": "result",
+      "pdf": [
+        112,
+        113
+      ],
+      "about": "If exactly one pairing function satisfies (I) for given projections, then (II) holds too.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.scheme-test"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.scheme-test.proof"
+        ],
+        "note": "The step from (c) to (a)."
+      },
+      "note": "Statement (c) implies (a)."
+    },
+    {
+      "id": "S.n11.3.unary-only",
+      "kind": "remark",
+      "pdf": [
+        113,
+        113
+      ],
+      "about": "Arrows have one source, so a binary pairing function cannot appear in a categorial definition.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.two-arguments",
+        "cat.internal.pair"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.pairing.two-arguments.proof"
+        ],
+        "note": "The book gives no argument at this place."
+      }
+    },
+    {
+      "id": "S.t38",
+      "kind": "result",
+      "pdf": [
+        113,
+        114
+      ],
+      "about": "Projections extend to a pairing scheme iff every $x,y$ have exactly one common preimage code.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.scheme-test",
+        "cat.pairing.product-of-sets"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.scheme-test.proof"
+        ],
+        "note": "The converse half is completed by rule (II)."
+      },
+      "print": {
+        "where": "proof",
+        "fault": "incomplete",
+        "note": "The converse half takes for granted that the pairing function of a scheme is the only function satisfying (I). Theorem 35 gives uniqueness only among functions that satisfy (II) too. The step is short: if $\\pi_1o=x$ and $\\pi_2o=y$, then (II) gives $o=pr(\\pi_1o,\\pi_2o)=pr(x,y)$. The theorem is correct.",
+        "corrected": [
+          "cat.pairing.scheme-test.proof"
+        ]
+      },
+      "note": "Statements (a) and (b) are equivalent."
+    },
+    {
+      "id": "S.d46",
+      "kind": "definition",
+      "pdf": [
+        114,
+        114
+      ],
+      "about": "A product of two collections, defined by two projections and exactly one code for each pair.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.product-of-sets"
+      ]
+    },
+    {
+      "id": "S.n11.3.not-by-itself",
+      "kind": "remark",
+      "pdf": [
+        113,
+        113
+      ],
+      "about": "A collection of pair-objects is not a product by itself: it depends on the projections that come with it.",
+      "status": "exact",
+      "atoms": [
+        "cat.products.size-test",
+        "cat.products.size-test.witness"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+id: x.cat.factor.sets.solution
+kind: solution
+cluster: cat-factor
+status: draft
+body: |-
+  *Part (a).* Use $m$ to give each element of $I$ a name in $B$: the name of $i$ is $m(i)$. Different elements have different names, because a monic function is injective. Which names occur? Since $e$ is epic, it is surjective. So each $i$ is $e(a)$ for some $a$, and its name is $m(e(a)) = f(a)$. Every value $f(a)$ occurs, as the name of $e(a)$. So the names are exactly the values of $f$.
+
+  The same is true for $I'$ with the names $m'(i')$. So each element of $I$ has the same name as exactly one element of $I'$, and the other way round. Let $u \colon I \to I'$ match elements with the same name. It is a bijection, and $m'(u(i)) = m(i)$ says that names are kept. So $m' \circ u = m$. The elements $e(a)$ and $e'(a)$ both have the name $f(a)$. So $u(e(a)) = e'(a)$, and $u \circ e = e'$. This is [[cat.factor.sets-unique]].
+
+  *Part (b).* Write the elements of $C \sqcup C'$ as pairs $(x, 0)$ with $x \in C$ and $(x, 1)$ with $x \in C'$. Then $j(x, t) = x$. The inclusion $m$ does not change an element. So $m \circ e = j$ leaves no choice:
+  $$e(x, t) = x ,$$
+  now read as an element of $C \cup C'$. It is surjective, since each element of the union lies in $C$ or in $C'$ and so has a copy.
+
+  It sends $(x, 0)$ and $(x, 1)$ to the same element when $x$ lies in both subsets. It identifies nothing else, because elements with the same label are sent to different elements. For $D = \lbrace 1, 2, 3, 4 \rbrace$, $C = \lbrace 1, 2 \rbrace$ and $C' = \lbrace 2, 3 \rbrace$, the disjoint union has four elements, the union has three, and $e$ glues the two copies of $2$. $\blacksquare$
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.factor.sets-unique
+solves: x.cat.factor.sets
+annotations:
+  provenance:
+  - 'Written by Archē for #482.'
+requires:
+- atom: cat.factor.sets-unique
+  capability: apply
+  reason: It is the general statement behind part (a).
+- atom: cat.cancel.surjective
+  capability: apply
+  reason: An epic function is surjective.
+- atom: cat.cancel.injective
+  capability: apply
+  reason: A monic function is injective.
+- atom: cat.factor.through-image
+  capability: apply
+  reason: Its second part is the factorisation in part (b).
+steps:
+- id: names
+  output: The names m(i) are exactly the values of f, each used once.
+- id: match
+  output: Matching equal names gives a bijection u with m′ ∘ u = m and u ∘ e = e′.
+  after:
+  - names
+- id: glue
+  output: e(x, t) = x, and e glues the two copies of each common element.
+lean:
+  path: lean/Arche/Lessons/Category/Factorisations.lean
+  declaration: Arche.Lessons.Category.Factorisations.setsSolution
+  scope: Parts (a) and (b) for sets in one arbitrary universe. matchNames is part (a), by matching names in both
+    directions. glueForced is part (b) for every function e with m ∘ e = j. glueExample computes the two sizes
+    and the glued element for the subsets {1, 2} and {2, 3}, as finite sets of natural numbers.

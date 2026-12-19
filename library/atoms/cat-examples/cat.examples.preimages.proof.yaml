@@ -1,0 +1,67 @@
+id: cat.examples.preimages.proof
+kind: proof
+cluster: cat-examples
+status: draft
+body: |-
+  *Idea.* A complete homomorphism $h$ is determined by the sets $h(\lbrace y \rbrace)$, because every subset of $Y$ is a union of one-element sets. These sets cut $X$ into disjoint pieces, one for each $y$. Such a cutting is the same thing as a function $X \to Y$.
+
+  *Step 1: the algebra of subsets.* In $\mathcal{P}(X)$ every set of subsets has its union as least upper bound and its intersection as greatest lower bound, and $\mathcal{P}(X)$ is a Boolean algebra ([[grp.order.eg-power-set-lattice]]). A non-empty set $V \subseteq X$ contains some $\lbrace x \rbrace$. So the minimal sets among the non-empty ones are the sets $\lbrace x \rbrace$, and below every $V \neq \varnothing$ there is one. This proves part 1.
+
+  *Step 2: preimages.* Let $S$ be a set of subsets of $Y$. An element $x$ lies in $u^{-1}(\bigcup S)$ if and only if $u(x) \in V$ for some $V \in S$, that is, if and only if $x$ lies in the union of the sets $u^{-1}(V)$ with $V \in S$. With "every" in place of "some" this gives the rule for intersections. For $S = \varnothing$ the two rules say $u^{-1}(\varnothing) = \varnothing$ and $u^{-1}(Y) = X$. Finally $x \in u^{-1}(Y \setminus V)$ says that $u(x) \notin V$, which is the same as $x \notin u^{-1}(V)$. This proves part 2.
+
+  *Step 3: $h$ cuts $X$ into pieces.* Let $h \colon \mathcal{P}(Y) \to \mathcal{P}(X)$ be a complete homomorphism, and put $X_y = h(\lbrace y \rbrace)$. Since $h$ preserves the join and the meet of the empty set, $h(\varnothing) = \varnothing$ and $h(Y) = X$. For $y \neq y'$
+  $$X_y \cap X_{y'} = h(\lbrace y \rbrace \cap \lbrace y' \rbrace) = h(\varnothing) = \varnothing, \qquad\text{and}\qquad \bigcup_{y \in Y} X_y = h\Bigl(\bigcup_{y \in Y} \lbrace y \rbrace\Bigr) = h(Y) = X .$$
+  So every $x \in X$ lies in $X_y$ for exactly one $y$. Call this element $u(x)$. This is the decisive step. It turns $h$ into a function $u \colon X \to Y$ with $u^{-1}(\lbrace y \rbrace) = h(\lbrace y \rbrace)$ for every $y$.
+
+  *Step 4: $h = u^{-1}$.* A set $V \subseteq Y$ is the union of the sets $\lbrace y \rbrace$ with $y \in V$. Both $h$ and $u^{-1}$ preserve this union, and they agree on the sets $\lbrace y \rbrace$. So $h(V) = u^{-1}(V)$.
+
+  *Step 5: only one function.* Suppose $h = w^{-1}$ for a function $w \colon X \to Y$. Then $x \in w^{-1}(\lbrace w(x) \rbrace) = h(\lbrace w(x) \rbrace)$ for every $x \in X$. By step 3 this means $w(x) = u(x)$. This proves part 3.
+
+  *Step 6: composites.* We have $(1_X)^{-1}(V) = V$. And $x \in (v \circ u)^{-1}(W)$ says $v(u(x)) \in W$, that is, $u(x) \in v^{-1}(W)$, that is, $x \in u^{-1}(v^{-1}(W))$. This proves part 4. $\blacksquare$
+
+  *Where completeness is used.* In steps 3 and 4 the unions run over all $y \in Y$ or all $y \in V$. If $Y$ is infinite, they can be infinite unions. If $Y$ is finite, only finite unions occur. Then the argument works for every homomorphism of Boolean algebras, and so each of these is complete.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- grp.order.eg-power-set-lattice
+proves: cat.examples.preimages
+annotations:
+  provenance:
+  - 'Written by Archē for #490.'
+requires:
+- atom: grp.order.eg-power-set-lattice
+  capability: apply
+  reason: Unions and intersections are the joins and meets of subsets.
+- atom: cat.examples.rings-and-boolean-algebras
+  capability: apply
+  reason: Part 3 says what h preserves, and its closing remark covers the empty set of elements.
+steps:
+- id: algebra
+  output: The subsets of a set form a complete atomic Boolean algebra whose atoms are the one-element sets.
+- id: preimage
+  output: Preimages preserve complements and all unions and intersections.
+- id: pieces
+  output: The sets h({y}) are disjoint and cover X, and so define a function u.
+  after:
+  - algebra
+- id: equal
+  output: h and the preimage map of u agree on one-element sets, hence on all unions of them.
+  after:
+  - preimage
+  - pieces
+- id: unique
+  output: A function with the same preimage map has the same values.
+  after:
+  - pieces
+- id: composites
+  output: Preimages along a composite are taken in the reverse order.
+lean:
+  path: lean/Arche/Lessons/Category/OppositeOfSets.lean
+  declaration: Arche.Lessons.Category.OppositeOfSets.preimages
+  scope: >-
+    Parts 1 to 4 for types X, Y and Z in any one universe, the remark on finite Y, and the case Y empty with
+    X not empty. CompleteAtomic, BoolMap and CompleteMap are the conditions of
+    cat.examples.rings-and-boolean-algebras. Mathlib supplies the Boolean algebra of subsets. Step 1 is
+    union_lub, inter_glb, atom_iff and power_completeAtomic, step 2 is pre_complete, step 3 is pieces, steps
+    4 and 5 are from_pieces. For finite Y only the join of two sets is used, in from_finite_singles.
+    preimages_count certifies the numbers 8, 4 and 9 of the example through the matching with functions.

@@ -1,0 +1,38 @@
+id: cat.pullback-laws.equalisers
+kind: statement
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  **Theorem (equalisers from pullbacks).** Let $f, g \colon X \to Y$ be parallel arrows of a category.
+
+  1. Suppose that $Y$ has a product $Y \times Y$ with itself. Let $\langle f, g \rangle \colon X \to Y \times Y$ be the pairing and $\delta_Y = \langle 1_Y, 1_Y \rangle \colon Y \to Y \times Y$ the diagonal arrow ([[cat.pairing.diagonal]]). Let $E$ with $e \colon E \to X$ and $q \colon E \to Y$ be a pullback of $\langle f, g \rangle$ and $\delta_Y$. Then $e$ is an equaliser of $f$ and $g$, and $q = f \circ e = g \circ e$.
+  2. If a category has a terminal object and a pullback for every pair of arrows with a common target, then every pair of parallel arrows in it has an equaliser.
+
+  *In sets.* The pairing sends $x$ to $(f(x), g(x))$, and the diagonal arrow has the values $(y, y)$. So a matching pair consists of an $x$ with $f(x) = g(x)$ and of this common value.
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.pairing.diagonal
+annotations:
+  provenance:
+  - 'Written by Archē for #513.'
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: The construction uses a pullback.
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: The result is an equaliser.
+- atom: cat.products.binary
+  capability: read
+  reason: The pairing goes into a product.
+- atom: cat.pairing.diagonal
+  capability: read
+  reason: One arrow of the corner is the diagonal arrow.
+- atom: cat.cancel.initial
+  capability: read
+  reason: Clause 2 assumes a terminal object.
+relations:
+- relation: same-idea-as
+  target: cat.pullback.square
+  reason: There a product and an equaliser give a pullback. Here a product and a pullback give an equaliser.

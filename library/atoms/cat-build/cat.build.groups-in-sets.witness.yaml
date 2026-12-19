@@ -1,0 +1,51 @@
+id: cat.build.groups-in-sets.witness
+kind: witness
+cluster: cat-build
+status: draft
+body: |-
+  *Idea.* One set can carry more than one group. If we keep only the set, two different objects become one, and we no longer know which arrows to choose.
+
+  *Two groups on one set.* On the set $S = \lbrace 0, 1 \rbrace$ define
+  $$x + y \pmod 2 \qquad \text{and} \qquad x \ast y = x + y + 1 \pmod 2.$$
+  The first gives the group $G$ with identity element $0$. The second gives a group $G'$ as well. It is associative, since both bracketings of $x$, $y$, $z$ give $x + y + z$ modulo $2$. Its identity element is $1$, and each element is its own inverse, since $x \ast x = 2x + 1 = 1$ modulo $2$. So $UG = UG' = S$, but $G \ne G'$.
+
+  *The arrows clash.* The identity function $1_S$ is a homomorphism from $G$ to $G$. It is not a homomorphism from $G$ to $G'$, since it sends the identity element $0$ of $G$ to $0$, which is not the identity element of $G'$. If groups counted as sets, then both questions would be about arrows from $S$ to $S$, and $1_S$ would have to be chosen and not chosen.
+
+  *If a group is coded as a set.* One may code a group as a set that contains its elements, its operation and its identity element in some order, for instance as a triple. Then $G$ and $G'$ are different sets. But a homomorphism from $G$ to $G'$ is a function from $S$ to $S$, between the sets of elements. As an arrow of $\mathbf{Set}$ it does not go from one code to the other. So its ends in $\mathbf{Set}$ are not its ends in the category of groups, and an arrow of a subcategory must keep its ends.
+
+  *What is true.* Forgetting the operation is a functor $U$ from groups to sets ([[cat.forget.underlying]]). It is not injective on objects. Between two fixed groups it loses nothing: a homomorphism $G \to H$ is determined by its function.
+source:
+  path: library/evidence/smith-build.md
+refutes: cat.build.groups-in-sets
+references:
+- cat.forget.underlying
+annotations:
+  provenance:
+  - 'Written by Archē for #483.'
+requires:
+- atom: cat.build.subcategory
+  capability: apply
+  reason: In a subcategory an arrow is chosen or not, and it keeps its ends.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Check that the second operation gives a group.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: A homomorphism sends the identity element to the identity element.
+steps:
+- id: two-groups
+  output: The set with two elements 0 and 1 carries two groups, with identity elements 0 and 1.
+- id: clash
+  output: The identity function is an arrow for one pair of groups and not for the other, with the same sets.
+  after:
+  - two-groups
+- id: codes
+  output: If groups are coded as sets, homomorphisms do not run between the codes.
+lean:
+  path: lean/Arche/Lessons/Category/BuildCategories.lean
+  declaration: Arche.Lessons.Category.BuildCategories.groupsNotInSets
+  scope: The two groups on the set with two elements, their identity elements, that they differ, and that the
+    identity function is a homomorphism for one pair and not for the other. The last clause is the negation
+    of the claim. No choice of functions between sets contains exactly the homomorphisms. functionDetermines
+    is the last paragraph. The paragraph on groups coded as sets is about the ends of an arrow and has no counterpart
+    in Lean, where every function carries its ends in its type.

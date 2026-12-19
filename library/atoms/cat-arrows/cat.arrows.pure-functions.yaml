@@ -1,0 +1,50 @@
+id: cat.arrows.pure-functions
+kind: explanation
+cluster: cat-arrows
+status: draft
+body: |-
+  **A theory of functions that does not begin with sets.** Set theory starts from membership and builds functions as sets of pairs. One can also start from functions and their composition. Smith reports that Dana Scott described category theory as such a pure theory of functions, in an article of 1980. This is a programme and not a theorem. Here is what can be said for it and what it leaves open.
+
+  *What the axioms mention.* The laws of a category speak of arrows, their sources and targets, composites and identities ([[cat.products.arrows]]). No member of an object occurs in them. Not even the objects are needed, since the identity arrows can stand for them ([[cat.iso.arrows-only]]).
+
+  *What can be recovered.* Set theory calls two functions equal if they agree at all members. In a category, parallel arrows $f$ and $g$ are equal as soon as $f \circ s = g \circ s$ for all arrows $s$ into their source ([[cat.points.all-probes]]). In the category of sets the arrows from a set with one member play the part of members, and applying a function to a member is composition ([[cat.points.sets]]). So much of what we say about members can be said about arrows.
+
+  *What the axioms do not give.* They are too weak to be a theory of functions on their own. A group read as a category has one object, and its arrows are the elements of the group ([[cat.group.one-object]]). An ordered set is a category too ([[cat.order.thin]]). Nothing in the axioms provides products, sets of functions or infinite objects. Smith adds, following Scott, that a richer kind of category is needed, and names suitable toposes as a candidate. Axioms for a category of sets go in this direction ([[cat.receipts.etcs]]).
+
+  *Why it matters here.* We prove many facts for every category, from composition alone. Such a proof does not depend on whether functions are taken to be sets of pairs ([[cat.size.graph-represents]]).
+source:
+  path: library/evidence/smith-cautions.md
+references:
+- cat.group.one-object
+- cat.iso.arrows-only
+- cat.order.thin
+- cat.points.all-probes
+- cat.points.sets
+- cat.products.arrows
+- cat.receipts.etcs
+- cat.size.graph-represents
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+  quoted:
+  - "The view of D. Scott (1980) and his reservation are reported as Smith gives them, PDF 51. Scott's article was not opened."
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: "It lists what a category consists of."
+- atom: cat.iso.arrows-only
+  capability: read
+  reason: "The objects can be dispensed with."
+- atom: cat.points.all-probes
+  capability: apply
+  reason: "Arrows are determined by composites with arrows into their source."
+- atom: cat.points.sets
+  capability: apply
+  reason: "Members of sets are arrows from a set with one member."
+- atom: cat.group.one-object
+  capability: read
+  reason: "A category whose arrows are the elements of a group."
+relations:
+- relation: illuminates
+  target: cat.size.graph-represents
+  reason: "The same question seen from the other side: a function need not be its graph."

@@ -1,0 +1,30 @@
+id: cat.duality.derivations
+kind: statement
+cluster: cat-duality
+status: draft
+body: |-
+  **Theorem (duality principle for proofs).** Use the rules of proof in [[cat.duality.derivation]]. For a list $\Gamma$ of formulas let $\Gamma^{op}$ be the list of their duals.
+
+  1. If $\Gamma \vdash_X \varphi$, then $\Gamma^{op} \vdash_X \varphi^{op}$. A derivation is obtained by dualising every formula in the given one.
+  2. Let $\varphi$ be a sentence. If $\mathrm{CT} \vdash \varphi$, then $\mathrm{CT} \vdash \varphi^{op}$. In words: if the axioms of category theory prove $\varphi$, they prove its dual.
+
+  The companion result [[cat.duality.principle]] says the same with "true in every category" in place of "provable from the axioms".
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.duality.derivation
+- cat.duality.principle
+annotations:
+  provenance:
+  - 'Written by Archē for #478.'
+requires:
+- atom: cat.duality.derivation
+  capability: read
+  reason: The theorem is about derivations by these rules.
+- atom: cat.duality.dual-formula
+  capability: read
+  reason: The statement is about the dual of a formula.
+relations:
+- relation: same-idea-as
+  target: cat.duality.principle
+  reason: One reverses the arrows in the proof, the other in the category where the claim is read.

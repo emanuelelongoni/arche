@@ -1,0 +1,36 @@
+id: cat.forks.scheme-comparison
+kind: statement
+cluster: cat-forks
+status: draft
+body: |-
+  **Theorem (two schemes for one relation).** Let $\sim$ be an equivalence relation on a set $Y$, and let $(Q, q)$ and $(Q', q')$ be schemes for quotienting $Y$ by $\sim$. There is exactly one map $f \colon Q \to Q'$ with $f \circ q = q'$, and it is a bijection.
+
+  So two schemes differ only in the names that they give to the classes, and the map $f$ translates the names. The sets $Q$ and $Q'$ need not have a member in common.
+
+  *Example.* Let $m \sim n$ mean that the integers $m$ and $n$ are both even or both odd. One scheme sends $n$ to its remainder $0$ or $1$ on division by $2$. Another sends $n$ to $(-1)^n$. The bijection sends $0$ to $1$ and $1$ to $-1$.
+source:
+  path: library/evidence/smith-products.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #466.'
+requires:
+- atom: cat.forks.scheme
+  capability: read
+  reason: Both pairs satisfy the three clauses of the definition.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: The conclusion is that f is one-to-one and onto.
+- atom: cat.quotients.triangle
+  capability: read
+  reason: The equation f ∘ q = q′ is a commuting triangle.
+relations:
+- relation: same-idea-as
+  target: cat.quotients.compare-initial
+  reason: There the two pairs are given by a universal property, as initial objects. By the scheme law the pairs with that property are the schemes. Here only the three clauses are used.
+- relation: same-idea-as
+  target: cat.pairing.scheme-comparison
+  reason: Two schemes for pairs are compared there in the same way.
+- relation: illuminates
+  target: cat.forks.scheme-group
+  reason: Part 3 there is this comparison for a congruence on a group. It adds that the bijection preserves products.

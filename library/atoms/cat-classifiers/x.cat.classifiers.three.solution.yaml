@@ -1,0 +1,64 @@
+id: x.cat.classifiers.three.solution
+kind: solution
+cluster: cat-classifiers
+status: draft
+body: |-
+  *(a)* An arrow of $\mathbf{Set}^2$ is monic exactly when both of its functions are injective, and a square is a pullback exactly when its two coordinate squares are. So for a monic $(m, n)$ the arrow $(\chi_m, \chi_n)$ works, and it is the only one, because $\chi_m$ and $\chi_n$ are the only ones in their coordinates. The details are in [[cat.classifiers.pairs]].
+
+  For the given $S$ the first function of $\chi_s$ sends $1$ and $3$ to $\mathsf{yes}$ and $2$ to $\mathsf{no}$. The second function sends $a$ and $b$ to $\mathsf{no}$.
+
+  The terminal object is $(1, 1)$. The points match its subobjects, up to equivalence, as follows.
+
+  | Point | Subobject |
+  |---|---|
+  | $(\mathsf{yes}, \mathsf{yes})$ | $(1, 1)$ |
+  | $(\mathsf{yes}, \mathsf{no})$ | $(1, \varnothing)$ |
+  | $(\mathsf{no}, \mathsf{yes})$ | $(\varnothing, 1)$ |
+  | $(\mathsf{no}, \mathsf{no})$ | $(\varnothing, \varnothing)$ |
+
+  *(b)* By [[cat.classifiers.graphs]] the vertices $1$ and $2$ go to $\mathsf{in}$ and $3$ goes to $\mathsf{out}$. The edges go to
+  $$c \mapsto \mathsf{all}, \quad d \mapsto \mathsf{both}, \quad e \mapsto \mathsf{source}, \quad f \mapsto \mathsf{target}, \quad l \mapsto \mathsf{none} .$$
+  An edge can be added without a new vertex if it is not in $S$ and both of its ends are. These are the edges with value $\mathsf{both}$. Here it is only $d$.
+
+  *(c)* We have $e(1) = 1$ and $e(5) = 1$. So $e$ maps $J$ into itself, and $J$ with the restricted function is an object of $\mathsf{M}_2$. Its inclusion is an injective arrow, hence monic. By [[cat.classifiers.idempotents]]
+  $$1, 5 \mapsto \mathsf{now}, \qquad 2 \mapsto \mathsf{next}, \qquad 3, 4 \mapsto \mathsf{never} ,$$
+  since $2 \notin J$ and $e(2) = 1 \in J$, while $e(3) = e(4) = 3 \notin J$. If $2$ went to $\mathsf{never}$, then the step after it would have to give $\psi(\mathsf{never}) = \mathsf{never}$. But $e(2) = 1$ goes to $\mathsf{now}$. So the function would not commute with the idempotents.
+
+  *(d)* Only in $\mathsf{M}_2$. There the points are $\mathsf{now}$ and $\mathsf{never}$, which are $\top$ and $\bot$. Pairs of sets have four points and graphs have three. But the truth-value object of $\mathsf{M}_2$ has three elements. So having just the points $\top$ and $\bot$ does not mean having two elements. $\blacksquare$
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.graphs
+- cat.classifiers.idempotents
+- cat.classifiers.pairs
+solves: x.cat.classifiers.three
+annotations:
+  provenance:
+  - 'Written by Archē for #522.'
+requires:
+- atom: cat.classifiers.pairs
+  capability: apply
+  reason: It gives the classifier of pairs of sets and its points.
+- atom: cat.classifiers.graphs
+  capability: apply
+  reason: It gives the classifier of graphs.
+- atom: cat.classifiers.idempotents
+  capability: apply
+  reason: It gives the classifier of sets with an idempotent.
+lean:
+  path: lean/Arche/Lessons/Category/ClassifierExamples.lean
+  declaration: Arche.Lessons.Category.ClassifierExamples.three
+  scope: "Parts (a) to (d), one conjunct each, which are threePairs, threeGraphs, threeSteps and threePoints. The numbers 1, 2, 3, ... are 0, 1, 2, ... in Lean. In (a) the table gives the characteristic arrow of each of the four pairs of subsets of a one-element set."
+steps:
+- id: pairs
+  output: One coordinate at a time.
+- id: graph
+  output: Read off the ends of each edge.
+- id: step
+  output: Look one step ahead.
+- id: compare
+  output: Count points and elements.
+  after:
+  - pairs
+  - graph
+  - step

@@ -1,0 +1,65 @@
+id: cat.iso.concrete.proof
+kind: proof
+cluster: cat-iso
+status: draft
+body: |-
+  *Idea.* A function has at most one inverse function. So there is only one candidate for the inverse arrow, and the question is whether it belongs to the category.
+
+  *Step 1: the general criterion.* Let $f$ be an isomorphism with inverse arrow $g$. As functions, $g(f(x)) = x$ for all $x$ in $|A|$ and $f(g(y)) = y$ for all $y$ in $|B|$. So $f$ is a bijection and $g$ is its inverse function, which is therefore an arrow. Conversely let $f$ be a bijection whose inverse function is an arrow $g \colon B \to A$. The functions $g \circ f$ and $f \circ g$ are the identity functions. Arrows with equal functions are equal, so $g \circ f = 1_A$ and $f \circ g = 1_B$.
+
+  *Step 2: sets.* Every function is an arrow, so the condition on the inverse function holds for every bijection.
+
+  *Step 3: groups and vector spaces.* Here the condition has to be proved. For groups this is [[cat.arrows.reversible]]. For vector spaces let $f$ be a linear bijection with inverse function $g$, let $x, y \in |B|$ and let $a, b \in k$. Since $f$ is linear,
+  $$f(a\,g(x) + b\,g(y)) = a\,f(g(x)) + b\,f(g(y)) = a x + b y .$$
+  Apply $g$ to both ends. This gives $a\,g(x) + b\,g(y) = g(ax + by)$, so $g$ is linear.
+
+  *Step 4: spaces.* The arrows are the continuous maps. So the condition of step 1 says that $f$ is a continuous bijection and that its inverse function is continuous. This is the definition of a homeomorphism. $\blacksquare$
+
+  *Why step 3 does not work for spaces.* In step 3, $f$ turns every combination in $A$ into a combination in $B$, and each element of $B$ comes from $A$. For spaces, continuity of $f$ only says which sets of $A$ must be open. It puts no condition of the opposite kind on the open sets of $B$.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.arrows.reversible
+proves: cat.iso.concrete
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.iso.category-of-functions
+  capability: apply
+  reason: Equal underlying functions give equal arrows.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Use and check the two inverse equations.
+- atom: cat.arrows.reversible
+  capability: apply
+  reason: The inverse function of a bijective homomorphism of groups is a homomorphism.
+- atom: top.infinity.embedding
+  capability: apply
+  reason: Compare with the definition of a homeomorphism.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Check that the inverse of a linear bijection respects sums and multiples.
+steps:
+- id: criterion
+  output: An arrow is an isomorphism exactly when it is a bijection whose inverse function is an arrow.
+- id: sets
+  output: In sets every function is an arrow.
+  after:
+  - criterion
+- id: algebra
+  output: For groups and vector spaces the inverse function is an arrow.
+  after:
+  - criterion
+- id: spaces
+  output: For spaces the criterion is the definition of a homeomorphism.
+  after:
+  - criterion
+lean:
+  path: lean/Arche/Lessons/Category/IsomorphismRules.lean
+  declaration: Arche.Lessons.Category.IsomorphismRules.concrete
+  scope: Clauses 1 to 4. The first conjunct is for any category whose arrows are functions, given by the structure
+    Functions, which follows cat.iso.category-of-functions. The others are for Mathlib's categories of types, of
+    groups, of modules over a field and of topological spaces, in any universe. Steps 1 to 4 are criterion, isoSets,
+    isoGroups with isoVectorSpaces, and isoSpaces. The references to other atoms in clause 4 and in the last paragraph
+    are not part of it.

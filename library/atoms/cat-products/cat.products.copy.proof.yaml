@@ -1,0 +1,45 @@
+id: cat.products.copy.proof
+kind: proof
+cluster: cat-products
+status: draft
+body: |-
+  *Idea.* To get into $P'$, go to $P$ first and then back along $o$.
+
+  *Step 1: existence.* Let $a \colon S \to X$ and $b \colon S \to Y$ be given. Let $u = \langle a, b \rangle \colon S \to P$, the only arrow with $p_1 \circ u = a$ and $p_2 \circ u = b$. Put $v = o^{-1} \circ u$. Then
+  $$p'_1 \circ v = p_1 \circ o \circ o^{-1} \circ u = p_1 \circ u = a, \qquad p'_2 \circ v = p_2 \circ o \circ o^{-1} \circ u = p_2 \circ u = b .$$
+
+  *Step 2: uniqueness.* Let $v' \colon S \to P'$ satisfy $p'_1 \circ v' = a$ and $p'_2 \circ v' = b$. Then $p_1 \circ (o \circ v') = a$ and $p_2 \circ (o \circ v') = b$. So $o \circ v' = u$, because $u$ is the only arrow with these composites. Apply $o^{-1}$ on the left. This gives $v' = o^{-1} \circ u = v$. $\blacksquare$
+
+  *Where the hypothesis is used.* Both steps use $o^{-1}$, the first because $o \circ o^{-1} = 1_P$ and the second because $o^{-1} \circ o = 1_{P'}$.
+source:
+  path: library/evidence/smith-limits.md
+references: []
+proves: cat.products.copy
+annotations:
+  provenance:
+  - 'Written by Archē for #500.'
+requires:
+- atom: cat.products.binary
+  capability: apply
+  reason: Use existence and uniqueness of the pairing into P.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Use both equations for the inverse of o.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites.
+steps:
+- id: exists
+  output: o⁻¹ ∘ ⟨a, b⟩ has the required composites.
+- id: unique
+  output: After o, any such arrow is ⟨a, b⟩.
+relations:
+- relation: same-idea-as
+  target: cat.limits.copy.proof
+  reason: Its first step is this argument for any number of legs.
+lean:
+  path: lean/Arche/Lessons/Category/FamiliarLimits.lean
+  declaration: Arche.Lessons.Category.FamiliarLimits.productCopy
+  scope: >-
+    The theorem in any category, with the inverse of o named, and the formula for the pairing. The
+    example in sets is not part of it.

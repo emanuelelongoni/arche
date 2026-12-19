@@ -1,0 +1,62 @@
+id: cat.classifiers.pairs.proof
+kind: proof
+cluster: cat-classifiers
+status: draft
+body: |-
+  *Idea.* Composites and equations in $C \times D$ are formed in each coordinate. To test one coordinate, take a test object that does nothing in the other.
+
+  *Step 1: monic arrows.* Let $m \colon S \to X$ and $n \colon S' \to X'$. If $m$ and $n$ are monic, cancel in each coordinate. Conversely, let $(m, n)$ be monic, and let $a, b \colon T \to S$ satisfy $m \circ a = m \circ b$. Then $(a, 1_{S'})$ and $(b, 1_{S'})$ are two arrows $(T, S') \to (S, S')$ with the same composite with $(m, n)$. So they are equal, and $a = b$. Hence $m$ is monic. The same argument in the other coordinate shows that $n$ is monic.
+
+  *Step 2: pullbacks.* Suppose that both coordinate squares are pullbacks. A commuting pair of arrows over the corner in $C \times D$ is a commuting pair in each coordinate. Each coordinate has exactly one mediating arrow, so there is exactly one pair of them.
+
+  Conversely, let the square with vertex $(P, P')$ and legs $(p, p')$, $(q, q')$ be a pullback in $C \times D$. Let $a$ and $b$ be arrows out of $T$ that form a commuting pair over the first coordinate corner. Then $(a, p')$ and $(b, q')$ are arrows out of $(T, P')$ that form a commuting pair over the whole corner. So there is exactly one $(u, u')$ with
+  $$(p, p') \circ (u, u') = (a, p') \qquad \text{and} \qquad (q, q') \circ (u, u') = (b, q') .$$
+  This gives $u$ with $p \circ u = a$ and $q \circ u = b$. If $v$ is another arrow with these two properties, then $(u, 1_{P'})$ and $(v, 1_{P'})$ both satisfy the two equations displayed above. So they are equal, and $u = v$. Hence the first coordinate square is a pullback. The second one is treated in the same way. This is the decisive step.
+
+  *Step 3: the classifier.* If $1$ and $1'$ are terminal in $C$ and $D$, then $(1, 1')$ is terminal in $C \times D$. Let $(m, n)$ be monic. By step 1 both $m$ and $n$ are monic. By step 2 an arrow $(\chi, \chi')$ makes $(m, n)$ a pullback of $(\top, \top')$ if and only if $\chi$ makes $m$ a pullback of $\top$ and $\chi'$ makes $n$ a pullback of $\top'$. This happens exactly for $\chi = \chi_m$ and $\chi' = \chi_n$.
+
+  *Step 4: pairs of sets.* The category of sets has all pullbacks ([[cat.pullback.book]]), so $\mathbf{Set}^2$ has them by step 2. Its classifier is given by step 3 and [[cat.cues.classifier]]. A point of $(\Omega, \Omega)$ is a pair of functions $\lbrace \ast \rbrace \to \Omega$, that is, a pair of members of $\Omega$. There are $2 \cdot 2 = 4$. The pair $\top$ selects $\mathsf{yes}$ twice. The initial object is $(\varnothing, \varnothing)$, and its arrow to $1$ is injective in both coordinates, hence monic. Its characteristic arrow $\bot$ selects $\mathsf{no}$ twice ([[cat.classifiers.false]]). $\blacksquare$
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.false
+- cat.cues.classifier
+- cat.pullback.book
+proves: cat.classifiers.pairs
+annotations:
+  provenance:
+  - 'Written by Archē for #522.'
+requires:
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Check the universal property one coordinate at a time.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Cancel one coordinate at a time.
+- atom: cat.cues.classifier
+  capability: apply
+  reason: The classifier of the category of sets.
+- atom: cat.pullback.book
+  capability: apply
+  reason: Sets have all pullbacks.
+- atom: cat.classifiers.false
+  capability: apply
+  reason: It defines ⊥.
+lean:
+  path: lean/Arche/Lessons/Category/ClassifierExamples.lean
+  declaration: Arche.Lessons.Category.ClassifierExamples.pairs
+  scope: "All four clauses. C and D are any categories, with objects and arrows in four independent universes. Steps 1 to 3 are pairMonic, pairPullback and pairClassifier, and step 4 is pairsOfSets, for sets in any universe. That the points match the subobjects of the terminal object is cat.classifiers.matching, and the four subobjects are in the solution of x.cat.classifiers.three."
+steps:
+- id: monic
+  output: Monic pairs are pairs of monic arrows.
+- id: squares
+  output: Pullback squares are pairs of pullback squares.
+- id: classifier
+  output: Classify each coordinate.
+  after:
+  - monic
+  - squares
+- id: points
+  output: Four pairs of truth values.
+  after:
+  - classifier

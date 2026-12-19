@@ -1,0 +1,73 @@
+id: cat.classifiers.graphs.proof
+kind: proof
+cluster: cat-classifiers
+status: draft
+body: |-
+  *Idea.* Vertices and edges of a graph are homomorphisms from two small graphs. Testing with these two graphs leaves no choice for the characteristic arrow.
+
+  *Step 1: two test graphs.* Let $N$ have one vertex and no edge. Let $I$ have two vertices and one edge from the first to the second. A homomorphism $N \to X$ is a vertex of $X$. A homomorphism $I \to X$ is an edge $e$ of $X$, because $e$ determines where the two ends go. Write $\hat{x} \colon N \to X$ and $\hat{e} \colon I \to X$ for the homomorphisms that belong to $x$ and to $e$.
+
+  *Step 2: monic homomorphisms.* If $\varphi_V$ and $\varphi_E$ are injective, then $\varphi \circ a = \varphi \circ b$ gives $a = b$, separately for vertices and for edges. Conversely, let $\varphi$ be monic. If $\varphi_V(x) = \varphi_V(y)$, then $\varphi \circ \hat{x} = \varphi \circ \hat{y}$, so $\hat{x} = \hat{y}$ and $x = y$. If $\varphi_E(e) = \varphi_E(d)$, then $\varphi \circ \hat{e}$ and $\varphi \circ \hat{d}$ belong to the same edge. So they are equal, hence $\hat{e} = \hat{d}$ and $e = d$. This proves clause 1.
+
+  *Step 3: pullbacks.* Let $f \colon X \to Z$ and $g \colon Y \to Z$ be homomorphisms. Take as vertices the pairs $(x, y)$ with $f_V(x) = g_V(y)$, and as edges the pairs $(e, d)$ with $f_E(e) = g_E(d)$. The source of $(e, d)$ is the pair of the sources. It is a vertex, because $f$ and $g$ respect sources. The same holds for targets. The two projections are homomorphisms. Let $a \colon T \to X$ and $b \colon T \to Y$ satisfy $f \circ a = g \circ b$. By [[cat.pullback.book]], used for vertices and for edges, exactly one pair of functions mediates. It sends $t$ to $(a(t), b(t))$, and it respects sources and targets because $a$ and $b$ do. This proves clause 2.
+
+  *Step 4: $\chi_s$ is a homomorphism.* If an edge belongs to $S$, it is $s_E(d)$ for an edge $d$ of $S$. Its ends are the images of the ends of $d$, so they belong to $S$. They go to $\mathsf{in}$, and the edge goes to the loop $\mathsf{all}$ at $\mathsf{in}$. If an edge does not belong to $S$, the edge of $\Omega$ was chosen with the right ends.
+
+  *Step 5: $\chi_s$ gives a pullback.* The graph $1$ is terminal ([[cat.ends-examples.graph]]). We use [[cat.classifiers.test]]. Let $a \colon T \to X$ be a homomorphism. The arrow $\top_T$ sends all vertices to $\mathsf{in}$ and all edges to $\mathsf{all}$. So $\chi_s \circ a = \top_T$ means that all values of $a_V$ and $a_E$ belong to $S$. Since $s_V$ and $s_E$ are injective, there are then functions $u_V$ and $u_E$ with $s \circ u = a$. They form a homomorphism: for an edge $e$ of $T$, $s$ sends the source of $u_E(e)$ and the vertex $u_V(\text{source of } e)$ to the same vertex, the source of $a_E(e)$, and $s_V$ is injective. The same holds for targets. Conversely, if $a = s \circ u$, then all values of $a$ belong to $S$. So the square of $s$ and $\chi_s$ is a pullback.
+
+  *Step 6: no other homomorphism works.* Let $\chi \colon X \to \Omega$ be a homomorphism whose square with $s$ is a pullback. Use the test with $a = \hat{x}$. It says that $\chi_V(x) = \mathsf{in}$ if and only if $x$ belongs to $S$. With $a = \hat{e}$ it says that $\chi_E(e) = \mathsf{all}$ if and only if $e$ belongs to $S$. Here we used that the ends of $e$ go to $\mathsf{in}$ as soon as $e$ goes to $\mathsf{all}$. So $\chi$ agrees with $\chi_s$ on the vertices and on the edges that belong to $S$. Let $e$ be an edge that does not belong to $S$. Then $\chi_E(e)$ is not $\mathsf{all}$, and its ends are known. Without the loop $\mathsf{all}$, the graph $\Omega$ has exactly one edge from each vertex to each vertex. This is the decisive step. So $\chi_E(e)$ is determined too, and $\chi = \chi_s$. This proves clause 3.
+
+  *Step 7: points.* A homomorphism $1 \to \Omega$ is a loop of $\Omega$. There are three. By definition $\mathsf{all}$ gives $\top$. The graph without vertices is initial, and its homomorphism to $1$ is monic by clause 1. Neither the vertex nor the loop of $1$ belongs to it. So $\bot$ sends the vertex to $\mathsf{out}$ and the loop to $\mathsf{none}$. The loop $\mathsf{both}$ gives the third point.
+
+  *Step 8: other choices of true.* By [[cat.classifiers.unique]], clause 3, a point $u$ can serve as true exactly when $u = j \circ \top$ for an isomorphism $j \colon \Omega \to \Omega$. The homomorphism that exchanges $\mathsf{all}$ and $\mathsf{both}$ and fixes everything else is such a $j$, for the point given by $\mathsf{both}$. For $\bot$ we would need $j$ with $j(\mathsf{in}) = \mathsf{out}$. But there are two loops at $\mathsf{in}$ and only one at $\mathsf{out}$. So there is no such isomorphism. $\blacksquare$
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.test
+- cat.classifiers.unique
+- cat.ends-examples.graph
+- cat.pullback.book
+proves: cat.classifiers.graphs
+annotations:
+  provenance:
+  - 'Written by Archē for #522.'
+requires:
+- atom: cat.classifiers.test
+  capability: apply
+  reason: Check and force the characteristic arrow by test objects.
+- atom: cat.pullback.book
+  capability: apply
+  reason: Pullbacks of sets, once for vertices and once for edges.
+- atom: cat.classifiers.unique
+  capability: apply
+  reason: Decide which points can serve as true.
+- atom: cat.graphs.category
+  capability: apply
+  reason: Compose homomorphisms separately on vertices and on edges.
+lean:
+  path: lean/Arche/Lessons/Category/ClassifierExamples.lean
+  declaration: Arche.Lessons.Category.ClassifierExamples.graphs
+  scope: "All five clauses, with vertices and edges in two independent universes. Clause 3 gives the value at every vertex and edge, and says that the ends of an edge of S belong to S. In the namespace Graphs, step 1 is probes, step 2 monic_iff, step 3 pullbacks, step 4 mark, step 5 membership, step 6 only and edge_known, and step 8 swap and noSwap."
+steps:
+- id: tests
+  output: Vertices and edges are homomorphisms from two small graphs.
+- id: monic
+  output: Monic means injective on vertices and on edges.
+  after:
+  - tests
+- id: pullbacks
+  output: Matching pairs of vertices and of edges.
+- id: works
+  output: χ_s is a homomorphism and gives a pullback.
+  after:
+  - monic
+- id: only
+  output: The test graphs force every value of χ.
+  after:
+  - tests
+- id: points
+  output: Three loops are three points.
+- id: 'true'
+  output: An isomorphism exchanges the two loops at in.
+  after:
+  - points

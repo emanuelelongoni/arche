@@ -1,0 +1,27 @@
+id: cat.pairing.scheme-test
+kind: statement
+cluster: cat-pairing
+status: draft
+body: |-
+  Let $\pi_1 : O \to X$ and $\pi_2 : O \to Y$ be functions between sets. The following are equivalent.
+
+  - (a) There is a function $\mathrm{pr}$ that makes $(O, \mathrm{pr}, \pi_1, \pi_2)$ a pairing scheme for $X$ with $Y$.
+  - (b) For every $x \in X$ and $y \in Y$ there is exactly one $o \in O$ with $\pi_1(o) = x$ and $\pi_2(o) = y$.
+  - (c) There is exactly one function $\mathrm{pr}$ of two arguments, from $X$ and $Y$ to $O$, with $\pi_1(\mathrm{pr}(x, y)) = x$ and $\pi_2(\mathrm{pr}(x, y)) = y$ for all $x$ and $y$.
+
+  When they hold, the function in (a) and the function in (c) are the same.
+
+  So the projections alone decide whether a scheme is present. In (c) only rule (I) of a scheme is asked for. That there is no second function of this kind replaces rule (II).
+source:
+  path: library/evidence/smith-products.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #488.'
+requires:
+- atom: cat.pairing.scheme
+  capability: read
+  reason: "Statement (a) asks for rules (I) and (II)."
+- atom: cat.pairing.product-of-sets
+  capability: read
+  reason: "Statement (b) is the condition (C) of this definition."

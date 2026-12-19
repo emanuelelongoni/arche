@@ -1,0 +1,39 @@
+id: cat.slices.arrow-category
+kind: definition
+cluster: cat-slices
+status: draft
+body: |-
+  **Definition (arrow category).** Let $C$ be a category. Its *arrow category* $C^{\to}$ has the following data.
+
+  - The objects are all the arrows of $C$.
+  - An arrow from $f \colon X \to Y$ to $g \colon W \to Z$ is a commuting square of $C$. It consists of $f$ and $g$ together with two arrows $j \colon X \to W$ and $k \colon Y \to Z$ such that
+    $$k \circ f = g \circ j .$$
+    We write it $(f, j, k, g)$. It says that the two ways from $X$ to $Z$ agree.
+  - The identity of $f \colon X \to Y$ is $(f, 1_X, 1_Y, f)$.
+  - Composition is $(g, j', k', h) \circ (f, j, k, g) = (f, j' \circ j, k' \circ k, h)$.
+
+  That these data form a category is shown in [[cat.slices.arrow-laws]].
+
+  *Why $f$ and $g$ are part of the arrow.* The pair $(j, k)$ alone does not determine its ends. For example, $(1_X, 1_Y)$ is a square from $f$ to $f$ for every $f \colon X \to Y$. This is the problem met with bare triangles in [[cat.slices.bare-triangles]]. When the ends have been named we write $(j, k) \colon f \to g$.
+
+  *Example.* For the category of sets, $(j, k)$ goes from $f$ to $g$ when $k(f(x)) = g(j(x))$ for every $x \in X$. A way to picture this is in [[cat.slices.two-stages]].
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.slices.arrow-laws
+- cat.slices.bare-triangles
+- cat.slices.two-stages
+annotations:
+  provenance:
+  - 'Written by Archē for #485.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Objects and arrows of the new category are built from arrows and composites of C.
+relations:
+- relation: generalises
+  target: cat.receipts.square
+  reason: That definition is the case of the category of sets.
+- relation: same-idea-as
+  target: cat.square.slice
+  reason: There an arrow is a commuting triangle over a fixed object. Here both ends of the objects may move.

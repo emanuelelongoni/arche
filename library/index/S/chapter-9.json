@@ -1,0 +1,595 @@
+{
+  "edition": "S",
+  "chapter": "9",
+  "expected": {
+    "results": [
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27"
+    ],
+    "examples": [],
+    "definitions": [
+      "34",
+      "35",
+      "36",
+      "37"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.n9.1.set-bijections",
+      "kind": "argument",
+      "pdf": [
+        92,
+        92
+      ],
+      "about": "In sets the arrows that are monic and epic are the bijections, which suggests a definition that fails in general.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.set",
+        "cat.cancel.balance"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n9.1.preorder",
+      "kind": "example",
+      "pdf": [
+        92,
+        92
+      ],
+      "about": "In the category of a partial order every arrow is monic and epic, while only identities have inverses.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.thin-arrows",
+        "cat.order.antisymmetry"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.thin-arrows.proof"
+        ]
+      },
+      "note": "Stated for a preorder. The partial order of the book is named in the statement."
+    },
+    {
+      "id": "S.n9.1.discrete-to-chain",
+      "kind": "example",
+      "pdf": [
+        92,
+        93
+      ],
+      "about": "A monotone bijection from a discrete order to a chain is monic and epic with no monotone inverse.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.unbalanced-functions",
+        "grp.order.false-monotone-bijection-is-isomorphism"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.cancel.unbalanced-functions.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n9.1.nat-int",
+      "kind": "example",
+      "pdf": [
+        93,
+        93
+      ],
+      "about": "The inclusion of the natural numbers in the integers is monic and epic among monoids, but no isomorphism.",
+      "status": "exact",
+      "atoms": [
+        "cat.group.nat-int"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.group.nat-int.proof"
+        ],
+        "note": "The book cancels at −1 and then goes down step by step. We use the same cancellation at every −n at once."
+      }
+    },
+    {
+      "id": "S.d34",
+      "kind": "definition",
+      "pdf": [
+        93,
+        93
+      ],
+      "about": "An isomorphism in a category is an arrow with an inverse.",
+      "status": "exact",
+      "atoms": [
+        "cat.products.arrows",
+        "cat.cancel.balanced"
+      ]
+    },
+    {
+      "id": "S.t21.1",
+      "kind": "result",
+      "pdf": [
+        93,
+        94
+      ],
+      "about": "Identity arrows are isomorphisms.",
+      "status": "exact",
+      "atoms": [
+        "cat.iso.closure"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.iso.closure.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t21.2",
+      "kind": "result",
+      "pdf": [
+        94,
+        94
+      ],
+      "about": "The inverse of an isomorphism is an isomorphism.",
+      "status": "exact",
+      "atoms": [
+        "cat.iso.closure",
+        "cat.iso.inverse-unique"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.iso.closure.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t21.3",
+      "kind": "result",
+      "pdf": [
+        94,
+        94
+      ],
+      "about": "A composite of isomorphisms is an isomorphism.",
+      "status": "exact",
+      "atoms": [
+        "cat.iso.closure"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.iso.closure.proof"
+        ]
+      },
+      "note": "The challenge is set because the ticket asks for a problem on one of the closure proofs.",
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.iso.composites-and-one-sided-inverses"
+        ]
+      }
+    },
+    {
+      "id": "S.n9.2.iso-examples",
+      "kind": "example",
+      "pdf": [
+        94,
+        94
+      ],
+      "about": "Isomorphisms are bijections in sets, group isomorphisms in groups, homeomorphisms in spaces and only identities in a partial order.",
+      "status": "exact",
+      "atoms": [
+        "cat.iso.concrete",
+        "cat.order.antisymmetry",
+        "cat.arrows.reversible",
+        "cat.cancel.set"
+      ],
+      "note": "Partial orders are covered by cat.order.antisymmetry, the other cases by the first atom.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.iso.concrete.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n9.2.iso-monic-epic",
+      "kind": "argument",
+      "pdf": [
+        94,
+        94
+      ],
+      "about": "Every isomorphism is monic and epic, but not conversely.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.iso-criteria",
+        "cat.cancel.balance"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.iso-criteria.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t22.mono",
+      "kind": "result",
+      "pdf": [
+        94,
+        94
+      ],
+      "about": "A monic arrow with a right inverse is an isomorphism.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.iso-criteria"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.iso-criteria.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t22.epi",
+      "kind": "result",
+      "pdf": [
+        94,
+        94
+      ],
+      "about": "An epic arrow with a left inverse is an isomorphism.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.iso-criteria"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.iso-criteria.proof"
+        ],
+        "note": "The book says dually. We write the reversed calculation."
+      }
+    },
+    {
+      "id": "S.t23",
+      "kind": "result",
+      "pdf": [
+        94,
+        94
+      ],
+      "about": "Two monics into one object that factor through each other do so by mutually inverse isomorphisms.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.mutual-factors",
+        "cat.cues.inverses"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.mutual-factors.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.d35",
+      "kind": "definition",
+      "pdf": [
+        95,
+        95
+      ],
+      "about": "A category is balanced when monic and epic together imply isomorphism.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.balanced"
+      ]
+    },
+    {
+      "id": "S.n9.2.balanced-examples",
+      "kind": "example",
+      "pdf": [
+        95,
+        95
+      ],
+      "about": "Sets are balanced; partial orders, monoids and topological spaces are not.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.unbalanced-functions",
+        "cat.cancel.set"
+      ],
+      "note": "For monoids the book uses the natural numbers in the integers (S.n9.1.nat-int, ticket 481). Ours uses the positive integers in the positive rationals.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.cancel.unbalanced-functions.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.d36",
+      "kind": "definition",
+      "pdf": [
+        95,
+        95
+      ],
+      "about": "Two objects are isomorphic when there is an isomorphism between them.",
+      "status": "exact",
+      "atoms": [
+        "cat.iso.isomorphic",
+        "grp.homs.isomorphic-groups"
+      ]
+    },
+    {
+      "id": "S.t24",
+      "kind": "result",
+      "pdf": [
+        95,
+        95
+      ],
+      "about": "Isomorphism is an equivalence relation on the objects of a category.",
+      "status": "exact",
+      "atoms": [
+        "cat.iso.equivalence-relation",
+        "grp.homs.isomorphism-equivalence"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.iso.equivalence-relation.proof"
+        ],
+        "note": "The book says it follows from Theorem 21, as ours does."
+      }
+    },
+    {
+      "id": "S.n9.3.examples",
+      "kind": "example",
+      "pdf": [
+        95,
+        95
+      ],
+      "about": "Klein four-groups are isomorphic, closed intervals are homeomorphic, distinct finite ordinals are not isomorphic, and sets are isomorphic when equinumerous.",
+      "status": "exact",
+      "atoms": [
+        "cat.iso.isomorphic-examples",
+        "grp.zoo.v4-characterisation"
+      ],
+      "note": "The book says any two closed intervals. A one-point interval has to be excluded.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.iso.isomorphic-examples.proof"
+        ]
+      },
+      "print": {
+        "where": "claim",
+        "fault": "edge-case",
+        "note": "The text says that any two closed intervals are homeomorphic. A closed interval with a single point must be excluded.",
+        "corrected": [
+          "cat.iso.isomorphic-examples"
+        ]
+      }
+    },
+    {
+      "id": "S.n9.3.identify",
+      "kind": "remark",
+      "pdf": [
+        95,
+        96
+      ],
+      "about": "Isomorphic objects are often, but not always, safely identified; singletons and quotients show why care is needed.",
+      "status": "exact",
+      "atoms": [
+        "cat.iso.identify",
+        "cat.quotients.any"
+      ]
+    },
+    {
+      "id": "S.t25",
+      "kind": "result",
+      "pdf": [
+        96,
+        96
+      ],
+      "about": "Isomorphic objects have matching families of arrows from, and to, every object.",
+      "status": "exact",
+      "atoms": [
+        "cat.iso.hom-bijections"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.iso.hom-bijections.proof"
+        ],
+        "note": "The book shows that the rule is injective and surjective with the inverse of the isomorphism. We name the inverse rule and check both composites, and write out the half for arrows from the two objects."
+      }
+    },
+    {
+      "id": "S.d37",
+      "kind": "definition",
+      "pdf": [
+        96,
+        96
+      ],
+      "about": "An epi-mono factorisation writes an arrow as an epic arrow followed by a monic one.",
+      "status": "exact",
+      "atoms": [
+        "cat.factor.epi-mono"
+      ]
+    },
+    {
+      "id": "S.t26",
+      "kind": "result",
+      "pdf": [
+        96,
+        97
+      ],
+      "about": "Every function factors as an epic arrow followed by a monic one, through its image.",
+      "status": "exact",
+      "atoms": [
+        "cat.factor.through-image",
+        "cat.quotients.comparison",
+        "grp.order.canonical-factorisation"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.factor.through-image.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n9.4.no-factorisation",
+      "kind": "example",
+      "pdf": [
+        97,
+        97
+      ],
+      "about": "In some categories an arrow has no such factorisation, as a small one-object category shows.",
+      "status": "exact",
+      "atoms": [
+        "cat.factor.always-exists.witness",
+        "cat.factor.always-exists"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.factor.always-exists.witness"
+        ]
+      }
+    },
+    {
+      "id": "S.t27",
+      "kind": "result",
+      "pdf": [
+        97,
+        97
+      ],
+      "about": "Two epi-mono factorisations of a function pass through isomorphic sets; the reader is asked to see why.",
+      "status": "exact",
+      "atoms": [
+        "cat.factor.sets-unique"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.factor.sets-unique.proof"
+        ],
+        "note": "The book asks the reader to think it through, and refers to Theorem 237 on toposes."
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.factor.sets"
+        ]
+      },
+      "note": "The atom adds that the bijection is the only function that respects the monic arrows, and that it respects the epic arrows."
+    },
+    {
+      "id": "S.n9.4.nat-int",
+      "kind": "example",
+      "pdf": [
+        97,
+        97
+      ],
+      "about": "Among monoids the inclusion of the natural numbers in the integers has two factorisations through non-isomorphic objects.",
+      "status": "exact",
+      "atoms": [
+        "cat.factor.same-middle.witness",
+        "cat.factor.same-middle",
+        "cat.group.nat-int"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.factor.same-middle.witness"
+        ],
+        "note": "The book states that the two monoids are not isomorphic. The atom proves it."
+      }
+    },
+    {
+      "id": "S.n9.4.disjoint-union",
+      "kind": "question",
+      "pdf": [
+        97,
+        97
+      ],
+      "about": "What is the epic arrow in the factorisation of the map from a disjoint union induced by two subsets?",
+      "status": "exact",
+      "atoms": [
+        "cat.factor.through-image",
+        "x.cat.factor.sets"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.factor.through-image.proof",
+          "x.cat.factor.sets.solution"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.factor.sets"
+        ]
+      }
+    },
+    {
+      "id": "S.n9.5.group-as-category",
+      "kind": "definition",
+      "pdf": [
+        98,
+        98
+      ],
+      "about": "A group is a one-object category in which every arrow has an inverse.",
+      "status": "exact",
+      "atoms": [
+        "cat.group.invertible",
+        "cat.group.one-object"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.group.one-object.proof"
+        ],
+        "note": "The printed sentence derives inverse arrows from inverse elements. The converse is not argued in print and is in cat.group.invertible.proof."
+      }
+    },
+    {
+      "id": "S.n9.5.groupoid",
+      "kind": "definition",
+      "pdf": [
+        98,
+        98
+      ],
+      "about": "A groupoid is a category in which every arrow is an isomorphism.",
+      "status": "exact",
+      "atoms": [
+        "top.loops.functor-span"
+      ]
+    },
+    {
+      "id": "S.n9.5.fundamental-groupoid",
+      "kind": "example",
+      "pdf": [
+        98,
+        98
+      ],
+      "about": "Points of a space and classes of paths form the fundamental groupoid.",
+      "status": "exact",
+      "atoms": [
+        "top.loops.paths"
+      ]
+    }
+  ]
+}

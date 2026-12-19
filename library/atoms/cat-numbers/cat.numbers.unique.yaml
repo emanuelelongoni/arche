@@ -1,0 +1,27 @@
+id: cat.numbers.unique
+kind: statement
+cluster: cat-numbers
+status: draft
+body: |-
+  **Theorem (natural numbers objects are unique).** Let $(N, z, s)$ and $(N', z', s')$ be natural numbers objects of a category with a terminal object $1$. Then there is exactly one arrow $u \colon N \to N'$ with
+  $$u \circ z = z', \qquad u \circ s = s' \circ u ,$$
+  and $u$ is an isomorphism. So $N \cong N'$.
+
+  The two equations matter. In sets there are many bijections $\mathbb{N} \to \mathbb{N}$, for instance the one that exchanges $0$ and $1$ and fixes all other numbers. Only the identity respects zero and the successor.
+source:
+  path: library/evidence/smith-numbers.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.recursion.nno
+  capability: read
+  reason: It defines natural numbers objects.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The conclusion is that the two objects are isomorphic.
+relations:
+- relation: specialises
+  target: cat.quotients.initial-iso
+  reason: The case of initial objects in the category of sequence objects.

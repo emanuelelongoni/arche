@@ -1,0 +1,25 @@
+id: cat.iso.hom-bijections
+kind: statement
+cluster: cat-iso
+status: draft
+body: |-
+  **Theorem (isomorphic objects have matching arrows).** Let $j \colon A \to B$ be an isomorphism of a category, and let $X$ be any object.
+
+  1. *Arrows from $X$.* The rule $f \mapsto j \circ f$ is a bijection from the arrows $X \to A$ to the arrows $X \to B$. Its inverse is $g \mapsto j^{-1} \circ g$.
+  2. *Arrows to $X$.* The rule $f \mapsto f \circ j^{-1}$ is a bijection from the arrows $A \to X$ to the arrows $B \to X$. Its inverse is $g \mapsto g \circ j$.
+
+  So if $A \cong B$, then for every object $X$ the arrows $X \to A$ correspond one to one to the arrows $X \to B$, and the arrows $A \to X$ to the arrows $B \to X$. The correspondence depends on the isomorphism $j$.
+source:
+  path: library/evidence/smith-arrows.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The statement starts from an isomorphism and its inverse.
+relations:
+- relation: generalises
+  target: grp.free.invariants-from-presentations
+  reason: The bijection of homomorphisms in its first statement is clause 2 in the category of groups.

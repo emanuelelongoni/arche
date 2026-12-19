@@ -1,0 +1,57 @@
+id: cat.equaliser-examples.spaces.proof
+kind: proof
+cluster: cat-equaliser-examples
+status: draft
+body: |-
+  *Idea.* The points are forced by the equaliser of sets. The topology is chosen so that a map into $E$ is continuous exactly when it is continuous as a map into $X$.
+
+  *Step 1: this is a topology, and $i$ is continuous.* We have $\varnothing = \varnothing \cap E$ and $E = X \cap E$. Unions and finite intersections of sets $U \cap E$ have the same form, since
+  $$\bigcup_j (U_j \cap E) = \Bigl(\bigcup_j U_j\Bigr) \cap E , \qquad (U \cap E) \cap (U' \cap E) = (U \cap U') \cap E .$$
+  For $U$ open in $X$ the inverse image $i^{-1}(U) = U \cap E$ is open in $E$. So $i$ is continuous. By the choice of $E$ we have $f \circ i = g \circ i$.
+
+  *Step 2: every fork factors.* Let $k \colon W \to X$ be continuous with $f \circ k = g \circ k$. Then $f(k(w)) = g(k(w))$ for every $w \in W$, so every value of $k$ lies in $E$. Let $u \colon W \to E$ have the same values as $k$, so $i \circ u = k$.
+
+  *Step 3: $u$ is continuous.* An open subset of $E$ has the form $U \cap E$ with $U$ open in $X$. Since all values of $u$ lie in $E$,
+  $$u^{-1}(U \cap E) = \lbrace w \in W : k(w) \in U \rbrace = k^{-1}(U) ,$$
+  which is open in $W$. This is the decisive step.
+
+  *Step 4: only one way.* If $i \circ u' = k$, then $u'$ has the same values as $k$, so $u' = u$. $\blacksquare$
+
+  *Why this topology.* Step 1 needs enough open sets in $E$, at least all $U \cap E$. Step 3 needs that there are no others. If $E$ had more open sets than these, $i$ would still be a continuous fork. But the inclusion $E \to X$ from $E$ with the subspace topology would then be a fork too. The only function through which it factors is the identity function of $E$, and this would not be continuous.
+source:
+  path: library/evidence/smith-standard.md
+references: []
+proves: cat.equaliser-examples.spaces
+annotations:
+  provenance:
+  - 'Written by Archē for #503.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: apply
+  reason: "Show that every fork factors in exactly one way."
+- atom: top.limits.continuity
+  capability: apply
+  reason: "Check the rules for open sets, and compute inverse images."
+- atom: cat.equalisers.all
+  capability: apply
+  reason: "The construction works for every parallel pair."
+relations:
+- relation: uses
+  target: cat.forks.equaliser
+  reason: "On points the factorisation is the one for sets."
+- relation: illuminates
+  target: top.limits.quoted-subspace
+  reason: "That atom quotes the test for maps into a subspace. Steps 2 and 3 prove the direction used here."
+steps:
+- id: topology
+  output: "The sets U ∩ E form a topology, and the inclusion is continuous."
+- id: factor
+  output: "A fork has its values in E."
+- id: continuous
+  output: "The inverse image of U ∩ E under u is the inverse image of U under k."
+- id: unique
+  output: "The inclusion does not change values."
+lean:
+  path: lean/Arche/Lessons/Category/EqualiserExamples.lean
+  declaration: Arche.Lessons.Category.EqualiserExamples.spaces
+  scope: "All claims. The agreement set has the sets U ∩ E as its open sets, and a continuous fork from a space in any universe factors in exactly one way. Equaliser and all equalisers are stated for Mathlib's TopCat of one universe. finer is the last paragraph."

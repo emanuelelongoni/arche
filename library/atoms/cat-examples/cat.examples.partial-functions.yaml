@@ -1,0 +1,31 @@
+id: cat.examples.partial-functions
+kind: statement
+cluster: cat-examples
+status: draft
+body: |-
+  **Theorem (the category of partial functions).** Let $A$ and $B$ be sets. A *partial function* $f \colon A \rightharpoonup B$ is a function $\operatorname{dom} f \to B$ defined on some subset $\operatorname{dom} f$ of $A$. This subset may be empty, and it may be all of $A$. Two partial functions from $A$ to $B$ are equal when they have the same domain and the same value at each element of it.
+
+  For $f \colon A \rightharpoonup B$ and $g \colon B \rightharpoonup C$ define the *composite* $g \circ f \colon A \rightharpoonup C$ by
+  $$\operatorname{dom}(g \circ f) = \lbrace x \in \operatorname{dom} f : f(x) \in \operatorname{dom} g \rbrace, \qquad (g \circ f)(x) = g(f(x)) .$$
+  So $g \circ f$ is defined exactly where both steps can be carried out. Let $1_A$ be the identity function, defined on all of $A$.
+
+  1. If also $h \colon C \rightharpoonup D$, then $h \circ (g \circ f) = (h \circ g) \circ f$.
+  2. $f \circ 1_A = f = 1_B \circ f$.
+  3. So sets and partial functions form a category, called $\mathsf{Pfn}$. An arrow from $A$ to $B$ is a partial function together with the two sets $A$ and $B$.
+
+  *Example.* On the natural numbers let $f(n) = n - 1$, defined for $n \ge 1$, and $g(n) = n/2$, defined for even $n$. Then $g \circ f$ is defined for odd $n$, with value $(n-1)/2$. In the other order, $f \circ g$ is defined for even $n \ge 2$, with value $n/2 - 1$.
+source:
+  path: library/evidence/smith-examples.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #487.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Part 3 states the axioms of a category.
+relations:
+- relation: illuminates
+  target: grp.order.eg-partial-functions
+  reason: There the partial functions between two fixed sets are ordered by extension. Here partial functions
+    between different sets are composed.

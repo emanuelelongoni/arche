@@ -1,0 +1,56 @@
+id: cat.forks.scheme-comparison.proof
+kind: proof
+cluster: cat-forks
+status: draft
+body: |-
+  The comparison of initial pairs, [[cat.quotients.compare-initial.proof]], gets an arrow in each direction from a universal property and never looks at an element. Here the map is written down directly. One sees which clause of the definition gives which property of $f$.
+
+  *Idea.* A member of $Q$ is a name $q(y)$. Give it the name that the second scheme uses for the same $y$, so $q(y) \mapsto q'(y)$.
+
+  *Step 1: the rule defines a map.* Every member of $Q$ is $q(y)$ for some $y$, because $q$ is onto. So the rule reaches every member of $Q$. The element $y$ is not determined, so we have to see that the value does not depend on it. Let $q(x) = q(y)$. Since the first scheme keeps unrelated elements apart, $x \sim y$. Since the second gives related elements the same value, $q'(x) = q'(y)$. This is the decisive step. So there is a map $f \colon Q \to Q'$ with $f(q(y)) = q'(y)$ for all $y \in Y$.
+
+  *Step 2: $f$ is one-to-one.* Let $f(q(x)) = f(q(y))$, so $q'(x) = q'(y)$. Then $x \sim y$ by clause (ii) for $q'$, and $q(x) = q(y)$ by clause (i) for $q$. This is step 1 with the two schemes exchanged.
+
+  *Step 3: $f$ is onto.* A member of $Q'$ is $q'(y)$ for some $y$, because $q'$ is onto. It is the value $f(q(y))$.
+
+  *Step 4: there is no other map.* Let $g \colon Q \to Q'$ satisfy $g \circ q = q'$. Then $g(q(y)) = q'(y) = f(q(y))$ for all $y$. Every member of $Q$ has the form $q(y)$, so $g = f$. It was not assumed that $g$ is a bijection. $\blacksquare$
+source:
+  path: library/evidence/smith-products.md
+proves: cat.forks.scheme-comparison
+references:
+- cat.quotients.compare-initial.proof
+annotations:
+  provenance:
+  - 'Written by Archē for #466.'
+requires:
+- atom: cat.forks.scheme
+  capability: apply
+  reason: Each step uses named clauses of the definition for q or for q′.
+- atom: cat.quotients.maps
+  capability: apply
+  reason: A rule that gives each member of Q exactly one value defines a map.
+- atom: cat.quotients.bijection
+  capability: apply
+  reason: Check that f is one-to-one and onto.
+steps:
+- id: defined
+  output: The rule q(y) ↦ q′(y) does not depend on y, and defines f.
+- id: one-to-one
+  output: Equal values of f come from equal members of Q.
+  after:
+  - defined
+- id: onto
+  output: Every q′(y) is a value of f.
+  after:
+  - defined
+- id: only
+  output: A map with the same triangle agrees with f on every q(y).
+  after:
+  - defined
+lean:
+  path: lean/Arche/Lessons/Category/SecondProofs.lean
+  declaration: Arche.Lessons.Category.SecondProofs.schemeComparison
+  scope: >-
+    The whole statement, for sets Y, Q and Q′ in three independent universes. The four steps are in this
+    order in the proof. Uniqueness is among all maps with the triangle. Neither the scheme law nor an
+    initial object is used. The example is the lemma evenAndOdd.

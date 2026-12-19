@@ -1,0 +1,32 @@
+id: x.cat.diagram-size.closure
+kind: problem
+cluster: cat-diagram-size
+status: draft
+body: |-
+  Let $D$ be a diagram in a category. Let $\overline{D}$ be the diagram that we get from it by adding, for every path of edges from an index $i$ to an index $j$, an edge $i \to j$ with the composite of the path, and for every index $i$ an edge $i \to i$ with the arrow $1_{D_i}$.
+
+  (a) Let $V$ with legs $c_j$ be a cone over $D$. Show that it is also a cone over $\overline{D}$.
+
+  (b) Let $L$ with legs $\lambda_j$ be a limit of $D$. Show that it is also a limit of $\overline{D}$. Is the converse true?
+
+  (c) Somebody replaces $\overline{D}$ by "the smallest subcategory of the category that contains the objects and arrows of $D$". Test this in sets with two indices that both carry $\lbrace 0, 1 \rbrace$, and no edges.
+source:
+  path: library/evidence/smith-limits.md
+references: []
+task:
+  level: 3
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #510.'
+requires:
+- atom: cat.limits.cone
+  capability: read
+  reason: Part (a) is about cones.
+- atom: cat.limits.limit
+  capability: read
+  reason: Part (b) is about limits.
+- atom: cat.build.subcategory
+  capability: read
+  reason: Part (c) speaks of a subcategory.

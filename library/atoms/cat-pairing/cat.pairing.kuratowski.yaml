@@ -1,0 +1,43 @@
+id: cat.pairing.kuratowski
+kind: statement
+cluster: cat-pairing
+status: draft
+body: |-
+  **Theorem (what is inside a Kuratowski pair).** For sets $m$ and $n$ put
+  $$k(m, n) = \lbrace \lbrace m \rbrace, \lbrace m, n \rbrace \rbrace .$$
+  Different pairs have different codes, so $m$ and $n$ can be recovered from $k(m, n)$ ([[cat.size.graph-codes]], part 2). But the members of the code are $\lbrace m \rbrace$ and $\lbrace m, n \rbrace$. Whether $m$ or $n$ is among them is a question of its own.
+
+  1. $k(m, n)$ has two members if $m \neq n$, and one member if $m = n$.
+  2. Suppose that no set is a member of itself. Then $m$ is not a member of $k(m, n)$.
+  3. Suppose again that no set is a member of itself. Then $n$ is a member of $k(m, n)$ if and only if $n = \lbrace m \rbrace$.
+  4. The rule $w(m, n) = \lbrace \lbrace \lbrace m \rbrace, \varnothing \rbrace, \lbrace \lbrace n \rbrace \rbrace \rbrace$ also gives different pairs different codes. For the same $m$ and $n$ the sets $k(m, n)$ and $w(m, n)$ are never equal.
+
+  In part 4 the pair must be the same on both sides. For different pairs the two rules can give one set, for instance $k(\lbrace m \rbrace, \varnothing) = w(m, m)$.
+
+  The assumption in parts 2 and 3 holds in the usual set theories, where it follows from the axiom of foundation.
+
+  *Example for part 3.* Let $0 = \varnothing$, $1 = \lbrace 0 \rbrace$ and $2 = \lbrace 0, 1 \rbrace$, as is usual. Then
+  $$k(0, 1) = \lbrace \lbrace 0 \rbrace, \lbrace 0, 1 \rbrace \rbrace = \lbrace 1, 2 \rbrace .$$
+  So the second entry $1$ is a member of the code, and the first entry $0$ is not. The number $2$ is a member too, although it is no entry of the pair.
+
+  *Is this coding better than one by numbers?* The pair of two natural numbers can also be coded by the number $2^m 3^n$ ([[cat.pairing.number-codes]]). One may object that such a number has no order in it, does not contain $m$ and $n$, and rests on an arbitrary choice of primes. The same can be said of $k(m, n)$. It is a set, and a set has no order. By parts 2 and 3 its members are in general not the entries. And part 4 gives another rule that does the job equally well. What Kuratowski's rule has in its favour is that it works for any two sets and not only for numbers. The rules of a pairing scheme say how codes and entries determine each other. They do not say what the codes are made of ([[cat.pairing.scheme]]).
+source:
+  path: library/evidence/smith-cautions.md
+references:
+- cat.pairing.number-codes
+- cat.pairing.scheme
+- cat.size.graph-codes
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+requires:
+- atom: cat.size.graph-codes
+  capability: read
+  reason: "It defines pairing rules and shows that k is one."
+- atom: cat.pairing.scheme
+  capability: read
+  reason: "The closing remark refers to what a pairing scheme asks for."
+relations:
+- relation: illuminates
+  target: cat.pairing.number-codes
+  reason: "It looks inside the second of the two codes and compares the objections that can be made to each."

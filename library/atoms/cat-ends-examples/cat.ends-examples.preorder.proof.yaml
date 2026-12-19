@@ -1,0 +1,41 @@
+id: cat.ends-examples.preorder.proof
+kind: proof
+cluster: cat-ends-examples
+status: draft
+body: |-
+  *Idea.* In a preorder there is never more than one arrow from one object to another. So "exactly one arrow" means the same as "an arrow exists", and that is the relation $\preccurlyeq$.
+
+  *Clause 1.* An object $a$ is initial if and only if for every $x$ there is exactly one arrow $a \to x$. There is never more than one. So this says that $a \preccurlyeq x$ for every $x$. The argument for terminal objects is the same with the arrows $x \to a$.
+
+  *Clause 2.* Let $y$ be any object. Then $y \preccurlyeq m$, because $m$ is a maximum, and $m \preccurlyeq x$ by hypothesis. By transitivity $y \preccurlyeq x$. So $x$ is a maximum, and by clause 1 it is terminal.
+
+  *Clause 3.* Let $a$ and $b$ be initial. Then $a \preccurlyeq b$ and $b \preccurlyeq a$, so $a = b$ by antisymmetry. The same argument works for two terminal objects.
+
+  *Clause 4.* We have $0 \le n$ for every natural number $n$, so $0$ is initial. By clause 3 it is the only initial object. No $n$ is a maximum, because $n + 1 \le n$ is false. This excludes a terminal object, in $\mathbb{N}$ and also in $\mathbb{Z}$. In $\mathbb{Z}$ no $n$ is a minimum, because $n \le n - 1$ is false. $\blacksquare$
+source:
+  path: library/evidence/smith-standard.md
+references: []
+proves: cat.ends-examples.preorder
+annotations:
+  provenance:
+  - 'Written by Archē for #492.'
+requires:
+- atom: cat.order.thin
+  capability: apply
+  reason: "There is at most one arrow between two objects, and one exactly when the relation holds."
+- atom: cat.cancel.initial
+  capability: apply
+  reason: "Test a candidate against every object."
+steps:
+- id: ends
+  output: "At most one arrow exists, so initial means minimum and terminal means maximum."
+- id: out-of-maximum
+  output: "Transitivity makes the target of an arrow out of a maximum a maximum."
+- id: order
+  output: "Antisymmetry gives uniqueness."
+- id: numbers
+  output: "Adding or subtracting 1 excludes the other ends."
+lean:
+  path: lean/Arche/Lessons/Category/EndsExamples.lean
+  declaration: Arche.Lessons.Category.EndsExamples.preorder
+  scope: "All clauses in the order of the proof, for any preorder on a type in any universe."

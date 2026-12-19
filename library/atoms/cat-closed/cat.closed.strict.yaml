@@ -1,0 +1,37 @@
+id: cat.closed.strict
+kind: statement
+cluster: cat-closed
+status: draft
+body: |-
+  **Theorem (arrows into and out of an initial object).** Let $C$ be a Cartesian closed category with an initial object $0$.
+
+  1. Every arrow $f \colon A \to 0$ is an isomorphism.
+  2. Every arrow $m \colon 0 \to A$ is monic.
+
+  *How to read clause 1.* It does not say that there are arrows into $0$. It says that only copies of $0$ have one. In sets a function $A \to \varnothing$ exists only if $A$ is empty ([[cat.cancel.edges]]). An initial object with the property in clause 1 is often called *strict*.
+
+  *In other categories both clauses can fail.* In groups the one-element group is initial, and every group has an arrow into it. In rings with identity the initial object is $\mathbb{Z}$, and the homomorphism from $\mathbb{Z}$ to the integers modulo $2$ is not injective. It is not monic either: the two projections from $\lbrace (m, n) \in \mathbb{Z} \times \mathbb{Z} : m - n \text{ is even} \rbrace$ to $\mathbb{Z}$ become equal after it.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.cancel.edges
+annotations:
+  provenance:
+  - 'Written by Archē for #508.'
+requires:
+- atom: cat.closed.category
+  capability: read
+  reason: It is the hypothesis on C.
+- atom: cat.cancel.initial
+  capability: read
+  reason: It defines initial objects.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Clause 1 is about isomorphisms.
+- atom: cat.cancel.mono
+  capability: read
+  reason: Clause 2 is about monic arrows.
+relations:
+- relation: generalises
+  target: cat.cancel.edges
+  reason: That statement describes the arrows into and out of the empty set.

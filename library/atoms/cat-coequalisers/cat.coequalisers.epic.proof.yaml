@@ -1,0 +1,43 @@
+id: cat.coequalisers.epic.proof
+kind: proof
+cluster: cat-coequalisers
+status: draft
+body: |-
+  *Idea.* The two composites $a \circ q$ and $b \circ q$ are the same cofork. A coequaliser allows only one factor for it.
+
+  *Step 1: the common arrow is a cofork.* Put $k = a \circ q = b \circ q$. Then
+  $$k \circ f = a \circ (q \circ f) = a \circ (q \circ g) = k \circ g .$$
+
+  *Step 2: both arrows are factors of it.* By the definition of $k$ we have $a \circ q = k$ and $b \circ q = k$. There is exactly one arrow $u \colon Q \to Z$ with $u \circ q = k$. So $a = b$. $\blacksquare$
+
+  Only the uniqueness of the factor is used, and not its existence. The proof is the one for equalisers ([[cat.pullback.cancel.proof]]) with all arrows reversed.
+source:
+  path: library/evidence/smith-equalisers.md
+proves: cat.coequalisers.epic
+references:
+- cat.pullback.cancel.proof
+annotations:
+  provenance:
+  - 'Written by Archē for #504.'
+requires:
+- atom: cat.coequalisers.coequaliser
+  capability: apply
+  reason: Use the cofork equation of q and the uniqueness of the factor.
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Start from two arrows with the same composite.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites and remove identity arrows.
+steps:
+- id: cofork
+  output: k = a ∘ q = b ∘ q satisfies k ∘ f = k ∘ g.
+- id: unique
+  output: a and b are both the only factor of k.
+  after:
+  - cofork
+lean:
+  path: lean/Arche/Lessons/Category/Coequalisers.lean
+  declaration: Arche.Lessons.Category.Coequalisers.epic
+  scope: >-
+    The theorem in any category. Steps 1 and 2 are in cancel.

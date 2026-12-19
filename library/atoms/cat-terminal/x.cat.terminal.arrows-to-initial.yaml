@@ -1,0 +1,40 @@
+id: x.cat.terminal.arrows-to-initial
+kind: problem
+cluster: cat-terminal
+status: draft
+body: |-
+  For each category find the initial objects, or check the one that is named. Then describe all arrows from other objects into it.
+
+  (a) Pointed sets and pointed maps.
+
+  (b) The integers, positive, negative and zero, with one arrow $m \to n$ whenever $m$ divides $n$. Find all initial objects. Which integers have an arrow to $1$?
+
+  (c) Rings with an identity element $1$. The homomorphisms preserve sums, products and $1$. Show that $\mathbb{Z}$ is initial. Then count the arrows to $\mathbb{Z}$ from $\mathbb{Z}/6$, from $\mathbb{Z} \times \mathbb{Z}$ with the operations in each coordinate, and from the polynomial ring $\mathbb{Z}[x]$.
+
+  (d) Let $\lbrace 0 \rbrace$ be the ring with one element, in which $1 = 0$. Is the arrow $\mathbb{Z} \to \lbrace 0 \rbrace$ monic?
+source:
+  path: library/evidence/smith-points.md
+references: []
+task:
+  level: 2
+  marking: judged
+  form: example-hunt
+annotations:
+  provenance:
+  - 'Written by Archē for #491.'
+requires:
+- atom: cat.cancel.initial
+  capability: read
+  reason: The words initial and terminal are defined there.
+- atom: cat.examples.pointed-sets
+  capability: read
+  reason: The category in part (a).
+- atom: cat.order.thin
+  capability: read
+  reason: Part (b) reads divisibility as a category.
+- atom: cat.examples.rings-and-boolean-algebras
+  capability: read
+  reason: The category in parts (c) and (d).
+- atom: cat.cancel.mono
+  capability: read
+  reason: Part (d) asks whether an arrow is monic.

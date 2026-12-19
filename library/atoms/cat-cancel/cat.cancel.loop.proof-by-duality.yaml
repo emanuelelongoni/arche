@@ -1,0 +1,62 @@
+id: cat.cancel.loop.proof-by-duality
+kind: proof
+cluster: cat-cancel
+status: draft
+body: |-
+  The direct proof, [[cat.cancel.loop.proof]], inserts $p \circ s$ into a chain of equations. This one calculates nothing with arrows out of $B$. It gets the theorem from two general rules for monic arrows, read backwards, and so shows that left inverses are epic for the same reason for which right inverses are monic.
+
+  *Step 1: every right inverse is monic, in every category.* Let $a$ and $b$ be arrows of any category such that $b \circ a$ is defined and is an identity arrow. An identity arrow is monic, and if a composite is monic then so is the arrow applied first. These are clauses 1 and 3 of [[cat.cancel.monic-rules]]. So $a$ is monic.
+
+  *Step 2: turn the arrows round.* Let $p \circ s = 1_B$ in the category $C$. Write $p^\star \colon B \to A$ and $s^\star \colon A \to B$ for the same arrows in the opposite category $C^{op}$. Composites are formed there in the other order, so
+  $$s^\star \circ p^\star = (p \circ s)^\star = 1_B .$$
+  The arrow $p$ was applied last, and $p^\star$ is applied first. So $p^\star$ is a right inverse in $C^{op}$.
+
+  *Step 3: read the result in $C$.* Step 1 holds in every category, hence in $C^{op}$. So $p^\star$ is monic there. This means that $p$ is epic in $C$ ([[cat.duality.notions]], clause 1). $\blacksquare$
+
+  *The same without the opposite category.* Clauses 1 and 3 of [[cat.cancel.epic-rules]] are the two dual rules. The identity arrow $p \circ s$ is epic, and if a composite is epic then so is the arrow applied last, which is $p$.
+source:
+  path: library/evidence/smith-arrows.md
+proves: cat.cancel.loop
+references:
+- cat.cancel.loop.proof
+- cat.cancel.monic-rules
+- cat.cancel.epic-rules
+- cat.duality.notions
+annotations:
+  provenance:
+  - 'Written by Archē for #466.'
+requires:
+- atom: cat.cancel.section
+  capability: apply
+  reason: Read the equation p ∘ s = 1 from the side of s and from the side of p.
+- atom: cat.cancel.monic-rules
+  capability: apply
+  reason: Identities are monic, and the first arrow of a monic composite is monic.
+- atom: cat.duality.notions
+  capability: apply
+  reason: One-sided inverses change sides in the opposite category, and monic there means epic here.
+- atom: cat.cancel.epic-rules
+  capability: apply
+  reason: The last paragraph quotes the two dual rules.
+relations:
+- relation: same-idea-as
+  target: cat.cancel.retraction.proof
+  reason: That proof is step 1, with both rules proved on the way.
+steps:
+- id: monic
+  output: In every category a right inverse is monic.
+- id: reverse
+  output: In the opposite category p is a right inverse.
+- id: read
+  output: It is monic there, so p is epic in C.
+  after:
+  - monic
+  - reverse
+lean:
+  path: lean/Arche/Lessons/Category/SecondProofs.lean
+  declaration: Arche.Lessons.Category.SecondProofs.leftInverseEpic
+  scope: >-
+    The whole statement, for any category with objects and arrows in independent universes. Step 1 is
+    rightInverseMonic, from the rules for monic arrows. It is then applied in Mathlib's opposite category.
+    The change from monic to epic is cancelNotions in FormalDuality. The last paragraph is the lemma
+    leftInverseEpicByRules.

@@ -1,0 +1,22 @@
+id: cat.build.groups-in-sets
+kind: refuted-claim
+cluster: cat-build
+status: draft
+body: |-
+  **False: "the category of groups is a subcategory of the category of sets, if each group counts as the set of its elements."** In full, the claim is that the groups can be taken as some of the objects of $\mathbf{Set}$ and the homomorphisms as some of its arrows, where a group $G$ is taken as the set $UG$ of its elements and a homomorphism $G \to H$ as the function $UG \to UH$ that it is.
+
+  *Why it is tempting.* A homomorphism is a function that satisfies a condition, and identities and composites of homomorphisms are those of functions. So conditions (ii) and (iii) of [[cat.build.subcategory]] seem to hold.
+source:
+  path: library/evidence/smith-build.md
+references:
+- cat.build.subcategory
+annotations:
+  provenance:
+  - 'Written by Archē for #483.'
+requires:
+- atom: cat.build.subcategory
+  capability: read
+  reason: Read the conditions that a subcategory has to satisfy.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: A homomorphism is a function that respects products.

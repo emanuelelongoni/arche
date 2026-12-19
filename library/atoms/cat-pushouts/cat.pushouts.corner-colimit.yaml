@@ -1,0 +1,30 @@
+id: cat.pushouts.corner-colimit
+kind: statement
+cluster: cat-pushouts
+status: draft
+body: |-
+  **Theorem (the colimit of a corner).** Let $f \colon X \to Z$ and $g \colon Y \to Z$ be arrows of a category with a common target. Regard them as a diagram $X \xrightarrow{f} Z \xleftarrow{g} Y$.
+
+  1. The object $Z$ with the legs $f$ from $X$, $g$ from $Y$ and $1_Z$ from $Z$ is a colimit of this diagram.
+  2. A cocone under this diagram is a colimit if and only if its leg from $Z$ is an isomorphism.
+
+  So the colimit of a corner is only a copy of its target. New objects come from the *limit* of a corner, which is a pullback, and from the *colimit* of a wedge, which is a pushout ([[cat.pushouts.dual]]). In the same way the limit of a wedge is a copy of its source ([[cat.diagram-size.first-index]], clause 5).
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.diagram-size.first-index
+- cat.pushouts.dual
+annotations:
+  provenance:
+  - 'Written by Archē for #517.'
+requires:
+- atom: cat.limits.colimit
+  capability: read
+  reason: The statement is about a colimit.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Clause 2 tests one leg for being an isomorphism.
+relations:
+- relation: same-idea-as
+  target: cat.cofinal.restriction
+  reason: There a cofinal part of a directed order decides about colimits. Here the one index of Z does.

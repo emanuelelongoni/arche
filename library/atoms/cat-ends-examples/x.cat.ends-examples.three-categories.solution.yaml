@@ -1,0 +1,58 @@
+id: x.cat.ends-examples.three-categories.solution
+kind: solution
+cluster: cat-ends-examples
+status: draft
+body: |-
+  (a) *Initial: yes.* Take the identity function $1_\varnothing$. For $g \colon W \to Z$ there is exactly one function $j \colon \varnothing \to W$ and exactly one function $k \colon \varnothing \to Z$. The equation $k \circ 1_\varnothing = g \circ j$ holds, because both sides are the empty function $\varnothing \to Z$. So there is exactly one arrow $1_\varnothing \to g$.
+
+  *Terminal: yes.* Let $1$ be a set with one element and take $1_1$. For $f \colon X \to Y$ there is exactly one function $j \colon X \to 1$ and exactly one function $k \colon Y \to 1$. The equation $k \circ f = 1_1 \circ j$ holds, because there is only one function $X \to 1$. The same argument works for every category with an initial or a terminal object ([[cat.ends-examples.arrow-category]]).
+
+  (b) *$\mathbb{Z}$ is initial.* Let $f \colon \mathbb{Z} \to R$ be a homomorphism. It must send $1$ to $1_R$. It preserves sums, hence also $0$ and negatives, and every integer is a sum of terms $1$ or of terms $-1$. So $f(n) = n \cdot 1_R$, and there is at most one homomorphism. This function is indeed one. It preserves sums and $1$, and it preserves products because $(m \cdot 1_R)(n \cdot 1_R) = mn \cdot 1_R$ by the distributive law. The details are in step 2 of [[cat.ends-examples.algebras.proof]].
+
+  *$\lbrace 0 \rbrace$ is terminal.* There is only one function $R \to \lbrace 0 \rbrace$. It preserves sums, products and $1$, because all elements of $\lbrace 0 \rbrace$ are equal. It is not initial: in $\lbrace 0 \rbrace$ we have $1 = 0$, so a homomorphism $\lbrace 0 \rbrace \to \mathbb{Z}$ would give $1 = 0$ in $\mathbb{Z}$.
+
+  *If $1$ need not be preserved,* then $n \mapsto 0$ and $n \mapsto n$ are two arrows $\mathbb{Z} \to \mathbb{Z}$, so $\mathbb{Z}$ is not initial any more. The ring $\lbrace 0 \rbrace$ stays terminal, by the same argument. It is now initial as well. A map $\lbrace 0 \rbrace \to R$ that preserves sums sends $0$ to $0_R$, and this map preserves products too.
+
+  (c) *The empty graph.* Without vertices there are no edges, since an edge needs a source. There is exactly one function from $\varnothing$ to the vertices of a graph $H$, and exactly one from $\varnothing$ to its edges. There is no edge at which the conditions on sources and targets could fail. So there is exactly one homomorphism.
+
+  *One vertex $v$ and one loop $l$.* From a graph $G$ we must send every vertex to $v$ and every edge to $l$. The source and the target of every edge go to $v$, and $v$ is the source and the target of $l$. So this is a homomorphism, and it is the only one.
+
+  *One vertex and no edge.* This graph is not terminal. The graph with one vertex and one loop has no homomorphism to it, because its loop has nowhere to go. $\blacksquare$
+source:
+  path: library/evidence/smith-standard.md
+references:
+- cat.ends-examples.arrow-category
+- cat.ends-examples.algebras.proof
+solves: x.cat.ends-examples.three-categories
+annotations:
+  provenance:
+  - 'Written by Archē for #492.'
+requires:
+- atom: cat.cancel.empty
+  capability: apply
+  reason: "The empty set has exactly one function to each set."
+- atom: cat.cancel.singleton
+  capability: apply
+  reason: "Each set has exactly one function to a set with one element."
+- atom: cat.slices.arrow-category
+  capability: apply
+  reason: "Check the equation of a commuting square."
+- atom: cat.ends-examples.algebras.proof
+  capability: apply
+  reason: "It contains the check that n ↦ n · 1 preserves products."
+- atom: cat.graphs.multigraph
+  capability: apply
+  reason: "Check sources and targets of edges."
+steps:
+- id: squares
+  output: "The identity of the empty set is initial, and the identity of a one-element set is terminal."
+- id: rings
+  output: "ℤ is initial because 1 must go to 1, and {0} is terminal."
+- id: without-one
+  output: "If 1 may go anywhere, ℤ is not initial and {0} is a null object."
+- id: graphs
+  output: "The empty graph is initial, and one vertex with one loop is terminal."
+lean:
+  path: lean/Arche/Lessons/Category/EndsExamples.lean
+  declaration: Arche.Lessons.Category.EndsExamples.threeCategories
+  scope: "All three parts. Part (a) is for the sets of one universe. In part (b) the rings to and from which arrows are counted lie in any universe, and arrows that need not preserve 1 are Mathlib's non-unital homomorphisms. Part (c) is for graphs in fixed universes, and graphs counts arrows for graphs in any universes."

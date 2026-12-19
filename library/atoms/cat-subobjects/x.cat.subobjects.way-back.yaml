@@ -1,0 +1,25 @@
+id: x.cat.subobjects.way-back
+kind: problem
+cluster: cat-subobjects
+status: draft
+body: |-
+  Let $f \colon X \to Y$ be a function, and let $m \colon f[X] \to Y$ be the inclusion of its image. Suppose that $f$ also factors as $f = m' \circ e'$ with $e' \colon X \to I'$ and an injective function $m' \colon I' \to Y$. Then there is a function $u \colon f[X] \to I'$ with $m' \circ u = m$.
+
+  Why is there in general no function $v$ in the other direction, from $I'$ to $f[X]$, with $m \circ v = m'$? Give an example, and say exactly when such a $v$ exists.
+source:
+  path: library/evidence/smith-subobjects.md
+references: []
+task:
+  level: 1
+  marking: judged
+  form: explain
+annotations:
+  provenance:
+  - 'Written by Archē for #519.'
+requires:
+- atom: cat.cancel.functions
+  capability: read
+  reason: The function m′ is injective.
+- atom: cat.quotients.maps
+  capability: read
+  reason: The image and its inclusion are defined there.

@@ -1,0 +1,27 @@
+id: cat.iso.arrows-only-equivalent
+kind: statement
+cluster: cat-iso
+status: draft
+body: |-
+  **Theorem (objects can be traded for identity arrows).** The definition of a category by objects and arrows, and the one by arrows alone in [[cat.iso.arrows-only]], describe the same thing. In detail:
+
+  1. *Forget the objects.* Let $C$ be a category. Its arrows, with $g \circ f$ defined when the target of $f$ is the source of $g$, form an arrows-only category $\operatorname{Arr}(C)$. Its units are exactly the identity arrows of $C$.
+  2. *Recover them.* Let $M$ be an arrows-only category. For each arrow $f$ there is exactly one unit $s(f)$ such that $f \circ s(f)$ is defined, and exactly one unit $t(f)$ such that $t(f) \circ f$ is defined. Moreover $g \circ f$ is defined if and only if $s(g) = t(f)$. Take the units as objects, let $f$ go from $s(f)$ to $t(f)$, let each unit be its own identity arrow, and keep the composites of $M$. This is a category $\operatorname{Cat}(M)$.
+  3. *The two steps undo each other.* For every arrows-only category, $\operatorname{Arr}(\operatorname{Cat}(M)) = M$. For every category $C$, the rule $A \mapsto 1_A$ on objects and $f \mapsto f$ on arrows is an isomorphism from $C$ to $\operatorname{Cat}(\operatorname{Arr}(C))$: it is one to one and onto for objects and for arrows, and it respects sources, targets, identities and composites.
+
+  The collections may be empty, and they may lie in any universe.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.iso.arrows-only
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.iso.arrows-only
+  capability: read
+  reason: The theorem compares the usual definition with this one.
+- atom: cat.products.arrows
+  capability: read
+  reason: The statement uses the source and target of an arrow, identity arrows, composites and the laws
+    of a category.

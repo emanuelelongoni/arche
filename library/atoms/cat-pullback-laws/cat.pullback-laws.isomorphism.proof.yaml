@@ -1,0 +1,49 @@
+id: cat.pullback-laws.isomorphism.proof
+kind: proof
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  *Idea.* If $g$ can be undone, the arrow to $Y$ is forced by the arrow to $X$. So $X$ itself does the work of the pullback.
+
+  *Step 1: the square commutes.* Indeed $g \circ (g^{-1} \circ f) = f = f \circ 1_X$.
+
+  *Step 2: it is universal.* Let $a \colon T \to X$ and $b \colon T \to Y$ satisfy $f \circ a = g \circ b$. Apply $g^{-1}$ to both sides. Then
+  $$b = g^{-1} \circ f \circ a .$$
+  This is the decisive step. Now $1_X \circ u = a$ holds only for $u = a$, and for this $u$ the second equation $(g^{-1} \circ f) \circ u = b$ is the one just found. So exactly one $u$ fits, and clause 1 is proved.
+
+  *Step 3: any other pullback.* Let $(P, p, q)$ be a pullback of $f$ and $g$. By [[cat.pullback-laws.unique]] there is an isomorphism $v \colon P \to X$ that respects the legs. In particular $1_X \circ v = p$. So $p = v$ is an isomorphism. $\blacksquare$
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.pullback-laws.unique
+proves: cat.pullback-laws.isomorphism
+annotations:
+  provenance:
+  - 'Written by Archē for #511.'
+requires:
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Check the unique factorisation.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Cancel g with its inverse.
+- atom: cat.pullback-laws.unique
+  capability: apply
+  reason: Compare a given pullback with the one on X.
+steps:
+- id: commute
+  output: The square on X commutes.
+- id: universal
+  output: The leg to Y is forced, so a itself is the only factor.
+  after:
+  - commute
+- id: any
+  output: The comparison arrow is p, so p is an isomorphism.
+  after:
+  - universal
+lean:
+  path: lean/Arche/Lessons/Category/PullbackLaws.lean
+  declaration: Arche.Lessons.Category.PullbackLaws.isomorphism
+  scope: >-
+    Both clauses in any category. The inverse g' is named, with both composition identities. Steps 1 and
+    2 are onSource, and step 3 applies the certificate of cat.pullback-laws.unique.

@@ -1,0 +1,46 @@
+id: cat.points.all-probes.proof
+kind: proof
+cluster: cat-points
+status: draft
+body: |-
+  *Idea.* Among all arrows into $X$ there is one that hides nothing, the identity of $X$.
+
+  *1 implies 2.* If $f = g$, then $f \circ s = g \circ s$ for every $s$.
+
+  *2 implies 3.* The identity $1_X \colon X \to X$ is a generalised element of $X$, of shape $X$. This is where it helps that every shape is allowed.
+
+  *3 implies 1.* $f = f \circ 1_X = g \circ 1_X = g$.
+
+  *One shape only.* Fix $S$. By definition $S$ is a separator if any two parallel arrows $f \ne g$ differ on some generalised element of their source of shape $S$. This says the same as: if $f$ and $g$ agree on all of them, then $f = g$. The second form is the contrapositive of the first. $\blacksquare$
+
+  *Why the theorem is easy and still useful.* The test object $X$ changes with the arrows. A separator is a single object that serves for all arrows. Finding one is a real fact about the category, as for $\mathbb{Z}$ in groups.
+source:
+  path: library/evidence/smith-points.md
+references: []
+proves: cat.points.all-probes
+annotations:
+  provenance:
+  - 'Written by Archē for #493.'
+requires:
+- atom: cat.points.generalised
+  capability: apply
+  reason: The identity arrow of X is a generalised element of X.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites and remove identity arrows.
+- atom: cat.receipts.separator
+  capability: apply
+  reason: Use the definitions of a separator and of a well-pointed category.
+steps:
+- id: trivial
+  output: Equal arrows agree on everything.
+- id: identity
+  output: The identity is one of the generalised elements.
+- id: equal
+  output: Agreement on the identity is equality.
+- id: one-shape
+  output: For one shape the condition is the definition of a separator, read backwards.
+lean:
+  path: lean/Arche/Lessons/Category/PointsAndProbes.lean
+  declaration: Arche.Lessons.Category.PointsAndProbes.allProbes
+  scope: "The cycle 1, 2, 3 for parallel arrows of any category in any universes, with every object of the category as a shape, and the equivalence for one shape. The sentences on sets and groups are certified by the theorems sets and groups."

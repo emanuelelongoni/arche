@@ -1,0 +1,34 @@
+id: cat.limits.limit
+kind: definition
+cluster: cat-limits
+status: draft
+body: |-
+  **Definition (limit).** Let $D$ be a diagram in a category ([[cat.limits.diagram]]). A cone $(L, \lambda_j)$ over $D$ is a *limit cone*, or a *limit* of $D$, if every cone $(V, c_j)$ over $D$ factors through it by exactly one arrow. In full: for every cone $(V, c_j)$ there is exactly one $u \colon V \to L$ with
+  $$\lambda_j \circ u = c_j \qquad \text{for every index } j .$$
+  This $u$ is called the *mediating arrow*. The diagram *has a limit* if there is a limit cone over it.
+
+  The word limit is also used for the vertex $L$ alone. But the legs belong to the limit. The same object with other legs is in general no limit.
+
+  *Two demands.* One mediating arrow has to exist, and there must not be a second one. Take the category of sets, and the diagram with one index and the object $X = \lbrace 0, 1 \rbrace$. A cone over it is a set $V$ with a map $V \to X$.
+
+  - $(X, 1_X)$ is a limit. The equation $1_X \circ u = c$ has the one solution $u = c$.
+  - $\lbrace 0 \rbrace$ with its inclusion is not a limit, because $1_X$ does not factor through it.
+  - $\lbrace 0, 1, 2 \rbrace$ with the map $0 \mapsto 0$, $1 \mapsto 1$, $2 \mapsto 1$ is not a limit either. Here $1_X$ factors in two ways, since $1$ can be sent to $1$ or to $2$.
+
+  In a partial order, read as a category, there is at most one arrow from one element to another. So all equations between arrows hold by themselves. A cone with vertex $b$ says only that $b$ is below every object of the diagram, and a limit is a greatest lower bound of the objects. For the empty diagram this is a greatest element. The problem [[x.cat.order.poset-limit]] works this out for nonempty diagrams that are functors.
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.limits.diagram
+- x.cat.order.poset-limit
+annotations:
+  provenance:
+  - 'Written by Archē for #499.'
+requires:
+- atom: cat.limits.cone
+  capability: read
+  reason: A limit is a cone through which every cone factors.
+relations:
+- relation: equivalent-to
+  target: cat.pullback.cone
+  reason: Its limiting cones are the limit cones of this definition.

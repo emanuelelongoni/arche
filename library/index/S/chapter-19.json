@@ -1,0 +1,559 @@
+{
+  "edition": "S",
+  "chapter": "19",
+  "expected": {
+    "results": [
+      "79",
+      "80",
+      "81",
+      "82",
+      "83"
+    ],
+    "examples": [],
+    "definitions": [
+      "75",
+      "76",
+      "77"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.d75",
+      "kind": "definition",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "A Cartesian closed category has all finite products and all exponentials.",
+      "status": "exact",
+      "atoms": [
+        "cat.closed.category"
+      ]
+    },
+    {
+      "id": "S.n19.0.examples",
+      "kind": "example",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "Set, $\\mathsf{Prop}_L$, Pos, Graph and $\\mathsf M_2$ are Cartesian closed.",
+      "status": "exact",
+      "atoms": [
+        "cat.closed.examples"
+      ],
+      "note": "Clauses 1 to 5. For sentences we ask that the language has at least one sentence.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.closed.examples.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n19.1.variation",
+      "kind": "remark",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "Some authors require all finite limits, not only finite products.",
+      "status": "exact",
+      "atoms": [
+        "cat.closed.category",
+        "cat.closed.nonempty-sets"
+      ],
+      "note": "The example that separates the two definitions is ours."
+    },
+    {
+      "id": "S.t79.1",
+      "kind": "result",
+      "pdf": [
+        174,
+        175
+      ],
+      "about": "In a Cartesian closed category $B\\cong C$ implies $A^B\\cong A^C$.",
+      "status": "exact",
+      "atoms": [
+        "cat.closed.same-exponent"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.closed.same-exponent.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t79.2",
+      "kind": "result",
+      "pdf": [
+        174,
+        176
+      ],
+      "about": "In a Cartesian closed category $(A^B)^C\\cong A^{B\\times C}$.",
+      "status": "exact",
+      "atoms": [
+        "cat.closed.power-of-power"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.closed.power-of-power.proof"
+        ],
+        "note": "The book prints an outline. We construct both arrows as it suggests and check both composites."
+      }
+    },
+    {
+      "id": "S.t79.3",
+      "kind": "result",
+      "pdf": [
+        174,
+        174
+      ],
+      "about": "In a Cartesian closed category $(A\\times B)^C\\cong A^C\\times B^C$.",
+      "status": "exact",
+      "atoms": [
+        "cat.closed.power-of-product"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.closed.power-of-product.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.closed.laws",
+          "x.cat.closed.laws.solution"
+        ]
+      }
+    },
+    {
+      "id": "S.t80.1",
+      "kind": "result",
+      "pdf": [
+        176,
+        176
+      ],
+      "about": "With an initial object $0$ in a Cartesian closed category, $A\\times0\\cong0\\cong0\\times A$.",
+      "status": "exact",
+      "atoms": [
+        "cat.closed.initial"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.closed.initial.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.closed.initial",
+          "x.cat.closed.initial.solution"
+        ]
+      },
+      "note": "Clause 1."
+    },
+    {
+      "id": "S.t80.2",
+      "kind": "result",
+      "pdf": [
+        176,
+        176
+      ],
+      "about": "With an initial object $0$ in a Cartesian closed category, $A^0\\cong1$.",
+      "status": "exact",
+      "atoms": [
+        "cat.closed.initial"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.closed.initial.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.closed.initial",
+          "x.cat.closed.initial.solution"
+        ]
+      },
+      "note": "Clause 2."
+    },
+    {
+      "id": "S.t80.3",
+      "kind": "result",
+      "pdf": [
+        176,
+        177
+      ],
+      "about": "With an initial object $0$ in a Cartesian closed category, every arrow into $0$ is an isomorphism.",
+      "status": "exact",
+      "atoms": [
+        "cat.closed.strict",
+        "cat.cancel.edges"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.closed.strict.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.closed.initial",
+          "x.cat.closed.initial.solution"
+        ]
+      },
+      "note": "Clause 1."
+    },
+    {
+      "id": "S.t80.4",
+      "kind": "result",
+      "pdf": [
+        176,
+        177
+      ],
+      "about": "With an initial object $0$ in a Cartesian closed category, every arrow out of $0$ is monic.",
+      "status": "exact",
+      "atoms": [
+        "cat.closed.strict",
+        "cat.cancel.edges"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.closed.strict.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.closed.initial",
+          "x.cat.closed.initial.solution"
+        ]
+      },
+      "note": "Clause 2."
+    },
+    {
+      "id": "S.t80.5",
+      "kind": "result",
+      "pdf": [
+        176,
+        177
+      ],
+      "about": "With an initial object $0$ in a Cartesian closed category, there is an arrow $1\\to0$ exactly when all objects are isomorphic.",
+      "status": "exact",
+      "atoms": [
+        "cat.closed.collapse"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.closed.collapse.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.closed.initial",
+          "x.cat.closed.initial.solution"
+        ]
+      },
+      "note": "Conditions (a) and (c)."
+    },
+    {
+      "id": "S.t80.6",
+      "kind": "result",
+      "pdf": [
+        176,
+        177
+      ],
+      "about": "Grp and the category of pointed sets are not Cartesian closed, since $0\\cong1$ there and not all objects are isomorphic.",
+      "status": "exact",
+      "atoms": [
+        "cat.closed.null-object"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "x.cat.closed.initial.solution",
+          "cat.closed.null-object.proof"
+        ],
+        "note": "The solution follows the book. The proof of the theorem counts points instead and also names pairs without an exponential."
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.closed.initial",
+          "x.cat.closed.initial.solution"
+        ]
+      },
+      "note": "Clauses 3 and 4."
+    },
+    {
+      "id": "S.n19.3.one",
+      "kind": "example",
+      "pdf": [
+        177,
+        177
+      ],
+      "about": "The category with one object and one arrow is Cartesian closed.",
+      "status": "exact",
+      "atoms": [
+        "cat.closed.examples",
+        "cat.closed.degenerate"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.closed.examples.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.closed.laws",
+          "x.cat.closed.laws.solution"
+        ]
+      },
+      "note": "Clause 6."
+    },
+    {
+      "id": "S.d76",
+      "kind": "definition",
+      "pdf": [
+        177,
+        177
+      ],
+      "about": "A degenerate Cartesian closed category has exactly one arrow between any two objects, each an isomorphism.",
+      "status": "exact",
+      "atoms": [
+        "cat.closed.degenerate",
+        "cat.receipts.degenerate"
+      ],
+      "print": {
+        "where": "claim",
+        "fault": "edge-case",
+        "note": "The condition also holds for the empty category, which has no terminal object and is not Cartesian closed. The definition needs at least one object.",
+        "corrected": [
+          "cat.closed.degenerate"
+        ]
+      },
+      "note": "Not a unit of our tickets. A criterion of #508 asks for the corrected definition."
+    },
+    {
+      "id": "S.t81",
+      "kind": "result",
+      "pdf": [
+        178,
+        178
+      ],
+      "about": "A Cartesian closed category with an initial object $0\\cong1$ is degenerate.",
+      "status": "exact",
+      "atoms": [
+        "cat.closed.collapse"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.closed.collapse.proof"
+        ],
+        "note": "The book uses that all objects become terminal. We use that they become initial."
+      },
+      "note": "Conditions (b) and (d)."
+    },
+    {
+      "id": "S.n19.4.correspondence",
+      "kind": "argument",
+      "pdf": [
+        178,
+        178
+      ],
+      "about": "In a Cartesian closed category $f$ and the transpose of $f\\circ\\pi_A$ determine each other, with $f=ev\\circ(\\ulcorner f\\urcorner\\times1_A)\\circ\\pi_A^{-1}$.",
+      "status": "exact",
+      "atoms": [
+        "cat.transpose.name",
+        "cat.transpose.points"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.transpose.points.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.d77",
+      "kind": "definition",
+      "pdf": [
+        178,
+        178
+      ],
+      "about": "The name of $f:A\\to C$ is the transpose $1\\to C^A$ of $f\\circ\\pi_A$.",
+      "status": "exact",
+      "atoms": [
+        "cat.transpose.name"
+      ]
+    },
+    {
+      "id": "S.t82",
+      "kind": "result",
+      "pdf": [
+        178,
+        179
+      ],
+      "about": "Evaluating the name of $f$ at a point $\\vec x$ gives $f\\circ\\vec x$.",
+      "status": "exact",
+      "atoms": [
+        "cat.transpose.name-value"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.transpose.name-value.proof"
+        ],
+        "note": "The same two facts, written as equations in place of two pasted diagrams."
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.transpose.name-value",
+          "x.cat.transpose.name-value.solution"
+        ]
+      },
+      "print": {
+        "where": "proof",
+        "fault": "misprint",
+        "note": "On page 161 the second leg of the displayed wedge, labelled $1_A\\circ\\vec x$, is printed with target $C$. It must be $A$, as the diagram above it shows. The proof is otherwise sound.",
+        "corrected": [
+          "cat.transpose.name-value.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n19.5.cantor-set",
+      "kind": "argument",
+      "pdf": [
+        179,
+        179
+      ],
+      "about": "In Set there is no surjection from $A$ onto the functions $A\\to C$ when $C$ has at least two members.",
+      "status": "exact",
+      "atoms": [
+        "cat.transpose.cantor",
+        "cat.exponentials.countable",
+        "x.grp.order.sets-families-multisets.17"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.transpose.cantor.proof"
+        ]
+      },
+      "note": "Clause 2."
+    },
+    {
+      "id": "S.t83",
+      "kind": "result",
+      "pdf": [
+        179,
+        180
+      ],
+      "about": "Lawvere's fixed point theorem: a point-surjective arrow $A\\to C^A$ forces every endomorphism of $C$ to have a fixed point.",
+      "status": "exact",
+      "atoms": [
+        "cat.transpose.fixed-point"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.transpose.fixed-point.proof"
+        ],
+        "note": "The same arrow and the same two computations. For the second one we use Theorem 82 in place of Theorem 58."
+      },
+      "note": "Only binary products, a terminal object and the one exponential are assumed. The case of a Cartesian closed category is stated as well."
+    },
+    {
+      "id": "S.n19.5.cantor-from-fixed-points",
+      "kind": "argument",
+      "pdf": [
+        180,
+        180
+      ],
+      "about": "In Set a $C$ with two or more points has an endomap without fixed points, so Theorem 83 gives the generalized Cantor theorem.",
+      "status": "exact",
+      "atoms": [
+        "cat.transpose.cantor"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.transpose.cantor.proof"
+        ],
+        "note": "The book takes a permutation without fixed points. We take an explicit function that need not be a permutation."
+      }
+    },
+    {
+      "id": "S.n19.5.yanofsky",
+      "kind": "remark",
+      "pdf": [
+        180,
+        180
+      ],
+      "about": "The diagonal arguments of Cantor, Gödel and Tarski share one scheme, which can be stated without categories.",
+      "status": "exact",
+      "atoms": [
+        "cat.transpose.diagonal-scheme",
+        "cat.transpose.diagonal-uses"
+      ],
+      "note": "The scheme is proved. What has to be known about formal theories is quoted from Yanofsky or assumed, and the atom says which.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.transpose.diagonal-scheme.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n19.6.lambda",
+      "kind": "remark",
+      "pdf": [
+        180,
+        181
+      ],
+      "about": "Typed lambda calculi and Cartesian closed categories correspond, with types as objects (mentioned only).",
+      "status": "exact",
+      "atoms": [
+        "cat.closed.lambda",
+        "cat.transpose.correspondence"
+      ],
+      "note": "The dictionary and two theorems are quoted from one source, and the exact correspondence, which the book only mentions, from another. Both sources were opened. Nothing is proved."
+    },
+    {
+      "id": "S.n19.2.no-initial",
+      "kind": "remark",
+      "pdf": [
+        176,
+        176
+      ],
+      "about": "A Cartesian closed category need not have an initial object.",
+      "status": "exact",
+      "atoms": [
+        "cat.closed.no-initial"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "The example is ours. The book gives none."
+    }
+  ]
+}

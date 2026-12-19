@@ -1,0 +1,51 @@
+id: cat.product-examples.missing
+kind: example
+cluster: cat-product-examples
+status: draft
+body: |-
+  Two categories in which some pair of objects has no product. Each shows another way to fail.
+
+  *A partial order.* Let $P = \lbrace a, b, c, d \rbrace$ with $a \le c$, $a \le d$, $b \le c$, $b \le d$ and $x \le x$ for every $x$, and with no other comparisons. This is a partial order. By [[cat.product-examples.preorder]] a product of two objects is a greatest lower bound.
+
+  - The lower bounds of $c$ and $d$ are $a$ and $b$. Neither $a \le b$ nor $b \le a$, so there is no greatest one. So $c$ and $d$ have no product. There are too many candidates and none of them is best.
+  - The elements $a$ and $b$ have no lower bound at all, so they have no product either. Here there is no candidate.
+  - If $x \le y$, then $x$ is a greatest lower bound of $x$ and $y$. So comparable elements have a product, the smaller of the two.
+
+  In the same way $a$ and $b$ have the two upper bounds $c$ and $d$ and no coproduct, and $c$ and $d$ have no upper bound.
+
+  *Sets with at most two members.* Take as objects the sets with at most two members, and as arrows all functions between them. They form a category ([[cat.examples.finite-sets]]). Let $X = \lbrace 0, 1 \rbrace$. We show that $X$ has no product with itself in this category.
+
+  Suppose that an object $Q$ with $p_1, p_2 \colon Q \to X$ were such a product. Take the one-element set $1$, which is an object of the category. A function $1 \to X$ is the choice of an element, so there are two of them, and there are four pairs of such functions. For each pair $(x, y)$ there is an arrow $u \colon 1 \to Q$ with $p_1 \circ u = x$ and $p_2 \circ u = y$, and different pairs need different $u$. So there are at least four functions $1 \to Q$. But there are only as many as $Q$ has members, and these are at most two. This is a contradiction.
+
+  It would not be enough to say that the set of pairs $\lbrace 0, 1 \rbrace \times \lbrace 0, 1 \rbrace$ has four members and is therefore not an object. That excludes one candidate. The count of arrows excludes every object at once.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.examples.finite-sets
+- cat.product-examples.preorder
+annotations:
+  provenance:
+  - 'Written by Archē for #498.'
+requires:
+- atom: cat.product-examples.preorder
+  capability: apply
+  reason: Products in a partial order are greatest lower bounds.
+- atom: cat.products.binary
+  capability: apply
+  reason: Each pair of arrows from the one-element set needs an arrow of its own into the product.
+- atom: cat.examples.finite-sets
+  capability: apply
+  reason: A choice of sets with all functions between them is a category.
+relations:
+- relation: same-idea-as
+  target: cat.pairing.needs-pairs
+  reason: There the same count of arrows is made for groups with at most two elements.
+lean:
+  path: lean/Arche/Lessons/Category/ProductExamples.lean
+  declaration: Arche.Lessons.Category.ProductExamples.missing
+  scope: >-
+    Both categories. That the relation on four elements is a partial order is square_order. For it
+    the first conjunct lists the bounds, which are found by enumeration. The second says that the two pairs have no product and no coproduct, and that comparable
+    elements have the smaller one as product. The last conjunct is for types with at most two elements in
+    any one universe. An object with two different elements has no product with itself. The count of four
+    arrows from a one-element type is no_square.

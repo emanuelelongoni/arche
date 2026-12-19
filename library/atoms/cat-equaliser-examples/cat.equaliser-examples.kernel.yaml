@@ -1,0 +1,45 @@
+id: cat.equaliser-examples.kernel
+kind: statement
+cluster: cat-equaliser-examples
+status: draft
+body: |-
+  **Theorem (the kernel of a group homomorphism, described by arrows).** Let $f \colon X \to Y$ be a homomorphism of groups. Let $o \colon X \to Y$ be the trivial homomorphism, which sends every element to the identity element $e$ of $Y$. Let $i \colon \ker f \to X$ be the inclusion of the kernel.
+
+  1. $o$ is the composite $X \to 1 \to Y$ through a group with one element. So $o$ is the zero arrow from $X$ to $Y$ in the category of groups.
+  2. $(\ker f, i)$ is an equaliser of $f$ and $o$. So it is a kernel of $f$ in the sense of [[cat.equaliser-examples.arrow-kernel]].
+  3. A homomorphism $k \colon L \to X$ is an equaliser of $f$ and $o$ if and only if $k$ is injective and its image is $\ker f$.
+
+  So the kernel can be recognised without looking at elements, up to an isomorphism of its source. Clause 1 names $o$ by arrows, and clause 3 says that the equalisers of $f$ and $o$ are exactly the injective homomorphisms onto $\ker f$.
+
+  *Example.* Let $f \colon \mathbb{Z} \to \mathbb{Z}/3$ be reduction modulo $3$. The inclusion of the multiples of $3$ is an equaliser of $f$ and $o$. So is the homomorphism $\mathbb{Z} \to \mathbb{Z}$ with $n \mapsto 3n$.
+source:
+  path: library/evidence/smith-standard.md
+references:
+- cat.equaliser-examples.arrow-kernel
+annotations:
+  provenance:
+  - 'Written by Archē for #503.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: "It defines forks and equalisers in any category."
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: "It defines homomorphisms, kernels and images."
+- atom: cat.equaliser-examples.arrow-kernel
+  capability: read
+  reason: "It defines zero arrows and kernels by arrows."
+- atom: cat.arrows.laws
+  capability: read
+  reason: "The equaliser is taken in the category of groups."
+relations:
+- relation: same-idea-as
+  target: cat.pullback.kernel
+  reason: "There the kernel is a pullback along the trivial group. Here the trivial group is hidden in the trivial homomorphism."
+- relation: specialises
+  target: cat.equaliser-examples.monoids
+  reason: "The kernel is the set where f agrees with the trivial homomorphism."
+lean:
+  path: lean/Arche/Lessons/Category/EqualiserExamples.lean
+  declaration: Arche.Lessons.Category.EqualiserExamples.kernel
+  scope: "All clauses. The factorisations of steps 3 and 5 are for groups in any universes, and the zero arrow, the equaliser and the equivalence of clause 3 are in Mathlib's GrpCat of one universe. The example with ℤ and ℤ/3 is included, written multiplicatively."

@@ -1,0 +1,70 @@
+id: cat.diagram-size.first-index.proof
+kind: proof
+cluster: cat-diagram-size
+status: draft
+body: |-
+  *Idea.* A cone over such a diagram is determined by its leg to $D_r$, and this leg can be any arrow. So we only have to look at arrows into $D_r$.
+
+  *Step 1: cones.* The equations of a cone $(V, c_j)$ are $d_j \circ c_r = c_j$ for $j \neq r$. For $j = r$ the same equation $1_{D_r} \circ c_r = c_r$ holds anyway. So the cones with vertex $V$ are the families $c_j = d_j \circ c$, one for each arrow $c = c_r \colon V \to D_r$.
+
+  *Step 2: maps of cones.* Let $(L, \lambda_j)$ be a cone and $u \colon V \to L$ an arrow with $\lambda_r \circ u = c_r$. Then $\lambda_j \circ u = d_j \circ \lambda_r \circ u = d_j \circ c_r = c_j$ for every $j$. So only the leg to $D_r$ has to be checked. Together with step 1 this says: $(L, \lambda_j)$ is a limit if and only if every arrow $c \colon V \to D_r$, from any object $V$, is $\lambda_r \circ u$ for exactly one $u$.
+
+  *Step 3: an isomorphism is enough.* If $\lambda_r$ is an isomorphism, then $\lambda_r \circ u = c$ holds for $u = \lambda_r^{-1} \circ c$ and for no other $u$. So $(L, \lambda_j)$ is a limit. The cone $(D_r, d_j)$ has the leg $1_{D_r}$ at $r$. This gives clause 1.
+
+  *Step 4: an isomorphism is necessary.* Let $(L, \lambda_j)$ be a limit. Use the condition of step 2 for two arrows.
+
+  - For $c = 1_{D_r}$ there is a $u \colon D_r \to L$ with $\lambda_r \circ u = 1_{D_r}$.
+  - For $c = \lambda_r$ there is only one $v \colon L \to L$ with $\lambda_r \circ v = \lambda_r$. The identity $1_L$ is one. And $u \circ \lambda_r$ is one, since $\lambda_r \circ u \circ \lambda_r = 1_{D_r} \circ \lambda_r = \lambda_r$. So $u \circ \lambda_r = 1_L$.
+
+  Hence $u$ is an inverse of $\lambda_r$. With step 1, where now $c = \lambda_r = o$, this gives clause 2.
+
+  *Step 5: the three cases.* In clause 3 the index $r$ is the only one. In clause 4 it is the index of $X$, and there is one other index. In clause 5 it is the index of $X$, the middle of the wedge, and there are two others. $\blacksquare$
+
+  *Where the shape is used.* Only in step 1. Without further edges the leg at $r$ is free. A second edge $g \colon X \to Y$ beside $f$ would ask for $f \circ c = g \circ c$.
+source:
+  path: library/evidence/smith-limits.md
+references: []
+proves: cat.diagram-size.first-index
+annotations:
+  provenance:
+  - 'Written by Archē for #510.'
+requires:
+- atom: cat.limits.cone
+  capability: apply
+  reason: Write out the equations of a cone.
+- atom: cat.limits.limit
+  capability: apply
+  reason: Use existence and uniqueness of the mediating arrow.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Check both equations for the inverse.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites and remove identity arrows.
+steps:
+- id: cones
+  output: A cone is determined by its leg at r, which can be any arrow.
+- id: maps
+  output: A map of cones has to respect only the leg at r.
+  after:
+  - cones
+- id: enough
+  output: If this leg is an isomorphism, the cone is a limit.
+  after:
+  - maps
+- id: necessary
+  output: The factorisations of the identity and of the leg itself give an inverse.
+  after:
+  - maps
+- id: cases
+  output: One object, one arrow and a wedge are such diagrams.
+  after:
+  - enough
+  - necessary
+lean:
+  path: lean/Arche/Lessons/Category/DiagramClosure.lean
+  declaration: Arche.Lessons.Category.DiagramClosure.firstIndex
+  scope: >-
+    Clauses 1 to 5 in any category, for any collection of indices. The shape condition is Starts.
+    Step 1 is firstCone, step 2 is firstTest, steps 3 and 4 are isoTest, and step 5 is oneObject,
+    oneArrow and oneWedge.

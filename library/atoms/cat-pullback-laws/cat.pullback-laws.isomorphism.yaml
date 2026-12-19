@@ -1,0 +1,24 @@
+id: cat.pullback-laws.isomorphism
+kind: statement
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  **Theorem (pulling back an isomorphism).** Let $f \colon X \to Z$ be any arrow of a category and let $g \colon Y \to Z$ be an isomorphism.
+
+  1. The object $X$ with the legs $1_X \colon X \to X$ and $g^{-1} \circ f \colon X \to Y$ is a pullback of $f$ and $g$. So an isomorphism can be pulled back along every arrow into its target.
+  2. If $P$ with $p \colon P \to X$ and $q \colon P \to Y$ is any pullback of $f$ and $g$, then $p$ is an isomorphism.
+
+  Nothing is assumed about $f$, and no other pullback has to exist in the category.
+source:
+  path: library/evidence/smith-pullbacks.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #511.'
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: The statement is about pullbacks of f and g.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The arrow g is an isomorphism, and so is p.

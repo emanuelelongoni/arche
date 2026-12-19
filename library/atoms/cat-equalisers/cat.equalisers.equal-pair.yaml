@@ -1,0 +1,30 @@
+id: cat.equalisers.equal-pair
+kind: statement
+cluster: cat-equalisers
+status: draft
+body: |-
+  **Theorem (equal arrows, and preorders).**
+
+  1. Let $f, g \colon X \to Y$ be parallel arrows of a category. The identity arrow $1_X$ is an equaliser of $f$ and $g$ if and only if $f = g$.
+  2. Let $C$ be a category with at most one arrow from any object to any other, such as the category of a preorder ([[cat.order.thin]]). Then $C$ has all equalisers. An equaliser of $f, g \colon X \to Y$ is $1_X$.
+source:
+  path: library/evidence/smith-equalisers.md
+references:
+- cat.order.thin
+annotations:
+  provenance:
+  - 'Written by Archē for #502.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: The statement is about forks and equalisers in any category.
+- atom: cat.equalisers.all
+  capability: read
+  reason: Clause 2 says that a category has all equalisers.
+- atom: cat.order.thin
+  capability: read
+  reason: Clause 2 is about these categories, and the category of a preorder is defined there.
+relations:
+- relation: contrasts-with
+  target: cat.equalisers.group
+  reason: In a group read as a category, different parallel arrows exist and never have an equaliser.

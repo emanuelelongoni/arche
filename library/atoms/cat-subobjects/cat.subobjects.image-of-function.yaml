@@ -1,0 +1,33 @@
+id: cat.subobjects.image-of-function
+kind: statement
+cluster: cat-subobjects
+status: draft
+body: |-
+  **Theorem (the image of a function is an image).** In the category of sets, let $f \colon X \to Y$ be a function. Let $m \colon f[X] \to Y$ be the inclusion of its usual image $f[X] = \lbrace f(x) : x \in X \rbrace$.
+
+  1. The subobject $(f[X], m)$ is an image of $f$ in the sense of [[cat.subobjects.image]].
+  2. If $(I, n)$ is any image of $f$, then $n[I] = f[X]$, and $i \mapsto n(i)$ is a bijection from $I$ to $f[X]$.
+  3. Let $f = m' \circ e'$ with $m' \colon I' \to Y$ monic. There is a function $v \colon I' \to f[X]$ with $m \circ v = m'$ if and only if $m'[I'] = f[X]$.
+
+  By part 1 the subobject $(f[X], m)$ is included in every $(I', m')$ through which $f$ factors. By part 3 the reverse inclusion fails as soon as $m'$ reaches an element of $Y$ that is not a value of $f$. For example, let $X = \lbrace 0 \rbrace$, $Y = \lbrace 0, 1 \rbrace$ and $f(0) = 0$. Then $f$ factors through $(Y, 1_Y)$, and $1_Y$ does not factor through the inclusion of $\lbrace 0 \rbrace$.
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.subobjects.image
+annotations:
+  provenance:
+  - 'Written by Archē for #519.'
+requires:
+- atom: cat.subobjects.image
+  capability: read
+  reason: The theorem finds the images, in this sense, of a function.
+- atom: cat.quotients.maps
+  capability: read
+  reason: The usual image and its inclusion are defined there.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: Part 2 gives a bijection.
+relations:
+- relation: illuminates
+  target: cat.factor.through-image
+  reason: The epi-mono factorisation of a function goes through an image of that function.

@@ -1,0 +1,23 @@
+id: cat.pairing.precompose
+kind: statement
+cluster: cat-pairing
+status: draft
+body: |-
+  In any category let $(P, p_1, p_2)$ be a product of $X$ and $Y$. For all arrows $e : R \to S$, $f : S \to X$ and $g : S \to Y$,
+
+  $$\langle f, g \rangle \circ e = \langle f \circ e,\ g \circ e \rangle .$$
+
+  An arrow that comes before a pairing may be moved inside, into both components. No product other than $P$ is needed.
+source:
+  path: library/evidence/smith-products.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #494.'
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: "Both sides are arrows into the same product."
+- atom: cat.products.arrows
+  capability: read
+  reason: "The endpoints of e, f and g make all four composites defined."

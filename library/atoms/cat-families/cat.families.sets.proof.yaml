@@ -1,0 +1,38 @@
+id: cat.families.sets.proof
+kind: proof
+cluster: cat-families
+status: draft
+body: |-
+  *Idea.* An element of the Cartesian product is nothing but its list of coordinates. So a function into it is nothing but a list of functions.
+
+  *Existence.* For $s \in S$ the family $(a_j(s))_{j \in J}$ has its $j$-th member in $X_j$. So it is an element of $\prod_j X_j$, and $u(s) = (a_j(s))_j$ defines a function. Its $k$-th coordinate is $\pi_k(u(s)) = a_k(s)$. This holds for every $s$, so $\pi_k \circ u = a_k$ for every $k$.
+
+  *Uniqueness.* Let $v : S \to \prod_j X_j$ satisfy $\pi_k \circ v = a_k$ for every $k$. For each $s$ the family $v(s)$ has $k$-th member $\pi_k(v(s)) = a_k(s)$. Two families with the same members at every index are equal, so $v(s) = u(s)$. This holds for every $s$, so $v = u$. $\blacksquare$
+
+  *Where the hypothesis enters.* Since $J$ is a set, the families with $x_j \in X_j$ form a set, which is an object of the category. No choice is made: the members $a_j(s)$ are given. If some $X_k$ is empty, the functions $a_j$ exist only when $S$ is empty, and the argument still applies.
+source:
+  path: library/evidence/smith-products.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #497.'
+requires:
+- atom: grp.order.cartesian-product
+  capability: apply
+  reason: "Families with the same members are equal, and they form a set."
+- atom: cat.families.product
+  capability: apply
+  reason: "Check existence and uniqueness for an arbitrary source."
+- atom: cat.products.arrows
+  capability: apply
+  reason: "Functions are equal when they agree at every input."
+proves: cat.families.sets
+steps:
+- id: existence
+  output: "The function that lists all values has the required projections."
+- id: uniqueness
+  output: "A function with these projections has the same coordinates at every input."
+lean:
+  path: lean/Arche/Lessons/Category/FamilyProducts.lean
+  declaration: Arche.Lessons.Category.FamilyProducts.sets
+  scope: "The Cartesian product is a product in the category of sets of any one universe, and a product exists for index types in bijection with a set of that universe. Empty factors and the empty family are included. setPairing gives the pairing for functions between sets of any sizes."

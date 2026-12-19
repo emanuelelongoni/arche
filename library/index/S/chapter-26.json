@@ -1,0 +1,596 @@
+{
+  "edition": "S",
+  "chapter": "26",
+  "expected": {
+    "results": [
+      "123",
+      "124",
+      "125",
+      "126",
+      "127",
+      "128"
+    ],
+    "examples": [],
+    "definitions": [
+      "100",
+      "101",
+      "102",
+      "103",
+      "104"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.d100",
+      "kind": "definition",
+      "pdf": [
+        243,
+        243
+      ],
+      "about": "A sequence object is an object with a point and an endomorphism.",
+      "status": "exact",
+      "atoms": [
+        "cat.recursion.sequence"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.d101",
+      "kind": "definition",
+      "pdf": [
+        243,
+        243
+      ],
+      "about": "Sequence objects form a category whose arrows preserve the start and commute with the step.",
+      "status": "exact",
+      "atoms": [
+        "cat.numbers.sequences",
+        "cat.recursion.sequence"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "Clause 1. The check that identities and composites satisfy the two equations is in the proof."
+    },
+    {
+      "id": "S.n26.1.constraint",
+      "kind": "argument",
+      "pdf": [
+        243,
+        243
+      ],
+      "about": "An arrow of sequence objects carries each equation between terms of the first sequence to the second, so the target has at least as many coincidences.",
+      "status": "exact",
+      "atoms": [
+        "cat.numbers.sequences",
+        "cat.recursion.dial"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.numbers.sequences.proof"
+        ],
+        "note": "The induction on the number of steps is written out."
+      },
+      "note": "Clause 3.",
+      "record": "S.p242-245.nno"
+    },
+    {
+      "id": "S.d102",
+      "kind": "definition",
+      "pdf": [
+        243,
+        244
+      ],
+      "about": "A natural numbers object is an initial sequence object.",
+      "status": "exact",
+      "atoms": [
+        "cat.recursion.nno"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n26.1.why",
+      "kind": "argument",
+      "pdf": [
+        244,
+        244
+      ],
+      "about": "In Set an initial sequence neither repeats nor has stray members.",
+      "status": "exact",
+      "atoms": [
+        "cat.numbers.sets",
+        "cat.recursion.iterator",
+        "cat.recursion.dial"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.numbers.sets.proof"
+        ],
+        "note": "Steps 1 and 2. For a stray member the book says that some target receives two arrows. We name the target, the sequence itself."
+      },
+      "note": "(a) implies (b). The converse and the postulates are added."
+    },
+    {
+      "id": "S.n26.1.coding",
+      "kind": "question",
+      "pdf": [
+        244,
+        244
+      ],
+      "about": "Show that the sets $\\emptyset,\\{\\emptyset\\},\\dots$ with $n\\mapsto n\\cup\\{n\\}$ form a natural numbers object in Set.",
+      "status": "exact",
+      "atoms": [
+        "x.cat.recursion.set-coding",
+        "cat.recursion.iterator"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.recursion.set-coding"
+        ]
+      }
+    },
+    {
+      "id": "S.t123",
+      "kind": "result",
+      "pdf": [
+        244,
+        244
+      ],
+      "about": "Two natural numbers objects of a category are isomorphic.",
+      "status": "exact",
+      "atoms": [
+        "cat.numbers.unique",
+        "cat.quotients.initial-iso"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.numbers.unique.proof"
+        ]
+      },
+      "note": "With exactly one isomorphism that respects zero and successor. The book says this in its proof."
+    },
+    {
+      "id": "S.n26.1.trivial",
+      "kind": "example",
+      "pdf": [
+        244,
+        244
+      ],
+      "about": "If all endomorphisms are identities, the terminal object is a natural numbers object.",
+      "status": "exact",
+      "atoms": [
+        "cat.numbers.trivial"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.numbers.trivial.proof"
+        ]
+      },
+      "note": "Clause 3. Clauses 1 and 2 say exactly when the natural numbers object is trivial."
+    },
+    {
+      "id": "S.d103",
+      "kind": "definition",
+      "pdf": [
+        244,
+        244
+      ],
+      "about": "A natural numbers object is non-trivial when $s\\circ z\\ne z$.",
+      "status": "exact",
+      "atoms": [
+        "cat.numbers.non-trivial"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.t124",
+      "kind": "result",
+      "pdf": [
+        245,
+        245
+      ],
+      "about": "In a nice enough category every natural numbers object is non-trivial.",
+      "status": "exact",
+      "atoms": [
+        "cat.numbers.not-trivial"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.numbers.not-trivial.proof"
+        ],
+        "note": "The sequence of false and negation. We add the converse."
+      },
+      "note": "Clause 2. Clause 1 names what is used: an initial object, a classifier, 0 → 1 monic, and no arrow 1 → 0. Clause 2 asks for a Cartesian closed category, not for all finite limits."
+    },
+    {
+      "id": "S.d104.1",
+      "kind": "definition",
+      "pdf": [
+        245,
+        245
+      ],
+      "about": "An object is point-infinite when some of its point elements match the natural numbers.",
+      "status": "exact",
+      "atoms": [
+        "cat.numbers.infinite-object"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "First item."
+    },
+    {
+      "id": "S.d104.2",
+      "kind": "definition",
+      "pdf": [
+        245,
+        245
+      ],
+      "about": "An object is Dedekind-infinite when it has an endomorphism that is injective but not surjective on points.",
+      "status": "exact",
+      "atoms": [
+        "cat.numbers.infinite-object"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "Second item."
+    },
+    {
+      "id": "S.t125.1",
+      "kind": "result",
+      "pdf": [
+        245,
+        246
+      ],
+      "about": "A natural numbers object in a nice enough category is point-infinite.",
+      "status": "exact",
+      "atoms": [
+        "cat.numbers.infinite-with-product",
+        "cat.numbers.infinite"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.numbers.infinite-with-product.proof",
+          "cat.numbers.infinite.proof"
+        ],
+        "note": "By the predecessor, as in the book: a repetition is stepped back until zero would be a successor. The second proof does without the product N × N. It cuts the sequence off and compares even with odd places."
+      },
+      "note": "Clause 2 of both atoms. The first assumes a product N × N and a non-trivial natural numbers object, and a paragraph gives the case of the book. The second needs no product."
+    },
+    {
+      "id": "S.t125.2",
+      "kind": "result",
+      "pdf": [
+        245,
+        245
+      ],
+      "about": "A natural numbers object in a nice enough category is Dedekind-infinite.",
+      "status": "exact",
+      "atoms": [
+        "cat.numbers.infinite-with-product",
+        "cat.numbers.infinite"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.numbers.infinite-with-product.proof",
+          "cat.numbers.infinite.proof"
+        ],
+        "note": "By the predecessor, as in the book, both for point-injective and for not point-surjective. The second proof gets the latter from a sequence that jumps back to zero."
+      },
+      "note": "Clause 1 of the first atom, clauses 1 and 3 of the second. Both use only a product N × N and that the natural numbers object is non-trivial."
+    },
+    {
+      "id": "S.n26.2.finset",
+      "kind": "question",
+      "pdf": [
+        245,
+        245
+      ],
+      "about": "Explain why FinSet has no natural numbers object.",
+      "status": "exact",
+      "atoms": [
+        "x.cat.numbers.finite-sets",
+        "cat.numbers.finite-ordinals",
+        "cat.numbers.finitely-many-points"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "x.cat.numbers.finite-sets.solution",
+          "cat.numbers.finitely-many-points.proof"
+        ],
+        "note": "The book calls it a corollary of Theorem 125 and asks why. The proof of the general theorem is this corollary. The solution of the problem uses a repetition instead."
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.numbers.finite-sets",
+          "x.cat.numbers.finite-sets.solution"
+        ]
+      },
+      "note": "Clause 5 of the theorem on finite ordinals, and the theorem on finitely many points."
+    },
+    {
+      "id": "S.t126",
+      "kind": "result",
+      "pdf": [
+        245,
+        247
+      ],
+      "about": "There is an arrow $p:N\\to N$ with $p\\circ z=z$ and $p\\circ s=1_N$.",
+      "status": "stronger",
+      "atoms": [
+        "cat.numbers.predecessor",
+        "cat.numbers.predecessor-always",
+        "cat.numbers.predecessor-always.witness"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.numbers.predecessor.proof"
+        ]
+      },
+      "note": "For every category with a terminal object in which N × N exists. Uniqueness of the arrow is added. The witness shows that the product cannot be left out.",
+      "print": {
+        "where": "proof",
+        "fault": "misprint",
+        "note": "PDF 246: the arrow from 1 to N × N is said to send the initial object to a pair of zeros. 1 is the terminal object. Its one element, or the initial member of the sequence, is meant. The same page says that v has the extension of the predecessor function. This holds for the values that v produces from the pair of zeros, not for v.",
+        "corrected": [
+          "cat.numbers.predecessor.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n26.3.postulates",
+      "kind": "argument",
+      "pdf": [
+        247,
+        247
+      ],
+      "about": "The Dedekind-Peano postulates, with induction stated for subsets of the numbers.",
+      "status": "exact",
+      "atoms": [
+        "cat.numbers.postulates",
+        "cat.recursion.naturals"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "Both forms of induction, and why they agree if every subset counts as a property."
+    },
+    {
+      "id": "S.n26.3.categorial",
+      "kind": "argument",
+      "pdf": [
+        247,
+        247
+      ],
+      "about": "The first four postulates hold for a natural numbers object in a nice enough category; in particular the successor is injective.",
+      "status": "exact",
+      "atoms": [
+        "cat.numbers.peano",
+        "cat.numbers.infinite"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.numbers.peano.proof"
+        ],
+        "note": "The successor is cancelled by the predecessor. For zero see S.t125.2."
+      },
+      "note": "Clause 4 says that the successor is monic, which includes the statement on points."
+    },
+    {
+      "id": "S.t127",
+      "kind": "result",
+      "pdf": [
+        248,
+        248
+      ],
+      "about": "A subobject of $N$ that contains zero and is closed under successor is isomorphic to $N$.",
+      "status": "exact",
+      "atoms": [
+        "cat.numbers.induction-with-classifier",
+        "cat.numbers.induction"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.numbers.induction-with-classifier.proof",
+          "cat.numbers.induction.proof"
+        ],
+        "note": "As in the book: a right inverse makes the arrow epic, and with a subobject classifier monic and epic give an isomorphism. The second proof has the same first step and then cancels the monic arrow."
+      },
+      "note": "Clause 2 of the first atom, with a subobject classifier. The book's definition of a classifier also asks for all pullbacks. The atom does not need them. The second atom is stronger: it needs only the terminal object and the natural numbers object. In both the given arrow is an isomorphism."
+    },
+    {
+      "id": "S.n26.4.unary",
+      "kind": "argument",
+      "pdf": [
+        248,
+        249
+      ],
+      "about": "Initiality defines a unary function by primitive recursion from a value and a step.",
+      "status": "exact",
+      "atoms": [
+        "cat.recursion.rules",
+        "cat.recursion.nno",
+        "cat.recursion.iterator"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n26.4.parameter",
+      "kind": "argument",
+      "pdf": [
+        249,
+        249
+      ],
+      "about": "Condition (P) expresses recursion with a fixed parameter by a triangle and a square on $N\\times N$.",
+      "status": "exact",
+      "atoms": [
+        "cat.recursion.rules",
+        "cat.recursion.parameter"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "where": "claim",
+        "fault": "misprint",
+        "note": "The condition places the arrow in a category E that has not been introduced."
+      },
+      "record": "S.p246-249.rules"
+    },
+    {
+      "id": "S.n26.4.addition",
+      "kind": "example",
+      "pdf": [
+        250,
+        250
+      ],
+      "about": "Addition is the arrow given by (P) for the identity and the successor, and it adds numerals.",
+      "status": "exact",
+      "atoms": [
+        "cat.recursion.numbers",
+        "cat.recursion.addition"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "cat.recursion.check"
+        ]
+      }
+    },
+    {
+      "id": "S.t128",
+      "kind": "result",
+      "pdf": [
+        250,
+        251
+      ],
+      "about": "For $g:A\\to C$ and $h:C\\to C$ there is exactly one $u:A\\times N\\to C$ that starts at $g$ and steps by $h$.",
+      "status": "exact",
+      "atoms": [
+        "cat.recursion.parameter"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.recursion.parameter.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "cat.recursion.finish"
+        ]
+      },
+      "record": "S.p250-253.parameter"
+    },
+    {
+      "id": "S.n26.0.assumptions",
+      "kind": "question",
+      "pdf": [
+        242,
+        242
+      ],
+      "about": "Work out for each theorem of the chapter how much of the package called nice enough it needs.",
+      "status": "exact",
+      "atoms": [
+        "x.cat.numbers.assumptions",
+        "x.cat.numbers.assumptions.solution"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.numbers.assumptions",
+          "x.cat.numbers.assumptions.solution"
+        ]
+      },
+      "note": "A table for Theorems 123 to 128 and addition. It lists what the proofs use. Necessity is shown for the classifier and the exponentials in Theorem 124 and for the product in Theorem 126 only."
+    },
+    {
+      "id": "S.n26.5.integers",
+      "kind": "argument",
+      "pdf": [
+        251,
+        251
+      ],
+      "about": "The integers arise from $N\\times N$ as a coequaliser of the two projections from the pairs with $m_1+n_2=m_2+n_1$.",
+      "status": "exact",
+      "atoms": [
+        "cat.numbers.integers",
+        "cat.numbers.integers-in-sets",
+        "cat.forks.kernel-pair"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.numbers.integers-in-sets.proof"
+        ],
+        "note": "The book asks why the relation is the expected one."
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.numbers.integers",
+          "x.cat.numbers.integers.solution"
+        ]
+      },
+      "note": "The construction, its value on numerals, and the check in sets with the bijection to the usual integers."
+    },
+    {
+      "id": "S.n26.0.finord",
+      "kind": "example",
+      "pdf": [
+        242,
+        242
+      ],
+      "about": "FinOrd has finite limits and colimits, exponentials and a classifier, although each of its objects is finite.",
+      "status": "exact",
+      "atoms": [
+        "cat.numbers.finite-ordinals",
+        "cat.complete.finite-sets",
+        "cat.classifiers.some-sets",
+        "cat.closed.examples"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.numbers.finite-ordinals.proof"
+        ]
+      },
+      "note": "Clauses 1 to 5. The book asserts it without proof."
+    }
+  ]
+}

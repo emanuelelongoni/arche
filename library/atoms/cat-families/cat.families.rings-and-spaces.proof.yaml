@@ -1,0 +1,63 @@
+id: cat.families.rings-and-spaces.proof
+kind: proof
+cluster: cat-families
+status: draft
+body: |-
+  *Idea.* First solve the problem for the underlying sets. There is then only one candidate function, and it remains to see that it is allowed: that it preserves the ring operations, or that it is continuous.
+
+  *The candidate.* Let $a_j : S \to R_j$, or $a_j : S \to X_j$, be arrows of the category. By [[cat.families.sets]] exactly one *function* $u$ into the Cartesian product has $\pi_j \circ u = a_j$ for all $j$, namely $u(s) = (a_j(s))_j$. Since arrows are functions, at most one arrow has these projections. So only two things are left in each case: the product is an object with arrows as projections, and $u$ is an arrow.
+
+  **Rings.**
+
+  *Step 1: the product is a ring.* Each ring law is an equation between two expressions. At each index $j$ it holds because $R_j$ is a ring, and two families that agree at every index are equal. The family of the elements $-r_j$ is the negative of $(r_j)_j$. Commutativity passes to the product for the same reason.
+
+  *Step 2: the projections are homomorphisms.* The operations were defined so that the $j$-th coordinate of a sum or a product is the sum or the product of the $j$-th coordinates. The $j$-th coordinate of $(1)_j$ is $1$.
+
+  *Step 3: $u$ is a homomorphism.* The $j$-th coordinate of $u(st)$ is $a_j(st) = a_j(s) a_j(t)$. This is also the $j$-th coordinate of $u(s) u(t)$. It holds at every $j$, so $u(st) = u(s) u(t)$. The same comparison gives $u(s + t) = u(s) + u(t)$ and $u(1) = (1)_j$.
+
+  **Spaces.**
+
+  *Step 4.* A function into a product space is continuous exactly when all its coordinates are continuous ([[fld.frobenius.indexed-product]]). Apply this to the identity function of $\prod_j X_j$, which is continuous: its coordinates are the projections, so they are continuous. Apply it to $u$: its coordinates are the continuous maps $a_j$, so $u$ is continuous. $\blacksquare$
+
+  *Where the hypotheses enter.* In step 3 the identity is preserved because every $a_j$ preserves it. In step 4 the topology matters: the criterion characterises the product topology, and here it is quoted, not proved.
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.families.sets
+- fld.frobenius.indexed-product
+annotations:
+  provenance:
+  - 'Written by Archē for #497.'
+requires:
+- atom: cat.families.sets
+  capability: apply
+  reason: "It gives the only possible function and its uniqueness."
+- atom: cat.families.product
+  capability: apply
+  reason: "Check the product property in each category."
+- atom: fld.frobenius.indexed-product
+  capability: apply
+  reason: "Continuity into the product is tested coordinate by coordinate."
+proves: cat.families.rings-and-spaces
+steps:
+- id: candidate
+  output: "At most one arrow has the given projections, and its formula is known."
+- id: ring
+  output: "The ring laws hold at every index, and the projections are homomorphisms."
+- id: ring-map
+  output: "The candidate preserves sums, products and the identity."
+  after:
+  - candidate
+  - ring
+- id: continuous
+  output: "The projections and the candidate are continuous by the coordinate test."
+  after:
+  - candidate
+relations:
+- relation: same-idea-as
+  target: grp.products.product-universal-property-family.proof-compose-with-projections
+  reason: "For groups the candidate is the same and preserves products for the same reason."
+lean:
+  path: lean/Arche/Lessons/Category/FamilyProducts.lean
+  declaration: Arche.Lessons.Category.FamilyProducts.ringsAndSpaces
+  scope: "Rings with identity and topological spaces in any one universe. The ring laws are proved at each index, with commutativity. The coordinate test for continuity is quoted from Mathlib. For J empty, the last clause of sets gives the single element. ringPairing and spacePairing treat arrows between objects of any sizes."

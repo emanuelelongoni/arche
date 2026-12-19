@@ -1,0 +1,38 @@
+id: cat.limits.cone
+kind: definition
+cluster: cat-limits
+status: draft
+body: |-
+  **Definition (cone over a diagram).** Let $D$ be a diagram in a category $C$ ([[cat.limits.diagram]]). A *cone* $(V, c_j)$ over $D$ consists of an object $V$, its *vertex*, and one arrow $c_j \colon V \to D_j$ for each index $j$, its *legs*, such that
+  $$D_e \circ c_k = c_l \qquad \text{for every edge } e \colon k \to l .$$
+
+  A *map of cones* from $(V, c_j)$ to $(W, d_j)$ is an arrow $u \colon V \to W$ with $d_j \circ u = c_j$ for every index $j$. If there is one, we say that $(V, c_j)$ *factors through* $(W, d_j)$, by $u$.
+
+  *No edges.* Then nothing is asked of the legs. Over the empty diagram a cone has no legs either, so it is just an object, and every arrow is a map of cones.
+
+  *Example: reading the equations.* Take four indices and the edges
+  $$a \colon D_1 \to D_2, \quad b \colon D_2 \to D_3, \quad d \colon D_1 \to D_3, \quad t \colon D_3 \to D_3, \quad p \colon D_3 \to D_4, \quad q \colon D_4 \to D_3 .$$
+  There is one equation for each edge:
+  $$a \circ c_1 = c_2, \quad b \circ c_2 = c_3, \quad d \circ c_1 = c_3, \quad t \circ c_3 = c_3, \quad p \circ c_3 = c_4, \quad q \circ c_4 = c_3 .$$
+  The loop $t$ need not be an identity arrow. In sets, its equation says that every value of $c_3$ is fixed by $t$. The last two equations give $q \circ p \circ c_3 = c_3$. They do not say that $p$ and $q$ are inverse to each other. The triangle of $a$, $b$ and $d$ need not commute: $b \circ a$ and $d$ may be different, but they agree after $c_1$.
+
+  *The vertex may occur in the diagram.* Nothing forbids it. For a single arrow $f \colon X \to Y$, the object $X$ with the legs $1_X$ and $f$ is a cone.
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.limits.diagram
+annotations:
+  provenance:
+  - 'Written by Archē for #499.'
+requires:
+- atom: cat.limits.diagram
+  capability: read
+  reason: A cone is a cone over a diagram.
+- atom: cat.products.arrows
+  capability: read
+  reason: Compare composites of two arrows.
+relations:
+- relation: equivalent-to
+  target: cat.pullback.cone
+  reason: That definition has the same legs and the same equations. This one fixes what a diagram is and names the
+    maps between cones.

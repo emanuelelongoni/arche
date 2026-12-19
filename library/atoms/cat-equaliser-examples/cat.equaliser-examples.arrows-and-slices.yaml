@@ -1,0 +1,41 @@
+id: cat.equaliser-examples.arrows-and-slices
+kind: statement
+cluster: cat-equaliser-examples
+status: draft
+body: |-
+  **Theorem (equalisers in arrow categories and in slices).** Let $C$ be a category.
+
+  1. *Arrow category.* Let $(j, k)$ and $(j', k')$ be two arrows from $f \colon X \to Y$ to $g \colon W \to Z$ in $C^{\to}$ ([[cat.slices.arrow-category]]). Let $a \colon A \to X$ be an equaliser of $j$ and $j'$, and let $b \colon B \to Y$ be an equaliser of $k$ and $k'$, both in $C$. Then there is exactly one arrow $h \colon A \to B$ with $b \circ h = f \circ a$, and $(a, b) \colon h \to f$ is an equaliser of $(j, k)$ and $(j', k')$ in $C^{\to}$.
+  2. *Slice.* Let $X$ be an object of $C$, and let $j, j'$ be two arrows from $f \colon A \to X$ to $g \colon B \to X$ in $C/X$ ([[cat.slices.slice-laws]]). Let $e \colon E \to A$ be an equaliser of $j$ and $j'$ in $C$. Then $e$ is an arrow from $f \circ e$ to $f$ in $C/X$, and it is an equaliser of $j$ and $j'$ there.
+  3. If $C$ has all equalisers, then so do $C^{\to}$ and every slice $C/X$. In particular $\mathsf{Set}^{\to}$ and $\mathsf{Set}/X$ have all equalisers.
+
+  *Reading clause 2.* An arrow over $X$ is an arrow of $C$ with a condition on triangles. The equaliser in $C$ gets its arrow to $X$ for free, by composing with $f$. Nothing else has to be changed.
+source:
+  path: library/evidence/smith-standard.md
+references:
+- cat.slices.arrow-category
+- cat.slices.slice-laws
+annotations:
+  provenance:
+  - 'Written by Archē for #503.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: "It defines forks and equalisers in any category."
+- atom: cat.equalisers.all
+  capability: read
+  reason: "The theorem concludes that a category has all equalisers."
+- atom: cat.slices.arrow-category
+  capability: read
+  reason: "Clause 1 is about commuting squares."
+- atom: cat.slices.slice-laws
+  capability: read
+  reason: "Clause 2 is about triangles over X."
+relations:
+- relation: same-idea-as
+  target: cat.product-examples.slice
+  reason: "There products in a slice are found from pullbacks. Equalisers in a slice need nothing new."
+lean:
+  path: lean/Arche/Lessons/Category/EqualiserExamples.lean
+  declaration: Arche.Lessons.Category.EqualiserExamples.arrowsAndSlices
+  scope: "All clauses, for any category in any universes, and for the sets of any one universe in clause 3. The first two parts of the type say that there is exactly one h, and that with it the square is an equaliser."

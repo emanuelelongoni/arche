@@ -1,0 +1,41 @@
+id: cat.cancel.decorations
+kind: definition
+cluster: cat-cancel
+status: draft
+body: |-
+  **Notation (decorated arrows).** Some authors mark arrows that can be cancelled.
+
+  - $f \colon A \rightarrowtail B$, with a tail, says that $f$ is monic ([[cat.cancel.mono]]).
+  - $f \colon A \twoheadrightarrow B$, with a double head, says that $f$ is epic ([[cat.cancel.epi]]).
+
+  *How to remember it.* If $f$ is monic, it can be cancelled on the left: $f \circ g = f \circ h$ implies $g = h$. The mark is at the left end of the arrow. If $f$ is epic, it can be cancelled on the right, and the mark is at the right end.
+
+  *How to read it.* A mark is a claim. It is assumed or has to be proved. A plain arrow claims nothing. It does not say that the arrow fails to be monic or epic. And the marks belong to a category. The inclusion of the positive integers in the positive rational numbers, both with multiplication, deserves both marks in the category of monoids ([[cat.cancel.epic-not-surjective.witness]]). In the category of sets it deserves only the first, because it is not surjective ([[cat.cancel.surjective]]).
+
+  *Both marks are not a sign for an isomorphism.* The same inclusion shows this, since it is not a bijection. Isomorphic objects are written $A \cong B$ ([[cat.iso.isomorphic]]).
+
+  In this library we say "monic" and "epic" in words, and use the marks rarely.
+source:
+  path: library/evidence/smith-cautions.md
+references:
+- cat.cancel.epi
+- cat.cancel.epic-not-surjective.witness
+- cat.cancel.mono
+- cat.cancel.surjective
+- cat.iso.isomorphic
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+requires:
+- atom: cat.cancel.mono
+  capability: read
+  reason: "It defines monic arrows."
+- atom: cat.cancel.epi
+  capability: read
+  reason: "It defines epic arrows."
+- atom: cat.cancel.epic-not-surjective.witness
+  capability: apply
+  reason: "It gives an arrow that is epic and not surjective."
+- atom: cat.cancel.surjective
+  capability: apply
+  reason: "In sets an epic arrow is surjective."

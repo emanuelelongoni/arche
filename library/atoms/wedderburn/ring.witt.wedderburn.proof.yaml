@@ -78,7 +78,8 @@ lean:
   scope: >-
     Every finite ring with identity in which each nonzero element is a unit is commutative. There is no
     hypothesis 0 ≠ 1. The have zero is step 1. Step 2 is centreSubring, which supplies C, and the have
-    centre, from wittCentre. Step 3 is the have dimension, from dimensionOne, where classes is the class
-    equation and classEquation the cyclotomic argument. Step 4 is the have whole, from centreWhole, and
-    the last line. Mathlib's theorem on finite division rings does not occur among the constants on
-    which the declaration depends.
+    centre, from wittCentre, where n is the finrank of R over C. Step 3 is the have dimension, from
+    dimensionOne, where classes is the class equation and classEquation the cyclotomic argument. The
+    survival of the factor is quotientFactor, which classEquation applies to each term. Step 4 is the
+    have whole, from centreWhole, and the last line. Mathlib's theorem on finite division rings does not
+    occur among the constants on which the declaration depends.

@@ -85,11 +85,20 @@ theorem by_universal_property (f : G →* H) :
       ∃ (N : Subgroup G) (_ : N.Normal), Nonempty (Q ≃* G ⧸ N)) ∧
     (∀ (Q : Type w) [Group Q] (N : Subgroup G) [N.Normal], Nonempty (Q ≃* G ⧸ N) →
       ∃ p : G →* G ⧸ N, Nonempty (Q ≃* p.range)) := by
+  -- Specialise the universal map to the full kernel.
   let induced := universalInduced f.ker f le_rfl
   have value : ∀ a : G, induced a = f a := universalInduced_apply f.ker f le_rfl
-  have properties : induced.range = f.range ∧ Function.Injective induced :=
-    ⟨universalInducedRange f.ker f le_rfl,
-      (universalInducedInjectiveIff f.ker f le_rfl).mpr rfl⟩
+  -- Compute the image and collapse every kernel coset to the identity.
+  have properties : induced.range = f.range ∧ Function.Injective induced := by
+    have image := universalInducedRange f.ker f le_rfl
+    have kernel : induced.ker = ⊥ := by
+      unfold induced
+      rw [universalInducedKernel]
+      apply le_bot_iff.mp
+      rintro _ ⟨k, hk, rfl⟩
+      exact (QuotientGroup.eq_one_iff k).mpr hk
+    exact ⟨image, (MonoidHom.ker_eq_bot_iff induced).mp kernel⟩
+  -- Restrict to the image and apply the three consequences.
   let into := induced.codRestrict f.range fun x => properties.1 ▸ ⟨x, rfl⟩
   let isomorphism : G ⧸ f.ker ≃* f.range := MulEquiv.ofBijective into (by
     refine ⟨fun _ _ h => properties.2 (congrArg Subtype.val h), ?_⟩
@@ -169,8 +178,8 @@ theorem by_transport (f : G →* H) :
     exact congrArg Subtype.val ((congrArg fibres.symm h).trans (fibres.symm_apply_apply _))
   exact ⟨e, consequences f e value⟩
 
-/-- Roman's embedding for grp.homs.first-isomorphism. Its written counterpart is parts 1
-and 2 of grp.homs.quotient-universal-property.proof-constant-on-cosets with N = ker f. -/
+/-- Roman's printed argument for grp.homs.first-isomorphism. Its injectivity step
+is written in grp.homs.first-isomorphism.proof-universal-property. -/
 theorem induced_embedding (f : G →* H) :
     ∃ g : G ⧸ f.ker →* H, (∀ a : G, g a = f a) ∧ Function.Injective g ∧
       g.range = f.range ∧ ∃ e : G ⧸ f.ker ≃* f.range, ∀ a : G, (e a : H) = f a := by

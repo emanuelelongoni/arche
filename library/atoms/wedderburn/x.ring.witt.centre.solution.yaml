@@ -75,9 +75,12 @@ lean:
   declaration: Arche.Witt.wittCentre
   scope: >-
     For a finite ring with 0 ≠ 1 in which every nonzero element is a unit, and the subring C whose
-    members are exactly the central elements, gives a prime p and positive k, n with |C| = pᵏ, a ring
-    isomorphism from C to GaloisField p k, which is defined as the splitting field of X^(pᵏ) − X over
-    ZMod p, and |R| = |C|ⁿ. The have field is step 1. The have prime_power is step 2. It takes the
-    characteristic and its primality from Mathlib and counts coordinates over ZMod p with
-    coordinateCount. Step 3 is roots, factor, splitting and identify. Uniqueness of splitting fields
-    is quoted from Mathlib. Step 4 is dimension, which is subringCount for the whole ring.
+    members are exactly the central elements, gives a prime p and positive k, n. The conclusions are |C|
+    = pᵏ, an injective ring homomorphism residue from ZMod p to C that sends the class of m to m · 1, k
+    as the finrank of C over ZMod p acting through residue, a ring isomorphism from C to GaloisField p
+    k, which is defined as the splitting field of X^(pᵏ) − X over ZMod p, n as the finrank of R over C
+    acting by left multiplication, and |R| = |C|ⁿ. The have field is step 1. Step 2 is the theorem
+    primeField, with collision, least, minimal, prime, the residue map with inj, and the coordinate
+    count of coordinateCount. It does not take the characteristic or its primality from Mathlib. Step 3
+    is roots, factor, splitting and identify, where factor multiplies the coprime linear factors.
+    Uniqueness of splitting fields is quoted from Mathlib. Step 4 is subringCount for the space R.

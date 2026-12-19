@@ -541,5 +541,37 @@ theorem tensor_hom_all :
   · intros; exact tensor_hom
   · intros; exact tensor_hom_commutative
 
+/-- mod.tensor.hom.proof, Where the hypotheses enter. The twisted right action
+commutes with left multiplication but disagrees with it on a coordinate idempotent. -/
+theorem twisted_sides :
+    let R := ℤ × ℤ
+    ∃ m : Module Rᵐᵒᵖ R,
+      let act := @SMul.smul Rᵐᵒᵖ R m.toSMul
+      (∀ r n : R, act (op r) n = n * r.swap) ∧
+      (∀ r s n : R, act (op s) (r • n) = r • act (op s) n) ∧
+      (let a : R := (1, 1)
+       let r : R := (1, 0)
+       act (op r) a = (0, 1) ∧ r • a = (1, 0) ∧ act (op r) a ≠ r • a) := by
+  let R := ℤ × ℤ
+  let m : Module Rᵐᵒᵖ R := {
+    smul := fun s n => n * s.unop.swap
+    one_smul := fun n => mul_one n
+    mul_smul := fun a b n => (mul_assoc n b.unop.swap a.unop.swap).symm
+    smul_zero := fun s => zero_mul s.unop.swap
+    smul_add := fun s a b => add_mul a b s.unop.swap
+    add_smul := fun a b n => mul_add n a.unop.swap b.unop.swap
+    zero_smul := fun n => mul_zero n }
+  let act := @SMul.smul Rᵐᵒᵖ R m.toSMul
+  have formula (r n : R) : act (op r) n = n * r.swap := rfl
+  have law (r s n : R) : act (op s) (r • n) = r • act (op s) n :=
+    mul_assoc r n s.swap
+  let a : R := (1, 1)
+  let r : R := (1, 0)
+  have xr : act (op r) a = (0, 1) := rfl
+  have rx : r • a = (1, 0) := rfl
+  have different : act (op r) a ≠ r • a := fun h =>
+    (zero_ne_one : (0 : ℤ) ≠ 1) (congrArg Prod.fst (xr.symm.trans (h.trans rx)))
+  exact ⟨m, formula, law, xr, rx, different⟩
+
 end
 end Arche.Lessons.Modules.TensorHom

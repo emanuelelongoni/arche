@@ -40,7 +40,7 @@ body: |-
   $$\Omega(rt)(m)(n) = r\,t(m \otimes n) = \bigl(r\,\Omega(t)\bigr)(m)(n) .$$
   So $\Omega$ is $R$-linear, and part 3 follows from part 2. $\blacksquare$
 
-  *Where the hypotheses enter.* The left action of $R$ on $N$ enters the relations that define $T$. The right action of $S$ on $N$ gives the action on $T$, and the bimodule law is what makes this possible (step 2). Commutativity is used in step 7 only, where a scalar has to pass a second one. Step 7 also needs $xr = rx$ in all three modules. Over $R = \mathbb{Z} \times \mathbb{Z}$ take $N = R$, with $R$ acting on the left by multiplication and on the right by multiplication after exchanging the two coordinates. This is a bimodule over one commutative ring in which $xr$ and $rx$ differ, so equal rings alone do not give the hypothesis of part 3.
+  *Where the hypotheses enter.* The left action of $R$ on $N$ enters the relations that define $T$. The right action of $S$ on $N$ gives the action on $T$, and the bimodule law is what makes this possible (step 2). Commutativity is used in step 7 only, where a scalar has to pass a second one. Step 7 also needs $xr = rx$ in all three modules. Over $R = \mathbb{Z} \times \mathbb{Z}$ take $N = R$, with $R$ acting on the left by multiplication and on the right by multiplication after exchanging the two coordinates. This is a bimodule, because the ring is commutative: both $(rn)s$ and $r(ns)$ are the product of $r$, $n$ and $s$ with its coordinates exchanged. For $x = (1, 1)$ and $r = (1, 0)$ we get $xr = (0, 1)$ and $rx = (1, 0)$. So equal commutative rings alone do not give the hypothesis of part 3.
 
   *The printed argument.* For commutative rings, Aluffi's Lemma 3.5 uses the same steps: a balanced map, its factorisation through the tensor product, and linearity over $S$ checked on pure tensors. Lemma 2.4 is the case of one ring, and its inverse and linearity are left to Exercise 2.11. The right and left actions over rings that need not commute follow the sides given in his footnotes.
 source:
@@ -117,5 +117,6 @@ lean:
     class IsCentralScalar, and central_law is the bimodule law used there. The definition valueModule builds
     the action on values: it proves that the scaled map is again linear and checks the module laws value by
     value. It gives rt and rα from central_law and rψ from scale_pre. The lemma pre_eq_value is αr = rα, and
-    tensorHomLinear and tensor_hom_commutative give the R-linear isomorphism for these actions. The tensor product is the quotient Tensor, not the TensorProduct
-    of Mathlib.
+    tensorHomLinear and tensor_hom_commutative give the R-linear isomorphism for these actions. The companion twisted_sides
+    is the bimodule ℤ × ℤ in the paragraph on the hypotheses, with its right action, the bimodule law and the elements
+    (1, 1) and (1, 0). The tensor product is the quotient Tensor, not the TensorProduct of Mathlib.

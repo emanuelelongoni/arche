@@ -74,13 +74,17 @@
       "scope": "A split target suffices for both conclusions."
     },
     "fld.choices.unique.proof": {
-      "revision": "24144aee037b7e6421a117d0b2960bec110a1e9a",
-      "test": "tests/root_choices.lean",
+      "revision": "1a238f517f46c3f5fc26367e94f611a214155a27",
+      "test": "tests/root_choices_unique.lean",
       "result": "passed",
-      "declaration": "Arche.RootChoices.extendOnce",
-      "sha256": "c9dcca916ed7725228a699c1fe6905c9c5ea59b2eeef34dc59f426fec1cf3b37",
+      "declaration": "Arche.RootChoices.extendUniquely",
+      "sha256": "135661ea2c7658ca2979c7b1e35220d89d3477a33f0a56dc6bb35702bdd1f690",
+      "local_imports": {
+        "version": 1,
+        "sha256": "8802ad52b5058ba3ec5bc058f01f7996b7ee4146bb9898083c9e59766e2e019a"
+      },
       "evidence": "library/evidence/root-choices.md",
-      "scope": "Construct a unital algebra map and prove injectivity, the evaluation rule for all polynomials and uniqueness."
+      "scope": "A K-algebra map K(a) → L with a sent to b, its injectivity and its value at every p(a), and uniqueness among all K-algebra maps with a sent to b. The K-algebra structure of L is σ, so these are all the field maps that extend σ. Steps constants, map and generator are the construction in extendOnce. Step unique is the lemma competitor, which derives the substitution rule for an arbitrary competitor, followed by agreement on all polynomial expressions."
     }
   }
 }

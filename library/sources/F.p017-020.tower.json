@@ -9,7 +9,7 @@
   "assignment": "M042",
   "unit": "F.p017-020.tower",
   "passage": "F.p017-020",
-  "conventions": "Follow the finite part of Roman IV 1.11 with the upper index first and with compatible field inclusions. Write products lower factor first, since the fields commute. Use a finite base only for counting elements.",
+  "conventions": "Follow Roman IV 1.11 with the upper index first, with finite bases except in the atoms on arbitrary bases, and with compatible field inclusions. Write products lower factor first, since the fields commute. Use a finite base only for counting elements.",
   "occurrences": {
     "F.p013-016.tower": {
       "role": "passage",
@@ -81,12 +81,13 @@
         19
       ],
       "y": 315.9,
-      "summary": "Roman takes arbitrary bases and asserts distinctness and the basis property. Archē restricts both families to finite index sets.",
+      "summary": "Roman takes arbitrary bases and asserts distinctness and the basis property. One group of atoms restricts both families to finite index sets, as the study page does. The atom on arbitrary bases has Roman's scope, and states the finite support of the coefficients.",
       "parts": [
         "grid",
         "independent",
         "spanning",
-        "product"
+        "product",
+        "arbitrary-bases"
       ],
       "order": 4
     },
@@ -122,11 +123,12 @@
         19
       ],
       "y": 430.6,
-      "summary": "Regroup by the upper vector. Apply the two independence tests in order.",
+      "summary": "Regroup by the upper vector. Apply the two independence tests in order. Roman remarks that the sum has finitely many terms, which covers arbitrary index sets.",
       "parts": [
         "regroup",
         "regroup.proof",
-        "independent.proof"
+        "independent.proof",
+        "arbitrary-bases.proof"
       ],
       "order": 6
     },
@@ -143,10 +145,11 @@
         19
       ],
       "y": 555.1,
-      "summary": "Expand first over the middle field and expand every coefficient over the base field.",
+      "summary": "Expand first over the middle field and expand every coefficient over the base field. Roman does not say why only finitely many products occur. The proof for arbitrary bases adds this.",
       "parts": [
         "spanning.proof",
-        "product.proof"
+        "product.proof",
+        "arbitrary-bases.proof"
       ],
       "order": 7
     },
@@ -322,10 +325,12 @@
     "converse": "fld.tower.converse",
     "converse.witness": "fld.tower.converse.witness",
     "proposal": "x.fld.tower.proposal",
-    "proposal.solution": "x.fld.tower.proposal.solution"
+    "proposal.solution": "x.fld.tower.proposal.solution",
+    "arbitrary-bases": "fld.tower.arbitrary-bases",
+    "arbitrary-bases.proof": "fld.tower.arbitrary-bases.proof"
   },
   "gaps": {
-    "infinite": "Reconstruct the arbitrary-index theorem with finite supports. Distinguish finite dimension from the cardinal-valued version.",
+    "cardinal": "Theorem 1.11(2) is covered for finite degrees only. Open: the multiplicative law for infinite degrees, read as cardinals.",
     "survey": "Retain the surrounding arguments in the passage and the unrelated uses of the cited results.",
     "review": "Independent review of the mathematics, formal correspondence and study route remains open."
   }

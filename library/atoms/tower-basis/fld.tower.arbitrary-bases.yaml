@@ -1,0 +1,29 @@
+id: fld.tower.arbitrary-bases
+kind: statement
+cluster: tower-basis
+status: draft
+body: |-
+  Let $F \subseteq K \subseteq E$ be fields. Let $(\alpha_i)_{i \in I}$ be a basis of $E$ over $K$ and $(\beta_j)_{j \in J}$ a basis of $K$ over $F$. The index sets $I$ and $J$ are arbitrary, finite or infinite. Consider the products $\beta_j\alpha_i$ in $E$, indexed by the pairs $(i,j) \in I \times J$.
+
+  1. *Independence.* The family $(\beta_j\alpha_i)$ is linearly independent over $F$. In particular, different pairs give different products.
+  2. *Spanning.* The family $(\beta_j\alpha_i)$ spans $E$ over $F$.
+  3. *Basis.* So the family is a basis of $E$ over $F$. For every $x \in E$ there is exactly one family $(c_{ij})$ of elements of $F$ with $c_{ij} \neq 0$ for only finitely many pairs and
+  $$x = \sum_{(i,j) \in I \times J} c_{ij}\,\beta_j\alpha_i .$$
+
+  A linear combination always has finitely many nonzero coefficients. There are no infinite sums here.
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: arbitrary-bases
+references:
+- F.p017-020.product
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: K lies between F and E, and the product of an element of K and an element of E is taken in E.
+- atom: lin.coords.basis
+  capability: read
+  reason: Independence, span and basis for a family with any index set, with finitely supported coefficients.
+relations:
+- relation: generalises
+  target: fld.tower.product
+  reason: That statement is the case in which I and J are finite, where every family of coefficients has finite support.

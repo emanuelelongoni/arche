@@ -19,7 +19,7 @@ body: |-
 
   *Part 1.* Steps 1 and 2 say that $H \mapsto H/N$ and $\mathcal{S} \mapsto U(\mathcal{S})$ are maps between $\operatorname{Sub}(G;N)$ and $\operatorname{Sub}(G/N)$ whose two composites are identities. So both are bijections, inverse to each other, and $U(\mathcal{S}) = \pi^{-1}(\mathcal{S})$ by (1).
 
-  *Part 2.* If $H \le K$ then each $hN$ with $h \in H$ is a coset of an element of $K$, so $H/N \subseteq K/N$. If $H/N \subseteq K/N$ and $x \in H$, then $xN \in H/N \subseteq K/N$, so $x \in K$ by (2). So $H \le K \iff H/N \le K/N$. Since $H$ is a proper subgroup of $K$ exactly when $H \le K$ and $K \not\le H$, two uses of this equivalence give the clause on proper subgroups.
+  *Part 2.* If $H \le K$ then each $hN$ with $h \in H$ is a coset of an element of $K$, so $H/N \subseteq K/N$. If $H/N \subseteq K/N$ and $x \in H$, then $xN \in H/N \subseteq K/N$, so $x \in K$ by (2). So $H \le K \iff H/N \le K/N$. The inverse map also preserves inclusion, directly by (1): if $\mathcal{S} \subseteq \mathcal{T}$ and $x \in U(\mathcal{S})$, then $xN \in \mathcal{S} \subseteq \mathcal{T}$, so $x \in U(\mathcal{T})$. Since $H$ is a proper subgroup of $K$ exactly when $H \le K$ and $K \not\le H$, two uses of this equivalence give the clause on proper subgroups.
 
   *Part 3.* For $y \in G$: $\ yN \in \big(\bigcap_i H_i\big)/N \iff y \in \bigcap_i H_i \iff y \in H_i$ for all $i \iff yN \in H_i/N$ for all $i$, using (2) for the subgroup $\bigcap_i H_i$, which contains $N$, and for each $H_i$. So the two sets of cosets are equal. For joins put $J = \big\langle \bigcup_i H_i \big\rangle$ and $\mathcal{J} = \big\langle \bigcup_i (H_i/N) \big\rangle$. $J$ contains $N$, since $I$ is not empty and $N \subseteq H_i \subseteq J$ for any $i \in I$; so by Step 1, $J/N$ is a subgroup of $G/N$; it contains each $H_i/N$, so it contains $\mathcal{J}$. Conversely, every element of $J$ is a product $x_1^{\varepsilon_1} \cdots x_m^{\varepsilon_m}$ with each $x_j$ in some $H_i$ and each $\varepsilon_j = \pm 1$ ([[grp.foundations.generated-subgroup]]). Its coset is $(x_1N)^{\varepsilon_1} \cdots (x_mN)^{\varepsilon_m}$, by the product and inverse rules in $G/N$, and each $x_jN$ lies in some $H_i/N$; so the coset lies in $\mathcal{J}$. Hence $J/N = \mathcal{J}$.
 
@@ -168,5 +168,5 @@ lean:
     for finite G. The steps union, down, up, inverse-maps, order, families, index and normality are the local
     facts of the same names, with strict for proper inclusion, size and ratio for finite G, and absolute for
     K = G. The computations behind union, down, up and families are lemmas of Correspondence.lean, where
-    they follow the written argument. Step containment is the separate theorem containment, and the closing paragraph on
+    they follow the written argument. That S ↦ U(S) preserves inclusion, by (1), is union_monotone. Step containment is the separate theorem containment, and the closing paragraph on
     extreme cases is extreme_cases, both in the same file.

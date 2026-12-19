@@ -55,6 +55,31 @@ theorem zero_cases (N : Subgroup G) [N.Normal]
     rw [Subgroup.map_top, range_subtype] at e
     exact e.symm
 
+/-- grp.solvable.closure-properties.proof-derived-series-functorial, transport.
+Push and lift generators along the subtype, where the operations agree definitionally. -/
+theorem transport {H : Subgroup G} (A : Subgroup H) :
+    ⁅A, A⁆.map H.subtype = ⁅A.map H.subtype, A.map H.subtype⁆ := by
+  have forward : ⁅A, A⁆.map H.subtype ≤ ⁅A.map H.subtype, A.map H.subtype⁆ := by
+    rw [map_le_iff_le_comap, commutator_le]
+    intro x hx y hy
+    exact commutator_mem_commutator (mem_map_of_mem H.subtype hx) (mem_map_of_mem H.subtype hy)
+  have backward : ⁅A.map H.subtype, A.map H.subtype⁆ ≤ ⁅A, A⁆.map H.subtype := by
+    apply commutator_le.mpr
+    rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
+    exact ⟨⁅x, y⁆, commutator_mem_commutator hx hy, rfl⟩
+  exact le_antisymm forward backward
+
+/-- grp.solvable.closure-properties.proof-derived-series-functorial, subgroup-series (i). -/
+theorem contained {H K : Subgroup G} (h : H ≤ K) (i : ℕ) :
+    (Subgroup.derivedSeries H i).map H.subtype ≤ (Subgroup.derivedSeries K i).map K.subtype := by
+  induction i with
+  | zero => simpa only [Subgroup.derivedSeries_zero, Subgroup.map_top, range_subtype] using h
+  | succ i ih =>
+    rw [Subgroup.derivedSeries_succ, Subgroup.derivedSeries_succ, transport, transport,
+      commutator_le]
+    intro x hx y hy
+    exact commutator_mem_commutator (ih hx) (ih hy)
+
 /-- Closure proof, subgroup-series (i). The comap contains all generators. -/
 theorem subgroup_series (H : Subgroup G) (i : ℕ) :
     (Subgroup.derivedSeries H i).map H.subtype ≤ Subgroup.derivedSeries G i := by
@@ -120,14 +145,14 @@ theorem into_kernel (N : Subgroup G) [N.Normal] {m : ℕ}
     (eq_bot_iff.mpr ((forward m).trans_eq hm))
   exact e.trans_eq (QuotientGroup.ker_mk' N)
 
-/-- Closure proof, reindex by taking the next derived subgroup on each side. -/
+/-- grp.solvable.closure-properties.proof-derived-series-functorial, reindex by taking the next derived subgroup on each side. -/
 theorem reindex (G : Type u) [Group G] (m k : ℕ) :
     (Subgroup.derivedSeries (Subgroup.derivedSeries G m) k).map (Subgroup.derivedSeries G m).subtype =
       Subgroup.derivedSeries G (m + k) := by
   induction k with
   | zero => rw [Subgroup.derivedSeries_zero, Subgroup.map_top, range_subtype, Nat.add_zero]
   | succ k ih =>
-    rw [Nat.add_succ m k, Subgroup.derivedSeries_succ, Subgroup.derivedSeries_succ, step, ih]
+    rw [Nat.add_succ m k, Subgroup.derivedSeries_succ, Subgroup.derivedSeries_succ, transport, ih]
 
 /-- grp.solvable.closure-properties, steps subgroups, images, extension and summary. -/
 theorem closure_properties (G : Type u) [Group G] :
@@ -174,13 +199,8 @@ theorem closure_properties (G : Type u) [Group G] :
     let m := derivedLength (G ⧸ N)
     let k := derivedLength N
     have h : Subgroup.derivedSeries G m ≤ N := into_kernel N ((series_conventions _).2.2 hq).1
-    -- Regard the m-th term as a subgroup inside N via its inclusion.
-    let j := Subgroup.inclusion h
-    have inside : (Subgroup.derivedSeries (Subgroup.derivedSeries G m) k).map j ≤
-        Subgroup.derivedSeries N k := (image_series j k).trans_le (subgroup_series j.range k)
-    have bound := map_mono (f := N.subtype) inside
-    rw [map_map, show N.subtype.comp j = (Subgroup.derivedSeries G m).subtype from rfl,
-      reindex, show Subgroup.derivedSeries N k = ⊥ from ((series_conventions N).2.2 hn).1,
+    have bound := contained h k
+    rw [reindex, show Subgroup.derivedSeries N k = ⊥ from ((series_conventions N).2.2 hn).1,
       Subgroup.map_bot] at bound
     have hit := eq_bot_iff.mpr bound
     exact ⟨⟨_, hit⟩, (least hit).trans_eq (Nat.add_comm m k)⟩

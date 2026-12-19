@@ -6,7 +6,7 @@ proves: mod.cone.homotopic-homology
 body: |-
   *Idea.* A homotopy writes $\beta^i - \alpha^i$ as a sum of two terms. One of them starts with the differential of $L$, so it is zero on a cycle. The other ends with the differential of $M$, so its values are boundaries. On cycles only boundaries remain, and cohomology does not see them.
 
-  Fix $i$. Call the elements of $\ker d^i$ *cycles* and those of $\operatorname{im} d^{i-1}$ *boundaries* in degree $i$.
+  Fix $i$. Call the elements of $\ker d^i$ *cycles* and those of $\operatorname{im} d^{i-1}$ *boundaries* in degree $i$. Cohomology is a quotient of additive groups, so two cycles have the same class exactly when their difference is a boundary (part 4 of [[grp.cosets.quotient-group]], in additive notation). We use this in steps 1 and 4.
 
   *Step 1: a morphism acts on classes.* Let $\ell \in \ker d_L^i$. Then
   $$d_M^i(\alpha^i(\ell)) = \alpha^{i+1}(d_L^i(\ell)) = 0,$$
@@ -26,7 +26,7 @@ body: |-
 
   *At the end of a complex.* If $M^{i-1} = 0$, then $h^i(\ell) = 0$ and step 3 says more: $\alpha^i$ and $\beta^i$ agree on every cycle.
 
-  *The printed argument.* Steps 2 to 4 follow Aluffi's proof. Its last display gives the image of $d_M^i$. The index must be $i - 1$: the image of $d_M^i$ lies in $M^{i+1}$, whereas the difference lies in $M^i$. Step 1 is Lemma IX.3.4, for one morphism and on elements.
+  *The printed argument.* Steps 2 to 4 follow Aluffi's proof. Its last display gives the image of $d_M^i$. The index must be $i - 1$: the image of $d_M^i$ lies in $M^{i+1}$, whereas the difference lies in $M^i$. Step 1 is the part of Lemma IX.3.4 that constructs the induced map, for one morphism and on elements. The lemma also says that cohomology is an additive functor. That is not proved here. Proposition 4.10 is printed for an abelian category, and [[mod.cone.homotopic-homology-abelian.proof]] gives the argument there without elements.
 lean:
   path: lean/Arche/Lessons/ChainHomotopy.lean
   declaration: Arche.ChainHomotopy.homotopicSame
@@ -36,20 +36,26 @@ lean:
     with Arche.Balance.boundaries. Step 1 is sendsCycles, sendsBoundaries, induced, inducedRule and unique. Step 2
     is evaluate, step 3 is boundary and step 4 is classes. Part 1 is stated without a homotopy. The companion endAgree
     is the remark on the end of a complex. The companion twoTerm gives the two equations of a homotopy between complexes
-    with nonzero terms only in degrees 0 and 1. General abelian categories are not covered.
+    with nonzero terms only in degrees 0 and 1. The criterion for equal classes is Arche.Balance.sameClass. The form
+    in an abelian category has its own statement, proof and certificate.
 source:
   path: library/sources/A.p626-629.cone.json
   part: homotopic-homology.proof
 references:
 - A.p618-621.induced
 - A.p634-637.same.proof
+- mod.cone.homotopic-homology-abelian.proof
 requires:
 - atom: mod.cone.homotopy
   capability: apply
   reason: Use the commuting squares of a morphism in step 1 and the homotopy equation at one cycle in step 2.
 - atom: mod.balance.homology
   capability: apply
-  reason: Two cycles have the same class exactly when their difference lies in the image of the incoming map.
+  reason: The classes are those of the cycles modulo the image of the incoming map.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Its criterion for equal cosets, in additive notation, says that two cycles have the same class exactly when
+    their difference is a boundary.
 - atom: mod.kernel.quotient
   capability: apply
   reason: Sums and scalar multiples of classes are computed on representatives, so the induced map is linear.

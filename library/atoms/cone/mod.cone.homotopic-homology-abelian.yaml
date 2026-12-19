@@ -1,0 +1,37 @@
+id: mod.cone.homotopic-homology-abelian
+kind: statement
+cluster: cone
+status: draft
+body: |-
+  **Homotopic morphisms induce the same map on cohomology, in an abelian category.** Let $\mathcal A$ be an abelian category. So morphisms with the same source and target can be added, composition distributes over the sum, and every morphism has a kernel and a cokernel.
+
+  A cochain complex $L$ in $\mathcal A$ has objects $L^i$ and morphisms $d_L^i \colon L^i \to L^{i+1}$ with $d_L^i d_L^{i-1} = 0$, for $i \in \mathbb Z$. A morphism $\alpha \colon L \to M$ of complexes is a family $\alpha^i \colon L^i \to M^i$ with $d_M^i \alpha^i = \alpha^{i+1} d_L^i$. A homotopy from $\alpha$ to $\beta$ is a family $h^i \colon L^i \to M^{i-1}$ with $\beta^i - \alpha^i = d_M^{i-1} h^i + h^{i+1} d_L^i$ for all $i$.
+
+  Fix $i$. Let $k_L \colon Z^i(L) \to L^i$ be a kernel of $d_L^i$. Since $d_L^i d_L^{i-1} = 0$, there is exactly one $b_L \colon L^{i-1} \to Z^i(L)$ with $k_L b_L = d_L^{i-1}$. Let $p_L \colon Z^i(L) \to H^i(L)$ be a cokernel of $b_L$. The object $H^i(L)$ is the **cohomology** of $L$ in degree $i$. Use the same notation for $M$.
+
+  1. For every morphism $\alpha \colon L \to M$ there is exactly one $Z^i(\alpha) \colon Z^i(L) \to Z^i(M)$ with $k_M Z^i(\alpha) = \alpha^i k_L$, and exactly one $H^i(\alpha) \colon H^i(L) \to H^i(M)$ with $H^i(\alpha)\, p_L = p_M Z^i(\alpha)$.
+  2. If $h$ is a homotopy from $\alpha$ to $\beta$, then
+  $$Z^i(\beta) - Z^i(\alpha) = b_M h^i k_L .$$
+  3. If there is a homotopy from $\alpha$ to $\beta$, then $H^i(\alpha) = H^i(\beta)$.
+
+  No bound on the complexes is assumed.
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: homotopic-homology-abelian
+references:
+- A.p614-617.cochains
+- A.p614-617.cohomology
+- A.p618-621.induced
+- A.p634-637.homotopy
+- A.p634-637.same
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Objects, composition and identities are those of a category.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The morphisms between two objects are added and have a zero.
+relations:
+- relation: generalises
+  target: mod.cone.homotopic-homology
+  reason: The modules over a ring form an abelian category. There Zⁱ(L) is the module of cycles and Hⁱ(L) is its quotient by the boundaries.

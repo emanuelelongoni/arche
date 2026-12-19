@@ -1,7 +1,5 @@
-import Mathlib.CategoryTheory.Abelian.Basic
 import Mathlib.Algebra.Category.Grp.Preadditive
 import Mathlib.Algebra.DirectSum.Basic
-import Mathlib.Data.Int.Interval
 
 open CategoryTheory CategoryTheory.Limits
 
@@ -93,64 +91,9 @@ theorem square_zero : total S k ≫ total S (k+1) = 0 := by
   intro i j a
   rw [laws, comp_zero]
 
-/-- mod.columns.square-zero, part 1, arbitrary chosen sums. -/
+/-- mod.columns.square-zero, arbitrary chosen sums. -/
 theorem squareZero : total S k ≫ total S (k+1) = 0 := square_zero S k
 
-/-- mod.columns.square-zero.proof, step 6, support on a diagonal. -/
-def support (M : DoubleComplex C) (k : ℤ) : Set (Diagonal k) :=
-  {i | ¬ IsZero (M.X i.val.1 i.val.2)}
-
-/-- mod.columns.square-zero.proof, step 6, extend the finite biproduct by zero maps. -/
-theorem exists_sum [HasFiniteBiproducts C] (hf : (support M k).Finite) :
-    Nonempty (DiagonalSum M k) := by
-  classical
-  let := hf.fintype
-  let A : support M k → C := fun i => M.X i.val.val.1 i.val.val.2
-  let inj (i : Diagonal k) : M.X i.val.1 i.val.2 ⟶ biproduct A :=
-    if h : i ∈ support M k then biproduct.ι A ⟨i, h⟩ else 0
-  refine ⟨⟨biproduct A, fun i j a => inj ⟨(i,j), a⟩, ?_⟩⟩
-  intro Y f
-  let b : ∀ i, A i ⟶ Y := fun i => f _ _ i.val.property
-  refine ⟨biproduct.desc b, ?_, ?_⟩
-  · intro i j a
-    unfold inj
-    split
-    · exact biproduct.ι_desc b _
-    · rename_i h
-      exact (show IsZero (M.X i j) from Classical.byContradiction h).eq_of_src _ _
-  · intro g hg
-    apply biproduct.hom_ext'
-    rintro ⟨⟨⟨i,j⟩,a⟩,h⟩
-    have H := hg i j a
-    unfold inj at H
-    rw [dite_eq_left h] at H
-    rw [biproduct.ι_desc]
-    exact H
-
-/-- mod.columns.square-zero.proof, step 6, empty support forces any sum to be zero. -/
-theorem empty_sum (s : DiagonalSum M k)
-    (hz : ∀ i j, i + j = k → IsZero (M.X i j)) : IsZero s.T := by
-  apply (IsZero.iff_id_eq_zero _).mpr
-  apply (s.universal s.T (fun _ _ _ => 0)).unique
-  · exact fun i j a => (hz i j a).eq_of_src _ _
-  · exact fun i j a => (hz i j a).eq_of_src _ _
-
-/-- mod.columns.square-zero.proof, step 7, embed the support into the integer interval. -/
-theorem bounded (hb : ∀ i j, 0 < i ∨ 0 < j → IsZero (M.X i j)) :
-    (support M k).Finite := by
-  apply Set.Finite.of_finite_image (f := fun i : Diagonal k => i.val.1)
-  · apply (Set.finite_Icc k 0).subset
-    rintro _ ⟨⟨⟨i,j⟩,a⟩,h,rfl⟩
-    change i + j = k at a
-    have hn : ¬ (0 < i ∨ 0 < j) := fun b => h (hb i j b)
-    change k ≤ i ∧ i ≤ 0
-    omega
-  · rintro ⟨⟨i,j⟩,a⟩ _ ⟨⟨i',j'⟩,a'⟩ _ h
-    change i + j = k at a
-    change i' + j' = k at a'
-    change i = i' at h
-    have : j = k - i := by omega
-    exact Subtype.ext (Prod.ext h (show j = j' by omega))
 end
 
 section
@@ -207,27 +150,6 @@ theorem on_elements (y : DirectSum (Diagonal k) (groups M k)) :
       (laws (groupSum M) k i.val.1 i.val.2 i.property)) z
   | add a b ha hb => rw [map_add, ha, hb, add_zero]
 end
-
-/-- mod.columns.square-zero, part 2 including the sufficient bound. -/
-theorem abelian {C : Type u} [Category.{w} C] [Abelian C] (M : DoubleComplex C) :
-    ((∀ k, (support M k).Finite) →
-      (∀ k, Nonempty (DiagonalSum M k)) ∧
-      (∀ (S : ∀ k, DiagonalSum M k) (k : ℤ), total S k ≫ total S (k+1) = 0)) ∧
-    ((∀ p q, 0 < p ∨ 0 < q → IsZero (M.X p q)) → ∀ k, (support M k).Finite) := by
-  let : HasFiniteBiproducts C := Abelian.hasFiniteBiproducts
-  exact ⟨fun hf => ⟨fun k => exists_sum k (hf k), fun S k => squareZero S k⟩,
-    fun hb k => bounded k hb⟩
-
-/-- mod.columns.square-zero, both parts with independent category hypotheses. -/
-theorem total_complex :
-    (∀ (C : Type u) [Category.{w} C] [Preadditive C] (M : DoubleComplex C)
-      (S : ∀ k, DiagonalSum M k) (k : ℤ), total S k ≫ total S (k+1) = 0) ∧
-    (∀ (C : Type u) [Category.{w} C] [Abelian C] (M : DoubleComplex C),
-      ((∀ k, (support M k).Finite) →
-        (∀ k, Nonempty (DiagonalSum M k)) ∧
-        (∀ (S : ∀ k, DiagonalSum M k) (k : ℤ), total S k ≫ total S (k+1) = 0)) ∧
-      ((∀ p q, 0 < p ∨ 0 < q → IsZero (M.X p q)) → ∀ k, (support M k).Finite)) :=
-  ⟨fun _ _ _ _ S k => squareZero S k, fun _ _ _ M => abelian M⟩
 
 end
 end Arche.Lessons.Category.TotalComplex

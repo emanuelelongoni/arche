@@ -44,13 +44,14 @@ def test_a_scoped_import_for_every_simple_step_proof_and_no_inferred_witness_app
     checks = report["formal"]["checks"]
     for part, declaration in [
         ("forced", "forced"), ("remainder", "longWord"), ("product", "product"),
-        ("unique", "extendOnce"), ("count", "count"), ("split", "splitCount"),
+        ("unique", "extendUniquely"), ("count", "count"), ("split", "splitCount"),
         ("closed", "closedCount"), ("cube-test", "threeTargets"), ("no-square", "noSquare")
     ]:
         proof = checks[f"fld.choices.{part}.proof"]
         assert proof["status"] == "scope-limited"
         assert proof["declaration"] == f"Arche.RootChoices.{declaration}"
-        assert proof["test"] == "tests/root_choices.lean"
+        test = "root_choices_unique" if part == "unique" else "root_choices"
+        assert proof["test"] == f"tests/{test}.lean"
     assert "fld.choices.shortcut.witness" not in checks
     assert report["practice"] == {"of": 4, "with_solution": 4, "missing": 0}
     assert report["release"]["completed"] == 0

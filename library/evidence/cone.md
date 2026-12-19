@@ -38,7 +38,7 @@ homotopy discussion under their own passage surveys.
 | 620–622 / 597–599 | IX.3.3. Lift, differentiate, then take the target class. | The long exact sequence in its full setting. |
 | 628–630 / 605–607 | IX.4.1. Construct the cone, compare with the short row and recover the connecting arrow in Proposition 4.1 for two-term rows. | The general square-zero exercise, exact triangle and both directions of Corollary 4.2. |
 | 630–631 / 607–608 | Definition 4.3. Example 4.6 motivates II. We change two to three and ask for an additive representative. | Reconstruct the printed example and its consequences. |
-| 634–636 / 611–613 | Definitions 4.8–9, Proposition 4.10, Corollary 4.11 and Remark 4.12. Apply the correction to two-term composites. For complexes of modules over any ring, Definition 4.8 is [a homotopy](../atoms/cone/mod.cone.homotopy.yaml) and Proposition 4.10 is [homotopic maps on cohomology](../atoms/cone/mod.cone.homotopic-homology.yaml). | Corollary 4.11 for arbitrary complexes, Proposition 4.10 in an abelian category, additive functors and the later projective and injective hypotheses. |
+| 634–636 / 611–613 | Definitions 4.8–9, Proposition 4.10, Corollary 4.11 and Remark 4.12. Apply the correction to two-term composites. For complexes of modules over any ring, Definition 4.8 is [a homotopy](../atoms/cone/mod.cone.homotopy.yaml) and Proposition 4.10 is [homotopic maps on cohomology](../atoms/cone/mod.cone.homotopic-homology.yaml). In an abelian category it has [its own statement](../atoms/cone/mod.cone.homotopic-homology-abelian.yaml). | Corollary 4.11 for arbitrary complexes, additive functors and the later projective and injective hypotheses. |
 
 The integer square, sign test, zero endomorphism, changed modulus
 and the two questions are Archē contributions. The claims under
@@ -102,7 +102,9 @@ construction or Mathlib sign convention is claimed.
 The general proof about [homotopic maps](../atoms/cone/mod.cone.homotopic-homology.proof.yaml)
 was added under [#346](https://github.com/emanuelelongoni/arche/issues/346).
 Its certificate is in [ChainHomotopy.lean](../../lean/Arche/Lessons/ChainHomotopy.lean),
-for families of left modules indexed by ℤ. The atom states its scope.
+for families of left modules indexed by ℤ. The [proof in an abelian category](../atoms/cone/mod.cone.homotopic-homology-abelian.proof.yaml)
+is certified in [HomotopicCohomology.lean](../../lean/Arche/Lessons/Category/HomotopicCohomology.lean).
+Each atom states its scope.
 The author checks at the end of this note predate it.
 
 ## Continuing assignment

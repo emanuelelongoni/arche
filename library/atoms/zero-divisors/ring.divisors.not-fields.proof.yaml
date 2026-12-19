@@ -1,0 +1,48 @@
+id: ring.divisors.not-fields.proof
+kind: proof
+cluster: zero-divisors
+status: draft
+proves: ring.divisors.not-fields
+body: |-
+  *Idea.* To show that an element has no inverse, find one place where every product with it is $0$ but the identity is $1$. For $\iota$ the place is the point $0$. For $E$ it is the position $(2, 2)$.
+
+  *Step 1: the function $\iota$.* It is not the zero function, since $\iota(1) = 1$. The identity of $\mathcal{F}$ is the constant function $1$. For every $g \in \mathcal{F}$,
+  $$(\iota g)(0) = 0 \cdot g(0) = 0 \ne 1 .$$
+  So $\iota g$ is never the identity, and $\iota$ has no inverse. In a field every nonzero element has one, so $\mathcal{F}$ is not a field. This proves part 1.
+
+  *Step 2: the matrix $E$.* It is not zero, because its entry in position $(1, 1)$ is $1$. Since $n \ge 2$, there is a position $(2, 2)$, and $I_{22} = 1$. Row $2$ and column $2$ of $E$ consist of zeros. So for every $B = (b_{ij})$
+  $$(E B)_{22} = \sum_{k=1}^{n} E_{2k} b_{k2} = 0, \qquad (B E)_{22} = \sum_{k=1}^{n} b_{2k} E_{k2} = 0 .$$
+  Neither product is $I$. So $E$ has no inverse on either side, and $M_n(\mathbb{R})$ is not a field. This proves part 2.
+
+  *Step 3: size one.* For $n = 1$ the sum that defines a product has a single term. So $(a) + (b) = (a + b)$ and $(a)(b) = (a b)$, and the identity matrix is $(1)$. The map $a \mapsto (a)$ therefore preserves sums, products and the identity. Taking the only entry of a matrix undoes it, and it undoes taking the entry. So the map is an isomorphism of rings. So $M_1(\mathbb{R})$ is commutative with $(0) \ne (1)$, like $\mathbb{R}$. The map carries the inverse of a nonzero number $a$ to an inverse of $(a)$. So $M_1(\mathbb{R})$ is a field. This proves part 3. $\blacksquare$
+
+  *Where the hypotheses enter.* The condition $n \ge 2$ was used once, for the existence of the position $(2, 2)$. For $n = 1$ the matrix $E$ is the identity.
+source:
+  path: library/evidence/zero-divisors.md
+references: []
+requires:
+- atom: ring.divisors.functions
+  capability: apply
+  reason: In step 1 the identity is the constant function 1, with value 1 at the point 0.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Steps 2 and 3 compute with the product formula and the identity matrix.
+- atom: ring.witt.field
+  capability: apply
+  reason: Steps 1 and 2 contradict the inverse of a nonzero element. Step 3 carries that property over to 1 by 1 matrices.
+steps:
+- id: function
+  output: The function ι is nonzero, and every product with it vanishes at 0, so it has no inverse.
+- id: matrix
+  output: For n ≥ 2 every product EB and every product BE has entry 0 in position (2, 2), so E has no inverse on either side.
+- id: size-one
+  output: The map a ↦ (a) is an isomorphism of rings from ℝ to the 1 by 1 matrices, with inverse the entry map.
+lean:
+  path: lean/Arche/Lessons/Rings/FirstExamples.lean
+  declaration: Arche.Lessons.Rings.FirstExamples.notFields
+  scope: >-
+    All three parts. No product with ι on either side is the constant 1. For n ≥ 2 the corner
+    matrix is nonzero and has no right and no left inverse, by the entry in position (2, 2).
+    The map a ↦ (a) is a ring isomorphism with the entry map as inverse, and the field laws
+    hold for 1 by 1 matrices. The last clause says that the corner matrix of size 1 is the
+    identity.

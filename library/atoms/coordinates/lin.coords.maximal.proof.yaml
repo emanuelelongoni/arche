@@ -1,0 +1,56 @@
+id: lin.coords.maximal.proof
+kind: proof
+cluster: coordinates
+status: draft
+proves: lin.coords.maximal
+body: |-
+  *Idea.* An independent set can be enlarged by a vector exactly when that vector lies outside its span. So an independent set that cannot be enlarged has the whole space as its span.
+
+  *Step 1: nothing can be added to a basis.* Let $S$ be a basis. Then $S$ is independent. Let $T$ be a subset of $V$ that properly contains $S$ and choose $t \in T$ with $t \notin S$. As $S$ spans $V$, we have $t = c_1 s_1 + \cdots + c_m s_m$ with distinct $s_1, \dots, s_m \in S$ and $c_i \in K$, where $m = 0$ is allowed. So
+  $$1 \cdot t - c_1 s_1 - \cdots - c_m s_m = 0 .$$
+  The vectors $t, s_1, \dots, s_m$ are distinct members of $T$, because $t \notin S$. The coefficient of $t$ is $1 \ne 0$. So $T$ is not independent.
+
+  *Step 2: an independent set that does not span can be enlarged.* Let $S$ be independent and suppose that it does not span $V$. Then there is a vector $v \in V$ outside the span of $S$. By [[lin.coords.adjoin]], the set $S \cup \lbrace v \rbrace$ is independent. It properly contains $S$, because every member of $S$ lies in the span of $S$ and $v$ does not.
+
+  *Step 3: conclude.* Step 1 shows that 1 implies 2. Now suppose 2. By step 2, $S$ must span $V$, since otherwise a larger subset of $V$ would be independent. So $S$ is a basis.
+
+  *Step 4: the zero space.* Let $V = \lbrace 0 \rbrace$. The empty set is independent, since it has no vectors to form a nontrivial relation. The only other subset is $\lbrace 0 \rbrace$, and $1 \cdot 0 = 0$ is a nontrivial relation in it. So $\emptyset$ is the only independent subset, and it satisfies 2. $\blacksquare$
+
+  *Where the hypotheses enter.* That $K$ is a field is used in the cited lemma, where one solves for the new vector. No step assumes that $S$ or the dimension of $V$ is finite, and no step uses Zorn's lemma. That lemma is needed only to find a maximal independent set, not to recognise one.
+source:
+  path: library/evidence/coordinates.md
+references:
+- grp.order.basis-exists.proof-maximal-independent-set
+requires:
+- atom: grp.linear.vector-space-basis
+  capability: apply
+  reason: Steps 1 and 3 use both conditions in the definition of a basis.
+- atom: grp.linear.linear-independence
+  capability: apply
+  reason: Step 1 exhibits a nontrivial relation among distinct vectors, and step 4 tests the two subsets of the zero space.
+- atom: grp.linear.linear-span
+  capability: apply
+  reason: Step 1 writes a vector of V as a combination of vectors in S. Step 2 uses that S lies in its span.
+- atom: lin.coords.adjoin
+  capability: apply
+  reason: Step 2 adjoins a vector outside the span and needs the enlarged set to be independent.
+steps:
+- id: basis
+  output: No subset of V that properly contains a basis is independent.
+- id: enlarge
+  output: An independent set that does not span V is properly contained in another independent set.
+- id: conclude
+  output: Conditions 1 and 2 are equivalent.
+  after:
+  - basis
+  - enlarge
+- id: zero-space
+  output: In the zero space the empty set is the only independent subset.
+lean:
+  path: lean/Arche/Lessons/Linear/ExtremalBases.lean
+  declaration: Arche.Lessons.Linear.ExtremalBases.maximal
+  scope: >-
+    The equivalence for every subset of every vector space, with independent universes and no
+    finiteness hypothesis. The second clause is the zero space, with the empty set as its only
+    independent subset. The adjoining step is cited from Mathlib as LinearIndepOn.id_insert, as
+    the prose cites lin.coords.adjoin.

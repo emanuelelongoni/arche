@@ -1,0 +1,56 @@
+id: geo.vanish.factor.proof
+kind: proof
+cluster: vanishing
+status: draft
+proves: geo.vanish.factor
+body: |-
+  *Idea.* A multiple of $X - a$ vanishes at $a$ because its first factor does. For the converse, subtract from $f$ its value at $a$. This replaces each power $X^k$ by $X^k - a^k$, and every such difference contains the factor $X - a$.
+
+  *Step 1: a multiple of $X - a$ vanishes at $a$.* Let $f = (X - a)\, q$ with $q \in K[X]$. Evaluation at $a$ respects products, so $f(a) = (a - a)\, q(a) = 0$.
+
+  *Step 2: a difference of powers.* Let $k \ge 1$. In $K[X]$,
+  $$X^k - a^k = (X - a)\, q_k, \qquad q_k = \sum_{i=0}^{k-1} a^i X^{k-1-i} = X^{k-1} + a X^{k-2} + \cdots + a^{k-1} .$$
+  To check this, multiply out. The factor $X$ turns $q_k$ into $\sum_{i=0}^{k-1} a^i X^{k-i}$. The factor $a$ turns it into $\sum_{i=0}^{k-1} a^{i+1} X^{k-1-i}$, which is $\sum_{i=1}^{k} a^i X^{k-i}$. The terms with $1 \le i \le k - 1$ cancel in the difference. What remains is the first term $X^k$ of one sum and the last term $a^k$ of the other.
+
+  *Step 3: subtract the value.* Suppose that $f(a) = 0$. Write $f = \sum_{k=0}^{n} c_k X^k$ with $c_k \in K$. Then $\sum_{k=0}^{n} c_k a^k = f(a) = 0$. Subtracting this zero from $f$ changes nothing, and the terms with $k = 0$ cancel:
+  $$f = \sum_{k=0}^{n} c_k X^k - \sum_{k=0}^{n} c_k a^k = \sum_{k=1}^{n} c_k (X^k - a^k) .$$
+  By step 2 the right side equals $(X - a) \sum_{k=1}^{n} c_k q_k$. So $X - a$ divides $f$. $\blacksquare$
+
+  *Constant polynomials.* If $n = 0$, the last sum is empty. The argument then says that a constant with a root is the zero polynomial, which $X - a$ divides.
+
+  *Where the hypotheses enter.* The hypothesis $f(a) = 0$ is used once, in step 3. No element of $K$ was divided by another. The proof uses only addition, subtraction and multiplication in $K$, and that multiplication is commutative.
+source:
+  path: library/evidence/vanishing.md
+references:
+- grp.foundations.root-bound-mod-p.proof-split-off-one-root
+requires:
+- atom: geo.vanish.substitution
+  capability: apply
+  reason: Evaluation at a point respects sums and products, which steps 1 and 3 use.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Steps 2 and 3 compute with formal polynomials and their coefficients.
+- atom: ring.content.criteria
+  capability: apply
+  reason: To divide f is to appear as a factor in a product equal to f.
+relations:
+- relation: same-idea-as
+  target: grp.foundations.root-bound-mod-p.proof-split-off-one-root
+  reason: That proof factors the same differences of powers for polynomials with integer coefficients, read modulo a prime. It then goes on to count roots.
+steps:
+- id: evaluate
+  output: If f = (X − a)q, then f(a) = 0.
+- id: powers
+  output: For k ≥ 1 the polynomial X − a divides Xᵏ − aᵏ, with an explicit quotient qₖ.
+- id: subtract
+  output: If f(a) = 0, then f is the sum of the cₖ(Xᵏ − aᵏ) with k ≥ 1, so X − a divides f.
+  after:
+  - powers
+lean:
+  path: lean/Arche/Lessons/Vanishing/FactorTheorem.lean
+  declaration: Arche.Lessons.Vanishing.FactorTheorem.factor
+  scope: >-
+    The equivalence for every field, and the sentence on constant polynomials. powers
+    multiplies out the quotient qₖ and cancels the common terms. subtract gives the explicit
+    quotient of f. factorCommRing is the same argument over any commutative ring. That f equals
+    the sum of its terms, and the formula for its value, are taken from Mathlib.

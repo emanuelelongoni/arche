@@ -1,0 +1,23 @@
+id: ring.divisors.field
+kind: statement
+cluster: zero-divisors
+status: draft
+body: |-
+  **A field has no zero divisors.** Let $F$ be a field and let $a, b \in F$ with $a b = 0$. Then $a = 0$ or $b = 0$.
+
+  So no element of $F$ is a zero divisor in the sense of [[ring.divisors.roman]], on the left or on the right, and $F$ is an integral domain.
+source:
+  path: library/evidence/zero-divisors.md
+references:
+- ring.divisors.roman
+- ring.divisors.not-fields
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: It defines a field.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Both the element and its partner must be nonzero for it to be called a zero divisor.
+- atom: ring.forced.domain
+  capability: read
+  reason: It defines an integral domain.

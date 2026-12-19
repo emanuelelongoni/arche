@@ -1,0 +1,60 @@
+id: grp.foundations.order-of-several-commuting-product.proof-raise-to-the-common-multiple
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof: one exponent that kills every factor.**
+
+  *Idea.* For commuting elements a power of the product is the product of the powers. So an exponent that sends each factor to $e$ also sends the product to $e$.
+
+  Let $L = \operatorname{lcm}(n_1, \dots, n_r)$, a positive integer.
+
+  *Step 1: powers go inside the product.* For every integer $k$,
+
+  $$(a_1 a_2 \cdots a_r)^k = a_1^k a_2^k \cdots a_r^k .$$
+
+  We use induction on $r$. For $r = 1$ there is nothing to show. Let $r \ge 2$ and put $b = a_1 \cdots a_{r-1}$. The element $a_r$ commutes with each factor of $b$, so it can be moved past them one at a time, and $b a_r = a_r b$. By the law for two commuting elements ([[grp.foundations.laws-of-exponents]], part 4), $(b a_r)^k = b^k a_r^k$. By the induction hypothesis $b^k = a_1^k \cdots a_{r-1}^k$.
+
+  *Step 2: the exponent $L$.* Each $n_i$ divides $L$, so $a_i^L = e$. By step 1 with $k = L$, $(a_1 \cdots a_r)^L = e \cdots e = e$.
+
+  *Step 3: read off the order.* Since $L \ge 1$, the product has finite order, and its order divides every exponent that gives $e$ ([[grp.foundations.exponent-divisibility-criterion]]). So it divides $L$. $\blacksquare$
+
+  *Where the hypotheses are used.* Commuting in pairs is used in step 1 only. That all orders are finite makes $L$ a positive integer.
+source:
+  path: library/evidence/roman-index-groups.md
+proves: grp.foundations.order-of-several-commuting-product
+lean:
+  path: lean/Arche/Lessons/Foundations/SeveralCommutingOrders.lean
+  declaration: Arche.Lessons.Foundations.SeveralCommutingOrders.order_dvd_lcm
+  scope: >-
+    The whole theorem in every group, for a list of r + 1 elements of finite order that commute in pairs, so
+    for every length at least 1. The product is the product of the list in the written order. It has finite
+    order, and this order divides the least common multiple of the orders. The lemma prod_zpow is step 1,
+    for every integer exponent, by induction on the number of factors, with move_past for the commutation of
+    the last factor with the product of the others. The haves kill and finite, with the last line, are steps
+    2 and 3. Says nothing about when the order is a proper divisor.
+references:
+- grp.foundations.exponent-divisibility-criterion
+- grp.foundations.laws-of-exponents
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Split a power of a product of two commuting elements, once for each factor.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Turn the orders of the factors into identity powers, and the identity power of the product into a divisibility.
+relations:
+- relation: generalises
+  target: grp.foundations.order-of-commuting-product.proof-raise-to-kill-one-factor
+  reason: Step 2 is the computation in part 1 of that proof. Step 1 extends the power law from two factors to r.
+steps:
+- id: split
+  output: A power of the product is the product of the powers of the factors.
+- id: kill
+  output: The least common multiple L of the orders is an exponent of the product.
+  after:
+  - split
+- id: divide
+  output: The product has finite order, and this order divides L.
+  after:
+  - kill

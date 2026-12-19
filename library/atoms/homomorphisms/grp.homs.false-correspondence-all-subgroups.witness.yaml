@@ -5,10 +5,19 @@ status: draft
 body: |-
   The smallest: $G = N = C_2$. The trivial subgroup and $G$ itself both go to the trivial subgroup of $G/N$. A less degenerate one: $D_4$ with $N = \langle r^2 \rangle$. Then $\langle s \rangle N = \lbrace e, r^2, s, r^2 s \rbrace = \langle r^2 s \rangle N$, so the two different subgroups $\langle s \rangle$ and $\langle r^2 s \rangle$ of order $2$ have the same image $\lbrace N, sN \rbrace$, which is also the image of $\lbrace e, r^2, s, r^2 s \rbrace$.
 
-  *Where the argument fails.* Injectivity came from $\pi^{-1}(\pi(H)) = HN = H$, and the second equality needs $N \subseteq H$. In general the image of $H$ remembers only $HN$. What is true: $H \mapsto HN/N$ is surjective onto $\operatorname{Sub}(G/N)$, and $HN/N = H'N/N$ if and only if $HN = H'N$.
+  *Where the argument fails.* Injectivity came from $\pi^{-1}(\pi(H)) = HN = H$, and the second equality needs $N \subseteq H$. In general the image of $H$ remembers only $HN$. What is true: $H \mapsto HN/N$ is surjective onto $\operatorname{Sub}(G/N)$, because $HN = H$ for the subgroups $H$ that contain $N$ and these already reach every subgroup of $G/N$. And $HN/N = H'N/N$ if and only if $HN = H'N$, because $HN$ and $H'N$ contain $N$ and the correspondence is injective on such subgroups ([[grp.homs.correspondence]], part 1).
 source:
   path: lessons/groups/homomorphisms/07-correspondence.md
   first: 456
   last: 464
 refutes: grp.homs.false-correspondence-all-subgroups
-references: []
+references:
+- grp.homs.correspondence
+requires:
+- atom: grp.homs.restriction-of-projection
+  capability: apply
+  reason: The image of H in G/N is HN/N, for every subgroup H.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Part 1 gives surjectivity and the test HN = H'N, applied to the subgroups HN and H'N that contain
+    N.

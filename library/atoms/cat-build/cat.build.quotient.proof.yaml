@@ -64,3 +64,11 @@ steps:
   output: Equality changes nothing, and the largest congruence leaves at most one arrow between two objects.
   after:
   - data
+lean:
+  path: lean/Arche/Lessons/Category/BuildCategories.lean
+  declaration: Arche.Lessons.Category.BuildCategories.quotientLaws
+  scope: All three parts and both extremes, for any category in any two universes. Congruence is the definition
+    of cat.build.congruence, with condition (i) in the type. oneAtATime is step 1, Congruence.comp step 2,
+    quotientCategory step 3 and quotientFunctor step 4. The theorem states the two rules, the values of Q,
+    and that a composition of classes which Q respects is this one. equality and sameEnds are step 5. Mathlib's
+    quotient of a category is not used.

@@ -64,3 +64,11 @@ steps:
   output: A normal subgroup gives such a congruence.
   after:
   - compare
+lean:
+  path: lean/Arche/Lessons/Category/BuildCategories.lean
+  declaration: Arche.Lessons.Category.BuildCategories.monoidQuotient
+  scope: All three parts, for any monoid and any objects, in independent universes. congruencesAgree is step
+    1, twoWays is steps 2 to 4 for the same object and states that the two categories are equal, and newName,
+    oldName and namesRoundTrip are the two functors for another object and their composites. The quotient monoid
+    is built in the file. Step 5 is normalCongruence, and normalQuotient identifies its quotient with Mathlib's
+    G ⧸ N by sending the class of a to the coset of a.

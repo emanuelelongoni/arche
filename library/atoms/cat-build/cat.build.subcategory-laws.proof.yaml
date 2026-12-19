@@ -50,3 +50,11 @@ steps:
   output: Identity arrows are closed under composition.
   after:
   - data
+lean:
+  path: lean/Arche/Lessons/Category/BuildCategories.lean
+  declaration: Arche.Lessons.Category.BuildCategories.subcategoryLaws
+  scope: All four parts, for any category in any two universes, the empty one included. Subcategory is the
+    definition with conditions (i), (ii) and (iii). Part 1 is the category Subcategory.category, which is steps
+    1 and 2, and the theorem states that its identities and composites are those of C. Subcategory.inclusion
+    is step 3, fullOn and fullUnique are step 4, and identitiesOnly is step 5. The last clause says that the
+    chosen arrows are the identity arrows and nothing else.

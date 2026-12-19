@@ -70,3 +70,11 @@ steps:
   - symmetric
   - transitive
   - compose
+lean:
+  path: lean/Arche/Lessons/Category/BuildCategories.lean
+  declaration: Arche.Lessons.Category.BuildCategories.homotopyCategory
+  scope: Both parts for all topological spaces of one universe, the empty ones included, and the description
+    of the category hTop on Mathlib's TopCat. Homotopic is the definition of top.homotopy.equivalence. still,
+    backwards, oneAfterTheOther and composeFilm are steps 1 to 4, and homotopy with hTop is step 5. joinContinuous
+    proves the continuity in step 3 with the two closed halves of the cylinder and the closed-set criterion
+    from ClosedTest.lean. Mathlib's homotopies are not used.

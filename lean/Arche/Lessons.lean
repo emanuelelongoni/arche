@@ -18,6 +18,7 @@ import Arche.Lessons.Category.Forget
 import Arche.Lessons.Category.Forks
 import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.InternalGroups
+import Arche.Lessons.Category.NaturalNumbersObject
 import Arche.Lessons.Category.OneObject
 import Arche.Lessons.Category.OppositeLaws
 import Arche.Lessons.Category.PairCodes

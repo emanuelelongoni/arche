@@ -9,6 +9,7 @@ import Arche.Lessons.Category.Adjoint
 import Arche.Lessons.Category.AdjunctionDefinitions
 import Arche.Lessons.Category.Bidual
 import Arche.Lessons.Category.Biproduct
+import Arche.Lessons.Category.BuildCategories
 import Arche.Lessons.Category.Cancellation
 import Arche.Lessons.Category.CharacteristicEqualiser
 import Arche.Lessons.Category.CofinalStages
@@ -20,6 +21,7 @@ import Arche.Lessons.Category.EvaluationBoundary
 import Arche.Lessons.Category.Ferry
 import Arche.Lessons.Category.Forget
 import Arche.Lessons.Category.Forks
+import Arche.Lessons.Category.GroupEpis
 import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.HomotopicCohomology
 import Arche.Lessons.Category.InternalGroups

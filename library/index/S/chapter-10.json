@@ -84,9 +84,16 @@
         100
       ],
       "about": "In Pos the empty poset is initial and every one-element poset is terminal.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Initial and terminal objects of Pos."
+      "status": "exact",
+      "atoms": [
+        "cat.ends-examples.structured-sets"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.ends-examples.structured-sets.proof"
+        ]
+      }
     },
     {
       "id": "S.n10.1.preorder",
@@ -96,15 +103,18 @@
         100
       ],
       "about": "A preorder read as a category has an initial object iff it has a minimum, dually for maxima; $(\\mathbb N,\\le)$ has only the first and $(\\mathbb Z,\\le)$ neither.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "x.cat.order.poset-limit.solution",
-        "cat.products.empty-terminal",
-        "grp.order.eg-empty-join",
-        "cat.cancel.statuses",
-        "cat.order.thin"
+        "cat.ends-examples.preorder",
+        "cat.terminal.arrows-to-initial"
       ],
-      "gap": "For a partial order, a remark in the solution (and the Lean theorem PosetLimits.empty_diagram) identifies limits and colimits of the empty diagram with greatest and least elements. No atom states it for initial and terminal objects, or for a preorder, where several minima can occur. The ends of $(\\mathbb N,\\le)$ and $(\\mathbb Z,\\le)$ are held as joins and meets of the empty set only."
+      "note": "Clauses 1 and 4.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.ends-examples.preorder.proof"
+        ]
+      }
     },
     {
       "id": "S.n10.1.pointed-sets",
@@ -114,9 +124,18 @@
         100
       ],
       "about": "In pointed sets every singleton is both initial and terminal.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The null objects of the category of pointed sets."
+      "status": "exact",
+      "atoms": [
+        "cat.ends-examples.null-objects",
+        "cat.terminal.null"
+      ],
+      "note": "Clause 1. The converse, that the null objects have one element, is added.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.ends-examples.null-objects.proof"
+        ]
+      }
     },
     {
       "id": "S.n10.1.arrow-category",
@@ -145,11 +164,23 @@
         101
       ],
       "about": "Does $\\mathrm{Set}^\\to$ have an initial object? (Yes, the identity on the empty set.)",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The initial object of the arrow category, and the question. Closest: `cat.receipts.square`.",
+      "status": "exact",
+      "atoms": [
+        "cat.ends-examples.arrow-category"
+      ],
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.ends-examples.three-categories",
+          "x.cat.ends-examples.three-categories.solution"
+        ]
+      },
+      "note": "Clauses 1 and 4. Clause 1 is for any category.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.ends-examples.arrow-category.proof"
+        ]
       }
     },
     {
@@ -179,9 +210,18 @@
         101
       ],
       "about": "In Rel the empty set is the only initial and the only terminal object.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The ends of Rel, with the count of at least two relations between non-empty sets."
+      "status": "exact",
+      "atoms": [
+        "cat.ends-examples.null-objects"
+      ],
+      "note": "Clause 2.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.ends-examples.null-objects.proof"
+        ],
+        "note": "The book excludes other objects by two relations between sets with members. We give these too, and use them from a set to itself."
+      }
     },
     {
       "id": "S.n10.1.pfn",
@@ -191,9 +231,17 @@
         101
       ],
       "about": "In the category of partial functions the empty set is the only initial and the only terminal object.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The ends of Pfn. Partial functions occur in grp.order.eg-partial-functions, as an ordered set and not as a category."
+      "status": "exact",
+      "atoms": [
+        "cat.ends-examples.null-objects"
+      ],
+      "note": "Clause 3.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.ends-examples.null-objects.proof"
+        ]
+      }
     },
     {
       "id": "S.n10.1.m2",
@@ -203,9 +251,16 @@
         101
       ],
       "about": "In $M_2$ (sets with an idempotent self-map) the one-point and the empty set with their identities are terminal and initial.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The ends of $M_2$."
+      "status": "exact",
+      "atoms": [
+        "cat.ends-examples.structured-sets"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.ends-examples.structured-sets.proof"
+        ]
+      }
     },
     {
       "id": "S.n10.1.grp",
@@ -215,12 +270,17 @@
         101
       ],
       "about": "In Grp the one-element groups are both initial and terminal.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "x.grp.abelian.free-abelian.15.solution",
-        "grp.products.eg-only-the-trivial-action"
+        "cat.terminal.trivial-group"
       ],
-      "gap": "Each half is a remark inside another atom (exactly one homomorphism out of the trivial group, only the trivial one into it). No atom states that the trivial group is a null object of Grp."
+      "note": "Held since ticket 491.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.terminal.trivial-group.proof"
+        ]
+      }
     },
     {
       "id": "S.n10.1.ring",
@@ -230,11 +290,25 @@
         101
       ],
       "about": "In Ring the one-element ring is terminal and $\\mathbb Z$ is initial; why the latter?",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The unique ring map $\\mathbb Z\\to R$, and the zero ring as terminal object. The atom must say that ring maps preserve $1$: otherwise the zero map $\\mathbb Z\\to\\mathbb Z$ is a second arrow and $\\mathbb Z$ is not initial. Closest: `ring.witt.zero`.",
+      "status": "exact",
+      "atoms": [
+        "cat.ends-examples.algebras",
+        "x.cat.ends-examples.three-categories.solution",
+        "x.cat.terminal.arrows-to-initial.solution"
+      ],
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.ends-examples.three-categories",
+          "x.cat.ends-examples.three-categories.solution"
+        ]
+      },
+      "note": "Clauses 1 and 2. The statement says that homomorphisms preserve 1, and what changes without this.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.ends-examples.algebras.proof"
+        ]
       }
     },
     {
@@ -245,11 +319,17 @@
         101
       ],
       "about": "In Top the empty space is initial and one-point spaces are terminal.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.ends-examples.structured-sets",
         "cat.internal.spaces"
       ],
-      "gap": "The one-point space is held as terminal. The empty space as initial object of Top is not."
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.ends-examples.structured-sets.proof"
+        ]
+      }
     },
     {
       "id": "S.n10.1.prop",
@@ -259,9 +339,17 @@
         101
       ],
       "about": "In the category of sentences under entailment, a contradiction is initial and a tautology is terminal.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The ends of the entailment category."
+      "status": "exact",
+      "atoms": [
+        "cat.ends-examples.preorder"
+      ],
+      "note": "Clause 5.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.ends-examples.preorder.proof"
+        ]
+      }
     },
     {
       "id": "S.n10.1.bool",
@@ -271,12 +359,18 @@
         101
       ],
       "about": "In Bool the one-element algebra is terminal and $\\{0,1\\}$ is initial.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Initial and terminal Boolean algebras.",
+      "status": "exact",
+      "atoms": [
+        "cat.ends-examples.algebras"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.ends-examples.algebras.proof"
+        ],
+        "note": "The book prints the argument for the initial algebra only."
+      },
+      "note": "Clauses 3 and 4."
     },
     {
       "id": "S.n10.1.graph",
@@ -286,11 +380,22 @@
         102
       ],
       "about": "In Graph the empty graph is initial and a single node with one loop is terminal; why?",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The ends of Graph, and the question.",
+      "status": "exact",
+      "atoms": [
+        "cat.ends-examples.graph"
+      ],
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.ends-examples.three-categories",
+          "x.cat.ends-examples.three-categories.solution"
+        ]
+      },
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.ends-examples.graph.proof"
+        ]
       }
     },
     {
@@ -445,12 +550,19 @@
         103
       ],
       "about": "A terminal object may have no arrow to any non-terminal object, as in a preorder with a maximum.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.ends-examples.preorder",
         "cat.receipts.split.witness",
         "cat.cancel.statuses"
       ],
-      "gap": "One instance is held: in the order $D<S$ the terminal $S$ has no arrow to $D$. The general observation, that an arrow $1\\to X$ in a preorder category makes $X$ a maximum too, is missing."
+      "note": "Clause 2.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.ends-examples.preorder.proof"
+        ]
+      }
     },
     {
       "id": "S.n10.3.set-elements",

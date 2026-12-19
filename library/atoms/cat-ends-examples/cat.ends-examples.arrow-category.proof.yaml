@@ -13,7 +13,7 @@ body: |-
 
   *Step 4: clause 3, the source.* By step 1 the arrow $1_Y$ is initial in $C^{\to}$ as well. So there is an isomorphism $(j, k) \colon 1_Y \to f$ in $C^{\to}$ ([[cat.quotients.initial-iso]]). Let $(j', k')$ be its inverse. Squares are composed entry by entry, so $j' \circ j = 1_Y$ and $j \circ j' = 1_X$. Hence $X$ is isomorphic to $Y$, and so it is initial ([[cat.terminal.closed-under-iso]]).
 
-  *Step 5: clause 3, terminal objects.* This is the dual argument. Let $f$ be terminal in $C^{\to}$. The arrows from $1_W$ to $f$ are exactly the pairs $(j, f \circ j)$ with $j \colon W \to X$. So $X$ is terminal. By step 2 the arrow $1_X$ is terminal in $C^{\to}$, so it is isomorphic to $f$. The second entries of the isomorphism and of its inverse show that $Y$ is isomorphic to $X$, so $Y$ is terminal. The last sentence of clause 3 follows from clauses 1 and 2 with $1_0$ and $1_1$.
+  *Step 5: clause 3, terminal objects.* This is the dual argument. Let $f$ be terminal in $C^{\to}$. The arrows from $1_W$ to $f$ are exactly the pairs $(j, f \circ j)$ with $j \colon W \to X$. So $X$ is terminal. By step 2 the arrow $1_X$ is terminal in $C^{\to}$ too. So there is an arrow $1_X \to f$ and an arrow $f \to 1_X$ in $C^{\to}$. Both composites are arrows from a terminal object to itself, so they are identities. The second entries of these two squares are therefore inverse arrows between $X$ and $Y$. So $Y$ is isomorphic to $X$, and it is terminal ([[cat.terminal.closed-under-iso]]). This proves the first two sentences of clause 3. So if $C^{\to}$ has an initial or a terminal object, then $C$ has one. The other direction is clauses 1 and 2 with $1_0$ and $1_1$.
 
   *Step 6: sets.* The empty set is the only initial set ([[cat.cancel.empty]]), and the terminal sets are those with one element ([[cat.cancel.singleton]]). By clauses 1 and 3 a function is initial in $\mathsf{Set}^{\to}$ if and only if its source and its target are empty. The only such function is $1_\varnothing$. By clauses 2 and 3 a function is terminal if and only if its source and its target have one element each. $\blacksquare$
 source:
@@ -36,7 +36,7 @@ requires:
   reason: "Arrows out of an initial object are equal as soon as they are parallel."
 - atom: cat.quotients.initial-iso
   capability: apply
-  reason: "Two initial objects are isomorphic, and dually for terminal ones."
+  reason: "Two initial objects are isomorphic."
 - atom: cat.terminal.closed-under-iso
   capability: apply
   reason: "A copy of an initial or terminal object is one as well."
@@ -59,3 +59,7 @@ steps:
   output: "The arrows from 1_W to f show that X is terminal, and then Y is."
 - id: sets
   output: "Read off the initial and terminal functions."
+lean:
+  path: lean/Arche/Lessons/Category/EndsExamples.lean
+  declaration: Arche.Lessons.Category.EndsExamples.arrowCategory
+  scope: "All clauses, for any category in any universes, and for the sets of any one universe in clause 4. Initial and terminal objects are treated separately, without passing to the opposite category. The example of the function from the empty set to a set with one element is included."

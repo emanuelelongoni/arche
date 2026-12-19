@@ -10,7 +10,7 @@ body: |-
   3. The Boolean algebra $\lbrace 0, 1 \rbrace$ with two elements is initial in $\mathsf{Bool}$. The only homomorphism to $B$ sends $0$ to $0_B$ and $1$ to $1_B$. The initial Boolean algebras are exactly those with two elements.
   4. A Boolean algebra is terminal in $\mathsf{Bool}$ if and only if it has exactly one element.
 
-  *The condition on $1$ matters.* Suppose that only sums and products had to be preserved. Then $n \mapsto 0$ would be a second arrow $\mathbb{Z} \to \mathbb{Z}$ beside the identity, and $\mathbb{Z}$ would not be initial. The ring $\lbrace 0 \rbrace$ would then be a null object, since the only additive map from it to a ring $R$ sends $0$ to $0$.
+  *The condition on $1$ matters.* Suppose that only sums and products had to be preserved. Then $n \mapsto 0$ would be a second arrow $\mathbb{Z} \to \mathbb{Z}$ beside the identity, and $\mathbb{Z}$ would not be initial. The ring $\lbrace 0 \rbrace$ would stay terminal, and it would be initial too, since the only additive map from it to a ring $R$ sends $0$ to $0$, and this map preserves products. So it would be a null object.
 
   *Initial and terminal are far apart here.* If $1 = 0$ in $R$ and there is a homomorphism $R \to S$, then $1 = 0$ in $S$ too. So a ring with one element has arrows only to rings with one element, and $\mathsf{Ring}$ has no null object. The same holds for $\mathsf{Bool}$.
 source:
@@ -31,3 +31,7 @@ relations:
 - relation: contrasts-with
   target: cat.terminal.trivial-group
   reason: "For groups the object with one element is initial too. Preserving 1 prevents this for rings."
+lean:
+  path: lean/Arche/Lessons/Category/EndsExamples.lean
+  declaration: Arche.Lessons.Category.EndsExamples.ringsAndAlgebras
+  scope: "All four clauses. The arrows out of ℤ and out of an algebra with two elements go to rings and algebras in any universe. The initial and terminal objects are those of RingCat and of the category of Boolean algebras of one universe. rings and algebras also prove that a ring or algebra with one element has arrows only to such objects and that there is no null object. withoutOne is the remark on the condition on 1."

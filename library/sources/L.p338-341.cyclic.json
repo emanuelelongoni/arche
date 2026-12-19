@@ -25,9 +25,10 @@
       ],
       "y": 421.3,
       "order": 1,
-      "summary": "A linear operator on a vector space turns polynomials into scalars by p(x)v = p(tau)v. The displayed rule is at y 453.0. Only this rule is used.",
+      "summary": "A linear operator on a vector space turns polynomials into scalars by p(x)v = p(tau)v. The displayed rule is at y 453.0. The evaluation map uses only this rule. The module itself is the case of a vector space over a field in the definition taken from Aluffi. The book asserts the module laws, on physical page 278, without a check.",
       "parts": [
-        "evaluation"
+        "evaluation",
+        "action"
       ]
     },
     "L.p281-284.invariant-submodules": {
@@ -158,7 +159,11 @@
     "image": "lin.cyclic.image",
     "image.proof": "lin.cyclic.image.proof",
     "quotient": "lin.cyclic.quotient",
-    "quotient.proof": "lin.cyclic.quotient.proof"
+    "quotient.proof": "lin.cyclic.quotient.proof",
+    "action": "mod.operator.action"
+  },
+  "reuses": {
+    "action": "A.p394-397.claim-7-1"
   },
   "gaps": {
     "scope": "Only the evaluation map at one vector, its image, its kernel and the induced quotient are treated. Open here: Theorem 7.8 in general, the annihilator of a subspace and of the whole module, the rest of Theorem 9.1 with the cyclic basis, the dimension and the companion matrix, Corollary 9.3, and Theorem 9.6 with the classification of cyclic submodules by their minimal polynomials.",

@@ -1,0 +1,29 @@
+id: mod.operator.maps
+kind: statement
+cluster: polynomial-modules
+status: draft
+body: |-
+  Let $R$ be a ring with $1$. Let $T$ be an operator on a left $R$-module $M$ and $S$ an operator on a left $R$-module $N$. Let $M_T$ and $N_S$ be the $R[t]$-modules they define.
+
+  A map $f \colon M \to N$ is $R[t]$-linear from $M_T$ to $N_S$ if and only if it is $R$-linear and *intertwines* the operators:
+  $$f(T(v)) = S(f(v)) \qquad \text{for all } v \in M .$$
+  Hence
+  $$\operatorname{Hom}_{R[t]}(M_T, N_S) = \{\, f \in \operatorname{Hom}_R(M, N) : f \circ T = S \circ f \,\} .$$
+
+  *Degenerate case.* The zero map always satisfies both conditions. If $M = 0$ or $N = 0$, it is the only additive map from $M$ to $N$.
+source:
+  path: library/sources/A.p394-397.claim-7-1.json
+  part: maps
+references:
+- A.p394-397.lemma-7-2.proof
+- A.xVI.7.1
+requires:
+- atom: mod.operator.structure
+  capability: read
+  reason: M_T and N_S are modules over R[t], so linear maps between them make sense.
+- atom: mod.operator.action
+  capability: read
+  reason: Read the operators and the notation M_T.
+- atom: mod.balance.linear
+  capability: read
+  reason: Compare linear maps over R[t] with linear maps over R.

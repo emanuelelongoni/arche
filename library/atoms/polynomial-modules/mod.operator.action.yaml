@@ -1,0 +1,40 @@
+id: mod.operator.action
+kind: definition
+cluster: polynomial-modules
+status: draft
+body: |-
+  Let $R$ be a ring with $1$, not assumed commutative, and let $M$ be a left $R$-module. An *operator* on $M$ is an $R$-linear map $T \colon M \to M$. The set of operators is written $\operatorname{End}_R(M)$. Write $T^0$ for the identity map and $T^{i+1} = T \circ T^i$.
+
+  *Polynomials.* An element of $R[t]$ is a sum $p = \sum_i a_i t^i$ with $a_i \in R$ and only finitely many $a_i \neq 0$. Polynomials are added coefficient by coefficient. The product is the distributive one with
+  $$(a t^i)(b t^j) = ab\, t^{i+j} .$$
+  So $t$ commutes with every coefficient, even when the coefficients do not commute with each other. An element $r \in R$ is also read as the constant polynomial $r t^0$.
+
+  *The polynomial action.* Let $T$ be an operator on $M$. For $p = \sum_i a_i t^i$ in $R[t]$ and $v \in M$ put
+  $$p \cdot_T v = \sum_i a_i\, T^i(v) .$$
+  The sum is finite because $p$ has finitely many nonzero coefficients. The additive group $M$ together with this rule is written $M_T$.
+
+  *Compatible structures.* An $R[t]$-module structure on the additive group $M$ is *compatible* with the given $R$-module structure when every constant polynomial $r$ acts on $M$ as the scalar $r$ already does.
+
+  That $M_T$ is a module is proved in [[mod.operator.structure]]. The notation keeps the operator because a different operator gives a different rule on the same group.
+source:
+  path: library/sources/A.p394-397.claim-7-1.json
+  part: action
+references:
+- A.p394-397.claim-7-1
+- A.p394-397.formula
+- A.p386-389.evaluation
+- A.xIII.5.11
+- L.p277-280.operator-module
+- mod.operator.structure
+requires:
+- atom: mod.balance.linear
+  capability: read
+  reason: M is a left R-module, an operator is a linear map, and an R[t]-module obeys the same laws over R[t].
+- atom: ring.divisors.ring
+  capability: read
+  reason: R is a ring with 1 whose multiplication need not commute.
+relations:
+- relation: generalises
+  target: lin.cyclic.evaluation
+  reason: That map fixes one vector v of a vector space and sends p to p(T)v. The same formula is read here as a
+    product of a polynomial and an element of a module over any ring with 1.

@@ -28,6 +28,13 @@ requires:
   capability: apply
   reason: One failure of transitivity refutes the claim.
 refutes: ring.forced.false-pairs-any-ring
+lean:
+  path: lean/Arche/Lessons/Rings/FractionPairs.lean
+  declaration: Arche.Lessons.Rings.FractionPairs.fails_modulo_four
+  scope: >-
+    The three named pairs in the integers modulo 4, with 1 ≠ 0, the two relations that hold, the one that
+    fails, the nonzero difference 2 multiplied to zero by the middle denominator, and the conclusion that
+    the relation is not an equivalence relation, deduced from the failure of transitivity.
 steps:
 - id: pairs
   output: The second entries of (0, 1), (0, 2) and (2, 1) are nonzero in ℤ/4ℤ.

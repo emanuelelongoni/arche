@@ -35,6 +35,14 @@ requires:
   capability: apply
   reason: For an equivalence relation, related elements are exactly those with equal classes.
 proves: ring.forced.pairs
+lean:
+  path: lean/Arche/Lessons/Rings/FractionPairs.lean
+  declaration: Arche.Lessons.Rings.FractionPairs.fraction_pairs
+  scope: >-
+    Both parts, for every integral domain in every universe, with classes as sets of pairs. The lemmas
+    reflexive, symmetric, carry and cancel are steps 1 to 4. The companion lemma
+    equivalence_without_one_ne_zero assembles them without assuming 1 ≠ 0. The lemma classes_equal is the
+    part of grp.order.classes-equal-or-disjoint used in step 5, replayed by that atom's argument.
 steps:
 - id: reflexive
   output: The equation ab = ba relates each pair to itself.

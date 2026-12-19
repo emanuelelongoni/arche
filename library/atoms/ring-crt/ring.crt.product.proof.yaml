@@ -33,6 +33,16 @@ requires:
 - atom: ring.crt.preimage
   capability: apply
   reason: Split 1 in step 2, and supply the isomorphism on R/(I ∩ J) in step 4.
+lean:
+  path: lean/Arche/Lessons/Rings/Remainders.lean
+  declaration: Arche.Lessons.Rings.Remainders.product
+  scope: >-
+    Every ring with 1 and any two two-sided ideals with I ⊔ J = ⊤. The equality of I ⊓ J with the sum of
+    both products, and, when multiplication commutes, its equality with I * J and the ring isomorphism from
+    R ⧸ (I * J) with both formulas, for every splitting of 1. The companion lemma mem_product says that
+    I * J is two-sided and is the additive closure of the products xy. Every element of that closure is a
+    finite sum of such products, since −(xy) = (−x)y. Steps 1 to 3 are products, split and commutative.
+    Step 4 transports remainderEquiv along the equality of the two ideals.
 steps:
 - id: products
   output: IJ + JI is contained in I ∩ J, by both absorption laws.

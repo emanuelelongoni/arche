@@ -42,6 +42,9 @@ requires:
 - atom: ring.crt.kernel
   capability: apply
   reason: Use that φ is a ring homomorphism with kernel I ∩ J in steps 3 and 5.
+- atom: ring.forced.kernel
+  capability: apply
+  reason: A kernel is a two-sided ideal, so I ∩ J is one in step 5.
 - atom: ring.split.ideals
   capability: apply
   reason: Use left absorption in step 2 and both absorption laws in step 4.
@@ -59,6 +62,18 @@ techniques:
   citation: Steps 1 and 2 find an element with remainders 1 and 0, another with remainders 0 and 1, and combine them linearly.
 - atom: tech.check-well-definedness
   citation: Step 4 shows that the value of ψ does not depend on the representatives r and s.
+lean:
+  path: lean/Arche/Lessons/Rings/Remainders.lean
+  declaration: Arche.Lessons.Rings.Remainders.preimage
+  scope: >-
+    Every ring with 1 and any two left ideals with I ⊔ J = ⊤. A splitting of 1 exists, and for every
+    splitting part 1 holds for left ideals. Two-sidedness is assumed only for part 2, which gives
+    surjectivity, a ring isomorphism from R ⧸ (I ⊓ J) with both formulas, and the two composites. The last
+    clause is the case I = R. Step 1 is offsets and coordinates, step 2 is combine, step 3 is surjective,
+    step 4 is well_defined with solve and solve_mk, step 5 is infTwoSided and induced, step 6 is
+    solve_induced and induced_solve, step 7 is solve_mul, solve_add and solve_one, and step 8 is whole.
+    The definition remainderEquiv packages the two maps. The independence of the choice of a and b, in the
+    last paragraph, is the companion lemma choice_free.
 steps:
 - id: coordinates
   output: 1 = a + b with a in I and b in J. So b − 1 and a lie in I, and b and a − 1 lie in J.

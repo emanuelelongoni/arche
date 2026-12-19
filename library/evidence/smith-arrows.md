@@ -123,3 +123,19 @@ Where we differ from the book:
 *Fault in print.* PDF 86–87 promises an epic arrow that is not surjective
 "later in this chapter", in §9.2. The example is in the next chapter, in
 §9.1(3), PDF 93.
+
+## Lean certificates
+
+Every proof, solution and witness above has a `lean:` block with its declaration
+and scope. The files are in `lean/Arche/Lessons/Category/`.
+
+| Ticket | Files |
+| --- | --- |
+| #476 | [IsomorphismRules.lean](../../lean/Arche/Lessons/Category/IsomorphismRules.lean), [ArrowsOnly.lean](../../lean/Arche/Lessons/Category/ArrowsOnly.lean) |
+| #477 | [CancelRules.lean](../../lean/Arche/Lessons/Category/CancelRules.lean) |
+| #478 | [FormalDuality.lean](../../lean/Arche/Lessons/Category/FormalDuality.lean) for truth, [FormalDerivations.lean](../../lean/Arche/Lessons/Category/FormalDerivations.lean) for proofs |
+| #479 | [FunctionCategories.lean](../../lean/Arche/Lessons/Category/FunctionCategories.lean) |
+
+The declarations use no axioms beyond `propext`, `Classical.choice` and
+`Quot.sound`. In the certificates for duality the variables are numbers and not
+names, so formulas that differ only in the names of bound variables are equal.

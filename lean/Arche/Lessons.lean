@@ -22,6 +22,7 @@ import Arche.Lessons.Category.Forget
 import Arche.Lessons.Category.FormalDuality
 import Arche.Lessons.Category.FormalDerivations
 import Arche.Lessons.Category.Forks
+import Arche.Lessons.Category.FunctionCategories
 import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.HomotopicCohomology
 import Arche.Lessons.Category.InternalGroups

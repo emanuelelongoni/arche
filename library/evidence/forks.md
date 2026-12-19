@@ -153,9 +153,10 @@ passage surveys stay open. Continue under #182 with the indicated keys.
   converse in [the same comparison](../atoms/cat-forks/cat.forks.scheme-coequaliser.yaml)
   (#354). The construction on the study page supplies one universal choice.
   `M019/S.p161-163/dual/structured`
-  retains the general cofork definitions, dual uniqueness and epic
-  arguments, the Grp congruence and the final Top question. Distinguish
-  set equivalence from compatibility with operations.
+  is drafted in [cat-coequalisers](smith-equalisers.md) (#504): the general
+  definitions, uniqueness, the epic argument, groups and spaces. An
+  [example](../atoms/cat-coequalisers/cat.coequalisers.groups-and-sets.yaml)
+  distinguishes set equivalence from compatibility with operations.
 
 ## Replay
 

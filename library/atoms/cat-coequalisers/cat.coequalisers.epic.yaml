@@ -1,0 +1,23 @@
+id: cat.coequalisers.epic
+kind: statement
+cluster: cat-coequalisers
+status: draft
+body: |-
+  **Theorem (coequalisers are epic).** Let $q \colon Y \to Q$ be a coequaliser of $f, g \colon X \to Y$ in a category. Then $q$ is epic. That is, if $a, b \colon Q \to Z$ satisfy $a \circ q = b \circ q$, then $a = b$.
+source:
+  path: library/evidence/smith-equalisers.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #504.'
+requires:
+- atom: cat.coequalisers.coequaliser
+  capability: read
+  reason: The statement is about coequalisers in any category.
+- atom: cat.cancel.epi
+  capability: read
+  reason: The conclusion is that q can be cancelled on the right.
+relations:
+- relation: contrasts-with
+  target: cat.pullback.cancel
+  reason: 'The dual statement: an equaliser is monic.'

@@ -41,3 +41,33 @@ Where we differ from the book:
   the map on classes has to be injective.
 * For the constant map the book says that its kernel is in general too large.
   We say when it is not: there must be at most one class.
+
+## Coequalisers in any category, for groups and for spaces
+
+Ticket #504.
+
+| Unit | PDF | Atoms |
+| --- | --- | --- |
+| `S.d70`, `S.d71` | 162 | [Cofork and coequaliser](../atoms/cat-coequalisers/cat.coequalisers.coequaliser.yaml) |
+| `S.n17.5.unique` | 163 | [Unique up to a unique isomorphism](../atoms/cat-coequalisers/cat.coequalisers.unique.yaml) |
+| `S.n17.5.epic` | 163 | [Coequalisers are epic](../atoms/cat-coequalisers/cat.coequalisers.epic.yaml) |
+| `S.n17.6.grp` | 163 | [Coequalisers of groups](../atoms/cat-coequalisers/cat.coequalisers.groups.yaml), with an [example](../atoms/cat-coequalisers/cat.coequalisers.groups-and-sets.yaml) |
+| `S.n17.6.top` | 163 | [Coequalisers of spaces](../atoms/cat-coequalisers/cat.coequalisers.spaces.yaml), [problem](../atoms/cat-coequalisers/x.cat.coequalisers.spaces.yaml) |
+
+Where we differ from the book:
+
+* The book leaves out the arguments for uniqueness and for epic arrows, as the
+  duals of earlier ones. We write them out. For uniqueness we cancel the two
+  epic arrows. The book's argument for equalisers uses instead that an
+  equaliser factors through itself only by an identity arrow.
+* For groups the book starts from a given coequaliser and says that it is a
+  quotient by a congruence. It does not say that one exists, or which
+  congruence it is. We construct it with the normal closure, and then
+  identify every coequaliser with this one.
+* The example that compares groups with sets is ours.
+* For spaces the book asks a question and gives no answer.
+
+*Fault in print.* PDF 163, §17.6(b), concludes that Q is a quotient of Y with
+respect to the congruence of a coequaliser q. The theorem it cites
+gives this for the image of q only. It also has to be shown that q is
+surjective. Clause 2 for groups does this.

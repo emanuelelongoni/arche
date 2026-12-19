@@ -21,6 +21,13 @@ the units `RG.n4.euclidean-topological-group` and
 * The product topology on ℝⁿ is the topology of the Euclidean distance.
 * A adj(A) = adj(A) A = det(A) I.
 
+## Lean
+
+The [Lean file](../../lean/Arche/Lessons/Topology/TopologicalGroups.lean) certifies both
+proofs. It states the conditions of the definition one by one. The general linear group
+carries the topology induced from the matrices there, not the units topology of Mathlib.
+The comparison with the Euclidean distance is quoted only.
+
 ## Open
 
 Independent mathematical review and owner acceptance.

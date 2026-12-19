@@ -209,6 +209,7 @@ import Arche.Lessons.Topology.DenseExtension
 import Arche.Lessons.Topology.KernelPair
 import Arche.Lessons.Topology.KernelPairUnderlying
 import Arche.Lessons.Topology.MissingDistance
+import Arche.Lessons.Topology.TopologicalGroups
 import Arche.Lessons.TopologyTests
 import Arche.Lessons.Attachment
 import Arche.Lessons.Loops

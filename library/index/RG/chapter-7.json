@@ -1,0 +1,1664 @@
+{
+  "edition": "RG",
+  "chapter": "7",
+  "expected": {
+    "results": [
+      "7.4",
+      "7.9",
+      "7.12",
+      "7.13",
+      "7.14",
+      "7.15",
+      "7.17",
+      "7.18",
+      "7.23",
+      "7.25",
+      "7.28"
+    ],
+    "examples": [
+      "7.6",
+      "7.7",
+      "7.10"
+    ],
+    "exercises": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": [],
+      "6": [],
+      "7": [],
+      "8": [],
+      "9": [],
+      "10": [],
+      "11": [],
+      "12": [
+        "a",
+        "b",
+        "c"
+      ],
+      "13": [],
+      "14": [],
+      "15": [],
+      "16": [],
+      "17": [],
+      "18": [],
+      "19": [
+        "a",
+        "b"
+      ],
+      "20": []
+    },
+    "answers": [
+      "1",
+      "3",
+      "5",
+      "7",
+      "9",
+      "11",
+      "13",
+      "15",
+      "17",
+      "19"
+    ]
+  },
+  "entries": [
+    {
+      "id": "RG.n7.prime-order",
+      "kind": "argument",
+      "pdf": [
+        130,
+        130
+      ],
+      "about": "A group of prime order is cyclic.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.prime-order-cyclic",
+        "x.grp.foundations.cyclic-groups.12"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t7.4.subgroups-cyclic",
+      "kind": "result",
+      "pdf": [
+        130,
+        132
+      ],
+      "about": "Every subgroup of a cyclic group is cyclic.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.subgroups-of-cyclic",
+        "grp.foundations.subgroups-of-cyclic-are-cyclic"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.subgroups-of-cyclic.proof-least-positive-exponent"
+        ]
+      }
+    },
+    {
+      "id": "RG.t7.4.infinite",
+      "kind": "result",
+      "pdf": [
+        130,
+        132
+      ],
+      "about": "In an infinite cyclic group the $\\langle a^k \\rangle$ with $k \\ge 0$ are all the subgroups, each listed once, and $\\langle a^j \\rangle \\le \\langle a^k \\rangle$ if and only if $k \\mid j$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.subgroups-of-infinite-cyclic"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.subgroups-of-infinite-cyclic.proof-least-positive-exponent"
+        ],
+        "note": "The print proves only the order relation, and leaves to Exercise 4 that the list is complete and without repetition."
+      }
+    },
+    {
+      "id": "RG.t7.4.finite",
+      "kind": "result",
+      "pdf": [
+        130,
+        132
+      ],
+      "about": "A cyclic group of order $n$ has exactly one subgroup of order $d$ for each $d \\mid n$, and $\\varphi(d)$ elements of order $d$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.subgroups-of-cyclic",
+        "grp.foundations.finite-cyclic-subgroups-by-order",
+        "grp.foundations.elements-of-order-d-in-cyclic",
+        "x.grp.foundations.order-of-power.09"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.elements-of-order-d-in-cyclic.proof-solve-for-the-exponent"
+        ],
+        "note": "Both solve for the exponents of the elements of order $d$. The print reads off from this that the subgroup is unique."
+      }
+    },
+    {
+      "id": "RG.t7.4.finite-order-relation",
+      "kind": "result",
+      "pdf": [
+        130,
+        132
+      ],
+      "about": "In a cyclic group of order $n$: $\\langle a^j \\rangle \\le \\langle a^k \\rangle$ if and only if $\\gcd(k, n) \\mid \\gcd(j, n)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.subgroup-lattice-of-cyclic"
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "grp.foundations.subgroup-lattice-of-cyclic.proof-containment-is-divisibility"
+        ],
+        "note": "The print compares orders, using that there is one subgroup of each order. Ours replaces each exponent by its greatest common divisor with $n$."
+      }
+    },
+    {
+      "id": "RG.t7.4.totient-sum",
+      "kind": "result",
+      "pdf": [
+        130,
+        132
+      ],
+      "about": "The sum of $\\varphi(d)$ over the divisors $d$ of $n$ is $n$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.totient-sum"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.totient-sum.proof-sort-elements-by-order"
+        ]
+      }
+    },
+    {
+      "id": "RG.t7.4.characterisation",
+      "kind": "result",
+      "pdf": [
+        130,
+        132
+      ],
+      "about": "A finite group of order $n$ with at most one subgroup of each order $d \\mid n$ is cyclic.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.cyclic-iff-unique-subgroups",
+        "grp.foundations.cyclic-by-order-counts"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.cyclic-iff-unique-subgroups.proof-count-elements-by-cyclic-subgroup"
+        ]
+      }
+    },
+    {
+      "id": "RG.e7.6",
+      "kind": "example",
+      "pdf": [
+        132,
+        132
+      ],
+      "about": "The subgroups of a finite cyclic group, ordered by inclusion, correspond to the divisors of $n$; drawn for $n = 24$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-subgroups-of-c24",
+        "grp.foundations.subgroup-lattice-of-cyclic",
+        "grp.order.subgroups-of-cyclic-as-divisors",
+        "grp.order.finite-cyclic-subgroups-as-divisors",
+        "grp.zoo.cyclic-subgroup-divisor-correspondence"
+      ]
+    },
+    {
+      "id": "RG.e7.7",
+      "kind": "example",
+      "pdf": [
+        132,
+        132
+      ],
+      "about": "The subgroups of an infinite cyclic group correspond to their exponents, with inclusion turned into divisibility the other way.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.subgroups-of-infinite-cyclic",
+        "grp.order.subgroups-of-cyclic-as-divisors",
+        "grp.foundations.lattice-of-z"
+      ],
+      "print": {
+        "fault": "false",
+        "note": "The map $n \\mapsto \\langle a^n \\rangle$ on the positive integers is called a bijection onto all subgroups. It misses the trivial subgroup, so the exponent 0 must be added.",
+        "corrected": [
+          "grp.foundations.subgroups-of-infinite-cyclic",
+          "grp.order.subgroups-of-cyclic-as-divisors"
+        ]
+      }
+    },
+    {
+      "id": "RG.n7.order-anti-isomorphism",
+      "kind": "definition",
+      "pdf": [
+        132,
+        132
+      ],
+      "about": "An order anti-isomorphism: a bijection of posets that reverses the order in both directions.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.order-isomorphism",
+        "grp.order.eg-order-reversing-bijections"
+      ]
+    },
+    {
+      "id": "RG.n7.order-in-product",
+      "kind": "argument",
+      "pdf": [
+        133,
+        133
+      ],
+      "about": "The order of an element of a finite direct product is the least common multiple of the orders of its entries.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.order-in-product",
+        "x.grp.products.direct-product.05"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.products.order-in-product.proof-kill-both-coordinates"
+        ]
+      }
+    },
+    {
+      "id": "RG.t7.9",
+      "kind": "result",
+      "pdf": [
+        133,
+        134
+      ],
+      "about": "A finite direct product is cyclic if and only if its factors are cyclic with pairwise coprime orders.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.product-of-cyclics-cyclic-iff",
+        "x.grp.products.crt.09"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.products.product-of-cyclics-cyclic-iff.proof-orders-of-elements"
+        ]
+      }
+    },
+    {
+      "id": "RG.e7.10",
+      "kind": "example",
+      "pdf": [
+        134,
+        134
+      ],
+      "about": "$C_2 \\times C_9 \\times C_{13} \\times C_{35}$ is cyclic. Replacing 13 by 14 makes it noncyclic.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.eg-four-factors"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.products.eg-four-factors"
+        ]
+      }
+    },
+    {
+      "id": "RG.t7.12",
+      "kind": "result",
+      "pdf": [
+        134,
+        135
+      ],
+      "about": "If $|a| = d_1 \\cdots d_n$ with pairwise coprime $d_i$, then $\\langle a \\rangle$ is the direct product of the subgroups $\\langle a^{d/d_i} \\rangle$ of orders $d_i$.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.cyclic-coprime-splitting",
+        "grp.abelian.eg-cyclic-primary-parts",
+        "x.grp.foundations.order-of-power.18"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.products.cyclic-coprime-splitting.proof-bezout-map"
+        ]
+      },
+      "print": {
+        "where": "proof",
+        "fault": "misprint",
+        "note": "The number of factors is $n$ in the statement and is written $m$ at several places in the proof."
+      }
+    },
+    {
+      "id": "RG.n7.field",
+      "kind": "definition",
+      "pdf": [
+        135,
+        135
+      ],
+      "about": "A field: addition and, on the nonzero elements, multiplication are abelian groups, the distributive laws hold, and $0 \\ne 1$.",
+      "status": "exact",
+      "atoms": [
+        "ring.witt.field"
+      ],
+      "note": "Our definition is worded as a commutative ring with inverses."
+    },
+    {
+      "id": "RG.n7.zero-divisor",
+      "kind": "definition",
+      "pdf": [
+        135,
+        135
+      ],
+      "about": "A zero divisor: a nonzero ring element with a nonzero partner such that a product of the two is 0.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisors.roman",
+        "ring.divisors.aluffi"
+      ],
+      "note": "Our atom separates the left and the right notion."
+    },
+    {
+      "id": "RG.n7.matrix-zero-divisors",
+      "kind": "argument",
+      "pdf": [
+        136,
+        136
+      ],
+      "about": "Rings of real matrices of size at least 2 have zero divisors.",
+      "status": "stronger",
+      "atoms": [
+        "x.grp.linear.gl-and-sl.12.solution",
+        "ring.divisors.matrix"
+      ],
+      "note": "Ours is the matrix unit $e_{21}$, whose square is 0, over any field and in every size from 2 up."
+    },
+    {
+      "id": "RG.n7.field-no-zero-divisors",
+      "kind": "argument",
+      "pdf": [
+        136,
+        136
+      ],
+      "about": "A field has no zero divisors, because a nonzero factor can be cancelled.",
+      "status": "exact",
+      "atoms": [
+        "fld.unity.false-n-roots.witness",
+        "grp.abelian.false-finite-subgroup-of-division-ring-cyclic",
+        "lin.turn.fields"
+      ],
+      "proof": {
+        "compare": "not-held"
+      },
+      "note": "The atoms state the fact for every field in passing, and none of them proves it."
+    },
+    {
+      "id": "RG.n7.zn-field",
+      "kind": "argument",
+      "pdf": [
+        136,
+        136
+      ],
+      "about": "$\\mathbb{Z}/n$ is a field if and only if $n$ is prime; for composite $n$ it has zero divisors.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.foundations.group-axioms.09"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "x.grp.foundations.group-axioms.09.solution"
+        ]
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "The argument covers composite $n$ only. For $n = 1$ there is one element, so $0 = 1$ and the ring is not a field."
+      }
+    },
+    {
+      "id": "RG.n7.degree-formula",
+      "kind": "argument",
+      "pdf": [
+        136,
+        136
+      ],
+      "about": "Degrees add when polynomials over a field are multiplied, because there are no zero divisors.",
+      "status": "exact",
+      "atoms": [
+        "ring.content.polynomials"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n7.degree-formula-mod-4",
+      "kind": "argument",
+      "pdf": [
+        136,
+        136
+      ],
+      "about": "Over $\\mathbb{Z}/4$ degrees need not add.",
+      "status": "exact",
+      "atoms": [
+        "ring.reduction.false-eisenstein-full-degree.witness"
+      ],
+      "note": "Our witness is another product, with degrees 3 and 3 and a result of degree 4."
+    },
+    {
+      "id": "RG.n7.factor-theorem",
+      "kind": "argument",
+      "pdf": [
+        136,
+        136
+      ],
+      "about": "Over a field, $c$ is a root of $f$ if and only if $X - c$ divides $f$.",
+      "status": "partial",
+      "atoms": [
+        "grp.foundations.root-bound-mod-p.proof-split-off-one-root",
+        "fld.unity.separable-iff.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.root-bound-mod-p.proof-split-off-one-root"
+        ],
+        "note": "Both factor $x^k - c^k$ term by term."
+      },
+      "note": "The second atom uses the theorem over any field without proving it.",
+      "gap": "The statement over an arbitrary field. We prove the factorisation for polynomials modulo a prime, inside the proof of a root bound."
+    },
+    {
+      "id": "RG.n7.root-bound",
+      "kind": "argument",
+      "pdf": [
+        137,
+        137
+      ],
+      "about": "A nonzero polynomial of degree $n$ over a field has at most $n$ roots.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.root-bound-mod-p",
+        "tech.polynomial-root-bound"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.root-bound-mod-p.proof-split-off-one-root"
+        ]
+      },
+      "note": "Our proof is written modulo a prime, and the statement says that it holds over every field."
+    },
+    {
+      "id": "RG.t7.13",
+      "kind": "result",
+      "pdf": [
+        137,
+        137
+      ],
+      "about": "The multiplicative group of a finite field is cyclic.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.finite-subgroup-of-field-cyclic"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.abelian.finite-subgroup-of-field-cyclic.proof-roots-against-exponent"
+        ]
+      },
+      "print": {
+        "where": "proof",
+        "fault": "misprint",
+        "note": "The proof cites Theorem 2.32 for the exponent of an abelian group. The result is Theorem 2.33."
+      }
+    },
+    {
+      "id": "RG.t7.14",
+      "kind": "result",
+      "pdf": [
+        137,
+        137
+      ],
+      "about": "The group of units modulo a prime is cyclic.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.units-mod-prime-cyclic",
+        "grp.abelian.finite-subgroup-of-field-cyclic",
+        "grp.foundations.primitive-root-mod-p"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.abelian.finite-subgroup-of-field-cyclic.proof-roots-against-exponent"
+        ]
+      },
+      "note": "It is the case of the field with $p$ elements."
+    },
+    {
+      "id": "RG.t7.15",
+      "kind": "result",
+      "pdf": [
+        138,
+        138
+      ],
+      "about": "For $1 \\le k \\le p^d$, the exponent of $p$ in $\\binom{p^d}{k}$ is $d$ minus the exponent of $p$ in $k$.",
+      "status": "stronger",
+      "atoms": [
+        "x.grp.sylow.sylow-in-concrete-groups.18",
+        "x.grp.sylow.existence.17",
+        "grp.sylow.binomial-congruence"
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "x.grp.sylow.sylow-in-concrete-groups.18.solution"
+        ],
+        "note": "Ours counts digits in base $p$. The pairing of $N - i$ above with $i$ below, as printed, is in the solution of our second problem, for $k$ a power of $p$."
+      },
+      "note": "Our problem proves that the exponent of $p$ in a binomial coefficient is the number of carries in base $p$. Adding $k$ and $p^d - k$ gives $d$ minus the exponent of $p$ in $k$. The case $k = p^d$ is trivial."
+    },
+    {
+      "id": "RG.n7.units-mod-powers-of-two",
+      "kind": "argument",
+      "pdf": [
+        138,
+        138
+      ],
+      "about": "The units modulo $2^e$ are not cyclic for $e \\ge 3$, because every one satisfies $u^{2^{e-2}} \\equiv 1$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.units-mod-power-of-two",
+        "grp.homs.units-mod-power-of-two-exponent-bound"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.units-mod-power-of-two.proof-repeated-squaring"
+        ]
+      }
+    },
+    {
+      "id": "RG.t7.17",
+      "kind": "result",
+      "pdf": [
+        138,
+        139
+      ],
+      "about": "The units modulo a prime power $p^e$ form a cyclic group if and only if $p$ is odd or $p^e$ is 2 or 4.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.units-mod-odd-prime-power",
+        "grp.homs.units-mod-power-of-two",
+        "x.grp.foundations.cyclic-by-counting.21",
+        "x.grp.abelian.p-groups.17"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.units-mod-odd-prime-power.proof-coprime-orders"
+        ],
+        "note": "Both multiply an element of order $p - 1$ by $1 + p$, of order $p^{e-1}$. The print finds the second order from one binomial expansion and Lemma 7.15. Ours takes $p$-th powers one at a time."
+      },
+      "print": {
+        "where": "proof",
+        "fault": "misprint",
+        "note": "One congruence for a power of $a$ is written modulo $p^{e-1}(p - 1)$. The modulus is $p^e$."
+      }
+    },
+    {
+      "id": "RG.t7.18.decomposition",
+      "kind": "result",
+      "pdf": [
+        139,
+        140
+      ],
+      "about": "The units modulo $n$ are the direct product of the units modulo the prime powers exactly dividing $n$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.units-mod-n-decomposition",
+        "grp.products.crt-units"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.units-mod-n-decomposition.proof-injective-then-count"
+        ]
+      }
+    },
+    {
+      "id": "RG.t7.18.cyclic",
+      "kind": "result",
+      "pdf": [
+        139,
+        140
+      ],
+      "about": "The units modulo $n$ form a cyclic group if and only if $n$ is 2, 4, $p^e$ or $2p^e$ with $p$ an odd prime.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.cyclic-unit-groups",
+        "grp.homs.cyclic-unit-group-possible-moduli"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.cyclic-unit-groups.proof-coprime-cyclic-factors"
+        ]
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "The unit group for $n = 1$ is trivial, hence cyclic, and is not in the list.",
+        "corrected": [
+          "grp.homs.cyclic-unit-groups"
+        ]
+      }
+    },
+    {
+      "id": "RG.n7.euclidean-group",
+      "kind": "definition",
+      "pdf": [
+        140,
+        140
+      ],
+      "about": "Isometries of the plane and the group $E_2$ that they form.",
+      "status": "exact",
+      "atoms": [
+        "grp.linear.plane-isometry",
+        "grp.zoo.euclidean-plane",
+        "grp.products.euclidean-group"
+      ]
+    },
+    {
+      "id": "RG.n7.translations-orthogonal",
+      "kind": "definition",
+      "pdf": [
+        140,
+        141
+      ],
+      "about": "The translations and the isometries fixing the origin are subgroups of $E_2$ that meet only in the identity.",
+      "status": "exact",
+      "atoms": [
+        "grp.linear.euclidean-group-decomposition",
+        "grp.products.euclidean-group",
+        "grp.linear.plane-isometry"
+      ]
+    },
+    {
+      "id": "RG.n7.right-angle",
+      "kind": "argument",
+      "pdf": [
+        141,
+        141
+      ],
+      "about": "Two points of the unit circle form a right angle at the origin if and only if their distance is $\\sqrt 2$.",
+      "status": "exact",
+      "atoms": [
+        "grp.linear.right-angle-by-distance"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n7.three-points",
+      "kind": "argument",
+      "pdf": [
+        141,
+        141
+      ],
+      "about": "An isometry is determined by its values at the origin and at the two unit points on the axes.",
+      "status": "exact",
+      "atoms": [
+        "grp.linear.isometry-determined-by-three-points"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.linear.isometry-determined-by-three-points.proof-distances-to-three-points"
+        ]
+      }
+    },
+    {
+      "id": "RG.n7.translate-back",
+      "kind": "argument",
+      "pdf": [
+        141,
+        141
+      ],
+      "about": "A translation is determined by the image $a$ of the origin, and an isometry followed by the translation by $-a$ fixes the origin.",
+      "status": "exact",
+      "atoms": [
+        "grp.linear.euclidean-group-decomposition"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.linear.euclidean-group-decomposition.proof-translate-back-to-the-origin"
+        ]
+      }
+    },
+    {
+      "id": "RG.n7.rotation-or-reflection",
+      "kind": "argument",
+      "pdf": [
+        141,
+        142
+      ],
+      "about": "Every isometry fixing the origin is a rotation or a reflection in a line through the origin.",
+      "status": "exact",
+      "atoms": [
+        "grp.linear.o2-rotations-and-reflections",
+        "grp.linear.origin-fixing-isometries-have-orthonormal-columns"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.linear.o2-rotations-and-reflections.proof-follow-the-basis-vectors"
+        ]
+      }
+    },
+    {
+      "id": "RG.n7.reflection-after-rotation",
+      "kind": "argument",
+      "pdf": [
+        142,
+        142
+      ],
+      "about": "$\\mathrm{Ref}(\\theta + \\pi/4)\\,\\mathrm{Rot}(\\theta) = \\mathrm{Ref}(\\theta/2 + \\pi/4)$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.linear.plane-isometries.04",
+        "x.grp.linear.plane-isometries.03"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "Left as an exercise; see Exercise 14."
+    },
+    {
+      "id": "RG.n7.euclidean-decomposition",
+      "kind": "argument",
+      "pdf": [
+        142,
+        142
+      ],
+      "about": "Every isometry is a rotation or reflection fixing the origin followed by a translation, in one way.",
+      "status": "exact",
+      "atoms": [
+        "grp.linear.euclidean-group-decomposition"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.linear.euclidean-group-decomposition.proof-translate-back-to-the-origin"
+        ]
+      }
+    },
+    {
+      "id": "RG.n7.linearity",
+      "kind": "argument",
+      "pdf": [
+        142,
+        142
+      ],
+      "about": "Isometries fixing the origin are linear, and nontrivial translations are not.",
+      "status": "exact",
+      "atoms": [
+        "grp.linear.o2-rotations-and-reflections",
+        "grp.linear.false-every-isometry-is-linear"
+      ]
+    },
+    {
+      "id": "RG.n7.symmetry",
+      "kind": "definition",
+      "pdf": [
+        142,
+        142
+      ],
+      "about": "A symmetry of a nonempty subset of the plane: an isometry that maps it onto itself.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dn"
+      ]
+    },
+    {
+      "id": "RG.n7.polygon-symmetries",
+      "kind": "argument",
+      "pdf": [
+        142,
+        143
+      ],
+      "about": "The symmetries of the regular $n$-gon are those of its vertex set, and each is determined by the permutation of the vertices.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dn",
+        "grp.zoo.dn-vertex-labelling"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.dn"
+        ]
+      }
+    },
+    {
+      "id": "RG.n7.vertex-permutations",
+      "kind": "argument",
+      "pdf": [
+        143,
+        143
+      ],
+      "about": "With the vertices numbered $1, \\dots, n$ clockwise, the rotation is an $n$-cycle and the reflection in the vertical axis is the product of the transpositions $(j\\ \\, n + 2 - j)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dn-vertex-labelling"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n7.dihedral-order",
+      "kind": "argument",
+      "pdf": [
+        143,
+        144
+      ],
+      "about": "The regular $n$-gon has exactly $2n$ symmetries: an image of one vertex and then one of two neighbours.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dn-order"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.dn-order.proof-adjacent-vertices"
+        ]
+      }
+    },
+    {
+      "id": "RG.n7.dihedral-elements",
+      "kind": "argument",
+      "pdf": [
+        144,
+        144
+      ],
+      "about": "The symmetries of the regular $n$-gon are the $\\rho^k$ and $\\sigma\\rho^k$ with $0 \\le k < n$, and $\\sigma\\rho\\sigma = \\rho^{-1}$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dn-normal-form",
+        "grp.zoo.dn-vertex-labelling"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.dn-normal-form.proof-coset-of-the-rotations"
+        ],
+        "note": "The print tells reflections from rotations by orientation, ours by the vertex that they fix."
+      }
+    },
+    {
+      "id": "RG.n7.dihedral-group",
+      "kind": "definition",
+      "pdf": [
+        144,
+        145
+      ],
+      "about": "The dihedral group of order $2n$: the symmetries of the regular $n$-gon for $n \\ge 3$, with $V_4$ and $C_2$ as the groups for $n = 2$ and $n = 1$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dn"
+      ],
+      "note": "The book writes the order as the subscript. We write $D_n$ for the group of order $2n$."
+    },
+    {
+      "id": "RG.t7.23.rotation-reflection",
+      "kind": "result",
+      "pdf": [
+        145,
+        145
+      ],
+      "about": "A group of order $2n$ generated by $\\rho, \\sigma$ of orders $n$ and 2 with $\\rho\\sigma = \\sigma\\rho^{-1}$ is the dihedral group; the rule has four equivalent forms.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dn-presentation-rotation-reflection",
+        "grp.zoo.dihedral-generator-recognition",
+        "grp.free.dihedral-presentation"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "It is Theorem 6.30 with $t = n - 1$."
+    },
+    {
+      "id": "RG.t7.23.two-involutions",
+      "kind": "result",
+      "pdf": [
+        145,
+        145
+      ],
+      "about": "A group of order $2n$ generated by two involutions whose product has order $n$ is the dihedral group.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dn-two-involutions"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.dn-two-involutions.proof-product-plays-the-rotation"
+        ]
+      },
+      "note": "Our theorem does not need the order of the group."
+    },
+    {
+      "id": "RG.t7.23.third",
+      "kind": "result",
+      "pdf": [
+        145,
+        145
+      ],
+      "about": "A group of order $2n$ generated by $w, z$ with $w^2 = z^n = (wz)^2 = e$ is the dihedral group.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dn-presentation-w-z",
+        "x.grp.zoo.dihedral-groups.11"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "The proof is left to Exercise 16."
+    },
+    {
+      "id": "RG.t7.25",
+      "kind": "result",
+      "pdf": [
+        146,
+        146
+      ],
+      "about": "The centre of the dihedral group is trivial if $n \\ge 3$ is odd and $\\{e, \\rho^{n/2}\\}$ if $n \\ge 4$ is even. For $n \\le 2$ the group is abelian and is its own centre.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dn-centre"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.dn-centre.proof-commute-with-both-generators"
+        ]
+      }
+    },
+    {
+      "id": "RG.n7.q-denominators",
+      "kind": "definition",
+      "pdf": [
+        146,
+        147
+      ],
+      "about": "For a nonzero subgroup $S$ of $\\mathbb{Q}$: its least positive integer $z_S$ and the set $D$ of denominators of its reduced fractions.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.q-subgroup-denominators"
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "The set of numerators is introduced for $b \\in S$. It should be $b \\in D$.",
+        "corrected": [
+          "grp.zoo.q-subgroup-denominators"
+        ]
+      }
+    },
+    {
+      "id": "RG.n7.q-description",
+      "kind": "argument",
+      "pdf": [
+        146,
+        147
+      ],
+      "about": "The reduced fractions in $S$ have numerators divisible by $z_S$, and $S$ consists of the $q z_S / b$ with $b \\in D$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.q-subgroup-invariants"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.q-subgroup-invariants.proof-least-positive-integer-and-division"
+        ]
+      }
+    },
+    {
+      "id": "RG.n7.q-denominator-properties",
+      "kind": "argument",
+      "pdf": [
+        147,
+        147
+      ],
+      "about": "The set $D$ contains only numbers coprime to $z_S$, and is closed under divisors and under products of coprime members.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.q-subgroup-invariants",
+        "x.grp.zoo.rationals-and-pruefer-groups.12"
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "grp.zoo.q-subgroup-invariants.proof-least-positive-integer-and-division"
+        ],
+        "note": "For coprime $b, c$ the print adds $z/b$ and $z/c$ and checks that the sum is reduced. Ours combines the two fractions by Bézout to $z/\\operatorname{lcm}(b, c)$."
+      }
+    },
+    {
+      "id": "RG.n7.exponent-sequence",
+      "kind": "definition",
+      "pdf": [
+        148,
+        148
+      ],
+      "about": "The sequence of largest exponents $m_i$ with $p_i^{m_i} \\in D$, where $m_i = \\infty$ if there is no largest.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.q-subgroup-exponent-sequence"
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "For $m_i = \\infty$ the print asks that all powers of $p_i$ belong to $S$. They must belong to $D$; all powers of 2 lie in $\\mathbb{Z}$.",
+        "corrected": [
+          "grp.zoo.q-subgroup-exponent-sequence"
+        ]
+      }
+    },
+    {
+      "id": "RG.n7.admissible-sequence",
+      "kind": "definition",
+      "pdf": [
+        148,
+        148
+      ],
+      "about": "A sequence of exponents in $\\{0, 1, \\dots, \\infty\\}$ is admissible for $z$ if $m_i = 0$ whenever $p_i \\mid z$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.q-subgroup-exponent-sequence"
+      ]
+    },
+    {
+      "id": "RG.t7.28.determined",
+      "kind": "result",
+      "pdf": [
+        148,
+        149
+      ],
+      "about": "A nonzero subgroup of $\\mathbb{Q}$ is determined by its least positive integer and its exponent sequence, and equals an explicit set of fractions.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.q-subgroup-classification"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.q-subgroup-classification.proof-rescale-then-read-off-one-prime-at-a-time"
+        ]
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "The theorem speaks of a subgroup with a least positive integer, which excludes the zero subgroup, and later calls that integer nonnegative. It is positive.",
+        "corrected": [
+          "grp.zoo.q-subgroup-classification"
+        ]
+      }
+    },
+    {
+      "id": "RG.t7.28.every-pair",
+      "kind": "result",
+      "pdf": [
+        148,
+        149
+      ],
+      "about": "For every positive integer $z$ and every sequence admissible for $z$, the set of fractions $qz/b$ with exponents of $b$ bounded by the sequence is a subgroup of $\\mathbb{Q}$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.q-subgroup-classification",
+        "x.grp.zoo.rationals-and-pruefer-groups.13"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.q-subgroup-classification.proof-rescale-then-read-off-one-prime-at-a-time"
+        ]
+      }
+    },
+    {
+      "id": "RG.x7.1",
+      "kind": "exercise",
+      "pdf": [
+        149,
+        149
+      ],
+      "about": "If $d = d_1 \\cdots d_n$ with pairwise coprime $d_i$, then the integers $d/d_i$ have no common prime factor.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.crt.05"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          280,
+          280
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.products.crt.05.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x7.2",
+      "kind": "exercise",
+      "pdf": [
+        149,
+        149
+      ],
+      "about": "Can a direct product of at least two cyclic groups, one of them infinite, be cyclic?",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.crt.06"
+      ],
+      "task": "set",
+      "print": {
+        "fault": "edge-case",
+        "note": "The answer is no only when the other factors are nontrivial. $\\mathbb{Z} \\times \\{e\\}$ is cyclic.",
+        "corrected": [
+          "x.grp.products.crt.06.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x7.3",
+      "kind": "exercise",
+      "pdf": [
+        149,
+        149
+      ],
+      "about": "In a product of finite cyclic groups, the orders of the entries of $a$ have least common multiple $|G|$ if and only if each entry generates its factor and the orders of the factors are pairwise coprime.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.crt.07"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          280,
+          280
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.products.crt.07.solution"
+        ],
+        "note": "Both squeeze the least common multiple between products of orders."
+      },
+      "print": {
+        "where": "answer",
+        "fault": "incomplete",
+        "note": "The converse does not show that the orders are pairwise coprime. A product is also printed as a list with commas.",
+        "corrected": [
+          "x.grp.products.crt.07.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x7.4",
+      "kind": "exercise",
+      "pdf": [
+        149,
+        149
+      ],
+      "about": "In an infinite cyclic group the $a^k$ with $k \\ge 0$ generate distinct subgroups, and these are all the subgroups.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.subgroups-of-infinite-cyclic"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x7.5",
+      "kind": "exercise",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "A finite group is cyclic if and only if the largest order of an element is the order of the group.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.order-of-cyclic-group"
+      ],
+      "task": "none",
+      "answer": {
+        "pdf": [
+          280,
+          281
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.order-of-cyclic-group.proof-distinct-powers"
+        ]
+      }
+    },
+    {
+      "id": "RG.x7.6",
+      "kind": "exercise",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "An infinite cyclic group has exactly two generators.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.foundations.cyclic-groups.04"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x7.7",
+      "kind": "exercise",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "A finite direct product is cyclic if and only if its factors are cyclic with pairwise coprime orders.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.crt.09",
+        "grp.products.product-of-cyclics-cyclic-iff"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          281,
+          281
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.products.product-of-cyclics-cyclic-iff.proof-orders-of-elements"
+        ],
+        "note": "For the orders the print refers to its proof of Theorem 7.9. The solution of the problem atom counts subgroups of order $p$ instead."
+      }
+    },
+    {
+      "id": "RG.x7.8",
+      "kind": "exercise",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "Meet and join of $\\langle a^k \\rangle$ and $\\langle a^j \\rangle$ in an infinite cyclic group.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.subgroups-of-infinite-cyclic",
+        "x.grp.foundations.subgroups-of-cyclic.08",
+        "x.grp.foundations.generated-subgroup.10",
+        "x.grp.foundations.subgroups.05"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x7.9",
+      "kind": "exercise",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "Find all groups of order 4.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.classification.orders-up-to-7.02",
+        "x.grp.classification.orders-up-to-7.05",
+        "grp.classification.order-4",
+        "grp.zoo.v4-characterisation"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          281,
+          281
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.classification.orders-up-to-7.02.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x7.10",
+      "kind": "exercise",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "The subgroup lattice of the quaternion group.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.q8-subgroup-lattice",
+        "x.grp.zoo.quaternion-group.03",
+        "grp.zoo.eg-q8-hasse-diagram"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          281,
+          281
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.eg-q8-hasse-diagram",
+          "grp.zoo.q8-subgroup-lattice"
+        ],
+        "note": "The printed answer is a figure without an exercise number."
+      }
+    },
+    {
+      "id": "RG.x7.11",
+      "kind": "exercise",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "Every subgroup of $Q_8$ is closed under conjugation.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.quaternion-group.04",
+        "grp.zoo.q8-hamiltonian"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          281,
+          281
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.q8-hamiltonian.proof-index-two-or-central"
+        ]
+      },
+      "print": {
+        "fault": "misprint",
+        "note": "The hint takes $a \\in H$. The two cosets differ only for $a \\notin H$.",
+        "corrected": [
+          "grp.zoo.q8-hamiltonian.proof-index-two-or-central"
+        ]
+      }
+    },
+    {
+      "id": "RG.x7.12.a",
+      "kind": "exercise",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "Find and draw the subgroup lattice of $Q_8$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.quaternion-group.03",
+        "grp.zoo.eg-q8-hasse-diagram",
+        "grp.zoo.q8-subgroup-lattice"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          281,
+          281
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.eg-q8-hasse-diagram"
+        ],
+        "note": "The printed answer is a figure without an exercise number."
+      }
+    },
+    {
+      "id": "RG.x7.12.b",
+      "kind": "exercise",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "Find and draw the subgroup lattice of $S_3$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.symmetric-group-s3.05"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x7.12.c",
+      "kind": "exercise",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "Find and draw the subgroup lattice of the dihedral group of order 8.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.dihedral-group-of-order-8.04",
+        "grp.zoo.d4-subgroup-lattice"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x7.13",
+      "kind": "exercise",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "The translations and the isometries fixing the origin permute as subgroups; say what this means.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.linear.plane-isometries.06"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          281,
+          281
+        ],
+        "compare": "different",
+        "atoms": [
+          "x.grp.linear.plane-isometries.06.solution"
+        ],
+        "note": "The print uses that the product of the two subgroups is the whole group. Ours computes $s\\,t_a = t_{s(a)}\\,s$."
+      },
+      "print": {
+        "where": "answer",
+        "fault": "misprint",
+        "note": "In $\\tau\\sigma = \\sigma'\\tau$ the second translation should be the new one, $\\tau'$.",
+        "corrected": [
+          "x.grp.linear.plane-isometries.06.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x7.14",
+      "kind": "exercise",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "$\\mathrm{Ref}(\\varphi)\\,\\mathrm{Rot}(\\theta) = \\mathrm{Ref}(\\varphi - \\theta/2)$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.linear.plane-isometries.03",
+        "x.grp.linear.plane-isometries.04"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x7.15",
+      "kind": "exercise",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "The $2n$ elements $\\rho^k$ and $\\sigma\\rho^k$ of the dihedral group are distinct.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.dihedral-groups.05",
+        "x.grp.zoo.dihedral-group-of-order-8.01",
+        "grp.zoo.dn-normal-form"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          281,
+          281
+        ],
+        "compare": "different",
+        "atoms": [
+          "x.grp.zoo.dihedral-groups.05.solution",
+          "grp.zoo.dn-normal-form.proof-coset-of-the-rotations"
+        ],
+        "note": "The print separates the two kinds by orientation. Ours compares their effect on the labels of the vertices."
+      }
+    },
+    {
+      "id": "RG.x7.16",
+      "kind": "exercise",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "For $n \\ge 3$, a group of order $2n$ generated by $w, z$ with $w^2 = z^n = (wz)^2 = e$ is the dihedral group.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.dihedral-groups.11",
+        "grp.zoo.dn-presentation-w-z"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x7.17",
+      "kind": "exercise",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "Which elements of the dihedral group are involutions.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dn-involutions",
+        "x.grp.zoo.dihedral-subgroups-and-centre.01"
+      ],
+      "task": "part",
+      "answer": {
+        "pdf": [
+          281,
+          281
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.dn-involutions.proof-orders-in-the-normal-form"
+        ]
+      },
+      "task_note": "Asks only about the dihedral group with n = 12, not general n."
+    },
+    {
+      "id": "RG.x7.18",
+      "kind": "exercise",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "For a regular $2n$-gon, a reflection through two vertices and one through two midpoints of sides give the same dihedral group.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.dihedral-groups.06",
+        "grp.zoo.dn-axis-convention"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x7.19.a",
+      "kind": "exercise",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "When one subgroup of $\\mathbb{Q}$ contains another, in terms of their integers and sequences.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.rationals-and-pruefer-groups.06"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          281,
+          281
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.zoo.rationals-and-pruefer-groups.06.solution"
+        ],
+        "note": "The printed criterion is $w \\mid z$ and $m_i \\le n_i$ for all $i$. Ours is an equivalent condition at each prime. The print gives no proof."
+      }
+    },
+    {
+      "id": "RG.x7.19.b",
+      "kind": "exercise",
+      "pdf": [
+        150,
+        150
+      ],
+      "about": "Which nonzero subgroups of $\\mathbb{Q}$ are cyclic, in terms of the integer $z$ and the sequence $M$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.rationals-and-pruefer-groups.05"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          281,
+          281
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.zoo.rationals-and-pruefer-groups.05.solution"
+        ],
+        "note": "The print gives the criterion without proof."
+      }
+    },
+    {
+      "id": "RG.x7.20",
+      "kind": "exercise",
+      "pdf": [
+        150,
+        151
+      ],
+      "about": "The subgroups of the Prüfer $p$-group form the chain of its finite subgroups $\\mathbb{Z}_{p^n}$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.pruefer-group-subgroups",
+        "grp.abelian.subgroups-of-prufer",
+        "x.grp.foundations.subgroup-lattice.16"
+      ],
+      "task": "part",
+      "print": {
+        "fault": "false",
+        "note": "The chain as printed omits the whole group, which is a subgroup too. The closing sentence, that all subgroups are finite, also holds only for the proper ones.",
+        "corrected": [
+          "grp.zoo.pruefer-group-subgroups"
+        ]
+      },
+      "task_note": "Asks only about the case p = 2."
+    }
+  ]
+}

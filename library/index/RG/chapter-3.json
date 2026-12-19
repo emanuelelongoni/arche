@@ -1,0 +1,2208 @@
+{
+  "edition": "RG",
+  "chapter": "3",
+  "expected": {
+    "results": [
+      "3.1",
+      "3.4",
+      "3.13",
+      "3.15",
+      "3.17",
+      "3.18",
+      "3.20",
+      "3.21",
+      "3.22",
+      "3.23"
+    ],
+    "examples": [
+      "3.2",
+      "3.9",
+      "3.12"
+    ],
+    "exercises": {
+      "1": [],
+      "2": [],
+      "3": [
+        "a",
+        "b"
+      ],
+      "4": [],
+      "5": [],
+      "6": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "7": [
+        "a",
+        "b",
+        "c"
+      ],
+      "8": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "9": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "10": [],
+      "11": [],
+      "12": [],
+      "13": [],
+      "14": [
+        "a",
+        "b",
+        "c"
+      ],
+      "15": [
+        "a",
+        "b"
+      ],
+      "16": [],
+      "17": [
+        "a",
+        "b"
+      ],
+      "18": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "19": [],
+      "20": [],
+      "21": [],
+      "22": [],
+      "23": [],
+      "24": [],
+      "25": [],
+      "26": [],
+      "27": [],
+      "28": [],
+      "29": [],
+      "30": [],
+      "31": []
+    },
+    "answers": [
+      "3",
+      "5",
+      "7",
+      "9",
+      "11",
+      "13",
+      "15",
+      "17",
+      "19",
+      "21",
+      "23",
+      "27",
+      "29",
+      "31"
+    ]
+  },
+  "entries": [
+    {
+      "id": "RG.n3.symmetric-group",
+      "kind": "definition",
+      "pdf": [
+        64,
+        64
+      ],
+      "about": "Permutations of a nonempty set $X$, the symmetric group $\\operatorname{Sym}(X)$ under composition, $S_n$, and permutation groups as its subgroups.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.symmetric-group",
+        "grp.permutations.symmetric-group-group-laws",
+        "grp.permutations.permutation-group",
+        "grp.foundations.eg-bijections-of-a-set"
+      ]
+    },
+    {
+      "id": "RG.n3.symmetric-depends-on-size",
+      "kind": "argument",
+      "pdf": [
+        64,
+        65
+      ],
+      "about": "Sets of the same cardinality have isomorphic symmetric groups.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.sym-depends-only-on-cardinality"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n3.order-of-sn",
+      "kind": "argument",
+      "pdf": [
+        65,
+        65
+      ],
+      "about": "The symmetric group $S_n$ has order $n!$.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.order-of-sn"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n3.support",
+      "kind": "definition",
+      "pdf": [
+        65,
+        65
+      ],
+      "about": "Fixed and moved points, the support of a permutation, and disjoint permutations.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.cycle",
+        "grp.permutations.finitary-permutation"
+      ],
+      "print": {
+        "fault": "false",
+        "note": "Disjointness is restated as: a point is moved by one permutation if and only if the other fixes it. A point fixed by both breaks this. Only one direction holds: a point moved by one is fixed by the other.",
+        "corrected": [
+          "grp.permutations.cycle"
+        ]
+      }
+    },
+    {
+      "id": "RG.n3.nonabelian",
+      "kind": "argument",
+      "pdf": [
+        65,
+        65
+      ],
+      "about": "The symmetric group on a set with at least three elements is not abelian.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.sn-nonabelian"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.sn-nonabelian.proof-two-transpositions-sharing-a-point"
+        ]
+      }
+    },
+    {
+      "id": "RG.t3.1",
+      "kind": "result",
+      "pdf": [
+        65,
+        65
+      ],
+      "about": "Permutations with disjoint supports commute.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.disjoint-permutations-commute",
+        "grp.permutations.disjoint-permutations-commutation"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n3.cycle",
+      "kind": "definition",
+      "pdf": [
+        65,
+        66
+      ],
+      "about": "Cycles of length $k$, the points they move, and transpositions.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.cycle"
+      ]
+    },
+    {
+      "id": "RG.n3.cycle-spellings",
+      "kind": "argument",
+      "pdf": [
+        66,
+        66
+      ],
+      "about": "A cycle of length $k \\ge 2$ can be written in $k$ ways, one for each starting point.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.eg-cycles-names-and-inverses",
+        "grp.permutations.cycle"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.eg-cycles-names-and-inverses"
+        ]
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "The count fails for $k = 1$: every 1-cycle is the identity, so it has one spelling for each point of $X$.",
+        "corrected": [
+          "grp.permutations.eg-cycles-names-and-inverses"
+        ]
+      }
+    },
+    {
+      "id": "RG.n3.cycle-or-arrangement",
+      "kind": "argument",
+      "pdf": [
+        66,
+        66
+      ],
+      "about": "The same symbols read as a cycle and as a row of images give different permutations.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.eg-cycles-names-and-inverses"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.eg-cycles-names-and-inverses"
+        ],
+        "note": "Both compare the two readings on an example"
+      }
+    },
+    {
+      "id": "RG.n3.product-of-cycles",
+      "kind": "example",
+      "pdf": [
+        66,
+        66
+      ],
+      "about": "Compute values of $(1\\,4\\,2)(4\\,5\\,3)$ in $S_6$ by applying the right-hand factor first.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.eg-cycles-products-right-to-left"
+      ],
+      "note": "Our second product there differs from the printed one by renaming the points."
+    },
+    {
+      "id": "RG.n3.power-of-cycle-not-a-cycle",
+      "kind": "argument",
+      "pdf": [
+        66,
+        66
+      ],
+      "about": "A power of a cycle need not be a cycle.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.false-power-of-a-cycle-is-a-cycle",
+        "grp.permutations.false-power-of-a-cycle-is-a-cycle.witness",
+        "grp.permutations.eg-order-powers-of-a-6-cycle",
+        "grp.permutations.power-of-a-cycle"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n3.cycle-decomposition",
+      "kind": "argument",
+      "pdf": [
+        66,
+        66
+      ],
+      "about": "Every permutation in $S_n$ is a product of disjoint cycles, uniquely up to the order of the factors and the cycles of length 1.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.cycle-decomposition"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.e3.2",
+      "kind": "example",
+      "pdf": [
+        67,
+        67
+      ],
+      "about": "Read the cycle decomposition $(1\\,6)(2\\,5\\,3)(4)$ of a permutation of six points from its two-line form.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.pair-cycles-two-loop-pictures",
+        "grp.permutations.eg-cycles-products-right-to-left",
+        "x.grp.permutations.cycles.23"
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "The label printed is 2.2, which Chapter 2 has already used."
+      },
+      "note": "Our first example has the same cycle lengths, with the points renamed."
+    },
+    {
+      "id": "RG.t3.4",
+      "kind": "result",
+      "pdf": [
+        67,
+        67
+      ],
+      "about": "The order of a permutation is the least common multiple of the lengths of its disjoint cycles.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.order-from-cycle-type"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.order-from-cycle-type.proof-power-the-cycles-separately"
+        ]
+      }
+    },
+    {
+      "id": "RG.n3.cycle-type",
+      "kind": "definition",
+      "pdf": [
+        67,
+        68
+      ],
+      "about": "The cycle type of a permutation: how many cycles of each length it has.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.cycle-type"
+      ]
+    },
+    {
+      "id": "RG.n3.cycle-as-transpositions",
+      "kind": "argument",
+      "pdf": [
+        68,
+        68
+      ],
+      "about": "A $k$-cycle with $k \\ge 2$ is a product of $k-1$ transpositions through its first entry, and a 1-cycle is the square of a transposition.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.cycle-as-transpositions",
+        "grp.permutations.cycle-transposition-formulas",
+        "grp.permutations.eg-generators-splitting-cycles"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "Writing a 1-cycle as a transposition times itself needs a second point. In $S_1$ the identity is the empty product.",
+        "corrected": [
+          "grp.permutations.cycle-as-transpositions"
+        ]
+      }
+    },
+    {
+      "id": "RG.n3.transpositions-generate",
+      "kind": "argument",
+      "pdf": [
+        68,
+        68
+      ],
+      "about": "Every permutation in $S_n$ is a product of transpositions.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.cycle-as-transpositions",
+        "grp.permutations.generators-of-sn",
+        "grp.permutations.standard-transpositions-generate-sn"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.cycle-as-transpositions.proof-follow-each-point",
+          "grp.permutations.generators-of-sn.proof-split-each-cycle"
+        ],
+        "note": "Both split each cycle of the decomposition"
+      }
+    },
+    {
+      "id": "RG.n3.transposition-factorisation-not-unique",
+      "kind": "argument",
+      "pdf": [
+        68,
+        68
+      ],
+      "about": "The factorisation of a permutation into transpositions is not unique, and neither is the number of factors.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.eg-generators-not-unique"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.eg-generators-not-unique"
+        ]
+      }
+    },
+    {
+      "id": "RG.n3.parity-well-defined",
+      "kind": "argument",
+      "pdf": [
+        68,
+        68
+      ],
+      "about": "The number of transpositions in a factorisation of $\\sigma$ is always even or always odd.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.sign",
+        "grp.permutations.even-and-odd"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n3.even-and-odd",
+      "kind": "definition",
+      "pdf": [
+        68,
+        68
+      ],
+      "about": "Even and odd permutations, by the parity of the number of transpositions in a factorisation.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.even-and-odd"
+      ]
+    },
+    {
+      "id": "RG.n3.sign-of-a-cycle",
+      "kind": "argument",
+      "pdf": [
+        69,
+        69
+      ],
+      "about": "A $k$-cycle is even when $k$ is odd, and odd when $k$ is even.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.sign-of-a-cycle"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.sign-of-a-cycle.proof-write-the-cycle-as-transpositions"
+        ]
+      },
+      "print": {
+        "where": "proof",
+        "fault": "misprint",
+        "note": "A 1-cycle is called a product of three transpositions. That would make the identity odd. Two is meant.",
+        "corrected": [
+          "grp.permutations.cycle-as-transpositions",
+          "grp.permutations.sign-of-a-cycle"
+        ]
+      }
+    },
+    {
+      "id": "RG.n3.centre",
+      "kind": "argument",
+      "pdf": [
+        69,
+        69
+      ],
+      "about": "The centre of $S_n$ is trivial for $n \\ge 3$.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.centre-of-sn"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.e3.9",
+      "kind": "example",
+      "pdf": [
+        69,
+        69
+      ],
+      "about": "Conjugate the 5-cycle $(3\\,2\\,5\\,4\\,1)$ by $(1\\,3)(2\\,4\\,5)$ by applying the second to each entry of the first.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.conjugacy.01",
+        "grp.permutations.conjugation-relabels"
+      ]
+    },
+    {
+      "id": "RG.t3.13.1",
+      "kind": "result",
+      "pdf": [
+        69,
+        70
+      ],
+      "about": "Conjugating a cycle by $\\sigma$ applies $\\sigma$ to each of its entries.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.conjugation-relabels"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.conjugation-relabels.proof-chase-one-point"
+        ]
+      }
+    },
+    {
+      "id": "RG.t3.13.2",
+      "kind": "result",
+      "pdf": [
+        69,
+        70
+      ],
+      "about": "Conjugating a permutation by $\\sigma$ applies $\\sigma$ to every entry of its cycle decomposition.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.conjugation-relabels"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.conjugation-relabels.proof-chase-one-point"
+        ]
+      }
+    },
+    {
+      "id": "RG.t3.13.3",
+      "kind": "result",
+      "pdf": [
+        69,
+        70
+      ],
+      "about": "Two permutations in $S_n$ are conjugate exactly when they have the same cycle type.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.conjugacy-is-cycle-type"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.conjugacy-is-cycle-type.proof-align-and-read-off"
+        ]
+      }
+    },
+    {
+      "id": "RG.e3.12",
+      "kind": "example",
+      "pdf": [
+        70,
+        70
+      ],
+      "about": "Find an element of $S_7$ that conjugates $(5\\,3\\,4\\,1\\,2)$ to $(3\\,4\\,2\\,1\\,5)$, by aligning the two cycles.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.conjugacy.03",
+        "grp.permutations.conjugation-relabels"
+      ]
+    },
+    {
+      "id": "RG.n3.classes-correspond-to-types",
+      "kind": "argument",
+      "pdf": [
+        70,
+        70
+      ],
+      "about": "The conjugacy classes of $S_n$ correspond one to one to the cycle types.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.number-of-classes-of-sn",
+        "grp.permutations.conjugacy-is-cycle-type"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.number-of-classes-of-sn.proof-classes-match-partitions"
+        ]
+      },
+      "note": "We count the types as the partitions of $n$."
+    },
+    {
+      "id": "RG.n3.classes-of-s4",
+      "kind": "example",
+      "pdf": [
+        71,
+        71
+      ],
+      "about": "The five conjugacy classes of $S_4$, with the 4-cycles and the products of two disjoint transpositions counted.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.eg-conjugacy-classes-of-s4",
+        "grp.zoo.s4-cycle-type-class-sizes",
+        "x.grp.permutations.s4-and-a4.01"
+      ]
+    },
+    {
+      "id": "RG.n3.alternating-group",
+      "kind": "argument",
+      "pdf": [
+        71,
+        71
+      ],
+      "about": "The even permutations form a subgroup $A_n$ of $S_n$. For $n \\ge 2$ it has order $n!/2$.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.alternating-group"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.alternating-group.proof-multiply-by-a-transposition"
+        ]
+      }
+    },
+    {
+      "id": "RG.n3.klein-four-in-s4",
+      "kind": "example",
+      "pdf": [
+        71,
+        72
+      ],
+      "about": "An embedding of the Klein four-group in $S_4$, with image the identity and the three products of two disjoint transpositions.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.eg-cayley-klein-four-in-s4"
+      ]
+    },
+    {
+      "id": "RG.n3.left-translation",
+      "kind": "definition",
+      "pdf": [
+        72,
+        72
+      ],
+      "about": "Left translations of a group, the left regular representation, and faithful representations.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.regular-representation",
+        "grp.permutations.faithful-representation",
+        "grp.foundations.translations-are-bijections"
+      ]
+    },
+    {
+      "id": "RG.t3.15",
+      "kind": "result",
+      "pdf": [
+        72,
+        72
+      ],
+      "about": "Cayley's theorem: left translation embeds a group $G$ in $\\operatorname{Sym}(G)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.cayley",
+        "grp.permutations.regular-representation"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.cayley.proof-left-multiplication"
+        ]
+      }
+    },
+    {
+      "id": "RG.n3.search-permutation-groups",
+      "kind": "argument",
+      "pdf": [
+        73,
+        73
+      ],
+      "about": "Every group is isomorphic to a permutation group, so examples and counterexamples can be looked for among permutation groups.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.cayley",
+        "grp.permutations.eg-cayley-search-in-symmetric-groups",
+        "grp.zoo.eg-look-in-symmetric-groups-first"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.eg-cayley-search-in-symmetric-groups"
+        ]
+      },
+      "note": "Cayley's theorem is stated for every group. Our worked examples of the search take finite groups."
+    },
+    {
+      "id": "RG.n3.galois-table",
+      "kind": "definition",
+      "pdf": [
+        73,
+        74
+      ],
+      "about": "A table of arrangements of a finite set in which the permutations that carry one row to all the rows are the same for every row.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.coherent-table"
+      ],
+      "note": "We call such a table coherent, and we ask for distinct rows."
+    },
+    {
+      "id": "RG.n3.galois-table-subgroup",
+      "kind": "argument",
+      "pdf": [
+        74,
+        74
+      ],
+      "about": "A table of arrangements has this property exactly when the permutations from one of its rows to all rows form a subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.coherent-table-is-coset"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.coherent-table-is-coset.proof-transition-sets-are-translates"
+        ],
+        "note": "For the converse we first write the rows as a coset of the subgroup. The book compares two of the sets directly, by the same quotient of permutations"
+      }
+    },
+    {
+      "id": "RG.n3.galois-table-every-finite-group",
+      "kind": "argument",
+      "pdf": [
+        74,
+        74
+      ],
+      "about": "The sets of permutations that come from these tables are the subgroups of the finite symmetric groups, so by Cayley's theorem they give every finite group up to isomorphism.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.coherent-table-is-coset",
+        "grp.permutations.eg-cayley-tables-of-arrangements",
+        "grp.permutations.cayley"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.eg-cayley-tables-of-arrangements"
+        ]
+      }
+    },
+    {
+      "id": "RG.n3.free-groups-by-size",
+      "kind": "argument",
+      "pdf": [
+        75,
+        75
+      ],
+      "about": "Free groups on sets of the same cardinality are isomorphic.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.rank"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n3.words",
+      "kind": "definition",
+      "pdf": [
+        75,
+        75
+      ],
+      "about": "Words over an alphabet, their length, the empty word, subwords and prefixes.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.words-over-an-alphabet"
+      ]
+    },
+    {
+      "id": "RG.t3.17",
+      "kind": "result",
+      "pdf": [
+        75,
+        75
+      ],
+      "about": "The words over $X$ form a monoid under concatenation, with the empty word as identity.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.word-monoid"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "The remark before the theorem says that concatenation is not commutative. Over an alphabet with one letter it is.",
+        "corrected": [
+          "grp.free.word-monoid"
+        ]
+      }
+    },
+    {
+      "id": "RG.n3.only-empty-word-invertible",
+      "kind": "argument",
+      "pdf": [
+        76,
+        76
+      ],
+      "about": "The empty word is the only word with an inverse for concatenation.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.word-monoid"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.free.word-monoid.proof-compare-letters"
+        ]
+      }
+    },
+    {
+      "id": "RG.n3.signed-alphabet",
+      "kind": "definition",
+      "pdf": [
+        76,
+        76
+      ],
+      "about": "The alphabet of the letters of $X$ together with a formal inverse of each.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.words-over-an-alphabet",
+        "grp.free.word"
+      ]
+    },
+    {
+      "id": "RG.n3.reduction",
+      "kind": "definition",
+      "pdf": [
+        76,
+        77
+      ],
+      "about": "Inverse pairs, words without them, removal steps, and the relation that one word reduces to another.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.elementary-reduction"
+      ]
+    },
+    {
+      "id": "RG.t3.18.1",
+      "kind": "result",
+      "pdf": [
+        77,
+        77
+      ],
+      "about": "Reduction is a partial order on the words over the signed alphabet.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.reduction-order"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t3.18.2",
+      "kind": "result",
+      "pdf": [
+        77,
+        77
+      ],
+      "about": "The minimal words for this order are those with no inverse pair.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.reduction-order"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.free.reduction-order.proof-length-drops-by-two"
+        ]
+      }
+    },
+    {
+      "id": "RG.t3.18.3",
+      "kind": "result",
+      "pdf": [
+        77,
+        77
+      ],
+      "about": "Every word reduces to a word with no inverse pair, by removing inverse pairs until none is left.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.reduction-order"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.free.reduction-order.proof-length-drops-by-two"
+        ]
+      }
+    },
+    {
+      "id": "RG.n3.word-equivalence",
+      "kind": "definition",
+      "pdf": [
+        77,
+        77
+      ],
+      "about": "Two words are equivalent when a finite list of removals and insertions of inverse pairs leads from one to the other.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.free-equivalence"
+      ]
+    },
+    {
+      "id": "RG.n3.reduce-without-insertions",
+      "kind": "argument",
+      "pdf": [
+        78,
+        79
+      ],
+      "about": "If a word is equivalent to a reduced word, it can be brought to that word by removals alone.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.free-equivalence-by-reduced-form",
+        "grp.free.reduced-words"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.free.reduced-words.proof-cancel-the-last-insertion"
+        ]
+      },
+      "print": {
+        "where": "proof",
+        "fault": "misprint",
+        "note": "In the third case the part of the word on the left has lost its prime: $u$ is printed for $u'$.",
+        "corrected": [
+          "grp.free.reduced-words.proof-cancel-the-last-insertion"
+        ]
+      }
+    },
+    {
+      "id": "RG.t3.20.1",
+      "kind": "result",
+      "pdf": [
+        79,
+        79
+      ],
+      "about": "Equivalence of words is an equivalence relation.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.free-equivalence"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t3.20.2",
+      "kind": "result",
+      "pdf": [
+        79,
+        79
+      ],
+      "about": "Reduction is a partial order, and its minimal elements are the reduced words.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.reduction-order"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.free.reduction-order.proof-length-drops-by-two"
+        ]
+      }
+    },
+    {
+      "id": "RG.t3.20.3",
+      "kind": "result",
+      "pdf": [
+        79,
+        79
+      ],
+      "about": "Each equivalence class has a least word. It is the only reduced word in the class and the only shortest one.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.free-equivalence-by-reduced-form",
+        "grp.free.reduced-words"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.free.reduced-words.proof-cancel-the-last-insertion",
+          "grp.free.free-equivalence-by-reduced-form.proof-insertion-is-undone-by-reduction"
+        ],
+        "note": "The first proof gives the one reduced word, the second that it is the least and the only shortest"
+      }
+    },
+    {
+      "id": "RG.t3.20.4",
+      "kind": "result",
+      "pdf": [
+        79,
+        79
+      ],
+      "about": "Removing inverse pairs in any order until none is left always gives the one reduced word of the class.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.reduced-words",
+        "grp.free.free-equivalence-by-reduced-form"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.free.reduced-words.proof-cancel-the-last-insertion",
+          "grp.free.free-equivalence-by-reduced-form.proof-insertion-is-undone-by-reduction"
+        ]
+      }
+    },
+    {
+      "id": "RG.t3.20.5",
+      "kind": "result",
+      "pdf": [
+        79,
+        79
+      ],
+      "about": "A nonempty word is reduced exactly when it is a product of nonzero powers of letters of $X$ with neighbouring letters different.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.free.reduced-words.12",
+        "x.grp.free.reduced-words.12.solution"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t3.21",
+      "kind": "result",
+      "pdf": [
+        79,
+        80
+      ],
+      "about": "The reduced words over $X$ form a group under concatenation followed by reduction, the free group on $X$.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.reduced-words-form-a-group",
+        "grp.free.free-group",
+        "grp.free.reduced-word-product-associative"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.free.reduced-words-form-a-group.proof-associativity-from-unique-reduced-form",
+          "x.grp.free.reduced-words.11.solution"
+        ],
+        "note": "Associativity is the part argued in print. It comes from the uniqueness of the reduced form"
+      }
+    },
+    {
+      "id": "RG.n3.free-on-one-symbol",
+      "kind": "argument",
+      "pdf": [
+        80,
+        80
+      ],
+      "about": "The free group on one symbol is the infinite cyclic group.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.free-group-small-rank",
+        "grp.free.free-group-rank-one-and-nonabelianness",
+        "grp.free.eg-small-free-groups"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "fault": "false",
+        "note": "The free group is set equal to the set of all words in $x$ and $x^{-1}$. Only the reduced words belong to it.",
+        "corrected": [
+          "grp.free.free-group-small-rank"
+        ]
+      }
+    },
+    {
+      "id": "RG.n3.nielsen-schreier",
+      "kind": "argument",
+      "pdf": [
+        80,
+        80
+      ],
+      "about": "The Nielsen–Schreier theorem: every subgroup of a free group is free.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.nielsen-schreier"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t3.22",
+      "kind": "result",
+      "pdf": [
+        80,
+        80
+      ],
+      "about": "A map from a basis of a vector space to a vector space extends to exactly one linear map.",
+      "status": "exact",
+      "atoms": [
+        "lin.maps.extension",
+        "mod.free.extension"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t3.23",
+      "kind": "result",
+      "pdf": [
+        80,
+        80
+      ],
+      "about": "A map from $X$ to a group $H$ extends to exactly one homomorphism from the free group on $X$ to $H$.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.universal-property",
+        "x.grp.free.free-group.16"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n3.universal-property-characterises",
+      "kind": "argument",
+      "pdf": [
+        81,
+        81
+      ],
+      "about": "A group that contains $X$ and has this extension property is isomorphic to the free group on $X$.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.free-group-unique",
+        "x.grp.free.free-group.09"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.free.free-group-unique.proof-two-extensions-compose-to-the-identity"
+        ]
+      }
+    },
+    {
+      "id": "RG.x3.1",
+      "kind": "exercise",
+      "pdf": [
+        81,
+        81
+      ],
+      "about": "Prove that $A_n$ is a group, and decide whether the odd permutations form one.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.alternating-group",
+        "grp.permutations.false-odd-permutations-form-a-subgroup",
+        "x.grp.permutations.alternating-group.03"
+      ],
+      "task": "part",
+      "task_note": "Asks only about the odd permutations, not for a proof that A_n is a group."
+    },
+    {
+      "id": "RG.x3.2",
+      "kind": "exercise",
+      "pdf": [
+        81,
+        81
+      ],
+      "about": "Explain how the embedding of the Klein four-group in $S_4$ could have been found.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.cayley.17",
+        "grp.permutations.eg-cayley-klein-four-in-s4"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x3.3.a",
+      "kind": "exercise",
+      "pdf": [
+        81,
+        81
+      ],
+      "about": "The order of a cycle is its length.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.power-of-a-cycle"
+      ],
+      "task": "none",
+      "answer": {
+        "pdf": [
+          274,
+          274
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.power-of-a-cycle.proof-model-the-cycle-as-addition-mod-k"
+        ]
+      }
+    },
+    {
+      "id": "RG.x3.3.b",
+      "kind": "exercise",
+      "pdf": [
+        81,
+        81
+      ],
+      "about": "Describe the involutions of $S_n$.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.eg-complements-of-an-in-sn",
+        "x.grp.permutations.order-and-cycle-type.08",
+        "x.grp.permutations.order-and-cycle-type.14.solution"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          274,
+          274
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.products.eg-complements-of-an-in-sn",
+          "x.grp.permutations.order-and-cycle-type.08.solution"
+        ],
+        "note": "The printed answer gives only the result"
+      },
+      "note": "Our problem treats elements of any prime order."
+    },
+    {
+      "id": "RG.x3.4",
+      "kind": "exercise",
+      "pdf": [
+        81,
+        81
+      ],
+      "about": "Prove the formula that writes a cycle as a product of transpositions through its first entry.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.cycle-as-transpositions",
+        "grp.permutations.cycle-transposition-formulas"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x3.5",
+      "kind": "exercise",
+      "pdf": [
+        81,
+        81
+      ],
+      "about": "If two cycle symbols of length $k$ give the same permutation, must their entries agree place by place?",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.cycles.04",
+        "grp.permutations.eg-cycles-names-and-inverses"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          274,
+          274
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.permutations.cycles.04.solution"
+        ]
+      },
+      "print": {
+        "where": "answer",
+        "fault": "edge-case",
+        "note": "The answer, agreement up to a shift, needs $k \\ge 2$. Every 1-cycle is the identity, so $(a) = (b)$ for all $a$ and $b$. The index is also said to wrap round from $n$, where $k$ is meant.",
+        "corrected": [
+          "x.grp.permutations.cycles.04.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x3.6.a",
+      "kind": "exercise",
+      "pdf": [
+        81,
+        81
+      ],
+      "about": "Compute the powers of a 5-cycle in $S_5$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.order-and-cycle-type.02"
+      ],
+      "task": "set",
+      "note": "Our numbers differ from the printed ones by renaming the points."
+    },
+    {
+      "id": "RG.x3.6.b",
+      "kind": "exercise",
+      "pdf": [
+        81,
+        81
+      ],
+      "about": "Compute the powers of a 4-cycle in $S_4$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.order-and-cycle-type.02"
+      ],
+      "task": "set",
+      "note": "Our numbers differ from the printed ones by renaming the points."
+    },
+    {
+      "id": "RG.x3.6.c",
+      "kind": "exercise",
+      "pdf": [
+        81,
+        81
+      ],
+      "about": "A power $\\sigma^m$ of a $k$-cycle is a $k$-cycle exactly when $\\gcd(k, m) = 1$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.order-and-cycle-type.09",
+        "grp.permutations.power-of-a-cycle"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x3.6.d",
+      "kind": "exercise",
+      "pdf": [
+        81,
+        81
+      ],
+      "about": "Find a formula for the powers of $(1\\,2\\,\\cdots\\,k)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.power-of-a-cycle"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x3.7.a",
+      "kind": "exercise",
+      "pdf": [
+        81,
+        81
+      ],
+      "about": "Find the cycle decompositions of two permutations of five points given in two-line form.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.cycles.23"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          274,
+          274
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.permutations.cycles.23.solution"
+        ]
+      },
+      "note": "Each of our two permutations is the printed one with its points renamed, but no single renaming does both."
+    },
+    {
+      "id": "RG.x3.7.b",
+      "kind": "exercise",
+      "pdf": [
+        81,
+        81
+      ],
+      "about": "Find the cycle decomposition of $\\sigma^2$, where $\\sigma$ is the product of a 3-cycle and a disjoint transposition.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.cycles.23"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          274,
+          274
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.permutations.cycles.23.solution"
+        ]
+      },
+      "note": "Our numbers differ from the printed ones by renaming the points."
+    },
+    {
+      "id": "RG.x3.7.c",
+      "kind": "exercise",
+      "pdf": [
+        81,
+        81
+      ],
+      "about": "Find the cycle decomposition of $\\sigma\\tau$, where $\\sigma = (1\\,2\\,3)(4\\,5)$ and $\\tau = (1\\,4\\,5\\,3\\,2)$.",
+      "status": "partial",
+      "atoms": [
+        "x.grp.permutations.cycles.23"
+      ],
+      "task": "part",
+      "gap": "The printed pair. Our $\\sigma$ and $\\tau$ have the same cycle types, but their product has another type: a transposition and a 3-cycle, where the printed product is the transposition $(1\\,5)$.",
+      "answer": {
+        "pdf": [
+          274,
+          274
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.permutations.cycles.23.solution"
+        ],
+        "note": "The same method, with another pair"
+      },
+      "task_note": "The product asked for has another cycle type than the printed one, so renaming does not reconcile the data."
+    },
+    {
+      "id": "RG.x3.8.a",
+      "kind": "exercise",
+      "pdf": [
+        81,
+        81
+      ],
+      "about": "Write a permutation of eight points, made of two 4-cycles, as a product of disjoint cycles.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.cycles.23"
+      ],
+      "task": "set",
+      "note": "Our numbers differ from the printed ones by renaming the points."
+    },
+    {
+      "id": "RG.x3.8.b",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "Write the same permutation as a product of transpositions.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.generators-of-sn.21",
+        "grp.permutations.cycle-as-transpositions"
+      ],
+      "task": "set",
+      "note": "Our numbers differ from the printed ones by renaming the points."
+    },
+    {
+      "id": "RG.x3.8.c",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "Give its cycle type.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.conjugacy.22",
+        "grp.permutations.cycle-type"
+      ],
+      "task": "set",
+      "note": "Our numbers differ from the printed ones by renaming the points."
+    },
+    {
+      "id": "RG.x3.8.d",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "Count its conjugates in $S_8$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.conjugacy.22",
+        "grp.permutations.count-by-cycle-type"
+      ],
+      "task": "set",
+      "note": "Our numbers differ from the printed ones by renaming the points."
+    },
+    {
+      "id": "RG.x3.9.a",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "Write a permutation of eight points, made of three transpositions and two fixed points, as a product of disjoint cycles.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.cycles.23"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          274,
+          274
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.permutations.cycles.23.solution"
+        ]
+      },
+      "note": "Our numbers differ from the printed ones by renaming the points."
+    },
+    {
+      "id": "RG.x3.9.b",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "Write the same permutation as a product of transpositions.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.generators-of-sn.21",
+        "grp.permutations.cycle-as-transpositions"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          274,
+          274
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.permutations.generators-of-sn.21.solution"
+        ]
+      },
+      "note": "Our numbers differ from the printed ones by renaming the points."
+    },
+    {
+      "id": "RG.x3.9.c",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "Give its cycle type.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.conjugacy.22",
+        "grp.permutations.cycle-type"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          274,
+          274
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.permutations.conjugacy.22.solution"
+        ]
+      },
+      "note": "Our numbers differ from the printed ones by renaming the points."
+    },
+    {
+      "id": "RG.x3.9.d",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "Count its conjugates in $S_8$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.conjugacy.22",
+        "grp.permutations.count-by-cycle-type"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          274,
+          274
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.count-by-cycle-type.proof-choose-the-cycles-in-turn",
+          "grp.permutations.count-by-cycle-type.proof-fill-a-template-and-divide",
+          "x.grp.permutations.conjugacy.22.solution"
+        ],
+        "note": "The book counts in both ways"
+      },
+      "print": {
+        "where": "answer",
+        "fault": "misprint",
+        "note": "The first count ends by calling the final count 15. It is 420, as the second count says.",
+        "corrected": [
+          "x.grp.permutations.conjugacy.22.solution"
+        ]
+      },
+      "note": "Our numbers differ from the printed ones by renaming the points."
+    },
+    {
+      "id": "RG.x3.10",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "Prove that disjoint permutations commute.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.disjoint-permutations-commute",
+        "grp.permutations.disjoint-permutations-commutation"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x3.11",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "Is the product of five disjoint transpositions in $S_{10}$ a power of a 10-cycle?",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.order-and-cycle-type.21"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          275,
+          275
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.permutations.order-and-cycle-type.21.solution"
+        ]
+      },
+      "print": {
+        "fault": "misprint",
+        "note": "The fourth factor is printed as $(7\\,8\\,7)$. It should be $(7\\,8)$.",
+        "corrected": [
+          "x.grp.permutations.order-and-cycle-type.21"
+        ]
+      }
+    },
+    {
+      "id": "RG.x3.12",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "Prove by induction that every permutation of a finite nonempty set is a product of disjoint cycles.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.cycles.09",
+        "grp.permutations.cycle-decomposition",
+        "grp.permutations.cycle-decomposition.proof-induction-on-support"
+      ],
+      "task": "part",
+      "task_note": "The lines of the induction are given, to be put in order."
+    },
+    {
+      "id": "RG.x3.13",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "Describe the conjugacy classes of $S_5$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.conjugacy.04"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          275,
+          275
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.permutations.conjugacy.04.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x3.14.a",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "Find a permutation that does not commute with a given $\\sigma \\in S_n$ that has a cycle of length at least 3.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.conjugacy.10"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x3.14.b",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "Find a permutation that does not commute with a given $\\sigma \\in S_n$ that has at least two cycles of length 2.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.conjugacy.10"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x3.14.c",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "Deduce that the centre of $S_n$ is trivial for $n \\ge 3$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.conjugacy.10",
+        "grp.permutations.centre-of-sn"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x3.15.a",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "Compare the conjugacy class of $h$ in a subgroup $H$ with its class in $G$. Must they be equal?",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.conjugation.06",
+        "grp.cosets.false-conjugate-in-subgroup"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x3.15.b",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "If $\\sigma \\in A_n$ commutes with an odd permutation, then its classes in $A_n$ and $S_n$ are equal.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.splitting-by-centraliser",
+        "x.grp.permutations.class-splitting.14"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          275,
+          275
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.splitting-by-centraliser.proof-repair-the-conjugator-with-an-odd-centralising-element"
+        ]
+      },
+      "print": {
+        "where": "answer",
+        "fault": "misprint",
+        "note": "With the book's convention for conjugates, conjugating by $\\tau$ and then by $\\lambda$ is conjugating by $\\lambda\\tau$, printed as $\\tau\\lambda$. Both are even, so the argument stands.",
+        "corrected": [
+          "grp.permutations.splitting-by-centraliser.proof-repair-the-conjugator-with-an-odd-centralising-element"
+        ]
+      }
+    },
+    {
+      "id": "RG.x3.16",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "The transpositions $(1\\,2), (1\\,3), \\dots, (1\\,n)$ generate $S_n$.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.generators-of-sn",
+        "grp.permutations.standard-transpositions-generate-sn"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x3.17.a",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "Compute the conjugate of $(1\\,k)$ by $(2\\,3\\,\\cdots\\,n)$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.generators-of-sn.02"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x3.17.b",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "Every permutation in $S_n$ is a product of the permutations $(1\\,2)$, $(2\\,3\\,\\cdots\\,n)$ and the inverse of the second.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.generators-of-sn.13",
+        "grp.permutations.generators-of-sn"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          275,
+          275
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.permutations.generators-of-sn.13.solution",
+          "grp.permutations.generators-of-sn.proof-conjugate-up-from-two-generators"
+        ]
+      }
+    },
+    {
+      "id": "RG.x3.18.a",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "Being joined by a power of $\\sigma$ is an equivalence relation on the finite set $X$.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.orbits-of-a-permutation"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x3.18.b",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "On each class, $\\sigma$ acts as a cycle.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.orbits-of-a-permutation"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x3.18.c",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "The cycles of the different classes are disjoint.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.cycle-decomposition",
+        "grp.permutations.orbits-of-a-permutation",
+        "grp.permutations.cycle-decomposition.proof-orbits-of-the-cyclic-subgroup"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x3.18.d",
+      "kind": "exercise",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "The permutation $\\sigma$ is the product of these cycles.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.cycle-decomposition",
+        "grp.permutations.cycle-decomposition.proof-orbits-of-the-cyclic-subgroup"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x3.19",
+      "kind": "exercise",
+      "pdf": [
+        83,
+        83
+      ],
+      "about": "Count the conjugates in $S_9$ of a product of a 4-cycle, a 3-cycle and a 2-cycle.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.conjugacy.22",
+        "grp.permutations.count-by-cycle-type"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          275,
+          275
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.count-by-cycle-type.proof-choose-the-cycles-in-turn"
+        ]
+      },
+      "note": "Our numbers differ from the printed ones by renaming the points."
+    },
+    {
+      "id": "RG.x3.20",
+      "kind": "exercise",
+      "pdf": [
+        83,
+        83
+      ],
+      "about": "The number of $k$-cycles in $S_n$ is $\\binom{n}{k}(k-1)!$, so there are $(n-1)!$ cycles of length $n$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.cycles.07",
+        "grp.permutations.count-by-cycle-type",
+        "x.grp.permutations.order-and-cycle-type.11"
+      ],
+      "task": "set",
+      "print": {
+        "fault": "edge-case",
+        "note": "For $k = 1$ the formula gives $n$, but all 1-cycles are the identity.",
+        "corrected": [
+          "x.grp.permutations.cycles.07"
+        ]
+      }
+    },
+    {
+      "id": "RG.x3.21",
+      "kind": "exercise",
+      "pdf": [
+        83,
+        83
+      ],
+      "about": "Count the permutations in $S_n$ of a given cycle type.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.count-by-cycle-type"
+      ],
+      "task": "none",
+      "answer": {
+        "pdf": [
+          275,
+          275
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.count-by-cycle-type.proof-fill-a-template-and-divide"
+        ]
+      }
+    },
+    {
+      "id": "RG.x3.22",
+      "kind": "exercise",
+      "pdf": [
+        83,
+        83
+      ],
+      "about": "Find elements $a$ and $b$ of a group such that $a$, $b$ and $ab$ have three different prime orders.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.permutations.a5-simple.11"
+      ],
+      "task": "set",
+      "note": "Our problem asks for the orders 2, 3 and 5 in $A_5$. The printed hint points to 3, 5 and 7 in $S_7$."
+    },
+    {
+      "id": "RG.x3.23",
+      "kind": "exercise",
+      "pdf": [
+        83,
+        83
+      ],
+      "about": "The permutations of $X$ with finite support form a group.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.finitary-sign",
+        "grp.permutations.finitary-permutation",
+        "x.grp.permutations.cycles.18"
+      ],
+      "task": "part",
+      "answer": {
+        "pdf": [
+          275,
+          275
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.permutations.cycles.18.solution",
+          "grp.permutations.finitary-sign.proof-enlarge-the-finite-set"
+        ]
+      },
+      "note": "Our problem takes $X$ infinite. Our proposition takes any nonempty $X$.",
+      "task_note": "The set X is taken infinite, while the exercise allows any X."
+    },
+    {
+      "id": "RG.x3.24",
+      "kind": "exercise",
+      "pdf": [
+        83,
+        83
+      ],
+      "about": "Sets of the same cardinality have isomorphic symmetric groups.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.sym-depends-only-on-cardinality"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x3.25",
+      "kind": "exercise",
+      "pdf": [
+        83,
+        83
+      ],
+      "about": "Reduction is a partial order on the words over the signed alphabet.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.reduction-order"
+      ],
+      "task": "none"
+    },
+    {
+      "id": "RG.x3.26",
+      "kind": "exercise",
+      "pdf": [
+        83,
+        83
+      ],
+      "about": "In a free group, $x^2 \\neq y$ for different symbols $x$ and $y$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.free.free-group.04"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x3.27",
+      "kind": "exercise",
+      "pdf": [
+        83,
+        83
+      ],
+      "about": "If a word reduces to another, there is a shortest reduction between them.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.free.reduced-words.03"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          275,
+          275
+        ],
+        "compare": "different",
+        "atoms": [
+          "x.grp.free.reduced-words.03.solution"
+        ],
+        "note": "The book searches the finitely many lists of steps of bounded length, which uses that $X$ is finite. We show that all reductions have the same number of steps"
+      },
+      "note": "Our statement holds for any $X$."
+    },
+    {
+      "id": "RG.x3.28",
+      "kind": "exercise",
+      "pdf": [
+        83,
+        83
+      ],
+      "about": "Find infinitely many generating sets of the free group on two symbols.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.free.rank.08"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x3.29",
+      "kind": "exercise",
+      "pdf": [
+        83,
+        83
+      ],
+      "about": "Equivalence of words is compatible with concatenation.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.free.reduced-words.11"
+      ],
+      "task": "set",
+      "answer": {
+        "pdf": [
+          276,
+          276
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.free.reduced-words.11.solution"
+        ]
+      },
+      "print": {
+        "where": "answer",
+        "fault": "incomplete",
+        "note": "Only removal steps are treated. Insertion steps need the same remark.",
+        "corrected": [
+          "x.grp.free.reduced-words.11.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x3.30",
+      "kind": "exercise",
+      "pdf": [
+        83,
+        83
+      ],
+      "about": "Prove that a nonempty word is reduced exactly when it is a product of nonzero powers with neighbouring letters different.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.free.reduced-words.12"
+      ],
+      "task": "set"
+    },
+    {
+      "id": "RG.x3.31",
+      "kind": "exercise",
+      "pdf": [
+        83,
+        83
+      ],
+      "about": "Prove the universal property of the free group.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.universal-property",
+        "x.grp.free.free-group.16"
+      ],
+      "task": "part",
+      "answer": {
+        "pdf": [
+          276,
+          276
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.free.universal-property.proof-evaluate-words"
+        ]
+      },
+      "print": {
+        "where": "answer",
+        "fault": "incomplete",
+        "note": "The check that the map respects products leaves out the case where the two words cancel at the junction. In the definition of the map the last factor should be $h_n^{e_n}$, not $h_1^{e_1}$.",
+        "corrected": [
+          "grp.free.universal-property.proof-evaluate-words",
+          "x.grp.free.free-group.16"
+        ]
+      },
+      "note": "Our problem asks for one step: the products of two words that cancel where they meet.",
+      "task_note": "Only one step of a given proof that the extension respects products is asked for."
+    }
+  ]
+}

@@ -49,6 +49,16 @@ requires:
   capability: apply
   reason: Rebracket composites and remove identities in steps 1 and 3.
 proves: cat.bidual.undo
+lean:
+  path: lean/Arche/Lessons/Category/UndoNatural.lean
+  declaration: Arche.Lessons.Category.UndoNatural.undo_natural
+  scope: The whole statement, for categories with independent object and arrow universes, any two functors and
+    any natural transformation whose components each have a two-sided inverse (Undoes). It gives the reverse
+    transformation, says that each component has no other inverse, and proves the square for every arrow and
+    both composites. The declaration determined is step 1, compose_ends is step 2, cancel_left_side, cancel_right_side
+    and inverse_square are step 3, undo is step 4 and undo_laws is step 5. The two cancellation lemmas take
+    only the half of the inverse that the prose names. Lean picks the inverses from the hypothesis with classical
+    choice, and determined shows that the pick does not matter. f ≫ g in Lean is g ∘ f in the prose.
 steps:
 - id: determined
   output: Two inverses of one component are equal, so the family of inverses is determined by α.

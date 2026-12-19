@@ -74,6 +74,7 @@ import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Category.ArrowLaws
 import Arche.Lessons.Category.ArrowsOnly
 import Arche.Lessons.Category.CartesianClosedLaws
+import Arche.Lessons.Category.ClassifierExamples
 import Arche.Lessons.Category.Classifiers
 import Arche.Lessons.Category.CoreCompact
 import Arche.Lessons.Category.CountableExponentials

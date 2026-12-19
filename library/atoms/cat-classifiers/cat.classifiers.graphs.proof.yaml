@@ -44,6 +44,10 @@ requires:
 - atom: cat.graphs.category
   capability: apply
   reason: Compose homomorphisms separately on vertices and on edges.
+lean:
+  path: lean/Arche/Lessons/Category/ClassifierExamples.lean
+  declaration: Arche.Lessons.Category.ClassifierExamples.graphs
+  scope: "All five clauses, with vertices and edges in two independent universes. Clause 3 gives the value at every vertex and edge, and says that the ends of an edge of S belong to S. In the namespace Graphs, step 1 is probes, step 2 monic_iff, step 3 pullbacks, step 4 mark, step 5 membership, step 6 only and edge_known, and step 8 swap and noSwap."
 steps:
 - id: tests
   output: Vertices and edges are homomorphisms from two small graphs.

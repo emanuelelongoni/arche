@@ -27,6 +27,16 @@ body: |-
   *At the end of a complex.* If $M^{i-1} = 0$, then $h^i(\ell) = 0$ and step 3 says more: $\alpha^i$ and $\beta^i$ agree on every cycle.
 
   *The printed argument.* Steps 2 to 4 follow Aluffi's proof. Its last display gives the image of $d_M^i$. The index must be $i - 1$: the image of $d_M^i$ lies in $M^{i+1}$, whereas the difference lies in $M^i$. Step 1 is Lemma IX.3.4, for one morphism and on elements.
+lean:
+  path: lean/Arche/Lessons/ChainHomotopy.lean
+  declaration: Arche.ChainHomotopy.homotopicSame
+  scope: All three parts, for cochain complexes of left modules in all integer degrees over any ring with 1, with
+    separate universes for the ring and for the terms of L and of M. The differentials and the maps hⁱ carry both
+    their degrees, so no index is shifted. Hⁱ is the kernel of the outgoing map modulo the image of the incoming one,
+    with Arche.Balance.boundaries. Step 1 is sendsCycles, sendsBoundaries, induced, inducedRule and unique. Step 2
+    is evaluate, step 3 is boundary and step 4 is classes. Part 1 is stated without a homotopy. The companion endAgree
+    is the remark on the end of a complex. The companion twoTerm gives the two equations of a homotopy between complexes
+    with nonzero terms only in degrees 0 and 1. General abelian categories are not covered.
 source:
   path: library/sources/A.p626-629.cone.json
   part: homotopic-homology.proof

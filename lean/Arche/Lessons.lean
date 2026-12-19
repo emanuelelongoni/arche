@@ -41,6 +41,7 @@ import Arche.Lessons.Category.SwapByReadings
 import Arche.Lessons.Category.Thin
 import Arche.Lessons.Category.UndoNatural
 import Arche.Lessons.Category.Yoneda
+import Arche.Lessons.ChainHomotopy
 import Arche.Lessons.Cosets.CentreAndCentralisers
 import Arche.Lessons.Cosets.ClassSize
 import Arche.Lessons.Cosets.Conjugation

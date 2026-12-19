@@ -1,0 +1,26 @@
+id: fld.cubic.depress-roots
+kind: statement
+cluster: cubic-shift
+status: draft
+body: |-
+  Let $K$ be a field in which $3 \ne 0$, let $F = X^3 + bX^2 + cX + d$ in $K[X]$, and let $G = Y^3 + pY + q$ be its depressed cubic, as in [[fld.cubic.depress]]. Define two maps from $K$ to $K$ by
+  $$\sigma(y) = y - \frac{b}{3}, \qquad \tau(x) = x + \frac{b}{3}.$$
+
+  1. The maps undo each other: $\sigma(\tau(x)) = x$ and $\tau(\sigma(y)) = y$ for all $x, y \in K$.
+  2. As polynomials, $G\left(X + \frac{b}{3}\right) = F(X)$.
+  3. For all $x, y \in K$, $G(y) = 0$ if and only if $F(\sigma(y)) = 0$, and $F(x) = 0$ if and only if $G(\tau(x)) = 0$. So $\sigma$ maps the set of roots of $G$ in $K$ to the set of roots of $F$ in $K$, and $\tau$, restricted to the roots of $F$, is its inverse.
+
+  *What this does not give.* It relates the roots of two cubics. It finds no root of either and does not say that one exists.
+source:
+  path: library/sources/F.p188-191.cubic-shift.json
+  part: roots
+references:
+- F.p188-191.cubic-shift
+- fld.cubic.depress
+requires:
+- atom: fld.cubic.depress
+  capability: read
+  reason: Take the coefficients p and q of the depressed cubic G from there.
+- atom: ring.reduction.root
+  capability: read
+  reason: A root in K is an element at which the polynomial takes the value zero.

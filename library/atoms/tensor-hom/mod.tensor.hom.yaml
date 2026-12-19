@@ -1,0 +1,41 @@
+id: mod.tensor.hom
+kind: statement
+cluster: tensor-hom
+status: draft
+body: |-
+  Let $R$ and $S$ be rings with $1$. Let $M$ be a right $R$-module, $N$ an $(R, S)$-bimodule and $P$ a right $S$-module. Let $T = M \otimes_R N$ be the abelian group constructed in [[mod.tensor.product]], and let $\operatorname{Hom}_S(N, P)$ have the right action $(\alpha r)(n) = \alpha(rn)$.
+
+  1. $T$ has a right $S$-module structure with
+  $$(m \otimes n)s = m \otimes (ns) .$$
+  2. With this structure, the map
+  $$\Omega \colon \operatorname{Hom}_S(M \otimes_R N, P) \to \operatorname{Hom}_R\bigl(M, \operatorname{Hom}_S(N, P)\bigr), \qquad \Omega(t)(m)(n) = t(m \otimes n),$$
+  is an isomorphism of abelian groups. Its inverse $\Theta$ sends $\psi$ to the only homomorphism of groups $\Theta(\psi) \colon T \to P$ with $\Theta(\psi)(m \otimes n) = \psi(m)(n)$ for all $m$ and $n$. This homomorphism is $S$-linear. If one of $M$, $N$, $P$ is the zero module, both groups are zero.
+  3. Let $R = S$ be commutative, and let $M$, $N$, $P$ be $R$-modules, with $xr = rx$ in each of them. Then both groups in part 2 are $R$-modules under $(rt)(x) = r\,t(x)$ and $(r\psi)(m)(n) = r\,\psi(m)(n)$, and $\Omega$ is an isomorphism of $R$-modules.
+
+  This statement does not treat how $\Omega$ varies with $M$, $N$ and $P$.
+source:
+  path: library/sources/A.p539-542.tensor-hom.json
+  part: hom
+references:
+- A.p527-530.lemma-2-4
+- A.xVIII.2.11
+- A.p539-542.tensor-action
+- A.p539-542.tensor-hom
+- A.p539-542.lemma-3-5.linear
+- A.p539-542.footnote-13
+- A.p539-542.equal-rings
+requires:
+- atom: mod.tensor.balanced
+  capability: read
+  reason: It fixes the sides of the actions on M, N and P.
+- atom: mod.tensor.product
+  capability: read
+  reason: T and the pure tensors m ⊗ n are defined there.
+- atom: mod.tensor.curry
+  capability: read
+  reason: Part 1 of it makes Hom_S(N, P) a right R-module.
+relations:
+- relation: same-idea-as
+  target: lin.tensor.unique
+  reason: Both determine a map out of a tensor product by its values on pure tensors. That statement gives only
+    uniqueness, for vector spaces. Here the map is also constructed.

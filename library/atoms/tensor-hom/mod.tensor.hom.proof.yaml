@@ -1,0 +1,108 @@
+id: mod.tensor.hom.proof
+kind: proof
+cluster: tensor-hom
+status: draft
+proves: mod.tensor.hom
+body: |-
+  *Idea.* A homomorphism out of $T$ is the same thing as a balanced map on $M \times N$, because $T$ was built by imposing the balancing rules and nothing else. Balanced maps are then curried by [[mod.tensor.curry]].
+
+  *Step 1: balanced maps descend to $T$.* Let $G$ be an abelian group and $\varphi \colon M \times N \to G$ an $R$-balanced map. There is exactly one homomorphism $\overline\varphi \colon T \to G$ with $\overline\varphi(m \otimes n) = \varphi(m, n)$ for all $m$ and $n$.
+
+  For existence, write $T = F/K$. The pairs are a basis of $F$, so some homomorphism $f \colon F \to G$ has $f(m, n) = \varphi(m, n)$. The three rules for $\varphi$ say exactly that $f$ is $0$ on the three families that generate $K$. So $K \subseteq \ker f$, and $f$ factors through $F/K$. For uniqueness, the pairs generate $F$, so the pure tensors generate the group $T$, and two homomorphisms that agree on a generating set are equal.
+
+  *Step 2: the action of $S$ on $T$.* Fix $s \in S$. The map $(m, n) \mapsto m \otimes (ns)$ is additive in each variable, and
+  $$mr \otimes ns = m \otimes r(ns) = m \otimes (rn)s$$
+  by the balancing rule in $T$ and the bimodule law. So it is $R$-balanced. By step 1 it gives a homomorphism $\rho_s \colon T \to T$ with $\rho_s(m \otimes n) = m \otimes ns$. Put $xs = \rho_s(x)$. This is additive in $x$. The other laws are equalities of homomorphisms,
+  $$\rho_{s'} \circ \rho_s = \rho_{ss'}, \qquad \rho_1 = \operatorname{id}, \qquad \rho_{s + s'} = \rho_s + \rho_{s'},$$
+  and by step 1 it is enough to compare them on pure tensors. There they are $(ns)s' = n(ss')$, $n1 = n$ and $n(s + s') = ns + ns'$. This proves part 1.
+
+  *Step 3: from linear maps to balanced maps.* Let $t \in \operatorname{Hom}_S(T, P)$ and put $\Phi(t)(m, n) = t(m \otimes n)$. The identities for pure tensors and additivity of $t$ make $\Phi(t)$ additive in each variable and $R$-balanced. Also $t(m \otimes ns) = t((m \otimes n)s) = t(m \otimes n)s$. So $\Phi(t) \in \operatorname{Bal}_{R,S}(M \times N, P)$.
+
+  *Step 4: and back.* Let $\varphi \in \operatorname{Bal}_{R,S}(M \times N, P)$, with $\overline\varphi \colon T \to P$ from step 1. Fix $s$. The homomorphisms $x \mapsto \overline\varphi(xs)$ and $x \mapsto \overline\varphi(x)s$ agree on pure tensors,
+  $$\overline\varphi((m \otimes n)s) = \overline\varphi(m \otimes ns) = \varphi(m, ns) = \varphi(m, n)s = \overline\varphi(m \otimes n)s,$$
+  so they are equal. This is the decisive step: linearity over $S$ of the single map $\overline\varphi$ comes from linearity of $\varphi$ in its second variable. So $\overline\varphi \in \operatorname{Hom}_S(T, P)$.
+
+  *Step 5: both composites.* First, $\Phi(\overline\varphi)(m, n) = \overline\varphi(m \otimes n) = \varphi(m, n)$, so $\Phi(\overline\varphi) = \varphi$. Second, $t$ and $\overline{\Phi(t)}$ both take the value $t(m \otimes n)$ at $m \otimes n$, so they are equal by the uniqueness in step 1. Thus $\Phi$ and $\varphi \mapsto \overline\varphi$ are inverse to each other. Sums are taken pointwise, so $\Phi$ is additive.
+
+  *Step 6: compose with currying.* By definition $\Omega = \Lambda \circ \Phi$, where $\Lambda$ is the isomorphism of [[mod.tensor.curry]] with inverse $\Upsilon$. So $\Omega$ is an isomorphism of abelian groups, and its inverse is $\Theta(\psi) = \overline{\Upsilon(\psi)}$, the only homomorphism with the value $\Upsilon(\psi)(m, n) = \psi(m)(n)$ at $m \otimes n$. By step 4 it is $S$-linear. If $M$, $N$ or $P$ is zero, the group on the right is zero by [[mod.tensor.curry]], hence so is the one on the left. This proves part 2.
+
+  *Step 7: one commutative ring.* Let $R = S$ be commutative and $xr = rx$ in $M$, $N$ and $P$. Then $N$ is an $(R, R)$-bimodule, because $(rn)s = s(rn) = r(sn) = r(ns)$. The map $x \mapsto r\,t(x)$ is $R$-linear because $r(t(x)s) = (r\,t(x))s$ in $P$, and the same law makes $n \mapsto r\,\psi(m)(n)$ linear. The map $r\psi$ is linear in $m$ because $r\,\psi(ms)(n) = r\,\psi(m)(sn)$, which is $\bigl((r\psi)(m)s\bigr)(n)$. The module laws hold value by value in $P$. Finally
+  $$\Omega(rt)(m)(n) = r\,t(m \otimes n) = \bigl(r\,\Omega(t)\bigr)(m)(n) .$$
+  So $\Omega$ is $R$-linear, and part 3 follows from part 2. $\blacksquare$
+
+  *Where the hypotheses enter.* The left action of $R$ on $N$ enters the relations that define $T$. The right action of $S$ on $N$ gives the action on $T$, and the bimodule law is what makes this possible (step 2). Commutativity is used in step 7 only, where a scalar has to pass a second one.
+
+  *The printed argument.* For commutative rings, Aluffi's Lemma 3.5 uses the same steps: a balanced map, its factorisation through the tensor product, and linearity over $S$ checked on pure tensors. Lemma 2.4 is the case of one ring, and its inverse and linearity are left to Exercise 2.11. The right and left actions over rings that need not commute follow the sides given in his footnotes.
+source:
+  path: library/sources/A.p539-542.tensor-hom.json
+  part: hom.proof
+references:
+- A.p527-530.lemma-2-4.proof
+- A.xVIII.2.11
+- A.p539-542.balanced-quotient
+- A.p539-542.lemma-3-2
+- A.p539-542.tensor-action
+- A.p539-542.lemma-3-5.proof
+- A.p539-542.lemma-3-5.linear
+- A.p539-542.equal-rings
+requires:
+- atom: mod.tensor.product
+  capability: apply
+  reason: Use the presentation T = F/K in step 1 and the three identities for pure tensors in steps 2 and 3.
+- atom: mod.tensor.balanced
+  capability: apply
+  reason: Use the bimodule law in step 2 and the rules for a balanced S-linear map in steps 3 and 4.
+- atom: mod.tensor.curry
+  capability: apply
+  reason: Turn the balanced map into a linear map into Hom, with inverse, in step 6.
+- atom: grp.abelian.free-abelian-universal-property
+  capability: apply
+  reason: Extend the values φ(m, n) on the basis of pairs to a homomorphism on F in step 1.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Factor f through F/K, since K lies in its kernel, in step 1.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Homomorphisms that agree on the pure tensors are equal, in step 1 and wherever its uniqueness is used.
+steps:
+- id: descend
+  output: Every balanced map φ into an abelian group is (m, n) ↦ h(m ⊗ n) for exactly one homomorphism h on T.
+- id: action
+  output: T is a right S-module with (m ⊗ n)s = m ⊗ ns.
+  after:
+  - descend
+- id: restrict
+  output: If t on T is S-linear, then (m, n) ↦ t(m ⊗ n) is balanced and S-linear in N.
+  after:
+  - action
+- id: extend
+  output: If φ is balanced and S-linear in N, the homomorphism it gives on T is S-linear.
+  after:
+  - descend
+  - action
+- id: trips
+  output: The two assignments are additive and inverse to each other.
+  after:
+  - restrict
+  - extend
+- id: compose
+  output: Ω is an isomorphism with inverse Θ, and both groups are zero if M, N or P is zero.
+  after:
+  - trips
+- id: commute
+  output: For one commutative ring, Ω is an isomorphism of R-modules.
+  after:
+  - compose
+lean:
+  path: lean/Arche/Lessons/Modules/TensorHom.lean
+  declaration: Arche.Lessons.Modules.TensorHom.tensor_hom_all
+  scope: >-
+    All three parts. The first conjunct is for any two rings and the second for one commutative ring, with
+    independent universes for the rings and modules. Step 1 is descend, descend_pure, pure_generates,
+    hom_ext and descend_unique, whose target group is in any universe. Step 2 is rho, rho_mul, rho_one,
+    rho_add and the module instance. Step 3 is restrict, step 4 is extend, and step 5 is restrict_extend,
+    extend_restrict and restrict_add. Step 6 is tensorHom, inverse_pure and tensor_hom, with uniqueness of
+    the inverse image among all additive maps. Step 7 is central_law, value_smul, tensorHomLinear and
+    tensor_hom_commutative. There xr = rx is the class IsCentralScalar, and the module laws for rt and rψ
+    are those of Mathlib for values in P. The tensor product is the quotient Tensor, not the TensorProduct
+    of Mathlib.

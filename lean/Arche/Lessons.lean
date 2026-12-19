@@ -47,6 +47,7 @@ import Arche.Lessons.Category.SwapByReadings
 import Arche.Lessons.Category.Thin
 import Arche.Lessons.Category.TotalComplex
 import Arche.Lessons.Category.UndoNatural
+import Arche.Lessons.Category.Universal
 import Arche.Lessons.Category.Yoneda
 import Arche.Lessons.ChainHomotopy
 import Arche.Lessons.Cosets.CentreAndCentralisers

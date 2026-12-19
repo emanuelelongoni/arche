@@ -167,8 +167,8 @@ where necessary and retain the backlink.
 | Block | Open demands |
 | --- | --- |
 | R.p119-122 | Survey the forms of uniqueness, zero exponents, the quadratic example and Theorems 5.3–5.6. Compare the proof left for 5.4 with R.x5.4. |
-| R.p123-126 | Chains in principal ideal domains, their unique factorisation, Euclidean norms and quadratic examples. |
-| R.p127-130 | Norm changes, principal ideals, universal side divisors and examples. |
+| R.p123-126 | Chains in principal ideal domains, their unique factorisation, changes of norm and quadratic examples. The definition of a Euclidean norm and pair is drafted in `ring.euclid.norm` (#315). |
+| R.p127-130 | Norm changes, the Euclidean algorithm, universal side divisors and examples. Theorem 5.14, that an element of least norm generates the ideal, is drafted in `ring.euclid.generator` (#315). |
 | R.p131-134 | Check the uniqueness criteria for quotients and remainders and their hypotheses. |
 | R.p135-138 | Separate principal ideals from Euclidean division and follow the almost Euclidean argument. |
 | R.p139-142 | Finish the preceding comparison, then check Gaussian primes, Wilson’s theorem and sums of squares. |

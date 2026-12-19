@@ -1,0 +1,28 @@
+id: ring.euclid.norm
+kind: definition
+cluster: ring-euclid
+status: draft
+body: |-
+  Let $R$ be an integral domain.
+
+  A **Euclidean norm** on $R$ is a function $\delta \colon R \setminus \lbrace 0 \rbrace \to \mathbb{N}$ with
+  $$\delta(a) \le \delta(ab) \qquad \text{for all nonzero } a, b \in R.$$
+  Here $\mathbb{N}$ contains $0$. The product $ab$ is nonzero because $R$ is an integral domain, so $\delta(ab)$ makes sense.
+
+  The **division property** for $\delta$ says that for all $a, b \in R$ with $a \ne 0$ there are $q, r \in R$ with
+  $$b = qa + r, \qquad \text{where } r = 0 \ \text{ or } \ \delta(r) < \delta(a).$$
+  We call $q$ a quotient and $r$ a remainder. They need not be determined by $a$ and $b$.
+
+  A **Euclidean pair** $(R, \delta)$ is an integral domain $R$ with a Euclidean norm $\delta$ that has the division property. A **Euclidean domain** is an integral domain $R$ for which some $\delta$ makes $(R, \delta)$ a Euclidean pair.
+
+  *Two conventions.* The element $0$ has no norm. That is why the case $r = 0$ is listed separately. And in a Euclidean pair it is $\delta$ itself that must have the division property. It is not enough that $R$ is a Euclidean domain through some other norm ([[ring.euclid.false-any-norm]]).
+source:
+  path: library/sources/R.p127-130.principal.json
+  part: norm
+references:
+- R.p123-126.norm
+- ring.euclid.false-any-norm
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: A product of two nonzero elements is nonzero, so its norm is defined.

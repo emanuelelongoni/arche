@@ -39,3 +39,16 @@ relations:
   reason: Nilpotent groups are closed under subgroups and quotients but not under extensions; S_3 has
     the normal subgroup A_3 with quotient C_2, both abelian, and S_3 is not nilpotent because its centre
     is trivial.
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: All three parts assert that a group is solvable.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The bounds compare derived lengths.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part 2 speaks of the image of a homomorphism.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Parts 2 and 3 speak of the group G/N.

@@ -3,7 +3,7 @@ kind: statement
 cluster: tensor-hom
 status: draft
 body: |-
-  Let $R$ and $S$ be rings with $1$. Let $M$ be a right $R$-module, $N$ an $(R, S)$-bimodule and $P$ a right $S$-module. Write $\operatorname{Hom}_S(N, P)$ for the abelian group of $S$-linear maps $N \to P$.
+  Let $R$ and $S$ be rings with $1$. Let $M$ be a right $R$-module, $N$ an $(R, S)$-bimodule and $P$ a right $S$-module. Write $\operatorname{Hom}_S(N, P)$ for the $S$-linear maps $N \to P$. Linear maps between two fixed modules form an abelian group under pointwise addition, and both $\operatorname{Hom}$ groups below are read in this way.
 
   1. $\operatorname{Hom}_S(N, P)$ is a right $R$-module under
   $$(\alpha r)(n) = \alpha(rn) .$$
@@ -24,10 +24,10 @@ references:
 requires:
 - atom: mod.tensor.balanced
   capability: read
-  reason: It fixes the sides on which the scalars act and the five rules for a map in Bal.
+  reason: It fixes the sides on which the scalars act and the four rules for a map in Bal.
 - atom: mod.balance.linear
   capability: read
-  reason: Both Hom groups consist of linear maps with pointwise addition.
+  reason: Both Hom groups consist of linear maps, with the scalars on the right.
 relations:
 - relation: same-idea-as
   target: cat.exponentials.trips

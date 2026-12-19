@@ -28,7 +28,16 @@ references:
 requires:
 - atom: mod.balance.linear
   capability: read
-  reason: Right modules and their linear maps are the left ones with the scalar written on the other side.
+  reason: It gives the laws for a left module. The laws for a right module are the mirrored ones, with the product of two scalars acting in the other order.
 - atom: ring.divisors.ring
   capability: read
   reason: R and S are rings with 1 whose multiplication need not commute.
+lean:
+  path: lean/Arche/Lessons/Modules/TensorHom.lean
+  declaration: Arche.Lessons.Modules.TensorHom.commutative_sides
+  scope: >-
+    The last paragraph: over commutative rings a left module becomes a right one by xr = rx, and commuting
+    left actions satisfy the bimodule law. The definitions are the structures Balanced, with an arbitrary
+    abelian group as target, and Bal, which adds linearity over S. Right modules are modules over the
+    opposite ring, and the law (rn)s = r(ns) is bimodule_law, read from the class SMulCommClass. All
+    universes are independent.

@@ -112,6 +112,7 @@ import Arche.Lessons.Linear.Tensor
 import Arche.Lessons.Modules.DualSum
 import Arche.Lessons.Modules.FreeCoordinates
 import Arche.Lessons.Modules.KernelFactor
+import Arche.Lessons.Modules.TensorHom
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Order.Partitions
 import Arche.Lessons.Permutations.AlternatingSimple

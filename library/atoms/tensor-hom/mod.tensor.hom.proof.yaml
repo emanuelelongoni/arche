@@ -93,3 +93,16 @@ steps:
   output: For one commutative ring, Ω is an isomorphism of R-modules.
   after:
   - compose
+lean:
+  path: lean/Arche/Lessons/Modules/TensorHom.lean
+  declaration: Arche.Lessons.Modules.TensorHom.tensor_hom_all
+  scope: >-
+    All three parts. The first conjunct is for any two rings and the second for one commutative ring, with
+    independent universes for the rings and modules. Step 1 is descend, descend_pure, pure_generates,
+    hom_ext and descend_unique, whose target group is in any universe. Step 2 is rho, rho_mul, rho_one,
+    rho_add and the module instance. Step 3 is restrict, step 4 is extend, and step 5 is restrict_extend,
+    extend_restrict and restrict_add. Step 6 is tensorHom, inverse_pure and tensor_hom, with uniqueness of
+    the inverse image among all additive maps. Step 7 is central_law, value_smul, tensorHomLinear and
+    tensor_hom_commutative. There xr = rx is the class IsCentralScalar, and the module laws for rt and rψ
+    are those of Mathlib for values in P. The tensor product is the quotient Tensor, not the TensorProduct
+    of Mathlib.

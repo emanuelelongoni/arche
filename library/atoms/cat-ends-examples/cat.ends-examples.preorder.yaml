@@ -11,7 +11,7 @@ body: |-
   4. In $(\mathbb{N}, \le)$ the number $0$ is the only initial object, and there is no terminal object. In $(\mathbb{Z}, \le)$ there is neither.
   5. Let $\mathsf{Prop}_L$ be the category of the sentences of a language $L$ under entailment ([[cat.examples.entailment]]). A sentence that is false in every structure is initial, and a sentence that is true in every structure is terminal. Suppose that $L$ has negation: for every sentence $X$ there is a sentence $\neg X$ that is true exactly in the structures in which $X$ is false. Then there are no other initial and no other terminal objects.
 
-  *Without antisymmetry.* Order the integers by divisibility. Then $1$ and $-1$ are both minima, and $0$ is the only maximum, since every integer divides $0$.
+  *Without antisymmetry.* Order the integers by divisibility. Then $1$ and $-1$ are both minima. The number $0$ is a maximum, since every integer divides $0$. It is the only one, since $0$ divides no other integer.
 
   *Compare with sets.* In the category of sets there is an arrow from $\lbrace \star \rbrace$ to every non-empty set, one for each element ([[cat.points.sets]]). In a preorder with a maximum $m$ only the maxima receive an arrow from $m$, by clause 2.
 
@@ -45,3 +45,7 @@ relations:
 - relation: same-idea-as
   target: cat.product-examples.preorder
   reason: "There products are greatest lower bounds. A terminal object is a greatest lower bound of no objects at all."
+lean:
+  path: lean/Arche/Lessons/Category/EndsExamples.lean
+  declaration: Arche.Lessons.Category.EndsExamples.preorder
+  scope: "All clauses, for any preorder on a type in any universe. Clause 5 is for any relation of truth between structures and sentences, and negation is assumed only for the converses. The two minima and the maximum under divisibility, a language with one sentence, and the two sentences with equality are included. The comparison with sets is cat.points.sets."

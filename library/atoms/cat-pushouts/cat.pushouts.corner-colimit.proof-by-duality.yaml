@@ -43,3 +43,10 @@ steps:
   output: Isomorphisms are the same in both categories.
   after:
   - limits
+lean:
+  path: lean/Arche/Lessons/Category/Pushouts.lean
+  declaration: Arche.Lessons.Category.Pushouts.cornerColimit
+  scope: >-
+    Both clauses in any category, for the corner as a diagram with three indices and two edges. Step 2
+    applies DiagramClosure.firstIndexGeneral, which is clauses 1 and 2 of cat.diagram-size.first-index,
+    to the reversed corner. The last conjunct is the argument without duality.

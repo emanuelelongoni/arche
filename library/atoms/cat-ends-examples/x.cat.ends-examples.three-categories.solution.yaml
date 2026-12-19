@@ -7,7 +7,7 @@ body: |-
 
   *Terminal: yes.* Let $1$ be a set with one element and take $1_1$. For $f \colon X \to Y$ there is exactly one function $j \colon X \to 1$ and exactly one function $k \colon Y \to 1$. The equation $k \circ f = 1_1 \circ j$ holds, because there is only one function $X \to 1$. The same argument works for every category with an initial or a terminal object ([[cat.ends-examples.arrow-category]]).
 
-  (b) *$\mathbb{Z}$ is initial.* Let $f \colon \mathbb{Z} \to R$ be a homomorphism. It must send $1$ to $1_R$. It preserves sums, hence also $0$ and negatives, and every integer is a sum of terms $1$ or of terms $-1$. So $f(n) = n \cdot 1_R$, and there is at most one homomorphism. This function is indeed one. It preserves sums and $1$, and it preserves products because $(m \cdot 1_R)(n \cdot 1_R) = mn \cdot 1_R$ by the distributive law. The details are in clause 1 of [[cat.ends-examples.algebras]].
+  (b) *$\mathbb{Z}$ is initial.* Let $f \colon \mathbb{Z} \to R$ be a homomorphism. It must send $1$ to $1_R$. It preserves sums, hence also $0$ and negatives, and every integer is a sum of terms $1$ or of terms $-1$. So $f(n) = n \cdot 1_R$, and there is at most one homomorphism. This function is indeed one. It preserves sums and $1$, and it preserves products because $(m \cdot 1_R)(n \cdot 1_R) = mn \cdot 1_R$ by the distributive law. The details are in step 2 of [[cat.ends-examples.algebras.proof]].
 
   *$\lbrace 0 \rbrace$ is terminal.* There is only one function $R \to \lbrace 0 \rbrace$. It preserves sums, products and $1$, because all elements of $\lbrace 0 \rbrace$ are equal. It is not initial: in $\lbrace 0 \rbrace$ we have $1 = 0$, so a homomorphism $\lbrace 0 \rbrace \to \mathbb{Z}$ would give $1 = 0$ in $\mathbb{Z}$.
 
@@ -22,7 +22,7 @@ source:
   path: library/evidence/smith-standard.md
 references:
 - cat.ends-examples.arrow-category
-- cat.ends-examples.algebras
+- cat.ends-examples.algebras.proof
 solves: x.cat.ends-examples.three-categories
 annotations:
   provenance:
@@ -37,7 +37,7 @@ requires:
 - atom: cat.slices.arrow-category
   capability: apply
   reason: "Check the equation of a commuting square."
-- atom: cat.ends-examples.algebras
+- atom: cat.ends-examples.algebras.proof
   capability: apply
   reason: "It contains the check that n ↦ n · 1 preserves products."
 - atom: cat.graphs.multigraph
@@ -52,3 +52,7 @@ steps:
   output: "If 1 may go anywhere, ℤ is not initial and {0} is a null object."
 - id: graphs
   output: "The empty graph is initial, and one vertex with one loop is terminal."
+lean:
+  path: lean/Arche/Lessons/Category/EndsExamples.lean
+  declaration: Arche.Lessons.Category.EndsExamples.threeCategories
+  scope: "All three parts. Part (a) is for the sets of one universe. In part (b) the rings to and from which arrows are counted lie in any universe, and arrows that need not preserve 1 are Mathlib's non-unital homomorphisms. Part (c) is for graphs in fixed universes, and graphs counts arrows for graphs in any universes."

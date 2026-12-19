@@ -15,7 +15,7 @@ body: |-
 
   *Step 3: both parts.* The rectangle commutes, as $j \circ h \circ l = j \circ m \circ f = n \circ g \circ f$. By step 2 the factors through $L$ of a pair $c, v$ in the left-hand square are exactly the factors of the pair $c, g \circ v$ in the rectangle. By step 1 the pairs $c, v$ match all the pairs $c, d$. So every commuting pair of the left-hand square has exactly one factor if and only if every commuting pair of the rectangle has exactly one. This proves both parts. $\blacksquare$
 
-  *Where the hypothesis is used.* That the right-hand square is a pullback is used twice. Existence of $v$ gives step 1, so that no pair $c, d$ of the rectangle is missed. Uniqueness gives step 2. For part 2 alone, uniqueness is enough.
+  *Where the hypothesis is used.* Both halves of the property of the right-hand square are used. Existence of $v$ shows in step 1 that no pair $c, d$ of the rectangle is missed. Uniqueness of $v$ makes the rule in step 1 one-to-one and gives step 2. For part 2 alone, uniqueness is enough.
 source:
   path: library/evidence/smith-pullbacks.md
 references: []
@@ -42,3 +42,12 @@ steps:
   after:
   - exchange
   - factors
+lean:
+  path: lean/Arche/Lessons/Category/PastingAndSlices.lean
+  declaration: Arche.Lessons.Category.PastingAndSlices.pasting
+  scope: >-
+    Both parts in any category, the remark that part 2 needs only the uniqueness half of the right-hand
+    pullback, and the example of the statement, where the right-hand square is no pullback, in the category of sets
+    in the lowest universe. Step 1 is
+    exchange, step 2 is factors, and step 3 is rectangle, paste and cancelWeak. Mathlib's pasting lemmas
+    are not used.

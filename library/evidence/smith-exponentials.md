@@ -176,10 +176,32 @@ Where our argument differs from the book:
   arguments fit. What has to be known about formal theories is quoted from
   N. Yanofsky, *A universal approach to self-referential paradoxes,
   incompleteness and fixed points*, 2003
-  (<https://arxiv.org/abs/math/0305282>), opened on 19 December 2026.
+  (<https://arxiv.org/abs/math/0305282>), opened on 19 December 2026. That provability respects provable equivalence is not discussed there. We name the two properties of provability from which it follows, and assume them. For Tarski's theorem Yanofsky uses a fixed point, and we read the scheme backwards.
   Lawvere's paper of 1969 was not opened.
 
 **A fault in print, PDF 179.** In the proof of Theorem 82 the second leg of the
 displayed wedge, labelled with the composite of the identity of A and the
 point, is printed with target C. The target is A, as the diagram above it
 shows.
+
+## Lean certificates
+
+Every proof and solution above has a `lean:` block with its declaration and scope.
+So have the definitions and the examples with claims that can be checked. The
+files are in `lean/Arche/Lessons/Category/`.
+
+| Ticket | File |
+| --- | --- |
+| #505 | [Transposes.lean](../../lean/Arche/Lessons/Category/Transposes.lean) |
+| #506 | [ExponentialExamples.lean](../../lean/Arche/Lessons/Category/ExponentialExamples.lean), [CountableExponentials.lean](../../lean/Arche/Lessons/Category/CountableExponentials.lean) and [CoreCompact.lean](../../lean/Arche/Lessons/Category/CoreCompact.lean) |
+| #507 | [CartesianClosedLaws.lean](../../lean/Arche/Lessons/Category/CartesianClosedLaws.lean) |
+| #508 | [InitialInClosed.lean](../../lean/Arche/Lessons/Category/InitialInClosed.lean) |
+| #509 | [FixedPoints.lean](../../lean/Arche/Lessons/Category/FixedPoints.lean) |
+
+The declarations use no axioms beyond `propext`, `Classical.choice` and
+`Quot.sound`. They use neither Mathlib's exponentials nor its Cartesian closed
+categories, and neither its fixed point lemma nor its Cantor lemmas.
+
+Three things have no certificate: the quoted theorem on exponentiable spaces,
+the note on sets in NF and NFU, and what is said about formulas and provability
+in the note on the three diagonal arguments.

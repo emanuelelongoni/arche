@@ -29,6 +29,9 @@ requires:
 - atom: cat.pushouts.pushout
   capability: apply
   reason: Check the two conditions of a pushout.
+- atom: cat.biproduct.coproduct
+  capability: apply
+  reason: For disjoint subsets the property is the one of a coproduct.
 steps:
 - id: pullback
   output: The intersection is a pullback of the two inclusions.
@@ -46,3 +49,12 @@ steps:
   output: Without common elements there is no condition.
   after:
   - unique
+lean:
+  path: lean/Arche/Lessons/Category/Pushouts.lean
+  declaration: Arche.Lessons.Category.Pushouts.union
+  scope: >-
+    Both clauses and the case of disjoint subsets. The pullback, the pushout and the coproduct are in
+    the category of sets in any one universe, and the gluing is also for test sets in any universe. Step
+    1 uses the certificate of cat.pullback-laws.sets, clause 3, for the subsets of the set that contains
+    both: two elements of the union are equal if they are equal there. Steps 3 and 4 are glueFunctions,
+    and step 5 is noCondition.

@@ -45,9 +45,10 @@
         164
       ],
       "about": "Addition of numbers read as a function that takes a number and returns a function on numbers.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Currying is held in general, but addition is not given as an example of it. Closest: `cat.exponentials.cards`."
+      "status": "exact",
+      "atoms": [
+        "cat.exponentials.addition"
+      ]
     },
     {
       "id": "S.n18.1.currying",
@@ -103,15 +104,18 @@
         166
       ],
       "about": "Every arrow $A\\to C^B$ is the transpose of exactly the arrow obtained by composing with evaluation.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.recursion.reader",
+        "cat.transpose.correspondence",
         "cat.exponentials.trips"
       ],
-      "gap": "Proved for sets. In a general category it can only be unfolded from the definition of the transpose and is not stated.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.transpose.correspondence.proof"
+        ]
+      },
+      "note": "Clause 1, second equation."
     },
     {
       "id": "S.n18.2.ii-evaluation",
@@ -121,15 +125,19 @@
         166
       ],
       "about": "Evaluation is the arrow whose transpose is the identity of $C^B$.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.transpose.correspondence",
         "cat.exponentials.trips",
         "cat.exponentials.identity"
       ],
-      "gap": "Proved for sets only.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.transpose.correspondence.proof"
+        ]
+      },
+      "note": "Clause 2."
     },
     {
       "id": "S.n18.2.iii-notation",
@@ -152,12 +160,10 @@
         166
       ],
       "about": "A category has all exponentials when every pair of objects has one.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.receipts.rest.claim",
-        "cat.recursion.reader"
-      ],
-      "gap": "The exponential of two fixed objects is defined, and one refuted claim assumes one for any two objects. The property of a category is not defined."
+        "cat.transpose.all"
+      ]
     },
     {
       "id": "S.n18.3.none",
@@ -167,9 +173,11 @@
         167
       ],
       "about": "A category can lack exponentials simply because it has too few products.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "No atom makes the point or gives an example."
+      "status": "exact",
+      "atoms": [
+        "cat.exponentials.none"
+      ],
+      "note": "The book gives no example. Ours are a group of order two with one object, and the natural numbers in their order."
     },
     {
       "id": "S.n18.3.1-set",
@@ -195,9 +203,11 @@
         167
       ],
       "about": "Whether function sets give exponentials depends on the set theory: in Quine's NF and NFU they do not, so the universe must be chosen suitably.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The library works in ordinary sets and does not mention the failure in NF."
+      "status": "exact",
+      "atoms": [
+        "cat.exponentials.universe"
+      ],
+      "note": "Quoted, with two sources that were opened. That no other construction works either is quoted for NF only."
     },
     {
       "id": "S.n18.3.2-finset",
@@ -227,12 +237,17 @@
         168
       ],
       "about": "Pos has all exponentials: monotone maps with the pointwise order, evaluation, and monotone transposes.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The product order and monotone maps are held. The poset of monotone maps, monotone evaluation and the universal property are not. Closest: `grp.order.product-order`, `grp.order.order-preserving-map`.",
+      "status": "exact",
+      "atoms": [
+        "cat.exponentials.ordered-sets"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.exponentials.ordered-sets.proof"
+        ]
+      },
+      "note": "Clause 4. Clause 3 is the same for preorders."
     },
     {
       "id": "S.n18.3.4-graph",
@@ -242,11 +257,15 @@
         168
       ],
       "about": "The category of graphs has all exponentials (stated without proof).",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Exponentials of graphs are not treated. The category of graphs itself is not held in this form.",
+      "status": "exact",
+      "atoms": [
+        "cat.exponentials.graphs"
+      ],
       "proof": {
-        "compare": "not-printed"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.exponentials.graphs.proof"
+        ]
       }
     },
     {
@@ -257,11 +276,15 @@
         168
       ],
       "about": "The category $\\mathsf M_2$ has all exponentials (stated without proof).",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Neither the category nor its exponentials are held.",
+      "status": "exact",
+      "atoms": [
+        "cat.exponentials.idempotents"
+      ],
       "proof": {
-        "compare": "not-printed"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.exponentials.idempotents.proof"
+        ]
       }
     },
     {
@@ -272,15 +295,18 @@
         168
       ],
       "about": "In the preorder category of sentences under entailment, the conditional $B\\to C$ is the exponential and evaluation is modus ponens.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.receipts.test",
-        "cat.receipts.implication",
-        "cat.receipts.set"
+        "cat.exponentials.entailment",
+        "cat.exponentials.preorder",
+        "cat.receipts.test"
       ],
-      "gap": "The two-way test $X\\wedge A\\le B$ iff $X\\le(A\\Rightarrow B)$ is held for families of subsets. Missing are its reading as an exponential in a preorder category, and the category of sentences under entailment.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.exponentials.entailment.proof"
+        ],
+        "note": "The same two entailments. The book derives them by rules for the connectives. We read them in each structure."
       }
     },
     {
@@ -291,19 +317,20 @@
         169
       ],
       "about": "Countable sets have exponentials for finite $B$ and $C$, but none for a countably infinite $B$ and any $C$ with two or more members.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
+        "cat.exponentials.countable",
         "cat.exponentials.count",
-        "cat.exponentials.count.witness",
-        "cat.exponentials.set"
+        "cat.exponentials.count.witness"
       ],
-      "gap": "The failure is proved for two signals only. The general case needs an endomap of $C$ without a fixed point. The positive case for finite $B$ and $C$ inside Count is not stated.",
       "proof": {
         "compare": "different",
         "atoms": [
-          "cat.exponentials.count.witness"
-        ]
-      }
+          "cat.exponentials.countable.proof"
+        ],
+        "note": "The book argues that the set of all functions is uncountable and says that nothing smaller will do. We exclude every countable candidate by a diagonal argument."
+      },
+      "note": "Every case is decided, also B finite with K countable, and K with at most one member."
     },
     {
       "id": "S.n18.3.8-top",
@@ -313,16 +340,17 @@
         169
       ],
       "about": "In Top a space is exponentiable exactly when it is core-compact, and some spaces are not (stated without proof).",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "top.exponential.trips",
-        "top.exponential.natural",
-        "top.family.evaluate"
+        "cat.exponentials.spaces",
+        "cat.exponentials.core-compact",
+        "cat.exponentials.rationals",
+        "top.exponential.trips"
       ],
-      "gap": "Held only: locally compact Hausdorff spaces are exponentiable, through the compact-open topology. Missing are core-compactness, the converse, and a space that is not exponentiable.",
       "proof": {
         "compare": "not-printed"
-      }
+      },
+      "note": "The equivalence is quoted from Escardó and Heckmann, Theorem 5.3. That the rational numbers are not core-compact is proved."
     },
     {
       "id": "S.n18.3.9-grp",
@@ -332,12 +360,17 @@
         169
       ],
       "about": "Grp lacks many exponentials, as a corollary of Theorem 77.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "No atom shows that an exponential of groups fails to exist.",
+      "status": "exact",
+      "atoms": [
+        "cat.closed.null-object"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.closed.null-object.proof"
+        ]
+      },
+      "note": "Clause 3."
     },
     {
       "id": "S.t74",
@@ -347,11 +380,15 @@
         170
       ],
       "about": "Two exponentials of $C$ by $B$ are related by exactly one isomorphism compatible with evaluation.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Uniqueness of exponentials is not stated, even in Set. Closest: `cat.recursion.reader`, `cat.products.comparison`.",
+      "status": "exact",
+      "atoms": [
+        "cat.transpose.unique"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.transpose.unique.proof-direct"
+        ]
       }
     },
     {
@@ -362,9 +399,12 @@
         170
       ],
       "about": "The category $\\mathsf C_{E(B,C)}$ of parameterized maps $A\\times B\\to C$, with arrows the changes of parameter.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The derived category is not constructed, nor are its laws checked."
+      "status": "exact",
+      "atoms": [
+        "cat.transpose.parameterised",
+        "cat.transpose.terminal"
+      ],
+      "note": "The laws are clause 1 of the theorem. We say that the two objects belong to an arrow. The book lets an arrow be any arrow of C with the property."
     },
     {
       "id": "S.t75",
@@ -374,12 +414,17 @@
         170
       ],
       "about": "An exponential is a terminal object of the category of parameterized maps.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Needs Definition 74, which is missing. Closest: `cat.recursion.reader`.",
+      "status": "exact",
+      "atoms": [
+        "cat.transpose.terminal"
+      ],
       "proof": {
-        "compare": "not-printed"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "cat.transpose.terminal.proof"
+        ]
+      },
+      "note": "Clause 2, which is an equivalence."
     },
     {
       "id": "S.n18.4.second-proof",
@@ -389,11 +434,17 @@
         170
       ],
       "about": "Uniqueness of exponentials follows again from uniqueness of terminal objects.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Needs Theorem 75 and the passage from an isomorphism of parameterized maps to one in $\\mathsf C$. Closest: `cat.quotients.initial-iso`.",
+      "status": "exact",
+      "atoms": [
+        "cat.transpose.unique",
+        "cat.transpose.unique.proof-terminal"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.transpose.unique.proof-terminal"
+        ],
+        "note": "The passage back from the derived category is clause 3 of cat.transpose.terminal. The book does not mention it."
       }
     },
     {
@@ -404,12 +455,17 @@
         171
       ],
       "about": "With binary products and a terminal object, $1$ is an exponential of $1$ by any $B$.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Not stated in any category. Closest: `cat.recursion.reader`.",
+      "status": "exact",
+      "atoms": [
+        "cat.transpose.trivial"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.transpose.trivial.proof"
+        ]
+      },
+      "note": "Clause 1."
     },
     {
       "id": "S.t76.2",
@@ -419,12 +475,18 @@
         172
       ],
       "about": "With binary products and a terminal object, $C$ with the first projection is an exponential of $C$ by $1$.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Not stated in any category. The proof uses that $A\\times1\\to A$ is an isomorphism (Theorem 51). Closest: `cat.recursion.reader`.",
+      "status": "exact",
+      "atoms": [
+        "cat.transpose.trivial"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.transpose.trivial.proof"
+        ],
+        "note": "The same transpose, f after the inverse of the projection. The book obtains it through the arrow into the product, and we cancel the projection."
+      },
+      "note": "Clause 2."
     },
     {
       "id": "S.t77",
@@ -434,17 +496,19 @@
         172
       ],
       "about": "Transposition is a bijection between arrows $A\\times B\\to C$ and arrows $A\\to C^B$.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.exponentials.trips",
-        "cat.recursion.reader",
-        "cat.exponentials.set",
-        "top.exponential.trips"
+        "cat.transpose.correspondence",
+        "cat.exponentials.trips"
       ],
-      "gap": "Proved for sets, and for locally compact Hausdorff exponents in Top. For an arbitrary category the bijection is only implicit in the definition of the transpose.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.transpose.correspondence.proof"
+        ],
+        "note": "The book shows injective and surjective. We name the inverse and check both composites with the same two facts."
+      },
+      "note": "Clause 1."
     },
     {
       "id": "S.t78",
@@ -454,15 +518,16 @@
         172
       ],
       "about": "Arrows $A\\to C^B$ correspond bijectively to arrows $B\\to C^A$.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "x.cat.exponentials.log",
-        "cat.exponentials.trips",
-        "cat.products.crossed"
+        "cat.transpose.exchange",
+        "x.cat.exponentials.log"
       ],
-      "gap": "Exchange of the two inputs is held in a set problem only, where it recovers the same family. The bijection $A\\to C^B$ with $B\\to C^A$ is not stated anywhere.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.transpose.exchange.proof"
+        ]
       }
     },
     {
@@ -473,11 +538,15 @@
         172
       ],
       "about": "Arrows $B\\to C$ correspond bijectively to point elements $1\\to C^B$.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Not stated. For sets it follows from two atoms. In general it needs Theorem 77 and $1\\times B\\cong B$ (Theorem 51), which is missing too. Closest: `cat.internal.point`, `cat.exponentials.cards`.",
+      "status": "exact",
+      "atoms": [
+        "cat.transpose.points"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.transpose.points.proof"
+        ]
       }
     },
     {
@@ -488,12 +557,17 @@
         172
       ],
       "about": "In Grp there is one arrow $1\\to C^B$ but there may be many homomorphisms $B\\to C$, so $C^B$ need not exist.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Missing together with the correspondence it uses.",
+      "status": "exact",
+      "atoms": [
+        "cat.closed.null-object"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.closed.null-object.proof"
+        ]
+      },
+      "note": "Clauses 1 and 3."
     },
     {
       "id": "S.n18.5.set-elements",

@@ -1,0 +1,75 @@
+id: ring.witt.wedderburn.proof
+kind: proof
+cluster: wedderburn
+status: draft
+body: |-
+  *Idea.* This is Witt's argument. A finite division ring with $0 \ne 1$ is a vector space over its centre. Counting its units by conjugacy classes leaves no dimension possible except $1$.
+
+  Let $R$ be a finite ring with identity in which every nonzero element is a unit.
+
+  *Step 1: the case $0 = 1$.* The statement allows this case. Every $r \in R$ satisfies $r = r \cdot 1 = r \cdot 0 = 0$. So $R$ has one element and is commutative. From now on let $0 \ne 1$.
+
+  *Step 2: the centre and the dimension.* The elements that commute with all of $R$ form a subring $C$, by [[ring.witt.centre-subring]]. Put $q = \lvert C \rvert$. By [[x.ring.witt.centre.solution]], $C$ is a field and $\lvert R \rvert = q^n$, where $n \ge 1$ is the dimension of $R$ over $C$.
+
+  *Step 3: $n = 1$.* This is the decisive step. Since $0$ and $1$ are different elements of $C$, $q > 1$. Count the $q^n - 1$ units of $R$ by conjugacy classes. By [[x.ring.witt.classes.solution]],
+  $$q^n - 1 = q - 1 + \sum_i \frac{q^n - 1}{q^{d_i} - 1}, \qquad 0 < d_i < n,$$
+  with one term for each class of noncentral units and with exact divisions. Let $\Phi_n$ be the $n$th cyclotomic polynomial. The integer $\Phi_n(q)$ divides $q^n - 1$. Dividing by $q^{d_i} - 1$ does not remove this factor, because $d_i < n$. So $\Phi_n(q)$ divides every term of the sum, and therefore $q - 1$. But $\Phi_n(q)$ is a product of numbers $q - \zeta$ with $\zeta$ a primitive $n$th root of unity. If $n > 1$ then $\zeta \ne 1$, each factor has absolute value greater than $q - 1 \ge 1$, and so has the product. A number of that size does not divide $q - 1$. Hence $n = 1$. The details of the two divisibility statements are in [[ring.witt.equation.proof]].
+
+  *Step 4: $R = C$.* Now $\lvert R \rvert = q = \lvert C \rvert$. Since $C \subseteq R$ and $R$ is finite, $R = C$. So any two elements of $R$ commute. $\blacksquare$
+
+  *Where the hypotheses enter.* The inverses of nonzero elements make $C$ a field and make the nonzero elements of $R$ a group of order $q^n - 1$. Finiteness makes all the counts possible, and it gives $R = C$ in step 4.
+source:
+  path: library/sources/A.xVII.5.14.json
+  part: wedderburn-proof
+proves: ring.witt.wedderburn
+references:
+- arche.witt.conclusion
+- x.ring.witt
+- ring.witt.equation
+requires:
+- atom: ring.witt.division-literal
+  capability: read
+  reason: The division condition concerns nonzero elements only, so step 1 has to treat the ring with one element.
+- atom: ring.witt.centre-subring
+  capability: apply
+  reason: Step 2 needs the central elements to form a subring before it can be a field of scalars.
+- atom: x.ring.witt.centre.solution
+  capability: apply
+  reason: Step 2 takes from it that |R| = qⁿ with n ≥ 1.
+- atom: x.ring.witt.classes.solution
+  capability: apply
+  reason: Step 3 takes from it the class equation of the units, with exact divisions and 0 < dᵢ < n.
+- atom: ring.witt.equation.proof
+  capability: apply
+  reason: Step 3 applies this argument to the class equation and obtains n = 1.
+steps:
+- id: zero
+  output: If 0 = 1 the ring has one element and is commutative.
+  inputs:
+  - ring.witt.division-literal
+- id: centre
+  output: For 0 ≠ 1 the centre C is a subring with q elements, and |R| = qⁿ with n ≥ 1.
+  inputs:
+  - ring.witt.centre-subring
+  - x.ring.witt.centre.solution
+- id: dimension
+  output: Φₙ(q) divides q − 1 by the class equation, which is possible only for n = 1.
+  after:
+  - centre
+  inputs:
+  - x.ring.witt.classes.solution
+  - ring.witt.equation.proof
+- id: whole
+  output: R and C are finite with |R| = |C|, so R = C and R is commutative.
+  after:
+  - dimension
+lean:
+  path: lean/Arche/Lessons/Rings/WittConclusion.lean
+  declaration: Arche.Witt.wedderburn
+  scope: >-
+    Every finite ring with identity in which each nonzero element is a unit is commutative. There is no
+    hypothesis 0 ≠ 1. The have zero is step 1. Step 2 is centreSubring, which supplies C, and the have
+    centre, from wittCentre. Step 3 is the have dimension, from dimensionOne, where classes is the class
+    equation and classEquation the cyclotomic argument. Step 4 is the have whole, from centreWhole, and
+    the last line. Mathlib's theorem on finite division rings does not occur among the constants on
+    which the declaration depends.

@@ -1,0 +1,76 @@
+{
+  "edition": {
+    "code": "F",
+    "name": "Steven Roman, Abstract Algebra IV, Field and Galois Theory",
+    "version": "2.0.0",
+    "pages": 236,
+    "sha256": "3430442f020d6384413eaf9d63de56a938bca5e6fc94f37db7b18245eb151e68"
+  },
+  "assignment": "M046",
+  "unit": "F.p188-191.cubic-shift",
+  "passage": "F.p188-191",
+  "conventions": "Roman takes the cubic over ℂ. Archē states the substitution over any field in which 3 is not zero, and ℂ is one of these. Formal polynomials are kept apart from their values. Only the reduction in step 1 of Solving the Cubic is covered. The second substitution, the resolvent and Cardano's formulas are not.",
+  "occurrences": {
+    "F.p188-191.cubic-shift": {
+      "role": "passage",
+      "section": "The Cubic Equation",
+      "label": "Solving the Cubic, step 1",
+      "pdf": [
+        191,
+        191
+      ],
+      "printed": [
+        197,
+        197
+      ],
+      "y": 213.9,
+      "order": 1,
+      "summary": "Step 1 begins at y 233.5. A monic cubic over ℂ is put in the form y³ + py + q by x = y − b/3, the result is named the depressed cubic equation, and y solves it exactly when y − b/3 solves the original. The coefficients p and q are not printed, no calculation is shown, and the map back x ↦ x + b/3 is not written. The end of the step, on the case q = 0 and the range of y, prepares the next substitution and is not covered here.",
+      "parts": [
+        "depress",
+        "roots"
+      ]
+    },
+    "arche.cubic-shift.any-translation": {
+      "role": "original-practice",
+      "origin": "Archē MA044",
+      "order": 2,
+      "summary": "Expand a monic cubic after an arbitrary translation by h. The quadratic coefficient becomes b + 3h and the constant term is the value at h.",
+      "parts": [
+        "shift",
+        "shift.proof"
+      ]
+    },
+    "arche.cubic-shift.coefficients": {
+      "role": "independent-solution",
+      "origin": "Archē MA044",
+      "order": 3,
+      "summary": "Supply the calculation of p and q that the passage omits, and the inverse substitution with both compositions.",
+      "parts": [
+        "depress.proof",
+        "roots.proof"
+      ]
+    },
+    "arche.cubic-shift.characteristic-three": {
+      "role": "original-practice",
+      "origin": "Archē MA044",
+      "order": 4,
+      "summary": "Show that the restriction on the characteristic is needed. Over a field of characteristic 3 no translation changes the quadratic coefficient. The passage is over ℂ and is not affected.",
+      "parts": [
+        "char-three",
+        "char-three.witness"
+      ]
+    }
+  },
+  "successors": {
+    "depress": "fld.cubic.depress",
+    "roots": "fld.cubic.depress-roots",
+    "shift": "fld.cubic.shift",
+    "shift.proof": "fld.cubic.shift.proof",
+    "depress.proof": "fld.cubic.depress.proof",
+    "roots.proof": "fld.cubic.depress-roots.proof",
+    "char-three": "fld.cubic.false-depress-always",
+    "char-three.witness": "fld.cubic.false-depress-always.witness"
+  },
+  "gaps": {}
+}

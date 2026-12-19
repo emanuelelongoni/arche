@@ -88,7 +88,7 @@ def test_removing_a_solution_reopens_the_split_part_at_the_edition_total(tmp_pat
     (tmp_path / "library/atoms/finite-fields/x.fld.finite.directed-union.closure.solution.yaml").unlink()
     after = report("--unit", "F.x11.19", "--part", "closure")
     assert after["practice"] == {"of": 7, "with_solution": 6, "missing": 1}
-    assert after["mathematics"]["atoms"] == {"of": 45, "draft": 44, "missing": 1}
+    assert after["mathematics"]["atoms"] == {"of": 52, "draft": 51, "missing": 1}
     assert after["rows"]["F.x11.19"]["unsolved"] == ["closure"]
     assert after["detail"]["solutions"] == []
     assert after["source"] == before["source"]
@@ -115,7 +115,7 @@ def test_one_pinned_import_can_serve_two_printed_occurrences_once():
     report = coverage(*RANGE, "--unit", "F.x11.19", "--part", "field")
     proof = report["detail"]["step"]["argument"]
     assert proof == "fld.finite.union-field.proof"
-    assert report["formal"]["proofs"] == {"of": 12, "linked": 12, "import_checked": 5}
+    assert report["formal"]["proofs"] == {"of": 14, "linked": 14, "import_checked": 5}
     assert report["formal"]["matched_occurrences"] == {"of": 3, "import_checked": 3}
     assert set(report["detail"]["matches"]) == {"F.x11.19", "F.x11.19.answer"}
     check = report["formal"]["checks"][proof]
@@ -130,7 +130,7 @@ def test_changed_statement_and_pin_invalidate_only_the_relevant_reading_or_impor
     before = report()
     problem = "x.fld.finite.directed-union.field"
     review = before["review"]
-    assert review["atoms"] == {"of": 45, "scope-limited": 2, "unassessed": 43}
+    assert review["atoms"] == {"of": 52, "scope-limited": 2, "unassessed": 50}
     assert review["readings"][problem]["revision"].startswith("c19d10d7")
     assert review["readings"][problem]["integration"].startswith("e66d5a7b")
     assert review["readings"][problem]["role"] == "independent"

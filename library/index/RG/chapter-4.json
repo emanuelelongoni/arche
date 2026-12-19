@@ -37,6 +37,7 @@
       "about": "A topological group: a group whose operations are continuous.",
       "status": "exact",
       "atoms": [
+        "top.groups.definition",
         "cat.internal.top"
       ]
     },
@@ -48,14 +49,18 @@
         85
       ],
       "about": "$\\mathbb{R}$, and more generally $\\mathbb{R}^n$, is a topological group under addition.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "top.family.line",
+        "top.groups.euclidean",
+        "top.groups.definition",
         "cat.internal.top"
       ],
-      "gap": "We quote that addition on $\\mathbb{R}$ is continuous. The conclusion that $\\mathbb{R}$ is a topological group is not stated, and $\\mathbb{R}^n$ is absent.",
       "proof": {
-        "compare": "not-held"
+        "compare": "different",
+        "atoms": [
+          "top.groups.euclidean.proof"
+        ],
+        "note": "The book uses convergent sequences, for $n = 1$ only. Ours reduces every $n$ to the coordinates and quotes that addition on $\\mathbb{R}$ is continuous."
       }
     },
     {
@@ -66,16 +71,22 @@
         85
       ],
       "about": "$GL_n(\\mathbb{R})$ is a topological group as a subspace of the $n \\times n$ matrices.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "No atom treats the topology of a matrix group.",
+      "status": "exact",
+      "atoms": [
+        "top.groups.general-linear",
+        "top.groups.definition"
+      ],
       "proof": {
         "compare": "not-printed"
       },
       "print": {
         "fault": "false",
-        "note": "The printed operation is addition. $GL_n(\\mathbb{R})$ is not closed under addition, since $I + (-I) = 0$. The operation should be multiplication."
-      }
+        "note": "The printed operation is addition. $GL_n(\\mathbb{R})$ is not closed under addition, since $I + (-I) = 0$. The operation should be multiplication.",
+        "corrected": [
+          "top.groups.general-linear"
+        ]
+      },
+      "note": "Our operation is multiplication, and the statement says why it cannot be addition."
     },
     {
       "id": "RG.n4.homotopy",
@@ -340,9 +351,14 @@
         90
       ],
       "about": "The Diffie-Hellman key agreement: from $a^i$ and $a^j$ in the cyclic group $\\mathbb{Z}_p^*$, each party computes the shared key $a^{ij}$.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "No atom describes a key agreement. We have only the facts it uses: the law $(a^i)^j = a^{ij}$ and that $\\mathbb{Z}_p^*$ is cyclic."
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.diffie-hellman",
+        "grp.foundations.diffie-hellman-keys-agree",
+        "grp.foundations.diffie-hellman-assumption",
+        "grp.foundations.eg-diffie-hellman-mod-29"
+      ],
+      "note": "The book lets the secret exponents run from $2$ to $p-1$. Ours stop at $p-2$, because the exponent $p-1$ sends the identity. The keys agree for all integers."
     }
   ]
 }

@@ -2686,28 +2686,32 @@
         175
       ],
       "about": "Let $H$ have prime index in $G$. If some left coset of $H$ other than $H$ is also a right coset, then $H$ is normal.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "x.grp.cosets.conjugation.13",
-        "x.grp.cosets.cosets.18",
+        "x.grp.cosets.prime-index-one-two-sided-coset",
+        "grp.cosets.prime-index-one-two-sided-coset",
         "grp.cosets.prime-index-maximal",
-        "x.grp.cosets.normal-subgroups.11"
+        "x.grp.cosets.cosets.18",
+        "x.grp.cosets.conjugation.13"
       ],
-      "task": "part",
-      "gap": "The conclusion itself. We show that the left cosets that are right cosets fill the normaliser, and that a subgroup of prime index is maximal, but no atom combines the two.",
+      "task": "set",
       "answer": {
         "pdf": [
           283,
           283
         ],
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.prime-index-one-two-sided-coset.proof-enlarge-to-the-normaliser"
+        ],
+        "note": "Both show that the elements $x$ with $xH$ a right coset form a subgroup larger than $H$, so all of $G$ because the index is prime. Ours names that subgroup as the normaliser."
       },
       "print": {
         "where": "answer",
         "fault": "misprint",
         "note": "The set of elements $x$ with $xH$ a right coset is taken inside $H$. It must be taken inside $G$."
       },
-      "task_note": "The problems ask when a left coset is a right coset, not the conclusion for a subgroup of prime index."
+      "note": "The problem has the book's hypotheses, with $G$ finite. The theorem proves it for every group."
     },
     {
       "id": "RG.x8.32",
@@ -2851,34 +2855,36 @@
         175
       ],
       "about": "The intersection of all subgroups of finite index in $G$ is normal.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "grp.cosets.finite-index-intersection-normal",
+        "x.grp.cosets.finite-index-intersection-normal",
         "x.grp.homs.characteristic-subgroups.05",
-        "x.grp.cosets.poincare.16",
-        "x.grp.actions.n-factorial.18",
-        "grp.cosets.conjugate-subgroup",
-        "grp.cosets.normal-intersection-and-product",
+        "grp.cosets.false-infinite-intersection-finite-index",
         "x.grp.cosets.poincare.15"
       ],
-      "task": "part",
-      "gap": "The statement for all finite indices together. We have it for the subgroups of one fixed index $n$ in any group, by the same permuting argument, and an intersection of normal subgroups is normal, but no atom combines the two.",
+      "task": "set",
       "answer": {
         "pdf": [
           284,
           284
         ],
-        "compare": "not-held"
+        "compare": "different",
+        "atoms": [
+          "grp.cosets.finite-index-intersection-normal.proof-conjugation-permutes-the-family"
+        ],
+        "note": "The printed answer applies finite index to a conjugate of the intersection, which can fail. Ours applies it to each member of the family, and conjugation permutes the members."
       },
       "print": {
         "where": "answer",
         "fault": "false",
         "note": "It uses that a conjugate of the intersection has finite index in $G$, which can fail, as in $\\mathbb{Z}$. Conjugation permutes the subgroups of finite index, and that proves the claim.",
         "corrected": [
+          "grp.cosets.finite-index-intersection-normal",
           "grp.cosets.false-infinite-intersection-finite-index",
           "x.grp.homs.characteristic-subgroups.05"
         ]
-      },
-      "task_note": "The problems treat one fixed index, or bounded index in a finitely generated group, not all finite indices together."
+      }
     },
     {
       "id": "RG.x8.38",

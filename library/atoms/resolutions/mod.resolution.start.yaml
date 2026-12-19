@@ -51,9 +51,10 @@ requires:
   reason: All maps are linear, and kernels and images are submodules.
 lean:
   path: lean/Arche/Lessons/Modules/ResolutionStart.lean
-  declaration: Arche.Lessons.Modules.ResolutionStart.start
+  declaration: Arche.Lessons.Modules.ResolutionStart.start_projective
   scope: >-
     The hypotheses and all conclusions of the statement before the remark on resolutions, including the pointwise
     equation, the square from degree 0 to degree 1 and the two extreme cases. All modules,
-    A included, lie in independent universes. Projectivity is asked for test modules in the larger of the universes
-    of M⁰ and A, which by projective_resize is no restriction. No condition on other degrees is assumed.
+    A included, lie in independent universes. The hypothesis on P⁰ is the definition atom's
+    Projective, with test modules in the larger of the universes of R and P⁰, the size at which projective_iff compares it
+    with Mathlib. No condition on other degrees is assumed.

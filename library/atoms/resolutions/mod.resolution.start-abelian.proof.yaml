@@ -6,6 +6,8 @@ proves: mod.resolution.start-abelian
 body: |-
   *Idea.* Projectivity of $P^0$ lifts morphisms along epic ones. The morphism to lift is $\varphi \pi \colon P^0 \to A$, and the morphism onto $A$ is $\mu$, which starts at the kernel $Z(M)$ and not at $M^0$. So we show that $\mu$ is epic, lift there, and go on to $M^0$ at the end.
 
+  One fact about zero morphisms is used throughout: a composite with a zero morphism on either side is a zero morphism. This is step 1 of [[cat.biproduct.comparison.proof]] and holds in every category with additive morphisms.
+
   *Step 1: the two morphisms into $A$.* Since $P^1$ is a zero object, there is only one morphism $P^0 \to P^1$, so $d_P^0 = 0$. Hence $d_P^0 1_{P^0} = 0$, and the kernel $k_P$ gives exactly one $s \colon P^0 \to Z(P)$ with $k_P s = 1_{P^0}$. So $\pi = p_P s$ is defined, and $\varphi \pi$ is a morphism $P^0 \to A$. The other morphism into $A$ is $\mu = \theta p_M$.
 
   *Step 2: the augmentation is epic.* Let $g, h \colon A \to Y$ satisfy $g \mu = h \mu$, that is, $(g \theta)\, p_M = (h \theta)\, p_M$. Call this morphism $t$. Since $p_M b_M = 0$, we have $t\, b_M = 0$. So $t$ has the form $t' p_M$ for exactly one $t'$, because $p_M$ is a cokernel of $b_M$. Both $g \theta$ and $h \theta$ can serve as $t'$, so $g \theta = h \theta$. Compose with $\theta^{-1}$ on the right to get $g = h$.
@@ -36,8 +38,10 @@ requires:
   reason: Every step composes morphisms, and step 2 cancels the isomorphism θ.
 - atom: cat.biproduct.additive
   capability: apply
-  reason: Steps 1 and 5 use that a zero object has exactly one morphism to and from every object. Step 4 composes with zero
-    morphisms.
+  reason: Steps 1 and 5 use that a zero object has exactly one morphism to and from every object.
+- atom: cat.biproduct.comparison.proof
+  capability: apply
+  reason: Its step 1 says that a composite with a zero morphism is zero. Steps 1, 2 and 4 use this.
 - atom: cat.cancel.epi
   capability: apply
   reason: Step 2 checks the definition for μ, and step 3 needs it to lift along μ.
@@ -65,3 +69,14 @@ relations:
   target: mod.resolution.start.proof
   reason: The same steps in the same order. That the augmentation is epic replaces that it is onto, and the universal property
     of the cokernel replaces the choice of a representative.
+lean:
+  path: lean/Arche/Lessons/Category/ResolutionStart.lean
+  declaration: Arche.Lessons.Category.ResolutionStart.start_abelian
+  scope: >-
+    The whole statement, in any abelian category, with independent universes for objects and morphisms and for any choice of
+    the kernels and cokernels. Kernel, Cokernel and ProjectiveObject are the definitions in the statement. Step 1 is source_zero
+    and section_exists, step 2 is augmentation_epi, and steps 3 to 5 are in this order in the proof of start_core, from which
+    start_abelian follows. start_core allows any morphism into Z(M) in place of b_M and any morphism out of Z(P) in place of
+    p_P. start_image is the case of the book, where the cokernel is that of the monomorphism from the image. That the two
+    cokernels agree is not claimed. That the truncated row is exact elsewhere is not certified. That a composite with a zero
+    morphism is zero is taken from the library.

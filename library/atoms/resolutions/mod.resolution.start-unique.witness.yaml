@@ -14,9 +14,9 @@ body: |-
 
   *Step 3: they differ.* $\alpha(1) = 1$ and $\beta(1) = -1$. So there are two lifts of the same $\varphi$, and the claim is false. $\blacksquare$
 
-  *A resolution by free modules.* Let $r \colon \mathbb Z \to \mathbb Z / 2\mathbb Z$ be reduction modulo $2$. By [[mod.tor.row]] with $m = 2$, the map $d_M^{-1}$ is injective, its image is $\ker r$, and $r$ is onto. Every element of $M^0$ is a cycle, and the boundaries are the kernel of $r$. So $r$ induces a linear isomorphism
+  *A resolution by free modules.* Let $r \colon \mathbb Z \to \mathbb Z / 2\mathbb Z$ be reduction modulo $2$. By [[mod.tor.row]] with $m = 2$, the map $d_M^{-1}$ is injective, its image is $\ker r$, and $r$ is onto. Every element of $M^0$ is a cycle, and the boundaries are the elements of $\ker r$. So $r(x)$ depends only on the class $[x]$, and $r$ induces a linear map
   $$\rho \colon H^0(M) \to \mathbb Z / 2\mathbb Z, \qquad \rho([x]) = r(x) .$$
-  It carries the projection of cycles onto classes to reduction modulo $2$. This is the identification used in $A = H^0(M) = \mathbb Z / 2\mathbb Z$ above. The homology of $M$ in degree $-1$ is zero, because $d_M^{-1}$ is injective. So $M$, continued by zero modules, is the free resolution of $\mathbb Z / 2\mathbb Z$ in [[mod.tor.row]].
+  It is injective, because $r(x) = 0$ says that $x$ is a boundary, that is, $[x] = 0$. It is onto because $r$ is. So $\rho$ is an isomorphism. It carries the projection of cycles onto classes to reduction modulo $2$. This is the identification used in $A = H^0(M) = \mathbb Z / 2\mathbb Z$ above. The homology of $M$ in degree $-1$ is zero, because $d_M^{-1}$ is injective. So $M$, continued by zero modules, is the free resolution of $\mathbb Z / 2\mathbb Z$ in [[mod.tor.row]].
 
   *Uniqueness up to homotopy is not touched.* Let $h \colon P^0 \to M^{-1}$ be $h(x) = x$. Step 2 says $\alpha - \beta = d_M^{-1} \circ h$. So the two lifts differ by a map of the kind a homotopy allows.
 source:
@@ -34,7 +34,8 @@ requires:
   reason: H⁰ of each row is formed from its cycles and boundaries.
 - atom: mod.kernel.quotient
   capability: apply
-  reason: Step 1 uses the module structure on H⁰(P) and H⁰(M) to see that φ is linear.
+  reason: Step 1 uses the module structure on H⁰(P) and H⁰(M) to see that φ is linear, and the remark on free modules uses
+    it for ρ.
 - atom: grp.cosets.coset-equality
   capability: apply
   reason: Step 2 uses that x and −x have the same class because their difference is a boundary.
@@ -64,5 +65,7 @@ lean:
     intProjective, step 2 is the equation for both maps, and step 3 is their values at 1. The declaration also
     contains the injectivity of doubling, the freeness of all six modules and the factorisation of α − β through
     h(x) = x. The companion start_unique_false is the negation of the claim for all data in the lowest universe,
-    which refutes it in general. That M is the resolution of mod.tor.row is the identification of H⁰(M) with the
-    residues modulo 2 and is not part of this declaration.
+    which refutes it in general. For the remark on free modules the declaration contains that d_M⁻¹ is the map of
+    mod.tor.row for m = 2, that its image is the kernel of reduction, that reduction is onto, the linear isomorphism ρ
+    with ρ([z]) = z modulo 2 for every cycle z, and that the kernel of d_M⁻¹ is zero. These come from
+    Arche.CyclicTor.row, and boundary_iff, residueMap and reduction build ρ from them.

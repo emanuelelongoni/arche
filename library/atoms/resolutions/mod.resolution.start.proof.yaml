@@ -69,11 +69,12 @@ steps:
   - lift
 lean:
   path: lean/Arche/Lessons/Modules/ResolutionStart.lean
-  declaration: Arche.Lessons.Modules.ResolutionStart.start
+  declaration: Arche.Lessons.Modules.ResolutionStart.start_projective
   scope: >-
     The full statement, for any ring and any modules, each in its own universe.
     Step 1 is cycles, π and augmentation with their evaluation lemmas. Step 2 is augmentation_surjective, which
     takes a class and then a representative. Steps 3, 4 and 5 are in the proof of start, in this order.
     Projectivity enters as the lifting condition of the definition atom, for test modules in the larger of the
-    universes of M⁰ and A. The lemma lift_between applies it in step 3 to a map between modules of different sizes.
-    The abelian-category form of the book is not certified.
+    universes of R and P⁰. start_projective passes by projective_resize to test modules in the larger of the universes
+    of M⁰ and A, and then applies start. The lemma lift_between uses this in step 3 for a map between modules of
+    different sizes. The form in an abelian category has its own statement, proof and certificate.

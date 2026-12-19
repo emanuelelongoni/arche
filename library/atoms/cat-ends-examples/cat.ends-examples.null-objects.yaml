@@ -1,0 +1,44 @@
+id: cat.ends-examples.null-objects
+kind: statement
+cluster: cat-ends-examples
+status: draft
+body: |-
+  **Theorem (three categories with a null object).**
+
+  1. *Pointed sets.* Let $(A, a)$ be an object of $\mathsf{Set}_\star$ ([[cat.examples.pointed-sets]]). The following are equivalent: $A$ has only the element $a$; $(A, a)$ is initial; $(A, a)$ is terminal.
+  2. *Relations.* In $\mathsf{Rel}$ ([[cat.examples.relations]]) the empty set is a null object. No other set is initial, and no other set is terminal. If $A$ and $B$ are both non-empty, there are at least two relations from $A$ to $B$.
+  3. *Partial functions.* In $\mathsf{Pfn}$ ([[cat.examples.partial-functions]]) the empty set is a null object. No other set is initial, and no other set is terminal.
+
+  *Compare with sets.* In $\mathsf{Set}$ the empty set is initial and not terminal, because a non-empty set has no function to $\varnothing$. Clauses 2 and 3 keep the same objects but allow more arrows. A partial function, or a relation, may leave every element without a partner. This supplies the missing arrow to $\varnothing$.
+
+  *The same pattern.* Groups belong here too. Their null objects are the groups with one element ([[cat.terminal.trivial-group]]).
+source:
+  path: library/evidence/smith-standard.md
+references:
+- cat.examples.pointed-sets
+- cat.examples.relations
+- cat.examples.partial-functions
+- cat.terminal.trivial-group
+annotations:
+  provenance:
+  - 'Written by Archē for #492.'
+requires:
+- atom: cat.terminal.null
+  capability: read
+  reason: "It defines null objects."
+- atom: cat.examples.pointed-sets
+  capability: read
+  reason: "The category in clause 1."
+- atom: cat.examples.relations
+  capability: read
+  reason: "The category in clause 2."
+- atom: cat.examples.partial-functions
+  capability: read
+  reason: "The category in clause 3."
+relations:
+- relation: illuminates
+  target: cat.terminal.null
+  reason: "The example there shows that a pointed set with one element is a null object. Here the converse is proved as well."
+- relation: contrasts-with
+  target: cat.cancel.empty
+  reason: "Among functions the empty set is initial and not terminal."

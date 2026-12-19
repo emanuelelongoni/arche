@@ -1,0 +1,33 @@
+id: cat.ends-examples.algebras
+kind: statement
+cluster: cat-ends-examples
+status: draft
+body: |-
+  **Theorem (the ends of rings and of Boolean algebras).** Rings have an identity element $1$, and a homomorphism of rings preserves sums, products *and* $1$. A homomorphism of Boolean algebras preserves $\wedge$, $\vee$, complements, $0$ and $1$ ([[cat.examples.rings-and-boolean-algebras]]).
+
+  1. $\mathbb{Z}$ is initial in $\mathsf{Ring}$. For a ring $R$ the only homomorphism $\mathbb{Z} \to R$ is $n \mapsto n \cdot 1_R$. The initial rings are exactly the rings isomorphic to $\mathbb{Z}$.
+  2. A ring is terminal in $\mathsf{Ring}$ if and only if it has exactly one element. In such a ring $1 = 0$.
+  3. The Boolean algebra $\lbrace 0, 1 \rbrace$ with two elements is initial in $\mathsf{Bool}$. The only homomorphism to $B$ sends $0$ to $0_B$ and $1$ to $1_B$. The initial Boolean algebras are exactly those with two elements.
+  4. A Boolean algebra is terminal in $\mathsf{Bool}$ if and only if it has exactly one element.
+
+  *The condition on $1$ matters.* Suppose that only sums and products had to be preserved. Then $n \mapsto 0$ would be a second arrow $\mathbb{Z} \to \mathbb{Z}$ beside the identity, and $\mathbb{Z}$ would not be initial. The ring $\lbrace 0 \rbrace$ would then be a null object, since the only additive map from it to a ring $R$ sends $0$ to $0$.
+
+  *Initial and terminal are far apart here.* If $1 = 0$ in $R$ and there is a homomorphism $R \to S$, then $1 = 0$ in $S$ too. So a ring with one element has arrows only to rings with one element, and $\mathsf{Ring}$ has no null object. The same holds for $\mathsf{Bool}$.
+source:
+  path: library/evidence/smith-standard.md
+references:
+- cat.examples.rings-and-boolean-algebras
+annotations:
+  provenance:
+  - 'Written by Archē for #492.'
+requires:
+- atom: cat.cancel.initial
+  capability: read
+  reason: "The words initial and terminal are defined there."
+- atom: cat.examples.rings-and-boolean-algebras
+  capability: read
+  reason: "It defines both categories and says that homomorphisms preserve 1."
+relations:
+- relation: contrasts-with
+  target: cat.terminal.trivial-group
+  reason: "For groups the object with one element is initial too. Preserving 1 prevents this for rings."

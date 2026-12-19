@@ -1,0 +1,64 @@
+id: cat.ends-examples.algebras.proof
+kind: proof
+cluster: cat-ends-examples
+status: draft
+body: |-
+  *Idea.* A homomorphism has no choice about $0$ and $1$. In $\mathbb{Z}$ every element is made from $1$ by adding and subtracting. In $\lbrace 0, 1 \rbrace$ there is nothing else. So the homomorphism is fixed. We then check that the forced function is a homomorphism.
+
+  *Step 1: at most one homomorphism $\mathbb{Z} \to R$.* A ring homomorphism $f \colon \mathbb{Z} \to R$ is a homomorphism of additive groups with $f(1) = 1_R$. A homomorphism of groups out of $\mathbb{Z}$ is fixed by its value at $1$, and here $f(n) = n \cdot 1_R$ ([[grp.free.pair-maps-out-of-z-and-z-squared]], case 1, written additively). This is the step that uses $f(1) = 1_R$.
+
+  *Step 2: $n \mapsto n \cdot 1_R$ is a homomorphism.* By the same result it preserves sums, and it sends $1$ to $1_R$. For products fix $b \in R$. By the distributive law $a \mapsto ab$ is a homomorphism of additive groups, so it preserves multiples, and $(m \cdot a) b = m \cdot (ab)$. Hence
+  $$(m \cdot 1_R)(n \cdot 1_R) = m \cdot \bigl(1_R\, (n \cdot 1_R)\bigr) = m \cdot (n \cdot 1_R) = (mn) \cdot 1_R .$$
+  So $\mathbb{Z}$ is initial.
+
+  *Step 3: the algebra $\lbrace 0, 1 \rbrace$.* A homomorphism $f \colon \lbrace 0, 1 \rbrace \to B$ must satisfy $f(0) = 0_B$ and $f(1) = 1_B$. So there is at most one. This function preserves meets, because in $B$
+  $$0 \wedge 0 = 0 \wedge 1 = 1 \wedge 0 = 0, \qquad 1 \wedge 1 = 1 .$$
+  It preserves joins by the same equations with $0$ and $1$ exchanged and $\vee$ for $\wedge$. It preserves complements, because $0' = 1$ and $1' = 0$ in $B$. So $\lbrace 0, 1 \rbrace$ is initial.
+
+  *Step 4: all initial objects.* Any two initial objects are isomorphic ([[cat.quotients.initial-iso]]), and a copy of an initial object is initial ([[cat.terminal.closed-under-iso]]). So the initial rings are the copies of $\mathbb{Z}$, and the initial Boolean algebras are the copies of $\lbrace 0, 1 \rbrace$. A copy of $\lbrace 0, 1 \rbrace$ has two elements. Conversely let $B$ have two elements. If $0_B = 1_B$, then $x = x \wedge 1 = x \wedge 0 = 0$ for every $x$, and $B$ would have one element. So $B = \lbrace 0_B, 1_B \rbrace$ with $0_B \ne 1_B$. The homomorphism of step 3 is then a bijection $\lbrace 0, 1 \rbrace \to B$. Its inverse also sends $0$ to $0$ and $1$ to $1$, so it is a homomorphism too, by step 3 with the two algebras exchanged. So $B$ is a copy.
+
+  *Step 5: one element is terminal.* Let $T$ be a ring, or a Boolean algebra, with one element. There is exactly one function $R \to T$. It preserves every operation, because any two elements of $T$ are equal. So $T$ is terminal.
+
+  *Step 6: terminal means one element.* Let $T$ be a terminal ring. There is a homomorphism from the ring $\lbrace 0 \rbrace$ to $T$. In $\lbrace 0 \rbrace$ we have $1 = 0$, and homomorphisms preserve $0$ and $1$, so $1 = 0$ in $T$. Then $x = x \cdot 1 = x \cdot 0 = 0$ for every $x \in T$. For a terminal Boolean algebra argue in the same way, with the one-element algebra and $x = x \wedge 1 = x \wedge 0 = 0$. $\blacksquare$
+source:
+  path: library/evidence/smith-standard.md
+references:
+- grp.free.pair-maps-out-of-z-and-z-squared
+- cat.quotients.initial-iso
+- cat.terminal.closed-under-iso
+proves: cat.ends-examples.algebras
+annotations:
+  provenance:
+  - 'Written by Archē for #492.'
+requires:
+- atom: cat.examples.rings-and-boolean-algebras
+  capability: apply
+  reason: "Homomorphisms preserve the operations, and 0 and 1."
+- atom: grp.free.pair-maps-out-of-z-and-z-squared
+  capability: apply
+  reason: "A homomorphism out of the integers is fixed by its value at 1, and every value is allowed."
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: "Multiplication by b on the right preserves multiples."
+- atom: grp.order.distributive-lattice
+  capability: apply
+  reason: "It gives 0′ = 1 and 1′ = 0 in a Boolean algebra."
+- atom: cat.quotients.initial-iso
+  capability: apply
+  reason: "Two initial objects are isomorphic."
+- atom: cat.terminal.closed-under-iso
+  capability: apply
+  reason: "A copy of an initial object is initial."
+steps:
+- id: forced
+  output: "A ring homomorphism from ℤ sends n to n · 1."
+- id: products
+  output: "This function preserves products, because multiples can be moved out of a product."
+- id: two-elements
+  output: "The function with 0 ↦ 0 and 1 ↦ 1 is the only homomorphism of Boolean algebras from {0, 1}."
+- id: copies
+  output: "The initial objects are the copies of ℤ and of {0, 1}."
+- id: one-element
+  output: "The only function to an algebra with one element is a homomorphism."
+- id: terminal
+  output: "An arrow from the algebra with one element forces 1 = 0, and then every element is 0."

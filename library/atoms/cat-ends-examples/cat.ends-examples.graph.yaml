@@ -1,0 +1,32 @@
+id: cat.ends-examples.graph
+kind: statement
+cluster: cat-ends-examples
+status: draft
+body: |-
+  **Theorem (the ends of the category of graphs).** Let $\mathsf{Graph}$ be the category of directed multigraphs ([[cat.graphs.category]]).
+
+  1. A graph is initial if and only if it has no vertices. Then it has no edges either. So there is exactly one initial graph, the empty one.
+  2. A graph is terminal if and only if it has exactly one vertex and exactly one edge. The edge is then a loop at that vertex.
+
+  *Two near misses.* A graph with one vertex and no edge is not terminal, because a graph with an edge has no homomorphism to it. A graph with one vertex and two loops is not terminal either, because a graph with one edge has two homomorphisms to it.
+source:
+  path: library/evidence/smith-standard.md
+references:
+- cat.graphs.category
+annotations:
+  provenance:
+  - 'Written by Archē for #492.'
+requires:
+- atom: cat.cancel.initial
+  capability: read
+  reason: "The words initial and terminal are defined there."
+- atom: cat.graphs.multigraph
+  capability: read
+  reason: "It defines graphs and their homomorphisms."
+- atom: cat.graphs.category
+  capability: read
+  reason: "The ends are taken in this category."
+relations:
+- relation: same-idea-as
+  target: cat.ends-examples.structured-sets
+  reason: "Again the empty structure is initial. A terminal graph needs one vertex and also one edge, because a graph has two underlying sets."

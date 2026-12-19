@@ -1,0 +1,53 @@
+id: cat.ends-examples.structured-sets
+kind: statement
+cluster: cat-ends-examples
+status: draft
+body: |-
+  **Theorem (ordered sets, spaces and sets with an idempotent).** Let $\mathcal{K}$ be one of these four categories:
+
+  - $\mathsf{Preord}$ or $\mathsf{Pos}$, preordered or partially ordered sets with monotone maps ([[cat.examples.orders]]);
+  - $\mathsf{Top}$, topological spaces with continuous maps;
+  - $\mathsf{M}_2$, sets with an idempotent and the maps that commute with the idempotents ([[cat.graphs.idempotent-set]]).
+
+  Let $K$ be an object of $\mathcal{K}$.
+
+  1. $K$ is initial if and only if its underlying set is empty.
+  2. $K$ is terminal if and only if its underlying set has exactly one element.
+
+  So the answer is the same as for sets ([[cat.cancel.empty]], [[cat.cancel.singleton]]). The structure leaves no choice. The empty set carries the empty relation, the topology $\lbrace \varnothing \rbrace$ and the empty function. The set $\lbrace a \rbrace$ carries the order $a \preccurlyeq a$, the topology $\lbrace \varnothing, \lbrace a \rbrace \rbrace$ and the idempotent $a \mapsto a$. So each of the four categories has exactly one initial object, and one terminal object for each choice of the single element.
+
+  *Not every kind of structure behaves so.* A group is never empty, and the groups with one element are initial as well as terminal ([[cat.terminal.trivial-group]]).
+source:
+  path: library/evidence/smith-standard.md
+references:
+- cat.examples.orders
+- cat.graphs.idempotent-set
+- cat.cancel.empty
+- cat.cancel.singleton
+- cat.terminal.trivial-group
+annotations:
+  provenance:
+  - 'Written by Archē for #492.'
+requires:
+- atom: cat.cancel.initial
+  capability: read
+  reason: "The words initial and terminal are defined there."
+- atom: cat.examples.orders
+  capability: read
+  reason: "It gives the categories of preordered and of partially ordered sets."
+- atom: top.limits.continuity
+  capability: read
+  reason: "It defines topologies and continuous functions."
+- atom: cat.graphs.idempotent-set
+  capability: read
+  reason: "It defines the category of sets with an idempotent."
+relations:
+- relation: illuminates
+  target: cat.cancel.empty
+  reason: "The same object, now with a structure, is initial in four more categories."
+- relation: illuminates
+  target: cat.cancel.singleton
+  reason: "The same sets, now with a structure, are terminal in four more categories."
+- relation: illuminates
+  target: cat.internal.spaces
+  reason: "That atom uses that the one-point space is terminal. Here it is also shown that no space with another number of points is."

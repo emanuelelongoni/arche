@@ -1,0 +1,36 @@
+id: cat.equaliser-examples.spaces
+kind: statement
+cluster: cat-equaliser-examples
+status: draft
+body: |-
+  **Theorem (equalisers of topological spaces).** Let $f, g \colon X \to Y$ be continuous maps. Let $E = \lbrace x \in X : f(x) = g(x) \rbrace$, with inclusion $i \colon E \to X$. Give $E$ the *subspace topology*: a subset of $E$ is open exactly when it has the form $U \cap E$ with $U$ open in $X$.
+
+  Then $i$ is continuous, and $(E, i)$ is an equaliser of $f$ and $g$ in the category $\mathsf{Top}$ of topological spaces and continuous maps. So this category has all equalisers.
+
+  The points are those of the equaliser in the category of sets ([[cat.forks.equaliser]]). Only the topology is new.
+
+  *Example.* Let $f, g \colon \mathbb{R} \to \mathbb{R}$ be $f(x) = x$ and $g(x) = \lvert x \rvert$. Then $E$ is the half-line of all $x \ge 0$. The set of all $x$ with $0 \le x < 1$ is open in $E$, because it is $U \cap E$ for the open interval $U$ from $-1$ to $1$. It is not open in $\mathbb{R}$.
+source:
+  path: library/evidence/smith-standard.md
+references:
+- cat.forks.equaliser
+annotations:
+  provenance:
+  - 'Written by Archē for #503.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: "It defines forks and equalisers in any category."
+- atom: cat.equalisers.all
+  capability: read
+  reason: "The theorem concludes that a category has all equalisers."
+- atom: top.limits.continuity
+  capability: read
+  reason: "It defines topologies and continuous maps."
+relations:
+- relation: same-idea-as
+  target: top.limits.pullback.factor
+  reason: "There the subspace is cut out of a product by the equation f(x) = g(y)."
+- relation: contrasts-with
+  target: cat.coequalisers.spaces
+  reason: "There the topology on a quotient has as many open sets as the projection allows. Here it has as few as the inclusion allows."

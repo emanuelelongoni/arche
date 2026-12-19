@@ -1,0 +1,31 @@
+id: cat.ends-examples.arrow-category
+kind: statement
+cluster: cat-ends-examples
+status: draft
+body: |-
+  **Theorem (the ends of an arrow category).** Let $C$ be a category and $f \colon X \to Y$ an arrow of $C$, regarded as an object of the arrow category $C^{\to}$ ([[cat.slices.arrow-category]]).
+
+  1. If $X$ and $Y$ are initial in $C$, then $f$ is initial in $C^{\to}$. In particular, if $0$ is initial in $C$, then $1_0$ is initial in $C^{\to}$.
+  2. If $X$ and $Y$ are terminal in $C$, then $f$ is terminal in $C^{\to}$. In particular, if $1$ is terminal in $C$, then $1_1$ is terminal in $C^{\to}$.
+  3. Conversely, if $f$ is initial in $C^{\to}$, then $X$ and $Y$ are initial in $C$. If $f$ is terminal in $C^{\to}$, then $X$ and $Y$ are terminal in $C$. So $C^{\to}$ has an initial object if and only if $C$ has one, and the same holds for terminal objects.
+  4. In $\mathsf{Set}^{\to}$ there is exactly one initial object, the identity function $1_\varnothing$ of the empty set. The terminal objects are the functions from a one-element set to a one-element set.
+
+  *One empty set is not enough.* The function $\varnothing \to \lbrace \star \rbrace$ is not initial in $\mathsf{Set}^{\to}$. It has two arrows to the function $\varnothing \to \lbrace 0, 1 \rbrace$, one for each value at $\star$.
+source:
+  path: library/evidence/smith-standard.md
+references:
+- cat.slices.arrow-category
+annotations:
+  provenance:
+  - 'Written by Archē for #492.'
+requires:
+- atom: cat.cancel.initial
+  capability: read
+  reason: "The words initial and terminal are defined there."
+- atom: cat.slices.arrow-category
+  capability: read
+  reason: "It defines the arrow category and its commuting squares."
+relations:
+- relation: generalises
+  target: cat.receipts.terminal
+  reason: "That atom treats the terminal object in the arrow category of sets."

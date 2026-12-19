@@ -1,0 +1,39 @@
+id: cat.equaliser-examples.arrow-kernel
+kind: definition
+cluster: cat-equaliser-examples
+status: draft
+body: |-
+  **Definition (zero arrow and kernel in a category with a null object).** Let $C$ be a category with a null object $O$ ([[cat.terminal.null]]). For objects $X$ and $Y$ the *zero arrow* $0_{XY} \colon X \to Y$ is the composite $X \to O \to Y$ of the only arrow to $O$ and the only arrow from $O$.
+
+  A *kernel* of an arrow $f \colon X \to Y$ is an equaliser of $f$ and $0_{XY}$.
+
+  *The choice of $O$ does not matter.* Let $O'$ be another null object and $t \colon O \to O'$ the only arrow. Then $X \to O \xrightarrow{t} O'$ is the only arrow $X \to O'$, and $O \xrightarrow{t} O' \to Y$ is the only arrow $O \to Y$. So $X \to O \to Y$ and $X \to O' \to Y$ are both equal to $X \to O \xrightarrow{t} O' \to Y$.
+
+  *The definition without equalisers.* For every $k \colon W \to X$ we have $0_{XY} \circ k = 0_{WY}$, because $W \to X \to O$ is the only arrow $W \to O$. So $k$ is a fork on $f$ and $0_{XY}$ exactly when $f \circ k = 0_{WY}$. Hence a kernel of $f$ is an arrow $k \colon K \to X$ with $f \circ k = 0_{KY}$ such that every $t \colon W \to X$ with $f \circ t = 0_{WY}$ has the form $t = k \circ u$ for exactly one $u \colon W \to K$.
+
+  *Example.* In pointed sets ([[cat.examples.pointed-sets]]) the zero arrow from $(A, a)$ to $(B, b)$ has the value $b$ everywhere. A kernel of $f$ is $K = \lbrace x \in A : f(x) = b \rbrace$ with base point $a$ and its inclusion. If $f \circ t$ has the value $b$ everywhere, then all values of $t$ lie in $K$, and this gives the only $u$. For groups see [[cat.equaliser-examples.kernel]].
+
+  An arrow may have no kernel. The definition only says what a kernel is.
+source:
+  path: library/evidence/smith-standard.md
+references:
+- cat.terminal.null
+- cat.examples.pointed-sets
+- cat.equaliser-examples.kernel
+annotations:
+  provenance:
+  - 'Written by Archē for #503.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: "It defines forks and equalisers in any category."
+- atom: cat.terminal.null
+  capability: read
+  reason: "Zero arrows pass through a null object."
+- atom: cat.examples.pointed-sets
+  capability: apply
+  reason: "The example takes place in this category."
+relations:
+- relation: illuminates
+  target: mod.resolution.start-abelian
+  reason: "The kernels defined there, in an abelian category, satisfy the same condition. There the zero arrows are given by the addition, and here by a null object."

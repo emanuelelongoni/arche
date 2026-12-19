@@ -1,0 +1,19 @@
+id: mod.resolution.start-unique
+kind: refuted-claim
+cluster: resolutions
+status: draft
+body: |-
+  **False: "in the situation of [[mod.resolution.start]], there is only one linear map $\alpha^0 \colon P^0 \to \ker d_M^0$ with $\mu \circ \alpha^0 = \varphi \circ \pi$."**
+
+  *Why it is tempting.* Aluffi's lemma adds to the existence of the lifts that they are unique up to homotopy. The last three words are easily lost.
+
+  *What is missing.* The equation fixes only the class $[\alpha^0(x)]$. The cycle $\alpha^0(x)$ itself may be changed by a boundary. The claim stays false if $M$ is a resolution of $A$ and all modules in both complexes are free.
+source:
+  path: library/sources/A.p650-653.lemma-6-3.json
+  part: start-unique
+references:
+- A.p650-653.lemma-6-3.uniqueness
+requires:
+- atom: mod.resolution.start
+  capability: read
+  reason: The claim is about the data and the equation of that statement.

@@ -29,13 +29,24 @@ body: |-
   $$w(\nu(0)) = w(z(\ast)) = j(\ast), \qquad w(\nu(n+1)) = w(s(\nu(n))) = k(w(\nu(n))).$$
   So $w \circ \nu$ satisfies the two clauses that determine $r$, and $w \circ \nu = r$. Therefore $w(x) = w(\nu(c(x))) = r(c(x)) = u(x)$ for every $x \in N$. Hence $(N, z, s)$ is a natural numbers object. $\blacksquare$
 
-  *Where the facts about $N$ enter.* That the sets $\nu(n)$ are all different is used to define $c$, and so to obtain $u$. That $N$ has no other elements is used twice: it makes $c$ defined on all of $N$, and in step 5 it lets the values at the $\nu(n)$ determine $w$. The axiom of foundation is used once, to say that no set is an element of itself.
+  *Where the facts about $N$ enter.* That the sets $\nu(n)$ are all different is used to define $c$, and so to obtain $u$. That $N$ has no other elements is used twice: it makes $c$ defined on all of $N$, and in step 5 it lets the values at the $\nu(n)$ determine $w$. The axiom of foundation is used once, to say that no set is an element of itself. We take it as background, with the other usual axioms for sets.
 
   *Small targets.* If $Y$ is empty there is no arrow $1 \to Y$, so there is no sequence object on $Y$ and nothing to prove. If $Y$ has one element, $u$ is the constant function.
 source:
   path: library/sources/S.p242-245.nno.json
   part: x.set-coding.solution
 solves: x.cat.recursion.set-coding
+lean:
+  path: lean/Arche/Lessons/Category/NaturalNumbersObject.lean
+  declaration: Arche.Lessons.Category.NaturalNumbersObject.coded_naturals
+  scope: The elements of the set omega of ZFSet, with start ∅ and step x ↦ x ∪ {x}, receive exactly one arrow
+    w to every (Y, j, k) with z ≫ w = j and s ≫ w = w ≫ k. The theorem listed says that the members of omega
+    are exactly the ν(n). The theorem read is step 1 and ordinary is step 2. In step 3, number_zero and number_succ
+    are the first display, earlier_mem and code_injective exclude repetitions, index_number and number_index
+    are the two compositions of ν and c, and index_zero and index_succ are the second display. The theorem
+    recursion is steps 4 and 5 at elements. Self-membership is excluded by ZFSet.mem_irrefl from Mathlib. The
+    last paragraph is empty_target and one_point_target. The elements of ZFSet.{u} form a type in universe
+    u+1, so coded_naturals takes targets Y in that universe, while recursion allows a target in any universe.
 references:
 - arche.recursion.set-coding.answer
 requires:

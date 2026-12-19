@@ -11,7 +11,7 @@ body: |-
   $$\langle r, u_j \rangle = \langle v, u_j \rangle - \sum_{i=1}^{k} c_i \langle u_i, u_j \rangle.$$
   For $i \ne j$ the bracket $\langle u_i, u_j \rangle$ is $0$, so only the term $i = j$ survives. It equals $c_j \langle u_j, u_j \rangle = \langle v, u_j \rangle$. Hence $\langle r, u_j \rangle = 0$.
 
-  *Step 2: pass to all of $W$.* A vector $w \in W$ is a combination $\sum_j b_j u_j$. Scalars leave the second slot conjugated, so $\langle r, w \rangle = \sum_j \overline{b_j} \langle r, u_j \rangle = 0$. And $p$ is itself a combination of the $u_i$, so $p \in W$. This proves part 1.
+  *Step 2: pass to all of $W$.* A vector $w \in W$ is a finite combination $w = \sum_{j=1}^{k} b_j u_j$. The second slot is additive, and scalars leave it conjugated. So $\langle r, w \rangle = \sum_{j=1}^{k} \overline{b_j} \langle r, u_j \rangle$, and every term is $0$ by step 1. And $p$ is itself a combination of the $u_i$, so $p \in W$. This proves part 1.
 
   *Step 3: when is $r$ zero?* This is the decisive step. If $r = 0$, then $v = p \in W$. Conversely, if $v \in W$, then $r = v - p \in W$. By step 2 the vector $r$ is orthogonal to every vector of $W$, hence to itself. So $\langle r, r \rangle = 0$ and $r = 0$. This proves part 2.
 
@@ -21,7 +21,7 @@ body: |-
 
   *Step 6: normalise.* Let $x \ne 0$ and $t = 1 / \lVert x \rVert$. This is a positive real number, so conjugation does not change it. Therefore
   $$\langle tx, tx \rangle = t^2 \langle x, x \rangle = t^2 \lVert x \rVert^2 = 1,$$
-  and $tx$ has length $1$. For $x = u_i$ we get $\langle v, e_i \rangle e_i = t^2 \langle v, u_i \rangle u_i = c_i u_i$, because $t^2 = 1 / \langle u_i, u_i \rangle$. Summing over $i$ gives the formula for $p$. For $i \ne j$ the bracket $\langle e_i, e_j \rangle$ is a multiple of $\langle u_i, u_j \rangle = 0$. This proves part 5. For $x = r \ne 0$ we get $\langle e, w \rangle = t \langle r, w \rangle = 0$ for every $w \in W$. Also $e = tr$ and $r = t^{-1} e$, so replacing $r$ by $e$ does not change the span in part 3. This proves part 6. $\blacksquare$
+  and $tx$ has length $1$. For $x = u_i$ we get $\langle v, e_i \rangle e_i = t^2 \langle v, u_i \rangle u_i = c_i u_i$, because $t^2 = 1 / \langle u_i, u_i \rangle$. Summing over $i$ gives the formula for $p$. For $i \ne j$ the bracket $\langle e_i, e_j \rangle$ is a multiple of $\langle u_i, u_j \rangle = 0$. Each $e_i$ is a multiple of $u_i$, and $u_i = \lVert u_i \rVert e_i$ is a multiple of $e_i$, so the $e_i$ span $W$ too. This proves part 5. For $x = r \ne 0$ we get $\langle e, w \rangle = t \langle r, w \rangle = 0$ for every $w \in W$. Also $e = tr$ and $r = t^{-1} e$, so replacing $r$ by $e$ does not change the span in part 3. This proves part 6. $\blacksquare$
 
   *Where the hypotheses enter.* Nonzero $u_i$ make the coefficients defined, and can be normalised in step 6. Their mutual orthogonality leaves a single term in step 1. In steps 5 and 6 it is only carried over to the enlarged and the normalised lists. The equality of the two earlier spans is used in steps 4 and 5. Independence is used only in step 5. Without it parts 1 to 3 still hold, and $r = 0$ is possible. It then has no normalisation, which is why part 6 assumes $r \ne 0$. The space $V$ need not be finite-dimensional or complete, since every sum here is finite.
 source:
@@ -57,9 +57,9 @@ lean:
     finite dimension. It assumes exactly that the earlier directions are nonzero, mutually orthogonal
     and span the same subspace as the earlier vectors. Independence is an antecedent of part 4 alone and
     r ≠ 0 of part 6 alone. Mathlib is linear in the second slot, so ⟨x, y⟩ is inner K y x. The haves
-    one, all, zero, spans, independent and normalise are the six steps in order, with span induction in
-    place of the written combination in all. The closing remark on the reversed bracket is not part of
-    the theorem. One step is certified, not the whole recursion.
+    one, all, zero, spans, independent and normalise are the six steps in order. In all, a member of W is
+    written as a finite combination of the earlier directions and the bracket is expanded term by term. The closing
+    remark on the reversed bracket is not part of the theorem. One step is certified, not the whole recursion.
 steps:
 - id: one
   output: ⟨r, uⱼ⟩ = 0 for every j, because only the term i = j of the sum survives.
@@ -82,8 +82,8 @@ steps:
   - one
   - zero
 - id: normalise
-  output: Dividing a nonzero vector by its length gives length 1 and changes neither the projection p, nor
-    orthogonality to W, nor the enlarged span.
+  output: Dividing a nonzero vector by its length gives length 1 and changes neither the span W, nor the projection
+    p, nor orthogonality to W, nor the enlarged span.
   after:
   - all
   - spans

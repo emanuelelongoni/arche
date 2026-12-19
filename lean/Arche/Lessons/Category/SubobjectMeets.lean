@@ -1,4 +1,5 @@
 import Mathlib.CategoryTheory.Category.Basic
+import Mathlib.CategoryTheory.Types.Basic
 
 /-!
 For cat.receipts.meet and cat.receipts.meet-classes, Lean's `a ≫ f` is the prose `f ∘ a`.
@@ -142,6 +143,13 @@ def Sub.Le : Sub X → Sub X → Prop :=
 /-- cat.receipts.meet-classes.proof, step 1. Test on any representatives. -/
 theorem cls_le (a b : Monic X) : Sub.Le (cls a) (cls b) ↔ a.Le b := Iff.rfl
 
+/-- cat.receipts.meet-classes.proof, step 1. Mutual factorisation identifies classes. -/
+theorem cls_antisymm {a b : Sub X} (ab : Sub.Le a b) (ba : Sub.Le b a) : a = b := by
+  -- Choose representatives and use the defining equivalence.
+  obtain ⟨r, rfl⟩ := Quotient.exists_rep a
+  obtain ⟨s, rfl⟩ := Quotient.exists_rep b
+  exact Quotient.sound ⟨ab, ba⟩
+
 /-- cat.receipts.meet-classes.proof, step 2. Package the monic from cat.receipts.meet. -/
 def diagonal (r s : Monic X) {p : P ⟶ r.source} {q : P ⟶ s.source}
     (h : IsPull r.arrow s.arrow p q) : Monic X :=
@@ -270,5 +278,15 @@ theorem meet_classes (X : C) :
     obtain ⟨r, s, _, _, _, h, rfl, rfl, e⟩ := operation_value all op law a b
     rw [e]
     exact cls_meet h
+
+universe w
+
+/-- cat.receipts.meet.proof, last paragraph. Disjoint images give an empty vertex. -/
+theorem meet_disjoint {R S X P : Type w} {r : R ⟶ X} {s : S ⟶ X}
+    {p : P ⟶ R} {q : P ⟶ S} (_hr : Function.Injective r) (_hs : Function.Injective s)
+    (disjoint : ∀ a b, r a ≠ s b) (h : IsPull r s p q) : IsEmpty P := by
+  -- Any point gives a common image value.
+  refine ⟨fun x => disjoint (p x) (q x) ?_⟩
+  exact congrArg (fun t : P ⟶ X => t x) h.comm
 
 end Arche.Lessons.Category.SubobjectMeets

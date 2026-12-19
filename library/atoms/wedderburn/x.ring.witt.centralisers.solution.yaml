@@ -49,7 +49,8 @@ steps:
   inputs:
   - ring.witt.centraliser-subring
 - id: count
-  output: Coordinates over C give |Z(x)| = q^d, with d ≥ 1 from 1 ≠ 0 and d ≤ n from Z(x) ⊆ R.
+  output: Coordinates over C give |Z(x)| = q^d, where d is the dimension of Z(x) over C, with d ≥ 1 from 1 ≠ 0
+    and d ≤ n from Z(x) ⊆ R.
   after:
   - subspace
   inputs:
@@ -71,9 +72,10 @@ lean:
   path: lean/Arche/Lessons/Rings/WittClasses.lean
   declaration: Arche.Witt.wittCentralisers
   scope: >-
-    For the ring and centre C of the first part, |R| = |C|ⁿ and any x, zero included, gives d with
-    0 < d ≤ n and the subgroup of exactly the units commuting with x, of order |C|ᵈ − 1. The have
-    subspace is step 1. The haves count and bound are step 2, where subringCount lets C act by left
-    multiplication and counts coordinates. The have group is step 3, with the inverse from
+    For the ring and centre C of the first part, |R| = |C|ⁿ and any x, zero included, gives d with 0 < d
+    ≤ n, the C-subspace Z of exactly the r with xr = rx, whose finrank over C is d and whose order is
+    |C|ᵈ, and the subgroup of exactly the units commuting with x, of order |C|ᵈ − 1. Step 1 is the have
+    subspace together with W, which is closed under C because C lies in the subring Z. Step 2 is the
+    count of subringCount for W and the have bound. The have group is step 3, with the inverse from
     Arche.Witt.centraliserInverse. The have remove_zero is step 4, an explicit bijection of these units
     with the nonzero elements of the ring centraliser in countRestrictedUnits.

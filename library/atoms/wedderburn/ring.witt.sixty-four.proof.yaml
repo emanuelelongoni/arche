@@ -7,11 +7,11 @@ body: |-
 
   Let $R$ be a division ring with $64$ elements.
 
-  *Step 1: nine commuting units.* The unit group $R^\times$ has $63 = 3^2 \cdot 7$ elements. By Sylow's theorem it has a subgroup $G$ of order $9$, which is abelian because $9$ is the square of a prime. The details are in [[x.ring.witt.sixty-four.sylow.solution]].
+  *Step 1: nine commuting units.* The unit group $R^\times$ has $63 = 3^2 \cdot 7$ elements. Since $9$ is a power of a prime and divides $63$, there is a subgroup $G$ of order $9$, which is abelian because $9$ is the square of a prime. The details are in [[x.ring.witt.sixty-four.sylow.solution]].
 
   *Step 2: a division subring $D \supseteq G$ is $R$.* This is the step that carries the argument. By Lagrange's theorem for $(R,+)$, the order of $D$ divides $64$. It is at least $10$, since $D$ contains $G$ and $0$. So it is $16$, $32$ or $64$. The nonzero elements of $D$ form a group of order $\lvert D \rvert - 1$ that contains $G$ as a subgroup, so $9$ divides $\lvert D \rvert - 1$. Of $15$, $31$ and $63$ only $63$ is a multiple of $9$. Hence $\lvert D \rvert = 64$ and $D = R$. The details are in [[x.ring.witt.sixty-four.unique.solution]].
 
-  *Step 3: $G$ is central.* Let $Z$ be the set of elements of $R$ that commute with every element of $G$. It is a division subring, because the inverse of an element that commutes with $g$ also commutes with $g$. It contains $G$, because $G$ is abelian. The details are in [[x.ring.witt.sixty-four.centraliser.solution]]. By step 2, $Z = R$, so each element of $G$ commutes with all of $R$.
+  *Step 3: $G$ is central.* Let $Z$ be the set of elements of $R$ that commute with every element of $G$. It is the intersection of the centralisers of the elements of $G$, each of which is a subring, so $Z$ is a subring. It is a division subring, because the inverse of an element that commutes with $g$ also commutes with $g$. It contains $G$, because $G$ is abelian. The details are in [[x.ring.witt.sixty-four.centraliser.solution]]. By step 2, $Z = R$, so each element of $G$ commutes with all of $R$.
 
   *Step 4: $R$ is its own centre.* The centre $C$ of $R$ is a subring by [[ring.witt.centre-subring]], and it is a field by [[ring.witt.centre-field]], since $0 \ne 1$ in $R$. So $C$ is a division subring, and it contains $G$ by step 3. By step 2, $C = R$. Hence $R$ is commutative. $\blacksquare$
 

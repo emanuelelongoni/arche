@@ -67,7 +67,10 @@ show by two categories that limits and exponentials do not give each other.
   (<https://plato.stanford.edu/entries/structuralism-mathematics/>).
 * The typed lambda calculus: S. Abramsky and N. Tzevelekos, *Introduction to
   Categories and Categorical Logic*, Sections 1.6.3 to 1.6.6
-  (<https://arxiv.org/abs/1102.1313>).
+  (<https://arxiv.org/abs/1102.1313>). For the exact correspondence with
+  Cartesian closed categories: J. C. Baez and M. Stay, *Physics, Topology, Logic
+  and Computation: A Rosetta Stone*, Section 4.2, which reports the theorem of
+  Lambek and Scott (<https://arxiv.org/abs/0903.0340>).
 * The products of graphs: W. Imrich, slides of a talk at Bled, 2011
   (<https://www.tbi.univie.ac.at/Bled/Slides11/imrich.pdf>), for the
   definitions and the pictures, and Wikipedia, *Tensor product of graphs*

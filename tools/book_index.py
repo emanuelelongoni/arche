@@ -53,6 +53,11 @@ def order(key):
     return int(key) if key.isdigit() else 1000 + ord(key)
 
 
+def numbered_through(edition):
+    """Whether the numbers run through the whole book, not chapter by chapter."""
+    return edition.get("numbering") == "book"
+
+
 def chapters(book):
     """Every chapter record of one book, in the order of the book."""
     paths = [p for p in book.glob("chapter-*.json")]
@@ -106,8 +111,8 @@ def errors(book, known, maps):
                 yield f"{unit}: entered twice"
             seen.add(unit)
             ids.add(unit)
-            # Where the numbers run through the whole book, expected says which chapter prints a label.
-            whole = edition.get("numbering") == "book"
+            # Where the numbers run through, expected says which chapter prints a label.
+            whole = numbered_through(edition)
             if not unit.startswith(tuple(f"{code}.{letter}" + ("" if whole and letter != "n" else f"{key}.")
                                          for letter in KINDS[entry["kind"]])):
                 yield f"{unit}: the name does not fit chapter {key} and kind {entry['kind']}"
@@ -209,7 +214,7 @@ def label(edition, entry):
     """RG.x5.11.a -> Exercise 5.11(a); a clause or an unnumbered unit has words instead."""
     code, names = edition["code"], NAMES | edition.get("names", {})
     letter, rest = entry["id"][len(code) + 1], entry["id"][len(code) + 2:].split(".")
-    if edition.get("numbering") == "book":
+    if numbered_through(edition):
         # S.t16.2.epi -> Theorem 16(2), epi; S.d3-star -> Definition 3*; S.n21.1.notation -> §21.1, notation
         if letter == "n":
             return f"§{rest[0]}.{rest[1]}, {' '.join(rest[2:]).replace('-', ' ')}"

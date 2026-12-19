@@ -151,3 +151,19 @@ the transpose of the characteristic arrow gives a pullback square. It does not
 show that no other arrow does. If f gives a pullback square, then pasting shows
 that ev ∘ (f × 1) is the characteristic arrow, so f is its transpose. This is
 the first half of step 2 of our proof.
+
+## Lean certificates
+
+Every proof, solution and witness written for this page has a `lean:` block with
+its declaration and scope. The files are in `lean/Arche/Lessons/Category/`.
+
+| Ticket | Files |
+| --- | --- |
+| #520 | [Classifiers.lean](../../lean/Arche/Lessons/Category/Classifiers.lean) |
+| #521 | [TruthValues.lean](../../lean/Arche/Lessons/Category/TruthValues.lean) |
+| #522 | [ClassifierExamples.lean](../../lean/Arche/Lessons/Category/ClassifierExamples.lean) |
+| #523 | [NoClassifier.lean](../../lean/Arche/Lessons/Category/NoClassifier.lean) |
+| #524 | [PowerObjects.lean](../../lean/Arche/Lessons/Category/PowerObjects.lean) |
+
+The declarations use no axioms beyond `propext`, `Classical.choice` and
+`Quot.sound`.

@@ -133,3 +133,18 @@ Where our argument differs from the book:
   serves for both examples on PDF 110.
 * The caution about groups without a pairing scheme is words in the book. We
   add a category of groups in which one product does not exist.
+
+## Lean certificates
+
+Every proof, solution and witness written for this page has a `lean:` block with
+its declaration and scope. The files are in `lean/Arche/Lessons/Category/`.
+
+| Ticket | Files |
+| --- | --- |
+| #488 | [PairingSchemes.lean](../../lean/Arche/Lessons/Category/PairingSchemes.lean) and, for `cat.forks.scheme-group`, [GroupObjects.lean](../../lean/Arche/Lessons/Category/GroupObjects.lean) |
+| #494 | [ProductArrows.lean](../../lean/Arche/Lessons/Category/ProductArrows.lean) |
+| #497 | [FamilyProducts.lean](../../lean/Arche/Lessons/Category/FamilyProducts.lean) |
+| #501 | [GroupObjects.lean](../../lean/Arche/Lessons/Category/GroupObjects.lean) |
+
+The declarations use no axioms beyond `propext`, `Classical.choice` and
+`Quot.sound`.

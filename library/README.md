@@ -19,7 +19,7 @@ The [concrete group counterexample catalogue](atoms/zoo/grp.zoo.counterexamples.
 
 For a book exercise, [trace the prompt, supplied answer and proposed repair](sources/README.md). Run `python3 tools/source.py F.x11.19` or enter a draft successor ID to find its appearances.
 
-To see how much of Roman's *Group Theory* the atoms hold, and where, open the [book index](index/RG/README.md). It covers every result, example, exercise and printed answer, and lists what is missing. The same command follows it: `python3 tools/source.py RG.x5.11`.
+To see how much of Roman's *Group Theory* the atoms hold, and where, open the [book index](index/RG/README.md). It covers every result, example, exercise and printed answer, and lists what is missing. The same command follows it: `python3 tools/source.py RG.x5.11`. The [index of Smith](index/S/README.md) does the same for Chapters 1 to 26 of Smith's *Introducing Category Theory*, for example `python3 tools/source.py S.t64`.
 
 ## Worked paths through the data
 

@@ -70,3 +70,16 @@ Where our argument differs from the book:
   category.
 * For sets with an idempotent the book says that the idempotent must map the
   agreement set into itself if its cube of maps is to commute (PDF 161). This is right, because the faces of the cube on the right say that both maps commute with the idempotents. The book does not write out the equations. Step 1 of our proof does, for every element of the set.
+
+## Lean certificates
+
+Every proof, solution and witness written for this page has a `lean:` block with
+its declaration and scope. The files are in `lean/Arche/Lessons/Category/`.
+
+| Ticket | Files |
+| --- | --- |
+| #492 | [EndsExamples.lean](../../lean/Arche/Lessons/Category/EndsExamples.lean) |
+| #503 | [EqualiserExamples.lean](../../lean/Arche/Lessons/Category/EqualiserExamples.lean) |
+
+The declarations use no axioms beyond `propext`, `Classical.choice` and
+`Quot.sound`.

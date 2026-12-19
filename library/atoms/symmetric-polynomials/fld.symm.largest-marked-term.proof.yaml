@@ -41,9 +41,11 @@ lean:
   declaration: Arche.SymmetricLeading.largest_marked_term
   scope: |-
     The existence and uniqueness of m, both parts, and p(s₁, …, sₙ) ≠ 0 for every nonzero p, then the
-    algebraic independence of s₁, …, sₙ, for every commutative ring and every n. Step 1 is injective, step 2
-    is choose, step 3 is below, step 4 is sum with atMark and maximal, and step 5 is conclude and the final
-    lines.
+    algebraic independence of s₁, …, sₙ, for every commutative ring and every n. Here substitute is
+    p(s₁, …, sₙ), and m is unique among the exponents with c_m ≠ 0 whose marked exponent all the others
+    precede. Step 1 is injective, step 2 is choose, step 3 is below, step 4 is sum with atMark and maximal,
+    and step 5 is conclude and the final lines. Mathlib's esymmAlgHom_fin_injective, which would give the
+    independence outright, is not used.
 steps:
 - id: injective
   output: T(e) determines e.

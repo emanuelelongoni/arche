@@ -489,10 +489,11 @@ theorem marked_term_cancels :
 
 /-- fld.symm.largest-marked-term, including algebraic independence. -/
 theorem largest_marked_term (R : Type u) [CommRing R] (n : ℕ) :
-    (∀ p : MvPolynomial (Fin n) R, p ≠ 0 → ∃! e : Fin n →₀ ℕ, p.coeff e ≠ 0 ∧
-      (∀ f, p.coeff f ≠ 0 → f = e ∨ Before (tail f) (tail e)) ∧
-      (substitute R p).coeff (tail e) = p.coeff e ∧
-      (∀ a, (substitute R p).coeff a ≠ 0 → a = tail e ∨ Before a (tail e)) ∧
+    (∀ p : MvPolynomial (Fin n) R, p ≠ 0 → ∃ m : Fin n →₀ ℕ, p.coeff m ≠ 0 ∧
+      (∀ f, p.coeff f ≠ 0 → f = m ∨ Before (tail f) (tail m)) ∧
+      (∀ e, p.coeff e ≠ 0 → (∀ f, p.coeff f ≠ 0 → f = e ∨ Before (tail f) (tail e)) → e = m) ∧
+      (substitute R p).coeff (tail m) = p.coeff m ∧
+      (∀ a, (substitute R p).coeff a ≠ 0 → a = tail m ∨ Before a (tail m)) ∧
       substitute R p ≠ 0) ∧
     AlgebraicIndependent R (fun k : Fin n => elementary R n (k + 1)) := by
   classical
@@ -505,10 +506,11 @@ theorem largest_marked_term (R : Type u) [CommRing R] (n : ℕ) :
       split <;> simp
     exact Function.LeftInverse.injective recover
   have result (p : MvPolynomial (Fin n) R) (hp : p ≠ 0) :
-      ∃! e : Fin n →₀ ℕ, p.coeff e ≠ 0 ∧
-      (∀ f, p.coeff f ≠ 0 → f = e ∨ Before (tail f) (tail e)) ∧
-      (substitute R p).coeff (tail e) = p.coeff e ∧
-      (∀ a, (substitute R p).coeff a ≠ 0 → a = tail e ∨ Before a (tail e)) ∧
+      ∃ m : Fin n →₀ ℕ, p.coeff m ≠ 0 ∧
+      (∀ f, p.coeff f ≠ 0 → f = m ∨ Before (tail f) (tail m)) ∧
+      (∀ e, p.coeff e ≠ 0 → (∀ f, p.coeff f ≠ 0 → f = e ∨ Before (tail f) (tail e)) → e = m) ∧
+      (substitute R p).coeff (tail m) = p.coeff m ∧
+      (∀ a, (substitute R p).coeff a ≠ 0 → a = tail m ∨ Before a (tail m)) ∧
       substitute R p ≠ 0 := by
     -- fld.symm.largest-marked-term.proof step 2
     have choose : ∃! m, p.coeff m ≠ 0 ∧
@@ -565,12 +567,12 @@ theorem largest_marked_term (R : Type u) [CommRing R] (n : ℕ) :
       intro eq
       rw [eq] at atMark
       exact hm atMark.symm
-    exact ⟨m, ⟨hm, top, atMark, maximal, conclude⟩, fun f hf => unique f ⟨hf.1, hf.2.1⟩⟩
+    exact ⟨m, hm, top, fun e he largest => unique e ⟨he, largest⟩, atMark, maximal, conclude⟩
   -- fld.symm.largest-marked-term.proof step 5, no nontrivial relation.
   refine ⟨result, algebraicIndependent_iff.mpr ?_⟩
   intro p h
   by_contra hp
-  obtain ⟨_, ⟨_, _, _, _, ne⟩, _⟩ := result p hp
+  obtain ⟨_, _, _, _, _, _, ne⟩ := result p hp
   exact ne h
 
 end Arche.SymmetricLeading

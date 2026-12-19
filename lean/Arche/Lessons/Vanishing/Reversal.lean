@@ -57,19 +57,22 @@ theorem extremes (S : Set (Fin n → K)) (J : Ideal (MvPolynomial (Fin n) K)) :
     ⟨zero, (equivalence S ⊥).mp zero⟩, whole, (equivalence S ⊤).symm.trans whole⟩
 
 /-- geo.vanish.reversal.proof for geo.vanish.reversal. Derive both bounds, then reverse. -/
-theorem reversal {S T : Set (Fin n → K)} {J L : Ideal (MvPolynomial (Fin n) K)}
-    (hST : S ⊆ T) (hJL : J ≤ L) :
-    S ⊆ zeroLocus K (vanishingIdeal K S) ∧ J ≤ vanishingIdeal K (zeroLocus K J) ∧
-    vanishingIdeal K T ≤ vanishingIdeal K S ∧ zeroLocus K L ⊆ zeroLocus K J := by
+theorem reversal (S T : Set (Fin n → K)) (J L : Ideal (MvPolynomial (Fin n) K)) :
+    S ⊆ zeroLocus K (vanishingIdeal K S) ∧
+    J ≤ vanishingIdeal K (zeroLocus K J) ∧
+    (S ⊆ T → vanishingIdeal K T ≤ vanishingIdeal K S) ∧
+    (J ≤ L → zeroLocus K L ⊆ zeroLocus K J) := by
   have returnPoints (A : Set (Fin n → K)) : A ⊆ zeroLocus K (vanishingIdeal K A) :=
     (equivalence A (vanishingIdeal K A)).mpr le_rfl
   have returnIdeals (B : Ideal (MvPolynomial (Fin n) K)) :
       B ≤ vanishingIdeal K (zeroLocus K B) :=
     (equivalence (zeroLocus K B) B).mp (Set.Subset.refl _)
-  have ideals : vanishingIdeal K T ≤ vanishingIdeal K S :=
-    (equivalence S (vanishingIdeal K T)).mp (hST.trans (returnPoints T))
-  have points : zeroLocus K L ⊆ zeroLocus K J :=
-    (equivalence (zeroLocus K L) J).mpr (hJL.trans (returnIdeals L))
+  have ideals : S ⊆ T → vanishingIdeal K T ≤ vanishingIdeal K S := by
+    intro hST
+    exact (equivalence S (vanishingIdeal K T)).mp (hST.trans (returnPoints T))
+  have points : J ≤ L → zeroLocus K L ⊆ zeroLocus K J := by
+    intro hJL
+    exact (equivalence (zeroLocus K L) J).mpr (hJL.trans (returnIdeals L))
   exact ⟨returnPoints S, returnIdeals J, ideals, points⟩
 
 end Arche.Lessons.Vanishing.Reversal

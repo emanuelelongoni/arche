@@ -15,34 +15,34 @@ body: |-
 
   $$|X| = |X^G| + \sum_{x \in R'} |G \cdot x| = |X^G| + \sum_{x \in R'} [G : G_x] ,$$
 
-  and each index in the last sum is the size of an orbit with at least two points. If $G$ is finite, each index $[G : G_x] = |G| / |G_x|$ divides $|G|$, by statement 2 of [[grp.actions.orbit-stabiliser-finite-count]]. The value of each sum does not depend on which representatives were chosen, since each term is the size of an orbit. $\blacksquare$
+  and each index in the last sum is the size of an orbit with at least two points. If $G$ is finite, each index $[G : G_x] = |G| / |G_x|$ divides $|G|$, by [[grp.actions.orbit-size-divides-group-order]]. The value of each sum does not depend on which representatives were chosen, since each term is the size of an orbit. $\blacksquare$
 source:
   path: lessons/groups/actions/03-transitive-and-regular.md
   first: 238
   last: 255
 cited_uses:
 - atom: grp.actions.orbit-representatives
-  citation: '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbit-stabiliser-finite-count]],
+  citation: '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbit-size-divides-group-order]],
     [[grp.actions.orbit-representatives]].'
 - atom: grp.actions.orbit-stabiliser-index
-  citation: '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbit-stabiliser-finite-count]],
+  citation: '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbit-size-divides-group-order]],
     [[grp.actions.orbit-representatives]].'
-- atom: grp.actions.orbit-stabiliser-finite-count
-  citation: '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbit-stabiliser-finite-count]],
+- atom: grp.actions.orbit-size-divides-group-order
+  citation: '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbit-size-divides-group-order]],
     [[grp.actions.orbit-representatives]].'
 - atom: grp.actions.orbits-partition
-  citation: '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbit-stabiliser-finite-count]],
+  citation: '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbit-size-divides-group-order]],
     [[grp.actions.orbit-representatives]].'
 proves: grp.actions.orbit-equation
 scope_review: reconciled
 references:
 - grp.actions.orbit-representatives
 - grp.actions.orbit-stabiliser-index
-- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbit-size-divides-group-order
 - grp.actions.orbits-partition
 annotations:
   uses_note:
-  - '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbit-stabiliser-finite-count]], [[grp.actions.orbit-representatives]].'
+  - '[[grp.actions.orbits-partition]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbit-size-divides-group-order]], [[grp.actions.orbit-representatives]].'
   packaging:
   - 'Direct: one finite set, counted orbit by orbit.'
 requires:
@@ -52,9 +52,9 @@ requires:
 - atom: grp.actions.orbit-stabiliser-index
   capability: apply
   reason: Identify the size of each orbit with the index of the representative stabiliser.
-- atom: grp.actions.orbit-stabiliser-finite-count
+- atom: grp.actions.orbit-size-divides-group-order
   capability: apply
-  reason: Read finite-group divisibility for each orbit size.
+  reason: For finite G, write each orbit size as |G| / |Gₓ| and conclude that it divides |G|.
 - atom: grp.actions.orbit-representatives
   capability: apply
   reason: Choose one point per orbit and recognise the singleton orbits as fixed points.

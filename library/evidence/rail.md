@@ -1,7 +1,7 @@
 # Where should the hook stop? · M032 · #195
 
 [Try the question](../study/rail.html) before reading on. This guide
-contains answers. The [43 records](../atoms/rail/) are drafts.
+contains answers. The [47 records](../atoms/rail/) are drafts.
 
 ## Five ways in
 
@@ -92,6 +92,8 @@ importing the whole project with both TauCeti examples.
 | [Application](../atoms/rail/lin.rail.slide.proof.yaml) | In `project` addition and scaling pass through a fixed denominator. In `slide` both projection conditions hold for the span of u, so `adjoint` applies. Only this application needs the line. |
 | [Form](../atoms/rail/lin.rail.form.proof.yaml), [witness](../atoms/rail/lin.rail.unique.witness.yaml) and [solution](../atoms/rail/x.lin.rail.meter.solution.yaml) | `form` verifies symmetry, both linearity laws and diagonal nonnegativity. `hidden` gives the readings and costs, `blind` the radical direction, every zero test and every minimum including two distinct ones. |
 | [Return](../atoms/rail/lin.rail.return.proof.yaml) | `hook` computes the ratio 10 / 5 and applies the strict comparison over the whole rail. This reuses the point reached by completing the square. |
+| [One Gram–Schmidt step](../atoms/rail/lin.rail.next.proof.yaml) | Added for #288 outside the study page. `next_direction` in [NextDirection](../../lean/Arche/Lessons/Linear/NextDirection.lean) tests the residual against one earlier direction, then against a finite combination of them. It covers an empty list of earlier vectors and normalising before or after the step. |
+| [Uniqueness of the Riesz vector](../atoms/rail/lin.rail.represent.proof.yaml) | Added for #289 outside the study page. `representing_vector_unique` in [RepresentingVector](../../lean/Arche/Lessons/Linear/RepresentingVector.lean) tests the difference of two representing vectors against itself, in any dimension. |
 
 ## Continuing assignment
 
@@ -109,7 +111,7 @@ block, including figures, examples, joins and informal prompts, in place.
 | L.p214-217 | Triangle inequality, polarisation, metric properties, 5.27 and 5.28. |
 | L.p218-221 | Orthonormal coefficients, 5.33 proof and real converse, complements, 5.37 and Figure 5.3. |
 | L.p222-225 | Full finite Fourier construction, basis independence, Bessel, 5.41–43 and least squares. |
-| L.p226-229 | Least-squares lines and Gram–Schmidt construction. |
+| L.p226-229 | Least-squares lines. Of the Gram–Schmidt construction, [one step](../atoms/rail/lin.rail.next.yaml) for nonzero orthogonal earlier vectors is drafted. The recursion as a whole and the dependent input with zero vectors are open. |
 | L.p230-233 | Orthogonalisation theorem, corollary and examples through 5.63. |
 | L.p234-237 | Characterisations, unitary matrices, basis change and existence. |
 | L.p238-241 | 5.71, metric convergence, closures, density and separability. |
@@ -117,7 +119,7 @@ block, including figures, examples, joins and informal prompts, in place.
 | L.p246-249 | Countable Fourier sums and unordered convergence. |
 | L.p250-253 | General projection theorem, Hilbert bases and dimension. |
 | L.p254-257 | Finish the dimension discussion and reconcile all chapter 5 exercises. |
-| L.p258-261 | Riesz representation theorem and Example 6.3. |
+| L.p258-261 | Riesz representation theorem and Example 6.3. The [uniqueness](../atoms/rail/lin.rail.represent.yaml) of the representing vector is drafted. Existence, both formulas and the conjugate isomorphism are open. |
 | L.p262-265 | Example 6.4, general adjoint existence and uniqueness, 6.6–8 and the matrix calculation. |
 | L.p266-269 | Adjoint matrices, Examples 6.13–14, isometries, unitaries and QR. |
 | L.p270-273 | Finish QR including 6.21, inspect exercise 12 across the page break. |

@@ -964,13 +964,20 @@
         39
       ],
       "about": "One group alone, groups with only identities, finite groups with isomorphisms only, or with all homomorphisms, all give categories.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.examples.choices-of-groups",
+        "cat.arrows.categories",
         "cat.size.discrete",
-        "cat.size.dots",
-        "cat.arrows.categories"
+        "cat.size.dots"
       ],
-      "gap": "Missing: choices that keep all groups but restrict the homomorphisms, such as isomorphisms only."
+      "note": "Stated for any collection of groups. The finite groups on sets of natural numbers are the example.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.examples.choices-of-groups.proof"
+        ]
+      }
     },
     {
       "id": "S.n2.9.mega-category",
@@ -980,15 +987,21 @@
         39
       ],
       "about": "Is there one inclusive category of all groups and all homomorphisms?",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.cat.size.all-groups",
+        "x.cat.size.all-groups.solution",
         "cat.size.setting",
         "cat.size.groups"
       ],
-      "gap": "The question is explained but no problem atom puts it to the reader.",
       "question": {
-        "state": "none"
-      }
+        "state": "set",
+        "atoms": [
+          "x.cat.size.all-groups",
+          "x.cat.size.all-groups.solution"
+        ]
+      },
+      "note": "The solution gives the answer relative to a universe, as the book does at the end of Chapter 4, and leaves the question about plurals open."
     },
     {
       "id": "S.n2.9.one-object-by-arrows",

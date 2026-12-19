@@ -12,6 +12,8 @@ import Arche.Lessons.Category.Biproduct
 import Arche.Lessons.Category.Cancellation
 import Arche.Lessons.Category.CharacteristicEqualiser
 import Arche.Lessons.Category.CofinalStages
+import Arche.Lessons.Category.ComposedArrows
+import Arche.Lessons.Category.ConcreteCategories
 import Arche.Lessons.Category.ContravariantHom
 import Arche.Lessons.Category.Cues
 import Arche.Lessons.Category.Evaluation
@@ -25,6 +27,7 @@ import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.HomotopicCohomology
 import Arche.Lessons.Category.InternalGroups
 import Arche.Lessons.Category.JointlyMonic
+import Arche.Lessons.Category.MultigraphCategory
 import Arche.Lessons.Category.NaturalNumbersObject
 import Arche.Lessons.Category.OneObject
 import Arche.Lessons.Category.OppositeLaws
@@ -45,7 +48,10 @@ import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Category.ArrowLaws
 import Arche.Lessons.Category.SeparatingTerminal
 import Arche.Lessons.Category.SetQuotients
+import Arche.Lessons.Category.SetsWithAction
+import Arche.Lessons.Category.SizeOfCategories
 import Arche.Lessons.Category.SlipSquare
+import Arche.Lessons.Category.StructuredCategories
 import Arche.Lessons.Category.SubobjectMeets
 import Arche.Lessons.Category.SwapByReadings
 import Arche.Lessons.Category.Thin
@@ -93,6 +99,7 @@ import Arche.Lessons.Foundations.GeneratedSubgroup
 import Arche.Lessons.Foundations.GeneratorsAndTotient
 import Arche.Lessons.Foundations.GroupAxioms
 import Arche.Lessons.Foundations.MixedSheet
+import Arche.Lessons.Foundations.NonemptySetMonoid
 import Arche.Lessons.Foundations.OrderIsomorphismBounds
 import Arche.Lessons.Foundations.OrderOfElement
 import Arche.Lessons.Foundations.OrderOfPower

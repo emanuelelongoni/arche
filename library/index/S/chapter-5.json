@@ -186,19 +186,28 @@
         59
       ],
       "about": "Any set can be made a monoid without choice, while making every set a group is equivalent to the axiom of choice.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "grp.foundations.every-nonempty-set-a-monoid",
         "grp.order.every-set-a-group"
       ],
-      "gap": "The group half is held, with its proof. Missing: every non-empty set carries a monoid structure, without choice.",
       "proof": {
-        "compare": "not-printed"
+        "compare": "different",
+        "atoms": [
+          "grp.foundations.every-nonempty-set-a-monoid.proof-first-factor-that-counts"
+        ],
+        "note": "This proof is for monoids. The book gives another operation, with an identity and an absorbing element, and does not verify the laws."
       },
       "print": {
         "where": "claim",
         "fault": "edge-case",
-        "note": "The sentence on groups speaks of every set-sized collection; it must exclude the empty set, which carries no group structure for want of an identity. The sentence on monoids already says non-empty."
-      }
+        "note": "The sentence on groups speaks of every set-sized collection; it must exclude the empty set, which carries no group structure for want of an identity. The sentence on monoids already says non-empty.",
+        "corrected": [
+          "grp.order.every-set-a-group",
+          "grp.foundations.every-nonempty-set-a-monoid"
+        ]
+      },
+      "note": "For groups the book states the equivalence with the axiom of choice without an argument. The library holds the statement, but its two proofs are outlines. They quote the Schröder–Bernstein theorem, Hartogs' lemma and a bijection between X × X and X for infinite X, and the library has proved none of these. Sources read: the equivalence is in Hajnal and Kertész, Publ. Math. Debrecen 19 (1972), 339–340, corollary, item (e), page 340. The three facts are proved in T. Banakh, Classical Set Theory, arXiv:2006.01613v6, Theorems 42.6 (page 100), 26.9 (page 49) and 45.10 (pages 109 and 110)."
     },
     {
       "id": "S.c1",
@@ -220,13 +229,13 @@
         60
       ],
       "about": "A preorder is reflexive and transitive, and a monotone map preserves it.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.examples.monotone-maps",
         "grp.order.preorder-quotient",
         "cat.order.thin",
         "grp.order.order-preserving-map"
-      ],
-      "gap": "The preorder is held. Monotone maps are defined between partial orders only."
+      ]
     },
     {
       "id": "S.c2",
@@ -236,11 +245,18 @@
         61
       ],
       "about": "Preordered collections and monotone maps form a category.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.order.order-preserving-map"
+        "cat.examples.orders",
+        "cat.examples.monotone-maps"
       ],
-      "gap": "The composites and identities are held for partial orders; missing for preorders and as a category."
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.examples.orders.proof"
+        ],
+        "note": "The book says only that monotone maps compose."
+      }
     },
     {
       "id": "S.c3.1",
@@ -414,11 +430,19 @@
         63
       ],
       "about": "Rings and ring homomorphisms form a category.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.examples.rings-and-boolean-algebras",
+        "cat.examples.operations",
         "grp.homs.eg-other-structures"
       ],
-      "gap": "Ring homomorphisms are mentioned; composites, identities and the category are not."
+      "note": "We say that a ring homomorphism preserves 1; the book does not say which convention it uses.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.examples.rings-and-boolean-algebras.proof"
+        ]
+      }
     },
     {
       "id": "S.c9",
@@ -428,9 +452,19 @@
         63
       ],
       "about": "Boolean algebras and homomorphisms form a category.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Homomorphisms of Boolean algebras and their category are not held. Closest: `grp.order.distributive-lattice`."
+      "status": "exact",
+      "atoms": [
+        "cat.examples.rings-and-boolean-algebras",
+        "cat.examples.operations",
+        "grp.order.distributive-lattice"
+      ],
+      "note": "Part 2 is Bool and part 3 is CABool. The text runs on to PDF page 64. The book says inverses where we say complements.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.examples.rings-and-boolean-algebras.proof"
+        ]
+      }
     },
     {
       "id": "S.c10",
@@ -440,12 +474,18 @@
         64
       ],
       "about": "Partially ordered sets and monotone maps form a category.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.examples.orders",
         "grp.order.order-preserving-map",
         "grp.order.poset"
       ],
-      "gap": "Identity and composite maps are held; the category is not named."
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.examples.orders.proof"
+        ]
+      }
     },
     {
       "id": "S.c11",
@@ -469,9 +509,16 @@
         64
       ],
       "about": "Metric spaces with distance-non-increasing maps form a category.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Non-expansive maps, their composites and the category are not held. Closest: `grp.zoo.euclidean-plane`."
+      "status": "exact",
+      "atoms": [
+        "cat.examples.metric-spaces"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.examples.metric-spaces.proof"
+        ]
+      }
     },
     {
       "id": "S.c13",
@@ -494,9 +541,19 @@
         64
       ],
       "about": "Sentences of a formal language form a category, with an arrow from a premise to each sentence it entails.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Entailment between sentences is not used as an example of a preorder category. Closest: `cat.order.thin`."
+      "status": "exact",
+      "atoms": [
+        "cat.examples.entailment",
+        "cat.order.thin"
+      ],
+      "note": "The atom asks only that each sentence is true or not true in each structure. That entailment is not a partial order is our addition.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.examples.entailment.proof"
+        ],
+        "note": "The book names reflexivity and transitivity as the reason. We prove them through the models of a sentence."
+      }
     },
     {
       "id": "S.c15",
@@ -601,9 +658,12 @@
         66
       ],
       "about": "The category of sets can be developed in a universe that is not set-theoretic in the usual sense.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Not held beyond the choice of one universe. Closest: `cat.size.setting`."
+      "status": "exact",
+      "atoms": [
+        "cat.size.other-settings",
+        "cat.size.small",
+        "cat.receipts.arena"
+      ]
     },
     {
       "id": "S.n5.7.concrete",
@@ -613,9 +673,12 @@
         67
       ],
       "about": "A concrete category has structured sets as objects and some functions between them as arrows (informal here).",
-      "status": "missing",
-      "atoms": [],
-      "gap": "No atom defines a concrete category or describes the forgetful functor of one in general. Closest: `cat.forget.reflects`."
+      "status": "exact",
+      "atoms": [
+        "cat.examples.concrete",
+        "cat.examples.concrete-laws"
+      ],
+      "note": "The passage is in section 5.6(c), PDF page 66, not in section 5.7. The informal idea is made precise by taking the underlying sets and admissible functions as data."
     },
     {
       "id": "S.c16",
@@ -625,11 +688,11 @@
         67
       ],
       "about": "Finite sets and functions form a category.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.examples.finite-sets",
         "cat.exponentials.test"
-      ],
-      "gap": "FinSet is named and used; it is not introduced as a category."
+      ]
     },
     {
       "id": "S.c17",
@@ -639,9 +702,10 @@
         67
       ],
       "about": "Finite ordinals and functions between them form a category.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The category of finite ordinals with all functions is not held."
+      "status": "exact",
+      "atoms": [
+        "cat.examples.finite-sets"
+      ]
     },
     {
       "id": "S.c18",
@@ -651,13 +715,24 @@
         67
       ],
       "about": "Sets and partial functions form a category; the reader checks associativity.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.examples.partial-functions",
         "grp.order.eg-partial-functions"
       ],
-      "gap": "Partial functions are held as an ordered set. Missing: their composition, with its domain, and associativity.",
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.examples.composition",
+          "x.cat.examples.composition.solution"
+        ]
+      },
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.examples.partial-functions.proof"
+        ],
+        "note": "The book leaves the check to the reader."
       }
     },
     {
@@ -668,12 +743,12 @@
         67
       ],
       "about": "Pointed sets and functions preserving the chosen point form a category.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.pointed.pointing",
-        "cat.forget.point"
-      ],
-      "gap": "Marked groups and pointed sets with an action are defined, with their maps. Missing: plain pointed sets, with composites and identities, as a category."
+        "cat.examples.pointed-sets",
+        "cat.examples.operations",
+        "grp.pointed.pointing"
+      ]
     },
     {
       "id": "S.c20",
@@ -683,14 +758,26 @@
         67
       ],
       "about": "Sets with a self-map, and functions commuting with the self-maps, form a category; the reader checks composition.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.recursion.sequence",
-        "grp.actions.equivariant-map"
+        "cat.graphs.self-map",
+        "cat.examples.operations",
+        "cat.recursion.sequence"
       ],
-      "gap": "Objects with a self-map and the commuting condition are held only together with a starting point. Missing: the version without it, closure under composition, and the category.",
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.examples.composition",
+          "x.cat.examples.composition.solution"
+        ]
+      },
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "x.cat.examples.composition.solution",
+          "cat.examples.operations.proof"
+        ],
+        "note": "The book leaves the check to the reader. The check is also in the definition."
       }
     },
     {
@@ -701,13 +788,12 @@
         68
       ],
       "about": "Sets with an action of a fixed monoid, and equivariant functions, form a category.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.actions.equivariant-map",
-        "grp.actions.stabilisers-under-equivariant-maps",
-        "grp.actions.false-monoid-acts-by-permutations"
-      ],
-      "gap": "Equivariant maps are held for groups only. Missing: monoid actions with their maps as a category."
+        "cat.graphs.monoid-action",
+        "cat.examples.operations",
+        "grp.actions.equivariant-map"
+      ]
     },
     {
       "id": "S.c22",
@@ -717,9 +803,18 @@
         68
       ],
       "about": "Taking the two-element monoid with an idempotent gives sets with an idempotent self-map.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The special case, with actions read as idempotent functions, is not held. Closest: `grp.actions.action-as-functor`."
+      "status": "exact",
+      "atoms": [
+        "cat.graphs.idempotent-set",
+        "cat.graphs.idempotent-actions"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.graphs.idempotent-actions.proof"
+        ],
+        "note": "The book reads off the objects in one sentence. We prove that the passages are inverse functors."
+      }
     },
     {
       "id": "S.c23",
@@ -729,12 +824,19 @@
         68
       ],
       "about": "Sets and relations form a category under relational composition.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.examples.relations",
         "grp.order.binary-relation",
         "grp.order.eg-relation-monoid"
       ],
-      "gap": "Relations from $X$ to $Y$, their composites and the identity relation are defined, and the laws are held on one set. Missing: associativity and identities between different sets, and the category."
+      "note": "The book calls associativity easy to check. Part (c) of x.cat.examples.composition sets it.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.examples.relations.proof"
+        ]
+      }
     },
     {
       "id": "S.c24",
@@ -744,13 +846,18 @@
         68
       ],
       "about": "Natural numbers as objects and matrices of matching sizes as arrows form a category.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
-        "mod.free.matrix",
-        "grp.foundations.eg-maps-of-a-set-under-composition",
-        "grp.foundations.eg-invertible-matrices"
+        "cat.examples.matrices",
+        "mod.free.matrix"
       ],
-      "gap": "Rectangular matrices are matched with linear maps $R^n\\to R^m$, but only square ones are multiplied. Missing: the product of rectangular matrices as the matrix of a composite, and the category with natural numbers as objects."
+      "note": "The entries lie in any commutative ring with 1. The book takes real numbers.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.examples.matrices.proof"
+        ]
+      }
     },
     {
       "id": "S.c25",
@@ -760,9 +867,18 @@
         69
       ],
       "about": "Directed graphs and graph homomorphisms form a category.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Homomorphisms of directed graphs, their composites and the category are not held."
+      "status": "exact",
+      "atoms": [
+        "cat.graphs.multigraph",
+        "cat.graphs.category"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.graphs.category.proof"
+        ],
+        "note": "The book draws the two squares of one homomorphism and does not discuss composites."
+      }
     },
     {
       "id": "S.n5.7.category-as-graph",
@@ -772,11 +888,17 @@
         70
       ],
       "about": "A category has an underlying directed multigraph, but composition and identities are further structure.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "That forgetting composition leaves a multigraph, and that the graph does not give back the category, is not held. Closest: `cat.square.paths`.",
+      "status": "exact",
+      "atoms": [
+        "cat.graphs.underlying",
+        "cat.graphs.multigraph"
+      ],
       "proof": {
-        "compare": "not-printed"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.graphs.underlying.proof"
+        ],
+        "note": "The book says that the graph must admit a suitable composition. The two categories on one graph are ours."
       }
     }
   ]

@@ -3,12 +3,12 @@
 
 [All chapters](README.md) · PDF pages 40–43 (22–25)
 
-3 entries: 2 exact, 0 from a stronger result, 1 partial, 0 missing.
+3 entries: 3 exact, 0 from a stronger result, 0 partial, 0 missing.
 
 ## Text
 
 | Place | PDF (printed) | Mathematics | Held | Atoms | Proof, answer and remarks |
 |---|---|---|---|---|---|
 | <a id="S.n3.1.sets-and-classes"></a>§3.1, sets and classes | 40–41 (22–23) | Talk of many things need not posit a further object, a set, that contains them. | Exact | [`cat.size.setting`](../../atoms/cat-size/cat.size.setting.yaml) (explanation) | Source map: [S.p040-043.plurals](../../sources/S.p040-043.plurals.json). |
-| <a id="S.n3.2.russell"></a>§3.2, russell | 41–42 (23–24) | Replacing every plural by a set fails: there is no set of all sets that are not members of themselves. | Partial | [`grp.homs.isomorphic-groups`](../../atoms/homomorphisms/grp.homs.isomorphic-groups.yaml) (definition)<br>[`x.grp.order.sets-families-multisets.17`](../../atoms/order/x.grp.order.sets-families-multisets.17.yaml) (problem)<br>[`x.grp.order.sets-families-multisets.17.solution`](../../atoms/order/x.grp.order.sets-families-multisets.17.solution.yaml) (solution)<br>[`cat.size.diagonal`](../../atoms/cat-size/cat.size.diagonal.yaml) (statement) | Printed proof: not held. Gap: The diagonal argument is held for maps from a set to its power set. Russell's paradox is only cited; that no set contains exactly the sets that are not members of themselves is not argued. |
+| <a id="S.n3.2.russell"></a>§3.2, russell | 41–42 (23–24) | Replacing every plural by a set fails: there is no set of all sets that are not members of themselves. | Exact | [`cat.size.russell`](../../atoms/cat-size/cat.size.russell.yaml) (statement)<br>[`x.grp.order.sets-families-multisets.17`](../../atoms/order/x.grp.order.sets-families-multisets.17.yaml) (problem)<br>[`cat.size.diagonal`](../../atoms/cat-size/cat.size.diagonal.yaml) (statement) | Printed proof: none printed, [`cat.size.russell.proof`](../../atoms/cat-size/cat.size.russell.proof.yaml) (proof, Lean). The book recalls Russell's paradox without an argument. The sets and the singletons are parts 2 and 3. That no set contains every ordinal is in part 3 of cat.size.no-graph. |
 | <a id="S.n3.3.plural-definitions"></a>§3.3, plural definitions | 43 (25) | Defining groups and categories by plurals keeps open whether they form sets. | Exact | [`cat.size.setting`](../../atoms/cat-size/cat.size.setting.yaml) (explanation) |  |

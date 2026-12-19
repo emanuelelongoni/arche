@@ -20,11 +20,11 @@
         47
       ],
       "about": "Group theory needs functions, pairs and quotients; a universe of sets supplies copies of all the groups one wants.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.size.toolkit",
         "cat.size.setting"
-      ],
-      "gap": "The choice of a universe is held; the list of constructions that group theory needs from it is not."
+      ]
     },
     {
       "id": "S.d13",
@@ -78,12 +78,19 @@
         49
       ],
       "about": "The singleton function on all sets, and the membership relation, have no graph that is a set.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Missing: functions and relations defined on all sets are too big to have a set as graph. Closest: `cat.size.setting`.",
+      "status": "exact",
+      "atoms": [
+        "cat.size.no-graph",
+        "cat.size.russell"
+      ],
       "proof": {
-        "compare": "not-printed"
-      }
+        "compare": "different",
+        "atoms": [
+          "cat.size.no-graph.proof"
+        ],
+        "note": "The book says in a clause that the pairs are as many as all the sets. We recover a set of all first entries by taking unions twice."
+      },
+      "note": "Pages 48 and 50. The successor function on the ordinals, also named in the book, is part 3."
     },
     {
       "id": "S.n4.2.arbitrary-coding",
@@ -93,11 +100,18 @@
         51
       ],
       "about": "Since graphs can be coded in many ways, a graph represents a function rather than being it.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "No atom argues from the choice of coding, or the difference of type between a function and a set, that graphs only represent functions.",
+      "status": "exact",
+      "atoms": [
+        "cat.size.graph-represents",
+        "cat.size.graph-codes"
+      ],
       "proof": {
-        "compare": "not-printed"
+        "compare": "same",
+        "atoms": [
+          "cat.size.graph-represents",
+          "cat.size.graph-codes.proof"
+        ],
+        "note": "The argument from the choice of code and the argument from type are those of the book. The example of one set coding two functions is ours."
       }
     },
     {

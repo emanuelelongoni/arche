@@ -1,0 +1,68 @@
+id: cat.examples.matrices.proof
+kind: proof
+cluster: cat-examples
+status: draft
+proves: cat.examples.matrices
+body: |-
+  *Idea.* Matrix multiplication is composition of linear maps in other words. Composition of functions is associative, so the same holds for matrices, and no double sum has to be rearranged.
+
+  *Step 1: the product exists and is unique.* The map $T_B \circ T_A \colon R^m \to R^p$ preserves sums and multiples, because $T_A$ and then $T_B$ do. So it is linear. By [[mod.free.matrix]], part 3, it is $v \mapsto D \cdot v$ for exactly one $p \times m$ matrix $D$. This $D$ is $BA$.
+
+  *Step 2: its entries.* The $j$-th column of $D$ is the image of the unit column $e_j$, which is $T_B(T_A(e_j))$. Here $T_A(e_j)$ is the $j$-th column of $A$, with entries $a_{1j}, \dots, a_{nj}$. Multiplying this column by $B$ gives a column whose $i$-th entry is $\sum_{k} b_{ik}\, a_{kj}$. This proves part 1.
+
+  *Step 3: associativity.* By the definition of the product,
+  $$T_{C(BA)} = T_C \circ (T_B \circ T_A) = (T_C \circ T_B) \circ T_A = T_{(CB)A} .$$
+  The middle equality holds for all functions. A linear map has only one matrix, so $C(BA) = (CB)A$. This is the decisive step: equality of matrices is read off from equality of functions.
+
+  *Step 4: identities.* The $i$-th entry of $I_n \cdot v$ is $v_i$, so $T_{I_n}$ is the identity function of $R^n$. Hence $T_{I_n A} = T_{I_n} \circ T_A = T_A$ and $T_{A I_m} = T_A \circ T_{I_m} = T_A$. As in Step 3, $I_n A = A = A I_m$.
+
+  *Step 5: the category.* If $A$ is an arrow $m \to n$ and $B$ an arrow $n \to p$, then $BA$ has size $p \times m$, so it is an arrow $m \to p$. Steps 3 and 4 give the other axioms. $\blacksquare$
+
+  *Where commutativity is used.* It makes $v \mapsto A \cdot v$ a linear map for scalars acting on the left. That is part 3 of the theorem used in Step 1.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- mod.free.matrix
+requires:
+- atom: mod.free.matrix
+  capability: apply
+  reason: Steps 1, 3 and 4 use that a linear map between the column modules has exactly one matrix, and
+    Step 2 that its columns are the images of the unit columns.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Step 1 checks that a composite of linear maps is linear.
+- atom: cat.arrows.regroup
+  capability: apply
+  reason: Step 3 regroups a composite of three functions.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Step 5 compares the result with the axioms of a category.
+steps:
+- id: product
+  output: The composite linear map has exactly one matrix.
+- id: entries
+  after:
+  - product
+  output: Reading its columns gives the usual sums.
+- id: associative
+  after:
+  - product
+  output: Equal composites of functions have equal matrices.
+- id: identities
+  after:
+  - product
+  output: The matrix I_n gives the identity function.
+- id: category
+  after:
+  - associative
+  - identities
+  output: The axioms of a category hold.
+lean:
+  path: lean/Arche/Lessons/Category/ComposedArrows.lean
+  declaration: Arche.Lessons.Category.ComposedArrows.matrices
+  scope: >-
+    Every commutative ring in every universe and all sizes, 0 included. The product prod is defined as the
+    one matrix of the composite linear map, whose existence and uniqueness come from the certificate of
+    mod.free.matrix. Step 1 is composite, one_matrix and T_prod, step 2 is entries, step 3 is prod_assoc,
+    step 4 is T_I and prod_one, step 5 is the fourth clause. The last clause is the case n = 0.
+    Associativity of Mathlib's matrix product is not used.

@@ -1,0 +1,49 @@
+id: x.cat.size.all-groups.solution
+kind: solution
+cluster: cat-size
+status: draft
+solves: x.cat.size.all-groups
+body: |-
+  (a) *Nothing fails.* The definition asks for objects and arrows, for a source and a target of each arrow, for an identity arrow of each object and for composites, subject to two laws. For groups and homomorphisms all this is in place ([[cat.arrows.laws]]). Each clause concerns a few objects and arrows at a time. None says that the objects are the elements of one set.
+
+  (b) *No set contains every group.* For each set $x$ there is a group with the single element $x$. Its operation is $x \cdot x = x$. Suppose that a set $B$ contains every group. If $(G, \mu) \in B$, then $\lbrace G \rbrace \in (G, \mu)$, so $\lbrace G \rbrace \in \bigcup B$ and $G \in \bigcup\bigcup B$. So the set $\bigcup\bigcup B$ contains $\lbrace x \rbrace$ for every set $x$. This contradicts [[cat.size.russell]], part 3. The axioms used are pairing, for these small groups, and then union and separation.
+
+  (c) *A category.* Identity homomorphisms and composites of homomorphisms are homomorphisms, so the arrows between the chosen groups satisfy all the laws. It does not matter which groups are chosen.
+
+  *A group outside.* Let $\mathcal{P}(U)$ be the set of all subsets of $U$. Under symmetric difference it is a group ([[x.grp.order.sets-families-multisets.17]], part (b)). Suppose that it is isomorphic to a group $(G, \mu) \in U$. Since $\lbrace G \rbrace \in (G, \mu) \in U$ and $U$ is transitive, $\lbrace G \rbrace \in U$ and then $G \in U$. By transitivity again, every element of $G$ is an element of $U$, so $G \subseteq U$. The isomorphism gives an injective function $i \colon \mathcal{P}(U) \to G \subseteq U$. Define $\varphi \colon U \to \mathcal{P}(U)$ by $\varphi(i(A)) = A$ for each $A \subseteq U$, and by $\varphi(u) = \varnothing$ for the other $u \in U$. This makes sense because $i$ is injective. And $\varphi$ is surjective, which is impossible by part (c) of the same problem. So $\mathcal{P}(U)$ is isomorphic to no group in $U$.
+
+  (d) *An answer.* We may speak of all groups and all homomorphisms, and the axioms of a category hold for them. But by (b) no set has all these groups among its elements. If we want the objects of our category to form a set, we have to select some of the groups. The usual way is to fix a universe $U$ and to take the groups in it. This gives a category for each $U$. By (c), no such choice contains all groups, not even up to isomorphism. So "the" category of groups means the category of groups in a universe that has been fixed. It leaves nothing out from the point of view of that universe, but other universes have others. Whether one also accepts a category of all groups without restriction depends on how one understands talk about many things that form no set ([[cat.size.setting]]). The proofs above do not decide that. $\blacksquare$
+
+  The same two facts for types in place of sets are in [[cat.size.groups]].
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.arrows.laws
+- cat.size.groups
+- cat.size.russell
+- cat.size.setting
+- x.grp.order.sets-families-multisets.17
+requires:
+- atom: cat.arrows.laws
+  capability: apply
+  reason: Parts (a) and (c) use that homomorphisms contain the identities, are closed under composition
+    and obey the laws.
+- atom: cat.size.russell
+  capability: apply
+  reason: Part (b) uses that no set contains every singleton.
+- atom: x.grp.order.sets-families-multisets.17.solution
+  capability: apply
+  reason: Part (c) uses the group of subsets and the theorem that no map from a set to its power set is
+    surjective.
+- atom: cat.size.setting
+  capability: read
+  reason: Part (d) returns to the distinction made there.
+lean:
+  path: lean/Arche/Lessons/Category/SizeOfCategories.lean
+  declaration: Arche.Lessons.Category.SizeOfCategories.all_groups
+  scope: >-
+    The sets are those of Mathlib's model ZFSet of set theory, in every universe. A group is a set with a
+    group structure on its elements, and Codes says that a set is the pair of the carrier and the table of
+    the operation. The first clause gives the category for any chosen family of groups, all of them
+    included. Part (b) is no_set_of_groups, through one-element groups. Part (c) is subsets, no_surjection
+    and group_outside, with the map φ as written. The discussion in (a) and (d) is not a formal claim.

@@ -12,10 +12,10 @@ python3 tools/source.py cat.cancel.mono  # an atom: see book_index in the report
 | Chapter | Entries | Exact | Stronger | Partial | Missing | Questions to the reader that a problem atom sets | Printed proofs held by the same route | Closest match has a linked Lean certificate | Closest match has Lean named only in a comment | Faults in print |
 |---|---|---|---|---|---|---|---|---|---|---|
 | [1. Introduction](chapter-1.md) | 1 | 1 | 0 | 0 | 0 | 0 of 0 | 0 of 0 | 0 of 1 | 0 of 1 | 0 |
-| [2. Groups, and categories of groups](chapter-2.md) | 60 | 46 | 3 | 9 | 2 | 2 of 4 | 15 of 17 | 19 of 60 | 6 of 60 | 1 |
-| [3. Sets, classes, collections, plurals](chapter-3.md) | 3 | 2 | 0 | 1 | 0 | 0 of 0 | 0 of 1 | 0 of 3 | 0 of 3 | 0 |
-| [4. Where do categories of groups live?](chapter-4.md) | 8 | 3 | 0 | 1 | 4 | 0 of 0 | 0 of 0 | 0 of 8 | 0 of 8 | 0 |
-| [5. Categories in general](chapter-5.md) | 49 | 16 | 3 | 17 | 13 | 1 of 5 | 5 of 6 | 15 of 49 | 0 of 49 | 1 |
+| [2. Groups, and categories of groups](chapter-2.md) | 60 | 48 | 3 | 7 | 2 | 3 of 4 | 15 of 17 | 20 of 60 | 6 of 60 | 1 |
+| [3. Sets, classes, collections, plurals](chapter-3.md) | 3 | 3 | 0 | 0 | 0 | 0 of 0 | 0 of 0 | 1 of 3 | 0 of 3 | 0 |
+| [4. Where do categories of groups live?](chapter-4.md) | 8 | 6 | 0 | 0 | 2 | 0 of 0 | 1 of 2 | 1 of 8 | 0 of 8 | 0 |
+| [5. Categories in general](chapter-5.md) | 49 | 36 | 4 | 5 | 4 | 3 of 5 | 6 of 8 | 34 of 49 | 0 of 49 | 1 |
 | [6. Diagrams, informally](chapter-6.md) | 10 | 5 | 0 | 1 | 4 | 0 of 0 | 0 of 2 | 1 of 10 | 0 of 10 | 3 |
 | [7. Categories beget categories](chapter-7.md) | 27 | 8 | 0 | 12 | 7 | 0 of 7 | 2 of 5 | 5 of 27 | 0 of 27 | 2 |
 | [8. Kinds of arrows](chapter-8.md) | 36 | 15 | 1 | 8 | 12 | 0 of 6 | 13 of 22 | 11 of 36 | 0 of 36 | 1 |
@@ -37,7 +37,7 @@ python3 tools/source.py cat.cancel.mono  # an atom: see book_index in the report
 | [24. Subobject classifiers](chapter-24.md) | 34 | 2 | 3 | 10 | 19 | 0 of 4 | 3 of 23 | 12 of 34 | 1 of 34 | 3 |
 | [25. Power objects](chapter-25.md) | 8 | 2 | 0 | 1 | 5 | 0 of 1 | 1 of 4 | 2 of 8 | 1 of 8 | 0 |
 | [26. An axiom of infinity: NNOs](chapter-26.md) | 26 | 7 | 1 | 4 | 14 | 3 of 6 | 2 of 12 | 6 of 26 | 0 of 26 | 1 |
-| **Chapters indexed** | 642 | 224 | 24 | 167 | 227 | 17 of 103 | 100 of 282 | 226 of 642 | 8 of 642 | 32 |
+| **Chapters indexed** | 642 | 250 | 25 | 151 | 216 | 20 of 103 | 102 of 285 | 248 of 642 | 8 of 642 | 32 |
 | Interlude and Chapters 27 onwards, PDF 252–528 (234–510) | not indexed |  |  |  |  |  |  |  |  |  |
 <!-- /table -->
 

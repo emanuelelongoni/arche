@@ -1,0 +1,43 @@
+id: mod.kernel.image
+kind: statement
+cluster: module-maps
+status: draft
+body: |-
+  **A linear map through its kernel.** Let $R$ be a ring with $1$, let $f \colon M \to P$ be a linear map of left $R$-modules, and let $K = \ker f$. Let $\pi \colon M \to M/K$ be the projection onto the quotient module and $\iota \colon \operatorname{im} f \to P$ the inclusion.
+
+  1. There is exactly one map $\tilde f \colon M/K \to \operatorname{im} f$ with $f = \iota \circ \tilde f \circ \pi$. It is given by $\tilde f(m + K) = f(m)$.
+
+  2. The map $\tilde f$ is linear and bijective.
+
+  3. The inverse $g \colon \operatorname{im} f \to M/K$ of $\tilde f$ is linear. It is given by $g(f(m)) = m + K$ for every $m \in M$.
+
+  So $f$ is a linear surjection $\pi$, followed by an isomorphism $\tilde f$ of left $R$-modules, followed by a linear injection $\iota$:
+  $$M \xrightarrow{\ \pi\ } M/\ker f \xrightarrow{\ \tilde f\ } \operatorname{im} f \xrightarrow{\ \iota\ } P .$$
+
+  *Convention.* All modules are left modules over the same ring, which need not be commutative.
+
+  *Degenerate case.* If $f = 0$, then $M/K$ and $\operatorname{im} f$ have one element each.
+source:
+  path: library/sources/A.p182-185.kernel.json
+  part: image
+references:
+- A.p182-185.kernel
+requires:
+- atom: mod.balance.linear
+  capability: read
+  reason: Read linear maps of left modules, with the kernel and the image as submodules.
+- atom: mod.kernel.quotient
+  capability: read
+  reason: The domain of the induced map is the quotient module M/K, with r(m + K) = rm + K.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: Read injective, surjective and bijective, here with target im f rather than P.
+relations:
+- relation: specialises
+  target: cat.quotients.comparison
+  reason: On the underlying sets this is the decomposition of the function f, since two elements have the same value under
+    f exactly when they lie in the same class modulo K. The linearity of the maps is what is new here.
+- relation: same-idea-as
+  target: grp.homs.first-isomorphism
+  reason: On the additive groups this is the isomorphism from M/ker f to im f. Here the isomorphism also respects scalars,
+    and the third part of that theorem, on images and quotients, is not treated.

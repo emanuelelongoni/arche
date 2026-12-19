@@ -1,0 +1,31 @@
+id: mod.kernel.quotient
+kind: statement
+cluster: module-maps
+status: draft
+body: |-
+  **The quotient module.** Let $R$ be a ring with $1$, let $M$ be a left $R$-module and let $N$ be a submodule of $M$. The sets $m + N$ form the abelian group $M/N$, with $(m + N) + (m' + N) = (m + m') + N$. Let $\pi \colon M \to M/N$ be the projection $\pi(m) = m + N$.
+
+  There is exactly one left action of $R$ on the abelian group $M/N$ that makes $M/N$ a left $R$-module and $\pi$ a linear map. It is given by
+  $$r(m + N) = rm + N \qquad (r \in R,\ m \in M).$$
+  With this action $M/N$ is the **quotient** of $M$ by $N$.
+
+  *Extreme cases.* For $N = \lbrace 0 \rbrace$ the projection is bijective. For $N = M$ the quotient has one element.
+source:
+  path: library/sources/A.p194-197.complex.json
+  part: quotient
+references:
+- A.p182-185.quotient
+requires:
+- atom: mod.balance.linear
+  capability: read
+  reason: Read the laws of a left module, the closure of a submodule under scalars, and the two conditions on a linear
+    map.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The abelian group M/N is the quotient group of (M, +) by N, in additive notation.
+- atom: grp.cosets.abelian-all-normal
+  capability: read
+  reason: A submodule is a subgroup of an abelian group, so it is normal and the quotient group exists.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: The first extreme case says that the projection is bijective.

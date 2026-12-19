@@ -1,0 +1,24 @@
+id: fld.symm.symmetric-leading-is-decreasing
+kind: statement
+cluster: symmetric-polynomials
+status: draft
+body: |-
+  Let $R$ be a commutative ring with identity and let $p \in R[t_1, \dots, t_n]$ be symmetric with leading exponent $a$ in the lexicographic order. Then
+  $$a_1 \ge a_2 \ge \dots \ge a_n .$$
+
+  In particular the differences $a_i - a_{i+1}$ are natural numbers.
+
+  For $n \le 1$ nothing is asserted. A symmetric polynomial can contain exponents that do not decrease, as $t_2$ does in $t_1 + t_2$. The statement concerns only the leading one.
+source:
+  path: library/sources/F.p084-087.symmetric.json
+  part: decreasing
+references:
+- F.symm.symmetric
+- arche.symm.cancel
+requires:
+- atom: fld.symm.lex-order
+  capability: read
+  reason: The leading exponent is taken in the lexicographic order.
+- atom: fld.symm.elementary
+  capability: read
+  reason: Symmetric polynomials are defined there.

@@ -82,9 +82,11 @@
       ],
       "y": 212.2,
       "order": 4,
-      "summary": "Use the quotient module structure. The missing proof of the scalar action remains a separate demand.",
+      "summary": "Use the quotient module structure. The text before the claim derives the only possible scalar action from the linearity of the projection, and leaves the proof that it defines a module to the reader. The atom quotient.proof writes it out.",
       "parts": [
-        "homology"
+        "homology",
+        "quotient",
+        "quotient.proof"
       ]
     },
     "A.p194-197.complex": {
@@ -263,6 +265,8 @@
     "test": "mod.balance.test",
     "test.proof": "mod.balance.test.proof",
     "exact": "mod.balance.exact",
+    "quotient": "mod.kernel.quotient",
+    "quotient.proof": "mod.kernel.quotient.proof",
     "homology": "mod.balance.homology",
     "vanishing": "mod.balance.vanishing",
     "vanishing.proof": "mod.balance.vanishing.proof",
@@ -276,7 +280,7 @@
     "transfer.solution": "x.mod.balance.transfer.solution"
   },
   "gaps": {
-    "prerequisites": "The §5 context is used selectively. Retain Proposition 5.3, the submodule checks in Example 5.9, the scalar action proof in Claim 5.11 and surrounding exercises.",
+    "prerequisites": "The §5 context is used selectively. Retain Proposition 5.3, the submodule checks in Example 5.9 and surrounding exercises.",
     "opening": "Retain the geometric motivation, both pictures, Example 7.1 onwards, splitting, Example 7.7 and the snake lemma. Neither practice task is a numbered exercise.",
     "later": "Return in VI for Betti numbers, VIII for Tor and IX for cochains and long exact sequences. Each needs its own conventions and proof."
   }

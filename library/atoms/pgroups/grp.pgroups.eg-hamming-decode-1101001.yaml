@@ -22,6 +22,14 @@ body: |-
 source:
   path: library/sources/RG.p084-090.codes.json
   part: decode
+lean:
+  path: lean/Arche/Lessons/PGroups/BinaryCodes.lean
+  declaration: Arche.Lessons.PGroups.BinaryCodes.decode_third_place
+  scope: All five steps, for this matrix and these two words. Positions are counted from 0 in Lean,
+    so flip 2 changes the third letter. The first clause checks that column k is k in binary. The haves sent_mem,
+    linear, syndrome, position and recover are steps 1 to 5. The last clause says that a word of H₃ at Hamming
+    distance at most 1 from the received word is the sent word. Nothing is claimed about other received words
+    or the minimum distance of H₃.
 references:
 - RG.p084-090.decoding
 - grp.pgroups.binary-code-closed-under-addition
@@ -51,7 +59,7 @@ steps:
   - syndrome
   - position
 relations:
-- relation: example-of
+- relation: illuminates
   target: grp.pgroups.hamming-code
   reason: This is the decoding rule of part 3 for r = 3 and one error in position 3, checked by direct calculation.
 - relation: same-idea-as

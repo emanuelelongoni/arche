@@ -3,7 +3,7 @@ kind: statement
 cluster: pgroups
 status: draft
 body: |-
-  **Theorem (a linear code is a set of words closed under addition).** Let $n \ge 0$ be an integer and let $C \subseteq \mathbb{F}_2^n$ be a set of binary words of length $n$, added letter by letter modulo $2$. The following are equivalent.
+  **Theorem (a linear code is a set of words closed under addition).** Let $n \ge 1$ be an integer and let $C \subseteq \mathbb{F}_2^n$ be a set of binary words of length $n$, added letter by letter modulo $2$. The following are equivalent.
 
   1. $C$ is not empty, and $u + v \in C$ for all $u, v \in C$.
   2. $C$ is a subgroup of the additive group $\mathbb{F}_2^n$.
@@ -11,7 +11,7 @@ body: |-
 
   In particular, a set of at least two binary words is a linear code ([[grp.pgroups.linear-code]]) exactly when the sum of any two of its words, equal or not, is again one of its words.
 
-  *The two smallest sets.* The empty set is closed under addition and satisfies none of 1, 2 and 3, so "not empty" cannot be left out of 1. The set $\lbrace 0 \rbrace$ satisfies all three. It is not a code in the sense of [[grp.pgroups.linear-code]], because it has no two different words, and so no minimum distance.
+  *The two smallest sets.* The empty set is closed under addition and satisfies none of 1, 2 and 3, so "not empty" cannot be left out of 1. The set $\lbrace 0 \rbrace$ satisfies all three. It is not a code in the sense of [[grp.pgroups.linear-code]], because it has no two different words, and so no minimum distance. The equivalence also holds for $n = 0$, where the empty word $0$ is the only word.
 source:
   path: library/sources/RG.p084-090.codes.json
   part: closed-under-addition

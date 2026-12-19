@@ -1,0 +1,38 @@
+id: lin.closure.span
+kind: statement
+cluster: subspace-closure
+status: draft
+body: |-
+  Let $V$ be a vector space over a field $K$, and let $\operatorname{Sub}(V)$ be the family of all subspaces of $V$. For $S \subseteq V$ let
+  $$\operatorname{span}(S) = \lbrace r_1 v_1 + \cdots + r_n v_n : n \ge 0,\ r_i \in K,\ v_i \in S \rbrace$$
+  be the set of all finite linear combinations of vectors of $S$. The sum with $n = 0$ is the zero vector.
+
+  1. $V \in \operatorname{Sub}(V)$, and the intersection of every nonempty family of subspaces of $V$ is a subspace. So every subset of $V$ has a closure in $\operatorname{Sub}(V)$ as in [[lin.closure.least]].
+  2. That closure is the span. For every $S \subseteq V$,
+  $$\bigcap \lbrace W : W \text{ a subspace of } V,\ S \subseteq W \rbrace = \operatorname{span}(S) .$$
+  3. Consequently $\operatorname{span}(S)$ is the least subspace of $V$ that contains $S$, and $\operatorname{span}(\operatorname{span}(S)) = \operatorname{span}(S)$.
+
+  The left side of part 2 describes the subspace from outside, by the subspaces that contain $S$. The right side describes it from inside, by its vectors. For $S = \varnothing$ both sides are $\lbrace 0 \rbrace$.
+source:
+  path: library/sources/L.p451-454.closure.json
+  part: span
+references:
+- L.p065-068.span-definition
+- L.p065-068.least-subspace
+- L.p053-056.subspace-family
+- L.p451-454.subspace-lattice
+requires:
+- atom: lin.closure.least
+  capability: read
+  reason: Read the closure of a set in a family of subspaces, here in the family of all subspaces.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: The span is the set of finite linear combinations, with the empty sum equal to zero.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: A subspace contains zero and is closed under addition and scaling.
+relations:
+- relation: illuminates
+  target: grp.linear.linear-span
+  reason: That definition gives both descriptions of the span, by combinations and as the smallest subspace
+    containing S. Part 2 identifies the first with the intersection of all subspaces containing S.

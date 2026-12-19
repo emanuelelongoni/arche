@@ -1,0 +1,41 @@
+id: cat.families.regroup
+kind: statement
+cluster: cat-families
+status: draft
+body: |-
+  **Theorem (regrouping three factors).** Let $X_1, X_2, X_3$ be objects of a category, equal or different. Suppose that these four products are given:
+
+  * $P = X_1 \times X_2$ with projections $p_1, p_2$, and $Q = P \times X_3$ with projections $r, s$;
+  * $P' = X_2 \times X_3$ with projections $p_2', p_3'$, and $Q' = X_1 \times P'$ with projections $r', s'$.
+
+  Then:
+
+  1. $Q$ with $p_1 \circ r$, $p_2 \circ r$ and $s$ is a product of $X_1, X_2, X_3$.
+  2. $Q'$ with $r'$, $p_2' \circ s'$ and $p_3' \circ s'$ is a product of $X_1, X_2, X_3$ too.
+  3. There is exactly one isomorphism $f \colon Q \to Q'$ that commutes with these three projections. It is
+     $$f = \langle p_1 \circ r,\ \langle p_2 \circ r,\ s \rangle \rangle .$$
+
+  In short, $(X_1 \times X_2) \times X_3 \cong X_1 \times (X_2 \times X_3)$. In sets, $f$ sends $((x_1, x_2), x_3)$ to $(x_1, (x_2, x_3))$.
+source:
+  path: library/evidence/smith-points.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #496.'
+requires:
+- atom: cat.families.product
+  capability: read
+  reason: The statement is about products of families.
+- atom: cat.products.binary
+  capability: read
+  reason: The four given products have two factors each.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Clause 3 is about an isomorphism.
+relations:
+- relation: generalises
+  target: cat.internal.regroup
+  reason: That is the case of three equal factors, with both arrows written down.
+- relation: generalises
+  target: grp.products.product-commutative-associative
+  reason: Its part 2 is the isomorphism for groups.

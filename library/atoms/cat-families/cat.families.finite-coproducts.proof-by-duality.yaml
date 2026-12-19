@@ -1,0 +1,65 @@
+id: cat.families.finite-coproducts.proof-by-duality
+kind: proof
+cluster: cat-families
+status: draft
+body: |-
+  *Idea.* The theorems on products hold in every category. So they hold in $C^{op}$. Read there, they speak about coproducts of $C$.
+
+  *Step 1: the dictionary.* As in [[cat.square.opposite]], an arrow $f \colon A \to B$ of $C$ is an arrow $f^\star \colon B \to A$ of $C^{op}$, and $(g \circ f)^\star = f^\star \circ g^\star$.
+
+  | In $C$ | In $C^{op}$ |
+  |---|---|
+  | $P$ with $i_j \colon X_j \to P$ is a coproduct | $P$ with $i_j^\star \colon P \to X_j$ is a product |
+  | $I$ is an initial object | $I$ is a terminal object |
+  | $f \colon P \to Q$ is an isomorphism | $f^\star \colon Q \to P$ is an isomorphism |
+  | $f \circ i_j = k_j$ | $i_j^\star \circ f^\star = k_j^\star$ |
+
+  The first line holds by the definition of a coproduct, the second and the third by [[cat.duality.notions]], and the last by the rule for composites.
+
+  *Step 2: uniqueness.* By [[cat.families.comparison]] in $C^{op}$ there is exactly one isomorphism from $Q$ to $P$ in $C^{op}$ that commutes with the projections $k_j^\star$ and $i_j^\star$. By the last two lines of the table it is $f^\star$ for exactly one isomorphism $f \colon P \to Q$ of $C$ with $f \circ i_j = k_j$. This is clause 1. The arrow has changed its direction, as it has to.
+
+  *Step 3: regrouping.* A coproduct $X_1 + X_2$ of $C$ is a product of $X_1$ and $X_2$ in $C^{op}$, and so on for the other three. Clauses 1 and 2 of [[cat.families.regroup]] in $C^{op}$ say that both bracketings are products of $X_1, X_2, X_3$ there. So they are coproducts of the three objects in $C$. The injections are the composites, for example $X_1 \to X_1 + X_2 \to (X_1 + X_2) + X_3$. The isomorphism comes from step 2.
+
+  *Step 4: one factor, and all finite families.* Apply [[cat.families.finite-products]] to $C^{op}$. Its first clause is clause 3 here, since $(1_X)^\star$ is the identity arrow of $X$ in $C^{op}$. Its third clause says that $C^{op}$ has all finite products if and only if it has a terminal object and all binary products. By the table this is clause 4. $\blacksquare$
+
+  *What makes this a proof.* The theorems on products have no hypothesis on the category that could fail for $C^{op}$. Nothing is claimed about products in $C$ itself.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.duality.notions
+- cat.families.comparison
+- cat.families.finite-products
+- cat.families.regroup
+- cat.square.opposite
+proves: cat.families.finite-coproducts
+annotations:
+  provenance:
+  - 'Written by Archē for #496.'
+requires:
+- atom: cat.families.coproduct
+  capability: apply
+  reason: A coproduct of C is a product of the opposite category.
+- atom: cat.square.opposite
+  capability: apply
+  reason: Translate arrows and composites.
+- atom: cat.duality.notions
+  capability: apply
+  reason: Initial and terminal are exchanged, and isomorphisms are kept.
+- atom: cat.families.comparison
+  capability: apply
+  reason: Use it in the opposite category.
+- atom: cat.families.regroup
+  capability: apply
+  reason: Use it in the opposite category.
+- atom: cat.families.finite-products
+  capability: apply
+  reason: Use it in the opposite category.
+steps:
+- id: dictionary
+  output: Coproducts, initial objects and isomorphisms of C, read in the opposite category.
+- id: uniqueness
+  output: The comparison theorem, read back in C.
+- id: regroup
+  output: The regrouping theorem, read back in C.
+- id: finite
+  output: The theorem on finite products, read back in C.

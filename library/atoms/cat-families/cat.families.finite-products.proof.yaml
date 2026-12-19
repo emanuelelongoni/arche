@@ -1,0 +1,47 @@
+id: cat.families.finite-products.proof
+kind: proof
+cluster: cat-families
+status: draft
+body: |-
+  *Idea.* Add the factors one at a time. The cases $n = 0$ and $n = 1$ cannot be reached by multiplying and are treated separately.
+
+  *Step 1: one factor.* Let $a \colon S \to X$. The arrows $u \colon S \to X$ with $1_X \circ u = a$ are exactly $u = a$. So there is exactly one. This is clause 1.
+
+  *Step 2: one or more factors.* Suppose that $C$ has all binary products. We show by induction on $n \ge 1$ that every family of $n$ objects has a product. For $n = 1$ this is step 1. Let $P$ be a product of $X_1, \dots, X_n$, and let $X_{n+1}$ be a further object. There is a product $Q$ of $P$ and $X_{n+1}$. By [[cat.families.one-more-factor]], $Q$ with suitable composite projections is a product of $X_1, \dots, X_{n+1}$. This is the decisive step. If we start from $P = X_1$, the objects that arise are $X_1 \times X_2$, then $(X_1 \times X_2) \times X_3$, and so on. This is clause 2.
+
+  *Step 3: from finite products to the two conditions.* If $C$ has all finite products, the case $n = 2$ gives all binary products. The case $n = 0$ gives a product of no objects, and that is a terminal object ([[cat.products.empty-terminal]]).
+
+  *Step 4: from the two conditions to finite products.* Let $C$ have a terminal object and all binary products. For $n = 0$ the terminal object is a product of the empty family, again by [[cat.products.empty-terminal]]. For $n \ge 1$ use step 2. $\blacksquare$
+
+  *Where the hypotheses enter.* The terminal object is used only for $n = 0$. Binary products are used once for each factor after the first.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.families.one-more-factor
+- cat.products.empty-terminal
+proves: cat.families.finite-products
+annotations:
+  provenance:
+  - 'Written by Archē for #496.'
+requires:
+- atom: cat.families.product
+  capability: apply
+  reason: Use existence and uniqueness of the arrow with given components.
+- atom: cat.families.one-more-factor
+  capability: apply
+  reason: The induction step adds one factor.
+- atom: cat.products.empty-terminal
+  capability: apply
+  reason: Products of no objects are the terminal objects.
+- atom: cat.families.finite
+  capability: apply
+  reason: Having all finite products includes the case of no factors.
+steps:
+- id: one
+  output: X with its identity is a product of one factor.
+- id: induction
+  output: From n factors to n + 1 by one binary product.
+- id: only-if
+  output: The cases n = 2 and n = 0.
+- id: if
+  output: The terminal object for n = 0, and induction for n ≥ 1.

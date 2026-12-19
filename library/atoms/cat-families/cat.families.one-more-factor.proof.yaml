@@ -1,0 +1,35 @@
+id: cat.families.one-more-factor.proof
+kind: proof
+cluster: cat-families
+status: draft
+body: |-
+  *Idea.* An arrow into $Q$ is built in two stages, and each stage leaves no choice.
+
+  *Step 1: an arrow exists.* Let $S$ be an object with arrows $a_j \colon S \to X_j$ for $j \in J$ and $b \colon S \to Y$. Since $P$ is a product, there is $u \colon S \to P$ with $p_j \circ u = a_j$ for all $j$. Since $Q$ is a product, there is $v \colon S \to Q$ with $r \circ v = u$ and $s \circ v = b$. Then
+  $$(p_j \circ r) \circ v = p_j \circ u = a_j \quad\text{for all } j, \qquad s \circ v = b .$$
+
+  *Step 2: there is no other.* Let $w \colon S \to Q$ also satisfy $(p_j \circ r) \circ w = a_j$ for all $j$, and $s \circ w = b$. This is the decisive step: look at $r \circ w \colon S \to P$ first. Its components are $p_j \circ (r \circ w) = a_j$, the same as those of $u$. By uniqueness for $P$, $r \circ w = u$. So $w$ has the components $u$ and $b$ in $Q$, the same as $v$. By uniqueness for $Q$, $w = v$. $\blacksquare$
+
+  *Where the hypotheses enter.* Each step uses both products once. Nothing is said about the number of indices. If $J$ is empty, then $P$ is a terminal object, and the theorem says that $Q$ with $s$ alone is a product of the family with the single member $Y$.
+source:
+  path: library/evidence/smith-points.md
+references: []
+proves: cat.families.one-more-factor
+annotations:
+  provenance:
+  - 'Written by Archē for #496.'
+requires:
+- atom: cat.families.product
+  capability: apply
+  reason: Use existence and uniqueness of the arrow with given components.
+- atom: cat.products.binary
+  capability: apply
+  reason: Use existence and uniqueness of the arrow with two given components.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites and remove identity arrows.
+steps:
+- id: exists
+  output: Pair into P, then pair the result with b into Q.
+- id: unique
+  output: The composite with r is fixed by P, and then the arrow itself by Q.

@@ -1,0 +1,44 @@
+id: x.cat.families.dualize.solution
+kind: solution
+cluster: cat-families
+status: draft
+body: |-
+  *Part (a).* Reverse all arrows. Projections $P \to X_j$ become injections $X_j \to P$, products become coproducts, and a terminal object becomes an initial one.
+
+  * Two coproducts $P$, $Q$ of the same family, with injections $i_j$ and $k_j$, are isomorphic, by exactly one isomorphism $f \colon P \to Q$ with $f \circ i_j = k_j$ for all $j$. Now the isomorphism is composed *after* the injections.
+  * $(X_1 + X_2) + X_3 \cong X_1 + (X_2 + X_3)$, as soon as these coproducts exist.
+  * All finite coproducts exist if and only if there are an initial object and all binary coproducts. The initial object is the coproduct of no objects.
+
+  *Part (b).* Let $C$ be any category. The three facts hold in every category, so they hold in $C^{op}$. A product of $C^{op}$ is a coproduct of $C$, and a terminal object of $C^{op}$ is an initial object of $C$. So the facts for $C^{op}$ are the dual facts for $C$. The details are in [[cat.families.finite-coproducts]].
+
+  *Part (c).* The arrows $m \to s$ and $n \to s$ both exist if and only if $\max(m, n) \le s$, that is, if there is an arrow $\max(m, n) \to s$. Parallel arrows are equal here, so $\max(m, n)$ is a coproduct of $m$ and $n$. The number $0$ has exactly one arrow to every number, so it is initial. By the third dual fact, all finite coproducts exist. But there is no greatest number, so there is no terminal object, and the product of no objects is missing.
+
+  Duality turns a statement about *all* categories into another one about all categories. "There are all finite coproducts" is a statement about one category $C$. Its dual is a true statement about $C^{op}$, here the natural numbers with $\ge$, and says nothing about $C$. $\blacksquare$
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.families.finite-coproducts
+solves: x.cat.families.dualize
+annotations:
+  provenance:
+  - 'Written by Archē for #496.'
+requires:
+- atom: cat.families.coproduct
+  capability: apply
+  reason: Write out what a coproduct is.
+- atom: cat.families.finite-coproducts
+  capability: apply
+  reason: It contains the three dual facts.
+- atom: cat.duality.principle
+  capability: apply
+  reason: Duality is about statements that hold in every category.
+- atom: cat.order.thin
+  capability: apply
+  reason: Parallel arrows are equal, and an arrow m → n means m ≤ n.
+steps:
+- id: duals
+  output: Products become coproducts, projections injections, terminal initial.
+- id: opposite
+  output: The facts for the opposite category are the dual facts for the category.
+- id: order
+  output: The larger number is a coproduct, 0 is initial, and no terminal object exists.

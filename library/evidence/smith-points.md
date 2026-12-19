@@ -73,3 +73,32 @@ f × 1 needs a product of X′ and Y there, and the book does not say that there
 is one. There is: V, with f ∘ π₁ and π₂, is the only object with arrows to both,
 and it has only one arrow to each. Our witness in the category of sets does not
 need this check.
+
+## Finite products
+
+Ticket #496. Cluster [cat-families](../clusters/cat-families.json).
+
+| Unit | PDF | Atoms |
+|---|---|---|
+| `S.t43` | 128 | [Comparison of two products](../atoms/cat-families/cat.families.comparison.yaml) of any family, held since #497, and the [problem](../atoms/cat-families/x.cat.families.three-factors.yaml) for three factors |
+| `S.t44` | 128–129 | [One more factor](../atoms/cat-families/cat.families.one-more-factor.yaml) with the [proof](../atoms/cat-families/cat.families.one-more-factor.proof.yaml), and [regrouping](../atoms/cat-families/cat.families.regroup.yaml), clause 1 |
+| `S.t45` | 129 | [Regrouping three factors](../atoms/cat-families/cat.families.regroup.yaml), clause 3, with the [proof](../atoms/cat-families/cat.families.regroup.proof.yaml) |
+| `S.n13.1.identity-question` | 129 | The [problem on equality](../atoms/cat-families/x.cat.families.strict-bracketing.yaml) and its [solution](../atoms/cat-families/x.cat.families.strict-bracketing.solution.yaml) |
+| `S.n13.2.n-ary`, `S.n13.2.unary`, `S.t46` | 129–130 | [Finite products](../atoms/cat-families/cat.families.finite-products.yaml), clauses 2, 1 and 3, with the [proof](../atoms/cat-families/cat.families.finite-products.proof.yaml) |
+| `S.d57` | 130 | [Binary and finite products](../atoms/cat-families/cat.families.finite.yaml) |
+| `S.n13.2.dualize` | 130 | [Finite coproducts](../atoms/cat-families/cat.families.finite-coproducts.yaml) with the [proof by duality](../atoms/cat-families/cat.families.finite-coproducts.proof-by-duality.yaml), the [definition of a coproduct of a family](../atoms/cat-families/cat.families.coproduct.yaml) and the [problem](../atoms/cat-families/x.cat.families.dualize.yaml) |
+
+Where our argument differs from the book:
+
+* The book proves Theorem 44 for three factors and says that more factors work
+  in the same way. We prove the step from any family to the same family with
+  one more member, by the book's argument. Theorem 44 is the case of two
+  factors and a third. The induction for finite families uses the same step.
+* We also give a formula for the isomorphism in Theorem 45.
+* The book asks in which categories the two bracketings are equal, and gives no
+  answer. We separate two questions, equality of the objects and equality of
+  the isomorphism with the identity. Partial orders give yes to both. Pairs of
+  sets, and one object with all functions on the natural numbers, show what can
+  go wrong. We do not list all categories in which the answer is yes.
+* The book asks how the theorems dualise. We apply them in the opposite
+  category, and write out the dictionary.

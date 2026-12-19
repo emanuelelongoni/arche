@@ -1,0 +1,26 @@
+id: cat.families.one-more-factor
+kind: statement
+cluster: cat-families
+status: draft
+body: |-
+  **Theorem (one more factor).** In any category let $(X_j)_{j \in J}$ be a family of objects. The collection $J$ of indices may have any size, and it may be empty. Let $Y$ be one more object. Suppose that
+
+  * $P$ with projections $p_j \colon P \to X_j$ is a product of the family, and
+  * $Q$ with projections $r \colon Q \to P$ and $s \colon Q \to Y$ is a product of $P$ and $Y$.
+
+  Then $Q$ with the arrows $p_j \circ r$, one for each $j \in J$, and $s$ is a product of the enlarged family that consists of all the $X_j$ and $Y$.
+
+  *In sets*, for two sets $X_1, X_2$ and a third set $Y$, this says that $((x_1, x_2), y)$ can be used as a triple. The three readings are the first entry of the first entry, the second entry of the first entry, and the second entry.
+source:
+  path: library/evidence/smith-points.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #496.'
+requires:
+- atom: cat.families.product
+  capability: read
+  reason: The statement is about products of families.
+- atom: cat.products.binary
+  capability: read
+  reason: Q is a product of two objects, P and Y.

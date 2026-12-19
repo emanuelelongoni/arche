@@ -1,0 +1,36 @@
+id: cat.families.finite
+kind: definition
+cluster: cat-families
+status: draft
+body: |-
+  **Definition (binary and finite products).** A category *has all binary products* if any two of its objects have a product ([[cat.products.binary]]).
+
+  It *has all finite products* if every finite family $X_1, \dots, X_n$ of its objects has a product ([[cat.families.product]]), for every $n \ge 0$. The case $n = 0$ counts. It asks for a terminal object ([[cat.products.empty-terminal]]).
+
+  Both conditions say that products exist. To choose one product for each family is an additional step.
+
+  *Examples.* Sets and groups have all finite products ([[cat.families.sets]], [[grp.products.product-universal-property-family]]). The natural numbers with $\le$, read as a category, have all binary products and not all finite ones. An arrow $s \to m$ together with an arrow $s \to n$ means that $s$ is at most the smaller of the two numbers, so this smaller number is a product of $m$ and $n$. But there is no greatest natural number, so there is no terminal object.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.families.product
+- cat.families.sets
+- cat.products.binary
+- cat.products.empty-terminal
+- grp.products.product-universal-property-family
+annotations:
+  provenance:
+  - 'Written by Archē for #496.'
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: The first condition is about two factors.
+- atom: cat.families.product
+  capability: read
+  reason: The statement is about products of families.
+- atom: cat.products.empty-terminal
+  capability: apply
+  reason: A product of no objects is a terminal object.
+- atom: cat.order.thin
+  capability: apply
+  reason: The example reads an order as a category.

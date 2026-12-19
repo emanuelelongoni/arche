@@ -1,0 +1,36 @@
+id: x.cat.families.three-factors.solution
+kind: solution
+cluster: cat-families
+status: draft
+body: |-
+  *Two arrows.* Since $O'$ is a product, there is exactly one arrow $f \colon O \to O'$ with $\pi_j' \circ f = \pi_j$ for every $j$. Since $O$ is a product, there is an arrow $g \colon O' \to O$ with $\pi_j \circ g = \pi_j'$ for every $j$.
+
+  *The round trips.* For every $j$,
+  $$\pi_j \circ (g \circ f) = \pi_j' \circ f = \pi_j = \pi_j \circ 1_O .$$
+  So $g \circ f$ and $1_O$ are arrows $O \to O$ with the same three components, and $O$ allows only one such arrow. Hence $g \circ f = 1_O$. In the same way $\pi_j' \circ (f \circ g) = \pi_j \circ g = \pi_j'$ for every $j$, so $f \circ g = 1_{O'}$.
+
+  *Exactly one.* So $f$ is an isomorphism. There is no other with the required property, because there is not even another arrow with it. $\blacksquare$
+
+  Every line holds for each $j$ separately, so the argument works for any number of factors, including none. This is [[cat.families.comparison]].
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.families.comparison
+solves: x.cat.families.three-factors
+annotations:
+  provenance:
+  - 'Written by Archē for #496.'
+requires:
+- atom: cat.families.product
+  capability: apply
+  reason: Use existence and uniqueness of the arrow with given components.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Check both equations of an inverse.
+steps:
+- id: arrows
+  output: One arrow each way that respects the projections.
+- id: round-trips
+  output: Both composites have the components of an identity arrow.
+- id: unique
+  output: No other arrow respects the projections.

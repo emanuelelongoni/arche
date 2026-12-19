@@ -120,6 +120,8 @@ open. Owner acceptance is unassessed. The next suggested claim under
 contrast with 50 and the projection question in 51 before the first
 proof. Start by deriving existence in both orders from terminality alone
 and recover the two isomorphisms. Keep 50, both sides of 51, 52 and its
-answer on 136, and 53 onward open. The
+answer on 136, and 53 onward open. Since #494 and #495 Theorems 49 to 58 are
+covered in [`cat-terminal`](../clusters/cat-terminal.json) and
+[`cat-pairing`](../clusters/cat-pairing.json). The
 [earlier handoff](pair-codes.md) retains the other survey obligations,
 including the alternative argument for 39.

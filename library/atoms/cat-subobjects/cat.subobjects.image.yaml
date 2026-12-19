@@ -1,0 +1,37 @@
+id: cat.subobjects.image
+kind: definition
+cluster: cat-subobjects
+status: draft
+body: |-
+  **Definition (image of an arrow).** Let $f \colon X \to Y$ be an arrow of a category. An *image* of $f$ is a subobject $(I, m)$ of its target $Y$ with two properties.
+
+  1. The arrow $f$ factors through $(I, m)$: there is an arrow $e \colon X \to I$ with $f = m \circ e$.
+  2. It is included in every other such subobject: if $f$ also factors through a subobject $(I', m')$ of $Y$, then $(I, m) \preccurlyeq (I', m')$. That is, $m = m' \circ u$ for some arrow $u \colon I \to I'$.
+
+  In short, an image of $f$ is a least subobject of $Y$ through which $f$ factors. No elements are mentioned.
+
+  *Example.* A monic arrow $f$ is its own image, as the subobject $(X, f)$. Indeed $f = f \circ 1_X$. And if $f = m' \circ e'$ with $m'$ monic, then this equation says that $(X, f) \preccurlyeq (I', m')$.
+
+  For a function between sets, the usual image with its inclusion is an image in this sense ([[cat.subobjects.image-of-function]]). In other categories an arrow may have no image ([[cat.subobjects.always-has-image]]).
+
+  *The arrow $e$ need not be epic.* Take the category with one object $\bullet$ and two arrows, the identity arrow $1$ and an arrow $f$ with $f \circ f = f$. Its only monic arrow is $1$ ([[cat.factor.always-exists.witness]], where $f$ is called $0$). So $(\bullet, 1)$ is an image of $f$, with $e = f$, and this $e$ is not epic. The arrow $f$ has an image, but no epi-mono factorisation.
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.subobjects.image-of-function
+- cat.subobjects.always-has-image
+- cat.factor.always-exists.witness
+annotations:
+  provenance:
+  - 'Written by Archē for #519.'
+requires:
+- atom: cat.subobjects.subobject
+  capability: read
+  reason: An image is a subobject, and it is compared with others by inclusion.
+- atom: cat.products.arrows
+  capability: read
+  reason: Factoring through a subobject means being a composite.
+relations:
+- relation: contrasts-with
+  target: cat.factor.epi-mono
+  reason: There the first arrow has to be epic. Here the second arrow has to be least.

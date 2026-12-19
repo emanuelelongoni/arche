@@ -63,3 +63,27 @@ Where we differ from the book:
   injective.
 * For spaces the book leaves the reason to the reader. Our solution also counts
   the classes for a space with two points. So no other matching can work there.
+
+## Images
+
+Ticket #519.
+
+| Unit | PDF | Atoms |
+| --- | --- | --- |
+| `S.d93` | 221 | [Definition](../atoms/cat-subobjects/cat.subobjects.image.yaml) |
+| `S.n23.4.set-image` | 220 | [The image of a function is an image](../atoms/cat-subobjects/cat.subobjects.image-of-function.yaml), parts 1 and 3, and the [problem](../atoms/cat-subobjects/x.cat.subobjects.way-back.yaml) |
+| `S.n23.4.set-source` | 221 | [The image of a function is an image](../atoms/cat-subobjects/cat.subobjects.image-of-function.yaml), part 2 |
+| `S.n23.4.unique` | 221 | [Uniqueness](../atoms/cat-subobjects/cat.subobjects.image-unique.yaml) and [an arrow without an image](../atoms/cat-subobjects/cat.subobjects.always-has-image.witness.yaml), against [the claim that there always is one](../atoms/cat-subobjects/cat.subobjects.always-has-image.yaml) |
+
+Where we differ from the book:
+
+* The book says that an arrow need not have an image, and gives no example. Ours
+  is a category with three sets and eight functions.
+* It announces for a later chapter that images are unique up to isomorphism in
+  categories that are enough like the category of sets. Uniqueness needs no such
+  condition. Wherever an arrow has an image, the definition determines it up to
+  equivalence. What can fail is that there is one.
+* It asks why there is in general no arrow back from a larger subobject. We give
+  an example and say exactly when there is one.
+* We add that the arrow from the source to the image need not be epic, with the
+  category of two arrows used under #482.

@@ -1,0 +1,34 @@
+id: x.cat.subobjects.way-back.solution
+kind: solution
+cluster: cat-subobjects
+status: draft
+body: |-
+  *Idea.* The function $m'$ may reach elements of $Y$ that $f$ never reaches. These elements have nowhere to go in $f[X]$.
+
+  *Example.* Let $X = \lbrace 0 \rbrace$, $Y = \lbrace 0, 1 \rbrace$ and $f(0) = 0$. Take $I' = Y$, $m' = 1_Y$ and $e' = f$. Then $f = m' \circ e'$. Here $f[X] = \lbrace 0 \rbrace$. The only function $v \colon Y \to \lbrace 0 \rbrace$ sends $1$ to $0$, so $m(v(1)) = 0$, while $m'(1) = 1$. So $m \circ v \neq m'$.
+
+  *When it exists.* Suppose that $m \circ v = m'$. Then $m'(i) = m(v(i)) = v(i)$ for each $i$ in $I'$, so every value of $m'$ lies in $f[X]$. Conversely, if every value of $m'$ lies in $f[X]$, put $v(i) = m'(i)$. Then $m \circ v = m'$. So $v$ exists exactly when
+  $$m'[I'] \subseteq f[X] .$$
+  Every value $f(x) = m'(e'(x))$ of $f$ is a value of $m'$. So the condition says that $m'[I'] = f[X]$: the function $m'$ reaches the values of $f$ and nothing else. This is part 3 of [[cat.subobjects.image-of-function]]. $\blacksquare$
+
+  Since $m'$ is injective, the condition also says that $e'$ is surjective. If $e'(x)$ runs through all of $I'$, then $m'$ has only the values $f(x)$. If some $i$ is not of the form $e'(x)$, then $m'(i)$ is different from every $m'(e'(x)) = f(x)$.
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.subobjects.image-of-function
+solves: x.cat.subobjects.way-back
+annotations:
+  provenance:
+  - 'Written by Archē for #519.'
+requires:
+- atom: cat.quotients.maps
+  capability: apply
+  reason: Use the description of the image and of its inclusion.
+- atom: cat.cancel.functions
+  capability: apply
+  reason: Use that m′ is injective in the last paragraph.
+steps:
+- id: example
+  output: The element 1 is reached by m′ and not by f, so v has no correct value there.
+- id: condition
+  output: v exists exactly when m′[I′] = f[X].

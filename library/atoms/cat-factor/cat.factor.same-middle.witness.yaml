@@ -1,0 +1,51 @@
+id: cat.factor.same-middle.witness
+kind: witness
+cluster: cat-factor
+status: draft
+body: |-
+  In the category $\mathbf{Mon}$ of monoids, let $i \colon (\mathbb{N}, +, 0) \to (\mathbb{Z}, +, 0)$ send each natural number to itself. This arrow is both monic and epic ([[cat.group.nat-int]]).
+
+  *Step 1: two factorisations.* Identity arrows are monic and epic ([[cat.cancel.monic-rules]], [[cat.cancel.epic-rules]]). So
+  $$i = i \circ 1_{\mathbb{N}} \qquad \text{and} \qquad i = 1_{\mathbb{Z}} \circ i$$
+  are both epi-mono factorisations of $i$. In the first the epic arrow is $1_{\mathbb{N}}$ and the middle object is $\mathbb{N}$. In the second the epic arrow is $i$ and the middle object is $\mathbb{Z}$.
+
+  *Step 2: $\mathbb{N}$ and $\mathbb{Z}$ are not isomorphic monoids.* Let $h \colon \mathbb{Z} \to \mathbb{N}$ be a monoid homomorphism. Then
+  $$h(1) + h(-1) = h(0) = 0 .$$
+  Two natural numbers with sum $0$ are both $0$. So $h(1) = 0 = h(0)$, and $h$ is not injective. An isomorphism has an inverse function, so it is injective. Hence there is no isomorphism from $\mathbb{Z}$ to $\mathbb{N}$. There is none from $\mathbb{N}$ to $\mathbb{Z}$ either, since its inverse would go from $\mathbb{Z}$ to $\mathbb{N}$. $\blacksquare$
+
+  There is a bijection between the sets $\mathbb{N}$ and $\mathbb{Z}$. So it is the addition that tells the two objects apart, and not their size.
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.group.nat-int
+- cat.cancel.monic-rules
+- cat.cancel.epic-rules
+refutes: cat.factor.same-middle
+annotations:
+  provenance:
+  - 'Written by Archē for #482.'
+requires:
+- atom: cat.group.nat-int
+  capability: apply
+  reason: The inclusion is monic and epic among monoids.
+- atom: cat.group.monoids
+  capability: apply
+  reason: Arrows are monoid homomorphisms, so h respects sums and zero.
+- atom: cat.cancel.monic-rules
+  capability: apply
+  reason: The identity arrow of ℤ is monic.
+- atom: cat.cancel.epic-rules
+  capability: apply
+  reason: The identity arrow of ℕ is epic.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: An isomorphism has an inverse arrow.
+relations:
+- relation: contrasts-with
+  target: cat.factor.sets-unique
+  reason: Among sets the middle object is determined up to a bijection.
+steps:
+- id: two-ways
+  output: i = i ∘ 1 goes through ℕ, and i = 1 ∘ i goes through ℤ.
+- id: not-isomorphic
+  output: Every homomorphism from ℤ to ℕ sends 1 and 0 to 0, so none is an isomorphism.

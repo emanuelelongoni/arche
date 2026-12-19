@@ -1,0 +1,38 @@
+id: cat.factor.epi-mono
+kind: definition
+cluster: cat-factor
+status: draft
+body: |-
+  **Definition (epi-mono factorisation).** Let $f \colon A \to B$ be an arrow of a category. An *epi-mono factorisation* of $f$ consists of an object $I$, an epic arrow $e \colon A \to I$ and a monic arrow $m \colon I \to B$ with
+  $$f = m \circ e .$$
+  The arrow $e$ comes first. We say that the factorisation goes *through* $I$.
+
+  *Example.* In the category of sets, the function $f \colon \mathbb{Z} \to \mathbb{Z}$ with $f(n) = |n|$ goes through $\mathbb{N}$. Let $e \colon \mathbb{Z} \to \mathbb{N}$ send $n$ to $|n|$, and let $m \colon \mathbb{N} \to \mathbb{Z}$ send each natural number to itself. Then $e$ is surjective, hence epic ([[cat.cancel.surjective]]), $m$ is injective, hence monic ([[cat.cancel.injective]]), and $f = m \circ e$.
+
+  *Two easy cases.* Identity arrows are monic and epic ([[cat.cancel.monic-rules]], [[cat.cancel.epic-rules]]). So a monic arrow $f$ has the factorisation $f \circ 1_A$ through $A$, and an epic arrow $f$ has the factorisation $1_B \circ f$ through $B$.
+
+  The definition does not say that a factorisation exists, or that there is only one. Both hold for sets, the second up to a bijection ([[cat.factor.through-image]], [[cat.factor.sets-unique]]). Both can fail elsewhere ([[cat.factor.always-exists]], [[cat.factor.same-middle]]).
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.cancel.surjective
+- cat.cancel.injective
+- cat.cancel.monic-rules
+- cat.cancel.epic-rules
+- cat.factor.through-image
+- cat.factor.sets-unique
+- cat.factor.always-exists
+- cat.factor.same-middle
+annotations:
+  provenance:
+  - 'Written by Archē for #482.'
+requires:
+- atom: cat.cancel.epi
+  capability: read
+  reason: The first arrow of the factorisation is epic.
+- atom: cat.cancel.mono
+  capability: read
+  reason: The second arrow of the factorisation is monic.
+- atom: cat.products.arrows
+  capability: read
+  reason: A factorisation writes an arrow as a composite.

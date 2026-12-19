@@ -71,3 +71,12 @@ relations:
   target: ring.reduction.test.proof
   reason: There the reduction keeps the degree of the product, so it keeps the degree of both factors. Here a factor
     may lose degree, and only the sum of the two reduced degrees is known.
+lean:
+  path: lean/Arche/Lessons/Rings/Eisenstein.lean
+  declaration: Arche.EisensteinDivisibility.eisenstein
+  scope: For every commutative ring, prime ideal P and natural n, zero included, and every f with no term above xⁿ,
+    under the three conditions of the statement. Degrees are in the convention where the zero polynomial has degree
+    −∞. The theorems quotient_domain and reduce are step 1. In step 2 lowest_coeff and highest_coeff isolate one
+    product in the coefficient sum, and single_terms derives r + s = n and i + j = n and concludes that the ends
+    coincide. The theorem positive_exponents is step 3, and constant_terms with constant_product is step 4. No Eisenstein
+    result of Mathlib is used.

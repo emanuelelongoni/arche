@@ -14,7 +14,7 @@ body: |-
 
   *Step 3: multiplication by $q$ becomes $q(T)$.* Applying step 2 $m$ times gives $e_v(x^m p) = T^m e_v(p)$. Now fix $p$. Both $e_v(qp)$ and $q(T) e_v(p)$ are linear in $q$. For the second, this is step 1 with the vector $e_v(p)$ in place of $v$. The two sides agree at each $q = x^m$, so they agree at every $q$. This completes part 1.
 
-  *Step 4: the image is the span.* By definition the image of $e_v$ is the set $\langle v \rangle_T$. Each value $\sum a_n T^n v$ is a finite combination of the vectors $T^n v$, so it lies in their span. Conversely, the image of the linear map $e_v$ is a subspace, and it contains every $T^n v = e_v(x^n)$. So it contains their span. This is part 2.
+  *Step 4: the image is the span.* By definition the image of $e_v$ is the set $\langle v \rangle_T$. Each value $\sum a_n T^n v$ is a finite combination of the vectors $T^n v$, so it lies in their span. Conversely, the image is a subspace. By step 1 it contains $e_v(0) = 0$, and it is closed under sums and multiples because $e_v(p) + e_v(q) = e_v(p+q)$ and $r\, e_v(p) = e_v(rp)$. It contains every $T^n v = e_v(x^n)$, so it contains their span. This is part 2.
 
   *Step 5: the image is $T$-invariant.* It contains $v = e_v(1)$. If $w = e_v(p)$ lies in it, then $Tw = e_v(xp)$ by step 2, and this lies in it too.
 
@@ -28,6 +28,15 @@ references:
 - L.p281-284.invariant-submodules
 - L.p281-284.cyclic-submodule
 proves: lin.cyclic.image
+lean:
+  path: lean/Arche/Lessons/Linear/CyclicSpace.lean
+  declaration: Arche.Lessons.Linear.CyclicSpace.image
+  scope: All three parts and the case v = 0, for every linear operator on a vector space over a field, with
+    no condition on the dimension. Here evaluate is the finite sum of the definition, and q(T)w is written
+    evaluate T w q. The haves linear, shift, multiply, span, invariant and smallest are steps 1 to 6. The
+    first three call the lemmas evaluate_linear, evaluate_X_mul and evaluate_mul, which compare coefficients,
+    check the powers of x, and iterate, as in the prose. The closure conditions in step 4 are the fields of
+    cyclic. The lemma evaluate_eq_aeval, that evaluate agrees with Mathlib's aeval, is not used in the proof.
 requires:
 - atom: lin.cyclic.evaluation
   capability: apply
@@ -37,11 +46,10 @@ requires:
   reason: Identify the image of e_v with the cyclic subspace in step 4.
 - atom: lin.maps.linear
   capability: apply
-  reason: Use that T respects sums and multiples in step 2, and that the image of a linear map is a subspace
-    in step 4.
+  reason: Check both identities for e_v in step 1, and use that T respects sums and multiples in step 2.
 - atom: lin.maps.vector-laws
   capability: apply
-  reason: Collect coefficients in step 1, and use closure of a subspace under combinations in steps 4 and 6.
+  reason: Collect coefficients in step 1, check the conditions for a subspace in step 4, and use them for W in step 6.
 - atom: lin.coords.basis
   capability: apply
   reason: The span in step 4 consists of the finite combinations of the family of vectors Tⁿv.

@@ -86,6 +86,7 @@ import Arche.Lessons.Linear.AffineTwoTransitive
 import Arche.Lessons.Linear.BasisExtension
 import Arche.Lessons.Linear.Channels
 import Arche.Lessons.Linear.Coordinates
+import Arche.Lessons.Linear.CyclicSpace
 import Arche.Lessons.Linear.DualKernel
 import Arche.Lessons.Linear.IndependentEigenvectors
 import Arche.Lessons.Linear.LDU

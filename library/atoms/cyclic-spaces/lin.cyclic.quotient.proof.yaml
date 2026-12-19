@@ -21,7 +21,7 @@ body: |-
 
   *Step 4: the inverse map.* Let $w \in \langle v \rangle_T$. Then $w = p(T)v$ for some $p$. If $p'$ is another polynomial with $p'(T)v = w$, then $p + A = p' + A$ by step 2, read from right to left. So $\psi(w) = p + A$ depends only on $w$.
 
-  *Step 5: the two composites.* For a class $p + A$, the vector $w = \varphi(p + A) = p(T)v$ is the value of $p$ itself, so $\psi(\varphi(p + A)) = p + A$. For $w \in \langle v \rangle_T$, choose $p$ with $p(T)v = w$. Then $\varphi(\psi(w)) = \varphi(p + A) = p(T)v = w$. Hence $\varphi$ is bijective with inverse $\psi$. Being linear by step 3, it is an isomorphism of vector spaces, and $\psi$ is linear too. $\blacksquare$
+  *Step 5: the two composites.* For a class $p + A$, the vector $w = \varphi(p + A) = p(T)v$ is the value of $p$ itself, so $\psi(\varphi(p + A)) = p + A$. For $w \in \langle v \rangle_T$, choose $p$ with $p(T)v = w$. Then $\varphi(\psi(w)) = \varphi(p + A) = p(T)v = w$. Hence $\varphi$ is bijective with inverse $\psi$. It is linear by step 3, so it is an isomorphism of vector spaces. $\blacksquare$
 
   *Where the hypotheses enter.* Linearity of $e_v$ alone makes the kernel a subspace of $K[x]$. The equation $e_v(qp) = q(T)e_v(p)$ is what closes it under multiplication by every polynomial, and it gives part 3 as well. The dimension of $V$ plays no part.
 
@@ -33,6 +33,15 @@ references:
 - L.p165-168.first-isomorphism
 - lin.cyclic.image
 proves: lin.cyclic.quotient
+lean:
+  path: lean/Arche/Lessons/Linear/CyclicSpace.lean
+  declaration: Arche.Lessons.Linear.CyclicSpace.quotient
+  scope: All three parts, for every linear operator on a vector space over a field, with no condition on the
+    dimension. The map φ is descend, ψ is lift, and equivalence joins them into a linear equivalence. Step
+    1 is the closure fields of annihilator, whose type says that it is an ideal, and the lemma ideal. Step
+    2 is classes, proved as an equivalence, and descend. Step 3 is structure', step 4 is lift and inverse,
+    and step 5 is composites, with one identity for each order. The two extreme cases are the separate theorems
+    extreme_zero and extreme_free.
 requires:
 - atom: lin.cyclic.image
   capability: apply

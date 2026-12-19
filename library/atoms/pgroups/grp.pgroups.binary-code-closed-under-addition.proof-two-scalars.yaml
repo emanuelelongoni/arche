@@ -19,7 +19,7 @@ body: |-
 
   *Step 5: 3 implies 1.* A subspace contains $0$, so it is not empty, and it is closed under addition.
 
-  *Step 6: codes and the two smallest sets.* Suppose $C$ has at least two words. Then $C$ is not empty, and it is a linear code exactly when it is a subgroup. By the equivalence of 1 and 2 this holds exactly when $C$ is closed under addition. The empty set is closed under addition because it has no two words to test, and it fails 1, 2 and 3 because each of them requires an element. The set $\lbrace 0 \rbrace$ satisfies 1, since $0 + 0 = 0$, and therefore 2 and 3. It has no two different words. For $n = 0$ the words form the trivial group $\lbrace 0 \rbrace$, and steps 1 to 5 hold as they stand. $\blacksquare$
+  *Step 6: codes and the two smallest sets.* Suppose $C$ has at least two words. Then $C$ is not empty, and it is a linear code exactly when it is a subgroup. By the equivalence of 1 and 2 this holds exactly when $C$ is closed under addition. The empty set is closed under addition because it has no two words to test, and it fails 1, 2 and 3 because each of them requires an element. The set $\lbrace 0 \rbrace$ satisfies 1, since $0 + 0 = 0$, and therefore 2 and 3. It has no two different words, so the set of distances between different words is empty and has no minimum. For $n = 0$ the words form the trivial group $\lbrace 0 \rbrace$, and steps 1 to 5 hold as they stand. $\blacksquare$
 
   *Where the field enters.* Step 2 uses $1 + 1 = 0$, and step 3 uses that $0$ and $1$ are the only scalars.
 source:
@@ -34,7 +34,8 @@ lean:
     the underlying set of a Mathlib AddSubgroup or Submodule over ZMod 2, and a linear code is a subgroup with
     two different words. The lemma two_facts is step 1, closed_gives_subgroup step 2, combination_is_sum step
     3, subgroup_gives_subspace step 4 with combinations of 0, 2 and 1 terms, and subspace_gives_closed step
-    5. The last clauses are step 6, with the claim on minimum distance read as the absence of two different words.
+    5. The last clauses are step 6. The companion theorem smallest_codes adds the two boundary facts, that 0 is the only word
+    of length 0 and that the set of distances between different words of {0} is empty, for every length.
 references:
 - RG.p084-090.codes
 requires:

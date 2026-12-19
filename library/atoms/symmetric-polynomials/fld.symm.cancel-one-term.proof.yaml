@@ -14,7 +14,9 @@ body: |-
 
   *Step 3: the leading terms cancel.* By [[fld.symm.leading-exponent]] the coefficient of $s^e$ at $T(e) = a$ is $1$. So the coefficient of $q$ at $a$ is $c - c \cdot 1 = 0$.
 
-  *Step 4: nothing larger appears.* Let $b$ occur in $q$. Then $b$ occurs in $p$ or in $s^e$, since otherwise its coefficient in $q$ would be $0 - c \cdot 0 = 0$. If $b$ occurs in $p$, then $b = a$ or $b \prec a$, because $a$ is the leading exponent of $p$. If $b$ occurs in $s^e$, then $b = T(e) = a$ or $b \prec a$, by [[fld.symm.leading-exponent]]. By step 3, $b \neq a$. So $b \prec a$. $\blacksquare$
+  *Step 4: nothing larger appears.* Let $b$ occur in $q$. Then $b$ occurs in $p$ or in $s^e$, since otherwise its coefficient in $q$ would be $0 - c \cdot 0 = 0$. If $b$ occurs in $p$, then $b = a$ or $b \prec a$, because $a$ is the leading exponent of $p$. If $b$ occurs in $s^e$, then $b = T(e) = a$ or $b \prec a$, by [[fld.symm.leading-exponent]]. By step 3, $b \neq a$. So $b \prec a$.
+
+  *Step 5: what is left.* If $q \ne 0$, it has exactly one leading exponent by [[fld.symm.lex-total]]. That exponent occurs in $q$, so it precedes $a$ by step 4, and $q$ is symmetric by step 2. If $p = c$ is a nonzero constant, then $0$ is the only exponent that occurs, so $a = 0$ and $e = 0$. Then $s^e = 1$ and $q = c - c = 0$. $\blacksquare$
 
   *Where the hypotheses enter.* Symmetry of $p$ is used twice. In step 1 it makes the exponents $a_i - a_{i+1}$ natural numbers, and in step 2 it passes to $q$, so that the step can be applied again. Step 3 works over every commutative ring because the leading coefficient of $s^e$ is $1$.
 source:
@@ -36,13 +38,18 @@ requires:
 - atom: fld.symm.lex-order
   capability: apply
   reason: Step 4 uses that the other exponents in p precede a.
+- atom: fld.symm.lex-total
+  capability: apply
+  reason: Step 5 uses that a nonzero polynomial has exactly one leading exponent.
 lean:
   path: lean/Arche/Lessons/SymmetricLeading.lean
   declaration: Arche.SymmetricLeading.cancel_one_term
   scope: |-
     All three parts for every commutative ring and every n. steps a is the exponent e. It is formed with
     truncated subtraction, and the first conclusion says that no truncation happens. Step 1 is dec and fit,
-    step 2 is symmetric with the reindexing perm, step 3 is cancel and step 4 is smaller.
+    step 2 is symmetric with the reindexing perm, step 3 is cancel and step 4 is smaller. Step 5 is the
+    companion theorem cancel_outcome. It says that q = 0, or that q is nonzero and symmetric and its only
+    leading exponent precedes a, and it gives a = 0, e = 0 and q = 0 for a nonzero constant p.
 steps:
 - id: fit
   output: The differences are natural numbers and T(e) = a.
@@ -57,3 +64,8 @@ steps:
   after:
   - fit
   - cancel
+- id: outcome
+  output: Either q = 0, or q is nonzero and symmetric with a leading exponent that precedes a. For constant p, q = 0.
+  after:
+  - symmetric
+  - smaller

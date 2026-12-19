@@ -12,7 +12,7 @@ body: |-
   *Step 2: the classes partition $G$.* The class of $u \in G$ is $\lbrace u \rbrace$ exactly when $u$ is central in $G$, by [[grp.actions.conjugacy-class-properties]]. By step 1 the one-element classes contain $q - 1$ elements in total. Choose one element $x_1, \dots, x_r$ from each of the other classes. Conjugacy is an equivalence relation, so each element of $G$ that is not central is conjugate to exactly one $x_i$. Counting $G$ class by class gives
   $$q^n - 1 = (q - 1) + \sum_{i=1}^r \lvert \mathrm{cl}(x_i) \rvert.$$
 
-  *Step 3: the size of a class, and why the division is exact.* By the second part, applied to $x_i$, the centraliser of $x_i$ in $G$ has $q^{d_i} - 1$ elements for some $d_i$ with $1 \le d_i \le n$. By [[grp.actions.class-size-finite-order]],
+  *Step 3: the size of a class, and why the division is exact.* By the second part, applied to $x_i$, the elements of $R$ that commute with $x_i$ form a subspace of $R$ over $C$. Let $d_i$ be its dimension over $C$. Then $1 \le d_i \le n$, and the centraliser of $x_i$ in $G$ has $q^{d_i} - 1$ elements. By [[grp.actions.class-size-finite-order]],
   $$q^n - 1 = \lvert \mathrm{cl}(x_i) \rvert \, (q^{d_i} - 1).$$
   So $q^{d_i} - 1$ divides $q^n - 1$. It is positive, because $q > 1$ and $d_i \ge 1$. Therefore $\lvert \mathrm{cl}(x_i) \rvert = (q^n - 1)/(q^{d_i} - 1)$, and this quotient is an integer because it counts the elements of a class.
 
@@ -63,7 +63,8 @@ steps:
   inputs:
   - grp.actions.conjugacy-class-properties
 - id: sizes
-  output: The class of xᵢ has (qⁿ − 1)/(q^(dᵢ) − 1) elements, and the division is exact.
+  output: With dᵢ the dimension over C of the elements of R that commute with xᵢ, the class of xᵢ has (qⁿ − 1)/(q^(dᵢ) − 1)
+    elements, and the division is exact.
   inputs:
   - x.ring.witt.centralisers.solution
   - grp.actions.class-size-finite-order
@@ -80,7 +81,9 @@ lean:
   declaration: Arche.Witt.wittClasses
   scope: >-
     For the ring and centre C of the first part, q = |C| and |R| = qⁿ, gives a finite list, possibly
-    empty, with one unit from each noncentral class, and exponents dᵢ. The conclusions are that a unit is
+    empty, with one unit from each noncentral class, and exponents dᵢ. For each i there is a C-subspace of R
+    whose members are exactly the elements commuting with xᵢ, and its finrank over C is dᵢ. The other
+    conclusions are that a unit is
     central among the units exactly when it lies in C, that there are q − 1 such units, that the
     centraliser of xᵢ has q^(dᵢ) − 1 elements, 0 < dᵢ < n, the exact divisions, the class sizes, the
     equation in ℤ and dᵢ ∣ n. The have order counts the units and centre is step 1. The have partition is

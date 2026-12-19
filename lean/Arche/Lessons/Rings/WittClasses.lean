@@ -303,6 +303,8 @@ theorem wittClasses {R : Type*} [Ring R] [Finite R] (hne : (0 : R) ≠ 1)
       Nat.card {u : Rˣ // ∀ v : Rˣ, u * v = v * u} = Nat.card C - 1 ∧
       (∀ i, ¬ ∀ v : Rˣ, x i * v = v * x i) ∧
       (∀ u : Rˣ, (¬ ∀ v : Rˣ, u * v = v * u) → ∃! i, IsConj (x i) u) ∧
+      (∀ i, ∃ Z : Submodule C R, (∀ r, r ∈ Z ↔ (x i : R) * r = r * x i) ∧
+        Module.finrank C Z = d i) ∧
       (∀ i, Nat.card {u : Rˣ // x i * u = u * x i} = Nat.card C ^ d i - 1) ∧
       (∀ i, 0 < d i ∧ d i < n) ∧
       (∀ i, (Nat.card C : ℤ) ^ d i - 1 ∣ (Nat.card C : ℤ) ^ n - 1) ∧
@@ -333,12 +335,14 @@ theorem wittClasses {R : Type*} [Ring R] [Finite R] (hne : (0 : R) ≠ 1)
   obtain ⟨r, x, noncentral, unique, sum⟩ := partition
   -- Step 3. Count centralisers and obtain exact quotients.
   have centralisers (i : Fin r) : ∃ t : ℕ, 0 < t ∧ t ≤ n ∧
+      (∃ Z : Submodule C R, (∀ r, r ∈ Z ↔ (x i : R) * r = r * x i) ∧
+        Module.finrank C Z = t) ∧
       Nat.card {u : Rˣ // x i * u = u * x i} = Nat.card C ^ t - 1 := by
-    obtain ⟨t, ht, le, _, U, hu, size⟩ := wittCentralisers hne inv C hC card (x i)
-    refine ⟨t, ht, le, Eq.trans ?_ size⟩
+    obtain ⟨t, ht, le, ⟨Z, hz, rank, _⟩, U, hu, size⟩ := wittCentralisers hne inv C hC card (x i)
+    refine ⟨t, ht, le, ⟨Z, hz, rank⟩, Eq.trans ?_ size⟩
     exact Nat.card_congr (Equiv.subtypeEquivRight fun u =>
       ⟨fun h => (hu u).mpr (congrArg Units.val h), fun h => Units.ext ((hu u).mp h)⟩)
-  choose d hd le counts using centralisers
+  choose d hd le spaces counts using centralisers
   let q : ℤ := Nat.card C
   have big : 1 < q := by unfold q; exact_mod_cast two
   have cast (m : ℕ) : ((Nat.card C ^ m - 1 : ℕ) : ℤ) = q ^ m - 1 := by
@@ -391,7 +395,7 @@ theorem wittClasses {R : Type*} [Ring R] [Finite R] (hne : (0 : R) ≠ 1)
       by_contra h
       exact (one_lt_pow₀ big h).ne (sub_eq_zero.mp zero).symm
     exact ⟨k, by simpa only [hs, add_zero] using rem⟩
-  exact ⟨r, x, d, centre.1, centre.2, noncentral, unique, counts, fun i => ⟨hd i, strict i⟩,
+  exact ⟨r, x, d, centre.1, centre.2, noncentral, unique, spaces, counts, fun i => ⟨hd i, strict i⟩,
     fun i => (sizes i).1, fun i => (sizes i).2, equation, exponents⟩
 
 end Arche.Witt

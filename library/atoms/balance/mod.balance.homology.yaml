@@ -21,6 +21,9 @@ requires:
 - atom: mod.balance.test
   capability: apply
   reason: Use the zero composite to include the image in the kernel before forming a quotient.
+- atom: mod.kernel.quotient
+  capability: apply
+  reason: Let R act on the classes by r[v] = [rv], which makes K/B a module.
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: Use additive classes, their sum and the test for the zero class in the underlying abelian

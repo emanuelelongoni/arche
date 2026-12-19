@@ -15,6 +15,7 @@ import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.InternalGroups
 import Arche.Lessons.Category.PairCodes
 import Arche.Lessons.Category.Polarity
+import Arche.Lessons.Category.PosetLimits
 import Arche.Lessons.Category.ProductSwap
 import Arche.Lessons.Category.PullbackForms
 import Arche.Lessons.Category.QuotientSchemes

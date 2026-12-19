@@ -22,7 +22,7 @@ body: |-
 
   *Where each hypothesis enters.* That $P^1$ is a zero object is used in step 1 to define $\pi$, and in step 4. That $p_M$ is a cokernel and that $\theta$ is an isomorphism are used in step 2, to make $\mu$ epic. That $P^0$ is projective is used in step 3 and nowhere else. The universal property of $p_P$ is never used.
 
-  *The printed argument.* This is Aluffi's route. He replaces $M^0$ by $\ker d_M^0$ and calls the row that then ends in $\mu$ exact, which contains step 2. He leaves this to an exercise. He identifies $H^0(M)$ with $A$, so $\theta$ does not appear. He also defines $H^0(M)$ as the cokernel of the monomorphism from $\operatorname{im} d_M^{-1}$ to $\ker d_M^0$, and not of $b_M$. The proof does not depend on this choice. Step 2 uses only that $p_M$ is a cokernel of some morphism into $Z(M)$, and $p_P$ may be any morphism out of $Z(P)$.
+  *The printed argument.* This is Aluffi's route. He replaces $M^0$ by $\ker d_M^0$ and calls the row that then ends in $\mu$ exact, which contains step 2. He leaves this to an exercise. He identifies $H^0(M)$ with $A$, so $\theta$ does not appear. He also defines $H^0(M)$ as the cokernel of the monomorphism from $\operatorname{im} d_M^{-1}$ to $\ker d_M^0$, and not of $b_M$. Both descriptions have the same cokernels. Write $b_M = m e$ with $e$ epic and $m$ that monomorphism. For a morphism $t$ out of $Z(M)$, $t b_M = 0$ holds exactly when $t m = 0$, because $e$ can be cancelled on the right. This comparison is made in [[mod.cone.homotopic-homology-abelian.proof]]. The proof here does not depend on it. Step 2 uses only that $p_M$ is a cokernel of some morphism into $Z(M)$, and $p_P$ may be any morphism out of $Z(P)$.
 
   *Compared with modules.* In [[mod.resolution.start.proof]] step 2 picks a representative of a class. Here the uniqueness in the universal property of the cokernel takes its place, and no elements are used.
 source:
@@ -32,6 +32,7 @@ references:
 - A.p650-653.lemma-6-3.proof
 - A.xIX.3.1
 - mod.resolution.start.proof
+- mod.cone.homotopic-homology-abelian.proof
 requires:
 - atom: cat.products.arrows
   capability: apply
@@ -78,5 +79,5 @@ lean:
     and section_exists, step 2 is augmentation_epi, and steps 3 to 5 are in this order in the proof of start_core, from which
     start_abelian follows. start_core allows any morphism into Z(M) in place of b_M and any morphism out of Z(P) in place of
     p_P. start_image is the case of the book, where the cokernel is that of the monomorphism from the image. That the two
-    cokernels agree is not claimed. That the truncated row is exact elsewhere is not certified. That a composite with a zero
+    cokernels agree is same_cokernel in HomotopicCohomology.lean, for a given factorisation, and is not used here. That the truncated row is exact elsewhere is not certified. That a composite with a zero
     morphism is zero is taken from the library.

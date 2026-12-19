@@ -14,6 +14,7 @@ import Arche.Lessons.Category.CofinalStages
 import Arche.Lessons.Category.ContravariantHom
 import Arche.Lessons.Category.Cues
 import Arche.Lessons.Category.Evaluation
+import Arche.Lessons.Category.EvaluationBoundary
 import Arche.Lessons.Category.Ferry
 import Arche.Lessons.Category.Forget
 import Arche.Lessons.Category.Forks
@@ -127,6 +128,7 @@ import Arche.Lessons.Linear.Rail
 import Arche.Lessons.Linear.RankNullity
 import Arche.Lessons.Linear.RepresentingVector
 import Arche.Lessons.Linear.Singular
+import Arche.Lessons.Linear.SpanCoordinates
 import Arche.Lessons.Linear.Tensor
 import Arche.Lessons.Modules.DualSum
 import Arche.Lessons.Modules.FreeCoordinates

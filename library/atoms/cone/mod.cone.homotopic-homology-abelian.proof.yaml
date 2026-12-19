@@ -25,7 +25,7 @@ body: |-
 
   *Where the hypotheses enter.* Both commuting squares of $\alpha$ are used in steps 1 and 2 only, so that there are induced maps to compare. The homotopy is used only in step 3, in one degree. Of the category, the proof uses the addition of morphisms and the kernels and cokernels that occur, and nothing else.
 
-  *The quotient in the book.* Aluffi defines $H^i$ as the cokernel of the monomorphism $\operatorname{im} d_L^{i-1} \to Z^i(L)$. The definition here gives the same object. Write $b_L = m e$ with $e$ an epimorphism and $m$ a monomorphism. For a morphism $g$ out of $Z^i(L)$, $g m e = 0$ holds exactly when $g m = 0$, because $e$ can be cancelled on the right. So $b_L$ and $m$ have the same cokernels.
+  *The quotient in the book.* Aluffi defines $H^i$ as the cokernel of the monomorphism $\operatorname{im} d_L^{i-1} \to Z^i(L)$. The definition here gives the same object. Write $b_L = m e$ with $e$ an epimorphism and $m$ a monomorphism. For a morphism $g$ out of $Z^i(L)$, $g m e = 0$ holds exactly when $g m = 0$, because $e$ can be cancelled on the right. So $b_L$ and $m$ have the same cokernels: a projection $p$ out of $Z^i(L)$ has the universal property for one exactly when it has it for the other. If two different cokernels $p$ and $q$ are chosen, each factors uniquely through the other. This gives exactly one isomorphism $t$ with $t p = q$, so the two choices of $H^i(L)$ are canonically isomorphic.
 
   *The printed argument.* Aluffi argues with an element $\ell$ of $\ker d_L^i$, as [[mod.cone.homotopic-homology.proof]] does, and relies on his earlier remark that one may pretend that the objects are modules, at least if the category is small. The argument here needs neither elements nor smallness.
 source:
@@ -74,5 +74,6 @@ lean:
     choice of kernels and cokernels, given by their universal properties in Data. The construction chosen
     supplies such data. Step 1 is cycles, step 2 boundaries and descend, step 3 restrict, step 4 factor, step 5
     cohomology. The companion incoming_unique is the uniqueness of b, and same_cokernel is the paragraph on the
-    quotient in the book, for a given factorisation b = me with e an epimorphism. That image factorisations
+    quotient in the book, for a given factorisation b = me with e an epimorphism, and quotient_iso is the canonical isomorphism between
+    two chosen cokernels. That image factorisations
     exist is not part of the certificate.

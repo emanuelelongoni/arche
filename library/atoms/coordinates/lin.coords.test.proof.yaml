@@ -15,6 +15,13 @@ body: |-
   **Reverse.** One setting per vector gives spanning. The zero setting
   makes zero. Uniqueness there forces every setting for zero to be this
   one, giving independence.
+
+  **On the span.** Apply the test with the span of the family in place of V.
+  The family spans it, and a setting makes zero there exactly when it does
+  in V. So a family is independent exactly when every vector of its span has
+  one setting. For a nonempty set of nonzero vectors, labelled by itself,
+  this is Roman's Theorem 1.65(1–2): his essentially unique combination is
+  the setting with its zero terms left out.
 source:
   path: library/sources/L.p049-052.settings.json
   part: test.proof
@@ -40,8 +47,14 @@ steps:
   - produce
 - id: reverse
   output: Existence gives spanning and uniqueness at zero gives independence.
+- id: span
+  output: With the span as the space, independence alone is equivalent to one setting for each of its vectors.
+  after:
+  - subtract
+  - reverse
 lean:
   path: lean/Arche/Lessons/Linear/Coordinates.lean
   declaration: Arche.Coordinates.settings
   scope: Both directions for any field and any family, including empty and infinite index sets. Coefficients
-    are finitely supported.
+    are finitely supported. The companion span_settings in SpanCoordinates.lean is the paragraph on the
+    span, obtained by applying settings to the same family in its span. The comparison with Roman's wording is not formalised.

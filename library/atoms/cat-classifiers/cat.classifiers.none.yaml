@@ -1,0 +1,35 @@
+id: cat.classifiers.none
+kind: statement
+cluster: cat-classifiers
+status: draft
+body: |-
+  **Theorem (categories without a subobject classifier).**
+
+  1. The categories $\mathsf{Pos}$ and $\mathsf{Preord}$ of partially ordered and of preordered sets, $\mathsf{Top}$ of topological spaces and $\mathsf{Mon}$ of monoids have no subobject classifier. The reason is that they are not balanced.
+  2. The category $\mathsf{Ring}$ of rings with an identity element, with homomorphisms that preserve $1$, has no subobject classifier. The reason is that the only arrows out of its terminal object go to rings with one element.
+
+  *Exponentials do not bring a classifier.* $\mathsf{Pos}$ and $\mathsf{Preord}$ are Cartesian closed ([[cat.closed.examples]]). In the other direction, a classifier does not bring exponentials ([[cat.classifiers.some-sets]], [[cat.classifiers.pointed]]). So the two properties are independent of each other.
+
+  *Ordered sets, directly.* Let $P$ be the set $\lbrace 0, 1 \rbrace$ with no relation between $0$ and $1$, and let $Q$ be the same set with $0 \le 1$. The identity function $s \colon P \to Q$ is a subobject of $Q$. If $(\Omega, \top)$ were a classifier, then $\chi_s \circ s = \top_P$. Since $s$ reaches every element of $Q$, this gives $\chi_s = \top_Q$. But $\top_Q$ is also the characteristic arrow of $1_Q$. So $(P, s)$ and $(Q, 1_Q)$ would be equivalent, and they are not, because $P$ and $Q$ are not isomorphic.
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.pointed
+- cat.classifiers.some-sets
+- cat.closed.examples
+annotations:
+  provenance:
+  - 'Written by Archē for #523.'
+requires:
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: The claim is that none exists.
+- atom: cat.examples.orders
+  capability: read
+  reason: It defines the categories of ordered sets.
+- atom: cat.ends-examples.algebras
+  capability: read
+  reason: It describes the terminal rings.
+- atom: cat.cancel.balanced
+  capability: read
+  reason: It defines balanced categories.

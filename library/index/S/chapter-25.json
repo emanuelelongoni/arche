@@ -47,15 +47,16 @@
         238
       ],
       "about": "A power object of $Y$ is a monic into $PY\\times Y$ from which each monic into $X\\times Y$ is pulled back by exactly one arrow $X\\to PY$.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.power-objects.power-object",
         "cat.cues.power",
         "cat.cues.entry"
       ],
-      "gap": "Only the instance in Set is stated and proved. There is no definition for a general category.",
       "proof": {
         "compare": "not-printed"
-      }
+      },
+      "note": "The book speaks of a given category and does not say that products are needed. The atom asks for the products with Y."
     },
     {
       "id": "S.n25.2.points",
@@ -65,12 +66,17 @@
         239
       ],
       "about": "Point elements of $PY$ correspond to subobjects of $Y$ up to equivalence.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The case $X=1$ of the definition, with $1\\times Y\\cong Y$.",
+      "status": "exact",
+      "atoms": [
+        "cat.power-objects.matching"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.power-objects.matching.proof"
+        ]
+      },
+      "note": "Clause 4."
     },
     {
       "id": "S.t120",
@@ -80,14 +86,23 @@
         239
       ],
       "about": "Two power objects of the same object are isomorphic.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Statement, proof and problem; the book sets it as an exercise after the proof of Theorem 116.",
+      "status": "exact",
+      "atoms": [
+        "cat.power-objects.unique"
+      ],
       "proof": {
-        "compare": "not-printed"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.power-objects.unique.proof"
+        ],
+        "note": "The book sets it as an exercise on the model of Theorem 116, and so we prove it."
       },
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.power-objects.unique",
+          "x.cat.power-objects.unique.solution"
+        ]
       }
     },
     {
@@ -98,12 +113,18 @@
         241
       ],
       "about": "In a properly Cartesian closed category with a subobject classifier, $\\Omega^Y$ is a power object of $Y$.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Statement and proof by transposing $\\chi_r$ and pulling back $\\top$ along evaluation; uses the pullback lemma.",
+      "status": "exact",
+      "atoms": [
+        "cat.power-objects.from-classifier"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.power-objects.from-classifier.proof"
+        ],
+        "note": "The book shows that the transpose gives a pullback. That no other arrow does is claimed and not argued. Step 2, from left to right, supplies this."
+      },
+      "note": "Clause 2. Clause 1 names the product, exponential and pullback that are needed."
     },
     {
       "id": "S.t122.1",
@@ -113,12 +134,18 @@
         241
       ],
       "about": "Finite limits and power objects give a subobject classifier.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The argument with $P1$, whose details the book leaves out; uses Theorem 117.",
+      "status": "exact",
+      "atoms": [
+        "cat.power-objects.give-classifier"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.power-objects.give-classifier.proof"
+        ],
+        "note": "The book gives a sketch. The removal of the factor 1 is written out."
+      },
+      "note": "Only a terminal object and a power object of it are assumed. With finite limits it is a classifier in the book's sense too."
     },
     {
       "id": "S.t122.2",
@@ -128,12 +155,19 @@
         239
       ],
       "about": "Finite limits and power objects give all exponentials.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Stated in the book without proof.",
+      "status": "exact",
+      "atoms": [
+        "cat.power-objects.give-exponentials",
+        "cat.power-objects.singleton"
+      ],
       "proof": {
-        "compare": "not-printed"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "cat.power-objects.give-exponentials.proof",
+          "cat.power-objects.singleton.proof"
+        ]
+      },
+      "note": "Clause 1."
     },
     {
       "id": "S.n25.0.two-valued",

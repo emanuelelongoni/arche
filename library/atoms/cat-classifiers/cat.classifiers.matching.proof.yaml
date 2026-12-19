@@ -1,0 +1,59 @@
+id: cat.classifiers.matching.proof
+kind: proof
+cluster: cat-classifiers
+status: draft
+body: |-
+  *Idea.* By [[cat.classifiers.test]], $\chi_s$ records which arrows factor through $s$: for every $a \colon T \to X$,
+  $$a \text{ factors through } s \iff \chi_s \circ a = \top_T . \tag{1}$$
+  And only one arrow has this property.
+
+  *Step 1: inclusion.* Put $a = r$ in (1). That $r$ factors through $s$ is the definition of $(R, r) \preccurlyeq (S, s)$. This proves clause 1.
+
+  *Step 2: equivalence.* Let $\chi_r = \chi_s$. Then $\chi_s \circ r = \chi_r \circ r = \top_R$, so $(R, r) \preccurlyeq (S, s)$ by clause 1. In the same way $(S, s) \preccurlyeq (R, r)$. Conversely, let the two subobjects be equivalent. Each of $r$ and $s$ factors through the other. So an arrow $a$ factors through $r$ if and only if it factors through $s$. Hence (1) for $r$ says that for every $a$
+  $$a \text{ factors through } s \iff \chi_r \circ a = \top_T .$$
+  So $\chi_r$ has the property that only $\chi_s$ has. This is the decisive step. Therefore $\chi_r = \chi_s$, and clause 2 is proved.
+
+  *Step 3: pulling back.* The arrow $s'$ is monic because $s$ is ([[cat.pullback-laws.monic]]). Put the pullback of $f$ and $s$ to the left of the pullback of $\chi_s$ and $\top$. By the pullback lemma ([[cat.pullback-laws.pasting]], part 1) the outer rectangle is a pullback of $\chi_s \circ f$ and $\top$, with the leg $s'$ to $X'$. Its leg to $1$ can only be $!_{S'}$. So $\chi_s \circ f$ is the characteristic arrow of $s'$.
+
+  *Step 4: every arrow.* Let $\chi \colon X \to \Omega$, and let $S$ with $s \colon S \to X$ and $S \to 1$ be a pullback of $\chi$ and $\top$. The arrow $\top$ is monic, because its source is terminal ([[cat.terminal.monic]]). So $s$ is monic ([[cat.pullback-laws.monic]]). The pullback says that $\chi = \chi_s$. Two subobjects with this characteristic arrow are equivalent by clause 2. $\blacksquare$
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.test
+- cat.pullback-laws.monic
+- cat.pullback-laws.pasting
+- cat.terminal.monic
+proves: cat.classifiers.matching
+annotations:
+  provenance:
+  - 'Written by Archē for #520.'
+requires:
+- atom: cat.classifiers.test
+  capability: apply
+  reason: The characteristic arrow is the only one that records which arrows factor through s.
+- atom: cat.pullback-laws.monic
+  capability: apply
+  reason: A pullback of a monic arrow is monic.
+- atom: cat.pullback-laws.pasting
+  capability: apply
+  reason: Two pullback squares side by side form a pullback.
+- atom: cat.terminal.monic
+  capability: apply
+  reason: The arrow true is monic.
+lean:
+  path: lean/Arche/Lessons/Category/Classifiers.lean
+  declaration: Arche.Lessons.Category.Classifiers.matching
+  scope: "Clauses 1 to 4 in any category. Clause 4 uses the pullbacks of true only, and then the classes of equivalent subobjects match the arrows X → Ω when all pullbacks exist. The paragraph on the arrows that fit into the square of s is the last clause. Steps 1 to 4 are inclusion, equivalence, pulling and every. The paragraph on sets is matchingSets."
+steps:
+- id: inclusion
+  output: r factors through s exactly when the arrow of s is true on r.
+- id: equivalence
+  output: Equivalent subobjects pass the same membership test.
+  after:
+  - inclusion
+- id: pullback
+  output: Pasting gives the characteristic arrow of a pullback.
+- id: every
+  output: A pullback of true along χ is a subobject with characteristic arrow χ.
+  after:
+  - equivalence

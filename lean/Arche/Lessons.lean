@@ -54,6 +54,7 @@ import Arche.Lessons.Category.LimitCones
 import Arche.Lessons.Category.MonoidColimits
 import Arche.Lessons.Category.MultigraphCategory
 import Arche.Lessons.Category.NaturalNumbersObject
+import Arche.Lessons.Category.NoClassifier
 import Arche.Lessons.Category.OneObject
 import Arche.Lessons.Category.OneObjectMonoids
 import Arche.Lessons.Category.OppositeLaws
@@ -65,6 +66,7 @@ import Arche.Lessons.Category.PointsAndProbes
 import Arche.Lessons.Category.PointwiseBijections
 import Arche.Lessons.Category.Polarity
 import Arche.Lessons.Category.PosetLimits
+import Arche.Lessons.Category.PowerObjects
 import Arche.Lessons.Category.ProductArrows
 import Arche.Lessons.Category.ProductExamples
 import Arche.Lessons.Category.ProductSwap
@@ -80,6 +82,8 @@ import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Category.ArrowLaws
 import Arche.Lessons.Category.ArrowsOnly
 import Arche.Lessons.Category.CartesianClosedLaws
+import Arche.Lessons.Category.ClassifierExamples
+import Arche.Lessons.Category.Classifiers
 import Arche.Lessons.Category.CoreCompact
 import Arche.Lessons.Category.CountableExponentials
 import Arche.Lessons.Category.ExponentialExamples
@@ -101,6 +105,7 @@ import Arche.Lessons.Category.Thin
 import Arche.Lessons.Category.TotalComplex
 import Arche.Lessons.Category.Transposes
 import Arche.Lessons.Category.TradingLimits
+import Arche.Lessons.Category.TruthValues
 import Arche.Lessons.Category.UndoNatural
 import Arche.Lessons.Category.Universal
 import Arche.Lessons.Category.Yoneda

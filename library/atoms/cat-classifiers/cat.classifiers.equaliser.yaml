@@ -1,0 +1,34 @@
+id: cat.classifiers.equaliser
+kind: statement
+cluster: cat-classifiers
+status: draft
+body: |-
+  **Theorem (a subobject classifier forces balance).** Let $C$ be a category with a terminal object and a subobject classifier $(\Omega, \top)$.
+
+  1. Every monic arrow $s \colon S \to X$ is an equaliser, namely of $\chi_s$ and $\top_X$.
+  2. Every arrow that is monic and epic is an isomorphism. So $C$ is balanced ([[cat.cancel.balanced]]).
+
+  Clause 2 is a quick test. A category that is not balanced has no subobject classifier, for example the category of partially ordered sets ([[cat.classifiers.none]]). The test does not settle every case. The category of groups is balanced, and it has no subobject classifier either ([[cat.classifiers.groups]]).
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.cancel.balanced
+- cat.classifiers.groups
+- cat.classifiers.none
+annotations:
+  provenance:
+  - 'Written by Archē for #520.'
+requires:
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: It defines χ_s and ⊤_X.
+- atom: cat.forks.fork
+  capability: read
+  reason: It defines equalisers.
+- atom: cat.cancel.epi
+  capability: read
+  reason: Clause 2 is about epic arrows.
+relations:
+- relation: generalises
+  target: cat.cancel.set
+  reason: The category of sets has a subobject classifier, so it is balanced.

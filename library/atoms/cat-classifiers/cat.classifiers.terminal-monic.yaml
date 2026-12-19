@@ -1,0 +1,34 @@
+id: cat.classifiers.terminal-monic
+kind: statement
+cluster: cat-classifiers
+status: draft
+body: |-
+  **Theorem (a subobject classifier is a terminal object).** Let $C$ be a category, and let $\mathsf{Monic}(C)$ have the data of [[cat.classifiers.monic-category]].
+
+  1. For every monic $m$ the pair of identities is an arrow $m \to m$, and the composite of two arrows $m \to m'$ and $m' \to m''$ is an arrow $m \to m''$. So $\mathsf{Monic}(C)$ is a category.
+  2. An arrow $(a, b)$ of $\mathsf{Monic}(C)$ with given ends is determined by $b$.
+  3. Let $\top \colon Z \to \Omega$ be a monic arrow of $C$. Then $\top$ is a terminal object of $\mathsf{Monic}(C)$ if and only if $Z$ is a terminal object of $C$ and $(\Omega, \top)$ is a subobject classifier of $C$.
+
+  So to look for a subobject classifier is to look for a terminal object, in another category. The uniqueness of classifiers follows from this once more ([[cat.classifiers.unique.proof-terminal]]).
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.monic-category
+- cat.classifiers.unique.proof-terminal
+annotations:
+  provenance:
+  - 'Written by Archē for #520.'
+requires:
+- atom: cat.classifiers.monic-category
+  capability: read
+  reason: It gives the data of the category.
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: Clause 3 is about subobject classifiers.
+- atom: cat.cancel.initial
+  capability: read
+  reason: It defines terminal objects.
+relations:
+- relation: same-idea-as
+  target: cat.transpose.terminal
+  reason: An exponential is also a terminal object of a category made for the purpose.

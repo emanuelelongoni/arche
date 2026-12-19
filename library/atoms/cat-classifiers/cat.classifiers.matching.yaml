@@ -1,0 +1,42 @@
+id: cat.classifiers.matching
+kind: statement
+cluster: cat-classifiers
+status: draft
+body: |-
+  **Theorem (subobjects and their characteristic arrows).** Let $C$ be a category with a terminal object and a subobject classifier $(\Omega, \top)$. Let $(R, r)$ and $(S, s)$ be subobjects of $X$.
+
+  1. *Inclusion.* $(R, r) \preccurlyeq (S, s)$ if and only if $\chi_s \circ r = \top_R$.
+  2. *Equivalence.* $(R, r) \equiv (S, s)$ if and only if $\chi_r = \chi_s$.
+  3. *Pulling back.* Let $f \colon X' \to X$ be an arrow, and let $s' \colon S' \to X'$ arise by pulling $s$ back along $f$. Then $s'$ is monic and $\chi_{s'} = \chi_s \circ f$.
+  4. *Every arrow is characteristic.* Suppose that every corner in $C$ has a pullback. Then every arrow $\chi \colon X \to \Omega$ is the characteristic arrow of a subobject of $X$, and any two such subobjects are equivalent.
+
+  So if $C$ has all pullbacks, $s \mapsto \chi_s$ matches the classes of equivalent subobjects of $X$ one to one with the arrows $X \to \Omega$. Clause 3 says that pulling back subobjects along $f$ corresponds to composing with $f$.
+
+  *Clause 1 says which arrows fit into the square of $s$.* An arrow $\chi_{s'}$ of another subobject $(S', s')$ makes the square with $s$ commute exactly when $(S, s) \preccurlyeq (S', s')$. Only the arrow $\chi_s$ makes it a pullback.
+
+  *In sets*, clause 2 says that two injective functions into $X$ have the same characteristic function exactly when they have the same image. Clause 4 says that every function $X \to \lbrace \mathsf{yes}, \mathsf{no} \rbrace$ comes from a subset, the set of members of $X$ that are sent to $\mathsf{yes}$.
+
+  *Only the pullbacks of $\top$ are needed in clause 4.*
+source:
+  path: library/evidence/smith-classifiers.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #520.'
+requires:
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: It defines characteristic arrows.
+- atom: cat.subobjects.subobject
+  capability: read
+  reason: It defines inclusion and equivalence of subobjects.
+- atom: cat.pullback-laws.monic
+  capability: read
+  reason: Clause 3 names the pullback of a monic arrow.
+relations:
+- relation: generalises
+  target: cat.cues.same
+  reason: Clause 2 for sets.
+- relation: same-idea-as
+  target: cat.receipts.image
+  reason: In sets the classes of subobjects match the subsets, and these match the functions with two values.

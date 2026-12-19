@@ -1,0 +1,19 @@
+id: cat.classifiers.false-always
+kind: refuted-claim
+cluster: cat-classifiers
+status: draft
+body: |-
+  Let $C$ be a category with an initial object $0$, a terminal object $1$, a pullback of every corner and a subobject classifier. Then the arrow $0 \to 1$ is monic, so that the arrow $\bot$ is defined as its characteristic arrow.
+source:
+  path: library/evidence/smith-classifiers.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #521.'
+requires:
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: The claim is about a category with a subobject classifier.
+- atom: cat.classifiers.false
+  capability: read
+  reason: It defines ⊥ under the condition that 0 → 1 is monic.

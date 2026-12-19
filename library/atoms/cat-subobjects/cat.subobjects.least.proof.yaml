@@ -1,0 +1,45 @@
+id: cat.subobjects.least.proof
+kind: proof
+cluster: cat-subobjects
+status: draft
+body: |-
+  *Idea.* Every arrow out of $0$ is determined by its target. So $0_X$ factors through whatever we like. Only the question whether it is monic needs work, and there it is enough to look at $X = 1$.
+
+  *Step 1: the three conditions.* By clause 2 of [[cat.terminal.monic]], (a) and (c) are equivalent. Let (a) hold, and let $!_X \colon X \to 1$ be the only arrow. The composite $!_X \circ 0_X$ is the only arrow $0 \to 1$, and it is monic. If a composite is monic, so is the arrow that is applied first ([[cat.cancel.monic-rules]], clause 3). So $0_X$ is monic. This is the decisive step, and it proves (b). Finally, (a) is the case $X = 1$ of (b).
+
+  *Step 2: least.* Let $(R, r)$ be any subobject of $X$. The composite $r \circ 0_R$ is an arrow $0 \to X$, and $0_X$ is the only one. So $0_X = r \circ 0_R$. This says that $(0, 0_X) \preccurlyeq (R, r)$.
+
+  *Step 3: where the conditions hold.* In a Cartesian closed category with an initial object every arrow out of $0$ is monic ([[cat.closed.strict]], clause 2). This is (b). If $0$ is terminal, there is exactly one arrow $Y \to 0$ for every $Y$. So (c) holds. $\blacksquare$
+
+  *What step 2 does not use.* That $0_X$ factors through every arrow into $X$ holds for every initial object. The conditions in clause 1 are needed only to call $(0, 0_X)$ a subobject.
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.cancel.monic-rules
+- cat.closed.strict
+- cat.terminal.monic
+proves: cat.subobjects.least
+annotations:
+  provenance:
+  - 'Written by Archē for #521.'
+requires:
+- atom: cat.terminal.monic
+  capability: apply
+  reason: The arrow from 0 to 1 is monic exactly when 0 receives at most one arrow from each object.
+- atom: cat.cancel.monic-rules
+  capability: apply
+  reason: The first arrow of a monic composite is monic.
+- atom: cat.closed.strict
+  capability: apply
+  reason: In a Cartesian closed category every arrow out of 0 is monic.
+lean:
+  path: lean/Arche/Lessons/Category/TruthValues.lean
+  declaration: Arche.Lessons.Category.TruthValues.leastSubobject
+  scope: "All three clauses for any category with an initial and a terminal object, the remark that step 2 holds for every initial object, and the greatest subobject. Step 1 is aToB together with cat.terminal.monic, step 2 is least, and step 3 uses the certificate of cat.closed.strict. The paragraphs of the statement on sets and on rings are leastExamples."
+steps:
+- id: conditions
+  output: If 0 → 1 is monic, then so is every arrow out of 0.
+- id: least
+  output: The arrow 0 → X factors through every subobject.
+- id: where
+  output: Cartesian closed categories and null objects satisfy the conditions.

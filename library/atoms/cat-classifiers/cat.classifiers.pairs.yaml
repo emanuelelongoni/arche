@@ -1,0 +1,37 @@
+id: cat.classifiers.pairs
+kind: statement
+cluster: cat-classifiers
+status: draft
+body: |-
+  **Theorem (subobject classifiers of a product of two categories).** Let $C$ and $D$ be categories, and let $C \times D$ be their product, with pairs of objects and pairs of arrows ([[cat.build.product]]).
+
+  1. An arrow $(m, n)$ of $C \times D$ is monic if and only if $m$ and $n$ are monic.
+  2. A commuting square of $C \times D$ is a pullback if and only if its two coordinate squares, in $C$ and in $D$, are pullbacks.
+  3. Let $(\Omega, \top)$ be a subobject classifier of $C$ and $(\Omega', \top')$ one of $D$. Then $(\Omega, \Omega')$ with $(\top, \top')$ is a subobject classifier of $C \times D$. The characteristic arrow of $(m, n)$ is $(\chi_m, \chi_n)$.
+  4. *Pairs of sets.* Let $\mathbf{Set}^2 = \mathbf{Set} \times \mathbf{Set}$. It has all pullbacks, and its classifier consists of two copies of $\lbrace \mathsf{yes}, \mathsf{no} \rbrace$. This object has exactly four points,
+     $$(\mathsf{yes}, \mathsf{yes}), \quad (\mathsf{yes}, \mathsf{no}), \quad (\mathsf{no}, \mathsf{yes}), \quad (\mathsf{no}, \mathsf{no}) .$$
+     The first is $\top$ and the last is $\bot$.
+
+  So a truth-value object may have more than two points. By [[cat.classifiers.matching]] the four points of clause 4 match the classes of subobjects of $1 = (\lbrace \ast \rbrace, \lbrace \ast \rbrace)$: all of it, its first half, its second half, and nothing.
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.build.product
+- cat.classifiers.matching
+annotations:
+  provenance:
+  - 'Written by Archē for #522.'
+requires:
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: It defines subobject classifiers.
+- atom: cat.build.product
+  capability: read
+  reason: It defines the product of two categories.
+- atom: cat.points.point-maps
+  capability: read
+  reason: It defines the points of an object.
+relations:
+- relation: generalises
+  target: cat.receipts.rest.witness
+  reason: Step 4 there checks the classifier of pairs of sets.

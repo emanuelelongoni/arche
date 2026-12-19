@@ -33,11 +33,11 @@ python3 tools/source.py cat.cancel.mono  # an atom: see book_index in the report
 | [20. Limits and colimits defined](chapter-20.md) | 31 | 29 | 0 | 0 | 2 | 10 of 10 | 11 of 11 | 21 of 31 | 0 of 31 | 5 |
 | [21. Pullbacks and pushouts](chapter-21.md) | 28 | 28 | 0 | 0 | 0 | 9 of 9 | 15 of 16 | 27 of 28 | 0 of 28 | 4 |
 | [22. The existence of limits](chapter-22.md) | 19 | 17 | 1 | 0 | 1 | 0 of 0 | 9 of 9 | 18 of 19 | 0 of 19 | 3 |
-| [23. Subobjects](chapter-23.md) | 26 | 24 | 0 | 0 | 2 | 2 of 2 | 12 of 15 | 21 of 26 | 0 of 26 | 0 |
-| [24. Subobject classifiers](chapter-24.md) | 34 | 3 | 3 | 9 | 19 | 0 of 4 | 3 of 23 | 12 of 34 | 1 of 34 | 3 |
-| [25. Power objects](chapter-25.md) | 8 | 2 | 0 | 1 | 5 | 0 of 1 | 1 of 4 | 2 of 8 | 1 of 8 | 0 |
+| [23. Subobjects](chapter-23.md) | 26 | 25 | 0 | 0 | 1 | 2 of 2 | 13 of 15 | 22 of 26 | 0 of 26 | 0 |
+| [24. Subobject classifiers](chapter-24.md) | 34 | 33 | 0 | 0 | 1 | 2 of 4 | 20 of 23 | 33 of 34 | 0 of 34 | 3 |
+| [25. Power objects](chapter-25.md) | 8 | 8 | 0 | 0 | 0 | 1 of 1 | 4 of 4 | 7 of 8 | 1 of 8 | 0 |
 | [26. An axiom of infinity: NNOs](chapter-26.md) | 26 | 7 | 1 | 4 | 14 | 3 of 6 | 2 of 12 | 6 of 26 | 0 of 26 | 1 |
-| **Chapters indexed** | 642 | 550 | 23 | 18 | 51 | 90 of 104 | 223 of 274 | 464 of 642 | 8 of 642 | 37 |
+| **Chapters indexed** | 642 | 587 | 20 | 8 | 27 | 93 of 104 | 244 of 274 | 491 of 642 | 7 of 642 | 37 |
 | Interlude and Chapters 27 onwards, PDF 252–528 (234–510) | not indexed |  |  |  |  |  |  |  |  |  |
 <!-- /table -->
 

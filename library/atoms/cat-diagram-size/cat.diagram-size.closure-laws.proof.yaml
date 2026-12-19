@@ -46,3 +46,12 @@ steps:
   after:
   - closed
   - smallest
+lean:
+  path: lean/Arche/Lessons/Category/DiagramClosure.lean
+  declaration: Arche.Lessons.Category.DiagramClosure.closureLaws
+  scope: >-
+    Clauses 1 to 4 in any category, for any collection of indices. A diagram is given by its family
+    of objects and its edges, and everyDiagram shows that every diagram has this form. Steps 1 and 2
+    are closure_closed and path_occurs. The category of step 3 is closureCategory and the functor is
+    forgetEnds. The subcategory of step 4 is closureSubcategory, and path_in_subcategory is the
+    induction.

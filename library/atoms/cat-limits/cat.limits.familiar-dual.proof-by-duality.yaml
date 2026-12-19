@@ -36,6 +36,9 @@ requires:
 - atom: cat.families.coproduct
   capability: apply
   reason: A coproduct is a product in the opposite category.
+- atom: cat.biproduct.coproduct
+  capability: apply
+  reason: The binary coproduct is the case of two indices.
 - atom: cat.coequalisers.coequaliser
   capability: apply
   reason: A coequaliser is an equaliser in the opposite category.
@@ -54,3 +57,11 @@ steps:
   output: The reversed pair starts at Y, so the leg from Y decides.
   after:
   - translate
+lean:
+  path: lean/Arche/Lessons/Category/FamiliarLimits.lean
+  declaration: Arche.Lessons.Category.FamiliarLimits.familiarDual
+  scope: >-
+    Clauses 1 to 3 in any category, by reading the theorem on limits in the opposite category. Step
+    3 is noEdgeDual with reversedFamily. Step 4 is reversedPairCone and reversedPair, which rename
+    the two indices of the reversed pair, and it uses that a coequaliser is an equaliser in the
+    opposite category.

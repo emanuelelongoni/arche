@@ -1,7 +1,7 @@
 # Which eigenvectors survive a change of field? · M031 · #194
 
 [Try the clock](../study/quarter-turn.html) before reading this guide.
-It contains answers. All [39 atoms](../atoms/quarter-turn/) are drafts.
+It contains answers. All [41 atoms](../atoms/quarter-turn/) are drafts.
 
 ## Reading the route
 
@@ -92,6 +92,7 @@ and the lower degree bound.
 | [Identity](../atoms/quarter-turn/lin.turn.identity.proof.yaml) and [shear](../atoms/quarter-turn/lin.turn.shear-min.proof.yaml) | `identityMin` uses `positive` to exclude degree zero. `displacement` and `squareZero` follow N twice. `upperRight` excludes all monic linear candidates in `quadraticMin`. `shearMin` applies that test. `shortest` compares [all four polynomials](../atoms/quarter-turn/x.lin.turn.shortest.solution.yaml). |
 | [Clock determinant](../atoms/quarter-turn/lin.turn.characteristic.proof.yaml) and [least equation](../atoms/quarter-turn/lin.turn.least.proof.yaml) | `clockDet` expands the two products. `extendDet` compares the coefficient embedding. `twice` uses every input before `clockMin` repeats the lower bound. These formulas work over any field. The spectral conclusion uses the specific fields. |
 | [Failed inference](../atoms/quarter-turn/lin.turn.transfer.witness.yaml) and [return](../atoms/quarter-turn/x.lin.turn.report.solution.yaml) | `falseReport` exhibits i as a root after extension and rules out any original real eigenpair. `fieldReport` also supplies both polynomial identities over both fields and the full root test with arrows. |
+| [Independent eigenvectors](../atoms/quarter-turn/lin.turn.independent.proof.yaml) | Added for #287 outside the study page. `eigenvectors_independent` in [IndependentEigenvectors](../../lean/Arche/Lessons/Linear/IndependentEigenvectors.lean) takes a dependent subfamily of least size, applies the operator and subtracts a multiple of the relation. It covers the empty family and a single vector. |
 
 ## Relay for the continuing assignment
 
@@ -106,7 +107,7 @@ not disposition unlisted claims, figures, omitted steps or informal tasks.
 | Physical PDF key | Remaining demand |
 | --- | --- |
 | L.p171-174 | Complete the definition, Figure 4.1, the subspace argument, 4.1, Examples 4.2–3 and the similarity diagram and theorem. Check the continuation on 175. |
-| L.p175-178 | Finish the prior example and 4.5, inspect the dimension in the example on 176, distinguish matrix and operator extension, prove 4.6 in both parts and the general characteristic polynomial results 4.9–10. Finish 4.12 on 179. |
+| L.p175-178 | Finish the prior example and 4.5, inspect the dimension in the example on 176, distinguish matrix and operator extension, prove item 2 of 4.6, that the sum of the eigenspaces is direct ([item 1](../atoms/quarter-turn/lin.turn.independent.yaml) is drafted), and the general characteristic polynomial results 4.9–10. Finish 4.12 on 179. |
 | L.p179-182 | Retain the 4.12 backlink. Treat 4.13–15, similarity invariance, the spectrum over extensions, restrictions, reductions and 4.18–19, following the calculation onto 183. |
 | L.p183-186 | Finish 4.19 with a backlink. Cover geometric multiplicity, the bound in 4.20, trace and determinant, both directions under scrutiny in spectral mapping, and Examples 4.27–28. |
 | L.p187-190 | Prove 4.29, track the closure hypothesis, commuting families, 4.32–33 and diagonalisation through 4.37 and its continuation on 191. |

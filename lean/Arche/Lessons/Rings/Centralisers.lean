@@ -350,20 +350,22 @@ theorem primeSquareCentrePart {R : Type*} [Ring R] {p : ℕ} (hp : p.Prime)
     noncommutative fun a => (hC a).mp (eq.symm ▸ Subring.mem_top a)
   exact ⟨C, hC, proper, primeSquareCentre hp card C hC noncommutative⟩
 
-/-- x.ring.witt.square.contain.solution: for every r outside the centre, its centraliser
-contains r and the centre, and is strictly larger than the centre. -/
+/-- x.ring.witt.square.contain.solution: for every r, its centraliser
+contains r and the centre, with strict inclusion if r is noncentral. -/
 theorem primeSquareContainPart {R : Type*} [Ring R] {p : ℕ} (_hp : p.Prime)
     (_card : Nat.card R = p ^ 2) (_inv : ∀ x : R, x ≠ 0 → IsUnit x) :
     ∃ C : Subring R, (∀ c : R, c ∈ C ↔ ∀ r : R, c * r = r * c) ∧
-      ∀ r : R, r ∉ C → ∃ Z : Subring R, (∀ s : R, s ∈ Z ↔ r * s = s * r) ∧
-        r ∈ Z ∧ C ≤ Z ∧ C < Z := by
+      ∀ r : R, ∃ Z : Subring R, (∀ s : R, s ∈ Z ↔ r * s = s * r) ∧
+        r ∈ Z ∧ C ≤ Z ∧ (r ∉ C → C < Z) := by
   have subring := centreSubring R
   obtain ⟨C, hC⟩ := subring
-  refine ⟨C, hC, fun r hr => ?_⟩
+  refine ⟨C, hC, fun r => ?_⟩
+  -- Form the centraliser for arbitrary r.
   have centraliser := centraliserSubring r
   obtain ⟨Z, hZ⟩ := centraliser
+  -- Both memberships precede the conditional strictness.
   have contain := primeSquareContain C hC r Z hZ
-  exact ⟨Z, hZ, contain.1.1, contain.1.2, contain.2 hr⟩
+  exact ⟨Z, hZ, contain.1.1, contain.1.2, contain.2⟩
 
 /-- x.ring.witt.square.whole.solution: for every r outside the centre, its centraliser is
 the whole ring. -/

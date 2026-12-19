@@ -29,17 +29,85 @@ theorem unitsCount {R : Type*} [Ring R] [Finite R] (hne : (0 : R) ≠ 1)
   rw [Nat.card_congr e, Nat.card_eq_fintype_card, Nat.card_eq_fintype_card,
     Fintype.card_subtype_compl (fun x : R => x = 0), Fintype.card_subtype_eq]
 
+/-- x.ring.witt.centre.solution, step 2. Construct the prime field and count coordinates. -/
+theorem primeField (C : Type*) [Field C] [Finite C] :
+    ∃ (p k : ℕ) (_ : Fact p.Prime), (∃ residue : ZMod p →+* C,
+      Function.Injective residue ∧ (∀ m : ℕ, residue (m : ZMod p) = (m : C)) ∧
+      (letI := residue.toModule; Module.finrank (ZMod p) C = k)) ∧
+      0 < k ∧ Nat.card C = p ^ k := by
+  classical
+  -- Collision of two multiples of one.
+  have collision : ∃ n : ℕ, 0 < n ∧ (n : C) = 0 := by
+    obtain ⟨i, j, ne, eq⟩ := Finite.exists_ne_map_eq_of_infinite (fun i : ℕ => (i : C))
+    wlog lt : i < j generalizing i j
+    · exact this j i ne.symm eq.symm (by omega)
+    exact ⟨j - i, Nat.sub_pos_of_lt lt, by rw [Nat.cast_sub lt.le, eq, sub_self]⟩
+  -- Least positive vanishing multiple.
+  let p := Nat.find collision
+  have least : 0 < p ∧ (p : C) = 0 := Nat.find_spec collision
+  have minimal {m : ℕ} (hm : 0 < m) (lt : m < p) (h : (m : C) = 0) : False :=
+    Nat.find_min collision lt ⟨hm, h⟩
+  -- Primality by excluding a factorisation into smaller positive factors.
+  have prime : p.Prime := by
+    have ne : p ≠ 1 := fun h => one_ne_zero (α := C) (by simpa [h] using least.2)
+    refine Nat.prime_def_lt'.mpr ⟨by have := least.1; omega, ?_⟩
+    rintro a ha lt ⟨b, eq⟩
+    have hb : 0 < b := Nat.pos_of_ne_zero fun h => least.1.ne' (by simp [eq, h])
+    have small : b < p := by
+      calc
+        b = 1 * b := (one_mul _).symm
+        _ < a * b := Nat.mul_lt_mul_of_pos_right ha hb
+        _ = p := eq.symm
+    have product : (a : C) * b = 0 := by rw [← Nat.cast_mul, ← eq, least.2]
+    exact (mul_eq_zero.mp product).elim (minimal (by omega) lt) (minimal hb small)
+  let : Fact p.Prime := ⟨prime⟩
+  -- Reduction modulo p preserves casts, so the residue map is well defined.
+  let : CharP C p := by
+    constructor
+    intro m
+    have reduce : ((m % p : ℕ) : C) = (m : C) := by
+      simpa only [Nat.cast_add, Nat.cast_mul, least.2, zero_mul, add_zero] using
+        congrArg (Nat.cast : ℕ → C) (Nat.mod_add_div m p)
+    rw [← reduce, Nat.dvd_iff_mod_eq_zero]
+    exact ⟨fun h => by
+      by_contra ne
+      exact minimal (Nat.pos_of_ne_zero ne) (Nat.mod_lt m least.1) h,
+      fun h => by rw [h, Nat.cast_zero]⟩
+  let residue : ZMod p →+* C := ZMod.castHom (dvd_refl p) C
+  have formula (m : ℕ) : residue (m : ZMod p) = (m : C) := map_natCast residue m
+  -- Equal images of distinct representatives contradict minimality.
+  have inj : Function.Injective residue := by
+    intro x y h
+    have eq : (x.val : C) = y.val := by
+      rw [← formula, ← formula, ZMod.natCast_zmod_val, ZMod.natCast_zmod_val, h]
+    have diff {i j : ℕ} (lt : i < j) (small : j < p) (e : (i : C) = j) : False :=
+      minimal (Nat.sub_pos_of_lt lt) (lt_of_le_of_lt (Nat.sub_le j i) small)
+        (by rw [Nat.cast_sub lt.le, e, sub_self])
+    rcases lt_trichotomy x.val y.val with lt | same | gt
+    · exact (diff lt y.val_lt eq).elim
+    · simpa only [ZMod.natCast_zmod_val] using congrArg (Nat.cast : ℕ → ZMod p) same
+    · exact (diff gt x.val_lt eq.symm).elim
+  -- Count coordinates for the action through residue.
+  let := residue.toModule
+  obtain ⟨k, _, rank, _, count⟩ := coordinateCount (ZMod p) C
+  rw [Nat.card_eq_fintype_card (α := ZMod p), ZMod.card] at count
+  refine ⟨p, k, inferInstance, ⟨residue, inj, formula, rank.symm⟩, Nat.pos_of_ne_zero ?_, count⟩
+  intro hk
+  have two : 1 < Nat.card C := Finite.one_lt_card_iff_nontrivial.mpr inferInstance
+  simp [count, hk] at two
+
 /-- x.ring.witt.centre.solution and x.ring.witt.centralisers.solution, left scalars. -/
-theorem subringCount {R : Type*} [Ring R] [Finite R] (hne : (0 : R) ≠ 1)
+theorem subringCount {R : Type*} [Ring R] (hne : (0 : R) ≠ 1)
     (inv : ∀ x : R, x ≠ 0 → IsUnit x) (C : Subring R)
     (hC : ∀ c : R, c ∈ C ↔ ∀ r : R, c * r = r * c)
-    (S : Subring R) (h : C ≤ S) : ∃ d : ℕ, 0 < d ∧ Nat.card S = Nat.card C ^ d := by
+    (V : Type*) [AddCommGroup V] [Module C V] [Finite V] [Nontrivial V] :
+    ∃ d : ℕ, 0 < d ∧ Module.finrank C V = d ∧ Nat.card V = Nat.card C ^ d := by
+  -- Count basis coordinates over the centre.
   let : Field C := (centreField hne inv C hC).toField
-  let : Module C S := Module.compHom S (Subring.inclusion h)
-  obtain ⟨d, _, _, _, hd⟩ := coordinateCount C S
-  refine ⟨d, Nat.pos_of_ne_zero ?_, hd⟩
-  let : Nontrivial R := ⟨0, 1, hne⟩
-  have two := Finite.one_lt_card_iff_nontrivial.mpr (inferInstance : Nontrivial S)
+  obtain ⟨d, _, rank, _, hd⟩ := coordinateCount C V
+  -- A nontrivial space cannot have just one coordinate list.
+  refine ⟨d, Nat.pos_of_ne_zero ?_, rank.symm, hd⟩
+  have two := Finite.one_lt_card_iff_nontrivial.mpr (inferInstance : Nontrivial V)
   intro e
   simp [hd, e] at two
 
@@ -48,28 +116,20 @@ theorem wittCentre {R : Type*} [Ring R] [Finite R] (hne : (0 : R) ≠ 1)
     (inv : ∀ x : R, x ≠ 0 → IsUnit x) (C : Subring R)
     (hC : ∀ c : R, c ∈ C ↔ ∀ r : R, c * r = r * c) :
     ∃ (p k n : ℕ) (_ : Fact p.Prime), 0 < k ∧ 0 < n ∧ Nat.card C = p ^ k ∧
-      Nonempty (C ≃+* GaloisField p k) ∧ Nat.card R = Nat.card C ^ n := by
+      (∃ residue : ZMod p →+* C, Function.Injective residue ∧
+        (∀ m : ℕ, residue (m : ZMod p) = (m : C)) ∧
+        (letI := residue.toModule; Module.finrank (ZMod p) C = k)) ∧
+      Nonempty (C ≃+* GaloisField p k) ∧ Module.finrank C R = n ∧ Nat.card R = Nat.card C ^ n := by
   classical
+  -- Step 1. The finite centre is a field.
   have field := centreField hne inv C hC
   let : Field C := field.toField
   let := Fintype.ofFinite C
   have two : 1 < Nat.card C := Finite.one_lt_card_iff_nontrivial.mpr inferInstance
-  have prime_power : ∃ p k : ℕ, Fact p.Prime ∧ CharP C p ∧ 0 < k ∧ Nat.card C = p ^ k := by
-    obtain ⟨p, hp⟩ := CharP.exists C
-    have : Fact p.Prime := by
-      refine ⟨(CharP.char_is_prime_or_zero C p).resolve_right ?_⟩
-      rintro rfl
-      let := CharP.charP_to_charZero C
-      exact not_finite C
-    let : Algebra (ZMod p) C := ZMod.algebra _ _
-    obtain ⟨k, _, _, _, hk⟩ := coordinateCount (ZMod p) C
-    rw [Nat.card_eq_fintype_card (α := ZMod p), ZMod.card] at hk
-    refine ⟨p, k, inferInstance, hp, Nat.pos_of_ne_zero ?_, hk⟩
-    intro e
-    rw [hk, e, pow_zero] at two
-    exact lt_irrefl _ two
-  obtain ⟨p, k, hp, hc, hk, card⟩ := prime_power
-  let : Algebra (ZMod p) C := ZMod.algebra _ _
+  -- Step 2. Construct the prime field and count C.
+  obtain ⟨p, k, hp, ⟨residue, inj, formula, rank⟩, hk, card⟩ := primeField C
+  let := residue.toAlgebra
+  -- Step 3. All elements are roots, giving the splitting field.
   have big : 1 < p ^ k := card ▸ two
   have roots : ∀ c : C, c ^ (p ^ k) = c := by
     intro c
@@ -87,11 +147,10 @@ theorem wittCentre {R : Type*} [Ring R] [Finite R] (hne : (0 : R) ≠ 1)
     have mon : (X ^ (p ^ k) - X : C[X]).Monic :=
       monic_X_pow_sub (by rw [degree_X]; exact_mod_cast big)
     refine eq_of_monic_of_dvd_of_natDegree_le (monic_prod_X_sub_C id _) mon ?_ ?_
-    · apply (Multiset.prod_X_sub_C_dvd_iff_le_roots mon.ne_zero (Finset.univ : Finset C).val).mpr
-      apply (Multiset.le_iff_subset Finset.univ.nodup).mpr
-      intro c _
-      rw [mem_roots mon.ne_zero, IsRoot.def]
-      simp [roots]
+    · have linear (c : C) : X - Polynomial.C c ∣ (X ^ (p ^ k) - X : C[X]) := by
+        rw [dvd_iff_isRoot, IsRoot.def]
+        simp [roots]
+      exact Fintype.prod_dvd_of_coprime (pairwise_coprime_X_sub_C Function.injective_id) linear
     · rw [natDegree_sub_eq_left_of_natDegree_lt (by simp [big]), natDegree_X_pow,
         natDegree_finsetProd_X_sub_C_eq_card, Finset.card_univ, ← Nat.card_eq_fintype_card, card]
   have splitting : IsSplittingField (ZMod p) C (X ^ (p ^ k) - X) := by
@@ -105,9 +164,10 @@ theorem wittCentre {R : Type*} [Ring R] [Finite R] (hne : (0 : R) ≠ 1)
       exact ⟨Monic.ne_zero (monic_X_pow_sub (by rw [degree_X]; exact_mod_cast big)), by simp [roots]⟩
   have identify : Nonempty (C ≃+* GaloisField p k) :=
     ⟨(IsSplittingField.algEquiv C (X ^ (p ^ k) - X : (ZMod p)[X])).toRingEquiv⟩
-  have dimension := subringCount hne inv C hC ⊤ le_top
-  obtain ⟨n, hn, eq⟩ := dimension
-  exact ⟨p, k, n, hp, hk, hn, card, identify, (Nat.card_congr (Subring.topEquiv : (⊤ : Subring R) ≃+* R).toEquiv).symm.trans eq⟩
+  -- Step 4. Count R under the usual left multiplication by C.
+  let : Nontrivial R := ⟨0, 1, hne⟩
+  obtain ⟨n, hn, dim, eq⟩ := subringCount hne inv C hC R
+  exact ⟨p, k, n, hp, hk, hn, card, ⟨residue, inj, formula, rank⟩, identify, dim, eq⟩
 
 /-- x.ring.witt.centralisers.solution and x.ring.witt.classes.solution, removing zero. -/
 theorem countRestrictedUnits {R : Type*} [Ring R] [Finite R] (hne : (0 : R) ≠ 1)
@@ -131,20 +191,30 @@ theorem wittCentralisers {R : Type*} [Ring R] [Finite R] (hne : (0 : R) ≠ 1)
     (inv : ∀ x : R, x ≠ 0 → IsUnit x) (C : Subring R)
     (hC : ∀ c : R, c ∈ C ↔ ∀ r : R, c * r = r * c)
     {n : ℕ} (card : Nat.card R = Nat.card C ^ n) (x : R) :
-    ∃ d : ℕ, 0 < d ∧ d ≤ n ∧ ∃ U : Subgroup Rˣ,
+    ∃ d : ℕ, 0 < d ∧ d ≤ n ∧
+      (∃ Z : Submodule C R, (∀ r, r ∈ Z ↔ x * r = r * x) ∧
+        Module.finrank C Z = d ∧ Nat.card Z = Nat.card C ^ d) ∧
+      ∃ U : Subgroup Rˣ,
       (∀ u : Rˣ, u ∈ U ↔ x * u = u * x) ∧ Nat.card U = Nat.card C ^ d - 1 := by
+  -- Step 1. Multiplication inside the subring restricts the C-action.
   have subspace : ∃ Z : Subring R, (∀ r : R, r ∈ Z ↔ x * r = r * x) ∧ C ≤ Z := by
     obtain ⟨Z, hz⟩ := centraliserSubring x
     exact ⟨Z, hz, fun {r} hr => (hz r).mpr ((hC r).mp hr x).symm⟩
   obtain ⟨Z, hz, le⟩ := subspace
-  have count := subringCount hne inv C hC Z le
-  obtain ⟨d, hd, eq⟩ := count
+  let W : Submodule C R :=
+    { Z.toAddSubmonoid with
+      smul_mem' := fun c _ hr => Z.mul_mem (le c.property) hr }
+  -- Step 2. Count coordinates and compare with R.
+  let : Nontrivial W := ⟨⟨⟨0, Z.zero_mem⟩, ⟨1, Z.one_mem⟩,
+    fun e => hne (congrArg Subtype.val e)⟩⟩
+  obtain ⟨d, hd, rank, eq⟩ := subringCount hne inv C hC W
   let : Nontrivial R := ⟨0, 1, hne⟩
   have two : 1 < Nat.card C := Finite.one_lt_card_iff_nontrivial.mpr inferInstance
   have bound : d ≤ n := by
     apply (pow_le_pow_iff_right₀ two).mp
     rw [← eq, ← card]
-    exact Nat.card_le_card_of_injective _ (Subtype.val_injective : Function.Injective (Subtype.val : Z → R))
+    exact Nat.card_le_card_of_injective _ (Subtype.val_injective : Function.Injective (Subtype.val : W → R))
+  -- Step 3. Closure of the commuting units.
   have group : ∃ U : Subgroup Rˣ, ∀ u : Rˣ, u ∈ U ↔ (u : R) ∈ Z := by
     let U : Subgroup Rˣ :=
       { carrier := {u | (u : R) ∈ Z}
@@ -154,10 +224,11 @@ theorem wittCentralisers {R : Type*} [Ring R] [Finite R] (hne : (0 : R) ≠ 1)
           (centraliserInverse ((hz _).mp hu) u.inv_val u.val_inv) }
     exact ⟨U, fun _ => Iff.rfl⟩
   obtain ⟨U, hu⟩ := group
+  -- Step 4. Remove zero from the same carrier.
   have remove_zero : Nat.card U = Nat.card C ^ d - 1 := by
     rw [← eq]
     exact countRestrictedUnits hne inv Z (· ∈ U) hu
-  exact ⟨d, hd, bound, U, fun u => (hu u).trans (hz u), remove_zero⟩
+  exact ⟨d, hd, bound, ⟨W, hz, rank, eq⟩, U, fun u => (hu u).trans (hz u), remove_zero⟩
 
 /-- x.ring.witt.classes.solution, enumeration of the noncentral classes. -/
 theorem classPartition (G : Type*) [Group G] [Finite G] :
@@ -244,6 +315,7 @@ theorem wittClasses {R : Type*} [Ring R] [Finite R] (hne : (0 : R) ≠ 1)
   let : Nontrivial R := ⟨0, 1, hne⟩
   have two : 1 < Nat.card C := Finite.one_lt_card_iff_nontrivial.mpr inferInstance
   have order : Nat.card Rˣ = Nat.card C ^ n - 1 := (unitsCount hne inv).trans (by rw [card])
+  -- Step 1. Count the central units.
   have centre : (∀ u : Rˣ, (∀ v : Rˣ, u * v = v * u) ↔ (u : R) ∈ C) ∧
       Nat.card {u : Rˣ // ∀ v : Rˣ, u * v = v * u} = Nat.card C - 1 := by
     have iff (u : Rˣ) : (∀ v : Rˣ, u * v = v * u) ↔ (u : R) ∈ C := by
@@ -256,11 +328,13 @@ theorem wittClasses {R : Type*} [Ring R] [Finite R] (hne : (0 : R) ≠ 1)
         exact congrArg Units.val (h v)
       · exact fun h v => Units.ext (h v)
     exact ⟨iff, countRestrictedUnits hne inv C _ iff⟩
+  -- Step 2. Partition into classes.
   have partition := classPartition Rˣ
   obtain ⟨r, x, noncentral, unique, sum⟩ := partition
+  -- Step 3. Count centralisers and obtain exact quotients.
   have centralisers (i : Fin r) : ∃ t : ℕ, 0 < t ∧ t ≤ n ∧
       Nat.card {u : Rˣ // x i * u = u * x i} = Nat.card C ^ t - 1 := by
-    obtain ⟨t, ht, le, U, hu, size⟩ := wittCentralisers hne inv C hC card (x i)
+    obtain ⟨t, ht, le, _, U, hu, size⟩ := wittCentralisers hne inv C hC card (x i)
     refine ⟨t, ht, le, Eq.trans ?_ size⟩
     exact Nat.card_congr (Equiv.subtypeEquivRight fun u =>
       ⟨fun h => (hu u).mpr (congrArg Units.val h), fun h => Units.ext ((hu u).mp h)⟩)
@@ -276,6 +350,7 @@ theorem wittClasses {R : Type*} [Ring R] [Finite R] (hne : (0 : R) ≠ 1)
     have pos : 0 < q ^ d i - 1 := sub_pos.mpr (one_lt_pow₀ big (hd i).ne')
     rw [← prod]
     exact ⟨dvd_mul_left _ _, (Int.mul_ediv_cancel _ pos.ne').symm⟩
+  -- Step 4. Exclude full centralisers before substitution.
   have strict (i : Fin r) : d i < n := by
     refine lt_of_le_of_ne (le i) ?_
     intro eq
@@ -291,6 +366,7 @@ theorem wittClasses {R : Type*} [Ring R] [Finite R] (hne : (0 : R) ≠ 1)
     have eq := congrArg (Nat.cast : ℕ → ℤ) sum
     rw [cast, Nat.cast_add, Nat.cast_sub two.le, Nat.cast_one, Nat.cast_sum] at eq
     exact eq.trans (congrArg (q - 1 + ·) (Finset.sum_congr rfl fun i _ => (sizes i).2))
+  -- Step 5. Divide n by each exponent with remainder.
   have exponents (i : Fin r) : d i ∣ n := by
     let k := n / d i
     let s := n % d i

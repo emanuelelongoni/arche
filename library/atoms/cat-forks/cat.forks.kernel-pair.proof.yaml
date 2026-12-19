@@ -54,6 +54,9 @@ steps:
 lean:
   path: lean/Arche/Lessons/Category/QuotientSchemes.lean
   declaration: Arche.Lessons.Category.QuotientSchemes.kernelPair
-  scope: All three parts for any setoid on Y, including equality of the generated setoid with the given
-    one and the whole universal property of the class projection. The haves returns, translate, commutes
-    and factors are steps 1 to 4. The last applies classLaw to the translated equation.
+  scope: >-
+    All three parts for any setoid on Y, including equality of the generated setoid with the given one
+    and the whole universal property of the class projection, for test sets in any universe. The have
+    returns is step 1, the lemma translate in the same file is step 2, and the haves commutes and
+    factors are steps 3 and 4. The last applies classLawAny, the factorisation law for
+    classes proved in the same file, to the translated equation.

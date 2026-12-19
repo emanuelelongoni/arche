@@ -81,8 +81,12 @@ steps:
 lean:
   path: lean/Arche/Lessons/Topology/KernelPairUnderlying.lean
   declaration: Arche.Lessons.Topology.KernelPairUnderlying.underlying
-  scope: All four parts for every space X, every set S and every space Z in one fixed universe, every surjection
-    f and every function k with k ∘ r₁ = k ∘ r₂, with no further hypothesis. S carries the explicit topology
-    quotientSpace of the exercise. Both inverse identities are stated for the named maps. The haves coequalisers,
-    compare, descend, pullback with continuity, and agree are steps 1 to 5. The lemma sameData in the same
-    file records that the pairs and projections used in Set and in Top are the same.
+  scope: >-
+    All four parts for every space X, every set S and every space Z, in three independent universes,
+    every surjection f and every function k with k ∘ r₁ = k ∘ r₂, with no further hypothesis. S carries
+    the explicit topology quotientSpace of the exercise. The relation is Mathlib's Setoid.ker f,
+    equality of values of f. Both coequaliser statements in Set hold for test sets in every universe,
+    and both inverse identities are stated for the named maps. The haves scheme, cp and cf are step 1,
+    from kernelPair and schemeIsCoequaliser. The haves compare, descend, pullback with continuity, and
+    agree are steps 2 to 5. The lemma sameData in the same file records that the pairs and projections
+    used in Set and in Top are the same.

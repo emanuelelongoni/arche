@@ -1,0 +1,24 @@
+id: x.top.homotopy.cylinder
+kind: problem
+cluster: top-homotopy
+status: draft
+body: |-
+  Let $X$ be any topological space and let $I = [0,1]$ with its usual topology. Define
+  $$d_0, d_1 : X \to X \times I, \qquad d_0(x) = (x, 0), \quad d_1(x) = (x, 1), \qquad\qquad s : X \times I \to X, \quad s(x, t) = x .$$
+  Prove that each of the three maps $d_0$, $d_1$ and $s$ is a homotopy equivalence.
+
+  No condition is placed on $X$. It may be empty, and it need be neither compact nor Hausdorff.
+source:
+  path: library/sources/B.x6.1.json
+  part: intact
+task:
+  level: 1
+  marking: judged
+  form: prove
+references:
+- B.x6.1
+- B.x6.1.top-end
+requires:
+- atom: top.homotopy.equivalence
+  capability: read
+  reason: It says what a homotopy equivalence is and which two composites have to be compared with identities.

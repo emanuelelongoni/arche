@@ -27,6 +27,14 @@ annotations:
   - '[[grp.permutations.conjugators-of-one-parity]], [[grp.permutations.conjugate-by-even-or-odd]].'
   packaging:
   - Contradiction.
+lean:
+  path: lean/Arche/Lessons/Permutations/ClassSplitting.lean
+  declaration: Arche.Lessons.Permutations.ClassSplitting.at_most_two_classes
+  scope: >-
+    For every n ≥ 1 and every class K of the symmetric group inside the alternating group. K is the union of the
+    classes of the alternating group of its elements, and these classes form a finite set with at most two members.
+    The case n = 1 is treated apart. For n ≥ 2 three different classes are assumed, both conjugators are shown to be
+    odd, and part 2 of the theorem on parities gives the contradiction.
 requires:
 - atom: grp.permutations.conjugators-of-one-parity
   capability: apply

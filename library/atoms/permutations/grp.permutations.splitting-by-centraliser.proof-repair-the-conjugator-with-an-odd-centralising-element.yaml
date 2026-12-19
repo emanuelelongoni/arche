@@ -7,9 +7,9 @@ body: |-
 
   *Idea.* If $c$ is odd and commutes with $x$, then $\sigma$ and $\sigma c$ carry $x$ to the same element and one of them is even. If no such $c$ exists, an even $g$ and an odd $t$ with $g x g^{-1} = t x t^{-1}$ would give the odd element $g^{-1} t$ commuting with $x$.
 
-  *Part 3.* Let $y = g x g^{-1} \in K$ and let $t$ be odd with $t x = x t$. Then $g t g^{-1}$ is odd, since its sign is $\operatorname{sgn}(g)\operatorname{sgn}(t)\operatorname{sgn}(g)^{-1} = -1$, and it commutes with $y$:
+  *Part 3.* Suppose that some element of $K$ commutes with an odd permutation. Choose such an element $z$, which need not be $x$, and an odd $t$ with $t z = z t$. We start from $z$ and move $t$ to every other element of $K$. Let $y \in K$. Both $y$ and $z$ lie in the $S_n$-class $K$, so $y = g z g^{-1}$ for some $g \in S_n$. Then $g t g^{-1}$ is odd, since its sign is $\operatorname{sgn}(g)\operatorname{sgn}(t)\operatorname{sgn}(g)^{-1} = -1$, and it commutes with $y$:
 
-  $$(g t g^{-1})(g x g^{-1}) = g\,t x\,g^{-1} = g\,x t\,g^{-1} = (g x g^{-1})(g t g^{-1}) .$$
+  $$(g t g^{-1})(g z g^{-1}) = g\,t z\,g^{-1} = g\,z t\,g^{-1} = (g z g^{-1})(g t g^{-1}) .$$
 
   *Part 1.* Let $t$ be odd with $t x = x t$, and let $y \in K$, say $y = \sigma x \sigma^{-1}$. If $\sigma$ is even, $y$ is in the $A_n$-class of $x$. If $\sigma$ is odd, then $\sigma t$ is even and $(\sigma t) x (\sigma t)^{-1} = \sigma (t x t^{-1}) \sigma^{-1} = \sigma x \sigma^{-1} = y$. Either way $y$ is in the $A_n$-class of $x$, so that class is all of $K$.
 
@@ -19,7 +19,7 @@ body: |-
   - *$[x] \ne [x']$.* If $x' = g x g^{-1}$ with $g$ even, then $t x t^{-1} = g x g^{-1}$ gives $(g^{-1} t) x (g^{-1} t)^{-1} = x$, so $g^{-1} t$ commutes with $x$; it is odd, a contradiction. Distinct classes are disjoint, so $K$ is the union of exactly two $A_n$-classes.
   - *Conjugation by $t$ exchanges them.* If $y = g x g^{-1}$ with $g$ even, then $t y t^{-1} = (t g t^{-1}) x' (t g t^{-1})^{-1}$ with $t g t^{-1}$ even, so conjugation by $t$ carries $[x]$ into $[x']$. The same argument with the odd permutation $t^{-1}$ in place of $t$ and $x'$ in place of $x$ shows that conjugation by $t^{-1}$ carries $[x']$ into $[t^{-1} x' t] = [x]$. The two maps are inverse to each other, so conjugation by $t$ is a bijection from $[x]$ onto $[x']$. The two classes therefore have the same size, which is $|K|/2$ since they partition $K$. Conjugation by $t$ also carries $[x']$ onto $[x]$: $K$ is a class of $S_n$, so conjugation by $t$ and by $t^{-1}$ each map $K$ into $K$, and they are inverse to each other, so conjugation by $t$ is a bijection of $K$; it carries $[x]$ onto $[x']$, so it carries the rest of $K$, which is $[x']$, onto the rest of $K$, which is $[x]$.
 
-  *Part 4.* By [[grp.actions.class-size-is-centraliser-index]] and [[grp.cosets.lagrange]], $|K| = n!/|C_{S_n}(x)|$ and $|[x]| = (n!/2)/|C_{A_n}(x)|$. In case 1, $|[x]| = |K|$ gives $|C_{A_n}(x)| = |C_{S_n}(x)|/2$. In case 2, $|[x]| = |K|/2$ gives $|C_{A_n}(x)| = |C_{S_n}(x)|$, and as $C_{A_n}(x) = C_{S_n}(x) \cap A_n$ is contained in $C_{S_n}(x)$, the two are equal. $\blacksquare$
+  *Part 4.* For $n \ge 2$ the group $A_n$ has $n!/2$ elements ([[grp.permutations.alternating-group]]). By [[grp.actions.class-size-is-centraliser-index]] and [[grp.cosets.lagrange]], $|K| = n!/|C_{S_n}(x)|$ and $|[x]| = (n!/2)/|C_{A_n}(x)|$. In case 1, $|[x]| = |K|$ gives $|C_{A_n}(x)| = |C_{S_n}(x)|/2$. In case 2, $|[x]| = |K|/2$ gives $|C_{A_n}(x)| = |C_{S_n}(x)|$, and as $C_{A_n}(x) = C_{S_n}(x) \cap A_n$ is contained in $C_{S_n}(x)$, the two are equal. $\blacksquare$
 source:
   path: lessons/groups/permutations/08-class-splitting.md
   first: 231
@@ -44,6 +44,7 @@ proves: grp.permutations.splitting-by-centraliser
 scope_review: reconciled
 references:
 - grp.permutations.sign
+- grp.permutations.alternating-group
 - grp.actions.conjugacy-class-properties
 - grp.actions.class-size-is-centraliser-index
 - grp.cosets.lagrange
@@ -53,6 +54,16 @@ annotations:
     [[grp.cosets.class-size-is-index]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct, by cases on the parity of a chosen conjugator; the second bullet of part 2 by contradiction.
+lean:
+  path: lean/Arche/Lessons/Permutations/ClassSplitting.lean
+  declaration: Arche.Lessons.Permutations.ClassSplitting.splitting_criterion
+  scope: >-
+    The whole criterion, for every n ≥ 2, every x in the alternating group and its class K in the symmetric group,
+    with K contained in the alternating group. transport is part 3 and starts from a chosen element of K that has an
+    odd centralising element. repair is part 1. cover, separate, pairPieces, carries, ontoClass, ontoSn and exchange
+    are part 2, for every odd t. counts and orders are part 4, with the order of the centraliser of x taken in the
+    alternating group and in the symmetric group. Halves are stated as twice one number being the other, and by
+    division for the size of the class in case 2.
 requires:
 - atom: grp.permutations.sign
   capability: apply
@@ -64,6 +75,9 @@ requires:
 - atom: grp.actions.class-size-is-centraliser-index
   capability: apply
   reason: Deduce the centraliser sizes from the two possible sizes of the alternating-group class.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: In part 4 the alternating group has order n!/2, because n ≥ 2.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Evaluate finite class sizes as quotients of the group and centraliser orders.

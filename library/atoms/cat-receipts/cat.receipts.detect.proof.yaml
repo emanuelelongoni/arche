@@ -3,15 +3,17 @@ kind: proof
 cluster: cat-receipts
 status: draft
 body: |-
-  *Idea.* A separator promises that a difference between two arrows shows up at some global element. So if no global element shows a difference, there is none. The two conditions are contrapositives of each other.
+  *Idea.* A separator promises that a difference between two arrows shows up at some global element. So if no global element shows a difference, there is none. In classical logic the two conditions are contrapositives of each other.
 
-  *Step 1: a separating terminal object makes agreement into equality.* Let $1$ be a separator, and let $f, g : X \to Y$ satisfy $f \circ x = g \circ x$ for every $x : 1 \to X$. Suppose that $f \ne g$. This is where the hypothesis enters: since $1$ is a separator, there is some $x : 1 \to X$ with $f \circ x \ne g \circ x$. But $f$ and $g$ agree on every global element of $X$, and $x$ is one of them. This contradiction shows that $f = g$.
+  *Step 1: a separating terminal object makes agreement into equality.* Let $1$ be a separator, and let $f, g : X \to Y$ satisfy $f \circ x = g \circ x$ for every $x : 1 \to X$. Suppose that $f \ne g$. This is where the hypothesis enters: since $1$ is a separator, there is some $x : 1 \to X$ with $f \circ x \ne g \circ x$. But $f$ and $g$ agree on every global element of $X$, and $x$ is one of them. So $f \ne g$ is impossible, and hence $f = g$. The last inference removes a double negation, which is a step of classical logic.
 
-  *Step 2: conversely, detection makes $1$ a separator.* Assume condition 2 and let $f, g : X \to Y$ with $f \ne g$. Suppose that no $x : 1 \to X$ had $f \circ x \ne g \circ x$. Then $f \circ x = g \circ x$ for every $x : 1 \to X$, and condition 2 would give $f = g$, against the choice of $f$ and $g$. So some $x : 1 \to X$ has $f \circ x \ne g \circ x$.
+  *Step 2: conversely, detection makes $1$ a separator.* Assume condition 2 and let $f, g : X \to Y$ with $f \ne g$. Suppose that no $x : 1 \to X$ had $f \circ x \ne g \circ x$. Then for each $x$ a difference is impossible, so $f \circ x = g \circ x$, again by removing a double negation. Condition 2 would give $f = g$, against the choice of $f$ and $g$. So it is impossible that every $x : 1 \to X$ gives agreement. This is all that the literal contrapositive of condition 2 says. A separator must provide an actual $x$. Classical logic supplies it: if not every $x$ gives agreement, then some $x : 1 \to X$ has $f \circ x \ne g \circ x$.
 
   *Step 3: an object without global elements.* Let $X$ have no global element, and let $f, g : X \to Y$. The equation $f \circ x = g \circ x$ holds for every $x : 1 \to X$, because there is no $x$ to check. By condition 2, $f = g$. $\blacksquare$
 
   *Where the hypotheses enter.* The separator property is used once, in step 1, and gives the element at which $f$ and $g$ would differ. The argument never uses that $1$ is terminal. With any object $S$ in place of $1$, the same steps show that $S$ is a separator exactly when arrows that agree after every $s : S \to X$ are equal. That $1$ is terminal is what lets us call the arrows $1 \to X$ global elements.
+
+  *Which logic is used.* Steps 1 and 2 use excluded middle at the three places named there. Step 3 does not. The proof gives one point for one given pair $f \ne g$. It chooses no family of points, and it does not assume the categorical choice principle that every epic arrow has a section.
 source:
   path: library/sources/S.p104-107.separator.json
   part: detect.proof
@@ -29,12 +31,14 @@ lean:
   scope: The equivalence and the case of an object without global elements, in any category with a
     given terminal object. The lemmas equal, separate and empty are steps 1, 2 and 3. They are
     stated for an arbitrary object S, which certifies the closing paragraph. The hypothesis that the
-    object is terminal is listed in detect and not used.
+    object is terminal is listed in detect and not used. The lemmas equal and separate depend on the Lean axiom
+    Classical.choice, because Lean derives excluded middle from it. This belongs to the ambient logic. No
+    declaration here assumes that epic arrows have sections. The lemma empty uses no axiom.
 steps:
 - id: equal
-  output: If 1 is a separator, two arrows that agree on all global elements cannot differ.
+  output: If 1 is a separator, two arrows that agree on all global elements cannot differ. By classical logic they are equal.
 - id: separate
-  output: If agreement on all global elements implies equality, two distinct arrows differ at some global element.
+  output: If agreement on all global elements implies equality, two distinct arrows cannot agree on all of them. By classical logic they differ at some global element.
 - id: empty
   output: Arrows out of an object without global elements agree vacuously, so there is at most one to each target.
   after:

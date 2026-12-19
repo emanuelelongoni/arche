@@ -3,6 +3,7 @@ import Arche.Lessons.Actions.FixedPoints
 import Arche.Lessons.Actions.OrbitCounting
 import Arche.Lessons.Actions.OrbitTrace
 import Arche.Lessons.Actions.TwoPointAction
+import Arche.Lessons.AlgebraicExchange
 import Arche.Lessons.Category.Adjoint
 import Arche.Lessons.Category.AdjunctionDefinitions
 import Arche.Lessons.Category.Bidual

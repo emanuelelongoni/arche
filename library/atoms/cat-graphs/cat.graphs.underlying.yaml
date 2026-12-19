@@ -1,0 +1,29 @@
+id: cat.graphs.underlying
+kind: statement
+cluster: cat-graphs
+status: draft
+body: |-
+  **Theorem (a category and its graph).** Let $C$ be a category whose objects form a set and whose arrows form a set. Its *underlying graph* $UC$ has the objects of $C$ as vertices and the arrows of $C$ as edges. Each edge has the source and target that it has as an arrow.
+
+  1. $UC$ is a directed multigraph. If $F \colon C \to D$ is a functor between two such categories, then $F$ on objects and $F$ on arrows are the two components of a homomorphism $UC \to UD$.
+  2. In $UC$ there is a loop at every vertex, and whenever there are edges $A \to B$ and $B \to C'$ there is an edge $A \to C'$. So not every graph is the underlying graph of a category. The graph with one vertex and no edges is not.
+  3. *The graph does not determine the composition.* Let $L$ be the graph with one vertex and two loops $p \ne q$. Let $p$ be an identity, so that $p \circ p = p$ and $p \circ q = q = q \circ p$. Then each of the rules
+     $$q \circ q = p \qquad \text{and} \qquad q \circ q = q$$
+     completes the table of a category with underlying graph $L$. Call these categories $P$ and $Q$. No functor from $P$ to $Q$ is bijective on arrows. The same point, without graphs, is [[cat.group.composition-is-data]].
+  4. *Nor does it determine the identities.* There is a category with underlying graph $L$ in which the identity is $q$. And a homomorphism between underlying graphs need not come from a functor. The one from $L$ to $L$ that exchanges $p$ and $q$ is not a functor from $P$ to $P$.
+
+  So a category is a graph with further data, namely the identities and the composites, and these must satisfy laws.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.group.composition-is-data
+requires:
+- atom: cat.graphs.multigraph
+  capability: read
+  reason: It defines graphs and their homomorphisms.
+- atom: cat.products.arrows
+  capability: read
+  reason: It lists the data and the laws of a category.
+- atom: cat.forget.functor
+  capability: read
+  reason: Part 1 compares a functor with a homomorphism of graphs.

@@ -1,0 +1,51 @@
+id: cat.coequalisers.unique.proof
+kind: proof
+cluster: cat-coequalisers
+status: draft
+body: |-
+  *Idea.* Each coequaliser is a cofork for the other. This gives arrows both ways, and they are inverse to each other because $q$ and $q'$ can be cancelled.
+
+  *Step 1: the arrow $v$.* The arrow $q'$ is a cofork on $f$ and $g$. Since $(Q, q)$ is a coequaliser, there is exactly one $v \colon Q \to Q'$ with $v \circ q = q'$. This settles uniqueness.
+
+  *Step 2: an arrow back.* In the same way $q$ is a cofork and $(Q', q')$ is a coequaliser. So there is $w \colon Q' \to Q$ with $w \circ q' = q$.
+
+  *Step 3: they are inverse to each other.* We compute
+  $$(w \circ v) \circ q = w \circ q' = q = 1_Q \circ q, \qquad (v \circ w) \circ q' = v \circ q = q' = 1_{Q'} \circ q' .$$
+  Both $q$ and $q'$ are epic ([[cat.coequalisers.epic]]). Cancel them on the right. This gives $w \circ v = 1_Q$ and $v \circ w = 1_{Q'}$. So $v$ is an isomorphism with inverse $w$. $\blacksquare$
+source:
+  path: library/evidence/smith-equalisers.md
+proves: cat.coequalisers.unique
+references:
+- cat.coequalisers.epic
+annotations:
+  provenance:
+  - 'Written by Archē for #504.'
+requires:
+- atom: cat.coequalisers.coequaliser
+  capability: apply
+  reason: Factor each coequaliser through the other.
+- atom: cat.coequalisers.epic
+  capability: apply
+  reason: Cancel q and q′ on the right in step 3.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Check both equations for the inverse.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites and remove identity arrows.
+steps:
+- id: there
+  output: q′ factors through q by exactly one v.
+- id: back
+  output: q factors through q′ by some w.
+- id: inverse
+  output: Cancelling q and q′ gives w ∘ v = 1 and v ∘ w = 1.
+  after:
+  - there
+  - back
+lean:
+  path: lean/Arche/Lessons/Category/Coequalisers.lean
+  declaration: Arche.Lessons.Category.Coequalisers.unique
+  scope: >-
+    The theorem in any category. Exactly one arrow takes q to q', and it is an isomorphism whose inverse is
+    the arrow back from step 2. Both equations are obtained by cancelling, as in step 3.

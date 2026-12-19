@@ -1,0 +1,38 @@
+id: cat.graphs.monoid-action
+kind: definition
+cluster: cat-graphs
+status: draft
+body: |-
+  **Definition (sets with an action of a monoid).** Let $M$ be a monoid with product $mn$ and identity element $e$. An *$M$-set* is a set $X$ with an element $m \cdot x \in X$ for all $m \in M$ and $x \in X$, such that
+  $$e \cdot x = x \qquad \text{and} \qquad (mn) \cdot x = m \cdot (n \cdot x) \qquad \text{for all } m, n \in M,\ x \in X .$$
+  Write $f_m$ for the function $x \mapsto m \cdot x$. Then the same conditions read $f_e = 1_X$ and $f_{mn} = f_m \circ f_n$. The set $X$ may be empty.
+
+  A function $j \colon X \to Y$ between $M$-sets is *equivariant* if $j(m \cdot x) = m \cdot j(x)$ for all $m \in M$ and $x \in X$. If $g_m$ is the function $y \mapsto m \cdot y$ on $Y$, this says that $j \circ f_m = g_m \circ j$ for every $m \in M$.
+
+  For a fixed $M$, the $M$-sets and the equivariant functions form a concrete category, written $M\text{-}\mathsf{Set}$. We check the two conditions of [[cat.examples.concrete]]. The identity function is equivariant. If $j \colon X \to Y$ and $k \colon Y \to Z$ are equivariant, then $k(j(m \cdot x)) = k(m \cdot j(x)) = m \cdot k(j(x))$. This is [[cat.examples.operations]] with one symbol for each $m \in M$, each with one place. The two laws of an action select the objects. They are not used in the check.
+
+  *A group is a special case.* If $M$ is a group, an $M$-set is a set with a left action of the group, and equivariant has its usual meaning ([[grp.actions.equivariant-map]]). For a monoid, the functions $f_m$ need not be bijections. An example is the action of $\lbrace 0, 1 \rbrace$, under multiplication, on itself by multiplication. There $f_0$ sends both elements to $0$.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.examples.concrete
+- cat.examples.operations
+- grp.actions.equivariant-map
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The acting object is a monoid.
+- atom: cat.examples.concrete
+  capability: apply
+  reason: Equivariant functions satisfy its two conditions.
+relations:
+- relation: generalises
+  target: grp.actions.equivariant-map
+  reason: That definition is the case in which the monoid is a group.
+lean:
+  path: lean/Arche/Lessons/Category/SetsWithAction.lean
+  declaration: Arche.Lessons.Category.SetsWithAction.equivariant
+  scope: >-
+    The two conditions for a concrete category, for any monoid and any family of types with an action. Act
+    states the two laws of an action. The remarks on groups and on the action of {0, 1} on itself are not
+    certified here.

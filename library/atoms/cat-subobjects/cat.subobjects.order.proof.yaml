@@ -1,0 +1,74 @@
+id: cat.subobjects.order.proof
+kind: proof
+cluster: cat-subobjects
+status: draft
+body: |-
+  *Idea.* A subobject is a monic arrow into $X$, so two arrows into it are equal as soon as they are equal as seen from $X$. Part 4 uses this twice, for the two round trips.
+
+  *Part 1.* Since $s \circ h = r$ is monic, the arrow $h$ that is applied first is monic, by clause 3 of [[cat.cancel.monic-rules]]. If also $s \circ h' = r$, then $s \circ h = s \circ h'$, and cancelling $s$ gives $h = h'$.
+
+  *Part 2.* We have $s = s \circ 1_S$, so $(S, s) \preccurlyeq (S, s)$. Now let $(Q, q) \preccurlyeq (R, r) \preccurlyeq (S, s)$, say $q = r \circ g$ and $r = s \circ h$. Then
+  $$q = r \circ g = (s \circ h) \circ g = s \circ (h \circ g) .$$
+  So $(Q, q) \preccurlyeq (S, s)$.
+
+  *Part 3.* The relation $\equiv$ says that $\preccurlyeq$ holds in both directions. So it is symmetric, and it is reflexive and transitive because $\preccurlyeq$ is.
+
+  *Part 4.* Let $(R, r) \equiv (S, s)$. Then there are arrows $h \colon R \to S$ and $k \colon S \to R$ with $s \circ h = r$ and $r \circ k = s$. By [[cat.cancel.mutual-factors]] they are inverse to each other. So $u = h$ is an isomorphism with $s \circ u = r$.
+
+  Conversely, let $u \colon R \to S$ be an isomorphism with $s \circ u = r$. This equation says $(R, r) \preccurlyeq (S, s)$. Composing it with $u^{-1}$ gives
+  $$r \circ u^{-1} = s \circ u \circ u^{-1} = s ,$$
+  which says $(S, s) \preccurlyeq (R, r)$.
+
+  *Part 5.* The identity arrow $1_X$ is monic, by clause 1 of [[cat.cancel.monic-rules]]. Every arrow $r$ into $X$ satisfies $r = 1_X \circ r$, so $(R, r) \preccurlyeq (X, 1_X)$.
+
+  *The example.* Let $r$ and $s$ be the inclusions of $\lbrace 1 \rbrace$ and $\lbrace 2 \rbrace$ in $\lbrace 1, 2 \rbrace$. For any function $h \colon \lbrace 1 \rbrace \to \lbrace 2 \rbrace$ the composite $s \circ h$ sends $1$ to $2$, while $r$ sends $1$ to $1$. So $r$ does not factor through $s$. $\blacksquare$
+
+  *Where the hypotheses enter.* In part 1, $h$ is monic because $r$ is, and it is unique because $s$ is monic. Part 4 uses that both are monic. Parts 2 and 3 use only the laws of a category.
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.cancel.monic-rules
+- cat.cancel.mutual-factors
+proves: cat.subobjects.order
+annotations:
+  provenance:
+  - 'Written by Archē for #518.'
+requires:
+- atom: cat.subobjects.subobject
+  capability: apply
+  reason: Write each comparison as a factorisation.
+- atom: cat.cancel.monic-rules
+  capability: apply
+  reason: The first factor of a monic arrow is monic, and an identity arrow is monic.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Cancel s to compare two factors.
+- atom: cat.cancel.mutual-factors
+  capability: apply
+  reason: Two monic arrows that factor through each other do so by inverse isomorphisms.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Compose with the inverse of u.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites and insert identity arrows.
+steps:
+- id: factor
+  output: h is monic and unique.
+- id: preorder
+  output: Compose with 1_S for reflexivity, and compose the two factors for transitivity.
+- id: equivalence
+  output: Two-way inclusion is symmetric by its form.
+  after:
+  - preorder
+- id: isomorphism
+  output: The two factors of equivalent subobjects are inverse to each other. Conversely, compose with u⁻¹.
+- id: greatest
+  output: r = 1_X ∘ r.
+lean:
+  path: lean/Arche/Lessons/Category/Subobjects.lean
+  declaration: Arche.Lessons.Category.Subobjects.order
+  scope: Parts 1 to 5 for any category, with objects and arrows in independent universes, and the example of {1} and
+    {2} in {1, 2}. comparing is part 1, equivalentIff part 4, greatestSubobject part 5. Parts 2 and 3 use
+    Monic.refl and Monic.Le.trans of the file SubobjectMeets, which are the written composites. Part 4 also says
+    that the sources are isomorphic.

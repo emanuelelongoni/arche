@@ -1,0 +1,48 @@
+id: cat.examples.orders.proof
+kind: proof
+cluster: cat-examples
+status: draft
+proves: cat.examples.orders
+body: |-
+  *Idea.* An inequality is carried along by $f$ and then by $g$.
+
+  *Step 1: the identity.* If $a \preccurlyeq b$, then $1_P(a) = a \preccurlyeq b = 1_P(b)$.
+
+  *Step 2: the composite.* Let $a \preccurlyeq b$ in $P$. Since $f$ is monotone, $f(a)$ precedes $f(b)$ in $Q$. Apply the condition on $g$ to these two elements of $Q$. It says that $g(f(a))$ precedes $g(f(b))$ in $S$. So $g \circ f$ is monotone.
+
+  *Step 3: the categories.* The objects are sets with an order, and the monotone maps are the admissible functions. Step 1 is condition (I) of [[cat.examples.concrete]] and Step 2 is condition (II). This proves part 2 for all monotone maps. If only some of them are taken, the two conditions are exactly what part 2 assumes. For part 3 take only the partially ordered sets as objects and leave the notion of monotone map as it is. Steps 1 and 2 hold for them in particular. $\blacksquare$
+
+  *What was not used.* Steps 1 and 2 use neither reflexivity nor transitivity, and antisymmetry plays no part. These laws decide which sets with a relation are objects.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.examples.concrete
+requires:
+- atom: cat.examples.monotone-maps
+  capability: apply
+  reason: Steps 1 and 2 verify the condition for a monotone map.
+- atom: cat.examples.concrete
+  capability: apply
+  reason: Step 3 verifies its two conditions.
+relations:
+- relation: same-idea-as
+  target: cat.examples.operations.proof
+  reason: A relation is passed through the two maps, as an operation is there.
+steps:
+- id: identity
+  output: The identity function is monotone.
+- id: composite
+  output: An inequality passes through f and then through g.
+- id: categories
+  after:
+  - identity
+  - composite
+  output: The two conditions for a concrete category hold for preorders, and for partial orders in particular.
+lean:
+  path: lean/Arche/Lessons/Category/StructuredCategories.lean
+  declaration: Arche.Lessons.Category.StructuredCategories.orders
+  scope: >-
+    Preorders on types in every universe, with the laws as fields of Pre and not used in the steps. Step 1
+    is mono_id and step 2 is mono_comp. The third clause is part 2 for any selected monotone maps, the
+    fourth is the category of all preorders, and the fifth is part 3, with the same maps between partial
+    orders. Each is stated as conditions (I) and (II).

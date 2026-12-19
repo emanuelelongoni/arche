@@ -1,0 +1,42 @@
+id: cat.examples.concrete
+kind: definition
+cluster: cat-examples
+status: draft
+body: |-
+  **Definition (concrete category).** Many categories are built from sets that carry some structure, with some of the functions between them as arrows. Suppose we are given
+
+  - some objects, and for each object $A$ a set $|A|$, its *underlying set*;
+  - for any objects $A$ and $B$, a set of functions $|A| \to |B|$, which we call *admissible* from $A$ to $B$.
+
+  This is a *concrete category* when two conditions hold.
+
+  - (I) For every object $A$, the identity function $1_{|A|}$ is admissible from $A$ to $A$.
+  - (II) If $f$ is admissible from $A$ to $B$ and $g$ is admissible from $B$ to $C$, then $g \circ f$ is admissible from $A$ to $C$.
+
+  An arrow $A \to B$ is a triple $(A, f, B)$ with $f$ admissible from $A$ to $B$. The identity arrow of $A$ is $(A, 1_{|A|}, A)$, and the composite of $(A, f, B)$ and $(B, g, C)$ is $(A, g \circ f, C)$. By [[cat.examples.concrete-laws]] this is a category. So to obtain a category in this way, (I) and (II) are all there is to check.
+
+  *Example.* Take groups as objects, the set of elements of a group as its underlying set, and the homomorphisms as the admissible functions.
+
+  *Why an arrow is a triple.* One function can be admissible between different objects. Let $A$ and $B$ both have the underlying set $\lbrace 0, 1 \rbrace$. Order $A$ by $0 \le 0$ and $1 \le 1$ only, and $B$ by $0 \le 1$ as well. The identity function of $\lbrace 0, 1 \rbrace$ preserves the order from $A$ to $A$ and also from $A$ to $B$. These are two arrows, because their targets differ. We still write $f$ for $(A, f, B)$ when the objects are clear.
+
+  *The underlying sets are part of the data.* Take one preorder and regard it as a category, as in [[cat.order.thin]]. Its arrows are pairs of objects and not functions, so it is not given to us in the form above. Still, such data can be added. Put $|a| = \lbrace 0 \rbrace$ for every object $a$, and let the identity function of $\lbrace 0 \rbrace$ be admissible from $a$ to $b$ exactly when $a \preccurlyeq b$. Then (I) is reflexivity and (II) is transitivity. So "concrete" describes how a category is presented. It is not a property that the bare objects and arrows have or lack.
+
+  Books also use the term more widely, for a category together with any faithful functor to the category of sets.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.arrows.laws
+- cat.examples.concrete-laws
+- cat.order.thin
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: It states what a category is and what composition of functions means.
+lean:
+  path: lean/Arche/Lessons/Category/ConcreteCategories.lean
+  declaration: Arche.Lessons.Category.ConcreteCategories.preorder_as_concrete
+  scope: >-
+    Only the last example: for a relation on any type, with a one-element underlying set for every object,
+    conditions (I) and (II) hold exactly when the relation is reflexive and transitive. IsConcrete states
+    the definition, with (I) and (II) as its fields. Arrow states the triple, with the two ends as indices.
+    The example about two orders on {0, 1} is not certified.

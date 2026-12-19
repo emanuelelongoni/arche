@@ -1,0 +1,44 @@
+id: cat.size.graph-codes.proof
+kind: proof
+cluster: cat-size
+status: draft
+proves: cat.size.graph-codes
+body: |-
+  *Idea.* Any way of coding pairs from which both entries can be read off will do for coding functions. There are several such ways, and none of them is singled out by the function.
+
+  *Step 1: reading the code.* The set $\Gamma_p(f)$ exists by replacement, applied to the set $X$ and the rule $x \mapsto p(x, f(x))$. It contains $p(x, f(x))$. Suppose that $p(x, y) \in \Gamma_p(f)$. Then $p(x, y) = p(x', f(x'))$ for some $x' \in X$. Since $p$ is a pairing rule, $x = x'$ and $y = f(x') = f(x)$. So $f(x)$ is the only such $y$. If $f, g \colon X \to Y$ have the same code, they have the same value at every $x \in X$. This proves part 1.
+
+  *Step 2: Kuratowski's rule.* Suppose that $k(x, y) = k(x', y')$. The only element common to all members of $k(x, y)$ is $x$, because $\lbrace x \rbrace \cap \lbrace x, y \rbrace = \lbrace x \rbrace$. For the same reason it is $x'$ for the second set. So $x = x'$. The elements of the members of $k(x, y)$ are $x$ and $y$, so $\lbrace x, y \rbrace = \lbrace x, y' \rbrace$. If $y \ne x$, then $y$ is in the second set and differs from $x$, so $y = y'$. If $y = x$, then $\lbrace x \rbrace = \lbrace x, y' \rbrace$, so $y' = x = y$.
+
+  *Step 3: the reversed rule.* If $p(y, x) = p(y', x')$, then $y = y'$ and $x = x'$. This proves part 2.
+
+  *Step 4: the example.* We have $\Gamma_k(f) = \lbrace k(0, 1) \rbrace$. Next, $\Gamma_{k^*}(g) = \lbrace k^*(1, 0) \rbrace = \lbrace k(0, 1) \rbrace$, which is the same set. But $\Gamma_{k^*}(f) = \lbrace k^*(0, 1) \rbrace = \lbrace k(1, 0) \rbrace$. Since $0 \ne 1$ and $k$ is a pairing rule, $k(1, 0) \ne k(0, 1)$. So this is a different set. The functions $f$ and $g$ are different, because they have different domains. $\blacksquare$
+
+  If $X$ is empty, the code is the empty set under every rule, and there is exactly one function $X \to Y$ to be coded.
+source:
+  path: library/evidence/smith-examples.md
+references: []
+requires:
+- atom: grp.order.binary-relation
+  capability: read
+  reason: The graph of a map is its code for the pairs in use there.
+steps:
+- id: read
+  output: A value of the function can be read off from its code once the rule is known.
+- id: kuratowski
+  output: Both entries can be recovered from the set {{x}, {x, y}}.
+- id: reverse
+  output: Exchanging the two entries gives another pairing rule.
+- id: example
+  after:
+  - kuratowski
+  - reverse
+  output: One set is the code of two functions, and one function has two codes.
+lean:
+  path: lean/Arche/Lessons/Category/SizeOfCategories.lean
+  declaration: Arche.Lessons.Category.SizeOfCategories.graph_codes
+  scope: >-
+    The sets are those of Mathlib's model ZFSet of set theory, in every universe. A function X → Y is a
+    function between the types of their elements. Step 1 is mem_code, which is replacement, read_code and
+    code_injective. Step 2 is kuratowski, by the common elements of the members, step 3 is reversed, and
+    step 4 is the last clause through code_point. The closing remark on empty X is not stated separately.

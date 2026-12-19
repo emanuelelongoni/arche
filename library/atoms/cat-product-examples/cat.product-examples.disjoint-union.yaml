@@ -1,0 +1,31 @@
+id: cat.product-examples.disjoint-union
+kind: statement
+cluster: cat-product-examples
+status: draft
+body: |-
+  **Theorem (the coproduct of two sets).** For sets $X$ and $Y$ let
+  $$X + Y = (X \times \lbrace 0 \rbrace) \cup (Y \times \lbrace 1 \rbrace), \qquad i_1(x) = (x, 0), \qquad i_2(y) = (y, 1) .$$
+
+  1. The set $X + Y$ with $i_1 \colon X \to X + Y$ and $i_2 \colon Y \to X + Y$ is a coproduct of $X$ and $Y$ in the category of sets.
+  2. For functions $f \colon X \to S$ and $g \colon Y \to S$ the mediating function $v \colon X + Y \to S$ is given by cases: $v(x, 0) = f(x)$ and $v(y, 1) = g(y)$.
+
+  *Why the tags $0$ and $1$.* They keep the two parts apart even when $X$ and $Y$ have members in common. The plain union does not do this. For $X = Y = \lbrace \star \rbrace$ the union has one member. If $f(\star) = 0$ and $g(\star) = 1$, no function on the union restricts to both. The set $X + Y$ has the two members $(\star, 0)$ and $(\star, 1)$.
+
+  *If one set is empty*, for instance $X = \varnothing$, then $i_2$ is a bijection from $Y$ to $X + Y$.
+source:
+  path: library/evidence/smith-slices.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #498.'
+requires:
+- atom: cat.biproduct.coproduct
+  capability: read
+  reason: The statement is that its condition holds.
+- atom: cat.products.arrows
+  capability: read
+  reason: The arrows are functions, composed as usual.
+relations:
+- relation: illuminates
+  target: top.limits.coproduct
+  reason: For spaces the same set is used, with a topology that makes the two inclusions and the mediating map continuous.

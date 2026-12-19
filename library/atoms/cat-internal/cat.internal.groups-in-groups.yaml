@@ -1,0 +1,31 @@
+id: cat.internal.groups-in-groups
+kind: statement
+cluster: cat-internal
+status: draft
+body: |-
+  Work in the category Grp of groups and homomorphisms, with the direct product $G \times G$ and the trivial group $1 = \lbrace \ast \rbrace$ as terminal object. Let $G$ be a group with product written $xy$ and identity $u$.
+
+  1. Suppose homomorphisms $m : G \times G \to G$, $e : 1 \to G$ and $i : G \to G$ make $G$ an internal group in Grp. Write $x \star y = m(x, y)$. Then
+     - (interchange) $(xz) \star (yw) = (x \star y)(z \star w)$ for all $x, y, z, w \in G$;
+     - (unit) $e(\ast) = u$;
+     - (same operation) $x \star y = xy$ for all $x, y \in G$, and $i(x) = x^{-1}$;
+     - $G$ is abelian.
+  2. Conversely, if $G$ is abelian, then $m(x, y) = xy$, $e(\ast) = u$ and $i(x) = x^{-1}$ are homomorphisms, and they make $G$ an internal group in Grp.
+
+  So the internal groups in Grp are exactly the abelian groups, and an abelian group is an internal group in only one way, by its own operations.
+source:
+  path: library/evidence/smith-products.md
+references: []
+requires:
+- atom: cat.internal.group
+  capability: read
+  reason: "The five equations are read for homomorphisms."
+- atom: grp.products.direct-product
+  capability: read
+  reason: "The source of m is the direct product, multiplied entry by entry."
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: "The three arrows preserve the group operation."
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: "The conclusion is that the operation of G is commutative."

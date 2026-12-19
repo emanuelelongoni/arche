@@ -1,0 +1,36 @@
+id: cat.points.point-maps
+kind: definition
+cluster: cat-points
+status: draft
+body: |-
+  **Definition (point-injective and point-surjective arrows).** Let $C$ be a category with a terminal object $1$. A *point* of an object $X$ is an arrow $\vec x \colon 1 \to X$. It is also called a point element or a global element ([[cat.receipts.separator]]). An arrow $f \colon X \to Y$ sends the point $\vec x$ of $X$ to the point $f \circ \vec x$ of $Y$.
+
+  * $f$ is *point-injective* if it sends different points to different points: for all points $\vec x_1, \vec x_2$ of $X$, $f \circ \vec x_1 = f \circ \vec x_2$ implies $\vec x_1 = \vec x_2$.
+  * $f$ is *point-surjective* if every point $\vec y$ of $Y$ is reached: there is a point $\vec x$ of $X$ with $f \circ \vec x = \vec y$.
+
+  It does not matter which terminal object is used ([[cat.points.compare]], clause 1).
+
+  *Examples.* In sets the two words mean injective and surjective ([[cat.points.sets]]). In the order $D < S$, read as a category, $S$ is terminal. It has one point, its identity arrow, and $D$ has none. So the arrow $D \to S$ is point-injective, since there are no two points to compare, and it is not point-surjective.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.points.compare
+- cat.points.sets
+- cat.receipts.separator
+annotations:
+  provenance:
+  - 'Written by Archē for #493.'
+requires:
+- atom: cat.cancel.initial
+  capability: read
+  reason: Points are arrows out of a terminal object.
+- atom: cat.receipts.separator
+  capability: read
+  reason: Points, separators and well-pointed categories are defined there.
+- atom: cat.order.thin
+  capability: apply
+  reason: The second example reads an order as a category.
+lean:
+  path: lean/Arche/Lessons/Category/PointsAndProbes.lean
+  declaration: Arche.Lessons.Category.PointsAndProbes.epicWitness
+  scope: "PointInjective and PointSurjective are the two definitions, for a given object T. The theorem contains the example of the order D < S. The example of sets is the theorem sets."

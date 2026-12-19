@@ -1,0 +1,29 @@
+id: grp.foundations.same-table
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  Let $L$ be a set of labels with a binary operation $\ast$. Think of $\ast$ as a multiplication table, finite or infinite: the entry in row $a$ and column $b$ is $a \ast b$. A group $G$ *interprets* the table by a bijection $s : L \to G$ if
+
+  $$s(a \ast b) = s(a)\, s(b) \quad \text{for all } a, b \in L ,$$
+
+  that is, if replacing every label by the element it names turns the table into the multiplication table of $G$.
+
+  1. If $G$ interprets the table by $s$ and $H$ interprets the same table by $t$, then $t \circ s^{-1} : G \to H$ is an isomorphism.
+  2. If $G$ interprets the table by $s$ and $f : G \to H$ is an isomorphism, then $H$ interprets the table by $f \circ s$.
+
+  So two groups are isomorphic if and only if they interpret one common table.
+source:
+  path: library/evidence/smith-products.md
+references: []
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: "It defines isomorphism, and states the link with tables for finite groups."
+relations:
+- relation: generalises
+  target: grp.foundations.isomorphic-groups
+  reason: "The remark on tables there is for finite groups and two tables. Here the groups may be infinite and share one table of labels."
+- relation: same-idea-as
+  target: grp.foundations.transport-of-structure
+  reason: "Both carry an operation along a bijection."

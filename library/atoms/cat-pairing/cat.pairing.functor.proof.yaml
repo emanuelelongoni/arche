@@ -1,0 +1,37 @@
+id: cat.pairing.functor.proof
+kind: proof
+cluster: cat-pairing
+status: draft
+body: |-
+  *Idea.* A functor has to respect endpoints, identities and composites. The laws of componentwise arrows say exactly this.
+
+  *Endpoints.* For $(f, g) : (X, Y) \to (X', Y')$ the arrow $f \times g$ goes from the chosen $X \times Y$ to the chosen $X' \times Y'$, the objects assigned to the two pairs.
+
+  *Identities.* The identity of $(X, Y)$ is $(\mathrm{id}_X, \mathrm{id}_Y)$. It is sent to $\mathrm{id}_X \times \mathrm{id}_Y$, which is $\mathrm{id}_{X \times Y}$ by clause 1 of [[cat.pairing.interchange]]. Here the same chosen product stands at both ends.
+
+  *Composites.* The composite of $(f, g)$ and then $(j, k)$ is $(j \circ f, k \circ g)$. It is sent to $(j \circ f) \times (k \circ g)$, which is $(j \times k) \circ (f \times g)$ by the interchange law. $\blacksquare$
+
+  *Why the choice is needed.* With only the existence of products, the object assigned to $(X, Y)$ would not be determined.
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.pairing.interchange
+requires:
+- atom: cat.pairing.interchange
+  capability: apply
+  reason: "Clause 1 preserves identities and clause 2 preserves composites."
+- atom: cat.forget.functor
+  capability: apply
+  reason: "These are the conditions to check."
+proves: cat.pairing.functor
+steps:
+- id: endpoints
+  output: "f × g joins the chosen products."
+- id: identities
+  output: "The identity of a pair goes to the identity of the product."
+- id: composites
+  output: "The interchange law is preservation of composites."
+lean:
+  path: lean/Arche/Lessons/Category/ProductArrows.lean
+  declaration: Arche.Lessons.Category.ProductArrows.productFunctor
+  scope: "A functor from Mathlib's category C \u00d7 C to C, for a given choice of products. Its identity and composition laws are the two clauses of interchange."

@@ -1,0 +1,26 @@
+id: cat.coequalisers.unique
+kind: statement
+cluster: cat-coequalisers
+status: draft
+body: |-
+  **Theorem (coequalisers are unique up to a unique isomorphism).** Let $(Q, q)$ and $(Q', q')$ be coequalisers of the same pair $f, g \colon X \to Y$ in a category. Then there is exactly one arrow $v \colon Q \to Q'$ with $v \circ q = q'$, and it is an isomorphism.
+source:
+  path: library/evidence/smith-equalisers.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #504.'
+requires:
+- atom: cat.coequalisers.coequaliser
+  capability: read
+  reason: The statement is about coequalisers in any category.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The conclusion is that v is an isomorphism.
+relations:
+- relation: generalises
+  target: cat.quotients.compare-initial
+  reason: That is the comparison of two quotients of a set by one relation. They are coequalisers of the two projections of the relation.
+- relation: same-idea-as
+  target: cat.products.comparison
+  reason: Two objects with the same universal property are compared by the arrows that each property provides.

@@ -1,0 +1,30 @@
+id: cat.product-examples.idempotents
+kind: statement
+cluster: cat-product-examples
+status: draft
+body: |-
+  **Theorem (products of sets with an idempotent).** Let $(X, e)$ and $(Y, d)$ be sets with an idempotent, objects of the category $\mathsf{M}_2$ of [[cat.graphs.idempotent-set]]. Let $e \times d \colon X \times Y \to X \times Y$ be the function $(x, y) \mapsto (e(x), d(y))$.
+
+  1. $e \times d$ is idempotent, so $(X \times Y, e \times d)$ is an object of $\mathsf{M}_2$. The coordinate projections $p_1$ and $p_2$ are maps from it to $(X, e)$ and to $(Y, d)$.
+  2. $(X \times Y, e \times d)$ with $p_1$ and $p_2$ is a product of $(X, e)$ and $(Y, d)$ in $\mathsf{M}_2$. So any two objects of $\mathsf{M}_2$ have a product.
+
+  *Fixed elements.* The pair $(x, y)$ is fixed by $e \times d$ if and only if $x$ is fixed by $e$ and $y$ is fixed by $d$.
+
+  *Example.* Let $X = \lbrace 1, 2, 3 \rbrace$ with $e(1) = e(2) = 1$ and $e(3) = 3$, and let $Y = \lbrace 0, 1 \rbrace$ with $d(0) = d(1) = 0$. The product has six elements. Two of them are fixed, $(1, 0)$ and $(3, 0)$. The other four move to one of these in one step, for instance $(2, 1) \mapsto (1, 0)$.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.graphs.idempotent-set
+annotations:
+  provenance:
+  - 'Written by Archē for #498.'
+requires:
+- atom: cat.graphs.idempotent-set
+  capability: read
+  reason: It defines the objects and arrows of the category.
+- atom: cat.pairing.times
+  capability: read
+  reason: The function on pairs is the componentwise arrow for sets.
+- atom: cat.products.binary
+  capability: read
+  reason: Part 2 asserts a product.

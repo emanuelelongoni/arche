@@ -69,7 +69,7 @@ def test_a_gap_must_be_described(tmp_path):
 
 @pytest.mark.parametrize("change", [
     lambda r: r["entries"][0].update(id="ZZ"),
-    lambda r: r["entries"][0].update(id="ZZ.t1"),
+    lambda r: r["entries"][0].update(id="ZZ.t"),
     lambda r: r["entries"][3].pop("task"),
     lambda r: r["entries"][0].update(task="set"),
 ])
@@ -147,3 +147,48 @@ def test_an_unknown_name_still_fails():
     result = run_tool("source.py", "RG.x5.999")
     assert result.returncode == 1
     assert json.loads(result.stdout) == {"error": "unknown-source"}
+
+
+def whole_book(tmp_path, change=lambda record: None):
+    """A book whose definitions and theorems are numbered through, with a question to the reader."""
+    edition = {"code": "YY", "pages": 20, "printed": [[1, 0]], "numbering": "book", "names": {"t": "Theorem"},
+               "unindexed": [{"title": "Chapter 5", "pdf": [10, 20]}], "chapters": {"4": {"title": "Four", "pdf": [1, 9],
+                "counts": {"results": 1, "examples": 0, "definitions": 2, "categories": 1, "exercises": 0, "parts": 0, "answers": 0}}}}
+    base = {"pdf": [2, 2], "about": "A.", "status": "exact", "atoms": ["grp.one"]}
+    record = {"edition": "YY", "chapter": "4",
+              "expected": {"results": ["16"], "examples": [], "definitions": ["3", "3-star"], "categories": ["2"], "exercises": {}, "answers": []},
+              "entries": [dict(base, id="YY.t16.2.epi", kind="result", proof=PROOF),
+                          dict(base, id="YY.d3", kind="definition"), dict(base, id="YY.d3-star", kind="definition"),
+                          dict(base, id="YY.c2", kind="example"),
+                          dict(base, id="YY.n4.1.why", kind="question", question={"state": "set", "atoms": ["grp.two"]})]}
+    change(record)
+    (tmp_path / "edition.json").write_text(json.dumps(edition))
+    (tmp_path / "chapter-4.json").write_text(json.dumps(record))
+    return edition, record, list(book_index.errors(tmp_path, KNOWN, {}))
+
+
+def test_numbers_may_run_through_the_whole_book(tmp_path):
+    edition, record, found = whole_book(tmp_path)
+    assert found == []
+    assert [book_index.label(edition, e) for e in record["entries"]] == [
+        "Theorem 16(2), epi", "Definition 3", "Definition 3*", "Category C2", "§4.1, why"]
+
+
+@pytest.mark.parametrize("change, message", [
+    (lambda r: r["entries"].pop(2), "YY.d3-star: printed in chapter 4 but has no entry"),
+    (lambda r: r["entries"].pop(3), "YY.c2: printed in chapter 4 but has no entry"),
+    (lambda r: r["expected"].pop("categories"), "chapter-4: edition.json counts categories, which the chapter does not list"),
+    (lambda r: r["entries"][4].update(status="partial", gap="Half."),
+     "YY.n4.1.why: a question on mathematics held only in part cannot be set in full"),
+    (lambda r: r["entries"][4].update(question={"state": "set", "atoms": ["grp.gone"]}), "YY.n4.1.why: no atom named grp.gone"),
+])
+def test_faults_in_such_a_book_are_named(tmp_path, change, message):
+    assert message in whole_book(tmp_path, change)[2]
+
+
+def test_later_chapters_are_not_indexed_rather_than_missing(tmp_path):
+    edition, _, _ = whole_book(tmp_path)
+    known = {"grp.one": {"lean": None}}
+    table = book_index.overview(edition, book_index.totals(tmp_path, known, {"grp.one": []}))
+    assert "| Chapter 5, PDF 10–20 (10–20) | not indexed |" in table
+    assert "Questions to the reader" in table and "Exercise parts" not in table

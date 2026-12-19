@@ -1,0 +1,37 @@
+id: cat.cancel.iso-criteria
+kind: statement
+cluster: cat-cancel
+status: draft
+body: |-
+  **Theorem (when cancelling gives an isomorphism).** For an arrow $f \colon A \to B$ of a category the following are equivalent.
+
+  1. $f$ is an isomorphism.
+  2. $f$ is monic and has a right inverse.
+  3. $f$ is epic and has a left inverse.
+
+  In particular every isomorphism is both monic and epic. The converse is false: an arrow can be monic and epic without being an isomorphism ([[cat.cancel.balance]]). One of the two has to be strengthened to a one-sided inverse.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.cancel.balance
+annotations:
+  provenance:
+  - 'Written by Archē for #477.'
+requires:
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The conclusion is that arrows are isomorphisms.
+- atom: cat.cancel.mono
+  capability: read
+  reason: Condition 2 asks for a monic arrow.
+- atom: cat.cancel.epi
+  capability: read
+  reason: Condition 3 asks for an epic arrow.
+- atom: cat.cancel.section
+  capability: read
+  reason: Conditions 2 and 3 ask for a one-sided inverse.
+relations:
+- relation: contrasts-with
+  target: cat.cancel.balanced
+  reason: In a balanced category monic and epic together are enough. Here the category is arbitrary, and
+    a one-sided inverse replaces one of the two.

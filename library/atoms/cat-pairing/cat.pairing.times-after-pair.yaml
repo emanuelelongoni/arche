@@ -1,0 +1,20 @@
+id: cat.pairing.times-after-pair
+kind: statement
+cluster: cat-pairing
+status: draft
+body: |-
+  In any category let products $X \times Y$ and $X' \times Y'$ be given. For all arrows $j : S \to X$, $k : S \to Y$, $f : X \to X'$ and $g : Y \to Y'$,
+
+  $$(f \times g) \circ \langle j, k \rangle = \langle f \circ j,\ g \circ k \rangle .$$
+
+  A componentwise arrow that follows a pairing may be moved inside, each factor to its own component.
+source:
+  path: library/evidence/smith-products.md
+references: []
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: "The two pairings go into the two given products."
+- atom: cat.pairing.times
+  capability: read
+  reason: "The componentwise arrow joins the two products."

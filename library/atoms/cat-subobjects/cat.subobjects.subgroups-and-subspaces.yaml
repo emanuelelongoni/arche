@@ -1,0 +1,49 @@
+id: cat.subobjects.subgroups-and-subspaces
+kind: statement
+cluster: cat-subobjects
+status: draft
+body: |-
+  **Theorem (subobjects of groups and of vector spaces).** Let $k$ be a field.
+
+  1. In the category $\mathbf{Vect}_k$ of vector spaces over $k$ and linear maps, an arrow is monic if and only if it is injective.
+  2. Let $G$ be a group. In the category of groups, send the class of a subobject $(S, s)$ of $G$ to the image $s[S]$. This is a bijection from $\mathrm{Sub}(G)$ to the set of subgroups of $G$.
+  3. Let $V$ be a vector space over $k$. In $\mathbf{Vect}_k$, sending the class of $(S, s)$ to $s[S]$ is a bijection from $\mathrm{Sub}(V)$ to the set of subspaces of $V$.
+
+  In parts 2 and 3 the inverse sends a subgroup or a subspace to the class of its inclusion. Moreover $(R, r) \preccurlyeq (S, s)$ holds if and only if $r[R] \subseteq s[S]$.
+
+  For groups, the fact that corresponds to part 1 is [[cat.cancel.monic-groups]]. The same matching fails for topological spaces ([[x.cat.subobjects.spaces]]).
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.cancel.monic-groups
+- x.cat.subobjects.spaces
+annotations:
+  provenance:
+  - 'Written by Archē for #518.'
+requires:
+- atom: cat.subobjects.subobject
+  capability: read
+  reason: The theorem is about subobjects and their inclusions.
+- atom: cat.receipts.sub
+  capability: read
+  reason: It describes the classes of equivalent subobjects.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrows between groups are the homomorphisms.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part 2 counts classes by subgroups.
+- atom: lin.maps.linear
+  capability: read
+  reason: The arrows between vector spaces are the linear maps.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Part 3 speaks of subspaces.
+relations:
+- relation: same-idea-as
+  target: cat.receipts.image
+  reason: The same matching by image for sets, where the comparing function has no structure to respect.
+- relation: illuminates
+  target: grp.homs.subgroups-are-images
+  reason: The subgroups are the images of homomorphisms. For injective homomorphisms, the image determines the
+    homomorphism up to an isomorphism of its source.

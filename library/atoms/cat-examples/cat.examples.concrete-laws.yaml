@@ -1,0 +1,23 @@
+id: cat.examples.concrete-laws
+kind: statement
+cluster: cat-examples
+status: draft
+body: |-
+  **Theorem (two checks suffice).** Let objects $A$, underlying sets $|A|$ and admissible functions be given, and suppose that they satisfy (I) and (II) of [[cat.examples.concrete]]. Then:
+
+  1. The triples $(A, f, B)$, with composition of functions and the identity functions, form a category.
+  2. Sending $A$ to $|A|$ and $(A, f, B)$ to $f$ is a functor $U$ from this category to the category of sets. It is called the *forgetful functor*.
+  3. Two arrows from $A$ to $B$ with the same image under $U$ are equal. In other words, $U$ is *faithful*.
+
+  Nothing is assumed about the objects themselves. It does not matter what their structure is, or whether every function that respects it has been admitted.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.examples.concrete
+requires:
+- atom: cat.examples.concrete
+  capability: read
+  reason: It gives conditions (I) and (II) and says what the arrows and composites are.
+- atom: cat.forget.functor
+  capability: read
+  reason: Part 2 uses the definition of a functor.

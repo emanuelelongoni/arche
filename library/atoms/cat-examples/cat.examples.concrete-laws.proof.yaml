@@ -1,0 +1,58 @@
+id: cat.examples.concrete-laws.proof
+kind: proof
+cluster: cat-examples
+status: draft
+proves: cat.examples.concrete-laws
+body: |-
+  *Idea.* The equations that a category asks for are already true for all functions between sets. A choice of admissible functions can only go wrong by leaving out an arrow that is needed, and (I) and (II) forbid this.
+
+  *Step 1: the arrows needed are there.* By (I) the triple $(A, 1_{|A|}, A)$ is an arrow $A \to A$. Let $(A, f, B)$ and $(B, g, C)$ be arrows. By (II) the function $g \circ f$ is admissible from $A$ to $C$, so $(A, g \circ f, C)$ is an arrow $A \to C$. This is the decisive step, and the only one that uses (I) and (II).
+
+  *Step 2: associativity.* Let $f$, $g$, $h$ be admissible from $A$ to $B$, from $B$ to $C$ and from $C$ to $D$. Both $h \circ (g \circ f)$ and $(h \circ g) \circ f$ send $x \in |A|$ to $h(g(f(x)))$, so they are the same function. The two composite arrows also have the same source $A$ and the same target $D$. So they are the same triple.
+
+  *Step 3: identities.* For $x \in |A|$ we have $f(1_{|A|}(x)) = f(x)$ and $1_{|B|}(f(x)) = f(x)$. So $f \circ 1_{|A|} = f = 1_{|B|} \circ f$, and the triples agree as in Step 2. This proves part 1.
+
+  *Step 4: the forgetful functor.* By the definitions, $U$ sends the identity arrow of $A$ to the function $1_{|A|}$, and the composite of $(A, f, B)$ and $(B, g, C)$ to $g \circ f$. So $U$ is a functor. If $U(A, f, B) = U(A, f', B)$, then $f = f'$, and the two triples are equal. This proves parts 2 and 3. $\blacksquare$
+
+  *If there are no objects* there is nothing to check, and we get the category with no objects and no arrows.
+source:
+  path: library/evidence/smith-examples.md
+references: []
+requires:
+- atom: cat.examples.concrete
+  capability: apply
+  reason: Step 1 uses its conditions (I) and (II) to see that identities and composites are arrows.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Functions are compared by their values at each input, and the category axioms are those to be
+    verified.
+- atom: cat.forget.functor
+  capability: apply
+  reason: Step 4 checks the two equations in the definition of a functor.
+relations:
+- relation: same-idea-as
+  target: cat.arrows.laws.proof
+  reason: There the same two steps are carried out for groups and homomorphisms.
+steps:
+- id: closure
+  output: Conditions (I) and (II) supply the identity arrows and the composite arrows.
+- id: associative
+  after:
+  - closure
+  output: Both bracketings have the value h(g(f(x))) and the same ends.
+- id: identities
+  after:
+  - closure
+  output: Inserting an identity function changes no value.
+- id: forget
+  after:
+  - closure
+  output: Forgetting the two ends respects identities and composites and separates parallel arrows.
+lean:
+  path: lean/Arche/Lessons/Category/ConcreteCategories.lean
+  declaration: Arche.Lessons.Category.ConcreteCategories.laws
+  scope: >-
+    Objects in any universe, underlying types in any universe, and any admissible functions with (I) and
+    (II). The conclusion gives the category with the stated identities and composites, a functor to
+    Mathlib's category of types that sends A to U A and an arrow to its function, and faithfulness. Step 1
+    is closure, steps 2 and 3 are cat, step 4 is forget. No objects is included.

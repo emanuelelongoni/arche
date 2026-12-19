@@ -1,0 +1,26 @@
+id: cat.families.small
+kind: definition
+cluster: cat-families
+status: draft
+body: |-
+  A category *has all small products* if every family $(X_j)_{j \in J}$ of its objects whose index collection $J$ is a set has a product in the category.
+
+  Here "set" means: a member of the universe in which we work, or in bijection with one. So the notion depends on that universe, and it makes no demand on families that are too large to be indexed by a set. Such a category has in particular a terminal object, for $J$ empty, and all binary products.
+
+  The category of groups is an example: the direct product of a set-indexed family of groups is its product ([[grp.products.product-universal-property-family]]). Sets, rings and spaces are treated in [[cat.families.sets]] and [[cat.families.rings-and-spaces]].
+source:
+  path: library/evidence/smith-products.md
+references:
+- grp.products.product-universal-property-family
+- cat.families.sets
+- cat.families.rings-and-spaces
+requires:
+- atom: cat.families.product
+  capability: read
+  reason: "The definition asks for products of families."
+- atom: cat.size.small
+  capability: read
+  reason: "It fixes what a small index collection is."
+- atom: grp.products.product-universal-property-family
+  capability: apply
+  reason: "It gives the example of groups."

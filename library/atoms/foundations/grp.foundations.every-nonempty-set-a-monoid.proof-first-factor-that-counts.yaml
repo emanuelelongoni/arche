@@ -1,0 +1,50 @@
+id: grp.foundations.every-nonempty-set-a-monoid.proof-first-factor-that-counts
+kind: proof
+cluster: foundations
+status: draft
+proves: grp.foundations.every-nonempty-set-a-monoid
+body: |-
+  *Idea.* Read a product from left to right and keep the first factor that is not $e$. If there is none, the result is $e$. Put this way, brackets cannot matter.
+
+  *Step 1: the identity.* By the first case of the rule, $e \ast y = y$. Also $x \ast e = x$. If $x \ne e$, this is the second case, and if $x = e$, it is $e \ast e = e$.
+
+  *Step 2: the product of two factors.* If $x \ne e$, then $x \ast y = x$ is the first factor different from $e$. If $x = e$, then $x \ast y = y$. This is the first factor different from $e$ if $y \ne e$, and it is $e$ if both are $e$.
+
+  *Step 3: associativity.* We show that $(x \ast y) \ast z$ and $x \ast (y \ast z)$ are both the first of $x, y, z$ that differs from $e$, and are $e$ if there is none.
+
+  - If $x \ne e$, then $x \ast y = x$. So the left side is $x \ast z = x$, and the right side is $x$ as well.
+  - If $x = e$, then $x$ can be left out on both sides, by Step 1. Both sides are $y \ast z$.
+
+  So $\ast$ is associative, and by Step 1 $e$ is an identity element. $\blacksquare$
+
+  *The last remark of the theorem.* Let $x \ne e$. Then $x \ast y = x \ne e$ for every $y$, so $x$ has no inverse.
+
+  *Where the hypothesis is used.* That $X$ is not empty is used to have an element $e$. No other choice is made.
+source:
+  path: library/evidence/smith-examples.md
+references: []
+requires:
+- atom: grp.foundations.monoid
+  capability: apply
+  reason: Steps 1 and 3 verify its laws.
+steps:
+- id: identity
+  output: The element e is neutral on both sides.
+- id: first
+  after:
+  - identity
+  output: A product is its first factor different from e, or e.
+- id: associative
+  after:
+  - identity
+  - first
+  output: Both bracketings give the first of the three factors that differs from e.
+lean:
+  path: lean/Arche/Lessons/Foundations/NonemptySetMonoid.lean
+  declaration: Arche.Lessons.Foundations.NonemptySetMonoid.every_nonempty_set_a_monoid
+  scope: >-
+    Every type in every universe and every chosen element e. Step 1 is identity, step 2 is two_factors, and
+    step 3 is three_factors, where both bracketings equal the first of the three factors that differs from
+    e. The last clause on each structure says that no product x ∗ y with x ≠ e equals e. Lean's
+    Classical.choice serves only to decide whether x = e. Nothing is certified about groups or the axiom of
+    choice.

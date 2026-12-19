@@ -1,0 +1,35 @@
+id: cat.terminal.trivial-group
+kind: statement
+cluster: cat-terminal
+status: draft
+body: |-
+  **Theorem (the one-element groups, described by arrows).**
+
+  1. Let $1$ be a group with one element. For every group $G$ there is exactly one homomorphism $1 \to G$ and exactly one homomorphism $G \to 1$.
+  2. Let $K$ be a category whose objects are some groups, or all groups, and whose arrows are all the homomorphisms between them. For an object $T$ of $K$ the following are equivalent.
+     - (a) $T$ has exactly one element.
+     - (b) $T$ is initial in $K$.
+     - (c) $T$ is terminal in $K$.
+     - (d) $T$ is a null object of $K$.
+
+  So we can recognise the groups with one element without looking at elements. It is enough to count homomorphisms. For instance, $K$ can be the category of all finite groups.
+source:
+  path: library/evidence/smith-points.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #491.'
+requires:
+- atom: cat.terminal.null
+  capability: read
+  reason: Clause 2 compares the one-element groups with the null objects.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrows are homomorphisms of groups.
+- atom: cat.arrows.categories
+  capability: read
+  reason: A category of groups with the ordinary composition is meant.
+relations:
+- relation: contrasts-with
+  target: cat.cancel.singleton
+  reason: Among sets the sets with one member are terminal and not initial.

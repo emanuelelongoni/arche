@@ -1,0 +1,35 @@
+id: cat.families.product
+kind: definition
+cluster: cat-families
+status: draft
+body: |-
+  Let $(X_j)_{j \in J}$ be objects of a category, one for each index $j$ in a collection $J$ of any size. A *product* of the family is an object $P$ with one arrow $p_j : P \to X_j$ for each $j$, called a projection, such that:
+
+  for every object $S$ and every family of arrows $a_j : S \to X_j$, one for each $j$, there is exactly one arrow $u : S \to P$ with $p_j \circ u = a_j$ for all $j$.
+
+  This arrow is written $\langle a_j \rangle_{j \in J}$.
+
+  For two indices this is the binary product ([[cat.products.binary]]). For no index it is an object with exactly one arrow from each object, a terminal object ([[cat.products.empty-terminal]]). For a single index, $X$ with its identity arrow is a product.
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.products.binary
+- cat.products.empty-terminal
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: "The equations compare composites from S to each factor."
+- atom: cat.products.binary
+  capability: read
+  reason: "It is the case of two indices."
+- atom: cat.products.empty-terminal
+  capability: apply
+  reason: "It settles the case of no index."
+relations:
+- relation: generalises
+  target: cat.products.binary
+  reason: "The index collection may have any size, not only two members."
+lean:
+  path: lean/Arche/Lessons/Category/FamilyProducts.lean
+  declaration: Arche.Lessons.Category.FamilyProducts.twoIndices
+  scope: "The case of two indices agrees with binary products. noIndex treats the empty family and oneIndex a single factor. The index type may lie in any universe."

@@ -1,0 +1,34 @@
+id: cat.build.monoid-quotient
+kind: statement
+cluster: cat-build
+status: draft
+body: |-
+  **Theorem (two ways to the quotient of a monoid).** Let $(M, \ast, e)$ be a monoid and let $\sim$ be an equivalence relation on its elements. Let $\mathcal{C}(M)$ be the category with the one object $\bullet$ and the elements of $M$ as arrows ([[cat.group.monoid]]).
+
+  1. The relation $\sim$ is a congruence on the monoid $M$ if and only if it is a congruence on the category $\mathcal{C}(M)$.
+  2. Suppose this holds. Then the quotient category $\mathcal{C}(M)/{\sim}$ and the category $\mathcal{C}(M/{\sim})$ of the quotient monoid, formed with the same object $\bullet$, are the same: they have the same object, the same arrows, the same identity arrow and the same composites.
+  3. If $\mathcal{C}(M/{\sim})$ is formed with another object $\star$, then $\bullet \mapsto \star$, $[a] \mapsto [a]$ is an isomorphism of categories from $\mathcal{C}(M)/{\sim}$ to $\mathcal{C}(M/{\sim})$.
+
+  For a group $G$ with a normal subgroup $N$, take $a \sim b$ when $a^{-1} b \in N$. Then part 2 says that the category of the quotient group $G/N$ is the quotient of the category of $G$.
+source:
+  path: library/evidence/smith-build.md
+references:
+- cat.group.monoid
+- grp.cosets.quotient-group
+- grp.order.congruence-on-group
+annotations:
+  provenance:
+  - 'Written by Archē for #483.'
+requires:
+- atom: cat.group.monoid
+  capability: read
+  reason: It reads a monoid as a category with one object.
+- atom: grp.order.well-defined-operation
+  capability: read
+  reason: Congruences on M, and the operation on the classes, are defined there.
+- atom: cat.build.quotient
+  capability: read
+  reason: It defines the quotient of a category by a congruence.
+- atom: cat.forget.functor
+  capability: read
+  reason: Part 3 compares the two categories by a functor.

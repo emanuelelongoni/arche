@@ -1,0 +1,33 @@
+id: cat.cancel.thin-arrows
+kind: statement
+cluster: cat-cancel
+status: draft
+body: |-
+  **Theorem (every arrow of a preorder cancels).** Let $\preccurlyeq$ be a preorder on a collection $P$ of objects, made into a category as in [[cat.order.thin]], with one arrow $a \to b$ whenever $a \preccurlyeq b$.
+
+  1. Every arrow of this category is both monic and epic.
+  2. If $a \preccurlyeq b$ but not $b \preccurlyeq a$, then the arrow $a \to b$ is monic and epic, and it is not an isomorphism.
+
+  If $\preccurlyeq$ is a partial order, clause 2 applies to every arrow that is not an identity arrow. So every such arrow is monic and epic and has no inverse. If the order is equality alone, there are no such arrows. The filing category of [[cat.cancel.balance.witness]] is the smallest example.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.order.thin
+- cat.cancel.balance.witness
+annotations:
+  provenance:
+  - 'Written by Archē for #477.'
+requires:
+- atom: cat.order.thin
+  capability: read
+  reason: The category of the theorem is built there.
+- atom: cat.cancel.mono
+  capability: read
+  reason: Clause 1 says that every arrow is monic.
+- atom: cat.cancel.epi
+  capability: read
+  reason: Clause 1 says that every arrow is epic.
+relations:
+- relation: contrasts-with
+  target: cat.cancel.balanced
+  reason: If some a ≼ b does not hold in reverse, the category of the preorder is not balanced.

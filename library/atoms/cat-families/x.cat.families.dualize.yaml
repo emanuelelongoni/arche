@@ -1,0 +1,39 @@
+id: x.cat.families.dualize
+kind: problem
+cluster: cat-families
+status: draft
+body: |-
+  These three facts hold in every category.
+
+  * Two products of the same family are isomorphic, by exactly one isomorphism that commutes with the projections.
+  * $(X_1 \times X_2) \times X_3 \cong X_1 \times (X_2 \times X_3)$, as soon as the products exist.
+  * All finite products exist if and only if there are a terminal object and all binary products.
+
+  (a) State the dual of each fact. Say what becomes of the projections, and in which direction the arrows go.
+
+  (b) Why is no new proof needed?
+
+  (c) Read the natural numbers with $\le$ as a category. Show that it has all finite coproducts and not all finite products. Why does this not contradict duality?
+source:
+  path: library/evidence/smith-points.md
+references: []
+task:
+  level: 2
+  marking: judged
+  form: explore
+annotations:
+  provenance:
+  - 'Written by Archē for #496.'
+requires:
+- atom: cat.families.product
+  capability: read
+  reason: The statement is about products of families.
+- atom: cat.families.coproduct
+  capability: read
+  reason: The duals are about coproducts.
+- atom: cat.square.opposite
+  capability: read
+  reason: To dualise is to reverse the arrows.
+- atom: cat.order.thin
+  capability: read
+  reason: Part (c) reads an order as a category.

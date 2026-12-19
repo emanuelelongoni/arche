@@ -1,0 +1,32 @@
+id: cat.families.rings-and-spaces
+kind: statement
+cluster: cat-families
+status: draft
+body: |-
+  Rings have an identity, and ring homomorphisms preserve it. Let $J$ be a set.
+
+  1. *Rings.* Let $(R_j)_{j \in J}$ be rings. The set $\prod_j R_j$ with addition and multiplication in each coordinate is a ring, with zero $(0)_j$ and identity $(1)_j$. With its projections it is a product of the family in the category of rings. If all $R_j$ are commutative, so is the product.
+  2. *Spaces.* Let $(X_j)_{j \in J}$ be topological spaces. The set $\prod_j X_j$ with the product topology, together with its projections, is a product of the family in the category of spaces and continuous maps.
+
+  So the category of rings and the category of spaces have all small products, as the category of groups has ([[grp.products.product-universal-property-family]]). In each case the underlying set is the Cartesian product, and the pairing is $s \mapsto (a_j(s))_j$. For $J$ empty we get the ring with $0 = 1$ and the one-point space.
+source:
+  path: library/evidence/smith-products.md
+references:
+- grp.products.product-universal-property-family
+requires:
+- atom: cat.families.small
+  capability: read
+  reason: "The consequence is this property for two categories."
+- atom: cat.families.sets
+  capability: read
+  reason: "The underlying sets and functions are those of the Cartesian product."
+- atom: fld.frobenius.indexed-product
+  capability: read
+  reason: "It concerns the product topology of an arbitrary family."
+relations:
+- relation: generalises
+  target: cat.internal.spaces
+  reason: "Two spaces are replaced by an arbitrary set of spaces."
+- relation: generalises
+  target: grp.products.product-of-structures
+  reason: "For rings, two factors are replaced by an arbitrary set of factors, and the universal property is added."

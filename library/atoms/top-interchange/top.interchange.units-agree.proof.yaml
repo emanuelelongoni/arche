@@ -1,0 +1,47 @@
+id: top.interchange.units-agree.proof
+kind: proof
+cluster: top-interchange
+status: draft
+body: |-
+  *Idea.* Fill a two by two grid with the two units, so that reading it one way erases everything but $e$, and the other way everything but $f$.
+
+  Put
+  $$\begin{array}{cc} f & e \\ e & f \end{array}$$
+  that is $a = f$, $b = e$, $c = e$, $d = f$ in the interchange law.
+
+  *Step 1: columns first.* The unit $f$ of $V$ leaves the other entry of each column: $V(f, e) = e$ and $V(e, f) = e$. Then $H(e, e) = e$. The left side is $e$.
+
+  *Step 2: rows first.* The unit $e$ of $H$ leaves the other entry of each row: $H(f, e) = f$ and $H(e, f) = f$. Then $V(f, f) = f$. The right side is $f$.
+
+  *Step 3.* Interchange says that the two sides are equal, so $e = f$. With one common unit the hypotheses of [[top.interchange.laws]] hold, and it gives $H = V$ and commutativity. $\blacksquare$
+
+  *Where the hypotheses enter.* Each unit is used on both sides, left and right. Associativity is not used.
+source:
+  path: library/evidence/smith-products.md
+references:
+- top.interchange.laws
+requires:
+- atom: top.interchange.grid
+  capability: apply
+  reason: "Use interchange for the one grid made of the two units."
+- atom: grp.foundations.neutral-element
+  capability: apply
+  reason: "Erase f in the columns and e in the rows."
+- atom: top.interchange.laws
+  capability: apply
+  reason: "Apply it with the common unit for the consequence."
+proves: top.interchange.units-agree
+steps:
+- id: columns
+  output: "Reading the columns first gives e."
+- id: rows
+  output: "Reading the rows first gives f."
+- id: equate
+  output: "Interchange gives e = f, and the laws with a common unit apply."
+  after:
+  - columns
+  - rows
+lean:
+  path: lean/Arche/Lessons/Category/GroupObjects.lean
+  declaration: Arche.Lessons.Category.GroupObjects.unitsAgree
+  scope: "Equality of the units from one grid, for two operations on any type. The consequence uses Arche.Interchange.diagonals. No associativity is assumed."

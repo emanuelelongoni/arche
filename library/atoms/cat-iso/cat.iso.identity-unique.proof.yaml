@@ -1,0 +1,37 @@
+id: cat.iso.identity-unique.proof
+kind: proof
+cluster: cat-iso
+status: draft
+body: |-
+  *Idea.* An identity arrow is known only by what it does to other arrows. So let two candidates act on each other.
+
+  *Step 1: one identity for one object.* Suppose that $i \circ f = f$ for every arrow $f$ with target $A$. The arrow $1_A$ has target $A$, so we may take $f = 1_A$. This gives $i \circ 1_A = 1_A$. On the other hand $1_A$ is an identity arrow, so $i \circ 1_A = i$. Hence
+  $$i = i \circ 1_A = 1_A .$$
+  If instead $g \circ i = g$ for every arrow $g$ with source $A$, take $g = 1_A$. Then $i = 1_A \circ i = 1_A$. An identity arrow of $A$ has both properties, so it can only be $1_A$.
+
+  *Step 2: different objects.* An arrow has exactly one source. The source of $1_A$ is $A$ and the source of $1_B$ is $B$. If the two arrows were equal, their sources would be equal, so $A = B$. $\blacksquare$
+
+  *What was used.* Step 1 uses the two identity laws and no associativity. Step 2 uses no law at all, only that each arrow comes with its source.
+source:
+  path: library/evidence/smith-arrows.md
+references: []
+proves: cat.iso.identity-unique
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Apply the identity laws to the two candidates, and read off the source of an identity arrow.
+steps:
+- id: one
+  output: Evaluating i ∘ 1_A in two ways gives i = 1_A.
+- id: different
+  output: Equal identity arrows have equal sources, so their objects are equal.
+lean:
+  path: lean/Arche/Lessons/Category/IsomorphismRules.lean
+  declaration: Arche.Lessons.Category.IsomorphismRules.identityUnique
+  scope: The whole statement, for any category with objects and arrows in independent universes. Step 1 is oneIdentity,
+    which treats an arrow that is neutral on one side only, for each side. Step 2 is differentIdentities, where
+    an arrow is bundled with its source and target (the structure Arr). The last conjunct is the closing sentence,
+    that objects match identity arrows one to one.

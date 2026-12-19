@@ -1,0 +1,25 @@
+id: cat.cancel.monic-not-injective
+kind: refuted-claim
+cluster: cat-cancel
+status: draft
+body: |-
+  **False: "in every category whose arrows are functions, every monic arrow is injective."**
+
+  *Why it is tempting.* It is true for sets, ordered sets, topological spaces ([[cat.cancel.monic-by-points]]) and groups ([[cat.cancel.monic-groups]]).
+
+  *What is missing.* In those categories, two elements with the same image can be told apart by a pair of arrows of the category. A category with fewer objects may not contain such a pair.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.cancel.monic-by-points
+- cat.cancel.monic-groups
+annotations:
+  provenance:
+  - 'Written by Archē for #479.'
+requires:
+- atom: cat.iso.category-of-functions
+  capability: read
+  reason: The claim is about categories whose arrows are functions.
+- atom: cat.cancel.mono
+  capability: read
+  reason: The claim says that monic arrows are injective.

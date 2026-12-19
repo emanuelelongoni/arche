@@ -1,0 +1,66 @@
+id: cat.equalisers.epic.proof
+kind: proof
+cluster: cat-equalisers
+status: draft
+body: |-
+  *Idea.* If $e$ is epic, the equation $f \circ e = g \circ e$ says that $f$ and $g$ were equal from the start. Then $1_X$ is a fork as well, and its factor through $e$ is the inverse we want.
+
+  *Step 1: from 1 to 2.* The fork equation is $f \circ e = g \circ e$. If $e$ is epic, cancel it on the right. This gives $f = g$.
+
+  *Step 2: from 2 to 3, a right inverse.* Let $f = g$. Then $f \circ 1_X = g \circ 1_X$, so $1_X \colon X \to X$ is a fork. The universal property gives $u \colon X \to E$ with
+  $$e \circ u = 1_X .$$
+
+  *Step 3: from 2 to 3, the same $u$ is a left inverse.* Compare $u \circ e$ with $1_E$ after $e$:
+  $$e \circ (u \circ e) = (e \circ u) \circ e = 1_X \circ e = e = e \circ 1_E .$$
+  The equaliser $e$ is monic, so it cancels on the left, and $u \circ e = 1_E$. So $e$ is an isomorphism with inverse $u$.
+
+  *Step 4: from 3 to 1.* Every isomorphism is epic ([[cat.cancel.iso-criteria]]). $\blacksquare$
+
+  *Where the hypotheses enter.* Step 1 uses that $e$ is a fork and is epic. Steps 2 and 3 use the universal property: in step 2 for the factor of $1_X$, and in step 3 through the fact that $e$ is monic.
+source:
+  path: library/evidence/smith-equalisers.md
+proves: cat.equalisers.epic
+references:
+- cat.cancel.iso-criteria
+annotations:
+  provenance:
+  - 'Written by Archē for #502.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: apply
+  reason: Use the fork equation, and factor the fork 1_X.
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Cancel e on the right in step 1.
+- atom: cat.pullback.cancel
+  capability: apply
+  reason: Cancel the equaliser e on the left in step 3.
+- atom: cat.cancel.iso-criteria
+  capability: apply
+  reason: An isomorphism is epic.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Check both equations for the inverse.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Read parallel arrows, composites and identity arrows.
+steps:
+- id: equal
+  output: Cancelling e in f ∘ e = g ∘ e gives f = g.
+- id: right
+  output: The fork 1_X factors as e ∘ u = 1_X.
+- id: left
+  output: e ∘ (u ∘ e) = e ∘ 1_E, and e is monic, so u ∘ e = 1_E.
+  after:
+  - right
+- id: epic
+  output: An isomorphism is epic.
+lean:
+  path: lean/Arche/Lessons/Category/Equalisers.lean
+  declaration: Arche.Lessons.Category.Equalisers.epic
+  scope: >-
+    The three equivalent clauses in any category, and the remark of the statement: a monic epic arrow that
+    is not an isomorphism is not an equaliser. That such an arrow exists is certified with
+    cat.cancel.balance. Steps 1 to 3 are equalOfEpic and inverseOfEqual, where the factor of the identity
+    arrow is shown to be a two-sided inverse. Step 4 uses CancelRules.isoCriteria, and that an equaliser is
+    monic is taken from Ferry.cancel.

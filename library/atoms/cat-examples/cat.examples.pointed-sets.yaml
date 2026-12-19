@@ -1,0 +1,36 @@
+id: cat.examples.pointed-sets
+kind: definition
+cluster: cat-examples
+status: draft
+body: |-
+  **Definition (pointed sets).** A *pointed set* is a pair $(A, a)$ of a set $A$ and an element $a \in A$, its *base point*. A *pointed map* from $(A, a)$ to $(B, b)$ is a function $f \colon A \to B$, defined on all of $A$, with $f(a) = b$.
+
+  Pointed sets and pointed maps form a concrete category, called $\mathsf{Set}_\star$. The two conditions of [[cat.examples.concrete]] are immediate. The identity function sends $a$ to $a$. If $f(a) = b$ and $g(b) = c$, then $(g \circ f)(a) = g(b) = c$. This is also [[cat.examples.operations]] for a single symbol with no places.
+
+  The set $A$ is never empty, since it contains $a$. The same set with two different base points gives two different objects.
+
+  *Example.* From $(\lbrace 0, 1, 2 \rbrace, 0)$ to $(\lbrace 0, 1 \rbrace, 0)$ there are $2^3 = 8$ functions and $4$ pointed maps, because only the values at $1$ and $2$ are free.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.examples.concrete
+- cat.examples.operations
+requires:
+- atom: cat.examples.concrete
+  capability: apply
+  reason: Pointed maps satisfy its two conditions.
+relations:
+- relation: illuminates
+  target: grp.pointed.pointing
+  reason: A pointed set with an action carries more structure, and its maps must respect the action as
+    well as the base point.
+- relation: illuminates
+  target: cat.forget.point
+  reason: There an element is chosen in the set underlying a group. Here the set has no operation.
+lean:
+  path: lean/Arche/Lessons/Category/ConcreteCategories.lean
+  declaration: Arche.Lessons.Category.ConcreteCategories.pointed
+  scope: >-
+    The two conditions for a concrete category, for any family of types with a base point. The category
+    itself then follows from laws in the same file. pointed_count certifies the numbers 8 and 4 of the
+    example by enumeration.

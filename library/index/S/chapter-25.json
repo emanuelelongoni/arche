@@ -1,0 +1,156 @@
+{
+  "edition": "S",
+  "chapter": "25",
+  "expected": {
+    "results": [
+      "120",
+      "121",
+      "122"
+    ],
+    "examples": [],
+    "definitions": [
+      "99"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.n25.1.powerset",
+      "kind": "argument",
+      "pdf": [
+        237,
+        238
+      ],
+      "about": "Maps $X\\to PY$ match subsets of $X\\times Y$, and the subset is the inverse image of the converse membership relation.",
+      "status": "exact",
+      "atoms": [
+        "cat.cues.power",
+        "cat.cues.dictionary",
+        "cat.cues.entry"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.cues.power.proof",
+          "cat.cues.dictionary.proof"
+        ]
+      },
+      "record": "S.p236-239.power"
+    },
+    {
+      "id": "S.d99",
+      "kind": "definition",
+      "pdf": [
+        238,
+        238
+      ],
+      "about": "A power object of $Y$ is a monic into $PY\\times Y$ from which each monic into $X\\times Y$ is pulled back by exactly one arrow $X\\to PY$.",
+      "status": "partial",
+      "atoms": [
+        "cat.cues.power",
+        "cat.cues.entry"
+      ],
+      "gap": "Only the instance in Set is stated and proved. There is no definition for a general category.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n25.2.points",
+      "kind": "argument",
+      "pdf": [
+        238,
+        239
+      ],
+      "about": "Point elements of $PY$ correspond to subobjects of $Y$ up to equivalence.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The case $X=1$ of the definition, with $1\\times Y\\cong Y$.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t120",
+      "kind": "result",
+      "pdf": [
+        239,
+        239
+      ],
+      "about": "Two power objects of the same object are isomorphic.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Statement, proof and problem; the book sets it as an exercise after the proof of Theorem 116.",
+      "proof": {
+        "compare": "not-printed"
+      },
+      "question": {
+        "state": "none"
+      }
+    },
+    {
+      "id": "S.t121",
+      "kind": "result",
+      "pdf": [
+        239,
+        241
+      ],
+      "about": "In a properly Cartesian closed category with a subobject classifier, $\\Omega^Y$ is a power object of $Y$.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Statement and proof by transposing $\\chi_r$ and pulling back $\\top$ along evaluation; uses the pullback lemma.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t122.1",
+      "kind": "result",
+      "pdf": [
+        239,
+        241
+      ],
+      "about": "Finite limits and power objects give a subobject classifier.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The argument with $P1$, whose details the book leaves out; uses Theorem 117.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t122.2",
+      "kind": "result",
+      "pdf": [
+        239,
+        239
+      ],
+      "about": "Finite limits and power objects give all exponentials.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Stated in the book without proof.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n25.0.two-valued",
+      "kind": "argument",
+      "pdf": [
+        237,
+        237
+      ],
+      "about": "Subsets of $Y$ correspond one-to-one to functions from $Y$ to a two-element set, so the power set is in effect an exponential.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-symmetric-difference",
+        "cat.exponentials.set"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    }
+  ]
+}

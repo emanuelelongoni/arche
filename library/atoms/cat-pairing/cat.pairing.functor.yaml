@@ -1,0 +1,21 @@
+id: cat.pairing.functor
+kind: statement
+cluster: cat-pairing
+status: draft
+body: |-
+  Let $C$ be a category in which a product $X \times Y$ with its projections has been chosen for every pair of objects. Let $C \times C$ be the category whose objects are the pairs $(X, Y)$ of objects of $C$ and whose arrows $(X, Y) \to (X', Y')$ are the pairs $(f, g)$ of arrows $f : X \to X'$ and $g : Y \to Y'$. Identities and composites are formed entry by entry, as in [[cat.build.product]].
+
+  Then $(X, Y) \mapsto X \times Y$ on objects, together with $(f, g) \mapsto f \times g$ on arrows, is a functor $C \times C \to C$.
+
+  So taking products is one operation on objects and on arrows together, and the two parts fit. The choice of products belongs to the data: the statement does not pick one.
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.build.product
+requires:
+- atom: cat.pairing.times
+  capability: read
+  reason: "The action on arrows is the componentwise arrow between the chosen products."
+- atom: cat.forget.functor
+  capability: read
+  reason: "A functor has to preserve endpoints, identities and composites."

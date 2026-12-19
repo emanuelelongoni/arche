@@ -1,0 +1,32 @@
+id: cat.graphs.multigraph
+kind: definition
+cluster: cat-graphs
+status: draft
+body: |-
+  **Definition (directed multigraph, graph homomorphism).** A *directed multigraph* $G$ consists of a set $G_V$ of *vertices*, a set $G_E$ of *edges* and two functions $s_G, t_G \colon G_E \to G_V$. They give the *source* and the *target* of each edge. We write $e \colon x \to y$ for an edge $e$ with $s_G(e) = x$ and $t_G(e) = y$. In this context we simply say *graph*.
+
+  There may be no edge from $x$ to $y$, one edge, or several. An edge may be a *loop*, with the same source and target. Both sets may be infinite, and both may be empty. If there are no vertices, there are no edges, since an edge needs a source.
+
+  A *homomorphism* $\varphi \colon G \to H$ is a pair of functions $\varphi_V \colon G_V \to H_V$ and $\varphi_E \colon G_E \to H_E$ with
+  $$s_H \circ \varphi_E = \varphi_V \circ s_G \qquad \text{and} \qquad t_H \circ \varphi_E = \varphi_V \circ t_G .$$
+  In words, an edge $e \colon x \to y$ of $G$ goes to an edge $\varphi_E(e) \colon \varphi_V(x) \to \varphi_V(y)$ of $H$. Different vertices may go to the same vertex, and different edges to the same edge. Two homomorphisms $G \to H$ are equal when both of their components are equal.
+
+  *Neither component determines the other.* Let $G$ have two vertices $x \ne y$ and two edges $e \ne e'$, both from $x$ to $y$. A homomorphism $G \to G$ must send $e$ to $e$ or to $e'$, so it fixes $x$ and $y$. The two edges can be sent to either edge independently. So there are $4$ homomorphisms $G \to G$, all with the same $\varphi_V$. Now let $H$ have the same two vertices and no edges. Then every function $H_V \to H_V$ gives a homomorphism $H \to H$. Again there are $4$, all with the same empty $\varphi_E$.
+
+  Graphs and their homomorphisms form a category by [[cat.graphs.category]].
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.graphs.category
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Functions are composed and compared at each input.
+lean:
+  path: lean/Arche/Lessons/Category/MultigraphCategory.lean
+  declaration: Arche.Lessons.Category.MultigraphCategory.component_counts
+  scope: >-
+    Only the example under "Neither component determines the other". For the graph with vertices false and
+    true and two edges from false to true, every homomorphism to itself fixes both vertices, and there are
+    4. For the graph with the same vertices and no edges, all homomorphisms to itself have the same edge
+    component, and there are 4. The definitions are the structures Graph and Hom in the same file.

@@ -1,0 +1,42 @@
+id: cat.pairing.diagonal-laws.proof
+kind: proof
+cluster: cat-pairing
+status: draft
+body: |-
+  *Idea.* The diagonal is a pairing. So each law is a case of a rule for pairings, with identity arrows in the right places.
+
+  *Law 1.* Move $f$ inside the pairing, by [[cat.pairing.precompose]]:
+  $$\delta_X \circ f = \langle \mathrm{id}_X, \mathrm{id}_X \rangle \circ f = \langle \mathrm{id}_X \circ f,\ \mathrm{id}_X \circ f \rangle = \langle f, f \rangle .$$
+
+  *Law 2.* Move $f$ and $g$ inside the pairing, by [[cat.pairing.times-after-pair]] with $j = k = \mathrm{id}_X$:
+  $$(f \times g) \circ \delta_X = (f \times g) \circ \langle \mathrm{id}_X, \mathrm{id}_X \rangle = \langle f \circ \mathrm{id}_X,\ g \circ \mathrm{id}_X \rangle = \langle f, g \rangle . \qquad \blacksquare$$
+
+  *Where the hypotheses enter.* The first law needs only the product $X \times X$. The second needs $f$ and $g$ to have the same source, because $\delta_X$ hands the same input to both.
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.pairing.precompose
+- cat.pairing.times-after-pair
+requires:
+- atom: cat.pairing.diagonal
+  capability: apply
+  reason: "Replace the diagonal by the pairing of two identity arrows."
+- atom: cat.pairing.precompose
+  capability: apply
+  reason: "Move f inside this pairing in law 1."
+- atom: cat.pairing.times-after-pair
+  capability: apply
+  reason: "Move f and g inside this pairing in law 2."
+- atom: cat.products.arrows
+  capability: apply
+  reason: "Remove the identity arrows."
+proves: cat.pairing.diagonal-laws
+steps:
+- id: copy
+  output: "Precomposition with f turns the diagonal into the pairing of f with f."
+- id: split
+  output: "Componentwise f and g turn the diagonal into the pairing of f with g."
+lean:
+  path: lean/Arche/Lessons/Category/ProductArrows.lean
+  declaration: Arche.Lessons.Category.ProductArrows.diagonalLaws
+  scope: "Both laws for given products, derived from precompose and timesAfterPair with identities, as in the proof."

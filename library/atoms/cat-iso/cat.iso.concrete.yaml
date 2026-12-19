@@ -1,0 +1,39 @@
+id: cat.iso.concrete
+kind: statement
+cluster: cat-iso
+status: draft
+body: |-
+  **Theorem (isomorphisms among functions).**
+
+  1. Let $C$ be a category whose arrows are functions, as in [[cat.iso.category-of-functions]]. An arrow $f \colon A \to B$ is an isomorphism if and only if $f$ is a bijection and its inverse function $|B| \to |A|$ is an arrow from $B$ to $A$. The inverse arrow is then the inverse function.
+  2. In the category of sets, the isomorphisms are the bijections.
+  3. In the category of groups, and in the category of vector spaces over a field $k$, the isomorphisms are the bijective arrows. There the inverse function is always an arrow.
+  4. In the category of topological spaces, the isomorphisms are the homeomorphisms, that is, the continuous bijections with continuous inverse. A continuous bijection alone is not enough ([[cat.arrows.continuous]]).
+
+  In the category made from a partially ordered set the arrows are not functions, and there only identity arrows are isomorphisms ([[cat.order.antisymmetry]]).
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.iso.category-of-functions
+- cat.arrows.continuous
+- cat.order.antisymmetry
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.iso.category-of-functions
+  capability: read
+  reason: Clause 1 is about such categories, and the others are instances.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: An isomorphism is an arrow with an inverse in the category.
+- atom: top.infinity.embedding
+  capability: read
+  reason: Homeomorphisms are defined there.
+- atom: lin.maps.linear
+  capability: read
+  reason: The arrows between vector spaces are the linear maps.
+relations:
+- relation: generalises
+  target: cat.arrows.reversible
+  reason: That is clause 3 for groups.

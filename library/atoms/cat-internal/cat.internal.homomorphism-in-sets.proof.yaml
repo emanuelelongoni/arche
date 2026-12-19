@@ -1,0 +1,46 @@
+id: cat.internal.homomorphism-in-sets.proof
+kind: proof
+cluster: cat-internal
+status: draft
+body: |-
+  *Idea.* Evaluate the three equations at elements. The first becomes the usual rule for products, and in a group this rule already implies the rules for identities and inverses.
+
+  *Step 1: the first equation.* At a pair $(x, y)$ the function $h \circ m$ has the value $h(xy)$. Since $(h \times h)(x, y) = (h(x), h(y))$, the function $m' \circ (h \times h)$ has the value $h(x) h(y)$. The two functions are equal if and only if $h(xy) = h(x) h(y)$ for all $x, y$. So statement 1 implies statement 2, and statement 2 gives the first equation.
+
+  *Step 2: the unit.* Assume statement 2. Let $u = e(\ast)$ and $u' = e'(\ast)$ be the identities. Then $h(u) h(u) = h(uu) = h(u)$. Cancel one factor $h(u)$ in the group $G'$ to get $h(u) = u'$. Both $h \circ e$ and $e'$ are functions on the one-element set, with the values $h(u)$ and $u'$. So they are equal.
+
+  *Step 3: inverses.* For $x \in G$ we have $h(x) h(i(x)) = h(x\, i(x)) = h(u) = u'$. So $h(i(x))$ is the inverse of $h(x)$, which is $i'(h(x))$. This holds for every $x$, hence $h \circ i = i' \circ h$. $\blacksquare$
+
+  *Where the hypotheses enter.* Cancelling in step 2 needs that $G'$ is a group.
+source:
+  path: library/evidence/smith-products.md
+references: []
+requires:
+- atom: cat.internal.homomorphism
+  capability: apply
+  reason: "Evaluate each of the three equations."
+- atom: cat.pairing.times
+  capability: apply
+  reason: "In sets h × h acts on each coordinate of a pair."
+- atom: cat.internal.set
+  capability: apply
+  reason: "The internal groups satisfy the ordinary group laws."
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: "Cancel h(u) in the target."
+proves: cat.internal.homomorphism-in-sets
+steps:
+- id: products
+  output: "The first equation is the rule h(xy) = h(x)h(y)."
+- id: unit
+  output: "The rule for products forces h(u) to be the identity."
+  after:
+  - products
+- id: inverses
+  output: "It then forces h to preserve inverses."
+  after:
+  - unit
+lean:
+  path: lean/Arche/Lessons/Category/GroupObjects.lean
+  declaration: Arche.Lessons.Category.GroupObjects.homomorphismInSets
+  scope: "The equivalence for two internal groups in sets in one universe. The unit is found by cancelling in the target, and the inverse after it."

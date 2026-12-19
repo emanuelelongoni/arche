@@ -1,0 +1,72 @@
+id: x.cat.equalisers.parallel.solution
+kind: solution
+cluster: cat-equalisers
+status: draft
+body: |-
+  (a) Let $f, g \colon X \to Y$ be parallel. There is at most one arrow from $X$ to $Y$, so $f = g$. We claim that $1_X$ is an equaliser. It is a fork, as $f \circ 1_X = g \circ 1_X$. For a fork $k \colon S \to X$ the equation $1_X \circ u = k$ says $u = k$. So there is exactly one factor.
+
+  (b) An equaliser would be in particular a fork: an arrow $x$ with $g \circ x = h \circ x$, that is, $gx = hx$ in $G$. Multiply by $x^{-1}$ on the right. Then $g = h$. So for $g \neq h$ there is no fork, and hence no equaliser.
+
+  (c) Let $j, k \colon Z \to E$ satisfy $e \circ j = e \circ k$, and call this arrow $m \colon Z \to X$. Then
+  $$f \circ m = (f \circ e) \circ j = (g \circ e) \circ j = g \circ m ,$$
+  so $m$ is a fork. It has exactly one factor through $e$. Both $j$ and $k$ are factors, so $j = k$.
+
+  (d) From $f \circ e = g \circ e$ we get $f = g$, because $e$ is epic. So $1_X$ is a fork, and there is $u \colon X \to E$ with $e \circ u = 1_X$. Then
+  $$e \circ (u \circ e) = (e \circ u) \circ e = e = e \circ 1_E .$$
+  By (c) we may cancel $e$ on the left, so $u \circ e = 1_E$. Thus $u$ is an inverse of $e$.
+
+  The general statements are [[cat.equalisers.equal-pair]], [[cat.equalisers.group]], [[cat.pullback.cancel]] and [[cat.equalisers.epic]].
+source:
+  path: library/evidence/smith-equalisers.md
+solves: x.cat.equalisers.parallel
+references:
+- cat.equalisers.equal-pair
+- cat.equalisers.group
+- cat.pullback.cancel
+- cat.equalisers.epic
+annotations:
+  provenance:
+  - 'Written by Archē for #502.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: apply
+  reason: Use the fork equation, the factor and its uniqueness.
+- atom: cat.order.thin
+  capability: apply
+  reason: Parallel arrows are equal in (a).
+- atom: cat.group.one-object
+  capability: apply
+  reason: Read composites as products in (b).
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Cancel x in (b).
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Check the definition in (c), and cancel in (d).
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Cancel e on the right in (d).
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Check both equations for the inverse in (d).
+- atom: cat.products.arrows
+  capability: apply
+  reason: Read parallel arrows, composites and identity arrows.
+steps:
+- id: preorder
+  output: Parallel arrows are equal, and the identity arrow is their equaliser.
+- id: group
+  output: gx = hx forces g = h.
+- id: monic
+  output: Two factors of one fork are equal.
+- id: inverse
+  output: The factor of 1_X is a two-sided inverse of e.
+  after:
+  - monic
+lean:
+  path: lean/Arche/Lessons/Category/Equalisers.lean
+  declaration: Arche.Lessons.Category.Equalisers.parallel
+  scope: >-
+    Parts (a) to (d). Part (a) is for any reflexive and transitive relation, part (b) for any group and any
+    single object, parts (c) and (d) for any category. In (c) the common composite is shown to be a fork and
+    the two arrows its factors. In (d) the two-sided inverse is produced.

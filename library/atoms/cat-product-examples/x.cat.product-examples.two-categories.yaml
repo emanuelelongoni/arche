@@ -1,0 +1,34 @@
+id: x.cat.product-examples.two-categories
+kind: problem
+cluster: cat-product-examples
+status: draft
+body: |-
+  Show that any two objects have a product in each of these categories.
+
+  (a) The category $\mathsf{Graph}$ of directed multigraphs and their homomorphisms ([[cat.graphs.category]]).
+
+  (b) The category $\mathsf{M}_2$. Its objects are the pairs $(X, e)$ of a set $X$ and a function $e \colon X \to X$ with $e \circ e = e$. Its arrows from $(X, e)$ to $(Y, d)$ are the functions $j \colon X \to Y$ with $j \circ e = d \circ j$ ([[cat.graphs.idempotent-set]]).
+
+  In each part describe the product object and its projections. Then check that it has the property of a product for every object that has arrows to both factors.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.graphs.category
+- cat.graphs.idempotent-set
+task:
+  level: 1
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #498.'
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: The task is to verify this property.
+- atom: cat.graphs.category
+  capability: read
+  reason: Part (a) is about this category.
+- atom: cat.graphs.idempotent-set
+  capability: read
+  reason: Part (b) is about this category.

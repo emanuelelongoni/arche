@@ -1,0 +1,24 @@
+id: cat.pairing.scheme-laws
+kind: statement
+cluster: cat-pairing
+status: draft
+body: |-
+  Let $(O, \mathrm{pr}, \pi_1, \pi_2)$ be a pairing scheme for the sets $X$ and $Y$.
+
+  1. *Different pairs have different codes.* $\mathrm{pr}(x, y) = \mathrm{pr}(x', y')$ if and only if $x = x'$ and $y = y'$.
+  2. *The functions are onto.* Every member of $O$ is a value of $\mathrm{pr}$. If $Y$ is not empty then $\pi_1$ is surjective, and if $X$ is not empty then $\pi_2$ is surjective.
+  3. *Pairing determines the projections.* If $(O, \mathrm{pr}, \pi_1', \pi_2')$ is also a scheme, then $\pi_1' = \pi_1$ and $\pi_2' = \pi_2$.
+  4. *The projections determine pairing.* If $(O, \mathrm{pr}', \pi_1, \pi_2)$ is also a scheme, then $\mathrm{pr}' = \mathrm{pr}$.
+  5. *Every faithful coding gives a scheme.* Let $c$ be a function of two arguments $x \in X$, $y \in Y$ with values in a set $Z$, such that $c(x, y) = c(x', y')$ implies $x = x'$ and $y = y'$. Let $O$ be the set of all values $c(x, y)$. Then exactly one pair of projections makes $O$ with $c$ a pairing scheme.
+
+  In clause 2 the condition cannot be dropped. If $Y$ is empty, so is $O$, and $\pi_1 : \varnothing \to X$ is not surjective unless $X$ is empty.
+source:
+  path: library/evidence/smith-products.md
+references: []
+requires:
+- atom: cat.pairing.scheme
+  capability: read
+  reason: "All clauses are about the two rules of this definition."
+- atom: cat.cancel.functions
+  capability: read
+  reason: "Clause 2 uses surjective in the usual sense."

@@ -1,0 +1,29 @@
+id: cat.equalisers.group
+kind: statement
+cluster: cat-equalisers
+status: draft
+body: |-
+  **Theorem (equalisers in a group).** Let $G$ be a group, read as a category $\mathcal{G}$ with one object $\star$ whose arrows are the elements of $G$ ([[cat.group.one-object]]). For $g, h \in G$ the following are equivalent.
+
+  1. $g = h$.
+  2. There is a fork on $g$ and $h$, that is, an $x \in G$ with $gx = hx$.
+  3. $g$ and $h$ have an equaliser in $\mathcal{G}$.
+
+  So two different arrows $g, h \colon \star \to \star$ have no equaliser. Not even a fork exists. Hence $\mathcal{G}$ has all equalisers if and only if $G$ is trivial.
+source:
+  path: library/evidence/smith-equalisers.md
+references:
+- cat.group.one-object
+annotations:
+  provenance:
+  - 'Written by Archē for #502.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: The statement is about forks and equalisers in any category.
+- atom: cat.group.one-object
+  capability: read
+  reason: The category is the one built there from a group.
+- atom: cat.equalisers.all
+  capability: read
+  reason: The last sentence is about having all equalisers.

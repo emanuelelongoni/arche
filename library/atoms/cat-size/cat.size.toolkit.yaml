@@ -1,0 +1,40 @@
+id: cat.size.toolkit
+kind: explanation
+cluster: cat-size
+status: draft
+body: |-
+  **What does group theory take for granted?** The definition of a group mentions some objects, an operation and an identity. But the first theorems already use much more. They need *functions*, and a supply of *constructions* that make new objects from old ones. The table lists the main ones. The last column names the axioms of set theory that provide each of them when functions are represented by sets of pairs.
+
+  | What is needed | Where it is first used | Axioms that provide it |
+  |---|---|---|
+  | Functions can be composed, composition is associative, and a bijection has an inverse function | homomorphisms and isomorphisms | pairing, union, power set, separation |
+  | Ordered pairs $(x, y)$ with $x \in A$ and $y \in B$ | the product of two groups | pairing, union, power set, separation |
+  | All permutations of a set, all automorphisms of a group | symmetric groups, automorphism groups | the same |
+  | The classes of an equivalence relation, as new objects | quotient groups | power set, separation |
+  | Infinite sequences, and the natural numbers themselves | infinite cyclic groups, infinite products | infinity, with the above |
+  | As many separate copies of a structure as we want | copies of $A$, such as the pairs $(a, i)$ with $a \in A$ and a fixed label $i$ | as for pairs |
+
+  Two examples show how the last column works. With Kuratowski's pairs, each pair $(x, y)$ with $x \in A$ and $y \in B$ is a set of subsets of $A \cup B$. So all these pairs are elements of $\mathcal{P}(\mathcal{P}(A \cup B))$, and separation picks them out. A permutation of $A$ is represented by a subset of $A \times A$. So all of them are elements of $\mathcal{P}(A \times A)$, and separation picks them out again.
+
+  Some theorems need more. For instance, that every non-empty set carries a group structure needs the axiom of choice ([[grp.order.every-set-a-group]]).
+
+  *Why one fixed universe is enough.* Group theory seldom asks what the elements of a group are. If a group $G$ lies outside our universe of sets, but its elements can be matched one to one with the elements of a set in the universe, then the operation of $G$ can be carried over to that set. This gives an isomorphic copy of $G$ inside ([[grp.foundations.transport-of-structure]]). For example, the rotations that bring a wheel with six spokes back into place form a group, and the residues modulo $6$, built from sets, are a copy of it. So it is enough to have a universe that is closed under the constructions above and contains copies of all the groups we want to study. Any group built in it by these constructions is in it again.
+
+  *What this does not say.* The table is a list of typical needs. It does not prove that nothing else will ever be needed. Nor is set theory the only theory that can provide the list. What the choice of a universe leaves out is the subject of [[cat.size.setting]] and [[x.cat.size.all-groups]].
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.size.setting
+- grp.cosets.quotient-group
+- grp.foundations.transport-of-structure
+- grp.homs.homomorphism
+- grp.order.every-set-a-group
+- grp.products.direct-product
+- x.cat.size.all-groups
+requires:
+- atom: cat.size.setting
+  capability: read
+  reason: It introduces the choice of one universe.
+- atom: grp.foundations.transport-of-structure
+  capability: apply
+  reason: It carries the operation of a group along a bijection.

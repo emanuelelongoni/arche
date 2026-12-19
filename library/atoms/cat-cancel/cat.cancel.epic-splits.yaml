@@ -1,0 +1,29 @@
+id: cat.cancel.epic-splits
+kind: refuted-claim
+cluster: cat-cancel
+status: draft
+body: |-
+  **False: "in every category, every epic arrow has a right inverse."** Here a right inverse of $f \colon A \to B$ is an arrow $s \colon B \to A$ with $f \circ s = 1_B$. In other words, the claim says that every epic arrow is a left inverse of some arrow.
+
+  *Why it is tempting.* It is the converse of [[cat.cancel.loop]], which holds in every category. And in the category of sets it is true if the axiom of choice is assumed ([[grp.order.one-sided-inverses]]).
+
+  *What is missing.* To be epic is a condition on the arrows that start at $B$ and lead anywhere. A right inverse is an arrow from $B$ back to $A$, and the condition does not supply one.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.cancel.loop
+- grp.order.one-sided-inverses
+annotations:
+  provenance:
+  - 'Written by Archē for #477.'
+requires:
+- atom: cat.cancel.epi
+  capability: read
+  reason: The hypothesis of the claim is that the arrow cancels on the right.
+- atom: cat.cancel.section
+  capability: read
+  reason: The conclusion of the claim is that the arrow has a section.
+relations:
+- relation: same-idea-as
+  target: cat.cancel.monic-splits
+  reason: That is the claim for monic arrows and left inverses.

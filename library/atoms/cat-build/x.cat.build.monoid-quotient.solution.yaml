@@ -1,0 +1,58 @@
+id: x.cat.build.monoid-quotient.solution
+kind: solution
+cluster: cat-build
+status: draft
+body: |-
+  *The relation can be used.* The category of $M$ has one object $\bullet$, so any two arrows have the same source and target. Let $a \sim a'$ and let $c \in M$. Since $c \sim c$, the hypothesis gives $ac \sim a'c$ and $ca \sim ca'$. So $\sim$ is a congruence on the category.
+
+  *First way.* The quotient category has the object $\bullet$ and the arrows $[a]$ for $a \in M$. Its identity arrow is $[e]$, and $[a] \circ [b] = [a \circ b] = [ab]$.
+
+  *Second way.* The quotient monoid has the elements $[a]$, the identity element $[e]$ and the product $[a][b] = [ab]$. Read as a category with an object $\star$, it has the arrows $[a]$, the identity arrow $[e]$ and the composites $[a] \circ [b] = [ab]$.
+
+  *The same.* If we choose $\star = \bullet$, the object, the arrows, the identity arrow and the composites all agree, so the two categories are equal. If $\star$ is another object, then $\bullet \mapsto \star$, $[a] \mapsto [a]$ keeps the identity arrow and the composites, and so does the assignment in the other direction. So the categories are isomorphic, and they differ only in the name of the object.
+
+  This is [[cat.build.monoid-quotient]], which also shows that every congruence on the category comes from one on the monoid.
+source:
+  path: library/evidence/smith-build.md
+solves: x.cat.build.monoid-quotient
+references:
+- cat.build.monoid-quotient
+annotations:
+  provenance:
+  - 'Written by Archē for #483.'
+requires:
+- atom: cat.group.monoid
+  capability: apply
+  reason: Write out the category of a monoid.
+- atom: cat.build.congruence
+  capability: apply
+  reason: Check the conditions for a congruence on the category.
+- atom: cat.build.quotient
+  capability: apply
+  reason: Read off the data of the quotient category.
+- atom: grp.order.well-defined-operation
+  capability: apply
+  reason: Read off the data of the quotient monoid.
+- atom: cat.forget.functor
+  capability: apply
+  reason: Compare the two categories when their objects differ.
+steps:
+- id: congruence
+  output: The monoid congruence satisfies both conditions on the category.
+- id: first
+  output: Arrows, identity and composites of the quotient category.
+  after:
+  - congruence
+- id: second
+  output: Arrows, identity and composites of the category of the quotient monoid.
+- id: same
+  output: The data agree, so the categories are equal or differ only in the name of the object.
+  after:
+  - first
+  - second
+lean:
+  path: lean/Arche/Lessons/Category/BuildCategories.lean
+  declaration: Arche.Lessons.Category.BuildCategories.solution
+  scope: The whole solution, for any monoid, any congruence on it and any two types with exactly one object,
+    in independent universes. The relation is a congruence on the category, the two categories with the same
+    object are equal, and for two objects the named functors undo each other.

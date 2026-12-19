@@ -1,0 +1,41 @@
+id: cat.points.groups
+kind: statement
+cluster: cat-points
+status: draft
+body: |-
+  **Theorem (points of a group say nothing).** In the category of groups let $1$ be a group with one element.
+
+  1. Every group $G$ has exactly one point $1 \to G$. It picks the identity element.
+  2. Every homomorphism is both point-injective and point-surjective.
+  3. The homomorphism $\mathbb{Z}/2 \to 1$ is point-injective and not monic. The homomorphism $1 \to \mathbb{Z}/2$ is point-surjective and not epic.
+  4. The category of groups is not well-pointed.
+  5. The group $\mathbb{Z}$ of integers, with addition, is a separator. If $f, g \colon G \to H$ are different homomorphisms, then $f(x) \ne g(x)$ for some $x \in G$, and the homomorphism $s \colon \mathbb{Z} \to G$, $s(n) = x^n$, has $f \circ s \ne g \circ s$.
+
+  So arrows out of $1$ cannot replace elements here. Arrows out of $\mathbb{Z}$ can, because $s \mapsto s(1)$ matches the homomorphisms $\mathbb{Z} \to G$ one to one with the elements of $G$ ([[grp.free.pair-maps-out-of-z-and-z-squared]]).
+source:
+  path: library/evidence/smith-points.md
+references:
+- grp.free.pair-maps-out-of-z-and-z-squared
+annotations:
+  provenance:
+  - 'Written by Archē for #493.'
+requires:
+- atom: cat.receipts.separator
+  capability: read
+  reason: Points, separators and well-pointed categories are defined there.
+- atom: cat.points.point-maps
+  capability: read
+  reason: Point-injective and point-surjective arrows are defined there.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrows are homomorphisms of groups.
+- atom: cat.cancel.mono
+  capability: read
+  reason: Clause 3 names an arrow that is not monic.
+- atom: cat.cancel.epi
+  capability: read
+  reason: Clause 3 names an arrow that is not epic.
+relations:
+- relation: contrasts-with
+  target: cat.points.sets
+  reason: Among sets the terminal object is a separator.

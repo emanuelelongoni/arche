@@ -1,0 +1,39 @@
+id: cat.cancel.by-underlying-function.proof
+kind: proof
+cluster: cat-cancel
+status: draft
+body: |-
+  *Idea.* Two arrows are equal as soon as they agree as functions. So compare values.
+
+  *Step 1: injective.* Let $u, v \colon X \to A$ be arrows with $f \circ u = f \circ v$. For every $x$ in $|X|$ we have $f(u(x)) = f(v(x))$. Since $f$ is injective, $u(x) = v(x)$. So $u$ and $v$ are the same function, hence the same arrow.
+
+  *Step 2: surjective.* Let $u, v \colon B \to Y$ be arrows with $u \circ f = v \circ f$, and let $b$ be in $|B|$. Since $f$ is surjective, $b = f(a)$ for some $a$ in $|A|$. Then $u(b) = u(f(a)) = v(f(a)) = v(b)$. So $u = v$. $\blacksquare$
+
+  *Why the converses need more.* Here the arrows $u$ and $v$ are given, and we test them on elements. For a converse we would have to find suitable arrows $u$ and $v$ of the category. Whether they exist depends on the category.
+source:
+  path: library/evidence/smith-arrows.md
+references: []
+proves: cat.cancel.by-underlying-function
+annotations:
+  provenance:
+  - 'Written by Archē for #479.'
+requires:
+- atom: cat.iso.category-of-functions
+  capability: apply
+  reason: Composites are computed on elements, and arrows with equal values are equal.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Check the definition for f.
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Check the definition for f.
+steps:
+- id: injective
+  output: f(u(x)) = f(v(x)) gives u(x) = v(x) for every x.
+- id: surjective
+  output: Every b is some f(a), so u and v agree at b.
+lean:
+  path: lean/Arche/Lessons/Category/FunctionCategories.lean
+  declaration: Arche.Lessons.Category.FunctionCategories.byUnderlyingFunction
+  scope: Both clauses for any category whose arrows are functions, with objects, arrows and underlying sets in independent
+    universes. Steps 1 and 2 are monicOfInjective and epicOfSurjective.

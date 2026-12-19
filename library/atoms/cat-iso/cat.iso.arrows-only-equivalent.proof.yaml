@@ -1,0 +1,70 @@
+id: cat.iso.arrows-only-equivalent.proof
+kind: proof
+cluster: cat-iso
+status: draft
+body: |-
+  *Idea.* In a category, the object $A$ can be recognised by its identity arrow. So the units should be able to do the work of the objects. The one thing to prove is that each arrow $f$ has exactly one unit on each side, and that these units decide which composites exist.
+
+  *Part 1.* Let $f, g, h$ be arrows of $C$. The composite $g \circ f$ has the target of $g$, and $h \circ g$ has the source of $g$. So each of the three conditions in (M1) says that $f$ ends where $g$ starts and $g$ ends where $h$ starts. (M2) is the associative law. For (M3) take the identity arrows of the source and of the target of $f$. They are units by the identity laws. Conversely let $e \colon A \to B$ be a unit. The composite $e \circ 1_A$ is defined. It is $e$, because $1_A$ is an identity arrow. It is $1_A$, because $e$ is a unit. So $e = 1_A$.
+
+  *Part 2, step 1: the units of an arrow are unique.* This is the decisive step. Let $u$ and $u'$ be units such that $f \circ u$ and $f \circ u'$ are defined. Since $f \circ u = f$, the arrow $(f \circ u) \circ u' = f \circ u'$ is defined. By (M1) the composite $u \circ u'$ is defined. It equals $u'$ because $u$ is a unit, and it equals $u$ because $u'$ is a unit. So $u = u'$. In the same way, if $v \circ f$ and $v' \circ f$ are defined for units $v$ and $v'$, then $v' \circ (v \circ f)$ is defined, so $v' \circ v$ is defined and $v' = v$. Existence is (M3).
+
+  *Part 2, step 2: a unit belongs to itself.* Let $u$ be a unit. By (M3) there is a unit $v$ with $u \circ v$ defined. This composite is both $u$ and $v$. So $u = v$ and $u \circ u = u$ is defined. Hence $s(u) = t(u) = u$.
+
+  *Part 2, step 3: the units decide which composites exist.* Suppose that $g \circ f$ is defined, and put $u = t(f)$. Then $u \circ f = f$, so $g \circ (u \circ f)$ is defined. By (M1) $g \circ u$ is defined, so $s(g) = u = t(f)$. Conversely suppose that $s(g) = t(f) = u$. Then $g \circ u$ and $u \circ f$ are both defined. By (M1) $g \circ (u \circ f) = g \circ f$ is defined.
+
+  *Part 2, step 4: composites have the right ends.* Let $g \circ f$ be defined and put $v = s(f)$. Both $f \circ v$ and $g \circ f$ are defined, so $(g \circ f) \circ v$ is defined by (M1). Hence $s(g \circ f) = v = s(f)$. In the same way $t(g \circ f) = t(g)$. So composition in $\operatorname{Cat}(M)$ is defined for exactly the right pairs and has the right ends. By (M2) it is associative, and the units satisfy the identity laws by their definition. So $\operatorname{Cat}(M)$ is a category.
+
+  *Part 3.* The arrows of $\operatorname{Cat}(M)$ are those of $M$. By step 3 the same composites are defined, with the same values. So $\operatorname{Arr}(\operatorname{Cat}(M)) = M$. Now start from $C$. By part 1 the objects of $\operatorname{Cat}(\operatorname{Arr}(C))$ are the identity arrows of $C$. The rule $A \mapsto 1_A$ is onto these, and it is one to one by [[cat.iso.identity-unique]]. If $f \colon A \to B$ in $C$, then $f \circ 1_A$ and $1_B \circ f$ are defined, so $s(f) = 1_A$ and $t(f) = 1_B$. Thus sources and targets are respected. The identity arrow of the object $1_A$ is $1_A$ itself, and composites are the same. $\blacksquare$
+
+  *Where the axioms enter.* (M1) is used in steps 1, 3 and 4 of part 2, and step 2 uses step 1 only to name the units. (M3) gives the units, and (M2) is needed only for associativity.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.iso.identity-unique
+proves: cat.iso.arrows-only-equivalent
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.iso.arrows-only
+  capability: apply
+  reason: Apply the three axioms and the definition of a unit.
+- atom: cat.iso.identity-unique
+  capability: apply
+  reason: Different objects have different identity arrows, so replacing A by 1_A loses nothing.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Check the laws of a category, and use them to check the three axioms.
+steps:
+- id: forget
+  output: The arrows of a category satisfy (M1) to (M3), and their units are the identity arrows.
+- id: unique
+  output: An arrow has exactly one unit on each side.
+- id: self
+  output: A unit is its own unit on both sides.
+  after:
+  - unique
+- id: matching
+  output: g ∘ f is defined exactly when s(g) = t(f).
+  after:
+  - unique
+- id: ends
+  output: The composite g ∘ f has the units s(f) and t(g), so Cat(M) is a category.
+  after:
+  - self
+  - matching
+- id: return
+  output: The two constructions undo each other.
+  after:
+  - forget
+  - matching
+  - ends
+lean:
+  path: lean/Arche/Lessons/Category/ArrowsOnly.lean
+  declaration: Arche.Lessons.Category.ArrowsOnly.arrowsOnlyEquivalent
+  scope: The three parts, with objects and arrows in independent universes and no collection assumed non-empty.
+    Steps 1 to 5 are forget, uniqueSource with uniqueTarget, selfUnit, matching and ends, and the category Cat(M)
+    is the instance cat. For Arr(Cat(M)) = M the certificate gives a bijection that keeps every arrow of M and respects
+    composites in both directions, because in Lean an arrow of Cat(M) carries its ends with it. For C it gives a
+    functor that is bijective on objects and on each collection of arrows, with the printed values.

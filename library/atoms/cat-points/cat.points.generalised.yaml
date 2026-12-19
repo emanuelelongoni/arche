@@ -1,0 +1,32 @@
+id: cat.points.generalised
+kind: definition
+cluster: cat-points
+status: draft
+body: |-
+  **Definition (generalised element).** Let $X$ and $S$ be objects of a category. A *generalised element* of $X$ *of shape* $S$ is an arrow $s \colon S \to X$. An arrow $f \colon X \to Y$ sends it to the generalised element $f \circ s$ of $Y$, of the same shape.
+
+  It is only another name for an arrow into $X$. The name suggests how to use it: to look at $X$ from $S$.
+
+  *Examples.*
+
+  * If $1$ is a terminal object, the generalised elements of shape $1$ are the points of $X$. In sets these are its members ([[cat.points.sets]]).
+  * In groups the generalised elements of $G$ of shape $\mathbb{Z}$ match the elements of $G$, by $s \mapsto s(1)$ ([[grp.free.pair-maps-out-of-z-and-z-squared]]).
+  * In topological spaces with continuous maps let $S^1$ be the circle. A generalised element of $X$ of shape $S^1$ is a continuous map $S^1 \to X$, that is, a *loop* in $X$.
+
+  *A warning about the word.* The loop example shows that a generalised element need not resemble a member. A loop in general passes through many points. It is not a subset of $X$ either. Take $X = S^1$, the complex numbers $z$ with $|z| = 1$. The loops $z \mapsto z$ and $z \mapsto z^2$ pass through the same points, all of $S^1$, but they are different arrows. One runs round the circle once and the other twice.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.points.sets
+- grp.free.pair-maps-out-of-z-and-z-squared
+annotations:
+  provenance:
+  - 'Written by Archē for #493.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: A generalised element is an arrow.
+lean:
+  path: lean/Arche/Lessons/Category/PointsAndProbes.lean
+  declaration: Arche.Lessons.Category.PointsAndProbes.loops
+  scope: "Only the two loops in the circle, z and z², as continuous maps: both pass through every point and they are different. The definition is an arrow and has no declaration of its own."

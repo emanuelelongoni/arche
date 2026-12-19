@@ -1,0 +1,734 @@
+{
+  "edition": "S",
+  "chapter": "10",
+  "expected": {
+    "results": [
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33"
+    ],
+    "examples": [],
+    "definitions": [
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.n10.1.set",
+      "kind": "example",
+      "pdf": [
+        99,
+        100
+      ],
+      "about": "In Set the empty set is the only initial object, and the terminal objects are exactly the one-member sets.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.empty",
+        "cat.cancel.singleton"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.d38",
+      "kind": "definition",
+      "pdf": [
+        100,
+        100
+      ],
+      "about": "Initial object: exactly one arrow to every object; terminal object: exactly one arrow from every object.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.initial",
+        "cat.quotients.ends"
+      ]
+    },
+    {
+      "id": "S.n10.1.op-duality",
+      "kind": "remark",
+      "pdf": [
+        100,
+        100
+      ],
+      "about": "An object is initial in $C$ exactly when it is terminal in $C^{op}$.",
+      "status": "exact",
+      "atoms": [
+        "cat.duality.notions"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.duality.notions.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n10.1.pos",
+      "kind": "example",
+      "pdf": [
+        100,
+        100
+      ],
+      "about": "In Pos the empty poset is initial and every one-element poset is terminal.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Initial and terminal objects of Pos."
+    },
+    {
+      "id": "S.n10.1.preorder",
+      "kind": "example",
+      "pdf": [
+        100,
+        100
+      ],
+      "about": "A preorder read as a category has an initial object iff it has a minimum, dually for maxima; $(\\mathbb N,\\le)$ has only the first and $(\\mathbb Z,\\le)$ neither.",
+      "status": "partial",
+      "atoms": [
+        "x.cat.order.poset-limit.solution",
+        "cat.products.empty-terminal",
+        "grp.order.eg-empty-join",
+        "cat.cancel.statuses",
+        "cat.order.thin"
+      ],
+      "gap": "For a partial order, a remark in the solution (and the Lean theorem PosetLimits.empty_diagram) identifies limits and colimits of the empty diagram with greatest and least elements. No atom states it for initial and terminal objects, or for a preorder, where several minima can occur. The ends of $(\\mathbb N,\\le)$ and $(\\mathbb Z,\\le)$ are held as joins and meets of the empty set only."
+    },
+    {
+      "id": "S.n10.1.pointed-sets",
+      "kind": "example",
+      "pdf": [
+        100,
+        100
+      ],
+      "about": "In pointed sets every singleton is both initial and terminal.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The null objects of the category of pointed sets."
+    },
+    {
+      "id": "S.n10.1.arrow-category",
+      "kind": "example",
+      "pdf": [
+        101,
+        101
+      ],
+      "about": "In $\\mathrm{Set}^\\to$ the identity on a singleton is terminal: both components of a square into it are forced.",
+      "status": "exact",
+      "atoms": [
+        "cat.receipts.terminal"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.receipts.terminal.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n10.1.arrow-category-initial",
+      "kind": "question",
+      "pdf": [
+        101,
+        101
+      ],
+      "about": "Does $\\mathrm{Set}^\\to$ have an initial object? (Yes, the identity on the empty set.)",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The initial object of the arrow category, and the question. Closest: `cat.receipts.square`.",
+      "question": {
+        "state": "none"
+      }
+    },
+    {
+      "id": "S.n10.1.slice",
+      "kind": "example",
+      "pdf": [
+        101,
+        101
+      ],
+      "about": "$(X,1_X)$ is terminal in $C/X$ for every category $C$ and object $X$, with $f$ itself as the only arrow from $(A,f)$.",
+      "status": "exact",
+      "atoms": [
+        "cat.square.terminal"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.square.terminal.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n10.1.rel",
+      "kind": "example",
+      "pdf": [
+        101,
+        101
+      ],
+      "about": "In Rel the empty set is the only initial and the only terminal object.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The ends of Rel, with the count of at least two relations between non-empty sets."
+    },
+    {
+      "id": "S.n10.1.pfn",
+      "kind": "example",
+      "pdf": [
+        101,
+        101
+      ],
+      "about": "In the category of partial functions the empty set is the only initial and the only terminal object.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The ends of Pfn. Partial functions occur in grp.order.eg-partial-functions, as an ordered set and not as a category."
+    },
+    {
+      "id": "S.n10.1.m2",
+      "kind": "example",
+      "pdf": [
+        101,
+        101
+      ],
+      "about": "In $M_2$ (sets with an idempotent self-map) the one-point and the empty set with their identities are terminal and initial.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The ends of $M_2$."
+    },
+    {
+      "id": "S.n10.1.grp",
+      "kind": "example",
+      "pdf": [
+        101,
+        101
+      ],
+      "about": "In Grp the one-element groups are both initial and terminal.",
+      "status": "partial",
+      "atoms": [
+        "x.grp.abelian.free-abelian.15.solution",
+        "grp.products.eg-only-the-trivial-action"
+      ],
+      "gap": "Each half is a remark inside another atom (exactly one homomorphism out of the trivial group, only the trivial one into it). No atom states that the trivial group is a null object of Grp."
+    },
+    {
+      "id": "S.n10.1.ring",
+      "kind": "question",
+      "pdf": [
+        101,
+        101
+      ],
+      "about": "In Ring the one-element ring is terminal and $\\mathbb Z$ is initial; why the latter?",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The unique ring map $\\mathbb Z\\to R$, and the zero ring as terminal object. The atom must say that ring maps preserve $1$: otherwise the zero map $\\mathbb Z\\to\\mathbb Z$ is a second arrow and $\\mathbb Z$ is not initial. Closest: `ring.witt.zero`.",
+      "question": {
+        "state": "none"
+      }
+    },
+    {
+      "id": "S.n10.1.top",
+      "kind": "example",
+      "pdf": [
+        101,
+        101
+      ],
+      "about": "In Top the empty space is initial and one-point spaces are terminal.",
+      "status": "partial",
+      "atoms": [
+        "cat.internal.spaces"
+      ],
+      "gap": "The one-point space is held as terminal. The empty space as initial object of Top is not."
+    },
+    {
+      "id": "S.n10.1.prop",
+      "kind": "example",
+      "pdf": [
+        101,
+        101
+      ],
+      "about": "In the category of sentences under entailment, a contradiction is initial and a tautology is terminal.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The ends of the entailment category."
+    },
+    {
+      "id": "S.n10.1.bool",
+      "kind": "example",
+      "pdf": [
+        101,
+        101
+      ],
+      "about": "In Bool the one-element algebra is terminal and $\\{0,1\\}$ is initial.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Initial and terminal Boolean algebras.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.n10.1.graph",
+      "kind": "question",
+      "pdf": [
+        102,
+        102
+      ],
+      "about": "In Graph the empty graph is initial and a single node with one loop is terminal; why?",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The ends of Graph, and the question.",
+      "question": {
+        "state": "none"
+      }
+    },
+    {
+      "id": "S.n10.1.zero-one-many",
+      "kind": "remark",
+      "pdf": [
+        102,
+        102
+      ],
+      "about": "A category may have no, one or many initial objects, and independently no, one or many terminal ones.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.any-number"
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "cat.terminal.any-number.proof"
+        ],
+        "note": "The book points to its list of examples, which do not show every combination. We give one construction for all numbers."
+      }
+    },
+    {
+      "id": "S.d39",
+      "kind": "definition",
+      "pdf": [
+        102,
+        102
+      ],
+      "about": "A null object is both initial and terminal.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.null",
+        "cat.biproduct.additive"
+      ]
+    },
+    {
+      "id": "S.t28.1",
+      "kind": "result",
+      "pdf": [
+        102,
+        102
+      ],
+      "about": "Between two initial objects there is exactly one isomorphism.",
+      "status": "exact",
+      "atoms": [
+        "cat.quotients.initial-iso"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.quotients.initial-iso.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t28.2",
+      "kind": "result",
+      "pdf": [
+        102,
+        102
+      ],
+      "about": "Between two terminal objects there is exactly one isomorphism.",
+      "status": "stronger",
+      "atoms": [
+        "cat.quotients.initial-iso",
+        "cat.square.opposite-laws"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.quotients.initial-iso.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t29",
+      "kind": "result",
+      "pdf": [
+        102,
+        102
+      ],
+      "about": "An object isomorphic to an initial object is initial, and dually for terminal objects.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.closed-under-iso"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.terminal.closed-under-iso.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.d40",
+      "kind": "definition",
+      "pdf": [
+        103,
+        103
+      ],
+      "about": "Write $0$ for an initial and $1$ for a terminal object.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.initial",
+        "cat.receipts.separator"
+      ]
+    },
+    {
+      "id": "S.t30.1",
+      "kind": "result",
+      "pdf": [
+        103,
+        103
+      ],
+      "about": "Every arrow out of a terminal object is monic.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.monic"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.terminal.monic.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t30.2",
+      "kind": "result",
+      "pdf": [
+        103,
+        103
+      ],
+      "about": "The arrow $0\\to1$ is monic iff every object has at most one arrow to $0$.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.monic"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.terminal.monic.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n10.3.no-elements",
+      "kind": "example",
+      "pdf": [
+        103,
+        103
+      ],
+      "about": "A terminal object may have no arrow to any non-terminal object, as in a preorder with a maximum.",
+      "status": "partial",
+      "atoms": [
+        "cat.receipts.split.witness",
+        "cat.cancel.statuses"
+      ],
+      "gap": "One instance is held: in the order $D<S$ the terminal $S$ has no arrow to $D$. The general observation, that an arrow $1\\to X$ in a preorder category makes $X$ a maximum too, is missing."
+    },
+    {
+      "id": "S.n10.3.set-elements",
+      "kind": "argument",
+      "pdf": [
+        103,
+        104
+      ],
+      "about": "In Set the arrows $1\\to X$ match the members of $X$, application of $f$ becomes composition, and the choice of $1$ does not matter.",
+      "status": "exact",
+      "atoms": [
+        "cat.points.sets",
+        "cat.internal.point",
+        "cat.points.compare"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.points.sets.proof"
+        ]
+      },
+      "note": "Clauses 1 to 3. Clause 1 of the last atom gives the change of terminal object in any category."
+    },
+    {
+      "id": "S.d41",
+      "kind": "definition",
+      "pdf": [
+        104,
+        104
+      ],
+      "about": "A point element of $X$ is an arrow $1\\to X$.",
+      "status": "exact",
+      "atoms": [
+        "cat.receipts.separator"
+      ]
+    },
+    {
+      "id": "S.n10.3.grp-elements",
+      "kind": "example",
+      "pdf": [
+        104,
+        104
+      ],
+      "about": "In Grp every group has exactly one point element, the one picking the identity.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.point-requests.solution"
+      ]
+    },
+    {
+      "id": "S.d42",
+      "kind": "definition",
+      "pdf": [
+        104,
+        104
+      ],
+      "about": "Point-injective and point-surjective arrows, defined by their action on point elements.",
+      "status": "exact",
+      "atoms": [
+        "cat.points.point-maps"
+      ]
+    },
+    {
+      "id": "S.n10.3.monic-vs-point",
+      "kind": "remark",
+      "pdf": [
+        104,
+        104
+      ],
+      "about": "Monic and point-injective, epic and point-surjective, agree in Set-like categories but not in general.",
+      "status": "exact",
+      "atoms": [
+        "cat.points.compare",
+        "cat.points.groups",
+        "cat.points.epic-point-surjective",
+        "cat.points.epic-point-surjective.witness",
+        "cat.points.sets"
+      ],
+      "note": "The book does not say which categories are enough like sets. Well-pointed is enough for three of the four implications and not for the step from epic to point-surjective. Sets have all four.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.points.compare.proof",
+          "cat.points.groups.proof",
+          "cat.points.epic-point-surjective.witness"
+        ]
+      }
+    },
+    {
+      "id": "S.d43",
+      "kind": "definition",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "A separator detects the difference of any two distinct parallel arrows.",
+      "status": "exact",
+      "atoms": [
+        "cat.receipts.separator"
+      ]
+    },
+    {
+      "id": "S.d44",
+      "kind": "definition",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "A category is well-pointed when a terminal object is a separator.",
+      "status": "exact",
+      "atoms": [
+        "cat.receipts.separator",
+        "cat.receipts.detect"
+      ],
+      "record": "S.p104-107.separator"
+    },
+    {
+      "id": "S.t31.1",
+      "kind": "result",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "Set is well-pointed.",
+      "status": "exact",
+      "atoms": [
+        "cat.points.sets",
+        "cat.receipts.detect"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.points.sets.proof"
+        ]
+      },
+      "note": "Clause 4."
+    },
+    {
+      "id": "S.t31.2",
+      "kind": "result",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "Grp is not well-pointed: every point element hits the identity.",
+      "status": "exact",
+      "atoms": [
+        "cat.points.groups"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.points.groups.proof"
+        ]
+      },
+      "note": "Clause 4, with two different homomorphisms named."
+    },
+    {
+      "id": "S.t32",
+      "kind": "result",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "$\\mathbb Z$ is a separator for Grp.",
+      "status": "exact",
+      "atoms": [
+        "cat.points.groups",
+        "grp.free.pair-maps-out-of-z-and-z-squared"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.points.groups.proof"
+        ]
+      },
+      "note": "Clause 5."
+    },
+    {
+      "id": "S.n10.4.initial-separator",
+      "kind": "argument",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "If an initial object is a separator, the category has at most one arrow between any two objects.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.initial-separator",
+        "cat.order.thin"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.terminal.initial-separator.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.d45",
+      "kind": "definition",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "A generalized element of $X$ of shape $S$ is an arrow $S\\to X$.",
+      "status": "exact",
+      "atoms": [
+        "cat.points.generalised"
+      ]
+    },
+    {
+      "id": "S.t33",
+      "kind": "result",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "Parallel arrows are equal iff they agree on all generalized elements; test at $1_X$.",
+      "status": "exact",
+      "atoms": [
+        "cat.points.all-probes"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.points.all-probes.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n10.5.loops",
+      "kind": "remark",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "In Top a generalized element of circular shape is a loop, so the word element can mislead.",
+      "status": "exact",
+      "atoms": [
+        "cat.points.generalised"
+      ],
+      "note": "The third example and the warning."
+    },
+    {
+      "id": "S.n10.6.arrows-to-initial",
+      "kind": "question",
+      "pdf": [
+        107,
+        107
+      ],
+      "about": "Arrows into an initial object: none from elsewhere in Set, always one in Grp; find more examples.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.arrows-to-initial",
+        "x.cat.terminal.arrows-to-initial",
+        "cat.cancel.empty"
+      ],
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.terminal.arrows-to-initial"
+        ]
+      },
+      "print": {
+        "where": "claim",
+        "fault": "false",
+        "note": "The first example is false for preorders in general. If $a\\ne b$ with $a\\preccurlyeq b\\preccurlyeq a$ and $a$ a minimum, then $a$ is initial and receives an arrow from $b$. It holds for a partial order.",
+        "corrected": [
+          "cat.terminal.arrows-to-initial"
+        ]
+      },
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.terminal.arrows-to-initial.proof"
+        ]
+      }
+    }
+  ]
+}

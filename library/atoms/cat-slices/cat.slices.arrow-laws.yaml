@@ -1,0 +1,21 @@
+id: cat.slices.arrow-laws
+kind: statement
+cluster: cat-slices
+status: draft
+body: |-
+  **Theorem (commuting squares compose).** Let $C$ be a category, and let $C^{\to}$ have the data of [[cat.slices.arrow-category]].
+
+  1. For every arrow $f \colon X \to Y$ of $C$, $(f, 1_X, 1_Y, f)$ is a commuting square.
+  2. If $(f, j, k, g)$ and $(g, j', k', h)$ are commuting squares, then so is $(f, j' \circ j, k' \circ k, h)$.
+  3. With these identities and composites $C^{\to}$ is a category.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.slices.arrow-category
+annotations:
+  provenance:
+  - 'Written by Archē for #485.'
+requires:
+- atom: cat.slices.arrow-category
+  capability: read
+  reason: It gives the objects, the squares and the two rules.

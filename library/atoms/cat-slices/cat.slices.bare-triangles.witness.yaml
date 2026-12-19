@@ -1,0 +1,51 @@
+id: cat.slices.bare-triangles.witness
+kind: witness
+cluster: cat-slices
+status: draft
+body: |-
+  *The witness.* In the category of sets take $X = \lbrace \text{red}, \text{blue} \rbrace$ and $A = \lbrace 1 \rbrace$. Let $f, f' \colon A \to X$ be the functions with $f(1) = \text{red}$ and $f'(1) = \text{blue}$.
+
+  *Step 1: two objects.* The arrows $f$ and $f'$ are different, so they are different objects of the proposed category.
+
+  *Step 2: one identity.* By the proposed rule the identity of $f$ is $1_A$, and the identity of $f'$ is $1_A$ as well.
+
+  *Step 3: the conflict.* In a category different objects have different identity arrows ([[cat.iso.identity-unique]], part 2). The reason is short. The arrow $1_A$ would have the source $f$ and also the source $f'$, but an arrow has only one source. So the proposed data are not a category. $\blacksquare$
+
+  *How general this is.* Steps 1 to 3 use only that there are two different arrows $f, f' \colon A \to X$. If instead every object of $C$ has at most one arrow to $X$, then an arrow $j \colon A \to B$ has at most one pair of ends, since there is at most one $g \colon B \to X$. In that case the bare arrows do no harm. A terminal object $X$ is an example.
+
+  *With triangles.* The identities become $(f, 1_A, f)$ and $(f', 1_A, f')$. These are different triples.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.iso.identity-unique
+refutes: cat.slices.bare-triangles
+annotations:
+  provenance:
+  - 'Written by Archē for #485.'
+requires:
+- atom: cat.iso.identity-unique
+  capability: apply
+  reason: Part 2 says that different objects have different identity arrows.
+- atom: cat.products.arrows
+  capability: apply
+  reason: An arrow has one source, and here 1_A would have two.
+steps:
+- id: objects
+  output: Two different functions from one element to two colours are two objects.
+- id: identity
+  output: The proposed rule gives both objects the identity arrow 1_A.
+- id: conflict
+  output: Different objects of a category cannot share an identity arrow.
+  after:
+  - objects
+  - identity
+lean:
+  path: lean/Arche/Lessons/Category/SliceCategories.lean
+  declaration: Arche.Lessons.Category.SliceCategories.bare_triangles
+  scope: >-
+    The claim fails for the category of types in any one universe, with two colours and a one-element type.
+    Arr C is an arrow of C with its own two ends, and bare forgets the sides of a triangle. The proof is
+    bare_conflict, steps 1 to 3 in any category with two different arrows from A to X. It shows that no
+    choice of one source and one target for each bare arrow fits the data. whole_identities is the remark on
+    triangles, bare_harmless the paragraph on how general this is, and bare_targets the count of targets in
+    the refuted claim.

@@ -1,0 +1,38 @@
+id: cat.graphs.self-map
+kind: definition
+cluster: cat-graphs
+status: draft
+body: |-
+  **Definition (sets with a self-map).** A *set with a self-map* is a pair $(X, f)$ of a set $X$ and a function $f \colon X \to X$. No condition is put on $f$, and $X$ may be empty. A *map* from $(X, f)$ to $(Y, g)$ is a function $j \colon X \to Y$ with
+  $$j \circ f = g \circ j, \qquad \text{that is,} \qquad j(f(x)) = g(j(x)) \quad \text{for every } x \in X .$$
+
+  One can think of $f$ as the change of a system in one tick of a clock. Then the condition says that it makes no difference whether we wait one tick and then translate by $j$, or translate first and then wait.
+
+  Sets with a self-map and these maps form a concrete category, written $\mathsf{Set}^{\circlearrowright}$. We check the two conditions of [[cat.examples.concrete]]. The identity function of $X$ satisfies $1_X \circ f = f = f \circ 1_X$. If $j$ is a map from $(X, f)$ to $(Y, g)$ and $k$ is a map from $(Y, g)$ to $(Z, h)$, then
+  $$(k \circ j) \circ f = k \circ g \circ j = h \circ (k \circ j) .$$
+  This is [[cat.examples.operations]] for a single symbol with one place.
+
+  *Example.* Let $X = \lbrace 0, 1, 2, 3 \rbrace$ with $f(x) = x + 1$ modulo $4$, and $Y = \lbrace 0, 1 \rbrace$ with $g(y) = y + 1$ modulo $2$. Sending $x$ to its remainder modulo $2$ is a map from $(X, f)$ to $(Y, g)$. A constant function $j \colon X \to Y$ is not, since $j(f(x)) = j(x)$, while $g(j(x)) \ne j(x)$.
+
+  *Example in the other direction.* There is no map from $(Y, g)$ to $(X, f)$. Such a map $j$ would give $j(0) = j(g(g(0))) = f(f(j(0)))$, which is $j(0) + 2$ modulo $4$. But no element of $X$ stays in place when $2$ is added modulo $4$.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.examples.concrete
+- cat.examples.operations
+requires:
+- atom: cat.examples.concrete
+  capability: apply
+  reason: Maps that commute with the self-maps satisfy its two conditions.
+relations:
+- relation: illuminates
+  target: cat.recursion.sequence
+  reason: A sequence object in the category of sets is a set with a self-map and a chosen starting element.
+lean:
+  path: lean/Arche/Lessons/Category/SetsWithAction.lean
+  declaration: Arche.Lessons.Category.SetsWithAction.self_map
+  scope: >-
+    The two conditions for a concrete category, for any family of types with a self-map. The composite is
+    commutes_comp, with the written equalities. self_map_examples certifies both examples: the remainder
+    modulo 2 is a map, no constant function is, and there is no map back. The last part uses the written
+    argument.

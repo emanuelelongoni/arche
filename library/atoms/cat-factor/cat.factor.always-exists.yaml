@@ -1,0 +1,21 @@
+id: cat.factor.always-exists
+kind: refuted-claim
+cluster: cat-factor
+status: draft
+body: |-
+  **False: "in every category, every arrow has an epi-mono factorisation."**
+
+  *Why it is tempting.* It is true in the category of sets, where the image of a function lies between its source and its target ([[cat.factor.through-image]]).
+
+  *What is missing.* A category need not have an object that can play the part of the image, with the arrows that are needed.
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.factor.through-image
+annotations:
+  provenance:
+  - 'Written by Archē for #482.'
+requires:
+- atom: cat.factor.epi-mono
+  capability: read
+  reason: The claim is that such a factorisation always exists.

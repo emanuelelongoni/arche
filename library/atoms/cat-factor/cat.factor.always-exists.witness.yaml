@@ -1,0 +1,51 @@
+id: cat.factor.always-exists.witness
+kind: witness
+cluster: cat-factor
+status: draft
+body: |-
+  Take the monoid $\lbrace 1, 0 \rbrace$ with ordinary multiplication, and read it as a category with one object $\bullet$ ([[cat.group.monoid]]). There are two arrows $\bullet \to \bullet$, the identity arrow $1$ and the arrow $0$. Composition is multiplication. In particular $0 \circ 0 = 0$.
+
+  *Step 1: $0$ is not monic and not epic.* We have
+  $$0 \circ 0 = 0 = 0 \circ 1 \qquad \text{and} \qquad 0 \circ 0 = 0 = 1 \circ 0 ,$$
+  but $0 \neq 1$. So $0$ cannot be cancelled on either side.
+
+  *Step 2: try every factorisation.* Suppose that $0 = m \circ e$ with $e$ epic and $m$ monic. By step 1 neither is $0$, so both are $1$. But $1 \circ 1 = 1 \neq 0$.
+
+  So the arrow $0$ has no epi-mono factorisation. $\blacksquare$
+
+  The only object that a factorisation could go through is $\bullet$, and its only monic arrow is the identity arrow.
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.group.monoid
+refutes: cat.factor.always-exists
+annotations:
+  provenance:
+  - 'Written by Archē for #482.'
+requires:
+- atom: cat.group.monoid
+  capability: apply
+  reason: A monoid gives a category with one object, in which composition is the operation.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: The equation 0 ∘ 0 = 0 ∘ 1 shows that 0 is not monic.
+- atom: cat.cancel.epi
+  capability: apply
+  reason: The equation 0 ∘ 0 = 1 ∘ 0 shows that 0 is not epic.
+- atom: cat.factor.epi-mono
+  capability: apply
+  reason: Test every pair of arrows against the definition.
+steps:
+- id: no-cancelling
+  output: 0 is neither monic nor epic.
+- id: every-pair
+  output: The only candidates are m = e = 1, and their composite is 1.
+  after:
+  - no-cancelling
+lean:
+  path: lean/Arche/Lessons/Category/Factorisations.lean
+  declaration: Arche.Lessons.Category.Factorisations.noFactorisation
+  scope: The numbers 0 and 1 are the elements of ZMod 2 with its multiplication, and the category is the one of the
+    cited atom on monoids. zeroNotMonic and zeroNotEpic are step 1, zeroNoFactorisation is step 2. The last two
+    clauses say that the only monic arrow is the identity arrow, and that the refuted claim fails for categories
+    in the lowest universe.

@@ -1,0 +1,27 @@
+id: x.cat.group.one-object
+kind: problem
+cluster: cat-group
+status: draft
+body: |-
+  Let $(M, \ast, e)$ be a monoid, and let $\bullet$ be any object. Take $\bullet$ as the only object of a category and the elements of $M$ as arrows from $\bullet$ to $\bullet$, with $1_\bullet = e$.
+
+  (a) Define $a \circ b = a \ast b$. Check that the axioms of a category hold.
+
+  (b) Now define $a \circ b = b \ast a$ instead. Do the axioms still hold?
+source:
+  path: library/evidence/smith-build.md
+task:
+  level: 1
+  marking: judged
+  form: prove
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #481.'
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The arrows are the elements of a monoid.
+- atom: cat.products.arrows
+  capability: read
+  reason: These are the axioms to check.

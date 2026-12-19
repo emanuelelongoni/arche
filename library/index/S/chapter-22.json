@@ -1,0 +1,360 @@
+{
+  "edition": "S",
+  "chapter": "22",
+  "expected": {
+    "results": [
+      "98",
+      "99",
+      "100",
+      "101",
+      "102",
+      "99-star",
+      "103",
+      "104",
+      "105",
+      "106"
+    ],
+    "examples": [],
+    "definitions": [
+      "87",
+      "88",
+      "89",
+      "90"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.d87",
+      "kind": "definition",
+      "pdf": [
+        206,
+        206
+      ],
+      "about": "A category is finitely complete when every finite diagram has a limit; with all exponentials it is properly Cartesian closed.",
+      "status": "partial",
+      "atoms": [
+        "cat.pullback.cone",
+        "cat.receipts.meet-assumptions"
+      ],
+      "gap": "Limit cones over a diagram are defined, and an explanation uses the words \"finitely complete\". Neither finite completeness nor proper Cartesian closure is defined.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.t98",
+      "kind": "result",
+      "pdf": [
+        206,
+        209
+      ],
+      "about": "Binary products and equalisers give all pullbacks.",
+      "status": "exact",
+      "atoms": [
+        "cat.pullback.square"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.pullback.square.proof"
+        ]
+      },
+      "record": "S.p206-209.square"
+    },
+    {
+      "id": "S.n22.2.ternary",
+      "kind": "remark",
+      "pdf": [
+        209,
+        209
+      ],
+      "about": "The same proof works starting from the product of all three objects of the corner.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The variant with $X\\times Y\\times Z$, which is the pattern of the general proof.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t99",
+      "kind": "result",
+      "pdf": [
+        207,
+        212
+      ],
+      "about": "A terminal object, binary products and equalisers give all finite limits.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Only the corner case (Theorem 98) is held.",
+      "proof": {
+        "compare": "not-held"
+      },
+      "print": {
+        "where": "proof",
+        "fault": "misprint",
+        "note": "In stage (iii) of the plan the targets lose their primes: $p_j=q_j\\circ v$ with $p_j:P\\to D_j$ should read $p_l=q_j\\circ v$ for $d_j:D_k\\to D_l$, since $q_j$ goes to $D_j^\\prime=D_l$. Theorem 99* states it correctly."
+      }
+    },
+    {
+      "id": "S.t99-star",
+      "kind": "result",
+      "pdf": [
+        211,
+        212
+      ],
+      "about": "The limit of a finite diagram is the equaliser of two arrows from the product of its objects to the product of the targets of its arrows.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The construction, the two arrows, and the check that the equaliser gives a limit cone.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t100",
+      "kind": "result",
+      "pdf": [
+        207,
+        213
+      ],
+      "about": "A terminal object and all pullbacks give all equalisers.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The pullback of $\\langle f,g\\rangle$ along the diagonal of $Y$.",
+      "proof": {
+        "compare": "not-held"
+      },
+      "print": {
+        "where": "proof",
+        "fault": "misprint",
+        "note": "The proof cites Theorem 89 for the existence of $Y\\times Y$. That theorem assumes products; Theorem 90 is the one that supplies them."
+      }
+    },
+    {
+      "id": "S.t101",
+      "kind": "result",
+      "pdf": [
+        207,
+        212
+      ],
+      "about": "A terminal object and all pullbacks give all finite limits.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Follows from Theorems 90, 99 and 100, none of which is held.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t102",
+      "kind": "result",
+      "pdf": [
+        207,
+        207
+      ],
+      "about": "Set, FinSet, Mon, Grp, Ab, Ring and Top are finitely complete.",
+      "status": "partial",
+      "atoms": [
+        "cat.pullback.book",
+        "cat.forks.equaliser",
+        "cat.pullback.group",
+        "top.limits.pullback.factor",
+        "cat.cancel.singleton"
+      ],
+      "gap": "Products and pullbacks in Grp and Top, and pullbacks, equalisers and terminal objects in Set, are held. Finite completeness is stated for none of the seven categories. Mon and Ring have no equalisers or general products, and FinSet has only that products of finite sets are finite.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.n22.1.incomplete",
+      "kind": "example",
+      "pdf": [
+        207,
+        207
+      ],
+      "about": "A poset may lack products and so fail to be finitely complete.",
+      "status": "partial",
+      "atoms": [
+        "x.cat.order.poset-limit",
+        "grp.order.false-meets-suffice",
+        "grp.order.false-nonempty-infima-suffice"
+      ],
+      "gap": "Limits in a poset are identified with greatest lower bounds and posets without some bounds are held. The conclusion about completeness of the category is not drawn.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.d88",
+      "kind": "definition",
+      "pdf": [
+        214,
+        214
+      ],
+      "about": "A diagram is small when its objects and arrows are each indexed by a set.",
+      "status": "partial",
+      "atoms": [
+        "cat.size.small",
+        "x.cat.order.poset-limit"
+      ],
+      "gap": "Smallness of a collection is defined and a small indexing category is used in one problem. Small diagrams are not defined.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.d89",
+      "kind": "definition",
+      "pdf": [
+        214,
+        214
+      ],
+      "about": "A category is complete when every small diagram has a limit.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The definition.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.t103",
+      "kind": "result",
+      "pdf": [
+        214,
+        214
+      ],
+      "about": "Small products and equalisers give all small limits.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The infinite version of Theorem 99.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t104",
+      "kind": "result",
+      "pdf": [
+        214,
+        214
+      ],
+      "about": "Set, Mon, Grp, Ab, Ring and Top are complete.",
+      "status": "partial",
+      "atoms": [
+        "grp.products.product-universal-property-family",
+        "grp.products.infinite-direct-product",
+        "cat.forks.equaliser"
+      ],
+      "gap": "The universal property of arbitrary products is stated for groups (grp.products.product-universal-property-family) and Set has equalisers. Arbitrary products for Set, Mon, Ring and Top are not stated as universal properties, and no completeness statement is made.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.n22.5.finset",
+      "kind": "example",
+      "pdf": [
+        214,
+        214
+      ],
+      "about": "FinSet is finitely complete but not complete.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "An infinite family of two-element sets with no product in FinSet.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.d90",
+      "kind": "definition",
+      "pdf": [
+        214,
+        214
+      ],
+      "about": "Finitely cocomplete and cocomplete categories have colimits of all finite, respectively all small, diagrams.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Both definitions. Colimits are defined in cat.cofinal.colimit only for diagrams indexed by a poset, so general diagrams are needed first.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.t105",
+      "kind": "result",
+      "pdf": [
+        215,
+        215
+      ],
+      "about": "An initial object, binary coproducts and coequalisers give all finite colimits; small coproducts and coequalisers give all small ones.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The dual of Theorems 99 and 103.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t106",
+      "kind": "result",
+      "pdf": [
+        215,
+        215
+      ],
+      "about": "Set, Mon, Grp, Ab, Ring and Top are cocomplete.",
+      "status": "partial",
+      "atoms": [
+        "cat.forks.coequaliser",
+        "grp.free.free-product",
+        "grp.products.coproduct-of-abelian-groups",
+        "top.limits.coproduct",
+        "top.limits.pushout.factor"
+      ],
+      "gap": "Held: coequalisers in Set, binary coproducts and pushouts in Top, free products of groups, direct sums as coproducts of abelian groups. Missing: coequalisers in Grp and Ab, everything for Mon and Ring, and any statement of cocompleteness.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.n22.6.poset",
+      "kind": "example",
+      "pdf": [
+        215,
+        215
+      ],
+      "about": "A poset with a greatest element and binary meets has all finite limits but may lack finite colimits.",
+      "status": "partial",
+      "atoms": [
+        "x.cat.order.poset-limit",
+        "grp.order.false-nonempty-infima-suffice.witness",
+        "grp.order.finite-lattice-is-complete"
+      ],
+      "gap": "The order theory and the reading of limits as bounds are held. For the converse half, $\\mathbb N$ in a witness has all finite suprema and no greatest element. No atom turns either example into a statement about finite limits and colimits of a category.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.n22.0.not-limits",
+      "kind": "remark",
+      "pdf": [
+        206,
+        206
+      ],
+      "about": "Exponentials and subobjects are not given as limits or colimits of a diagram in the category.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The caution, which keeps exponentials and classifiers separate from completeness.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    }
+  ]
+}

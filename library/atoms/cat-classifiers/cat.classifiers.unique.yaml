@@ -1,0 +1,27 @@
+id: cat.classifiers.unique
+kind: statement
+cluster: cat-classifiers
+status: draft
+body: |-
+  **Theorem (a subobject classifier is unique up to one isomorphism).** Let $C$ be a category, and let $\top \colon 1 \to \Omega$ be a subobject classifier of $C$.
+
+  1. Let $\top' \colon 1' \to \Omega'$ be another subobject classifier, with a terminal object $1'$ that may be different from $1$. Let $t \colon 1 \to 1'$ be the only arrow. Then there is exactly one isomorphism $j \colon \Omega \to \Omega'$ with
+     $$j \circ \top = \top' \circ t .$$
+     It is the characteristic arrow of the subobject $(1, \top)$ of $\Omega$ for the second classifier. So $\Omega \cong \Omega'$.
+  2. Let $j \colon \Omega \to \Omega'$ be any isomorphism, to any object. Then $\Omega'$ with $j \circ \top$ is a subobject classifier too. The characteristic arrow of a monic $s$ for it is $j \circ \chi_s$.
+  3. Let $u \colon 1 \to \Omega$ be an arrow. Then $\Omega$ with $u$ is a subobject classifier if and only if $u = j \circ \top$ for some isomorphism $j \colon \Omega \to \Omega$.
+
+  Clause 3 tells how far the choice of *true* is free when $\Omega$ is fixed. *In sets* every one of the two members of $\lbrace \mathsf{yes}, \mathsf{no} \rbrace$ can serve as true, because the function that exchanges them is an isomorphism. If $\mathsf{no}$ is chosen, the characteristic function of a subset has the value $\mathsf{no}$ on the subset and $\mathsf{yes}$ outside.
+source:
+  path: library/evidence/smith-classifiers.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #520.'
+requires:
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: It is about two classifiers of one category.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The comparing arrow is an isomorphism.

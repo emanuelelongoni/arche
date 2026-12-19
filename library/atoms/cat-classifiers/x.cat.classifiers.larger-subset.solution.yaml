@@ -1,0 +1,42 @@
+id: x.cat.classifiers.larger-subset.solution
+kind: solution
+cluster: cat-classifiers
+status: draft
+body: |-
+  *Idea.* To commute, the square only needs $\mathsf{yes}$ on all of $S$. To be a pullback, it must also send every other member of $X$ to $\mathsf{no}$.
+
+  *(a)* Let $d \in S$. The way through $X$ gives $\chi_{S'}(s(d)) = \chi_{S'}(d) = \mathsf{yes}$, because $d \in S \subseteq S'$. The way through $\lbrace \ast \rbrace$ gives $\top(\ast) = \mathsf{yes}$.
+
+  *(b)* Let $T = \lbrace \ast \rbrace$, let $a \colon T \to X$ have the value $x$, and let $b \colon T \to \lbrace \ast \rbrace$ be the only function. Then $\chi_{S'}(a(\ast)) = \chi_{S'}(x) = \mathsf{yes} = \top(b(\ast))$. So $a$ and $b$ form a commuting square over $\chi_{S'}$ and $\top$. If the square in (a) were a pullback, there would be a function $u \colon T \to S$ with $s \circ u = a$. Then $u(\ast) = x$ would be a member of $S$, and it is not. So the square is not a pullback. The set $S$ is too small: it misses a member on which $\chi_{S'}$ says $\mathsf{yes}$.
+
+  *(c)* The square commutes exactly when $\chi_A(d) = \mathsf{yes}$ for every $d \in S$, that is, when $S \subseteq A$. If $A = S$, the square is a pullback ([[cat.cues.classifier]]). If $S \subseteq A$ and $A \ne S$, it is not a pullback, by (b) with $S' = A$. So among the functions that make the square commute, the characteristic function of $S$ is the one with the fewest values $\mathsf{yes}$. $\blacksquare$
+
+  *The empty subset.* For $S = \varnothing$ every function $X \to \Omega$ gives a commuting square, because there is nothing to check. Only the function with constant value $\mathsf{no}$ gives a pullback.
+
+  *In every category with a classifier* the same holds with subobjects in place of subsets. This follows from clauses 1 and 2 of [[cat.classifiers.matching]].
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.matching
+- cat.cues.classifier
+solves: x.cat.classifiers.larger-subset
+annotations:
+  provenance:
+  - 'Written by Archē for #520.'
+requires:
+- atom: cat.cues.classifier
+  capability: apply
+  reason: The characteristic function of S gives a pullback.
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Test the square with a one-element set.
+steps:
+- id: commute
+  output: The square commutes because S′ contains S.
+- id: probe
+  output: A one-element set that picks x has no factor through S.
+- id: both
+  output: Commuting means S ⊆ A, and a pullback means S = A.
+  after:
+  - commute
+  - probe

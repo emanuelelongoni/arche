@@ -1,0 +1,41 @@
+id: cat.classifiers.monic-category
+kind: definition
+cluster: cat-classifiers
+status: draft
+body: |-
+  **Definition (the category of monic arrows and pullback squares).** Let $C$ be a category. The category $\mathsf{Monic}(C)$ has the following data.
+
+  - The objects are the monic arrows of $C$.
+  - An arrow from $m \colon X \to Y$ to $m' \colon X' \to Y'$ is a pair $(a, b)$ of arrows $a \colon X \to X'$ and $b \colon Y \to Y'$ of $C$ such that $X$ with the legs $m$ and $a$ is a pullback of $b$ and $m'$. The ends $m$ and $m'$ belong to the arrow.
+    $$\begin{array}{ccc}
+    X & \xrightarrow{\;a\;} & X' \\
+    {\scriptstyle m}\downarrow & & \downarrow{\scriptstyle m'} \\
+    Y & \xrightarrow[\;b\;]{} & Y'
+    \end{array}$$
+  - Identities and composites are formed for $a$ and for $b$ separately.
+
+  A pullback square commutes. So the arrows are some of the arrows of the arrow category $C^{\to}$ ([[cat.slices.arrow-category]]). That identities and composites are again pullback squares is shown in [[cat.classifiers.terminal-monic]].
+
+  *Example.* In the category of sets let $m$ and $m'$ be the inclusions of subsets $X \subseteq Y$ and $X' \subseteq Y'$. A function $b \colon Y \to Y'$ belongs to an arrow $m \to m'$ exactly when, for all $y \in Y$,
+  $$y \in X \iff b(y) \in X'$$
+  ([[cat.cues.square]]). In the arrow category the implication from left to right would be enough.
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.terminal-monic
+- cat.cues.square
+- cat.slices.arrow-category
+annotations:
+  provenance:
+  - 'Written by Archē for #520.'
+requires:
+- atom: cat.cancel.mono
+  capability: read
+  reason: The objects are monic arrows.
+- atom: cat.pullback.corner
+  capability: read
+  reason: The arrows are pullback squares.
+relations:
+- relation: contrasts-with
+  target: cat.slices.arrow-category
+  reason: There every arrow is an object and every commuting square is an arrow.

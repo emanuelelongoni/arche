@@ -1,0 +1,28 @@
+id: cat.classifiers.terminal-source
+kind: statement
+cluster: cat-classifiers
+status: draft
+body: |-
+  **Theorem (the source of a generic monic is terminal).** Let $Z$ and $\Omega$ be objects of a category $C$ and let $\top \colon Z \to \Omega$ be monic. Suppose that for every monic $s \colon S \to X$ there is exactly one arrow $\chi \colon X \to \Omega$ with the following property: there is an arrow $g \colon S \to Z$ such that $S$ with the legs $s$ and $g$ is a pullback of $\chi$ and $\top$.
+
+  Then $Z$ is a terminal object of $C$, and $(\Omega, \top)$ is a subobject classifier of $C$.
+
+  So in the definition of a subobject classifier the terminal object need not be mentioned. It is enough to ask for one monic arrow of which every monic is a pullback in exactly one way. Nothing was said beforehand about $Z$, not even that $C$ has a terminal object.
+
+  *In sets*, let $Z$ have two members and let $\top \colon Z \to \Omega$ be injective. Then the condition fails already for the identity of $\lbrace \ast \rbrace$. Each of the two values of $\top$ gives an arrow $\lbrace \ast \rbrace \to \Omega$ that has the property.
+source:
+  path: library/evidence/smith-classifiers.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #520.'
+requires:
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: It defines subobject classifiers.
+- atom: cat.pullback.corner
+  capability: read
+  reason: The hypothesis is about pullbacks.
+- atom: cat.cancel.mono
+  capability: read
+  reason: The arrow ⊤ and the arrows s are monic.

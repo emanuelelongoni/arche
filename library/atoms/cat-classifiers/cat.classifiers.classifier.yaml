@@ -1,0 +1,49 @@
+id: cat.classifiers.classifier
+kind: definition
+cluster: cat-classifiers
+status: draft
+body: |-
+  **Definition (subobject classifier).** Let $C$ be a category with a terminal object $1$. For an object $T$ let $!_T \colon T \to 1$ be the only arrow. For a fixed arrow $\top \colon 1 \to \Omega$ we write
+  $$\top_T = \top \circ {!_T} \colon T \to \Omega .$$
+
+  A *subobject classifier* of $C$ is an object $\Omega$ with an arrow $\top \colon 1 \to \Omega$ such that, for every monic arrow $s \colon S \to X$, there is exactly one arrow $\chi \colon X \to \Omega$ for which $S$ with the legs $s$ and $!_S$ is a pullback of $\chi$ and $\top$:
+  $$\begin{array}{ccc}
+  S & \xrightarrow{\;!_S\;} & 1 \\
+  {\scriptstyle s}\downarrow & & \downarrow{\scriptstyle \top} \\
+  X & \xrightarrow[\;\chi\;]{} & \Omega
+  \end{array}$$
+  This arrow is written $\chi_s$ and is called the *characteristic arrow* of $s$. The object $\Omega$ is called a *truth-value object*. The arrow $\top$ is read as *true*, and $\top_T$ as *true everywhere on $T$*.
+
+  *Example.* In the category of sets take $\Omega = \lbrace \mathsf{yes}, \mathsf{no} \rbrace$, and let $\top$ select $\mathsf{yes}$. The characteristic arrow of an injective function $s$ has the value $\mathsf{yes}$ exactly on the image of $s$ ([[cat.cues.classifier]]).
+
+  *The characteristic arrow belongs to $s$, not to $S$.* Let $S = \lbrace \ast \rbrace$ and $X = \lbrace 0, 1 \rbrace$. The function with value $0$ and the function with value $1$ are two monic arrows $S \to X$. The first has the characteristic function $0 \mapsto \mathsf{yes}$, $1 \mapsto \mathsf{no}$, and the second has $0 \mapsto \mathsf{no}$, $1 \mapsto \mathsf{yes}$. Which subobjects have the same characteristic arrow is answered in [[cat.classifiers.matching]].
+
+  *Pullbacks.* The definition demands certain pullbacks, those of $\top$ along the characteristic arrows. Smith asks in addition that every corner in $C$ has a pullback. We leave this condition out and name it where a result needs it.
+
+  *Both data count.* The same object $\Omega$ can be a classifier with several arrows $\top$ ([[cat.classifiers.unique]]).
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.matching
+- cat.classifiers.unique
+- cat.cues.classifier
+annotations:
+  provenance:
+  - 'Written by Archē for #520.'
+requires:
+- atom: cat.subobjects.subobject
+  capability: read
+  reason: The definition is about every monic arrow into every object.
+- atom: cat.pullback.corner
+  capability: read
+  reason: The square has to be a pullback.
+- atom: cat.cancel.initial
+  capability: read
+  reason: It defines terminal objects.
+relations:
+- relation: generalises
+  target: cat.cues.classifier
+  reason: That theorem says that the set {yes, no} is a subobject classifier of the category of sets.
+- relation: same-idea-as
+  target: cat.receipts.rest.claim
+  reason: The same definition is spelled out there as one of the hypotheses.

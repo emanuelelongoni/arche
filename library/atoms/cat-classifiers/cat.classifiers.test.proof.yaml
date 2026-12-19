@@ -1,0 +1,51 @@
+id: cat.classifiers.test.proof
+kind: proof
+cluster: cat-classifiers
+status: draft
+body: |-
+  *Idea.* There is only one arrow from $T$ to $1$. So a commuting square over $\chi$ and $\top$ is nothing more than an arrow $a \colon T \to X$ with $\chi \circ a = \top_T$. We use two small equations. For $u \colon T \to S$ we have $!_S \circ u = {!_T}$, and for $a \colon T \to X$ we have
+  $$\top_X \circ a = \top \circ {!_X} \circ a = \top \circ {!_T} = \top_T .$$
+
+  *Step 1: from 1 to 2.* Let $\chi \circ a = \top_T = \top \circ {!_T}$. Then $a$ and $!_T$ form a commuting square over the corner, and the pullback gives $u \colon T \to S$ with $s \circ u = a$. Conversely, let $a = s \circ u$. The square in 1 commutes, so
+  $$\chi \circ a = \chi \circ s \circ u = \top \circ {!_S} \circ u = \top \circ {!_T} = \top_T .$$
+
+  *Step 2: from 2 to 3.* The arrow $s = s \circ 1_S$ factors through $s$. So $\chi \circ s = \top_S = \top_X \circ s$ by 2. Now let $a \colon T \to X$ satisfy $\chi \circ a = \top_X \circ a$. The right side is $\top_T$. So $a = s \circ u$ for some $u$, again by 2. There is only one such $u$, because $s$ is monic. Hence $s$ is an equaliser.
+
+  *Step 3: from 3 to 1.* We have $\chi \circ s = \top_X \circ s = \top_S = \top \circ {!_S}$, so the square commutes. Let $a \colon T \to X$ and $b \colon T \to 1$ satisfy $\chi \circ a = \top \circ b$. Here $b = {!_T}$, and therefore $\chi \circ a = \top_T = \top_X \circ a$. This is the decisive step: the condition on the square is the condition on a fork. So there is exactly one $u$ with $s \circ u = a$. The second condition $!_S \circ u = b$ holds for every $u$, since both sides go to $1$. Hence the square is a pullback.
+
+  *Step 4: the last sentence.* If $(\Omega, \top)$ is a subobject classifier, then by definition exactly one arrow $\chi$ satisfies 1, and it is called $\chi_s$. $\blacksquare$
+
+  *Where the hypothesis on $s$ is used.* Only in step 2. An arrow that satisfies 1 or 3 is an equaliser, so it is monic anyway ([[cat.pullback.cancel]]).
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.pullback.cancel
+proves: cat.classifiers.test
+annotations:
+  provenance:
+  - 'Written by Archē for #520.'
+requires:
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Compare the commuting squares over the corner with arrows into X.
+- atom: cat.forks.fork
+  capability: apply
+  reason: Check the two demands on an equaliser.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: The factor through s is unique.
+relations:
+- relation: generalises
+  target: cat.cues.classifier.proof-equaliser
+  reason: Step 4 there passes between the pullback and the equaliser in the category of sets.
+steps:
+- id: members
+  output: A pullback tells which arrows factor through s.
+- id: fork
+  output: The membership condition makes s an equaliser.
+  after:
+  - members
+- id: square
+  output: An equaliser of χ and true is a pullback, because the leg to 1 is forced.
+  after:
+  - fork

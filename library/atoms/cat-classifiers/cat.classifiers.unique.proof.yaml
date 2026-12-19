@@ -1,0 +1,61 @@
+id: cat.classifiers.unique.proof
+kind: proof
+cluster: cat-classifiers
+status: draft
+body: |-
+  *Idea.* The arrow $\top$ starts at a terminal object, so it is monic and is itself a subobject, of $\Omega$. Let each classifier classify the arrow *true* of the other one.
+
+  *Step 1: two arrows.* Both $\top$ and $\top'$ are monic ([[cat.terminal.monic]]). Let $j \colon \Omega \to \Omega'$ be the characteristic arrow of $\top$ for $(\Omega', \top')$. Let $k \colon \Omega' \to \Omega$ be the characteristic arrow of $\top'$ for $(\Omega, \top)$. So $\top$ is a pullback of $\top'$ along $j$, and $\top'$ is a pullback of $\top$ along $k$. That the first square commutes is the equation $j \circ \top = \top' \circ t$.
+
+  *Step 2: $j$ and $k$ are inverse to each other.* Put the two pullback squares side by side. By the pullback lemma ([[cat.pullback-laws.pasting]], part 1) $\top$ is a pullback of $\top$ along $k \circ j$. It is also a pullback of $\top$ along $1_\Omega$, because pulling back along an identity changes nothing ([[cat.pullback-laws.isomorphism]], with the two sides of the corner exchanged). Both $k \circ j$ and $1_\Omega$ are therefore characteristic arrows of the subobject $\top$ for the same classifier. There is only one, so $k \circ j = 1_\Omega$. This is the decisive step. With the roles exchanged we get $j \circ k = 1_{\Omega'}$.
+
+  *Step 3: carrying a classifier along an isomorphism.* Let $j \colon \Omega \to \Omega'$ be any isomorphism, let $s \colon S \to X$ be monic and $\chi \colon X \to \Omega$ any arrow. For every $a \colon T \to X$,
+  $$(j \circ \chi) \circ a = (j \circ \top) \circ {!_T} \iff \chi \circ a = \top \circ {!_T} ,$$
+  since $j$ can be cancelled. So by [[cat.classifiers.test]], $j \circ \chi$ classifies $s$ with respect to $j \circ \top$ exactly when $\chi$ classifies $s$ with respect to $\top$. That happens for $\chi = \chi_s$ only. Every arrow $\psi \colon X \to \Omega'$ has the form $j \circ \chi$, with $\chi = j^{-1} \circ \psi$. Hence $j \circ \chi_s$ is the only arrow that classifies $s$ with respect to $j \circ \top$. This proves clause 2.
+
+  *Step 4: only one isomorphism.* Let $i \colon \Omega \to \Omega'$ be an isomorphism with $i \circ \top = \top' \circ t$. By clause 2, $(\Omega', i \circ \top)$ is a classifier. For it the characteristic arrow of $\top$ is $i \circ \chi_\top = i \circ 1_\Omega = i$. So $\top$ is a pullback of $i \circ \top$ along $i$. Since $i \circ \top = \top' \circ t$ and $t$ is an isomorphism, $\top$ is also a pullback of $\top'$ along $i$: for every $a$, the equation $i \circ a = (i \circ \top) \circ {!_T}$ says the same as $i \circ a = \top' \circ {!'_T}$, where $!'_T = t \circ {!_T}$ is the arrow $T \to 1'$. So $i$ is the characteristic arrow of $\top$ for $(\Omega', \top')$, that is, $i = j$. This completes clause 1.
+
+  *Step 5: the choice of true.* If $(\Omega, u)$ is a classifier, apply clause 1 to $\top$ and $u$. Here $1' = 1$ and $t = 1_1$, so there is an isomorphism $j \colon \Omega \to \Omega$ with $j \circ \top = u$. Conversely, $(\Omega, j \circ \top)$ is a classifier by clause 2. $\blacksquare$
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.test
+- cat.pullback-laws.isomorphism
+- cat.pullback-laws.pasting
+- cat.terminal.monic
+proves: cat.classifiers.unique
+annotations:
+  provenance:
+  - 'Written by Archē for #520.'
+requires:
+- atom: cat.classifiers.test
+  capability: apply
+  reason: Compare classifying by true with classifying by its copy.
+- atom: cat.terminal.monic
+  capability: apply
+  reason: The arrow true is a subobject.
+- atom: cat.pullback-laws.pasting
+  capability: apply
+  reason: Two pullback squares side by side form a pullback.
+- atom: cat.pullback-laws.isomorphism
+  capability: apply
+  reason: An identity arrow below leaves the square a pullback.
+steps:
+- id: two
+  output: Each classifier classifies the arrow true of the other.
+- id: inverse
+  output: The composites classify true itself, so they are identities.
+  after:
+  - two
+- id: carry
+  output: An isomorphism carries a classifier along.
+- id: one
+  output: An isomorphism that respects true is a characteristic arrow of true.
+  after:
+  - two
+  - carry
+- id: choice
+  output: The arrows that can serve as true are the images of one of them.
+  after:
+  - one
+  - carry

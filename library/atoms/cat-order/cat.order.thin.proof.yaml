@@ -51,3 +51,13 @@ steps:
   output: The pair of source and target determines an arrow, so a set of objects gives a set of arrows.
   after:
   - ends
+lean:
+  path: lean/Arche/Lessons/Category/Thin.lean
+  declaration: Arche.Lessons.Category.Thin.thin_and_converse
+  scope: All three parts for an arbitrary relation, and the converse for any family of arrows carrying identities
+    and associative composites. The category of part 1 comes with its identities and composites as stated.
+    identity is step 1 and assumes only reflexivity, composite is step 2 and assumes only transitivity, ends
+    is step 3, laws and thinCat are step 4, converse and exists_arrow are step 5, and pair_injective is step
+    6. laws holds for every relation and every choice of identities and composites. Objects form a type in
+    an arbitrary universe and arrows a type in the lowest one, which models the size paragraph. Smith’s plurals
+    are not formalised.

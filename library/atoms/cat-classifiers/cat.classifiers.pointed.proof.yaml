@@ -1,0 +1,58 @@
+id: cat.classifiers.pointed.proof
+kind: proof
+cluster: cat-classifiers
+status: draft
+body: |-
+  *Idea.* An element of $X$ is an arrow from a pointed set with two elements. With this test object the argument for sets goes through.
+
+  *Step 1: elements as arrows.* Let $F = (\lbrace b, t \rbrace, b)$ with $t \ne b$. For each $x \in X$ there is exactly one pointed map $\hat{x} \colon F \to (X, x_0)$ with $\hat{x}(t) = x$. Let $m$ be monic and $m(x) = m(y)$. Then $m \circ \hat{x} = m \circ \hat{y}$, so $\hat{x} = \hat{y}$ and $x = y$. Hence $m$ is injective. The converse is [[cat.cancel.by-underlying-function]].
+
+  *Step 2: pullbacks.* Let $f \colon (X, x_0) \to (Z, z_0)$ and $g \colon (Y, y_0) \to (Z, z_0)$ be pointed maps. In sets the matching pairs form a pullback $E$ ([[cat.pullback.book]]). The pair $(x_0, y_0)$ matches, because both entries go to $z_0$. Take it as base point. The projections are pointed. For pointed maps $a$ and $b$ with $f \circ a = g \circ b$ the only function $w \mapsto (a(w), b(w))$ sends the base point to $(x_0, y_0)$. So it is pointed, and $E$ is a pullback.
+
+  *Step 3: the characteristic function works.* Let $s$ be monic, hence injective, and let $\chi_s$ be $\mathsf{yes}$ exactly on the image of $s$. It is pointed, since $x_0 = s(s_0)$ is in the image. We use the test of [[cat.classifiers.test]]. Let $a \colon (T, t_0) \to (X, x_0)$ be a pointed map. Then $\chi_s \circ a = \top_T$ says that every value of $a$ lies in the image of $s$. Equivalently, $a = s \circ u$ for some function $u \colon T \to S$. And $u$ is pointed, because $s(u(t_0)) = a(t_0) = x_0 = s(s_0)$ and $s$ is injective. So the square is a pullback.
+
+  *Step 4: no other arrow works.* Let $\chi \colon (X, x_0) \to \Omega$ be a pointed map whose square with $s$ is a pullback. Apply the test to $a = \hat{x}$. Since $\chi$ and $\hat{x}$ are pointed, $\chi \circ \hat{x} = \top_F$ says only that $\chi(x) = \mathsf{yes}$. The map $\hat{x}$ factors through $s$ if and only if $x$ lies in the image of $s$. So $\chi$ is $\mathsf{yes}$ exactly on the image of $s$, and $\chi = \chi_s$. This proves clause 3.
+
+  *Step 5: points.* A pointed map from $(\lbrace \ast \rbrace, \ast)$ to $\Omega$ sends $\ast$ to the base point $\mathsf{yes}$. So $\top$ is the only point of $\Omega$. The pointed set with one element is initial and terminal ([[cat.terminal.null]]). So $0 \to 1$ is an isomorphism, in particular monic, and $\bot$ is defined. It is a point of $\Omega$, hence $\bot = \top$. The two pointed maps $\hat{b}, \hat{t} \colon F \to F$ are different, so the category is not degenerate. $\blacksquare$
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.cancel.by-underlying-function
+- cat.classifiers.test
+- cat.pullback.book
+- cat.terminal.null
+proves: cat.classifiers.pointed
+annotations:
+  provenance:
+  - 'Written by Archē for #522.'
+requires:
+- atom: cat.classifiers.test
+  capability: apply
+  reason: Check the pullback squares by one membership condition.
+- atom: cat.pullback.book
+  capability: apply
+  reason: Pullbacks of sets are sets of matching pairs.
+- atom: cat.cancel.by-underlying-function
+  capability: apply
+  reason: Injective arrows are monic.
+- atom: cat.terminal.null
+  capability: apply
+  reason: The pointed set with one element is initial and terminal.
+- atom: cat.closed.degenerate
+  capability: apply
+  reason: A degenerate category has only one arrow between any two objects.
+steps:
+- id: elements
+  output: A pointed set with one further element makes monic arrows injective.
+- id: pullbacks
+  output: Matching pairs, with the pair of base points.
+- id: works
+  output: The characteristic function is pointed and passes the test.
+  after:
+  - elements
+- id: only
+  output: The element t fixes every value.
+  after:
+  - elements
+- id: point
+  output: Every pointed map from one element hits the base point.

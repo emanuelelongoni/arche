@@ -1,0 +1,42 @@
+id: cat.classifiers.idempotents
+kind: statement
+cluster: cat-classifiers
+status: draft
+body: |-
+  **Theorem (the subobject classifier of sets with an idempotent).** Let $\mathsf{M}_2$ be the category of sets with an idempotent ([[cat.graphs.idempotent-set]]).
+
+  1. An arrow of $\mathsf{M}_2$ is monic if and only if it is injective.
+  2. Every corner in $\mathsf{M}_2$ has a pullback.
+
+  Let $\Psi = \lbrace \mathsf{now}, \mathsf{next}, \mathsf{never} \rbrace$ with the function $\psi$ given by
+  $$\psi(\mathsf{now}) = \mathsf{now}, \qquad \psi(\mathsf{next}) = \mathsf{now}, \qquad \psi(\mathsf{never}) = \mathsf{never} .$$
+  It is idempotent. Let $1 = (\lbrace \ast \rbrace, 1_{\lbrace \ast \rbrace})$, and let $\top \colon 1 \to (\Psi, \psi)$ select $\mathsf{now}$.
+
+  3. $(\Psi, \psi)$ with $\top$ is a subobject classifier of $\mathsf{M}_2$. Let $s \colon (S, d) \to (X, e)$ be monic, with image $J \subseteq X$. Then
+     $$\chi_s(x) = \begin{cases} \mathsf{now} & \text{if } x \in J, \\ \mathsf{next} & \text{if } x \notin J \text{ and } e(x) \in J, \\ \mathsf{never} & \text{if } e(x) \notin J . \end{cases}$$
+  4. The set $\Psi$ has three elements, but the object $(\Psi, \psi)$ has only two points. They are $\top$ and $\bot$, where $\bot$ selects $\mathsf{never}$.
+  5. No arrow $1 \to (\Psi, \psi)$ other than $\top$ can serve as *true* on this object.
+
+  *How to read the three values.* Think of $e$ as one step. An element of $X$ is in $J$ now, or it gets there with the next step, or it never does, because after one step nothing moves any more. If $e(x) \notin J$, then $x \notin J$, because $e$ maps $J$ into itself. So the three cases exclude each other and cover everything.
+
+  *Elements and points.* The element $\mathsf{next}$ is not fixed by $\psi$, so it is not the value of an arrow from $1$. The points of an object do not show all of its elements.
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.graphs.idempotent-set
+annotations:
+  provenance:
+  - 'Written by Archē for #522.'
+requires:
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: It defines subobject classifiers.
+- atom: cat.graphs.idempotent-set
+  capability: read
+  reason: It defines the category.
+- atom: cat.ends-examples.structured-sets
+  capability: read
+  reason: A set with one element is terminal.
+- atom: cat.classifiers.false
+  capability: read
+  reason: It defines ⊥.

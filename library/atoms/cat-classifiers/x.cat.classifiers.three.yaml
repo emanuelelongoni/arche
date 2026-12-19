@@ -1,0 +1,40 @@
+id: x.cat.classifiers.three
+kind: problem
+cluster: cat-classifiers
+status: draft
+body: |-
+  (a) *Pairs of sets.* Let $\Omega = \lbrace \mathsf{yes}, \mathsf{no} \rbrace$, let $1$ be a set with one member and let $\top \colon 1 \to \Omega$ select $\mathsf{yes}$. Show that $(\Omega, \Omega)$ with $(\top, \top)$ is a subobject classifier of $\mathbf{Set}^2$. Then let $X = (\lbrace 1, 2, 3 \rbrace, \lbrace a, b \rbrace)$, and let $S = (\lbrace 1, 3 \rbrace, \varnothing)$ with the inclusions. Find $\chi_s$. Which subobjects of the terminal object belong to the four points of $(\Omega, \Omega)$?
+
+  (b) *Graphs.* Let $X$ have the vertices $1, 2, 3$ and the edges
+  $$c \colon 1 \to 2, \quad d \colon 2 \to 1, \quad e \colon 2 \to 3, \quad f \colon 3 \to 1, \quad l \colon 3 \to 3 .$$
+  Let $S$ be the subgraph with the vertices $1, 2$ and the edge $c$. Find the characteristic arrow of its inclusion. Which edges of $X$ could be added to $S$ without adding a vertex?
+
+  (c) *Sets with an idempotent.* Let $X = \lbrace 1, 2, 3, 4, 5 \rbrace$ with $e(1) = e(2) = e(5) = 1$ and $e(3) = e(4) = 3$. Show that $J = \lbrace 1, 5 \rbrace$ with its inclusion is a subobject, and find its characteristic arrow. Suppose that someone changes the value at $2$ to $\mathsf{never}$. Why is the result not an arrow of the category?
+
+  (d) In which of the three categories is every point of the truth-value object equal to $\top$ or $\bot$? Does the truth-value object have exactly two elements there?
+source:
+  path: library/evidence/smith-classifiers.md
+references: []
+task:
+  level: 2
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #522.'
+requires:
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: The question asks for characteristic arrows.
+- atom: cat.build.product
+  capability: read
+  reason: It defines pairs of sets and pairs of functions.
+- atom: cat.graphs.multigraph
+  capability: read
+  reason: It defines graphs.
+- atom: cat.graphs.idempotent-set
+  capability: read
+  reason: It defines sets with an idempotent.
+- atom: cat.classifiers.false
+  capability: read
+  reason: It defines ⊥.

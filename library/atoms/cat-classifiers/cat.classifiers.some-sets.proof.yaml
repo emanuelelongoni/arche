@@ -1,0 +1,63 @@
+id: cat.classifiers.some-sets.proof
+kind: proof
+cluster: cat-classifiers
+status: draft
+body: |-
+  *Idea.* A pullback square of sets whose corners lie in $\mathcal{K}$ is also a pullback in $\mathcal{K}$, because fewer test objects are left. For uniqueness one test object is enough, the set $1$.
+
+  *Step 1: monic arrows.* All functions $1 \to A$ belong to $\mathcal{K}$ for each object $A$ of $\mathcal{K}$. So clause 1 of [[cat.cancel.monic-by-points]] applies: monic means injective.
+
+  *Step 2: the characteristic function works.* Let $s \colon S \to X$ be monic in $\mathcal{K}$, hence injective. Let $\chi_s$ be the function with the value $\mathsf{yes}$ exactly on the image of $s$. It is an arrow of $\mathcal{K}$, since the subcategory is full. In the category of sets, $S$ with $s$ and $!_S$ is a pullback of $\chi_s$ and $\top$ ([[cat.cues.classifier]]). The universal property holds for all sets $T$, so it holds for the objects $T$ of $\mathcal{K}$, and the mediating functions are arrows of $\mathcal{K}$.
+
+  *Step 3: no other function works.* Let $\chi \colon X \to \Omega$ be an arrow for which the square is a pullback in $\mathcal{K}$. Let $x \in X$ and let $\vec{x} \colon 1 \to X$ pick $x$. By [[cat.classifiers.test]] with $T = 1$, we have $\chi(x) = \mathsf{yes}$ if and only if $\vec{x}$ factors through $s$, that is, if and only if $x$ lies in the image of $s$. So $\chi$ and $\chi_s$ have the value $\mathsf{yes}$ at the same members of $X$. There is only one other value. Hence $\chi = \chi_s$. This proves clause 2.
+
+  *Step 4: finite and countable sets.* For functions $f \colon X \to Z$ and $g \colon Y \to Z$ the set of the pairs $(x, y)$ with $f(x) = g(y)$ is a pullback in the category of sets ([[cat.pullback.book]]). It is a subset of $X \times Y$. If $X$ and $Y$ are finite, so is this subset. If they are at most countable, so is $X \times Y$ ([[cat.exponentials.sizes]]), and so is every subset of it. So the pullback lies in the subcategory, and as in step 2 it is a pullback there.
+
+  *Step 5: at most two members.* Suppose that $P$ with $p, q \colon P \to \Omega$ were a pullback of $\Omega \to 1 \leftarrow \Omega$ in $\mathsf{2Set}$. Let $x, y \in \Omega$. The functions $\vec{x}, \vec{y} \colon 1 \to \Omega$ have the same composite to $1$. So there is $u \colon 1 \to P$ with $p \circ u = \vec{x}$ and $q \circ u = \vec{y}$. Thus $P$ has a member $u(\ast)$ that $p$ sends to $x$ and $q$ sends to $y$. Different pairs $(x, y)$ need different members of $P$, and there are four pairs. This is the decisive step: $P$ would have at least four members. So there is no pullback. A product of $\Omega$ with itself would be such a pullback ([[cat.pullback-laws.over-terminal]], clause 1), so there is none either. $\blacksquare$
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.cancel.monic-by-points
+- cat.classifiers.test
+- cat.cues.classifier
+- cat.exponentials.sizes
+- cat.pullback-laws.over-terminal
+- cat.pullback.book
+proves: cat.classifiers.some-sets
+annotations:
+  provenance:
+  - 'Written by Archē for #522.'
+requires:
+- atom: cat.cues.classifier
+  capability: apply
+  reason: In the category of all sets the characteristic function gives a pullback.
+- atom: cat.classifiers.test
+  capability: apply
+  reason: Test a candidate with the one-element set.
+- atom: cat.cancel.monic-by-points
+  capability: apply
+  reason: One-element sets detect injectivity.
+- atom: cat.pullback.book
+  capability: apply
+  reason: Pullbacks of sets are sets of matching pairs.
+- atom: cat.exponentials.sizes
+  capability: apply
+  reason: A product of two countable sets is countable.
+- atom: cat.pullback-laws.over-terminal
+  capability: apply
+  reason: A product is a pullback over a terminal object.
+steps:
+- id: monic
+  output: Monic means injective.
+- id: works
+  output: The pullback square of sets stays a pullback.
+  after:
+  - monic
+- id: only
+  output: One-element test sets fix every value.
+  after:
+  - monic
+- id: pullbacks
+  output: Matching pairs of finite or countable sets.
+- id: four
+  output: A pullback in 2Set would need four members.

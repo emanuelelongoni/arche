@@ -9,7 +9,7 @@
   "assignment": "M027",
   "unit": "S.p416-419.triangles",
   "passage": "S.p416-419",
-  "conventions": "Compare the identity calculation in Smith with the poset specialisation. Our triangle proof uses uniqueness of parallel arrows. For arbitrary categories the parts unit and unit.proof (MA080) treat the unit by transposition. The counit and the triangle identities for arbitrary categories are a separate demand.",
+  "conventions": "Compare the identity calculation in Smith with the poset specialisation. Our triangle proof uses uniqueness of parallel arrows. For arbitrary categories the parts unit and unit.proof (MA080) treat the unit by transposition. For arbitrary categories the counit, both triangle identities and the passage back to hom-sets are proved in x.cat.adjoint.two-definitions.solution, which solves an exercise of Bradley, Bryson and Terilla (B.x5.1).",
   "occurrences": {
     "S.p416-419.triangles": {
       "order": 1,
@@ -45,7 +45,7 @@
         398
       ],
       "y": 176.3,
-      "summary": "Take B = FA and send the identity of FA to an arrow from A to GFA.",
+      "summary": "Take B = FA and send the identity of FA to an arrow from A to GFA. This choice of B only selects the component at A. Smith adds that the bijection for B = FA is natural in A. The assignment of D(FA, FA) to A uses A once covariantly and once contravariantly, so an arbitrary arrow of C does not act on it as it would under a functor. The proof here does not use that remark. It keeps the two variables of the original bijection apart and changes them one at a time.",
       "parts": [
         "unit",
         "unit.proof"
@@ -108,6 +108,6 @@
     "unit.proof": "cat.adjoint.unit.proof"
   },
   "gaps": {
-    "counit": "For arbitrary categories the naturality of the counit, both triangle identities and the other direction of Theorem 222 are not covered."
+    "counit": "The naturality of the counit, both triangle identities and the other direction of Theorem 222 have no atom written from this passage. The mathematics is proved for arbitrary categories in x.cat.adjoint.two-definitions.solution, steps 3 to 8. Its argument differs from Smith’s. It first finds formulas for the bijection and for its inverse by the images of identities, and it reads off the triangles by substitution. Smith transposes the two sides of a trivial square of identities for one triangle and calls the other dual."
   }
 }

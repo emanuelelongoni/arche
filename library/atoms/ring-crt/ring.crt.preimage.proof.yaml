@@ -29,7 +29,7 @@ body: |-
 
   *Step 7: $\psi$ respects the operations.* Let $u, v \in R/I \times R/J$. Since $\bar\varphi$ is a ring homomorphism and $\bar\varphi\psi$ is the identity, $\bar\varphi(\psi(u)\psi(v)) = uv$. Apply $\psi$ to both sides to get $\psi(u)\psi(v) = \psi(uv)$. The same argument gives $\psi(u) + \psi(v) = \psi(u + v)$, and $\psi(1) = \psi(\bar\varphi(1)) = 1$. Hence $\bar\varphi$ is an isomorphism of rings. This proves part 2.
 
-  *Step 8: the degenerate case.* If $I = R$, then $1 \in I$, $0 \in J$ and $1 + 0 = 1$, and $r \cdot 0 + s \cdot 1 = s$. Any two elements of $R$ differ by an element of $I$, so $R/I$ has one element. $\blacksquare$
+  *Step 8: the degenerate cases.* If $I = R$, then $1 \in I$, $0 \in J$ and $1 + 0 = 1$, and $r \cdot 0 + s \cdot 1 = s$. Any two elements of $R$ differ by an element of $I$, so $R/I$ has one element. If instead $J = R$, then $0 + 1 = 1$ with $0 \in I$ and $1 \in J$, and $r \cdot 1 + s \cdot 0 = r$. Then $R/J$ has one element. If both ideals are $R$, both coordinates are forced and every element of $R$ solves part 1. $\blacksquare$
 
   *Where the hypotheses enter.* The condition $I + J = R$ is used once, in step 1. Step 2 needs only left absorption. Right absorption enters with the quotient rings and in step 4. No two factors are ever exchanged, so commutativity is not used. The formula for $\bar\varphi$ does not mention $a$ and $b$. So its inverse $\psi$ is the same map for every choice of $a$ and $b$.
 source:
@@ -69,9 +69,10 @@ lean:
     Every ring with 1 and any two left ideals with I ⊔ J = ⊤. A splitting of 1 exists, and for every
     splitting part 1 holds for left ideals. Two-sidedness is assumed only for part 2, which gives
     surjectivity, a ring isomorphism from R ⧸ (I ⊓ J) with both formulas, and the two composites. The last
-    clause is the case I = R. Step 1 is offsets and coordinates, step 2 is combine, step 3 is surjective,
+    clauses are the cases I = R, J = R and both. Step 1 is offsets and coordinates, step 2 is combine, step 3 is surjective,
     step 4 is well_defined with solve and solve_mk, step 5 is infTwoSided and induced, step 6 is
-    solve_induced and induced_solve, step 7 is solve_mul, solve_add and solve_one, and step 8 is whole.
+    solve_induced and induced_solve, step 7 is solve_mul, solve_add and solve_one, and step 8 is whole,
+    its mirror image whole_right, and whole_both.
     The definition remainderEquiv packages the two maps. The independence of the choice of a and b, in the
     last paragraph, is the companion lemma choice_free.
 steps:
@@ -105,7 +106,8 @@ steps:
   after:
   - inverse
 - id: degenerate
-  output: For I = R the choice a = 1, b = 0 gives x = s, and R/I has one element.
+  output: For I = R the choice a = 1, b = 0 gives x = s, and R/I has one element. For J = R the choice a = 0, b = 1 gives
+    x = r, and R/J has one element.
 relations:
 - relation: same-idea-as
   target: grp.homs.two-maximal-normal.proof-solve-for-an-element

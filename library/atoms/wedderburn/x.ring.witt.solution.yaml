@@ -11,7 +11,7 @@ body: |-
 
   2. *The centralisers.* For $x \in R$ the elements of $R$ that commute with $x$ form a vector space over $C$ inside $R$. It has $q^d$ elements for some $d$ with $1 \le d \le n$. Removing $0$ leaves the group of units that commute with $x$, of order $q^d - 1$. This is [[x.ring.witt.centralisers.solution]].
 
-  3. *The class equation.* The $q^n - 1$ units include $q - 1$ central ones. By part 2, the class of a noncentral unit $x_i$ has $(q^n - 1)/(q^{d_i} - 1)$ elements. This is an integer because it counts a set. Here $d_i < n$, since $d_i = n$ would make $x_i$ commute with every unit. Choosing one $x_i$ from each noncentral class gives
+  3. *The class equation.* The $q^n - 1$ units include $q - 1$ central ones. Let $d_i$ be the dimension over $C$ of the elements of $R$ that commute with $x_i$. By part 2, the class of a noncentral unit $x_i$ has $(q^n - 1)/(q^{d_i} - 1)$ elements. This is an integer because it counts a set. Here $d_i < n$, since $d_i = n$ would make $x_i$ commute with every unit. Choosing one $x_i$ from each noncentral class gives
   $$q^n - 1 = q - 1 + \sum_i \frac{q^n - 1}{q^{d_i} - 1}, \qquad 0 < d_i < n.$$
   This is [[x.ring.witt.classes.solution]].
 
@@ -85,7 +85,8 @@ lean:
     and one common n, the finrank of R over C. The have centre is part 1, with the embedding of ZMod p
     in C, k as the finrank of C over it and C isomorphic to GaloisField p k. The have centralisers is
     part 2, with the subspace of elements commuting with x, its finrank d and the group of units in it.
-    The have classes is part 3, with one unit from each noncentral class, the number of central units,
+    The have classes is part 3, with one unit from each noncentral class, dᵢ as the finrank over C of the
+    subspace of elements commuting with xᵢ, the number of central units,
     the centraliser orders, the bounds, the exact divisions, the class sizes and the equation in ℤ. The
     have cyclotomic is part 4. It applies classEquation to that list and gives both the divisibility and
     n = 1. The haves one and whole are part 5, dimension one and R = C, the latter from centreWhole, and

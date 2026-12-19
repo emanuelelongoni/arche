@@ -66,14 +66,29 @@ theorem tmul_bilinear : IsBilinear K (tmul K : U → V → Tensor K U V) := by
     exact kill (Finsupp.single (u, a • v + b • v') 1) (Finsupp.single (u, v) 1)
       (Finsupp.single (u, v') 1) a b (.inr ⟨a, b, u, v, v', rfl⟩)
 
-/-- lin.tensor.spans and lin.tensor.spans.proof: finite expansions and zero factors. -/
-theorem spans :
-    (∀ x : Tensor K U V, ∃ (n : ℕ) (r : Fin n → K) (u : Fin n → U) (v : Fin n → V),
-      x = ∑ i, r i • tmul K (u i) (v i)) ∧
-    (((∀ u : U, u = 0) ∨ (∀ v : V, v = 0)) → ∀ x : Tensor K U V, x = 0) := by
-  let S := Submodule.span K (relations K U V)
+/-- lin.tensor.quotient: scaling respects the difference test for equal cosets. -/
+theorem scaling_well_defined (S : Submodule K X) (r : K) (z z' : X)
+    (h : S.mkQ z = S.mkQ z') : S.mkQ (r • z) = S.mkQ (r • z') := by
+  have diff : z - z' ∈ S := (Submodule.Quotient.eq S).mp h
+  have scaled := S.smul_mem r diff
+  rw [smul_sub] at scaled
+  exact (Submodule.Quotient.eq S).mpr scaled
+
+/-- lin.tensor.quotient: scaling on cosets and bilinearity of elementary tensors. -/
+theorem construction :
+    let S := Submodule.span K (relations K U V)
+    (∀ (r : K) (z z' : (U × V) →₀ K), S.mkQ z = S.mkQ z' →
+      S.mkQ (r • z) = S.mkQ (r • z')) ∧ IsBilinear K (tmul K : U → V → Tensor K U V) := by
+  intro S
+  exact ⟨scaling_well_defined K S, tmul_bilinear K U V⟩
+
+omit [AddCommGroup U] [Module K U] [AddCommGroup V] [Module K V] in
+/-- lin.tensor.spans.proof, steps 1 and 2: the relations are immaterial. -/
+theorem spans_any_quotient (S : Submodule K ((U × V) →₀ K)) :
+    ∀ x : ((U × V) →₀ K) ⧸ S, ∃ (n : ℕ) (r : Fin n → K) (u : Fin n → U) (v : Fin n → V),
+      x = ∑ i, r i • S.mkQ (Finsupp.single (u i, v i) 1) := by
   -- Step 1 (lift): enumerate the finite support of a representative.
-  have lift (x : Tensor K U V) : ∃ (z : (U × V) →₀ K) (n : ℕ)
+  have lift (x : ((U × V) →₀ K) ⧸ S) : ∃ (z : (U × V) →₀ K) (n : ℕ)
       (r : Fin n → K) (u : Fin n → U) (v : Fin n → V),
       S.mkQ z = x ∧ z = ∑ i, r i • Finsupp.single (u i, v i) 1 := by
     obtain ⟨z, hz⟩ := S.mkQ_surjective x
@@ -87,13 +102,22 @@ theorem spans :
         (Equiv.sum_comp e (fun p => Finsupp.single p.val (z p))).symm
       _ = _ := by simp only [Finsupp.smul_single_one, Prod.mk.eta]
   -- Step 2 (project): take cosets term by term.
-  have project (x : Tensor K U V) : ∃ (n : ℕ) (r : Fin n → K) (u : Fin n → U)
-      (v : Fin n → V), x = ∑ i, r i • tmul K (u i) (v i) := by
+  have project (x : ((U × V) →₀ K) ⧸ S) : ∃ (n : ℕ) (r : Fin n → K) (u : Fin n → U)
+      (v : Fin n → V), x = ∑ i, r i • S.mkQ (Finsupp.single (u i, v i) 1) := by
     obtain ⟨z, n, r, u, v, hx, hz⟩ := lift x
     refine ⟨n, r, u, v, ?_⟩
     rw [← hx, hz, map_sum]
     simp only [map_smul]
-    rfl
+  exact project
+
+/-- lin.tensor.spans and lin.tensor.spans.proof: finite expansions and zero factors. -/
+theorem spans :
+    (∀ x : Tensor K U V, ∃ (n : ℕ) (r : Fin n → K) (u : Fin n → U) (v : Fin n → V),
+      x = ∑ i, r i • tmul K (u i) (v i)) ∧
+    (((∀ u : U, u = 0) ∨ (∀ v : V, v = 0)) → ∀ x : Tensor K U V, x = 0) := by
+  let S := Submodule.span K (relations K U V)
+  -- lin.tensor.spans.proof, steps 1 and 2 with the specified relations.
+  have project := spans_any_quotient K U V S
   -- Step 3 (zero): both zero-input identities follow by taking both scalars zero.
   have zero (h : (∀ u : U, u = 0) ∨ (∀ v : V, v = 0)) (x : Tensor K U V) : x = 0 := by
     have left (v : V) : tmul K (0 : U) v = 0 := by
@@ -101,6 +125,7 @@ theorem spans :
     have right (u : U) : tmul K u (0 : V) = 0 := by
       simpa only [zero_smul, add_zero] using (tmul_bilinear K U V).2 0 0 u 0 0
     obtain ⟨n, r, u, v, hx⟩ := project x
+    change x = ∑ i, r i • tmul K (u i) (v i) at hx
     rw [hx]
     apply Finset.sum_eq_zero
     intro i _

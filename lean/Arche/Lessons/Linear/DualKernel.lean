@@ -16,7 +16,10 @@ def annihilator (K : Type*) [Field K] {V : Type*} [AddCommGroup V] [Module K V]
 /-- lin.maps.dual-kernel, following lin.maps.dual-kernel.proof. -/
 theorem dualKernel (f : V →ₗ[K] W) :
     (LinearMap.ker (f.dualMap : Dual K W →ₗ[K] Dual K V) : Set (Dual K W)) =
-      annihilator K (Set.range f) := by
+      annihilator K (Set.range f) ∧
+    (f = 0 → (LinearMap.ker f.dualMap : Set (Dual K W)) = Set.univ ∧
+      annihilator K (Set.range f) = Set.univ) ∧
+    (Subsingleton V ∨ Subsingleton W → f = 0) := by
   -- lin.maps.dual-kernel.proof, step 1: unfold the dual map.
   have «unfold» : ∀ k : Dual K W, k ∈ LinearMap.ker f.dualMap ↔ k.comp f = 0 := by
     intro k
@@ -48,6 +51,23 @@ theorem dualKernel (f : V →ₗ[K] W) :
     apply Set.ext
     intro k
     exact («unfold» k).trans ((evaluate k).trans (image k))
-  exact collect
+  -- lin.maps.dual-kernel.proof, closing remark: composition and evaluation at zero.
+  have allDual (hf : f = 0) : (LinearMap.ker f.dualMap : Set (Dual K W)) = Set.univ ∧
+      annihilator K (Set.range f) = Set.univ := by
+    constructor
+    · apply Set.eq_univ_of_forall
+      intro k
+      apply («unfold» k).mpr
+      rw [hf, LinearMap.comp_zero]
+    · apply Set.eq_univ_of_forall
+      rintro k _ ⟨v, rfl⟩
+      rw [hf, LinearMap.zero_apply, map_zero]
+  have zeroMap (h : Subsingleton V ∨ Subsingleton W) : f = 0 := by
+    apply LinearMap.ext
+    intro v
+    rcases h with hv | hw
+    · rw [hv.elim v 0, map_zero, LinearMap.zero_apply]
+    · exact hw.elim _ _
+  exact ⟨collect, allDual, zeroMap⟩
 
 end Arche.Lessons.Linear.DualKernel

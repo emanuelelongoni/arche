@@ -180,6 +180,18 @@ theorem whole (h : I = ⊤) :
   rw [h]
   trivial
 
+/-- ring.crt.preimage.proof step 8. The right coordinate is forced. -/
+theorem whole_right (h : J = ⊤) :
+    (0 : R) ∈ I ∧ (1 : R) ∈ J ∧ (0 : R) + 1 = 1 ∧
+    (∀ r s : R, r*1 + s*0 = r) ∧ Subsingleton (R ⧸ J) := by
+  obtain ⟨one, zero, _, _, sub⟩ := whole J I h
+  exact ⟨zero, one, zero_add _, fun r s => by simp, sub⟩
+
+/-- ring.crt.preimage.proof step 8. Both coordinates are forced. -/
+theorem whole_both (hi : I = ⊤) (hj : J = ⊤) :
+    ∀ r s x : R, x - r ∈ I ∧ x - s ∈ J := by
+  simp [hi, hj]
+
 attribute [local instance] infTwoSided
 /-- ring.crt.preimage steps 1–8. Only part 2 requires two-sided ideals. -/
 theorem preimage (h : I ⊔ J = ⊤) :
@@ -193,8 +205,11 @@ theorem preimage (h : I ⊔ J = ⊤) :
           (∀ r s, e.symm (mk I r, mk J s) = mk _ (r*b + s*a)) ∧
           (∀ u, e.symm (e u) = u) ∧ (∀ v, e (e.symm v) = v))) ∧
     (I = ⊤ → (1 : R) ∈ I ∧ (0 : R) ∈ J ∧ (1 : R) + 0 = 1 ∧
-      (∀ r s : R, r*0 + s*1 = s) ∧ Subsingleton (R ⧸ I)) := by
-  refine ⟨(coordinates I J h).1, ?_, whole I J⟩
+      (∀ r s : R, r*0 + s*1 = s) ∧ Subsingleton (R ⧸ I)) ∧
+    (J = ⊤ → (0 : R) ∈ I ∧ (1 : R) ∈ J ∧ (0 : R) + 1 = 1 ∧
+      (∀ r s : R, r*1 + s*0 = r) ∧ Subsingleton (R ⧸ J)) ∧
+    (I = ⊤ → J = ⊤ → ∀ r s x : R, x - r ∈ I ∧ x - s ∈ J) := by
+  refine ⟨(coordinates I J h).1, ?_, whole I J, whole_right I J, whole_both I J⟩
   intro a ha b hb hab
   constructor
   · intro r s
@@ -228,6 +243,35 @@ theorem mem_product :
       rintro _ ⟨i, hi, j, hj, rfl⟩
       exact Ideal.mul_mem_mul hi hj
     exact fun hx => le hx
+
+omit [I.IsTwoSided] in
+/-- ring.crt.product.proof, sums. Generate finite sums, allowing the empty sum. -/
+theorem product_sums (x : R) :
+    x ∈ I * J ↔ ∃ (k : ℕ) (a b : Fin k → R),
+      (∀ i, a i ∈ I) ∧ (∀ i, b i ∈ J) ∧ x = ∑ i, a i * b i := by
+  rw [(mem_product I J).2]
+  constructor
+  · intro hx
+    induction hx using AddSubgroup.closure_induction with
+    | mem z hz =>
+      obtain ⟨a, ha, b, hb, rfl⟩ := hz
+      exact ⟨1, fun _ => a, fun _ => b, fun _ => ha, fun _ => hb, by simp⟩
+    | zero => exact ⟨0, Fin.elim0, Fin.elim0, by simp, by simp, by simp⟩
+    | add x y _ _ hx hy =>
+      obtain ⟨m, a, b, ha, hb, rfl⟩ := hx
+      obtain ⟨n, c, d, hc, hd, rfl⟩ := hy
+      refine ⟨m+n, Fin.append a c, Fin.append b d, ?_, ?_, ?_⟩
+      · intro i
+        cases i using Fin.addCases <;> simp [ha, hc]
+      · intro i
+        cases i using Fin.addCases <;> simp [hb, hd]
+      · simp [Fin.sum_univ_add]
+    | neg x _ hx =>
+      obtain ⟨k, a, b, ha, hb, rfl⟩ := hx
+      exact ⟨k, fun i => -a i, b, fun i => I.neg_mem (ha i), hb, by simp [Finset.sum_neg_distrib]⟩
+  · rintro ⟨k, a, b, ha, hb, rfl⟩
+    exact AddSubgroup.sum_mem _ fun i _ =>
+      AddSubgroup.subset_closure ⟨a i, ha i, b i, hb i, rfl⟩
 
 /-- ring.crt.product.proof step 1. Each order uses both absorption laws. -/
 theorem products : I*J ⊔ J*I ≤ I ⊓ J :=

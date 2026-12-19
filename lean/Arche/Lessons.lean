@@ -64,6 +64,7 @@ import Arche.Lessons.Category.SlipSquare
 import Arche.Lessons.Category.StructuredCategories
 import Arche.Lessons.Category.SubobjectMeets
 import Arche.Lessons.Category.SwapByReadings
+import Arche.Lessons.Category.TerminalFactors
 import Arche.Lessons.Category.TerminalObjects
 import Arche.Lessons.Category.Thin
 import Arche.Lessons.Category.TotalComplex

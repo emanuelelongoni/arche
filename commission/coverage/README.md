@@ -76,7 +76,7 @@ Every count labelled `of` uses the population named next to it.
 by hand. It is a draft with no independent reading.
 [11.19](F.x11.19.json) links two actual steps and records one example import
 and two scoped readings from [the integration record](https://github.com/emanuelelongoni/arche/pull/271).
-The public import first ran at `f2df63e5` and was repeated at `f3b4ac90`, as
+The public import was recorded at `f2df63e5`. It was repeated at `f3b4ac90`, as
 [the guide](../../library/evidence/finite-towers.md) records. The two statement rechecks concern
 `c19d10d7` integrated at `e66d5a7b`. This small index leaves other checks
 unassessed. It does not rerun Lean or certify that any proof follows the

@@ -1,0 +1,53 @@
+{
+  "edition": {
+    "code": "F",
+    "name": "Steven Roman, Abstract Algebra IV, Field and Galois Theory",
+    "version": "2.0.0",
+    "pages": 236,
+    "sha256": "3430442f020d6384413eaf9d63de56a938bca5e6fc94f37db7b18245eb151e68"
+  },
+  "assignment": "M046",
+  "unit": "F.p180-183.exchange",
+  "passage": "F.p180-183",
+  "conventions": "An element is algebraically dependent on a set S over F when it is algebraic over F(S), and independent of S when it is transcendental over F(S). This definition, at the head of PDF page 180, is recorded in the map F.p180-183.indets. S may be any subset of the extension, finite or infinite. The removed element s need not be assumed to lie in S, since otherwise the two hypotheses conflict. Only the exchange property of Theorem 9.8 is covered.",
+  "occurrences": {
+    "F.exchange.axiom": {
+      "role": "passage",
+      "section": "Dependence Relations",
+      "label": "Dependence relation, definition, part 4",
+      "pdf": [176, 176],
+      "printed": [181, 181],
+      "y": 449.1,
+      "order": 1,
+      "summary": "Property 4 of the definition is the Steinitz exchange axiom. An element that depends on S, but not on S without s, gives back the dependence of s once it replaces s. Two slips in the informal paragraph above the definition, where independence of S over the base F is described. The element and the set are placed in F instead of the extension E, and a polynomial over F(S) is written as an element of F(S).",
+      "parts": ["exchange"]
+    },
+    "F.p180-183.exchange": {
+      "role": "passage",
+      "section": "Algebraic Dependence",
+      "label": "Theorem 9.8, exchange axiom",
+      "pdf": [180, 181],
+      "printed": [185, 186],
+      "y": 478.8,
+      "order": 2,
+      "summary": "Algebraic dependence satisfies the four properties of a dependence relation. The proof of exchange begins at the foot of PDF page 180 and fills the argument on page 181. Clear denominators in the minimal polynomial, put a variable for s, and show that the result is not the zero polynomial by comparing the coefficients of each power of the variable. Two slips on page 181. The leading term of the auxiliary polynomial qₙ is printed with xⁿ and must have x to the degree d of the minimal polynomial. The numerators fᵢ are called nonzero, but a coefficient of the minimal polynomial can be zero. The independence of α from S′ is also written with F(S′) in the place of S′, which has the same meaning because adjoining F(S′) to F gives F(S′).",
+      "parts": ["exchange", "exchange.proof"]
+    },
+    "arche.exchange.independence": {
+      "role": "independent-solution",
+      "order": 3,
+      "origin": "Archē MA043 · Exchange for algebraic dependence",
+      "summary": "The independence hypothesis cannot be dropped. With a = 1 and S consisting of one transcendental element, a is algebraic over F(S) but cannot replace that element. The example is not in the book.",
+      "parts": ["always", "always.witness"]
+    }
+  },
+  "successors": {
+    "exchange": "fld.indets.exchange",
+    "exchange.proof": "fld.indets.exchange.proof",
+    "always": "fld.indets.false-exchange-always",
+    "always.witness": "fld.indets.false-exchange-always.witness"
+  },
+  "gaps": {
+    "dependence-relation": "MA043/F.p180-183/theorem-9.8/other-properties retains reflexivity, compactness and transitivity of algebraic dependence, and the abstract definition of a dependence relation."
+  }
+}

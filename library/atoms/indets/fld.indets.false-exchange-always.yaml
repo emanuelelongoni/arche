@@ -1,0 +1,22 @@
+id: fld.indets.false-exchange-always
+kind: refuted-claim
+cluster: indets
+status: draft
+body: |-
+  Let $E$ be an extension of a field $F$, let $S \subseteq E$ and $s \in S$, and let $a \in E$ be algebraic over $F(S)$. Then $s$ is algebraic over $F\bigl((S \setminus \lbrace s \rbrace) \cup \lbrace a \rbrace\bigr)$.
+
+  This is [[fld.indets.exchange]] without the hypothesis that $a$ is transcendental over $F(S \setminus \lbrace s \rbrace)$.
+source:
+  path: library/sources/F.p180-183.exchange.json
+  part: always
+references:
+- arche.exchange.independence
+- fld.indets.exchange
+requires:
+- atom: fld.indets.algebraic
+  capability: read
+  reason: The hypothesis and the conclusion say whether an element satisfies a nonzero polynomial over a given
+    field.
+- atom: fld.tower.extension
+  capability: read
+  reason: The generated fields lie between F and E.

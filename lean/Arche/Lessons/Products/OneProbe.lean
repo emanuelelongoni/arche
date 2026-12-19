@@ -70,6 +70,35 @@ theorem missedRow :
   have odd : parity gen = bit := congrArg Multiplicative.ofAdd Int.cast_one
   exact missing (f gen) (Prod.ext ((DFunLike.congr_fun l gen).trans odd) (DFunLike.congr_fun r gen))
 
+universe u
+
+/-- grp.products.terminal-probe.witness, exception. Test each identity at a nonidentity. -/
+theorem trivialCandidate {P G H : Type u} [Group P] [Group G] [Group H]
+    [Subsingleton P] (p : P →* G) (q : P →* H) :
+    (Nontrivial G → ¬ ∃ f : G →* P, p.comp f = MonoidHom.id G ∧ q.comp f = 1) ∧
+    (Nontrivial H → ¬ ∃ f : H →* P, p.comp f = 1 ∧ q.comp f = MonoidHom.id H) ∧
+    (HasProductProperty p q ↔ Subsingleton G ∧ Subsingleton H) := by
+  have obstruction {A : Type u} [Group A] [Nontrivial A] (r : P →* A) (f : A →* P)
+      (eq : r.comp f = MonoidHom.id A) : False := by
+    obtain ⟨x, hx⟩ := exists_ne (1 : A)
+    have value : r (f x) = x := DFunLike.congr_fun eq x
+    rw [Subsingleton.elim (f x) 1, map_one] at value
+    exact hx value.symm
+  have left : Nontrivial G → ¬ ∃ f : G →* P, p.comp f = MonoidHom.id G ∧ q.comp f = 1 := by
+    rintro h ⟨f, eq, _⟩
+    exact obstruction p f eq
+  have right : Nontrivial H → ¬ ∃ f : H →* P, p.comp f = 1 ∧ q.comp f = MonoidHom.id H := by
+    rintro h ⟨f, _, eq⟩
+    exact obstruction q f eq
+  refine ⟨left, right, ?_, ?_⟩
+  · intro test
+    exact ⟨(subsingleton_or_nontrivial G).resolve_right fun h => left h (test G _ _).exists,
+      (subsingleton_or_nontrivial H).resolve_right fun h => right h (test H _ _).exists⟩
+  · rintro ⟨hG, hH⟩ S _ a b
+    exact ⟨1, ⟨MonoidHom.ext fun _ => Subsingleton.elim _ _,
+      MonoidHom.ext fun _ => Subsingleton.elim _ _⟩,
+      fun _ _ => MonoidHom.ext fun _ => Subsingleton.elim _ _⟩
+
 /-- The bijection is between sets. Its inverse uses zpow_add in exponentHom. -/
 def evaluation (G : Type*) [Group G] : (Integers →* G) ≃ G where
   toFun f := f gen

@@ -119,6 +119,9 @@ requires:
 - atom: grp.foundations.isomorphic-groups
   capability: apply
   reason: Conclude in part 5 that the bijection of cosets, once it respects products, is an isomorphism.
+- atom: grp.cosets.left-cosets-partition
+  capability: apply
+  reason: The only coset of N containing x is xN, which gives statement (1).
 steps:
 - id: union
   output: x lies in U(S) exactly when xN belongs to S, for every set S of cosets.
@@ -157,3 +160,13 @@ steps:
   output: For any subgroup H, U(H/N) = HN, and this is H exactly when H contains N.
   after:
   - union
+lean:
+  path: lean/Arche/Lessons/Homomorphisms/CorrespondenceByCosets.lean
+  declaration: Arche.Lessons.Homomorphisms.CorrespondenceByCosets.correspondence
+  scope: All five parts, for every group G and normal subgroup N, with the two maps given by their elements, both
+    inverse identities, the formula for the bijection of cosets, the equality of cardinals, and the ratios
+    for finite G. The steps union, down, up, inverse-maps, order, families, index and normality are the local
+    facts of the same names, with strict for proper inclusion, size and ratio for finite G, and absolute for
+    K = G. The computations behind union, down, up and families are lemmas of Correspondence.lean, where
+    they follow the written argument. Step containment is the separate theorem containment, and the closing paragraph on
+    extreme cases is extreme_cases, both in the same file.

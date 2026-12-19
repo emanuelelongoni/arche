@@ -93,6 +93,7 @@ import Arche.Lessons.Homomorphisms.Automorphisms
 import Arche.Lessons.Homomorphisms.Butterfly
 import Arche.Lessons.Homomorphisms.CharacteristicSubgroups
 import Arche.Lessons.Homomorphisms.Correspondence
+import Arche.Lessons.Homomorphisms.CorrespondenceByCosets
 import Arche.Lessons.Homomorphisms.FirstIsomorphism
 import Arche.Lessons.Homomorphisms.FirstIsomorphismRoutes
 import Arche.Lessons.Homomorphisms.Homomorphisms

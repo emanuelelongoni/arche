@@ -1,0 +1,50 @@
+id: top.groups.euclidean.proof
+kind: proof
+cluster: top-groups
+status: draft
+proves: top.groups.euclidean
+body: |-
+  *Idea.* A map into a product is continuous when each of its coordinates is. Each coordinate of a sum involves only two real numbers, and adding two real numbers is continuous.
+
+  *Step 1: the group.* Addition of tuples is addition in each coordinate. So associativity and commutativity hold because they hold in $\mathbb{R}$. The zero tuple is neutral, and $-(x_1, \dots, x_n) = (-x_1, \dots, -x_n)$. So $\mathbb{R}^n$ is an abelian group.
+
+  *Step 2: addition is continuous.* By the coordinate criterion it is enough to show, for each $k$, that the map $\mathbb{R}^n \times \mathbb{R}^n \to \mathbb{R}$ with $(x, y) \mapsto x_k + y_k$ is continuous. This is the decisive reduction, because the map is a composite of two maps,
+  $$(x, y) \longmapsto (x_k, y_k) \longmapsto x_k + y_k .$$
+  The coordinates of the first map are a projection of $\mathbb{R}^n \times \mathbb{R}^n$ onto a factor, followed by the projection onto the $k$-th coordinate. These are continuous. So the first map is continuous, by the coordinate criterion for the product $\mathbb{R} \times \mathbb{R}$. The second map is the addition of $\mathbb{R}$, which is continuous.
+
+  *Step 3: the map $x \mapsto -x$ is continuous.* Its $k$-th coordinate $x \mapsto -x_k$ is the projection onto the $k$-th coordinate followed by multiplication by the constant $-1$ in $\mathbb{R}$. Both are continuous. By the coordinate criterion the whole map is continuous. $\blacksquare$
+
+  *The case $n = 0$.* There are no coordinates to check, and the space has one point. So both maps are constant, and every map to a one-point space is continuous.
+
+  *Where the hypotheses enter.* The topology on $\mathbb{R}^n$ must be the product topology for the coordinate criterion to apply. The continuity of addition and multiplication on $\mathbb{R}$ is quoted from analysis.
+source:
+  path: library/evidence/topological-groups.md
+references: []
+requires:
+- atom: top.groups.definition
+  capability: apply
+  reason: Steps 2 and 3 verify the two conditions in this definition.
+- atom: fld.frobenius.indexed-product
+  capability: apply
+  reason: It is the coordinate criterion for maps into a product of n copies of the real line. It also gives the continuity of the projections.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: Step 2 uses it for the pair of the two k-th coordinates, and for the two projections of ℝⁿ × ℝⁿ.
+- atom: top.family.line
+  capability: apply
+  reason: It gives the continuity of addition and multiplication of real numbers.
+steps:
+- id: group
+  output: The tuples form an abelian group under addition.
+- id: addition
+  output: Each coordinate of the sum is the real addition after two continuous projections, so addition is continuous.
+- id: negative
+  output: Each coordinate of −x is a projection followed by multiplication by −1, so x ↦ −x is continuous.
+lean:
+  path: lean/Arche/Lessons/Topology/TopologicalGroups.lean
+  declaration: Arche.Lessons.Topology.TopologicalGroups.euclidean
+  scope: >-
+    For every n ≥ 0, the group laws, joint continuity of the sum and continuity of x ↦ −x
+    (structure TopologicalGroupLaws), and commutativity. Continuity of real addition and
+    multiplication and the coordinate criteria are taken from Mathlib. The companion smallCases
+    treats n = 0 and n = 1. The comparison with the Euclidean distance is not certified.

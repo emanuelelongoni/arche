@@ -1,0 +1,54 @@
+id: grp.permutations.alternating-exact-transitivity.proof-swap-the-two-targets-left-over
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof: swap the two targets that are left over.**
+
+  *Idea.* A list of $n - 2$ points leaves two points free. The two ways of sending the free points to the free targets differ by a transposition, so exactly one of them is even. With at most one free point there is no such choice.
+
+  *Part 1.* Let $a \ne b$ be the two points that are not among $i_1, \dots, i_{n-2}$, and let $c \ne d$ be the two points that are not among $j_1, \dots, j_{n-2}$.
+
+  *Step 1: some permutation does it.* Let $\pi$ send $i_u$ to $j_u$ for every $u$, and send $a$ to $c$ and $b$ to $d$. Every point occurs once among the $i_u, a, b$ and once among the $j_u, c, d$, so $\pi$ is a permutation.
+
+  *Step 2: correct the parity.* This is the decisive step. Put $\pi' = (c\,d)\,\pi$, which applies $\pi$ first. Since $c$ and $d$ are not among the $j_u$, the transposition $(c\,d)$ fixes every $j_u$, and $\pi'(i_u) = j_u$ as well. The sign is multiplicative and is $-1$ on a transposition, so $\operatorname{sgn}(\pi') = -\operatorname{sgn}(\pi)$. One of $\pi$ and $\pi'$ is even, and it is the required $\sigma$.
+
+  *Parts 2 and 3: nothing is left to choose.* Let $\rho$ be a permutation that carries $1, 2, 3, \dots, n-1$ to $2, 1, 3, \dots, n-1$. The only point not in the first list is $n$, and the only point not in the second is $n$, so $\rho(n) = n$. Hence $\rho$ exchanges $1$ and $2$ and fixes every other point: $\rho = (1\,2)$, which is odd. This proves part 2. A permutation that carries $1, 2, 3, \dots, n$ to $2, 1, 3, \dots, n$ carries in particular the first $n - 1$ points as before, so it is $(1\,2)$ too, and part 3 follows. $\blacksquare$
+
+  *Where the correction must act.* The transposition is applied after $\pi$ and moves targets only. It must avoid the points $j_u$. It may well move some of the points $i_u$, because the two lists are allowed to overlap.
+source:
+  path: library/evidence/roman-index-groups.md
+proves: grp.permutations.alternating-exact-transitivity
+lean:
+  path: lean/Arche/Lessons/Permutations/AlternatingTransitivity.lean
+  declaration: Arche.Lessons.Permutations.AlternatingTransitivity.exact_transitivity
+  scope: >-
+    All three parts for every n ≥ 3, on the points of Fin n, which count from 0. KTransitive is the
+    definition on ordered lists of distinct points, with 1 ≤ k ≤ n. Parts 2 and 3 are stated twice, as the
+    failure of (n−1)- and of n-transitivity and as the absence of an even permutation that exchanges the
+    first two points and fixes the other points of the list. The lemma carries_lists is part 1, with
+    two_left for the free points, the have extend for step 1 and the haves carries and changes for step 2.
+    The lemma forced shows that the permutation in parts 2 and 3 is the transposition of the first two
+    points, and no_even that it is odd.
+references: []
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Multiplying by a transposition changes the sign, and a transposition is odd.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: A permutation of sign 1 belongs to the alternating group.
+relations:
+- relation: same-idea-as
+  target: grp.permutations.three-cycles-conjugate-in-an.proof-repair-the-parity-with-a-spare-transposition
+  reason: Both correct an odd permutation by a transposition of points that the task does not use.
+steps:
+- id: extend
+  output: A permutation π carries the first list to the second and the two free points to the two free targets.
+- id: correct
+  output: Exactly one of π and (c d)π is even, and both carry the first list to the second.
+  after:
+  - extend
+- id: forced
+  output: A permutation carrying 1, 2, 3, …, n−1 to 2, 1, 3, …, n−1 is the odd permutation (1 2), so the action
+    is neither (n−1)- nor n-transitive.

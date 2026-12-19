@@ -1246,16 +1246,15 @@
         45
       ],
       "about": "The order of a product of finitely many commuting elements divides the least common multiple of their orders.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.order-of-commuting-product",
-        "x.grp.foundations.coprime-orders.03"
+        "grp.foundations.order-of-several-commuting-product",
+        "grp.foundations.order-of-commuting-product"
       ],
-      "gap": "Our statement is for two factors. The version for any finite number of factors is not stated.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.foundations.order-of-commuting-product.proof-raise-to-kill-one-factor"
+          "grp.foundations.order-of-several-commuting-product.proof-raise-to-the-common-multiple"
         ]
       },
       "note": "The orders must be finite, which the book does not say."
@@ -1289,19 +1288,19 @@
         45
       ],
       "about": "If the order of a product of commuting elements is the product of their orders, then these are pairwise coprime.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "x.grp.foundations.coprime-orders.03",
-        "grp.foundations.false-factorisation-without-coprimality.witness",
-        "grp.foundations.commuting-coprime-orders"
+        "grp.foundations.product-order-forces-pairwise-coprime",
+        "x.grp.foundations.coprime-orders.03"
       ],
-      "gap": "We state the converse for two factors only.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "x.grp.foundations.coprime-orders.03.solution"
-        ]
-      }
+          "grp.foundations.product-order-forces-pairwise-coprime.proof-a-smaller-common-multiple"
+        ],
+        "note": "Both compare the product of the orders with their least common multiple. The book leaves the last step unproved, that equality makes the orders coprime in pairs. We prove it by dividing the product by a common factor of two orders."
+      },
+      "note": "The orders must be finite, which the book does not say."
     },
     {
       "id": "RG.n2.involution",

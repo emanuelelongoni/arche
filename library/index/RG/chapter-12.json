@@ -154,14 +154,14 @@
         225
       ],
       "about": "An action is full when its representation map is surjective, and fully faithful when the map is bijective.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "grp.actions.full-action",
+        "grp.actions.permutation-representation",
         "grp.zoo.s4-quotient-by-v4",
-        "grp.zoo.gl2-f2-on-three-vectors",
-        "grp.actions.permutation-representation"
+        "grp.zoo.gl2-f2-on-three-vectors"
       ],
-      "gap": "The first two atoms give one full action and one fully faithful action. No atom names or defines either property.",
-      "note": "These are not the full and fully faithful functors of category theory. A full functor to sets would have to reach every map $X \\to X$, not only the permutations."
+      "note": "The first atom compares the words with the full and fully faithful functors of category theory, which differ. It allows an empty set, and the book does not."
     },
     {
       "id": "RG.n12.fixes-and-stable",
@@ -452,18 +452,21 @@
         228
       ],
       "about": "If a $p$-group acts on a finite set $X$, then $|X| \\equiv |X^G| \\pmod p$.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "grp.actions.p-group-fixed-point-congruence",
         "grp.actions.fixed-point-congruence",
         "grp.actions.p-group-fixed-point-count-congruence"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p"
-        ]
+          "grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p",
+          "grp.actions.p-group-fixed-point-congruence.proof-pass-to-the-quotient-by-the-kernel"
+        ],
+        "note": "For a group of order $p^n$ the first proof follows the book's route through the class equation. The second reduces an infinite $p$-group to that case through the quotient by the kernel, a step that the book does not mention. For an infinite $p$-group the book does not say why an index greater than 1 is divisible by $p$."
       },
-      "gap": "Infinite $p$-groups. Ours has order $p^n$. The general case follows, because the group acts on the finite set $X$ through a finite quotient, but no atom says so."
+      "note": "The printed corollary does not repeat that $X$ is finite, which the class equation before it assumes."
     },
     {
       "id": "RG.n12.stabilisers-conjugate",
@@ -983,14 +986,13 @@
         233
       ],
       "about": "For a $p$-group $G$ acting on a finite set, $p$ divides $|X|$ exactly when $p$ divides $|X^G|$.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "x.grp.actions.fixed-point-congruence.01",
-        "grp.actions.fixed-point-congruence"
+        "x.grp.actions.p-group-fixed-point-congruence",
+        "grp.actions.p-group-fixed-point-congruence",
+        "x.grp.actions.fixed-point-congruence.01"
       ],
-      "task": "part",
-      "task_note": "The problem asks only the case where G is finite, of order p^n.",
-      "gap": "Infinite $p$-groups, as in Theorem 12.5."
+      "task": "set"
     },
     {
       "id": "RG.x12.4.a",
@@ -1431,13 +1433,15 @@
         235
       ],
       "about": "The Frattini argument: if $H$ is a finite normal subgroup of $G$ and $K$ is a Sylow subgroup of $H$, then $G = H\\,N_G(K)$.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "x.grp.sylow.normalisers-and-inheritance.05",
+        "grp.sylow.frattini-finite-normal-subgroup",
+        "x.grp.sylow.frattini-finite-normal-subgroup",
         "grp.sylow.frattini-argument",
-        "tech.frattini-argument"
+        "tech.frattini-argument",
+        "x.grp.sylow.normalisers-and-inheritance.05"
       ],
-      "task": "part",
+      "task": "set",
       "answer": {
         "pdf": [
           292,
@@ -1445,12 +1449,12 @@
         ],
         "compare": "same",
         "atoms": [
+          "grp.sylow.frattini-finite-normal-subgroup.proof-correct-by-an-element-of-the-normal-subgroup",
+          "grp.sylow.frattini-argument.proof-conjugate-back-inside",
           "grp.sylow.frattini-argument.proof-transitive-normal-subgroup"
         ],
-        "note": "Both apply the factorisation of Exercise 16 to conjugation on the Sylow subgroups of $H$"
-      },
-      "task_note": "The problem asks only the case where G is finite; the book lets G be infinite.",
-      "gap": "An infinite group $G$. Our statement takes $G$ finite, although its argument uses only that $H$ is finite. The third atom gives the general form $G = N G_x$ for a transitive normal subgroup, but no atom combines it with the Sylow subgroups of $H$."
+        "note": "The book quotes the factorisation of Exercise 16 for conjugation on the Sylow subgroups of $H$. The first two proofs write that step out for the Sylow subgroups. The third states it as a lemma first."
+      }
     },
     {
       "id": "RG.n12.regular",

@@ -277,19 +277,23 @@
         20
       ],
       "about": "The functions $\\mathbb{R} \\to \\mathbb{R}$ form a ring under pointwise addition and multiplication.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.divisors.functions",
         "grp.products.eg-functions-into-a-group",
         "ring.seq.ambient"
       ],
-      "gap": "We have the group of real functions under addition, and the ring of sequences with entrywise operations. The ring of functions $\\mathbb{R} \\to \\mathbb{R}$ is not stated.",
       "proof": {
         "compare": "not-printed"
       },
       "print": {
         "fault": "false",
-        "note": "The constant named as multiplicative identity is the function $x \\mapsto x$. For pointwise multiplication the identity is the constant function $1$. Reading the product as composition does not help, since composition does not distribute over addition on both sides."
-      }
+        "note": "The constant named as multiplicative identity is the function $x \\mapsto x$. For pointwise multiplication the identity is the constant function $1$. Reading the product as composition does not help, since composition does not distribute over addition on both sides.",
+        "corrected": [
+          "ring.divisors.functions"
+        ]
+      },
+      "note": "Our statement names the constant function $1$ as the identity and says why $x \\mapsto x$ is not one."
     },
     {
       "id": "RG.n1.matrix-ring",
@@ -299,12 +303,12 @@
         21
       ],
       "about": "The $n \\times n$ real matrices form a ring under addition and multiplication.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.divisors.matrices",
         "grp.foundations.eg-invertible-matrices",
         "ring.divisors.rows"
       ],
-      "gap": "We have $M_n(\\mathbb{R})$ as a monoid under multiplication, and use the ring of $2 \\times 2$ integer matrices. The ring $M_n(\\mathbb{R})$ is not stated.",
       "proof": {
         "compare": "not-printed"
       }
@@ -335,19 +339,22 @@
         21
       ],
       "about": "Real functions and real $n \\times n$ matrices do not form fields, because some nonzero ones have no inverse.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.eg-invertible-matrices",
-        "grp.products.false-product-of-fields-is-a-field.witness"
+        "ring.divisors.not-fields",
+        "grp.foundations.eg-invertible-matrices"
       ],
-      "gap": "We have a nonzero singular matrix, and the pair $(1,0)$ in $\\mathbb{R} \\times \\mathbb{R}$ without an inverse. No atom names a nonzero real function without one.",
       "proof": {
         "compare": "not-printed"
       },
       "print": {
         "fault": "edge-case",
-        "note": "For $n = 1$ the matrices do form a field, a copy of $\\mathbb{R}$."
-      }
+        "note": "For $n = 1$ the matrices do form a field, a copy of $\\mathbb{R}$.",
+        "corrected": [
+          "ring.divisors.not-fields"
+        ]
+      },
+      "note": "Ours gives the function $x \\mapsto x$ and, for every $n \\ge 2$, the matrix with a single $1$ in the corner. It treats $n = 1$ separately."
     },
     {
       "id": "RG.n1.prime-field",
@@ -640,22 +647,20 @@
         27
       ],
       "about": "The bases of a vector space are exactly the minimal spanning sets, and exactly the maximal linearly independent sets.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.order.basis-exists.proof-maximal-independent-set",
-        "grp.free.false-generating-set-of-free-group-is-a-basis",
-        "grp.order.basis-exists",
-        "lin.coords.between",
-        "lin.coords.adjoin"
+        "lin.coords.minimal",
+        "lin.coords.maximal",
+        "grp.order.basis-exists.proof-maximal-independent-set"
       ],
-      "gap": "We prove that a maximal independent set spans, and state that a minimal spanning set is a basis. The converses, that every basis is maximal among independent sets and minimal among spanning sets, are not stated.",
       "proof": {
         "compare": "not-printed"
       },
       "print": {
         "fault": "edge-case",
         "note": "The minimal linearly independent set is $\\varnothing$, not the sets with one nonzero vector."
-      }
+      },
+      "note": "Both equivalences hold for every subset of every vector space, including the zero space with basis $\\varnothing$."
     }
   ]
 }

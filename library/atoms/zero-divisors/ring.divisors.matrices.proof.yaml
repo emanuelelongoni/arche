@@ -1,0 +1,50 @@
+id: ring.divisors.matrices.proof
+kind: proof
+cluster: zero-divisors
+status: draft
+proves: ring.divisors.matrices
+body: |-
+  *Idea.* Two matrices are equal when they agree in every position $(i, j)$. Addition works in each position separately. Multiplication mixes positions, so its laws have to be read off from the sums. The one that needs an argument is associativity.
+
+  Let $A = (a_{ij})$, $B = (b_{ij})$ and $C = (c_{ij})$ be in $M_n(\mathbb{R})$.
+
+  *Step 1: addition.* In position $(i, j)$ the laws of addition are laws for the real numbers $a_{ij}$, $b_{ij}$, $c_{ij}$. So addition is associative and commutative, the zero matrix is neutral, and $(-a_{ij})$ is the negative of $A$.
+
+  *Step 2: associativity of the product.* The entry of $(A B) C$ in position $(i, j)$ is
+  $$\sum_{l=1}^{n} \Big( \sum_{k=1}^{n} a_{ik} b_{kl} \Big) c_{lj} = \sum_{l=1}^{n} \sum_{k=1}^{n} a_{ik} b_{kl} c_{lj} .$$
+  Both sums are finite, so they may be exchanged. This gives
+  $$\sum_{k=1}^{n} \sum_{l=1}^{n} a_{ik} b_{kl} c_{lj} = \sum_{k=1}^{n} a_{ik} \Big( \sum_{l=1}^{n} b_{kl} c_{lj} \Big) ,$$
+  which is the entry of $A (B C)$ in the same position. Here we used that real numbers multiply associatively and distribute over finite sums.
+
+  *Step 3: the identity.* In $(I A)_{ij} = \sum_k I_{ik} a_{kj}$ only the term $k = i$ can be nonzero, and it equals $a_{ij}$. In $(A I)_{ij} = \sum_k a_{ik} I_{kj}$ only the term $k = j$ can be nonzero, and it equals $a_{ij}$. So $I A = A = A I$.
+
+  *Step 4: distributivity.* In position $(i, j)$,
+  $$\sum_{k} a_{ik} (b_{kj} + c_{kj}) = \sum_{k} a_{ik} b_{kj} + \sum_{k} a_{ik} c_{kj} ,$$
+  so $A (B + C) = A B + A C$. The same computation with the sum in the left factor gives $(B + C) A = B A + C A$. Both have to be checked, because multiplication need not be commutative. $\blacksquare$
+
+  *Where the hypotheses enter.* The matrices are square of one fixed size $n$, so the sum and the product of any two of them are defined and lie in $M_n(\mathbb{R})$. From $\mathbb{R}$ we used only the ring laws. Commutativity of multiplication in $\mathbb{R}$ was not used.
+source:
+  path: library/evidence/zero-divisors.md
+references:
+- grp.foundations.eg-invertible-matrices
+requires:
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Steps 1 to 4 verify the laws in this definition one by one, with distributivity on both sides.
+steps:
+- id: additive
+  output: The matrices form an abelian group under addition.
+- id: associative
+  output: Exchanging the two finite sums shows that (AB)C and A(BC) have the same entries.
+- id: identity
+  output: IA = A = AI.
+- id: distributive
+  output: Multiplication distributes over addition on both sides.
+lean:
+  path: lean/Arche/Lessons/Rings/FirstExamples.lean
+  declaration: Arche.Lessons.Rings.FirstExamples.matrices
+  scope: >-
+    For n ≥ 1, the entry formulas of the statement and the ring laws checked one by one
+    (structure RingLaws). matrixLaws holds the argument for entries in any ring and any n, with
+    the exchange of the two finite sums as the step for associativity. No ring instance on
+    matrices is used.

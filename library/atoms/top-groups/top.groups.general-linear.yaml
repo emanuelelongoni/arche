@@ -1,0 +1,24 @@
+id: top.groups.general-linear
+kind: statement
+cluster: top-groups
+status: draft
+body: |-
+  **The general linear group is a topological group.** Let $n \ge 1$. Give the set $M_n(\mathbb{R})$ of real $n \times n$ matrices the product topology of $n^2$ copies of $\mathbb{R}$, one for each position $(i, j)$. Give the subset $GL_n(\mathbb{R})$ of invertible matrices the subspace topology.
+
+  1. Matrix multiplication $GL_n(\mathbb{R}) \times GL_n(\mathbb{R}) \to GL_n(\mathbb{R})$ is continuous.
+  2. Inversion $GL_n(\mathbb{R}) \to GL_n(\mathbb{R})$, $A \mapsto A^{-1}$, is continuous.
+
+  So $GL_n(\mathbb{R})$ is a topological group under multiplication.
+
+  The operation must be multiplication. Addition of matrices is not an operation on $GL_n(\mathbb{R})$, because $I$ and $-I$ are invertible and $I + (-I) = 0$ is not.
+source:
+  path: library/evidence/topological-groups.md
+references:
+- top.groups.euclidean
+requires:
+- atom: top.groups.definition
+  capability: read
+  reason: Both the product and the inversion have to be continuous.
+- atom: grp.foundations.eg-invertible-matrices
+  capability: read
+  reason: It defines the general linear group as the group of invertible matrices under multiplication.

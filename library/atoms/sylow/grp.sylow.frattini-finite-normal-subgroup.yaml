@@ -1,0 +1,35 @@
+id: grp.sylow.frattini-finite-normal-subgroup
+kind: statement
+cluster: sylow
+status: draft
+body: |-
+  **Theorem (the Frattini argument for a finite normal subgroup of any group).** Let $G$ be a group, finite or infinite, let $N$ be a finite normal subgroup of $G$, let $p$ be a prime, and let $P$ be a Sylow $p$-subgroup of $N$. Then
+
+  $$G = N \, N_G(P) ,$$
+
+  that is, every $g \in G$ is a product $g = nu$ with $n \in N$ and $uPu^{-1} = P$.
+
+  Only $N$ has to be finite. If $p$ does not divide $|N|$, then $P = \lbrace e \rbrace$, $N_G(P) = G$, and the statement holds but says nothing.
+source:
+  path: library/evidence/roman-index-groups.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #399.'
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: P is a Sylow subgroup of the finite group N.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: N is assumed to be normal in G.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The second factor is the normaliser of P in G.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The equality is between G and a set of products.
+relations:
+- relation: generalises
+  target: grp.sylow.frattini-argument
+  reason: Part (a) of that theorem is the case of a finite group G.

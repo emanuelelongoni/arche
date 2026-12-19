@@ -1,0 +1,28 @@
+id: grp.foundations.product-order-forces-pairwise-coprime
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (when the order of the product is the product of the orders).** Let $r \ge 1$, and let $a_1, \dots, a_r$ be elements of a group that commute in pairs and have finite orders $n_1, \dots, n_r$. If
+
+  $$|a_1 a_2 \cdots a_r| = n_1 n_2 \cdots n_r ,$$
+
+  then the orders are coprime in pairs: $\gcd(n_i, n_j) = 1$ for $i \ne j$.
+
+  This is the converse of [[grp.foundations.pairwise-coprime-orders-product]]. The two together say that the order of the product equals the product of the orders exactly when the orders are coprime in pairs.
+source:
+  path: library/evidence/roman-index-groups.md
+references:
+- grp.foundations.pairwise-coprime-orders-product
+requires:
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The factors are assumed to commute in pairs.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The statement compares the orders of the factors with the order of the product.
+relations:
+- relation: contrasts-with
+  target: grp.foundations.pairwise-coprime-orders-product
+  reason: That corollary assumes coprime orders and computes the order of the product. This one assumes the value
+    of the order and deduces that the orders are coprime.

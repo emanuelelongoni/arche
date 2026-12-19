@@ -1,0 +1,37 @@
+id: x.grp.actions.p-group-fixed-point-congruence.solution
+kind: solution
+cluster: actions
+status: draft
+body: |-
+  *Idea.* The two numbers differ by a multiple of $p$, so $p$ divides both or neither.
+
+  By [[grp.actions.p-group-fixed-point-congruence]], which allows an infinite $p$-group, $|X^G| \equiv |X| \pmod p$. So there is an integer $m$ with $|X| = |X^G| + mp$.
+
+  If $p$ divides $|X^G|$, then it divides $|X^G| + mp = |X|$. If $p$ divides $|X|$, then it divides $|X| - mp = |X^G|$. $\blacksquare$
+
+  *How to read the answer.* $0$ is a multiple of $p$. So if $p$ divides $|X|$, there may be no fixed point at all. If $p$ does not divide $|X|$, then $|X^G| \ne 0$ and there is at least one.
+source:
+  path: library/evidence/roman-index-groups.md
+solves: x.grp.actions.p-group-fixed-point-congruence
+lean:
+  path: lean/Arche/Lessons/Actions/PGroupCongruence.lean
+  declaration: Arche.Lessons.Actions.PGroupCongruence.problem
+  scope: The equivalence with the hypotheses of the problem, finite or infinite G. The have difference gives
+    the integer m, and both is the second step. The second conclusion is the closing remark, that there is a
+    fixed point when p does not divide |X|.
+references:
+- grp.actions.p-group-fixed-point-congruence
+annotations:
+  provenance:
+  - 'Written by Archē for #399.'
+requires:
+- atom: grp.actions.p-group-fixed-point-congruence
+  capability: apply
+  reason: The number of fixed points is congruent to the size of X modulo p.
+steps:
+- id: difference
+  output: '|X| = |X^G| + mp for some integer m.'
+- id: both
+  output: p divides |X| exactly when it divides |X^G|.
+  after:
+  - difference

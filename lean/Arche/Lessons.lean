@@ -87,6 +87,7 @@ import Arche.Lessons.Homomorphisms.SimpleGroups
 import Arche.Lessons.Linear.AffineTwoTransitive
 import Arche.Lessons.Linear.BasisExtension
 import Arche.Lessons.Linear.Channels
+import Arche.Lessons.Linear.Closure
 import Arche.Lessons.Linear.Coordinates
 import Arche.Lessons.Linear.CyclicSpace
 import Arche.Lessons.Linear.DualKernel

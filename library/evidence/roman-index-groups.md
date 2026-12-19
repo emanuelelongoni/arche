@@ -38,3 +38,33 @@ The printed answer to exercise 17 multiplies transpositions that match the
 two lists point by point. This fails when the lists overlap. Our proof chooses
 one permutation that carries the whole list, and corrects its parity with the
 two targets that are left over.
+
+## Three facts about normality
+
+Ticket #398, units `RG.x8.31`, `RG.x8.37` and `RG.n13.self-normalising`. The
+first two are exercises, so a problem sets each in full.
+
+* [A subgroup of prime index with one more two-sided coset is normal](../atoms/cosets/grp.cosets.prime-index-one-two-sided-coset.yaml), its [proof](../atoms/cosets/grp.cosets.prime-index-one-two-sided-coset.proof-enlarge-to-the-normaliser.yaml), and the [problem](../atoms/cosets/x.grp.cosets.prime-index-one-two-sided-coset.yaml) for exercise 31
+* [The subgroups of finite index meet in a normal subgroup](../atoms/cosets/grp.cosets.finite-index-intersection-normal.yaml), its [proof](../atoms/cosets/grp.cosets.finite-index-intersection-normal.proof-conjugation-permutes-the-family.yaml), and the [problem](../atoms/cosets/x.grp.cosets.finite-index-intersection-normal.yaml) for exercise 37
+* [Self-normalising subgroups](../atoms/cosets/grp.cosets.self-normalising.yaml), with [an example and a non-example](../atoms/cosets/grp.cosets.eg-transposition-self-normalising-or-not.yaml)
+
+The printed answer to exercise 37 uses that a conjugate of the intersection
+has finite index. That can fail. Our proof conjugates the members of the
+family instead.
+
+## Full actions and actions of infinite groups
+
+Ticket #399, units `RG.n12.full`, `RG.t12.5`, `RG.x12.3.b` and `RG.x12.17`.
+
+* [Full and fully faithful actions](../atoms/actions/grp.actions.full-action.yaml)
+* [The fixed-point congruence for any p-group](../atoms/actions/grp.actions.p-group-fixed-point-congruence.yaml), its [proof](../atoms/actions/grp.actions.p-group-fixed-point-congruence.proof-pass-to-the-quotient-by-the-kernel.yaml), and the [problem](../atoms/actions/x.grp.actions.p-group-fixed-point-congruence.yaml) for exercise 3(b)
+* [The Frattini argument for a finite normal subgroup](../atoms/sylow/grp.sylow.frattini-finite-normal-subgroup.yaml), its [proof](../atoms/sylow/grp.sylow.frattini-finite-normal-subgroup.proof-correct-by-an-element-of-the-normal-subgroup.yaml), and the [problem](../atoms/sylow/x.grp.sylow.frattini-finite-normal-subgroup.yaml) for exercise 17
+
+## Diffie–Hellman key agreement
+
+Ticket #402, unit `RG.n4.diffie-hellman`. No statement about security is
+proved. Each is worded as an assumption or as quoted background.
+
+* [The key agreement](../atoms/foundations/grp.foundations.diffie-hellman.yaml), with [an example modulo 29](../atoms/foundations/grp.foundations.eg-diffie-hellman-mod-29.yaml)
+* [Both parties find the same key](../atoms/foundations/grp.foundations.diffie-hellman-keys-agree.yaml), with its [proof](../atoms/foundations/grp.foundations.diffie-hellman-keys-agree.proof-multiply-the-exponents.yaml)
+* [What the security assumes](../atoms/foundations/grp.foundations.diffie-hellman-assumption.yaml)

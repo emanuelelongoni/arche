@@ -19,7 +19,7 @@ body: |-
 
   *Where the hypotheses enter.* Normality of $N$ keeps $gPg^{-1}$ inside $N$ in step 1. Finiteness of $N$ is what the two Sylow facts need in steps 1 and 2. Nothing is counted in $G$, so its size plays no part. In the language of actions, $N$ is transitive on its Sylow $p$-subgroups and $N_G(P)$ is the stabiliser of one of them, so the result is a case of the factorisation in [[grp.actions.transitive-subgroup-factorisation]].
 source:
-  path: library/index/RG/chapter-12.json
+  path: library/evidence/roman-index-groups.md
 proves: grp.sylow.frattini-finite-normal-subgroup
 lean:
   path: lean/Arche/Lessons/Sylow/FrattiniFiniteNormal.lean
@@ -70,6 +70,9 @@ steps:
   technique: tech.frattini-argument
 relations:
 - relation: same-idea-as
+  target: grp.sylow.frattini-argument.proof-conjugate-back-inside
+  reason: Part (a) of that proof is the same argument, written for a finite group G. It never uses that G is finite.
+- relation: same-idea-as
   target: grp.sylow.frattini-argument.proof-transitive-normal-subgroup
   reason: That proof, for a finite group G, uses the same correction, stated first as a lemma about a transitive
-    subgroup. Its lemma needs no finiteness, and this proof shows that only N has to be finite.
+    subgroup. Its lemma needs no finiteness.

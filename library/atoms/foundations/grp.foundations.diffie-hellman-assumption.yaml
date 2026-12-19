@@ -5,7 +5,7 @@ status: draft
 body: |-
   **What the secrecy of a Diffie–Hellman key rests on.** In the key agreement [[grp.foundations.diffie-hellman]] a listener learns $p$, $g$, $A = g^a$ and $B = g^b$. The group law gives $AB = g^{a+b}$ at once, but the key is $K = g^{ab}$.
 
-  *The assumption.* The **computational Diffie–Hellman assumption** for the groups $(\mathbb{Z}/p)^\times$ says: for large, suitably chosen primes $p$, no efficient method on an ordinary computer finds $g^{ab}$ from $p$, $g$, $g^a$ and $g^b$, for random $a$ and $b$, except with negligible probability. This is an assumption. Nobody has proved it. It is believed because the methods found so far for ordinary computers are too slow for such primes. The word *ordinary* matters: Shor's algorithm, quoted here without proof, computes discrete logarithms efficiently on a large quantum computer.
+  *The assumption.* The **computational Diffie–Hellman assumption** for the groups $(\mathbb{Z}/p)^\times$ says: for large, suitably chosen primes $p$, no efficient method on an ordinary computer finds $g^{ab}$ from $p$, $g$, $g^a$ and $g^b$, for random $a$ and $b$, except with negligible probability. Size alone is not enough: if $p - 1$ has only small prime factors, discrete logarithms modulo $p$ are easy to compute (quoted without proof). This is an assumption. Nobody has proved it. It is believed because the methods found so far for ordinary computers are too slow for such primes. The word *ordinary* matters: Shor's algorithm, quoted here without proof, computes discrete logarithms efficiently on a large quantum computer.
 
   *What it is not about.* The key is determined by the public data, since $A = g^a$ fixes $a$ modulo $p - 1$ when $g$ is a generator. With unlimited time a listener can list the powers of $g$ until $A$ appears, read off $a$, and compute $B^a$. For a small prime this takes moments ([[grp.foundations.eg-diffie-hellman-mod-29]]). So the claim is about the cost of a computation, not about missing information.
 
@@ -15,7 +15,7 @@ body: |-
 
   *The assumption covers a listener only.* Suppose that Mallory can also stop and replace messages. She picks her own number $m$ and sends $g^m$ to both parties in place of $A$ and $B$. Alice then computes $(g^m)^a = A^m$ and Bob computes $(g^m)^b = B^m$, and Mallory can compute both, because she has seen $A$ and $B$. Each of the two believes that the key is shared with the other, and each shares it with Mallory. No hard computation was needed, so the assumption gives no protection. The bare protocol does not say who sent a message. To resist such an active attacker, the parties need some separate way to check who sent $A$ and $B$, such as signatures.
 source:
-  path: library/index/RG/chapter-4.json
+  path: library/evidence/roman-index-groups.md
 references:
 - grp.foundations.diffie-hellman
 - grp.foundations.eg-diffie-hellman-mod-29

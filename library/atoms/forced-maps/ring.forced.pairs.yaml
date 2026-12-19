@@ -1,0 +1,31 @@
+id: ring.forced.pairs
+kind: statement
+cluster: forced-maps
+status: draft
+body: |-
+  Let $D$ be an integral domain and let $P$ be the set of pairs $(a, b)$ with $a, b \in D$ and $b \ne 0$. For two pairs in $P$ write
+  $$(a, b) \sim (c, d) \quad\text{when}\quad ad = bc.$$
+
+  1. The relation $\sim$ is an equivalence relation on $P$.
+  2. Write $a/b$ for the class $\lbrace (c, d) \in P : ad = bc \rbrace$ of $(a, b)$. Then for $(a, b)$ and $(c, d)$ in $P$ we have $a/b = c/d$ if and only if $ad = bc$.
+source:
+  path: library/sources/R.p105-108.names.json
+  part: pairs
+references:
+- R.p105-108.integer-pairs
+- R.p105-108.relation
+- R.p105-108.equality
+- A.p294-297.class
+- A.p294-297.fraction-pairs
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: The entries lie in an integral domain, and the second entry of each pair is nonzero.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The statement names the three axioms and the class of a pair.
+relations:
+- relation: illuminates
+  target: ring.forced.arithmetic
+  reason: That atom takes the fraction field as given and quotes the cross product test. Here the test
+    is the definition, and the point to settle is that it sorts the pairs into classes.

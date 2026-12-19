@@ -1,0 +1,23 @@
+id: ring.forced.false-pairs-any-ring
+kind: refuted-claim
+cluster: forced-maps
+status: draft
+body: |-
+  **False:** for every commutative ring $R$ with $1 \ne 0$, the rule "$(a, b) \sim (c, d)$ when $ad = bc$" defines an equivalence relation on the set of pairs $(a, b)$ with $a, b \in R$ and $b \ne 0$.
+source:
+  path: library/sources/R.p105-108.names.json
+  part: any-ring
+references:
+- arche.forced.any-ring
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Specialise the ring convention to commutative multiplication and 1 ≠ 0.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The claim is that the three axioms hold.
+relations:
+- relation: contrasts-with
+  target: ring.forced.pairs
+  reason: The rule is the same. The claim drops the hypothesis that a product of two nonzero elements
+    is nonzero.

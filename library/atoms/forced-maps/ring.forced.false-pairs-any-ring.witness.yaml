@@ -1,0 +1,52 @@
+id: ring.forced.false-pairs-any-ring.witness
+kind: witness
+cluster: forced-maps
+status: draft
+body: |-
+  Take $R = \mathbb{Z}/4\mathbb{Z}$, a commutative ring in which $1 \ne 0$, and the three pairs $(0, 1)$, $(0, 2)$ and $(2, 1)$. Their second entries are nonzero.
+
+  *The first two are related.* $0 \cdot 2 = 0 = 1 \cdot 0$, so $(0, 1) \sim (0, 2)$.
+
+  *The last two are related.* $0 \cdot 1 = 0 = 2 \cdot 2$, so $(0, 2) \sim (2, 1)$.
+
+  *The outer two are not.* $0 \cdot 1 = 0$ and $1 \cdot 2 = 2 \ne 0$, so $(0, 1) \not\sim (2, 1)$.
+
+  Transitivity fails, so $\sim$ is not an equivalence relation on these pairs.
+
+  *Which step breaks.* In the argument for a domain, [[ring.forced.pairs.proof]], the equation $d(af - be) = 0$ still holds. Here it reads $2 \cdot (0 \cdot 1 - 1 \cdot 2) = 2 \cdot 2 = 0$. The middle denominator $2$ is nonzero and so is the second factor, so the $2$ cannot be cancelled.
+source:
+  path: library/sources/R.p105-108.names.json
+  part: any-ring.witness
+references:
+- arche.forced.any-ring
+- ring.forced.pairs.proof
+requires:
+- atom: ring.residues.quotient
+  capability: apply
+  reason: Compute with classes of integers modulo 4.
+- atom: grp.order.equivalence-relation
+  capability: apply
+  reason: One failure of transitivity refutes the claim.
+refutes: ring.forced.false-pairs-any-ring
+lean:
+  path: lean/Arche/Lessons/Rings/FractionPairs.lean
+  declaration: Arche.Lessons.Rings.FractionPairs.fails_modulo_four
+  scope: >-
+    The three named pairs in the integers modulo 4, with 1 ≠ 0, the two relations that hold, the one that
+    fails, the nonzero difference 2 multiplied to zero by the middle denominator, and the conclusion that
+    the relation is not an equivalence relation, deduced from the failure of transitivity.
+steps:
+- id: pairs
+  output: The second entries of (0, 1), (0, 2) and (2, 1) are nonzero in ℤ/4ℤ.
+- id: related
+  output: (0, 1) ~ (0, 2) and (0, 2) ~ (2, 1).
+  after:
+  - pairs
+- id: fails
+  output: (0, 1) and (2, 1) are not related, because 0 ≠ 2.
+  after:
+  - pairs
+- id: obstruction
+  output: The nonzero middle denominator 2 multiplies the nonzero difference 0 · 1 − 1 · 2 = 2 to zero.
+  after:
+  - fails

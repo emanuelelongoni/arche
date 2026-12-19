@@ -1,0 +1,41 @@
+id: cat.product-examples.disjoint-union.proof
+kind: proof
+cluster: cat-product-examples
+status: draft
+body: |-
+  *Idea.* Every member of $X + Y$ carries a tag that says where it comes from. A function on $X + Y$ can be defined on the two parts separately, and the two given functions say what it must do there.
+
+  *Step 1: existence.* A member of $X + Y$ has the tag $0$ or the tag $1$, and not both. If the tag is $0$, it is $(x, 0)$ for exactly one $x \in X$. If it is $1$, it is $(y, 1)$ for exactly one $y \in Y$. So
+  $$v(x, 0) = f(x), \qquad v(y, 1) = g(y)$$
+  defines a function $v \colon X + Y \to S$. By definition $v(i_1(x)) = f(x)$ and $v(i_2(y)) = g(y)$. So $v \circ i_1 = f$ and $v \circ i_2 = g$.
+
+  *Step 2: uniqueness.* Let $w \colon X + Y \to S$ also satisfy $w \circ i_1 = f$ and $w \circ i_2 = g$. Then $w(x, 0) = w(i_1(x)) = f(x) = v(x, 0)$ for every $x \in X$, and $w(y, 1) = w(i_2(y)) = g(y) = v(y, 1)$ for every $y \in Y$. These are all members of $X + Y$, so $w = v$. $\blacksquare$
+
+  *What was used.* Step 1 needs that no member has both tags, so that $v$ is well defined. Step 2 needs that every member has one of the tags, so that nothing is left free.
+source:
+  path: library/evidence/smith-slices.md
+references: []
+proves: cat.product-examples.disjoint-union
+annotations:
+  provenance:
+  - 'Written by Archē for #498.'
+requires:
+- atom: cat.biproduct.coproduct
+  capability: apply
+  reason: The two steps are the two halves of its condition.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Functions are equal when they agree at every input.
+steps:
+- id: exists
+  output: The two functions define one function by cases on the tag.
+- id: unique
+  output: The two equations fix the value at every member.
+lean:
+  path: lean/Arche/Lessons/Category/ProductExamples.lean
+  declaration: Arche.Lessons.Category.ProductExamples.disjoint_union
+  scope: >-
+    Both parts, the plain union of two equal one-element sets, and the case X empty. The tagged union is
+    Lean's sum type, where inl x is (x, 0) and inr y is (y, 1). The first conjunct is the coproduct property
+    in the category of types in one universe. The second gives existence and uniqueness with X, Y and S in
+    independent universes. Steps 1 and 2 are by_cases_on_tag.

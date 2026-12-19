@@ -1,0 +1,61 @@
+id: cat.product-examples.finite-ordinals.proof
+kind: proof
+cluster: cat-product-examples
+status: draft
+body: |-
+  *Idea.* To add, put the numbers below $n$ after those below $m$. To multiply, arrange the numbers below $mn$ in $m$ rows of length $n$. For part 3 count arrows.
+
+  *Step 1: coproducts.* Each number below $m + n$ is either $i$ with $i < m$ or $m + j$ with $j < n$. It is never both, and $i$ or $j$ is determined by it. So for functions $f \colon m \to s$ and $g \colon n \to s$ we can define $v \colon m + n \to s$ by $v(i) = f(i)$ and $v(m + j) = g(j)$. Then $v \circ i_1 = f$ and $v \circ i_2 = g$. These two equations fix every value of $v$. This proves part 1. It is the argument for disjoint unions in [[cat.product-examples.disjoint-union.proof]], with "below $m$" and "not below $m$" as the two tags.
+
+  *Step 2: rows.* Let $k < mn$. Then $n > 0$. Let $i$ be the largest number with $i \cdot n \le k$, and put $j = k - i \cdot n$. Since $(i + 1) \cdot n > k$, we have $j < n$. Since $i \cdot n \le k < mn$, we have $i < m$. If also $k = i' \cdot n + j'$ with $j' < n$, then $i' \cdot n \le k < (i' + 1) \cdot n$. So $i' = i$ and $j' = j$. Conversely, $i < m$ and $j < n$ give $i \cdot n + j < i \cdot n + n \le mn$. So $k \mapsto (p_1(k), p_2(k))$ is a bijection from the numbers below $mn$ to the pairs $(i, j)$ with $i < m$ and $j < n$.
+
+  *Step 3: products.* Let $a \colon s \to m$ and $b \colon s \to n$ be functions. A function $u \colon s \to mn$ has $p_1 \circ u = a$ and $p_2 \circ u = b$ if and only if, for each $x < s$, the number $u(x)$ is in row $a(x)$ and place $b(x)$. By step 2 there is exactly one such number, $a(x) \cdot n + b(x)$. So there is exactly one such $u$. This proves part 2.
+
+  *Step 4: the product is the only number.* Let $s$ be a product of $m$ and $n$. The definition, tested with the object $1$, matches the functions $1 \to s$ with the pairs of functions $1 \to m$ and $1 \to n$. There are $s$ functions $1 \to s$ and $mn$ such pairs. So $s = mn$.
+
+  *Step 5: the coproduct is the only number.* Let $s$ be a coproduct of $m$ and $n$. The definition, tested with the object $2$, matches the functions $s \to 2$ with the pairs of functions $m \to 2$ and $n \to 2$. So $2^s = 2^m \cdot 2^n = 2^{m + n}$, and therefore $s = m + n$. $\blacksquare$
+
+  *The zero cases.* If $m = 0$ or $n = 0$, then $mn = 0$ and $p_1$, $p_2$ are empty functions. Step 3 still holds. If there are functions $a$ and $b$ at all, then $s = 0$, and $u$ is the empty function.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.product-examples.disjoint-union.proof
+proves: cat.product-examples.finite-ordinals
+annotations:
+  provenance:
+  - 'Written by Archē for #498.'
+requires:
+- atom: cat.examples.finite-sets
+  capability: apply
+  reason: There are n to the power m functions from m to n.
+- atom: cat.biproduct.coproduct
+  capability: apply
+  reason: Steps 1 and 5 use its condition.
+- atom: cat.products.binary
+  capability: apply
+  reason: Steps 3 and 4 use its condition.
+- atom: cat.product-examples.disjoint-union.proof
+  capability: read
+  reason: Step 1 follows the argument given there.
+steps:
+- id: add
+  output: Every number below m + n is below m or is m plus a number below n, and not both.
+- id: rows
+  output: Every number below mn has exactly one row and one place in the row.
+- id: multiply
+  output: The mediating function is x ↦ a(x) · n + b(x).
+  after:
+  - rows
+- id: only-product
+  output: Counting arrows from 1 gives s = mn.
+- id: only-coproduct
+  output: Counting arrows to 2 gives s = m + n.
+lean:
+  path: lean/Arche/Lessons/Category/ProductExamples.lean
+  declaration: Arche.Lessons.Category.ProductExamples.finite_ordinals
+  scope: >-
+    Parts 1 to 3, with Fin n for the object n, including m = 0 and n = 0. Also the product in the opposite
+    category, the two lists of values for 2 and 3, and the numbers 2 and 4 in the last remark. Step 1 is
+    add_function, step 2 is rows and in_range, where the row is the quotient k / n, step 3 is mul_function,
+    steps 4 and 5 are only_product and only_coproduct. Mathlib's coding of pairs of finite ordinals is not
+    used.

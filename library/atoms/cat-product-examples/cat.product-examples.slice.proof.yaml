@@ -1,0 +1,68 @@
+id: cat.product-examples.slice.proof
+kind: proof
+cluster: cat-product-examples
+status: draft
+body: |-
+  *Idea.* Two triangles out of one object $s \colon S \to X$ of the slice, one to $f$ and one to $g$, are the same data as two arrows $a \colon S \to A$ and $b \colon S \to B$ with $f \circ a = g \circ b$. These are the data that a pullback is tested with.
+
+  *Step 1: the test data agree.* Let $s \colon S \to X$ have a triangle to $f$ with connecting arrow $a$, and one to $g$ with connecting arrow $b$. Then $f \circ a = s = g \circ b$. Conversely, let $a$ and $b$ satisfy $f \circ a = g \circ b$. Let $s$ be the common composite. Then $a$ and $b$ are connecting arrows of triangles from $s$ to $f$ and to $g$, and no other $s$ will do.
+
+  *Step 2: the candidates agree.* Step 1 with $S = E$, $a = p$, $b = q$ gives the first claim of part 1. It also gives part 2. If $o \colon O \to X$ is a product of $f$ and $g$ in $C/X$ and its projections have connecting arrows $p$ and $q$, then $f \circ p = o = g \circ q$.
+
+  *Step 3: the mediating arrows agree.* Let $a$, $b$ and $s$ be as in step 1. An arrow $s \to e$ in $C/X$ that gives the two triangles has a connecting arrow $u \colon S \to E$ with
+  $$e \circ u = s, \qquad p \circ u = a, \qquad q \circ u = b .$$
+  The first equation follows from the second, since $e \circ u = f \circ p \circ u = f \circ a = s$. So an arrow $u$ of $C$ satisfies all three if and only if it satisfies the last two. This is the decisive step. Being a map over $X$ costs nothing extra.
+
+  *Step 4: conclude.* By steps 1 and 3 both conditions say the same. For all $a \colon S \to A$ and $b \colon S \to B$ with $f \circ a = g \circ b$ there is exactly one $u \colon S \to E$ with $p \circ u = a$ and $q \circ u = b$. This proves part 1.
+
+  *Step 5: sets.* By [[cat.pullback.book]] the matching pairs with their coordinate projections form a pullback of $f$ and $g$ in the category of sets. Part 1 turns it into a product in $\mathsf{Set}/X$. $\blacksquare$
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.pullback.book
+proves: cat.product-examples.slice
+annotations:
+  provenance:
+  - 'Written by Archē for #498.'
+requires:
+- atom: cat.slices.slice-laws
+  capability: apply
+  reason: Arrows of the slice are compared by their connecting arrows.
+- atom: cat.products.binary
+  capability: apply
+  reason: Step 4 writes out its condition in the slice.
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Step 4 compares the condition with that for a pullback.
+- atom: cat.pullback.book
+  capability: apply
+  reason: It shows that the matching pairs form a pullback in sets.
+steps:
+- id: data
+  output: Two triangles from one object of the slice are two arrows that agree after f and g.
+- id: candidates
+  output: The projections of a product in the slice satisfy f ∘ p = g ∘ q.
+  after:
+  - data
+- id: mediator
+  output: The equation over X follows from the equation with a projection.
+  after:
+  - data
+- id: same
+  output: The two universal conditions are the same.
+  after:
+  - candidates
+  - mediator
+- id: sets
+  output: Matching pairs give products of sets over X.
+  after:
+  - same
+lean:
+  path: lean/Arche/Lessons/Category/ProductExamples.lean
+  declaration: Arche.Lessons.Category.ProductExamples.slice_products
+  scope: >-
+    Parts 1 to 3, for any category with objects and arrows in independent universes. Part 3 is for types in
+    any one universe. Also the numbers 8, 3 and 25 of the coloured sets, by enumeration, and the two small
+    cases. Sl and Tri are the objects and triangles of SliceCategories. Step 1 is test_data, step 3 is
+    over_free, steps 2 and 4 are slice_iff. Step 5 is matching_pairs, from the certificate of
+    cat.pullback.book. Mathlib's Over category is not used.

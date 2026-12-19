@@ -109,11 +109,19 @@
         118
       ],
       "about": "The componentwise order on the Cartesian product gives products in Pos.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.product-examples.ordered-sets",
         "grp.order.product-order"
       ],
-      "gap": "The order and its order-preserving projections are held. That pairing of order-preserving maps is order-preserving and unique, so that this is a product in Pos, is not."
+      "note": "Part 3. Part 2 is the same for preorders.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.product-examples.ordered-sets.proof"
+        ],
+        "note": "The book leaves the last check to the reader."
+      }
     },
     {
       "id": "S.n12.2.grp",
@@ -159,12 +167,17 @@
         119
       ],
       "about": "Conjunction is a product in the category of sentences under entailment.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The example. Closest: `cat.receipts.scope`.",
+      "status": "exact",
+      "atoms": [
+        "cat.product-examples.entailment"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.product-examples.entailment.proof"
+        ]
+      },
+      "note": "Part 1."
     },
     {
       "id": "S.n12.2.slice",
@@ -174,15 +187,20 @@
         119
       ],
       "about": "$\\mathrm{Set}/X$ has binary products: the pairs on which the two maps to $X$ agree.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.product-examples.slice",
         "cat.pullback.book",
-        "cat.square.slice"
+        "cat.slices.coloured"
       ],
-      "gap": "The set of matching pairs is held as a pullback. That a pullback over $X$ is a product in the slice over $X$ is not stated.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "different",
+        "atoms": [
+          "cat.product-examples.slice.proof"
+        ],
+        "note": "The book takes the set of matching pairs and leaves the check of the property to the reader. We show that a product in any slice is a pullback, and take the pullback of sets as known."
+      },
+      "note": "Part 3. Part 1 is the fact for any category."
     },
     {
       "id": "S.n12.2.two-set",
@@ -192,12 +210,18 @@
         119
       ],
       "about": "Sets with at most two members do not have all binary products.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The example. A proof has to rule out every candidate, for instance by counting arrows from a singleton.",
+      "status": "exact",
+      "atoms": [
+        "cat.product-examples.missing"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "different",
+        "atoms": [
+          "cat.product-examples.missing"
+        ],
+        "note": "The book says only that four members are needed. We count arrows from a one-element set, which excludes every object of the category."
+      },
+      "note": "Second half."
     },
     {
       "id": "S.n12.2.preorder",
@@ -207,20 +231,20 @@
         120
       ],
       "about": "A product in a preorder category is a greatest lower bound, so it may fail to exist.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.product-examples.preorder",
+        "cat.product-examples.missing",
         "x.cat.order.poset-limit",
-        "x.cat.order.poset-limit.solution",
-        "grp.order.supremum",
-        "cat.order.thin"
+        "grp.order.supremum"
       ],
-      "gap": "Proved for limits of any non-empty diagram in a partial order. Missing are the case of two objects read as a binary product, the preorder (the solution uses antisymmetry only to get a single vertex), and an example of a pair without a product.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "x.cat.order.poset-limit.solution"
+          "cat.product-examples.preorder.proof"
         ]
-      }
+      },
+      "note": "Part 1. The atom on missing products has the pair without a greatest lower bound."
     },
     {
       "id": "S.d48",
@@ -304,15 +328,24 @@
         122
       ],
       "about": "$X\\times X$ has several automorphisms in Set, such as the swap, so uniqueness holds only with the projections.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.product-examples.swap",
         "grp.products.product-commutative-associative"
       ],
-      "gap": "The remark that the swap is not the identity is held for groups. The caution for sets, or for an arbitrary category, is not.",
       "print": {
         "where": "claim",
         "fault": "edge-case",
-        "note": "The two maps named as different coincide when $X$ has at most one member. The example needs at least two members."
+        "note": "The two maps named as different coincide when $X$ has at most one member. The example needs at least two members.",
+        "corrected": [
+          "cat.product-examples.swap"
+        ]
+      },
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.product-examples.swap.proof"
+        ]
       }
     },
     {
@@ -447,11 +480,13 @@
         126
       ],
       "about": "The injections of a coproduct need not be injective.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.product-examples.injections.witness",
+        "cat.product-examples.injections",
         "cat.biproduct.coproduct"
       ],
-      "gap": "Our definition says that nothing is claimed about them being monic. An example with a non-injective injection is missing here and in the book."
+      "note": "The book gives no example."
     },
     {
       "id": "S.d55",
@@ -490,13 +525,16 @@
         126
       ],
       "about": "The disjoint union of two sets with its inclusions is their coproduct in Set.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.product-examples.disjoint-union",
         "top.limits.coproduct"
       ],
-      "gap": "The disjoint union is held as a coproduct of spaces. The statement for sets, with its proof by values on tagged members, is not.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.product-examples.disjoint-union.proof"
+        ]
       }
     },
     {
@@ -507,9 +545,17 @@
         127
       ],
       "about": "In FinOrd coproducts add and products multiply, so addition and multiplication are dual.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The example."
+      "status": "exact",
+      "atoms": [
+        "cat.product-examples.finite-ordinals"
+      ],
+      "note": "Parts 1 and 2. Part 3 adds that no other number will do.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.product-examples.finite-ordinals.proof"
+        ]
+      }
     },
     {
       "id": "S.n12.7.prop",
@@ -519,9 +565,17 @@
         127
       ],
       "about": "Disjunction is a coproduct in the category of sentences under entailment.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The example. Closest: `cat.receipts.scope`."
+      "status": "exact",
+      "atoms": [
+        "cat.product-examples.entailment"
+      ],
+      "note": "Part 2.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.product-examples.entailment.proof"
+        ]
+      }
     },
     {
       "id": "S.n12.7.preorder",
@@ -531,14 +585,19 @@
         127
       ],
       "about": "A coproduct in a preorder category is a least upper bound.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.product-examples.preorder",
         "x.cat.order.poset-limit",
-        "x.cat.order.poset-limit.solution",
-        "grp.order.supremum",
-        "cat.order.thin"
+        "grp.order.supremum"
       ],
-      "gap": "Proved for colimits of any non-empty diagram in a partial order. Missing are the two-object case read as a binary coproduct, and preorders."
+      "note": "Part 2.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.product-examples.preorder.proof"
+        ]
+      }
     },
     {
       "id": "S.n12.7.free-product",

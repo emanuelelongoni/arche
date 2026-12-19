@@ -1,0 +1,40 @@
+id: cat.product-examples.entailment
+kind: statement
+cluster: cat-product-examples
+status: draft
+body: |-
+  **Theorem (conjunction and disjunction).** Let $L$ be a language with sentences and structures, and let $\mathsf{Prop}_L$ be the category of its sentences, with one arrow from $X$ to $Y$ when $X \vDash Y$ ([[cat.examples.entailment]]). Let $X$ and $Y$ be sentences.
+
+  1. Suppose that $X \wedge Y$ is a sentence that is true in exactly those structures in which both $X$ and $Y$ are true. Then $X \wedge Y$, with the arrows $X \wedge Y \to X$ and $X \wedge Y \to Y$, is a product of $X$ and $Y$ in $\mathsf{Prop}_L$.
+  2. Suppose that $X \vee Y$ is a sentence that is true in exactly those structures in which at least one of $X$ and $Y$ is true. Then $X \vee Y$, with the arrows $X \to X \vee Y$ and $Y \to X \vee Y$, is a coproduct of $X$ and $Y$ in $\mathsf{Prop}_L$.
+
+  In particular, if $L$ has the usual connectives $\wedge$ and $\vee$, any two sentences have a product and a coproduct in $\mathsf{Prop}_L$.
+
+  *The projections are entailments.* The arrow $X \wedge Y \to X$ records that $X \wedge Y$ entails $X$. It is not a function, and $X \wedge Y$ is not a set of pairs.
+
+  *A product, not the only one.* If $Y \wedge X$ is a sentence with the same meaning, it is also a product of $X$ and $Y$. More generally, a sentence is a product of $X$ and $Y$ if and only if it is true in the same structures as $X \wedge Y$. This is part 3 of [[cat.product-examples.preorder]].
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.examples.entailment
+- cat.product-examples.preorder
+annotations:
+  provenance:
+  - 'Written by Archē for #498.'
+requires:
+- atom: cat.examples.entailment
+  capability: read
+  reason: It defines entailment and the category of sentences.
+- atom: cat.products.binary
+  capability: read
+  reason: Part 1 asserts a product.
+- atom: cat.biproduct.coproduct
+  capability: read
+  reason: Part 2 asserts a coproduct.
+relations:
+- relation: specialises
+  target: cat.product-examples.preorder
+  reason: Sentences under entailment are a preorder.
+- relation: illuminates
+  target: cat.receipts.scope
+  reason: There conjunction and disjunction are read as the meet and the join of subobjects.

@@ -46,6 +46,7 @@ import Arche.Lessons.Category.NaturalNumbersObject
 import Arche.Lessons.Category.OneObject
 import Arche.Lessons.Category.OneObjectMonoids
 import Arche.Lessons.Category.OppositeLaws
+import Arche.Lessons.Category.OppositeOfSets
 import Arche.Lessons.Category.PairCodes
 import Arche.Lessons.Category.PairingSchemes
 import Arche.Lessons.Category.PointsAndProbes
@@ -53,6 +54,7 @@ import Arche.Lessons.Category.PointwiseBijections
 import Arche.Lessons.Category.Polarity
 import Arche.Lessons.Category.PosetLimits
 import Arche.Lessons.Category.ProductArrows
+import Arche.Lessons.Category.ProductExamples
 import Arche.Lessons.Category.ProductSwap
 import Arche.Lessons.Category.PullbackForms
 import Arche.Lessons.Category.QuotientSchemes
@@ -67,6 +69,7 @@ import Arche.Lessons.Category.SeparatingTerminal
 import Arche.Lessons.Category.SetQuotients
 import Arche.Lessons.Category.SetsWithAction
 import Arche.Lessons.Category.SizeOfCategories
+import Arche.Lessons.Category.SliceCategories
 import Arche.Lessons.Category.SlipSquare
 import Arche.Lessons.Category.StructuredCategories
 import Arche.Lessons.Category.SubobjectMeets

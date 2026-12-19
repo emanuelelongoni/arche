@@ -1,0 +1,40 @@
+id: cat.slices.slice-laws
+kind: statement
+cluster: cat-slices
+status: draft
+body: |-
+  **Theorem (slices and coslices are categories).** Let $C$ be a category and $X$ an object of $C$.
+
+  1. *The slice $C/X$.* Its objects are the arrows $f \colon A \to X$ of $C$. An arrow from $f \colon A \to X$ to $g \colon B \to X$ is a triple $(f, j, g)$ with $j \colon A \to B$ and $g \circ j = f$. These data form a category with
+     $$1_f = (f, 1_A, f), \qquad (g, k, h) \circ (f, j, g) = (f, k \circ j, h) .$$
+  2. *The coslice $X/C$.* Its objects are the arrows $f \colon X \to A$ of $C$. An arrow from $f \colon X \to A$ to $g \colon X \to B$ is a triple $(f, j, g)$ with $j \colon A \to B$ and $j \circ f = g$. These data form a category with the same two rules.
+  3. *Each is the dual of the other.* Write $f^\star$ for the arrow $f$ of $C$ regarded as an arrow of $C^{op}$ ([[cat.square.opposite]]). Then $(f, j, g)$ is an arrow from $f$ to $g$ in $X/C$ if and only if $(g^\star, j^\star, f^\star)$ is an arrow from $g^\star$ to $f^\star$ in $C^{op}/X$. Under this matching identities go to identities, and composites go to composites in the reverse order. So $X/C$ is the opposite of $C^{op}/X$.
+
+  *Shorthand.* Two triangles with the same sides $f$ and $g$ are equal as soon as their connecting arrows $j$ are equal. So we may write $j \colon f \to g$ for $(f, j, g)$. The two ends must then be named, because $j$ alone does not determine them ([[cat.slices.bare-triangles]]).
+
+  *Smallest case.* If $f \colon A \to X$ is the only arrow of $C$ with target $X$, then $f = 1_X$, and $C/X$ has one object and one arrow.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.slices.bare-triangles
+- cat.square.opposite
+annotations:
+  provenance:
+  - 'Written by Archē for #485.'
+requires:
+- atom: cat.square.slice
+  capability: read
+  reason: It introduces the slice and its triangles.
+- atom: cat.square.coslice
+  capability: read
+  reason: It introduces the coslice.
+- atom: cat.square.opposite
+  capability: read
+  reason: Part 3 is about the opposite category.
+- atom: cat.products.arrows
+  capability: read
+  reason: The conclusion is that the laws of a category hold.
+relations:
+- relation: contrasts-with
+  target: cat.slices.bare-triangles
+  reason: With bare arrows in place of triangles the data do not form a category.

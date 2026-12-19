@@ -1,0 +1,37 @@
+id: cat.product-examples.swap
+kind: statement
+cluster: cat-product-examples
+status: draft
+body: |-
+  **Theorem (the swap on a square).** Let $C$ be a category, and let $(P, p_1, p_2)$ be a product of an object $X$ with itself. Let $\sigma \colon P \to P$ be the *swap*, the arrow with
+  $$p_1 \circ \sigma = p_2, \qquad p_2 \circ \sigma = p_1 .$$
+
+  1. $\sigma \circ \sigma = 1_P$. So $\sigma$ is an isomorphism.
+  2. The following are equivalent.
+     - (a) $\sigma = 1_P$.
+     - (b) $p_1 = p_2$.
+     - (c) From each object $S$ of $C$ there is at most one arrow to $X$.
+  3. For a set $X$ and $P = X \times X$ we have $\sigma(x, x') = (x', x)$. Here $\sigma = 1_P$ if and only if $X$ has at most one member.
+
+  *What this warns against.* Two products of the same pair of objects are related by exactly one isomorphism *that respects the projections* ([[cat.products.comparison]]). The last words cannot be dropped. If $X$ is a set with at least two members, the identity and the swap are two different isomorphisms from $X \times X$ to itself. Only the identity respects the projections.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.products.comparison
+annotations:
+  provenance:
+  - 'Written by Archē for #498.'
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: The swap is the arrow into P with the two projections in the other order.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Part 1 asserts an isomorphism.
+relations:
+- relation: generalises
+  target: grp.products.product-commutative-associative
+  reason: Its closing remark says this for the square of a group.
+- relation: illuminates
+  target: cat.products.comparison
+  reason: It shows why the condition on the projections is needed.

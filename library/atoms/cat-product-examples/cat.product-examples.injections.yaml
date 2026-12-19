@@ -1,0 +1,24 @@
+id: cat.product-examples.injections
+kind: refuted-claim
+cluster: cat-product-examples
+status: draft
+body: |-
+  **False: "in every category whose arrows are functions, the injections of a coproduct are injective functions."**
+
+  *Why it is tempting.* The name suggests it, and it is true for sets, where $x \mapsto (x, 0)$ is injective ([[cat.product-examples.disjoint-union]]).
+
+  *What is missing.* The definition of a coproduct asks only that arrows out of $X$ and out of $Y$ can be joined to one arrow. If there is an arrow $g \colon Y \to X$, we may join $1_X$ and $g$. This gives an arrow $v$ with $v \circ i_1 = 1_X$, and then $i_1$ is injective. If there is no arrow from $Y$ to $X$, this argument is not available. The two objects may then restrict each other so much that $i_1$ has to identify members.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.product-examples.disjoint-union
+annotations:
+  provenance:
+  - 'Written by Archē for #498.'
+requires:
+- atom: cat.biproduct.coproduct
+  capability: read
+  reason: The claim is about the two arrows into a coproduct.
+- atom: cat.iso.category-of-functions
+  capability: read
+  reason: The claim is about categories whose arrows are functions.

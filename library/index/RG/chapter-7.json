@@ -378,12 +378,12 @@
         136
       ],
       "about": "Rings of real matrices of size at least 2 have zero divisors.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
+        "x.grp.linear.gl-and-sl.12.solution",
         "ring.divisors.matrix"
       ],
-      "note": "Our atom uses other $2 \\times 2$ matrices.",
-      "gap": "Sizes above 2."
+      "note": "Ours is the matrix unit $e_{21}$, whose square is 0, over any field and in every size from 2 up."
     },
     {
       "id": "RG.n7.field-no-zero-divisors",
@@ -393,16 +393,16 @@
         136
       ],
       "about": "A field has no zero divisors, because a nonzero factor can be cancelled.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "lin.turn.fields",
-        "grp.foundations.root-bound-mod-p",
-        "fld.unity.false-n-roots.witness"
+        "fld.unity.false-n-roots.witness",
+        "grp.abelian.false-finite-subgroup-of-division-ring-cyclic",
+        "lin.turn.fields"
       ],
-      "gap": "The statement and its short proof for an arbitrary field. We state it for $\\mathbb{R}$ and $\\mathbb{C}$, and otherwise only use it.",
       "proof": {
         "compare": "not-held"
-      }
+      },
+      "note": "The atoms state the fact for every field in passing, and none of them proves it."
     },
     {
       "id": "RG.n7.zn-field",
@@ -610,7 +610,7 @@
         "atoms": [
           "grp.homs.units-mod-odd-prime-power.proof-coprime-orders"
         ],
-        "note": "Both multiply an element of order $p - 1$ by $1 + p$, of order $p^{e-1}$. The print finds the second order from one binomial expansion and Lemma 7.15. Ours takes $p$th powers one at a time."
+        "note": "Both multiply an element of order $p - 1$ by $1 + p$, of order $p^{e-1}$. The print finds the second order from one binomial expansion and Lemma 7.15. Ours takes $p$-th powers one at a time."
       },
       "print": {
         "where": "proof",

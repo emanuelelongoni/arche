@@ -17,16 +17,16 @@ python3 tools/source.py grp.cosets.product-fibres   # an atom: see book_index in
 | [4. Entr'acte: Applications of Groups in Mathematics](chapter-4.md) | 19 | 12 | 0 | 4 | 3 | 0 of 0 | 3 of 5 | 0 of 0 | 2 of 19 | 0 of 19 | 5 |
 | [5. Subgroups and External Direct Products](chapter-5.md) | 100 | 99 | 0 | 1 | 0 | 30 of 43 | 26 of 26 | 18 of 20 | 3 of 100 | 31 of 100 | 10 |
 | [6. Finitely-Generated Groups; Group Templates](chapter-6.md) | 66 | 62 | 3 | 1 | 0 | 21 of 25 | 19 of 19 | 11 of 16 | 2 of 66 | 6 of 66 | 11 |
-| [7. Special Families of Groups](chapter-7.md) | 79 | 75 | 1 | 3 | 0 | 19 of 23 | 30 of 34 | 11 of 13 | 3 of 79 | 16 of 79 | 14 |
+| [7. Special Families of Groups](chapter-7.md) | 79 | 76 | 2 | 1 | 0 | 19 of 23 | 30 of 34 | 11 of 13 | 3 of 79 | 16 of 79 | 14 |
 | [8. Cosets, Index and Normal Subgroups](chapter-8.md) | 145 | 132 | 11 | 2 | 0 | 31 of 54 | 50 of 52 | 22 of 29 | 5 of 145 | 41 of 145 | 20 |
 | [9. Direct Products, Cauchy's Theorem and Finite Abelian Groups](chapter-9.md) | 74 | 69 | 4 | 0 | 1 | 17 of 22 | 23 of 26 | 9 of 12 | 7 of 74 | 2 of 74 | 15 |
 | [10. The Isomorphism Theorems](chapter-10.md) | 70 | 70 | 0 | 0 | 0 | 17 of 36 | 9 of 9 | 15 of 17 | 8 of 70 | 7 of 70 | 8 |
 | [11. Symmetric Groups](chapter-11.md) | 96 | 87 | 5 | 4 | 0 | 23 of 46 | 32 of 34 | 20 of 25 | 9 of 96 | 0 of 96 | 23 |
-| [12. Group Actions](chapter-12.md) | 91 | 89 | 1 | 1 | 0 | 18 of 45 | 26 of 26 | 21 of 23 | 8 of 91 | 2 of 91 | 10 |
-| [13. Sylow Theory](chapter-13.md) | 83 | 80 | 2 | 1 | 0 | 15 of 25 | 37 of 39 | 9 of 13 | 4 of 83 | 1 of 83 | 11 |
+| [12. Group Actions](chapter-12.md) | 91 | 86 | 1 | 4 | 0 | 18 of 45 | 26 of 26 | 21 of 23 | 8 of 91 | 2 of 91 | 10 |
+| [13. Sylow Theory](chapter-13.md) | 83 | 80 | 2 | 1 | 0 | 15 of 25 | 37 of 39 | 9 of 13 | 5 of 83 | 1 of 83 | 11 |
 | [Appendix A. Background](chapter-A.md) | 14 | 14 | 0 | 0 | 0 | 0 of 0 | 3 of 3 | 0 of 0 | 3 of 14 | 0 of 14 | 1 |
 | [Appendix B. Partially Ordered Sets and Lattices](chapter-B.md) | 63 | 62 | 0 | 1 | 0 | 18 of 20 | 12 of 12 | 8 of 8 | 1 of 63 | 2 of 63 | 11 |
-| **Whole book** | 1229 | 1164 | 33 | 28 | 4 | 273 of 444 | 333 of 351 | 180 of 217 | 70 of 1229 | 193 of 1229 | 178 |
+| **Whole book** | 1229 | 1162 | 34 | 29 | 4 | 273 of 444 | 333 of 351 | 180 of 217 | 71 of 1229 | 193 of 1229 | 178 |
 <!-- /table -->
 
 Each column counts entries, and the figures after "of" say what they are out of. A theorem with several clauses, or an exercise with several parts, can have several entries. None of these figures counts an independent review or the owner's acceptance.

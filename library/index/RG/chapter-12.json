@@ -452,7 +452,7 @@
         228
       ],
       "about": "If a $p$-group acts on a finite set $X$, then $|X| \\equiv |X^G| \\pmod p$.",
-      "status": "exact",
+      "status": "partial",
       "atoms": [
         "grp.actions.fixed-point-congruence",
         "grp.actions.p-group-fixed-point-count-congruence"
@@ -463,7 +463,7 @@
           "grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p"
         ]
       },
-      "note": "The book allows infinite $p$-groups and ours has order $p^n$. Nothing is lost: the group acts on the finite set $X$ through a finite quotient, which is again a $p$-group."
+      "gap": "Infinite $p$-groups. Ours has order $p^n$. The general case follows, because the group acts on the finite set $X$ through a finite quotient, but no atom says so."
     },
     {
       "id": "RG.n12.stabilisers-conjugate",
@@ -983,14 +983,14 @@
         233
       ],
       "about": "For a $p$-group $G$ acting on a finite set, $p$ divides $|X|$ exactly when $p$ divides $|X^G|$.",
-      "status": "exact",
+      "status": "partial",
       "atoms": [
         "x.grp.actions.fixed-point-congruence.01",
         "grp.actions.fixed-point-congruence"
       ],
       "task": "part",
-      "note": "The book allows infinite $p$-groups and ours has order $p^n$. Nothing is lost: the group acts on the finite set $X$ through a finite quotient, which is again a $p$-group.",
-      "task_note": "The problem asks only the case where G is finite, of order p^n."
+      "task_note": "The problem asks only the case where G is finite, of order p^n.",
+      "gap": "Infinite $p$-groups, as in Theorem 12.5."
     },
     {
       "id": "RG.x12.4.a",
@@ -1431,7 +1431,7 @@
         235
       ],
       "about": "The Frattini argument: if $H$ is a finite normal subgroup of $G$ and $K$ is a Sylow subgroup of $H$, then $G = H\\,N_G(K)$.",
-      "status": "exact",
+      "status": "partial",
       "atoms": [
         "x.grp.sylow.normalisers-and-inheritance.05",
         "grp.sylow.frattini-argument",
@@ -1449,8 +1449,8 @@
         ],
         "note": "Both apply the factorisation of Exercise 16 to conjugation on the Sylow subgroups of $H$"
       },
-      "note": "The book lets $G$ be infinite. Our first two atoms take it finite, but the argument uses only that $H$ is finite. The third gives the general form $G = N G_x$.",
-      "task_note": "The problem asks only the case where G is finite; the book lets G be infinite."
+      "task_note": "The problem asks only the case where G is finite; the book lets G be infinite.",
+      "gap": "An infinite group $G$. Our statement takes $G$ finite, although its argument uses only that $H$ is finite. The third atom gives the general form $G = N G_x$ for a transitive normal subgroup, but no atom combines it with the Sylow subgroups of $H$."
     },
     {
       "id": "RG.n12.regular",

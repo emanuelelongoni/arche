@@ -11,7 +11,8 @@
 ## What is being claimed?
 
 In Roman I, *Linear Algebra* 2.2.0, Chapter 7 opens on finite-dimensional
-spaces (PDF 277). The challenge in the exercises is about linear operators,
+spaces (PDF 277, first sentence). Exercise 23 does not repeat this, so the
+problem atom states it. The challenge in the exercises is about linear operators,
 independent of an inner product. The formulas below use no bound on
 dimension. A line already tests the question in its chapter setting.
 

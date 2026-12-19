@@ -1,0 +1,64 @@
+id: cat.families.size-limit.proof
+kind: proof
+cluster: cat-families
+status: draft
+body: |-
+  *Idea.* Factors with one member carry no information, so they can be left out. A factor with two members divides a product $P$ into several blocks, and different factors do this in different ways. But a set $P$ has only a set of divisions into blocks.
+
+  **Clause 1.** Let $X_k$ be empty. Take $P = \varnothing$ with the empty functions as projections. If $a_j : S \to X_j$ are functions, then $S$ is empty, because $a_k$ goes to an empty set. So there is exactly one function $S \to P$, and it satisfies all the equations.
+
+  **Clause 2, if $K$ is a set.** Let $P = \prod_{k \in K} X_k$. For $k \in K$ let $p_k$ be the projection. For $j \notin K$ the set $X_j$ has $x_j$ as its only member, and $p_j$ is the constant function. Let functions $a_j : S \to X_j$ be given. By [[cat.families.sets]] there is exactly one $u : S \to P$ with $p_k \circ u = a_k$ for all $k \in K$. For $j \notin K$ the equation $p_j \circ u = a_j$ holds without any condition, because both sides are constant with value $x_j$. So $u$ is the only function that satisfies all the equations.
+
+  **Clause 2, if a product exists.** Let $P$ with projections $p_j$ be a product.
+
+  *Step 1: a point of $P$.* Test the product with a one-element set and the functions that name the $x_j$. This gives an element $p \in P$ with $p_j(p) = x_j$ for all $j$.
+
+  *Step 2: move one coordinate.* Let $k \in K$. Choose $y \in X_k$ with $y \ne x_k$. Test with the one-element set again, with $x_j$ for every $j \ne k$ and with $y$ for $k$. This gives $q \in P$ with $p_j(q) = p_j(p)$ for every $j \ne k$, but $p_k(q) \ne p_k(p)$.
+
+  *Step 3: different indices divide $P$ differently.* For $j \in K$ let
+  $$E_j = \lbrace (r, s) \in P \times P : p_j(r) = p_j(s) \rbrace .$$
+  Let $j, k \in K$ with $j \ne k$, and take $q$ from step 2. Then $(p, q) \in E_j$ and $(p, q) \notin E_k$. So $E_j \ne E_k$.
+
+  *Step 4: count.* By step 3, $j \mapsto E_j$ is injective from $K$ to the set of all subsets of $P \times P$. So $K$ is in bijection with a part of a set. A part of a set is a set, so $K$ is in bijection with a set. $\blacksquare$
+
+  *The examples.* If every factor is $\lbrace 0, 1 \rbrace$ then $K = J$, and the ordinals do not form a set. If every factor is $\lbrace 0 \rbrace$ then $K$ is empty.
+
+  *Where the hypotheses enter.* The given members $x_j$ are used in step 1, to have a point at all. The two members of $X_k$ are used in step 2. Only one-element sources are needed for the second direction.
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.families.sets
+requires:
+- atom: cat.families.product
+  capability: apply
+  reason: "Test with one-element sources, and check the property for the two constructed products."
+- atom: cat.families.sets
+  capability: apply
+  reason: "It gives the product of the factors in K when K is a set."
+- atom: cat.size.small
+  capability: apply
+  reason: "It says what has to be shown: that K is in bijection with a set."
+proves: cat.families.size-limit
+steps:
+- id: empty
+  output: "An empty factor forces every source to be empty."
+- id: reduce
+  output: "If K is a set, the product over K serves the whole family."
+- id: point
+  output: "A product contains an element with the given coordinates."
+- id: move
+  output: "One coordinate in K can be changed while all others stay."
+  after:
+  - point
+- id: separate
+  output: "The relations E_j for j in K are all different."
+  after:
+  - move
+- id: count
+  output: "K injects into the subsets of P × P, so it is a set."
+  after:
+  - separate
+lean:
+  path: lean/Arche/Lessons/Category/FamilyProducts.lean
+  declaration: Arche.Lessons.Category.FamilyProducts.sizeLimit
+  scope: "A collection is a type in any universe, and to be in bijection with a set is Small. Both clauses, the remark on choice, and the two families indexed by the ordinals of the universe. That these ordinals are not small is taken from Mathlib. Proper classes in a theory of classes are not modelled separately."

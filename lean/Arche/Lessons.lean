@@ -16,9 +16,11 @@ import Arche.Lessons.Category.ContravariantHom
 import Arche.Lessons.Category.Cues
 import Arche.Lessons.Category.Evaluation
 import Arche.Lessons.Category.EvaluationBoundary
+import Arche.Lessons.Category.FamilyProducts
 import Arche.Lessons.Category.Ferry
 import Arche.Lessons.Category.Forget
 import Arche.Lessons.Category.Forks
+import Arche.Lessons.Category.GroupObjects
 import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.HomotopicCohomology
 import Arche.Lessons.Category.InternalGroups
@@ -27,9 +29,11 @@ import Arche.Lessons.Category.NaturalNumbersObject
 import Arche.Lessons.Category.OneObject
 import Arche.Lessons.Category.OppositeLaws
 import Arche.Lessons.Category.PairCodes
+import Arche.Lessons.Category.PairingSchemes
 import Arche.Lessons.Category.PointwiseBijections
 import Arche.Lessons.Category.Polarity
 import Arche.Lessons.Category.PosetLimits
+import Arche.Lessons.Category.ProductArrows
 import Arche.Lessons.Category.ProductSwap
 import Arche.Lessons.Category.PullbackForms
 import Arche.Lessons.Category.QuotientSchemes

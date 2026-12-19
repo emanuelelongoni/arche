@@ -1,0 +1,18 @@
+id: cat.internal.every-group-is-internal
+kind: refuted-claim
+cluster: cat-internal
+status: draft
+body: |-
+  Every group $G$, as an object of the category Grp of groups, carries the structure of an internal group in Grp: there are homomorphisms $m : G \times G \to G$, $e : 1 \to G$ and $i : G \to G$ that satisfy the five equations.
+
+  *Why it is tempting.* Every group has a multiplication, an identity and an inversion, and in the category of sets these make it an internal group. In Grp the arrows also have to be homomorphisms.
+source:
+  path: library/evidence/smith-products.md
+references: []
+requires:
+- atom: cat.internal.group
+  capability: read
+  reason: "The claim asks for this structure in Grp."
+- atom: cat.internal.set
+  capability: read
+  reason: "The tempting comparison is with internal groups in sets."

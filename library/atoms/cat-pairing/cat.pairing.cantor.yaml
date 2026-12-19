@@ -1,0 +1,23 @@
+id: cat.pairing.cantor
+kind: statement
+cluster: cat-pairing
+status: draft
+body: |-
+  For natural numbers $m, n \ge 0$ put
+
+  $$c(m, n) = \frac{(m + n)^2 + 3m + n}{2} .$$
+
+  Then $c$ takes each natural number as value for exactly one pair $(m, n)$. So the set $\mathbb{N}$ of all natural numbers, with $c$ as pairing function and the two entries of that pair as projections, is a pairing scheme for $\mathbb{N}$ with $\mathbb{N}$.
+
+  With $d = m + n$ the value is $c(m, n) = \frac{d(d+1)}{2} + m$. The pairs are counted along the diagonals $d = 0, 1, 2, \dots$, and on each diagonal in the order of increasing $m$:
+
+  | $(m, n)$ | $(0,0)$ | $(0,1)$ | $(1,0)$ | $(0,2)$ | $(1,1)$ | $(2,0)$ |
+  |---|---|---|---|---|---|---|
+  | $c(m, n)$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+source:
+  path: library/evidence/smith-products.md
+references: []
+requires:
+- atom: cat.pairing.scheme
+  capability: read
+  reason: "The conclusion is that rules (I) and (II) hold."

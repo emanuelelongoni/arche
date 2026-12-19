@@ -1,0 +1,29 @@
+id: cat.internal.lie-group
+kind: definition
+cluster: cat-internal
+status: draft
+body: |-
+  A *Lie group* is a group $G$ whose underlying set is also a smooth manifold, such that the multiplication $G \times G \to G$ and the inversion $G \to G$ are smooth maps. Here $G \times G$ is the product manifold.
+
+  *Example.* The real numbers under addition. The identity map is a chart of the whole line, and with the maximal atlas that contains it the line is a smooth manifold of dimension $1$. The maps $(x, y) \mapsto x + y$ and $x \mapsto -x$ are smooth because they are linear.
+source:
+  path: library/evidence/smith-products.md
+references: []
+requires:
+- atom: cat.internal.manifolds
+  capability: read
+  reason: "It fixes the meaning of smooth manifold, smooth map and product manifold."
+- atom: grp.foundations.group
+  capability: read
+  reason: "The algebra is that of an ordinary group."
+relations:
+- relation: same-idea-as
+  target: top.groups.definition
+  reason: "A topological group is defined in the same way, with continuous maps."
+annotations:
+  quoted:
+  - "The definition asks for smoothness of both multiplication and inversion, as do the nLab page “Lie group” and the Wikipedia article “Lie group”, read on 19 December 2026, and Mathlib’s LieGroup. The nLab page also describes a Lie group as a group object in smooth manifolds."
+lean:
+  path: lean/Arche/Lessons/Category/GroupObjects.lean
+  declaration: Arche.Lessons.Category.GroupObjects.lineLie
+  scope: "IsLie asks for the group laws and smooth multiplication and inversion. The theorem is the example of the real line. isLie_iff proves that IsLie agrees with Mathlib's LieGroup on these manifolds."

@@ -1,0 +1,30 @@
+id: x.cat.pairing.groups-by-schemes
+kind: problem
+cluster: cat-pairing
+status: draft
+body: |-
+  Let $G$ and $H$ be groups with identities $e$ and $d$.
+
+  (a) Let $(O, \mathrm{pr}, \pi_1, \pi_2)$ be any pairing scheme for the underlying sets of $G$ and $H$. Multiply codes by the rule $\mathrm{pr}(x, y) \diamond \mathrm{pr}(x', y') = \mathrm{pr}(xx', yy')$. Why does this rule define an operation on $O$? Check that $O$ is a group with this operation, and name its identity and the inverse of $\mathrm{pr}(x, y)$.
+
+  (b) Let $\sim$ be a congruence on $G$ and let $(Q, q)$ be any scheme for quotienting $G$ by $\sim$. Put $q(x) \star q(y) = q(xy)$. Show that this is an operation on $Q$, that is, that the result does not depend on the choice of $x$ and $y$. Then check that $Q$ is a group with this operation.
+source:
+  path: library/evidence/smith-products.md
+references: []
+requires:
+- atom: cat.pairing.scheme
+  capability: read
+  reason: "Part (a) works with the codes of an arbitrary scheme."
+- atom: cat.forks.scheme
+  capability: read
+  reason: "Part (b) works with an arbitrary quotient scheme."
+- atom: grp.order.well-defined-operation
+  capability: read
+  reason: "It defines a congruence."
+- atom: grp.foundations.group
+  capability: read
+  reason: "Both parts ask for the group laws."
+task:
+  hints:
+  - "In (a), when are two codes equal?"
+  - "In (b), suppose q(x) = q(x′) and q(y) = q(y′), and translate this into the relation."

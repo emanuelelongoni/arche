@@ -1,0 +1,23 @@
+id: cat.pairing.scheme-comparison
+kind: statement
+cluster: cat-pairing
+status: draft
+body: |-
+  Let $(O, \mathrm{pr}, \pi_1, \pi_2)$ and $(O', \mathrm{pr}', \pi_1', \pi_2')$ be pairing schemes for the same sets $X$ and $Y$. Then there is exactly one bijection $f : O \to O'$ with
+
+  $$f(\mathrm{pr}(x, y)) = \mathrm{pr}'(x, y) \quad \text{for all } x \in X,\ y \in Y .$$
+
+  It is $f(o) = \mathrm{pr}'(\pi_1(o), \pi_2(o))$, its inverse is $o' \mapsto \mathrm{pr}(\pi_1'(o'), \pi_2'(o'))$, and it satisfies $\pi_1' \circ f = \pi_1$ and $\pi_2' \circ f = \pi_2$.
+
+  So it does not matter how pairs are coded. Any two schemes are matched, code by code, in the only way that respects pairing.
+source:
+  path: library/evidence/smith-products.md
+references: []
+requires:
+- atom: cat.pairing.scheme
+  capability: read
+  reason: "Both schemes pair the same sets."
+relations:
+- relation: same-idea-as
+  target: cat.products.comparison
+  reason: "There two products in a category are compared through their projections. Here the codes are compared directly."

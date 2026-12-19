@@ -1,0 +1,45 @@
+id: cat.families.comparison.proof
+kind: proof
+cluster: cat-families
+status: draft
+body: |-
+  *Idea.* Each product receives the other one through the projections. The two arrows undo each other, because an arrow from a product to itself that respects all projections must be the identity.
+
+  *Step 1: a self-map that keeps all projections is the identity.* Let $r : P \to P$ satisfy $p_j \circ r = p_j$ for every $j$. The identity satisfies the same equations. The family $(p_j)$ with source $P$ has only one such arrow, so $r = \mathrm{id}_P$. The same holds for $Q$.
+
+  *Step 2: one arrow each way.* Since $Q$ is a product, the family $(p_j)$ gives exactly one $f : P \to Q$ with $q_j \circ f = p_j$ for all $j$. Since $P$ is a product, the family $(q_j)$ gives an arrow $g : Q \to P$ with $p_j \circ g = q_j$ for all $j$.
+
+  *Step 3: both round trips.* For every $j$,
+  $$p_j \circ (g \circ f) = q_j \circ f = p_j, \qquad q_j \circ (f \circ g) = p_j \circ g = q_j .$$
+  By step 1, $g \circ f = \mathrm{id}_P$ and $f \circ g = \mathrm{id}_Q$. So $f$ is an isomorphism. It is the only one with the required projections, since by step 2 it is the only arrow with them. $\blacksquare$
+
+  *Size.* The argument treats each index separately and never collects the indices into a set. So it holds for a $J$ of any size, the empty one included.
+source:
+  path: library/evidence/smith-products.md
+references: []
+requires:
+- atom: cat.families.product
+  capability: apply
+  reason: "Use existence in both directions and uniqueness for the self-maps and for f."
+- atom: cat.products.arrows
+  capability: apply
+  reason: "Use associativity and the identity laws."
+proves: cat.families.comparison
+steps:
+- id: stay
+  output: "An arrow P → P that keeps all projections is the identity."
+- id: travel
+  output: "Each product receives the other by exactly one arrow that respects the projections."
+- id: return
+  output: "Both round trips keep all projections, so they are identities."
+  after:
+  - stay
+  - travel
+relations:
+- relation: same-idea-as
+  target: cat.products.comparison.proof-equations
+  reason: "The steps are the same with one equation for each index instead of two."
+lean:
+  path: lean/Arche/Lessons/Category/FamilyProducts.lean
+  declaration: Arche.Lessons.Category.FamilyProducts.comparison
+  scope: "Existence and uniqueness of the isomorphism, for an index type in any universe. The steps are those of the proof."

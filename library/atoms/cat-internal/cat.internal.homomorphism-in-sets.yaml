@@ -1,0 +1,24 @@
+id: cat.internal.homomorphism-in-sets
+kind: statement
+cluster: cat-internal
+status: draft
+body: |-
+  Let $(G, m, e, i)$ and $(G', m', e', i')$ be internal groups in the category of sets. Regard $G$ and $G'$ as ordinary groups, with $xy = m(x, y)$ in $G$ and in the same way in $G'$. For a function $h : G \to G'$ the following are equivalent.
+
+  1. $h$ is a homomorphism of internal groups, that is, $h \circ m = m' \circ (h \times h)$, $h \circ e = e'$ and $h \circ i = i' \circ h$.
+  2. $h$ is a homomorphism of groups, that is, $h(xy) = h(x) h(y)$ for all $x, y \in G$.
+
+  So in sets the first of the three equations implies the other two.
+source:
+  path: library/evidence/smith-products.md
+references: []
+requires:
+- atom: cat.internal.homomorphism
+  capability: read
+  reason: "Statement 1 is this definition in sets."
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: "Statement 2 is the usual definition."
+- atom: cat.internal.set
+  capability: read
+  reason: "Internal groups in sets are ordinary groups."

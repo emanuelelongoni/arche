@@ -1,0 +1,38 @@
+id: cat.pairing.needs-pairs
+kind: example
+cluster: cat-pairing
+status: draft
+body: |-
+  *Products of groups are not for free.* Any two groups in the category Grp have a product there. The reason is that Grp consists of the groups in some universe of sets, and this universe contains a pairing scheme for any two of its sets. The group is built from the codes ([[cat.pairing.group-product]]). For ordered pairs it has the product property by [[grp.products.product-universal-property]]. If we describe a category of groups without saying where the groups live, the existence of products is a further assumption.
+
+  *A category of groups without all products.* Take as objects the groups with at most two elements, and as arrows all homomorphisms between them. This is a category: it contains all identities and composites. Let $C$ be one of its groups of order two. We show that $C$ has no product with itself in this category.
+
+  Suppose $P$ with $p_1, p_2 : P \to C$ were a product. There are two homomorphisms $C \to C$, the identity and the trivial one. So there are four pairs $(a, b)$ of homomorphisms $C \to C$. Each pair needs its own homomorphism $u : C \to P$ with $p_1 \circ u = a$ and $p_2 \circ u = b$, and different pairs need different $u$. But $P$ has at most two elements, and a homomorphism $u$ from $C$ is fixed by the image of the element that is not the identity. So there are at most two homomorphisms $C \to P$, and not four.
+
+  In Grp the product exists. It has four elements, and the small category has no room for four codes.
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.pairing.group-product
+- grp.products.product-universal-property
+requires:
+- atom: cat.pairing.group-product
+  capability: apply
+  reason: "It builds the product of two groups from a pairing scheme."
+- atom: grp.products.product-universal-property
+  capability: apply
+  reason: "The group of ordered pairs with its projections has the product property in Grp."
+- atom: cat.products.binary
+  capability: apply
+  reason: "Each pair of arrows from C needs a separate arrow into the product."
+- atom: cat.arrows.categories
+  capability: apply
+  reason: "A choice of groups with all homomorphisms between them is a category of groups."
+relations:
+- relation: non-example-of
+  target: cat.families.small
+  reason: "This category does not have all small products. It even lacks a product of two objects."
+lean:
+  path: lean/Arche/Lessons/Category/GroupObjects.lean
+  declaration: Arche.Lessons.Category.GroupObjects.needsPairs
+  scope: "For every group of order two among the groups with at most two elements: no product with itself there, a product in Grp, and four elements in it. orderTwo gives such a group. The remark on categories of groups without a given universe has no certificate."

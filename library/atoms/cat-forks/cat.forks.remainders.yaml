@@ -1,0 +1,37 @@
+id: cat.forks.remainders
+kind: example
+cluster: cat-forks
+status: draft
+body: |-
+  *A quotient without classes.* Let $x \sim y$ mean that $x - y$ is divisible by $8$, for integers $x$ and $y$. Let $Q = \lbrace 0, 1, \dots, 7 \rbrace$, and let $r(x) \in Q$ be the remainder of $x$ on division by $8$. Then $(Q, r)$ is a scheme for quotienting $\mathbb{Z}$ by $\sim$.
+
+  Write $x = 8k + r(x)$ and $y = 8l + r(y)$. Then $x - y = 8(k - l) + (r(x) - r(y))$.
+
+  - If $x \sim y$, then $8$ divides $r(x) - r(y)$, which lies between $-7$ and $7$. So it is $0$, and $r(x) = r(y)$.
+  - If $r(x) = r(y)$, then $x - y = 8(k - l)$, so $x \sim y$.
+  - Each $c \in Q$ is its own remainder, so $r$ is surjective.
+
+  The members of $Q$ are numbers and not classes of numbers. Congruence modulo $8$ is compatible with addition, so [[cat.forks.scheme-group]] makes $Q$ a group with $a \star b = r(a + b)$. For instance $5 \star 6 = 3$. This is the group $\mathbb{Z}/8$ of [[grp.zoo.zn-is-a-group]]. The comparison map $c \mapsto c + 8\mathbb{Z}$ is an isomorphism onto the group of classes.
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.forks.scheme-group
+- grp.zoo.zn-is-a-group
+requires:
+- atom: cat.forks.scheme
+  capability: apply
+  reason: "Check the three clauses for the remainder map."
+- atom: cat.forks.scheme-group
+  capability: apply
+  reason: "It gives the operation on remainders and the comparison with classes."
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: "It names the resulting group."
+relations:
+- relation: example-of
+  target: cat.forks.scheme
+  reason: "The representing objects are the eight remainders."
+lean:
+  path: lean/Arche/Lessons/Category/PairingSchemes.lean
+  declaration: Arche.Lessons.Category.PairingSchemes.remainders
+  scope: "The scheme and the congruence; for any operation with the rule, its formula, the value 5 with 6, and the isomorphism from remainders to classes. The operation exists by schemeGroup."

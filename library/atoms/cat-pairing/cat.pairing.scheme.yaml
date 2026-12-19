@@ -1,0 +1,37 @@
+id: cat.pairing.scheme
+kind: definition
+cluster: cat-pairing
+status: draft
+body: |-
+  Let $X$ and $Y$ be sets. A *pairing scheme* for $X$ with $Y$ consists of a set $O$, whose members are called *codes* or pair-objects, and three functions
+
+  - $\mathrm{pr}$, which sends each $x \in X$ and $y \in Y$ to a code $\mathrm{pr}(x, y) \in O$, the *pairing function*;
+  - $\pi_1 : O \to X$ and $\pi_2 : O \to Y$, the *projections* or unpairing functions;
+
+  such that for all $x \in X$, $y \in Y$ and $o \in O$
+
+  - (I) $\pi_1(\mathrm{pr}(x, y)) = x$ and $\pi_2(\mathrm{pr}(x, y)) = y$;
+  - (II) $\mathrm{pr}(\pi_1(o), \pi_2(o)) = o$.
+
+  Rule (I) says that unpairing undoes pairing: a code determines its two entries. Rule (II) says that pairing undoes unpairing: every member of $O$ is a code, and $O$ contains nothing superfluous.
+
+  *The standard scheme.* Ordered pairs: $O = X \times Y$, $\mathrm{pr}(x, y) = (x, y)$, with the two coordinates as projections. The definition does not ask the codes to be ordered pairs. On the dial of [[cat.products.dial]] four stops code the four settings of two switches. For codes that are numbers see [[cat.pairing.number-codes]].
+
+  If $X$ or $Y$ is empty there is nothing to pair. Then $O$ is empty too, since a member of $O$ would have a value under both projections.
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.products.dial
+- cat.pairing.number-codes
+requires:
+- atom: cat.products.table
+  capability: apply
+  reason: "It checks both rules for the four stops of the dial."
+relations:
+- relation: same-idea-as
+  target: cat.forks.scheme
+  reason: "There any objects that behave like classes serve as a quotient. Here any objects that behave like pairs serve as a product."
+lean:
+  path: lean/Arche/Lessons/Category/PairingSchemes.lean
+  declaration: Arche.Lessons.Category.PairingSchemes.examples
+  scope: "IsScheme states rules (I) and (II). The theorem checks ordered pairs, the dial with four stops, and that O is empty if X or Y is."

@@ -39,3 +39,13 @@ steps:
   output: Homomorphisms of Boolean algebras are the maps that preserve five operations.
 - id: complete
   output: Joins and meets of subsets pass through f and then through g.
+lean:
+  path: lean/Arche/Lessons/Category/StructuredCategories.lean
+  declaration: Arche.Lessons.Category.StructuredCategories.rings_and_boolean_algebras
+  scope: >-
+    Any family of rings, not necessarily commutative, or of Boolean algebras, in every universe. Steps 1 and
+    2 are ringMap_iff and boolMap_iff, which list three and five symbols, followed by the certificate of
+    cat.examples.operations. Step 3 is image_twice, completeMap_id and completeMap_comp. There f(⋁S) = ⋁f(S)
+    is stated as: if s is the least upper bound of S, then f(s) is that of f(S). completeMap_boolMap
+    certifies that the conditions in part 3 include those in part 2, and ring_and_boolean_examples the three
+    examples.

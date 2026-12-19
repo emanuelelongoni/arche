@@ -46,6 +46,7 @@ import Arche.Lessons.Category.SeparatingTerminal
 import Arche.Lessons.Category.SetQuotients
 import Arche.Lessons.Category.SetsWithAction
 import Arche.Lessons.Category.SlipSquare
+import Arche.Lessons.Category.StructuredCategories
 import Arche.Lessons.Category.SubobjectMeets
 import Arche.Lessons.Category.SwapByReadings
 import Arche.Lessons.Category.Thin

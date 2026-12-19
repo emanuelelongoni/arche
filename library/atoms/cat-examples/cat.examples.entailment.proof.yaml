@@ -38,3 +38,12 @@ steps:
   after:
   - models
   output: X and X ∧ X have the same models and are different sentences.
+lean:
+  path: lean/Arche/Lessons/Category/StructuredCategories.lean
+  declaration: Arche.Lessons.Category.StructuredCategories.entailment
+  scope: >-
+    Any type of sentences, any type of structures and any truth relation between them. Step 1 is
+    entails_iff, step 2 is entails_preorder, and step 3 is the certificate of cat.order.thin. Step 4 is the
+    last clause. It takes a conjunction with its usual meaning and a length for which X ∧ Y is longer than
+    X, which is the fact about formal sentences used in the text. all_entails_some certifies the example,
+    with sentences read as statements about a predicate on a type.

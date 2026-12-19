@@ -3,7 +3,7 @@ kind: statement
 cluster: order
 status: draft
 body: |-
-  **Theorem (operations on classes).** Let $X$ carry a binary operation, written $(x, y) \mapsto xy$. The following are equivalent.
+  **Theorem (operations on classes).** Let $X$ be a set with a binary operation, written $(x, y) \mapsto xy$, and let $\sim$ be an equivalence relation on $X$. The following are equivalent.
 
   - (a) There is a binary operation on $X/{\sim}$ with $[x][y] = [xy]$ for all $x, y \in X$.
   - (b) $\sim$ is *compatible* with the operation: $x \sim x'$ and $y \sim y'$ imply $xy \sim x'y'$.
@@ -12,8 +12,24 @@ body: |-
   When they hold the operation in (a) is unique and $\pi(xy) = \pi(x)\pi(y)$. If the operation on $X$ is associative, or commutative, then so is the operation on $X/{\sim}$. If it has an identity $e$, then $[e]$ is an identity of $X/{\sim}$; and if, given that identity, $x$ has an inverse $x^{-1}$, then $[x]^{-1} = [x^{-1}]$. In particular, if $X$ is a group then $X/{\sim}$ is a group and $\pi$ is a surjective homomorphism. An equivalence relation satisfying (b) is called a *congruence*.
 
   The step from (b) to (c) uses that $\sim$ is reflexive, and the step from (c) to (b) uses that it is transitive.
+
+  *For a partition.* Let $P$ be a partition of $X$, and let $x \sim y$ mean that $x$ and $y$ lie in the same block. Then the classes are the blocks ([[grp.order.equivalence-and-partition]]), and (a) says that the product of two blocks does not depend on the elements chosen from them: there is an operation $(A, B) \mapsto AB$ on the blocks such that $xy \in AB$ for every $x \in A$ and every $y \in B$. This holds exactly when the partition is compatible with the operation, in the sense of (b), and there is then only one such operation.
 source:
   path: lessons/groups/order/03-well-defined-map.md
   first: 127
   last: 137
-references: []
+references:
+- grp.order.equivalence-and-partition
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The relation ~ is an equivalence relation on X, and [x] is the class of x.
+- atom: grp.order.quotient-set
+  capability: read
+  reason: The operation in (a) lives on the set of classes, and π is the projection onto it.
+- atom: grp.order.partition
+  capability: read
+  reason: The last paragraph restates the criterion for the blocks of a partition.
+- atom: grp.foundations.group
+  capability: read
+  reason: The laws that pass to the classes, and the case in which X is a group, are named here.

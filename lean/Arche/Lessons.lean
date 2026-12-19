@@ -49,6 +49,7 @@ import Arche.Lessons.Category.InternalGroups
 import Arche.Lessons.Category.IsomorphismRules
 import Arche.Lessons.Category.JointlyMonic
 import Arche.Lessons.Category.LimitCones
+import Arche.Lessons.Category.MonoidColimits
 import Arche.Lessons.Category.MultigraphCategory
 import Arche.Lessons.Category.NaturalNumbersObject
 import Arche.Lessons.Category.OneObject

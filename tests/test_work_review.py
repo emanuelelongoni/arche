@@ -242,7 +242,7 @@ def test_verification_cannot_substitute_another_proof_or_revision(tmp_path):
     assert replay(path)["active_build"] == BUILD
 
 
-def test_rehearsal_offers_one_exact_assignment_per_role_without_certifying_a_gap():
+def test_rehearsal_offers_one_exact_assignment_per_role_without_certifying_a_draft():
     path = "tests/fixtures/work/recovery-simulation.jsonl"
     focus = ("--unit", "F.x11.18", "--actor", "Quinn")
     field = "M047/F.x11.19/field/together"
@@ -257,7 +257,7 @@ def test_rehearsal_offers_one_exact_assignment_per_role_without_certifying_a_gap
     assert tasks["M047/F.x11.19/closure/cubic"]["blocked_by"] == ["primitive"]
     report = work("coverage", path, "--edition", "F", "--unit", "F.x11.18",
                   "--part", "splitting-field")
-    assert report["detail"]["status"] == "missing"
+    assert report["detail"]["status"] == "draft"
     assert report["release"]["completed"] == 0
 
 

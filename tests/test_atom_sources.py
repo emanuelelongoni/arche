@@ -99,7 +99,21 @@ def with_source(archive):
         name = f"sources/F.x11.{exercise}.json"
         shutil.copyfile(library / name, lib / name)
         successors.update(json.loads((lib / name).read_text())["successors"].values())
-    assert len(successors) == 45
+    assert len(successors) == 52
+    # The common-stage route also cites root-choices. Leave out what depends on it.
+    needs = {key: {row["atom"] for row in yaml.safe_load(
+        (library / f"atoms/finite-fields/{key}.yaml").read_text()).get("requires", [])}
+        for key in successors}
+    while outside := {key for key in successors if not needs[key] <= successors}:
+        successors -= outside
+    assert len(successors) == 49
+    for exercise in (18, 19, 20):
+        path = lib / f"sources/F.x11.{exercise}.json"
+        record = json.loads(path.read_text())
+        record["successors"] = {part: key for part, key in record["successors"].items() if key in successors}
+        for row in record["occurrences"].values():
+            row["parts"] = [part for part in row["parts"] if part in record["successors"]]
+        path.write_text(json.dumps(record))
 
     (lib / "atoms/finite-fields").mkdir()
     inventory = Counter()
@@ -178,9 +192,9 @@ def test_occurrence_and_legacy_mentions_can_coexist(with_source, capsys):
     validate_atoms.check()
     report = capsys.readouterr().out
     assert "0 unresolved citation targets, 1 cited source documents" in report
-    # 11.18 and 11.20 have three each. 11.19 adds a proposed correction
+    # 11.18 has four and 11.20 three. 11.19 adds a proposed correction
     # and two separate Archē occurrences for the extra task and its answer.
-    assert "12 cited source occurrences" in report
+    assert "13 cited source occurrences" in report
     lib = validate_atoms.LIB
     rows = json.loads((lib / "sources/F.x11.19.json").read_text())["occurrences"]
     for key, occurrence, role in (

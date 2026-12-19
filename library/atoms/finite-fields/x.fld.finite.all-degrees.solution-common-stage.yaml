@@ -1,0 +1,99 @@
+id: x.fld.finite.all-degrees.solution-common-stage
+kind: solution
+cluster: finite-fields
+status: draft
+body: |-
+  *Idea.* Show that the union is an algebraically closed field. Finitely many coefficients fit into one finite stage, and an irreducible polynomial over a finite stage splits in a larger finite stage.
+
+  The union cannot begin at $n = 0$, because no field has $q^0 = 1$ element ([[fld.finite.degree-zero.witness]]). Let $E$ be the union of the $K(n)$ over all $n \ge 1$. We prove that $E$ is an algebraic closure of $F$ and that $E = \Omega$.
+
+  *Step 1: $E$ is a field.* Let $\alpha \in K(d)$ and $\beta \in K(n)$. Both $d$ and $n$ divide $dn$, so $\alpha$ and $\beta$ lie in $K(dn)$. Thus any two degrees in the list $1, 2, 3, \dots$ divide a common one, and [[fld.finite.union-field]] makes $E$ a field with $F \subseteq E \subseteq \Omega$.
+
+  *Step 2: $E$ is algebraic over $F$.* If $\alpha \in K(n)$ with $n \ge 1$, then $\alpha$ is a root of $X^{q^n} - X$. This polynomial has coefficients in $F$, and it is not zero because $q^n > 1$.
+
+  *Step 3: bring an irreducible polynomial down to one stage.* Let $p$ be irreducible over $E$, of degree $d$. By [[fld.finite.coefficient-stage]] all its coefficients lie in one stage $K(n)$, with $n \ge 1$. It is still irreducible over $K(n)$, because a factorisation over $K(n)$ into two polynomials of lower degree would also be one over $E$.
+
+  *Step 4: split it in a multiple stage.* This is the decisive step. By [[fld.finite.splits-in-multiple]] the polynomial $p$ splits over $K(dn)$. Here $dn \ge 1$, so $K(dn) \subseteq E$. Hence $p$ splits over $E$.
+
+  *Step 5: $E$ is algebraically closed.* Let $f$ be a nonconstant polynomial over $E$. We show by induction on its degree that it splits over $E$. If $f$ is irreducible, use step 4. Otherwise $f = gh$ with $g$ and $h$ of lower degree. Neither is constant, so both split by induction, and so does $f$. With step 2, $E$ is an algebraic closure of $F$.
+
+  *Step 6: nothing is left outside $E$.* Let $x \in \Omega$. It is algebraic over $F$, hence over $E$. Its minimal polynomial over $E$ is a product of factors $X - e$ with $e \in E$, by step 5. One of these factors vanishes at $x$, so $x = e \in E$. Therefore $E = \Omega$. $\blacksquare$
+
+  *Two corrections to the printed answer.* It takes $p$ irreducible over $F$, but algebraic closedness of $E$ is a statement about polynomials over $E$, so step 3 starts there. And it calls $K(dn)$ the splitting field of $p$ without naming a base. That is correct over the coefficient stage $K(n)$ when $p$ is irreducible over $K(n)$. Over $F$ it can fail ([[fld.finite.splitting.witness]]).
+source:
+  path: library/sources/F.x11.18.json
+  part: common-stage
+solves: x.fld.finite.all-degrees
+lean:
+  path: lean/Arche/Lessons/FiniteUnion.lean
+  declaration: Arche.FiniteUnion.unionIsClosure
+  scope: Constructs the intermediate field E with membership in some K(n), n positive, proves IsAlgClosure F E and
+    then E = Ω. The haves field, algebraic, coefficients, split, closed and exhaust are steps 1 to 6, and E = Ω
+    is derived only in the last. The common stage dn of step 1 is FiniteTowers.positiveDirected. The introductory
+    remark on degree zero is certified by degreeZero.
+references:
+- F.x11.18.answer
+- arche.finite.common-stage
+- fld.finite.degree-zero.witness
+- fld.finite.union-field
+- fld.finite.coefficient-stage
+- fld.finite.splits-in-multiple
+- fld.finite.splitting.witness
+requires:
+- atom: fld.finite.degree-zero.witness
+  capability: explain
+  reason: See why the printed range has to start at one.
+- atom: fld.finite.union-field
+  capability: apply
+  reason: Make the union over the directed list 1, 2, 3, … an intermediate field in step 1.
+- atom: fld.finite.inclusion
+  capability: apply
+  reason: Place K(d) and K(n) inside K(dn).
+- atom: fld.finite.fixed-field
+  capability: apply
+  reason: Use the power equation satisfied by the elements of K(n) in step 2.
+- atom: fld.finite.coefficient-stage
+  capability: apply
+  reason: Find one stage containing every coefficient in step 3.
+- atom: fld.finite.splits-in-multiple
+  capability: apply
+  reason: Split the polynomial over K(dn) in step 4.
+- atom: fld.choices.generator
+  capability: read
+  reason: Use that irreducible means nonconstant without a factorisation into two polynomials of lower degree, and
+    the minimal polynomial of x.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Use the definitions of algebraically closed and of algebraic closure.
+- atom: fld.finite.splitting.witness
+  capability: explain
+  reason: See why the splitting field has to be taken over the coefficient stage and not over F.
+steps:
+- id: field
+  output: Two elements of stages d and n meet in stage dn, so E is an intermediate field of Ω over F.
+- id: algebraic
+  output: Each element of E is a root of some nonzero X^(qⁿ) − X over F.
+- id: coefficients
+  output: A polynomial irreducible over E has its coefficients in one K(n) and is irreducible there.
+  after:
+  - field
+- id: split
+  output: It splits over K(dn), which is contained in E.
+  after:
+  - coefficients
+- id: closed
+  output: By induction on the degree every nonconstant polynomial over E splits there, so E is an algebraic closure
+    of F.
+  after:
+  - algebraic
+  - split
+- id: exhaust
+  output: The minimal polynomial over E of any x in Ω splits over E, so x lies in E and E = Ω.
+  after:
+  - closed
+relations:
+- relation: contrasts-with
+  target: x.fld.finite.all-degrees.solution
+  reason: That solution places each element of Ω in the finite field it generates over F, so it needs neither the
+    field structure of the union nor its closedness. This one follows the printed answer, proves the union algebraically
+    closed and concludes from that.

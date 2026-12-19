@@ -47,6 +47,18 @@ requires:
 techniques:
 - atom: tech.choose-an-extremal-object
   citation: Step 1 chooses a nonzero element of least norm, and step 3 shows that a nonzero remainder would be a better choice.
+lean:
+  path: lean/Arche/Lessons/Rings/Euclid.lean
+  declaration: Arche.Lessons.Rings.Euclid.generator
+  scope: >-
+    Every integral domain R, in every universe, every δ on the nonzero elements for which (R, δ) is a Euclidean pair,
+    and every ideal. For a nonzero ideal a least element exists, and every least element generates, both as the set
+    of multiples and as the ideal spanned by a. For the zero ideal, the generator is 0 and no nonzero element lies in
+    it. The last clause gives a generator of every ideal from the existence of δ alone. Steps 1 to 5 are the lemmas
+    least, divide, remainder, inclusions and zero, and step 6 is generator itself. The closing remark, that the
+    inequality and the absence of zero divisors are not needed for parts 1 and 2, is the companion
+    generator_of_division, for every commutative ring with 1. The definitions IsNorm, HasDivision, IsPair and
+    IsEuclideanDomain follow ring.euclid.norm.
 steps:
 - id: least
   output: A nonzero ideal I contains a nonzero a with δ(a) ≤ δ(b) for every nonzero b in I.

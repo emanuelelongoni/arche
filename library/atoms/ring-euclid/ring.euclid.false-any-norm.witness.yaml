@@ -25,6 +25,15 @@ requires:
 - atom: ring.factors.associates
   capability: apply
   reason: Test membership in (2) and (4) by writing multiples.
+lean:
+  path: lean/Arche/Lessons/Rings/Euclid.lean
+  declaration: Arche.Lessons.Rings.Euclid.any_norm_fails
+  scope: >-
+    The integers with the absolute value are a Euclidean pair (step 1, integers). The constant function 1 satisfies
+    the inequality (step 2, constant). The element 4 is least in (2), while 2 is not in (4) and the two ideals differ
+    (step 3, fails). The constant function does not have the division property, by dividing 1 by 2 (last paragraph,
+    missing). The final clause is the negation of the claim over all integral domains in the lowest universe, which
+    contains the integers. Integer division is taken from the library, as the annotation says.
 annotations:
   quoted:
   - Division with remainder for integers, with 0 ≤ r < |a|.

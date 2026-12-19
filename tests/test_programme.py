@@ -65,7 +65,7 @@ def test_recovery_keeps_the_blocked_witness_and_reopens_a_changed_proof(tmp_path
     assert resumed["units"] == stopped["units"]
 
 
-def test_multipart_exercise_distinguishes_the_dispute_from_the_missing_step():
+def test_multipart_exercise_distinguishes_the_dispute_from_the_drafted_step():
     report = programme("--unit", "F.x11.19", "--unit", "F.x11.18", "--unit", "S.p132-135",
                        "--assume-openings-closed")
     exercise = report["rows"]["F.x11.19"]
@@ -80,8 +80,8 @@ def test_multipart_exercise_distinguishes_the_dispute_from_the_missing_step():
     assert exercise["assumptions"]["fld.finite.quoted-primitive"]["next"]
     assert "witness" in exercise["residuals"]
     assert exercise["release"] == "unassessed"
-    missing = report["rows"]["F.x11.18"]["demands"]["splitting-field"]
-    assert missing["state"] == "missing" and "every irreducible" in missing["next"]
+    drafted = report["rows"]["F.x11.18"]["demands"]["splitting-field"]
+    assert drafted["state"] == "draft" and "every irreducible" in drafted["next"]
     assert report["rows"]["S.p132-135"]["parts"]["S.p132-135.q01/intact"] == "draft"
     field = report["editions"]["F"]
     assert field["source"]["pages"] == 236 and field["source"]["starts"]["of"] == 151

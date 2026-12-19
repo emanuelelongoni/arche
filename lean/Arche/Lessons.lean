@@ -17,6 +17,7 @@ import Arche.Lessons.Category.Forget
 import Arche.Lessons.Category.Forks
 import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.InternalGroups
+import Arche.Lessons.Category.OneObject
 import Arche.Lessons.Category.OppositeLaws
 import Arche.Lessons.Category.PairCodes
 import Arche.Lessons.Category.Polarity
@@ -107,6 +108,7 @@ import Arche.Lessons.Linear.RankNullity
 import Arche.Lessons.Linear.RepresentingVector
 import Arche.Lessons.Linear.Singular
 import Arche.Lessons.Linear.Tensor
+import Arche.Lessons.Modules.DualSum
 import Arche.Lessons.Modules.FreeCoordinates
 import Arche.Lessons.Modules.KernelFactor
 import Arche.Lessons.Nilpotent.Fitting
@@ -135,6 +137,7 @@ import Arche.Lessons.Products.SemidirectIsomorphismCriterion
 import Arche.Lessons.Products.SemidirectProducts
 import Arche.Lessons.OrderTransport
 import Arche.Lessons.FiniteTowers
+import Arche.Lessons.FiniteUnion
 import Arche.Lessons.Subfields
 import Arche.Lessons.Frobenius
 import Arche.Lessons.SymmetricLeading

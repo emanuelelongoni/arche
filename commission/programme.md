@@ -37,8 +37,9 @@ with `demands.field`. The latter uses a common stage for two elements.
 The former still needs an independent check of the cubic witness and a
 teaching proof of the quoted primitive element theorem. The worked field
 step cannot settle exhaustion. Return to the intact task and try the
-cofinality repair. The preceding exercise has a different gap. Follow
-`F.x11.18` to `splitting-field` for the first root and splitting argument.
+cofinality repair. The preceding exercise needed a different repair. Follow
+`F.x11.18` to `splitting-field` for the first root and splitting argument,
+now drafted and awaiting an independent reading.
 
 | Continuing owner | A bounded next inspection |
 | --- | --- |

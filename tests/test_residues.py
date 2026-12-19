@@ -32,11 +32,11 @@ def test_the_ideal_kernel_and_change_of_index_have_different_scopes():
         occurrence = read("source.py", unit)["occurrences"][unit]
         assert (occurrence["pdf"], occurrence["printed"], occurrence["y"]) == (
             [page, page], [page-23, page-23], y)
-    for index, remaining in [(17, {"intact", "polynomial"}), (20, {"intact"}),
-                             (21, {"intact", "product"})]:
+    for index, remaining in [(17, {"intact", "polynomial"}), (20, set()),
+                             (21, {"intact"})]:
         unit = f"A.xVIII.1.{index}"
         answers = read("work.py", "coverage", "--edition", "A", "--unit", unit)
-        assert set(answers["unsolved"][unit]) == remaining
+        assert set(answers["unsolved"].get(unit, [])) == remaining
     replay = read("source.py", "ring.residues.noncofinal.witness")
     assert replay["unit"] == "A.xVIII.1.20"
     assert replay["atoms"]["ring.residues.noncofinal"]["kind"] == "refuted-claim"

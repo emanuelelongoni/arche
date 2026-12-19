@@ -169,7 +169,7 @@ def test_smiths_two_challenges_share_a_passage_without_a_numbered_start():
     assert report["source"]["informal"] == ["S.p132-135.q01", "S.p132-135.q02"]
     assert report["release"]["of"] == 1
     assert report["mathematics"]["atoms"] == {"of": 23, "draft": 23}
-    assert report["formal"]["proofs"]["linked"] == 1
+    assert report["formal"]["proofs"]["linked"] == 2
     assert report["detail"]["informal"]["S.p132-135.q01"]["parts"]["intact"]["solutions"] == [
         "cat.products.readings.solution"]
     swap = report["detail"]["informal"]["S.p132-135.q02"]["parts"]

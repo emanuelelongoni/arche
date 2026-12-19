@@ -1,0 +1,42 @@
+id: cat.examples.operations.proof
+kind: proof
+cluster: cat-examples
+status: draft
+proves: cat.examples.operations
+body: |-
+  *Idea.* Pass an operation first through $f$ and then through $g$.
+
+  *Step 1: the identity.* For $f = 1_X$ both sides of the condition are $\omega_X((x_i)_i)$.
+
+  *Step 2: the composite.* Let $\omega \in \Omega$ and let $(x_i)_i$ be a family in $X$ indexed by $I_\omega$. Then
+  $$g\bigl(f(\omega_X((x_i)_i))\bigr) = g\bigl(\omega_Y((f(x_i))_i)\bigr) = \omega_Z\bigl((g(f(x_i)))_i\bigr) .$$
+  The first equality is the condition on $f$ for the family $(x_i)_i$. The second is the condition on $g$, applied to the family $(f(x_i))_i$ of elements of $Y$. That this is again a family indexed by $I_\omega$ is what makes the second step possible. The result is the condition on $g \circ f$.
+
+  *Step 3: the category.* Let the chosen $\Omega$-sets be the objects, with their sets of elements as underlying sets, and the $\Omega$-maps as admissible functions. Step 1 is condition (I) of [[cat.examples.concrete]] and Step 2 is condition (II). $\blacksquare$
+
+  The proof does not ask how many places a symbol has. They may be none, one, two or infinitely many. In the case of no places, Step 2 says that $f$ and then $g$ carry the chosen element of $X$ to that of $Y$ and on to that of $Z$.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.examples.concrete
+requires:
+- atom: cat.examples.concrete
+  capability: apply
+  reason: Step 3 verifies its two conditions.
+- atom: cat.products.arrows
+  capability: apply
+  reason: The composite is evaluated at each input.
+relations:
+- relation: generalises
+  target: grp.homs.composite-of-homomorphisms.proof-apply-the-rule-twice
+  reason: That argument is Step 2 for one operation with two places.
+steps:
+- id: identity
+  output: The identity function satisfies the condition for every symbol.
+- id: composite
+  output: The condition on f and then the condition on g give the condition on g ∘ f.
+- id: category
+  after:
+  - identity
+  - composite
+  output: These are the two conditions for a concrete category.

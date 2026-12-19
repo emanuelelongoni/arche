@@ -1,0 +1,47 @@
+id: cat.graphs.idempotent-actions.proof
+kind: proof
+cluster: cat-graphs
+status: draft
+proves: cat.graphs.idempotent-actions
+body: |-
+  *Idea.* The element $1$ must act as the identity function, so an action is determined by what $0$ does. The only equation that says something new about $0$ is $0 \cdot 0 = 0$.
+
+  *Step 1: from an action to an idempotent.* Put $e(x) = 0 \cdot x$. Then $e(e(x)) = 0 \cdot (0 \cdot x) = (0 \cdot 0) \cdot x = 0 \cdot x = e(x)$. The second equality is the law of an action for products.
+
+  *Step 2: from an idempotent to an action.* Let $1$ act as $1_X$ and $0$ as $e$. Then $1 \cdot x = x$. We check $(mn) \cdot x = m \cdot (n \cdot x)$ for the four choices of $m$ and $n$. If $m = 1$, both sides are $n \cdot x$. If $m = 0$ and $n = 1$, both sides are $e(x)$. If $m = n = 0$, the left side is $e(x)$ and the right side is $e(e(x))$. They are equal because $e$ is idempotent. This is the only place where the hypothesis on $e$ is used.
+
+  *Step 3: the passages undo each other.* Start with an idempotent $e$ and form the action. In it $0$ acts as $e$, so Step 1 gives back $e$. Start with an action and form $e(x) = 0 \cdot x$ and then the new action. In the new action $0$ acts as before, and $1$ acts as the identity function, as it did before by the first law of an action. So the new action is the old one.
+
+  *Step 4: maps.* Equivariance of $j$ asks for $j(m \cdot x) = m \cdot j(x)$ for $m = 1$ and for $m = 0$. For $m = 1$ both sides are $j(x)$, and nothing is required. For $m = 0$ the condition is $j(e(x)) = d(j(x))$.
+
+  *Step 5: the two categories.* By Step 4, a function $j$ is an arrow between two $M_2$-sets exactly when it is an arrow between the corresponding sets with an idempotent. Both categories compose functions and have identity functions as identities. So both passages respect identities and composites. By Step 3 they are inverse to each other on objects, and on arrows both leave $j$ as it is. $\blacksquare$
+source:
+  path: library/evidence/smith-examples.md
+references: []
+requires:
+- atom: cat.graphs.monoid-action
+  capability: apply
+  reason: Steps 1 to 4 use and verify the two laws of an action and the condition for equivariance.
+- atom: cat.graphs.idempotent-set
+  capability: apply
+  reason: Step 5 compares the arrows with those defined there.
+- atom: cat.forget.functor
+  capability: apply
+  reason: Step 5 checks that identities and composites are respected.
+steps:
+- id: idempotent
+  output: The equation 0 · 0 = 0 makes x ↦ 0 · x idempotent.
+- id: action
+  output: An idempotent function defines an action by four small checks.
+- id: inverse
+  after:
+  - idempotent
+  - action
+  output: Each passage undoes the other.
+- id: maps
+  output: Equivariance for 0 is the condition j ∘ e = d ∘ j, and equivariance for 1 is empty.
+- id: categories
+  after:
+  - inverse
+  - maps
+  output: The passages are functors inverse to each other.

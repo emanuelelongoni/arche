@@ -1,0 +1,37 @@
+id: cat.examples.relations.proof
+kind: proof
+cluster: cat-examples
+status: draft
+proves: cat.examples.relations
+body: |-
+  *Idea.* A pair belongs to a composite when there is a chain of related elements between its two ends. For three relations, both bracketings ask for the same chains.
+
+  *Step 1: associativity.* Let $a \in A$ and $d \in D$. The pair $(a, d)$ lies in $T \circ (S \circ R)$ exactly when there is $c \in C$ with $(a, c) \in S \circ R$ and $c \mathrel{T} d$. Unfold the first condition. It says that there are $c \in C$ and $b \in B$ with
+  $$a \mathrel{R} b, \qquad b \mathrel{S} c, \qquad c \mathrel{T} d . \tag{1}$$
+  The pair lies in $(T \circ S) \circ R$ exactly when there is $b \in B$ with $a \mathrel{R} b$ and $(b, d) \in T \circ S$. Unfolded, this says that there are $b \in B$ and $c \in C$ with (1). The order in which $b$ and $c$ are named does not matter. So the two relations have the same pairs.
+
+  *Step 2: identities.* The pair $(a, b)$ lies in $R \circ \Delta_A$ exactly when there is $a' \in A$ with $a = a'$ and $a' \mathrel{R} b$. This means that $a \mathrel{R} b$. In the same way, $(a, b)$ lies in $\Delta_B \circ R$ exactly when there is $b' \in B$ with $a \mathrel{R} b'$ and $b' = b$, which again means that $a \mathrel{R} b$.
+
+  *Step 3: the category.* The composite of an arrow $A \to B$ with an arrow $B \to C$ is an arrow $A \to C$. With Steps 1 and 2 all the axioms hold. $\blacksquare$
+
+  If one of the sets in the middle is empty, there are no chains. Then both composites in Step 1 are the empty relation.
+source:
+  path: library/evidence/smith-examples.md
+references: []
+requires:
+- atom: grp.order.binary-relation
+  capability: apply
+  reason: Steps 1 and 2 unfold its definitions of composite and identity.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Step 3 compares the result with the axioms of a category.
+steps:
+- id: chains
+  output: Both bracketings contain exactly the pairs joined by a chain through B and C.
+- id: identities
+  output: A chain with an equality at one end says no more than the relation itself.
+- id: category
+  after:
+  - chains
+  - identities
+  output: The axioms of a category hold.

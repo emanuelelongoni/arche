@@ -1,0 +1,51 @@
+id: cat.graphs.underlying.proof
+kind: proof
+cluster: cat-graphs
+status: draft
+proves: cat.graphs.underlying
+body: |-
+  *Idea.* For the first half, forget part of the definition of a category and look at what is left. For the second half, find the smallest graph that leaves a choice. One vertex with two loops is enough.
+
+  *Step 1: the graph.* Every arrow of $C$ has one source and one target. So we have two sets with two functions from the second to the first, which is what a graph is. A functor sends an arrow $f \colon A \to B$ to an arrow $F(f) \colon F(A) \to F(B)$. This is the condition for a homomorphism of graphs. It uses only one part of the definition of a functor. Nothing is said about identities and composites.
+
+  *Step 2: what the graph must contain.* The identity of $A$ is a loop at $A$, and the composite of arrows $A \to B$ and $B \to C'$ is an edge $A \to C'$. The graph with one vertex and no edges has no loop, so it does not come from a category.
+
+  *Step 3: two categories on the same graph.* All arrows of $L$ start and end at the same vertex, so all composites must be defined, and the given rules define them. The identity laws hold for $p$ by the choice of the first three composites. For associativity compare $z \circ (y \circ x)$ with $(z \circ y) \circ x$. If one of $x, y, z$ is $p$, it can be left out, and both sides are the composite of the other two. There remains $x = y = z = q$. In $P$ we have $q \circ (q \circ q) = q \circ p = q$ and $(q \circ q) \circ q = p \circ q = q$. In $Q$ both sides are $q$. So $P$ and $Q$ are categories.
+
+  *Step 4: they are different in kind.* Let $F \colon P \to Q$ be a functor that is bijective on arrows. It preserves the identity, so $F(p) = p$, and then $F(q) = q$. In $P$ we have $q \circ q = p$, so
+  $$p = F(p) = F(q \circ q) = F(q) \circ F(q) = q \circ q = q \quad \text{in } Q .$$
+  This contradicts $p \ne q$. This is the decisive step. It shows that $P$ and $Q$ differ by more than the names of their arrows.
+
+  *Step 5: identities.* Exchange the letters $p$ and $q$ in the table of $P$. This gives a category on the same graph $L$ with identity $q$. The homomorphism that exchanges $p$ and $q$ fixes the vertex, so it respects sources and targets. It sends the identity $p$ of $P$ to $q$, which is not the identity of $P$. So it is not a functor from $P$ to $P$. $\blacksquare$
+
+  *Where the size assumption is used.* A graph was defined by a set of vertices and a set of edges. So the objects and the arrows of $C$ must each form a set.
+source:
+  path: library/evidence/smith-examples.md
+references: []
+requires:
+- atom: cat.graphs.multigraph
+  capability: apply
+  reason: Steps 1 and 5 compare the data with the definitions of a graph and a homomorphism.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Steps 2 and 3 use the identities, the composites and the laws of a category.
+- atom: cat.forget.functor
+  capability: apply
+  reason: Steps 4 and 5 use that a functor preserves identities and composites.
+steps:
+- id: graph
+  output: Sources and targets of arrows make a graph, and functors respect them.
+- id: loops
+  after:
+  - graph
+  output: Identities and composites force loops and further edges.
+- id: two
+  output: Two multiplication tables on the same two loops satisfy the laws.
+- id: differ
+  after:
+  - two
+  output: A functor bijective on arrows would carry q ∘ q = p to q ∘ q = q.
+- id: identity
+  after:
+  - two
+  output: Exchanging the two letters gives another choice of identity on the same graph.

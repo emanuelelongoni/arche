@@ -1,0 +1,40 @@
+id: cat.examples.partial-functions.proof
+kind: proof
+cluster: cat-examples
+status: draft
+proves: cat.examples.partial-functions
+body: |-
+  *Idea.* Two things must agree, the domains and the values. The values take care of themselves once the domains are known to be equal.
+
+  *Step 1: the two domains.* By definition, $x$ lies in the domain of $h \circ (g \circ f)$ exactly when $x \in \operatorname{dom}(g \circ f)$ and $(g \circ f)(x) \in \operatorname{dom} h$. That is,
+  $$x \in \operatorname{dom} f, \qquad f(x) \in \operatorname{dom} g, \qquad g(f(x)) \in \operatorname{dom} h . \tag{1}$$
+  And $x$ lies in the domain of $(h \circ g) \circ f$ exactly when $x \in \operatorname{dom} f$ and $f(x) \in \operatorname{dom}(h \circ g)$. The second condition means that $f(x) \in \operatorname{dom} g$ and $g(f(x)) \in \operatorname{dom} h$. So this is (1) again. This is the decisive step: either way, $x$ must get through all three stages.
+
+  *Step 2: the values.* If $x$ satisfies (1), both partial functions have the value $h(g(f(x)))$ at $x$. This proves part 1.
+
+  *Step 3: identities.* Since $1_A$ is defined everywhere, $x$ lies in the domain of $f \circ 1_A$ exactly when $1_A(x) = x$ lies in $\operatorname{dom} f$. The value there is $f(x)$. Next, $x$ lies in the domain of $1_B \circ f$ exactly when $x \in \operatorname{dom} f$ and $f(x) \in B$. The second condition always holds. The value is again $f(x)$. This proves part 2.
+
+  *Step 4: the category.* The composite of an arrow $A \to B$ with an arrow $B \to C$ is an arrow $A \to C$, and parts 1 and 2 are the remaining axioms. $\blacksquare$
+
+  The argument also covers partial functions that are defined nowhere. If no $x$ satisfies (1), both sides of part 1 have empty domain, and so they are equal.
+source:
+  path: library/evidence/smith-examples.md
+references: []
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Step 4 compares the result with the axioms of a category.
+steps:
+- id: domains
+  output: Both triple composites are defined exactly where all three stages can be carried out.
+- id: values
+  after:
+  - domains
+  output: Both have the value h(g(f(x))) there.
+- id: identities
+  output: Composing with an identity changes neither the domain nor the values.
+- id: category
+  after:
+  - values
+  - identities
+  output: The axioms of a category hold.

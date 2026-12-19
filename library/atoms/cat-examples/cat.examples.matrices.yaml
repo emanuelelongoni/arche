@@ -1,0 +1,32 @@
+id: cat.examples.matrices
+kind: statement
+cluster: cat-examples
+status: draft
+body: |-
+  **Theorem (the category of matrices).** Let $R$ be a commutative ring with $1$, for example the field of real numbers. For integers $m, n \ge 0$ an $n \times m$ matrix $A$ with entries in $R$ gives the linear map $T_A \colon R^m \to R^n$, $T_A(v) = A \cdot v$, and every linear map $R^m \to R^n$ is $T_A$ for exactly one $A$ ([[mod.free.matrix]], part 3).
+
+  1. Let $A = (a_{kj})$ be an $n \times m$ matrix and $B = (b_{ik})$ a $p \times n$ matrix. There is exactly one $p \times m$ matrix $BA$ with
+     $$T_{BA} = T_B \circ T_A .$$
+     We define the *product* of $B$ and $A$ to be this matrix. Its entries are $(BA)_{ij} = \sum_{k=1}^{n} b_{ik}\, a_{kj}$.
+  2. If also $C$ is a $q \times p$ matrix, then $C(BA) = (CB)A$. If $I_n$ is the $n \times n$ matrix with $1$ in the places $(i,i)$ and $0$ elsewhere, then $I_n A = A = A I_m$.
+  3. So there is a category $\mathsf{Mat}_R$ whose objects are the numbers $0, 1, 2, \dots$, in which an arrow $m \to n$ is an $n \times m$ matrix, with $B \circ A = BA$ and identities $I_n$.
+
+  *Mind the order.* The source of the arrow is the number of columns. The matrix of the map applied first stands on the right.
+
+  *Small sizes.* An $n \times 0$ matrix has no entries. It is still an arrow $0 \to n$, and for different $n$ these arrows are different, because an arrow records its two sizes. If $n = 0$ in part 1, the sums are empty, and $BA$ is the $p \times m$ zero matrix.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- mod.free.matrix
+requires:
+- atom: mod.free.matrix
+  capability: read
+  reason: It defines the linear map of a matrix and matches matrices with linear maps.
+- atom: cat.products.arrows
+  capability: read
+  reason: Part 3 states the axioms of a category.
+relations:
+- relation: generalises
+  target: grp.foundations.eg-maps-of-a-set-under-composition
+  reason: Its second half concerns real matrices of one fixed square size. Its reason for associativity
+    is the one used here.

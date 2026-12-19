@@ -1,0 +1,41 @@
+id: cat.graphs.category.proof
+kind: proof
+cluster: cat-graphs
+status: draft
+proves: cat.graphs.category
+body: |-
+  *Idea.* A homomorphism has two components, and everything can be checked for each of them. Only the compatibility with sources and targets connects the two.
+
+  *Step 1: identities are homomorphisms.* We have $s_G \circ 1_{G_E} = s_G = 1_{G_V} \circ s_G$, and the same for $t_G$.
+
+  *Step 2: composites are homomorphisms.* Move the source function past one homomorphism at a time:
+  $$s_K \circ (\psi_E \circ \varphi_E) = \psi_V \circ s_H \circ \varphi_E = (\psi_V \circ \varphi_V) \circ s_G .$$
+  The first equality is the condition on $\psi$ and the second is the condition on $\varphi$. Writing $t$ for $s$ throughout gives the condition on targets. This is the decisive step, because it uses that $\varphi$ and $\psi$ have the same $H_V$ and $H_E$, with the same source function, in the middle.
+
+  *Step 3: the laws.* On vertices, $\chi \circ (\psi \circ \varphi)$ and $(\chi \circ \psi) \circ \varphi$ have the components $\chi_V \circ (\psi_V \circ \varphi_V)$ and $(\chi_V \circ \psi_V) \circ \varphi_V$. These are equal, because composition of functions is associative. The same holds on edges. Homomorphisms with equal components are equal, so composition is associative. In the same way, composing with the identity functions changes neither component. This proves part 2, and part 3 follows. $\blacksquare$
+
+  If $G$ has no edges, the conditions on edges hold because there is nothing to check.
+source:
+  path: library/evidence/smith-examples.md
+references: []
+requires:
+- atom: cat.graphs.multigraph
+  capability: apply
+  reason: Steps 1 and 2 verify its two equations, and Step 3 uses that a homomorphism is determined by
+    its components.
+- atom: cat.arrows.regroup
+  capability: apply
+  reason: Step 3 uses associativity of functions in each component.
+- atom: cat.products.arrows
+  capability: apply
+  reason: The axioms of a category are verified.
+steps:
+- id: identity
+  output: The pair of identity functions respects sources and targets.
+- id: composite
+  output: The condition on ψ and then the condition on φ give the condition on ψ ∘ φ.
+- id: laws
+  after:
+  - identity
+  - composite
+  output: Associativity and the identity laws hold in each component.

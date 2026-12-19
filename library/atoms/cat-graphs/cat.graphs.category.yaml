@@ -1,0 +1,19 @@
+id: cat.graphs.category
+kind: statement
+cluster: cat-graphs
+status: draft
+body: |-
+  **Theorem (the category of directed multigraphs).** For homomorphisms $\varphi \colon G \to H$ and $\psi \colon H \to K$ of directed multigraphs, put
+  $$(\psi \circ \varphi)_V = \psi_V \circ \varphi_V, \qquad (\psi \circ \varphi)_E = \psi_E \circ \varphi_E ,$$
+  and let $1_G$ have the components $1_{G_V}$ and $1_{G_E}$.
+
+  1. $1_G$ is a homomorphism $G \to G$, and $\psi \circ \varphi$ is a homomorphism $G \to K$.
+  2. This composition is associative, and the $1_G$ are identities for it.
+  3. So directed multigraphs and their homomorphisms form a category, called $\mathsf{Graph}$.
+source:
+  path: library/evidence/smith-examples.md
+references: []
+requires:
+- atom: cat.graphs.multigraph
+  capability: read
+  reason: It defines the objects and the arrows.

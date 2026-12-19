@@ -35,7 +35,7 @@ theorem next_direction (k : ℕ) (v : Fin (k+1) → E) (u : Fin k → E)
     (LinearIndependent K v → r ≠ 0 ∧ (∀ i, b i ≠ 0) ∧
       ∀ i j, i ≠ j → inner K (b j) (b i) = 0) ∧
     ((∀ i, ‖a i‖ = 1) ∧ (∀ i j, i ≠ j → inner K (a j) (a i) = 0) ∧
-      p = ∑ i, inner K (a i) x • a i) ∧
+      span K (Set.range a) = W ∧ p = ∑ i, inner K (a i) x • a i) ∧
     (r ≠ 0 → ‖e‖ = 1 ∧ (∀ w ∈ W, inner K w e = 0) ∧
       span K (Set.range (Fin.snoc u e : Fin (k+1) → E)) = span K (Set.range v)) := by
   intro W x p r a e b
@@ -48,16 +48,15 @@ theorem next_direction (k : ℕ) (v : Fin (k+1) → E) (u : Fin k → E)
     · intro i _ h
       rw [inner_smul_right, ho i j h, mul_zero]
     · simp
-  -- all: “pass to all of W.” Span induction conjugates each scalar in the left slot.
+  -- all: expand a finite combination and conjugate the left-slot coefficients.
   have all : p ∈ W ∧ ∀ w ∈ W, inner K w r = 0 := by
-    constructor
-    · exact W.sum_mem fun i _ => W.smul_mem _ (subset_span (Set.mem_range_self i))
-    · intro w hw'
-      induction hw' using Submodule.span_induction with
-      | mem y hy => obtain ⟨j, rfl⟩ := hy; exact one j
-      | zero => exact inner_zero_left _
-      | add y z _ _ iy iz => rw [inner_add_left, iy, iz, add_zero]
-      | smul c y _ iy => rw [inner_smul_left, iy, mul_zero]
+    have orthogonal (w : E) (hw' : w ∈ W) : inner K w r = 0 := by
+      obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun K).mp hw'
+      rw [← hc, sum_inner]
+      apply Finset.sum_eq_zero
+      intro j _
+      rw [inner_smul_left, one j, mul_zero]
+    exact ⟨W.sum_mem fun i _ => W.smul_mem _ (subset_span (Set.mem_range_self i)), orthogonal⟩
   -- zero: “an r in W is orthogonal to itself.”
   have zero : r = 0 ↔ x ∈ W := by
     constructor
@@ -114,7 +113,7 @@ theorem next_direction (k : ℕ) (v : Fin (k+1) → E) (u : Fin k → E)
   -- normalise: “Dividing a nonzero vector by its length gives length 1.”
   have normalise :
       ((∀ i, ‖a i‖ = 1) ∧ (∀ i j, i ≠ j → inner K (a j) (a i) = 0) ∧
-        p = ∑ i, inner K (a i) x • a i) ∧
+        span K (Set.range a) = W ∧ p = ∑ i, inner K (a i) x • a i) ∧
       (r ≠ 0 → ‖e‖ = 1 ∧ (∀ w ∈ W, inner K w e = 0) ∧
         span K (Set.range (Fin.snoc u e : Fin (k+1) → E)) = span K (Set.range v)) := by
     have unit (y : E) (hy : y ≠ 0) : ‖((‖y‖⁻¹ : ℝ) : K) • y‖ = 1 := by
@@ -128,16 +127,26 @@ theorem next_direction (k : ℕ) (v : Fin (k+1) → E) (u : Fin k → E)
       have hs : ‖z‖ ^ 2 = 1 := by rw [← inner_self_eq_norm_sq (𝕜 := K), hz]; simp
       change ‖z‖ = 1
       nlinarith [norm_nonneg z]
-    refine ⟨⟨fun i => unit _ (hu i), ?_, ?_⟩, ?_⟩
-    · intro i j h
-      simp [a, inner_smul_left, inner_smul_right, ho i j h]
-    · apply Finset.sum_congr rfl
+    have projection : p = ∑ i, inner K (a i) x • a i := by
+      apply Finset.sum_congr rfl
       intro i _
       unfold a
       rw [inner_smul_left, RCLike.conj_ofReal, smul_smul, inner_self_eq_norm_sq_to_K,
         RCLike.ofReal_inv]
       congr 1
       ring
+    refine ⟨⟨fun i => unit _ (hu i), ?_, ?_, projection⟩, ?_⟩
+    · intro i j h
+      simp [a, inner_smul_left, inner_smul_right, ho i j h]
+    · apply le_antisymm
+      · apply span_le.mpr
+        rintro _ ⟨i, rfl⟩
+        exact W.smul_mem _ (subset_span (Set.mem_range_self i))
+      · apply span_le.mpr
+        rintro _ ⟨i, rfl⟩
+        have h := (span K (Set.range a)).smul_mem (‖u i‖ : K)
+          (subset_span (Set.mem_range_self i))
+        simpa [a, smul_smul, hu i] using h
     · intro hr
       refine ⟨unit _ hr, ?_, ?_⟩
       · intro w h

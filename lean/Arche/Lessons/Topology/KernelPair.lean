@@ -7,9 +7,9 @@ namespace Arche.Lessons.Topology.KernelPair
 open Set
 open scoped _root_.Topology
 
-universe u
+universe u v w
 
-variable {X S : Type u} [TopologicalSpace X]
+variable {X : Type u} {S : Type v} [TopologicalSpace X]
 
 /-- x.top.limits.kernel-pair.solution, step 1. Test openness by pulling back along f. -/
 @[instance_reducible] def quotientSpace (f : X → S) : TopologicalSpace S where
@@ -35,16 +35,16 @@ def first (f : X → S) : Pairs f → X := fun p => p.val.1
 def second (f : X → S) : Pairs f → X := fun p => p.val.2
 
 /-- x.top.limits.kernel-pair. Both requirements for a coequaliser in Top. -/
-def IsCoequaliser {R X S : Type u} [TopologicalSpace R] [TopologicalSpace X]
+def IsCoequaliser {R X : Type u} {S : Type v} [TopologicalSpace R] [TopologicalSpace X]
     (s : TopologicalSpace S) (p q : R → X) (f : X → S) : Prop :=
   Continuous p ∧ Continuous q ∧ Continuous[_, s] f ∧ f ∘ p = f ∘ q ∧
-  ∀ (Z : Type u) [z : TopologicalSpace Z] (k : X → Z), Continuous k → k ∘ p = k ∘ q →
+  ∀ (Z : Type w) [z : TopologicalSpace Z] (k : X → Z), Continuous k → k ∘ p = k ∘ q →
     ∃! h : S → Z, Continuous[s, z] h ∧ h ∘ f = k
 
 /-- x.top.limits.kernel-pair.solution. A surjection coequalises its two fibre projections
 universally when its target carries the quotient topology. -/
 theorem topCoequaliser (f : X → S) (onto : Function.Surjective f) :
-    IsCoequaliser (quotientSpace f) (first f) (second f) f := by
+    IsCoequaliser.{u,v,w} (quotientSpace f) (first f) (second f) f := by
   -- Step 1. Restrict the product projections and unfold the open-set test for f.
   have arrows : Continuous (first f) ∧ Continuous (second f) ∧
       Continuous[_, quotientSpace f] f :=

@@ -12,7 +12,7 @@ body: |-
   2. $r = 0$ if and only if $v_{k+1} \in W$.
   3. $\operatorname{span}(u_1, \dots, u_k, r) = \operatorname{span}(v_1, \dots, v_{k+1})$.
   4. If $v_1, \dots, v_{k+1}$ are linearly independent, then $r \ne 0$. So $u_1, \dots, u_k, r$ are again nonzero and mutually orthogonal, and the step can be repeated with the next vector.
-  5. The earlier vectors may be normalised before the step. With $e_i = u_i / \lVert u_i \rVert$, the $e_i$ have length $1$ and are mutually orthogonal, and $p = \sum_{i=1}^{k} \langle v_{k+1}, e_i \rangle\, e_i$.
+  5. The earlier vectors may be normalised before the step. With $e_i = u_i / \lVert u_i \rVert$, the $e_i$ have length $1$, are mutually orthogonal and still span $W$, and $p = \sum_{i=1}^{k} \langle v_{k+1}, e_i \rangle\, e_i$.
   6. If $r \ne 0$, it may be normalised after the step. The vector $e = r / \lVert r \rVert$ has length $1$, is orthogonal to every vector of $W$, and satisfies $\operatorname{span}(u_1, \dots, u_k, e) = \operatorname{span}(v_1, \dots, v_{k+1})$.
 
   *Convention.* The new vector $v_{k+1}$ stands in the first slot of each numerator. Over $\mathbb{C}$ the reversed bracket $\langle u_i, v_{k+1} \rangle$ is the complex conjugate and in general gives a different coefficient.

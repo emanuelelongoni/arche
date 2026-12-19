@@ -5,7 +5,7 @@ status: draft
 body: |-
   *Idea.* Finitely many fractions can be written over one denominator $N$. Adding and subtracting them never calls for another denominator, so everything they generate is an integer divided by $N$. Half of $1/N$ is a rational number that is not of this form.
 
-  Let $r_1, \dots, r_n$ be a finite list of rationals and let $H = \langle r_1, \dots, r_n \rangle$. Write $r_i = p_i/q_i$ with integers $p_i$ and $q_i \ge 1$.
+  Let $r_1, \dots, r_n$ be a finite list of rationals and let $H = \langle r_1, \dots, r_n \rangle$. Write $r_i = p_i/q_i$ in lowest terms, with integers $p_i$ and $q_i \ge 1$.
 
   *Step 1: a common denominator.* Let $N = q_1 q_2 \cdots q_n$, with $N = 1$ for the empty list. Then $N \ge 1$. Each $q_i$ divides $N$, say $N = q_i s_i$, and so
   $$r_i = \frac{p_i}{q_i} = \frac{p_i s_i}{q_i s_i} = \frac{p_i s_i}{N}$$
@@ -31,7 +31,7 @@ lean:
   declaration: Arche.Lessons.Foundations.RationalGenerators.not_finitely_generated
   scope: For every list of rationals, the empty list included, 1/(2N) lies outside the generated subgroup
     and that subgroup is not ℚ. Hence ℚ is not finitely generated. There is no hypothesis. N is the product
-    of the denominators in lowest terms, which is one choice of the pᵢ/qᵢ in the prose. The have denominator
+    of the denominators qᵢ in lowest terms, as in the prose. The have denominator
     is step 1, from denominator_spec. The have bound is step 2, from the subgroup multiples and closure_bound.
     The have escape is step 3, from half_not_mem. The separate theorem empty_list records N = 1, the zero
     subgroup, L = ℤ and the escape of 1/2.

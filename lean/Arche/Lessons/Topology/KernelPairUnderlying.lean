@@ -8,29 +8,29 @@ namespace Arche.Lessons.Topology.KernelPairUnderlying
 open Arche.SetQuotients Arche.Lessons.Category.QuotientSchemes
 open scoped _root_.Topology
 
-universe u
+universe u v w
 
 /-- top.limits.kernel-pair.underlying.proof. The same pairs and projections in Set and Top. -/
-theorem sameData {X S : Type u} [TopologicalSpace X] (f : X → S) :
-    KernelPair.Pairs f = Pairs (same f) ∧
-    (∀ p : KernelPair.Pairs f, KernelPair.first f p = first (same f) p) ∧
-    (∀ p : KernelPair.Pairs f, KernelPair.second f p = second (same f) p) :=
+theorem sameData {X : Type u} {S : Type v} [TopologicalSpace X] (f : X → S) :
+    KernelPair.Pairs f = Pairs (Setoid.ker f) ∧
+    (∀ p : KernelPair.Pairs f, KernelPair.first f p = first (Setoid.ker f) p) ∧
+    (∀ p : KernelPair.Pairs f, KernelPair.second f p = second (Setoid.ker f) p) :=
   ⟨rfl, fun _ => rfl, fun _ => rfl⟩
 
 /-- top.limits.kernel-pair.underlying, following top.limits.kernel-pair.underlying.proof.
 The two Set descents agree under the comparison, and the quotient topology detects continuity. -/
-theorem underlying {X S : Type u} [TopologicalSpace X] (f : X → S)
+theorem underlying {X : Type u} {S : Type v} [TopologicalSpace X] (f : X → S)
     (onto : Function.Surjective f) :
-    IsCoequaliser (KernelPair.first f) (KernelPair.second f) (project (same f)) ∧
-    IsCoequaliser (KernelPair.first f) (KernelPair.second f) f ∧
-    ∃ (β : Classes (same f) → S) (γ : S → Classes (same f)),
-      (β ∘ project (same f) = f ∧ ∀ β', β' ∘ project (same f) = f → β' = β) ∧
-      (γ ∘ f = project (same f) ∧ ∀ γ', γ' ∘ f = project (same f) → γ' = γ) ∧
+    IsCoequaliser.{u,u,w,u} (KernelPair.first f) (KernelPair.second f) (project (Setoid.ker f)) ∧
+    IsCoequaliser.{u,v,w,u} (KernelPair.first f) (KernelPair.second f) f ∧
+    ∃ (β : Classes (Setoid.ker f) → S) (γ : S → Classes (Setoid.ker f)),
+      (β ∘ project (Setoid.ker f) = f ∧ ∀ β', β' ∘ project (Setoid.ker f) = f → β' = β) ∧
+      (γ ∘ f = project (Setoid.ker f) ∧ ∀ γ', γ' ∘ f = project (Setoid.ker f) → γ' = γ) ∧
       γ ∘ β = id ∧ β ∘ γ = id ∧
-      ∀ (Z : Type u) [z : TopologicalSpace Z] (k : X → Z), k ∘ KernelPair.first f =
+      ∀ (Z : Type w) [z : TopologicalSpace Z] (k : X → Z), k ∘ KernelPair.first f =
         k ∘ KernelPair.second f →
-        ∃ (u : Classes (same f) → Z) (h : S → Z),
-          (u ∘ project (same f) = k ∧ ∀ u', u' ∘ project (same f) = k → u' = u) ∧
+        ∃ (u : Classes (Setoid.ker f) → Z) (h : S → Z),
+          (u ∘ project (Setoid.ker f) = k ∧ ∀ u', u' ∘ project (Setoid.ker f) = k → u' = u) ∧
           (h ∘ f = k ∧ ∀ h', h' ∘ f = k → h' = h) ∧
           h ∘ β = u ∧ u ∘ γ = h ∧
           (Continuous[KernelPair.quotientSpace f, z] h ↔ Continuous k) ∧
@@ -38,33 +38,33 @@ theorem underlying {X S : Type u} [TopologicalSpace X] (f : X → S)
             (Continuous[KernelPair.quotientSpace f, z] t ∧ t ∘ f = k) ∧
             (∀ t', Continuous[KernelPair.quotientSpace f, z] t' ∧ t' ∘ f = k → t' = t) ∧
             t = h) := by
-  let π := project (same f)
+  let π := project (Setoid.ker f)
   -- Step 1. Apply the class result and check all three scheme clauses.
-  have coequalisers : IsCoequaliser (KernelPair.first f) (KernelPair.second f) π ∧
-      IsCoequaliser (KernelPair.first f) (KernelPair.second f) f := by
-    refine ⟨(kernelPair (same f)).2.2.2, ?_⟩
-    have scheme : Scheme (same f) f := ⟨fun _ _ e => e, fun _ _ e => e, onto⟩
-    exact ((schemeCoequaliser (KernelPair.first f) (KernelPair.second f) f).2.2
-      (same f)).mpr scheme
-  obtain ⟨cp, cf⟩ := coequalisers
+  have scheme : Scheme (Setoid.ker f) f := ⟨fun _ _ e => e, fun _ _ e => e, onto⟩
+  have cp := (kernelPair.{u,w} (Setoid.ker f)).2.2.2
+  have cf := schemeIsCoequaliser.{u,v,w} _ f scheme
   -- Step 2. Compare in both directions, then test each coequaliser against itself.
-  have compare : ∃ (β : Classes (same f) → S) (γ : S → Classes (same f)),
+  have compare : ∃ (β : Classes (Setoid.ker f) → S) (γ : S → Classes (Setoid.ker f)),
       (β ∘ π = f ∧ ∀ b, b ∘ π = f → b = β) ∧
       (γ ∘ f = π ∧ ∀ g, g ∘ f = π → g = γ) ∧ γ ∘ β = id ∧ β ∘ γ = id := by
-    obtain ⟨β, b, ub⟩ := cp.2 S f cf.1
-    obtain ⟨γ, g, ug⟩ := cf.2 _ π cp.1
+    have cpS := (kernelPair.{u,v} (Setoid.ker f)).2.2.2
+    have cfπ := schemeIsCoequaliser.{u,v,u} _ f scheme
+    have cpπ := (kernelPair.{u,u} (Setoid.ker f)).2.2.2
+    have cfS := schemeIsCoequaliser.{u,v,v} _ f scheme
+    obtain ⟨β, b, ub⟩ := cpS.2 S f cf.1
+    obtain ⟨γ, g, ug⟩ := cfπ.2 _ π cp.1
     refine ⟨β, γ, ⟨b, ub⟩, ⟨g, ug⟩, ?_, ?_⟩
-    · apply (cp.2 _ π cp.1).unique _ (show id ∘ π = π from rfl)
+    · apply (cpπ.2 _ π cp.1).unique _ (show id ∘ π = π from rfl)
       change γ ∘ (β ∘ π) = π
       rw [b, g]
-    · apply (cf.2 S f cf.1).unique _ (show id ∘ f = f from rfl)
+    · apply (cfS.2 S f cf.1).unique _ (show id ∘ f = f from rfl)
       change β ∘ (γ ∘ f) = f
       rw [g, b]
   obtain ⟨β, γ, b, g, gb, bg⟩ := compare
   refine ⟨cp, cf, β, γ, b, g, gb, bg, ?_⟩
   intro Z z k eq
   -- Step 3. Descend as functions, with no continuity assumption.
-  have descend : ∃ (u : Classes (same f) → Z) (h : S → Z),
+  have descend : ∃ (u : Classes (Setoid.ker f) → Z) (h : S → Z),
       (u ∘ π = k ∧ ∀ v, v ∘ π = k → v = u) ∧
       (h ∘ f = k ∧ ∀ j, j ∘ f = k → j = h) ∧ h ∘ β = u ∧ u ∘ γ = h := by
     obtain ⟨u, up, uu⟩ := cp.2 Z k eq

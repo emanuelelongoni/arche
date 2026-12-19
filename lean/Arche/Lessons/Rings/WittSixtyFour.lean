@@ -39,10 +39,9 @@ theorem nineUnits {R : Type*} [Ring R] (card : Nat.card R = 64)
           Fintype.card_subtype_compl (fun x : R => x = 0), Fintype.card_subtype_eq]
       _ = 63 := by rw [card]
   have prime : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
-  -- The full power of three in the unit group order is nine.
+  -- Step 3. The factorisation 63 = 3² · 7 gives the divisibility needed by Sylow.
   have subgroup : ∃ G : Subgroup Rˣ, Nat.card G = 3 ^ 2 := by
     have factor : 63 = 3 ^ 2 * 7 := rfl
-    have _coprime : ¬ 3 ∣ 7 := by omega
     have : Finite Rˣ := Nat.finite_of_card_ne_zero (by rw [count]; exact Nat.succ_ne_zero _)
     exact Sylow.exists_subgroup_card_pow_prime 3 ⟨7, count.trans factor⟩
   obtain ⟨G, hG⟩ := subgroup

@@ -13,7 +13,11 @@ body: |-
 
   *Step 3: $n = 1$.* This is the decisive step. Since $0$ and $1$ are different elements of $C$, $q > 1$. Count the $q^n - 1$ units of $R$ by conjugacy classes. By [[x.ring.witt.classes.solution]],
   $$q^n - 1 = q - 1 + \sum_i \frac{q^n - 1}{q^{d_i} - 1}, \qquad 0 < d_i < n,$$
-  with one term for each class of noncentral units and with exact divisions. Let $\Phi_n$ be the $n$th cyclotomic polynomial. The integer $\Phi_n(q)$ divides $q^n - 1$. Dividing by $q^{d_i} - 1$ does not remove this factor, because $d_i < n$. So $\Phi_n(q)$ divides every term of the sum, and therefore $q - 1$. But $\Phi_n(q)$ is a product of numbers $q - \zeta$ with $\zeta$ a primitive $n$th root of unity. If $n > 1$ then $\zeta \ne 1$, each factor has absolute value greater than $q - 1 \ge 1$, and so has the product. A number of that size does not divide $q - 1$. Hence $n = 1$. The details of the two divisibility statements are in [[ring.witt.equation.proof]].
+  with one term for each class of noncentral units and with exact divisions. Let $\Phi_m$ be the $m$th cyclotomic polynomial. The polynomial $X^n - 1$ is the product of the $\Phi_m$ with $m \mid n$, so the integer $\Phi_n(q)$ divides $q^n - 1$.
+
+  The factor $\Phi_n(q)$ survives each division by $q^{d_i} - 1$. This is VII.5.13, [[ring.witt.quotient]], which applies because $q > 1$, $0 < d_i < n$ and the division is exact. The reason is as follows. The exact division and $q > 1$ give $d_i \mid n$. So every $\Phi_m$ with $m \mid d_i$ is among the factors of $X^n - 1$, and the product of these is $X^{d_i} - 1$. Take them out before putting $X = q$. This leaves $X^n - 1 = (X^{d_i} - 1)P(X)$, where $P$ is the product of the $\Phi_m$ with $m \mid n$ and $m \nmid d_i$. The index $n$ is one of these, because $n$ does not divide the smaller positive number $d_i$. Since $q^{d_i} - 1 \ne 0$, the quotient $(q^n - 1)/(q^{d_i} - 1)$ is $P(q)$, and $\Phi_n(q)$ divides it.
+
+  So $\Phi_n(q)$ divides every term of the sum, and therefore $q - 1$. But $\Phi_n(q)$ is a product of numbers $q - \zeta$ with $\zeta$ a primitive $n$th root of unity. If $n > 1$ then $\zeta \ne 1$, each factor has absolute value greater than $q - 1 \ge 1$, and so has the product. A number of that size does not divide $q - 1$. Hence $n = 1$. The details of the two divisibility statements are in [[ring.witt.equation.proof]].
 
   *Step 4: $R = C$.* Now $\lvert R \rvert = q = \lvert C \rvert$. Since $C \subseteq R$ and $R$ is finite, $R = C$. So any two elements of $R$ commute. $\blacksquare$
 
@@ -26,6 +30,7 @@ references:
 - arche.witt.conclusion
 - x.ring.witt
 - ring.witt.equation
+- ring.witt.quotient
 requires:
 - atom: ring.witt.division-literal
   capability: read
@@ -39,6 +44,9 @@ requires:
 - atom: x.ring.witt.classes.solution
   capability: apply
   reason: Step 3 takes from it the class equation of the units, with exact divisions and 0 < dᵢ < n.
+- atom: ring.witt.quotient.proof
+  capability: apply
+  reason: Step 3 uses VII.5.13 for each term, with a = q and d = dᵢ, to keep the factor Φₙ(q) after an exact division.
 - atom: ring.witt.equation.proof
   capability: apply
   reason: Step 3 applies this argument to the class equation and obtains n = 1.
@@ -58,6 +66,7 @@ steps:
   - centre
   inputs:
   - x.ring.witt.classes.solution
+  - ring.witt.quotient.proof
   - ring.witt.equation.proof
 - id: whole
   output: R and C are finite with |R| = |C|, so R = C and R is commutative.
@@ -69,7 +78,8 @@ lean:
   scope: >-
     Every finite ring with identity in which each nonzero element is a unit is commutative. There is no
     hypothesis 0 ≠ 1. The have zero is step 1. Step 2 is centreSubring, which supplies C, and the have
-    centre, from wittCentre. Step 3 is the have dimension, from dimensionOne, where classes is the class
-    equation and classEquation the cyclotomic argument. Step 4 is the have whole, from centreWhole, and
-    the last line. Mathlib's theorem on finite division rings does not occur among the constants on
-    which the declaration depends.
+    centre, from wittCentre, where n is the finrank of R over C. Step 3 is the have dimension, from
+    dimensionOne, where classes is the class equation and classEquation the cyclotomic argument. The
+    survival of the factor is quotientFactor, which classEquation applies to each term. Step 4 is the
+    have whole, from centreWhole, and the last line. Mathlib's theorem on finite division rings does not
+    occur among the constants on which the declaration depends.

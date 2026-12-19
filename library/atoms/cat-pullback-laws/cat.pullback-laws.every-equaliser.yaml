@@ -1,0 +1,24 @@
+id: cat.pullback-laws.every-equaliser
+kind: refuted-claim
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  **False: "if $e \colon E \to X$ is an equaliser of $f, g \colon X \to Y$, then $E$ with the legs $e$ and $e$ is a pullback of $f$ and $g$."**
+
+  *Why it is tempting.* The converse is true ([[cat.pullback-laws.equal-legs]]), and the square commutes.
+
+  *What is missing.* An equaliser is tested with one arrow $k$ such that $f \circ k = g \circ k$. A pullback is tested with two arrows such that $f \circ a = g \circ b$, and these may be different. Through the legs $e$ and $e$ only a pair with $a = b$ can factor.
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.pullback-laws.equal-legs
+annotations:
+  provenance:
+  - 'Written by Archē for #513.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: The hypothesis is that e is an equaliser.
+- atom: cat.pullback.corner
+  capability: read
+  reason: The claim is that a square is a pullback.

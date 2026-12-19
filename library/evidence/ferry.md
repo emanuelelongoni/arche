@@ -118,7 +118,7 @@ alongside the question-first order in the preview.
   identification in Set, with disjoint subsets, and both inverse-image
   cases are in
   [`cat.pullback-laws.sets`](../atoms/cat-pullback-laws/cat.pullback-laws.sets.yaml)
-  (#511). Theorems 89–91 remain.
+  (#511). Theorems 89–91 are [drafted](smith-pullbacks.md) too (#513).
 * **S.p198-201** · `M021/S.p198-201/pasting/two-squares`. Both parts of
   92, with the exact assumptions of the part that the book omits, and the
   challenges 93–97 are now [drafted](smith-pullbacks.md) (#511, #512).
@@ -134,7 +134,9 @@ alongside the question-first order in the preview.
   99–102 for reconciliation with their proofs.
 * **S.p210-213** · `M021/S.p210-213/finite/two-products` keeps
   Theorems 99 and 99*, with each arrow occurrence, empty diagram and
-  uniqueness checked. Preserve 100–101 including the diagonal construction.
+  uniqueness checked. Theorem 100 with the diagonal construction is
+  [drafted](../atoms/cat-pullback-laws/cat.pullback-laws.equalisers.yaml)
+  (#513). Preserve 101.
 * **S.p214-215** · `M021/S.p214-215/small/products` keeps Definitions
   88–90, the hypotheses and proofs of 103–106, structured categories,
   duals and the final preorder example.

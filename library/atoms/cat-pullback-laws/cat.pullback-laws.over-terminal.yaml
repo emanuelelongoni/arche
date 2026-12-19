@@ -1,0 +1,28 @@
+id: cat.pullback-laws.over-terminal
+kind: statement
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  **Theorem (products are pullbacks over a terminal object).** Let $1$ be a terminal object of a category. For an object $X$ let $!_X \colon X \to 1$ be the only arrow.
+
+  1. Let $p \colon P \to X$ and $q \colon P \to Y$ be arrows. Then $P$ with $p$ and $q$ is a product of $X$ and $Y$ if and only if it is a pullback of $!_X$ and $!_Y$.
+  2. If a category has a terminal object and a pullback for every pair of arrows with a common target, then any two of its objects have a product.
+
+  Over another object $Z$ in place of $1$ a pullback need not be a product ([[cat.pullback-laws.objects-only]]).
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.pullback-laws.objects-only
+annotations:
+  provenance:
+  - 'Written by Archē for #513.'
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: The statement is about pullbacks.
+- atom: cat.products.binary
+  capability: read
+  reason: The statement is about products of two objects.
+- atom: cat.cancel.initial
+  capability: read
+  reason: The corner stands over a terminal object.

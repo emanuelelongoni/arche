@@ -1,0 +1,64 @@
+id: cat.pullback-laws.equalisers.proof
+kind: proof
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  *Idea.* The pairing $\langle f, g \rangle$ records both values. To ask that they are equal is to ask that the pairing factors through the diagonal.
+
+  Let $p_1, p_2 \colon Y \times Y \to Y$ be the projections.
+
+  *Step 1: $e$ is a fork.* The square commutes, so $\langle f, g \rangle \circ e = \delta_Y \circ q$. Compose with $p_1$ and with $p_2$. This gives
+  $$f \circ e = q \qquad \text{and} \qquad g \circ e = q .$$
+
+  *Step 2: a fork gives a commuting pair.* Let $k \colon W \to X$ satisfy $f \circ k = g \circ k$, and call this arrow $c$. Then
+  $$\langle f, g \rangle \circ k = \langle f \circ k, g \circ k \rangle = \langle c, c \rangle = \delta_Y \circ c .$$
+  The first equation is [[cat.pairing.precompose]], the last is clause 1 of [[cat.pairing.diagonal-laws]]. So $k$ and $c$ form a commuting pair over $\langle f, g \rangle$ and $\delta_Y$. This is the decisive step.
+
+  *Step 3: exactly one factor.* The pullback gives exactly one $u \colon W \to E$ with $e \circ u = k$ and $q \circ u = c$. For an equaliser the first equation alone has to fix $u$. It does, because it implies the second: if $e \circ u = k$, then $q \circ u = f \circ e \circ u = f \circ k = c$ by step 1. So $e$ is an equaliser, and clause 1 is proved.
+
+  *Step 4: the whole category.* Suppose that there are a terminal object and all pullbacks. By clause 2 of [[cat.pullback-laws.over-terminal]] the object $Y$ has a product with itself. There is also a pullback of $\langle f, g \rangle$ and $\delta_Y$. Now clause 1 gives an equaliser. $\blacksquare$
+
+  *Where the hypotheses are used.* The terminal object is needed only to obtain the product $Y \times Y$. If that product is given, one pullback is enough.
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.pairing.diagonal-laws
+- cat.pairing.precompose
+- cat.pullback-laws.over-terminal
+proves: cat.pullback-laws.equalisers
+annotations:
+  provenance:
+  - 'Written by Archē for #513.'
+requires:
+- atom: cat.pullback-laws.over-terminal
+  capability: apply
+  reason: Clause 2 supplies the product of Y with itself.
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Use the commuting square and the unique factor.
+- atom: cat.pullback.equaliser
+  capability: apply
+  reason: Check the definition of an equaliser.
+- atom: cat.products.binary
+  capability: apply
+  reason: Compose with the two projections.
+- atom: cat.pairing.precompose
+  capability: apply
+  reason: Move k inside the pairing.
+- atom: cat.pairing.diagonal-laws
+  capability: apply
+  reason: Write a pairing of c with itself as the diagonal after c.
+steps:
+- id: fork
+  output: Both composites of e are q.
+- id: pair
+  output: A fork k with its common value commutes over the corner.
+- id: factor
+  output: The equation for e implies the one for q, so one factor remains.
+  after:
+  - fork
+  - pair
+- id: category
+  output: A terminal object and pullbacks supply the product and then the equaliser.
+  after:
+  - factor

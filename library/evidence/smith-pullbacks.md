@@ -61,3 +61,24 @@ Where we differ from the book:
   Our second step does.
 * We show by an example that the second part needs the right-hand square.
 * The book states Theorem 96 in one direction. The atom has both.
+
+## Products, equalisers and pullbacks from one another
+
+Ticket #513. Cluster [cat-pullback-laws](../clusters/cat-pullback-laws.json).
+
+| Unit | PDF | Atoms |
+|---|---|---|
+| `S.t89`, `S.t90` | 196 | [Products are pullbacks over a terminal object](../atoms/cat-pullback-laws/cat.pullback-laws.over-terminal.yaml), clauses 1 and 2, with the [proof](../atoms/cat-pullback-laws/cat.pullback-laws.over-terminal.proof.yaml) |
+| `S.t91` | 196–197 | [A pullback square with two equal legs](../atoms/cat-pullback-laws/cat.pullback-laws.equal-legs.yaml) with the [proof](../atoms/cat-pullback-laws/cat.pullback-laws.equal-legs.proof.yaml). The converse is [refuted](../atoms/cat-pullback-laws/cat.pullback-laws.every-equaliser.yaml) by a [witness](../atoms/cat-pullback-laws/cat.pullback-laws.every-equaliser.witness.yaml) |
+| `S.t100` | 207, 212–213 | [Equalisers from pullbacks](../atoms/cat-pullback-laws/cat.pullback-laws.equalisers.yaml) with the [proof](../atoms/cat-pullback-laws/cat.pullback-laws.equalisers.proof.yaml) |
+
+Where we differ from the book:
+
+* The book states Theorem 89 in one direction and uses the other direction for
+  Theorem 90. We state both.
+* For Theorem 100 we separate what one product and one pullback give from the
+  statement about the whole category.
+
+**A fault in print, PDF 212.** The proof of Theorem 100 takes the product of Y
+with itself from Theorem 89. That theorem assumes that the product is there.
+Theorem 90 supplies it. Our proof cites the clause that does.

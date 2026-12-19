@@ -15,7 +15,7 @@ body: |-
 
   *Step 5: partial orders.* Let $X$ and $Y$ be partially ordered. By step 1, $X \times Y$ is an object of $\mathsf{Pos}$. The arrows of $\mathsf{Pos}$ are all the monotone maps between its objects. So steps 2 to 4, for partially ordered $S$, prove part 3. $\blacksquare$
 
-  *Why no other order will do.* Take $X = Y = S = \lbrace 0, 1 \rbrace$ with $0 \le 1$, and let $f$ and $g$ be the identity. Then $u(0) = (0, 0)$ and $u(1) = (1, 1)$ must be comparable, so fewer comparisons are not enough. The lexicographic order has more comparisons. It puts $(0, 1)$ before $(1, 0)$, and then $p_2$ is not monotone.
+  *Why no other order on the pairs will do.* Let $x \le x'$ and $y \le y'$. Take $S = \lbrace 0, 1 \rbrace$ with $0 \le 1$, and let $f$ have the values $x, x'$ and $g$ the values $y, y'$. Both are monotone, so $u$ must be monotone, and $u(0) = (x, y)$ must come before $u(1) = (x', y')$. So none of the componentwise comparisons can be left out. None can be added either, because the projections must be monotone. For example, the lexicographic order on $\lbrace 0, 1 \rbrace \times \lbrace 0, 1 \rbrace$ puts $(0, 1)$ before $(1, 0)$, and then $p_2$ is not monotone.
 source:
   path: library/evidence/smith-slices.md
 references:

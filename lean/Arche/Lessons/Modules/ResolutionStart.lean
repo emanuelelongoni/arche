@@ -74,15 +74,29 @@ theorem augmentation_surjective : Function.Surjective (augmentation f g e θ) :=
   exact ⟨z, (augmentation_apply f g e θ z).trans ((congrArg θ hz).trans hc)⟩
 end
 
+universe a b
+
+/-- mod.resolution.start.proof step 3, lift between modules of different sizes. -/
+lemma lift_between {R P : Type*} {M : Type a} {A : Type b} [Ring R]
+    [AddCommGroup P] [Module R P] [AddCommGroup M] [Module R M]
+    [AddCommGroup A] [Module R A] (proj : Projective.{max a b} R P)
+    (μ : M →ₗ[R] A) (p : P →ₗ[R] A) (onto : Function.Surjective μ) :
+    ∃ q : P →ₗ[R] M, μ.comp q = p := by
+  let down : ULift.{b} M ≃ₗ[R] M := ULift.moduleEquiv
+  let up : A ≃ₗ[R] ULift.{a} A := ULift.moduleEquiv.symm
+  obtain ⟨q, hq⟩ := proj (up.toLinearMap.comp (μ.comp down.toLinearMap))
+    (up.toLinearMap.comp p) (up.surjective.comp (onto.comp down.surjective))
+  exact ⟨down.toLinearMap.comp q, LinearMap.ext fun x => up.injective (LinearMap.congr_fun hq x)⟩
+
 /-- mod.resolution.start and mod.resolution.start.proof steps 3–5, including both extremes. -/
-theorem start {R L P B K C : Type*} {M A : Type w} [Ring R]
+theorem start {R L P B K C : Type*} {M : Type a} {A : Type b} [Ring R]
     [AddCommGroup L] [Module R L] [AddCommGroup P] [Module R P]
     [AddCommGroup B] [Module R B] [AddCommGroup K] [Module R K]
     [AddCommGroup M] [Module R M] [AddCommGroup C] [Module R C]
     [AddCommGroup A] [Module R A]
     (dP₁ : L →ₗ[R] P) (dP₀ : P →ₗ[R] B) (dM₁ : K →ₗ[R] M) (dM₀ : M →ₗ[R] C)
     (eP : dP₀.comp dP₁ = 0) (eM : dM₀.comp dM₁ = 0)
-    (proj : Projective.{w} R P) [Subsingleton B]
+    (proj : Projective.{max a b} R P) [Subsingleton B]
     (θ : (ker dM₀ ⧸ boundaries dM₁ dM₀ eM) ≃ₗ[R] A)
     (φ : (ker dP₀ ⧸ boundaries dP₁ dP₀ eP) →ₗ[R] A) :
     let μ := augmentation dM₁ dM₀ eM θ
@@ -94,7 +108,7 @@ theorem start {R L P B K C : Type*} {M A : Type w} [Ring R]
     (Subsingleton P → (∀ α : P →ₗ[R] ker dM₀, μ.comp α = p → α = 0) ∧ μ.comp (0 : P →ₗ[R] ker dM₀) = p) ∧
     (Subsingleton A → ∀ α : P →ₗ[R] ker dM₀, μ.comp α = p) := by
   intro μ p j
-  obtain ⟨α, lift⟩ := proj μ p (augmentation_surjective _ _ _ θ)
+  obtain ⟨α, lift⟩ := lift_between proj μ p (augmentation_surjective _ _ _ θ)
   have values : ∀ x, θ (mk (α x)) = φ (mk (cycles dP₀ x)) :=
     fun x => LinearMap.congr_fun lift x
   have killed : dM₀.comp (j.comp α) = 0 := LinearMap.ext fun x => (α x).property

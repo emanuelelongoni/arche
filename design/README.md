@@ -9,7 +9,7 @@ A starting point for Archē's visual language, imported from the Algebra B study
 | `tokens.css` | Custom properties: surfaces (`--air*`), ink, greens, subject keys (`--k-*`), rules, mastery and outcome colours, glass, type scale, geometry, spacing, motion. |
 | `base.css` | Document defaults, type utilities (`.t-eyebrow`, `.t-h1`…), `.pane`, `.btn`, `.pill`, `.chip-ok/-miss`, `.input`, `.contour-bg`, `.md-body` tables. Needs `tokens.css` first. |
 | `demo.html` | Static specimen of the above. Open it in a browser. |
-| `brand/` | The three SVG marks (leaf, dark leaf, wordmark). They still say Stoichea and need redrawing for Archē. |
+| `brand/` | The three SVG marks (leaf, dark leaf, wordmark). Renamed to Archē; the leaf drawing itself is unchanged and may be redrawn. |
 | `reference/react/` | The Next.js components that used these classes (`Pane`, `Button`, `Pill`, `PageHeader`, `ProgressCircle`, `AppShell`, subject keys). Copied unchanged for reference; they import `next/link` and are not built here. |
 
 ## Changes from the source
@@ -21,6 +21,6 @@ A starting point for Archē's visual language, imported from the Algebra B study
 
 ## To adapt first
 
-- Name: the marks, the wordmark and the `AppShell` header still read Στοιχεῖα / Stoichea.
+- Marks: the wordmark and `AppShell` header now read Archē, but the leaf mark is still the Stoichea drawing.
 - Subject keys are the Algebra B subjects (mathematics, physics…); Archē may want its own set.
 - The mastery colours and the "Today" link in `AppShell` come from the study app and may not apply to a library.

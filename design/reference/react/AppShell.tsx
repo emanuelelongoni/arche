@@ -101,7 +101,7 @@ export function AppShell({
 
       <header style={headerStyle}>
         <Link href="/" style={wordmarkStyle}>
-          Στοιχεῖα
+          Archē
         </Link>
 
         {breadcrumb && breadcrumb.length > 0 ? (

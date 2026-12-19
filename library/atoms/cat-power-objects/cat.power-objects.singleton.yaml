@@ -3,7 +3,7 @@ kind: statement
 cluster: cat-power-objects
 status: draft
 body: |-
-  **Theorem (the singleton arrow).** Let $C$ be a category in which any two objects have a product. Let $Z$ be an object with a power object $PZ$. The diagonal arrow $\delta_Z \colon Z \to Z \times Z$ is monic. Let
+  **Theorem (the singleton arrow).** Let $C$ be a category, and let $Z$ be an object with a power object $PZ$. So every object $T$ has a product $T \times Z$ ([[cat.power-objects.power-object]]). The diagonal arrow $\delta_Z \colon Z \to Z \times Z$ is monic. Let
   $$\sigma_Z = f_{\delta_Z} \colon Z \to PZ$$
   be the arrow that belongs to it.
 
@@ -14,7 +14,8 @@ body: |-
   *In sets*, $\langle 1_T, a \rangle$ is the graph of $a$, the set of the pairs $(t, a(t))$. The diagonal is the relation "equal to", so $\sigma_Z$ sends $z$ to the subset $\lbrace z \rbrace$. Clause 2 says that $\lbrace z \rbrace = \lbrace z' \rbrace$ only if $z = z'$.
 source:
   path: library/evidence/smith-classifiers.md
-references: []
+references:
+- cat.power-objects.power-object
 annotations:
   provenance:
   - 'Written by Archē for #524.'

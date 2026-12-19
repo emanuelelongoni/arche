@@ -3,7 +3,7 @@ kind: definition
 cluster: cat-power-objects
 status: draft
 body: |-
-  **Definition (power object).** Let $C$ be a category in which any two objects have a product, and let $Y$ be an object of $C$. A *power object* of $Y$ is an object $PY$ with a monic arrow
+  **Definition (power object).** Let $C$ be a category, and let $Y$ be an object of $C$ such that every object $X$ has a product $X \times Y$. A *power object* of $Y$ is an object $PY$ with a monic arrow
   $$\varepsilon \colon \ni_Y \; \to \; PY \times Y$$
   such that, for every object $X$ and every monic arrow $r \colon R \to X \times Y$, there is exactly one arrow $f \colon X \to PY$ with the following property: there is an arrow $g \colon R \to {\ni_Y}$ such that $R$ with the legs $r$ and $g$ is a pullback of $f \times 1_Y$ and $\varepsilon$.
   $$\begin{array}{ccc}
@@ -11,7 +11,7 @@ body: |-
   {\scriptstyle r}\downarrow & & \downarrow{\scriptstyle \varepsilon} \\
   X \times Y & \xrightarrow[\;f \times 1_Y\;]{} & PY \times Y
   \end{array}$$
-  We write $f_r$ for this arrow $f$. The category *has all power objects* if every object has one. The arrow $g$ is determined by $f$, because $\varepsilon$ is monic.
+  We write $f_r$ for this arrow $f$. The category *has all power objects* if every object $Y$ has products $X \times Y$ with all objects $X$ and has a power object. The arrow $g$ is determined by $f$, because $\varepsilon$ is monic.
 
   *How to read it.* A subobject of $X \times Y$ is a relation between $X$ and $Y$. The arrow $\varepsilon$ is one particular relation, between $PY$ and $Y$, and every other relation with $Y$ on the right comes from it by pulling back, in exactly one way.
 
@@ -19,7 +19,7 @@ body: |-
 
   *Example.* Let $X = \lbrace 1, 2, 3 \rbrace$, $Y = \lbrace a, b \rbrace$ and $R = \lbrace (1, a), (1, b), (3, b) \rbrace$. Then $f_r$ sends $1$ to $\lbrace a, b \rbrace$, $2$ to $\varnothing$ and $3$ to $\lbrace b \rbrace$.
 
-  *Which products are used.* Choose a product $X \times Y$ for every $X$. Another choice $X \times' Y$ gives the same power objects. Let $\theta_X \colon X \times Y \to X \times' Y$ be the isomorphism that respects the projections ([[cat.products.comparison]]). Then $\theta_{PY} \circ (f \times 1_Y) = (f \times' 1_Y) \circ \theta_X$ for every $f$. So $PY$ with $\varepsilon$ is a power object for the first choice exactly when $PY$ with $\theta_{PY} \circ \varepsilon$ is one for the second choice.
+  *Which products are used.* Only products with $Y$ occur. They exist if any two objects of $C$ have a product. For $Y = 1$ they exist in every category with a terminal object ([[cat.terminal.product-with-terminal]]). Choose a product $X \times Y$ for every $X$. Another choice $X \times' Y$ gives the same power objects. Let $\theta_X \colon X \times Y \to X \times' Y$ be the isomorphism that respects the projections ([[cat.products.comparison]]). Then $\theta_{PY} \circ (f \times 1_Y) = (f \times' 1_Y) \circ \theta_X$ for every $f$. So $PY$ with $\varepsilon$ is a power object for the first choice exactly when $PY$ with $\theta_{PY} \circ \varepsilon$ is one for the second choice.
 
   *Order of the factors.* Some authors put $Y$ first and use a monic arrow into $Y \times PY$. This is the same notion after an exchange of the factors.
 source:
@@ -27,6 +27,7 @@ source:
 references:
 - cat.cues.power
 - cat.products.comparison
+- cat.terminal.product-with-terminal
 annotations:
   provenance:
   - 'Written by Archē for #524.'

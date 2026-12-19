@@ -119,8 +119,8 @@ proof by transport of a square.
 * [236–239 (218–221)](../sources/S.p236-239.power.json).
   Use §25.1(iii) and Definition 99 for Set. Theorem 119, the dual
   question, the relation–family correspondence from both starting
-  points, the point case both ways and Theorems 120 to 122 are covered
-  since #520, #523 and #524 by the atoms of
+  points, the point case both ways, the two orders of the factors and
+  Theorems 120 to 122 are covered since #520, #523 and #524 by the atoms of
   [smith-classifiers.md](smith-classifiers.md).
 * **240–241 (222–223)**. The end of the proof of 121 and
   Theorem 122, with the removal of the factor 1 and the argument for

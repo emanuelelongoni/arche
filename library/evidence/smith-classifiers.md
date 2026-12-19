@@ -61,7 +61,9 @@ Where we differ from the book:
   theorem for Cartesian closed categories follows from this.
 
 **Fault in print.** PDF 228 says that false is defined in a category with a
-subobject classifier and an initial object. This is not enough. The claim is
+subobject classifier and an initial object. This is not enough. PDF 227 itself
+asks that 0 → 1 be monic and therefore takes a Cartesian closed category.
+Definition 97 drops this condition. The claim is
 [refuted](../atoms/cat-classifiers/cat.classifiers.false-always.yaml) by a [witness](../atoms/cat-classifiers/cat.classifiers.false-always.witness.yaml): the sets with two marked elements have all
 pullbacks, a subobject classifier and both ends, and 0 → 1 is not monic.
 
@@ -130,6 +132,8 @@ Ticket #524. Cluster [cat-power-objects](../clusters/cat-power-objects.json).
 
 Where we differ from the book:
 
+* The book does not say that its definition needs products. We ask for the
+  products X × Y with Y, and for no others.
 * The book matches points with subobjects. We match all arrows X → PY with
   subobjects of X × Y, and show how both sides change with X. The last theorem
   needs this.
@@ -141,3 +145,9 @@ Where we differ from the book:
   exponentials. We prove it. A function is described as a relation with one
   value at each place, and the singleton arrow turns this condition into an
   equation.
+
+**Step missing in print.** The proof of Theorem 121 on PDF 239–241 shows that
+the transpose of the characteristic arrow gives a pullback square. It does not
+show that no other arrow does. If f gives a pullback square, then pasting shows
+that ev ∘ (f × 1) is the characteristic arrow, so f is its transpose. This is
+the first half of step 2 of our proof.

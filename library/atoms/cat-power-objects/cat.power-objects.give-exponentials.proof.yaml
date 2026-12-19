@@ -14,7 +14,7 @@ body: |-
 
   For $\alpha$: by clauses 1 and 3 of [[cat.power-objects.matching]] the arrows $g$ match the classes of subobjects of $X \times (Y \times Z)$, and the arrows $k$ match the classes of subobjects of $(X \times Y) \times Z$. The isomorphism $(X \times Y) \times Z \to X \times (Y \times Z)$ of [[cat.families.regroup]] matches these classes with each other. By clause 2 of the same theorem, composing $g$ with $h$ corresponds to pulling back along $h \times 1_{Y \times Z}$, and composing $k$ with $h \times 1_Y$ corresponds to pulling back along $(h \times 1_Y) \times 1_Z$. These two arrows correspond under the regrouping, as one sees by comparing the three components. So the first equation in (1) holds.
 
-  For $\beta$: the arrows $q$ match the classes of subobjects of $X \times Y$ by [[cat.classifiers.matching]], and so do the arrows $p$. In both cases composing with $h \times 1_Y$ or with $h$ corresponds to pulling back along $h \times 1_Y$.
+  For $\beta$: the arrows $q$ match the classes of subobjects of $X \times Y$ by clauses 2 and 4 of [[cat.classifiers.matching]], and so do the arrows $p$ by clauses 1 and 3 of [[cat.power-objects.matching]]. Composing $q$ with $h \times 1_Y$ corresponds to pulling back along $h \times 1_Y$ by clause 3 of the first theorem, and so does composing $p$ with $h$, by clause 2 of the second.
 
   *Step 2: one value at each place.* Let $\sigma \colon Z \to PZ$ be the singleton arrow. It is monic ([[cat.power-objects.singleton]]). Let $\tau \colon PZ \to \Omega$ be its characteristic arrow. By [[cat.classifiers.test]] an arrow $k \colon X \times Y \to PZ$ has the form $\sigma \circ f$ with $f \colon X \times Y \to Z$ if and only if
   $$\tau \circ k = \top_{X \times Y} . \tag{2}$$
@@ -91,7 +91,7 @@ requires:
 lean:
   path: lean/Arche/Lessons/Category/PowerObjects.lean
   declaration: Arche.Lessons.Category.PowerObjects.giveExponentials
-  scope: "Both clauses in every finitely complete category, with finite limits asked for shapes in the lowest universe. The third clause names what the construction uses, which is a classifier, pullbacks, one equaliser and power objects of Y, Z and Y × Z. The last clause is the paragraph on sets. Steps 1 to 6 are the lemmas of the namespace Data, from α_comp and β_comp to condition, Φ_bijective, Φ_comp and evaluation. The name elementary topos and the comparison with Smith's definition are not covered."
+  scope: "Both clauses in every finitely complete category, with finite shapes from any two universes, as in FiniteLimits.FinitelyComplete. The third clause names what the construction uses, which is a classifier, pullbacks, one equaliser and power objects of Y, Z and Y × Z. The last clause is the paragraph on sets. Steps 1 to 6 are the lemmas of the namespace Data, from α_comp and β_comp to condition, Φ_bijective, Φ_comp and evaluation. The name elementary topos and the comparison with Smith's definition are not covered."
 steps:
 - id: translate
   output: Arrows into power objects and into Ω correspond, and the correspondence respects a change of X.

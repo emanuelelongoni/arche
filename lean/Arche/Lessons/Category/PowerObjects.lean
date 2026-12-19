@@ -1,5 +1,5 @@
 import Arche.Lessons.Category.Classifiers
-import Arche.Lessons.Category.FamiliarLimits
+import Arche.Lessons.Category.FiniteLimits
 import Arche.Lessons.Category.TerminalFactors
 import Arche.Lessons.Category.Transposes
 
@@ -19,7 +19,9 @@ open CategoryTheory Arche.PairCodes Arche.Lessons.Category.Universal Isomorphism
 
 attribute [local instance] Monic.setoid
 
-universe v u
+open FiniteLimits (FinitelyComplete smallShapes)
+
+universe v u w t
 
 /-! ### The definition -/
 
@@ -345,63 +347,19 @@ end FromClassifier
 
 section Finite
 
-open FamiliarLimits
-
-/-- cat.complete.finitely-complete. Every diagram with finitely many indices and finitely many edges has
-a limit. Indices and edges are taken from the lowest universe, where all shapes used here are found. -/
-def FinitelyComplete (C : Type u) [Category.{v} C] : Prop :=
-  ∀ (J : Type) [Quiver.{0} J] [Finite J] [Finite (Σ i j : J, i ⟶ j)] (D : Diagram J C),
-    ∃ (L : C) (l : ∀ i, L ⟶ D.obj i), Limit D l
-
 variable {C : Type u} [Category.{v} C]
 
-theorem hasTerminal (h : FinitelyComplete C) : ∃ T : C, Terminal T := by
-  let D : Diagram (Points Empty) C := family fun e => e.elim
-  have : Finite (Points Empty) := inferInstanceAs (Finite Empty)
-  have : IsEmpty (Points Empty) := inferInstanceAs (IsEmpty Empty)
-  obtain ⟨L, l, hl⟩ := h (Points Empty) D
-  exact ⟨L, ((noIndex D).2.2 l).mp hl⟩
-
-theorem hasPullbacks (h : FinitelyComplete C) : TradingLimits.HasPullbacks C := by
-  intro X Y Z f g
-  have : Finite PullbackLaws.Cor := Finite.of_surjective
-    (fun i : Fin 3 => match i with | 0 => .left | 1 => .right | 2 => .corner)
-    fun | .left => ⟨0, rfl⟩ | .right => ⟨1, rfl⟩ | .corner => ⟨2, rfl⟩
-  have : Finite (Σ i j : PullbackLaws.Cor, i ⟶ j) := Finite.of_surjective
-    (fun b : Bool => match b with
-      | true => ⟨.left, .corner, PullbackLaws.CorEdge.f⟩
-      | false => ⟨.right, .corner, PullbackLaws.CorEdge.g⟩)
-    fun | ⟨_, _, .f⟩ => ⟨true, rfl⟩ | ⟨_, _, .g⟩ => ⟨false, rfl⟩
-  obtain ⟨L, l, hl⟩ := h PullbackLaws.Cor (PullbackLaws.corner f g)
-  have comm := (PullbackLaws.corner_cone f g l).mp hl.cone
-  refine ⟨L, l .left, l .right, (PullbackLaws.pullback_iff_limit f g _ _).mpr ?_⟩
-  have legs : PullbackLaws.cornerLegs f g (l .left) (l .right) ((l .left : L ⟶ X) ≫ f) = l :=
-    funext fun | .left => rfl | .right => rfl | .corner => comm.1
-  exact legs.symm ▸ hl
-
-theorem hasEqualisers (h : FinitelyComplete C) : Equalisers.HasEqualisers C := by
-  intro X Y f g
-  have : Finite Par := Finite.of_surjective (fun b : Bool => if b then .source else .target)
-    fun | .source => ⟨true, rfl⟩ | .target => ⟨false, rfl⟩
-  have : Finite (Σ i j : Par, i ⟶ j) := Finite.of_surjective
-    (fun b : Bool => match b with
-      | true => ⟨.source, .target, ParEdge.f⟩
-      | false => ⟨.source, .target, ParEdge.g⟩)
-    fun | ⟨_, _, .f⟩ => ⟨true, rfl⟩ | ⟨_, _, .g⟩ => ⟨false, rfl⟩
-  obtain ⟨L, l, hl⟩ := h Par (par f g)
-  have fork := (parCone f g l).mp hl.cone
-  have legs : parLegs f g (l .source) ((l .source : L ⟶ X) ≫ f) = l :=
-    funext fun | .source => rfl | .target => fork.1
-  have both := parallelPair f g (l .source)
-  exact ⟨L, l .source, both.2.mp (both.1.mp (legs.symm ▸ hl))⟩
+/-- A finitely complete category has all pullbacks. Its finite shapes may lie in any two universes. -/
+theorem hasPullbacks (h : FinitelyComplete.{v, u, w, t} C) : TradingLimits.HasPullbacks C :=
+  fun f g => (smallShapes h).2.2.2 _ _ _ f g
 
 /-- A finitely complete category has a product of any two objects. -/
-theorem hasChoice (h : FinitelyComplete C) : Nonempty (Choice C) := by
-  obtain ⟨_, one⟩ := hasTerminal h
+theorem hasChoice (h : FinitelyComplete.{v, u, w, t} C) : Nonempty (Choice C) := by
+  obtain ⟨_, one⟩ := (smallShapes h).1
   exact chosen fun X Y => TradingLimits.productsExist one (hasPullbacks h) X Y
 
 /-- cat.power-objects.from-classifier.proof step 4, clause 2. -/
-theorem fromAll (hf : FinitelyComplete C) (hE : HasExponentials C) (hc : HasClassifier C) :
+theorem fromAll (hf : FinitelyComplete.{v, u, w, t} C) (hE : HasExponentials C) (hc : HasClassifier C) :
     HasPowerObjects C := by
   obtain ⟨c⟩ := hasChoice hf
   obtain ⟨One, Ω, tr, h⟩ := hc
@@ -734,16 +692,17 @@ theorem classifierOfPowers {One : C} (one : Terminal One) (h : HasPowerObjects C
   exact ⟨N, P, _, (classifierFrom one k).2⟩
 
 /-- cat.power-objects.give-exponentials.proof, clause 1. -/
-theorem exponentialsOfPowers (hf : FinitelyComplete C) (h : HasPowerObjects C) : HasExponentials C := by
+theorem exponentialsOfPowers (hf : FinitelyComplete.{v, u, w, t} C) (h : HasPowerObjects C) :
+    HasExponentials C := by
   obtain ⟨c⟩ := hasChoice hf
-  obtain ⟨_, one⟩ := hasTerminal hf
+  obtain ⟨_, one⟩ := (smallShapes hf).1
   obtain ⟨_, _, _, k⟩ := classifierOfPowers one h
   refine (hasExponentials_iff c).mpr fun Y Z => ?_
   obtain ⟨_, _, _, hY⟩ := forChoice c h Y
   obtain ⟨_, _, _, hZ⟩ := forChoice c h Z
   obtain ⟨_, _, _, hQ⟩ := forChoice c h (c.prod Y Z)
   let D : Data c Y Z := ⟨k, hY, hZ, hQ, hasPullbacks hf⟩
-  obtain ⟨E, i, hi⟩ := hasEqualisers hf _ _ D.θ (bang D.h.one D.Q ≫ D.lam)
+  obtain ⟨E, i, hi⟩ := (smallShapes hf).2.2.1 _ _ D.θ (bang D.h.one D.Q ≫ D.lam)
   obtain ⟨ev, _, hev⟩ := D.evaluation hi
   exact ⟨E, ev, hev⟩
 
@@ -924,8 +883,8 @@ theorem fromClassifier :
     (∀ {C : Type u} [Category.{v} C] {c : Choice C} {One Ω Y E N : C} {tr : One ⟶ Ω} {ev : c.prod E Y ⟶ Ω}
       {ε : N ⟶ c.prod E Y} {q : N ⟶ One} (h : Classifier tr) (hE : IsExp c ev), Pullback ev tr ε q →
       ∃ k : PowerObject (beside c Y) ε, ∀ {X : C} (r : Monic (c.prod X Y)), k.of r = sharp hE (h.of r)) ∧
-    (∀ {C : Type u} [Category.{v} C], FinitelyComplete C → HasExponentials C → HasClassifier C →
-      HasPowerObjects C) ∧
+    (∀ {C : Type u} [Category.{v} C], FinitelyComplete.{v, u, w, t} C → HasExponentials C →
+      HasClassifier C → HasPowerObjects C) ∧
     ∀ Y : Type u, Pullback (setEv Y (ULift.{u} Bool)) (pick true) (marks Y) (bang point _) ∧
       ∀ {X : Type u} (r : Monic (X × Y : Type u)) (x : X) (y : Y),
         ((sharp (setExp Y (ULift.{u} Bool)) ((setClassifier true).of r) x : Y → ULift.{u} Bool) y).down = true ↔
@@ -939,7 +898,8 @@ paragraph on sets. -/
 theorem giveClassifier :
     (∀ {C : Type u} [Category.{v} C] {One P N : C}, Terminal One → ∀ {p : With C One} {ε : N ⟶ p.prod P},
       PowerObject p ε → Terminal N ∧ Classifier (ε ≫ p.fst P)) ∧
-    (∀ {C : Type u} [Category.{v} C], FinitelyComplete C → HasPowerObjects C → HasClassifier C) ∧
+    (∀ {C : Type u} [Category.{v} C], FinitelyComplete.{v, u, w, t} C → HasPowerObjects C →
+      HasClassifier C) ∧
     (∀ {C : Type u} [Category.{v} C] {One : C}, Terminal One → Nonempty (With C One)) ∧
     (∀ U : Set PUnit.{u + 1}, U = ∅ ∨ U = {PUnit.unit}) ∧ (∅ : Set PUnit.{u + 1}) ≠ {PUnit.unit} ∧
     ∃ a : {a : Set PUnit.{u + 1} × PUnit.{u + 1} // a.2 ∈ a.1}, a.1 = ({PUnit.unit}, PUnit.unit) ∧
@@ -950,7 +910,7 @@ theorem giveClassifier :
     · exact .inl (Set.ext fun _ => ⟨fun m => h m, fun m => m.elim⟩)
   refine ⟨fun one => classifierFrom one, fun hf h => ?_, fun {_ _ One} one => ?_, two, fun e => ?_,
     ⟨({PUnit.unit}, PUnit.unit), rfl⟩, rfl, ?_, rfl⟩
-  · obtain ⟨_, one⟩ := hasTerminal hf
+  · obtain ⟨_, one⟩ := (smallShapes hf).1
     exact classifierOfPowers one h
   · exact ⟨⟨fun X => X, fun X => 𝟙 X, fun X => bang one X, fun X => (TerminalFactors.isProduct one _).2⟩⟩
   · have : PUnit.unit ∈ (∅ : Set PUnit.{u + 1}) := e ▸ rfl
@@ -1056,8 +1016,9 @@ theorem setConstruction {Y Z E : Type u} {i : E ⟶ Set (Y × Z)}
 
 /-- cat.power-objects.give-exponentials, both clauses, what the proof uses, and the paragraph on sets. -/
 theorem giveExponentials :
-    (∀ {C : Type u} [Category.{v} C], FinitelyComplete C → HasPowerObjects C → HasExponentials C) ∧
-    (∀ {C : Type u} [Category.{v} C], FinitelyComplete C →
+    (∀ {C : Type u} [Category.{v} C], FinitelyComplete.{v, u, w, t} C → HasPowerObjects C →
+      HasExponentials C) ∧
+    (∀ {C : Type u} [Category.{v} C], FinitelyComplete.{v, u, w, t} C →
       (HasPowerObjects C ↔ HasExponentials C ∧ HasClassifier C)) ∧
     (∀ {C : Type u} [Category.{v} C] {c : Choice C} {Y Z : C} (D : Data c Y Z) {E : C} {i : E ⟶ D.Q},
       Equaliser i D.θ (bang D.h.one D.Q ≫ D.lam) → ∃ ev : c.prod E Y ⟶ Z, IsExp c ev) ∧

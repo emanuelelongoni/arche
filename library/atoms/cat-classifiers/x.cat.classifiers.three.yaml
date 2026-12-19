@@ -3,6 +3,8 @@ kind: problem
 cluster: cat-classifiers
 status: draft
 body: |-
+  In (b) use the subobject classifier of graphs from [[cat.classifiers.graphs]]. In (c) use the subobject classifier of sets with an idempotent from [[cat.classifiers.idempotents]]. Its truth-value object has the elements $\mathsf{now}$, $\mathsf{next}$ and $\mathsf{never}$.
+
   (a) *Pairs of sets.* Let $\Omega = \lbrace \mathsf{yes}, \mathsf{no} \rbrace$, let $1$ be a set with one member and let $\top \colon 1 \to \Omega$ select $\mathsf{yes}$. Show that $(\Omega, \Omega)$ with $(\top, \top)$ is a subobject classifier of $\mathbf{Set}^2$. Then let $X = (\lbrace 1, 2, 3 \rbrace, \lbrace a, b \rbrace)$, and let $S = (\lbrace 1, 3 \rbrace, \varnothing)$ with the inclusions. Find $\chi_s$. Which subobjects of the terminal object belong to the four points of $(\Omega, \Omega)$?
 
   (b) *Graphs.* Let $X$ have the vertices $1, 2, 3$ and the edges
@@ -14,7 +16,9 @@ body: |-
   (d) In which of the three categories is every point of the truth-value object equal to $\top$ or $\bot$? Does the truth-value object have exactly two elements there?
 source:
   path: library/evidence/smith-classifiers.md
-references: []
+references:
+- cat.classifiers.graphs
+- cat.classifiers.idempotents
 task:
   level: 2
   marking: judged
@@ -38,3 +42,9 @@ requires:
 - atom: cat.classifiers.false
   capability: read
   reason: It defines ⊥.
+- atom: cat.classifiers.graphs
+  capability: read
+  reason: Parts (b) and (d) use this truth-value object.
+- atom: cat.classifiers.idempotents
+  capability: read
+  reason: Parts (c) and (d) use this truth-value object and the names of its elements.

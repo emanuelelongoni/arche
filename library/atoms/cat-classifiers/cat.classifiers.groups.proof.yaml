@@ -1,0 +1,60 @@
+id: cat.classifiers.groups.proof
+kind: proof
+cluster: cat-classifiers
+status: draft
+body: |-
+  *Idea.* For sets, $\top$ can select one of two values. For groups it can only reach the identity element of $\Omega$. So what a homomorphism $\chi$ classifies is its kernel, and not every subgroup is a kernel.
+
+  *Step 1: balance.* Let $f$ be monic and epic. It is injective because it is monic ([[cat.cancel.monic-groups]]). It is surjective because it is epic ([[cat.group.epis]]). A bijective homomorphism is an isomorphism ([[cat.arrows.reversible]]). This proves clause 1.
+
+  *Step 2: classified subgroups are kernels.* Let the inclusion $s \colon S \to G$ be a pullback of $\top$ along $\chi$. The kernel $K$ of $\chi$ with its inclusion $k \colon K \to G$ is a pullback of $\chi$ and $\top$ as well ([[cat.pullback.kernel]]). Two pullbacks of the same corner are related by an isomorphism $v \colon K \to S$ with $s \circ v = k$ ([[cat.pullback-laws.unique]]). So the two inclusions have the same image, that is, $S = K$. Kernels are normal ([[grp.homs.kernel-normal]], part 1). This is the decisive step, and it proves clause 2.
+
+  *Step 3: no classifier.* Suppose that $(\Omega, \top)$ is a subobject classifier. The inclusion of $S = \lbrace e, (1\,2) \rbrace$ in $S_3$ is an injective homomorphism, hence monic. So it is a pullback of $\top$ along some homomorphism, and $S$ would be a kernel by step 2. But $S$ is not a kernel of any homomorphism ([[grp.homs.false-every-subgroup-is-a-kernel.witness]]). So there is no subobject classifier. $\blacksquare$
+
+  *Pullbacks exist.* Every corner of groups has a pullback, the matching subgroup of the direct product ([[cat.pullback.group]]). So missing pullbacks are not the reason.
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.arrows.reversible
+- cat.cancel.monic-groups
+- cat.group.epis
+- cat.pullback-laws.unique
+- cat.pullback.group
+- cat.pullback.kernel
+- grp.homs.false-every-subgroup-is-a-kernel.witness
+- grp.homs.kernel-normal
+proves: cat.classifiers.groups
+annotations:
+  provenance:
+  - 'Written by Archē for #523.'
+requires:
+- atom: cat.cancel.monic-groups
+  capability: apply
+  reason: Monic homomorphisms of groups are injective, and injective ones are monic.
+- atom: cat.group.epis
+  capability: apply
+  reason: Epic homomorphisms of groups are surjective.
+- atom: cat.arrows.reversible
+  capability: apply
+  reason: A bijective homomorphism has an inverse homomorphism.
+- atom: cat.pullback.kernel
+  capability: apply
+  reason: A kernel is a pullback of the trivial subgroup.
+- atom: cat.pullback-laws.unique
+  capability: apply
+  reason: Two pullbacks of one corner are isomorphic over it.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Kernels are normal.
+- atom: grp.homs.false-every-subgroup-is-a-kernel.witness
+  capability: apply
+  reason: A subgroup of order two in S₃ is not a kernel.
+steps:
+- id: balance
+  output: Monic and epic homomorphisms are bijective.
+- id: kernel
+  output: A classified subgroup is a kernel.
+- id: subgroup
+  output: A subgroup of S₃ is not a kernel.
+  after:
+  - kernel

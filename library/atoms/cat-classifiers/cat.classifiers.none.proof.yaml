@@ -1,0 +1,49 @@
+id: cat.classifiers.none.proof
+kind: proof
+cluster: cat-classifiers
+status: draft
+body: |-
+  *Idea.* A subobject classifier turns every arrow that is monic and epic into an isomorphism. For rings look at where $\top$ could go.
+
+  *Step 1: the test by balance.* In each of the four categories of clause 1 there is an arrow that is monic and epic and not an isomorphism ([[cat.cancel.unbalanced-functions]]). By clause 2 of [[cat.classifiers.equaliser]] such an arrow cannot exist in a category with a subobject classifier. This proves clause 1.
+
+  *Step 2: the truth-value object of rings.* Suppose that $(\Omega, \top)$ is a subobject classifier of $\mathsf{Ring}$. The terminal object $1$ is a ring with one element, in which $1 = 0$ ([[cat.ends-examples.algebras]], clause 2). The homomorphism $\top \colon 1 \to \Omega$ preserves $0$ and $1$. So $1 = 0$ in $\Omega$, and every $x \in \Omega$ satisfies $x = 1 \cdot x = 0 \cdot x = 0$. Hence $\Omega$ has one element too.
+
+  *Step 3: all subobjects would be equivalent.* Since $\Omega$ has one element, there is only one arrow $X \to \Omega$ for each ring $X$. So any two subobjects of $X$ have the same characteristic arrow, and they are equivalent by clause 2 of [[cat.classifiers.matching]]. This is the decisive step. Take $X = \mathbb{Q}$, with the subobjects $1_{\mathbb{Q}}$ and the inclusion $i \colon \mathbb{Z} \to \mathbb{Q}$, which is injective and therefore monic ([[cat.cancel.by-underlying-function]]). If they were equivalent, $1_{\mathbb{Q}}$ would factor through $i$, so every rational number would be an integer. But $\tfrac{1}{2}$ is not. So $\mathsf{Ring}$ has no subobject classifier. $\blacksquare$
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.cancel.by-underlying-function
+- cat.cancel.unbalanced-functions
+- cat.classifiers.equaliser
+- cat.classifiers.matching
+- cat.ends-examples.algebras
+proves: cat.classifiers.none
+annotations:
+  provenance:
+  - 'Written by Archē for #523.'
+requires:
+- atom: cat.cancel.unbalanced-functions
+  capability: apply
+  reason: It names an arrow that is monic and epic and has no inverse.
+- atom: cat.classifiers.equaliser
+  capability: apply
+  reason: A category with a subobject classifier is balanced.
+- atom: cat.classifiers.matching
+  capability: apply
+  reason: Subobjects with the same characteristic arrow are equivalent.
+- atom: cat.ends-examples.algebras
+  capability: apply
+  reason: In a terminal ring 1 = 0.
+- atom: cat.cancel.by-underlying-function
+  capability: apply
+  reason: Injective arrows are monic.
+steps:
+- id: balance
+  output: Four categories fail the test of balance.
+- id: zero
+  output: The truth-value ring has one element.
+- id: collapse
+  output: Then the integers would be all of the rational numbers.
+  after:
+  - zero

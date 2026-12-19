@@ -1,0 +1,41 @@
+id: cat.classifiers.quotient-classifier
+kind: definition
+cluster: cat-classifiers
+status: draft
+body: |-
+  **Definition (quotient classifier).** Let $C$ be a category with an initial object $0$. For an object $S$ let $0_S \colon 0 \to S$ be the only arrow. A *quotient classifier* of $C$ is an object $\Psi$ with an arrow $V \colon \Psi \to 0$ such that, for every epic arrow $e \colon X \to S$, there is exactly one arrow $\varphi \colon \Psi \to X$ for which $S$ with the legs $e$ and $0_S$ is a pushout of $\varphi$ and $V$:
+  $$\begin{array}{ccc}
+  \Psi & \xrightarrow{\;V\;} & 0 \\
+  {\scriptstyle \varphi}\downarrow & & \downarrow{\scriptstyle 0_S} \\
+  X & \xrightarrow[\;e\;]{} & S
+  \end{array}$$
+
+  *It is the dual notion.* Monic arrows become epic, the terminal object becomes initial, and pullbacks become pushouts ([[cat.duality.co-notions]]). So $(\Psi, V)$ is a quotient classifier of $C$ if and only if $\Psi$ with the reversed arrow $V$ is a subobject classifier of $C^{op}$ ([[cat.classifiers.classifier]], [[cat.pushouts.dual]]). In sets and in groups the epic arrows are the surjective ones, and each of them describes a quotient. This explains the name.
+
+  *Example.* Let $C$ be the opposite of the category of sets. Then $C$ has a quotient classifier, because $C^{op}$ is the category of sets. The category of sets itself has none ([[cat.classifiers.no-quotient-classifier]]).
+
+  *The arrow $V$ is always epic.* Two arrows out of an initial object with the same target are equal.
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.classifier
+- cat.classifiers.no-quotient-classifier
+- cat.duality.co-notions
+- cat.pushouts.dual
+annotations:
+  provenance:
+  - 'Written by Archē for #523.'
+requires:
+- atom: cat.cancel.epi
+  capability: read
+  reason: The definition is about every epic arrow.
+- atom: cat.pushouts.pushout
+  capability: read
+  reason: The square has to be a pushout.
+- atom: cat.cancel.initial
+  capability: read
+  reason: It defines initial objects.
+relations:
+- relation: contrasts-with
+  target: cat.classifiers.classifier
+  reason: The same definition with all arrows reversed.

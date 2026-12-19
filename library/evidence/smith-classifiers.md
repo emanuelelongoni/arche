@@ -91,3 +91,26 @@ Where we differ from the book:
 example of a category with a subobject classifier. But Definition 95 asks for
 all pullbacks, and the corner 2 → 1 ← 2 has none there. The characteristic
 arrows and their squares do exist.
+
+## Categories without a classifier
+
+Ticket #523. Cluster [cat-classifiers](../clusters/cat-classifiers.json).
+
+| Unit | PDF | Atoms |
+|---|---|---|
+| `S.n24.4.pos-top`, `S.n24.4.ring` | 229 | [Categories without a subobject classifier](../atoms/cat-classifiers/cat.classifiers.none.yaml) and the [proof](../atoms/cat-classifiers/cat.classifiers.none.proof.yaml) |
+| `S.n24.4.grp` | 229 | [Groups](../atoms/cat-classifiers/cat.classifiers.groups.yaml) and the [proof](../atoms/cat-classifiers/cat.classifiers.groups.proof.yaml) |
+| `S.n24.6.no-dual` | 236 | [Quotient classifiers](../atoms/cat-classifiers/cat.classifiers.quotient-classifier.yaml), [categories without one](../atoms/cat-classifiers/cat.classifiers.no-quotient-classifier.yaml) and the [proof](../atoms/cat-classifiers/cat.classifiers.no-quotient-classifier.proof.yaml) |
+
+Where we differ from the book:
+
+* The book says that the category of groups has no classifier and does not prove
+  it. Our proof: a classified subgroup is a kernel, and some subgroup is not.
+* For rings we show that the truth-value object would have one element, and
+  that then the integers and the rational numbers would be equivalent subobjects
+  of the rational numbers.
+* The book treats the dual notion for sets. We prove that it fails wherever
+  every arrow into an initial object is an isomorphism.
+
+**Fault in print.** In the diagram on PDF 236 the corner mark is at the object
+Ψ. By the convention that the book introduces for pushouts it belongs at S.

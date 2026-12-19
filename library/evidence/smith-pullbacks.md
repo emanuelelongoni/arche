@@ -42,3 +42,22 @@ Where we differ from the book:
 * On PDF 195 the text says that the arrow c sends each element into the inverse
   image of all of Y. That is all of X. It should be the inverse image of the
   subset Y′.
+
+## The pullback lemma, and products in a slice
+
+Ticket #512. Cluster [cat-pullback-laws](../clusters/cat-pullback-laws.json).
+
+| Unit | PDF | Atoms |
+|---|---|---|
+| `S.t92.1`, `S.t92.2` | 197–198 | [The pullback lemma](../atoms/cat-pullback-laws/cat.pullback-laws.pasting.yaml), parts 1 and 2, with the [proof](../atoms/cat-pullback-laws/cat.pullback-laws.pasting.proof.yaml), and for the second part a [problem](../atoms/cat-pullback-laws/x.cat.pullback-laws.cut-and-slice.yaml) (a) |
+| `S.n21.4.composite` | 198 | [Pulling back along a composite](../atoms/cat-pullback-laws/cat.pullback-laws.in-two-steps.yaml) with the [proof](../atoms/cat-pullback-laws/cat.pullback-laws.in-two-steps.proof.yaml) |
+| `S.t96` | 199–201 | [Products in a slice are pullbacks](../atoms/cat-product-examples/cat.product-examples.slice.yaml), written before for #490, with the [proof](../atoms/cat-product-examples/cat.product-examples.slice.proof.yaml). The same problem (b) sets it |
+
+Where we differ from the book:
+
+* The book proves the first part of the lemma and leaves the second to the
+  reader. We match the test data of the two squares once, and both parts
+  follow. The book does not say why the factor through the rectangle is unique.
+  Our second step does.
+* We show by an example that the second part needs the right-hand square.
+* The book states Theorem 96 in one direction. The atom has both.

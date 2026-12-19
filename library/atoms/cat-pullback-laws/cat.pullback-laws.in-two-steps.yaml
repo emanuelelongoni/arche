@@ -1,0 +1,26 @@
+id: cat.pullback-laws.in-two-steps
+kind: statement
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  **Corollary (pulling back along a composite).** Let $h \colon X \to Y$, $j \colon Y \to Z$ and $n \colon N \to Z$ be arrows of a category. Pull $n$ back along $j$, and pull the result back along $h$. That is, let $M$ with $m \colon M \to Y$ and $g \colon M \to N$ be a pullback of $j$ and $n$, and let $L$ with $l \colon L \to X$ and $f \colon L \to M$ be a pullback of $h$ and $m$.
+
+  1. Then $L$ with $l$ and $g \circ f$ is a pullback of $j \circ h$ and $n$. So $l$ arises by pulling $n$ back along $j \circ h$ in one step.
+  2. Let $L'$ with $l' \colon L' \to X$ and $k \colon L' \to N$ be any pullback of $j \circ h$ and $n$. Then there is exactly one arrow $v \colon L' \to L$ with $l \circ v = l'$ and $g \circ f \circ v = k$, and it is an isomorphism.
+
+  *In sets.* Let $n$ be the inclusion of a subset $N$ of $Z$. Pulling back gives inverse images ([[cat.pullback-laws.sets]]), and the corollary reflects the rule
+  $$(j \circ h)^{-1}[N] = h^{-1}\bigl[j^{-1}[N]\bigr] .$$
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.pullback-laws.sets
+annotations:
+  provenance:
+  - 'Written by Archē for #512.'
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: The statement is about three pullbacks.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Clause 2 compares two pullbacks by an isomorphism.

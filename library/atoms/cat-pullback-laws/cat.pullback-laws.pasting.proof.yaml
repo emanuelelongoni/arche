@@ -1,0 +1,44 @@
+id: cat.pullback-laws.pasting.proof
+kind: proof
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  *Idea.* A test object $T$ for the rectangle comes with arrows to $X$ and to $N$. A test object for the left-hand square comes with arrows to $X$ and to $M$. The right-hand pullback exchanges an arrow to $N$ for an arrow to $M$.
+
+  *Step 1: exchange.* Let $c \colon T \to X$ be given. If $v \colon T \to M$ satisfies $m \circ v = h \circ c$, then $d = g \circ v \colon T \to N$ satisfies
+  $$n \circ d = n \circ g \circ v = j \circ m \circ v = j \circ h \circ c .$$
+  Conversely, let $d \colon T \to N$ satisfy $n \circ d = (j \circ h) \circ c$. Then $h \circ c$ and $d$ form a commuting pair over $j$ and $n$. Since the right-hand square is a pullback, there is exactly one $v \colon T \to M$ with $m \circ v = h \circ c$ and $g \circ v = d$. So for fixed $c$ the rule $v \mapsto g \circ v$ is a bijection from the arrows $v$ with $m \circ v = h \circ c$ to the arrows $d$ with $n \circ d = j \circ h \circ c$.
+
+  *Step 2: the factors are the same.* Let $c$, $v$ and $d = g \circ v$ be as in step 1, and let $u \colon T \to L$ satisfy $l \circ u = c$. We claim
+  $$f \circ u = v \iff g \circ f \circ u = d .$$
+  From left to right, compose with $g$. From right to left, put $v' = f \circ u$. Then $m \circ v' = h \circ l \circ u = h \circ c$ and $g \circ v' = d$. By step 1 only $v$ has both properties, so $v' = v$. This is the decisive step.
+
+  *Step 3: both parts.* The rectangle commutes, as $j \circ h \circ l = j \circ m \circ f = n \circ g \circ f$. By step 2 the factors through $L$ of a pair $c, v$ in the left-hand square are exactly the factors of the pair $c, g \circ v$ in the rectangle. By step 1 the pairs $c, v$ match all the pairs $c, d$. So every commuting pair of the left-hand square has exactly one factor if and only if every commuting pair of the rectangle has exactly one. This proves both parts. $\blacksquare$
+
+  *Where the hypothesis is used.* That the right-hand square is a pullback is used twice. Existence of $v$ gives step 1, so that no pair $c, d$ of the rectangle is missed. Uniqueness gives step 2. For part 2 alone, uniqueness is enough.
+source:
+  path: library/evidence/smith-pullbacks.md
+references: []
+proves: cat.pullback-laws.pasting
+annotations:
+  provenance:
+  - 'Written by Archē for #512.'
+requires:
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Use the pullback on the right, and test the other two squares.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites.
+steps:
+- id: exchange
+  output: For fixed c, the arrows v to M and the arrows d to N correspond.
+- id: factors
+  output: An arrow into L is a factor in the left-hand square exactly when it is one in the rectangle.
+  after:
+  - exchange
+- id: both
+  output: The two universal properties say the same.
+  after:
+  - exchange
+  - factors

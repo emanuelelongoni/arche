@@ -118,12 +118,10 @@ alongside the question-first order in the preview.
   identification in Set, with disjoint subsets, and both inverse-image
   cases are in
   [`cat.pullback-laws.sets`](../atoms/cat-pullback-laws/cat.pullback-laws.sets.yaml)
-  (#511). Theorems 89–91 and the start of 92 remain.
-* **S.p198-201** · `M021/S.p198-201/pasting/two-squares` finishes
-  both parts of 92 including the omitted converse with its exact
-  assumptions. Preserve the intact challenges 93–97, the isomorphism
-  and monomorphism cases, both implications in 95, slice products and
-  the replies, continuing on 202–203.
+  (#511). Theorems 89–91 remain.
+* **S.p198-201** · `M021/S.p198-201/pasting/two-squares`. Both parts of
+  92, with the exact assumptions of the part that the book omits, and the
+  challenges 93–97 are now [drafted](smith-pullbacks.md) (#511, #512).
 * **S.p202-205** · `M021/S.p202-205/pushouts/glue` keeps the end of 97,
   Definition 86, the union, the tagged quotient and the group remark
   coordinated with M078. Check the image claim on 205 and reconcile

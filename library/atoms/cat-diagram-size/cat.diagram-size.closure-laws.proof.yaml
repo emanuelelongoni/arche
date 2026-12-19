@@ -1,0 +1,48 @@
+id: cat.diagram-size.closure-laws.proof
+kind: proof
+cluster: cat-diagram-size
+status: draft
+body: |-
+  *Step 1: the closure is closed.* The path at $i$ without edges gives $1_{D_i}$. Let $h$ be the composite of a path $p$ from $i$ to $j$, and $h'$ the composite of a path $q$ from $j$ to $k$. Follow $p$ and then $q$. This is a path from $i$ to $k$, and by associativity its composite is $h' \circ h$. The paths with one edge show that $\overline{D}$ contains $D$. This is clause 1.
+
+  *Step 2: it is the smallest.* Let $D'$ be closed and contain $D$. We show, by induction on the number of edges, that the composite of every path $p$ of $D$ from $i$ to $j$ occurs in $D'$ on an edge $i \to j$. Without edges the composite is $1_{D_i}$, which occurs because $D'$ is closed. Otherwise $p$ is a shorter path $q$ from $i$ to $k$ followed by an edge $e \colon k \to j$, and $D_p = D_e \circ D_q$. The arrow $D_q$ occurs on an edge $i \to k$ by the induction hypothesis, and $D_e$ occurs on an edge $k \to j$ because $D'$ contains $D$. So $D_e \circ D_q$ occurs on an edge $i \to j$, because $D'$ is closed. This is clause 2.
+
+  *Step 3: a category.* An arrow from $i$ to $j$ is an edge of $\overline{D}$, that is, an arrow $h \colon D_i \to D_j$ that is the composite of some path from $i$ to $j$, taken with the ends $i$ and $j$. By step 1 identities and composites are again of this kind. The laws hold because they hold in $C$. The functor forgets the two ends. Edges with the same ends $i, j$ are different arrows of $C$ by definition. This is clause 3.
+
+  *Step 4: a subcategory.* Now let different indices carry different objects. An arrow of $C$ determines its source and its target. So it can be an edge of $\overline{D}$ between at most one pair of indices. Choose the objects $D_i$ and the arrows of $\overline{D}$. Their ends are chosen, and so are the identities. Let $h \colon D_i \to D_j$ and $h' \colon D_k \to D_m$ be chosen with $D_j = D_k$. Then $j = k$ by hypothesis, so $h' \circ h$ is chosen by step 1. So this is a subcategory ([[cat.build.subcategory]]).
+
+  It contains $D$. Let $S$ be any subcategory that contains the objects and arrows of $D$. It contains the identity arrows of these objects, and all composites. By induction on the number of edges, as in step 2, it contains the composite of every path. So it contains all arrows of $\overline{D}$. This is clause 4. $\blacksquare$
+
+  *Where the hypothesis of clause 4 is used.* Where we conclude $j = k$ from $D_j = D_k$. In $C$ two arrows can be composed as soon as the objects agree. In the closure the indices have to agree. In the example after the theorem, $g \circ f$ goes from $X$ to $Z$, and none of the five arrows does. So condition (iii) of a subcategory fails.
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.build.subcategory
+proves: cat.diagram-size.closure-laws
+annotations:
+  provenance:
+  - 'Written by Archē for #510.'
+requires:
+- atom: cat.diagram-size.closure
+  capability: apply
+  reason: Use paths, their composites and containment.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use associativity and the identity laws.
+- atom: cat.build.subcategory
+  capability: apply
+  reason: Check the three conditions on a subcategory.
+steps:
+- id: closed
+  output: Joining paths composes their arrows.
+- id: smallest
+  output: A closed diagram contains the composite of every path, by induction.
+- id: category
+  output: The edges of the closure are the arrows of a category on the indices.
+  after:
+  - closed
+- id: subcategory
+  output: If the indices can be read off from the objects, this category is a subcategory of C.
+  after:
+  - closed
+  - smallest

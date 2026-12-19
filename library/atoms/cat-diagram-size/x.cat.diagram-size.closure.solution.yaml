@@ -1,0 +1,52 @@
+id: x.cat.diagram-size.closure.solution
+kind: solution
+cluster: cat-diagram-size
+status: draft
+body: |-
+  (a) An added identity arrow asks for $1_{D_i} \circ c_i = c_i$. This holds.
+
+  For composites we start with two edges $e \colon i \to k$ and $e' \colon k \to j$. The cone satisfies $D_e \circ c_i = c_k$ and $D_{e'} \circ c_k = c_j$. So
+  $$(D_{e'} \circ D_e) \circ c_i = D_{e'} \circ c_k = c_j .$$
+  This is the equation for the added edge. A longer path is a shorter one followed by one more edge, and the same computation, with the composite of the shorter path in place of $D_e$, gives the claim by induction.
+
+  (b) By (a), and because $\overline{D}$ contains all edges of $D$, the two diagrams have exactly the same cones. To be a limit means that every cone factors through the given one by exactly one arrow. A factorisation is an arrow that commutes with the legs, and the edges do not occur in this condition. So the condition is the same for $D$ and for $\overline{D}$. The converse is true for the same reason.
+
+  One has to use both halves. If only (a) were known, $\overline{D}$ could have more cones than $D$, and some of them might not factor.
+
+  (c) The limits of $D$ are the products of $X = \lbrace 0, 1 \rbrace$ with itself. They have four elements. The smallest subcategory that contains $X$ consists of $X$ and $1_X$. Over this diagram a cone is a single map $V \to X$, and $X$ with $1_X$ is a limit. All its limits are copies of $X$ with two elements. So the statement fails. The closure has to be taken along the indices. In $\overline{D}$ there are still two indices, each with its own identity arrow. $\blacksquare$
+
+  Compare [[cat.diagram-size.same-cones]] for (a) and (b), and [[cat.diagram-size.subcategory]] for (c).
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.diagram-size.same-cones
+- cat.diagram-size.subcategory
+solves: x.cat.diagram-size.closure
+annotations:
+  provenance:
+  - 'Written by Archē for #510.'
+requires:
+- atom: cat.limits.cone
+  capability: apply
+  reason: Combine the equations for consecutive edges.
+- atom: cat.limits.limit
+  capability: apply
+  reason: Compare the two conditions for a limit.
+- atom: cat.limits.familiar
+  capability: apply
+  reason: Limits of two objects without edges are products.
+- atom: cat.limits.unique
+  capability: apply
+  reason: All limits of one diagram are isomorphic.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites.
+steps:
+- id: compose
+  output: The equations of a cone combine along a path.
+- id: limits
+  output: The same cones give the same limits.
+  after:
+  - compose
+- id: subcategory
+  output: A subcategory contains a repeated object only once.

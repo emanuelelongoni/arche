@@ -81,3 +81,38 @@ Where we differ from the book:
   of wedges. The solution of the problem gives a reason.
 * We give the common pattern of universal properties a name and a table, and
   no formal definition. The book does not give one here either.
+
+## Small diagrams, and the closure of a diagram
+
+Ticket #510. Cluster [cat-diagram-size](../clusters/cat-diagram-size.json).
+
+| Unit | PDF | Atoms |
+|---|---|---|
+| `S.d82` | 189 | [Closure of a diagram](../atoms/cat-diagram-size/cat.diagram-size.closure.yaml), and [the closure is the smallest closed diagram](../atoms/cat-diagram-size/cat.diagram-size.closure-laws.yaml) with the [proof](../atoms/cat-diagram-size/cat.diagram-size.closure-laws.proof.yaml) |
+| `S.t87.cone`, `S.t87.limit` | 188–190 | [The same cones and limits](../atoms/cat-diagram-size/cat.diagram-size.same-cones.yaml), clauses 2 and 3, with the [proof](../atoms/cat-diagram-size/cat.diagram-size.same-cones.proof.yaml), and the [problem](../atoms/cat-diagram-size/x.cat.diagram-size.closure.yaml) |
+| `S.n20.4.query-a` | 187–188 | The same theorem, and the [problem on five diagrams](../atoms/cat-diagram-size/x.cat.diagram-size.five-queries.yaml) (a) |
+| `S.n20.4.query-b`, `S.n20.4.query-d`, `S.n20.4.query-e` | 187–189 | [A diagram that starts at one object](../atoms/cat-diagram-size/cat.diagram-size.first-index.yaml), clauses 3 to 5, with the [proof](../atoms/cat-diagram-size/cat.diagram-size.first-index.proof.yaml), and the problem on five diagrams (b), (d), (e) |
+| `S.n20.4.query-c` | 187–188 | [Familiar limits](../atoms/cat-limits/cat.limits.familiar.yaml), clause 2, and the problem on five diagrams (c) |
+
+**A fault in print, PDF 188–190.** Definition 82 and Theorem 87 identify the
+closure of a diagram with the smallest subcategory that contains it. This
+can fail when the same object occurs at two indices, which Definition 19*
+allows. Let X be a set with two elements. The diagram with X at two indices and
+no arrows has the products X × X as limits. The smallest subcategory that
+contains X has only one object, and its limits are copies of X. The
+[refuted claim](../atoms/cat-diagram-size/cat.diagram-size.subcategory.yaml)
+and its [witness](../atoms/cat-diagram-size/cat.diagram-size.subcategory.witness.yaml)
+say this. We take the closure index by index. Then the theorem holds for
+every diagram. If different indices carry different objects, the closure is
+the smallest subcategory, as the book says.
+
+Where else we differ from the book:
+
+* The book leaves the part of Theorem 87 on limits to the reader. It needs
+  that the diagram and its closure have the same cones, in both directions.
+* We prove the theorem for every diagram between the given one and its
+  closure, and for colimits.
+* The book answers the questions on one object, on one arrow and on a wedge
+  one after the other, and calls the last two answers evident. We prove them
+  together. The decisive step, which shows that the leg is an isomorphism, is
+  the one the book gives for one object.

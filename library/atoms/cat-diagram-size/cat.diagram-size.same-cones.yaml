@@ -1,0 +1,39 @@
+id: cat.diagram-size.same-cones
+kind: statement
+cluster: cat-diagram-size
+status: draft
+body: |-
+  **Theorem (a diagram and its closure have the same cones and limits).** Let $D$ be a diagram in a category, with closure $\overline{D}$ ([[cat.diagram-size.closure]]). Let $D'$ be a diagram with the same indices and objects that contains $D$ and is contained in $\overline{D}$. For instance, $D'$ can be $\overline{D}$ itself, or $D$ with some identity arrows or composites added.
+
+  1. Let $(V, c_j)$ be a cone over $D$. For every path $p$ of $D$ from $i$ to $j$ we have $D_p \circ c_i = c_j$.
+  2. An object $V$ with legs $c_j \colon V \to D_j$ is a cone over $D$ if and only if it is a cone over $D'$.
+  3. The categories $\mathrm{Cone}(D)$ and $\mathrm{Cone}(D')$ are equal. A cone is a limit of $D$ if and only if it is a limit of $D'$.
+  4. In the same way $D$ and $D'$ have the same cocones and the same colimits.
+
+  So it changes nothing to add an identity arrow as a loop at its index, or to add the composite of a path as an edge with the ends of the path. Nor does it change anything to leave out an edge whose arrow is the composite of a path of other edges.
+
+  *Example.* Two objects $X$ and $Y$, each with its identity arrow as a loop, have the same limits as the two objects alone. These are the products of $X$ and $Y$ ([[cat.limits.familiar]]).
+
+  *What is not allowed.* An added arrow that is not a composite can change the limits. Take $f \colon X \to Y$ and add a second edge $g \colon X \to Y$ with $g \neq f$. Now the limits are given by the equalisers of $f$ and $g$. Over $f$ alone, $X$ with the legs $1_X$ and $f$ is a limit ([[cat.diagram-size.first-index]]). It is not even a cone over the larger diagram, since $g \circ 1_X \neq f$.
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.diagram-size.closure
+- cat.diagram-size.first-index
+- cat.limits.familiar
+annotations:
+  provenance:
+  - 'Written by Archē for #510.'
+requires:
+- atom: cat.diagram-size.closure
+  capability: read
+  reason: The statement compares a diagram with its closure.
+- atom: cat.limits.cone-category
+  capability: read
+  reason: Clause 3 compares two categories of cones.
+- atom: cat.limits.limit
+  capability: read
+  reason: Clause 3 is about limits.
+- atom: cat.limits.colimit
+  capability: read
+  reason: Clause 4 is about cocones and colimits.

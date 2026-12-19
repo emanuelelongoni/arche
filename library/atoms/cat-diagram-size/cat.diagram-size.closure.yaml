@@ -1,0 +1,32 @@
+id: cat.diagram-size.closure
+kind: definition
+cluster: cat-diagram-size
+status: draft
+body: |-
+  **Definition (closure of a diagram).** Let $D$ be a diagram in a category $C$ with indices $J$ ([[cat.limits.diagram]]). A *path* $p$ from $i$ to $j$ follows finitely many edges, each starting at the index where the last one ended. Its *composite* $D_p \colon D_i \to D_j$ is the composite of their arrows. For each index $i$ there is the path from $i$ to $i$ without edges, with composite $1_{D_i}$.
+
+  The *closure* $\overline{D}$ of $D$ has the same indices and the same objects. Its edges from $i$ to $j$ are the arrows $h \colon D_i \to D_j$ of $C$ that are the composite of some path of $D$ from $i$ to $j$. Each such arrow is taken once for the pair $(i, j)$.
+
+  *Containment.* Let $D$ and $D'$ be diagrams with the same indices and objects. We say that $D'$ *contains* $D$ if, for all $i$ and $j$, every arrow that $D$ has on an edge $i \to j$ also occurs in $D'$ on an edge $i \to j$. So the closure contains $D$, by the paths with one edge.
+
+  *Examples.*
+
+  - One edge $f \colon X \to Y$ between two indices. The closure adds $1_X$ and $1_Y$, one loop at each index.
+  - One index with one loop $t \colon X \to X$. The edges of the closure are $1_X, t, t \circ t, \dots$, without repetitions. If $t \circ t = 1_X$ and $t \neq 1_X$, there are two of them.
+  - The empty diagram is its own closure.
+
+  *Paths follow indices.* Take two indices that both carry $X$, and no edges. The closure has $1_X$ as a loop at each of the two indices. It has no edge from one index to the other, although $1_X$ is an arrow between their objects.
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.limits.diagram
+annotations:
+  provenance:
+  - 'Written by Archē for #510.'
+requires:
+- atom: cat.limits.diagram
+  capability: read
+  reason: The closure is taken of a diagram with indices and edges.
+- atom: cat.products.arrows
+  capability: read
+  reason: Form composites and identity arrows.

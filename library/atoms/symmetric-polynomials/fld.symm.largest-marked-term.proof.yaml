@@ -1,0 +1,67 @@
+id: fld.symm.largest-marked-term.proof
+kind: proof
+cluster: symmetric-polynomials
+status: draft
+proves: fld.symm.largest-marked-term
+body: |-
+  *Idea.* Look at the largest marked monomial. No other term of $p(s_1, \dots, s_n)$ can contain it, because all exponents in the expansion of $s^e$ are at most $T(e)$.
+
+  *Step 1: different terms have different marks.* The exponent $e$ is recovered from $T(e)$ by $e_n = T(e)_n$ and $e_i = T(e)_i - T(e)_{i+1}$ for $i < n$. So $T(e) = T(f)$ implies $e = f$.
+
+  *Step 2: choose the largest.* Since $p \neq 0$, the finite set of exponents $T(e)$ with $c_e \neq 0$ is not empty. By [[fld.symm.lex-total]] it has exactly one largest element. By step 1 this is $T(m)$ for exactly one $m$ with $c_m \neq 0$, and $T(e) \prec T(m)$ for every other $e$ with $c_e \neq 0$.
+
+  *Step 3: the other terms stay below.* This is the decisive step. Let $e \neq m$ with $c_e \neq 0$. By [[fld.symm.leading-exponent]] every exponent that occurs in $s^e$ is $T(e)$ or precedes $T(e)$. Since $T(e) \prec T(m)$, it precedes $T(m)$. No exponent precedes itself, so $T(m)$ does not occur in $s^e$.
+
+  *Step 4: add up.* We have $p(s_1, \dots, s_n) = \sum_e c_e\, s^e$. By step 3 only the term with $e = m$ contributes at $T(m)$. The coefficient of $s^m$ at $T(m)$ is $1$, so the sum has coefficient $c_m \cdot 1 = c_m$ there. This is part 1. An exponent that occurs in the sum occurs in some $s^e$ with $c_e \neq 0$. For $e = m$ it is $T(m)$ or precedes it, and for $e \neq m$ it precedes $T(m)$ by step 3. This is part 2.
+
+  *Step 5: conclude.* Since $c_m \neq 0$, the polynomial $p(s_1, \dots, s_n)$ is not zero. As $p$ was an arbitrary nonzero polynomial, $s_1, \dots, s_n$ are algebraically independent. $\blacksquare$
+
+  *Compared with the printed proof.* Step 1 and the coefficient $1$ of $t^{T(m)}$ in $s^m$ are Roman's. What he leaves out is step 3. It needs part 2 of [[fld.symm.leading-exponent]] and the choice in step 2.
+source:
+  path: library/sources/F.p084-087.symmetric.json
+  part: largest.proof
+references:
+- F.symm.independence
+- arche.symm.marked
+requires:
+- atom: fld.symm.leading-exponent
+  capability: apply
+  reason: Step 3 uses that all exponents of s^e are at most T(e), and step 4 that the coefficient at T(m) is 1.
+- atom: fld.symm.lex-total
+  capability: apply
+  reason: Step 2 takes the largest element of a finite set. Step 3 uses transitivity and that no exponent precedes itself.
+- atom: fld.symm.elementary
+  capability: apply
+  reason: Step 1 recovers e from the sums T(e).
+- atom: fld.indets.independence
+  capability: apply
+  reason: Step 5 reads the absence of a nontrivial relation as algebraic independence.
+lean:
+  path: lean/Arche/Lessons/SymmetricLeading.lean
+  declaration: Arche.SymmetricLeading.largest_marked_term
+  scope: |-
+    The existence and uniqueness of m, both parts, and p(s₁, …, sₙ) ≠ 0 for every nonzero p, then the
+    algebraic independence of s₁, …, sₙ, for every commutative ring and every n. Here substitute is
+    p(s₁, …, sₙ), and m is unique among the exponents with c_m ≠ 0 whose marked exponent all the others
+    precede. Step 1 is injective, step 2 is choose, step 3 is below, step 4 is sum with atMark and maximal,
+    and step 5 is conclude and the final lines. Mathlib's esymmAlgHom_fin_injective, which would give the
+    independence outright, is not used.
+steps:
+- id: injective
+  output: T(e) determines e.
+- id: choose
+  output: There is exactly one m with c_m ≠ 0 whose marked exponent all the others precede.
+  after:
+  - injective
+- id: below
+  output: For every other e with c_e ≠ 0, T(m) does not occur in s^e, and every exponent in s^e precedes T(m).
+  after:
+  - choose
+- id: sum
+  output: The coefficient of p(s₁, …, sₙ) at T(m) is c_m, and every other exponent that occurs precedes T(m).
+  after:
+  - below
+- id: conclude
+  output: p(s₁, …, sₙ) ≠ 0 for every nonzero p, so s₁, …, sₙ are algebraically independent.
+  after:
+  - sum

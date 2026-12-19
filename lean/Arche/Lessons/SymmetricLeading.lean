@@ -1,5 +1,7 @@
 import Mathlib.Algebra.MvPolynomial.Equiv
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
+import Mathlib.RingTheory.AlgebraicIndependent.Defs
+import Mathlib.Algebra.Field.ULift
 import Mathlib.Order.Interval.Finset.Fin
 
 open MvPolynomial
@@ -26,6 +28,10 @@ noncomputable def monomialIn (R : Type u) [CommRing R] (e : Fin n →₀ ℕ) : 
 /-- fld.symm.cancel-one-term -/
 noncomputable def steps (a : Fin n →₀ ℕ) : Fin n →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm fun i => if h : i.1 + 1 < n then a i - a ⟨i + 1, h⟩ else a i
+
+/-- fld.symm.largest-marked-term -/
+noncomputable def substitute (R : Type u) [CommRing R] (p : MvPolynomial (Fin n) R) : MvPolynomial (Fin n) R :=
+  aeval (fun k : Fin n => elementary R n (k + 1)) p
 
 /-- fld.symm.elementary, invariance. -/
 def Symmetric {R : Type u} [CommRing R] (p : MvPolynomial (Fin n) R) : Prop :=
@@ -258,7 +264,7 @@ theorem symmetric_decreasing {R : Type u} [CommRing R] (p : MvPolynomial (Fin n)
   · exact lex_total.1 a (eq ▸ later)
   · exact lex_total.1 a (lex_total.2.1 _ _ _ later l)
 
--- fld.symm.cancel-one-term.proof step 1, the recursion for T(e).
+-- fld.symm.cancel-one-term.proof step 1 and fld.symm.largest-marked-term.proof step 1.
 private lemma tail_entry (e : Fin n →₀ ℕ) (i : Fin n) :
     tail e i = e i + if h : i.val + 1 < n then tail e ⟨i.val + 1, h⟩ else 0 := by
   change (∑ j ∈ Finset.Ici i, e j) = _
@@ -411,5 +417,162 @@ theorem selected_once (e : Fin n →₀ ℕ) :
   ext i
   have finalSet : Finset.Ici i = Finset.univ.filter (i ≤ ·) := by ext; simp
   simp [Selection.exponent, tail, finalSet, Finset.sum_filter]
+
+/-- fld.symm.every-marked-term-survives -/
+def EveryMarkedTermSurvives : Prop :=
+  ∀ (F : Type u) [Field F] (n : ℕ) (p : MvPolynomial (Fin n) F) (e : Fin n →₀ ℕ),
+    p.coeff e ≠ 0 → (substitute F p).coeff (tail e) ≠ 0
+
+/-- fld.symm.every-marked-term-survives.witness -/
+theorem marked_term_cancels :
+    (∀ (F : Type u) [Field F], (2 : F) ≠ 0 →
+      let p : MvPolynomial (Fin 2) F := X 0 ^ 2 - C 2 * X 1
+      let e : Fin 2 →₀ ℕ := Finsupp.single 1 1
+      p.coeff e = -2 ∧ p.coeff e ≠ 0 ∧ tail e = Finsupp.single 0 1 + Finsupp.single 1 1 ∧
+      substitute F p = X 0 ^ 2 + X 1 ^ 2 ∧ (substitute F p).coeff (tail e) = 0) ∧
+    ¬ EveryMarkedTermSurvives.{u} := by
+  have exampleField : (∀ (F : Type u) [Field F], (2 : F) ≠ 0 →
+      let p : MvPolynomial (Fin 2) F := X 0 ^ 2 - C 2 * X 1
+      let e : Fin 2 →₀ ℕ := Finsupp.single 1 1
+      p.coeff e = -2 ∧ p.coeff e ≠ 0 ∧ tail e = Finsupp.single 0 1 + Finsupp.single 1 1 ∧
+      substitute F p = X 0 ^ 2 + X 1 ^ 2 ∧ (substitute F p).coeff (tail e) = 0) := by
+    intro F _ two
+    let p : MvPolynomial (Fin 2) F := X 0 ^ 2 - C 2 * X 1
+    let e : Fin 2 →₀ ℕ := Finsupp.single 1 1
+    let t : Fin 2 →₀ ℕ := Finsupp.single 0 1 + Finsupp.single 1 1
+    -- fld.symm.every-marked-term-survives.witness step 1
+    have hypothesis : p.coeff e = -2 ∧ p.coeff e ≠ 0 ∧ tail e = t := by
+      have ne : Finsupp.single (0 : Fin 2) 2 ≠ e := by
+        intro h
+        have h0 := DFunLike.congr_fun h 0
+        simp [e] at h0
+      have c : p.coeff e = -2 := by
+        unfold p
+        simp [coeff_C_mul, coeff_X_pow, ne, coeff_X, show Finsupp.single (1 : Fin 2) 1 = e from rfl]
+      refine ⟨c, by rw [c]; exact neg_ne_zero.mpr two, ?_⟩
+      ext i
+      have filt : Finset.Ici i = Finset.univ.filter (i ≤ ·) := by ext; simp
+      change (∑ j ∈ Finset.Ici i, e j) = t i
+      rw [filt, Finset.sum_filter, Fin.sum_univ_two]
+      rcases (show i = 0 ∨ i = 1 by omega) with rfl | rfl <;> simp [e, t]
+    -- fld.symm.every-marked-term-survives.witness step 2
+    have substitution : substitute F p = X 0 ^ 2 + X 1 ^ 2 := by
+      have s1 : elementary F 2 1 = X 0 + X 1 := by
+        rw [elementary, Finset.powersetCard_one, Finset.sum_map]
+        simp [Fin.sum_univ_two]
+      have s2 : elementary F 2 2 = X 0 * X 1 := by
+        have h := Finset.powersetCard_self (Finset.univ : Finset (Fin 2))
+        simp at h
+        simp [elementary, h, Fin.prod_univ_two]
+      simp only [substitute, p, map_sub, map_pow, map_mul, aeval_X, aeval_C]
+      change elementary F 2 1 ^ 2 - C 2 * elementary F 2 2 = _
+      rw [s1, s2, map_ofNat]
+      ring
+    -- fld.symm.every-marked-term-survives.witness step 3
+    have fails : (substitute F p).coeff (tail e) = 0 := by
+      have ne (i : Fin 2) : Finsupp.single i 2 ≠ t := by
+        intro h
+        have h0 := DFunLike.congr_fun h 0
+        simp [t, Finsupp.single_apply] at h0
+        split at h0 <;> contradiction
+      simp [substitution, hypothesis.2.2, coeff_X_pow, ne]
+    exact ⟨hypothesis.1, hypothesis.2.1, hypothesis.2.2, substitution, fails⟩
+  -- fld.symm.every-marked-term-survives.witness step 3, lift ℚ to the requested universe.
+  refine ⟨exampleField, ?_⟩
+  intro h
+  have two : (2 : ULift.{u} ℚ) ≠ 0 := by
+    intro eq
+    have bad : (2 : ℚ) = 0 := congrArg ULift.down eq
+    exact two_ne_zero bad
+  obtain ⟨_, occ, _, _, zero⟩ := exampleField (ULift.{u} ℚ) two
+  exact h _ 2 _ _ occ zero
+
+/-- fld.symm.largest-marked-term, including algebraic independence. -/
+theorem largest_marked_term (R : Type u) [CommRing R] (n : ℕ) :
+    (∀ p : MvPolynomial (Fin n) R, p ≠ 0 → ∃ m : Fin n →₀ ℕ, p.coeff m ≠ 0 ∧
+      (∀ f, p.coeff f ≠ 0 → f = m ∨ Before (tail f) (tail m)) ∧
+      (∀ e, p.coeff e ≠ 0 → (∀ f, p.coeff f ≠ 0 → f = e ∨ Before (tail f) (tail e)) → e = m) ∧
+      (substitute R p).coeff (tail m) = p.coeff m ∧
+      (∀ a, (substitute R p).coeff a ≠ 0 → a = tail m ∨ Before a (tail m)) ∧
+      substitute R p ≠ 0) ∧
+    AlgebraicIndependent R (fun k : Fin n => elementary R n (k + 1)) := by
+  classical
+  -- fld.symm.largest-marked-term.proof step 1
+  have injective : Function.Injective (tail (n := n)) := by
+    have recover (e : Fin n →₀ ℕ) : steps (tail e) = e := by
+      ext i
+      change (if h : i.val + 1 < n then tail e i - tail e ⟨i.val + 1, h⟩ else tail e i) = e i
+      rw [tail_entry e i]
+      split <;> simp
+    exact Function.LeftInverse.injective recover
+  have result (p : MvPolynomial (Fin n) R) (hp : p ≠ 0) :
+      ∃ m : Fin n →₀ ℕ, p.coeff m ≠ 0 ∧
+      (∀ f, p.coeff f ≠ 0 → f = m ∨ Before (tail f) (tail m)) ∧
+      (∀ e, p.coeff e ≠ 0 → (∀ f, p.coeff f ≠ 0 → f = e ∨ Before (tail f) (tail e)) → e = m) ∧
+      (substitute R p).coeff (tail m) = p.coeff m ∧
+      (∀ a, (substitute R p).coeff a ≠ 0 → a = tail m ∨ Before a (tail m)) ∧
+      substitute R p ≠ 0 := by
+    -- fld.symm.largest-marked-term.proof step 2
+    have choose : ∃! m, p.coeff m ≠ 0 ∧
+        ∀ f, p.coeff f ≠ 0 → f = m ∨ Before (tail f) (tail m) := by
+      have hs : p.support.Nonempty := Finset.ne_empty_iff_nonempty.mp (by simpa using hp)
+      obtain ⟨t, ⟨ht, maxT⟩, unique⟩ := lex_total.2.2.2 (p.support.image tail) (hs.image tail)
+      obtain ⟨m, hm, rfl⟩ := Finset.mem_image.mp ht
+      refine ⟨m, ⟨mem_support_iff.mp hm, fun f hf =>
+        (maxT _ (Finset.mem_image_of_mem tail (mem_support_iff.mpr hf))).imp_left
+          (fun eq => injective eq)⟩, ?_⟩
+      intro f hf
+      apply injective
+      apply unique
+      refine ⟨Finset.mem_image_of_mem tail (mem_support_iff.mpr hf.1), ?_⟩
+      intro t ht
+      obtain ⟨g, hg, rfl⟩ := Finset.mem_image.mp ht
+      exact (hf.2 g (mem_support_iff.mp hg)).imp_left (congrArg tail)
+    obtain ⟨m, ⟨hm, top⟩, unique⟩ := choose
+    -- fld.symm.largest-marked-term.proof step 3
+    have below (e) (he : p.coeff e ≠ 0) (ne : e ≠ m) :
+        (monomialIn R e).coeff (tail m) = 0 ∧
+        ∀ a, (monomialIn R e).coeff a ≠ 0 → Before a (tail m) := by
+      have l := (top e he).resolve_left ne
+      have strict (a) (ha : (monomialIn R e).coeff a ≠ 0) : Before a (tail m) := by
+        rcases (leading_exponent R e).2 a ha with rfl | lt
+        · exact l
+        · exact lex_total.2.1 _ _ _ lt l
+      exact ⟨Classical.byContradiction fun h => lex_total.1 _ (strict _ h), strict⟩
+    -- fld.symm.largest-marked-term.proof step 4
+    have sum : substitute R p = ∑ e ∈ p.support, C (p.coeff e) * monomialIn R e := by
+      unfold substitute
+      conv => lhs; arg 2; rw [p.as_sum]
+      rw [map_sum]
+      apply Finset.sum_congr rfl
+      intro e _
+      rw [aeval_monomial, Finsupp.prod_fintype _ _ (by simp)]
+      rfl
+    have atMark : (substitute R p).coeff (tail m) = p.coeff m := by
+      rw [sum, coeff_sum, Finset.sum_eq_single_of_mem m (mem_support_iff.mpr hm)]
+      · rw [coeff_C_mul, (leading_exponent R m).1, mul_one]
+      · intro e he ne
+        rw [coeff_C_mul, (below e (mem_support_iff.mp he) ne).1, mul_zero]
+    have maximal (a) (ha : (substitute R p).coeff a ≠ 0) : a = tail m ∨ Before a (tail m) := by
+      rw [sum, coeff_sum] at ha
+      obtain ⟨e, he, occ⟩ := Finset.exists_ne_zero_of_sum_ne_zero ha
+      rw [coeff_C_mul] at occ
+      have h : (monomialIn R e).coeff a ≠ 0 := right_ne_zero_of_mul occ
+      by_cases eq : e = m
+      · subst e
+        exact (leading_exponent R m).2 a h
+      · exact .inr ((below e (mem_support_iff.mp he) eq).2 a h)
+    -- fld.symm.largest-marked-term.proof step 5
+    have conclude : substitute R p ≠ 0 := by
+      intro eq
+      rw [eq] at atMark
+      exact hm atMark.symm
+    exact ⟨m, hm, top, fun e he largest => unique e ⟨he, largest⟩, atMark, maximal, conclude⟩
+  -- fld.symm.largest-marked-term.proof step 5, no nontrivial relation.
+  refine ⟨result, algebraicIndependent_iff.mpr ?_⟩
+  intro p h
+  by_contra hp
+  obtain ⟨_, _, _, _, _, _, ne⟩ := result p hp
+  exact ne h
 
 end Arche.SymmetricLeading

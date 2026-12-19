@@ -3,7 +3,7 @@ kind: statement
 cluster: cat-order
 status: draft
 body: |-
-  **Theorem (what antisymmetry adds).** Let $\preccurlyeq$ be a preorder on objects $P$, and make $P$ into a category as in [[cat.order.thin]], with one arrow $(a, b) : a \to b$ whenever $a \preccurlyeq b$.
+  **Theorem (what antisymmetry adds).** Let $\preccurlyeq$ be a preorder on a collection $P$ of objects in any universe, and make $P$ into a category as in [[cat.order.thin]], with one arrow $(a, b) : a \to b$ whenever $a \preccurlyeq b$.
 
   1. An arrow $a \to b$ of this category has an inverse if and only if also $b \preccurlyeq a$.
   2. The following are equivalent.
@@ -11,7 +11,7 @@ body: |-
      - (b) Every arrow that has an inverse is an identity arrow.
      - (c) Isomorphic objects are equal.
 
-  So antisymmetry is a separate condition. The category exists without it, and it then says which arrows of that category are isomorphisms. As in [[cat.order.thin]], the objects need not form a set.
+  So antisymmetry is a separate condition. The category exists without it, and it then says which arrows of that category are isomorphisms. The size convention is that of [[cat.order.thin]]. The collection $P$ may lie in any universe of sets, and Smith's broader wording, which fixes no universe, is not claimed.
 source:
   path: library/sources/S.p060-063.preorder.json
   part: antisymmetry

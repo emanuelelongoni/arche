@@ -232,12 +232,22 @@ private theorem squareFactsOfEquiv (e : R ≃+* ZMod 4) : SquareFacts R := by
   have outside : (1 : R) ∉ P := by
     rw [mem, map_one]
     decide
+  -- ring.reduction.false-eisenstein-full-degree.witness, step 1: the complement of P.
+  have classify : ∀ t : ZMod 4, ¬ (t = 0 ∨ t = 2) ↔ t = 1 ∨ t = 3 := by decide
+  have prod11 : (1 : ZMod 4) * 1 = 1 := by decide
+  have prod13 : (1 : ZMod 4) * 3 = 3 := by decide
+  have prod31 : (3 : ZMod 4) * 1 = 3 := by decide
+  have prod33 : (3 : ZMod 4) * 3 = 1 := by decide
   have prime : P.IsPrime := by
     refine ⟨fun ht => outside (ht.symm ▸ (Submodule.mem_top : (1 : R) ∈ (⊤ : Ideal R))), ?_⟩
     intro x y
-    rw [mem, mem, mem, map_mul]
-    exact (by decide : ∀ a b : ZMod 4, a * b = 0 ∨ a * b = 2 →
-      (a = 0 ∨ a = 2) ∨ b = 0 ∨ b = 2) (e x) (e y)
+    contrapose
+    rw [not_or, mem, mem, mem, map_mul, classify, classify, classify]
+    rintro ⟨hx | hx, hy | hy⟩ <;> rw [hx, hy]
+    · exact .inl prod11
+    · exact .inr prod13
+    · exact .inr prod31
+    · exact .inl prod33
   have degreeF : f.natDegree = 4 := natDegree_X_pow 4
   have top : f.coeff 4 ∉ P := by rw [show f = X ^ 4 from rfl, coeff_X_pow_self]; exact outside
   have low (i : ℕ) (hi : i < 4) : f.coeff i ∈ P := by

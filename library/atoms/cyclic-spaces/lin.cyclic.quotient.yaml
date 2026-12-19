@@ -9,15 +9,18 @@ body: |-
   2. The map
      $$\varphi : K[x]/\operatorname{ann}(v) \to \langle v \rangle_T, \qquad \varphi(p + \operatorname{ann}(v)) = p(T)v,$$
      is well defined and is an isomorphism of $K$-vector spaces. Its inverse $\psi$ sends $w \in \langle v \rangle_T$ to the class of any polynomial $p$ with $p(T)v = w$.
-  3. For every polynomial $q$ and every class $c$ we have $\varphi(qc) = q(T)\varphi(c)$. In particular $\varphi(xc) = T\varphi(c)$.
+  3. For $q \in K[x]$ and $w \in \langle v \rangle_T$ put $q \cdot w = q(T)w$. This vector lies in $\langle v \rangle_T$ again, and with this product $\langle v \rangle_T$ is a $K[x]$-module, in which a constant $r \in K$ acts as the scalar $r$. The map $\varphi$ is an isomorphism of $K[x]$-modules. So for every polynomial $q$ and every class $c$,
+     $$\varphi(qc) = q \cdot \varphi(c) = q(T)\varphi(c), \qquad \varphi(xc) = T\varphi(c).$$
 
-  Part 3 says that $\varphi$ is an isomorphism of $K[x]$-modules when a polynomial $q$ acts on $\langle v \rangle_T$ as $q(T)$. Multiplication by $x$ on the quotient corresponds to $T$ on the cyclic subspace.
+  Multiplication by $x$ on the quotient corresponds to $T$ on the cyclic subspace. If $v = 0$, both modules are zero.
 source:
   path: library/sources/L.p338-341.cyclic.json
   part: quotient
 references:
 - L.p281-284.vector-annihilator
+- L.p277-280.operator-module
 - L.p338-341.cyclic
+- L.p342-345.module-map
 - L.p165-168.first-isomorphism
 requires:
 - atom: lin.cyclic.evaluation
@@ -38,3 +41,9 @@ requires:
 - atom: ring.residues.quotient
   capability: read
   reason: The classes in K[x]/ann(v) identify polynomials whose difference annihilates v.
+- atom: ring.content.polynomials
+  capability: read
+  reason: K[x] is the ring of formal polynomials, and K[x]/ann(v) is a quotient of it.
+- atom: mod.balance.linear
+  capability: read
+  reason: Part 3 speaks of modules over K[x] and of linear maps between them.

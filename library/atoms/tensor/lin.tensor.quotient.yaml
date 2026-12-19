@@ -13,7 +13,9 @@ body: |-
   $$(au + bu', v) - a(u, v) - b(u', v), \qquad (u, av + bv') - a(u, v) - b(u, v')$$
   with $u, u' \in U$, $v, v' \in V$ and $a, b \in K$. The *tensor product* of $U$ and $V$ over $K$ is the quotient space
   $$U \otimes V = \mathcal F / S .$$
-  Its vectors are the cosets $z + S$, with $(z + S) + (z' + S) = (z + z') + S$ and $r(z + S) = rz + S$. The coset of a pair is written
+  Its vectors are the cosets $z + S$, with $(z + S) + (z' + S) = (z + z') + S$ and $r(z + S) = rz + S$. The sum does not depend on the representatives, as for every quotient of an abelian group by a subgroup. Neither does the multiple. If $z + S = z' + S$, then $z - z' \in S$. A subspace is closed under scaling, so $rz - rz' = r(z - z') \in S$, and $rz + S = rz' + S$.
+
+  The coset of a pair is written
   $$u \otimes v = (u, v) + S$$
   and is called an *elementary tensor*.
 
@@ -38,8 +40,8 @@ requires:
   reason: S is the span of the two families of vectors.
 - atom: grp.cosets.quotient-group
   capability: read
-  reason: Read the cosets z + S and their addition. Here S is also closed under scaling, so scaling is computed
-    on representatives as well.
+  reason: Read the cosets z + S, the test for equal cosets by a difference, and the addition of cosets. The
+    scaling of cosets is checked in the text.
 - atom: lin.tensor.universal
   capability: read
   reason: Recognise the two identities for elementary tensors as bilinearity.
@@ -54,7 +56,10 @@ relations:
     scalars form a field and act on both factors from the same side.
 lean:
   path: lean/Arche/Lessons/Linear/Tensor.lean
-  declaration: Arche.Lessons.Linear.Tensor.tmul_bilinear
-  scope: The last paragraph only, that (u, v) ↦ u ⊗ v is bilinear, because each vector that spans S is zero in the
-    quotient. The same file defines relations, Tensor and tmul, which are the two families of vectors, the quotient
-    and the elementary tensor. Mathlib's TensorProduct is not used.
+  declaration: Arche.Lessons.Linear.Tensor.construction
+  scope: >-
+    The check that scaling of cosets does not depend on the representative, for the subspace S of the
+    construction, and the last paragraph, that (u, v) ↦ u ⊗ v is bilinear, because each vector that spans S is
+    zero in the quotient. The first is scaling_well_defined, for any subspace of any vector space, and the
+    second is tmul_bilinear. The same file defines relations, Tensor and tmul, which are the two families of
+    vectors, the quotient and the elementary tensor. Mathlib's TensorProduct is not used.

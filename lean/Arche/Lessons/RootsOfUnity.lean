@@ -4,7 +4,7 @@ set_option autoImplicit false
 
 namespace Arche.RootsOfUnity
 open Polynomial
-universe u v
+universe u v w
 
 variable {F : Type u} [Field F]
 
@@ -70,8 +70,22 @@ theorem separable_iff (n : ℕ) (hn : 1 ≤ n) (L : Type v) [Field L] [Algebra F
     List.TFAE [(n : F) ≠ 0, IsCoprime (X ^ n - 1 : F[X]) (derivative (X ^ n - 1)),
       ∀ (K : Type v) [Field K] [Algebra F K] (a : K),
         ¬ (X - C a) ^ 2 ∣ (X ^ n - 1 : F[X]).map (algebraMap F K),
-      ∀ a : L, ¬ (X - C a) ^ 2 ∣ (X ^ n - 1 : F[X]).map (algebraMap F L)] := by
-  refine ⟨nonzero_iff n hn, ?_⟩
+      ∀ a : L, ¬ (X - C a) ^ 2 ∣ (X ^ n - 1 : F[X]).map (algebraMap F L)] ∧
+    ((n : F) ≠ 0 → ∀ (K : Type w) [Field K] [Algebra F K] (a : K),
+      ¬ (X - C a) ^ 2 ∣ (X ^ n - 1 : F[X]).map (algebraMap F K)) ∧
+    ((n : F) ≠ 0 ↔ ∀ (K : Type (max u w)) [Field K] [Algebra F K] (a : K),
+      ¬ (X - C a) ^ 2 ∣ (X ^ n - 1 : F[X]).map (algebraMap F K)) := by
+  -- fld.unity.separable-iff.proof steps 1–2 work independently of L.
+  have forward (h : (n : F) ≠ 0) (K : Type w) [Field K] [Algebra F K] (a : K) :=
+    no_double _ K a (coprime n hn h)
+  refine ⟨nonzero_iff n hn, ?_, forward, fun h K _ _ a =>
+    no_double _ K a (coprime n hn h), ?_⟩
+  case refine_2 =>
+    -- fld.unity.separable-iff.proof step 4 needs K = F. A smaller universe
+    -- need not contain a copy of F, whereas max u w contains ULift F.
+    intro h hz
+    apply h (ULift.{w} F) 1
+    simpa using Polynomial.map_dvd (algebraMap F (ULift.{w} F)) (double_one n hn hz)
   tfae_have 1 → 2 := coprime n hn
   tfae_have 2 → 3 := by
     intro h K _ _ a
@@ -211,7 +225,40 @@ theorem not_always : ¬ ∀ (F : Type) [Field F] (n : ℕ), 1 ≤ n →
   intro h
   exact (witness 2 (AlgebraicClosure (ZMod 2))).2.2.2.2 (h (ZMod 2) 2 (by decide))
 
-/-- fld.unity.false-n-roots.witness, steps 1–3 and refutation of the universal claim. -/
+/-- fld.unity.false-n-roots.witness, step 4. Count the remaining roots after removing
+two factors at one. -/
+theorem repeated_bound (F : Type u) [Field F] (p n : ℕ) [CharP F p] (hp : p.Prime)
+    (hn : 1 ≤ n) (hd : p ∣ n) (K : Type v) [Field K] [Algebra F K] :
+    ((X ^ n - 1 : F[X]).rootSet K).ncard ≤ n - 1 ∧
+    ((X ^ n - 1 : F[X]).rootSet K).ncard < n := by
+  have hz := (CharP.cast_eq_zero_iff F p n).mpr hd
+  obtain ⟨g, fac⟩ := double_one n hn hz
+  have hf : (X ^ n - 1 : F[X]) ≠ 0 := (monic_X_pow_sub_one (Nat.ne_of_gt hn)).ne_zero
+  have hg : g ≠ 0 := by
+    intro h
+    exact hf (by rw [fac, h, mul_zero])
+  have deg : g.natDegree = n - 2 := by
+    have d := congrArg natDegree fac
+    have hx : (X - 1 : F[X]) ≠ 0 := by simpa using X_sub_C_ne_zero (1 : F)
+    rw [natDegree_mul (pow_ne_zero _ hx) hg,
+      natDegree_pow, ← C_1, natDegree_X_sub_C, natDegree_X_pow_sub_C] at d
+    omega
+  have other : (X ^ n - 1 : F[X]).rootSet K ⊆ insert 1 (g.rootSet K) := by
+    intro a ha
+    by_cases h : a = 1
+    · exact Or.inl h
+    right
+    rw [mem_rootSet_of_ne hg]
+    rw [mem_rootSet_of_ne hf, fac, map_mul, map_pow, map_sub, aeval_X, map_one] at ha
+    exact (mul_eq_zero.mp ha).resolve_left (pow_ne_zero _ (sub_ne_zero.mpr h))
+  have count := ncard_rootSet_le g K
+  rw [deg] at count
+  have bound := (Set.ncard_le_ncard other ((g.rootSet_finite K).insert 1)).trans
+    (Set.ncard_insert_le 1 (g.rootSet K))
+  have two := hp.two_le.trans (Nat.le_of_dvd hn hd)
+  omega
+
+/-- fld.unity.false-n-roots.witness, steps 1–4. -/
 theorem false_n_roots :
     (∀ (p : ℕ) [Fact p.Prime] (Ω : Type v) [Field Ω] [Algebra (ZMod p) Ω]
       [IsAlgClosure (ZMod p) Ω],
@@ -219,8 +266,12 @@ theorem false_n_roots :
       (X ^ p - 1 : (ZMod p)[X]) = (X - 1) ^ p ∧
       (X ^ p - 1 : (ZMod p)[X]).rootSet Ω = {1} ∧ 1 < p ∧
       ¬ ((X ^ p - 1 : (ZMod p)[X]).rootSet Ω).ncard = p) ∧
-    ¬ ∀ (F : Type) [Field F] (n : ℕ), 1 ≤ n →
-      ((X ^ n - 1 : F[X]).rootSet (AlgebraicClosure F)).ncard = n :=
-  ⟨fun p _ Ω _ _ _ => witness p Ω, not_always⟩
+    (¬ ∀ (F : Type) [Field F] (n : ℕ), 1 ≤ n →
+      ((X ^ n - 1 : F[X]).rootSet (AlgebraicClosure F)).ncard = n) ∧
+    (∀ (F : Type u) [Field F] (p n : ℕ) [CharP F p], p.Prime → 1 ≤ n → p ∣ n →
+      ∀ (K : Type v) [Field K] [Algebra F K],
+        ((X ^ n - 1 : F[X]).rootSet K).ncard ≤ n - 1 ∧
+        ((X ^ n - 1 : F[X]).rootSet K).ncard < n) :=
+  ⟨fun p _ Ω _ _ _ => witness p Ω, not_always, repeated_bound⟩
 
 end Arche.RootsOfUnity

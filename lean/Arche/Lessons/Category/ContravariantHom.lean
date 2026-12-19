@@ -96,6 +96,13 @@ def indexed : Cᵒᵖ ⥤ Type w where
     rw [opposite_rules.2.2 _ _ _ j k]
     exact congrArg TypeCat.ofHom (coded_comp B S e j k)
 
+/-- cat.yoneda.contravariant.proof step 5. Identity codes recover part 2. -/
+theorem coded_identity :
+    (∀ X Y : C, ∀ j : Y ⟶ X,
+       coded B (fun A => A ⟶ B) (fun _ => Equiv.refl _) j = precompose B j) ∧
+     indexed B (fun A => A ⟶ B) (fun _ => Equiv.refl _) = contravariant B :=
+  ⟨fun _ _ _ => rfl, rfl⟩
+
 /-- cat.yoneda.contravariant parts 1–3, from cat.yoneda.contravariant.proof steps 1–5. -/
 theorem contravariantHom :
     ((∀ X Y : C, ∀ (j : Y ⟶ X) (h : X ⟶ B), precompose B j h = j ≫ h) ∧
@@ -117,12 +124,15 @@ theorem contravariantHom :
      (∀ X : C, (indexed B S e).map (𝟙 (op X)) = 𝟙 _) ∧
      (∀ X Y Z : C, ∀ (j : Y ⟶ X) (k : Z ⟶ Y),
        (indexed B S e).map (j.op ≫ k.op) =
-         (indexed B S e).map j.op ≫ (indexed B S e).map k.op)) := by
+         (indexed B S e).map j.op ≫ (indexed B S e).map k.op)) ∧
+    ((∀ X Y : C, ∀ j : Y ⟶ X,
+       coded B (fun A => A ⟶ B) (fun _ => Equiv.refl _) j = precompose B j) ∧
+     indexed B (fun A => A ⟶ B) (fun _ => Equiv.refl _) = contravariant B) := by
   exact ⟨⟨fun _ _ _ _ => rfl, precompose_id B, fun _ _ _ => precompose_comp B⟩,
     ⟨fun _ => rfl, fun _ _ _ _ => rfl, fun X => (contravariant B).map_id (op X),
       fun _ _ _ j k => (contravariant B).map_comp j.op k.op⟩,
-    fun S e => ⟨fun _ _ _ _ => rfl, fun _ _ => coded_apply B S e, fun _ => rfl,
+    (fun S e => ⟨fun _ _ _ _ => rfl, fun _ _ => coded_apply B S e, fun _ => rfl,
       fun _ _ _ _ => rfl, fun X => (indexed B S e).map_id (op X),
-      fun _ _ _ j k => (indexed B S e).map_comp j.op k.op⟩⟩
+      fun _ _ _ j k => (indexed B S e).map_comp j.op k.op⟩), coded_identity B⟩
 
 end Arche.Lessons.Category.ContravariantHom

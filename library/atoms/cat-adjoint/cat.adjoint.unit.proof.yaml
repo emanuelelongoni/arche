@@ -1,0 +1,65 @@
+id: cat.adjoint.unit.proof
+kind: proof
+cluster: cat-adjoint
+status: draft
+body: |-
+  *Idea.* The arrow $F(c)$ of $\mathcal D$ can be written with an identity on either side, as $F(c) \circ 1_{FA}$ or as $1_{FA'} \circ F(c)$. Transposing the first form changes the second variable of $\varphi$ and leaves $G(F(c))$ on the left. Transposing the second form changes the first variable and leaves $c$ on the right. Both are the transpose of one arrow, so they agree.
+
+  Fix an arrow $c : A \to A'$ of $\mathcal C$. Then $F(c) : FA \to FA'$ is an arrow of $\mathcal D$.
+
+  *Step 1: the components have the right ends.* Put $B = FA$. The bijection becomes $\varphi_{A,FA} : \mathcal D(FA, FA) \to \mathcal C(A, GFA)$, and $1_{FA}$ is a member of its source. So $\eta_A = \varphi_{A,FA}(1_{FA})$ is an arrow $A \to GFA$ of $\mathcal C$. In the same way $\eta_{A'} = \varphi_{A',FA'}(1_{FA'})$ is an arrow $A' \to GFA'$.
+
+  *Step 2: a square in $\mathcal D$.* By the identity laws of $\mathcal D$,
+  $$F(c) \circ 1_{FA} = F(c) = 1_{FA'} \circ F(c) \quad\text{in } \mathcal D(FA, FA').$$
+
+  *Step 3: transpose the left side.* Use naturality in $B$ with $d = 1_{FA}$ and $h = F(c) : FA \to FA'$. It gives
+  $$\varphi_{A,FA'}(F(c) \circ 1_{FA}) = G(F(c)) \circ \varphi_{A,FA}(1_{FA}) = G(F(c)) \circ \eta_A.$$
+
+  *Step 4: transpose the right side.* This is the decisive step. The arrow $F(c)$ now stands on the other side of an identity, so it changes the first variable. Use naturality in $A$ for $c : A \to A'$ with $B = FA'$ and $d = 1_{FA'}$. It gives
+  $$\varphi_{A,FA'}(1_{FA'} \circ F(c)) = \varphi_{A',FA'}(1_{FA'}) \circ c = \eta_{A'} \circ c.$$
+  On the side of $\mathcal C$ the arrow $c$ itself appears, with neither functor applied to it.
+
+  *Step 5: compare.* By step 2 the function $\varphi_{A,FA'}$ is applied to the same arrow in steps 3 and 4. Hence
+  $$G(F(c)) \circ \eta_A = \eta_{A'} \circ c.$$
+  The identity functor sends $c$ to $c$, and $GF$ sends it to $G(F(c))$. So this is the naturality square for $c$. Since $c$ was arbitrary, $\eta : 1_{\mathcal C} \Rightarrow GF$ is a natural transformation. $\blacksquare$
+
+  *Where the hypotheses enter.* Each naturality condition is used once, at an identity arrow of $\mathcal D$: the one in $B$ in step 3 and the one in $A$ in step 4. The calculation treats $\varphi$ only as a family of functions and never applies an inverse of it. That $F$ and $G$ preserve identities and composites is needed only for $GF$ to be a functor, so that the conclusion makes sense. If $\mathcal C$ has no objects, there is no component and no square to check.
+source:
+  path: library/sources/S.p416-419.triangles.json
+  part: unit.proof
+proves: cat.adjoint.unit
+references:
+- S.p416-419.identity
+- S.p416-419.square
+requires:
+- atom: cat.adjoint.hom
+  capability: apply
+  reason: Use naturality in B at 1_FA in step 3 and naturality in A at 1_FA′ in step 4.
+- atom: cat.products.arrows
+  capability: apply
+  reason: The identity laws of D give the two forms of F(c) in step 2.
+- atom: cat.forget.functor
+  capability: apply
+  reason: F(c) goes from FA to FA′, which fixes the ends in steps 2 to 4, and GF is a functor in step 5.
+- atom: cat.bidual.transformation
+  capability: apply
+  reason: Recognise the equation of step 5, for all c, as naturality of the family η.
+steps:
+- id: component
+  output: η_A = φ(1_FA) is an arrow from A to GFA in C.
+- id: identities
+  output: F(c) ∘ 1_FA = 1_FA′ ∘ F(c) in D.
+- id: transpose-left
+  output: Naturality in B turns φ(F(c) ∘ 1_FA) into G(F(c)) ∘ η_A.
+  after:
+  - component
+- id: transpose-right
+  output: Naturality in A turns φ(1_FA′ ∘ F(c)) into η_A′ ∘ c.
+  after:
+  - component
+- id: square
+  output: G(F(c)) ∘ η_A = η_A′ ∘ c for every c, so η is a natural transformation from 1 to GF.
+  after:
+  - identities
+  - transpose-left
+  - transpose-right

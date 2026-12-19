@@ -1,0 +1,63 @@
+id: cat.complete.equaliser-of-products.proof
+kind: proof
+cluster: cat-complete
+status: draft
+body: |-
+  *Idea.* An arrow into $P$ is a choice of one leg for each index. The equations of a cone are equations between arrows into the objects $D_{t(e)}$. The product $Q$ collects them all in a single equation.
+
+  *Step 1: the two arrows.* The arrows $p_{t(e)} \colon P \to D_{t(e)}$, one for each edge, are a family of arrows from $P$ to the factors of $Q$. So exactly one $v \colon P \to Q$ has $q_e \circ v = p_{t(e)}$ for every $e$. The composites $D_e \circ p_{s(e)} \colon P \to D_{t(e)}$ are another such family. They give exactly one $w$. This is clause 1.
+
+  *Step 2: all equations in one.* Let $u \colon S \to P$ be an arrow, and put $c_j = p_j \circ u$. For every edge $e$,
+  $$q_e \circ (v \circ u) = p_{t(e)} \circ u = c_{t(e)}, \qquad q_e \circ (w \circ u) = D_e \circ p_{s(e)} \circ u = D_e \circ c_{s(e)} .$$
+  Two arrows into the product $Q$ are equal exactly when they agree after every projection $q_e$. So $v \circ u = w \circ u$ holds if and only if $c_{t(e)} = D_e \circ c_{s(e)}$ for every edge $e$. This says that the $c_j$ are the legs of a cone. So clause 2 holds, and this is the decisive step.
+
+  *Step 3: the legs of $L$ form a cone.* Let $\varepsilon \colon L \to P$ be an equaliser of $v$ and $w$. Then $v \circ \varepsilon = w \circ \varepsilon$. By step 2, for $u = \varepsilon$, the arrows $p_j \circ \varepsilon$ form a cone.
+
+  *Step 4: every cone factors.* Let $(S, c_j)$ be a cone over $D$. The product $P$ gives an arrow $u \colon S \to P$ with $p_j \circ u = c_j$ for every $j$. By step 2, $v \circ u = w \circ u$. So $u$ factors through the equaliser: there is an $h \colon S \to L$ with $\varepsilon \circ h = u$. Then $(p_j \circ \varepsilon) \circ h = p_j \circ u = c_j$ for every $j$.
+
+  *Step 5: in only one way.* Let $h' \colon S \to L$ also satisfy $p_j \circ \varepsilon \circ h' = c_j$ for every $j$. Then $\varepsilon \circ h'$ and $u$ agree after every projection $p_j$, so $\varepsilon \circ h' = u$. Only one arrow has this property, because $\varepsilon$ is an equaliser. So $h' = h$. $\blacksquare$
+
+  *Where the hypotheses are used.* The uniqueness of arrows into $Q$ gives step 2, and the uniqueness of arrows into $P$ gives step 5. If there are no edges, step 2 says that both conditions always hold.
+source:
+  path: library/evidence/smith-complete.md
+references: []
+proves: cat.complete.equaliser-of-products
+annotations:
+  provenance:
+  - 'Written by Archē for #514.'
+requires:
+- atom: cat.families.product
+  capability: apply
+  reason: Build arrows into P and Q and compare them by their projections.
+- atom: cat.pullback.equaliser
+  capability: apply
+  reason: Use the fork and the unique factor.
+- atom: cat.limits.cone
+  capability: apply
+  reason: Read the equations of a cone.
+- atom: cat.limits.limit
+  capability: apply
+  reason: Check existence and uniqueness of the mediating arrow.
+relations:
+- relation: generalises
+  target: cat.pullback.square.proof
+  reason: There the two equations of one corner are joined in one, with a product of two objects.
+steps:
+- id: arrows
+  output: The arrows v and w exist and are the only ones.
+- id: equations
+  output: An arrow into P equalises v and w exactly when its legs form a cone.
+  after:
+  - arrows
+- id: cone
+  output: The legs of the equaliser form a cone.
+  after:
+  - equations
+- id: factor
+  output: Every cone gives an arrow into P, and this factors through the equaliser.
+  after:
+  - equations
+- id: unique
+  output: The factor is determined, by P and then by the equaliser.
+  after:
+  - factor

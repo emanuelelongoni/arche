@@ -1,0 +1,45 @@
+id: cat.complete.complete
+kind: definition
+cluster: cat-complete
+status: draft
+body: |-
+  **Definition (small diagram, complete category).** Fix a universe of sets. As in [[cat.families.small]], a collection *is a set* if it is a member of this universe, or in bijection with one.
+
+  - A diagram ([[cat.limits.diagram]]) is *small* if its indices form a set and all its edges together form a set.
+  - A category *has all small limits*, or is *complete*, if every small diagram in it has a limit ([[cat.limits.limit]]).
+
+  *Small is a condition on the shape only.* Nothing is asked of the objects and arrows that the diagram puts on the indices and edges, and nothing of the size of the limit. A small diagram may have infinitely many indices, for example one for each real number.
+
+  *Finite diagrams are small.* So a complete category is finitely complete ([[cat.complete.finitely-complete]]). The converse fails: the finite sets have all finite limits and not all small ones.
+
+  *Why the size is limited.* Without a bound the notion would be nearly empty. Take the family that gives the set $\lbrace 0, 1 \rbrace$ to every ordinal number of the universe. It is a diagram without edges in the category of sets, and it has no limit there, because a product would have to have too many elements ([[cat.families.size-limit]]). So the category of sets would not count as complete.
+
+  *The universe matters.* The same category can be complete for one universe and not for a larger one, since more diagrams are then small.
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.complete.finitely-complete
+- cat.families.size-limit
+- cat.families.small
+- cat.limits.diagram
+- cat.limits.limit
+annotations:
+  provenance:
+  - 'Written by Archē for #514.'
+requires:
+- atom: cat.limits.diagram
+  capability: read
+  reason: Smallness is a condition on indices and edges.
+- atom: cat.limits.limit
+  capability: read
+  reason: The condition is that limits exist.
+- atom: cat.families.small
+  capability: read
+  reason: It fixes what is meant by a set of indices.
+- atom: cat.families.size-limit
+  capability: read
+  reason: It shows a family of sets that is too large to have a product.
+relations:
+- relation: generalises
+  target: cat.families.small
+  reason: Small products are the limits of the small diagrams without edges.

@@ -1,0 +1,34 @@
+id: cat.complete.small-limits
+kind: statement
+cluster: cat-complete
+status: draft
+body: |-
+  **Theorem (all small limits from products and equalisers).** A category is complete ([[cat.complete.complete]]) if and only if it has all small products ([[cat.families.small]]) and an equaliser of any two parallel arrows.
+
+  So completeness can be checked in two steps: multiply a family of objects that is indexed by a set, and equalise two arrows.
+
+  *The size has to be the same on both sides.* If products exist only for families with at most as many members as there are natural numbers, the proof gives limits of the diagrams with at most that many indices and edges, and no more.
+
+  *The empty family.* It is a small family, so small products include a terminal object.
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.complete.complete
+- cat.families.small
+annotations:
+  provenance:
+  - 'Written by Archē for #514.'
+requires:
+- atom: cat.complete.complete
+  capability: read
+  reason: The theorem characterises complete categories.
+- atom: cat.families.small
+  capability: read
+  reason: One of the two conditions is to have all small products.
+- atom: cat.equalisers.all
+  capability: read
+  reason: The other condition is to have all equalisers.
+relations:
+- relation: generalises
+  target: cat.complete.finite-limits
+  reason: The same construction, for finite diagrams and for small ones.

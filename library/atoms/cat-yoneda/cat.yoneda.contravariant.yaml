@@ -1,0 +1,49 @@
+id: cat.yoneda.contravariant
+kind: statement
+cluster: cat-yoneda
+status: draft
+body: |-
+  **Theorem (the contravariant hom-functor).** Let $C$ be a locally small category, as in [[cat.yoneda.level]]. So the arrows from $X$ to $Y$ form a set $C(X, Y)$, which is an object of $\mathbf{Set}$. Fix an object $B$ of $C$. For an arrow $j : Y \to X$ of $C$, let
+  $$C(j, B) : C(X, B) \to C(Y, B), \qquad h \mapsto h \circ j.$$
+
+  1. *Contravariant on $C$.* The map $C(j, B)$ is a function in the direction opposite to $j$. For every object $X$, and for all arrows $j : Y \to X$ and $k : Z \to Y$,
+     $$C(1_X, B) = 1_{C(X, B)}, \qquad C(j \circ k, B) = C(k, B) \circ C(j, B).$$
+     So $X \mapsto C(X, B)$ and $j \mapsto C(j, B)$ define a contravariant functor $C(-, B)$ from $C$ to $\mathbf{Set}$.
+  2. *Covariant on $C^{op}$.* As in [[cat.square.opposite]], write $j^\star : X \to Y$ for the arrow $j : Y \to X$ regarded as an arrow of $C^{op}$. Then $X \mapsto C(X, B)$ and $j^\star \mapsto C(j, B)$ define a covariant functor from $C^{op}$ to $\mathbf{Set}$.
+  3. *Arrows indexed by sets.* Let $C$ now be any category with an object $B$. Suppose that for every object $X$ there are a set $S_X$ and a bijection $e_X$ from the arrows $X \to B$ to $S_X$. For $j : Y \to X$ let
+     $$T_j : S_X \to S_Y, \qquad s \mapsto e_Y\bigl(e_X^{-1}(s) \circ j\bigr).$$
+     Then $T_j(e_X(h)) = e_Y(h \circ j)$ for every $h : X \to B$, and $X \mapsto S_X$, $j^\star \mapsto T_j$ define a covariant functor from $C^{op}$ to $\mathbf{Set}$.
+
+  In parts 1 and 2 the members of $C(X, B)$ are the arrows themselves. Part 3 covers the wider reading of local smallness, in which a set only indexes the arrows.
+source:
+  path: library/sources/S.p294-297.post.json
+  part: contravariant
+references:
+- S.p294-297.notation
+- S.p294-297.pre
+- S.p294-297.pre-opposite
+- S.p262-265.contravariant
+requires:
+- atom: cat.yoneda.level
+  capability: read
+  reason: Local smallness makes each C(X, B) a set, hence an object of Set.
+- atom: cat.products.arrows
+  capability: read
+  reason: Form h ∘ j with j applied first, and read Set as the category of sets and functions.
+- atom: cat.forget.functor
+  capability: read
+  reason: Parts 2 and 3 claim the identity and composition laws of a covariant functor.
+- atom: cat.bidual.variance-note
+  capability: read
+  reason: A contravariant functor reverses arrows and the order of a composite.
+- atom: cat.square.opposite
+  capability: read
+  reason: Take the objects, starred arrows and composites of the opposite category from this definition.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: In part 3 each set indexes the arrows through a bijection, whose inverse appears in the formula.
+relations:
+- relation: contrasts-with
+  target: cat.yoneda.hom
+  reason: There the source is fixed and an arrow is applied after h, which keeps its direction. Here the target
+    is fixed and the arrow is applied before h, which reverses it.

@@ -109,3 +109,12 @@ steps:
   after:
   - first-count
   - return
+lean:
+  path: lean/Arche/Lessons/Free/SchreierLemma.lean
+  declaration: Arche.Lessons.Free.SchreierLemma.schreier_lemma
+  scope: The whole proof, as a composition. Step 1 is inverse_transversal and leftRep_of_mem. Step 2 is
+    delta_mem and pass. Step 3 is telescope, by recursion from the right end of the word, then word_mem
+    and translates_cover. Steps 4 and 5 are left_transversal_generators, for any set that contains 1 and
+    one element of each left coset, with the bound 2kn and left_transversal_card for the index. Step 6 is
+    delta_eq_gamma, gamma_inverse_letter and the haves both and positive. Step 7 is the have count and
+    exists_right. The cases H = G and S empty are whole_group and empty_generators.

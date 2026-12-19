@@ -16,6 +16,7 @@ import Arche.Lessons.Category.ContravariantHom
 import Arche.Lessons.Category.Cues
 import Arche.Lessons.Category.Evaluation
 import Arche.Lessons.Category.EvaluationBoundary
+import Arche.Lessons.Category.FamilyProducts
 import Arche.Lessons.Category.Ferry
 import Arche.Lessons.Category.Forget
 import Arche.Lessons.Category.Forks

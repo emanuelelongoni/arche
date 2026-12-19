@@ -123,7 +123,7 @@ Check current claims and the work ledger before taking any key.
 | M065/B.p142-145/survey/source | Complete the presentations and algorithmic caveat, trace all exercises and begin the symbol glossary. |
 | M065/B.p146-149/survey/source | Complete the symbol glossary and classify the bibliography after inspection. |
 | M065/B.p150-153/survey/source | Check the index against locators. Record navigation-only matter separately. |
-| M065/B.x6.1/cylinder/deformation | Next independent unit. Supply inverses and explicit homotopies for both end inclusions and the projection. |
+| M065/B.x6.1/cylinder/deformation | Draft solution in [the cylinder atoms](../atoms/top-homotopy/x.top.homotopy.cylinder.solution.yaml), with inverses, explicit homotopies and a Lean certificate. Obtain an independent mathematics reading. |
 | M065/B.x6.2/circle/surjectivity | Use the strict closeness bound and prove surjectivity. |
 | M065/B.x6.3/projective/wedge | Keep all three demands. Compute the plane group, compute the wedge group and settle the retraction question for the product. |
 | M065/B.x6.4/commutativity/two-clocks | Draft solution here. The sphere transfer uses the stated shift. Obtain independent mathematics and teaching readings on the submitted revision. |

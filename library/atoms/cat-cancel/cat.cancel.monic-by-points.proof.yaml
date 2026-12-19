@@ -1,0 +1,51 @@
+id: cat.cancel.monic-by-points.proof
+kind: proof
+cluster: cat-cancel
+status: draft
+body: |-
+  *Idea.* If two elements of $A$ collide under $f$, name each of them by an arrow from the one-point object. The two arrows are different, and $f$ cannot tell them apart.
+
+  *Step 1: injective arrows are monic.* This is clause 1 of [[cat.cancel.by-underlying-function]].
+
+  *Step 2: monic arrows are injective.* Let $f \colon A \to B$ be monic, and let $a, a' \in |A|$ with $f(a) = f(a')$. Let $u \colon 1 \to A$ send $\ast$ to $a$, and let $v \colon 1 \to A$ send $\ast$ to $a'$. By hypothesis both are arrows. This is the decisive step. Now $f(u(\ast)) = f(v(\ast))$, and $\ast$ is the only element of $1$. So $f \circ u = f \circ v$. Cancel $f$ to get $u = v$. Hence $a = u(\ast) = v(\ast) = a'$.
+
+  *Step 3: the four categories.* For sets take any one-element set. Every function is an arrow. For orders and preorders take one element $\ast$ with $\ast \le \ast$. The only relation to preserve is $\ast \le \ast$, and $a \le a$ holds for every $a$ by reflexivity. So every function from $1$ is monotone. For spaces take one point, with the empty set and the whole space as open sets. The inverse image of any set is one of these two, so every function from $1$ is continuous.
+
+  *Step 4: groups.* A one-element set has only one group structure, and a homomorphism from it sends its identity element to the identity element. So if $A$ has more than one element, some function $|1| \to |A|$ is not a homomorphism. $\blacksquare$
+
+  *Where the hypothesis enters.* Only step 2 uses it. It says that the category has enough arrows to name the elements of every object.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.cancel.by-underlying-function
+proves: cat.cancel.monic-by-points
+annotations:
+  provenance:
+  - 'Written by Archē for #479.'
+requires:
+- atom: cat.cancel.by-underlying-function
+  capability: apply
+  reason: It gives the direction from injective to monic.
+- atom: cat.iso.category-of-functions
+  capability: apply
+  reason: Functions that are arrows are compared on elements.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Cancel f in step 2.
+- atom: grp.order.order-preserving-map
+  capability: apply
+  reason: Check that a function from one point is monotone.
+- atom: top.limits.continuity
+  capability: apply
+  reason: Check that a function from one point is continuous.
+steps:
+- id: forward
+  output: Injective arrows are monic.
+- id: collision
+  output: Two colliding elements give two arrows from 1 that f does not separate.
+- id: categories
+  output: In the four categories every function from one point is an arrow.
+  after:
+  - collision
+- id: groups
+  output: A homomorphism from a one-element group reaches only the identity element.

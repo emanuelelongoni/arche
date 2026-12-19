@@ -1,0 +1,24 @@
+id: cat.cancel.epic-not-surjective
+kind: refuted-claim
+cluster: cat-cancel
+status: draft
+body: |-
+  **False: "in every category whose arrows are functions, every epic arrow is surjective."**
+
+  *Why it is tempting.* It is true for sets ([[cat.cancel.surjective]]), where a function that misses an element of its target can be followed by two functions that differ only there.
+
+  *What is missing.* In another category those two functions may not be arrows. If the elements that are reached determine every arrow out of the target, then the arrow is epic although it misses something.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.cancel.surjective
+annotations:
+  provenance:
+  - 'Written by Archē for #479.'
+requires:
+- atom: cat.iso.category-of-functions
+  capability: read
+  reason: The claim is about categories whose arrows are functions.
+- atom: cat.cancel.epi
+  capability: read
+  reason: The claim says that epic arrows are surjective.

@@ -1,0 +1,51 @@
+id: cat.cancel.monic-not-injective.witness
+kind: witness
+cluster: cat-cancel
+status: draft
+body: |-
+  Take the divisible abelian groups as objects and all homomorphisms between them as arrows. An abelian group $D$ is divisible if for every $d$ in $D$ and every integer $n \ge 1$ there is $d'$ in $D$ with $n d' = d$. Both $\mathbb{Q}$ and $\mathbb{Q}/\mathbb{Z}$ are divisible ([[grp.abelian.divisible-group]]). Let
+  $$\pi \colon \mathbb{Q} \to \mathbb{Q}/\mathbb{Z}, \qquad \pi(q) = q + \mathbb{Z} .$$
+
+  *Step 1: $\pi$ is not injective.* It sends both $0$ and $1$ to zero.
+
+  *Step 2: a test pair differs by integers.* Let $D$ be divisible and let $u, v \colon D \to \mathbb{Q}$ be homomorphisms with $\pi \circ u = \pi \circ v$. Put $w(d) = u(d) - v(d)$. This is a homomorphism from $D$ to $\mathbb{Q}$. Since $\pi(w(d)) = 0$, every value $w(d)$ is an integer.
+
+  *Step 3: divisibility leaves only zero.* This is the decisive step. Let $d$ be in $D$ and let $n \ge 1$. Choose $d'$ with $n d' = d$. Then $w(d) = n\, w(d')$, and $w(d')$ is an integer. So the integer $w(d)$ is a multiple of every $n \ge 1$. Taking $n = |w(d)| + 1$ shows that $w(d) = 0$. Hence $u = v$.
+
+  So $\pi$ is monic in this category and not injective. $\blacksquare$
+
+  *What went wrong with the kernel.* Among all abelian groups, the inclusion of $\ker \pi = \mathbb{Z}$ in $\mathbb{Q}$ and the zero homomorphism show that $\pi$ is not monic. But $\mathbb{Z}$ is not divisible, so these two arrows do not belong to the smaller category. Whether an arrow is monic depends on the category it is in.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- grp.abelian.divisible-group
+refutes: cat.cancel.monic-not-injective
+annotations:
+  provenance:
+  - 'Written by Archē for #479.'
+requires:
+- atom: grp.abelian.divisible-group
+  capability: apply
+  reason: Divide an element of D by n inside D, and use that ℚ and ℚ/ℤ are divisible.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Test π with all pairs of homomorphisms from a divisible group.
+- atom: cat.iso.category-of-functions
+  capability: apply
+  reason: The arrows of this category are functions.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The difference of two homomorphisms into an abelian group is a homomorphism.
+relations:
+- relation: contrasts-with
+  target: cat.cancel.monic-groups
+  reason: There the kernel of the homomorphism is an object of the category. Here it is not.
+steps:
+- id: not-injective
+  output: π sends 0 and 1 to zero.
+- id: integers
+  output: If π ∘ u = π ∘ v, all values of w = u − v are integers.
+- id: zero
+  output: By divisibility w(d) is a multiple of every n ≥ 1, so it is 0 and u = v.
+  after:
+  - integers

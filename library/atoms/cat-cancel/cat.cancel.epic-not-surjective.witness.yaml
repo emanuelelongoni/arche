@@ -1,0 +1,48 @@
+id: cat.cancel.epic-not-surjective.witness
+kind: witness
+cluster: cat-cancel
+status: draft
+body: |-
+  Take monoids as objects. As arrows take the monoid homomorphisms, the functions that respect products and send the neutral element to the neutral element. Let $P$ be the positive integers and $Q$ the positive rational numbers, both with multiplication. Let $i \colon P \to Q$ be the inclusion.
+
+  *Step 1: $i$ is not surjective.* It misses $\frac12$.
+
+  *Step 2: equal on integers gives equal on reciprocals.* This is the decisive step. Let $M$ be a monoid with neutral element $e$, and let $u, v \colon Q \to M$ be homomorphisms with $u \circ i = v \circ i$. So $u(n) = v(n)$ for every positive integer $n$. Now
+  $$u\bigl(\tfrac1n\bigr)\, u(n) = u(1) = e \qquad\text{and}\qquad v(n)\, v\bigl(\tfrac1n\bigr) = v(1) = e .$$
+  So $u(\frac1n)$ is a left inverse of the element $u(n) = v(n)$ of $M$, and $v(\frac1n)$ is a right inverse of the same element. In a monoid these are equal ([[grp.foundations.inverse-in-a-monoid-unique]]). Hence $u(\frac1n) = v(\frac1n)$.
+
+  *Step 3: equal everywhere.* Every element of $Q$ is $m \cdot \frac1n$ with positive integers $m$ and $n$. Then
+  $$u\bigl(m \cdot \tfrac1n\bigr) = u(m)\, u\bigl(\tfrac1n\bigr) = v(m)\, v\bigl(\tfrac1n\bigr) = v\bigl(m \cdot \tfrac1n\bigr) .$$
+  So $u = v$, and $i$ is epic. $\blacksquare$
+
+  *What happened.* A homomorphism out of $Q$ has no freedom at $\frac1n$, because its value there must undo its value at $n$. The monoid $M$ need not be commutative and need not have inverses for other elements.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- grp.foundations.inverse-in-a-monoid-unique
+refutes: cat.cancel.epic-not-surjective
+annotations:
+  provenance:
+  - 'Written by Archē for #479.'
+requires:
+- atom: cat.iso.category-of-functions
+  capability: apply
+  reason: The arrows of this category are functions.
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Test the inclusion with all pairs of homomorphisms out of Q.
+- atom: grp.foundations.monoid
+  capability: apply
+  reason: Use products and the neutral element in M.
+- atom: grp.foundations.inverse-in-a-monoid-unique
+  capability: apply
+  reason: A left inverse and a right inverse of one element of a monoid are equal.
+steps:
+- id: misses
+  output: 1/2 is not a positive integer.
+- id: reciprocals
+  output: u(1/n) and v(1/n) are a left and a right inverse of the same element, so they are equal.
+- id: all
+  output: Every positive rational is m · 1/n, so u = v.
+  after:
+  - reciprocals

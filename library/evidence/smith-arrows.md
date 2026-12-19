@@ -90,3 +90,36 @@ Where we differ from the book:
   objects is allowed and the usual rules exclude an empty domain.
 * A sentence can hold in one category while its dual fails there. We say this
   with an example.
+
+## Monics and epics in categories of functions
+
+Ticket #479.
+
+| Unit | PDF | Atoms |
+| --- | --- | --- |
+| `S.t12`, `S.t14` | 85, 86 | [Injective gives monic, surjective gives epic](../atoms/cat-cancel/cat.cancel.by-underlying-function.yaml), for [categories whose arrows are functions](../atoms/cat-iso/cat.iso.category-of-functions.yaml) |
+| `S.t13.pos` | 85 | [One point detects injectivity](../atoms/cat-cancel/cat.cancel.monic-by-points.yaml) |
+| `S.t5`, `S.t13.grp` | 34, 85 | [Monic homomorphisms of groups](../atoms/cat-cancel/cat.cancel.monic-groups.yaml) |
+| `S.t7` | 35 | [Subgroups are the images of homomorphisms](../atoms/homomorphisms/grp.homs.subgroups-are-images.yaml) |
+| `S.n2.6.injective-no-left-inverse` | 34 | [The integers in the reals](../atoms/cat-cancel/cat.cancel.integers-in-reals.yaml) |
+| `S.n8.1.not-always` | 86–87 | [Monic and not injective](../atoms/cat-cancel/cat.cancel.monic-not-injective.witness.yaml), [epic and not surjective](../atoms/cat-cancel/cat.cancel.epic-not-surjective.witness.yaml) |
+| `S.n9.1.discrete-to-chain`, `S.n9.2.balanced-examples` | 92, 95 | [Monic and epic without an inverse](../atoms/cat-cancel/cat.cancel.unbalanced-functions.yaml) |
+
+Where we differ from the book:
+
+* The book treats Set and Pos by a one-element object and says that the second
+  case works like the first. We state what such an object must satisfy, and add
+  preorders and spaces.
+* Its proof for groups uses two elements with the same image. Ours quotes that
+  a homomorphism with trivial kernel is injective. The two arrows from the
+  kernel are the same.
+* A footnote says that divisible groups have monic arrows that are not
+  injective, and gives no example. We prove it for the quotient of the
+  rationals by the integers.
+* For an epic arrow that is not surjective the book uses the natural numbers
+  inside the integers, with addition. That unit belongs to ticket #481. We use
+  the positive integers inside the positive rationals, with multiplication.
+
+*Fault in print.* PDF 86–87 promises an epic arrow that is not surjective
+"later in this chapter", in §9.2. The example is in the next chapter, in
+§9.1(3), PDF 93.

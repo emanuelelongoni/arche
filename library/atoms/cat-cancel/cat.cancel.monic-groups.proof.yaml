@@ -1,0 +1,55 @@
+id: cat.cancel.monic-groups.proof
+kind: proof
+cluster: cat-cancel
+status: draft
+body: |-
+  *Idea.* A homomorphism that is not injective kills more than the identity element. Everything it kills forms a group, the kernel $K$. On $K$, the homomorphism $f$ cannot distinguish "leave each element where it is" from "send everything to the identity".
+
+  Clause 1 is a case of clause 2, since the kernel of a homomorphism is a group. So let $K = \ker f$ be an object of the category.
+
+  *Step 1: injective homomorphisms are monic.* This is clause 1 of [[cat.cancel.by-underlying-function]].
+
+  *Step 2: two arrows from the kernel.* Let $f$ be monic. The set $K$ is a subgroup of $G$ ([[grp.homs.kernel-image-subgroups]]). Let $i \colon K \to G$ be its inclusion, and let $z \colon K \to G$ send every element to the identity element $e_G$. Both are homomorphisms, so both are arrows. For every $x$ in $K$,
+  $$f(i(x)) = f(x) = e_H = f(e_G) = f(z(x)) .$$
+  So $f \circ i = f \circ z$.
+
+  *Step 3: cancel.* Since $f$ is monic, $i = z$. So every $x$ in $K$ satisfies $x = i(x) = z(x) = e_G$, and $K = \{e_G\}$. A homomorphism with trivial kernel is injective ([[grp.homs.injective-iff-trivial-kernel]]).
+
+  *Abelian groups.* A subgroup of an abelian group is abelian, so the kernel is again one of the objects. $\blacksquare$
+
+  *Where the hypothesis enters.* Step 2 needs $K$ as the source of two arrows. If $K$ is not an object of the category, the test cannot be made there.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.cancel.by-underlying-function
+- grp.homs.kernel-image-subgroups
+- grp.homs.injective-iff-trivial-kernel
+proves: cat.cancel.monic-groups
+annotations:
+  provenance:
+  - 'Written by Archē for #479.'
+requires:
+- atom: cat.cancel.by-underlying-function
+  capability: apply
+  reason: It gives the direction from injective to monic.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Cancel f in f ∘ i = f ∘ z.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The kernel is a group, so it can be the source of arrows.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: A trivial kernel gives injectivity.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The inclusion and the constant map are homomorphisms.
+steps:
+- id: forward
+  output: Injective homomorphisms are monic.
+- id: two-arrows
+  output: The inclusion of the kernel and the trivial homomorphism agree after f.
+- id: cancel
+  output: If f is monic they are equal, so the kernel is trivial and f is injective.
+  after:
+  - two-arrows

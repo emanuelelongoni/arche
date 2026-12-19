@@ -1,0 +1,42 @@
+id: cat.slices.coloured
+kind: example
+cluster: cat-slices
+status: draft
+body: |-
+  **Example (coloured sets as a slice).** Let $K$ be a finite set, and call its elements *colours*. Work in the category $\mathsf{FinSet}$ of finite sets ([[cat.examples.finite-sets]]).
+
+  *Objects.* An object of $\mathsf{FinSet}/K$ is a function $c \colon S \to K$ with $S$ finite. It gives each $s \in S$ the colour $c(s)$. So it is a finite set coloured with colours from $K$. A colour may be used many times or not at all.
+
+  *Arrows.* An arrow from $c \colon S \to K$ to $d \colon T \to K$ is given by a function $j \colon S \to T$ with $d \circ j = c$, that is,
+  $$d(j(s)) = c(s) \qquad \text{for every } s \in S .$$
+  In words, $j$ sends each element to an element of the same colour. The identity keeps colours, and if two functions keep colours, so does their composite. This is what [[cat.slices.slice-laws]] says here. So $\mathsf{FinSet}/K$ is the category of finite sets coloured by $K$ and colour-preserving functions.
+
+  *A small case.* Let $K = \lbrace \text{red}, \text{blue} \rbrace$. Let $S = \lbrace 1, 2, 3 \rbrace$ with $1, 2$ red and $3$ blue, and let $T = \lbrace p, q, r, s \rbrace$ with $p$ red and $q, r, s$ blue. A colour-preserving function $S \to T$ must send $1$ and $2$ to $p$, and it can send $3$ to $q$, $r$ or $s$. So there are $3$ of them among the $4^3 = 64$ functions $S \to T$. In the other direction $p$ goes to $1$ or $2$, and $q, r, s$ go to $3$. So there are $2$.
+
+  *Ends matter.* Colour $S$ a second time, now with $1, 2, 3$ all red. The identity function of $S$ is colour-preserving for either colouring. Yet the two coloured sets are different objects, and they have different identity arrows ([[cat.slices.bare-triangles.witness]]).
+
+  *Other sizes.* The same description holds for the slice of the category of all sets over any set $K$. If $K$ is empty, the only object is the empty function $\varnothing \to \varnothing$.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.examples.finite-sets
+- cat.slices.bare-triangles.witness
+- cat.slices.slice-laws
+annotations:
+  provenance:
+  - 'Written by Archē for #485.'
+requires:
+- atom: cat.slices.slice-laws
+  capability: apply
+  reason: It says what the arrows, identities and composites of the slice are.
+- atom: cat.examples.finite-sets
+  capability: read
+  reason: The slice is taken in this category.
+relations:
+- relation: example-of
+  target: cat.square.slice
+  reason: The base object is a set of colours.
+- relation: illuminates
+  target: grp.actions.colouring-action
+  reason: There the set is fixed and a group moves its colourings. Here the set may change and the colours of its
+    elements are kept.

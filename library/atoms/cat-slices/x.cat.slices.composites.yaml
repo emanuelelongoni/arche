@@ -1,0 +1,26 @@
+id: x.cat.slices.composites
+kind: problem
+cluster: cat-slices
+status: draft
+body: |-
+  Let $C$ be a category and $X$ an object of $C$.
+
+  (a) In the slice $C/X$ an arrow from $f \colon A \to X$ to $g \colon B \to X$ is a whole triangle $(f, j, g)$ with $j \colon A \to B$ and $g \circ j = f$. What is the identity arrow of the object $f$? What is the composite of $(f, j, g)$ with a second triangle $(g, k, h)$? Show that your answers are triangles of the right kind, and that the laws of a category hold.
+
+  (b) Do the same for the coslice $X/C$. Its objects are the arrows $f \colon X \to A$, and an arrow from $f$ to $g \colon X \to B$ is a triple $(f, j, g)$ with $j \colon A \to B$ and $j \circ f = g$.
+
+  (c) In the arrow category $C^{\to}$ the objects are all arrows of $C$. An arrow from $f \colon X \to Y$ to $g \colon W \to Z$ is a commuting square, given by $j \colon X \to W$ and $k \colon Y \to Z$ with $k \circ f = g \circ j$. How are two commuting squares composed, and what is the identity of $f$? Show that the composite square commutes and that the laws hold.
+source:
+  path: library/evidence/smith-slices.md
+references: []
+task:
+  level: 1
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #485.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The task is to find identities and composites and to check the laws of a category.

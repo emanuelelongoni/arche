@@ -1,0 +1,53 @@
+id: cat.slices.pointed.proof
+kind: proof
+cluster: cat-slices
+status: draft
+body: |-
+  *Idea.* A function out of a one-element set is the choice of one value. An equation between two such functions is an equation between their values.
+
+  *Step 1: objects.* For every set $S$ and every $a \in S$ there is exactly one function $1 \to S$ with value $a$ ([[cat.internal.point]]). So $e \mapsto (S, e(\star))$ is a one-to-one matching between the functions $1 \to S$ and the pointed sets with first entry $S$. Its inverse sends $(S, a)$ to the function with value $a$. If $S$ is empty, there is nothing on either side.
+
+  *Step 2: arrows.* Let $e \colon 1 \to S$ and $d \colon 1 \to T$ have the values $a$ and $b$, and let $j \colon S \to T$ be a function. The functions $j \circ e$ and $d$ have the same source, and $\star$ is its only element. So
+  $$j \circ e = d \quad \text{if and only if} \quad j(a) = b .$$
+  This is the decisive step. The left side says that $j$ is the connecting arrow of a triangle from $e$ to $d$. The right side says that $j$ is a pointed map from $(S, a)$ to $(T, b)$.
+
+  *Step 3: functors.* In the coslice the identity has the connecting arrow $1_S$, and a composite has the composite of the connecting arrows. In $\mathsf{Set}_\star$ identities and composites are those of functions. So both assignments preserve them. By steps 1 and 2 they undo each other on objects and on arrows. This proves parts 1 and 2.
+
+  *Step 4: spaces.* Every function $e \colon 1 \to S$ into a space is continuous, because the preimage of an open set is $\varnothing$ or $1$, and both are open. So step 1 holds for spaces and continuous functions. In step 2 take $j$ continuous on both sides. Step 3 does not change. $\blacksquare$
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.internal.point
+proves: cat.slices.pointed
+annotations:
+  provenance:
+  - 'Written by Archē for #485.'
+requires:
+- atom: cat.internal.point
+  capability: apply
+  reason: An element is the value of exactly one function from the singleton.
+- atom: cat.slices.slice-laws
+  capability: apply
+  reason: Identities and composites in the coslice are those of the connecting arrows.
+- atom: cat.examples.pointed-sets
+  capability: apply
+  reason: Identities and composites of pointed maps are those of functions.
+- atom: cat.forget.functor
+  capability: read
+  reason: Step 3 checks its conditions.
+steps:
+- id: objects
+  output: Functions from the singleton match chosen elements.
+- id: arrows
+  output: The triangle equation says that the chosen element goes to the chosen element.
+  after:
+  - objects
+- id: functors
+  output: Both assignments preserve identities and composites and undo each other.
+  after:
+  - objects
+  - arrows
+- id: spaces
+  output: Functions out of the one-point space are continuous, so the argument holds for spaces.
+  after:
+  - functors

@@ -1,0 +1,36 @@
+id: cat.slices.two-stages
+kind: example
+cluster: cat-slices
+status: draft
+body: |-
+  **Example (a set at two stages).** Take the arrow category $\mathsf{Set}^{\to}$ ([[cat.slices.arrow-category]]). One of its objects is a function $u \colon X_0 \to X_1$. We can read it as *one* set that changes. Its elements at stage 0 form $X_0$, and its elements at stage 1 form $X_1$. The function $u$ says what becomes of each element when the stage changes.
+
+  *What can happen.* Every element of stage 0 becomes an element of stage 1, because $u$ is defined on all of $X_0$. Two elements may become the same, if $u$ is not injective. New elements may appear, if $u$ is not surjective. No element can disappear.
+
+  *Maps.* Let $v \colon Y_0 \to Y_1$ be a second such set. An arrow from $u$ to $v$ is a pair of functions $j \colon X_0 \to Y_0$ and $k \colon X_1 \to Y_1$, one for each stage, with
+  $$k(u(x)) = v(j(x)) \qquad \text{for every } x \in X_0 .$$
+  So it makes no difference whether an element first changes stage and is then mapped, or is first mapped and then changes stage.
+
+  *A small case.* Two firms $a$ and $b$ merge into a firm $p$, and a firm $q$ is founded. So $X_0 = \lbrace a, b \rbrace$, $X_1 = \lbrace p, q \rbrace$ and $u(a) = u(b) = p$. Let $Y_0 = \lbrace c \rbrace$, $Y_1 = \lbrace r, s \rbrace$ and $v(c) = r$.
+
+  - From $u$ to $v$ there are two maps. The function $j$ must be constant. The equation forces $k(p) = r$, and $k(q)$ is free.
+  - From $v$ to $u$ there are four maps. We may choose $j(c)$ to be $a$ or $b$. Either way the equation forces $k(r) = p$, and $k(s)$ is free.
+
+  The equation controls $k$ only on elements that come from stage 0.
+
+  *Two special kinds.* If $u$ is an identity function, the set does not change. If $X_0 = \varnothing$, all its elements appear at stage 1, and the equation asks nothing.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.slices.arrow-category
+annotations:
+  provenance:
+  - 'Written by Archē for #485.'
+requires:
+- atom: cat.slices.arrow-category
+  capability: apply
+  reason: The example reads its objects and squares for the category of sets.
+relations:
+- relation: illuminates
+  target: cat.receipts.square
+  reason: That definition is read here as a set at two stages.

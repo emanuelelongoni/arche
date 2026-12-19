@@ -1,0 +1,38 @@
+id: x.cat.slices.composites.solution
+kind: solution
+cluster: cat-slices
+status: draft
+body: |-
+  In each part the new arrows are composed by composing their connecting arrows. What must be checked is that the required equation survives.
+
+  (a) The identity of $f$ is $(f, 1_A, f)$, because $f \circ 1_A = f$. The composite is $(f, k \circ j, h)$. It is a triangle from $f$ to $h$, since $g \circ j = f$ and $h \circ k = g$ give
+  $$h \circ (k \circ j) = (h \circ k) \circ j = g \circ j = f .$$
+  For the laws compare triples. Both sides of a law have the same first and last entries. The middle entries are equal, because $l \circ (k \circ j) = (l \circ k) \circ j$, $j \circ 1_A = j$ and $1_B \circ j = j$ in $C$.
+
+  (b) The rules are the same. The identity is a triangle because $1_A \circ f = f$. From $j \circ f = g$ and $k \circ g = h$ we get
+  $$(k \circ j) \circ f = k \circ (j \circ f) = k \circ g = h .$$
+  The laws follow as in (a). All that has changed is the side on which $f$ stands in the equation. This is the dual of (a), as [[cat.slices.slice-laws]] explains in its third part.
+
+  (c) Put the squares side by side, with $f$, $g$ and $h$ running downwards. The composite of $(j, k) \colon f \to g$ and $(j', k') \colon g \to h$ is $(j' \circ j, k' \circ k) \colon f \to h$. It commutes because
+  $$(k' \circ k) \circ f = k' \circ (k \circ f) = k' \circ (g \circ j) = (k' \circ g) \circ j = (h \circ j') \circ j = h \circ (j' \circ j) .$$
+  The middle side $g$ is used twice, once from each square, and does not occur in the result. The identity of $f$ is $(1_X, 1_Y)$, since $1_Y \circ f = f \circ 1_X$. Each law holds for the first entries and for the second entries, because it holds in $C$.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.slices.arrow-laws
+- cat.slices.slice-laws
+solves: x.cat.slices.composites
+annotations:
+  provenance:
+  - 'Written by Archē for #485.'
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Every step uses the associative law or an identity law of C.
+steps:
+- id: slice
+  output: Connecting arrows are composed, and the composite triangle commutes over X.
+- id: coslice
+  output: The same rules work under X.
+- id: squares
+  output: Two squares with a common side compose to a commuting square.

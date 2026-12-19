@@ -4,8 +4,9 @@ cluster: root-choices
 status: draft
 body: Complete the linear rule. Apply the evaluation formula to constants and to X. This gives σ
   on K, preserves 1 and sends a to b. Together with multiplication and additivity this makes T a
-  unital field map, hence injective. Any competitor agrees on the generator and on coefficients,
-  so agrees on every polynomial expression.
+  unital field map, hence injective. Now let g be any field map that extends σ and sends a to b.
+  Nothing more is assumed about g. Since g respects sums and products, it sends p(a) to p^σ(b)
+  for every polynomial p, as T does. Every element of K(a) is some p(a), so g = T.
 source:
   path: library/sources/F.p065-068.choices.json
   part: unique.proof
@@ -37,11 +38,14 @@ steps:
   after:
   - map
 - id: unique
-  output: The power basis forces agreement everywhere.
+  output: Every field map over σ with a sent to b obeys the substitution rule, so it equals T.
   after:
   - generator
 lean:
-  path: lean/Arche/Lessons/RootChoices.lean
-  declaration: Arche.RootChoices.extendOnce
-  scope: Construct a unital algebra map and prove injectivity, the evaluation rule for all polynomials
-    and uniqueness.
+  path: lean/Arche/Lessons/RootChoicesUnique.lean
+  declaration: Arche.RootChoices.extendUniquely
+  scope: A K-algebra map K(a) → L with a sent to b, its injectivity and its value at every p(a), and
+    uniqueness among all K-algebra maps with a sent to b. The K-algebra structure of L is σ, so these
+    are all the field maps that extend σ. Steps constants, map and generator are the construction in
+    extendOnce. Step unique is the lemma competitor, which derives the substitution rule for an arbitrary
+    competitor, followed by agreement on all polynomial expressions.

@@ -1,0 +1,50 @@
+id: fld.fixing.reverse.proof-relation
+kind: proof
+cluster: fixing
+status: draft
+proves: fld.fixing.reverse
+body: |-
+  *Idea.* Fix and H are tied together by one relation between inclusions. Once it is known in both directions, the two reversals follow from it and no element has to be looked at again.
+
+  Let $E/k$ be any extension, $K$ an intermediate field and $J$ a subgroup of $\operatorname{Aut}(E/k)$.
+
+  *Step 1: the relation.* We show
+  $$K \subseteq \operatorname{Fix}(J) \iff J \subseteq H(K) . \qquad (1)$$
+  Suppose $K \subseteq \operatorname{Fix}(J)$ and let $\sigma \in J$. Every $x \in K$ lies in $\operatorname{Fix}(J)$, so $\sigma(x) = x$. Hence $\sigma \in H(K)$. Conversely, suppose $J \subseteq H(K)$ and let $x \in K$. Every $\sigma \in J$ lies in $H(K)$, so $\sigma(x) = x$. Hence $x \in \operatorname{Fix}(J)$.
+
+  *Step 2: there and back.* Take $K = \operatorname{Fix}(J)$ in (1). The left side holds, so $J \subseteq H(\operatorname{Fix}(J))$. Take $J = H(K)$. The right side holds, so $K \subseteq \operatorname{Fix}(H(K))$.
+
+  *Step 3: Fix reverses inclusion.* Let $I \subseteq J$ be subgroups. By step 2, $I \subseteq J \subseteq H(\operatorname{Fix}(J))$. This is the right side of (1) for the field $\operatorname{Fix}(J)$ and the subgroup $I$. So the left side holds, $\operatorname{Fix}(J) \subseteq \operatorname{Fix}(I)$. This is the decisive move: the relation is read for a field and a subgroup that do not belong to each other.
+
+  *Step 4: H reverses inclusion.* Let $K \subseteq L$ be intermediate fields. By step 2, $K \subseteq L \subseteq \operatorname{Fix}(H(L))$. This is the left side of (1) for the field $K$ and the subgroup $H(L)$. So the right side holds, $H(L) \subseteq H(K)$. $\blacksquare$
+
+  *What is used.* Steps 2 to 4 use only (1) and the fact that inclusion is reflexive and transitive. So they apply to any two maps between ordered sets that satisfy such a relation. The other proof, [[fld.fixing.reverse.proof]], restricts the list of tests directly and does not need (1). Neither proof needs $E/k$ to be finite or Galois.
+source:
+  path: library/sources/F.p116-119.fixing.json
+  part: reverse.proof-relation
+references:
+- arche.fixing.order.relation
+- fld.fixing.reverse.proof
+requires:
+- atom: fld.fixing.notation
+  capability: apply
+  reason: Unfold membership in Fix(J) and in H(K) in step 1.
+steps:
+- id: relation
+  output: K ⊆ Fix(J) holds exactly when J ⊆ H(K), with each direction proved on elements.
+- id: round-trips
+  output: J ⊆ H(Fix(J)) and K ⊆ Fix(H(K)).
+  after:
+  - relation
+- id: subgroup
+  output: Fix(J) ⊆ Fix(I) for I ⊆ J.
+  after:
+  - round-trips
+- id: field
+  output: H(L) ⊆ H(K) for K ⊆ L.
+  after:
+  - round-trips
+lean:
+  path: lean/Arche/Lessons/FixingByRelation.lean
+  declaration: Arche.Lessons.FixingByRelation.reversal_from_relation
+  scope: PENDING

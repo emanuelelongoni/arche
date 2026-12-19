@@ -1,0 +1,72 @@
+id: mod.cone.homotopic-homology-abelian.proof
+kind: proof
+cluster: cone
+status: draft
+proves: mod.cone.homotopic-homology-abelian
+body: |-
+  *Idea.* The proof for modules evaluates the homotopy on a cycle and then passes to classes. Without elements, "on a cycle" means after composing with the kernel $k_L$, and "passing to classes" means composing with the cokernel $p_M$. The first kills one term of the homotopy and the second kills the other.
+
+  Two facts are used throughout. A kernel can be cancelled on the left: if $k_M f = k_M g$, then $f = g$. A cokernel can be cancelled on the right: if $f p_L = g p_L$, then $f = g$. Both are the uniqueness in the definitions of kernel and cokernel.
+
+  *Step 1: the map on cycles.* We have $d_M^i \alpha^i k_L = \alpha^{i+1} d_L^i k_L = 0$. So $\alpha^i k_L$ factors through the kernel of $d_M^i$ in exactly one way, $\alpha^i k_L = k_M Z^i(\alpha)$.
+
+  *Step 2: the map on cohomology.* The map $Z^i(\alpha)$ respects boundaries, $Z^i(\alpha)\, b_L = b_M \alpha^{i-1}$, because after composing with $k_M$ both sides agree:
+  $$k_M Z^i(\alpha)\, b_L = \alpha^i k_L b_L = \alpha^i d_L^{i-1} = d_M^{i-1} \alpha^{i-1} = k_M b_M \alpha^{i-1} .$$
+  Hence $p_M Z^i(\alpha)\, b_L = p_M b_M \alpha^{i-1} = 0$. So $p_M Z^i(\alpha)$ factors through the cokernel of $b_L$ in exactly one way, $p_M Z^i(\alpha) = H^i(\alpha)\, p_L$. This proves part 1. The construction for $\beta$ is the same.
+
+  *Step 3: restrict the homotopy to the kernel.* Compose the homotopy equation with $k_L$. Composition distributes over the sum and $d_L^i k_L = 0$, so
+  $$\beta^i k_L - \alpha^i k_L = d_M^{i-1} h^i k_L + h^{i+1} d_L^i k_L = d_M^{i-1} h^i k_L .$$
+
+  *Step 4: factor what is left through the incoming differential.* This is the decisive step. The left side is $k_M \bigl(Z^i(\beta) - Z^i(\alpha)\bigr)$ by step 1, and the right side is $k_M b_M h^i k_L$ because $d_M^{i-1} = k_M b_M$. Cancel $k_M$ to get
+  $$Z^i(\beta) - Z^i(\alpha) = b_M h^i k_L .$$
+  This proves part 2.
+
+  *Step 5: descend to cohomology.* Compose with $p_M$. Since $p_M b_M = 0$, we get $p_M Z^i(\beta) = p_M Z^i(\alpha)$, that is, $H^i(\beta)\, p_L = H^i(\alpha)\, p_L$ by step 2. Cancel $p_L$. So $H^i(\beta) = H^i(\alpha)$, which is part 3. $\blacksquare$
+
+  *Where the hypotheses enter.* Both commuting squares of $\alpha$ are used in steps 1 and 2 only, so that there are induced maps to compare. The homotopy is used only in step 3, in one degree. Of the category, the proof uses the addition of morphisms and the kernels and cokernels that occur, and nothing else.
+
+  *The quotient in the book.* Aluffi defines $H^i$ as the cokernel of the monomorphism $\operatorname{im} d_L^{i-1} \to Z^i(L)$. The definition here gives the same object. Write $b_L = m e$ with $e$ an epimorphism and $m$ a monomorphism. For a morphism $g$ out of $Z^i(L)$, $g m e = 0$ holds exactly when $g m = 0$, because $e$ can be cancelled on the right. So $b_L$ and $m$ have the same cokernels.
+
+  *The printed argument.* Aluffi argues with an element $\ell$ of $\ker d_L^i$, as [[mod.cone.homotopic-homology.proof]] does, and relies on his earlier remark that one may pretend that the objects are modules, at least if the category is small. The argument here needs neither elements nor smallness.
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: homotopic-homology-abelian.proof
+references:
+- A.p614-617.cohomology
+- A.p618-621.induced
+- A.p634-637.same.proof
+- mod.cone.homotopic-homology.proof
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compose morphisms and use associativity.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Subtract morphisms with the same source and target in steps 3 and 4.
+steps:
+- id: cycles
+  output: αⁱ k_L factors through k_M in exactly one way, by Zⁱ(α).
+- id: descend
+  output: Zⁱ(α) b_L = b_M αⁱ⁻¹, so p_M Zⁱ(α) factors through p_L in exactly one way, by Hⁱ(α).
+  after:
+  - cycles
+- id: restrict
+  output: βⁱ k_L − αⁱ k_L = dⁱ⁻¹ hⁱ k_L, because the term through Lⁱ⁺¹ vanishes on the kernel.
+- id: factor
+  output: Zⁱ(β) − Zⁱ(α) = b_M hⁱ k_L.
+  after:
+  - cycles
+  - restrict
+- id: cohomology
+  output: p_M kills the difference, so Hⁱ(α) = Hⁱ(β).
+  after:
+  - descend
+  - factor
+relations:
+- relation: generalises
+  target: mod.cone.homotopic-homology.proof
+  reason: The same four moves. Composing with the kernel replaces evaluation on a cycle, and composing with the cokernel replaces passing to classes.
+lean:
+  path: lean/Arche/Lessons/Category/HomotopicCohomology.lean
+  declaration: Arche.Lessons.Category.HomotopicCohomology.homotopic_cohomology
+  scope: PENDING

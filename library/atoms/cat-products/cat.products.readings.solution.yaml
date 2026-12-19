@@ -7,14 +7,28 @@ body: |-
   Set a = p₁ ∘ u and b = p₂ ∘ u. The arrow u satisfies the two equations
   by construction. The first hypothesis gives p₁ ∘ v = a and the second
   gives p₂ ∘ v = b. Thus v also satisfies them. By uniqueness at S we get u = v.
+
+  **The name for this.** An arrow p is monic if p ∘ u = p ∘ v always implies u = v.
+  Two arrows out of P are jointly monic if u = v follows as soon as both
+  composites agree. So the theorem says that the two projections of a product
+  are jointly monic. Neither projection alone need be monic. For the dial,
+  [[cat.products.left-alone.witness]] gives two different arrows with the same
+  left reading, and [[cat.products.right-alone.witness]] gives two with the same
+  right reading.
 source:
   path: library/sources/S.p132-135.q01.json
   part: solution
-references: [S.p132-135.q01.answer]
+references: [S.p132-135.q01.answer, cat.products.left-alone.witness, cat.products.right-alone.witness]
 requires:
 - atom: cat.products.binary
   capability: apply
   reason: The last step uses uniqueness for the two composites chosen from u.
+- atom: cat.products.left-alone.witness
+  capability: exhibit
+  reason: The left reading of the dial is not monic.
+- atom: cat.products.right-alone.witness
+  capability: exhibit
+  reason: The right reading of the dial is not monic.
 solves: cat.products.readings
 steps:
 - id: request
@@ -25,7 +39,10 @@ steps:
 - id: unique
   after: [request, rival]
   output: The mediating arrows are equal.
+- id: jointly-monic
+  after: [unique]
+  output: The pair of projections is jointly monic, and for the dial neither projection alone is monic.
 lean:
-  declaration: Arche.PairCodes.sameReadings
-  path: lean/Arche/Lessons/Category/PairCodes.lean
-  scope: Both projection equalities imply equality for any common source and any binary product.
+  declaration: Arche.Lessons.Category.JointlyMonic.projections_jointly_monic
+  path: lean/Arche/Lessons/Category/JointlyMonic.lean
+  scope: PENDING

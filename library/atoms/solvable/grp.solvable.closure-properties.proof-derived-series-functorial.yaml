@@ -9,7 +9,9 @@ body: |-
 
   Solvable means that the derived series reaches $1$, and $\operatorname{dl}$ is the first index at which it does. For a subgroup $H \le G$, the terms $H^{(i)}$ are computed inside the group $H$ and then regarded as subgroups of $G$.
 
-  *Fact (i): subgroups.* If $H \le G$ then $H^{(i)} \le G^{(i)}$ for every $i$. By induction on $i$. For $i = 0$ it is the hypothesis. If $H^{(i)} \le G^{(i)}$, then each commutator $[x,y]$ with $x, y \in H^{(i)}$ is a commutator of two elements of $G^{(i)}$, so it lies in the subgroup $G^{(i+1)}$; a subgroup that contains a generating set of $H^{(i+1)}$ contains $H^{(i+1)}$.
+  *Transport: a derived subgroup does not depend on the group around it.* Let $A \le H \le G$. Then $A'$ is the same subgroup of $G$ whether we compute it in $H$ or in $G$. Products and inverses in $H$ are those of $G$, so the commutators $[x,y]$ with $x, y \in A$ are the same elements, and they generate the same subgroup. In terms of the inclusion $\iota : H \to G$ this says $\iota(A') = \iota(A)'$. It is needed each time a term $H^{(i)}$, computed inside $H$, is regarded as a subgroup of $G$: for every $i$, the subgroup $H^{(i+1)}$ of $G$ is the derived subgroup of the subgroup $H^{(i)}$ of $G$.
+
+  *Fact (i): subgroups.* If $H \le K \le G$ then $H^{(i)} \le K^{(i)}$ for every $i$, as subgroups of $G$. In particular $H^{(i)} \le G^{(i)}$. By induction on $i$. For $i = 0$ it is the hypothesis. If $H^{(i)} \le K^{(i)}$, then each commutator $[x,y]$ with $x, y \in H^{(i)}$ is a commutator of two elements of $K^{(i)}$, so it lies in $K^{(i+1)}$. By transport these commutators generate $H^{(i+1)}$, so $H^{(i+1)} \le K^{(i+1)}$.
 
   *Fact (ii): homomorphic images.* If $f : G \to K$ is a homomorphism then $f(G^{(i)}) = f(G)^{(i)}$ for every $i$. Everything rests on one identity. Since $f$ respects products and inverses,
 
@@ -28,15 +30,15 @@ body: |-
 
   *Part 2.* Let $n = \operatorname{dl}(G)$. By (ii), $f(G)^{(n)} = f(G^{(n)}) = f(1) = 1$, so $f(G)$ is solvable and $\operatorname{dl}(f(G)) \le n$. For a quotient take $f$ to be the map $\pi : G \to G/N$, $g \mapsto gN$, whose image is $G/N$.
 
-  *Part 3.* Let $m = \operatorname{dl}(G/N)$ and $k = \operatorname{dl}(N)$. The idea is that the first $m$ steps of the derived series of $G$ reach $N$, and the next $k$ steps finish inside $N$.
+  *Part 3.* Let $m = \operatorname{dl}(G/N)$ and $k = \operatorname{dl}(N)$. The idea is that the first $m$ steps of the derived series of $G$ reach a subgroup of $N$, and the next $k$ steps finish inside $N$.
 
-  By the push, taken $m$ times as in (ii), $\pi(G^{(m)}) \le (G/N)^{(m)}$, which is the trivial subgroup, so $G^{(m)}$ lies in the kernel of $\pi$, which is $N$. The derived series of $G^{(m)}$ is $G^{(m)}, G^{(m+1)}, G^{(m+2)}, \dots$, because each term is by definition the derived subgroup of the one before; so $(G^{(m)})^{(k)} = G^{(m+k)}$. Applying (i) to the subgroup $G^{(m)}$ of $N$ gives
+  By the push, taken $m$ times as in (ii), $\pi(G^{(m)}) \le (G/N)^{(m)}$, which is the trivial subgroup, so $G^{(m)}$ lies in the kernel of $\pi$, which is $N$. The derived series of $G^{(m)}$ is $G^{(m)}, G^{(m+1)}, G^{(m+2)}, \dots$. Indeed, by induction on $j$, $(G^{(m)})^{(j)} = G^{(m+j)}$: for $j = 0$ both are $G^{(m)}$, and the next terms are the derived subgroups of these equal subgroups, by transport for the left side and by definition for the right side. So $(G^{(m)})^{(k)} = G^{(m+k)}$. Fact (i) for $G^{(m)} \le N \le G$ gives
 
   $$G^{(m+k)} = (G^{(m)})^{(k)} \le N^{(k)} = 1 .$$
 
   So $G$ is solvable and $\operatorname{dl}(G) \le m + k$. The equivalence in the summary is parts 1, 2 and 3 together, and the lower bound $\max(\operatorname{dl}(N), \operatorname{dl}(G/N)) \le \operatorname{dl}(G)$ is parts 1 and 2. $\blacksquare$
 
-  *Where each direction of (ii) is used.* Part 2 needs the lift, $f(G)^{(n)} \le f(G^{(n)})$: every commutator of the image has to come from $G$. Part 3 needs only the push, because it is enough that $\pi(G^{(m)})$ is trivial. Normality of $N$ serves to make $G/N$ a group and $\pi$ a homomorphism. No step uses that a group is finite. The cases $m = 0$, which means $N = G$, and $k = 0$, which means $N = 1$, are not exceptions.
+  *Where each direction of (ii) is used.* Part 2 needs the lift, $f(G)^{(n)} \le f(G^{(n)})$: every commutator of the image has to come from $G$. For the projection $\pi$, part 3 needs only the push, because it is enough that $\pi(G^{(m)})$ is trivial. The rest of part 3 takes place inside $G$. It uses transport, which is the identity $f(A') = f(A)'$ for an inclusion, in both directions. Normality of $N$ serves to make $G/N$ a group and $\pi$ a homomorphism. No step uses that a group is finite. The cases $m = 0$, which means $N = G$, and $k = 0$, which means $N = 1$, are not exceptions.
 source:
   path: lessons/groups/solvable/04-closure-properties.md
   first: 172
@@ -93,8 +95,12 @@ requires:
   capability: apply
   reason: Recognise that vanishing of the image of a derived subgroup puts it in the kernel of projection.
 steps:
+- id: transport
+  output: For A ≤ H ≤ G the derived subgroup of A computed in H is, as a subgroup of G, the one computed in G.
 - id: subgroup-series
-  output: The i-th derived subgroup of a subgroup H lies in that of G, for every i. This is fact (i).
+  output: If H ≤ K ≤ G, the i-th derived subgroup of H lies in that of K, for every i. This is fact (i).
+  after:
+  - transport
 - id: identity
   output: A homomorphism f carries the commutator [x, y] to [f(x), f(y)].
 - id: push
@@ -127,6 +133,8 @@ steps:
 - id: reindex
   output: The k-th derived subgroup of the m-th derived subgroup of G is the (m + k)-th derived subgroup of
     G.
+  after:
+  - transport
 - id: extension
   output: Part 3, with dl(G) ≤ dl(N) + dl(G/N).
   after:
@@ -146,7 +154,5 @@ lean:
     universe, quotients, extensions, the equivalence and both bounds on derived length. Solvable is written
     out as condition (a), some term of the derived series is trivial, and derivedLength is the least such
     index. The companion series_conventions checks the zeroth term, the commutators x y x⁻¹ y⁻¹ as generators
-    of the next one, and the minimality. Steps subgroup-series, identity, push, lift, image-series, into-kernel
-    and reindex are subgroup_series, image_commutator, push, lift, image_series with quotient_series, into_kernel
-    and reindex. Steps subgroups, images, extension and summary are the haves of those names. The two cases
+    PENDING335 Steps subgroups, images, extension and summary are the haves of those names. The two cases
     m = 0 and k = 0 are zero_cases. The equivalence of condition (a) with abelian series is not used or certified.

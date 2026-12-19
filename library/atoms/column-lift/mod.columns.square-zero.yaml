@@ -5,13 +5,11 @@ status: draft
 body: |-
   Let $M$ be a double complex with horizontal morphisms $h$ and vertical morphisms $v$, in a category with additive morphisms as in [[mod.columns.total-complex]].
 
-  1. Suppose that a direct sum $T^k$ of the diagonal $p + q = k$ is given for every $k \in \mathbb Z$, and let $D = h + v$ be the total differential. Then
+  Suppose that a direct sum $T^k$ of the diagonal $p + q = k$ is given for every $k \in \mathbb Z$, and let $D = h + v$ be the total differential. Then
   $$D^{k+1} D^k = 0 \qquad \text{for every } k \in \mathbb Z .$$
   So the total complex is indeed a complex.
 
-  2. Let the category be abelian, and suppose that each diagonal contains only finitely many objects that are not zero objects. Then every $T^k$ exists, so $M$ has a total complex. This applies if $M^{p,q}$ is a zero object whenever $p > 0$ or $q > 0$.
-
-  Part 1 needs no bound on $M$.
+  *Setting in the book.* Aluffi works in an abelian category with bounded arrays, such as those with $M^{p,q} = 0$ as soon as $p > 0$ or $q > 0$, and forms the sum of each diagonal there. Here the sums $T^k$ are part of the data, and nothing is claimed about their existence. Once they are given, no bound on $M$ is needed.
 source:
   path: library/sources/A.p688-691.claim-8-7.json
   part: square-zero
@@ -24,8 +22,7 @@ references:
 requires:
 - atom: mod.columns.total-complex
   capability: read
-  reason: It fixes the three laws of the array, the direct sum of a diagonal and the total differential, and says what is
-    used of an abelian category.
+  reason: It fixes the three laws of the array, the direct sum of a diagonal and the total differential.
 relations:
 - relation: generalises
   target: mod.columns.wire

@@ -13,6 +13,15 @@ body: |-
 source:
   path: library/evidence/roman-index-groups.md
 solves: x.grp.permutations.alternating-transitivity
+lean:
+  path: lean/Arche/Lessons/Permutations/AlternatingTransitivity.lean
+  declaration: Arche.Lessons.Permutations.AlternatingTransitivity.exact_transitivity
+  scope: >-
+    All three parts for every n ≥ 3, on the points of Fin n, which count from 0. KTransitive is the
+    definition on ordered lists of distinct points, with 1 ≤ k ≤ n. Parts 2 and 3 are stated twice, as the
+    failure of (n−1)- and of n-transitivity and as the absence of an even permutation that exchanges the
+    first two points and fixes the other points of the list. The first conjunct is (a) and the other two are
+    (b). The solution argues as the proof of the theorem does, in the lemmas carries_lists and forced.
 references:
 - grp.permutations.alternating-exact-transitivity
 requires:

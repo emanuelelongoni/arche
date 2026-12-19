@@ -25,6 +25,17 @@ body: |-
 source:
   path: library/evidence/roman-index-groups.md
 proves: grp.permutations.finitary-groups-in-the-symmetric-group
+lean:
+  path: lean/Arche/Lessons/Permutations/FinitaryInSymmetric.lean
+  declaration: Arche.Lessons.Permutations.FinitaryInSymmetric.finitary_groups
+  scope: >-
+    Both parts for every non-empty set, in any universe. Normality is in the group of all permutations, and
+    infinite index means that the set of left cosets is infinite. FSym(X) is defined by finite support and
+    FAlt(X) as the kernel of the sign on it. The sign is built here from restrictions to finite sets, and
+    mem_evenFinitary proves the cited description by an even number of transpositions. The lemma moved_conj
+    is step 1, and conj_swap, conj_list and evenFinitary_normal are step 2. Step 3 is exists_shift and step
+    4 is infinite_quotient. The closing remarks of the statement, on finite sets and on index 2, are the
+    separate lemmas finitary_eq_top and index_two.
 techniques:
 - atom: tech.conjugate-by-relabelling
   citation: Steps 1 and 2 read the conjugate of a permutation as the same permutation of renamed points.

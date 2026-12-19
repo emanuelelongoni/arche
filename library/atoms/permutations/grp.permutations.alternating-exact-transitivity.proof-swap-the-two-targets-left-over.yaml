@@ -19,6 +19,17 @@ body: |-
 source:
   path: library/evidence/roman-index-groups.md
 proves: grp.permutations.alternating-exact-transitivity
+lean:
+  path: lean/Arche/Lessons/Permutations/AlternatingTransitivity.lean
+  declaration: Arche.Lessons.Permutations.AlternatingTransitivity.exact_transitivity
+  scope: >-
+    All three parts for every n ≥ 3, on the points of Fin n, which count from 0. KTransitive is the
+    definition on ordered lists of distinct points, with 1 ≤ k ≤ n. Parts 2 and 3 are stated twice, as the
+    failure of (n−1)- and of n-transitivity and as the absence of an even permutation that exchanges the
+    first two points and fixes the other points of the list. The lemma carries_lists is part 1, with
+    two_left for the free points, the have extend for step 1 and the haves carries and changes for step 2.
+    The lemma forced shows that the permutation in parts 2 and 3 is the transposition of the first two
+    points, and no_even that it is odd.
 references: []
 requires:
 - atom: grp.permutations.sign

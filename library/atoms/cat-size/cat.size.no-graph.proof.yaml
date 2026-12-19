@@ -1,0 +1,51 @@
+id: cat.size.no-graph.proof
+kind: proof
+cluster: cat-size
+status: draft
+proves: cat.size.no-graph
+body: |-
+  *Idea.* The first entries of the pairs can be recovered from the pairs. So a set containing all the pairs would give a set containing all the first entries.
+
+  *Step 1: recover the first entries.* Let $B$ be a set with $(x, y) \in B$. By the definition of the pair, $\lbrace x \rbrace \in (x, y)$, so $\lbrace x \rbrace \in \bigcup B$. And $x \in \lbrace x \rbrace$, so
+  $$x \in \bigcup \bigcup B .$$
+  By the axiom of union, used twice, $\bigcup\bigcup B$ is a set.
+
+  *Step 2: rules on all sets.* Suppose that $B$ contains $(x, F(x))$ for every set $x$. By Step 1 the set $\bigcup\bigcup B$ contains every set. This contradicts [[cat.size.russell]], part 2. This proves part 1.
+
+  *Step 3: membership.* We have $x \in \lbrace x \rbrace$ for every set $x$. So among the pairs $(x, y)$ with $x \in y$ there are all the pairs $(x, \lbrace x \rbrace)$. By part 1 no set contains them all.
+
+  *Step 4: ordinals.* Suppose that $B$ contains $(\alpha, \alpha \cup \lbrace \alpha \rbrace)$ for every ordinal $\alpha$. By Step 1 and separation there is a set $\Omega$ whose elements are exactly the ordinals. We show that $\Omega$ is itself an ordinal.
+
+  - *Elements of ordinals are ordinals.* Let $\beta \in \alpha$ with $\alpha$ an ordinal. Then $\beta$ is transitive. If $\gamma \in \beta$, then $\gamma \in \alpha$ because $\alpha$ is transitive, and so $\gamma$ is transitive. Hence $\beta$ is an ordinal.
+  - So every element of an element of $\Omega$ is an element of $\Omega$, and $\Omega$ is transitive. All its elements are ordinals, and so they are transitive.
+
+  Thus $\Omega$ is an ordinal, and $\Omega \in \Omega$. This contradicts foundation.
+
+  *Step 5: inside a set.* Let $x \in A$. Both $\lbrace x \rbrace$ and $\lbrace x, \lbrace x \rbrace \rbrace$ are subsets of $A \cup \mathcal{P}(A)$. So $(x, \lbrace x \rbrace)$ is a subset of $\mathcal{P}(A \cup \mathcal{P}(A))$, and all these pairs are elements of the set $\mathcal{P}(\mathcal{P}(A \cup \mathcal{P}(A)))$. Separation picks them out. For $x, y \in A$ the pair $(x, y)$ is a subset of $\mathcal{P}(A)$, and separation picks out those with $x \in y$ from $\mathcal{P}(\mathcal{P}(A))$. $\blacksquare$
+
+  *Where it matters that the rule is defined on all sets.* Step 2 needs every set as a first entry. In Step 5 the first entries come from one set $A$, and nothing goes wrong.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.size.russell
+requires:
+- atom: cat.size.russell
+  capability: apply
+  reason: Steps 2 and 3 use that no set contains every set.
+steps:
+- id: entries
+  output: The first entry of every pair in B lies in the union of the union of B.
+- id: rules
+  after:
+  - entries
+  output: A set with a pair for every set would give a set of all sets.
+- id: membership
+  after:
+  - rules
+  output: The pairs (x, {x}) are among the pairs with x ∈ y.
+- id: ordinals
+  after:
+  - entries
+  output: The set of all ordinals would be an ordinal and an element of itself.
+- id: inside
+  output: For x in one set A the pairs lie in an iterated power set.

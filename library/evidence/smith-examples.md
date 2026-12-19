@@ -68,3 +68,36 @@ Where we differ from the book:
 * For entailment the book names reflexivity and transitivity as the reason. The
   proof here is the same, through the models of a sentence. That entailment is
   not a partial order is our addition.
+
+## Collections that are too large to be sets
+
+Ticket #489.
+
+* `S.n2.9.mega-category`, page 39. The question is set as a [problem](../atoms/cat-size/x.cat.size.all-groups.yaml) with a [solution](../atoms/cat-size/x.cat.size.all-groups.solution.yaml)
+* `S.n3.2.russell`, page 42. [Some sets do not form a set](../atoms/cat-size/cat.size.russell.yaml), with the [proof](../atoms/cat-size/cat.size.russell.proof.yaml)
+* `S.n4.1.arena`, pages 44 to 47. [What group theory takes for granted](../atoms/cat-size/cat.size.toolkit.yaml)
+* `S.n4.2.big-functions`, pages 48 and 50. [Functions and relations too big to have a graph](../atoms/cat-size/cat.size.no-graph.yaml), with the [proof](../atoms/cat-size/cat.size.no-graph.proof.yaml)
+* `S.n4.2.arbitrary-coding`, pages 48 to 50. [One function, many codes](../atoms/cat-size/cat.size.graph-codes.yaml), with the [proof](../atoms/cat-size/cat.size.graph-codes.proof.yaml), and [the argument that a graph represents a function](../atoms/cat-size/cat.size.graph-represents.yaml)
+* `S.n5.3.choice-groups`, page 59. [A monoid structure on every non-empty set](../atoms/foundations/grp.foundations.every-nonempty-set-a-monoid.yaml), with the [proof](../atoms/foundations/grp.foundations.every-nonempty-set-a-monoid.proof-first-factor-that-counts.yaml). The claim about groups was already held as [a theorem with proofs](../atoms/order/grp.order.every-set-a-group.yaml)
+* `S.n5.6.other-universe`, page 66. [Does the category of sets need set theory?](../atoms/cat-size/cat.size.other-settings.yaml)
+
+Where we differ from the book:
+
+* Russell's paradox is recalled in the book without an argument. The book adds
+  that the sets, the ordinals and the singletons form no set either. The first
+  and the last are parts of our theorem. The ordinals are treated inside the
+  proof about the successor function.
+* The book says that the pairs of a set and its singleton are as many as all the
+  sets, and so too many. We do not compare sizes. The union of the union of a
+  set of such pairs would contain every set.
+* The arguments that a function is not a set are the book's. The example of one
+  set that is the code of two functions is ours.
+* For the monoid the book chooses two elements, an identity and an absorbing
+  element, and treats a set with one element apart. Our product keeps the first
+  factor that is not the identity. It needs one chosen element, and a set
+  with one element needs no separate treatment.
+
+In print, page 59, note 6: the claim that making every set-sized collection a
+group is equivalent to the axiom of choice must leave out the empty set. The
+empty set carries no group structure, since a group has an identity element.
+The sentence before it, on monoids, does say non-empty.

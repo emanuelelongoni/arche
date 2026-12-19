@@ -1,0 +1,36 @@
+id: cat.size.russell.proof
+kind: proof
+cluster: cat-size
+status: draft
+proves: cat.size.russell
+body: |-
+  *Idea.* Ask the set in question about itself.
+
+  *Step 1: Russell's argument.* Suppose that $R$ is a set with $x \in R \iff x \notin x$ for every set $x$. Since $R$ is itself a set, we may take $x = R$. This gives
+  $$R \in R \iff R \notin R .$$
+  No statement is equivalent to its own negation. So there is no such $R$. This is the decisive step. It uses only that the condition is meant for *every* set, and so for $R$ as well.
+
+  *Step 2: every set misses one.* Let $A$ be a set. By separation $D_A = \lbrace x \in A : x \notin x \rbrace$ is a set. Suppose that $D_A \in A$. Then $D_A$ passes the first test for membership in $D_A$, and only the second is left:
+  $$D_A \in D_A \iff D_A \notin D_A .$$
+  This is impossible as before. So $D_A \notin A$. Hence no set $A$ contains every set.
+
+  *Step 3: singletons.* Suppose that a set $S$ contains every singleton. By the axiom of union there is a set $\bigcup S$ that consists of the elements of the elements of $S$. Let $x$ be any set. By pairing $\lbrace x \rbrace$ is a set. Then $x \in \lbrace x \rbrace$ and $\lbrace x \rbrace \in S$, so $x \in \bigcup S$. So $\bigcup S$ contains every set, against Step 2. $\blacksquare$
+
+  *The difference between Steps 1 and 2.* In Step 1 a condition on all sets is turned against itself. In Step 2 the condition is applied only inside $A$. Then $D_A$ is a harmless set, and the argument shows that it lies outside $A$.
+source:
+  path: library/evidence/smith-examples.md
+references: []
+requires: []
+relations:
+- relation: same-idea-as
+  target: x.grp.order.sets-families-multisets.17.solution
+  reason: Part (c) there uses the set of x with x ∉ φ(x) for a map φ. Here φ(x) is x itself.
+steps:
+- id: russell
+  output: Taking x = R makes a statement equivalent to its negation.
+- id: miss
+  output: Inside a set A the same test gives a set outside A.
+- id: singletons
+  after:
+  - miss
+  output: The union of a set of all singletons would contain every set.

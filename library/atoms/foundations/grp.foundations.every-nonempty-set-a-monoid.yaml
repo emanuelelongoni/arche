@@ -1,0 +1,27 @@
+id: grp.foundations.every-nonempty-set-a-monoid
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (every non-empty set carries a monoid structure).** Let $X$ be a non-empty set and let $e \in X$. Put
+  $$x \ast y = \begin{cases} y & \text{if } x = e, \\ x & \text{if } x \ne e. \end{cases}$$
+  Then $(X, \ast, e)$ is a monoid. So every non-empty set can be made into a monoid, and any chosen element can be its identity.
+
+  The axiom of choice is not used. We pick one element from one non-empty set, and the rule is then given by a formula.
+
+  *Compare groups.* By [[grp.order.every-set-a-group]], the corresponding claim for groups, "every non-empty set carries a group structure", is equivalent to the axiom of choice over the other usual axioms. The empty set must be left out of both claims. It carries neither structure, because a monoid and a group each contain an identity element.
+
+  *Small cases.* If $X = \lbrace e \rbrace$, this monoid is a group. If $X$ has another element $x$, it is not a group, since $x \ast y$ is never $e$.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- grp.order.every-set-a-group
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: It defines a monoid.
+relations:
+- relation: contrasts-with
+  target: grp.order.every-set-a-group
+  reason: For a group structure on an arbitrary infinite set choice is needed. For a monoid structure
+    a formula suffices.

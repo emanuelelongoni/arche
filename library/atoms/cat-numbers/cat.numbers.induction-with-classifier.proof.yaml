@@ -3,7 +3,7 @@ kind: proof
 cluster: cat-numbers
 status: draft
 body: |-
-  The proof of the wider theorem [[cat.numbers.induction]] cancels the monic arrow $a$ at once. This one first shows that $a$ is epic and then uses that the category is balanced. The reader gains a division of the work: the natural numbers object makes $a$ epic, and the classifier turns monic and epic into isomorphism.
+  The proof of the wider theorem [[cat.numbers.induction]] also begins with step 1 and then cancels the monic arrow $a$. This one first shows that $a$ is epic and then uses that the category is balanced. The reader sees two separate reasons: the natural numbers object makes $a$ epic, and the classifier turns monic and epic into isomorphism.
 
   *Step 1: from $N$ to $A$ and back.* $(A, z', s')$ is a sequence object. So there is an arrow $u \colon N \to A$ with $u \circ z = z'$ and $u \circ s = s' \circ u$. The two equations for $a$ then give
   $$a \circ u \circ z = a \circ z' = z, \qquad a \circ u \circ s = a \circ s' \circ u = s \circ a \circ u .$$
@@ -50,4 +50,4 @@ steps:
 lean:
   path: lean/Arche/Lessons/Category/PeanoNumbers.lean
   declaration: Arche.Lessons.Category.PeanoNumbers.inductionWithClassifier
-  scope: "Both clauses, with the right inverse in clause 1, and the same conclusion in every balanced category. Step 2 is rightInverseEpic. Step 3 uses Classifiers.balanced, which is the theorem cat.classifiers.equaliser and contains the argument of the closing paragraph. That 1 is terminal is used only through the classifier. The theorem PeanoNumbers.induction is not used."
+  scope: "Both clauses, with the right inverse in clause 1, and the same conclusion in every balanced category. Step 2 is rightInverseEpic. Step 3 uses Classifiers.balanced, which is the theorem cat.classifiers.equaliser and contains the argument of the closing paragraph. The source of zero can be any object. The classifier comes with its own terminal object, and nothing links the two. The theorem PeanoNumbers.induction is not used."

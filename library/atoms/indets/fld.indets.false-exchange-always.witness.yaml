@@ -30,7 +30,14 @@ requires:
   reason: Evaluating p at the variable t gives the same formal polynomial.
 - atom: fld.tower.extension
   capability: apply
-  reason: A field between F and E that contains 1 contains nothing new, so F(1) = F.
+  reason: The least field between F and E that contains 1 is F, since 1 lies in F.
+lean:
+  path: lean/Arche/Lessons/AlgebraicExchange.lean
+  declaration: Arche.AlgebraicExchange.false_exchange_always
+  scope: |-
+    All three steps for every field F, with E the fraction field of F[X]. In witness, oneAlg is step 1 and also
+    gives that 1 is algebraic over F, he is step 2 and ht is step 3. The second part is the negation of the
+    claim for all fields F and E in one common universe, for every choice of that universe, with s in S.
 steps:
 - id: algebraic
   output: 1 is algebraic over F(S), and already over F, as a root of x − 1.

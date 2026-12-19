@@ -27,7 +27,7 @@ body: |-
 
   *Step 6: conclude.* By steps 4 and 5, $s$ is a root of the nonzero polynomial $g$ over $K(a)$. So $s$ is algebraic over $K(a) = F((S \setminus \lbrace s \rbrace) \cup \lbrace a \rbrace)$. $\blacksquare$
 
-  *Where the hypotheses enter.* That $a$ is algebraic over $F(S)$ supplies the polynomial $p$ in step 3. That $a$ is transcendental over $F(S \setminus \lbrace s \rbrace)$ is used once, in step 5, and over exactly that field, because it contains the coefficients of $q_n$. The argument never asks whether $s$ is algebraic or transcendental over $K$.
+  *Where the hypotheses enter.* That $a$ is algebraic over $F(S)$ supplies the polynomial $p$ in step 3. That $a$ is transcendental over $F(S \setminus \lbrace s \rbrace)$ excludes the case $s \notin S$ in step 1. After that it is used once, in step 5, and over exactly that field, because it contains the coefficients of $q_n$. The argument never asks whether $s$ is algebraic or transcendental over $K$.
 
   *The printed proof.* Roman argues by contradiction. If $g$ were zero, then every $q_n$ would be the zero polynomial, so every coefficient of $h$ would be zero, against $h(s) \neq 0$. Step 5 is the same comparison, read for one $n$ with $c_n(h) \neq 0$. In the book the leading term of $q_n$ is printed with $x^n$, where $x^d$ is meant. The $f_i$ are also called nonzero there. But $c_i$ can be zero, and then so is $f_i(s)$. The argument allows this.
 source:
@@ -53,6 +53,16 @@ requires:
   capability: apply
   reason: Add, multiply and invert quotients in step 2, and use in step 3 that a product of nonzero elements
     of a field is not zero.
+lean:
+  path: lean/Arche/Lessons/AlgebraicExchange.lean
+  declaration: Arche.AlgebraicExchange.exchange_set
+  scope: |-
+    The full statement for every field extension, with F and E in any universes, every subset S and all s and a,
+    without assuming that s lies in S. Step 1 is generated_insert and the two cases of exchange_set. Step 2 is
+    quotients. Step 3 is clearDenominators and clearedRelation, which use the monic minimal polynomial and allow
+    zero coefficients. Step 4 is swapped with swapped_root. Step 5 is coefficientPolynomial,
+    coefficientPolynomial_top, swapped_coeff and coefficientSurvives. Step 6 is exchange, the same result over
+    K for the fields K(s) and K(a).
 steps:
 - id: reduce
   output: With K = F(S ∖ {s}), F(S) = K(s) and F((S ∖ {s}) ∪ {a}) = K(a). If s is not in S the hypotheses conflict.

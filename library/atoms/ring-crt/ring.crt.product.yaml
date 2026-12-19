@@ -1,0 +1,32 @@
+id: ring.crt.product
+kind: statement
+cluster: ring-crt
+status: draft
+body: |-
+  **The intersection of two comaximal ideals.** Let $R$ be a ring with $1$, and let $I$ and $J$ be two-sided ideals of $R$ with $I + J = R$. Write $IJ$ for the two-sided ideal of all finite sums of products $xy$ with $x \in I$ and $y \in J$, and $JI$ for the same with the factors exchanged.
+
+  1. $I \cap J = IJ + JI$.
+
+  2. If $R$ is commutative, then $I \cap J = IJ$. In that case, for any $a \in I$ and $b \in J$ with $a + b = 1$, the rule
+  $$R/IJ \to R/I \times R/J, \qquad r + IJ \mapsto (r + I,\ r + J),$$
+  is a ring isomorphism with inverse $(r + I,\ s + J) \mapsto rb + sa + IJ$.
+
+  Part 1 does not assume that $R$ is commutative. Without commutativity the single product $IJ$ can be smaller than $I \cap J$, as [[ring.crt.false-product-any-ring.witness]] shows.
+source:
+  path: library/sources/R.p077-080.remainders.json
+  part: product
+references:
+- R.p050-053.coprime
+- R.p050-053.product-equals-intersection
+- arche.crt.both-orders
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Read two-sided ideals with both absorption laws.
+- atom: ring.crt.preimage
+  capability: read
+  reason: Part 2 restates that isomorphism with the product in place of the intersection.
+relations:
+- relation: contrasts-with
+  target: ring.crt.false-product-any-ring
+  reason: The claim there uses IJ alone for every ring. Part 1 needs both orders, and part 2 needs commutativity.

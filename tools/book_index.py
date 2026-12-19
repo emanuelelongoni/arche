@@ -36,13 +36,18 @@ def load(path):
 def atoms(library):
     """The few fields the pages show, read as text: parsing 20,000 YAML files takes minutes."""
     found, proofs = {}, defaultdict(list)
+    # Older Lean files name their atom in a comment above the declaration.
+    evidence = library / "evidence/lean-declarations.json"
+    noted = {key for row in (load(evidence) if evidence.exists() else [])
+             for key in (row.get("preceding_source_annotation") or {}).get("ids", [])}
     for path in (library / "atoms").glob("*/*.yaml"):
         text = path.read_text(encoding="utf-8")
         top = dict(re.findall(r"^(kind|proves|solves|refutes):[ ]+(\S+)[ ]*$", text, re.M))
         form = re.search(r"^  form: (\S+)", text, re.M) if top.get("kind") == "problem" else None
         found[path.stem] = dict(kind=top.get("kind"), path=path, form=form and form[1],
                                 target=top.get("proves") or top.get("solves") or top.get("refutes"),
-                                lean=bool(re.search(r"^lean:", text, re.M)))
+                                lean="certificate" if re.search(r"^lean:", text, re.M)
+                                else "comment" if path.stem in noted else None)
         if found[path.stem]["target"]:
             proofs[found[path.stem]["target"]].append(path.stem)
     return found, proofs
@@ -191,13 +196,14 @@ def atom_link(key, known):
     kind = atom["kind"].replace("-", " ")
     if atom["form"] in TASKS:
         kind += f", {TASKS[atom['form']]}"
-    lean = ", Lean" if atom["lean"] else ""
+    lean = {"certificate": ", Lean", "comment": ", Lean by comment", None: ""}[atom["lean"]]
     return f"[`{key}`](../../atoms/{atom['path'].parent.name}/{key}.yaml) ({kind}{lean})"
 
 
-def certified(entry, known, proofs):
-    """Whether a Lean certificate backs a held proof or solution of a matched atom."""
-    return any(known[a]["lean"] or any(known[p]["lean"] for p in proofs[a]) for a in entry["atoms"])
+def evidence(entry, known, proofs):
+    """The best Lean evidence on a matched atom or one of its proofs, witnesses or solutions."""
+    levels = {known[k]["lean"] for a in entry["atoms"] for k in (a, *proofs[a])}
+    return next((level for level in ("certificate", "comment") if level in levels), None)
 
 
 def is_task(entry, known):
@@ -270,22 +276,23 @@ def totals(book, known, proofs):
             exercises=len(exercises), exercises_as_problems=sum(is_task(e, known) for e in exercises),
             printed_proofs=len(printed), same_route=sum(e["proof"]["compare"] == "same" for e in printed),
             answers=len(answers), same_answer=sum(e["answer"]["compare"] == "same" for e in answers),
-            with_lean=sum(certified(e, known, proofs) for e in rows), faults=sum("print" in e for e in rows))
+            certificate=sum(evidence(e, known, proofs) == "certificate" for e in rows),
+            lean_comment=sum(evidence(e, known, proofs) == "comment" for e in rows), faults=sum("print" in e for e in rows))
     return result
 
 
 def overview(edition, counts):
     head = ("| Chapter | Entries | Exact | Stronger | Partial | Missing | Exercise parts with a problem atom "
-            "| Printed proofs held by the same route | Printed answers held by the same route | Entries with a Lean certificate | Faults in print |")
-    lines = [head, "|" + "---|" * 11]
+            "| Printed proofs held by the same route | Printed answers held by the same route | Entries with a linked Lean certificate | Entries with Lean named only in a comment | Faults in print |")
+    lines = [head, "|" + "---|" * 12]
     def row(name, c):
         return (f"| {name} | {c['entries']} | {c['exact']} | {c['stronger']} | {c['partial']} | {c['missing']} "
                 f"| {c['exercises_as_problems']} of {c['exercises']} | {c['same_route']} of {c['printed_proofs']} "
-                f"| {c['same_answer']} of {c['answers']} | {c['with_lean']} of {c['entries']} | {c['faults']} |")
+                f"| {c['same_answer']} of {c['answers']} | {c['certificate']} of {c['entries']} | {c['lean_comment']} of {c['entries']} | {c['faults']} |")
     for key, info in edition["chapters"].items():
         name = f"{'Appendix ' if key.isalpha() else ''}{key}. {info['title']}" if key.isdigit() else f"Appendix {key}. {info['title']}"
         lines.append(row(f"[{name}](chapter-{key}.md)", counts[key]) if key in counts
-                     else f"| {name} | not indexed yet |" + " |" * 9)
+                     else f"| {name} | not indexed yet |" + " |" * 10)
     if counts:
         total = Counter()
         for c in counts.values():

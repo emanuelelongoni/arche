@@ -128,18 +128,19 @@ alongside the question-first order in the preview.
   The final use of “pullback” is a slip for the displayed pushout.
 * [S.p206-209](../sources/S.p206-209.square.json) · Theorem 98 on
   206 (188) and again with proof on 208–209 (190–191) has one target.
-  `M021/S.p206-209/ternary/conditions` must specify how to constrain
-  the extra coordinate in the closing suggestion. Retain Definition
-  87, the introductory distinctions, set-theoretic caveats and statements
-  99–102 for reconciliation with their proofs.
-* **S.p210-213** · `M021/S.p210-213/finite/two-products` keeps
-  Theorems 99 and 99*, with each arrow occurrence, empty diagram and
-  uniqueness checked. Theorem 100 with the diagonal construction is
+  The closing suggestion about the product of all three objects is
+  [drafted](../atoms/cat-complete/cat.complete.corner-of-three.yaml), with
+  the condition that the extra coordinate needs. So are Definition 87 and
+  Theorems 99, 101 and 102 ([guide](smith-complete.md), #514, #515). Retain
+  the introductory distinctions and the set-theoretic caveats.
+* **S.p210-213** · Theorems 99, 99* and 101, with each arrow occurrence,
+  the empty diagram and uniqueness, are now [drafted](smith-complete.md)
+  (#514). Theorem 100 with the diagonal construction is
   [drafted](../atoms/cat-pullback-laws/cat.pullback-laws.equalisers.yaml)
-  (#513). Preserve 101.
-* **S.p214-215** · `M021/S.p214-215/small/products` keeps Definitions
-  88–90, the hypotheses and proofs of 103–106, structured categories,
-  duals and the final preorder example.
+  (#513).
+* **S.p214-215** · Definitions 88–90, Theorems 103–106, the duals and the
+  final example of a partial order are now [drafted](smith-complete.md)
+  (#514, #515, #516).
 
 All nine passage surveys remain open under #184. The named residuals
 include their diagrams, omitted arguments, notes, practice, formal work

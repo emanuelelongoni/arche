@@ -1,0 +1,58 @@
+id: cat.complete.finite-limits
+kind: statement
+cluster: cat-complete
+status: draft
+body: |-
+  **Theorem (all finite limits from a few).** For a category $C$ the following are equivalent.
+
+  1. $C$ is finitely complete: every finite diagram has a limit ([[cat.complete.finitely-complete]]).
+  2. $C$ has a terminal object, a product of any two objects, and an equaliser of any two parallel arrows.
+  3. $C$ has a terminal object and a pullback of every corner.
+
+  So to show that a category has all finite limits, it is enough to check the short list in clause 2 or the one in clause 3.
+
+  *How a limit is built from clause 2.* Multiply all the objects of the diagram. Multiply the targets of all its edges. Then one equaliser gives the limit ([[cat.complete.equaliser-of-products]]).
+
+  *No condition can be dropped from clause 2.*
+
+  - The natural numbers with $\le$ have products of two objects and equalisers, and no terminal object ([[cat.families.finite]], [[cat.equalisers.equal-pair]]).
+  - The partial order $a, b \le m$ with no relation between $a$ and $b$ has a terminal object $m$ and equalisers, but $a$ and $b$ have no product, since they have no common lower bound ([[cat.product-examples.preorder]]).
+  - The nonempty sets with all functions between them have a terminal object and products of two objects. But the two functions from $\lbrace \star \rbrace$ to $\lbrace 0, 1 \rbrace$ have no equaliser, since no function from a nonempty set makes them agree.
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.complete.equaliser-of-products
+- cat.complete.finitely-complete
+- cat.equalisers.equal-pair
+- cat.families.finite
+- cat.product-examples.preorder
+annotations:
+  provenance:
+  - 'Written by Archē for #514.'
+requires:
+- atom: cat.complete.finitely-complete
+  capability: read
+  reason: The theorem gives two tests for this property.
+- atom: cat.cancel.initial
+  capability: read
+  reason: Terminal objects occur in clauses 2 and 3.
+- atom: cat.products.binary
+  capability: read
+  reason: Clause 2 asks for products of two objects.
+- atom: cat.equalisers.all
+  capability: read
+  reason: Clause 2 asks for all equalisers.
+- atom: cat.pullback.corner
+  capability: read
+  reason: Clause 3 asks for pullbacks.
+relations:
+- relation: generalises
+  target: cat.pullback.square
+  reason: There products and equalisers give the limit of a corner, here of every finite diagram.
+lean:
+  path: lean/Arche/Lessons/Category/FiniteLimits.lean
+  declaration: Arche.Lessons.Category.FiniteLimits.noneCanBeDropped
+  scope: >-
+    The three examples at the end: in each of them one condition of clause 2 fails and the other
+    two hold. The nonempty sets lie in any one universe. The equivalence itself is certified on
+    the proof.

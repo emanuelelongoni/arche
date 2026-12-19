@@ -1,0 +1,28 @@
+id: cat.cocomplete.from-limits
+kind: refuted-claim
+cluster: cat-cocomplete
+status: draft
+body: |-
+  **False: "a category that has all finite limits has all finite colimits."** It fails already for a partial order, and it fails even if the category has all small limits.
+
+  *Why it is tempting.* The six categories in [[cat.cocomplete.standard]] have both. The theorems about limits and colimits also look alike. But they are the same theorem about two different categories, $C$ and $C^{op}$. Nothing is said there about the limits and the colimits of one and the same category.
+
+  *The converse is false too.* If $C$ has all finite limits and not all finite colimits, then $C^{op}$ has all finite colimits and not all finite limits ([[cat.limits.dual]]).
+
+  *A case in which it is true.* Let $P$ be a partial order whose elements form a set. If $P$ is complete, it is a complete lattice ([[cat.complete.poset]]). So every subset also has a least upper bound, and $P$ is cocomplete. Here all small limits are used to get the colimits, not only the finite ones.
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.cocomplete.standard
+- cat.complete.poset
+- cat.limits.dual
+annotations:
+  provenance:
+  - 'Written by Archē for #516.'
+requires:
+- atom: cat.complete.finitely-complete
+  capability: read
+  reason: The hypothesis of the claim.
+- atom: cat.cocomplete.cocomplete
+  capability: read
+  reason: The conclusion of the claim.

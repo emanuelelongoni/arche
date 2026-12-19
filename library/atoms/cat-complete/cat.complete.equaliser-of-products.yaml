@@ -1,0 +1,41 @@
+id: cat.complete.equaliser-of-products
+kind: statement
+cluster: cat-complete
+status: draft
+body: |-
+  **Theorem (a limit is an equaliser between two products).** Let $D$ be a diagram in a category, with indices $j$ in $J$ and edges $e \colon s(e) \to t(e)$. So the edge $e$ carries an arrow $D_e \colon D_{s(e)} \to D_{t(e)}$. Suppose that these two products exist:
+
+  - $P$ with projections $p_j \colon P \to D_j$, a product of the objects, with one factor for each index $j$;
+  - $Q$ with projections $q_e \colon Q \to D_{t(e)}$, a product of the targets, with one factor for each *edge* $e$.
+
+  1. There are exactly one arrow $v \colon P \to Q$ and exactly one arrow $w \colon P \to Q$ with
+     $$q_e \circ v = p_{t(e)}, \qquad q_e \circ w = D_e \circ p_{s(e)} \qquad \text{for every edge } e .$$
+  2. Let $u \colon S \to P$ be an arrow. The arrows $p_j \circ u$ are the legs of a cone over $D$ if and only if $v \circ u = w \circ u$.
+  3. If $\varepsilon \colon L \to P$ is an equaliser of $v$ and $w$, then $L$ with the legs $p_j \circ \varepsilon$ is a limit of $D$.
+
+  *In words.* For every edge, $v$ reads off the coordinate at the end of the edge. The arrow $w$ reads off the coordinate at its beginning and sends it along the edge. The limit is the part of the product of all objects where both give the same.
+
+  *In sets.* An element of $P$ is a family $(x_j)$ with $x_j \in D_j$. The equaliser consists of the families with $D_e(x_{s(e)}) = x_{t(e)}$ for every edge $e$ ([[cat.forks.equaliser]]).
+
+  *One factor for each edge.* If several edges end at the same object, that object occurs several times in $Q$. An index at which no edge ends gives no factor of $Q$.
+
+  *Small cases.* If $D$ has no edges, then $Q$ is a terminal object, so $v = w$, and $1_P$ is an equaliser. The theorem then says that a product is a limit. If $D$ is empty, $P$ is a terminal object as well.
+
+  The theorem does not limit the size of $D$. It only uses that $P$, $Q$ and the equaliser are there.
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.forks.equaliser
+annotations:
+  provenance:
+  - 'Written by Archē for #514.'
+requires:
+- atom: cat.limits.limit
+  capability: read
+  reason: The conclusion is that a cone is a limit.
+- atom: cat.families.product
+  capability: read
+  reason: P and Q are products of families.
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: The vertex is an equaliser.

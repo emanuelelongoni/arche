@@ -1,0 +1,27 @@
+id: cat.cocomplete.free-ring
+kind: statement
+cluster: cat-cocomplete
+status: draft
+body: |-
+  **Theorem (the free ring on a set).** Rings have an identity element, which homomorphisms preserve, and need not be commutative. Let $X$ be a set, and let $X^\ast$ be the set of all words in the letters from $X$, with the empty word $\epsilon$ ([[grp.free.words-over-an-alphabet]]). Let $\mathbb{Z}\langle X \rangle$ be the set of all functions $c \colon X^\ast \to \mathbb{Z}$ that are zero at all but finitely many words. Add such functions word by word, and multiply them by
+  $$(cd)(w) = \sum_{w = w'w''} c(w')\, d(w'') ,$$
+  where the sum runs over the ways to cut $w$ into a first and a second part.
+
+  1. $\mathbb{Z}\langle X \rangle$ is a ring. Write a word $w$ also for the function that is $1$ at $w$ and $0$ elsewhere. Then words are multiplied by concatenation, $\epsilon$ is the identity element, and every $c$ is the finite sum $\sum_w c(w)\, w$.
+  2. For every ring $R$ and every function $\varphi \colon X \to R$ there is exactly one homomorphism of rings $h \colon \mathbb{Z}\langle X \rangle \to R$ with $h(x) = \varphi(x)$ for all $x \in X$.
+
+  So an element is a sum of words with integer coefficients, for instance $2xy - 3yx + 5$, where $5$ stands for $5\epsilon$. The words $xy$ and $yx$ are different, so these are polynomials in letters that do not commute. If $X$ has one element, the words are the powers of it, and we get the polynomial ring $\mathbb{Z}[x]$. If $X$ is empty, only $\epsilon$ is left, and we get $\mathbb{Z}$.
+source:
+  path: library/evidence/smith-complete.md
+references:
+- grp.free.words-over-an-alphabet
+annotations:
+  provenance:
+  - 'Written by Archē for #516.'
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The ring is built from words.
+- atom: cat.examples.rings-and-boolean-algebras
+  capability: read
+  reason: It fixes the homomorphisms of rings.

@@ -1,0 +1,47 @@
+id: cat.cocomplete.few-colimits
+kind: statement
+cluster: cat-cocomplete
+status: draft
+body: |-
+  **Theorem (colimits from coproducts and coequalisers).**
+
+  1. *Construction.* Let $D$ be a diagram in a category, with indices $j$ in $J$ and edges $e \colon s(e) \to t(e)$. Suppose that these two coproducts exist:
+     - $S$ with injections $\sigma_e \colon D_{s(e)} \to S$, a coproduct of the *sources*, with one summand for each edge $e$;
+     - $T$ with injections $i_j \colon D_j \to T$, a coproduct of the objects, with one summand for each index $j$.
+
+     Let $v, w \colon S \to T$ be the arrows with
+     $$v \circ \sigma_e = i_{s(e)}, \qquad w \circ \sigma_e = i_{t(e)} \circ D_e \qquad \text{for every edge } e .$$
+     If $q \colon T \to L$ is a coequaliser of $v$ and $w$, then $L$ with the legs $q \circ i_j$ is a colimit of $D$.
+  2. *Finite colimits.* A category is finitely cocomplete if and only if it has an initial object, a coproduct of any two objects and a coequaliser of any two parallel arrows.
+  3. *Small colimits.* A category is cocomplete if and only if every family of objects that is indexed by a set has a coproduct, and any two parallel arrows have a coequaliser.
+
+  *In words.* Put all the objects of the diagram side by side. Then identify every $x$ in the source of an edge with its image at the other end. This is meant literally in the category of sets. In another category the coproduct and the coequaliser say what it means.
+
+  *What has changed against limits.* The product of the targets has become the coproduct of the *sources*. The reversed edge starts where $e$ ended and ends where $e$ started.
+source:
+  path: library/evidence/smith-complete.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #516.'
+requires:
+- atom: cat.cocomplete.cocomplete
+  capability: read
+  reason: Clauses 2 and 3 characterise these categories.
+- atom: cat.families.coproduct
+  capability: read
+  reason: S and T are coproducts of families.
+- atom: cat.coequalisers.coequaliser
+  capability: read
+  reason: The vertex is a coequaliser.
+- atom: cat.cancel.initial
+  capability: read
+  reason: Clause 2 asks for an initial object.
+relations:
+- relation: generalises
+  target: cat.pushouts.from-coproduct
+  reason: A pushout is the colimit of a wedge. There one equation is enough, and the summand for the common source
+    is left out.
+- relation: same-idea-as
+  target: cat.complete.equaliser-of-products
+  reason: It is the dual construction.

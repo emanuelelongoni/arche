@@ -34,15 +34,14 @@
         206
       ],
       "about": "A category is finitely complete when every finite diagram has a limit; with all exponentials it is properly Cartesian closed.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.pullback.cone",
-        "cat.receipts.meet-assumptions"
+        "cat.complete.finitely-complete"
       ],
-      "gap": "Limit cones over a diagram are defined, and an explanation uses the words \"finitely complete\". Neither finite completeness nor proper Cartesian closure is defined.",
       "proof": {
         "compare": "not-printed"
-      }
+      },
+      "note": "Both definitions."
     },
     {
       "id": "S.t98",
@@ -72,11 +71,28 @@
         209
       ],
       "about": "The same proof works starting from the product of all three objects of the corner.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The variant with $X\\times Y\\times Z$, which is the pattern of the general proof.",
+      "status": "exact",
+      "atoms": [
+        "cat.complete.corner-of-three",
+        "cat.complete.free-coordinate"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.complete.corner-of-three.proof"
+        ],
+        "note": "The general construction for a corner."
+      },
+      "note": "Corrected: the third coordinate needs an equation of its own.",
+      "print": {
+        "where": "proof",
+        "fault": "incomplete",
+        "note": "The remark after the proof of Theorem 98 on PDF 209 says that the argument works equally well from the product of X, Y and Z. It names no other arrows and no further condition. With the two arrows of that proof the coordinate in Z stays free, and the equaliser need not be a pullback. The remark is true for the pair of arrows of Theorem 99*.",
+        "corrected": [
+          "cat.complete.corner-of-three",
+          "cat.complete.free-coordinate",
+          "cat.complete.free-coordinate.witness"
+        ]
       }
     },
     {
@@ -87,17 +103,28 @@
         212
       ],
       "about": "A terminal object, binary products and equalisers give all finite limits.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Only the corner case (Theorem 98) is held.",
+      "status": "exact",
+      "atoms": [
+        "cat.complete.finite-limits",
+        "cat.complete.equaliser-of-products"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.complete.finite-limits.proof",
+          "cat.complete.equaliser-of-products.proof"
+        ],
+        "note": "The construction is proved once, without a bound on the size of the diagram."
       },
       "print": {
         "where": "proof",
         "fault": "misprint",
-        "note": "In stage (iii) of the plan the targets lose their primes: $p_j=q_j\\circ v$ with $p_j:P\\to D_j$ should read $p_l=q_j\\circ v$ for $d_j:D_k\\to D_l$, since $q_j$ goes to $D_j^\\prime=D_l$. Theorem 99* states it correctly."
-      }
+        "note": "In stage (iii) of the plan the targets lose their primes: $p_j=q_j\\circ v$ with $p_j:P\\to D_j$ should read $p_l=q_j\\circ v$ for $d_j:D_k\\to D_l$, since $q_j$ goes to $D_j^\\prime=D_l$. Theorem 99* states it correctly.",
+        "corrected": [
+          "cat.complete.equaliser-of-products"
+        ]
+      },
+      "note": "Clause 2 implies clause 1. The converse is added."
     },
     {
       "id": "S.t99-star",
@@ -107,12 +134,18 @@
         212
       ],
       "about": "The limit of a finite diagram is the equaliser of two arrows from the product of its objects to the product of the targets of its arrows.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The construction, the two arrows, and the check that the equaliser gives a limit cone.",
+      "status": "stronger",
+      "atoms": [
+        "cat.complete.equaliser-of-products"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.complete.equaliser-of-products.proof"
+        ],
+        "note": "That the arrow equalises exactly when its legs form a cone is proved first, as an equivalence. The book uses the two directions at two places."
+      },
+      "note": "For a diagram of any size for which the two products exist."
     },
     {
       "id": "S.t100",
@@ -150,12 +183,18 @@
         212
       ],
       "about": "A terminal object and all pullbacks give all finite limits.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Follows from Theorems 90, 99 and 100, none of which is held.",
+      "status": "exact",
+      "atoms": [
+        "cat.complete.finite-limits"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.complete.finite-limits.proof"
+        ],
+        "note": "Steps 3 and 1: pullbacks give products and equalisers, and these give all finite limits."
+      },
+      "note": "Clause 3 implies clause 1. The converse is added."
     },
     {
       "id": "S.t102",
@@ -165,18 +204,22 @@
         207
       ],
       "about": "Set, FinSet, Mon, Grp, Ab, Ring and Top are finitely complete.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.pullback.book",
-        "cat.forks.equaliser",
-        "cat.pullback.group",
-        "top.limits.pullback.factor",
-        "cat.cancel.singleton"
+        "cat.complete.standard",
+        "cat.complete.finite-sets",
+        "cat.complete.algebras"
       ],
-      "gap": "Products and pullbacks in Grp and Top, and pullbacks, equalisers and terminal objects in Set, are held. Finite completeness is stated for none of the seven categories. Mon and Ring have no equalisers or general products, and FinSet has only that products of finite sets are finite.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.complete.standard.proof",
+          "cat.complete.finite-sets.proof",
+          "cat.complete.algebras.proof"
+        ],
+        "note": "The book names the ingredients in one sentence. For the six categories we pass through completeness."
+      },
+      "note": "Finite sets are in clause 1 of the second atom. The third has the products and equalisers that were missing."
     },
     {
       "id": "S.n22.1.incomplete",
@@ -186,16 +229,18 @@
         207
       ],
       "about": "A poset may lack products and so fail to be finitely complete.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "x.cat.order.poset-limit",
-        "grp.order.false-meets-suffice",
-        "grp.order.false-nonempty-infima-suffice"
+        "cat.complete.poset",
+        "cat.product-examples.missing"
       ],
-      "gap": "Limits in a poset are identified with greatest lower bounds and posets without some bounds are held. The conclusion about completeness of the category is not drawn.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "cat.complete.poset.proof"
+        ]
+      },
+      "note": "A criterion, with three examples. The book says only that this can happen."
     },
     {
       "id": "S.d88",
@@ -205,15 +250,14 @@
         214
       ],
       "about": "A diagram is small when its objects and arrows are each indexed by a set.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.size.small",
-        "x.cat.order.poset-limit"
+        "cat.complete.complete"
       ],
-      "gap": "Smallness of a collection is defined and a small indexing category is used in one problem. Small diagrams are not defined.",
       "proof": {
         "compare": "not-printed"
-      }
+      },
+      "note": "First item."
     },
     {
       "id": "S.d89",
@@ -223,12 +267,14 @@
         214
       ],
       "about": "A category is complete when every small diagram has a limit.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The definition.",
+      "status": "exact",
+      "atoms": [
+        "cat.complete.complete"
+      ],
       "proof": {
         "compare": "not-printed"
-      }
+      },
+      "note": "Second item."
     },
     {
       "id": "S.t103",
@@ -238,12 +284,19 @@
         214
       ],
       "about": "Small products and equalisers give all small limits.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The infinite version of Theorem 99.",
+      "status": "exact",
+      "atoms": [
+        "cat.complete.small-limits",
+        "cat.complete.equaliser-of-products"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.complete.small-limits.proof"
+        ],
+        "note": "The book says that the proof of Theorem 99 extends. We write down where smallness is used."
+      },
+      "note": "An equivalence. The book has one direction."
     },
     {
       "id": "S.t104",
@@ -253,15 +306,18 @@
         214
       ],
       "about": "Set, Mon, Grp, Ab, Ring and Top are complete.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.products.product-universal-property-family",
-        "grp.products.infinite-direct-product",
-        "cat.forks.equaliser"
+        "cat.complete.standard",
+        "cat.complete.algebras"
       ],
-      "gap": "The universal property of arbitrary products is stated for groups (grp.products.product-universal-property-family) and Set has equalisers. Arbitrary products for Set, Mon, Ring and Top are not stated as universal properties, and no completeness statement is made.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.complete.standard.proof",
+          "cat.complete.algebras.proof"
+        ],
+        "note": "The book says that Theorem 102 extends. We name the products and equalisers for each category and give a formula for the limit."
       }
     },
     {
@@ -272,11 +328,15 @@
         214
       ],
       "about": "FinSet is finitely complete but not complete.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "An infinite family of two-element sets with no product in FinSet.",
+      "status": "exact",
+      "atoms": [
+        "cat.complete.finite-sets"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.complete.finite-sets.proof"
+        ]
       }
     },
     {
@@ -287,9 +347,11 @@
         214
       ],
       "about": "Finitely cocomplete and cocomplete categories have colimits of all finite, respectively all small, diagrams.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Both definitions. Colimits are defined in cat.cofinal.colimit only for diagrams indexed by a poset, so general diagrams are needed first.",
+      "status": "exact",
+      "atoms": [
+        "cat.cocomplete.cocomplete",
+        "cat.limits.colimit"
+      ],
       "proof": {
         "compare": "not-printed"
       }
@@ -302,12 +364,18 @@
         215
       ],
       "about": "An initial object, binary coproducts and coequalisers give all finite colimits; small coproducts and coequalisers give all small ones.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The dual of Theorems 99 and 103.",
+      "status": "exact",
+      "atoms": [
+        "cat.cocomplete.few-colimits"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.cocomplete.few-colimits.proof-by-duality"
+        ],
+        "note": "The book says that the results dualise."
+      },
+      "note": "Clauses 2 and 3 are equivalences. Clause 1 is the dual of Theorem 99*."
     },
     {
       "id": "S.t106",
@@ -317,18 +385,26 @@
         215
       ],
       "about": "Set, Mon, Grp, Ab, Ring and Top are cocomplete.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.forks.coequaliser",
-        "grp.free.free-product",
-        "grp.products.coproduct-of-abelian-groups",
-        "top.limits.coproduct",
-        "top.limits.pushout.factor"
+        "cat.cocomplete.standard",
+        "cat.cocomplete.monoids",
+        "cat.cocomplete.rings",
+        "cat.cocomplete.abelian",
+        "cat.cocomplete.disjoint-unions"
       ],
-      "gap": "Held: coequalisers in Set, binary coproducts and pushouts in Top, free products of groups, direct sums as coproducts of abelian groups. Missing: coequalisers in Grp and Ab, everything for Mon and Ring, and any statement of cocompleteness.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "cat.cocomplete.standard.proof",
+          "cat.cocomplete.monoids.proof",
+          "cat.cocomplete.rings.proof",
+          "cat.cocomplete.free-ring.proof",
+          "cat.cocomplete.abelian.proof",
+          "cat.cocomplete.disjoint-unions.proof"
+        ]
+      },
+      "note": "Rings are treated with and without commutativity."
     },
     {
       "id": "S.n22.6.poset",
@@ -338,16 +414,19 @@
         215
       ],
       "about": "A poset with a greatest element and binary meets has all finite limits but may lack finite colimits.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "x.cat.order.poset-limit",
-        "grp.order.false-nonempty-infima-suffice.witness",
-        "grp.order.finite-lattice-is-complete"
+        "cat.cocomplete.from-limits",
+        "cat.cocomplete.from-limits.witness",
+        "cat.complete.poset"
       ],
-      "gap": "The order theory and the reading of limits as bounds are held. For the converse half, $\\mathbb N$ in a witness has all finite suprema and no greatest element. No atom turns either example into a statement about finite limits and colimits of a category.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "cat.cocomplete.from-limits.witness"
+        ]
+      },
+      "note": "Three particular partial orders. The third has all small limits and no initial object."
     },
     {
       "id": "S.n22.0.not-limits",

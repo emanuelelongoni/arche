@@ -115,6 +115,8 @@ page was written, and the certificates above still take it from Mathlib. A
 [#403](https://github.com/emanuelelongoni/arche/issues/403), outside the study page.
 It factors each difference Xᵏ − aᵏ, which is also the argument printed in Roman's
 *Group Theory* (unit `RG.n7.factor-theorem` of the [index](../index/RG/README.md)).
+Its own [certificate](../../lean/Arche/Lessons/Vanishing/FactorTheorem.lean) follows the
+same steps and does not use Mathlib's factor theorem.
 
 ## Continuing keys
 

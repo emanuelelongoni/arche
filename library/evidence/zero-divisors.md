@@ -126,6 +126,10 @@ The statements and proofs are Archē's. The book states the examples without pro
 The factor theorem of the same ticket is [proved](../atoms/vanishing/geo.vanish.factor.proof.yaml)
 at its existing statement. See the [guide to vanishing](vanishing.md).
 
+The [Lean file](../../lean/Arche/Lessons/Rings/FirstExamples.lean) has one declaration
+for each of these four proofs. It checks the ring laws one by one and uses no ring
+instance on functions or on matrices.
+
 ## Continue without duplicating an exercise
 
 M037 spans 11 passage batches and 27 exercise starts. The surveys stay

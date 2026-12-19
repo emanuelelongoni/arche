@@ -146,7 +146,7 @@ boundary and record the backlink.
 | A.p282-285 | V.2.6–25, including 2.13, then the order principles and Zorn. |
 | A.p286-289 | Well ordering, maximal ideals and V.3.1–10. |
 | A.p290-293 | V.3.11–15, primitive conventions, Gauss and the content formula. |
-| A.p294-297 | Localisation, inheritance and passage to the fraction field. |
+| A.p294-297 | Localisation, inheritance and passage to the fraction field. The relation on pairs is settled in [its proof](../atoms/forced-maps/ring.forced.pairs.proof.yaml). |
 | A.p298-301 | Corollary 4.17, applications and V.4.1–13. |
 | A.p302-305 | V.4.14–25, roots and multiplicity, the diagram, proof of the small-degree criterion and remaining example, rational roots. |
 | A.p306-309 | Finish rational roots, adjoining roots, algebraic closure, fundamental theorem and real factors. |

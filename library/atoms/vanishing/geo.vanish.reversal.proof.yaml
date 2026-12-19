@@ -26,6 +26,12 @@ requires:
   capability: apply
   reason: I(S) and I(T) are ideals, so they may stand in the place of J.
 proves: geo.vanish.reversal
+lean:
+  path: lean/Arche/Lessons/Vanishing/Reversal.lean
+  declaration: Arche.Lessons.Vanishing.Reversal.reversal
+  scope: All four inclusions, for every field K and every n including 0, from S ⊆ T and J ⊆ L alone. The haves
+    returnPoints and returnIdeals are step 1, ideals is step 2 and points is step 3. Each applies the declaration
+    equivalence, with no evaluation and no unfolding of V or I.
 steps:
 - id: return
   output: S ⊆ V(I(S)) and J ⊆ I(V(J)), from the equivalence with one side a reflexive inclusion.

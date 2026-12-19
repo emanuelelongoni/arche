@@ -25,6 +25,12 @@ requires:
   capability: apply
   reason: Evaluate a polynomial at a tuple, with the constant 1 going to 1 and the zero polynomial to 0.
 proves: geo.vanish.galois
+lean:
+  path: lean/Arche/Lessons/Vanishing/Reversal.lean
+  declaration: Arche.Lessons.Vanishing.Reversal.equivalence
+  scope: The whole equivalence, for every field K, every n including 0, every set of points and every ideal.
+    The have points is step 1 and polynomials is step 2, each ending in one evaluation named value. The companion
+    declaration extremes certifies the boundary cases of the empty set, the zero ideal and the whole ring.
 steps:
 - id: points
   output: If S ⊆ V(J), each f in J vanishes at each a in S, so J ⊆ I(S).

@@ -59,3 +59,13 @@ steps:
   output: Composites correspond in the reverse order.
   after:
   - transport
+lean:
+  path: lean/Arche/Lessons/Category/OppositeOfSets.lean
+  declaration: Arche.Lessons.Category.OppositeOfSets.opposite_of_sets
+  scope: >-
+    Parts 1 to 3 and the example of translation. Set is Mathlib's category of types in one universe, with
+    its opposite category, and CABool is the category CAB in the same universe. Part 1 says that identities
+    and composites are preserved and that arrows are matched by a bijection. No functor or equivalence is
+    used. Matches h u is the equation displayed in step 3. Step 1 is power_sets, step 2 is atoms_iso, step 3
+    is transport, step 4 is formulas, step 5 is composites. The remark that the algebra of divisors of 6 is
+    not equal to a power set is not certified.

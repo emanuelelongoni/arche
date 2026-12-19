@@ -40,6 +40,7 @@ import Arche.Lessons.Category.NaturalNumbersObject
 import Arche.Lessons.Category.OneObject
 import Arche.Lessons.Category.OneObjectMonoids
 import Arche.Lessons.Category.OppositeLaws
+import Arche.Lessons.Category.OppositeOfSets
 import Arche.Lessons.Category.PairCodes
 import Arche.Lessons.Category.PairingSchemes
 import Arche.Lessons.Category.PointwiseBijections

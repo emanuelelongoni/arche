@@ -55,3 +55,13 @@ steps:
   - pieces
 - id: composites
   output: Preimages along a composite are taken in the reverse order.
+lean:
+  path: lean/Arche/Lessons/Category/OppositeOfSets.lean
+  declaration: Arche.Lessons.Category.OppositeOfSets.preimages
+  scope: >-
+    Parts 1 to 4 for types X, Y and Z in any one universe, the remark on finite Y, and the case Y empty with
+    X not empty. CompleteAtomic, BoolMap and CompleteMap are the conditions of
+    cat.examples.rings-and-boolean-algebras. Mathlib supplies the Boolean algebra of subsets. Step 1 is
+    union_lub, inter_glb, atom_iff and power_completeAtomic, step 2 is pre_complete, step 3 is pieces, steps
+    4 and 5 are from_pieces. For finite Y only the join of two sets is used, in from_finite_singles.
+    preimages_count certifies the numbers 8, 4 and 9 of the example through the matching with functions.

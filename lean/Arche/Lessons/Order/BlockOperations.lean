@@ -108,7 +108,8 @@ theorem laws_pass (hi : Induced m r op) :
         op (proj r x) (proj r x') = proj r e ∧ op (proj r x') (proj r x) = proj r e) ∧
     (∀ [Group X], (∀ x y : X, x * y = m x y) →
       ∃ _ : Group (classes r), (∀ A B : classes r, A * B = op A B) ∧
-        ∃ p : X →* classes r, (∀ x, p x = proj r x) ∧ Function.Surjective p) := by
+        ∃ p : X →* classes r, (∀ x, p x = proj r x) ∧ Function.Surjective p ∧
+          (∀ x : X, (proj r x)⁻¹ = proj r x⁻¹)) := by
   have assoc (ha : ∀ x y z, m (m x y) z = m x (m y z)) :
       ∀ A B C, op (op A B) C = op A (op B C) := by
     intro A B C
@@ -153,7 +154,18 @@ theorem laws_pass (hi : Induced m r op) :
       map_one' := rfl
       map_mul' := fun x y => (congrArg (proj r) (hm x y)).trans (hi x y).symm
     }
-    exact ⟨inferInstance, fun _ _ => rfl, p, fun _ => rfl, proj_surjective r⟩
+    exact ⟨inferInstance, fun _ _ => rfl, p, fun _ => rfl, proj_surjective r,
+      fun x => (map_inv p x).symm⟩
+
+/-- grp.order.well-defined-operation.proof-change-one-argument-at-a-time, empty case after blocks. -/
+theorem empty_operation [IsEmpty X] (m : X → X → X) (r : X → X → Prop) (hr : Equivalence r) :
+    classes r = ∅ ∧ (∃ op, Induced m r op ∧
+      ∀ op' : classes r → classes r → classes r, op' = op) ∧ Compatible m r ∧ OneSided m r := by
+  have empty := (empty_carrier X).2.1 r
+  let : IsEmpty (classes r) := ⟨fun A => by simpa [empty] using A.property⟩
+  have hc : Compatible m r := fun x => isEmptyElim x
+  exact ⟨empty, ⟨fun A => isEmptyElim A, fun x => isEmptyElim x,
+    fun _ => funext fun A => isEmptyElim A⟩, hc, compatible_on_each_side hr.refl hc⟩
 
 /-- grp.order.well-defined-operation.proof-change-one-argument-at-a-time, blocks, the two formulations. -/
 theorem blocks_condition (h : IsPartition P) (op : P → P → P) :
@@ -201,7 +213,8 @@ theorem operations_on_classes (X : Type u) (m : X → X → X) :
             op (proj r x) (proj r x') = proj r e ∧ op (proj r x') (proj r x) = proj r e) ∧
         (∀ [Group X], (∀ x y : X, x * y = m x y) →
           ∃ _ : Group (classes r), (∀ A B : classes r, A * B = op A B) ∧
-            ∃ p : X →* classes r, (∀ x, p x = proj r x) ∧ Function.Surjective p)) ∧
+            ∃ p : X →* classes r, (∀ x, p x = proj r x) ∧ Function.Surjective p ∧
+          (∀ x : X, (proj r x)⁻¹ = proj r x⁻¹))) ∧
     (∀ P : Set (Set X), ∀ h : IsPartition P,
       (∀ op : P → P → P, OnBlocks m P op ↔ ∀ x y, op (block h x) (block h y) = block h (m x y)) ∧
       ((∃ op : P → P → P, OnBlocks m P op) ↔ Compatible m (sameBlock P)) ∧

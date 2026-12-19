@@ -441,9 +441,26 @@ variable {R : Type u} {M : Type w} {N : Type x} {P : Type y} [CommRing R]
 theorem central_law (r s : R) (n : N) : op s • (r • n) = r • (op s • n) := by
   rw [op_smul_eq_smul, op_smul_eq_smul, smul_comm]
 
+/-- mod.tensor.hom.proof step 7, scale a right-linear map and check the laws on values. -/
+@[instance_reducible] def valueModule {A : Type w} {B : Type y} [AddCommGroup A] [Module Rᵐᵒᵖ A]
+    [AddCommGroup B] [Module Rᵐᵒᵖ B] [Module R B]
+    (commute : ∀ (r s : R) (b : B), op s • (r • b) = r • (op s • b)) :
+    Module R (A →ₗ[Rᵐᵒᵖ] B) where
+  smul r t := {
+    toFun := fun a => r • t a
+    map_add' := fun a b => by rw [map_add, smul_add]
+    map_smul' := fun s a => (congrArg (r • ·) (map_smul t s a)).trans
+      (commute r s.unop (t a)).symm }
+  one_smul t := LinearMap.ext fun a => one_smul R (t a)
+  mul_smul r s t := LinearMap.ext fun a => mul_smul r s (t a)
+  smul_zero r := LinearMap.ext fun _ => smul_zero r
+  smul_add r t u := LinearMap.ext fun a => smul_add r (t a) (u a)
+  add_smul r s t := LinearMap.ext fun a => add_smul r s (t a)
+  zero_smul t := LinearMap.ext fun a => zero_smul R (t a)
+
 /-- mod.tensor.hom.proof step 7, scale values using centrality in P. -/
 instance : Module R (RightHom R N P) :=
-  inferInstanceAs (Module R (N →ₗ[Rᵐᵒᵖ] P))
+  valueModule (A := N) (B := P) central_law
 
 /-- mod.tensor.hom.proof step 7, value scaling commutes with argument scaling. -/
 instance : SMulCommClass Rᵐᵒᵖ R (RightHom R N P) :=
@@ -453,17 +470,44 @@ omit [Module R N] [IsCentralScalar R N] in
 /-- mod.tensor.hom.proof step 7, evaluation of value scaling. -/
 theorem value_smul (r : R) (a : RightHom R N P) (n : N) : (r • a) n = r • a n := rfl
 
+/-- mod.tensor.hom.proof step 7, precomposition agrees with scaling the output. -/
+theorem pre_eq_value (r : R) (a : RightHom R N P) : op r • a = r • a := by
+  apply right_ext
+  intro n
+  calc
+    _ = a (r • n) := rfl
+    _ = a (op r • n) := by rw [op_smul_eq_smul]
+    _ = op r • a n := map_smul (val a) _ _
+    _ = r • a n := op_smul_eq_smul _ _
+    _ = _ := (value_smul r a n).symm
+
 local notation "D" => (Tensor R M N →ₗ[Rᵐᵒᵖ] P)
 local notation "C" => (M →ₗ[Rᵐᵒᵖ] RightHom R N P)
 
+/-- mod.tensor.hom.proof step 7, scaling ψ(m) commutes with precomposition by s. -/
+theorem scale_pre (r s : R) (a : RightHom R N P) :
+    op s • (r • a) = r • (op s • a) :=
+  right_ext fun n => value_smul r a (s • n)
+
+local notation "domainAction" => valueModule (A := Tensor R M N) (B := P) central_law
+local notation "targetAction" => valueModule (A := M) (B := RightHom R N P) scale_pre
+
 /-- mod.tensor.hom.proof step 7, the same equivalence respects value scaling. -/
-def tensorHomLinear [Module R M] [IsCentralScalar R M] : D ≃ₗ[R] C where
-  toAddEquiv := tensorHom
-  map_smul' _ _ := LinearMap.ext fun _ => right_ext fun _ => rfl
+def tensorHomLinear [Module R M] [IsCentralScalar R M] :
+    letI : Module R D := domainAction
+    letI : Module R C := targetAction
+    D ≃ₗ[R] C :=
+  letI : Module R D := domainAction
+  letI : Module R C := targetAction
+  { toAddEquiv := tensorHom
+    map_smul' := fun _ _ => LinearMap.ext fun _ => right_ext fun _ => rfl }
 
 variable (R M N P) [Module R M] [IsCentralScalar R M]
 /-- mod.tensor.hom.proof step 7, mod.tensor.hom part 3. -/
 abbrev CentralClaim : Prop :=
+    letI : Module R D := domainAction
+    letI : Module R C := targetAction
+    (∀ (r : R) (a : RightHom R N P), op r • a = r • a) ∧
     (∀ (r : R) (t : D) a, (r • t) a = r • t a) ∧
     (∀ (r : R) (g : C) m n, (r • g) m n = r • g m n) ∧
     (∀ t : D, tensorHomLinear t = tensorHom t) ∧
@@ -475,7 +519,9 @@ abbrev CentralClaim : Prop :=
 variable {R M N P}
 /-- mod.tensor.hom.proof step 7, packaged conclusions. -/
 theorem tensor_hom_commutative : CentralClaim R M N P :=
-  ⟨fun _ _ _ => rfl, fun _ _ _ _ => rfl, fun _ => rfl, fun _ _ _ => rfl,
+  letI : Module R D := domainAction
+  letI : Module R C := targetAction
+  ⟨pre_eq_value, fun _ _ _ => rfl, fun _ _ _ _ => rfl, fun _ => rfl, fun _ _ _ => rfl,
     fun r t => map_smul tensorHomLinear r t, tensorHomLinear.symm_apply_apply,
     tensorHomLinear.apply_symm_apply⟩
 end Commutative

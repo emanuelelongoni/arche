@@ -8,7 +8,7 @@ body: |-
 
   Suppose first that $I \ne \lbrace 0 \rbrace$.
 
-  *Step 1: an element of least norm exists.* The set $\lbrace \delta(b) : b \in I,\ b \ne 0 \rbrace$ is a nonempty set of natural numbers, so it has a least member. Choose a nonzero $a \in I$ whose norm is this member. Then $\delta(a) \le \delta(b)$ for every nonzero $b \in I$.
+  *Step 1: an element of least norm exists.* The set $\lbrace \delta(b) : b \in I,\ b \ne 0 \rbrace$ is a nonempty set of natural numbers, so it has a least member by [[grp.order.eg-well-ordering-of-n]]. Choose a nonzero $a \in I$ whose norm is this member. Then $\delta(a) \le \delta(b)$ for every nonzero $b \in I$.
 
   From here on let $a$ be any nonzero element of $I$ with this property, and let $s \in I$.
 
@@ -31,7 +31,11 @@ source:
 references:
 - R.p127-130.principal-proof
 - arche.euclid.zero-ideal
+- grp.order.eg-well-ordering-of-n
 requires:
+- atom: grp.order.eg-well-ordering-of-n
+  capability: apply
+  reason: Step 1 takes the least member of a nonempty set of norms.
 - atom: ring.euclid.norm
   capability: apply
   reason: Divide s by a with a remainder that is zero or of smaller norm.
@@ -62,6 +66,8 @@ lean:
 steps:
 - id: least
   output: A nonzero ideal I contains a nonzero a with δ(a) ≤ δ(b) for every nonzero b in I.
+  inputs:
+  - grp.order.eg-well-ordering-of-n
   technique: tech.choose-an-extremal-object
 - id: divide
   output: Every s in I is qa + r with r = 0 or δ(r) < δ(a).

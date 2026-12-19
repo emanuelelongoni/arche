@@ -17,8 +17,7 @@ body: |-
 
   *(iv).* Assume (i). If $a$ is a $p$-element, then $\langle a \rangle$ is a $p$-subgroup (remark 2 of [[grp.sylow.sylow-subgroup]]), so $\langle a \rangle \le S$ by (iii) and $a \in S$. Conversely, every element of $S$ is a $p$-element by remark 3. $\blacksquare$
 
-
-  A second route to (i) ⇒ (ii) passes through [[grp.sylow.p-core]] (a): a normal $S$ lies in every Sylow $p$-subgroup $Q$, and then $S = Q$ by maximality of $S$. It rests on the same product step, so it is the same idea. A proof by a different idea, using that all Sylow $p$-subgroups are conjugate, is given in the lesson on conjugacy and counting.
+  *Where the hypotheses enter.* Normality of $S$ makes $ST$ a subgroup, and maximality of $S$ turns $S \le ST$ into $ST = S$. No Sylow theorem is used in either direction. The other proof, [[grp.sylow.normal-iff-unique.proof-conjugacy]], takes the step from normal to unique from the conjugacy of Sylow subgroups instead.
 source:
   path: lessons/groups/sylow/01-sylow-subgroups.md
   first: 252
@@ -35,7 +34,7 @@ scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.sylow.first-facts
-- grp.sylow.p-core
+- grp.sylow.normal-iff-unique.proof-conjugacy
 - grp.sylow.product-with-normal-p-subgroup
 - grp.sylow.sylow-subgroup
 annotations:
@@ -53,3 +52,26 @@ requires:
 - atom: grp.sylow.first-facts
   capability: apply
   reason: Conjugates of the unique Sylow subgroup are Sylow and hence equal to it.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of S says that every conjugate of S is S.
+steps:
+- id: absorb
+  inputs:
+  - S normal
+  - T a p-subgroup of G
+  output: ST is a p-subgroup containing S, so ST = S and T ≤ S. This is (i) ⇒ (iii).
+- id: unique
+  inputs:
+  - every p-subgroup of G lies in S
+  output: Every Sylow p-subgroup Q satisfies Q ≤ S, so Q = S. This is (iii) ⇒ (ii).
+- id: normal
+  inputs:
+  - Syl_p(G) = {S}
+  output: Each conjugate of S is Sylow, so it is S. This is (ii) ⇒ (i).
+- id: p-elements
+  inputs:
+  - S normal
+  output: The elements of S are exactly the elements of p-power order, (iv).
+  after:
+  - absorb

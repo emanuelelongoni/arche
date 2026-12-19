@@ -38,3 +38,4 @@ Older atoms keep the source they were written from, so they cannot name a book o
 | S, Definition 102 read in Set for the ordinary natural numbers | PDF 243–244, printed 225–226 | `cat.recursion.iterator`, last sentence, proved by `cat.recursion.iterator.proof` | `Arche.Lessons.Category.NaturalNumbersObject.ordinary` | #358 |
 | RG, definition of a binary linear code. The printed definition allows the zero word alone; the atom asks for at least two codewords | PDF 88, printed 75 | `grp.pgroups.linear-code` | none | #300 |
 | RG, parameters of the Hamming codes with r = 3, 4 and 5, and the general decoding rule | PDF 88–89, printed 75–76 | `grp.pgroups.hamming-code`, parts 2 and 3 | none | #300 |
+| S, Theorem 158, "if" direction: a natural isomorphism has a two-sided inverse. The book refers back to Theorem 154(3) | PDF 320, printed 302 | `cat.bidual.undo`, proved by `cat.bidual.undo.proof` | `Arche.Lessons.Category.UndoNatural.undo_natural` | #360 |

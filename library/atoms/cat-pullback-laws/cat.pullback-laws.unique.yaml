@@ -1,0 +1,29 @@
+id: cat.pullback-laws.unique
+kind: statement
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  **Theorem (pullbacks are unique up to a unique isomorphism).** Let $f \colon X \to Z$ and $g \colon Y \to Z$ be arrows of a category. Let $P$ with $p \colon P \to X$, $q \colon P \to Y$ and $P'$ with $p' \colon P' \to X$, $q' \colon P' \to Y$ be pullbacks of $f$ and $g$ ([[cat.pullback.corner]]). Then there is exactly one arrow $v \colon P' \to P$ with
+  $$p \circ v = p' \qquad \text{and} \qquad q \circ v = q',$$
+  and it is an isomorphism.
+
+  *Both equations are needed.* With $p \circ v = p'$ alone there may be several isomorphisms $P' \to P$ ([[cat.pullback-laws.one-leg]]).
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.pullback-laws.one-leg
+- cat.pullback.corner
+annotations:
+  provenance:
+  - 'Written by Archē for #511.'
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: The statement is about two pullbacks of one corner.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The conclusion is that v is an isomorphism.
+relations:
+- relation: specialises
+  target: cat.limits.unique
+  reason: It is the case of the diagram formed by two arrows with a common target.

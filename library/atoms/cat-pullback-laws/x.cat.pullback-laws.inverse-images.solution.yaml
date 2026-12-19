@@ -1,0 +1,47 @@
+id: x.cat.pullback-laws.inverse-images.solution
+kind: solution
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  (a) Send $(x, y) \in E$ to $x$, and send $x$ to $(x, f(x))$. Both composites are identities. One is clear, and in the other $(x, y) \mapsto x \mapsto (x, f(x)) = (x, y)$, because $f(x) = y$ for a pair in $E$. Every $x \in X$ has $f(x) \in Y$, so $f^{-1}[Y]$ is all of $X$.
+
+  (b) For $t \in T$ the equation gives $f(c(t)) = d(t) \in B$. So $c$ maps into $f^{-1}[B]$. That it maps into $f^{-1}[Y] = X$ would say nothing.
+
+  The square commutes, since both ways round send $x \in f^{-1}[B]$ to $f(x)$. Let $u \colon T \to f^{-1}[B]$ be given by $u(t) = c(t)$. Followed by the inclusion it gives $c$, and followed by the restriction of $f$ it gives $f(c(t)) = d(t)$. The first condition alone fixes $u$. So $f^{-1}[B]$ is a pullback.
+
+  (c) Take for $f$ the inclusion $X \to Z$ and for $B$ the subset $Y$ of $Z$. Then $f^{-1}[Y] = \lbrace x \in X : x \in Y \rbrace = X \cap Y$, and the restriction of $f$ is the inclusion into $Y$. By (b) this is a pullback.
+
+  If $X$ and $Y$ are disjoint, then $\varnothing$ is a pullback. So functions $a \colon T \to X$ and $b \colon T \to Y$ with the same composites to $Z$ exist only for $T = \varnothing$, since only the empty set has a function to $\varnothing$. $\blacksquare$
+
+  These are the clauses of [[cat.pullback-laws.sets]].
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.pullback-laws.sets
+solves: x.cat.pullback-laws.inverse-images
+annotations:
+  provenance:
+  - 'Written by Archē for #511.'
+requires:
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Check the square and the unique factor.
+- atom: grp.homs.image-and-preimage
+  capability: apply
+  reason: Membership in an inverse image is a condition on the value.
+steps:
+- id: pairs
+  output: A pair is determined by its first entry.
+- id: inverse
+  output: The first leg of a commuting pair takes its values in the inverse image of B.
+- id: meet
+  output: The inverse image along an inclusion is the intersection.
+  after:
+  - inverse
+lean:
+  path: lean/Arche/Lessons/Category/PullbackLaws.lean
+  declaration: Arche.Lessons.Category.PullbackLaws.inverseImages
+  scope: >-
+    Parts (a) to (c). In (a) the bijection and its inverse are named, for sets in independent universes.
+    The pullbacks in (b) and (c) are in the category of sets in any one universe. That c maps into the
+    inverse image, and the conclusion for disjoint subsets, hold for test sets in any universe.

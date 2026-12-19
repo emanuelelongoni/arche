@@ -1,0 +1,70 @@
+id: cat.pushouts.groups.proof
+kind: proof
+cluster: cat-pushouts
+status: draft
+body: |-
+  *Idea.* The recipe is the same as for sets. First take a coproduct, then a coequaliser. Only the two constructions look different for groups.
+
+  *Step 1: the coproduct.* A free product exists by [[grp.free.free-product-normal-form]]. Its universal property says that every pair of homomorphisms $X \to T$ and $Y \to T$ factors through $j_X$ and $j_Y$ by exactly one homomorphism $X \ast Y \to T$. So it is a coproduct of $X$ and $Y$ in the category of groups.
+
+  *Step 2: the coequaliser.* Consider the homomorphisms $j_X \circ f$ and $j_Y \circ g$ from $Z$ to $X \ast Y$. By clause 1 of [[cat.coequalisers.groups]] a coequaliser of them is the projection onto the quotient by the normal closure of all $j_X(f(z))\, j_Y(g(z))^{-1}$. This is $\pi$.
+
+  *Step 3: the pushout.* By [[cat.pushouts.from-coproduct]] the group $P$ with $\pi \circ j_X$ and $\pi \circ j_Y$ is a pushout of $f$ and $g$.
+
+  *Step 4: the trivial group $Z$.* Its only element is $e$, and $j_X(f(e))\, j_Y(g(e))^{-1} = e$. So $N = \lbrace e \rbrace$, and $\pi$ is an isomorphism. By clause 3 of [[cat.pushouts.dual]], applied to $\pi^{-1}$, the free product with $j_X$ and $j_Y$ is a pushout too. $\blacksquare$
+
+  *Why a normal closure.* Let $a \colon X \to T$ and $b \colon Y \to T$ be homomorphisms with $a \circ f = b \circ g$, and let $w \colon X \ast Y \to T$ combine them. Then $w$ sends each element $j_X(f(z))\, j_Y(g(z))^{-1}$ to $e$. The kernel of $w$ is a normal subgroup, so it contains all of $N$.
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.coequalisers.groups
+- cat.pushouts.dual
+- cat.pushouts.from-coproduct
+- grp.free.free-product-normal-form
+proves: cat.pushouts.groups
+annotations:
+  provenance:
+  - 'Written by Archē for #517.'
+requires:
+- atom: grp.free.free-product-normal-form
+  capability: apply
+  reason: Free products exist.
+- atom: grp.free.free-product
+  capability: apply
+  reason: Read the universal property as the one of a coproduct.
+- atom: cat.coequalisers.groups
+  capability: apply
+  reason: The quotient by a normal closure is a coequaliser.
+- atom: cat.pushouts.from-coproduct
+  capability: apply
+  reason: Combine the two constructions.
+- atom: cat.pushouts.dual
+  capability: apply
+  reason: A copy of a pushout is a pushout.
+steps:
+- id: coproduct
+  output: The free product is a coproduct of groups.
+- id: coequaliser
+  output: Dividing by the normal closure is a coequaliser.
+  after:
+  - coproduct
+- id: pushout
+  output: The general theorem gives the pushout.
+  after:
+  - coequaliser
+- id: trivial
+  output: For trivial Z nothing is divided out.
+  after:
+  - pushout
+lean:
+  path: lean/Arche/Lessons/Category/Pushouts.lean
+  declaration: Arche.Lessons.Category.Pushouts.groups
+  scope: >-
+    Steps 1 to 4 for any free product, that is, any coproduct in the category of groups in one universe.
+    A free product exists by freeProduct, which takes the construction and its universal property from
+    Mathlib's Monoid.Coprod, where the prose cites grp.free.free-product-normal-form. Step 2 is the
+    certificate of cat.coequalisers.groups, step 3 is groupPushout, and step 4 is trivialGroup. Also the
+    remark that the leg from a nontrivial Y need not be injective. The last conjunct has the remark on
+    the normal closure and the universal property for groups in independent universes, if the free
+    product has its property for the test group. For Monoid.Coprod it has, for test groups in any
+    universe, by freeFactor. Mathlib's amalgamated products are not used.

@@ -1,0 +1,39 @@
+id: cat.pullback-laws.every-equaliser.witness
+kind: witness
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  Work in the category of sets. Let $X = \lbrace 0, 1 \rbrace$, let $Y = \lbrace \ast \rbrace$, and let $f = g$ be the only function $X \to Y$.
+
+  *Step 1: an equaliser.* The identity $1_X$ is an equaliser of $f$ and $f$ ([[cat.equalisers.equal-pair]]).
+
+  *Step 2: no pullback.* Let $a, b \colon \lbrace \ast \rbrace \to X$ have the values $0$ and $1$. Then $f \circ a = f \circ b$. If $X$ with the legs $1_X$ and $1_X$ were a pullback of $f$ and $f$, some $u \colon \lbrace \ast \rbrace \to X$ would satisfy $1_X \circ u = a$ and $1_X \circ u = b$. Then $a = b$, and this is false. So the square is not a pullback. $\blacksquare$
+
+  *The general reason.* For $f = g$ and $e = 1_X$ the square is a pullback if and only if $f$ is monic ([[cat.pullback-laws.monic-test]]). But $1_X$ is an equaliser of $f$ and $f$ for every $f$.
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.equalisers.equal-pair
+- cat.pullback-laws.monic-test
+refutes: cat.pullback-laws.every-equaliser
+annotations:
+  provenance:
+  - 'Written by Archē for #513.'
+requires:
+- atom: cat.equalisers.equal-pair
+  capability: apply
+  reason: The identity is an equaliser of two equal arrows.
+- atom: cat.pullback.corner
+  capability: apply
+  reason: A commuting pair would have to factor through the square.
+steps:
+- id: equaliser
+  output: The identity of X is an equaliser of f and f.
+- id: fails
+  output: Two different elements form a commuting pair without a factor.
+lean:
+  path: lean/Arche/Lessons/Category/TradingLimits.lean
+  declaration: Arche.Lessons.Category.TradingLimits.everyEqualiser
+  scope: >-
+    Steps 1 and 2 in the category of sets, the negation of the claim for sets in the lowest universe,
+    and the general reason in any category.

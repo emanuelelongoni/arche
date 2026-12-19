@@ -1,0 +1,44 @@
+id: cat.pullback-laws.monic.proof
+kind: proof
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  *Idea.* An arrow into $P$ is determined by its two composites with $p$ and $q$. If $g$ is monic, the composite with $p$ already determines the one with $q$.
+
+  *Step 1: from $p$ to $q$.* Let $j, k \colon T \to P$ satisfy $p \circ j = p \circ k$. Then
+  $$g \circ q \circ j = f \circ p \circ j = f \circ p \circ k = g \circ q \circ k .$$
+  Since $g$ is monic, $q \circ j = q \circ k$.
+
+  *Step 2: conclude by uniqueness.* Put $a = p \circ j$ and $b = q \circ j$. Then $f \circ a = g \circ b$, so there is exactly one $u \colon T \to P$ with $p \circ u = a$ and $q \circ u = b$. Both $j$ and $k$ satisfy these two equations, by step 1. So $j = k$, and $p$ is monic. $\blacksquare$
+
+  *What is used.* That $g$ is monic is used once, in step 1. From the universal property only uniqueness is used.
+source:
+  path: library/evidence/smith-pullbacks.md
+references: []
+proves: cat.pullback-laws.monic
+annotations:
+  provenance:
+  - 'Written by Archē for #511.'
+requires:
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Use the commuting square and the uniqueness of factors.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Cancel g, and check that p can be cancelled.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites.
+steps:
+- id: second-leg
+  output: Equal composites with p give equal composites with q.
+- id: unique
+  output: Both arrows factor the same commuting pair, so they are equal.
+  after:
+  - second-leg
+lean:
+  path: lean/Arche/Lessons/Category/PullbackLaws.lean
+  declaration: Arche.Lessons.Category.PullbackLaws.monic
+  scope: >-
+    For any category and any f. Steps 1 and 2 are SubobjectMeets.leg_mono, which uses the commuting
+    square and the uniqueness of factors, and that g is monic. The existence of factors is not used.

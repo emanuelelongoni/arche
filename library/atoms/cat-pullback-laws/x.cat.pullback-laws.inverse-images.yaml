@@ -1,0 +1,29 @@
+id: x.cat.pullback-laws.inverse-images
+kind: problem
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  Work in the category of sets, and let $f \colon X \to Y$ be a function.
+
+  (a) The matching pairs for $f$ and $1_Y$ form the set $E = \lbrace (x, y) \in X \times Y : f(x) = y \rbrace$. Give a bijection between $E$ and $f^{-1}[Y]$, and give its inverse. Which familiar set is $f^{-1}[Y]$?
+
+  (b) Let $B$ be a subset of $Y$ with inclusion $i$. Let $c \colon T \to X$ and $d \colon T \to B$ satisfy $f \circ c = i \circ d$. Into which subset of $X$ does $c$ map? Conclude that $f^{-1}[B]$, with the inclusion into $X$ and the restriction of $f$, is a pullback of $f$ and $i$.
+
+  (c) Now forget $f$, and let $X$ and $Y$ be subsets of a set $Z$. Use (b) to show that $X \cap Y$ with its two inclusions is a pullback. What does this say when $X$ and $Y$ are disjoint?
+source:
+  path: library/evidence/smith-pullbacks.md
+references: []
+task:
+  level: 1
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #511.'
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: The parts ask for pullbacks.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: The parts use inverse images.

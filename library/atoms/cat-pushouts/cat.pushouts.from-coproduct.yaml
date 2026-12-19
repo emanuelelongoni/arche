@@ -1,0 +1,30 @@
+id: cat.pushouts.from-coproduct
+kind: statement
+cluster: cat-pushouts
+status: draft
+body: |-
+  **Theorem (pushouts from coproducts and coequalisers).** Let $f \colon Z \to X$ and $g \colon Z \to Y$ be arrows of a category. Let $S$ with $i_1 \colon X \to S$ and $i_2 \colon Y \to S$ be a coproduct of $X$ and $Y$. Let $\pi \colon S \to Q$ be a coequaliser of the parallel arrows
+  $$i_1 \circ f, \quad i_2 \circ g \ \colon\ Z \to S .$$
+  Then $Q$ with the legs $\pi \circ i_1$ and $\pi \circ i_2$ is a pushout of $f$ and $g$.
+
+  In words: put $X$ and $Y$ side by side, and then identify the two images of $Z$. In particular a category with all binary coproducts and all coequalisers has a pushout of every wedge.
+source:
+  path: library/evidence/smith-pullbacks.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #517.'
+requires:
+- atom: cat.pushouts.pushout
+  capability: read
+  reason: The result is a pushout.
+- atom: cat.biproduct.coproduct
+  capability: read
+  reason: The construction starts with a coproduct.
+- atom: cat.coequalisers.coequaliser
+  capability: read
+  reason: The second step is a coequaliser.
+relations:
+- relation: same-idea-as
+  target: cat.pullback.square
+  reason: The dual construction. There a product is cut down by an equaliser.

@@ -1,0 +1,59 @@
+id: x.cat.pullback-laws.which-arrows.solution
+kind: solution
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  (a) *One pullback.* Take $X$ with the legs $1_X$ and $g^{-1} \circ f$. It commutes, as $g \circ g^{-1} \circ f = f$. If $f \circ a = g \circ b$, then $b = g^{-1} \circ f \circ a$. So $u = a$ is a factor of the pair $a, b$, and $1_X \circ u = a$ allows no other. This needs only $g^{-1}$, so it works in every category.
+
+  *Every pullback.* By [[cat.pullback-laws.unique]] there is an isomorphism $v \colon P \to X$ with $1_X \circ v = p$. So $p$ is an isomorphism.
+
+  (b) Let $p \circ j = p \circ k$. Then $g \circ q \circ j = f \circ p \circ j = f \circ p \circ k = g \circ q \circ k$, so $q \circ j = q \circ k$, because $g$ is monic. Now $j$ and $k$ have the same composites with both legs. Only one arrow into $P$ can have them, so $j = k$. Nothing was needed about $f$.
+
+  (c) An arrow $u$ with $1_A \circ u = a$ and $1_A \circ u = b$ exists exactly when $a = b$, and then $u = a$ is the only one. So the square is a pullback if and only if $h \circ a = h \circ b$ always implies $a = b$. That is, if and only if $h$ is monic.
+
+  (d) *For $i \colon P' \to P$* the equations are $p \circ i = p'$ and $q \circ i = q'$. The square commutes, since $f \circ p \circ i = g \circ q \circ i$. Let $f \circ a = g \circ b$, and let $u \colon T \to P$ be the factor of $a, b$ through $P$. Then $w = i^{-1} \circ u$ satisfies $p' \circ w = p \circ u = a$ and $q' \circ w = q \circ u = b$. If $w'$ satisfies the same equations, then $i \circ w'$ is a factor of $a, b$ through $P$. So $i \circ w' = u$ and $w' = w$.
+
+  *For $i \colon P \to P'$* the equations are $p' \circ i = p$ and $q' \circ i = q$. Then $p' = p \circ i^{-1}$ and $q' = q \circ i^{-1}$, and the first case applies to $i^{-1} \colon P' \to P$. $\blacksquare$
+
+  The statements are [[cat.pullback-laws.isomorphism]], [[cat.pullback-laws.monic]], [[cat.pullback-laws.monic-test]] and [[cat.pullback-laws.copy]].
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.pullback-laws.copy
+- cat.pullback-laws.isomorphism
+- cat.pullback-laws.monic
+- cat.pullback-laws.monic-test
+- cat.pullback-laws.unique
+solves: x.cat.pullback-laws.which-arrows
+annotations:
+  provenance:
+  - 'Written by Archē for #511.'
+requires:
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Use commuting squares and unique factors.
+- atom: cat.pullback-laws.unique
+  capability: apply
+  reason: Part (a) compares two pullbacks.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Cancel g in part (b), and test h in part (c).
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Cancel g and i with their inverses.
+steps:
+- id: iso
+  output: The object X with the legs 1 and g⁻¹ ∘ f is a pullback, and every other is compared with it.
+- id: monic
+  output: Equal composites with p force equal composites with q.
+- id: test
+  output: A pair factors through two identities exactly when its members are equal.
+- id: copy
+  output: The factor into the copy is the old factor followed by the inverse of i.
+lean:
+  path: lean/Arche/Lessons/Category/PullbackLaws.lean
+  declaration: Arche.Lessons.Category.PullbackLaws.whichArrows
+  scope: >-
+    Parts (a) to (d) in any category. In part (d) both directions of i are covered, with the equations
+    that say that i respects the legs. The arguments are those of isomorphism, monic, monicTest, copy
+    and copyBack.

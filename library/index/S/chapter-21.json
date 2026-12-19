@@ -70,19 +70,28 @@
         193
       ],
       "about": "Two pullbacks of the same corner are compared by exactly one isomorphism that respects the legs.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.receipts.meet-classes",
-        "cat.products.comparison"
+        "cat.pullback-laws.unique",
+        "cat.limits.unique",
+        "cat.pullback-laws.one-leg"
       ],
-      "gap": "Only two monics with a common target are treated, and only up to mutual factorisation. The unique isomorphism between two pullbacks of an arbitrary corner is not stated; nor is the uniqueness of limits (Theorem 84) from which the book reads it off.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.pullback-laws.unique.proof"
+        ],
+        "note": "The step from squares to cones with three legs is added."
       },
       "print": {
         "where": "claim",
         "fault": "false",
-        "note": "The statement mentions only the legs $\\lambda_a,\\lambda_b$ to $D_1$ and claims a unique isomorphism. That fails: in Set take $D_1=D_3=1$ and $D_2=\\{0,1\\}$. The pullback is $D_2$, and both automorphisms of $D_2$ respect the leg to $1$. Uniqueness needs the legs to $D_1$ and to $D_2$."
+        "note": "The statement mentions only the legs $\\lambda_a,\\lambda_b$ to $D_1$ and claims a unique isomorphism. That fails: in Set take $D_1=D_3=1$ and $D_2=\\{0,1\\}$. The pullback is $D_2$, and both automorphisms of $D_2$ respect the leg to $1$. Uniqueness needs the legs to $D_1$ and to $D_2$.",
+        "corrected": [
+          "cat.pullback-laws.one-leg",
+          "cat.pullback-laws.one-leg.witness",
+          "cat.pullback-laws.unique"
+        ]
       }
     },
     {
@@ -93,14 +102,17 @@
         193
       ],
       "about": "A pullback asks for factors only from pairs that commute over the corner, so in general it is not an ordinary product.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.pullback-laws.objects-only",
         "cat.pullback.corner",
-        "cat.pullback.list"
+        "cat.pullback-laws.objects-only.witness"
       ],
-      "gap": "The restricted universal property is there. No atom says that a pullback need not be a product, or gives a square that shows it.",
       "proof": {
-        "compare": "not-held"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.pullback-laws.objects-only.witness"
+        ]
       }
     },
     {
@@ -111,13 +123,16 @@
         193
       ],
       "about": "The notation $X\\times_Z Y$ hides that the vertex depends on the two arrows and not only on $Z$.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.products.fibre-product"
+        "cat.pullback-laws.objects-only",
+        "cat.pullback-laws.objects-only.witness"
       ],
-      "gap": "The warning is made only for fibre products of groups along surjective homomorphisms, not for pullbacks in any category.",
       "proof": {
-        "compare": "not-printed"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.pullback-laws.objects-only.witness"
+        ]
       }
     },
     {
@@ -145,15 +160,20 @@
         194
       ],
       "about": "For subsets $X,Y$ of $Z$ the intersection with its inclusions is a pullback of the two inclusions.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
-        "cat.cues.square",
+        "cat.pullback-laws.sets",
+        "cat.pullback.book",
         "cat.receipts.meet"
       ],
-      "note": "The case of two inclusions has to be read off from the general square test.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "different",
+        "atoms": [
+          "cat.pullback-laws.sets.proof"
+        ],
+        "note": "We read the intersection off from the case of inverse images. The book starts from the matching pairs."
+      },
+      "note": "Clause 3. Clause 4 has the bijection with the matching pairs."
     },
     {
       "id": "S.n21.2.pull-identity",
@@ -163,17 +183,25 @@
         194
       ],
       "about": "Pulling back $1_Y$ along $f:X\\to Y$ gives the inverse image of all of $Y$, which is $X$.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
-        "cat.cues.square"
+        "cat.pullback-laws.sets",
+        "cat.pullback-laws.isomorphism"
       ],
-      "note": "No problem asks why the matching pairs are in bijection with the inverse image.",
       "proof": {
-        "compare": "not-printed"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.pullback-laws.sets.proof",
+          "x.cat.pullback-laws.inverse-images.solution"
+        ]
       },
       "question": {
-        "state": "none"
-      }
+        "state": "set",
+        "atoms": [
+          "x.cat.pullback-laws.inverse-images"
+        ]
+      },
+      "note": "Clauses 2 and 4. The problem asks the question that the book puts in brackets."
     },
     {
       "id": "S.n21.2.inverse-image",
@@ -183,23 +211,26 @@
         195
       ],
       "about": "Pulling back an inclusion $Y^\\prime\\to Y$ along $f$ gives the inverse image of $Y^\\prime$.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
-        "cat.cues.square",
-        "grp.homs.image-and-preimage"
+        "cat.pullback-laws.sets",
+        "cat.cues.square"
       ],
-      "note": "The reader has to specialise the general square test. No atom states that inverse images are pullbacks.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "cat.cues.square.proof"
+          "cat.pullback-laws.sets.proof"
         ]
       },
       "print": {
         "where": "proof",
         "fault": "misprint",
-        "note": "On PDF 195 the text says that $c$ lands in $f^{-1}[Y]$. It should be $f^{-1}[Y^\\prime]$, since $f^{-1}[Y]$ is all of $X$ and says nothing about $c$."
-      }
+        "note": "On PDF 195 the text says that $c$ lands in $f^{-1}[Y]$. It should be $f^{-1}[Y^\\prime]$, since $f^{-1}[Y]$ is all of $X$ and says nothing about $c$.",
+        "corrected": [
+          "cat.pullback-laws.sets.proof"
+        ]
+      },
+      "note": "Clause 1."
     },
     {
       "id": "S.n21.2.kernel",
@@ -228,12 +259,17 @@
         196
       ],
       "about": "Over a terminal object, a binary product is the same as a pullback of the two unique arrows.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The statement that $(L,\\lambda_1,\\lambda_2)$ is a product of $D_1,D_2$ exactly when it is a pullback of $D_1\\to1\\leftarrow D_2$.",
+      "status": "exact",
+      "atoms": [
+        "cat.pullback-laws.over-terminal"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.pullback-laws.over-terminal.proof"
+        ]
+      },
+      "note": "Clause 1, in both directions. The book states one and uses the other for Theorem 90."
     },
     {
       "id": "S.t90",
@@ -243,12 +279,17 @@
         196
       ],
       "about": "A terminal object and all pullbacks give all binary products.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Follows from the missing Theorem 89.",
+      "status": "exact",
+      "atoms": [
+        "cat.pullback-laws.over-terminal"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.pullback-laws.over-terminal.proof"
+        ]
+      },
+      "note": "Clause 2."
     },
     {
       "id": "S.t91",
@@ -258,12 +299,18 @@
         197
       ],
       "about": "If the square with both legs $e$ over $f,g$ is a pullback, then $e$ is an equaliser of $f$ and $g$.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The statement and its proof. Also worth recording that the converse fails: for an equaliser $e$ a commuting pair $f\\circ a=g\\circ b$ need not have $a=b$.",
+      "status": "exact",
+      "atoms": [
+        "cat.pullback-laws.equal-legs",
+        "cat.pullback-laws.every-equaliser"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.pullback-laws.equal-legs.proof"
+        ]
+      },
+      "note": "That the converse fails is recorded as a refuted claim of our own."
     },
     {
       "id": "S.t92.1",
@@ -273,12 +320,18 @@
         198
       ],
       "about": "Two pullback squares side by side form a pullback rectangle.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The pasting half of the pullback lemma.",
+      "status": "exact",
+      "atoms": [
+        "cat.pullback-laws.pasting"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.pullback-laws.pasting.proof"
+        ],
+        "note": "Our proof matches the test data once, for both parts. It also proves that the factor is unique, which the book only asserts."
+      },
+      "note": "Part 1."
     },
     {
       "id": "S.t92.2",
@@ -288,15 +341,24 @@
         198
       ],
       "about": "If the rectangle and its right-hand square are pullbacks, so is the left-hand square.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The cancellation half of the pullback lemma, left to the reader in the book and with no problem atom.",
+      "status": "exact",
+      "atoms": [
+        "cat.pullback-laws.pasting"
+      ],
       "proof": {
-        "compare": "not-printed"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.pullback-laws.pasting.proof",
+          "x.cat.pullback-laws.cut-and-slice.solution"
+        ]
       },
       "question": {
-        "state": "none"
-      }
+        "state": "set",
+        "atoms": [
+          "x.cat.pullback-laws.cut-and-slice"
+        ]
+      },
+      "note": "Part 2, with an example that shows that the right-hand square has to be a pullback."
     },
     {
       "id": "S.n21.4.composite",
@@ -306,11 +368,15 @@
         198
       ],
       "about": "Pulling back along $j\\circ h$ amounts to pulling back along $j$ and then along $h$.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The corollary of the pasting lemma.",
+      "status": "exact",
+      "atoms": [
+        "cat.pullback-laws.in-two-steps"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.pullback-laws.in-two-steps.proof"
+        ]
       }
     },
     {
@@ -321,14 +387,22 @@
         200
       ],
       "about": "A pullback of an isomorphism is an isomorphism, and such a pullback always exists.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Statement, proof and problem.",
+      "status": "exact",
+      "atoms": [
+        "cat.pullback-laws.isomorphism"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.pullback-laws.isomorphism.proof",
+          "x.cat.pullback-laws.which-arrows.solution"
+        ]
       },
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.pullback-laws.which-arrows"
+        ]
       }
     },
     {
@@ -339,19 +413,23 @@
         200
       ],
       "about": "A pullback of a monic along any arrow is monic.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.pullback-laws.monic",
         "cat.receipts.meet"
       ],
-      "gap": "Stated only for a corner of two monics. Step 1 of the proof and the Lean theorem SubobjectMeets.leg_mono use only that the arrow pulled back is monic, so the general claim is certified but has no statement atom and no problem.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "cat.receipts.meet.proof"
+          "cat.pullback-laws.monic.proof",
+          "x.cat.pullback-laws.which-arrows.solution"
         ]
       },
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.pullback-laws.which-arrows"
+        ]
       }
     },
     {
@@ -362,14 +440,22 @@
         201
       ],
       "about": "An arrow $f$ is monic exactly when the square with two identities over the corner $f,f$ is a pullback.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Statement, proof and problem.",
+      "status": "exact",
+      "atoms": [
+        "cat.pullback-laws.monic-test"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.pullback-laws.monic-test.proof",
+          "x.cat.pullback-laws.which-arrows.solution"
+        ]
       },
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.pullback-laws.which-arrows"
+        ]
       }
     },
     {
@@ -380,15 +466,24 @@
         201
       ],
       "about": "A pullback over $V$ is the same as a binary product in the slice category over $V$.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Statement, proof and problem. The slice category itself is held in cat.square.slice.",
+      "status": "exact",
+      "atoms": [
+        "cat.product-examples.slice"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.product-examples.slice.proof",
+          "x.cat.pullback-laws.cut-and-slice.solution"
+        ]
       },
       "question": {
-        "state": "none"
-      }
+        "state": "set",
+        "atoms": [
+          "x.cat.pullback-laws.cut-and-slice"
+        ]
+      },
+      "note": "The atom has both directions. The book proves one."
     },
     {
       "id": "S.t97",
@@ -398,20 +493,34 @@
         203
       ],
       "about": "A square whose vertex is isomorphic to that of a pullback, compatibly with the legs, is again a pullback.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Statement, direct proof and problem; also the general form for limit cones (Theorem 85).",
+      "status": "exact",
+      "atoms": [
+        "cat.pullback-laws.copy",
+        "cat.limits.copy"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.pullback-laws.copy.proof",
+          "x.cat.pullback-laws.which-arrows.solution"
+        ],
+        "note": "The book also reads the theorem off from the one on limits, which is cat.limits.copy."
       },
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.pullback-laws.which-arrows"
+        ]
       },
       "print": {
         "where": "claim",
         "fault": "misprint",
-        "note": "The statement takes $i:L\\to L^\\prime$, but the diagram draws $i$ from $L^\\prime$ to $L$, and the proof uses $i^{-1}\\circ v$ and $i\\circ u^\\prime$, which compose only for $i:L^\\prime\\to L$."
-      }
+        "note": "The statement takes $i:L\\to L^\\prime$, but the diagram draws $i$ from $L^\\prime$ to $L$, and the proof uses $i^{-1}\\circ v$ and $i\\circ u^\\prime$, which compose only for $i:L^\\prime\\to L$.",
+        "corrected": [
+          "cat.pullback-laws.copy"
+        ]
+      },
+      "note": "Stated for an isomorphism from the new vertex to the old one, as in the proof in print. The atom says how to pass from the printed direction to this one."
     },
     {
       "id": "S.d86",
@@ -421,17 +530,16 @@
         203
       ],
       "about": "A pushout is a colimit of a wedge.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "top.loops.span",
-        "top.limits.pushout.factor",
-        "cat.cofinal.colimit",
-        "top.loops.functor-span"
+        "cat.pushouts.pushout",
+        "cat.pushouts.dual",
+        "cat.limits.colimit"
       ],
-      "gap": "The word is defined separately for groups, groupoids and spaces. In any category cat.cofinal.colimit defines colimits of diagrams indexed by a poset, and a wedge is one. Missing are the name, the square form of the definition, and the link with pullbacks in the opposite category.",
       "proof": {
         "compare": "not-printed"
-      }
+      },
+      "note": "The definition has the square form. Clause 1 of the theorem identifies it with the colimit of a wedge, which is the definition in print."
     },
     {
       "id": "S.n21.6.dual-theorems",
@@ -441,12 +549,17 @@
         203
       ],
       "about": "Pushouts are unique up to unique isomorphism, and a pushout of an epic arrow is epic.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Both dual statements, with the rule that a pushout is a pullback in the opposite category.",
+      "status": "exact",
+      "atoms": [
+        "cat.pushouts.dual"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "cat.pushouts.dual.proof-by-duality"
+        ]
+      },
+      "note": "Clauses 2 and 5 are the two that the book names. The other clauses dualise the remaining theorems of Chapter 21 on pullbacks in a general category, except those on products, equalisers and slices."
     },
     {
       "id": "S.n21.6.union",
@@ -456,11 +569,15 @@
         204
       ],
       "about": "The square of inclusions from $X\\cap Y$ to $X\\cup Y$ is a pushout in Set, as well as a pullback.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The gluing of two functions that agree on $X\\cap Y$, stated as a universal property.",
+      "status": "exact",
+      "atoms": [
+        "cat.pushouts.union"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.pushouts.union.proof"
+        ]
       }
     },
     {
@@ -471,21 +588,23 @@
         204
       ],
       "about": "In Set a pushout is the quotient of the disjoint union by the equivalence relation generated by $(f(z),0)\\sim(g(z),1)$.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
-        "top.limits.pushout",
-        "top.limits.pushout.factor",
-        "x.top.limits.squares",
-        "cat.forks.coequaliser"
+        "cat.pushouts.sets",
+        "cat.pushouts.from-coproduct",
+        "top.limits.pushout"
       ],
-      "note": "Stated for topological spaces, so the reader takes discrete ones. The problem x.top.limits.squares does ask for the general construction and its universal property, again for spaces.",
       "proof": {
-        "compare": "not-held"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.pushouts.sets.proof",
+          "x.cat.pushouts.sets.solution"
+        ]
       },
       "question": {
-        "state": "part",
+        "state": "set",
         "atoms": [
-          "x.top.limits.squares"
+          "x.cat.pushouts.sets"
         ]
       }
     },
@@ -497,14 +616,17 @@
         204
       ],
       "about": "Pushouts in Grp are free products with amalgamation.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "top.loops.span",
+        "cat.pushouts.groups",
+        "cat.pushouts.from-coproduct",
         "grp.free.free-product"
       ],
-      "gap": "The universal property is defined and free products are constructed. The quotient of the free product that realises a general pushout, and so its existence, is missing.",
       "proof": {
-        "compare": "not-printed"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.pushouts.groups.proof"
+        ]
       }
     },
     {
@@ -515,22 +637,32 @@
         205
       ],
       "about": "The equaliser of the two legs of the pushout of $f$ with itself is the image of $f$, which gives an epi-mono factorisation.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.quotients.comparison",
-        "cat.quotients.image-law"
+        "cat.pushouts.image",
+        "cat.factor.through-image"
       ],
-      "gap": "The factorisation through $f[X]$ is held. Its description as the equaliser of the cokernel pair is not.",
       "proof": {
-        "compare": "not-held"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.pushouts.image.proof",
+          "x.cat.pushouts.sets.solution"
+        ],
+        "note": "The book prints that f is a fork and reads the factorisation off. It leaves the claim that the equaliser is the image to the reader."
       },
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.pushouts.sets"
+        ]
       },
       "print": {
         "where": "claim",
         "fault": "misprint",
-        "note": "The last sentence calls this a construction by a pullback and an equaliser. The construction on the page uses a pushout and an equaliser."
+        "note": "The last sentence calls this a construction by a pullback and an equaliser. The construction on the page uses a pushout and an equaliser.",
+        "corrected": [
+          "cat.pushouts.image"
+        ]
       }
     },
     {
@@ -541,13 +673,16 @@
         203
       ],
       "about": "The colimit of a corner is its common target, so only wedges give an interesting new colimit.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "cat.pushouts.corner-colimit",
         "cat.cofinal.restriction"
       ],
-      "note": "The three positions of a corner form a directed poset in which the target alone is cofinal. The reader has to make this specialisation.",
       "proof": {
-        "compare": "not-printed"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.pushouts.corner-colimit.proof-by-duality"
+        ]
       }
     }
   ]

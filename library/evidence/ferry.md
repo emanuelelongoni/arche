@@ -105,8 +105,8 @@ alongside the question-first order in the preview.
   supply the corner, diagonal and Definition 85. Keep the [M076 map](../sources/S.p190-193.cocone.json)
   of Definitions 83–84 distinct. `M021/S.p190-193/dual/cocones` keeps
   the completion of 87, cocone category, examples and commentary.
-  Retain Theorem 88 and its precise compatibility conditions, the
-  pullback naming convention and notation.
+  Theorem 88 with its precise compatibility conditions, and the warning
+  about the notation, are now [drafted](smith-pullbacks.md) (#511).
 * [S.p194-197](../sources/S.p194-197.tickets.json) · 194 (176) supplies
   the Set square. The factorisation proof here fills in the check.
   195–196 (177–178) give the kernel with the singleton on the other
@@ -114,21 +114,18 @@ alongside the question-first order in the preview.
   Archē’s. **Next independent slice** `M021/S.p194-197/intersection/diagonal`
   starts on 194 at the two inclusions. That the diagonal of a pullback of
   two monics is their meet is drafted for any category in
-  [`cat.receipts.meet`](../atoms/cat-receipts/cat.receipts.meet.yaml) (#363). What
-  is left is the identification in Set: send ⟨z, z⟩ to z in X ∩ Y both
-  ways, check both legs and try disjoint subsets before returning to
-  the union square on 204. Then keep both inverse-image cases, including
-  the target restriction on 195. Theorems 89–91 and the start of 92
-  remain.
-* **S.p198-201** · `M021/S.p198-201/pasting/two-squares` finishes
-  both parts of 92 including the omitted converse with its exact
-  assumptions. Preserve the intact challenges 93–97, the isomorphism
-  and monomorphism cases, both implications in 95, slice products and
-  the replies, continuing on 202–203.
-* **S.p202-205** · `M021/S.p202-205/pushouts/glue` keeps the end of 97,
-  Definition 86, the union, the tagged quotient and the group remark
-  coordinated with M078. Check the image claim on 205 and reconcile
-  the final use of “pullback” with the displayed pushout before reuse.
+  [`cat.receipts.meet`](../atoms/cat-receipts/cat.receipts.meet.yaml) (#363). The
+  identification in Set, with disjoint subsets, and both inverse-image
+  cases are in
+  [`cat.pullback-laws.sets`](../atoms/cat-pullback-laws/cat.pullback-laws.sets.yaml)
+  (#511). Theorems 89–91 are [drafted](smith-pullbacks.md) too (#513).
+* **S.p198-201** · `M021/S.p198-201/pasting/two-squares`. Both parts of
+  92, with the exact assumptions of the part that the book omits, and the
+  challenges 93–97 are now [drafted](smith-pullbacks.md) (#511, #512).
+* **S.p202-205** · `M021/S.p202-205/pushouts/glue`. The end of 97,
+  Definition 86, the union, the tagged quotient, the group remark and the
+  image claim on 205 are now [drafted](smith-pullbacks.md) (#511, #517).
+  The final use of “pullback” is a slip for the displayed pushout.
 * [S.p206-209](../sources/S.p206-209.square.json) · Theorem 98 on
   206 (188) and again with proof on 208–209 (190–191) has one target.
   `M021/S.p206-209/ternary/conditions` must specify how to constrain
@@ -137,7 +134,9 @@ alongside the question-first order in the preview.
   99–102 for reconciliation with their proofs.
 * **S.p210-213** · `M021/S.p210-213/finite/two-products` keeps
   Theorems 99 and 99*, with each arrow occurrence, empty diagram and
-  uniqueness checked. Preserve 100–101 including the diagonal construction.
+  uniqueness checked. Theorem 100 with the diagonal construction is
+  [drafted](../atoms/cat-pullback-laws/cat.pullback-laws.equalisers.yaml)
+  (#513). Preserve 101.
 * **S.p214-215** · `M021/S.p214-215/small/products` keeps Definitions
   88–90, the hypotheses and proofs of 103–106, structured categories,
   duals and the final preorder example.

@@ -1,0 +1,38 @@
+id: cat.pullback-laws.equal-legs.proof
+kind: proof
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  *Idea.* A fork on $f$ and $g$ is a commuting pair whose two members are equal.
+
+  *Step 1: $e$ is a fork.* The square commutes, so $f \circ e = g \circ e$.
+
+  *Step 2: every fork factors once.* Let $k \colon W \to X$ satisfy $f \circ k = g \circ k$. Then $k$ and $k$ form a commuting pair over $f$ and $g$. So there is exactly one $u \colon W \to E$ with $e \circ u = k$ and $e \circ u = k$. The two equations are the same. So there is exactly one $u$ with $e \circ u = k$. $\blacksquare$
+
+  *What was not used.* The square is also universal for commuting pairs $a, b$ with $a \ne b$. We used only the pairs $k, k$. This is why the converse can fail.
+source:
+  path: library/evidence/smith-pullbacks.md
+references: []
+proves: cat.pullback-laws.equal-legs
+annotations:
+  provenance:
+  - 'Written by Archē for #513.'
+requires:
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Test the square with two equal arrows.
+- atom: cat.pullback.equaliser
+  capability: apply
+  reason: Check the definition of an equaliser.
+steps:
+- id: fork
+  output: The commuting square says that e is a fork.
+- id: universal
+  output: The pair k, k has exactly one factor.
+  after:
+  - fork
+lean:
+  path: lean/Arche/Lessons/Category/TradingLimits.lean
+  declaration: Arche.Lessons.Category.TradingLimits.equalLegs
+  scope: >-
+    The theorem in any category, with both steps.

@@ -1,0 +1,27 @@
+id: cat.pullback-laws.copy
+kind: statement
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  **Theorem (a copy of a pullback is a pullback).** Let $P$ with $p \colon P \to X$ and $q \colon P \to Y$ be a pullback of $f \colon X \to Z$ and $g \colon Y \to Z$ in a category. Let $i \colon P' \to P$ be an isomorphism. Then $P'$ with the legs
+  $$p \circ i \colon P' \to X, \qquad q \circ i \colon P' \to Y$$
+  is also a pullback of $f$ and $g$.
+
+  *Direction of $i$.* Here $i$ goes from the new vertex to the old one. Suppose instead that we are given legs $p'$, $q'$ out of $P'$ and an isomorphism $k \colon P \to P'$ with $p' \circ k = p$ and $q' \circ k = q$. Then take $i = k^{-1}$. This gives $p' = p \circ i$ and $q' = q \circ i$, and the theorem applies.
+source:
+  path: library/evidence/smith-pullbacks.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #511.'
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: The statement is about pullbacks.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The arrow i is an isomorphism.
+relations:
+- relation: specialises
+  target: cat.limits.copy
+  reason: It is one half of that theorem, for the limit of a corner. There the converse is shown as well.

@@ -47,13 +47,15 @@ def test_follow_the_disputed_step_and_return_to_the_same_filtered_list():
     assert "primitive" in step["remaining"]
     assert detail["rows"] == coverage(*detail["return_to"])["rows"]
     assert "F.x11.1" in detail["rows"] and "F.x1.1" not in detail["rows"]
-    open_part = coverage(*RANGE, "--unit", "F.x11.18", "--part", "splitting-field")
-    assert open_part["detail"]["status"] == "missing"
-    gap = open_part["detail"]["step"]
-    assert "every irreducible" in gap["remaining"] and "n = 1" in gap["remaining"]
-    assert "2.24" not in gap["remaining"]
-    assert "11.17" in gap["cross_reference"] and "2.24" in gap["cross_reference"]
-    assert "already" in gap["cross_reference"]
+    drafted = coverage(*RANGE, "--unit", "F.x11.18", "--part", "splitting-field")
+    assert drafted["detail"]["status"] == "draft"
+    step = drafted["detail"]["step"]
+    record = json.loads((REPO / "library/sources/F.x11.18.json").read_text())
+    assert step["drafts"] and set(step["drafts"]) <= set(record["successors"].values())
+    assert "every irreducible" in step["remaining"] and "n = 1" in step["remaining"]
+    assert "2.24" not in step["remaining"]
+    assert "11.17" in step["cross_reference"] and "2.24" in step["cross_reference"]
+    assert "already" in step["cross_reference"]
 
 
 def isolated_report(root):
@@ -158,7 +160,7 @@ def test_a_missing_argument_is_named_even_while_the_solution_file_exists(tmp_pat
     assert result["formal"]["checks"]["fld.finite.union-field.proof"]["status"] == "stale"
     assert result["formal"]["matched_occurrences"]["import_checked"] == 0
     assert result["practice"]["with_solution"] == 7
-    assert result["mathematics"]["parts"] == {"of": 8, "missing": 2, "draft": 5, "disputed": 1}
+    assert result["mathematics"]["parts"] == {"of": 8, "missing": 1, "draft": 6, "disputed": 1}
 
 
 def test_smiths_two_challenges_share_a_passage_without_a_numbered_start():
@@ -195,13 +197,23 @@ def test_journal_disposition_is_separate_from_release_and_lost_source_access(tmp
     assert accessible["release"] == focused["release"]
 
 
-def test_unfinished_source_reconstruction_is_visible_from_the_short_edition_report():
+def test_unfinished_source_reconstruction_is_visible_from_the_short_edition_report(tmp_path):
     report = coverage("--edition", "F", "--summary")
     assert "rows" not in report
-    assert "splitting-field" in report["unsolved"]["F.x11.18"]
-    assert report["mathematics"]["parts"] == {"of": 32, "missing": 1, "disputed": 1, "draft": 30}
+    assert report["unsolved"] == {}
+    assert report["mathematics"]["parts"] == {"of": 32, "disputed": 1, "draft": 31}
     assert report["source"]["passages"] == {"of": 61, "partial": 15, "missing": 46}
     assert report["release"]["unassessed"] == 212
+    # Reopen the step in a disposable copy. The summary has to name it again.
+    reopened = isolated_report(tmp_path)
+    path = tmp_path / "commission/coverage/F.x11.18.json"
+    notes = json.loads(path.read_text())
+    notes["parts"]["splitting-field"]["status"] = "missing"
+    path.write_text(json.dumps(notes))
+    report = reopened("--summary")
+    assert "rows" not in report
+    assert report["unsolved"] == {"F.x11.18": ["splitting-field"]}
+    assert report["mathematics"]["parts"]["missing"] == 1
 
 
 def test_a_legacy_id_can_be_inspected_without_changing_the_list():

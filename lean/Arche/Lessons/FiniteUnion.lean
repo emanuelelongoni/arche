@@ -9,6 +9,7 @@ variable (F : Type u) (Ω : Type v) [Field F] [Fintype F] [Field Ω] [Algebra F 
 /-- fld.finite.degree-zero -/
 def EveryDegree : Prop := ∀ n : ℕ, ∃ E : Subfield Ω, Nat.card E = Fintype.card F ^ n
 
+omit [Field F] [Algebra F Ω] in
 /-- fld.finite.degree-zero.witness refutes fld.finite.degree-zero. -/
 theorem degreeZero :
     (¬ ∃ E : Subfield Ω, Nat.card E = Fintype.card F ^ 0) ∧ ¬ EveryDegree F Ω ∧

@@ -27,11 +27,11 @@ group returns, inquiries and named residuals. The [completion guide](programme.m
 shows how to test the result after every opening ticket closes, resume a
 stopped build and withdraw a proof witness from a closed miniature inquiry.
 
-## Find the missing proof
+## Find where a printed proof needed repair
 
 After trying the [finite tower problem](../library/study/finite-towers.html),
-follow the [coverage report](coverage/README.md) from Roman IV to an
-unfinished splitting-field argument. From the repository root run
+follow the [coverage report](coverage/README.md) from Roman IV to the
+splitting-field argument. It is drafted and awaits an independent reading. From the repository root run
 
 ```sh
 python3 tools/work.py coverage --edition F --summary | python3 -m json.tool
@@ -88,10 +88,11 @@ Start at [the finite tower problem](../library/study/finite-towers.html).
 In Roman IV, exercises 11.18–19 (PDF 214–215), locating one algebraic
 element, putting two elements in a common stage and proving that a union
 is a splitting field are distinct demands. Follow the [coverage report](coverage/README.md)
-to the field step and the missing splitting argument. The
+to the field step and the drafted splitting argument. The
 [recovery rehearsal](../tests/fixtures/work/recovery-simulation.jsonl)
 uses those targets. Every actor, revision, branch, issue, check, finding
 and dependency in the rehearsal is fictional. It adds no catalogue evidence.
+Its splitting task dates from before the catalogue had that argument.
 
 ```sh
 demo=tests/fixtures/work/recovery-simulation.jsonl
@@ -110,7 +111,7 @@ applies to offers. The journal always checks the actor on the actual claim.
 | --- | --- |
 | `M047/F.x11.18/locate/degree` | Read the finite-degree step independently. Dee recorded only a writer-briefed import. |
 | `M047/F.x11.19/field/together` | Verify Fay’s new head `sim-repair`. The old check and review are stale. |
-| `M047/F.x11.18/splitting/irreducibles` | Supply the missing splitting argument. The coverage report still shows the gap. |
+| `M047/F.x11.18/splitting/irreducibles` | Supply the splitting argument. The fictional journal leaves this task open. The coverage report shows the catalogue’s own draft. |
 
 The cubic witness is held for a prerequisite. The expired build remained
 assigned to Cal until the explicit recovery. See `conflicts.too-early`,

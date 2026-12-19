@@ -12,6 +12,7 @@ import Arche.Lessons.Category.Biproduct
 import Arche.Lessons.Category.Cancellation
 import Arche.Lessons.Category.CharacteristicEqualiser
 import Arche.Lessons.Category.CofinalStages
+import Arche.Lessons.Category.CommutingDrawings
 import Arche.Lessons.Category.ContravariantHom
 import Arche.Lessons.Category.Cues
 import Arche.Lessons.Category.Evaluation

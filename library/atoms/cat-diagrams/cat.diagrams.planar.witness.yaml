@@ -51,3 +51,12 @@ steps:
   output: The two routes from A to B have the values 0 and 1.
   after:
   - drawing
+lean:
+  path: lean/Arche/Lessons/Category/CommutingDrawings.lean
+  declaration: Arche.Lessons.Category.CommutingDrawings.planarRuleFails
+  scope: The drawing with five nodes and six edges in Set has no directed cycle, the polygons with the corners
+    A, C, E, D and E, C, B, D commute, and the whole drawing does not. Each polygon is given by its four boundary
+    edges, and all directed paths along them are compared. upperNothing lists the paths of the upper polygon
+    and lowerCommutes uses that its two routes start at the empty set. That the drawing has no crossings and
+    that its bounded regions are these two polygons is read from the positions in the text and is not part
+    of the Lean type.

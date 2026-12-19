@@ -90,8 +90,11 @@ proof by transport of a square.
 * **220–223 (202–205)**. `M022/S.p220-223/images/least` keeps
   Theorem 108, Definition 93 and its comparison question, the size
   discussion, Theorem 109 and the Grp, Vect and Top comparisons.
-  Preserve the alternate conventions for subobjects, Definition 94
-  and Theorems 110–111 on intersections, with M021.
+  Preserve the alternate conventions for subobjects. Definition 94 and
+  Theorem 111 are drafted in [the pullback as a meet](../atoms/cat-receipts/cat.receipts.meet.yaml),
+  and Theorem 110 in [the meet of classes](../atoms/cat-receipts/cat.receipts.meet-classes.yaml)
+  (#363, [map](../sources/S.p220-223.meet.json)). Smith’s route to 110
+  through the uniqueness of pullbacks remains.
 * [224–227 (206–209)](../sources/S.p224-227.classifier.json).
   The row rule, Definition 95 and only the first assertion of 112
   are used in Set. **Next independent slice**

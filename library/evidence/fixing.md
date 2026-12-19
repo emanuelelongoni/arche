@@ -144,7 +144,7 @@ work at each block, leaving its full occurrence survey open.
 
 | Unit | Demand and route | Scope retained |
 | --- | --- | --- |
-| F.p084-087 | symmetric/leading | Symmetric functions, elementary examples and Newton’s theorem |
+| F.p084-087 | symmetric/leading | Symmetric functions, elementary examples and Newton’s theorem. [The leading term](../atoms/symmetric-polynomials/fld.symm.leading-exponent.yaml) of a product of elementary symmetric polynomials (Lemma 3.4, part 2) and [one cancellation step](../atoms/symmetric-polynomials/fld.symm.cancel-one-term.yaml) are drafted (#321, [map](../sources/F.p084-087.symmetric.json)). The general polynomial in 3.3, the independence in 3.7 and the induction for Newton’s theorem 3.11 remain |
 | F.p088-091 | induction/formulas | Finish the symmetric argument and begin the overview |
 | F.p092-095 | formulas/construction | What a formula must express and the allowed steps |
 | F.p096-099 | closure/axioms | Finish the overview and begin the closure and fixed-field terminology |

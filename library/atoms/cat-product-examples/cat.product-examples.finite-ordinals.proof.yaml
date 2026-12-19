@@ -50,3 +50,12 @@ steps:
   output: Counting arrows from 1 gives s = mn.
 - id: only-coproduct
   output: Counting arrows to 2 gives s = m + n.
+lean:
+  path: lean/Arche/Lessons/Category/ProductExamples.lean
+  declaration: Arche.Lessons.Category.ProductExamples.finite_ordinals
+  scope: >-
+    Parts 1 to 3, with Fin n for the object n, including m = 0 and n = 0. Also the product in the opposite
+    category, the two lists of values for 2 and 3, and the numbers 2 and 4 in the last remark. Step 1 is
+    add_function, step 2 is rows and in_range, where the row is the quotient k / n, step 3 is mul_function,
+    steps 4 and 5 are only_product and only_coproduct. Mathlib's coding of pairs of finite ordinals is not
+    used.

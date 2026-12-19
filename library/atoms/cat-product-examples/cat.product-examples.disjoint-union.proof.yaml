@@ -31,3 +31,11 @@ steps:
   output: The two functions define one function by cases on the tag.
 - id: unique
   output: The two equations fix the value at every member.
+lean:
+  path: lean/Arche/Lessons/Category/ProductExamples.lean
+  declaration: Arche.Lessons.Category.ProductExamples.disjoint_union
+  scope: >-
+    Both parts, the plain union of two equal one-element sets, and the case X empty. The tagged union is
+    Lean's sum type, where inl x is (x, 0) and inr y is (y, 1). The first conjunct is the coproduct property
+    in the category of types in one universe. The second gives existence and uniqueness with X, Y and S in
+    independent universes. Steps 1 and 2 are by_cases_on_tag.

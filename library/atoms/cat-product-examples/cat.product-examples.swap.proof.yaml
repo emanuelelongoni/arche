@@ -42,3 +42,12 @@ steps:
   output: If there is at most one arrow P → X, the swap is the identity.
 - id: sets
   output: On pairs the swap moves (x, x′) when x ≠ x′.
+lean:
+  path: lean/Arche/Lessons/Category/ProductExamples.lean
+  declaration: Arche.Lessons.Category.ProductExamples.swap
+  scope: >-
+    Parts 1 to 3, for any category with objects and arrows in independent universes and any product of X
+    with itself. The swap exists and is unique, it is its own inverse, and conditions (a), (b) and (c) are
+    equivalent. For types in any one universe the swap exchanges the entries, and it is the identity exactly
+    when all elements are equal. The last conjunct is the warning. An isomorphism that respects both
+    projections is the identity. Step 1 is swap_twice, steps 2 to 4 are swap_trivial, step 5 is swap_sets.

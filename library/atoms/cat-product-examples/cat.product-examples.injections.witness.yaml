@@ -42,3 +42,13 @@ steps:
   output: The injections identify different members.
   after:
   - coproduct
+lean:
+  path: lean/Arche/Lessons/Category/ProductExamples.lean
+  declaration: Arche.Lessons.Category.ProductExamples.injections
+  scope: >-
+    The zero ring is a coproduct of ℤ/2 and ℤ/3 in the category of rings whose underlying types lie in the
+    lowest universe, its two injections are not injective, and the first is not monic. So the claim fails
+    for categories made from sets with admissible functions, as in cat.examples.concrete. Step 1 is
+    one_element, for a ring in any universe, and it uses only the rules for sums and for 1. Step 2 is
+    zero_ring. The argument in the refuted claim, for the case of an arrow from Y to X, is
+    injective_if_arrow.

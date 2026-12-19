@@ -1,0 +1,74 @@
+id: grp.products.false-infinite-cyclic-is-cancellable.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  *Idea.* Let $\mathbb{Z}$ act on $\mathbb{Z}/11$ through powers of $2$ in two ways, the generator acting once as $2$ and once as $8 = 2^3$. Alone, $\mathbb{Z}$ has only the generators $1$ and $-1$, and neither of them turns $8$ into $2$. One further factor $\mathbb{Z}$ gives room for a change of basis of $\mathbb{Z}^2$ that does.
+
+  *The groups.* For $k = 2$ and $k = 8$ let $G_k = \mathbb{Z}/11 \rtimes \mathbb{Z}$, where $1 \in \mathbb{Z}$ acts as $x \mapsto kx$. Its elements are the pairs $(x, j)$, with
+
+  $$(x, j)(x', j') = (x + k^j x',\ j + j') ,$$
+
+  where $k^j$ is a power of the unit $k$ modulo $11$. Since $(x, j) = (1, 0)^x (0, 1)^j$, two elements generate $G_k$. We use three congruences modulo $11$: $2^{10} = 1024 \equiv 1$, then $8^7 = 2^{21} \equiv 2$, and $8^{-1} \equiv 7$, because $8 \cdot 7 = 56 \equiv 1$.
+
+  *Step 1: $G_2 \times \mathbb{Z} \cong G_8 \times \mathbb{Z}$.* Define maps in the two directions by
+
+  $$\Phi\bigl((x, a), b\bigr) = \bigl((x,\ 7a + 10b),\ 2a + 3b\bigr), \qquad \Psi\bigl((x, c), d\bigr) = \bigl((x,\ 3c - 10d),\ -2c + 7d\bigr) .$$
+
+  They undo each other. For $\Psi \circ \Phi$ this is $3(7a + 10b) - 10(2a + 3b) = a$ and $-2(7a + 10b) + 7(2a + 3b) = b$. For $\Phi \circ \Psi$ it is $7(3c - 10d) + 10(-2c + 7d) = c$ and $2(3c - 10d) + 3(-2c + 7d) = d$.
+
+  It remains to see that $\Phi$ is a homomorphism. Its two integer coordinates are additive in $(a, b)$. In the coordinate in $\mathbb{Z}/11$, the product of $((x, a), b)$ and $((x', a'), b')$ has $x + 2^a x'$, and the product of their images has $x + 8^{7a + 10b} x'$. These agree, and this is the decisive point:
+
+  $$8^{7a + 10b} = 2^{21a + 30b} = 2^a \cdot (2^{10})^{2a + 3b} \equiv 2^a \pmod{11} .$$
+
+  The number $7$ is there because $8^7 \equiv 2$. The term $10b$ adds nothing modulo $11$, because $8^{10} = (2^{10})^3 \equiv 1$, and it lets the matrix with rows $(7, 10)$ and $(2, 3)$ have determinant $1$.
+
+  *Step 2: what an isomorphism $G_2 \to G_8$ would do to the generators.* Suppose $\theta : G_2 \to G_8$ is an isomorphism. In each $G_k$ the projection $(x, j) \mapsto j$ is a homomorphism to $\mathbb{Z}$, so an element with $j \ne 0$ has infinite order, while $(x, 0)^{11} = (11x, 0)$ is the identity. The elements of finite order are therefore exactly the $(x, 0)$, and $\theta$ maps those of $G_2$ onto those of $G_8$. So $\theta(1, 0) = (u, 0)$ with $u \ne 0$.
+
+  Let $\theta(0, 1) = (y, j)$. Every element of $G_2$ is $(x, 0)(0, 1)^l$, and its image has second coordinate $lj$. As $\theta$ is onto, $lj = 1$ for some $l$. Hence $j = 1$ or $j = -1$.
+
+  *Step 3: neither sign is possible.* In $G_2$ we have $(0, 1)(1, 0) = (2, 1) = (2, 0)(0, 1)$. Apply $\theta$, with $\theta(2, 0) = \theta(1, 0)^2 = (2u, 0)$:
+
+  $$(y + 8^j u,\ j) = (y, j)(u, 0) = (2u, 0)(y, j) = (2u + y,\ j) .$$
+
+  So $8^j u = 2u$ in $\mathbb{Z}/11$, and $u$ can be cancelled because $11$ is prime and $u \ne 0$. This gives $8^j \equiv 2 \pmod{11}$. But $8^1 = 8$ and $8^{-1} \equiv 7$, and neither is $2$ modulo $11$. Hence $G_2 \not\cong G_8$. $\blacksquare$
+
+  *Why this does not contradict the finite theorem.* In [[grp.products.cancellation]] all groups are finite. Here $G_2$, $G_8$ and $\mathbb{Z}$ are infinite.
+source:
+  path: library/evidence/roman-index-groups.md
+refutes: grp.products.false-infinite-cyclic-is-cancellable
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: Steps 2 and 3 use that an isomorphism preserves the set of elements of finite order, and then how a
+    generator of the quotient by it can act on it.
+references:
+- grp.products.cancellation
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Multiply in both semidirect products, where a power of k acts on the first coordinate.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Multiply coordinate by coordinate in the products with ℤ.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: Check that the explicit map is a homomorphism with a two-sided inverse, and use an assumed isomorphism
+    in steps 2 and 3.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism carries the elements of finite order onto the elements of finite order.
+relations:
+- relation: same-idea-as
+  target: grp.products.false-conjugate-images-infinite-cyclic.witness
+  reason: Both separate two groups ℤ/11 ⋊ ℤ by the elements of finite order and the two generators of ℤ. That witness
+    uses the multipliers 4 and 5, and does not multiply by a further ℤ.
+steps:
+- id: product
+  output: The maps Φ and Ψ are inverse to each other and Φ is a homomorphism, so G₂ × ℤ ≅ G₈ × ℤ.
+- id: shape
+  output: An isomorphism θ from G₂ to G₈ has θ(1, 0) = (u, 0) with u ≠ 0 and θ(0, 1) = (y, j) with j = ±1.
+  technique: tech.distinguish-by-an-invariant
+- id: clash
+  output: Then 8 to the power j is 2 modulo 11, which fails for j = 1 and for j = −1, so G₂ ≇ G₈.
+  after:
+  - shape

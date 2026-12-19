@@ -1,0 +1,36 @@
+id: cat.complete.algebras
+kind: statement
+cluster: cat-complete
+status: draft
+body: |-
+  **Theorem (products of monoids and of abelian groups, equalisers of abelian groups and of rings).** Rings have an identity element $1$, and homomorphisms of rings preserve it.
+
+  1. *Products of monoids.* Let $(M_j)_{j \in J}$ be monoids, with $J$ a set. The set $\prod_j M_j$ of all families $(x_j)$ with $x_j \in M_j$ is a monoid with $(x_j)(y_j) = (x_j y_j)$ and with the family of the identity elements as identity. With its projections it is a product of the family in the category of monoids.
+  2. *Abelian groups.* If all $A_j$ are abelian, then the direct product $\prod_j A_j$ is abelian, and it is a product of the family in the category of abelian groups. If $f, g \colon A \to B$ are homomorphisms of abelian groups, the subgroup $\lbrace a \in A : f(a) = g(a) \rbrace$ with its inclusion is an equaliser in this category.
+  3. *Equalisers of rings.* Let $f, g \colon R \to S$ be homomorphisms of rings. Then $E = \lbrace r \in R : f(r) = g(r) \rbrace$ is a subring of $R$ with the same identity element, and $E$ with its inclusion is an equaliser of $f$ and $g$ in the category of rings. If $R$ is commutative, so is $E$. So the same holds in the category of commutative rings.
+
+  *Example.* Let $f$ be the identity of the complex numbers and $g$ the conjugation $a + bi \mapsto a - bi$. Both are homomorphisms of rings. They agree exactly at the real numbers, so the inclusion of $\mathbb{R}$ in $\mathbb{C}$ is an equaliser.
+
+  The products of groups and rings and the equalisers of monoids and groups were treated before ([[grp.products.product-universal-property-family]], [[cat.families.rings-and-spaces]], [[cat.equaliser-examples.monoids]]).
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.equaliser-examples.monoids
+- cat.families.rings-and-spaces
+- grp.products.product-universal-property-family
+annotations:
+  provenance:
+  - 'Written by Archē for #515.'
+requires:
+- atom: cat.families.product
+  capability: read
+  reason: Clauses 1 and 2 describe products of families.
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: Clauses 2 and 3 describe equalisers.
+- atom: cat.examples.rings-and-boolean-algebras
+  capability: read
+  reason: It fixes the homomorphisms of rings.
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: It defines the direct product of groups.

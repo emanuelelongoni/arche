@@ -1,0 +1,53 @@
+id: cat.complete.standard
+kind: statement
+cluster: cat-complete
+status: draft
+body: |-
+  **Theorem (six complete categories).** In each of the following categories let the objects be all the structures of the kind whose underlying set lies in one fixed universe. The categories
+  $$\mathsf{Set}, \quad \mathsf{Mon}, \quad \mathsf{Grp}, \quad \mathsf{Ab}, \quad \mathsf{Ring}, \quad \mathsf{Top}$$
+  of sets, monoids, groups, abelian groups, rings and topological spaces are complete. So they are also finitely complete. The same holds for commutative rings.
+
+  *The same formula each time.* Let $D$ be a small diagram in one of them, with indices $j \in J$ and with arrows $D_e \colon D_k \to D_l$ for the edges $e \colon k \to l$. A limit is the set
+  $$L = \bigl\lbrace (x_j)_{j \in J} \in \textstyle\prod_j D_j \ :\ D_e(x_k) = x_l \text{ for every edge } e \colon k \to l \bigr\rbrace$$
+  of *matching families*, with $(x_j) \mapsto x_i$ as its leg to $D_i$. The operations are formed coordinate by coordinate. For spaces, $L$ has the subspace topology from the product topology.
+
+  *Where the parts come from.*
+
+  | Category | Small products | Equalisers |
+  |---|---|---|
+  | sets | [[cat.families.sets]] | [[cat.forks.equaliser]] |
+  | monoids | [[cat.complete.algebras]] | [[cat.equaliser-examples.monoids]] |
+  | groups | [[grp.products.product-universal-property-family]] | [[cat.equaliser-examples.monoids]] |
+  | abelian groups | [[cat.complete.algebras]] | [[cat.complete.algebras]] |
+  | rings | [[cat.families.rings-and-spaces]] | [[cat.complete.algebras]] |
+  | spaces | [[cat.families.rings-and-spaces]] | [[cat.equaliser-examples.spaces]] |
+
+  *Example.* Take the rings $\mathbb{Z}/4$ and $\mathbb{Z}/6$ and their reductions modulo $2$,
+  $$\mathbb{Z}/4 \to \mathbb{Z}/2 \leftarrow \mathbb{Z}/6 .$$
+  A matching family is a pair $(a, b)$ in which $a$ and $b$ are both even or both odd. The third entry is their common class modulo $2$. There are $2 \cdot 3 + 2 \cdot 3 = 12$ such pairs, and they form a ring.
+
+  *Why all structures of a universe.* The proof forms new sets out of given ones: the product of a family and a subset of it. They lie in the same universe. A category that contains only some monoids can fail to have equalisers ([[cat.equaliser-examples.separation]]).
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.complete.algebras
+- cat.equaliser-examples.monoids
+- cat.equaliser-examples.separation
+- cat.equaliser-examples.spaces
+- cat.families.rings-and-spaces
+- cat.families.sets
+- cat.forks.equaliser
+- grp.products.product-universal-property-family
+annotations:
+  provenance:
+  - 'Written by Archē for #515.'
+requires:
+- atom: cat.complete.complete
+  capability: read
+  reason: The theorem says that these categories are complete.
+- atom: cat.examples.rings-and-boolean-algebras
+  capability: read
+  reason: It fixes the category of rings.
+- atom: top.limits.continuity
+  capability: read
+  reason: It fixes the arrows between spaces.

@@ -1,0 +1,35 @@
+id: cat.complete.finite-sets
+kind: statement
+cluster: cat-complete
+status: draft
+body: |-
+  **Theorem (finite sets are finitely complete and not complete).** Let $\mathsf{FinSet}$ be the category of finite sets and all functions between them ([[cat.examples.finite-sets]]).
+
+  1. $\mathsf{FinSet}$ is finitely complete.
+  2. For every natural number $n$ let $X_n = \lbrace 0, 1 \rbrace$. The family $(X_n)_{n \in \mathbb{N}}$ has no product in $\mathsf{FinSet}$. So $\mathsf{FinSet}$ is not complete.
+
+  It is not enough for clause 2 to say that the Cartesian product of the family is an infinite set. That excludes one candidate. Another finite set, with other projections, might still have the property of a product. The proof excludes all finite sets at once.
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.examples.finite-sets
+annotations:
+  provenance:
+  - 'Written by Archē for #515.'
+requires:
+- atom: cat.examples.finite-sets
+  capability: read
+  reason: It defines the category.
+- atom: cat.complete.finitely-complete
+  capability: read
+  reason: Clause 1 claims this property.
+- atom: cat.complete.complete
+  capability: read
+  reason: Clause 2 denies this one.
+- atom: cat.families.product
+  capability: read
+  reason: Clause 2 is about a product of a family.
+relations:
+- relation: same-idea-as
+  target: cat.product-examples.missing
+  reason: There arrows from a one-element set are counted to show that a product is missing.

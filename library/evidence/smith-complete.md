@@ -42,3 +42,33 @@ Where we differ from the book:
   that proof it does not. The third coordinate stays free, and the
   equaliser can be too large. It has to be equated with the common value as
   well, as in Theorem 99*.
+
+## Which categories are complete
+
+Ticket #515. Cluster [cat-complete](../clusters/cat-complete.json).
+
+| Unit | PDF | Atoms |
+|---|---|---|
+| `S.t102`, `S.t104` | 207, 214 | [Six complete categories](../atoms/cat-complete/cat.complete.standard.yaml) with the [proof](../atoms/cat-complete/cat.complete.standard.proof.yaml), for sets, monoids, groups, abelian groups, rings and spaces. For finite sets, clause 1 of the theorem in the next line |
+| `S.n22.5.finset` | 214 | [Finite sets are finitely complete and not complete](../atoms/cat-complete/cat.complete.finite-sets.yaml) with the [proof](../atoms/cat-complete/cat.complete.finite-sets.proof.yaml) |
+| `S.n22.1.incomplete` | 207 | [Completeness of a partial order](../atoms/cat-complete/cat.complete.poset.yaml) with the [proof](../atoms/cat-complete/cat.complete.poset.proof.yaml) and three examples |
+
+The products of monoids and of abelian groups, and the equalisers of abelian
+groups and of rings, were not held before. They are in
+[one theorem](../atoms/cat-complete/cat.complete.algebras.yaml) with its
+[proof](../atoms/cat-complete/cat.complete.algebras.proof.yaml). The table in the
+theorem on six categories names the source of every other product and
+equaliser. The product topology is the one of
+[rings and spaces](../atoms/cat-families/cat.families.rings-and-spaces.yaml),
+where the coordinate test for continuity is quoted.
+
+Where we differ from the book:
+
+* The book draws both theorems at once from the ingredients. We name the
+  ingredient for each category, and give one formula for the limit.
+* In the book a ring has an identity element and homomorphisms preserve it. We
+  use the same convention, and say that commutative rings are included.
+* The book calls it evident that the finite sets are not complete. We prove
+  that a countable family of two-element sets has no product among them.
+* The book says that a partial order may lack products. We say exactly when a
+  partial order is finitely complete and when it is complete.

@@ -1,0 +1,55 @@
+id: cat.complete.finite-sets.proof
+kind: proof
+cluster: cat-complete
+status: draft
+body: |-
+  *Step 1: finite limits.* We check the three conditions in clause 2 of [[cat.complete.finite-limits]].
+
+  - A one-element set is finite. From every set there is exactly one function to it, so it is terminal.
+  - Let $X$ and $Y$ be finite. Then $X \times Y$ is finite. By [[cat.families.sets]] it is a product of $X$ and $Y$ among all sets. The functions between finite sets are the same in both categories, so it is a product in $\mathsf{FinSet}$.
+  - Let $f, g \colon X \to Y$ be functions between finite sets. The subset of $X$ where they agree is finite. It is an equaliser among all sets ([[cat.forks.equaliser]]), and so also in $\mathsf{FinSet}$.
+
+  This proves clause 1.
+
+  *Step 2: many elements from one product.* Suppose that a finite set $P$ with functions $p_n \colon P \to X_n$ were a product of the family. Let $k \in \mathbb{N}$. For each $n$ take the function $\lbrace \star \rbrace \to X_n$ with the value $1$ if $n = k$, and the value $0$ if $n \ne k$. The set $\lbrace \star \rbrace$ is an object of $\mathsf{FinSet}$. So there is a function $\lbrace \star \rbrace \to P$ with these composites. Its value is an element $x_k \in P$ with
+  $$p_k(x_k) = 1, \qquad p_n(x_k) = 0 \quad \text{for all } n \ne k .$$
+
+  *Step 3: they are all different.* Let $k \ne l$. Then $p_k(x_k) = 1$ and $p_k(x_l) = 0$, so $x_k \ne x_l$. So $P$ has infinitely many elements. This contradicts the assumption that $P$ is finite. A family indexed by $\mathbb{N}$ is a small diagram without edges, and a limit of it would be a product ([[cat.limits.familiar]]). So $\mathsf{FinSet}$ is not complete. $\blacksquare$
+
+  *What was used.* Only the existence of the mediating functions, and only for maps from a one-element set.
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.complete.finite-limits
+- cat.families.sets
+- cat.forks.equaliser
+- cat.limits.familiar
+proves: cat.complete.finite-sets
+annotations:
+  provenance:
+  - 'Written by Archē for #515.'
+requires:
+- atom: cat.complete.finite-limits
+  capability: apply
+  reason: Three conditions give all finite limits.
+- atom: cat.families.sets
+  capability: apply
+  reason: The Cartesian product is a product of sets.
+- atom: cat.forks.equaliser
+  capability: apply
+  reason: The agreement set is an equaliser of sets.
+- atom: cat.families.product
+  capability: apply
+  reason: Use the existence of mediating arrows.
+- atom: cat.limits.familiar
+  capability: apply
+  reason: A product is a limit of a diagram without edges.
+steps:
+- id: finite
+  output: The constructions for sets do not leave the finite sets.
+- id: elements
+  output: A product would contain an element for each natural number.
+- id: different
+  output: These elements are different, so the set is infinite.
+  after:
+  - elements

@@ -1,0 +1,57 @@
+id: cat.complete.poset.proof
+kind: proof
+cluster: cat-complete
+status: draft
+body: |-
+  *Idea.* In a partial order an arrow is a relation $a \le b$, and all equations between arrows hold by themselves.
+
+  *Step 1: cones are lower bounds.* There is at most one arrow from one element to another. So a family of arrows $b \to D_j$ says that $b \le D_j$ for every index $j$, that is, that $b$ is a lower bound of $S$. The equation of a cone for an edge $k \to l$ compares two arrows from $b$ to $D_l$, so it holds. Hence there is a cone with vertex $b$ if and only if $b$ is a lower bound of $S$, and then there is only one.
+
+  *Step 2: limits are greatest lower bounds.* By step 1 the cone with vertex $l$ is a limit if and only if $l$ is a lower bound and there is exactly one arrow $b \to l$ for every lower bound $b$, with the right composites. The composites agree by themselves, and there is never more than one arrow. So the condition is $b \le l$ for every lower bound $b$. If $S$ is empty, every element is a lower bound, and $l$ is a greatest element. This is clause 1.
+
+  *Step 3: finite completeness.* The empty diagram and two objects without edges are finite. So clause 1 shows that the two conditions in clause 2 are necessary. Let them hold. By clause 1 there are a terminal object and a product of any two objects. Equalisers exist by clause 2 of [[cat.equalisers.equal-pair]]. So $P$ is finitely complete by [[cat.complete.finite-limits]].
+
+  *Step 4: completeness.* Let $S$ be a set of elements of $P$. The family of all elements of $S$, without edges, is a small diagram. So if $P$ is complete, $S$ has a greatest lower bound by clause 1. Conversely, the objects of a small diagram are indexed by a set, so they form a set $S$. If $S$ has a greatest lower bound, the diagram has a limit by clause 1. If $P$ is a set, its subsets are sets, and the condition says that all subsets have greatest lower bounds. By part 1 of [[grp.order.complete-lattice]] this is the same as being a complete lattice. $\blacksquare$
+
+  *Antisymmetry* is not needed for clause 1, nor for the first equivalences in clauses 2 and 3. It makes the greatest lower bound unique.
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.complete.finite-limits
+- cat.equalisers.equal-pair
+- grp.order.complete-lattice
+proves: cat.complete.poset
+annotations:
+  provenance:
+  - 'Written by Archē for #515.'
+requires:
+- atom: cat.order.thin
+  capability: apply
+  reason: There is at most one arrow from one element to another.
+- atom: cat.limits.limit
+  capability: apply
+  reason: Read the definitions of a cone and of a limit.
+- atom: cat.equalisers.equal-pair
+  capability: apply
+  reason: A partial order has all equalisers.
+- atom: cat.complete.finite-limits
+  capability: apply
+  reason: Three conditions give all finite limits.
+- atom: grp.order.complete-lattice
+  capability: apply
+  reason: All infima give a complete lattice.
+steps:
+- id: cones
+  output: A cone is a lower bound.
+- id: limits
+  output: A limit is a greatest lower bound.
+  after:
+  - cones
+- id: finite
+  output: A greatest element and bounds for two elements give all finite limits.
+  after:
+  - limits
+- id: small
+  output: Small limits are greatest lower bounds of sets.
+  after:
+  - limits

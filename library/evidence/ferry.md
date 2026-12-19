@@ -131,17 +131,17 @@ alongside the question-first order in the preview.
   The closing suggestion about the product of all three objects is
   [drafted](../atoms/cat-complete/cat.complete.corner-of-three.yaml), with
   the condition that the extra coordinate needs. So are Definition 87 and
-  Theorems 99 and 101 ([guide](smith-complete.md), #514). Retain the
-  introductory distinctions, the set-theoretic caveats and Theorem 102.
+  Theorems 99, 101 and 102 ([guide](smith-complete.md), #514, #515). Retain
+  the introductory distinctions and the set-theoretic caveats.
 * **S.p210-213** · Theorems 99, 99* and 101, with each arrow occurrence,
   the empty diagram and uniqueness, are now [drafted](smith-complete.md)
   (#514). Theorem 100 with the diagonal construction is
   [drafted](../atoms/cat-pullback-laws/cat.pullback-laws.equalisers.yaml)
   (#513).
-* **S.p214-215** · Definitions 88 and 89 and Theorem 103 are now
-  [drafted](smith-complete.md) (#514). `M021/S.p214-215/small/products`
-  keeps Definition 90, Theorems 104–106, structured categories, duals and
-  the final preorder example.
+* **S.p214-215** · Definitions 88 and 89 and Theorems 103 and 104 are now
+  [drafted](smith-complete.md) (#514, #515). `M021/S.p214-215/small/products`
+  keeps Definition 90, Theorems 105 and 106, duals and the final preorder
+  example.
 
 All nine passage surveys remain open under #184. The named residuals
 include their diagrams, omitted arguments, notes, practice, formal work

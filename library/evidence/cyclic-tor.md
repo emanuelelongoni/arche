@@ -70,8 +70,9 @@ citation was found among the live atoms or migration ledgers.
   at a time suffices here. No completion or primality is assumed.
 * [M096](functions.md) at `8d38c916` keeps
   `M096.q02/tensor-hom/actions`. Our tensor is over commutative ℤ
-  and fixes the second input. The bimodule actions on Hom and the
-  adjunction stay open.
+  and fixes the second input. [Currying for a bimodule](../atoms/tensor-hom/mod.tensor.hom.yaml)
+  now drafts the actions on Hom and the isomorphism. Naturality and
+  the adjunction stay open.
 * [The killed subgroup count](../atoms/abelian/grp.abelian.size-of-killed-subgroup.proof-count-in-each-factor.yaml)
   contains the one-factor cancellation in multiplicative notation.
   [The cyclic congruence exercise](../atoms/zoo/x.grp.zoo.cyclic-groups-and-integers.09.solution.yaml)
@@ -124,7 +125,9 @@ been used. A source backlink does not close a block.
    groups have isomorphic answers.
 3. `M056/A.p527-530/example-2.11/doubling` should reconstruct the
    printed zero-map example and its inclusion of ideals. Coordinate
-   `M056/A.xVIII.2.11/adjunction/inverse` on 536 with M096.q02.
+   `M056/A.xVIII.2.11/adjunction/inverse` on 536 with M096.q02. The
+   [draft proof](../atoms/tensor-hom/mod.tensor.hom.proof.yaml) gives
+   the inverse and the linearity. Naturality remains.
    The change of base, multilinear algebra, duality and Ext passages
    still require full surveys and their own exercises.
 

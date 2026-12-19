@@ -86,6 +86,22 @@ Use [the module](../../lean/Arche/Lessons/Linear/Coordinates.lean), namespace
 | [Infinite track](../atoms/coordinates/x.lin.coords.track.solution.yaml) | `solo` includes the absent-index case. `independent` listens for zero, `tracks` proves both implications using the proposed entries themselves, and `missed` picks an absent index against each possible representation. `track` combines the three results. |
 | [Loose label](../atoms/coordinates/x.lin.coords.slip.solution.yaml) | `labelsMatter` holds the settings fixed, computes both signals and proves their inequality. |
 
+## Recognising a basis from either side
+
+Added for [#404](https://github.com/emanuelelongoni/arche/issues/404), outside the
+study page. These atoms close the unit `RG.n1.bases-extreme` of the
+[index of Roman's *Group Theory*](../index/RG/README.md), where the two facts are
+stated without proof. They also cover clauses 3 and 4 of Theorem 1.67 in Roman's
+*Linear Algebra*, PDF 73, which is stated for nonempty sets of nonzero vectors.
+
+| Atoms | Scope |
+| --- | --- |
+| [Minimal spanning sets](../atoms/coordinates/lin.coords.minimal.yaml) | Both directions for every subset of every vector space, and the zero space. The proof leaves out one vector of a relation. |
+| [Maximal independent sets](../atoms/coordinates/lin.coords.maximal.yaml) | The same scope. The proof cites the [adjoining step](../atoms/coordinates/lin.coords.adjoin.yaml). The printed proof in *Linear Algebra* shows that a basis is maximal by way of minimal spanning sets. Ours writes down the relation directly. |
+
+One [Lean file](../../lean/Arche/Lessons/Linear/ExtremalBases.lean) certifies both proofs,
+with the zero space.
+
 ## Continuation under #192
 
 Preserve the 27 passage surveys and 50 exercise starts. Nothing here
@@ -113,8 +129,8 @@ their own keys. Check intervening claims before taking any one.
 | L.p057-060 | sums/external | Union tests and external direct sums |
 | L.p061-064 | sums/internal | Levels of disjointness, internal decompositions and uniqueness. The analogy with the integers 2, 3, 4 (PDF 62) is drafted in `ring.coprime.false-converse` (#318) |
 | L.p065-068 | complements/choice | Complement construction, representation and smallest-span proof |
-| L.p069-072 | minimal/redundancy | Minimal spanning sets, zero-vector conventions and 1.57 in full |
-| L.p073-076 | existence/finite | Finite invitation following 1.71, remaining clauses of 1.66–68, examples, corollary and start of dimension |
+| L.p069-072 | minimal/redundancy | Minimal spanning sets, zero-vector conventions and 1.57 in full. The equivalence of bases with minimal spanning sets of the whole space is drafted in [minimal](../atoms/coordinates/lin.coords.minimal.yaml) (#404) |
+| L.p073-076 | existence/finite | Finite invitation following 1.71, remaining clauses of 1.66 and 1.68 (1.67 is complete with #404), examples, corollary and start of dimension |
 | L.p077-080 | dimension/exchange | Compare spanning and independent sets, isolate infinite cases |
 | L.p081-084 | dimension/scalars | Field dependence and spaces of functions |
 | L.p085-088 | matrix/kernel | Row, column and null spaces, complexification and 1.1–3 |

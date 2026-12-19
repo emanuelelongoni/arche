@@ -1,0 +1,25 @@
+id: ring.divisors.not-fields
+kind: statement
+cluster: zero-divisors
+status: draft
+body: |-
+  **Two rings that are not fields.**
+
+  1. In the ring $\mathcal{F}$ of all functions $\mathbb{R} \to \mathbb{R}$ with pointwise operations, the function $\iota(x) = x$ is not zero and has no multiplicative inverse. So $\mathcal{F}$ is not a field.
+  2. Let $n \ge 2$ and let $E \in M_n(\mathbb{R})$ be the matrix with entry $1$ in position $(1, 1)$ and $0$ in all other positions. Then $E \ne 0$, and there is no $B \in M_n(\mathbb{R})$ with $E B = I$ and no $B$ with $B E = I$. So $M_n(\mathbb{R})$ is not a field.
+  3. The condition $n \ge 2$ is needed. The map $\mathbb{R} \to M_1(\mathbb{R})$ that sends $a$ to the matrix $(a)$ is an isomorphism of rings. Its inverse sends a matrix to its only entry. So $M_1(\mathbb{R})$ is a field.
+source:
+  path: library/evidence/zero-divisors.md
+references:
+- grp.foundations.eg-invertible-matrices
+- ring.divisors.field
+requires:
+- atom: ring.divisors.functions
+  capability: read
+  reason: It defines the operations on functions and says that the identity is the constant function 1.
+- atom: ring.divisors.matrices
+  capability: read
+  reason: It defines the operations on matrices and the identity matrix.
+- atom: ring.witt.field
+  capability: read
+  reason: In a field every nonzero element has a multiplicative inverse.

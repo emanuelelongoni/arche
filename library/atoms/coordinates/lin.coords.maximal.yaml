@@ -1,0 +1,25 @@
+id: lin.coords.maximal
+kind: statement
+cluster: coordinates
+status: draft
+body: |-
+  **Bases are the maximal independent sets.** Let $V$ be a vector space over a field $K$ and let $S \subseteq V$. The following are equivalent.
+
+  1. $S$ is a basis of $V$.
+  2. $S$ is linearly independent, and no subset of $V$ that properly contains $S$ is linearly independent.
+
+  The space $V$ may have infinite dimension, and $S$ may be infinite. If $V = \lbrace 0 \rbrace$, the empty set is the only subset with these properties. It is the only independent subset, because $1 \cdot 0 = 0$ is a nontrivial relation in $\lbrace 0 \rbrace$.
+source:
+  path: library/evidence/coordinates.md
+references:
+- L.p073-076.basis
+- grp.order.basis-exists
+- lin.coords.minimal
+requires:
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: A basis is a subset that is linearly independent and spans the space.
+relations:
+- relation: illuminates
+  target: grp.order.basis-exists.proof-maximal-independent-set
+  reason: That proof finds a maximal independent set by Zorn's lemma and then uses that it spans. Here the existence of S is not in question.

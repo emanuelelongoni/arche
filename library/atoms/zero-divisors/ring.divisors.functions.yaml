@@ -1,0 +1,27 @@
+id: ring.divisors.functions
+kind: statement
+cluster: zero-divisors
+status: draft
+body: |-
+  **The ring of real functions.** Let $\mathcal{F}$ be the set of all functions $\mathbb{R} \to \mathbb{R}$. Add and multiply functions by their values:
+  $$(f + g)(x) = f(x) + g(x), \qquad (f g)(x) = f(x)\, g(x) \qquad (x \in \mathbb{R}).$$
+
+  1. With these operations $\mathcal{F}$ is a commutative ring. Its zero is the constant function $0$, the negative of $f$ is $x \mapsto -f(x)$, and its multiplicative identity is the constant function $1$.
+  2. The function $\iota(x) = x$ is not a multiplicative identity of $\mathcal{F}$.
+
+  No continuity is asked of the functions. The product $f g$ is the product of values, not the composite $f \circ g$, for which $\iota$ would be neutral.
+source:
+  path: library/evidence/zero-divisors.md
+references:
+- ring.divisors.not-fields
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: The laws to be checked are the ones listed there.
+relations:
+- relation: same-idea-as
+  target: ring.seq.ambient
+  reason: A sequence is a function on the natural numbers, and the operations there are also taken at each place separately.
+- relation: illuminates
+  target: grp.products.eg-functions-into-a-group
+  reason: The additive group of this ring is the case of real functions under addition given there.

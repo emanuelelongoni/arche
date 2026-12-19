@@ -28,6 +28,16 @@ source:
   path: library/sources/S.p416-419.triangles.json
   part: unit.proof
 proves: cat.adjoint.unit
+lean:
+  path: lean/Arche/Lessons/Category/Adjoint.lean
+  declaration: Arche.Lessons.Category.Adjoint.unit_natural
+  scope: The whole of cat.adjoint.unit, for arbitrary categories C and D with independent universes for objects
+    and arrows, functors F and G in opposite directions, and hom-set bijections satisfying the two conditions
+    of cat.adjoint.hom, which is the structure HomAdjunction. Concludes the square for every arrow c and a
+    natural transformation from the identity functor to GF whose component at A is the image of the identity
+    of FA. component is step 1, identities is step 2, transpose_left is step 3, transpose_right is step 4,
+    and square with unit_natural is step 5. The inverse bijections are not used. Says nothing about the counit
+    or the triangle identities.
 references:
 - S.p416-419.identity
 - S.p416-419.square

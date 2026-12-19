@@ -4,7 +4,7 @@ cluster: residues
 status: draft
 solves: x.ring.residues.product
 body: |-
-  *Idea.* A ring map into $\hat{\mathbb{Z}}$ is a compatible family of maps to the rings $\mathbb{Z}/n\mathbb{Z}$. A family of ring maps to the rings $\mathbb{Z}_p$ is a family of maps to the rings $\mathbb{Z}/p^r\mathbb{Z}$, compatible for each prime. The first bullet of the exercise says that the second kind of data extends to the first kind in exactly one way. That is the universal property.
+  *Idea.* A ring map into $\hat{\mathbb{Z}}$ is a compatible family of maps to the rings $\mathbb{Z}/n\mathbb{Z}$. A family of ring maps to the rings $\mathbb{Z}_p$ is a family of maps to the rings $\mathbb{Z}/p^r\mathbb{Z}$, compatible for each prime. The solution of the first bullet shows that the second kind of data extends to the first kind in exactly one way. This gives the universal property.
 
   For a prime $p$ let $\pi_p \colon \hat{\mathbb{Z}} \to \mathbb{Z}_p$ be the ring map that keeps the coordinates at the powers of $p$, so $\pi_p(x)_r = x_{p^r}$. All rings here are commutative, and ring maps preserve $1$. We prove:
 
@@ -97,3 +97,13 @@ steps:
   - comparison
   inputs:
   - x.ring.residues.endomorphisms.solution
+lean:
+  path: lean/Arche/Lessons/Rings/ResiduesProduct.lean
+  declaration: Arche.Residues.productSolution
+  scope: >-
+    Parts (a), (b) and (c), for commutative rings B in an arbitrary universe, with the primes as index. Steps 1 to 5 are
+    the haves primes, moduli, limit, components and unique in productUniversal. They use combine and allLimit, and the
+    coordinate modulo p⁰ is its own case in components. Step 6 is toProduct (θ), fromProduct (σ, taken from
+    productUniversal at the coordinate projections), fromProductRestrict and the two composites toFrom and fromTo, which
+    give productRing. Step 7 is endomorphismProduct, the composite of endomorphismRing with productRing. Part (c) is
+    given both by the fraction map and for every integer numerator a, at every exponent r ≥ 0.

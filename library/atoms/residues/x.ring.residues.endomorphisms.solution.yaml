@@ -78,3 +78,13 @@ steps:
   output: The class assigned to a sum, to the identity and to a composite is the sum, 1 and the product.
   after:
   - numerators
+lean:
+  path: lean/Arche/Lessons/Rings/ResiduesEndomorphisms.lean
+  declaration: Arche.Residues.endomorphismSolution
+  scope: >-
+    A ring isomorphism from the additive endomorphisms of ℚ/ℤ, with composition, to the compatible tuples over all
+    positive moduli, with formula (2) for the isomorphism and formula (3) for its inverse. Step 1 is pointEq, fraction,
+    fractionAt, fractionInjective and fractionImage. Step 2 is fractionReduce. Step 3 is numeratorUnique, numerators and
+    numeratorsAt, and numeratorBounded gives the representative in [0, n) of the hint. Step 4 is extendWellDefined,
+    extend and extendAt, through the common denominator nm. Step 5 is numeratorsExtend and extendNumerators. Step 6 is
+    numeratorsAdd, numeratorsOne and numeratorsMul, which give endomorphismRing.

@@ -1,0 +1,29 @@
+id: cat.receipts.separator
+kind: definition
+cluster: cat-receipts
+status: draft
+body: |-
+  Let $\mathcal{C}$ be a category. An object $S$ is a *separator* if, for any two parallel arrows $f, g : X \to Y$ with $f \ne g$, there is an arrow $s : S \to X$ with $f \circ s \ne g \circ s$. So distinct arrows can always be told apart by probing their common source from $S$.
+
+  Suppose that $\mathcal{C}$ has a terminal object $1$. An arrow $x : 1 \to X$ is called a *global element* of $X$. Smith calls it a point element. The category is *well-pointed* if it has a terminal object that is a separator.
+
+  This definition applies to any category. For a topos, Smith later uses the same word with a further condition of non-degeneracy, as in [[cat.receipts.points]].
+source:
+  path: library/sources/S.p104-107.separator.json
+  part: separator
+references:
+- S.p104-107.point
+- S.p104-107.separator
+- S.p104-107.well-pointed
+- cat.receipts.points
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Compare the composites of two parallel arrows with an arrow into their source.
+- atom: cat.products.empty
+  capability: read
+  reason: A terminal object receives exactly one arrow from each object.
+relations:
+- relation: contrasts-with
+  target: cat.receipts.points
+  reason: Both use the word well-pointed. That definition is for a topos and also asks that it be non-degenerate.

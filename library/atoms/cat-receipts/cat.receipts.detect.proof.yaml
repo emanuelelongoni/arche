@@ -1,0 +1,34 @@
+id: cat.receipts.detect.proof
+kind: proof
+cluster: cat-receipts
+status: draft
+body: |-
+  *Idea.* A separator promises that a difference between two arrows shows up at some global element. So if no global element shows a difference, there is none. The two conditions are contrapositives of each other.
+
+  *Step 1: a separating terminal object makes agreement into equality.* Let $1$ be a separator, and let $f, g : X \to Y$ satisfy $f \circ x = g \circ x$ for every $x : 1 \to X$. Suppose that $f \ne g$. This is where the hypothesis enters: since $1$ is a separator, there is some $x : 1 \to X$ with $f \circ x \ne g \circ x$. But $f$ and $g$ agree on every global element of $X$, and $x$ is one of them. This contradiction shows that $f = g$.
+
+  *Step 2: conversely, detection makes $1$ a separator.* Assume condition 2 and let $f, g : X \to Y$ with $f \ne g$. Suppose that no $x : 1 \to X$ had $f \circ x \ne g \circ x$. Then $f \circ x = g \circ x$ for every $x : 1 \to X$, and condition 2 would give $f = g$, against the choice of $f$ and $g$. So some $x : 1 \to X$ has $f \circ x \ne g \circ x$.
+
+  *Step 3: an object without global elements.* Let $X$ have no global element, and let $f, g : X \to Y$. The equation $f \circ x = g \circ x$ holds for every $x : 1 \to X$, because there is no $x$ to check. By condition 2, $f = g$. $\blacksquare$
+
+  *Where the hypotheses enter.* The separator property is used once, in step 1, and gives the element at which $f$ and $g$ would differ. The argument never uses that $1$ is terminal. With any object $S$ in place of $1$, the same steps show that $S$ is a separator exactly when arrows that agree after every $s : S \to X$ are equal. That $1$ is terminal is what lets us call the arrows $1 \to X$ global elements.
+source:
+  path: library/sources/S.p104-107.separator.json
+  part: detect.proof
+references:
+- S.p104-107.well-pointed
+- arche.receipts.detect
+requires:
+- atom: cat.receipts.separator
+  capability: apply
+  reason: Step 1 takes a distinguishing arrow from the definition, and step 2 produces one.
+proves: cat.receipts.detect
+steps:
+- id: equal
+  output: If 1 is a separator, two arrows that agree on all global elements cannot differ.
+- id: separate
+  output: If agreement on all global elements implies equality, two distinct arrows differ at some global element.
+- id: empty
+  output: Arrows out of an object without global elements agree vacuously, so there is at most one to each target.
+  after:
+  - equal

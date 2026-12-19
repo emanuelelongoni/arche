@@ -1,0 +1,67 @@
+id: mod.free.extension.proof
+kind: proof
+cluster: free-modules
+status: draft
+proves: mod.free.extension
+body: |-
+  *Idea.* Read the coordinates of $x$ in the basis and use the same coordinates with the $w_i$ in place of the $b_i$. Unique coordinates make this a map. Linearity leaves no other choice.
+
+  Write $S_b$ and $S_w$ for the combinations of the two families, and $[x]$ for the coordinates of $x \in M$ in the basis $b$.
+
+  *Step 1: define the map.* Put $T(x) = S_w([x]) = \sum_i x_i\, w_i$. The family $[x]$ exists and is unique because $b$ is a basis, so $T$ is a well-defined map $M \to N$. The sum is finite because $[x]$ has finite support.
+
+  *Step 2: $T$ is linear.* Let $x, y \in M$ and $r, s \in R$. Coordinates respect the operations, and so do combinations, for any family in $N$. Hence
+  $$T(rx + sy) = S_w\bigl(r[x] + s[y]\bigr) = r\,S_w([x]) + s\,S_w([y]) = r\,T(x) + s\,T(y).$$
+  With $r = s = 1$ this is $T(x + y) = T(x) + T(y)$, and with $s = 0$ it is $T(rx) = r\,T(x)$.
+
+  *Step 3: $T$ has the prescribed values.* The coordinates of $b_j$ are $\delta^j$, so $T(b_j) = S_w(\delta^j) = w_j$.
+
+  *Step 4: the values force the map.* This is the decisive step for uniqueness. Let $T' \colon M \to N$ be linear with $T'(b_i) = w_i$ for every $i$. Write $x \in M$ as $S_b(c)$. A linear map can be taken through a finite sum and past the scalars on the left, so
+  $$T'(x) = T'\Bigl(\sum_i c_i\, b_i\Bigr) = \sum_i c_i\, T'(b_i) = \sum_i c_i\, w_i .$$
+  The right-hand side does not mention $T'$. The map $T$ satisfies the same equation, so $T'(x) = T(x)$.
+
+  *Step 5: the degenerate cases.* If $I$ is empty, then $M = \lbrace 0 \rbrace$, because the empty family is a basis of $M$, and a linear map sends $0$ to $0$. If $1 = 0$ in $R$, then $x = 1x = 0x = 0$ for every element $x$ of any module over $R$. $\blacksquare$
+
+  *Where the hypotheses enter.* Step 4 uses only that the family $b$ generates $M$, so linear maps that agree on a generating family are equal. Independence makes the coordinates unique, and steps 1 to 3 rest on that. The coefficients never change their place, so $R$ need not be commutative.
+source:
+  path: library/sources/A.p336-339.free-maps.json
+  part: extension.proof
+references:
+- A.p190-193.free-claim
+- A.p336-339.recipe
+- arche.free.side
+requires:
+- atom: mod.free.coordinates
+  capability: apply
+  reason: Use existence and uniqueness of coordinates in step 1, parts 1 and 3 in steps 2 and 3, and the empty family
+    in step 5.
+- atom: mod.free.basis
+  capability: apply
+  reason: Write x as a finite combination of the generating family in step 4.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Take a linear map through a finite sum of left multiples in step 4, and use 1x = x and 0x = 0 in step 5.
+steps:
+- id: define
+  output: T(x) is the combination of the family w with the coordinates of x.
+- id: linear
+  output: T(rx + sy) = rT(x) + sT(y).
+  after:
+  - define
+- id: values
+  output: T sends the basis element with index j to the prescribed value at j.
+  after:
+  - define
+- id: forced
+  output: Any linear map with the prescribed values sends the combination of b with coefficients c to the combination
+    of w with the same coefficients, so it equals T.
+  after:
+  - linear
+  - values
+- id: degenerate
+  output: The module M is zero for the empty basis, and every module over the zero ring is zero.
+relations:
+- relation: same-idea-as
+  target: lin.maps.existence.proof
+  reason: Both replace the basis elements by the prescribed values and keep the coefficients. That proof pads the supports
+    inside the argument. Here this is part 1 of the theorem on coordinates.

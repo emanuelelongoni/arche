@@ -1,0 +1,63 @@
+id: mod.free.matrix.proof
+kind: proof
+cluster: free-modules
+status: draft
+proves: mod.free.matrix
+body: |-
+  *Idea.* A column is the combination of the unit columns with its own components as coefficients. A linear map keeps these coefficients, on the left. Over a commutative ring they may move to the right of the matrix entries, and the result is the usual product.
+
+  *Step 1: the standard basis.* For $c_1, \dots, c_n \in R$ the $i$-th component of $\sum_j c_j e_j$ is $\sum_j c_j (e_j)_i = c_i$, since only the term $j = i$ remains. So $\sum_j c_j e_j = v$ holds for exactly one choice of the $c_j$, namely $c_j = v_j$. By the theorem on coordinates $(e_1, \dots, e_n)$ is a basis, and the coordinates of $v$ are its components. In particular
+  $$v = \sum_{j=1}^n v_j\, e_j .$$
+
+  *Step 2: a matrix gives a linear map.* Define $T_A(v)_i = \sum_j v_j\, a_{ij}$. For $v, w \in R^n$ and $r, s \in R$,
+  $$\sum_j (r v_j + s w_j)\, a_{ij} = r \sum_j v_j\, a_{ij} + s \sum_j w_j\, a_{ij},$$
+  by distributivity and associativity in $R$. So $T_A$ is linear over any ring. Only the term with index $j$ is left in $T_A(e_j)_i$, and it is $1\, a_{ij} = a_{ij}$. Hence $T_A(e_j)$ is the $j$-th column of $A$.
+
+  *Step 3: a linear map is fixed by its columns.* This is the decisive step. Let $T \colon R^n \to R^m$ be linear, and let $A$ be the matrix with $a_{ij} = T(e_j)_i$. By step 1 and linearity
+  $$T(v)_i = \Bigl(\sum_j v_j\, T(e_j)\Bigr)_i = \sum_j v_j\, a_{ij} = T_A(v)_i ,$$
+  so $T = T_A$. Thus $T_A$ is the only linear map that sends each $e_j$ to the $j$-th column of $A$, and every linear map has the form $T_A$. The matrix is unique, because $T_A = T_B$ gives $a_{ij} = T_A(e_j)_i = T_B(e_j)_i = b_{ij}$. This proves part 2.
+
+  *Step 4: commute the factors.* If $R$ is commutative, then $v_j\, a_{ij} = a_{ij}\, v_j$ for all $i$ and $j$, so $T_A(v) = A \cdot v$ for every $v$. Part 3 is now part 2 in this notation.
+
+  *Step 5: commutativity cannot be dropped.* Let $a, r \in R$, and let $A = (a)$ be the $1 \times 1$ matrix with entry $a$. Identify $R^1$ with $R$, so that $A \cdot v = a v$. If this map is linear, then comparing its value at $r = r \cdot 1$ with $r$ times its value at $1$ gives $a r = r a$. If it is linear for every $a$, then $R$ is commutative.
+
+  *Step 6: no rows or no columns.* If $n = 0$ or $m = 0$, a matrix has no entries, so there is exactly one. By part 2 there is exactly one linear map, and the zero map is one. $\blacksquare$
+
+  *The printed argument.* Aluffi works over an integral domain, so his scalars commute. He checks that $v \mapsto A \cdot v$ is linear from the laws of the matrix product, and that $A \cdot v = \sum_j v_j\, \varphi(e_j) = \varphi(v)$ when the columns of $A$ are the $\varphi(e_j)$. These are steps 2, 3 and 4 in one calculation. For uniqueness he says that a nonzero matrix induces a nonzero map. Evaluation at $e_j$, as in step 3, is the reason. Carrying the coefficients on the left shows which part of the calculation holds over every ring.
+source:
+  path: library/sources/A.p336-339.free-maps.json
+  part: matrix.proof
+references:
+- A.p336-339.free-maps.proof
+- A.p336-339.recipe
+- arche.free.side
+requires:
+- atom: mod.free.coordinates
+  capability: apply
+  reason: In step 1 conclude from unique coefficients that the unit columns form a basis.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Check linearity in step 2, and take T through a finite sum of left multiples in step 3.
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Use distributivity and associativity of a possibly noncommutative product in step 2.
+steps:
+- id: standard
+  output: The unit columns form a basis of Rⁿ, and the coordinates of v are its components.
+- id: matrix-map
+  output: T_A with entries Σ vⱼaᵢⱼ is linear over any ring and sends eⱼ to the j-th column of A.
+- id: columns
+  output: A linear map T equals T_A for the matrix with columns T(eⱼ), and for no other matrix.
+  after:
+  - standard
+  - matrix-map
+- id: commute
+  output: Over a commutative ring T_A(v) = A·v.
+  after:
+  - columns
+- id: side
+  output: If v ↦ A·v is linear for every 1 × 1 matrix, then ar = ra for all a and r.
+- id: empty
+  output: With no rows or no columns there is one matrix and one linear map, the zero map.
+  after:
+  - columns

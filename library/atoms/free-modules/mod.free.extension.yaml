@@ -1,0 +1,41 @@
+id: mod.free.extension
+kind: statement
+cluster: free-modules
+status: draft
+body: |-
+  Let $R$ be a ring with $1$. Let $M$ be a left $R$-module with a basis $(b_i)_{i \in I}$, let $N$ be a left $R$-module, and let $(w_i)_{i \in I}$ be any family of elements of $N$. Then there is exactly one linear map $T \colon M \to N$ with
+  $$T(b_i) = w_i \quad\text{for every } i \in I .$$
+
+  If $x \in M$ has the coordinates $(x_i)_{i \in I}$, then
+  $$T(x) = \sum_{i \in I} x_i\, w_i .$$
+  The sum is finite because only finitely many coordinates are nonzero. The coordinates stand on the left of the $w_i$.
+
+  No condition is placed on the $w_i$. They may be zero, repeated or dependent, and infinitely many of them may be nonzero.
+
+  *Degenerate cases.* If $I$ is empty, then $M = \lbrace 0 \rbrace$ and $T$ is the zero map. If $R$ is the zero ring, then $M$ and $N$ are both zero.
+source:
+  path: library/sources/A.p336-339.free-maps.json
+  part: extension
+references:
+- A.p190-193.free-property
+- A.p190-193.free-claim
+- A.p328-331.independence
+- A.p336-339.recipe
+requires:
+- atom: mod.free.basis
+  capability: read
+  reason: The domain is a module with a given basis, and combinations have finite support.
+- atom: mod.free.coordinates
+  capability: read
+  reason: The formula uses the coordinates of x in the basis.
+- atom: mod.balance.linear
+  capability: read
+  reason: A linear map preserves sums and left multiples by scalars.
+relations:
+- relation: generalises
+  target: lin.maps.extension
+  reason: That is the case in which R is a field.
+- relation: generalises
+  target: grp.abelian.free-abelian-universal-property
+  reason: The main theorem there is the case R = ℤ, in which modules are abelian groups and linear maps are homomorphisms.
+    Its two numbered consequences are not stated here.

@@ -1,0 +1,32 @@
+id: mod.free.coordinates
+kind: statement
+cluster: free-modules
+status: draft
+body: |-
+  Let $R$ be a ring with $1$ and let $b = (b_i)_{i \in I}$ be a family of elements of a left $R$-module $M$.
+
+  1. The combination $S_b$ is linear in the coefficients. For all coefficient families $c, d$, all $r, s \in R$ and all $j \in I$,
+  $$S_b(rc + sd) = r\,S_b(c) + s\,S_b(d), \qquad S_b(\delta^j) = b_j .$$
+
+  2. The family $b$ is a basis of $M$ if and only if for every $x \in M$ there is exactly one coefficient family $c$ with $S_b(c) = x$.
+
+  Let $b$ be a basis. The entries of the unique $c$ with $S_b(c) = x$ are the **coordinates** of $x$, and we write $[x] = c$.
+
+  3. For all $x, y \in M$, all $r, s \in R$ and all $j \in I$,
+  $$[rx + sy] = r[x] + s[y], \qquad [b_j] = \delta^j .$$
+
+  *Degenerate case.* If $I$ is empty, the only combination is $0$. So the empty family is a basis exactly when $M = \lbrace 0 \rbrace$.
+source:
+  path: library/sources/A.p336-339.free-maps.json
+  part: coordinates
+references:
+- A.p328-331.free
+- A.p328-331.coordinates
+requires:
+- atom: mod.free.basis
+  capability: read
+  reason: Read coefficient families, their combinations and the two conditions on a basis.
+relations:
+- relation: generalises
+  target: lin.coords.test
+  reason: Part 2 over a field is that test. Here no coefficient is divided by, so a ring is enough.

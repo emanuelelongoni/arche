@@ -1,0 +1,59 @@
+id: mod.free.coordinates.proof
+kind: proof
+cluster: free-modules
+status: draft
+proves: mod.free.coordinates
+body: |-
+  *Idea.* Two coefficient families for the same element differ by a family whose combination is $0$. Independence says that this difference is $0$.
+
+  *Step 1: work on a common finite set.* Let $F \subseteq I$ be a finite set that contains every index at which $c$ or $d$ is nonzero. Outside $F$ the entries of $c$, $d$ and $rc + sd$ are $0$, so all three combinations are sums over $F$. The laws of a left module give
+  $$\sum_{i \in F} (r c_i + s d_i)\, b_i = \sum_{i \in F} \bigl(r(c_i b_i) + s(d_i b_i)\bigr) = r \sum_{i \in F} c_i b_i + s \sum_{i \in F} d_i b_i .$$
+  The scalars $r$ and $s$ stand to the left of the coefficients and come out on the left, so nothing has to commute. The combination of $\delta^j$ has the single nonzero term $1\, b_j = b_j$, or no nonzero term if $1 = 0$ in $R$, and then $b_j = 1\,b_j = 0$ as well. This is part 1.
+
+  *Step 2: a basis gives exactly one family.* Let $b$ be a basis and $x \in M$. Since $b$ generates $M$, there is a family $c$ with $S_b(c) = x$. If also $S_b(d) = x$, then step 1 with $r = 1$ and $s = -1$ gives $S_b(c - d) = x - x = 0$. By independence $c - d = 0$, that is, $c = d$.
+
+  *Step 3: the converse.* Suppose that every $x \in M$ is $S_b(c)$ for exactly one $c$. Existence says that $b$ generates $M$. The zero family has combination $0$. So if $S_b(c) = 0$, uniqueness for $x = 0$ gives $c = 0$, and $b$ is independent.
+
+  *Step 4: coordinates respect the operations.* Let $b$ be a basis. By step 1 the family $r[x] + s[y]$ has combination $r\,S_b([x]) + s\,S_b([y]) = rx + sy$. By uniqueness it is $[rx + sy]$. In the same way $S_b(\delta^j) = b_j$ gives $[b_j] = \delta^j$.
+
+  *Step 5: the empty family.* If $I$ is empty, there is one coefficient family, the zero family, and its combination is $0$. Every $x \in M$ is therefore the combination of exactly one family precisely when $M = \lbrace 0 \rbrace$, and step 2 and step 3 finish the argument. $\blacksquare$
+
+  *Where the hypotheses enter.* Finite support is what makes the sums and the set $F$ in step 1 exist. Generation is used only for existence in step 2, and independence only for uniqueness there.
+source:
+  path: library/sources/A.p336-339.free-maps.json
+  part: coordinates.proof
+references:
+- A.p328-331.free-proof
+- arche.free.side
+requires:
+- atom: mod.free.basis
+  capability: apply
+  reason: Use generation for existence, independence for uniqueness, and finite support to sum over a finite set.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Expand (rc + sd)b by the two distributive laws and the law (rs)m = r(sm), and use 1m = m.
+steps:
+- id: common
+  output: Over a finite set containing both supports, S(rc + sd) = rS(c) + sS(d). The unit family at j gives the element
+    with index j.
+- id: unique
+  output: For a basis each element has exactly one coefficient family, because a difference with combination 0 is 0.
+  after:
+  - common
+- id: converse
+  output: Exactly one family for each element gives generation, and uniqueness at 0 gives independence.
+- id: respect
+  output: The coordinates of rx + sy are r[x] + s[y], and the coordinates of a basis element are its unit family.
+  after:
+  - common
+  - unique
+- id: empty
+  output: The empty family is a basis exactly when M is the zero module.
+  after:
+  - unique
+  - converse
+relations:
+- relation: same-idea-as
+  target: lin.coords.test.proof
+  reason: Both subtract two families with the same combination and apply independence. That proof is over a field and does
+    not treat the sum and multiples of coordinates.

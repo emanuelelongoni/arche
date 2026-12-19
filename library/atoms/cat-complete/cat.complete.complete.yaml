@@ -12,7 +12,7 @@ body: |-
 
   *Finite diagrams are small.* So a complete category is finitely complete ([[cat.complete.finitely-complete]]). The converse fails: the finite sets have all finite limits and not all small ones ([[cat.complete.finite-sets]]).
 
-  *Why the size is limited.* Without a bound the notion would be nearly empty. Take the family that gives the set $\lbrace 0, 1 \rbrace$ to every ordinal number of the universe. It is a diagram without edges in the category of sets, and it has no limit there, because a product would have to have too many elements ([[cat.families.size-limit]]). So the category of sets would not count as complete.
+  *Why the size is limited.* Without a bound not even the category of sets would count as complete. Take the family that gives the set $\lbrace 0, 1 \rbrace$ to every ordinal number of the universe. It is a diagram without edges in the category of sets, and it has no limit there, because a product would have to have too many elements ([[cat.families.size-limit]]).
 
   *The universe matters.* The same category can be complete for one universe and not for a larger one, since more diagrams are then small.
 source:
@@ -44,3 +44,11 @@ relations:
 - relation: generalises
   target: cat.families.small
   reason: Small products are the limits of the small diagrams without edges.
+lean:
+  path: lean/Arche/Lessons/Category/CompleteCategories.lean
+  declaration: Arche.Lessons.Category.CompleteCategories.universeMatters
+  scope: >-
+    The last two paragraphs, for Lean's universe u of sets. Sets have all limits for shapes that
+    are small for u. They do not have them for all shapes that are small for the next universe,
+    and the family that gives {0, 1} to every ordinal of u has no limit. The definition is
+    Complete in FiniteLimits.lean.

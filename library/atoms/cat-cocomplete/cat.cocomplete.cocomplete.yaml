@@ -12,7 +12,7 @@ body: |-
 
   *The dual of completeness.* Reversing all edges of a diagram changes neither its indices nor the number of its edges. A colimit of $D$ in $C$ is the same as a limit of the reversed diagram in $C^{op}$ ([[cat.limits.dual]]). So $C$ is cocomplete if and only if $C^{op}$ is complete, and the same holds with the word finitely.
 
-  *Smallest instances.* A finitely cocomplete category has an initial object, a coproduct of any two objects and a coequaliser of any two parallel arrows ([[cat.limits.familiar-dual]]). The natural numbers with $\le$ have the initial object $0$, and the larger of two numbers is their coproduct. They are finitely cocomplete by [[cat.cocomplete.few-colimits]]. They are not cocomplete: the family of all natural numbers has no upper bound, and so there is not even a cocone under it.
+  *Smallest instances.* A finitely cocomplete category has an initial object, a coproduct of any two objects and a coequaliser of any two parallel arrows ([[cat.limits.familiar-dual]]). The natural numbers with $\le$ have the initial object $0$, and the larger of two numbers is their coproduct. Two parallel arrows between them are equal, so an identity is a coequaliser of them. Hence the natural numbers are finitely cocomplete by [[cat.cocomplete.few-colimits]]. They are not cocomplete: the family of all natural numbers has no upper bound, and so there is not even a cocone under it.
 source:
   path: library/evidence/smith-complete.md
 references:
@@ -42,3 +42,11 @@ relations:
 - relation: contrasts-with
   target: cat.complete.complete
   reason: The two notions are dual. One of them does not imply the other.
+lean:
+  path: lean/Arche/Lessons/Category/Cocomplete.lean
+  declaration: Arche.Lessons.Category.Cocomplete.cocomplete
+  scope: >-
+    The remarks: cocompleteness of either kind is completeness of the opposite category, small
+    colimits include the finite ones, the three small instances, and the example of the natural
+    numbers. The definitions are FinitelyCocomplete and HasSmallColimits, with shapes from any
+    two universes and a third universe of small sets.

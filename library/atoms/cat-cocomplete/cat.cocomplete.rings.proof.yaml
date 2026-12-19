@@ -13,7 +13,7 @@ body: |-
 
   *Step 4: coproducts.* Let $a_j \colon R_j \to T$ be homomorphisms. By [[cat.cocomplete.free-ring]] exactly one homomorphism $h \colon \mathbb{Z}\langle X \rangle \to T$ has $h((j, r)) = a_j(r)$ for all letters. It is zero on the generators of $K$, because the $a_j$ preserve sums, products and $1$. This is the decisive step. By step 1 there is a homomorphism $u \colon P \to T$ with $u \circ \pi = h$, so $u \circ i_j = a_j$. If $u'$ also has $u' \circ i_j = a_j$ for all $j$, then $u' \circ \pi$ agrees with $h$ on the letters. So $u' \circ \pi = h$, and $u' = u$ by step 1. This is clause 2.
 
-  *Step 5: commutative rings.* A quotient of a commutative ring is commutative. So $S/I$ is one of the commutative rings, and the property in clause 1 holds in particular for commutative $T$. In $P'$ all products commute, since $ab - ba$ has become zero. Let $a_j \colon R_j \to T$ be homomorphisms into a commutative ring. Step 4 gives exactly one $u \colon P \to T$ with $u \circ i_j = a_j$. It sends every $ab - ba$ to $u(a) u(b) - u(b) u(a) = 0$. By step 1 it factors through $P'$ in exactly one way. If two homomorphisms $P' \to T$ have the same composites with all the maps $R_j \to P'$, then their composites with $P \to P'$ agree by step 4, and so they are equal by step 1. This is clause 3.
+  *Step 5: commutative rings.* Let $R$ and $S$ in clause 1 be commutative. A quotient of a commutative ring is commutative, so $S/I$ is one of the commutative rings, and the property in clause 1 holds in particular for commutative $T$. In $P'$ all products commute, since $ab - ba$ has become zero. Let $a_j \colon R_j \to T$ be homomorphisms into a commutative ring. Step 4 gives exactly one $u \colon P \to T$ with $u \circ i_j = a_j$. It sends every $ab - ba$ to $u(a) u(b) - u(b) u(a) = 0$. By step 1 it factors through $P'$ in exactly one way. If two homomorphisms $P' \to T$ have the same composites with all the maps $R_j \to P'$, then their composites with $P \to P'$ agree by step 4, and so they are equal by step 1. This is clause 3.
 
   *Step 6: an example that does not commute.* Let $T$ be the ring of $2 \times 2$ matrices of integers, and let
   $$a = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \quad b = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}, \qquad ab = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \quad ba = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} .$$
@@ -68,3 +68,13 @@ steps:
   output: Two matrices that do not commute show that P is not commutative.
   after:
   - coproduct
+lean:
+  path: lean/Arche/Lessons/Category/FreeRings.lean
+  declaration: Arche.Lessons.Category.FreeRings.rings
+  scope: >-
+    Clauses 1 to 4 and the example with ℤ/2 and ℤ/3. Rings, index sets and test rings lie in any
+    universes, and the coequalisers and coproducts are stated again for RingCat and CommRingCat.
+    The ideal of a set is the intersection of the two-sided ideals that contain it. Step 1 is
+    force, which uses Arche.ForcedMaps.descent, step 2 is coequalise, step 3 is into, step 4 is
+    copairing, step 5 is commCopairing with commQuotient, and step 6 is notCommutative with the two
+    matrices. The remark on groups is groupsEmbed in MonoidColimits.lean.

@@ -44,3 +44,12 @@ steps:
   output: The formula defines a homomorphism.
   after:
   - laws
+lean:
+  path: lean/Arche/Lessons/Category/FreeRings.lean
+  declaration: Arche.Lessons.Category.FreeRings.freeRing
+  scope: >-
+    Clauses 1 and 2, the statement that two different letters do not commute, and the cases of
+    one letter and of none. Elements are finitely supported functions on lists, and the product
+    is the sum over the cuts of a word. Step 1 is finiteCuts with left_add and right_add, step 2
+    is word_mul and sum_words, step 3 is assoc and identity, step 4 is hom_ext and step 5 is
+    sumValue_mul. The set and the test rings lie in any two universes.

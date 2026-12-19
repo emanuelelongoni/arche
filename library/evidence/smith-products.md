@@ -141,7 +141,7 @@ its declaration and scope. The files are in `lean/Arche/Lessons/Category/`.
 
 | Ticket | Files |
 | --- | --- |
-| #488 | [PairingSchemes.lean](../../lean/Arche/Lessons/Category/PairingSchemes.lean) and, for `cat.forks.scheme-group`, [GroupObjects.lean](../../lean/Arche/Lessons/Category/GroupObjects.lean) |
+| #488 | [PairingSchemes.lean](../../lean/Arche/Lessons/Category/PairingSchemes.lean) and, for `cat.pairing.needs-pairs`, [GroupObjects.lean](../../lean/Arche/Lessons/Category/GroupObjects.lean) |
 | #494 | [ProductArrows.lean](../../lean/Arche/Lessons/Category/ProductArrows.lean) |
 | #497 | [FamilyProducts.lean](../../lean/Arche/Lessons/Category/FamilyProducts.lean) |
 | #501 | [GroupObjects.lean](../../lean/Arche/Lessons/Category/GroupObjects.lean) |

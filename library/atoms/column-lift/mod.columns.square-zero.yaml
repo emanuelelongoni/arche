@@ -1,0 +1,32 @@
+id: mod.columns.square-zero
+kind: statement
+cluster: column-lift
+status: draft
+body: |-
+  Let $M$ be a double complex with horizontal morphisms $h$ and vertical morphisms $v$, in a category with additive morphisms as in [[mod.columns.total-complex]].
+
+  1. Suppose that a direct sum $T^k$ of the diagonal $p + q = k$ is given for every $k \in \mathbb Z$, and let $D = h + v$ be the total differential. Then
+  $$D^{k+1} D^k = 0 \qquad \text{for every } k \in \mathbb Z .$$
+  So the total complex is indeed a complex.
+
+  2. Let the category be abelian, and suppose that each diagonal contains only finitely many nonzero objects. Then every $T^k$ exists, so $M$ has a total complex. This applies if $M^{p,q} = 0$ whenever $p > 0$ or $q > 0$.
+
+  Part 1 needs no bound on $M$.
+source:
+  path: library/sources/A.p688-691.claim-8-7.json
+  part: square-zero
+references:
+- A.p688-691.bound
+- A.p688-691.claim-8-7
+- A.p688-691.unbounded
+- A.xIX.8.3
+- mod.columns.total-complex
+requires:
+- atom: mod.columns.total-complex
+  capability: read
+  reason: It fixes the three laws of the array, the direct sum of a diagonal and the total differential.
+relations:
+- relation: generalises
+  target: mod.columns.wire
+  reason: That statement includes D² = 0 for one array of residue groups, by computation. Here the array is arbitrary and
+    the laws alone are used.

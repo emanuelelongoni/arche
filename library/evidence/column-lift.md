@@ -36,7 +36,10 @@ The opening key is `M058/A.p712-715/column-lift/vertical`. The
 checked fingerprint of the corrected reprint. Read physical and printed
 pages separately. Coordinates locate the first text span in points from the top.
 The pulse and lamp exercises are original. Definitions 8.5 and 8.6
-on 690–691 / 667–668 give the signs and totalisation. On 713–714 /
+on 690–691 / 667–668 give the signs and totalisation. The general
+forms are in [the total complex](../atoms/column-lift/mod.columns.total-complex.yaml)
+and Claim 8.7 in [D² = 0](../atoms/column-lift/mod.columns.square-zero.yaml),
+which is also Exercise IX.8.3. On 713–714 /
 690–691 follow the cuts to the image filtration, Definition 9.3,
 Remark 9.4 and the comparison requested by Theorem 9.5. The proof of
 that general theorem and the derivation by exact couples stay open.

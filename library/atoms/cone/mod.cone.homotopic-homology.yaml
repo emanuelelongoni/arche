@@ -1,0 +1,27 @@
+id: mod.cone.homotopic-homology
+kind: statement
+cluster: cone
+status: draft
+body: |-
+  **Homotopic morphisms induce the same map on cohomology.** Let $R$ be a ring with $1$. Let $L$ and $M$ be cochain complexes of left $R$-modules, and let $\alpha, \beta \colon L \to M$ be morphisms of complexes, as in [[mod.cone.homotopy]]. Let $i \in \mathbb Z$.
+
+  1. There is exactly one linear map $H^i(\alpha) \colon H^i(L) \to H^i(M)$ with $H^i(\alpha)[\ell] = [\alpha^i(\ell)]$ for every $\ell \in \ker d_L^i$. The same holds for $\beta$.
+  2. Let $h$ be a homotopy from $\alpha$ to $\beta$. Then for every $\ell \in \ker d_L^i$
+  $$\beta^i(\ell) - \alpha^i(\ell) = d_M^{i-1}\bigl(h^i(\ell)\bigr) \in \operatorname{im} d_M^{i-1} .$$
+  3. If $\alpha$ is homotopic to $\beta$, then $H^i(\alpha) = H^i(\beta)$.
+
+  No bound on the complexes is assumed, and $R$ need not be commutative.
+source:
+  path: library/sources/A.p626-629.cone.json
+  part: homotopic-homology
+references:
+- A.p618-621.induced
+- A.p634-637.same
+- A.p640-643.same-again
+requires:
+- atom: mod.cone.homotopy
+  capability: read
+  reason: It fixes cochain complexes, their morphisms, and the degree and sign of a homotopy.
+- atom: mod.balance.homology
+  capability: read
+  reason: The classes [ℓ] are those of cycles modulo the image of the incoming map.

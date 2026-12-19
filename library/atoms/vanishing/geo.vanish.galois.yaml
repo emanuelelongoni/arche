@@ -1,0 +1,30 @@
+id: geo.vanish.galois
+kind: statement
+cluster: vanishing
+status: draft
+body: |-
+  Let $K$ be any field and $n \ge 0$. For every set of points $S \subseteq K^n$ and every ideal $J$ of $K[X_1, \dots, X_n]$,
+
+  $$S \subseteq V(J) \iff J \subseteq I(S) .$$
+
+  Here $V(J)$ is the set of points of $K^n$ at which every member of $J$ vanishes, and $I(S)$ is the ideal of polynomials that vanish at every point of $S$.
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: galois
+references:
+- arche.vanish.evaluation
+requires:
+- atom: geo.vanish.dictionary
+  capability: read
+  reason: Read V(J) as a set of points with coordinates in K and I(S) as an ideal.
+- atom: ring.split.ideals
+  capability: read
+  reason: J ranges over the ideals of the polynomial ring, compared by inclusion.
+- atom: ring.witt.field
+  capability: read
+  reason: Use one field K for coefficients and coordinates. No closedness is assumed.
+relations:
+- relation: specialises
+  target: cat.polarity.rectangle
+  reason: Take points as rows, polynomials as columns and the relation f(a) = 0. Then F(A) is I(A) and G(B)
+    is V(B). That statement allows any set of polynomials for B. This one takes B to be an ideal.

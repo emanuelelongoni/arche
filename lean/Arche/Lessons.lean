@@ -181,3 +181,4 @@ import Arche.Lessons.Rings.Reduction
 import Arche.Lessons.Straightedge
 import Arche.Lessons.ColumnLift
 import Arche.Lessons.Vanishing
+import Arche.Lessons.Vanishing.Reversal

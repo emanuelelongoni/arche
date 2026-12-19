@@ -1,0 +1,51 @@
+id: geo.vanish.reversal.proof
+kind: proof
+cluster: vanishing
+status: draft
+body: |-
+  *Idea.* All four inclusions come from the equivalence $S \subseteq V(J) \iff J \subseteq I(S)$ of [[geo.vanish.galois]], with no further evaluation. Choose one side so that it says that a set is contained in itself. The other side is then an inclusion worth having.
+
+  *Step 1: there and back.* Let $S$ be any set of points and put $J = I(S)$ in the equivalence. The right side reads $I(S) \subseteq I(S)$, which is true, so $S \subseteq V(I(S))$. Now let $J$ be any ideal and put $S = V(J)$. The left side reads $V(J) \subseteq V(J)$, so $J \subseteq I(V(J))$. These are parts 1 and 2.
+
+  *Step 2: $I$ reverses inclusions.* Let $S \subseteq T$. Part 1 for $T$ gives $T \subseteq V(I(T))$, hence $S \subseteq V(I(T))$. This is the left side of the equivalence for the set $S$ and the ideal $I(T)$. The right side is $I(T) \subseteq I(S)$, which is part 3.
+
+  *Step 3: $V$ reverses inclusions.* Let $J \subseteq L$. Part 2 for $L$ gives $L \subseteq I(V(L))$, hence $J \subseteq I(V(L))$. This is the right side of the equivalence for the set $V(L)$ and the ideal $J$. The left side is $V(L) \subseteq V(J)$, which is part 4. $\blacksquare$
+
+  *Where the hypotheses enter.* The inclusion $S \subseteq T$ is used once, in step 2, and only for part 3. The inclusion $J \subseteq L$ is used once, in step 3, and only for part 4. Parts 1 and 2 need neither. Step 1 uses the fact that $I(S)$ is an ideal, because the equivalence is applied with $I(S)$ in the place of $J$. Step 2 uses the same fact for $I(T)$. The field is arbitrary and the Nullstellensatz plays no part. Empty sets and the zero ideal are allowed, because the equivalence allows them.
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: reversal.proof
+references:
+- arche.vanish.evaluation
+- geo.vanish.galois
+requires:
+- atom: geo.vanish.galois
+  capability: apply
+  reason: Cross from one side of the equivalence to the other, twice in step 1 and once in each later step.
+- atom: geo.vanish.dictionary
+  capability: apply
+  reason: I(S) and I(T) are ideals, so they may stand in the place of J.
+proves: geo.vanish.reversal
+lean:
+  path: lean/Arche/Lessons/Vanishing/Reversal.lean
+  declaration: Arche.Lessons.Vanishing.Reversal.reversal
+  scope: All four parts, for every field K, every n including 0, all sets S and T and all ideals J and L.
+    Parts 1 and 2 carry no hypothesis, part 3 assumes only S ⊆ T and part 4 only J ⊆ L. The haves returnPoints
+    and returnIdeals are step 1, ideals is step 2 and points is step 3. Each applies the declaration equivalence,
+    with no evaluation and no unfolding of V or I.
+steps:
+- id: return
+  output: S ⊆ V(I(S)) and J ⊆ I(V(J)), from the equivalence with one side a reflexive inclusion.
+- id: ideals
+  output: S ⊆ T ⊆ V(I(T)) crosses to I(T) ⊆ I(S).
+  after:
+  - return
+- id: points
+  output: J ⊆ L ⊆ I(V(L)) crosses to V(L) ⊆ V(J).
+  after:
+  - return
+relations:
+- relation: contrasts-with
+  target: cat.polarity.reversing.proof
+  reason: The same two moves, chain and then cross. That proof quotes the bounds. This one obtains them from
+    the equivalence in its first step.

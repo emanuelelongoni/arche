@@ -30,3 +30,21 @@ the hypothesis, left out in the book, that the orders are finite.
 
 A script tested both statements on 6,400 random lists of one to four residues
 modulo 12, 30, 36 and 60.
+
+## Alternating groups and finitary permutations
+
+Ticket #397, units `RG.x11.17`, `RG.x11.24` and `RG.x11.18.a`. Each unit is an
+exercise, so a problem sets it in full.
+
+* [How transitive the alternating group is](../atoms/permutations/grp.permutations.alternating-exact-transitivity.yaml), its [proof](../atoms/permutations/grp.permutations.alternating-exact-transitivity.proof-swap-the-two-targets-left-over.yaml), and the [problem](../atoms/permutations/x.grp.permutations.alternating-transitivity.yaml) for exercise 17
+* [Sets of n − 2 points](../atoms/permutations/grp.permutations.alternating-moves-large-subsets.yaml), the [proof](../atoms/permutations/grp.permutations.alternating-moves-large-subsets.proof-list-the-points.yaml), and the [problem](../atoms/permutations/x.grp.permutations.alternating-on-large-subsets.yaml) for exercise 24
+* [The finitary groups inside the symmetric group](../atoms/permutations/grp.permutations.finitary-groups-in-the-symmetric-group.yaml), the [proof](../atoms/permutations/grp.permutations.finitary-groups-in-the-symmetric-group.proof-relabel-then-shift-a-sequence.yaml), and the [problem](../atoms/permutations/x.grp.permutations.finitary-groups-compared.yaml) for exercise 18(a)
+
+The printed answer to exercise 17 multiplies transpositions that match the
+two lists point by point. This fails when the lists overlap. Our proof chooses
+one permutation that carries the whole list, and corrects its parity with the
+two targets that are left over.
+
+A script listed all even permutations for n from 2 to 7. It found
+k-transitivity exactly for k ≤ n − 2, and every set of n − 2 points among the
+images of one of them.

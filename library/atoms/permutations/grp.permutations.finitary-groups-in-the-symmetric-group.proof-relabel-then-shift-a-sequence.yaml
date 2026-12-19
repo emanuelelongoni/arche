@@ -1,0 +1,71 @@
+id: grp.permutations.finitary-groups-in-the-symmetric-group.proof-relabel-then-shift-a-sequence
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof: conjugation renames the moved points, and a shift never becomes finitary.**
+
+  *Idea.* Conjugating by $g$ renames points. It changes neither the number of moved points nor the number of transpositions in a product. For the index, take a permutation that shifts a two-sided infinite sequence of points. None of its non-trivial powers is finitary, so its powers lie in different cosets.
+
+  Let $g \in \operatorname{Sym}(X)$.
+
+  *Step 1: $\operatorname{FSym}(X)$ is normal.* Let $\sigma \in \operatorname{FSym}(X)$. The permutation $g\sigma g^{-1}$ moves the point $g(x)$ exactly when $\sigma(x) \ne x$, because $g\sigma g^{-1}(g(x)) = g(\sigma(x))$ and $g$ is injective. Every point of $X$ is $g(x)$ for some $x$, so $\operatorname{supp}(g\sigma g^{-1}) = g(\operatorname{supp}(\sigma))$. This set is finite.
+
+  *Step 2: $\operatorname{FAlt}(X)$ is normal.* For distinct points $x, y$ we have $g\,(x\,y)\,g^{-1} = (g(x)\,g(y))$: the left side exchanges $g(x)$ and $g(y)$, and it fixes every other point by step 1. Now let $\sigma \in \operatorname{FAlt}(X)$. Then $\sigma = \tau_1 \tau_2 \cdots \tau_{2m}$ is a product of an even number of transpositions ([[grp.permutations.finitary-alternating-group]]), and
+
+  $$g\sigma g^{-1} = (g\tau_1 g^{-1})(g\tau_2 g^{-1}) \cdots (g\tau_{2m} g^{-1})$$
+
+  is again a product of $2m$ transpositions. So $g\sigma g^{-1} \in \operatorname{FAlt}(X)$.
+
+  *Step 3: a shift in an infinite set.* Let $X$ be infinite. Choose distinct points $x_k$ of $X$, one for each $k \in \mathbb{Z}$. Let $s(x_k) = x_{k+1}$ for every $k$, and let $s$ fix every other point. This is a permutation of $X$, and $s^m(x_k) = x_{k+m}$ for all integers $k$ and $m$. If $m \ne 0$, then $s^m$ moves every $x_k$, so it is not finitary.
+
+  *Step 4: infinitely many cosets.* This is the decisive step for the index. Let $H$ be $\operatorname{FSym}(X)$ or $\operatorname{FAlt}(X)$. If $s^l H = s^m H$, then $s^{m-l} \in H \subseteq \operatorname{FSym}(X)$ ([[grp.cosets.coset-equality]]), and step 3 gives $m = l$. So the cosets $s^m H$ with $m \in \mathbb{Z}$ are all different, and $[\operatorname{Sym}(X) : H]$ is infinite. $\blacksquare$
+
+  *Where infinity is used.* Only step 3 needs $X$ to be infinite, to find the points $x_k$. Steps 1 and 2 hold for every non-empty set.
+source:
+  path: library/evidence/roman-index-groups.md
+proves: grp.permutations.finitary-groups-in-the-symmetric-group
+techniques:
+- atom: tech.conjugate-by-relabelling
+  citation: Steps 1 and 2 read the conjugate of a permutation as the same permutation of renamed points.
+- atom: tech.turn-coset-equality-into-membership
+  citation: Step 4 turns an equality of two cosets of powers of s into the membership of one power of s.
+references:
+- grp.cosets.coset-equality
+- grp.permutations.finitary-alternating-group
+requires:
+- atom: grp.permutations.finitary-permutation
+  capability: apply
+  reason: Recognise a finitary permutation by its finite support.
+- atom: grp.permutations.finitary-alternating-group
+  capability: apply
+  reason: Write an even finitary permutation as a product of an even number of transpositions, and recognise such
+    a product as even.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Conclude normality from closure under conjugation.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Two powers of s in the same coset differ by an element of the subgroup.
+relations:
+- relation: generalises
+  target: grp.free.fg-subgroup-not-fg.proof-finitary-permutations-of-the-integers
+  reason: That proof shows for X = ℤ that FSym(X) is normal and that no non-trivial power of the shift is finitary.
+    Here X is any infinite set, and the even finitary permutations are included.
+steps:
+- id: finitary-normal
+  output: The support of gσg⁻¹ is the image of the support of σ, so FSym(X) is normal in Sym(X).
+  technique: tech.conjugate-by-relabelling
+- id: even-normal
+  output: Conjugation carries transpositions to transpositions, so it keeps the number of factors, and FAlt(X) is
+    normal in Sym(X).
+  after:
+  - finitary-normal
+  technique: tech.conjugate-by-relabelling
+- id: shift
+  output: An infinite X has a permutation s such that no power of s with non-zero exponent is finitary.
+- id: cosets
+  output: The cosets of FSym(X), and those of FAlt(X), containing the powers of s are pairwise different.
+  after:
+  - shift
+  technique: tech.turn-coset-equality-into-membership

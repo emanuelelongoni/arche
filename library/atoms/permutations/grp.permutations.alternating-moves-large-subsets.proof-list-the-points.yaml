@@ -1,0 +1,26 @@
+id: grp.permutations.alternating-moves-large-subsets.proof-list-the-points
+kind: proof
+cluster: permutations
+status: draft
+body: |-
+  **Proof: list the points of both sets.**
+
+  *Idea.* A permutation that carries a list of the points of $S$ to a list of the points of $T$ carries $S$ onto $T$.
+
+  *The case $n = 2$.* Both sets are empty, and the identity, which is even, carries one to the other.
+
+  *The case $n \ge 3$.* Write $S = \lbrace i_1, \dots, i_{n-2} \rbrace$ and $T = \lbrace j_1, \dots, j_{n-2} \rbrace$, each in any order and without repetition. By part 1 of [[grp.permutations.alternating-exact-transitivity]] there is $\sigma \in A_n$ with $\sigma(i_u) = j_u$ for every $u$. Then $\sigma(S) = \lbrace \sigma(i_1), \dots, \sigma(i_{n-2}) \rbrace = T$. $\blacksquare$
+source:
+  path: library/evidence/roman-index-groups.md
+proves: grp.permutations.alternating-moves-large-subsets
+references:
+- grp.permutations.alternating-exact-transitivity
+requires:
+- atom: grp.permutations.alternating-exact-transitivity
+  capability: apply
+  reason: Carry a list of the points of S to a list of the points of T by an even permutation.
+steps:
+- id: empty
+  output: For n = 2 the identity carries the empty set to itself.
+- id: list
+  output: For n at least 3 an even permutation carries a list of S to a list of T, hence S onto T.

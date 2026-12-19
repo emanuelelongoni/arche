@@ -1,0 +1,20 @@
+id: grp.permutations.alternating-moves-large-subsets
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Corollary (sets of $n - 2$ points).** Let $n \ge 2$, and let $S$ and $T$ be subsets of $\lbrace 1, \dots, n \rbrace$ with $n - 2$ elements each. Then some $\sigma \in A_n$ has $\sigma(S) = T$.
+
+  Here only the set $\sigma(S)$ is prescribed, and not the image of each point. So for $n \ge 3$ the corollary asks for less than $(n-2)$-transitivity in the sense of [[grp.permutations.k-transitive]], which is about ordered lists.
+source:
+  path: library/evidence/roman-index-groups.md
+references:
+- grp.permutations.k-transitive
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The permutation that carries one set to the other is required to be even.
+relations:
+- relation: specialises
+  target: grp.permutations.alternating-exact-transitivity
+  reason: For n at least 3 this forgets the order of the two lists. The case n = 2, with two empty sets, is added.

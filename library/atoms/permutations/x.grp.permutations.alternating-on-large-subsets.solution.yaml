@@ -1,0 +1,17 @@
+id: x.grp.permutations.alternating-on-large-subsets.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  For $n = 2$ both sets are empty and $\sigma = e$ works.
+
+  Let $n \ge 3$. Write the points of $S$ as a list $i_1, \dots, i_{n-2}$ and the points of $T$ as a list $j_1, \dots, j_{n-2}$. The group $A_n$ is $(n-2)$-transitive, by part 1 of [[grp.permutations.alternating-exact-transitivity]]. So some $\sigma \in A_n$ has $\sigma(i_u) = j_u$ for every $u$, and therefore $\sigma(S) = T$. $\blacksquare$
+source:
+  path: library/evidence/roman-index-groups.md
+solves: x.grp.permutations.alternating-on-large-subsets
+references:
+- grp.permutations.alternating-exact-transitivity
+requires:
+- atom: grp.permutations.alternating-exact-transitivity
+  capability: apply
+  reason: Carry a list of the points of S to a list of the points of T by an even permutation.

@@ -1,0 +1,24 @@
+id: x.grp.permutations.alternating-transitivity.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** (a) is true for every $n \ge 3$. (b) No, and no.
+
+  (a) Two points $a, b$ are missing from the list $i_1, \dots, i_{n-2}$, and two points $c, d$ are missing from $j_1, \dots, j_{n-2}$. Let $\pi$ be the permutation with $\pi(i_u) = j_u$ for every $u$, $\pi(a) = c$ and $\pi(b) = d$. If $\pi$ is even, take $\sigma = \pi$. If $\pi$ is odd, take $\sigma = (c\,d)\,\pi$, which applies $\pi$ first. This is even, and it still carries $i_u$ to $j_u$, because $c$ and $d$ are not among the $j_u$.
+
+  (b) Suppose $\rho$ carries $1, 2, 3, \dots, n-1$ to $2, 1, 3, \dots, n-1$. The point left over in both lists is $n$, so $\rho(n) = n$ and $\rho = (1\,2)$, which is odd. So no element of $A_n$ does this, and $A_n$ is not $(n-1)$-transitive. The same permutation is the only one that carries $1, 2, 3, \dots, n$ to $2, 1, 3, \dots, n$, so $A_n$ is not $n$-transitive. $\blacksquare$
+
+  Both parts are the theorem [[grp.permutations.alternating-exact-transitivity]].
+source:
+  path: library/evidence/roman-index-groups.md
+solves: x.grp.permutations.alternating-transitivity
+references:
+- grp.permutations.alternating-exact-transitivity
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Multiplying by a transposition changes the parity, and (1 2) is odd.
+- atom: grp.permutations.alternating-exact-transitivity
+  capability: recognise
+  reason: The solution gives both parts of this theorem by the same argument.

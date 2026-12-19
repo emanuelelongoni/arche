@@ -1,0 +1,29 @@
+id: x.grp.permutations.finitary-groups-compared
+kind: problem
+cluster: permutations
+status: draft
+body: |-
+  Let $X$ be an infinite set and $S_X$ the group of all permutations of $X$. Let $H_X$ be the set of the permutations of $X$ that fix all but finitely many points, and let $A_X$ be the set of the permutations of $X$ that are products of an even number of transpositions.
+
+  $H_X$ and $A_X$ are subgroups of $S_X$, which you may assume. How are $A_X$, $H_X$ and $S_X$ related? For each pair of them decide
+
+  (a) whether one is contained in the other, and whether the containment is proper;
+  (b) whether the smaller is normal in the larger;
+  (c) what the index is, or that it is infinite.
+source:
+  path: library/evidence/roman-index-groups.md
+task:
+  level: 3
+  marking: judged
+  form: explore
+references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The groups consist of permutations of an arbitrary set.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (b) asks for normality.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (c) asks for an index, which may be infinite.

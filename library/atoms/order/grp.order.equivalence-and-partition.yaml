@@ -3,7 +3,7 @@ kind: statement
 cluster: order
 status: draft
 body: |-
-  **Theorem (equivalence relations are partitions).** Let $X$ be a set.
+  **Theorem (equivalence relations are partitions).** Let $X$ be a set, possibly empty.
 
   1. For an equivalence relation $\sim$ on $X$, the set of classes $X/{\sim} = \lbrace [x] : x \in X \rbrace$ is a partition of $X$.
   2. For a partition $P$ of $X$, the relation $\sim_P$ defined by "$x \sim_P y$ when some block of $P$ contains both $x$ and $y$" is an equivalence relation, and its classes are the blocks of $P$.
@@ -14,3 +14,10 @@ source:
   first: 141
   last: 148
 references: []
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The statement is about equivalence relations on X and their classes.
+- atom: grp.order.partition
+  capability: read
+  reason: The statement is about partitions of X, their blocks and refinement.

@@ -60,3 +60,11 @@ steps:
   - forget
   - matching
   - ends
+lean:
+  path: lean/Arche/Lessons/Category/ArrowsOnly.lean
+  declaration: Arche.Lessons.Category.ArrowsOnly.arrowsOnlyEquivalent
+  scope: The three parts, with objects and arrows in independent universes and no collection assumed non-empty.
+    Steps 1 to 5 are forget, uniqueSource with uniqueTarget, selfUnit, matching and ends, and the category Cat(M)
+    is the instance cat. For Arr(Cat(M)) = M the certificate gives a bijection that keeps every arrow of M and respects
+    composites in both directions, because in Lean an arrow of Cat(M) carries its ends with it. For C it gives a
+    functor that is bijective on objects and on each collection of arrows, with the printed values.

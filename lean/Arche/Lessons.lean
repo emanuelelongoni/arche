@@ -22,6 +22,7 @@ import Arche.Lessons.Category.Forks
 import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.HomotopicCohomology
 import Arche.Lessons.Category.InternalGroups
+import Arche.Lessons.Category.IsomorphismRules
 import Arche.Lessons.Category.JointlyMonic
 import Arche.Lessons.Category.NaturalNumbersObject
 import Arche.Lessons.Category.OneObject
@@ -39,6 +40,7 @@ import Arche.Lessons.Category.ResolutionStart
 import Arche.Lessons.Category.Retractions
 import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Category.ArrowLaws
+import Arche.Lessons.Category.ArrowsOnly
 import Arche.Lessons.Category.SeparatingTerminal
 import Arche.Lessons.Category.SetQuotients
 import Arche.Lessons.Category.SlipSquare

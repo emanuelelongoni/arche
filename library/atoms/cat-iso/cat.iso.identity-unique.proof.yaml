@@ -28,3 +28,10 @@ steps:
   output: Evaluating i ∘ 1_A in two ways gives i = 1_A.
 - id: different
   output: Equal identity arrows have equal sources, so their objects are equal.
+lean:
+  path: lean/Arche/Lessons/Category/IsomorphismRules.lean
+  declaration: Arche.Lessons.Category.IsomorphismRules.identityUnique
+  scope: The whole statement, for any category with objects and arrows in independent universes. Step 1 is oneIdentity,
+    which treats an arrow that is neutral on one side only, for each side. Step 2 is differentIdentities, where
+    an arrow is bundled with its source and target (the structure Arr). The last conjunct is the closing sentence,
+    that objects match identity arrows one to one.

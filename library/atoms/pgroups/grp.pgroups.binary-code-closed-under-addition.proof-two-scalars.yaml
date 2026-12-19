@@ -1,0 +1,83 @@
+id: grp.pgroups.binary-code-closed-under-addition.proof-two-scalars
+kind: proof
+cluster: pgroups
+status: draft
+body: |-
+  **Proof: there are only two scalars, and every word is its own negative.**
+
+  *Idea.* A subgroup must also contain $0$ and negatives, and a subspace must also contain scalar multiples. Over $\mathbb{F}_2$ the sums already supply all of these. A word added to itself gives $0$, and a linear combination of words is just the sum of those with coefficient $1$.
+
+  *Step 1: two facts about words.* Let $v \in \mathbb{F}_2^n$. Each letter of $v + v$ is $0 + 0$ or $1 + 1$, and both are $0$ in $\mathbb{F}_2$. So $v + v = 0$, that is, $-v = v$. Moreover $0 \cdot v = 0$ and $1 \cdot v = v$, and $\mathbb{F}_2$ has no other scalars.
+
+  *Step 2: 1 implies 2.* Since $C$ is not empty, it has an element $c$. By closure $c + c \in C$, and $c + c = 0$ by step 1, so $0 \in C$. If $v \in C$ then $-v = v \in C$. With closure under addition, this makes $C$ a subgroup.
+
+  *Step 3: linear combinations are sums.* This is the step that carries the argument. Let $v_1, \dots, v_k$ be words and $\lambda_1, \dots, \lambda_k \in \mathbb{F}_2$. By step 1 the term $\lambda_i v_i$ is $v_i$ when $\lambda_i = 1$ and $0$ when $\lambda_i = 0$. Hence
+  $$\lambda_1 v_1 + \cdots + \lambda_k v_k = \sum_{i \,:\, \lambda_i = 1} v_i ,$$
+  where a sum with no terms is $0$.
+
+  *Step 4: 2 implies 3.* Let $C$ be a subgroup. A finite sum of elements of $C$ lies in $C$, also when it has no terms. So by step 3 every linear combination of elements of $C$ lies in $C$. The combination with no terms is $0$, the combination $1 \cdot u + 1 \cdot v$ is $u + v$, and the combination with the single term $\lambda v$ is $\lambda v$. So $C$ contains $0$ and is closed under addition and under scalars, which makes it a subspace.
+
+  *Step 5: 3 implies 1.* A subspace contains $0$, so it is not empty, and it is closed under addition.
+
+  *Step 6: codes and the two smallest sets.* Suppose $C$ has at least two words. Then $C$ is not empty, and it is a linear code exactly when it is a subgroup. By the equivalence of 1 and 2 this holds exactly when $C$ is closed under addition. The empty set is closed under addition because it has no two words to test, and it fails 1, 2 and 3 because each of them requires an element. The set $\lbrace 0 \rbrace$ satisfies 1, since $0 + 0 = 0$, and therefore 2 and 3. It has no two different words. For $n = 0$ the words form the trivial group $\lbrace 0 \rbrace$, and steps 1 to 5 hold as they stand. $\blacksquare$
+
+  *Where the field enters.* Step 2 uses $1 + 1 = 0$, and step 3 uses that $0$ and $1$ are the only scalars.
+source:
+  path: library/sources/RG.p084-090.codes.json
+  part: closed-under-addition.proof
+proves: grp.pgroups.binary-code-closed-under-addition
+lean:
+  path: lean/Arche/Lessons/PGroups/BinaryCodes.lean
+  declaration: Arche.Lessons.PGroups.BinaryCodes.closed_iff_subgroup_iff_subspace
+  scope: The whole statement, for every set of words and every length, length 0
+    included. Subgroup and subspace mean that the set is
+    the underlying set of a Mathlib AddSubgroup or Submodule over ZMod 2, and a linear code is a subgroup with
+    two different words. The lemma two_facts is step 1, closed_gives_subgroup step 2, combination_is_sum step
+    3, subgroup_gives_subspace step 4 with combinations of 0, 2 and 1 terms, and subspace_gives_closed step
+    5. The last clauses are step 6, with the claim on minimum distance read as the absence of two different words.
+references:
+- RG.p084-090.codes
+requires:
+- atom: grp.zoo.binary-words-hamming-weight
+  capability: apply
+  reason: The words of length n form an additive group in which the sum is taken letter by letter.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Step 2 concludes from 0 in C and closure under sums and negatives that C is a subgroup.
+- atom: grp.pgroups.linear-code
+  capability: apply
+  reason: Step 6 uses that a linear code is a subgroup with at least two words.
+steps:
+- id: two-facts
+  output: Every word satisfies v + v = 0, and the only scalar multiples of v are 0 and v.
+- id: subgroup
+  output: A nonempty set closed under addition contains 0 = c + c and the negative of each of its words, so
+    it is a subgroup.
+  after:
+  - two-facts
+- id: combinations
+  output: A linear combination of words is the sum of the words with coefficient 1.
+  after:
+  - two-facts
+- id: subspace
+  output: A subgroup contains every linear combination of its elements, so it is a subspace.
+  after:
+  - combinations
+- id: back
+  output: A subspace contains 0 and is closed under addition.
+- id: codes
+  output: A set of at least two words is a linear code exactly when it is closed under addition. The empty
+    set satisfies none of the three conditions, and the zero word alone satisfies all of them.
+  after:
+  - subgroup
+  - subspace
+  - back
+relations:
+- relation: contrasts-with
+  target: grp.pgroups.elementary-abelian.proof-integers-act-through-f-p
+  reason: That proof treats every prime p by letting a residue act as an integer multiple. Here the two scalars
+    are checked directly, and the same two facts also give 0 and the negatives.
+- relation: contrasts-with
+  target: grp.foundations.finite-subgroup-test.proof-inverse-is-a-power
+  reason: That proof finds the inverse as a power, using that the subset is finite. Here each word is its own
+    negative, so there are no powers to consider and finiteness is not used.

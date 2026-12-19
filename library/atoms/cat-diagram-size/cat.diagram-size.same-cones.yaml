@@ -10,7 +10,7 @@ body: |-
   3. The categories $\mathrm{Cone}(D)$ and $\mathrm{Cone}(D')$ are equal. A cone is a limit of $D$ if and only if it is a limit of $D'$.
   4. In the same way $D$ and $D'$ have the same cocones and the same colimits.
 
-  So it changes nothing to add an identity arrow as a loop at its index, or to add the composite of a path as an edge with the ends of the path. Nor does it change anything to leave out an edge whose arrow is the composite of a path of other edges.
+  So it changes nothing to add an identity arrow as a loop at its index, or to add the composite of a path as an edge with the ends of the path. Nor does it change anything to leave out an edge $i \to j$ whose arrow is the composite of a path of other edges from $i$ to $j$. A path between other indices does not count, even if they carry the same objects.
 
   *Example.* Two objects $X$ and $Y$, each with its identity arrow as a loop, have the same limits as the two objects alone. These are the products of $X$ and $Y$ ([[cat.limits.familiar]]).
 
@@ -37,3 +37,10 @@ requires:
 - atom: cat.limits.colimit
   capability: read
   reason: Clause 4 is about cocones and colimits.
+lean:
+  path: lean/Arche/Lessons/Category/DiagramClosure.lean
+  declaration: Arche.Lessons.Category.DiagramClosure.sameConesExamples
+  scope: >-
+    The example of two objects with their identity arrows, and the last paragraph on a second
+    parallel arrow, in any category. The remark that a redundant edge can be left out is leaveOut,
+    for any collection of such edges at once. The theorem itself is certified with its proof.

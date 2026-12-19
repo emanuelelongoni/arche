@@ -94,16 +94,22 @@ Ticket #510. Cluster [cat-diagram-size](../clusters/cat-diagram-size.json).
 | `S.n20.4.query-b`, `S.n20.4.query-d`, `S.n20.4.query-e` | 187–189 | [A diagram that starts at one object](../atoms/cat-diagram-size/cat.diagram-size.first-index.yaml), clauses 3 to 5, with the [proof](../atoms/cat-diagram-size/cat.diagram-size.first-index.proof.yaml), and the problem on five diagrams (b), (d), (e) |
 | `S.n20.4.query-c` | 187–188 | [Familiar limits](../atoms/cat-limits/cat.limits.familiar.yaml), clause 2, and the problem on five diagrams (c) |
 
-**A fault in print, PDF 188–190.** Definition 82 and Theorem 87 identify the
-closure of a diagram with the smallest subcategory that contains it. This
-can fail when the same object occurs at two indices, which Definition 19*
-allows. Let X be a set with two elements. The diagram with X at two indices and
-no arrows has the products X × X as limits. The smallest subcategory that
-contains X has only one object, and its limits are copies of X. The
-[refuted claim](../atoms/cat-diagram-size/cat.diagram-size.subcategory.yaml)
-and its [witness](../atoms/cat-diagram-size/cat.diagram-size.subcategory.witness.yaml)
-say this. We take the closure index by index. Then the theorem holds for
-every diagram. If different indices carry different objects, the closure is
+**An edge case in print, PDF 188–190.** The remark after Definition 82
+identifies the closure of a diagram with the smallest subcategory that contains
+it, and Theorem 87 is stated for that subcategory. This is right if different
+indices carry different objects. The book does not ask for that. Definition 19*
+speaks of objects with indices and does not say that they are different. And
+§20.2 reads the product of two objects as a limit over the two objects, which
+for X × X needs the same object at two indices. Then the theorem can fail. Let X
+be a set with two elements. The diagram with X at two indices and no arrows has
+the products X × X as limits. The smallest subcategory that contains X has only
+one object, and its limits are copies of X. The same happens to cones: two
+different legs to X are a cone over the diagram, but a cone over the subcategory
+has only one leg to X. The
+[refuted claim](../atoms/cat-diagram-size/cat.diagram-size.subcategory.yaml) and
+its [witness](../atoms/cat-diagram-size/cat.diagram-size.subcategory.witness.yaml)
+say this for limits. We take the closure index by index. Then the theorem holds
+for every diagram. If different indices carry different objects, the closure is
 the smallest subcategory, as the book says.
 
 Where else we differ from the book:
@@ -116,3 +122,17 @@ Where else we differ from the book:
   one after the other, and calls the last two answers evident. We prove them
   together. The decisive step, which shows that the leg is an isomorphism, is
   the one the book gives for one object.
+
+## Lean certificates
+
+Every proof, solution and witness above has a `lean:` block with its declaration
+and scope. Some statements and definitions have a block for their examples or remarks. These examples and remarks have no certificate: the example with six arrows and the one on the vertex in the [cone](../atoms/cat-limits/cat.limits.cone.yaml), the examples in sets and in a partial order in the [limit](../atoms/cat-limits/cat.limits.limit.yaml), the example in the [colimit](../atoms/cat-limits/cat.limits.colimit.yaml), the example in sets in the [category of wedges](../atoms/cat-limits/cat.limits.wedge-category.yaml) and in [copies of a product](../atoms/cat-products/cat.products.copy.yaml), and the examples in the [closure](../atoms/cat-diagram-size/cat.diagram-size.closure.yaml). The files are in `lean/Arche/Lessons/Category/`. The
+diagrams, cones and limits are those of `Universal.lean`, and Mathlib's limits are
+not used. The [explanation of universal properties](../atoms/cat-limits/cat.limits.universal-property.yaml)
+has no certificate of its own. Its table rests on the theorems it cites.
+
+| Ticket | Files |
+|---|---|
+| #499 | [LimitCones.lean](../../lean/Arche/Lessons/Category/LimitCones.lean) |
+| #500 | [FamiliarLimits.lean](../../lean/Arche/Lessons/Category/FamiliarLimits.lean) |
+| #510 | [DiagramClosure.lean](../../lean/Arche/Lessons/Category/DiagramClosure.lean) |

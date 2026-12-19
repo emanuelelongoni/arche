@@ -180,11 +180,15 @@
         158
       ],
       "about": "Two equalizers of the same pair are related by exactly one isomorphism commuting with the equalizing arrows.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Uniqueness of equalizers up to a unique isomorphism is not stated in any category. Only the analogue for products is held. Closest: `cat.products.comparison`.",
+      "status": "exact",
+      "atoms": [
+        "cat.equalisers.unique"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.equalisers.unique.proof"
+        ]
       }
     },
     {
@@ -214,9 +218,11 @@
         158
       ],
       "about": "The category $\\mathsf C_{f\\parallel g}$ of forks on a parallel pair, with arrows the maps of vertices commuting with the fork arrows.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The category of forks is not constructed, nor is the easy check of the category laws that the book leaves to the reader."
+      "status": "exact",
+      "atoms": [
+        "cat.limits.fork-category"
+      ],
+      "note": "The laws are checked by way of the slice category."
     },
     {
       "id": "S.d67-star",
@@ -226,9 +232,11 @@
         158
       ],
       "about": "An equalizer is a terminal object of the category of forks.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The equivalence of the two definitions needs the category of forks, which is missing."
+      "status": "exact",
+      "atoms": [
+        "cat.limits.familiar"
+      ],
+      "note": "Clause 3, as an equivalence with the first definition."
     },
     {
       "id": "S.n17.3.slick",
@@ -238,11 +246,15 @@
         159
       ],
       "about": "Second proof of Theorem 67: equalizers are terminal forks, so uniqueness of terminal objects applies, and an isomorphism of forks is an isomorphism in $\\mathsf C$.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Uniqueness is held for initial objects in any category. The category of forks and the passage back to $\\mathsf C$ are missing. Closest: `cat.quotients.initial-iso`.",
+      "status": "exact",
+      "atoms": [
+        "cat.equalisers.unique"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.equalisers.unique.proof-terminal"
+        ]
       }
     },
     {
@@ -600,11 +612,12 @@
         158
       ],
       "about": "Strictly, an arrow of the category of forks is a whole commuting triangle and not the bare arrow between vertices, as for slices.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.square.slice"
-      ],
-      "gap": "Held for slice categories. The same caution for forks, wedges and cones is not stated."
+        "cat.limits.fork-category",
+        "cat.limits.cone-category",
+        "x.cat.limits.recorded-ends"
+      ]
     },
     {
       "id": "S.n17.4.epic-monic",

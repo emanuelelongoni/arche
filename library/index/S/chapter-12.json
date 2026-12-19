@@ -267,12 +267,17 @@
         121
       ],
       "about": "The wedge category $C/XY$: wedges as objects, arrows between vertices commuting with both legs.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The category of wedges, with the footnote question why recording whole diagrams or only the arrow does not matter. Closest: `cat.square.slice`.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.wedge-category"
+      ],
       "question": {
-        "state": "none"
-      }
+        "state": "set",
+        "atoms": [
+          "x.cat.limits.recorded-ends"
+        ]
+      },
+      "note": "The problem sets the question of the footnote."
     },
     {
       "id": "S.d50",
@@ -282,9 +287,11 @@
         122
       ],
       "about": "A product is a terminal object of the wedge category.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The second definition and its equivalence with Definition 47. Closest: `cat.products.binary`, `cat.cancel.initial`."
+      "status": "exact",
+      "atoms": [
+        "cat.limits.familiar"
+      ],
+      "note": "Clause 2, as an equivalence with the first definition."
     },
     {
       "id": "S.t39",
@@ -313,11 +320,15 @@
         123
       ],
       "about": "Second proof of Theorem 39: both products are terminal in the wedge category.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The proof by terminal objects. It needs the wedge category and the fact that its isomorphisms are isomorphisms in $C$. Closest: `cat.quotients.initial-iso`.",
+      "status": "exact",
+      "atoms": [
+        "cat.products.comparison"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.products.comparison.proof-terminal"
+        ]
       }
     },
     {
@@ -376,11 +387,16 @@
         124
       ],
       "about": "A wedge that factors through a product by an isomorphism is itself a product.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The statement and proof by transport along the isomorphism.",
+      "status": "exact",
+      "atoms": [
+        "cat.products.copy",
+        "cat.limits.copy"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.products.copy.proof"
+        ]
       }
     },
     {
@@ -439,12 +455,10 @@
         125
       ],
       "about": "Being defined by a unique factorisation, as products and terminal objects are, is an instance of a universal mapping property.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.products.product-universal-property",
-        "cat.products.binary"
-      ],
-      "gap": "The phrase is used for particular constructions. No atom names the common pattern."
+        "cat.limits.universal-property"
+      ]
     },
     {
       "id": "S.d53",
@@ -510,11 +524,23 @@
         126
       ],
       "about": "Define the category of corners and show that a coproduct is an initial object of it.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The corner category, the equivalence and the task.",
+      "status": "exact",
+      "atoms": [
+        "x.cat.limits.corners",
+        "cat.limits.familiar-dual",
+        "cat.limits.dual"
+      ],
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.limits.corners"
+        ]
+      },
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "x.cat.limits.corners.solution"
+        ]
       }
     },
     {
@@ -640,13 +666,11 @@
         121
       ],
       "about": "A wedge factors through another when both its legs are the legs of the other after one mediating arrow.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.pullback.cone",
-        "cat.products.binary",
-        "cat.receipts.sub"
-      ],
-      "gap": "The equations are part of the definitions of a product and of a limiting cone, and factoring of one arrow through another is held for monics. The phrase for wedges, which Theorem 41 needs, is not defined."
+        "cat.limits.wedge-category",
+        "cat.limits.cone"
+      ]
     }
   ]
 }

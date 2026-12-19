@@ -14,7 +14,10 @@ example {b : L} (hb : aeval b (minpoly K a) = 0) :
 
 include h in
 example : Finite (K⟮a⟯ →ₐ[K] L) ∧
-    Nat.card (K⟮a⟯ →ₐ[K] L) = Fintype.card ((minpoly K a).rootSet L) :=
+    Nat.card (K⟮a⟯ →ₐ[K] L) = Fintype.card ((minpoly K a).rootSet L) ∧
+    ∃ e : (K⟮a⟯ →ₐ[K] L) ≃ (minpoly K a).rootSet L,
+      (∀ f, (e f : L) = f (AdjoinSimple.gen K a)) ∧
+      ∀ b (p : K[X]), e.symm b (aeval (AdjoinSimple.gen K a) p) = aeval (b : L) p :=
   count L h
 
 include h in
@@ -77,9 +80,14 @@ open Lean in
 run_cmd do
   for (decl, steps) in [
       (``forced, [``aeval_algHom_apply, ``aeval_gen_minpoly]),
-      (``longWord, [``aeval_modByMonic_eq_self_of_root, ``PowerBasis.constr_pow_aeval]),
+      (``substitute, [``Module.Basis.constr]),
+      (``shortWord, [``aeval_eq_sum_range', ``PowerBasis.basis_eq_pow, ``Module.Basis.constr_basis]),
+      (``longWord, [``aeval_modByMonic_eq_self_of_root, ``shortWord]),
+      (``competitor, [``aeval_algHom_apply]),
       (``Arche.RootChoices.product, [``longWord, ``PowerBasis.exists_eq_aeval']),
-      (``extendOnce, [``longWord, ``Arche.RootChoices.product, ``PowerBasis.algHom_ext]),
+      (``extendOnce, [``longWord, ``Arche.RootChoices.product, ``PowerBasis.exists_eq_aeval']),
+      (``extendUniquely, [``extendOnce, ``competitor, ``PowerBasis.exists_eq_aeval']),
+      (``choices, [``forced, ``extendOnce, ``competitor]),
       (``Arche.RootChoices.count, [``choices, ``Nat.card_congr]),
       (``splitCount, [``Arche.RootChoices.count, ``card_rootSet_eq_natDegree_iff_of_splits,
         ``natSepDegree_eq_of_splits, ``IntermediateField.adjoin.finrank]),
@@ -96,18 +104,22 @@ run_cmd do
         ``isPurelyInseparable_adjoin_simple_iff_pow_mem, ``IsPurelyInseparable.normal]),
       (``repeated, [``IsAlgClosed.exists_pow_nat_eq, ``squareCase]),
       (``diagnose, [``threeTargets, ``squareCase])] do
-    let .thmInfo info ← getConstInfo decl | throwError "expected a theorem"
+    -- Include proof fields extracted into auxiliary declarations of this definition.
+    let mut pending := [decl]
+    let mut used : Array Name := #[]
+    while !pending.isEmpty do
+      let name := pending.head!
+      pending := pending.drop 1
+      let some body := (← getConstInfo name).value? (allowOpaque := true)
+        | throwError "No body for {name}"
+      for dep in body.getUsedConstants do
+        if decl.isPrefixOf dep && !used.contains dep then pending := dep :: pending
+        used := used.push dep
+        if dep.toString.contains "algHom_ext" ||
+            [``PowerBasis.constr_pow_aeval, ``PowerBasis.constr_pow_gen, ``PowerBasis.lift].contains dep then
+          throwError "{decl} must not use {dep}"
     for step in steps do
-      unless info.value.getUsedConstants.contains step do logError m!"{decl} must use {step}"
+      unless used.contains step do logError m!"{decl} must use {step}"
     for ax in ← collectAxioms decl do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError m!"{decl} depends on {ax}"
-  let .defnInfo e ← getConstInfo ``choices | throwError "expected an equivalence"
-  -- The kernel stores the proof fields of an equivalence in auxiliary declarations.
-  let mut used := e.value.getUsedConstants
-  for name in e.value.getUsedConstants do
-    if (``choices).isPrefixOf name then
-      if let .thmInfo proof ← getConstInfo name then
-        used := used ++ proof.value.getUsedConstants
-  for step in [``forced, ``extendOnce, ``PowerBasis.algHom_ext] do
-    unless used.contains step do logError m!"choices must use {step}"

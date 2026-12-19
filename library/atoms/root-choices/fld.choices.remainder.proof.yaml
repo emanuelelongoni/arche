@@ -2,9 +2,18 @@ id: fld.choices.remainder.proof
 kind: proof
 cluster: root-choices
 status: draft
-body: Reduce the length before evaluating. Divide p by m with remainder r. The multiple of m disappears
-  at a and the corresponding multiple of m^σ disappears at b. The short polynomial r is evaluated
-  by the coordinate rule. Thus T(p(a)) = T(r(a)) = r^σ(b) = p^σ(b).
+body: |-
+  Reduce the length before evaluating. Let d be the degree of m, so d ≥ 1. Divide p by m with
+  remainder r. Either r = 0 or r has degree below d. The multiple of m disappears at a and the
+  corresponding multiple of m^σ disappears at b. Hence p(a) = r(a) and p^σ(b) = r^σ(b).
+
+  Now evaluate the short polynomial. Write r as the sum of the terms rᵢXⁱ for 0 ≤ i < d, where
+  some or all of the coefficients rᵢ may be zero. Then r(a) is a combination of the powers aⁱ with i < d, and these
+  are the members of the power basis. On them T is prescribed, T(aⁱ) = bⁱ, and T uses σ on the
+  coefficients. So T(r(a)) is the sum of the σ(rᵢ)bⁱ, which is r^σ(b). If r = 0, every term is 0.
+  If d = 1, only the constant term is present.
+
+  Thus T(p(a)) = T(r(a)) = r^σ(b) = p^σ(b).
 source:
   path: library/sources/F.p065-068.choices.json
   part: remainder.proof
@@ -22,11 +31,13 @@ steps:
 - id: divide
   output: Take the remainder at both roots.
 - id: coordinates
-  output: Apply the rule for its short expression.
+  output: Expand the remainder in the powers below d and use the prescribed images.
   after:
   - divide
 lean:
   path: lean/Arche/Lessons/RootChoices.lean
   declaration: Arche.RootChoices.longWord
-  scope: Reduce at both roots with aeval_modByMonic_eq_self_of_root, then use the power coordinate
-    evaluation lemma.
+  scope: Every polynomial p over K and every root b of m^σ in L. Step divide reduces at both roots
+    with aeval_modByMonic_eq_self_of_root. Step coordinates is the lemma shortWord, for any polynomial
+    of degree below d and any b. It expands the polynomial in the powers below d and uses only
+    linearity and the values on the power basis. The zero remainder and d = 1 are not separate cases.

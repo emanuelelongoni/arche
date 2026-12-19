@@ -123,7 +123,7 @@ def test_one_pinned_import_can_serve_two_printed_occurrences_once():
     check = report["formal"]["checks"][proof]
     assert check["status"] == "scope-limited"
     assert check["declaration"] == "Arche.FiniteTowers.unionField"
-    assert check["revision"].startswith("f2df63e5")
+    assert check["revision"].startswith("f3b4ac90")
     assert report["release"]["completed"] == 0
 
 

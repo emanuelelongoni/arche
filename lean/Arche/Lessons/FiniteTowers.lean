@@ -97,6 +97,7 @@ def stages (a : ℕ → ℕ) : Set Ω := {x | ∃ i, x ∈ K F Ω (a i)}
 variable (a : ℕ → ℕ) (ha : ∀ i, 0 < a i)
 
 include ha in
+/-- fld.finite.union-field.proof, together and field closure in the indicated stages. -/
 theorem unionField (h : ∀ i j, ∃ k, a i ∣ a k ∧ a j ∣ a k) :
     ∃ U : IntermediateField F Ω, ∀ x : Ω, x ∈ U ↔ ∃ i, x ∈ K F Ω (a i) := by
   have together (x y : Ω) (hx : x ∈ stages F Ω a) (hy : y ∈ stages F Ω a) :
@@ -106,9 +107,11 @@ theorem unionField (h : ∀ i j, ∃ k, a i ∣ a k ∧ a j ∣ a k) :
     obtain ⟨k, hik, hjk⟩ := h i j
     exact ⟨k, (inclusionTest F Ω (ha i) (ha k)).mpr hik hi,
       (inclusionTest F Ω (ha j) (ha k)).mpr hjk hj⟩
-  let U : IntermediateField F Ω :=
+  let U : Subfield Ω :=
     { carrier := stages F Ω a
-      algebraMap_mem' := fun x ↦ ⟨0, (K F Ω (a 0)).algebraMap_mem x⟩
+      neg_mem' := by
+        rintro x ⟨i, hi⟩
+        exact ⟨i, neg_mem hi⟩
       zero_mem' := ⟨0, zero_mem _⟩
       one_mem' := ⟨0, one_mem _⟩
       add_mem' := by
@@ -122,7 +125,8 @@ theorem unionField (h : ∀ i j, ∃ k, a i ∣ a k ∧ a j ∣ a k) :
       inv_mem' := by
         rintro x ⟨i, hi⟩
         exact ⟨i, inv_mem hi⟩ }
-  exact ⟨U, fun _ ↦ Iff.rfl⟩
+  have constants (x : F) : algebraMap F Ω x ∈ U := ⟨0, (K F Ω (a 0)).algebraMap_mem x⟩
+  exact ⟨U.toIntermediateField constants, fun _ ↦ Iff.rfl⟩
 
 /-- Every element of Ω lies in its own finite simple extension. -/
 theorem locate (x : Ω) :
@@ -233,6 +237,28 @@ theorem largerDegree :
     Nat.factorial 3 < 8 ∧ ¬ K F Ω (Nat.factorial 3) ≤ K F Ω 8 := by
   rw [inclusionTest F Ω (Nat.factorial_pos _) (by decide)]
   decide
+
+/-- x.fld.finite.directed-union.closure.solution, test, size and never via the cubic. -/
+theorem factorialStages :
+    (∀ n m : ℕ, 0 < m → (K F Ω n.factorial ≤ K F Ω m ↔ n.factorial ∣ m)) ∧
+    (Nat.factorial 3 < 8 ∧ ¬ Nat.factorial 3 ∣ 8 ∧ ¬ K F Ω (Nat.factorial 3) ≤ K F Ω 8) ∧
+    (∀ i : ℕ, 0 < (2:ℕ)^i) ∧ StrictMono (fun i : ℕ ↦ (2:ℕ)^i) ∧
+    (∀ i j : ℕ, ∃ k : ℕ, (2:ℕ)^i ∣ 2^k ∧ (2:ℕ)^j ∣ 2^k) ∧
+    (∀ n : ℕ, ∃ i : ℕ, n.factorial < 2^i) ∧
+    (∃ z : Ω, F⟮z⟯ = K F Ω 3 ∧ (∀ i : ℕ, z ∉ K F Ω (2^i)) ∧
+      ∀ n : ℕ, 3 ≤ n → z ∈ K F Ω n.factorial) ∧
+    (∀ n i : ℕ, 3 ≤ n → ¬ K F Ω n.factorial ≤ K F Ω (2^i)) := by
+  obtain ⟨lt, outside⟩ := largerDegree F Ω
+  obtain ⟨mono, directed, ⟨z, hz, miss⟩, _⟩ := missingCubic F Ω
+  have absent (i : ℕ) : z ∉ K F Ω (2^i) := fun hi ↦ miss ⟨i, hi⟩
+  have present (n : ℕ) (hn : 3 ≤ n) : z ∈ K F Ω n.factorial := by
+    have sub := (inclusionTest F Ω (by decide : 0 < 3) (Nat.factorial_pos n)).mpr
+      (Nat.dvd_factorial (by decide) hn)
+    exact sub (hz ▸ mem_adjoin_simple_self F z)
+  exact ⟨fun n _ hm ↦ inclusionTest F Ω (Nat.factorial_pos n) hm,
+    ⟨lt, by decide, outside⟩, fun i ↦ pow_pos (by decide) i, mono, directed,
+    fun n ↦ ⟨n.factorial, n.factorial.lt_two_pow_self⟩, ⟨z, hz, absent, present⟩,
+    fun n i hn sub ↦ absent i (sub (present n hn))⟩
 
 theorem factorials : stages F Ω Nat.factorial = Set.univ :=
   (repair F Ω _ Nat.factorial_pos).mpr fun d hd ↦ ⟨d, Nat.dvd_factorial hd le_rfl⟩

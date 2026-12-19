@@ -1,0 +1,25 @@
+id: lin.cyclic.evaluation
+kind: definition
+cluster: cyclic-spaces
+status: draft
+body: |-
+  Let $V$ be a vector space over a field $K$, let $T : V \to V$ be a linear operator, and let $v \in V$. For a polynomial $p = a_0 + a_1 x + \cdots + a_n x^n$ in $K[x]$, put
+  $$p(T) = a_0 I + a_1 T + \cdots + a_n T^n,$$
+  where $T^0 = I$ is the identity. The *evaluation map of $T$ at $v$* is
+  $$e_v : K[x] \to V, \qquad e_v(p) = p(T)v = a_0 v + a_1 Tv + \cdots + a_n T^n v.$$
+
+  Here $T$ and $v$ are fixed and the polynomial varies. The space $V$ may have any dimension. The sum is finite all the same, because a polynomial has finitely many nonzero coefficients.
+
+  Roman writes $p(x)v$ for $p(T)v$ and treats polynomials as the scalars of a module. He does not name the map $p \mapsto p(T)v$. The name and the symbol $e_v$ are ours.
+source:
+  path: library/sources/L.p341-344.cyclic.json
+  part: evaluation
+references:
+- L.p277-280.operator-module
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The value p(T)v is a finite combination of vectors with coefficients in K.
+- atom: lin.maps.linear
+  capability: read
+  reason: The operator T is a linear map from V to itself.

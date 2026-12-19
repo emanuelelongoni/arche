@@ -46,8 +46,8 @@ Ticket #495. Cluster [cat-terminal](../clusters/cat-terminal.json).
 | `S.t49`, `S.t51` | 132–135 | [A terminal factor can be dropped](../atoms/cat-terminal/cat.terminal.product-with-terminal.yaml), clauses 1 and 2, with the [proof](../atoms/cat-terminal/cat.terminal.product-with-terminal.proof.yaml) |
 | `S.t50` | 132, 134 | [The claim that 0 × X is a copy of 0](../atoms/cat-terminal/cat.terminal.zero-times.yaml) and the [witness](../atoms/cat-terminal/cat.terminal.zero-times.witness.yaml) |
 | `S.t58` | 137, 140–141 | [A point, carried along and copied](../atoms/cat-terminal/cat.terminal.point-twice.yaml) and the [proof](../atoms/cat-terminal/cat.terminal.point-twice.proof.yaml) |
-| `S.n14.2.projection-not-epic` | 135 | [The claim that projections are epic](../atoms/cat-terminal/cat.terminal.projections-epic.yaml) and the [witness](../atoms/cat-terminal/cat.terminal.projections-epic.witness.yaml) |
-| `S.n14.5.times-identity-not-faithful` | 139 | [The claim that f × 1 determines f](../atoms/cat-terminal/cat.terminal.times-identity-faithful.yaml) and the [witness](../atoms/cat-terminal/cat.terminal.times-identity-faithful.witness.yaml) |
+| `S.n14.2.projection-not-epic` | 135 | [The claim that projections are epic](../atoms/cat-terminal/cat.terminal.projections-epic.yaml) and the [witness with four objects](../atoms/cat-terminal/cat.terminal.projections-epic.witness-four-objects.yaml), as in the book. A second [witness](../atoms/cat-terminal/cat.terminal.projections-epic.witness.yaml) is in the category of sets |
+| `S.n14.5.times-identity-not-faithful` | 139 | [The claim that f × 1 determines f](../atoms/cat-terminal/cat.terminal.times-identity-faithful.yaml) and the [witness with four objects](../atoms/cat-terminal/cat.terminal.times-identity-faithful.witness-four-objects.yaml), as in the book. A second [witness](../atoms/cat-terminal/cat.terminal.times-identity-faithful.witness.yaml) is in the category of sets |
 | `S.n14.2.monoid-like` | 134 | [Products as a multiplication of objects](../atoms/cat-families/cat.families.monoid-like.yaml), written with ticket #496 because it needs the regrouping of three factors |
 
 One [problem in four parts](../atoms/cat-terminal/x.cat.terminal.product-with-an-end.yaml)
@@ -64,15 +64,16 @@ Where our argument differs from the book:
 **A fault in print, PDF 135.** The text says that in the category of sets one
 can always cancel a projection on the right. This fails when the other factor
 is empty and the first is not. So the category of sets already refutes the
-general claim, and our witness uses it. The four-object category in the book
-is correct, but it is not needed.
+general claim, and one of our witnesses uses it. The four-object category in
+the book is correct. We have it as the other witness, with all its arrows and
+the proof that it is a category.
 
 **A step missing in print, PDF 139.** The book uses the same four-object
 category to show that f × 1 = g × 1 does not give f = g. The definition of
 f × 1 needs a product of X′ and Y there, and the book does not say that there
 is one. There is: V, with f ∘ π₁ and π₂, is the only object with arrows to both,
-and it has only one arrow to each. Our witness in the category of sets does not
-need this check.
+and it has only one arrow to each. Our witness with four objects contains this
+check. The witness in the category of sets does not need it.
 
 ## Finite products
 
@@ -136,7 +137,7 @@ and scope. The files are in `lean/Arche/Lessons/Category/`.
 | Ticket | File |
 |---|---|
 | #491 | [TerminalObjects.lean](../../lean/Arche/Lessons/Category/TerminalObjects.lean) |
-| #495 | [TerminalFactors.lean](../../lean/Arche/Lessons/Category/TerminalFactors.lean) |
+| #495 | [TerminalFactors.lean](../../lean/Arche/Lessons/Category/TerminalFactors.lean), and [FourObjects.lean](../../lean/Arche/Lessons/Category/FourObjects.lean) for the two witnesses with four objects |
 | #496 | [FiniteProducts.lean](../../lean/Arche/Lessons/Category/FiniteProducts.lean) |
 | #493 | [PointsAndProbes.lean](../../lean/Arche/Lessons/Category/PointsAndProbes.lean) |
 

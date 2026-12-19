@@ -1,0 +1,38 @@
+id: cat.numbers.infinite-with-product
+kind: statement
+cluster: cat-numbers
+status: draft
+body: |-
+  **Theorem (the predecessor shows that the numbers are infinite).** Let $C$ be a category with a terminal object $1$, and let $(N, z, s)$ be a natural numbers object of $C$. Suppose that $s \circ z \ne z$ and that $N$ has a product $N \times N$ with itself. Then:
+
+  1. $N$ is Dedekind-infinite. The successor $s$ is point-injective, and it is not point-surjective because it misses $z$.
+  2. $N$ is point-infinite. The points $s^n \circ z$, for $n = 0, 1, 2, \dots$, are all different.
+
+  The words are defined in [[cat.numbers.infinite-object]].
+
+  *The setting of the book.* Smith proves this in a Cartesian closed category that is not degenerate and has an initial object and a subobject classifier. There both assumptions hold for every natural numbers object ([[cat.numbers.not-trivial]]).
+
+  *The product is not always needed.* By the theorem [[cat.numbers.infinite]], clause 2 holds without it, and so does the part of clause 1 that $s$ misses $z$. We state the theorem with the product because it is what makes the predecessor arrow available, and with this arrow the proof is short. That $s$ is point-injective is derived from the product in the other theorem too.
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.numbers.infinite
+- cat.numbers.infinite-object
+- cat.numbers.not-trivial
+annotations:
+  provenance:
+  - 'Written by Archē for #466.'
+requires:
+- atom: cat.numbers.non-trivial
+  capability: read
+  reason: The theorem is about non-trivial natural numbers objects.
+- atom: cat.numbers.infinite-object
+  capability: read
+  reason: It defines the two ways of being infinite.
+- atom: cat.products.binary
+  capability: read
+  reason: The theorem assumes one product.
+relations:
+- relation: specialises
+  target: cat.numbers.infinite
+  reason: The product is assumed for both clauses here. There only point-injectivity is derived from it.

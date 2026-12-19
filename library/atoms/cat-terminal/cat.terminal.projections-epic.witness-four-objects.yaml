@@ -1,0 +1,49 @@
+id: cat.terminal.projections-epic.witness-four-objects
+kind: witness
+cluster: cat-terminal
+status: draft
+body: |-
+  The witness in the category of sets uses an empty factor. Here we build a category by hand, with just the arrows that the question needs. There are no members and no empty set, so the reader sees that the failure is a matter of composition alone, and every step is a look at a short list.
+
+  *The category.* It has four objects $X'$, $X$, $V$ and $Y$. Its arrows are the four identities and five others:
+  $$f, g \colon X \to X', \qquad \pi_1 \colon V \to X, \qquad \pi_2 \colon V \to Y, \qquad h \colon V \to X' .$$
+  These nine arrows are all different. In particular $f \ne g$. Composites with an identity are as they have to be. The only other arrows that can be composed are $\pi_1$ with $f$ and $\pi_1$ with $g$. For them we put
+  $$f \circ \pi_1 = h = g \circ \pi_1 .$$
+
+  *Step 1: this is a category.* The identity laws hold by definition. For associativity take three arrows in a row. We claim that one of them is an identity. Suppose that the first two are not. Then they are $\pi_1$ followed by $f$ or $g$, and they end at $X'$. The only arrow that starts at $X'$ is the identity. If one of the three is an identity, both ways of bracketing give the composite of the other two. So composition is associative.
+
+  *Step 2: $V$ is a product.* We show that $V$ with $\pi_1$ and $\pi_2$ is a product of $X$ and $Y$. Let $a \colon S \to X$ and $b \colon S \to Y$ be arrows. The arrows to $Y$ start at $V$ or at $Y$, and there is no arrow from $Y$ to $X$. So $S = V$. There is only one arrow $V \to X$ and only one arrow $V \to Y$, so $a = \pi_1$ and $b = \pi_2$. An arrow $u \colon V \to V$ with $\pi_1 \circ u = \pi_1$ and $\pi_2 \circ u = \pi_2$ exists, namely $1_V$. It is the only arrow $V \to V$. So there is exactly one such $u$.
+
+  *Step 3: $\pi_1$ is not epic.* By definition $f \circ \pi_1 = g \circ \pi_1$, and $f \ne g$. $\blacksquare$
+
+  *Comparison with the case in which the claim holds.* A projection $X \times Y \to X$ is epic if there is an arrow $X \to Y$. This category has none.
+source:
+  path: library/evidence/smith-points.md
+references: []
+refutes: cat.terminal.projections-epic
+annotations:
+  provenance:
+  - 'Written by Archē for #466.'
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Check the laws of a category for a list of nine arrows.
+- atom: cat.products.binary
+  capability: apply
+  reason: Check the property of a product for every pair of arrows to X and Y.
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Two different arrows with equal composites show that the projection is not epic.
+steps:
+- id: category
+  output: Three arrows in a row include an identity, so composition is associative.
+- id: product
+  output: V with its two arrows is the only pair of arrows to X and Y, so it is a product.
+  after:
+  - category
+- id: collapse
+  output: Different f and g have the same composite with the projection.
+lean:
+  path: lean/Arche/Lessons/Category/FourObjects.lean
+  declaration: Arche.Lessons.Category.FourObjects.projectionsEpicWitness
+  scope: "The category is the instance four: a list of objects, a list of arrows and a table of composites. Its identity laws and associativity are dropOne and regroup, by the argument of step 1. The theorem contains f ≠ g, the two equal composites, the product, the projection that is not epic, the failure of the claim for all categories, and that there is no arrow from X to Y."

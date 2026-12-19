@@ -156,6 +156,7 @@ import Arche.Lessons.Products.OneProbe
 import Arche.Lessons.Products.LatticeProbe
 import Arche.Lessons.Products.Goursat
 import Arche.Lessons.Products.Holomorph
+import Arche.Lessons.Products.InfiniteCyclicCancellation
 import Arche.Lessons.Products.InfiniteProducts
 import Arche.Lessons.Products.InternalDirectProduct
 import Arche.Lessons.Products.InternalProductRecognition

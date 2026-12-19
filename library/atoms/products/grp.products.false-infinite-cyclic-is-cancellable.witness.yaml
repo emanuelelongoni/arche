@@ -37,6 +37,16 @@ body: |-
 source:
   path: library/evidence/roman-index-groups.md
 refutes: grp.products.false-infinite-cyclic-is-cancellable
+lean:
+  path: lean/Arche/Lessons/Products/InfiniteCyclicCancellation.lean
+  declaration: Arche.Lessons.Products.InfiniteCyclicCancellation.witness
+  scope: >-
+    The groups are the semidirect products of ℤ/11 by ℤ in which 1 acts as 2 and as 8. Both are finitely
+    generated, their products with ℤ are isomorphic, and they are not isomorphic. Step 1 is productIso, with
+    the maps Phi and Psi of the text, the composites Psi_Phi and Phi_Psi, and Phi_mul, which rests on the
+    congruence multiplier. Step 2 is shape, with finite_order_iff for the elements of finite order. Step 3
+    is not_isomorphic. The separate theorem claim_false denies the refuted claim for groups in the lowest
+    universe.
 techniques:
 - atom: tech.distinguish-by-an-invariant
   citation: Steps 2 and 3 use that an isomorphism preserves the set of elements of finite order, and then how a

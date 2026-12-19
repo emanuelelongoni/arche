@@ -25,7 +25,7 @@
       ],
       "y": 236.2,
       "order": 1,
-      "summary": "All positive moduli ordered by divisibility. The endomorphism task suggests tracking the images of 1/n. Its bracket points to VIII.1.21.",
+      "summary": "All positive moduli ordered by divisibility. The endomorphism task suggests tracking the images of 1/n. The hint writes f(1/n) as g(n)/n with g(n) in [0, n), asks for g(m) ≡ g(n) modulo m when m ∣ n, and leaves the ring isomorphism to the reader. Its bracket points to VIII.1.21.",
       "parts": [
         "intact"
       ]
@@ -60,6 +60,15 @@
       "parts": [
         "failure"
       ]
+    },
+    "arche.residues.numerators": {
+      "role": "independent-solution",
+      "origin": "Archē MA096",
+      "order": 5,
+      "summary": "Solve the endomorphism task along the book's hint. The book prints no solution. The injective map from ℤ/nℤ to the elements of ℚ/ℤ killed by n defines the numerators. Independence of the fraction rests on passing to a common denominator. Both composites and the ring operations are checked.",
+      "parts": [
+        "endomorphisms-solution"
+      ]
     }
   },
   "successors": {
@@ -70,9 +79,8 @@
     "restriction-statement": "ring.residues.restriction",
     "restriction-proof": "ring.residues.restriction.proof",
     "cofinal": "ring.residues.noncofinal",
-    "failure": "ring.residues.noncofinal.witness"
+    "failure": "ring.residues.noncofinal.witness",
+    "endomorphisms-solution": "x.ring.residues.endomorphisms.solution"
   },
-  "gaps": {
-    "endomorphisms": "Prove the two constructions on ℚ/ℤ are well defined and inverse and preserve ring operations. The restriction below does not prove this."
-  }
+  "gaps": {}
 }

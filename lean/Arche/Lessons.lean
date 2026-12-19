@@ -22,6 +22,7 @@ import Arche.Lessons.Category.NaturalNumbersObject
 import Arche.Lessons.Category.OneObject
 import Arche.Lessons.Category.OppositeLaws
 import Arche.Lessons.Category.PairCodes
+import Arche.Lessons.Category.PointwiseBijections
 import Arche.Lessons.Category.Polarity
 import Arche.Lessons.Category.PosetLimits
 import Arche.Lessons.Category.ProductSwap
@@ -207,6 +208,8 @@ import Arche.Lessons.Rings.WittConventions
 import Arche.Lessons.Rings.WittSixtyFour
 import Arche.Lessons.Rings.Residues
 import Arche.Lessons.Rings.ResiduesCombine
+import Arche.Lessons.Rings.ResiduesEndomorphisms
+import Arche.Lessons.Rings.ResiduesProduct
 import Arche.Lessons.Sections
 import Arche.Lessons.Carry
 import Arche.Lessons.Factors

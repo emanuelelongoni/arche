@@ -1,0 +1,42 @@
+id: cat.yoneda.pointwise
+kind: refuted-claim
+cluster: cat-yoneda
+status: draft
+body: |-
+  **False: "bijections chosen one set at a time are automatically natural."** In full: let $1 = \{*\}$ be a set with one member, and for every set $X$ (at a fixed level) let $\theta_X : X \to \mathbf{Set}(1, X)$ be a bijection. Then the family is natural. That is,
+  $$f \circ \theta_X(x) = \theta_Y(f(x)) \quad\text{for every } f : X \to Y \text{ and } x \in X,$$
+  so the $\theta_X$ are the components of a natural isomorphism from the identity functor $I$ to $\mathbf{Set}(1, -)$.
+
+  *Why it is tempting.* The family one thinks of first, which encodes $x$ as the function $* \mapsto x$, is natural. By [[cat.yoneda.singleton]] it is even a natural isomorphism.
+
+  *What is missing.* Bijectivity of $\theta_X$ is a condition on one set $X$ and involves no function $f : X \to Y$. Naturality compares $\theta_X$ with $\theta_Y$ along every such $f$.
+source:
+  path: library/sources/S.p373-376.q01.json
+  part: pointwise
+references:
+- arche.yoneda.pointwise
+- cat.yoneda.singleton
+requires:
+- atom: cat.yoneda.identity
+  capability: read
+  reason: The identity functor is the source of the supposed natural isomorphism.
+- atom: cat.yoneda.level
+  capability: read
+  reason: The family has one member for every set at a fixed level.
+- atom: cat.forget.post
+  capability: read
+  reason: Set(1, –) sends f to the function g ↦ f ∘ g.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: The false conclusion is the naturality square for every f.
+- atom: cat.bidual.iso
+  capability: read
+  reason: A natural isomorphism needs the square as well as invertible components.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: The hypothesis is that each component is a bijection.
+relations:
+- relation: contrasts-with
+  target: cat.yoneda.adequate
+  reason: There a family that is not natural also fails to consist of bijections. Here every component is
+    a bijection by hypothesis, and naturality still does not follow.

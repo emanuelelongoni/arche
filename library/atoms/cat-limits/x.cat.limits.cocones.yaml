@@ -1,0 +1,32 @@
+id: x.cat.limits.cocones
+kind: problem
+cluster: cat-limits
+status: draft
+body: |-
+  Let $D$ be a diagram in a category $C$.
+
+  (a) Define a category whose objects are the cocones under $D$. Say what an arrow from $(V, c_j)$ to $(W, d_j)$ is, and check that you have a category.
+
+  (b) Show that a cocone is a colimit of $D$ if and only if it is an initial object of this category.
+
+  (c) Deduce that two colimits of $D$ are isomorphic, by exactly one isomorphism that commutes with the legs. Which fact about your category do you need at the end?
+source:
+  path: library/evidence/smith-limits.md
+references: []
+task:
+  level: 2
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #499.'
+requires:
+- atom: cat.limits.colimit
+  capability: read
+  reason: The question is about cocones and colimits.
+- atom: cat.cancel.initial
+  capability: read
+  reason: Part (b) speaks of initial objects.
+- atom: cat.products.arrows
+  capability: read
+  reason: Part (a) asks for the laws of a category.

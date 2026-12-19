@@ -1,0 +1,26 @@
+id: cat.equalisers.unique
+kind: statement
+cluster: cat-equalisers
+status: draft
+body: |-
+  **Theorem (equalisers are unique up to a unique isomorphism).** Let $(E, e)$ and $(E', e')$ be equalisers of the same pair $f, g \colon X \to Y$ in a category. Then there is exactly one arrow $v \colon E \to E'$ with $e' \circ v = e$, and it is an isomorphism.
+source:
+  path: library/evidence/smith-limits.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #500.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: The statement is about equalisers in any category.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The conclusion is that v is an isomorphism.
+relations:
+- relation: specialises
+  target: cat.limits.unique
+  reason: An equaliser is the essential leg of a limit of a parallel pair.
+- relation: same-idea-as
+  target: cat.coequalisers.unique
+  reason: The dual theorem.

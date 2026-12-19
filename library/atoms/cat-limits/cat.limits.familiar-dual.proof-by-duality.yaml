@@ -1,0 +1,56 @@
+id: cat.limits.familiar-dual.proof-by-duality
+kind: proof
+cluster: cat-limits
+status: draft
+body: |-
+  *Step 1: translate.* By [[cat.limits.dual]] a colimit of $D$ in $C$ is a limit of the reversed diagram $D^{op}$ in $C^{op}$. Now read [[cat.limits.familiar]] in $C^{op}$.
+
+  *Step 2: no index.* The reversed diagram is empty too. Its limits in $C^{op}$ are the terminal objects of $C^{op}$, and these are the initial objects of $C$ ([[cat.duality.notions]]).
+
+  *Step 3: no edges.* The reversed diagram has the same objects and no edges. Its limits in $C^{op}$ are the products of the family in $C^{op}$, and these are the coproducts in $C$ ([[cat.families.coproduct]]). For two indices this is the binary coproduct ([[cat.biproduct.coproduct]]).
+
+  *Step 4: a parallel pair.* The reversed diagram is the parallel pair $f^\star, g^\star \colon Y \to X$ in $C^{op}$. Its common source is now $Y$. So a limit is determined by its leg to $Y$. By clause 3 of [[cat.limits.familiar]], $Q$ with the legs $q^\star$ and $f^\star \circ q^\star = (q \circ f)^\star$ is a limit if and only if $q^\star$ is an equaliser of $f^\star$ and $g^\star$. And this says that $q$ is a coequaliser of $f$ and $g$ in $C$ ([[cat.coequalisers.coequaliser]]). In the same way, cones over the reversed pair are the forks on $f^\star$ and $g^\star$, with a forced second leg. So cocones under $D$ are the coforks on $f$ and $g$, with the forced leg $l = k \circ f$. $\blacksquare$
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.biproduct.coproduct
+- cat.coequalisers.coequaliser
+- cat.duality.notions
+- cat.families.coproduct
+- cat.limits.dual
+- cat.limits.familiar
+proves: cat.limits.familiar-dual
+annotations:
+  provenance:
+  - 'Written by Archē for #500.'
+requires:
+- atom: cat.limits.dual
+  capability: apply
+  reason: Colimits are limits in the opposite category.
+- atom: cat.limits.familiar
+  capability: apply
+  reason: The three kinds of limits, in the opposite category.
+- atom: cat.duality.notions
+  capability: apply
+  reason: Terminal objects of the opposite category are initial.
+- atom: cat.families.coproduct
+  capability: apply
+  reason: A coproduct is a product in the opposite category.
+- atom: cat.coequalisers.coequaliser
+  capability: apply
+  reason: A coequaliser is an equaliser in the opposite category.
+steps:
+- id: translate
+  output: Colimits of D are limits of the reversed diagram.
+- id: empty
+  output: Initial objects.
+  after:
+  - translate
+- id: discrete
+  output: Coproducts.
+  after:
+  - translate
+- id: pair
+  output: The reversed pair starts at Y, so the leg from Y decides.
+  after:
+  - translate

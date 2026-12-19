@@ -1,0 +1,25 @@
+id: cat.limits.copy
+kind: statement
+cluster: cat-limits
+status: draft
+body: |-
+  **Theorem (copies of a limit are limits).** Let $(L, \lambda_j)$ be a limit of a diagram $D$ in a category. Let $(L', \lambda'_j)$ be a cone over $D$ that factors through $(L, \lambda_j)$ by $o \colon L' \to L$, so that $\lambda'_j = \lambda_j \circ o$ for every index $j$. Then $(L', \lambda'_j)$ is a limit of $D$ if and only if $o$ is an isomorphism.
+
+  So if $D$ has one limit $(L, \lambda_j)$, then all its limits are the cones $(L', \lambda_j \circ o)$ for an object $L'$ and an isomorphism $o \colon L' \to L$.
+source:
+  path: library/evidence/smith-limits.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #499.'
+requires:
+- atom: cat.limits.limit
+  capability: read
+  reason: The statement is about limits.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The condition is that o is an isomorphism.
+relations:
+- relation: generalises
+  target: cat.terminal.closed-under-iso
+  reason: Its second clause is the case of the empty diagram.

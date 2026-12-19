@@ -1,0 +1,36 @@
+id: cat.limits.familiar-dual
+kind: statement
+cluster: cat-limits
+status: draft
+body: |-
+  **Theorem (initial objects, coproducts and coequalisers are colimits).** Let $C$ be a category.
+
+  1. *The empty diagram.* A cocone under the empty diagram is an object of $C$. A colimit of the empty diagram is an initial object of $C$.
+  2. *Objects without edges.* A colimit of a diagram with objects $(X_j)_{j \in J}$ and no edges is a coproduct of the family. For two objects $X$ and $Y$ a cocone is a *corner* from $X$ and $Y$, that is, an object $S$ with arrows $a \colon X \to S$ and $b \colon Y \to S$, and a colimit is a coproduct of $X$ and $Y$.
+  3. *A parallel pair.* Let $D$ consist of two indices and two edges $f, g \colon X \to Y$. A cocone under $D$ has legs $l \colon X \to Z$ and $k \colon Y \to Z$ with $k \circ f = l = k \circ g$. So $k$ is a cofork, and $l$ is forced. For an arrow $q \colon Y \to Q$, the object $Q$ with the legs $q \circ f$ and $q$ is a colimit of $D$ if and only if $q$ is a coequaliser of $f$ and $g$.
+source:
+  path: library/evidence/smith-limits.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #500.'
+requires:
+- atom: cat.limits.colimit
+  capability: read
+  reason: The theorem identifies colimits of three kinds of diagrams.
+- atom: cat.families.coproduct
+  capability: read
+  reason: Clause 2 speaks of coproducts.
+- atom: cat.biproduct.coproduct
+  capability: read
+  reason: Clause 2 speaks of the coproduct of two objects.
+- atom: cat.coequalisers.coequaliser
+  capability: read
+  reason: Clause 3 speaks of coequalisers.
+- atom: cat.cancel.initial
+  capability: read
+  reason: Clause 1 speaks of initial objects.
+relations:
+- relation: same-idea-as
+  target: cat.limits.familiar
+  reason: The dual theorem. The forced leg is now the one from X, the common source.

@@ -1,0 +1,58 @@
+id: cat.diagram-size.same-cones.proof
+kind: proof
+cluster: cat-diagram-size
+status: draft
+body: |-
+  *Idea.* A cone satisfies one equation for each edge. Along a path these equations combine to the equation for the composite. So the new edges ask for nothing new.
+
+  *Step 1: along a path.* We use induction on the number of edges of $p$. Without edges $j = i$ and $1_{D_i} \circ c_i = c_i$. Otherwise $p$ is a path $q$ from $i$ to $k$ followed by an edge $e \colon k \to j$. Then
+  $$D_p \circ c_i = D_e \circ (D_q \circ c_i) = D_e \circ c_k = c_j ,$$
+  by the induction hypothesis for $q$ and the equation of the cone for $e$. This is clause 1.
+
+  *Step 2: the same cones.* Let $(V, c_j)$ be a cone over $D$. Every edge $i \to j$ of $D'$ carries an arrow of $\overline{D}$ from $i$ to $j$, that is, $D_p$ for some path $p$ of $D$ from $i$ to $j$. By step 1 the equation for this edge holds. So $(V, c_j)$ is a cone over $D'$. Conversely, let $(V, c_j)$ be a cone over $D'$. Every arrow that $D$ has on an edge $i \to j$ also occurs in $D'$ on an edge $i \to j$. So its equation holds. This is clause 2.
+
+  *Step 3: the same limits.* A map of cones is an arrow between the vertices that commutes with the legs. The edges play no part in this. So by clause 2 the two categories of cones have the same objects, the same arrows and the same composition. The limits are their terminal objects ([[cat.limits.cone-category]]). This is clause 3.
+
+  *Step 4: cocones.* Reverse all edges and arrows. A path of $D$ from $i$ to $j$ becomes a path of $D^{op}$ from $j$ to $i$, and its composite $h$ becomes $h^\star$. So the closure of $D^{op}$ is the reversed closure of $D$, and $D'^{op}$ lies between $D^{op}$ and its closure. By clauses 2 and 3 in $C^{op}$, the diagrams $D^{op}$ and $D'^{op}$ have the same cones and limits. By [[cat.limits.dual]] these are the cocones and colimits of $D$ and of $D'$. $\blacksquare$
+
+  *Where the two containments are used.* That $D'$ lies inside the closure gives one half of clause 2. That it contains $D$ gives the other.
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.limits.cone-category
+- cat.limits.dual
+proves: cat.diagram-size.same-cones
+annotations:
+  provenance:
+  - 'Written by Archē for #510.'
+requires:
+- atom: cat.diagram-size.closure
+  capability: apply
+  reason: Every edge of D′ carries the composite of a path.
+- atom: cat.limits.cone
+  capability: apply
+  reason: Use the equation of a cone for each edge.
+- atom: cat.limits.cone-category
+  capability: apply
+  reason: Limits are the terminal objects of the category of cones.
+- atom: cat.limits.dual
+  capability: apply
+  reason: Cocones and colimits are cones and limits in the opposite category.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites.
+steps:
+- id: path
+  output: The equation of a cone holds along every path.
+- id: cones
+  output: The two diagrams ask for the same equations.
+  after:
+  - path
+- id: limits
+  output: The two categories of cones are equal, and so are their terminal objects.
+  after:
+  - cones
+- id: cocones
+  output: The same argument in the opposite category.
+  after:
+  - limits

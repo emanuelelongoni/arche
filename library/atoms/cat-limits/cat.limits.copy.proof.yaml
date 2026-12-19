@@ -1,0 +1,45 @@
+id: cat.limits.copy.proof
+kind: proof
+cluster: cat-limits
+status: draft
+body: |-
+  *Idea.* An arrow into $L'$ and an arrow into $L$ are the same thing, once we can pass back and forth along $o$.
+
+  *Step 1: an isomorphism gives a limit.* Let $o$ be an isomorphism, and let $(V, c_j)$ be any cone over $D$. Let $u \colon V \to L$ be its mediating arrow, the only one with $\lambda_j \circ u = c_j$ for every $j$. For an arrow $v \colon V \to L'$ we have $\lambda'_j \circ v = \lambda_j \circ (o \circ v)$. So
+  $$\lambda'_j \circ v = c_j \text{ for every } j \iff \lambda_j \circ (o \circ v) = c_j \text{ for every } j \iff o \circ v = u \iff v = o^{-1} \circ u .$$
+  The second equivalence is the uniqueness of $u$, and the third uses that $o$ is an isomorphism. So $(V, c_j)$ factors through $(L', \lambda'_j)$ by exactly one arrow, namely $o^{-1} \circ u$.
+
+  *Step 2: a limit gives an isomorphism.* Let $(L', \lambda'_j)$ be a limit too. By [[cat.limits.unique]] only one arrow $v \colon L' \to L$ satisfies $\lambda_j \circ v = \lambda'_j$ for every $j$, and it is an isomorphism. The arrow $o$ satisfies these equations. So $o$ is this isomorphism.
+
+  *Step 3: all limits.* Every limit $(L', \lambda'_j)$ is a cone, so it factors through $(L, \lambda_j)$ by some $o$, and $o$ is an isomorphism by step 2. Conversely, let $o \colon L' \to L$ be an isomorphism. The legs $\lambda_j \circ o$ form a cone, since $D_e \circ \lambda_k \circ o = \lambda_l \circ o$ for every edge $e \colon k \to l$. By step 1 it is a limit. $\blacksquare$
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.limits.unique
+proves: cat.limits.copy
+annotations:
+  provenance:
+  - 'Written by Archē for #499.'
+requires:
+- atom: cat.limits.limit
+  capability: apply
+  reason: Use the mediating arrow into L and its uniqueness.
+- atom: cat.limits.unique
+  capability: apply
+  reason: Step 2 compares two limits.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Cancel o with its inverse.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites.
+steps:
+- id: copy
+  output: If o is an isomorphism, each cone factors through L′ by exactly one arrow.
+- id: converse
+  output: If L′ is a limit, o is the unique comparison, an isomorphism.
+- id: all
+  output: The limits are the cones λ_j ∘ o with o an isomorphism.
+  after:
+  - copy
+  - converse

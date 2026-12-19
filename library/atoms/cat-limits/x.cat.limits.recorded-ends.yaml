@@ -1,0 +1,32 @@
+id: x.cat.limits.recorded-ends
+kind: problem
+cluster: cat-limits
+status: draft
+body: |-
+  Let $X$ and $Y$ be objects of a category $C$. Suppose somebody defines the category of wedges to $X$ and $Y$ like this: the objects are the wedges $(S, a, b)$, and an arrow from $(S, a, b)$ to $(S', a', b')$ *is* an arrow $g \colon S \to S'$ of $C$ with $a' \circ g = a$ and $b' \circ g = b$.
+
+  (a) Let $C$ be the category of sets and $X = Y = \lbrace 0, 1 \rbrace$. Find two different wedges with the same vertex $S = \lbrace * \rbrace$. Show that the single function $1_S$ is then an arrow with two different sources. Which requirement on a category fails?
+
+  (b) Repair the definition by recording more, and check that the result is a category.
+
+  (c) Explain why most readers may ignore the repair: show that for two fixed wedges nothing changes, neither which arrows there are between them, nor how they compose, nor which wedges are terminal, nor which arrows are isomorphisms.
+source:
+  path: library/evidence/smith-limits.md
+references: []
+task:
+  level: 2
+  marking: judged
+  form: explain
+annotations:
+  provenance:
+  - 'Written by Archē for #500.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The question is about the requirements on a category.
+- atom: cat.cancel.initial
+  capability: read
+  reason: Part (c) speaks of terminal objects.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Part (c) speaks of isomorphisms.

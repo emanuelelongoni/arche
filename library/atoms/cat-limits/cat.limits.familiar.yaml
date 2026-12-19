@@ -1,0 +1,47 @@
+id: cat.limits.familiar
+kind: statement
+cluster: cat-limits
+status: draft
+body: |-
+  **Theorem (terminal objects, products and equalisers are limits).** Let $C$ be a category.
+
+  1. *The empty diagram.* A cone over the empty diagram is an object of $C$, and the category of cones is $C$, up to the empty family of legs. So a limit of the empty diagram is a terminal object of $C$.
+  2. *Objects without edges.* Let $D$ be a diagram with objects $(X_j)_{j \in J}$ and no edges. A cone over $D$ is an object with one arrow to each $X_j$, and a limit of $D$ is a product of the family. In particular, for two indices with objects $X$ and $Y$, a limit is a product of $X$ and $Y$, and it is the same as a terminal object of the wedge category $C/XY$. For three indices it is a product of three objects.
+  3. *A parallel pair.* Let $D$ consist of two indices and two edges $f, g \colon X \to Y$. A cone over $D$ has legs $k \colon W \to X$ and $l \colon W \to Y$ with $f \circ k = l = g \circ k$. Then $(W, k)$ is a fork on $f$ and $g$, and the second leg is forced. Leaving out the second leg is an isomorphism from $\mathrm{Cone}(D)$ to the fork category $C_{f \parallel g}$. So the following are equivalent for an arrow $e \colon E \to X$:
+     - $E$ with the legs $e$ and $f \circ e$ is a limit of $D$;
+     - $e$ is an equaliser of $f$ and $g$;
+     - $(E, e)$ is a terminal object of $C_{f \parallel g}$.
+
+  So a terminal object is terminal in $C$ itself, a product of $X$ and $Y$ is terminal in $C/XY$, and an equaliser of $f$ and $g$ is terminal in $C_{f \parallel g}$.
+source:
+  path: library/evidence/smith-limits.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #500.'
+requires:
+- atom: cat.limits.limit
+  capability: read
+  reason: The theorem identifies limits of three kinds of diagrams.
+- atom: cat.limits.wedge-category
+  capability: read
+  reason: Clause 2 uses the wedge category.
+- atom: cat.limits.fork-category
+  capability: read
+  reason: Clause 3 uses the fork category.
+- atom: cat.families.product
+  capability: read
+  reason: Clause 2 speaks of products of families.
+- atom: cat.cancel.initial
+  capability: read
+  reason: Terminal objects occur in all three clauses.
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: Clause 3 speaks of equalisers.
+relations:
+- relation: same-idea-as
+  target: cat.pullback.two-forms
+  reason: There the leg to the corner is the redundant one, here it is the leg to Y.
+- relation: illuminates
+  target: cat.products.empty-terminal
+  reason: It calls the same object a nullary product. Here it is the limit of the empty diagram.

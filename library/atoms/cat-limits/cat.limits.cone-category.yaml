@@ -1,0 +1,43 @@
+id: cat.limits.cone-category
+kind: statement
+cluster: cat-limits
+status: draft
+body: |-
+  **Definition and theorem (the category of cones).** Let $D$ be a diagram in a category $C$. The category $\mathrm{Cone}(D)$ has
+
+  - as objects the cones over $D$;
+  - as arrows from $(V, c_j)$ to $(W, d_j)$ the maps of cones $u \colon V \to W$ ([[cat.limits.cone]]), each recorded together with the two cones;
+  - the identities and the composites of $C$.
+
+  1. This is a category.
+  2. A cone over $D$ is a limit of $D$ if and only if it is a terminal object of $\mathrm{Cone}(D)$.
+  3. Let $u$ be a map of cones. It is an isomorphism of $\mathrm{Cone}(D)$ if and only if the arrow $u$ is an isomorphism of $C$.
+
+  *Why the two cones are recorded.* One arrow $u \colon V \to W$ of $C$ can be a map between several pairs of cones with these vertices, but an arrow of a category has one source and one target. So an arrow of $\mathrm{Cone}(D)$ is strictly speaking a whole commuting figure. Once the two cones are fixed, the figure is determined by $u$. So we write $u$ for it, as for slices ([[cat.square.slice]]).
+
+  *Examples.* For the empty diagram, $\mathrm{Cone}(D)$ has the objects and the arrows of $C$. For one index with the object $X$ and no edge it is the slice category $C/X$.
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.limits.cone
+- cat.square.slice
+annotations:
+  provenance:
+  - 'Written by Archē for #499.'
+requires:
+- atom: cat.limits.cone
+  capability: read
+  reason: Cones and their maps are the objects and arrows.
+- atom: cat.limits.limit
+  capability: read
+  reason: Clause 2 speaks of limits.
+- atom: cat.cancel.initial
+  capability: read
+  reason: Clause 2 speaks of terminal objects.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Clause 3 speaks of isomorphisms.
+relations:
+- relation: generalises
+  target: cat.square.slice
+  reason: For a diagram with one object and no edge, cones are arrows into this object.

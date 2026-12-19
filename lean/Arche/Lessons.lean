@@ -8,6 +8,7 @@ import Arche.Lessons.Category.Adjoint
 import Arche.Lessons.Category.AdjunctionDefinitions
 import Arche.Lessons.Category.Bidual
 import Arche.Lessons.Category.Cancellation
+import Arche.Lessons.Category.CharacteristicEqualiser
 import Arche.Lessons.Category.CofinalStages
 import Arche.Lessons.Category.ContravariantHom
 import Arche.Lessons.Category.Cues
@@ -117,6 +118,7 @@ import Arche.Lessons.Modules.KernelFactor
 import Arche.Lessons.Modules.PolynomialAction
 import Arche.Lessons.Modules.TensorHom
 import Arche.Lessons.Nilpotent.Fitting
+import Arche.Lessons.Order.BlockOperations
 import Arche.Lessons.Order.Partitions
 import Arche.Lessons.Permutations.AlternatingSimple
 import Arche.Lessons.Permutations.Cayley

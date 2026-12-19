@@ -18,7 +18,7 @@ RANGE = ("--edition", "F", "--passage", "F.p212-215", "--sources", "F")
 
 def test_find_printed_answers_without_counting_them_as_more_exercises():
     edition = coverage("--edition", "F")
-    assert edition["source"]["starts"] == {"of": 151, "mapped": 7, "missing": 144}
+    assert edition["source"]["starts"] == {"of": 151, "mapped": 8, "missing": 143}
     assert edition["source"]["pages"] == 236
     assert "F.x11.19.answer" not in edition["rows"]
     region = coverage(*RANGE)
@@ -199,7 +199,7 @@ def test_unfinished_source_reconstruction_is_visible_from_the_short_edition_repo
     report = coverage("--edition", "F", "--summary")
     assert "rows" not in report
     assert "splitting-field" in report["unsolved"]["F.x11.18"]
-    assert report["mathematics"]["parts"] == {"of": 31, "missing": 1, "disputed": 1, "draft": 29}
+    assert report["mathematics"]["parts"] == {"of": 32, "missing": 1, "disputed": 1, "draft": 30}
     assert report["source"]["passages"] == {"of": 61, "partial": 13, "missing": 48}
     assert report["release"]["unassessed"] == 212
 

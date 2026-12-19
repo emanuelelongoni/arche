@@ -179,6 +179,9 @@ the desk calculation uses only rational arithmetic describes the
 mathematical argument. The Lean checks do not establish that its
 foundations are choice-free.
 There was no separate finite replay.
+The public import passed again at `0d56f075`, after the paragraph on the span
+was added to the proof of the basis test. `span_settings` compiles in its
+own file and is not part of that import test.
 
 The later integration through `f2009fc2` adds unrelated imports.
 The formal results above retain their actual build revision.

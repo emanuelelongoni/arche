@@ -102,3 +102,20 @@ Where our argument differs from the book:
   it, and we add the bijection with the usual integers. The second cross sum
   is, read literally, n₁ + m₂. The book writes m₂ + n₁. For
   ordinary numbers this is the same.
+
+## Lean certificates
+
+Every proof, solution and witness above has a `lean:` block with its declaration
+and scope. So have the definitions with claims that can be checked. The files are
+in `lean/Arche/Lessons/Category/`.
+
+| Ticket | Files |
+| --- | --- |
+| #525 | [NumbersObjects.lean](../../lean/Arche/Lessons/Category/NumbersObjects.lean), [InfiniteNumbers.lean](../../lean/Arche/Lessons/Category/InfiniteNumbers.lean), [NonTrivialNumbers.lean](../../lean/Arche/Lessons/Category/NonTrivialNumbers.lean) and [FiniteOrdinals.lean](../../lean/Arche/Lessons/Category/FiniteOrdinals.lean) |
+| #526 | [PeanoNumbers.lean](../../lean/Arche/Lessons/Category/PeanoNumbers.lean) and [IntegersFromNumbers.lean](../../lean/Arche/Lessons/Category/IntegersFromNumbers.lean) |
+
+The declarations use no axioms beyond `propext`, `Classical.choice` and
+`Quot.sound`. The table in part (a) of the
+[problem on assumptions](../atoms/cat-numbers/x.cat.numbers.assumptions.solution.yaml)
+has no certificate of its own. Its rows are the hypotheses of the declarations
+that its block names.

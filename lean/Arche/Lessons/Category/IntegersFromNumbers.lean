@@ -1,3 +1,5 @@
+import Arche.Lessons.Category.CartesianClosedLaws
+import Arche.Lessons.Category.Coequalisers
 import Arche.Lessons.Category.NumbersObjects
 import Arche.Lessons.Category.ProductArrows
 import Arche.Lessons.Category.QuotientSchemes
@@ -125,6 +127,66 @@ theorem addition {z : ⊤_ D ⟶ N} {s : N ⟶ N} (h : Naturals z s) (ev : E ⨯
   exact ⟨add, (same add).mpr hadd, fun a ha => only a ((same a).mp ha)⟩
 
 end Exists
+
+section Closed
+
+open CategoryTheory.Limits
+
+/-- cat.numbers.integers. A Cartesian closed category with a natural numbers object, all equalisers and
+all coequalisers has the products, the addition arrow and the object of integers. -/
+theorem available {D : Type u} [Category.{v} D] (closed : Transposes.CartesianClosed D)
+    (equalisers : Equalisers.HasEqualisers D) (coequalisers : Coequalisers.HasCoequalisers D) {T N : D}
+    (one : Terminal T) {z : T ⟶ N} {s : N ⟶ N} (h : Naturals z s) :
+    ∃ (P Q : D) (π₁ π₂ : P ⟶ N) (ρ₁ ρ₂ : Q ⟶ P) (hP : Product π₁ π₂) (hQ : Product ρ₁ ρ₂) (add : P ⟶ N),
+      Adds hP z s add ∧ (∀ a, Adds hP z s a → a = add) ∧
+      ∃ (E I : D) (e : E ⟶ Q) (i : P ⟶ I), Integers hP hQ add e i := by
+  obtain ⟨_, products, powers⟩ := CartesianClosedLaws.closed_iff.mp closed
+  -- Mathlib's choices of 1 and of the products.
+  have isOne : IsTerminal T :=
+    IsTerminal.ofUniqueHom (fun X => (one X).choose) fun X m => (one X).choose_spec m
+  have : HasTerminal D := isOne.hasTerminal
+  have : HasBinaryProducts D := by
+    have each (X Y : D) : HasLimit (pair X Y) := by
+      obtain ⟨P, p, q, hP⟩ := products X Y
+      exact HasLimit.mk ⟨BinaryFan.mk p q, BinaryFan.isLimitMk (fun c => (hP _ c.fst c.snd).choose)
+        (fun c => (hP _ c.fst c.snd).choose_spec.1.1) (fun c => (hP _ c.fst c.snd).choose_spec.1.2)
+        fun c m h₁ h₂ => (hP _ c.fst c.snd).choose_spec.2 m ⟨h₁, h₂⟩⟩
+    exact hasBinaryProducts_of_hasLimit_pair D
+  let t : ⊤_ D ⟶ T := (one _).choose
+  have tt : terminal.from T ≫ t = 𝟙 T := sameInto one _ _
+  have move : Naturals (t ≫ z) s := by
+    intro Y j g
+    obtain ⟨u, ⟨start, step⟩, only⟩ := h Y (terminal.from T ≫ j) g
+    refine ⟨u, ⟨?_, step⟩, fun w hw => only w ⟨?_, hw.2⟩⟩
+    · rw [Category.assoc, start, ← Category.assoc, Subsingleton.elim (t ≫ terminal.from T) (𝟙 _), Category.id_comp]
+    · rw [← hw.1, ← Category.assoc, ← Category.assoc, tt, Category.id_comp]
+  -- The exponential for these products.
+  obtain ⟨E, R, q₁, q₂, ev, hE⟩ := powers N N
+  obtain ⟨θ, ⟨θ₁, θ₂⟩, _⟩ := hE.product (E ⨯ N) prod.fst prod.snd
+  have reads : Arche.Recursion.Reads (θ ≫ ev) := by
+    intro X f
+    obtain ⟨r, hr, only⟩ := hE.transpose _ _ (chosen X N) f
+    have shape (r : X ⟶ E) : Arche.Recursion.chart (θ ≫ ev) r = (prod.map r (𝟙 N) ≫ θ) ≫ ev :=
+      (Category.assoc _ _ _).symm
+    have first (r : X ⟶ E) : (prod.map r (𝟙 N) ≫ θ) ≫ q₁ = prod.fst ≫ r := by
+      rw [Category.assoc, θ₁, prod.map_fst]
+    have second (r : X ⟶ E) : (prod.map r (𝟙 N) ≫ θ) ≫ q₂ = prod.snd := by
+      rw [Category.assoc, θ₂, prod.map_snd, Category.comp_id]
+    refine ⟨r, (shape r).trans (hr _ (first r) (second r)), fun w hw => only w fun m m₁ m₂ => ?_⟩
+    rw [(hE.product _ _ _).unique ⟨m₁, m₂⟩ ⟨first w, second w⟩, ← shape, hw]
+  obtain ⟨add, hadd, only⟩ := addition move (θ ≫ ev) reads
+  have same (a : N ⨯ N ⟶ N) : Adds (chosen N N) (t ≫ z) s a ↔ Adds (chosen N N) z s a := by
+    refine and_congr_left fun _ => ⟨fun k b => ?_, fun k b => ?_⟩
+    · have := k (b ≫ terminal.from T)
+      rwa [Category.assoc, ← Category.assoc (terminal.from T), tt, Category.id_comp] at this
+    · rw [← Category.assoc]
+      exact k (b ≫ t)
+  obtain ⟨E', e, he⟩ := equalisers _ _ (outer (chosen N N) (chosen (N ⨯ N) (N ⨯ N)) add) (inner (chosen N N) (chosen (N ⨯ N) (N ⨯ N)) add)
+  obtain ⟨I, i, hi⟩ := coequalisers _ _ (e ≫ prod.fst) (e ≫ prod.snd)
+  exact ⟨_, _, _, _, _, _, chosen N N, chosen (N ⨯ N) (N ⨯ N), add, (same add).mp hadd,
+    fun a ha => only a ((same a).mpr ha), E', I, e, i, he, hi⟩
+
+end Closed
 
 /-! ### Sets -/
 

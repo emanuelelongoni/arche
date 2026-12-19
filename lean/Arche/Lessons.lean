@@ -85,10 +85,12 @@ import Arche.Lessons.Category.Classifiers
 import Arche.Lessons.Category.CoreCompact
 import Arche.Lessons.Category.CountableExponentials
 import Arche.Lessons.Category.ExponentialExamples
+import Arche.Lessons.Category.FiniteOrdinals
 import Arche.Lessons.Category.FixedPoints
 import Arche.Lessons.Category.InfiniteNumbers
 import Arche.Lessons.Category.InitialInClosed
 import Arche.Lessons.Category.IntegersFromNumbers
+import Arche.Lessons.Category.NonTrivialNumbers
 import Arche.Lessons.Category.NumbersObjects
 import Arche.Lessons.Category.PeanoNumbers
 import Arche.Lessons.Category.SeparatingTerminal

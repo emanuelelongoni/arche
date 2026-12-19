@@ -63,6 +63,9 @@ import Arche.Lessons.Category.Retractions
 import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Category.ArrowLaws
 import Arche.Lessons.Category.ArrowsOnly
+import Arche.Lessons.Category.CoreCompact
+import Arche.Lessons.Category.CountableExponentials
+import Arche.Lessons.Category.ExponentialExamples
 import Arche.Lessons.Category.FixedPoints
 import Arche.Lessons.Category.SeparatingTerminal
 import Arche.Lessons.Category.SetQuotients

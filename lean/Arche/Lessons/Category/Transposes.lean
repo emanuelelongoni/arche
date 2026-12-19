@@ -33,6 +33,11 @@ theorem cross_fst {A A' : C} (h : A ⟶ A') (B : C) : cross c h B ≫ c.fst A' B
 theorem cross_snd {A A' : C} (h : A ⟶ A') (B : C) : cross c h B ≫ c.snd A' B = c.snd A B := by
   rw [cross, times_snd, Category.comp_id]
 
+/-- `h × 1_B` is recognised by its two components. -/
+theorem cross_eq {A A' : C} (h : A ⟶ A') (B : C) {m : c.prod A B ⟶ c.prod A' B}
+    (h₁ : m ≫ c.fst A' B = c.fst A B ≫ h) (h₂ : m ≫ c.snd A' B = c.snd A B) : cross c h B = m :=
+  sameReadings (c.binary A' B) _ _ ((cross_fst c h B).trans h₁.symm) ((cross_snd c h B).trans h₂.symm)
+
 /-- cat.pairing.interchange, clause 1. -/
 theorem cross_id (A B : C) : cross c (𝟙 A) B = 𝟙 (c.prod A B) := (interchange (c.binary A B)).1
 

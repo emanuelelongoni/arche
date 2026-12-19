@@ -39,3 +39,13 @@ steps:
   after:
   - objects
   - identity
+lean:
+  path: lean/Arche/Lessons/Category/SliceCategories.lean
+  declaration: Arche.Lessons.Category.SliceCategories.bare_triangles
+  scope: >-
+    The claim fails for the category of types in any one universe, with two colours and a one-element type.
+    Arr C is an arrow of C with its own two ends, and bare forgets the sides of a triangle. The proof is
+    bare_conflict, steps 1 to 3 in any category with two different arrows from A to X. It shows that no
+    choice of one source and one target for each bare arrow fits the data. whole_identities is the remark on
+    triangles, bare_harmless the paragraph on how general this is, and bare_targets the count of targets in
+    the refuted claim.

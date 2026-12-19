@@ -51,3 +51,12 @@ steps:
   output: Functions out of the one-point space are continuous, so the argument holds for spaces.
   after:
   - functors
+lean:
+  path: lean/Arche/Lessons/Category/SliceCategories.lean
+  declaration: Arche.Lessons.Category.SliceCategories.pointed_coslice
+  scope: >-
+    Parts 1 to 3, for sets and for topological spaces in any one universe, with PUnit for the one-element
+    set. The two functors are given on objects and on arrows, and both composites are equal to identity
+    functors. Cosl is the coslice of slice_laws. Pt is the category of objects with a chosen element, and
+    its arrows keep that element. Step 1 is setPoints, step 2 is HasPoints.arrow_iff, step 3 is toPointed,
+    ofPointed and undo, step 4 is from_point and topPoints.

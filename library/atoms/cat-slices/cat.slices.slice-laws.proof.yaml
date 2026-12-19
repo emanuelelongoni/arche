@@ -47,3 +47,12 @@ steps:
   - laws
 - id: dual
   output: A triangle under X in C is a triangle over X in the opposite of C, with its ends exchanged.
+lean:
+  path: lean/Arche/Lessons/Category/SliceCategories.lean
+  declaration: Arche.Lessons.Category.SliceCategories.slice_laws
+  scope: >-
+    The whole statement, for any category with objects and arrows in independent universes. Sl, Tri, Cosl
+    and CoTri are the objects and triangles of the slice and the coslice. The type of a triangle records its
+    two sides. Step 1 is Tri.one and Tri.comp, step 2 is slice, step 3 is coslice, step 4 is dual. Part 3
+    uses Mathlib's opposite category, where .op is the star, and gives both matchings as bijections, with
+    identities kept and composites reversed. The last two conjuncts are the shorthand and the smallest case.

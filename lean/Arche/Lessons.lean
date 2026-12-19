@@ -131,6 +131,7 @@ import Arche.Lessons.SwapField
 import Arche.Lessons.Involution
 import Arche.Lessons.Labels
 import Arche.Lessons.TowerBasis
+import Arche.Lessons.RadicalStep
 import Arche.Lessons.RootChoices
 import Arche.Lessons.RootsOfUnity
 import Arche.Lessons.CubeRoutes

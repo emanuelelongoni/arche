@@ -137,7 +137,7 @@ used. No whole passage or numbered exercise is discharged.
    in the full passage surveys.
    The degree-zero lift in Lemma IX.6.3 is now
    [written for modules](../atoms/resolutions/mod.resolution.start.yaml),
-   with its own [passage record](../sources/A.p652-655.lemma-6-3.json).
+   with its own [passage record](../sources/A.p650-653.lemma-6-3.json).
    The lifts in negative degrees and the uniqueness up to homotopy
    stay open.
 

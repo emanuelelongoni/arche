@@ -14,7 +14,7 @@ body: |-
   - *Exists.* If $\Gamma \vdash_X \varphi[t/x]$ for such a term $t$, then $\Gamma \vdash_X \exists x\, \varphi$. If $\Gamma \vdash_X \exists x\, \varphi$ and $\Gamma, \varphi \vdash_{X, x} \chi$, where $x$ is not in $X$, then $\Gamma \vdash_X \chi$.
   - *Equality.* $\Gamma \vdash_X t = t$. From $s = t$ and $\varphi[s/x]$ infer $\varphi[t/x]$.
 
-  Here $\varphi[t/x]$ is $\varphi$ with $t$ put for $x$, after renaming bound variables where $t$ would be captured. We write $\mathrm{CT} \vdash \varphi$, for a sentence $\varphi$, if $\Gamma \vdash_X \varphi$ has a derivation in which $\Gamma$ is the list of the axioms of $\mathrm{CT}$ and $X$ is empty.
+  Here $\varphi[t/x]$ is $\varphi$ with $t$ put for $x$, after renaming bound variables where $t$ would be captured. Formulas that differ only in the names of their bound variables count as the same formula. We write $\mathrm{CT} \vdash \varphi$, for a sentence $\varphi$, if $\Gamma \vdash_X \varphi$ has a derivation in which $\Gamma$ is the list of the axioms of $\mathrm{CT}$ and $X$ is empty.
 
   *Why the variables are listed.* The category with no objects and no arrows is allowed. In it $\exists A\, (A = A)$ is false. Without the list $X$ the rules would prove this sentence, from $A = A$. With it, the rule for $\exists$ needs a term, and for $X$ empty there is none.
 source:

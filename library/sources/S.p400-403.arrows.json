@@ -9,7 +9,7 @@
   "assignment": "M027",
   "unit": "S.p400-403.arrows",
   "passage": "S.p400-403",
-  "conventions": "Use the poset reading of the covariant adjunction. Only the relation-induced poset categories are constructed here. Naturality in the two variables is proved by uniqueness of parallel arrows.",
+  "conventions": "Use the poset reading of the covariant adjunction. Only the relation-induced poset categories are constructed here. Naturality in the two variables is proved by uniqueness of parallel arrows. Definition 147 itself is recorded for arbitrary categories in the part hom (MA080).",
   "occurrences": {
     "S.p400-403.order": {
       "order": 1,
@@ -103,11 +103,50 @@
       "y": 504.6,
       "summary": "Require a hom-set bijection natural with respect to changes on both sides.",
       "parts": [
-        "adjunction"
+        "adjunction",
+        "hom"
+      ]
+    },
+    "S.p400-403.variation": {
+      "order": 6,
+      "role": "passage",
+      "section": "42.3(a)",
+      "label": "Naturality in each variable spelled out",
+      "pdf": [
+        408,
+        409
+      ],
+      "printed": [
+        390,
+        391
+      ],
+      "y": 300.7,
+      "summary": "Fix one object and let the other vary. The square for B → B′ is drawn and applied to an arrow out of FA. The square in A is announced but not drawn.",
+      "parts": [
+        "hom"
+      ]
+    },
+    "S.p400-403.transposes": {
+      "order": 7,
+      "role": "passage",
+      "section": "42.3(b)–(c)",
+      "label": "Definition 148 and Theorem 221",
+      "pdf": [
+        409,
+        409
+      ],
+      "printed": [
+        391,
+        391
+      ],
+      "y": 163.3,
+      "summary": "Name the two directions of the bijection transposition and restate both naturality conditions as equations between transposes. The equation for the change of A is left as an exercise, stated first for the inverse direction and then for the bijection itself. The part hom takes that last form as its condition 2. A converse is stated in the text after the theorem and not proved there.",
+      "parts": [
+        "hom"
       ]
     },
     "arche.polarity.natural": {
-      "order": 6,
+      "order": 8,
       "role": "independent-solution",
       "origin": "Archē M027",
       "summary": "Use parallel-arrow uniqueness to prove both inverse equations and naturality in both inputs.",
@@ -119,7 +158,10 @@
   "successors": {
     "thin": "cat.polarity.thin",
     "adjunction": "cat.polarity.adjunction",
-    "adjunction.proof": "cat.polarity.adjunction.proof"
+    "adjunction.proof": "cat.polarity.adjunction.proof",
+    "hom": "cat.adjoint.hom"
   },
-  "gaps": {}
+  "gaps": {
+    "theorem-221": "The definition uses the two equations as the meaning of naturality. The equivalent equations for the inverse bijection are not proved."
+  }
 }

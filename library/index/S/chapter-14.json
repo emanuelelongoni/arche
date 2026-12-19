@@ -178,19 +178,23 @@
         136
       ],
       "about": "$\\langle\\langle f,g\\rangle\\rangle\\circ e=\\langle\\langle f\\circ e,g\\circ e\\rangle\\rangle$.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.pairing.precompose",
         "cat.internal.unique.proof"
       ],
-      "gap": "Proved in prose only as a step, for arrows out of $G$ preceded by a point of $G$. The general law is certified in Lean (Products.feed in InternalGroups.lean), but no atom states it. No problem atom sets the challenge.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "cat.internal.unique.proof"
+          "cat.pairing.precompose.proof"
         ]
       },
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.pairing.feed",
+          "x.cat.pairing.feed.solution"
+        ]
       }
     },
     {
@@ -201,12 +205,17 @@
         136
       ],
       "about": "$\\delta_X\\circ f=\\langle\\langle f,f\\rangle\\rangle$.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The corollary. It needs the diagonal arrow and Theorem 52.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.diagonal-laws"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.diagonal-laws.proof"
+        ]
+      },
+      "note": "Clause 1."
     },
     {
       "id": "S.d60",
@@ -216,12 +225,11 @@
         137
       ],
       "about": "$f\\times g=\\langle\\langle f\\circ\\pi_1,g\\circ\\pi_2\\rangle\\rangle$, the arrow between products that acts componentwise.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.recursion.reader",
-        "grp.products.aut-of-product-factorwise"
-      ],
-      "gap": "Given in one sentence inside the definition of an exponential. It has no atom of its own, and its two projection equations and its action in Set are not stated."
+        "cat.pairing.times",
+        "cat.recursion.reader"
+      ]
     },
     {
       "id": "S.t53",
@@ -231,15 +239,24 @@
         138
       ],
       "about": "$(f\\times g)\\circ\\langle\\langle j,k\\rangle\\rangle=\\langle\\langle f\\circ j,g\\circ k\\rangle\\rangle$.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The general law is missing. No problem atom sets the challenge.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.times-after-pair"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.times-after-pair.proof"
+        ]
       },
       "question": {
-        "state": "none"
-      }
+        "state": "set",
+        "atoms": [
+          "x.cat.pairing.componentwise",
+          "x.cat.pairing.componentwise.solution"
+        ]
+      },
+      "note": "Part (a) of the problem."
     },
     {
       "id": "S.t54",
@@ -249,17 +266,25 @@
         138
       ],
       "about": "Swapping factors commutes with componentwise action: $o\\circ(f\\times g)=(g\\times f)\\circ o$.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.recursion.parameter.proof"
+        "cat.pairing.swap-natural"
       ],
-      "gap": "One instance, with an identity as one factor, is a step in a proof. The general law is missing. No problem atom sets the challenge.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.swap-natural.proof"
+        ],
+        "note": "Projections written out, where the book pastes two diagrams."
       },
       "question": {
-        "state": "none"
-      }
+        "state": "set",
+        "atoms": [
+          "x.cat.pairing.componentwise",
+          "x.cat.pairing.componentwise.solution"
+        ]
+      },
+      "note": "Stated for f : X → X′ and g : Y → Y′. With X′ = X and Y′ = Y both swaps are the same arrow, as the statement says. The swap is meant, not any isomorphism. Part (b) of the problem."
     },
     {
       "id": "S.n14.5.pairing-vs-times",
@@ -269,9 +294,10 @@
         138
       ],
       "about": "$f\\times g$ exists for any two arrows, $\\langle\\langle f,g\\rangle\\rangle$ only for arrows with a common source.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The caution."
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.pair-or-times"
+      ]
     },
     {
       "id": "S.t55",
@@ -281,15 +307,25 @@
         139
       ],
       "about": "$\\langle\\langle f,g\\rangle\\rangle=(f\\times g)\\circ\\delta_X$.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The general law is missing. No problem atom sets the challenge.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.diagonal-laws"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "different",
+        "atoms": [
+          "cat.pairing.diagonal-laws.proof"
+        ],
+        "note": "The book pastes the diagram of the diagonal on that of f × g and uses uniqueness. We apply Theorem 53 with two identities. The route of the book, by projections, is part (c) of the solution x.cat.pairing.componentwise.solution."
       },
       "question": {
-        "state": "none"
-      }
+        "state": "set",
+        "atoms": [
+          "x.cat.pairing.componentwise",
+          "x.cat.pairing.componentwise.solution"
+        ]
+      },
+      "note": "Clause 2, for arrows with a common source only. Part (c) of the problem."
     },
     {
       "id": "S.n14.5.times-identity-not-faithful",
@@ -319,15 +355,24 @@
         140
       ],
       "about": "$1_X\\times1_Y=1_{X\\times Y}$.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The general law is missing. No problem atom sets the challenge.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.interchange"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.interchange.proof"
+        ]
       },
       "question": {
-        "state": "none"
-      }
+        "state": "set",
+        "atoms": [
+          "x.cat.pairing.componentwise",
+          "x.cat.pairing.componentwise.solution"
+        ]
+      },
+      "note": "Clause 1. Part (d) of the problem."
     },
     {
       "id": "S.t57",
@@ -337,20 +382,25 @@
         140
       ],
       "about": "Interchange law $(j\\times k)\\circ(f\\times g)=(j\\circ f)\\times(k\\circ g)$.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.pairing.interchange",
         "cat.recursion.parameter.proof"
       ],
-      "gap": "The case with identities in the second place is a step in a proof, read off by projections, and the same step occurs in Lean inside changeInput in Recursion.lean. The general law is missing. No problem atom sets the challenge.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "cat.recursion.parameter.proof"
+          "cat.pairing.interchange.proof"
         ]
       },
       "question": {
-        "state": "none"
-      }
+        "state": "set",
+        "atoms": [
+          "x.cat.pairing.componentwise",
+          "x.cat.pairing.componentwise.solution"
+        ]
+      },
+      "note": "Clause 2. Part (e) of the problem."
     },
     {
       "id": "S.t58",
@@ -378,9 +428,17 @@
         141
       ],
       "about": "Taking products acts on objects and arrows together, and will later be a functor $C\\times C\\to C$.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The product functor. The book postpones it to 27.4."
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.functor"
+      ],
+      "note": "The book announces the functor here and postpones it to §27.4.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.pairing.functor.proof"
+        ]
+      }
     },
     {
       "id": "S.t59.1",

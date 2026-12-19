@@ -127,12 +127,19 @@
         146
       ],
       "about": "Internal groups in Man are Lie groups.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The example. No atom treats smooth manifolds or Lie groups, and the book gives no details.",
+      "status": "exact",
+      "atoms": [
+        "cat.internal.smooth",
+        "cat.internal.lie-group",
+        "cat.internal.manifolds"
+      ],
       "proof": {
-        "compare": "not-printed"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "cat.internal.smooth.proof"
+        ]
+      },
+      "note": "The book states one direction. The facts on product manifolds are quoted, with their sources."
     },
     {
       "id": "S.n15.3.what-are-they",
@@ -142,12 +149,20 @@
         146
       ],
       "about": "What are the internal groups in Grp?",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The question has no problem atom. Closest: `cat.internal.group`.",
+      "status": "exact",
+      "atoms": [
+        "x.cat.internal.groups-in-groups",
+        "x.cat.internal.groups-in-groups.solution",
+        "cat.internal.groups-in-groups"
+      ],
       "question": {
-        "state": "none"
-      }
+        "state": "set",
+        "atoms": [
+          "x.cat.internal.groups-in-groups",
+          "x.cat.internal.groups-in-groups.solution"
+        ]
+      },
+      "note": "Part (a) of the problem."
     },
     {
       "id": "S.n15.3.not-an-object",
@@ -157,12 +172,18 @@
         147
       ],
       "about": "As a set-theoretic tuple, an internal group in Grp is not an object of Grp.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The caution, with the footnote question why an internal group does not contain itself.",
+      "status": "exact",
+      "atoms": [
+        "cat.internal.tuple"
+      ],
       "question": {
-        "state": "none"
-      }
+        "state": "set",
+        "atoms": [
+          "x.cat.internal.groups-in-groups",
+          "x.cat.internal.groups-in-groups.solution"
+        ]
+      },
+      "note": "Parts (b) and (c) of the problem. Part (c) sets the question of note 2 on PDF 148."
     },
     {
       "id": "S.t62",
@@ -172,17 +193,18 @@
         148
       ],
       "about": "An internal group in Grp is abelian, and its operation is that of the underlying group.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.internal.groups-in-groups",
         "top.interchange.laws"
       ],
-      "gap": "The Eckmann-Hilton argument is held for two operations with a common unit. Missing are the interchange law from $m$ being a homomorphism, the equality of the two units, and the conclusion in Grp.",
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "top.interchange.laws.proof"
+          "cat.internal.groups-in-groups.proof"
         ]
-      }
+      },
+      "note": "Part 1. Part 2 adds the converse."
     },
     {
       "id": "S.n15.3.units-agree",
@@ -192,11 +214,17 @@
         147
       ],
       "about": "Two operations with their own units that satisfy interchange have the same unit.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Our statement assumes the common unit. The book proves it from interchange. Closest: `top.interchange.laws`.",
+      "status": "exact",
+      "atoms": [
+        "top.interchange.units-agree",
+        "top.interchange.laws"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "top.interchange.units-agree.proof"
+        ],
+        "note": "The book uses the same four entries, for one group and one internal operation. We state it for any two operations."
       }
     },
     {
@@ -207,9 +235,12 @@
         148
       ],
       "about": "A non-abelian group is an object of Grp that carries no internal group structure there.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The corollary. It follows from Theorem 62."
+      "status": "exact",
+      "atoms": [
+        "cat.internal.every-group-is-internal.witness",
+        "cat.internal.every-group-is-internal",
+        "cat.internal.groups-in-groups"
+      ]
     },
     {
       "id": "S.n15.4.homomorphisms",
@@ -219,12 +250,18 @@
         148
       ],
       "about": "A homomorphism of internal groups commutes with multiplication, unit and inverse; in Set these are group homomorphisms.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The definition by three squares and its agreement with group homomorphisms in Set. It needs $h\\times h$. Closest: `cat.arrows.reversible`.",
+      "status": "exact",
+      "atoms": [
+        "cat.internal.homomorphism",
+        "cat.internal.homomorphism-in-sets"
+      ],
       "proof": {
-        "compare": "not-printed"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "cat.internal.homomorphism-in-sets.proof"
+        ]
+      },
+      "note": "We also show that in sets the first square implies the other two."
     }
   ]
 }

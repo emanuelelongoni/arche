@@ -12,7 +12,7 @@ python3 tools/source.py cat.cancel.mono  # an atom: see book_index in the report
 | Chapter | Entries | Exact | Stronger | Partial | Missing | Questions to the reader that a problem atom sets | Printed proofs held by the same route | Closest match has a linked Lean certificate | Closest match has Lean named only in a comment | Faults in print |
 |---|---|---|---|---|---|---|---|---|---|---|
 | [1. Introduction](chapter-1.md) | 1 | 1 | 0 | 0 | 0 | 0 of 0 | 0 of 0 | 0 of 1 | 0 of 1 | 0 |
-| [2. Groups, and categories of groups](chapter-2.md) | 60 | 39 | 3 | 15 | 3 | 0 of 4 | 15 of 17 | 14 of 60 | 7 of 60 | 1 |
+| [2. Groups, and categories of groups](chapter-2.md) | 60 | 46 | 3 | 9 | 2 | 2 of 4 | 15 of 17 | 19 of 60 | 6 of 60 | 1 |
 | [3. Sets, classes, collections, plurals](chapter-3.md) | 3 | 2 | 0 | 1 | 0 | 0 of 0 | 0 of 1 | 0 of 3 | 0 of 3 | 0 |
 | [4. Where do categories of groups live?](chapter-4.md) | 8 | 3 | 0 | 1 | 4 | 0 of 0 | 0 of 0 | 0 of 8 | 0 of 8 | 0 |
 | [5. Categories in general](chapter-5.md) | 49 | 16 | 3 | 17 | 13 | 1 of 5 | 5 of 6 | 15 of 49 | 0 of 49 | 1 |
@@ -21,11 +21,11 @@ python3 tools/source.py cat.cancel.mono  # an atom: see book_index in the report
 | [8. Kinds of arrows](chapter-8.md) | 36 | 15 | 1 | 8 | 12 | 0 of 6 | 13 of 22 | 11 of 36 | 0 of 36 | 1 |
 | [9. Isomorphisms and isomorphic objects](chapter-9.md) | 29 | 5 | 0 | 17 | 7 | 0 of 3 | 5 of 13 | 11 of 29 | 0 of 29 | 0 |
 | [10. Initial and terminal objects](chapter-10.md) | 42 | 10 | 1 | 13 | 18 | 0 of 4 | 4 of 14 | 15 of 42 | 0 of 42 | 1 |
-| [11. Pairs and products, pre-categorially](chapter-11.md) | 14 | 1 | 0 | 7 | 6 | 0 of 0 | 0 of 6 | 6 of 14 | 0 of 14 | 2 |
-| [12. Categorial products and coproducts](chapter-12.md) | 35 | 11 | 3 | 11 | 10 | 1 of 3 | 7 of 14 | 9 of 35 | 0 of 35 | 1 |
-| [13. Products more generally](chapter-13.md) | 17 | 2 | 2 | 7 | 6 | 0 of 3 | 2 of 6 | 4 of 17 | 0 of 17 | 1 |
-| [14. Binary products explored](chapter-14.md) | 22 | 2 | 0 | 7 | 13 | 2 of 14 | 4 of 17 | 5 of 22 | 0 of 22 | 2 |
-| [15. Groups in categories](chapter-15.md) | 13 | 6 | 0 | 1 | 6 | 0 of 2 | 3 of 5 | 7 of 13 | 0 of 13 | 0 |
+| [11. Pairs and products, pre-categorially](chapter-11.md) | 14 | 12 | 0 | 1 | 1 | 0 of 0 | 6 of 6 | 13 of 14 | 0 of 14 | 2 |
+| [12. Categorial products and coproducts](chapter-12.md) | 35 | 14 | 2 | 10 | 9 | 1 of 3 | 8 of 14 | 12 of 35 | 0 of 35 | 1 |
+| [13. Products more generally](chapter-13.md) | 17 | 6 | 2 | 4 | 5 | 0 of 3 | 3 of 7 | 6 of 17 | 0 of 17 | 1 |
+| [14. Binary products explored](chapter-14.md) | 22 | 12 | 0 | 3 | 7 | 8 of 14 | 8 of 17 | 11 of 22 | 0 of 22 | 2 |
+| [15. Groups in categories](chapter-15.md) | 13 | 13 | 0 | 0 | 0 | 2 of 2 | 5 of 5 | 13 of 13 | 0 of 13 | 0 |
 | [16. Quotients, pre-categorially](chapter-16.md) | 15 | 12 | 1 | 2 | 0 | 0 of 1 | 5 of 7 | 15 of 15 | 0 of 15 | 2 |
 | [17. Equalizers and co-equalizers](chapter-17.md) | 33 | 8 | 1 | 12 | 12 | 0 of 10 | 5 of 15 | 13 of 33 | 0 of 33 | 1 |
 | [18. Exponentials](chapter-18.md) | 32 | 7 | 1 | 8 | 16 | 0 of 0 | 1 of 15 | 12 of 32 | 0 of 32 | 0 |
@@ -37,7 +37,7 @@ python3 tools/source.py cat.cancel.mono  # an atom: see book_index in the report
 | [24. Subobject classifiers](chapter-24.md) | 34 | 2 | 3 | 10 | 19 | 0 of 4 | 3 of 23 | 12 of 34 | 1 of 34 | 3 |
 | [25. Power objects](chapter-25.md) | 8 | 2 | 0 | 1 | 5 | 0 of 1 | 1 of 4 | 2 of 8 | 1 of 8 | 0 |
 | [26. An axiom of infinity: NNOs](chapter-26.md) | 26 | 7 | 1 | 4 | 14 | 3 of 6 | 2 of 12 | 6 of 26 | 0 of 26 | 1 |
-| **Chapters indexed** | 642 | 182 | 25 | 188 | 247 | 7 of 103 | 86 of 281 | 197 of 642 | 9 of 642 | 32 |
+| **Chapters indexed** | 642 | 224 | 24 | 167 | 227 | 17 of 103 | 100 of 282 | 226 of 642 | 8 of 642 | 32 |
 | Interlude and Chapters 27 onwards, PDF 252–528 (234–510) | not indexed |  |  |  |  |  |  |  |  |  |
 <!-- /table -->
 

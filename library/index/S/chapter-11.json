@@ -27,11 +27,16 @@
         108
       ],
       "about": "$(m,n)\\mapsto((m+n)^2+3m+n)/2$ codes pairs of naturals bijectively by naturals.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "x.grp.actions.transitive-and-regular.11.solution"
+        "cat.pairing.cantor"
       ],
-      "gap": "The bijection is asserted in passing, with the two arguments exchanged. Its proof, and its use as a coding of pairs, are missing."
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.pairing.cantor.proof"
+        ]
+      }
     },
     {
       "id": "S.n11.1.prime-powers",
@@ -41,11 +46,10 @@
         108
       ],
       "about": "$(m,n)\\mapsto2^m3^n$ codes pairs injectively, and the exponents decode them.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "x.grp.order.poset.02.solution"
-      ],
-      "gap": "Only divisors of $36$ are written as $2^i3^j$, as part of an ordering. The general coding of pairs is not held."
+        "cat.pairing.number-codes"
+      ]
     },
     {
       "id": "S.n11.1.kuratowski",
@@ -72,13 +76,10 @@
         110
       ],
       "about": "A pairing scheme: a pairing function and two projections that undo each other.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.products.table",
-        "cat.products.dial",
-        "cat.forks.scheme"
-      ],
-      "gap": "One scheme is held: a lookup table and two readings that undo each other on a dial with four stops. The general definition by (I) and (II) is missing. The quotient analogue is held."
+        "cat.pairing.scheme"
+      ]
     },
     {
       "id": "S.n11.2.number-scheme",
@@ -88,12 +89,10 @@
         110
       ],
       "about": "Powers of two and three, and Kuratowski pairs, satisfy the definition of a pairing scheme.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.products.table",
-        "cat.products.dial"
-      ],
-      "gap": "Our example of a scheme that does not use ordered pairs as codes is the dial. The two examples of the book are not checked."
+        "cat.pairing.number-codes"
+      ]
     },
     {
       "id": "S.t34",
@@ -103,12 +102,17 @@
         111
       ],
       "about": "In a pairing scheme different pairs have different codes, and all three functions are surjective.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Both clauses. For sets the surjectivity of a projection needs the other factor to be non-empty; the plural convention of the book hides this.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.scheme-laws"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.scheme-laws.proof"
+        ]
+      },
+      "note": "Clauses 1 and 2. For sets a projection is onto only if the other factor has a member. The plural wording of the book leaves the empty case out."
     },
     {
       "id": "S.t35.1",
@@ -118,12 +122,17 @@
         111
       ],
       "about": "The pairing function determines the projections.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The statement.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.scheme-laws"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.scheme-laws.proof"
+        ]
+      },
+      "note": "Clause 3."
     },
     {
       "id": "S.t35.2",
@@ -133,12 +142,17 @@
         111
       ],
       "about": "The projections determine the pairing function.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The statement.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.scheme-laws"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.scheme-laws.proof"
+        ]
+      },
+      "note": "Clause 4."
     },
     {
       "id": "S.t36",
@@ -148,13 +162,17 @@
         112
       ],
       "about": "Two pairing schemes for the same factors are related by exactly one bijection that respects pairing.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.pairing.scheme-comparison",
         "cat.products.comparison"
       ],
-      "gap": "For sets this becomes the comparison of two products once schemes are identified with products. Neither the scheme statement nor that identification is held.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.scheme-comparison.proof"
+        ],
+        "note": "The same map. The book shows that it is injective and surjective, and we give the inverse map."
       }
     },
     {
@@ -165,12 +183,18 @@
         113
       ],
       "about": "If exactly one pairing function satisfies (I) for given projections, then (II) holds too.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The statement and the trick of redefining the pairing function at one escaped code.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.scheme-test"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.scheme-test.proof"
+        ],
+        "note": "The step from (c) to (a)."
+      },
+      "note": "Statement (c) implies (a)."
     },
     {
       "id": "S.n11.3.unary-only",
@@ -194,17 +218,27 @@
         114
       ],
       "about": "Projections extend to a pairing scheme iff every $x,y$ have exactly one common preimage code.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The equivalence between schemes and condition (C). Closest: `cat.products.singleton-test.proof`.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.scheme-test",
+        "cat.pairing.product-of-sets"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.scheme-test.proof"
+        ],
+        "note": "The converse half is completed by rule (II)."
       },
       "print": {
         "where": "proof",
         "fault": "incomplete",
-        "note": "The converse half takes for granted that the pairing function of a scheme is the only function satisfying (I). Theorem 35 gives uniqueness only among functions that satisfy (II) too. The step is short: if $\\pi_1o=x$ and $\\pi_2o=y$, then (II) gives $o=pr(\\pi_1o,\\pi_2o)=pr(x,y)$. The theorem is correct."
-      }
+        "note": "The converse half takes for granted that the pairing function of a scheme is the only function satisfying (I). Theorem 35 gives uniqueness only among functions that satisfy (II) too. The step is short: if $\\pi_1o=x$ and $\\pi_2o=y$, then (II) gives $o=pr(\\pi_1o,\\pi_2o)=pr(x,y)$. The theorem is correct.",
+        "corrected": [
+          "cat.pairing.scheme-test.proof"
+        ]
+      },
+      "note": "Statements (a) and (b) are equivalent."
     },
     {
       "id": "S.d46",
@@ -214,11 +248,10 @@
         114
       ],
       "about": "A product of two collections, defined by two projections and exactly one code for each pair.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.products.singleton-test"
-      ],
-      "gap": "For sets the unique-code condition is used inside the proof of the singleton test. No atom defines a product of sets this way."
+        "cat.pairing.product-of-sets"
+      ]
     },
     {
       "id": "S.n11.3.not-by-itself",

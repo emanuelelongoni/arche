@@ -205,12 +205,11 @@
         27
       ],
       "about": "A pairing scheme is any supply of objects with a pairing function and two unpairing functions that undo each other.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.products.binary",
-        "cat.products.size-test"
+        "cat.pairing.scheme"
       ],
-      "gap": "The scheme itself (pair objects, a two-place pairing function, two unpairing functions and the equations between them) is not defined; the universal property is held for a given product but not derived from a scheme."
+      "note": "The book asks in words that every pair-object is a code. Here this is rule (II)."
     },
     {
       "id": "S.n2.3.coding-pairs",
@@ -220,9 +219,10 @@
         27
       ],
       "about": "Numbers can serve as pairs of numbers, for example $2^m3^n$, so pair objects need not be new sets.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The numerical coding $(m,n)\\mapsto 2^m3^n$ as a pairing scheme is not held; the nearest example uses four dial positions. Closest: `cat.products.dial`."
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.number-codes"
+      ]
     },
     {
       "id": "S.d4",
@@ -232,13 +232,25 @@
         27
       ],
       "about": "A product of two groups is the group of pairs, under any pairing scheme, with componentwise multiplication.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.pairing.group-product",
         "grp.products.direct-product"
       ],
-      "gap": "Only ordered pairs are used. Missing: the same construction over an arbitrary pairing scheme and the routine check of the group laws there.",
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.pairing.groups-by-schemes",
+          "x.cat.pairing.groups-by-schemes.solution"
+        ]
+      },
+      "note": "Part 1. Part (a) of the problem.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.pairing.group-product.proof"
+        ],
+        "note": "The book calls the check routine."
       }
     },
     {
@@ -276,12 +288,11 @@
         28
       ],
       "about": "Taking the remainder modulo 8 is a quotient scheme for congruence modulo 8 that uses no classes.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.zoo.zn-is-a-group",
-        "cat.forks.scheme"
-      ],
-      "gap": "The remainder map is held as a surjective homomorphism, not named as a quotient scheme without classes."
+        "cat.forks.remainders",
+        "grp.zoo.zn-is-a-group"
+      ]
     },
     {
       "id": "S.d6",
@@ -305,21 +316,27 @@
         29
       ],
       "about": "The quotient group multiplies quotient objects, under any quotient scheme, through representatives.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.forks.scheme-group",
         "grp.order.well-defined-operation",
         "grp.cosets.quotient-group"
       ],
-      "gap": "Only the set of classes (or cosets) is used. Missing: the operation transported to an arbitrary quotient scheme.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.cosets.quotient-group.proof-axioms-descend"
-        ]
+          "cat.forks.scheme-group.proof"
+        ],
+        "note": "The book changes one factor at a time and leaves the group laws to the reader."
       },
       "question": {
-        "state": "none"
-      }
+        "state": "set",
+        "atoms": [
+          "x.cat.pairing.groups-by-schemes",
+          "x.cat.pairing.groups-by-schemes.solution"
+        ]
+      },
+      "note": "Parts 1 and 2. Part (b) of the problem."
     },
     {
       "id": "S.n2.3.integers-mod",
@@ -637,15 +654,18 @@
         33
       ],
       "about": "Isomorphic groups have the same multiplication table after renaming.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.transport-of-structure",
-        "x.grp.foundations.first-consequences.04"
+        "grp.foundations.same-table",
+        "grp.foundations.isomorphic-groups"
       ],
-      "gap": "Transport along a bijection is proved, and one problem asks for a renaming; the equivalence between an isomorphism and a match of tables is not stated.",
       "proof": {
-        "compare": "not-printed"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "grp.foundations.same-table.proof"
+        ]
+      },
+      "note": "The definition of isomorphic groups already had the link with tables for finite groups."
     },
     {
       "id": "S.n2.5.schemes-agree",
@@ -655,14 +675,18 @@
         33
       ],
       "about": "Products built with different pairing schemes, and quotients built with different quotient schemes, are isomorphic.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.products.comparison",
-        "cat.forks.scheme-law"
+        "cat.pairing.group-product",
+        "cat.forks.scheme-group"
       ],
-      "gap": "Missing for groups: that the comparison bijections between two pairing schemes, or between two quotient schemes, are group isomorphisms.",
       "proof": {
-        "compare": "not-printed"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.pairing.group-product.proof",
+          "cat.forks.scheme-group.proof"
+        ],
+        "note": "The book names the two maps, which are ours, and calls the checks evident."
       }
     },
     {

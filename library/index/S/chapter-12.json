@@ -371,13 +371,18 @@
         124
       ],
       "about": "Equal mediating arrows have equal components.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "cat.pairing.components",
         "cat.products.binary"
       ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.components.proof"
+        ]
+      },
+      "note": "Clause 1, with the converse."
     },
     {
       "id": "S.d52",
@@ -387,12 +392,11 @@
         125
       ],
       "about": "The diagonal arrow $\\delta_X=\\langle\\langle1_X,1_X\\rangle\\rangle$, in Set $x\\mapsto\\langle x,x\\rangle$.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "x.grp.products.direct-product.09.solution",
+        "cat.pairing.diagonal",
         "grp.products.diagonal-subgroup"
-      ],
-      "gap": "For groups the map $g\\mapsto(g,g)$ is obtained in a solution from the pair of identity maps. The arrow in any category with the product $X\\times X$, and its form in Set, are missing."
+      ]
     },
     {
       "id": "S.n12.6.universal-property",
@@ -566,9 +570,10 @@
         118
       ],
       "about": "That Grp has all binary products depends on pairs being available in the universe where the groups live.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The caution that existence of products would need an axiom of its own in a category of groups with no pairing scheme."
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.needs-pairs"
+      ]
     },
     {
       "id": "S.n12.3.factors-through",

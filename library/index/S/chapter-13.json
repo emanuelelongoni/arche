@@ -229,11 +229,18 @@
         130
       ],
       "about": "A product of an indexed family is unique up to unique isomorphism.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.families.comparison",
         "grp.products.product-universal-property-family"
       ],
-      "gap": "Held for groups. The general statement is missing."
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.families.comparison.proof"
+        ],
+        "note": "The book refers to its earlier proof for two factors."
+      }
     },
     {
       "id": "S.n13.3.set",
@@ -243,17 +250,27 @@
         130
       ],
       "about": "Set has the product of every set-indexed family, but in general not of a family indexed by all the ordinals.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.order.cartesian-product",
-        "grp.products.infinite-direct-product",
-        "grp.order.product-empty-cases"
+        "cat.families.sets",
+        "cat.families.size-limit"
       ],
-      "gap": "The Cartesian product of a family and its projections are defined. Its universal property in Set and the limit on size are not stated.",
       "print": {
         "where": "claim",
         "fault": "edge-case",
-        "note": "The claim is too strong as worded. A class-sized family can have a product in Set: if one factor is empty the product is empty, and if every factor is a singleton it is a singleton. The failure needs no empty factor and a proper class of factors with at least two members."
+        "note": "The claim is too strong as worded. A class-sized family can have a product in Set: if one factor is empty the product is empty, and if every factor is a singleton it is a singleton. The failure needs no empty factor and a proper class of factors with at least two members.",
+        "corrected": [
+          "cat.families.size-limit",
+          "cat.families.size-limit.proof"
+        ]
+      },
+      "note": "The status is for the corrected claim on size.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.families.sets.proof",
+          "cat.families.size-limit.proof"
+        ]
       }
     },
     {
@@ -264,9 +281,11 @@
         131
       ],
       "about": "Having all small products.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The definition. Smallness of a set is held. Closest: `cat.size.small`."
+      "status": "exact",
+      "atoms": [
+        "cat.families.small",
+        "cat.families.product"
+      ]
     },
     {
       "id": "S.n13.3.grp",
@@ -292,16 +311,15 @@
         131
       ],
       "about": "Ring and Top have all small products.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "x.ring.residues.product",
-        "ring.residues.cone",
-        "grp.products.product-of-structures",
-        "top.limits.quoted-product"
+        "cat.families.rings-and-spaces"
       ],
-      "gap": "For rings we hold the componentwise structure on two factors, and the universal property for one particular infinite family, the $p$-adic integers. The product of an arbitrary family of rings is missing. For spaces only two factors are held.",
       "proof": {
-        "compare": "not-printed"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.families.rings-and-spaces.proof"
+        ]
       }
     }
   ]

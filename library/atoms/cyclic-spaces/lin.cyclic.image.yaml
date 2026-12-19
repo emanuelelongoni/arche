@@ -1,0 +1,36 @@
+id: lin.cyclic.image
+kind: statement
+cluster: cyclic-spaces
+status: draft
+body: |-
+  Let $T$ be a linear operator on a vector space $V$ over a field $K$, of any dimension, and let $v \in V$. Let $e_v(p) = p(T)v$ be the evaluation map.
+
+  1. The map $e_v : K[x] \to V$ is $K$-linear and $e_v(1) = v$. It turns multiplication by $x$ into $T$, and more generally multiplication by $q$ into $q(T)$:
+     $$e_v(xp) = T e_v(p), \qquad e_v(qp) = q(T)\, e_v(p) \qquad (p, q \in K[x]).$$
+  2. The image of $e_v$ is the cyclic subspace $\langle v \rangle_T$. It is the subspace of $V$ spanned by $v, Tv, T^2v, \dots$.
+  3. The subspace $\langle v \rangle_T$ contains $v$ and is $T$-invariant, that is, $T$ maps it into itself. Every $T$-invariant subspace of $V$ that contains $v$ contains $\langle v \rangle_T$.
+
+  By part 3, $\langle v \rangle_T$ is the smallest $T$-invariant subspace that contains $v$. If $v = 0$ it is $\lbrace 0 \rbrace$.
+source:
+  path: library/sources/L.p338-341.cyclic.json
+  part: image
+references:
+- L.p281-284.cyclic-submodule
+- L.p338-341.cyclic
+- L.p338-341.invariant
+requires:
+- atom: lin.cyclic.evaluation
+  capability: read
+  reason: Read e_v(p) = p(T)v and q(T) applied to the vector e_v(p).
+- atom: lin.cyclic.subspace
+  capability: read
+  reason: Parts 2 and 3 describe the set of all values p(T)v.
+- atom: lin.maps.linear
+  capability: read
+  reason: Part 1 asserts that e_v respects sums and multiples by elements of K.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Parts 2 and 3 speak of subspaces of V.
+- atom: lin.coords.basis
+  capability: read
+  reason: Part 2 uses the span of an indexed family, here the powers of T applied to v.

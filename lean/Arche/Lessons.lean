@@ -88,6 +88,7 @@ import Arche.Lessons.Linear.AffineTwoTransitive
 import Arche.Lessons.Linear.BasisExtension
 import Arche.Lessons.Linear.Channels
 import Arche.Lessons.Linear.Coordinates
+import Arche.Lessons.Linear.CyclicSpace
 import Arche.Lessons.Linear.DualKernel
 import Arche.Lessons.Linear.IndependentEigenvectors
 import Arche.Lessons.Linear.LDU
@@ -138,6 +139,7 @@ import Arche.Lessons.Fixing
 import Arche.Lessons.TowerReturn
 import Arche.Lessons.Rings.Centralisers
 import Arche.Lessons.Rings.LeftIdentity
+import Arche.Lessons.Rings.PrimeIrreducible
 import Arche.Lessons.Rings.ZeroDivisors
 import Arche.Lessons.Rings.SequenceRings
 import Arche.Lessons.Rings.Splitting

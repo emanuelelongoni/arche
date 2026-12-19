@@ -1,0 +1,23 @@
+id: cat.duality.axioms
+kind: statement
+cluster: cat-duality
+status: draft
+body: |-
+  **Theorem (the axioms of category theory, and their duals).** Let $\mathrm{CT}$ be the list of axioms in [[cat.duality.language]].
+
+  1. The axioms describe categories and nothing else. Let $C$ consist of a collection of objects and a collection of arrows, possibly empty, with two functions $\operatorname{src}$ and $\operatorname{tar}$ from arrows to objects and two relations $\operatorname{Id}$ and $\operatorname{Comp}$. The axioms are true in $C$ if and only if $C$ is a category in which $\operatorname{Id}(i, A)$ means $i = 1_A$ and $\operatorname{Comp}(f, g, h)$ means that $g \circ f$ is defined and equals $h$.
+  2. The list is its own dual. Each of the duals of axioms 1 to 8 becomes one of the eight axioms after three harmless changes: renaming variables bound by $\forall$, exchanging the two sides of an equation or of $\leftrightarrow$, and reordering a conjunction. Axioms 7 and 8 are exchanged. Each of the others corresponds to itself.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.duality.language
+annotations:
+  provenance:
+  - 'Written by Archē for #478.'
+requires:
+- atom: cat.duality.language
+  capability: read
+  reason: Formulas, the axioms and truth in a category are fixed there.
+- atom: cat.duality.dual-formula
+  capability: read
+  reason: The statement is about the dual of a formula.

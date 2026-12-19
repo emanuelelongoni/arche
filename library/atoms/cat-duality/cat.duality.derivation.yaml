@@ -1,0 +1,30 @@
+id: cat.duality.derivation
+kind: definition
+cluster: cat-duality
+status: draft
+body: |-
+  **Definition (derivation from the axioms).** We fix rules of proof for the language $L$ of [[cat.duality.language]]. A line
+  $$\Gamma \vdash_X \varphi$$
+  consists of a finite list $\Gamma$ of formulas (the assumptions), a finite list $X$ of variables and a formula $\varphi$. All free variables of $\Gamma$ and $\varphi$ must occur in $X$. A *derivation* is a finite list of lines, each obtained from earlier ones by one of these rules.
+
+  - *Assumption.* $\Gamma \vdash_X \varphi$ if $\varphi$ is in $\Gamma$.
+  - *Connectives.* From $\varphi$ and $\psi$ infer $\varphi \wedge \psi$. From $\varphi \wedge \psi$ infer $\varphi$, and infer $\psi$. From $\varphi$, or from $\psi$, infer $\varphi \vee \psi$. From $\varphi \vee \psi$ and derivations of $\chi$ from $\Gamma, \varphi$ and from $\Gamma, \psi$ infer $\chi$. From a derivation of $\psi$ from $\Gamma, \varphi$ infer $\varphi \to \psi$. From $\varphi \to \psi$ and $\varphi$ infer $\psi$.
+  - *Contradiction.* If $\Gamma, (\varphi \to \bot) \vdash_X \bot$, then $\Gamma \vdash_X \varphi$.
+  - *For all.* If $\Gamma \vdash_{X, x} \varphi$ and $x$ is not in $X$, then $\Gamma \vdash_X \forall x\, \varphi$. If $\Gamma \vdash_X \forall x\, \varphi$ and $t$ is a term of the same sort as $x$ with its variable in $X$, then $\Gamma \vdash_X \varphi[t/x]$.
+  - *Exists.* If $\Gamma \vdash_X \varphi[t/x]$ for such a term $t$, then $\Gamma \vdash_X \exists x\, \varphi$. If $\Gamma \vdash_X \exists x\, \varphi$ and $\Gamma, \varphi \vdash_{X, x} \chi$, where $x$ is not in $X$, then $\Gamma \vdash_X \chi$.
+  - *Equality.* $\Gamma \vdash_X t = t$. From $s = t$ and $\varphi[s/x]$ infer $\varphi[t/x]$.
+
+  Here $\varphi[t/x]$ is $\varphi$ with $t$ put for $x$, after renaming bound variables where $t$ would be captured. We write $\mathrm{CT} \vdash \varphi$, for a sentence $\varphi$, if $\Gamma \vdash_X \varphi$ has a derivation in which $\Gamma$ is the list of the axioms of $\mathrm{CT}$ and $X$ is empty.
+
+  *Why the variables are listed.* The category with no objects and no arrows is allowed. In it $\exists A\, (A = A)$ is false. Without the list $X$ the rules would prove this sentence, from $A = A$. With it, the rule for $\exists$ needs a term, and for $X$ empty there is none.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.duality.language
+annotations:
+  provenance:
+  - 'Written by Archē for #478.'
+requires:
+- atom: cat.duality.language
+  capability: read
+  reason: Formulas, the axioms and truth in a category are fixed there.

@@ -1,0 +1,50 @@
+id: cat.duality.principle.proof-read-in-the-opposite
+kind: proof
+cluster: cat-duality
+status: draft
+body: |-
+  *Idea.* To find out whether $\varphi^{op}$ holds in $C$, ask whether $\varphi$ holds in $C^{op}$. The second question has an answer, because $C^{op}$ is a category too.
+
+  *Step 1: one direction.* Let $\varphi$ be true in every category, and let $C$ be any category. The opposite $C^{op}$ is a category ([[cat.square.opposite-laws]]). So $\varphi$ is true in $C^{op}$. By [[cat.duality.opposite-reading]], $\varphi^{op}$ is true in $C$. Since $C$ was arbitrary, $\varphi^{op}$ is true in every category.
+
+  *Step 2: the converse.* Let $\varphi^{op}$ be true in every category. By step 1 its dual is true in every category. Its dual is $\varphi$.
+
+  *Step 3: the example.* In the category of $(\mathbb{N}, \le)$ there is exactly one arrow from $0$ to each $n$, because $0 \le n$. So $0$ is initial. A terminal object $t$ would satisfy $n \le t$ for every $n$, and $t + 1 \le t$ is false. The sentence "there is an initial object" is
+  $$\exists I\, \forall X\, \exists!\, f\, (\operatorname{src} f = I \wedge \operatorname{tar} f = X) ,$$
+  and its dual says that there is a terminal object. So the first is true here and the second is false. $\blacksquare$
+
+  *Where the hypothesis enters.* Step 1 uses $\varphi$ in $C^{op}$, not in $C$. That is why it is not enough to know $\varphi$ in $C$ alone.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.square.opposite-laws
+- cat.duality.opposite-reading
+proves: cat.duality.principle
+annotations:
+  provenance:
+  - 'Written by Archē for #478.'
+requires:
+- atom: cat.duality.opposite-reading
+  capability: apply
+  reason: Turn truth of φ in the opposite into truth of its dual in C.
+- atom: cat.square.opposite-laws
+  capability: apply
+  reason: The opposite of a category is a category, so φ may be used there.
+- atom: cat.duality.dual-formula
+  capability: apply
+  reason: The dual of the dual is the formula itself.
+- atom: cat.order.thin
+  capability: apply
+  reason: An arrow m → n of the example exists exactly when m ≤ n.
+- atom: cat.cancel.initial
+  capability: apply
+  reason: Test 0 and a candidate t.
+steps:
+- id: opposite
+  output: φ is true in the opposite of C, so its dual is true in C.
+- id: converse
+  output: Apply the first step to the dual.
+  after:
+  - opposite
+- id: single
+  output: 0 is initial among the natural numbers, and no t is terminal.

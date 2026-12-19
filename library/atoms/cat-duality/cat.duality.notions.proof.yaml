@@ -1,0 +1,56 @@
+id: cat.duality.notions.proof
+kind: proof
+cluster: cat-duality
+status: draft
+body: |-
+  *Idea.* Write the defining condition in $C^{op}$, take off the stars, and see what it says in $C$. The rule to use is $u^\star \circ f^\star = (f \circ u)^\star$.
+
+  *Step 1: monic and epic.* Let $f \colon A \to B$. An arrow of $C^{op}$ that starts at $A$, where $f^\star$ ends, is $u^\star \colon A \to X$ for an arrow $u \colon X \to A$ of $C$. For two such arrows,
+  $$u^\star \circ f^\star = v^\star \circ f^\star \quad\text{means}\quad (f \circ u)^\star = (f \circ v)^\star, \quad\text{that is,}\quad f \circ u = f \circ v .$$
+  And $u^\star = v^\star$ means $u = v$. So "$f^\star$ is epic in $C^{op}$" says that $f \circ u = f \circ v$ always implies $u = v$. This is "$f$ is monic in $C$". For the second half start with arrows that end at $B$ in $C^{op}$. They are $u^\star$ for $u \colon B \to Y$ in $C$, and $f^\star \circ u^\star = (u \circ f)^\star$. The same comparison gives the claim.
+
+  *Step 2: one-sided inverses.* We have $f^\star \circ g^\star = (g \circ f)^\star$, and the identity arrow of $A$ in $C^{op}$ is $(1_A)^\star$. So $g \circ f = 1_A$ in $C$ if and only if $f^\star \circ g^\star = 1_A$ in $C^{op}$. The first says that $g$ is a left inverse of $f$. The second says that $g^\star$ is a right inverse of $f^\star$. Exchange the roles of $f$ and $g$ for the other half.
+
+  *Step 3: isomorphisms.* By step 2, $g$ is a two-sided inverse of $f$ if and only if $g^\star$ is a two-sided inverse of $f^\star$. Take $g = f^{-1}$.
+
+  *Step 4: initial and terminal.* The arrows $X \to I$ of $C^{op}$ are the $u^\star$ for the arrows $u \colon I \to X$ of $C$, and different $u$ give different $u^\star$. So there is exactly one arrow $X \to I$ in $C^{op}$ for every $X$ if and only if there is exactly one arrow $I \to X$ in $C$ for every $X$. This is the first half, and the second is the same with arrows into the object. $\blacksquare$
+
+  These are four instances of [[cat.duality.opposite-reading]], checked by hand.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.duality.opposite-reading
+proves: cat.duality.notions
+annotations:
+  provenance:
+  - 'Written by Archē for #478.'
+requires:
+- atom: cat.square.opposite
+  capability: apply
+  reason: Compute composites and identity arrows in the opposite category.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Compare the definition with the unstarred condition.
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Compare the definition with the unstarred condition.
+- atom: cat.cancel.section
+  capability: apply
+  reason: Compare the two one-sided equations.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: An isomorphism is an arrow with a two-sided inverse.
+- atom: cat.cancel.initial
+  capability: apply
+  reason: Count the arrows between X and I in both categories.
+steps:
+- id: cancel
+  output: Cancelling on the right in the opposite is cancelling on the left in C, and conversely.
+- id: one-sided
+  output: g ∘ f = 1_A in C says f★ ∘ g★ = 1_A in the opposite.
+- id: iso
+  output: Two-sided inverses correspond.
+  after:
+  - one-sided
+- id: ends
+  output: Arrows X → I in the opposite are arrows I → X in C.

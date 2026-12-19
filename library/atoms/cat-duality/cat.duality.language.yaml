@@ -1,0 +1,49 @@
+id: cat.duality.language
+kind: definition
+cluster: cat-duality
+status: draft
+body: |-
+  **Definition (a first-order language for categories).** The language $L$ has two sorts of variables: $A, B, \dots$ for objects and $f, g, \dots$ for arrows.
+
+  *Terms.* An object term is an object variable, or $\operatorname{src} f$ or $\operatorname{tar} f$ for an arrow variable $f$. The only arrow terms are the arrow variables.
+
+  *Atomic formulas.* These are $a = b$ for object terms, $f = g$ for arrows, and two more:
+
+  - $\operatorname{Id}(f, a)$, read "$f$ is the identity arrow of $a$";
+  - $\operatorname{Comp}(f, g, h)$, read "$g \circ f$ is defined, and it is $h$".
+
+  *Formulas* are built from these and from $\bot$ (falsity) with $\wedge$, $\vee$, $\to$, and with $\forall$ and $\exists$ over both sorts. We use $\neg \varphi$ for $\varphi \to \bot$, and $\leftrightarrow$ and $\exists!$ as the usual abbreviations. A *sentence* is a formula without free variables.
+
+  *Truth.* Let $C$ be a category. Assign objects and arrows of $C$ to the free variables of $\varphi$. Reading the symbols as indicated, $\varphi$ is then true or false in $C$.
+
+  *Why composition is a relation.* A function symbol would need a value for every pair of arrows, but $g \circ f$ exists only when $\operatorname{tar} f = \operatorname{src} g$. Nothing is lost. To say $g \circ f = k \circ h$, write $\exists l\,(\operatorname{Comp}(f, g, l) \wedge \operatorname{Comp}(h, k, l))$.
+
+  *The axioms.* $\mathrm{CT}$ is the following list. Each formula stands for the sentence obtained by putting $\forall$ in front for all its free variables.
+
+  1. $\operatorname{Comp}(f, g, h) \to \operatorname{tar} f = \operatorname{src} g \wedge \operatorname{src} h = \operatorname{src} f \wedge \operatorname{tar} h = \operatorname{tar} g$
+  2. $\operatorname{tar} f = \operatorname{src} g \to \exists h\, \operatorname{Comp}(f, g, h)$
+  3. $\operatorname{Comp}(f, g, h) \wedge \operatorname{Comp}(f, g, h') \to h = h'$
+  4. $\operatorname{Comp}(f, g, h) \wedge \operatorname{Comp}(g, k, l) \to (\operatorname{Comp}(h, k, m) \leftrightarrow \operatorname{Comp}(f, l, m))$
+  5. $\exists i\, \operatorname{Id}(i, A)$
+  6. $\operatorname{Id}(i, A) \to \operatorname{src} i = A \wedge \operatorname{tar} i = A$
+  7. $\operatorname{Id}(i, \operatorname{src} f) \to \operatorname{Comp}(i, f, f)$
+  8. $\operatorname{Id}(i, \operatorname{tar} f) \to \operatorname{Comp}(f, i, f)$
+
+  Axioms 1 to 3 say that composites exist exactly for matching arrows, are unique and have the right ends. Axiom 4 is associativity: with $h = g \circ f$ and $l = k \circ g$, the arrows $k \circ h$ and $l \circ f$ are the same. The last four are about identity arrows.
+
+  *Example.* The formula $\operatorname{Mono}(f)$ is
+  $$\forall u\, \forall v\, \forall k\, \bigl(\operatorname{Comp}(u, f, k) \wedge \operatorname{Comp}(v, f, k) \to u = v\bigr) .$$
+  It says that $f \circ u = f \circ v$ implies $u = v$, so it says that $f$ is monic.
+source:
+  path: library/evidence/smith-arrows.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #478.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The axioms put the definition of a category into formulas.
+- atom: cat.cancel.mono
+  capability: read
+  reason: The example writes the definition of a monic arrow as a formula.

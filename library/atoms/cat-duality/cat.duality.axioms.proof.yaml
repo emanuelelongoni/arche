@@ -1,0 +1,48 @@
+id: cat.duality.axioms.proof
+kind: proof
+cluster: cat-duality
+status: draft
+body: |-
+  *Idea.* For part 1, read composites and identities off the two relations. For part 2, write down each dual and rename.
+
+  *Step 1: a category satisfies the axioms.* Axioms 1, 2, 3 and 5 to 8 are the definition of a category in symbols. For axiom 4 let $h = g \circ f$ and $l = k \circ g$. Then $\operatorname{tar} h = \operatorname{tar} g = \operatorname{src} k$ and $\operatorname{src} l = \operatorname{src} g = \operatorname{tar} f$. So $k \circ h$ and $l \circ f$ are both defined, and by associativity they are equal. Hence $m = k \circ h$ if and only if $m = l \circ f$.
+
+  *Step 2: a structure with these axioms is a category.* If $\operatorname{tar} f = \operatorname{src} g$, then by axioms 2 and 3 there is exactly one $h$ with $\operatorname{Comp}(f, g, h)$. Call it $g \circ f$. By axiom 1 it has the right ends, and no other pairs have a composite. By axiom 5 each object $A$ has an arrow $i$ with $\operatorname{Id}(i, A)$. There is only one. For let $\operatorname{Id}(j, A)$ hold too. By axiom 6 both arrows go from $A$ to $A$. Axiom 8 for $i$ and the identity $j$ gives $\operatorname{Comp}(i, j, i)$, and axiom 7 for $j$ and the identity $i$ gives $\operatorname{Comp}(i, j, j)$. By axiom 3, $i = j$. So we may write $1_A$ for $i$, and axioms 7 and 8 are the identity laws. For associativity let $f, g, k$ match, and put $h = g \circ f$, $l = k \circ g$ and $m = k \circ h$. By axiom 4, $\operatorname{Comp}(f, l, m)$ holds, so $l \circ f = m$.
+
+  *Step 3: the duals.* This is the part that the duality principle rests on.
+
+  - *Axiom 1.* The dual is $\operatorname{Comp}(g, f, h) \to \operatorname{src} f = \operatorname{tar} g \wedge \operatorname{tar} h = \operatorname{tar} f \wedge \operatorname{src} h = \operatorname{src} g$. Exchange the names $f$ and $g$. The result is axiom 1 with one equation turned round and the last two conjuncts exchanged.
+  - *Axioms 2 and 3.* The duals are $\operatorname{src} f = \operatorname{tar} g \to \exists h\, \operatorname{Comp}(g, f, h)$ and $\operatorname{Comp}(g, f, h) \wedge \operatorname{Comp}(g, f, h') \to h = h'$. Exchange the names $f$ and $g$ again.
+  - *Axiom 4.* The dual is
+    $$\operatorname{Comp}(g, f, h) \wedge \operatorname{Comp}(k, g, l) \to (\operatorname{Comp}(k, h, m) \leftrightarrow \operatorname{Comp}(l, f, m)) .$$
+    Exchange the names $f$ and $k$, and the names $h$ and $l$:
+    $$\operatorname{Comp}(g, k, l) \wedge \operatorname{Comp}(f, g, h) \to (\operatorname{Comp}(f, l, m) \leftrightarrow \operatorname{Comp}(h, k, m)) .$$
+    This is axiom 4 with the conjunction and the two sides of $\leftrightarrow$ exchanged. An associative law read backwards is the associative law.
+  - *Axioms 5 and 6.* The first does not change. In the second the two conjuncts change places.
+  - *Axioms 7 and 8.* The dual of axiom 7 is $\operatorname{Id}(i, \operatorname{tar} f) \to \operatorname{Comp}(f, i, f)$, which is axiom 8. So the dual of axiom 8 is axiom 7. $\blacksquare$
+
+  *Why axiom 4 has $\leftrightarrow$.* With $\to$ in its place the axiom would say: if $m = k \circ h$, then $m = l \circ f$. Its dual would say the converse, and the converse would need a proof of its own.
+source:
+  path: library/evidence/smith-arrows.md
+references: []
+proves: cat.duality.axioms
+annotations:
+  provenance:
+  - 'Written by Archē for #478.'
+requires:
+- atom: cat.duality.language
+  capability: apply
+  reason: Read each axiom in a structure.
+- atom: cat.duality.dual-formula
+  capability: apply
+  reason: Form the dual of each axiom.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compare with the laws of a category.
+steps:
+- id: category
+  output: The laws of a category make the eight axioms true.
+- id: structure
+  output: From the axioms one gets unique composites and identity arrows that satisfy the laws.
+- id: duals
+  output: The dual of each axiom is an axiom up to renaming, symmetry and order.

@@ -62,3 +62,31 @@ Where we differ from the book:
 * We state the example of the even integers for the multiples of any n ≥ 2.
 * The book shows that an arrow of a partial order cancels. The argument uses
   no antisymmetry, so we state it for a preorder.
+
+## The duality principle
+
+Ticket #478.
+
+| Unit | PDF | Atoms |
+| --- | --- | --- |
+| `S.d26` | 79 | [The language](../atoms/cat-duality/cat.duality.language.yaml) and [the dual of a formula](../atoms/cat-duality/cat.duality.dual-formula.yaml) |
+| `S.t11` | 79–80 | [The principle for truth](../atoms/cat-duality/cat.duality.principle.yaml) and [for proofs](../atoms/cat-duality/cat.duality.derivations.yaml), with [the axioms and their duals](../atoms/cat-duality/cat.duality.axioms.yaml), [the dual formula in the opposite category](../atoms/cat-duality/cat.duality.opposite-reading.yaml) and [the rules of proof](../atoms/cat-duality/cat.duality.derivation.yaml) |
+| `S.n8.1.mono-epi-dual`, `S.n8.2.dual-inverses`, `S.n10.1.op-duality` | 86, 88, 100 | [Dual notions](../atoms/cat-duality/cat.duality.notions.yaml) |
+| `S.n8.1.by-duality` | 87 | [The rules for epic arrows by duality](../atoms/cat-cancel/cat.cancel.epic-rules.proof-by-duality.yaml), [problem](../atoms/cat-duality/x.cat.duality.epic-rules.yaml) |
+| `S.d53` | 125 | [Co-widgets](../atoms/cat-duality/cat.duality.co-notions.yaml) |
+
+Where we differ from the book:
+
+* The book's language has a function symbol for composition, used only for
+  arrows that compose. In first-order logic a function symbol has a value
+  everywhere. We use a relation "g ∘ f is defined and equals h" instead. An
+  equation between composites is translated with a quantifier.
+* The book says that the duals of the axioms are quickly checked. We list the
+  axioms and check each dual.
+* It proves one theorem in two ways, and passes between provable and true in
+  every category by the completeness of first-order logic. We state the two
+  forms separately. Each has its own proof, and neither uses completeness.
+* Our rules of proof list the variables in use, because the category without
+  objects is allowed and the usual rules exclude an empty domain.
+* A sentence can hold in one category while its dual fails there. We say this
+  with an example.

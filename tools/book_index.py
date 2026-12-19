@@ -189,7 +189,7 @@ def label(code, entry):
     letter, rest = entry["id"][len(code) + 1], entry["id"][len(code) + 2:].split(".")
     number, clause = ".".join(rest[:2]), rest[2:]
     if letter == "n":
-        return entry["kind"].capitalize()
+        return f"{entry['kind'].capitalize()}, {' '.join(rest[1:]).replace('-', ' ')}"
     if letter == "x" and clause and len(clause[0]) <= 2:
         number, clause = f"{number}({clause[0]})", clause[1:]
     return f"{NAMES[letter]} {number}" + (f", {' '.join(clause).replace('-', ' ')}" if clause else "")

@@ -146,9 +146,9 @@ answers, subparts and cross-page endings independently.
 | Block | Remaining work |
 | --- | --- |
 | R.p073-076 | Complete the homomorphism properties, products, kernel and projection proofs, explicit image equivalence and other isomorphism theorems. Trace the corrected kernel through correspondence. |
-| R.p077-080 | Finish correspondence in both directions. Check quotient criteria and the CRT construction with M077. |
+| R.p077-080 | Finish correspondence in both directions. Check quotient criteria with M077. The remainder map of Theorem 3.9 is settled for two ideals: [kernel](../atoms/ring-crt/ring.crt.kernel.proof.yaml), [preimage and inverse](../atoms/ring-crt/ring.crt.preimage.proof.yaml), and [a counterexample](../atoms/ring-crt/ring.crt.false-product-any-ring.witness.yaml) to the quotient by the product in a noncommutative ring. More than two ideals, the converse and Corollary 3.12 remain. |
 | R.p081-084 | Check the polynomial and interpolation applications. Retain R.x3.1–7. |
-| R.p085-088 | R.x3.8–20 including quotient arithmetic, the two isomorphism proofs, interpolation and the chain condition. Inspect both absorption directions in 9. |
+| R.p085-088 | R.x3.8–20 including quotient arithmetic, 18 for more than two ideals, the two isomorphism proofs, interpolation and the chain condition. Inspect both absorption directions in 9. |
 | R.p089-092 | Audit the nonzero convention at cancellation. Check examples of primes, irreducibles and quadratic domains. |
 | R.p093-096 | Divisibility, ideal containment, common multiples and examples. |
 | R.p097-100 | Finish examples and hypotheses for gcd and lcm rules and Euler’s lemma. |

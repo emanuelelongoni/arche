@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Proof A of the theorem on operations: change one argument at a time.**
 
-  *Idea.* To pass from $xy$ to $x'y'$, go through $x'y$: change the left factor first, then the right one, using compatibility on one side at each step and transitivity to join the steps.
+  *Idea.* The product of two classes is read off from one element of each. Condition (b) says that the answer does not change when other elements are read. To compare $xy$ with $x'y'$, go through $x'y$: change the left factor first, then the right one, using compatibility on one side at each step and transitivity to join the steps.
 
   *(a) implies (b).* Suppose $[x][y] = [xy]$ defines an operation on $X/{\sim}$, and let $x \sim x'$ and $y \sim y'$. Then $[x] = [x']$ and $[y] = [y']$, so $[xy] = [x][y] = [x'][y'] = [x'y']$, that is $xy \sim x'y'$.
 
@@ -13,9 +13,20 @@ body: |-
 
   *(c) implies (b).* Let $x \sim x'$ and $y \sim y'$. Compatibility on the right with $z = y$ gives $xy \sim x'y$. Compatibility on the left with $z = x'$ gives $x'y \sim x'y'$. By transitivity, $xy \sim x'y'$.
 
-  *(b) implies (a).* The value $[xy]$ is to be assigned to the pair of classes $([x], [y])$. If $([x], [y]) = ([x'], [y'])$ then $x \sim x'$ and $y \sim y'$, so $[xy] = [x'y']$ by (b). So the set of triples $([x], [y], [xy])$ is the graph of a map from $(X/{\sim}) \times (X/{\sim})$ to $X/{\sim}$, as in Proof A of [[grp.order.well-defined-map]]: it is total because every class has a representative, and single-valued by what was just shown. It is unique because $[x][y] = [xy]$ fixes its value on every pair of classes.
+  *(b) implies (a).* This is the step that builds something. Let $\Gamma$ be the set of triples $([x], [y], [xy])$ with $x, y \in X$, a relation from pairs of classes to classes. It is total, because every class has a representative. It is single-valued: if $([x], [y]) = ([x'], [y'])$ then $x \sim x'$ and $y \sim y'$, so $[xy] = [x'y']$ by (b). So $\Gamma$ is the graph of a map from $(X/{\sim}) \times (X/{\sim})$ to $X/{\sim}$ ([[grp.order.binary-relation]]), and this map sends $([x], [y])$ to $[xy]$.
 
-  *The laws pass to the quotient.* Every element of $X/{\sim}$ is $[x]$ for some $x$, so it is enough to check each law on classes of the form $[x]$. Associativity: $([x][y])[z] = [xy][z] = [(xy)z] = [x(yz)] = [x][yz] = [x]([y][z])$. Identity: $[e][x] = [ex] = [x]$ and $[x][e] = [x]$. Inverses: $[x][x^{-1}] = [xx^{-1}] = [e]$ and $[x^{-1}][x] = [e]$. Commutativity: $[x][y] = [xy] = [yx] = [y][x]$. If $X$ is a group, then so is $X/{\sim}$, and $\pi(xy) = [xy] = [x][y] = \pi(x)\pi(y)$ makes $\pi$ a homomorphism, surjective because every class has a representative. $\blacksquare$
+  *The operation is unique.* The equation $[x][y] = [xy]$ fixes the value on every pair of classes, because every class is $[x]$ for some $x$.
+
+  *The laws pass to the quotient.* Every element of $X/{\sim}$ is $[x]$ for some $x$, so it is enough to check each law on classes of the form $[x]$. Associativity: $([x][y])[z] = [xy][z] = [(xy)z] = [x(yz)] = [x][yz] = [x]([y][z])$. Identity: $[e][x] = [ex] = [x]$ and $[x][e] = [xe] = [x]$. Inverses: if $xx' = x'x = e$, then $[x][x'] = [xx'] = [e]$ and $[x'][x] = [x'x] = [e]$. Commutativity: $[x][y] = [xy] = [yx] = [y][x]$. If $X$ is a group, then so is $X/{\sim}$, where the case $x' = x^{-1}$ gives the inverse $[x^{-1}]$ of $[x]$, and $\pi(xy) = [xy] = [x][y] = \pi(x)\pi(y)$ makes $\pi$ a homomorphism, surjective because every class has a representative.
+
+  *For a partition.* Let $P$ be a partition of $X$ and let $x \sim y$ mean "same block". By [[grp.order.equivalence-and-partition]] this is an equivalence relation, and the class $[x]$ is the block containing $x$. Compare (a) with the condition that $xy \in AB$ whenever $x \in A$ and $y \in B$.
+
+  - Suppose (a), and let $x \in A$ and $y \in B$. Then $A = [x]$ and $B = [y]$, so $AB = [xy]$, which contains $xy$.
+  - Suppose the condition holds, and let $x, y \in X$. Since $x \in [x]$ and $y \in [y]$, the block $[x][y]$ contains $xy$. The only block containing $xy$ is $[xy]$, so $[x][y] = [xy]$.
+
+  So an operation on the blocks satisfies one condition exactly when it satisfies the other. By the equivalence of (a) and (b), such an operation exists exactly when $\sim$ is compatible, and it is unique. $\blacksquare$
+
+  *Where each property enters.* Reflexivity gives (b) implies (c), and transitivity gives (c) implies (b). That $[x] = [x']$ means $x \sim x'$ is used in both directions between (a) and (b). If $X$ is empty there are no classes, the empty operation is the only one, and every condition holds with nothing to check.
 source:
   path: lessons/groups/order/03-well-defined-map.md
   first: 229
@@ -32,10 +43,26 @@ cited_uses:
     of a map as a total single-valued relation), [[grp.foundations.group]].'
 proves: grp.order.well-defined-operation
 scope_review: reconciled
+techniques:
+- atom: tech.change-one-argument-at-a-time
+  citation: In (c) implies (b), x is replaced by x' while y stays fixed, then y by y', and transitivity joins the two changes.
 references:
 - grp.foundations.group
+- grp.order.binary-relation
 - grp.order.classes-equal-or-disjoint
+- grp.order.equivalence-and-partition
 - grp.order.well-defined-map
+lean:
+  path: lean/Arche/Lessons/Order/BlockOperations.lean
+  declaration: Arche.Lessons.Order.BlockOperations.operations_on_classes
+  scope: The whole statement for every type X in any universe, empty or not, with any binary operation m and any equivalence
+    relation r, and for every partition P of X. Classes and blocks are the sets of points defined in Arche.Lessons.Order.Partitions,
+    and no library quotient is used. The steps are, in order, the lemmas operation_gives_compatibility, compatible_on_each_side,
+    which assumes only reflexivity, one_side_at_a_time, which assumes only transitivity, compatibility_gives_operation, which
+    builds the graph and shows it total and single-valued, unique_operation, laws_pass, and blocks_condition with blocks.
+    The inverse clause takes any two-sided inverse and gives both products. For a group X it gives a group structure on the
+    classes with this operation and a surjective group homomorphism equal to the projection. The lemma proj_eq replays the
+    cited prerequisite on equal classes. That the empty set has no classes is empty_carrier in Arche.Lessons.Order.Partitions.
 annotations:
   uses_note:
   - '[[grp.order.classes-equal-or-disjoint]], [[grp.order.well-defined-map]] (only the description of
@@ -45,11 +72,39 @@ annotations:
 requires:
 - atom: grp.order.classes-equal-or-disjoint
   capability: apply
-  reason: Representatives of the same class are equivalent and products determine the same class under
-    compatibility.
-- atom: grp.order.well-defined-map
+  reason: Two classes [x] and [x'] are equal exactly when x ~ x', which is used in both directions between (a) and (b).
+- atom: grp.order.binary-relation
   capability: apply
-  reason: The total single-valued graph argument gives a unique operation on pairs of classes.
+  reason: A total, single-valued relation is the graph of one map, which gives the operation from the triples ([x],
+    [y], [xy]).
 - atom: grp.foundations.group
   capability: apply
   reason: The group laws for classes follow from the corresponding laws on representatives.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The equation π(xy) = π(x)π(y) is the condition for π to be a homomorphism.
+- atom: grp.order.equivalence-and-partition
+  capability: apply
+  reason: For a partition, "same block" is an equivalence relation whose classes are the blocks.
+steps:
+- id: operation-gives-compatibility
+  output: If [x][y] = [xy] defines an operation on the classes, then ~ is compatible with the operation on X.
+- id: compatible-on-each-side
+  output: A compatible reflexive relation is compatible on the left and on the right.
+- id: one-side-at-a-time
+  output: A transitive relation compatible on each side is compatible, by way of x'y.
+  technique: tech.change-one-argument-at-a-time
+- id: compatibility-gives-operation
+  output: If ~ is compatible, the triples ([x], [y], [xy]) are the graph of an operation on the classes.
+- id: unique-operation
+  output: At most one operation on the classes satisfies [x][y] = [xy].
+- id: laws-pass
+  output: Associativity, commutativity, an identity, inverses and the group structure pass to the classes, and
+    for a group the projection is a surjective homomorphism.
+- id: blocks
+  output: For a partition, an operation on the blocks satisfies [x][y] = [xy] exactly when xy lies in AB for all
+    x in A and y in B. Such an operation exists exactly when "same block" is compatible, and it is unique.
+  after:
+  - operation-gives-compatibility
+  - compatibility-gives-operation
+  - unique-operation

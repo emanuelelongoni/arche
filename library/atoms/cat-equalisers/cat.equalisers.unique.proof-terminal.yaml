@@ -1,0 +1,53 @@
+id: cat.equalisers.unique.proof-terminal
+kind: proof
+cluster: cat-equalisers
+status: draft
+body: |-
+  *Idea.* Equalisers of $f$ and $g$ are terminal objects of the fork category, and terminal objects are unique up to exactly one isomorphism.
+
+  *Step 1: terminal forks.* By clause 3 of [[cat.limits.familiar]], $(E, e)$ and $(E', e')$ are terminal objects of $C_{f \parallel g}$ ([[cat.limits.fork-category]]).
+
+  *Step 2: uniqueness.* Terminal objects are the initial objects of the opposite category ([[cat.duality.notions]]). By [[cat.quotients.initial-iso]] there is exactly one isomorphism $v$ from $(E, e)$ to $(E', e')$ in $C_{f \parallel g}$.
+
+  *Step 3: back to $C$.* The arrow $v$ is an arrow $E \to E'$ of $C$ with $e' \circ v = e$. Its inverse in $C_{f \parallel g}$ is an arrow $w \colon E' \to E$ of $C$ with $w \circ v = 1_E$ and $v \circ w = 1_{E'}$, since the fork category uses the identities and composites of $C$. So $v$ is an isomorphism of $C$. Since $(E', e')$ is terminal, no other arrow satisfies $e' \circ v = e$. $\blacksquare$
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.duality.notions
+- cat.limits.familiar
+- cat.limits.fork-category
+- cat.quotients.initial-iso
+proves: cat.equalisers.unique
+annotations:
+  provenance:
+  - 'Written by Archē for #500.'
+requires:
+- atom: cat.limits.familiar
+  capability: apply
+  reason: Equalisers are terminal forks.
+- atom: cat.limits.fork-category
+  capability: apply
+  reason: Read an arrow of forks as an arrow of C.
+- atom: cat.quotients.initial-iso
+  capability: apply
+  reason: Uniqueness of initial objects, in the opposite category.
+- atom: cat.duality.notions
+  capability: apply
+  reason: Terminal objects are initial in the opposite category.
+steps:
+- id: terminal
+  output: Both equalisers are terminal forks.
+- id: unique
+  output: Exactly one isomorphism of forks connects them.
+  after:
+  - terminal
+- id: back
+  output: It is an isomorphism of C.
+  after:
+  - unique
+lean:
+  path: lean/Arche/Lessons/Category/FamiliarLimits.lean
+  declaration: Arche.Lessons.Category.FamiliarLimits.equaliserTerminal
+  scope: >-
+    The whole statement by the second route, in any category. Step 1 is parallelPair and step 2 is
+    LimitCones.terminalIso.

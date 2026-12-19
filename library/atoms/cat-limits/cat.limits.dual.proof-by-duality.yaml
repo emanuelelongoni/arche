@@ -1,0 +1,80 @@
+id: cat.limits.dual.proof-by-duality
+kind: proof
+cluster: cat-limits
+status: draft
+body: |-
+  *Idea.* The theorems on limits hold in every category, so they hold in $C^{op}$. We only have to translate.
+
+  *Step 1: cocones.* For an edge $e \colon k \to l$ of $D$ the reversed diagram has the arrow $D_e^\star \colon D_l \to D_k$. Since $(g \circ f)^\star = f^\star \circ g^\star$,
+  $$c_l \circ D_e = c_k \text{ in } C \iff D_e^\star \circ c_l^\star = c_k^\star \text{ in } C^{op} .$$
+  The equation on the right is the one that a cone over $D^{op}$ has to satisfy for this edge. So cocones under $D$ are cones over $D^{op}$.
+
+  *Step 2: maps and colimits.* Let $(V, c_j)$ and $(W, d_j)$ be cocones under $D$ and $u \colon V \to W$ an arrow of $C$. Then
+  $$u \circ c_j = d_j \text{ in } C \iff c_j^\star \circ u^\star = d_j^\star \text{ in } C^{op} .$$
+  So $u$ is a map of cocones from $(V, c_j)$ to $(W, d_j)$ if and only if $u^\star$ is a map of cones from $(W, d_j^\star)$ to $(V, c_j^\star)$. The direction has changed. In particular a cocone has exactly one map to every cocone if and only if, as a cone, it receives exactly one map from every cone. This completes clause 1.
+
+  *Step 3: the category.* By [[cat.limits.cone-category]] the cones over $D^{op}$ form a category, and so does its opposite ([[cat.square.opposite-laws]]). By steps 1 and 2 this opposite category has the cocones under $D$ as objects and the maps of cocones as arrows. Two reversals have taken place, so its composites are those of $C$. This is $\mathrm{Cocone}(D)$. A colimit of $D$ is a limit of $D^{op}$, that is, a terminal object of $\mathrm{Cone}(D^{op})$, that is, an initial object of $\mathrm{Cocone}(D)$ ([[cat.duality.notions]]).
+
+  *Step 4: the three theorems.* An arrow $f$ is an isomorphism in $C$ if and only if $f^\star$ is one in $C^{op}$ ([[cat.duality.notions]]). Now read in $C^{op}$, for the diagram $D^{op}$:
+
+  - [[cat.limits.unique]] gives exactly one arrow $L' \to L$ of $C^{op}$ that commutes with the legs, and it is an isomorphism. It is $v^\star$ for an arrow $v \colon L \to L'$ of $C$. This is clause 3.
+  - [[cat.limits.copy]] is about a cone with vertex $L'$ that factors by $o^\star \colon L' \to L$. This is clause 4.
+  - [[cat.limits.arrows-into]] is about arrows $V \to L$ of $C^{op}$, that is, arrows $L \to V$ of $C$. This is clause 5. $\blacksquare$
+
+  *What makes this a proof.* The theorems on limits assume nothing about the category that could fail in $C^{op}$.
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.duality.notions
+- cat.limits.arrows-into
+- cat.limits.cone-category
+- cat.limits.copy
+- cat.limits.unique
+- cat.square.opposite-laws
+proves: cat.limits.dual
+annotations:
+  provenance:
+  - 'Written by Archē for #499.'
+requires:
+- atom: cat.limits.cone-category
+  capability: apply
+  reason: The category of cones over the reversed diagram.
+- atom: cat.limits.unique
+  capability: apply
+  reason: Uniqueness of limits in the opposite category.
+- atom: cat.limits.copy
+  capability: apply
+  reason: Copies of limits in the opposite category.
+- atom: cat.limits.arrows-into
+  capability: apply
+  reason: Cones as arrows, in the opposite category.
+- atom: cat.duality.notions
+  capability: apply
+  reason: Initial and terminal objects and isomorphisms under reversal.
+- atom: cat.square.opposite-laws
+  capability: apply
+  reason: The opposite of a category is a category.
+steps:
+- id: cocones
+  output: The equation of a cocone is the equation of a cone in the opposite category.
+- id: maps
+  output: Maps of cocones are reversed maps of cones.
+- id: category
+  output: The category of cocones is the opposite of a category of cones.
+  after:
+  - cocones
+  - maps
+- id: theorems
+  output: The theorems on limits are read in the opposite category.
+  after:
+  - category
+lean:
+  path: lean/Arche/Lessons/Category/LimitCones.lean
+  declaration: Arche.Lessons.Category.LimitCones.dual
+  scope: >-
+    Clauses 1 to 5. For a diagram of any shape, the empty one included, with indices, edges, objects
+    and arrows in independent universes. The reversed diagram is reverse, with the opposite shape in
+    the opposite category. Steps 1 and 2 are cocone_iff, map_iff and colimit_iff. The category of
+    cocones is related to the opposite of the category of cones over the reversed diagram by two
+    functors that undo each other. Clauses 3 to 5 apply uniqueArrow, copy and arrowsInto in the
+    opposite category.

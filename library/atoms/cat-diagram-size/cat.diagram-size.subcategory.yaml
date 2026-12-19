@@ -1,0 +1,44 @@
+id: cat.diagram-size.subcategory
+kind: refuted-claim
+cluster: cat-diagram-size
+status: draft
+body: |-
+  **False: "let $D$ be a diagram in a category $C$, and $S$ the smallest subcategory of $C$ that contains its objects and arrows. If $D$ has a limit with vertex $L$, then $S$ has a limit with vertex $L$ too."**
+
+  Here $S$ is read as a diagram with one index for each of its objects and one edge for each of its arrows.
+
+  *Why it is tempting.* A diagram and its closure have the same limits ([[cat.diagram-size.same-cones]]). And the closure looks like a subcategory, since it has the objects of $D$, the identity arrows and the composites.
+
+  *What is missing.* A diagram may carry the same object at several indices. A subcategory contains an object once. So $S$ can forget indices, and the legs that belong to them.
+
+  *When it is true.* If different indices of $D$ carry different objects, then $S$ is the closure of $D$, by clause 4 of [[cat.diagram-size.closure-laws]]. In this case every limit cone of $D$ is a limit cone of $S$, with the same legs.
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.diagram-size.closure-laws
+- cat.diagram-size.same-cones
+annotations:
+  provenance:
+  - 'Written by Archē for #510.'
+requires:
+- atom: cat.diagram-size.closure
+  capability: read
+  reason: The claim confuses the closure with a subcategory.
+- atom: cat.build.subcategory
+  capability: read
+  reason: The claim speaks of a subcategory.
+- atom: cat.limits.limit
+  capability: read
+  reason: The claim is about limits.
+relations:
+- relation: contrasts-with
+  target: cat.diagram-size.same-cones
+  reason: The true statement, for the closure taken along the indices.
+lean:
+  path: lean/Arche/Lessons/Category/DiagramClosure.lean
+  declaration: Arche.Lessons.Category.DiagramClosure.refuted
+  scope: >-
+    The claim fails in the category of sets, in the first universe of Lean. A subcategory is read as
+    a diagram by asDiagram. That the smallest subcategory exists is smallestExists. The last
+    paragraph, for different indices with different objects, is subcategoryWhenInjective in any
+    category.

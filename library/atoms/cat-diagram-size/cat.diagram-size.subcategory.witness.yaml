@@ -1,0 +1,57 @@
+id: cat.diagram-size.subcategory.witness
+kind: witness
+cluster: cat-diagram-size
+status: draft
+body: |-
+  Work in the category of sets. Let $X = \lbrace 0, 1 \rbrace$, and let $D$ have two indices, both with the object $X$, and no edges.
+
+  *The limits of $D$.* They are the products of $X$ with itself ([[cat.limits.familiar]]). One of them is the set $X \times X$ of pairs with its two projections ([[cat.families.sets]]), and it has four elements.
+
+  *The subcategory.* The only object of $D$ is $X$, and there are no arrows. The smallest subcategory $S$ that contains $X$ has the object $X$ and the arrow $1_X$.
+
+  *The limits of $S$.* As a diagram, $S$ has one index and one edge, the loop $1_X$. The loop can be left out ([[cat.diagram-size.same-cones]]). So by [[cat.diagram-size.first-index]] the limits are the sets $L$ with a bijection $L \to X$. They have two elements.
+
+  So $X \times X$ is the vertex of a limit of $D$, and not the vertex of any limit of $S$. $\blacksquare$
+
+  *What goes wrong.* A cone over $D$ has two legs $V \to X$, which may be different. A cone over $S$ has only one.
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.diagram-size.first-index
+- cat.diagram-size.same-cones
+- cat.families.sets
+- cat.limits.familiar
+refutes: cat.diagram-size.subcategory
+annotations:
+  provenance:
+  - 'Written by Archē for #510.'
+requires:
+- atom: cat.limits.familiar
+  capability: apply
+  reason: Limits of two objects without edges are products.
+- atom: cat.families.sets
+  capability: apply
+  reason: The set of pairs is a product in sets.
+- atom: cat.diagram-size.same-cones
+  capability: apply
+  reason: Leave out the identity arrow.
+- atom: cat.diagram-size.first-index
+  capability: apply
+  reason: Limits over one object are isomorphisms.
+steps:
+- id: diagram
+  output: A limit of D has four elements.
+- id: subcategory
+  output: S consists of X and its identity arrow.
+- id: limits
+  output: A limit of S has two elements.
+  after:
+  - subcategory
+lean:
+  path: lean/Arche/Lessons/Category/DiagramClosure.lean
+  declaration: Arche.Lessons.Category.DiagramClosure.witness
+  scope: >-
+    The whole witness, with the set Bool of two elements. The limits of D are the products, and the
+    set of pairs is one. The smallest subcategory has one object and one arrow. Every limit of it
+    has two elements, by leaveOut and the theorem on a first index, so the set of pairs is not the
+    vertex of one.

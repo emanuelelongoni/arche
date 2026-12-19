@@ -1,0 +1,41 @@
+id: cat.limits.wedge-category
+kind: definition
+cluster: cat-limits
+status: draft
+body: |-
+  **Definition (the category of wedges).** Let $X$ and $Y$ be objects of a category $C$. A *wedge* to $X$ and $Y$ is an object $S$ with two arrows $a \colon S \to X$ and $b \colon S \to Y$. We write $(S, a, b)$. The wedge $(S, a, b)$ *factors through* the wedge $(S', a', b')$ by $g \colon S \to S'$ if
+  $$a' \circ g = a \qquad \text{and} \qquad b' \circ g = b .$$
+
+  The *wedge category* $C/XY$ has the wedges to $X$ and $Y$ as objects. An arrow from $(S, a, b)$ to $(S', a', b')$ is an arrow $g$ of $C$ by which the first wedge factors through the second, recorded together with the two wedges. Identities and composites are those of $C$.
+
+  *It is a category of cones.* Take the diagram with two indices that carry $X$ and $Y$, and with no edges. A wedge is a cone over this diagram, and factoring has the meaning it has for cones ([[cat.limits.cone]]). So $C/XY$ is $\mathrm{Cone}(D)$ for this $D$, and it is a category by [[cat.limits.cone-category]]. The objects $X$ and $Y$ may be equal. There are still two indices and two legs.
+
+  *Example.* In sets, let $X = Y = \mathbb{Z}$. The wedge $\mathbb{Z}$ with $n \mapsto 2n$ and $n \mapsto 3n$ factors through $\mathbb{Z} \times \mathbb{Z}$ with its projections, by $n \mapsto (2n, 3n)$.
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.limits.cone
+- cat.limits.cone-category
+annotations:
+  provenance:
+  - 'Written by Archē for #500.'
+requires:
+- atom: cat.limits.cone-category
+  capability: read
+  reason: The wedge category is the category of cones for one diagram.
+- atom: cat.products.arrows
+  capability: read
+  reason: Compare composites of arrows.
+relations:
+- relation: specialises
+  target: cat.limits.cone-category
+  reason: The diagram has two objects and no edges.
+- relation: same-idea-as
+  target: cat.square.slice
+  reason: There each object is one arrow into X, here it is a pair of arrows with the same source.
+lean:
+  path: lean/Arche/Lessons/Category/FamiliarLimits.lean
+  declaration: Arche.Lessons.Category.FamiliarLimits.wedgesAreCones
+  scope: >-
+    The paragraph on cones. In any category the category of wedges is built directly, and two
+    functors that undo each other relate it to the category of cones over two objects without edges.

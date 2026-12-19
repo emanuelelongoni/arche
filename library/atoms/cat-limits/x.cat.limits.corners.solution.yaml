@@ -1,0 +1,53 @@
+id: x.cat.limits.corners.solution
+kind: solution
+cluster: cat-limits
+status: draft
+body: |-
+  (a) An arrow from $(S, a, b)$ to $(S', a', b')$ is an arrow $g \colon S \to S'$ of $C$ with
+  $$g \circ a = a' \qquad \text{and} \qquad g \circ b = b' ,$$
+  recorded together with the two corners. So the second corner is obtained from the first by following it with $g$. Identities and composites are those of $C$. They are allowed, since $1_S \circ a = a$, and if also $h \circ a' = a''$, then $(h \circ g) \circ a = h \circ a' = a''$. The same holds for $b$. The laws hold because they hold in $C$.
+
+  (b) The corner $(P, i, j)$ is initial if for every corner $(S, a, b)$ there is exactly one arrow from it to $(S, a, b)$, that is, exactly one $u \colon P \to S$ with $u \circ i = a$ and $u \circ j = b$. Corners $(S, a, b)$ are just any two arrows $a \colon X \to S$ and $b \colon Y \to S$ with the same target. So this is the definition of a coproduct of $X$ and $Y$ with injections $i$ and $j$.
+
+  (c) A corner $(S, a, b)$ in $C$ is a wedge $(S, a^\star, b^\star)$ to $X$ and $Y$ in $C^{op}$. Let $g$ be an arrow from $(S, a, b)$ to $(S', a', b')$ in our category. From $g \circ a = a'$ we get $a^\star \circ g^\star = a'^\star$, and the same for $b$. So $g^\star \colon S' \to S$ is an arrow of wedges from $(S', a'^\star, b'^\star)$ to $(S, a^\star, b^\star)$. The direction is reversed. Hence the wedges in $C^{op}$ form the *opposite* of our category. This fits with (b): the terminal objects there are products of $X$ and $Y$ in $C^{op}$, and the initial objects here are coproducts in $C$. $\blacksquare$
+
+  For diagrams of any shape this is clause 2 of [[cat.limits.dual]].
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.limits.dual
+solves: x.cat.limits.corners
+annotations:
+  provenance:
+  - 'Written by Archē for #500.'
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use the laws of C.
+- atom: cat.biproduct.coproduct
+  capability: apply
+  reason: Compare with the definition of an initial object.
+- atom: cat.cancel.initial
+  capability: apply
+  reason: Compare with the definition of a coproduct.
+- atom: cat.square.opposite
+  capability: apply
+  reason: Reverse the equations.
+steps:
+- id: category
+  output: Corners and the arrows that carry one to the other form a category.
+- id: initial
+  output: Initial corner and coproduct are the same condition.
+  after:
+  - category
+- id: opposite
+  output: Wedges in the opposite category form the opposite of this category.
+  after:
+  - category
+lean:
+  path: lean/Arche/Lessons/Category/FamiliarLimits.lean
+  declaration: Arche.Lessons.Category.FamiliarLimits.corners
+  scope: >-
+    Parts (a) to (c) in any category. The category is cornerCategory. In (c) two functors that undo
+    each other relate it to the opposite of the category of wedges in the opposite category, and the
+    ends are compared with products there and with coproducts.

@@ -1,0 +1,35 @@
+id: cat.diagram-size.first-index
+kind: statement
+cluster: cat-diagram-size
+status: draft
+body: |-
+  **Theorem (a diagram that starts at one object).** Let $D$ be a diagram in a category with an index $r$ such that there is exactly one edge from $r$ to each other index $j$, with arrow $d_j \colon D_r \to D_j$, and no further edges. Put $d_r = 1_{D_r}$.
+
+  1. $D_r$ with the legs $d_j$ is a limit of $D$.
+  2. A cone $(L, \lambda_j)$ over $D$ is a limit if and only if its leg $\lambda_r \colon L \to D_r$ is an isomorphism. So the limits of $D$ are exactly the objects $L$ with the legs $d_j \circ o$, for an isomorphism $o \colon L \to D_r$.
+
+  In particular, for $X$, $Y$, $Z$ and arrows of any category:
+
+  3. *One object $X$, no arrows.* The limits are the isomorphisms $o \colon L \to X$.
+  4. *One arrow $f \colon X \to Y$ between two indices.* The object $X$ with the legs $1_X$ and $f$ is a limit. All limits are the objects $L$ with the legs $o$ and $f \circ o$, for an isomorphism $o \colon L \to X$.
+  5. *A wedge $Y \xleftarrow{f} X \xrightarrow{g} Z$.* The object $X$ with the legs $f$, $1_X$ and $g$ is a limit. All limits are the objects $L$ with the legs $f \circ o$, $o$ and $g \circ o$, for an isomorphism $o \colon L \to X$.
+
+  So a limit of such a diagram gives no new object. It is a copy of the object at which the diagram starts.
+source:
+  path: library/evidence/smith-limits.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #510.'
+requires:
+- atom: cat.limits.limit
+  capability: read
+  reason: The theorem determines limits.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The answer is in terms of isomorphisms.
+relations:
+- relation: contrasts-with
+  target: cat.pullback.corner
+  reason: There the two arrows of the diagram point to the common object. Then the limit is a pullback, and in general
+    no object of the diagram is one.

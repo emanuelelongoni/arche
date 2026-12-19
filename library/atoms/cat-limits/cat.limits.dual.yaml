@@ -1,0 +1,36 @@
+id: cat.limits.dual
+kind: statement
+cluster: cat-limits
+status: draft
+body: |-
+  **Theorem (colimits are limits in the opposite category).** Let $D$ be a diagram in a category $C$, and $D^{op}$ the reversed diagram in $C^{op}$ ([[cat.limits.diagram]]). For an arrow $f \colon A \to B$ of $C$ let $f^\star \colon B \to A$ be the same arrow in $C^{op}$.
+
+  1. *Dictionary.* $(V, c_j)$ is a cocone under $D$ if and only if $(V, c_j^\star)$ is a cone over $D^{op}$. It is a colimit of $D$ if and only if $(V, c_j^\star)$ is a limit of $D^{op}$.
+  2. *The category of cocones.* The cocones under $D$, with the maps of cocones as arrows, each recorded together with the two cocones, and with the identities and composites of $C$, form a category $\mathrm{Cocone}(D)$. It is the opposite of $\mathrm{Cone}(D^{op})$. A cocone is a colimit of $D$ if and only if it is an initial object of $\mathrm{Cocone}(D)$.
+  3. *Uniqueness.* Let $(L, \lambda_j)$ and $(L', \lambda'_j)$ be colimits of $D$. Then there is exactly one arrow $v \colon L \to L'$ with $v \circ \lambda_j = \lambda'_j$ for every $j$, and it is an isomorphism.
+  4. *Copies.* Let $(L, \lambda_j)$ be a colimit of $D$, let $(L', \lambda'_j)$ be a cocone under $D$, and let $o \colon L \to L'$ satisfy $o \circ \lambda_j = \lambda'_j$ for every $j$. Then $(L', \lambda'_j)$ is a colimit if and only if $o$ is an isomorphism.
+  5. *Cocones are arrows out of the colimit.* Let $(L, \lambda_j)$ be a cocone under $D$. It is a colimit if and only if, for every object $V$, sending $u \colon L \to V$ to $(V, u \circ \lambda_j)$ is a bijection from the arrows $L \to V$ to the cocones under $D$ with vertex $V$.
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.limits.diagram
+annotations:
+  provenance:
+  - 'Written by Archē for #499.'
+requires:
+- atom: cat.limits.colimit
+  capability: read
+  reason: The statement is about cocones and colimits.
+- atom: cat.limits.cone-category
+  capability: read
+  reason: Clause 2 compares two categories.
+- atom: cat.square.opposite
+  capability: read
+  reason: The theorem uses the opposite category.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Clauses 3 and 4 speak of isomorphisms.
+relations:
+- relation: generalises
+  target: cat.coequalisers.unique
+  reason: Clause 3 for a parallel pair gives this result.

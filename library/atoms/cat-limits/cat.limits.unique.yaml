@@ -1,0 +1,38 @@
+id: cat.limits.unique
+kind: statement
+cluster: cat-limits
+status: draft
+body: |-
+  **Theorem (limits are unique up to a unique isomorphism).** Let $(L, \lambda_j)$ and $(L', \lambda'_j)$ be limits of the same diagram in a category. Then there is exactly one arrow $v \colon L' \to L$ with $\lambda_j \circ v = \lambda'_j$ for every index $j$, and it is an isomorphism.
+
+  So there is exactly one isomorphism $L' \to L$ that commutes with the legs. There may be other isomorphisms, which do not commute with them. In sets, the product $X \times X$ of $X = \lbrace 0, 1 \rbrace$ with itself has the isomorphism $(x, y) \mapsto (y, x)$ to itself. It exchanges the legs.
+source:
+  path: library/evidence/smith-limits.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #499.'
+requires:
+- atom: cat.limits.limit
+  capability: read
+  reason: The statement is about limits.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The conclusion is that v is an isomorphism.
+relations:
+- relation: generalises
+  target: cat.products.comparison
+  reason: This is the case of a diagram with two objects and no edges.
+- relation: generalises
+  target: cat.families.comparison
+  reason: This is the case of a diagram without edges.
+- relation: generalises
+  target: cat.quotients.initial-iso
+  reason: Read in the opposite category, it is the case of the empty diagram.
+lean:
+  path: lean/Arche/Lessons/Category/FamiliarLimits.lean
+  declaration: Arche.Lessons.Category.FamiliarLimits.exchange
+  scope: >-
+    The last remark. The set of pairs from a set with two elements is a limit of the diagram with
+    this set at two indices. Exchanging the entries is an isomorphism that exchanges the legs and
+    does not commute with them. The theorem itself is certified with its two proofs.

@@ -1,0 +1,53 @@
+id: x.cat.limits.copies-and-arrows.solution
+kind: solution
+cluster: cat-limits
+status: draft
+body: |-
+  (a) Let $(V, c_j)$ be a cone over $D$. It factors through $(L, \lambda_j)$ by exactly one $u \colon V \to L$.
+
+  *There is an arrow to $L'$.* Put $v = o^{-1} \circ u$. Since $\lambda'_j = \lambda_j \circ o$,
+  $$\lambda'_j \circ v = \lambda_j \circ o \circ o^{-1} \circ u = \lambda_j \circ u = c_j .$$
+
+  *There is only one.* Let $v' \colon V \to L'$ also satisfy $\lambda'_j \circ v' = c_j$ for every $j$. Then $\lambda_j \circ (o \circ v') = c_j$ for every $j$. So $o \circ v' = u$, because $u$ is the only such arrow. Hence $v' = o^{-1} \circ u = v$.
+
+  (b) *From arrows to cones.* Send $u \colon V \to L$ to the legs $\lambda_j \circ u$. For an edge $e \colon k \to l$ of $D$ we have $D_e \circ \lambda_k \circ u = \lambda_l \circ u$, so these legs form a cone with vertex $V$.
+
+  *From cones to arrows.* Send a cone $(V, c_j)$ to the only arrow $u$ with $\lambda_j \circ u = c_j$ for every $j$.
+
+  *Round trips.* Start with a cone, take its arrow $u$ and compose with the legs. This returns $\lambda_j \circ u = c_j$. Start with an arrow $u$, and form the cone $(V, \lambda_j \circ u)$. The arrow that belongs to this cone is the only $w$ with $\lambda_j \circ w = \lambda_j \circ u$ for every $j$. Since $u$ is one, $w = u$.
+
+  (c) That $(L, \lambda_j)$ is a cone is used in the first direction: otherwise $\lambda_j \circ u$ need not be a cone. That it is a limit is used in the second direction and in the second round trip: existence gives an arrow for each cone, and uniqueness says that no two arrows give the same cone. $\blacksquare$
+
+  These are [[cat.limits.copy]] and [[cat.limits.arrows-into]]. The first theorem also has the converse of (a).
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.limits.arrows-into
+- cat.limits.copy
+solves: x.cat.limits.copies-and-arrows
+annotations:
+  provenance:
+  - 'Written by Archē for #499.'
+requires:
+- atom: cat.limits.limit
+  capability: apply
+  reason: Use existence and uniqueness of the mediating arrow.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Cancel o with its inverse.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites.
+steps:
+- id: copy
+  output: Each cone factors through L′ by exactly one arrow.
+- id: bijection
+  output: Two maps between arrows and cones undo each other.
+lean:
+  path: lean/Arche/Lessons/Category/LimitCones.lean
+  declaration: Arche.Lessons.Category.LimitCones.copiesAndArrows
+  scope: >-
+    Part (a), part (b) with both maps and both round trips, and from part (c) that all composites
+    form cones exactly when the legs do. For a diagram of any shape, the empty one included, with
+    indices, edges, objects and arrows in independent universes. The rest of (c) is commentary on
+    the proof.

@@ -1,0 +1,35 @@
+id: x.cat.diagram-size.five-queries
+kind: problem
+cluster: cat-diagram-size
+status: draft
+body: |-
+  Describe all limits of each of these diagrams in a category $C$, up to isomorphism, and prove your answer. The letters $X$, $Y$, $Z$ stand for objects of $C$, and different letters belong to different indices.
+
+  (a) Two objects $X$ and $Y$, with the identity arrows $1_X \colon X \to X$ and $1_Y \colon Y \to Y$ and no other arrows.
+
+  (b) One object $X$ and no arrows.
+
+  (c) Three objects $X$, $Y$, $Z$ and no arrows.
+
+  (d) Two objects and a single arrow $f \colon X \to Y$.
+
+  (e) A wedge $Y \xleftarrow{f} X \xrightarrow{g} Z$.
+
+  In which cases does a limit always exist? In which cases is a vertex of a limit to be found in the diagram itself?
+source:
+  path: library/evidence/smith-limits.md
+references: []
+task:
+  level: 2
+  marking: judged
+  form: explore
+annotations:
+  provenance:
+  - 'Written by Archē for #510.'
+requires:
+- atom: cat.limits.limit
+  capability: read
+  reason: The question asks for limits.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The limits are to be described up to isomorphism.

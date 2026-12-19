@@ -1,0 +1,53 @@
+id: cat.limits.unique.proof-terminal
+kind: proof
+cluster: cat-limits
+status: draft
+body: |-
+  *Idea.* Limits are terminal objects in the category of cones. So uniqueness has to be proved only once, for terminal objects.
+
+  *Step 1: translate.* By clause 2 of [[cat.limits.cone-category]], $(L, \lambda_j)$ and $(L', \lambda'_j)$ are terminal objects of $\mathrm{Cone}(D)$.
+
+  *Step 2: terminal objects are unique.* Initial objects are unique up to exactly one isomorphism, in every category ([[cat.quotients.initial-iso]]). We use this in the opposite category of $\mathrm{Cone}(D)$. Its initial objects are the terminal objects of $\mathrm{Cone}(D)$, and an isomorphism there is an isomorphism here ([[cat.duality.notions]]). So there is exactly one isomorphism $v$ from $(L', \lambda'_j)$ to $(L, \lambda_j)$ in $\mathrm{Cone}(D)$. Since $(L, \lambda_j)$ is terminal, $v$ is even the only arrow between them.
+
+  *Step 3: translate back.* An arrow of $\mathrm{Cone}(D)$ from $(L', \lambda'_j)$ to $(L, \lambda_j)$ is an arrow $v \colon L' \to L$ of $C$ with $\lambda_j \circ v = \lambda'_j$ for every $j$. So there is exactly one such arrow. By clause 3 of [[cat.limits.cone-category]] it is an isomorphism of $C$. $\blacksquare$
+
+  *Compared with the direct proof.* Nothing is saved in substance. The self-maps and the round trips are now in the proof for terminal objects. The gain is that they are done once, and that step 3 says exactly what remains to be checked for each new kind of construction.
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.duality.notions
+- cat.limits.cone-category
+- cat.quotients.initial-iso
+proves: cat.limits.unique
+annotations:
+  provenance:
+  - 'Written by Archē for #499.'
+requires:
+- atom: cat.limits.cone-category
+  capability: apply
+  reason: Limits are terminal cones, and an isomorphism of cones is an isomorphism of C.
+- atom: cat.quotients.initial-iso
+  capability: apply
+  reason: Uniqueness of initial objects, in the opposite category.
+- atom: cat.duality.notions
+  capability: apply
+  reason: Terminal objects are initial in the opposite category, and isomorphisms stay isomorphisms.
+steps:
+- id: terminal
+  output: Both limits are terminal cones.
+- id: unique
+  output: There is exactly one isomorphism of cones between them.
+  after:
+  - terminal
+- id: back
+  output: It is an isomorphism of C, and the only arrow that commutes with the legs.
+  after:
+  - unique
+lean:
+  path: lean/Arche/Lessons/Category/LimitCones.lean
+  declaration: Arche.Lessons.Category.LimitCones.uniqueTerminal
+  scope: >-
+    The whole statement by the second route. For a diagram of any shape, the empty one included,
+    with indices, edges, objects and arrows in independent universes. Step 1 uses clause 2 and step
+    3 uses clause 3 of coneCategoryLaws. Step 2 is terminalIso, which reads the certified uniqueness
+    of initial objects in the opposite category.

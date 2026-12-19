@@ -1,0 +1,338 @@
+{
+  "edition": "RG",
+  "chapter": "4",
+  "expected": {
+    "results": [],
+    "examples": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "RG.n4.pentagon",
+      "kind": "example",
+      "pdf": [
+        84,
+        84
+      ],
+      "about": "The symmetries of a regular pentagon are the products of one reflection and one rotation through 72 degrees, and they form a dihedral group.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dn-normal-form",
+        "grp.zoo.dn-order",
+        "grp.zoo.pair-pentagon-and-hexagon"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "The book writes $D_{10}$ for our $D_5$."
+    },
+    {
+      "id": "RG.n4.topological-group",
+      "kind": "definition",
+      "pdf": [
+        84,
+        84
+      ],
+      "about": "A topological group: a group whose operations are continuous.",
+      "status": "exact",
+      "atoms": [
+        "cat.internal.top"
+      ]
+    },
+    {
+      "id": "RG.n4.euclidean-topological-group",
+      "kind": "example",
+      "pdf": [
+        84,
+        85
+      ],
+      "about": "$\\mathbb{R}$, and more generally $\\mathbb{R}^n$, is a topological group under addition.",
+      "status": "partial",
+      "atoms": [
+        "top.family.line",
+        "cat.internal.top"
+      ],
+      "gap": "We quote that addition on $\\mathbb{R}$ is continuous. The conclusion that $\\mathbb{R}$ is a topological group is not stated, and $\\mathbb{R}^n$ is absent.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "RG.n4.general-linear-topological-group",
+      "kind": "example",
+      "pdf": [
+        85,
+        85
+      ],
+      "about": "$GL_n(\\mathbb{R})$ is a topological group as a subspace of the $n \\times n$ matrices.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "No atom treats the topology of a matrix group.",
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "fault": "false",
+        "note": "The printed operation is addition. $GL_n(\\mathbb{R})$ is not closed under addition, since $I + (-I) = 0$. The operation should be multiplication."
+      }
+    },
+    {
+      "id": "RG.n4.homotopy",
+      "kind": "definition",
+      "pdf": [
+        85,
+        85
+      ],
+      "about": "Homotopy of closed curves with a fixed base point, and homotopy classes.",
+      "status": "exact",
+      "atoms": [
+        "top.loops.paths"
+      ]
+    },
+    {
+      "id": "RG.n4.fundamental-group",
+      "kind": "argument",
+      "pdf": [
+        85,
+        86
+      ],
+      "about": "The product of homotopy classes of loops is well defined, and the classes form the fundamental group.",
+      "status": "exact",
+      "atoms": [
+        "top.loops.paths",
+        "grp.free.eg-fundamental-groups-stated-without-proof"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n4.fundamental-group-examples",
+      "kind": "example",
+      "pdf": [
+        86,
+        86
+      ],
+      "about": "The fundamental group is $\\mathbb{Z}$ for a region with one hole, free on two generators for two holes, and $\\mathbb{Z} \\times \\mathbb{Z}$ for the torus.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.eg-fundamental-groups-stated-without-proof",
+        "top.gear.winding"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "Our first atom also states these without proof. The second gives the circle."
+    },
+    {
+      "id": "RG.n4.binary-code",
+      "kind": "definition",
+      "pdf": [
+        86,
+        86
+      ],
+      "about": "A binary code of length $n$ and its codewords.",
+      "status": "exact",
+      "atoms": [
+        "grp.pgroups.linear-code"
+      ],
+      "note": "We ask for at least two codewords."
+    },
+    {
+      "id": "RG.n4.hamming-distance",
+      "kind": "definition",
+      "pdf": [
+        87,
+        87
+      ],
+      "about": "The Hamming distance between two binary words: the number of positions where they differ.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.binary-words-hamming-weight"
+      ]
+    },
+    {
+      "id": "RG.n4.hamming-metric",
+      "kind": "argument",
+      "pdf": [
+        87,
+        87
+      ],
+      "about": "The Hamming distance is a metric: it is zero for equal words, symmetric, and satisfies the triangle inequality.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.binary-words-hamming-weight"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n4.nearest-neighbour",
+      "kind": "definition",
+      "pdf": [
+        87,
+        87
+      ],
+      "about": "Nearest neighbour decoding: replace a received word by a codeword at least Hamming distance from it.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "We state a decoding rule only for the Hamming codes, through the syndrome."
+    },
+    {
+      "id": "RG.n4.maximum-likelihood",
+      "kind": "argument",
+      "pdf": [
+        87,
+        87
+      ],
+      "about": "If errors in the letters are independent and rare, a nearest codeword is the one most likely to have been sent.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "No atom gives a probability model for transmission errors.",
+      "proof": {
+        "compare": "not-held"
+      },
+      "print": {
+        "where": "proof",
+        "fault": "misprint",
+        "note": "With $p = 0.001$ the product $p^2$ is $0.000001$, not $0.00001$. The sentence on independence lacks the word \"not\"."
+      }
+    },
+    {
+      "id": "RG.n4.minimum-distance",
+      "kind": "definition",
+      "pdf": [
+        87,
+        88
+      ],
+      "about": "The minimum distance of a code, taken over pairs of different codewords.",
+      "status": "exact",
+      "atoms": [
+        "grp.pgroups.linear-code"
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "The displayed formula lets the two codewords be equal, which would always give $0$. The text above it says distinct.",
+        "corrected": [
+          "grp.pgroups.linear-code"
+        ]
+      }
+    },
+    {
+      "id": "RG.n4.unique-codeword",
+      "kind": "argument",
+      "pdf": [
+        88,
+        88
+      ],
+      "about": "In a code of minimum distance $\\delta$, at most one codeword is at distance less than $\\delta/2$ from a given word.",
+      "status": "partial",
+      "atoms": [
+        "x.grp.pgroups.elementary-abelian.17"
+      ],
+      "gap": "We prove this for the Hamming codes, where $\\delta = 3$, and not for an arbitrary code.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "x.grp.pgroups.elementary-abelian.17.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.n4.correct-or-detect",
+      "kind": "argument",
+      "pdf": [
+        88,
+        88
+      ],
+      "about": "A code of minimum distance 3 can be used to correct one error or to detect two, but not both at once.",
+      "status": "partial",
+      "atoms": [
+        "x.grp.pgroups.elementary-abelian.18",
+        "grp.pgroups.false-hamming-corrects-two-errors"
+      ],
+      "gap": "We have each part for the Hamming code $H_3$, and no statement for an arbitrary code of distance 3.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "x.grp.pgroups.elementary-abelian.18.solution",
+          "grp.pgroups.false-hamming-corrects-two-errors.witness"
+        ]
+      }
+    },
+    {
+      "id": "RG.n4.linear-code",
+      "kind": "definition",
+      "pdf": [
+        88,
+        88
+      ],
+      "about": "A binary linear code: a subgroup of $\\mathbb{Z}_2^n$, which is the same as a subspace.",
+      "status": "exact",
+      "atoms": [
+        "grp.pgroups.linear-code",
+        "grp.pgroups.binary-code-closed-under-addition"
+      ],
+      "record": "RG.p084-090.codes"
+    },
+    {
+      "id": "RG.n4.hamming-parameters",
+      "kind": "argument",
+      "pdf": [
+        88,
+        89
+      ],
+      "about": "The Hamming code $H_r$ has length $2^r - 1$, $2^{2^r - r - 1}$ codewords and minimum distance 3.",
+      "status": "exact",
+      "atoms": [
+        "grp.pgroups.hamming-code"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "For $r = 1$ the code has a single word, so it has no minimum distance. The claim needs $r \\ge 2$.",
+        "corrected": [
+          "grp.pgroups.hamming-code"
+        ]
+      },
+      "record": "RG.p084-090.codes"
+    },
+    {
+      "id": "RG.n4.hamming-decoding",
+      "kind": "example",
+      "pdf": [
+        89,
+        89
+      ],
+      "about": "The codeword $1101001$ of $H_3$ arrives with its third letter wrong, and the syndrome $011$ names position 3.",
+      "status": "exact",
+      "atoms": [
+        "grp.pgroups.eg-hamming-decode-1101001",
+        "grp.pgroups.eg-hamming-code-h3"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.pgroups.eg-hamming-decode-1101001"
+        ]
+      },
+      "record": "RG.p084-090.codes"
+    },
+    {
+      "id": "RG.n4.diffie-hellman",
+      "kind": "definition",
+      "pdf": [
+        89,
+        90
+      ],
+      "about": "The Diffie-Hellman key agreement: from $a^i$ and $a^j$ in the cyclic group $\\mathbb{Z}_p^*$, each party computes the shared key $a^{ij}$.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "No atom describes a key agreement. We have only the facts it uses: the law $(a^i)^j = a^{ij}$ and that $\\mathbb{Z}_p^*$ is cyclic."
+    }
+  ]
+}

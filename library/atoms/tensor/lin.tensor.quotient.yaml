@@ -7,7 +7,7 @@ body: |-
 
   Let $U$ and $V$ be vector spaces over a field $K$. Let $\mathcal F$ be the vector space of formal linear combinations
   $$r_1 (u_1, v_1) + \cdots + r_n (u_n, v_n), \qquad n \ge 0,\ r_i \in K,\ (u_i, v_i) \in U \times V,$$
-  in which the pairs themselves form a basis. A pair is here only a label. So $(u, v) + (u', v)$ and $(u + u', v)$ are different vectors of $\mathcal F$, and $(0, 0)$ is a basis vector, not zero.
+  in which the pairs themselves form a basis. A pair is here only a label. Its entries are not added or scaled, and even $(0, 0)$ is a basis vector, not the zero vector.
 
   Let $S$ be the subspace of $\mathcal F$ spanned by all vectors of the two forms
   $$(au + bu', v) - a(u, v) - b(u', v), \qquad (u, av + bv') - a(u, v) - b(u, v')$$
@@ -52,3 +52,9 @@ relations:
   target: mod.tor.tensor
   reason: That tensor product over ℤ is also given by generators a ⊗ x and the bilinearity relations. Here the
     scalars form a field and act on both factors from the same side.
+lean:
+  path: lean/Arche/Lessons/Linear/Tensor.lean
+  declaration: Arche.Lessons.Linear.Tensor.tmul_bilinear
+  scope: The last paragraph only, that (u, v) ↦ u ⊗ v is bilinear, because each vector that spans S is zero in the
+    quotient. The same file defines relations, Tensor and tmul, which are the two families of vectors, the quotient
+    and the elementary tensor. Mathlib's TensorProduct is not used.

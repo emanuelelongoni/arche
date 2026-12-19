@@ -53,3 +53,24 @@ is ordinary. Our theorem names a condition: each polygon is closed by a new
 directed route beside a directed path that is already there. The witness shows
 that the plane alone is not enough. We do not decide which drawings in the
 plane can be built in this way.
+
+## Subcategories, products and quotients
+
+Ticket #483, units `S.d21`, `S.n7.1.subcategory-examples`,
+`S.n7.1.grp-not-in-set`, `S.d23`, `S.d24.1`, `S.d24.2`, `S.n7.1.htop` and
+`S.n7.1.monoid-quotient`.
+
+* [Subcategories](../atoms/cat-build/cat.build.subcategory.yaml), full and wide, for Definition 21 on page 75. They are [categories](../atoms/cat-build/cat.build.subcategory-laws.yaml), with a [proof](../atoms/cat-build/cat.build.subcategory-laws.proof.yaml), and there are [examples](../atoms/cat-build/cat.build.subcategory-examples.yaml)
+* [Groups are not their sets of elements](../atoms/cat-build/cat.build.groups-in-sets.yaml), with a [witness](../atoms/cat-build/cat.build.groups-in-sets.witness.yaml), for page 76
+* [The product of two categories](../atoms/cat-build/cat.build.product.yaml), with a [proof](../atoms/cat-build/cat.build.product.proof.yaml), for Definition 23 on pages 76–77
+* [Congruences](../atoms/cat-build/cat.build.congruence.yaml) and the [quotient category](../atoms/cat-build/cat.build.quotient.yaml), with a [proof](../atoms/cat-build/cat.build.quotient.proof.yaml), for Definition 24 on page 77
+* [The homotopy category](../atoms/cat-build/cat.build.homotopy.yaml), with a [proof](../atoms/cat-build/cat.build.homotopy.proof.yaml), for page 77
+* [Two ways to the quotient of a monoid](../atoms/cat-build/cat.build.monoid-quotient.yaml), with a [proof](../atoms/cat-build/cat.build.monoid-quotient.proof.yaml), and the [problem](../atoms/cat-build/x.cat.build.monoid-quotient.yaml) for the challenge on page 77
+
+Definition 24 assigns a source and a target to each class, but it does not say
+how classes are composed or what the identities are. Our statement gives both
+rules and shows that they do not depend on the chosen arrows. The checks that
+the book calls trivial or immediate are written out. On page 76 the book codes
+a group as a triple and observes that a homomorphism is no function between the
+triples. We add two groups on one set, which answers the reader who would
+rather take a group as its set of elements.

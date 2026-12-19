@@ -1,0 +1,40 @@
+id: cat.build.subcategory-examples
+kind: example
+cluster: cat-build
+status: draft
+body: |-
+  **Example (dropping objects, dropping arrows).** A subcategory can lose objects, arrows or both.
+
+  *Fewer objects, all arrows between them.* By part 3 of [[cat.build.subcategory-laws]], any choice of objects gives a full subcategory. So the finite sets, with all functions between them, are a full subcategory of $\mathbf{Set}$. The sets $\lbrace 0, 1, \dots, n - 1 \rbrace$ for natural numbers $n$ are a full subcategory of the finite sets. The abelian groups, with all homomorphisms between them, are a full subcategory of the category of groups.
+
+  *All objects, fewer arrows.*
+
+  - All sets with the *injective* functions. Identity functions are injective, and a composite of injective functions is injective. So this is a wide subcategory of $\mathbf{Set}$. It is not full, because the function $\lbrace 0, 1 \rbrace \to \lbrace 0 \rbrace$ is missing.
+  - All sets with all functions, inside the category of sets and *partial* functions. A partial function from $X$ to $Y$ is a function from a subset of $X$ to $Y$. The composite $g \circ f$ is defined at $x$ when $f(x)$ is defined and $g$ is defined at $f(x)$. Sets and partial functions form a category: both bracketings of $h$, $g$ and $f$ are defined at the same $x$, with the value $h(g(f(x)))$, and the identity functions are identities here too. A function $X \to Y$ is a partial function that is defined on all of $X$. Identity functions and composites of functions are functions, so $\mathbf{Set}$ is a wide subcategory. It is not full, because the partial function from $\lbrace 0 \rbrace$ to $\lbrace 0 \rbrace$ that is defined nowhere is missing.
+  - All objects of any category with only their identity arrows. This is full only if the category has no other arrows.
+
+  *Not a subcategory.* Read the monoid $(\mathbb{N}, +, 0)$ as a category with one object ([[cat.group.monoid]]). Choose the object and the arrows $0$ and $1$. The identity arrow $0$ is there, but the composite $1 + 1 = 2$ is not, so condition (iii) fails. The even numbers do give a subcategory, since $0$ is even and sums of even numbers are even.
+source:
+  path: library/evidence/smith-build.md
+references:
+- cat.build.subcategory-laws
+- cat.group.monoid
+- cat.size.dots
+- grp.order.eg-partial-functions
+annotations:
+  provenance:
+  - 'Written by Archē for #483.'
+requires:
+- atom: cat.build.subcategory
+  capability: apply
+  reason: Check the three conditions and decide whether a choice is full or wide.
+- atom: cat.build.subcategory-laws
+  capability: apply
+  reason: A choice of objects alone gives a full subcategory, and identities alone give a wide one.
+- atom: cat.group.monoid
+  capability: apply
+  reason: Read addition of natural numbers as composition.
+relations:
+- relation: example-of
+  target: cat.build.subcategory
+  reason: Full subcategories, wide ones, and a choice that is not closed under composition.

@@ -1,0 +1,72 @@
+id: cat.build.homotopy.proof
+kind: proof
+cluster: cat-build
+status: draft
+body: |-
+  *Idea.* A homotopy is a film that deforms one map into another. We can let a film stand still, run it backwards, or show two films one after the other at double speed. Composing with a map changes every picture of the film in the same way.
+
+  Let $I = [0, 1]$. A map into a product is continuous when both of its coordinates are ([[top.limits.quoted-product]]).
+
+  *Step 1: stand still.* For continuous $p : X \to Y$ the map $H(x, t) = p(x)$ is continuous, as the projection $X \times I \to X$ followed by $p$. So $p \simeq p$.
+
+  *Step 2: run backwards.* Let $H$ be a homotopy from $p$ to $q$. The map $(x, t) \mapsto (x, 1 - t)$ is continuous, so $(x, t) \mapsto H(x, 1 - t)$ is too. It is $q$ at $t = 0$ and $p$ at $t = 1$. So $q \simeq p$.
+
+  *Step 3: one film after the other.* This is the decisive step, because continuity at the change of films has to be proved. Let $H$ be a homotopy from $p$ to $q$ and $K$ one from $q$ to $r$. Put
+  $$a(x, t) = H(x, \min(2t, 1)), \qquad b(x, t) = K(x, \max(2t - 1, 0)), \qquad L(x, t) = \begin{cases} a(x, t) & t \le \tfrac12, \\ b(x, t) & t \ge \tfrac12. \end{cases}$$
+  At $t = \tfrac12$ both lines give $q(x)$, since $H(x, 1) = q(x) = K(x, 0)$. So $L$ is well defined. It is $p$ at $t = 0$ and $r$ at $t = 1$.
+
+  The maps $a$ and $b$ are continuous on all of $X \times I$. The parts $P = X \times [0, \tfrac12]$ and $R = X \times [\tfrac12, 1]$ are closed in $X \times I$, because their complements are inverse images, under the projection to $I$, of the open subsets $(\tfrac12, 1]$ and $[0, \tfrac12)$. For a closed set $F \subseteq Y$,
+  $$L^{-1}(F) = \bigl(a^{-1}(F) \cap P\bigr) \cup \bigl(b^{-1}(F) \cap R\bigr).$$
+  Both $a^{-1}(F)$ and $b^{-1}(F)$ are closed, because $a$ and $b$ are continuous. Intersections and unions of two closed sets are closed, since their complements are unions and intersections of two open sets. So the right side is closed. By the closed-set criterion ([[top.limits.closed-test]]) $L$ is continuous. Hence $p \simeq r$, and part 1 is proved.
+
+  *Step 4: compose.* Let $H$ be a homotopy from $p$ to $q$. The map $(w, t) \mapsto H(h(w), t)$ is continuous, since $(w, t) \mapsto (h(w), t)$ is. It is $p \circ h$ at $t = 0$ and $q \circ h$ at $t = 1$. The map $j \circ H$ is continuous, and it is $j \circ p$ at $t = 0$ and $j \circ q$ at $t = 1$. This is part 2.
+
+  *Step 5: the quotient.* The relation $\simeq$ is defined only between maps with the same source and target. With parts 1 and 2 it is a congruence, so [[cat.build.quotient]] applies. $\blacksquare$
+
+  *Where the hypotheses enter.* Step 3 uses that the two parts are closed and that there are only finitely many of them. The spaces are arbitrary. If $X$ is empty, there is one map $X \to Y$, and all claims are clear.
+source:
+  path: library/evidence/smith-build.md
+proves: cat.build.homotopy
+references:
+- cat.build.quotient
+- top.limits.closed-test
+- top.limits.quoted-product
+annotations:
+  provenance:
+  - 'Written by Archē for #483.'
+requires:
+- atom: top.homotopy.equivalence
+  capability: apply
+  reason: Build and use homotopies between two maps.
+- atom: top.limits.quoted-product
+  capability: apply
+  reason: Show that changes of the point or of the time are continuous.
+- atom: top.limits.closed-test
+  capability: apply
+  reason: Prove that the joined homotopy is continuous.
+- atom: top.sep.closed-set
+  capability: apply
+  reason: Pass to complements to see that the two halves of the cylinder are closed, and so are unions and intersections
+    of two closed sets.
+- atom: cat.build.congruence
+  capability: apply
+  reason: Collect the conditions in step 5.
+- atom: cat.build.quotient
+  capability: apply
+  reason: Form the quotient category.
+steps:
+- id: reflexive
+  output: A constant film shows p ≃ p.
+- id: symmetric
+  output: The reversed film shows q ≃ p.
+- id: transitive
+  output: Two films at double speed join to a continuous film, because the two halves of the cylinder are closed.
+- id: compose
+  output: A homotopy can be composed with a map on either side.
+- id: quotient
+  output: Homotopy is a congruence, so the quotient category exists.
+  after:
+  - reflexive
+  - symmetric
+  - transitive
+  - compose

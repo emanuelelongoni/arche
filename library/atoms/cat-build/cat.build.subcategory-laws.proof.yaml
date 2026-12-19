@@ -1,0 +1,52 @@
+id: cat.build.subcategory-laws.proof
+kind: proof
+cluster: cat-build
+status: draft
+body: |-
+  *Idea.* An axiom of a category is an equation between composites. The equations hold in $\mathcal{C}$, so they hold for the chosen arrows. What can be missing after a choice is only an identity or a composite, and the definition asks for exactly these.
+
+  *Step 1: the data.* By (i) each chosen arrow has its ends among the chosen objects. By (ii) each chosen object has its identity arrow. By (iii) two chosen arrows with matching ends have a chosen composite. Its ends are chosen too, because they are ends of the two arrows.
+
+  *Step 2: the laws.* Let $f : A \to B$, $g : B \to D$ and $h : D \to E$ be chosen. Then $h \circ (g \circ f) = (h \circ g) \circ f$ and $f \circ 1_A = f = 1_B \circ f$, because composites and identities are formed in $\mathcal{C}$, where these equations hold. This is part 1.
+
+  *Step 3: the inclusion.* It sends $1_A$ to $1_A$ and $g \circ f$ to $g \circ f$. The identities and composites of $\mathcal{S}$ are by definition those of $\mathcal{C}$, so it is a functor. This is part 2.
+
+  *Step 4: full subcategories.* Take all arrows of $\mathcal{C}$ between the chosen objects. Condition (i) holds by this choice. The identity of a chosen object $A$ goes from $A$ to $A$, so it is taken. If $f : A \to B$ and $g : B \to D$ are taken, then $g \circ f$ goes from the chosen object $A$ to the chosen object $D$, so it is taken. The result is full by construction. In a full subcategory with these objects, the arrows have to be all arrows between them, so there is no other. This is part 3.
+
+  *Step 5: identities only.* Conditions (i) and (ii) are clear. Two identity arrows with matching ends belong to the same object, and $1_A \circ 1_A = 1_A$. So (iii) holds. This is part 4. $\blacksquare$
+source:
+  path: library/evidence/smith-build.md
+proves: cat.build.subcategory-laws
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #483.'
+requires:
+- atom: cat.build.subcategory
+  capability: apply
+  reason: Use and check conditions (i), (ii) and (iii).
+- atom: cat.products.arrows
+  capability: apply
+  reason: The equations hold in the larger category.
+- atom: cat.forget.functor
+  capability: apply
+  reason: Check that the inclusion keeps identities and composites.
+steps:
+- id: data
+  output: The choice contains the ends, identities and composites that a category needs.
+- id: laws
+  output: The category laws are inherited.
+  after:
+  - data
+- id: inclusion
+  output: The inclusion keeps identities and composites.
+  after:
+  - laws
+- id: full
+  output: All arrows between chosen objects satisfy the conditions, and fullness leaves no other choice.
+  after:
+  - data
+- id: discrete
+  output: Identity arrows are closed under composition.
+  after:
+  - data

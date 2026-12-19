@@ -1,0 +1,66 @@
+id: cat.build.monoid-quotient.proof
+kind: proof
+cluster: cat-build
+status: draft
+body: |-
+  *Idea.* Both constructions do the same thing to the elements of $M$: they put related elements in one class and multiply classes through representatives. We only have to read off the data on both sides.
+
+  *Step 1: the two kinds of congruence.* In $\mathcal{C}(M)$ all arrows go from $\bullet$ to $\bullet$. So condition (i) of [[cat.build.congruence]] holds for every relation, and condition (ii) says: if $a \sim b$, then $a \ast c \sim b \ast c$ and $c \ast a \sim c \ast b$ for all $c \in M$. This is condition (c) of [[grp.order.well-defined-operation]], which is equivalent to $\sim$ being a congruence on $M$. This is part 1.
+
+  *Step 2: quotient the category.* The category $\mathcal{C}(M)/{\sim}$ has the object $\bullet$. Its arrows are the classes $[a]$ with $a \in M$, its identity arrow is $[1_\bullet] = [e]$, and
+  $$[a] \circ [b] = [a \circ b] = [a \ast b].$$
+
+  *Step 3: quotient the monoid.* The elements of $M/{\sim}$ are the classes $[a]$. Its operation is $[a][b] = [a \ast b]$ and its identity element is $[e]$. So $\mathcal{C}(M/{\sim})$ has the object $\bullet$, the arrows $[a]$, the identity arrow $[e]$ and the composites $[a] \circ [b] = [a \ast b]$.
+
+  *Step 4: compare.* The four data in steps 2 and 3 agree, so the two categories are the same. This is part 2. If the second category has the object $\star$ instead, the assignment in part 3 keeps the identity arrow and all composites, so it is a functor. Sending $\star$ to $\bullet$ and each $[a]$ to itself is a functor in the other direction, and the two undo each other. This is part 3.
+
+  *Step 5: groups.* For a normal subgroup $N$ the relation $a^{-1} b \in N$ is a congruence on $G$, and the quotient monoid is the group $G/N$, by [[grp.order.congruence-on-group]]. $\blacksquare$
+source:
+  path: library/evidence/smith-build.md
+proves: cat.build.monoid-quotient
+references:
+- cat.build.congruence
+- grp.order.congruence-on-group
+- grp.order.well-defined-operation
+annotations:
+  provenance:
+  - 'Written by Archē for #483.'
+requires:
+- atom: cat.group.monoid
+  capability: apply
+  reason: Write out the category of M and that of the quotient monoid.
+- atom: cat.build.congruence
+  capability: apply
+  reason: Read the two conditions when there is only one object.
+- atom: grp.order.well-defined-operation
+  capability: apply
+  reason: Conditions (b) and (c) are equivalent, and the identity element passes to the classes.
+- atom: cat.build.quotient
+  capability: apply
+  reason: Read off the arrows, identity and composites of the quotient category.
+- atom: cat.forget.functor
+  capability: apply
+  reason: Check the functors in step 4.
+- atom: grp.order.congruence-on-group
+  capability: apply
+  reason: For a normal subgroup the relation is a congruence, with quotient G/N.
+steps:
+- id: congruences
+  output: With one object, both notions of congruence are the same condition.
+- id: category-first
+  output: The data of the quotient of the category.
+  after:
+  - congruences
+- id: monoid-first
+  output: The data of the category of the quotient monoid.
+  after:
+  - congruences
+- id: compare
+  output: The data agree, up to the name of the object.
+  after:
+  - category-first
+  - monoid-first
+- id: groups
+  output: A normal subgroup gives such a congruence.
+  after:
+  - compare

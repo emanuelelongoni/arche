@@ -1,0 +1,36 @@
+id: cat.build.product.proof
+kind: proof
+cluster: cat-build
+status: draft
+body: |-
+  *Idea.* Two pairs are equal when they agree in both places. So each axiom splits into two equations, one in $\mathcal{C}$ and one in $\mathcal{D}$.
+
+  *Step 1: the ends match.* Let $(f, g) : (C, D) \to (C', D')$ and $(f', g') : (C', D') \to (C'', D'')$. The arrows $f$ and $f'$ meet at $C'$, and $g$ and $g'$ meet at $D'$. So both composites exist, and $(f' \circ f, g' \circ g)$ goes from $(C, D)$ to $(C'', D'')$. The pair $(1_C, 1_D)$ goes from $(C, D)$ to itself.
+
+  *Step 2: associativity.* For a third arrow $(f'', g'')$ out of $(C'', D'')$, both bracketings are computed place by place:
+  $$\bigl(f'' \circ (f' \circ f),\ g'' \circ (g' \circ g)\bigr) = \bigl((f'' \circ f') \circ f,\ (g'' \circ g') \circ g\bigr).$$
+  The first places agree by the associative law of $\mathcal{C}$ and the second places by that of $\mathcal{D}$.
+
+  *Step 3: identities.* $(f, g) \circ (1_C, 1_D) = (f \circ 1_C, g \circ 1_D) = (f, g)$, and $(1_{C'}, 1_{D'}) \circ (f, g) = (f, g)$ in the same way. $\blacksquare$
+source:
+  path: library/evidence/smith-build.md
+proves: cat.build.product
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #483.'
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use the axioms of both categories, one in each place.
+steps:
+- id: ends
+  output: Composites and identities of pairs have the right ends.
+- id: associative
+  output: The associative law holds in each place.
+  after:
+  - ends
+- id: identities
+  output: The identity laws hold in each place.
+  after:
+  - ends

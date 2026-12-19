@@ -30,8 +30,28 @@
         "rows"
       ]
     },
-    "B.p005-008.inverse-images": {
+    "B.p001-004.closed": {
       "order": 2,
+      "role": "passage",
+      "section": "0.1",
+      "label": "Paragraph after Definition 0.1, meaning of closed",
+      "pdf": [
+        4,
+        4
+      ],
+      "printed": [
+        2,
+        2
+      ],
+      "y": 98.4,
+      "summary": "A subset is closed if and only if its complement is open. This is the only fact about closed sets used in the criterion for continuity.",
+      "parts": [
+        "closed-test",
+        "closed-test.proof"
+      ]
+    },
+    "B.p005-008.inverse-images": {
+      "order": 3,
       "role": "passage",
       "section": "0.1",
       "label": "Definition 0.3",
@@ -44,13 +64,15 @@
         3
       ],
       "y": 303.7,
-      "summary": "Ask that each open in the target pull back to an open. Use the existing definition in top.limits.continuity.",
+      "summary": "Ask that each open in the target pull back to an open. Use the existing definition in top.limits.continuity. The closed-set form of the definition is not printed.",
       "parts": [
-        "rows"
+        "rows",
+        "closed-test",
+        "closed-test.proof"
       ]
     },
     "B.p005-008.top": {
-      "order": 3,
+      "order": 4,
       "role": "passage",
       "section": "0.2.1",
       "label": "Examples of categories, Top",
@@ -69,7 +91,7 @@
       ]
     },
     "B.p009-012.relationships": {
-      "order": 4,
+      "order": 5,
       "role": "passage",
       "section": "0.2.1",
       "label": "Maxim preceding Definition 0.6",
@@ -88,7 +110,7 @@
       ]
     },
     "B.p009-012.copy": {
-      "order": 5,
+      "order": 6,
       "role": "passage",
       "section": "0.2.1",
       "label": "Definition 0.6, pullback",
@@ -107,7 +129,7 @@
       ]
     },
     "arche.sierpinski.file": {
-      "order": 6,
+      "order": 7,
       "role": "original-practice",
       "origin": "Archē M059, survey and independent reconstruction",
       "summary": "Try restoring a lost list of open patches from the complete file of qualifying rows.",
@@ -116,7 +138,7 @@
       ]
     },
     "arche.sierpinski.restore": {
-      "order": 7,
+      "order": 8,
       "role": "independent-solution",
       "origin": "Archē M059, survey and independent reconstruction",
       "summary": "Check both round trips, recover the whole family and count the empty case. The results are in B.p022-025.sierpinski.",
@@ -125,7 +147,7 @@
       ]
     },
     "arche.sierpinski.change": {
-      "order": 8,
+      "order": 9,
       "role": "original-practice",
       "origin": "Archē M059, survey and independent reconstruction",
       "summary": "Switch the open singleton. Keep the old marking rule as a conjecture to test.",
@@ -136,7 +158,7 @@
       ]
     },
     "arche.sierpinski.repair": {
-      "order": 9,
+      "order": 10,
       "role": "independent-solution",
       "origin": "Archē M059, survey and independent reconstruction",
       "summary": "Find a continuous row whose ones fail to form an open. Change the encoder and decoder together.",
@@ -152,7 +174,7 @@
       ]
     },
     "arche.sierpinski.move": {
-      "order": 10,
+      "order": 11,
       "role": "original-practice",
       "origin": "Archē M059, survey and independent reconstruction",
       "summary": "Decide whether precomposition preserves every qualifying row exactly for continuous changes of sites.",
@@ -161,7 +183,7 @@
       ]
     },
     "arche.sierpinski.audit": {
-      "order": 11,
+      "order": 12,
       "role": "independent-solution",
       "origin": "Archē M059, survey and independent reconstruction",
       "summary": "Pull back twice or choose the row representing a given open. Catch a bad assignment using the failed open itself.",
@@ -174,7 +196,7 @@
       ]
     },
     "arche.sierpinski.column": {
-      "order": 12,
+      "order": 13,
       "role": "original-practice",
       "origin": "Archē M059, survey and independent reconstruction",
       "summary": "Change direction by reading one column at a time in a family indexed by settings.",
@@ -183,7 +205,7 @@
       ]
     },
     "arche.sierpinski.columns": {
-      "order": 13,
+      "order": 14,
       "role": "independent-solution",
       "origin": "Archē M059, survey and independent reconstruction",
       "summary": "Use the pointwise test from M064 to read a family of patches.",
@@ -191,6 +213,16 @@
         "columns",
         "columns.proof",
         "column.solution"
+      ]
+    },
+    "arche.continuity.closed-sets": {
+      "order": 15,
+      "role": "independent-solution",
+      "origin": "Archē MA083, continuity by inverse images of closed sets",
+      "summary": "Archē formulates and proves the closed-set criterion from the two printed definitions. Step 1 proves that inverse images commute with complements, from the definition of an inverse image. Step 2 applies continuity to the complement of a closed set and rewrites by step 1. Step 3 applies the test to the complement of an open set and rewrites by step 1 again. A search of the whole supplied copy found neither the criterion nor the law for complements, so there is no printed argument to compare.",
+      "parts": [
+        "closed-test",
+        "closed-test.proof"
       ]
     }
   },
@@ -219,7 +251,9 @@
     "columns": "top.sierpinski.columns",
     "columns.proof": "top.sierpinski.columns.proof",
     "column": "x.top.sierpinski.column",
-    "column.solution": "x.top.sierpinski.column.solution"
+    "column.solution": "x.top.sierpinski.column.solution",
+    "closed-test": "top.limits.closed-test",
+    "closed-test.proof": "top.limits.closed-test.proof"
   },
   "gaps": {
     "book": "The topology, closed sets and continuity are read through top.limits.continuity and top.sep.closed-set. The general category arguments, remaining passages and B.x0.1–6 are separate demands.",

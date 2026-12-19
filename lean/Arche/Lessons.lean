@@ -191,6 +191,7 @@ import Arche.Lessons.Rings.IdealChains
 import Arche.Lessons.Topology.ClosedTest
 import Arche.Lessons.Topology.KernelPair
 import Arche.Lessons.Topology.KernelPairUnderlying
+import Arche.Lessons.Topology.MissingDistance
 import Arche.Lessons.TopologyTests
 import Arche.Lessons.Attachment
 import Arche.Lessons.Loops

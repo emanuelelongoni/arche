@@ -11,7 +11,7 @@ Ticket #485. Cluster [cat-slices](../clusters/cat-slices.json).
 
 | Unit | PDF | Atoms |
 |---|---|---|
-| `S.d27.provisional`, `S.n7.3.snag` | 81–82 | [The first attempt, with bare arrows](../atoms/cat-slices/cat.slices.bare-triangles.yaml) and the [witness](../atoms/cat-slices/cat.slices.bare-triangles.witness.yaml) |
+| `S.d27.provisional`, `S.n7.3.snag` | 81–82 | [The first attempt, with bare arrows](../atoms/cat-slices/cat.slices.bare-triangles.yaml) and the [witness](../atoms/cat-slices/cat.slices.bare-triangles.witness.yaml), and part (d) of the [problem](../atoms/cat-slices/x.cat.slices.composites.yaml) |
 | `S.n7.3.adjust`, `S.n7.3.coslice` | 82 | [Slices and coslices are categories](../atoms/cat-slices/cat.slices.slice-laws.yaml), the [proof](../atoms/cat-slices/cat.slices.slice-laws.proof.yaml), and parts (a) and (b) of the [problem](../atoms/cat-slices/x.cat.slices.composites.yaml) |
 | `S.n7.3.coloured` | 80 | [Coloured sets](../atoms/cat-slices/cat.slices.coloured.yaml) |
 | `S.n7.3.pointed` | 80 | [Pointed sets and pointed spaces](../atoms/cat-slices/cat.slices.pointed.yaml) and the [proof](../atoms/cat-slices/cat.slices.pointed.proof.yaml) |
@@ -77,7 +77,7 @@ Where our argument differs from the book:
   if X has at most one member. Our statement gives the exact condition, in any category.
 * For sets with at most two members the book says that a product of two
   two-member sets needs four members. This has to be shown for every object of
-  the small category, not only for the set of pairs. We count the arrows from
+  that category, not only for the set of pairs. We count the arrows from
   a one-element set.
 * For preorders the book says that some pairs have no greatest lower bound and
   gives no example. We give one with two lower bounds and no greatest one.

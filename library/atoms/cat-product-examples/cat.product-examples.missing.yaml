@@ -3,7 +3,7 @@ kind: example
 cluster: cat-product-examples
 status: draft
 body: |-
-  Two small categories in which some pair of objects has no product. Each shows another way to fail.
+  Two categories in which some pair of objects has no product. Each shows another way to fail.
 
   *A partial order.* Let $P = \lbrace a, b, c, d \rbrace$ with $a \le c$, $a \le d$, $b \le c$, $b \le d$ and $x \le x$ for every $x$, and with no other comparisons. This is a partial order. By [[cat.product-examples.preorder]] a product of two objects is a greatest lower bound.
 
@@ -44,8 +44,8 @@ lean:
   path: lean/Arche/Lessons/Category/ProductExamples.lean
   declaration: Arche.Lessons.Category.ProductExamples.missing
   scope: >-
-    Both categories. For the order on four elements the first conjunct lists the bounds, which are found by
-    enumeration. The second says that the two pairs have no product and no coproduct, and that comparable
+    Both categories. That the relation on four elements is a partial order is square_order. For it
+    the first conjunct lists the bounds, which are found by enumeration. The second says that the two pairs have no product and no coproduct, and that comparable
     elements have the smaller one as product. The last conjunct is for types with at most two elements in
     any one universe. An object with two different elements has no product with itself. The count of four
     arrows from a one-element type is no_square.

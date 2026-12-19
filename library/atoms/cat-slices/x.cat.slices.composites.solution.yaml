@@ -3,7 +3,7 @@ kind: solution
 cluster: cat-slices
 status: draft
 body: |-
-  In each part the new arrows are composed by composing their connecting arrows. What must be checked is that the required equation survives.
+  In parts (a) to (c) the new arrows are composed by composing their connecting arrows. What must be checked is that the required equation survives.
 
   (a) The identity of $f$ is $(f, 1_A, f)$, because $f \circ 1_A = f$. The composite is $(f, k \circ j, h)$. It is a triangle from $f$ to $h$, since $g \circ j = f$ and $h \circ k = g$ give
   $$h \circ (k \circ j) = (h \circ k) \circ j = g \circ j = f .$$
@@ -16,10 +16,13 @@ body: |-
   (c) Put the squares side by side, with $f$, $g$ and $h$ running downwards. The composite of $(j, k) \colon f \to g$ and $(j', k') \colon g \to h$ is $(j' \circ j, k' \circ k) \colon f \to h$. It commutes because
   $$(k' \circ k) \circ f = k' \circ (k \circ f) = k' \circ (g \circ j) = (k' \circ g) \circ j = (h \circ j') \circ j = h \circ (j' \circ j) .$$
   The middle side $g$ is used twice, once from each square, and does not occur in the result. The identity of $f$ is $(1_X, 1_Y)$, since $1_Y \circ f = f \circ 1_X$. Each law holds for the first entries and for the second entries, because it holds in $C$.
+
+  (d) The arrows $f$ and $f'$ are two different objects. The proposed rule gives both of them the identity arrow $1_A$. The identity arrow of an object has that object as its source, and in a category an arrow has only one source. So $f$ and $f'$ would be the same object, which they are not. For an example take $A = \lbrace 1 \rbrace$ and $X = \lbrace \text{red}, \text{blue} \rbrace$, with $f(1) = \text{red}$ and $f'(1) = \text{blue}$. With triangles the two identities are $(f, 1_A, f)$ and $(f', 1_A, f')$, which are different.
 source:
   path: library/evidence/smith-slices.md
 references:
 - cat.slices.arrow-laws
+- cat.slices.bare-triangles.witness
 - cat.slices.slice-laws
 solves: x.cat.slices.composites
 annotations:
@@ -28,7 +31,7 @@ annotations:
 requires:
 - atom: cat.products.arrows
   capability: apply
-  reason: Every step uses the associative law or an identity law of C.
+  reason: Parts (a) to (c) use the associative law and the identity laws of C. Part (d) uses that an arrow has one source.
 steps:
 - id: slice
   output: Connecting arrows are composed, and the composite triangle commutes over X.
@@ -36,9 +39,13 @@ steps:
   output: The same rules work under X.
 - id: squares
   output: Two squares with a common side compose to a commuting square.
+- id: bare
+  output: With bare arrows two different objects would share an identity arrow.
 lean:
   path: lean/Arche/Lessons/Category/SliceCategories.lean
   declaration: Arche.Lessons.Category.SliceCategories.composites
   scope: >-
     Parts (a), (b) and (c), for any category. Each part gives a category with the named identities and
-    composites. The written equations are Tri.comp, CoTri.comp and paste in the same file.
+    composites. The written equations are Tri.comp, CoTri.comp and paste in the same file. Part (d) is
+    certified by bare_conflict, for any category with two different arrows from A to X, by whole_identities,
+    and by bare_triangles for the example with sets, all in the same file.

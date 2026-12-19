@@ -8,14 +8,12 @@ body: |-
   *Step 1: identities.* We have $1_Y \circ f = f = f \circ 1_X$.
 
   *Step 2: pasting.* Let $k \circ f = g \circ j$ and $k' \circ g = h \circ j'$. Then
-  $$(k' \circ k) \circ f = k' \circ (g \circ j) = (k' \circ g) \circ j = (h \circ j') \circ j = h \circ (j' \circ j) .$$
-  The first equality uses the first square and the third uses the second square. The others are the associative law. This is the decisive step, and it is part 2 of [[cat.diagrams.pasting]].
+  $$(k' \circ k) \circ f = k' \circ (k \circ f) = k' \circ (g \circ j) = (k' \circ g) \circ j = (h \circ j') \circ j = h \circ (j' \circ j) .$$
+  The second equality uses the first square and the fourth uses the second square. The others are the associative law. This is the decisive step, and it is part 2 of [[cat.diagrams.pasting]].
 
   *Step 3: the laws.* The ends of the squares on both sides of each law agree. The other two entries are composed separately, $j$ with $j'$ and $k$ with $k'$. So each law for squares is the same law of $C$, used twice. For example
   $$(1_W \circ j,\ 1_Z \circ k) = (j, k) \qquad \text{for } g \colon W \to Z .$$
   $\blacksquare$
-
-  *What was not used.* Nothing is asked of $C$ beyond the laws of a category. The arrows $j$ and $k$ need not determine each other.
 source:
   path: library/evidence/smith-slices.md
 references:

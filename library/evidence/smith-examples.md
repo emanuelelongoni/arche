@@ -41,3 +41,30 @@ Where we differ from the book:
   one on which a suitable composition can be defined. That the graph does not
   settle the composition or the identities is shown here by two loops at one
   vertex. This example is ours.
+
+## Orders, entailment and algebraic structures
+
+Ticket #486.
+
+* `S.n2.9.examples`, page 39. [Several choices of arrows between the same groups](../atoms/cat-examples/cat.examples.choices-of-groups.yaml), with the [proof](../atoms/cat-examples/cat.examples.choices-of-groups.proof.yaml)
+* `S.d16`, page 60. [Preorders and monotone maps](../atoms/cat-examples/cat.examples.monotone-maps.yaml)
+* `S.c2`, page 61, and `S.c10`, page 64. [The categories of preorders and of partial orders](../atoms/cat-examples/cat.examples.orders.yaml), with the [proof](../atoms/cat-examples/cat.examples.orders.proof.yaml)
+* `S.c8` and `S.c9`, pages 63 and 64. [Rings, Boolean algebras and complete atomic Boolean algebras](../atoms/cat-examples/cat.examples.rings-and-boolean-algebras.yaml), with the [proof](../atoms/cat-examples/cat.examples.rings-and-boolean-algebras.proof.yaml)
+* `S.c12`, page 64. [Metric spaces](../atoms/cat-examples/cat.examples.metric-spaces.yaml), with the [proof](../atoms/cat-examples/cat.examples.metric-spaces.proof.yaml)
+* `S.c14`, page 64. [Sentences under entailment](../atoms/cat-examples/cat.examples.entailment.yaml), with the [proof](../atoms/cat-examples/cat.examples.entailment.proof.yaml)
+* `S.c16` and `S.c17`, page 67. [Finite sets and finite ordinals](../atoms/cat-examples/cat.examples.finite-sets.yaml)
+* `S.n5.7.concrete`. [Concrete categories](../atoms/cat-examples/cat.examples.concrete.yaml). The passage is in section 5.6(c), on page 66, and not in section 5.7
+
+Where we differ from the book:
+
+* The book uses "concrete" informally on page 66. Our definition makes the
+  underlying sets and the admissible functions part of the data. It is narrower
+  in form than Definition 111 of section 28.5, which asks only for a faithful
+  functor to the category of sets. Both admit a single preorder once suitable
+  underlying sets are chosen. The book makes this point in section 28.5 with
+  the sets of smaller elements. We use one set with one element for all objects.
+* The book does not say whether a ring homomorphism preserves 1. We say that it
+  does, and point to a map that fails only this condition.
+* For entailment the book names reflexivity and transitivity as the reason. The
+  proof here is the same, through the models of a sentence. That entailment is
+  not a partial order is our addition.

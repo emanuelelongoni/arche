@@ -1,0 +1,40 @@
+id: cat.examples.entailment.proof
+kind: proof
+cluster: cat-examples
+status: draft
+proves: cat.examples.entailment
+body: |-
+  *Idea.* Replace each sentence by the structures that make it true. Then entailment becomes inclusion.
+
+  *Step 1: entailment as inclusion.* For a sentence $X$ consider the structures in which $X$ is true, the *models* of $X$. By definition, $X \vDash Y$ says that every model of $X$ is a model of $Y$.
+
+  *Step 2: a preorder.* Every model of $X$ is a model of $X$, so $X \vDash X$. Suppose that $X \vDash Y$ and $Y \vDash Z$. A model of $X$ is a model of $Y$ by the first assumption, and then a model of $Z$ by the second. So $X \vDash Z$. This proves part 1.
+
+  *Step 3: the category.* By [[cat.order.thin]], part 1, a preorder gives a category with one arrow $a \to b$ exactly when $a$ precedes $b$. The identity arrow of $X$ is the arrow that exists because $X \vDash X$. The composite of $X \to Y$ and $Y \to Z$ is the only arrow $X \to Z$, which exists because $X \vDash Z$. This proves part 2.
+
+  *Step 4: not a partial order.* The sentence $X \wedge X$ is true in a structure exactly when $X$ is. So the two sentences have the same models, and each entails the other. They are different sentences, because the second is longer. $\blacksquare$
+
+  *What was used about $L$.* Parts 1 and 2 use only that each sentence is either true or not true in each structure.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.order.thin
+requires:
+- atom: cat.order.thin
+  capability: apply
+  reason: Step 3 applies its first part to the preorder of entailment.
+steps:
+- id: models
+  output: Entailment says that every model of the premise is a model of the conclusion.
+- id: preorder
+  after:
+  - models
+  output: Entailment is reflexive and transitive.
+- id: category
+  after:
+  - preorder
+  output: A preorder gives a category with at most one arrow between two objects.
+- id: equivalent
+  after:
+  - models
+  output: X and X ∧ X have the same models and are different sentences.

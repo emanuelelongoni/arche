@@ -1,0 +1,26 @@
+id: cat.examples.finite-sets
+kind: definition
+cluster: cat-examples
+status: draft
+body: |-
+  **Definition (finite sets, finite ordinals).** The category $\mathsf{FinSet}$ has the finite sets as objects and all functions between them as arrows. The category $\mathsf{FinOrd}$ has as objects the *finite ordinals*
+  $$0 = \varnothing, \qquad n = \lbrace 0, 1, \dots, n - 1 \rbrace \quad (n \ge 1),$$
+  one for each natural number, and all functions between them as arrows. The functions in $\mathsf{FinOrd}$ need not be increasing. The order of the numbers plays no part.
+
+  Both are concrete categories. The admissible functions are all functions between the chosen sets. So the conditions of [[cat.examples.concrete]] say only that an identity function is a function and that a composite of two functions is a function. The same holds for any other choice of sets with all the functions between them.
+
+  *Counting arrows.* In $\mathsf{FinOrd}$ there are $n^m$ arrows $m \to n$. For $m = 0$ there is exactly one, the empty function. For $n = 0$ and $m \ge 1$ there is none.
+
+  *How the two compare.* Every object of $\mathsf{FinOrd}$ is an object of $\mathsf{FinSet}$, and between two such objects the arrows are the same. Every finite set is in bijection with exactly one of the sets $0, 1, 2, \dots$, according to its number of elements. But $\lbrace 5, 7 \rbrace$ is an object of $\mathsf{FinSet}$ and not of $\mathsf{FinOrd}$.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.examples.concrete
+requires:
+- atom: cat.examples.concrete
+  capability: apply
+  reason: All functions between the chosen sets satisfy its two conditions.
+relations:
+- relation: illuminates
+  target: cat.exponentials.test
+  reason: That definition works in the category of finite sets introduced here.

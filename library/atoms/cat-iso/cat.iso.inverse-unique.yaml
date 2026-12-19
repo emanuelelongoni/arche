@@ -1,0 +1,37 @@
+id: cat.iso.inverse-unique
+kind: statement
+cluster: cat-iso
+status: draft
+body: |-
+  **Theorem (a left and a right inverse agree).** Let $f \colon A \to B$ be an arrow of a category. Suppose that $l \colon B \to A$ is a left inverse of $f$ and $r \colon B \to A$ is a right inverse, so that
+  $$l \circ f = 1_A, \qquad f \circ r = 1_B .$$
+
+  1. Then $l = r$. So $f$ has a two-sided inverse, that is, $f$ is an isomorphism.
+  2. This arrow is the only left inverse of $f$ and the only right inverse of $f$.
+
+  In particular an isomorphism $f$ has exactly one inverse. It is written $f^{-1}$.
+
+  Both hypotheses are needed. An arrow with a left inverse and no right inverse may have several left inverses, as maps of sets show ([[grp.order.false-left-inverse-unique]]).
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- grp.order.false-left-inverse-unique
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The statement uses the source and target of an arrow, identity arrows, composites and the laws
+    of a category.
+- atom: cat.cancel.section
+  capability: read
+  reason: The hypotheses say that f has a left inverse and a right inverse.
+relations:
+- relation: generalises
+  target: grp.foundations.inverse-in-a-monoid-unique
+  reason: Its first statement is this one for a category with one object.
+- relation: generalises
+  target: grp.order.one-sided-inverses
+  reason: The equality of the two one-sided inverses in its third statement is this one in the category
+    of sets.

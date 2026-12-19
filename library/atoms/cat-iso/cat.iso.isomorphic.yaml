@@ -1,0 +1,34 @@
+id: cat.iso.isomorphic
+kind: definition
+cluster: cat-iso
+status: draft
+body: |-
+  **Definition (isomorphism, isomorphic objects).** Let $C$ be a category.
+
+  - An arrow $f \colon A \to B$ is an *isomorphism* if it has an inverse, that is, an arrow $g \colon B \to A$ with $g \circ f = 1_A$ and $f \circ g = 1_B$. The inverse is unique ([[cat.iso.inverse-unique]]) and is written $f^{-1}$.
+  - Two objects $A$ and $B$ are *isomorphic in $C$*, written $A \cong B$, if there is at least one isomorphism from $A$ to $B$.
+
+  To say $A \cong B$ is to say that an isomorphism exists, not to choose one. In the category of sets, $\{0, 1\}$ and $\{a, b\}$ with $a \neq b$ are isomorphic, and there are two isomorphisms from the first to the second.
+
+  For groups this is the usual notion ([[grp.homs.isomorphic-groups]]), because a bijective homomorphism has a homomorphism as its inverse ([[cat.arrows.reversible]]).
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.iso.inverse-unique
+- grp.homs.isomorphic-groups
+- cat.arrows.reversible
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The statement uses the source and target of an arrow, identity arrows, composites and the laws
+    of a category.
+- atom: cat.iso.inverse-unique
+  capability: read
+  reason: The notation for the inverse makes sense because there is only one.
+relations:
+- relation: generalises
+  target: grp.homs.isomorphic-groups
+  reason: Isomorphic groups are the isomorphic objects of the category of groups.

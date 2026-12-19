@@ -1,0 +1,41 @@
+id: cat.iso.inverse-unique.proof
+kind: proof
+cluster: cat-iso
+status: draft
+body: |-
+  *Idea.* Put $f$ between its two one-sided inverses. The composite $l \circ f \circ r$ can be shortened from either end.
+
+  *Step 1: the two inverses agree.* By the identity laws and associativity,
+  $$r = 1_A \circ r = (l \circ f) \circ r = l \circ (f \circ r) = l \circ 1_B = l .$$
+  The middle equality is the decisive one. It moves $f$ from $l$ to $r$. So $l$ is an inverse of $f$ on both sides, and $f$ is an isomorphism.
+
+  *Step 2: there is no other one-sided inverse.* Let $l'$ be any left inverse of $f$. Step 1 holds for $l'$ and $r$, so $l' = r = l$. Let $r'$ be any right inverse. Step 1 holds for $l$ and $r'$, so $r' = l$.
+
+  *Step 3: the inverse of an isomorphism.* Let $f$ be an isomorphism. Two inverses of $f$ are in particular left inverses, and $f$ also has a right inverse. By step 2 they are equal. $\blacksquare$
+
+  *Where the hypotheses enter.* Step 1 needs one inverse on each side. With left inverses alone there would be nothing to compare them with.
+source:
+  path: library/evidence/smith-arrows.md
+references: []
+proves: cat.iso.inverse-unique
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Apply associativity once and the two identity laws.
+- atom: cat.cancel.section
+  capability: apply
+  reason: Use the two equations that define a left and a right inverse.
+steps:
+- id: agree
+  output: The composite l ∘ f ∘ r equals both r and l.
+- id: only
+  output: Any other one-sided inverse equals l by the same calculation.
+  after:
+  - agree
+- id: two-sided
+  output: An isomorphism has exactly one inverse.
+  after:
+  - only

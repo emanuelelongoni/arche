@@ -1,0 +1,31 @@
+id: x.cat.arrows.composite-homomorphism.solution
+kind: solution
+cluster: cat-arrows
+status: draft
+body: |-
+  *Idea.* Carry a product through one map at a time.
+
+  Let $a, b \in G$. The element $f(ab)$ lies in $H$, where $g$ is defined. So $g(f(ab))$ makes sense. Now
+  $$(g \circ f)(ab) = g(f(ab)) = g(f(a)\,f(b)) = g(f(a))\,g(f(b)) = (g \circ f)(a)\,(g \circ f)(b) .$$
+  The second equality is the product rule for $f$, with the product taken in $H$ on the right. The third is the product rule for $g$, applied to the two elements $f(a)$ and $f(b)$ of $H$. So $g \circ f$ is a homomorphism. $\blacksquare$
+
+  This is the proof of [[cat.arrows.composite]].
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.arrows.composite
+solves: x.cat.arrows.composite-homomorphism
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Use the product rule of f and then that of g.
+steps:
+- id: inner
+  output: The rule for f gives g(f(ab)) = g(f(a) f(b)).
+- id: outer
+  output: The rule for g gives g(f(a) f(b)) = g(f(a)) g(f(b)).
+  after:
+  - inner

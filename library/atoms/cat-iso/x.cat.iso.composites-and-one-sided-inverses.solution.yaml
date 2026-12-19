@@ -1,0 +1,37 @@
+id: x.cat.iso.composites-and-one-sided-inverses.solution
+kind: solution
+cluster: cat-iso
+status: draft
+body: |-
+  *Idea.* In both parts a composite of four arrows has a known pair in the middle. Remove the pair.
+
+  *Part (a).* The inverse must go from $D$ to $A$, so it has to pass through $B$. The candidate is $f^{-1} \circ g^{-1}$. Check both sides:
+  $$(f^{-1} \circ g^{-1}) \circ (g \circ f) = f^{-1} \circ (g^{-1} \circ g) \circ f = f^{-1} \circ f = 1_A ,$$
+  $$(g \circ f) \circ (f^{-1} \circ g^{-1}) = g \circ (f \circ f^{-1}) \circ g^{-1} = g \circ g^{-1} = 1_D .$$
+  So $g \circ f$ is an isomorphism with inverse $f^{-1} \circ g^{-1}$. The composite $g^{-1} \circ f^{-1}$ would be the wrong answer. In general its ends do not even match.
+
+  *Part (b).* Here only the pair $g \circ f$ is known, and it is the pair in the middle:
+  $$e \circ e = (f \circ g) \circ (f \circ g) = f \circ (g \circ f) \circ g = f \circ 1_A \circ g = f \circ g = e . \qquad \blacksquare$$
+
+  The general statements are [[cat.iso.closure]] and [[cat.iso.one-sided-idempotent]].
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.iso.closure
+- cat.iso.one-sided-idempotent
+solves: x.cat.iso.composites-and-one-sided-inverses
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Use the inverse equations of f and g, and check those of the composite.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup four arrows and remove an identity arrow.
+steps:
+- id: composite
+  output: f⁻¹ ∘ g⁻¹ is a two-sided inverse of g ∘ f.
+- id: idempotent
+  output: The pair g ∘ f in the middle of e ∘ e is an identity, so e ∘ e = e.

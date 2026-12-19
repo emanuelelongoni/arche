@@ -1,0 +1,37 @@
+id: cat.iso.hom-bijections.proof
+kind: proof
+cluster: cat-iso
+status: draft
+body: |-
+  *Idea.* To carry an arrow from $A$ to $B$, follow it by $j$. To carry it back, follow it by $j^{-1}$. The two steps cancel because $j$ and $j^{-1}$ do.
+
+  *Step 1: arrows from $X$.* Let $f \colon X \to A$. Then $j \circ f$ goes from $X$ to $B$. Carry it back:
+  $$j^{-1} \circ (j \circ f) = (j^{-1} \circ j) \circ f = 1_A \circ f = f .$$
+  Let $g \colon X \to B$. Carry it to $A$ and forth again:
+  $$j \circ (j^{-1} \circ g) = (j \circ j^{-1}) \circ g = 1_B \circ g = g .$$
+  So the two rules undo each other, and each is a bijection.
+
+  *Step 2: arrows to $X$.* Now $j$ stands on the other side. An arrow $f \colon A \to X$ does not start at $B$, so first go back along $j^{-1}$. For $f \colon A \to X$ and $g \colon B \to X$,
+  $$(f \circ j^{-1}) \circ j = f \circ (j^{-1} \circ j) = f \circ 1_A = f , \qquad (g \circ j) \circ j^{-1} = g \circ (j \circ j^{-1}) = g \circ 1_B = g .$$
+  Again the two rules undo each other. $\blacksquare$
+
+  *Where the hypothesis enters.* Each step uses both equations $j^{-1} \circ j = 1_A$ and $j \circ j^{-1} = 1_B$. One of them makes the rule injective and the other makes it surjective.
+source:
+  path: library/evidence/smith-arrows.md
+references: []
+proves: cat.iso.hom-bijections
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Use the two inverse equations of j.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup three arrows and remove an identity arrow.
+steps:
+- id: from
+  output: f ↦ j ∘ f and g ↦ j⁻¹ ∘ g undo each other.
+- id: to
+  output: f ↦ f ∘ j⁻¹ and g ↦ g ∘ j undo each other.

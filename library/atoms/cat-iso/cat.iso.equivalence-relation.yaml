@@ -1,0 +1,26 @@
+id: cat.iso.equivalence-relation
+kind: statement
+cluster: cat-iso
+status: draft
+body: |-
+  **Theorem (being isomorphic is an equivalence relation).** For all objects $A$, $B$, $D$ of a category:
+
+  1. $A \cong A$;
+  2. if $A \cong B$, then $B \cong A$;
+  3. if $A \cong B$ and $B \cong D$, then $A \cong D$.
+
+  The objects need not form a set. The three clauses say what is meant in that case too.
+source:
+  path: library/evidence/smith-arrows.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The relation is defined by the existence of an isomorphism.
+relations:
+- relation: generalises
+  target: grp.homs.isomorphism-equivalence
+  reason: This is the same statement for the category of groups.

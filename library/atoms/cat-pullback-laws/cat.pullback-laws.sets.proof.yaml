@@ -46,3 +46,13 @@ steps:
   - inverse
 - id: pairs
   output: The second entry of a pair is determined by the first.
+lean:
+  path: lean/Arche/Lessons/Category/PullbackLaws.lean
+  declaration: Arche.Lessons.Category.PullbackLaws.sets
+  scope: >-
+    Clauses 1 to 4, the example with remainders and the case of disjoint subsets. The pullbacks are in
+    the category of sets in any one universe. A separate conjunct has the universal properties of
+    clauses 1 and 3 for test sets in any universe. Step 1 is inverseImage, step 2 is wholeTarget, step 3
+    is intersection and step 4 is graphPairs and diagonalPairs, with both inverses named. In Lean the
+    inverse image of Y along the inclusion of X is a subset of X and the intersection is a subset of Z.
+    They are matched by meetMatch, and the theorem on copies carries the pullback over.

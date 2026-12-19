@@ -1,0 +1,31 @@
+id: x.top.sep.dense-extension
+kind: problem
+cluster: top-separation
+status: draft
+body: |-
+  Let $X$ and $Y$ be topological spaces and let $A \subseteq X$ carry the subspace topology: its open sets are the sets $A \cap U$ with $U$ open in $X$. An *extension* to $X$ of a continuous function $f : A \to Y$ is a continuous function $g : X \to Y$ with $g(a) = f(a)$ for every $a \in A$.
+
+  1. Let $A$ be dense in $X$ and let $Y$ be Hausdorff. Show that $f$ has at most one extension to $X$.
+  2. Give spaces $X$ and $Y$, a dense subset $A$ of $X$ and a continuous $f : A \to Y$ that has more than one extension to $X$.
+  3. Give spaces $X$ and $Y$, a dense subset $A$ of $X$ and a continuous $f : A \to Y$ that has no extension to $X$.
+source:
+  path: library/sources/B.x3.1.json
+  part: intact
+task:
+  level: 2
+  marking: judged
+  form: prove
+references:
+- B.x3.1
+- B.x3.1.density
+- B.x3.1.hausdorff
+requires:
+- atom: top.base.dense
+  capability: read
+  reason: In all three parts A is a dense subset of X.
+- atom: top.sep.pairs
+  capability: read
+  reason: Part 1 assumes that Y is Hausdorff.
+- atom: top.limits.continuity
+  capability: read
+  reason: Both f and its extensions are continuous functions between topological spaces.

@@ -45,3 +45,39 @@ through every cocone. By the usage of Definition 79 it is the other cocones
 that factor through the colimit. The displayed equation is right.
 [Our definition](../atoms/cat-limits/cat.limits.colimit.yaml) names the
 directions.
+
+## Products, equalisers and their duals as limits
+
+Ticket #500. Clusters [cat-limits](../clusters/cat-limits.json),
+[cat-products](../clusters/cat-products.json) and
+[cat-equalisers](../clusters/cat-equalisers.json).
+
+| Unit | PDF | Atoms |
+|---|---|---|
+| `S.n12.3.factors-through`, `S.d49` | 121 | [The category of wedges](../atoms/cat-limits/cat.limits.wedge-category.yaml), and a [problem](../atoms/cat-limits/x.cat.limits.recorded-ends.yaml) on the footnote question |
+| `S.d50`, `S.n20.2.2-product` | 122, 185 | [Familiar limits](../atoms/cat-limits/cat.limits.familiar.yaml), clause 2, with the [proof](../atoms/cat-limits/cat.limits.familiar.proof.yaml) |
+| `S.n12.4.succinct-proof` | 123 | [Second proof](../atoms/cat-products/cat.products.comparison.proof-terminal.yaml) that products are unique |
+| `S.t41` | 124 | [Copies of a product](../atoms/cat-products/cat.products.copy.yaml) with the [proof](../atoms/cat-products/cat.products.copy.proof.yaml) |
+| `S.n12.6.universal-property` | 125 | [Universal properties](../atoms/cat-limits/cat.limits.universal-property.yaml) |
+| `S.n12.7.initial-corner` | 126 | [Problem on corners](../atoms/cat-limits/x.cat.limits.corners.yaml) with its [solution](../atoms/cat-limits/x.cat.limits.corners.solution.yaml) |
+| `S.t67` | 157–158 | [Equalisers are unique](../atoms/cat-equalisers/cat.equalisers.unique.yaml) with the [direct proof](../atoms/cat-equalisers/cat.equalisers.unique.proof.yaml) |
+| `S.n17.3.slick` | 159 | The [second proof](../atoms/cat-equalisers/cat.equalisers.unique.proof-terminal.yaml) |
+| `S.d69`, `S.n17.3.triangles` | 158 | [The category of forks](../atoms/cat-limits/cat.limits.fork-category.yaml). Why the ends are recorded is said for every diagram in [the category of cones](../atoms/cat-limits/cat.limits.cone-category.yaml) |
+| `S.d67*`, `S.n20.2.3-equalizer` | 158, 185 | [Familiar limits](../atoms/cat-limits/cat.limits.familiar.yaml), clause 3 |
+| `S.n20.2.1-terminal` | 184–185 | The same theorem, clause 1 |
+| `S.n20.3.terminal-summary` | 186 | The same theorem, last paragraph |
+| `S.n20.6.1-initial`, `S.n20.6.2-coproduct`, `S.n20.6.3-coequalizer` | 191 | [Familiar colimits](../atoms/cat-limits/cat.limits.familiar-dual.yaml), clauses 1 to 3, with the [proof by duality](../atoms/cat-limits/cat.limits.familiar-dual.proof-by-duality.yaml) |
+
+Where we differ from the book:
+
+* Wedges are cones over two objects without edges. So the category of wedges
+  is an instance of the category of cones, and its laws need no new check.
+* The book leaves the laws of the category of forks to the reader. We see the
+  category as a full subcategory of a slice category.
+* For a parallel pair the book shows that the second leg is determined by the
+  first. It also has to be shown that it puts no condition on a map between
+  cones. We do this in step 4 of the proof.
+* The book does not say why it does no harm to leave out the ends of an arrow
+  of wedges. The solution of the problem gives a reason.
+* We give the common pattern of universal properties a name and a table, and
+  no formal definition. The book does not give one here either.

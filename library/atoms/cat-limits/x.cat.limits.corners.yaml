@@ -1,0 +1,35 @@
+id: x.cat.limits.corners
+kind: problem
+cluster: cat-limits
+status: draft
+body: |-
+  Let $X$ and $Y$ be objects of a category $C$. A *corner* from $X$ and $Y$ is an object $S$ with two arrows $a \colon X \to S$ and $b \colon Y \to S$.
+
+  (a) Define a category of corners from $X$ and $Y$, on the model of the category of wedges. In which direction does an arrow between two corners go, and which equations does it satisfy? Check that you have a category.
+
+  (b) Show that a corner is an initial object of your category if and only if it is a coproduct of $X$ and $Y$.
+
+  (c) Compare with the category of wedges to $X$ and $Y$ in $C^{op}$. Is it your category, or the opposite of your category?
+source:
+  path: library/evidence/smith-limits.md
+references: []
+task:
+  level: 2
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #500.'
+requires:
+- atom: cat.limits.wedge-category
+  capability: read
+  reason: It is the model for the new category.
+- atom: cat.biproduct.coproduct
+  capability: read
+  reason: Part (b) is about coproducts.
+- atom: cat.cancel.initial
+  capability: read
+  reason: Part (b) is about initial objects.
+- atom: cat.square.opposite
+  capability: read
+  reason: Part (c) uses the opposite category.

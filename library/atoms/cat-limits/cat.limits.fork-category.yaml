@@ -1,0 +1,38 @@
+id: cat.limits.fork-category
+kind: definition
+cluster: cat-limits
+status: draft
+body: |-
+  **Definition (the category of forks).** Let $f, g \colon X \to Y$ be parallel arrows of a category $C$. A fork on them is an arrow $k \colon W \to X$ with $f \circ k = g \circ k$ ([[cat.pullback.equaliser]]). We write $(W, k)$.
+
+  The *fork category* $C_{f \parallel g}$ has the forks on $f$ and $g$ as objects. An arrow from $(W, k)$ to $(W', k')$ is an arrow $v \colon W \to W'$ of $C$ with
+  $$k' \circ v = k ,$$
+  recorded together with the two forks. Identities and composites are those of $C$.
+
+  *It is a category.* A fork is in particular an arrow into $X$, so it is an object of the slice category $C/X$ ([[cat.square.slice]]). The arrows above are all arrows of $C/X$ between forks. So $C_{f \parallel g}$ is the full subcategory of $C/X$ on the forks, and this is a category by [[cat.build.subcategory-laws]]. The condition $f \circ k = g \circ k$ selects the objects. It puts no further condition on the arrows.
+
+  *Two ends of the scale.* If $f = g$, every arrow into $X$ is a fork, and $C_{f \parallel f} = C/X$. If $f$ and $g$ are different elements of a group, read as arrows of a category with one object, there is no fork at all ([[cat.equalisers.group]]). Then $C_{f \parallel g}$ is empty.
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.build.subcategory-laws
+- cat.equalisers.group
+- cat.pullback.equaliser
+- cat.square.slice
+annotations:
+  provenance:
+  - 'Written by Archē for #500.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: It defines a fork.
+- atom: cat.square.slice
+  capability: read
+  reason: Forks are compared inside the slice category.
+- atom: cat.build.subcategory-laws
+  capability: apply
+  reason: A full subcategory is a category.
+relations:
+- relation: contrasts-with
+  target: cat.square.slice
+  reason: The arrows are the same, but only forks are allowed as objects.

@@ -1,0 +1,46 @@
+id: x.cat.limits.recorded-ends.solution
+kind: solution
+cluster: cat-limits
+status: draft
+body: |-
+  (a) Let $a_0 \colon S \to \lbrace 0, 1 \rbrace$ send $*$ to $0$, and let $a_1$ send $*$ to $1$. The wedges $(S, a_0, a_0)$ and $(S, a_1, a_1)$ are different. Since $a_0 \circ 1_S = a_0$ and $a_1 \circ 1_S = a_1$, the function $1_S$ is an arrow from the first wedge to itself, and also from the second wedge to itself. But in a category each arrow has one source and one target. The single thing $1_S$ has two of each.
+
+  (b) Let an arrow be a triple $(w, g, w')$ of two wedges $w = (S, a, b)$ and $w' = (S', a', b')$ and an arrow $g \colon S \to S'$ with $a' \circ g = a$ and $b' \circ g = b$. Its source is $w$ and its target is $w'$. Put
+  $$1_w = (w, 1_S, w), \qquad (w', h, w'') \circ (w, g, w') = (w, h \circ g, w'') .$$
+  These are arrows: $a \circ 1_S = a$, and $a'' \circ (h \circ g) = a' \circ g = a$, and in the same way for $b$. The identity laws and associativity hold in the middle entry because they hold in $C$, and the outer entries agree.
+
+  (c) Fix $w$ and $w'$. Then $(w, g, w') \mapsto g$ is a bijection from the arrows $w \to w'$ to the arrows $g$ of the first definition. It sends identities to identities and composites to composites. So the following agree in both readings.
+
+  - *Terminal.* The wedge $w'$ is terminal if for each $w$ there is exactly one arrow $w \to w'$, that is, exactly one suitable $g$.
+  - *Isomorphisms.* The arrow $(w, g, w')$ has the inverse $(w', h, w)$ exactly when $h \colon S' \to S$ is an inverse of $g$ in $C$. If $g$ has an inverse $h$ in $C$, then $(w', h, w)$ is indeed an arrow, since $a \circ h = a' \circ g \circ h = a'$, and likewise for $b$.
+
+  The only thing lost with the bare $g$ is the answer to the question where the arrow starts and ends. As long as we say this in words, no confusion can arise. $\blacksquare$
+
+  The same holds for forks and for cones over any diagram ([[cat.limits.cone-category]]).
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.limits.cone-category
+solves: x.cat.limits.recorded-ends
+annotations:
+  provenance:
+  - 'Written by Archē for #500.'
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Check the requirements on a category.
+- atom: cat.cancel.initial
+  capability: apply
+  reason: Count the arrows into a wedge.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Check that an inverse is again an arrow of wedges.
+steps:
+- id: fault
+  output: One function would have two sources.
+- id: repair
+  output: Triples form a category.
+- id: harmless
+  output: Between fixed wedges, triples and bare arrows correspond.
+  after:
+  - repair

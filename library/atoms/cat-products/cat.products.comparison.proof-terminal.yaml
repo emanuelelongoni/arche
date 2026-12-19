@@ -1,0 +1,51 @@
+id: cat.products.comparison.proof-terminal
+kind: proof
+cluster: cat-products
+status: draft
+body: |-
+  *Idea.* Products of $X$ and $Y$ are the terminal objects of a category, and terminal objects are unique up to exactly one isomorphism.
+
+  *Step 1: terminal wedges.* By clause 2 of [[cat.limits.familiar]], $(P, p_1, p_2)$ and $(Q, q_1, q_2)$ are terminal objects of the wedge category $C/XY$ ([[cat.limits.wedge-category]]).
+
+  *Step 2: uniqueness.* Terminal objects are the initial objects of the opposite category ([[cat.duality.notions]]), so [[cat.quotients.initial-iso]] applies. There is exactly one isomorphism $f$ from $(P, p_1, p_2)$ to $(Q, q_1, q_2)$ in $C/XY$.
+
+  *Step 3: back to $C$.* An arrow $f$ of $C/XY$ between these wedges is an arrow $f \colon P \to Q$ of $C$ with $q_1 \circ f = p_1$ and $q_2 \circ f = p_2$. Identities and composites are those of $C$. So an inverse of $f$ in $C/XY$ is also an inverse in $C$, and $f$ is an isomorphism of $C$. It is the only one with these equations, because $(Q, q_1, q_2)$ is terminal and receives only one arrow from $(P, p_1, p_2)$. $\blacksquare$
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.duality.notions
+- cat.limits.familiar
+- cat.limits.wedge-category
+- cat.quotients.initial-iso
+proves: cat.products.comparison
+annotations:
+  provenance:
+  - 'Written by Archē for #500.'
+requires:
+- atom: cat.limits.familiar
+  capability: apply
+  reason: Products are terminal wedges.
+- atom: cat.limits.wedge-category
+  capability: apply
+  reason: Read an arrow of wedges as an arrow of C.
+- atom: cat.quotients.initial-iso
+  capability: apply
+  reason: Uniqueness of initial objects, in the opposite category.
+- atom: cat.duality.notions
+  capability: apply
+  reason: Terminal objects are initial in the opposite category.
+steps:
+- id: terminal
+  output: Both products are terminal wedges.
+- id: unique
+  output: Exactly one isomorphism of wedges connects them.
+  after:
+  - terminal
+- id: back
+  output: It is an isomorphism of C.
+  after:
+  - unique
+relations:
+- relation: contrasts-with
+  target: cat.products.comparison.proof-equations
+  reason: That proof checks the two round trips by hand. Here they are hidden in the theorem on initial objects.

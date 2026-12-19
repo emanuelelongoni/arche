@@ -1,0 +1,317 @@
+/* =========================================================================
+   Archē design — base styles and components. Requires tokens.css.
+   Imported from the Algebra B study app. The knowledge-graph page styles
+   (.graph-page, .hdr, .tree-page and friends) were left behind on purpose.
+   ========================================================================= */
+
+/* =========================================================================
+   Document
+   ========================================================================= */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--air);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern", "liga", "onum";
+}
+
+a {
+  color: var(--canopy-deep);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--canopy);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--canopy-tint);
+  color: var(--ink);
+}
+
+/* =========================================================================
+   Type utility classes
+   ========================================================================= */
+.t-eyebrow {
+  font-family: var(--font-display);
+  font-size: var(--fs-meta);
+  font-style: italic;
+  font-weight: 500;
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--ink-4);
+  margin: 0 0 var(--sp-2);
+}
+.t-h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-snug);
+  color: var(--ink);
+  margin: 0;
+}
+.t-h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-snug);
+  margin: 0;
+}
+.t-h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+  margin: 0;
+}
+.t-body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+}
+.t-meta {
+  font-family: var(--font-display);
+  font-size: var(--fs-meta);
+  color: var(--ink-4);
+  font-style: italic;
+}
+.t-mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+.t-numeral {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.82em;
+  color: var(--ink-4);
+  letter-spacing: 0;
+}
+
+/* =========================================================================
+   Pane — container primitive
+   ========================================================================= */
+.pane {
+  position: relative;
+  background: var(--glass-fill);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--hairline) solid var(--glass-stroke);
+  border-radius: var(--r-lg);
+  padding: 48px 44px;
+  box-shadow: var(--glass-shadow);
+  box-sizing: border-box;
+  width: 100%;
+}
+.pane--solid {
+  background: var(--air-2);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.pane--frozen {
+  opacity: 0.74;
+  filter: saturate(0.92);
+}
+
+.divider-soft {
+  height: 1px;
+  border: 0;
+  background: var(--rule);
+  margin: var(--sp-5) 0;
+}
+
+.keyline {
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--canopy);
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+/* =========================================================================
+   Topographic backdrop — soft contour wash
+   ========================================================================= */
+.contour-bg {
+  background-color: var(--air);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 320' width='480' height='320'><g fill='none' stroke='%2380A26B' stroke-opacity='0.10' stroke-width='0.7'><path d='M-20 280 Q120 200 240 240 T500 220'/><path d='M-20 240 Q120 160 240 200 T500 180'/><path d='M-20 200 Q120 120 240 160 T500 140'/><path d='M-20 160 Q120 80 240 120 T500 100'/><path d='M-20 120 Q120 40 240 80 T500 60'/><path d='M-20 80 Q120 0 240 40 T500 20'/></g></svg>");
+  background-size: 960px 640px;
+  background-position: center top;
+  background-repeat: repeat;
+}
+
+/* =========================================================================
+   Buttons
+   ========================================================================= */
+.btn {
+  font-family: var(--font-display);
+  font-size: var(--fs-button);
+  font-weight: 500;
+  padding: 9px 20px;
+  border-radius: var(--r-pill);
+  border: var(--hairline) solid var(--rule-strong);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--air-2);
+  color: var(--ink);
+  transition: background-color var(--dur-fast) var(--ease-rail),
+              border-color var(--dur-fast) var(--ease-rail),
+              color var(--dur-fast) var(--ease-rail);
+}
+.btn:hover {
+  background: var(--air-3);
+  border-color: var(--ink-4);
+}
+.btn--primary {
+  background: var(--canopy);
+  color: var(--canopy-fg);
+  border-color: var(--canopy);
+}
+.btn--primary:hover {
+  background: var(--canopy-deep);
+  border-color: var(--canopy-deep);
+}
+.btn--quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-3);
+}
+.btn--quiet:hover {
+  background: var(--air-3);
+}
+.btn--link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--canopy-deep);
+  font-style: italic;
+  font-size: var(--fs-meta);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* =========================================================================
+   Pills, chips, inputs
+   ========================================================================= */
+.pill {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--tracking-pill);
+  font-size: var(--fs-meta);
+  padding: 2px 10px;
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-pill);
+  color: var(--ink-3);
+  background: transparent;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.pill--accent {
+  color: var(--canopy-deep);
+  border-color: var(--canopy);
+  background: var(--canopy-tint);
+}
+.pill--key {
+  color: var(--canopy-deep);
+  border-color: transparent;
+  background: var(--canopy-tint);
+}
+
+.chip-ok {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: var(--r-pill);
+  font-style: italic;
+  font-family: var(--font-display);
+  font-size: var(--fs-meta);
+  background: var(--ok-soft);
+  color: var(--ok);
+  border: var(--hairline) solid var(--ok);
+}
+.chip-miss {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: var(--r-pill);
+  font-style: italic;
+  font-family: var(--font-display);
+  font-size: var(--fs-meta);
+  background: var(--miss-soft);
+  color: var(--miss);
+  border: var(--hairline) solid var(--miss);
+}
+
+.input {
+  background: var(--air-2);
+  border: var(--hairline) solid var(--rule-strong);
+  color: var(--ink);
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  font: inherit;
+  font-family: var(--font-body);
+}
+.input::placeholder {
+  color: var(--ink-5);
+  font-style: italic;
+}
+.input:focus {
+  outline: 1px solid var(--canopy);
+  outline-offset: -1px;
+  border-color: var(--canopy);
+}
+
+/* =========================================================================
+   Markdown body — block prose surface for rendered Markdown.
+   Scope new element rules under `.md-body` so they cannot leak onto inline
+   markup elsewhere.
+   ========================================================================= */
+.md-body__table-wrap {
+  overflow-x: auto;
+  margin: var(--sp-4) 0;
+}
+.md-body table {
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-snug);
+  color: var(--ink);
+}
+.md-body th,
+.md-body td {
+  padding: var(--sp-2) var(--sp-4);
+  text-align: left;
+  border-bottom: var(--hairline) solid var(--rule);
+  vertical-align: baseline;
+}
+.md-body th {
+  font-weight: 500;
+  color: var(--ink-3);
+  border-bottom-color: var(--rule-strong);
+}
+.md-body tr:last-child td {
+  border-bottom: 0;
+}
+

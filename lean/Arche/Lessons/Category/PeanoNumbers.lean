@@ -1,3 +1,4 @@
+import Arche.Lessons.Category.Classifiers
 import Arche.Lessons.Category.InfiniteNumbers
 import Arche.Lessons.Category.Subobjects
 
@@ -55,7 +56,9 @@ theorem induction (h : Naturals z s) {A : C} (a : A ⟶ N) (mono : Mono a) {z' :
   exact ⟨⟨u, hu, round, back⟩, (isIso_iff a).mpr ⟨u, back, round⟩, ⟨⟨a, u, back, round⟩⟩,
     ⟨a, Category.comp_id a⟩, ⟨u, round⟩⟩
 
-/-- cat.numbers.induction.proof, the longer way: an arrow with a right inverse is epic. -/
+/-! ### cat.numbers.induction-with-classifier -/
+
+/-- cat.numbers.induction-with-classifier.proof, step 2. An arrow with a right inverse is epic. -/
 theorem rightInverseEpic {A : C} {a : A ⟶ N} {u : N ⟶ A} (round : u ≫ a = 𝟙 N) : Epi a := by
   constructor
   intro Z g k same
@@ -63,6 +66,28 @@ theorem rightInverseEpic {A : C} {a : A ⟶ N} {u : N ⟶ A} (round : u ≫ a = 
     g = u ≫ a ≫ g := by rw [← Category.assoc, round, Category.id_comp]
     _ = u ≫ a ≫ k := by rw [same]
     _ = k := by rw [← Category.assoc, round, Category.id_comp]
+
+/-- cat.numbers.induction-with-classifier.proof. The first part holds for every arrow `a` with the two
+equations. The last part is the remark on balanced categories. The theorem `induction` is not used. -/
+theorem inductionWithClassifier (h : Naturals z s) {A : C} (a : A ⟶ N) {z' : T ⟶ A} {s' : A ⟶ A}
+    (zero : z' ≫ a = z) (succ : s' ≫ a = a ≫ s) :
+    -- 1.
+    ((∃ u : N ⟶ A, (z ≫ u = z' ∧ s ≫ u = u ≫ s') ∧ u ≫ a = 𝟙 N) ∧ Epi a) ∧
+    -- 2.
+    (∀ {One Ω : C} {tr : One ⟶ Ω}, Classifiers.Classifier tr → Mono a → IsIso a ∧ Nonempty (A ≅ N)) ∧
+    ((∀ {S X : C} (m : S ⟶ X), Mono m → Epi m → IsIso m) → Mono a → IsIso a ∧ Nonempty (A ≅ N)) := by
+  -- Step 1. There and back.
+  obtain ⟨u, hu, _⟩ := h A z' s'
+  have round : u ≫ a = 𝟙 N :=
+    (h N z s).unique (compositeMaps hu ⟨zero, succ⟩) (identityMaps z s)
+  -- Step 2. Epic.
+  have epi : Epi a := rightInverseEpic round
+  -- Step 3. Monic and epic.
+  have final (balanced : ∀ {S X : C} (m : S ⟶ X), Mono m → Epi m → IsIso m) (mono : Mono a) :
+      IsIso a ∧ Nonempty (A ≅ N) := by
+    have iso : IsIso a := balanced a mono epi
+    exact ⟨iso, ⟨asIso a⟩⟩
+  exact ⟨⟨⟨u, hu, round⟩, epi⟩, fun k => final (Classifiers.balanced k).2.1, final⟩
 
 end General
 

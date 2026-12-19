@@ -15,12 +15,12 @@ body: |-
 
   Since $1_N \circ a = a$ and $a \circ u = 1_N$, each of $(A, a)$ and $(N, 1_N)$ is included in the other. So they are equivalent. $\blacksquare$
 
-  *A longer way.* Smith's proof has the same steps 1 and 2. Then it notes that $a$, having a right inverse, is epic, and it uses that in a category with a subobject classifier every monic and epic arrow is an isomorphism ([[cat.classifiers.equaliser]]). Step 3 does not pass through "epic". So the theorem needs no subobject classifier.
+  *A longer way.* If the category has a subobject classifier, step 3 can be replaced by an argument through "epic". This is the proof of [[cat.numbers.induction-with-classifier]].
 source:
   path: library/evidence/smith-numbers.md
 references:
 - cat.cancel.iso-criteria
-- cat.classifiers.equaliser
+- cat.numbers.induction-with-classifier
 - cat.numbers.sequences
 proves: cat.numbers.induction
 annotations:
@@ -50,4 +50,4 @@ steps:
 lean:
   path: lean/Arche/Lessons/Category/PeanoNumbers.lean
   declaration: Arche.Lessons.Category.PeanoNumbers.induction
-  scope: "The theorem for an arbitrary object in the place of 1, with the inverse arrow, the isomorphism of the two objects and the equivalence of the two subobjects. The paragraphs on subsets, even numbers and an arrow that is not monic are the companion inductionInSets. That an arrow with a right inverse is epic is rightInverseEpic. The use of a classifier in the longer way is quoted."
+  scope: "The theorem for an arbitrary object in the place of 1, with the inverse arrow, the isomorphism of the two objects and the equivalence of the two subobjects. The paragraphs on subsets, even numbers and an arrow that is not monic are the companion inductionInSets."

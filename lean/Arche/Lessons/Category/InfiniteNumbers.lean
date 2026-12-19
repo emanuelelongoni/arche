@@ -176,25 +176,6 @@ theorem different (one : Terminal T) (h : Naturals z s) (move : z ≫ s ≠ z) {
   · exact noRepetition one h move lt
   · exact fun same => noRepetition one h move gt same.symm
 
-/-- The closing paragraph of the proof. A left inverse `p` of `s` gives clause 2 from clause 1. -/
-theorem shorter {p : N ⟶ N} (cancel : s ≫ p = 𝟙 N) (missed : ¬ ∃ x : T ⟶ N, x ≫ s = z) {m n : ℕ}
-    (lt : m < n) : place z s m ≠ place z s n := by
-  have back (k : ℕ) : place z s (k + 1) ≫ p = place z s k := by
-    rw [place_succ, Category.assoc, cancel, Category.comp_id]
-  intro same
-  -- Apply `p` to both sides `m` times.
-  have down : ∀ j, j ≤ m → place z s (m - j) = place z s (n - j) := by
-    intro j
-    induction j with
-    | zero => exact fun _ => same
-    | succ j ih =>
-      intro le
-      have step : place z s (m - j) ≫ p = place z s (n - j) ≫ p := by rw [ih (by omega)]
-      rwa [show m - j = m - (j + 1) + 1 by omega, show n - j = n - (j + 1) + 1 by omega, back, back] at step
-  have zero := down m le_rfl
-  rw [Nat.sub_self, place_zero, show n - m = n - m - 1 + 1 by omega, place_succ] at zero
-  exact missed ⟨_, zero.symm⟩
-
 /-- cat.numbers.infinite.proof. The category has a terminal object. Nothing else is assumed for clauses 1
 and 2. Clause 3 assumes one product. -/
 theorem infinite (one : Terminal T) (h : Naturals z s) (move : z ≫ s ≠ z) :
@@ -226,6 +207,56 @@ theorem trivialCase (same : z ≫ s = z) : (∀ n, place z s n = z) ∧ ∃ x : 
   induction n with
   | zero => exact place_zero z s
   | succ n ih => rw [place_succ, ih, same]
+
+/-! ### cat.numbers.infinite-with-product
+
+The route by the predecessor. None of the lemmas of the section above is used. -/
+
+/-- Step 4. If `p` cancels `s` and zero is not a successor, then stepping back separates the numerals. -/
+theorem stepBack {p : N ⟶ N} (cancel : s ≫ p = 𝟙 N) (missed : ¬ ∃ x : T ⟶ N, x ≫ s = z) {m n : ℕ}
+    (lt : m < n) : place z s m ≠ place z s n := by
+  have back (k : ℕ) : place z s (k + 1) ≫ p = place z s k := by
+    rw [place_succ, Category.assoc, cancel, Category.comp_id]
+  intro same
+  -- Apply `p` to both sides `m` times.
+  have down : ∀ j, j ≤ m → place z s (m - j) = place z s (n - j) := by
+    intro j
+    induction j with
+    | zero => exact fun _ => same
+    | succ j ih =>
+      intro le
+      have step : place z s (m - j) ≫ p = place z s (n - j) ≫ p := by rw [ih (by omega)]
+      rwa [show m - j = m - (j + 1) + 1 by omega, show n - j = n - (j + 1) + 1 by omega, back, back] at step
+  have zero := down m le_rfl
+  rw [Nat.sub_self, place_zero, show n - m = n - m - 1 + 1 by omega, place_succ] at zero
+  exact missed ⟨_, zero.symm⟩
+
+/-- cat.numbers.infinite-with-product.proof. One arrow `p` with `z ≫ p = z` and `s ≫ p = 𝟙` gives
+everything. That `T` is terminal is not used. -/
+theorem infiniteWithProduct (h : Naturals z s) (move : z ≫ s ≠ z) {p₁ p₂ : P ⟶ N}
+    (hP : Product p₁ p₂) :
+    -- 1.
+    (PointInjective T s ∧ ¬ (∃ x : T ⟶ N, x ≫ s = z) ∧ ¬ PointSurjective T s ∧ DedekindInfinite T N) ∧
+    -- 2.
+    (∀ m n, m ≠ n → place z s m ≠ place z s n) ∧ PointInfinite T N := by
+  -- Step 1. The predecessor.
+  obtain ⟨p, ⟨start, cancel⟩, _⟩ := predecessor h hP
+  have back (x : T ⟶ N) : (x ≫ s) ≫ p = x := by rw [Category.assoc, cancel, Category.comp_id]
+  -- Step 2. Point-injective.
+  have inj : PointInjective T s := fun x y same => by rw [← back x, same, back y]
+  -- Step 3. If `z` were the successor of `x`, then `x` would be `z`.
+  have missed : ¬ ∃ x : T ⟶ N, x ≫ s = z := by
+    rintro ⟨x, hx⟩
+    have zero : x = z := by rw [← back x, hx, start]
+    exact move (zero ▸ hx)
+  have not : ¬ PointSurjective T s := fun onto => missed (onto z)
+  -- Step 4. The numerals.
+  have all : ∀ m n, m ≠ n → place z s m ≠ place z s n := by
+    intro m n ne
+    rcases lt_or_gt_of_ne ne with lt | gt
+    · exact stepBack cancel missed lt
+    · exact fun same => stepBack cancel missed gt same.symm
+  exact ⟨⟨inj, missed, not, s, inj, not⟩, all, _, all⟩
 
 end General
 

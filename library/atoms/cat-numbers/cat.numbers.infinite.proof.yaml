@@ -23,10 +23,11 @@ body: |-
 
   *Step 5: the successor is point-injective.* Let $N \times N$ exist, and let $p$ be the arrow with $p \circ s = 1_N$ from [[cat.numbers.predecessor]]. If $s \circ x = s \circ y$ for points $x$ and $y$ of $N$, then $x = p \circ s \circ x = p \circ s \circ y = y$. By clause 1 the point $z$ is not of the form $s \circ x$. This proves clause 3. $\blacksquare$
 
-  *A shorter way if $N \times N$ exists.* Then clause 2 follows from clause 1. Let $[m] = [n]$ with $m < n$. Apply $p$ to both sides $m$ times. Since $p \circ [k + 1] = [k]$, this gives $z = [n - m] = s \circ [n - m - 1]$, which clause 1 excludes.
+  *A shorter way if $N \times N$ exists.* Then all three clauses can be read off from the predecessor $p$. This is the proof of [[cat.numbers.infinite-with-product]].
 source:
   path: library/evidence/smith-numbers.md
 references:
+- cat.numbers.infinite-with-product
 - cat.numbers.predecessor
 proves: cat.numbers.infinite
 annotations:
@@ -64,4 +65,4 @@ steps:
 lean:
   path: lean/Arche/Lessons/Category/InfiniteNumbers.lean
   declaration: Arche.Lessons.Category.InfiniteNumbers.infinite
-  scope: "All three clauses. The hypotheses are a terminal object, a natural numbers object and that zero is moved. Only clause 3 has a product N × N as a further hypothesis. The shorter way at the end of the proof is the companion shorter, the trivial case is trivialCase, and the remark on pairs of sets is pairsOfSets. The paragraph on the setting of the book is NonTrivialNumbers.bookSetting."
+  scope: "All three clauses. The hypotheses are a terminal object, a natural numbers object and that zero is moved. Only clause 3 has a product N × N as a further hypothesis. The trivial case is trivialCase, and the remark on pairs of sets is pairsOfSets. The paragraph on the setting of the book is NonTrivialNumbers.bookSetting."

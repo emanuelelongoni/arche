@@ -40,6 +40,7 @@ import Arche.Lessons.Category.Forget
 import Arche.Lessons.Category.FormalDuality
 import Arche.Lessons.Category.FormalDerivations
 import Arche.Lessons.Category.Forks
+import Arche.Lessons.Category.FourObjects
 import Arche.Lessons.Category.GroupObjects
 import Arche.Lessons.Category.GroupEpis
 import Arche.Lessons.Category.FreeRings

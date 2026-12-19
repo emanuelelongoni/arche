@@ -1,0 +1,37 @@
+id: cat.ends-examples.graph.proof
+kind: proof
+cluster: cat-ends-examples
+status: draft
+body: |-
+  *Idea.* A homomorphism of graphs is a pair of functions, one on vertices and one on edges. Both functions must have exactly one candidate.
+
+  *Step 1: the empty graph is initial.* Let $G$ have no vertices. An edge would need a source, so $G$ has no edges. For any graph $H$ there is exactly one function $G_V \to H_V$ and exactly one function $G_E \to H_E$, the empty ones. The equations for sources and targets hold, because there is no edge at which they could fail. So there is exactly one homomorphism $G \to H$.
+
+  *Step 2: one vertex and one edge.* Let $L$ have exactly one vertex $v$ and exactly one edge $l$. The source and target of $l$ are vertices, so both are $v$. For any graph $G$ there is exactly one function $G_V \to \lbrace v \rbrace$ and exactly one function $G_E \to \lbrace l \rbrace$. Each equation compares two vertices of $L$, and $L$ has only one vertex. So both equations hold, there is exactly one homomorphism $G \to L$, and $L$ is terminal.
+
+  *Step 3: no other initial graphs.* Let $G$ be initial. There is a homomorphism from $G$ to the empty graph. Its function on vertices goes from $G_V$ to $\varnothing$, so $G_V = \varnothing$.
+
+  *Step 4: no other terminal graphs.* Let $T$ be terminal and $L$ as in step 2. There are homomorphisms $\mu \colon L \to T$ and $\omega \colon T \to L$. Both $\mu \circ \omega$ and $1_T$ are arrows $T \to T$, so they are equal. Every vertex $x$ of $T$ satisfies $x = \mu_V(\omega_V(x)) = \mu_V(v)$, and every edge $e$ of $T$ satisfies $e = \mu_E(\omega_E(e)) = \mu_E(l)$. So $T$ has exactly one vertex and exactly one edge. $\blacksquare$
+source:
+  path: library/evidence/smith-standard.md
+references: []
+proves: cat.ends-examples.graph
+annotations:
+  provenance:
+  - 'Written by Archē for #492.'
+requires:
+- atom: cat.graphs.multigraph
+  capability: apply
+  reason: "A homomorphism is a pair of functions that respects sources and targets."
+- atom: cat.cancel.initial
+  capability: apply
+  reason: "Test the candidate against every graph."
+steps:
+- id: empty
+  output: "There is one pair of empty functions, and no edge to check."
+- id: loop
+  output: "There is one pair of constant functions, and it respects the ends."
+- id: only-empty
+  output: "A homomorphism to the empty graph shows that there are no vertices."
+- id: only-loop
+  output: "The composite T → L → T is the identity, so T has one vertex and one edge."

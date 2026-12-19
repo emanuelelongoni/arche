@@ -1,0 +1,53 @@
+id: cat.ends-examples.arrow-category.proof
+kind: proof
+cluster: cat-ends-examples
+status: draft
+body: |-
+  *Idea.* An arrow of $C^{\to}$ consists of two arrows of $C$ and one equation. If the ends of $f$ are initial, the two arrows are forced, and so are both sides of the equation.
+
+  *Step 1: clause 1.* Let $X$ and $Y$ be initial and let $g \colon W \to Z$ be any object of $C^{\to}$. There is exactly one arrow $j \colon X \to W$ and exactly one arrow $k \colon Y \to Z$. So there is at most one arrow $f \to g$ in $C^{\to}$, namely $(j, k)$. It is one if $k \circ f = g \circ j$. Both sides are arrows $X \to Z$, and there is only one such arrow because $X$ is initial. So the square commutes. For $X = Y = 0$ the only arrow $0 \to 0$ is $1_0$.
+
+  *Step 2: clause 2.* This is the dual argument. For $g \colon W \to Z$ there is exactly one $j \colon W \to X$ and exactly one $k \colon Z \to Y$. The square asks that $k \circ g = f \circ j$. Both sides are arrows $W \to Y$, and $Y$ is terminal.
+
+  *Step 3: clause 3.* Let $0$ be initial in $C$ and $f$ initial in $C^{\to}$. By step 1 the arrow $1_0$ is initial in $C^{\to}$ as well. So there is an isomorphism $(j, k) \colon 1_0 \to f$ in $C^{\to}$ ([[cat.quotients.initial-iso]]). Let $(j', k')$ be its inverse. Squares are composed entry by entry, so $j' \circ j = 1_0$, $j \circ j' = 1_X$, $k' \circ k = 1_0$ and $k \circ k' = 1_Y$. Hence $X$ and $Y$ are isomorphic to $0$, and so they are initial ([[cat.terminal.closed-under-iso]]). The argument for terminal objects is the same with $1_1$ in place of $1_0$.
+
+  *Step 4: sets.* The empty set is the only initial set ([[cat.cancel.empty]]), and the terminal sets are those with one element ([[cat.cancel.singleton]]). By clauses 1 and 3 a function is initial in $\mathsf{Set}^{\to}$ if and only if its source and its target are empty. The only such function is $1_\varnothing$. By clauses 2 and 3 a function is terminal if and only if its source and its target have one element each. $\blacksquare$
+source:
+  path: library/evidence/smith-standard.md
+references:
+- cat.quotients.initial-iso
+- cat.terminal.closed-under-iso
+- cat.cancel.empty
+- cat.cancel.singleton
+proves: cat.ends-examples.arrow-category
+annotations:
+  provenance:
+  - 'Written by Archē for #492.'
+requires:
+- atom: cat.slices.arrow-category
+  capability: apply
+  reason: "Arrows are commuting squares, composed entry by entry."
+- atom: cat.cancel.initial
+  capability: apply
+  reason: "Arrows out of an initial object are equal as soon as they are parallel."
+- atom: cat.quotients.initial-iso
+  capability: apply
+  reason: "Two initial objects are isomorphic, and dually for terminal ones."
+- atom: cat.terminal.closed-under-iso
+  capability: apply
+  reason: "A copy of an initial or terminal object is one as well."
+- atom: cat.cancel.empty
+  capability: apply
+  reason: "It finds the initial sets."
+- atom: cat.cancel.singleton
+  capability: apply
+  reason: "It finds the terminal sets."
+steps:
+- id: initial
+  output: "Both entries of the square are forced, and it commutes because X is initial."
+- id: terminal
+  output: "The dual argument uses that Y is terminal."
+- id: converse
+  output: "An isomorphism of squares is an isomorphism in each entry."
+- id: sets
+  output: "Read off the initial and terminal functions."

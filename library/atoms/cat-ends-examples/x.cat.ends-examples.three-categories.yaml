@@ -1,0 +1,35 @@
+id: x.cat.ends-examples.three-categories
+kind: problem
+cluster: cat-ends-examples
+status: draft
+body: |-
+  In each part prove that there is exactly one arrow whenever you call an object initial or terminal.
+
+  (a) The category $\mathsf{Set}^{\to}$ has the functions as objects. An arrow from $f \colon X \to Y$ to $g \colon W \to Z$ is a pair of functions $j \colon X \to W$ and $k \colon Y \to Z$ with $k \circ f = g \circ j$. Does $\mathsf{Set}^{\to}$ have an initial object? Does it have a terminal one?
+
+  (b) In the category of rings the homomorphisms preserve sums, products and $1$. Why is $\mathbb{Z}$ initial? Why is the ring $\lbrace 0 \rbrace$ terminal but not initial? Which of these answers change if homomorphisms need not preserve $1$?
+
+  (c) In the category of directed multigraphs, why is the graph without vertices initial? Why is a graph with one vertex and one loop terminal? Is a graph with one vertex and no edge terminal?
+source:
+  path: library/evidence/smith-standard.md
+references: []
+task:
+  level: 1
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #492.'
+requires:
+- atom: cat.cancel.initial
+  capability: read
+  reason: "The words initial and terminal are defined there."
+- atom: cat.slices.arrow-category
+  capability: read
+  reason: "Part (a) is about the arrow category of sets."
+- atom: cat.examples.rings-and-boolean-algebras
+  capability: read
+  reason: "It defines the category in part (b)."
+- atom: cat.graphs.multigraph
+  capability: read
+  reason: "It defines the graphs and homomorphisms in part (c)."

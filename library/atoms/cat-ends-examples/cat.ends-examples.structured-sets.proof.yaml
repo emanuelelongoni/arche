@@ -1,0 +1,49 @@
+id: cat.ends-examples.structured-sets.proof
+kind: proof
+cluster: cat-ends-examples
+status: draft
+body: |-
+  *Idea.* There is only one function out of the empty set, and only one function into a one-element set. So uniqueness is free. What remains is to see that this one function respects the structure.
+
+  *Step 1: an object with no elements is initial.* Let $K$ have no elements and let $X$ be any object. There is exactly one function from $K$ to $X$, the empty function. It is monotone, because there are no elements to compare. It is continuous, because the inverse image of every open set is $\varnothing$, which is open. It commutes with the idempotents, because there is no element at which the two sides could differ. So it is the only arrow $K \to X$.
+
+  *Step 2: an object with one element is terminal.* Let $a$ be the only element of $K$, and let $X$ be any object. The only function $c$ from $X$ to $K$ has the value $a$ everywhere.
+
+  - It is monotone, since $c(x) = a \preccurlyeq a = c(y)$ for all $x$ and $y$.
+  - It is continuous. The open subsets of $K$ are $\varnothing$ and $K$. Their inverse images are $\varnothing$ and $X$, which are open.
+  - It commutes with the idempotents $e$ of $X$ and $d$ of $K$, since $c(e(x)) = a$ and $d(c(x)) = d(a) = a$.
+
+  *Step 3: there are no other initial objects.* Let $K$ be initial, and let $O$ be the object with no elements. There is an arrow $K \to O$. It is a function into the empty set, so $K$ has no elements.
+
+  *Step 4: there are no other terminal objects.* Let $K$ be terminal, and let $E$ be an object with one element $a$. There are arrows $u \colon E \to K$, because $K$ is terminal, and $v \colon K \to E$, by step 2. Now $u \circ v$ and $1_K$ are both arrows $K \to K$, and $K$ is terminal, so they are equal. Hence $x = u(v(x)) = u(a)$ for every $x$ in $K$. So $u(a)$ is the only element of $K$. $\blacksquare$
+
+  *Why step 4 takes this route.* For preorders and spaces one could send $a$ to any two elements of $K$ and compare. For sets with an idempotent this does not work, because $a$ can only go to a fixed element. The argument with $u \circ v$ does not need to choose an element.
+source:
+  path: library/evidence/smith-standard.md
+references: []
+proves: cat.ends-examples.structured-sets
+annotations:
+  provenance:
+  - 'Written by Archē for #492.'
+requires:
+- atom: cat.cancel.initial
+  capability: apply
+  reason: "Test the candidate against every object."
+- atom: cat.examples.orders
+  capability: apply
+  reason: "Arrows between ordered sets are the monotone functions."
+- atom: top.limits.continuity
+  capability: apply
+  reason: "Compute inverse images of open sets."
+- atom: cat.graphs.idempotent-set
+  capability: apply
+  reason: "Check that a function commutes with the idempotents."
+steps:
+- id: empty
+  output: "The empty function respects each structure, so an object with no elements is initial."
+- id: one
+  output: "The constant function respects each structure, so an object with one element is terminal."
+- id: only-empty
+  output: "An arrow to the object with no elements shows that an initial object has none."
+- id: only-one
+  output: "The composite K → E → K is the identity, so a terminal object has one element."

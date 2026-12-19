@@ -1,0 +1,28 @@
+id: cat.duality.opposite-reading
+kind: statement
+cluster: cat-duality
+status: draft
+body: |-
+  **Theorem (the dual formula reads the opposite category).** Let $C$ be a category and $C^{op}$ its opposite ([[cat.square.opposite]]). Let $\varphi$ be a formula of $L$. Assign objects and arrows of $C$ to its free variables. An object of $C$ is also an object of $C^{op}$, and an arrow $f$ of $C$ is the arrow $f^\star$ of $C^{op}$. So this is an assignment in $C^{op}$ too. For this assignment
+  $$\varphi \text{ is true in } C^{op} \quad\text{if and only if}\quad \varphi^{op} \text{ is true in } C .$$
+
+  In the same way $\varphi^{op}$ is true in $C^{op}$ if and only if $\varphi$ is true in $C$.
+
+  So there are two ways to dualise a notion. Reverse its defining formula, or keep the formula and reverse the category. They agree.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.square.opposite
+annotations:
+  provenance:
+  - 'Written by Archē for #478.'
+requires:
+- atom: cat.duality.language
+  capability: read
+  reason: Formulas, the axioms and truth in a category are fixed there.
+- atom: cat.duality.dual-formula
+  capability: read
+  reason: The statement is about the dual of a formula.
+- atom: cat.square.opposite
+  capability: read
+  reason: The theorem compares truth in a category with truth in its opposite.

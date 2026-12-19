@@ -1,0 +1,35 @@
+id: cat.duality.principle
+kind: statement
+cluster: cat-duality
+status: draft
+body: |-
+  **Theorem (duality principle).** Let $\varphi$ be a sentence of the language $L$ of [[cat.duality.language]], and let $\varphi^{op}$ be its dual.
+
+  1. If $\varphi$ is true in every category, then $\varphi^{op}$ is true in every category. The converse holds as well. Here all categories means all in a fixed universe, and the opposite of a category lies in the same universe.
+  2. This says nothing about one single category. A sentence can be true in $C$ while its dual is false in $C$. For instance, the natural numbers with their usual order $\le$, made into a category as in [[cat.order.thin]], have an initial object, namely $0$, and no terminal object.
+
+  So a theorem about all categories comes with a second theorem, its dual, at no extra cost. If the theorem assumes something about the category, the assumption is part of $\varphi$ and has to be dualised too.
+
+  The companion result [[cat.duality.derivations]] is about proofs: it turns a derivation of $\varphi$ from the axioms into a derivation of $\varphi^{op}$. Neither result uses the other.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.duality.language
+- cat.order.thin
+- cat.duality.derivations
+annotations:
+  provenance:
+  - 'Written by Archē for #478.'
+requires:
+- atom: cat.duality.language
+  capability: read
+  reason: Formulas, the axioms and truth in a category are fixed there.
+- atom: cat.duality.dual-formula
+  capability: read
+  reason: The statement is about the dual of a formula.
+- atom: cat.cancel.initial
+  capability: read
+  reason: The example in clause 2 compares initial and terminal objects.
+- atom: cat.order.thin
+  capability: read
+  reason: The example in clause 2 is the category of an order.

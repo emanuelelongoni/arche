@@ -1,0 +1,37 @@
+id: x.cat.cancel.epic-rules.solution
+kind: solution
+cluster: cat-cancel
+status: draft
+body: |-
+  *Part (a).* Let $u, v \colon D \to Y$ satisfy $u \circ (g \circ f) = v \circ (g \circ f)$. By associativity $(u \circ g) \circ f = (v \circ g) \circ f$. Since $f$ is epic, $u \circ g = v \circ g$. Since $g$ is epic, $u = v$.
+
+  *Part (b).* It is $g$, the arrow applied last. A test for $g$ is a pair $u, v \colon D \to Y$ with $u \circ g = v \circ g$. Put $f$ before both sides:
+  $$u \circ (g \circ f) = (u \circ g) \circ f = (v \circ g) \circ f = v \circ (g \circ f) .$$
+  Since $g \circ f$ is epic, $u = v$. So $g$ is epic. A test for $f$ would be a pair of arrows that start at $B$, and the hypothesis speaks only of arrows that start at $D$. $\blacksquare$
+
+  These are clauses 2 and 3 of [[cat.cancel.epic-rules]].
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.cancel.epic-rules
+solves: x.cat.cancel.epic-rules
+annotations:
+  provenance:
+  - 'Written by Archē for #477.'
+requires:
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Cancel an epic arrow, and check the definition for the arrow in question.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites and remove identity arrows.
+steps:
+- id: composite
+  output: Cancel f and then g.
+- id: factor
+  output: Put f before u ∘ g = v ∘ g and cancel the composite, so g is epic.
+lean:
+  path: lean/Arche/Lessons/Category/CancelRules.lean
+  declaration: Arche.Lessons.Category.CancelRules.epicRulesSolution
+  scope: Parts (a) and (b) for any category, with g as the epic arrow in part (b). The closing remark about f is
+    not part of it.

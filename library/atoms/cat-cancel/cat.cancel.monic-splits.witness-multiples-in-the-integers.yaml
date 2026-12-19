@@ -1,0 +1,52 @@
+id: cat.cancel.monic-splits.witness-multiples-in-the-integers
+kind: witness
+cluster: cat-cancel
+status: draft
+body: |-
+  Work in the category of groups. Let $n \ge 2$ be an integer and let $i \colon n\mathbb{Z} \to \mathbb{Z}$ be the inclusion of the multiples of $n$ in the additive group of integers. For $n = 2$ this is the inclusion of the even integers.
+
+  *Step 1: $i$ is monic.* Let $G$ be a group and let $g, h \colon G \to n\mathbb{Z}$ be homomorphisms with $i \circ g = i \circ h$. For each $x$ in $G$, the integers $i(g(x))$ and $i(h(x))$ are $g(x)$ and $h(x)$ themselves. So $g(x) = h(x)$ for all $x$, and $g = h$. Only the injectivity of $i$ was used.
+
+  *Step 2: $i$ has no left inverse.* Suppose that $r \colon \mathbb{Z} \to n\mathbb{Z}$ is a homomorphism with $r \circ i = 1_{n\mathbb{Z}}$. Write $n$ as a sum of $n$ ones. Then
+  $$n \cdot r(1) = r(n) = r(i(n)) = n .$$
+  So $r(1) = 1$. But $1$ is not a multiple of $n$, so it is not an element of $n\mathbb{Z}$. This is a contradiction. $\blacksquare$
+
+  *What fails.* There is a function $\mathbb{Z} \to n\mathbb{Z}$ that leaves every multiple of $n$ fixed. Such a function cannot respect sums, because it has no value to give to $1$. For $n = 1$ the inclusion is the identity. For $n = 0$ the trivial homomorphism is a left inverse. So the condition $n \ge 2$ is needed.
+source:
+  path: library/evidence/smith-arrows.md
+references: []
+refutes: cat.cancel.monic-splits
+annotations:
+  provenance:
+  - 'Written by Archē for #477.'
+requires:
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Compare two homomorphisms that agree after the inclusion.
+- atom: cat.cancel.section
+  capability: apply
+  reason: A left inverse would be a homomorphism that fixes the multiples of n.
+- atom: cat.arrows.laws
+  capability: apply
+  reason: Groups and homomorphisms form a category.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: A homomorphism sends a sum of n ones to the sum of n values.
+relations:
+- relation: same-idea-as
+  target: grp.abelian.false-every-subgroup-is-a-summand
+  reason: If the inclusion of a subgroup had a left inverse, its kernel would be a complement. The multiples
+    of n have none.
+steps:
+- id: monic
+  output: The inclusion does not change values, so equal composites come from equal homomorphisms.
+- id: no-left-inverse
+  output: A left inverse r would satisfy n · r(1) = n, so r(1) = 1, which is not a multiple of n.
+lean:
+  path: lean/Arche/Lessons/Category/CancelRules.lean
+  declaration: Arche.Lessons.Category.CancelRules.multiplesWitness
+  scope: For every integer n at least 2 the inclusion of the multiples of n is monic and has no left inverse, in
+    Mathlib's category of groups written additively, commutative or not. The category has the groups of the lowest
+    universe. Step 1 is also proved for a test group in any universe (multiplesTest). The closing remarks on
+    functions and on n = 1 and n = 0 are included, and the universal claim is refuted. Steps 1 and 2 are
+    multiplesMonic and multiplesNoLeftInverse.

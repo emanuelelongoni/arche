@@ -523,7 +523,10 @@
         ]
       },
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.arrows.composite-homomorphism"
+        ]
       }
     },
     {
@@ -757,17 +760,15 @@
         34
       ],
       "about": "The inclusion of the integers in the additive reals is injective but no homomorphism undoes it on the left.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.abelian.false-every-subgroup-is-a-summand",
-        "cat.cancel.monic-splits",
-        "x.grp.homs.maps-from-cyclic.14",
-        "x.grp.homs.maps-from-cyclic.14.solution",
-        "x.grp.zoo.rationals-and-pruefer-groups.11"
+        "cat.cancel.integers-in-reals"
       ],
-      "gap": "Held with $2\\mathbb Z\\le\\mathbb Z$, and the divisibility argument is held for $\\mathbb Q\\to\\mathbb Z$. Missing only the consequence: the inclusion of $\\mathbb Z$ in $\\mathbb Q$ or $\\mathbb R$ has no left inverse.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.integers-in-reals.proof"
+        ]
       }
     },
     {
@@ -791,14 +792,16 @@
         34
       ],
       "about": "In groups, injective and left-cancellable homomorphisms are the same (the proof is postponed to Chapter 8).",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.cancel.injective",
-        "grp.homs.kinds-of-homomorphism"
+        "cat.cancel.monic-groups"
       ],
-      "gap": "Held for sets only. For groups the atom defines monomorphism as injective; missing is that a left-cancellable homomorphism is injective, by comparing the kernel inclusion with the trivial map.",
       "proof": {
-        "compare": "not-printed"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.cancel.monic-groups.proof"
+        ],
+        "note": "Postponed in the book to Chapter 8. See S.t13.grp."
       }
     },
     {
@@ -844,14 +847,15 @@
         35
       ],
       "about": "Every subgroup is the image of some homomorphism, namely its inclusion.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.homs.kinds-of-homomorphism",
-        "grp.homs.kernel-image-subgroups"
+        "grp.homs.subgroups-are-images"
       ],
-      "gap": "The inclusion is held as an injective homomorphism; that every subgroup is therefore an image is not stated.",
       "proof": {
-        "compare": "not-printed"
+        "compare": "same",
+        "atoms": [
+          "grp.homs.subgroups-are-images.proof"
+        ]
       }
     },
     {

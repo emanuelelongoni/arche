@@ -1,0 +1,26 @@
+id: cat.iso.identity-unique
+kind: statement
+cluster: cat-iso
+status: draft
+body: |-
+  **Theorem (one identity for each object).** Let $C$ be a category.
+
+  1. Each object has only one identity arrow. More is true. Let $i \colon A \to A$ satisfy $i \circ f = f$ for every arrow $f$ with target $A$. Then $i = 1_A$. The conclusion is the same if instead $g \circ i = g$ for every arrow $g$ with source $A$.
+  2. Different objects have different identity arrows: if $A \neq B$, then $1_A \neq 1_B$.
+
+  So the rule $A \mapsto 1_A$ matches the objects of $C$ one to one with its identity arrows.
+source:
+  path: library/evidence/smith-arrows.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The statement uses the source and target of an arrow, identity arrows, composites and the laws
+    of a category.
+relations:
+- relation: same-idea-as
+  target: grp.foundations.neutral-element-unique
+  reason: There too, two neutral elements are put into one product, which is then read in two ways.

@@ -3,7 +3,7 @@
 
 [All chapters](README.md) · PDF pages 115–127 (97–109)
 
-35 entries: 14 exact, 2 from a stronger result, 10 partial, 9 missing.
+35 entries: 15 exact, 2 from a stronger result, 9 partial, 9 missing.
 
 ## Text
 
@@ -32,7 +32,7 @@
 | <a id="S.t42"></a>Theorem 42 | 124 (106) | Equal mediating arrows have equal components. | Exact | [`cat.pairing.components`](../../atoms/cat-pairing/cat.pairing.components.yaml) (statement)<br>[`cat.products.binary`](../../atoms/cat-products/cat.products.binary.yaml) (definition) | Printed proof: same route, [`cat.pairing.components.proof`](../../atoms/cat-pairing/cat.pairing.components.proof.yaml) (proof, Lean). Clause 1, with the converse. |
 | <a id="S.d52"></a>Definition 52 | 124–125 (106–107) | The diagonal arrow $\delta_X=\langle\langle1_X,1_X\rangle\rangle$, in Set $x\mapsto\langle x,x\rangle$. | Exact | [`cat.pairing.diagonal`](../../atoms/cat-pairing/cat.pairing.diagonal.yaml) (definition, Lean)<br>[`grp.products.diagonal-subgroup`](../../atoms/products/grp.products.diagonal-subgroup.yaml) (statement) |  |
 | <a id="S.n12.6.universal-property"></a>§12.6, universal property | 125 (107) | Being defined by a unique factorisation, as products and terminal objects are, is an instance of a universal mapping property. | Partial | [`grp.products.product-universal-property`](../../atoms/products/grp.products.product-universal-property.yaml) (statement)<br>[`cat.products.binary`](../../atoms/cat-products/cat.products.binary.yaml) (definition) | Gap: The phrase is used for particular constructions. No atom names the common pattern. |
-| <a id="S.d53"></a>Definition 53 | 125 (107) | A co-widget of $C$ is a widget of $C^{op}$. | Partial | [`cat.square.dual-rule`](../../atoms/cat-square/cat.square.dual-rule.yaml) (definition)<br>[`cat.square.opposite`](../../atoms/cat-square/cat.square.opposite.yaml) (definition) | Gap: The rule for reversing formulas is held. The naming convention, with the dual of a defined notion read in $C^{op}$, is not. |
+| <a id="S.d53"></a>Definition 53 | 125 (107) | A co-widget of $C$ is a widget of $C^{op}$. | Exact | [`cat.duality.co-notions`](../../atoms/cat-duality/cat.duality.co-notions.yaml) (definition, Lean) |  |
 | <a id="S.d54"></a>Definition 54 | 126 (108) | Coproduct: an object with two injections from which every pair of arrows extends uniquely. | Exact | [`cat.biproduct.coproduct`](../../atoms/cat-biproduct/cat.biproduct.coproduct.yaml) (definition) |  |
 | <a id="S.n12.7.injections"></a>§12.7, injections | 126 (108) | The injections of a coproduct need not be injective. | Partial | [`cat.biproduct.coproduct`](../../atoms/cat-biproduct/cat.biproduct.coproduct.yaml) (definition) | Gap: Our definition says that nothing is claimed about them being monic. An example with a non-injective injection is missing here and in the book. |
 | <a id="S.d55"></a>Definition 55 | 126 (108) | A corner from $X$ and $Y$: an object with an arrow from each. | From a stronger result | [`cat.cofinal.cocone`](../../atoms/cat-cofinal/cat.cofinal.cocone.yaml) (definition)<br>[`cat.cofinal.diagram`](../../atoms/cat-cofinal/cat.cofinal.diagram.yaml) (definition) |  |

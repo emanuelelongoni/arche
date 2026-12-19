@@ -1,0 +1,36 @@
+id: cat.cancel.monic-by-points
+kind: statement
+cluster: cat-cancel
+status: draft
+body: |-
+  **Theorem (one point detects injectivity).**
+
+  1. Let the arrows of a category $C$ be functions, as in [[cat.iso.category-of-functions]]. Suppose that $C$ has an object $1$ with exactly one element $\ast$ such that, for every object $A$, every function $|1| \to |A|$ is an arrow $1 \to A$. Then an arrow of $C$ is monic if and only if it is injective.
+  2. Such an object exists for sets with functions, for partially ordered sets and for preordered sets with monotone maps, and for topological spaces with continuous maps. So in these four categories monic means injective.
+
+  In the category of groups no such object exists. A homomorphism from a one-element group can only reach the identity element. Groups need another argument ([[cat.cancel.monic-groups]]).
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.iso.category-of-functions
+- cat.cancel.monic-groups
+annotations:
+  provenance:
+  - 'Written by Archē for #479.'
+requires:
+- atom: cat.iso.category-of-functions
+  capability: read
+  reason: The statement is about categories whose arrows are functions.
+- atom: cat.cancel.mono
+  capability: read
+  reason: The statement compares monic with injective.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The arrows between ordered sets are the monotone maps.
+- atom: top.limits.continuity
+  capability: read
+  reason: The arrows between spaces are the continuous maps.
+relations:
+- relation: generalises
+  target: cat.cancel.injective
+  reason: That is this theorem for the category of sets.

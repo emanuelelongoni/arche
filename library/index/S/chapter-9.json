@@ -48,15 +48,18 @@
         92
       ],
       "about": "In the category of a partial order every arrow is monic and epic, while only identities have inverses.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.order.antisymmetry",
-        "cat.cancel.balance"
+        "cat.cancel.thin-arrows",
+        "cat.order.antisymmetry"
       ],
-      "gap": "That only identities are invertible is held. That every arrow of a preorder category is monic and epic is a recorded gap, held only for 2.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.thin-arrows.proof"
+        ]
+      },
+      "note": "Stated for a preorder. The partial order of the book is named in the statement."
     },
     {
       "id": "S.n9.1.discrete-to-chain",
@@ -66,16 +69,15 @@
         93
       ],
       "about": "A monotone bijection from a discrete order to a chain is monic and epic with no monotone inverse.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.order.false-monotone-bijection-is-isomorphism",
-        "grp.homs.false-monotone-bijection-inverse-monotone"
+        "cat.cancel.unbalanced-functions",
+        "grp.order.false-monotone-bijection-is-isomorphism"
       ],
-      "gap": "The bijection without monotone inverse is held; that it is monic and epic is not stated.",
       "proof": {
-        "compare": "same",
+        "compare": "not-printed",
         "atoms": [
-          "grp.order.false-monotone-bijection-is-isomorphism"
+          "cat.cancel.unbalanced-functions.proof"
         ]
       }
     },
@@ -124,14 +126,15 @@
         94
       ],
       "about": "Identity arrows are isomorphisms.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.homs.isomorphism-equivalence",
-        "cat.group.one-object"
+        "cat.iso.closure"
       ],
-      "gap": "Held for groups. Missing in an arbitrary category.",
       "proof": {
-        "compare": "not-printed"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.iso.closure.proof"
+        ]
       }
     },
     {
@@ -142,14 +145,16 @@
         94
       ],
       "about": "The inverse of an isomorphism is an isomorphism.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.homs.inverse-of-isomorphism",
-        "grp.homs.isomorphism-equivalence"
+        "cat.iso.closure",
+        "cat.iso.inverse-unique"
       ],
-      "gap": "Held for groups. Missing in an arbitrary category.",
       "proof": {
-        "compare": "not-printed"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.iso.closure.proof"
+        ]
       }
     },
     {
@@ -160,13 +165,22 @@
         94
       ],
       "about": "A composite of isomorphisms is an isomorphism.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.homs.isomorphism-equivalence"
+        "cat.iso.closure"
       ],
-      "gap": "Held for groups. Missing in an arbitrary category, with the inverse of the composite.",
       "proof": {
-        "compare": "not-printed"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.iso.closure.proof"
+        ]
+      },
+      "note": "The challenge is set because the ticket asks for a problem on one of the closure proofs.",
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.iso.composites-and-one-sided-inverses"
+        ]
       }
     },
     {
@@ -177,14 +191,20 @@
         94
       ],
       "about": "Isomorphisms are bijections in sets, group isomorphisms in groups, homeomorphisms in spaces and only identities in a partial order.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.cancel.set",
-        "cat.arrows.reversible",
+        "cat.iso.concrete",
         "cat.order.antisymmetry",
-        "cat.arrows.continuous"
+        "cat.arrows.reversible",
+        "cat.cancel.set"
       ],
-      "gap": "All but the topological case are held; homeomorphisms as the isomorphisms of Top are not stated."
+      "note": "Partial orders are covered by cat.order.antisymmetry, the other cases by the first atom.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.iso.concrete.proof"
+        ]
+      }
     },
     {
       "id": "S.n9.2.iso-monic-epic",
@@ -194,18 +214,15 @@
         94
       ],
       "about": "Every isomorphism is monic and epic, but not conversely.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.cancel.retraction",
-        "cat.cancel.loop",
+        "cat.cancel.iso-criteria",
         "cat.cancel.balance"
       ],
-      "gap": "The converse is refuted. The positive half follows from two atoms but is not stated.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "cat.cancel.retraction.proof",
-          "cat.cancel.loop.proof"
+          "cat.cancel.iso-criteria.proof"
         ]
       }
     },
@@ -217,11 +234,15 @@
         94
       ],
       "about": "A monic arrow with a right inverse is an isomorphism.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Not held. Closest: `cat.cancel.balanced`, `cat.cancel.section`.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.iso-criteria"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.iso-criteria.proof"
+        ]
       }
     },
     {
@@ -232,11 +253,16 @@
         94
       ],
       "about": "An epic arrow with a left inverse is an isomorphism.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Not held. Closest: `cat.cancel.balanced`, `cat.cancel.section`.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.iso-criteria"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.iso-criteria.proof"
+        ],
+        "note": "The book says dually. We write the reversed calculation."
       }
     },
     {
@@ -247,15 +273,15 @@
         94
       ],
       "about": "Two monics into one object that factor through each other do so by mutually inverse isomorphisms.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.cancel.mutual-factors",
         "cat.cues.inverses"
       ],
-      "gap": "Held for injections between sets. Missing for monics in an arbitrary category.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "cat.cues.inverses.proof"
+          "cat.cancel.mutual-factors.proof"
         ]
       }
     },
@@ -280,14 +306,18 @@
         95
       ],
       "about": "Sets are balanced; partial orders, monoids and topological spaces are not.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.cancel.set",
-        "cat.arrows.continuous",
-        "grp.order.false-monotone-bijection-is-isomorphism",
-        "grp.homs.eg-r-mod-z-as-interval"
+        "cat.cancel.unbalanced-functions",
+        "cat.cancel.set"
       ],
-      "gap": "Bijections without inverse are held for orders and spaces, and the bijection $[0,1)\\to\\mathbb R/\\mathbb Z$ for groups only. Missing: that these arrows are monic and epic, the case of monoids, and the continuity of the wrapping with a discontinuous inverse."
+      "note": "For monoids the book uses the natural numbers in the integers (S.n9.1.nat-int, ticket 481). Ours uses the positive integers in the positive rationals.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.cancel.unbalanced-functions.proof"
+        ]
+      }
     },
     {
       "id": "S.d36",
@@ -297,12 +327,11 @@
         95
       ],
       "about": "Two objects are isomorphic when there is an isomorphism between them.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.products.arrows",
+        "cat.iso.isomorphic",
         "grp.homs.isomorphic-groups"
-      ],
-      "gap": "The relation between objects is defined for groups; for a general category only the arrow is defined."
+      ]
     },
     {
       "id": "S.t24",
@@ -312,13 +341,17 @@
         95
       ],
       "about": "Isomorphism is an equivalence relation on the objects of a category.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.iso.equivalence-relation",
         "grp.homs.isomorphism-equivalence"
       ],
-      "gap": "Held for groups. Missing for an arbitrary category.",
       "proof": {
-        "compare": "not-printed"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.iso.equivalence-relation.proof"
+        ],
+        "note": "The book says it follows from Theorem 21, as ours does."
       }
     },
     {
@@ -329,13 +362,26 @@
         95
       ],
       "about": "Klein four-groups are isomorphic, closed intervals are homeomorphic, distinct finite ordinals are not isomorphic, and sets are isomorphic when equinumerous.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.zoo.v4-realisations",
-        "cat.order.antisymmetry",
-        "cat.cancel.set"
+        "cat.iso.isomorphic-examples",
+        "grp.zoo.v4-characterisation"
       ],
-      "gap": "Missing: closed intervals as isomorphic spaces, and finite ordinals as a category in which isomorphic objects are equal."
+      "note": "The book says any two closed intervals. A one-point interval has to be excluded.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.iso.isomorphic-examples.proof"
+        ]
+      },
+      "print": {
+        "where": "claim",
+        "fault": "edge-case",
+        "note": "The text says that any two closed intervals are homeomorphic. A closed interval with a single point must be excluded.",
+        "corrected": [
+          "cat.iso.isomorphic-examples"
+        ]
+      }
     },
     {
       "id": "S.n9.3.identify",
@@ -359,16 +405,16 @@
         96
       ],
       "about": "Isomorphic objects have matching families of arrows from, and to, every object.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.yoneda.hom",
-        "cat.yoneda.prepend",
-        "grp.free.invariants-from-presentations",
-        "grp.products.cancellation.proof-divide-the-hom-counts"
+        "cat.iso.hom-bijections"
       ],
-      "gap": "Held for groups: composing with an isomorphism is a bijection of homomorphisms, stated on the source side and used in a proof on the target side. Missing: both statements in any category.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.iso.hom-bijections.proof"
+        ],
+        "note": "The book shows that the rule is injective and surjective with the inverse of the isomorphism. We name the inverse rule and check both composites, and write out the half for arrows from the two objects."
       }
     },
     {

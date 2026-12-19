@@ -48,16 +48,15 @@
         85
       ],
       "about": "Where arrows are functions, injective ones are monic.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.cancel.injective",
-        "x.grp.order.sets-families-multisets.09"
+        "cat.cancel.by-underlying-function",
+        "cat.cancel.injective"
       ],
-      "gap": "Held in Set. Missing: the same for any category whose arrows are functions composed as usual, such as Pos and Grp.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "cat.cancel.injective.proof"
+          "cat.cancel.by-underlying-function.proof"
         ]
       }
     },
@@ -88,11 +87,15 @@
         85
       ],
       "about": "In partial orders, monic maps are injective, by maps from a one-element order.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Missing for partially ordered sets. Closest: `cat.cancel.injective`.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.monic-by-points"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.monic-by-points.proof"
+        ]
       }
     },
     {
@@ -103,11 +106,16 @@
         85
       ],
       "about": "In groups, monic homomorphisms are injective, by comparing the inclusion of the kernel with the trivial map.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Missing; only the equivalence of injective with trivial kernel is held. Closest: `grp.homs.injective-iff-trivial-kernel`.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.monic-groups"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.monic-groups.proof"
+        ],
+        "note": "The same two homomorphisms from the kernel. The book finds a second element of the kernel by hand, and we quote that a trivial kernel gives injectivity."
       }
     },
     {
@@ -131,11 +139,16 @@
         86
       ],
       "about": "An arrow is monic in a category exactly when it is epic in the opposite.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The duality between the two notions is not stated. Closest: `cat.cancel.mono`, `cat.square.dual-rule`.",
+      "status": "exact",
+      "atoms": [
+        "cat.duality.notions",
+        "cat.duality.dual-formula"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.duality.notions.proof"
+        ]
       }
     },
     {
@@ -146,15 +159,15 @@
         86
       ],
       "about": "Where arrows are functions, surjective ones are epic.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.cancel.by-underlying-function",
         "cat.cancel.surjective"
       ],
-      "gap": "Held in Set. Missing: the same for any category whose arrows are functions, such as Grp.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "cat.cancel.surjective.proof"
+          "cat.cancel.by-underlying-function.proof"
         ]
       }
     },
@@ -205,13 +218,25 @@
         86
       ],
       "about": "In some categories of functions an epimorphism need not be surjective; a footnote points to monics that are not injective in divisible groups.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Missing: the quotient $\\mathbb Q\\to\\mathbb Q/\\mathbb Z$ is monic among divisible abelian groups but not injective, and an epic arrow that is not surjective. Closest: `grp.abelian.divisible-group`.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.epic-not-surjective",
+        "cat.cancel.monic-not-injective",
+        "cat.cancel.epic-not-surjective.witness",
+        "cat.cancel.monic-not-injective.witness"
+      ],
       "print": {
         "where": "claim",
         "fault": "misprint",
         "note": "The cross-reference to later in this chapter, §9.2, should be to §9.1(3), in the next chapter."
+      },
+      "note": "The fault in print is a wrong cross-reference: the epic arrow that is not surjective is in §9.1(3), in the next chapter. It touches no mathematics.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.cancel.epic-not-surjective.witness",
+          "cat.cancel.monic-not-injective.witness"
+        ]
       }
     },
     {
@@ -222,15 +247,18 @@
         87
       ],
       "about": "Identity arrows are monic and epic.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.cancel.mono",
-        "cat.cancel.epi",
-        "cat.cancel.retraction.proof"
+        "cat.cancel.monic-rules",
+        "cat.cancel.epic-rules"
       ],
-      "gap": "The monic half is a step in the proof about retractions, and the theorem identityMonic in lean/Arche/Lessons/Category/Retractions.lean. Missing: the statement, and the epic half.",
       "proof": {
-        "compare": "not-held"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.cancel.monic-rules.proof",
+          "cat.cancel.epic-rules.proof"
+        ],
+        "note": "Called immediate in the book."
       }
     },
     {
@@ -241,16 +269,14 @@
         87
       ],
       "about": "A composite of monics is monic.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.receipts.meet",
-        "cat.cancel.mono"
+        "cat.cancel.monic-rules"
       ],
-      "gap": "Only a step inside a proof about pullbacks. Missing as a statement.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "cat.receipts.meet.proof"
+          "cat.cancel.monic-rules.proof"
         ]
       }
     },
@@ -262,11 +288,17 @@
         87
       ],
       "about": "A composite of epics is epic.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Not held for epics. The nearest result says that a composite of surjective homomorphisms is surjective (grp.homs.composite-of-homomorphisms). Closest: `cat.cancel.epi`.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.epic-rules"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.epic-rules.proof-by-duality",
+          "cat.cancel.epic-rules.proof"
+        ],
+        "note": "The book argues by duality and mentions the direct argument. Both are written out."
       },
       "question": {
         "state": "none"
@@ -280,15 +312,14 @@
         87
       ],
       "about": "If a composite is monic, the arrow applied first is monic.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.cancel.retraction"
+        "cat.cancel.monic-rules"
       ],
-      "gap": "Only a step in a proof about retractions, and the theorem firstFactor in lean/Arche/Lessons/Category/Retractions.lean. Missing as a statement.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "cat.cancel.retraction.proof"
+          "cat.cancel.monic-rules.proof"
         ]
       }
     },
@@ -300,11 +331,17 @@
         87
       ],
       "about": "If a composite is epic, the arrow applied last is epic.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Not held. Closest: `cat.cancel.epi`.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.epic-rules"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.epic-rules.proof-by-duality",
+          "cat.cancel.epic-rules.proof"
+        ],
+        "note": "By duality in the book. We also give the direct argument."
       },
       "question": {
         "state": "none"
@@ -318,11 +355,22 @@
         87
       ],
       "about": "The reader checks that the halves on epics follow from those on monics by duality.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "No atom carries out this application; it needs the duality principle. Closest: `cat.square.dual-rule`.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.epic-rules",
+        "cat.duality.principle"
+      ],
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.duality.epic-rules"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.epic-rules.proof-by-duality"
+        ]
       }
     },
     {
@@ -372,11 +420,15 @@
         88
       ],
       "about": "A left inverse in a category is a right inverse in its opposite.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Not stated. Closest: `cat.cancel.section`, `cat.square.dual-rule`.",
+      "status": "exact",
+      "atoms": [
+        "cat.duality.notions"
+      ],
       "proof": {
-        "compare": "not-printed"
+        "compare": "same",
+        "atoms": [
+          "cat.duality.notions.proof"
+        ]
       }
     },
     {
@@ -463,15 +515,15 @@
         89
       ],
       "about": "An epic arrow need not be a left inverse.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.cancel.epic-splits",
         "cat.cancel.balance.witness"
       ],
-      "gap": "The arrow of 2 is shown epic with no inverse (Lean: fileEpic in Retractions.lean). That it has no right inverse, so that an epic need not be a left inverse, is not stated separately.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "cat.cancel.balance.witness"
+          "cat.cancel.epic-splits.witness"
         ]
       }
     },
@@ -483,20 +535,24 @@
         89
       ],
       "about": "The inclusion of the even integers in the integers is monic in groups but has no left inverse.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.abelian.false-every-subgroup-is-a-summand"
+        "cat.cancel.monic-splits.witness-multiples-in-the-integers",
+        "cat.cancel.monic-splits"
       ],
-      "gap": "Held as a subgroup without a complement. Missing: the statement on monics and left inverses, and the question why it is monic.",
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "grp.abelian.false-every-subgroup-is-a-summand.witness"
+          "cat.cancel.monic-splits.witness-multiples-in-the-integers"
         ]
       },
       "question": {
-        "state": "none"
-      }
+        "state": "set",
+        "atoms": [
+          "x.cat.cancel.even-integers"
+        ]
+      },
+      "note": "Stated for the multiples of any n ≥ 2. The problem is about the even integers."
     },
     {
       "id": "S.t19.1",
@@ -564,16 +620,16 @@
         90
       ],
       "about": "An arrow with a left and a right inverse has them equal, and this is its only inverse.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.iso.inverse-unique",
         "grp.order.one-sided-inverses",
         "grp.foundations.inverse-in-a-monoid-unique"
       ],
-      "gap": "Held for maps and, as the same chain of equations, for monoids. Missing for arrows of a category.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.foundations.inverse-in-a-monoid-unique.proof-bracket-three-factors-two-ways"
+          "cat.iso.inverse-unique.proof"
         ]
       }
     },
@@ -585,14 +641,21 @@
         91
       ],
       "about": "If one composite of two arrows is an identity, the other composite equals its own square.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Split idempotents in a category are not held; only endomorphisms of groups are treated. Closest: `grp.series.direct-factors-and-idempotents`.",
+      "status": "exact",
+      "atoms": [
+        "cat.iso.one-sided-idempotent"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.iso.one-sided-idempotent.proof"
+        ]
       },
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.iso.composites-and-one-sided-inverses"
+        ]
       }
     },
     {
@@ -617,9 +680,10 @@
         91
       ],
       "about": "Projecting the punctured plane radially onto a circle is a retraction of the inclusion.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "This geometric example is not held. Closest: `top.homotopy.equivalence`."
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.punctured-plane"
+      ]
     },
     {
       "id": "S.d33",

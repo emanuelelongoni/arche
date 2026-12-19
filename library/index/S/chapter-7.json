@@ -265,11 +265,13 @@
         79
       ],
       "about": "The dual of a formula about arrows exchanges source with target and reverses each composite.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.duality.dual-formula",
+        "cat.duality.language",
         "cat.square.dual-rule"
       ],
-      "gap": "Given as a rule for the formulas in use, not as an operation on all formulas of a fixed first-order language."
+      "note": "Composition is a relation in our language, because a function symbol would need a value for every pair of arrows."
     },
     {
       "id": "S.n7.2.axioms-self-dual",
@@ -298,11 +300,20 @@
         80
       ],
       "about": "If the axioms entail a claim about categories, they entail its dual.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The principle is recorded as open. Missing: the statement, the proof by dualising a derivation, and the proof by reading the claim in the opposite category. Closest: `cat.square.dual-rule`, `cat.square.opposite-laws`.",
+      "status": "exact",
+      "atoms": [
+        "cat.duality.derivations",
+        "cat.duality.principle",
+        "cat.duality.axioms",
+        "cat.duality.opposite-reading"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.duality.derivations.proof-dualise-every-line",
+          "cat.duality.principle.proof-read-in-the-opposite"
+        ],
+        "note": "Both printed proofs are held. Each proves its own form of the theorem, provable or true in every category, without the completeness theorem that the book uses to pass between them."
       }
     },
     {

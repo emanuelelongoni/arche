@@ -1,0 +1,20 @@
+id: x.cat.arrows.composite-homomorphism
+kind: problem
+cluster: cat-arrows
+status: draft
+body: |-
+  Let $f \colon G \to H$ and $g \colon H \to K$ be homomorphisms of groups, so the target of $f$ is the source of $g$. Show that the composite $g \circ f$, which sends $x$ to $g(f(x))$, is a homomorphism from $G$ to $K$. Say at which step you use each of the two given homomorphisms.
+source:
+  path: library/evidence/smith-arrows.md
+references: []
+task:
+  level: 1
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question assumes two homomorphisms and asks for a third.

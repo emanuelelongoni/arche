@@ -1,6 +1,6 @@
 {
   "id": "cat.cancel",
-  "scope": "Cancellation and inverse tests in Set and in the two-object order, their endpoints, a section in any category, and a retraction in any category with the two-object order against the converse. The choice principle and other concrete categories remain open.",
+  "scope": "Monic, epic and split arrows. The rules for cancelling in any category: identities, composites, factors, one-sided inverses, and when an arrow is an isomorphism. Cancelling in Set, in a preorder, among groups, spaces and monoids, with the arrows for which monic or epic does not mean injective or surjective. Initial and terminal objects of Set and of the two-object order. The choice principle, and the proof that epimorphisms of groups are surjective, belong elsewhere.",
   "anchors": [
     {
       "id": "cat.cancel.balance.witness",
@@ -45,17 +45,74 @@
     {
       "id": "cat.cancel.monic-splits.witness",
       "gist": "monic in the two-object category, with no arrow back and so no left inverse"
+    },
+    {
+      "id": "cat.cancel.monic-rules",
+      "gist": "identities and composites of monics are monic, and the arrow applied first in a monic composite is monic"
+    },
+    {
+      "id": "cat.cancel.epic-rules",
+      "gist": "the same rules for epics, where the arrow applied last in an epic composite is epic"
+    },
+    {
+      "id": "cat.cancel.iso-criteria",
+      "gist": "monic with a right inverse, or epic with a left inverse, means isomorphism"
+    },
+    {
+      "id": "cat.cancel.mutual-factors",
+      "gist": "two monics into one object that factor through each other have isomorphic sources"
+    },
+    {
+      "id": "cat.cancel.epic-splits",
+      "gist": "an epic arrow need not have a right inverse"
+    },
+    {
+      "id": "cat.cancel.thin-arrows",
+      "gist": "in a preorder there is never anything to cancel"
+    },
+    {
+      "id": "cat.cancel.punctured-plane",
+      "gist": "slide the plane without its origin onto the circle"
+    },
+    {
+      "id": "cat.cancel.by-underlying-function",
+      "gist": "where arrows are functions, injective gives monic and surjective gives epic"
+    },
+    {
+      "id": "cat.cancel.monic-by-points",
+      "gist": "one point names the two colliding elements, for sets, orders and spaces"
+    },
+    {
+      "id": "cat.cancel.monic-groups",
+      "gist": "compare the inclusion of the kernel with the trivial homomorphism"
+    },
+    {
+      "id": "cat.cancel.monic-not-injective.witness",
+      "gist": "among divisible groups the quotient of the rationals by the integers is monic"
+    },
+    {
+      "id": "cat.cancel.epic-not-surjective.witness",
+      "gist": "among monoids the positive integers determine every homomorphism from the positive rationals"
+    },
+    {
+      "id": "cat.cancel.unbalanced-functions",
+      "gist": "orders, monoids and spaces have monic and epic arrows without inverse"
+    },
+    {
+      "id": "cat.cancel.integers-in-reals",
+      "gist": "the integers inside the rationals or the reals cannot be recovered by a homomorphism"
     }
   ],
   "inventory": {
     "definition": 6,
     "object": 1,
-    "statement": 10,
-    "proof": 10,
-    "refuted-claim": 2,
-    "witness": 2,
-    "problem": 4,
-    "solution": 4
+    "statement": 20,
+    "proof": 21,
+    "refuted-claim": 5,
+    "witness": 6,
+    "problem": 6,
+    "solution": 6,
+    "example": 1
   },
   "blueprint": "library/evidence/cancellation.md"
 }

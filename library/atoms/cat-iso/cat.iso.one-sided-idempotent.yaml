@@ -1,0 +1,29 @@
+id: cat.iso.one-sided-idempotent
+kind: statement
+cluster: cat-iso
+status: draft
+body: |-
+  **Theorem (a one-sided inverse gives an idempotent).** An arrow $e \colon B \to B$ is *idempotent* if $e \circ e = e$. Let $f \colon A \to B$ and $g \colon B \to A$ be arrows of a category with $g \circ f = 1_A$. Then the other composite
+  $$e = f \circ g \colon B \to B$$
+  is idempotent.
+
+  Nothing says that $e$ is an identity arrow. For instance, let $f(n) = (n, 2n)$ write an integer as a pair, and let $g(x, y) = y - x$ read it back ([[cat.arrows.one-way]]). Then $g \circ f$ is the identity, but $e(x, y) = (y - x, 2(y - x))$ changes $(4, 7)$ to $(3, 6)$. A second use of $e$ changes nothing more.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.arrows.one-way
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The statement uses the source and target of an arrow, identity arrows, composites and the laws
+    of a category.
+- atom: cat.cancel.section
+  capability: read
+  reason: The hypothesis says that g is a left inverse of f.
+relations:
+- relation: illuminates
+  target: grp.series.direct-factors-and-idempotents
+  reason: There, projecting onto a factor and including it again is an idempotent endomorphism of a group.

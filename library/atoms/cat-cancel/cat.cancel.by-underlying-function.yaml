@@ -1,0 +1,37 @@
+id: cat.cancel.by-underlying-function
+kind: statement
+cluster: cat-cancel
+status: draft
+body: |-
+  **Theorem (injective gives monic, surjective gives epic).** Let the arrows of a category be functions, as in [[cat.iso.category-of-functions]], and let $f \colon A \to B$ be an arrow.
+
+  1. If $f$ is injective as a function, then $f$ is monic.
+  2. If $f$ is surjective as a function, then $f$ is epic.
+
+  This covers sets, groups, vector spaces, partially ordered sets, monoids and topological spaces at once. Neither converse holds in general ([[cat.cancel.monic-not-injective]], [[cat.cancel.epic-not-surjective]]).
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.iso.category-of-functions
+- cat.cancel.monic-not-injective
+- cat.cancel.epic-not-surjective
+annotations:
+  provenance:
+  - 'Written by Archē for #479.'
+requires:
+- atom: cat.iso.category-of-functions
+  capability: read
+  reason: The statement is about categories whose arrows are functions.
+- atom: cat.cancel.mono
+  capability: read
+  reason: The statement compares monic with injective.
+- atom: cat.cancel.epi
+  capability: read
+  reason: The statement compares epic with surjective.
+relations:
+- relation: generalises
+  target: cat.cancel.injective
+  reason: One half of that theorem about sets is clause 1 for the category of sets.
+- relation: generalises
+  target: cat.cancel.surjective
+  reason: One half of that theorem about sets is clause 2 for the category of sets.

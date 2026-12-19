@@ -3,7 +3,7 @@
 
 [All chapters](README.md) · PDF pages 99–107 (81–89)
 
-42 entries: 10 exact, 1 from a stronger result, 13 partial, 18 missing.
+42 entries: 11 exact, 1 from a stronger result, 12 partial, 18 missing.
 
 ## Text
 
@@ -11,7 +11,7 @@
 |---|---|---|---|---|---|
 | <a id="S.n10.1.set"></a>§10.1, set | 99–100 (81–82) | In Set the empty set is the only initial object, and the terminal objects are exactly the one-member sets. | Exact | [`cat.cancel.empty`](../../atoms/cat-cancel/cat.cancel.empty.yaml) (statement)<br>[`cat.cancel.singleton`](../../atoms/cat-cancel/cat.cancel.singleton.yaml) (statement) | Printed proof: none printed. |
 | <a id="S.d38"></a>Definition 38 | 100 (82) | Initial object: exactly one arrow to every object; terminal object: exactly one arrow from every object. | Exact | [`cat.cancel.initial`](../../atoms/cat-cancel/cat.cancel.initial.yaml) (definition)<br>[`cat.quotients.ends`](../../atoms/cat-quotients/cat.quotients.ends.yaml) (definition) |  |
-| <a id="S.n10.1.op-duality"></a>§10.1, op duality | 100 (82) | An object is initial in $C$ exactly when it is terminal in $C^{op}$. | Partial | [`cat.cancel.initial`](../../atoms/cat-cancel/cat.cancel.initial.yaml) (definition)<br>[`cat.square.opposite`](../../atoms/cat-square/cat.square.opposite.yaml) (definition)<br>[`cat.square.dual-rule`](../../atoms/cat-square/cat.square.dual-rule.yaml) (definition) | Gap: No atom states that initial in $C$ is the same as terminal in $C^{op}$, although both notions and the opposite category are held. |
+| <a id="S.n10.1.op-duality"></a>§10.1, op duality | 100 (82) | An object is initial in $C$ exactly when it is terminal in $C^{op}$. | Exact | [`cat.duality.notions`](../../atoms/cat-duality/cat.duality.notions.yaml) (statement) | Printed proof: none printed, [`cat.duality.notions.proof`](../../atoms/cat-duality/cat.duality.notions.proof.yaml) (proof, Lean). |
 | <a id="S.n10.1.pos"></a>§10.1, pos | 100 (82) | In Pos the empty poset is initial and every one-element poset is terminal. | **Missing** |  | Gap: Initial and terminal objects of Pos. |
 | <a id="S.n10.1.preorder"></a>§10.1, preorder | 100 (82) | A preorder read as a category has an initial object iff it has a minimum, dually for maxima; $(\mathbb N,\le)$ has only the first and $(\mathbb Z,\le)$ neither. | Partial | [`x.cat.order.poset-limit.solution`](../../atoms/cat-order/x.cat.order.poset-limit.solution.yaml) (solution, Lean)<br>[`cat.products.empty-terminal`](../../atoms/cat-products/cat.products.empty-terminal.yaml) (statement)<br>[`grp.order.eg-empty-join`](../../atoms/order/grp.order.eg-empty-join.yaml) (example)<br>[`cat.cancel.statuses`](../../atoms/cat-cancel/cat.cancel.statuses.yaml) (statement)<br>[`cat.order.thin`](../../atoms/cat-order/cat.order.thin.yaml) (statement) | Gap: For a partial order, a remark in the solution (and the Lean theorem PosetLimits.empty_diagram) identifies limits and colimits of the empty diagram with greatest and least elements. No atom states it for initial and terminal objects, or for a preorder, where several minima can occur. The ends of $(\mathbb N,\le)$ and $(\mathbb Z,\le)$ are held as joins and meets of the empty set only. |
 | <a id="S.n10.1.pointed-sets"></a>§10.1, pointed sets | 100 (82) | In pointed sets every singleton is both initial and terminal. | **Missing** |  | Gap: The null objects of the category of pointed sets. |

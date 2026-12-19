@@ -98,16 +98,15 @@
         58
       ],
       "about": "Each object has only one identity arrow.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.group.one-object",
-        "grp.foundations.neutral-element-unique"
+        "cat.iso.identity-unique",
+        "cat.group.one-object"
       ],
-      "gap": "Proved for a one-object category and for monoids. Missing for an object of an arbitrary category.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.foundations.neutral-element-unique"
+          "cat.iso.identity-unique.proof"
         ]
       }
     },
@@ -119,11 +118,15 @@
         58
       ],
       "about": "Different objects have different identity arrows.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Not stated anywhere; it follows because an arrow has one source. Closest: `cat.products.arrows`.",
+      "status": "exact",
+      "atoms": [
+        "cat.iso.identity-unique"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.iso.identity-unique.proof"
+        ]
       }
     },
     {
@@ -134,9 +137,18 @@
         58
       ],
       "about": "Objects can be traded for identity arrows, giving a definition of category with arrows only.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The arrows-only definition and its equivalence with the usual one are not held."
+      "status": "exact",
+      "atoms": [
+        "cat.iso.arrows-only-equivalent",
+        "cat.iso.arrows-only"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.iso.arrows-only-equivalent.proof"
+        ],
+        "note": "The book refers to another text for the details."
+      }
     },
     {
       "id": "S.d15.1",

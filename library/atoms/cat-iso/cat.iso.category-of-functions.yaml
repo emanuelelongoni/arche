@@ -1,0 +1,29 @@
+id: cat.iso.category-of-functions
+kind: definition
+cluster: cat-iso
+status: draft
+body: |-
+  **Definition (a category whose arrows are functions).** We say that *the arrows of a category $C$ are functions* when the following are given.
+
+  - Each object $A$ has an *underlying set* $|A|$.
+  - Each arrow $f \colon A \to B$ has an *underlying function* $|A| \to |B|$, which we also write $f$. Two arrows from $A$ to $B$ with the same underlying function are equal.
+  - The underlying function of $1_A$ is the identity function of $|A|$, and that of $g \circ f$ is the composite $x \mapsto g(f(x))$.
+
+  Sets with functions, groups with homomorphisms, vector spaces with linear maps, partially ordered sets with monotone maps and topological spaces with continuous maps are examples.
+
+  Two points matter later. A function $|A| \to |B|$ need not be an arrow. And different objects may have the same underlying set, as the discrete and the indiscrete space on two points do ([[cat.arrows.continuous]]).
+
+  In the category made from a preorder, an arrow is a pair of related objects ([[cat.order.thin]]). Its definition gives no underlying sets.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.arrows.continuous
+- cat.order.thin
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The statement uses the source and target of an arrow, identity arrows, composites and the laws
+    of a category.

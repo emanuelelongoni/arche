@@ -11,6 +11,7 @@ import Arche.Lessons.Category.Bidual
 import Arche.Lessons.Category.Biproduct
 import Arche.Lessons.Category.BuildCategories
 import Arche.Lessons.Category.Cancellation
+import Arche.Lessons.Category.CancelRules
 import Arche.Lessons.Category.CharacteristicEqualiser
 import Arche.Lessons.Category.CofinalStages
 import Arche.Lessons.Category.ComposedArrows
@@ -23,12 +24,16 @@ import Arche.Lessons.Category.EvaluationBoundary
 import Arche.Lessons.Category.FamilyProducts
 import Arche.Lessons.Category.Ferry
 import Arche.Lessons.Category.Forget
+import Arche.Lessons.Category.FormalDuality
+import Arche.Lessons.Category.FormalDerivations
 import Arche.Lessons.Category.Forks
 import Arche.Lessons.Category.GroupObjects
 import Arche.Lessons.Category.GroupEpis
+import Arche.Lessons.Category.FunctionCategories
 import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.HomotopicCohomology
 import Arche.Lessons.Category.InternalGroups
+import Arche.Lessons.Category.IsomorphismRules
 import Arche.Lessons.Category.JointlyMonic
 import Arche.Lessons.Category.MultigraphCategory
 import Arche.Lessons.Category.NaturalNumbersObject
@@ -50,6 +55,7 @@ import Arche.Lessons.Category.ResolutionStart
 import Arche.Lessons.Category.Retractions
 import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Category.ArrowLaws
+import Arche.Lessons.Category.ArrowsOnly
 import Arche.Lessons.Category.SeparatingTerminal
 import Arche.Lessons.Category.SetQuotients
 import Arche.Lessons.Category.SetsWithAction

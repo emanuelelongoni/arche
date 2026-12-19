@@ -1,0 +1,50 @@
+id: cat.cancel.thin-arrows.proof
+kind: proof
+cluster: cat-cancel
+status: draft
+body: |-
+  *Idea.* Two arrows with the same source and the same target are equal in this category. So there is never anything to cancel.
+
+  *Step 1: monic.* Let $f \colon a \to b$ be an arrow and let $u, v \colon x \to a$ satisfy $f \circ u = f \circ v$. Both $u$ and $v$ go from $x$ to $a$. There is at most one such arrow ([[cat.order.thin]]), so $u = v$. The equation was not needed.
+
+  *Step 2: epic.* Let $u, v \colon b \to y$ satisfy $u \circ f = v \circ f$. Both go from $b$ to $y$, so $u = v$.
+
+  *Step 3: no inverse.* An inverse of $a \to b$ would be an arrow $b \to a$. It exists only if $b \preccurlyeq a$. So when $b \preccurlyeq a$ fails, the arrow has no inverse.
+
+  *Step 4: partial orders.* Let $\preccurlyeq$ be antisymmetric and let $a \to b$ be an arrow that is not an identity arrow. The only arrow from $a$ to $a$ is $1_a$, so $a \neq b$. If $b \preccurlyeq a$ held as well, antisymmetry would give $a = b$. So clause 2 applies. $\blacksquare$
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.order.thin
+proves: cat.cancel.thin-arrows
+annotations:
+  provenance:
+  - 'Written by Archē for #477.'
+requires:
+- atom: cat.order.thin
+  capability: apply
+  reason: There is at most one arrow from one object to another, and it exists exactly when the two are
+    related.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Check the definition for a pair that ends at a.
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Check the definition for a pair that starts at b.
+steps:
+- id: monic
+  output: Two arrows x → a are equal.
+- id: epic
+  output: Two arrows b → y are equal.
+- id: no-return
+  output: Without b ≼ a there is no arrow b → a.
+- id: partial
+  output: In a partial order an arrow that is not an identity has different ends, so clause 2 applies.
+  after:
+  - no-return
+lean:
+  path: lean/Arche/Lessons/Category/CancelRules.lean
+  declaration: Arche.Lessons.Category.CancelRules.thinArrows
+  scope: Both clauses and the case of a partial order, for any reflexive and transitive relation on objects in any
+    universe, with the category built in the certificate of cat.order.thin. An identity arrow is written as the
+    arrow given by an equality of its ends. The remark on the smallest example is not part of it.

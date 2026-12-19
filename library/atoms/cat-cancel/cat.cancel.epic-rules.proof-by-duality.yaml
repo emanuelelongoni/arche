@@ -1,0 +1,62 @@
+id: cat.cancel.epic-rules.proof-by-duality
+kind: proof
+cluster: cat-cancel
+status: draft
+body: |-
+  *Idea.* The rules for monic arrows are known for all categories ([[cat.cancel.monic-rules]]). Each is a sentence about arrows in the language of [[cat.duality.language]]. By the duality principle its dual is true in all categories as well. It remains to read the three duals.
+
+  In that language $\operatorname{Mono}(f)$ says that $f$ is monic, and its dual $\operatorname{Epi}(f)$ says that $f$ is epic ([[cat.duality.dual-formula]]). All the free variables below are bound by $\forall$ in front.
+
+  *Step 1: identities.* The rule for monic arrows is $\operatorname{Id}(i, A) \to \operatorname{Mono}(i)$. Its dual is $\operatorname{Id}(i, A) \to \operatorname{Epi}(i)$. So identity arrows are epic.
+
+  *Step 2: composites.* The rule is
+  $$\operatorname{Comp}(f, g, h) \wedge \operatorname{Mono}(f) \wedge \operatorname{Mono}(g) \to \operatorname{Mono}(h) .$$
+  Its dual is
+  $$\operatorname{Comp}(g, f, h) \wedge \operatorname{Epi}(f) \wedge \operatorname{Epi}(g) \to \operatorname{Epi}(h) .$$
+  Here $h = f \circ g$. Exchange the names $f$ and $g$. The sentence now says that $g \circ f$ is epic if $f$ and $g$ are.
+
+  *Step 3: factors.* The rule is $\operatorname{Comp}(f, g, h) \wedge \operatorname{Mono}(h) \to \operatorname{Mono}(f)$: the arrow applied first is monic. Its dual is
+  $$\operatorname{Comp}(g, f, h) \wedge \operatorname{Epi}(h) \to \operatorname{Epi}(f) .$$
+  Now $h = f \circ g$, and $f$ is the arrow applied *last*. Exchanging the names gives: if $g \circ f$ is epic, then $g$ is epic.
+
+  By clause 1 of [[cat.duality.principle]] the three dual sentences are true in every category. $\blacksquare$
+
+  *What to watch.* The word "first" became "last" in step 3 without any new argument. This is the part that is easy to get wrong when one dualises in words.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.cancel.monic-rules
+- cat.duality.language
+- cat.duality.dual-formula
+- cat.duality.principle
+proves: cat.cancel.epic-rules
+annotations:
+  provenance:
+  - 'Written by Archē for #478.'
+requires:
+- atom: cat.cancel.monic-rules
+  capability: apply
+  reason: These are the three sentences that are dualised.
+- atom: cat.duality.principle
+  capability: apply
+  reason: A sentence that is true in every category has a dual that is true in every category.
+- atom: cat.duality.dual-formula
+  capability: apply
+  reason: Form the dual of each rule and read it.
+- atom: cat.duality.language
+  capability: apply
+  reason: Write each rule as a sentence.
+steps:
+- id: identity
+  output: The dual of the rule for identity arrows says that they are epic.
+- id: composite
+  output: The dual of the rule for composites is the same rule with epic arrows, after renaming.
+- id: factor
+  output: In the dual of the rule for factors the arrow applied last is the epic one.
+lean:
+  path: lean/Arche/Lessons/Category/FormalDuality.lean
+  declaration: Arche.Lessons.Category.FormalDuality.epicRulesByDuality
+  scope: The three rules for epic arrows in any category, obtained from the duality principle and the rules for
+    monic arrows. The three sentences are ruleId, ruleComp and ruleFactor, dualRules computes their duals as formulas,
+    validMonic and validEpic are the two states of truth in every category, and the last step reads the duals with
+    f and g exchanged. The direct proof is not used.

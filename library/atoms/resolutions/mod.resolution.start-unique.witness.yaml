@@ -1,0 +1,49 @@
+id: mod.resolution.start-unique.witness
+kind: witness
+cluster: resolutions
+status: draft
+refutes: mod.resolution.start-unique
+body: |-
+  Take $R = \mathbb Z$ and
+  $$P \colon\quad 0 \to \mathbb Z \to 0, \qquad\qquad M \colon\quad \mathbb Z \xrightarrow{\,2\,} \mathbb Z \to 0,$$
+  each in degrees $-1, 0, 1$. So $P^0 = M^{-1} = M^0 = \mathbb Z$, the other three modules are $0$, and $d_M^{-1}(k) = 2k$. Let $A = H^0(M) = \mathbb Z / 2\mathbb Z$ and let $\theta$ be the identity. Let $\varphi \colon H^0(P) \to A$ be $\varphi([x]) = [x]$.
+
+  *Step 1: the hypotheses hold.* The composites $d^0 d^{-1}$ are zero because $d^0 = 0$ in both rows. The only boundary in $P^0$ is $0$, so $\varphi$ is well defined, and it is linear. The module $\mathbb Z$ is projective. Indeed, let $\mu \colon N \to N'$ be linear and onto, and let $p \colon \mathbb Z \to N'$ be linear. Choose $n \in N$ with $\mu(n) = p(1)$ and put $\hat p(k) = kn$. Then $\hat p$ is linear and $\mu(\hat p(k)) = k\,p(1) = p(k)$.
+
+  *Step 2: two lifts.* Let $\alpha(x) = x$ and $\beta(x) = -x$. Every element of $M^0$ is a cycle, so both are linear maps $P^0 \to \ker d_M^0$. For $\alpha$ we have $[\alpha(x)] = [x] = \varphi([x])$. For $\beta$ we use $x - (-x) = 2x = d_M^{-1}(x)$, which is a boundary, so $[\beta(x)] = [-x] = [x] = \varphi([x])$.
+
+  *Step 3: they differ.* $\alpha(1) = 1$ and $\beta(1) = -1$. So there are two lifts of the same $\varphi$, and the claim is false. $\blacksquare$
+
+  *A resolution by free modules.* The map $k \mapsto 2k$ is injective. So the homology of $M$ in degree $-1$ is zero, and $M$, continued by zero modules, is the free resolution of $\mathbb Z / 2 \mathbb Z$ from [[mod.tor.row]] with $m = 2$.
+
+  *Uniqueness up to homotopy is not touched.* Let $h \colon P^0 \to M^{-1}$ be $h(x) = x$. Step 2 says $\alpha - \beta = d_M^{-1} \circ h$. So the two lifts differ by a map of the kind a homotopy allows.
+source:
+  path: library/sources/A.p652-655.lemma-6-3.json
+  part: start-unique.witness
+references:
+- A.p652-655.lemma-6-3.uniqueness
+- A.p567-570.ring
+requires:
+- atom: mod.resolution.projective
+  capability: apply
+  reason: Step 1 checks the definition for ℤ by choosing a preimage of p(1).
+- atom: mod.balance.homology
+  capability: apply
+  reason: Two cycles have the same class when their difference is a boundary.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Linear maps over ℤ are used on elements, and k ↦ kn is linear by the module laws.
+- atom: mod.tor.row
+  capability: apply
+  reason: The closing remark recognises M as the free resolution of the residues modulo 2.
+steps:
+- id: hypotheses
+  output: The two rows, θ and φ satisfy the hypotheses, and ℤ is projective.
+- id: lifts
+  output: x ↦ x and x ↦ −x both satisfy the equation for a lift.
+  after:
+  - hypotheses
+- id: differ
+  output: The two lifts differ at 1.
+  after:
+  - lifts

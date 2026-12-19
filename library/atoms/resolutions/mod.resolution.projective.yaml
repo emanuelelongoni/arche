@@ -1,0 +1,23 @@
+id: mod.resolution.projective
+kind: definition
+cluster: resolutions
+status: draft
+body: |-
+  Let $R$ be a ring with $1$. All modules are left $R$-modules.
+
+  A module $P$ is **projective** if for every linear map $\mu \colon M \to N$ that is onto, and every linear map $p \colon P \to N$, there is a linear map $\hat p \colon P \to M$ with
+  $$\mu \circ \hat p = p .$$
+  Such a $\hat p$ is a **lift** of $p$ along $\mu$.
+
+  *What is asked.* Each single value $p(x)$ has a preimage under $\mu$, because $\mu$ is onto. The condition is that the preimages can be chosen so that $x \mapsto \hat p(x)$ is linear. It says that a lift exists. It does not say that there is only one.
+source:
+  path: library/sources/A.p652-655.lemma-6-3.json
+  part: projective
+references:
+- A.p567-570.projective
+- A.p567-570.lifting
+- A.p640-643.projective
+requires:
+- atom: mod.balance.linear
+  capability: read
+  reason: The objects are left modules over one ring and the maps are linear.

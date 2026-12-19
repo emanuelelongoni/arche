@@ -1,0 +1,93 @@
+id: x.top.sep.dense-extension.solution
+kind: solution
+cluster: top-separation
+status: draft
+body: |-
+  *Idea.* Continuity lets information from $A$ reach every point of $X$, because every nonempty open set contains a point of $A$. If $Y$ can separate points, this fixes the value of an extension everywhere. An indiscrete $Y$ separates nothing, so the value stays free. And if the values of $f$ on the two sides of a missing point disagree, no value there is possible.
+
+  **Part 1.** Let $g$ and $h$ be extensions of $f$. Suppose, for a contradiction, that $g(x) \ne h(x)$ for some $x \in X$.
+
+  *Step 1: separate the two values.* Since $Y$ is Hausdorff, there are disjoint open sets $U, V \subseteq Y$ with $g(x) \in U$ and $h(x) \in V$.
+
+  *Step 2: carry the separation back to $X$.* Let $W = g^{-1}(U) \cap h^{-1}(V)$. Both inverse images are open because $g$ and $h$ are continuous, so $W$ is open. It contains $x$, so it is not empty.
+
+  *Step 3: density gives a point where $g$ and $h$ agree.* This is the decisive step. The nonempty open set $W$ contains a point $a \in A$. There $g(a) = f(a) = h(a)$. But $a \in W$ says that $g(a) \in U$ and $h(a) \in V$, so this one value lies in $U \cap V = \emptyset$, a contradiction. Hence $g = h$.
+
+  **Part 2.** Let $X = \lbrace 0, 1 \rbrace$ with open sets $\emptyset$, $\lbrace 1 \rbrace$ and $X$, let $A = \lbrace 1 \rbrace$, let $Y = \lbrace 0, 1 \rbrace$ with the indiscrete topology, and let $f(1) = 1$.
+
+  *Step 4: $A$ is dense.* The nonempty open sets are $\lbrace 1 \rbrace$ and $X$, and both contain $1$.
+
+  *Step 5: two extensions.* Every function $k$ from a topological space $Z$ to $Y$ is continuous, because the only open sets of $Y$ are $\emptyset$ and $Y$, with inverse images $\emptyset$ and $Z$. So $f$ is continuous, and so are the constant function $g(x) = 1$ and the function $h(x) = x$ from $X$ to $Y$. Both take the value $1$ at the point $1$, so both extend $f$. They are different, since $g(0) = 1$ and $h(0) = 0$.
+
+  **Part 3.** Let $X = \mathbb{R}$ with its usual topology, let $A = \mathbb{R} \setminus \lbrace 0 \rbrace$, and let $Y = \lbrace 0, 1 \rbrace$ with the discrete topology. Let $f(x) = 0$ for $x < 0$ and $f(x) = 1$ for $x > 0$.
+
+  *Step 6: $A$ is dense.* Let $U \subseteq \mathbb{R}$ be open with a point $x \in U$. There is $\varepsilon > 0$ with $(x - \varepsilon, x + \varepsilon) \subseteq U$. The points $x$ and $x + \varepsilon/2$ of $U$ are different, so at least one of them is not $0$ and lies in $A$.
+
+  *Step 7: $f$ is continuous.* We have $f^{-1}(\lbrace 0 \rbrace) = A \cap (-\infty, 0)$ and $f^{-1}(\lbrace 1 \rbrace) = A \cap (0, \infty)$, and both are open in $A$. The inverse image of any subset of $Y$ is a union of some of these two sets, so it is open.
+
+  *Step 8: there is no extension.* Suppose $g : \mathbb{R} \to Y$ is an extension of $f$. Since $Y$ is discrete, $\lbrace g(0) \rbrace$ is open, so $V = g^{-1}(\lbrace g(0) \rbrace)$ is open. It contains $0$, so it contains $(-\varepsilon, \varepsilon)$ for some $\varepsilon > 0$. Then $-\varepsilon/2$ and $\varepsilon/2$ both lie in $V$, and
+  $$0 = f(-\varepsilon/2) = g(-\varepsilon/2) = g(0) = g(\varepsilon/2) = f(\varepsilon/2) = 1,$$
+  a contradiction. $\blacksquare$
+
+  *Where the hypotheses enter.* In part 1 the Hausdorff property is used in step 1, continuity of the extensions in step 2 and density in step 3. Continuity of $f$ is not used there: the argument holds for any function $f : A \to Y$. If $A$ is empty, density forces $X$ to be empty, and part 1 then compares two functions on the empty set. Part 2 shows that part 1 fails without a condition on $Y$. In part 3 the target is Hausdorff, since $\lbrace 0 \rbrace$ and $\lbrace 1 \rbrace$ are disjoint open sets. So the hypotheses of part 1 do not imply that an extension exists.
+source:
+  path: library/sources/B.x3.1.json
+  part: solution
+solves: x.top.sep.dense-extension
+references:
+- arche.sep.dense-extension
+- B.x3.1.density
+- B.x3.1.hausdorff
+- B.x3.1.sierpinski
+- B.x3.1.limits
+requires:
+- atom: top.base.dense
+  capability: apply
+  reason: Step 3 finds a point of A in a nonempty open set, and steps 4 and 6 check density by the same
+    test.
+- atom: top.sep.pairs
+  capability: apply
+  reason: Step 1 separates two different values by disjoint open sets, and the closing paragraph checks
+    the Hausdorff property of the discrete pair.
+- atom: top.limits.continuity
+  capability: apply
+  reason: Steps 2, 5, 7 and 8 pull back open sets, with the discrete and the indiscrete topology on the
+    target.
+- atom: top.sierpinski.rows
+  capability: apply
+  reason: Part 2 takes X to be the key S with open sets ∅, {1} and S.
+- atom: top.base.metric
+  capability: apply
+  reason: In steps 6 and 8 an open set of real numbers contains an interval centred at each of its points,
+    and in step 7 the two half-lines are open.
+steps:
+- id: separate
+  output: Different values g(x) and h(x) lie in disjoint open sets U and V.
+- id: pullback
+  output: The set W of points sent into U by g and into V by h is open and contains x.
+  after:
+  - separate
+- id: agree
+  output: A point of A in W would have its common value in both U and V, so g = h.
+  after:
+  - pullback
+- id: open-point
+  output: The point 1 is dense in the two-point space whose open sets are ∅, {1} and the whole space.
+- id: two
+  output: The constant function 1 and the function x ↦ x are two different extensions of f.
+  after:
+  - open-point
+- id: punctured
+  output: The nonzero real numbers are dense in the real line.
+- id: step-function
+  output: The function with value 0 on the negative and 1 on the positive numbers is continuous on the
+    nonzero real numbers.
+- id: none
+  output: A continuous extension would have one value on an interval around 0, where f takes both values.
+  after:
+  - step-function
+relations:
+- relation: contrasts-with
+  target: top.limits.lamps
+  reason: There a request on two separate points has no continuous extension because the topology on their
+    union is indiscrete. In part 3 the request already lives on a dense subspace of the real line.

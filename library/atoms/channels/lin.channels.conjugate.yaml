@@ -1,0 +1,37 @@
+id: lin.channels.conjugate
+kind: statement
+cluster: channels
+status: draft
+body: |-
+  Let $V$ be a finite-dimensional inner product space over $\mathbb{R}$ or $\mathbb{C}$, let $T$ be a linear operator on $V$ with adjoint $T^*$, and suppose that $T$ is normal, that is, $T^*T = TT^*$. Then the following hold.
+
+  1. For every scalar $\lambda$ and every $v \in V$, the zero vector included,
+     $$Tv = \lambda v \iff T^*v = \overline{\lambda}\, v.$$
+  2. For every scalar $\lambda$, the subspace $\ker(T - \lambda I)$ is equal to $\ker(T^* - \overline{\lambda} I)$.
+  3. The eigenvalues of $T^*$ are the conjugates of the eigenvalues of $T$, that is, $\operatorname{Spec}(T^*) = \lbrace \overline{\lambda} : \lambda \in \operatorname{Spec}(T) \rbrace$.
+
+  Over $\mathbb{R}$ the bar changes nothing.
+source:
+  path: library/sources/L.p322-325.orthogonal.json
+  part: conjugate
+references:
+- L.p322-325.orthogonal
+- lin.channels.setting
+requires:
+- atom: lin.rail.adjoint
+  capability: read
+  reason: Read T* by its defining identity ⟨Tx,y⟩ = ⟨x,T*y⟩.
+- atom: lin.rail.inner
+  capability: read
+  reason: Read the inner product over ℝ or ℂ, where conjugation is the identity on ℝ.
+- atom: lin.turn.eigen
+  capability: read
+  reason: Read Spec as the set of λ in the given field for which some nonzero v satisfies Tv = λv.
+relations:
+- relation: generalises
+  target: lin.channels.adjoint
+  reason: That statement is the direction from T to T* in part 1, over ℂ. This one adds the converse, the
+    equality of eigenspaces and of spectra up to conjugation, and the real case.
+- relation: uses
+  target: lin.channels.normal
+  reason: Over ℂ the hypothesis T*T = TT* is this definition. Here the same equation is also read over ℝ.

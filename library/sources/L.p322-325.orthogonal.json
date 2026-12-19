@@ -9,7 +9,7 @@
   "assignment": "M034",
   "unit": "L.p322-325.orthogonal",
   "passage": "L.p322-325",
-  "conventions": "Read normality from the introduction to Theorem 8.29. The displayed hypotheses do not repeat it. Use the forward vector implication of part 6 and the eigenspace result of part 8 over ℂ.",
+  "conventions": "Read normality from the introduction to Theorem 8.29. The displayed hypotheses do not repeat it. Use the forward vector implication of part 6 and the eigenspace result of part 8 over ℂ. Parts 3 and 6 in full are read over ℝ and ℂ, as printed. The source writes τ for the operator T, and its inner product is linear in the first slot.",
   "occurrences": {
     "L.p322-325.setting": {
       "role": "passage",
@@ -30,6 +30,25 @@
         "setting"
       ]
     },
+    "L.p322-325.norms": {
+      "role": "passage",
+      "section": "Chapter 8",
+      "label": "Theorem 8.29, part 3",
+      "pdf": [
+        324,
+        324
+      ],
+      "printed": [
+        319,
+        319
+      ],
+      "y": 599.7,
+      "order": 2,
+      "summary": "A normal operator and its adjoint give equal inner products of images, hence equal norms and equal kernels. The same part also equates the ranks, which is not treated here.",
+      "parts": [
+        "equal-norms"
+      ]
+    },
     "L.p322-325.orthogonal": {
       "role": "passage",
       "section": "Chapter 8",
@@ -43,10 +62,11 @@
         320
       ],
       "y": 137.2,
-      "order": 2,
-      "summary": "Conjugate the eigenvalue when passing to the adjoint. Here use the forward implication.",
+      "order": 3,
+      "summary": "Conjugate the eigenvalue when passing to the adjoint. The display is an equivalence for every vector, restated for spectra and eigenspaces. lin.channels.adjoint uses the forward implication, lin.channels.conjugate the whole part.",
       "parts": [
-        "adjoint"
+        "adjoint",
+        "conjugate"
       ]
     },
     "L.p322-325.separate": {
@@ -62,16 +82,54 @@
         320
       ],
       "y": 289.6,
-      "order": 3,
+      "order": 4,
       "summary": "Distinct eigenvalues yield mutually orthogonal eigenspaces.",
       "parts": [
         "separate"
       ]
     },
+    "L.p322-325.norms.proof": {
+      "role": "passage",
+      "section": "Chapter 8",
+      "label": "Proof of Theorem 8.29, part 3",
+      "pdf": [
+        325,
+        325
+      ],
+      "printed": [
+        320,
+        320
+      ],
+      "y": 378.6,
+      "order": 5,
+      "summary": "Move the operator across the inner product, use normality, and move the adjoint back. Equal norms give equal kernels. The rank sentence that follows is not treated here.",
+      "parts": [
+        "equal-norms.proof"
+      ]
+    },
+    "L.p322-325.conjugate.proof": {
+      "role": "passage",
+      "section": "Chapter 8",
+      "label": "Proof of Theorem 8.29, part 6",
+      "pdf": [
+        326,
+        326
+      ],
+      "printed": [
+        321,
+        321
+      ],
+      "y": 111.3,
+      "order": 6,
+      "summary": "The proof continues on the page after this passage. Apply part 3 to the shifted operator and read the two kernels. That the shift is normal is the case x − λ of part 1(c), at y 562.9 on physical page 324, whose proof is left to the reader. The adjoint of the shift is written without a reason. Both reasons are written out here.",
+      "parts": [
+        "conjugate.proof"
+      ]
+    },
     "arche.channels.error": {
       "role": "independent-solution",
       "origin": "Archē M034, How many steps to silence?",
-      "order": 4,
+      "order": 7,
       "summary": "Use the error in the proposed conjugate equation to prove the forward implication, then compare two distinct eigenvalues.",
       "parts": [
         "adjoint.proof",
@@ -81,13 +139,17 @@
   },
   "successors": {
     "setting": "lin.channels.setting",
+    "equal-norms": "lin.channels.equal-norms",
+    "equal-norms.proof": "lin.channels.equal-norms.proof",
     "adjoint": "lin.channels.adjoint",
     "adjoint.proof": "lin.channels.adjoint.proof",
+    "conjugate": "lin.channels.conjugate",
+    "conjugate.proof": "lin.channels.conjugate.proof",
     "separate": "lin.channels.separate",
     "separate.proof": "lin.channels.separate.proof"
   },
   "gaps": {
-    "scope": "No reverse implication, spectrum comparison, parts 1–5 or 7, or printed proof route. These remain separate units.",
+    "scope": "No parts 1, 2, 4, 5 or 7 as statements, no equality of ranks in part 3, and no printed proof route for part 8. The case x − λ of part 1(c) is proved inside lin.channels.conjugate.proof. These remain separate units.",
     "review": "Draft. Independent source, mathematical and teaching readings remain open."
   }
 }

@@ -1,0 +1,109 @@
+id: x.ring.residues.product.solution
+kind: solution
+cluster: residues
+status: draft
+solves: x.ring.residues.product
+body: |-
+  *Idea.* A ring map into $\hat{\mathbb{Z}}$ is a compatible family of maps to the rings $\mathbb{Z}/n\mathbb{Z}$. A family of ring maps to the rings $\mathbb{Z}_p$ is a family of maps to the rings $\mathbb{Z}/p^r\mathbb{Z}$, compatible for each prime. The solution of the first bullet shows that the second kind of data extends to the first kind in exactly one way. This gives the universal property.
+
+  For a prime $p$ let $\pi_p \colon \hat{\mathbb{Z}} \to \mathbb{Z}_p$ be the ring map that keeps the coordinates at the powers of $p$, so $\pi_p(x)_r = x_{p^r}$. All rings here are commutative, and ring maps preserve $1$. We prove:
+
+  (a) For every commutative ring $B$ and every family of ring maps $h_p \colon B \to \mathbb{Z}_p$, one for each prime $p$, there is exactly one ring map $F \colon B \to \hat{\mathbb{Z}}$ with $\pi_p \circ F = h_p$ for every $p$.
+
+  (b) The ring map $\theta \colon \hat{\mathbb{Z}} \to \prod_p \mathbb{Z}_p$, $\theta(x) = (\pi_p(x))_p$, is an isomorphism.
+
+  (c) The rings $\operatorname{End}(\mathbb{Q}/\mathbb{Z})$ and $\prod_p \mathbb{Z}_p$ are isomorphic. The isomorphism sends $f$ to the family whose coordinate at $p$ and $r$ is the class of $a$ modulo $p^r$, where $f(1/p^r) = a/p^r$ in $\mathbb{Q}/\mathbb{Z}$.
+
+  *Step 1: from $\mathbb{Z}_p$ to prime powers.* For $b \in B$, $p$ prime and $r \ge 1$ put $f_{p,r}(b) = h_p(b)_r$. Each $f_{p,r} \colon B \to \mathbb{Z}/p^r\mathbb{Z}$ is a ring map, because the operations of $\mathbb{Z}_p$ are coordinatewise. For $1 \le s \le r$ the reduction of $f_{p,r}(b)$ modulo $p^s$ is $f_{p,s}(b)$, because $h_p(b)$ is a compatible tuple.
+
+  *Step 2: to all moduli.* By [[x.ring.residues.combine.solution]] there is exactly one compatible family of ring maps $f_n \colon B \to \mathbb{Z}/n\mathbb{Z}$, $n \ge 1$, with $f_{p^r} = f_{p,r}$ for every prime $p$ and every $r \ge 1$.
+
+  *Step 3: into the limit.* By the limit property [[ring.residues.full]] there is exactly one ring map $F \colon B \to \hat{\mathbb{Z}}$ with $F(b)_n = f_n(b)$ for all $n \ge 1$ and $b \in B$.
+
+  *Step 4: $F$ has the given components.* For $r \ge 1$,
+  $$\pi_p(F(b))_r = F(b)_{p^r} = f_{p^r}(b) = f_{p,r}(b) = h_p(b)_r.$$
+  So $\pi_p \circ F = h_p$. If the forced coordinate modulo $p^0 = 1$ is included in $\mathbb{Z}_p$, it agrees too, because there is only one class modulo $1$.
+
+  *Step 5: $F$ is the only one.* Let $G \colon B \to \hat{\mathbb{Z}}$ be a ring map with $\pi_p \circ G = h_p$ for every $p$. The maps $g_n(b) = G(b)_n$ form a compatible family, because $G(b)$ is a compatible tuple. Also $g_{p^r}(b) = \pi_p(G(b))_r = h_p(b)_r = f_{p,r}(b)$ for $r \ge 1$. The uniqueness in step 2 gives $g_n = f_n$ for all $n$, and the uniqueness in step 3 gives $G = F$. This proves (a).
+
+  *Step 6: comparison with the ring of families.* Let $P = \prod_p \mathbb{Z}_p$ with coordinate projections $q_p \colon P \to \mathbb{Z}_p$. Then $q_p \circ \theta = \pi_p$. Apply (a) to the ring $P$ and the maps $q_p$. It gives a ring map $\sigma \colon P \to \hat{\mathbb{Z}}$ with $\pi_p \circ \sigma = q_p$ for every $p$. We check both composites.
+
+  - $q_p \circ \theta \circ \sigma = \pi_p \circ \sigma = q_p$ for every $p$. An element of $P$ is determined by its coordinates, so $\theta \circ \sigma = \operatorname{id}_P$.
+  - $\pi_p \circ \sigma \circ \theta = q_p \circ \theta = \pi_p$ for every $p$. The identity of $\hat{\mathbb{Z}}$ satisfies the same equations, so the uniqueness in (a), for the ring $\hat{\mathbb{Z}}$ and the maps $\pi_p$, gives $\sigma \circ \theta = \operatorname{id}_{\hat{\mathbb{Z}}}$.
+
+  So $\theta$ is an isomorphism with inverse $\sigma$. This proves (b).
+
+  *Step 7: the endomorphism ring.* The solution [[x.ring.residues.endomorphisms.solution]] of VIII.1.20 gives a ring isomorphism $\Phi \colon \operatorname{End}(\mathbb{Q}/\mathbb{Z}) \to \hat{\mathbb{Z}}$ with inverse $\Psi$, where $\Phi(f)_n$ is the class of $a$ modulo $n$ with $f(1/n) = a/n$ in $\mathbb{Q}/\mathbb{Z}$. Then $\theta \circ \Phi$ is an isomorphism with inverse $\Psi \circ \sigma$. Its coordinate at $p$ and $r$ is $\pi_p(\Phi(f))_r = \Phi(f)_{p^r}$, the class described in (c). $\blacksquare$
+
+  *Where the hypotheses enter.* The maps $h_p$ for all primes are needed together, because the family in step 2 uses every prime that divides $n$. No relation between $h_p$ and $h_q$ for different primes is asked for. The compatibility inside one $\mathbb{Z}_p$ is used in step 1.
+source:
+  path: library/sources/A.xVIII.1.21.json
+  part: product-solution
+references:
+- arche.residues.product
+- x.ring.residues.prime-product
+requires:
+- atom: x.ring.residues.combine.solution
+  capability: apply
+  reason: Steps 2 and 5 use the existence and the uniqueness of the compatible family over all moduli.
+- atom: ring.residues.full
+  capability: apply
+  reason: Steps 3 and 5 use the limit property of the ring of compatible tuples over all moduli.
+- atom: ring.residues.restriction
+  capability: apply
+  reason: It gives the projections from the limit to the p-adic integers and their coordinates.
+- atom: ring.residues.tower
+  capability: apply
+  reason: Steps 1 and 4 read a p-adic integer as a compatible tuple with coordinatewise operations and one class modulo 1.
+- atom: x.ring.residues.endomorphisms.solution
+  capability: apply
+  reason: Step 7 uses the isomorphism with End(ℚ/ℤ) and its description by numerators.
+steps:
+- id: primes
+  output: The coordinates of the maps h_p are ring maps to ℤ/pʳℤ for r ≥ 1, compatible for s ≤ r.
+  inputs:
+  - ring.residues.tower
+- id: moduli
+  output: They extend to exactly one compatible family of ring maps to every ℤ/nℤ.
+  after:
+  - primes
+  inputs:
+  - x.ring.residues.combine.solution
+- id: limit
+  output: This family is the family of coordinates of exactly one ring map F into the limit.
+  after:
+  - moduli
+  inputs:
+  - ring.residues.full
+- id: components
+  output: The restriction of F at p is h_p, with the class modulo 1 treated apart.
+  after:
+  - limit
+  inputs:
+  - ring.residues.restriction
+- id: unique
+  output: A map with the same restrictions has the same coordinates at prime powers, hence at all n, hence is F.
+  after:
+  - moduli
+  - limit
+- id: comparison
+  output: The map θ to the ring of families has the inverse σ that the universal property supplies. Both composites are identities.
+  after:
+  - components
+  - unique
+- id: endomorphisms
+  output: Composing θ with the isomorphism of VIII.1.20 identifies End(ℚ/ℤ) with the product, with numerators at 1/pʳ as coordinates.
+  after:
+  - comparison
+  inputs:
+  - x.ring.residues.endomorphisms.solution
+lean:
+  path: lean/Arche/Lessons/Rings/ResiduesProduct.lean
+  declaration: Arche.Residues.productSolution
+  scope: >-
+    Parts (a), (b) and (c), for commutative rings B in an arbitrary universe, with the primes as index. Steps 1 to 5 are
+    the haves primes, moduli, limit, components and unique in productUniversal. They use combine and allLimit, and the
+    coordinate modulo p⁰ is its own case in components. Step 6 is toProduct (θ), fromProduct (σ, taken from
+    productUniversal at the coordinate projections), fromProductRestrict and the two composites toFrom and fromTo, which
+    give productRing. Step 7 is endomorphismProduct, the composite of endomorphismRing with productRing. Part (c) is
+    given both by the fraction map and for every integer numerator a, at every exponent r ≥ 0.

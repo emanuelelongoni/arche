@@ -19,7 +19,7 @@ body: |-
   $$E_j = \lbrace (r, s) \in P \times P : p_j(r) = p_j(s) \rbrace .$$
   Let $j, k \in K$ with $j \ne k$, and take $q$ from step 2. Then $(p, q) \in E_j$ and $(p, q) \notin E_k$. So $E_j \ne E_k$.
 
-  *Step 4: count.* By step 3, $j \mapsto E_j$ is injective from $K$ to the set of all subsets of $P \times P$. So $K$ is in bijection with a part of a set, and hence with a set. $\blacksquare$
+  *Step 4: count.* By step 3, $j \mapsto E_j$ is injective from $K$ to the set of all subsets of $P \times P$. So $K$ is in bijection with a part of a set. A part of a set is a set, so $K$ is in bijection with a set. $\blacksquare$
 
   *The examples.* If every factor is $\lbrace 0, 1 \rbrace$ then $K = J$, and the ordinals do not form a set. If every factor is $\lbrace 0 \rbrace$ then $K$ is empty.
 
@@ -37,7 +37,7 @@ requires:
   reason: "It gives the product of the factors in K when K is a set."
 - atom: cat.size.small
   capability: apply
-  reason: "A collection that injects into a set is in bijection with a set."
+  reason: "It says what has to be shown: that K is in bijection with a set."
 proves: cat.families.size-limit
 steps:
 - id: empty

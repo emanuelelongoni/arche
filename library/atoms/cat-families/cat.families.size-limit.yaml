@@ -5,6 +5,8 @@ status: draft
 body: |-
   Let $(X_j)_{j \in J}$ be a family of sets, where the collection $J$ of indices may be too large to be a set. Let $K$ consist of those $j$ for which $X_j$ has at least two members.
 
+  As in [[cat.families.small]], a *set* is a member of the universe in which we work. The collection $J$ may be a proper class, or a member of a larger universe.
+
   1. If some $X_j$ is empty, the family has a product in the category of sets, namely the empty set.
   2. Suppose that a family of members $x_j \in X_j$, one for each $j \in J$, is given. Then the family has a product in the category of sets if and only if $K$ is in bijection with a set.
 
@@ -13,7 +15,8 @@ body: |-
   If no factor is empty, a family $(x_j)$ as in clause 2 exists by the axiom of choice, in a form that also covers large families. In the examples it can be written down: take $x_j = 0$.
 source:
   path: library/evidence/smith-products.md
-references: []
+references:
+- cat.families.small
 requires:
 - atom: cat.families.product
   capability: read

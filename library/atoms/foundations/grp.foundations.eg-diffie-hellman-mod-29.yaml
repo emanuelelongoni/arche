@@ -17,6 +17,12 @@ body: |-
   *This key is not secret.* A listener sees $29$, $2$, $19$ and $23$. The powers $2, 4, 8, 16, 3, 6, 12, 24, 19$ reach $A = 19$ at the ninth step, so $a = 9$, and $23^9 \equiv 7$ is the key. The example shows the steps, not the security, which needs a prime far too large for such a list.
 source:
   path: library/index/RG/chapter-4.json
+lean:
+  path: lean/Arche/Lessons/Foundations/DiffieHellman.lean
+  declaration: Arche.Lessons.Foundations.DiffieHellman.numbers
+  scope: Every power modulo 29 that the example computes, the two ways to the key 7, and the listener's list
+    of nine powers of 2. That 2 generates the units modulo 29, by the test at the primes 2 and 7, is the
+    companion two_generates. Nothing is said about secrecy.
 references:
 - grp.foundations.primitive-root-mod-p
 - grp.foundations.diffie-hellman-keys-agree

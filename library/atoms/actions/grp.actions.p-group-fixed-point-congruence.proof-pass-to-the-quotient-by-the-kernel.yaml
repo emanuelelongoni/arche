@@ -21,6 +21,14 @@ body: |-
 source:
   path: library/index/RG/chapter-12.json
 proves: grp.actions.p-group-fixed-point-congruence
+lean:
+  path: lean/Arche/Lessons/Actions/PGroupCongruence.lean
+  declaration: Arche.Lessons.Actions.PGroupCongruence.card_fixedPoints_modEq
+  scope: Every group whose elements all have order a power of p, finite or infinite, acting on a finite set.
+    The definition quotientAction and the lemma quotient_finite are step 1, and the haves order, same and
+    count are steps 2 to 4. Two cited theorems are taken from Mathlib and used only for the finite quotient
+    G/K, namely that its order is a power of p and the congruence for a group of such an order. The empty set
+    is the companion empty_case.
 techniques:
 - atom: tech.factor-through-the-quotient
   citation: Step 1 replaces the action of G by the action of G/K.

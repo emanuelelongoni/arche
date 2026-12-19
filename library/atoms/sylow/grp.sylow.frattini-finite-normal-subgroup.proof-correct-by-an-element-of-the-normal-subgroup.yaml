@@ -21,6 +21,15 @@ body: |-
 source:
   path: library/index/RG/chapter-12.json
 proves: grp.sylow.frattini-finite-normal-subgroup
+lean:
+  path: lean/Arche/Lessons/Sylow/FrattiniFiniteNormal.lean
+  declaration: Arche.Lessons.Sylow.FrattiniFiniteNormal.frattini
+  scope: Every group G with a finite normal subgroup N, with P a Sylow p-subgroup of N seen in G. Gives G = N
+    N_G(P) as sets, and g = nu with n in N and uPu⁻¹ = P for every g. The steps are in the lemma factor, where
+    the haves moved and same_move are steps 1 and 2 and the lines from the comment rest on are step 3. That an
+    automorphism carries Sylow subgroups to Sylow subgroups, and that they are conjugate in N, are the cited
+    facts and come from Mathlib. The remark for p not dividing |N| is the companion coprime_case. The remark
+    on transitive actions is not certified.
 techniques:
 - atom: tech.frattini-argument
   citation: Steps 2 and 3 correct g by an element of N so that the result fixes P.

@@ -18,6 +18,15 @@ source:
   path: library/sources/RG.p208-223.splitting.json
   part: one-point.witness
 refutes: grp.permutations.false-whole-class-iff-odd-centraliser
+lean:
+  path: lean/Arche/Lessons/Permutations/ClassSplitting.lean
+  declaration: Arche.Lessons.Permutations.ClassSplitting.one_point_exception
+  scope: Permutations of Fin 1, with the class of A_1 taken inside the group A_1. The first five clauses are step 1,
+    namely that the identity is the only permutation, that A_1 is all of S_1, and that the class of the identity is
+    the singleton, lies in A_1 and is the A_1-class of the identity. The next two are step 2. The negation of
+    WholeClassTest 1 is step 3, derived from them, and refutes the claim for all n at least 1. The last clause is the
+    last paragraph, for all classes contained in A_n. It rests on whole_iff and, through it, on splitting_criterion,
+    which follows the proof of the criterion that repairs a conjugator.
 references:
 - RG.p208-223.splitting
 - grp.permutations.splitting-by-centraliser

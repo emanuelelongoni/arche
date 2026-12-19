@@ -128,6 +128,7 @@ import Arche.Lessons.Order.Partitions
 import Arche.Lessons.PGroups.BinaryCodes
 import Arche.Lessons.Permutations.AlternatingSimple
 import Arche.Lessons.Permutations.Cayley
+import Arche.Lessons.Permutations.ClassSplitting
 import Arche.Lessons.Permutations.FinitaryAlternating
 import Arche.Lessons.Permutations.Conjugacy
 import Arche.Lessons.Permutations.Cycles

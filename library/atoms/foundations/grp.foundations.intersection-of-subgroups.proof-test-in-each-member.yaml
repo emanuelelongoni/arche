@@ -7,9 +7,13 @@ body: |-
 
   *Idea.* The one-step test is a condition on pairs of elements. A pair in the intersection is a pair in every member, and every member passes the test.
 
-  Write $D = \bigcap_{i \in I} H_i$. Each $H_i$ is a subgroup, so $e \in H_i$ for every $i$ ([[grp.foundations.subgroup-tests]], statement 2), and $e \in D$, even if the family is empty. Let $a, b \in D$. For each $i \in I$, both $a$ and $b$ lie in $H_i$, so $a b^{-1} \in H_i$ by statement 4 of the tests. So $a b^{-1}$ lies in every $H_i$, that is, in $D$. By statement 4 of the tests, $D \le G$.
+  *Step 1: the test in each member.* Write $D = \lbrace x \in G : x \in H_i \text{ for every } i \in I \rbrace$. Each $H_i$ is a subgroup, so $e \in H_i$ for every $i$ ([[grp.foundations.subgroup-tests]], statement 2), and $e \in D$. Let $a, b \in D$. For each $i \in I$, both $a$ and $b$ lie in $H_i$, so $a b^{-1} \in H_i$ by statement 4 of the tests. So $a b^{-1}$ lies in every $H_i$, that is, in $D$. By statement 4 of the tests, $D \le G$. If $I$ is empty, the condition on $x$ is empty too, and $D = G$.
 
-  For the consequence: let $S \subseteq G$ and let $D_S$ be the intersection of all subgroups of $G$ containing $S$; the family contains $G$, so it is not empty. $D_S$ is a subgroup by the first part, it contains $S$ because every member does, and it lies inside every subgroup containing $S$ because it is the intersection of all of them. With $S=\{a\}$, [[grp.foundations.powers-form-a-subgroup]] identifies this smallest subgroup with $\langle a\rangle$. $\blacksquare$
+  *Step 2: the smallest subgroup containing a set.* Let $S \subseteq G$ and let $D_S$ be the intersection of all subgroups of $G$ containing $S$; the family contains $G$, so it is not empty. $D_S$ is a subgroup by step 1, it contains $S$ because every member does, and it lies inside every subgroup containing $S$ because it is the intersection of all of them.
+
+  *Step 3: one generator.* Let $S=\lbrace a\rbrace$. By [[grp.foundations.powers-form-a-subgroup]], $\langle a\rangle$ is a subgroup that contains $a$ and lies in every subgroup containing $a$. So it is one of the subgroups intersected, and it lies in all of them. Hence $D_S=\langle a\rangle$. $\blacksquare$
+
+  *Testing products and inverses separately.* Step 1 also works with statement 3 of the tests. If $a, b \in D$, then $ab$ and $a^{-1}$ lie in every $H_i$, and so in $D$. That $D$ is not empty still has to be checked, and $e \in D$ settles it.
 source:
   path: lessons/groups/foundations/07-subgroups.md
   first: 318
@@ -33,3 +37,16 @@ requires:
 - atom: grp.foundations.powers-form-a-subgroup
   capability: apply
   reason: Identify the smallest subgroup containing a singleton as the set of its generator’s powers.
+steps:
+- id: test
+  output: The intersection D of a family of subgroups contains e and every ab⁻¹ with a and b in D, so it is
+    a subgroup. For the empty family it is G.
+- id: smallest
+  output: The intersection of all subgroups containing S is a subgroup that contains S and lies in every
+    subgroup containing S.
+  after:
+  - test
+- id: singleton
+  output: For S with the one element a, it is the subgroup of powers of a.
+  after:
+  - smallest

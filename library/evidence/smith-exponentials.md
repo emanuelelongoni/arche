@@ -81,9 +81,10 @@ Two results are quoted. The sources were opened on 19 December 2026.
   book refers to, and Section 3.2 of T. Forster, A. Lewicki and A. Vidrine,
   *Category theory with stratified set theory*
   (<https://www.dpmms.cam.ac.uk/~tef10/lewickinonce26_5.pdf>). McLarty's paper
-  was not opened. It is cited as these authors report it. Holmes names NFU as
-  well, but his counting argument is only a sketch. So our text claims the
-  theorem for NF only.
+  was not opened. It is cited as these authors report it. For NFU we
+  report what Holmes says and what the book uses: the usual construction is
+  not available. The stronger statement, that no other construction works, is
+  quoted for NF only.
 
 ## Cartesian closed categories and the laws of exponents
 

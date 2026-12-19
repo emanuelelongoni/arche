@@ -16,7 +16,7 @@ body: |-
 
   *Step 4: compare kernels.* A vector is zero exactly when its norm is zero. By step 3, $Tv = 0$ if and only if $T^*v = 0$, so $\ker T = \ker T^*$. $\blacksquare$
 
-  *Where the hypotheses enter.* Normality is used once, in the middle of step 2. Positive definiteness is used once, in step 4. Finite dimension is the standing assumption that provides the adjoint, and no step uses it in another way. If $V = 0$, or if $v = 0$, every equality reads $0 = 0$.
+  *Where the hypotheses enter.* Normality is used once, in the middle of step 2. Positive definiteness is used once, in step 4. Finite dimension is the standing assumption that provides the adjoint, and no step uses it in another way. If $V = 0$, all three parts are trivially true, and for $v = 0$ both sides of part 2 are $0$.
 source:
   path: library/sources/L.p322-325.orthogonal.json
   part: equal-norms.proof
@@ -34,6 +34,17 @@ requires:
 - atom: lin.rail.length
   capability: apply
   reason: Read ⟨x,x⟩ as the square of the nonnegative number ‖x‖ in step 3.
+- atom: lin.channels.kernel
+  capability: apply
+  reason: Compare two kernels by testing each vector for membership in step 4.
+lean:
+  path: lean/Arche/Lessons/Linear/NormalEigenvectors.lean
+  declaration: Arche.Lessons.Linear.NormalEigenvectors.equalNorms
+  scope: All three parts of the statement, for every finite-dimensional inner product space over ℝ or ℂ,
+    dimension zero included, with T*T = TT* as the only hypothesis on T. Mathlib's inner product is linear
+    in the second slot, so ⟨x,y⟩ is written there with its arguments exchanged. The haves define and move are
+    step 1, where move is derived from define by conjugate symmetry. The three lines of pass are the three
+    equalities of step 2, norms is step 3 and kernels is step 4.
 steps:
 - id: move
   output: ⟨T*x,y⟩ = ⟨x,Ty⟩ for all x and y, from the defining identity by exchanging the slots.

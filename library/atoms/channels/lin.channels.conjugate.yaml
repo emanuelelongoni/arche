@@ -27,6 +27,9 @@ requires:
 - atom: lin.turn.eigen
   capability: read
   reason: Read Spec as the set of λ in the given field for which some nonzero v satisfies Tv = λv.
+- atom: lin.channels.kernel
+  capability: read
+  reason: Read ker(T − λI) as the set of vectors that T − λI sends to 0 in part 2.
 relations:
 - relation: generalises
   target: lin.channels.adjoint

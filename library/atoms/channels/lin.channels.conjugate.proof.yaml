@@ -50,6 +50,20 @@ requires:
 - atom: lin.turn.eigen
   capability: apply
   reason: Turn a nonzero vector in a kernel into an eigenvalue and back in step 5.
+- atom: lin.channels.kernel
+  capability: apply
+  reason: Read membership in the kernel of a shifted operator as the equation Tv = λv or T*v = λ̄v in steps 3 to
+    5.
+lean:
+  path: lean/Arche/Lessons/Linear/NormalEigenvectors.lean
+  declaration: Arche.Lessons.Linear.NormalEigenvectors.conjugate
+  scope: All three parts of the statement, over ℝ or ℂ and in every finite dimension, zero included, for every
+    scalar λ and every vector v, with T*T = TT* as the only hypothesis on T. The spectrum is written out as
+    the set of scalars with a nonzero eigenvector. Mathlib's inner product is linear in the second slot, so
+    ⟨x,y⟩ is written there with its arguments exchanged. The haves shift, shifted, kernels, equations and spectra
+    are the five steps in order. Inside shift, identity is the display of step 1 and unique is the uniqueness
+    of the adjoint. Inside shifted, left and right are the two expansions of step 2. The have kernels applies
+    equalNorms to T − λI.
 steps:
 - id: shift
   output: The adjoint of S = T − λI is T* − λ̄I.
@@ -73,6 +87,6 @@ steps:
 relations:
 - relation: contrasts-with
   target: lin.channels.adjoint.proof
-  reason: That proof starts from an eigenvector v of T, shows that the error T*v − λ̄v lies in the eigenspace
-    of T at λ, and pairs the error with itself. It gives the direction from T to T*. This one never starts
-    from an eigenvector. It shifts T and compares two kernels, which gives both directions at once.
+  reason: That proof starts from a vector v with Tv = λv, possibly zero, shows that the error T*v − λ̄v lies in the eigenspace
+    of T at λ, and pairs the error with itself. It gives the direction from T to T*. This one assumes
+    neither equation. It shifts T and compares two kernels, which gives both directions at once.

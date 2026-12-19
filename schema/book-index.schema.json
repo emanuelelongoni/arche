@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One chapter of a book, matched to the atoms",
+  "type": "object",
+  "required": ["edition", "chapter", "expected", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "edition": {"$ref": "#/$defs/text"},
+    "chapter": {"type": "string", "pattern": "^([0-9]+|[A-Z])$"},
+    "expected": {
+      "description": "The labels printed in the chapter, read from the pages.",
+      "type": "object",
+      "required": ["results", "examples", "exercises", "answers"],
+      "additionalProperties": false,
+      "properties": {
+        "results": {"$ref": "#/$defs/labels"},
+        "examples": {"$ref": "#/$defs/labels"},
+        "exercises": {
+          "description": "Exercise number to its lettered parts, empty when it has none.",
+          "type": "object",
+          "propertyNames": {"pattern": "^[0-9]+$"},
+          "additionalProperties": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z][a-z0-9]*$"}}
+        },
+        "answers": {
+          "description": "Exercise numbers with a labelled answer at the back of the book.",
+          "type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[0-9]+$"}
+        }
+      }
+    },
+    "differences": {
+      "description": "Why a count differs from the pinned count in edition.json.",
+      "type": "object",
+      "propertyNames": {"enum": ["results", "examples", "exercises", "parts", "answers"]},
+      "additionalProperties": {"$ref": "#/$defs/text"}
+    },
+    "entries": {"type": "array", "items": {"$ref": "#/$defs/entry"}}
+  },
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "labels": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^([0-9]+|[A-Z])\\.[0-9]+$"}},
+    "id": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9.-]*$"},
+    "atoms": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "pages": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 1}},
+    "route": {
+      "type": "object",
+      "required": ["compare"],
+      "additionalProperties": false,
+      "properties": {
+        "compare": {"enum": ["same", "different", "not-held", "not-printed"]},
+        "atoms": {"$ref": "#/$defs/atoms"},
+        "note": {"$ref": "#/$defs/text"}
+      },
+      "if": {"properties": {"compare": {"enum": ["same", "different"]}}},
+      "then": {"required": ["atoms"], "properties": {"atoms": {"minItems": 1}}}
+    },
+    "entry": {
+      "type": "object",
+      "required": ["id", "kind", "pdf", "about", "status", "atoms"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["result", "example", "definition", "argument", "exercise"]},
+        "pdf": {"$ref": "#/$defs/pages"},
+        "about": {"description": "The mathematics in a few words of our own.", "type": "string", "pattern": "\\S", "maxLength": 240},
+        "status": {"enum": ["exact", "stronger", "partial", "missing"]},
+        "atoms": {"description": "Closest match first.", "$ref": "#/$defs/atoms"},
+        "gap": {"description": "What we do not hold.", "$ref": "#/$defs/text"},
+        "proof": {"description": "The argument printed with the unit.", "$ref": "#/$defs/route"},
+        "answer": {
+          "description": "The selected answer at the back of the book.",
+          "type": "object",
+          "required": ["pdf", "compare"],
+          "additionalProperties": false,
+          "properties": {
+            "pdf": {"$ref": "#/$defs/pages"},
+            "compare": {"enum": ["same", "different", "not-held"]},
+            "atoms": {"$ref": "#/$defs/atoms"},
+            "note": {"$ref": "#/$defs/text"}
+          }
+        },
+        "print": {
+          "description": "A fault in the printed mathematics. The status then describes the intended or corrected claim.",
+          "type": "object",
+          "required": ["fault", "note"],
+          "additionalProperties": false,
+          "properties": {
+            "fault": {"enum": ["false", "edge-case", "vacuous", "incomplete", "misprint"]},
+            "note": {"$ref": "#/$defs/text"},
+            "corrected": {"description": "Atoms that refute or correct it.", "$ref": "#/$defs/atoms"}
+          }
+        },
+        "record": {"description": "The source map that already owns this occurrence.", "$ref": "#/$defs/id"},
+        "note": {"$ref": "#/$defs/text"}
+      },
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "missing"}}}, "then": {"required": ["gap"], "properties": {"atoms": {"maxItems": 0}}}, "else": {"properties": {"atoms": {"minItems": 1}}}},
+        {"if": {"properties": {"status": {"const": "partial"}}}, "then": {"required": ["gap"]}},
+        {"if": {"properties": {"kind": {"const": "result"}}}, "then": {"required": ["proof"]}}
+      ]
+    }
+  }
+}

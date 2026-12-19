@@ -1,0 +1,72 @@
+# Roman's Group Theory in the atoms
+
+This index goes through Steven Roman's *Group Theory* (version 2.1.0) unit by unit. For each result, example, definition, worked argument and exercise part it names the atoms that carry the same mathematics, and says what is missing. Start from a chapter in the table, or look up one place in the book or one atom:
+
+```sh
+python3 tools/source.py RG.x5.11          # an exercise, with all its parts
+python3 tools/source.py RG.t5.10          # a theorem
+python3 tools/source.py grp.cosets.product-fibres   # an atom: see book_index in the report
+```
+
+<!-- table -->
+<!-- /table -->
+
+Each column counts entries, and the figures after "of" say what they are out of. A theorem with several clauses, or an exercise with several parts, can have several entries. None of these figures counts an independent review or the owner's acceptance.
+
+## What an entry claims
+
+An entry says that an atom and a place in the book carry **the same mathematics**. It does not say that the atom was taken from Roman: most of the older group theory atoms were written from other sources. The index describes the mathematics in our own words and copies nothing from the book.
+
+| Held | Meaning |
+|---|---|
+| Exact | The atom, or an explicit clause of it, has the book's hypotheses and conclusion up to notation. Extra clauses do no harm. |
+| From a stronger result | No clause states the book's claim. It follows by specialising: the atom has weaker hypotheses or a more general object. |
+| Partial | The atoms give part of the claim, a special case, or the same point with a different object. The gap is named. |
+| Missing | Nothing relevant was found after searching in several wordings and across clusters. |
+
+Rules that settle the recurring doubts:
+
+1. **An explicit clause counts as exact.** A specialisation that the reader still has to make, such as dropping finiteness or putting a particular group into a general theorem, counts as stronger.
+2. **The status describes the mathematics the book intends.** If the printed claim is false, fails in an edge case such as a trivial factor, assumes something impossible, has a step missing or is misprinted, the entry says so under "In print" and names the atoms that correct it. The status then says whether we hold the corrected mathematics.
+3. **A proof has its own line.** "Same route" means the same decisive idea in the same order of argument, not the same words. A unit can be exact while its printed proof is not held.
+4. **An exercise is held as a problem only if a problem atom sets it.** The table counts this separately, because a proved statement gives the mathematics without giving the task. Order-the-lines and fill-the-step problems are marked as such.
+5. **Several atoms may carry one unit.** The closest match comes first. Duplicates in other clusters follow it.
+6. **A definition is exact when an atom defines the same notion.** Synonyms are fine. A different convention goes in a note.
+
+## Unit names
+
+| Name | Place |
+|---|---|
+| `RG.t5.10` | Theorem, lemma or corollary 5.10 |
+| `RG.t5.1.meet` | one clause of Theorem 5.1 |
+| `RG.e5.2` | Example 5.2 |
+| `RG.x5.11.a` | Exercise 11(a) of Chapter 5, as in the [source maps](../../sources/README.md) |
+| `RG.n5.generated-subgroup` | an unnumbered definition or argument of Chapter 5, with a name of our own |
+
+Pages are physical PDF pages. Printed page numbers are 13 lower in Chapter 2 and 8 lower in the appendices. The label "Example 2.2" is printed twice, on PDF 33 and 67. The second is indexed as `RG.e3.2`, its place in Chapter 3.
+
+## Roman's words and ours
+
+| Roman | Archē |
+|---|---|
+| D₂ₙ, with the order of the group as subscript | Dₙ, with the number of sides |
+| xᵃ for the conjugate of x by a | written out, as in axa⁻¹ |
+| Essentially disjoint subgroups | subgroups with trivial intersection |
+| Strongly essentially disjoint family | independent family |
+| Normal interior | core |
+| Gigantic subgroup | subgroup of index two |
+| Lagrangian group | group satisfying the converse of Lagrange's theorem (CLT group) |
+| Primary subgroup | primary component |
+| Group template | no equivalent: close to a presentation, but it may also fix orders |
+| Inverse-pair free word | reduced word |
+| Strong external direct product, weak external direct product | direct product, direct sum |
+
+## Changing the index
+
+Edit the `chapter-*.json` files. The pages beside them and the table above are generated. Each chapter lists the labels printed in it under `expected`, and [edition.json](edition.json) holds separate counts taken from the pages. The check fails if a printed unit has no entry, if an entry appears twice, if a count disagrees without an explanation, or if an atom no longer exists.
+
+```sh
+python3 tools/book_index.py --write
+python3 tools/book_index.py --check
+python3 tools/book_index.py --gaps
+```

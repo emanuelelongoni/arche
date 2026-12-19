@@ -1,0 +1,38 @@
+id: cat.pullback-laws.copy.proof
+kind: proof
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  *Idea.* To map into $P'$, map into $P$ and come back along $i^{-1}$.
+
+  *Step 1: the square commutes.* Since $f \circ p = g \circ q$, also $f \circ p \circ i = g \circ q \circ i$.
+
+  *Step 2: every commuting pair factors once.* Let $a \colon T \to X$ and $b \colon T \to Y$ satisfy $f \circ a = g \circ b$. Let $u \colon T \to P$ be the only arrow with $p \circ u = a$ and $q \circ u = b$. For an arrow $w \colon T \to P'$,
+  $$(p \circ i) \circ w = a \ \text{ and } \ (q \circ i) \circ w = b \iff i \circ w = u \iff w = i^{-1} \circ u .$$
+  The first equivalence holds because $u$ is the only arrow into $P$ with these two composites. The second cancels $i$. So exactly one $w$ has the required composites, namely $i^{-1} \circ u$. $\blacksquare$
+
+  *Where it is used that $i$ is an isomorphism.* The inverse $i^{-1}$ gives the factor $w$, and cancelling $i$ shows that there is no other.
+source:
+  path: library/evidence/smith-pullbacks.md
+references: []
+proves: cat.pullback-laws.copy
+annotations:
+  provenance:
+  - 'Written by Archē for #511.'
+requires:
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Use the mediating arrow into P and its uniqueness.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Cancel i with its inverse.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites.
+steps:
+- id: commute
+  output: The new square commutes.
+- id: factor
+  output: The only factor is the inverse of i after the old factor.
+  after:
+  - commute

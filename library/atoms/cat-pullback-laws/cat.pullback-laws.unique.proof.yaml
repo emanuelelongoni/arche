@@ -1,0 +1,46 @@
+id: cat.pullback-laws.unique.proof
+kind: proof
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  *Idea.* A pullback is the limit of a small diagram, and limits are unique. The only thing to watch is the third leg, which we normally leave out.
+
+  *Step 1: pullbacks are limits.* The corner is a diagram with three indices, carrying $X$, $Y$, $Z$, and two edges, carrying $f$ and $g$. By clause 3 of [[cat.pullback.two-forms]], $P$ with $p$ and $q$ is a pullback if and only if $P$ with the three legs $p$, $q$ and $r = f \circ p$ is a limit of this diagram. The same holds for $P'$ with $r' = f \circ p'$.
+
+  *Step 2: compare the limits.* By [[cat.limits.unique]] there is exactly one arrow $v \colon P' \to P$ with
+  $$p \circ v = p', \qquad q \circ v = q', \qquad r \circ v = r',$$
+  and it is an isomorphism.
+
+  *Step 3: drop the third equation.* If $p \circ v = p'$, then $r \circ v = f \circ p \circ v = f \circ p' = r'$. So the third equation follows from the first. Hence $v$ is also the only arrow with the first two. $\blacksquare$
+
+  *What is not automatic.* The equation $q \circ v = q'$ does not follow from $p \circ v = p'$. We only get $g \circ q \circ v = g \circ q'$, and $g$ need not be monic.
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.limits.unique
+- cat.pullback.two-forms
+proves: cat.pullback-laws.unique
+annotations:
+  provenance:
+  - 'Written by Archē for #511.'
+requires:
+- atom: cat.pullback.two-forms
+  capability: apply
+  reason: Pass from squares to cones with three legs.
+- atom: cat.limits.unique
+  capability: apply
+  reason: Compare two limits of the same diagram.
+- atom: cat.limits.diagram
+  capability: apply
+  reason: Read the corner as a diagram with three indices and two edges.
+steps:
+- id: limits
+  output: Each pullback with its diagonal is a limit of the corner.
+- id: compare
+  output: Exactly one arrow commutes with three legs, and it is an isomorphism.
+  after:
+  - limits
+- id: third
+  output: The equation on the diagonal follows from the one on p.
+  after:
+  - compare

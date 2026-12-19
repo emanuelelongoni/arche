@@ -1,0 +1,28 @@
+id: cat.pullback-laws.monic
+kind: statement
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  **Theorem (pulling back a monic arrow).** Let $f \colon X \to Z$ be any arrow of a category and let $g \colon Y \to Z$ be monic. If $P$ with $p \colon P \to X$ and $q \colon P \to Y$ is a pullback of $f$ and $g$, then $p$ is monic.
+
+  Nothing is assumed about $f$. Unlike the theorem on isomorphisms ([[cat.pullback-laws.isomorphism]]), this one does not say that a pullback exists.
+
+  *No converse.* The leg $p$ can be monic when $g$ is not. In sets let $X = \varnothing$ and let $g$ be the function from $\lbrace 0, 1 \rbrace$ to $\lbrace \ast \rbrace$. Then $P = \varnothing$, and $p$ is the identity of $\varnothing$.
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.pullback-laws.isomorphism
+annotations:
+  provenance:
+  - 'Written by Archē for #511.'
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: The statement is about the legs of a pullback.
+- atom: cat.cancel.mono
+  capability: read
+  reason: Both the hypothesis and the conclusion are about monic arrows.
+relations:
+- relation: generalises
+  target: cat.receipts.meet
+  reason: There both arrows of the corner are monic. The proof that a leg is monic uses only one of them.

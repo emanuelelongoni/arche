@@ -105,8 +105,8 @@ alongside the question-first order in the preview.
   supply the corner, diagonal and Definition 85. Keep the [M076 map](../sources/S.p190-193.cocone.json)
   of Definitions 83–84 distinct. `M021/S.p190-193/dual/cocones` keeps
   the completion of 87, cocone category, examples and commentary.
-  Retain Theorem 88 and its precise compatibility conditions, the
-  pullback naming convention and notation.
+  Theorem 88 with its precise compatibility conditions, and the warning
+  about the notation, are now [drafted](smith-pullbacks.md) (#511).
 * [S.p194-197](../sources/S.p194-197.tickets.json) · 194 (176) supplies
   the Set square. The factorisation proof here fills in the check.
   195–196 (177–178) give the kernel with the singleton on the other
@@ -114,12 +114,11 @@ alongside the question-first order in the preview.
   Archē’s. **Next independent slice** `M021/S.p194-197/intersection/diagonal`
   starts on 194 at the two inclusions. That the diagonal of a pullback of
   two monics is their meet is drafted for any category in
-  [`cat.receipts.meet`](../atoms/cat-receipts/cat.receipts.meet.yaml) (#363). What
-  is left is the identification in Set: send ⟨z, z⟩ to z in X ∩ Y both
-  ways, check both legs and try disjoint subsets before returning to
-  the union square on 204. Then keep both inverse-image cases, including
-  the target restriction on 195. Theorems 89–91 and the start of 92
-  remain.
+  [`cat.receipts.meet`](../atoms/cat-receipts/cat.receipts.meet.yaml) (#363). The
+  identification in Set, with disjoint subsets, and both inverse-image
+  cases are in
+  [`cat.pullback-laws.sets`](../atoms/cat-pullback-laws/cat.pullback-laws.sets.yaml)
+  (#511). Theorems 89–91 and the start of 92 remain.
 * **S.p198-201** · `M021/S.p198-201/pasting/two-squares` finishes
   both parts of 92 including the omitted converse with its exact
   assumptions. Preserve the intact challenges 93–97, the isomorphism

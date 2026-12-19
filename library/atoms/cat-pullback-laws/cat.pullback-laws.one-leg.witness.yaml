@@ -1,0 +1,37 @@
+id: cat.pullback-laws.one-leg.witness
+kind: witness
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  Work in the category of sets. Let $X = Z = \lbrace \ast \rbrace$ and $Y = \lbrace 0, 1 \rbrace$. Then $f$ and $g$ are the only functions to $\lbrace \ast \rbrace$.
+
+  *Step 1: a pullback.* Take $P = Y$, with $p \colon Y \to \lbrace \ast \rbrace$ the only function and $q = 1_Y$. The square commutes, since all functions to $\lbrace \ast \rbrace$ from one set are equal. Let $a \colon T \to X$ and $b \colon T \to Y$ be any functions. Then $1_Y \circ u = b$ holds for $u = b$ only, and $p \circ b = a$ is true again because the target is $\lbrace \ast \rbrace$. So this is a pullback of $f$ and $g$.
+
+  *Step 2: two isomorphisms respect $p$.* Take the same pullback twice, so $P' = P$ and $p' = p$. Every function $v \colon Y \to Y$ satisfies $p \circ v = p$. The set $Y$ has two bijections to itself, the identity and the exchange of $0$ and $1$. So there are two isomorphisms $v$ with $p \circ v = p'$, and the claim fails.
+
+  *Step 3: the other leg decides.* The equation $q \circ v = q'$ reads $1_Y \circ v = 1_Y$. It leaves only the identity. $\blacksquare$
+source:
+  path: library/evidence/smith-pullbacks.md
+references: []
+refutes: cat.pullback-laws.one-leg
+annotations:
+  provenance:
+  - 'Written by Archē for #511.'
+requires:
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Check the square and the unique factorisation.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Bijections are the isomorphisms among sets.
+steps:
+- id: square
+  output: Y with the map to a point and the identity is a pullback.
+- id: two
+  output: Both bijections of Y respect the leg p.
+  after:
+  - square
+- id: other
+  output: Only the identity respects q.
+  after:
+  - square

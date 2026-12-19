@@ -1,0 +1,44 @@
+id: cat.pullback-laws.sets
+kind: statement
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  **Theorem (inverse images and intersections are pullbacks).** Work in the category of sets.
+
+  1. *Inverse images.* Let $f \colon X \to Y$ be a function and $B$ a subset of $Y$ with inclusion $i \colon B \to Y$. Let $f^{-1}[B] = \lbrace x \in X : f(x) \in B \rbrace$, let $k \colon f^{-1}[B] \to X$ be the inclusion, and let $f_B \colon f^{-1}[B] \to B$ send $x$ to $f(x)$. Then $f^{-1}[B]$ with the legs $k$ and $f_B$ is a pullback of $f$ and $i$.
+  2. *All of $Y$.* For $B = Y$ this says that $f^{-1}[Y] = X$ with the legs $1_X$ and $f$ is a pullback of $f$ and $1_Y$.
+  3. *Intersections.* Let $X$ and $Y$ be subsets of a set $Z$. Then $X \cap Y$ with its inclusions into $X$ and into $Y$ is a pullback of the inclusions $X \to Z$ and $Y \to Z$.
+  4. *Matching pairs.* By [[cat.pullback.book]] another pullback consists of pairs. The functions
+     $$f^{-1}[B] \to \lbrace (x, b) \in X \times B : f(x) = b \rbrace, \quad x \mapsto (x, f(x)), \qquad\quad X \cap Y \to \lbrace (x, y) \in X \times Y : x = y \rbrace, \quad z \mapsto (z, z),$$
+     are bijections that respect the legs.
+
+  So pulling back the inclusion of $B$ along $f$ gives the inclusion of $f^{-1}[B]$.
+
+  *Example.* Let $f \colon \lbrace 0, 1, 2, 3, 4, 5 \rbrace \to \lbrace 0, 1, 2 \rbrace$ give the remainder after division by $3$, and let $B = \lbrace 0, 1 \rbrace$. Then $f^{-1}[B] = \lbrace 0, 1, 3, 4 \rbrace$, and the matching pairs are $(0, 0)$, $(1, 1)$, $(3, 0)$ and $(4, 1)$. The second entry adds no information.
+
+  *Disjoint subsets.* In clause 3 the intersection may be empty. Then $\varnothing$ is a pullback.
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.pullback.book
+annotations:
+  provenance:
+  - 'Written by Archē for #511.'
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: The statement says that certain squares are pullbacks.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: Clause 1 is about the inverse image of a subset.
+relations:
+- relation: specialises
+  target: cat.cues.square
+  reason: That theorem tests any square over an injection. Here the injection is the inclusion of a subset.
+- relation: illuminates
+  target: cat.pullback.corner
+  reason: Two familiar constructions on sets are pullbacks.
+- relation: illuminates
+  target: cat.receipts.meet
+  reason: In any category the pullback of two monic arrows is called their intersection. For subsets it is the usual
+    one.

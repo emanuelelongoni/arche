@@ -1,0 +1,25 @@
+id: cat.pullback-laws.one-leg
+kind: refuted-claim
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  **False: "if $p \colon P \to X$ and $p' \colon P' \to X$ both arise by pulling back $g \colon Y \to Z$ along $f \colon X \to Z$, then there is exactly one isomorphism $v \colon P' \to P$ with $p \circ v = p'$."**
+
+  *Why it is tempting.* The phrase "pulling back $g$ along $f$" names one leg only, and an isomorphism $v$ with $p \circ v = p'$ does exist. The true theorem, [[cat.pullback-laws.unique]], also asks for $q \circ v = q'$ for the other two legs.
+
+  *When one leg is enough.* If $p$ is monic, then $p \circ v = p'$ has at most one solution $v$. By [[cat.pullback-laws.monic]] this is so whenever $g$ is monic.
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.pullback-laws.monic
+- cat.pullback-laws.unique
+annotations:
+  provenance:
+  - 'Written by Archē for #511.'
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: The claim is about the legs of pullbacks.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The claim counts isomorphisms.

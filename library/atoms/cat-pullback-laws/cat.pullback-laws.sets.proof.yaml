@@ -1,0 +1,48 @@
+id: cat.pullback-laws.sets.proof
+kind: proof
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  *Idea.* The condition $f \circ a = i \circ b$ says that $f$ sends every value of $a$ into $B$. So $a$ takes its values in $f^{-1}[B]$, and this is all that a factor needs.
+
+  *Step 1: inverse images.* For $x \in f^{-1}[B]$ both ways round the square give $f(x)$. So the square commutes. Let $a \colon T \to X$ and $b \colon T \to B$ satisfy $f \circ a = i \circ b$. For $t \in T$ we have
+  $$f(a(t)) = b(t) \in B, \qquad \text{so} \qquad a(t) \in f^{-1}[B] .$$
+  This is the decisive step. Put $u(t) = a(t)$. Then $u \colon T \to f^{-1}[B]$ satisfies $k \circ u = a$. Also $f_B(u(t)) = f(a(t)) = b(t)$, so $f_B \circ u = b$. The equation $k \circ u = a$ fixes every value of $u$, so $u$ is the only factor.
+
+  *Step 2: $B = Y$.* Every value of $f$ lies in $Y$, so $f^{-1}[Y] = X$. The two inclusions become $1_X$ and $1_Y$, and $f_Y = f$.
+
+  *Step 3: intersections.* Apply step 1 to the inclusion $f \colon X \to Z$ and to the subset $Y$ of $Z$. Here $f(x) = x$, so
+  $$f^{-1}[Y] = \lbrace x \in X : x \in Y \rbrace = X \cap Y,$$
+  and the second leg sends $x$ to $x$. It is the inclusion of $X \cap Y$ into $Y$.
+
+  *Step 4: pairs.* Let $(x, b)$ be a pair with $f(x) = b$ and $b \in B$. Then $x \in f^{-1}[B]$. So $(x, b) \mapsto x$ is a function to $f^{-1}[B]$. It undoes $x \mapsto (x, f(x))$ on both sides, because $b = f(x)$. The first entry of $(x, f(x))$ is $k(x)$ and the second is $f_B(x)$. So the legs are respected. The second bijection is the special case of step 3, where $f(x) = x$. $\blacksquare$
+source:
+  path: library/evidence/smith-pullbacks.md
+references: []
+proves: cat.pullback-laws.sets
+annotations:
+  provenance:
+  - 'Written by Archē for #511.'
+requires:
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Check the square and the unique factor.
+- atom: grp.homs.image-and-preimage
+  capability: apply
+  reason: Membership in an inverse image is a condition on the value.
+- atom: cat.pullback.book
+  capability: apply
+  reason: The matching pairs form a pullback.
+steps:
+- id: inverse
+  output: A compatible first leg takes its values in the inverse image.
+- id: all
+  output: For the whole target the inverse image is the source.
+  after:
+  - inverse
+- id: meet
+  output: The inverse image along an inclusion is the intersection.
+  after:
+  - inverse
+- id: pairs
+  output: The second entry of a pair is determined by the first.

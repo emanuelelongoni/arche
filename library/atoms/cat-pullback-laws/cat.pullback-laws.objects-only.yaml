@@ -1,0 +1,30 @@
+id: cat.pullback-laws.objects-only
+kind: refuted-claim
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  **False: "up to isomorphism, the vertex of a pullback of $X \to Z \leftarrow Y$ depends only on the three objects $X$, $Y$ and $Z$."**
+
+  *Why it is tempting.* The vertex is usually written $X \times_Z Y$. This notation names the three objects and does not show the two arrows.
+
+  *A second false claim goes with it.* Suppose that the legs of every pullback of $X \to Z \leftarrow Y$ formed a product of $X$ and $Y$. Then the vertex would depend on $X$ and $Y$ alone, since products are unique up to isomorphism ([[cat.products.comparison]]). So a refutation of the claim above also shows that a pullback need not be a product.
+
+  *The difference in the definitions.* Every pair $a \colon T \to X$, $b \colon T \to Y$ has to factor through a product. Only the pairs with $f \circ a = g \circ b$ have to factor through a pullback of $f$ and $g$ ([[cat.pullback.corner]]).
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.products.comparison
+- cat.pullback.corner
+annotations:
+  provenance:
+  - 'Written by Archē for #511.'
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: The claim is about the vertex of a pullback.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The claim compares vertices up to isomorphism.
+- atom: cat.products.binary
+  capability: read
+  reason: Pullbacks are compared with products.

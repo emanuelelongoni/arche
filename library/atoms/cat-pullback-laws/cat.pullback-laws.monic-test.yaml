@@ -1,0 +1,28 @@
+id: cat.pullback-laws.monic-test
+kind: statement
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  **Theorem (monic arrows through a pullback square).** An arrow $f \colon X \to Y$ of a category is monic if and only if $X$ with the two legs $1_X$ and $1_X$ is a pullback of $f$ and $f$.
+
+  The square with two identities over $f$ and $f$ commutes for every $f$. The theorem says when it is universal.
+
+  *In sets.* A pullback of $f$ with itself is the set of pairs $(x, x')$ with $f(x) = f(x')$ ([[cat.pullback.book]]). It contains all pairs $(x, x)$. If $f$ is injective, it contains no others, and then $x \mapsto (x, x)$ is a bijection from $X$ to it.
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.pullback.book
+annotations:
+  provenance:
+  - 'Written by Archē for #511.'
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: The condition is that a square is a pullback.
+- atom: cat.cancel.mono
+  capability: read
+  reason: The theorem characterises monic arrows.
+relations:
+- relation: illuminates
+  target: cat.cancel.mono
+  reason: It expresses being monic by one pullback square.

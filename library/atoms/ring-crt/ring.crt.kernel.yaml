@@ -1,0 +1,30 @@
+id: ring.crt.kernel
+kind: statement
+cluster: ring-crt
+status: draft
+body: |-
+  **Two remainders at once.** Let $R$ be a ring with $1$, not necessarily commutative, and let $I$ and $J$ be two-sided ideals of $R$. Add and multiply pairs in $R/I \times R/J$ coordinate by coordinate. Then
+  $$\varphi \colon R \to R/I \times R/J, \qquad \varphi(r) = (r + I,\ r + J)$$
+  is a ring homomorphism, and its kernel is $I \cap J$.
+
+  Nothing is assumed about $I + J$.
+source:
+  path: library/sources/R.p077-080.remainders.json
+  part: kernel
+references:
+- R.p077-080.remainders
+- R.p077-080.kernel
+- R.x3.18
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: A ring homomorphism preserves sums, products and 1.
+- atom: ring.forced.kernel
+  capability: read
+  reason: The kernel consists of the elements sent to 0.
+- atom: ring.forced.classeslaw
+  capability: read
+  reason: The two coordinates are the projections onto R/I and R/J.
+- atom: ring.split.ideals
+  capability: read
+  reason: Both ideals are two-sided, so that both quotients are rings.

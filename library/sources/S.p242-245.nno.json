@@ -9,7 +9,7 @@
   "assignment": "M023",
   "unit": "S.p242-245.nno",
   "passage": "S.p242-245",
-  "conventions": "Use the commuting equations, with one terminal object 1. In Set we use a start element. The iterator employs ordinary ℕ with induction and recursion. No specific coding of natural numbers by sets is asserted.",
+  "conventions": "Use the commuting equations, with one terminal object 1. In Set we use a start element. The iterator employs ordinary ℕ with induction and recursion. The iterator asserts nothing about a coding of the numbers by sets. The problem x.set-coding takes the book’s coding, with ν(n) for the nth set in the list.",
   "occurrences": {
     "S.p242-245.object": {
       "order": 1,
@@ -68,8 +68,27 @@
         "nno"
       ]
     },
-    "arche.recursion.paint": {
+    "S.p242-245.reality": {
       "order": 4,
+      "role": "prompt",
+      "section": "26.1(b)",
+      "label": "Reality check, after Definition 102",
+      "pdf": [
+        244,
+        244
+      ],
+      "printed": [
+        226,
+        226
+      ],
+      "y": 304.9,
+      "summary": "Show that the usual coding of the natural numbers by sets, with the empty set as zero and n ∪ {n} as the successor of n, is a natural numbers object in Set. The book prints no answer. The two remarks just before it (y 166.0 and 231.1) argue the other way: an initial sequence cannot repeat and cannot have stray members.",
+      "parts": [
+        "x.set-coding"
+      ]
+    },
+    "arche.recursion.paint": {
+      "order": 5,
       "role": "original-practice",
       "origin": "Archē M023",
       "summary": "Test a railway dial on a spare lamp and a switching lamp.",
@@ -80,7 +99,7 @@
       ]
     },
     "arche.recursion.paint.answer": {
-      "order": 5,
+      "order": 6,
       "role": "independent-solution",
       "origin": "Archē M023",
       "summary": "Return to the first stop and compare the two demands.",
@@ -90,7 +109,7 @@
       ]
     },
     "arche.recursion.iterator": {
-      "order": 6,
+      "order": 7,
       "role": "independent-solution",
       "origin": "Archē M023",
       "summary": "Use ordinary recursion and induction on natural numbers.",
@@ -98,6 +117,15 @@
         "naturals",
         "iterator",
         "iterator.proof"
+      ]
+    },
+    "arche.recursion.set-coding.answer": {
+      "order": 8,
+      "role": "independent-solution",
+      "origin": "Archē MA076",
+      "summary": "Read both arrow equations at elements, number the coded set without gaps or repetitions, and transport the iterator on the ordinary numbers. The existence step rests on the numerals being distinct, the uniqueness step on there being no others.",
+      "parts": [
+        "x.set-coding.solution"
       ]
     }
   },
@@ -111,7 +139,9 @@
     "paint.solution": "cat.recursion.paint.solution",
     "naturals": "cat.recursion.naturals",
     "iterator": "cat.recursion.iterator",
-    "iterator.proof": "cat.recursion.iterator.proof"
+    "iterator.proof": "cat.recursion.iterator.proof",
+    "x.set-coding": "x.cat.recursion.set-coding",
+    "x.set-coding.solution": "x.cat.recursion.set-coding.solution"
   },
   "gaps": {}
 }

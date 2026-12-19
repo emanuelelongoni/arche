@@ -38,6 +38,10 @@ requires:
 - atom: cat.cancel.by-underlying-function
   capability: apply
   reason: Injective arrows are monic.
+lean:
+  path: lean/Arche/Lessons/Category/NoClassifier.lean
+  declaration: Arche.Lessons.Category.NoClassifier.none
+  scope: "Both clauses in any universe, for Mathlib's categories of partially ordered sets, preordered sets, spaces, monoids and rings. Step 1 is unbalanced, with the three arrows of cat.cancel.unbalanced-functions lifted to the universe. Steps 2 and 3 are ringTruth and noRings. The last clause is for the categories Pos and Pre of cat.closed.examples: the paragraph on ordered sets is ordersDirectly, and both categories are Cartesian closed."
 steps:
 - id: balance
   output: Four categories fail the test of balance.

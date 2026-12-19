@@ -39,6 +39,10 @@ requires:
 - atom: cat.cancel.by-underlying-function
   capability: apply
   reason: Surjective arrows are epic.
+lean:
+  path: lean/Arche/Lessons/Category/NoClassifier.lean
+  declaration: Arche.Lessons.Category.NoClassifier.noQuotientClassifier
+  scope: "All three clauses, for sets in any universe in clauses 2 and 3, the sentence on Cartesian closed categories, and the paragraph on sets. Step 1 is everyEpic. Step 2 is closedNone with the function from a two-element set, and it uses the certificates of cat.closed.examples and cat.closed.strict."
 steps:
 - id: iso
   output: Every epic arrow would be a pushout of an isomorphism.

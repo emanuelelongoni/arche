@@ -48,6 +48,7 @@ import Arche.Lessons.Category.JointlyMonic
 import Arche.Lessons.Category.LimitCones
 import Arche.Lessons.Category.MultigraphCategory
 import Arche.Lessons.Category.NaturalNumbersObject
+import Arche.Lessons.Category.NoClassifier
 import Arche.Lessons.Category.OneObject
 import Arche.Lessons.Category.OneObjectMonoids
 import Arche.Lessons.Category.OppositeLaws

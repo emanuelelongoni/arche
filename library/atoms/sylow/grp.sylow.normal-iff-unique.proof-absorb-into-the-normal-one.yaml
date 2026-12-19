@@ -75,3 +75,12 @@ steps:
   output: The elements of S are exactly the elements of p-power order, (iv).
   after:
   - absorb
+lean:
+  path: lean/Arche/Lessons/Sylow/NormalIffUnique.lean
+  declaration: Arche.Lessons.Sylow.NormalIffUnique.by_absorption
+  scope: The whole statement for a finite group, any prime p and a Sylow p-subgroup S, and also the equivalence
+    of (i) with (iii) that this proof gives. The count n_p and the definition of a Sylow subgroup are read
+    as in by_conjugacy, with the companion sylow_iff_maximal_of_prime_power_order. Step absorb is the theorem
+    absorb, with the haves product, as_set and equal. Steps unique, normal and p-elements are the haves unique,
+    normal (by normal_of_unique) and p_elements. That the product is a p-subgroup, and that conjugates of
+    S are Sylow, come from Mathlib. No conjugacy theorem occurs among the dependencies of the proof.

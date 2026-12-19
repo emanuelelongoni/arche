@@ -87,3 +87,14 @@ steps:
   output: S contains every p-subgroup, and its elements are exactly the elements of p-power order.
   after:
   - normal-to-unique
+lean:
+  path: lean/Arche/Lessons/Sylow/NormalIffUnique.lean
+  declaration: Arche.Lessons.Sylow.NormalIffUnique.by_conjugacy
+  scope: The whole statement for a finite group, any prime p and a Sylow p-subgroup S, with n_p as the cardinal
+    of the set of Sylow p-subgroups. Mathlib's Sylow subgroup is a maximal p-subgroup. The companion
+    sylow_iff_maximal_of_prime_power_order identifies it with the definition by p-power orders. Steps class,
+    conjugates-are-sylow, unique-to-normal, sylow-are-conjugates and normal-to-unique are normal_iff_class,
+    conjugates_are_sylow, normal_of_unique, sylow_are_conjugates and unique_of_normal_by_conjugacy. Step contents
+    is the have contents. Conjugacy and the two parts of first-facts come from Mathlib. Only sylow_are_conjugates
+    calls conjugacy. The type of normal_of_unique has no finiteness hypothesis and allows any natural number
+    p, which certifies the remark on arbitrary groups.

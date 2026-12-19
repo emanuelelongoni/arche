@@ -1,0 +1,50 @@
+id: cat.equalisers.equal-pair.proof
+kind: proof
+cluster: cat-equalisers
+status: draft
+body: |-
+  *Idea.* If $f = g$, every arrow into $X$ is a fork, so a fork is no more than an arrow $k \colon S \to X$. The best place to factor all of these is $X$ itself.
+
+  *Step 1: if $1_X$ is an equaliser, then $f = g$.* An equaliser is a fork, so $f = f \circ 1_X = g \circ 1_X = g$.
+
+  *Step 2: if $f = g$, then $1_X$ is an equaliser.* It is a fork, since $f \circ 1_X = g \circ 1_X$. Let $k \colon S \to X$ be any fork. We need exactly one $u \colon S \to X$ with $1_X \circ u = k$. But $1_X \circ u = u$. So $u = k$ works, and nothing else does. This proves clause 1.
+
+  *Step 3: at most one arrow.* Let $f, g \colon X \to Y$ be parallel arrows of $C$. There is at most one arrow from $X$ to $Y$, so $f = g$. By step 2, $1_X$ is an equaliser of $f$ and $g$. This proves clause 2. $\blacksquare$
+
+  Step 3 uses only that parallel arrows of $C$ are equal. It does not matter which arrows exist.
+source:
+  path: library/evidence/smith-equalisers.md
+proves: cat.equalisers.equal-pair
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #502.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: apply
+  reason: Check the fork and the unique factor.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Read parallel arrows, composites and identity arrows.
+- atom: cat.order.thin
+  capability: apply
+  reason: In the category of a preorder two arrows with the same ends are equal.
+- atom: cat.equalisers.all
+  capability: apply
+  reason: Every parallel pair is treated.
+steps:
+- id: equal
+  output: A fork 1_X gives f = g.
+- id: identity
+  output: If f = g, the only factor of k through 1_X is k itself.
+- id: thin
+  output: With at most one arrow between objects, every parallel pair is a pair of equal arrows.
+  after:
+  - identity
+lean:
+  path: lean/Arche/Lessons/Category/Equalisers.lean
+  declaration: Arche.Lessons.Category.Equalisers.equalPair
+  scope: >-
+    Both clauses in any category, with objects and arrows in independent universes. Steps 1 to 3 are
+    equalOfIdentity, identityOfEqual and thin. The third conjunct applies clause 2 to the category of any
+    reflexive and transitive relation, as built in Thin.

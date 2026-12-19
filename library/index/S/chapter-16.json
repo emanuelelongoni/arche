@@ -160,19 +160,18 @@
         150
       ],
       "about": "A constant $k$ closes the fork, but its kernel relates everything and is in general larger than $E_{fg}$.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.forks.discount",
-        "cat.forks.discount.witness",
-        "cat.forks.press"
+        "cat.forks.exact-kernel",
+        "cat.forks.discount.witness"
       ],
-      "gap": "In the ledger the constant map gives $a$ and $d$ one colour although they lie in different classes, which is the book's point in one case. It is used to refute a coequaliser claim and is not stated as a comparison of the kernel with the equivalence projection.",
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "cat.forks.discount.witness"
+          "cat.forks.exact-kernel.proof"
         ]
-      }
+      },
+      "note": "Clause 4. It also says when the kernel of a constant map is not too large."
     },
     {
       "id": "S.n16.1.mini-challenge",
@@ -182,18 +181,22 @@
         150
       ],
       "about": "For which $k$ closing the fork is the kernel of $k$ exactly $E_{fg}$?",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.forks.scheme-coequaliser",
-        "x.grp.order.well-defined-map.15",
-        "cat.forks.maps"
+        "cat.forks.exact-kernel",
+        "cat.forks.scheme-coequaliser"
       ],
-      "gap": "The sufficient case is held (coequalisers have kernel $E_{fg}$). The full answer is not: $E_k=E_{fg}$ exactly when the map induced by $k$ on the classes is injective.",
       "question": {
-        "state": "part",
+        "state": "set",
         "atoms": [
-          "x.grp.order.well-defined-map.15",
-          "cat.forks.maps"
+          "x.cat.forks.exact-kernel"
+        ]
+      },
+      "note": "The book answers on PDF 152–153 with a sufficient condition, the universal property. The atom gives a necessary and sufficient one.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.forks.exact-kernel.proof"
         ]
       }
     },

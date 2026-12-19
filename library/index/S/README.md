@@ -26,18 +26,18 @@ python3 tools/source.py cat.cancel.mono  # an atom: see book_index in the report
 | [13. Products more generally](chapter-13.md) | 17 | 6 | 2 | 4 | 5 | 0 of 3 | 3 of 7 | 6 of 17 | 0 of 17 | 1 |
 | [14. Binary products explored](chapter-14.md) | 22 | 12 | 0 | 3 | 7 | 8 of 14 | 8 of 17 | 11 of 22 | 0 of 22 | 2 |
 | [15. Groups in categories](chapter-15.md) | 13 | 13 | 0 | 0 | 0 | 2 of 2 | 5 of 5 | 13 of 13 | 0 of 13 | 0 |
-| [16. Quotients, pre-categorially](chapter-16.md) | 15 | 12 | 1 | 2 | 0 | 0 of 1 | 5 of 7 | 15 of 15 | 0 of 15 | 2 |
-| [17. Equalizers and co-equalizers](chapter-17.md) | 33 | 8 | 1 | 12 | 12 | 0 of 10 | 5 of 15 | 13 of 33 | 0 of 33 | 1 |
+| [16. Quotients, pre-categorially](chapter-16.md) | 15 | 14 | 1 | 0 | 0 | 1 of 1 | 6 of 7 | 15 of 15 | 0 of 15 | 2 |
+| [17. Equalizers and co-equalizers](chapter-17.md) | 33 | 20 | 1 | 4 | 8 | 7 of 10 | 8 of 15 | 19 of 33 | 0 of 33 | 1 |
 | [18. Exponentials](chapter-18.md) | 32 | 7 | 1 | 8 | 16 | 0 of 0 | 1 of 15 | 12 of 32 | 0 of 32 | 0 |
 | [19. Cartesian closed categories](chapter-19.md) | 24 | 1 | 0 | 4 | 19 | 0 of 9 | 1 of 14 | 3 of 24 | 0 of 24 | 2 |
 | [20. Limits and colimits defined](chapter-20.md) | 31 | 4 | 0 | 5 | 22 | 0 of 10 | 0 of 13 | 3 of 31 | 0 of 31 | 2 |
 | [21. Pullbacks and pushouts](chapter-21.md) | 28 | 4 | 5 | 7 | 12 | 0 of 9 | 4 of 20 | 11 of 28 | 0 of 28 | 4 |
 | [22. The existence of limits](chapter-22.md) | 19 | 1 | 0 | 7 | 11 | 0 of 0 | 1 of 14 | 5 of 19 | 0 of 19 | 2 |
-| [23. Subobjects](chapter-23.md) | 26 | 8 | 0 | 10 | 8 | 0 of 2 | 3 of 16 | 12 of 26 | 0 of 26 | 0 |
-| [24. Subobject classifiers](chapter-24.md) | 34 | 2 | 3 | 10 | 19 | 0 of 4 | 3 of 23 | 12 of 34 | 1 of 34 | 3 |
+| [23. Subobjects](chapter-23.md) | 26 | 9 | 0 | 9 | 8 | 0 of 2 | 3 of 16 | 12 of 26 | 0 of 26 | 0 |
+| [24. Subobject classifiers](chapter-24.md) | 34 | 3 | 3 | 9 | 19 | 0 of 4 | 3 of 23 | 12 of 34 | 1 of 34 | 3 |
 | [25. Power objects](chapter-25.md) | 8 | 2 | 0 | 1 | 5 | 0 of 1 | 1 of 4 | 2 of 8 | 1 of 8 | 0 |
 | [26. An axiom of infinity: NNOs](chapter-26.md) | 26 | 7 | 1 | 4 | 14 | 3 of 6 | 2 of 12 | 6 of 26 | 0 of 26 | 1 |
-| **Chapters indexed** | 642 | 316 | 25 | 113 | 188 | 27 of 104 | 120 of 284 | 291 of 642 | 8 of 642 | 33 |
+| **Chapters indexed** | 642 | 332 | 25 | 101 | 184 | 35 of 104 | 124 of 284 | 297 of 642 | 8 of 642 | 33 |
 | Interlude and Chapters 27 onwards, PDF 252–528 (234–510) | not indexed |  |  |  |  |  |  |  |  |  |
 <!-- /table -->
 

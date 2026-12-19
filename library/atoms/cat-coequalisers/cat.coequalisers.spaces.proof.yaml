@@ -1,0 +1,81 @@
+id: cat.coequalisers.spaces.proof
+kind: proof
+cluster: cat-coequalisers
+status: draft
+body: |-
+  *Idea.* As maps of sets, everything is settled by the coequaliser in the category of sets. Two questions about continuity are left. The quotient topology is made so that both have the answer yes.
+
+  *Step 1: it is a topology, and $\pi$ is continuous.* We have $\pi^{-1}(\varnothing) = \varnothing$ and $\pi^{-1}(Y/E) = Y$, and taking inverse images commutes with unions and intersections. So the sets $U$ with $\pi^{-1}(U)$ open form a topology. For each of them $\pi^{-1}(U)$ is open, so $\pi$ is continuous.
+
+  *Step 2: $\pi$ is a cofork.* For $x \in X$ the pair $(f(x), g(x))$ belongs to $E$. So $\pi(f(x)) = \pi(g(x))$.
+
+  *Step 3: the only candidate.* Let $k \colon Y \to Z$ be continuous with $k \circ f = k \circ g$. By [[cat.forks.coequaliser]] there is exactly one map of sets $u \colon Y/E \to Z$ with $u \circ \pi = k$. So at most one continuous map has this property, and we have to show that $u$ is continuous.
+
+  *Step 4: it is continuous.* This is the decisive step. Let $W \subseteq Z$ be open. Then
+  $$\pi^{-1}\bigl(u^{-1}(W)\bigr) = (u \circ \pi)^{-1}(W) = k^{-1}(W) ,$$
+  and this is open in $Y$ because $k$ is continuous. By the definition of the quotient topology $u^{-1}(W)$ is open. So $u$ is continuous, and clause 1 is proved.
+
+  *Step 5: any coequaliser.* Let $(Q, q)$ be a coequaliser. By [[cat.coequalisers.unique]] there is exactly one arrow $v \colon Y/E \to Q$ with $v \circ \pi = q$, and it is an isomorphism, that is, a homeomorphism. So $q$ is surjective, because $\pi$ and $v$ are. As $v$ is injective, $q(y) = q(y')$ if and only if $\pi(y) = \pi(y')$, that is, $y \mathrel{E} y'$. Finally let $U \subseteq Q$. Then $q^{-1}(U) = \pi^{-1}(v^{-1}(U))$ is open if and only if $v^{-1}(U)$ is open, and this holds if and only if $U$ is open, as $v$ is a homeomorphism. $\blacksquare$
+
+  The continuity of $f$ and $g$ is not used. It only makes them arrows of the category.
+source:
+  path: library/evidence/smith-equalisers.md
+proves: cat.coequalisers.spaces
+references:
+- cat.forks.coequaliser
+- cat.coequalisers.unique
+annotations:
+  provenance:
+  - 'Written by Archē for #504.'
+requires:
+- atom: cat.forks.coequaliser
+  capability: apply
+  reason: Obtain the cofork equation and the unique map on classes.
+- atom: cat.forks.generated
+  capability: apply
+  reason: The two values at one x are related by E.
+- atom: cat.quotients.class-test
+  capability: apply
+  reason: Equal classes are classes of related points.
+- atom: cat.quotients.projection
+  capability: apply
+  reason: The projection onto classes is surjective.
+- atom: top.limits.continuity
+  capability: apply
+  reason: Check the axioms of a topology, and test continuity by inverse images of open sets.
+- atom: cat.coequalisers.coequaliser
+  capability: apply
+  reason: Check the definition in the category of spaces.
+- atom: cat.coequalisers.unique
+  capability: apply
+  reason: Compare an arbitrary coequaliser with Y/E.
+- atom: cat.iso.concrete
+  capability: apply
+  reason: The isomorphisms of spaces are the homeomorphisms.
+steps:
+- id: topology
+  output: The quotient topology is a topology, and π is continuous.
+- id: cofork
+  output: π takes equal values at f(x) and g(x).
+- id: candidate
+  output: There is exactly one map u of sets with u ∘ π = k.
+- id: continuous
+  output: The inverse image of an open set under u pulls back to an open set of Y, so u is continuous.
+  after:
+  - candidate
+- id: any
+  output: Any coequaliser is π followed by a homeomorphism.
+  after:
+  - topology
+  - cofork
+  - continuous
+lean:
+  path: lean/Arche/Lessons/Category/Coequalisers.lean
+  declaration: Arche.Lessons.Category.Coequalisers.spaces
+  scope: >-
+    Clauses 1 and 2. The first conjunct has X, Y and the test spaces in independent universes and does not
+    assume that f and g are continuous, as the last paragraph of the proof says. The quotient topology is
+    defined in quotientTopology, where the axioms are checked, and step 4 is in spaceFactor. The categorical
+    conclusions and clause 2 (anySpace) are for Mathlib's category of spaces of one arbitrary universe. The
+    example on the interval is the separate theorem interval in the same file, which finds the classes {0,
+    1} and {t}.

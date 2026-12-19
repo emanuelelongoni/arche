@@ -1,0 +1,50 @@
+id: cat.coequalisers.groups-and-sets
+kind: example
+cluster: cat-coequalisers
+status: draft
+body: |-
+  **Example (the same pair among groups and among sets).** Let $t = (1\,2) \in S_3$ and $X = \lbrace e, t \rbrace$. Let $f \colon X \to S_3$ be the inclusion and let $g \colon X \to S_3$ be the trivial homomorphism.
+
+  *Among groups.* The elements $f(x)\, g(x)^{-1}$ are $e$ and $t$. Their normal closure $N$ contains every conjugate of $t$, so it contains all three transpositions ([[grp.zoo.s3-classes-and-centre]]). These generate $S_3$ ([[grp.permutations.generators-of-sn]]). So $N = S_3$, and the coequaliser in the category of groups is the trivial group ([[cat.coequalisers.groups]]).
+
+  *Among sets.* The pairs $(f(x), g(x))$ are $(e, e)$ and $(t, e)$. The equivalence relation they generate has the class $\lbrace e, t \rbrace$, and each of the other four elements is a class of its own. So the coequaliser in the category of sets has five elements ([[cat.forks.coequaliser]]).
+
+  A homomorphism that identifies $t$ with $e$ has to identify much more. If $k(t) = e$, then $k(y t y^{-1}) = e$ for every $y$. A map of sets has no such duty.
+source:
+  path: library/evidence/smith-equalisers.md
+references:
+- grp.zoo.s3-classes-and-centre
+- grp.permutations.generators-of-sn
+- cat.coequalisers.groups
+- cat.forks.coequaliser
+annotations:
+  provenance:
+  - 'Written by Archē for #504.'
+requires:
+- atom: cat.coequalisers.coequaliser
+  capability: apply
+  reason: One pair is given a coequaliser in two categories.
+- atom: cat.coequalisers.groups
+  capability: apply
+  reason: Among groups divide by the normal closure.
+- atom: cat.forks.coequaliser
+  capability: apply
+  reason: Among sets take classes of the generated relation.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The transpositions of S₃ form one conjugacy class.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The transpositions generate S₃.
+relations:
+- relation: illuminates
+  target: cat.coequalisers.groups
+  reason: The normal closure of one transposition in S₃ is the whole group.
+lean:
+  path: lean/Arche/Lessons/Category/Coequalisers.lean
+  declaration: Arche.Lessons.Category.Coequalisers.groupsAndSets
+  scope: >-
+    All claims, with the letters 0, 1, 2 in place of 1, 2, 3. The normal closure is the whole group, because
+    each transposition is a conjugate of t and the transpositions generate. Every coequaliser among groups
+    of the lowest universe has one element. Among sets the generated relation, its classes and their number
+    5 are computed. The last sentence is for a homomorphism to a group in any universe.

@@ -1,0 +1,27 @@
+id: x.cat.equalisers.subset
+kind: problem
+cluster: cat-equalisers
+status: draft
+body: |-
+  Let $S$ be a subset of a set $X$, with inclusion $i \colon S \to X$. Let $\chi_S \colon X \to \lbrace \mathsf{yes}, \mathsf{no} \rbrace$ say yes exactly at the elements of $S$, and let $\top_X \colon X \to \lbrace \mathsf{yes}, \mathsf{no} \rbrace$ say yes everywhere.
+
+  (a) Let $k \colon R \to X$ be a map with $\chi_S \circ k = \top_X \circ k$. Why must all values of $k$ lie in $S$?
+
+  (b) Show that $i$ is an equaliser of $\chi_S$ and $\top_X$ in the category of sets.
+source:
+  path: library/evidence/smith-equalisers.md
+task:
+  level: 1
+  marking: judged
+  form: prove
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #502.'
+requires:
+- atom: cat.forks.fork
+  capability: read
+  reason: Part (b) asks for the universal fork on two maps of sets.
+- atom: cat.quotients.triangle
+  capability: read
+  reason: Composites of maps are compared point by point.

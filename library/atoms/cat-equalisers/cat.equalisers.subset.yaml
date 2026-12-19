@@ -1,0 +1,38 @@
+id: cat.equalisers.subset
+kind: statement
+cluster: cat-equalisers
+status: draft
+body: |-
+  **Theorem (every subset is an equaliser).** Let $\Omega = \lbrace \mathsf{yes}, \mathsf{no} \rbrace$. For a set $X$ let $\top_X \colon X \to \Omega$ be the map that says yes everywhere.
+
+  1. Let $S$ be a subset of $X$ with inclusion $i \colon S \to X$. Let $\chi_S \colon X \to \Omega$ say yes at the elements of $S$ and no at all others. Then $i$ is an equaliser of $\chi_S$ and $\top_X$ in the category of sets.
+  2. More generally, let $s \colon S \to X$ be any injective map, and let $\chi_s \colon X \to \Omega$ say yes exactly at the points of the image of $s$ ([[cat.cues.row]]). Then $s$ is an equaliser of $\chi_s$ and $\top_X$.
+
+  The monic arrows of the category of sets are the injective maps ([[cat.cancel.injective]]). So clause 2 applies to every monic arrow into $X$.
+
+  The map $\top_X$ is constant, so it is a composite $X \to \lbrace \star \rbrace \to \Omega$. The second map picks yes.
+source:
+  path: library/evidence/smith-equalisers.md
+references:
+- cat.cues.row
+- cat.cancel.injective
+annotations:
+  provenance:
+  - 'Written by Archē for #502.'
+requires:
+- atom: cat.forks.fork
+  capability: read
+  reason: Forks and equalisers of maps of sets are defined there.
+- atom: cat.cues.row
+  capability: read
+  reason: It defines the map that marks the image of s.
+- atom: cat.cancel.functions
+  capability: read
+  reason: Clause 2 is about injective maps and their images.
+relations:
+- relation: illuminates
+  target: cat.cues.classifier
+  reason: Steps 1 to 3 of its second proof show this, and go on to turn the equaliser into a pullback.
+- relation: contrasts-with
+  target: cat.forks.equaliser
+  reason: There a pair of maps is given and a subset is found. Here a subset is given and a pair of maps is found.

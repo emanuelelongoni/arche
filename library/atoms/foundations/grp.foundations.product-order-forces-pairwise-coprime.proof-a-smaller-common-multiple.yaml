@@ -1,0 +1,47 @@
+id: grp.foundations.product-order-forces-pairwise-coprime.proof-a-smaller-common-multiple
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  **Proof: a common factor of two orders gives a smaller common multiple.**
+
+  *Idea.* The order of the product always divides the least common multiple of the orders. If two of the orders share a factor $d > 1$, their product, divided by $d$, is still a common multiple, so the least common multiple is too small for the order to reach $n_1 \cdots n_r$.
+
+  Put $P = n_1 n_2 \cdots n_r$ and $L = \operatorname{lcm}(n_1, \dots, n_r)$, and suppose $|a_1 \cdots a_r| = P$. Let $i \ne j$ and $d = \gcd(n_i, n_j)$.
+
+  *Step 1: $P$ divides $L$.* By [[grp.foundations.order-of-several-commuting-product]], the order of the product, here $P$, divides $L$.
+
+  *Step 2: $P/d$ is a common multiple of all the orders.* This is the decisive step. Since $d$ divides $n_i$, we can take the factor $d$ out of $n_i$:
+
+  $$\frac{P}{d} = \frac{n_i}{d} \prod_{k \ne i} n_k .$$
+
+  So $P/d$ is an integer divisible by $n_k$ for every $k \ne i$. Since $d$ also divides $n_j$, we can take it out of $n_j$ instead, and the same argument shows that $P/d$ is divisible by $n_k$ for every $k \ne j$. This includes $k = i$, because $i \ne j$. Hence every $n_k$ divides $P/d$, and so $L$ divides $P/d$.
+
+  *Step 3: compare sizes.* By steps 1 and 2, $P$ divides $L$ and $L$ divides $P/d$. So the positive integer $P$ divides $P/d$, which gives $P \le P/d$ and $d = 1$. As $i$ and $j$ were arbitrary, the orders are coprime in pairs. $\blacksquare$
+
+  *Where the hypotheses are used.* The elements enter only through step 1, which needs that they commute and have finite orders. Steps 2 and 3 are about positive integers. For $r = 1$ there is no pair $i \ne j$ and nothing to prove.
+source:
+  path: library/evidence/roman-index-groups.md
+proves: grp.foundations.product-order-forces-pairwise-coprime
+references:
+- grp.foundations.order-of-several-commuting-product
+requires:
+- atom: grp.foundations.order-of-several-commuting-product
+  capability: apply
+  reason: The order of the product divides the least common multiple of the orders.
+relations:
+- relation: generalises
+  target: x.grp.foundations.coprime-orders.03.solution
+  reason: Part (c) there is the case of two factors, where the least common multiple is the product divided by d.
+    For more factors only a divisibility is available, and it is enough.
+steps:
+- id: bound
+  output: If the order is P = n₁⋯n_r, then P divides the least common multiple L.
+- id: smaller
+  output: With d the greatest common divisor of nᵢ and nⱼ, P/d is a common multiple of all orders, so L divides
+    P/d.
+- id: compare
+  output: P divides P/d, hence d = 1.
+  after:
+  - bound
+  - smaller

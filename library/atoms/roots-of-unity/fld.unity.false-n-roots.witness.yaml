@@ -1,0 +1,53 @@
+id: fld.unity.false-n-roots.witness
+kind: witness
+cluster: roots-of-unity
+status: draft
+body: |-
+  Let $p$ be any prime. Take $F = \mathbb{F}_p$ and $n = p$.
+
+  *Step 1: the derivative vanishes.* The derivative of $X^p - 1$ is $pX^{p-1}$, and $p = 0$ in $\mathbb{F}_p$. So it is the zero polynomial, and the condition $n \ne 0$ of [[fld.unity.separable-iff]] fails.
+
+  *Step 2: the polynomial is a $p$-th power.* For $0 < i < p$ the prime $p$ divides $\binom{p}{i}$. Indeed $p$ divides $p! = \binom{p}{i}\, i!\,(p - i)!$, and it divides neither $i!$ nor $(p - i)!$. So the middle terms of the binomial expansion vanish in $\mathbb{F}_p[X]$, and
+  $$X^p = \bigl((X - 1) + 1\bigr)^p = (X - 1)^p + 1.$$
+  Hence $X^p - 1 = (X - 1)^p$.
+
+  *Step 3: one root is left.* Let $a$ be a root in an algebraic closure of $\mathbb{F}_p$. Then $(a - 1)^p = 0$. A field has no zero divisors, so $a = 1$. Conversely, $1$ is a root. There is exactly one root, and $1 < p = n$. $\blacksquare$
+
+  *What fails.* The polynomial still splits into $p$ linear factors, and they are all equal. The smallest case is $X^2 - 1 = (X - 1)^2$ over $\mathbb{F}_2$, where $-1 = 1$.
+source:
+  path: library/sources/F.x6.3.json
+  part: n-roots.witness
+refutes: fld.unity.false-n-roots
+references:
+- arche.unity.divisible
+- fld.unity.separable-iff
+requires:
+- atom: fld.unity.separable-iff
+  capability: read
+  reason: Identify the condition n ≠ 0 in F, which this example violates.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Take the integers modulo p as a field in which p = 0.
+- atom: ring.witt.field
+  capability: apply
+  reason: Conclude a = 1 from (a − 1)ᵖ = 0, because a field has no zero divisors.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Expand the p-th power of a formal polynomial.
+- atom: fld.choices.splitting
+  capability: read
+  reason: The roots are counted in an algebraic closure.
+steps:
+- id: derivative
+  output: Over the field of p elements the derivative p Xᵖ⁻¹ of Xᵖ − 1 is zero.
+- id: power
+  output: The middle binomial coefficients vanish, so Xᵖ − 1 = (X − 1)ᵖ.
+- id: one-root
+  output: The only root in an algebraic closure is 1, and 1 < p.
+  after:
+  - power
+relations:
+- relation: illuminates
+  target: fld.unity.separable-iff
+  reason: When n = 0 in F the criterion gives one multiple root, namely 1. Here n = p and every root is that
+    one.

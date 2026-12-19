@@ -1,0 +1,28 @@
+id: x.fld.unity.survivors
+kind: problem
+cluster: roots-of-unity
+status: draft
+body: |-
+  Let $F$ be a finite field with $p^m$ elements, where $p$ is prime, and let $n \ge 1$ be an integer. The $n$th roots of unity over $F$ are the roots of $X^n - 1$ in an algebraic closure of $F$. How many distinct $n$th roots of unity are there over $F$?
+
+  The prime $p$ may divide $n$.
+source:
+  path: library/sources/F.x6.3.json
+  part: survivors
+task:
+  level: 2
+  marking: judged
+  form: compute
+references:
+- F.x6.3
+- arche.unity.every-exponent
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: The coefficients come from a finite field.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read Xⁿ − 1 as a formal polynomial over F.
+- atom: fld.choices.splitting
+  capability: read
+  reason: The roots are counted in an algebraic closure of F.

@@ -1,0 +1,24 @@
+id: fld.unity.false-n-roots
+kind: refuted-claim
+cluster: roots-of-unity
+status: draft
+body: |-
+  For every field $F$ and every integer $n \ge 1$, the polynomial $X^n - 1$ has $n$ distinct roots in an algebraic closure of $F$.
+
+  The claim holds when $n \ne 0$ in $F$. There $X^n - 1$ is a product of $n$ linear factors over the algebraic closure, and no factor occurs twice by [[fld.unity.separable-iff]]. It fails when the characteristic of $F$ is a prime that divides $n$.
+source:
+  path: library/sources/F.x6.3.json
+  part: n-roots
+references:
+- arche.unity.divisible
+- fld.unity.separable-iff
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: The claim ranges over all fields, including those of prime characteristic.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read Xⁿ − 1 as a formal polynomial over F.
+- atom: fld.choices.splitting
+  capability: read
+  reason: The roots are counted in an algebraic closure of F.

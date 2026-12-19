@@ -1,0 +1,61 @@
+id: x.fld.unity.survivors.solution
+kind: solution
+cluster: roots-of-unity
+status: draft
+body: |-
+  Write $n = kp^e$ with $e \ge 0$ and $p \nmid k$. There are exactly $k$ distinct $n$th roots of unity over $F$.
+
+  *Idea.* In characteristic $p$ the factor $p^e$ of the exponent comes out as a power of the whole polynomial. It repeats roots and creates no new ones. What remains is $X^k - 1$, whose roots are all different by the derivative.
+
+  Let $\Omega$ be an algebraic closure of $F$. Both have characteristic $p$.
+
+  *Step 1: take the factor $p^e$ out.* For $0 < i < p$ the prime $p$ divides $\binom{p}{i}$, because it divides $p! = \binom{p}{i}\, i!\,(p-i)!$ and divides neither $i!$ nor $(p-i)!$. So $(u + 1)^p = u^p + 1$ for every $u \in F[X]$. Apply this $e$ times to get $(u + 1)^{p^e} = u^{p^e} + 1$. With $u = X^k - 1$ it reads $X^{kp^e} = (X^k - 1)^{p^e} + 1$, that is,
+  $$X^n - 1 = (X^k - 1)^{p^e}.$$
+
+  *Step 2: the roots are those of $X^k - 1$.* For $c \in \Omega$ step 1 gives $c^n - 1 = (c^k - 1)^{p^e}$. A field has no zero divisors and $p^e \ge 1$, so $c^n = 1$ exactly when $c^k = 1$.
+
+  *Step 3: $X^k - 1$ has no multiple root.* This is the decisive step. Since $p$ does not divide $k$, we have $k \ge 1$ and $k \ne 0$ in $F$. By [[fld.unity.separable-iff]] no extension of $F$ contains a multiple root of $X^k - 1$. The reason there is that $X^k - 1$ and its derivative $kX^{k-1}$ are relatively prime.
+
+  *Step 4: count.* Over $\Omega$ the monic polynomial $X^k - 1$ of degree $k$ is a product $(X - c_1) \cdots (X - c_k)$. If $c_i = c_j$ with $i \ne j$, then $(X - c_i)^2$ divides $X^k - 1$, against step 3. So $c_1, \dots, c_k$ are $k$ distinct roots, and there are no others. By step 2 they are the $n$th roots of unity over $F$. $\blacksquare$
+
+  *Extreme cases.* If $p \nmid n$, then $e = 0$ and $k = n$, so all $n$ roots are distinct. If $n$ is a power of $p$, then $k = 1$ and the only $n$th root of unity is $1$.
+
+  *Where the hypotheses enter.* Characteristic $p$ is used in step 1, and $p \nmid k$ in step 3. The finiteness of $F$ is not used. The same four steps give $k$ roots over every field of characteristic $p$.
+source:
+  path: library/sources/F.x6.3.json
+  part: survivors.solution
+solves: x.fld.unity.survivors
+references:
+- F.x6.3.answer
+- fld.unity.separable-iff
+requires:
+- atom: fld.unity.separable-iff
+  capability: apply
+  reason: Exclude multiple roots of Xᵏ − 1 from k ≠ 0 in F.
+- atom: ring.witt.field
+  capability: apply
+  reason: Conclude cᵏ = 1 from (cᵏ − 1)^(pᵉ) = 0, because a field has no zero divisors.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Expand powers of formal polynomials and compare degrees.
+- atom: fld.choices.splitting
+  capability: apply
+  reason: Factor Xᵏ − 1 into linear factors over the algebraic closure.
+steps:
+- id: collapse
+  output: Xⁿ − 1 = (Xᵏ − 1)^(pᵉ) in F[X].
+- id: same-roots
+  output: In Ω we have cⁿ = 1 exactly when cᵏ = 1.
+  after:
+  - collapse
+- id: simple
+  output: Since k ≠ 0 in F, the polynomial Xᵏ − 1 has no multiple root in Ω.
+- id: count
+  output: The k linear factors of Xᵏ − 1 over Ω are distinct, so there are exactly k roots.
+  after:
+  - same-roots
+  - simple
+relations:
+- relation: contrasts-with
+  target: fld.unity.false-n-roots.witness
+  reason: The witness is the case n = p over the field of p elements, where k = 1 and only the root 1 is left.

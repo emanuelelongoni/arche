@@ -1,0 +1,64 @@
+id: cat.examples.atoms.proof
+kind: proof
+cluster: cat-examples
+status: draft
+body: |-
+  *Idea.* Atoms are to $A$ what one-element sets are to a power set. We show that an element is recovered from the atoms below it, and that a set of atoms is recovered from its join. Complements do the work in both halves.
+
+  Write $x'$ for the complement of $x$. If $p$ is an atom and $x \in A$, then $p \wedge x$ is $0$ or $p$, because it lies below $p$ and $p$ is minimal.
+
+  *Step 1: $a = \bigvee \beta(a)$.* Put $b = \bigvee \beta(a)$. Since $a$ is an upper bound of $\beta(a)$, we have $b \le a$. Suppose $a \wedge b' \neq 0$. Since $A$ is atomic, there is an atom $p \le a \wedge b'$. Then $p \le a$, so $p \in \beta(a)$ and $p \le b$. But also $p \le b'$. So $p \le b \wedge b' = 0$, which is impossible for an atom. Hence $a \wedge b' = 0$, and by the distributive law
+  $$a = a \wedge (b \vee b') = (a \wedge b) \vee (a \wedge b') = a \wedge b \le b .$$
+  So $a = b$.
+
+  *Step 2: $\beta(\bigvee S) = S$ for every set $S$ of atoms.* Each $q \in S$ is an atom below $\bigvee S$, so $S \subseteq \beta(\bigvee S)$. Conversely, let $p$ be an atom that is not in $S$. We show that $p$ is not below $\bigvee S$. Let $q \in S$. If $q \wedge p$ were not $0$, it would equal $p$ and also $q$, and then $p = q$. So $q \wedge p = 0$, and
+  $$q = (q \wedge p) \vee (q \wedge p') = q \wedge p' \le p' .$$
+  This holds for every $q \in S$, so $\bigvee S \le p'$. If $p \le \bigvee S$, then $p \le p \wedge p' = 0$, which is impossible. This is the decisive step. The single element $p'$ lies above all of $S$ at once, however large $S$ is.
+
+  *Step 3: the bijection.* By steps 1 and 2 the maps $a \mapsto \beta(a)$ and $S \mapsto \bigvee S$ undo each other. This proves part 1.
+
+  *Step 4: order, joins and meets.* If $a \le b$, every atom below $a$ is below $b$, so $\beta(a) \subseteq \beta(b)$. If $\beta(a) \subseteq \beta(b)$, then $a = \bigvee \beta(a) \le \bigvee \beta(b) = b$ by step 1. So $\beta$ is an order isomorphism. An order isomorphism and its inverse preserve all least upper bounds and greatest lower bounds ([[grp.order.isomorphism-invariants]], part 1).
+
+  *Step 5: complements.* By step 4, $\beta$ preserves $0$, $1$, $\wedge$ and $\vee$. So $\beta(a) \cap \beta(a') = \beta(0) = \varnothing$ and $\beta(a) \cup \beta(a') = \beta(1) = \operatorname{At}(A)$. So $\beta(a')$ is the complement of $\beta(a)$. The inverse of $\beta$ then preserves complements too. So both maps are arrows of $\mathsf{CABool}$, and they are inverse to each other. $\blacksquare$
+
+  *Where the hypotheses enter.* That $A$ is atomic is used in step 1. Completeness is used to form $\bigvee S$. Complements and the distributive law are used in steps 1 and 2.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- grp.order.isomorphism-invariants
+proves: cat.examples.atoms
+annotations:
+  provenance:
+  - 'Written by Archē for #490.'
+requires:
+- atom: cat.examples.rings-and-boolean-algebras
+  capability: apply
+  reason: It gives the atoms, all joins, and the conditions on the arrows of the category.
+- atom: grp.order.distributive-lattice
+  capability: apply
+  reason: The distributive law and unique complements are used in steps 1, 2 and 5.
+- atom: grp.order.isomorphism-invariants
+  capability: apply
+  reason: Part 1 says that an order isomorphism preserves all suprema and infima.
+- atom: grp.order.eg-power-set-lattice
+  capability: apply
+  reason: In the algebra of subsets joins are unions, meets are intersections and complements are complements of
+    sets.
+steps:
+- id: recover
+  output: Every element is the join of the atoms below it.
+- id: separate
+  output: The atoms below the join of a set of atoms are the members of that set.
+- id: bijection
+  output: The two maps are inverse to each other.
+  after:
+  - recover
+  - separate
+- id: order
+  output: The bijection preserves and reflects the order, so it preserves all joins and meets.
+  after:
+  - bijection
+- id: complements
+  output: Complements are preserved, so both maps are arrows.
+  after:
+  - order

@@ -31,3 +31,20 @@ Where our argument differs from the book:
   question. The book does not mention that a bare pair of arrows has the same
   defect as a bare triangle. We do.
 * The coloured sets and the two-stage sets are worked out with our own numbers.
+
+## The opposite of the category of sets
+
+Ticket #490, unit `S.n7.2.set-op`, page 78. The atoms are in the cluster
+[cat-examples](../clusters/cat-examples.json), next to the definition of the
+category of complete atomic Boolean algebras.
+
+* [The opposite of the category of sets](../atoms/cat-examples/cat.examples.opposite-of-sets.yaml), with its [proof](../atoms/cat-examples/cat.examples.opposite-of-sets.proof.yaml)
+* [Functions and complete homomorphisms between power sets](../atoms/cat-examples/cat.examples.preimages.yaml), with its [proof](../atoms/cat-examples/cat.examples.preimages.proof.yaml)
+* [Every complete atomic Boolean algebra is a power set](../atoms/cat-examples/cat.examples.atoms.yaml), with its [proof](../atoms/cat-examples/cat.examples.atoms.proof.yaml)
+
+The book states the two facts about power sets in a footnote, without proof,
+and says that a function induces a homomorphism. It leaves out that every
+complete homomorphism arises in this way, which is needed for the comparison.
+We prove all of it. The book announces that the two categories are equivalent
+in a sense explained later. We do not use that word. We say what is matched
+with what.

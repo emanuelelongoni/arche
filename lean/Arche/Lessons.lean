@@ -164,6 +164,7 @@ import Arche.Lessons.Fixing
 import Arche.Lessons.TowerReturn
 import Arche.Lessons.Rings.Centralisers
 import Arche.Lessons.Rings.Eisenstein
+import Arche.Lessons.Rings.Euclid
 import Arche.Lessons.Rings.FractionPairs
 import Arche.Lessons.Rings.LeftIdentity
 import Arche.Lessons.Rings.PrimeIrreducible
@@ -203,6 +204,7 @@ import Arche.Lessons.Rings.WittConclusion
 import Arche.Lessons.Rings.WittConventions
 import Arche.Lessons.Rings.WittSixtyFour
 import Arche.Lessons.Rings.Residues
+import Arche.Lessons.Rings.ResiduesCombine
 import Arche.Lessons.Sections
 import Arche.Lessons.Carry
 import Arche.Lessons.Factors

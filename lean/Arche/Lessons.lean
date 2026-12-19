@@ -96,6 +96,7 @@ import Arche.Lessons.Category.Thin
 import Arche.Lessons.Category.TotalComplex
 import Arche.Lessons.Category.Transposes
 import Arche.Lessons.Category.TradingLimits
+import Arche.Lessons.Category.TruthValues
 import Arche.Lessons.Category.UndoNatural
 import Arche.Lessons.Category.Universal
 import Arche.Lessons.Category.Yoneda

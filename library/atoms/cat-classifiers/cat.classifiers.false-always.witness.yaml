@@ -42,6 +42,10 @@ requires:
 - atom: cat.cancel.by-underlying-function
   capability: apply
   reason: Injective arrows are monic.
+lean:
+  path: lean/Arche/Lessons/Category/TruthValues.lean
+  declaration: Arche.Lessons.Category.TruthValues.falseAlways
+  scope: "Steps 1 to 5 and the last remark, for sets with two marked elements in any universe. Step 2 is monic_iff, step 3 is pullbacks and step 4 is classifier, all in the namespace TwoMarked. That the category is a coslice of sets is TwoMarked.coslice, which compares objects and arrows. The refuted claim, as a statement about all categories, is falseAlwaysRefuted."
 steps:
 - id: ends
   output: The initial object has two different marks and the terminal object has not.

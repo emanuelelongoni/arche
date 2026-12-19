@@ -34,6 +34,10 @@ requires:
 - atom: cat.closed.collapse
   capability: apply
   reason: An arrow from 1 to 0 makes a Cartesian closed category degenerate.
+lean:
+  path: lean/Arche/Lessons/Category/TruthValues.lean
+  declaration: Arche.Lessons.Category.TruthValues.trueAndFalse
+  scope: "All three clauses for any category with a classifier and an initial object, and the remark that 0 → 1 is monic by itself in clause 3. Step 4 uses the certificate of cat.closed.collapse. Pointed sets, named in the statement, are certified with cat.classifiers.pointed."
 steps:
 - id: not-false
   output: The square of negation commutes.

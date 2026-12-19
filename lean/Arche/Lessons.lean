@@ -45,6 +45,7 @@ import Arche.Lessons.Category.ArrowLaws
 import Arche.Lessons.Category.SeparatingTerminal
 import Arche.Lessons.Category.SetQuotients
 import Arche.Lessons.Category.SetsWithAction
+import Arche.Lessons.Category.SizeOfCategories
 import Arche.Lessons.Category.SlipSquare
 import Arche.Lessons.Category.StructuredCategories
 import Arche.Lessons.Category.SubobjectMeets
@@ -94,6 +95,7 @@ import Arche.Lessons.Foundations.GeneratedSubgroup
 import Arche.Lessons.Foundations.GeneratorsAndTotient
 import Arche.Lessons.Foundations.GroupAxioms
 import Arche.Lessons.Foundations.MixedSheet
+import Arche.Lessons.Foundations.NonemptySetMonoid
 import Arche.Lessons.Foundations.OrderIsomorphismBounds
 import Arche.Lessons.Foundations.OrderOfElement
 import Arche.Lessons.Foundations.OrderOfPower

@@ -49,3 +49,11 @@ steps:
   output: The set of all ordinals would be an ordinal and an element of itself.
 - id: inside
   output: For x in one set A the pairs lie in an iterated power set.
+lean:
+  path: lean/Arche/Lessons/Category/SizeOfCategories.lean
+  declaration: Arche.Lessons.Category.SizeOfCategories.no_graph
+  scope: >-
+    The sets are those of Mathlib's model ZFSet of set theory, in every universe, and a rule on all sets is
+    any function from ZFSet to itself. Step 1 is first_entry, step 2 is no_graph_of_rule, step 3 is the
+    second clause, step 4 is element_ordinal and no_successor_graph, step 5 is inside. Foundation enters
+    only in step 4, as the fact that no set is an element of itself. Mathlib's ordinals are not used.

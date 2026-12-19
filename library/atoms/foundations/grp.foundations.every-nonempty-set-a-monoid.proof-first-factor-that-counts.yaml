@@ -39,3 +39,12 @@ steps:
   - identity
   - first
   output: Both bracketings give the first of the three factors that differs from e.
+lean:
+  path: lean/Arche/Lessons/Foundations/NonemptySetMonoid.lean
+  declaration: Arche.Lessons.Foundations.NonemptySetMonoid.every_nonempty_set_a_monoid
+  scope: >-
+    Every type in every universe and every chosen element e. Step 1 is identity, step 2 is two_factors, and
+    step 3 is three_factors, where both bracketings equal the first of the three factors that differs from
+    e. The last clause on each structure says that no product x ∗ y with x ≠ e equals e. Lean's
+    Classical.choice serves only to decide whether x = e. Nothing is certified about groups or the axiom of
+    choice.

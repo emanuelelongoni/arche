@@ -34,3 +34,11 @@ steps:
   - kuratowski
   - reverse
   output: One set is the code of two functions, and one function has two codes.
+lean:
+  path: lean/Arche/Lessons/Category/SizeOfCategories.lean
+  declaration: Arche.Lessons.Category.SizeOfCategories.graph_codes
+  scope: >-
+    The sets are those of Mathlib's model ZFSet of set theory, in every universe. A function X → Y is a
+    function between the types of their elements. Step 1 is mem_code, which is replacement, read_code and
+    code_injective. Step 2 is kuratowski, by the common elements of the members, step 3 is reversed, and
+    step 4 is the last clause through code_point. The closing remark on empty X is not stated separately.

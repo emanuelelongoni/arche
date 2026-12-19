@@ -34,3 +34,10 @@ steps:
   after:
   - miss
   output: The union of a set of all singletons would contain every set.
+lean:
+  path: lean/Arche/Lessons/Category/SizeOfCategories.lean
+  declaration: Arche.Lessons.Category.SizeOfCategories.russell
+  scope: >-
+    Step 1 is no_russell, for any relation on any type, so no axiom of set theory enters. Steps 2 and 3 are
+    missed, no_set_of_all and no_set_of_singletons, for the sets in Mathlib's model ZFSet of set theory, in
+    every universe. They use its separation, union and singletons, and not its lemmas on universal sets.

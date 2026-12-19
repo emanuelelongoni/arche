@@ -1,0 +1,31 @@
+id: top.homotopy.equivalence
+kind: definition
+cluster: top-homotopy
+status: draft
+body: |-
+  Let $I = [0,1]$ with its usual topology. Products of spaces carry the product topology. The space $X \times I$ is the **cylinder** on $X$.
+
+  Let $p, q : X \to Y$ be continuous maps. A **homotopy** from $p$ to $q$ is a continuous map $H : X \times I \to Y$ with
+  $$H(x, 0) = p(x) \quad\text{and}\quad H(x, 1) = q(x) \qquad \text{for all } x \in X .$$
+  If there is one, $p$ is **homotopic** to $q$, written $p \simeq q$. The second variable is the *deformation time*. No point is required to stay fixed while it runs. A homotopy of paths, as in [[top.loops.paths]], keeps both endpoints fixed. That is a stronger demand.
+
+  A continuous map $f : X \to Y$ is a **homotopy equivalence** if there is a continuous map $g : Y \to X$ with
+  $$g \circ f \simeq \mathrm{id}_X \quad\text{and}\quad f \circ g \simeq \mathrm{id}_Y .$$
+  Such a $g$ is a **homotopy inverse** of $f$. The two conditions change places when $f$ and $g$ do, so $f$ is then a homotopy inverse of $g$, and $g$ is a homotopy equivalence too. The spaces $X$ and $Y$ are **homotopy equivalent** if there is a homotopy equivalence between them.
+
+  Both composites have to be examined. Each condition asks for a homotopy on its own cylinder, the first on $X \times I$ and the second on $Y \times I$.
+source:
+  path: library/sources/B.x6.1.json
+  part: equivalence
+references:
+- B.x6.1.homotopy
+- B.x6.1.inverse
+- B.x6.1.definition
+- top.loops.paths
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: The maps and the homotopies are continuous.
+- atom: top.limits.quoted-product
+  capability: read
+  reason: The cylinder carries the product topology.

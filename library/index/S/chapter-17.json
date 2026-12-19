@@ -96,15 +96,20 @@
         156
       ],
       "about": "In Mon the submonoid where two homomorphisms agree is an equalizer, so Mon has all equalizers.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.equaliser-examples.monoids",
         "grp.homs.determined-on-generators",
         "cat.forks.equaliser"
       ],
-      "gap": "For groups we know that the agreement set is a subgroup. Missing are the version for monoids and the universal property of the inclusion among homomorphisms.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.equaliser-examples.monoids.proof"
+        ],
+        "note": "The book calls the universal property evident. We write it out."
+      },
+      "note": "Clauses 1 and 2."
     },
     {
       "id": "S.n17.2.separation",
@@ -114,9 +119,11 @@
         156
       ],
       "about": "These constructions rely on a separation principle in the ambient universe. A category of monoids taken in isolation would need its own axiom for equalizers.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "No atom remarks that the existence of these equalizers uses separation in the ambient sets."
+      "status": "exact",
+      "atoms": [
+        "cat.equaliser-examples.separation"
+      ],
+      "note": "The book gives no example. Ours is a category of monoids in which a pair has no equaliser."
     },
     {
       "id": "S.n17.2.top",
@@ -126,15 +133,16 @@
         156
       ],
       "about": "In Top the equalizer of two continuous maps is their agreement set with the subspace topology.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "top.limits.quoted-subspace",
-        "top.limits.pullback.factor",
-        "cat.forks.equaliser"
+        "cat.equaliser-examples.spaces",
+        "top.limits.quoted-subspace"
       ],
-      "gap": "The test for continuity into a subspace is quoted, and the same construction is proved for pullbacks. The equalizer in Top is not stated.",
       "proof": {
-        "compare": "not-printed"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.equaliser-examples.spaces.proof"
+        ]
       }
     },
     {
@@ -145,19 +153,19 @@
         157
       ],
       "about": "In Grp the kernel of $f$ with its inclusion is the equalizer of $f$ and the trivial homomorphism, which gives a definition of kernels by arrows.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.pullback.kernel",
-        "mod.resolution.start-abelian",
-        "cat.pullback.groups"
+        "cat.equaliser-examples.kernel",
+        "cat.equaliser-examples.arrow-kernel",
+        "cat.pullback.kernel"
       ],
-      "gap": "The kernel of a group homomorphism is held as a pullback along the trivial group. Kernels are defined by arrows (a universal $k$ with $fk=0$) for abelian categories only, inside another theorem. Missing for Grp: the kernel as an equalizer of $f$ and the trivial map, and the trivial map as the composite through $1$.",
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "cat.pullback.kernel.proof"
+          "cat.equaliser-examples.kernel.proof"
         ]
-      }
+      },
+      "note": "Clauses 1 and 2. Clause 3 and the definition make the remark on a definition by arrows precise."
     },
     {
       "id": "S.n17.3.arrow-only",
@@ -397,15 +405,25 @@
         162
       ],
       "about": "The category $\\mathsf M_2$ of sets with an idempotent function has all equalizers.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Neither the category of sets with an idempotent function nor its equalizers are held. Closest: `cat.forks.equaliser`.",
+      "status": "exact",
+      "atoms": [
+        "cat.equaliser-examples.idempotents"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.equaliser-examples.idempotents.proof"
+        ],
+        "note": "The same agreement set and restriction. The book says that the idempotent preserves this set if its cube of maps is to commute. We write out the equations for every element."
       },
       "question": {
-        "state": "none"
-      }
+        "state": "set",
+        "atoms": [
+          "x.cat.equaliser-examples.three-categories",
+          "x.cat.equaliser-examples.three-categories.solution"
+        ]
+      },
+      "note": "The problem sets it as part (a)."
     },
     {
       "id": "S.n17.4.bonus-arrow",
@@ -415,11 +433,24 @@
         159
       ],
       "about": "Show that the arrow category of Set has all equalizers.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The arrow category of sets is defined, but its equalizers are not treated. Closest: `cat.receipts.square`.",
+      "status": "exact",
+      "atoms": [
+        "cat.equaliser-examples.arrows-and-slices",
+        "x.cat.equaliser-examples.three-categories.solution"
+      ],
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.equaliser-examples.three-categories",
+          "x.cat.equaliser-examples.three-categories.solution"
+        ]
+      },
+      "note": "Clauses 1 and 3. The problem sets it as part (b).",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.equaliser-examples.arrows-and-slices.proof"
+        ]
       }
     },
     {
@@ -430,11 +461,24 @@
         159
       ],
       "about": "Show that each slice $\\mathsf{Set}/X$ has all equalizers.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Slice categories are defined, but their equalizers are not treated. Closest: `cat.square.slice`.",
+      "status": "exact",
+      "atoms": [
+        "cat.equaliser-examples.arrows-and-slices",
+        "x.cat.equaliser-examples.three-categories.solution"
+      ],
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.equaliser-examples.three-categories",
+          "x.cat.equaliser-examples.three-categories.solution"
+        ]
+      },
+      "note": "Clauses 2 and 3. The problem sets it as part (c).",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.equaliser-examples.arrows-and-slices.proof"
+        ]
       }
     },
     {

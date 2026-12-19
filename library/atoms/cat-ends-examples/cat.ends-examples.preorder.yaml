@@ -1,0 +1,51 @@
+id: cat.ends-examples.preorder
+kind: statement
+cluster: cat-ends-examples
+status: draft
+body: |-
+  **Theorem (least and greatest objects).** Let $\preccurlyeq$ be a preorder on a collection $P$, read as a category with one arrow $a \to b$ when $a \preccurlyeq b$ and none otherwise ([[cat.order.thin]]). Call $a$ a *minimum* if $a \preccurlyeq x$ for every $x$ in $P$, and a *maximum* if $x \preccurlyeq a$ for every $x$ in $P$.
+
+  1. An object is initial if and only if it is a minimum. It is terminal if and only if it is a maximum.
+  2. Let $m$ be a maximum. If there is an arrow $m \to x$, then $x$ is a maximum too. So no arrow leads from a terminal object to an object that is not terminal.
+  3. If $\preccurlyeq$ is a partial order, there is at most one initial object and at most one terminal object.
+  4. In $(\mathbb{N}, \le)$ the number $0$ is the only initial object, and there is no terminal object. In $(\mathbb{Z}, \le)$ there is neither.
+  5. Let $\mathsf{Prop}_L$ be the category of the sentences of a language $L$ under entailment ([[cat.examples.entailment]]). A sentence that is false in every structure is initial, and a sentence that is true in every structure is terminal. Suppose that $L$ has negation: for every sentence $X$ there is a sentence $\neg X$ that is true exactly in the structures in which $X$ is false. Then there are no other initial and no other terminal objects.
+
+  *Without antisymmetry.* Order the integers by divisibility. Then $1$ and $-1$ are both minima. The number $0$ is a maximum, since every integer divides $0$. It is the only one, since $0$ divides no other integer.
+
+  *Compare with sets.* In the category of sets there is an arrow from $\lbrace \star \rbrace$ to every non-empty set, one for each element ([[cat.points.sets]]). In a preorder with a maximum $m$ only the maxima receive an arrow from $m$, by clause 2.
+
+  *Why negation is needed in clause 5.* If $L$ has only one sentence, that sentence is both initial and terminal, whatever it says. In a first-order language with equality, $\exists x\,(x \ne x)$ is false in every structure and $\forall x\,(x = x)$ is true in every structure.
+source:
+  path: library/evidence/smith-standard.md
+references:
+- cat.order.thin
+- cat.examples.entailment
+- cat.points.sets
+annotations:
+  provenance:
+  - 'Written by Archē for #492.'
+requires:
+- atom: cat.cancel.initial
+  capability: read
+  reason: "The words initial and terminal are defined there."
+- atom: cat.order.thin
+  capability: read
+  reason: "It reads a preorder as a category."
+- atom: cat.examples.entailment
+  capability: read
+  reason: "Clause 5 is about this preorder of sentences."
+relations:
+- relation: generalises
+  target: cat.cancel.statuses
+  reason: "That statement is the case of the order D < S."
+- relation: illuminates
+  target: cat.terminal.arrows-to-initial
+  reason: "Clause 2 of that theorem is about arrows into a minimum. Clause 2 here is its dual, about arrows out of a maximum."
+- relation: same-idea-as
+  target: cat.product-examples.preorder
+  reason: "There products are greatest lower bounds. A terminal object is a greatest lower bound of no objects at all."
+lean:
+  path: lean/Arche/Lessons/Category/EndsExamples.lean
+  declaration: Arche.Lessons.Category.EndsExamples.preorder
+  scope: "All clauses, for any preorder on a type in any universe. Clause 5 is for any relation of truth between structures and sentences, and negation is assumed only for the converses. The two minima and the maximum under divisibility, a language with one sentence, and the two sentences with equality are included. The comparison with sets is cat.points.sets."

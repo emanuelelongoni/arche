@@ -1,0 +1,50 @@
+id: cat.ends-examples.null-objects.proof
+kind: proof
+cluster: cat-ends-examples
+status: draft
+body: |-
+  *Idea.* To find the null object, count arrows. To exclude the others, look only at arrows from an object $T$ to itself. If $T$ is initial, or if $T$ is terminal, there is exactly one arrow $T \to T$. So an object with two different arrows to itself is neither.
+
+  *Pointed sets.* Suppose that $A = \lbrace a \rbrace$, and let $(B, b)$ be any pointed set. A pointed map from $(A, a)$ to $(B, b)$ must send $a$ to $b$, and this function is a pointed map. So $(A, a)$ is initial. A function from $B$ to $A$ can only have the value $a$, and this function is a pointed map. So $(A, a)$ is terminal. Conversely let $(A, a)$ be initial or terminal. The identity function and the constant function with value $a$ are both pointed maps from $(A, a)$ to itself. So they are equal, and $x = a$ for every $x \in A$.
+
+  *Relations.* A relation from $\varnothing$ to $B$ is a subset of $\varnothing \times B = \varnothing$. There is exactly one, the empty relation. A relation from $B$ to $\varnothing$ is a subset of $B \times \varnothing = \varnothing$, and again there is exactly one. So $\varnothing$ is a null object. If $A$ and $B$ are non-empty, then $A \times B \neq \varnothing$, so $\varnothing$ and $A \times B$ are two different relations from $A$ to $B$. For $B = A$ this gives two arrows $A \to A$. So a non-empty set is neither initial nor terminal.
+
+  *Partial functions.* A partial function from $\varnothing$ to $B$ has domain $\varnothing$, so there is exactly one. Let $f$ be a partial function from $B$ to $\varnothing$. If $\operatorname{dom} f$ had an element, its value would lie in $\varnothing$. So $\operatorname{dom} f = \varnothing$, and there is exactly one such $f$. Hence $\varnothing$ is a null object. If $A$ is non-empty, the identity function and the partial function with empty domain are two different arrows $A \to A$. So $A$ is neither initial nor terminal. $\blacksquare$
+source:
+  path: library/evidence/smith-standard.md
+references: []
+proves: cat.ends-examples.null-objects
+annotations:
+  provenance:
+  - 'Written by Archē for #492.'
+requires:
+- atom: cat.terminal.null
+  capability: apply
+  reason: "Count the arrows out of the object and into it."
+- atom: cat.cancel.initial
+  capability: apply
+  reason: "The test also covers arrows from the candidate to itself."
+- atom: cat.examples.pointed-sets
+  capability: apply
+  reason: "Pointed maps keep the base point."
+- atom: cat.examples.relations
+  capability: apply
+  reason: "An arrow is a subset of the product, with its two ends."
+- atom: cat.examples.partial-functions
+  capability: apply
+  reason: "Partial functions are equal when domains and values agree."
+relations:
+- relation: same-idea-as
+  target: cat.terminal.trivial-group.proof
+  reason: "There too the identity and a trivial arrow from an object to itself have to be equal."
+steps:
+- id: pointed
+  output: "The identity and the constant map agree only on one element."
+- id: relations
+  output: "One relation when an end is empty, at least two otherwise."
+- id: partial
+  output: "One partial function when an end is empty, and two from a non-empty set to itself."
+lean:
+  path: lean/Arche/Lessons/Category/EndsExamples.lean
+  declaration: Arche.Lessons.Category.EndsExamples.nullObjects
+  scope: "All three paragraphs, each category in one universe. The two arrows from the object to itself are compared as in the proof."

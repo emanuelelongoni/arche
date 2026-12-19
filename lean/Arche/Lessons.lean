@@ -21,6 +21,8 @@ import Arche.Lessons.Category.CommutingDrawings
 import Arche.Lessons.Category.ContravariantHom
 import Arche.Lessons.Category.Cues
 import Arche.Lessons.Category.DiagramClosure
+import Arche.Lessons.Category.EndsExamples
+import Arche.Lessons.Category.EqualiserExamples
 import Arche.Lessons.Category.Equalisers
 import Arche.Lessons.Category.Evaluation
 import Arche.Lessons.Category.EvaluationBoundary

@@ -59,3 +59,11 @@ steps:
   output: With b = ad, cancelling a ≠ 0 in a = adc gives dc = 1, so c is a unit with inverse d.
   after:
   - associates
+lean:
+  path: lean/Arche/Lessons/Rings/PrimeIrreducible.lean
+  declaration: Arche.PrimeElements.prime_is_irreducible
+  scope: In every integral domain, an element that is nonzero and whose principal ideal is prime is a nonunit, and
+    every factorisation of it has a unit factor. The theorems nonunit, factor, associates and cancel are steps 1
+    to 4 in order, and the composition treats both choices of factor. The first three hold in every commutative
+    ring and do not assume a ≠ 0. The theorem cancel derives a(1 − dc) = 0, uses the zero product law and returns
+    d with b = ad, dc = 1 and cd = 1.

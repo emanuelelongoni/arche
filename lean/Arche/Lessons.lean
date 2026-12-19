@@ -136,6 +136,7 @@ import Arche.Lessons.Fixing
 import Arche.Lessons.TowerReturn
 import Arche.Lessons.Rings.Centralisers
 import Arche.Lessons.Rings.LeftIdentity
+import Arche.Lessons.Rings.PrimeIrreducible
 import Arche.Lessons.Rings.ZeroDivisors
 import Arche.Lessons.Rings.SequenceRings
 import Arche.Lessons.Rings.Splitting

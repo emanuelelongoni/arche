@@ -9,14 +9,34 @@
   "assignment": "M058",
   "unit": "A.p712-715.column-lift",
   "passage": "A.p712-715",
-  "conventions": "Cochain arrows raise degree. Columns have index p, rows q. The vertical arrow already contains its sign. Keep columns ≥ p, and start numbering at E₁. The controlled example and its two original tasks use abelian groups. Read the general page rule as a supplied convention.",
+  "conventions": "Cochain arrows raise degree. Columns have index p, rows q. The vertical arrow already contains its sign. Keep columns ≥ p, and start numbering at E₁. The controlled example and its two original tasks use abelian groups. Read the general page rule as a supplied convention. The part total-complex keeps these signs for an array in any category with additive morphisms. It writes the book's d_h and δ_v as h and v.",
   "occurrences": {
-    "A.p688-691.signed": {
+    "A.p688-691.sign-change": {
+      "role": "passage",
+      "section": "IX.8.2",
+      "label": "Shifting the columns",
+      "pdf": [
+        689,
+        689
+      ],
+      "printed": [
+        666,
+        666
+      ],
+      "y": 612.5,
       "order": 1,
+      "summary": "A commutative array of complexes becomes anticommutative when the sign of the vertical morphisms is changed in the odd columns. This explains the third law. The atoms start from an array that already anticommutes and do not prove this passage.",
+      "parts": [
+        "total-complex"
+      ]
+    },
+    "A.p688-691.signed": {
+      "order": 2,
       "role": "passage",
       "summary": "The anticommuting cochain convention specifies both directions and the mixed law.",
       "parts": [
-        "double"
+        "double",
+        "total-complex"
       ],
       "section": "IX.8.2",
       "label": "Definition 8.5",
@@ -31,11 +51,12 @@
       ]
     },
     "A.p688-691.tot": {
-      "order": 2,
+      "order": 3,
       "role": "passage",
       "summary": "Sum on each diagonal and add the two signed arrows.",
       "parts": [
-        "double"
+        "double",
+        "total-complex"
       ],
       "section": "IX.8.2",
       "label": "Definition 8.6",
@@ -50,7 +71,7 @@
       ]
     },
     "A.p712-715.column-lift": {
-      "order": 3,
+      "order": 4,
       "role": "passage",
       "summary": "Take the subcomplex from a chosen column onwards.",
       "parts": [
@@ -69,7 +90,7 @@
       ]
     },
     "A.p712-715.image": {
-      "order": 4,
+      "order": 5,
       "role": "passage",
       "summary": "Take the image in total cohomology.",
       "parts": [
@@ -88,7 +109,7 @@
       ]
     },
     "A.p712-715.couple": {
-      "order": 5,
+      "order": 6,
       "role": "passage",
       "summary": "Start the spectral sequence from the exact couple of the vertical filtration.",
       "parts": [
@@ -107,7 +128,7 @@
       ]
     },
     "A.p712-715.jump": {
-      "order": 6,
+      "order": 7,
       "role": "passage",
       "summary": "After connecting, lift back through inclusion before projecting. Account for the shift of both indices.",
       "parts": [
@@ -126,7 +147,7 @@
       ]
     },
     "A.p712-715.goal": {
-      "order": 7,
+      "order": 8,
       "role": "passage",
       "summary": "The general comparison motivates a direct calculation of the graded object. No proof of the general theorem is assigned to this map.",
       "parts": [
@@ -145,7 +166,7 @@
       ]
     },
     "arche.columns.pulse": {
-      "order": 8,
+      "order": 9,
       "role": "original-practice",
       "summary": "Hide one button press from two readings and compare the entire filtered calculation with the total.",
       "parts": [
@@ -157,7 +178,7 @@
       "origin": "Archē M058 · Can you hide a pulse?"
     },
     "arche.columns.cost": {
-      "order": 9,
+      "order": 10,
       "role": "independent-solution",
       "summary": "Calculate the correction and compare both classes on representatives.",
       "parts": [
@@ -174,7 +195,7 @@
       "origin": "Archē M058 · Can you hide a pulse?"
     },
     "arche.columns.lamps": {
-      "order": 10,
+      "order": 11,
       "role": "original-practice",
       "summary": "Rebuild a filtered group from two reported pieces.",
       "parts": [
@@ -185,7 +206,7 @@
       "origin": "Archē M058 · Can you hide a pulse?"
     },
     "arche.columns.lift": {
-      "order": 11,
+      "order": 12,
       "role": "independent-solution",
       "summary": "Check both candidate filtrations and inspect the hidden move inside the actual dial.",
       "parts": [
@@ -198,6 +219,7 @@
   },
   "successors": {
     "double": "mod.columns.double",
+    "total-complex": "mod.columns.total-complex",
     "cuts": "mod.columns.cuts",
     "rule": "mod.columns.rule",
     "controls": "mod.columns.controls",

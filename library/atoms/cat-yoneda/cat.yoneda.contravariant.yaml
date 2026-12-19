@@ -10,11 +10,16 @@ body: |-
      $$C(1_X, B) = 1_{C(X, B)}, \qquad C(j \circ k, B) = C(k, B) \circ C(j, B).$$
      So $X \mapsto C(X, B)$ and $j \mapsto C(j, B)$ define a contravariant functor $C(-, B)$ from $C$ to $\mathbf{Set}$.
   2. *Covariant on $C^{op}$.* As in [[cat.square.opposite]], write $j^\star : X \to Y$ for the arrow $j : Y \to X$ regarded as an arrow of $C^{op}$. Then $X \mapsto C(X, B)$ and $j^\star \mapsto C(j, B)$ define a covariant functor from $C^{op}$ to $\mathbf{Set}$.
-  3. *Arrows indexed by sets.* Let $C$ now be any category with an object $B$. Suppose that for every object $X$ there are a set $S_X$ and a bijection $e_X$ from the arrows $X \to B$ to $S_X$. For $j : Y \to X$ let
+  3. *Arrows indexed by given sets.* Let $C$ now be any category with an object $B$. Local smallness is not assumed. Suppose that a family is given which assigns to every object $X$ a set $S_X$ and a bijection $e_X$ from the arrows $X \to B$ to $S_X$. For $j : Y \to X$ let
      $$T_j : S_X \to S_Y, \qquad s \mapsto e_Y\bigl(e_X^{-1}(s) \circ j\bigr).$$
      Then $T_j(e_X(h)) = e_Y(h \circ j)$ for every $h : X \to B$, and $X \mapsto S_X$, $j^\star \mapsto T_j$ define a covariant functor from $C^{op}$ to $\mathbf{Set}$.
 
-  In parts 1 and 2 the members of $C(X, B)$ are the arrows themselves. Part 3 covers the wider reading of local smallness, in which a set only indexes the arrows.
+  In parts 1 and 2 the members of $C(X, B)$ are the arrows themselves. Part 3 differs from part 2 in two independent ways.
+
+  - *A weaker hypothesis.* Only the arrows into the fixed object $B$ have to be indexed by sets. Nothing is asked of the arrows into other objects.
+  - *Another presentation.* The members of $S_X$ are codes for arrows and need not be arrows. If $C$ is locally small, one may take $S_X = C(X, B)$ and let $e_X$ be the identity. Then $T_j = C(j, B)$, and part 3 becomes part 2.
+
+  The sets $S_X$ and the bijections $e_X$ are part of the data. If we only know that for each $X$ some such set and bijection exist, then choosing them for all $X$ at once is a further step, and it is not made here.
 source:
   path: library/sources/S.p294-297.post.json
   part: contravariant
@@ -41,7 +46,7 @@ requires:
   reason: Take the objects, starred arrows and composites of the opposite category from this definition.
 - atom: cat.quotients.bijection
   capability: read
-  reason: In part 3 each set indexes the arrows through a bijection, whose inverse appears in the formula.
+  reason: In part 3 each given set indexes the arrows through a bijection, whose inverse appears in the formula.
 relations:
 - relation: contrasts-with
   target: cat.yoneda.hom

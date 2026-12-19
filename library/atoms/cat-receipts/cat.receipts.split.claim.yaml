@@ -1,0 +1,21 @@
+id: cat.receipts.split.claim
+kind: refuted-claim
+cluster: cat-receipts
+status: draft
+body: Let $\mathcal{C}$ be a category that is not degenerate and has a terminal object $1$. If $1$ is a separator, then every epic arrow of $\mathcal{C}$ has a section.
+source:
+  path: library/sources/S.p104-107.separator.json
+  part: split.claim
+references:
+- S.p104-107.optional
+- arche.receipts.split
+requires:
+- atom: cat.receipts.separator
+  capability: read
+  reason: The hypothesis is that the terminal object separates.
+- atom: cat.receipts.degenerate
+  capability: read
+  reason: The degenerate case is excluded.
+- atom: cat.receipts.choice
+  capability: read
+  reason: The conclusion is the choice principle stated there.

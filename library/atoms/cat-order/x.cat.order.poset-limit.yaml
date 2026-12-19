@@ -3,7 +3,7 @@ kind: problem
 cluster: cat-order
 status: draft
 body: |-
-  Let $P$ be a poset, read as a category: there is one arrow $x \to y$ when $x \le y$, and no arrow otherwise. Let $D$ be a small category with at least one object, and let $F : D \to P$ be a functor, that is, a nonempty diagram in $P$. Let
+  Let $P$ be a poset, that is, a set with a reflexive, transitive and antisymmetric relation $\le$. Read it as a category: there is one arrow $x \to y$ when $x \le y$, and no arrow otherwise. By antisymmetry, isomorphic elements of $P$ are equal ([[cat.order.antisymmetry]]). A category with at most one arrow between any two objects need not have this property, and the exercise is not about every such category. Let $D$ be a small category with at least one object, and let $F : D \to P$ be a functor, that is, a nonempty diagram in $P$. Let
   $$S = \lbrace F(i) : i \text{ an object of } D \rbrace \subseteq P$$
   be the set of its values.
 
@@ -30,6 +30,7 @@ references:
 - B.x4.6.cone
 - B.x4.6.limit
 - B.x4.6.colimit
+- cat.order.antisymmetry
 requires:
 - atom: cat.polarity.thin
   capability: read

@@ -20,10 +20,12 @@ import Arche.Lessons.Category.ConcreteCategories
 import Arche.Lessons.Category.CommutingDrawings
 import Arche.Lessons.Category.ContravariantHom
 import Arche.Lessons.Category.Cues
+import Arche.Lessons.Category.DiagramClosure
 import Arche.Lessons.Category.Equalisers
 import Arche.Lessons.Category.Evaluation
 import Arche.Lessons.Category.EvaluationBoundary
 import Arche.Lessons.Category.ExactKernel
+import Arche.Lessons.Category.FamiliarLimits
 import Arche.Lessons.Category.FamilyProducts
 import Arche.Lessons.Category.Ferry
 import Arche.Lessons.Category.FiniteProducts
@@ -39,6 +41,7 @@ import Arche.Lessons.Category.HomotopicCohomology
 import Arche.Lessons.Category.InternalGroups
 import Arche.Lessons.Category.IsomorphismRules
 import Arche.Lessons.Category.JointlyMonic
+import Arche.Lessons.Category.LimitCones
 import Arche.Lessons.Category.MultigraphCategory
 import Arche.Lessons.Category.NaturalNumbersObject
 import Arche.Lessons.Category.OneObject

@@ -742,19 +742,21 @@ end
 
 /-! ### The examples in sets -/
 
+/-- The set of pairs with its two projections is a product in the category of sets. -/
+theorem pairs (A B : Type u) : Product (C := Type u) (X := A) (Y := B) (P := A × B)
+    (↾Prod.fst) (↾Prod.snd) := by
+  intro S a b
+  refine ⟨↾fun x => (a x, b x), ⟨rfl, rfl⟩, ?_⟩
+  rintro y ⟨rfl, rfl⟩
+  rfl
+
 /-- cat.limits.unique, the last remark. The product of the set of two elements with itself has an
 isomorphism to itself that exchanges the legs. -/
 theorem exchange : ∃ (p q : (Bool × Bool : Type) ⟶ Bool) (s : (Bool × Bool : Type) ⟶ (Bool × Bool : Type)),
     (∀ x, p x = x.1 ∧ q x = x.2 ∧ s x = (x.2, x.1)) ∧ Limit (two (C := Type) Bool Bool) (twoLegs p q) ∧
     IsIso s ∧ s ≫ p = q ∧ s ≫ q = p ∧ s ≫ p ≠ p := by
-  have product : Product (C := Type) (X := Bool) (Y := Bool) (P := Bool × Bool)
-      (↾Prod.fst) (↾Prod.snd) := by
-    intro S a b
-    refine ⟨↾fun x => (a x, b x), ⟨rfl, rfl⟩, ?_⟩
-    rintro y ⟨rfl, rfl⟩
-    rfl
   refine ⟨↾Prod.fst, ↾Prod.snd, ↾fun x => (x.2, x.1), fun _ => ⟨rfl, rfl, rfl⟩,
-    (twoObjects _ _).1.mpr product, (isIso_iff _).mpr ⟨↾fun x => (x.2, x.1), rfl, rfl⟩, rfl, rfl,
+    (twoObjects _ _).1.mpr (pairs Bool Bool), (isIso_iff _).mpr ⟨↾fun x => (x.2, x.1), rfl, rfl⟩, rfl, rfl,
     fun same => ?_⟩
   exact Bool.false_ne_true (types_congr_hom same (true, false))
 

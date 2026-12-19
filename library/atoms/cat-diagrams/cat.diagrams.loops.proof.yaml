@@ -1,0 +1,50 @@
+id: cat.diagrams.loops.proof
+kind: proof
+cluster: cat-diagrams
+status: draft
+body: |-
+  *Idea.* A loop can be walked once or twice, and both walks start and end at the same node. Any reading that compares them asks for an equation.
+
+  *Step 1: the first reading asks for more.* It compares all the pairs that the revised reading compares, and also the pairs of single edges. So it is enough to derive the equations from the revised reading.
+
+  *Step 2: one loop.* Walk the loop $f$ once, and walk it twice. Both paths go from the node to itself, and the second has two edges. So they are compared, and $f = f \circ f$.
+
+  *Step 3: a round trip.* From $X$ to $Y$ there are the path $f$ and the path that follows $f$, then $g$, then $f$. The second has three edges, so $f = f \circ g \circ f$. Exchange the roles of $f$ and $g$ to get $g = g \circ f \circ g$.
+
+  *Step 4: an idle loop beside two edges.* This is the decisive case, because here a loop that should say nothing forces an equation between other arrows. From the node $A$ to the node $B$ there are the path $g$ and the path that follows $f$ and then the loop $1_B$. The second has two edges, so they are compared and $g = 1_B \circ f = f$.
+
+  *Step 5: our convention.* It compares only simple paths between different nodes. In the drawing with one node there are no two different nodes. In the drawing with $f$ and $g$ between $X$ and $Y$, the only simple path from $X$ to $Y$ is the edge $f$, and the only one from $Y$ to $X$ is the edge $g$. In the third drawing the simple paths from $A$ to $B$ are the edges $f$ and $g$, which are both single edges and so are not compared, and there is no path from $B$ to $A$. So all three drawings commute. $\blacksquare$
+source:
+  path: library/evidence/smith-build.md
+proves: cat.diagrams.loops
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #484.'
+requires:
+- atom: cat.diagrams.commute
+  capability: apply
+  reason: Find the simple paths between different nodes in step 5.
+- atom: cat.diagrams.drawing
+  capability: apply
+  reason: Form the composite along each path.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Remove the identity arrow from a composite in step 4.
+steps:
+- id: compare
+  output: The first reading implies the revised one.
+- id: loop
+  output: Walking a loop once or twice gives f = f ∘ f.
+  after:
+  - compare
+- id: round-trip
+  output: Walking there, back and there again gives f = f ∘ g ∘ f.
+  after:
+  - compare
+- id: idle
+  output: An identity loop turns a single edge into a path with two edges, so f = g.
+  after:
+  - compare
+- id: convention
+  output: Simple paths between different nodes meet none of these comparisons.

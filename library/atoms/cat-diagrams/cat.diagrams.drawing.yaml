@@ -1,0 +1,31 @@
+id: cat.diagrams.drawing
+kind: definition
+cluster: cat-diagrams
+status: draft
+body: |-
+  **Definition (a drawing, and the diagram it shows).** Let $\mathcal{C}$ be a category.
+
+  A *drawing* in $\mathcal{C}$ is a directed graph with labels. Each node carries an object of $\mathcal{C}$. Each edge from a node $X$ to a node $Y$ carries an arrow of $\mathcal{C}$ from the object at $X$ to the object at $Y$. Two nodes may be joined by no edge, by one or by several, and an edge may loop from a node back to itself. The labels are free, as long as the ends fit. Different nodes may carry the same object, and different edges the same arrow.
+
+  The *diagram in $\mathcal{C}$* that a drawing shows consists of the objects and arrows that occur as labels. How often a label occurs, and where, is forgotten.
+
+  *The difference.* Let $f : A \to B$ be an arrow with $A \ne B$. One drawing has two nodes, $A$ and $B$, and one edge $f$ between them. Another has four nodes, labelled $A$, $B$, $A$, $B$, and two separate edges, both labelled $f$. Both show the same diagram in $\mathcal{C}$: two objects and one arrow. Drawing $A$ twice does not give a second object.
+
+  *Nothing is added.* A drawing need not show every arrow between its objects. Identity arrows and composites belong to it only if they are drawn.
+
+  *Paths.* A *directed path* follows edges from their source to their target, each edge starting where the last one ended. Its *composite* is the composite of the labels in this order. The path from a node to itself without any edges has the identity arrow of the object there as composite.
+source:
+  path: library/evidence/smith-build.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #484.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Objects, arrows with their ends, and composites are taken from a category.
+relations:
+- relation: generalises
+  target: cat.square.paths
+  reason: That definition describes the drawing and its paths. Here the drawing is separated from the objects
+    and arrows that it shows.

@@ -1,0 +1,52 @@
+id: cat.diagrams.pasting.proof
+kind: proof
+cluster: cat-diagrams
+status: draft
+body: |-
+  *Idea.* Walk from one side of the large figure to the other by crossing one small figure at a time. Each crossing uses the equation of that figure. Between two crossings the associative law moves the brackets, so that the next equation can be used.
+
+  *Step 1: two triangles.* Put in the first equation, move the brackets, and use the second:
+  $$h \circ u = h \circ (g \circ f) = (h \circ g) \circ f = v \circ f.$$
+
+  *Step 2: all paths between the four nodes.* The directed paths from $A$ to $D$ are $A B C D$, $A C D$ and $A B D$. By step 1 their composites $h \circ g \circ f$, $h \circ u$ and $v \circ f$ are equal. From $A$ to $C$ there are the paths $A B C$ and $A C$, which agree by the first equation. From $B$ to $D$ there are $B C D$ and $B D$, which agree by the second. Between any other two nodes there is at most one path. So the drawing commutes, which is part 1.
+
+  *Step 3: two squares.* This is the decisive computation. Cross the right square first, then the left one:
+  $$h \circ (g \circ f) = (h \circ g) \circ f = (l \circ c) \circ f = l \circ (c \circ f) = l \circ (k \circ j) = (l \circ k) \circ j.$$
+  The second and fourth equalities are the two squares. The others are the associative law.
+
+  *Step 4: all paths between the six nodes.* From $A$ to $F$ there are three paths: through $B$ and $C$, through $B$ and $E$, and through $D$ and $E$. Their composites are the first, the third and the last term in step 3. From $A$ to $E$ there are two paths, which agree by the left square, and from $B$ to $F$ there are two, which agree by the right square. Between any other two nodes there is at most one path. This is part 2.
+
+  *Step 5: the identity laws.* Use part 1 with $1_A$, $f$ and $1_B$ in the place of $f$, $g$ and $h$, and with $f$ for both $u$ and $v$. Its two hypotheses become $f \circ 1_A = f$ and $1_B \circ f = f$, which are the identity laws. So the drawing commutes, and the common composite from the first $A$ to the last $B$ is $1_B \circ f = f$. This is part 3. $\blacksquare$
+
+  *Where the hypotheses enter.* The common side, $g$ in step 1 and $c$ in step 3, lies on both small figures. It is removed by one equation and brought in by the other. No arrow has to be cancelled, so none has to be monic, epic or invertible.
+source:
+  path: library/evidence/smith-build.md
+proves: cat.diagrams.pasting
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #484.'
+requires:
+- atom: cat.diagrams.commute
+  capability: apply
+  reason: List the paths between each pair of nodes.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Move brackets with the associative law and use the identity laws.
+steps:
+- id: triangles
+  output: h ∘ u = v ∘ f, by crossing one triangle and then the other.
+- id: four-nodes
+  output: Every comparison in the first drawing is one of the two hypotheses or step 1.
+  after:
+  - triangles
+- id: squares
+  output: The two long sides of the rectangle are equal, by crossing the right square and then the left.
+- id: six-nodes
+  output: Every comparison in the second drawing is a hypothesis or part of the chain.
+  after:
+  - squares
+- id: identities
+  output: The identity laws are the hypotheses of part 1 for 1_A, f and 1_B.
+  after:
+  - four-nodes

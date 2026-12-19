@@ -1,0 +1,35 @@
+id: cat.diagrams.commute
+kind: definition
+cluster: cat-diagrams
+status: draft
+body: |-
+  **Definition (a commuting drawing).** Use the words of [[cat.diagrams.drawing]]. A directed path is *simple* if it visits no node twice. A drawing **commutes** if, for any two different nodes $X$ and $Y$, all simple directed paths from $X$ to $Y$ have the same composite. Two paths that both consist of a single edge are excepted: they are not compared with each other.
+
+  This is our convention. It agrees with Smith's revised definition whenever the drawing has no directed cycle, because then every directed path is simple. It differs from it on loops and round trips, where the printed wording asks for more than anyone intends ([[cat.diagrams.loops]]).
+
+  *How to read it.*
+
+  - *Parallel edges.* In the fork $E \to A \rightrightarrows B$ with arrows $e$, $f$, $g$, the drawing commutes when $f \circ e = g \circ e$. It does not say $f = g$.
+  - *Loops.* No simple path runs through a loop. So a loop says nothing, whatever its label, and a drawing with the loop $1_A$ says no more than the drawing without it.
+  - *Identity arrows.* To let an identity arrow take part, draw the object twice and join the two nodes by the edge $1_A$.
+  - *Equations at one object.* To say $f \circ f = f$ for $f : A \to A$, draw $A$ three times: edges $f$ from the first node to the second and from the second to the third, and an edge $f$ from the first to the third.
+  - *Round trips.* Arrows $f : X \to Y$ and $g : Y \to X$ drawn between the same two nodes satisfy no equation because of that. If they are inverse to each other, say so, or draw $X$ twice.
+
+  *Commuting belongs to the drawing.* Take any arrows at all and draw each of them between two nodes of its own. This drawing commutes, since there is nothing to compare. So we do not say that a diagram commutes as soon as some drawing of it does. When we call a diagram commutative, we mean the drawing in front of us.
+source:
+  path: library/evidence/smith-build.md
+references:
+- cat.diagrams.drawing
+- cat.diagrams.loops
+annotations:
+  provenance:
+  - 'Written by Archē for #484.'
+requires:
+- atom: cat.diagrams.drawing
+  capability: read
+  reason: Nodes, edges, labels, directed paths and their composites are defined there.
+relations:
+- relation: contrasts-with
+  target: cat.square.paths
+  reason: Both conventions of Smith are reported there. This one differs from them only when the drawing has a
+    directed cycle.

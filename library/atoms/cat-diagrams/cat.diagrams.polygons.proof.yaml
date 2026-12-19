@@ -1,0 +1,66 @@
+id: cat.diagrams.polygons.proof
+kind: proof
+cluster: cat-diagrams
+status: draft
+body: |-
+  *Idea.* A path that uses the new route has to run through it from end to end, because the new nodes have no other exits. So we can send it along the old path $p$ instead, without changing its composite. This turns questions about $D'$ into questions about $D$.
+
+  *Step 1: push a path back into $D$.* Let $s$ be a directed path in $D'$ that starts and ends at nodes of $D$. Each new node has exactly one edge in and one edge out, and both belong to $r$. So whenever $s$ takes an edge of $r$, it takes all of $r$, from $X$ to $Y$. Replace each of these runs by $p$. The result $s'$ is a path in $D$ with the same start and end. Its composite is that of $s$, since $p$ and $r$ have the same composite.
+
+  *Step 2: no directed cycle.* Suppose $D'$ has a directed cycle. It contains a node of $D$, because following the edges from a new node leads to $Y$. Read the cycle from a node $Z$ of $D$ to itself and push it back as in step 1. Since $X \ne Y$, the path $p$ has at least one edge, so the result still has at least one edge. It is a directed cycle in $D$, against (a). So $D'$ satisfies (a).
+
+  *Step 3: equal composites, with ends in $D$.* This is the decisive step. Let $s$ and $t$ be paths of $D'$ from $Z$ to $W$, where $Z$ and $W$ are nodes of $D$. By step 1 they have the same composites as two paths $s'$ and $t'$ of $D$ from $Z$ to $W$. These are equal by (b).
+
+  *Step 4: equal composites, with new nodes as ends.* Let $s$ and $t$ be paths of $D'$ from $Z$ to $W$, where at least one end is new. If $Z = W$, both paths have no edges, by step 2. So let $Z \ne W$.
+
+  - *Only $Z$ is new.* Both paths must first follow $r$ from $Z$ to $Y$. What remains are two paths from $Y$ to $W$, which agree by step 3.
+  - *Only $W$ is new.* Both paths must end with the part of $r$ from $X$ to $W$. Before that they are two paths from $Z$ to $X$, which agree by step 3.
+  - *Both are new.* If $s$ left the route $r$, it would pass through $Y$ and later through $X$. Together with $p$ this would give a directed cycle, against step 2. So $s$ is the part of $r$ from $Z$ to $W$. The same holds for $t$, so $s = t$.
+
+  So $D'$ satisfies (b).
+
+  *Step 5: the consequence.* A single directed path through different nodes satisfies (a), and between two of its nodes there is at most one path, so it satisfies (b). Each added route keeps both properties. At the end (b) holds for the whole drawing. It compares more paths than our convention does, so the drawing commutes. $\blacksquare$
+
+  *Where the hypotheses enter.* That $p$ runs from $X$ to $Y$ in the same direction as $r$ is used in step 1. Without it there is nothing to replace $r$ by. Property (a) is used in step 4, for two new ends. The plane is not mentioned anywhere.
+source:
+  path: library/evidence/smith-build.md
+proves: cat.diagrams.polygons
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #484.'
+requires:
+- atom: cat.diagrams.drawing
+  capability: apply
+  reason: Follow directed paths and compare their composites.
+- atom: cat.diagrams.commute
+  capability: apply
+  reason: Conclude that the finished drawing commutes.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Replace part of a composite by an equal arrow.
+relations:
+- relation: same-idea-as
+  target: cat.diagrams.pasting.proof
+  reason: Both replace one side of a commuting polygon by the other inside a longer path.
+steps:
+- id: push-back
+  output: A path between old nodes can be sent along p instead of r without changing its composite.
+- id: no-cycle
+  output: The larger drawing has no directed cycle.
+  after:
+  - push-back
+- id: old-ends
+  output: Parallel paths between old nodes have equal composites.
+  after:
+  - push-back
+- id: new-ends
+  output: Parallel paths with a new node as start or end have equal composites.
+  after:
+  - no-cycle
+  - old-ends
+- id: build
+  output: Starting with one path, every stage has both properties, so the last drawing commutes.
+  after:
+  - no-cycle
+  - new-ends

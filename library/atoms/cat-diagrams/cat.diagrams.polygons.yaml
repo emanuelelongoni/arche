@@ -1,0 +1,35 @@
+id: cat.diagrams.polygons
+kind: statement
+cluster: cat-diagrams
+status: draft
+body: |-
+  **Theorem (adding one polygon at a time).** Let $D$ be a drawing in a category $\mathcal{C}$ with these two properties:
+
+  - (a) $D$ has no directed cycle, in particular no loop;
+  - (b) any two directed paths of $D$ with the same start and the same end have equal composites.
+
+  Let $X \ne Y$ be two nodes of $D$, and let $p$ be a directed path of $D$ from $X$ to $Y$. Add to $D$ a new route $r$ from $X$ to $Y$: one or more new edges, one after the other, with new nodes between them that are not in $D$. Together $p$ and $r$ bound a new polygon. If this polygon commutes, that is, if the composites along $p$ and $r$ are equal, then the larger drawing $D'$ has the properties (a) and (b) again.
+
+  *Consequence.* Start with a single directed path through different nodes, and add finitely many routes in this way, one after the other. If each new polygon commutes, then the whole drawing commutes, and even parallel edges in it are equal.
+
+  *How to use it.* Two commuting squares with a common side arise like this: start with the path along the top and down the right side, add the route down the middle and along the bottom right, then the route down the left side and along the bottom left. A large drawing in the plane can often be built in the same way, each route being drawn along the edge of the part that is already there. Then it is enough to check the small polygons.
+
+  *What has to be checked.* Each polygon must consist of two directed routes with the same start and the same end, and one of the two must be there already. Being drawn in the plane is neither needed nor enough ([[cat.diagrams.planar]]).
+source:
+  path: library/evidence/smith-build.md
+references:
+- cat.diagrams.planar
+annotations:
+  provenance:
+  - 'Written by Archē for #484.'
+requires:
+- atom: cat.diagrams.drawing
+  capability: read
+  reason: Drawings, directed paths and composites along them.
+- atom: cat.diagrams.commute
+  capability: read
+  reason: The consequence is stated for commuting drawings.
+relations:
+- relation: generalises
+  target: cat.diagrams.pasting
+  reason: Parts 1 and 2 of that theorem paste two polygons. Here any finite number can be pasted.

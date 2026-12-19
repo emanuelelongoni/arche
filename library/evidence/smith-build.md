@@ -24,3 +24,32 @@ example for the remark on page 57. The round trips, the two multiplication
 tables and the uniqueness of the functor are ours. For the natural numbers the
 book treats −1 first and then goes down step by step. We use the same
 cancellation for every −n at once, so no induction is needed.
+
+## Drawings, diagrams and pasting
+
+Ticket #484, units `S.d19`, `S.n6.2.triangles`, `S.n6.2.paste-squares`,
+`S.n6.2.planar` and `S.n6.2.identity-square`.
+
+* [A drawing, and the diagram it shows](../atoms/cat-diagrams/cat.diagrams.drawing.yaml), for Definition 19 on page 71
+* [When a drawing commutes](../atoms/cat-diagrams/cat.diagrams.commute.yaml), our convention for loops, round trips and identity arrows
+* [What loops and round trips would force](../atoms/cat-diagrams/cat.diagrams.loops.yaml), with its [proof](../atoms/cat-diagrams/cat.diagrams.loops.proof.yaml)
+* [Pasting triangles and squares](../atoms/cat-diagrams/cat.diagrams.pasting.yaml), with its [proof](../atoms/cat-diagrams/cat.diagrams.pasting.proof.yaml), for pages 72 and 73
+* [Adding one polygon at a time](../atoms/cat-diagrams/cat.diagrams.polygons.yaml), with its [proof](../atoms/cat-diagrams/cat.diagrams.polygons.proof.yaml)
+* [The false rule for drawings in the plane](../atoms/cat-diagrams/cat.diagrams.planar.yaml), with a [witness](../atoms/cat-diagrams/cat.diagrams.planar.witness.yaml)
+
+Definition 18 on page 71 allows loops. Definition 20 on page 72 and its
+revision 20* on page 74 then compare the path once round a loop with the path
+twice round it, and so force every drawn loop to be its own square. The
+revision is meant to leave two parallel arrows alone, but an identity loop
+drawn at their target still makes them equal. Both definitions also say that a
+diagram commutes if it *can* be represented by a commuting drawing. This is too
+weak, since every diagram can be drawn with a separate pair of nodes for each
+arrow. Our convention compares simple paths between different nodes and speaks
+of the drawing only.
+
+On page 73 the book says that in ordinary planar cases the smallest polygons
+decide, by induction on their number, and gives no proof. It does not say what
+is ordinary. Our theorem names a condition: each polygon is closed by a new
+directed route beside a directed path that is already there. The witness shows
+that the plane alone is not enough. We do not decide which drawings in the
+plane can be built in this way.

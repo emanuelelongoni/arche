@@ -1,0 +1,53 @@
+id: cat.diagrams.planar.witness
+kind: witness
+cluster: cat-diagrams
+status: draft
+body: |-
+  *Idea.* Put a node between two routes that disagree, with arrows that only lead out of it. It cuts the region between the routes into two polygons, and neither of them compares the routes.
+
+  *The drawing.* Work in $\mathbf{Set}$. Put $A$ at the top, $B$ at the bottom, $C$ on the left, $D$ on the right and $E$ in the middle, with six edges:
+  $$A \to C, \quad A \to D, \quad C \to B, \quad D \to B, \quad E \to C, \quad E \to D.$$
+  No edges cross, and there is no directed cycle. Take
+  $$A = C = D = \lbrace \ast \rbrace, \qquad B = \lbrace 0, 1 \rbrace, \qquad E = \varnothing.$$
+  The arrows $A \to C$ and $A \to D$ are the only functions there are. Let $C \to B$ have the value $0$ and $D \to B$ the value $1$. The arrows out of $E$ are the empty functions.
+
+  *The polygons.* There are two bounded regions.
+
+  - The upper one has the corners $A$, $C$, $E$, $D$. All its edges end at $C$ or $D$, and no edge of it starts there. So every directed path along its boundary has at most one edge, and no two different ones have the same start and the same end. There is nothing to compare, and the polygon commutes.
+  - The lower one has the corners $E$, $C$, $B$, $D$. The only comparison is between $E \to C \to B$ and $E \to D \to B$. Both are functions from $\varnothing$ to $B$, and there is only one. So the polygon commutes.
+
+  *The whole drawing.* The path $A \to C \to B$ has the value $0$ at $\ast$, and $A \to D \to B$ has the value $1$. So the drawing does not commute.
+
+  *What went wrong.* The region between the two routes consists of both polygons. To get from one route to the other we would have to cross the upper polygon, but its boundary is not made of two directed routes with a common start and a common end.
+source:
+  path: library/evidence/smith-build.md
+refutes: cat.diagrams.planar
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #484.'
+requires:
+- atom: cat.diagrams.commute
+  capability: apply
+  reason: Compare the composites in each polygon and in the whole drawing.
+- atom: cat.diagrams.drawing
+  capability: apply
+  reason: List the directed paths on each boundary.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compose functions and compare their values.
+steps:
+- id: drawing
+  output: Six edges without crossings and without a directed cycle.
+- id: upper
+  output: The polygon A, C, E, D has no two directed paths to compare.
+  after:
+  - drawing
+- id: lower
+  output: In the polygon E, C, B, D both paths start at the empty set, so they agree.
+  after:
+  - drawing
+- id: outer
+  output: The two routes from A to B have the values 0 and 1.
+  after:
+  - drawing

@@ -109,7 +109,8 @@ certificate used divisibility by a prime. The lesson checked the first
 power directly. The revised public check rejects the old proof.
 The pinned build and involution import passed at `07527a19` after the
 repair. The [coverage entry](../../commission/coverage/L.x7.23.json)
-records just the exact-order proof. The unrestricted task remains
+records just the exact-order proof. The involution import passed again at
+`9ba92bd3`, after the statement named its vector space. The unrestricted task remains
 disputed. All atoms remain draft. These replays are author checks.
 There is no separate finite replay. Independent recheck of the changed
 argument and its uses, teaching review and owner acceptance remain open.

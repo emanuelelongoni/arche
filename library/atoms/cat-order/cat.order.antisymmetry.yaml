@@ -1,0 +1,38 @@
+id: cat.order.antisymmetry
+kind: statement
+cluster: cat-order
+status: draft
+body: |-
+  **Theorem (what antisymmetry adds).** Let $\preccurlyeq$ be a preorder on objects $P$, and make $P$ into a category as in [[cat.order.thin]], with one arrow $(a, b) : a \to b$ whenever $a \preccurlyeq b$.
+
+  1. An arrow $a \to b$ of this category has an inverse if and only if also $b \preccurlyeq a$.
+  2. The following are equivalent.
+     - (a) The relation is *antisymmetric*: if $a \preccurlyeq b$ and $b \preccurlyeq a$, then $a = b$. In other words, $\preccurlyeq$ is a partial order.
+     - (b) Every arrow that has an inverse is an identity arrow.
+     - (c) Isomorphic objects are equal.
+
+  So antisymmetry is a separate condition. The category exists without it, and it then says which arrows of that category are isomorphisms. As in [[cat.order.thin]], the objects need not form a set.
+source:
+  path: library/sources/S.p060-063.preorder.json
+  part: antisymmetry
+references:
+- S.p060-063.partial
+- S.p060-063.identities
+- S.p060-063.isomorphisms
+- S.p060-063.skeletal
+- S.p060-063.skeleton
+- arche.order.antisymmetry
+- cat.order.thin
+requires:
+- atom: cat.order.thin
+  capability: read
+  reason: The arrows, identities and composites in the statement are those of the category built there.
+- atom: cat.products.arrows
+  capability: read
+  reason: An inverse of an arrow is a return arrow for which both composites are identities, and objects are
+    isomorphic when such an arrow joins them.
+relations:
+- relation: illuminates
+  target: grp.order.preorder-quotient
+  reason: The relation x ≼ y and y ≼ x, whose classes that theorem forms, is isomorphism in the category of
+    the preorder.

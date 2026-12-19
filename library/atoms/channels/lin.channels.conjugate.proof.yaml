@@ -1,0 +1,92 @@
+id: lin.channels.conjugate.proof
+kind: proof
+cluster: channels
+status: draft
+body: |-
+  *Idea.* For $\lambda = 0$ the claim is that $T$ and $T^*$ have the same kernel, which holds for every normal operator. An eigenvector for $\lambda$ is a nonzero vector in the kernel of $T - \lambda I$. So it is enough to show that this shifted operator is again normal and to see what its adjoint is.
+
+  Fix a scalar $\lambda$ and put $S = T - \lambda I$.
+
+  *Step 1: the adjoint of the shift is $T^* - \overline{\lambda} I$.* For all $x, y \in V$,
+  $$\langle Sx, y \rangle = \langle Tx, y \rangle - \lambda \langle x, y \rangle = \langle x, T^*y \rangle - \langle x, \overline{\lambda}\, y \rangle = \langle x, (T^* - \overline{\lambda} I)y \rangle.$$
+  The scalar leaves the first slot unchanged and enters the second slot conjugated. This is the only place where the bar appears. An operator has at most one adjoint: if $\langle x, Ay \rangle = \langle x, By \rangle$ for all $x$, take $x = Ay - By$ to get $\langle Ay - By, Ay - By \rangle = 0$, so $Ay = By$. Hence $S^* = T^* - \overline{\lambda} I$.
+
+  *Step 2: the shift is normal.* This is the decisive step. Scalar multiples of $I$ commute with every linear operator, so
+  $$S^*S = T^*T - \lambda T^* - \overline{\lambda}\, T + \overline{\lambda}\lambda I, \qquad SS^* = TT^* - \overline{\lambda}\, T - \lambda T^* + \lambda\overline{\lambda} I.$$
+  The two right-hand sides differ only in $T^*T$ and $TT^*$, and these are equal because $T$ is normal. So $S^*S = SS^*$.
+
+  *Step 3: compare the kernels of $S$ and $S^*$.* A normal operator and its adjoint have equal norms on every vector, hence equal kernels, by [[lin.channels.equal-norms]]. Applied to $S$, this gives
+  $$\ker(T - \lambda I) = \ker S = \ker S^* = \ker(T^* - \overline{\lambda} I),$$
+  which is part 2.
+
+  *Step 4: read off the equations.* The vector $v$ lies in the left-hand kernel exactly when $Tv = \lambda v$, and in the right-hand kernel exactly when $T^*v = \overline{\lambda}\, v$. This is part 1, in both directions at once.
+
+  *Step 5: compare the spectra.* By part 2, $\ker(T - \lambda I)$ contains a nonzero vector if and only if $\ker(T^* - \overline{\lambda} I)$ does. So $\lambda \in \operatorname{Spec}(T)$ if and only if $\overline{\lambda} \in \operatorname{Spec}(T^*)$. Every scalar $\mu$ is the conjugate of $\lambda = \overline{\mu}$, so this accounts for every element of $\operatorname{Spec}(T^*)$ and gives part 3. $\blacksquare$
+
+  *Where the hypotheses enter.* Normality of $T$ is used in step 2 and reaches $v$ only through step 3. Nowhere is it assumed that $\lambda$ is an eigenvalue. If it is not, both kernels in part 2 are $0$ and part 1 says only that $v = 0$ satisfies both equations. Over $\mathbb{R}$ both spectra can be empty, and part 3 then equates two empty sets.
+source:
+  path: library/sources/L.p322-325.orthogonal.json
+  part: conjugate.proof
+references:
+- L.p322-325.conjugate.proof
+- lin.channels.adjoint.proof
+proves: lin.channels.conjugate
+requires:
+- atom: lin.channels.equal-norms
+  capability: apply
+  reason: Apply the equality of kernels to the shifted operator S and its adjoint in step 3.
+- atom: lin.rail.adjoint
+  capability: apply
+  reason: Recognise T* − λ̄I as an operator that satisfies the defining identity for S in step 1.
+- atom: lin.rail.slots
+  capability: apply
+  reason: Move λ from the first slot into the second slot as λ̄ in step 1.
+- atom: lin.rail.inner
+  capability: apply
+  reason: Conclude from ⟨x,x⟩ = 0 that x = 0, so that S has only one adjoint, in step 1.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Pass scalars through T and T* when the two products are expanded in step 2.
+- atom: lin.turn.eigen
+  capability: apply
+  reason: Turn a nonzero vector in a kernel into an eigenvalue and back in step 5.
+- atom: lin.channels.kernel
+  capability: apply
+  reason: Read membership in the kernel of a shifted operator as the equation Tv = λv or T*v = λ̄v in steps 3 to
+    5.
+lean:
+  path: lean/Arche/Lessons/Linear/NormalEigenvectors.lean
+  declaration: Arche.Lessons.Linear.NormalEigenvectors.conjugate
+  scope: All three parts of the statement, over ℝ or ℂ and in every finite dimension, zero included, for every
+    scalar λ and every vector v, with T*T = TT* as the only hypothesis on T. The spectrum is written out as
+    the set of scalars with a nonzero eigenvector. Mathlib's inner product is linear in the second slot, so
+    ⟨x,y⟩ is written there with its arguments exchanged. The haves shift, shifted, kernels, equations and spectra
+    are the five steps in order. Inside shift, identity is the display of step 1 and unique is the uniqueness
+    of the adjoint. Inside shifted, left and right are the two expansions of step 2. The have kernels applies
+    equalNorms to T − λI.
+steps:
+- id: shift
+  output: The adjoint of S = T − λI is T* − λ̄I.
+- id: normal
+  output: S*S and SS* expand to the same expression, because T*T = TT*. So S is normal.
+  after:
+  - shift
+- id: kernels
+  output: ker(T − λI) = ker(T* − λ̄I), from equal norms for the normal operator S.
+  after:
+  - shift
+  - normal
+- id: equations
+  output: Tv = λv if and only if T*v = λ̄v.
+  after:
+  - kernels
+- id: spectra
+  output: λ is an eigenvalue of T if and only if λ̄ is an eigenvalue of T*, so the spectra are conjugate.
+  after:
+  - kernels
+relations:
+- relation: contrasts-with
+  target: lin.channels.adjoint.proof
+  reason: That proof starts from a vector v with Tv = λv, possibly zero, shows that the error T*v − λ̄v lies in the eigenspace
+    of T at λ, and pairs the error with itself. It gives the direction from T to T*. This one assumes
+    neither equation. It shifts T and compares two kernels, which gives both directions at once.

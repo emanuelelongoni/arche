@@ -1,0 +1,63 @@
+id: cat.order.thin.proof
+kind: proof
+cluster: cat-order
+status: draft
+body: |-
+  *Idea.* A category consists of data, namely identities and composites, together with equations between arrows. When there is at most one arrow from one object to another, any two arrows that could appear on the two sides of an equation are already equal. So the equations cost nothing, and the only question is whether the required arrows exist. One axiom of a preorder answers it for identities and the other for composites.
+
+  *Step 1: identities exist.* Let $a$ be an object. By reflexivity $a \preccurlyeq a$, so the pair $(a, a)$ is an arrow from $a$ to $a$. It can serve as $1_a$.
+
+  *Step 2: composites exist.* Let $(a, b)$ and $(b, c)$ be arrows. Then $a \preccurlyeq b$ and $b \preccurlyeq c$, and transitivity gives $a \preccurlyeq c$. So $(a, c)$ is an arrow, with the source of the first and the target of the second, as a composite must have.
+
+  *Step 3: an arrow is determined by its ends.* An arrow from $a$ to $b$ can only be the pair $(a, b)$. So two arrows with the same source and the same target are equal. This is part 3, and it holds for every relation.
+
+  *Step 4: the equations hold.* This is the decisive step. Let $f : a \to b$, $g : b \to c$ and $h : c \to d$. The arrows $f \circ 1_a$, $f$ and $1_b \circ f$ all go from $a$ to $b$, so by step 3 they are equal. The arrows $h \circ (g \circ f)$ and $(h \circ g) \circ f$ both go from $a$ to $d$, so they are equal too. These are the two identity laws and associativity, and part 1 is proved.
+
+  *Step 5: the converse.* Take any category. Each object $A$ has an identity arrow from $A$ to $A$. If there are an arrow from $A$ to $B$ and an arrow from $B$ to $C$, their composite is an arrow from $A$ to $C$. So the relation "there is an arrow from $A$ to $B$" is reflexive and transitive. When the arrows are those of $\preccurlyeq$, there is an arrow from $a$ to $b$ exactly when $a \preccurlyeq b$, so this relation is $\preccurlyeq$ itself. This is part 2.
+
+  *Step 6: size.* By step 3, sending each arrow to the pair of its source and target never identifies two arrows. So there are no more arrows than pairs of objects, and if the objects form a set, the arrows form a set. $\blacksquare$
+
+  *Where the hypotheses enter.* Reflexivity is used in step 1 only, and transitivity in step 2 only. Steps 3 and 4 use neither. They say that identities and composites of these arrows, once they exist, cannot fail the axioms. Step 5 uses the existence of identities and composites and none of the equations. Antisymmetry is not used anywhere. If there are no objects, there is nothing to check, and the result is the empty category.
+source:
+  path: library/sources/S.p060-063.preorder.json
+  part: thin.proof
+references:
+- S.p060-063.preorder
+- S.p060-063.converse
+- arche.order.thin
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Check the two identity laws and associativity in step 4, and use the identities and composites of
+    a given category in step 5.
+proves: cat.order.thin
+steps:
+- id: identities
+  output: Reflexivity makes (a, a) an arrow from a to a.
+- id: composites
+  output: Transitivity makes (a, c) an arrow whenever (a, b) and (b, c) are.
+- id: ends
+  output: Two arrows with the same source and the same target are equal, for any relation.
+- id: laws
+  output: The two sides of each category law are arrows with the same ends, so they are equal.
+  after:
+  - identities
+  - composites
+  - ends
+- id: converse
+  output: In any category the existence of an arrow is a reflexive and transitive relation, and for the arrows
+    of ≼ it is ≼.
+- id: size
+  output: The pair of source and target determines an arrow, so a set of objects gives a set of arrows.
+  after:
+  - ends
+lean:
+  path: lean/Arche/Lessons/Category/Thin.lean
+  declaration: Arche.Lessons.Category.Thin.thin_and_converse
+  scope: All three parts for an arbitrary relation, and the converse for any family of arrows carrying identities
+    and associative composites. The category of part 1 comes with its identities and composites as stated.
+    identity is step 1 and assumes only reflexivity, composite is step 2 and assumes only transitivity, ends
+    is step 3, laws and thinCat are step 4, converse and exists_arrow are step 5, and pair_injective is step
+    6. laws holds for every relation and every choice of identities and composites. Objects form a type in
+    an arbitrary universe and arrows a type in the lowest one, which models the size paragraph. Smith’s plurals
+    are not formalised.

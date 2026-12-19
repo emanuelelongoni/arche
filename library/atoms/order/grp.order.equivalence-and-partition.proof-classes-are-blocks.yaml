@@ -88,3 +88,13 @@ steps:
     the other.
   after:
   - relation-recovered
+lean:
+  path: lean/Arche/Lessons/Order/Partitions.lean
+  declaration: Arche.Lessons.Order.Partitions.equivalences_are_partitions
+  scope: All four statements for every type X in any universe, empty or not, with no further hypothesis. Partitions,
+    classes, the same-block relation and refinement are defined literally. Statement 3 gives both composition
+    identities for the two named rules and the bijectivity of each. The steps are the lemmas classes_form_a_partition,
+    one_block, same_block, class_is_block, classes_are_blocks, empty_carrier, relation_recovered with inverse_rules,
+    and refinement. The companion lemma empty_carrier holds the empty case, that the empty family is the only
+    partition and that no relation has a class. The lemma equal_or_disjoint replays the cited prerequisite. No
+    library result on partitions, setoid classes or quotients is used.

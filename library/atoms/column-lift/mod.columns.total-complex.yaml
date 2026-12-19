@@ -3,7 +3,7 @@ kind: definition
 cluster: column-lift
 status: draft
 body: |-
-  *Setting.* Let $\mathcal C$ be a category in which the morphisms $X \to Y$ form an abelian group for any two objects, and composition distributes over this addition on both sides. Every abelian category is of this kind. Write $0$ for the zero morphism.
+  *Setting.* Let $\mathcal C$ be a category in which the morphisms $X \to Y$ form an abelian group for any two objects, and composition distributes over this addition on both sides. Write $0$ for the zero morphism. A **zero object** is an object with exactly one morphism to and exactly one morphism from every object. Every **abelian category** is of this kind. By definition it also has direct sums of finitely many objects, and the sum of no objects is a zero object. Its further properties, about kernels and cokernels, play no part here.
 
   A **double (cochain) complex** $M$ in $\mathcal C$ has an object $M^{p,q}$ for all $p, q \in \mathbb Z$ and two families of morphisms, a horizontal and a vertical one,
   $$h^{p,q} \colon M^{p,q} \to M^{p+1,q}, \qquad v^{p,q} \colon M^{p,q} \to M^{p,q+1},$$
@@ -33,6 +33,9 @@ requires:
 - atom: grp.foundations.abelian-group
   capability: read
   reason: The morphisms between two objects are added and have a zero.
+- atom: grp.products.coproduct-of-abelian-groups
+  capability: apply
+  reason: It gives the usual direct sum of abelian groups the property asked of a direct sum here.
 relations:
 - relation: generalises
   target: mod.columns.double

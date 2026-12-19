@@ -3,6 +3,17 @@ kind: proof
 cluster: column-lift
 status: draft
 proves: mod.columns.square-zero
+lean:
+  path: lean/Arche/Lessons/Category/TotalComplex.lean
+  declaration: Arche.Lessons.Category.TotalComplex.total_complex
+  scope: >-
+    Both parts of the statement, for categories in arbitrary universes. Part 1 assumes only additive morphisms, with the
+    diagonal sums S given as data and no bound. Part 2 assumes an abelian category. From finitely many nonzero objects on
+    each diagonal it gives a sum of every diagonal, and D D = 0 for every choice of sums, and it derives the finiteness
+    from the bound p > 0 or q > 0. Step 1 is reduce, step 2 total_ι, step 3 second, step 4 collect, which uses none of the
+    three laws, and step 5 laws and square_zero. Step 6 is exists_sum, with empty_sum for the empty diagonal, and step 7
+    is bounded. The paragraph on elements is certified separately, for the DirectSum of Mathlib: groupSum, first_element,
+    collect_element and on_elements.
 body: |-
   *Idea.* Start in one position $(p,q)$ and move twice. Each move goes one place to the right or one place up, so there are four paths but only three end points: $(p+2,q)$, $(p+1,q+1)$ and $(p,q+2)$. Each of the three laws of a double complex settles one end point.
 
@@ -24,7 +35,7 @@ body: |-
 
   *Step 5: use the laws.* The first bracket is $0$ because rows are complexes, the last because columns are. The middle bracket is $0$ because the square anticommutes. Only the sum of the two mixed terms is known to vanish, not each of them. Hence $D^{k+1} D^k \iota_{p,q} = 0$, and part 1 follows by step 1.
 
-  For part 2, we use only that an abelian category has direct sums of finitely many objects, including the sum of none, which is a zero object.
+  For part 2, the only property of an abelian category that we add is that finitely many objects have a direct sum. For no objects this is a zero object. We write $M^{p,q} = 0$ when $M^{p,q}$ is a zero object.
 
   *Step 6: the direct sums exist.* Fix $k$, and let $F$ be the finite set of pairs with $p + q = k$ and $M^{p,q} \ne 0$. Let $T^k$ be a direct sum of the objects $M^{p,q}$ with $(p,q) \in F$. For a pair in $F$ let $\iota_{p,q}$ be its injection. For any other pair on the diagonal put $\iota_{p,q} = 0$. Now let $f_{p,q} \colon M^{p,q} \to X$ be given for the whole diagonal. There is exactly one $f \colon T^k \to X$ with $f \iota_{p,q} = f_{p,q}$ for the pairs in $F$. For a pair outside $F$ the equation holds too, because $M^{p,q}$ is a zero object and has only one morphism to $X$. So $T^k$ is a direct sum of the whole diagonal. If $F$ is empty, $T^k$ is a zero object.
 
@@ -45,7 +56,7 @@ requires:
 - atom: mod.columns.total-complex
   capability: apply
   reason: Evaluate the total differential on one injection, use that a direct sum determines morphisms out of it, and
-    use the three laws of the array.
+    use the three laws of the array. Step 6 uses the finite direct sums of an abelian category.
 - atom: grp.products.coproduct-of-abelian-groups
   capability: read
   reason: Read the calculation on elements in the usual direct sum of abelian groups.

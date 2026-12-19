@@ -9,7 +9,7 @@ body: |-
   $$D^{k+1} D^k = 0 \qquad \text{for every } k \in \mathbb Z .$$
   So the total complex is indeed a complex.
 
-  2. Let the category be abelian, and suppose that each diagonal contains only finitely many nonzero objects. Then every $T^k$ exists, so $M$ has a total complex. This applies if $M^{p,q} = 0$ whenever $p > 0$ or $q > 0$.
+  2. Let the category be abelian, and suppose that each diagonal contains only finitely many objects that are not zero objects. Then every $T^k$ exists, so $M$ has a total complex. This applies if $M^{p,q}$ is a zero object whenever $p > 0$ or $q > 0$.
 
   Part 1 needs no bound on $M$.
 source:
@@ -24,7 +24,8 @@ references:
 requires:
 - atom: mod.columns.total-complex
   capability: read
-  reason: It fixes the three laws of the array, the direct sum of a diagonal and the total differential.
+  reason: It fixes the three laws of the array, the direct sum of a diagonal and the total differential, and says what is
+    used of an abelian category.
 relations:
 - relation: generalises
   target: mod.columns.wire

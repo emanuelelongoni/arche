@@ -1,0 +1,38 @@
+id: cat.points.compare
+kind: statement
+cluster: cat-points
+status: draft
+body: |-
+  **Theorem (points compared with cancelling).** Let $C$ be a category with a terminal object $1$, and let $f \colon X \to Y$ be an arrow.
+
+  1. *The choice of $1$ does not matter.* Let $1'$ be another terminal object and $j \colon 1' \to 1$ the only arrow. Then for every object $X$ the rule $\vec x \mapsto \vec x \circ j$ matches the arrows $1 \to X$ one to one with the arrows $1' \to X$. Also $f \circ (\vec x \circ j) = (f \circ \vec x) \circ j$. So $f$ is point-injective for $1$ if and only if it is for $1'$, and the same holds for point-surjective.
+  2. If $f$ is monic, then $f$ is point-injective.
+  3. Suppose that $1$ is a separator, so that $C$ is well-pointed. If $f$ is point-injective, then $f$ is monic. If $f$ is point-surjective, then $f$ is epic.
+
+  So in a well-pointed category monic and point-injective mean the same.
+
+  *The limits of the theorem.* Clause 3 fails in groups, where $1$ is not a separator ([[cat.points.groups]]). And an epic arrow need not be point-surjective, not even in a well-pointed category ([[cat.points.epic-point-surjective]]).
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.points.epic-point-surjective
+- cat.points.groups
+annotations:
+  provenance:
+  - 'Written by Archē for #493.'
+requires:
+- atom: cat.cancel.initial
+  capability: read
+  reason: Points are arrows out of a terminal object.
+- atom: cat.receipts.separator
+  capability: read
+  reason: Points, separators and well-pointed categories are defined there.
+- atom: cat.points.point-maps
+  capability: read
+  reason: Point-injective and point-surjective arrows are defined there.
+- atom: cat.cancel.mono
+  capability: read
+  reason: The theorem compares monic arrows with point-injective ones.
+- atom: cat.cancel.epi
+  capability: read
+  reason: The theorem compares epic arrows with point-surjective ones.

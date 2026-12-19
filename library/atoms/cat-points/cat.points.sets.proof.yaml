@@ -1,0 +1,62 @@
+id: cat.points.sets.proof
+kind: proof
+cluster: cat-points
+status: draft
+body: |-
+  *Idea.* A function with only one input is the same as its one value. Once this is said, all five claims are sentences about members.
+
+  *Step 1: members and points.* For each $x$ there is exactly one function $1 \to X$ with value $x$ at $\ast$ ([[cat.internal.point]]). Every point arises in this way, from its value at $\ast$. This is clause 1.
+
+  *Step 2: composition.* $(f \circ \vec x)(\ast) = f(\vec x(\ast)) = f(x)$. So $f \circ \vec x$ is the point that picks $f(x)$.
+
+  *Step 3: another one-member set.* Let $\ast'$ be the member of $1'$. Then $j(\ast') = \ast$, so $(\vec x \circ j)(\ast') = \vec x(\ast) = x$.
+
+  *Step 4: well-pointed.* This is the decisive step. The set $1$ is terminal ([[cat.cancel.singleton]]). Let $f, g \colon X \to Y$ be different functions. Two functions with the same source and target that agree at every member are equal, so there is a member $x$ with $f(x) \ne g(x)$. By step 2 the points $f \circ \vec x$ and $g \circ \vec x$ pick these two members, so they are different. Hence $1$ is a separator.
+
+  *Step 5: injective and surjective.* By steps 1 and 2, "different points have different images" says the same as "different members have different images", and "every point of $Y$ is reached" says the same as "every member of $Y$ is a value". Injective functions are the monic ones ([[cat.cancel.injective]]), and surjective functions are the epic ones ([[cat.cancel.surjective]]). $\blacksquare$
+
+  *An empty set.* If $X = \varnothing$, then $X$ has no members and no points. There is only one function $X \to Y$, so step 4 has nothing to separate.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.cancel.injective
+- cat.cancel.singleton
+- cat.cancel.surjective
+- cat.internal.point
+proves: cat.points.sets
+annotations:
+  provenance:
+  - 'Written by Archē for #493.'
+requires:
+- atom: cat.receipts.separator
+  capability: apply
+  reason: Use the definitions of a separator and of a well-pointed category.
+- atom: cat.points.point-maps
+  capability: apply
+  reason: Check the two conditions on points.
+- atom: cat.internal.point
+  capability: apply
+  reason: One function out of the one-member set for each member.
+- atom: cat.cancel.singleton
+  capability: apply
+  reason: A set with one member is terminal.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Two functions that agree at every input are equal.
+- atom: cat.cancel.injective
+  capability: apply
+  reason: Monic functions are the injective ones.
+- atom: cat.cancel.surjective
+  capability: apply
+  reason: Epic functions are the surjective ones.
+steps:
+- id: members
+  output: Points are members.
+- id: compose
+  output: f ∘ x picks f(x).
+- id: change
+  output: Another one-member set gives points with the same values.
+- id: separate
+  output: Different functions differ at a member, hence at a point.
+- id: conditions
+  output: The conditions on points are the conditions on members.

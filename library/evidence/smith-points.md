@@ -102,3 +102,28 @@ Where our argument differs from the book:
   go wrong. We do not list all categories in which the answer is yes.
 * The book asks how the theorems dualise. We apply them in the opposite
   category, and write out the dictionary.
+
+## Points, separators and generalised elements
+
+Ticket #493. Cluster [cat-points](../clusters/cat-points.json).
+
+| Unit | PDF | Atoms |
+|---|---|---|
+| `S.n10.3.set-elements`, `S.t31.1` | 103–105 | [Points of a set](../atoms/cat-points/cat.points.sets.yaml), clauses 1 to 3 and clause 4, with the [proof](../atoms/cat-points/cat.points.sets.proof.yaml) |
+| `S.d42` | 104 | [Point-injective and point-surjective arrows](../atoms/cat-points/cat.points.point-maps.yaml) |
+| `S.n10.3.monic-vs-point` | 104 | [Points compared with cancelling](../atoms/cat-points/cat.points.compare.yaml) with the [proof](../atoms/cat-points/cat.points.compare.proof.yaml), [points of a group](../atoms/cat-points/cat.points.groups.yaml), clauses 2 and 3, and [an epic arrow that is not point-surjective](../atoms/cat-points/cat.points.epic-point-surjective.yaml) with its [witness](../atoms/cat-points/cat.points.epic-point-surjective.witness.yaml) |
+| `S.t31.2`, `S.t32` | 105 | [Points of a group](../atoms/cat-points/cat.points.groups.yaml), clauses 4 and 5, with the [proof](../atoms/cat-points/cat.points.groups.proof.yaml) |
+| `S.d45`, `S.n10.5.loops` | 106 | [Generalised element](../atoms/cat-points/cat.points.generalised.yaml) |
+| `S.t33` | 106 | [Arrows are determined by generalised elements](../atoms/cat-points/cat.points.all-probes.yaml) and the [proof](../atoms/cat-points/cat.points.all-probes.proof.yaml) |
+
+Where our argument differs from the book:
+
+* The book says that monic and point-injective, and epic and point-surjective,
+  agree in categories that are enough like the category of sets, and gives no
+  precise statement. We prove three of the four implications. Two of them need
+  that the terminal object is a separator. The fourth, from epic to
+  point-surjective, fails even then. The two-object order refutes it.
+* The book shows for sets that the choice of the terminal object does not
+  matter. We prove it for every category, so that the two definitions do not
+  depend on the choice.
+* For loops we add an example of two loops with the same points.

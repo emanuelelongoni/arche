@@ -1,0 +1,28 @@
+id: cat.points.epic-point-surjective
+kind: refuted-claim
+cluster: cat-points
+status: draft
+body: |-
+  **False: "in a well-pointed category every epic arrow is point-surjective."**
+
+  *Why it is tempting.* It is true in sets ([[cat.points.sets]]). In a well-pointed category the converse holds, and so does the matching claim for monic arrows: they are exactly the point-injective ones ([[cat.points.compare]]).
+
+  *What is missing.* To be epic says something about the arrows that *leave* the target $Y$. It does not provide an arrow $1 \to X$ into the source. If $X$ has no points at all, no point of $Y$ is reached.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.points.compare
+- cat.points.sets
+annotations:
+  provenance:
+  - 'Written by Archē for #493.'
+requires:
+- atom: cat.points.point-maps
+  capability: read
+  reason: Point-injective and point-surjective arrows are defined there.
+- atom: cat.receipts.separator
+  capability: read
+  reason: Points, separators and well-pointed categories are defined there.
+- atom: cat.cancel.epi
+  capability: read
+  reason: The claim starts from an epic arrow.

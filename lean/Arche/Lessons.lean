@@ -186,6 +186,7 @@ import Arche.Lessons.Rings.Spectrum
 import Arche.Lessons.Rings.ForcedMaps
 import Arche.Lessons.Rings.Content
 import Arche.Lessons.Rings.IdealChains
+import Arche.Lessons.Topology.ClosedTest
 import Arche.Lessons.Topology.KernelPair
 import Arche.Lessons.Topology.KernelPairUnderlying
 import Arche.Lessons.TopologyTests
@@ -225,5 +226,6 @@ import Arche.Lessons.Presentation
 import Arche.Lessons.Rings.Reduction
 import Arche.Lessons.Straightedge
 import Arche.Lessons.ColumnLift
+import Arche.Lessons.Sylow.NormalIffUnique
 import Arche.Lessons.Vanishing
 import Arche.Lessons.Vanishing.Reversal

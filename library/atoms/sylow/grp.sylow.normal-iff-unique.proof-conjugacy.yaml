@@ -5,45 +5,96 @@ status: draft
 body: |-
   **A second proof that a Sylow subgroup is normal exactly when it is the only one: the conjugacy class is a single subgroup.**
 
-  *Idea.* The Sylow $p$-subgroups are the conjugates of $S$. A subgroup is normal when it is its only conjugate.
+  *Idea.* A subgroup is normal when it is its only conjugate. The conjugates of $S$ are Sylow $p$-subgroups, and conjugacy says that there are no others. So "only conjugate" and "only Sylow $p$-subgroup" mean the same.
 
-  The statement is [[grp.sylow.normal-iff-unique]]: a Sylow $p$-subgroup $S$ of a finite group $G$ is normal in $G$ if and only if $n_p = 1$, and then $S$ contains every $p$-subgroup and every $p$-element of $G$.
+  Let $\mathcal{C} = \lbrace gSg^{-1} : g \in G \rbrace$ be the set of conjugates of $S$. It contains $S$, as the conjugate by $e$.
 
-  $S$ is normal in $G$ exactly when $gSg^{-1} = S$ for every $g \in G$, that is, when the set of conjugates of $S$ is $\lbrace S \rbrace$. By [[grp.sylow.conjugacy]] together with (F2), the set of conjugates of $S$ is $\operatorname{Syl}_p(G)$. So $S$ is normal exactly when $\operatorname{Syl}_p(G) = \lbrace S \rbrace$, that is, when $n_p = 1$. The same follows from part 1 of [[grp.sylow.counting]]: $n_p = [G : N_G(S)]$ is $1$ exactly when $N_G(S) = G$.
+  *Step 1: normality read on the class.* $S$ is normal exactly when $gSg^{-1} = S$ for every $g \in G$, that is, when $\mathcal{C} = \lbrace S \rbrace$. This holds for any subgroup of any group.
 
-  Suppose $S$ is normal, and let $T$ be a $p$-subgroup. By [[grp.sylow.containment]], $T \le gSg^{-1} = S$ for some $g$. A $p$-element $x$ generates a $p$-subgroup $\langle x \rangle$, so $x \in S$. $\blacksquare$
+  *Step 2: every conjugate is Sylow.* By [[grp.sylow.first-facts]] (b), $\mathcal{C} \subseteq \operatorname{Syl}_p(G)$. Conjugation by $g$ is an automorphism, so it carries a maximal $p$-subgroup to a maximal $p$-subgroup. No Sylow theorem is used.
 
+  *Step 3: unique implies normal.* Suppose $\operatorname{Syl}_p(G) = \lbrace S \rbrace$. By step 2, $\mathcal{C} \subseteq \lbrace S \rbrace$, and $S \in \mathcal{C}$, so $\mathcal{C} = \lbrace S \rbrace$. By step 1, $S$ is normal.
 
-  **Against the proof in the first lesson of the cluster.** That proof uses no Sylow theorem: if $S$ is normal then $ST$ is a $p$-subgroup containing $S$ for every $p$-subgroup $T$, so $T \le S$, and in particular every other Sylow $p$-subgroup equals $S$; conversely every conjugate of $S$ is a Sylow $p$-subgroup, so if there is only one then $S$ is normal. The proof here is shorter but stands on conjugacy. The earlier one is the one that had to come first, since Proof A of the lemma in this lesson is the same multiplication carried out inside $N_G(S)$.
+  *Step 4: every Sylow subgroup is a conjugate.* By [[grp.sylow.conjugacy]], $\operatorname{Syl}_p(G) \subseteq \mathcal{C}$.
+
+  *Step 5: normal implies unique.* Suppose $S$ is normal. By step 1, $\mathcal{C} = \lbrace S \rbrace$, so step 4 gives $\operatorname{Syl}_p(G) \subseteq \lbrace S \rbrace$. Since $S$ is itself a Sylow $p$-subgroup, $n_p(G) = 1$.
+
+  *Step 6: what $S$ contains.* Suppose $S$ is normal, and let $T$ be a $p$-subgroup of $G$. By [[grp.sylow.first-facts]] (a), $T$ lies in some Sylow $p$-subgroup, and by step 5 that one is $S$. So $T \le S$. If the order of $x \in G$ is a power of $p$, then $\langle x \rangle$ is a $p$-subgroup, so $x \in S$. Conversely, the order of an element of $S$ divides $|S|$, so it is a power of $p$. $\blacksquare$
+
+  **Which direction uses conjugacy.** Only the direction from normal to unique does, through step 4, and (iii) and (iv) inherit it through step 5. The direction from unique to normal rests on steps 1 and 2 alone. It needs neither conjugacy nor a finite group: in any group, if $S$ is the only maximal $p$-subgroup, then $S$ is normal.
+
+  **Against the other proof.** [[grp.sylow.normal-iff-unique.proof-absorb-into-the-normal-one]] has the same argument from unique to normal. From normal to unique it replaces conjugacy by the product $ST$, so the criterion holds before any Sylow theorem is available. Here conjugacy must come first. There is no circle: [[grp.sylow.conjugacy.proof-fixed-point-among-conjugates]] rests on the lemma about the normaliser of a Sylow subgroup and on a fixed-point count, not on this criterion.
 source:
   path: lessons/groups/sylow/03-conjugacy-and-counting.md
   first: 394
   last: 409
 cited_uses:
 - atom: grp.sylow.conjugacy
-  citation: '[[grp.sylow.conjugacy]], [[grp.sylow.containment]], (F2).'
-- atom: grp.sylow.containment
-  citation: '[[grp.sylow.conjugacy]], [[grp.sylow.containment]], (F2).'
+  citation: '[[grp.sylow.conjugacy]] (step 4), [[grp.sylow.first-facts]] (a) and (b).'
+- atom: grp.sylow.first-facts
+  citation: '[[grp.sylow.conjugacy]] (step 4), [[grp.sylow.first-facts]] (a) and (b).'
 proves: grp.sylow.normal-iff-unique
 scope_review: reconciled
 references:
 - grp.sylow.conjugacy
-- grp.sylow.containment
-- grp.sylow.counting
-- grp.sylow.normal-iff-unique
+- grp.sylow.conjugacy.proof-fixed-point-among-conjugates
+- grp.sylow.first-facts
+- grp.sylow.normal-iff-unique.proof-absorb-into-the-normal-one
 annotations:
   uses_note:
-  - '[[grp.sylow.conjugacy]], [[grp.sylow.containment]], (F2).'
+  - '[[grp.sylow.conjugacy]] (step 4), [[grp.sylow.first-facts]] (a) and (b).'
   packaging:
-  - Direct; a chain of equivalences.
+  - Direct; the two directions are proved separately, so that the use of conjugacy is visible.
 requires:
 - atom: grp.sylow.conjugacy
   capability: apply
-  reason: The Sylow subgroups form exactly one conjugacy class of subgroups.
-- atom: grp.sylow.containment
-  capability: apply
-  reason: Any p-subgroup lies in a conjugate of the specified Sylow subgroup, so normality puts all p-subgroups
-    in that one.
+  reason: Every Sylow p-subgroup is a conjugate of S. Used only from normal to unique, in step 4.
 - atom: grp.sylow.first-facts
   capability: apply
-  reason: Conjugates of the specified maximal p-subgroup remain maximal p-subgroups.
+  reason: Conjugates of S are Sylow p-subgroups, which gives unique implies normal, and every p-subgroup
+    lies in some Sylow p-subgroup, which gives (iii).
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: An element of p-power order generates a p-subgroup, and every element of a p-group has p-power
+    order.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of S says that every conjugate of S is S.
+steps:
+- id: class
+  output: S is normal exactly when its set of conjugates C is {S}.
+- id: conjugates-are-sylow
+  output: C ⊆ Syl_p(G), without a Sylow theorem.
+- id: unique-to-normal
+  inputs:
+  - Syl_p(G) = {S}
+  output: S is normal.
+  after:
+  - class
+  - conjugates-are-sylow
+- id: sylow-are-conjugates
+  output: Syl_p(G) ⊆ C, by conjugacy. This is the only use of it.
+- id: normal-to-unique
+  inputs:
+  - S normal
+  output: n_p(G) = 1.
+  after:
+  - class
+  - sylow-are-conjugates
+- id: contents
+  inputs:
+  - S normal
+  output: S contains every p-subgroup, and its elements are exactly the elements of p-power order.
+  after:
+  - normal-to-unique
+lean:
+  path: lean/Arche/Lessons/Sylow/NormalIffUnique.lean
+  declaration: Arche.Lessons.Sylow.NormalIffUnique.by_conjugacy
+  scope: The whole statement for a finite group, any prime p and a Sylow p-subgroup S, with n_p as the cardinal
+    of the set of Sylow p-subgroups. Mathlib's Sylow subgroup is a maximal p-subgroup. The companion
+    sylow_iff_maximal_of_prime_power_order identifies it with the definition by p-power orders. Steps class,
+    conjugates-are-sylow, unique-to-normal, sylow-are-conjugates and normal-to-unique are normal_iff_class,
+    conjugates_are_sylow, normal_of_unique, sylow_are_conjugates and unique_of_normal_by_conjugacy. Step contents
+    is the have contents. Conjugacy and the two parts of first-facts come from Mathlib. Only sylow_are_conjugates
+    calls conjugacy. The type of normal_of_unique has no finiteness hypothesis and allows any natural number
+    p, which certifies the remark on arbitrary groups.

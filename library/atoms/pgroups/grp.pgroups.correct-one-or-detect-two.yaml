@@ -1,0 +1,35 @@
+id: grp.pgroups.correct-one-or-detect-two
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  Let $C \subseteq A^n$ be a block code with minimum distance **exactly** $3$. A codeword $c$ is sent and $w$ arrives.
+
+  1. *Correct one.* If at most one error occurred, then $c$ is the only nearest codeword to $w$. So nearest-codeword decoding returns $c$.
+  2. *Detect two.* If one or two errors occurred, then $w$ is not a codeword. So a receiver who only asks whether $w \in C$ notices that something went wrong.
+  3. *Not both.* Let $D : A^n \to C \cup \lbrace \text{error} \rbrace$ be any rule that corrects every single error: $D(v) = b$ whenever $b \in C$ and $d(b, v) \le 1$. Then there are a codeword $c$ and a word $w$ with $d(c, w) = 2$ for which $D(w)$ is a codeword different from $c$. Two errors occurred, and the rule neither repairs them nor reports them.
+
+  Part 3 applies to nearest-codeword decoding, by part 1. It says that **some** pair of errors is decoded to a wrong codeword. It does not say that every pair is ([[grp.pgroups.eg-two-errors-right-and-wrong]]).
+
+  The receiver sees $w$ and not the number of errors. So the use of the code has to be chosen in advance. Parts 1 and 2 hold for every minimum distance that is at least $3$. Part 3 needs two codewords at distance exactly $3$. If the minimum distance is at least $4$, the rule that returns $b$ when $d(b, v) \le 1$ and reports an error otherwise corrects one error and reports two.
+source:
+  path: library/evidence/roman-index-groups.md
+references:
+- grp.pgroups.eg-two-errors-right-and-wrong
+requires:
+- atom: grp.pgroups.block-code
+  capability: read
+  reason: The code has minimum distance 3.
+- atom: grp.pgroups.nearest-codeword-decoding
+  capability: read
+  reason: Parts 1 and 3 speak of this decoding rule.
+relations:
+- relation: same-idea-as
+  target: grp.pgroups.false-hamming-corrects-two-errors.witness
+  reason: The witness shows for the Hamming code of length 7 that two errors are decoded to a wrong codeword.
+    Part 3 gives such a pair of errors in every code of minimum distance 3 and for every rule that corrects
+    single errors.
+annotations:
+  origin:
+  - 'Archē, #401. Closes a gap named in the index of Roman, Group Theory 2.1.0, physical PDF pages 87
+    and 88.'

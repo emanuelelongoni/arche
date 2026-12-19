@@ -1,0 +1,33 @@
+id: grp.pgroups.unique-near-codeword
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  Let $C$ be a block code with at least two codewords and minimum distance $\delta$, over any alphabet, and let $w$ be a word of the same length.
+
+  1. At most one codeword $c$ satisfies $d(c, w) < \delta/2$.
+  2. If a codeword $c$ satisfies $d(c, w) < \delta/2$, then $c$ is the only nearest codeword to $w$.
+
+  So if fewer than $\delta/2$ errors occur, nearest-codeword decoding returns the codeword that was sent, and there is no tie.
+
+  The inequality must be strict. In the code $\lbrace 0000, 1111 \rbrace$, with $\delta = 4$, the word $0011$ is at distance exactly $\delta/2 = 2$ from both codewords. Part 1 does not say that such a $c$ exists: here no codeword is closer to $0011$ than $2$.
+source:
+  path: library/evidence/roman-index-groups.md
+references: []
+requires:
+- atom: grp.pgroups.block-code
+  capability: read
+  reason: The distance and the minimum distance are defined there.
+- atom: grp.pgroups.nearest-codeword-decoding
+  capability: read
+  reason: Part 2 speaks of a nearest codeword.
+relations:
+- relation: generalises
+  target: x.grp.pgroups.elementary-abelian.17
+  reason: The first half of that exercise, that the balls of radius 1 around the codewords of a Hamming
+    code are disjoint, is part 1 for a binary code with minimum distance 3. The covering by the balls
+    is special to perfect codes.
+annotations:
+  origin:
+  - 'Archē, #401. Closes a gap named in the index of Roman, Group Theory 2.1.0, physical PDF pages 87
+    and 88.'

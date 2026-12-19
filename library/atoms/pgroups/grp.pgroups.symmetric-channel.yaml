@@ -1,0 +1,27 @@
+id: grp.pgroups.symmetric-channel
+kind: definition
+cluster: pgroups
+status: draft
+body: |-
+  **Definition (the symmetric channel).** Let $A$ be an alphabet with $q \ge 2$ letters and let $0 \le p \le 1$. The *$q$-ary symmetric channel* with *error probability* $p$ carries words of $A^n$ under two assumptions.
+
+  - *Each letter.* A letter $a$ arrives as $a$ with probability $1 - p$. It arrives as $b$ with probability $\dfrac{p}{q - 1}$, for each of the $q - 1$ letters $b \ne a$. So an error has probability $p$, and all wrong letters are equally likely.
+  - *Independence.* What happens to one letter does not influence the others. So the probabilities of the letters are multiplied.
+
+  Hence, if $c = (c_1, \dots, c_n)$ is sent, the probability that $w = (w_1, \dots, w_n)$ arrives is
+  $$P(w \mid c) = \prod_{i = 1}^{n} P(w_i \mid c_i), \qquad P(b \mid a) = \begin{cases} 1 - p & \text{if } b = a, \\ \dfrac{p}{q - 1} & \text{if } b \ne a . \end{cases}$$
+
+  For a fixed $a$ the numbers $P(b \mid a)$ add up to $(1 - p) + (q - 1) \dfrac{p}{q - 1} = 1$. For $q = 2$ there is only one wrong letter, and it arrives with probability $p$. This is the *binary symmetric channel*.
+
+  Both assumptions are a model. On a real line errors often come in bursts, and then independence fails.
+source:
+  path: library/evidence/roman-index-groups.md
+references: []
+requires:
+- atom: grp.pgroups.block-code
+  capability: read
+  reason: Words over an alphabet are defined there.
+annotations:
+  origin:
+  - 'Archē, #401. Closes a gap named in the index of Roman, Group Theory 2.1.0, physical PDF pages 87
+    and 88.'

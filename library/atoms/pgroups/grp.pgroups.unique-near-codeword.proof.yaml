@@ -1,0 +1,57 @@
+id: grp.pgroups.unique-near-codeword.proof
+kind: proof
+cluster: pgroups
+status: draft
+proves: grp.pgroups.unique-near-codeword
+body: |-
+  *Idea.* Two codewords close to the same word are close to each other, and different codewords are not allowed to be too close.
+
+  *Step 1: the triangle inequality.* Let $u, v, w \in A^n$. If $u_i \ne v_i$, then $u_i \ne w_i$ or $w_i \ne v_i$, since otherwise $u_i = w_i = v_i$. So every position counted in $d(u, v)$ is counted in $d(u, w)$ or in $d(w, v)$, and
+  $$d(u, v) \le d(u, w) + d(w, v) .$$
+  Also $d(u, v) = d(v, u)$, because the definition treats $u$ and $v$ alike.
+
+  *Step 2: a close codeword pushes the others away.* This is the decisive step. Let $c$ be a codeword with $d(c, w) < \delta/2$, and let $c'$ be a different codeword. Then $d(c, c') \ge \delta$ by the definition of $\delta$, so step 1 gives
+  $$d(c', w) \ge d(c, c') - d(c, w) > \delta - \frac{\delta}{2} = \frac{\delta}{2} .$$
+
+  *Step 3: part 1.* By step 2 no codeword other than $c$ is at distance less than $\delta/2$ from $w$. So there is at most one such codeword.
+
+  *Step 4: part 2.* By step 2 every other codeword $c'$ satisfies $d(c', w) > \delta/2 > d(c, w)$. So $c$ is a nearest codeword, and no other codeword is one. $\blacksquare$
+
+  *Where the hypotheses enter.* The definition of $\delta$ is used only for the two different codewords in step 2. The strict bound on $d(c, w)$ makes the inequality of step 2 strict. Nothing is assumed about the alphabet or about the structure of $C$.
+source:
+  path: library/evidence/roman-index-groups.md
+references: []
+requires:
+- atom: grp.pgroups.block-code
+  capability: apply
+  reason: Step 2 uses that different codewords are at distance at least δ.
+- atom: grp.pgroups.nearest-codeword-decoding
+  capability: apply
+  reason: Step 4 checks the definition of a nearest codeword.
+steps:
+- id: triangle
+  output: d(u, v) ≤ d(u, w) + d(w, v), and d is symmetric.
+- id: push
+  output: If d(c, w) < δ/2, every other codeword is at distance more than δ/2 from w.
+  after:
+  - triangle
+- id: unique
+  output: At most one codeword is at distance less than δ/2 from w.
+  after:
+  - push
+- id: nearest
+  output: Such a codeword is the only nearest one.
+  after:
+  - push
+lean:
+  path: lean/Arche/Lessons/PGroups/NearestCodeword.lean
+  declaration: Arche.Lessons.PGroups.NearestCodeword.unique_near_codeword
+  scope: Both parts, for every word and every code over any alphabet, with the Hamming distance counted
+    directly. The minimum distance δ is a lower bound for the distances of different codewords that some two
+    codewords attain, and the bound δ/2 is a real number. Step 1 is the lemma triangle, proved letter by
+    letter, and step 2 is the lemma push. The companion strict_bound_needed is the example of 0011 and the
+    code with the codewords 0000 and 1111.
+annotations:
+  origin:
+  - 'Archē, #401. Closes a gap named in the index of Roman, Group Theory 2.1.0, physical PDF pages 87
+    and 88.'

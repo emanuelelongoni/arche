@@ -1,0 +1,36 @@
+id: grp.pgroups.eg-two-errors-right-and-wrong
+kind: example
+cluster: pgroups
+status: draft
+body: |-
+  **Example (two errors, decoded wrongly and rightly).** Let $C = \lbrace 00000, 11100 \rbrace$. The two codewords differ in three places, so the minimum distance is $3$. Send $00000$, let two letters go wrong, and decode to the nearest codeword.
+
+  | Word that arrives | Distance from $00000$ | Distance from $11100$ | Nearest codeword |
+  |---|---|---|---|
+  | $11000$ | $2$ | $1$ | $11100$, wrong |
+  | $00011$ | $2$ | $5$ | $00000$, right |
+
+  In the first row both errors lie on the way to the other codeword. In the second they lead away from it. So a code of minimum distance $3$ does not decode every pair of errors correctly, and it need not decode every pair wrongly.
+
+  It is different for a *perfect* code of minimum distance $3$, such as a Hamming code. There every word is at distance at most $1$ from exactly one codeword. If two errors occur, that codeword is not the one that was sent, so every pair of errors is decoded wrongly.
+
+  In both rows the receiver can still notice the errors, since neither $11000$ nor $00011$ is a codeword. But a receiver who replaces each word by the nearest codeword has given up this warning.
+source:
+  path: library/evidence/roman-index-groups.md
+references: []
+requires:
+- atom: grp.pgroups.nearest-codeword-decoding
+  capability: apply
+  reason: The nearest codeword is read off from the two distances.
+- atom: grp.pgroups.linear-code
+  capability: read
+  reason: Perfect codes are defined there.
+relations:
+- relation: illuminates
+  target: grp.pgroups.correct-one-or-detect-two
+  reason: The first row is a pair of errors of the kind found in part 3. The second shows that not every
+    pair is of this kind.
+annotations:
+  origin:
+  - 'Archē, #401. Closes a gap named in the index of Roman, Group Theory 2.1.0, physical PDF pages 87
+    and 88.'

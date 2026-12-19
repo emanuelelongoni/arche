@@ -1,0 +1,32 @@
+id: grp.pgroups.nearest-codeword-most-likely
+kind: statement
+cluster: pgroups
+status: draft
+body: |-
+  Let $A$ be an alphabet with $q \ge 2$ letters and $C \subseteq A^n$ a block code. Words travel through the $q$-ary symmetric channel with error probability $p$, where $0 < p < 1$. Let $w \in A^n$ be the word that arrives.
+
+  1. For every codeword $c$,
+  $$P(w \mid c) = (1 - p)^{\,n - d(c, w)} \left( \frac{p}{q - 1} \right)^{d(c, w)} .$$
+  2. Let $p < \dfrac{q - 1}{q}$. Then a codeword $c$ makes $P(w \mid c)$ as large as possible among all codewords if and only if $c$ is a nearest codeword to $w$.
+  3. Let $p < \dfrac{q - 1}{q}$, and suppose that the codeword was chosen at random, each codeword of $C$ with the same probability. Then a codeword $c$ has the largest conditional probability $P(c \mid w)$ of having been sent, given that $w$ arrived, if and only if $c$ is a nearest codeword to $w$.
+  4. The bound on $p$ cannot be relaxed. If $p = \dfrac{q - 1}{q}$, then $P(w \mid c) = q^{-n}$ for every codeword $c$, so the word that arrives tells us nothing. If $\dfrac{q - 1}{q} < p < 1$, then $P(w \mid c)$ is largest exactly for the codewords **farthest** from $w$.
+
+  For two letters the bound is $p < 1/2$: a letter is more likely to arrive right than wrong. For $q$ letters it says that $1 - p > \dfrac{p}{q - 1}$: the right letter is more likely to arrive than any one given wrong letter.
+
+  *The two ends.* The values $p = 0$ and $p = 1$ are left out. If $p = 0$, only the word that was sent can arrive. For a word $w$ that is not a codeword, $P(w \mid c) = 0$ for every codeword $c$, so the probabilities do not single out the nearest codewords. If $p = 1$, only words that differ from the codeword sent in every position can arrive.
+
+  Choosing $c$ as in part 2 is called *maximum likelihood decoding*. Parts 2 and 3 answer different questions. Part 2 compares how well the codewords explain $w$. Part 3 asks which codeword was probably sent, and needs to know how often each is used.
+source:
+  path: library/evidence/roman-index-groups.md
+references: []
+requires:
+- atom: grp.pgroups.symmetric-channel
+  capability: read
+  reason: The probability P(w | c) is defined there.
+- atom: grp.pgroups.nearest-codeword-decoding
+  capability: read
+  reason: Parts 2 and 3 speak of nearest codewords.
+annotations:
+  origin:
+  - 'Archē, #401. Closes a gap named in the index of Roman, Group Theory 2.1.0, physical PDF pages 87
+    and 88.'

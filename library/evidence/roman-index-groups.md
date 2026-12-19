@@ -68,3 +68,37 @@ proved. Each is worded as an assumption or as quoted background.
 * [The key agreement](../atoms/foundations/grp.foundations.diffie-hellman.yaml), with [an example modulo 29](../atoms/foundations/grp.foundations.eg-diffie-hellman-mod-29.yaml)
 * [Both parties find the same key](../atoms/foundations/grp.foundations.diffie-hellman-keys-agree.yaml), with its [proof](../atoms/foundations/grp.foundations.diffie-hellman-keys-agree.proof-multiply-the-exponents.yaml)
 * [What the security assumes](../atoms/foundations/grp.foundations.diffie-hellman-assumption.yaml)
+
+## Decoding to the nearest codeword
+
+Ticket #401, units `RG.n4.nearest-neighbour`, `RG.n4.unique-codeword`,
+`RG.n4.correct-or-detect` and `RG.n4.maximum-likelihood`.
+
+* [Block codes](../atoms/pgroups/grp.pgroups.block-code.yaml) and [nearest-codeword decoding](../atoms/pgroups/grp.pgroups.nearest-codeword-decoding.yaml), ties included
+* [At most one codeword is near](../atoms/pgroups/grp.pgroups.unique-near-codeword.yaml), with its [proof](../atoms/pgroups/grp.pgroups.unique-near-codeword.proof.yaml)
+* [Correct one error or detect two](../atoms/pgroups/grp.pgroups.correct-one-or-detect-two.yaml), its [proof](../atoms/pgroups/grp.pgroups.correct-one-or-detect-two.proof.yaml), and [a code where two errors are decoded rightly or wrongly](../atoms/pgroups/grp.pgroups.eg-two-errors-right-and-wrong.yaml)
+* [The symmetric channel](../atoms/pgroups/grp.pgroups.symmetric-channel.yaml) and [when the nearest codeword is the most likely](../atoms/pgroups/grp.pgroups.nearest-codeword-most-likely.yaml), with its [proof](../atoms/pgroups/grp.pgroups.nearest-codeword-most-likely.proof.yaml)
+
+The book says that a nearest codeword is the one most probably sent. That
+needs codewords that are used equally often, which it does not say.
+
+## The group law on a conic
+
+Ticket #406, unit `RG.e2.13`.
+
+* [The product by parallel lines](../atoms/zoo/grp.zoo.chord-product.yaml), with [an example](../atoms/zoo/grp.zoo.eg-chord-product-3-4-5.yaml)
+* [The group on a circle](../atoms/zoo/grp.zoo.circle-chord-group.yaml), with its [proof](../atoms/zoo/grp.zoo.circle-chord-group.proof.yaml)
+* [The groups on the other conics](../atoms/zoo/grp.zoo.conic-chord-group.yaml), with the [proof](../atoms/zoo/grp.zoo.conic-chord-group.proof.yaml)
+* [What Pascal's theorem explains](../atoms/zoo/grp.zoo.chord-product-and-pascal.yaml)
+
+Pascal's theorem is quoted. It serves only the explanation, for six different
+points. The group law is proved by coordinates.
+
+## The Burnside problem
+
+Ticket #407, unit `RG.n6.burnside-problem`. These atoms state known results and
+name the sources that were read for each. They prove none of them.
+
+* [The questions and what is known](../atoms/free/grp.free.burnside-problem.yaml), and [the free Burnside group](../atoms/free/grp.free.free-burnside-group.yaml)
+* [Exponents 2, 3, 4 and 6](../atoms/free/grp.free.burnside-small-exponents.yaml), [odd exponents](../atoms/free/grp.free.burnside-odd-exponents.yaml) and [even exponents](../atoms/free/grp.free.burnside-even-exponents.yaml)
+* [Golod's infinite p-groups](../atoms/free/grp.free.golod-infinite-p-groups.yaml)

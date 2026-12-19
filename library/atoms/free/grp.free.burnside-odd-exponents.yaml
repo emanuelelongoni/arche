@@ -1,0 +1,39 @@
+id: grp.free.burnside-odd-exponents
+kind: statement
+cluster: free
+status: draft
+body: |-
+  **Theorem (Novikov and Adian). Quoted, not proved here.** Let $m \ge 2$ and let $n$ be odd with $n \ge 665$. Then the free Burnside group $B(m, n)$ is infinite.
+
+  So for every odd $n \ge 665$ there is an infinite group with two generators and exponent $n$.
+
+  *The bound.* P. S. Novikov and S. I. Adian proved the theorem in 1968 for odd $n \ge 4381$. Adian lowered the bound to $665$ in a book of 1975, translated into English in 1979. The value $665$ itself is included.
+
+  *By multiples.* If $n$ has an odd divisor $d \ge 665$, then $B(m, n)$ is infinite too, because $B(m, d)$ is a quotient of it ([[grp.free.free-burnside-group]]). Here $n$ may be even.
+
+  *Smaller bounds.* These are not part of the statement above, and the library has not checked them.
+
+  - $n \ge 557$: A. Atkarskaya, E. Rips and K. Tent, in a preprint of 2023, revised in 2024. A later preprint reports errors in some of its steps, repairs them, and says that the corrected proof has been checked in Lean.
+  - $n \ge 491$ and $n \ge 449$: two preprints of November and December 2026, by E. Judin and S. Rocca and by M. Matveeva, A. Miasnikov and V. Stepanov. Both report a formal proof in Lean. The first of them is still to be followed by a full written account.
+  - $n \ge 101$: announced by Adian in 2015, with the full proof promised for a later paper. We have not found that paper.
+
+  All these bounds are for odd $n$ and $m \ge 2$.
+
+  *Sources read.* S. V. Ivanov, *On the Burnside problem on periodic groups*, Bull. Amer. Math. Soc. 27 (1992), 257–260, [arXiv:math/9210221](https://arxiv.org/abs/math/9210221) and J. P. McCammond, *The Burnside groups and small cancellation theory*, [arXiv:math/9809177](https://arxiv.org/abs/math/9809177), for both bounds, $4381$ and $665$. A. Atkarskaya, E. Rips and K. Tent, *The Burnside problem for odd exponents*, [arXiv:2303.15997](https://arxiv.org/abs/2303.15997), version 5, Theorem 2.1. [arXiv:2612.09287](https://arxiv.org/abs/2612.09287), introduction. [arXiv:2611.40101](https://arxiv.org/abs/2611.40101), first page. The abstract of S. I. Adian, [*New estimates of odd exponents of infinite Burnside groups*](https://www.mathnet.ru/eng/tm3625), Proc. Steklov Inst. Math. 289 (2015), 33–71. The papers of 1968 and the book of 1975 were not consulted.
+source:
+  path: library/evidence/roman-index-groups.md
+references:
+- grp.free.free-burnside-group
+requires:
+- atom: grp.free.free-burnside-group
+  capability: read
+  reason: The group B(m, n) and its quotients B(m, d) are defined there.
+relations:
+- relation: contrasts-with
+  target: grp.free.golod-infinite-p-groups
+  reason: Both give infinite finitely generated groups without elements of infinite order. Here one exponent
+    n works for all elements, and in Golod’s groups none does.
+annotations:
+  origin:
+  - 'Archē, #407. Closes the gap named in the index of Roman, Group Theory 2.1.0, physical PDF pages 109
+    and 110. Sources consulted on 19 December 2026.'

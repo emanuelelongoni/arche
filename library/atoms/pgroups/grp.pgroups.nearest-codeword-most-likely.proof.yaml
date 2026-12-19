@@ -1,0 +1,80 @@
+id: grp.pgroups.nearest-codeword-most-likely.proof
+kind: proof
+cluster: pgroups
+status: draft
+proves: grp.pgroups.nearest-codeword-most-likely
+body: |-
+  *Idea.* The probability of a word depends only on the number of errors. Each further error replaces a factor $1 - p$ by the factor $p/(q - 1)$, so everything depends on which of the two is larger.
+
+  Write $s = 1 - p$ and $e = \dfrac{p}{q - 1}$. Both are positive, because $0 < p < 1$.
+
+  *Step 1: count the factors.* In the product $P(w \mid c) = \prod_i P(w_i \mid c_i)$ the factor is $e$ in the $d(c, w)$ positions where $c$ and $w$ differ, and $s$ in the other $n - d(c, w)$ positions. So $P(w \mid c) = f(d(c, w))$ with
+  $$f(d) = s^{\,n - d} e^{\,d}, \qquad 0 \le d \le n .$$
+  This is part 1.
+
+  *Step 2: compare the two factors.* Since $q - 1 > 0$,
+  $$s > e \iff (q - 1)(1 - p) > p \iff q - 1 > qp \iff p < \frac{q - 1}{q} .$$
+  In the same way $s = e$ exactly when $p = \dfrac{q - 1}{q}$, and $s < e$ exactly when $p > \dfrac{q - 1}{q}$.
+
+  *Step 3: one more error.* This is the decisive step. For $0 \le d < n$,
+  $$f(d) - f(d + 1) = s^{\,n - d - 1} e^{\,d} (s - e) .$$
+  The first two factors are positive. So $f$ is strictly decreasing if $s > e$, constant if $s = e$, and strictly increasing if $s < e$.
+
+  *Step 4: part 2.* Let $p < \dfrac{q - 1}{q}$. By steps 2 and 3, $f$ is strictly decreasing. So for codewords $c, c'$ we have $P(w \mid c) \ge P(w \mid c')$ if and only if $d(c, w) \le d(c', w)$. Asking this for every $c' \in C$ gives part 2.
+
+  *Step 5: part 3.* Let $C$ have $M$ codewords, each sent with probability $1/M$. The probability that $c$ is sent and $w$ arrives is $\frac{1}{M} P(w \mid c)$. The probability that $w$ arrives is the sum of these numbers over all codewords. It is positive, because every term is. Dividing gives
+  $$P(c \mid w) = \frac{\frac{1}{M} P(w \mid c)}{\sum_{b \in C} \frac{1}{M} P(w \mid b)} = \frac{P(w \mid c)}{\sum_{b \in C} P(w \mid b)} .$$
+  The denominator is the same for every $c$. So $P(c \mid w)$ is largest for the same codewords as $P(w \mid c)$, and part 2 applies.
+
+  *Step 6: part 4.* If $p = \dfrac{q - 1}{q}$, then $s = e = \dfrac{1}{q}$ and $f(d) = q^{-n}$ for every $d$. If $p > \dfrac{q - 1}{q}$, then $f$ is strictly increasing, and $P(w \mid c) \ge P(w \mid c')$ if and only if $d(c, w) \ge d(c', w)$. $\blacksquare$
+
+  *Where the hypotheses enter.* Independence makes $P(w \mid c)$ a product, and equally likely wrong letters make every wrong position contribute the same factor. The bound on $p$ is used once, in step 4, and step 6 shows what happens without it.
+
+  *Equal use of the codewords.* Part 3 can fail if some codewords are sent more often than others. Let $C = \lbrace 000, 111 \rbrace$ with two letters and $p = \frac{1}{10}$, and let $000$ be sent with probability $\frac{99}{100}$. The word $110$ is nearer to $111$. But the probability that $000$ is sent and $110$ arrives is $\frac{99}{100} \cdot \frac{9}{1000} = 0.00891$, and for $111$ it is only $\frac{1}{100} \cdot \frac{81}{1000} = 0.00081$. So $000$ is the more probable codeword.
+source:
+  path: library/evidence/roman-index-groups.md
+references: []
+requires:
+- atom: grp.pgroups.symmetric-channel
+  capability: apply
+  reason: Step 1 evaluates the product of the letter probabilities.
+- atom: grp.pgroups.nearest-codeword-decoding
+  capability: apply
+  reason: Step 4 compares the result with the definition of a nearest codeword.
+steps:
+- id: count
+  output: P(w | c) = f(d(c, w)) with f(d) = s^(n−d) e^d, s = 1 − p and e = p/(q − 1).
+- id: factors
+  output: s > e, s = e or s < e according as p is less than, equal to or greater than (q − 1)/q.
+- id: monotone
+  output: f is strictly decreasing, constant or strictly increasing in the three cases.
+  after:
+  - factors
+- id: likelihood
+  output: Below the bound, P(w | c) is largest exactly for the nearest codewords.
+  after:
+  - count
+  - monotone
+- id: posterior
+  output: If all codewords are sent equally often, P(c | w) is P(w | c) divided by a number that does
+    not depend on c.
+  after:
+  - likelihood
+- id: bound
+  output: At the bound P(w | c) = q^(−n) for every c, and above it the farthest codewords win.
+  after:
+  - count
+  - monotone
+lean:
+  path: lean/Arche/Lessons/PGroups/NearestCodeword.lean
+  declaration: Arche.Lessons.PGroups.NearestCodeword.nearest_codeword_most_likely
+  scope: The four parts for a nonempty code over an alphabet with q ≥ 2 letters and 0 < p < 1, with P(w |
+    c) defined as a product over the letters. Part 3 takes P(c | w) as the quotient in step 5, whose
+    denominator, the sum over all codewords, is proved positive. Steps 1 to 3 are the lemmas count, factors
+    and monotone. The companions letter_sum and prob_sum show that the probabilities of the channel add up
+    to 1, no_errors and all_wrong hold the remarks on p = 0 and p = 1, and unequal_use is the closing
+    example.
+annotations:
+  origin:
+  - 'Archē, #401. Closes a gap named in the index of Roman, Group Theory 2.1.0, physical PDF pages 87
+    and 88.'

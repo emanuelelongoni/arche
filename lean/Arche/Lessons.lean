@@ -146,6 +146,7 @@ import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Order.BlockOperations
 import Arche.Lessons.Order.Partitions
 import Arche.Lessons.PGroups.BinaryCodes
+import Arche.Lessons.PGroups.NearestCodeword
 import Arche.Lessons.Permutations.AlternatingSimple
 import Arche.Lessons.Permutations.AlternatingTransitivity
 import Arche.Lessons.Permutations.Cayley
@@ -262,3 +263,4 @@ import Arche.Lessons.Sylow.NormalIffUnique
 import Arche.Lessons.Vanishing
 import Arche.Lessons.Vanishing.FactorTheorem
 import Arche.Lessons.Vanishing.Reversal
+import Arche.Lessons.Zoo.ChordProduct

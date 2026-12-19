@@ -17,7 +17,7 @@ body: |-
 
   4. *The cyclotomic factor.* The integer $\Phi_n(q)$ divides $q^n - 1$. By VII.5.13, [[ring.witt.quotient]], it divides each term of the sum, because the division is exact and $d_i < n$. So it divides $q - 1$. By VII.5.12, [[ring.witt.small-divisor]], this happens only for $n = 1$. This is [[x.ring.witt.deduction.solution]], applied to the list of part 3.
 
-  5. *The conclusion.* Now $\lvert R \rvert = q = \lvert C \rvert$ with $C \subseteq R$ and $R$ finite. So $R = C$, and $R$ is commutative. This is [[x.ring.witt.conclude.solution]]. $\blacksquare$
+  5. *The conclusion.* Now $R$ has dimension one over $C$, and $\lvert R \rvert = q = \lvert C \rvert$ with $C \subseteq R$ and $R$ finite. So $R = C$, and $R$ is commutative. This is [[x.ring.witt.conclude.solution]]. $\blacksquare$
 
   *Where the argument turns.* Parts 1 to 3 count elements and produce conditions on $n$. Part 4 shows that these conditions leave only $n = 1$. It needs $d_i < n$ strictly, so that the factor $\Phi_n(q)$ of $q^n - 1$ survives each division, and $q > 1$, so that the two exercises apply.
 
@@ -49,11 +49,12 @@ requires:
   reason: Part 5 uses its comparison of C with R once n = 1.
 steps:
 - id: centre
-  output: C ≅ 𝔽q for a prime power q, and |R| = qⁿ with n ≥ 1.
+  output: C ≅ 𝔽q for a prime power q, and |R| = qⁿ, where n ≥ 1 is the dimension of R over C.
   inputs:
   - x.ring.witt.centre.solution
 - id: centralisers
-  output: The units commuting with x form a group of order q^d − 1 with 1 ≤ d ≤ n.
+  output: The elements commuting with x form a subspace over C of dimension d with 1 ≤ d ≤ n, and the units among
+    them a group of order q^d − 1.
   after:
   - centre
   inputs:

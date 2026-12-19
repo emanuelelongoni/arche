@@ -5,7 +5,7 @@ status: draft
 body: |-
   *Idea.* The points of $R$ are the pairs that $f$ identifies, so the equation $k \circ r_1 = k \circ r_2$ says that $k$ identifies them too. That builds the function $h$ on points. The continuity of $h$ then follows from that of $k$, because a subset of $S$ is open exactly when its inverse image in $X$ is open.
 
-  *Step 1: the objects and arrows belong to Top.* The inverse image under $f$ of $\emptyset$, of $S$, of a union and of a finite intersection is $\emptyset$, $X$, the union and the intersection of the inverse images. So the rule for open sets does define a topology on $S$. If $U \subseteq S$ is open then $f^{-1}(U)$ is open by that rule, hence $f$ is continuous. Each $r_i$ is the inclusion $R \to X \times X$ followed by a product projection, and both are continuous.
+  *Step 1: the objects and arrows belong to Top.* The inverse image under $f$ of $\emptyset$, of $S$, of a union and of a finite intersection is $\emptyset$, $X$, the union and the intersection of the inverse images. So the rule for open sets does define a topology on $S$. If $U \subseteq S$ is open then $f^{-1}(U)$ is open by that rule, hence $f$ is continuous. Each $r_i$ is the inclusion $R \to X \times X$ followed by a product projection. The inclusion is continuous by [[top.limits.quoted-subspace]], applied to the identity map of $R$. Both projections are continuous by [[top.limits.quoted-product]], applied to the identity map of $X \times X$. So $r_1$ and $r_2$ are continuous.
 
   *Step 2: $f$ sends the two projections to the same map.* At $(x, x') \in R$ the two composites $f \circ r_1$ and $f \circ r_2$ take the values $f(x)$ and $f(x')$, which are equal by the definition of $R$. This proves part 1.
 

@@ -5,7 +5,7 @@ status: draft
 body: |-
   *Idea.* Enlarging $r$ and $s$ turns the pullback square of the old pair into a commuting square on the new corner, and the new pullback receives it. So intersection is monotone in both arguments at once. Equivalent representatives are related by $\le$ in both directions, and monotonicity used twice shows that the choice does not matter.
 
-  *Step 1: the order on classes.* Let $a \equiv a'$ and $b \equiv b'$. If $a \le b$, then $a' \le a \le b \le b'$. Composing the three factors gives $a' \le b'$. By symmetry $a \le b$ if and only if $a' \le b'$. So $[a] \le [b]$ may be tested on any representatives.
+  *Step 1: the order on classes.* Let $a \equiv a'$ and $b \equiv b'$. If $a \le b$, then $a' \le a \le b \le b'$. Composing the three factors gives $a' \le b'$. By symmetry $a \le b$ if and only if $a' \le b'$. So $[a] \le [b]$ may be tested on any representatives. If $[a] \le [b]$ and $[b] \le [a]$, then $a$ and $b$ factor through each other. This is the definition of $a \equiv b$, so $[a] = [b]$.
 
   *Step 2: intersection is monotone.* This is the decisive step. Let $r = r' \circ h$ and $s = s' \circ k$. Then
   $$r' \circ (h \circ p) = r \circ p = s \circ q = s' \circ (k \circ q),$$
@@ -44,7 +44,8 @@ requires:
 proves: cat.receipts.meet-classes
 steps:
 - id: order
-  output: Factorisation between classes may be tested on any representatives.
+  output: Factorisation between classes may be tested on any representatives, and factorisation in both directions
+    is equality of classes.
 - id: monotone
   output: If r ≤ r′ and s ≤ s′, the mediating arrow into the second pullback gives m ≤ m′.
 - id: independent

@@ -5,11 +5,11 @@ status: draft
 body: |-
   *Idea.* The exponent $n$ in $\lvert R \rvert = \lvert C \rvert^n$ is the dimension of $R$ over its centre $C$. The class equation forces $n = 1$. Then $R$ has no more elements than $C$, and so no room for an element outside $C$.
 
-  Let $R$ be a finite division ring with $0 \ne 1$, let $C$ be its centre and put $q = \lvert C \rvert$. By the first part, [[x.ring.witt.centre.solution]], $\lvert R \rvert = q^n$ for some $n$.
+  Let $R$ be a finite division ring with $0 \ne 1$, let $C$ be its centre and put $q = \lvert C \rvert$. By the first part, [[x.ring.witt.centre.solution]], $\lvert R \rvert = q^n$, where $n$ is the dimension of $R$ over $C$.
 
   *Step 1: $n = 1$.* Both $0$ and $1$ lie in $C$ and they are different, so $q > 1$. Also $n \ge 1$, since $q^0 = 1$ and $R$ has at least two elements. By the third part, [[x.ring.witt.classes.solution]], there is a finite list of integers $d_i$ with $0 < d_i < n$ such that each $q^{d_i} - 1$ divides $q^n - 1$ and
   $$q^n - 1 = q - 1 + \sum_i \frac{q^n - 1}{q^{d_i} - 1}.$$
-  These are the hypotheses of the fourth part, [[x.ring.witt.deduction.solution]]. The integer $\Phi_n(q)$ divides $q^n - 1$ and every term of the sum, so it divides what is left, $q - 1$. For $n > 1$ it would be too large in absolute value to divide $q - 1$. Hence $n = 1$.
+  These are the hypotheses of the fourth part, [[x.ring.witt.deduction.solution]]. The integer $\Phi_n(q)$ divides $q^n - 1$ and every term of the sum, so it divides what is left, $q - 1$. For $n > 1$ it would be too large in absolute value to divide $q - 1$. Hence $n = 1$, that is, $R$ has dimension one over $C$.
 
   *Step 2: $R = C$.* By step 1, $\lvert R \rvert = q^1 = \lvert C \rvert$. The set $C$ is contained in $R$, and a proper subset of a finite set has fewer elements than the whole set. So $C = R$.
 
@@ -28,7 +28,7 @@ references:
 requires:
 - atom: x.ring.witt.centre.solution
   capability: apply
-  reason: Supplies an exponent n with |R| = qⁿ, so that steps 1 and 2 speak about an existing number.
+  reason: Supplies the dimension n of R over C and the count |R| = qⁿ.
 - atom: x.ring.witt.classes.solution
   capability: apply
   reason: Step 1 takes from it the list of exponents, the exact divisions and the equation.
@@ -37,7 +37,7 @@ requires:
   reason: Step 1 applies this numerical argument to q = |C| and the list from the class equation.
 steps:
 - id: dimension
-  output: The class equation and the cyclotomic argument give n = 1 whenever |R| = qⁿ.
+  output: The class equation and the cyclotomic argument give n = 1, so R has dimension one over C.
   inputs:
   - x.ring.witt.centre.solution
   - x.ring.witt.classes.solution

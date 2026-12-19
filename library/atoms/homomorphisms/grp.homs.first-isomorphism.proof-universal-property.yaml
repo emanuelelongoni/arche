@@ -7,7 +7,11 @@ body: |-
 
   *Idea.* The universal property hands over a homomorphism on $G/N$ for every normal $N$ inside the kernel, together with its image and its kernel. Take $N$ as large as allowed, $N = K$: the kernel of the induced map collapses.
 
-  $K = \ker f$ is a normal subgroup of $G$, and $K \subseteq \ker f$. By part 1 of [[grp.homs.quotient-universal-property]] with $N = K$ there is a map $g : G/K \to H$ with $g(aK) = f(a)$ for all $a$; this is the rule $\bar f$, so $\bar f$ is well defined. By part 2, $g$ is a homomorphism, $\operatorname{im} g = \operatorname{im} f$, and $g$ is injective because $N = \ker f$. So $g$ is a bijective homomorphism from $G/K$ onto $\operatorname{im} f$. The three consequences follow from this isomorphism exactly as at the end of Proof A. $\blacksquare$
+  $K = \ker f$ is a normal subgroup of $G$, and $K \subseteq \ker f$. By part 1 of [[grp.homs.quotient-universal-property]] with $N = K$ there is a map $g : G/K \to H$ with $g(aK) = f(a)$ for all $a$; this is the rule $\bar f$, so $\bar f$ is well defined. By part 2, $g$ is a homomorphism, $\operatorname{im} g = \operatorname{im} f$ and $\ker g = \lbrace kK : k \in K \rbrace$.
+
+  *The kernel is trivial.* If $k \in K$ then $kK = K$. So $\ker g$ consists of the identity coset $K$ alone. A homomorphism with trivial kernel is injective ([[grp.homs.injective-iff-trivial-kernel]]), hence $g$ is injective.
+
+  *Restrict the codomain.* The map $g$ goes into $H$ and need not reach all of it. With $\operatorname{im} f = \operatorname{im} g$ in place of $H$ as its codomain, $g$ is a bijective homomorphism $G/K \to \operatorname{im} f$, and so an isomorphism. The three consequences follow from it as in the last paragraph of [[grp.homs.first-isomorphism.proof-check-the-induced-map]]. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/05-first-isomorphism.md
   first: 275
@@ -20,6 +24,8 @@ cited_uses:
 proves: grp.homs.first-isomorphism
 scope_review: reconciled
 references:
+- grp.homs.first-isomorphism.proof-check-the-induced-map
+- grp.homs.injective-iff-trivial-kernel
 - grp.homs.kernel-normal
 - grp.homs.quotient-universal-property
 - tech.factor-through-the-quotient
@@ -34,7 +40,10 @@ requires:
   reason: Check normality of the kernel to obtain an induced map from its quotient.
 - atom: grp.homs.quotient-universal-property
   capability: apply
-  reason: Specialise to the full kernel so that the induced map is injective and has the original image.
+  reason: Specialise to N = ker f to obtain the induced homomorphism, with its image and its kernel.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Pass from the computed kernel, which is the identity coset alone, to injectivity.
 - atom: grp.homs.kernel-image-subgroups
   capability: apply
   reason: Corestrict the induced map to the image subgroup for the isomorphism and inclusion factorisation.
@@ -57,7 +66,8 @@ steps:
 - id: induced
   output: K is normal and K ⊆ ker f, so part 1 of the universal property gives a map g on G/K with g(aK) = f(a).
 - id: properties
-  output: By part 2, g is a homomorphism with im g = im f, and g is injective because N = ker f.
+  output: By part 2, g is a homomorphism with im g = im f and ker g = {kK | k ∈ K}. This is the identity coset alone,
+    so g is injective.
   after:
   - induced
 - id: isomorphism
@@ -73,5 +83,5 @@ lean:
   declaration: Arche.Lessons.Homomorphisms.FirstIsomorphismRoutes.by_universal_property
   scope: The whole theorem for any homomorphism of groups, with the formula on cosets and the three consequences.
     Step induced is induced with value, the universal property for N = ker f. Step properties is properties,
-    the equality of images and injectivity from N = ker f. Step isomorphism is isomorphism, with codomain
+    the equality of images, the kernel computed as the identity coset alone, and injectivity from the trivial kernel. Step isomorphism is isomorphism, with codomain
     the image. The last step is the lemma consequences in the same file.

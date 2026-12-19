@@ -28,6 +28,12 @@ annotations:
   provenance:
   - 'Written by Archē for #510.'
 requires:
+- atom: cat.families.sets
+  capability: apply
+  reason: In sets, the set of families is a product, so its elements can be counted.
+- atom: cat.families.comparison
+  capability: apply
+  reason: Any two products of the same family are isomorphic, so they have the same number of elements.
 - atom: cat.limits.limit
   capability: apply
   reason: Compare with the definition of a limit.
@@ -66,5 +72,4 @@ lean:
   scope: >-
     The answers (a) to (e) in any category. The argument for (b) is isoTest, and (d) and (e) come
     from the theorem on a first index. The last questions are lastQuestions: the category with two
-    objects and only identity arrows is Discrete Bool, and products of two and of three sets with
-    two elements have four and eight elements.
+    objects and only identity arrows is Discrete Bool, and products of two and of three copies of the set Bool have four and eight elements. This is in the first universe of Lean.

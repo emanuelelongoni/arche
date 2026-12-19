@@ -1,5 +1,5 @@
 import Arche.Lessons.Category.FixedPoints
-import Arche.Lessons.Category.ProductExamples
+import Arche.Lessons.Category.SetsWithProperty
 
 /-!
 Certificates for cat.exponentials.countable (issue 506): which exponentials exist among the countable
@@ -12,27 +12,13 @@ set_option autoImplicit false
 
 namespace Arche.Lessons.Category.CountableExponentials
 
-open CategoryTheory Arche.PairCodes Arche.Lessons.Category.Universal ProductArrows ProductExamples
-  ConcreteCategories StructuredCategories Transposes
+open CategoryTheory Arche.PairCodes Arche.Lessons.Category.Universal ProductArrows Transposes
+  SetsWithProperty
 
 universe u v w
 
 /-- cat.exponentials.countable. The sets with at most countably many members. -/
-def Count : Type (u + 1) := {X : Type u // Countable X}
-
-instance : Category.{u} Count.{u} :=
-  (cat (finite_sets.{u + 1, u}.1 {X : Type u // Countable X} Subtype.val)).toCategory
-
-/-- An arrow of `Count` is any function. -/
-def arrow {X Y : Count.{u}} (f : X.1 → Y.1) : X ⟶ Y :=
-  (⟨f, trivial⟩ : Arrow (U := fun X : {X : Type u // Countable X} => X.1) (fun _ _ _ => True) X Y)
-
-/-- The function of an arrow. -/
-def fn {X Y : Count.{u}} (f : X ⟶ Y) : X.1 → Y.1 :=
-  Arrow.fn (U := fun X : {X : Type u // Countable X} => X.1) (Adm := fun _ _ _ => True) f
-
-theorem arrow_eq {X Y : Count.{u}} {f g : X ⟶ Y} (h : ∀ x, fn f x = fn g x) : f = g :=
-  Arrow.eq (U := fun X : {X : Type u // Countable X} => X.1) (Adm := fun _ _ _ => True) h
+abbrev Count := Some (Countable : Type u → Prop)
 
 /-- The product of two countable sets is countable, and it is the product in `Count`. -/
 @[reducible] def countChoice : Choice Count.{u} where

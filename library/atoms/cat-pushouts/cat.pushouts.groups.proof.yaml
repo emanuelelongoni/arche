@@ -5,7 +5,7 @@ status: draft
 body: |-
   *Idea.* The recipe is the same as for sets. First take a coproduct, then a coequaliser. Only the two constructions look different for groups.
 
-  *Step 1: the coproduct.* A free product exists by [[grp.free.free-product-normal-form]]. Its universal property says that every pair of homomorphisms $X \to T$ and $Y \to T$ factors through $j_X$ and $j_Y$ by exactly one homomorphism $X \ast Y \to T$. So it is a coproduct of $X$ and $Y$ in the category of groups.
+  *Step 1: the coproduct.* Step 1 of the proof of [[cat.cocomplete.standard]] builds a coproduct of any family of groups: take the coproduct of the groups as monoids, and check that every element has an inverse. For the two groups $X$ and $Y$ this is a free product $X \ast Y$. Its universal property says that every pair of homomorphisms $X \to T$ and $Y \to T$ factors through $j_X$ and $j_Y$ by exactly one homomorphism $X \ast Y \to T$. Any other free product has the same property. So every free product is a coproduct of $X$ and $Y$ in the category of groups.
 
   *Step 2: the coequaliser.* Consider the homomorphisms $j_X \circ f$ and $j_Y \circ g$ from $Z$ to $X \ast Y$. By clause 1 of [[cat.coequalisers.groups]] a coequaliser of them is the projection onto the quotient by the normal closure of all $j_X(f(z))\, j_Y(g(z))^{-1}$. This is $\pi$.
 
@@ -17,18 +17,18 @@ body: |-
 source:
   path: library/evidence/smith-pullbacks.md
 references:
+- cat.cocomplete.standard
 - cat.coequalisers.groups
 - cat.pushouts.dual
 - cat.pushouts.from-coproduct
-- grp.free.free-product-normal-form
 proves: cat.pushouts.groups
 annotations:
   provenance:
   - 'Written by Archē for #517.'
 requires:
-- atom: grp.free.free-product-normal-form
+- atom: cat.cocomplete.standard
   capability: apply
-  reason: Free products exist.
+  reason: Groups have coproducts, so free products exist.
 - atom: grp.free.free-product
   capability: apply
   reason: Read the universal property as the one of a coproduct.
@@ -61,10 +61,10 @@ lean:
   declaration: Arche.Lessons.Category.Pushouts.groups
   scope: >-
     Steps 1 to 4 for any free product, that is, any coproduct in the category of groups in one universe.
-    A free product exists by freeProduct, which takes the construction and its universal property from
-    Mathlib's Monoid.Coprod, where the prose cites grp.free.free-product-normal-form. Step 2 is the
+    A free product exists by freeProduct, the coproduct of groups from the certificate of
+    cat.cocomplete.standard, for the two groups. Step 2 is the
     certificate of cat.coequalisers.groups, step 3 is groupPushout, and step 4 is trivialGroup. Also the
     remark that the leg from a nontrivial Y need not be injective. The last conjunct has the remark on
     the normal closure and the universal property for groups in independent universes, if the free
-    product has its property for the test group. For Monoid.Coprod it has, for test groups in any
-    universe, by freeFactor. Mathlib's amalgamated products are not used.
+    product has its property for the test group. That coproduct has it, for test groups in any
+    universe, by freeFactor. Mathlib's free products and amalgamated products are not used.

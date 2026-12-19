@@ -211,9 +211,9 @@ inductive Four
   | three
   | four
 
-inductive FourEdge : Four → Four → Type
-  | f : FourEdge .one .two
-  | g : FourEdge .three .four
+inductive SeparateEdge : Four → Four → Type
+  | f : SeparateEdge .one .two
+  | g : SeparateEdge .three .four
 
 /-- The objects `X`, `Y`, `Y`, `Z`. -/
 def fourObjects (X Y Z : C) : Four → C
@@ -224,7 +224,7 @@ def fourObjects (X Y Z : C) : Four → C
 
 /-- The edges `f` from the first index to the second, and `g` from the third to the fourth. -/
 def fourEdges {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : Edges (fourObjects X Y Z) where
-  E := FourEdge
+  E := SeparateEdge
   arr | .f => f | .g => g
 
 /-- The loops with the identity arrows, the edge `f` and the edge `g`. -/

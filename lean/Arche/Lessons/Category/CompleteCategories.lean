@@ -1,4 +1,5 @@
 import Arche.Lessons.Category.FiniteLimits
+import Arche.Lessons.Category.SetsWithProperty
 import Mathlib.Algebra.Category.Grp.Basic
 import Mathlib.Basic.Complex.Basic
 import Mathlib.Order.Interval.Finset.Nat
@@ -20,6 +21,7 @@ open Equalisers (HasEqualisers)
 open FiniteProducts (HasBinaryProducts)
 open EqualiserExamples (Agree lands agreeGroup groupFactor groupEqualiser monEqualiser cut)
 open OneObjectMonoids (Mon MonoidMap)
+open PullbackLaws (Cor CorEdge corner)
 
 universe v u w t s
 
@@ -503,8 +505,8 @@ theorem standard :
     topMatching⟩
 
 /-- cat.complete.corner-of-three, the description in sets. -/
-theorem triples {X Y Z : Type u} (f : X ⟶ Z) (g : Y ⟶ Z) (x : ∀ j, (cor f g).obj j) :
-    Matching (fun e => (cor f g).map e) x ↔ f (x .left) = x .corner ∧ g (x .right) = x .corner := by
+theorem triples {X Y Z : Type u} (f : X ⟶ Z) (g : Y ⟶ Z) (x : ∀ j, (corner f g).obj j) :
+    Matching (fun e => (corner f g).map e) x ↔ f (x .left) = x .corner ∧ g (x .right) = x .corner := by
   constructor
   · exact fun h => ⟨h CorEdge.f, h CorEdge.g⟩
   · rintro ⟨hf, hg⟩ _ _ (_ | _)
@@ -518,7 +520,7 @@ def sixToTwo : ZMod 6 →+* ZMod 2 := ZMod.castHom (by decide) _
 /-- cat.complete.standard, the example. The matching families of the corner are the pairs with both
 entries even or both odd, and there are twelve. -/
 theorem twelve :
-    let D : Diagram Cor RingCat.{0} := cor (X := RingCat.of (ZMod 4)) (Y := RingCat.of (ZMod 6))
+    let D : Diagram Cor RingCat.{0} := corner (X := RingCat.of (ZMod 4)) (Y := RingCat.of (ZMod 6))
       (Z := RingCat.of (ZMod 2)) (RingCat.ofHom fourToTwo) (RingCat.ofHom sixToTwo)
     (∀ x : ∀ j, D.obj j, Matching (fun e => D.map e) x ↔
       fourToTwo (x .left) = x .corner ∧ sixToTwo (x .right) = x .corner) ∧
@@ -568,43 +570,39 @@ end Standard
 
 section FiniteSets
 
-/-- A finite set. -/
-structure FinSet : Type (u + 1) where
-  carrier : Type u
-  finite : Finite carrier
-
-/-- cat.examples.finite-sets. Finite sets with all functions between them. -/
-instance : Category.{u} FinSet.{u} where
-  Hom A B := A.carrier → B.carrier
-  id _ := fun x => x
-  comp f g := fun x => g (f x)
+open SetsWithProperty
 
 /-- cat.complete.finite-sets.proof step 1 (finite). -/
-theorem finSetLimits : FinitelyComplete.{u, u+1, w, t} FinSet.{u} := by
-  refine finiteFromTwo ⟨⟨PUnit, inferInstance⟩, fun _ => ⟨fun _ => .unit, fun _ => rfl⟩⟩ ?_ ?_
+theorem finSetLimits : FinitelyComplete.{u, u+1, w, t} FinSets.{u} := by
+  refine finiteFromTwo ⟨⟨PUnit, inferInstance⟩, fun _ => ⟨arrow fun _ => .unit, fun _ => rfl⟩⟩ ?_ ?_
   · -- The Cartesian product is finite, and it is a product among all sets.
     intro X Y
-    have _ := X.finite
-    have _ := Y.finite
-    refine ⟨⟨X.carrier × Y.carrier, inferInstance⟩, Prod.fst, Prod.snd, fun S a b => ?_⟩
-    obtain ⟨u, hu, only⟩ := ProductArrows.setBinary X.carrier Y.carrier S.carrier (↾a) (↾b)
-    exact ⟨u, ⟨funext (types_congr_hom hu.1), funext (types_congr_hom hu.2)⟩, fun u' hu' =>
-      funext (types_congr_hom (only (↾u') ⟨congrArg (fun m => ↾m) hu'.1, congrArg (fun m => ↾m) hu'.2⟩))⟩
+    have _ : Finite X.1 := X.2
+    have _ : Finite Y.1 := Y.2
+    refine ⟨⟨X.1 × Y.1, inferInstance⟩, arrow Prod.fst, arrow Prod.snd, fun S a b => ?_⟩
+    obtain ⟨u, hu, only⟩ := ProductArrows.setBinary X.1 Y.1 S.1 (↾(fn a)) (↾(fn b))
+    exact ⟨arrow u, ⟨arrow_eq (types_congr_hom hu.1), arrow_eq (types_congr_hom hu.2)⟩, fun u' hu' =>
+      arrow_eq (types_congr_hom (only (↾(fn u'))
+        ⟨congrArg (fun m => ↾(fn m)) hu'.1, congrArg (fun m => ↾(fn m)) hu'.2⟩))⟩
   · -- The agreement set is finite, and it is an equaliser among all sets.
     intro X Y f g
-    have _ := X.finite
-    refine ⟨⟨{x // f x = g x}, inferInstance⟩, Forks.includeRow f g, (Forks.equaliser f g).1,
-      fun S k hk => (Forks.equaliser f g).2 S.carrier k hk⟩
+    have _ : Finite X.1 := X.2
+    obtain ⟨fork, factor⟩ := Forks.equaliser (fn f) (fn g)
+    refine ⟨⟨{x // fn f x = fn g x}, inferInstance⟩, arrow (Forks.includeRow (fn f) (fn g)),
+      arrow_eq (congrFun fork), fun S k hk => ?_⟩
+    obtain ⟨u, hu, only⟩ := factor S.1 (fn k) (congrArg fn hk)
+    exact ⟨arrow u, arrow_eq (congrFun hu), fun u' hu' =>
+      arrow_eq (congrFun (only (fn u') (congrArg fn hu')))⟩
 
 /-- cat.complete.finite-sets.proof steps 2 and 3 (elements, different). -/
-theorem noProduct {P : FinSet.{u}}
-    (p : ∀ _ : ℕ, P ⟶ (⟨ULift Bool, inferInstance⟩ : FinSet.{u})) : ¬ FamilyProduct p := by
+theorem noProduct {P : FinSets.{u}}
+    (p : ∀ _ : ℕ, P ⟶ (⟨ULift Bool, inferInstance⟩ : FinSets.{u})) : ¬ FamilyProduct p := by
   intro h
   -- Step 2. One element for each natural number.
-  have point (k : ℕ) : ∃ x : P.carrier, p k x = ⟨true⟩ ∧ ∀ n, n ≠ k → p n x = ⟨false⟩ := by
-    obtain ⟨u, hu, _⟩ := h ⟨PUnit, inferInstance⟩ fun n _ => ⟨decide (n = k)⟩
-    have value (n : ℕ) : p n (u .unit) = ⟨decide (n = k)⟩ := congrFun (hu n) .unit
-    exact ⟨u .unit, (value k).trans (by simp), fun n hn => (value n).trans (by simp [hn])⟩
+  have point (k : ℕ) : ∃ x : P.1, fn (p k) x = ⟨true⟩ ∧ ∀ n, n ≠ k → fn (p n) x = ⟨false⟩ := by
+    obtain ⟨u, hu, _⟩ := h ⟨PUnit, inferInstance⟩ fun n => arrow fun _ => ⟨decide (n = k)⟩
+    have value (n : ℕ) : fn (p n) (fn u .unit) = ⟨decide (n = k)⟩ := congrFun (congrArg fn (hu n)) .unit
+    exact ⟨fn u .unit, (value k).trans (by simp), fun n hn => (value n).trans (by simp [hn])⟩
   choose x one zero using point
   -- Step 3. They are all different.
   have different : Function.Injective x := by
@@ -612,19 +610,19 @@ theorem noProduct {P : FinSet.{u}}
     by_contra ne
     have values : (⟨true⟩ : ULift.{u} Bool) = ⟨false⟩ := by
       calc
-        ⟨true⟩ = p k (x k) := (one k).symm
-        _ = p k (x l) := by rw [same]
+        ⟨true⟩ = fn (p k) (x k) := (one k).symm
+        _ = fn (p k) (x l) := by rw [same]
         _ = ⟨false⟩ := zero l k ne
     exact Bool.noConfusion (congrArg ULift.down values)
-  have _ := P.finite
+  have _ : Finite P.1 := P.2
   exact not_injective_infinite_finite x different
 
 /-- cat.complete.finite-sets.proof, both clauses. -/
 theorem finiteSets :
-    FinitelyComplete.{u, u+1, w, t} FinSet.{u} ∧
-    (¬ ∃ (P : FinSet.{u}) (p : ∀ _ : ℕ, P ⟶ (⟨ULift Bool, inferInstance⟩ : FinSet.{u})),
+    FinitelyComplete.{u, u+1, w, t} FinSets.{u} ∧
+    (¬ ∃ (P : FinSets.{u}) (p : ∀ _ : ℕ, P ⟶ (⟨ULift Bool, inferInstance⟩ : FinSets.{u})),
       FamilyProduct p) ∧
-    ¬ Complete.{u, u+1, 0, 0, s} FinSet.{u} := by
+    ¬ Complete.{u, u+1, 0, 0, s} FinSets.{u} := by
   refine ⟨finSetLimits, fun ⟨_, p, hp⟩ => noProduct p hp, fun h => ?_⟩
   have none : IsEmpty (Edge (Points ℕ)) := ⟨fun e => isEmptyElim e.2.2⟩
   have : Small.{s} (Points ℕ) := inferInstanceAs (Small.{s} ℕ)

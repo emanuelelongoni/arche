@@ -119,7 +119,8 @@ block with its declaration and scope. So have the definition, the statements and
 the refuted claims with examples or remarks that needed a check of their own. The
 files are in `lean/Arche/Lessons/Category/`. Pullbacks, pushouts, products and
 equalisers are those of `Universal.lean`, and Mathlib's limits and colimits are not
-used. For groups the free product and its universal property come from Mathlib.
+used. For groups the free product is the coproduct built for
+[standard categories with all colimits](../atoms/cat-complete/cat.cocomplete.standard.yaml).
 
 | Ticket | Files |
 |---|---|

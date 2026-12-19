@@ -89,6 +89,13 @@ theorem equaliserFromPullback {Q E : C} {d₁ d₂ : Q ⟶ Y} (hQ : Product d₁
 
 end
 
+/-- cat.pullback-laws.equalisers.proof step 4. The whole category. -/
+theorem equalisersExist {C : Type u} [Category.{v} C] {One : C} (one : Terminal One)
+    (all : HasPullbacks C) {X Y : C} (f g : X ⟶ Y) : ∃ (E : C) (e : E ⟶ X), Equaliser e f g := by
+  obtain ⟨Q, d₁, d₂, hQ⟩ := productsExist one all Y Y
+  obtain ⟨E, e, q, h⟩ := all (pairing hQ f g) (diagonal hQ)
+  exact ⟨E, e, (equaliserFromPullback hQ f g e q h).1⟩
+
 /-- cat.pullback-laws.equalisers, both clauses, and the remark on sets. -/
 theorem equalisers :
     (∀ {C : Type u} [Category.{v} C] {X Y Q E : C} {d₁ d₂ : Q ⟶ Y} (hQ : Product d₁ d₂) (f g : X ⟶ Y)
@@ -98,14 +105,10 @@ theorem equalisers :
       ∀ {X Y : C} (f g : X ⟶ Y), ∃ (E : C) (e : E ⟶ X), Equaliser e f g) ∧
     ∀ {X : Type w} {Y : Type t} (f g : X → Y) (x : X) (y : Y),
       (f x, g x) = (y, y) ↔ f x = g x ∧ y = f x := by
-  refine ⟨fun hQ f g e q => equaliserFromPullback hQ f g e q, fun one all X Y f g => ?_,
+  refine ⟨fun hQ f g e q => equaliserFromPullback hQ f g e q, fun one all _ _ => equalisersExist one all,
     fun f g x y => ?_⟩
-  · -- Step 4. The whole category.
-    obtain ⟨Q, d₁, d₂, hQ⟩ := productsExist one all Y Y
-    obtain ⟨E, e, q, h⟩ := all (pairing hQ f g) (diagonal hQ)
-    exact ⟨E, e, (equaliserFromPullback hQ f g e q h).1⟩
-  · rw [Prod.mk.injEq]
-    exact ⟨fun h => ⟨h.1.trans h.2.symm, h.1.symm⟩, fun h => ⟨h.2.symm, h.1.symm.trans h.2.symm⟩⟩
+  rw [Prod.mk.injEq]
+  exact ⟨fun h => ⟨h.1.trans h.2.symm, h.1.symm⟩, fun h => ⟨h.2.symm, h.1.symm.trans h.2.symm⟩⟩
 
 /-- cat.pullback-laws.every-equaliser.witness, the claim refuted, and the general reason. -/
 theorem everyEqualiser :

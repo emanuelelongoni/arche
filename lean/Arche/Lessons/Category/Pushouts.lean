@@ -1,15 +1,15 @@
 import Arche.Lessons.Category.Coequalisers
 import Arche.Lessons.Category.DiagramClosure
 import Arche.Lessons.Category.Factorisations
+import Arche.Lessons.Category.MonoidColimits
 import Arche.Lessons.Category.PastingAndSlices
-import Mathlib.GroupTheory.Coprod.Basic
 
 /-!
 Pushouts in general, for sets and for groups (issue 517). In Lean, `f ≫ g` is the prose `g ∘ f`, and
 `f.op` is the arrow `f★` of the opposite category. `Pushout f g i j` is the textbook condition of
 `Universal`. The laws are read off from those for pullbacks in the opposite category. Mathlib's pushouts,
-its colimits of sets and groups and its amalgamated products are not used. From Mathlib we take only the
-free product of two groups, with its universal property.
+its colimits of sets and groups, its free products and its amalgamated products are not used. The free
+product of two groups is the coproduct of groups from issue 516.
 -/
 
 set_option autoImplicit false
@@ -680,20 +680,45 @@ end Sets
 
 section Groups
 
-/-- The universal property of the free product, for groups in independent universes. -/
-theorem freeFactor {X : Type u} {Y : Type v} {T : Type t} [Group X] [Group Y] [Group T] (a : X →* T)
-    (b : Y →* T) : ∃! m : Monoid.Coprod X Y →* T,
-      m.comp Monoid.Coprod.inl = a ∧ m.comp Monoid.Coprod.inr = b := by
-  refine ⟨Monoid.Coprod.lift a b, ⟨Monoid.Coprod.lift_comp_inl _ _, Monoid.Coprod.lift_comp_inr _ _⟩,
-    fun m hm => Monoid.Coprod.hom_ext ?_ ?_⟩
-  · exact hm.1.trans (Monoid.Coprod.lift_comp_inl _ _).symm
-  · exact hm.2.trans (Monoid.Coprod.lift_comp_inr _ _).symm
+/-- The two groups as one family, in a common universe. -/
+def sides (X : Type u) (Y : Type v) : Bool → Type (max u v)
+  | false => ULift.{v} X
+  | true => ULift.{u} Y
 
-/-- cat.pushouts.groups.proof step 1. The free product of two groups is a coproduct. Its universal
-property is taken from Mathlib, as the prose takes it from grp.free.free-product-normal-form. -/
+instance (X : Type u) (Y : Type v) [Group X] [Group Y] : ∀ b, Group (sides X Y b)
+  | false => inferInstanceAs (Group (ULift.{v} X))
+  | true => inferInstanceAs (Group (ULift.{u} Y))
+
+/-- The free product of two groups: the coproduct of cat.cocomplete.standard.proof step 1. -/
+abbrev FreeTwo (X : Type u) (Y : Type v) [Group X] [Group Y] : Type (max u v) :=
+  MonoidColimits.Free (sides X Y)
+
+/-- The homomorphisms from the two groups. -/
+def fromLeft (X : Type u) (Y : Type v) [Group X] [Group Y] : X →* FreeTwo X Y :=
+  (MonoidColimits.asHom (MonoidColimits.into (sides X Y) false)).comp
+    (MulEquiv.ulift (α := X)).symm.toMonoidHom
+
+def fromRight (X : Type u) (Y : Type v) [Group X] [Group Y] : Y →* FreeTwo X Y :=
+  (MonoidColimits.asHom (MonoidColimits.into (sides X Y) true)).comp
+    (MulEquiv.ulift (α := Y)).symm.toMonoidHom
+
+/-- cat.pushouts.groups.proof step 1, for test groups in any universe. -/
+theorem freeFactor {X : Type u} {Y : Type v} {T : Type t} [Group X] [Group Y] [Group T] (a : X →* T)
+    (b : Y →* T) : ∃! m : FreeTwo X Y →* T, m.comp (fromLeft X Y) = a ∧ m.comp (fromRight X Y) = b := by
+  let legs : ∀ i, sides X Y i →* T
+    | false => a.comp (MulEquiv.ulift (α := X)).toMonoidHom
+    | true => b.comp (MulEquiv.ulift (α := Y)).toMonoidHom
+  obtain ⟨m, hm, only⟩ := MonoidColimits.groupCopairing (sides X Y) legs
+  refine ⟨m, ⟨MonoidHom.ext fun x => DFunLike.congr_fun (hm false) (ULift.up x),
+    MonoidHom.ext fun y => DFunLike.congr_fun (hm true) (ULift.up y)⟩, fun n hn => only n ?_⟩
+  rintro (_ | _)
+  · exact MonoidHom.ext fun x => DFunLike.congr_fun hn.1 x.down
+  · exact MonoidHom.ext fun y => DFunLike.congr_fun hn.2 y.down
+
+/-- cat.pushouts.groups.proof step 1. The free product of two groups is a coproduct. -/
 theorem freeProduct (X Y : GrpCat.{u}) :
-    Coproduct (P := GrpCat.of (Monoid.Coprod X Y)) (GrpCat.ofHom Monoid.Coprod.inl)
-      (GrpCat.ofHom Monoid.Coprod.inr) := by
+    Coproduct (P := GrpCat.of (FreeTwo X Y)) (GrpCat.ofHom (fromLeft X Y))
+      (GrpCat.ofHom (fromRight X Y)) := by
   intro T a b
   obtain ⟨m, ⟨one, two⟩, only⟩ := freeFactor a.hom b.hom
   exact ⟨GrpCat.ofHom m, ⟨GrpCat.hom_ext one, GrpCat.hom_ext two⟩, fun n hn =>
@@ -765,7 +790,7 @@ theorem groups :
     ((∀ X Y : GrpCat.{u}, ∃ (W : GrpCat.{u}) (jX : X ⟶ W) (jY : Y ⟶ W), Coproduct jX jY) ∧
       HasPushouts GrpCat.{u} ∧
       ∀ {X : Type u} {Y : Type v} {T : Type t} [Group X] [Group Y] [Group T] (a : X →* T) (b : Y →* T),
-        ∃! m : Monoid.Coprod X Y →* T, m.comp Monoid.Coprod.inl = a ∧ m.comp Monoid.Coprod.inr = b) ∧
+        ∃! m : FreeTwo X Y →* T, m.comp (fromLeft X Y) = a ∧ m.comp (fromRight X Y) = b) ∧
     (∀ {X Z Q : GrpCat.{u}} (f : Z ⟶ X) (i : X ⟶ Q) (j : Z ⟶ Q), (∀ x : X, x = 1) →
       Pushout f (𝟙 Z) i j → (∀ z, j z = 1) ∧ (Nontrivial Z → ¬ Function.Injective j)) ∧
     ∀ {X : Type u} {Y : Type v} {Z : Type w} {W : Type w'} [Group X] [Group Y] [Group Z] [Group W]

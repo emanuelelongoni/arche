@@ -31,8 +31,8 @@ structure Hom (G : Graph.{u, w}) (H : Graph.{u', w'}) where
 
 variable {G H K L : Graph.{u, w}}
 
-/-- Homomorphisms with equal components are equal. -/
-theorem Hom.eq {f g : Hom G H} (hV : f.onV = g.onV) (hE : f.onE = g.onE) : f = g := by
+/-- Homomorphisms with equal components are equal, for graphs in any universes. -/
+theorem Hom.eq {G : Graph.{u, w}} {H : Graph.{u', w'}} {f g : Hom G H} (hV : f.onV = g.onV) (hE : f.onE = g.onE) : f = g := by
   obtain ⟨fV, fE, _, _⟩ := f
   obtain ⟨gV, gE, _, _⟩ := g
   obtain rfl : fV = gV := hV

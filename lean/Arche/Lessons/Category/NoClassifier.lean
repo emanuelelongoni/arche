@@ -385,7 +385,7 @@ end Quotients
 
 section Four
 
-open CartesianClosedLaws (Some arrow fn)
+open SetsWithProperty (Some arrow fn)
 
 /-- cat.classifiers.no-quotient-classifier, all three clauses, the sentence on Cartesian closed
 categories, and the paragraph on sets. -/
@@ -407,7 +407,7 @@ theorem noQuotientClassifier :
   refine ⟨fun strict h => everyEpic h strict, ⟨sets, ?_, ?_, ?_⟩, ?_,
     fun {C _ Z} closed h0 {A} f => (InitialInClosed.strict closed h0 A).1 f, fun {Z Ψ} V empty => ?_⟩
   · let F : Functions.{u + 1, u, u} (Some (Finite : Type u → Prop)) :=
-      { carrier := fun X => X.1, fn := fn, ext := fun _ _ h => CartesianClosedLaws.arrow_eq h,
+      { carrier := fun X => X.1, fn := fn, ext := fun _ _ h => SetsWithProperty.arrow_eq h,
         one := fun _ _ => rfl, comp := fun _ _ _ => rfl }
     let two : Some (Finite : Type u → Prop) := ⟨ULift Bool, inferInstance⟩
     let one : Some (Finite : Type u → Prop) := ⟨PUnit, inferInstance⟩

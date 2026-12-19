@@ -4,7 +4,7 @@ import Arche.Lessons.Category.InfiniteNumbers
 
 /-!
 Certificate for the categories of finite sets and of finite ordinals (issue 525). In Lean, `f ≫ g` is the
-prose `g ∘ f`. Finite sets are `CartesianClosedLaws.Some Finite`, and the ordinal `n` is `Fin n`.
+prose `g ∘ f`. Finite sets are `SetsWithProperty.FinSets`, and the ordinal `n` is `Fin n`.
 -/
 
 set_option autoImplicit false
@@ -13,7 +13,7 @@ namespace Arche.Lessons.Category.FiniteOrdinals
 
 open CategoryTheory Arche.Lessons.Category.Universal IsomorphismRules TerminalObjects NumbersObjects
   InfiniteNumbers Transposes InitialInClosed FiniteLimits Cocomplete Classifiers
-open CartesianClosedLaws (Some arrow fn arrow_eq)
+open SetsWithProperty
 
 universe v u v' u' w t
 
@@ -182,16 +182,6 @@ end Rename
 
 /-! ### The categories -/
 
-/-- The finite ordinal `{0, …, size - 1}`. -/
-structure FinOrd where
-  size : ℕ
-
-/-- cat.examples.finite-sets. All functions between finite ordinals. -/
-instance : Category.{0} FinOrd where
-  Hom m n := Fin m.size → Fin n.size
-  id _ := fun x => x
-  comp f g := fun x => g (f x)
-
 /-- Finite ordinals are finite sets. -/
 def asSets : FinOrd ⥤ FinSets.{0} where
   obj n := ⟨Fin n.size, inferInstance⟩
@@ -211,19 +201,8 @@ theorem ordinalCopies : Copies asSets := fun X => by
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin X.1
   exact ⟨⟨n⟩, ⟨copy (X := asSets.obj ⟨n⟩) e.symm⟩⟩
 
-/-- The category of finite sets of cat.complete.finite-sets has the same objects and arrows. -/
-def other : FinSets.{u} ⥤ CompleteCategories.FinSet.{u} where
-  obj X := ⟨X.1, X.2⟩
-  map f := fn f
-  map_id _ := rfl
-  map_comp _ _ := rfl
-
-instance : other.{u}.Full := ⟨fun f => ⟨arrow f, rfl⟩⟩
-instance : other.{u}.Faithful := ⟨fun h => arrow_eq (congrFun h)⟩
-
 /-- Step 1. Limits of finite sets. -/
-theorem setLimits : FinitelyComplete.{u, u + 1, w, t} FinSets.{u} := fun J _ _ _ D =>
-  renameLimit other (fun X => ⟨⟨X.carrier, X.finite⟩, ⟨Iso.refl _⟩⟩) (CompleteCategories.finSetLimits J (large other D))
+theorem setLimits : FinitelyComplete.{u, u + 1, w, t} FinSets.{u} := CompleteCategories.finSetLimits
 
 /-- Step 2. Colimits of finite sets. -/
 theorem setColimits : FinitelyCocomplete.{u, u + 1, w, t} FinSets.{u} := by
@@ -274,7 +253,7 @@ theorem ordinalClassifier : Classifier top := by
     (copy (X := asSets.obj ⟨1⟩) (Y := ClassifierExamples.single inferInstance) point)
     (copy (X := asSets.obj ⟨2⟩) (Y := ClassifierExamples.values inferInstance) truth) rfl
 
-/-- Step 6. Finitely many points in every object, and two in one of them. -/
+/-- cat.numbers.finitely-many-points.proof, both steps. Finitely many points in every object, and two in one of them. -/
 theorem finitelyManyPoints {C : Type u} [Category.{v} C] {T N : C} (one : Terminal T)
     (few : ∀ X : C, Finite (T ⟶ X)) (two : ∃ (X : C) (x y : T ⟶ X), x ≠ y) (z : T ⟶ N) (s : N ⟶ N) :
     ¬ Naturals z s := by
@@ -286,6 +265,12 @@ theorem finitelyManyPoints {C : Type u} [Category.{v} C] {T N : C} (one : Termin
   by_contra ne
   exact different m n ne same
 
+/-- cat.numbers.finitely-many-points.proof, for any category, terminal object and candidate. -/
+theorem noNumbers {C : Type u} [Category.{v} C] {T : C} (one : Terminal T)
+    (few : ∀ X : C, Finite (T ⟶ X)) (two : ∃ (X : C) (x y : T ⟶ X), x ≠ y) :
+    ¬ ∃ (N : C) (z : T ⟶ N) (s : N ⟶ N), Naturals z s :=
+  fun ⟨_, z, s, h⟩ => finitelyManyPoints one few two z s h
+
 /-- cat.numbers.finite-ordinals.proof, all clauses. -/
 theorem finiteOrdinals :
     -- Clauses 1 to 5 for finite sets.
@@ -296,22 +281,19 @@ theorem finiteOrdinals :
     -- Clauses 1 to 5 for finite ordinals.
     ((FinitelyComplete.{0, 0, w, t} FinOrd ∧ FinitelyCocomplete.{0, 0, w, t} FinOrd) ∧
       HasExponentials FinOrd ∧ Classifier top ∧ (Initial (⟨0⟩ : FinOrd) ∧ ¬ Degenerate FinOrd) ∧
-      ∀ {T N : FinOrd}, Terminal T → ∀ (z : T ⟶ N) (s : N ⟶ N), ¬ Naturals z s) ∧
-    -- Clause 6.
-    ∀ {C : Type u} [Category.{v} C] {T : C}, Terminal T → (∀ X : C, Finite (T ⟶ X)) →
-      (∃ (X : C) (x y : T ⟶ X), x ≠ y) → ¬ ∃ (N : C) (z : T ⟶ N) (s : N ⟶ N), Naturals z s := by
+      ∀ {T N : FinOrd}, Terminal T → ∀ (z : T ⟶ N) (s : N ⟶ N), ¬ Naturals z s) := by
   have pair : ∀ T : FinSets.{u}, ∃ (X : FinSets.{u}) (x y : single ⟶ X), x ≠ y := fun _ =>
     ⟨⟨ULift Bool, inferInstance⟩, arrow fun _ => ⟨true⟩, arrow fun _ => ⟨false⟩, fun h =>
       Bool.noConfusion (congrArg ULift.down (congrFun (congrArg fn h) .unit))⟩
   refine ⟨⟨⟨setLimits, setColimits⟩, setExponentials, ?_, ⟨?_, ?_⟩, ?_⟩,
-    ⟨ordinalLimits, ordinalExponentials, ordinalClassifier, ⟨?_, ?_⟩, ?_⟩, ?_⟩
+    ⟨ordinalLimits, ordinalExponentials, ordinalClassifier, ⟨?_, ?_⟩, ?_⟩⟩
   · exact ⟨_, _, _, (ClassifierExamples.someClassifier (P := Finite) inferInstance inferInstance).choose⟩
   · exact fun Z empty X => ⟨arrow fun x => empty.elim x, fun _ => arrow_eq fun x => empty.elim x⟩
   · intro h
     obtain ⟨X, x, y, ne⟩ := pair single
     obtain ⟨_, only⟩ := h.2 single X
     exact ne ((only x).trans (only y).symm)
-  · -- Step 7. A finite set has finitely many points.
+  · -- Step 6. A finite set has finitely many points.
     intro T N one z s
     refine finitelyManyPoints one (fun X => ?_) ?_ z s
     · have : Finite X.1 := X.2
@@ -334,7 +316,5 @@ theorem finiteOrdinals :
     obtain ⟨c, _⟩ := one ⟨1⟩
     refine ⟨⟨2⟩, fun _ => 0, fun _ => 1, fun h => ?_⟩
     exact absurd (congrFun h (c 0)) (by decide)
-  · rintro C _ T one few two ⟨N, z, s, h⟩
-    exact finitelyManyPoints one few two z s h
 
 end Arche.Lessons.Category.FiniteOrdinals

@@ -435,7 +435,18 @@ theorem divisibilityPart :
   · have back : (⟨-1⟩ : Div) ⟶ ⟨1⟩ := homOfLE (divides (.inr rfl) 1)
     exact ⟨back, Subsingleton.elim _ _, Subsingleton.elim _ _⟩
 
-/-- x.cat.terminal.arrows-to-initial.solution, part (c), the first claim. Rings in any universe. -/
+/-- cat.ends-examples.algebras.proof step 2, also part (c) of
+x.cat.terminal.arrows-to-initial.solution. Multiples are moved out of a product. -/
+theorem multiples {R : Type u} [Ring R] (m n : ℤ) :
+    (m • (1 : R)) * (n • (1 : R)) = (m * n) • (1 : R) := by
+  have out (b : R) : (m • (1 : R)) * b = m • (1 * b) := map_zsmul (AddMonoidHom.mulRight b) m 1
+  calc
+    (m • (1 : R)) * (n • (1 : R)) = m • (1 * (n • (1 : R))) := out _
+    _ = m • (n • (1 : R)) := by rw [one_mul]
+    _ = (m * n) • (1 : R) := (mul_zsmul 1 m n).symm
+
+/-- x.cat.terminal.arrows-to-initial.solution, part (c), the first claim, and
+cat.ends-examples.algebras.proof steps 1 and 2. Rings in any universe. -/
 theorem integersInitial (R : Type u) [Ring R] :
     ∃ f : ℤ →+* R, (∀ n : ℤ, f n = n • (1 : R)) ∧ ∀ g : ℤ →+* R, g = f := by
   let f : ℤ →+* R :=
@@ -443,9 +454,7 @@ theorem integersInitial (R : Type u) [Ring R] :
       map_one' := one_zsmul 1
       map_zero' := zero_zsmul 1
       map_add' := fun m n => add_zsmul 1 m n
-      map_mul' := fun m n => by
-        -- The distributive laws.
-        rw [smul_mul_assoc, one_mul, mul_zsmul] }
+      map_mul' := fun m n => (multiples m n).symm }
   refine ⟨f, fun _ => rfl, fun g => RingHom.ext fun n => ?_⟩
   -- The value at 1 fixes a homomorphism of additive groups.
   calc

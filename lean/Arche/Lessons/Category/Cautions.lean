@@ -545,8 +545,8 @@ theorem exponentialsApart :
         ∃ (P : GrpCat.{u}) (p : ∀ _ : B, P ⟶ K), FamilyProduct p ∧
           ¬ ∃ (Q : GrpCat.{u}) (q₁ : Q ⟶ P) (q₂ : Q ⟶ B) (ev : Q ⟶ K), Exponential q₁ q₂ ev) ∧
       MonoidHom.id (ULift.{u} (Multiplicative ℤ)) ≠ 1) ∧
-    (CartesianClosed (CartesianClosedLaws.Some (Nonempty : Type u → Prop)) ∧
-      ¬ Equalisers.HasEqualisers (CartesianClosedLaws.Some (Nonempty : Type u → Prop))) := by
+    (CartesianClosed (SetsWithProperty.Some (Nonempty : Type u → Prop)) ∧
+      ¬ Equalisers.HasEqualisers (SetsWithProperty.Some (Nonempty : Type u → Prop))) := by
   refine ⟨⟨familyOfValues, fun B K => ⟨setExp B K, functionsProduct B K,
       ((noEdge (family (C := Type u) fun _ : B => K)).2 _).mpr (functionsProduct B K)⟩, fun B K none S => ?_⟩,
     ⟨⟨CompleteCategories.standard.{u, w, t}.1.2.2.1, CocompleteCategories.standard.{u, w, t}.1.2.2.1.1⟩,

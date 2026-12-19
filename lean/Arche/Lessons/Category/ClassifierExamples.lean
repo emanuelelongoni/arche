@@ -504,10 +504,6 @@ theorem step {A B : IdemSet.{u}} (f : A ⟶ B) (x : A.carrier) : fn f (A.e x) = 
 
 theorem eq {A B : IdemSet.{u}} {f g : A ⟶ B} (h : ∀ x, fn f x = fn g x) : f = g := Arrow.eq h
 
-theorem read {A B D : IdemSet.{u}} (f : A ⟶ B) (g : B ⟶ D) (k : A ⟶ D) :
-    f ≫ g = k ↔ ∀ x, fn g (fn f x) = fn k x :=
-  ⟨fun e x => congrFun (congrArg fn e) x, fun e => eq e⟩
-
 theorem twice (A : IdemSet.{u}) (x : A.carrier) : A.e (A.e x) = A.e x := congrFun A.idem x
 
 /-- The underlying functions. -/
@@ -517,6 +513,9 @@ theorem twice (A : IdemSet.{u}) (x : A.carrier) : A.e (A.e x) = A.e x := congrFu
   ext _ _ h := eq h
   one _ _ := rfl
   comp _ _ _ := rfl
+
+theorem read {A B D : IdemSet.{u}} (f : A ⟶ B) (g : B ⟶ D) (k : A ⟶ D) :
+    f ≫ g = k ↔ ∀ x, fn g (fn f x) = fn k x := readComposite functions f g k
 
 /-- The object `F`, with `true` for `g` and `false` for `h`. -/
 def free : IdemSet.{u} := ⟨ULift Bool, fun _ => ⟨false⟩, rfl⟩
@@ -537,8 +536,7 @@ theorem hat_only {A : IdemSet.{u}} (x : A.carrier) :
 
 /-- cat.classifiers.idempotents.proof step 1. -/
 theorem monic_iff {A B : IdemSet.{u}} (f : A ⟶ B) : Mono f ↔ Function.Injective (fn f) :=
-  ⟨injectiveByElements functions (E := free) ⟨true⟩ (fun _ x => ⟨hat x, hat_only x⟩) f,
-    monicOfInjective functions f⟩
+  monicByElements functions (E := free) ⟨true⟩ (fun _ x => ⟨hat x, hat_only x⟩) f
 
 /-- cat.classifiers.idempotents.proof step 2. -/
 theorem pullbacks : TradingLimits.HasPullbacks IdemSet.{u} := by
@@ -620,17 +618,12 @@ variable {s}
 /-- cat.classifiers.idempotents.proof step 4. The factor is an arrow. -/
 theorem below_iff (inj : Function.Injective (fn s)) (a : T ⟶ X) :
     Below a s ↔ ∀ t, fn a t ∈ Set.range (fn s) := by
-  constructor
-  · rintro ⟨f, rfl⟩ t
-    exact ⟨fn f t, rfl⟩
-  · intro h
-    obtain ⟨f, hf⟩ := factor (fn s) (fn a) h
-    refine ⟨arrow f fun w => inj ?_, eq hf⟩
-    calc
-      fn s (f (T.e w)) = fn a (T.e w) := hf _
-      _ = X.e (fn a w) := step a w
-      _ = X.e (fn s (f w)) := by rw [hf]
-      _ = fn s (S.e (f w)) := (step s _).symm
+  refine belowByValues functions s a fun f hf => ⟨arrow f fun w => inj ?_, rfl⟩
+  calc
+    fn s (f (T.e w)) = fn a (T.e w) := hf _
+    _ = X.e (fn a w) := step a w
+    _ = X.e (fn s (f w)) := congrArg X.e (hf w).symm
+    _ = fn s (S.e (f w)) := (step s _).symm
 
 theorem membership (hs : Mono s) : Membership terminal yes s (mark s) := by
   intro T a
@@ -767,10 +760,6 @@ theorem base {A B : Pointed.{u}} (f : A ⟶ B) : fn f A.point = B.point := Point
 theorem eq {A B : Pointed.{u}} {f g : A ⟶ B} (h : ∀ x, fn f x = fn g x) : f = g :=
   Pointed.Hom.ext (funext h)
 
-theorem read {A B D : Pointed.{u}} (f : A ⟶ B) (g : B ⟶ D) (k : A ⟶ D) :
-    f ≫ g = k ↔ ∀ x, fn g (fn f x) = fn k x :=
-  ⟨fun e x => congrFun (congrArg fn e) x, fun e => eq e⟩
-
 /-- The underlying functions. -/
 @[reducible] def functions : Functions.{u + 1, u, u} Pointed.{u} where
   carrier A := A.X
@@ -778,6 +767,9 @@ theorem read {A B D : Pointed.{u}} (f : A ⟶ B) (g : B ⟶ D) (k : A ⟶ D) :
   ext _ _ h := eq h
   one _ _ := rfl
   comp _ _ _ := rfl
+
+theorem read {A B D : Pointed.{u}} (f : A ⟶ B) (g : B ⟶ D) (k : A ⟶ D) :
+    f ≫ g = k ↔ ∀ x, fn g (fn f x) = fn k x := readComposite functions f g k
 
 /-- The pointed set `F`, with `false` for `b` and `true` for `t`. -/
 def free : Pointed.{u} := ⟨ULift Bool, ⟨false⟩⟩
@@ -795,8 +787,7 @@ theorem hat_only {A : Pointed.{u}} (x : A.X) :
 
 /-- cat.classifiers.pointed.proof step 1. -/
 theorem monic_iff {A B : Pointed.{u}} (f : A ⟶ B) : Mono f ↔ Function.Injective (fn f) :=
-  ⟨injectiveByElements functions (E := free) ⟨true⟩ (fun _ x => ⟨hat x, hat_only x⟩) f,
-    monicOfInjective functions f⟩
+  monicByElements functions (E := free) ⟨true⟩ (fun _ x => ⟨hat x, hat_only x⟩) f
 
 /-- cat.classifiers.pointed.proof step 2. -/
 theorem pullbacks : TradingLimits.HasPullbacks Pointed.{u} := by
@@ -836,13 +827,9 @@ variable {s}
 
 /-- cat.classifiers.pointed.proof step 3. The factor is pointed. -/
 theorem below_iff (inj : Function.Injective (fn s)) (a : T ⟶ X) :
-    Below a s ↔ ∀ t, fn a t ∈ Set.range (fn s) := by
-  constructor
-  · rintro ⟨f, rfl⟩ t
-    exact ⟨fn f t, rfl⟩
-  · intro h
-    obtain ⟨f, hf⟩ := factor (fn s) (fn a) h
-    exact ⟨arrow f (inj (by rw [hf, base, base])), eq hf⟩
+    Below a s ↔ ∀ t, fn a t ∈ Set.range (fn s) :=
+  belowByValues functions s a fun f hf =>
+    ⟨arrow f (inj ((hf _).trans ((base a).trans (base s).symm))), rfl⟩
 
 theorem membership (hs : Mono s) : Membership null.2 yes s (mark s) := by
   intro T a
@@ -908,7 +895,8 @@ theorem pointed :
 
 section SomeSets
 
-open CartesianClosedLaws (Some arrow fn arrow_eq setClosed someClosed)
+open CartesianClosedLaws (setClosed someClosed)
+open SetsWithProperty
 
 variable {P : Type u → Prop}
 

@@ -40,3 +40,27 @@ Where we differ from the book:
   isomorphism in the lemma above.
 * The category of monic arrows needs no pullbacks beyond the squares that are
   its arrows. So we drop the hypothesis that all pullbacks exist.
+
+## False and negation
+
+Ticket #521. Clusters [cat-classifiers](../clusters/cat-classifiers.json) and
+[cat-subobjects](../clusters/cat-subobjects.json).
+
+| Unit | PDF | Atoms |
+|---|---|---|
+| `S.t108.2` | 220 | [The initial object as a least subobject](../atoms/cat-subobjects/cat.subobjects.least.yaml) and the [proof](../atoms/cat-subobjects/cat.subobjects.least.proof.yaml) |
+| `S.d96`, `S.d97`, `S.n24.3.false-set` | 227–228 | [Definition of false and negation](../atoms/cat-classifiers/cat.classifiers.false.yaml), with sets as example |
+| `S.t113`, `S.t114` | 228–229 | [True, false and negation](../atoms/cat-classifiers/cat.classifiers.true-and-false.yaml), clauses 3 and 1, with the [proof](../atoms/cat-classifiers/cat.classifiers.true-and-false.proof.yaml) |
+
+Where we differ from the book:
+
+* The book assumes a Cartesian closed category, which makes the arrow 0 → 1
+  monic. We assume only that this arrow is monic, and show that then every
+  arrow out of 0 is monic.
+* We say exactly when true and false agree: when there is an arrow 1 → 0. The
+  theorem for Cartesian closed categories follows from this.
+
+**Fault in print.** PDF 228 says that false is defined in a category with a
+subobject classifier and an initial object. This is not enough. The claim is
+[refuted](../atoms/cat-classifiers/cat.classifiers.false-always.yaml) by a [witness](../atoms/cat-classifiers/cat.classifiers.false-always.witness.yaml): the sets with two marked elements have all
+pullbacks, a subobject classifier and both ends, and 0 → 1 is not monic.

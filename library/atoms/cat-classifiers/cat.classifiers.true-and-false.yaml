@@ -1,0 +1,33 @@
+id: cat.classifiers.true-and-false
+kind: statement
+cluster: cat-classifiers
+status: draft
+body: |-
+  **Theorem (true, false and negation).** Let $C$ be a category with a terminal object $1$, an initial object $0$ and a subobject classifier $(\Omega, \top)$, and suppose that $0 \to 1$ is monic. Let $\bot$ and $\neg$ be as in [[cat.classifiers.false]].
+
+  1. $\neg \circ \bot = \top$ and $\neg \circ \top = \bot$.
+  2. The following are equivalent: $\bot = \top$; there is an arrow $1 \to 0$; the arrow $0 \to 1$ is an isomorphism.
+  3. If $C$ is Cartesian closed and not degenerate ([[cat.closed.degenerate]]), then $\bot \ne \top$.
+
+  In clause 3 the assumption that $0 \to 1$ is monic holds by itself ([[cat.subobjects.least]]).
+
+  *Without exponentials clause 3 can fail.* If $0$ is terminal, then $\bot = \top$ by clause 2. This happens in categories with a subobject classifier that are not degenerate.
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.false
+- cat.closed.degenerate
+- cat.subobjects.least
+annotations:
+  provenance:
+  - 'Written by Archē for #521.'
+requires:
+- atom: cat.classifiers.false
+  capability: read
+  reason: It defines ⊥ and ¬.
+- atom: cat.closed.category
+  capability: read
+  reason: Clause 3 is about Cartesian closed categories.
+- atom: cat.closed.degenerate
+  capability: read
+  reason: It defines degenerate categories.

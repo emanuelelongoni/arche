@@ -1,0 +1,60 @@
+id: cat.classifiers.false-always.witness
+kind: witness
+cluster: cat-classifiers
+status: draft
+body: |-
+  *Idea.* Take sets with two marked elements. In the smallest such object the two marks are different. In the terminal object they have to agree. So the arrow from the first to the second glues two elements together.
+
+  *The category.* An object is a triple $(X, p, q)$ of a set $X$ and elements $p, q \in X$, which may be equal. An arrow from $(X, p, q)$ to $(X', p', q')$ is a function $f \colon X \to X'$ with $f(p) = p'$ and $f(q) = q'$. Identity functions and composites are arrows of this kind. In other words, this is the coslice of sets under a set with two elements ([[cat.slices.slice-laws]]).
+
+  *Step 1: the two ends.* The object $1 = (\lbrace \ast \rbrace, \ast, \ast)$ is terminal. The object $0 = (\lbrace 0, 1 \rbrace, 0, 1)$ is initial, because an arrow from it to $(X, p, q)$ has to send $0$ to $p$ and $1$ to $q$.
+
+  *Step 2: elements as arrows.* Let $F = (\lbrace 0, 1, t \rbrace, 0, 1)$ have one further element $t$. For every object $X$ and every $x \in X$ there is exactly one arrow $\hat{x} \colon F \to X$ with $\hat{x}(t) = x$. So a monic arrow $m$ is injective: if $m(x) = m(y)$, then $m \circ \hat{x} = m \circ \hat{y}$, hence $\hat{x} = \hat{y}$ and $x = y$. Conversely, an injective arrow is monic ([[cat.cancel.by-underlying-function]]).
+
+  *Step 3: pullbacks.* Let $f \colon (X, p, q) \to (Z, p'', q'')$ and $g \colon (Y, p', q') \to (Z, p'', q'')$ be arrows. In sets a pullback is the set $E$ of the pairs $(x, y)$ with $f(x) = g(y)$ ([[cat.pullback.book]]). It contains $(p, p')$ and $(q, q')$. Mark these two. Then the projections are arrows. If $a$ and $b$ are arrows out of $(T, p_T, q_T)$ with $f \circ a = g \circ b$, the only possible function $z \mapsto (a(z), b(z))$ sends $p_T$ to $(p, p')$ and $q_T$ to $(q, q')$. So it is an arrow, and $E$ is a pullback.
+
+  *Step 4: the classifier.* Let $\Omega = (\lbrace \mathsf{yes}, \mathsf{no} \rbrace, \mathsf{yes}, \mathsf{yes})$, and let $\top \colon 1 \to \Omega$ select $\mathsf{yes}$. Let $s \colon S \to X$ be monic, so injective. Let $\chi_s$ have the value $\mathsf{yes}$ exactly on the image of $s$. The marked elements of $X$ are the images of those of $S$, so $\chi_s$ is an arrow to $\Omega$. Let $a \colon T \to X$ be an arrow. Then $\chi_s \circ a = \top_T$ means that all values of $a$ lie in the image of $s$. This is so exactly when $a = s \circ u$ for a function $u \colon T \to S$. Such a $u$ respects the marked elements, because $s \circ u$ and $s$ do and $s$ is injective. By [[cat.classifiers.test]] the square of $s$ and $\chi_s$ is a pullback.
+
+  Let $\chi \colon X \to \Omega$ be any arrow whose square with $s$ is a pullback. By the same test with $a = \hat{x}$, we have $\chi \circ \hat{x} = \top_F$ if and only if $\hat{x}$ factors through $s$. The left side says that $\chi(x) = \mathsf{yes}$, since the marked elements go to $\mathsf{yes}$ in any case. The right side says that $x$ is in the image of $s$. So $\chi = \chi_s$. Hence $(\Omega, \top)$ is a subobject classifier.
+
+  *Step 5: the arrow $0 \to 1$.* It sends both $0$ and $1$ to $\ast$. So it is not injective, and by step 2 it is not monic. It is not a subobject of $1$, and it has no characteristic arrow. $\blacksquare$
+
+  *What is missing.* The category is not Cartesian closed, since otherwise $0 \to 1$ would be monic ([[cat.closed.strict]]).
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.cancel.by-underlying-function
+- cat.classifiers.test
+- cat.closed.strict
+- cat.pullback.book
+- cat.slices.slice-laws
+refutes: cat.classifiers.false-always
+annotations:
+  provenance:
+  - 'Written by Archē for #521.'
+requires:
+- atom: cat.classifiers.test
+  capability: apply
+  reason: Check the pullback squares by one membership condition.
+- atom: cat.pullback.book
+  capability: apply
+  reason: Pullbacks of sets are sets of matching pairs.
+- atom: cat.cancel.by-underlying-function
+  capability: apply
+  reason: Injective arrows are monic.
+steps:
+- id: ends
+  output: The initial object has two different marks and the terminal object has not.
+- id: elements
+  output: One further element makes monic arrows injective.
+- id: pullbacks
+  output: Matching pairs, with the two pairs of marks.
+- id: classifier
+  output: Two values classify, if both marks are sent to yes.
+  after:
+  - elements
+- id: glue
+  output: The arrow 0 → 1 is not injective.
+  after:
+  - ends
+  - elements

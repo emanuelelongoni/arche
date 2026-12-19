@@ -1,0 +1,48 @@
+id: cat.classifiers.false
+kind: definition
+cluster: cat-classifiers
+status: draft
+body: |-
+  **Definition (false and negation).** Let $C$ be a category with a terminal object $1$, an initial object $0$ and a subobject classifier $(\Omega, \top)$. Suppose that the arrow $0 \to 1$ is monic. Then it is a subobject of $1$, the least one ([[cat.subobjects.least]]).
+
+  - *False* is the arrow $\bot \colon 1 \to \Omega$ that is the characteristic arrow of $0 \to 1$.
+  - The arrow $\bot$ is monic, because its source is terminal ([[cat.terminal.monic]]). *Negation* is the arrow $\neg \colon \Omega \to \Omega$ that is the characteristic arrow of $\bot$.
+
+  So these two squares are pullbacks:
+  $$\begin{array}{ccc}
+  0 & \longrightarrow & 1 \\
+  \downarrow & & \downarrow{\scriptstyle \top} \\
+  1 & \xrightarrow[\;\bot\;]{} & \Omega
+  \end{array}
+  \qquad\qquad
+  \begin{array}{ccc}
+  1 & \longrightarrow & 1 \\
+  {\scriptstyle \bot}\downarrow & & \downarrow{\scriptstyle \top} \\
+  \Omega & \xrightarrow[\;\neg\;]{} & \Omega
+  \end{array}$$
+
+  *In sets* $0$ is the empty set and $1 = \lbrace \ast \rbrace$. The image of the empty function is empty, so its characteristic function has the value $\mathsf{no}$ at $\ast$. Hence $\bot$ selects $\mathsf{no}$. The characteristic function of $\bot$ has the value $\mathsf{yes}$ exactly on the image $\lbrace \mathsf{no} \rbrace$ of $\bot$. So $\neg$ exchanges $\mathsf{yes}$ and $\mathsf{no}$.
+
+  *When is $0 \to 1$ monic?* In every Cartesian closed category with an initial object, and in every category in which $0$ is terminal ([[cat.subobjects.least]]). It does not follow from the existence of $0$, $1$ and a subobject classifier, not even if all pullbacks exist ([[cat.classifiers.false-always]]). Without it $\bot$ has no definition, since only monic arrows have characteristic arrows.
+
+  *The choice of $0$ plays no part.* Another initial object gives an equivalent subobject of $1$, so it has the same characteristic arrow ([[cat.classifiers.matching]], clause 2).
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.false-always
+- cat.classifiers.matching
+- cat.subobjects.least
+- cat.terminal.monic
+annotations:
+  provenance:
+  - 'Written by Archē for #521.'
+requires:
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: False and negation are characteristic arrows.
+- atom: cat.subobjects.least
+  capability: read
+  reason: It says when the arrow 0 → 1 is a subobject.
+- atom: cat.terminal.monic
+  capability: read
+  reason: Arrows out of a terminal object are monic.

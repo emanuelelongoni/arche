@@ -1,0 +1,41 @@
+id: cat.subobjects.least
+kind: statement
+cluster: cat-subobjects
+status: draft
+body: |-
+  **Theorem (the initial object as a least subobject).** Let $C$ be a category with an initial object $0$ and a terminal object $1$. For an object $X$ let $0_X \colon 0 \to X$ be the only arrow.
+
+  1. The following are equivalent.
+     - (a) The arrow $0 \to 1$ is monic.
+     - (b) For every object $X$ the arrow $0_X$ is monic.
+     - (c) For every object $Y$ there is at most one arrow $Y \to 0$.
+  2. If these conditions hold, then $(0, 0_X)$ is a subobject of $X$, and it is included in every subobject of $X$.
+  3. The conditions hold if $C$ is Cartesian closed. They also hold if $0$ is terminal.
+
+  So under these conditions every object has a greatest subobject, $(X, 1_X)$, and a least one, $(0, 0_X)$.
+
+  *In sets*, $0_X$ is the empty function. It is injective, and its image is the empty subset of $X$.
+
+  *The condition can fail.* In rings with identity $\mathbb{Z}$ is initial, and the homomorphism from $\mathbb{Z}$ to the ring with one element is not monic ([[x.cat.terminal.arrows-to-initial]]). So $\mathbb{Z}$ with its arrows does not give a subobject of every ring. Another example, in a category with a subobject classifier, is [[cat.classifiers.false-always.witness]].
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.false-always.witness
+- x.cat.terminal.arrows-to-initial
+annotations:
+  provenance:
+  - 'Written by Archē for #521.'
+requires:
+- atom: cat.subobjects.subobject
+  capability: read
+  reason: It defines subobjects and their inclusion.
+- atom: cat.cancel.initial
+  capability: read
+  reason: It defines initial and terminal objects.
+- atom: cat.closed.category
+  capability: read
+  reason: Clause 3 names Cartesian closed categories.
+relations:
+- relation: same-idea-as
+  target: cat.subobjects.order
+  reason: Part 5 there gives the greatest subobject.

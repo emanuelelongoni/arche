@@ -128,6 +128,19 @@ theorem same_cokernel {X Y T : C} (b : X ⟶ T) (e : X ⟶ Y) [Epi e]
   refine ⟨test, fun p => ?_⟩
   simp only [IsQuotient, test]
 
+/-- mod.cone.homotopic-homology-abelian.proof. Two choices of quotient agree
+by a unique isomorphism commuting with the projections. -/
+theorem quotient_iso {X T D E : C} {b : X ⟶ T} {p : T ⟶ D} {q : T ⟶ E}
+    (hp : IsQuotient b p) (hq : IsQuotient b q) :
+    ∃! t : D ≅ E, p ≫ t.hom = q := by
+  obtain ⟨f, hf, unique⟩ := hp.2 q hq.1
+  obtain ⟨g, hg, _⟩ := hq.2 p hp.1
+  have fg : f ≫ g = 𝟙 D := (hp.2 p hp.1).unique
+    (by rw [← Category.assoc, hf, hg]) (Category.comp_id p)
+  have gf : g ≫ f = 𝟙 E := (hq.2 q hq.1).unique
+    (by rw [← Category.assoc, hg, hf]) (Category.comp_id q)
+  exact ⟨⟨f, g, fg, gf⟩, hf, fun t ht => Iso.ext (unique t.hom ht)⟩
+
 /-- mod.cone.homotopic-homology-abelian steps 1–5 for any choices at degree i. -/
 theorem homotopic_cohomology :
     ((∃! z, z ≫ B.k = A.k ≫ α.f i) ∧ (∃! t, A.p ≫ t = Z A B α ≫ B.p)) ∧

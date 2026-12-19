@@ -22,7 +22,7 @@ Aluffi’s *Algebra, Chapter 0*, supplied corrected reprint, VIII.1 Exercises.
 | [1.18](../sources/A.xVIII.1.18.json) | 498 / 521 | The exercise grants the product equality. It directs the reader to VIII.4.20 for its proof and VI.3.7 for the Nakayama step. Its injectivity corollary uses 1.17. No such input is needed for digits. |
 | [1.19](../sources/A.xVIII.1.19.json) | 498–499 / 521–522 | Parts 1 and 2 use the diagram of 1.17. The last three bullets continue onto 499. The printed unit test has a₀ ≠ 0, confirmed visually since the text extraction lost the negation. The reference to II.2.3 concerns notation. |
 | [1.20](../sources/A.xVIII.1.20.json) | 499 / 522 | Keep the diagram, the additive endomorphism problem and the suggested numerator test separate. The restriction question is Archē’s. The bracket points to 1.21. |
-| [1.21](../sources/A.xVIII.1.21.json) | 499 / 522 | Keep both tasks open. One needs maps for every prime, then a product argument. The closing identification invokes 1.20. |
+| [1.21](../sources/A.xVIII.1.21.json) | 499 / 522 | The [first bullet is solved](../atoms/residues/x.ring.residues.combine.solution.yaml) by the Chinese remainder theorem, one prime at a time. The product argument remains open. The closing identification invokes 1.20. |
 
 The slips, the comparison via p + 1 and the return to finite fields are
 original practice. The catalogue, migration crosswalk and pending ledgers
@@ -46,6 +46,7 @@ rings nor a proof about all primes. M047 and M075 retain their own work.
 | [Digits](../atoms/residues/ring.residues.digits.proof.yaml) | `extract` and `splitReport` identify the quotient and remainder. `prefixSum`, `append`, `bounded` and `forget` construct compatible readings by induction. `recoverReadings` uses the division equation. `recoverDigits` uses the strict bound. `digitsEquiv` packages both returns and `uniqueDigits` gives unique existence. `padicExpansion` applies this to the actual classes at a prime. Division itself works for every positive base. The equivalence concerns sets, with no claim about digitwise arithmetic. |
 | [Practice](../atoms/residues/x.ring.residues.binary.solution.yaml) | `binarySlip` checks the four additions, divisions, remainders and wrong range. `restoreColumn` uses the original labels to recover a missing second entry from any such family. |
 | [All moduli](../atoms/residues/ring.residues.full.proof.yaml) | `fullArrows` checks the onto ring maps and their laws using the standard `ZMod.castHom` lemmas. `common` uses a product and `allLimit` packs the cone. |
+| [Maps to every modulus](../atoms/residues/x.ring.residues.combine.solution.yaml) | In [ResiduesCombine](../../lean/Arche/Lessons/Rings/ResiduesCombine.lean), `classAtPrimes` gives the unique class with prescribed classes at the largest prime powers in n, with n = 1 apart. `combineAny` builds the maps, checks the ring laws and every reduction at the primes, and proves that the family extends the given maps and is the only one. `combine` is the commutative case of the exercise. It makes no claim about the product of the rings ℤₚ. |
 | [Restriction](../atoms/residues/ring.residues.restriction.proof.yaml) and [missed modulus](../atoms/residues/ring.residues.noncofinal.witness.yaml) | `restrict` packs the selected projections, `restrictAt` identifies the entry. `miss` proves that p + 1 divides no power via coprimality. It makes no claim about surjectivity or injectivity of restriction. |
 
 The first hint uses division and the regrouping identity. The digit hints
@@ -77,7 +78,7 @@ fixed fields and subgroup correspondence remain with M075.
 | `M055/A.xVIII.1.17/polynomial/truncation` | Compare truncated polynomial coefficients, check the two ring operations and construct the isomorphism with formal power series. |
 | `M055/A.xVIII.1.18/annihilator/nakayama` | Preserve the supplied equality as conditional, prove both inclusions and both corollaries, and trace VIII.4.20 and VI.3.7 separately. |
 | `M055/A.xVIII.1.20/endomorphisms/numerators` | Prove well-definedness in both directions, both returns and both operations. |
-| `M055/A.xVIII.1.21/product/reductions` | Construct all compatible maps, verify the restrictions and prove the full product property before invoking 1.20. |
+| `M055/A.xVIII.1.21/product/reductions` | Start from the maps of the first bullet. Verify the restrictions and prove the full product property before invoking 1.20. |
 | `M055/A.p506-509/survey/source` | Read the five passage blocks 506–509, 510–513, 514–517, 518–521 and 522 with separate keys. VIII.1.1–16 and 22–24 retain their exercise starts. Keep 1.19’s continuation on 522 and 1.24’s on 523 under their original starts. |
 
 ## Replay

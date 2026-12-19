@@ -36,6 +36,7 @@ import Arche.Lessons.Category.SetQuotients
 import Arche.Lessons.Category.SlipSquare
 import Arche.Lessons.Category.SubobjectMeets
 import Arche.Lessons.Category.Thin
+import Arche.Lessons.Category.UndoNatural
 import Arche.Lessons.Category.Yoneda
 import Arche.Lessons.Cosets.CentreAndCentralisers
 import Arche.Lessons.Cosets.ClassSize
@@ -80,6 +81,7 @@ import Arche.Lessons.Foundations.SubgroupMeets
 import Arche.Lessons.Foundations.Subgroups
 import Arche.Lessons.Foundations.SubgroupsOfCyclic
 import Arche.Lessons.Free.Mirror
+import Arche.Lessons.Free.SchreierLemma
 import Arche.Lessons.Free.WordCounts
 import Arche.Lessons.Homomorphisms.AutOfCyclic
 import Arche.Lessons.Homomorphisms.Automorphisms
@@ -204,6 +206,7 @@ import Arche.Lessons.Rings.WittConclusion
 import Arche.Lessons.Rings.WittConventions
 import Arche.Lessons.Rings.WittSixtyFour
 import Arche.Lessons.Rings.Residues
+import Arche.Lessons.Rings.ResiduesCombine
 import Arche.Lessons.Sections
 import Arche.Lessons.Carry
 import Arche.Lessons.Factors

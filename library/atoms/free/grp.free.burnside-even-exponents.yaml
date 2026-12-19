@@ -12,13 +12,13 @@ body: |-
 
   *Why the consequence follows.* Write $n = 2^k d$ with $d$ odd, and let $n \ge 8000$. If $k \ge 4$, this is part 2. If $k \le 3$, then $d \ge 8000 / 8 = 1000 > 665$. So $B(m, d)$ is infinite by [[grp.free.burnside-odd-exponents]], and it is a quotient of $B(m, n)$.
 
-  *The condition in Ivanov's theorem.* It is a bound on $n$. The number $2^{48}$ need not divide $n$. Ivanov's detailed paper of 1994 treats directly the exponents $n \ge 2^{48}$ that are odd or divisible by $2^9$. The other even ones follow from an odd divisor: if $n = 2^k d$ with $d$ odd and $k \le 8$, then $d \ge 2^{48} / 2^8 = 2^{40}$.
+  *The condition in Ivanov's theorem.* It is a bound on $n$. The number $2^{48}$ need not divide $n$. Ivanov's detailed paper of 1994 treats directly the exponents $n \ge 2^{48}$ that are odd or divisible by $2^9$. The other even ones follow from an odd divisor: if $n = 2^k d$ with $d$ odd and $k \le 8$, then $d \ge 2^{48} / 2^8 = 2^{40} > 665$, so the theorem on odd exponents applies.
 
-  Powers of two are the exponents that the theorem on odd exponents cannot reach at all, since they have no odd divisor other than $1$. Part 2 covers $2^{13} = 8192$ and all higher powers of two.
+  The theorem on odd exponents reaches an even $n$ only if $n$ has an odd divisor $d \ge 665$. So it says nothing about the powers of two, or about numbers such as $3 \cdot 2^k$. Part 2 covers $2^{13} = 8192$ and all higher powers of two.
 
   *Sources read.* S. V. Ivanov, *On the Burnside problem on periodic groups*, Bull. Amer. Math. Soc. 27 (1992), 257–260, [arXiv:math/9210221](https://arxiv.org/abs/math/9210221), Theorem A, for part 1. The [abstract](https://www.mathnet.ru/eng/im77) of I. G. Lysenok, *Infinite Burnside groups of even exponent*, Izv. Math. 60 (1996), 453–654, for part 2 and for the conclusion for even $n \ge 8000$. J. P. McCammond, *The Burnside groups and small cancellation theory*, [arXiv:math/9809177](https://arxiv.org/abs/math/9809177), for part 2 and for the condition on $2^9$ in S. V. Ivanov, *The free Burnside groups of sufficiently large exponents*, Internat. J. Algebra Comput. 4 (1994), 1–308. A. Atkarskaya, E. Rips and K. Tent, *The Burnside problem for odd exponents*, [arXiv:2303.15997](https://arxiv.org/abs/2303.15997), version 5, for the conclusion for all $n \ge 8000$. The full papers of Ivanov (1994) and Lysenok (1996) were not consulted.
 source:
-  path: library/index/RG/chapter-6.json
+  path: library/evidence/roman-index-groups.md
 references:
 - grp.free.burnside-odd-exponents
 requires:

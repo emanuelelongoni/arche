@@ -1,0 +1,37 @@
+id: x.cat.terminal.product-with-an-end
+kind: problem
+cluster: cat-terminal
+status: draft
+body: |-
+  Let $1$ be a terminal object of a category $C$, and write $!$ for every arrow into it.
+
+  (a) Show that $X$, with two suitable arrows, is a product of $1$ and $X$, and also of $X$ and $1$. So these products always exist.
+
+  (b) Let $(P, q, \pi)$ be any product of $1$ and $X$. Show that $\pi \colon P \to X$ is an isomorphism, and give its inverse. Conclude that $1 \times X \cong X \cong X \times 1$.
+
+  (c) Now let $0$ be an initial object. Find a category in which the products $0 \times X$ and $X \times 0$ exist for every $X$ and are not always isomorphic to $0$.
+
+  (d) Let $\vec x \colon 1 \to X$ be an arrow, let $\pi \colon 1 \times X \to X$ be the second projection of a product, and let a product $X \times X$ be given. Show that $(\vec x \times 1_X) \circ \pi^{-1} \circ \vec x = \langle \vec x, \vec x \rangle$.
+source:
+  path: library/evidence/smith-points.md
+references: []
+task:
+  level: 2
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #495.'
+requires:
+- atom: cat.cancel.initial
+  capability: read
+  reason: One factor is a terminal or an initial object.
+- atom: cat.products.binary
+  capability: read
+  reason: The statement is about products with their projections.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Parts (b) and (c) ask for isomorphisms.
+- atom: cat.pairing.times
+  capability: read
+  reason: Part (d) uses the componentwise arrow.

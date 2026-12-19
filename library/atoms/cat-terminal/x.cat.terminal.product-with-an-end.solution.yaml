@@ -1,0 +1,60 @@
+id: x.cat.terminal.product-with-an-end.solution
+kind: solution
+cluster: cat-terminal
+status: draft
+body: |-
+  *Part (a).* Take the arrows $! \colon X \to 1$ and $1_X \colon X \to X$. Given $a \colon S \to 1$ and $b \colon S \to X$, an arrow $u \colon S \to X$ with $1_X \circ u = b$ must be $b$. And $! \circ b = a$ holds, since there is only one arrow $S \to 1$. For $X$ and $1$ take $1_X$ first and $!$ second.
+
+  *Part (b).* Let $v \colon X \to P$ be the arrow with $q \circ v = !$ and $\pi \circ v = 1_X$. It remains to show that $v \circ \pi = 1_P$. Both sides are arrows $P \to P$. After $\pi$ they agree: $\pi \circ v \circ \pi = 1_X \circ \pi = \pi$. After $q$ they agree, because both composites go to $1$. An arrow into a product is fixed by its two projections, so $v \circ \pi = 1_P$. Hence $\pi$ is an isomorphism with inverse $v = \langle !, 1_X \rangle$, and $P \cong X$. For a product of $X$ and $1$ exchange the factors.
+
+  *Part (c).* Look for a category in which the initial object is terminal too. In groups the group $0$ with one element is both ([[cat.terminal.trivial-group]]), and direct products exist for all pairs of groups. By part (b) and its mirror, $0 \times X \cong X \cong X \times 0$ for every group $X$. For $X = \mathbb{Z}/2$ this is not isomorphic to $0$, because it has two elements.
+
+  *Part (d).* By part (b), $\pi^{-1} = \langle !, 1_X \rangle$. So $\pi^{-1} \circ \vec x = \langle ! \circ \vec x, \vec x \rangle = \langle 1_1, \vec x \rangle$, since the identity is the only arrow $1 \to 1$. Then
+  $$(\vec x \times 1_X) \circ \langle 1_1, \vec x \rangle = \langle \vec x \circ 1_1, 1_X \circ \vec x \rangle = \langle \vec x, \vec x \rangle .$$
+  The two rules used here are [[cat.pairing.precompose]] and [[cat.pairing.times-after-pair]]. $\blacksquare$
+
+  The general statements are [[cat.terminal.product-with-terminal]], [[cat.terminal.zero-times]] and [[cat.terminal.point-twice]].
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.pairing.precompose
+- cat.pairing.times-after-pair
+- cat.terminal.point-twice
+- cat.terminal.product-with-terminal
+- cat.terminal.trivial-group
+- cat.terminal.zero-times
+solves: x.cat.terminal.product-with-an-end
+annotations:
+  provenance:
+  - 'Written by Archē for #495.'
+requires:
+- atom: cat.cancel.initial
+  capability: apply
+  reason: Two arrows with the same source into a terminal object are equal.
+- atom: cat.products.binary
+  capability: apply
+  reason: Use existence and uniqueness of the arrow with two given components.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Check both equations of an inverse.
+- atom: cat.terminal.trivial-group
+  capability: apply
+  reason: A group with one element is initial and terminal.
+- atom: grp.products.product-universal-property
+  capability: apply
+  reason: Direct products are products in the category of groups.
+- atom: cat.pairing.precompose
+  capability: apply
+  reason: Move an arrow inside a pairing.
+- atom: cat.pairing.times-after-pair
+  capability: apply
+  reason: Move a componentwise arrow inside a pairing.
+steps:
+- id: exists
+  output: X with ! and the identity is a product.
+- id: iso
+  output: ⟨!, 1⟩ is the inverse of π.
+- id: groups
+  output: In groups 0 × X ≅ X.
+- id: point
+  output: The composite is ⟨x, x⟩.

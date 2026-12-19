@@ -1,0 +1,47 @@
+id: cat.terminal.product-with-terminal.proof
+kind: proof
+cluster: cat-terminal
+status: draft
+body: |-
+  *Idea.* A request for an arrow into a product of $1$ and $X$ consists of an arrow to $1$ and an arrow to $X$. The first is always the same and says nothing, so only the arrow to $X$ remains.
+
+  *Step 1: $X$ is a product of $1$ and $X$.* Let $a \colon S \to 1$ and $b \colon S \to X$. We look for the arrows $u \colon S \to X$ with $! \circ u = a$ and $1_X \circ u = b$. The second equation says $u = b$. The first then holds, because $! \circ b$ and $a$ are both arrows $S \to 1$. So there is exactly one such $u$, namely $b$.
+
+  *Step 2: one side of the inverse.* Let $(P, q, \pi)$ be a product of $1$ and $X$, and let $v = \langle !, 1_X \rangle \colon X \to P$. By the definition of $v$, $\pi \circ v = 1_X$.
+
+  *Step 3: the other side.* This is the decisive step. Compare the arrow $v \circ \pi \colon P \to P$ with $1_P$, one projection at a time:
+  $$\pi \circ (v \circ \pi) = 1_X \circ \pi = \pi = \pi \circ 1_P, \qquad q \circ (v \circ \pi) = q = q \circ 1_P .$$
+  The second equation holds because all its sides are arrows $P \to 1$. Both $v \circ \pi$ and $1_P$ are arrows into the product $P$ with projections $q$ and $\pi$, and there is only one. So $v \circ \pi = 1_P$.
+
+  *Step 4: the mirror case.* Exchange the two factors throughout. In step 1 the request is $a \colon S \to X$ and $b \colon S \to 1$, and the only answer is $a$. In steps 2 and 3 take $v = \langle 1_X, ! \rangle$. The calculation is the same. $\blacksquare$
+
+  *Where the hypotheses enter.* That $1$ is terminal is used twice: for the first equation in step 1, and for the second equation in step 3. That $P$ is a product gives $v$ in step 2 and uniqueness in step 3.
+source:
+  path: library/evidence/smith-points.md
+references: []
+proves: cat.terminal.product-with-terminal
+annotations:
+  provenance:
+  - 'Written by Archē for #495.'
+requires:
+- atom: cat.cancel.initial
+  capability: apply
+  reason: Two arrows with the same source into a terminal object are equal.
+- atom: cat.products.binary
+  capability: apply
+  reason: Use existence and uniqueness of the arrow with two given components.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites and remove identity arrows.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Check both equations of an inverse.
+steps:
+- id: product
+  output: 'The only answer to a : S → 1 and b : S → X is b.'
+- id: right
+  output: π ∘ ⟨!, 1⟩ = 1 on X.
+- id: left
+  output: ⟨!, 1⟩ ∘ π has the projections of the identity of P.
+- id: mirror
+  output: The same argument with the factors exchanged.

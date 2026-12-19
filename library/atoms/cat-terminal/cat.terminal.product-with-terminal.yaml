@@ -1,0 +1,33 @@
+id: cat.terminal.product-with-terminal
+kind: statement
+cluster: cat-terminal
+status: draft
+body: |-
+  **Theorem (a terminal factor can be dropped).** Let $1$ be a terminal object of a category, let $X$ be any object, and let $! \colon X \to 1$ be the only arrow.
+
+  1. The object $X$ with the arrows $!$ and $1_X$ is a product of $1$ and $X$. The object $X$ with the arrows $1_X$ and $!$ is a product of $X$ and $1$. So these products always exist.
+  2. Let $P$ with $q \colon P \to 1$ and $\pi \colon P \to X$ be *any* product of $1$ and $X$. Then the projection $\pi$ is an isomorphism, and its inverse is $\langle !, 1_X \rangle$. In the same way, for any product of $X$ and $1$ the projection to $X$ is an isomorphism, with inverse $\langle 1_X, ! \rangle$.
+
+  So $1 \times X \cong X \cong X \times 1$, whichever products are chosen.
+
+  *In sets.* Take $1 = \lbrace \ast \rbrace$ and ordered pairs. Then $\pi(\ast, x) = x$, and the inverse sends $x$ to $(\ast, x)$. The first entry carries no information.
+source:
+  path: library/evidence/smith-points.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #495.'
+requires:
+- atom: cat.cancel.initial
+  capability: read
+  reason: One factor is a terminal or an initial object.
+- atom: cat.products.binary
+  capability: read
+  reason: The statement is about products with their projections.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Clause 2 says that a projection is an isomorphism.
+relations:
+- relation: generalises
+  target: grp.products.product-commutative-associative
+  reason: Its part 3 is the isomorphism G → G × 1 for groups.

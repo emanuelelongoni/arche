@@ -1,0 +1,28 @@
+id: cat.terminal.times-identity-faithful
+kind: refuted-claim
+cluster: cat-terminal
+status: draft
+body: |-
+  **False: "let $f, g \colon X \to X'$ be arrows and let products $X \times Y$ and $X' \times Y$ be given. If $f \times 1_Y = g \times 1_Y$, then $f = g$."**
+
+  *Why it is tempting.* The arrow $f \times 1_Y$ acts as $f$ on the first component and leaves the second alone. So it seems to contain all of $f$.
+
+  *What is missing.* From $f \times 1_Y = g \times 1_Y$ we get $f \circ p_1 = g \circ p_1$, by composing with the first projection of $X' \times Y$. To go on to $f = g$ we would have to cancel $p_1 \colon X \times Y \to X$. This needs $p_1$ to be epic, and it need not be ([[cat.terminal.projections-epic]]). If it is, the claim holds.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.terminal.projections-epic
+annotations:
+  provenance:
+  - 'Written by Archē for #495.'
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: The statement is about products with their projections.
+- atom: cat.pairing.times
+  capability: read
+  reason: The claim is about the componentwise arrow f × 1.
+relations:
+- relation: same-idea-as
+  target: cat.terminal.projections-epic
+  reason: Both fail because an empty factor hides the other one.

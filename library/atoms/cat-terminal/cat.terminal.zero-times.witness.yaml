@@ -1,0 +1,41 @@
+id: cat.terminal.zero-times.witness
+kind: witness
+cluster: cat-terminal
+status: draft
+body: |-
+  Take the category of groups and the group $X = \mathbb{Z}/2$ with two elements. Let $0$ be a group with one element.
+
+  *Step 1: $0$ is initial, and also terminal.* This is [[cat.terminal.trivial-group]].
+
+  *Step 2: the products.* The direct products $0 \times X$ and $X \times 0$ are products in this category ([[grp.products.product-universal-property]]). Since $0$ is terminal, the projections $0 \times X \to X$ and $X \times 0 \to X$ are isomorphisms ([[cat.terminal.product-with-terminal]]).
+
+  *Step 3: not isomorphic to $0$.* An isomorphism $0 \times X \cong 0$ would give $X \cong 0$. But isomorphic groups have the same number of elements, and $X$ has two. The same holds for $X \times 0$. $\blacksquare$
+
+  *What the example shows.* Only step 3 uses something about $X$, namely that it is not isomorphic to $0$. So in every category with a null object $0$, the product $0 \times X$ is isomorphic to $0$ only if $X$ is.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.terminal.product-with-terminal
+- cat.terminal.trivial-group
+- grp.products.product-universal-property
+refutes: cat.terminal.zero-times
+annotations:
+  provenance:
+  - 'Written by Archē for #495.'
+requires:
+- atom: cat.terminal.trivial-group
+  capability: apply
+  reason: A group with one element is initial and terminal.
+- atom: grp.products.product-universal-property
+  capability: apply
+  reason: The direct product is a product in the category of groups.
+- atom: cat.terminal.product-with-terminal
+  capability: apply
+  reason: A terminal factor can be dropped.
+steps:
+- id: 'null'
+  output: 0 is both initial and terminal.
+- id: drop
+  output: 0 × X ≅ X ≅ X × 0.
+- id: size
+  output: X has two elements and 0 has one.

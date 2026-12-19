@@ -1,0 +1,32 @@
+id: cat.terminal.times-identity-faithful.witness
+kind: witness
+cluster: cat-terminal
+status: draft
+body: |-
+  Take the category of sets with $X = \lbrace \ast \rbrace$, $X' = \lbrace 0, 1 \rbrace$ and $Y = \varnothing$. Let $f(\ast) = 0$ and $g(\ast) = 1$, so $f \ne g$.
+
+  Both products $X \times \varnothing$ and $X' \times \varnothing$ are the empty set, because no pair can have a second entry. They are products in the category of sets ([[cat.internal.pair]]). So $f \times 1_\varnothing$ and $g \times 1_\varnothing$ are both functions $\varnothing \to \varnothing$. There is only one ([[cat.cancel.empty]]), so $f \times 1_\varnothing = g \times 1_\varnothing$. $\blacksquare$
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.cancel.empty
+- cat.internal.pair
+refutes: cat.terminal.times-identity-faithful
+annotations:
+  provenance:
+  - 'Written by Archē for #495.'
+requires:
+- atom: cat.internal.pair
+  capability: apply
+  reason: Sets of pairs are products also when one factor is empty.
+- atom: cat.cancel.empty
+  capability: apply
+  reason: There is only one function from the empty set to itself.
+- atom: cat.pairing.times
+  capability: apply
+  reason: The componentwise arrows go from X × ∅ to X′ × ∅.
+steps:
+- id: empty
+  output: Both products are empty.
+- id: equal
+  output: The two componentwise arrows are the only function ∅ → ∅.

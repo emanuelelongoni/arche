@@ -1,0 +1,47 @@
+id: cat.terminal.point-twice.proof
+kind: proof
+cluster: cat-terminal
+status: draft
+body: |-
+  *Idea.* Work from the right. First $\pi^{-1} \circ \vec x$ is written as a pairing, and then $\vec x \times 1_X$ moves inside this pairing.
+
+  *Step 1: the inverse as a pairing.* By [[cat.terminal.product-with-terminal]], $\pi$ is an isomorphism and $\pi^{-1} = \langle !, 1_X \rangle$, with $! \colon X \to 1$.
+
+  *Step 2: the point moves inside.* By [[cat.pairing.precompose]],
+  $$\pi^{-1} \circ \vec x = \langle ! \circ \vec x,\ 1_X \circ \vec x \rangle = \langle 1_1, \vec x \rangle .$$
+  Here $! \circ \vec x$ is an arrow $1 \to 1$. There is only one such arrow, the identity $1_1$. This is where the first component becomes trivial.
+
+  *Step 3: the componentwise arrow moves inside.* By [[cat.pairing.times-after-pair]],
+  $$(\vec x \times 1_X) \circ \langle 1_1, \vec x \rangle = \langle \vec x \circ 1_1,\ 1_X \circ \vec x \rangle = \langle \vec x, \vec x \rangle . \qquad \blacksquare$$
+
+  *Where the hypotheses enter.* That $1$ is terminal is used for the inverse in step 1 and for $! \circ \vec x = 1_1$ in step 2. Step 3 holds for all pairings.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.pairing.precompose
+- cat.pairing.times-after-pair
+- cat.terminal.product-with-terminal
+proves: cat.terminal.point-twice
+annotations:
+  provenance:
+  - 'Written by Archē for #495.'
+requires:
+- atom: cat.cancel.initial
+  capability: apply
+  reason: Two arrows with the same source into a terminal object are equal.
+- atom: cat.terminal.product-with-terminal
+  capability: apply
+  reason: The inverse of the projection is ⟨!, 1⟩.
+- atom: cat.pairing.precompose
+  capability: apply
+  reason: Move x inside the pairing.
+- atom: cat.pairing.times-after-pair
+  capability: apply
+  reason: Move x × 1 inside the pairing.
+steps:
+- id: inverse
+  output: π⁻¹ = ⟨!, 1⟩.
+- id: point
+  output: π⁻¹ ∘ x = ⟨1, x⟩.
+- id: componentwise
+  output: The whole composite is ⟨x, x⟩.

@@ -9,11 +9,13 @@ import Arche.Lessons.Category.Adjoint
 import Arche.Lessons.Category.AdjunctionDefinitions
 import Arche.Lessons.Category.Bidual
 import Arche.Lessons.Category.Biproduct
+import Arche.Lessons.Category.BuildCategories
 import Arche.Lessons.Category.Cancellation
 import Arche.Lessons.Category.CharacteristicEqualiser
 import Arche.Lessons.Category.CofinalStages
 import Arche.Lessons.Category.ComposedArrows
 import Arche.Lessons.Category.ConcreteCategories
+import Arche.Lessons.Category.CommutingDrawings
 import Arche.Lessons.Category.ContravariantHom
 import Arche.Lessons.Category.Cues
 import Arche.Lessons.Category.Evaluation
@@ -23,6 +25,7 @@ import Arche.Lessons.Category.Ferry
 import Arche.Lessons.Category.Forget
 import Arche.Lessons.Category.Forks
 import Arche.Lessons.Category.GroupObjects
+import Arche.Lessons.Category.GroupEpis
 import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.HomotopicCohomology
 import Arche.Lessons.Category.InternalGroups
@@ -30,6 +33,7 @@ import Arche.Lessons.Category.JointlyMonic
 import Arche.Lessons.Category.MultigraphCategory
 import Arche.Lessons.Category.NaturalNumbersObject
 import Arche.Lessons.Category.OneObject
+import Arche.Lessons.Category.OneObjectMonoids
 import Arche.Lessons.Category.OppositeLaws
 import Arche.Lessons.Category.PairCodes
 import Arche.Lessons.Category.PairingSchemes

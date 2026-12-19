@@ -87,11 +87,16 @@
         93
       ],
       "about": "The inclusion of the natural numbers in the integers is monic and epic among monoids, but no isomorphism.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Not held. Missing: a monoid homomorphism from the integers is fixed by its values on the natural numbers, and the failure of surjectivity. Closest: `cat.cancel.balance`.",
+      "status": "exact",
+      "atoms": [
+        "cat.group.nat-int"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.group.nat-int.proof"
+        ],
+        "note": "The book cancels at −1 and then goes down step by step. We use the same cancellation at every −n at once."
       },
       "question": {
         "state": "none"
@@ -478,16 +483,17 @@
         98
       ],
       "about": "A group is a one-object category in which every arrow has an inverse.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.group.invertible",
         "cat.group.one-object"
       ],
-      "gap": "The passage from a group to such a category is held. Missing: the converse, that such a category gives a group.",
       "proof": {
         "compare": "same",
         "atoms": [
           "cat.group.one-object.proof"
-        ]
+        ],
+        "note": "The printed sentence derives inverse arrows from inverse elements. The converse is not argued in print and is in cat.group.invertible.proof."
       }
     },
     {

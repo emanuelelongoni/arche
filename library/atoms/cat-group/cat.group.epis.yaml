@@ -1,0 +1,42 @@
+id: cat.group.epis
+kind: statement
+cluster: cat-group
+status: draft
+body: |-
+  **Theorem (epic homomorphisms of groups are surjective).** Let $f : G \to H$ be a homomorphism of groups. The groups may be infinite and need not be commutative. The following are equivalent:
+
+  1. $f$ is epic in the category of groups: for all homomorphisms $g, h$ from $H$ to one group, $g \circ f = h \circ f$ implies $g = h$.
+  2. $f$ is surjective.
+
+  More precisely, suppose that $K = f(G)$ is not all of $H$. Let $X$ be the set of left cosets of $K$ in $H$ together with one further point. Then there are two different homomorphisms $\lambda, \mu : H \to \mathrm{Sym}(X)$ with $\lambda \circ f = \mu \circ f$.
+
+  If $H$ is finite, so are $X$ and $\mathrm{Sym}(X)$. So the equivalence also holds in the category of finite groups.
+
+  *Why the argument for sets is not enough.* For sets one compares two functions that agree on the image and differ outside it ([[cat.cancel.surjective]]), but here both functions have to be homomorphisms, and functions chosen in this way need not be.
+source:
+  path: library/evidence/smith-build.md
+references:
+- cat.cancel.surjective
+annotations:
+  provenance:
+  - 'Written by Archē for #480.'
+requires:
+- atom: cat.cancel.epi
+  capability: read
+  reason: Epic means that the arrow can be cancelled on the right.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrows are homomorphisms, and K is the image of f.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The set X is made of left cosets and one further point.
+relations:
+- relation: illuminates
+  target: grp.homs.kinds-of-homomorphism
+  reason: It explains why surjective homomorphisms are called epimorphisms there.
+- relation: same-idea-as
+  target: cat.cancel.surjective
+  reason: The same theorem for sets, where any two functions may be compared.
+- relation: contrasts-with
+  target: cat.group.nat-int
+  reason: Among monoids an epic arrow need not be surjective.

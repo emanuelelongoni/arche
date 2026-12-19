@@ -1,0 +1,73 @@
+id: cat.diagrams.polygons.proof
+kind: proof
+cluster: cat-diagrams
+status: draft
+body: |-
+  *Idea.* A path that enters the new route can only follow it to $Y$ or stop on the way, because the new nodes have no other exits. So we can send it along the old path $p$ instead. This turns questions about $D'$ into questions about $D$.
+
+  *Step 1: push a path back into $D$.* Move every new node forward to $Y$. Replace the first edge of $r$ by the path $p$, leave out the other edges of $r$, and keep the edges of $D$. This turns a directed path $s$ of $D'$ from $Z$ to $W$ into a path $s'$ of $D$. It starts at $Z$, or at $Y$ if $Z$ is new, and ends at $W$, or at $Y$ if $W$ is new. A path without edges stays without edges. For a new node $Z$ let $\rho_Z$ be the composite of the rest of $r$, from $Z$ to $Y$. For a node $Z$ of $D$ let $\rho_Z$ be the identity arrow. Write $c(s)$ for the composite of $s$. Then
+  $$\rho_W \circ c(s) = c(s') \circ \rho_Z.$$
+  It is enough to see this for a path with one edge, since the equations for several edges can be put one after the other. For an edge of $D$ both sides are its label. For the first edge of $r$ the left side is the composite of $r$ and the right side is that of $p$, and these are equal. For any other edge of $r$, from $Z$ to $W$, nothing is left of $s$ in $s'$, and the equation says that the label followed by the rest of $r$ from $W$ is the rest of $r$ from $Z$.
+
+  *Step 2: no directed cycle.* Suppose that $D'$ has a directed cycle. Push it back as in step 1. The result is a path of $D$ from a node to itself, so by (a) it has no edges. Hence the cycle contains no edge of $D$. It does not contain the first edge of $r$ either, because $p$ has at least one edge, as $X \ne Y$. So it consists of other edges of $r$. Each of these leads further along $r$, and they cannot lead back. So there is no directed cycle, and $D'$ satisfies (a).
+
+  *Step 3: equal composites, with the end in $D$.* This is the decisive step. Let $s$ and $t$ be paths of $D'$ from $Z$ to $W$, where $W$ is a node of $D$ and $Z$ may be new. Then $\rho_W$ is an identity arrow, and step 1 gives
+  $$c(s) = c(s') \circ \rho_Z, \qquad c(t) = c(t') \circ \rho_Z.$$
+  The paths $s'$ and $t'$ of $D$ have the same start and the same end. So $c(s') = c(t')$ by (b), and $c(s) = c(t)$.
+
+  *Step 4: equal composites, with a new node as end.* Let $s$ and $t$ be paths of $D'$ from $Z$ to a new node $W$. If one of them has no edges, then $Z = W$, and by step 2 the other has none either. Otherwise both end with the only edge into $W$, which comes from the node before $W$ on $r$. Take this edge off both paths. If the two shorter paths have equal composites, so have $s$ and $t$. Go on in this way, back along $r$. After finitely many edges both paths have no edges left, or their end is $X$. In the second case step 3 applies. So $D'$ satisfies (b).
+
+  *Step 5: the consequence.* A single directed path through different nodes satisfies (a), and between two of its nodes there is at most one path, so it satisfies (b). Each added route keeps both properties. At the end (b) holds for the whole drawing. It compares more paths than our convention does, so the drawing commutes. Two parallel edges are two such paths, so their labels are equal. $\blacksquare$
+
+  *Where the hypotheses enter.* That $p$ runs from $X$ to $Y$ in the same direction as $r$ is used in step 1. Without it there is nothing to replace the first edge of $r$ by. That the new polygon commutes is used in step 1 too, for the first edge of $r$. Property (a) and $X \ne Y$ are used in step 2, and step 4 needs its result. The plane is not mentioned anywhere.
+source:
+  path: library/evidence/smith-build.md
+proves: cat.diagrams.polygons
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #484.'
+requires:
+- atom: cat.diagrams.drawing
+  capability: apply
+  reason: Follow directed paths and compare their composites.
+- atom: cat.diagrams.commute
+  capability: apply
+  reason: Conclude that the finished drawing commutes.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Replace part of a composite by an equal arrow.
+relations:
+- relation: same-idea-as
+  target: cat.diagrams.pasting.proof
+  reason: Both replace one side of a commuting polygon by the other inside a longer path.
+steps:
+- id: push-back
+  output: A path of D' can be sent along p instead of r, and its composite changes only by the rest of r at
+    its two ends.
+- id: no-cycle
+  output: The larger drawing has no directed cycle.
+  after:
+  - push-back
+- id: old-ends
+  output: Parallel paths that end at an old node have equal composites.
+  after:
+  - push-back
+- id: new-ends
+  output: Parallel paths that end at a new node have equal composites.
+  after:
+  - no-cycle
+  - old-ends
+- id: build
+  output: Starting with one path, every stage has both properties, so the last drawing commutes.
+  after:
+  - no-cycle
+  - new-ends
+lean:
+  path: lean/Arche/Lessons/Category/CommutingDrawings.lean
+  declaration: Arche.Lessons.Category.CommutingDrawings.polygons
+  scope: The theorem for any drawing D and any route with n new nodes and n + 1 edges, n = 0 included, and
+    the consequence for every drawing that is built from a single path with finitely many routes (Built). push
+    and push_composite are step 1, noCycle is step 2, oldEnd step 3 and routeEnd step 4. lineNoCycle and lineUnique
+    are the single path in step 5. Equality of parallel edges is included. The remarks on how to use the theorem
+    are not certified here. The two squares are certified in pasting.

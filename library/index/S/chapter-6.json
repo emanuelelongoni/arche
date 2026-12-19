@@ -36,11 +36,10 @@
         71
       ],
       "about": "A diagram in a category is the collection of objects and arrows so represented.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.square.paths"
-      ],
-      "gap": "The drawing and what it represents are not separated in the atom."
+        "cat.diagrams.drawing"
+      ]
     },
     {
       "id": "S.d20",
@@ -52,13 +51,19 @@
       "about": "A diagram commutes when all directed paths between two given nodes have the same composite.",
       "status": "exact",
       "atoms": [
-        "cat.square.paths"
+        "cat.square.paths",
+        "cat.diagrams.commute"
       ],
       "print": {
         "where": "claim",
         "fault": "edge-case",
-        "note": "With loops allowed (Definition 18 allows them) the definition compares the path $f$ with $ff$, so any drawn loop must be idempotent. This needs a convention for loops."
+        "note": "With loops allowed (Definition 18 allows them) the definition compares the path $f$ with $ff$, so any drawn loop must be idempotent. This needs a convention for loops.",
+        "corrected": [
+          "cat.diagrams.commute",
+          "cat.diagrams.loops"
+        ]
       },
+      "note": "cat.square.paths reports the printed definition. cat.diagrams.commute is our convention and differs from it on directed cycles and parallel edges.",
       "record": "S.p071-074.paths"
     },
     {
@@ -69,12 +74,17 @@
         72
       ],
       "about": "Associativity pastes two commuting triangles into a larger commuting diagram.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Not stated for general arrows; only particular squares are pasted. Closest: `cat.square.commute`.",
+      "status": "exact",
+      "atoms": [
+        "cat.diagrams.pasting"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.diagrams.pasting.proof"
+        ]
+      },
+      "note": "Part 1."
     },
     {
       "id": "S.n6.2.paste-squares",
@@ -84,12 +94,17 @@
         73
       ],
       "about": "Two commuting squares with a common side form a commuting rectangle.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The pasting statement for arbitrary commuting squares is not held; it is used inside arguments only. Closest: `cat.square.commute`.",
+      "status": "exact",
+      "atoms": [
+        "cat.diagrams.pasting"
+      ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "cat.diagrams.pasting.proof"
+        ]
+      },
+      "note": "Part 2."
     },
     {
       "id": "S.n6.2.planar",
@@ -99,17 +114,25 @@
         73
       ],
       "about": "In ordinary planar cases a diagram commutes when each minimal polygon does.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "No atom states or limits this rule.",
+      "status": "exact",
+      "atoms": [
+        "cat.diagrams.polygons",
+        "cat.diagrams.planar"
+      ],
       "proof": {
         "compare": "not-printed"
       },
       "print": {
         "where": "claim",
         "fault": "incomplete",
-        "note": "Without a condition on orientations it fails. Put a node $E$ between the routes $A\\to C\\to B$ and $A\\to D\\to B$, with arrows $E\\to C$ and $E\\to D$. The face on $A,C,E,D$ has no two parallel paths, and the face on $E,C,B,D$ may commute (take $E$ empty in Set), yet the outer routes may differ. The text only says \"ordinary\" planar cases."
-      }
+        "note": "Without a condition on orientations it fails. Put a node $E$ between the routes $A\\to C\\to B$ and $A\\to D\\to B$, with arrows $E\\to C$ and $E\\to D$. The face on $A,C,E,D$ has no two parallel paths, and the face on $E,C,B,D$ may commute (take $E$ empty in Set), yet the outer routes may differ. The text only says \"ordinary\" planar cases.",
+        "corrected": [
+          "cat.diagrams.polygons",
+          "cat.diagrams.planar",
+          "cat.diagrams.planar.witness"
+        ]
+      },
+      "note": "The printed claim does not say which planar cases are ordinary. The theorem settles it when each new route is drawn outside the earlier part and directly beside an existing path, so that the added polygons are the smallest ones, by the induction the book mentions. Which drawings in the plane can be built like that is not decided."
     },
     {
       "id": "S.n6.2.identity-square",
@@ -119,9 +142,14 @@
         73
       ],
       "about": "The identity laws can be drawn as a commuting diagram of two triangles.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The diagram form of the identity laws is not held. Closest: `cat.products.arrows`."
+      "status": "exact",
+      "atoms": [
+        "cat.diagrams.pasting"
+      ],
+      "note": "Part 3.",
+      "proof": {
+        "compare": "not-printed"
+      }
     },
     {
       "id": "S.n6.2.repeated-labels",
@@ -162,13 +190,19 @@
       "about": "The revised definition does not compare two single edges, so that a fork may commute with distinct parallel arrows.",
       "status": "exact",
       "atoms": [
-        "cat.square.paths"
+        "cat.square.paths",
+        "cat.diagrams.commute"
       ],
       "print": {
         "where": "claim",
         "fault": "edge-case",
-        "note": "If the loop $1_B$ is also drawn beside a parallel pair $f,g\\colon A\\to B$, the path $f$ then $1_B$ has two edges, so the revised definition still forces $f=g$. Identity loops need a convention."
-      }
+        "note": "If the loop $1_B$ is also drawn beside a parallel pair $f,g\\colon A\\to B$, the path $f$ then $1_B$ has two edges, so the revised definition still forces $f=g$. Identity loops need a convention.",
+        "corrected": [
+          "cat.diagrams.commute",
+          "cat.diagrams.loops"
+        ]
+      },
+      "note": "Both agree for drawings without directed cycles."
     }
   ]
 }

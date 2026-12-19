@@ -78,11 +78,11 @@
         57
       ],
       "about": "The objects and arrows alone need not settle which parallel arrow is the composite; composition is part of the data.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.square.twice"
+        "cat.group.composition-is-data.witness",
+        "cat.group.composition-is-data"
       ],
-      "gap": "No example has two categories with the same objects and arrows but different composition.",
       "proof": {
         "compare": "not-printed"
       },
@@ -217,9 +217,13 @@
         60
       ],
       "about": "Monoids and monoid homomorphisms form a category.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The category Mon is not described. Missing: composites and identities of monoid homomorphisms are monoid homomorphisms. Closest: `grp.homs.eg-other-structures`, `cat.arrows.composite`."
+      "status": "exact",
+      "atoms": [
+        "cat.group.monoids"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
     },
     {
       "id": "S.d16",
@@ -266,20 +270,21 @@
         61
       ],
       "about": "A monoid becomes a category with one object whose arrows are its elements.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.group.monoid",
         "cat.group.one-object"
       ],
-      "gap": "Stated and proved for groups only; the atom leaves the monoid case open. lean/Arche/Lessons/Category/OneObject.lean proves it for any monoid, so only the atom is missing.",
       "proof": {
-        "compare": "same",
-        "atoms": [
-          "cat.group.one-object.proof"
-        ]
+        "compare": "not-printed"
       },
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.group.one-object"
+        ]
       },
+      "note": "Part 1. The book leaves the axioms to the reader.",
       "record": "S.p060-063.one-object"
     },
     {
@@ -290,9 +295,14 @@
         61
       ],
       "about": "Conversely, the arrows of a one-object category form a monoid.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The converse construction is not held, even for categories in which every arrow is invertible. Closest: `cat.group.one-object`."
+      "status": "exact",
+      "atoms": [
+        "cat.group.monoid"
+      ],
+      "note": "Part 2, with the round trips in part 3.",
+      "proof": {
+        "compare": "not-printed"
+      }
     },
     {
       "id": "S.n5.4.other-order",
@@ -302,11 +312,15 @@
         61
       ],
       "about": "One could also define composition in the one-object category with the factors reversed.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.group.monoid",
         "cat.square.opposite"
       ],
-      "gap": "The opposite category is held; that a monoid gives two one-object categories in this way is not said."
+      "note": "Part 4.",
+      "proof": {
+        "compare": "not-printed"
+      }
     },
     {
       "id": "S.c4.1",
@@ -375,11 +389,14 @@
         62
       ],
       "about": "The category with one object and one arrow is unique up to the choice of what those are.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.group.one-arrow",
         "cat.size.discrete"
       ],
-      "gap": "Any two such categories are isomorphic in one way: not stated."
+      "proof": {
+        "compare": "not-printed"
+      }
     },
     {
       "id": "S.c6",

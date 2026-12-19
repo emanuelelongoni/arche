@@ -1,0 +1,26 @@
+id: cat.build.product
+kind: statement
+cluster: cat-build
+status: draft
+body: |-
+  **Definition and proposition (the product of two categories).** Let $\mathcal{C}$ and $\mathcal{D}$ be categories. The *product category* $\mathcal{C} \times \mathcal{D}$ has
+
+  - as objects the pairs $(C, D)$ of an object $C$ of $\mathcal{C}$ and an object $D$ of $\mathcal{D}$;
+  - as arrows from $(C, D)$ to $(C', D')$ the pairs $(f, g)$ of an arrow $f : C \to C'$ of $\mathcal{C}$ and an arrow $g : D \to D'$ of $\mathcal{D}$;
+  - the identities $1_{(C, D)} = (1_C, 1_D)$;
+  - the composites $(f', g') \circ (f, g) = (f' \circ f,\ g' \circ g)$.
+
+  These data form a category.
+
+  *Example.* An arrow of $\mathbf{Set} \times \mathbf{Set}$ is a pair of functions side by side, with nothing between the two sides. This category is used in [[cat.receipts.rest.witness]]. If $\mathcal{C}$ has no objects, then $\mathcal{C} \times \mathcal{D}$ has none either.
+source:
+  path: library/evidence/smith-build.md
+references:
+- cat.receipts.rest.witness
+annotations:
+  provenance:
+  - 'Written by Archē for #483.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The conclusion is that the pairs satisfy the axioms of a category.

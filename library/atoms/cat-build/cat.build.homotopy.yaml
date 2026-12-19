@@ -1,0 +1,28 @@
+id: cat.build.homotopy
+kind: statement
+cluster: cat-build
+status: draft
+body: |-
+  **Theorem (the homotopy category).** Let $\mathbf{Top}$ be the category of topological spaces and continuous maps. Write $p \simeq q$ if the continuous maps $p, q : X \to Y$ are homotopic, as in [[top.homotopy.equivalence]].
+
+  1. For all spaces $X$ and $Y$, $\simeq$ is an equivalence relation on the continuous maps from $X$ to $Y$.
+  2. If $p \simeq q$ for $p, q : X \to Y$, then $p \circ h \simeq q \circ h$ for every continuous $h : W \to X$, and $j \circ p \simeq j \circ q$ for every continuous $j : Y \to Z$.
+
+  So $\simeq$ is a congruence on $\mathbf{Top}$. The quotient category $\mathbf{Top}/{\simeq}$ is called the *homotopy category* $\mathbf{hTop}$. Its objects are the spaces, its arrows are the homotopy classes $[p]$ of continuous maps, and $[q] \circ [p] = [q \circ p]$.
+source:
+  path: library/evidence/smith-build.md
+references:
+- top.homotopy.equivalence
+annotations:
+  provenance:
+  - 'Written by Archē for #483.'
+requires:
+- atom: top.homotopy.equivalence
+  capability: read
+  reason: Homotopies and homotopic maps are defined there.
+- atom: cat.build.congruence
+  capability: read
+  reason: Parts 1 and 2 are the conditions for a congruence.
+- atom: cat.build.quotient
+  capability: read
+  reason: The homotopy category is the quotient by this congruence.

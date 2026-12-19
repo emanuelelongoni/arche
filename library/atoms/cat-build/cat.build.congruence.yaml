@@ -1,0 +1,31 @@
+id: cat.build.congruence
+kind: definition
+cluster: cat-build
+status: draft
+body: |-
+  **Definition (congruence on a category).** A *congruence* on a category $\mathcal{C}$ is an equivalence relation $\sim$ on its arrows such that
+
+  - (i) if $f \sim g$, then $f$ and $g$ have the same source and the same target;
+  - (ii) if $f \sim g$ for $f, g : A \to B$, then $f \circ h \sim g \circ h$ for every arrow $h$ into $A$, and $j \circ f \sim j \circ g$ for every arrow $j$ out of $B$.
+
+  By (i), a congruence amounts to an equivalence relation on the arrows from $A$ to $B$, for each pair of objects $A$, $B$. Condition (ii) says that these relations survive composition on either side.
+
+  *Examples.* Equality is a congruence, the smallest one. At the other extreme, the relation "same source and same target" is a congruence, the largest one. On a category with one object, read as a monoid, condition (i) says nothing and (ii) is the usual condition for a congruence on a monoid ([[cat.build.monoid-quotient]]).
+source:
+  path: library/evidence/smith-build.md
+references:
+- cat.build.monoid-quotient
+annotations:
+  provenance:
+  - 'Written by Archē for #483.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The relation is between arrows with the same ends, and composition acts on both sides.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: A congruence is first of all an equivalence relation.
+relations:
+- relation: same-idea-as
+  target: grp.order.well-defined-operation
+  reason: Condition (c) there is condition (ii) here, for a single operation defined everywhere.

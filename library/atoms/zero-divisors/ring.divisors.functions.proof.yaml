@@ -1,0 +1,43 @@
+id: ring.divisors.functions.proof
+kind: proof
+cluster: zero-divisors
+status: draft
+proves: ring.divisors.functions
+body: |-
+  *Idea.* Two functions are equal when they have the same value at every $x$. So each law for functions is checked at one $x$ at a time, and there it is a law for real numbers.
+
+  *Step 1: the laws of addition.* Let $f, g, h \in \mathcal{F}$ and $x \in \mathbb{R}$. Then
+  $$\big((f + g) + h\big)(x) = \big(f(x) + g(x)\big) + h(x) = f(x) + \big(g(x) + h(x)\big) = \big(f + (g + h)\big)(x),$$
+  and $(f + g)(x) = f(x) + g(x) = g(x) + f(x) = (g + f)(x)$. The constant function $0$ satisfies $(f + 0)(x) = f(x) + 0 = f(x)$. The function $x \mapsto -f(x)$ added to $f$ has the value $f(x) - f(x) = 0$ at $x$. So $\mathcal{F}$ is an abelian group under addition.
+
+  *Step 2: the laws of multiplication.* In the same way
+  $$\big((f g) h\big)(x) = \big(f(x) g(x)\big) h(x) = f(x) \big(g(x) h(x)\big) = \big(f (g h)\big)(x),$$
+  and $(f g)(x) = f(x) g(x) = g(x) f(x) = (g f)(x)$. Let $\mathbf{1}$ be the constant function $1$. Then $(\mathbf{1} f)(x) = 1 \cdot f(x) = f(x)$, so $\mathbf{1} f = f$, and $f\, \mathbf{1} = f$ because multiplication is commutative.
+
+  *Step 3: multiplication distributes over addition.* This is the step that ties the two operations together. At $x$,
+  $$\big(f (g + h)\big)(x) = f(x) \big(g(x) + h(x)\big) = f(x) g(x) + f(x) h(x) = (f g + f h)(x).$$
+  Commutativity gives $(g + h) f = g f + h f$. This proves part 1.
+
+  *Step 4: $\iota$ is not an identity.* If it were, then $\iota\, \mathbf{1} = \mathbf{1}$. But $(\iota\, \mathbf{1})(2) = 2 \cdot 1 = 2$, while $\mathbf{1}(2) = 1$. This proves part 2. $\blacksquare$
+
+  *Where the hypotheses enter.* The domain $\mathbb{R}$ was used only to supply the points at which values are compared, and in step 4 the point $2$. Every law came from the same law in the codomain $\mathbb{R}$. This includes commutativity of multiplication.
+source:
+  path: library/evidence/zero-divisors.md
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Steps 1 to 3 verify the laws in this definition one by one.
+steps:
+- id: additive
+  output: The functions form an abelian group under addition, with the constant 0 as zero.
+- id: multiplicative
+  output: Multiplication is associative and commutative, and the constant 1 is a two-sided identity.
+- id: distributive
+  output: Multiplication distributes over addition on both sides.
+  after:
+  - multiplicative
+- id: not-identity
+  output: The product of ι and the constant 1 has value 2 at 2, so ι is not an identity.
+  after:
+  - multiplicative

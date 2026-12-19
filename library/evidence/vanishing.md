@@ -109,6 +109,13 @@ No step transports an ideal through a tacit identification of rings.
 | [Real witness](../atoms/vanishing/geo.vanish.recovery.witness.yaml) | `lower` and `noRoot` use the order on ℝ. `realFailure` first rules out every point and obtains the whole ring by vacuity. `irreducibleInk` applies the quoted quadratic test at degree two. The principal prime criterion and radicality of primes give the stated antecedent and strict failure. |
 | [Exchange](../atoms/vanishing/geo.vanish.exchange.proof.yaml) and [field solution](../atoms/vanishing/x.geo.vanish.field.solution.yaml) | `changeInk` includes the coefficients. `roots` tests the transported polynomial. `orbit` obtains both minimal polynomials from the quoted characterisation. `Complex.conjAe` fixes ℝ by its type. `sameTests` commutes evaluation with it and reflects zero by injectivity. `orbit` computes the two values of X − i. `fieldAnswer` assembles all three parts. |
 
+The [factor theorem](../atoms/vanishing/geo.vanish.factor.yaml) was quoted when this
+page was written, and the certificates above still take it from Mathlib. A
+[proof](../atoms/vanishing/geo.vanish.factor.proof.yaml) was added for
+[#403](https://github.com/emanuelelongoni/arche/issues/403), outside the study page.
+It factors each difference Xᵏ − aᵏ, which is also the argument printed in Roman's
+*Group Theory* (unit `RG.n7.factor-theorem` of the [index](../index/RG/README.md)).
+
 ## Continuing keys
 
 Keep the nine [commissioned investigations](../../commission/inquiries.csv)

@@ -5,7 +5,7 @@ status: draft
 body: |-
   *Idea.* The step $L/K$ is normal, so an automorphism of $E$ that fixes $K$ can move elements of $L$ only within $L$. Restrict it to $L$. What restriction forgets is exactly $G_L$, so the quotient $G_K/G_L$ sits inside the abelian group $\operatorname{Gal}(L/K)$.
 
-  *Step 1: $L$ is stable.* By part 1 of [[fld.radical.step-embeds-in-roots-of-unity]], $L/K$ is normal. Let $\sigma \in G_K$ and $x \in L$, and let $m$ be the minimal polynomial of $x$ over $K$. It has the root $x$ in $L$, so it splits in $L$, and every root of $m$ in $E$ lies in $L$. Since $\sigma$ fixes the coefficients of $m$, the element $\sigma(x)$ is a root of $m$. So $\sigma(x) \in L$, and $\sigma(L) \subseteq L$. The same holds for $\sigma^{-1}$, so $L \subseteq \sigma(L)$ and hence $\sigma(L) = L$.
+  *Step 1: $L$ is stable.* By part 1 of [[fld.radical.step-embeds-in-roots-of-unity]], $L/K$ is normal. Let $\sigma \in G_K$ and $x \in L$, and let $m$ be the minimal polynomial of $x$ over $K$. It is irreducible and has the root $x$ in $L$, so it splits in $L$, and every root of $m$ in $E$ lies in $L$. Since $\sigma$ fixes the coefficients of $m$, the element $\sigma(x)$ is a root of $m$. So $\sigma(x) \in L$, and $\sigma(L) \subseteq L$. The same holds for $\sigma^{-1}$, so $L \subseteq \sigma(L)$ and hence $\sigma(L) = L$.
 
   *Step 2: restriction is a homomorphism.* By step 1, $\rho(\sigma) = \sigma|_L$ is an automorphism of $L$ that fixes every element of $K$. For $\sigma, \tau \in G_K$ and $x \in L$ we have $\tau(x) \in L$ and $(\sigma\tau)|_L(x) = \sigma|_L(\tau|_L(x))$. So $\rho(\sigma\tau) = \rho(\sigma)\rho(\tau)$.
 
@@ -31,8 +31,8 @@ requires:
   capability: apply
   reason: The minimal polynomial over K of an element of L splits in L.
 - atom: fld.choices.generator
-  capability: apply
-  reason: Use the minimal polynomial of an element and its irreducibility.
+  capability: read
+  reason: Read the minimal polynomial of an element of L or E.
 - atom: grp.homs.kernel-normal
   capability: apply
   reason: The kernel of the restriction map is a normal subgroup of the group fixing K.
@@ -41,6 +41,7 @@ requires:
   reason: Pass from restriction to an injective homomorphism on the quotient, as in part 2 of that theorem.
 annotations:
   quoted:
+  - 'The minimal polynomial of x over K is irreducible, and it divides every polynomial over K that vanishes at x. See minpoly.irreducible and minpoly.dvd.'
   - 'If E/K is normal, every automorphism over K of an intermediate field L that is normal over K extends to an automorphism of E over K. See AlgEquiv.restrictNormalHom_surjective.'
 steps:
 - id: stable
@@ -61,3 +62,13 @@ steps:
   output: If E/F is normal, automorphisms of L extend to E and the embedding is an isomorphism.
   after:
   - kernel
+lean:
+  path: lean/Arche/Lessons/RadicalStep.lean
+  declaration: Arche.RadicalStep.step_quotient
+  scope: |-
+    All four parts and the trivial step, for intermediate fields K ≤ L of an arbitrary extension E of F, every
+    n ≥ 1 with Xⁿ − 1 split over K, L = K(a) and aⁿ in K. G_K and G_L are the fixing subgroups in Gal(E/F), and
+    the map on the quotient is given with its values. It is bijective if E/F is normal, and no other part assumes
+    this. Step 1 is stable, step 2 is restrict, step 3 is restrict_ker and descend, step 4 is quotient_abelian,
+    and step 5 is normal_over_middle and restrict_surjective. The trivial step is trivial_step. The extension of
+    automorphisms in step 5 is quoted from Mathlib.

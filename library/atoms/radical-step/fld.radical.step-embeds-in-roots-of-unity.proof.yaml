@@ -27,7 +27,7 @@ body: |-
 
   *Step 7: separability.* Let $n \ne 0$ in $K$. Then $X^n - 1$ has no multiple root, so the $\omega_i$ are distinct. Since $a \ne 0$, the roots $\omega_i a$ of $X^n - c$ are distinct too. So $L$ is a splitting field of a separable polynomial, and $L/K$ is a Galois extension. $\blacksquare$
 
-  *Where the hypotheses enter.* That $K$ contains the $n$th roots of unity is used in step 1. Through step 1 it puts all the roots of $X^n - c$ in $L$, and it places $\chi(\tau)$ in $K$, where $\sigma$ fixes it. The condition $n \ne 0$ in $K$ is used only in step 7. The polynomial $X^n - c$ is not assumed to be irreducible, so $n$ need not be the degree of $L$ over $K$.
+  *Where the hypotheses enter.* That $K$ contains the $n$th roots of unity is used twice. In step 2 it puts all the roots $\omega_i a$ of $X^n - c$ in $L$. Through step 1 it places $\chi(\tau)$ in $K$, where $\sigma$ fixes it. The condition $n \ne 0$ in $K$ is used only in step 7. The polynomial $X^n - c$ is not assumed to be irreducible, so $n$ need not be the degree of $L$ over $K$.
 
   *The printed form.* Roman fixes a primitive $n$th root of unity $\omega$ and writes $\sigma(a) = \omega^{k_\sigma} a$. The factor $\omega^{k_\sigma}$ is $\chi(\sigma)$, which does not depend on the choice of $\omega$.
 source:
@@ -85,3 +85,13 @@ steps:
   output: If n ≠ 0 in K, the roots ωᵢa are distinct and L/K is Galois.
   after:
   - normal
+lean:
+  path: lean/Arche/Lessons/RadicalStep.lean
+  declaration: Arche.RadicalStep.step
+  scope: |-
+    All four parts and the trivial step, for arbitrary fields K and L, every n ≥ 1 with Xⁿ − 1 split over K,
+    L = K(a) and aⁿ in K. The homomorphism to the roots of unity is given with its value σ(a)/a and assumes a ≠ 0.
+    Separability and the Galois property assume n ≠ 0 in K. Step 1 is root_in_base. Step 2 is binomial_factors,
+    splitting_field and step_normal. Steps 3 to 7 are factor_is_root, factor_mul, factor_injective, step_abelian
+    and step_galois. The case a = 0 is base_generator, which covers every a in K. The remark on the cube root of 2
+    in the statement is certified separately by Arche.CubeRoutes.firstTrip.

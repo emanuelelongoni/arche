@@ -87,3 +87,19 @@ Where we differ from the book:
   an example and say exactly when there is one.
 * We add that the arrow from the source to the image need not be epic, with the
   category of two arrows used under #482.
+
+## Lean certificates
+
+Every proof, solution and witness above has a `lean:` block with its declaration
+and scope. So do the three definitions, for their examples. The files are in
+`lean/Arche/Lessons/Category/`.
+
+| Ticket | File |
+| --- | --- |
+| #482 | [Factorisations.lean](../../lean/Arche/Lessons/Category/Factorisations.lean) |
+| #518 | [Subobjects.lean](../../lean/Arche/Lessons/Category/Subobjects.lean) |
+| #519 | [ImagesInCategories.lean](../../lean/Arche/Lessons/Category/ImagesInCategories.lean) |
+
+The declarations use no axioms beyond `propext`, `Classical.choice` and
+`Quot.sound`. Part 2 of the theorem on one-element sets is proved for Mathlib's
+model `ZFSet` of set theory.

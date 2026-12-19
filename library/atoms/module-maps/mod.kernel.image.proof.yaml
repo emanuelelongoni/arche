@@ -1,0 +1,101 @@
+id: mod.kernel.image.proof
+kind: proof
+cluster: module-maps
+status: draft
+proves: mod.kernel.image
+body: |-
+  *Idea.* Two elements of $M$ have the same value under $f$ exactly when they lie in the same class modulo $K$. One direction lets us define $\tilde f$ on classes. The other makes $\tilde f$ injective and lets us define its inverse.
+
+  *Step 1: equal values and equal classes.* This is the decisive step. For $m, m' \in M$,
+  $$f(m) = f(m') \iff f(m' - m) = 0 \iff m' - m \in K \iff m + K = m' + K . \qquad (\ast)$$
+  The first equivalence holds because $f(m' - m) = f(m') - f(m)$.
+
+  *Step 2: the induced map.* Put $\tilde f(m + K) = f(m)$. If $m + K = m' + K$, then $f(m) = f(m')$ by $(\ast)$, so the value depends only on the class. It lies in $\operatorname{im} f$. By definition $\iota(\tilde f(\pi(m))) = f(m)$.
+
+  Let $h \colon M/K \to \operatorname{im} f$ be any map with $f = \iota \circ h \circ \pi$. Then $h(m + K)$ and $\tilde f(m + K)$ are both the element $f(m)$ of $\operatorname{im} f$. Every class has the form $m + K$, so $h = \tilde f$. This is part 1.
+
+  *Step 3: $\tilde f$ is linear.* Compute with representatives in $M/K$. For $m, m' \in M$ and $r \in R$,
+  $$\begin{aligned}
+  \tilde f\bigl((m + K) + (m' + K)\bigr) &= f(m + m') = f(m) + f(m') = \tilde f(m + K) + \tilde f(m' + K), \\
+  \tilde f\bigl(r(m + K)\bigr) &= \tilde f(rm + K) = f(rm) = r f(m) = r\,\tilde f(m + K).
+  \end{aligned}$$
+
+  *Step 4: $\tilde f$ is bijective.* If $\tilde f(m + K) = \tilde f(m' + K)$, then $f(m) = f(m')$, and $(\ast)$ gives $m + K = m' + K$. So $\tilde f$ is injective. Every element of $\operatorname{im} f$ is $f(m) = \tilde f(m + K)$ for some $m \in M$. So $\tilde f$ is surjective onto $\operatorname{im} f$.
+
+  *Step 5: the inverse.* Let $y \in \operatorname{im} f$, choose $m \in M$ with $f(m) = y$, and put $g(y) = m + K$. By $(\ast)$ another choice gives the same class, so $g$ is a well-defined map and $g(f(m)) = m + K$ for every $m \in M$. For $m \in M$,
+  $$g\bigl(\tilde f(m + K)\bigr) = g(f(m)) = m + K, \qquad \tilde f\bigl(g(f(m))\bigr) = \tilde f(m + K) = f(m).$$
+  So $g \circ \tilde f$ and $\tilde f \circ g$ are the identity maps of $M/K$ and $\operatorname{im} f$. The map $g$ is linear, because for $m, m' \in M$ and $r \in R$
+  $$\begin{aligned}
+  g\bigl(f(m) + f(m')\bigr) &= g(f(m + m')) = (m + m') + K = g(f(m)) + g(f(m')), \\
+  g\bigl(r f(m)\bigr) &= g(f(rm)) = rm + K = r\,g(f(m)).
+  \end{aligned}$$
+
+  *Step 6: the decomposition.* The projection $\pi$ is linear, and it is onto because every class is $m + K$ for some $m$. The inclusion $\iota$ of a submodule is linear and injective. Step 2 gives $f = \iota \circ \tilde f \circ \pi$, and steps 3 to 5 say that the middle map is an isomorphism of left $R$-modules.
+
+  *Step 7: the zero map.* If $f = 0$, then $K = M$, so $M/K$ has one element. The only value of $f$ is $0$, so $\operatorname{im} f = \lbrace 0 \rbrace$. $\blacksquare$
+
+  *Where the hypotheses enter.* Steps 1, 2 and 4 use only that $f$ is additive. That $f$ respects scalars is used for the second line in step 3 and in step 5, and it is what makes $K$ and $\operatorname{im} f$ submodules. Scalars stay on the left throughout, so $R$ need not be commutative. The map $f$ need not be injective or surjective.
+source:
+  path: library/sources/A.p182-185.kernel.json
+  part: image.proof
+references:
+- A.p182-185.kernel
+requires:
+- atom: mod.kernel.quotient
+  capability: apply
+  reason: Compute sums and scalar multiples of classes on representatives, use that the projection is linear and onto, and
+    use the case N = M in step 7.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Test equality of two classes modulo K by a difference in K in step 1.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Take f through differences, sums and scalar multiples, and use that its kernel and image are submodules.
+- atom: cat.quotients.bijection
+  capability: apply
+  reason: Check injectivity and surjectivity onto im f in step 4.
+techniques:
+- atom: tech.check-well-definedness
+  citation: Steps 2 and 5 define a map by choosing a representative and show that the choice does not matter.
+- atom: tech.turn-coset-equality-into-membership
+  citation: Step 1 turns equality of classes modulo K into membership of a difference in K.
+steps:
+- id: equal-values
+  output: f(m) = f(m') holds exactly when m + K = m' + K.
+  technique: tech.turn-coset-equality-into-membership
+- id: induced
+  output: The rule sending m + K to f(m) is a map from M/K to im f, and it is the only map h with f = ιhπ.
+  technique: tech.check-well-definedness
+  after:
+  - equal-values
+- id: linear
+  output: The induced map preserves sums and left multiples by scalars.
+  after:
+  - induced
+- id: bijective
+  output: The induced map is injective and reaches every element of im f.
+  after:
+  - equal-values
+  - induced
+- id: inverse
+  output: The rule sending f(m) to m + K is a linear map, and both composites with the induced map are identity maps.
+  after:
+  - equal-values
+  - induced
+- id: decomposition
+  output: f is a linear surjection, then an isomorphism of modules, then a linear injection.
+  after:
+  - linear
+  - bijective
+  - inverse
+- id: zero
+  output: For f = 0 the quotient M/K and the image have one element each.
+relations:
+- relation: same-idea-as
+  target: grp.homs.first-isomorphism.proof-check-the-induced-map
+  reason: Both read one chain of equivalences in two directions. Here the scalars are checked as well, and the inverse is
+    written out.
+- relation: same-idea-as
+  target: cat.quotients.comparison.proof-elements
+  reason: Both define the middle map on representatives. There the classes are those of equal outputs, and here step 1 identifies
+    them with the classes modulo K.

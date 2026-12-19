@@ -3,7 +3,7 @@
 
 [All chapters](README.md) · PDF pages 216–223 (198–205)
 
-26 entries: 25 exact, 0 from a stronger result, 0 partial, 1 missing.
+26 entries: 26 exact, 0 from a stronger result, 0 partial, 0 missing.
 
 ## Text
 
@@ -33,5 +33,5 @@
 | <a id="S.t110"></a>Theorem 110 | 223 (205) | Any two intersections of the same pair are equivalent. | Exact | [`cat.receipts.meet-classes`](../../atoms/cat-receipts/cat.receipts.meet-classes.yaml) (statement) | Printed proof: different route, [`cat.receipts.meet-classes.proof`](../../atoms/cat-receipts/cat.receipts.meet-classes.proof.yaml) (proof, Lean). |
 | <a id="S.t111"></a>Theorem 111 | 223 (205) | The intersection is a greatest lower bound of the two subobjects. | Exact | [`cat.receipts.meet`](../../atoms/cat-receipts/cat.receipts.meet.yaml) (statement) | Printed proof: same route, [`cat.receipts.meet.proof`](../../atoms/cat-receipts/cat.receipts.meet.proof.yaml) (proof, Lean). |
 | <a id="S.n23.6.subsets"></a>§23.6, subsets | 223 (205) | The subsets of a set form an algebra in which intersections are infima. | Exact | [`grp.order.eg-power-set-lattice`](../../atoms/order/grp.order.eg-power-set-lattice.yaml) (example)<br>[`cat.receipts.set`](../../atoms/cat-receipts/cat.receipts.set.yaml) (statement) | Printed proof: none printed. |
-| <a id="S.n23.1.order"></a>§23.1, order | 216 (198) | Monics must be taken as subobjects before truth values are defined; subobjects cannot first be defined as pullbacks of true. | **Missing** |  | Printed proof: none printed. Gap: The remark on the order of definitions. |
+| <a id="S.n23.1.order"></a>§23.1, order | 216 (198) | Monics must be taken as subobjects before truth values are defined; subobjects cannot first be defined as pullbacks of true. | Exact | [`cat.subobjects.monics-first`](../../atoms/cat-subobjects/cat.subobjects.monics-first.yaml) (statement)<br>[`cat.classifiers.classifier`](../../atoms/cat-classifiers/cat.classifiers.classifier.yaml) (definition, Lean) | Printed proof: none printed, [`cat.subobjects.monics-first.proof`](../../atoms/cat-subobjects/cat.subobjects.monics-first.proof.yaml) (proof, Lean). The book says that a notion of truth value would be presupposed. We prove what other choices give. |
 | <a id="S.n23.4.set-source"></a>§23.4, set source | 221 (203) | In Set the source of a categorial image of $f$ is in bijection with $f[X]$. | Exact | [`cat.subobjects.image-of-function`](../../atoms/cat-subobjects/cat.subobjects.image-of-function.yaml) (statement) | Printed proof: none printed, [`cat.subobjects.image-of-function.proof`](../../atoms/cat-subobjects/cat.subobjects.image-of-function.proof.yaml) (proof, Lean). |

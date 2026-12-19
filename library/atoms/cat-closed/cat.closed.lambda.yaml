@@ -1,0 +1,61 @@
+id: cat.closed.lambda
+kind: explanation
+cluster: cat-closed
+status: draft
+body: |-
+  **The lambda calculus in a Cartesian closed category.** The *simply typed lambda calculus* is a small language for functions. It is the formal counterpart of exponentials. We describe the dictionary and quote the theorems.
+
+  *The language.* There are *types*: some basic ones, and with $T$ and $U$ also $T \times U$ and $T \to U$. There are *terms*, each with a type. From a term $t$ of type $U$ that may contain a variable $x$ of type $T$ one forms $\lambda x.\, t$ of type $T \to U$, the function that sends $x$ to $t$. A term of type $T \to U$ can be applied to a term of type $T$. Pairs and their two entries are terms as well.
+
+  *The dictionary.* Let $C$ be a Cartesian closed category ([[cat.closed.category]]), and choose an object for each basic type.
+
+  | In the language | In $C$ |
+  |---|---|
+  | a type | an object |
+  | $T \times U$ | the product |
+  | $T \to U$ | the exponential $U^T$ |
+  | a term of type $U$ with variables of types $T_1, \dots, T_k$ | an arrow $T_1 \times \dots \times T_k \to U$ |
+  | $\lambda x.\, t$ | the transpose $f^\sharp$ of the arrow $f$ for $t$ |
+  | application of $t$ to $u$ | $ev \circ \langle g, a \rangle$, for the arrows $g$ of $t$ and $a$ of $u$ |
+
+  A term without variables is an arrow from the terminal object, the product of no factors.
+
+  *The two rules for functions are the two round trips.* Let $t[u/x]$ be $t$ with $u$ put for $x$.
+
+  - The rule $(\lambda x.\, t)\, u = t[u/x]$ says that applying the function $\lambda x.\, t$ gives the value. It corresponds to $ev \circ (f^\sharp \times 1) = f$.
+  - The rule $\lambda x.\, (t\, x) = t$, where $x$ does not occur in $t$, says that a function is determined by how it is applied. It corresponds to $(g^\flat)^\sharp = g$, where $g^\flat = ev \circ (g \times 1)$.
+
+  Pairs have rules of their own: the entries of the pair of $t$ and $u$ are $t$ and $u$, and a term of type $T \times U$ is the pair of its two entries. They say that an arrow into a product is given by its two components, in exactly one way.
+
+  The two equations for transposes hold in every category with exponentials ([[cat.transpose.correspondence]], part 1). The first is the existence of a transpose, and the second its uniqueness.
+
+  *Quoted: every such category is a model.* If two terms can be turned into each other by the rules for functions and for pairs, they have the same arrow in every Cartesian closed category, for every choice of objects for the basic types.
+
+  *Quoted: nothing more holds in all models.* From the language itself one can build a Cartesian closed category. Its objects are the types together with a terminal object. An arrow from $T$ to $U$ is a term of type $U$ with at most one variable, of type $T$. An arrow from the terminal object to $U$ is a term of type $U$ without variables. Each object has one arrow to the terminal object. Terms count as equal if the rules make them equal, where the name of the variable does not matter. Let each basic type stand for itself. Then two terms have the same arrow in this category only if the rules make them equal.
+
+  Smith mentions that one can go further, to an exact correspondence between such languages and Cartesian closed categories, and refers to J. Lambek and P. J. Scott for it. We do not state it here.
+source:
+  path: library/evidence/smith-cautions.md
+references:
+- cat.closed.category
+- cat.transpose.correspondence
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+  quoted:
+  - "The dictionary, the theorem that the translation respects the rules, and the category built from terms: S. Abramsky and N. Tzevelekos, Introduction to Categories and Categorical Logic, arXiv:1102.1313, Sections 1.6.3 to 1.6.6, Table 1.7, Definitions 92, 96 and 102, Propositions 103 to 105, the paragraph on validating the conversion rules in Section 1.6.5 and the remark after Exercise 106. Parts of the proofs are left there as exercises. None of this is proved here."
+  - "The exact correspondence is mentioned as Smith reports it, PDF 180–181. The book of Lambek and Scott was not opened."
+requires:
+- atom: cat.closed.category
+  capability: read
+  reason: "It defines the categories in which the language is read."
+- atom: cat.transpose.correspondence
+  capability: apply
+  reason: "Its two round trips are the two rules for functions."
+- atom: cat.transpose.all
+  capability: read
+  reason: "It fixes the notation for transposes."
+relations:
+- relation: illuminates
+  target: cat.transpose.correspondence
+  reason: "It reads the theorem as two rules of a formal language."

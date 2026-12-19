@@ -1,0 +1,37 @@
+id: cat.transpose.factors-once.witness
+kind: witness
+cluster: cat-transpose
+status: draft
+body: |-
+  *Idea.* The definition of an exponential allows only arrows of the form $m = h \times 1_B$. Without this restriction $m$ may change the second entry as well.
+
+  *The data.* In the category of sets let $A = \lbrace \ast \rbrace$ and $B = K = \lbrace 0, 1 \rbrace$. Let $f \colon A \times B \to K$ have the constant value $0$. Let $c \colon B \to K$ be the function with constant value $0$. Evaluation is $ev(h, b) = h(b)$.
+
+  *Two arrows.* Define $m, m' \colon A \times B \to K^B \times B$ by
+  $$m(\ast, b) = (c, b), \qquad m'(\ast, b) = (c, 0) .$$
+  Then $ev(m(\ast, b)) = c(b) = 0$ and $ev(m'(\ast, b)) = c(0) = 0$. So $ev \circ m = f = ev \circ m'$. But $m(\ast, 1) = (c, 1)$ and $m'(\ast, 1) = (c, 0)$, so $m \neq m'$. $\blacksquare$
+
+  *The correct claim.* The arrow $m$ is $f^\sharp \times 1_B$, where $f^\sharp$ sends $\ast$ to $c$. The arrow $m'$ is not $h \times 1_B$ for any $h$, because it changes $1$ to $0$ in the second entry. For every $f$ there is exactly one $h \colon A \to K^B$ with $ev \circ (h \times 1_B) = f$. So $f$ factors through $ev$ by exactly one arrow *of the form* $h \times 1_B$.
+source:
+  path: library/evidence/smith-cautions.md
+references: []
+refutes: cat.transpose.factors-once
+lean:
+  path: lean/Arche/Lessons/Category/CoExponentials.lean
+  declaration: Arche.Lessons.Category.CoExponentials.notOnce
+  scope: >-
+    The two arrows in the category of sets of the lowest universe, with false for 0, their equal
+    composites with evaluation, and the failure of the claim for all categories with chosen
+    products, with objects in the universe above the lowest and arrows in the lowest, such as this
+    category of sets. Also that the first arrow has the form h × 1 with h the transpose of f, that the
+    second has not, and the correct claim for sets of any universe.
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+requires:
+- atom: cat.exponentials.set
+  capability: apply
+  reason: "It gives the exponential of two sets."
+- atom: cat.transpose.all
+  capability: apply
+  reason: "The correct claim is the definition of an exponential."

@@ -3,7 +3,7 @@
 
 [All chapters](README.md) · PDF pages 84–91 (66–73)
 
-36 entries: 34 exact, 1 from a stronger result, 0 partial, 1 missing.
+36 entries: 35 exact, 1 from a stronger result, 0 partial, 0 missing.
 
 ## Text
 
@@ -26,7 +26,7 @@
 | <a id="S.t16.3.mono"></a>Theorem 16(3), mono | 87 (69) | If a composite is monic, the arrow applied first is monic. | Exact | [`cat.cancel.monic-rules`](../../atoms/cat-cancel/cat.cancel.monic-rules.yaml) (statement) | Printed proof: same route, [`cat.cancel.monic-rules.proof`](../../atoms/cat-cancel/cat.cancel.monic-rules.proof.yaml) (proof, Lean). |
 | <a id="S.t16.3.epi"></a>Theorem 16(3), epi | 87 (69) | If a composite is epic, the arrow applied last is epic. | Exact | [`cat.cancel.epic-rules`](../../atoms/cat-cancel/cat.cancel.epic-rules.yaml) (statement) | Printed proof: same route, [`cat.cancel.epic-rules.proof-by-duality`](../../atoms/cat-cancel/cat.cancel.epic-rules.proof-by-duality.yaml) (proof, Lean), [`cat.cancel.epic-rules.proof`](../../atoms/cat-cancel/cat.cancel.epic-rules.proof.yaml) (proof, Lean). By duality in the book. We also give the direct argument. **Question to the reader:** not set. |
 | <a id="S.n8.1.by-duality"></a>§8.1, by duality | 87 (69) | The reader checks that the halves on epics follow from those on monics by duality. | Exact | [`cat.cancel.epic-rules`](../../atoms/cat-cancel/cat.cancel.epic-rules.yaml) (statement)<br>[`cat.duality.principle`](../../atoms/cat-duality/cat.duality.principle.yaml) (statement) | Printed proof: same route, [`cat.cancel.epic-rules.proof-by-duality`](../../atoms/cat-cancel/cat.cancel.epic-rules.proof-by-duality.yaml) (proof, Lean). Question to the reader: set by [`x.cat.duality.epic-rules`](../../atoms/cat-duality/x.cat.duality.epic-rules.yaml) (problem). |
-| <a id="S.n8.1.decorations"></a>§8.1, decorations | 87 (69) | Special arrowheads mark monics and epics. | **Missing** |  | Gap: Notation only; not held. |
+| <a id="S.n8.1.decorations"></a>§8.1, decorations | 87 (69) | Special arrowheads mark monics and epics. | Exact | [`cat.cancel.decorations`](../../atoms/cat-cancel/cat.cancel.decorations.yaml) (definition) |  |
 | <a id="S.d31.1"></a>Definition 31(1) | 87–88 (69–70) | One-sided inverses of an arrow are arrows that undo it on one side. | Exact | [`cat.cancel.section`](../../atoms/cat-cancel/cat.cancel.section.yaml) (definition) |  |
 | <a id="S.d31.2"></a>Definition 31(2) | 88 (70) | An inverse undoes the arrow on both sides. | Exact | [`cat.products.arrows`](../../atoms/cat-products/cat.products.arrows.yaml) (definition)<br>[`cat.cancel.balanced`](../../atoms/cat-cancel/cat.cancel.balanced.yaml) (definition) |  |
 | <a id="S.n8.2.dual-inverses"></a>§8.2, dual inverses | 88 (70) | A left inverse in a category is a right inverse in its opposite. | Exact | [`cat.duality.notions`](../../atoms/cat-duality/cat.duality.notions.yaml) (statement) | Printed proof: same route, [`cat.duality.notions.proof`](../../atoms/cat-duality/cat.duality.notions.proof.yaml) (proof, Lean). |

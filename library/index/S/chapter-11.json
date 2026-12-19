@@ -59,13 +59,26 @@
         109
       ],
       "about": "Kuratowski pairs are one arbitrary coding among others, no better founded than pair-numbers.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Kuratowski pairs and their defining property; our atoms take ordered pairs as known. Closest: `grp.order.cartesian-product`.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.kuratowski",
+        "cat.pairing.number-codes"
+      ],
       "print": {
         "where": "claim",
         "fault": "edge-case",
-        "note": "Clause (ii') claims that the members of $\\{\\{m\\},\\{m,n\\}\\}$ are not members of the pair, and argues this for $m$ only. It can fail for $n$: with $n=\\{m\\}$, for example von Neumann's $m=0$, $n=1$, the number $n$ is a member of the Kuratowski set."
+        "note": "Clause (ii') claims that the members of $\\{\\{m\\},\\{m,n\\}\\}$ are not members of the pair, and argues this for $m$ only. It can fail for $n$: with $n=\\{m\\}$, for example von Neumann's $m=0$, $n=1$, the number $n$ is a member of the Kuratowski set.",
+        "corrected": [
+          "cat.pairing.kuratowski"
+        ]
+      },
+      "note": "Parts 2 and 3 say exactly when an entry is a member of the code. Part 4 compares the two rules for the same pair, and the statement adds that they can agree for different pairs. The comparison with number codes is the last paragraph.",
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "cat.pairing.kuratowski.proof"
+        ],
+        "note": "The book gives a reason for the first entry only. Our proof treats both entries."
       }
     },
     {
@@ -204,11 +217,18 @@
         113
       ],
       "about": "Arrows have one source, so a binary pairing function cannot appear in a categorial definition.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.pairing.two-arguments",
         "cat.internal.pair"
       ],
-      "gap": "The replacement of two arguments by one pair is held for sets. The reason, that an arrow has exactly one source, is not stated."
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.pairing.two-arguments.proof"
+        ],
+        "note": "The book gives no argument at this place."
+      }
     },
     {
       "id": "S.t38",

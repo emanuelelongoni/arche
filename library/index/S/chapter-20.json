@@ -162,9 +162,19 @@
         185
       ],
       "about": "Exponentials are not defined as limit cones.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The contrast is not drawn. Closest: `cat.recursion.reader`, `cat.pullback.cone`."
+      "status": "exact",
+      "atoms": [
+        "cat.limits.common-ground",
+        "cat.limits.exponentials-apart"
+      ],
+      "note": "The contrast concerns the definitions. In sets the object K^B is a limit, a product of copies of K.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.limits.exponentials-apart.proof"
+        ],
+        "note": "The book gives no argument at this place."
+      }
     },
     {
       "id": "S.t84",
@@ -659,13 +669,20 @@
         191
       ],
       "about": "Exponentials are neither limits nor colimits, but all three are terminal or initial objects of derived categories.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "No atom compares the two kinds of universal property.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.common-ground",
+        "cat.transpose.factors-once",
+        "cat.transpose.factors-once.witness"
+      ],
       "print": {
         "where": "claim",
         "fault": "false",
-        "note": "The factorisation of $f$ through $ev$ is unique only among arrows of the form $h\\times1_B$. Other arrows $A\\times B\\to C^B\\times B$ may also give $f$. The transpose is also written with a hat here instead of the tilde used before."
+        "note": "The factorisation of $f$ through $ev$ is unique only among arrows of the form $h\\times1_B$. Other arrows $A\\times B\\to C^B\\times B$ may also give $f$. The transpose is also written with a hat here instead of the tilde used before.",
+        "corrected": [
+          "cat.transpose.factors-once.witness",
+          "cat.limits.common-ground"
+        ]
       }
     }
   ]

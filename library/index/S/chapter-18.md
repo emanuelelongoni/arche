@@ -3,7 +3,7 @@
 
 [All chapters](README.md) · PDF pages 164–173 (146–155)
 
-32 entries: 29 exact, 2 from a stronger result, 0 partial, 1 missing.
+32 entries: 30 exact, 2 from a stronger result, 0 partial, 0 missing.
 
 ## Text
 
@@ -40,4 +40,4 @@
 | <a id="S.n18.5.global-elements"></a>§18.5, global elements | 172 (154) | Arrows $B\to C$ correspond bijectively to point elements $1\to C^B$. | Exact | [`cat.transpose.points`](../../atoms/cat-transpose/cat.transpose.points.yaml) (statement) | Printed proof: same route, [`cat.transpose.points.proof`](../../atoms/cat-transpose/cat.transpose.points.proof.yaml) (proof, Lean). |
 | <a id="S.n18.5.grp-fails"></a>§18.5, grp fails | 172 (154) | In Grp there is one arrow $1\to C^B$ but there may be many homomorphisms $B\to C$, so $C^B$ need not exist. | Exact | [`cat.closed.null-object`](../../atoms/cat-closed/cat.closed.null-object.yaml) (statement) | Printed proof: same route, [`cat.closed.null-object.proof`](../../atoms/cat-closed/cat.closed.null-object.proof.yaml) (proof, Lean). Clauses 1 and 3. |
 | <a id="S.n18.5.set-elements"></a>§18.5, set elements | 172–173 (154–155) | In Set the elements of $C^B$, read as arrows from $1$, are the functions $B\to C$. | From a stronger result | [`cat.internal.point`](../../atoms/cat-internal/cat.internal.point.yaml) (statement)<br>[`cat.exponentials.cards`](../../atoms/cat-exponentials/cat.exponentials.cards.yaml) (definition)<br>[`cat.exponentials.set`](../../atoms/cat-exponentials/cat.exponentials.set.yaml) (statement) |  |
-| <a id="S.n18.6.co-exponentials"></a>§18.6, co exponentials | 173 (155) | Co-exponentials use coproducts in place of products as well as reversed arrows, and are the exponentials of the opposite category. | **Missing** |  | Gap: Co-exponentials are not defined. Closest: `cat.square.opposite`. |
+| <a id="S.n18.6.co-exponentials"></a>§18.6, co exponentials | 173 (155) | Co-exponentials use coproducts in place of products as well as reversed arrows, and are the exponentials of the opposite category. | Exact | [`cat.transpose.co-exponential`](../../atoms/cat-transpose/cat.transpose.co-exponential.yaml) (definition, Lean)<br>[`cat.transpose.co-exponential-laws`](../../atoms/cat-transpose/cat.transpose.co-exponential-laws.yaml) (statement) | Printed proof: none printed, [`cat.transpose.co-exponential-laws.proof`](../../atoms/cat-transpose/cat.transpose.co-exponential-laws.proof.yaml) (proof, Lean). The book gives no argument at this place. |

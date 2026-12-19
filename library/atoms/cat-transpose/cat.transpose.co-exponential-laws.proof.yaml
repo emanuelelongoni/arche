@@ -1,0 +1,73 @@
+id: cat.transpose.co-exponential-laws.proof
+kind: proof
+cluster: cat-transpose
+status: draft
+body: |-
+  *Idea.* To dualise a notion, every part of its definition has to be read in the opposite category. The definition of an exponential mentions products, and a product of $C^{op}$ is a coproduct of $C$.
+
+  *Step 1: part 1.* An object $P$ with arrows $i \colon A \to P$ and $j \colon B \to P$ is a coproduct in $C$ if and only if $P$ with $i^\star$ and $j^\star$ is a product in $C^{op}$ ([[cat.duality.co-notions]]). So $C^{op}$ has binary products, and $A + B$ can be used for the product of $A$ and $B$ there. Let $h \colon E \to A$ be an arrow of $C$. The equations $u \circ i_E = i_A \circ h$ and $u \circ i_B = i_B$ for $u = h + 1_B$ become
+  $$i_E^\star \circ u^\star = h^\star \circ i_A^\star, \qquad i_B^\star \circ u^\star = i_B^\star .$$
+  These say that $u^\star$ is the componentwise arrow $h^\star \times 1_B$ of $C^{op}$. So $(h + 1_B) \circ coev = f$ holds in $C$ if and only if $coev^\star \circ (h^\star \times 1_B) = f^\star$ holds in $C^{op}$. The arrows $f \colon K \to A + B$ of $C$ are the arrows $A + B \to K$ of $C^{op}$, and the arrows $h \colon E \to A$ are the arrows $A \to E$ of $C^{op}$. So the two definitions demand the same.
+
+  *Step 2: a half-dual fixes the arrow to $B$.* Let $d = \langle d_1, d_2 \rangle \colon K \to E \times B$ be a half-dual. For every $h \colon E \to A$
+  $$(h \times 1_B) \circ \langle d_1, d_2 \rangle = \langle h \circ d_1, d_2 \rangle .$$
+  This is the decisive step: $h$ does not touch the second entry. Let $b \colon K \to B$ be any arrow. Apply the condition to $A = K$ and $f = \langle 1_K, b \rangle$. There is $h$ with $h \circ d_1 = 1_K$ and $d_2 = b$. So $d_2$ is the only arrow $K \to B$.
+
+  *Step 3: $d_1$ is an isomorphism.* For the $h$ just found, $(d_1 \circ h) \circ d_1 = d_1 \circ (h \circ d_1) = d_1 = 1_E \circ d_1$. So both $d_1 \circ h$ and $1_E$ are solutions $x$ of $(x \times 1_B) \circ d = d$. There is only one solution, so $d_1 \circ h = 1_E$. With $h \circ d_1 = 1_K$ this shows that $d_1$ is an isomorphism.
+
+  *Step 4: the converse.* Let $b$ be the only arrow $K \to B$. Take $E = K$ and $d = \langle 1_K, b \rangle$. An arrow $f \colon K \to A \times B$ is $\langle a, b \rangle$ for some $a \colon K \to A$, since its second entry can only be $b$. Now $(h \times 1_B) \circ d = \langle h, b \rangle$, and this is $f$ exactly for $h = a$. So $d$ is a half-dual. This proves part 2.
+
+  *Step 5: sets, the two good cases.* In sets $A + B$ is the disjoint union. If $B = \varnothing$, the injection $K \to K + \varnothing$ is a bijection. Take $E = K$ and this injection for $coev$. An arrow $f \colon K \to A + \varnothing$ is $i_A \circ h$ for exactly one $h \colon K \to A$, and $(h + 1) \circ i_K = i_A \circ h$. If $K = \varnothing$, take $E = \varnothing$. For each $A$ there is one function $f$ and one function $h$, and the equation holds because its source is empty.
+
+  *Step 6: sets, the bad case.* Let $K$ and $B$ be not empty, and suppose $coev \colon K \to E + B$ is a co-exponential. Choose $b \in B$ and $z \in K$. Let $A = \varnothing$ and let $f \colon K \to \varnothing + B$ have the constant value $b$. The condition supplies a function $h \colon E \to \varnothing$, so $E$ is empty. Hence $coev(z)$ lies in the copy of $B$. Now let $A = \lbrace \ast \rbrace$ and let $f \colon K \to \lbrace \ast \rbrace + B$ have the constant value $\ast$. For every $h$ the arrow $h + 1_B$ leaves the copy of $B$ alone, so $(h + 1_B)(coev(z))$ lies in the copy of $B$ and is not $\ast = f(z)$. So no $h$ works. This is a contradiction and proves part 3. $\blacksquare$
+source:
+  path: library/evidence/smith-cautions.md
+references:
+- cat.duality.co-notions
+proves: cat.transpose.co-exponential-laws
+lean:
+  path: lean/Arche/Lessons/Category/CoExponentials.lean
+  declaration: Arche.Lessons.Category.CoExponentials.laws
+  scope: >-
+    Parts 1 and 2 in any category in any universes, with any choice of binary coproducts or
+    products. Part 3 is for the sets of one arbitrary universe, with disjoint unions as
+    coproducts. The closing remark is the last clause. Step 1 is coexp_iff, steps 2 to 4 are
+    fixed, firstInvertible and halfOfOne, step 5 is emptyExponent and emptyBase, and step 6 is
+    noCoExp.
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+requires:
+- atom: cat.duality.co-notions
+  capability: apply
+  reason: "Coproducts in C are products in the opposite category."
+- atom: cat.transpose.co-exponential
+  capability: apply
+  reason: "Its condition is compared with that of an exponential and tested in sets."
+- atom: cat.transpose.all
+  capability: apply
+  reason: "Its condition is read in the opposite category."
+- atom: cat.pairing.times-after-pair
+  capability: apply
+  reason: "It computes the composite of h × 1 with a pair."
+- atom: cat.products.binary
+  capability: apply
+  reason: "An arrow into a product is given by its two entries."
+- atom: cat.product-examples.disjoint-union
+  capability: apply
+  reason: "Coproducts of sets are disjoint unions."
+steps:
+- id: opposite
+  output: "Both definitions are the same condition."
+- id: fixed
+  output: "The second entry of d is the only arrow to B."
+- id: iso
+  output: "The first entry of d is invertible."
+  after:
+  - fixed
+- id: converse
+  output: "One arrow to B is enough."
+- id: good
+  output: "Two cases in which sets have a co-exponential."
+- id: bad
+  output: "An empty A forces E to be empty, and then A with one member gives a contradiction."

@@ -1,0 +1,40 @@
+id: cat.product-examples.box-product
+kind: statement
+cluster: cat-product-examples
+status: draft
+body: |-
+  **Theorem (another product of graphs).** Let $G$ and $H$ be directed multigraphs ([[cat.graphs.multigraph]]). The graph $G \mathbin{\square} H$ has the pairs $(x, x')$ of a vertex $x$ of $G$ and a vertex $x'$ of $H$ as vertices, and two kinds of edges:
+
+  - for an edge $e \colon x \to y$ of $G$ and a vertex $x'$ of $H$, an edge $(e, x') \colon (x, x') \to (y, x')$;
+  - for a vertex $x$ of $G$ and an edge $e' \colon x' \to y'$ of $H$, an edge $(x, e') \colon (x, x') \to (x, y')$.
+
+  Edges of different kinds count as different. So an edge changes one coordinate along an edge of one graph and leaves the other coordinate alone. In the product $G \times H$ of the category $\mathsf{Graph}$ an edge is a pair of edges, so both coordinates move at once ([[cat.product-examples.graphs]]). The two graphs have the same vertices.
+
+  1. If $G$ has $p$ vertices and $r$ edges, and $H$ has $p'$ vertices and $r'$ edges, then $G \mathbin{\square} H$ has $r p' + p r'$ edges, and $G \times H$ has $r r'$.
+  2. Let $I$ have two vertices $0$ and $1$ and one edge $0 \to 1$. Then $I \mathbin{\square} I$ has four edges, the sides of a square. There is no homomorphism from $I \mathbin{\square} I$ to $I$ at all. So $I \mathbin{\square} I$ is not a product of $I$ with $I$ in $\mathsf{Graph}$, whatever arrows we try as projections.
+  3. The function $(x, x') \mapsto x$ on vertices is part of a homomorphism $G \mathbin{\square} H \to G$ if and only if $H$ has no edges or every vertex of $G$ has a loop.
+
+  *Names.* For undirected graphs, authors on graph theory call the graph built like $G \mathbin{\square} H$ the *Cartesian product*, and the graph built like $G \times H$ the *direct product*. The second is also called the tensor product or the categorical product. Let $K_2$ be two vertices joined by one undirected edge. Then $K_2 \mathbin{\square} K_2$ is a square, and $K_2 \times K_2$ consists of two edges without a common vertex. The two signs are pictures of these two results.
+
+  So "the product of two graphs" in a book on graph theory need not be the product of category theory. Smith remarks that the categorial one is not the one of most interest to graph theorists.
+source:
+  path: library/evidence/smith-cautions.md
+references:
+- cat.graphs.multigraph
+- cat.product-examples.graphs
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+  quoted:
+  - "The names for undirected graphs, the two definitions and the pictures for K₂: W. Imrich, slides on product graphs, Bled 2011, pages 4 and 5. The names tensor product and categorical product: Wikipedia, Tensor product of graphs. The remark on graph theorists is Smith's, PDF 141, and he refers to W. Imrich and S. Klavžar, Product Graphs (2000), which was not opened."
+requires:
+- atom: cat.graphs.multigraph
+  capability: read
+  reason: "It defines graphs, loops and homomorphisms."
+- atom: cat.product-examples.graphs
+  capability: read
+  reason: "It constructs the product in the category of graphs, with which this one is compared."
+relations:
+- relation: contrasts-with
+  target: cat.product-examples.graphs
+  reason: "Two graphs on the same pairs of vertices. Only the one there is a product in the category of graphs."

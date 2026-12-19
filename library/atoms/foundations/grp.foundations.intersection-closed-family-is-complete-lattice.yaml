@@ -23,3 +23,14 @@ relations:
   target: grp.foundations.generated-subgroup
   reason: Both obtain the smallest member of a family containing given data as the intersection of all
     members containing it; the join of the theorem is the generated subgroup when the family is the subgroups.
+requires:
+- atom: grp.foundations.closed-under-intersections
+  capability: state
+  reason: The hypothesis covers every subfamily, the empty one included.
+- atom: grp.foundations.meet-and-join
+  capability: state
+  reason: Read the meet and the join of a subfamily as greatest lower and least upper bounds inside the
+    family.
+- atom: grp.foundations.lattice
+  capability: state
+  reason: The conclusion is that the family is a complete lattice.

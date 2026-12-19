@@ -1,0 +1,30 @@
+id: cat.cancel.retraction
+kind: statement
+cluster: cat-cancel
+status: draft
+body: |-
+  **Theorem (an arrow with a retraction is monic).** Let $s \colon A \to B$ and $r \colon B \to A$ be arrows of a category with $r \circ s = 1_A$. Then $s$ is monic. That is, for every object $X$ and all arrows $g, h \colon X \to A$, if $s \circ g = s \circ h$ then $g = h$.
+
+  Here $r$ is a left inverse of $s$, also called a *retraction* of $s$, and $s$ is a right inverse of $r$. An arrow that has a left inverse is called a *split monomorphism*. So every split monomorphism is a monomorphism.
+
+  Nothing is assumed about the other composite $s \circ r \colon B \to B$.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: retraction
+references:
+- S.p088-091.right
+- S.p088-091.section
+- S.p088-091.split
+requires:
+- atom: cat.cancel.section
+  capability: read
+  reason: The hypothesis says that s is a section of r, so r is a left inverse of s.
+- atom: cat.cancel.mono
+  capability: read
+  reason: The conclusion is that s cancels from every equation s ∘ g = s ∘ h.
+relations:
+- relation: contrasts-with
+  target: cat.cancel.loop
+  reason: The same equation, read from its other side. That statement cancels the left inverse before an
+    arbitrary pair and calls it epic. This one cancels the right inverse after an arbitrary pair and calls
+    it monic. Each is the dual of the other.

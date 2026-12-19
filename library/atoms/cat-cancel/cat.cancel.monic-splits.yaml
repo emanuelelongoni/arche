@@ -1,0 +1,23 @@
+id: cat.cancel.monic-splits
+kind: refuted-claim
+cluster: cat-cancel
+status: draft
+body: |-
+  **False: "in every category, every monic arrow has a left inverse."** Here a left inverse of $f \colon A \to B$ is an arrow $r \colon B \to A$ with $r \circ f = 1_A$.
+
+  *Why it is tempting.* It is the converse of [[cat.cancel.retraction]], which holds in every category.
+
+  *What is missing.* To be monic is a condition on the arrows into $A$. A left inverse is an arrow from $B$ to $A$, and the condition does not supply one.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: monic-splits
+references:
+- S.p088-091.converse
+- cat.cancel.retraction
+requires:
+- atom: cat.cancel.mono
+  capability: read
+  reason: The hypothesis of the claim is that the arrow cancels on the left.
+- atom: cat.cancel.section
+  capability: read
+  reason: The conclusion of the claim is that the arrow is a section of some r.

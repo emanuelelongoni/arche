@@ -27,6 +27,7 @@ import Arche.Lessons.Category.PullbackForms
 import Arche.Lessons.Category.QuotientSchemes
 import Arche.Lessons.Category.Receipts
 import Arche.Lessons.Category.Recursion
+import Arche.Lessons.Category.Retractions
 import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Category.ArrowLaws
 import Arche.Lessons.Category.SetQuotients
@@ -73,6 +74,7 @@ import Arche.Lessons.Foundations.OrderOfElement
 import Arche.Lessons.Foundations.OrderOfPower
 import Arche.Lessons.Foundations.RationalGenerators
 import Arche.Lessons.Foundations.SubgroupLattice
+import Arche.Lessons.Foundations.SubgroupMeets
 import Arche.Lessons.Foundations.Subgroups
 import Arche.Lessons.Foundations.SubgroupsOfCyclic
 import Arche.Lessons.Free.Mirror
@@ -156,6 +158,7 @@ import Arche.Lessons.Fixing
 import Arche.Lessons.TowerReturn
 import Arche.Lessons.Rings.Centralisers
 import Arche.Lessons.Rings.Eisenstein
+import Arche.Lessons.Rings.FractionPairs
 import Arche.Lessons.Rings.LeftIdentity
 import Arche.Lessons.Rings.PrimeIrreducible
 import Arche.Lessons.Rings.PrimitiveProducts

@@ -46,3 +46,10 @@ relations:
   target: cat.cancel.loop.proof
   reason: That proof of the dual statement inserts the identity into one chain of equations. This one passes
     through two facts about monic arrows in general, the identity and the first factor of a composite.
+lean:
+  path: lean/Arche/Lessons/Category/Retractions.lean
+  declaration: Arche.Lessons.Category.Retractions.retraction
+  scope: The whole statement, for arbitrary arrows s and r of any category with objects and arrows in independent
+    universes, and with the one hypothesis that r after s is the identity at A. Step 1 is identityMonic,
+    step 2 is firstFactor, stated for any two composable arrows, and step 3 is the proof of retraction itself.
+    Nothing is assumed about s after r.

@@ -11,7 +11,7 @@ body: |-
 
   *Step 3: $f$ has no left inverse.* A left inverse would be an arrow $r \colon S \to D$ with $r \circ f = 1_D$. There is no arrow from $S$ to $D$ at all. So $f$ is monic without a left inverse, and the claim is false. $\blacksquare$
 
-  *The exception in $\mathbf{Set}$ is a different one.* If $B$ is a nonempty set, the function $\varnothing \to B$ is also monic without a left inverse ([[cat.cancel.edges]]). The reason lies in the sets: a function $B \to \varnothing$ would need a value at each member of $B$, and $\varnothing$ has none to offer. In the two-object category $D$ is not a set and has no members to count. The return is absent because the category was given no arrow from $S$ to $D$. The two arrows also behave differently on the other side. The arrow $f$ is epic ([[cat.cancel.balance.witness]]), while $\varnothing \to B$ is not.
+  *The exception in $\mathbf{Set}$ is a different one.* If $B$ is a nonempty set, the function $\varnothing \to B$ is also monic without a left inverse ([[cat.cancel.edges]]). The reason lies in the sets: a function $B \to \varnothing$ would need a value at each member of $B$, and $\varnothing$ has none to offer. In the two-object category the argument never asks about members of $D$ or $S$. The return is absent because the order allows no arrow from $S$ to $D$. The two arrows also behave differently on the other side. The arrow $f$ is epic ([[cat.cancel.balance.witness]]), while $\varnothing \to B$ is not.
 source:
   path: library/sources/S.p084-087.cancel.json
   part: monic-splits.witness
@@ -48,3 +48,12 @@ steps:
   - before
 - id: no-return
   output: There is no arrow from S to D, so f has no left inverse.
+lean:
+  path: lean/Arche/Lessons/Category/Retractions.lean
+  declaration: Arche.Lessons.Category.Retractions.monicWithoutRetraction
+  scope: The arrow f is monic, no arrow back composes with it to the identity at D, and so the claim fails.
+    D is false and S is true in the order on Bool. The claim is refuted for categories whose objects and
+    arrows lie in the lowest universe, which refutes it for all categories. Step 1 is onlyIdentityBefore,
+    step 2 is fileMonic and step 3 is noRetraction. The closing comparison is outside this declaration. Its
+    two companions are emptyDomain, for functions from an empty type to a nonempty one in any universe,
+    and fileEpic, which says that f is epic.

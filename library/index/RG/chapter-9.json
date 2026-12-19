@@ -356,7 +356,7 @@
       "about": "Even an infinite cyclic group is not cancellable.",
       "status": "missing",
       "atoms": [],
-      "gap": "No atom decides whether $\\mathbb{Z}$ is cancellable. Each of our counterexamples cancels an infinite direct sum or product.",
+      "gap": "No atom shows that $\\mathbb{Z}$ is not cancellable. Each of our counterexamples cancels an infinite direct sum or product. The claim is true: let $G_k$ be $C_{11} \\rtimes \\mathbb{Z}$ with $1$ acting as $x \\mapsto x^k$. Then $G_2 \\times \\mathbb{Z} \\cong G_8 \\times \\mathbb{Z}$, but $G_2 \\not\\cong G_8$.",
       "proof": {
         "compare": "not-printed"
       }
@@ -373,8 +373,7 @@
       "atoms": [
         "grp.products.cancellation",
         "grp.products.cancellation-forms-equivalent",
-        "grp.series.cancellation-and-roots",
-        "x.grp.abelian.finite-structure.11"
+        "grp.series.cancellation-and-roots"
       ],
       "proof": {
         "compare": "different",
@@ -588,8 +587,8 @@
       "about": "Cauchy's theorem, with a count: if a prime $p$ divides $|G|$, then $G$ has at least $p - 1$ elements of order $p$.",
       "status": "exact",
       "atoms": [
-        "x.grp.actions.cauchy.04",
         "grp.actions.solutions-of-x-to-the-p",
+        "x.grp.actions.cauchy.04",
         "grp.actions.cauchy"
       ],
       "proof": {
@@ -600,7 +599,7 @@
         ],
         "note": "The book sorts the tuples by an equivalence relation. We let a cyclic group act on them"
       },
-      "note": "The second atom gives more: the number of solutions of $x^p = e$ is a multiple of $p$."
+      "note": "The first atom gives more: the number of solutions of $x^p = e$ is a multiple of $p$."
     },
     {
       "id": "RG.n9.p-group",
@@ -857,7 +856,7 @@
           "grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-largest-subgroup-missing-the-cyclic",
           "grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order.proof-divide-the-exponent"
         ],
-        "note": "Both take a largest subgroup $X$ that misses the cyclic one and correct an outside element by a power of $u$. Ours works in $A/X$"
+        "note": "Both take a largest subgroup $X$ that misses $\\langle u \\rangle$, correct an outside element by a power of $u$ and contradict the choice of $X$. Ours works in $A/X$"
       }
     },
     {
@@ -1534,7 +1533,7 @@
       },
       "print": {
         "fault": "misprint",
-        "note": "The exercise announces that infinite cyclic groups are not cancellable. Its construction cancels an infinite product of groups of order 2, which is not cyclic."
+        "note": "The exercise announces that infinite cyclic groups are not cancellable. Its construction cancels an infinite product of groups of order 2, which is not cyclic. The announced claim is true, but this does not prove it."
       }
     }
   ]

@@ -1,0 +1,81 @@
+id: cat.group.epis.proof
+kind: proof
+cluster: cat-group
+status: draft
+body: |-
+  *Idea.* If $f$ misses something, we need two homomorphisms out of $H$ that agree on the image $K$ and differ elsewhere. Let $H$ permute the cosets of $K$. The elements of $K$ are those that keep the coset $K$ in its place. Now add a point that nothing moves, and let it change places with the coset $K$. This change is noticed only by elements that move $K$.
+
+  *Step 1: surjective implies epic.* Let $f$ be surjective and $g \circ f = h \circ f$. Each $y \in H$ is $f(x)$ for some $x \in G$. So $g(y) = g(f(x)) = h(f(x)) = h(y)$, and $g = h$.
+
+  For the converse, suppose $K = f(G) \ne H$. The image $K$ is a subgroup of $H$. We construct $\lambda$ and $\mu$.
+
+  *Step 2: the first homomorphism.* Let $\infty$ be a point that is not a coset, and put $X = H/K \cup \lbrace \infty \rbrace$. For $y \in H$ let
+  $$\lambda(y)(xK) = yxK, \qquad \lambda(y)(\infty) = \infty.$$
+  By [[grp.actions.coset-action]] the first rule is well defined, gives a permutation of $H/K$, and respects products. Since $\infty$ stays fixed, $\lambda(y)$ is a permutation of $X$ and $\lambda : H \to \mathrm{Sym}(X)$ is a homomorphism.
+
+  *Step 3: the second homomorphism.* Let $\tau \in \mathrm{Sym}(X)$ exchange the two points $K$ and $\infty$ and fix all other points. Put
+  $$\mu(y) = \tau\, \lambda(y)\, \tau^{-1}.$$
+  This is a homomorphism, since $\tau \lambda(y) \tau^{-1} \tau \lambda(z) \tau^{-1} = \tau \lambda(y) \lambda(z) \tau^{-1} = \tau \lambda(yz) \tau^{-1}$.
+
+  *Step 4: they agree on the image.* Let $k \in K$. Then $\lambda(k)(K) = kK = K$ and $\lambda(k)(\infty) = \infty$. So $\lambda(k)$ fixes both points that $\tau$ moves, and $\tau$ fixes all other points, which $\lambda(k)$ permutes among themselves. Hence $\lambda(k) \tau = \tau \lambda(k)$, and $\mu(k) = \lambda(k)$. Every $f(x)$ lies in $K$, so $\lambda \circ f = \mu \circ f$.
+
+  *Step 5: they differ outside it.* This is the decisive step. Choose $y \in H$ with $y \notin K$. Then $\lambda(y)(K) = yK \ne K$. On the other hand
+  $$\mu(y)(K) = \tau\bigl(\lambda(y)(\tau^{-1}(K))\bigr) = \tau(\lambda(y)(\infty)) = \tau(\infty) = K.$$
+  So $\lambda(y) \ne \mu(y)$, and $\lambda \ne \mu$. Therefore $f$ is not epic.
+
+  *Step 6: finite groups.* If $H$ is finite, then $K$ has finitely many cosets, so $X$ is finite and so is $\mathrm{Sym}(X)$. Step 1 applies to finite groups without change. So the same two arguments prove the equivalence among finite groups. $\blacksquare$
+
+  *Where the hypotheses enter.* $K$ has to be a subgroup, so that it has cosets and is fixed, as a point of $X$, by exactly the elements of $K$. It need not be normal. If it is, the quotient map $H \to H/K$ and the trivial homomorphism already show the failure. For a subgroup that is not normal there is no quotient group, and the point $\infty$ takes its place.
+
+  *Compared with sets.* The proof for sets colours the image blue and the rest gold, and compares this with the function that is blue everywhere. Suppose the two colours form a group and both functions are homomorphisms. Then blue is the identity element, and $K$ is the kernel of the first function, so $K$ is normal of index $2$. For any other image that is not all of $H$ this pair of functions is not available.
+source:
+  path: library/evidence/smith-build.md
+proves: cat.group.epis
+references:
+- cat.cancel.surjective.proof
+- grp.actions.coset-action
+annotations:
+  provenance:
+  - 'Written by Archē for #480.'
+requires:
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Cancel f on the right in step 1, and show in step 5 that it cannot be cancelled.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Check the product rule for λ and μ, and use that f respects products.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: An element of H permutes the left cosets of K by multiplication on the left.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: yK = K holds exactly for y in K.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compare homomorphisms element by element.
+relations:
+- relation: contrasts-with
+  target: cat.cancel.surjective.proof
+  reason: There the two test functions are two colourings, which are in general no homomorphisms.
+steps:
+- id: surjective
+  output: A surjective homomorphism can be cancelled on the right.
+- id: first
+  output: H permutes the cosets of K and one further fixed point.
+- id: second
+  output: Exchanging K with the further point, before and after, gives a second homomorphism.
+  after:
+  - first
+- id: agree
+  output: Elements of K fix both exchanged points, so the two homomorphisms agree on them.
+  after:
+  - second
+- id: differ
+  output: An element outside K moves the coset K under λ and fixes it under μ.
+  after:
+  - second
+- id: finite
+  output: For finite H all groups in the proof are finite.
+  after:
+  - agree
+  - differ

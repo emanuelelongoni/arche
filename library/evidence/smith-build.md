@@ -74,3 +74,16 @@ the book calls trivial or immediate are written out. On page 76 the book codes
 a group as a triple and observes that a homomorphism is no function between the
 triples. We add two groups on one set, which answers the reader who would
 rather take a group as its set of elements.
+
+## Epimorphisms of groups
+
+Ticket #480, units `S.n2.6.group-epis` and `S.n8.1.grp-epis`.
+
+* [Epic homomorphisms of groups are surjective](../atoms/cat-group/cat.group.epis.yaml), with its [proof](../atoms/cat-group/cat.group.epis.proof.yaml), for pages 34 and 86
+
+The book states the theorem twice and refers to another text for a proof. Its
+footnote on page 86 says why the proof for sets cannot be reused: the two test
+functions have to be homomorphisms. Our proof is a known argument, with the
+cosets of the image and one further point. It works for all groups at once.
+The remark that the two functions used for sets are homomorphisms only if the
+image has index two is ours.

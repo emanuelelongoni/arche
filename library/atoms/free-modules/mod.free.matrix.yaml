@@ -1,0 +1,41 @@
+id: mod.free.matrix
+kind: statement
+cluster: free-modules
+status: draft
+body: |-
+  Let $R$ be a ring with $1$, and let $n, m \ge 0$ be integers. Write the elements of $R^n$ as columns $v$ with components $v_1, \dots, v_n$. This is a left $R$-module with $(rv)_j = r\,v_j$. Let $e_j \in R^n$ be the column with $1$ in place $j$ and $0$ elsewhere.
+
+  1. *Standard basis.* The family $(e_1, \dots, e_n)$ is a basis of $R^n$, and the coordinates of $v$ are its components.
+
+  2. *Columns are images, over any ring.* Let $A = (a_{ij})$ be an $m \times n$ matrix with entries in $R$. There is exactly one linear map $T_A \colon R^n \to R^m$ that sends $e_j$ to the $j$-th column of $A$ for every $j$. It is given by
+  $$T_A(v)_i = \sum_{j=1}^n v_j\, a_{ij} \qquad (1 \le i \le m).$$
+  Every linear map $T \colon R^n \to R^m$ is $T_A$ for exactly one matrix $A$, the matrix whose $j$-th column is $T(e_j)$.
+
+  3. *The matrix product, over a commutative ring.* Let $A \cdot v$ be the column with entries $\sum_j a_{ij} v_j$. If $R$ is commutative, then $T_A(v) = A \cdot v$. So $v \mapsto A \cdot v$ is linear, and every linear map $R^n \to R^m$ is $v \mapsto A \cdot v$ for exactly one $m \times n$ matrix $A$.
+
+  4. *The side matters.* If $v \mapsto A \cdot v$ is a linear map $R^1 \to R^1$ of left modules for every $1 \times 1$ matrix $A$, then $R$ is commutative.
+
+  *Degenerate case.* If $n = 0$ or $m = 0$, there is one $m \times n$ matrix, with no entries, and one linear map $R^n \to R^m$, the zero map.
+source:
+  path: library/sources/A.p336-339.free-maps.json
+  part: matrix
+references:
+- A.p336-339.components
+- A.p336-339.free-maps
+- A.p336-339.recipe
+- arche.free.side
+requires:
+- atom: mod.free.basis
+  capability: read
+  reason: Part 1 says that the unit columns form a basis.
+- atom: mod.free.coordinates
+  capability: read
+  reason: Part 1 names the coordinates of a column.
+- atom: mod.balance.linear
+  capability: read
+  reason: Linear means compatible with sums and with scalars acting on the left.
+relations:
+- relation: specialises
+  target: mod.free.extension
+  reason: The first half of part 2 is the case of the basis e₁, …, eₙ of Rⁿ, with the columns of A as the prescribed
+    values in Rᵐ.

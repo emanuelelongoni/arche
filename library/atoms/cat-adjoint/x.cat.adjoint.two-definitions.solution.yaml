@@ -1,0 +1,134 @@
+id: x.cat.adjoint.two-definitions.solution
+kind: solution
+cluster: cat-adjoint
+status: draft
+body: |-
+  *Idea.* A natural family of bijections is determined by what it does to identity arrows. Every $d : FA \to B$ is $d \circ 1_{FA}$, so naturality computes $\varphi(d)$ from $\varphi(1_{FA})$. Those images of identities are the unit, and in the other direction they are the counit. Conversely, the same formulas rebuild the whole family from $\eta$ and $\varepsilon$, and the triangle identities are what makes the rebuilt maps inverse to each other.
+
+  Conditions 1 and 2 on $\varphi$ are those of [[cat.adjoint.hom]], naturality in $B$ and in $A$. Triangles 1 and 2 are those of [[cat.adjoint.unit-counit]].
+
+  **From $\varphi$ to $(\eta, \varepsilon)$.** Let $\varphi$ be a natural family of bijections. Take the images of identities in both directions,
+  $$\eta_A = \varphi_{A,FA}(1_{FA}) : A \to GFA, \qquad \varepsilon_B = \varphi_{GB,B}^{-1}(1_{GB}) : FGB \to B.$$
+
+  *Step 1: these arrows determine $\varphi$ and its inverse.* For all $d : FA \to B$ in $\mathcal D$ and $f : A \to GB$ in $\mathcal C$,
+  $$\varphi_{A,B}(d) = G(d) \circ \eta_A, \qquad \varphi_{A,B}^{-1}(f) = \varepsilon_B \circ F(f).$$
+  For the first, write $d = d \circ 1_{FA}$ and use condition 1, which gives $\varphi_{A,B}(d \circ 1_{FA}) = G(d) \circ \varphi_{A,FA}(1_{FA})$. For the second, use condition 2 for the arrow $f : A \to GB$:
+  $$\varphi_{A,B}(\varepsilon_B \circ F(f)) = \varphi_{GB,B}(\varepsilon_B) \circ f = 1_{GB} \circ f = f.$$
+  Apply $\varphi_{A,B}^{-1}$ to both ends. This is the decisive step for the first half, and the rest of the half is read off from it.
+
+  *Step 2: $\eta$ is natural.* This is [[cat.adjoint.unit]].
+
+  *Step 3: $\varepsilon$ is natural.* Let $h : B \to B'$ be an arrow of $\mathcal D$. The arrows $h \circ \varepsilon_B$ and $\varepsilon_{B'} \circ F(G(h))$ both go from $FGB$ to $B'$. Condition 1 gives
+  $$\varphi_{GB,B'}(h \circ \varepsilon_B) = G(h) \circ \varphi_{GB,B}(\varepsilon_B) = G(h) \circ 1_{GB} = G(h).$$
+  In step 1 we computed $\varphi(\varepsilon \circ F(f)) = f$. For $f = G(h) : GB \to GB'$ this equation reads $\varphi_{GB,B'}(\varepsilon_{B'} \circ F(G(h))) = G(h)$. The two arrows have the same image under the injective map $\varphi_{GB,B'}$, so they are equal.
+
+  *Step 4: the triangles.* Put $d = \varepsilon_B$ in the first formula of step 1 and $f = \eta_A$ in the second:
+  $$G(\varepsilon_B) \circ \eta_{GB} = \varphi_{GB,B}(\varepsilon_B) = 1_{GB}, \qquad \varepsilon_{FA} \circ F(\eta_A) = \varphi_{A,FA}^{-1}(\eta_A) = 1_{FA}.$$
+  So $(\eta, \varepsilon)$ is an adjunction by unit and counit.
+
+  **From $(\eta, \varepsilon)$ to $\varphi$.** Now let $\eta$ and $\varepsilon$ be natural transformations that satisfy both triangle identities. Step 1 tells us what to try. For all $A$ and $B$ define
+  $$T_{A,B} : \mathcal D(FA, B) \to \mathcal C(A, GB),\quad T_{A,B}(d) = G(d) \circ \eta_A,$$
+  $$S_{A,B} : \mathcal C(A, GB) \to \mathcal D(FA, B),\quad S_{A,B}(f) = \varepsilon_B \circ F(f).$$
+
+  *Step 5: $S_{A,B}$ is the inverse of $T_{A,B}$.* Let $d : FA \to B$. Since $F$ preserves composites, and then by naturality of $\varepsilon$ at $d$ and triangle 1,
+  $$S(T(d)) = \varepsilon_B \circ F(G(d)) \circ F(\eta_A) = d \circ \varepsilon_{FA} \circ F(\eta_A) = d \circ 1_{FA} = d.$$
+  Let $f : A \to GB$. Since $G$ preserves composites, and then by naturality of $\eta$ at $f$ and triangle 2,
+  $$T(S(f)) = G(\varepsilon_B) \circ G(F(f)) \circ \eta_A = G(\varepsilon_B) \circ \eta_{GB} \circ f = 1_{GB} \circ f = f.$$
+  This is the decisive step for the second half. In each line naturality moves the given arrow to the outside, and what is left is one of the triangles.
+
+  *Step 6: $T$ is natural in both variables.* For $d : FA \to B$ and $h : B \to B'$,
+  $$T_{A,B'}(h \circ d) = G(h \circ d) \circ \eta_A = G(h) \circ G(d) \circ \eta_A = G(h) \circ T_{A,B}(d),$$
+  which is condition 1. For $c : A \to A'$ and $d : FA' \to B$, naturality of $\eta$ at $c$ gives
+  $$T_{A,B}(d \circ F(c)) = G(d) \circ G(F(c)) \circ \eta_A = G(d) \circ \eta_{A'} \circ c = T_{A',B}(d) \circ c,$$
+  which is condition 2. So $T$ is an adjunction by hom-sets.
+
+  **The two constructions are inverse to each other.**
+
+  *Step 7: from $\varphi$ and back.* Start with $\varphi$ and form $\eta$ and $\varepsilon$ as in the first half. The family $T$ built from them is $T_{A,B}(d) = G(d) \circ \eta_A$, and this is $\varphi_{A,B}(d)$ by the first formula of step 1. A bijection is determined by its values, and its inverse is then determined too. So $T = \varphi$ as families of bijections.
+
+  *Step 8: from $(\eta, \varepsilon)$ and back.* Start with $(\eta, \varepsilon)$ and form $T$, whose inverse is $S$. Its unit and counit have the components
+  $$T_{A,FA}(1_{FA}) = G(1_{FA}) \circ \eta_A = \eta_A, \qquad S_{GB,B}(1_{GB}) = \varepsilon_B \circ F(1_{GB}) = \varepsilon_B,$$
+  because $G$ and $F$ preserve identities. A natural transformation is determined by its components, so the pair we return to is $(\eta, \varepsilon)$. $\blacksquare$
+
+  *What has been shown.* For fixed $F$ and $G$, the passage $\varphi \mapsto (\eta, \varepsilon)$ is a bijection from the natural families of bijections to the pairs that satisfy the triangle identities, and $(\eta, \varepsilon) \mapsto T$ is its inverse. In particular one kind of data exists for $F$ and $G$ exactly when the other does.
+
+  *Where the hypotheses enter.* In the first half, condition 1 gives the formula for $\varphi$ and condition 2 gives the formula for $\varphi^{-1}$. Injectivity of $\varphi$ is used in step 3. In the second half, triangle 1 and naturality of $\varepsilon$ give $S \circ T = 1$, while triangle 2 and naturality of $\eta$ give $T \circ S = 1$. Step 6 uses no triangle. It needs only that $G$ is a functor and that $\eta$ is natural.
+
+  *No objects.* If one of the categories has no objects, neither has the other, because $F$ and $G$ send objects to objects. Steps 1 to 8 remain valid as they stand. Each formula and each equation in them is stated for objects $A$ of $\mathcal C$ or $B$ of $\mathcal D$, so in this case there is nothing to compute and nothing to check.
+source:
+  path: library/sources/B.x5.1.json
+  part: solution
+solves: x.cat.adjoint.two-definitions
+lean:
+  path: lean/Arche/Lessons/Category/AdjunctionDefinitions.lean
+  declaration: Arche.Lessons.Category.AdjunctionDefinitions.two_definitions
+  scope: >-
+    The whole solution, for arbitrary categories C and D with independent universes for objects and arrows and
+    fixed functors F and G in opposite directions, with no further hypothesis. Concludes an equivalence between
+    the structures HomAdjunction (cat.adjoint.hom) and UnitAdjunction (cat.adjoint.unit-counit), whose forward
+    map has the two images of identities as components and whose inverse has the maps T and S of the prose as
+    its bijection and inverse. transpose_formula, transpose_counit and inverse_formula are step 1,
+    Adjoint.square is step 2, counit_square is step 3, triangle_left_of_hom and triangle_right_of_hom are step
+    4, S_T and T_S are step 5, T_natural_right and T_natural_left are step 6, return_hom is step 7 and
+    return_unit is step 8. The separate theorem no_objects proves one sentence of the closing remark, that C has
+    no objects if and only if D has none. It constructs no adjunction. For such categories two_definitions
+    applies unchanged, and the naturality squares, the triangles and the bijections it checks are vacuous,
+    because each of them is quantified over objects of C or D.
+references:
+- arche.adjunction.two-definitions
+- B.x5.1.unit
+- B.x5.1.transpose
+requires:
+- atom: cat.adjoint.hom
+  capability: apply
+  reason: Conditions 1 and 2 give steps 1 and 3, and they are what step 6 has to verify for T.
+- atom: cat.adjoint.unit-counit
+  capability: apply
+  reason: The triangle identities are the goal of step 4 and the input of step 5.
+- atom: cat.adjoint.unit
+  capability: apply
+  reason: Step 2 is the naturality of the images of the identities of FA, for a natural family of bijections.
+- atom: cat.bidual.transformation
+  capability: apply
+  reason: Use the naturality squares of η and ε in steps 5 and 6, and compare natural transformations by components
+    in step 8.
+- atom: cat.forget.functor
+  capability: apply
+  reason: F and G preserve composites in steps 5 and 6 and identities in step 8.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Insert and remove identities and regroup composites throughout.
+- atom: cat.quotients.bijection
+  capability: apply
+  reason: Each φ is injective, which step 3 uses, and has an inverse, which defines the counit.
+steps:
+- id: formulas
+  output: φ(d) = G(d) ∘ η_A and φ⁻¹(f) = ε_B ∘ F(f), where η and ε are the images of identities.
+- id: unit-natural
+  output: η is a natural transformation from the identity functor of C to GF.
+- id: counit-natural
+  output: ε is a natural transformation from FG to the identity functor of D.
+  after:
+  - formulas
+- id: triangles
+  output: η and ε satisfy both triangle identities.
+  after:
+  - formulas
+- id: inverse
+  output: For given η and ε, the maps T(d) = G(d) ∘ η_A and S(f) = ε_B ∘ F(f) are inverse to each other.
+- id: natural
+  output: T is natural in B and in A.
+- id: return-hom
+  output: Starting from φ, the family T built from its unit and counit is φ.
+  after:
+  - formulas
+  - unit-natural
+  - counit-natural
+  - triangles
+  - inverse
+  - natural
+- id: return-unit
+  output: Starting from η and ε, the unit and counit of T are η and ε.
+  after:
+  - inverse
+  - natural

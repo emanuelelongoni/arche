@@ -1,0 +1,74 @@
+id: ring.crt.false-product-any-ring.witness
+kind: witness
+cluster: ring-crt
+status: draft
+refutes: ring.crt.false-product-any-ring
+body: |-
+  Let $k$ be a field and let $R$ be the ring of upper triangular $2 \times 2$ matrices over $k$. Let
+  $$I = \left\lbrace \begin{pmatrix} 0 & u \\ 0 & v \end{pmatrix} \right\rbrace, \qquad
+    J = \left\lbrace \begin{pmatrix} u & v \\ 0 & 0 \end{pmatrix} \right\rbrace \qquad (u, v \in k),$$
+  and write $e_{11}, e_{12}, e_{22}$ for the matrices with one entry $1$, in the place shown, and zeros elsewhere.
+
+  *Step 1: two-sided ideals.* Upper triangular matrices multiply on the diagonal entry by entry: the $(1,1)$ entry of $mn$ is $m_{11}n_{11}$, and the $(2,2)$ entry is $m_{22}n_{22}$. So the matrices with $m_{11} = 0$ absorb products on both sides, and so do those with $m_{22} = 0$.
+
+  *Step 2: comaximal.* $e_{22} \in I$, $e_{11} \in J$ and $e_{22} + e_{11} = 1$. So $I + J = R$.
+
+  *Step 3: the product $IJ$ is zero.* For an element of $I$ followed by an element of $J$,
+  $$\begin{pmatrix} 0 & u \\ 0 & v \end{pmatrix}\begin{pmatrix} u' & v' \\ 0 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix},$$
+  because the zero column of the first meets the only row of the second that can be nonzero.
+
+  *Step 4: the intersection is not zero.* The matrix $e_{12}$ lies in $I$ and in $J$. Its class modulo $IJ = 0$ is not zero, but it is sent to the zero pair. The map is not injective, so it is not an isomorphism.
+
+  *Step 5: what the product misses.* In the other order $e_{11}e_{12} = e_{12}$, with $e_{11} \in J$ and $e_{12} \in I$. If $m \in I \cap J$, then $m = m_{12}e_{12} = e_{11}m$. So $I \cap J \subseteq JI$, and the reverse inclusion holds by absorption. Hence $I \cap J = JI$, and the whole intersection comes from the order that $IJ$ leaves out. This agrees with $I \cap J = IJ + JI$ in [[ring.crt.product]].
+source:
+  path: library/sources/R.p077-080.remainders.json
+  part: false-product.witness
+references:
+- arche.crt.product-witness
+- ring.crt.product
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Check both absorption laws for I and J.
+- atom: ring.divisors.rows
+  capability: apply
+  reason: Multiply row by column, with entries in the field k in place of the integers.
+- atom: ring.forced.classeslaw
+  capability: apply
+  reason: A class is zero exactly when its representative lies in the ideal.
+- atom: cat.quotients.bijection
+  capability: apply
+  reason: An isomorphism is injective, so a nonzero class sent to zero refutes the claim.
+relations:
+- relation: same-idea-as
+  target: ring.split.two-sided.witness
+  reason: Both use the two diagonal idempotents and one off-diagonal matrix unit that one of them fixes on one side and kills on the other.
+lean:
+  path: lean/Arche/Lessons/Rings/Remainders.lean
+  declaration: Arche.Lessons.Rings.Remainders.product_fails
+  scope: >-
+    Every field k, with the ring upper k of upper triangular 2 × 2 matrices and the ideals I₁ and J₂ given
+    by a zero diagonal entry. Comaximality, I₁ * J₂ = ⊥, the nonzero class of e₁₂ sent to the zero pair,
+    the existence of the map in the claim, its failure to be injective, and the absence of a ring
+    isomorphism with its formula. Then e₁₁e₁₂ = e₁₂, e₁₁m = m on the intersection, and I₁ ⊓ J₂ = J₂ * I₁.
+    Step 1 is diagonal and the two ideals with their instances. Step 2 is comaximal, step 3 is product_zero
+    and zero_ideal, step 4 is failure, and step 5 is other_order with the last part of product_fails.
+steps:
+- id: ideals
+  output: Vanishing of one diagonal entry defines a two-sided ideal.
+- id: comaximal
+  output: e₂₂ ∈ I and e₁₁ ∈ J have sum 1.
+  after:
+  - ideals
+- id: product
+  output: Every product of an element of I and an element of J, in this order, is 0, so IJ = 0.
+  after:
+  - ideals
+- id: failure
+  output: e₁₂ lies in I ∩ J and is not 0, so its class modulo IJ is a nonzero element of the kernel.
+  after:
+  - product
+- id: other-order
+  output: e₁₁ m = m for every m in I ∩ J, so I ∩ J = JI.
+  after:
+  - ideals

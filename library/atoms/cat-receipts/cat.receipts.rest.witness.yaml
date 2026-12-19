@@ -1,0 +1,107 @@
+id: cat.receipts.rest.witness
+kind: witness
+cluster: cat-receipts
+status: draft
+body: |-
+  *Idea.* Do everything twice, side by side. A category made of two independent copies of the sets inherits each construction on the list, because each can be carried out in one copy at a time. A global element, however, has to choose a member in both copies at once. An object that is empty in one copy has no global elements, whatever it contains in the other.
+
+  *The category.* An object of $\mathbf{Set}^2$ is a pair $X = (X_0, X_1)$ of sets. An arrow $f : X \to Y$ is a pair of functions $f_0 : X_0 \to Y_0$ and $f_1 : X_1 \to Y_1$. Composites and identities are formed in each coordinate.
+
+  *Step 1: work in one coordinate at a time.* Two arrows are equal exactly when both coordinates are equal, and composites are coordinatewise. So an equation between arrows holds exactly when it holds in both coordinates. If in each coordinate exactly one function satisfies some given equations, then the pair of these two functions is the only arrow that satisfies them in $\mathbf{Set}^2$.
+
+  *Step 2: the constructions.* Each of the following is the corresponding construction on sets in each coordinate, so step 1 applies.
+  - The object $1 = (\lbrace \star \rbrace, \lbrace \star \rbrace)$ is terminal, because there is exactly one function from a set to $\lbrace \star \rbrace$. A global element of $X$ therefore consists of a member of $X_0$ and a member of $X_1$. The object $(\varnothing, \varnothing)$ has none.
+  - $X \times Y = (X_0 \times Y_0, X_1 \times Y_1)$, with the two projections in each coordinate. The only function with prescribed components $a$ and $b$ is $t \mapsto (a(t), b(t))$.
+  - $Z^Y$ is the pair of function sets $Z_i^{Y_i}$, with evaluation in each coordinate. The arrow $g \times \mathrm{id}_Y$ is $g_i \times \mathrm{id}$ in coordinate $i$, and there exactly one $g_i$ works.
+  - The pullback of $f : X \to Z$ and $g : Y \to Z$ has coordinates $\lbrace (x, y) : f_i(x) = g_i(y) \rbrace$. If $f_i \circ a = g_i \circ b$, then $t \mapsto (a(t), b(t))$ is the only function into this set with components $a$ and $b$.
+  - $(\mathbb{N}, \mathbb{N})$, with zero and the successor in each coordinate, is a natural numbers object, by recursion in each coordinate.
+
+  *Step 3: monic and epic arrows, read in one coordinate.* Let $m : S \to X$ be monic, and let $a, b : T \to S_0$ be functions with $m_0 \circ a = m_0 \circ b$. There is exactly one function $\varnothing \to S_1$. With it as second coordinate, $a$ and $b$ become two arrows $(T, \varnothing) \to S$ with equal composites with $m$. So they are equal, and $a = b$. Thus $m_0$ is monic in sets, and it is injective. Exchanging the coordinates, $m_1$ is injective.
+
+  Let $e : A \to B$ be epic, and let $g, h : B_0 \to T$ be functions with $g \circ e_0 = h \circ e_0$. There is exactly one function $B_1 \to \lbrace \star \rbrace$. With it as second coordinate, $g$ and $h$ become two arrows $B \to (T, \lbrace \star \rbrace)$ with equal composites with $e$. So $g = h$. Thus $e_0$ is epic in sets, and it is surjective. The same holds for $e_1$.
+
+  *Step 4: the classifier.* Let $\Omega = (\lbrace \mathsf{yes}, \mathsf{no} \rbrace, \lbrace \mathsf{yes}, \mathsf{no} \rbrace)$ and let $\top : 1 \to \Omega$ select yes in both coordinates. A square in $\mathbf{Set}^2$ is a pullback exactly when both of its coordinate squares are pullbacks of sets. If both are, then step 1 pairs the two mediating functions. Conversely, let the square be a pullback, and take a commuting square on the first coordinate corner, with source $T$. Extend its two legs by the empty functions to a commuting square with source $(T, \varnothing)$. The second coordinate of an arrow out of $(T, \varnothing)$ is forced, so the one mediating arrow in $\mathbf{Set}^2$ amounts to one mediating function in the first coordinate. The second coordinate is treated in the same way.
+
+  Now let $s : S \to X$ be monic. By step 3 both $s_i$ are injective, so for each $i$ exactly one $\chi_i : X_i \to \lbrace \mathsf{yes}, \mathsf{no} \rbrace$ makes $s_i$ the pullback of the function selecting yes. Hence $(\chi_0, \chi_1)$ is the only arrow $X \to \Omega$ that makes $s$ a pullback of $\top$.
+
+  *Step 5: choice.* Let $e : A \to B$ be epic. By step 3 both $e_i$ are surjective. Choose for each $b$ in $B_i$ a member $r_i(b)$ of $A_i$ with $e_i(r_i(b)) = b$. Then $r = (r_0, r_1)$ satisfies $e \circ r = \mathrm{id}_B$. This uses the axiom of choice for the sets we started from.
+
+  *Step 6: global elements miss a difference.* This is the decisive step. Let
+  $$X = (\lbrace \star \rbrace, \varnothing), \qquad Y = (\lbrace \mathsf{yes}, \mathsf{no} \rbrace, \lbrace \star \rbrace).$$
+  Let $f, g : X \to Y$ have first coordinates $f_0(\star) = \mathsf{yes}$ and $g_0(\star) = \mathsf{no}$, and the empty function as second coordinate. Then $f \ne g$. A global element of $X$ would need a member of $\varnothing$ in its second coordinate, so $X$ has none. Hence $f$ and $g$ agree on all global elements of $X$, for lack of any, and $1$ is not a separator. $\blacksquare$
+
+  *The printed list.* Step 2 gives a pullback of every pair of arrows with a common target. Smith's axiom (7) asks for one only when the second arrow is a global element $1 \to Z$, and this is a special case. So $\mathbf{Set}^2$ satisfies his axioms (1), (2) and (4) to (10) as printed, and it fails (3).
+source:
+  path: library/sources/S.p104-107.separator.json
+  part: rest.witness
+references:
+- S.p104-107.product-category
+- S.p104-107.classifier
+- arche.receipts.rest
+refutes: cat.receipts.rest.claim
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Pairs of functions are composed and compared one coordinate at a time.
+- atom: cat.products.binary
+  capability: apply
+  reason: Step 2 checks the universal property of a binary product in each coordinate.
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Step 2 checks the universal property of a pullback, and step 4 uses that test in both directions.
+- atom: cat.exponentials.set
+  capability: apply
+  reason: Exactly one family of functions corresponds to a function on pairs, in each coordinate.
+- atom: cat.recursion.iterator
+  capability: apply
+  reason: Recursion on the natural numbers gives exactly one function in each coordinate.
+- atom: cat.cancel.injective
+  capability: apply
+  reason: In sets a monic function is injective, used in step 3.
+- atom: cat.cancel.surjective
+  capability: apply
+  reason: In sets an epic function is surjective, used in step 3.
+- atom: cat.cues.classifier
+  capability: apply
+  reason: Step 4 uses the one row that classifies an injection of sets, in each coordinate.
+- atom: grp.order.axiom-of-choice
+  capability: apply
+  reason: Step 5 chooses a preimage for every member of each target at once.
+- atom: cat.receipts.separator
+  capability: apply
+  reason: Step 6 gives distinct arrows that no global element tells apart.
+lean:
+  path: lean/Arche/Lessons/Category/SeparatingTerminal.lean
+  declaration: Arche.Lessons.Category.SeparatingTerminal.rest_fails
+  scope: Pairs of types in any universe u, with every item of the claim as a field of the structure
+    Rest, and the two distinct arrows out of an object without global elements. The lemmas
+    coordinates and unique_pair are step 1. The lemmas pairs_terminal, global, pairs_void,
+    pairs_product, pairs_curry, pairs_pull and pairs_iterate are step 2, mono_coordinates and
+    epi_coordinates step 3, pull_coordinates and pairs_classify step 4, pairs_section step 5 and
+    fails step 6. The field pull of Rest asks for a pullback of every pair of arrows with a common target. Taking
+    the second arrow from the terminal object gives axiom (7) as Smith prints it. The theorem rest_claim_false negates the claim for categories with objects in
+    universe u + 1 and arrows in universe u.
+steps:
+- id: coordinates
+  output: Equations and unique solutions in pairs of sets can be handled in each coordinate separately.
+- id: constructions
+  output: The terminal object, an object without global elements, products, exponentials, pullbacks and the natural numbers object.
+  after:
+  - coordinates
+- id: cancel
+  output: A monic arrow has two injective coordinates, and an epic arrow has two surjective ones.
+  after:
+  - coordinates
+- id: classifier
+  output: The pair of two-element sets, with yes selected twice, classifies subobjects.
+  after:
+  - constructions
+  - cancel
+- id: choice
+  output: Every epic arrow has a section, chosen in each coordinate.
+  after:
+  - cancel
+- id: fails
+  output: Two distinct arrows out of an object without global elements, so the terminal object does not separate.
+  after:
+  - constructions

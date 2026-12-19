@@ -1,0 +1,97 @@
+id: fld.radical.step-embeds-in-roots-of-unity.proof
+kind: proof
+cluster: radical-step
+status: draft
+body: |-
+  *Idea.* An automorphism of $K(a)$ over $K$ is determined by the image of $a$. Since $a^n$ lies in $K$, that image can only be $a$ multiplied by an $n$th root of unity. These factors lie in $K$, so the automorphisms do not move them. Composing two automorphisms therefore multiplies their factors.
+
+  If $a = 0$, then $L = K$, the group is trivial, and all the claims hold. From now on let $a \ne 0$ and put $c = a^n \in K$. Write
+  $$X^n - 1 = (X - \omega_1) \cdots (X - \omega_n), \qquad \omega_i \in K,$$
+  where an $\omega_i$ may be repeated. There is no other constant factor, because $X^n - 1$ is monic.
+
+  *Step 1: no new roots of unity.* Let $b$ lie in an extension of $K$ and let $b^n = 1$. Putting $X = b$ gives $(b - \omega_1) \cdots (b - \omega_n) = 0$, so $b$ is one of the $\omega_i$. Hence $b \in \mu_n(K)$.
+
+  *Step 2: $L/K$ is normal.* Put $X/a$ for $X$ in the factorisation and multiply by $a^n$. In $L[X]$ this gives
+  $$X^n - c = (X - \omega_1 a) \cdots (X - \omega_n a).$$
+  So $X^n - c \in K[X]$ splits in $L$. Since $a$ is one of its roots and $L = K(a)$, the field $L$ is generated over $K$ by the roots. Thus $L$ is a splitting field of $X^n - c$ over $K$, and a splitting field is normal.
+
+  *Step 3: the factor of an automorphism.* Let $\sigma \in \operatorname{Gal}(L/K)$ and put $\chi(\sigma) = \sigma(a)/a$. Because $\sigma$ fixes $c$, we have $\sigma(a)^n = \sigma(c) = c = a^n$, so $\chi(\sigma)^n = 1$. By step 1, $\chi(\sigma)$ lies in $\mu_n(K)$.
+
+  *Step 4: products go to products.* This is the decisive step. Let $\sigma, \tau \in \operatorname{Gal}(L/K)$. Since $\chi(\tau)$ lies in $K$, it is fixed by $\sigma$. Hence
+  $$(\sigma\tau)(a) = \sigma\bigl(\chi(\tau)\, a\bigr) = \chi(\tau)\, \sigma(a) = \chi(\tau)\, \chi(\sigma)\, a,$$
+  and $\chi(\sigma\tau) = \chi(\sigma)\chi(\tau)$.
+
+  *Step 5: $\chi$ is injective.* Suppose that $\chi(\sigma) = 1$, that is, $\sigma(a) = a$. The elements of $L$ fixed by $\sigma$ form a field that contains $K$ and $a$, so it is all of $K(a) = L$. Thus $\sigma$ is the identity. A homomorphism with trivial kernel is injective.
+
+  *Step 6: the group is abelian.* Multiplication in $K$ is commutative, so $\chi(\sigma\tau) = \chi(\sigma)\chi(\tau) = \chi(\tau)\chi(\sigma) = \chi(\tau\sigma)$. By step 5, $\sigma\tau = \tau\sigma$.
+
+  *Step 7: separability.* Let $n \ne 0$ in $K$. Then $X^n - 1$ has no multiple root, so the $\omega_i$ are distinct. Since $a \ne 0$, the roots $\omega_i a$ of $X^n - c$ are distinct too. So $L$ is a splitting field of a separable polynomial, and $L/K$ is a Galois extension. $\blacksquare$
+
+  *Where the hypotheses enter.* That $K$ contains the $n$th roots of unity is used twice. In step 2 it puts all the roots $\omega_i a$ of $X^n - c$ in $L$. Through step 1 it places $\chi(\tau)$ in $K$, where $\sigma$ fixes it. The condition $n \ne 0$ in $K$ is used only in step 7. The polynomial $X^n - c$ is not assumed to be irreducible, so $n$ need not be the degree of $L$ over $K$.
+
+  *The printed form.* Roman fixes a primitive $n$th root of unity $\omega$ and writes $\sigma(a) = \omega^{k_\sigma} a$. The factor $\omega^{k_\sigma}$ is $\chi(\sigma)$, which does not depend on the choice of $\omega$.
+source:
+  path: library/sources/F.p163-166.radical-step.json
+  part: step.proof
+proves: fld.radical.step-embeds-in-roots-of-unity
+references:
+- F.radical-step.embedding
+- arche.radical-step.scope
+requires:
+- atom: fld.choices.generator
+  capability: apply
+  reason: A field that contains K and a contains K(a). This is used in steps 2 and 5.
+- atom: fld.choices.splitting
+  capability: apply
+  reason: Factor Xⁿ − 1 over K in step 1, and read separability as simple roots in step 7.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Substitute X/a in a factorisation and compare the two sides.
+- atom: ring.witt.field
+  capability: apply
+  reason: Divide by a ≠ 0, and use that a product in a field is 0 only if a factor is.
+- atom: fld.cube.galois
+  capability: apply
+  reason: A splitting field of one polynomial is normal, and it is Galois if the polynomial is separable.
+- atom: fld.unity.separable-iff
+  capability: apply
+  reason: For n ≠ 0 in K the polynomial Xⁿ − 1 has no multiple root.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Deduce injectivity in step 5 from a trivial kernel.
+steps:
+- id: base
+  output: Every nth root of unity in an extension of K lies in K.
+- id: normal
+  output: Xⁿ − aⁿ is the product of the X − ωᵢa, so L is its splitting field over K and is normal.
+- id: factor
+  output: χ(σ) = σ(a)/a is an nth root of unity in K.
+  after:
+  - base
+- id: product
+  output: Since σ fixes χ(τ), we get χ(στ) = χ(σ)χ(τ).
+  after:
+  - factor
+- id: injective
+  output: If χ(σ) = 1, then σ fixes K and a, so it is the identity.
+  after:
+  - product
+- id: abelian
+  output: χ(στ) = χ(τσ), hence στ = τσ.
+  after:
+  - product
+  - injective
+- id: separable
+  output: If n ≠ 0 in K, the roots ωᵢa are distinct and L/K is Galois.
+  after:
+  - normal
+lean:
+  path: lean/Arche/Lessons/RadicalStep.lean
+  declaration: Arche.RadicalStep.step
+  scope: |-
+    All four parts and the trivial step, for arbitrary fields K and L, every n ≥ 1 with Xⁿ − 1 split over K,
+    L = K(a) and aⁿ in K. The homomorphism to the roots of unity is given with its value σ(a)/a and assumes a ≠ 0.
+    Separability and the Galois property assume n ≠ 0 in K. Step 1 is root_in_base. Step 2 is binomial_factors,
+    splitting_field and step_normal. Steps 3 to 7 are factor_is_root, factor_mul, factor_injective, step_abelian
+    and step_galois. The case a = 0 is base_generator, which covers every a in K. The remark on the cube root of 2
+    in the statement is certified separately by Arche.CubeRoutes.firstTrip.

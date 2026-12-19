@@ -12,7 +12,8 @@ def read(key):
 
 def test_trace_both_coefficient_tests_and_the_repaired_desk():
     report = read("lin.coords.test")
-    assert report["appearances"][:2] == ["L.p069-072.zero", "L.p073-076.basis"]
+    assert report["appearances"][:3] == [
+        "L.p069-072.zero", "L.p073-076.representation", "L.p073-076.basis"]
     assert report["occurrences"]["L.p069-072.zero"]["pdf"] == [71, 71]
     assert report["occurrences"]["L.p073-076.basis"]["printed"] == [61, 61]
     mix = read("lin.coords.spare.witness")

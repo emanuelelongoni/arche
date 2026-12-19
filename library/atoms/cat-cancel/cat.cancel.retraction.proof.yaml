@@ -1,0 +1,55 @@
+id: cat.cancel.retraction.proof
+kind: proof
+cluster: cat-cancel
+status: draft
+body: |-
+  *Idea.* The composite $r \circ s$ is an identity, and an identity certainly cancels. If a composite cancels, then so does the arrow that is applied first in it. Here that arrow is $s$.
+
+  *Step 1: an identity is monic.* Let $g, h \colon X \to A$ satisfy $1_A \circ g = 1_A \circ h$. Then $g = 1_A \circ g = 1_A \circ h = h$.
+
+  *Step 2: if a composite is monic, its first factor is monic.* This step carries the argument. Let $q \colon A \to B$ and $p \colon B \to C$ be arrows such that $p \circ q$ is monic, and let $g, h \colon X \to A$ satisfy $q \circ g = q \circ h$. We may apply $p$ after both sides:
+  $$p \circ (q \circ g) = p \circ (q \circ h).$$
+  By associativity this says $(p \circ q) \circ g = (p \circ q) \circ h$. Now the whole composite $p \circ q$ stands in front of $g$ and $h$, and it cancels. Hence $g = h$, and $q$ is monic.
+
+  *Step 3: apply this to $r \circ s$.* By hypothesis $r \circ s = 1_A$, which is monic by step 1. So $r \circ s$ is monic, and step 2 with $q = s$ and $p = r$ shows that $s$ is monic. $\blacksquare$
+
+  *Where the hypothesis enters.* The equation $r \circ s = 1_A$ is used once, in step 3, to know that the composite is monic. Steps 1 and 2 hold in every category for all arrows of the stated kind. Step 1 uses the identity law and step 2 uses associativity. The composite $s \circ r$ never appears.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: retraction.proof
+references:
+- S.p084-087.composite
+- S.p088-091.right
+requires:
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Test each arrow against an arbitrary pair from X, and cancel the composite in step 2.
+- atom: cat.cancel.section
+  capability: apply
+  reason: Replace r ∘ s by the identity at A in step 3.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Remove the identity in step 1 and regroup the three arrows in step 2.
+proves: cat.cancel.retraction
+steps:
+- id: identity
+  output: Every identity arrow is monic.
+- id: first-factor
+  output: If p ∘ q is monic, then q is monic.
+- id: specialise
+  output: The composite r ∘ s is an identity, hence monic, so its first factor s is monic.
+  after:
+  - identity
+  - first-factor
+relations:
+- relation: contrasts-with
+  target: cat.cancel.loop.proof
+  reason: That proof of the dual statement inserts the identity into one chain of equations. This one passes
+    through two facts about monic arrows in general, the identity and the first factor of a composite.
+lean:
+  path: lean/Arche/Lessons/Category/Retractions.lean
+  declaration: Arche.Lessons.Category.Retractions.retraction
+  scope: The whole statement, for arbitrary arrows s and r of any category with objects and arrows in independent
+    universes, and with the one hypothesis that r after s is the identity at A. Step 1 is identityMonic,
+    step 2 is firstFactor, stated for any two composable arrows, and step 3 is the proof of retraction itself.
+    Nothing is assumed about s after r.

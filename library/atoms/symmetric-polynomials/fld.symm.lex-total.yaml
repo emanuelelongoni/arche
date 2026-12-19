@@ -1,0 +1,24 @@
+id: fld.symm.lex-total
+kind: statement
+cluster: symmetric-polynomials
+status: draft
+body: |-
+  Let $n \ge 0$ and let $\prec$ be the lexicographic order on $\mathbb{N}^n$.
+
+  1. No exponent precedes itself.
+  2. If $a \prec b$ and $b \prec c$, then $a \prec c$.
+  3. For all $a, b$ one of $a = b$, $a \prec b$, $b \prec a$ holds.
+  4. Every nonempty finite set of exponents has exactly one element that all the others precede.
+
+  By part 4, applied to the exponents that occur in it, every nonzero polynomial has exactly one leading exponent.
+
+  For $n = 0$ there is a single exponent, the empty one, and a nonzero polynomial is a nonzero constant.
+source:
+  path: library/sources/F.p084-087.symmetric.json
+  part: order.total
+references:
+- arche.symm.order
+requires:
+- atom: fld.symm.lex-order
+  capability: read
+  reason: The relation in all four parts is the lexicographic order on exponents, and a leading exponent is defined there.

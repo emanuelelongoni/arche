@@ -1,0 +1,44 @@
+id: cat.biproduct.comparison
+kind: statement
+cluster: cat-biproduct
+status: draft
+body: |-
+  Let $A$ and $B$ be objects of a category with additive morphisms. Let $S$ with injections $i_A, i_B$ be a coproduct of $A$ and $B$, and let $P$ with projections $p_A, p_B$ be a product of $A$ and $B$.
+
+  1. There is exactly one morphism $\pi_A \colon S \to A$ and exactly one morphism $\pi_B \colon S \to B$ with
+  $$\pi_A i_A = 1_A, \quad \pi_A i_B = 0, \qquad \pi_B i_A = 0, \quad \pi_B i_B = 1_B .$$
+  There is exactly one morphism $c \colon S \to P$ with $p_A c = \pi_A$ and $p_B c = \pi_B$. It is also the only morphism $S \to P$ with
+  $$p_A c\, i_A = 1_A, \quad p_A c\, i_B = 0, \quad p_B c\, i_A = 0, \quad p_B c\, i_B = 1_B .$$
+  We call $c$ the **comparison** from the coproduct to the product.
+
+  2. On the coproduct, $i_A \pi_A + i_B \pi_B = 1_S$.
+
+  3. The comparison is an isomorphism, and its inverse is
+  $$d = i_A\, p_A + i_B\, p_B \colon P \to S, \qquad d\, c = 1_S, \qquad c\, d = 1_P .$$
+
+  In an additive category any two objects have a coproduct and a product. So there the comparison exists for any two objects, and it is always an isomorphism. In this sense binary coproducts and binary products coincide.
+source:
+  path: library/sources/A.p590-593.prop-1-12.json
+  part: comparison
+references:
+- A.p590-593.crossed
+- A.p590-593.prop-1-12
+- A.xIX.1.22
+requires:
+- atom: cat.biproduct.additive
+  capability: read
+  reason: It defines the addition of morphisms, the zero morphism and an additive category.
+- atom: cat.biproduct.coproduct
+  capability: read
+  reason: It gives S its injections and their universal property.
+- atom: cat.products.binary
+  capability: read
+  reason: It gives P its projections and their universal property.
+- atom: cat.products.arrows
+  capability: read
+  reason: The conclusion asks for a two-sided inverse.
+relations:
+- relation: illuminates
+  target: grp.products.coproduct-of-abelian-groups
+  reason: For two abelian groups one concrete group serves as the coproduct and as the product. Here the two are given
+    separately, by universal properties alone, and are then compared.

@@ -1,0 +1,204 @@
+{
+  "edition": {
+    "code": "S",
+    "name": "Peter Smith, Introducing Category Theory",
+    "version": "third edition 3.4a",
+    "pages": 528,
+    "sha256": "ba9d45c21a6577c8737e9eca3a28bc136bbc11fdb7c10af8ca35c84cb8d38589"
+  },
+  "assignment": "M014",
+  "unit": "S.p060-063.one-object",
+  "passage": "S.p060-063",
+  "conventions": "Composites are read right to left and composition is multiplication in the same order, so a ∘ b is ab and b comes first. This is Smith’s choice in (C3), §9.5, (F11) and §38.4. A homomorphism of groups is a map with the product rule, as in Smith’s Definition 9. His Definition 15 for monoids also asks for the identity. The group G is a set in the atoms. Smith’s plural wording for the elements of a group is not interpreted.",
+  "occurrences": {
+    "S.p029-032.group-homomorphism": {
+      "role": "passage",
+      "order": 1,
+      "section": "2.4(a)",
+      "label": "Definition 9 and the two facts after it",
+      "pdf": [
+        30,
+        30
+      ],
+      "printed": [
+        12,
+        12
+      ],
+      "y": 304.2,
+      "summary": "A group homomorphism respects products, and nothing else is asked. The text after the definition, from y 410.8, derives that it preserves the identity, by cancellation in the target, and inverses. Step 2 of the proof uses the same cancellation.",
+      "parts": [
+        "functors",
+        "functors.proof"
+      ]
+    },
+    "S.p056-059.homomorphism": {
+      "role": "passage",
+      "order": 2,
+      "section": "5.3(a)",
+      "label": "Definition 15, homomorphism clauses (i) and (ii)",
+      "pdf": [
+        59,
+        59
+      ],
+      "printed": [
+        41,
+        41
+      ],
+      "y": 484.8,
+      "summary": "A monoid homomorphism respects the product and, as a separate clause, the identity.",
+      "parts": [
+        "functors.proof"
+      ]
+    },
+    "S.p060-063.one-object": {
+      "role": "passage",
+      "order": 3,
+      "section": "5.4(a)",
+      "label": "Example C3",
+      "pdf": [
+        61,
+        61
+      ],
+      "printed": [
+        43,
+        43
+      ],
+      "y": 285.6,
+      "summary": "Any monoid gives a category with one arbitrary object. Its arrows are the elements of the monoid, composition is the product in the same order, and the identity arrow is the identity element. The check of the axioms is left to the reader.",
+      "parts": [
+        "category",
+        "category.proof"
+      ]
+    },
+    "S.p096-099.group": {
+      "role": "passage",
+      "order": 4,
+      "section": "9.5(a)",
+      "label": "Groups as categories",
+      "pdf": [
+        98,
+        98
+      ],
+      "printed": [
+        80,
+        80
+      ],
+      "y": 161.2,
+      "summary": "The same construction for a group. Since every element has an inverse, every arrow has an inverse, so a group gives a category with one object in which every arrow is an isomorphism. The inverse equations are not written out.",
+      "parts": [
+        "category",
+        "category.proof"
+      ]
+    },
+    "S.p258-261.monoids": {
+      "role": "passage",
+      "order": 5,
+      "section": "27.3(b)",
+      "label": "Example F11",
+      "pdf": [
+        258,
+        258
+      ],
+      "printed": [
+        240,
+        240
+      ],
+      "y": 344.6,
+      "summary": "A functor between two monoids read as categories sends object to object, identity to identity and products to products in the same order, so it is a monoid homomorphism, and any homomorphism induces such a functor. Misprint: the passage refers to §5.7 for these categories. They are introduced in §5.4, example C3.",
+      "parts": [
+        "functors",
+        "functors.proof"
+      ]
+    },
+    "S.p341-344.monoids": {
+      "role": "passage",
+      "order": 6,
+      "section": "36.1",
+      "label": "Remark (3)",
+      "pdf": [
+        342,
+        342
+      ],
+      "printed": [
+        324,
+        324
+      ],
+      "y": 76.6,
+      "summary": "Functors between monoids read as categories are just monoid homomorphisms, recalled without an argument. Misprint: the passage places F11 in §27.2. It is in §27.3.",
+      "parts": [
+        "functors"
+      ]
+    },
+    "S.p345-348.monoid": {
+      "role": "passage",
+      "order": 7,
+      "section": "37.2(d)",
+      "label": "Opening sentences",
+      "pdf": [
+        347,
+        347
+      ],
+      "printed": [
+        329,
+        329
+      ],
+      "y": 590.6,
+      "summary": "The one-object category of a monoid is recalled, with m ∘ n defined as mn.",
+      "parts": [
+        "category"
+      ]
+    },
+    "S.p365-368.group": {
+      "role": "passage",
+      "order": 8,
+      "section": "38.4(a)",
+      "label": "The category G, clauses (1) and (2)",
+      "pdf": [
+        365,
+        365
+      ],
+      "printed": [
+        347,
+        347
+      ],
+      "y": 76.6,
+      "summary": "The one-object category of a group is spelled out again, with h ∘ g defined as hg and e as the identity arrow. Its arrows are said to be isomorphisms.",
+      "parts": [
+        "category"
+      ]
+    },
+    "arche.group.one-object": {
+      "role": "independent-solution",
+      "order": 9,
+      "origin": "Archē MA067",
+      "summary": "Write out the check that Smith leaves to the reader, for groups, with the axiom that each step uses. Parts 2 and 4 of the theorem, that composition forces the identity arrow and the inverse arrows, are added by Archē to answer how multiplication determines them.",
+      "parts": [
+        "category",
+        "category.proof"
+      ]
+    },
+    "arche.group.functors": {
+      "role": "independent-solution",
+      "order": 10,
+      "origin": "Archē MA067",
+      "summary": "State F11 for groups, with maps that satisfy only the product rule, and name both passages with their two round trips. The identity law is derived by cancellation. Part 4, on inverse arrows, is added by Archē.",
+      "parts": [
+        "functors",
+        "functors.proof"
+      ]
+    }
+  },
+  "successors": {
+    "category": "cat.group.one-object",
+    "category.proof": "cat.group.one-object.proof",
+    "functors": "cat.group.functors",
+    "functors.proof": "cat.group.functors.proof"
+  },
+  "gaps": {
+    "monoids": "Example C3 and F11 are stated for monoids. The atoms are stated for groups. Steps 1 to 4 of the first proof use no inverses. The correspondence between monoid homomorphisms and functors has no atom of its own.",
+    "converse": "PDF page 61, after C3: the arrows of any category with one object form a monoid, and a group when every arrow is an isomorphism. Not covered.",
+    "other-order": "Footnote 7 on PDF page 61 allows a ∘ b = ba as well. Not covered.",
+    "groupoids": "Section 9.5(b) on PDF page 98, groupoids and the fundamental groupoid. Not covered.",
+    "actions": "Example F13 on PDF page 259, functors from a one-object category to sets, is mapped in S.p258-261.action. Recovering the action from a functor is open there."
+  }
+}

@@ -116,7 +116,7 @@ the proof terms Lean can extract from a large simplification.
 | --- | --- |
 | Degree one | `degreeOne` uses `finrank_eq_one_iff'` to choose a single nonzero spanning vector. Apply spanning at 1, invert the coefficient and close under multiples. Use 1 in the converse. K is an intermediate field in L, so K = L means K = ⊤. Any inclusion is allowed by taking the small field as base. |
 | Index one | `indexOne` tests the cardinality of the **set** J ⧸ I and compares representatives with the identity using `QuotientGroup.mk_eq_one_iff` both ways. Neither normality nor finiteness is assumed. The natural-number conventions for finrank and index give zero for infinite dimension or index, harmless in tests for one. `bothTests` combines the independent equivalences. |
-| Checklist | `reversal` restricts the tests on individual members in both directions. `checklist` reuses `Arche.TowerReturn.testFix` to exchange the two quantifiers and instantiates it twice. The constant maps on Bool in `wrongReturn` meet that comparison yet fail on false. `recover` explicitly calls the inverse laws of `Arche.OrderTransport.fieldInput` on a finite Galois extension. |
+| Checklist | `reversal` restricts the tests on individual members in both directions. [A second proof](../atoms/fixing/fld.fixing.reverse.proof-relation.yaml) derives both reversals from the relation between the two maps. Its certificate is `reversal_from_relation` in [FixingByRelation.lean](../../lean/Arche/Lessons/FixingByRelation.lean). `checklist` reuses `Arche.TowerReturn.testFix` to exchange the two quantifiers and instantiates it twice. The constant maps on Bool in `wrongReturn` meet that comparison yet fail on false. `recover` explicitly calls the inverse laws of `Arche.OrderTransport.fieldInput` on a finite Galois extension. |
 | Name the field | `cyclotomicInput` takes the primitive root from Mathlib, finite dimensionality and Galois from the cyclotomic extension, and the degree from irreducibility over ℚ and φ(8). `ambient` checks generation. `σ` is the inverse of `autEquivPow`, a multiplicative equivalence. Its law certifies composition. `labels` checks all units. The local rational algebra instance selects the one on the cyclotomic field. |
 | Product | `halfway` excludes +1 using the order. `squares` expands r² and then multiplies the squares. `changes` rules out unchanged negatives. `signs` computes the three powers at ζ, swaps ζ and ζ³, and takes differences, squares and products. `culprit` tests the actual product and both inequalities. |
 | Read the columns | `generator` extends the test by induction over generated field expressions for any x. `rows` checks all labels. `baseFixers` checks the forward extremes. `compareGroups`, `groupEq`, `twoForceThird` and `bitPatterns` in `allGroups` test membership at the three extra labels, use all three product implications and classify the surviving patterns. The finite Galois theorem is unnecessary at this stage. |
@@ -144,7 +144,7 @@ work at each block, leaving its full occurrence survey open.
 
 | Unit | Demand and route | Scope retained |
 | --- | --- | --- |
-| F.p084-087 | symmetric/leading | Symmetric functions, elementary examples and Newton’s theorem |
+| F.p084-087 | symmetric/leading | Symmetric functions, elementary examples and Newton’s theorem. [The leading term](../atoms/symmetric-polynomials/fld.symm.leading-exponent.yaml) of a product of elementary symmetric polynomials (Lemma 3.4, part 2) and [one cancellation step](../atoms/symmetric-polynomials/fld.symm.cancel-one-term.yaml) are drafted (#321, [map](../sources/F.p084-087.symmetric.json)). The general polynomial in 3.3, the independence in 3.7 and the induction for Newton’s theorem 3.11 remain |
 | F.p088-091 | induction/formulas | Finish the symmetric argument and begin the overview |
 | F.p092-095 | formulas/construction | What a formula must express and the allowed steps |
 | F.p096-099 | closure/axioms | Finish the overview and begin the closure and fixed-field terminology |
@@ -204,9 +204,10 @@ Writer checks used an isolated clone of the pinned cache with Lean
 4.37.0-rc1, Mathlib `6ebcce37335b` and TauCeti `1ecb9b509a56`.
 The supplied copy matched both public map fingerprints. The
 [passage](../../commission/coverage/F.p116-119.fixing.json) and
-[exercise](../../commission/coverage/F.x5.3.json) import records retain
-the checks at `8a704402` where their inputs are unchanged. The two
-revised proof records use `85ed3627`. The generator proof now names
+[exercise](../../commission/coverage/F.x5.3.json) import records first
+referred to the checks at `8a704402` and, for the two revised proofs, at
+`85ed3627`. They now refer to `f3b4ac90`, where the import test was repeated
+(#282). The generator proof now names
 the least-field convention, and the checklist proof names the translation
 from M093. The diagram solution explicitly applies the endpoint pairs
 and the quadratic degree calculation now requests the degree–index

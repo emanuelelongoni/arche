@@ -102,6 +102,7 @@ membership supplied by the decomposition or `generator`.
 | [Matrix](../atoms/ring-splitting/ring.split.two-sided.witness.yaml) and [lost entry](../atoms/ring-splitting/ring.split.separate.witness.yaml) | `diagonals` and `products` use `ZeroDivisors.newWitness`, `forward` and `backward` and compute the other products. `escape` tests Q in RQ using the intersection. `lostEntry` compares the product of pairs with the first entry of the image of QN. `matrixFailure` retains nonzero inputs, the pair conditions, the additive split and both failures. |
 | [Two-sided test](../atoms/ring-splitting/ring.split.criterion.proof.yaml) | `criterion` runs `recover` on this very pair. `otherCentral` expands the difference, `absorb` moves the selector past the new factor. |
 | [Product](../atoms/ring-splitting/ring.split.product.proof.yaml) | `complement` computes each product. `multiply` extends the additive equivalence via `movement`. `ringProduct` gives both identity actions, maps and the image of 1. `factorRing` installs the internal identity on the inherited nonunital ring operations. No unital inclusion of a proper ideal is assumed. |
+| [Exercise 2.25](../atoms/ring-splitting/x.ring.split.roman.solution.yaml) | `roman_exercise`, in [SplittingExercise.lean](../../lean/Arche/Lessons/Rings/SplittingExercise.lean), states all the conclusions of the solution in one type and assembles them from the rows above and below. For central e it keeps from `ringProduct` both internal identity laws, the inverse and the image of 1. |
 | [Separate multiplication](../atoms/ring-splitting/ring.split.test.proof.yaml) | `separateIff` projects each product equation, applies `rightFromOther` once for each side and uses `criterion`. Sufficiency uses `multiply`. |
 | [Transfer](../atoms/ring-splitting/x.ring.split.triples.solution.yaml) | `triples` forces the multiplier at 1 before the two order checks, applies `ringProduct` and handles the singleton. The return uses `ZeroDivisors.projectRow` and `matrixFailure`. |
 
@@ -148,7 +149,7 @@ alongside each start. The boundaries below give starting points for inspection.
 | --- | --- |
 | R.p042-045 | Motivation by kernels, definition context around the existing map, examples, units, ideal lattice and sum. |
 | R.p046-049 | Continue sums, generation, principal ideals and products of ideals. |
-| R.p050-053 | Quotients, coprime ideals and the pairwise tests. |
+| R.p050-053 | Quotients, coprime ideals and the pairwise tests. Theorem 2.23(1), that the product of two coprime ideals is their intersection, is drafted, with a Lean certificate, in [its proof](../atoms/ring-crt/ring.crt.product.proof.yaml). Theorem 2.22, part 2 of Theorem 2.23 and Theorem 2.24 remain. |
 | R.p054-057 | Maximal ideals, separation, examples and local rings. |
 | R.p058-061 | Prime ideals, spectrum, existence and nilradical. Coordinate with M077. |
 | R.p062-065 | Jacobson radical, associates and R.x2.1–11, including the continuation of 11. |

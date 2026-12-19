@@ -22,7 +22,7 @@ def test_trace_witts_two_page_challenge_to_just_the_cyclotomic_deduction():
     assert read("source.py", "x.ring.witt.deduction")["appearances"] == [unit]
     record = read("work.py", "coverage", "--edition", "A", "--unit", unit)
     assert record["detail"]["parts"]["deduction"]["solutions"] == ["x.ring.witt.deduction.solution"]
-    assert set(record["unsolved"][unit]) == {"intact", "centre", "centralisers", "classes", "conclude"}
+    assert unit not in record["unsolved"]
     assert read("work.py", "inventory", "--all")["units"]["A.p476-479"]["continuations"].count(unit) == 1
 
 

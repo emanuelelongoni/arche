@@ -1,0 +1,67 @@
+id: ring.witt.centre-field.proof
+kind: proof
+cluster: wedderburn
+status: draft
+body: |-
+  *Idea.* The centre is already a commutative ring. A nonzero central element has an inverse somewhere in $R$, and the point to settle is whether that inverse is central too. It is, because the equation $cr = rc$ can be multiplied on both sides by the inverse of $c$.
+
+  Let $R$ be a division ring with $0 \ne 1$ and let $C$ be its centre.
+
+  *Step 1: $C$ is a commutative ring.* By [[ring.witt.centre-subring]], $C$ is a subring of $R$. If $c, d \in C$, then $c$ commutes with every element of $R$, in particular with $d$. So $cd = dc$.
+
+  *Step 2: $C$ is not the zero ring.* The elements $0$ and $1$ of $R$ lie in $C$, and they are distinct by hypothesis.
+
+  *Step 3: the inverse of a nonzero central element is central.* This is the step that carries the argument. Let $c \in C$ with $c \ne 0$. Since $R$ is a division ring, there is $u \in R$ with $uc = 1 = cu$. Let $r \in R$. Centrality of $c$ gives $cr = rc$. Multiply by $u$ on the left and on the right:
+  $$u(cr)u = u(rc)u.$$
+  The left side is $(uc)(ru) = ru$ and the right side is $(ur)(cu) = ur$. So $ur = ru$ for every $r$, that is, $u \in C$.
+
+  *Step 4: every nonzero element of $C$ is a unit of $C$.* The equations $uc = 1 = cu$ hold in $R$, and $u$, $c$ and $1$ all lie in $C$. The operations of $C$ are those of $R$, so $u$ is an inverse of $c$ inside $C$.
+
+  By steps 1, 2 and 4, $C$ is a commutative ring with $0 \ne 1$ in which every nonzero element has an inverse. It is a field. $\blacksquare$
+
+  *Where the hypotheses enter.* The division ring condition is used once, in step 3, to obtain $u$. The condition $0 \ne 1$ is used once, in step 2. It cannot be dropped, as [[ring.witt.literal-centre.witness]] shows with the one-element ring.
+source:
+  path: library/sources/A.xIII.2.9.json
+  part: field-proof
+proves: ring.witt.centre-field
+lean:
+  path: lean/Arche/Lessons/Rings/Centralisers.lean
+  declaration: Arche.Witt.divisionRingCentre
+  scope: >-
+    The exact statement. For a ring with 0 ≠ 1 in which every nonzero element is a two-sided unit, there
+    is a subring C whose members are exactly the central elements, and C is a field (IsField). The have
+    subring is the first sentence of step 1, from Arche.Witt.centreSubring. The rest is
+    Arche.Witt.centreField applied to C, whose haves commutative, nonzero, inverse_central and
+    inverse_inside are the end of step 1 and steps 2 to 4. The calculation in inverse_central multiplies
+    cr = rc by the inverse on both sides.
+references:
+- arche.witt.centre-solution
+- ring.witt.literal-centre.witness
+requires:
+- atom: ring.witt.centre-subring
+  capability: apply
+  reason: Step 1 starts from the fact that C is a ring under the inherited operations and contains 0 and 1.
+- atom: ring.witt.division-literal
+  capability: apply
+  reason: Step 3 takes a two-sided inverse in R of a nonzero element.
+- atom: ring.witt.field
+  capability: read
+  reason: The conditions to check are commutativity, 0 ≠ 1 and inverses of nonzero elements.
+steps:
+- id: commutative
+  output: C is a subring, and any two of its elements commute.
+  inputs:
+  - ring.witt.centre-subring
+- id: nonzero
+  output: The elements 0 and 1 of C are distinct.
+  after:
+  - commutative
+- id: inverse-central
+  output: If c is central and uc = 1 = cu, then multiplying cr = rc by u on both sides gives ru = ur.
+  inputs:
+  - ring.witt.division-literal
+- id: inverse-inside
+  output: The inverse u lies in C, so every nonzero element of C is a unit of C.
+  after:
+  - commutative
+  - inverse-central

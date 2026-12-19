@@ -140,17 +140,17 @@ boundary and record the backlink.
 | Block | Open survey demands |
 | --- | --- |
 | A.p266-269 | Chain conditions, basis theorem, associates and divisibility. Compare M041. |
-| A.p270-273 | Prime and irreducible elements, existence of factors and V.1.1–15. |
+| A.p270-273 | Definition 1.6 and Lemma 1.7, that a nonzero prime element of a domain is irreducible, are drafted in [`ring.factors.prime-is-irreducible`](../atoms/ring-factors/ring.factors.prime-is-irreducible.yaml) (#336, [map](../sources/A.p270-273.prime-irreducible.json)). Lemma 1.5 with its converse, the four descriptions of irreducible elements, existence of factors and V.1.1–15 remain. |
 | A.p274-277 | V.1.16–17, unique factorisation, gcds and the PID argument. |
 | A.p278-281 | Finish the PID comparison, Euclidean algorithm and V.2.1–5. |
 | A.p282-285 | V.2.6–25, including 2.13, then the order principles and Zorn. |
 | A.p286-289 | Well ordering, maximal ideals and V.3.1–10. |
 | A.p290-293 | V.3.11–15, primitive conventions, Gauss and the content formula. |
-| A.p294-297 | Localisation, inheritance and passage to the fraction field. |
+| A.p294-297 | Localisation, inheritance and passage to the fraction field. The relation on pairs is drafted, with a Lean certificate, in [its proof](../atoms/forced-maps/ring.forced.pairs.proof.yaml). |
 | A.p298-301 | Corollary 4.17, applications and V.4.1–13. |
 | A.p302-305 | V.4.14–25, roots and multiplicity, the diagram, proof of the small-degree criterion and remaining example, rational roots. |
 | A.p306-309 | Finish rational roots, adjoining roots, algebraic closure, fundamental theorem and real factors. |
-| A.p310-313 | Finish real factors, V.5.14, full warning, V.5.16 with the use of 5.11, Eisenstein and V.5.1–23. |
+| A.p310-313 | Finish real factors, V.5.14, full warning, V.5.16 with the use of 5.11, and V.5.1–23. Proposition 5.17, Eisenstein’s criterion, is drafted in [`ring.reduction.eisenstein`](../atoms/ring-reduction/ring.reduction.eisenstein.yaml) (#337, [map](../sources/A.p310-313.eisenstein.json)). Its examples, 5.18 and the cyclotomic application in 5.19 with Claim 5.20 remain. |
 | A.p314-317 | V.5.24, Chinese remaindering and Gaussian integers. |
 | A.p318-321 | Gaussian valuation and units, splitting and sums of squares. |
 | A.p322-325 | Finish Fermat’s theorem and V.6.1–20. |

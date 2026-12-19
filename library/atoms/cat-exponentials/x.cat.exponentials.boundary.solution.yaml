@@ -7,6 +7,10 @@ body: |-
   empty chart, with no possible disagreement. Every name gets that sole
   card. One beat would need a signal, so no card survives that change.
 
+  The complementary case has no names. If A = ∅, then for any B and C there
+  is one chart and one family, both the empty function. This holds even
+  when B has a beat and C has no signal, so that there are no cards at all.
+
   **Finite sets.** The choices of a signal for each beat form a finite
   product of finite sets. Both pair sets remain finite. Keep the same
   reader and the unique family of rows.
@@ -33,12 +37,14 @@ requires:
 solves: x.cat.exponentials.boundary
 steps:
 - id: silence
-  output: The three unique functions and one impossible card.
+  output: The three unique functions and one impossible card. Without names one chart and one family.
 - id: finite
   output: The finite reader passes.
 - id: count
   output: No countable code set works for these beats and signals.
 lean:
-  declaration: Arche.Evaluation.boundaries
-  path: lean/Arche/Lessons/Category/Evaluation.lean
-  scope: Combines silent, finiteReader and countFailure without identifying their different hypotheses.
+  declaration: Arche.Lessons.Category.EvaluationBoundary.boundary_exercise
+  path: lean/Arche/Lessons/Category/EvaluationBoundary.lean
+  scope: Combines noNames with silent, finiteReader and countFailure from Evaluation.lean, one conjunct for each part. The
+    first and last conjuncts have no finiteness hypothesis. In the middle one only B, C and the sources
+    tested are finite.

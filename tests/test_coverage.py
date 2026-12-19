@@ -18,7 +18,7 @@ RANGE = ("--edition", "F", "--passage", "F.p212-215", "--sources", "F")
 
 def test_find_printed_answers_without_counting_them_as_more_exercises():
     edition = coverage("--edition", "F")
-    assert edition["source"]["starts"] == {"of": 151, "mapped": 7, "missing": 144}
+    assert edition["source"]["starts"] == {"of": 151, "mapped": 8, "missing": 143}
     assert edition["source"]["pages"] == 236
     assert "F.x11.19.answer" not in edition["rows"]
     region = coverage(*RANGE)
@@ -47,13 +47,15 @@ def test_follow_the_disputed_step_and_return_to_the_same_filtered_list():
     assert "primitive" in step["remaining"]
     assert detail["rows"] == coverage(*detail["return_to"])["rows"]
     assert "F.x11.1" in detail["rows"] and "F.x1.1" not in detail["rows"]
-    open_part = coverage(*RANGE, "--unit", "F.x11.18", "--part", "splitting-field")
-    assert open_part["detail"]["status"] == "missing"
-    gap = open_part["detail"]["step"]
-    assert "every irreducible" in gap["remaining"] and "n = 1" in gap["remaining"]
-    assert "2.24" not in gap["remaining"]
-    assert "11.17" in gap["cross_reference"] and "2.24" in gap["cross_reference"]
-    assert "already" in gap["cross_reference"]
+    drafted = coverage(*RANGE, "--unit", "F.x11.18", "--part", "splitting-field")
+    assert drafted["detail"]["status"] == "draft"
+    step = drafted["detail"]["step"]
+    record = json.loads((REPO / "library/sources/F.x11.18.json").read_text())
+    assert step["drafts"] and set(step["drafts"]) <= set(record["successors"].values())
+    assert "every irreducible" in step["remaining"] and "n = 1" in step["remaining"]
+    assert "2.24" not in step["remaining"]
+    assert "11.17" in step["cross_reference"] and "2.24" in step["cross_reference"]
+    assert "already" in step["cross_reference"]
 
 
 def isolated_report(root):
@@ -88,7 +90,7 @@ def test_removing_a_solution_reopens_the_split_part_at_the_edition_total(tmp_pat
     (tmp_path / "library/atoms/finite-fields/x.fld.finite.directed-union.closure.solution.yaml").unlink()
     after = report("--unit", "F.x11.19", "--part", "closure")
     assert after["practice"] == {"of": 7, "with_solution": 6, "missing": 1}
-    assert after["mathematics"]["atoms"] == {"of": 45, "draft": 44, "missing": 1}
+    assert after["mathematics"]["atoms"] == {"of": 52, "draft": 51, "missing": 1}
     assert after["rows"]["F.x11.19"]["unsolved"] == ["closure"]
     assert after["detail"]["solutions"] == []
     assert after["source"] == before["source"]
@@ -115,13 +117,13 @@ def test_one_pinned_import_can_serve_two_printed_occurrences_once():
     report = coverage(*RANGE, "--unit", "F.x11.19", "--part", "field")
     proof = report["detail"]["step"]["argument"]
     assert proof == "fld.finite.union-field.proof"
-    assert report["formal"]["proofs"] == {"of": 12, "linked": 12, "import_checked": 5}
+    assert report["formal"]["proofs"] == {"of": 14, "linked": 14, "import_checked": 5}
     assert report["formal"]["matched_occurrences"] == {"of": 3, "import_checked": 3}
     assert set(report["detail"]["matches"]) == {"F.x11.19", "F.x11.19.answer"}
     check = report["formal"]["checks"][proof]
     assert check["status"] == "scope-limited"
     assert check["declaration"] == "Arche.FiniteTowers.unionField"
-    assert check["revision"].startswith("f2df63e5")
+    assert check["revision"].startswith("f3b4ac90")
     assert report["release"]["completed"] == 0
 
 
@@ -130,7 +132,7 @@ def test_changed_statement_and_pin_invalidate_only_the_relevant_reading_or_impor
     before = report()
     problem = "x.fld.finite.directed-union.field"
     review = before["review"]
-    assert review["atoms"] == {"of": 45, "scope-limited": 2, "unassessed": 43}
+    assert review["atoms"] == {"of": 52, "scope-limited": 2, "unassessed": 50}
     assert review["readings"][problem]["revision"].startswith("c19d10d7")
     assert review["readings"][problem]["integration"].startswith("e66d5a7b")
     assert review["readings"][problem]["role"] == "independent"
@@ -158,7 +160,7 @@ def test_a_missing_argument_is_named_even_while_the_solution_file_exists(tmp_pat
     assert result["formal"]["checks"]["fld.finite.union-field.proof"]["status"] == "stale"
     assert result["formal"]["matched_occurrences"]["import_checked"] == 0
     assert result["practice"]["with_solution"] == 7
-    assert result["mathematics"]["parts"] == {"of": 8, "missing": 2, "draft": 5, "disputed": 1}
+    assert result["mathematics"]["parts"] == {"of": 8, "missing": 1, "draft": 6, "disputed": 1}
 
 
 def test_smiths_two_challenges_share_a_passage_without_a_numbered_start():
@@ -166,8 +168,8 @@ def test_smiths_two_challenges_share_a_passage_without_a_numbered_start():
     assert report["source"]["starts"] == {"of": 0}
     assert report["source"]["informal"] == ["S.p132-135.q01", "S.p132-135.q02"]
     assert report["release"]["of"] == 1
-    assert report["mathematics"]["atoms"] == {"of": 22, "draft": 22}
-    assert report["formal"]["proofs"]["linked"] == 1
+    assert report["mathematics"]["atoms"] == {"of": 23, "draft": 23}
+    assert report["formal"]["proofs"]["linked"] == 2
     assert report["detail"]["informal"]["S.p132-135.q01"]["parts"]["intact"]["solutions"] == [
         "cat.products.readings.solution"]
     swap = report["detail"]["informal"]["S.p132-135.q02"]["parts"]
@@ -195,13 +197,23 @@ def test_journal_disposition_is_separate_from_release_and_lost_source_access(tmp
     assert accessible["release"] == focused["release"]
 
 
-def test_unfinished_source_reconstruction_is_visible_from_the_short_edition_report():
+def test_unfinished_source_reconstruction_is_visible_from_the_short_edition_report(tmp_path):
     report = coverage("--edition", "F", "--summary")
     assert "rows" not in report
-    assert "splitting-field" in report["unsolved"]["F.x11.18"]
-    assert report["mathematics"]["parts"] == {"of": 31, "missing": 1, "disputed": 1, "draft": 29}
-    assert report["source"]["passages"] == {"of": 61, "partial": 12, "missing": 49}
+    assert report["unsolved"] == {}
+    assert report["mathematics"]["parts"] == {"of": 32, "disputed": 1, "draft": 31}
+    assert report["source"]["passages"] == {"of": 61, "partial": 15, "missing": 46}
     assert report["release"]["unassessed"] == 212
+    # Reopen the step in a disposable copy. The summary has to name it again.
+    reopened = isolated_report(tmp_path)
+    path = tmp_path / "commission/coverage/F.x11.18.json"
+    notes = json.loads(path.read_text())
+    notes["parts"]["splitting-field"]["status"] = "missing"
+    path.write_text(json.dumps(notes))
+    report = reopened("--summary")
+    assert "rows" not in report
+    assert report["unsolved"] == {"F.x11.18": ["splitting-field"]}
+    assert report["mathematics"]["parts"]["missing"] == 1
 
 
 def test_a_legacy_id_can_be_inspected_without_changing_the_list():

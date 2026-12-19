@@ -1,0 +1,31 @@
+id: grp.cosets.trivial-intersection-product-size
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (size of a product of subgroups that meet trivially).** Let $G$ be any group, and let $H$ and $K$ be finite subgroups of $G$ with $H \cap K = \lbrace e \rbrace$. Then the set $HK = \lbrace hk : h \in H,\ k \in K \rbrace$ satisfies
+
+  $$|HK| = |H| \cdot |K| .$$
+
+  The group $G$ may be infinite, and $HK$ is not assumed to be a subgroup.
+source:
+  path: library/sources/RG.p091-108.product-size.json
+  part: trivial-intersection
+references:
+- RG.p091-108.product-size.theorem
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The theorem counts the elements of the set of all products hk.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The right side multiplies the orders of the two finite subgroups.
+relations:
+- relation: specialises
+  target: grp.cosets.finite-subgroup-product-cardinality
+  reason: That statement gives |HK| for every pair of finite subgroups and records this case in its last
+    sentence. Here the case stands alone, so that its derivation can be given and certified.
+- relation: specialises
+  target: x.grp.cosets.product-of-subgroups.10
+  reason: Parts (a) and (b) of the problem together make trivial intersection equivalent to |HK| = |H| |K|
+    for finite H and K. This is one of the two implications.

@@ -13,7 +13,9 @@ body: |-
 
   *Part 3.* Write $C = C_{S_n}(x)$. By part 3 of [[grp.permutations.conjugacy-is-cycle-type]], the set of permutations carrying $x$ to $y$ is the coset $\sigma C$. If $c \in C$ is odd, then $\sigma$ and $\sigma c$ both lie in $\sigma C$ and $\operatorname{sgn}(\sigma c) = -\operatorname{sgn}(\sigma)$, so one of them is even and the other odd. If every element of $C$ is even, then $\operatorname{sgn}(\sigma c) = \operatorname{sgn}(\sigma)$ for every $c \in C$.
 
-  *Part 4.* Take $y = x$ and $\sigma = e$ in part 3: the permutations carrying $x$ to itself are the elements of $C$, and one of them is odd exactly when $x$ commutes with an odd permutation. In $S_3$, $(2\,3)$ carries $(1\,2\,3)$ to $(1\,3\,2)$ by [[grp.permutations.conjugation-relabels]], and $(2\,3)$ is its own inverse, so it carries $(1\,3\,2)$ back. The centraliser of $(1\,2\,3)$ in $S_3$ is $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ by [[grp.permutations.centraliser-of-n-cycle]], and all three are even, so no odd permutation carries $(1\,2\,3)$ to itself. That one example shows the relation is not reflexive, and, since $(1\,2\,3) \to (1\,3\,2) \to (1\,2\,3)$ by odd permutations, not transitive. $\blacksquare$
+  *Part 4.* Take $y = x$ and $\sigma = e$ in part 3: the permutations carrying $x$ to itself are the elements of $C$, and one of them is odd exactly when $x$ commutes with an odd permutation. In $S_3$, relabelling the entries of $(1\,2\,3)$ by $(2\,3)$ gives $(1\,3\,2)$, so $(2\,3)$ carries $(1\,2\,3)$ to $(1\,3\,2)$ by [[grp.permutations.conjugation-relabels]]. It is its own inverse, so it carries $(1\,3\,2)$ back. The centraliser of $(1\,2\,3)$ in $S_3$ is the group of its powers $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ by [[grp.permutations.centraliser-of-n-cycle]]. The cycle $(1\,2\,3) = (1\,2)(2\,3)$ is even. Hence all its powers are even, and no odd permutation carries $(1\,2\,3)$ to itself. That one example shows the relation is not reflexive, and, since $(1\,2\,3) \to (1\,3\,2) \to (1\,2\,3)$ by odd permutations, not transitive. $\blacksquare$
+
+  *The range of $n$.* Parts 1 to 3 and the equivalence in part 4 never use $n \ge 2$. For $n = 1$ there is no odd permutation, and the clauses that assume one hold vacuously. The failures of reflexivity and transitivity are shown for $n = 3$ only.
 source:
   path: lessons/groups/permutations/08-class-splitting.md
   first: 205
@@ -44,6 +46,17 @@ annotations:
     [[grp.permutations.centraliser-of-n-cycle]].'
   packaging:
   - Direct.
+lean:
+  path: lean/Arche/Lessons/Permutations/ClassSplitting.lean
+  declaration: Arche.Lessons.Permutations.ClassSplitting.parities
+  scope: >-
+    All four parts and the example. Parts 1 to 3 and the equivalence in part 4 are stated for every natural number
+    n, without the hypothesis n ≥ 2 of the theorem, and the clauses that assume an odd permutation are vacuous for
+    n ≤ 1. The example, ExampleThree, is about three points only. evenEquiv and an_eq are part 1, composite and
+    products part 2, cosetSigns part 3, through the coset of the centraliser, and oddSelf the equivalence in part
+    4. The lemma exampleThree relabels the entries of the cycle by the transposition. The separate lemma
+    cycleCentraliser identifies the centraliser of the 3-cycle with its powers, by the theorem on long cycles, and
+    lists them as 1, the cycle and its inverse. exampleThree uses it to show that the centraliser is even.
 requires:
 - atom: grp.permutations.sign
   capability: apply

@@ -1,0 +1,65 @@
+id: lin.tensor.quotient
+kind: construction
+cluster: tensor
+status: draft
+body: |-
+  *Idea.* Start from a space in which the pairs $(u, v)$ satisfy no relation at all, and impose exactly the relations that bilinearity asks for.
+
+  Let $U$ and $V$ be vector spaces over a field $K$. Let $\mathcal F$ be the vector space of formal linear combinations
+  $$r_1 (u_1, v_1) + \cdots + r_n (u_n, v_n), \qquad n \ge 0,\ r_i \in K,\ (u_i, v_i) \in U \times V,$$
+  in which the pairs themselves form a basis. A pair is here only a label. Its entries are not added or scaled, and even $(0, 0)$ is a basis vector, not the zero vector.
+
+  Let $S$ be the subspace of $\mathcal F$ spanned by all vectors of the two forms
+  $$(au + bu', v) - a(u, v) - b(u', v), \qquad (u, av + bv') - a(u, v) - b(u, v')$$
+  with $u, u' \in U$, $v, v' \in V$ and $a, b \in K$. The *tensor product* of $U$ and $V$ over $K$ is the quotient space
+  $$U \otimes V = \mathcal F / S .$$
+  Its vectors are the cosets $z + S$, with $(z + S) + (z' + S) = (z + z') + S$ and $r(z + S) = rz + S$. The sum does not depend on the representatives, as for every quotient of an abelian group by a subgroup. Neither does the multiple. If $z + S = z' + S$, then $z - z' \in S$. A subspace is closed under scaling, so $rz - rz' = r(z - z') \in S$, and $rz + S = rz' + S$.
+
+  The coset of a pair is written
+  $$u \otimes v = (u, v) + S$$
+  and is called an *elementary tensor*.
+
+  The vectors that span $S$ become zero in the quotient. Read there, they say
+  $$(au + bu') \otimes v = a (u \otimes v) + b (u' \otimes v), \qquad u \otimes (av + bv') = a (u \otimes v) + b (u \otimes v').$$
+  So $(u, v) \mapsto u \otimes v$ is a bilinear function $U \times V \to U \otimes V$.
+source:
+  path: library/sources/L.p429-432.tensor.json
+  part: quotient
+references:
+- L.p429-432.construction
+- L.p429-432.tensor
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Form linear combinations of pairs and a subspace of the space they make up.
+- atom: lin.coords.basis
+  capability: read
+  reason: The pairs are a basis of the space of formal combinations.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: S is the span of the two families of vectors.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Read the cosets z + S, the test for equal cosets by a difference, and the addition of cosets. The
+    scaling of cosets is checked in the text.
+- atom: lin.tensor.universal
+  capability: read
+  reason: Recognise the two identities for elementary tensors as bilinearity.
+relations:
+- relation: illuminates
+  target: lin.singular.simple
+  reason: That definition uses a canonical bilinear map into E ⊗ F for real spaces and takes it as given. This
+    construction supplies such a map over any field.
+- relation: same-idea-as
+  target: mod.tor.tensor
+  reason: That tensor product over ℤ is also given by generators a ⊗ x and the bilinearity relations. Here the
+    scalars form a field and act on both factors from the same side.
+lean:
+  path: lean/Arche/Lessons/Linear/Tensor.lean
+  declaration: Arche.Lessons.Linear.Tensor.construction
+  scope: >-
+    The check that scaling of cosets does not depend on the representative, for the subspace S of the
+    construction, and the last paragraph, that (u, v) ↦ u ⊗ v is bilinear, because each vector that spans S is
+    zero in the quotient. The first is scaling_well_defined, for any subspace of any vector space, and the
+    second is tmul_bilinear. The same file defines relations, Tensor and tmul, which are the two families of
+    vectors, the quotient and the elementary tensor. Mathlib's TensorProduct is not used.

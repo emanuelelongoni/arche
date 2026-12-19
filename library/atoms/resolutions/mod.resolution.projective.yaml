@@ -1,0 +1,30 @@
+id: mod.resolution.projective
+kind: definition
+cluster: resolutions
+status: draft
+body: |-
+  Let $R$ be a ring with $1$. All modules are left $R$-modules.
+
+  A module $P$ is **projective** if for every linear map $\mu \colon M \to N$ that is onto, and every linear map $p \colon P \to N$, there is a linear map $\hat p \colon P \to M$ with
+  $$\mu \circ \hat p = p .$$
+  Such a $\hat p$ is a **lift** of $p$ along $\mu$.
+
+  *What is asked.* Each single value $p(x)$ has a preimage under $\mu$, because $\mu$ is onto. The condition is that the preimages can be chosen so that $x \mapsto \hat p(x)$ is linear. It says that a lift exists. It does not say that there is only one.
+source:
+  path: library/sources/A.p650-653.lemma-6-3.json
+  part: projective
+references:
+- A.p567-570.projective
+- A.p567-570.lifting
+- A.p642-645.projective
+requires:
+- atom: mod.balance.linear
+  capability: read
+  reason: The objects are left modules over one ring and the maps are linear.
+lean:
+  path: lean/Arche/Lessons/Modules/ResolutionStart.lean
+  declaration: Arche.Lessons.Modules.ResolutionStart.projective_iff
+  scope: >-
+    Projective is the lifting condition with all test modules in one universe. For the larger of the universes of R
+    and P, projective_iff shows that it agrees with Mathlib's Module.Projective. The companion projective_resize
+    carries it from there to test modules in every universe, so the size of the test modules is not a restriction.

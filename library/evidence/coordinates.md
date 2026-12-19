@@ -79,7 +79,7 @@ Use [the module](../../lean/Arche/Lessons/Linear/Coordinates.lean), namespace
 | Draft consumer | Named steps and proof scope |
 | --- | --- |
 | [Mixer](../atoms/coordinates/x.lin.coords.mix.solution.yaml) | `readOld`, `channels` and `separate` force settings. `recover` checks both formulas and uniqueness, `recording` specialises the model, recording and silence. [The witness](../atoms/coordinates/lin.coords.spare.witness.yaml) uses `spareWitness` to check all three sliders, the surjection, the nontrivial relation and the actual collision. `mix` assembles them. |
-| [Both directions](../atoms/coordinates/lin.coords.test.proof.yaml) | `settings` uses Mathlib’s range of `linearCombination` for span and `linearIndependent_iff` for the zero test. `subtract` pads all three supports before distributing. Reverse by comparing with the zero setting. Index, field and space universes are independent. |
+| [Both directions](../atoms/coordinates/lin.coords.test.proof.yaml) | `settings` uses Mathlib’s range of `linearCombination` for span and `linearIndependent_iff` for the zero test. `subtract` pads all three supports before distributing. Reverse by comparing with the zero setting. `span_settings`, in [SpanCoordinates.lean](../../lean/Arche/Lessons/Linear/SpanCoordinates.lean), applies `settings` to the family inside its span, the form of Roman's Theorem 1.65(1–2). Index, field and space universes are independent. |
 | [Both bases](../atoms/coordinates/lin.coords.desks.proof.yaml) | `pairSum` and `pairTest` label the ordered pair by true then false, put the entries back in a finitely supported family and read any competitor at both labels. `bothBases` uses the computed recoveries. |
 | [Empty convention](../atoms/coordinates/lin.coords.empty.proof.yaml) | `emptyDesk` applies the same test to a subsingleton space and no indices. |
 | [Choice](../atoms/coordinates/lin.coords.between.proof.yaml) | [Gather](../atoms/coordinates/lin.coords.gather.proof.yaml) uses the directed finite-subset lemma on a nonempty chain, then independence on each finite part. `between` takes chain unions, invokes `zorn_subset_nonempty`, then quotes `LinearIndepOn.id_insert` for the [adjoining step](../atoms/coordinates/lin.coords.adjoin.yaml). Maximality forces coverage of A. Span closure finishes. |
@@ -102,7 +102,7 @@ their own keys. Check intervening claims before taking any one.
 | L.p013-016 | background/bezout | Contents, multiplicity, integer and polynomial tools beyond labels |
 | L.p017-020 | matrix/operations | Entry rules and special matrices |
 | L.p021-024 | matrix/determinant | Matrix identities and determinant background |
-| L.p025-028 | partitions/classes | Equivalence and partitions, including the two directions |
+| L.p025-028 | partitions/classes | Equivalence and partitions. The two directions of Theorem 0.22 (PDF 29–30) are [matched](source-matches.md) to an existing atom |
 | L.p029-032 | quotient/invariant | Quotient examples and transition to canonical forms |
 | L.p033-036 | invariant/complete | Distinguish an invariant from a full classification |
 | L.p037-040 | structures/carrier | End of preliminaries and start of Part I |
@@ -111,7 +111,7 @@ their own keys. Check intervening claims before taking any one.
 | L.p049-052 | expressions/quotient | Roman’s formal rewrite relation, well-defined evaluation and subspaces |
 | L.p053-056 | subspaces/lattice | Operations on subspaces and examples |
 | L.p057-060 | sums/external | Union tests and external direct sums |
-| L.p061-064 | sums/internal | Internal decompositions and uniqueness |
+| L.p061-064 | sums/internal | Levels of disjointness, internal decompositions and uniqueness. The analogy with the integers 2, 3, 4 (PDF 62) is drafted in `ring.coprime.false-converse` (#318) |
 | L.p065-068 | complements/choice | Complement construction, representation and smallest-span proof |
 | L.p069-072 | minimal/redundancy | Minimal spanning sets, zero-vector conventions and 1.57 in full |
 | L.p073-076 | existence/finite | Finite invitation following 1.71, remaining clauses of 1.66–68, examples, corollary and start of dimension |
@@ -122,7 +122,7 @@ their own keys. Check intervening claims before taking any one.
 | L.p439-442 | cardinality/comparison | Appendix A, equipotence and cardinal comparisons |
 | L.p443-446 | order/maximal | Partial orders, bounds and extrema |
 | L.p447-450 | order/lattices | Background to B.8, lattices, isomorphisms and links to B.9 |
-| L.p451-454 | order/intersections | Closure systems, chains, antichains, B.1–8 and B.10–14. Recheck B.9 at its existing owner. |
+| L.p451-454 | order/intersections | Chains, antichains, B.1–8, B.10–11 and B.14. Recheck B.9 at its existing owner. The closure from intersections is drafted for [subspaces](../atoms/subspace-closure/lin.closure.least.yaml) (#296, [map](../sources/L.p451-454.closure.json)). Theorems B.12 and B.13, on meets and joins, are matched with [an older theorem](../atoms/foundations/grp.foundations.intersection-closed-family-is-complete-lattice.yaml) in the [source matches](source-matches.md) (#310). Union structures and the closing remarks on topologies, sigma-algebras and convex sets remain |
 
 A next independent task is `M029/L.x1.7/adjoining/repair`.
 Compare the condition on the extra vector in 1.66(1), PDF 73,
@@ -179,6 +179,9 @@ the desk calculation uses only rational arithmetic describes the
 mathematical argument. The Lean checks do not establish that its
 foundations are choice-free.
 There was no separate finite replay.
+The public import passed again at `0d56f075` and `9ba92bd3`, after the paragraph on the span
+was added to the proof of the basis test. `span_settings` compiles in its
+own file and is not part of that import test.
 
 The later integration through `f2009fc2` adds unrelated imports.
 The formal results above retain their actual build revision.

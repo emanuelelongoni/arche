@@ -1,0 +1,87 @@
+id: lin.pivot.first.proof
+kind: proof
+cluster: pivots
+status: draft
+body: |-
+  *Idea.* In a reduced matrix each nonzero row starts strictly to the right of the nonzero rows above it. In a linear combination, the highest nonzero row that is really used therefore starts before all the others, and nothing can cancel its first entry.
+
+  Write $p_i$ for the pivot column of a nonzero row $R_i$. So $R_i$ is zero before column $p_i$ and has the entry $1$ there.
+
+  *Step 1: every pivot column occurs.* Let $j = p_i$. The row $R_i$ lies in the row space, with coefficient $1$ on itself and $0$ on the other rows. Its first nonzero position is $p_i = j$.
+
+  *Step 2: lower rows start later.* Let $R_i$ and $R_k$ be nonzero rows with $i < k$. Since $R$ is reduced, the higher row $R_i$ has a nonzero entry in some column $b < p_k$. But $R_i$ is zero before $p_i$, so $p_i \le b$. Hence $p_i < p_k$.
+
+  *Step 3: choose the highest row that counts.* Let $v = c_1 R_1 + \cdots + c_m R_m$ be a nonzero vector of the row space. Let $I$ be the set of indices $k$ for which $R_k \ne 0$ and $c_k \ne 0$. The terms with $k \notin I$ are zero, so $v$ is the sum of the $c_k R_k$ with $k \in I$. As $v \ne 0$, the set $I$ is not empty. Let $i$ be its least element.
+
+  *Step 4: nothing cancels up to column $p_i$.* This is the decisive step. Let $b \le p_i$. Every $k \in I$ other than $i$ satisfies $k > i$, so $b \le p_i < p_k$ by step 2, and $R_k$ is zero in column $b$. Only the term of row $i$ is left, and
+  $$v_b = c_i R_{ib} \quad \text{for every } b \le p_i.$$
+
+  *Step 5: read off the position.* For $b < p_i$ we have $R_{ib} = 0$, so $v_b = 0$. At $b = p_i$ the entry of $R_i$ is $1$, so $v_{p_i} = c_i \ne 0$. The first nonzero position of $v$ is the pivot column $p_i$. With step 1 this proves part 1.
+
+  *Step 6: the zero row space.* If every row of $R$ is zero, there is no pivot, so the set is empty by part 1. Every linear combination of the rows is zero, so the row space is $\lbrace 0 \rbrace$. If some row is not zero, its pivot column belongs to the set. This proves part 2.
+
+  *Step 7: the row space decides.* The first nonzero positions are defined from the set of vectors in the row space, without reference to the matrix. Let $S$ be reduced with the same row space as $R$. By part 1 for $R$ and for $S$, the pivot columns of both are this one set of positions. The number of rows plays no role. This proves part 3. $\blacksquare$
+
+  *Where the hypotheses enter.* Two of the reduced row echelon conditions do the work. Each nonzero row is zero before its pivot, and each higher row has already started. They give steps 2 and 4. The pivot only has to be nonzero in step 5, where the value $1$ makes the entry equal to $c_i$. The remaining condition, that a pivot column is zero outside its own row, is never used.
+source:
+  path: library/sources/L.p377-380.unique.json
+  part: first.proof
+references:
+- arche.pivot.first
+requires:
+- atom: lin.pivot.reduced
+  capability: apply
+  reason: Use that a nonzero row is zero before its pivot 1 and that every higher row has a nonzero entry
+    in an earlier column.
+- atom: lin.pivot.rows
+  capability: apply
+  reason: Add and scale rows entry by entry to compute a linear combination in one column.
+proves: lin.pivot.first
+lean:
+  path: lean/Arche/Lessons/Linear/PivotPositions.lean
+  declaration: Arche.Lessons.Linear.PivotPositions.firstPositions
+  scope: All three parts for every reduced m by n matrix over every field, with m or n allowed to be zero
+    and a second matrix with any number of rows in part 3. The lemmas occurs, later, least, alone, position,
+    zero and recover are the steps of the same name. Here least takes the minimum index of a nonzero row
+    with a nonzero coefficient, alone gives the entry of the combination in every column up to the pivot,
+    and recover applies part 1 to both matrices without the uniqueness of the reduced form. Lean
+    reads the entry 1 at a pivot from Leads and never uses that the rest of the pivot column is zero. Says nothing
+    about row reduction or the existence of a reduced form.
+steps:
+- id: occurs
+  output: A nonzero row is itself a vector of the row space, and its first nonzero position is its pivot
+    column.
+- id: later
+  output: If i < k and both rows are nonzero, then the pivot column of row i is strictly before that of
+    row k.
+- id: least
+  output: A nonzero combination uses some nonzero row with a nonzero coefficient, and i is the least index
+    of such a row.
+- id: alone
+  output: In every column b up to the pivot column of row i, the combination has the entry cᵢ times the entry of row i, because
+    the other rows in use start later.
+  after:
+  - later
+  - least
+- id: position
+  output: The combination is zero before the pivot column of row i and has the entry cᵢ ≠ 0 there. With
+    the first step this proves part 1.
+  after:
+  - occurs
+  - alone
+- id: zero
+  output: If all rows are zero there are no pivots and no nonzero combinations. Otherwise a nonzero row
+    supplies a pivot column. This proves part 2.
+  after:
+  - position
+- id: recover
+  output: Two reduced matrices with the same row space have the same set of first nonzero positions, hence
+    the same pivot columns. This proves part 3.
+  after:
+  - position
+relations:
+- relation: contrasts-with
+  target: lin.pivot.unique.proof
+  reason: That proof compares two reduced matrices at their first differing column and relies on the zeros
+    in the rest of each pivot column. This one looks at the vectors of a single row space and uses only
+    the order in which the rows start.

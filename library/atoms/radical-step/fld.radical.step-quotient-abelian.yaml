@@ -1,0 +1,50 @@
+id: fld.radical.step-quotient-abelian
+kind: statement
+cluster: radical-step
+status: draft
+body: |-
+  Let $F \subseteq K \subseteq L \subseteq E$ be fields and let $n \ge 1$ be an integer. Suppose that $K$ contains the $n$th roots of unity, in the sense that $X^n - 1$ is a product of linear factors over $K$, and that $L = K(a)$ with $a^n \in K$. In the group $\operatorname{Gal}(E/F)$ of all automorphisms of $E$ that fix every element of $F$, let $G_K$ and $G_L$ be the subgroups that fix every element of $K$ and of $L$. So $G_L \le G_K$. Then the following hold.
+
+  1. Every $\sigma \in G_K$ maps $L$ onto $L$.
+  2. $G_L$ is a normal subgroup of $G_K$, and $\sigma G_L \mapsto \sigma|_L$ is an injective homomorphism $G_K/G_L \to \operatorname{Gal}(L/K)$.
+  3. $G_K/G_L$ is abelian.
+  4. If $E/F$ is normal, and so in particular if it is Galois, then the homomorphism in part 2 is an isomorphism, $G_K/G_L \cong \operatorname{Gal}(L/K)$.
+
+  If the step is trivial, that is $L = K$, then $G_L = G_K$ and the quotient is trivial.
+
+  *The step and the large field.* The fields $L$ and $E$ play different roles. The field $L$ is one radical step, and it is normal over $K$ because $K$ contains the roots of unity ([[fld.radical.step-embeds-in-roots-of-unity]]). The field $E$ is any field containing the step. In the proof that an extension solvable by radicals has a solvable group, it is built from a normal closure. Nothing is claimed here about the normality of $L$ over $F$.
+source:
+  path: library/sources/F.p163-166.radical-step.json
+  part: quotient
+references:
+- F.radical-step.restriction
+- F.radical-step.normality
+- F.radical-step.tower
+- F.radical-step.main
+- arche.radical-step.any-top
+- fld.radical.step-embeds-in-roots-of-unity
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: K and L are intermediate fields of the extension E of F.
+- atom: fld.cube.radical
+  capability: read
+  reason: The extension K ⊆ L is one step of a radical tower.
+- atom: fld.choices.generator
+  capability: read
+  reason: K(a) is the least field containing K and a.
+- atom: fld.choices.splitting
+  capability: read
+  reason: The roots of unity lie in K when Xⁿ − 1 splits there.
+- atom: fld.choices.normal
+  capability: read
+  reason: Part 4 assumes that E is normal over F.
+- atom: fld.fixing.notation
+  capability: read
+  reason: The groups attached to K and L consist of the automorphisms that fix these fields.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Read normal subgroups and the product of cosets.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part 3 says that any two cosets commute.

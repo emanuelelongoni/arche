@@ -1,0 +1,48 @@
+id: fld.symm.symmetric-leading-is-decreasing.proof
+kind: proof
+cluster: symmetric-polynomials
+status: draft
+proves: fld.symm.symmetric-leading-is-decreasing
+body: |-
+  *Idea.* If a larger entry stood behind a smaller one, interchanging the two variables would give an exponent that also occurs and comes later in the order.
+
+  *Step 1: swap two entries.* Let $i < j$ and suppose that $a_i < a_j$. Let $\sigma$ interchange $i$ and $j$, and let $b$ be the exponent $a$ with the entries at $i$ and $j$ interchanged. Replacing $t_i$ by $t_j$ and $t_j$ by $t_i$ turns $t^a$ into $t^b$. So the coefficient of $\sigma p$ at $b$ is the coefficient of $p$ at $a$.
+
+  *Step 2: the swapped exponent occurs.* Since $p$ is symmetric, $\sigma p = p$. By step 1 the coefficient of $p$ at $b$ is $p_a \neq 0$.
+
+  *Step 3: it comes later.* The exponents $a$ and $b$ agree at every index before $i$, and $a_i < a_j = b_i$. So $a \prec b$. But $a$ is the leading exponent, hence $b = a$ or $b \prec a$. Both contradict $a \prec b$ ([[fld.symm.lex-total]]). So $a_i \ge a_j$ whenever $i < j$. $\blacksquare$
+
+  *Where the hypothesis enters.* Symmetry is used once, in step 2, for interchanges of two variables only.
+source:
+  path: library/sources/F.p084-087.symmetric.json
+  part: decreasing.proof
+references:
+- arche.symm.cancel
+requires:
+- atom: fld.symm.lex-order
+  capability: apply
+  reason: Step 3 compares a with the swapped exponent at the index i.
+- atom: fld.symm.lex-total
+  capability: apply
+  reason: Step 3 uses that a ≺ b excludes both b = a and b ≺ a.
+- atom: fld.symm.elementary
+  capability: apply
+  reason: Step 2 uses that a symmetric polynomial is unchanged by the interchange of two variables.
+lean:
+  path: lean/Arche/Lessons/SymmetricLeading.lean
+  declaration: Arche.SymmetricLeading.symmetric_decreasing
+  scope: |-
+    The full statement for every commutative ring, with the conclusion a_j ≤ a_i for all i < j. That a is the
+    leading exponent is written out as two hypotheses, that a occurs and that every other exponent that
+    occurs precedes it. The steps are swap, occurs and later.
+steps:
+- id: swap
+  output: The coefficient of σp at the swapped exponent b is the coefficient of p at a.
+- id: occurs
+  output: By symmetry b occurs in p.
+  after:
+  - swap
+- id: later
+  output: If a_i < a_j with i < j, then a ≺ b, which is impossible for the leading exponent a.
+  after:
+  - occurs

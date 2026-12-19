@@ -1,0 +1,93 @@
+id: x.ring.witt.solution
+kind: solution
+cluster: wedderburn
+status: draft
+body: |-
+  *Idea.* Measure $R$ by its centre, count the units of $R$ by conjugacy classes, and compare sizes. The count can only be right if $R$ is as small as its centre.
+
+  Let $R$ be a finite division ring with $0 \ne 1$, and let $C$ be its centre. The number $q$ and the exponent $n$ are fixed in part 1 and keep their meaning throughout.
+
+  1. *The centre and the dimension.* The centre is a finite field, so it has $q = p^k$ elements with $p$ prime and $k \ge 1$, and $C \cong \mathbb{F}_q$. With $C$ acting by multiplication, $R$ is a vector space over $C$. Coordinates in a basis with $n$ elements give $\lvert R \rvert = q^n$, where $n \ge 1$. This is [[x.ring.witt.centre.solution]].
+
+  2. *The centralisers.* For $x \in R$ the elements of $R$ that commute with $x$ form a vector space over $C$ inside $R$. It has $q^d$ elements for some $d$ with $1 \le d \le n$. Removing $0$ leaves the group of units that commute with $x$, of order $q^d - 1$. This is [[x.ring.witt.centralisers.solution]].
+
+  3. *The class equation.* The $q^n - 1$ units include $q - 1$ central ones. Let $d_i$ be the dimension over $C$ of the elements of $R$ that commute with $x_i$. By part 2, the class of a noncentral unit $x_i$ has $(q^n - 1)/(q^{d_i} - 1)$ elements. This is an integer because it counts a set. Here $d_i < n$, since $d_i = n$ would make $x_i$ commute with every unit. Choosing one $x_i$ from each noncentral class gives
+  $$q^n - 1 = q - 1 + \sum_i \frac{q^n - 1}{q^{d_i} - 1}, \qquad 0 < d_i < n.$$
+  This is [[x.ring.witt.classes.solution]].
+
+  4. *The cyclotomic factor.* The integer $\Phi_n(q)$ divides $q^n - 1$. By VII.5.13, [[ring.witt.quotient]], it divides each term of the sum, because the division is exact and $d_i < n$. So it divides $q - 1$. By VII.5.12, [[ring.witt.small-divisor]], this happens only for $n = 1$. This is [[x.ring.witt.deduction.solution]], applied to the list of part 3.
+
+  5. *The conclusion.* Now $R$ has dimension one over $C$, and $\lvert R \rvert = q = \lvert C \rvert$ with $C \subseteq R$ and $R$ finite. So $R = C$, and $R$ is commutative. This is [[x.ring.witt.conclude.solution]]. $\blacksquare$
+
+  *Where the argument turns.* Parts 1 to 3 count elements and produce conditions on $n$. Part 4 shows that these conditions leave only $n = 1$. It needs $d_i < n$ strictly, so that the factor $\Phi_n(q)$ of $q^n - 1$ survives each division, and $q > 1$, so that the two exercises apply.
+
+  No theorem that finite division rings are commutative is used on the way.
+source:
+  path: library/sources/A.xVII.5.14.json
+  part: solution
+solves: x.ring.witt
+references:
+- arche.witt.conclusion
+- x.ring.witt.deduction.solution
+- ring.witt.quotient
+- ring.witt.small-divisor
+requires:
+- atom: x.ring.witt.centre.solution
+  capability: apply
+  reason: Part 1 is this argument. It fixes q and n for the other parts.
+- atom: x.ring.witt.centralisers.solution
+  capability: apply
+  reason: Part 2 is this argument for an arbitrary element x of R.
+- atom: x.ring.witt.classes.solution
+  capability: apply
+  reason: Part 3 is this argument, for the same q and n.
+- atom: ring.witt.equation.proof
+  capability: apply
+  reason: Part 4 applies this numerical argument to the list found in part 3.
+- atom: x.ring.witt.conclude.solution
+  capability: apply
+  reason: Part 5 uses its comparison of C with R once n = 1.
+steps:
+- id: centre
+  output: C ≅ 𝔽q for a prime power q, and |R| = qⁿ, where n ≥ 1 is the dimension of R over C.
+  inputs:
+  - x.ring.witt.centre.solution
+- id: centralisers
+  output: The elements commuting with x form a subspace over C of dimension d with 1 ≤ d ≤ n, and the units among
+    them a group of order q^d − 1.
+  after:
+  - centre
+  inputs:
+  - x.ring.witt.centralisers.solution
+- id: classes
+  output: The class equation of the units, with exact divisions and 0 < dᵢ < n.
+  after:
+  - centralisers
+  inputs:
+  - x.ring.witt.classes.solution
+- id: cyclotomic
+  output: Φₙ(q) divides q − 1, and hence n = 1.
+  after:
+  - classes
+  inputs:
+  - ring.witt.equation.proof
+- id: conclude
+  output: R = C, so R is commutative.
+  after:
+  - cyclotomic
+  inputs:
+  - x.ring.witt.conclude.solution
+lean:
+  path: lean/Arche/Lessons/Rings/WittConclusion.lean
+  declaration: Arche.Witt.wittExercise
+  scope: >-
+    The five parts for one finite ring with 0 ≠ 1 in which every nonzero element is a unit, its centre C
+    and one common n, the finrank of R over C. The have centre is part 1, with the embedding of ZMod p
+    in C, k as the finrank of C over it and C isomorphic to GaloisField p k. The have centralisers is
+    part 2, with the subspace of elements commuting with x, its finrank d and the group of units in it.
+    The have classes is part 3, with one unit from each noncentral class, dᵢ as the finrank over C of the
+    subspace of elements commuting with xᵢ, the number of central units,
+    the centraliser orders, the bounds, the exact divisions, the class sizes and the equation in ℤ. The
+    have cyclotomic is part 4. It applies classEquation to that list and gives both the divisibility and
+    n = 1. The haves one and whole are part 5, dimension one and R = C, the latter from centreWhole, and
+    commutativity follows from the description of C.

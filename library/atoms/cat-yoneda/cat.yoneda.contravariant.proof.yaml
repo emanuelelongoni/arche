@@ -1,0 +1,84 @@
+id: cat.yoneda.contravariant.proof
+kind: proof
+cluster: cat-yoneda
+status: draft
+body: |-
+  *Idea.* The target $B$ never moves. An arrow $j : Y \to X$ moves the source of $h : X \to B$ back to $Y$, by running $j$ first. If we move the source back twice, the arrow used second runs first. This is why the order of composition is reversed.
+
+  *Step 1: the action is a function between sets.* Let $j : Y \to X$ and $h : X \to B$. The target of $j$ is the source of $h$, so $h \circ j$ exists and goes from $Y$ to $B$. It is therefore a member of $C(Y, B)$. Local smallness says that $C(X, B)$ and $C(Y, B)$ are sets. So $C(j, B)$ is an arrow $C(X, B) \to C(Y, B)$ of $\mathbf{Set}$, and its direction is opposite to that of $j$.
+
+  *Step 2: identities.* For every $h : X \to B$ we have $C(1_X, B)(h) = h \circ 1_X = h$. Two functions that agree at each input are equal, so $C(1_X, B) = 1_{C(X, B)}$.
+
+  *Step 3: composites are reversed.* This is the decisive step. Let $j : Y \to X$, $k : Z \to Y$ and $h : X \to B$. Associativity in $C$ gives
+  $$C(j \circ k, B)(h) = h \circ (j \circ k) = (h \circ j) \circ k = C(k, B)\bigl(C(j, B)(h)\bigr).$$
+  Since $h$ starts at $X$, the arrow $j$ must be attached first, and then $k$. This holds for every $h$, so $C(j \circ k, B) = C(k, B) \circ C(j, B)$. Part 1 is proved.
+
+  *Step 4: the same data on $C^{op}$.* Every arrow $X \to Y$ of $C^{op}$ is $j^\star$ for exactly one arrow $j : Y \to X$ of $C$. So $j^\star \mapsto C(j, B)$ is well defined, and $C(j, B)$ goes from $C(X, B)$ to $C(Y, B)$, in the direction of $j^\star$. The identity of $X$ in $C^{op}$ is $(1_X)^\star$, and step 2 says that it goes to the identity. For the composite of $j^\star : X \to Y$ and $k^\star : Y \to Z$, the rule in $C^{op}$ is $k^\star \circ j^\star = (j \circ k)^\star$. By step 3 its image is $C(k, B) \circ C(j, B)$, which is the image of $k^\star$ after the image of $j^\star$. The two reversals cancel, and part 2 is proved.
+
+  *Step 5: arrows indexed by given sets.* Use the sets $S_X$ and the bijections $e_X$ of the given family. Putting $s = e_X(h)$ in the definition of $T_j$ gives $T_j(e_X(h)) = e_Y(h \circ j)$, because $e_X^{-1}(e_X(h)) = h$. Now let $s \in S_X$ and put $h = e_X^{-1}(s)$, so that $s = e_X(h)$. By the formula just proved and the equations of steps 2 and 3,
+  $$T_{1_X}(s) = e_X(h \circ 1_X) = e_X(h) = s,$$
+  $$T_k(T_j(s)) = T_k\bigl(e_Y(h \circ j)\bigr) = e_Z\bigl((h \circ j) \circ k\bigr) = e_Z\bigl(h \circ (j \circ k)\bigr) = T_{j \circ k}(s).$$
+  As in step 4, these are the identity law and the composition law for $j^\star \mapsto T_j$ on $C^{op}$. This proves part 3. If $S_X = C(X, B)$ and $e_X$ is the identity, the definition reads $T_j(h) = h \circ j$, so $T_j = C(j, B)$ and the functor is that of part 2. $\blacksquare$
+
+  *Where the hypotheses enter.* Local smallness is used in step 1, to make $C(X, B)$ an object of $\mathbf{Set}$. In step 5 the given sets $S_X$ take over this role, so there only the arrows into $B$ have to be indexed by sets. No choice is made, because the family is given. The equations $h \circ 1_X = h$ and $h \circ (j \circ k) = (h \circ j) \circ k$ hold in any category. They use one identity law, with the identity applied first, and associativity. The other identity law is not used, and no arrow is inverted. If no arrow goes from $X$ to $B$, then $C(X, B)$ is empty, $C(j, B)$ is the empty function, and the equations have no $h$ to test.
+source:
+  path: library/sources/S.p294-297.post.json
+  part: contravariant.proof
+references:
+- arche.yoneda.contravariant
+- arche.yoneda.indexed-arrows
+requires:
+- atom: cat.yoneda.level
+  capability: apply
+  reason: In step 1 the arrows into B from a fixed source form a set.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use the law h ∘ 1 = h, associativity, and equality of functions that agree at each input.
+- atom: cat.square.opposite
+  capability: apply
+  reason: In steps 4 and 5 rewrite a composite of starred arrows as the star of a composite in C.
+- atom: cat.forget.functor
+  capability: apply
+  reason: In steps 4 and 5 check the two laws of a covariant functor.
+- atom: cat.bidual.variance-note
+  capability: apply
+  reason: Steps 1 to 3 check the reversed direction and the reversed composition law.
+- atom: cat.quotients.bijection
+  capability: apply
+  reason: In step 5 cancel each bijection against its inverse on both sides.
+proves: cat.yoneda.contravariant
+steps:
+- id: action
+  output: C(j, B) is a function from the set C(X, B) to the set C(Y, B).
+- id: identity
+  output: C(1_X, B) is the identity function of C(X, B).
+  after:
+  - action
+- id: reversal
+  output: C(j ∘ k, B) = C(k, B) ∘ C(j, B), by associativity in C.
+  after:
+  - action
+- id: opposite
+  output: The same data satisfy the covariant laws on the opposite category.
+  after:
+  - identity
+  - reversal
+- id: indexed
+  output: The action on indexing sets is precomposition in coded form and is a covariant functor on the
+    opposite category.
+  after:
+  - identity
+  - reversal
+  - opposite
+lean:
+  path: lean/Arche/Lessons/Category/ContravariantHom.lean
+  declaration: Arche.Lessons.Category.ContravariantHom.contravariantHom
+  scope: >-
+    All three parts, for any category C and any object B. Local smallness is that the arrows between two objects
+    form a type in Type v, with the objects in an independent universe. precompose is step 1, precompose_id and
+    precompose_comp are steps 2 and 3, with one use each of an identity law and of associativity. opposite_rules
+    and contravariant are step 4, and they give a functor from the opposite category to Type v. coded_apply,
+    coded_id, coded_comp and indexed are step 5. The family of types and bijections is an argument there. The
+    types lie in a third universe w, unrelated to v, and only arrows into B are coded, so part 3 asks nothing of
+    the size of the other sets of arrows relative to w. They all still lie in Type v. The last conjunct, coded_identity, is the remark that part 3 becomes part 2
+    when S_X = C(X, B) and e_X is the identity. Composition is written in diagram order.

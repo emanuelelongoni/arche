@@ -1,0 +1,93 @@
+id: top.limits.kernel-pair.underlying.proof
+kind: proof
+cluster: top-limits
+status: draft
+body: |-
+  *Idea.* The set $R$ and its projections are the same data in Set and in Top. So the set theory settles which function $h$ is, and the topology is left with one question, whether $h$ is continuous. The quotient topology answers it by looking at inverse images in $X$, where only $k$ is visible.
+
+  *Step 1: two coequalisers in Set.* The relation $\sim$ is an equivalence relation, because it is equality of values of $f$. Its set of related pairs is $R$, and the projections of that set are $r_1$ and $r_2$. By [[cat.forks.kernel-pair]] the class projection $\pi$ is a coequaliser of $r_1$ and $r_2$. The function $f$ is a scheme for quotienting $X$ by $\sim$: it takes equal values on related points, it takes different values on unrelated points, and it is surjective. Part 3 of [[cat.forks.scheme-coequaliser]] says in one direction that a scheme for $\sim$ is a coequaliser of the two projections, whatever the sizes of the sets. So $f$ is a coequaliser of $r_1$ and $r_2$ too. The other direction is not needed.
+
+  *Step 2: the comparison $\beta$ and its inverse.* Test $\pi$ against $f$. This gives exactly one $\beta : X/{\sim} \to S$ with $\beta \circ \pi = f$. Test $f$ against $\pi$. This gives exactly one $\gamma : S \to X/{\sim}$ with $\gamma \circ f = \pi$. Then $\gamma \circ \beta \circ \pi = \gamma \circ f = \pi$. The identity of $X/{\sim}$ satisfies the same equation, so $\gamma \circ \beta$ is the identity by the uniqueness in the test of $\pi$ against itself. In the same way $\beta \circ \gamma \circ f = \beta \circ \pi = f$, and $\beta \circ \gamma$ is the identity of $S$. So $\beta$ and $\gamma$ are inverse to each other, and part 1 is proved.
+
+  *Step 3: one function in two forms.* Let $k \circ r_1 = k \circ r_2$. Testing the two coequalisers against the set $Z$ gives exactly one $u$ with $u \circ \pi = k$ and exactly one $h$ with $h \circ f = k$. Now
+  $$(h \circ \beta) \circ \pi = h \circ f = k,$$
+  so $h \circ \beta$ has the property that singles out $u$. Hence $h \circ \beta = u$. Composing with $\gamma$ gives $u \circ \gamma = h \circ \beta \circ \gamma = h$. This is part 2. No topology has been used.
+
+  *Step 4: continuity passes through $f$ in both directions.* This is the decisive step. For every subset $W \subseteq Z$,
+  $$f^{-1}(h^{-1}(W)) = (h \circ f)^{-1}(W) = k^{-1}(W).$$
+  By the definition of the quotient topology, recalled in the statement, $h^{-1}(W)$ is open in $S$ exactly when $f^{-1}(h^{-1}(W))$ is open in $X$, that is, exactly when $k^{-1}(W)$ is open in $X$. Let $W$ run over the open subsets of $Z$. On the left we read that $h$ is continuous, and on the right that $k$ is. This is part 3.
+
+  *Step 5: the map found in Top.* Let $k$ be continuous. By [[x.top.limits.kernel-pair]] there is exactly one continuous $t : S \to Z$ with $t \circ f = k$. Forget that $t$ is continuous. It is still a function with $t \circ f = k$, so $t = h$ by the uniqueness in step 3. This is part 4. $\blacksquare$
+
+  *Where the hypotheses enter.* Surjectivity is the third clause of the scheme in step 1. The topologies on $X$, $S$ and $Z$ are first used in step 4. There the definition of the quotient topology is needed in both directions: a set with open inverse image is open, which carries continuity from $k$ to $h$, and an open set has open inverse image, which carries it back.
+source:
+  path: library/sources/B.x1.12.json
+  part: underlying.proof
+references:
+- arche.kernel-pair.comparison
+- cat.forks.kernel-pair
+- cat.forks.scheme-coequaliser
+- x.top.limits.kernel-pair
+requires:
+- atom: grp.order.equivalence-relation
+  capability: apply
+  reason: Equality of values of f satisfies the three laws in step 1.
+- atom: cat.quotients.triangle
+  capability: apply
+  reason: Regroup the composites in steps 2 to 4 and compare them point by point.
+- atom: cat.forks.kernel-pair
+  capability: apply
+  reason: In step 1 the class projection is a coequaliser of the two projections from the related pairs.
+- atom: cat.forks.scheme
+  capability: apply
+  reason: Check the three clauses for f in step 1.
+- atom: cat.forks.scheme-coequaliser
+  capability: apply
+  reason: In step 1 use one direction of part 3, that a scheme for the relation is a coequaliser of its two projections.
+- atom: cat.forks.cofork
+  capability: apply
+  reason: Use existence and uniqueness of the factor in steps 2 and 3.
+- atom: cat.quotients.bijection
+  capability: apply
+  reason: Surjectivity of f is the third clause of the scheme in step 1.
+- atom: top.limits.continuity
+  capability: apply
+  reason: Test both functions by inverse images of open sets in step 4. Which subsets of S are open is fixed
+    by the definition in the statement.
+- atom: x.top.limits.kernel-pair.solution
+  capability: apply
+  reason: It proves that the continuous map compared with h in step 5 exists and is unique.
+proves: top.limits.kernel-pair.underlying
+steps:
+- id: coequalisers
+  output: Both π and f are coequalisers of r₁ and r₂ in Set.
+- id: compare
+  output: Exactly one β satisfies β ∘ π = f, exactly one γ satisfies γ ∘ f = π, and γ ∘ β and β ∘ γ are identities.
+  after:
+  - coequalisers
+- id: descend
+  output: There is exactly one u with u ∘ π = k and exactly one h with h ∘ f = k. They satisfy h ∘ β = u and u ∘ γ = h.
+  after:
+  - coequalisers
+  - compare
+- id: continuous
+  output: f⁻¹(h⁻¹(W)) = k⁻¹(W) for every W, so h is continuous exactly when k is.
+  after:
+  - descend
+- id: agree
+  output: For continuous k the unique continuous t with t ∘ f = k is h.
+  after:
+  - descend
+lean:
+  path: lean/Arche/Lessons/Topology/KernelPairUnderlying.lean
+  declaration: Arche.Lessons.Topology.KernelPairUnderlying.underlying
+  scope: >-
+    All four parts for every space X, every set S and every space Z, in three independent universes,
+    every surjection f and every function k with k ∘ r₁ = k ∘ r₂, with no further hypothesis. S carries
+    the explicit topology quotientSpace of the exercise. The relation is Mathlib's Setoid.ker f,
+    equality of values of f. Both coequaliser statements in Set hold for test sets in every universe,
+    and both inverse identities are stated for the named maps. The haves scheme, cp and cf are step 1,
+    from kernelPair and from schemeIsCoequaliser, which is the one direction of the cited part 3 that the
+    step uses. The haves compare, descend, pullback with continuity, and
+    agree are steps 2 to 5. The lemma sameData in the same file records that the pairs and projections
+    used in Set and in Top are the same.

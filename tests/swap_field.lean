@@ -29,9 +29,11 @@ example : (∀ z, (T z)^2 = T z ∧ T (z^2) = T z ∧ T (T z) = 0) ∧
 example : (∀ z, P z = T (ω*z) ∧ (P z)^2 = P z ∧ P (P z) = P z) ∧
     P 1 = 1 ∧ P ω = 1 ∧ P (ω^2) = 0 ∧ P (ω^2) ≠ (P ω)^2 := weighted
 
-example : Function.Involutive (fun z : K => z^2) ∧
-    ¬ ∃ Q : K →ₗ[k] K, (∀ z, Q (Q z) = Q z) ∧
-      ∀ z, Q z + Q z - z = z^2 := recipe
+-- The witness is the operator F itself, on a plane over two scalars.
+example : Module.finrank k K = 2 ∧
+    (F.toLinearMap : Module.End k K)^2 = 1 ∧
+    (∀ Q : Module.End k K, (2 : k) • Q - 1 = 1) ∧
+    ∀ Q : Module.End k K, Q^2 = Q → (2 : k) • Q - 1 ≠ F.toLinearMap := recipe
 
 example (p : V) :
     Φ (p.1+p.2,p.1+p.2) = (Φ p)^2 + Φ p ∧
@@ -62,7 +64,7 @@ run_cmd do
       (``traceFormula, [``FiniteField.algebraMap_trace_eq_sum_pow]),
       (``plain, [``traceFormula, ``pairSum, ``back]),
       (``weighted, [``plain, ``Arche.SwapField.cube, ``roots]),
-      (``recipe, [``back, ``moves, ``collapse]),
+      (``recipe, [``squares, ``back, ``moves, ``collapse]),
       (``numerator, [``Arche.SwapField.square]),
       (``imageKernel, [``plain, ``fieldLines])] do
     let .thmInfo info ← getConstInfo decl | throwError "expected a theorem"

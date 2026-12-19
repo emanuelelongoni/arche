@@ -9,7 +9,7 @@
   "assignment": "M027",
   "unit": "S.p416-419.triangles",
   "passage": "S.p416-419",
-  "conventions": "Compare the identity calculation in Smith with the poset specialisation. Our triangle proof uses uniqueness of parallel arrows. The proof for arbitrary categories by transposition is a separate demand.",
+  "conventions": "Compare the identity calculation in Smith with the poset specialisation. Our triangle proof uses uniqueness of parallel arrows. For arbitrary categories the parts unit and unit.proof (MA080) treat the unit by transposition. For arbitrary categories the counit, both triangle identities and the passage back to hom-sets are proved in x.cat.adjoint.two-definitions.solution, which solves an exercise of Bradley, Bryson and Terilla (B.x5.1).",
   "occurrences": {
     "S.p416-419.triangles": {
       "order": 1,
@@ -31,8 +31,48 @@
         "triangles"
       ]
     },
-    "S.p416-419.two-paths": {
+    "S.p416-419.identity": {
       "order": 2,
+      "role": "passage",
+      "section": "43.1",
+      "label": "Proof of 222, only if, the arrow at A",
+      "pdf": [
+        416,
+        416
+      ],
+      "printed": [
+        398,
+        398
+      ],
+      "y": 176.3,
+      "summary": "Take B = FA and send the identity of FA to an arrow from A to GFA. This choice of B only selects the component at A. Smith adds that the bijection for B = FA is natural in A. The assignment of D(FA, FA) to A uses A once covariantly and once contravariantly, so an arbitrary arrow of C does not act on it as it would under a functor. The proof here does not use that remark. It keeps the two variables of the original bijection apart and changes them one at a time.",
+      "parts": [
+        "unit",
+        "unit.proof"
+      ]
+    },
+    "S.p416-419.square": {
+      "order": 3,
+      "role": "passage",
+      "section": "43.1",
+      "label": "Proof of 222, only if, naturality of the unit",
+      "pdf": [
+        416,
+        416
+      ],
+      "printed": [
+        398,
+        398
+      ],
+      "y": 213.6,
+      "summary": "Transpose both sides of a trivial square of identities in D. Naturality in B handles one side and naturality in A the other. Smith passes through the inverse transpose of the arrow at A′ to use the second condition. The proof here applies the same condition directly to the identity of FA′, which is that inverse transpose.",
+      "parts": [
+        "unit",
+        "unit.proof"
+      ]
+    },
+    "S.p416-419.two-paths": {
+      "order": 4,
       "role": "passage",
       "section": "43.1",
       "label": "Proof of 222, triangle diagram and dual instruction",
@@ -51,7 +91,7 @@
       ]
     },
     "arche.polarity.paths": {
-      "order": 3,
+      "order": 5,
       "role": "independent-solution",
       "origin": "Archē M027",
       "summary": "Read both bounds as arrows and use thinness for both triangle equations.",
@@ -63,7 +103,11 @@
   "successors": {
     "units": "cat.polarity.units",
     "triangles": "cat.polarity.triangles",
-    "triangles.proof": "cat.polarity.triangles.proof"
+    "triangles.proof": "cat.polarity.triangles.proof",
+    "unit": "cat.adjoint.unit",
+    "unit.proof": "cat.adjoint.unit.proof"
   },
-  "gaps": {}
+  "gaps": {
+    "counit": "The naturality of the counit, both triangle identities and the other direction of Theorem 222 have no atom written from this passage. The mathematics is proved for arbitrary categories in x.cat.adjoint.two-definitions.solution, steps 1 to 8. The two directions compare differently with Smith. From the bijection to the unit and counit (physical page 416, y 73.9), the solution first finds formulas for the bijection and for its inverse by the images of identities, and it reads off both triangles by substitution. Smith transposes the two sides of a trivial square of identities for one triangle and obtains the other dually. From the unit and counit to the bijection (physical pages 414 and 415, printed 396 and 397, from y 541.5 on page 414), the argument is the same. Smith defines φ(d) = G(d) ∘ η and ψ(c) = ε ∘ F(c), and he proves ψφ = 1 from naturality of the counit and one triangle. He also checks naturality in B. He leaves φψ = 1 and naturality in A as exercises. Steps 5 and 6 of the solution write out all four checks. Steps 7 and 8 add that each construction recovers the data it started from, which Theorem 222 does not state."
+  }
 }

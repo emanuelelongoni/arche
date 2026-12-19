@@ -1,0 +1,23 @@
+id: top.trace.interval-uncountable
+kind: statement
+cluster: top-trace
+status: draft
+body: If $a < b$ are real numbers, then the open interval $(a, b)$ is not countable. So every countable
+  set of real numbers omits a point of $(a, b)$.
+source:
+  path: library/sources/B.x2.3.json
+  part: interval-uncountable
+references:
+- arche.trace.missing-distance
+requires:
+- atom: top.base.sizes
+  capability: apply
+  reason: A subset of a countable set is countable, so a countable set cannot contain the interval.
+lean:
+  path: lean/Arche/Lessons/Topology/MissingDistance.lean
+  declaration: Arche.Lessons.Topology.MissingDistance.intervalUncountable
+  scope: Both sentences, for all real a < b. The first is quoted from Mathlib, so no argument for it is
+    certified here beyond the library's own. The second is deduced from the first by passing to a subset.
+annotations:
+  quoted:
+  - Standard real analysis, quoted without a proof. Use Cardinal.Real.Ioo_countable_iff.

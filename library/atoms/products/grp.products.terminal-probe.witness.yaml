@@ -10,10 +10,18 @@ body: |-
   only (0, 0). Thus P fails the all-source property.
   From ℤ take reduction modulo two and the zero map. Reduction
   respects addition and at 1 the very same pair is missing.
+
+  **When the trivial candidate works.** Smith sets trivial cases apart.
+  For any groups G and H the candidate 𝟙 is a product exactly when
+  both are trivial. If G is nontrivial, ask from G for the identity of G
+  and the trivial map to H. A lift through 𝟙 would make the identity of
+  G constant. If H is nontrivial, ask from H for the trivial map to G and
+  the identity of H. If both are
+  trivial, every requested map is trivial and the only map to 𝟙 lifts it.
 source:
   path: library/sources/S.p116-119.q01.json
   part: witness
-references: [arche.products.point-retest]
+references: [arche.products.point-retest, S.p116-119.first-shot, S.p116-119.product]
 refutes: grp.products.terminal-probe
 requires:
 - atom: x.grp.products.point-requests.solution
@@ -36,6 +44,8 @@ steps:
 - id: retest
   after: [missing]
   output: Parity and zero at ℤ cannot lift either.
+- id: exception
+  output: The trivial candidate is a product of G and H exactly when both are trivial.
 relations:
 - relation: non-example-of
   target: cat.products.binary
@@ -44,3 +54,4 @@ lean:
   declaration: Arche.OneProbe.missedRow
   path: lean/Arche/Lessons/Products/OneProbe.lean
   scope: Both concrete nonexistence claims, the positive point test and failure of the full group property.
+    The last paragraph is the companion lemma trivialCandidate, for all groups G and H.

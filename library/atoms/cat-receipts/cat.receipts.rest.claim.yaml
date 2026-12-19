@@ -1,0 +1,47 @@
+id: cat.receipts.rest.claim
+kind: refuted-claim
+cluster: cat-receipts
+status: draft
+body: |-
+  Let $\mathcal{C}$ be a category with the following structure.
+
+  - A terminal object $1$, and an object without global elements.
+  - A binary product $X \times Y$ for any two objects.
+  - For any two objects $Y$, $Z$ an exponential: an object $Z^Y$ with an arrow $\mathrm{ev} : Z^Y \times Y \to Z$ such that each $f : A \times Y \to Z$ equals $\mathrm{ev} \circ (g \times \mathrm{id}_Y)$ for exactly one $g : A \to Z^Y$.
+  - A pullback of every pair of arrows with a common target.
+  - A subobject classifier: an object $\Omega$ with an arrow $\top : 1 \to \Omega$ such that each monic $s : S \to X$ has exactly one $\chi : X \to \Omega$ for which $s$ and $S \to 1$ form a pullback of $\chi$ and $\top$.
+  - A natural numbers object $(N, z, s)$, with $z : 1 \to N$.
+  - A section for every epic arrow.
+
+  Then $1$ is a separator: parallel arrows that agree on all global elements are equal.
+
+  The hypothesis on pullbacks is stronger than the one in Smith's list. His axiom (7) asks only for a pullback of an arrow $f : X \to Y$ and a global element $1 \to Y$. A category that refutes the claim above therefore also refutes the claim with axiom (7) as printed.
+source:
+  path: library/sources/S.p104-107.separator.json
+  part: rest.claim
+references:
+- S.p104-107.axioms
+- S.p104-107.optional
+- arche.receipts.rest
+requires:
+- atom: cat.receipts.separator
+  capability: read
+  reason: The claimed conclusion is that the terminal object separates.
+- atom: cat.receipts.detect
+  capability: read
+  reason: It allows the conclusion to be read as a test on global elements.
+- atom: cat.products.binary
+  capability: read
+  reason: Read the products, also in the source of the evaluation arrow.
+- atom: cat.pullback.corner
+  capability: read
+  reason: Read the pullbacks, also in the definition of the classifier.
+- atom: cat.cancel.mono
+  capability: read
+  reason: The classifier is tested on monic arrows.
+- atom: cat.recursion.nno
+  capability: read
+  reason: Read the natural numbers object.
+- atom: cat.receipts.choice
+  capability: read
+  reason: The last item is that choice principle.

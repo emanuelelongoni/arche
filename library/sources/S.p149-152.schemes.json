@@ -1,0 +1,140 @@
+{
+  "edition": {
+    "code": "S",
+    "name": "Peter Smith, Introducing Category Theory",
+    "version": "third edition 3.4a",
+    "pages": 528,
+    "sha256": "ba9d45c21a6577c8737e9eca3a28bc136bbc11fdb7c10af8ca35c84cb8d38589"
+  },
+  "assignment": "M019",
+  "unit": "S.p149-152.schemes",
+  "passage": "S.p149-152",
+  "conventions": "Smith's section 16 speaks of some objects Y and some objects Q. Here both are sets, as in section 17.6. They may come from different universes, and the test sets run over one universe that contains Y. Respecting a relation and the equivalence projection are the notions of S.p149-152.forks. Write E for the printed relation with subscript fg.",
+  "occurrences": {
+    "S.p149-152.relation-as-projection": {
+      "role": "passage",
+      "section": "16.1(a)",
+      "label": "Note after Definition 64",
+      "pdf": [149, 149],
+      "printed": [131, 131],
+      "y": 578.1,
+      "order": 1,
+      "summary": "Start from an equivalence relation on Y, take the set of related pairs and its two projections to Y. Their equivalence projection is the given relation. Stated without an argument.",
+      "parts": [
+        "projections"
+      ]
+    },
+    "S.p149-152.schemes": {
+      "role": "passage",
+      "section": "16.2(a)",
+      "label": "Definition 5*",
+      "pdf": [151, 151],
+      "printed": [133, 133],
+      "y": 203.5,
+      "order": 2,
+      "summary": "Three clauses on q: related elements are merged, unrelated ones are kept apart, and nothing in Q is superfluous. The text names the projection onto classes as the standard case.",
+      "parts": [
+        "scheme"
+      ]
+    },
+    "S.p149-152.scheme-law": {
+      "role": "passage",
+      "section": "16.2(b)",
+      "label": "Theorem 64",
+      "pdf": [151, 151],
+      "printed": [133, 133],
+      "y": 500.9,
+      "order": 3,
+      "summary": "A scheme is the same thing as a respecting map through which every respecting map factors uniquely.",
+      "parts": [
+        "law"
+      ]
+    },
+    "S.p149-152.scheme-law-only-if": {
+      "role": "passage",
+      "section": "16.2(b)",
+      "label": "Proof of Theorem 64, only if",
+      "pdf": [152, 152],
+      "printed": [134, 134],
+      "y": 76.6,
+      "order": 4,
+      "summary": "Define the factor on values of q and check that it is well defined.",
+      "parts": [
+        "law.proof"
+      ]
+    },
+    "S.p149-152.scheme-law-if": {
+      "role": "passage",
+      "section": "16.2(b)",
+      "label": "Proof of Theorem 64, if",
+      "pdf": [152, 152],
+      "printed": [134, 134],
+      "y": 172.2,
+      "order": 5,
+      "summary": "Existence against a separating map gives clause (ii), uniqueness gives clause (iii). The print leaves the target of the second test open. Archē names one with two members.",
+      "parts": [
+        "law.proof"
+      ]
+    },
+    "S.p149-152.scheme-fork": {
+      "role": "passage",
+      "section": "16.3",
+      "label": "Theorem 66",
+      "pdf": [152, 153],
+      "printed": [134, 135],
+      "y": 585.0,
+      "order": 6,
+      "summary": "A universal commuting fork on f and g is a scheme for their equivalence projection, which is then the equivalence kernel of q. The converse is not stated here.",
+      "parts": [
+        "coequaliser"
+      ]
+    },
+    "S.p149-152.scheme-fork-proof": {
+      "role": "passage",
+      "section": "16.3",
+      "label": "Proof of Theorem 66",
+      "pdf": [153, 153],
+      "printed": [135, 135],
+      "y": 173.5,
+      "order": 7,
+      "summary": "Pass from commuting forks to respect for the closure by Theorem 63, then apply Theorem 64.",
+      "parts": [
+        "coequaliser.proof"
+      ]
+    },
+    "S.p161-163.scheme": {
+      "role": "passage",
+      "section": "17.6(a)",
+      "label": "Theorem 72",
+      "pdf": [163, 163],
+      "printed": [145, 145],
+      "y": 327.4,
+      "order": 8,
+      "summary": "The same conclusion for a coequaliser in Set, as a rereading of Theorem 66. The converse that follows is printed for the set of classes only. Archē proves it for every scheme.",
+      "parts": [
+        "coequaliser",
+        "coequaliser.proof"
+      ]
+    },
+    "arche.schemes.projections": {
+      "role": "independent-solution",
+      "origin": "Archē MA072",
+      "order": 9,
+      "summary": "Prove the printed note after Definition 64 and combine it with the factorisation through classes of section 17.6, so that the projection onto classes is the coequaliser of the two projections. Smith prints the construction and states the coequaliser for a parallel pair. The explicit proof and the combination are Archē’s.",
+      "parts": [
+        "projections",
+        "projections.proof"
+      ]
+    }
+  },
+  "successors": {
+    "scheme": "cat.forks.scheme",
+    "law": "cat.forks.scheme-law",
+    "law.proof": "cat.forks.scheme-law.proof",
+    "coequaliser": "cat.forks.scheme-coequaliser",
+    "coequaliser.proof": "cat.forks.scheme-coequaliser.proof",
+    "projections": "cat.forks.kernel-pair",
+    "projections.proof": "cat.forks.kernel-pair.proof"
+  },
+  "gaps": {}
+}

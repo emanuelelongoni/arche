@@ -1,0 +1,75 @@
+id: x.grp.foundations.rationals-not-finitely-generated.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  *Idea.* Finitely many fractions can be written over one denominator $N$. Adding and subtracting them never calls for another denominator, so everything they generate is an integer divided by $N$. Half of $1/N$ is a rational number that is not of this form.
+
+  Let $r_1, \dots, r_n$ be a finite list of rationals and let $H = \langle r_1, \dots, r_n \rangle$. Write $r_i = p_i/q_i$ in lowest terms, with integers $p_i$ and $q_i \ge 1$.
+
+  *Step 1: a common denominator.* Let $N = q_1 q_2 \cdots q_n$, with $N = 1$ for the empty list. Then $N \ge 1$. Each $q_i$ divides $N$, say $N = q_i s_i$, and so
+  $$r_i = \frac{p_i}{q_i} = \frac{p_i s_i}{q_i s_i} = \frac{p_i s_i}{N}$$
+  is an integer divided by $N$.
+
+  *Step 2: the bound passes to the whole of $H$.* This is the step that carries the argument. Let
+  $$L = \lbrace k/N : k \in \mathbb{Z} \rbrace .$$
+  It contains $0 = 0/N$, and with $k/N$ and $l/N$ it contains $k/N + l/N = (k + l)/N$ and $-(k/N) = (-k)/N$. So $L$ is a subgroup of $\mathbb{Q}$. By step 1 it contains every $r_i$. Since $H$ is the smallest subgroup that contains them all, $H \subseteq L$. However long a sum of the $r_i$ and their negatives may be, it is an integer divided by the same $N$.
+
+  *Step 3: a rational that escapes.* Let
+  $$u = \frac{1}{2N},$$
+  which makes sense because $N \ne 0$. If $u$ were in $L$, we would have $1/(2N) = k/N$ for an integer $k$, and multiplying by $2N$ would give $1 = 2k$. No integer $k$ satisfies this, because $2k$ is even. So $u \notin L$, and by step 2 $u \notin H$. Hence $H \ne \mathbb{Q}$. As the list was arbitrary, $\mathbb{Q}$ is not finitely generated. $\blacksquare$
+
+  *The empty list.* Here $H = \lbrace 0 \rbrace$, $N = 1$, $L = \mathbb{Z}$ and $u = 1/2$. Step 1 has no generator to check, and steps 2 and 3 apply as they stand.
+
+  *Where the hypotheses enter.* Finiteness of the list is used once, in step 1, to form the product $N$. Step 3 uses that $\mathbb{Q}$ contains half of each of its elements. The argument does not use that $H$ is cyclic, and it needs no prime numbers.
+source:
+  path: library/sources/RG.x6.14.json
+  part: b-solution
+solves: x.grp.foundations.rationals-not-finitely-generated
+lean:
+  path: lean/Arche/Lessons/Foundations/RationalGenerators.lean
+  declaration: Arche.Lessons.Foundations.RationalGenerators.not_finitely_generated
+  scope: For every list of rationals, the empty list included, 1/(2N) lies outside the generated subgroup
+    and that subgroup is not ℚ. Hence ℚ is not finitely generated. There is no hypothesis. N is the product
+    of the denominators qᵢ in lowest terms, as in the prose. The have denominator
+    is step 1, from denominator_spec. The have bound is step 2, from the subgroup multiples and closure_bound.
+    The have escape is step 3, from half_not_mem. The separate theorem empty_list records N = 1, the zero
+    subgroup, L = ℤ and the escape of 1/2.
+techniques:
+- atom: tech.clear-denominators
+  citation: Steps 1 and 2 place the generated subgroup inside the multiples of 1/N. That these form a
+    cyclic group is not used.
+references:
+- arche.rationals.escaping-denominator
+- grp.foundations.q-not-finitely-generated.proof-common-denominator
+- grp.zoo.q-not-finitely-generated.proof-a-prime-missing-from-the-denominators
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Use in step 2 that the generated subgroup lies inside every subgroup containing the list.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Recognise the integers divided by N as a subgroup from zero, sums and negatives.
+steps:
+- id: denominator
+  output: With N the product of the denominators, N ≥ 1 and every rᵢ is an integer divided by N.
+  technique: tech.clear-denominators
+- id: bound
+  output: The integers divided by N form a subgroup L that contains every rᵢ, so H ⊆ L.
+  after:
+  - denominator
+- id: escape
+  output: The rational 1/(2N) is not in L, hence not in H, so H ≠ ℚ.
+  after:
+  - bound
+relations:
+- relation: contrasts-with
+  target: grp.foundations.q-not-finitely-generated.proof-common-denominator
+  reason: That proof takes the same N, shows that H is cyclic from the description of the subgroups of
+    ℤ, and halves a single generator. Its closing remark names the direct escape, which is written out
+    here without the cyclic step.
+- relation: contrasts-with
+  target: grp.zoo.q-not-finitely-generated.proof-a-prime-missing-from-the-denominators
+  reason: Both bound the denominators by the product. That proof escapes through 1/p for a prime p not
+    dividing the product, which needs infinitely many primes. This one names 1/(2N) and needs only that
+    1 is odd.

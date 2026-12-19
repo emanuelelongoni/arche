@@ -1,0 +1,66 @@
+id: lin.maps.dual-kernel.proof
+kind: proof
+cluster: linear-maps
+status: draft
+body: |-
+  *Idea.* The functional $k \circ f$ is zero when all its values are zero, and its values are the values of $k$ on the image of $f$.
+
+  Fix a functional $k \in W^*$. We follow the condition $k \in \ker f^*$ until it becomes $k \in (\operatorname{im} f)^0$.
+
+  *Step 1: unfold the dual map.* By definition $f^*(k) = k \circ f$. So $k \in \ker f^*$ if and only if $k \circ f$ is the zero functional on $V$.
+
+  *Step 2: evaluate.* This is the decisive step. It replaces one equation in $V^*$ by equations in $K$, one for each vector of $V$. Two functionals on $V$ are equal exactly when they agree at every $v \in V$, and the zero functional has the value $0$ everywhere. Since $(k \circ f)(v) = k(f(v))$, we get
+  $$k \circ f = 0 \iff k(f(v)) = 0 \text{ for every } v \in V.$$
+
+  *Step 3: let the values fill the image.* Suppose $k(f(v)) = 0$ for every $v \in V$, and let $w \in \operatorname{im} f$. Choose $v$ with $f(v) = w$. Then $k(w) = k(f(v)) = 0$. Conversely, suppose $k$ vanishes on $\operatorname{im} f$. For every $v \in V$ the vector $f(v)$ lies in $\operatorname{im} f$, so $k(f(v)) = 0$. Hence the condition found in step 2 says that $k \in (\operatorname{im} f)^0$.
+
+  *Step 4: collect the functionals.* Steps 1 to 3 hold for every $k \in W^*$. The two subsets of $W^*$ have the same members, so $\ker f^* = (\operatorname{im} f)^0$. $\blacksquare$
+
+  *Where the hypotheses enter.* Linearity of $f$ makes $k \circ f$ a functional on $V$, so that $f^*$ has values in $V^*$. After that the argument only compares values. It chooses no basis and no complement of the image, so it needs no condition on the dimensions. If $f = 0$, which includes the cases $V = 0$ and $W = 0$, then both sides are all of $W^*$, because $k \circ 0 = 0$ and $k(0) = 0$ for every $k$.
+source:
+  path: library/sources/L.p153-156.dual-kernel.json
+  part: dual-kernel.proof
+references:
+- L.p153-156.dual-kernel.proof
+proves: lin.maps.dual-kernel
+requires:
+- atom: cat.bidual.pull
+  capability: apply
+  reason: Replace f*(k) by k ∘ f in step 1.
+- atom: cat.bidual.dual
+  capability: apply
+  reason: Use in step 2 that the zero of V* is the functional with value 0 at every vector.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use in step 2 that two functions on V are equal exactly when they agree at every input.
+- atom: lin.maps.annihilator
+  capability: apply
+  reason: Recognise the functionals that vanish on im f as the members of its annihilator in step 3.
+- atom: lin.maps.functional
+  capability: apply
+  reason: Use k(0) = 0 for a linear functional in the closing remark on f = 0.
+lean:
+  path: lean/Arche/Lessons/Linear/DualKernel.lean
+  declaration: Arche.Lessons.Linear.DualKernel.dualKernel
+  scope: >-
+    The full statement, for every linear map between vector spaces over one field, with no condition on the
+    dimensions. It is an equality of sets of functionals on W, where annihilator is defined in the same file for
+    an arbitrary set of vectors. The haves unfold, evaluate, image and collect are steps 1 to 4, and both
+    directions of evaluate and image are written out. The line pull shows that f*(k) is k ∘ f. The second clause
+    of the type is the closing remark for f = 0, that each side is the set of all functionals, and the third
+    says that f = 0 if V or W is zero. They are the haves allDual and zeroMap.
+steps:
+- id: unfold
+  output: k lies in the kernel of f* if and only if k ∘ f is the zero functional on V.
+- id: evaluate
+  output: k ∘ f = 0 if and only if k(f(v)) = 0 for every v in V.
+  after:
+  - unfold
+- id: image
+  output: k(f(v)) = 0 for every v in V if and only if k vanishes at every w in im f.
+  after:
+  - evaluate
+- id: collect
+  output: The kernel of f* and the annihilator of im f have the same members, so they are equal.
+  after:
+  - image

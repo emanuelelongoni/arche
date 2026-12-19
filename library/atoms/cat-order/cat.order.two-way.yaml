@@ -1,0 +1,22 @@
+id: cat.order.two-way
+kind: refuted-claim
+cluster: cat-order
+status: draft
+body: |-
+  *False.* Let $\preccurlyeq$ be a relation on objects $P$. If one arrow $(a, b) : a \to b$ for each $a \preccurlyeq b$, with $1_a = (a, a)$ and $(b, c) \circ (a, b) = (a, c)$, makes $P$ into a category, then $\preccurlyeq$ is a partial order.
+
+  The claim is tempting because the usual examples of such categories are partial orders. Reflexivity and transitivity do follow. The identity of $a$ is an arrow from $a$ to $a$, and arrows exist only between related objects, so $a \preccurlyeq a$. If $a \preccurlyeq b$ and $b \preccurlyeq c$, the composite of $(a, b)$ and $(b, c)$ is an arrow from $a$ to $c$, so $a \preccurlyeq c$. This argument puts no condition on the size of $P$. Part 2 of [[cat.order.thin]] records it under the size convention stated there. What fails is antisymmetry.
+source:
+  path: library/sources/S.p060-063.preorder.json
+  part: two-way
+references:
+- S.p060-063.two
+- arche.order.two-way
+- cat.order.thin
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The hypothesis is that the stated identities and composites satisfy the category axioms.
+- atom: grp.order.poset
+  capability: read
+  reason: The false conclusion is that the relation is reflexive, antisymmetric and transitive.

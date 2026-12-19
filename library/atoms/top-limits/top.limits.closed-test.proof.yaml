@@ -1,0 +1,52 @@
+id: top.limits.closed-test.proof
+kind: proof
+cluster: top-limits
+status: draft
+body: |-
+  *Idea.* Taking complements exchanges the open and the closed subsets of a space, and taking inverse images commutes with complements. So a question about the inverse image of a closed set is the same as a question about the inverse image of its open complement.
+
+  *Step 1: the inverse-image law.* Let $B \subseteq Y$ and $x \in X$. The value $f(x)$ is a point of $Y$, so $x \in f^{-1}(Y \setminus B)$ means exactly that $f(x) \notin B$. This says that $x \notin f^{-1}(B)$, which for a point $x$ of $X$ means $x \in X \setminus f^{-1}(B)$. The two sets have the same points, so
+  $$f^{-1}(Y \setminus B) = X \setminus f^{-1}(B).$$
+  This is part 1. No topology has been used.
+
+  *Step 2: a continuous function pulls closed sets back to closed sets.* Let $f$ be continuous and let $F$ be closed in $Y$. Then $Y \setminus F$ is open in $Y$, so by continuity $f^{-1}(Y \setminus F)$ is open in $X$. By step 1 with $B = F$, this open set is $X \setminus f^{-1}(F)$. So the complement of $f^{-1}(F)$ is open, that is, $f^{-1}(F)$ is closed in $X$.
+
+  *Step 3: the test on closed sets gives continuity.* Suppose that $f^{-1}(F)$ is closed in $X$ for every closed $F \subseteq Y$. Let $U$ be open in $Y$. The hypothesis speaks only of closed sets, so put $F = Y \setminus U$. Taking the complement twice gives $Y \setminus F = U$, which is open, so $F$ is closed. By hypothesis $f^{-1}(F)$ is closed, so $X \setminus f^{-1}(F)$ is open in $X$. By step 1 with $B = F$,
+  $$X \setminus f^{-1}(F) = f^{-1}(Y \setminus F) = f^{-1}(U).$$
+  So $f^{-1}(U)$ is open in $X$. As $U$ was an arbitrary open subset of $Y$, the function $f$ is continuous. Steps 2 and 3 together prove part 2. $\blacksquare$
+
+  *Where the hypotheses enter.* The topologies enter only through the definitions of a continuous function and of a closed set. Both are used in each direction, and the hypothesis on $f$ is applied to one set at a time, a complement. No step chooses a point of $X$ or of $Y$, so empty spaces need no separate case.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: closed-test.proof
+references:
+- B.p001-004.closed
+- B.p005-008.inverse-images
+- arche.continuity.closed-sets
+requires:
+- atom: top.limits.continuity
+  capability: apply
+  reason: Step 1 uses the definition of an inverse image. Step 2 applies the definition of continuity to one open set, and step 3 verifies it for every open set.
+- atom: top.sep.closed-set
+  capability: apply
+  reason: Steps 2 and 3 pass between a closed set and its open complement, in X and in Y.
+proves: top.limits.closed-test
+steps:
+- id: law
+  output: The inverse image of the complement of B is the complement of the inverse image of B.
+- id: forward
+  output: If f is continuous and F is closed, the complement of the inverse image of F is open.
+  after:
+  - law
+- id: backward
+  output: If closed sets pull back to closed sets and U is open, the inverse image of U is the complement of a closed set.
+  after:
+  - law
+lean:
+  path: lean/Arche/Lessons/Topology/ClosedTest.lean
+  declaration: Arche.Lessons.Topology.ClosedTest.closedTest
+  scope: Both parts, for every function between types in two independent universes. The law holds for
+    every subset and is stated before any topology is given. The criterion quantifies over arbitrary
+    topologies, so empty spaces are included. The lemmas pullComplement, closedPullback and
+    continuousOfClosed are steps 1, 2 and 3. The companion oneFibre applies the criterion to the
+    two-point space of top.sierpinski.wrong and certifies that comparison.

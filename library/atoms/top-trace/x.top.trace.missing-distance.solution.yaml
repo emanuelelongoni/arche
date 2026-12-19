@@ -1,0 +1,103 @@
+id: x.top.trace.missing-distance.solution
+kind: solution
+cluster: top-trace
+status: draft
+body: |-
+  *Idea.* Fix a point $x$ and sort the other points by their distance from $x$. A countable space has only countably many such distances, so some radius $s$ is never attained. No point lies at distance exactly $s$, and the space falls apart into the points nearer than $s$ and the points farther than $s$.
+
+  **Part 1.** Let $x \ne y$ be two points of $X$ and put $r = d(x, y)$. Then $r > 0$.
+
+  *Step 1: a missing distance.* The set $D = \lbrace d(x, z) : z \in X \rbrace$ is the image of the countable set $X$ under a function, so it is countable. The interval $(0, r)$ is not countable, by [[top.trace.interval-uncountable]]. So $(0, r)$ is not contained in $D$, and we can choose $s$ with $0 < s < r$ and $d(x, z) \ne s$ for every $z \in X$.
+
+  *Step 2: the cut.* This is where the choice of $s$ pays off. Let
+  $$U = \lbrace z \in X : d(x, z) < s \rbrace, \qquad V = \lbrace z \in X : d(x, z) > s \rbrace.$$
+  They are disjoint. A point in neither of them would be at distance exactly $s$ from $x$, and there is no such point, so $U \cup V = X$. Neither is empty: $x \in U$ because $d(x, x) = 0 < s$, and $y \in V$ because $d(x, y) = r > s$.
+
+  *Step 3: both pieces are open.* $U$ is the open ball $B(x, s)$. For $V$, take $z \in V$ and put $t = d(x, z) - s > 0$. If $d(w, z) < t$, the triangle inequality $d(x, z) \le d(x, w) + d(w, z)$ gives
+  $$d(x, w) \ge d(x, z) - d(w, z) > d(x, z) - t = s,$$
+  so $w \in V$. Thus $B(z, t) \subseteq V$. So $V$ contains a ball about each of its points, which makes it a union of open balls, hence open.
+
+  *Step 4: conclusion.* $U$ and $V$ are disjoint nonempty open sets with union $X$, so $X$ is disconnected.
+
+  **Part 2.** Take $\mathbb{N}$ with the cofinite topology of [[top.sep.cofinite-space]]: the open sets are $\emptyset$ and the sets with finite complement.
+
+  *Step 5: size.* $\mathbb{N}$ is countable, and $0$, $1$, $2$ are three different points.
+
+  *Step 6: two nonempty open sets always meet.* Let $U$ and $V$ be open and nonempty. Their complements are finite, so the union of the complements is finite. Since $\mathbb{N}$ is infinite, some $n$ lies outside that union, that is, $n \in U \cap V$.
+
+  *Step 7: conclusion.* By step 6 there are no two disjoint nonempty open sets at all, so certainly none that cover $\mathbb{N}$. Hence $\mathbb{N}$ is connected in this topology. $\blacksquare$
+
+  *Where the hypotheses enter.* Countability of $X$ is used once, in step 1, and the two different points give the interval $(0, r)$ there. A space with at most one point, the empty space included, is connected, because two disjoint nonempty sets contain two different points. The metric enters through $r > 0$ and $d(x, x) = 0$, and through symmetry and the triangle inequality in step 3.
+source:
+  path: library/sources/B.x2.3.json
+  part: solution
+solves: x.top.trace.missing-distance
+lean:
+  path: lean/Arche/Lessons/Topology/MissingDistance.lean
+  declaration: Arche.Lessons.Topology.MissingDistance.exercise
+  scope: >-
+    Both parts. For every countable metric space in any universe and all x ≠ y, the first clause gives
+    the radius s of step 1 and says that the two sets of step 2 are open, nonempty, disjoint and cover
+    the space, with x in the first and y in the second. The second clause says that a countable metric
+    space with two different points is not connected. The third says that the natural numbers are countable
+    and have three different points, that any two nonempty open sets of the cofinite topology meet, and that
+    this space is connected. The lemmas missing, cut, nearOpen with farOpen, metricDisconnected, cofiniteMeet
+    and cofiniteConnected are steps 1, 2, 3, 4, 6 and 7, and step 5 is inside exercise. Step 6 is Arche.Separation.overlap,
+    the same argument. The uncountability of the interval is quoted. Connected is the definition top.trace.connected
+    word for word, compared with Mathlib in connected_iff_isPreconnected. The companion cofiniteOpen checks
+    the topology, and atMostOne is the remark on spaces with at most one point.
+references:
+- arche.trace.missing-distance
+- B.x2.3.rationals
+- B.x2.3.cofinite
+requires:
+- atom: top.trace.connected
+  capability: apply
+  reason: Steps 4 and 7 exhibit or exclude two disjoint nonempty open sets that cover the space.
+- atom: top.base.metric
+  capability: apply
+  reason: Distinct points have positive distance in step 1, and step 3 uses symmetry, the triangle inequality
+    and the openness of balls.
+- atom: top.limits.continuity
+  capability: apply
+  reason: In step 3 a union of open balls is open.
+- atom: top.base.sizes
+  capability: apply
+  reason: In step 1 the set of distances is the image of a countable set, hence countable.
+- atom: top.trace.interval-uncountable
+  capability: apply
+  reason: In step 1 the countable set of distances cannot fill the interval (0, r).
+- atom: top.sep.cofinite-space
+  capability: apply
+  reason: In step 6 a nonempty open set has a finite complement.
+- atom: top.sep.alarms-facts
+  capability: apply
+  reason: In step 6 the union of two finite sets is finite and omits a natural number.
+steps:
+- id: missing
+  output: There is s with 0 < s < d(x, y) that is not the distance from x to any point.
+- id: cut
+  output: The points nearer than s and the points farther than s are disjoint, cover X, and contain x and
+    y respectively.
+  after:
+  - missing
+- id: open
+  output: Both pieces are open.
+- id: disconnected
+  output: X is disconnected.
+  after:
+  - cut
+  - open
+- id: size
+  output: The natural numbers are countable and include three different points.
+- id: meet
+  output: Any two nonempty open sets of the cofinite topology on the natural numbers have a common point.
+- id: connected
+  output: The natural numbers with the cofinite topology are connected.
+  after:
+  - meet
+relations:
+- relation: uses
+  target: top.sep.cofinite.witness
+  reason: Step 6 is the step overlap of that witness. There it shows that the space is not Hausdorff.
+    Here it shows that the space is connected.

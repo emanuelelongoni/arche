@@ -1,0 +1,44 @@
+id: lin.rail.next
+kind: statement
+cluster: rail
+status: draft
+body: |-
+  Let $V$ be an inner product space over $K = \mathbb{R}$ or $\mathbb{C}$, with $\langle x, y \rangle$ linear in $x$. Let $k \ge 0$ and let $v_1, \dots, v_{k+1} \in V$. Suppose that $u_1, \dots, u_k$ are nonzero, that $\langle u_i, u_j \rangle = 0$ for $i \ne j$, and that
+  $$\operatorname{span}(u_1, \dots, u_k) = \operatorname{span}(v_1, \dots, v_k).$$
+  Call this common span $W$. For $k = 0$ it is $\lbrace 0 \rbrace$. Put
+  $$p = \sum_{i=1}^{k} \frac{\langle v_{k+1}, u_i \rangle}{\langle u_i, u_i \rangle}\, u_i, \qquad r = v_{k+1} - p.$$
+
+  1. The vector $p$ lies in $W$, and $r$ is orthogonal to every vector of $W$.
+  2. $r = 0$ if and only if $v_{k+1} \in W$.
+  3. $\operatorname{span}(u_1, \dots, u_k, r) = \operatorname{span}(v_1, \dots, v_{k+1})$.
+  4. If $v_1, \dots, v_{k+1}$ are linearly independent, then $r \ne 0$. So $u_1, \dots, u_k, r$ are again nonzero and mutually orthogonal, and the step can be repeated with the next vector.
+  5. The earlier vectors may be normalised before the step. With $e_i = u_i / \lVert u_i \rVert$, the $e_i$ have length $1$, are mutually orthogonal and still span $W$, and $p = \sum_{i=1}^{k} \langle v_{k+1}, e_i \rangle\, e_i$.
+  6. If $r \ne 0$, it may be normalised after the step. The vector $e = r / \lVert r \rVert$ has length $1$, is orthogonal to every vector of $W$, and satisfies $\operatorname{span}(u_1, \dots, u_k, e) = \operatorname{span}(v_1, \dots, v_{k+1})$.
+
+  *Convention.* The new vector $v_{k+1}$ stands in the first slot of each numerator. Over $\mathbb{C}$ the reversed bracket $\langle u_i, v_{k+1} \rangle$ is the complex conjugate and in general gives a different coefficient.
+source:
+  path: library/sources/L.p226-229.step.json
+  part: next
+references:
+- L.p226-229.step
+- L.p230-233.gram-schmidt
+- arche.rail.next
+- lin.rail.swapped
+requires:
+- atom: lin.rail.inner
+  capability: read
+  reason: Read the first-slot convention and positive definiteness, which makes each denominator nonzero.
+- atom: lin.rail.right
+  capability: read
+  reason: Interpret orthogonality to every vector of W.
+- atom: lin.rail.length
+  capability: read
+  reason: Read the length used to normalise a nonzero vector.
+- atom: lin.coords.basis
+  capability: read
+  reason: Read the span and the linear independence of a finite family, the empty family included.
+relations:
+- relation: illuminates
+  target: lin.rail.coefficient
+  reason: With k = 1 the sum has one term, whose coefficient is the one that atom finds by requiring an
+    orthogonal residual. That atom also shows that no other coefficient works, which is not repeated here.

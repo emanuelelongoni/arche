@@ -1,0 +1,31 @@
+id: top.limits.closed-test
+kind: statement
+cluster: top-limits
+status: draft
+body: |-
+  Let $X$ and $Y$ be sets and let $f : X \to Y$ be a function.
+
+  1. *The inverse-image law for complements.* For every subset $B \subseteq Y$,
+  $$f^{-1}(Y \setminus B) = X \setminus f^{-1}(B).$$
+
+  2. *The closed-set criterion.* Let $X$ and $Y$ be topological spaces. Then $f$ is continuous if and only if $f^{-1}(F)$ is closed in $X$ for every closed subset $F$ of $Y$.
+
+  Nothing else is assumed about the two spaces. Either of them may be empty.
+source:
+  path: library/sources/B.p005-008.inverse-images.json
+  part: closed-test
+references:
+- B.p001-004.closed
+- B.p005-008.inverse-images
+- arche.continuity.closed-sets
+requires:
+- atom: top.limits.continuity
+  capability: read
+  reason: It defines inverse images, and continuity by inverse images of open sets.
+- atom: top.sep.closed-set
+  capability: read
+  reason: A subset is closed exactly when its complement is open.
+relations:
+- relation: generalises
+  target: top.sierpinski.wrong
+  reason: There the target is the two-point space in which 0 is the open point, and F consists of the point 1.

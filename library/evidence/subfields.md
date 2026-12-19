@@ -96,8 +96,11 @@ their own teaching obligations.
 * `F.x11.3` on PDF 213 and `F.x11.4` through `F.x11.17` on PDF 214
   stay separate, with all their parts and supplied answers. Together
   with 11.2 these are the sixteen remaining unmapped starts.
-* Keep `M047/F.x11.18/splitting-field/irreducible-polynomial` separate.
-  The proof must obtain roots and splitting for every irreducible over
-  the original base. The [existing diagnosis](finite-towers.md) and
-  [open step](../../commission/coverage/F.x11.18.json) survive. Reusing the
-  subfield test leaves all three four-page surveys open.
+* `M047/F.x11.18/splitting-field/irreducible-polynomial` is drafted for
+  #327, apart from this exercise. An irreducible polynomial over K(n) has
+  a root and [splits in K(dn)](../atoms/finite-fields/fld.finite.splits-in-multiple.yaml).
+  Taking n = 1 covers every irreducible over the original base. The
+  [common-stage solution](../atoms/finite-fields/x.fld.finite.all-degrees.solution-common-stage.yaml)
+  then proves the union algebraically closed. The [coverage record](../../commission/coverage/F.x11.18.json)
+  keeps the diagnosis and asks for an independent reading. All three
+  four-page surveys stay open.

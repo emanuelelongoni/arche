@@ -1,0 +1,89 @@
+id: lin.cyclic.image.proof
+kind: proof
+cluster: cyclic-spaces
+status: draft
+body: |-
+  *Idea.* The vector $e_v(p)$ is the combination of $v, Tv, T^2v, \dots$ whose coefficients are those of $p$. Adding one to every exponent is the same as applying $T$ once more. All the claims come from these two remarks.
+
+  *Step 1: $e_v$ is linear.* Let $p = \sum a_n x^n$ and $q = \sum b_n x^n$, and let $r \in K$. Polynomials are added and scaled coefficient by coefficient, so the coefficients of $p + q$ are $a_n + b_n$ and those of $rp$ are $r a_n$. Hence
+  $$e_v(p+q) = \sum (a_n + b_n) T^n v = e_v(p) + e_v(q), \qquad e_v(rp) = \sum r a_n T^n v = r\, e_v(p).$$
+  Also $e_v(x^n) = T^n v$ for every $n \ge 0$, and in particular $e_v(1) = v$.
+
+  *Step 2: multiplication by $x$ becomes $T$.* This is the decisive step. Multiplication by $x$ is distributive and lets scalars through. So both $e_v(xp)$ and $T e_v(p)$ are linear in $p$, by step 1 and because $T$ is linear. Every polynomial is a combination of powers of $x$, so it is enough to compare them at $p = x^n$. There
+  $$e_v(x \cdot x^n) = e_v(x^{n+1}) = T^{n+1} v = T(T^n v) = T e_v(x^n).$$
+
+  *Step 3: multiplication by $q$ becomes $q(T)$.* Applying step 2 $m$ times gives $e_v(x^m p) = T^m e_v(p)$. Now fix $p$. Both $e_v(qp)$ and $q(T) e_v(p)$ are linear in $q$. For the second, this is step 1 with the vector $e_v(p)$ in place of $v$. The two sides agree at each $q = x^m$, so they agree at every $q$. This completes part 1.
+
+  *Step 4: the image is the span.* By definition the image of $e_v$ is the set $\langle v \rangle_T$. Each value $\sum a_n T^n v$ is a finite combination of the vectors $T^n v$, so it lies in their span. Conversely, the image is a subspace. By step 1 it contains $e_v(0) = 0$, and it is closed under sums and multiples because $e_v(p) + e_v(q) = e_v(p+q)$ and $r\, e_v(p) = e_v(rp)$. It contains every $T^n v = e_v(x^n)$, so it contains their span. This is part 2.
+
+  *Step 5: the image is $T$-invariant.* It contains $v = e_v(1)$. If $w = e_v(p)$ lies in it, then $Tw = e_v(xp)$ by step 2, and this lies in it too.
+
+  *Step 6: it is the smallest.* Let $W$ be a $T$-invariant subspace with $v \in W$. Applying $T$ again and again keeps us inside $W$, so $T^n v \in W$ for every $n \ge 0$. As $W$ is a subspace, it contains each finite combination $\sum a_n T^n v = e_v(p)$. Thus $\langle v \rangle_T \subseteq W$, which is part 3. For $v = 0$ take $W = \lbrace 0 \rbrace$, and $\langle 0 \rangle_T = \lbrace 0 \rbrace$ follows. $\blacksquare$
+
+  *Where the hypotheses enter.* Linearity of $T$ is used in step 2 to move $T$ through a finite sum. No dimension is mentioned, because each polynomial involves only finitely many powers of $T$. In step 6 invariance puts the vectors $T^n v$ into $W$, and the subspace laws then put their combinations there.
+source:
+  path: library/sources/L.p338-341.cyclic.json
+  part: image.proof
+references:
+- L.p281-284.invariant-submodules
+- L.p281-284.cyclic-submodule
+proves: lin.cyclic.image
+lean:
+  path: lean/Arche/Lessons/Linear/CyclicSpace.lean
+  declaration: Arche.Lessons.Linear.CyclicSpace.image
+  scope: All three parts and the case v = 0, for every linear operator on a vector space over a field, with
+    no condition on the dimension. Here evaluate is the finite sum of the definition, and q(T)w is written
+    evaluate T w q. The haves linear, shift, multiply, span, invariant and smallest are steps 1 to 6. The
+    first three call the lemmas evaluate_linear, evaluate_X_mul and evaluate_mul, which compare coefficients,
+    check the powers of x, and iterate, as in the prose. The closure conditions in step 4 are the fields of
+    cyclic. The lemma evaluate_eq_aeval, that evaluate agrees with Mathlib's aeval, is not used in the proof.
+requires:
+- atom: lin.cyclic.evaluation
+  capability: apply
+  reason: Expand e_v(p) as a finite combination of the vectors Tⁿv in steps 1, 4 and 6.
+- atom: lin.cyclic.subspace
+  capability: apply
+  reason: Identify the image of e_v with the cyclic subspace in step 4.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Check both identities for e_v in step 1, and use that T respects sums and multiples in step 2.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Collect coefficients in step 1, check the conditions for a subspace in step 4, and use them for W in step 6.
+- atom: lin.coords.basis
+  capability: apply
+  reason: The span in step 4 consists of the finite combinations of the family of vectors Tⁿv.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Add and multiply formal polynomials in steps 1 to 3.
+annotations:
+  entry:
+  - Polynomials in K[x] are added and multiplied by scalars coefficient by coefficient. Every polynomial is a
+    finite combination of the powers of x. Multiplication is associative and distributive, a scalar can be taken
+    out of a product, and xᵐ · xⁿ = xᵐ⁺ⁿ.
+steps:
+- id: linear
+  output: The map e_v is K-linear, with e_v(xⁿ) = Tⁿv and e_v(1) = v.
+- id: shift
+  output: e_v(xp) = T e_v(p) for every polynomial p.
+  after:
+  - linear
+- id: multiply
+  output: e_v(qp) = q(T) e_v(p) for all polynomials p and q.
+  after:
+  - linear
+  - shift
+- id: span
+  output: The image of e_v is the subspace spanned by v, Tv, T²v, and so on.
+  after:
+  - linear
+- id: invariant
+  output: The image of e_v contains v and is mapped into itself by T.
+  after:
+  - linear
+  - shift
+- id: smallest
+  output: Every T-invariant subspace that contains v contains the image of e_v. For v = 0 the image is {0}.
+  after:
+  - span
+  - invariant

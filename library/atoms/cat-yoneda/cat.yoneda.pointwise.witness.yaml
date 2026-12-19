@@ -1,0 +1,80 @@
+id: cat.yoneda.pointwise.witness
+kind: witness
+cluster: cat-yoneda
+status: draft
+body: |-
+  *Idea.* Start from the natural encoding of $x$ by the function $* \mapsto x$, and spoil it at a single set by exchanging two codes there. Each component is still a bijection, because that is checked inside one set. An arrow into the altered set from an unaltered one notices the exchange.
+
+  *Step 1: the family.* For $x \in X$ write $c_x : 1 \to X$ for the function with $c_x(*) = x$. Let $B = \{0, 1\}$ be a set with two distinct members, and let $s : B \to B$ exchange them, so $s(0) = 1$, $s(1) = 0$ and $s(s(b)) = b$. Put
+  $$\theta_X(x) = c_x \ \text{ if } X \neq B, \qquad \theta_B(b) = c_{s(b)}.$$
+
+  *Step 2: every component is a bijection.* Define a map back $\varepsilon_X : \mathbf{Set}(1, X) \to X$ by
+  $$\varepsilon_X(g) = g(*) \ \text{ if } X \neq B, \qquad \varepsilon_B(g) = s(g(*)).$$
+  If $X \neq B$, then $\varepsilon_X(\theta_X(x)) = c_x(*) = x$. In the other order $\theta_X(\varepsilon_X(g)) = c_{g(*)} = g$, because both functions send the only member of $1$ to $g(*)$. At $B$ the two exchanges cancel:
+  $$\varepsilon_B(\theta_B(b)) = s(c_{s(b)}(*)) = s(s(b)) = b, \qquad \theta_B(\varepsilon_B(g)) = c_{s(s(g(*)))} = c_{g(*)} = g.$$
+  So $\varepsilon_X$ is a two-sided inverse of $\theta_X$ for every set $X$. Hence $\theta_X$ is a bijection: if $\theta_X(x) = \theta_X(y)$, applying $\varepsilon_X$ gives $x = y$, and each $g$ is the value of $\theta_X$ at $\varepsilon_X(g)$. For $X = \varnothing$ both sets are empty and there is nothing to check.
+
+  *Step 3: one square fails.* This is the decisive step. Take $f : 1 \to B$ with $f(*) = 0$. There is only one function from $1$ to $1$, so $\theta_1(*) = \mathrm{id}_1$. Along one side of the square we get
+  $$f \circ \theta_1(*) = f \circ \mathrm{id}_1 = f = c_0,$$
+  and along the other
+  $$\theta_B(f(*)) = \theta_B(0) = c_{s(0)} = c_1.$$
+  At $*$ these functions take the values $0$ and $1$, which are different. So the family $\theta$ is not natural, and the claim is false. $\blacksquare$
+
+  *What fails and what does not.* The functors $I$ and $\mathbf{Set}(1, -)$ are still naturally isomorphic, by [[cat.yoneda.singleton]]. It is the family $\theta$ that is not a natural isomorphism, although each $\theta_X$ has an inverse. To represent $I$ by $1$ it is therefore not enough to give a bijection $X \to \mathbf{Set}(1, X)$ for each $X$. The square must be checked as well.
+source:
+  path: library/sources/S.p373-376.q01.json
+  part: pointwise.witness
+references:
+- arche.yoneda.pointwise.answer
+- cat.yoneda.singleton
+refutes: cat.yoneda.pointwise
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compare functions out of 1 at the single input, and check both composites of each component with
+    its inverse.
+- atom: cat.quotients.bijection
+  capability: apply
+  reason: A two-sided inverse shows that each component is a bijection.
+- atom: cat.forget.post
+  capability: apply
+  reason: In step 3 the functor Set(1, –) sends θ₁(*) to f ∘ θ₁(*).
+- atom: cat.bidual.transformation
+  capability: apply
+  reason: Naturality would give the square for f, which fails at the only member of 1.
+- atom: cat.yoneda.singleton
+  capability: apply
+  reason: The closing paragraph uses that the two functors are naturally isomorphic by another family.
+relations:
+- relation: contrasts-with
+  target: cat.yoneda.singleton.proof
+  reason: That proof uses the encoding by constants at every set and checks its square. This family differs
+    from it at one set only, and the square into that set fails.
+steps:
+- id: family
+  output: The encoding by constants, with the two codes exchanged at one two-element set B.
+- id: inverse
+  output: Evaluation at the only member of 1, followed by the exchange at B, undoes every component on both
+    sides.
+  after:
+  - family
+- id: square
+  output: For f from 1 to B with value 0 the two sides of the square are the constants at 0 and at 1.
+  after:
+  - family
+- id: conclude
+  output: A family of bijections that is not natural, between functors that are naturally isomorphic.
+  after:
+  - inverse
+  - square
+lean:
+  path: lean/Arche/Lessons/Category/PointwiseBijections.lean
+  declaration: Arche.Lessons.Category.PointwiseBijections.pointwise
+  scope: The whole witness, for the sets of any one universe level, with PUnit for 1 and a lifted Bool for B. It
+    gives the formulas for the components (encode) and for the maps back (decode), both composites and bijectivity
+    at every set, the two sides of the failing square and that they differ. It then gives that no natural transformation
+    has these components, the negation of cat.yoneda.pointwise, and that some natural isomorphism between
+    the two functors exists, taken from Arche.Yoneda.point. The declarations swap, code and encode are step
+    1, decode, decode_encode, encode_decode and encode_bijective are step 2, and f, encode_point, across, down
+    and square_fails are step 3. Classical logic decides whether a set is B. The empty set has no separate
+    clause, since step 2 covers every set.

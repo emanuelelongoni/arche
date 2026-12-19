@@ -1,0 +1,75 @@
+id: mod.columns.square-zero.proof
+kind: proof
+cluster: column-lift
+status: draft
+proves: mod.columns.square-zero
+lean:
+  path: lean/Arche/Lessons/Category/TotalComplex.lean
+  declaration: Arche.Lessons.Category.TotalComplex.squareZero
+  scope: >-
+    The whole statement, for categories with additive morphisms in arbitrary universes, with the diagonal sums S given as
+    data. No bound and no abelian category is assumed. Step 1 is reduce, step 2 total_ι, step 3 second, step 4 collect,
+    which uses none of the three laws, and step 5 laws and square_zero. The paragraph on elements is certified separately,
+    for the DirectSum of Mathlib: groupSum, first_element, collect_element and on_elements.
+body: |-
+  *Idea.* Start in one position $(p,q)$ and move twice. Each move goes one place to the right or one place up, so there are four paths but only three end points: $(p+2,q)$, $(p+1,q+1)$ and $(p,q+2)$. Each of the three laws of a double complex settles one end point.
+
+  Fix $k$.
+
+  *Step 1: one summand is enough.* $D^{k+1} D^k$ and $0$ are morphisms $T^k \to T^{k+2}$. A morphism out of the direct sum $T^k$ is determined by its composites with the injections. So it suffices to show $D^{k+1} D^k \iota_{p,q} = 0$ for each pair with $p + q = k$. Fix such a pair.
+
+  *Step 2: the first move.* By definition
+  $$D^k \iota_{p,q} = \iota_{p+1,q}\, h^{p,q} + \iota_{p,q+1}\, v^{p,q} .$$
+
+  *Step 3: the second move.* Compose with $D^{k+1}$. Composition distributes over the sum, so the two terms can be treated separately. The definition of $D^{k+1}$ at $(p+1,q)$ and at $(p,q+1)$ gives
+  $$\begin{aligned}
+  D^{k+1} \iota_{p+1,q}\, h^{p,q} &= \iota_{p+2,q}\, h^{p+1,q} h^{p,q} + \iota_{p+1,q+1}\, v^{p+1,q} h^{p,q}, \\
+  D^{k+1} \iota_{p,q+1}\, v^{p,q} &= \iota_{p+1,q+1}\, h^{p,q+1} v^{p,q} + \iota_{p,q+2}\, v^{p,q+1} v^{p,q} .
+  \end{aligned}$$
+
+  *Step 4: collect by end point.* This is the decisive step. The two mixed paths, right then up and up then right, both end in $(p+1,q+1)$. So their terms have the same injection in front, and it can be taken out:
+  $$D^{k+1} D^k \iota_{p,q} = \iota_{p+2,q} \bigl( h^{p+1,q} h^{p,q} \bigr) + \iota_{p+1,q+1} \bigl( v^{p+1,q} h^{p,q} + h^{p,q+1} v^{p,q} \bigr) + \iota_{p,q+2} \bigl( v^{p,q+1} v^{p,q} \bigr) .$$
+
+  *Step 5: use the laws.* The first bracket is $0$ because rows are complexes, the last because columns are. The middle bracket is $0$ because the square anticommutes. Only the sum of the two mixed terms is known to vanish, not each of them. Hence $D^{k+1} D^k \iota_{p,q} = 0$, and $D^{k+1} D^k = 0$ follows by step 1. $\blacksquare$
+
+  *On elements.* For abelian groups, steps 2 to 4 follow one element $x \in M^{p,q}$. First $Dx = hx + vx$, and then $D(Dx) = hhx + (vhx + hvx) + vvx$, with its three parts in the positions $(p+2,q)$, $(p+1,q+1)$ and $(p,q+2)$. Every element of $T^k$ is a finite sum of such $x$, and $D$ is additive.
+
+  *Where the hypotheses enter.* The uniqueness in the definition of a direct sum gives step 1. Distributivity gives steps 3 and 4. Each law of the double complex is used exactly once, in step 5. No finiteness is used, because the direct sums are given.
+
+  *The printed argument.* Aluffi expands $(h + v)(h + v)$ without positions and asks the reader to make this precise in Exercise IX.8.3. Steps 1 to 5 do so. They show in which group of morphisms each sum is taken and why the two mixed terms may be added.
+source:
+  path: library/sources/A.p688-691.claim-8-7.json
+  part: square-zero.proof
+references:
+- A.p688-691.claim-8-7.proof
+- A.xIX.8.3
+requires:
+- atom: mod.columns.total-complex
+  capability: apply
+  reason: Evaluate the total differential on one injection, use that a direct sum determines morphisms out of it, and
+    use the three laws of the array.
+- atom: grp.products.coproduct-of-abelian-groups
+  capability: read
+  reason: Read the calculation on elements in the usual direct sum of abelian groups.
+steps:
+- id: reduce
+  output: It suffices to show that D D ι_{p,q} = 0 for each pair with p + q = k.
+- id: first
+  output: D ι_{p,q} is ι_{p+1,q} h + ι_{p,q+1} v.
+- id: second
+  output: Composing with D again gives four terms, one for each path of two moves.
+  after:
+  - first
+- id: collect
+  output: The composite is ι_{p+2,q}(hh) + ι_{p+1,q+1}(vh + hv) + ι_{p,q+2}(vv).
+  after:
+  - second
+- id: laws
+  output: Each of the three brackets is zero by one law of the double complex, so D D = 0.
+  after:
+  - reduce
+  - collect
+relations:
+- relation: same-idea-as
+  target: mod.cone.cancel.proof
+  reason: There too the two mixed paths end in the same place and cancel because one of them carries a sign.

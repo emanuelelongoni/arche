@@ -1,0 +1,34 @@
+{
+  "edition": {
+    "code": "RG",
+    "name": "Steven Roman, Abstract Algebra, A Comprehensive Introduction, Volume 2, Group Theory",
+    "version": "2.1.0",
+    "pages": 305,
+    "sha256": "3ecc51af94b1d56b515c17b77b1ee769b10b49070f5b8891061595d00c64203a"
+  },
+  "assignment": "MA025",
+  "unit": "RG.p208-223.splitting",
+  "passage": "RG.p208-223",
+  "conventions": "The conjugate written as a power is β = λαλ⁻¹, products are composed from right to left, and S_n is the group of permutations of {1, ..., n} for n ≥ 1 (printed pp. 51-52, where the underlying set is nonempty). Evenly and oddly conjugate mean conjugate by an even or by an odd permutation. Oddly self-conjugate means commuting with an odd permutation. An even class is a class of S_n contained in A_n.",
+  "occurrences": {
+    "RG.p208-223.splitting": {
+      "role": "passage",
+      "section": "Conjugation in the Alternating Group",
+      "label": "Theorem 11.10",
+      "pdf": [214, 214],
+      "printed": [205, 205],
+      "y": 624.0,
+      "order": 1,
+      "summary": "An even class K is a class of A_n if and only if at least one, and then every, member commutes with an odd permutation. Otherwise K is the disjoint union of exactly two classes of A_n. The argument stands above the theorem, from y 234.7 on the same page: if K is one class of A_n, then α and its conjugate by an odd τ are both evenly and oddly conjugate, so α is oddly conjugate to itself by (11.8), and the converse and the passage to every member use the same rules. No range is stated for n. The choice of τ needs an odd permutation, so n ≥ 2, and part 1 fails for n = 1. Part 2 holds for n = 1 because its hypothesis is false there. The theorem for n ≥ 2, with this route, is already in grp.permutations.splitting-by-centraliser and grp.permutations.splitting-by-centraliser.proof-repair-the-conjugator-with-an-odd-centralising-element. The earlier parts of the section are already in the library: the two relations, the rules (11.8) and the failure of reflexivity and transitivity of odd conjugacy (PDF 212-213, y 610.3 and 181.2) are in grp.permutations.conjugators-of-one-parity, which supplies the witness in S_3 that the print leaves out, and the argument with three elements (PDF 213, y 546.9) is in grp.permutations.at-most-two-classes. Misprints on PDF 213: that argument ends with exactly two classes of A_n where it gives at most two and the next sentence allows one; the sentence before its display is broken, with a fragment repeated; the caption of Figure 11.2 calls K an A_n-class where it is a class of S_n.",
+      "parts": ["one-point", "one-point.witness"]
+    }
+  },
+  "successors": {
+    "one-point": "grp.permutations.false-whole-class-iff-odd-centraliser",
+    "one-point.witness": "grp.permutations.false-whole-class-iff-odd-centraliser.witness"
+  },
+  "gaps": {
+    "cycle-type": "The two families of elements commuting with an odd permutation, the centraliser of a product of cycles of distinct odd lengths, Theorem 11.11 and Example 11.12 (PDF 215-216, printed 206-207) are not matched here. Theorem 11.11 also states no range for n, and for n = 1 its second part would split the class of the identity. The library states the cycle type test for n ≥ 2 in grp.permutations.class-splitting-in-an, without a linked Lean certificate.",
+    "three-cycles": "Theorem 11.13, conjugacy of the 3-cycles in A_n for n ≥ 5 (PDF 216, printed 207), is not matched here."
+  }
+}

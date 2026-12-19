@@ -1,0 +1,80 @@
+id: mod.resolution.start.proof
+kind: proof
+cluster: resolutions
+status: draft
+proves: mod.resolution.start
+body: |-
+  *Idea.* The map $\varphi \circ \pi$ ends in $A$. The augmentation $\mu$ onto $A$ is defined on the cycles in $M^0$ only. So we take the lift along $\mu$ there, with values in $\ker d_M^0$, and pass to $M^0$ at the end.
+
+  *Step 1: the two maps into $A$.* Since $P^1 = 0$, we have $d_P^0(x) = 0$ for every $x \in P^0$. Hence $[x]$ is defined for every $x$. The map $\pi$ is linear, because it is $x \mapsto x$ from $P^0$ to $\ker d_P^0$ followed by the projection to $H^0(P)$. The augmentation $\mu$ is linear too. It is the projection $\ker d_M^0 \to H^0(M)$ followed by $\theta$.
+
+  *Step 2: the augmentation is onto.* Let $a \in A$. Since $\theta$ is onto, $a = \theta(c)$ for some $c \in H^0(M)$. Every class has a representative, so $c = [z]$ with $z \in \ker d_M^0$. Then $\mu(z) = \theta([z]) = a$.
+
+  *Step 3: the lift.* This is the decisive step. We have a linear map $\varphi \circ \pi \colon P^0 \to A$ and, by step 2, a linear map $\mu$ onto $A$:
+  $$P^0 \xrightarrow{\ \varphi \circ \pi\ } A \xleftarrow{\ \mu\ } \ker d_M^0 .$$
+  Since $P^0$ is projective, there is a linear map $\alpha^0 \colon P^0 \to \ker d_M^0$ with $\mu \circ \alpha^0 = \varphi \circ \pi$. So the square
+  $$\begin{array}{ccc}
+  P^0 & \xrightarrow{\ \ \pi\ \ } & H^0(P) \\
+  {\scriptstyle \alpha^0}\big\downarrow & & \big\downarrow{\scriptstyle \varphi} \\
+  \ker d_M^0 & \xrightarrow{\ \ \mu\ \ } & A
+  \end{array}$$
+  commutes. At an element $x \in P^0$ the left side is $\theta([\alpha^0(x)])$ and the right side is $\varphi([x])$.
+
+  *Step 4: back to $M^0$.* For $x \in P^0$ the value $\alpha^0(x)$ lies in $\ker d_M^0$, so $d_M^0(j(\alpha^0(x))) = 0$. Thus $d_M^0 \circ j \circ \alpha^0 = 0$. Since $d_P^0 = 0$, the composite of $d_P^0$ with the zero map $P^1 \to M^1$ is zero as well, and the square from degree $0$ to degree $1$ commutes.
+
+  *Step 5: the extreme cases.* If $P^0 = 0$, there is only one linear map $P^0 \to \ker d_M^0$, the zero map. By step 3 one of them is a lift, so it is this one. If $A = 0$, then $\mu \circ \alpha$ and $\varphi \circ \pi$ are both zero for every linear $\alpha \colon P^0 \to \ker d_M^0$. $\blacksquare$
+
+  *Where each hypothesis enters.* That $P^1 = 0$ is used in step 1 to define $\pi$ on all of $P^0$, and in step 4. That $\theta$ is onto is used in step 2. The proof does not use that $\theta$ is injective. That $P^0$ is projective is used in step 3 and nowhere else.
+
+  *The printed argument.* Aluffi works in an abelian category and writes $H^0(M) = A$, so $\theta$ does not appear. He first replaces $M^0$ by $\ker d_M^0$, which makes the row below exact, and then lifts $\varphi \circ \pi$ as in step 3. That $\mu$ is onto is part of this exactness, which is left to an exercise. Here the argument is carried out for modules, with elements. [[mod.resolution.start-abelian.proof]] gives it in an abelian category.
+source:
+  path: library/sources/A.p650-653.lemma-6-3.json
+  part: start.proof
+references:
+- A.p650-653.lemma-6-3.proof
+- A.xIX.3.1
+- mod.resolution.start-abelian.proof
+requires:
+- atom: mod.resolution.projective
+  capability: apply
+  reason: Step 3 applies the definition to the augmentation and the map φ ∘ π.
+- atom: mod.balance.homology
+  capability: apply
+  reason: Steps 1 and 2 use classes of cycles and the fact that every class has a representative.
+- atom: mod.kernel.quotient
+  capability: apply
+  reason: The projection from the cycles to the homology is linear, which step 1 uses for π and μ.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Composites and inclusions of linear maps are linear, and kernels are submodules.
+steps:
+- id: maps
+  output: The maps π(x) = [x] on P⁰ and μ(z) = θ([z]) on the cycles of M are defined and linear.
+- id: onto
+  output: The augmentation μ is onto A.
+  after:
+  - maps
+- id: lift
+  output: There is a linear map α⁰ from P⁰ to the cycles of M with μ ∘ α⁰ = φ ∘ π.
+  after:
+  - maps
+  - onto
+- id: include
+  output: The composite of α⁰ with the inclusion into M⁰ is killed by the differential leaving M⁰.
+  after:
+  - lift
+- id: extreme
+  output: If P⁰ = 0 the zero map is the only lift, and if A = 0 every linear map is a lift.
+  after:
+  - lift
+lean:
+  path: lean/Arche/Lessons/Modules/ResolutionStart.lean
+  declaration: Arche.Lessons.Modules.ResolutionStart.start_projective
+  scope: >-
+    The full statement, for any ring and any modules, each in its own universe.
+    Step 1 is cycles, π and augmentation with their evaluation lemmas. Step 2 is augmentation_surjective, which
+    takes a class and then a representative. Steps 3, 4 and 5 are in the proof of start, in this order.
+    Projectivity enters as the lifting condition of the definition atom, for test modules in the larger of the
+    universes of R and P⁰. start_projective passes by projective_resize to test modules in the larger of the universes
+    of M⁰ and A, and then applies start. The lemma lift_between uses this in step 3 for a map between modules of
+    different sizes. The form in an abelian category has its own statement, proof and certificate.

@@ -1,0 +1,40 @@
+id: cat.forks.scheme
+kind: definition
+cluster: cat-forks
+status: draft
+body: |-
+  Let $\sim$ be an equivalence relation on a set $Y$. A *scheme for quotienting $Y$ by $\sim$* is a set $Q$ together with a map $q : Y \to Q$ such that
+
+  - (i) $y \sim y'$ implies $q(y) = q(y')$;
+  - (ii) $q(y) = q(y')$ implies $y \sim y'$;
+  - (iii) $q$ is surjective.
+
+  Clause (i) says that $q$ respects $\sim$. Clauses (i) and (ii) together say that $\sim$ is exactly the relation of having equal $q$-values. Clause (iii) excludes members of $Q$ that stand for nothing in $Y$.
+
+  *The standard scheme.* Let $Y/{\sim}$ be the set of classes and $\pi(y) = [y]$. The class test, $[y] = [y']$ if and only if $y \sim y'$, gives (i) and (ii), and every class is the class of some $y$, which gives (iii). So $(Y/{\sim}, \pi)$ is a scheme. The definition does not ask the members of $Q$ to be classes. It only fixes how $q$ behaves.
+source:
+  path: library/sources/S.p149-152.schemes.json
+  part: scheme
+references:
+- S.p149-152.schemes
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The relation being quotiented satisfies the three laws.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: Clause (iii) is surjectivity onto Q.
+- atom: cat.quotients.classes
+  capability: read
+  reason: The standard scheme is the projection onto the set of classes.
+- atom: cat.quotients.class-test
+  capability: apply
+  reason: Both directions give clauses (i) and (ii) for the class projection.
+- atom: cat.quotients.projection
+  capability: apply
+  reason: Every class has a representative, which is clause (iii) for the class projection.
+lean:
+  path: lean/Arche/Lessons/Category/QuotientSchemes.lean
+  declaration: Arche.Lessons.Category.QuotientSchemes.classScheme
+  scope: The predicate Scheme has the three clauses as its fields, for a setoid on Y and a map to any
+    type, in any universe. classScheme says that the projection onto literal classes satisfies them.

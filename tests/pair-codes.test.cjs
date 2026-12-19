@@ -94,7 +94,7 @@ test('the reader can inspect both sources, the proofs and the repaired wiring of
     [/comparison proof/i, 'Arche.PairCodes.comparison'],
     [/dial translation/i, 'Arche.PairCodes.theatre'],
     [/rewired witness/i, 'Arche.PairCodes.rewired'],
-    [/smith.*solution/i, 'Arche.PairCodes.sameReadings'],
+    [/smith.*solution/i, 'Arche.Lessons.Category.JointlyMonic.projections_jointly_monic'],
     [/source map/i, 'S.p132-135.q01.answer'],
     [/lean source/i, 'theorem comparison'],
   ]) {

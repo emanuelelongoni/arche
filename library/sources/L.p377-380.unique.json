@@ -64,6 +64,16 @@
         "unique.proof",
         "unique-task.solution"
       ]
+    },
+    "arche.pivot.first": {
+      "role": "independent-solution",
+      "origin": "Archē MA011, Recover the pivots of reduced row echelon form",
+      "order": 5,
+      "summary": "Read the pivot columns off the row space as first nonzero positions. Theorem 10.1 gives the context. Chapter 10 neither states nor uses this description, and the argument is our own.",
+      "parts": [
+        "first",
+        "first.proof"
+      ]
     }
   },
   "successors": {
@@ -78,7 +88,9 @@
     "unique-task": "x.lin.pivot.unique",
     "unique-task-hint1": "lin.pivot.unique-hint1",
     "unique-task-hint2": "lin.pivot.unique-hint2",
-    "unique-task.solution": "x.lin.pivot.unique.solution"
+    "unique-task.solution": "x.lin.pivot.unique.solution",
+    "first": "lin.pivot.first",
+    "first.proof": "lin.pivot.first.proof"
   },
   "gaps": {
     "scope": "The printed column-deletion and augmented-system proof of 10.1, the bridge to elementary operations, existence, 10.2 and the start of Chapter 11 remain open.",

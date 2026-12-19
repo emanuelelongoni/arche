@@ -1,0 +1,62 @@
+id: cat.forks.kernel-pair.proof
+kind: proof
+cluster: cat-forks
+status: draft
+body: |-
+  *Idea.* The set $R$ is the relation itself, regarded as a set of inputs. An equation between maps out of $R$ is therefore a statement about every related pair at once. This turns the condition "respects $\sim$" into an equation of arrows, and the factorisation through classes does the rest.
+
+  *Step 1: the relation comes back.* By definition $y$ and $z$ are related by the raw relation $P$ of $p_1, p_2$ when some $r \in R$ has $p_1(r) = y$ and $p_2(r) = z$. Such an $r$ can only be the pair $(y, z)$, and it belongs to $R$ exactly when $y \sim z$. So $P$ is $\sim$. The equivalence projection is the least equivalence relation containing $P$. It contains $\sim$ because it contains $P$, and it is contained in $\sim$ because $\sim$ is itself an equivalence relation containing $P$. Hence it is $\sim$.
+
+  *Step 2: the fork equation is respect for $\sim$.* This is the decisive step. Two maps out of $R$ are equal when they agree at every $(y, y') \in R$, and at that element $k \circ p_1$ and $k \circ p_2$ take the values $k(y)$ and $k(y')$. So $k \circ p_1 = k \circ p_2$ says that $k(y) = k(y')$ whenever $y \sim y'$.
+
+  *Step 3: $\pi$ makes a cofork.* If $y \sim y'$ then $[y] = [y']$ by the class test. So $\pi$ respects $\sim$, and $\pi \circ p_1 = \pi \circ p_2$ by step 2.
+
+  *Step 4: every cofork factors, in one way.* Let $k \circ p_1 = k \circ p_2$. By step 2, $k$ respects $\sim$. The factorisation law for classes then gives exactly one $u : Y/{\sim} \to Z$ with $u \circ \pi = k$. Its value $u([y]) = k(y)$ is forced because every class is some $[y]$, and it is consistent because $[y] = [y']$ gives $y \sim y'$ and hence $k(y) = k(y')$. $\blacksquare$
+
+  *The empty set.* If $Y = \varnothing$, then $R$ and $Y/{\sim}$ are empty too, and the empty function is the unique factor for every $Z$.
+
+  *Where the hypotheses enter.* Step 2 holds for any relation. That $\sim$ is an equivalence relation is used in step 1, to bound the closure, and through the class test in steps 3 and 4.
+source:
+  path: library/sources/S.p149-152.schemes.json
+  part: projections.proof
+references:
+- arche.schemes.projections
+requires:
+- atom: cat.forks.row
+  capability: apply
+  reason: Read the raw relation of the two projections in step 1.
+- atom: cat.forks.closure
+  capability: apply
+  reason: In step 1 use that the closure contains the raw relation and is least.
+- atom: cat.quotients.triangle
+  capability: apply
+  reason: Evaluate both composites at a member of R.
+- atom: cat.quotients.class-test
+  capability: apply
+  reason: Related elements have equal classes in step 3.
+- atom: cat.quotients.class-law
+  capability: apply
+  reason: A map that respects the relation factors uniquely through the classes, in step 4.
+proves: cat.forks.kernel-pair
+steps:
+- id: returns
+  output: The raw relation of the two projections is ~, and so is its closure.
+- id: translate
+  output: k ∘ p₁ = k ∘ p₂ holds exactly when k respects ~.
+- id: commutes
+  output: π ∘ p₁ = π ∘ p₂.
+  after:
+  - translate
+- id: factors
+  output: Every k with k ∘ p₁ = k ∘ p₂ equals u ∘ π for exactly one u.
+  after:
+  - translate
+lean:
+  path: lean/Arche/Lessons/Category/QuotientSchemes.lean
+  declaration: Arche.Lessons.Category.QuotientSchemes.kernelPair
+  scope: >-
+    All three parts for any setoid on Y, including equality of the generated setoid with the given one
+    and the whole universal property of the class projection, for test sets in any universe. The have
+    returns is step 1, the lemma translate in the same file is step 2, and the haves commutes and
+    factors are steps 3 and 4. The last applies classLawAny, the factorisation law for
+    classes proved in the same file, to the translated equation.

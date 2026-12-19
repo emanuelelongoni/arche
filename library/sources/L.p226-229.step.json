@@ -1,0 +1,52 @@
+{
+  "edition": {
+    "code": "L",
+    "name": "Steven Roman, Abstract Algebra, vol. 1 Linear Algebra",
+    "version": "2.2.0",
+    "pages": 496,
+    "sha256": "6391e92f27dc1f44eca15ccfd39cd2dd6d55c50241f66b81ce0515388739b4fe"
+  },
+  "assignment": "M032",
+  "unit": "L.p226-229.step",
+  "passage": "L.p226-229",
+  "conventions": "The inner product is linear in the first slot. The source writes the residual with the projection onto the earlier span and quotes Theorem 5.39, whose formula is for an orthonormal basis. Here the earlier vectors are only nonzero and orthogonal, so each coefficient is divided by ⟨u, u⟩. The source also allows a dependent input, for which earlier vectors can be zero. That case is not covered by this formula.",
+  "occurrences": {
+    "L.p226-229.step": {
+      "role": "passage",
+      "section": "Chapter 5",
+      "label": "Gram–Schmidt Orthogonalization, the iterative step, (5.55)–(5.57)",
+      "pdf": [229, 229],
+      "printed": [221, 221],
+      "y": 496.2,
+      "order": 1,
+      "summary": "Subtract from the next vector its projection onto the span of the earlier ones. The residual is orthogonal to that span, is zero exactly when the next vector lies in it (y 576.4), and extends the span correctly (y 612.4). An independent input produces no zero vectors. The calculation of the span has a misprint at y 654.1: the projection w is placed in the list B_k, where the span ⟨B_k⟩ is meant. The display just above it (y 633.0) has the correct membership, and step 4 of the proof uses that one.",
+      "parts": ["next", "next.proof"]
+    },
+    "L.p230-233.gram-schmidt": {
+      "role": "passage",
+      "section": "Chapter 5",
+      "label": "Theorem 5.58, item 2, and the closing sentence on normalising",
+      "pdf": [230, 230],
+      "printed": [222, 222],
+      "y": 270.6,
+      "order": 2,
+      "summary": "The same step inside the statement of the whole algorithm, followed by the remark that zero vectors are discarded and the others normalised.",
+      "parts": ["next"]
+    },
+    "arche.rail.next": {
+      "role": "independent-solution",
+      "origin": "Archē MA006, the nonzero Gram–Schmidt remainder.",
+      "order": 3,
+      "summary": "Prove orthogonality directly for unnormalised earlier vectors instead of quoting the orthonormal case, allow an empty list of earlier vectors, and check that normalising before or after the step is legitimate.",
+      "parts": ["next", "next.proof"]
+    }
+  },
+  "successors": {
+    "next": "lin.rail.next",
+    "next.proof": "lin.rail.next.proof"
+  },
+  "gaps": {
+    "scope": "Only one step of the process is treated, for nonzero orthogonal earlier vectors. Open here: the recursion as a whole in Theorem 5.58, finite or infinite, dependent input with zero vectors discarded, the remark on every space of countable dimension, the least squares material on these pages, and the computations in Example 5.61 and Exercise 8. Example 5.61 (PDF 231, printed 223, y 346.7) divides by the self-pairings of unnormalised directions, as the formula here does.",
+    "review": "Independent mathematics and source review pending."
+  }
+}

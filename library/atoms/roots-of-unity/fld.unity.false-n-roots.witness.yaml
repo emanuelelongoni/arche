@@ -1,0 +1,80 @@
+id: fld.unity.false-n-roots.witness
+kind: witness
+cluster: roots-of-unity
+status: draft
+body: |-
+  Let $p$ be any prime. Take $F = \mathbb{F}_p$ and $n = p$.
+
+  *Step 1: the derivative vanishes.* The derivative of $X^p - 1$ is $pX^{p-1}$, and $p = 0$ in $\mathbb{F}_p$. So it is the zero polynomial, and the condition $n \ne 0$ of [[fld.unity.separable-iff]] fails.
+
+  *Step 2: the polynomial is a $p$-th power.* For $0 < i < p$ the prime $p$ divides $\binom{p}{i}$. Indeed $p$ divides $p! = \binom{p}{i}\, i!\,(p - i)!$, and it divides neither $i!$ nor $(p - i)!$. So the middle terms of the binomial expansion vanish in $\mathbb{F}_p[X]$, and
+  $$X^p = \bigl((X - 1) + 1\bigr)^p = (X - 1)^p + 1.$$
+  Hence $X^p - 1 = (X - 1)^p$.
+
+  *Step 3: one root is left.* Let $a$ be a root in an algebraic closure of $\mathbb{F}_p$. Then $(a - 1)^p = 0$. A field has no zero divisors, so $a = 1$. Conversely, $1$ is a root. There is exactly one root, and $1 < p = n$. This refutes the claim.
+
+  *Step 4: every exponent divisible by the characteristic.* The choice $n = p$ is not special. Let $F$ be any field of characteristic $p$, let $n \ge 1$ be divisible by $p$, and let $K$ be any extension of $F$. Then $n = 0$ in $F$, and step 4 of [[fld.unity.separable-iff.proof]] gives
+  $$X^n - 1 = (X - 1)^2 g, \qquad \deg g = n - 2.$$
+  A root $a \ne 1$ in $K$ satisfies $(a - 1)^2 g(a) = 0$ with $a - 1 \ne 0$, so it is a root of $g$. The nonzero polynomial $g$ has at most $n - 2$ roots in $K$. Together with $1$ this makes at most $n - 1$ distinct roots, which is less than $n$. In particular the count $n$ is never reached in an algebraic closure. $\blacksquare$
+
+  *What fails.* The polynomial still splits into $p$ linear factors, and they are all equal. The smallest case is $X^2 - 1 = (X - 1)^2$ over $\mathbb{F}_2$, where $-1 = 1$.
+source:
+  path: library/sources/F.x6.3.json
+  part: n-roots.witness
+refutes: fld.unity.false-n-roots
+references:
+- arche.unity.divisible
+- fld.unity.separable-iff
+- fld.unity.separable-iff.proof
+requires:
+- atom: fld.unity.separable-iff
+  capability: read
+  reason: Identify the condition n ≠ 0 in F, which this example violates.
+- atom: fld.unity.separable-iff.proof
+  capability: apply
+  reason: Its step 4 gives the factor (X − 1)² when n = 0 in F, which step 4 here uses.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Take the integers modulo p as a field in which p = 0.
+- atom: ring.witt.field
+  capability: apply
+  reason: Conclude a = 1 from (a − 1)ᵖ = 0 in step 3 and g(a) = 0 in step 4, because a field has no zero divisors.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Expand the p-th power of a formal polynomial, and add degrees in step 4.
+- atom: fld.choices.splitting
+  capability: read
+  reason: The roots are counted in an algebraic closure.
+steps:
+- id: derivative
+  output: Over the field of p elements the derivative p Xᵖ⁻¹ of Xᵖ − 1 is zero.
+- id: power
+  output: The middle binomial coefficients vanish, so Xᵖ − 1 = (X − 1)ᵖ.
+- id: one-root
+  output: The only root in an algebraic closure is 1, and 1 < p.
+  after:
+  - power
+- id: divisible
+  output: If the characteristic p divides n, then 1 is a root of Xⁿ − 1 of multiplicity at least two, so there are at most n − 1 distinct
+    roots in any extension.
+relations:
+- relation: illuminates
+  target: fld.unity.separable-iff
+  reason: When n = 0 in F the criterion gives one multiple root, namely 1. Here n = p and every root is that
+    one.
+annotations:
+  quoted:
+  - 'The power rule for formal derivatives and the binomial theorem. See Polynomial.derivative_X_pow and add_pow.'
+  - 'A nonzero polynomial of degree m over a field has at most m roots. See Polynomial.card_roots_le_degree.'
+  - 'A prime dividing a product of integers divides one of the factors. See Nat.Prime.dvd_mul.'
+lean:
+  path: lean/Arche/Lessons/RootsOfUnity.lean
+  declaration: Arche.RootsOfUnity.false_n_roots
+  scope: >-
+    The first conjunct holds for every prime p and every algebraic closure of the field of p elements. It gives
+    the zero derivative (step 1), the identity Xᵖ − 1 = (X − 1)ᵖ (step 2), the root set {1} with 1 < p, and so a
+    number of roots different from p (step 3). The binomial coefficients are handled in add_one_pow_prime as in
+    the prose. The second conjunct negates the universal claim, at p = 2. The third is step 4, for every field F
+    of prime characteristic p, every n ≥ 1 divisible by p and every extension K, with both bounds, at most n − 1
+    and less than n. It is the lemma repeated_bound, which factors out (X − 1)² by double_one and counts the
+    roots of g. The true case in the claim is distinct_roots.

@@ -11,12 +11,13 @@ python3 tools/work.py coverage --edition F --summary | python3 -m json.tool
 python3 tools/work.py coverage --edition F --passage F.p212-215 | python3 -m json.tool
 ```
 
-Find `unsolved` and follow `F.x11.18`. Its independent solution starts with a
-simple extension. To reconstruct the printed argument on PDF 215, show that
+Follow `F.x11.18` in `rows`. One of its solutions starts with a
+simple extension. The other repairs the printed argument. To reconstruct the printed argument on PDF 215, show that
 every irreducible over F has a root and splits in the union. Try n = 1 to
 keep the base F. If you choose a larger coefficient field, can you still use
 irreducibility there? Open `detail` first on the whole exercise and then on
-that step.
+that step. It names the drafts to compare with your argument. `unsolved`
+lists any part that still has no argument.
 
 The citation of Theorem 2.24 belongs to Theorem 11.17 on PDF 213. Read its
 normality criterion on PDF 74 carefully. It concerns irreducibles that
@@ -70,11 +71,13 @@ Every count labelled `of` uses the population named next to it.
 
 ## Reproduce the boundaries
 
-[11.18](F.x11.18.json) adds an unresolved demand from the
-[proof guide](../../library/evidence/finite-towers.md).
+[11.18](F.x11.18.json) adds the splitting-field demand from the
+[proof guide](../../library/evidence/finite-towers.md). Its status is recorded
+by hand. It is a draft with no independent reading.
 [11.19](F.x11.19.json) links two actual steps and records one example import
 and two scoped readings from [the integration record](https://github.com/emanuelelongoni/arche/pull/271).
-The public import ran at `f2df63e5`. The two statement rechecks concern
+The public import was recorded at `f2df63e5`. It was repeated at `f3b4ac90`, as
+[the guide](../../library/evidence/finite-towers.md) records. The two statement rechecks concern
 `c19d10d7` integrated at `e66d5a7b`. This small index leaves other checks
 unassessed. It does not rerun Lean or certify that any proof follows the
 taught route.
@@ -114,7 +117,7 @@ Rebuild on the proposed revision before recording fresh evidence.
 
 Run `python3 -m pytest -q tests/test_coverage.py` to see removal of a solution,
 loss of a proof step, a changed hypothesis and a stale pin in disposable
-copies. The next work includes the original splitting-field route, the
+copies. The next work includes an independent reading of the splitting-field route, the
 other starts on these pages, and independent checks of the route joins.
 M012 owns recovery, M098 merge rehearsal and M100 the complete programme
 test. This report covers one selected edition or return cluster at a time.

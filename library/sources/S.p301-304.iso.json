@@ -9,7 +9,7 @@
   "assignment": "M025",
   "unit": "S.p301-304.iso",
   "passage": "S.p301-304",
-  "conventions": "Use Smith’s covariant case with fixed source and target categories.",
+  "conventions": "Use Smith’s covariant case with fixed source and target categories. Inverse means two-sided inverse, for an arrow and for a transformation.",
   "occurrences": {
     "S.p301-304.iso": {
       "order": 1,
@@ -29,10 +29,50 @@
       "parts": [
         "iso"
       ]
+    },
+    "S.p301-304.inverse": {
+      "order": 2,
+      "role": "passage",
+      "section": "33.2",
+      "label": "Theorem 154, part (3)",
+      "pdf": [
+        303,
+        303
+      ],
+      "printed": [
+        285,
+        285
+      ],
+      "y": 471.1,
+      "summary": "A natural isomorphism has an inverse natural isomorphism, and both composites are the identity isomorphisms. Stated for covariant functors. Parts (1), (2) and (4) to (6) are not treated here.",
+      "parts": [
+        "undo"
+      ]
+    },
+    "S.p301-304.inverse-proof": {
+      "order": 3,
+      "role": "passage",
+      "section": "33.2",
+      "label": "Theorem 154, proof of part (3)",
+      "pdf": [
+        304,
+        304
+      ],
+      "printed": [
+        286,
+        286
+      ],
+      "y": 334.0,
+      "summary": "Compose the naturality square with the two component inverses and cancel. The book calls the two inverse laws immediate, and the atom computes them at each object. That an arrow has only one inverse is Theorem 20 (PDF 90, printed 72), which the passage uses silently and step 1 of the atom proves by the same calculation.",
+      "parts": [
+        "undo.proof"
+      ]
     }
   },
   "successors": {
-    "iso": "cat.bidual.iso"
+    "iso": "cat.bidual.iso",
+    "undo": "cat.bidual.undo",
+    "undo.proof": "cat.bidual.undo.proof"
   },
   "gaps": {}
 }

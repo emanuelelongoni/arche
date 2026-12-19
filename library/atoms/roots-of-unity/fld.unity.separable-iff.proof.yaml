@@ -1,0 +1,67 @@
+id: fld.unity.separable-iff.proof
+kind: proof
+cluster: roots-of-unity
+status: draft
+body: |-
+  *Idea.* The derivative $f' = nX^{n-1}$ is a multiple of a power of $X$, and $f$ has constant term $-1$. So $f$ and $f'$ can be combined to leave a constant. That constant is $n$, and everything depends on whether it is $0$ in $F$.
+
+  We prove $1 \Rightarrow 2 \Rightarrow 3 \Rightarrow 4 \Rightarrow 1$.
+
+  *Step 1: $1 \Rightarrow 2$.* This is the decisive step. Since $n \ge 1$, we have $X \cdot X^{n-1} = X^n$, so
+  $$X f' - n f = nX^n - n(X^n - 1) = n.$$
+  If $n \ne 0$ in $F$, divide by $n$ to get
+  $$-f + \tfrac{1}{n} X f' = 1.$$
+  This is condition 2 with $A = -1$ and $B = \tfrac1n X$.
+
+  *Step 2: $2 \Rightarrow 3$.* Let $Af + Bf' = 1$, and suppose that $f = (X - a)^2 g$ over some extension $K$. By the product rule
+  $$f' = (X - a)\bigl(2g + (X - a) g'\bigr),$$
+  so $f(a) = 0$ and $f'(a) = 0$. Evaluating $Af + Bf' = 1$ at $a$ gives $0 = 1$ in the field $K$, which is impossible.
+
+  *Step 3: $3 \Rightarrow 4$.* A splitting field of $f$ is one of the extensions in condition 3.
+
+  *Step 4: $4 \Rightarrow 1$.* Suppose that $n = 0$ in $F$. Then $f' = nX^{n-1} = 0$. Since $f(1) = 0$, the factor theorem lets us write $f = (X - 1)g$ with $g \in F[X]$. Differentiate this equation to get
+  $$0 = f' = g + (X - 1)g'.$$
+  At $X = 1$ it says $g(1) = 0$. So $X - 1$ divides $g$, and $(X - 1)^2$ divides $f$ already in $F[X]$. In particular condition 3 fails for $K = F$. The same divisibility holds over a splitting field, where $1$ is therefore a multiple root. Hence $f$ is not separable. $\blacksquare$
+
+  *Where the hypotheses enter.* The condition $n \ge 1$ gives $X \cdot X^{n-1} = X^n$ in step 1. That $F$ is a field is used there to divide by the nonzero element $n$. Step 1 proves more than $f' \ne 0$. It gives an identity between $f$ and $f'$, and step 2 evaluates that identity.
+source:
+  path: library/sources/F.x6.3.json
+  part: criterion.proof
+proves: fld.unity.separable-iff
+references:
+- arche.unity.criterion
+requires:
+- atom: ring.witt.field
+  capability: apply
+  reason: Divide by the nonzero element n in step 1, and use 0 ≠ 1 in step 2.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Add and multiply formal polynomials and compare the two sides.
+- atom: fld.choices.splitting
+  capability: read
+  reason: A splitting field is an extension of F, and separability is tested there.
+steps:
+- id: combine
+  output: X f′ − n f = n, so for n ≠ 0 in F we get −f + (1/n) X f′ = 1.
+- id: evaluate
+  output: If A f + B f′ = 1, a multiple root a in an extension would give 0 = 1 on evaluation at a.
+- id: restrict
+  output: A splitting field is an extension of F, so without multiple roots in extensions f is separable.
+- id: vanish
+  output: If n = 0 in F then f′ = 0, and differentiating f = (X − 1) g shows that (X − 1)² divides f.
+annotations:
+  quoted:
+  - 'The power rule and the product rule for formal derivatives. See Polynomial.derivative_X_pow and Polynomial.derivative_mul.'
+  - 'The factor theorem: X − a divides g exactly when g(a) = 0. See Polynomial.dvd_iff_isRoot.'
+lean:
+  path: lean/Arche/Lessons/RootsOfUnity.lean
+  declaration: Arche.RootsOfUnity.separable_iff
+  scope: >-
+    Every field F, every n ≥ 1 and every splitting field L of Xⁿ − 1. The first conjunct is the gloss on the
+    characteristic in condition 1. The second says that the four conditions are equivalent, with a multiple root
+    read as (X − a)² dividing the polynomial over the extension, and with the extensions of condition 3 in the
+    universe of L. The last two conjuncts free condition 3 from L. If n ≠ 0 in F, then no extension in any
+    universe has a multiple root. Conversely, n ≠ 0 in F follows if no extension in a universe at least as large
+    as that of F has one, because such a universe contains a copy of F. Step 1 is combine and coprime, with the
+    coefficients −1 and X/n. Step 2 is no_double, for any polynomial. Step 3 is the specialisation to L. Step 4
+    is double_one, which also differentiates (X − 1)g, and the failure over F itself is the last conjunct.

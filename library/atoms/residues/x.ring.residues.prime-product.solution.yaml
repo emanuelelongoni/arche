@@ -1,0 +1,47 @@
+id: x.ring.residues.prime-product.solution
+kind: solution
+cluster: residues
+status: draft
+solves: x.ring.residues.prime-product
+body: |-
+  *Idea.* A ring map into $\hat{\mathbb{Z}}$ needs a class modulo every $n$, and the data give classes modulo prime powers only. The Chinese remainder theorem closes this gap, in exactly one way. That one fact answers the first part, and it is the heart of the second.
+
+  All rings are commutative, and ring maps preserve $1$. For a prime $p$ let $\pi_p \colon \hat{\mathbb{Z}} \to \mathbb{Z}_p$ keep the coordinates at the powers of $p$.
+
+  1. *The family over all moduli.* Let $f_{p,r} \colon B \to \mathbb{Z}/p^r\mathbb{Z}$, with $p$ prime and $r \ge 1$, be the given compatible maps. By [[x.ring.residues.combine.solution]] there is exactly one family of ring maps $f_n \colon B \to \mathbb{Z}/n\mathbb{Z}$, $n \ge 1$, that is compatible along divisibility and has $f_{p^r} = f_{p,r}$ for all $p$ and $r$. The class $f_n(b)$ is the one that reduces to $f_{p,r}(b)$ for each largest prime power $p^r$ in $n$.
+
+  2. *The product property.* Let $h_p \colon B \to \mathbb{Z}_p$ be ring maps, one for each prime $p$. Their coordinates are maps $f_{p,r}$ as in part 1. So they extend to exactly one compatible family $(f_n)$, and such a family is the same as one ring map $F \colon B \to \hat{\mathbb{Z}}$. This $F$ is the only ring map with $\pi_p \circ F = h_p$ for every $p$. Hence $\hat{\mathbb{Z}}$ with the maps $\pi_p$ has the universal property of the product, and $x \mapsto (\pi_p(x))_p$ is an isomorphism $\hat{\mathbb{Z}} \cong \prod_p \mathbb{Z}_p$. Composed with the isomorphism $\operatorname{End}(\mathbb{Q}/\mathbb{Z}) \cong \hat{\mathbb{Z}}$ of VIII.1.20, it identifies $\operatorname{End}(\mathbb{Q}/\mathbb{Z})$ with $\prod_p \mathbb{Z}_p$. The coordinate of $f$ at $p$ and $r$ is the class of $a$ modulo $p^r$, where $f(1/p^r) = a/p^r$ in $\mathbb{Q}/\mathbb{Z}$. The details are in [[x.ring.residues.product.solution]]. $\blacksquare$
+
+  *Where the parts meet.* Part 2 uses both halves of "exactly one" in part 1. Existence gives $F$, and uniqueness shows that no other map has the same components.
+source:
+  path: library/sources/A.xVIII.1.21.json
+  part: intact-solution
+references:
+- arche.residues.prime-product
+- x.ring.residues.endomorphisms.solution
+requires:
+- atom: x.ring.residues.combine.solution
+  capability: apply
+  reason: Part 1 is this result, and part 2 uses its existence and its uniqueness.
+- atom: x.ring.residues.product.solution
+  capability: apply
+  reason: Part 2 is this result, with the isomorphisms and their coordinates.
+steps:
+- id: family
+  output: The given maps to prime powers extend to exactly one compatible family of ring maps to every ℤ/nℤ.
+  inputs:
+  - x.ring.residues.combine.solution
+- id: product
+  output: Ẑ has the universal property of the product of the ℤₚ, and End(ℚ/ℤ) is isomorphic to that product.
+  after:
+  - family
+  inputs:
+  - x.ring.residues.product.solution
+lean:
+  path: lean/Arche/Lessons/Rings/ResiduesProduct.lean
+  declaration: Arche.Residues.primeProductSolution
+  scope: >-
+    Both parts together, for every commutative ring B in any universe. The first conjunct is the full conclusion of combine, the
+    one compatible family over all n ≥ 1 that extends the given maps. The second is the full conclusion of
+    productSolution, with the universal property, the isomorphism with the product and the one with End(ℚ/ℤ). The
+    proof composes the two declarations. productSolution itself uses combine, as part 2 uses part 1.

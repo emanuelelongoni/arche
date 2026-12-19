@@ -1,0 +1,83 @@
+id: mod.resolution.start-abelian.proof
+kind: proof
+cluster: resolutions
+status: draft
+proves: mod.resolution.start-abelian
+body: |-
+  *Idea.* Projectivity of $P^0$ lifts morphisms along epic ones. The morphism to lift is $\varphi \pi \colon P^0 \to A$, and the morphism onto $A$ is $\mu$, which starts at the kernel $Z(M)$ and not at $M^0$. So we show that $\mu$ is epic, lift there, and go on to $M^0$ at the end.
+
+  One fact about zero morphisms is used throughout: a composite with a zero morphism on either side is a zero morphism. This is step 1 of [[cat.biproduct.comparison.proof]] and holds in every category with additive morphisms.
+
+  *Step 1: the two morphisms into $A$.* Since $P^1$ is a zero object, there is only one morphism $P^0 \to P^1$, so $d_P^0 = 0$. Hence $d_P^0 1_{P^0} = 0$, and the kernel $k_P$ gives exactly one $s \colon P^0 \to Z(P)$ with $k_P s = 1_{P^0}$. So $\pi = p_P s$ is defined, and $\varphi \pi$ is a morphism $P^0 \to A$. The other morphism into $A$ is $\mu = \theta p_M$.
+
+  *Step 2: the augmentation is epic.* Let $g, h \colon A \to Y$ satisfy $g \mu = h \mu$, that is, $(g \theta)\, p_M = (h \theta)\, p_M$. Call this morphism $t$. Since $p_M b_M = 0$, we have $t\, b_M = 0$. So $t$ has the form $t' p_M$ for exactly one $t'$, because $p_M$ is a cokernel of $b_M$. Both $g \theta$ and $h \theta$ can serve as $t'$, so $g \theta = h \theta$. Compose with $\theta^{-1}$ on the right to get $g = h$.
+
+  *Step 3: the lift.* This is the decisive step. We have
+  $$P^0 \xrightarrow{\ \varphi \pi\ } A \xleftarrow{\ \mu\ } Z(M)$$
+  with $P^0$ projective and, by step 2, $\mu$ epic. So there is a morphism $\alpha^0 \colon P^0 \to Z(M)$ with $\mu\, \alpha^0 = \varphi\, \pi$.
+
+  *Step 4: follow with the kernel.* Since $d_M^0 k_M = 0$, we get $d_M^0 k_M \alpha^0 = 0$. The composite of $d_P^0 = 0$ with the zero morphism $P^1 \to M^1$ is zero as well. So the square from degree $0$ to degree $1$ commutes.
+
+  *Step 5: the extreme cases.* If $P^0$ is a zero object, there is only one morphism $P^0 \to Z(M)$, the zero morphism. By step 3 one of them is a lift, so it is this one. If $A$ is a zero object, there is only one morphism $P^0 \to A$. So $\mu \alpha = \varphi \pi$ for every $\alpha \colon P^0 \to Z(M)$. $\blacksquare$
+
+  *Where each hypothesis enters.* That $P^1$ is a zero object is used in step 1 to define $\pi$, and in step 4. That $p_M$ is a cokernel and that $\theta$ is an isomorphism are used in step 2, to make $\mu$ epic. That $P^0$ is projective is used in step 3 and nowhere else. The universal property of $p_P$ is never used.
+
+  *The printed argument.* This is Aluffi's route. He replaces $M^0$ by $\ker d_M^0$ and calls the row that then ends in $\mu$ exact, which contains step 2. He leaves this to an exercise. He identifies $H^0(M)$ with $A$, so $\theta$ does not appear. He also defines $H^0(M)$ as the cokernel of the monomorphism from $\operatorname{im} d_M^{-1}$ to $\ker d_M^0$, and not of $b_M$. Both descriptions have the same cokernels. Write $b_M = m e$ with $e$ epic and $m$ that monomorphism. For a morphism $t$ out of $Z(M)$, $t b_M = 0$ holds exactly when $t m = 0$, because $e$ can be cancelled on the right. This comparison is made in [[mod.cone.homotopic-homology-abelian.proof]]. The proof here does not depend on it. Step 2 uses only that $p_M$ is a cokernel of some morphism into $Z(M)$, and $p_P$ may be any morphism out of $Z(P)$.
+
+  *Compared with modules.* In [[mod.resolution.start.proof]] step 2 picks a representative of a class. Here the uniqueness in the universal property of the cokernel takes its place, and no elements are used.
+source:
+  path: library/sources/A.p650-653.lemma-6-3.json
+  part: start-abelian.proof
+references:
+- A.p650-653.lemma-6-3.proof
+- A.xIX.3.1
+- mod.resolution.start.proof
+- mod.cone.homotopic-homology-abelian.proof
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Every step composes morphisms, and step 2 cancels the isomorphism θ.
+- atom: cat.biproduct.additive
+  capability: apply
+  reason: Steps 1 and 5 use that a zero object has exactly one morphism to and from every object.
+- atom: cat.biproduct.comparison.proof
+  capability: apply
+  reason: Its step 1 says that a composite with a zero morphism is zero. Steps 1, 2 and 4 use this.
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Step 2 checks the definition for μ, and step 3 needs it to lift along μ.
+steps:
+- id: morphisms
+  output: The morphism π = p_P s is defined on P⁰, because d_P⁰ = 0.
+- id: epic
+  output: The augmentation μ = θ p_M is epic.
+- id: lift
+  output: There is a morphism α⁰ from P⁰ to Z(M) with μ α⁰ = φ π.
+  after:
+  - morphisms
+  - epic
+- id: include
+  output: The composite k_M α⁰ is killed by the differential leaving M⁰, so it commutes with the differentials leaving degree 0.
+  after:
+  - morphisms
+  - lift
+- id: extreme
+  output: If P⁰ is a zero object the zero morphism is the only lift, and if A is a zero object every morphism is a lift.
+  after:
+  - lift
+relations:
+- relation: generalises
+  target: mod.resolution.start.proof
+  reason: The same steps in the same order. That the augmentation is epic replaces that it is onto, and the universal property
+    of the cokernel replaces the choice of a representative.
+lean:
+  path: lean/Arche/Lessons/Category/ResolutionStart.lean
+  declaration: Arche.Lessons.Category.ResolutionStart.start_abelian
+  scope: >-
+    The whole statement, in any abelian category, with independent universes for objects and morphisms and for any choice of
+    the kernels and cokernels. Kernel, Cokernel and ProjectiveObject are the definitions in the statement. Step 1 is source_zero
+    and section_exists, step 2 is augmentation_epi, and steps 3 to 5 are in this order in the proof of start_core, from which
+    start_abelian follows. start_core allows any morphism into Z(M) in place of b_M and any morphism out of Z(P) in place of
+    p_P. start_image is the case of the book, where the cokernel is that of the monomorphism from the image. That the two
+    cokernels agree is same_cokernel in HomotopicCohomology.lean, for a given factorisation, and is not used here. That the truncated row is exact elsewhere is not certified. That a composite with a zero
+    morphism is zero is taken from the library.

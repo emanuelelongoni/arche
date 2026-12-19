@@ -1,0 +1,31 @@
+id: x.grp.foundations.even-order-involution
+kind: problem
+cluster: foundations
+status: draft
+body: |-
+  Let $G$ be a finite group whose order is even. Show that $G$ contains an involution, that is, an element $t \ne e$ with $t^2 = e$.
+
+  *Restriction.* Cauchy's theorem may not be used, nor any result deduced from it.
+source:
+  path: library/sources/RG.x2.9.json
+  part: intact
+task:
+  level: 2
+  marking: judged
+  form: prove
+references:
+- RG.x2.9
+- grp.actions.cauchy
+requires:
+- atom: grp.foundations.involution
+  capability: read
+  reason: The conclusion asks for an element of order exactly two, so the identity does not count.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The hypothesis is that the number of elements of the finite group is even.
+relations:
+- relation: specialises
+  target: grp.foundations.even-order-has-involution
+  reason: This asks for one direction of part 2, existence from even order. Parts 1 and 3 of the theorem,
+    on the parity of the number of solutions of g² = e and of the number of involutions, say more and are
+    not asked for here.

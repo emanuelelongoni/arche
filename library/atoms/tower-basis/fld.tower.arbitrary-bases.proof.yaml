@@ -1,0 +1,67 @@
+id: fld.tower.arbitrary-bases.proof
+kind: proof
+cluster: tower-basis
+status: draft
+proves: fld.tower.arbitrary-bases
+body: |-
+  *Idea.* Use the two bases one after the other, as for finite bases. What has to be checked is that all sums stay finite. A finite set of pairs meets only finitely many rows, and finitely many finite rows form a finite set of pairs.
+
+  Call the pairs $(i,j)$ with a fixed $i$ the *row* of $i$. A family has *finite support* if only finitely many of its members are not zero.
+
+  *Step 1: regroup a finite sum by rows.* Let $(c_{ij})$ be a family in $F$ with finite support $S \subseteq I \times J$. For each $i$ only finitely many $c_{ij}$ are not zero, so
+  $$b_i = \sum_{j \in J} c_{ij}\beta_j$$
+  is an element of $K$. If $b_i \neq 0$, then some pair of $S$ lies in the row of $i$. So $(b_i)$ has finite support too, inside the set of first coordinates of $S$. Since $F$, $K$ and $E$ have the same multiplication, $c_{ij}(\beta_j\alpha_i) = (c_{ij}\beta_j)\alpha_i$. Adding one row at a time gives
+  $$\sum_{(i,j)} c_{ij}\,\beta_j\alpha_i = \sum_{i \in I} b_i\alpha_i . \qquad (1)$$
+
+  *Step 2: independence.* Suppose that the left side of (1) is $0$. Then $\sum_i b_i\alpha_i = 0$ is a finite relation over $K$, so every $b_i$ is $0$ by independence of $(\alpha_i)$ over $K$. Now fix $i$. The finite relation $\sum_j c_{ij}\beta_j = b_i = 0$ over $F$ gives $c_{ij} = 0$ for every $j$, by independence of $(\beta_j)$ over $F$. As $i$ was arbitrary, all $c_{ij}$ are $0$.
+
+  *Different pairs give different products.* If $\beta_j\alpha_i = \beta_l\alpha_k$ for two different pairs, the family with $1$ at $(i,j)$, $-1$ at $(k,l)$ and $0$ elsewhere would contradict what we have just proved, because $1 \neq 0$ in $F$. Independence and distinctness together are part 1.
+
+  *Step 3: spanning.* Let $x \in E$. Since $(\alpha_i)$ spans $E$ over $K$, there is a family $(b_i)$ in $K$ with finite support $I_0$ and $x = \sum_{i \in I_0} b_i\alpha_i$. Since $(\beta_j)$ spans $K$ over $F$, for each $i \in I_0$ there is a family $(c_{ij})_j$ in $F$ with finite support $J_i$ and $b_i = \sum_j c_{ij}\beta_j$. Put $c_{ij} = 0$ for $i \notin I_0$. The support of $(c_{ij})$ is the union of the sets $\lbrace i \rbrace \times J_i$ with $i \in I_0$. This is the decisive point: only the finitely many rows of $I_0$ are used, and each is finite, so the union is finite. Now (1) gives $\sum c_{ij}\,\beta_j\alpha_i = \sum_{i \in I_0} b_i\alpha_i = x$. This proves part 2.
+
+  *Step 4: exactly one family of coefficients.* By parts 1 and 2 the products form a basis. Existence of $(c_{ij})$ is step 3. If $(c_{ij})$ and $(c'_{ij})$ both represent $x$, then $(c_{ij} - c'_{ij})$ has finite support and represents $0$, so it is the zero family by step 2. This proves part 3. $\blacksquare$
+
+  *Where the hypotheses enter.* Step 2 uses that both families are independent, and step 3 that both span. The index sets are never counted, so no case distinction between finite and infinite is needed.
+
+  *Against Roman's proof.* He writes the same two calculations. He remarks that the sum in a relation has finitely many terms, and leaves the support of the expansion in step 3 unsaid.
+source:
+  path: library/sources/F.p017-020.tower.json
+  part: arbitrary-bases.proof
+references:
+- F.p017-020.independent
+- F.p017-020.spanning
+requires:
+- atom: lin.coords.basis
+  capability: apply
+  reason: Use independence and spanning with finitely supported coefficients, first over K and then over F.
+- atom: fld.tower.extension
+  capability: apply
+  reason: The three fields have the same multiplication, so a factor can be moved from E to K in step 1.
+relations:
+- relation: generalises
+  target: fld.tower.product.proof
+  reason: The same order of steps for finite bases, where the two checks of finite support are not needed.
+steps:
+- id: regroup
+  output: A finitely supported sum over pairs is a finitely supported sum over I with coefficients bᵢ in K.
+- id: independence
+  output: A relation over F is trivial, so the products are independent and different pairs give different products.
+  after:
+  - regroup
+- id: spanning
+  output: Finitely many finite rows of coefficients represent any given x in E.
+  after:
+  - regroup
+- id: basis
+  output: The products form a basis, and the finitely supported coefficients of x are unique.
+  after:
+  - independence
+  - spanning
+lean:
+  path: lean/Arche/Lessons/TowerBasisArbitrary.lean
+  declaration: Arche.Lessons.TowerBasisArbitrary.arbitrary_bases
+  scope: >-
+    The whole statement for index sets I and J in any universes, with no finiteness assumption. Coefficients are
+    finitely supported functions on I × J. Step 1 is row, row_support and regroup. Step 2 is independent and
+    distinct. Step 3 is coefficients, coefficient_support, which is the finite union of finite rows, and
+    spanning. Step 4 is unique_coefficients and the basis built in arbitrary_bases.

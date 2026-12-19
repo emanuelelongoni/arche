@@ -1,0 +1,24 @@
+id: grp.linear.range-basis-from-kernel
+kind: statement
+cluster: linear
+status: draft
+body: |-
+  **Proposition (a basis of the image from a basis of the kernel).** Let $V$ and $W$ be vector spaces over a field $F$, of any dimension, and let $T : V \to W$ be a linear map, with kernel $\ker T = \lbrace v \in V : T(v) = 0 \rbrace$ and image $\operatorname{im} T = T(V)$. Let $B_0$ be a basis of $\ker T$ and let $B$ be a basis of $V$ that contains $B_0$. Write $A = B \setminus B_0$ for the set of added vectors.
+
+  1. $T$ is injective on $A$, and $T(A)$ is a basis of $\operatorname{im} T$.
+  2. *Ordered form.* If $(u_1, \dots, u_k, u_{k+1}, \dots, u_m)$ is an ordered basis of $V$ and $(u_{k+1}, \dots, u_m)$ is an ordered basis of $\ker T$, then $(T(u_1), \dots, T(u_k))$ is an ordered basis of $\operatorname{im} T$.
+
+  *The two extremes.* If $\ker T = 0$, then $B_0 = \emptyset$ and $A = B$, so $T(B)$ is a basis of $\operatorname{im} T$. If $T = 0$, then $A = \emptyset$, the empty basis of the zero image.
+source:
+  path: library/sources/L.p125-128.kernel-basis.json
+  part: basis
+references:
+- L.p125-128.kernel-basis
+- arche.linear.range-basis
+requires:
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The hypotheses and the conclusion are about bases of V, of the kernel and of the image.
+- atom: lin.maps.linear
+  capability: read
+  reason: T is a linear map, so its kernel and its image are subspaces.

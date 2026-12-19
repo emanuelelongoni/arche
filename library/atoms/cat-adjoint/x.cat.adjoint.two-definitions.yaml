@@ -1,0 +1,34 @@
+id: x.cat.adjoint.two-definitions
+kind: problem
+cluster: cat-adjoint
+status: draft
+body: |-
+  Let $F : \mathcal C \to \mathcal D$ and $G : \mathcal D \to \mathcal C$ be functors between categories in which the arrows from one object to another form a set. An adjunction between $F$ and $G$ has been defined in two ways.
+
+  - *By hom-sets.* A family of bijections $\varphi_{A,B} : \mathcal D(FA, B) \to \mathcal C(A, GB)$, natural in $A$ and in $B$.
+  - *By unit and counit.* Two natural transformations $\eta : 1_{\mathcal C} \Rightarrow GF$ and $\varepsilon : FG \Rightarrow 1_{\mathcal D}$ that satisfy the two triangle identities.
+
+  Show that the two definitions are equivalent. Explicitly, keep $F$ and $G$ fixed and do the following.
+
+  1. From a family $\varphi$ as in the first definition, construct a pair $(\eta, \varepsilon)$ as in the second.
+  2. From a pair $(\eta, \varepsilon)$ as in the second definition, construct a family $\varphi$ as in the first.
+  3. Show that the two constructions are inverse to each other: starting from either kind of data, passing to the other kind and returning gives back the data one started with.
+source:
+  path: library/sources/B.x5.1.json
+  part: intact
+task:
+  level: 2
+  marking: judged
+  form: prove
+references:
+- B.x5.1
+- B.x5.1.request
+- B.x5.1.hom
+- B.x5.1.unit-counit
+requires:
+- atom: cat.adjoint.hom
+  capability: read
+  reason: This is the first definition. It spells out naturality in each of the two variables.
+- atom: cat.adjoint.unit-counit
+  capability: read
+  reason: This is the second definition. It spells out the two triangle identities.

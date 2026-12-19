@@ -1,0 +1,60 @@
+id: mod.resolution.start
+kind: statement
+cluster: resolutions
+status: draft
+body: |-
+  **The lift in degree zero.** Let $R$ be a ring with $1$. All modules are left $R$-modules. Indices are upper indices and the differentials raise them. Let
+  $$P^{-1} \xrightarrow{\,d_P^{-1}\,} P^0 \xrightarrow{\,d_P^{0}\,} P^1, \qquad M^{-1} \xrightarrow{\,d_M^{-1}\,} M^0 \xrightarrow{\,d_M^{0}\,} M^1$$
+  be the parts around degree $0$ of two complexes, so $d_P^0 d_P^{-1} = 0$ and $d_M^0 d_M^{-1} = 0$. Write $H^0 = \ker d^0 / \operatorname{im} d^{-1}$ for the homology in the middle and $[z]$ for the class of $z \in \ker d^0$.
+
+  Suppose that $P^0$ is projective and $P^1 = 0$. Then every element of $P^0$ lies in $\ker d_P^0$, and
+  $$\pi \colon P^0 \to H^0(P), \qquad \pi(x) = [x]$$
+  is defined on all of $P^0$. Let $A$ be a module and $\theta \colon H^0(M) \to A$ an isomorphism. The **augmentation** is
+  $$\mu \colon \ker d_M^0 \to A, \qquad \mu(z) = \theta([z]) .$$
+
+  Let $\varphi \colon H^0(P) \to A$ be any linear map. Then there is a linear map $\alpha^0 \colon P^0 \to \ker d_M^0$ with
+  $$\mu \circ \alpha^0 = \varphi \circ \pi, \qquad\text{that is,}\qquad \theta([\alpha^0(x)]) = \varphi([x]) \quad \text{for all } x \in P^0 .$$
+  Let $j \colon \ker d_M^0 \to M^0$ be the inclusion. The map $j \circ \alpha^0 \colon P^0 \to M^0$ satisfies $d_M^0 \circ j \circ \alpha^0 = 0$. So it also commutes with the differentials leaving degree $0$, with the zero map $P^1 \to M^1$ in degree $1$.
+
+  *Extreme cases.* If $P^0 = 0$, the zero map is the only such $\alpha^0$. If $A = 0$, every linear map $P^0 \to \ker d_M^0$ is one.
+
+  *Resolutions.* The data arise when $M$ is a resolution of $A$, that is, a complex whose homology is zero outside degree $0$, with an isomorphism $\theta$ from $H^0(M)$ to $A$, and $P$ is a complex of projective modules with $P^i = 0$ for $i > 0$. The statement asks for less. It uses no condition on the homology of $M$ in other degrees or on $P^{-1}$.
+
+  *Other categories.* [[mod.resolution.start-abelian]] is the same statement for objects of an abelian category.
+
+  *What is not claimed.* The map $\alpha^0$ need not be the only one ([[mod.resolution.start-unique]]). That the lifts continue to all negative degrees, and that two morphisms of complexes which induce $\varphi$ are homotopic in the sense of [[mod.cone.homotopy]], are separate claims about whole complexes.
+source:
+  path: library/sources/A.p650-653.lemma-6-3.json
+  part: start
+references:
+- A.p650-653.lemma-6-3
+- A.p650-653.lemma-6-3.existence
+- A.p650-653.resolution
+- A.p654-657.prop-6-5
+- A.p614-617.resolution
+- A.xIX.3.1
+- mod.cone.homotopy
+- mod.resolution.start-unique
+- mod.resolution.start-abelian
+requires:
+- atom: mod.resolution.projective
+  capability: read
+  reason: The hypothesis on the module in degree 0 of the source is that it is projective.
+- atom: mod.balance.homology
+  capability: read
+  reason: H⁰ is the homology formed from the incoming and the outgoing map at the middle term.
+- atom: mod.balance.complex
+  capability: read
+  reason: The two rows are pieces of complexes, with the degrees read in the opposite direction.
+- atom: mod.balance.linear
+  capability: read
+  reason: All maps are linear, and kernels and images are submodules.
+lean:
+  path: lean/Arche/Lessons/Modules/ResolutionStart.lean
+  declaration: Arche.Lessons.Modules.ResolutionStart.start_projective
+  scope: >-
+    The hypotheses and all conclusions of the statement before the remark on resolutions, including the pointwise
+    equation, the square from degree 0 to degree 1 and the two extreme cases. All modules,
+    A included, lie in independent universes. The hypothesis on P⁰ is the definition atom's
+    Projective, with test modules in the larger of the universes of R and P⁰, the size at which projective_iff compares it
+    with Mathlib. No condition on other degrees is assumed.

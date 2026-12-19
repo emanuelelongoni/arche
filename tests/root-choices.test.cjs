@@ -80,7 +80,7 @@ test('take a ring detour and inspect both declarations without opening the test 
   assert.equal(await page.evaluate(() => window.find('0, 1, 3')), false)
   await reveal(page, /^Sources and evidence/)
   for (const [name, pattern] of [
-    ['Substitution', /Arche\.RootChoices\.extendOnce/],
+    ['Substitution', /Arche\.RootChoices\.extendUniquely/],
     ['Multiplication', /Arche\.RootChoices\.product/],
     ['Count', /Arche\.RootChoices\.count/],
     ['Split test', /Arche\.RootChoices\.splitCount/],

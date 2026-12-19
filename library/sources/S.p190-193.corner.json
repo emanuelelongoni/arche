@@ -30,8 +30,28 @@
         "corner"
       ]
     },
-    "S.p190-193.pullback": {
+    "S.p190-193.diagonal": {
       "order": 2,
+      "role": "passage",
+      "section": "21.1(a)",
+      "label": "The diagonal arrow left out",
+      "pdf": [
+        192,
+        193
+      ],
+      "printed": [
+        174,
+        175
+      ],
+      "y": 510.3,
+      "summary": "The two equations fix the leg to the target, so it is left out of the pictures. The limit is then stated with three projections and drawn with two. The check that the mediating arrows agree is not printed.",
+      "parts": [
+        "two-forms",
+        "two-forms.proof"
+      ]
+    },
+    "S.p190-193.pullback": {
+      "order": 3,
       "role": "passage",
       "section": "21.1(a)",
       "label": "Definition 85",
@@ -50,7 +70,7 @@
       ]
     },
     "S.p190-193.restricted": {
-      "order": 3,
+      "order": 4,
       "role": "passage",
       "section": "21.1(b)",
       "label": "Product comparison",
@@ -65,12 +85,25 @@
       "y": 343.9,
       "summary": "Only compatible pairs of arrows need to factor.",
       "parts": [
-        "corner"
+        "corner",
+        "two-forms"
+      ]
+    },
+    "arche.pullback.two-forms": {
+      "order": 5,
+      "role": "independent-solution",
+      "origin": "Archē MA074",
+      "summary": "Match squares with three-leg cones by two inverse passages, show that the equation on the third leg is automatic for a mediating arrow, and transfer the universal property in both directions. Smith prints the reason why the leg is fixed. The remaining steps are Archē’s.",
+      "parts": [
+        "two-forms",
+        "two-forms.proof"
       ]
     }
   },
   "successors": {
-    "corner": "cat.pullback.corner"
+    "corner": "cat.pullback.corner",
+    "two-forms": "cat.pullback.two-forms",
+    "two-forms.proof": "cat.pullback.two-forms.proof"
   },
   "gaps": {}
 }

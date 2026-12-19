@@ -1,0 +1,82 @@
+id: ring.witt.sixty-four.proof
+kind: proof
+cluster: wedderburn
+status: draft
+body: |-
+  *Idea.* The unit group contains nine elements that commute with one another, and $64$ is so restrictive an order that no proper division subring can hold them. Every division subring built around these nine elements is therefore the whole ring. The elements commuting with the nine form such a subring, and after that so does the centre.
+
+  Let $R$ be a division ring with $64$ elements.
+
+  *Step 1: nine commuting units.* The unit group $R^\times$ has $63 = 3^2 \cdot 7$ elements. Since $9$ is a power of a prime and divides $63$, there is a subgroup $G$ of order $9$, which is abelian because $9$ is the square of a prime. The details are in [[x.ring.witt.sixty-four.sylow.solution]].
+
+  *Step 2: a division subring $D \supseteq G$ is $R$.* This is the step that carries the argument. By Lagrange's theorem for $(R,+)$, the order of $D$ divides $64$. It is at least $10$, since $D$ contains $G$ and $0$. So it is $16$, $32$ or $64$. The nonzero elements of $D$ form a group of order $\lvert D \rvert - 1$ that contains $G$ as a subgroup, so $9$ divides $\lvert D \rvert - 1$. Of $15$, $31$ and $63$ only $63$ is a multiple of $9$. Hence $\lvert D \rvert = 64$ and $D = R$. The details are in [[x.ring.witt.sixty-four.unique.solution]].
+
+  *Step 3: $G$ is central.* Let $Z$ be the set of elements of $R$ that commute with every element of $G$. It is the intersection of the centralisers of the elements of $G$, each of which is a subring, so $Z$ is a subring. It is a division subring, because the inverse of an element that commutes with $g$ also commutes with $g$. It contains $G$, because $G$ is abelian. The details are in [[x.ring.witt.sixty-four.centraliser.solution]]. By step 2, $Z = R$, so each element of $G$ commutes with all of $R$.
+
+  *Step 4: $R$ is its own centre.* The centre $C$ of $R$ is a subring by [[ring.witt.centre-subring]], and it is a field by [[ring.witt.centre-field]], since $0 \ne 1$ in $R$. So $C$ is a division subring, and it contains $G$ by step 3. By step 2, $C = R$. Hence $R$ is commutative. $\blacksquare$
+
+  *Where the hypotheses enter.* The order $64$ gives the subgroup of order $9$ in step 1 and leaves only the orders $16$, $32$ and $64$ in step 2. The division condition is used for the order of $R^\times$ in step 1, for the order of the group of nonzero elements in step 2, and for the inverses in $Z$ and $C$ in steps 3 and 4. The proof does not use the general theorem on finite division rings, [[ring.witt.wedderburn]].
+source:
+  path: library/sources/A.xIV.2.17.json
+  part: proof
+proves: ring.witt.sixty-four
+references:
+- arche.witt.sixty-four
+- ring.witt.wedderburn
+relations:
+- relation: same-idea-as
+  target: ring.witt.square.proof
+  reason: Both show that a centraliser is the whole ring because its order leaves no other choice. For
+    order p² additive orders suffice. For order 64 the order of the group of nonzero elements is needed
+    as well, and the centraliser is that of a whole subgroup.
+requires:
+- atom: x.ring.witt.sixty-four.sylow.solution
+  capability: apply
+  reason: Step 1 takes from it the commutative subgroup of order 9 in the unit group.
+- atom: x.ring.witt.sixty-four.unique.solution
+  capability: apply
+  reason: Step 2 is its result, and steps 3 and 4 each use it once.
+- atom: x.ring.witt.sixty-four.centraliser.solution
+  capability: apply
+  reason: Step 3 uses that the elements commuting with G form a division subring containing G.
+- atom: ring.witt.centre-subring
+  capability: apply
+  reason: Step 4 uses that the centre is a subring of R.
+- atom: ring.witt.centre-field
+  capability: apply
+  reason: Step 4 uses that the centre contains the inverses of its nonzero elements.
+steps:
+- id: nine
+  output: The unit group of R has a commutative subgroup G of order 9.
+  inputs:
+  - x.ring.witt.sixty-four.sylow.solution
+- id: unique
+  output: The only division subring of R containing G is R.
+  after:
+  - nine
+  inputs:
+  - x.ring.witt.sixty-four.unique.solution
+- id: central
+  output: The elements commuting with all of G form a division subring containing G, so they are all of R
+    and G is central.
+  after:
+  - unique
+  inputs:
+  - x.ring.witt.sixty-four.centraliser.solution
+- id: centre
+  output: The centre is a division subring containing G, so it is R and R is commutative.
+  after:
+  - unique
+  - central
+  inputs:
+  - ring.witt.centre-subring
+  - ring.witt.centre-field
+lean:
+  path: lean/Arche/Lessons/Rings/WittSixtyFour.lean
+  declaration: Arche.Witt.sixtyFourCommutative
+  scope: >-
+    Every ring with identity of order 64 in which every nonzero element is a unit is commutative.
+    There is no hypothesis of nontriviality and none on G. The haves follow the steps. Step 1 is nine,
+    from Arche.Witt.nineUnits. Step 2 is unique, from Arche.Witt.onlyWholeRing, for every division
+    subring containing G. Step 3 is central, from Arche.Witt.nineCentraliser and unique. Step 4 is
+    centre, from Arche.Witt.centreSubring, Arche.Witt.centreField and a second use of unique.

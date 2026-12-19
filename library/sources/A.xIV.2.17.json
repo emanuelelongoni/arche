@@ -9,7 +9,7 @@
   "assignment": "M051",
   "unit": "A.xIV.2.17",
   "passage": "A.p226-229",
-  "conventions": "The hook marks reference by another exercise. Brackets list other places referring back here. The cited comparison to III.2.10 concerns a centraliser of a set.",
+  "conventions": "The hook marks reference by another exercise. Brackets list other places referring back here. The cited III.2.10 supplies the facts about the centraliser of a single element. This exercise applies them to a whole subgroup, whose centraliser is the intersection of the centralisers of its elements.",
   "occurrences": {
     "A.xIV.2.17": {
       "role": "prompt",
@@ -34,6 +34,28 @@
         "centre",
         "result"
       ]
+    },
+    "arche.witt.sixty-four-sylow": {
+      "role": "independent-solution",
+      "origin": "Archē MA052",
+      "order": 2,
+      "summary": "Solve the first of the four requests by the Sylow argument that the book indicates. The book prints no solution. The unit group has 63 = 3² · 7 elements. Since 3² divides 63, Proposition IV.2.6 gives a subgroup of order 9, and it is abelian because 9 is the square of a prime.",
+      "parts": [
+        "sylow-solution"
+      ]
+    },
+    "arche.witt.sixty-four": {
+      "role": "independent-solution",
+      "origin": "Archē MA094",
+      "order": 3,
+      "summary": "Solve the other three requests by the route that the book prescribes, and assemble the whole argument. The book prints no solution. The order of a division subring containing G divides 64 and is 1 more than a multiple of 9. The centraliser of G is the intersection of the centralisers of its elements.",
+      "parts": [
+        "unique-solution",
+        "centraliser-solution",
+        "centre-solution",
+        "proof",
+        "solution"
+      ]
     }
   },
   "successors": {
@@ -42,9 +64,13 @@
     "unique": "x.ring.witt.sixty-four.unique",
     "centraliser": "x.ring.witt.sixty-four.centraliser",
     "centre": "x.ring.witt.sixty-four.centre",
-    "result": "ring.witt.sixty-four"
+    "result": "ring.witt.sixty-four",
+    "sylow-solution": "x.ring.witt.sixty-four.sylow.solution",
+    "unique-solution": "x.ring.witt.sixty-four.unique.solution",
+    "centraliser-solution": "x.ring.witt.sixty-four.centraliser.solution",
+    "centre-solution": "x.ring.witt.sixty-four.centre.solution",
+    "proof": "ring.witt.sixty-four.proof",
+    "solution": "x.ring.witt.sixty-four.solution"
   },
-  "gaps": {
-    "proof": "All four parts remain open. The step from one centraliser to an intersection is required."
-  }
+  "gaps": {}
 }

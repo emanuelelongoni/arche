@@ -15,7 +15,7 @@ body: |-
 
   *Part 3* is [[grp.sylow.counting]].
 
-  *Part 4* is [[grp.sylow.normal-iff-unique]].
+  *Part 4* is [[grp.sylow.normal-iff-unique]]. We take its proof from conjugacy, [[grp.sylow.normal-iff-unique.proof-conjugacy]], because part 2 is now available. Its step from normal to unique uses conjugacy, its step from unique to normal uses only (F2), and what $S$ then contains follows from (F1). The other proof, [[grp.sylow.normal-iff-unique.proof-absorb-into-the-normal-one]], replaces conjugacy by the product $ST$ and is not needed here.
 
   If $n = 0$ all four parts hold with $\operatorname{Syl}_p(G) = \lbrace \lbrace e \rbrace \rbrace$: the only $p$-subgroup is trivial, it is normal, $n_p = 1$, and $1$ divides $m$. $\blacksquare$
 source:
@@ -56,6 +56,8 @@ references:
 - grp.sylow.existence.proof-maximal-subgroup-index
 - grp.sylow.maximal-has-full-order
 - grp.sylow.normal-iff-unique
+- grp.sylow.normal-iff-unique.proof-absorb-into-the-normal-one
+- grp.sylow.normal-iff-unique.proof-conjugacy
 annotations:
   uses_note:
   - (F1), (F2), (F3), [[grp.sylow.existence.proof-maximal-subgroup-index]], [[grp.sylow.maximal-has-full-order]],
@@ -83,6 +85,7 @@ requires:
 - atom: grp.sylow.counting.proof-orbit-stabiliser-on-sylows
   capability: apply
   reason: Orbit-stabiliser and fixed-point congruence give the Sylow count and its divisibility.
-- atom: grp.sylow.normal-iff-unique.proof-absorb-into-the-normal-one
+- atom: grp.sylow.normal-iff-unique.proof-conjugacy
   capability: apply
-  reason: The maximality argument relates normality of a Sylow subgroup to uniqueness.
+  reason: Conjugacy gives that a normal Sylow subgroup is the only one, and the first facts give the converse
+    and the contents of that subgroup.

@@ -1,0 +1,69 @@
+id: ring.factors.prime-is-irreducible.proof
+kind: proof
+cluster: ring-factors
+status: draft
+proves: ring.factors.prime-is-irreducible
+body: |-
+  *Idea.* If $a = bc$ then $a$ divides the product $bc$, so a prime $a$ must divide one factor, say $b$. But $b$ also divides $a$. The two are therefore associates, and cancelling $a$ shows that nothing but a unit is left for $c$.
+
+  *Step 1: $a$ is not a unit.* The ideal $(a)$ is prime, so it is not all of $R$. If $a$ had an inverse, then $1 = a a^{-1}$ would lie in $(a)$, and $(a)$ would be $R$. So $a$ is not a unit.
+
+  *Step 2: $a$ divides one of the factors.* Let $a = bc$. Then $bc = a \in (a)$. Since $(a)$ is prime, $b \in (a)$ or $c \in (a)$. Multiplication is commutative, so $b$ and $c$ play the same part. We treat the case $b \in (a)$. In the other case, exchange the two letters.
+
+  *Step 3: $a$ and $b$ are associates.* From $b \in (a)$ we get $(b) \subseteq (a)$. From $a = bc$ we get $a \in (b)$, so $(a) \subseteq (b)$. Hence $(a) = (b)$.
+
+  *Step 4: the other factor is a unit.* This is the decisive step. Since $b \in (a)$, write $b = ad$ with $d \in R$. Substituting in $a = bc$ gives $a = adc$, that is,
+  $$a(1 - dc) = 0.$$
+  In an integral domain a product is zero only if a factor is zero. As $a \ne 0$, we get $dc = 1$. So $c$ is a unit, with inverse $d$. $\blacksquare$
+
+  *Where the hypotheses enter.* Properness of the prime ideal $(a)$ gives step 1, and its product test gives step 2. Steps 1 to 3 hold for $a = 0$ as well. That $a \ne 0$ and that $R$ has no zero divisors are used together, once, to cancel $a$ in step 4.
+
+  *The printed proof.* Aluffi stops after step 3. He has noted before the lemma that a nonzero nonunit $a$ is irreducible as soon as every factorisation $a = bc$ makes $a$ an associate of $b$ or of $c$. Step 4 writes out why. It is the cancellation he uses for Lemma V.1.5, after which he observes that $(a) = (b) \ne (0)$ and $b = ca$ force $c$ to be a unit.
+source:
+  path: library/sources/A.p270-273.prime-irreducible.json
+  part: prime-is-irreducible.proof
+references:
+- A.p270-273.prime-irreducible.proof
+- A.p270-273.alternatives
+- A.p270-273.cancel
+- arche.factors.finish
+requires:
+- atom: ring.factors.prime-irreducible
+  capability: apply
+  reason: Unfold prime at the start, through the ideal (a), and establish the two clauses of irreducible.
+- atom: ring.spec.prime
+  capability: apply
+  reason: Use that a prime ideal is proper in step 1 and its product test in step 2.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Pass between membership in (a), divisibility by a and inclusion of principal ideals in step 3.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Recognise an element with a multiplicative inverse as a unit in steps 1 and 4.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Rewrite a = adc as a(1 − dc) = 0, and read 1 − dc = 0 as dc = 1.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Conclude from a(1 − dc) = 0 and a ≠ 0 that 1 − dc = 0.
+steps:
+- id: nonunit
+  output: The ideal (a) is proper, so a is not a unit.
+- id: factor
+  output: If a = bc then b ∈ (a) or c ∈ (a). By symmetry take b ∈ (a).
+- id: associates
+  output: The ideals (a) and (b) are equal, so a and b are associates.
+  after:
+  - factor
+- id: cancel
+  output: With b = ad, cancelling a ≠ 0 in a = adc gives dc = 1, so c is a unit with inverse d.
+  after:
+  - associates
+lean:
+  path: lean/Arche/Lessons/Rings/PrimeIrreducible.lean
+  declaration: Arche.PrimeElements.prime_is_irreducible
+  scope: In every integral domain, an element that is nonzero and whose principal ideal is prime is a nonunit, and
+    every factorisation of it has a unit factor. The theorems nonunit, factor, associates and cancel are steps 1
+    to 4 in order, and the composition treats both choices of factor. The first three hold in every commutative
+    ring and do not assume a ≠ 0. The theorem cancel derives a(1 − dc) = 0, uses the zero product law and returns
+    d with b = ad, dc = 1 and cd = 1.

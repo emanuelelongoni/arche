@@ -1,0 +1,26 @@
+id: x.ring.witt.square.contradiction.solution
+kind: solution
+cluster: wedderburn
+status: draft
+body: |-
+  Suppose that $R$ is not commutative. Then $C \ne R$, and there is $r \in R$ with $r \notin C$. The third part says that the centraliser $Z(r)$ is $R$. So $rs = sr$ for every $s \in R$, and $r \in C$. That contradicts the choice of $r$. Hence $R$ is commutative.
+source:
+  path: library/sources/A.xIII.2.11.json
+  part: contradiction-solution
+solves: x.ring.witt.square.contradiction
+lean:
+  path: lean/Arche/Lessons/Rings/Centralisers.lean
+  declaration: Arche.Witt.primeSquareDivisionRing
+  scope: >-
+    The exact request: for p prime, a ring with identity of order p² in which every nonzero element is a
+    two-sided unit is commutative. The argument is Arche.Witt.primeSquareCommutative, which starts by
+    assuming that the ring is not commutative. Its have outside gives r outside the centre, whole is the
+    third part, and central puts r in the centre, which is the contradiction. The condition on inverses
+    is assumed and not used.
+references:
+- arche.witt.square-solution
+- ring.witt.square.proof
+requires:
+- atom: x.ring.witt.square.whole.solution
+  capability: apply
+  reason: The centraliser of an element outside the centre would be the whole ring.

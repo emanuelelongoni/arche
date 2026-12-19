@@ -1,0 +1,41 @@
+id: cat.order.thin
+kind: statement
+cluster: cat-order
+status: draft
+body: |-
+  **Theorem (a preorder as a category).** Let $P$ be a collection of objects in some universe, as explained under *Size convention* below, and let $\preccurlyeq$ be any relation on it. Whenever $a \preccurlyeq b$, take one arrow from $a$ to $b$, namely the pair $(a, b)$. Take no other arrows.
+
+  1. Suppose that $\preccurlyeq$ is a *preorder*, that is, reflexive and transitive. Put
+     $$1_a = (a, a), \qquad (b, c) \circ (a, b) = (a, c).$$
+     With these identities and composites, the objects $P$ and their arrows form a category.
+  2. Conversely, suppose that some choice of identities and composites makes these arrows into a category. Then $\preccurlyeq$ is reflexive and transitive. More generally, in every category whose objects and arrows lie in such universes, the relation "there is an arrow from $A$ to $B$" is reflexive and transitive.
+  3. An arrow of this kind is determined by its source and target. So there is at most one arrow from $a$ to $b$.
+
+  A category with at most one arrow from any object to any other is called *thin*. Smith calls it a *preorder category*.
+
+  *Size convention.* We use a sequence of universes of sets, each of them a member of the next. The collection $P$ may lie in any one of them, so its objects need not form a set of the smallest universe. For example, $P$ can consist of all sets of one universe, ordered by inclusion, and then $P$ lies in the next. By part 3 the arrows from $a$ to $b$ always form a set with at most one element, however large $P$ is. All the arrows together are among the pairs of objects, so they lie in the same universe as $P$. In particular, if the objects form a set, the arrows form a set. Smith speaks of objects in the plural and fixes no universe. That wording is broader, and the theorem is not claimed for it.
+
+  *Antisymmetry is not assumed.* Two distinct objects may each precede the other. What changes when this is forbidden is the subject of [[cat.order.antisymmetry]].
+source:
+  path: library/sources/S.p060-063.preorder.json
+  part: thin
+references:
+- S.p060-063.plural
+- S.p060-063.order
+- S.p060-063.preorder
+- S.p060-063.converse
+- S.p060-063.thin
+- cat.order.antisymmetry
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The conclusion of part 1 and the hypothesis of part 2 are that identities and composites satisfy
+    the category axioms.
+relations:
+- relation: generalises
+  target: cat.cancel.moves
+  reason: That statement is part 1 for the two-element order D < S.
+- relation: illuminates
+  target: cat.polarity.thin
+  reason: That definition applies the same construction to posets. This shows that antisymmetry plays no part
+    in it.

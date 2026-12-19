@@ -1,0 +1,30 @@
+id: grp.order.false-every-partition-multiplies
+kind: refuted-claim
+cluster: order
+status: draft
+body: |-
+  **False: "let $M$ be a commutative monoid and $P$ any partition of $M$. Then the blocks of $P$ can be multiplied by taking one element from each."** In full, the claim is that there is an operation $(A, B) \mapsto AB$ on the blocks such that $ab \in AB$ for every $a \in A$ and every $b \in B$.
+
+  *Origin.* The claim is worded here. Roman does not make it. He warns that the product of two blocks may depend on the chosen elements and gives the example used in [[grp.order.false-every-partition-multiplies.witness]].
+
+  *Why it is tempting.* For one choice of $a \in A$ and $b \in B$ the rule always gives an answer: exactly one block contains $ab$. The claim needs that block to be the same for all choices, and a partition by itself does not promise this.
+
+  *What is true.* The blocks can be multiplied in this way exactly when the relation "same block" is compatible with the operation of $M$ ([[grp.order.well-defined-operation]]).
+source:
+  path: library/sources/RG.p024-025.blocks.json
+  part: every-partition
+references:
+- arche.blocks.every-partition
+- grp.order.false-every-partition-multiplies.witness
+- grp.order.well-defined-operation
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The claim is about a set with an associative operation and an identity.
+- atom: grp.order.partition
+  capability: read
+  reason: The claim asks for an operation on the blocks of an arbitrary partition.
+relations:
+- relation: contrasts-with
+  target: grp.order.well-defined-operation
+  reason: The theorem gives the operation on blocks under the compatibility condition. The claim drops that condition.

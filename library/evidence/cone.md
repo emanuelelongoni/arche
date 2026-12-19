@@ -38,12 +38,14 @@ homotopy discussion under their own passage surveys.
 | 620–622 / 597–599 | IX.3.3. Lift, differentiate, then take the target class. | The long exact sequence in its full setting. |
 | 628–630 / 605–607 | IX.4.1. Construct the cone, compare with the short row and recover the connecting arrow in Proposition 4.1 for two-term rows. | The general square-zero exercise, exact triangle and both directions of Corollary 4.2. |
 | 630–631 / 607–608 | Definition 4.3. Example 4.6 motivates II. We change two to three and ask for an additive representative. | Reconstruct the printed example and its consequences. |
-| 634–636 / 611–613 | Definitions 4.8–9, Proposition 4.10, Corollary 4.11 and Remark 4.12. Apply the correction to two-term composites. | Arbitrary complexes, additive functors and the later projective and injective hypotheses. |
+| 634–636 / 611–613 | Definitions 4.8–9, Proposition 4.10, Corollary 4.11 and Remark 4.12. Apply the correction to two-term composites. For complexes of modules over any ring, Definition 4.8 is [a homotopy](../atoms/cone/mod.cone.homotopy.yaml) and Proposition 4.10 is [homotopic maps on cohomology](../atoms/cone/mod.cone.homotopic-homology.yaml). In an abelian category it has [its own statement](../atoms/cone/mod.cone.homotopic-homology-abelian.yaml). | Corollary 4.11 for arbitrary complexes, additive functors and the later projective and injective hypotheses. |
 
 The integer square, sign test, zero endomorphism, changed modulus
 and the two questions are Archē contributions. The claims under
 `mod.cone.positive`, `mod.cone.strict` and `mod.cone.weak` are proposals
-to test. No textbook error is alleged. Follow each `refuted_by`
+to test. The only misprint recorded is an index in
+the proof of Proposition 4.10, whose last display needs the
+differential that leaves degree i − 1. Follow each `refuted_by`
 link in the public report. Each witness names `refutes` separately
 from its mathematical dependencies.
 
@@ -97,6 +99,14 @@ construction or Mathlib sign convention is claimed.
 | [I](../atoms/cone/mod.cone.strict.witness.yaml) and [II](../atoms/cone/mod.cone.weak.witness.yaml) | `erase` rules out strict inversion at 1 but takes identity homotopies. `integerRow` invokes `Arche.CyclicTor.row` at 3. `reduces` checks the square, `projected` the two bijections. `impossible` kills the image of 1. `project` applies the target homotopy equation at 1. |
 | [Second task](../atoms/cone/x.mod.cone.undo.solution.yaml) and [return](../atoms/cone/mod.cone.return.proof.yaml) | `undo` assembles the implications and both counterexamples. `noInverse` separately combines the failure found in `connect` and both contrapositives. |
 
+The general proof about [homotopic maps](../atoms/cone/mod.cone.homotopic-homology.proof.yaml)
+was added under [#346](https://github.com/emanuelelongoni/arche/issues/346).
+Its certificate is in [ChainHomotopy.lean](../../lean/Arche/Lessons/ChainHomotopy.lean),
+for families of left modules indexed by ℤ. The [proof in an abelian category](../atoms/cone/mod.cone.homotopic-homology-abelian.proof.yaml)
+is certified in [HomotopicCohomology.lean](../../lean/Arche/Lessons/Category/HomotopicCohomology.lean).
+Each atom states its scope.
+The author checks at the end of this note predate it.
+
 ## Continuing assignment
 
 The supplied PDF matches the [ledger](../../commission/starts.csv)
@@ -127,6 +137,12 @@ used. No whole passage or numbered exercise is discharged.
    localisation questions, the categorical preliminaries, complexes
    of projectives and injectives, resolutions and derived categories
    in the full passage surveys.
+   The degree-zero lift in Lemma IX.6.3 is now
+   [written for modules](../atoms/resolutions/mod.resolution.start.yaml)
+   and [in an abelian category](../atoms/resolutions/mod.resolution.start-abelian.yaml),
+   with its own [passage record](../sources/A.p650-653.lemma-6-3.json).
+   The lifts in negative degrees and the uniqueness up to homotopy
+   stay open.
 
 ## Reproduce the checks
 

@@ -1,0 +1,129 @@
+{
+  "edition": {
+    "code": "F",
+    "name": "Steven Roman, Abstract Algebra IV, Field and Galois Theory",
+    "version": "2.0.0",
+    "pages": 236,
+    "sha256": "3430442f020d6384413eaf9d63de56a938bca5e6fc94f37db7b18245eb151e68"
+  },
+  "assignment": "M045",
+  "unit": "F.x6.3",
+  "passage": "F.p147-150",
+  "conventions": "The nth roots of unity over F are taken in an algebraic closure of F, as in the book. Roman defines separability for irreducible polynomials. Here any polynomial whose roots in a splitting field are simple is called separable, as in the supplied answer. Derivatives are formal.",
+  "occurrences": {
+    "F.x6.3.derivative-test": {
+      "role": "passage",
+      "section": "Separable Polynomials",
+      "label": "Theorem 1.26",
+      "pdf": [
+        25,
+        25
+      ],
+      "printed": [
+        26,
+        26
+      ],
+      "y": 247.2,
+      "summary": "Part 1 says that a polynomial has no multiple root in any extension exactly when it is relatively prime to its formal derivative. Part 2 replaces this by a nonzero derivative, for irreducible polynomials only. No proof is printed here; the book refers to its volume on rings. The library entry proves what it needs for Xⁿ − 1 and does not quote the theorem.",
+      "parts": [
+        "criterion"
+      ],
+      "order": 1
+    },
+    "F.x6.3.unity": {
+      "role": "passage",
+      "section": "Roots of Unity",
+      "label": "Theorem 6.1, the number of roots",
+      "pdf": [
+        139,
+        139
+      ],
+      "printed": [
+        143,
+        143
+      ],
+      "y": 381.6,
+      "summary": "The chapter assumes characteristic zero (y 252.3). The nth roots of unity over F are the roots of xⁿ − 1 in an algebraic closure (y 305.3). The proof begins at y 468.9. It observes that the derivative nxⁿ⁻¹ is not zero and deduces n distinct roots from Theorem 1.26. Since xⁿ − 1 is reducible for n ≥ 2, part 1 of that theorem is the one that applies, and it asks for relative primality, which is not written out. Cyclicity and the product over coprime exponents are not covered here.",
+      "parts": [
+        "criterion"
+      ],
+      "order": 2
+    },
+    "F.x6.3": {
+      "role": "prompt",
+      "section": "Chapter 6 Exercises, Finite Fields",
+      "label": "3",
+      "pdf": [
+        150,
+        150
+      ],
+      "printed": [
+        154,
+        154
+      ],
+      "y": 283.4,
+      "summary": "Count the nth roots of unity over a finite field with pᵐ elements. The prompt supposes that p does not divide n, yet its hint writes n = kpᵉ. Under the printed hypothesis e is 0 and the count is n.",
+      "parts": [
+        "survivors"
+      ],
+      "order": 3
+    },
+    "F.x6.3.answer": {
+      "role": "supplied-answer",
+      "section": "Chapter 6 Exercises, Finite Fields",
+      "label": "3",
+      "pdf": [
+        150,
+        150
+      ],
+      "printed": [
+        154,
+        154
+      ],
+      "y": 307.7,
+      "summary": "The answer treats n = kpᵉ with p not dividing k, for every e. It writes xⁿ − 1 as the pᵉ-th power of xᵏ − 1, says that xᵏ − 1 and kxᵏ⁻¹ are relatively prime, and counts k roots. The power identity and the relative primality are asserted without a calculation.",
+      "parts": [
+        "survivors.solution"
+      ],
+      "order": 4
+    },
+    "arche.unity.every-exponent": {
+      "role": "suggested-correction",
+      "origin": "Archē MA041",
+      "summary": "Drop the hypothesis that p does not divide n. The hint and the supplied answer are about the general case, and the printed case is e = 0.",
+      "parts": [
+        "survivors"
+      ],
+      "order": 5
+    },
+    "arche.unity.criterion": {
+      "role": "independent-solution",
+      "origin": "Archē MA041",
+      "summary": "State the exact condition n ≠ 0 for an arbitrary field, with the converse. The identity X f′ − n f = n gives relative primality, and a vanishing derivative makes 1 a multiple root.",
+      "parts": [
+        "criterion",
+        "criterion.proof"
+      ],
+      "order": 6
+    },
+    "arche.unity.divisible": {
+      "role": "original-practice",
+      "origin": "Archē MA041",
+      "summary": "Show that the count n fails when the characteristic divides n. Over the field of p elements xᵖ − 1 is (x − 1)ᵖ and has one root. For every n divisible by the characteristic, 1 is a root of multiplicity at least two, which leaves at most n − 1 distinct roots. Theorem 6.1 assumes characteristic zero and is not affected.",
+      "parts": [
+        "n-roots",
+        "n-roots.witness"
+      ],
+      "order": 7
+    }
+  },
+  "successors": {
+    "criterion": "fld.unity.separable-iff",
+    "criterion.proof": "fld.unity.separable-iff.proof",
+    "survivors": "x.fld.unity.survivors",
+    "survivors.solution": "x.fld.unity.survivors.solution",
+    "n-roots": "fld.unity.false-n-roots",
+    "n-roots.witness": "fld.unity.false-n-roots.witness"
+  },
+  "gaps": {}
+}

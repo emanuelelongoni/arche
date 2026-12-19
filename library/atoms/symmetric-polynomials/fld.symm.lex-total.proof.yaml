@@ -1,0 +1,51 @@
+id: fld.symm.lex-total.proof
+kind: proof
+cluster: symmetric-polynomials
+status: draft
+proves: fld.symm.lex-total
+body: |-
+  *Idea.* Two exponents are compared at the first index where they differ. For three exponents the smaller of the two indices decides.
+
+  *Step 1: no exponent precedes itself.* The relation $a \prec a$ would need an index $i$ with $a_i < a_i$.
+
+  *Step 2: transitivity.* Let $i$ be an index for $a \prec b$ and $k$ an index for $b \prec c$, and put $m = \min(i, k)$. For $j < m$ we have $a_j = b_j = c_j$. At $m$ we have $a_m \le b_m \le c_m$. The first inequality is strict if $m = i$, and the second is strict if $m = k$. So $a_m < c_m$, and $a \prec c$.
+
+  *Step 3: comparison.* Let $a \neq b$ and let $i$ be the least index with $a_i \neq b_i$. Then $a_j = b_j$ for $j < i$. If $a_i < b_i$, then $a \prec b$, and if $b_i < a_i$, then $b \prec a$.
+
+  *Step 4: the largest element.* We use induction on the size of the finite set. A set with one element is clear. Suppose that $a$ is the largest element of $S$, and add a new exponent $b$. By step 3 either $b \prec a$, and $a$ is still the largest, or $a \prec b$. In the second case step 2 shows that every element of $S$ precedes $b$, so $b$ is the largest. There cannot be two largest elements $a \neq b$. They would satisfy $a \prec b$ and $b \prec a$, hence $a \prec a$ by step 2, against step 1. This is part 4.
+
+  *Step 5: polynomials.* Let $p \ne 0$. The exponents that occur in $p$ form a finite set, and it is not empty because some coefficient of $p$ is not $0$. Part 4 gives exactly one element of this set that all the others precede, and that is the leading exponent of $p$. For $n = 0$ the empty exponent is the only one, so $p$ is its coefficient there, a constant. $\blacksquare$
+source:
+  path: library/sources/F.p084-087.symmetric.json
+  part: order.total.proof
+references:
+- arche.symm.order
+requires:
+- atom: fld.symm.lex-order
+  capability: apply
+  reason: Every step works with the first index at which two exponents differ.
+lean:
+  path: lean/Arche/Lessons/SymmetricLeading.lean
+  declaration: Arche.SymmetricLeading.lex_total
+  scope: |-
+    All four parts, for every n. Before is the relation ≺. The steps are irreflexive, transitive with the
+    minimum of the two indices, compare with the least index where the exponents differ, and largest by
+    induction on the finite set, followed by uniqueness. Step 5 is the companion theorem leading_exists, for
+    every nonzero polynomial over every commutative ring, with the case n = 0.
+steps:
+- id: irreflexive
+  output: No exponent precedes itself.
+- id: transitive
+  output: If a precedes b and b precedes c, then a precedes c, by the smaller of the two indices.
+- id: compare
+  output: Two different exponents are comparable, at the least index where they differ.
+- id: largest
+  output: Every nonempty finite set of exponents has exactly one largest element.
+  after:
+  - irreflexive
+  - transitive
+  - compare
+- id: polynomials
+  output: A nonzero polynomial has exactly one leading exponent. For n = 0 it is a nonzero constant.
+  after:
+  - largest

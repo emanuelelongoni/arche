@@ -1,0 +1,53 @@
+id: cat.square.opposite-laws.proof
+kind: proof
+cluster: cat-square
+status: draft
+body: |-
+  *Idea.* Every arrow of $C^{op}$ is $f^\star$ for an arrow $f$ of $C$. So an equation between arrows of $C^{op}$ can be read in $C$, where each composite appears in the opposite order. Read in this way, the category axioms for $C^{op}$ are again the category axioms for $C$.
+
+  *Step 1: the ends match.* Let $u = f^\star : X \to Y$ and $v = g^\star : Y \to Z$ be composable arrows of $C^{op}$. In $C$ this means $f : Y \to X$ and $g : Z \to Y$. The target of $g$ is $Y$, which is the source of $f$. So $f \circ g : Z \to X$ exists, and $v \circ u = g^\star \circ f^\star = (f \circ g)^\star$ goes from $X$ to $Z$. Since $1_A$ goes from $A$ to $A$ in $C$, exchanging its ends changes nothing, and $(1_A)^\star$ goes from $A$ to $A$ in $C^{op}$.
+
+  *Step 2: the two identity laws change places.* Let $u = f^\star : X \to Y$ be any arrow of $C^{op}$, so that $f : Y \to X$ in $C$. By the rule for composites,
+  $$u \circ (1_X)^\star = (1_X \circ f)^\star = f^\star = u, \qquad (1_Y)^\star \circ u = (f \circ 1_Y)^\star = f^\star = u.$$
+  An identity placed first in $C^{op}$ stands last in $C$, and the other way round. So each law for $C^{op}$ is the other law for $C$.
+
+  *Step 3: associativity read backwards.* This is the decisive step. Let $u$ and $v$ be as in step 1, and let $w = h^\star : Z \to W$ be a third arrow, so that $h : W \to Z$ in $C$. Apply the rule twice on each side:
+  $$w \circ (v \circ u) = h^\star \circ (f \circ g)^\star = \bigl((f \circ g) \circ h\bigr)^\star, \qquad (w \circ v) \circ u = (g \circ h)^\star \circ f^\star = \bigl(f \circ (g \circ h)\bigr)^\star.$$
+  The arrows under the two stars are equal, because composition in $C$ is associative. $\blacksquare$
+
+  *Where the hypotheses enter.* Step 1 uses that $C$ has identities and composites, with the stated sources and targets. It uses none of the laws. Step 2 uses the two identity laws of $C$, one for each law of $C^{op}$. Step 3 uses associativity in $C$ once. No arrow is inverted at any point. If $C$ has no objects, there is nothing to check.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: opposite-laws.proof
+references:
+- S.p075-078.order
+- S.p079-082.axioms
+- arche.square.opposite-laws
+requires:
+- atom: cat.square.opposite
+  capability: apply
+  reason: Rewrite each composite of starred arrows as the star of a composite in C.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use the identity laws and associativity of C in steps 2 and 3.
+proves: cat.square.opposite-laws
+steps:
+- id: ends
+  output: Composites and identities of the opposite category have the required sources and targets.
+- id: identities
+  output: Each identity law of the opposite category is the other identity law of C.
+  after:
+  - ends
+- id: associativity
+  output: The two bracketings are the stars of (f ∘ g) ∘ h and f ∘ (g ∘ h), which are equal in C.
+  after:
+  - ends
+lean:
+  path: lean/Arche/Lessons/Category/OppositeLaws.lean
+  declaration: Arche.Lessons.Category.OppositeLaws.oppositeLaws
+  scope: For any category structure on a family of arrows, with objects and arrows in arbitrary universes.
+    The theorem covers both meanings of the star, arrows with their ends exchanged and marked copies, and
+    gives the stated identities and composites, both identity laws and associativity. Part 1, the ends, is
+    carried by the types of oppId and oppComp. oppIdentities is step 2 and uses the two identity laws of C
+    in exchanged places. oppAssoc is step 3 and uses associativity of C once. Composition is written in
+    diagram order.

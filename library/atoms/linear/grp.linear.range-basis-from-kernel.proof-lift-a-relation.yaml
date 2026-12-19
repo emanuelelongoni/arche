@@ -1,0 +1,72 @@
+id: grp.linear.range-basis-from-kernel.proof-lift-a-relation
+kind: proof
+cluster: linear
+status: draft
+body: |-
+  *Idea.* $T$ erases exactly the span of $B_0$. Erasing it costs nothing when we span the image. And a relation among the images, carried back to $V$, says that a combination of added vectors lies in the span of $B_0$, which the independence of $B$ forbids unless every coefficient is zero.
+
+  *Step 1: every image comes from the added vectors.* Let $v \in V$. Since $B$ spans $V$ and $B = B_0 \cup A$, collecting the terms of a combination of vectors of $B$ gives $v = n + u$ with $n \in \operatorname{span}(B_0)$ and $u \in \operatorname{span}(A)$. As $\operatorname{span}(B_0) = \ker T$, we get $T(v) = T(n) + T(u) = T(u)$.
+
+  *Step 2: $T(A)$ spans $\operatorname{im} T$.* Write the $u$ of step 1 as $c_1 a_1 + \cdots + c_r a_r$ with $a_i \in A$. By linearity $T(v) = T(u) = c_1 T(a_1) + \cdots + c_r T(a_r)$, so $\operatorname{im} T \subseteq \operatorname{span}(T(A))$. Conversely $T(A) \subseteq \operatorname{im} T$, and $\operatorname{im} T$ is a subspace.
+
+  *Step 3: a relation among the images has only zero coefficients.* This is the decisive step. Let $a_1, \dots, a_r$ be distinct vectors of $A$ with $c_1 T(a_1) + \cdots + c_r T(a_r) = 0$. Put $x = c_1 a_1 + \cdots + c_r a_r$. By linearity $T(x) = 0$, so $x \in \ker T = \operatorname{span}(B_0)$. Hence $x = d_1 b_1 + \cdots + d_s b_s$ with distinct $b_j \in B_0$, and
+  $$c_1 a_1 + \cdots + c_r a_r - d_1 b_1 - \cdots - d_s b_s = 0 .$$
+  No $a_i$ equals a $b_j$, because $A$ and $B_0$ are disjoint. So this is a relation among distinct vectors of $B$, and independence of $B$ gives $c_1 = \cdots = c_r = 0$.
+
+  *Step 4: distinct added vectors have distinct images.* If $a \ne a'$ in $A$ had $T(a) = T(a')$, then $1 \cdot T(a) + (-1) \cdot T(a') = 0$ would be a relation as in step 3 with a coefficient $1 \ne 0$. So $T$ is injective on $A$. Distinct members of $T(A)$ are therefore images of distinct vectors of $A$, and step 3 says that $T(A)$ is linearly independent. With step 2, $T(A)$ is a basis of $\operatorname{im} T$.
+
+  *Step 5: the ordered form.* Take $B = \lbrace u_1, \dots, u_m \rbrace$ and $B_0 = \lbrace u_{k+1}, \dots, u_m \rbrace$. The members of an ordered basis are distinct, so $A = \lbrace u_1, \dots, u_k \rbrace$. By step 4 the vectors $T(u_1), \dots, T(u_k)$ are distinct and form the basis $T(A)$.
+
+  *Step 6: the two extremes.* If $\ker T = 0$, every member of $B_0$ is $0$, and an independent set does not contain $0$, so $B_0 = \emptyset$. If $T = 0$ and $a \in A$, then $T(a) = 0$ would be a member of the independent set $T(A)$. So $A = \emptyset$. $\blacksquare$
+
+  *Where the hypotheses enter.* Steps 1 and 3 use the two inclusions of $\operatorname{span}(B_0) = \ker T$: vectors of $\operatorname{span}(B_0)$ are erased, and nothing else is. Spanning by $B$ is used in step 1 and independence of $B$ in step 3. No step counts, so the dimensions may be infinite.
+source:
+  path: library/sources/L.p125-128.kernel-basis.json
+  part: basis.proof
+proves: grp.linear.range-basis-from-kernel
+references:
+- L.p125-128.kernel-basis
+- arche.linear.range-basis
+requires:
+- atom: grp.linear.vector-space-basis
+  capability: apply
+  reason: B spans V and is independent, and the conclusion needs both properties for T(A).
+- atom: grp.linear.linear-span
+  capability: apply
+  reason: Split a combination of vectors of B into a part from B₀ and a part from A, and write a kernel vector as a combination of B₀.
+- atom: grp.linear.linear-independence
+  capability: apply
+  reason: Make all coefficients zero in a relation among distinct vectors of B.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Move T through a finite combination, in both directions.
+steps:
+- id: split
+  output: Every v in V is n + u with n in span(B₀) = ker T and u in span(A), so T(v) = T(u).
+- id: spans
+  output: T(A) spans im T.
+  after:
+  - split
+- id: independent
+  output: If distinct a₁, …, aᵣ in A satisfy c₁T(a₁) + ⋯ + cᵣT(aᵣ) = 0, then every cᵢ is 0.
+- id: injective
+  output: T is injective on A, so T(A) is linearly independent and is a basis of im T.
+  after:
+  - spans
+  - independent
+- id: ordered
+  output: For an ordered basis of V that ends with an ordered basis of ker T, the images of the earlier vectors form an ordered basis of im T.
+  after:
+  - injective
+- id: extremes
+  output: ker T = 0 gives B₀ = ∅ and A = B. T = 0 gives A = ∅.
+  after:
+  - injective
+lean:
+  path: lean/Arche/Lessons/Linear/RankNullity.lean
+  declaration: Arche.Lessons.Linear.RankNullity.range_basis
+  scope: All clauses of the statement over any field, with independent universes and no finiteness hypothesis.
+    A basis is a set that is independent and spans the subspace (IsBasisOf). The lemmas split, spans, independent
+    and injective are steps 1 to 3 and the first half of step 4. Inside range_basis, the have basis completes
+    step 4, ordered is step 5 and extremes is step 6. The ordered form is stated for a joint family indexed by
+    Fin k and Fin r, with r = m - k.

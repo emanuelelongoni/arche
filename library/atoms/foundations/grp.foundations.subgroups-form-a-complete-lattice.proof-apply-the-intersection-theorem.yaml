@@ -7,7 +7,17 @@ body: |-
 
   *Idea.* $\operatorname{Sub}(G)$ is a family of subsets of $G$ closed under intersections, so the general theorem gives meets and joins at once; the join it gives is, by definition, the generated subgroup.
 
-  The family $\operatorname{Sub}(G)$ is closed under intersections: an intersection of a non-empty family of subgroups is a subgroup ([[grp.foundations.intersection-of-subgroups]]), and the intersection of the empty family is $G$, a subgroup. By [[grp.foundations.intersection-closed-family-is-complete-lattice]], $\operatorname{Sub}(G)$ is a complete lattice; the meet of a family is its intersection, which is part 1; and the join of $(H_i)$ is the intersection of all subgroups that contain $\bigcup_i H_i$. By part 1 of [[grp.foundations.generated-subgroup]] that intersection is $\langle \bigcup_i H_i \rangle$, which is $\bigvee_i H_i$ as defined in [[grp.foundations.join-of-subgroups]]. The description by products is [[grp.foundations.join-is-products-from-the-union]]. For part 3, $G$ is the greatest element by the general theorem, and the least element $\bigcap \operatorname{Sub}(G)$ contains $e$ and lies inside the subgroup $\lbrace e \rbrace$, so it is $\lbrace e \rbrace$. $\blacksquare$
+  *Step 1: closure.* An intersection of subgroups is a subgroup, and the intersection of the empty family is $G$ ([[grp.foundations.intersection-of-subgroups]]). So $\operatorname{Sub}(G)$ is closed under intersections, and by [[grp.foundations.intersection-closed-family-is-complete-lattice]], with $X = G$, it is a complete lattice. Apply that theorem to the subfamily $\mathcal{F} = \lbrace H_i : i \in I \rbrace$.
+
+  *Step 2: the meet.* The meet of $\mathcal{F}$ is $\bigcap \mathcal{F} = \bigcap_i H_i$. It lies in each $H_i$, and a subgroup that lies in each $H_i$ lies in it. This is part 1. For the empty family it is $G$.
+
+  *Step 3: the join.* The join of $\mathcal{F}$ is the intersection $J$ of all subgroups of $G$ that contain $\bigcup_i H_i$, which are the subgroups that contain every $H_i$. It contains each $H_i$, and it lies in each subgroup that contains them all. By part 1 of [[grp.foundations.generated-subgroup]], $J = \langle \bigcup_i H_i \rangle$, which is $\bigvee_i H_i$ as defined in [[grp.foundations.join-of-subgroups]]. The description by products is [[grp.foundations.join-is-products-from-the-union]]. This is part 2. For the empty family every subgroup is an upper bound, so $J = \bigcap \operatorname{Sub}(G)$, which step 4 computes.
+
+  *Step 4: greatest and least.* $G$ is the greatest element by the general theorem. The least element is $\bigcap \operatorname{Sub}(G)$. It contains $e$, since every subgroup does, and it lies inside $\lbrace e \rbrace$, which is a subgroup because $e e^{-1} = e$ ([[grp.foundations.subgroup-tests]]), so it is $\lbrace e \rbrace$. This is part 3, and it shows that the join of the empty family is $\lbrace e \rbrace$.
+
+  *Step 5: two subgroups.* For the family $H, K$, steps 2 and 3 read $H \wedge K = H \cap K$ and $H \vee K = \langle H \cup K \rangle$. If $H \vee K = H \cup K$, then $H \cup K$ is a subgroup, so $H \subseteq K$ or $K \subseteq H$ by [[grp.foundations.union-of-two-subgroups]]. $\blacksquare$
+
+  *Where the group enters.* Only step 1, the identification of the least element, the description by products and the last sentence of step 5 use that the members are subgroups. Both universal properties come from inclusion and closure under intersections.
 source:
   path: lessons/groups/foundations/09-subgroup-lattice.md
   first: 305
@@ -33,6 +43,8 @@ references:
 - grp.foundations.intersection-of-subgroups
 - grp.foundations.join-is-products-from-the-union
 - grp.foundations.join-of-subgroups
+- grp.foundations.subgroup-tests
+- grp.foundations.union-of-two-subgroups
 annotations:
   uses_note:
   - '[[grp.foundations.intersection-of-subgroups]], [[grp.foundations.intersection-closed-family-is-complete-lattice]],
@@ -53,3 +65,49 @@ requires:
 - atom: grp.foundations.join-is-products-from-the-union
   capability: apply
   reason: Identify that join with the set of finite products from the union.
+- atom: grp.foundations.join-of-subgroups
+  capability: recognise
+  reason: Step 3 identifies the least upper bound with the join as defined there, the subgroup generated
+    by the union.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Step 4 uses that every subgroup contains the identity and that the identity alone forms a subgroup.
+- atom: grp.foundations.union-of-two-subgroups
+  capability: apply
+  reason: Step 5 uses that a union of two subgroups is a subgroup only when one contains the other.
+steps:
+- id: closure
+  output: Sub(G) is closed under intersections, the empty one included, so the general theorem applies.
+- id: meet
+  output: The intersection of the family is its greatest lower bound in Sub(G). For the empty family it is G.
+  after:
+  - closure
+- id: join
+  output: The intersection of all subgroups containing every member is the least upper bound in Sub(G). It
+    is the subgroup generated by the union, and the set of products from the union.
+  after:
+  - closure
+- id: extremes
+  output: The greatest element is G and the least is {e}, which is also the join of the empty family.
+  after:
+  - closure
+  - join
+- id: pairs
+  output: For two subgroups the meet is their intersection and the join is generated by their union. If the
+    join equals the union, one subgroup contains the other.
+  after:
+  - meet
+  - join
+lean:
+  path: lean/Arche/Lessons/Foundations/SubgroupMeets.lean
+  declaration: Arche.Lessons.Foundations.SubgroupMeets.subgroup_lattice
+  scope: The whole theorem for every group and every indexed family, with the group and the index type in
+    any two universes. Step 1 is closure_step. Steps 2 and 3 are the lemma indexed, which applies intersection_family
+    to the family of subgroups, and the two universal properties are proved there without Mathlib's lattice
+    structure on subgroups. The join is given
+    as the intersection of the subgroups containing every member, as the generated subgroup and as the set
+    of products. The last comes from the certificate of grp.foundations.join-is-products-from-the-union, which
+    speaks of Mathlib's join, and Subgroup.iSup_eq_closure identifies that join with the generated subgroup. The
+    clauses
+    on the whole group and on the identity subgroup are step 4 and include the meet and the join of the empty
+    family. The clause on two subgroups is step 5.

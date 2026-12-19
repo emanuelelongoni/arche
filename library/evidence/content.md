@@ -49,7 +49,7 @@ new. Roman’s nearby line at 158 / 148, y 328.8 has different coefficients.
 | [Unique factorisation](../sources/R.p119-122.factorisations.json) · 120 / 110, 276.0 and 122 / 112, 551.3 | Read uniqueness for nonzero nonunits up to order and associates. Use Theorem 5.6 (1) to (3) for the coincidence of prime and irreducible. |
 | [Coefficients](../sources/R.p151-154.polynomials.json) · 151 / 141, 549.3 through 152 / 142 | Degree on nonzero polynomials, degree addition at 162.7, units at 240.5 and induced maps at 283.2. Use “reduction” for the coefficient map to residues. Quote Theorem 6.2 (1)–(2) at 581.8. |
 | [Content](../sources/R.p151-154.polynomials.json) · 153 / 143, 276.5 | Select the positive integer gcd. The general definition allows associates. |
-| [Primitive products](../sources/R.p155-158.gauss.json) · 156 / 146, 608.7 through 157 / 147, 74.2 | Theorem 6.8, final assertion and first part of the proof. Keep only the integer specialisation. |
+| [Primitive products](../sources/R.p155-158.gauss.json) · 156 / 146, 608.7 through 157 / 147, 74.2 | Theorem 6.8, final assertion and first part of the proof. The integer case is [drafted](../atoms/ring-content/ring.content.gauss.yaml) for the lesson. The case of an arbitrary unique factorisation domain is drafted in [`ring.content.gauss-ufd`](../atoms/ring-content/ring.content.gauss-ufd.yaml) (#316), with `gauss_ufd` in [PrimitiveProducts](../../lean/Arche/Lessons/Rings/PrimitiveProducts.lean). |
 | [Comparison](../sources/R.p155-158.gauss.json) · 158 / 148, 649.9 through 159 / 149 | Theorem 6.13, second equivalence, used under primitivity. Ordinary irreducibility over the integers distinguishes a nonunit constant from a unit. |
 
 ### Two supplied answers to keep separate
@@ -167,15 +167,15 @@ where necessary and retain the backlink.
 | Block | Open demands |
 | --- | --- |
 | R.p119-122 | Survey the forms of uniqueness, zero exponents, the quadratic example and Theorems 5.3–5.6. Compare the proof left for 5.4 with R.x5.4. |
-| R.p123-126 | Chains in principal ideal domains, their unique factorisation, Euclidean norms and quadratic examples. |
-| R.p127-130 | Norm changes, principal ideals, universal side divisors and examples. |
+| R.p123-126 | Chains in principal ideal domains, their unique factorisation, changes of norm and quadratic examples. The definition of a Euclidean norm and pair is drafted in `ring.euclid.norm` (#315). |
+| R.p127-130 | Norm changes, the Euclidean algorithm, universal side divisors and examples. Theorem 5.14, that an element of least norm generates the ideal, is drafted in `ring.euclid.generator` (#315). |
 | R.p131-134 | Check the uniqueness criteria for quotients and remainders and their hypotheses. |
 | R.p135-138 | Separate principal ideals from Euclidean division and follow the almost Euclidean argument. |
 | R.p139-142 | Finish the preceding comparison, then check Gaussian primes, Wilson’s theorem and sums of squares. |
 | R.p143-146 | Theorem 5.44 and R.x5.1–13. Check the transition from ordinary primes to Gaussian factors. |
 | R.p147-150 | R.x5.14–17, including the competing norm conventions. Track the definitions and plan of chapter 6. |
 | R.p151-154 | Complete the degree and unit proofs and induced maps. Reconcile all five inheritance questions and start fractional content and exponent arithmetic. |
-| R.p155-158 | Finish the fractional conventions, 6.7 and the full 6.8. Supply the content shifting argument and both readings of 6.11. Distinguish degreewise reducibility and finish 6.13 on PDF 159. |
+| R.p155-158 | Finish the fractional conventions and 6.7. Of 6.8, the assertion that a product of primitive polynomials is primitive is drafted over any unique factorisation domain in [`ring.content.gauss-ufd`](../atoms/ring-content/ring.content.gauss-ufd.yaml) (#316). The formula c(fg) = c(f)c(g) over the field of fractions remains. Supply the content shifting argument and both readings of 6.11. Distinguish degreewise reducibility and finish 6.13 on PDF 159. |
 | R.p159-162 | Return to 6.13. Prove inheritance in 6.14, restricted division, root bounds, group applications and equality as functions. |
 | R.p163-166 | Gcd under field extension, coprime polynomials and the construction of a root by quotient. |
 | R.p167-170 | Splitting fields and examples, including 6.35. Check multiplicities and the derivative. |

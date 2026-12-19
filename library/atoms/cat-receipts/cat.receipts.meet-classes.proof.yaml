@@ -1,0 +1,72 @@
+id: cat.receipts.meet-classes.proof
+kind: proof
+cluster: cat-receipts
+status: draft
+body: |-
+  *Idea.* Enlarging $r$ and $s$ turns the pullback square of the old pair into a commuting square on the new corner, and the new pullback receives it. So intersection is monotone in both arguments at once. Equivalent representatives are related by $\le$ in both directions, and monotonicity used twice shows that the choice does not matter.
+
+  *Step 1: the order on classes.* Let $a \equiv a'$ and $b \equiv b'$. If $a \le b$, then $a' \le a \le b \le b'$. Composing the three factors gives $a' \le b'$. By symmetry $a \le b$ if and only if $a' \le b'$. So $[a] \le [b]$ may be tested on any representatives. If $[a] \le [b]$ and $[b] \le [a]$, then $a$ and $b$ factor through each other. This is the definition of $a \equiv b$, so $[a] = [b]$.
+
+  *Step 2: intersection is monotone.* This is the decisive step. Let $r = r' \circ h$ and $s = s' \circ k$. Then
+  $$r' \circ (h \circ p) = r \circ p = s \circ q = s' \circ (k \circ q),$$
+  so $(h \circ p, k \circ q)$ is a commuting square on the corner $(r', s')$. Its pullback gives $u : P \to P'$ with $p' \circ u = h \circ p$. Hence
+  $$m' \circ u = r' \circ p' \circ u = r' \circ h \circ p = r \circ p = m,$$
+  and so $m \le m'$. This is part 1.
+
+  *Step 3: the choice does not matter.* Let $r \equiv r'$ and $s \equiv s'$. Step 2 gives $m \le m'$. Step 2 with the two pairs exchanged gives $m' \le m$. So $m \equiv m'$, which is $[m] = [m']$. If $r = r'$ and $s = s'$, the hypotheses hold because every monic factors through itself by an identity, and this compares two pullbacks of one pair. This is part 2.
+
+  *Step 4: the class is the meet.* By cat.receipts.meet, $m \le r$ and $m \le s$, so $[m] \le [r]$ and $[m] \le [s]$. Let $\gamma$ be a class with $\gamma \le [r]$ and $\gamma \le [s]$, and choose a monic $t$ in $\gamma$. By step 1, $t \le r$ and $t \le s$. Then $t \le m$ by the same result, so $\gamma \le [m]$. This is part 3.
+
+  *Step 5: the operation.* Assume that every pair of monics into $X$ has a pullback. Given classes $\alpha$ and $\beta$, call a class $\gamma$ a *value* at $(\alpha, \beta)$ if there are $r$ in $\alpha$, $s$ in $\beta$ and a pullback of $(r, s)$ with $\gamma = [r \circ p]$. A value exists, because $\alpha$ and $\beta$ have representatives and that pair has a pullback. Two values are equal by step 3, because their representatives are equivalent. Let $\alpha \wedge \beta$ be the only value. By construction $[r] \wedge [s] = [r \circ p]$ for every pair and every pullback of it, and by step 4 it is the greatest lower bound. An operation with the stated property must send $(\alpha, \beta)$ to a value, so it is this one. This is part 4. $\blacksquare$
+
+  *Where the hypotheses enter.* Step 2 uses the first pullback only as a commuting square, and from the second it uses only the existence of a mediating arrow. Step 3 uses existence for both. Monicity is needed to have classes at all, and it enters through cat.receipts.meet. Parts 1 to 3 concern two given pullbacks and do not assume any others. Only part 4 asks for pullbacks of all pairs, and only for monics into this one object $X$.
+source:
+  path: library/sources/S.p220-223.meet.json
+  part: meet-classes.proof
+references:
+- S.p220-223.challenge
+- S.p220-223.well-defined
+- arche.receipts.meet-classes
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compose factors, regroup composites, and use identities for reflexivity.
+- atom: cat.receipts.sub
+  capability: apply
+  reason: Equality of classes is factorisation in both directions.
+- atom: cat.pullback.corner
+  capability: apply
+  reason: The second pullback supplies the mediating arrow in step 2.
+- atom: cat.receipts.meet
+  capability: apply
+  reason: Each diagonal is monic, is below both arrows, and is above every monic below both. Step 4 moves
+    this to classes.
+proves: cat.receipts.meet-classes
+steps:
+- id: order
+  output: Factorisation between classes may be tested on any representatives, and factorisation in both directions
+    is equality of classes.
+- id: monotone
+  output: If r ≤ r′ and s ≤ s′, the mediating arrow into the second pullback gives m ≤ m′.
+- id: independent
+  output: Equivalent pairs have equivalent diagonals.
+  after:
+  - monotone
+- id: meet
+  output: The class of the diagonal is the greatest lower bound of the two classes.
+  after:
+  - order
+- id: operation
+  output: When all pairs of monics into X have pullbacks, the classes of diagonals define a unique operation,
+    and its values are meets.
+  after:
+  - independent
+  - meet
+lean:
+  path: lean/Arche/Lessons/Category/SubobjectMeets.lean
+  declaration: Arche.Lessons.Category.SubobjectMeets.meet_classes
+  scope: All four parts, for any object of any category, with two pullbacks of the same pair as a separate
+    conjunct. Sub is the quotient of the monics into X by factorisation in both directions. le_congr, cls_le
+    and cls_antisymm are step 1, monotone is step 2, independent is step 3 and cls_meet is step 4, which uses the certificate
+    of cat.receipts.meet. value_exists, value_unique and operation_value are step 5. The existence of pullbacks
+    for all pairs of monics into X is assumed only for the operation. Choosing the unique value uses Classical.choice.

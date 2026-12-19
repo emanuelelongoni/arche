@@ -1,0 +1,58 @@
+id: cat.receipts.detect-assumptions
+kind: explanation
+cluster: cat-receipts
+status: draft
+body: |-
+  Smith lists ten axioms for sets and functions, presented as the objects and arrows of a category. Axiom (1) is the category laws, (2) gives a terminal object $1$, and (3) says that arrows which agree on all global elements are equal. The others give an object without global elements (4), binary products (5), exponentials (6), pullbacks along global elements (7), a subobject classifier (8), a natural numbers object (9) and, as an option, a section for every epic arrow (10). The last is the choice principle. In Smith's account, the first nine describe a well-pointed topos with a natural numbers object, which he calls a classical arena, and ETCS is the theory of a classical arena with choice.
+
+  *What is used.* By cat.receipts.detect, axiom (3) says exactly that $1$ is a separator. To pass from agreement on global elements to equality one needs this property of $1$ and nothing else on the list. The proof forms the composites $f \circ x$ and $g \circ x$ and uses the separator property once. No product, exponential, pullback, classifier, natural numbers object or section occurs in it.
+
+  *The logic is classical.* The definition of a separator asks for an actual global element at which two distinct arrows differ. Axiom (3), read as a contrapositive, only says that distinct arrows cannot agree on every global element. The passage between the two uses excluded middle, as steps 1 and 2 of the proof point out. This is an assumption about the logic in which we reason about the category. It is not axiom (10), which asks for arrows inside the category.
+
+  *Non-degeneracy is not used either.* Smith's definition of a well-pointed topos asks for it as well. In a degenerate category any two parallel arrows are equal, so every object is a separator and axiom (3) holds for a trivial reason. Non-degeneracy excludes this case. It does not help to detect equality.
+
+  *The other axioms do not replace it.* They can all hold, choice included, while axiom (3) fails. The category of pairs of sets in cat.receipts.rest.witness is an example. It even has a pullback for every pair of arrows with a common target, which is more than axiom (7) asks for. So axiom (3) is a separate assumption and not a consequence of choice and the remaining structure.
+
+  *It does not give choice.* In a category with a terminal object, a separating terminal object does not provide sections of epic arrows, even if the category is not degenerate. The example in cat.receipts.split.witness is an order with two members. It is not offered as a model of axioms (4) to (9), so it leaves open whether axioms (1) to (9) together imply (10).
+source:
+  path: library/sources/S.p104-107.separator.json
+  part: detect-assumptions
+references:
+- S.p104-107.topos
+- S.p104-107.axioms
+- S.p104-107.optional
+- S.p104-107.etcs
+- arche.receipts.detect
+requires:
+- atom: cat.receipts.detect.proof
+  capability: read
+  reason: The account follows what each step of that proof uses.
+- atom: cat.receipts.arena
+  capability: read
+  reason: It names the structure described by the first nine axioms.
+- atom: cat.receipts.etcs
+  capability: read
+  reason: It records Smith's description of ETCS as an arena with choice.
+- atom: cat.receipts.degenerate
+  capability: read
+  reason: Compare the clause of non-degeneracy with the condition on arrows.
+- atom: cat.receipts.choice
+  capability: read
+  reason: Axiom (10) is the splitting principle stated there.
+- atom: cat.receipts.rest.witness
+  capability: read
+  reason: It satisfies every axiom on the list except (3), and a stronger form of (7).
+- atom: cat.receipts.split.witness
+  capability: read
+  reason: It has a separating terminal object and an epic arrow without a section.
+lean:
+  path: lean/Arche/Lessons/Category/SeparatingTerminal.lean
+  declaration: Arche.Lessons.Category.SeparatingTerminal.degenerate_detects
+  scope: The paragraph on non-degeneracy only. In a degenerate category parallel arrows are equal,
+    every object is a separator, and agreement after the arrows out of any object implies equality.
+    The statements on what is used, and on independence, are certified in cat.receipts.detect.proof
+    and the two witnesses.
+relations:
+- relation: illuminates
+  target: cat.receipts.arena
+  reason: It isolates the one axiom of a classical arena that turns agreement on global elements into equality.

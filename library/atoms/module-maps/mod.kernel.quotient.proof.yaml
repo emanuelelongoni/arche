@@ -1,0 +1,74 @@
+id: mod.kernel.quotient.proof
+kind: proof
+cluster: module-maps
+status: draft
+proves: mod.kernel.quotient
+body: |-
+  *Idea.* Every class is $\pi(m)$ for some $m$, so linearity of $\pi$ leaves only one possible rule. The rule does not depend on the chosen $m$ because $N$ is closed under scalars.
+
+  *Step 1: the rule is forced.* Suppose an action makes $\pi$ linear. Then $r(m + N) = r\,\pi(m) = \pi(rm) = rm + N$. Every element of $M/N$ has the form $m + N$, so there is at most one such action.
+
+  *Step 2: the rule is well defined.* This is the decisive step. Let $m + N = m' + N$. Then $m' - m \in N$. Since $N$ is closed under scalars,
+  $$rm' - rm = r(m' - m) \in N ,$$
+  so $rm + N = rm' + N$. The equality holds because $x \mapsto rx$ preserves sums, and therefore also negatives. The class $rm + N$ therefore depends only on $r$ and on the class $m + N$.
+
+  *Step 3: the laws of a module.* Each law holds in $M$, and each side is computed on representatives. For $r, s \in R$ and $m, m' \in M$,
+  $$\begin{aligned}
+  r\bigl((m + N) + (m' + N)\bigr) &= r(m + m') + N = (rm + rm') + N = r(m + N) + r(m' + N), \\
+  (r + s)(m + N) &= (rm + sm) + N = r(m + N) + s(m + N), \\
+  (rs)(m + N) &= r(sm) + N = r\bigl(s(m + N)\bigr), \\
+  1(m + N) &= 1m + N = m + N .
+  \end{aligned}$$
+
+  *Step 4: the projection is linear.* It preserves sums by the definition of addition in $M/N$, and $\pi(rm) = rm + N = r\,\pi(m)$ by the definition of the action.
+
+  *Step 5: the extreme cases.* The projection is always onto. If $N = \lbrace 0 \rbrace$ and $\pi(m) = \pi(m')$, then $m' - m = 0$, so $\pi$ is also injective. If $N = M$, then $m' - m \in N$ for all $m, m' \in M$, so all classes are equal. $\blacksquare$
+
+  *Where the hypotheses enter.* Step 2 is the only place where closure of $N$ under scalars is used. Scalars stay on the left throughout and are never exchanged, so $R$ need not be commutative.
+source:
+  path: library/sources/A.p194-197.complex.json
+  part: quotient.proof
+references:
+- A.p182-185.quotient
+requires:
+- atom: mod.balance.linear
+  capability: apply
+  reason: Use closure of N under scalars in step 2 and the laws of the module M in steps 2 and 3.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Add classes by adding representatives, and test equality of classes by a difference in N.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Multiplication by r preserves sums on (M, +), so it preserves negatives and differences in step 2.
+- atom: cat.quotients.bijection
+  capability: apply
+  reason: Check injectivity and surjectivity of the projection for N = 0 in step 5.
+techniques:
+- atom: tech.check-well-definedness
+  citation: Step 2 shows that the class of rm does not depend on the representative m.
+steps:
+- id: forced
+  output: An action that makes the projection linear must send r and m + N to rm + N.
+- id: well-defined
+  output: If m + N = m' + N, then rm + N = rm' + N.
+  technique: tech.check-well-definedness
+- id: laws
+  output: The four laws of a left module hold for classes.
+  after:
+  - well-defined
+- id: projection
+  output: The projection preserves sums and left multiples by scalars.
+  after:
+  - well-defined
+- id: extremes
+  output: The projection is bijective for N = 0, and the quotient has one element for N = M.
+lean:
+  path: lean/Arche/Lessons/Modules/KernelFactor.lean
+  declaration: Arche.Lessons.Modules.KernelFactor.quotient_module
+  scope: >-
+    Every ring with 1, every left module M and every submodule N, with independent universes. The quotient is the
+    additive group of classes modulo N, which carries no scalar action beforehand. Existence and uniqueness of a map
+    satisfying the four laws of a left module and r(m + N) = rm + N, the additivity of the projection, its bijectivity
+    for N = 0, and a quotient with at most one element for N = M (it always contains the class of 0). Step 1 is forced,
+    step 2 is well_defined with action and action_mk, step 3 is action_laws, and steps 4 and 5 are the haves step4 and
+    step5. The theorem mathlib_action says that the scalar action of Mathlib on M ⧸ N is this one.

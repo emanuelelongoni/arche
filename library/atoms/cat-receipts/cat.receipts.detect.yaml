@@ -1,0 +1,28 @@
+id: cat.receipts.detect
+kind: statement
+cluster: cat-receipts
+status: draft
+body: |-
+  Let $\mathcal{C}$ be a category with a terminal object $1$. The following two conditions are equivalent.
+
+  1. The object $1$ is a separator.
+  2. *Global elements detect equality.* For all objects $X$, $Y$ and all arrows $f, g : X \to Y$, if $f \circ x = g \circ x$ for every global element $x : 1 \to X$, then $f = g$.
+
+  If they hold and $X$ is an object without global elements, then for each $Y$ there is at most one arrow $X \to Y$.
+source:
+  path: library/sources/S.p104-107.separator.json
+  part: detect
+references:
+- S.p104-107.well-pointed
+- S.p104-107.topos
+requires:
+- atom: cat.receipts.separator
+  capability: read
+  reason: Condition 1 and the term global element are defined there.
+- atom: cat.products.arrows
+  capability: read
+  reason: Condition 2 compares composites of parallel arrows.
+relations:
+- relation: illuminates
+  target: cat.receipts.points
+  reason: Condition 2 is the test on arrows in that definition. Here it is matched with the definition of a separator in any category with a terminal object.

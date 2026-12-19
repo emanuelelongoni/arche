@@ -1,0 +1,26 @@
+id: x.ring.witt.centraliser-facts.division.solution
+kind: solution
+cluster: wedderburn
+status: draft
+body: |-
+  By the first part $Z(x)$ is a subring of $R$. Let $y \in Z(x)$ be nonzero and let $u$ be its two-sided inverse in $R$. Multiply $xy = yx$ by $u$ on the left and on the right. Since $yu = 1$ and $uy = 1$, this gives $ux = xu$, so $u \in Z(x)$. Thus every nonzero element of $Z(x)$ has its two-sided inverse inside $Z(x)$, which is the condition for a division ring. If $0 \ne 1$ in $R$, the same holds in $Z(x)$, which has the same $0$ and $1$. The steps are explained in [[ring.witt.centraliser-division.proof]].
+source:
+  path: library/sources/A.xIII.2.10.json
+  part: division-solution
+solves: x.ring.witt.centraliser-facts.division
+lean:
+  path: lean/Arche/Lessons/Rings/Centralisers.lean
+  declaration: Arche.Witt.divisionRingCentraliser
+  scope: >-
+    The exact request, for every x in a ring in which each nonzero element is a two-sided unit. The have
+    subring is the first part, which supplies the centraliser as a subring. Then
+    Arche.Witt.centraliserDivision gives the rest. Its have inverse_commutes is the multiplication on
+    both sides, through Arche.Witt.centraliserInverse, inverse_inside gives the two-sided inverse inside
+    the centraliser, and distinct is the last remark, on 0 ≠ 1.
+references:
+- arche.witt.centraliser-solution
+- ring.witt.centraliser-division.proof
+requires:
+- atom: ring.witt.centraliser-division.proof
+  capability: apply
+  reason: Follow its four steps in order for the division ring of the exercise.

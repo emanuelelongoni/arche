@@ -1,0 +1,54 @@
+id: x.cat.order.poset-limit
+kind: problem
+cluster: cat-order
+status: draft
+body: |-
+  Let $P$ be a poset, that is, a set with a reflexive, transitive and antisymmetric relation $\le$. Read it as a category: there is one arrow $x \to y$ when $x \le y$, and no arrow otherwise. By antisymmetry, isomorphic elements of $P$ are equal ([[cat.order.antisymmetry]]). A category with at most one arrow between any two objects need not have this property, and the exercise is not about every such category. Let $D$ be a small category with at least one object, and let $F : D \to P$ be a functor, that is, a nonempty diagram in $P$. Let
+  $$S = \lbrace F(i) : i \text{ an object of } D \rbrace \subseteq P$$
+  be the set of its values.
+
+  A *cone* from $b \in P$ to $F$ is a family of arrows $\beta_i : b \to F(i)$, one for each object $i$ of $D$, with $F(\varphi) \circ \beta_i = \beta_j$ for every arrow $\varphi : i \to j$ of $D$. A *cocone* from $F$ to $c \in P$ is a family of arrows $\gamma_i : F(i) \to c$ with $\gamma_j \circ F(\varphi) = \gamma_i$ for every such $\varphi$.
+
+  - A cone $\lambda$ from $l$ is a *limit* of $F$, with vertex $l$, if for every $b$ and every cone $\beta$ from $b$ there is exactly one arrow $h : b \to l$ with $\lambda_i \circ h = \beta_i$ for all $i$.
+  - A cocone $\varepsilon$ to $u$ is a *colimit* of $F$, with vertex $u$, if for every $c$ and every cocone $\gamma$ to $c$ there is exactly one arrow $h : u \to c$ with $h \circ \varepsilon_i = \gamma_i$ for all $i$.
+
+  Suppose that $F$ has a limit. Which element of $P$ is its vertex? Suppose that $F$ has a colimit. Which element is its vertex? Explicitly, prove the following.
+
+  1. There is a cone from $b$ to $F$ if and only if $b$ is a lower bound of $S$, and then there is only one. There is a cocone from $F$ to $c$ if and only if $c$ is an upper bound of $S$, and then there is only one.
+  2. An element $l$ is the vertex of a limit of $F$ if and only if $l$ is a greatest lower bound of $S$. At most one element is such a vertex. So if $F$ has a limit, its vertex is $\inf S$.
+  3. An element $u$ is the vertex of a colimit of $F$ if and only if $u$ is a least upper bound of $S$. At most one element is such a vertex. So if $F$ has a colimit, its vertex is $\sup S$.
+source:
+  path: library/sources/B.x4.6.json
+  part: limit
+task:
+  level: 1
+  marking: judged
+  form: prove
+references:
+- B.x4.6
+- B.x4.6.category
+- B.x4.6.cone
+- B.x4.6.limit
+- B.x4.6.colimit
+- cat.order.antisymmetry
+requires:
+- atom: cat.polarity.thin
+  capability: read
+  reason: The poset P is used as the category with one arrow for each true comparison.
+- atom: cat.forget.functor
+  capability: read
+  reason: The diagram F is a functor, so it sends each arrow i → j of D to an arrow F(i) → F(j).
+- atom: cat.products.arrows
+  capability: read
+  reason: The equations for cones, cocones and the arrow h compare composites of arrows.
+- atom: grp.order.supremum
+  capability: read
+  reason: The answers are stated with lower and upper bounds, infimum and supremum of a subset of a poset.
+relations:
+- relation: specialises
+  target: cat.pullback.cone
+  reason: The same cones and limiting cones, here in a category with at most one arrow between two objects.
+- relation: same-idea-as
+  target: cat.cofinal.colimit
+  reason: That definition gives cocones and colimits in any category for a diagram on a poset. Here the poset
+    is the target and the index is any nonempty small category.

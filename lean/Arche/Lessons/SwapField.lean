@@ -233,12 +233,27 @@ theorem weighted : (∀ z, P z = T (ω*z) ∧ (P z)^2 = P z ∧ P (P z) = P z) �
 theorem collapse (Q : K →ₗ[k] K) (z : K) : Q z + Q z - z = z := by
   rw [CharTwo.add_self_eq_zero, zero_sub, CharTwo.neg_eq]
 
-theorem recipe : Function.Involutive (fun z : K => z^2) ∧
-    ¬ ∃ Q : K →ₗ[k] K, (∀ z, Q (Q z) = Q z) ∧
-      ∀ z, Q z + Q z - z = z^2 := by
-  refine ⟨back, ?_⟩
-  rintro ⟨Q, _, h⟩
-  exact moves ((h ω).symm.trans (collapse Q ω))
+/-- lin.swap.recipe.witness and x.lin.swap.involution, in the endomorphism ring. -/
+theorem recipe :
+    Module.finrank k K = 2 ∧ (F.toLinearMap : Module.End k K)^2 = 1 ∧
+    (∀ Q : Module.End k K, (2 : k) • Q - 1 = 1) ∧
+    ∀ Q : Module.End k K, Q^2 = Q → (2 : k) • Q - 1 ≠ F.toLinearMap := by
+  have invol : (F.toLinearMap : Module.End k K)^2 = 1 := by
+    rw [sq]
+    apply LinearMap.ext
+    intro z
+    change F (F z) = z
+    rw [squares, squares, back]
+  have constant (Q : Module.End k K) : (2 : k) • Q - 1 = 1 := by
+    apply LinearMap.ext
+    intro z
+    change (2 : k) • Q z - z = z
+    rw [two_smul]
+    exact collapse Q z
+  refine ⟨GaloisField.finrank 2 (by decide), invol, constant, ?_⟩
+  intro Q _ h
+  have eq := LinearMap.congr_fun (h.symm.trans (constant Q)) ω
+  exact moves ((squares ω).symm.trans eq)
 
 def project : V →ₗ[k] V := (LinearMap.snd k k k).prod (LinearMap.snd k k k)
 

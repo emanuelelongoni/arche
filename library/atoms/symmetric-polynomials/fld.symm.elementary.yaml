@@ -1,0 +1,37 @@
+id: fld.symm.elementary
+kind: definition
+cluster: symmetric-polynomials
+status: draft
+body: |-
+  Let $R$ be a commutative ring with identity and let $n \ge 0$.
+
+  **Elementary symmetric polynomials.** For $k \ge 0$ let
+  $$s_k = s_k(t_1, \dots, t_n) = \sum_{|S| = k} \; \prod_{i \in S} t_i \;\in\; R[t_1, \dots, t_n],$$
+  where $S$ runs through the subsets of $\lbrace 1, \dots, n \rbrace$ with $k$ elements.
+  So $s_1 = t_1 + \dots + t_n$ and $s_n = t_1 \cdots t_n$. The empty set gives $s_0 = 1$. There is no subset with more than $n$ elements, so $s_k = 0$ for $k > n$.
+
+  **Symmetric polynomials.** For a permutation $\sigma$ of $\lbrace 1, \dots, n \rbrace$ let $\sigma p$ be the polynomial that arises from $p$ by replacing every $t_i$ by $t_{\sigma(i)}$ at once. The polynomial $p$ is *symmetric* if $\sigma p = p$ for every $\sigma$.
+
+  **Products and their marked exponent.** For $e = (e_1, \dots, e_n) \in \mathbb{N}^n$ write
+  $$s^e = s_1^{e_1} s_2^{e_2} \cdots s_n^{e_n}, \qquad T(e) = (e_1 + \dots + e_n,\; e_2 + \dots + e_n,\; \dots,\; e_n).$$
+  Thus $T(e)_i = \sum_{j \ge i} e_j$. The monomial $t^{T(e)}$ is the product of the powers $(t_1 t_2 \cdots t_k)^{e_k}$. It takes from every factor $s_k$ the one term $t_1 \cdots t_k$.
+
+  For $n = 0$ the only product is $s^e = 1$, and $T(e)$ is the empty exponent.
+source:
+  path: library/sources/F.p084-087.symmetric.json
+  part: elementary
+references:
+- F.symm.elementary
+- F.symm.symmetric
+- F.p084-087.symmetric
+relations:
+- relation: illuminates
+  target: grp.actions.eg-permuting-variables
+  reason: The same renaming of variables, studied there as a group action over the rational numbers. Its fixed points are the symmetric polynomials.
+lean:
+  path: lean/Arche/Lessons/SymmetricLeading.lean
+  declaration: Arche.SymmetricLeading.marked_monomial
+  scope: |-
+    The last claim only: over every commutative ring and for every n, the product of the powers
+    (t₁⋯t_k)^{e_k} is the monomial with exponent T(e). In Lean the indices start at 0. The definitions
+    themselves are elementary, Symmetric, monomialIn for s^e and tail for T.

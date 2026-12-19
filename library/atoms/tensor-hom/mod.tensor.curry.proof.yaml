@@ -1,0 +1,83 @@
+id: mod.tensor.curry.proof
+kind: proof
+cluster: tensor-hom
+status: draft
+proves: mod.tensor.curry
+body: |-
+  *Idea.* As functions of two variables, $\varphi$ and $\Lambda(\varphi)$ carry the same values. What has to be checked is that the rules match: each rule for $\varphi$ becomes one rule for $\Lambda(\varphi)$, and the balancing rule becomes linearity over $R$.
+
+  *Step 1: the action on $\operatorname{Hom}_S(N, P)$.* Let $\alpha \in \operatorname{Hom}_S(N, P)$ and $r \in R$. The map $\alpha r$ is additive because $n \mapsto rn$ and $\alpha$ are. It is $S$-linear by the bimodule law:
+  $$(\alpha r)(ns) = \alpha(r(ns)) = \alpha((rn)s) = \alpha(rn)s = (\alpha r)(n)s .$$
+  The action is additive in $\alpha$ and in $r$, and $\alpha 1 = \alpha$. For the product of two scalars,
+  $$((\alpha r)r')(n) = (\alpha r)(r'n) = \alpha(r(r'n)) = \alpha((rr')n) = (\alpha(rr'))(n) .$$
+  The scalar $r$, which acts first on $\alpha$, ends up on the left of $r'$. This is the law of a right module, and it is why the action is written on the right. Part 1 is proved.
+
+  *Step 2: $\Lambda$ is well defined.* Let $\varphi \in \operatorname{Bal}_{R,S}(M \times N, P)$. Fix $m$. Additivity in $n$ and $\varphi(m, ns) = \varphi(m, n)s$ say that $\Lambda(\varphi)(m) = \varphi(m, -)$ is in $\operatorname{Hom}_S(N, P)$. Now let $m$ vary. Additivity in $m$ says that $\Lambda(\varphi)$ is additive. The decisive step is the scalar from $R$. For every $n$,
+  $$\Lambda(\varphi)(mr)(n) = \varphi(mr, n) = \varphi(m, rn) = \Lambda(\varphi)(m)(rn) = \bigl(\Lambda(\varphi)(m)\,r\bigr)(n) .$$
+  The second equality is the balancing rule and the last is the action of step 1. So $\Lambda(\varphi)(mr) = \Lambda(\varphi)(m)r$, and $\Lambda(\varphi)$ is $R$-linear.
+
+  *Step 3: $\Upsilon$ is well defined.* Let $\psi \colon M \to \operatorname{Hom}_S(N, P)$ be $R$-linear and put $\varphi(m, n) = \psi(m)(n)$. Additivity of $\psi$ gives additivity in $m$. Each $\psi(m)$ is $S$-linear, which gives additivity in $n$ and $\varphi(m, ns) = \varphi(m, n)s$. Finally
+  $$\varphi(mr, n) = \psi(mr)(n) = (\psi(m)r)(n) = \psi(m)(rn) = \varphi(m, rn),$$
+  by linearity over $R$ and then by the action. So $\varphi \in \operatorname{Bal}_{R,S}(M \times N, P)$.
+
+  *Step 4: both composites.* For all $m$ and $n$,
+  $$\Upsilon(\Lambda(\varphi))(m, n) = \Lambda(\varphi)(m)(n) = \varphi(m, n), \qquad \Lambda(\Upsilon(\psi))(m)(n) = \Upsilon(\psi)(m, n) = \psi(m)(n) .$$
+  The first says $\Upsilon(\Lambda(\varphi)) = \varphi$. The second says that $\Lambda(\Upsilon(\psi))(m)$ and $\psi(m)$ agree at every $n$ for every $m$, so $\Lambda(\Upsilon(\psi)) = \psi$.
+
+  *Step 5: sums.* Let $\varphi, \varphi' \in \operatorname{Bal}_{R,S}(M \times N, P)$. The pointwise sum, the zero map and $-\varphi$ obey the same rules, because addition in $P$ is commutative and $p \mapsto ps$ is additive. So $\operatorname{Bal}_{R,S}(M \times N, P)$ is an abelian group. Both $\Lambda(\varphi + \varphi')(m)(n)$ and $(\Lambda(\varphi) + \Lambda(\varphi'))(m)(n)$ equal $\varphi(m, n) + \varphi'(m, n)$, so $\Lambda$ is additive. In the same way $\Upsilon(\psi + \psi')(m, n) = \psi(m)(n) + \psi'(m)(n)$, so $\Upsilon$ is additive. With step 4 this proves part 2.
+
+  *Step 6: zero modules.* An additive map sends $0$ to $0$. So $\varphi(0, n) = 0$ and $\varphi(m, 0) = 0$, and if $M$ or $N$ is zero, every $\varphi$ is zero. If $P$ is zero, this is clear. The other group is isomorphic to this one by part 2, so it is zero too. $\blacksquare$
+
+  *Where each rule enters.* The bimodule law is used in step 1 only, to keep $\alpha r$ linear over $S$. The balancing rule for $\varphi$ and linearity over $R$ for $\psi$ are exchanged for each other in steps 2 and 3. No product of scalars is ever reversed, so neither ring has to be commutative.
+
+  *The printed argument.* Aluffi works over commutative rings. He writes the action as $(r\alpha)(n) = \alpha(rn)$ and proves the computation of step 3 in the form $\varphi(rm, n) = \varphi(m, rn)$. The other direction, step 2, is described in words for a single ring before Lemma 2.4, and for two rings it is left as tracing the argument backwards. A footnote gives the sides used here for rings that need not commute.
+source:
+  path: library/sources/A.p539-542.tensor-hom.json
+  part: curry.proof
+references:
+- A.p527-530.bilinear-as-hom
+- A.p539-542.hom-action
+- A.p539-542.lemma-3-5.proof
+- A.p539-542.footnote-13
+requires:
+- atom: mod.tensor.balanced
+  capability: apply
+  reason: Use the bimodule law in step 1, and each rule for a balanced S-linear map in steps 2, 3 and 5.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Use the module laws for N and the linearity of α and ψ.
+steps:
+- id: action
+  output: Hom_S(N, P) is a right R-module under (αr)(n) = α(rn).
+- id: curry
+  output: If φ is balanced and S-linear in N, then m ↦ φ(m, −) is an R-linear map into Hom_S(N, P).
+  after:
+  - action
+- id: uncurry
+  output: If ψ is an R-linear map into Hom_S(N, P), then (m, n) ↦ ψ(m)(n) is balanced and S-linear in N.
+  after:
+  - action
+- id: trips
+  output: Υ(Λ(φ)) = φ and Λ(Υ(ψ)) = ψ.
+  after:
+  - curry
+  - uncurry
+- id: sums
+  output: Bal is an abelian group under pointwise addition, and Λ and Υ are additive.
+  after:
+  - curry
+  - uncurry
+- id: zero
+  output: If M, N or P is zero, both groups are zero.
+  after:
+  - trips
+  - sums
+lean:
+  path: lean/Arche/Lessons/Modules/TensorHom.lean
+  declaration: Arche.Lessons.Modules.TensorHom.curry_iso
+  scope: >-
+    The full statement, for any two rings and independent universes. Step 1 is pre_linear, pre_mul and the
+    module instance on RightHom, where the action on the argument is written out. Step 2 is curry, step 3 is
+    uncurry, and step 4 is uncurry_curry and curry_uncurry. Step 5 is the group instance on Bal, uncurry_add
+    and curryEquiv. Step 6 is curry_zero. Right modules are modules over the opposite ring. That linear maps
+    form a group under pointwise addition is taken from Mathlib.

@@ -1,0 +1,20 @@
+id: lin.maps.annihilator
+kind: definition
+cluster: linear-maps
+status: draft
+body: |-
+  Let $V$ be a vector space over a field $K$, let $V^*$ be its space of linear functionals, and let $X$ be a subset of $V$. The annihilator of $X$ is the set of functionals that vanish at every vector of $X$:
+  $$X^0 = \lbrace k \in V^* : k(x) = 0 \text{ for every } x \in X \rbrace.$$
+
+  So $X$ is made of vectors of $V$ and $X^0$ of functionals on $V$. The set $X$ need not be a subspace. If $X$ is empty there is nothing to test, and $X^0 = V^*$. For nonempty $X$ the condition can be written $k(X) = \lbrace 0 \rbrace$.
+
+  The annihilator of a module is a different object. It consists of scalars, not of functionals.
+source:
+  path: library/sources/L.p153-156.dual-kernel.json
+  part: annihilator
+references:
+- L.p149-152.annihilator
+requires:
+- atom: cat.bidual.dual
+  capability: read
+  reason: The members of X⁰ are elements of V*, the linear functionals on V.

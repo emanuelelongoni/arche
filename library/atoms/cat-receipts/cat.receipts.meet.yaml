@@ -1,0 +1,36 @@
+id: cat.receipts.meet
+kind: statement
+cluster: cat-receipts
+status: draft
+body: |-
+  Let $r : R \to X$ and $s : S \to X$ be monic arrows of a category with the same target. Suppose that this one corner has a pullback $p : P \to R$, $q : P \to S$, and let
+  $$m = r \circ p = s \circ q : P \to X$$
+  be its diagonal. Write $t \le n$ when $t = n \circ h$ for some arrow $h$. Then the following hold.
+
+  1. The arrows $p$, $q$ and $m$ are monic. In particular $(P, m)$ is a subobject of $X$.
+  2. $m \le r$ and $m \le s$.
+  3. If $t : T \to X$ is monic with $t \le r$ and $t \le s$, then $t \le m$.
+
+  So the diagonal of the pullback is a greatest lower bound of $r$ and $s$ among the monics into $X$. It is called an *intersection* of the two subobjects.
+source:
+  path: library/sources/S.p220-223.meet.json
+  part: meet
+references:
+- S.p220-223.meet
+- S.p220-223.monic
+- S.p220-223.infimum
+- S.p220-223.topos
+requires:
+- atom: cat.cancel.mono
+  capability: read
+  reason: The hypotheses on r and s and the first conclusion are about monic arrows.
+- atom: cat.receipts.sub
+  capability: read
+  reason: Compare monics into X by factorisation. The bounds in parts 2 and 3 are for this order.
+- atom: cat.pullback.corner
+  capability: read
+  reason: The legs p and q form a pullback of the corner with arrows r and s.
+relations:
+- relation: illuminates
+  target: cat.receipts.scope
+  reason: That reading takes conjunction to be meet. Here the meet of two subobjects is computed from a pullback.

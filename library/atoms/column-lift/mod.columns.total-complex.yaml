@@ -1,0 +1,43 @@
+id: mod.columns.total-complex
+kind: definition
+cluster: column-lift
+status: draft
+body: |-
+  *Setting.* Let $\mathcal C$ be a category in which the morphisms $X \to Y$ form an abelian group for any two objects, and composition distributes over this addition on both sides. Write $0$ for the zero morphism. A **zero object** is an object with exactly one morphism to and exactly one morphism from every object. Every **abelian category** is of this kind. By definition it also has direct sums of finitely many objects, and the sum of no objects is a zero object. Its further properties, about kernels and cokernels, play no part here.
+
+  A **double (cochain) complex** $M$ in $\mathcal C$ has an object $M^{p,q}$ for all $p, q \in \mathbb Z$ and two families of morphisms, a horizontal and a vertical one,
+  $$h^{p,q} \colon M^{p,q} \to M^{p+1,q}, \qquad v^{p,q} \colon M^{p,q} \to M^{p,q+1},$$
+  such that for all $p, q$
+  $$h^{p+1,q} h^{p,q} = 0, \qquad v^{p,q+1} v^{p,q} = 0, \qquad v^{p+1,q} h^{p,q} + h^{p,q+1} v^{p,q} = 0 .$$
+  So rows and columns are complexes, and each square **anticommutes**: its two paths differ by a sign. The sign is already contained in $v$. In the book the array comes from vertical morphisms $d_v$ that commute with $h$, and $v$ is then $d_v$ in the columns with $p$ even and $-d_v$ in the columns with $p$ odd. This is why the total differential below is $h + v$, with no further sign.
+
+  Let $k \in \mathbb Z$. A **direct sum** of the diagonal $p + q = k$ is an object $T^k$ with morphisms $\iota_{p,q} \colon M^{p,q} \to T^k$, one for each pair with $p + q = k$, with this property: for every object $X$ and every family of morphisms $f_{p,q} \colon M^{p,q} \to X$ there is exactly one $f \colon T^k \to X$ with $f \iota_{p,q} = f_{p,q}$ for all these pairs.
+
+  Suppose that a direct sum $T^k$ is given for every $k$. The **total differential** $D^k \colon T^k \to T^{k+1}$ is the one morphism with
+  $$D^k \iota_{p,q} = \iota_{p+1,q}\, h^{p,q} + \iota_{p,q+1}\, v^{p,q} \qquad (p + q = k) .$$
+  Both positions on the right have coordinate sum $k + 1$, so both terms are morphisms into $T^{k+1}$. In short, $D = h + v$. The objects $T^k$ with the morphisms $D^k$ are the **total complex** of $M$.
+
+  *For abelian groups* take $T^k = \bigoplus_{p+q=k} M^{p,q}$ with the usual injections. By [[grp.products.coproduct-of-abelian-groups]] it is a direct sum in this sense. If we treat $x \in M^{p,q}$ as an element of $T^k$, then $D x = h x + v x$.
+source:
+  path: library/sources/A.p712-715.column-lift.json
+  part: total-complex
+references:
+- A.p688-691.signed
+- A.p688-691.tot
+- A.p688-691.sign-change
+- grp.products.coproduct-of-abelian-groups
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Objects, composition and identities are those of a category.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The morphisms between two objects are added and have a zero.
+- atom: grp.products.coproduct-of-abelian-groups
+  capability: apply
+  reason: It gives the usual direct sum of abelian groups the property asked of a direct sum here.
+relations:
+- relation: generalises
+  target: mod.columns.double
+  reason: That atom takes a bounded array of abelian groups and adds the entries on a diagonal. Here the objects may lie
+    in any category with additive morphisms, and no bound is imposed once the direct sums are given. The signs agree.

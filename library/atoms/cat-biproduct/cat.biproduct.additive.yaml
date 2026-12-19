@@ -1,0 +1,39 @@
+id: cat.biproduct.additive
+kind: definition
+cluster: cat-biproduct
+status: draft
+body: |-
+  A category has **additive morphisms** if for any two objects $X$ and $Y$ the morphisms $X \to Y$ form an abelian group, and composition is bilinear:
+  $$g\,(f + f') = g f + g f', \qquad (g + g')\, f = g f + g' f$$
+  for all $f, f' \colon X \to Y$ and $g, g' \colon Y \to Z$. The neutral element of each of these groups is written $0$ and called the **zero morphism**. Such a category is also called **preadditive**.
+
+  An **additive category** is a category with additive morphisms that also has
+  1. a **zero object**, that is, an object with exactly one morphism to and exactly one morphism from every object;
+  2. a binary product of any two objects;
+  3. a binary coproduct of any two objects.
+
+  The product and the coproduct are two separate requirements. The definition says nothing about how they are related. That is the subject of [[cat.biproduct.comparison]].
+source:
+  path: library/sources/A.p590-593.prop-1-12.json
+  part: additive
+references:
+- A.p582-585.additive
+- cat.biproduct.comparison
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The definition adds structure to the composition of a category.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The morphisms between two objects are added and have a zero.
+- atom: cat.products.binary
+  capability: read
+  reason: It is the second existence requirement.
+- atom: cat.biproduct.coproduct
+  capability: read
+  reason: It is the third existence requirement.
+relations:
+- relation: same-idea-as
+  target: mod.columns.total-complex
+  reason: That definition works in a category with additive morphisms in the same sense, and then asks for direct sums
+    of diagonals instead of binary products and coproducts.

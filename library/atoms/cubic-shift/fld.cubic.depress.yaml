@@ -1,0 +1,24 @@
+id: fld.cubic.depress
+kind: statement
+cluster: cubic-shift
+status: draft
+body: |-
+  Let $K$ be a field in which $3 \ne 0$, that is, a field whose characteristic is not $3$. Let $F = X^3 + bX^2 + cX + d$ in $K[X]$. Then
+  $$F\left(Y - \tfrac{b}{3}\right) = Y^3 + pY + q, \qquad p = c - \frac{b^2}{3}, \qquad q = \frac{2b^3}{27} - \frac{bc}{3} + d.$$
+  The right side has no term in $Y^2$. It is called the *depressed cubic* of $F$.
+source:
+  path: library/sources/F.p188-191.cubic-shift.json
+  part: depress
+references:
+- F.p188-191.cubic-shift
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Divide by 3, 9 and 27, which are nonzero because 3 is.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read both sides as formal polynomials in Y.
+relations:
+- relation: specialises
+  target: fld.cubic.shift
+  reason: This is the translation by h = −b/3, the value that makes the new quadratic coefficient b + 3h zero.

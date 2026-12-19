@@ -1,0 +1,39 @@
+id: ring.coprime.false-any-length.witness
+kind: witness
+cluster: ring-coprime
+status: draft
+refutes: ring.coprime.false-any-length
+body: |-
+  Take the list with the single entry $2$.
+
+  *Step 1: it is pairwise relatively prime.* The condition speaks of two different positions. The list has only one position, so there is nothing to check.
+
+  *Step 2: it is not relatively prime.* The integer $2$ divides the only entry. So $2$ is a common divisor of the list, and $2 \ne 1$. $\blacksquare$
+
+  *The other short lists.* Every list with one entry $a$ is pairwise relatively prime, for the same reason. It is relatively prime exactly when $a = 1$ or $a = -1$. These two integers have no positive divisor except $1$. Conversely, if $a \ne 0$, then $|a|$ is a common divisor, so $|a| = 1$ is needed, and if $a = 0$, then $2$ is a common divisor. The empty list is also pairwise relatively prime. It is not relatively prime, because there is no entry that a positive integer could fail to divide, and so $2$ is again a common divisor.
+source:
+  path: library/sources/R.p199-202.coprime.json
+  part: any-length.witness
+references:
+- arche.coprime.short-lists
+requires:
+- atom: ring.coprime.lists
+  capability: apply
+  reason: Read both conditions for a list with one entry and for the empty list.
+lean:
+  path: lean/Arche/Lessons/Rings/CoprimeLists.lean
+  declaration: Arche.Lessons.Rings.CoprimeLists.any_length_fails
+  scope: >-
+    The list with the single entry 2 is pairwise relatively prime (step 1, single_pairs) and is not relatively prime
+    (step 2, single_divisor). That 2 is a positive common divisor of this list is the first clause of the lemma
+    single_divisor, and the linked declaration keeps only the second. The third clause is the negation of the claim over lists of every length. The last clauses
+    are the final paragraph: every list with one entry a is pairwise relatively prime, it is relatively prime if and only
+    if a is 1 or −1 (single), and the empty list is pairwise relatively prime, has the common divisor 2 and is not
+    relatively prime (empty).
+steps:
+- id: pairs
+  output: A list with one entry has no two different positions, so it is pairwise relatively prime.
+- id: divisor
+  output: 2 is a common divisor of the list with the single entry 2.
+- id: others
+  output: A list with one entry a is relatively prime exactly for a = 1 and a = −1, and the empty list is pairwise relatively prime but not relatively prime.

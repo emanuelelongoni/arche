@@ -1,0 +1,44 @@
+id: geo.vanish.reversal
+kind: statement
+cluster: vanishing
+status: draft
+body: |-
+  Let $K$ be any field and $n \ge 0$. Below, $S$ and $T$ are subsets of $K^n$, and $J$ and $L$ are ideals of $K[X_1, \dots, X_n]$.
+
+  1. For every $S$, $S \subseteq V(I(S))$.
+  2. For every $J$, $J \subseteq I(V(J))$.
+  3. If $S \subseteq T$, then $I(T) \subseteq I(S)$.
+  4. If $J \subseteq L$, then $V(L) \subseteq V(J)$.
+
+  So $I$ and $V$ both reverse inclusions, and going there and back with either starting point returns at least what one started with.
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: reversal
+references:
+- A.p428-431.reversal
+- arche.vanish.evaluation
+requires:
+- atom: geo.vanish.dictionary
+  capability: read
+  reason: Keep the domains of I and V distinct, so that both composites make sense.
+- atom: ring.split.ideals
+  capability: read
+  reason: Compare two ideals by inclusion.
+- atom: ring.witt.field
+  capability: read
+  reason: Use one field K for coefficients and coordinates. No closedness is assumed.
+relations:
+- relation: specialises
+  target: cat.polarity.reversing
+  reason: Parts 3 and 4 are its two reversals for the relation f(a) = 0 between points and polynomials, with
+    the polynomial sets restricted to ideals.
+- relation: specialises
+  target: cat.polarity.bounds
+  reason: Parts 1 and 2 are its two extensive bounds for the same relation.
+- relation: contrasts-with
+  target: geo.vanish.recovery
+  reason: Part 2 is an inclusion over every field. The refuted claim asks for equality, and it fails over
+    the reals even for a radical ideal.
+- relation: illuminates
+  target: geo.vanish.forward
+  reason: Part 2 is the first step there. That statement then enlarges J to its radical.

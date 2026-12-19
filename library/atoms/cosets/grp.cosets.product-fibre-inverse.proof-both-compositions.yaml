@@ -1,0 +1,69 @@
+id: grp.cosets.product-fibre-inverse.proof-both-compositions
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  *Idea.* If $h'k' = hk$, then passing from $h$ to $h'$ multiplies by some element on the right, and passing from $k$ to $k'$ multiplies by its inverse on the left. That element can be read off from the first coordinate alone, as $h^{-1}h'$.
+
+  *Step 1: $\varphi$ lands in $F$.* Let $x \in H \cap K$. Then $hx \in H$ because $x \in H$, and $x^{-1}k \in K$ because $x \in K$. The product is $(hx)(x^{-1}k) = hk$. So $(hx, x^{-1}k) \in F$.
+
+  *Step 2: the same element from both sides.* Let $(h', k') \in F$, so $h'k' = hk$. Multiply by $h^{-1}$ on the left to get $h^{-1}h'k' = k$, and then by $k'^{-1}$ on the right:
+  $$h^{-1}h' = kk'^{-1}.$$
+
+  *Step 3: $\psi$ lands in $H \cap K$.* This is the decisive step. The left side of the equation in step 2 is a product of elements of $H$, and the right side is a product of elements of $K$. So the one element $h^{-1}h'$ lies in both subgroups.
+
+  *Step 4: $\psi \circ \varphi$ is the identity of $H \cap K$.* For $x \in H \cap K$,
+  $$\psi(hx, x^{-1}k) = h^{-1}(hx) = x.$$
+
+  *Step 5: $\varphi \circ \psi$ is the identity of $F$.* Let $(h', k') \in F$ and $x = h^{-1}h'$. The first coordinate of $\varphi(x)$ is $hx = h(h^{-1}h') = h'$. For the second, step 2 gives $x = kk'^{-1}$. The inverse of a product is the product of the inverses in the reverse order, so $x^{-1} = k'k^{-1}$ and $x^{-1}k = k'k^{-1}k = k'$. Hence $\varphi(x) = (h', k')$. $\blacksquare$
+
+  *Where the hypotheses enter.* Steps 1 and 3 use that $H$ and $K$ are closed under products and inverses. The equation $h'k' = hk$ is used in step 2, and through it in step 3 and for the second coordinate in step 5. If $H \cap K = \lbrace e \rbrace$, then $(h, k)$ is the only pair in $F$.
+source:
+  path: library/sources/RG.p091-108.product-size.json
+  part: fibre-inverse.proof
+proves: grp.cosets.product-fibre-inverse
+lean:
+  path: lean/Arche/Lessons/Cosets/ProductFibreInverse.lean
+  declaration: Arche.Lessons.Cosets.ProductFibreInverse.fibre_inverse
+  scope: Arbitrary subgroups H and K of an arbitrary group and any h in H and k in K. The theorem states the
+    formulas for both maps and both composition identities, for the equivalence fibreEquiv, which is built
+    from the named maps forward and backward. The definition forward is step 1, the theorem overlap is step
+    2, the definition backward is step 3, and the theorems backward_forward and forward_backward are steps
+    4 and 5. The case of trivial intersection in the last sentence is not stated separately.
+references:
+- RG.p091-108.product-size
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Closure under products keeps the coordinates in H and K and puts h⁻¹h′ in both.
+- atom: grp.foundations.subgroup-identity
+  capability: apply
+  reason: The inverse of an element in a subgroup is its inverse in G, so x⁻¹, h⁻¹ and k′⁻¹ stay in K, H and K.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Compute the inverse of kk′⁻¹ to recover the second coordinate in step 5.
+steps:
+- id: forward
+  output: For x in H ∩ K the pair (hx, x⁻¹k) lies in H × K and has product hk.
+- id: overlap
+  output: If h′k′ = hk, then h⁻¹h′ = kk′⁻¹.
+- id: backward
+  output: For (h′, k′) in the fibre, h⁻¹h′ lies in H ∩ K.
+  after:
+  - overlap
+- id: intersection-identity
+  output: ψ(φ(x)) = h⁻¹(hx) = x.
+  after:
+  - forward
+  - backward
+- id: fibre-identity
+  output: φ(ψ(h′, k′)) = (h′, k′), where the second coordinate uses x = kk′⁻¹.
+  after:
+  - forward
+  - overlap
+  - backward
+relations:
+- relation: contrasts-with
+  target: grp.cosets.product-fibres.proof-solve-for-the-overlap
+  reason: That proof finds x for each pair and shows that distinct x give distinct pairs, so the map is a
+    bijection. This one checks a named inverse by computing both composites.

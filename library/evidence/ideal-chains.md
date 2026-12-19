@@ -162,7 +162,7 @@ definitions above. Keep the two links to 7.3 under one task.
 | R.p187-190 | Finish the leading coefficient proof and corollaries. Check Artinian nonunits, primes, maximal ideals, nil and nilpotence. |
 | R.p191-194 | Continue the radical, product decomposition and vector space reductions. Check every hypothesis of the commutative Artinian to Noetherian argument. |
 | R.p195-198 | R.x7.1–2 and 4–11, continuing 6 and 8 across page breaks. Recheck the two occurrences and answer of 3 before disposition. Start Appendix A on multisets and well-defined operations. |
-| R.p199-202 | Background on representations, coprimality, Bézout, families, products and binary relations. |
+| R.p199-202 | Background on representations, Bézout, families, products and binary relations. Relatively prime and pairwise relatively prime lists are drafted in `ring.coprime.lists` and `ring.coprime.pairwise` (#318). |
 | R.p203-206 | Relation laws, partitions and equivalence relations. Carry Appendix B’s order conventions into the next block. |
 | R.p207-210 | Examples, diagram references around Figures B.1–2, remaining extrema, Zorn, bounds and lattices. |
 | R.p211-214 | Lattice diagrams, embeddings, isomorphisms and reversal. Compare the earlier M095 reading before treating the examples. |

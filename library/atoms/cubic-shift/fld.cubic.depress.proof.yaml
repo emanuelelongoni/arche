@@ -1,0 +1,52 @@
+id: fld.cubic.depress.proof
+kind: proof
+cluster: cubic-shift
+status: draft
+body: |-
+  *Idea.* A translation by $h$ changes the quadratic coefficient from $b$ to $b + 3h$. Ask for $b + 3h = 0$. This is a linear equation for $h$, and it can be solved because $3$ can be divided by.
+
+  *Step 1: choose the translation.* This is the decisive step. Put $h = -b/3$, which makes sense because $3 \ne 0$ in $K$. Then $3h = -b$, so $b + 3h = 0$. By [[fld.cubic.shift]],
+  $$F(Y + h) = Y^3 + (c + 2bh + 3h^2)\,Y + F(h).$$
+
+  *Step 2: the coefficient of $Y$.* From $3h = -b$ we get $3h^2 = -bh$. Hence
+  $$c + 2bh + 3h^2 = c + bh = c - \frac{b^2}{3} = p.$$
+
+  *Step 3: the constant term.* Here $h^2 = b^2/9$ and $h + b = 2b/3$, so $h^3 + bh^2 = h^2(h + b) = 2b^3/27$. Therefore
+  $$F(h) = h^2(h + b) + ch + d = \frac{2b^3}{27} - \frac{bc}{3} + d = q.$$
+
+  Since $Y + h = Y - b/3$, this is the stated equation. $\blacksquare$
+
+  *Where the hypotheses enter.* The condition $3 \ne 0$ is used to define $h$, and again for the denominators $9 = 3^2$ and $27 = 3^3$. Characteristic $2$ is allowed. In characteristic $3$ division by $3$ is not available. There no translation removes the term $bX^2$ if $b \ne 0$, as the witness against [[fld.cubic.false-depress-always]] shows. If $3 \ne 0$ and $b = 0$, then $h = 0$ and the depressed cubic is $F$ itself.
+source:
+  path: library/sources/F.p188-191.cubic-shift.json
+  part: depress.proof
+proves: fld.cubic.depress
+lean:
+  path: lean/Arche/Lessons/CubicShift.lean
+  declaration: Arche.CubicShift.depress
+  scope: Every field with 3 ≠ 0, as an identity of formal polynomials whose right side is the definition
+    depressed, with p and q written out. The have choose is step 1, after which shifted is the
+    translation theorem with the quadratic term gone. The haves linear and constant are steps 2 and 3.
+    No hypothesis on b or on characteristic 2.
+references:
+- arche.cubic-shift.coefficients
+- fld.cubic.shift
+- fld.cubic.false-depress-always
+requires:
+- atom: fld.cubic.shift
+  capability: apply
+  reason: Read off how a translation by h changes the three lower coefficients.
+- atom: ring.witt.field
+  capability: apply
+  reason: Divide by the nonzero element 3 to solve b + 3h = 0.
+steps:
+- id: choose
+  output: With h = −b/3 the coefficient b + 3h of Y² is zero.
+- id: linear
+  output: c + 2bh + 3h² = c + bh = c − b²/3.
+  after:
+  - choose
+- id: constant
+  output: F(h) = h²(h + b) + ch + d = 2b³/27 − bc/3 + d.
+  after:
+  - choose

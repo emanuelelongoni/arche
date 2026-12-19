@@ -86,7 +86,9 @@ ingredients come from the book.
   chooses the first available cancellation. Our independence check
   uses all inverse-pair edits and proves uniqueness by induction.
   It does not certify the printed construction of a group of reduced
-  words. [M086’s map](../sources/A.p096-099.tallies.json) on PDF 99
+  words. [The proof on reduced words](../atoms/free/grp.free.universal-property.proof-evaluate-words.yaml)
+  now has its own certificate for every alphabet, with the group law on
+  reduced words quoted. [M086’s map](../sources/A.p096-099.tallies.json) on PDF 99
   concerns Claim 5.4 and additive coordinates, a separate target.
 * II §8.2, PDF 122, printed 99, y 453.1. The paragraph encoding the
   pair follows [M086’s normal-generation passage](../sources/A.p120-123.words.json).
@@ -107,7 +109,7 @@ these existing claims.
 | Batches | Existing scope and decision |
 | --- | --- |
 | G.free.051, .029, .030 | Reuse [signed words](../atoms/free/grp.free.word.yaml), [free equivalence](../atoms/free/grp.free.free-equivalence.yaml) and the group structure in [construction 1](../atoms/free/grp.free.free-group-exists-without-normal-forms.proof-words-modulo-free-equivalence.yaml), 04-free-group lines 272–287. Its full statement also supplies freeness. Only the group structure is assumed here. |
-| G.free.044, .050 | [Reduced words](../atoms/free/grp.free.reduced-words.yaml) and [their group law](../atoms/free/grp.free.reduced-words-form-a-group.yaml) apply to Aluffi’s model. [Evaluate words](../atoms/free/grp.free.universal-property.proof-evaluate-words.yaml), 04-free-group lines 237–255, proves the image clause as well, using generation for uniqueness. Keep its ID and evidence separate. |
+| G.free.044, .050 | [Reduced words](../atoms/free/grp.free.reduced-words.yaml) and [their group law](../atoms/free/grp.free.reduced-words-form-a-group.yaml) apply to Aluffi’s model. [Evaluate words](../atoms/free/grp.free.universal-property.proof-evaluate-words.yaml), 04-free-group lines 237–255, proves the image clause as well. Uniqueness writes a reduced word as the product of its letters. Keep its ID and evidence separate. |
 | G.free.035, .041, .050 | [Restriction](../atoms/free/grp.free.homs-from-a-free-group.yaml) also treats counting and surjectivity. [Presentation](../atoms/free/grp.free.presentation.yaml) and [von Dyck](../atoms/free/grp.free.von-dyck.proof-factor-through-the-quotient.yaml), 08-von-dyck lines 238–255, allow arbitrary sets of relators. Our two-name version uses a single word, surjectivity of π for uniqueness and no image clause. |
 
 No matching pending target or technique link was found. The group

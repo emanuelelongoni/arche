@@ -90,8 +90,11 @@ proof by transport of a square.
 * **220–223 (202–205)**. `M022/S.p220-223/images/least` keeps
   Theorem 108, Definition 93 and its comparison question, the size
   discussion, Theorem 109 and the Grp, Vect and Top comparisons.
-  Preserve the alternate conventions for subobjects, Definition 94
-  and Theorems 110–111 on intersections, with M021.
+  Preserve the alternate conventions for subobjects. Definition 94 and
+  Theorem 111 are drafted in [the pullback as a meet](../atoms/cat-receipts/cat.receipts.meet.yaml),
+  and Theorem 110 in [the meet of classes](../atoms/cat-receipts/cat.receipts.meet-classes.yaml)
+  (#363, [map](../sources/S.p220-223.meet.json)). Smith’s route to 110
+  through the uniqueness of pullbacks remains.
 * [224–227 (206–209)](../sources/S.p224-227.classifier.json).
   The row rule, Definition 95 and only the first assertion of 112
   are used in Set. **Next independent slice**
@@ -99,9 +102,11 @@ proof by transport of a square.
   question on 226 below the square. For any strict superset, exhibit
   the offending point, prove commutation and show why the pullback
   fails, then handle equality. Our singleton printer changes the mark
-  set. Retain Smith’s actual two-valued task. Also keep §24.1’s
-  fork argument with the change of diagram, all three categorical
-  arguments of 112, the class convention and Definition 96.
+  set. Retain Smith’s actual two-valued task. Also keep all three
+  categorical arguments of 112, the class convention and Definition 96.
+  §24.1’s fork argument with the change of diagram is now
+  [a second proof](../atoms/cat-cues/cat.cues.classifier.proof-equaliser.yaml)
+  of the Set case, under #357.
 * **228–231 (210–213)**. `M022/S.p228-231/negation/pasting`
   keeps Theorem 113, Definition 97, Theorem 114 and the excluded
   examples. Keep all three sketches of 115, checking Set × Set, the

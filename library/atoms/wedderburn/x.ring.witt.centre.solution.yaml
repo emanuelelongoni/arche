@@ -1,0 +1,86 @@
+id: x.ring.witt.centre.solution
+kind: solution
+cluster: wedderburn
+status: draft
+body: |-
+  *Idea.* A vector space with a finite basis over a finite field is counted by its lists of coordinates. Use this twice. The centre is a vector space over a field $\mathbb{F}_p$, and $R$ is a vector space over the centre.
+
+  Let $R$ be a finite division ring with $0 \ne 1$ and let $C$ be its centre.
+
+  *Step 1: $C$ is a finite field.* It is a field by [[ring.witt.centre-field]], which is the corrected form of III.2.9. It is finite because $R$ is.
+
+  *Step 2: $\lvert C \rvert$ is a prime power.* Since $C$ is finite, two multiples of the identity coincide, say $i \cdot 1 = j \cdot 1$ with $0 \le i < j$. Then $(j - i) \cdot 1 = 0$. So there is a least positive integer $p$ with $p \cdot 1 = 0$ in $C$. It is not $1$, since $1 \ne 0$. If $p = ab$ with positive integers $a, b < p$, then $(a \cdot 1)(b \cdot 1) = 0$ in a field, so one of the two factors is $0$, against the choice of $p$. Thus $p$ is prime.
+
+  Adding $p$ to $m$ does not change $m \cdot 1$. So sending the class of $m$ to $m \cdot 1$ is a well-defined map $\mathbb{Z}/p\mathbb{Z} \to C$, and it respects sums, products and $1$. It is injective: if $m \cdot 1 = m' \cdot 1$ with $0 \le m' < m < p$, then $(m - m') \cdot 1 = 0$ with $0 < m - m' < p$, against the choice of $p$. Its image is a copy of the field $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$ inside $C$. Let $\mathbb{F}_p$ act on $C$ through this map and the product of $C$. Then $C$ is a vector space over $\mathbb{F}_p$. Let $k$ be its dimension and $u_1, \dots, u_k$ a basis, which is finite because $C$ is. Each element of $C$ is $a_1u_1 + \cdots + a_ku_k$ for exactly one list of coordinates $a_j \in \mathbb{F}_p$. There are $p^k$ lists, so $\lvert C \rvert = p^k$. Here $k \ge 1$, since $C$ has more than one element. Put $q = p^k$.
+
+  *Step 3: $C \cong \mathbb{F}_q$.* The field $\mathbb{F}_q$ is the splitting field of $X^q - X$ over $\mathbb{F}_p$. The nonzero elements of $C$ form a group of order $q - 1$, so $c^{q-1} = 1$ for each nonzero $c \in C$ by [[grp.cosets.order-of-element-divides]]. Therefore $c^q = c$ for every $c \in C$, including $c = 0$. So all $q$ elements of $C$ are roots of $X^q - X$, and each $X - c$ divides it in $C[X]$. For distinct $c$ these linear factors are coprime, so their product divides $X^q - X$. Both polynomials are monic of degree $q$, and therefore
+  $$X^q - X = \prod_{c \in C} (X - c).$$
+  This polynomial splits over $C$, and its roots generate $C$ because they are all of $C$. So $C$ is a splitting field of $X^q - X$ over $\mathbb{F}_p$. Splitting fields of one polynomial over one field are isomorphic, and $C \cong \mathbb{F}_q$.
+
+  *Step 4: $\lvert R \rvert = q^n$.* Let $c \in C$ act on $r \in R$ by the product $cr$ in $R$. The distributive laws, associativity and $1r = r$ are the vector space laws, so $R$ is a vector space over the field $C$. This is the step in which $R$, which is not known to be commutative, is measured by a field. Let $n$ be its dimension and $e_1, \dots, e_n$ a basis, finite because $R$ is. Each $r \in R$ is $c_1e_1 + \cdots + c_ne_n$ for exactly one list of coordinates $c_j \in C$. There are $q^n$ lists, so $\lvert R \rvert = q^n$. Again $n \ge 1$, since $R \ne 0$. $\blacksquare$
+
+  *Where the hypotheses enter.* The division condition is used only in step 1. It makes the centre a field, so that bases exist. The condition $0 \ne 1$ is used there too, and it gives $k \ge 1$ and $n \ge 1$. Finiteness gives the integer $p$ and the finite bases.
+
+  *The number $n$.* It is the dimension of $R$ over $C$. Since $q > 1$, it is also the only exponent with $\lvert R \rvert = q^n$. If $R$ is commutative then $C = R$ and $n = 1$. This part does not exclude $n > 1$.
+source:
+  path: library/sources/A.xVII.5.14.json
+  part: centre-solution
+solves: x.ring.witt.centre
+references:
+- arche.witt.unit-classes
+- ring.witt.centre-field
+requires:
+- atom: ring.witt.centre-field
+  capability: apply
+  reason: Step 1 needs the centre to be a field, so that it can serve as a field of scalars.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Steps 2 and 4 choose a basis and use that each vector has exactly one list of coordinates.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Step 3 uses that c to the power q − 1 is 1 in the group of nonzero elements of C.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Step 3 checks that the polynomial factors into linear factors over C.
+annotations:
+  quoted:
+  - Uniqueness of splitting fields up to isomorphism, Aluffi Lemma VII.4.2, is assumed in step 3.
+steps:
+- id: field
+  output: The centre C is a finite field.
+  inputs:
+  - ring.witt.centre-field
+- id: prime-power
+  output: The least p with p · 1 = 0 is prime, the residues modulo p embed in C, and coordinates over this copy
+    of 𝔽ₚ give |C| = pᵏ = q, where k ≥ 1 is the dimension of C over 𝔽ₚ.
+  after:
+  - field
+  inputs:
+  - grp.order.basis-exists
+- id: identify
+  output: Every element of C is a root of X^q − X, so C is a splitting field of it over 𝔽ₚ and C ≅ 𝔽q.
+  after:
+  - prime-power
+  inputs:
+  - grp.cosets.order-of-element-divides
+  - fld.choices.splitting
+- id: dimension
+  output: Coordinates over C give |R| = qⁿ, where n ≥ 1 is the dimension of R over C.
+  after:
+  - field
+  inputs:
+  - grp.order.basis-exists
+lean:
+  path: lean/Arche/Lessons/Rings/WittClasses.lean
+  declaration: Arche.Witt.wittCentre
+  scope: >-
+    For a finite ring with 0 ≠ 1 in which every nonzero element is a unit, and the subring C whose
+    members are exactly the central elements, gives a prime p and positive k, n. The conclusions are |C|
+    = pᵏ, an injective ring homomorphism residue from ZMod p to C that sends the class of m to m · 1, k
+    as the finrank of C over ZMod p acting through residue, a ring isomorphism from C to GaloisField p
+    k, which is defined as the splitting field of X^(pᵏ) − X over ZMod p, n as the finrank of R over C
+    acting by left multiplication, and |R| = |C|ⁿ. The have field is step 1. Step 2 is the theorem
+    primeField, with collision, least, minimal, prime, the residue map with inj, and the coordinate
+    count of coordinateCount. It does not take the characteristic or its primality from Mathlib. Step 3
+    is roots, factor, splitting and identify, where factor multiplies the coprime linear factors.
+    Uniqueness of splitting fields is quoted from Mathlib. Step 4 is subringCount for the space R.

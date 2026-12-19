@@ -1,0 +1,53 @@
+id: lin.tensor.spans.proof
+kind: proof
+cluster: tensor
+status: draft
+body: |-
+  *Idea.* Before the quotient is taken, every vector is a combination of pairs. Taking cosets is linear and turns pairs into elementary tensors.
+
+  *Step 1: lift to the free space.* Let $x \in U \otimes V = \mathcal F / S$. A vector of the quotient is a coset, so $x = z + S$ for some $z \in \mathcal F$. The pairs form a basis of $\mathcal F$, so
+  $$z = r_1 (u_1, v_1) + \cdots + r_n (u_n, v_n)$$
+  for some $n \ge 0$, scalars $r_i$ and pairs $(u_i, v_i)$.
+
+  *Step 2: take cosets.* Sums and scalar multiples of cosets are computed on representatives. So the coset of this combination is the same combination of the cosets $(u_i, v_i) + S = u_i \otimes v_i$, that is,
+  $$x = r_1 (u_1 \otimes v_1) + \cdots + r_n (u_n \otimes v_n).$$
+  This proves that the elementary tensors span.
+
+  *Step 3: a zero factor.* Taking $a = b = 0$ in the two identities for elementary tensors gives $0 \otimes v = 0$ and $u \otimes 0 = 0$. If $U = \lbrace 0 \rbrace$, every elementary tensor has the form $0 \otimes v$. If $V = \lbrace 0 \rbrace$, every one has the form $u \otimes 0$. In both cases each term of the sum in step 2 is $0$, so $x = 0$. $\blacksquare$
+
+  *Where each fact enters.* Steps 1 and 2 work for an arbitrary subspace $S$ of $\mathcal F$. They use that the pairs span $\mathcal F$, not that they are independent, and that sums and multiples of cosets modulo a subspace are computed on representatives. The particular relations in $S$, which make $\otimes$ bilinear, are used only in step 3.
+source:
+  path: library/sources/L.p429-432.tensor.json
+  part: spans.proof
+proves: lin.tensor.spans
+references:
+- L.p425-428.zero
+- L.p429-432.uniqueness
+requires:
+- atom: lin.tensor.quotient
+  capability: apply
+  reason: Lift a tensor to a formal combination of pairs, compute with cosets, and use bilinearity in step 3.
+- atom: lin.coords.basis
+  capability: apply
+  reason: Write a vector of the free space as a finite combination of pairs in step 1.
+steps:
+- id: lift
+  output: A tensor x is the coset of a finite combination of pairs.
+- id: project
+  output: x is the same combination of the elementary tensors of those pairs.
+  after:
+  - lift
+- id: zero
+  output: If U or V is zero, every elementary tensor is 0, so every x is 0.
+  after:
+  - project
+lean:
+  path: lean/Arche/Lessons/Linear/Tensor.lean
+  declaration: Arche.Lessons.Linear.Tensor.spans
+  scope: >-
+    The whole statement, for arbitrary vector spaces over a field, with no condition on the dimension. The
+    expansion is a sum over Fin n with explicit scalars and vectors, and n may be 0. The second conjunct is the
+    case of a zero factor. Steps 1 and 2 are the haves lift and project of the theorem spans_any_quotient, which
+    holds for every subspace S of the space of formal combinations, and spans applies it to the subspace of the
+    construction. Step 3 is the have zero. The space is the quotient Tensor defined in the file, not Mathlib's
+    TensorProduct.

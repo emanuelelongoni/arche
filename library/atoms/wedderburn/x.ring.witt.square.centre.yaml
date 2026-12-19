@@ -11,8 +11,11 @@ references:
 - A.xIII.2.11
 - x.ring.witt.square
 requires:
-- atom: ring.witt.centre-field
-  capability: apply
-  reason: Apply the corrected III.2.9 field assertion under 0 ≠ 1.
+- atom: ring.witt.division-literal
+  capability: read
+  reason: Read the inverse condition that makes R a division ring.
+- atom: ring.witt.centre-subring
+  capability: read
+  reason: Read which elements form the centre C.
 task:
   context: x.ring.witt.square

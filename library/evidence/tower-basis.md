@@ -48,7 +48,7 @@ in each product. The two factors commute in E.
 | --- | --- |
 | 14 / 15 | Three clauses on extension, intermediate field and tower. Use actual inclusions. The cut ends before the continuation on proper steps. |
 | 17 / 18 | Scaling and finite degree, beginning at the heading on vector spaces. |
-| 18 / 19 | Basis terminology and Theorem 1.11(1–2). The map has distinct positions for the two assertions and for the three parts of the proof. Only finite bases are treated here. |
+| 18 / 19 | Basis terminology and Theorem 1.11(1–2). The map has distinct positions for the two assertions and for the three parts of the proof. The study page treats finite bases. [Part 1 for arbitrary bases](../atoms/tower-basis/fld.tower.arbitrary-bases.yaml) has its own statement and proof. |
 | 24 / 25 and 30 / 31 | For the optional comparison use the divisibility direction of 1.23(3) and the simple-extension degree of 1.35(2). Neither full theorem is delivered here. |
 | 204 / [211] | Chapter opener without a displayed folio. The next page shows 212. Theorem 11.2(2) leaves a count to the reader. Here the base size is q. Its expression as a prime power, the first part of 11.2 and the rest of the block remain with M047. |
 
@@ -73,6 +73,7 @@ on whether the first basis vector is one in the general argument.
 | [Independence](../atoms/tower-basis/fld.tower.independent.proof.yaml) | `testZero` applies the finite zero test over K to row sums and then over F to each row. |
 | [Spanning](../atoms/tower-basis/fld.tower.spanning.proof.yaml) | `fill` takes the lower coordinates of each upper coordinate. Two basis reconstruction equations recover x. `spanning` uses that family for the full span. |
 | [Basis](../atoms/tower-basis/fld.tower.product.proof.yaml) | `key` uses `Basis.mk` with the two results. `product` invokes injectivity of independent families and the constructed basis coordinate equivalence for existence and uniqueness. |
+| [Arbitrary bases](../atoms/tower-basis/fld.tower.arbitrary-bases.proof.yaml) | Added for [#319](https://github.com/emanuelelongoni/arche/issues/319) outside the study page. `arbitrary_bases`, in [TowerBasisArbitrary.lean](../../lean/Arche/Lessons/TowerBasisArbitrary.lean), takes any index sets and finitely supported coefficients. It regroups by rows, tests independence over K and then over F, and expands x in finitely many finite rows. |
 | [Degree](../atoms/tower-basis/fld.tower.degree.proof.yaml) and [size](../atoms/tower-basis/fld.tower.count.proof.yaml) | `degrees` counts labels of `key` with `Fintype.card_prod`. `countMessages` chooses a finite basis and proves explicit finiteness by injection into the function space. Count that space via the same bijection. |
 | [Message](../atoms/tower-basis/x.fld.tower.message.solution.yaml) | `message` reads rows (1,1), (1,−1), (0,1) of the displayed keys by `regroup`, then specialises `degrees` and `countMessages`. No restriction on characteristic. The size conclusions alone assume finite F. The general part uses the four preceding rows. |
 | [Necessity](../atoms/tower-basis/fld.tower.obstruction.proof.yaml) and [relay](../atoms/tower-basis/x.fld.tower.relay.solution.yaml) | `obstruction` uses the actual inclusion between intermediate fields, quotes `FiniteDimensional.left` and `.right` and chooses finite step bases. Apply `degrees` and exhibit the upper degree as quotient. `relay` rejects 3 dividing 8 and applies the count twice. No existence of external extensions needs to be assumed as a theorem. The two fields are inputs. |
@@ -117,7 +118,7 @@ occurrences even when the heading is already known.
 | F.p005-008 | preface/assumptions | Series aims, volume prerequisites and notation |
 | F.p009-012 | domains/operations | Contents and opening definitions of Chapter 1 |
 | F.p013-016 | fields/subfield-test | 1.1–8, characteristic and classification, continuation of tower terminology, polynomials and first root |
-| F.p017-020 | tower/support | See inventory below. Take arbitrary labels in 1.11 and justify finite support in both directions. |
+| F.p017-020 | tower/support | See inventory below. Arbitrary labels in 1.11(1) are [drafted](../atoms/tower-basis/fld.tower.arbitrary-bases.yaml). Read 1.11(2) for infinite degrees as cardinals. |
 | F.p021-024 | composite/monomials | Completion of the compositum description, adjoins, dependence and minimal polynomials including all of 1.23 |
 | F.p025-028 | separability/derivative | Multiple roots, extension classes and tower and lifting properties |
 | F.p029-032 | simple/remainders | Table 1.2, polynomial representatives and their distinctness, power basis and quotient, remainder of 1.35 and 1.36–39 |
@@ -136,12 +137,11 @@ For the touched block F.p017-020 retain the following separate demands.
   Corollary 1.10 on common roots still require treatment. The heading
   on vector spaces introduces the finite reading here.
 * PDF 18, printed 19. Retain the complex and rational function
-  examples, the extension convention and span notation, and the full
-  unrestricted statement and proof of 1.11. The finite proof here does
-  not justify counting arbitrary labels by natural numbers. Check the
-  finite support of a relation by projecting its support to the upper
-  index, and of a proposed expansion by combining finitely many finite
-  rows. Use cardinal multiplication in the unrestricted count.
+  examples, the extension convention and span notation, and the
+  unrestricted count in 1.11(2). Part (1) for arbitrary labels is
+  [drafted](../atoms/tower-basis/fld.tower.arbitrary-bases.proof.yaml).
+  The finite proof here does not justify counting arbitrary labels by
+  natural numbers. Use cardinal multiplication in the unrestricted count.
 * PDF 19, printed 20. Both assertions of 1.12 need arguments. Preserve
   the prime subfield discussion, 1.13 in both characteristics and the
   binomial calculation in 1.14 through PDF 20.

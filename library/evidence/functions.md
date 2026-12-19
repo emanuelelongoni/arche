@@ -191,8 +191,8 @@ The five inquiries remain visible. Prefix the following keys with
 | Unit and next demand | What remains |
 | --- | --- |
 | `M096.q01/bijection/two-labels` | Contrast naturality with a pointwise choice of bijections by changing one two-label identification and testing an explicit square. Our two changes supply the positive comparison only. |
-| `M096.q02/tensor-hom/actions` | Choose sides for a bimodule, type the balancing law and recover the two actions on Hom. |
-| `M096.q03/triangles/evaluation` | Extract unit and counit, check both triangles and reconstruct the bijection. Coordinate with M064 B.x5.1 before claiming. |
+| `M096.q02/tensor-hom/actions` | Choose sides for a bimodule, type the balancing law and recover the two actions on Hom. Drafted in [Currying for a bimodule](../atoms/tensor-hom/mod.tensor.hom.yaml) with its sides. An independent reading and naturality remain. |
+| `M096.q03/triangles/evaluation` | For adjoint functors in general this is drafted in [the solution of B.x5.1](../atoms/cat-adjoint/x.cat.adjoint.two-definitions.solution.yaml) (#370): unit and counit, both triangles and the bijection rebuilt from them. Compute the unit and the counit for the product and the function set, where the counit is evaluation, and check both triangles on elements. |
 | `M096.q04/representation/element` | Recover the universal element at an identity and prove the converse in the general representability problem. |
 | `M096.q05/exponential-laws/ordinary-products` | Opening comparison authored here. Independent reconstruction, assembled reading and owner acceptance remain open. For a further comparison keep `M096.q05/exponential-laws/change-of-category` separate and coordinate the product and k-ification work with M064 B.p110-113. |
 

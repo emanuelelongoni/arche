@@ -4,9 +4,16 @@ kind: solution
 status: draft
 solves: x.fld.finite.directed-union.closure
 body: |-
-  It takes n! dividing aₘ to include K(n!) in K(aₘ).
-  At n = 3, degree 8 exceeds 6 but 6 does not divide 8.
-  A later rescue need never come, as the missing cubic shows.
+  K(n!) lies in K(aₘ) exactly when n! divides aₘ. This is the inclusion
+  test. The comparison n! < aₘ does not give it. At n = 3 the degree 8
+  exceeds 3! = 6, but 6 does not divide 8, so K(6) is not inside K(8).
+
+  A later term need not repair this. Take aᵢ = 2ⁱ, a strictly increasing
+  family in which the later of two terms is divisible by both. For every n
+  some term exceeds n!, so the comparison in the answer is always
+  available. Let z generate K(3). The missing cubic shows that z lies in
+  no stage K(2ⁱ). For n ≥ 3 the number 3 divides n!, so z lies in K(n!).
+  Hence no stage contains K(n!) for any n ≥ 3.
 source:
   path: library/sources/F.x11.19.json
   part: x.directed-union.closure.solution
@@ -18,7 +25,21 @@ requires:
   - atom: fld.finite.directed-exhaustion.witness
     capability: explain
     reason: "Rule out eventual exhaustion even though the degrees increase."
+steps:
+  - id: test
+    output: "Inclusion of K(n!) in a stage is divisibility of its degree by n!."
+  - id: size
+    after: [test]
+    output: "The larger degree 8 fails the test for 3! = 6."
+  - id: never
+    after: [test]
+    output: "For the degrees 2ⁱ size is always available, but the missing cubic keeps K(n!) out of every stage when n ≥ 3."
 lean:
   path: lean/Arche/Lessons/FiniteTowers.lean
-  declaration: Arche.FiniteTowers.largerDegree
-  scope: "The failed comparison at 3! and 8. missingCubic rules out exhaustion by the entire family."
+  declaration: Arche.FiniteTowers.factorialStages
+  scope: >-
+    The whole answer for every finite F and algebraic closure Ω. For every n and every m > 0, K(n!) lies in K(m)
+    exactly when n! divides m. The comparison 3! < 8 holds while 3! does not divide 8 and K(3!) is not in K(8).
+    The degrees 2ⁱ are positive, strictly increasing and directed, and every n! is exceeded by one of them. A
+    generator z of K(3) lies in no stage K(2ⁱ) but in K(n!) for every n ≥ 3, so no stage contains K(n!). The parts
+    quote inclusionTest, largerDegree and missingCubic.

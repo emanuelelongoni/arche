@@ -1,0 +1,65 @@
+id: lin.closure.least.proof
+kind: proof
+cluster: subspace-closure
+status: draft
+body: |-
+  *Idea.* The intersection of some sets lies inside each of them. So if the intersection of all members containing $S$ is itself one of those members, it must be the least one. The two conditions on $\mathcal{F}$ are what make it a member.
+
+  Let $\mathcal{F}_S = \lbrace W \in \mathcal{F} : S \subseteq W \rbrace$, so that $\operatorname{cl}_{\mathcal{F}}(S) = \bigcap \mathcal{F}_S$.
+
+  *Step 1: there is something to intersect.* We have $V \in \mathcal{F}$ and $S \subseteq V$. So $V \in \mathcal{F}_S$, and $\mathcal{F}_S$ is not empty.
+
+  *Step 2: the closure is a member.* $\mathcal{F}_S$ is a nonempty subfamily of $\mathcal{F}$. By the second condition its intersection $\operatorname{cl}_{\mathcal{F}}(S)$ belongs to $\mathcal{F}$. Since the members of $\mathcal{F}$ are subspaces, $\operatorname{cl}_{\mathcal{F}}(S)$ is a subspace.
+
+  *Step 3: it contains $S$.* Each $W \in \mathcal{F}_S$ contains $S$. A vector of $S$ therefore lies in all of them, hence in their intersection.
+
+  *Step 4: it is the least.* Let $W \in \mathcal{F}$ with $S \subseteq W$. Then $W$ is one of the sets being intersected, so $\operatorname{cl}_{\mathcal{F}}(S) \subseteq W$. With steps 2 and 3 this proves part 1.
+
+  *Step 5: closing twice.* Write $C = \operatorname{cl}_{\mathcal{F}}(S)$. This is the step where it matters that the closure is a member of $\mathcal{F}$ and not just some set containing $S$. By step 2, $C$ is a member of $\mathcal{F}$, and it contains the set $C$. So step 4, applied to the set $C$ and to the member $W = C$, gives $\operatorname{cl}_{\mathcal{F}}(C) \subseteq C$. Step 3, applied to the set $C$, gives $C \subseteq \operatorname{cl}_{\mathcal{F}}(C)$. Hence $\operatorname{cl}_{\mathcal{F}}(C) = C$, which is part 2. $\blacksquare$
+
+  *Where the hypotheses enter.* $V \in \mathcal{F}$ is used in step 1 only, and closure under intersections in step 2 only. That the members are subspaces is used once, at the end of step 2, to conclude that the closure is a subspace. Steps 3 and 4 use only the definition of an intersection, so they hold for any family.
+source:
+  path: library/sources/L.p451-454.closure.json
+  part: least.proof
+proves: lin.closure.least
+references:
+- L.p451-454.closure
+- L.p451-454.maximum
+requires:
+- atom: grp.foundations.closed-under-intersections
+  capability: apply
+  reason: A vector lies in an intersection exactly when it lies in every set intersected, in steps 3 and 4.
+steps:
+- id: nonempty
+  output: V is a member of F that contains S, so the family being intersected is not empty.
+- id: member
+  output: The closure of S belongs to F and is a subspace.
+  after:
+  - nonempty
+- id: contains
+  output: The closure of S contains S.
+- id: least
+  output: The closure of S lies inside every member of F that contains S.
+- id: idempotent
+  output: The closure of S, as a member of F that contains itself, is its own closure.
+  after:
+  - member
+  - contains
+  - least
+relations:
+- relation: same-idea-as
+  target: grp.order.intersection-structure.proof-infima-are-intersections
+  reason: Steps 1 to 4 are the argument for statement 3 there, with the case of the empty subfamily replaced
+    by the condition that V belongs to the family.
+- relation: same-idea-as
+  target: grp.order.closure-operator.proof-closed-sets-and-back
+  reason: Step 5 is the argument for condition (C3) there, where a member of the family is its own closure.
+lean:
+  path: lean/Arche/Lessons/Linear/Closure.lean
+  declaration: Arche.Lessons.Linear.Closure.least
+  scope: Both parts of lin.closure.least and the equality for the empty set, for an arbitrary subset S of
+    a vector space over a field, with no condition on the dimension. F is a set of subsets of V, each the
+    carrier of a subspace, and every intersection is an intersection of sets. The hypotheses are those of
+    the statement, V in F and closure under nonempty intersections. The haves nonempty, member with carrier,
+    contains, least and idempotent are steps 1 to 5. The remark that the two conditions together cover the
+    empty subfamily is not a separate clause.

@@ -1,0 +1,49 @@
+id: lin.cyclic.quotient
+kind: statement
+cluster: cyclic-spaces
+status: draft
+body: |-
+  Let $T$ be a linear operator on a vector space $V$ over a field $K$, of any dimension, and let $v \in V$. Let $e_v(p) = p(T)v$ be the evaluation map.
+
+  1. The kernel of $e_v$ is the annihilator $\operatorname{ann}(v)$, and it is an ideal of $K[x]$.
+  2. The map
+     $$\varphi : K[x]/\operatorname{ann}(v) \to \langle v \rangle_T, \qquad \varphi(p + \operatorname{ann}(v)) = p(T)v,$$
+     is well defined and is an isomorphism of $K$-vector spaces. Its inverse $\psi$ sends $w \in \langle v \rangle_T$ to the class of any polynomial $p$ with $p(T)v = w$.
+  3. For $q \in K[x]$ and $w \in \langle v \rangle_T$ put $q \cdot w = q(T)w$. This vector lies in $\langle v \rangle_T$ again, and with this product $\langle v \rangle_T$ is a $K[x]$-module, in which a constant $r \in K$ acts as the scalar $r$. The map $\varphi$ is an isomorphism of $K[x]$-modules. So for every polynomial $q$ and every class $c$,
+     $$\varphi(qc) = q \cdot \varphi(c) = q(T)\varphi(c), \qquad \varphi(xc) = T\varphi(c).$$
+
+  Multiplication by $x$ on the quotient corresponds to $T$ on the cyclic subspace. If $v = 0$, both modules are zero.
+source:
+  path: library/sources/L.p338-341.cyclic.json
+  part: quotient
+references:
+- L.p281-284.vector-annihilator
+- L.p277-280.operator-module
+- L.p338-341.cyclic
+- L.p342-345.module-map
+- L.p165-168.first-isomorphism
+requires:
+- atom: lin.cyclic.evaluation
+  capability: read
+  reason: The map φ is induced by e_v.
+- atom: lin.cyclic.annihilator
+  capability: read
+  reason: Part 1 identifies the kernel with the set of polynomials that annihilate v.
+- atom: lin.cyclic.subspace
+  capability: read
+  reason: The cyclic subspace is the codomain of φ.
+- atom: lin.cyclic.image
+  capability: read
+  reason: The codomain is a vector space, and T and every q(T) map it into itself.
+- atom: ring.split.ideals
+  capability: read
+  reason: Part 1 says that the annihilator absorbs multiplication by every polynomial.
+- atom: ring.residues.quotient
+  capability: read
+  reason: The classes in K[x]/ann(v) identify polynomials whose difference annihilates v.
+- atom: ring.content.polynomials
+  capability: read
+  reason: K[x] is the ring of formal polynomials, and K[x]/ann(v) is a quotient of it.
+- atom: mod.balance.linear
+  capability: read
+  reason: Part 3 speaks of modules over K[x] and of linear maps between them.

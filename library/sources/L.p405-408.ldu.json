@@ -1,0 +1,99 @@
+{
+  "edition": {
+    "code": "L",
+    "name": "Steven Roman, Abstract Algebra, vol. 1 Linear Algebra",
+    "version": "2.2.0",
+    "pages": 496,
+    "sha256": "6391e92f27dc1f44eca15ccfd39cd2dd6d55c50241f66b81ce0515388739b4fe"
+  },
+  "assignment": "M035",
+  "unit": "L.p405-408.ldu",
+  "passage": "L.p405-408",
+  "conventions": "Square matrices over any field. The source calls the determinants of the upper left k by k blocks principal minors, and we call them leading principal minors. Its hypothesis that all of them are nonzero is used only through the last, det A, which makes A invertible. The source lists the zeros of D last. We do not require this, and for an invertible matrix it makes no difference.",
+  "occurrences": {
+    "L.p405-408.ldu": {
+      "role": "passage",
+      "section": "12",
+      "label": "The LDU factorisation and Theorem 12.6",
+      "pdf": [
+        405,
+        406
+      ],
+      "printed": [
+        402,
+        403
+      ],
+      "y": 175.3,
+      "order": 1,
+      "summary": "Factor the diagonal out of the upper factor so that both triangular factors have ones on the diagonal. The definition is stated inside Theorem 12.6, for rectangular matrices and with the zeros of D last.",
+      "parts": [
+        "ldu"
+      ]
+    },
+    "L.p405-408.several": {
+      "role": "passage",
+      "section": "12",
+      "label": "Uniqueness of the LDU factorisation, opening remark",
+      "pdf": [
+        406,
+        406
+      ],
+      "printed": [
+        403,
+        403
+      ],
+      "y": 432.4,
+      "order": 2,
+      "summary": "Remark without proof or example that the factorisation is not unique in general.",
+      "parts": [
+        "unique-iff"
+      ]
+    },
+    "L.p405-408.unique": {
+      "role": "passage",
+      "section": "12",
+      "label": "Theorem 12.8, part 1, with its proof",
+      "pdf": [
+        406,
+        407
+      ],
+      "printed": [
+        403,
+        404
+      ],
+      "y": 480.6,
+      "order": 3,
+      "summary": "Uniqueness when all principal minors are nonzero. Collect upper factors on one side and lower factors on the other, compare entries and cancel the nonzero diagonal entries.",
+      "parts": [
+        "unique",
+        "unique.proof"
+      ]
+    },
+    "arche.pivot.ldu": {
+      "role": "independent-solution",
+      "origin": "Archē MA012, Uniqueness in an LDU decomposition",
+      "order": 4,
+      "summary": "Prove that unit triangular matrices are closed under products and inverses, which the source uses silently. Find exactly when a factorisation is unique.",
+      "parts": [
+        "unit-triangular",
+        "unit-triangular.proof",
+        "unique-iff",
+        "unique-iff.proof"
+      ]
+    }
+  },
+  "successors": {
+    "ldu": "lin.pivot.ldu",
+    "unit-triangular": "lin.pivot.unit-triangular",
+    "unit-triangular.proof": "lin.pivot.unit-triangular.proof",
+    "unique": "lin.pivot.ldu-unique",
+    "unique.proof": "lin.pivot.ldu-unique.proof",
+    "unique-iff": "lin.pivot.ldu-unique-iff",
+    "unique-iff.proof": "lin.pivot.ldu-unique-iff.proof"
+  },
+  "gaps": {
+    "scope": "Open on these pages: 12.4 and 12.5, existence and the rectangular case in 12.6 with the multipliers, the statement that A is invertible exactly when D is, Example 12.7 and the matrix without an LDU factorisation after it, the symmetric case in part 2 of Theorem 12.8, congruence and 12.9.",
+    "example": "Example 12.7 (PDF 406, printed 403, y 264.8) is false as printed. It offers the matrix with rows (0, 0) and (1, 2) as one that has an LDU factorisation although its first leading principal minor is zero. The two printed factors do multiply to the matrix, but the left one, with rows (0, 0) and (1, 1), has a zero on its diagonal. Split as LD, its first column (0, 1) would be a multiple of the first column of L, whose first entry is 1. The matrix itself has no LDU factorisation. If it were LDU, its entry (1, 1) would be the first diagonal entry of D, so that entry would be 0, and then entry (2, 1) would be 0, not 1. No atom records this.",
+    "review": "Independent mathematics and source review pending."
+  }
+}

@@ -1,6 +1,6 @@
 {
   "id": "cat.bidual",
-  "scope": "Algebraic duals, evaluation, comparison with a chosen basis, a finite-dimensional autoequivalence and the projection return. No claim about continuous duals or classification of natural transformations.",
+  "scope": "Algebraic duals, evaluation, comparison with a chosen basis, a finite-dimensional autoequivalence and the projection return. The inverse of a natural transformation with invertible components, between arbitrary functors. No claim about continuous duals or classification of natural transformations.",
   "anchors": [
     {
       "id": "cat.bidual.finite",
@@ -27,6 +27,10 @@
       "gist": "When V is finite-dimensional, E_V is a linear isomorphism V → V**. For every finite basis B it equals J_(B*) ∘ J_B."
     },
     {
+      "id": "cat.bidual.undo",
+      "gist": "Let F, G ∶ C → D be functors and α ∶ F ⇒ G a natural transformation whose components all have two-sided inverses. Then the component inverses satisfy F(f) ∘ α_X⁻¹ = α_Y⁻¹ ∘ G(f) for every f ∶ X → Y, and the transformation α⁻¹ ∶ G ⇒ F they form satisfies α⁻¹ ∘ α = 1_F and α ∘ α⁻¹ = 1_G."
+    },
+    {
       "id": "cat.bidual.natural",
       "gist": "For finite-dimensional K-spaces, E ∶ I ≅ D is a natural isomorphism. Its component inverses form the inverse arrow of [C,C], with C the category of those spaces."
     },
@@ -49,8 +53,8 @@
   ],
   "inventory": {
     "definition": 10,
-    "statement": 11,
-    "proof": 10,
+    "statement": 12,
+    "proof": 11,
     "refuted-claim": 3,
     "witness": 3,
     "problem": 4,

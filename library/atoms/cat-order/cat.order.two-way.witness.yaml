@@ -1,0 +1,49 @@
+id: cat.order.two-way.witness
+kind: witness
+cluster: cat-order
+status: draft
+body: |-
+  Take two objects $0 \ne 1$, and let $a \preccurlyeq b$ hold for every choice of $a$ and $b$ among them.
+
+  *The hypothesis holds.* The relation is reflexive and transitive, because it always holds. By part 1 of [[cat.order.thin]] the arrows $(0, 0)$, $(0, 1)$, $(1, 0)$ and $(1, 1)$, with the stated identities and composites, form a category.
+
+  *The conclusion fails.* We have $0 \preccurlyeq 1$ and $1 \preccurlyeq 0$, but $0 \ne 1$. So the relation is not antisymmetric, and it is not a partial order.
+
+  *What the category shows instead.* Composing the two arrows between the objects gives
+  $$(1, 0) \circ (0, 1) = (0, 0) = 1_0, \qquad (0, 1) \circ (1, 0) = (1, 1) = 1_1.$$
+  So $0$ and $1$ are isomorphic and distinct. The arrow $(0, 1)$ has an inverse, and it is not an identity arrow, because its source and target differ. This is the failure that [[cat.order.antisymmetry]] predicts.
+source:
+  path: library/sources/S.p060-063.preorder.json
+  part: two-way.witness
+references:
+- S.p060-063.two
+- arche.order.two-way
+- cat.order.thin
+- cat.order.antisymmetry
+refutes: cat.order.two-way
+requires:
+- atom: cat.order.thin
+  capability: apply
+  reason: The relation that always holds is reflexive and transitive, so part 1 gives the category.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Check that the two arrows between 0 and 1 are inverse to each other.
+- atom: grp.order.poset
+  capability: apply
+  reason: Antisymmetry is the axiom of a partial order that fails for 0 and 1.
+steps:
+- id: category
+  output: The relation that always holds is a preorder, so its arrows form a category.
+- id: fails
+  output: 0 ≼ 1 and 1 ≼ 0 with 0 ≠ 1, so antisymmetry fails.
+- id: isomorphic
+  output: (0, 1) and (1, 0) are inverse to each other, and (0, 1) is not an identity arrow.
+  after:
+  - category
+lean:
+  path: lean/Arche/Lessons/Category/Thin.lean
+  declaration: Arche.Lessons.Category.Thin.witness
+  scope: The relation that always holds on the two Booleans, with false for 0 and true for 1. The first half
+    gives the category with the stated identities and composites, the failure of antisymmetry, both inverse
+    equations, and that the arrow from 0 to 1 is not an identity. The second half is the negation of the general
+    claim, with reflexivity and transitivity given as hypotheses, so even that weaker claim fails.

@@ -40,8 +40,10 @@ discount tests whether that property alone entitles it to replace them.
   start, the reversible detour, progressive help and evidence downloads.
 
 [Cluster inventory](../clusters/cat-forks.json) ·
-[30 draft atoms](../atoms/cat-forks/). Each solution uses the proof
-steps named below. The class argument starts by
+[37 draft atoms](../atoms/cat-forks/). Each solution uses the proof
+steps named below. The seven atoms on quotient schemes were added for #354
+outside the study page, with [QuotientSchemes](../../lean/Arche/Lessons/Category/QuotientSchemes.lean).
+The class argument starts by
 [naming every class](../atoms/cat-quotients/cat.quotients.projection.yaml).
 The class test then makes the proposed value independent of its name,
 giving a [function](../atoms/cat-quotients/cat.quotients.maps.yaml).
@@ -77,6 +79,7 @@ use enumerated types. No claim concerns minimality or learner outcomes.
 | [Universal quotient](../atoms/cat-forks/cat.forks.coequaliser.proof.yaml) and [criterion](../atoms/cat-forks/cat.forks.descent.proof.yaml) | `coequaliser` uses `atRow` and the class test, then applies `respectsRows` and [`classLaw`](../../lean/Arche/Lessons/Category/SetQuotients.lean). The latter uses `forced` before `formula`, giving the required output before independence. `descends` also applies a proposed factor to equal classes for necessity. |
 | [Universal inclusion](../atoms/cat-forks/cat.forks.equaliser.proof.yaml) and [maps task](../atoms/cat-forks/cat.forks.maps.solution.yaml) | `equaliser` checks the fork by membership. `lands` supplies the membership proof for each value of `restrict`. Subtype equality gives uniqueness from the triangle. `bothTests` combines the universal results with `folders` and `unchanged`. |
 | [Print run](../atoms/cat-forks/cat.forks.press.solution.yaml) and [discount](../atoms/cat-forks/cat.forks.discount.witness.yaml) | `repairOrder` forces the colour at c, checks all values and rows, obtains the unique factor and evaluates any factor at [a] and [d]. `discount` checks the one-colour map, descends it, then contradicts existence for the repaired order by comparing a and d. `press` combines both. |
+| [Schemes](../atoms/cat-forks/cat.forks.scheme-law.proof.yaml), [pairs of a relation](../atoms/cat-forks/cat.forks.kernel-pair.proof.yaml) and [any coequaliser](../atoms/cat-forks/cat.forks.scheme-coequaliser.proof.yaml) | Added for #354 outside the study page, in [QuotientSchemes](../../lean/Arche/Lessons/Category/QuotientSchemes.lean) with the namespace `Arche.Lessons.Category.QuotientSchemes`. `schemeLaw` proves both directions of Theorem 64 against the set of classes and a two-element set. `kernelPair` starts from an equivalence relation and its two projections. `schemeCoequaliser` compares the schemes for the equivalence projection with the coequalisers of the two maps. |
 
 The import checks exact types and key dependencies. The two
 `#check_failure` commands intentionally reject the proposed row equality
@@ -103,21 +106,24 @@ passage surveys stay open. Continue under #182 with the indicated keys.
   Definition 63 gives the [same relation](../atoms/cat-quotients/cat.quotients.same.yaml)
   as Aluffi I.2.8 with k, Y and Z in place of f, A and B. Definition 65
   and Theorem 63 address respect for a relation. Archē supplies the
-  intersection construction and photographs. Next independent unit
-  `M019/S.p149-152/projections/related-pairs` starts after Definition 64
-  on 149. Project the set of related pairs onto its two coordinates.
-  Show raw equality in both directions and then equality after closure.
-  Keep the empty case, distinguish the two projections from the product
-  of all pairs, check the pairing convention with #180 and give practice
-  recovering a relation. No dependency on Chapter 17.
-  `M019/S.p149-152/schemes/triangle` retains §16.1(c)’s kernel question
-  and constant counterexample, the quotient scheme of Definition 5*,
-  both directions of Theorem 64 and the bijection of Theorem 65. In
-  the converse test spare values even when the source is empty.
-  Preserve the opening group motivation, notes 1–2 and the diagrams.
-  `M019/S.p149-152/kernel/universal` starts Theorem 66 on 152. Track the
-  deferred question and return on 153, including the direction from
+  intersection construction and photographs. The note after Definition 64
+  on 149 is drafted in [the pairs of a relation](../atoms/cat-forks/cat.forks.kernel-pair.yaml)
+  (#354): the projected relation is the given one, before and after closure.
+  `M019/S.p149-152/projections/related-pairs` keeps only practice in
+  recovering a relation, with the empty case and the contrast with the
+  product of all pairs.
+  [The scheme](../atoms/cat-forks/cat.forks.scheme.yaml) of Definition 5* and
+  [both directions of Theorem 64](../atoms/cat-forks/cat.forks.scheme-law.yaml)
+  are drafted (#354, [map](../sources/S.p149-152.schemes.json)). Next
+  independent unit `M019/S.p149-152/schemes/triangle` starts on 152 with
+  the unique bijection of Theorem 65 and retains §16.1(c)’s kernel question
+  and constant counterexample on 150. Preserve the opening group
+  motivation, notes 1–2 and the diagrams.
+  [Theorem 66](../atoms/cat-forks/cat.forks.scheme-coequaliser.yaml) on 152–153
+  is drafted for sets with its converse (#354), and includes the step from
   respect for the closure back to commutation.
+  `M019/S.p149-152/kernel/universal` keeps the reading that returns from
+  §16.1(c)’s deferred question to this answer.
 * [S.p153-156](../sources/S.p153-156.rows.json) (135–138).
   Backlink to Theorem 66, its diagram, proof and note 3 on 153.
   Here §§17.1–2, Definitions 66–68 and Example (1) are specialised to
@@ -141,9 +147,10 @@ passage surveys stay open. Continue under #182 with the indicated keys.
   §§17.5–6, Definitions 70–71 in Set, arrow direction, the converse
   following Theorem 72 and the existence claim of Theorem 73 are used.
   The detailed proof from the class law and both print questions are
-  Archē’s. `M019/S.p161-163/schemes/recognition` still owes Theorem 72
-  for an arbitrary coequaliser via Theorem 66. The construction here
-  supplies one universal choice. `M019/S.p161-163/dual/structured`
+  Archē’s. Theorem 72 for an arbitrary coequaliser is drafted with its
+  converse in [the same comparison](../atoms/cat-forks/cat.forks.scheme-coequaliser.yaml)
+  (#354). The construction on the study page supplies one universal choice.
+  `M019/S.p161-163/dual/structured`
   retains the general cofork definitions, dual uniqueness and epic
   arguments, the Grp congruence and the final Top question. Distinguish
   set equivalence from compatibility with operations.

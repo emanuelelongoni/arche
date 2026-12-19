@@ -1,0 +1,69 @@
+id: x.grp.foundations.even-order-involution.solution
+kind: solution
+cluster: foundations
+status: draft
+body: |-
+  *Idea.* Without an involution, every element other than $e$ has a partner different from itself, namely its inverse. Then only $e$ is left without a partner, and the number of elements is odd.
+
+  Suppose, for a contradiction, that $G$ has no involution. Let $N = G \setminus \lbrace e \rbrace$ be the set of nonidentity elements.
+
+  *Step 1: inversion keeps us inside $N$ and undoes itself.* If $x \in N$ then $x^{-1} \in N$, because $x^{-1} = e$ would give $x = x x^{-1} = e$. And $(x^{-1})^{-1} = x$.
+
+  *Step 2: no element of $N$ is its own inverse.* If $x \in N$ and $x = x^{-1}$, then $x^2 = x x^{-1} = e$ with $x \ne e$. So $x$ would be an involution, and we assumed there is none.
+
+  *Step 3: $N$ has an even number of elements.* This is the step that carries the argument. To each $x \in N$ attach the set $\lbrace x, x^{-1} \rbrace$. By step 1 it lies in $N$, and by step 2 it has exactly two elements. If $y$ belongs to $\lbrace x, x^{-1} \rbrace$, then $y$ is $x$ or $x^{-1}$, and in both cases $\lbrace y, y^{-1} \rbrace = \lbrace x, x^{-1} \rbrace$ by step 1. So two of these sets that share an element are equal. The distinct ones are therefore disjoint, and together they fill $N$. If there are $k$ of them, then $|N| = 2k$.
+
+  *Step 4: put the identity back.* $G$ consists of $N$ and the one further element $e$, so $|G| = 2k + 1$ is odd. This contradicts the hypothesis that $|G|$ is even. Hence $G$ has an involution. $\blacksquare$
+
+  *Where the hypotheses enter.* Finiteness makes $|G|$ a number that is even or odd, and lets step 3 count. Evenness is used once, for the contradiction in step 4. The argument uses the group axioms and a count of two-element sets. It appeals neither to Cauchy's theorem nor to Lagrange's.
+
+  *What it does not show.* The conclusion is that at least one involution exists. The assumption that there is none leaves no self-inverse element in $N$ before anything is counted, so the argument does not say how many involutions there are. Counting the nonidentity self-inverse elements instead gives the stronger statement that their number is odd, in [[grp.foundations.even-order-has-involution.proof-pair-each-element-with-its-inverse]].
+source:
+  path: library/sources/RG.x2.9.json
+  part: solution
+solves: x.grp.foundations.even-order-involution
+lean:
+  path: lean/Arche/Lessons/Foundations/EvenOrderInvolution.lean
+  declaration: Arche.Lessons.Foundations.EvenOrderInvolution.exists_order_two
+  scope: Existence of an element of order two in every finite group of even order, with no further hypothesis,
+    by contradiction as in the prose. The have closed is step 1 and moves is step 2. The have pairs is step
+    3, where size, same, separate and cover say that the sets {x, x⁻¹} have two elements, coincide when they
+    meet, are disjoint when distinct, and fill the nonidentity elements. The have odd is step 4. Says nothing
+    about the number of involutions.
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: Step 3 pairs each nonidentity element with its inverse.
+references:
+- RG.x2.9.answer
+- grp.foundations.even-order-has-involution.proof-pair-each-element-with-its-inverse
+requires:
+- atom: grp.foundations.involution
+  capability: apply
+  reason: Recognise a nonidentity element equal to its inverse as an involution in step 2.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Use that the inverse of x⁻¹ is x, so that both members of a pair give the same pair.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Multiply by an inverse to show that x⁻¹ = e forces x = e and that x = x⁻¹ forces x² = e.
+steps:
+- id: closed
+  output: Inversion maps the nonidentity elements to themselves and undoes itself.
+- id: moves
+  output: If G has no involution, no nonidentity element equals its inverse.
+- id: pairs
+  output: The sets {x, x⁻¹} split the nonidentity elements into k disjoint pairs, so their number is 2k.
+  technique: tech.pair-off-with-an-involution
+  after:
+  - closed
+  - moves
+- id: odd
+  output: Adding the identity gives |G| = 2k + 1, against the hypothesis that |G| is even.
+  after:
+  - pairs
+relations:
+- relation: contrasts-with
+  target: grp.foundations.even-order-has-involution.proof-pair-each-element-with-its-inverse
+  reason: Both pair elements by inversion. That proof keeps the self-inverse elements and compares their
+    number with |G| modulo 2, which gives the parity statement. This one assumes that e is the only self-inverse
+    element and contradicts the parity of |G|, which gives existence alone.

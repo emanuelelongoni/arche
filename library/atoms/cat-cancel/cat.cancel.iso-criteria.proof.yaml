@@ -49,3 +49,9 @@ steps:
   output: f ∘ (g ∘ f) = f ∘ 1_A, so g ∘ f = 1_A when f is monic.
 - id: epic
   output: (f ∘ g) ∘ f = 1_B ∘ f, so f ∘ g = 1_B when f is epic.
+lean:
+  path: lean/Arche/Lessons/Category/CancelRules.lean
+  declaration: Arche.Lessons.Category.CancelRules.isoCriteria
+  scope: Both equivalences and the closing implication, for any arrow of any category. Step 1 uses the earlier certificates
+    that an arrow with a left inverse is monic and one with a right inverse is epic. Steps 2 and 3 are monicWithRightInverse
+    and epicWithLeftInverse. The remark that the converse is false is not part of it.

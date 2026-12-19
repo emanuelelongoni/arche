@@ -19,14 +19,14 @@ python3 tools/source.py grp.cosets.product-fibres   # an atom: see book_index in
 | 6. Finitely-Generated Groups; Group Templates | not indexed yet | | | | | | | | | |
 | 7. Special Families of Groups | not indexed yet | | | | | | | | | |
 | 8. Cosets, Index and Normal Subgroups | not indexed yet | | | | | | | | | |
-| 9. Direct Products, Cauchy's Theorem and Finite Abelian Groups | not indexed yet | | | | | | | | | |
-| 10. The Isomorphism Theorems | not indexed yet | | | | | | | | | |
+| [9. Direct Products, Cauchy's Theorem and Finite Abelian Groups](chapter-9.md) | 74 | 69 | 4 | 0 | 1 | 20 of 22 | 23 of 26 | 9 of 12 | 7 of 74 | 15 |
+| [10. The Isomorphism Theorems](chapter-10.md) | 70 | 70 | 0 | 0 | 0 | 24 of 36 | 9 of 9 | 15 of 17 | 10 of 70 | 8 |
 | 11. Symmetric Groups | not indexed yet | | | | | | | | | |
 | 12. Group Actions | not indexed yet | | | | | | | | | |
 | 13. Sylow Theory | not indexed yet | | | | | | | | | |
 | Appendix A. Background | not indexed yet | | | | | | | | | |
 | Appendix B. Partially Ordered Sets and Lattices | not indexed yet | | | | | | | | | |
-| **Indexed so far** | 100 | 99 | 0 | 1 | 0 | 35 of 43 | 26 of 26 | 18 of 20 | 6 of 100 | 10 |
+| **Indexed so far** | 244 | 238 | 4 | 1 | 1 | 79 of 101 | 58 of 61 | 42 of 49 | 23 of 244 | 33 |
 <!-- /table -->
 
 Each column counts entries, and the figures after "of" say what they are out of. A theorem with several clauses, or an exercise with several parts, can have several entries. None of these figures counts an independent review or the owner's acceptance.

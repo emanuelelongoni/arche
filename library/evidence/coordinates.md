@@ -102,7 +102,7 @@ their own keys. Check intervening claims before taking any one.
 | L.p013-016 | background/bezout | Contents, multiplicity, integer and polynomial tools beyond labels |
 | L.p017-020 | matrix/operations | Entry rules and special matrices |
 | L.p021-024 | matrix/determinant | Matrix identities and determinant background |
-| L.p025-028 | partitions/classes | Equivalence and partitions, including the two directions |
+| L.p025-028 | partitions/classes | Equivalence and partitions. The two directions of Theorem 0.22 (PDF 29–30) are [matched](source-matches.md) to an existing atom |
 | L.p029-032 | quotient/invariant | Quotient examples and transition to canonical forms |
 | L.p033-036 | invariant/complete | Distinguish an invariant from a full classification |
 | L.p037-040 | structures/carrier | End of preliminaries and start of Part I |

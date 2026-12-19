@@ -31,6 +31,7 @@ import Arche.Lessons.Category.Factorisations
 import Arche.Lessons.Category.FamiliarLimits
 import Arche.Lessons.Category.FamilyProducts
 import Arche.Lessons.Category.Ferry
+import Arche.Lessons.Category.FiniteLimits
 import Arche.Lessons.Category.FiniteProducts
 import Arche.Lessons.Category.Forget
 import Arche.Lessons.Category.FormalDuality

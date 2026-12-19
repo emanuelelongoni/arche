@@ -37,11 +37,13 @@ Where we differ from the book:
 * PDF 211, stage (iii) of the sketch, writes p with the index of the arrow
   where the index of the target of the arrow is meant. Theorem 99* on the same
   page has the right indices.
-* PDF 209 says that the proof of Theorem 98 works equally well if it starts
-  from the product of all three objects of the corner. With the two arrows of
-  that proof it does not. The third coordinate stays free, and the
-  equaliser can be too large. It has to be equated with the common value as
-  well, as in Theorem 99*.
+* PDF 209 remarks, after the proof of Theorem 98, that the argument works
+  equally well from the product of all three objects of the corner, with the
+  third object carried along. The remark names no other arrows and no further
+  condition. With the two arrows of that proof it fails at the step of
+  uniqueness: the third coordinate stays free, and the equaliser can be too
+  large. The remark is true if the third coordinate is equated with the common
+  value as well, as in Theorem 99\*.
 
 ## Which categories are complete
 

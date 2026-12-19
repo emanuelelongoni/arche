@@ -56,10 +56,12 @@ annotations:
 lean:
   path: lean/Arche/Lessons/RootsOfUnity.lean
   declaration: Arche.RootsOfUnity.separable_iff
-  scope: |-
+  scope: >-
     Every field F, every n ≥ 1 and every splitting field L of Xⁿ − 1. The first conjunct is the gloss on the
     characteristic in condition 1. The second says that the four conditions are equivalent, with a multiple root
-    read as (X − a)² dividing the polynomial over the extension. Step 1 is combine and coprime, with the
+    read as (X − a)² dividing the polynomial over the extension, and with the extensions of condition 3 in the
+    universe of L. The last two conjuncts free condition 3 from L. If n ≠ 0 in F, then no extension in any
+    universe has a multiple root. Conversely, n ≠ 0 in F follows if no extension in a universe at least as large
+    as that of F has one, because such a universe contains a copy of F. Step 1 is combine and coprime, with the
     coefficients −1 and X/n. Step 2 is no_double, for any polynomial. Step 3 is the specialisation to L. Step 4
-    is double_one, which also differentiates (X − 1)g. The extensions in condition 3 lie in the universe of L,
-    which is arbitrary.
+    is double_one, which also differentiates (X − 1)g, and the failure over F itself is the last conjunct.

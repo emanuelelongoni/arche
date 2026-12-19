@@ -18,7 +18,7 @@ body: |-
   *Step 5: arrows indexed by given sets.* Use the sets $S_X$ and the bijections $e_X$ of the given family. Putting $s = e_X(h)$ in the definition of $T_j$ gives $T_j(e_X(h)) = e_Y(h \circ j)$, because $e_X^{-1}(e_X(h)) = h$. Now let $s \in S_X$ and put $h = e_X^{-1}(s)$, so that $s = e_X(h)$. By the formula just proved and the equations of steps 2 and 3,
   $$T_{1_X}(s) = e_X(h \circ 1_X) = e_X(h) = s,$$
   $$T_k(T_j(s)) = T_k\bigl(e_Y(h \circ j)\bigr) = e_Z\bigl((h \circ j) \circ k\bigr) = e_Z\bigl(h \circ (j \circ k)\bigr) = T_{j \circ k}(s).$$
-  As in step 4, these are the identity law and the composition law for $j^\star \mapsto T_j$ on $C^{op}$. This proves part 3. $\blacksquare$
+  As in step 4, these are the identity law and the composition law for $j^\star \mapsto T_j$ on $C^{op}$. This proves part 3. If $S_X = C(X, B)$ and $e_X$ is the identity, the definition reads $T_j(h) = h \circ j$, so $T_j = C(j, B)$ and the functor is that of part 2. $\blacksquare$
 
   *Where the hypotheses enter.* Local smallness is used in step 1, to make $C(X, B)$ an object of $\mathbf{Set}$. In step 5 the given sets $S_X$ take over this role, so there only the arrows into $B$ have to be indexed by sets. No choice is made, because the family is given. The equations $h \circ 1_X = h$ and $h \circ (j \circ k) = (h \circ j) \circ k$ hold in any category. They use one identity law, with the identity applied first, and associativity. The other identity law is not used, and no arrow is inverted. If no arrow goes from $X$ to $B$, then $C(X, B)$ is empty, $C(j, B)$ is the empty function, and the equations have no $h$ to test.
 source:
@@ -72,10 +72,12 @@ steps:
 lean:
   path: lean/Arche/Lessons/Category/ContravariantHom.lean
   declaration: Arche.Lessons.Category.ContravariantHom.contravariantHom
-  scope: All three parts, for any category C and any object B. Local smallness is that the arrows between
-    two objects form a type in Type v, with the objects in an independent universe. precompose is step 1,
-    precompose_id and precompose_comp are steps 2 and 3, with one use each of an identity law and of associativity.
-    opposite_rules and contravariant are step 4, and they give a functor from the opposite category to Type
-    v. coded_apply, coded_id, coded_comp and indexed are step 5. The family of types and bijections is an
-    argument there. The types lie in a third universe, unrelated to v, and only arrows into B are coded, so
-    part 3 puts no size condition on the other arrows. Composition is written in diagram order.
+  scope: >-
+    All three parts, for any category C and any object B. Local smallness is that the arrows between two objects
+    form a type in Type v, with the objects in an independent universe. precompose is step 1, precompose_id and
+    precompose_comp are steps 2 and 3, with one use each of an identity law and of associativity. opposite_rules
+    and contravariant are step 4, and they give a functor from the opposite category to Type v. coded_apply,
+    coded_id, coded_comp and indexed are step 5. The family of types and bijections is an argument there. The
+    types lie in a third universe, unrelated to v, and only arrows into B are coded, so part 3 puts no size
+    condition on the other arrows. The last conjunct, coded_identity, is the remark that part 3 becomes part 2
+    when S_X = C(X, B) and e_X is the identity. Composition is written in diagram order.

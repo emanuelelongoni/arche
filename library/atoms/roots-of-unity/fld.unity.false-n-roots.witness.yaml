@@ -70,8 +70,11 @@ annotations:
 lean:
   path: lean/Arche/Lessons/RootsOfUnity.lean
   declaration: Arche.RootsOfUnity.false_n_roots
-  scope: |-
+  scope: >-
     The first conjunct holds for every prime p and every algebraic closure of the field of p elements. It gives
     the zero derivative (step 1), the identity Xᵖ − 1 = (X − 1)ᵖ (step 2), the root set {1} with 1 < p, and so a
-    number of roots different from p (step 3). The binomial coefficients are handled in add_one_pow_prime as in the
-    prose. The second conjunct negates the universal claim, at p = 2. The true case in the claim is distinct_roots.
+    number of roots different from p (step 3). The binomial coefficients are handled in add_one_pow_prime as in
+    the prose. The second conjunct negates the universal claim, at p = 2. The third is step 4, for every field F
+    of prime characteristic p, every n ≥ 1 divisible by p and every extension K, with both bounds, at most n − 1
+    and less than n. It is the lemma repeated_bound, which factors out (X − 1)² by double_one and counts the
+    roots of g. The true case in the claim is distinct_roots.

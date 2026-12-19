@@ -62,14 +62,18 @@ solves: x.cat.adjoint.two-definitions
 lean:
   path: lean/Arche/Lessons/Category/AdjunctionDefinitions.lean
   declaration: Arche.Lessons.Category.AdjunctionDefinitions.two_definitions
-  scope: The whole solution, for arbitrary categories C and D with independent universes for objects and arrows
-    and fixed functors F and G in opposite directions, with no further hypothesis. Concludes an equivalence
-    between the structures HomAdjunction (cat.adjoint.hom) and UnitAdjunction (cat.adjoint.unit-counit), whose
-    forward map has the two images of identities as components and whose inverse has the maps T and S of the
-    prose as its bijection and inverse. transpose_formula, transpose_counit and inverse_formula are step 1,
+  scope: >-
+    The whole solution, for arbitrary categories C and D with independent universes for objects and arrows and
+    fixed functors F and G in opposite directions, with no further hypothesis. Concludes an equivalence between
+    the structures HomAdjunction (cat.adjoint.hom) and UnitAdjunction (cat.adjoint.unit-counit), whose forward
+    map has the two images of identities as components and whose inverse has the maps T and S of the prose as
+    its bijection and inverse. transpose_formula, transpose_counit and inverse_formula are step 1,
     Adjoint.square is step 2, counit_square is step 3, triangle_left_of_hom and triangle_right_of_hom are step
-    4, S_T and T_S are step 5, T_natural_right and T_natural_left are step 6, return_hom is step 7 and return_unit
-    is step 8. The separate theorem no_objects proves one sentence of the closing remark, that C has no objects if and only if D has none. It constructs no adjunction. For such categories two_definitions applies unchanged, and the naturality squares, the triangles and the bijections it checks are vacuous, because each of them is quantified over objects of C or D.
+    4, S_T and T_S are step 5, T_natural_right and T_natural_left are step 6, return_hom is step 7 and
+    return_unit is step 8. The separate theorem no_objects proves one sentence of the closing remark, that C has
+    no objects if and only if D has none. It constructs no adjunction. For such categories two_definitions
+    applies unchanged, and the naturality squares, the triangles and the bijections it checks are vacuous,
+    because each of them is quantified over objects of C or D.
 references:
 - arche.adjunction.two-definitions
 - B.x5.1.unit

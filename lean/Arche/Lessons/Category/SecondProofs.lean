@@ -28,16 +28,11 @@ open PairingSchemes QuotientSchemes
 
 variable {G : Type u} {H : Type v} [Group G] [Group H]
 
-/-- The relation "equal values". -/
-def equalValues {Y : Type u} {Z : Type v} (f : Y → Z) : Setoid Y where
-  r x y := f x = f y
-  iseqv := ⟨fun _ => rfl, Eq.symm, Eq.trans⟩
-
 /-- The homomorphism onto its image. -/
 def ontoImage (f : G →* H) (x : G) : f.range := ⟨f x, x, rfl⟩
 
 /-- cat.forks.image-scheme.proof, step 1. Change one factor at a time, then both. -/
-theorem valuesCongruence (f : G →* H) : Congruence (equalValues f) := by
+theorem valuesCongruence (f : G →* H) : Congruence (Setoid.ker f) := by
   have right {x y : G} (z : G) (h : f x = f y) : f (x * z) = f (y * z) := by
     calc
       f (x * z) = f x * f z := map_mul f x z
@@ -52,12 +47,12 @@ theorem valuesCongruence (f : G →* H) : Congruence (equalValues f) := by
   exact (right y hx).trans (left x' hy)
 
 /-- cat.forks.image-scheme.proof, step 2. -/
-theorem valuesScheme (f : G →* H) : Scheme (equalValues f) (ontoImage f) :=
+theorem valuesScheme (f : G →* H) : Scheme (Setoid.ker f) (ontoImage f) :=
   ⟨fun _ _ h => Subtype.ext h, fun _ _ h => congrArg Subtype.val h, fun ⟨_, x, hx⟩ => ⟨x, Subtype.ext hx⟩⟩
 
 /-- cat.forks.image-scheme, both clauses. The last one is step 3. -/
 theorem imageScheme (f : G →* H) :
-    Congruence (equalValues f) ∧ Scheme (equalValues f) (ontoImage f) ∧
+    Congruence (Setoid.ker f) ∧ Scheme (Setoid.ker f) (ontoImage f) ∧
     (∀ x y, ontoImage f x * ontoImage f y = ontoImage f (x * y)) ∧
     ∀ op : f.range → f.range → f.range,
       (∀ x y, op (ontoImage f x) (ontoImage f y) = ontoImage f (x * y)) → ∀ a b, op a b = a * b := by
@@ -242,7 +237,7 @@ theorem coequaliserOnto {X Y Q : GrpCat.{u}} {f g : X ⟶ Y} {q : Y ⟶ Q} (h : 
 
 /-- cat.coequalisers.groups-quotient.proof. -/
 theorem coequaliserQuotient {X Y Q : GrpCat.{u}} (f g : X ⟶ Y) (q : Y ⟶ Q) (h : Coequaliser f g q) :
-    Congruence (equalValues q.hom) ∧ Function.Surjective q.hom ∧ Scheme (equalValues q.hom) q.hom ∧
+    Congruence (Setoid.ker q.hom) ∧ Function.Surjective q.hom ∧ Scheme (Setoid.ker q.hom) q.hom ∧
     (∀ y y', q.hom y * q.hom y' = q.hom (y * y')) ∧
     ∀ op : Q → Q → Q, (∀ y y', op (q.hom y) (q.hom y') = q.hom (y * y')) → ∀ a b, op a b = a * b := by
   -- Step 1. The theorem on the image, for `q`.
@@ -267,24 +262,21 @@ attribute [local instance] Monic.setoid
 
 variable {D : Type u}
 
-/-- The set of values of a subobject of a set. -/
-def values (i : Monic D) : Set D := Set.range i.arrow
-
 /-- The rule of cat.receipts.image.proof-from-subsets. A subset goes to the class of its inclusion. -/
 def classOf (A : Set D) : SubobjectMeets.Sub D := cls (Subobjects.subset A)
 
 /-- cat.receipts.image.proof-from-subsets, step 1. A factor cannot lose values. -/
-theorem fewerValues {i j : Monic D} (h : i.Le j) : values i ⊆ values j := by
+theorem fewerValues {i j : Monic D} (h : i.Le j) : Subobjects.image i ⊆ Subobjects.image j := by
   obtain ⟨k, hk⟩ := h
   rintro _ ⟨x, rfl⟩
   exact ⟨k x, types_congr_hom hk x⟩
 
 /-- Step 1. Equivalent subobjects have the same image. -/
-theorem sameValues {i j : Monic D} (h : i ≈ j) : values i = values j :=
+theorem sameValues {i j : Monic D} (h : i ≈ j) : Subobjects.image i = Subobjects.image j :=
   Set.Subset.antisymm (fewerValues h.1) (fewerValues h.2)
 
 /-- The image of the inclusion of `A` is `A`. -/
-theorem inclusionValues (A : Set D) : values (Subobjects.subset A) = A := by
+theorem inclusionValues (A : Set D) : Subobjects.image (Subobjects.subset A) = A := by
   ext x
   exact ⟨fun ⟨a, ha⟩ => ha ▸ a.2, fun hx => ⟨⟨x, hx⟩, rfl⟩⟩
 
@@ -295,22 +287,22 @@ theorem classOneToOne : Function.Injective (classOf (D := D)) := by
   exact (inclusionValues A).symm.trans ((sameValues equivalent).trans (inclusionValues B))
 
 /-- Step 3. An injection is equivalent to the inclusion of its image. -/
-theorem inclusionOfImage (i : Monic D) : i ≈ Subobjects.subset (values i) := by
+theorem inclusionOfImage (i : Monic D) : i ≈ Subobjects.subset (Subobjects.image i) := by
   have injective := (Cancellation.monoSet i.arrow).mp i.mono
-  let e (x : i.source) : ↥(values i) := ⟨i.arrow x, x, rfl⟩
+  let e (x : i.source) : ↥(Subobjects.image i) := ⟨i.arrow x, x, rfl⟩
   have bijective : Function.Bijective e :=
     ⟨fun _ _ h => injective (congrArg Subtype.val h), fun ⟨_, x, hx⟩ => ⟨x, Subtype.ext hx⟩⟩
   obtain ⟨d, _, right⟩ := Function.bijective_iff_has_inverse.mp bijective
   exact ⟨⟨TypeCat.ofHom e, TypeCat.homEquiv.injective (funext fun _ => rfl)⟩,
     ⟨TypeCat.ofHom d, TypeCat.homEquiv.injective (funext fun a => congrArg Subtype.val (right a))⟩⟩
 
-/-- The way back. The class of an injection goes to its image. -/
-def subsetOf : SubobjectMeets.Sub D → Set D := Quotient.lift values fun _ _ => sameValues
+/-- The inverse rule of step 4. The class of an injection goes to its image. -/
+def subsetOf : SubobjectMeets.Sub D → Set D := Quotient.lift Subobjects.image fun _ _ => sameValues
 
-/-- Step 4. The order is the order of the images. -/
-theorem orderOfValues (i j : Monic D) : i.Le j ↔ values i ⊆ values j := by
+/-- Step 5. The order is the order of the images. -/
+theorem orderOfValues (i j : Monic D) : i.Le j ↔ Subobjects.image i ⊆ Subobjects.image j := by
   refine ⟨fewerValues, fun h => ?_⟩
-  have between : (Subobjects.subset (values i)).Le (Subobjects.subset (values j)) :=
+  have between : (Subobjects.subset (Subobjects.image i)).Le (Subobjects.subset (Subobjects.image j)) :=
     ⟨TypeCat.ofHom fun a => ⟨a.1, h a.2⟩, TypeCat.homEquiv.injective (funext fun _ => rfl)⟩
   exact ((inclusionOfImage i).1.trans between).trans (inclusionOfImage j).2
 
@@ -325,7 +317,7 @@ theorem subsetsToClasses (D : Type u) :
   have onto : Function.Surjective (classOf (D := D)) := by
     intro c
     obtain ⟨i, rfl⟩ := Quotient.exists_rep c
-    exact ⟨values i, (Quotient.sound (inclusionOfImage i)).symm⟩
+    exact ⟨Subobjects.image i, (Quotient.sound (inclusionOfImage i)).symm⟩
   have back : Function.RightInverse (classOf (D := D)) subsetOf := inclusionValues
   have there : Function.LeftInverse (classOf (D := D)) subsetOf := by
     intro c
@@ -345,7 +337,7 @@ open Classifiers
 variable {C : Type u} [Category.{v} C] {One Ω Ω' : C} {tr : One ⟶ Ω}
 
 /-- cat.classifiers.transport.proof, step 1. The square with `j` at the bottom is a pullback. Only
-cancelling `j` is used. -/
+cancelling `j` is used. It is `Classifiers.stretch` for the arrow `tr`, written out. -/
 theorem monicSquare (j : Ω ⟶ Ω') (hj : Mono j) : Pullback j (tr ≫ j) tr (𝟙 One) := by
   refine ⟨(Category.id_comp _).symm, fun T a b e => ?_⟩
   have cancelled : b ≫ tr = a :=

@@ -3,7 +3,7 @@ kind: proof
 cluster: cat-receipts
 status: draft
 body: |-
-  The other proof, [[cat.receipts.image.proof]], sends a class to its image, and has to show first that the image does not depend on the member of the class. This one sends a subset to a class, and here nothing has to be checked to have a rule. The reader also sees each class represented by one standard member, an inclusion.
+  The other proof, [[cat.receipts.image.proof]], sends a class to its image, and has to show first that the image does not depend on the member of the class. This one sends a subset to a class. A subset has only one inclusion, so here no choice is made that the value could depend on. The reader also sees each class represented by one standard member, an inclusion.
 
   *The rule.* Send a subset $A$ of $D$ to the class of its inclusion $s_A \colon A \to D$. An inclusion is injective, so it is a monic arrow. The image of $s_A$ is $A$.
 
@@ -64,5 +64,4 @@ lean:
   scope: >-
     The whole statement for every set D of one arbitrary universe. The rule is classOf. Step 1 is fewerValues
     and sameValues, step 2 is classOneToOne with inclusionValues, step 3 is inclusionOfImage and step 5 is
-    orderOfValues. For step 4 the inverse rule is named and both composites are proved. The lemmas of the
-    first proof and Mathlib's Types.subobjectEquivSet are not used.
+    orderOfValues. For step 4 the inverse rule is named and both composites are proved. The lemmas of the first proof (only its definition of the image is shared) and Mathlib's Types.subobjectEquivSet are not used.

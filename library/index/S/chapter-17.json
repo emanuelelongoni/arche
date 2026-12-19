@@ -603,26 +603,28 @@
       "about": "The co-equalizer of two group homomorphisms is a quotient of the target by a congruence.",
       "status": "exact",
       "atoms": [
+        "cat.coequalisers.groups-quotient",
         "cat.coequalisers.groups",
         "grp.order.congruence-on-group",
         "grp.homs.quotient-universal-property"
       ],
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
+          "cat.coequalisers.groups-quotient.proof",
           "cat.coequalisers.groups.proof"
         ],
-        "note": "The book applies its theorem on congruences to a given coequaliser. We construct one by the normal closure and compare every other one with it."
+        "note": "The first proof applies the theorem on congruences to a given coequaliser, as the book does, and adds the missing step that q is onto. The second constructs a coequaliser by the normal closure and compares every other one with it."
       },
       "print": {
         "where": "proof",
         "fault": "incomplete",
         "note": "Theorem 9 only identifies the image $q(Y)$ with the quotient by the congruence. That $q$ is onto, so that $Q$ itself is the quotient, is needed and not mentioned. It follows by factoring $q$ through its image and using uniqueness.",
         "corrected": [
-          "cat.coequalisers.groups"
+          "cat.coequalisers.groups-quotient.proof"
         ]
       },
-      "note": "Clause 2 is the claim of the book. Clause 1 adds existence and names the congruence."
+      "note": "The first atom is the claim of the book. The second adds existence and names the congruence."
     },
     {
       "id": "S.n17.6.top",

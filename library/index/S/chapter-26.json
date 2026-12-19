@@ -264,16 +264,18 @@
       "about": "A natural numbers object in a nice enough category is point-infinite.",
       "status": "exact",
       "atoms": [
+        "cat.numbers.infinite-with-product",
         "cat.numbers.infinite"
       ],
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
+          "cat.numbers.infinite-with-product.proof",
           "cat.numbers.infinite.proof"
         ],
-        "note": "The book cancels successors with the predecessor, so it uses N × N. We cut the sequence off and compare even with odd places, without a product. A closing paragraph of our proof gives the cancelling by the predecessor."
+        "note": "By the predecessor, as in the book: a repetition is stepped back until zero would be a successor. The second proof does without the product N × N. It cuts the sequence off and compares even with odd places."
       },
-      "note": "Clause 2, for every category with a non-trivial natural numbers object. A paragraph of the statement gives the case of the book."
+      "note": "Clause 2 of both atoms. The first assumes a product N × N and a non-trivial natural numbers object, and a paragraph gives the case of the book. The second needs no product."
     },
     {
       "id": "S.t125.2",
@@ -285,16 +287,18 @@
       "about": "A natural numbers object in a nice enough category is Dedekind-infinite.",
       "status": "exact",
       "atoms": [
+        "cat.numbers.infinite-with-product",
         "cat.numbers.infinite"
       ],
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
+          "cat.numbers.infinite-with-product.proof",
           "cat.numbers.infinite.proof"
         ],
-        "note": "Point-injective by the predecessor, as in the book. Not point-surjective by a sequence that jumps back to zero, where the book uses the predecessor again."
+        "note": "By the predecessor, as in the book, both for point-injective and for not point-surjective. The second proof gets the latter from a sequence that jumps back to zero."
       },
-      "note": "Clauses 1 and 3. Clause 3 uses only a product N × N."
+      "note": "Clause 1 of the first atom, clauses 1 and 3 of the second. Both use only a product N × N and that the natural numbers object is non-trivial."
     },
     {
       "id": "S.n26.2.finset",
@@ -405,18 +409,20 @@
         248
       ],
       "about": "A subobject of $N$ that contains zero and is closed under successor is isomorphic to $N$.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "cat.numbers.induction-with-classifier",
         "cat.numbers.induction"
       ],
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
+          "cat.numbers.induction-with-classifier.proof",
           "cat.numbers.induction.proof"
         ],
-        "note": "The first two steps are the same. Then the book goes through epic and the subobject classifier, and we cancel the monic arrow at once. A closing paragraph describes the longer way."
+        "note": "As in the book: a right inverse makes the arrow epic, and with a subobject classifier monic and epic give an isomorphism. The second proof has the same first step and then cancels the monic arrow."
       },
-      "note": "Without any assumption besides the terminal object and the natural numbers object. The conclusion is that the given arrow is an isomorphism."
+      "note": "Clause 2 of the first atom, with a subobject classifier. The book's definition of a classifier also asks for all pullbacks. The atom does not need them. The second atom is stronger: it needs only the terminal object and the natural numbers object. In both the given arrow is an isomorphism."
     },
     {
       "id": "S.n26.4.unary",

@@ -9,7 +9,7 @@ body: |-
 
   *Step 1: $\sim$ is a congruence.* Having equal values is reflexive, symmetric and transitive, because equality is. Let $x \sim y$, so $f(x) = f(y)$, and let $z \in G$. Then
   $$f(xz) = f(x) f(z) = f(y) f(z) = f(yz), \qquad f(zx) = f(z) f(x) = f(z) f(y) = f(zy) .$$
-  So $xz \sim yz$ and $zx \sim zy$. This is the decisive step, and the only one that uses that $f$ preserves products. It allows us to change one factor at a time. If $x \sim x'$ and $y \sim y'$, then $xy \sim x'y \sim x'y'$.
+  So $xz \sim yz$ and $zx \sim zy$. This is the decisive step. It uses that $f$ preserves products, and it allows us to change one factor at a time. If $x \sim x'$ and $y \sim y'$, then $xy \sim x'y \sim x'y'$.
 
   *Step 2: the image is a scheme.* If $x \sim y$ then $q(x) = q(y)$, and conversely, since both say that $f(x) = f(y)$. Every member of $\operatorname{im} f$ is $f(x) = q(x)$ for some $x$. These are the three clauses.
 
@@ -50,5 +50,4 @@ lean:
   declaration: Arche.Lessons.Category.SecondProofs.imageScheme
   scope: >-
     Both clauses, for groups in two independent universes. Step 1 is valuesCongruence, with one factor
-    changed at a time, and step 2 is valuesScheme. Step 3 is proved in the declaration itself. No kernel,
-    coset or quotient group occurs. The example is the lemma powersOfI.
+    changed at a time, and step 2 is valuesScheme. Step 3 is proved in the declaration itself. No kernel subgroup, coset or quotient group occurs. The example is the lemma powersOfI.

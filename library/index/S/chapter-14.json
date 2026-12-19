@@ -189,14 +189,16 @@
       "status": "exact",
       "atoms": [
         "cat.terminal.projections-epic",
+        "cat.terminal.projections-epic.witness-four-objects",
         "cat.terminal.projections-epic.witness"
       ],
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
+          "cat.terminal.projections-epic.witness-four-objects",
           "cat.terminal.projections-epic.witness"
         ],
-        "note": "The book builds a category with four objects. Our witness is in the category of sets, with an empty factor."
+        "note": "The same category with four objects, with all arrows and composites listed and the laws of a category checked. A second witness is in the category of sets, with an empty factor."
       },
       "print": {
         "where": "claim",
@@ -376,20 +378,23 @@
       "status": "exact",
       "atoms": [
         "cat.terminal.times-identity-faithful",
+        "cat.terminal.times-identity-faithful.witness-four-objects",
         "cat.terminal.times-identity-faithful.witness"
       ],
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
+          "cat.terminal.times-identity-faithful.witness-four-objects",
           "cat.terminal.times-identity-faithful.witness"
         ],
-        "note": "The book uses its category with four objects again. Our witness is in the category of sets, with an empty factor, where the two products needed clearly exist."
+        "note": "The same category and the same equation of pairs. We add the check that $X^\\prime$ and $Y$ have a product. A second witness is in the category of sets, with an empty factor."
       },
       "print": {
         "where": "proof",
         "fault": "incomplete",
         "note": "The definition of $f\\times1_Y$ needs a product $X^\\prime\\times Y$ in the four-object category, and the book does not check that there is one. It exists: $V$ with $f\\circ\\pi_1$ and $\\pi_2$ is the only wedge, so the example stands.",
         "corrected": [
+          "cat.terminal.times-identity-faithful.witness-four-objects",
           "cat.terminal.times-identity-faithful.witness"
         ]
       }

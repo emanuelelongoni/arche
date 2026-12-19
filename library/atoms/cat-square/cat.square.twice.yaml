@@ -1,0 +1,45 @@
+id: cat.square.twice
+kind: statement
+cluster: cat-square
+status: draft
+body: |-
+  **Theorem (reversing twice).** Let $C$ be a category. The sense in which $(C^{op})^{op}$ is $C$ depends on what the star in [[cat.square.opposite]] means.
+
+  *The star as a change of ends.* Suppose first that $f^\star$ is the arrow $f$ itself, with its source and target exchanged. This is Smith's definition. Then the following hold.
+
+  1. $(C^{op})^{op} = C$. The two categories have the same objects, the same arrows from $A$ to $B$ for all objects $A$ and $B$, the same identities and the same composites.
+  2. For every category $D$, we have $D^{op} = C$ exactly when $D = C^{op}$. So $C$ is the opposite of one category and no other, namely $C^{op}$. When $C$ has one object and one arrow, that category is $C$ itself.
+  3. Let a diagram in $C$ be given: a directed graph, an object for each vertex, and an arrow $D_e : D_i \to D_j$ for each edge $e : i \to j$. Reversing it reverses every edge and gives a diagram in $C^{op}$ with the same labels. Reversing it twice returns the original diagram in $C$, with the same composite along every path.
+
+  *The star as a mark.* Suppose now that $f^\star$ is a marked copy of $f$, as when $C^{op}$ is built from new symbols. After two reversals an arrow $A \to B$ is $f^{\star\star}$ for exactly one $f : A \to B$ in $C$, and equality is replaced by an isomorphism.
+
+  4. Define $T : C \to (C^{op})^{op}$ and $U : (C^{op})^{op} \to C$ by leaving every object alone and putting $T(f) = f^{\star\star}$ and $U(f^{\star\star}) = f$. Both are functors, and
+     $$U \circ T = 1_C, \qquad T \circ U = 1_{(C^{op})^{op}}.$$
+  5. If a diagram in $C$ is reversed twice, its graph and its objects return and each label $f$ becomes $f^{\star\star}$. If $c$ is the composite along a path in the original diagram, then the composite along the same path in the new diagram is $T(c)$. So two paths with the same ends have equal composites in one diagram exactly when they do in the other.
+
+  The composite along a path with no edges is the identity of the object at its vertex.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: twice
+references:
+- S.p075-078.opposite
+- S.p075-078.twice
+- S.p079-082.another
+- S.p079-082.every
+- S.p349-352.opposite
+requires:
+- atom: cat.square.opposite
+  capability: read
+  reason: Read the construction that is applied twice, and the star whose two meanings are separated.
+- atom: cat.square.opposite-laws
+  capability: read
+  reason: The opposite must be a category before its opposite can be formed.
+- atom: cat.products.arrows
+  capability: read
+  reason: A category is given by its objects, arrows, identities and composites.
+- atom: cat.square.paths
+  capability: read
+  reason: Read diagrams as objects and arrows on a directed graph, with a composite along each path.
+- atom: cat.forget.functor
+  capability: read
+  reason: Part 4 asserts that T and U are functors.

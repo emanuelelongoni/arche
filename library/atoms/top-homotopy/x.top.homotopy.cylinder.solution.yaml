@@ -28,7 +28,7 @@ body: |-
 
   *Step 5: read off the three equivalences.* By steps 2 and 3, $s \circ d_0 \simeq \mathrm{id}_X$ and $d_0 \circ s \simeq \mathrm{id}_{X \times I}$. So $d_0$ is a homotopy equivalence with homotopy inverse $s$. By steps 2 and 4 the same holds for $d_1$, again with homotopy inverse $s$. The two conditions for $d_0$ and $s$ are also the two conditions for $s$ and $d_0$. So $s$ is a homotopy equivalence, with homotopy inverse $d_0$, and in the same way $d_1$ is another homotopy inverse of $s$. $\blacksquare$
 
-  *Where the hypotheses enter.* Nothing about $X$ is used except that it is a topological space, because $H_0$ and $H_1$ leave the first coordinate alone. What matters is that $I$ is a segment of real numbers: the point between $t$ and an end at proportion $u$ is again in $I$, and it depends continuously on $t$ and $u$ together. If $X$ is empty then so is the cylinder, and all the maps above are the empty map.
+  *Where the hypotheses enter.* Nothing about $X$ is used except that it is a topological space, because $H_0$ and $H_1$ leave the first coordinate alone. What matters is that $I$ is a segment of real numbers: the point between $t$ and an end at proportion $u$ is again in $I$, and it depends continuously on $t$ and $u$ together. The space $X$ may be empty. The same formulas then define the maps on empty spaces, and every step holds as written.
 source:
   path: library/sources/B.x6.1.json
   part: intact.solution
@@ -77,3 +77,16 @@ steps:
   - retract
   - lower
   - upper
+lean:
+  path: lean/Arche/Lessons/Topology/Cylinder.lean
+  declaration: Arche.Lessons.Topology.Cylinder.cylinder
+  scope: >-
+    The whole exercise for every topological space X in any universe, with no further hypothesis, so
+    empty X is included. The type contains the rules of d₀, d₁ and s, both identities of step 2, the two
+    homotopies of steps 3 and 4 with their coordinates x, ut and x, 1 − u(1 − t), the four statements
+    naming a homotopy inverse (s for each end, each end for s) and the three equivalences. Steps 1 to 4
+    are lowerEnd, upperEnd and projection, then retract and stay (the map K), then values and lower, then
+    upperValues and upper. Step 5 is the have conclude and IsHomotopyInverse.swap. A homotopy is the structure
+    Deformation, a continuous map on X × I with the two boundary equations as fields. The companions homotopic_iff
+    and isHomotopyEquivalence_iff compare these definitions with Mathlib's, which put the deformation time
+    first.

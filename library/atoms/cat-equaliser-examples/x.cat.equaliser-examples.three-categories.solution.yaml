@@ -1,0 +1,63 @@
+id: x.cat.equaliser-examples.three-categories.solution
+kind: solution
+cluster: cat-equaliser-examples
+status: draft
+body: |-
+  *Idea.* Take the subset on which two functions agree, once for each place where a set can vary. Then check that the given functions restrict to these subsets.
+
+  (a) Let $f, g \colon (X, p) \to (Y, q)$ be two arrows of $\mathsf{M}_2$, and put $E = \lbrace x \in X : f(x) = g(x) \rbrace$, with inclusion $i \colon E \to X$. For $x \in E$
+  $$f(p(x)) = q(f(x)) = q(g(x)) = g(p(x)) ,$$
+  so $p(x) \in E$. So $p$ restricts to a function $\hat p \colon E \to E$. It is idempotent because $p$ is, and $i \circ \hat p = p \circ i$. So $i$ is an arrow from $(E, \hat p)$ to $(X, p)$, and $f \circ i = g \circ i$.
+
+  Let $m \colon (D, d) \to (X, p)$ be an arrow with $f \circ m = g \circ m$. All its values lie in $E$. Let $u \colon D \to E$ have the same values as $m$. It is the only function with $i \circ u = m$. It commutes with the idempotents, since $u(d(z)) = m(d(z)) = p(m(z)) = \hat p(u(z))$ for every $z \in D$. So $i$ is an equaliser of $f$ and $g$.
+
+  (b) *The sets.* Put
+  $$A = \lbrace x \in X : j(x) = j'(x) \rbrace , \qquad B = \lbrace y \in Y : k(y) = k'(y) \rbrace .$$
+
+  *The function.* Let $x \in A$. Then
+  $$k(f(x)) = g(j(x)) = g(j'(x)) = k'(f(x)) ,$$
+  so $f(x) \in B$. So $f$ restricts to a function $h \colon A \to B$. The inclusions $a \colon A \to X$ and $b \colon B \to Y$ satisfy $b \circ h = f \circ a$, so $(a, b)$ is an arrow from $h$ to $f$ in $\mathsf{Set}^{\to}$. By the choice of $A$ and $B$ it is a fork on the two given arrows.
+
+  *The universal property.* Let $t \colon P \to Q$ be a function and let $(r, s)$ be an arrow from $t$ to $f$ with $j \circ r = j' \circ r$ and $k \circ s = k' \circ s$. Then all values of $r$ lie in $A$ and all values of $s$ lie in $B$. Let $u \colon P \to A$ and $v \colon Q \to B$ have the same values as $r$ and $s$. They are the only functions with $a \circ u = r$ and $b \circ v = s$. They form an arrow from $t$ to $h$, because for every $p \in P$
+  $$v(t(p)) = s(t(p)) = f(r(p)) = h(u(p)) .$$
+  So $(a, b) \colon h \to f$ is an equaliser.
+
+  (c) Let $j$ and $j'$ be two arrows from $f \colon A \to X$ to $g \colon B \to X$ in $\mathsf{Set}/X$. Put $E = \lbrace x \in A : j(x) = j'(x) \rbrace$, with inclusion $e \colon E \to A$. Make $E$ an object of $\mathsf{Set}/X$ by the function $f \circ e \colon E \to X$, which is $f$ restricted to $E$. Then $e$ is an arrow from $f \circ e$ to $f$, and $j \circ e = j' \circ e$.
+
+  Let $d \colon D \to X$ be an object, and let $w$ be an arrow from $d$ to $f$ with $j \circ w = j' \circ w$. So $f \circ w = d$, and all values of $w$ lie in $E$. Let $u \colon D \to E$ have the same values as $w$. It is the only function with $e \circ u = w$. It is an arrow from $d$ to $f \circ e$, since $f \circ e \circ u = f \circ w = d$. So $e$ is an equaliser of $j$ and $j'$ in $\mathsf{Set}/X$. $\blacksquare$
+
+  *More generally.* The results of (b) and (c) hold with any category that has all equalisers in place of the category of sets. The proof then replaces elements by arrows ([[cat.equaliser-examples.arrows-and-slices]]).
+source:
+  path: library/evidence/smith-standard.md
+references:
+- cat.equaliser-examples.arrows-and-slices
+solves: x.cat.equaliser-examples.three-categories
+annotations:
+  provenance:
+  - 'Written by Archē for #503.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: apply
+  reason: "Check the fork and the unique factorisation."
+- atom: cat.graphs.idempotent-set
+  capability: apply
+  reason: "Arrows commute with the idempotents."
+- atom: cat.slices.arrow-category
+  capability: apply
+  reason: "Arrows are commuting squares of functions."
+- atom: cat.square.slice
+  capability: apply
+  reason: "Arrows are commuting triangles over X."
+relations:
+- relation: uses
+  target: cat.forks.equaliser
+  reason: "On elements every factorisation is the one for sets."
+steps:
+- id: idempotent
+  output: "Both arrows commute with the idempotents, so p maps E into E."
+- id: restrict
+  output: "The equations of the squares show that f maps A into B."
+- id: square
+  output: "The two factors of a fork form a commuting square."
+- id: slice
+  output: "The agreement set lies over X by the restriction of f."

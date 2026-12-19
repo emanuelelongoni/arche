@@ -1,0 +1,59 @@
+id: cat.equaliser-examples.monoids.proof
+kind: proof
+cluster: cat-equaliser-examples
+status: draft
+body: |-
+  *Idea.* As a set, $E$ is the equaliser that we know from sets. It remains to check that the homomorphisms leave enough structure on $E$, and that the function given by the sets is a homomorphism.
+
+  Write the operation of every monoid as a product, and its identity element as $e$.
+
+  *Step 1: $E$ is closed.* Homomorphisms of monoids preserve the identity element, so $f(e) = e = g(e)$ and $e \in E$. Let $x, y \in E$. Then
+  $$f(xy) = f(x) f(y) = g(x) g(y) = g(xy) ,$$
+  so $xy \in E$. The operation stays associative on the subset $E$, and $e$ stays neutral. So $E$ is a monoid. The inclusion $i$ changes no element, so it is a homomorphism. By the choice of $E$ we have $f \circ i = g \circ i$.
+
+  *Step 2: every fork factors.* Let $k \colon W \to M$ be a homomorphism with $f \circ k = g \circ k$. Then $f(k(w)) = g(k(w))$ for every $w \in W$. So every value of $k$ lies in $E$. Let $u \colon W \to E$ have the same values, $u(w) = k(w)$. Since products in $E$ are products in $M$,
+  $$u(w w') = k(w w') = k(w) k(w') = u(w) u(w') , \qquad u(e) = k(e) = e .$$
+  So $u$ is a homomorphism, and $i \circ u = k$.
+
+  *Step 3: in only one way.* If $i \circ u' = k$, then $u'(w) = i(u'(w)) = k(w) = u(w)$ for every $w$. So $u' = u$, and clause 2 is proved.
+
+  *Step 4: groups.* Let $M$ and $N$ be groups. By part 1 of [[grp.homs.determined-on-generators]] $E$ is a subgroup of $M$, so it is an object of the category of groups. Steps 2 and 3 apply without change to a group $W$. The function $u$ is a homomorphism of groups, because it preserves products. $\blacksquare$
+
+  *Where the hypotheses enter.* In step 1 both conditions on a homomorphism are used, $f(e) = e$ for the identity element and $f(xy) = f(x) f(y)$ for products.
+source:
+  path: library/evidence/smith-standard.md
+references:
+- grp.homs.determined-on-generators
+proves: cat.equaliser-examples.monoids
+annotations:
+  provenance:
+  - 'Written by Archē for #503.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: apply
+  reason: "Show that every fork factors in exactly one way."
+- atom: cat.group.monoids
+  capability: apply
+  reason: "Homomorphisms preserve products and the identity element."
+- atom: cat.equalisers.all
+  capability: apply
+  reason: "The construction works for every parallel pair."
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: "The set where two homomorphisms of groups agree is a subgroup."
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: "For groups it is enough to check products."
+relations:
+- relation: same-idea-as
+  target: cat.forks.equaliser.proof
+  reason: "The same factorisation, with the check that it is a homomorphism."
+steps:
+- id: closed
+  output: "The agreement set contains e and is closed under products."
+- id: factor
+  output: "A fork has its values in E, and the restricted map is a homomorphism."
+- id: unique
+  output: "The inclusion does not change values, so the factor is forced."
+- id: groups
+  output: "For groups E is a subgroup, and the same factorisation works."

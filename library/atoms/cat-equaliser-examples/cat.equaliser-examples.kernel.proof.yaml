@@ -1,0 +1,56 @@
+id: cat.equaliser-examples.kernel.proof
+kind: proof
+cluster: cat-equaliser-examples
+status: draft
+body: |-
+  *Idea.* The kernel is the set of elements at which $f$ agrees with the trivial homomorphism. So a homomorphism into $X$ is a fork on $f$ and $o$ exactly when its values lie in the kernel.
+
+  *Step 1: the trivial homomorphism.* Let $1$ be a group with one element. The only homomorphism $X \to 1$ sends every $x$ to the one element, and the only homomorphism $1 \to Y$ sends this element to $e$ ([[cat.terminal.trivial-group]]). The composite sends every $x$ to $e$, so it is $o$. The group $1$ is a null object, so $o$ is the zero arrow.
+
+  *Step 2: the kernel is a fork.* For $x \in \ker f$ we have $f(i(x)) = f(x) = e = o(i(x))$. So $f \circ i = o \circ i$.
+
+  *Step 3: every fork factors through the kernel.* Let $k \colon W \to X$ be a homomorphism with $f \circ k = o \circ k$. Then $f(k(w)) = o(k(w)) = e$ for every $w \in W$. So $k(w) \in \ker f$. This is the decisive point. Let $u \colon W \to \ker f$ have the same values as $k$. It is a homomorphism, because products in $\ker f$ are products in $X$. We have $i \circ u = k$. This equation fixes $u(w) = k(w)$ for every $w$, so $u$ is the only such homomorphism. Clause 2 is proved.
+
+  *Step 4: every equaliser is a copy of the kernel.* Let $k \colon L \to X$ be an equaliser of $f$ and $o$. Both $k$ and $i$ are equalisers, so there are homomorphisms $v \colon L \to \ker f$ with $i \circ v = k$ and $w \colon \ker f \to L$ with $k \circ w = i$. Then
+  $$i \circ v \circ w = k \circ w = i , \qquad k \circ w \circ v = i \circ v = k .$$
+  Equalisers are monic ([[cat.pullback.cancel]]), so $v \circ w$ and $w \circ v$ are identities. So $v$ is a bijection. Since $k = i \circ v$, the map $k$ is injective and its image is $\ker f$.
+
+  *Step 5: every injective homomorphism onto the kernel is an equaliser.* Let $k \colon L \to X$ be injective with image $\ker f$. Then $f(k(x)) = e$ for every $x \in L$, so $k$ is a fork. Let $t \colon W \to X$ be a fork. By step 3 all its values lie in $\ker f$, which is the image of $k$. So for each $w$ there is exactly one $u(w) \in L$ with $k(u(w)) = t(w)$. The map $u$ is a homomorphism, because
+  $$k(u(w)\, u(w')) = t(w)\, t(w') = t(w w') = k(u(w w'))$$
+  and $k$ is injective. So $k \circ u = t$, and $u$ is the only map with this property. $\blacksquare$
+source:
+  path: library/evidence/smith-standard.md
+references:
+- cat.terminal.trivial-group
+- cat.pullback.cancel
+proves: cat.equaliser-examples.kernel
+annotations:
+  provenance:
+  - 'Written by Archē for #503.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: apply
+  reason: "Show that every fork factors in exactly one way."
+- atom: cat.terminal.trivial-group
+  capability: apply
+  reason: "The group with one element is a null object, with the trivial homomorphisms."
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: "Use the definition of the kernel and the rule for products."
+- atom: cat.pullback.cancel
+  capability: apply
+  reason: "Equalisers can be cancelled."
+- atom: cat.equaliser-examples.arrow-kernel
+  capability: apply
+  reason: "Read the trivial homomorphism as the zero arrow."
+steps:
+- id: zero
+  output: "The composite through the trivial group sends everything to e."
+- id: fork
+  output: "On the kernel f and o agree."
+- id: factor
+  output: "A fork has its values in the kernel, so it factors in exactly one way."
+- id: copy
+  output: "Two equalisers factor through each other, so k is injective with image ker f."
+- id: converse
+  output: "An injective homomorphism onto the kernel can be solved for u."

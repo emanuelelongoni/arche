@@ -37,3 +37,38 @@ Where our argument differs from the book:
 * The book says that contradictions are initial and tautologies terminal in the
   category of sentences. We add that there are no others if the language has
   negation.
+
+## Equalisers of monoids, groups, spaces and sets with an idempotent
+
+Ticket #503. Cluster [cat-equaliser-examples](../clusters/cat-equaliser-examples.json).
+
+| Unit | PDF | Atoms |
+|---|---|---|
+| `S.n17.2.mon` | 155–156 | [Equalisers of monoids and of groups](../atoms/cat-equaliser-examples/cat.equaliser-examples.monoids.yaml), clauses 1 and 2, with the [proof](../atoms/cat-equaliser-examples/cat.equaliser-examples.monoids.proof.yaml) |
+| `S.n17.2.separation` | 156 | [A category of monoids without some equalisers](../atoms/cat-equaliser-examples/cat.equaliser-examples.separation.yaml) |
+| `S.n17.2.top` | 156 | [Equalisers of spaces](../atoms/cat-equaliser-examples/cat.equaliser-examples.spaces.yaml) and the [proof](../atoms/cat-equaliser-examples/cat.equaliser-examples.spaces.proof.yaml) |
+| `S.n17.2.grp-kernel` | 156–157 | [The kernel described by arrows](../atoms/cat-equaliser-examples/cat.equaliser-examples.kernel.yaml) with the [proof](../atoms/cat-equaliser-examples/cat.equaliser-examples.kernel.proof.yaml), and the [definition in any category with a null object](../atoms/cat-equaliser-examples/cat.equaliser-examples.arrow-kernel.yaml) |
+| `S.t71` | 159, 161–162 | [Equalisers of sets with an idempotent](../atoms/cat-equaliser-examples/cat.equaliser-examples.idempotents.yaml) and the [proof](../atoms/cat-equaliser-examples/cat.equaliser-examples.idempotents.proof.yaml), and the [problem](../atoms/cat-equaliser-examples/x.cat.equaliser-examples.three-categories.yaml), part (a) |
+| `S.n17.4.bonus-arrow`, `S.n17.4.bonus-slice` | 159 | [Arrow categories and slices](../atoms/cat-equaliser-examples/cat.equaliser-examples.arrows-and-slices.yaml) with the [proof](../atoms/cat-equaliser-examples/cat.equaliser-examples.arrows-and-slices.proof.yaml), and the [problem](../atoms/cat-equaliser-examples/x.cat.equaliser-examples.three-categories.yaml) for sets, parts (b) and (c) |
+
+Where our argument differs from the book:
+
+* The book says that a category of monoids taken by itself would need an axiom
+  for equalisers, and gives no example. Our example of a category of monoids
+  without some equalisers shows that such an axiom does not follow.
+* For spaces the book names the equaliser without an argument. We prove it, and
+  say what goes wrong with a finer topology.
+* For the kernel the book shows that the inclusion is an equaliser. We also
+  find all the others, the injective homomorphisms onto the kernel. The book
+  suggests a definition of kernels of groups by arrows. We give it for every
+  category with a null object.
+* For the arrow category and the slices the book sets the task for sets and
+  gives no answer. The problem sets the same task. The theorem treats every
+  category.
+
+**A step missing in print, PDF 161–162.** The proof for sets with an idempotent
+starts from a fork. It says that the values of the fork lie in the agreement
+set, and concludes that the idempotent maps this set into itself. But the
+elements of the set need not be values of the fork. The reason is another one:
+both maps of the pair commute with the idempotents. Step 1 of our proof shows
+this for every element of the set.

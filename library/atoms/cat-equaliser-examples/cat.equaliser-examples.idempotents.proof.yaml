@@ -1,0 +1,51 @@
+id: cat.equaliser-examples.idempotents.proof
+kind: proof
+cluster: cat-equaliser-examples
+status: draft
+body: |-
+  *Idea.* Take the set where $f$ and $g$ agree. The point that needs care is that $p$ does not lead out of this set. This follows because $f$ and $g$ both commute with the idempotents.
+
+  *Step 1: $p$ preserves the agreement set.* Let $x \in E$, so $f(x) = g(x)$. Then
+  $$f(p(x)) = q(f(x)) = q(g(x)) = g(p(x)) .$$
+  The first equality holds because $f$ is a map in $\mathsf{M}_2$, and the last because $g$ is one. So $p(x) \in E$. This is the decisive step. It is about every $x$ in $E$, whether or not $x$ is a value of some fork.
+
+  *Step 2: the object and the fork.* Let $\hat p \colon E \to E$ be the function $x \mapsto p(x)$. It is idempotent, since $\hat p(\hat p(x)) = p(p(x)) = p(x) = \hat p(x)$. So $(E, \hat p)$ is an object of $\mathsf{M}_2$. For $x \in E$ we have $i(\hat p(x)) = p(x) = p(i(x))$, so $i$ is a map in $\mathsf{M}_2$. By the choice of $E$ we have $f \circ i = g \circ i$.
+
+  *Step 3: every fork factors.* Let $k \colon (W, r) \to (X, p)$ be a map with $f \circ k = g \circ k$. Then $f(k(w)) = g(k(w))$ for every $w$, so all values of $k$ lie in $E$. Let $u \colon W \to E$ have the same values as $k$. It commutes with the idempotents, since
+  $$u(r(w)) = k(r(w)) = p(k(w)) = \hat p(u(w)) .$$
+  So $u$ is a map $(W, r) \to (E, \hat p)$ with $i \circ u = k$.
+
+  *Step 4: only one way.* If $i \circ u' = k$, then $u'$ has the same values as $k$, so $u' = u$. $\blacksquare$
+
+  *Where idempotence is used.* Only in step 2, to see that $\hat p$ is idempotent. Without that line the proof gives equalisers of sets with an arbitrary self-map ([[cat.graphs.self-map]]).
+source:
+  path: library/evidence/smith-standard.md
+references:
+- cat.graphs.self-map
+proves: cat.equaliser-examples.idempotents
+annotations:
+  provenance:
+  - 'Written by Archē for #503.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: apply
+  reason: "Show that every fork factors in exactly one way."
+- atom: cat.graphs.idempotent-set
+  capability: apply
+  reason: "Maps commute with the idempotents."
+- atom: cat.equalisers.all
+  capability: apply
+  reason: "The construction works for every parallel pair."
+relations:
+- relation: uses
+  target: cat.forks.equaliser
+  reason: "On elements the factorisation is the one for sets."
+steps:
+- id: preserved
+  output: "f and g commute with the idempotents, so p maps E into E."
+- id: object
+  output: "The restriction is idempotent and the inclusion is a map."
+- id: factor
+  output: "A fork has its values in E, and the restricted function commutes with the idempotents."
+- id: unique
+  output: "The inclusion does not change values."

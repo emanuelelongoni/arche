@@ -60,6 +60,7 @@ import Arche.Lessons.Category.PointsAndProbes
 import Arche.Lessons.Category.PointwiseBijections
 import Arche.Lessons.Category.Polarity
 import Arche.Lessons.Category.PosetLimits
+import Arche.Lessons.Category.PowerObjects
 import Arche.Lessons.Category.ProductArrows
 import Arche.Lessons.Category.ProductExamples
 import Arche.Lessons.Category.ProductSwap

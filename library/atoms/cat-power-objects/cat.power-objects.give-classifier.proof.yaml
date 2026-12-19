@@ -40,6 +40,10 @@ requires:
 - atom: cat.classifiers.terminal-source
   capability: apply
   reason: A generic monic has a terminal source and gives a subobject classifier.
+lean:
+  path: lean/Arche/Lessons/Category/PowerObjects.lean
+  declaration: Arche.Lessons.Category.PowerObjects.giveClassifier
+  scope: "The theorem from a terminal object and one power object of it, with a chosen product X × 1 for every X and no other products. Also the consequence for a category with finite limits and all power objects, the existence of the products with 1, and the paragraph on sets. Step 1 is removeFactor and steps 2 and 3 are classifierFrom."
 steps:
 - id: remove
   output: Pullbacks over X × 1 are pullbacks over X.

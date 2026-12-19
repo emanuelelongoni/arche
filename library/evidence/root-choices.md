@@ -179,7 +179,9 @@ Mathlib `6ebcce37335b`, TauCeti `1ecb9b509a56`. The project and both
 TauCeti targets built through integration `3daf8321`. The generated
 catalogue import checked 13 distinct declarations in this module.
 The [nine proof imports](../../commission/coverage/F.p065-068.choices.json)
-refer to the checks at `24144aee`. The separate tests include the witness,
+first referred to the checks at `24144aee`. They now refer to `f3b4ac90`,
+where the short evaluation, uniqueness and the recovery of a map from its
+root are proved on polynomial expressions (see the last section). The separate tests include the witness,
 practice and changed-target comparison. All eight printed axiom reports
 list only `propext`, `Classical.choice` and `Quot.sound`. No separate
 finite replay was used. Merging M022 at `511db51e` preserved these files.
@@ -215,3 +217,15 @@ passed. All 43 scoped Python tests and 26 browser tests passed. The four
 new browser cases use both entry choices with scripts on and off, looking
 up separability while the answers stay closed. Independent re-reading of
 the changes remains open.
+
+### Certificate repair for #320
+
+The independent review of `721521a2` found two steps that Lean took from
+general results on power bases. At `f3b4ac90`, `shortWord` proves the
+evaluation of a short polynomial from the values on the basis powers, and
+`extendOnce` and `choices` compare maps on polynomial expressions. The
+[import test](../../tests/root_choices.lean) rejects the two former shortcuts.
+`count` now states the bijection as well as finiteness and the number.
+It was certified by Astra on the writer's brief. This is not an independent
+review. The import tests of the modules that build on this one passed again
+at that revision, and their coverage records were refreshed.

@@ -1,0 +1,54 @@
+id: ring.forced.pairs.proof
+kind: proof
+cluster: forced-maps
+status: draft
+body: |-
+  *Idea.* Only transitivity needs work. Two equations share a middle pair $(c, d)$, and the comparison of the outer pairs does not mention it. So we multiply by the middle denominator $d$, let both equations act, and then cancel $d$. That cancellation is where the domain is needed.
+
+  *Step 1: reflexivity.* For $(a, b)$ in $P$ we have $ab = ba$, which says $(a, b) \sim (a, b)$.
+
+  *Step 2: symmetry.* Suppose $(a, b) \sim (c, d)$, so $ad = bc$. Then $cb = bc = ad = da$, which says $(c, d) \sim (a, b)$.
+
+  *Step 3: carry the middle denominator.* Suppose $(a, b) \sim (c, d)$ and $(c, d) \sim (e, f)$, so $ad = bc$ and $cf = de$. Then
+  $$d(af) = (ad)f = (bc)f = b(cf) = b(de) = d(be).$$
+  The first equation changes $ad$ into $bc$, and the second changes $cf$ into $de$.
+
+  *Step 4: cancel it.* Step 3 gives $d(af - be) = 0$. Here $d \ne 0$, because $d$ is the second entry of the pair $(c, d)$. In a domain a product of two nonzero elements is nonzero, so $af - be = 0$. Hence $af = be$, which says $(a, b) \sim (e, f)$. This proves part 1.
+
+  *Step 5: equality of fractions.* For an equivalence relation, two elements are related exactly when their classes are equal, by [[grp.order.classes-equal-or-disjoint]]. For $\sim$ this reads $a/b = c/d$ if and only if $ad = bc$, which is part 2. $\blacksquare$
+
+  *Where the hypotheses enter.* Commutativity gives steps 1 and 2, and it reorders the products in step 3. The absence of zero divisors is used once, in step 4, and only for the middle denominator. The argument never cancels the middle numerator $c$, which may be zero. The condition $1 \ne 0$ in the definition of a domain is not used.
+source:
+  path: library/sources/R.p105-108.names.json
+  part: pairs.proof
+references:
+- arche.forced.pairs.answer
+- grp.order.classes-equal-or-disjoint
+requires:
+- atom: ring.forced.domain
+  capability: apply
+  reason: Multiplication is commutative, and d(af − be) = 0 with d ≠ 0 forces af − be = 0.
+- atom: grp.order.equivalence-relation
+  capability: apply
+  reason: Check reflexivity, symmetry and transitivity.
+- atom: grp.order.classes-equal-or-disjoint
+  capability: apply
+  reason: For an equivalence relation, related elements are exactly those with equal classes.
+proves: ring.forced.pairs
+steps:
+- id: reflexive
+  output: The equation ab = ba relates each pair to itself.
+- id: symmetric
+  output: From ad = bc we get cb = da.
+- id: carry
+  output: The two equations give d(af) = d(be).
+- id: cancel
+  output: Since d ≠ 0, the equation d(af − be) = 0 gives af = be.
+  after:
+  - carry
+- id: classes
+  output: Two fractions are equal exactly when the cross products agree.
+  after:
+  - reflexive
+  - symmetric
+  - cancel

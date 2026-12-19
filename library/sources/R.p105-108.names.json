@@ -11,6 +11,25 @@
   "passage": "R.p105-108",
   "conventions": "Use a nonzero integral domain and a field of fractions with its specified embedding. The reader may quote the construction here.",
   "occurrences": {
+    "R.p105-108.integer-pairs": {
+      "role": "passage",
+      "section": "4 Integral Domains",
+      "label": "Fields of Fractions, the rationals as a model",
+      "pdf": [
+        106,
+        106
+      ],
+      "printed": [
+        96,
+        96
+      ],
+      "y": 442.1,
+      "summary": "The same relation on pairs of integers with nonzero second entry, called an equivalence relation without a check.",
+      "parts": [
+        "pairs"
+      ],
+      "order": 1
+    },
     "R.p105-108.names": {
       "role": "passage",
       "section": "4 Integral Domains",
@@ -28,7 +47,45 @@
       "parts": [
         "arithmetic"
       ],
-      "order": 1
+      "order": 2
+    },
+    "R.p105-108.relation": {
+      "role": "passage",
+      "section": "4 Integral Domains",
+      "label": "Fields of Fractions, the relation on pairs",
+      "pdf": [
+        107,
+        107
+      ],
+      "printed": [
+        97,
+        97
+      ],
+      "y": 429.8,
+      "summary": "Relate two pairs when the cross products agree. This is called an equivalence relation, and no proof is printed.",
+      "parts": [
+        "pairs"
+      ],
+      "order": 3
+    },
+    "R.p105-108.equality": {
+      "role": "passage",
+      "section": "4 Integral Domains",
+      "label": "Fields of Fractions, equality of fractions",
+      "pdf": [
+        107,
+        107
+      ],
+      "printed": [
+        97,
+        97
+      ],
+      "y": 527.0,
+      "summary": "A fraction is the class of its pair, so two fractions are equal exactly when the cross products agree. This rests on the relation being an equivalence relation.",
+      "parts": [
+        "pairs"
+      ],
+      "order": 4
     },
     "R.p105-108.operations": {
       "role": "passage",
@@ -47,7 +104,7 @@
       "parts": [
         "arithmetic"
       ],
-      "order": 2
+      "order": 5
     },
     "R.p105-108.inclusion": {
       "role": "passage",
@@ -66,13 +123,36 @@
       "parts": [
         "arithmetic"
       ],
-      "order": 3
+      "order": 6
+    },
+    "arche.forced.pairs.answer": {
+      "role": "independent-solution",
+      "origin": "Archē MA032",
+      "summary": "Prove the unprinted check for a domain by multiplying by the middle denominator and cancelling it. The supplied answer to Exercise 18(a) of this chapter (PDF 116, printed 106, y 280.3) eliminates the middle entry in the same way for a multiplicative set. Its relation carries an extra multiplier, so nothing is cancelled there.",
+      "parts": [
+        "pairs.proof"
+      ],
+      "order": 7
+    },
+    "arche.forced.any-ring": {
+      "role": "original-practice",
+      "origin": "Archē MA032",
+      "summary": "Keep the rule of the relation on pairs and drop the absence of zero divisors. Roman does not make this claim. Transitivity fails for integers modulo 4.",
+      "parts": [
+        "any-ring",
+        "any-ring.witness"
+      ],
+      "order": 8
     }
   },
   "successors": {
-    "arithmetic": "ring.forced.arithmetic"
+    "arithmetic": "ring.forced.arithmetic",
+    "pairs": "ring.forced.pairs",
+    "pairs.proof": "ring.forced.pairs.proof",
+    "any-ring": "ring.forced.false-pairs-any-ring",
+    "any-ring.witness": "ring.forced.false-pairs-any-ring.witness"
   },
   "gaps": {
-    "survey": "Reconstruct the initial choices for the rationals, the equivalence relation, operations, ring and field axioms, and embedding proof. Survey the preceding PID and gcd material."
+    "survey": "Reconstruct the initial choices for the rationals, operations, ring and field axioms, and embedding proof. Survey the preceding PID and gcd material."
   }
 }

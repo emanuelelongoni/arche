@@ -104,3 +104,15 @@ example {P G H : Type} [Group P] [Group G] [Group H]
 /-- info: 'Arche.Lessons.Products.DirectProduct.pairHomUnique' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms Arche.Lessons.Products.DirectProduct.pairHomUnique
+
+universe u
+
+example {P G H : Type u} [Group P] [Group G] [Group H]
+    [Subsingleton P] (p : P →* G) (q : P →* H) :
+    (Nontrivial G → ¬ ∃ f : G →* P, p.comp f = MonoidHom.id G ∧ q.comp f = 1) ∧
+    (Nontrivial H → ¬ ∃ f : H →* P, p.comp f = 1 ∧ q.comp f = MonoidHom.id H) ∧
+    (HasProductProperty p q ↔ Subsingleton G ∧ Subsingleton H) := trivialCandidate p q
+
+/-- info: 'Arche.OneProbe.trivialCandidate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Arche.OneProbe.trivialCandidate

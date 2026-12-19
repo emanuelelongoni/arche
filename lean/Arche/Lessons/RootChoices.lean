@@ -26,15 +26,30 @@ theorem forced (f : K⟮a⟯ →ₐ[K] L) :
 def substitute (h : IsIntegral K a) (b : L) : K⟮a⟯ →ₗ[K] L :=
   (adjoin.powerBasis h).basis.constr K (fun i => b ^ (i : ℕ))
 
-/-- Division leaves the same evaluation on both sides. The short polynomial
-calculation is the power basis coordinate lemma. -/
+/-- fld.choices.remainder.proof, coordinates. Expand, distribute, then read each basis value. -/
+lemma shortWord (h : IsIntegral K a) (b : L) (r : K[X])
+    (hr : r.natDegree < (minpoly K a).natDegree) :
+    substitute h b (aeval (AdjoinSimple.gen K a) r) = aeval b r := by
+  let d := (minpoly K a).natDegree
+  let x := AdjoinSimple.gen K a
+  have expand := aeval_eq_sum_range' hr x
+  have linear : substitute h b (∑ i ∈ Finset.range d, r.coeff i • x ^ i) =
+      ∑ i ∈ Finset.range d, r.coeff i • substitute h b (x ^ i) := by
+    simp only [map_sum, map_smul]
+  have power (i : ℕ) (hi : i < d) : substitute h b (x ^ i) = b ^ i := by
+    let j : Fin (adjoin.powerBasis h).dim := ⟨i, hi⟩
+    change substitute h b ((adjoin.powerBasis h).gen ^ (j : ℕ)) = b ^ (j : ℕ)
+    rw [← (adjoin.powerBasis h).basis_eq_pow j, substitute, Module.Basis.constr_basis]
+  rw [expand, linear, aeval_eq_sum_range' hr b]
+  exact Finset.sum_congr rfl fun i hi => congrArg (r.coeff i • ·) (power i (Finset.mem_range.mp hi))
+
+/-- fld.choices.remainder.proof, divide at both roots before applying coordinates. -/
 theorem longWord (h : IsIntegral K a) {b : L} (hb : aeval b (minpoly K a) = 0)
     (p : K[X]) : substitute h b (aeval (AdjoinSimple.gen K a) p) = aeval b p := by
-  have hb' : aeval b (minpoly K (adjoin.powerBasis h).gen) = 0 := by
-    rwa [adjoin.powerBasis_gen, minpoly_gen]
+  have bound := natDegree_modByMonic_lt p (minpoly.monic h) (minpoly.irreducible h).ne_one
   rw [← aeval_modByMonic_eq_self_of_root (aeval_gen_minpoly K a),
     ← aeval_modByMonic_eq_self_of_root hb]
-  exact (adjoin.powerBasis h).constr_pow_aeval hb' _
+  exact shortWord h b _ bound
 
 theorem product (h : IsIntegral K a) {b : L} (hb : aeval b (minpoly K a) = 0)
     (x y : K⟮a⟯) : substitute h b (x * y) = substitute h b x * substitute h b y := by
@@ -42,6 +57,12 @@ theorem product (h : IsIntegral K a) {b : L} (hb : aeval b (minpoly K a) = 0)
   obtain ⟨q, rfl⟩ := (adjoin.powerBasis h).exists_eq_aeval' y
   rw [adjoin.powerBasis_gen, ← map_mul, longWord h hb, map_mul, longWord h hb, longWord h hb]
 
+/-- fld.choices.unique.proof, unique. Substitution follows from the map laws. -/
+lemma competitor {b : L} (f : K⟮a⟯ →ₐ[K] L) (hf : f (AdjoinSimple.gen K a) = b) (p : K[X]) :
+    f (aeval (AdjoinSimple.gen K a) p) = aeval b p := by
+  rw [← aeval_algHom_apply, hf]
+
+/-- fld.choices.unique.proof, constants, map, generator and uniqueness on representatives. -/
 theorem extendOnce (h : IsIntegral K a) {b : L} (hb : aeval b (minpoly K a) = 0) :
     ∃! f : K⟮a⟯ →ₐ[K] L, f (AdjoinSimple.gen K a) = b ∧
       Function.Injective f ∧ ∀ p : K[X], f (aeval (AdjoinSimple.gen K a) p) = aeval b p := by
@@ -59,9 +80,13 @@ theorem extendOnce (h : IsIntegral K a) {b : L} (hb : aeval b (minpoly K a) = 0)
     simpa only [aeval_X] using longWord h hb X
   refine ⟨f, ⟨gen, f.injective, longWord h hb⟩, ?_⟩
   intro g hg
-  apply (adjoin.powerBasis h).algHom_ext
-  exact hg.1.trans gen.symm
+  apply AlgHom.ext
+  intro x
+  obtain ⟨p, rfl⟩ := (adjoin.powerBasis h).exists_eq_aeval' x
+  rw [adjoin.powerBasis_gen]
+  exact (hg.2.2 p).trans (longWord h hb p).symm
 
+/-- fld.choices.count.proof, read, build and invert using the substitution rule. -/
 def choices (L : Type*) [Field L] [Algebra K L] (h : IsIntegral K a) :
     (K⟮a⟯ →ₐ[K] L) ≃ (minpoly K a).rootSet L := by
   have lift (b : (minpoly K a).rootSet L) :=
@@ -72,20 +97,27 @@ def choices (L : Type*) [Field L] [Algebra K L] (h : IsIntegral K a) :
     left_inv := ?_
     right_inv := fun b => Subtype.ext (lift b).exists.choose_spec.1 }
   intro f
-  apply (adjoin.powerBasis h).algHom_ext
-  exact (lift ⟨_, (mem_rootSet_of_ne (minpoly.ne_zero h)).mpr (forced f)⟩).exists.choose_spec.1
+  let b : (minpoly K a).rootSet L :=
+    ⟨_, (mem_rootSet_of_ne (minpoly.ne_zero h)).mpr (forced f)⟩
+  exact (lift b).unique (lift b).exists.choose_spec ⟨rfl, f.injective, competitor f rfl⟩
 
+/-- fld.choices.count.proof, count and retain both formulas of the equivalence. -/
 theorem count (L : Type*) [Field L] [Algebra K L] (h : IsIntegral K a) :
     Finite (K⟮a⟯ →ₐ[K] L) ∧
-    Nat.card (K⟮a⟯ →ₐ[K] L) = Fintype.card ((minpoly K a).rootSet L) :=
+    Nat.card (K⟮a⟯ →ₐ[K] L) = Fintype.card ((minpoly K a).rootSet L) ∧
+    ∃ e : (K⟮a⟯ →ₐ[K] L) ≃ (minpoly K a).rootSet L,
+      (∀ f, (e f : L) = f (AdjoinSimple.gen K a)) ∧
+      ∀ b (p : K[X]), e.symm b (aeval (AdjoinSimple.gen K a) p) = aeval (b : L) p :=
   ⟨Finite.of_equiv _ (choices L h).symm, (Nat.card_congr (choices L h)).trans
-    Nat.card_eq_fintype_card⟩
+    Nat.card_eq_fintype_card, choices L h, fun _ => rfl,
+    fun b => (extendOnce h (aeval_eq_zero_of_mem_rootSet b.property)).exists.choose_spec.2.2⟩
 
+/-- fld.choices.split.proof. Replace maps by roots, then apply the split count. -/
 theorem splitCount (h : IsIntegral K a) (s : ((minpoly K a).map (algebraMap K L)).Splits) :
     Nat.card (K⟮a⟯ →ₐ[K] L) = (minpoly K a).natSepDegree ∧
     (Nat.card (K⟮a⟯ →ₐ[K] L) = Module.finrank K K⟮a⟯ ↔ (minpoly K a).Separable) := by
   classical
-  rw [(count L h).2, adjoin.finrank h]
+  rw [(count L h).2.1, adjoin.finrank h]
   refine ⟨?_, card_rootSet_eq_natDegree_iff_of_splits (minpoly.ne_zero h) s⟩
   simp only [rootSet_def, Finset.coe_sort_coe, Fintype.card_coe,
     natSepDegree_eq_of_splits _ s]
@@ -122,6 +154,7 @@ theorem cubeMinimum :
   exact ⟨⟨cubic, mon, van⟩,
     (minpoly.eq_of_irreducible_of_monic irr van mon).symm, irr.separable⟩
 
+/-- fld.choices.cube-test.proof. The three targets of the real cube root. -/
 theorem threeTargets :
     minpoly ℚ realCube = cubic ∧ cubic.Separable ∧
     Module.finrank ℚ ℚ⟮realCube⟯ = 3 ∧
@@ -138,7 +171,7 @@ theorem threeTargets :
     refine ⟨fun f => noFraction (f (AdjoinSimple.gen ℚ realCube)) ?_⟩
     simpa [hm, cubic, sub_eq_zero] using forced f
   have one : Nat.card (ℚ⟮realCube⟯ →ₐ[ℚ] ℝ) = 1 := by
-    rw [(count ℝ h).2, Fintype.card_eq_one_iff]
+    rw [(count ℝ h).2.1, Fintype.card_eq_one_iff]
     refine ⟨⟨realCube, (mem_rootSet_of_ne (minpoly.ne_zero h)).mpr (minpoly.aeval _ _)⟩, ?_⟩
     intro b
     apply Subtype.ext
@@ -191,10 +224,11 @@ theorem doubleFactor {b : Ω} (hb : b ^ 2 = algebraMap Base Ω RatFunc.X) :
   rw [squareTest, Polynomial.map_sub, Polynomial.map_pow, map_X, map_C, ← hb, map_pow,
     sub_pow_char]
 
+/-- The repeated root of squareTest is the only possible image of b. -/
 theorem singleImage {b : Ω} (h : IsIntegral Base b) (hm : minpoly Base b = squareTest)
     (fac : squareTest.map (algebraMap Base Ω) = (X - C b)^2) :
     Nat.card (Base⟮b⟯ →ₐ[Base] Ω) = 1 := by
-  rw [(count Ω h).2, Fintype.card_eq_one_iff]
+  rw [(count Ω h).2.1, Fintype.card_eq_one_iff]
   refine ⟨⟨b, (mem_rootSet_of_ne (minpoly.ne_zero h)).mpr (minpoly.aeval _ _)⟩, ?_⟩
   rintro ⟨y, mem⟩
   have hy := aeval_eq_zero_of_mem_rootSet mem

@@ -2,9 +2,17 @@ id: fld.choices.count.proof
 kind: proof
 cluster: root-choices
 status: draft
-body: Read the image of a to get a root. Build the map from a root to get back its prescribed image.
-  Rebuilding from a map recovers it by uniqueness. The root set of the nonzero minimal polynomial
-  is finite, so the two finite counts agree.
+body: |-
+  Read the image of a. An extension f of σ gives f(a), which is a root of m^σ. In the other
+  direction, for a root b let T_b be the extension of σ with T_b(a) = b. These two rules are inverse
+  to each other.
+
+  Start with a root b. Then T_b(a) = b by the choice of T_b. Start with an extension f and put
+  b = f(a). Every extension that sends a to b sends p(a) to p^σ(b), for every polynomial p over K.
+  This holds for f and for T_b. Every element of K(a) is some p(a), so T_b = f.
+
+  The minimal polynomial is not zero, so its root set in L is finite, and it may be empty. The
+  bijection carries finiteness and the number of elements over to the extensions.
 source:
   path: library/sources/F.p065-068.choices.json
   part: count.proof
@@ -16,7 +24,10 @@ requires:
   reason: Give the forward map.
 - atom: fld.choices.unique
   capability: apply
-  reason: Build the inverse and justify both composites.
+  reason: Build the inverse, and use the value at p(a) of an extension with prescribed image.
+- atom: fld.choices.powers
+  capability: apply
+  reason: Every element of K(a) is a polynomial expression in a.
 proves: fld.choices.count
 steps:
 - id: read
@@ -26,7 +37,7 @@ steps:
   after:
   - read
 - id: invert
-  output: Both composites are identities.
+  output: Both composites are identities. The second compares two maps on all p(a).
   after:
   - build
 - id: count
@@ -36,5 +47,8 @@ steps:
 lean:
   path: lean/Arche/Lessons/RootChoices.lean
   declaration: Arche.RootChoices.count
-  scope: The equivalence choices is used for both finiteness and equality of counts, with arbitrary
-    target and no separability hypothesis.
+  scope: An equivalence between the K-algebra maps K(a) → L and the roots of m in L. It sends f to
+    f(a), and its inverse sends b to a map with value p^σ(b) at every p(a). The maps are finite in number
+    and as many as the roots. The target is arbitrary and no separability is assumed. The equivalence
+    is the construction choices. Its second composite uses the substitution rule competitor for the
+    given map and agreement on polynomial expressions, as in extendOnce.

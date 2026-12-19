@@ -80,3 +80,15 @@ example (m n k : ℕ) (hm : 0 < m) (hn : 0 < n) (hk : 0 < k) :
 #print axioms Arche.FiniteTowers.missingCubic
 #print axioms Arche.FiniteTowers.factorials
 #print axioms Arche.FiniteTowers.thirds
+
+example :
+    (∀ n m : ℕ, 0 < m → (K F Ω n.factorial ≤ K F Ω m ↔ n.factorial ∣ m)) ∧
+    (Nat.factorial 3 < 8 ∧ ¬ Nat.factorial 3 ∣ 8 ∧ ¬ K F Ω (Nat.factorial 3) ≤ K F Ω 8) ∧
+    (∀ i : ℕ, 0 < (2:ℕ)^i) ∧ StrictMono (fun i : ℕ ↦ (2:ℕ)^i) ∧
+    (∀ i j : ℕ, ∃ k : ℕ, (2:ℕ)^i ∣ 2^k ∧ (2:ℕ)^j ∣ 2^k) ∧
+    (∀ n : ℕ, ∃ i : ℕ, n.factorial < 2^i) ∧
+    (∃ z : Ω, F⟮z⟯ = K F Ω 3 ∧ (∀ i : ℕ, z ∉ K F Ω (2^i)) ∧
+      ∀ n : ℕ, 3 ≤ n → z ∈ K F Ω n.factorial) ∧
+    (∀ n i : ℕ, 3 ≤ n → ¬ K F Ω n.factorial ≤ K F Ω (2^i)) := factorialStages F Ω
+
+#print axioms Arche.FiniteTowers.factorialStages

@@ -89,9 +89,9 @@ accompanied by finiteness. The zero case uses an empty type.
 | Question or step | Declaration and what to inspect |
 | --- | --- |
 | Forced image | `forced` transports evaluation by `aeval_algHom_apply` at the minimal polynomial. |
-| Coordinates and long products | `substitute` uses `adjoin.powerBasis` and linear extension. `longWord` discards the multiple at both roots and applies the power basis coordinate lemma to the remainder. `product` takes polynomial representatives for both inputs. |
-| The whole map | `extendOnce` checks constants and 1, uses `product`, evaluates X, invokes field-map injectivity and uses agreement on the generator. `extendUniquely`, in [RootChoicesUnique.lean](../../lean/Arche/Lessons/RootChoicesUnique.lean), states uniqueness among all maps over σ with the prescribed image. `competitor` first derives the substitution rule for such a map. The input is any permitted root. The formula covers every polynomial. |
-| Count | `choices` reads the generator and chooses the unique extension. Its inverse laws use the prescribed image and power basis extensionality. `count` transports finiteness and cardinality from the root set. |
+| Coordinates and long products | `substitute` uses `adjoin.powerBasis` and linear extension. `longWord` discards the multiple at both roots and hands the remainder to `shortWord`, which expands it in the powers below the degree and uses only linearity and the prescribed images. `product` takes polynomial representatives for both inputs. |
+| The whole map | `extendOnce` checks constants and 1, uses `product`, evaluates X, invokes field-map injectivity and proves uniqueness by agreement on all polynomial expressions. `extendUniquely`, in [RootChoicesUnique.lean](../../lean/Arche/Lessons/RootChoicesUnique.lean), states uniqueness among all maps over σ with the prescribed image. `competitor` first derives the substitution rule for such a map. The input is any permitted root. The formula covers every polynomial. |
+| Count | `choices` reads the generator and chooses the unique extension. One inverse law is the prescribed image. The other applies `competitor` to the given map and compares it with the rebuilt map on all polynomial expressions. `count` states the equivalence with both directions evaluated, and transports finiteness and cardinality from the root set. |
 | Split and closed | `splitCount` uses the quoted split-root test in both directions and invariance of the distinct count. `closedCount` obtains a root from positive degree, constructs a map and removes the target from the count. No tower argument enters. |
 | Three targets | `cubeValue`, `oneReal`, `noFraction` and `cubeMinimum` use the real power law, injectivity of an odd power, the irrationality check and the prime-exponent test. `threeTargets` excludes ℚ, counts in ℝ and ℂ and maps any proposed splitting in the real subfield into ℝ. Normality fails at the generator. |
 | Repeated root | `noSquare` doubles the integer degree of a nonzero fraction. `squareMinimum` proves minimality and degree. `doubleFactor` squares a difference and `singleImage` tests every possible root. `squareCase` rules out separability by the split count and applies the simple extension criterion with one squaring, followed by pure inseparability implying normality. `repeated` supplies the root in the specified algebraic closure. |
@@ -179,7 +179,9 @@ Mathlib `6ebcce37335b`, TauCeti `1ecb9b509a56`. The project and both
 TauCeti targets built through integration `3daf8321`. The generated
 catalogue import checked 13 distinct declarations in this module.
 The [nine proof imports](../../commission/coverage/F.p065-068.choices.json)
-refer to the checks at `24144aee`. The separate tests include the witness,
+first referred to the checks at `24144aee`. They now refer to `f3b4ac90`,
+where the short evaluation, uniqueness and the recovery of a map from its
+root are proved on polynomial expressions (see the last section). The separate tests include the witness,
 practice and changed-target comparison. All eight printed axiom reports
 list only `propext`, `Classical.choice` and `Quot.sound`. No separate
 finite replay was used. Merging M022 at `511db51e` preserved these files.
@@ -215,3 +217,15 @@ passed. All 43 scoped Python tests and 26 browser tests passed. The four
 new browser cases use both entry choices with scripts on and off, looking
 up separability while the answers stay closed. Independent re-reading of
 the changes remains open.
+
+### Certificate repair for #320
+
+The independent review of `721521a2` found two steps that Lean took from
+general results on power bases. At `f3b4ac90`, `shortWord` proves the
+evaluation of a short polynomial from the values on the basis powers, and
+`extendOnce` and `choices` compare maps on polynomial expressions. The
+[import test](../../tests/root_choices.lean) rejects the two former shortcuts.
+`count` now states the bijection as well as finiteness and the number.
+It was certified by Astra on the writer's brief. This is not an independent
+review. The import tests of the modules that build on this one passed again
+at that revision, and their coverage records were refreshed.

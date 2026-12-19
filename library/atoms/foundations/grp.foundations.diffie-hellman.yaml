@@ -14,7 +14,7 @@ body: |-
 
   The two results are equal, and their common value $K = g^{ab}$ is the shared key ([[grp.foundations.diffie-hellman-keys-agree]]).
 
-  *Who knows what.* The channel carries $p$, $g$, $A$ and $B$. It never carries $a$, $b$ or $K$. Each party uses one secret number, its own, and one received number.
+  *Who knows what.* The channel carries $p$, $g$, $A$ and $B$. Nobody sends $a$, $b$ or $K$. By accident a message can have the same value as the key: for $p = 29$, $g = 2$, $a = 14$ and $b = 3$, both $A$ and $K$ are $28$. Each party uses one secret number, its own, and one received number.
 
   *The range of the secret numbers.* The keys agree for all integers $a$ and $b$, so the range matters only for secrecy. The values $1$ and $p - 1$ are left out because they send $g$ itself and the identity $1$, which give the secret number away at sight. Some descriptions allow one or both of them.
 

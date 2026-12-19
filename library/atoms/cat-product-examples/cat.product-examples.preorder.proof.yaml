@@ -1,0 +1,57 @@
+id: cat.product-examples.preorder.proof
+kind: proof
+cluster: cat-product-examples
+status: draft
+body: |-
+  *Idea.* In a preorder an arrow $s \to p$ is the fact that $s \preccurlyeq p$. Every equation between arrows holds by itself, because there is at most one arrow from one object to another. So only the existence of arrows is left in the definition of a product.
+
+  *Step 1: what a product says.* Let $m$ be an object. Projections $m \to p$ and $m \to q$ exist exactly when $m$ is a lower bound, and then there is one choice. Two arrows $s \to p$ and $s \to q$ are given exactly when $s$ is a lower bound. The definition asks for exactly one arrow $s \to m$ that makes two triangles commute. The triangles commute by themselves, and there cannot be two arrows. So it asks only that $s \preccurlyeq m$.
+
+  *Step 2: products.* By step 1, $m$ is a product if and only if $m$ is a lower bound and $s \preccurlyeq m$ for every lower bound $s$. This says that $m$ is a greatest lower bound, and proves part 1.
+
+  *Step 3: coproducts.* Reverse all arrows. Injections $p \to n$ and $q \to n$ say that $n$ is an upper bound. Two arrows $p \to s$ and $q \to s$ say that $s$ is an upper bound, and the required arrow $n \to s$ says that $n \preccurlyeq s$. This proves part 2.
+
+  *Step 4: several greatest lower bounds.* If $m$ and $m'$ are both greatest lower bounds, each is a lower bound and lies below the other. Conversely, let $m \preccurlyeq m' \preccurlyeq m$. Then $m' \preccurlyeq m \preccurlyeq p$ and $m' \preccurlyeq m \preccurlyeq q$, so $m'$ is a lower bound. If $s$ is a lower bound, then $s \preccurlyeq m \preccurlyeq m'$. So $m'$ is a greatest lower bound. The argument for least upper bounds is the same with $\preccurlyeq$ reversed. $\blacksquare$
+
+  *Where the laws are used.* Transitivity is used in step 4. Reflexivity and transitivity are needed to have a category at all. Antisymmetry is not used. In a partial order it turns $m \preccurlyeq m' \preccurlyeq m$ into $m = m'$.
+source:
+  path: library/evidence/smith-slices.md
+references: []
+proves: cat.product-examples.preorder
+annotations:
+  provenance:
+  - 'Written by Archē for #498.'
+requires:
+- atom: cat.order.thin
+  capability: apply
+  reason: Two arrows with the same ends are equal.
+- atom: cat.products.binary
+  capability: apply
+  reason: Step 1 reads its condition in a preorder.
+- atom: cat.biproduct.coproduct
+  capability: apply
+  reason: Step 3 reads its condition in a preorder.
+relations:
+- relation: same-idea-as
+  target: x.cat.order.poset-limit.solution
+  reason: There cones are read as lower bounds in the same way.
+steps:
+- id: read
+  output: The condition for a product asks only that every lower bound lies below m.
+- id: products
+  output: Products are greatest lower bounds.
+  after:
+  - read
+- id: coproducts
+  output: Coproducts are least upper bounds.
+- id: several
+  output: Two greatest lower bounds precede each other, and conversely.
+lean:
+  path: lean/Arche/Lessons/Category/ProductExamples.lean
+  declaration: Arche.Lessons.Category.ProductExamples.preorder
+  scope: >-
+    Parts 1 to 3 for any preorder on a type in any universe, read as a category with at most one arrow
+    between two objects. Also that arrows with the same ends are equal, that bounds are unique in a partial
+    order, and the example on divisibility of integers. IsMeet and IsJoin are the definitions written in the
+    statement. Steps 1 and 2 are product_iff, step 3 is coproduct_iff, step 4 is meets_iff and joins_iff.
+    Mathlib's bounds are not used.

@@ -1,0 +1,33 @@
+id: cat.product-examples.finite-ordinals
+kind: statement
+cluster: cat-product-examples
+status: draft
+body: |-
+  **Theorem (addition and multiplication of natural numbers).** In the category $\mathsf{FinOrd}$ the objects are the numbers $n = \lbrace 0, 1, \dots, n-1 \rbrace$, and the arrows are all functions between them ([[cat.examples.finite-sets]]). Let $m$ and $n$ be natural numbers.
+
+  1. *Coproducts add.* The object $m + n$, with $i_1(i) = i$ for $i < m$ and $i_2(j) = m + j$ for $j < n$, is a coproduct of $m$ and $n$.
+  2. *Products multiply.* Every $k < mn$ can be written as $k = i \cdot n + j$ with $i < m$ and $j < n$ in exactly one way. Put $p_1(k) = i$ and $p_2(k) = j$. The object $mn$ with $p_1$ and $p_2$ is a product of $m$ and $n$.
+  3. *No other numbers do.* If an object $s$ of $\mathsf{FinOrd}$ is a coproduct of $m$ and $n$, with any injections, then $s = m + n$. If $s$ is a product of $m$ and $n$, with any projections, then $s = mn$.
+
+  *Addition and multiplication as duals.* The definition of a coproduct is the definition of a product with all arrows reversed. In this sense $m + n$ and $mn$ answer the same question, asked in the two directions. In the opposite category of $\mathsf{FinOrd}$ the object $m + n$ is a product of $m$ and $n$.
+
+  *Example.* Let $m = 2$ and $n = 3$. Then $p_1$ takes the values $0, 0, 0, 1, 1, 1$ on $0, 1, \dots, 5$, and $p_2$ takes the values $0, 1, 2, 0, 1, 2$.
+
+  *What duality does not say.* It exchanges definitions. It does not turn every true law about numbers into a true law with $+$ and $\cdot$ exchanged. For instance $a(b + c) = ab + ac$ always holds, but $a + bc = (a + b)(a + c)$ fails for $a = b = c = 1$, where the two sides are $2$ and $4$.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.examples.finite-sets
+annotations:
+  provenance:
+  - 'Written by Archē for #498.'
+requires:
+- atom: cat.examples.finite-sets
+  capability: read
+  reason: It defines the finite ordinals and counts the functions between them.
+- atom: cat.products.binary
+  capability: read
+  reason: Part 2 asserts a product.
+- atom: cat.biproduct.coproduct
+  capability: read
+  reason: Part 1 asserts a coproduct.

@@ -1,0 +1,38 @@
+id: cat.examples.preimages
+kind: statement
+cluster: cat-examples
+status: draft
+body: |-
+  **Theorem (functions and complete homomorphisms between power sets).** For a set $X$ let $\mathcal{P}(X)$ be the algebra of its subsets. A *complete homomorphism* is an arrow of $\mathsf{CABool}$, as in part 3 of [[cat.examples.rings-and-boolean-algebras]]. So it preserves complements and the joins and meets of all sets of elements.
+
+  1. $\mathcal{P}(X)$ is a complete atomic Boolean algebra. Joins are unions, meets are intersections, and the atoms are the sets $\lbrace x \rbrace$ with $x \in X$.
+  2. Every function $u \colon X \to Y$ gives a complete homomorphism in the other direction, by taking preimages:
+     $$u^{-1} \colon \mathcal{P}(Y) \to \mathcal{P}(X), \qquad u^{-1}(V) = \lbrace x \in X : u(x) \in V \rbrace .$$
+  3. Every complete homomorphism $h \colon \mathcal{P}(Y) \to \mathcal{P}(X)$ is $u^{-1}$ for exactly one function $u \colon X \to Y$. For $x \in X$ the value $u(x)$ is the only $y \in Y$ with $x \in h(\lbrace y \rbrace)$.
+  4. Identities are preserved and composites are reversed. We have $(1_X)^{-1} = 1_{\mathcal{P}(X)}$, and for $u \colon X \to Y$ and $v \colon Y \to Z$
+     $$(v \circ u)^{-1} = u^{-1} \circ v^{-1} .$$
+
+  An *atom* of a Boolean algebra is a minimal element among those different from $0$.
+
+  *Example.* Let $X$ have two elements and $Y$ three. There are $3^2 = 9$ functions $X \to Y$. So there are exactly $9$ complete homomorphisms from the algebra $\mathcal{P}(Y)$ with $8$ elements to the algebra $\mathcal{P}(X)$ with $4$.
+
+  *Empty sets.* If $Y = \varnothing$ and $X \neq \varnothing$, there is no function $X \to Y$. There is also no complete homomorphism $h \colon \mathcal{P}(\varnothing) \to \mathcal{P}(X)$. In $\mathcal{P}(\varnothing)$ the least and the greatest element are the same, and $h$ would have to send it to $\varnothing$ and to $X$.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.examples.rings-and-boolean-algebras
+annotations:
+  provenance:
+  - 'Written by Archē for #490.'
+requires:
+- atom: cat.examples.rings-and-boolean-algebras
+  capability: read
+  reason: Part 3 defines complete atomic Boolean algebras and the maps between them.
+- atom: grp.order.eg-power-set-lattice
+  capability: read
+  reason: It shows that the subsets of a set form a Boolean algebra with all joins and meets.
+relations:
+- relation: illuminates
+  target: cat.examples.rings-and-boolean-algebras
+  reason: Its example that preimages preserve the operations is extended to all joins and meets, and a converse
+    is proved.

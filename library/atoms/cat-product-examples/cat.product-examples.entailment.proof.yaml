@@ -1,0 +1,50 @@
+id: cat.product-examples.entailment.proof
+kind: proof
+cluster: cat-product-examples
+status: draft
+body: |-
+  *Idea.* Entailment is a preorder. So a product is a greatest lower bound and a coproduct a least upper bound. It remains to read these words for sentences.
+
+  *Step 1: translate.* By [[cat.examples.entailment]] entailment is a preorder on the sentences. By [[cat.product-examples.preorder]] a product of $X$ and $Y$ is a sentence that entails both, and is entailed by every sentence that entails both. A coproduct is a sentence entailed by both, which entails every sentence entailed by both.
+
+  *Step 2: conjunction.* In every structure in which $X \wedge Y$ is true, $X$ and $Y$ are true. So $X \wedge Y$ entails both. Now let $A$ be a sentence with $A \vDash X$ and $A \vDash Y$. In every structure in which $A$ is true, $X$ is true and $Y$ is true, and so $X \wedge Y$ is true. So $A \vDash X \wedge Y$. This proves part 1.
+
+  *Step 3: disjunction.* In every structure in which $X$ is true, $X \vee Y$ is true, and the same holds for $Y$. So both entail $X \vee Y$. Now let $D$ be a sentence with $X \vDash D$ and $Y \vDash D$. Take a structure in which $X \vee Y$ is true. Then $X$ is true there or $Y$ is true there. In either case $D$ is true there. So $X \vee Y \vDash D$. This proves part 2. $\blacksquare$
+
+  *Uniqueness needs no argument here.* There is at most one arrow from one sentence to another.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.examples.entailment
+- cat.product-examples.preorder
+proves: cat.product-examples.entailment
+annotations:
+  provenance:
+  - 'Written by Archē for #498.'
+requires:
+- atom: cat.examples.entailment
+  capability: apply
+  reason: Entailment is a preorder, read through truth in structures.
+- atom: cat.product-examples.preorder
+  capability: apply
+  reason: Parts 1 and 2 replace products and coproducts by bounds.
+steps:
+- id: translate
+  output: Products are greatest lower bounds for entailment, and coproducts are least upper bounds.
+- id: and
+  output: A sentence that entails X and Y entails their conjunction.
+  after:
+  - translate
+- id: or
+  output: A sentence entailed by X and by Y is entailed by their disjunction.
+  after:
+  - translate
+lean:
+  path: lean/Arche/Lessons/Category/ProductExamples.lean
+  declaration: Arche.Lessons.Category.ProductExamples.entailment_products
+  scope: >-
+    Any relation of truth between structures and sentences, each in any universe. A sentence with the stated
+    truth conditions is a product, or a coproduct. Another sentence is one as well exactly when it is true
+    in the same structures. Step 1 is product_iff and coproduct_iff of the same file, step 2 is conjunction,
+    step 3 is disjunction. The existence of connectives in a given language is a hypothesis, as in the
+    statement.

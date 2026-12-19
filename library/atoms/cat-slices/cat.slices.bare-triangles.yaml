@@ -1,0 +1,27 @@
+id: cat.slices.bare-triangles
+kind: refuted-claim
+cluster: cat-slices
+status: draft
+body: |-
+  **False: "for every category $C$ and every object $X$ of $C$, the following data form a category. The objects are the arrows $f \colon A \to X$ of $C$. The arrows from $f \colon A \to X$ to $g \colon B \to X$ are the arrows $j \colon A \to B$ of $C$ with $g \circ j = f$, taken by themselves. Identities and composites are those of $C$."**
+
+  *Why it is tempting.* The identity $1_A$ satisfies $f \circ 1_A = f$. If $g \circ j = f$ and $h \circ k = g$, then $h \circ (k \circ j) = (h \circ k) \circ j = g \circ j = f$, so $k \circ j$ is admitted too. The associative law and the identity laws hold because they hold in $C$.
+
+  *What is missing.* In a category every arrow has one source and one target. Take any $j \colon A \to B$. For every arrow $g \colon B \to X$ this same $j$ goes from $g \circ j$ to $g$. So it has as many targets as there are arrows $B \to X$.
+
+  *The repair.* Keep the two sides $f$ and $g$ as part of the arrow. Then the arrow is the whole triangle $(f, j, g)$, and the data do form a category ([[cat.slices.slice-laws]]).
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.slices.slice-laws
+annotations:
+  provenance:
+  - 'Written by Archē for #485.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: In a category each arrow has one source and one target, and identities and composites obey the laws.
+relations:
+- relation: contrasts-with
+  target: cat.square.slice
+  reason: There an arrow is the whole triangle, so its ends can be read off.

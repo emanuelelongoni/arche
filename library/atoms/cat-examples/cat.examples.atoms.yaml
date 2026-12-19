@@ -1,0 +1,37 @@
+id: cat.examples.atoms
+kind: statement
+cluster: cat-examples
+status: draft
+body: |-
+  **Theorem (a complete atomic Boolean algebra is a power set).** Let $A$ be a complete atomic Boolean algebra, as in part 3 of [[cat.examples.rings-and-boolean-algebras]]. Let $\operatorname{At}(A)$ be the set of its atoms, the minimal elements among those different from $0$. For $a \in A$ put
+  $$\beta(a) = \lbrace p \in \operatorname{At}(A) : p \le a \rbrace .$$
+
+  1. The map $\beta \colon A \to \mathcal{P}(\operatorname{At}(A))$ is a bijection. Its inverse sends a set $S$ of atoms to the join $\bigvee S$.
+  2. Both $\beta$ and its inverse preserve complements and the joins and meets of all sets of elements. So $\beta$ is an isomorphism in the category $\mathsf{CABool}$.
+
+  In words, every element is the join of the atoms below it, and different sets of atoms have different joins.
+
+  *Example.* The divisors $1, 2, 3, 6$ of $6$, ordered by divisibility, form a Boolean algebra with least element $1$. The atoms are $2$ and $3$. Here $\beta(1) = \varnothing$, $\beta(2) = \lbrace 2 \rbrace$, $\beta(3) = \lbrace 3 \rbrace$ and $\beta(6) = \lbrace 2, 3 \rbrace$.
+
+  *Smallest case.* If $0 = 1$ in $A$, then $A$ has one element and no atoms, and $\mathcal{P}(\varnothing)$ also has one element.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.examples.rings-and-boolean-algebras
+annotations:
+  provenance:
+  - 'Written by Archē for #490.'
+requires:
+- atom: cat.examples.rings-and-boolean-algebras
+  capability: read
+  reason: It defines complete atomic Boolean algebras and the maps between them.
+- atom: grp.order.supremum
+  capability: read
+  reason: Joins and meets of sets of elements are least upper and greatest lower bounds.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Part 2 asserts an isomorphism in a category.
+relations:
+- relation: illuminates
+  target: grp.order.eg-power-set-boolean-algebra
+  reason: The matching of subsets of three points with the divisors of 30 given there is an instance.

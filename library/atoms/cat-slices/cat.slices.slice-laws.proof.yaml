@@ -1,0 +1,58 @@
+id: cat.slices.slice-laws.proof
+kind: proof
+cluster: cat-slices
+status: draft
+body: |-
+  *Idea.* Draw the objects over $X$ and the connecting arrows in a row above them. Two triangles with a common side can be put together, and the laws hold because they hold for the connecting arrows.
+
+  *Step 1: the rules give triangles.* We have $f \circ 1_A = f$, so $(f, 1_A, f)$ is an arrow from $f$ to $f$. Let $(f, j, g)$ and $(g, k, h)$ be arrows of $C/X$, so $g \circ j = f$ and $h \circ k = g$. Then
+  $$h \circ (k \circ j) = (h \circ k) \circ j = g \circ j = f .$$
+  So $(f, k \circ j, h)$ is an arrow from $f$ to $h$. This is the decisive step. The common side $g$ disappears from the result.
+
+  *Step 2: the laws.* Both sides of each law are triples with the same first and the same last entry. The middle entries are equal by the laws of $C$:
+  $$l \circ (k \circ j) = (l \circ k) \circ j, \qquad j \circ 1_A = j, \qquad 1_B \circ j = j .$$
+  This proves part 1.
+
+  *Step 3: the coslice.* Here $1_A \circ f = f$, and if $j \circ f = g$ and $k \circ g = h$, then
+  $$(k \circ j) \circ f = k \circ (j \circ f) = k \circ g = h .$$
+  So the same rules give triangles under $X$. Step 2 did not use the triangle equations, so it applies without change. This proves part 2.
+
+  *Step 4: duality.* Let $f \colon X \to A$, $g \colon X \to B$ and $j \colon A \to B$ be arrows of $C$. In $C^{op}$ they are arrows $f^\star \colon A \to X$, $g^\star \colon B \to X$ and $j^\star \colon B \to A$. The triple $(g^\star, j^\star, f^\star)$ is an arrow of $C^{op}/X$ when $f^\star \circ j^\star = g^\star$. By the rule for composites in $C^{op}$ this says $(j \circ f)^\star = g^\star$, that is, $j \circ f = g$. So the two conditions agree. The identity of $f$ in $X/C$ goes to $(f^\star, 1_A^\star, f^\star)$, which is the identity of $f^\star$. The composite with connecting arrow $k \circ j$ goes to the triangle with connecting arrow $(k \circ j)^\star = j^\star \circ k^\star$, which is the composite in the reverse order. This proves part 3. $\blacksquare$
+
+  *Where the sides are needed.* The rule for composites asks that the last side of one triangle is the first side of the next. With bare arrows this could not be read off.
+source:
+  path: library/evidence/smith-slices.md
+references: []
+proves: cat.slices.slice-laws
+annotations:
+  provenance:
+  - 'Written by Archē for #485.'
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Every law of the new categories is a law of C for the connecting arrows.
+- atom: cat.square.opposite
+  capability: apply
+  reason: Step 4 uses its rule for composites.
+steps:
+- id: triangles
+  output: The identity and the composite of two triangles are triangles over X.
+- id: laws
+  output: The laws hold because they hold for the connecting arrows.
+  after:
+  - triangles
+- id: coslice
+  output: The same rules work under X.
+  after:
+  - laws
+- id: dual
+  output: A triangle under X in C is a triangle over X in the opposite of C, with its ends exchanged.
+lean:
+  path: lean/Arche/Lessons/Category/SliceCategories.lean
+  declaration: Arche.Lessons.Category.SliceCategories.slice_laws
+  scope: >-
+    The whole statement, for any category with objects and arrows in independent universes. Sl, Tri, Cosl
+    and CoTri are the objects and triangles of the slice and the coslice. The type of a triangle records its
+    two sides. Step 1 is Tri.one and Tri.comp, step 2 is slice, step 3 is coslice, step 4 is dual. Part 3
+    uses Mathlib's opposite category, where .op is the star, and gives both matchings as bijections, with
+    identities kept and composites reversed. The last two conjuncts are the shorthand and the smallest case.

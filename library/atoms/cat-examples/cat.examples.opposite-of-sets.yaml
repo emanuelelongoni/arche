@@ -1,0 +1,39 @@
+id: cat.examples.opposite-of-sets
+kind: statement
+cluster: cat-examples
+status: draft
+body: |-
+  **Theorem (the opposite of the category of sets).** Let $\mathsf{Set}$ be the category of the sets in a fixed universe, and $\mathsf{CABool}$ the category of the complete atomic Boolean algebras in the same universe ([[cat.examples.rings-and-boolean-algebras]], part 3). An arrow $u^\star \colon Y \to X$ of $\mathsf{Set}^{op}$ is a function $u \colon X \to Y$ ([[cat.square.opposite]]).
+
+  1. *Arrows.* Send a set $X$ to $\mathcal{P}(X)$ and $u^\star \colon Y \to X$ to $u^{-1} \colon \mathcal{P}(Y) \to \mathcal{P}(X)$. This keeps the direction of arrows, and it preserves identities and composites. For all sets $X$ and $Y$ it matches the arrows $Y \to X$ of $\mathsf{Set}^{op}$ one to one with all the arrows $\mathcal{P}(Y) \to \mathcal{P}(X)$ of $\mathsf{CABool}$.
+  2. *Objects.* Every object of $\mathsf{CABool}$ is isomorphic in $\mathsf{CABool}$ to $\mathcal{P}(X)$ for some set $X$, namely the set of its atoms.
+  3. *All arrows of $\mathsf{CABool}$.* Let $A$ and $B$ be complete atomic Boolean algebras, with sets of atoms $\operatorname{At}(A)$ and $\operatorname{At}(B)$. The arrows $h \colon A \to B$ correspond one to one to the functions $u \colon \operatorname{At}(B) \to \operatorname{At}(A)$. Here $u(q)$ is the only atom $p$ of $A$ with $q \le h(p)$, and
+     $$h(a) = \bigvee \lbrace q \in \operatorname{At}(B) : u(q) \le a \rbrace \qquad (a \in A) .$$
+     If $h \colon A \to B$ corresponds to $u$ and $k \colon B \to C$ to $v$, then $k \circ h$ corresponds to $u \circ v$.
+
+  In this sense reversing the arrows between sets gives nothing strange. Up to isomorphism of objects it gives the complete atomic Boolean algebras with their own arrows.
+
+  *Not every object is a power set.* The divisors of $6$ under divisibility form an object of $\mathsf{CABool}$. Its elements are numbers, and it is only isomorphic to $\mathcal{P}(\lbrace 2, 3 \rbrace)$. So in part 2 "isomorphic" cannot be replaced by "equal".
+
+  *An example of translation.* Every set has exactly one function to a one-element set. By part 3, an algebra with exactly one atom therefore has exactly one arrow to each object of $\mathsf{CABool}$.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.examples.rings-and-boolean-algebras
+- cat.square.opposite
+annotations:
+  provenance:
+  - 'Written by Archē for #490.'
+requires:
+- atom: cat.examples.rings-and-boolean-algebras
+  capability: read
+  reason: Part 3 defines the category of complete atomic Boolean algebras.
+- atom: cat.square.opposite
+  capability: read
+  reason: The arrows of the opposite category are functions with their ends exchanged.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Part 2 says that objects are isomorphic.
+- atom: cat.examples.preimages
+  capability: read
+  reason: It gives the arrow that a function induces between power sets.

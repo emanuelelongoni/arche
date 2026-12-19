@@ -78,7 +78,7 @@ Ticket #489.
 * `S.n4.1.arena`, pages 44 to 47. [What group theory takes for granted](../atoms/cat-size/cat.size.toolkit.yaml)
 * `S.n4.2.big-functions`, pages 48 and 50. [Functions and relations too big to have a graph](../atoms/cat-size/cat.size.no-graph.yaml), with the [proof](../atoms/cat-size/cat.size.no-graph.proof.yaml)
 * `S.n4.2.arbitrary-coding`, pages 48 to 50. [One function, many codes](../atoms/cat-size/cat.size.graph-codes.yaml), with the [proof](../atoms/cat-size/cat.size.graph-codes.proof.yaml), and [the argument that a graph represents a function](../atoms/cat-size/cat.size.graph-represents.yaml)
-* `S.n5.3.choice-groups`, page 59. [A monoid structure on every non-empty set](../atoms/foundations/grp.foundations.every-nonempty-set-a-monoid.yaml), with the [proof](../atoms/foundations/grp.foundations.every-nonempty-set-a-monoid.proof-first-factor-that-counts.yaml). The claim about groups was already held as [a theorem with proofs](../atoms/order/grp.order.every-set-a-group.yaml)
+* `S.n5.3.choice-groups`, page 59. [A monoid structure on every non-empty set](../atoms/foundations/grp.foundations.every-nonempty-set-a-monoid.yaml), with the [proof](../atoms/foundations/grp.foundations.every-nonempty-set-a-monoid.proof-first-factor-that-counts.yaml). The claim about groups was already held as [a theorem](../atoms/order/grp.order.every-set-a-group.yaml). Its two proofs are outlines. They quote three facts of set theory that the library has not proved: the Schröder–Bernstein theorem, Hartogs' lemma, and that $X \times X$ is in bijection with $X$ for every infinite $X$
 * `S.n5.6.other-universe`, page 66. [Does the category of sets need set theory?](../atoms/cat-size/cat.size.other-settings.yaml)
 
 Where we differ from the book:
@@ -101,3 +101,19 @@ In print, page 59, note 6: the claim that making every set-sized collection a
 group is equivalent to the axiom of choice must leave out the empty set. The
 empty set carries no group structure, since a group has an identity element.
 The sentence before it, on monoids, does say non-empty.
+
+## Lean certificates
+
+Every proof and solution listed above has a Lean certificate, and its scope says
+which steps are covered. They are in `lean/Arche/Lessons/Category/`, in the files
+`ConcreteCategories`, `ComposedArrows`, `SetsWithAction`, `MultigraphCategory`,
+`StructuredCategories` and `SizeOfCategories`, and in
+`lean/Arche/Lessons/Foundations/NonemptySetMonoid.lean`. The outlines for groups
+have none.
+
+For ticket #489 the sets are those of `ZFSet`, a model of set theory inside Lean.
+So membership, pairs, unions and power sets are those of the text. Lean's types
+would not do, because one type cannot be an element of another. The certificates
+say that a statement holds in this model, for each universe of Lean. They do not
+formalise a derivation from the axioms. Part 1 of the theorem on Russell's
+paradox is certified for every relation on every type.

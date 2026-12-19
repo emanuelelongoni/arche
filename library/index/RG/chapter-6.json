@@ -144,6 +144,25 @@
       }
     },
     {
+      "id": "RG.n6.burnside-problem",
+      "kind": "argument",
+      "pdf": [
+        109,
+        110
+      ],
+      "about": "A finitely generated group in which every element has finite order can be infinite, even when the orders are bounded: results of Golod, Adian and Ivanov on the Burnside problems.",
+      "status": "partial",
+      "atoms": [
+        "grp.abelian.false-torsion-generators-finite-nonabelian.witness",
+        "x.grp.order.chains-and-antichains.15.solution"
+      ],
+      "gap": "Infinite finitely generated $p$-groups with unbounded orders, the explicit bound on the odd exponent, and the case of even exponents.",
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "The book cites these results without proof, and so do our atoms."
+    },
+    {
       "id": "RG.e6.2",
       "kind": "example",
       "pdf": [
@@ -165,7 +184,12 @@
           "x.grp.free.finitely-generated-groups.12",
           "x.grp.free.finitely-generated-groups.12.solution"
         ],
-        "note": "The problem atom asks for the wrong step in this argument, and its solution repairs it. The example atom maps the subgroup onto the dyadic translations."
+        "note": "The print finds the exponents of $y$ by induction on the number of factors. The problem atom plants an error there, that equal neighbours may cancel, and its solution starts from a shortest product."
+      },
+      "print": {
+        "where": "proof",
+        "fault": "misprint",
+        "note": "In the last case of the induction step the power of $x$ before the final power of $y$ is missing."
       }
     },
     {
@@ -195,7 +219,7 @@
         112,
         113
       ],
-      "about": "Every subgroup of an $n$-generated abelian group is $n$-generated; in particular, subgroups of finitely generated abelian groups are finitely generated.",
+      "about": "Every subgroup of an $n$-generated abelian group is $n$-generated; in particular, subgroups of cyclic groups are cyclic.",
       "status": "exact",
       "atoms": [
         "grp.abelian.subgroups-of-n-generated"
@@ -313,7 +337,7 @@
         116,
         116
       ],
-      "about": "Generators of orders 2 and 3 with two relations such that no group satisfies all the conditions.",
+      "about": "No group of order 6 has generators with $a^2 = e$, $b^3 = e$ and $a = b^2$.",
       "status": "exact",
       "atoms": [
         "x.grp.free.words-and-relations.04",
@@ -431,7 +455,7 @@
         119,
         119
       ],
-      "about": "An inconsistent template, and one that only the trivial group fits.",
+      "about": "Only the trivial group has generators with $a^2 = e$, $b^3 = e$ and $a = b^2$.",
       "status": "exact",
       "atoms": [
         "grp.free.eg-collapsing-templates"
@@ -594,7 +618,8 @@
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.free.metacyclic-by-generators.proof-check-the-formula-directly"
+          "grp.free.metacyclic-by-generators.proof-check-the-formula-directly",
+          "grp.classification.twist-congruence.proof-conjugate-repeatedly"
         ]
       }
     },
@@ -614,7 +639,8 @@
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.free.metacyclic-by-generators.proof-check-the-formula-directly"
+          "grp.classification.twist-determines-the-group.proof-normal-form",
+          "grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs"
         ]
       }
     },
@@ -695,7 +721,7 @@
       },
       "print": {
         "fault": "false",
-        "note": "The template with $t$ must be assumed valid. For $m = 3$, $n = 1$, $k = 2$, $t = 2$, the exponent $t^k \\equiv 1$ gives a valid template and $t$ does not.",
+        "note": "The template with $t$ must be assumed valid. For $m = 7$, $n = 2$, $k = 3$, $t = 2$ we have $t^k \\equiv 1$, which gives a valid template, but $t^n \\equiv 4$, so $t$ does not.",
         "corrected": [
           "grp.classification.twist-up-to-generator-change"
         ]
@@ -797,7 +823,10 @@
       ],
       "print": {
         "fault": "false",
-        "note": "The order condition $|a| = n$ is said to mean $a^n = e$ and $a^{n-1} \\ne e$. An element of order 2 satisfies both for $n = 4$. One needs $a^k \\ne e$ for every $k$ with $1 \\le k < n$."
+        "note": "The order condition $|a| = n$ is said to mean $a^n = e$ and $a^{n-1} \\ne e$. An element of order 2 satisfies both for $n = 4$. One needs $a^k \\ne e$ for every $k$ with $1 \\le k < n$.",
+        "corrected": [
+          "grp.free.template"
+        ]
       }
     },
     {

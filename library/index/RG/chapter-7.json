@@ -116,7 +116,8 @@
         "compare": "same",
         "atoms": [
           "grp.foundations.subgroups-of-infinite-cyclic.proof-least-positive-exponent"
-        ]
+        ],
+        "note": "The print proves only the order relation, and leaves to Exercise 4 that the list is complete and without repetition."
       }
     },
     {
@@ -251,8 +252,8 @@
       "about": "An order anti-isomorphism: a bijection of posets that reverses the order in both directions.",
       "status": "exact",
       "atoms": [
-        "grp.order.eg-order-reversing-bijections",
-        "grp.order.order-preserving-map"
+        "grp.order.order-isomorphism",
+        "grp.order.eg-order-reversing-bijections"
       ]
     },
     {
@@ -377,11 +378,12 @@
         136
       ],
       "about": "Rings of real matrices of size at least 2 have zero divisors.",
-      "status": "exact",
+      "status": "partial",
       "atoms": [
         "ring.divisors.matrix"
       ],
-      "note": "Our atom uses other $2 \\times 2$ matrices."
+      "note": "Our atom uses other $2 \\times 2$ matrices.",
+      "gap": "Sizes above 2."
     },
     {
       "id": "RG.n7.field-no-zero-divisors",
@@ -394,7 +396,8 @@
       "status": "partial",
       "atoms": [
         "lin.turn.fields",
-        "grp.foundations.root-bound-mod-p"
+        "grp.foundations.root-bound-mod-p",
+        "fld.unity.false-n-roots.witness"
       ],
       "gap": "The statement and its short proof for an arbitrary field. We state it for $\\mathbb{R}$ and $\\mathbb{C}$, and otherwise only use it.",
       "proof": {
@@ -462,9 +465,10 @@
         136
       ],
       "about": "Over a field, $c$ is a root of $f$ if and only if $X - c$ divides $f$.",
-      "status": "stronger",
+      "status": "partial",
       "atoms": [
-        "grp.foundations.root-bound-mod-p"
+        "grp.foundations.root-bound-mod-p.proof-split-off-one-root",
+        "fld.unity.separable-iff.proof"
       ],
       "proof": {
         "compare": "same",
@@ -473,7 +477,8 @@
         ],
         "note": "Both factor $x^k - c^k$ term by term."
       },
-      "note": "The factorisation $f(x) - f(c) = (x - c)q(x)$ in the proof atom gives both directions. No atom states the theorem by itself."
+      "note": "The second atom uses the theorem over any field without proving it.",
+      "gap": "The statement over an arbitrary field. We prove the factorisation for polynomials modulo a prime, inside the proof of a root bound."
     },
     {
       "id": "RG.n7.root-bound",
@@ -503,7 +508,7 @@
         137,
         137
       ],
-      "about": "A finite subgroup of the multiplicative group of a field is cyclic; in particular this holds for the nonzero elements of a finite field.",
+      "about": "The multiplicative group of a finite field is cyclic.",
       "status": "exact",
       "atoms": [
         "grp.abelian.finite-subgroup-of-field-cyclic"
@@ -550,19 +555,20 @@
         138
       ],
       "about": "For $1 \\le k \\le p^d$, the exponent of $p$ in $\\binom{p^d}{k}$ is $d$ minus the exponent of $p$ in $k$.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
+        "x.grp.sylow.sylow-in-concrete-groups.18",
         "x.grp.sylow.existence.17",
         "grp.sylow.binomial-congruence"
       ],
-      "gap": "The case of a lower index $k$ that is not a power of $p$. Ours treats $\\binom{p^n m}{p^k}$.",
       "proof": {
-        "compare": "same",
+        "compare": "different",
         "atoms": [
-          "x.grp.sylow.existence.17.solution"
+          "x.grp.sylow.sylow-in-concrete-groups.18.solution"
         ],
-        "note": "Both pair the factor $N - i$ above with $i$ below and compare exponents."
-      }
+        "note": "Ours counts digits in base $p$. The pairing of $N - i$ above with $i$ below, as printed, is in the solution of our second problem, for $k$ a power of $p$."
+      },
+      "note": "Our problem proves that the exponent of $p$ in a binomial coefficient is the number of carries in base $p$. Adding $k$ and $p^d - k$ gives $d$ minus the exponent of $p$ in $k$. The case $k = p^d$ is trivial."
     },
     {
       "id": "RG.n7.units-mod-powers-of-two",
@@ -848,6 +854,22 @@
       }
     },
     {
+      "id": "RG.n7.vertex-permutations",
+      "kind": "argument",
+      "pdf": [
+        143,
+        143
+      ],
+      "about": "With the vertices numbered $1, \\dots, n$ clockwise, the rotation is an $n$-cycle and the reflection in the vertical axis is the product of the transpositions $(j\\ \\, n + 2 - j)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dn-vertex-labelling"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
       "id": "RG.n7.dihedral-order",
       "kind": "argument",
       "pdf": [
@@ -883,7 +905,8 @@
         "compare": "same",
         "atoms": [
           "grp.zoo.dn-normal-form.proof-coset-of-the-rotations"
-        ]
+        ],
+        "note": "The print tells reflections from rotations by orientation, ours by the vertex that they fix."
       }
     },
     {
@@ -964,7 +987,7 @@
         146,
         146
       ],
-      "about": "For $n \\ge 3$ the centre of the dihedral group is trivial if $n$ is odd and $\\{e, \\rho^{n/2}\\}$ if $n$ is even.",
+      "about": "The centre of the dihedral group is trivial if $n \\ge 3$ is odd and $\\{e, \\rho^{n/2}\\}$ if $n \\ge 4$ is even. For $n \\le 2$ the group is abelian and is its own centre.",
       "status": "exact",
       "atoms": [
         "grp.zoo.dn-centre"
@@ -987,7 +1010,14 @@
       "status": "exact",
       "atoms": [
         "grp.zoo.q-subgroup-denominators"
-      ]
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "The set of numerators is introduced for $b \\in S$. It should be $b \\in D$.",
+        "corrected": [
+          "grp.zoo.q-subgroup-denominators"
+        ]
+      }
     },
     {
       "id": "RG.n7.q-description",
@@ -1022,10 +1052,11 @@
         "x.grp.zoo.rationals-and-pruefer-groups.12"
       ],
       "proof": {
-        "compare": "same",
+        "compare": "different",
         "atoms": [
           "grp.zoo.q-subgroup-invariants.proof-least-positive-integer-and-division"
-        ]
+        ],
+        "note": "For coprime $b, c$ the print adds $z/b$ and $z/c$ and checks that the sum is reduced. Ours combines the two fractions by Bézout to $z/\\operatorname{lcm}(b, c)$."
       }
     },
     {
@@ -1268,7 +1299,8 @@
       "atoms": [
         "grp.foundations.subgroups-of-infinite-cyclic",
         "x.grp.foundations.subgroups-of-cyclic.08",
-        "x.grp.foundations.generated-subgroup.10"
+        "x.grp.foundations.generated-subgroup.10",
+        "x.grp.foundations.subgroups.05"
       ]
     },
     {
@@ -1597,7 +1629,7 @@
       ],
       "print": {
         "fault": "false",
-        "note": "The chain as printed omits the whole group, which is a subgroup too. The claim holds for the proper subgroups.",
+        "note": "The chain as printed omits the whole group, which is a subgroup too. The closing sentence, that all subgroups are finite, also holds only for the proper ones.",
         "corrected": [
           "grp.zoo.pruefer-group-subgroups"
         ]

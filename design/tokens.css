@@ -1,0 +1,121 @@
+/* =========================================================================
+   Archē design tokens — "air + canopy"
+   Direction: light, futuristic, in harmony with nature.
+   Imported from the Algebra B study app (originally named Stoichea).
+   Starting point only; expect to adapt. See design/README.md.
+   ========================================================================= */
+
+
+:root {
+  /* ── Air (surfaces) ──────────────────────────────────────────────────── */
+  --air:              #FAFCF7;
+  --air-2:            #FFFFFF;
+  --air-3:            #F0F4EA;
+  --air-4:            #E2E9D5;
+  --vellum:           #F6F2E5;
+
+  /* ── Ink (foliage) ───────────────────────────────────────────────────── */
+  --ink:              #15241B;
+  --ink-2:            #213328;
+  --ink-3:            #4A6253;
+  --ink-4:            #7A8E80;
+  --ink-5:            #A8B6AB;
+
+  /* ── Greens (full spectrum) ──────────────────────────────────────────── */
+  --moss:             #80A26B;
+  --moss-soft:        #DCE8CC;
+  --sage:             #6B8A5E;
+  --canopy:           #4A6B3F;
+  --canopy-deep:      #2F4527;
+  --canopy-tint:      #DDE7CD;
+  --canopy-fg:        #FAFCF7;
+  --evergreen:        #1F3527;
+
+  /* ── Subject keys ────────────────────────────────────────────────────── */
+  --k-math:           #4A6B3F;
+  --k-math-soft:      #DDE7CD;
+  --k-physics:        #4F6F8A;
+  --k-physics-soft:   #D8E4EE;
+  --k-chemistry:      #B68A2C;
+  --k-chemistry-soft: #F1E4C4;
+  --k-history:        #8C5B3F;
+  --k-history-soft:   #ECD7C7;
+  --k-literature:     #6B5587;
+  --k-literature-soft:#E1D8EC;
+  --k-philosophy:     #4D5B5E;
+  --k-philosophy-soft:#DDE3E3;
+  --k-theology:       #B0843D;
+  --k-theology-soft:  #EFDFC2;
+
+  /* ── Lines ───────────────────────────────────────────────────────────── */
+  --rule:             rgba(33,51,40,0.10);
+  --rule-strong:      rgba(33,51,40,0.22);
+  --rule-soft:        rgba(33,51,40,0.06);
+  --hairline:         0.5px;
+
+  /* ── Mastery ─────────────────────────────────────────────────────────── */
+  --mastery-unseen:       #ECEFE3;
+  --mastery-learning:     #BFD09C;
+  --mastery-practising:   #80A26B;
+  --mastery-mastered:     #2F4527;
+
+  /* ── Outcome ─────────────────────────────────────────────────────────── */
+  --ok:               #2F4527;
+  --ok-soft:          #DDE7CD;
+  --miss:             #8B3A2A;
+  --miss-soft:        #F2DED5;
+
+  /* ── Glass ───────────────────────────────────────────────────────────── */
+  --glass-fill:       rgba(255,255,255,0.62);
+  --glass-fill-warm:  rgba(250,252,247,0.72);
+  --glass-stroke:     rgba(33,51,40,0.10);
+  --glass-shadow:     0 1px 0 rgba(33,51,40,0.04), 0 24px 48px -36px rgba(33,51,40,0.16);
+  --glass-blur:       blur(18px) saturate(1.04);
+  --daylight:         linear-gradient(180deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 320px);
+
+  /* ── Typography (Newsreader and JetBrains Mono are not bundled; load them or fall back) ────── */
+  --font-display: "Newsreader", "STIX Two Text", Georgia, serif;
+  --font-body:    "Newsreader", "STIX Two Text", Georgia, serif;
+  --font-math:    KaTeX_Main, "STIX Two Text", serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --fs-pill:     11px;
+  --fs-meta:     12px;
+  --fs-button:   15px;
+  --fs-body:     17px;
+  --fs-h3:       20px;
+  --fs-h2:       26px;
+  --fs-h1:       38px;
+  --fs-display:  56px;
+  --fs-hero:     104px;
+
+  --lh-tight:    1.02;
+  --lh-snug:     1.16;
+  --lh-body:     1.55;
+  --lh-relaxed:  1.7;
+
+  --tracking-eyebrow: 0.18em;
+  --tracking-pill:    0.10em;
+  --tracking-tight:  -0.018em;
+  --tracking-display: -0.024em;
+
+  /* ── Geometry ────────────────────────────────────────────────────────── */
+  --r-xs:       2px;
+  --r-sm:       4px;
+  --r-md:       6px;
+  --r-lg:       12px;
+  --r-pill:     999px;
+
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px;
+  --sp-4: 16px; --sp-5: 24px; --sp-6: 40px;
+  --sp-7: 64px; --sp-8: 96px; --sp-9: 144px;
+
+  --shadow-pop:    0 1px 0 rgba(33,51,40,0.06);
+  --shadow-card:   var(--glass-shadow);
+
+  --ease-rail:    cubic-bezier(0.22, 0.36, 0.16, 1);
+  --ease-out:     cubic-bezier(0.22, 0.36, 0.16, 1);
+  --dur-fast:     180ms;
+  --dur-base:     320ms;
+  --dur-slow:     480ms;
+}

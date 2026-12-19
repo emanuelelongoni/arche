@@ -1,0 +1,77 @@
+id: cat.group.functors.proof
+kind: proof
+cluster: cat-group
+status: draft
+body: |-
+  *Idea.* There is only one way to choose the map on objects. On arrows, a functor is a map $G \to H$. The functor law for composites is then the product rule, word for word. One functor law is left over, the one for identities, and in a group it follows from the product rule.
+
+  *Step 1: the product rule is the law for composites.* Let $f$ be a homomorphism. The ends match, because every arrow of $\mathcal{G}$ goes from $\star_G$ to $\star_G$ and every arrow of $\mathcal{H}$ goes from $\star_H$ to $\star_H$. For arrows $g, h$ of $\mathcal{G}$,
+  $$F_f(g \circ h) = f(gh) = f(g)f(h) = F_f(g) \circ F_f(h).$$
+  The arrow that comes first, $h$, is the factor on the right in $G$, and its image is the factor on the right in $H$.
+
+  *Step 2: the identity law comes for free.* This is the decisive step, because a homomorphism is not assumed to preserve the identity. Apply the product rule to $e_G = e_G e_G$:
+  $$f(e_G) = f(e_G)f(e_G).$$
+  Multiply both sides on the left by the inverse of $f(e_G)$ in $H$. This gives $e_H = f(e_G)$, that is, $F_f(1_{\star_G}) = 1_{\star_H}$. So $F_f$ is a functor, which is part 1.
+
+  *Step 3: from a functor back to a homomorphism.* Let $F$ be a functor. For $g, h \in G$,
+  $$f_F(gh) = F(g \circ h) = F(g) \circ F(h) = f_F(g)f_F(h).$$
+  So $f_F$ is a homomorphism, which is part 2. Only the law for composites was used.
+
+  *Step 4: both round trips.* Start with a homomorphism $f$. Then $f_{F_f}(g) = F_f(g) = f(g)$ for every $g$, so $f_{F_f} = f$. Now start with a functor $F$. On arrows, $F_{f_F}(g) = f_F(g) = F(g)$. On objects, $F_{f_F}(\star_G) = \star_H$, and $F(\star_G) = \star_H$ as well, because $\mathcal{H}$ has no other object. Two functors that agree on objects and on arrows are equal, so $F_{f_F} = F$. This is part 3.
+
+  *Step 5: inverse arrows.* Let $F$ be a functor and $g \in G$. The laws for composites and identities give
+  $$F(g^{-1}) \circ F(g) = F(g^{-1} \circ g) = F(1_{\star_G}) = 1_{\star_H}, \qquad F(g) \circ F(g^{-1}) = F(g \circ g^{-1}) = F(1_{\star_G}) = 1_{\star_H}.$$
+  So $F(g^{-1})$ is an inverse of the arrow $F(g)$. By part 4 of [[cat.group.one-object]] the only such arrow is $F(g)^{-1}$. This is part 4. $\blacksquare$
+
+  *Where the hypotheses enter.* Inverses in $H$ are used in step 2 and, through the cited uniqueness, in step 5. Inverses in $G$ are used only in step 5. Smith works with monoids. Step 2 does not apply to them, because it uses an inverse in $H$. He puts $f(e) = d$, with $d$ the identity of the target, into the definition of a homomorphism. Steps 1 and 3 need the same order of composition in both categories. Neither group has to be commutative.
+source:
+  path: library/sources/S.p060-063.one-object.json
+  part: functors.proof
+references:
+- S.p056-059.homomorphism
+- S.p258-261.monoids
+- arche.group.functors
+proves: cat.group.functors
+requires:
+- atom: cat.group.one-object
+  capability: apply
+  reason: Read composites as products in every step, and use in step 5 that an inverse arrow is unique.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Use the product rule in steps 1 and 2 and establish it in step 3.
+- atom: cat.forget.functor
+  capability: apply
+  reason: Check the two functor laws in steps 1 and 2 and use them in steps 3 and 5.
+- atom: grp.foundations.group
+  capability: apply
+  reason: Multiply by the inverse of f(e) in H in step 2.
+relations:
+- relation: same-idea-as
+  target: cat.forget.unit.proof
+  reason: Step 2 uses the same cancellation to show that a map with the product rule keeps the identity.
+steps:
+- id: composites
+  output: The product rule for f is the functor law for composites, with the factors in the same order.
+- id: identity
+  output: The product rule at the identity and one cancellation in H give the functor law for identities.
+  after:
+  - composites
+- id: back
+  output: The functor law for composites is the product rule for the map on arrows.
+- id: round-trips
+  output: Both passages return what they started from, on objects and on arrows.
+  after:
+  - identity
+  - back
+- id: inverses
+  output: Functor laws give both inverse equations for F(g⁻¹), which is therefore the inverse of F(g).
+lean:
+  path: lean/Arche/Lessons/Category/OneObject.lean
+  declaration: Arche.Lessons.Category.OneObject.homomorphismsAreFunctors
+  scope: All four parts, for any two groups and any two types with exactly one object, in four independent
+    universes. A homomorphism is a ProductMap, a function with the product rule and nothing else, and Functor
+    asks for both functor laws. The helpers follow the steps. preservesComposite is step 1, preservesIdentity
+    is the cancellation in step 2, toMap is step 3 and uses map_comp only. toFunctor and toMap are the two
+    named passages, and mapRoundTrip and functorRoundTrip are the two round trips in step 4. preservesInverse
+    is step 5, which ends with inverseForced from the one-object theorem. Composition is written in diagram
+    order. Mathlib's MonoidHom and SingleObj are not used.

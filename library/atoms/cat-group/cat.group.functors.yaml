@@ -1,0 +1,31 @@
+id: cat.group.functors
+kind: statement
+cluster: cat-group
+status: draft
+body: |-
+  **Theorem (homomorphisms are functors between one-object categories).** Let $G$ and $H$ be groups. Let $\mathcal{G}$ and $\mathcal{H}$ be their categories with one object, as in [[cat.group.one-object]], with objects $\star_G$ and $\star_H$. In both categories composition is multiplication in the same order, so $g \circ h = gh$ in $\mathcal{G}$ and $u \circ v = uv$ in $\mathcal{H}$.
+
+  1. *From a homomorphism to a functor.* Let $f : G \to H$ be a homomorphism, that is, a map with $f(gh) = f(g)f(h)$ for all $g, h \in G$. Put
+     $$F_f(\star_G) = \star_H, \qquad F_f(g) = f(g) \quad (g \in G).$$
+     Then $F_f : \mathcal{G} \to \mathcal{H}$ is a functor. In detail, $F_f(g \circ h) = F_f(g) \circ F_f(h)$ and $F_f(1_{\star_G}) = 1_{\star_H}$.
+  2. *From a functor to a homomorphism.* Let $F : \mathcal{G} \to \mathcal{H}$ be a functor. Then the map $f_F : G \to H$ given by $f_F(g) = F(g)$ is a homomorphism.
+  3. *The two passages undo each other.* For every homomorphism $f : G \to H$ and every functor $F : \mathcal{G} \to \mathcal{H}$,
+     $$f_{F_f} = f, \qquad F_{f_F} = F.$$
+  4. *Inverse arrows.* Every functor $F : \mathcal{G} \to \mathcal{H}$ sends inverse arrows to inverse arrows. For each $g \in G$ the arrow $F(g^{-1})$ is the inverse of $F(g)$, so $F(g^{-1}) = F(g)^{-1}$ in $H$.
+source:
+  path: library/sources/S.p060-063.one-object.json
+  part: functors
+references:
+- S.p258-261.monoids
+- S.p341-344.monoids
+- arche.group.functors
+requires:
+- atom: cat.group.one-object
+  capability: read
+  reason: Take the two categories, the order of composition and the inverse arrows from this theorem.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: A homomorphism is a map that satisfies the product rule, with no separate condition on the identity.
+- atom: cat.forget.functor
+  capability: read
+  reason: A functor acts on objects and on arrows and keeps ends, identities and composites.

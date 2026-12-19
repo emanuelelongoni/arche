@@ -148,7 +148,7 @@ alongside each start. The boundaries below give starting points for inspection.
 | --- | --- |
 | R.p042-045 | Motivation by kernels, definition context around the existing map, examples, units, ideal lattice and sum. |
 | R.p046-049 | Continue sums, generation, principal ideals and products of ideals. |
-| R.p050-053 | Quotients, coprime ideals and the pairwise tests. Theorem 2.23(1), that the product of two coprime ideals is their intersection, is settled in [its proof](../atoms/ring-crt/ring.crt.product.proof.yaml). Theorem 2.22, part 2 of Theorem 2.23 and Theorem 2.24 remain. |
+| R.p050-053 | Quotients, coprime ideals and the pairwise tests. Theorem 2.23(1), that the product of two coprime ideals is their intersection, is drafted, with a Lean certificate, in [its proof](../atoms/ring-crt/ring.crt.product.proof.yaml). Theorem 2.22, part 2 of Theorem 2.23 and Theorem 2.24 remain. |
 | R.p054-057 | Maximal ideals, separation, examples and local rings. |
 | R.p058-061 | Prime ideals, spectrum, existence and nilradical. Coordinate with M077. |
 | R.p062-065 | Jacobson radical, associates and R.x2.1–11, including the continuation of 11. |

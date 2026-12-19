@@ -233,7 +233,9 @@ def test_smith_why_keeps_the_chosen_bit_group_and_integer_retest_in_the_reconstr
     assert report["successors"]["intact"] == "x.grp.products.point-requests"
     assert report["atoms"][report["successors"]["solution"]]["kind"] == "solution"
     back = trace("grp.products.terminal-probe.witness")
-    assert back["appearances"] == ["arche.products.point-retest"]
+    # The witness also cites the two definitions it compares, on the same pages.
+    assert back["appearances"] == [
+        "S.p116-119.first-shot", "S.p116-119.product", "arche.products.point-retest"]
     assert back["occurrences"]["arche.products.point-retest"]["role"] == "independent-solution"
 
 

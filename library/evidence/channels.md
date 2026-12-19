@@ -1,7 +1,7 @@
 # How many steps to silence? · M034 · #197
 
 [Try the sealed recorder](../study/channels.html) before reading on.
-This guide includes the answers. All [57 atoms](../atoms/channels/) are drafts.
+This guide includes the answers. All [61 atoms](../atoms/channels/) are drafts.
 
 ## Opening demands
 
@@ -90,7 +90,7 @@ to ℝ and ℂ and the relevant spaces to finite dimension.
 | --- | --- | --- |
 | [Normality](../sources/L.p310-313.normal.json) | 312 / 307 / 640.9 | Operator clause of the definition before Theorem 8.9. |
 | [Spectral theorem](../sources/L.p314-317.eigenbasis.json) | 314 / 309 / 404.3 | Theorem 8.11, 2(a) ⇒ 2(c), specialised to ℂ. Archē supplies a proof via eigenspaces. Roman’s argument uses Schur forms. |
-| [Two steps](../sources/L.p322-325.orthogonal.json) | 324 / 319 / 490.4 and 325 / 320 / 137.2, 289.6 | Read normality from the introduction to Theorem 8.29. The header does not repeat it. Take part 6 forward only and part 8 over ℂ. |
+| [Two steps](../sources/L.p322-325.orthogonal.json) | 324 / 319 / 490.4 and 325 / 320 / 137.2, 289.6 | Read normality from the introduction to Theorem 8.29. The header does not repeat it. Take part 6 forward only and part 8 over ℂ. For #291 the map also records part 3 and both directions of part 6. |
 | [Block convention](../sources/L.p366-369.channels.json) | 368 / 363 / 273.3 and 369 / 364 / 281.9 | Equation (9.62) and Theorem 9.63. Use the reversed chain order giving ones above the diagonal. Splitting permits Jordan form in the cited theorem. Its existence proof remains open here. |
 | [Nullities](../sources/L.p370-373.count.json) | 371 / 366 / 411.7 and 372 / 367 / 139.1, 418.9 | Movement before (9.66), sum (9.67) and first difference. We count free coordinates in a linear model instead of expanding a weighted sum. |
 | [Notation](../sources/L.p370-373.count.json) | 372 / 367 / 270.9, 606.1 and 373 / 368 / 170.3 | The printed strict comparison, the subtraction and Theorem 9.68. Keep the diagnostic and correction separate. |
@@ -132,6 +132,7 @@ in the general formulas for positive sizes. The tasks use positive lengths.
 | [Adjoint](../atoms/channels/lin.channels.adjoint.proof.yaml) and [separation](../atoms/channels/lin.channels.separate.proof.yaml) | Read ⟨x,y⟩ as `inner ℂ y x`. `onEigen` puts the error back in the same eigenspace and tests its inner product with itself. `separate` cancels the nonzero difference of distinct eigenvalues. |
 | [Complement](../atoms/channels/lin.channels.fill.proof.yaml) and [basis](../atoms/channels/lin.channels.spectral.proof.yaml) | `fill` checks invariance, applies `Module.End.exists_eigenvalue` over ℂ to a putative nonzero restriction, then uses disjointness. `orthonormal` applies the internal orthogonal sum criterion and takes a subordinate orthonormal basis. |
 | [Test](../atoms/channels/x.lin.channels.audit.solution.yaml) | Use `splitPower` before assuming normality. In `returnToReport` choose the basis, take fourth powers on each eigenvector, force each eigenvalue to zero, then use agreement on a basis. The kernel dimension is 7, excluding 3. |
+| [Equal norms](../atoms/channels/lin.channels.equal-norms.proof.yaml) and [conjugate eigenvalues](../atoms/channels/lin.channels.conjugate.proof.yaml) | Added for #291 outside the study page. `equalNorms` and `conjugate` in [NormalEigenvectors](../../lean/Arche/Lessons/Linear/NormalEigenvectors.lean) cover real and complex scalars and use `Arche.Lessons.Linear.NormalEigenvectors`. The second applies the first to T − λI and proves both directions, the kernels and the spectrum. |
 
 ## Continuing assignment
 
@@ -144,11 +145,11 @@ The survey still needs an itemised account of each occurrence.
 | L.p310-313 | Schur theorem, Example 8.8, triangular normal matrices, 8.9 and Figures 8.3–4. |
 | L.p314-317 | Both directions of 8.10–11 on the printed route, real nonsplit case, deflations, 8.12. |
 | L.p318-321 | Invariant real planes, 8.17, real Schur forms and the argument through 8.24. |
-| L.p322-325 | Quasidiagonal forms, tables, 8.25–28, inspect 8.29 hypotheses, reverse of 6, remaining parts and proofs. |
+| L.p322-325 | Quasidiagonal forms, tables, 8.25–28, inspect 8.29 hypotheses. Part 3 without the equality of ranks, and part 6 in both directions, are drafted in [equal norms](../atoms/channels/lin.channels.equal-norms.yaml) and [conjugate eigenvalues](../atoms/channels/lin.channels.conjugate.yaml) (#291). Parts 1, 2, 4, 5 and 7, the ranks in 3 and the printed proof of 8 remain. |
 | L.p326-329 | Finish 8.29, special normal operators, 8.30–31 and unitary operators. |
 | L.p330-333 | Split and nonsplit characterisations, positive operators and square roots through 8.37. |
 | L.p334-337 | Finish square roots, compare unitary similarity over both fields and inspect exercise starts 1–10. |
-| L.p338-341 | Finish chapter 8 tasks. Open canonical forms, normal case and cyclic spaces. |
+| L.p338-341 | Finish chapter 8 tasks. Open canonical forms, normal case. The cyclic subspace, the evaluation map at a vector and the quotient by the annihilator are drafted in [the image](../atoms/cyclic-spaces/lin.cyclic.image.yaml) and [the quotient](../atoms/cyclic-spaces/lin.cyclic.quotient.yaml) (#292, [map](../sources/L.p338-341.cyclic.json)). The cyclic basis with the dimension and the companion matrix in Theorem 9.1 remains. |
 | L.p342-345 | Cyclic properties, operator modules, isomorphisms and coordinate map. |
 | L.p346-349 | Annihilators, primary summands, Lemma 9.12 and witness argument for 9.14. |
 | L.p350-353 | Complete cyclic decomposition, 9.28 and examples 9.30–32. |

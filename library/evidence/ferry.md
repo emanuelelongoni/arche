@@ -110,8 +110,11 @@ alongside the question-first order in the preview.
   195–196 (177–178) give the kernel with the singleton on the other
   side. The general group argument, timetable and empty cases are
   Archē’s. **Next independent slice** `M021/S.p194-197/intersection/diagonal`
-  starts on 194 at the two inclusions. Give the diagonal identification
-  both ways, check both legs and try disjoint subsets before returning to
+  starts on 194 at the two inclusions. That the diagonal of a pullback of
+  two monics is their meet is drafted for any category in
+  [`cat.receipts.meet`](../atoms/cat-receipts/cat.receipts.meet.yaml) (#363). What
+  is left is the identification in Set: send ⟨z, z⟩ to z in X ∩ Y both
+  ways, check both legs and try disjoint subsets before returning to
   the union square on 204. Then keep both inverse-image cases, including
   the target restriction on 195. Theorems 89–91 and the start of 92
   remain.

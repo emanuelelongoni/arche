@@ -125,20 +125,20 @@ diagrams and continuations in each survey.
 
 | Unit | Opening use and next demands |
 | --- | --- |
-| B.p090-093 | `adjunction/unit` Reconstruct Definitions 5.1–2, the two product examples, naturality, the triangle diagrams and the beginning of §5.2. |
+| B.p090-093 | `adjunction/unit` Definitions 5.1 and 5.2, the naturality of the unit and the counit and both triangles are drafted through [exercise 1](../sources/B.x5.1.json) (#370). Reconstruct the two product examples 5.1 and 5.2, the uniqueness claim on 92 at y = 437.2 and the beginning of §5.2. |
 | B.p094-097 | `free/universal` Finish the free group example and remark. Treat the two adjoints of forgetful Top, Theorem 5.1 and corollary, adjoint functor theorems, Definition 5.3, Example 5.3 and the start of one-point compactification. |
 | B.p098-101 | `compactify/one-point` Complete Theorem 5.2, Stone–Čech and the opening of §5.6. We use its terminology and the evaluation-to-family argument of Lemma 5.1 continuing on 102. Prove the full criterion for arbitrary topologies and both directions with the identity family. |
 | B.p102-105 | `uniqueness/identity` Reconcile the end of Lemma 5.1, then prove Lemma 5.2 and Theorem 5.3. Treat the exponential existence discussion, discrete and finite-open comparisons, convergence, Lemma 5.3, Theorem 5.4 and the opening of Lemma 5.4. Definition 5.4, Theorem 5.5 and the evaluation step of Theorem 5.6 are mapped here. The full categorical synthesis is open. |
 | B.p106-109 | `quotient/product` Finish Lemma 5.4 and Theorem 5.7. Reconcile Theorem 2.20. Develop Ascoli, Arzelà, Theorem 5.8, Lemmas 5.5–6, the stronger mapping-space law of Theorem 5.9 and the transition to §5.7. |
 | B.p110-113 | `convenient/product` Account for Definitions 5.7–9, Example 5.4, Theorems 5.10–14, the corollary and the applications. Justify k-ification and all product changes separately. |
 
-Every numbered exercise starts on PDF 113, printed 114. All remain
-open. Coordinates in [the starting ledger](../../commission/starts.csv)
+Every numbered exercise starts on PDF 113, printed 114. Exercise 1
+is drafted (#370) and the other nine remain open. Coordinates in [the starting ledger](../../commission/starts.csv)
 distinguish the ten headings.
 
 | Unit | Next route and demand |
 | --- | --- |
-| B.x5.1 | `adjunction/equivalence` Both definitions in both directions. |
+| B.x5.1 | Drafted in both directions in [the solution](../atoms/cat-adjoint/x.cat.adjoint.two-definitions.solution.yaml) (#370), which also checks that the two constructions undo each other. Independent review remains. |
 | B.x5.2 | `restrictions/equivalence` Unit and counit isomorphism subcategories. |
 | B.x5.3 | `reader/ambiguity` Preserve both parts at y = 175.4 and 204.3. They repeat the same request without specifying the mapping topology. Check interpretations separately. The sensor is original practice and settles neither as a compact-open question. |
 | B.x5.4 | `equicontinuity/closures` Both Lemmas 5.5 and 5.6. |

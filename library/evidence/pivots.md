@@ -148,7 +148,7 @@ This is a map of residuals, not an exhaustive disposition of the blocks.
 | L.p393-396 | Finish 11.21, compare multilinear and cofactor constructions and supply their intermediate steps. |
 | L.p397-400 | Other rows and columns, 11.29, exercises, leading principal minors and competing conventions. |
 | L.p401-404 | Rectangular LU, multipliers, repeated solves, examples and the test for downward reduction. |
-| L.p405-408 | 12.4–8, distinguish general LU and LDU from the algorithm. Inspect 12.7 and the transition to congruence and 12.9. |
+| L.p405-408 | 12.4–7 and part 2 of 12.8, on symmetric matrices. Distinguish general LU and LDU from the algorithm. Example 12.7 is false as printed, as the [map](../sources/L.p405-408.ldu.json) explains. Then the transition to congruence and 12.9. Part 1 of 12.8, uniqueness of the factorisation, is drafted in [`lin.pivot.ldu-unique`](../atoms/pivots/lin.pivot.ldu-unique.yaml) (#294). |
 | L.p409-412 | Finish diagonalisation, inertia, spectral applications, principal minor tests, examples and the remaining exercises. |
 
 The eighteen starts are L.x11.1–10 and L.x12.1–8.

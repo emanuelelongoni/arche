@@ -122,7 +122,7 @@ their own keys. Check intervening claims before taking any one.
 | L.p439-442 | cardinality/comparison | Appendix A, equipotence and cardinal comparisons |
 | L.p443-446 | order/maximal | Partial orders, bounds and extrema |
 | L.p447-450 | order/lattices | Background to B.8, lattices, isomorphisms and links to B.9 |
-| L.p451-454 | order/intersections | Closure systems, chains, antichains, B.1–8 and B.10–14. Recheck B.9 at its existing owner. |
+| L.p451-454 | order/intersections | Chains, antichains, B.1–8, B.10–11 and B.14. Recheck B.9 at its existing owner. The closure from intersections is drafted for [subspaces](../atoms/subspace-closure/lin.closure.least.yaml) (#296, [map](../sources/L.p451-454.closure.json)). Theorems B.12 and B.13, on meets and joins, are matched with [an older theorem](../atoms/foundations/grp.foundations.intersection-closed-family-is-complete-lattice.yaml) in the [source matches](source-matches.md) (#310). Union structures and the closing remarks on topologies, sigma-algebras and convex sets remain |
 
 A next independent task is `M029/L.x1.7/adjoining/repair`.
 Compare the condition on the extra vector in 1.66(1), PDF 73,

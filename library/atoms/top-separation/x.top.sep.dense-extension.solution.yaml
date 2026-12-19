@@ -5,6 +5,8 @@ status: draft
 body: |-
   *Idea.* Continuity lets information from $A$ reach every point of $X$, because every nonempty open set contains a point of $A$. If $Y$ can separate points, this fixes the value of an extension everywhere. An indiscrete $Y$ separates nothing, so the value stays free. And if the values of $f$ on the two sides of a missing point disagree, no value there is possible.
 
+  *Reading density.* The book calls $A$ dense when the closure of $A$, the smallest closed set containing $A$, is all of $X$. The solution uses the test in [[top.base.dense]]: every nonempty open set contains a point of $A$. The two conditions agree. An open set $U$ misses $A$ exactly when the closed set $X \setminus U$ contains $A$, and $U$ is nonempty exactly when $X \setminus U \ne X$. So a nonempty open set that misses $A$ is the complement of a closed set that contains $A$ and is smaller than $X$, and the closure of $A$ is $X$ exactly when there is no such set.
+
   **Part 1.** Let $g$ and $h$ be extensions of $f$. Suppose, for a contradiction, that $g(x) \ne h(x)$ for some $x \in X$.
 
   *Step 1: separate the two values.* Since $Y$ is Hausdorff, there are disjoint open sets $U, V \subseteq Y$ with $g(x) \in U$ and $h(x) \in V$.
@@ -45,7 +47,9 @@ lean:
     0 the density, the values and continuity of f, the discreteness and the Hausdorff property of the target,
     and the absence of an extension. The labels 0 and 1 are the Booleans false and true. The lemmas separate,
     pullback, agree, openPoint, two with intoTarget, punctured, stepContinuous and none are steps 1 to 8
-    in order. The companion emptyDense is the remark that an empty dense subset forces X to be empty.
+    in order. Density
+    is Mathlib's Dense, the condition that the closure is the whole space, and the paragraph Reading density is
+    Mathlib's dense_iff_inter_open, which the lemmas cite. The companion emptyDense is the remark that an empty dense subset forces X to be empty.
 references:
 - arche.sep.dense-extension
 - B.x3.1.density

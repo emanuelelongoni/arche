@@ -1,0 +1,43 @@
+id: cat.numbers.peano.proof
+kind: proof
+cluster: cat-numbers
+status: draft
+body: |-
+  *Clauses 1 and 2.* The arrow $z$ goes from $1$ to $N$ by definition. The composite of $x \colon 1 \to N$ and $s \colon N \to N$ goes from $1$ to $N$.
+
+  *Clause 3.* This is clause 1 of [[cat.numbers.infinite]].
+
+  *Clause 4.* By [[cat.numbers.predecessor]] there is an arrow $p \colon N \to N$ with $p \circ s = 1_N$. So $s$ has a left inverse, and it is monic ([[cat.cancel.retraction]]). Written out: if $s \circ g = s \circ h$ for $g, h \colon X \to N$, then
+  $$g = p \circ s \circ g = p \circ s \circ h = h .$$
+  With $X = 1$ this is the statement about points. $\blacksquare$
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.cancel.retraction
+- cat.numbers.infinite
+- cat.numbers.predecessor
+proves: cat.numbers.peano
+annotations:
+  provenance:
+  - 'Written by Archē for #526.'
+requires:
+- atom: cat.numbers.infinite
+  capability: apply
+  reason: Zero is not a successor.
+- atom: cat.numbers.predecessor
+  capability: apply
+  reason: It gives a left inverse of the successor.
+- atom: cat.cancel.retraction
+  capability: apply
+  reason: An arrow with a left inverse is monic.
+steps:
+- id: data
+  output: Zero and successors are points by their types.
+- id: zero
+  output: Zero is not a successor.
+- id: cancel
+  output: The predecessor cancels the successor.
+lean:
+  path: lean/Arche/Lessons/Category/PeanoNumbers.lean
+  declaration: Arche.Lessons.Category.PeanoNumbers.peano
+  scope: "The four clauses and the trivial case. Clauses 1 and 2 are the types of the arrows. Clause 3 assumes that 1 is terminal and that zero is moved, clause 4 assumes a product N × N. The paragraph on Cartesian closed categories is NonTrivialNumbers.bookSetting."

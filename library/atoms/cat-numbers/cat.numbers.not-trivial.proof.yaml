@@ -1,0 +1,56 @@
+id: cat.numbers.not-trivial.proof
+kind: proof
+cluster: cat-numbers
+status: draft
+body: |-
+  *Idea.* Start with *false* and negate at each step. The first two values are $\bot$ and $\top$. If they differ, then zero and its successor differ.
+
+  *Step 1: the sequence.* $(\Omega, \bot, \neg)$ is a sequence object. So there is an arrow $u \colon N \to \Omega$ with $u \circ z = \bot$ and $u \circ s = \neg \circ u$.
+
+  *Step 2: the first two values.* By [[cat.classifiers.true-and-false]], clause 1, we have $\neg \circ \bot = \top$. Hence
+  $$u \circ s \circ z = \neg \circ u \circ z = \neg \circ \bot = \top .$$
+  If $s \circ z = z$, then $\top = u \circ s \circ z = u \circ z = \bot$. So if $\bot \ne \top$, then $(N, z, s)$ is non-trivial. This is the decisive step.
+
+  *Step 3: the converse.* By clause 2 of the same theorem, $\bot = \top$ if and only if there is an arrow $1 \to 0$. Suppose that $e \colon 1 \to 0$ is an arrow, and let $x$ be a point of an object $X$. Let $t \colon 0 \to 1$ be the only arrow. Then $t \circ e$ is an arrow $1 \to 1$, so it is the identity, and $x = x \circ t \circ e$. Here $x \circ t$ is the only arrow $0 \to X$. So $x$ is the only arrow $0 \to X$ after $e$, whichever point we started with. Hence every object has at most one point, and $(N, z, s)$ is trivial by [[cat.numbers.trivial]], clause 2. This proves clause 1.
+
+  *Step 4: Cartesian closed categories.* Let $C$ be Cartesian closed and not degenerate. Then $0 \to 1$ is monic by [[cat.subobjects.least]], and $\bot \ne \top$ by [[cat.classifiers.true-and-false]], clause 3. Now clause 1 gives clause 2. $\blacksquare$
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.classifiers.true-and-false
+- cat.numbers.trivial
+- cat.subobjects.least
+proves: cat.numbers.not-trivial
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.recursion.nno
+  capability: apply
+  reason: Apply the property to the sequence that starts with false and negates.
+- atom: cat.classifiers.true-and-false
+  capability: apply
+  reason: Not false is true, and the two differ unless there is an arrow from 1 to 0.
+- atom: cat.numbers.trivial
+  capability: apply
+  reason: At most one point for every object means trivial.
+- atom: cat.subobjects.least
+  capability: apply
+  reason: In a Cartesian closed category 0 → 1 is monic.
+steps:
+- id: sequence
+  output: An arrow u with u ∘ z = ⊥ and u ∘ s = ¬ ∘ u.
+- id: values
+  output: u sends zero to ⊥ and its successor to ⊤.
+  after:
+  - sequence
+- id: converse
+  output: An arrow 1 → 0 leaves each object at most one point.
+- id: closed
+  output: In a non-degenerate Cartesian closed category ⊥ ≠ ⊤.
+  after:
+  - values
+lean:
+  path: lean/Arche/Lessons/Category/NonTrivialNumbers.lean
+  declaration: Arche.Lessons.Category.NonTrivialNumbers.notTrivial
+  scope: "Both clauses, with false and negation as defined in TruthValues. Step 2 is the companion twoFacts, which uses only an object with two different points and an arrow that sends the first to the second. Step 3 is onePointOfArrow. That the order D < S has all finite limits and colimits and all exponentials, is not degenerate, has a trivial natural numbers object and has no classifier is the companion orderExample. Clause 2 in a category that need not have an initial object is withoutInitial. The example of pointed sets is pointedExample, and the category with one object and one arrow is oneArrow, with oneArrowExample for its existence."

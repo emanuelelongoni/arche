@@ -1,0 +1,36 @@
+id: cat.numbers.infinite
+kind: statement
+cluster: cat-numbers
+status: draft
+body: |-
+  **Theorem (a non-trivial natural numbers object is infinite).** Let $C$ be a category with a terminal object $1$, and let $(N, z, s)$ be a natural numbers object of $C$ with $s \circ z \ne z$. For a natural number $n$ let $[n] = s^n \circ z$ be the $n$th *numeral*. So $[0] = z$ and $s \circ [n] = [n + 1]$.
+
+  1. *Zero is not a successor.* There is no point $x \colon 1 \to N$ with $s \circ x = z$.
+  2. *The numerals are all different.* If $m \ne n$, then $[m] \ne [n]$. So $N$ is point-infinite.
+  3. Suppose that $N$ has a product $N \times N$ with itself. Then $s$ is point-injective. By clause 1 it is not point-surjective. So $N$ is Dedekind-infinite.
+
+  The words are defined in [[cat.numbers.infinite-object]].
+
+  *In the book's setting.* Let $C$ be Cartesian closed and not degenerate, with an initial object and a subobject classifier. Then every natural numbers object is non-trivial ([[cat.numbers.not-trivial]]), and $N \times N$ exists. So all three clauses hold.
+
+  *Where the assumptions enter.* Clauses 1 and 2 need $s \circ z \ne z$ and nothing else, not even a product. They fail for a trivial natural numbers object, where every $[n]$ is $z$. The product is used in clause 3 for the predecessor arrow. The theorem does not say that it is necessary there.
+
+  *Numerals need not be all the points.* In the category of pairs of sets, with pairs of functions as arrows, $(\mathbb{N}, \mathbb{N})$ with zero and successor in both components is a natural numbers object. Its points are all pairs $(m, n)$ of numbers, and the numerals are only the pairs $(n, n)$.
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.numbers.infinite-object
+- cat.numbers.not-trivial
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.numbers.non-trivial
+  capability: read
+  reason: The theorem is about non-trivial natural numbers objects.
+- atom: cat.numbers.infinite-object
+  capability: read
+  reason: It defines the two ways of being infinite.
+- atom: cat.products.binary
+  capability: read
+  reason: Clause 3 assumes one product.

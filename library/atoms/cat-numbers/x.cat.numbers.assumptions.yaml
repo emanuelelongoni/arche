@@ -1,0 +1,50 @@
+id: x.cat.numbers.assumptions
+kind: problem
+cluster: cat-numbers
+status: draft
+body: |-
+  Smith states the main results about a natural numbers object $(N, z, s)$ for a *nice enough* category: one with all finite limits, all exponentials, an initial object and a subobject classifier, that is not degenerate. He adds that this is often more than is needed.
+
+  (a) Go through the proofs of these results, and say for each one which parts of the package are used.
+
+  1. Two natural numbers objects are isomorphic ([[cat.numbers.unique]]).
+  2. $s \circ z \ne z$, by way of *false* and *negation* ([[cat.numbers.not-trivial]]).
+  3. There is an arrow $p$ with $p \circ z = z$ and $p \circ s = 1_N$ ([[cat.numbers.predecessor]]).
+  4. The points $s^n \circ z$ are all different ([[cat.numbers.infinite]], clause 2).
+  5. $s$ is point-injective and not point-surjective ([[cat.numbers.infinite]], clauses 1 and 3).
+  6. Induction for subobjects of $N$ ([[cat.numbers.induction]]).
+  7. Recursion with a parameter in $A$ and values in $K$ ([[cat.recursion.parameter]]), and addition ([[cat.recursion.numbers]]).
+
+  (b) Show by an example that the subobject classifier cannot be left out of the package in 2.
+
+  (c) Show by an example that the product $N \times N$ cannot be left out in 3, even if $s \circ z \ne z$.
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.numbers.induction
+- cat.numbers.infinite
+- cat.numbers.not-trivial
+- cat.numbers.predecessor
+- cat.numbers.unique
+- cat.recursion.numbers
+- cat.recursion.parameter
+task:
+  level: 3
+  marking: judged
+  form: explain
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.recursion.nno
+  capability: read
+  reason: It defines natural numbers objects.
+- atom: cat.complete.finitely-complete
+  capability: read
+  reason: It defines categories with all finite limits and all exponentials.
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: It defines subobject classifiers.
+- atom: cat.closed.degenerate
+  capability: read
+  reason: It defines degenerate categories.

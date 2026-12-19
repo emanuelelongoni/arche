@@ -1,0 +1,45 @@
+id: cat.numbers.sequences.proof
+kind: proof
+cluster: cat-numbers
+status: draft
+body: |-
+  *Idea.* Put the two diagrams side by side, or the same square several times in a row.
+
+  *Step 1: identities and composites.* For $(X, i, f)$ we have $1_X \circ i = i$ and $1_X \circ f = f = f \circ 1_X$. So $1_X$ is an arrow from $(X, i, f)$ to itself. Let $u$ be an arrow from $(X, i, f)$ to $(Y, j, g)$, and $v$ an arrow from $(Y, j, g)$ to $(Z, k, h)$. Then
+  $$v \circ u \circ i = v \circ j = k, \qquad v \circ u \circ f = v \circ g \circ u = h \circ v \circ u .$$
+  So $v \circ u$ is an arrow from $(X, i, f)$ to $(Z, k, h)$. The identity laws and associativity hold because they hold in $C$. So $C_{Seq}$ is a category. The definition of a natural numbers object asks for exactly one arrow to every sequence object. This says that it is initial in $C_{Seq}$. This proves clause 1.
+
+  *Step 2: $n$ steps.* We use induction on $n$. For $n = 0$ both sides of $u \circ f^n = g^n \circ u$ are $u$. If the equation holds for $n$, then
+  $$u \circ f^{n+1} = u \circ f \circ f^n = g \circ u \circ f^n = g \circ g^n \circ u = g^{n+1} \circ u .$$
+  Compose with $i$ and use $u \circ i = j$ to get $u \circ f^n \circ i = g^n \circ j$. This proves clause 2.
+
+  *Step 3: coincidences.* Let $f^m \circ i = f^n \circ i$. Apply $u$ to both sides. By clause 2 the left side becomes $g^m \circ j$ and the right side $g^n \circ j$. This proves clause 3. $\blacksquare$
+
+  *What was used.* The terminal object is needed to say what a start is. That $1$ is terminal plays no part in the three steps.
+source:
+  path: library/evidence/smith-numbers.md
+references: []
+proves: cat.numbers.sequences
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.recursion.sequence
+  capability: apply
+  reason: Sequence objects and the two equations for their arrows are defined there.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use associativity and the identity laws.
+steps:
+- id: category
+  output: Identities and composites satisfy the two equations.
+- id: steps
+  output: The arrow commutes with n steps, by induction.
+- id: transfer
+  output: Apply the arrow to a coincidence.
+  after:
+  - steps
+lean:
+  path: lean/Arche/Lessons/Category/NumbersObjects.lean
+  declaration: Arche.Lessons.Category.NumbersObjects.sequences
+  scope: "The three clauses for an arbitrary object in the place of 1, with the contrapositive of clause 3. The sentence that a natural numbers object repeats itself only where all sequence objects do is the companion repeatsLeast, and the two dials are dials."

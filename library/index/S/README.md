@@ -36,8 +36,8 @@ python3 tools/source.py cat.cancel.mono  # an atom: see book_index in the report
 | [23. Subobjects](chapter-23.md) | 26 | 25 | 0 | 0 | 1 | 2 of 2 | 13 of 15 | 22 of 26 | 0 of 26 | 0 |
 | [24. Subobject classifiers](chapter-24.md) | 34 | 33 | 0 | 0 | 1 | 2 of 4 | 20 of 23 | 33 of 34 | 0 of 34 | 3 |
 | [25. Power objects](chapter-25.md) | 8 | 8 | 0 | 0 | 0 | 1 of 1 | 4 of 4 | 7 of 8 | 1 of 8 | 0 |
-| [26. An axiom of infinity: NNOs](chapter-26.md) | 26 | 7 | 1 | 4 | 14 | 3 of 6 | 2 of 12 | 6 of 26 | 0 of 26 | 1 |
-| **Chapters indexed** | 642 | 587 | 20 | 8 | 27 | 93 of 104 | 244 of 274 | 491 of 642 | 7 of 642 | 37 |
+| [26. An axiom of infinity: NNOs](chapter-26.md) | 26 | 24 | 2 | 0 | 0 | 6 of 6 | 7 of 10 | 22 of 26 | 0 of 26 | 2 |
+| **Chapters indexed** | 642 | 604 | 21 | 4 | 13 | 96 of 104 | 249 of 272 | 507 of 642 | 7 of 642 | 38 |
 | Interlude and Chapters 27 onwards, PDF 252–528 (234–510) | not indexed |  |  |  |  |  |  |  |  |  |
 <!-- /table -->
 

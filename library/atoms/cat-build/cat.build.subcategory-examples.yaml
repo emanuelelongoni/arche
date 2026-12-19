@@ -10,13 +10,14 @@ body: |-
   *All objects, fewer arrows.*
 
   - All sets with the *injective* functions. Identity functions are injective, and a composite of injective functions is injective. So this is a wide subcategory of $\mathbf{Set}$. It is not full, because the function $\lbrace 0, 1 \rbrace \to \lbrace 0 \rbrace$ is missing.
-  - All sets with all functions, inside the category of sets and *partial* functions. A partial function from $X$ to $Y$ is a function from a subset of $X$ to $Y$. The composite $g \circ f$ is defined at $x$ when $f(x)$ is defined and $g$ is defined at $f(x)$. Sets and partial functions form a category: both bracketings of $h$, $g$ and $f$ are defined at the same $x$, with the value $h(g(f(x)))$, and the identity functions are identities here too. A function $X \to Y$ is a partial function that is defined on all of $X$. Identity functions and composites of functions are functions, so $\mathbf{Set}$ is a wide subcategory. It is not full, because the partial function from $\lbrace 0 \rbrace$ to $\lbrace 0 \rbrace$ that is defined nowhere is missing.
+  - All sets with all functions, inside the category of sets and *partial* functions. A partial function from $X$ to $Y$ is a function from a subset of $X$ to $Y$. The composite $g \circ f$ is defined at $x$ when $f(x)$ is defined and $g$ is defined at $f(x)$. Sets and partial functions form a category: both bracketings of $h$, $g$ and $f$ are defined at the same $x$, with the value $h(g(f(x)))$, and the identity functions are identities here too ([[cat.examples.partial-functions]]). A function $X \to Y$ is a partial function that is defined on all of $X$. Identity functions and composites of functions are functions, so $\mathbf{Set}$ is a wide subcategory. It is not full, because the partial function from $\lbrace 0 \rbrace$ to $\lbrace 0 \rbrace$ that is defined nowhere is missing.
   - All objects of any category with only their identity arrows. This is full only if the category has no other arrows.
 
   *Not a subcategory.* Read the monoid $(\mathbb{N}, +, 0)$ as a category with one object ([[cat.group.monoid]]). Choose the object and the arrows $0$ and $1$. The identity arrow $0$ is there, but the composite $1 + 1 = 2$ is not, so condition (iii) fails. The even numbers do give a subcategory, since $0$ is even and sums of even numbers are even.
 source:
   path: library/evidence/smith-build.md
 references:
+- cat.examples.partial-functions
 - cat.build.subcategory-laws
 - cat.group.monoid
 - cat.size.dots

@@ -207,6 +207,8 @@ import Arche.Lessons.Rings.WittConventions
 import Arche.Lessons.Rings.WittSixtyFour
 import Arche.Lessons.Rings.Residues
 import Arche.Lessons.Rings.ResiduesCombine
+import Arche.Lessons.Rings.ResiduesEndomorphisms
+import Arche.Lessons.Rings.ResiduesProduct
 import Arche.Lessons.Sections
 import Arche.Lessons.Carry
 import Arche.Lessons.Factors

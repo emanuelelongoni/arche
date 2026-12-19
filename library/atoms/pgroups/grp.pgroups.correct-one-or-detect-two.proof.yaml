@@ -1,0 +1,45 @@
+id: grp.pgroups.correct-one-or-detect-two.proof
+kind: proof
+cluster: pgroups
+status: draft
+proves: grp.pgroups.correct-one-or-detect-two
+body: |-
+  *Idea.* Walk from one codeword to another at distance $3$, one letter at a time. After two steps the word is two errors away from where we started and one error away from where we are going. The receiver cannot tell the two stories apart.
+
+  *Step 1: correct one.* If $d(c, w) \le 1$, then $d(c, w) < 3/2$. By part 2 of [[grp.pgroups.unique-near-codeword]] with $\delta = 3$, the codeword $c$ is the only nearest one.
+
+  *Step 2: detect two.* Let $1 \le d(c, w) \le 2$. Then $w \ne c$. If $w$ were a codeword, then $c$ and $w$ would be two different codewords at distance less than $3$, against the minimum distance. So $w \notin C$.
+
+  *Step 3: a word between two codewords.* This is the decisive step. The minimum distance is attained, so there are codewords $c, c'$ with $d(c, c') = 3$. They differ in exactly three positions $i, j, k$. Let $w$ have the letters of $c'$ in the positions $i$ and $j$, and the letters of $c$ everywhere else. Then $w$ differs from $c$ exactly in $i$ and $j$, and from $c'$ exactly in $k$. So
+  $$d(c, w) = 2, \qquad d(c', w) = 1 .$$
+
+  *Step 4: the rule is forced.* Since $d(c', w) \le 1$, a rule $D$ that corrects every single error has $D(w) = c'$. This is a codeword, and $c' \ne c$. $\blacksquare$
+
+  *Where the hypotheses enter.* Steps 1 and 2 use that different codewords are at distance at least $3$. Step 3 uses that some two are at distance exactly $3$. In step 4 the rule has no freedom, however cleverly it was chosen.
+source:
+  path: library/index/RG/chapter-4.json
+references:
+- grp.pgroups.unique-near-codeword
+requires:
+- atom: grp.pgroups.unique-near-codeword
+  capability: apply
+  reason: Step 1 is part 2 of that statement for δ = 3.
+- atom: grp.pgroups.block-code
+  capability: apply
+  reason: 'Steps 2 and 3 use the two halves of the definition of the minimum distance: it is a lower bound,
+    and it is attained.'
+steps:
+- id: correct
+  output: With at most one error, the codeword sent is the only nearest one.
+- id: detect
+  output: With one or two errors, the word that arrives is not a codeword.
+- id: between
+  output: There are codewords c and c′ and a word w with d(c, w) = 2 and d(c′, w) = 1.
+- id: forced
+  output: Every rule that corrects single errors sends this w to c′ ≠ c.
+  after:
+  - between
+annotations:
+  origin:
+  - 'Archē, #401. Closes a gap named in the index of Roman, Group Theory 2.1.0, physical PDF pages 87
+    and 88.'

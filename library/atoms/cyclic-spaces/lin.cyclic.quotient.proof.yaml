@@ -1,0 +1,83 @@
+id: lin.cyclic.quotient.proof
+kind: proof
+cluster: cyclic-spaces
+status: draft
+body: |-
+  *Idea.* Two polynomials give the same vector exactly when their difference annihilates $v$. So the class of $p$ modulo $\operatorname{ann}(v)$ records the vector $p(T)v$ and nothing more.
+
+  We use from [[lin.cyclic.image]] that $e_v$ is linear, that $e_v(qp) = q(T)e_v(p)$, and that $\langle v \rangle_T$ is the image of $e_v$. Write $A = \operatorname{ann}(v)$.
+
+  *Step 1: the kernel is an ideal.* The kernel of $e_v$ consists of the $p$ with $p(T)v = 0$, and this is the definition of $A$. Since $e_v$ is linear, $A$ contains $0$ and is closed under sums and negatives. If $p \in A$ and $q \in K[x]$, then
+  $$e_v(qp) = q(T)e_v(p) = q(T)0 = 0,$$
+  so $qp \in A$. As $K[x]$ is commutative, $A$ is an ideal.
+
+  *Step 2: equal classes and equal vectors.* This is the decisive step. For polynomials $p$ and $p'$,
+  $$p + A = p' + A \iff p - p' \in A \iff e_v(p) - e_v(p') = 0 \iff p(T)v = p'(T)v.$$
+  Read from left to right, this says that $p(T)v$ depends only on the class of $p$. So $\varphi$ is well defined, with values in $\langle v \rangle_T$.
+
+  *Step 3: $\varphi$ respects the operations.* Sums, multiples and products of classes are computed on representatives. So $\varphi$ is $K$-linear because $e_v$ is, and for $c = p + A$ we get
+  $$\varphi(qc) = e_v(qp) = q(T)e_v(p) = q(T)\varphi(c).$$
+  This is part 3. Taking $q = x$ gives $\varphi(xc) = T\varphi(c)$.
+
+  *Step 4: the inverse map.* Let $w \in \langle v \rangle_T$. Then $w = p(T)v$ for some $p$. If $p'$ is another polynomial with $p'(T)v = w$, then $p + A = p' + A$ by step 2, read from right to left. So $\psi(w) = p + A$ depends only on $w$.
+
+  *Step 5: the two composites.* For a class $p + A$, the vector $w = \varphi(p + A) = p(T)v$ is the value of $p$ itself, so $\psi(\varphi(p + A)) = p + A$. For $w \in \langle v \rangle_T$, choose $p$ with $p(T)v = w$. Then $\varphi(\psi(w)) = \varphi(p + A) = p(T)v = w$. Hence $\varphi$ is bijective with inverse $\psi$. It is linear by step 3, so it is an isomorphism of vector spaces. $\blacksquare$
+
+  *Where the hypotheses enter.* Linearity of $e_v$ alone makes the kernel a subspace of $K[x]$. The equation $e_v(qp) = q(T)e_v(p)$ is what closes it under multiplication by every polynomial, and it gives part 3 as well. The dimension of $V$ plays no part.
+
+  *Two extreme cases.* If $v = 0$, every polynomial annihilates $v$. Then $A = K[x]$, and both sides of the isomorphism are zero. At the other end $A$ can be zero. Take $V = K[x]$, let $T$ be multiplication by $x$, and let $v = 1$. Then $e_1(p) = p$, so $A = \lbrace 0 \rbrace$ and $\langle 1 \rangle_T = K[x]$.
+source:
+  path: library/sources/L.p338-341.cyclic.json
+  part: quotient.proof
+references:
+- L.p165-168.first-isomorphism
+- lin.cyclic.image
+proves: lin.cyclic.quotient
+lean:
+  path: lean/Arche/Lessons/Linear/CyclicSpace.lean
+  declaration: Arche.Lessons.Linear.CyclicSpace.quotient
+  scope: All three parts, for every linear operator on a vector space over a field, with no condition on the
+    dimension. The map φ is descend, ψ is lift, and equivalence joins them into a linear equivalence. Step
+    1 is the closure fields of annihilator, whose type says that it is an ideal, and the lemma ideal. Step
+    2 is classes, proved as an equivalence, and descend. Step 3 is structure', step 4 is lift and inverse,
+    and step 5 is composites, with one identity for each order. The two extreme cases are the separate theorems
+    extreme_zero and extreme_free.
+requires:
+- atom: lin.cyclic.image
+  capability: apply
+  reason: Use linearity of e_v, the rule e_v(qp) = q(T)e_v(p), and the description of the cyclic subspace as
+    the image of e_v.
+- atom: lin.cyclic.annihilator
+  capability: apply
+  reason: Recognise the kernel of e_v as ann(v) in step 1.
+- atom: lin.cyclic.subspace
+  capability: apply
+  reason: Choose in step 4 a polynomial p with p(T)v = w.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Check the closure conditions of an ideal in step 1.
+- atom: ring.residues.quotient
+  capability: apply
+  reason: Two classes agree exactly when the difference of representatives lies in the ideal, and operations
+    on classes are computed on representatives.
+steps:
+- id: ideal
+  output: The kernel of e_v is ann(v), and it is an ideal of K[x].
+- id: classes
+  output: Two polynomials have the same class modulo ann(v) if and only if they take the same value at v, so
+    φ is well defined.
+  after:
+  - ideal
+- id: structure
+  output: φ is K-linear and φ(qc) = q(T)φ(c).
+  after:
+  - classes
+- id: inverse
+  output: The class of any p with p(T)v = w depends only on w and defines ψ(w).
+  after:
+  - classes
+- id: composites
+  output: ψ(φ(c)) = c for every class c and φ(ψ(w)) = w for every w in the cyclic subspace.
+  after:
+  - structure
+  - inverse

@@ -18,7 +18,9 @@ import Arche.Lessons.Category.Ferry
 import Arche.Lessons.Category.Forget
 import Arche.Lessons.Category.Forks
 import Arche.Lessons.Category.GroupSize
+import Arche.Lessons.Category.HomotopicCohomology
 import Arche.Lessons.Category.InternalGroups
+import Arche.Lessons.Category.JointlyMonic
 import Arche.Lessons.Category.NaturalNumbersObject
 import Arche.Lessons.Category.OneObject
 import Arche.Lessons.Category.OppositeLaws
@@ -169,12 +171,15 @@ import Arche.Lessons.SwapField
 import Arche.Lessons.Involution
 import Arche.Lessons.Labels
 import Arche.Lessons.TowerBasis
+import Arche.Lessons.TowerBasisArbitrary
 import Arche.Lessons.RadicalStep
 import Arche.Lessons.RootChoices
+import Arche.Lessons.RootChoicesUnique
 import Arche.Lessons.RootsOfUnity
 import Arche.Lessons.CubeRoutes
 import Arche.Lessons.Indets
 import Arche.Lessons.Fixing
+import Arche.Lessons.FixingByRelation
 import Arche.Lessons.TowerReturn
 import Arche.Lessons.Rings.Centralisers
 import Arche.Lessons.Rings.CoprimeLists
@@ -188,6 +193,7 @@ import Arche.Lessons.Rings.Remainders
 import Arche.Lessons.Rings.ZeroDivisors
 import Arche.Lessons.Rings.SequenceRings
 import Arche.Lessons.Rings.Splitting
+import Arche.Lessons.Rings.SplittingExercise
 import Arche.Lessons.Rings.Spectrum
 import Arche.Lessons.Rings.ForcedMaps
 import Arche.Lessons.Rings.Content
@@ -208,6 +214,7 @@ import Arche.Lessons.CountableBase
 import Arche.Lessons.Baire
 import Arche.Lessons.FilterNet
 import Arche.Lessons.Separation
+import Arche.Lessons.DirectedUnion
 import Arche.Lessons.Dyadic
 import Arche.Lessons.Weights
 import Arche.Lessons.Sierpinski

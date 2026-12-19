@@ -43,7 +43,13 @@ requires:
 lean:
   path: lean/Arche/Lessons/Rings/SplittingExercise.lean
   declaration: Arche.Lessons.Rings.SplittingExercise.roman_exercise
-  scope: PENDING
+  scope: >-
+    All conclusions in one type, for every ring R. A splitting into two-sided ideals gives central orthogonal
+    idempotent generators with sum 1, and e or f is zero exactly when its ideal is zero. The integer example.
+    The additive splitting for every pair e, f. The failure for the two matrix columns. Both parts are two-sided
+    exactly when e is central, and then r ↦ (re, rf) is a ring isomorphism. Coordinates multiply separately
+    exactly when e is central. The steps quote splitOne, zeroWitness, additive, matrixFailure, criterion,
+    multiply and separateIff from Splitting.lean.
 steps:
 - id: out
   output: Split 1 and use the exact zero tests.

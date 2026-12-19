@@ -10,6 +10,13 @@ open scoped Pointwise
 universe u w
 variable {G : Type u} [Group G] (N : Subgroup G) [N.Normal]
 
+omit [N.Normal] in
+/-- grp.homs.correspondence.proof-union-of-cosets, part 2. Apply (1) twice. -/
+theorem union_monotone {S T : Set (G ⧸ N)} (h : S ⊆ T) :
+    unionOfCosets N S ⊆ unionOfCosets N T := by
+  intro x hx
+  exact (unionOfCosetsMembership N T x).mpr (h ((unionOfCosetsMembership N S x).mp hx))
+
 /-- grp.homs.correspondence.proof-union-of-cosets, all five parts of grp.homs.correspondence. -/
 theorem correspondence :
     ∃ e : {H : Subgroup G // N ≤ H} ≃o Subgroup (G ⧸ N),
@@ -331,6 +338,21 @@ theorem all_subgroups_not_injective :
     have Z : (M : Set _) = {1, z} := pair z (by rw [orderOf_r]; rfl)
     have S : (A : Set _) = {1, s} := pair s (orderOf_sr _)
     have T : (B : Set _) = {1, t} := pair t (orderOf_sr _)
+    have negTwo : -(2 : ZMod 4) = 2 := by decide
+    have rotations (i : ZMod 4) : r i * z = z * r i := by
+      change r i * r 2 = r 2 * r i
+      rw [r_mul_r, r_mul_r, add_comm]
+    have reflection : s * z = z * s := by
+      change sr (0 : ZMod 4) * r 2 = r 2 * sr 0
+      rw [sr_mul_r, r_mul_sr, zero_add, zero_sub, negTwo]
+    have comm (a : DihedralGroup 4) : a * z = z * a := by
+      cases a with
+      | r i => exact rotations i
+      | sr i =>
+        have word : sr i = s * r i := by
+          change sr i = sr 0 * r i
+          rw [sr_mul_r, zero_add]
+        rw [word, mul_assoc, rotations, ← mul_assoc, reflection, mul_assoc]
     have hn : M.Normal := by
       constructor
       intro x hx g
@@ -340,13 +362,16 @@ theorem all_subgroups_not_injective :
       · simp
       · change x = z at hx
         subst x
-        have comm : ∀ a : DihedralGroup 4, a * r 2 = r 2 * a := by decide
         rw [show g*z = z*g from comm g, mul_inv_cancel_right]
         exact mem_zpowers _
     refine ⟨hn, ?_⟩
     intro f
-    have sz : s*z = t := by decide
-    have tz : t*z = s := by decide
+    have sz : s*z = t := by
+      change sr (0 : ZMod 4) * r 2 = sr 2
+      rw [sr_mul_r, zero_add]
+    have tz : t*z = s := by
+      change sr (2 : ZMod 4) * r 2 = sr 0
+      rw [sr_mul_r, ← sub_neg_eq_add, negTwo, sub_self]
     have prod (a : DihedralGroup 4) :
         ({1, a} : Set _) * ({1, z} : Set _) = {1, z, a, a*z} := by
       ext x
@@ -372,7 +397,7 @@ theorem all_subgroups_not_injective :
       exact (by decide : s ∉ ({1, t} : Set (DihedralGroup 4))) h
     have same : (A ⊔ M).map f = (B ⊔ M).map f :=
       ((image_of_any_subgroup M).2 A B).mpr (pa.trans pb.symm)
-    refine ⟨by decide, pa, pb, diff, (Nat.card_zpowers _).trans (orderOf_sr _),
+    refine ⟨reflection.symm.trans sz, pa, pb, diff, (Nat.card_zpowers _).trans (orderOf_sr _),
       (Nat.card_zpowers _).trans (orderOf_sr _), ?_, ?_,
       ⟨A ⊔ M, (mul_normal A M).trans pa, (formula M A).symm⟩, fun inj => diff (inj same)⟩
     · exact (formula M A).symm.trans (same.trans (formula M B))

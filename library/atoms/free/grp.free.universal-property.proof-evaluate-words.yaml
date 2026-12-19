@@ -5,18 +5,33 @@ status: draft
 body: |-
   **Proof of the universal property: evaluate the words.**
 
-  *Idea.* Send a reduced word to the product of the images of its letters. Cancelling $y\, y^{-1}$ multiplies by $\varphi(y) \varphi(y)^{-1} = e$, so evaluating a word and evaluating its reduced form give the same element, and that makes evaluation respect $\ast$. Uniqueness holds because $X$ generates $F(X)$.
+  *Idea.* Send a reduced word to the product of the images of its letters. The product $\ast$ of $F(X)$ concatenates and then reduces, and reduction is invisible to this evaluation: cancelling $y\, y^{-1}$ only removes a factor $\varphi(y)\varphi(y)^{-1} = e$. So evaluation respects $\ast$. It is the only homomorphism with the given values on $X$, because a reduced word is the product of its letters.
 
-  For an arbitrary word $w = y_1 \cdots y_k$ write $\mathrm{val}(w) = \varphi(y_1) \cdots \varphi(y_k)$, with $\varphi(x^{-1}) = \varphi(x)^{-1}$ and $\mathrm{val}(\epsilon) = e$; this is the value of $w$ under the assignment $\varphi$ ([[grp.free.word]]). Two facts:
+  *Step 1: the generators.* The map $i \colon X \to F(X)$ sends the symbol $x$ to the one-letter word $x$. This word is reduced, since it has no neighbouring letters, and $i$ is injective, since different symbols are different one-letter words. This is the inclusion of $X$ in $F(X)$.
 
-  - $\mathrm{val}(pq) = \mathrm{val}(p)\, \mathrm{val}(q)$ for all words $p$, $q$, since the product for $pq$ is the product for $p$ followed by the product for $q$.
-  - $\varphi(y^{-1}) = \varphi(y)^{-1}$ for every letter $y$: for $y = x$ this is the convention, and for $y = x^{-1}$ it says $\varphi(x) = (\varphi(x)^{-1})^{-1}$. So deleting an inverse pair does not change the value: $\mathrm{val}(p\, y\, y^{-1} q) = \mathrm{val}(p)\, \varphi(y) \varphi(y)^{-1} \mathrm{val}(q) = \mathrm{val}(pq)$. Hence $\mathrm{val}(w) = \mathrm{val}(\rho(w))$ for every word $w$.
+  *Step 2: values multiply.* For an arbitrary word $w = y_1 \cdots y_k$, reduced or not, let $\mathrm{val}(w) = \varphi(y_1) \cdots \varphi(y_k)$, with $\varphi(x^{-1}) = \varphi(x)^{-1}$ and $\mathrm{val}(\epsilon) = e$. This is the value of $w$ under the assignment $\varphi$ ([[grp.free.word]]). The product for a concatenation $pq$ is the product for $p$ followed by the product for $q$, so $\mathrm{val}(pq) = \mathrm{val}(p)\,\mathrm{val}(q)$.
 
-  Let $f$ be $\mathrm{val}$ restricted to reduced words. For reduced $u$ and $v$,
+  *Step 3: reduction does not change the value.* First, $\varphi(y^{-1}) = \varphi(y)^{-1}$ for every letter $y$. For $y = x$ this is the convention, and for $y = x^{-1}$ it says $\varphi(x) = (\varphi(x)^{-1})^{-1}$. Hence deleting one inverse pair, at any place in a word, leaves the value alone:
 
-  $$f(u \ast v) = \mathrm{val}(\rho(uv)) = \mathrm{val}(uv) = \mathrm{val}(u)\, \mathrm{val}(v) = f(u)\, f(v),$$
+  $$\mathrm{val}(p\, y\, y^{-1} q) = \mathrm{val}(p)\, \varphi(y)\, \varphi(y)^{-1}\, \mathrm{val}(q) = \mathrm{val}(p)\,\mathrm{val}(q) = \mathrm{val}(pq) .$$
 
-  so $f$ is a homomorphism, and $f(x) = \varphi(x)$ for $x \in X$. *Uniqueness.* If $g \colon F(X) \to G$ is a homomorphism with $g(x) = \varphi(x)$ for all $x \in X$, then $f$ and $g$ agree on $X$, which generates $F(X)$ by statement 3 of [[grp.free.reduced-words-form-a-group]]; so $f = g$ by [[grp.foundations.check-on-generators]]. *Image.* The image of $f$ is a subgroup of $G$ ([[grp.homs.homomorphism]]) containing $\varphi(X)$, so it contains $\langle \varphi(X) \rangle$; and each value $f(w)$ is a product of elements of $\varphi(X)$ and their inverses, so it lies in $\langle \varphi(X) \rangle$ ([[grp.foundations.generated-subgroup]]). $\blacksquare$
+  The reduced form $\rho(w)$ is reached from $w$ by finitely many such deletions, so $\mathrm{val}(\rho(w)) = \mathrm{val}(w)$ for every word $w$.
+
+  *Step 4: existence.* Let $f$ be $\mathrm{val}$ restricted to reduced words. For reduced $u$ and $v$, the definition of $\ast$, step 3 and step 2 give in turn
+
+  $$f(u \ast v) = \mathrm{val}(\rho(uv)) = \mathrm{val}(uv) = \mathrm{val}(u)\, \mathrm{val}(v) = f(u)\, f(v) .$$
+
+  So $f$ is a homomorphism, and $f(x) = \varphi(x)$ for $x \in X$. By definition it sends a reduced word to its value.
+
+  *Step 5: uniqueness.* Let $g \colon F(X) \to G$ be a homomorphism with $g(x) = \varphi(x)$ for all $x \in X$. In $F(X)$ the one-letter word $x^{-1}$ is the inverse of $x$, so $g(x^{-1}) = \varphi(x)^{-1} = \varphi(x^{-1})$, and $g(y) = \varphi(y)$ for every letter $y$. A reduced word is the product of its one-letter words, $y_1 \cdots y_k = y_1 \ast \cdots \ast y_k$ (statement 3 of [[grp.free.reduced-words-form-a-group]]). Therefore
+
+  $$g(y_1 \cdots y_k) = g(y_1) \cdots g(y_k) = \varphi(y_1) \cdots \varphi(y_k) = f(y_1 \cdots y_k),$$
+
+  and $g(\epsilon) = e = f(\epsilon)$. So $g = f$. This is the check on generators of [[grp.homs.determined-on-generators]], carried out letter by letter.
+
+  *Step 6: the image.* The image of $f$ is a subgroup of $G$ ([[grp.homs.kernel-image-subgroups]]) that contains $\varphi(X)$, so it contains $\langle \varphi(X) \rangle$. Conversely, each value $f(w)$ is a product of elements of $\varphi(X)$ and their inverses, so it lies in $\langle \varphi(X) \rangle$ ([[grp.foundations.generated-subgroup]]). $\blacksquare$
+
+  *What is used.* The target $G$ must have inverses, since $\varphi(x^{-1})$ and the cancellation in step 3 need them. The map $\varphi$ is arbitrary: no step asks that it be injective. If $X$ is empty, $\epsilon$ is the only word, $F(X)$ is trivial, and $f$ is the trivial homomorphism.
 source:
   path: lessons/groups/free/04-free-group.md
   first: 237
@@ -44,7 +59,9 @@ references:
 - grp.foundations.generated-subgroup
 - grp.free.reduced-words-form-a-group
 - grp.free.word
+- grp.homs.determined-on-generators
 - grp.homs.homomorphism
+- grp.homs.kernel-image-subgroups
 annotations:
   uses_note:
   - '[[grp.free.word]], [[grp.free.reduced-words-form-a-group]], [[grp.foundations.check-on-generators]],
@@ -52,18 +69,52 @@ annotations:
   packaging:
   - 'Direct: an explicit formula, then uniqueness on generators.'
 requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: Read F(X) as the set of reduced words under concatenation followed by reduction, with the map from
+    X to the one-letter words.
 - atom: grp.free.word
   capability: apply
   reason: Evaluate formal inverse letters by inverses and use products for concatenated words.
 - atom: grp.free.elementary-reduction
   capability: apply
   reason: Show evaluation is invariant under the single allowed deletion and under its repeated application.
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: Every word has one reduced form ρ(w), and it is reached by deletions, which step 3 repeats.
 - atom: grp.free.reduced-words-form-a-group
   capability: apply
-  reason: Use reduction of concatenated words as the product and generation by the one-letter words.
-- atom: grp.homs.determined-on-generators
+  reason: The reduced words form a group in which x⁻¹ is the inverse of x and a reduced word is the product
+    of its one-letter words. Steps 4 and 5 use this.
+- atom: grp.homs.hom-preserves-structure
   capability: apply
-  reason: Deduce uniqueness of the homomorphism extending the assignment.
+  reason: In step 5 a homomorphism respects products of several letters, the identity and inverses.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: In step 6 the image of the homomorphism f is a subgroup of G.
 - atom: grp.foundations.generated-subgroup
   capability: apply
   reason: Identify the image with the subgroup of values of words in the assigned symbols.
+steps:
+- id: generators
+  output: The one-letter word x is reduced and x ↦ x is an injective map from X to F(X).
+- id: values
+  output: val(pq) = val(p) val(q) for all words p and q.
+- id: cancel
+  output: Deleting an inverse pair anywhere leaves val unchanged, so val(ρ(w)) = val(w).
+  after:
+  - values
+- id: extend
+  output: The restriction f of val to reduced words is a homomorphism with f(x) = φ(x).
+  after:
+  - generators
+  - values
+  - cancel
+- id: unique
+  output: A homomorphism with the same values on X agrees with f on each letter, hence on each reduced word.
+  after:
+  - extend
+- id: image
+  output: The image of f is the subgroup generated by φ(X).
+  after:
+  - extend

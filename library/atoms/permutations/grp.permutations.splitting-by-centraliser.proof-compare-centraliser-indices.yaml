@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* A class has as many elements as the index of the centraliser. The centraliser of $x$ in $A_n$ is the even part of its centraliser in $S_n$, which has index $1$ or $2$ in it. So the $A_n$-class of $x$ is either the whole $S_n$-class or half of it.
 
-  Let $C = C_{S_n}(x)$. The elements of $A_n$ commuting with $x$ are the even elements of $C$, so $C_{A_n}(x) = C \cap A_n$. By [[grp.permutations.subgroup-half-even]] applied to the subgroup $C$, either $C \le A_n$ and $C \cap A_n = C$, or $C$ contains an odd permutation and $C \cap A_n$ has index $2$ in $C$. By [[grp.actions.class-size-is-centraliser-index]] and [[grp.cosets.lagrange]], in $S_n$ and in $A_n$, which has $n!/2$ elements because $n \ge 2$,
+  Let $C = C_{S_n}(x)$. The elements of $A_n$ commuting with $x$ are the even elements of $C$, so $C_{A_n}(x) = C \cap A_n$. By [[grp.permutations.subgroup-half-even]] applied to the subgroup $C$, either $C \le A_n$ and $C \cap A_n = C$, or $C$ contains an odd permutation and $C \cap A_n$ has index $2$ in $C$. By [[grp.actions.class-size-is-centraliser-index]] and [[grp.cosets.lagrange]], in $S_n$, which has $n!$ elements ([[grp.permutations.order-of-sn]]), and in $A_n$, which has $n!/2$ because $n \ge 2$,
 
   $$|K| = \frac{n!}{|C|}, \qquad |[x]| = \frac{n!/2}{|C \cap A_n|},$$
 
@@ -43,6 +43,7 @@ scope_review: reconciled
 references:
 - grp.permutations.subgroup-half-even
 - grp.actions.class-size-is-centraliser-index
+- grp.permutations.order-of-sn
 - grp.actions.conjugacy-class-properties
 - grp.cosets.lagrange
 - grp.cosets.centraliser-of-conjugate
@@ -61,11 +62,14 @@ lean:
     The whole criterion, with the same statement as splitting_criterion for Proof A, for every n ≥ 2, every x in the
     alternating group and its class K in the symmetric group. The lemmas follow the order of this proof. even_part
     identifies the centraliser in the alternating group with the even part of the full centraliser, and half_even
-    gives its index there, 1 or 2. class_sizes turns the indices into class sizes. whole_class compares the sizes of
+    gives its index there, 1 or 2, where all_even reads the absence of an odd centralising element as C ≤ Aₙ. class_sizes turns the indices into class sizes. whole_class compares the sizes of
     a class and of the larger class that contains it. half_class, conjugate_even and every_half give half the size at
-    every representative, and two_pieces counts the pieces of the partition. permutes, moves and exchange are the
+    every representative, and two_pieces counts the pieces of the partition. uniform is part 3, by the contrapositive. permutes, moves and exchange are the
     last sentence of part 2, for every odd t. No lemma of Proof A that repairs a conjugator is used.
 requires:
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The symmetric group has order n!, which gives the size n!/|C| of a class.
 - atom: grp.permutations.subgroup-half-even
   capability: apply
   reason: Compute the possible index of the even centraliser inside the full centraliser.

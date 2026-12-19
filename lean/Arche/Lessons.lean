@@ -53,6 +53,7 @@ import Arche.Lessons.Cosets.Index
 import Arche.Lessons.Cosets.IndexTwo
 import Arche.Lessons.Cosets.Lagrange
 import Arche.Lessons.Cosets.NormalCalculus
+import Arche.Lessons.Cosets.NormalClosureByConjugates
 import Arche.Lessons.Cosets.NormalSubgroups
 import Arche.Lessons.Cosets.OneWay
 import Arche.Lessons.Cosets.Poincare
@@ -139,6 +140,7 @@ import Arche.Lessons.Permutations.FinitaryAlternating
 import Arche.Lessons.Permutations.Conjugacy
 import Arche.Lessons.Permutations.Cycles
 import Arche.Lessons.Permutations.OrderAndCycleType
+import Arche.Lessons.Permutations.SplittingByIndices
 import Arche.Lessons.Permutations.SymmetricNormal
 import Arche.Lessons.Products.ChineseRemainder
 import Arche.Lessons.Products.ComplementsAndSplitting

@@ -54,8 +54,9 @@ lean:
     n, without the hypothesis n ≥ 2 of the theorem, and the clauses that assume an odd permutation are vacuous for
     n ≤ 1. The example, ExampleThree, is about three points only. evenEquiv and an_eq are part 1, composite and
     products part 2, cosetSigns part 3, through the coset of the centraliser, and oddSelf the equivalence in part
-    4. The lemma exampleThree relabels the entries of the cycle by the transposition, identifies the centraliser of
-    the 3-cycle with its powers by the theorem on long cycles, and reads off that every element of it is even.
+    4. The lemma exampleThree relabels the entries of the cycle by the transposition. The separate lemma
+    cycleCentraliser identifies the centraliser of the 3-cycle with its powers, by the theorem on long cycles, and
+    lists them as 1, the cycle and its inverse. exampleThree uses it to show that the centraliser is even.
 requires:
 - atom: grp.permutations.sign
   capability: apply

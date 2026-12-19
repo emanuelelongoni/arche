@@ -20,6 +20,13 @@ source:
   path: library/sources/RG.p024-025.blocks.json
   part: every-partition.witness
 refutes: grp.order.false-every-partition-multiplies
+lean:
+  path: lean/Arche/Lessons/Order/BlockOperations.lean
+  declaration: Arche.Lessons.Order.BlockOperations.everyPartitionMultipliesFails
+  scope: The three named sets of integers under multiplication. The have partition is step 1, two_answers is step 2, no_operation
+    is step 3, which uses that only one block contains 0 and does not use the compatibility criterion, and failed_condition
+    is the last paragraph. The last conjunct is the negation of EveryPartitionMultiplies, the claim for every commutative
+    monoid and every partition, refuted for types in the lowest universe.
 references:
 - RG.p024-025.blocks.example
 - grp.cosets.eg-partition-of-multiplicative-integers
@@ -28,7 +35,7 @@ requires:
 - atom: grp.order.partition
   capability: apply
   reason: Step 1 checks the three conditions on a partition, and step 3 uses that only one block contains 0.
-- atom: grp.foundations.monoid
+- atom: grp.foundations.eg-integers-as-two-monoids
   capability: apply
   reason: The integers under multiplication are a commutative monoid with identity 1.
 steps:

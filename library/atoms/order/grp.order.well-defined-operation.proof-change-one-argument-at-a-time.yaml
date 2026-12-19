@@ -17,7 +17,7 @@ body: |-
 
   *The operation is unique.* The equation $[x][y] = [xy]$ fixes the value on every pair of classes, because every class is $[x]$ for some $x$.
 
-  *The laws pass to the quotient.* Every element of $X/{\sim}$ is $[x]$ for some $x$, so it is enough to check each law on classes of the form $[x]$. Associativity: $([x][y])[z] = [xy][z] = [(xy)z] = [x(yz)] = [x][yz] = [x]([y][z])$. Identity: $[e][x] = [ex] = [x]$ and $[x][e] = [xe] = [x]$. Inverses: $[x][x^{-1}] = [xx^{-1}] = [e]$ and $[x^{-1}][x] = [x^{-1}x] = [e]$. Commutativity: $[x][y] = [xy] = [yx] = [y][x]$. If $X$ is a group, then so is $X/{\sim}$, and $\pi(xy) = [xy] = [x][y] = \pi(x)\pi(y)$ makes $\pi$ a homomorphism, surjective because every class has a representative.
+  *The laws pass to the quotient.* Every element of $X/{\sim}$ is $[x]$ for some $x$, so it is enough to check each law on classes of the form $[x]$. Associativity: $([x][y])[z] = [xy][z] = [(xy)z] = [x(yz)] = [x][yz] = [x]([y][z])$. Identity: $[e][x] = [ex] = [x]$ and $[x][e] = [xe] = [x]$. Inverses: if $xx' = x'x = e$, then $[x][x'] = [xx'] = [e]$ and $[x'][x] = [x'x] = [e]$. Commutativity: $[x][y] = [xy] = [yx] = [y][x]$. If $X$ is a group, then so is $X/{\sim}$, where the case $x' = x^{-1}$ gives the inverse $[x^{-1}]$ of $[x]$, and $\pi(xy) = [xy] = [x][y] = \pi(x)\pi(y)$ makes $\pi$ a homomorphism, surjective because every class has a representative.
 
   *For a partition.* Let $P$ be a partition of $X$ and let $x \sim y$ mean "same block". By [[grp.order.equivalence-and-partition]] this is an equivalence relation, and the class $[x]$ is the block containing $x$. Compare (a) with the condition that $xy \in AB$ whenever $x \in A$ and $y \in B$.
 
@@ -52,6 +52,17 @@ references:
 - grp.order.classes-equal-or-disjoint
 - grp.order.equivalence-and-partition
 - grp.order.well-defined-map
+lean:
+  path: lean/Arche/Lessons/Order/BlockOperations.lean
+  declaration: Arche.Lessons.Order.BlockOperations.operations_on_classes
+  scope: The whole statement for every type X in any universe, empty or not, with any binary operation m and any equivalence
+    relation r, and for every partition P of X. Classes and blocks are the sets of points defined in Arche.Lessons.Order.Partitions,
+    and no library quotient is used. The steps are, in order, the lemmas operation_gives_compatibility, compatible_on_each_side,
+    which assumes only reflexivity, one_side_at_a_time, which assumes only transitivity, compatibility_gives_operation, which
+    builds the graph and shows it total and single-valued, unique_operation, laws_pass, and blocks_condition with blocks.
+    The inverse clause takes any two-sided inverse and gives both products. For a group X it gives a group structure on the
+    classes with this operation and a surjective group homomorphism equal to the projection. The lemma proj_eq replays the
+    cited prerequisite on equal classes. That the empty set has no classes is empty_carrier in Arche.Lessons.Order.Partitions.
 annotations:
   uses_note:
   - '[[grp.order.classes-equal-or-disjoint]], [[grp.order.well-defined-map]] (only the description of
@@ -69,6 +80,9 @@ requires:
 - atom: grp.foundations.group
   capability: apply
   reason: The group laws for classes follow from the corresponding laws on representatives.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The equation π(xy) = π(x)π(y) is the condition for π to be a homomorphism.
 - atom: grp.order.equivalence-and-partition
   capability: apply
   reason: For a partition, "same block" is an equivalence relation whose classes are the blocks.

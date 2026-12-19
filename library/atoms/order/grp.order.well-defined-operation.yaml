@@ -9,7 +9,7 @@ body: |-
   - (b) $\sim$ is *compatible* with the operation: $x \sim x'$ and $y \sim y'$ imply $xy \sim x'y'$.
   - (c) $\sim$ is compatible on each side separately: $x \sim x'$ implies $zx \sim zx'$ and $xz \sim x'z$ for every $z \in X$.
 
-  When they hold the operation in (a) is unique and $\pi(xy) = \pi(x)\pi(y)$. If the operation on $X$ is associative, or commutative, then so is the operation on $X/{\sim}$. If it has an identity $e$, then $[e]$ is an identity of $X/{\sim}$; and if, given that identity, $x$ has an inverse $x^{-1}$, then $[x]^{-1} = [x^{-1}]$. In particular, if $X$ is a group then $X/{\sim}$ is a group and $\pi$ is a surjective homomorphism. An equivalence relation satisfying (b) is called a *congruence*.
+  When they hold the operation in (a) is unique and $\pi(xy) = \pi(x)\pi(y)$. If the operation on $X$ is associative, or commutative, then so is the operation on $X/{\sim}$. If it has an identity $e$, then $[e]$ is an identity of $X/{\sim}$; and if, given that identity, $x'$ is an inverse of $x$, that is $xx' = x'x = e$, then $[x']$ is an inverse of $[x]$. In particular, if $X$ is a group then $X/{\sim}$ is a group, in which $[x^{-1}]$ is the inverse of $[x]$, and $\pi$ is a surjective homomorphism. An equivalence relation satisfying (b) is called a *congruence*.
 
   The step from (b) to (c) uses that $\sim$ is reflexive, and the step from (c) to (b) uses that it is transitive.
 
@@ -33,3 +33,6 @@ requires:
 - atom: grp.foundations.group
   capability: read
   reason: The laws that pass to the classes, and the case in which X is a group, are named here.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: For a group X the statement says that π is a surjective homomorphism.

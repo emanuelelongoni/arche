@@ -9,6 +9,7 @@ import Arche.Lessons.Category.AdjunctionDefinitions
 import Arche.Lessons.Category.Bidual
 import Arche.Lessons.Category.Cancellation
 import Arche.Lessons.Category.CofinalStages
+import Arche.Lessons.Category.ContravariantHom
 import Arche.Lessons.Category.Cues
 import Arche.Lessons.Category.Evaluation
 import Arche.Lessons.Category.Ferry

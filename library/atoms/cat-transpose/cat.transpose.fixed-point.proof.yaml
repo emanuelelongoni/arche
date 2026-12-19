@@ -1,0 +1,68 @@
+id: cat.transpose.fixed-point.proof
+kind: proof
+cluster: cat-transpose
+status: draft
+body: |-
+  *Idea.* The arrow $\varphi$ gives a table $\varphi^\flat \colon A \times A \to K$. Its rows are the arrows labelled by the points of $A$. Read the table along the diagonal, change every entry by $j$, and ask which row this is. Where this row meets the diagonal, the change has no effect.
+
+  *Step 1: the changed diagonal.* Let $\delta_A = \langle 1_A, 1_A \rangle \colon A \to A \times A$. Put
+  $$f = j \circ \varphi^\flat \circ \delta_A \colon A \to K .$$
+
+  *Step 2: it has a label.* The name $\ulcorner f \urcorner$ is a point of $K^A$. Since $\varphi$ is point-surjective, there is a point $\vec a \colon 1 \to A$ with $\varphi \circ \vec a = \ulcorner f \urcorner$.
+
+  *Step 3: compute $f \circ \vec a$ by the definition of $f$.* By [[cat.pairing.precompose]], $\delta_A \circ \vec a = \langle \vec a, \vec a \rangle$. So
+  $$f \circ \vec a = j \circ \varphi^\flat \circ \langle \vec a, \vec a \rangle .$$
+
+  *Step 4: compute $f \circ \vec a$ by the label.* By [[cat.transpose.name-value]], by step 2 and by [[cat.pairing.times-after-pair]],
+  $$f \circ \vec a = ev \circ \langle \ulcorner f \urcorner, \vec a \rangle = ev \circ \langle \varphi \circ \vec a, \vec a \rangle = ev \circ (\varphi \times 1_A) \circ \langle \vec a, \vec a \rangle = \varphi^\flat \circ \langle \vec a, \vec a \rangle .$$
+  This is the decisive step. The same point $\vec a$ is used twice, once as a label and once as an input.
+
+  *Step 5: compare.* Put $\vec k = \varphi^\flat \circ \langle \vec a, \vec a \rangle$. Steps 3 and 4 say $j \circ \vec k = f \circ \vec a = \vec k$. $\blacksquare$
+
+  *Where the hypothesis enters.* Only in step 2, and only for the one arrow $f$. It is enough that $\varphi$ reaches the name of this $f$. Then this $j$ has a fixed point.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.pairing.precompose
+- cat.pairing.times-after-pair
+- cat.transpose.name-value
+proves: cat.transpose.fixed-point
+annotations:
+  provenance:
+  - 'Written by Archē for #509.'
+requires:
+- atom: cat.transpose.name-value
+  capability: apply
+  reason: Evaluate the name of f at the point a.
+- atom: cat.pairing.diagonal
+  capability: apply
+  reason: Read the table along the diagonal.
+- atom: cat.pairing.precompose
+  capability: apply
+  reason: The diagonal sends a to ⟨a, a⟩.
+- atom: cat.pairing.times-after-pair
+  capability: apply
+  reason: Take φ out of the pairing.
+- atom: cat.points.point-maps
+  capability: apply
+  reason: Use point-surjectivity for the name of f.
+steps:
+- id: diagonal
+  output: Define f from the diagonal and j.
+- id: label
+  output: Some point a labels f.
+  after:
+  - diagonal
+- id: first
+  output: f ∘ a is j after the entry at (a, a).
+  after:
+  - diagonal
+- id: second
+  output: f ∘ a is the entry at (a, a).
+  after:
+  - label
+- id: fixed
+  output: So this entry is fixed by j.
+  after:
+  - first
+  - second

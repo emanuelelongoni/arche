@@ -2,7 +2,7 @@ id: cat.transpose.trivial
 kind: statement
 cluster: cat-transpose
 status: draft
-body: |+
+body: |-
   **Theorem (two exponentials that always exist).** Let $C$ be a category with binary products and a terminal object $1$. Write $!$ for every arrow into $1$.
 
   1. *Base $1$.* For every object $B$, the object $1$ with the arrow $! \colon 1 \times B \to 1$ is an exponential of $1$ by $B$. So $1^B$ exists and is a copy of $1$.
@@ -10,9 +10,11 @@ body: |+
 
   *In sets* there is one function from $B$ to a set with one member, and a function from a set with one member is given by its value.
 
+  *A third case needs more.* Nothing is said here about $K^0$ for an initial object $0$. If $C$ also has all exponentials, then $K^0$ is a copy of $1$ ([[cat.closed.initial]]).
 source:
   path: library/evidence/smith-exponentials.md
-references: []
+references:
+- cat.closed.initial
 annotations:
   provenance:
   - 'Written by Archē for #505.'

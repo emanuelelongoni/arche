@@ -1,0 +1,33 @@
+id: cat.transpose.diagonal-scheme
+kind: statement
+cluster: cat-transpose
+status: draft
+body: |-
+  **Theorem (the diagonal argument, without categories).** Let $T$ and $K$ be sets, let $r \colon T \times T \to K$ be a function, and let $j \colon K \to K$ be a function. Think of $r$ as a table with rows and columns labelled by $T$. A function $s \colon T \to K$ *is the row* $t_0$ of $r$ if $s(t) = r(t_0, t)$ for every $t \in T$. Let
+  $$d \colon T \to K, \qquad d(t) = j(r(t, t)) ,$$
+  be the diagonal, changed by $j$.
+
+  1. *If $d$ is a row.* If $d$ is the row $t_0$, then $r(t_0, t_0)$ is a fixed point of $j$.
+  2. *If $j$ has no fixed point.* Then $d$ is not a row of $r$.
+
+  So if every function $T \to K$ is a row of $r$, every function $K \to K$ has a fixed point.
+
+  Clause 2 is the diagonal argument in its usual form. It produces something that a given list leaves out. Clause 1 is the same calculation read forwards. It produces something that refers to itself. Examples of both are in [[cat.transpose.diagonal-uses]].
+
+  *Compared with Lawvere's theorem.* For sets, $r$ is $\varphi^\flat$ for a function $\varphi \colon T \to K^T$, and the rows of $r$ are the values of $\varphi$. The last conclusion is then [[cat.transpose.fixed-point]] for sets.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.transpose.diagonal-uses
+- cat.transpose.fixed-point
+annotations:
+  provenance:
+  - 'Written by Archē for #509.'
+requires:
+- atom: cat.exponentials.cards
+  capability: read
+  reason: It explains rows of a table as values of a function.
+relations:
+- relation: same-idea-as
+  target: cat.transpose.fixed-point
+  reason: The same calculation, with members in place of points.

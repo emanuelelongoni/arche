@@ -145,3 +145,40 @@ Where our argument differs from the book:
 **A fault in print, PDF 177.** The definition of a degenerate category is
 satisfied by the category without objects, which is not Cartesian closed. Our
 definition asks for at least one object.
+
+## Names, and the fixed point theorem
+
+Ticket #509. Cluster [cat-transpose](../clusters/cat-transpose.json).
+
+| Unit | PDF | Atoms |
+|---|---|---|
+| `S.d77`, `S.n19.4.correspondence` | 178 | [The name of an arrow](../atoms/cat-transpose/cat.transpose.name.yaml), and [the points of an exponential](../atoms/cat-transpose/cat.transpose.points.yaml) with the [proof](../atoms/cat-transpose/cat.transpose.points.proof.yaml) |
+| `S.t82` | 178–179 | [Using a name](../atoms/cat-transpose/cat.transpose.name-value.yaml) with the [proof](../atoms/cat-transpose/cat.transpose.name-value.proof.yaml), and the [problem](../atoms/cat-transpose/x.cat.transpose.name-value.yaml) |
+| `S.t83` | 179–180 | [Lawvere's fixed point theorem](../atoms/cat-transpose/cat.transpose.fixed-point.yaml) and the [proof](../atoms/cat-transpose/cat.transpose.fixed-point.proof.yaml) |
+| `S.n19.5.cantor-set`, `S.n19.5.cantor-from-fixed-points` | 179–180 | [Cantor's theorem for functions](../atoms/cat-transpose/cat.transpose.cantor.yaml) and the [proof](../atoms/cat-transpose/cat.transpose.cantor.proof.yaml) |
+| `S.n19.5.yanofsky` | 180 | [The scheme](../atoms/cat-transpose/cat.transpose.diagonal-scheme.yaml) with the [proof](../atoms/cat-transpose/cat.transpose.diagonal-scheme.proof.yaml), and its [three uses](../atoms/cat-transpose/cat.transpose.diagonal-uses.yaml) |
+
+Where our argument differs from the book:
+
+* The book assumes a Cartesian closed category throughout. We assume binary
+  products, a terminal object and the one exponential that occurs.
+* For Theorem 82 the book pastes two diagrams. We move the name out of the
+  pairing and use the definition.
+* In the proof of Theorem 83 the book computes the second value of f at a from
+  the formula that recovers f from its name, and uses Theorem 58. We use
+  Theorem 82 instead, so the inverse of the projection does not appear.
+* For sets the book speaks of a permutation without fixed points. We use an
+  explicit function that need not be a permutation. It works for every set
+  with two members and needs no choice.
+* The book says that the three diagonal arguments share one scheme, and refers
+  to Yanofsky. We state and prove the scheme for sets, and show how the three
+  arguments fit. What has to be known about formal theories is quoted from
+  N. Yanofsky, *A universal approach to self-referential paradoxes,
+  incompleteness and fixed points*, 2003
+  (<https://arxiv.org/abs/math/0305282>), opened on 19 December 2026.
+  Lawvere's paper of 1969 was not opened.
+
+**A fault in print, PDF 179.** In the proof of Theorem 82 the second leg of the
+displayed wedge, labelled with the composite of the identity of A and the
+point, is printed with target C. The target is A, as the diagram above it
+shows.

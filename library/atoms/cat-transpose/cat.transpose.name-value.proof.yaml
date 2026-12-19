@@ -1,0 +1,48 @@
+id: cat.transpose.name-value.proof
+kind: proof
+cluster: cat-transpose
+status: draft
+body: |-
+  *Idea.* Write the pair as a componentwise arrow after a pairing with $1_1$. Then the definition of the name applies.
+
+  *Step 1: take the name out of the pair.* By [[cat.pairing.times-after-pair]],
+  $$(\ulcorner f \urcorner \times 1_A) \circ \langle 1_1, \vec x \rangle = \langle \ulcorner f \urcorner \circ 1_1,\ 1_A \circ \vec x \rangle = \langle \ulcorner f \urcorner, \vec x \rangle .$$
+  Here $\langle 1_1, \vec x \rangle \colon 1 \to 1 \times A$.
+
+  *Step 2: use the definition of the name.* We have $ev \circ (\ulcorner f \urcorner \times 1_A) = \ulcorner f \urcorner^\flat$. The name is $(f \circ \pi_A)^\sharp$, so its $\flat$ is $f \circ \pi_A$ ([[cat.transpose.correspondence]], clause 1). This is the decisive step.
+
+  *Step 3: put together.*
+  $$ev \circ \langle \ulcorner f \urcorner, \vec x \rangle = f \circ \pi_A \circ \langle 1_1, \vec x \rangle = f \circ \vec x ,$$
+  because $\pi_A$ is the second projection of $1 \times A$. $\blacksquare$
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.pairing.times-after-pair
+- cat.transpose.correspondence
+proves: cat.transpose.name-value
+annotations:
+  provenance:
+  - 'Written by Archē for #509.'
+requires:
+- atom: cat.transpose.name
+  capability: apply
+  reason: Insert the definition of the name.
+- atom: cat.transpose.correspondence
+  capability: apply
+  reason: The flat of a transpose is the arrow itself.
+- atom: cat.pairing.times-after-pair
+  capability: apply
+  reason: Write the pair as a componentwise arrow after a pairing.
+- atom: cat.products.binary
+  capability: apply
+  reason: The second component of a pairing.
+steps:
+- id: split
+  output: The pair is (⌜f⌝ × 1) after ⟨1, x⟩.
+- id: name
+  output: Evaluation after ⌜f⌝ × 1 is f after the projection.
+- id: value
+  output: The projection returns x.
+  after:
+  - split
+  - name

@@ -1,0 +1,45 @@
+id: cat.numbers.predecessor-always.witness
+kind: witness
+cluster: cat-numbers
+status: draft
+body: |-
+  *Idea.* Keep the set of numbers and throw away functions, among them the predecessor function. Keep enough of them for all iterations.
+
+  *The category.* There are two objects, the set $1 = \lbrace \ast \rbrace$ and the set $\mathbb{N}$. The arrows $1 \to 1$, $\mathbb{N} \to 1$ and $1 \to \mathbb{N}$ are all the functions. The arrows $\mathbb{N} \to \mathbb{N}$ are the functions that are injective or have only finitely many values.
+
+  *Step 1: this is a category.* Identity functions are injective. Let $f$ and $g$ be arrows $\mathbb{N} \to \mathbb{N}$. If both are injective, so is $g \circ f$. If one of them has only finitely many values, then so has $g \circ f$. A composite $\mathbb{N} \to 1 \to \mathbb{N}$ is constant. The other composites are no problem, since all functions between these sets are arrows. The object $1$ is terminal.
+
+  *Step 2: a natural numbers object.* Take $\mathbb{N}$ with $0$ and $s(n) = n + 1$. The function $s$ is injective, so it is an arrow. Let $(Y, j, g)$ be a sequence object. By [[cat.recursion.iterator]] there is exactly one function $u \colon \mathbb{N} \to Y$ with $u(0) = j$ and $u(n + 1) = g(u(n))$, namely $u(n) = g^n(j)$. We have to show that $u$ is an arrow. For $Y = 1$ this is clear. Let $Y = \mathbb{N}$. If the numbers $g^n(j)$ are all different, $u$ is injective. If not, then $g^m(j) = g^n(j)$ for some $m < n$. From place $n$ on, the sequence repeats its values from place $m$ on, so $u$ has at most $n$ values. In both cases $u$ is an arrow. This is the decisive step.
+
+  *Step 3: non-trivial.* $s(0) = 1 \ne 0$.
+
+  *Step 4: no predecessor.* Let $p \colon \mathbb{N} \to \mathbb{N}$ be a function with $p \circ s = 1_{\mathbb{N}}$, so $p(n + 1) = n$ for all $n$. It has infinitely many values. Put $k = p(0)$. Then $p(0) = k = p(k + 1)$, so $p$ is not injective. Hence $p$ is not an arrow of the category. $\blacksquare$
+
+  *What the example shows.* Already the equation $p \circ s = 1_N$ alone has no solution here. By [[cat.numbers.predecessor]] the object $\mathbb{N}$ has no product with itself in this category.
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.numbers.predecessor
+- cat.recursion.iterator
+refutes: cat.numbers.predecessor-always
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.recursion.iterator
+  capability: apply
+  reason: In sets the iteration exists and is unique.
+- atom: cat.recursion.nno
+  capability: apply
+  reason: Check the property for every sequence object of the category.
+steps:
+- id: category
+  output: Injective functions and functions with finitely many values are closed under composition.
+- id: iterate
+  output: A sequence of iterates never repeats, or has finitely many values.
+  after:
+  - category
+- id: moves
+  output: Zero and one are different.
+- id: missing
+  output: The predecessor function is neither injective nor of finite image.

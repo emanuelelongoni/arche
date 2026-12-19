@@ -1,0 +1,44 @@
+id: cat.numbers.not-trivial
+kind: statement
+cluster: cat-numbers
+status: draft
+body: |-
+  **Theorem (false and negation make the natural numbers non-trivial).** Let $C$ be a category with a terminal object $1$, an initial object $0$ and a subobject classifier $(\Omega, \top)$. Suppose that $0 \to 1$ is monic, so that the arrows $\bot$ (*false*) and $\neg$ (*negation*) are defined ([[cat.classifiers.false]]). Let $(N, z, s)$ be a natural numbers object of $C$.
+
+  1. It is non-trivial if and only if $\bot \ne \top$, and if and only if there is no arrow $1 \to 0$.
+  2. If $C$ is Cartesian closed and not degenerate, then $(N, z, s)$ is non-trivial: $s \circ z \ne z$.
+
+  In clause 2 it need not be assumed that $0 \to 1$ is monic. This follows ([[cat.subobjects.least]]).
+
+  *What is asked of the classifier.* Only two facts about $\Omega$ are used for $s \circ z \ne z$: that $\neg \circ \bot = \top$, and that $\bot \ne \top$. The first needs only that the square defining $\neg$ commutes. The second needs that the square defining $\bot$ is a pullback.
+
+  *Where each assumption enters in clause 2.* Exponentials give that $0 \to 1$ is monic. They also turn "not degenerate" into "there is no arrow $1 \to 0$". Equalisers are not used. Nor are pullbacks, except those that the definition of a classifier provides.
+
+  *The classifier cannot be left out of clause 2.* Let $C$ be the order $D < S$ with two elements, read as a category. It has all finite limits and colimits, with $0 = D$ and $1 = S$. It has all exponentials, because for all $b$ and $k$ there is a greatest $x$ with $x \wedge b \le k$ ([[cat.exponentials.preorder]]). It is not degenerate. But $S$ is a trivial natural numbers object ([[cat.numbers.trivial]]).
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.classifiers.false
+- cat.exponentials.preorder
+- cat.numbers.trivial
+- cat.subobjects.least
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.numbers.non-trivial
+  capability: read
+  reason: It defines non-trivial.
+- atom: cat.classifiers.false
+  capability: read
+  reason: It defines ⊥ and ¬.
+- atom: cat.closed.category
+  capability: read
+  reason: Clause 2 is about Cartesian closed categories.
+- atom: cat.closed.degenerate
+  capability: read
+  reason: Clause 2 excludes degenerate categories.
+relations:
+- relation: illuminates
+  target: cat.numbers.trivial
+  reason: Here the object with two different points is the truth-value object, with the points false and true.

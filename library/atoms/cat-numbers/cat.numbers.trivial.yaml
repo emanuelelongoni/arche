@@ -1,0 +1,37 @@
+id: cat.numbers.trivial
+kind: statement
+cluster: cat-numbers
+status: draft
+body: |-
+  **Theorem (when the natural numbers collapse).** Let $C$ be a category with a terminal object $1$. A *point* of $X$ is an arrow $1 \to X$.
+
+  1. The sequence object $(1, 1_1, 1_1)$ is a natural numbers object of $C$ if and only if every object of $C$ has at most one point.
+  2. Let $(N, z, s)$ be a natural numbers object of $C$. The following are equivalent.
+     - (a) It is trivial: $s \circ z = z$.
+     - (b) Every object of $C$ has at most one point.
+     - (c) The arrow $z \colon 1 \to N$ is an isomorphism.
+  3. *A special case.* Suppose that every arrow $Y \to Y$ in $C$ is an identity arrow, for every object $Y$. Then every object has at most one point, and $(1, 1_1, 1_1)$ is a natural numbers object.
+
+  So a natural numbers object is non-trivial as soon as *one* object of the category has two different points.
+
+  *Examples.* In a preorder with a greatest element, read as a category, there is at most one arrow between any two objects. So the greatest element is a trivial natural numbers object. In groups and in pointed sets a one-element object is both initial and terminal ([[cat.terminal.null]]), so every object has exactly one point. Again $1$ is a natural numbers object. Here clause 3 does not apply, because many groups have endomorphisms other than the identity.
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.terminal.null
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.numbers.non-trivial
+  capability: read
+  reason: It defines trivial and non-trivial.
+- atom: cat.recursion.sequence
+  capability: read
+  reason: Sequence objects and the two equations for their arrows are defined there.
+- atom: cat.cancel.initial
+  capability: read
+  reason: Initial and terminal objects are defined there.
+- atom: cat.order.thin
+  capability: read
+  reason: The first example reads a preorder as a category.

@@ -1,0 +1,51 @@
+id: cat.numbers.trivial.proof
+kind: proof
+cluster: cat-numbers
+status: draft
+body: |-
+  *Idea.* Two points $x$ and $y$ of one object $X$ give a sequence that starts at $x$ and jumps to $y$. Such a sequence tells zero from its successor.
+
+  *Step 1: the sequence object $(1, 1_1, 1_1)$.* Let $(Y, j, g)$ be a sequence object. An arrow $u \colon 1 \to Y$ is an arrow to it if $u \circ 1_1 = j$ and $u \circ 1_1 = g \circ u$. So $u$ has to be $j$, and $j$ is an arrow if and only if $g \circ j = j$. Hence $(1, 1_1, 1_1)$ is a natural numbers object if and only if $g \circ j = j$ for every sequence object $(Y, j, g)$.
+
+  If every object has at most one point, this holds, because $g \circ j$ and $j$ are points of $Y$. Conversely, suppose that it holds, and let $x, y \colon 1 \to X$. Let $!_X \colon X \to 1$ be the only arrow and take the sequence object $(X, x, y \circ {!_X})$. Then $y \circ {!_X} \circ x = x$. But ${!_X} \circ x$ is an arrow $1 \to 1$, so it is the identity. Hence $y = x$. This proves clause 1.
+
+  *Step 2: (a) implies (b).* Let $x, y \colon 1 \to X$. There is an arrow $u$ from $(N, z, s)$ to the sequence object $(X, x, y \circ {!_X})$. So $u \circ z = x$, and
+  $$u \circ s \circ z = y \circ {!_X} \circ u \circ z = y ,$$
+  because ${!_X} \circ u \circ z$ is an arrow $1 \to 1$. If $s \circ z = z$, the two left sides are equal. So $x = y$. This is the decisive step.
+
+  *Step 3: (b) implies (c).* By clause 1, $(1, 1_1, 1_1)$ is a natural numbers object. By [[cat.numbers.unique]] the only arrow from it to $(N, z, s)$ is an isomorphism. By step 1 this arrow is $z$.
+
+  *Step 4: (c) implies (a).* The composite $z^{-1} \circ s \circ z$ is an arrow $1 \to 1$, so it is the identity. Compose with $z$ on the left to get $s \circ z = z$. This proves clause 2.
+
+  *Step 5: only identities.* Let $x, y \colon 1 \to Y$. The arrow $y \circ {!_Y} \colon Y \to Y$ is the identity by assumption. So $x = y \circ {!_Y} \circ x = y$. With clause 1 this proves clause 3. $\blacksquare$
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.numbers.unique
+proves: cat.numbers.trivial
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.numbers.unique
+  capability: apply
+  reason: Two natural numbers objects are isomorphic by the only arrow between them.
+- atom: cat.recursion.nno
+  capability: apply
+  reason: It defines natural numbers objects.
+- atom: cat.cancel.initial
+  capability: apply
+  reason: There is only one arrow from 1 to itself.
+steps:
+- id: one
+  output: The terminal object works if and only if no step moves a start.
+- id: jump
+  output: A sequence that starts at x and jumps to y separates zero from its successor.
+- id: copy
+  output: If all points agree, N is a copy of 1.
+  after:
+  - one
+- id: back
+  output: If z is invertible, the successor cannot move it.
+- id: identities
+  output: If all endomorphisms are identities, then y after X → 1 is one.

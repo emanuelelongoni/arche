@@ -1,0 +1,31 @@
+id: cat.numbers.unique.proof
+kind: proof
+cluster: cat-numbers
+status: draft
+body: |-
+  *Step 1: initial objects.* Let $C$ be the category. By [[cat.numbers.sequences]], clause 1, the two natural numbers objects are initial objects of the category $C_{Seq}$. So there is exactly one arrow between them in $C_{Seq}$. That is exactly one $u$ with the two equations. By [[cat.quotients.initial-iso]] there is an isomorphism between them in $C_{Seq}$, so this isomorphism is $u$.
+
+  *Step 2: back to $C$.* The inverse $v$ of $u$ in $C_{Seq}$ is an arrow $N' \to N$ of $C$. Composites and identities in $C_{Seq}$ are those of $C$. So $v \circ u = 1_N$ and $u \circ v = 1_{N'}$ hold in $C$, and $u$ is an isomorphism of $C$. $\blacksquare$
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.numbers.sequences
+- cat.quotients.initial-iso
+proves: cat.numbers.unique
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.numbers.sequences
+  capability: apply
+  reason: Natural numbers objects are the initial objects of a category.
+- atom: cat.quotients.initial-iso
+  capability: apply
+  reason: Initial objects are isomorphic.
+steps:
+- id: initial
+  output: Both are initial among sequence objects, so the only arrow between them is invertible there.
+- id: forget
+  output: Its inverse is also an inverse in C.
+  after:
+  - initial

@@ -1,0 +1,27 @@
+id: x.cat.numbers.finite-sets
+kind: problem
+cluster: cat-numbers
+status: draft
+body: |-
+  Let $\mathsf{FinSet}$ be the category of finite sets and all functions between them.
+
+  (a) Show that $\mathsf{FinSet}$ has no natural numbers object.
+
+  (b) Somebody says: "This is clear, because the set $\mathbb{N}$ is not finite." Why is this not a proof?
+source:
+  path: library/evidence/smith-numbers.md
+references: []
+task:
+  level: 2
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.recursion.nno
+  capability: read
+  reason: It defines natural numbers objects.
+- atom: cat.examples.finite-sets
+  capability: read
+  reason: It defines the category.

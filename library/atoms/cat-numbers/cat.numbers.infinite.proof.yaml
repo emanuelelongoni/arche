@@ -1,0 +1,63 @@
+id: cat.numbers.infinite.proof
+kind: proof
+cluster: cat-numbers
+status: draft
+body: |-
+  *Idea.* For clause 1 use an arrow that separates zero from all successors. For clause 2 first cut the sequence off after some place. A repetition then becomes a repetition of two neighbours, $[m] = [m + 1]$. An arrow that tells even places from odd ones excludes this. Let $!_N \colon N \to 1$ be the only arrow. For every point $x$ of $N$ the composite ${!_N} \circ x$ is the identity of $1$.
+
+  *Step 1: zero is not a successor.* The triple $(N, [1], z \circ {!_N})$ is a sequence object. It starts at $[1]$ and then jumps to $z$. So there is an arrow $c \colon N \to N$ with
+  $$c \circ z = [1], \qquad c \circ s = z \circ {!_N} \circ c = z \circ {!_N} .$$
+  If $s \circ x = z$ for a point $x$, then $[1] = c \circ z = c \circ s \circ x = z \circ {!_N} \circ x = z$. But $[1] = s \circ z \ne z$. This proves clause 1.
+
+  *Step 2: cutting off.* For every $r \ge 0$ there is an arrow $t_r \colon N \to N$ with
+  $$t_r \circ [n] = [\min(n, r)] \qquad \text{for all } n .$$
+  For $r = 0$ take $t_0 = z \circ {!_N}$. Suppose that $t_r$ is given. Let $t_{r+1}$ be the arrow from $(N, z, s)$ to the sequence object $(N, z, s \circ t_r)$. Then $t_{r+1} \circ [0] = [0]$. If $t_{r+1} \circ [n] = [\min(n, r + 1)]$, then
+  $$t_{r+1} \circ [n + 1] = s \circ t_r \circ t_{r+1} \circ [n] = s \circ t_r \circ [\min(n, r + 1)] = s \circ [\min(n, r)] = [\min(n + 1, r + 1)] .$$
+  So $t_{r+1}$ has the property for every $n$, by induction on $n$.
+
+  *Step 3: even and odd.* Let $q$ be the arrow from $(N, z, s)$ to the sequence object $(N, z, c)$, with $c$ from step 1. Since $c \circ [0] = [1]$ and $c \circ [1] = c \circ s \circ z = [0]$, we get $q \circ [n] = [0]$ for even $n$ and $q \circ [n] = [1]$ for odd $n$.
+
+  *Step 4: no repetition.* Suppose that $[m] = [n]$ with $m < n$. Apply $t_{m+1}$ to both sides. Since $\min(m, m + 1) = m$ and $\min(n, m + 1) = m + 1$, this gives
+  $$[m] = [m + 1] .$$
+  This is the decisive step. Now apply $q$. One of the numbers $m$ and $m + 1$ is even and the other is odd. So $[0] = [1]$, that is, $z = s \circ z$, against the assumption. This proves clause 2.
+
+  *Step 5: the successor is point-injective.* Let $N \times N$ exist, and let $p$ be the arrow with $p \circ s = 1_N$ from [[cat.numbers.predecessor]]. If $s \circ x = s \circ y$ for points $x$ and $y$ of $N$, then $x = p \circ s \circ x = p \circ s \circ y = y$. By clause 1 the point $z$ is not of the form $s \circ x$. This proves clause 3. $\blacksquare$
+
+  *A shorter way if $N \times N$ exists.* Then clause 2 follows from clause 1. Let $[m] = [n]$ with $m < n$. Apply $p$ to both sides $m$ times. Since $p \circ [k + 1] = [k]$, this gives $z = [n - m] = s \circ [n - m - 1]$, which clause 1 excludes.
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.numbers.predecessor
+proves: cat.numbers.infinite
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.recursion.nno
+  capability: apply
+  reason: Apply the property to four kinds of sequence objects on N.
+- atom: cat.numbers.predecessor
+  capability: apply
+  reason: If N × N exists, the successor has a left inverse.
+- atom: cat.cancel.initial
+  capability: apply
+  reason: There is only one arrow from 1 to itself.
+- atom: cat.recursion.naturals
+  capability: apply
+  reason: Use induction on the ordinary numbers r and n.
+steps:
+- id: zero
+  output: An arrow with c ∘ z = [1] and c ∘ s = z ∘ ! separates zero from the successors.
+- id: cut
+  output: Arrows that replace every numeral above [r] by [r].
+- id: parity
+  output: An arrow that sends [n] to [0] or [1], for n even or odd.
+  after:
+  - zero
+- id: different
+  output: A repetition becomes [m] = [m+1], and then [0] = [1].
+  after:
+  - cut
+  - parity
+- id: injective
+  output: The predecessor cancels the successor.

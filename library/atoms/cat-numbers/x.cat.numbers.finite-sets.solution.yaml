@@ -1,0 +1,45 @@
+id: x.cat.numbers.finite-sets.solution
+kind: solution
+cluster: cat-numbers
+status: draft
+body: |-
+  *Idea for (a).* In a finite set every sequence repeats itself. But an arrow out of a sequence carries each repetition along. So it is enough to find one sequence in a finite set that repeats itself later.
+
+  *Step 1: a repetition.* Suppose that $(N, z, s)$ were a natural numbers object, and let $N$ have $k$ elements. The point $z$ picks an element of $N$, which we also call $z$. The $k + 1$ elements $z, s(z), \dots, s^k(z)$ of $N$ cannot all be different. So $s^m(z) = s^n(z)$ for some $m < n \le k$.
+
+  *Step 2: a longer sequence.* Let $Y = \lbrace 0, 1, \dots, k \rbrace$. Start at $0$ and let $g(y) = y + 1$ for $y < k$ and $g(k) = k$. The set $Y$ is finite, so $(Y, 0, g)$ is a sequence object of $\mathsf{FinSet}$. Here $g^m(0) = m$ and $g^n(0) = n$, because $m, n \le k$.
+
+  *Step 3: the contradiction.* There would be an arrow from $(N, z, s)$ to $(Y, 0, g)$. By [[cat.numbers.sequences]], clause 3, the equation $s^m(z) = s^n(z)$ gives $g^m(0) = g^n(0)$, that is, $m = n$. This is false. So $\mathsf{FinSet}$ has no natural numbers object.
+
+  *Answer to (b).* The remark excludes one candidate, the set $\mathbb{N}$. A natural numbers object of $\mathsf{FinSet}$ is any finite set with a start and a step that has exactly one arrow to each sequence object *of $\mathsf{FinSet}$*. A finite set might pass this test although it is not a copy of $\mathbb{N}$, because there are fewer sequences to be compared with. In some categories this happens: in the category with the one object $\lbrace \ast \rbrace$ and its identity, $\lbrace \ast \rbrace$ is a natural numbers object. The proof in (a) excludes every finite set. It does so by naming a sequence in a finite set for which the test fails. $\blacksquare$
+
+  *Another way.* The theorem [[cat.numbers.infinite]] says that the points $z, s \circ z, s \circ s \circ z, \dots$ are all different if $s \circ z \ne z$. Clause 6 of [[cat.numbers.finite-ordinals]] draws the conclusion for all categories with finitely many points in each object.
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.numbers.finite-ordinals
+- cat.numbers.infinite
+- cat.numbers.sequences
+solves: x.cat.numbers.finite-sets
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.numbers.sequences
+  capability: apply
+  reason: Arrows of sequence objects keep coincidences.
+- atom: cat.recursion.nno
+  capability: apply
+  reason: There would be an arrow to every sequence object.
+steps:
+- id: repeat
+  output: Among k+1 places two have the same element.
+- id: longer
+  output: A sequence in a set with k+1 elements that is still moving at these places.
+- id: clash
+  output: The arrow would carry the repetition over.
+  after:
+  - repeat
+  - longer
+- id: candidate
+  output: The remark in (b) excludes one candidate only.

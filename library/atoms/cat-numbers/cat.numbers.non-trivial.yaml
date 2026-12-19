@@ -1,0 +1,23 @@
+id: cat.numbers.non-trivial
+kind: definition
+cluster: cat-numbers
+status: draft
+body: |-
+  **Definition (non-trivial natural numbers object).** Let $C$ be a category with a terminal object $1$. A natural numbers object $(N, z, s)$ of $C$ is *non-trivial* if
+  $$s \circ z \ne z .$$
+  Otherwise it is *trivial*. In words: the successor of zero is not zero.
+
+  *Examples.* In sets, $\mathbb{N}$ with $0$ and $n \mapsto n + 1$ is non-trivial, since $1 \ne 0$. In the category with one object and one arrow, the only sequence object is a natural numbers object, and it is trivial.
+
+  The definition of a natural numbers object does not exclude the trivial case. Which categories have a trivial one is settled in [[cat.numbers.trivial]].
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.numbers.trivial
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.recursion.nno
+  capability: read
+  reason: It defines natural numbers objects.

@@ -36,6 +36,10 @@ lean:
     The case n = 1 is treated apart. For n ≥ 2 three different classes are assumed, both conjugators are shown to be
     odd, and part 2 of the theorem on parities gives the contradiction.
 requires:
+- atom: grp.permutations.conjugate-by-even-or-odd
+  capability: apply
+  reason: It defines the classes of Aₙ, and by its last part K is the union of the classes of Aₙ it meets, which the last
+    sentence uses.
 - atom: grp.permutations.conjugators-of-one-parity
   capability: apply
   reason: Compose two odd conjugations to get an even conjugation between two of the proposed distinct

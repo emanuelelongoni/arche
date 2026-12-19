@@ -9,7 +9,7 @@
   "assignment": "M057",
   "unit": "A.p650-653.lemma-6-3",
   "passage": "A.p650-653",
-  "conventions": "Cochain complexes with upper indices, and differentials that raise the degree by one. H⁰ is the kernel of the differential leaving degree 0 modulo the image of the one entering it. The book works in an abelian category and identifies H⁰(M) with A. The atoms take left modules over any ring with 1 and name the isomorphism θ. The maps π and μ are those of the printed diagram. No misprint was found on these passages.",
+  "conventions": "Cochain complexes with upper indices, and differentials that raise the degree by one. H⁰ is the kernel of the differential leaving degree 0 modulo the image of the one entering it. The book works in an abelian category and identifies H⁰(M) with A. The atoms name the isomorphism θ. The lift in degree 0 is written twice, for left modules over any ring with 1 with elements, and in an abelian category with the universal properties of kernels and cokernels. The definition of a projective module and the refuted claim take modules. The maps π and μ are those of the printed diagram. One slip of terminology was found, in the second clause of Lemma 6.3 (PDF 653). It is recorded there.",
   "occurrences": {
     "A.p567-570.projective": {
       "role": "passage",
@@ -84,7 +84,8 @@
       "order": 4,
       "summary": "Preliminary definition: a resolution of A is a complex whose cohomology sits in degree 0 and is isomorphic to A. The text adds that a specific isomorphism belongs to the data. The atom carries it as θ.",
       "parts": [
-        "start"
+        "start",
+        "start-abelian"
       ]
     },
     "A.xIX.3.1": {
@@ -101,10 +102,12 @@
       ],
       "y": 458.1,
       "order": 5,
-      "summary": "Replacing the term in degree 0 by the kernel of the differential leaving it, and dropping the positive degrees, gives an exact row that ends in A. The proof of the atom shows only the last part of this, that the cycles map onto A. The exactness elsewhere, the dual complex with a cokernel and the new resolutions have no atom.",
+      "summary": "Replacing the term in degree 0 by the kernel of the differential leaving it, and dropping the positive degrees, gives an exact row that ends in A. The two proofs show only the last part of this. For modules the cycles map onto A, and in an abelian category the morphism from the kernel to A is epic. The exactness elsewhere, the dual complex with a cokernel and the new resolutions have no atom.",
       "parts": [
         "start",
-        "start.proof"
+        "start.proof",
+        "start-abelian",
+        "start-abelian.proof"
       ]
     },
     "A.p642-645.projective": {
@@ -121,9 +124,10 @@
       ],
       "y": 589.9,
       "order": 6,
-      "summary": "The definition by exactness of Hom is carried over to an abelian category, and the text says that Lemma VIII.6.2 holds there as well. The atoms treat modules only.",
+      "summary": "The definition by exactness of Hom is carried over to an abelian category, and the text says that Lemma VIII.6.2 holds there as well. The statement in an abelian category takes the criterion of that lemma, lifting along epimorphisms, as the definition of a projective object. The equivalence with exactness has no atom.",
       "parts": [
-        "projective"
+        "projective",
+        "start-abelian"
       ]
     },
     "A.p650-653.resolution": {
@@ -159,9 +163,10 @@
       ],
       "y": 603.1,
       "order": 8,
-      "summary": "M is a resolution of A, P is any complex of projectives in degrees at most 0, and φ is any morphism from H⁰(P) to H⁰(M) = A. The atom uses the modules in degrees −1, 0 and 1 only, and of P only that the module in degree 0 is projective and the one in degree 1 is zero.",
+      "summary": "M is a resolution of A, P is any complex of projectives in degrees at most 0, and φ is any morphism from H⁰(P) to H⁰(M) = A, all in an abelian category. The atoms use the objects in degrees −1, 0 and 1 only, and of P only that the object in degree 0 is projective and the one in degree 1 is zero.",
       "parts": [
-        "start"
+        "start",
+        "start-abelian"
       ]
     },
     "A.p650-653.lemma-6-3.existence": {
@@ -178,9 +183,10 @@
       ],
       "y": 91.2,
       "order": 9,
-      "summary": "There are morphisms of complexes from P to M that induce φ on H⁰. The atom gives the component in degree 0 and its square with φ. The components in negative degrees are not covered.",
+      "summary": "There are morphisms of complexes from P to M that induce φ on H⁰. The atoms give the component in degree 0 and its square with φ, for modules and in an abelian category. The components in negative degrees are not covered.",
       "parts": [
-        "start"
+        "start",
+        "start-abelian"
       ]
     },
     "A.p650-653.lemma-6-3.uniqueness": {
@@ -197,7 +203,7 @@
       ],
       "y": 119.2,
       "order": 10,
-      "summary": "Two morphisms of complexes that induce φ are homotopic. This clause has no atom here. The refuted claim, that the component in degree 0 is unique, is formulated by Archē. It is not asserted in the book.",
+      "summary": "The clause says that different morphisms with the required property are homotopy equivalent. This is a slip of terminology. By Definitions 4.8 and 4.9 (PDF 634 and 635, print 611 and 612) two morphisms can be homotopic, while homotopy equivalent is said of two complexes. The clause must say that the morphisms are homotopic, and the end of the proof has it right, with uniqueness up to homotopy (PDF 653, y 546.6). The reason is Lemma 5.11 (PDF 644, print 621), applied to the difference of two morphisms of complexes that induce φ. The difference induces zero on cohomology, so the lemma makes it homotopic to 0, and the two morphisms are homotopic. This concerns whole morphisms of complexes and has no atom here. The refuted claim, that the component in degree 0 is unique, is formulated by Archē. It is not asserted in the book.",
       "parts": [
         "start-unique",
         "start-unique.witness"
@@ -217,9 +223,10 @@
       ],
       "y": 191.2,
       "order": 11,
-      "summary": "The complex M is truncated, the diagram is written with π and μ, and the map φ ∘ π from the projective P⁰ is lifted along μ to the kernel of the differential leaving M⁰ (y 344.3). An inclusion then gives the map to M⁰. The book calls the result a lifting of φ. The map lifted is φ ∘ π. The argument from the next sentence on, with the factorisation through ker μ, belongs to the lift in degree −1. The uniqueness is quoted from Lemma 5.11 (PDF 644, print 621).",
+      "summary": "The complex M is truncated, the diagram is written with π and μ, and the map φ ∘ π from the projective P⁰ is lifted along μ to the kernel of the differential leaving M⁰ (y 344.3). The inclusion of the kernel then gives the map to M⁰. The proof in an abelian category follows this and adds the check that μ is epic, which the book takes from the exactness of the truncated row. Cohomology is there the cokernel of the map from M⁻¹ to the kernel, where the book takes the cokernel of the monomorphism from the image (Remark 3.1, PDF 615, print 592, y 305.1). The proof says why this makes no difference to it. The module proof is the same argument on elements. The book calls the result a lifting of φ. The map lifted is φ ∘ π. The argument from the next sentence on, with the factorisation through ker μ, belongs to the lift in degree −1. The uniqueness is quoted from Lemma 5.11 (PDF 644, print 621).",
       "parts": [
-        "start.proof"
+        "start.proof",
+        "start-abelian.proof"
       ]
     },
     "A.p654-657.prop-6-5": {
@@ -246,11 +253,13 @@
     "projective": "mod.resolution.projective",
     "start": "mod.resolution.start",
     "start.proof": "mod.resolution.start.proof",
+    "start-abelian": "mod.resolution.start-abelian",
+    "start-abelian.proof": "mod.resolution.start-abelian.proof",
     "start-unique": "mod.resolution.start-unique",
     "start-unique.witness": "mod.resolution.start-unique.witness"
   },
   "gaps": {
-    "scope": "Open in Lemma 6.3: the lifts in negative degrees, the uniqueness up to homotopy through Lemma 5.11, the version for complexes of injectives and M, and the form in an abelian category. Also open on PDF 652 to 654: the existence of resolutions when there are enough projectives, Remark 6.2, and Propositions 6.4 and 6.5. The equivalence in Lemma VIII.6.2 and its half about injective modules have no atom.",
+    "scope": "Open in Lemma 6.3: the lifts in negative degrees, the uniqueness up to homotopy through Lemma 5.11, and the version for complexes of injectives and M. The lift in degree 0 is covered for modules and in an abelian category. Also open on PDF 652 to 654: the existence of resolutions when there are enough projectives, Remark 6.2, and Propositions 6.4 and 6.5. The equivalence in Lemma VIII.6.2 and its half about injective modules have no atom.",
     "review": "Independent mathematics and source review pending."
   }
 }

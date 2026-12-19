@@ -20,6 +20,8 @@ body: |-
 
   *Resolutions.* The data arise when $M$ is a resolution of $A$, that is, a complex whose homology is zero outside degree $0$, with an isomorphism $\theta$ from $H^0(M)$ to $A$, and $P$ is a complex of projective modules with $P^i = 0$ for $i > 0$. The statement asks for less. It uses no condition on the homology of $M$ in other degrees or on $P^{-1}$.
 
+  *Other categories.* [[mod.resolution.start-abelian]] is the same statement for objects of an abelian category.
+
   *What is not claimed.* The map $\alpha^0$ need not be the only one ([[mod.resolution.start-unique]]). That the lifts continue to all negative degrees, and that two morphisms of complexes which induce $\varphi$ are homotopic in the sense of [[mod.cone.homotopy]], are separate claims about whole complexes.
 source:
   path: library/sources/A.p650-653.lemma-6-3.json
@@ -33,6 +35,7 @@ references:
 - A.xIX.3.1
 - mod.cone.homotopy
 - mod.resolution.start-unique
+- mod.resolution.start-abelian
 requires:
 - atom: mod.resolution.projective
   capability: read
@@ -48,9 +51,10 @@ requires:
   reason: All maps are linear, and kernels and images are submodules.
 lean:
   path: lean/Arche/Lessons/Modules/ResolutionStart.lean
-  declaration: Arche.Lessons.Modules.ResolutionStart.start
+  declaration: Arche.Lessons.Modules.ResolutionStart.start_projective
   scope: >-
     The hypotheses and all conclusions of the statement before the remark on resolutions, including the pointwise
     equation, the square from degree 0 to degree 1 and the two extreme cases. All modules,
-    A included, lie in independent universes. Projectivity is asked for test modules in the larger of the universes
-    of M⁰ and A, which by projective_resize is no restriction. No condition on other degrees is assumed.
+    A included, lie in independent universes. The hypothesis on P⁰ is the definition atom's
+    Projective, with test modules in the larger of the universes of R and P⁰, the size at which projective_iff compares it
+    with Mathlib. No condition on other degrees is assumed.

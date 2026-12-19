@@ -12,7 +12,13 @@ body: |-
 
   *Step 3: the lift.* This is the decisive step. We have a linear map $\varphi \circ \pi \colon P^0 \to A$ and, by step 2, a linear map $\mu$ onto $A$:
   $$P^0 \xrightarrow{\ \varphi \circ \pi\ } A \xleftarrow{\ \mu\ } \ker d_M^0 .$$
-  Since $P^0$ is projective, there is a linear map $\alpha^0 \colon P^0 \to \ker d_M^0$ with $\mu \circ \alpha^0 = \varphi \circ \pi$. At an element $x \in P^0$ the left side is $\theta([\alpha^0(x)])$ and the right side is $\varphi([x])$.
+  Since $P^0$ is projective, there is a linear map $\alpha^0 \colon P^0 \to \ker d_M^0$ with $\mu \circ \alpha^0 = \varphi \circ \pi$. So the square
+  $$\begin{array}{ccc}
+  P^0 & \xrightarrow{\ \ \pi\ \ } & H^0(P) \\
+  {\scriptstyle \alpha^0}\big\downarrow & & \big\downarrow{\scriptstyle \varphi} \\
+  \ker d_M^0 & \xrightarrow{\ \ \mu\ \ } & A
+  \end{array}$$
+  commutes. At an element $x \in P^0$ the left side is $\theta([\alpha^0(x)])$ and the right side is $\varphi([x])$.
 
   *Step 4: back to $M^0$.* For $x \in P^0$ the value $\alpha^0(x)$ lies in $\ker d_M^0$, so $d_M^0(j(\alpha^0(x))) = 0$. Thus $d_M^0 \circ j \circ \alpha^0 = 0$. Since $d_P^0 = 0$, the composite of $d_P^0$ with the zero map $P^1 \to M^1$ is zero as well, and the square from degree $0$ to degree $1$ commutes.
 
@@ -20,13 +26,14 @@ body: |-
 
   *Where each hypothesis enters.* That $P^1 = 0$ is used in step 1 to define $\pi$ on all of $P^0$, and in step 4. That $\theta$ is onto is used in step 2. The proof does not use that $\theta$ is injective. That $P^0$ is projective is used in step 3 and nowhere else.
 
-  *The printed argument.* Aluffi works in an abelian category and writes $H^0(M) = A$, so $\theta$ does not appear. He first replaces $M^0$ by $\ker d_M^0$, which makes the row below exact, and then lifts $\varphi \circ \pi$ as in step 3. That $\mu$ is onto is part of this exactness, which is left to an exercise. Here the argument is carried out for modules only.
+  *The printed argument.* Aluffi works in an abelian category and writes $H^0(M) = A$, so $\theta$ does not appear. He first replaces $M^0$ by $\ker d_M^0$, which makes the row below exact, and then lifts $\varphi \circ \pi$ as in step 3. That $\mu$ is onto is part of this exactness, which is left to an exercise. Here the argument is carried out for modules, with elements. [[mod.resolution.start-abelian.proof]] gives it in an abelian category.
 source:
   path: library/sources/A.p650-653.lemma-6-3.json
   part: start.proof
 references:
 - A.p650-653.lemma-6-3.proof
 - A.xIX.3.1
+- mod.resolution.start-abelian.proof
 requires:
 - atom: mod.resolution.projective
   capability: apply
@@ -62,11 +69,12 @@ steps:
   - lift
 lean:
   path: lean/Arche/Lessons/Modules/ResolutionStart.lean
-  declaration: Arche.Lessons.Modules.ResolutionStart.start
+  declaration: Arche.Lessons.Modules.ResolutionStart.start_projective
   scope: >-
     The full statement, for any ring and any modules, each in its own universe.
     Step 1 is cycles, π and augmentation with their evaluation lemmas. Step 2 is augmentation_surjective, which
     takes a class and then a representative. Steps 3, 4 and 5 are in the proof of start, in this order.
     Projectivity enters as the lifting condition of the definition atom, for test modules in the larger of the
-    universes of M⁰ and A. The lemma lift_between applies it in step 3 to a map between modules of different sizes.
-    The abelian-category form of the book is not certified.
+    universes of R and P⁰. start_projective passes by projective_resize to test modules in the larger of the universes
+    of M⁰ and A, and then applies start. The lemma lift_between uses this in step 3 for a map between modules of
+    different sizes. The form in an abelian category has its own statement, proof and certificate.

@@ -33,6 +33,7 @@ import Arche.Lessons.Category.PullbackForms
 import Arche.Lessons.Category.QuotientSchemes
 import Arche.Lessons.Category.Receipts
 import Arche.Lessons.Category.Recursion
+import Arche.Lessons.Category.ResolutionStart
 import Arche.Lessons.Category.Retractions
 import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Category.ArrowLaws

@@ -3,7 +3,7 @@ kind: statement
 cluster: pgroups
 status: draft
 body: |-
-  Let $A$ be an alphabet with $q \ge 2$ letters and $C \subseteq A^n$ a block code. Words travel through the $q$-ary symmetric channel with error probability $p$, where $0 < p < 1$. Let $w \in A^n$ be the word that arrives.
+  **Theorem (the nearest codeword and the most likely one).** Let $A$ be an alphabet with $q \ge 2$ letters and $C \subseteq A^n$ a block code. Words travel through the $q$-ary symmetric channel with error probability $p$, where $0 < p < 1$. Let $w \in A^n$ be the word that arrives.
 
   1. For every codeword $c$,
   $$P(w \mid c) = (1 - p)^{\,n - d(c, w)} \left( \frac{p}{q - 1} \right)^{d(c, w)} .$$
@@ -27,6 +27,6 @@ requires:
   capability: read
   reason: Parts 2 and 3 speak of nearest codewords.
 annotations:
-  origin:
+  provenance:
   - 'Archē, #401. Closes a gap named in the index of Roman, Group Theory 2.1.0, physical PDF pages 87
     and 88.'

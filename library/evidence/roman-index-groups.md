@@ -102,3 +102,26 @@ name the sources that were read for each. They prove none of them.
 * [The questions and what is known](../atoms/free/grp.free.burnside-problem.yaml), and [the free Burnside group](../atoms/free/grp.free.free-burnside-group.yaml)
 * [Exponents 2, 3, 4 and 6](../atoms/free/grp.free.burnside-small-exponents.yaml), [odd exponents](../atoms/free/grp.free.burnside-odd-exponents.yaml) and [even exponents](../atoms/free/grp.free.burnside-even-exponents.yaml)
 * [Golod's infinite p-groups](../atoms/free/grp.free.golod-infinite-p-groups.yaml)
+
+## Lean
+
+Every proof, solution and witness named above has a Lean certificate. Its
+scope is recorded in the atom.
+
+* Cancellation: [InfiniteCyclicCancellation](../../lean/Arche/Lessons/Products/InfiniteCyclicCancellation.lean)
+* Orders and key agreement: [SeveralCommutingOrders](../../lean/Arche/Lessons/Foundations/SeveralCommutingOrders.lean), [DiffieHellman](../../lean/Arche/Lessons/Foundations/DiffieHellman.lean)
+* Permutations: [AlternatingTransitivity](../../lean/Arche/Lessons/Permutations/AlternatingTransitivity.lean), [FinitaryInSymmetric](../../lean/Arche/Lessons/Permutations/FinitaryInSymmetric.lean)
+* Normality: [PrimeIndexTwoSided](../../lean/Arche/Lessons/Cosets/PrimeIndexTwoSided.lean), [FiniteIndexIntersection](../../lean/Arche/Lessons/Cosets/FiniteIndexIntersection.lean)
+* Actions: [PGroupCongruence](../../lean/Arche/Lessons/Actions/PGroupCongruence.lean), [FrattiniFiniteNormal](../../lean/Arche/Lessons/Sylow/FrattiniFiniteNormal.lean)
+* Codes and conics: [NearestCodeword](../../lean/Arche/Lessons/PGroups/NearestCodeword.lean), [ChordProduct](../../lean/Arche/Lessons/Zoo/ChordProduct.lean)
+
+Not certified: the definitions, the explanations, every statement about
+security, and the examples `grp.pgroups.eg-two-errors-right-and-wrong` and
+`grp.zoo.eg-chord-product-3-4-5`. Pascal's theorem and all results on the
+Burnside problem are quoted.
+
+## Open
+
+Codex was at its usage limit, so Claude agents wrote, certified and checked
+these atoms, with a different agent for each task. A review by an agent the
+coordinator did not brief, and owner acceptance, are still open.

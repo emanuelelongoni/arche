@@ -3,7 +3,7 @@ kind: statement
 cluster: pgroups
 status: draft
 body: |-
-  Let $C \subseteq A^n$ be a block code with minimum distance **exactly** $3$. A codeword $c$ is sent and $w$ arrives.
+  **Theorem (correct one error or detect two).** Let $C \subseteq A^n$ be a block code with minimum distance **exactly** $3$. A codeword $c$ is sent and $w$ arrives.
 
   1. *Correct one.* If at most one error occurred, then $c$ is the only nearest codeword to $w$. So nearest-codeword decoding returns $c$.
   2. *Detect two.* If one or two errors occurred, then $w$ is not a codeword. So a receiver who only asks whether $w \in C$ notices that something went wrong.
@@ -30,6 +30,6 @@ relations:
     Part 3 gives such a pair of errors in every code of minimum distance 3 and for every rule that corrects
     single errors.
 annotations:
-  origin:
+  provenance:
   - 'Archē, #401. Closes a gap named in the index of Roman, Group Theory 2.1.0, physical PDF pages 87
     and 88.'

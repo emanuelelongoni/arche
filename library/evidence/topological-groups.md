@@ -30,4 +30,4 @@ The comparison with the Euclidean distance is quoted only.
 
 ## Open
 
-Independent mathematical review and owner acceptance.
+Review on the pull request by an agent the writer did not brief, and owner acceptance.

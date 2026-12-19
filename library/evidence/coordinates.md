@@ -37,7 +37,7 @@ M029. All are partial readings. Counts and exercise ownership are unchanged.
 | Unit and demand | Physical / printed | Reading |
 | --- | --- | --- |
 | [L.p013-016/indices/family](../sources/L.p013-016.labels.json) | 15 / 2 | Chapter 0, indexed families. Values may repeat. |
-| [L.p049-052/settings/subtract](../sources/L.p049-052.settings.json) | 49–50 / 37–38, 67 / 55, 71 / 59, 73 / 61 | Linear combinations, essential sameness, span, 1.57 and 1.67(1–2). The proof here compares settings directly. No claims about minimal spanning sets or a full formal quotient by Roman's rewrites. |
+| [L.p049-052/settings/subtract](../sources/L.p049-052.settings.json) | 49–50 / 37–38, 67 / 55, 71 / 59, 73 / 61 | Linear combinations, essential sameness, span, 1.57 and 1.67(1–2). The proof here compares settings directly. No claims about a full formal quotient by Roman's rewrites. Clauses 3 and 4 of 1.67 are in [a later section](#recognising-a-basis-from-either-side). |
 | [M029/L.p073-076/desks/read](../sources/L.p073-076.desks.json) | 74 / 62 | 1.69(1) supplies the usual directions in the plane. The mixer, spare slider, return and rational data are Archē’s. |
 | [L.p073-076/tracks/position](../sources/L.p073-076.pulses.json) | 74 / 62 | 1.69(3), with rational entries, starting at index zero. We supply the position argument in the full space of sequences. |
 | [L.p073-076/existence/maximal](../sources/L.p073-076.existence.json) | 73–75 / 61–63, 447 / 447, 453 / 453 | 1.66, 1.71 and Appendix B. Keep chains nonempty. Use the strong set-family form of the principle cited in B.8. No proof of the equivalence with choice or claim of necessity for a particular calculation. |

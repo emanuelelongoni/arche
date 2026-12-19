@@ -1,3 +1,4 @@
+import Arche.Lessons.Permutations.FinitaryAlternating
 import Mathlib.Algebra.GroupWithZero.Units.Fintype
 import Mathlib.GroupTheory.Index
 import Mathlib.GroupTheory.Perm.Sign
@@ -182,6 +183,35 @@ theorem mem_evenFinitary {X : Type u} [DecidableEq X] {σ : Perm X} : σ ∈ eve
   · rintro ⟨l, swaps, even, rfl⟩
     obtain ⟨m, e⟩ := finSign_list l swaps
     exact ⟨⟨l.prod, m⟩, e.trans even.neg_one_pow, rfl⟩
+
+/-- The group defined by the sign is the union of the finite alternating groups used for the
+simplicity of `FAlt(X)`. -/
+theorem evenFinitary_eq_finitaryAlt (X : Type u) [DecidableEq X] :
+    evenFinitary X = FinitaryAlternating.finitaryAlt X := by
+  obtain rfl : ‹DecidableEq X› = fun a b => Classical.propDecidable (a = b) :=
+    Subsingleton.elim _ _
+  let _ : DecidableEq X := fun a b => Classical.propDecidable (a = b)
+  ext σ
+  rw [FinitaryAlternating.mem_finitaryAlt]
+  constructor
+  · rintro ⟨⟨σ, hσ⟩, even, rfl⟩
+    have h : moved σ ⊆ supp hσ := (coe_supp hσ).ge
+    refine ⟨supp hσ, σ.subtypePerm (p := (· ∈ supp hσ)) (stable h), ?_, ?_⟩
+    · exact mem_alternatingGroup.mpr ((finSign_eq ⟨σ, hσ⟩ h).symm.trans even)
+    · exact ofSubtype_subtypePerm (stable h) fun x hx => h hx
+  · rintro ⟨s, g, hg, rfl⟩
+    have h : moved (ofSubtype g) ⊆ s := fun x hx => by
+      by_contra outside
+      exact hx (ofSubtype_apply_of_not_mem g outside)
+    have m : ofSubtype g ∈ finitary X := s.finite_toSet.subset h
+    refine ⟨⟨_, m⟩, ?_, rfl⟩
+    refine (finSign_eq ⟨_, m⟩ h).trans ?_
+    have e : (ofSubtype g).subtypePerm (p := (· ∈ s)) (stable h) = g := by
+      ext x
+      simp
+    unfold signOn
+    rw [e]
+    exact mem_alternatingGroup.mp hg
 
 /-- Step 1: the points moved by `gσg⁻¹` are the images of the points moved by `σ`. -/
 theorem moved_conj {X : Type u} (g σ : Perm X) : moved (g * σ * g⁻¹) = g '' moved σ := by

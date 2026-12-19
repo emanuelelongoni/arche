@@ -1,0 +1,1735 @@
+{
+  "edition": "RG",
+  "chapter": "13",
+  "expected": {
+    "results": [
+      "13.1",
+      "13.2",
+      "13.3",
+      "13.4",
+      "13.5",
+      "13.6",
+      "13.10",
+      "13.12",
+      "13.14",
+      "13.17",
+      "13.19",
+      "13.23"
+    ],
+    "examples": [
+      "13.7",
+      "13.8",
+      "13.9",
+      "13.11",
+      "13.13",
+      "13.15",
+      "13.16",
+      "13.18",
+      "13.24"
+    ],
+    "exercises": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": [],
+      "6": [],
+      "7": [],
+      "8": [],
+      "9": [],
+      "10": [],
+      "11": [],
+      "12": [],
+      "13": [],
+      "14": [],
+      "15": [],
+      "16": [],
+      "17": [],
+      "18": [],
+      "19": [],
+      "20": [],
+      "21": [],
+      "22": [],
+      "23": [],
+      "24": [],
+      "25": []
+    },
+    "answers": [
+      "1",
+      "3",
+      "5",
+      "7",
+      "9",
+      "11",
+      "13",
+      "15",
+      "17",
+      "19",
+      "21",
+      "23",
+      "25"
+    ]
+  },
+  "entries": [
+    {
+      "id": "RG.n13.sylow-subgroup",
+      "kind": "definition",
+      "pdf": [
+        237,
+        237
+      ],
+      "about": "A Sylow $p$-subgroup as a maximal $p$-subgroup, the set $\\operatorname{Syl}_p(G)$ and its size $n_p(G)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.sylow-subgroup"
+      ]
+    },
+    {
+      "id": "RG.n13.contained-in-a-sylow",
+      "kind": "argument",
+      "pdf": [
+        237,
+        237
+      ],
+      "about": "Every $p$-subgroup of a finite group lies in a Sylow $p$-subgroup, so Sylow $p$-subgroups exist.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.first-facts"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n13.conjugates-are-sylow",
+      "kind": "argument",
+      "pdf": [
+        237,
+        237
+      ],
+      "about": "Every conjugate of a Sylow $p$-subgroup is a Sylow $p$-subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.first-facts"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.first-facts.proof-largest-in-a-finite-family"
+        ]
+      }
+    },
+    {
+      "id": "RG.n13.full-order-is-sylow",
+      "kind": "argument",
+      "pdf": [
+        238,
+        238
+      ],
+      "about": "If $p^n$ is the largest power of $p$ dividing $|G|$, every subgroup of order $p^n$ is a Sylow $p$-subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.first-facts"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t13.1",
+      "kind": "result",
+      "pdf": [
+        238,
+        238
+      ],
+      "about": "If $N$ is a normal $p$-subgroup and $T$ a $p$-subgroup, then $NT$ is a $p$-subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.product-with-normal-p-subgroup"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.product-with-normal-p-subgroup.proof-product-formula"
+        ]
+      }
+    },
+    {
+      "id": "RG.t13.2.1",
+      "kind": "result",
+      "pdf": [
+        238,
+        238
+      ],
+      "about": "A normal Sylow $p$-subgroup contains every $p$-subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.normal-iff-unique"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.normal-iff-unique.proof-absorb-into-the-normal-one"
+        ]
+      }
+    },
+    {
+      "id": "RG.t13.2.2",
+      "kind": "result",
+      "pdf": [
+        238,
+        238
+      ],
+      "about": "A normal Sylow $p$-subgroup is the only Sylow $p$-subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.normal-iff-unique"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "Left to the reader in the print."
+    },
+    {
+      "id": "RG.t13.2.3",
+      "kind": "result",
+      "pdf": [
+        238,
+        238
+      ],
+      "about": "A normal Sylow $p$-subgroup contains every element of $p$-power order.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.normal-iff-unique"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.normal-iff-unique.proof-absorb-into-the-normal-one"
+        ]
+      }
+    },
+    {
+      "id": "RG.t13.2.4",
+      "kind": "result",
+      "pdf": [
+        238,
+        238
+      ],
+      "about": "If $N$ is a normal Sylow $p$-subgroup, $p$ does not divide $[G:N]$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.normal-sylow-index"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.normal-sylow-index.proof-p-element-from-the-quotient"
+        ]
+      }
+    },
+    {
+      "id": "RG.t13.2.5",
+      "kind": "result",
+      "pdf": [
+        238,
+        238
+      ],
+      "about": "The order of a normal Sylow $p$-subgroup is the largest power of $p$ dividing $|G|$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.normal-sylow-index"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.normal-sylow-index.proof-p-element-from-the-quotient"
+        ]
+      }
+    },
+    {
+      "id": "RG.t13.3.1",
+      "kind": "result",
+      "pdf": [
+        238,
+        238
+      ],
+      "about": "The elements of $p$-power order that normalise a Sylow $p$-subgroup $S$ are the elements of $S$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.normaliser-p-elements"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.normaliser-p-elements.proof-absorb-then-cauchy"
+        ],
+        "note": "Both work inside $N_G(S)$, where $S$ is normal"
+      }
+    },
+    {
+      "id": "RG.t13.3.2",
+      "kind": "result",
+      "pdf": [
+        238,
+        238
+      ],
+      "about": "For a Sylow $p$-subgroup $S$, $p$ does not divide $[N_G(S):S]$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.normaliser-p-elements"
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "grp.sylow.normaliser-p-elements.proof-absorb-then-cauchy"
+        ],
+        "note": "The print applies Theorem 13.2(4) in the normaliser and lifts an element of order $p$. Ours lifts a subgroup of order $p$ to a larger $p$-subgroup"
+      }
+    },
+    {
+      "id": "RG.t13.3.3",
+      "kind": "result",
+      "pdf": [
+        238,
+        238
+      ],
+      "about": "$n_p(G) = 1$ exactly when a Sylow $p$-subgroup is normal.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.normal-iff-unique"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.normal-iff-unique.proof-absorb-into-the-normal-one"
+        ]
+      }
+    },
+    {
+      "id": "RG.t13.4",
+      "kind": "result",
+      "pdf": [
+        239,
+        239
+      ],
+      "about": "The Sylow $p$-subgroups of a finite group form one conjugacy class of subgroups.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.conjugacy",
+        "grp.sylow.first-facts",
+        "grp.sylow.sylow-theorems"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.conjugacy.proof-fixed-point-among-conjugates"
+        ],
+        "note": "The argument is printed before the theorem. Both count the conjugates fixed by a second Sylow subgroup modulo $p$"
+      }
+    },
+    {
+      "id": "RG.t13.5.1",
+      "kind": "result",
+      "pdf": [
+        239,
+        240
+      ],
+      "about": "$n_p \\equiv 1 \\pmod p$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.counting"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.counting.proof-orbit-stabiliser-on-sylows",
+          "grp.sylow.conjugacy.proof-fixed-point-among-conjugates"
+        ]
+      }
+    },
+    {
+      "id": "RG.t13.5.2",
+      "kind": "result",
+      "pdf": [
+        239,
+        240
+      ],
+      "about": "$n_p = [G : N_G(S)]$ for every Sylow $p$-subgroup $S$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.counting"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.counting.proof-orbit-stabiliser-on-sylows"
+        ]
+      }
+    },
+    {
+      "id": "RG.t13.5.3",
+      "kind": "result",
+      "pdf": [
+        240,
+        240
+      ],
+      "about": "The order of a Sylow $p$-subgroup is the largest power of $p$ dividing $|G|$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.maximal-has-full-order"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.maximal-has-full-order.proof-index-factorisation"
+        ]
+      }
+    },
+    {
+      "id": "RG.n13.self-normalising",
+      "kind": "definition",
+      "pdf": [
+        240,
+        240
+      ],
+      "about": "A subgroup equal to its own normaliser.",
+      "status": "partial",
+      "atoms": [
+        "grp.sylow.self-normalising-sylow",
+        "grp.sylow.normaliser-self-normalising",
+        "grp.actions.number-of-conjugates"
+      ],
+      "gap": "The term is used, and its meaning can be read off, in statements about Sylow subgroups and about the number of conjugates. No atom defines it for a general subgroup."
+    },
+    {
+      "id": "RG.t13.6.1",
+      "kind": "result",
+      "pdf": [
+        240,
+        240
+      ],
+      "about": "The Sylow $p$-subgroups are exactly the subgroups whose order is the largest power of $p$ dividing $|G|$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.sylow-theorems",
+        "grp.sylow.maximal-has-full-order"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t13.6.2",
+      "kind": "result",
+      "pdf": [
+        240,
+        240
+      ],
+      "about": "$\\operatorname{Syl}_p(G)$ is one conjugacy class of subgroups.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.sylow-theorems",
+        "grp.sylow.conjugacy"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t13.6.3",
+      "kind": "result",
+      "pdf": [
+        240,
+        240
+      ],
+      "about": "$n_p \\equiv 1 \\pmod p$, and $n_p = [G : N_G(S)]$ divides $|G|$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.sylow-theorems",
+        "grp.sylow.counting"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t13.6.4",
+      "kind": "result",
+      "pdf": [
+        240,
+        240
+      ],
+      "about": "A Sylow $p$-subgroup is normal exactly when $n_p = 1$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.sylow-theorems",
+        "grp.sylow.normal-iff-unique"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t13.6.5",
+      "kind": "result",
+      "pdf": [
+        240,
+        240
+      ],
+      "about": "A Sylow $p$-subgroup $S$ is its own normaliser exactly when $n_p = [G:S]$, and then all of them are.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.self-normalising-sylow"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.self-normalising-sylow.proof-count-the-conjugates"
+        ],
+        "note": "For the last claim the print conjugates normalisers. Ours reads it off the number and mentions that route"
+      }
+    },
+    {
+      "id": "RG.n13.toolkit",
+      "kind": "argument",
+      "pdf": [
+        241,
+        241
+      ],
+      "about": "Four sources of normal subgroups: kernels of actions, unique Sylow subgroups, index the smallest prime, and nontrivial cores.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.normal-subgroup-toolkit"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n13.p-condition",
+      "kind": "definition",
+      "pdf": [
+        241,
+        241
+      ],
+      "about": "The condition that no number $1 + kp$ with $k > 0$ divides the part of $|G|$ prime to $p$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.arithmetic-condition"
+      ],
+      "note": "We say that the order is forced at $p$."
+    },
+    {
+      "id": "RG.n13.p-condition-normal",
+      "kind": "argument",
+      "pdf": [
+        241,
+        241
+      ],
+      "about": "If the order of $G$ is forced at $p$, the Sylow $p$-subgroup is unique and normal.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.forced-means-normal"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.forced-means-normal.proof-narrow-the-count"
+        ]
+      }
+    },
+    {
+      "id": "RG.e13.7",
+      "kind": "example",
+      "pdf": [
+        241,
+        241
+      ],
+      "about": "Every group of order 9982 has a unique subgroup of order 7.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.eg-order-9982"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.eg-order-9982"
+        ]
+      }
+    },
+    {
+      "id": "RG.e13.8",
+      "kind": "example",
+      "pdf": [
+        241,
+        242
+      ],
+      "about": "If $|G| = p^n m$ with $m < p$, the Sylow $p$-subgroup is unique and normal.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.index-below-p"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.index-below-p.proof-narrow-the-count"
+        ]
+      }
+    },
+    {
+      "id": "RG.n13.unforced-orders",
+      "kind": "argument",
+      "pdf": [
+        242,
+        242
+      ],
+      "about": "Up to 10000, leaving out prime powers, 569 orders are forced at no prime.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.eg-unforced-orders"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.eg-unforced-orders"
+        ],
+        "note": "Both are computer counts"
+      }
+    },
+    {
+      "id": "RG.n13.elements-of-prime-order",
+      "kind": "argument",
+      "pdf": [
+        242,
+        242
+      ],
+      "about": "If $p$ divides $|G|$ exactly once, $G$ has $n_p(p-1)$ elements of order $p$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.elements-of-order-p"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.elements-of-order-p.proof-partition-by-generated-subgroup"
+        ]
+      }
+    },
+    {
+      "id": "RG.e13.9",
+      "kind": "example",
+      "pdf": [
+        242,
+        242
+      ],
+      "about": "In a group of order 30 the Sylow 3-subgroup or the Sylow 5-subgroup is normal, by counting elements.",
+      "status": "stronger",
+      "atoms": [
+        "grp.sylow.order-30"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.order-30.proof-count-then-cyclic-15"
+        ],
+        "note": "This is the first step of our proof"
+      },
+      "note": "Our theorem says that both are normal."
+    },
+    {
+      "id": "RG.n13.mersenne-primes",
+      "kind": "definition",
+      "pdf": [
+        242,
+        242
+      ],
+      "about": "Mersenne primes: the primes of the form $2^n - 1$. The exponent is then prime.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.mersenne-order"
+      ],
+      "print": {
+        "fault": "false",
+        "note": "The text says that $2^n - 1$ is prime exactly when $n$ is prime. Only one direction holds: $2^{11} - 1 = 2047 = 23 \\cdot 89$.",
+        "corrected": [
+          "grp.sylow.mersenne-order"
+        ]
+      }
+    },
+    {
+      "id": "RG.t13.10",
+      "kind": "result",
+      "pdf": [
+        242,
+        242
+      ],
+      "about": "If $q = 2^p - 1$ is prime, a group of order $2^p q$ has a normal Sylow 2-subgroup or a normal Sylow $q$-subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.mersenne-order",
+        "x.grp.sylow.counting-elements.08"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.mersenne-order.proof-count-elements"
+        ],
+        "note": "The argument is printed before the theorem"
+      },
+      "print": {
+        "fault": "incomplete",
+        "note": "The theorem asks only that $p$ is prime. The argument needs $2^p - 1$ to be prime, which does not follow.",
+        "corrected": [
+          "grp.sylow.mersenne-order"
+        ]
+      }
+    },
+    {
+      "id": "RG.e13.11.normal-sylow",
+      "kind": "example",
+      "pdf": [
+        242,
+        242
+      ],
+      "about": "A group of order 12 has a normal Sylow 2-subgroup or a normal Sylow 3-subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.order-12",
+        "grp.classification.normal-sylow-subgroups-of-order-twelve-by-counting",
+        "grp.classification.order-12-normal-sylow"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.mersenne-order.proof-count-elements"
+        ],
+        "note": "The case $p = 2$ of Theorem 13.10"
+      }
+    },
+    {
+      "id": "RG.e13.11.a4",
+      "kind": "example",
+      "pdf": [
+        242,
+        243
+      ],
+      "about": "A group of order 12 without a normal Sylow 3-subgroup is isomorphic to $A_4$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.order-12",
+        "grp.classification.order-12-normal-sylow"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.order-12.proof-act-on-four-sylows",
+          "grp.classification.order-12-normal-sylow.proof-act-on-sylow-3-subgroups"
+        ]
+      }
+    },
+    {
+      "id": "RG.t13.12",
+      "kind": "result",
+      "pdf": [
+        243,
+        243
+      ],
+      "about": "If $|G| = pq^k$ with primes $p < q$, the Sylow $q$-subgroup is normal.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.order-p-times-q-power"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.order-p-times-q-power.proof-smallest-prime-index"
+        ]
+      }
+    },
+    {
+      "id": "RG.e13.13",
+      "kind": "example",
+      "pdf": [
+        243,
+        243
+      ],
+      "about": "In a group of order 75 the Sylow 5-subgroup is normal.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.eg-order-75"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.eg-order-75"
+        ]
+      }
+    },
+    {
+      "id": "RG.n13.order-pq",
+      "kind": "argument",
+      "pdf": [
+        243,
+        243
+      ],
+      "about": "A group of order $pq$, $p < q$, is the product of its Sylow subgroups with the larger one normal. It is cyclic exactly when $n_p = 1$, and otherwise $p$ divides $q - 1$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.order-pq-structure"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.order-pq-structure.proof-sylow-counts",
+          "grp.sylow.order-pq-structure.proof-smallest-prime-index"
+        ],
+        "note": "The print gets the normal subgroup from the smallest prime index, as the second atom does, and the rest from the counting conditions, as the first does"
+      }
+    },
+    {
+      "id": "RG.t13.14",
+      "kind": "result",
+      "pdf": [
+        243,
+        243
+      ],
+      "about": "If $p < q$ are primes and $p$ does not divide $q - 1$, every group of order $pq$ is cyclic.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.order-pq-structure",
+        "grp.sylow.order-pq"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.order-pq-structure.proof-sylow-counts"
+        ],
+        "note": "The argument is printed before the theorem"
+      }
+    },
+    {
+      "id": "RG.e13.15",
+      "kind": "example",
+      "pdf": [
+        244,
+        244
+      ],
+      "about": "Every group of order 85 is cyclic.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.eg-order-85"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.eg-order-85"
+        ]
+      }
+    },
+    {
+      "id": "RG.e13.16",
+      "kind": "example",
+      "pdf": [
+        244,
+        244
+      ],
+      "about": "A group of order 30 has a cyclic normal subgroup of order 15, and its Sylow 3- and 5-subgroups are normal.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.order-30"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.order-30.proof-count-then-cyclic-15"
+        ]
+      }
+    },
+    {
+      "id": "RG.n13.order-pq-relation",
+      "kind": "argument",
+      "pdf": [
+        244,
+        244
+      ],
+      "about": "In a group of order $pq$ a generator $b$ of order $p$ acts on the normal subgroup $\\langle a \\rangle$ of order $q$ by $bab^{-1} = a^t$ with $t^p \\equiv 1 \\pmod q$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.order-pq-relation",
+        "grp.classification.twist-congruence"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "The print names the two generators the other way round here."
+    },
+    {
+      "id": "RG.t13.17.1",
+      "kind": "result",
+      "pdf": [
+        244,
+        244
+      ],
+      "about": "For $t = 1$ the relations define the cyclic group of order $pq$, generated by $ab$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.order-pq-presentation",
+        "grp.sylow.order-pq"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t13.17.2",
+      "kind": "result",
+      "pdf": [
+        244,
+        244
+      ],
+      "about": "For all $t \\not\\equiv 1$ with $t^p \\equiv 1 \\pmod q$ the relations define the same nonabelian group of order $pq$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.order-pq-presentation",
+        "grp.classification.pq-nontrivial-twists-give-isomorphic-groups",
+        "grp.sylow.order-pq"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "Repeated from Theorem 6.36."
+    },
+    {
+      "id": "RG.e13.18",
+      "kind": "example",
+      "pdf": [
+        244,
+        245
+      ],
+      "about": "A group of order 21 is cyclic or the one nonabelian group, with $bab^{-1} = a^2$ or equivalently $bab^{-1} = a^4$.",
+      "status": "exact",
+      "atoms": [
+        "grp.classification.eg-order-21",
+        "grp.sylow.eg-affine-maps",
+        "grp.zoo.c7-c3",
+        "x.grp.sylow.order-pq.08"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.classification.eg-order-21"
+        ]
+      }
+    },
+    {
+      "id": "RG.t13.19.1",
+      "kind": "result",
+      "pdf": [
+        245,
+        245
+      ],
+      "about": "If $p < q$ are primes and $p$ does not divide $q - 1$, a group of order $pq$ is cyclic.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.order-pq"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t13.19.2",
+      "kind": "result",
+      "pdf": [
+        245,
+        245
+      ],
+      "about": "If $p$ divides $q - 1$, a group of order $pq$ is cyclic or the one nonabelian group with $bab^{-1} = a^t$, $t \\not\\equiv 1$, $t^p \\equiv 1 \\pmod q$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.order-pq",
+        "grp.sylow.order-pq-presentation"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "fault": "misprint",
+        "note": "The hypothesis gives $a$ order $p$ and $b$ order $q$. The relations in (b) use them with the orders exchanged.",
+        "corrected": [
+          "grp.sylow.order-pq"
+        ]
+      }
+    },
+    {
+      "id": "RG.n13.affine-permutations",
+      "kind": "argument",
+      "pdf": [
+        245,
+        246
+      ],
+      "about": "On $\\mathbb{Z}/q$ the cycle $x \\mapsto x + 1$ and the map $x \\mapsto tx$ have orders $q$ and $p$ and satisfy $bab^{-1} = a^t$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.affine-group-of-order-pq",
+        "grp.classification.eg-affine-model"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.affine-group-of-order-pq.proof-compose-and-count"
+        ],
+        "note": "The print also derives the formula for $b$ from the relation. Ours starts from the maps"
+      }
+    },
+    {
+      "id": "RG.t13.23.unique",
+      "kind": "result",
+      "pdf": [
+        246,
+        246
+      ],
+      "about": "The relations with $t \\not\\equiv 1$, $t^p \\equiv 1 \\pmod q$ define one nonabelian group of order $pq$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.order-pq-presentation",
+        "grp.sylow.order-pq"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "fault": "incomplete",
+        "note": "The hypothesis that $p$ divides $q - 1$ is missing. Without it there is no such $t$ and no nonabelian group of order $pq$.",
+        "corrected": [
+          "grp.sylow.order-pq"
+        ]
+      }
+    },
+    {
+      "id": "RG.t13.23.permutations",
+      "kind": "result",
+      "pdf": [
+        246,
+        246
+      ],
+      "about": "That group is isomorphic to the group of permutations of $\\mathbb{Z}/q$ generated by $x \\mapsto x + 1$ and $x \\mapsto tx$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.affine-group-of-order-pq",
+        "grp.sylow.order-pq",
+        "grp.sylow.nonabelian-order-pq-is-affine"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.affine-group-of-order-pq.proof-compose-and-count"
+        ],
+        "note": "The argument is printed before the theorem"
+      }
+    },
+    {
+      "id": "RG.e13.24",
+      "kind": "example",
+      "pdf": [
+        246,
+        247
+      ],
+      "about": "The nonabelian group of order 21 inside $S_7$, generated by $(0\\,1\\,2\\,3\\,4\\,5\\,6)$ and $(1\\,2\\,4)(3\\,6\\,5)$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.classification.orders-2p-pq-and-p-squared.06",
+        "grp.sylow.eg-affine-maps"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "x.grp.classification.orders-2p-pq-and-p-squared.06.solution",
+          "grp.sylow.eg-affine-maps"
+        ]
+      }
+    },
+    {
+      "id": "RG.n13.order-8",
+      "kind": "argument",
+      "pdf": [
+        247,
+        248
+      ],
+      "about": "The five groups of order 8, found by the largest order of an element.",
+      "status": "exact",
+      "atoms": [
+        "grp.classification.order-8",
+        "grp.classification.dihedral-or-quaternion-from-index-two-relations",
+        "grp.classification.nonabelian-order-8"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.classification.order-8.proof-largest-element-order"
+        ]
+      },
+      "print": {
+        "fault": "misprint",
+        "note": "The text refers to Theorem 8.3 for the normality of a subgroup of index 2, which is Theorem 8.30, and to Example 7.13 for the dihedral relations, which is Example 6.13."
+      }
+    },
+    {
+      "id": "RG.n13.order-9",
+      "kind": "argument",
+      "pdf": [
+        249,
+        249
+      ],
+      "about": "The groups of order 9 are $C_9$ and $C_3 \\times C_3$.",
+      "status": "exact",
+      "atoms": [
+        "grp.classification.eg-order-9",
+        "grp.pgroups.order-p-squared"
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "grp.classification.eg-order-9"
+        ],
+        "note": "Both start from the group being abelian. The print then quotes elementary divisors. Ours splits the group by hand"
+      }
+    },
+    {
+      "id": "RG.n13.order-10",
+      "kind": "argument",
+      "pdf": [
+        249,
+        249
+      ],
+      "about": "The groups of order 10 are $C_{10}$ and $D_5$.",
+      "status": "exact",
+      "atoms": [
+        "grp.classification.eg-order-10",
+        "grp.classification.order-2p",
+        "grp.sylow.eg-order-2q-dihedral"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.classification.eg-order-10"
+        ]
+      }
+    },
+    {
+      "id": "RG.n13.order-14",
+      "kind": "argument",
+      "pdf": [
+        249,
+        249
+      ],
+      "about": "The groups of order 14 are $C_{14}$ and $D_7$.",
+      "status": "exact",
+      "atoms": [
+        "grp.classification.eg-order-14",
+        "grp.classification.order-2p",
+        "grp.sylow.eg-order-2q-dihedral"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.classification.eg-order-14"
+        ]
+      }
+    },
+    {
+      "id": "RG.n13.order-15",
+      "kind": "argument",
+      "pdf": [
+        249,
+        249
+      ],
+      "about": "Every group of order 15 is cyclic.",
+      "status": "exact",
+      "atoms": [
+        "grp.classification.eg-order-15",
+        "grp.sylow.order-pq",
+        "grp.sylow.eg-orders-with-one-group"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.classification.eg-order-15"
+        ]
+      }
+    },
+    {
+      "id": "RG.n13.dicyclic-relations",
+      "kind": "argument",
+      "pdf": [
+        249,
+        249
+      ],
+      "about": "The dicyclic group of order 12 by two sets of relations: generators of orders 6 and 4, or of orders 3 and 4.",
+      "status": "exact",
+      "atoms": [
+        "grp.classification.dic3-two-presentations"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n13.order-12",
+      "kind": "argument",
+      "pdf": [
+        249,
+        251
+      ],
+      "about": "Every group of order 12 is $C_{12}$, $C_6 \\times C_2$, $A_4$, $D_6$ or $\\mathrm{Dic}_3$.",
+      "status": "exact",
+      "atoms": [
+        "grp.classification.order-12",
+        "grp.classification.order-twelve-completeness-of-the-list"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.classification.order-12.proof-normal-sylow-3"
+        ],
+        "note": "The print splits the last case by the action of each generator. Ours chooses the generator that commutes with $a$ first"
+      },
+      "print": {
+        "where": "proof",
+        "fault": "false",
+        "note": "When the Sylow 2-subgroup is not cyclic and the group is abelian, the print still allows $C_{12}$. Only $C_6 \\times C_2$ is possible. The final list is right. The proof also gives $ay$ the order 6 when $y$ inverts $a$. Then $(ay)^2 = e$, so the order is 2. This is not used.",
+        "corrected": [
+          "grp.classification.order-12"
+        ]
+      }
+    },
+    {
+      "id": "RG.x13.1",
+      "kind": "exercise",
+      "pdf": [
+        251,
+        251
+      ],
+      "about": "Let $\\langle a \\rangle$ be normal of order 3 and $x$, $y$ commuting of order 2, where $x$ fixes $a$ and $y$ inverts it. Find a reflection for $\\rho = ax$ and show that the group of order 12 is dihedral.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.classification.order-12-completeness.06"
+      ],
+      "answer": {
+        "pdf": [
+          293,
+          294
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.classification.order-12-completeness.06.solution"
+        ],
+        "note": "The print takes $xy$ as the reflection and ours takes $y$. Ours lists all six"
+      },
+      "print": {
+        "fault": "misprint",
+        "note": "The reflection is to be sought among the elements $a^i b^j$, but this case has no $b$. The generators are $a$, $x$ and $y$.",
+        "corrected": [
+          "x.grp.classification.order-12-completeness.06"
+        ]
+      }
+    },
+    {
+      "id": "RG.x13.2",
+      "kind": "exercise",
+      "pdf": [
+        251,
+        251
+      ],
+      "about": "The last case for order 12: both $x$ and $y$ invert $a$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.classification.order-12-completeness.05",
+        "grp.classification.eg-three-kernels-one-group"
+      ]
+    },
+    {
+      "id": "RG.x13.3",
+      "kind": "exercise",
+      "pdf": [
+        251,
+        251
+      ],
+      "about": "The five groups of order 12 are pairwise not isomorphic.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.classification.five-groups-of-order-12.05",
+        "grp.classification.order-12-five-distinct",
+        "grp.classification.five-order-twelve-models-are-pairwise-nonisomorphic",
+        "x.grp.classification.five-groups-of-order-12.04"
+      ],
+      "answer": {
+        "pdf": [
+          294,
+          294
+        ],
+        "compare": "different",
+        "atoms": [
+          "grp.classification.order-12-five-distinct.proof-three-questions"
+        ],
+        "note": "Both use elements of order 4 and subgroups of order 6. The print asks first whether the group is cyclic, and its table then cannot separate $C_6 \\times C_2$ from $D_6$. Ours asks first whether it is abelian"
+      },
+      "print": {
+        "where": "answer",
+        "fault": "false",
+        "note": "The printed table gives $C_3 \\times C_2 \\times C_2$ an element of order 4. It has none. With that corrected, its row is the same as that of $D_6$ and the table no longer separates the two. One is abelian and the other is not.",
+        "corrected": [
+          "grp.classification.order-12-five-distinct.proof-three-questions"
+        ]
+      }
+    },
+    {
+      "id": "RG.x13.4",
+      "kind": "exercise",
+      "pdf": [
+        251,
+        251
+      ],
+      "about": "A normal $p$-subgroup of a finite group lies in every Sylow $p$-subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.p-core"
+      ]
+    },
+    {
+      "id": "RG.x13.5",
+      "kind": "exercise",
+      "pdf": [
+        251,
+        251
+      ],
+      "about": "If $|G| = pqr$ with primes $p < q < r$ and $n_q$ or $n_r$ is 1, then $G$ has a normal subgroup of order $qr$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.sylow.counting-elements.06",
+        "grp.sylow.order-pqr"
+      ],
+      "answer": {
+        "pdf": [
+          294,
+          294
+        ],
+        "compare": "different",
+        "atoms": [
+          "x.grp.sylow.counting-elements.06.solution"
+        ],
+        "note": "The print multiplies two Sylow subgroups and uses that $p$ is the smallest prime. Ours lifts a normal subgroup of a quotient"
+      }
+    },
+    {
+      "id": "RG.x13.6",
+      "kind": "exercise",
+      "pdf": [
+        251,
+        251
+      ],
+      "about": "Find all groups of order 6.",
+      "status": "exact",
+      "atoms": [
+        "grp.classification.order-6",
+        "x.grp.classification.orders-up-to-7.08"
+      ],
+      "note": "The first of our proofs goes by the largest order of an element, as the printed hint suggests."
+    },
+    {
+      "id": "RG.x13.7",
+      "kind": "exercise",
+      "pdf": [
+        251,
+        251
+      ],
+      "about": "Find the Sylow subgroups of $S_3$, with $n_2$ and $n_3$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.eg-s3-and-a4"
+      ],
+      "answer": {
+        "pdf": [
+          294,
+          294
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.eg-s3-and-a4"
+        ]
+      }
+    },
+    {
+      "id": "RG.x13.8",
+      "kind": "exercise",
+      "pdf": [
+        251,
+        251
+      ],
+      "about": "Find the Sylow subgroups of $A_4$, with $n_2$ and $n_3$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.eg-s3-and-a4"
+      ]
+    },
+    {
+      "id": "RG.x13.9",
+      "kind": "exercise",
+      "pdf": [
+        251,
+        251
+      ],
+      "about": "A subgroup of index 4 in $A_5$ would be cyclic. Is there one?",
+      "status": "exact",
+      "atoms": [
+        "x.grp.sylow.order-pq.05"
+      ],
+      "answer": {
+        "pdf": [
+          294,
+          294
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.sylow.order-pq.05.solution"
+        ],
+        "note": "Ours has a second argument from the simplicity of $A_5$"
+      }
+    },
+    {
+      "id": "RG.x13.10",
+      "kind": "exercise",
+      "pdf": [
+        251,
+        251
+      ],
+      "about": "No group of order 56 is simple.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.sylow.counting-elements.04",
+        "x.grp.classification.simple-groups-up-to-200.02",
+        "grp.sylow.mersenne-order",
+        "grp.sylow.eg-order-56-both-ways"
+      ]
+    },
+    {
+      "id": "RG.x13.11",
+      "kind": "exercise",
+      "pdf": [
+        251,
+        251
+      ],
+      "about": "If $|G| = p^m(4p+1)$ with $m \\ge 1$, then $n_p$ is 1 or $4p+1$, or $p = 2$ and $n_p = 3$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.sylow.forcing-a-normal-sylow.14"
+      ],
+      "answer": {
+        "pdf": [
+          294,
+          294
+        ],
+        "compare": "different",
+        "atoms": [
+          "x.grp.sylow.forcing-a-normal-sylow.14.solution"
+        ],
+        "note": "The print runs through the possible $k$ in $n_p = 1 + kp$. Ours uses that a divisor and its cofactor are both 1 modulo $p$"
+      }
+    },
+    {
+      "id": "RG.x13.12",
+      "kind": "exercise",
+      "pdf": [
+        251,
+        251
+      ],
+      "about": "No group of order $p^2q$ is simple, for distinct primes $p$ and $q$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.order-p2q",
+        "x.grp.sylow.counting-elements.07",
+        "x.grp.classification.orders-4p-and-p-squared-q.17"
+      ]
+    },
+    {
+      "id": "RG.x13.13",
+      "kind": "exercise",
+      "pdf": [
+        251,
+        251
+      ],
+      "about": "If $|G| = p^k m$ with $p$ prime to $m$ and $p^k$ does not divide $(m-1)!$, then $G$ is not simple.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.prime-power-factorial-test",
+        "x.grp.sylow.no-simple-below-60.06"
+      ],
+      "answer": {
+        "pdf": [
+          294,
+          294
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.prime-power-factorial-test.proof-act-on-cosets"
+        ]
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "For $m = 1$ the claim fails: $p$ does not divide $0!$, and $C_p$ is simple.",
+        "corrected": [
+          "grp.sylow.false-factorial-test-without-m-above-one"
+        ]
+      }
+    },
+    {
+      "id": "RG.x13.14",
+      "kind": "exercise",
+      "pdf": [
+        251,
+        251
+      ],
+      "about": "No group of order 858 is simple.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.sylow.counting-elements.05"
+      ]
+    },
+    {
+      "id": "RG.x13.15",
+      "kind": "exercise",
+      "pdf": [
+        251,
+        251
+      ],
+      "about": "No group of order 324 is simple.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.eg-orders-324-3393-4095"
+      ],
+      "answer": {
+        "pdf": [
+          294,
+          294
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.eg-orders-324-3393-4095"
+        ]
+      }
+    },
+    {
+      "id": "RG.x13.16",
+      "kind": "exercise",
+      "pdf": [
+        252,
+        252
+      ],
+      "about": "No group of order 3393 is simple.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.eg-orders-324-3393-4095"
+      ]
+    },
+    {
+      "id": "RG.x13.17",
+      "kind": "exercise",
+      "pdf": [
+        252,
+        252
+      ],
+      "about": "No group of order 4095 is simple.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.eg-orders-324-3393-4095"
+      ],
+      "answer": {
+        "pdf": [
+          294,
+          294
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.eg-orders-324-3393-4095"
+        ],
+        "note": "Both find a Sylow 13-subgroup normalised by a Sylow 7-subgroup"
+      },
+      "print": {
+        "where": "answer",
+        "fault": "false",
+        "note": "The answer says that 45 divides $[G : N_G(Y_{13})]$ and ends by comparing 45 with 13. What follows is that this index divides 45. As it is 1 modulo 13, it is 1.",
+        "corrected": [
+          "grp.sylow.eg-orders-324-3393-4095"
+        ]
+      }
+    },
+    {
+      "id": "RG.x13.18",
+      "kind": "exercise",
+      "pdf": [
+        252,
+        252
+      ],
+      "about": "Every group of order 561 is abelian.",
+      "status": "stronger",
+      "atoms": [
+        "x.grp.sylow.forcing-a-normal-sylow.13",
+        "grp.sylow.eg-order-561",
+        "x.grp.classification.orders-16-to-31-and-counting.04"
+      ],
+      "note": "Ours says cyclic."
+    },
+    {
+      "id": "RG.x13.19",
+      "kind": "exercise",
+      "pdf": [
+        252,
+        252
+      ],
+      "about": "A group of order 60 with more than one Sylow 5-subgroup is simple.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.order-60-several-sylow-5",
+        "x.grp.sylow.order-60-and-168.02"
+      ],
+      "answer": {
+        "pdf": [
+          294,
+          294
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.order-60-several-sylow-5.proof-orders-of-a-normal-subgroup"
+        ]
+      },
+      "note": "Part (a) of the problem is the same claim, put as its contrapositive."
+    },
+    {
+      "id": "RG.x13.20",
+      "kind": "exercise",
+      "pdf": [
+        252,
+        252
+      ],
+      "about": "For odd $k \\ge 3$ every Sylow subgroup of $D_k$ is cyclic.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.sylow.sylow-in-concrete-groups.05",
+        "grp.sylow.sylow-of-dihedral"
+      ]
+    },
+    {
+      "id": "RG.x13.21",
+      "kind": "exercise",
+      "pdf": [
+        252,
+        252
+      ],
+      "about": "How many Sylow 2-subgroups has $A_5$?",
+      "status": "exact",
+      "atoms": [
+        "x.grp.sylow.conjugacy-and-counting.02",
+        "grp.sylow.eg-a5"
+      ],
+      "answer": {
+        "pdf": [
+          294,
+          295
+        ],
+        "compare": "different",
+        "atoms": [
+          "x.grp.sylow.conjugacy-and-counting.02.solution",
+          "grp.sylow.eg-a5"
+        ],
+        "note": "The print shows by products that a Sylow 2-subgroup moves only four points. Ours writes one down and counts its conjugates"
+      },
+      "print": {
+        "where": "answer",
+        "fault": "misprint",
+        "note": "The product of $(a\\,b)(c\\,d)$ and $(a\\,c)(b\\,e)$ is printed as a 4-cycle. It is the 5-cycle $(a\\,d\\,c\\,b\\,e)$. The argument is not affected."
+      }
+    },
+    {
+      "id": "RG.x13.22",
+      "kind": "exercise",
+      "pdf": [
+        252,
+        252
+      ],
+      "about": "A normal Sylow subgroup of a normal subgroup of $G$ is normal in $G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.normal-sylow-in-normal-subgroup",
+        "grp.sylow.normal-sylow-of-normal-subgroup"
+      ]
+    },
+    {
+      "id": "RG.x13.23",
+      "kind": "exercise",
+      "pdf": [
+        252,
+        252
+      ],
+      "about": "A finite group is generated by all its Sylow subgroups.",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.generated-by-all-sylows",
+        "grp.sylow.generated-by-sylow"
+      ],
+      "answer": {
+        "pdf": [
+          295,
+          295
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.generated-by-sylow.proof-prime-power-parts"
+        ]
+      }
+    },
+    {
+      "id": "RG.x13.24",
+      "kind": "exercise",
+      "pdf": [
+        252,
+        252
+      ],
+      "about": "If $S$ is a Sylow $p$-subgroup of $G$ not contained in the normal subgroup $N$, then $SN/N$ is a Sylow $p$-subgroup of $G/N$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.homs.second-isomorphism.13",
+        "grp.sylow.sylow-of-quotient"
+      ],
+      "note": "Ours does not need $S \\not\\le N$. The second atom says so, and says that $SN/N$ is trivial when $S \\le N$."
+    },
+    {
+      "id": "RG.x13.25",
+      "kind": "exercise",
+      "pdf": [
+        252,
+        252
+      ],
+      "about": "Do a $p$-subgroup $H$ and a $p$-element always generate a $p$-subgroup? Does it help if $H$ is normal?",
+      "status": "exact",
+      "atoms": [
+        "grp.sylow.false-p-elements-generate-a-p-group",
+        "x.grp.sylow.sylow-subgroups.09",
+        "x.grp.sylow.sylow-subgroups.08",
+        "grp.sylow.product-with-normal-p-subgroup"
+      ],
+      "answer": {
+        "pdf": [
+          295,
+          295
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.sylow.false-p-elements-generate-a-p-group.witness",
+          "grp.sylow.product-with-normal-p-subgroup.proof-second-isomorphism"
+        ],
+        "note": "The print takes two Sylow subgroups of any group that has more than one. Ours does this in $S_3$. For normal $H$ both pass to the quotient by $H$"
+      }
+    }
+  ]
+}

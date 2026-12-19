@@ -22,11 +22,11 @@ python3 tools/source.py grp.cosets.product-fibres   # an atom: see book_index in
 | [9. Direct Products, Cauchy's Theorem and Finite Abelian Groups](chapter-9.md) | 74 | 69 | 4 | 0 | 1 | 20 of 22 | 23 of 26 | 9 of 12 | 7 of 74 | 3 of 74 | 15 |
 | [10. The Isomorphism Theorems](chapter-10.md) | 70 | 70 | 0 | 0 | 0 | 24 of 36 | 9 of 9 | 15 of 17 | 10 of 70 | 9 of 70 | 8 |
 | [11. Symmetric Groups](chapter-11.md) | 96 | 87 | 5 | 4 | 0 | 35 of 46 | 32 of 34 | 20 of 25 | 13 of 96 | 0 of 96 | 23 |
-| 12. Group Actions | not indexed yet | | | | | | | | | | |
-| 13. Sylow Theory | not indexed yet | | | | | | | | | | |
+| [12. Group Actions](chapter-12.md) | 91 | 89 | 1 | 1 | 0 | 24 of 45 | 26 of 26 | 21 of 23 | 9 of 91 | 2 of 91 | 9 |
+| [13. Sylow Theory](chapter-13.md) | 83 | 80 | 2 | 1 | 0 | 17 of 25 | 37 of 39 | 9 of 13 | 5 of 83 | 1 of 83 | 11 |
 | Appendix A. Background | not indexed yet | | | | | | | | | | |
 | Appendix B. Partially Ordered Sets and Lattices | not indexed yet | | | | | | | | | | |
-| **Indexed so far** | 921 | 876 | 28 | 16 | 1 | 284 of 354 | 243 of 257 | 142 of 173 | 67 of 921 | 238 of 921 | 136 |
+| **Indexed so far** | 1095 | 1045 | 31 | 18 | 1 | 325 of 424 | 306 of 322 | 172 of 209 | 81 of 1095 | 241 of 1095 | 156 |
 <!-- /table -->
 
 Each column counts entries, and the figures after "of" say what they are out of. A theorem with several clauses, or an exercise with several parts, can have several entries. None of these figures counts an independent review or the owner's acceptance.

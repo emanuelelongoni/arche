@@ -1,0 +1,47 @@
+id: cat.limits.unique.proof
+kind: proof
+cluster: cat-limits
+status: draft
+body: |-
+  *Idea.* Each limit receives the other cone. The two arrows undo each other, because a map from a limit cone to itself can only be the identity.
+
+  *Step 1: self-maps.* Let $r \colon L \to L$ satisfy $\lambda_j \circ r = \lambda_j$ for every $j$. Then $r$ is a map from the cone $(L, \lambda_j)$ to itself. So is $1_L$. Since $(L, \lambda_j)$ is a limit, there is only one such map. Hence $r = 1_L$. The same holds for $(L', \lambda'_j)$.
+
+  *Step 2: one arrow each way.* The cone $(L', \lambda'_j)$ factors through the limit $(L, \lambda_j)$ by exactly one $v \colon L' \to L$, so $\lambda_j \circ v = \lambda'_j$ for every $j$. In the same way there is a $w \colon L \to L'$ with $\lambda'_j \circ w = \lambda_j$ for every $j$.
+
+  *Step 3: the round trips.* For every $j$,
+  $$\lambda_j \circ (v \circ w) = \lambda'_j \circ w = \lambda_j, \qquad \lambda'_j \circ (w \circ v) = \lambda_j \circ v = \lambda'_j .$$
+  By step 1, $v \circ w = 1_L$ and $w \circ v = 1_{L'}$. So $v$ is an isomorphism with inverse $w$. By step 2 it is the only arrow with the required equations. $\blacksquare$
+
+  *Where the edges are used.* They are used only in step 2 and only through the word cone: a family of legs that is not a cone need not factor.
+source:
+  path: library/evidence/smith-limits.md
+references: []
+proves: cat.limits.unique
+annotations:
+  provenance:
+  - 'Written by Archē for #499.'
+requires:
+- atom: cat.limits.limit
+  capability: apply
+  reason: Use existence and uniqueness of mediating arrows.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Check both equations for the inverse.
+steps:
+- id: self
+  output: A self-map of a limit cone is the identity.
+- id: there-and-back
+  output: Each limit receives the other cone, by exactly one v and by an arrow w back.
+- id: inverse
+  output: Both round trips are identities.
+  after:
+  - self
+  - there-and-back
+relations:
+- relation: same-idea-as
+  target: cat.families.comparison.proof
+  reason: The same three steps, for a family without edges.

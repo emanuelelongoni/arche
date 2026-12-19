@@ -1,0 +1,48 @@
+id: cat.limits.arrows-into.proof
+kind: proof
+cluster: cat-limits
+status: draft
+body: |-
+  *Step 1: composites are cones.* Let $e \colon k \to l$ be an edge of $D$. Since $(L, \lambda_j)$ is a cone,
+  $$D_e \circ (\lambda_k \circ u) = (D_e \circ \lambda_k) \circ u = \lambda_l \circ u .$$
+  This is clause 1. So for each $V$ there is a map $\Phi_V$, which sends $u \colon V \to L$ to the cone $(V, \lambda_j \circ u)$.
+
+  *Step 2: bijective means limit.* The map $\Phi_V$ is a bijection if and only if every cone $(V, c_j)$ with vertex $V$ equals $\Phi_V(u)$ for exactly one $u$. And $\Phi_V(u) = (V, c_j)$ says that $\lambda_j \circ u = c_j$ for every $j$. So $\Phi_V$ is a bijection for every $V$ if and only if every cone has exactly one mediating arrow, that is, if $(L, \lambda_j)$ is a limit.
+
+  *Step 3: the inverse.* Let $(L, \lambda_j)$ be a limit. Let $\Psi_V$ send a cone with vertex $V$ to its mediating arrow. Then $\Phi_V(\Psi_V(V, c_j)) = (V, c_j)$, because the mediating arrow $u$ has $\lambda_j \circ u = c_j$. And $\Psi_V(\Phi_V(u)) = u$, because $u$ is itself an arrow with the composites $\lambda_j \circ u$, and there is only one. The last sentence of the theorem says that $\Phi_V$ is injective.
+
+  *Step 4: change of vertex.* If $c_j = \lambda_j \circ u$, then $c_j \circ h = \lambda_j \circ (u \circ h)$ for every $j$. This is clause 3. $\blacksquare$
+
+  *Size.* The bijection is given by two maps that undo each other. Nothing is assumed about how many cones or arrows there are.
+source:
+  path: library/evidence/smith-limits.md
+references: []
+proves: cat.limits.arrows-into
+annotations:
+  provenance:
+  - 'Written by Archē for #499.'
+requires:
+- atom: cat.limits.cone
+  capability: apply
+  reason: Check the equation of each edge.
+- atom: cat.limits.limit
+  capability: apply
+  reason: Existence and uniqueness of the mediating arrow are surjectivity and injectivity.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites.
+steps:
+- id: cone
+  output: λ_j ∘ u is a cone for every arrow u into L.
+- id: bijective
+  output: One preimage for each cone is the definition of a limit.
+  after:
+  - cone
+- id: inverse
+  output: The mediating arrow gives the inverse, and both round trips are checked.
+  after:
+  - bijective
+- id: natural
+  output: Composing with h does the same on both sides.
+  after:
+  - cone

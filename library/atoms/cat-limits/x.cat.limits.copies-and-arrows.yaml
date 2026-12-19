@@ -1,0 +1,32 @@
+id: x.cat.limits.copies-and-arrows
+kind: problem
+cluster: cat-limits
+status: draft
+body: |-
+  Let $(L, \lambda_j)$ be a limit of a diagram $D$ in a category $C$.
+
+  (a) Let $(L', \lambda'_j)$ be a cone over $D$ that factors through $(L, \lambda_j)$ by an isomorphism $o \colon L' \to L$. Show that $(L', \lambda'_j)$ is also a limit of $D$.
+
+  (b) Let $V$ be an object of $C$. Show that the cones over $D$ with vertex $V$ correspond one to one to the arrows $V \to L$ of $C$. Give the map in each direction, and check both round trips.
+
+  (c) Where does (b) use that $(L, \lambda_j)$ is a cone, and where that it is a limit?
+source:
+  path: library/evidence/smith-limits.md
+references: []
+task:
+  level: 2
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #499.'
+requires:
+- atom: cat.limits.cone
+  capability: read
+  reason: The question is about cones and factoring.
+- atom: cat.limits.limit
+  capability: read
+  reason: The given cone is a limit.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The arrow o is an isomorphism.

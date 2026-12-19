@@ -1,0 +1,31 @@
+id: cat.limits.arrows-into
+kind: statement
+cluster: cat-limits
+status: draft
+body: |-
+  **Theorem (cones are arrows into the limit).** Let $(L, \lambda_j)$ be a cone over a diagram $D$ in a category.
+
+  1. For every arrow $u \colon V \to L$ the legs $\lambda_j \circ u$ form a cone $(V, \lambda_j \circ u)$ over $D$.
+  2. The cone $(L, \lambda_j)$ is a limit of $D$ if and only if, for every object $V$,
+     $$u \longmapsto (V, \lambda_j \circ u)$$
+     is a bijection from the arrows $V \to L$ to the cones over $D$ with vertex $V$. The inverse sends a cone to its mediating arrow.
+  3. The correspondence respects a change of vertex. If $h \colon W \to V$ is an arrow and $u \colon V \to L$ corresponds to the cone $(V, c_j)$, then $u \circ h$ corresponds to $(W, c_j \circ h)$.
+
+  In particular, an arrow into a limit is determined by its composites with the legs: if $u, v \colon V \to L$ satisfy $\lambda_j \circ u = \lambda_j \circ v$ for every $j$, then $u = v$.
+source:
+  path: library/evidence/smith-limits.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #499.'
+requires:
+- atom: cat.limits.cone
+  capability: read
+  reason: Cones with a fixed vertex are one side of the bijection.
+- atom: cat.limits.limit
+  capability: read
+  reason: Clause 2 characterises limits.
+relations:
+- relation: generalises
+  target: grp.products.product-universal-property-family
+  reason: For groups and a family without edges, this is the bijection stated there.

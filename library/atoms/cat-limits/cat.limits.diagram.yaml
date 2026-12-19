@@ -1,0 +1,47 @@
+id: cat.limits.diagram
+kind: definition
+cluster: cat-limits
+status: draft
+body: |-
+  **Definition (diagram in a category).** Let $C$ be a category. A *diagram* $D$ in $C$ consists of
+
+  - a collection $J$ of *indices*, and for each index $j$ an object $D_j$ of $C$;
+  - for any two indices $k, l$ a collection of *edges* $k \to l$, and for each edge $e \colon k \to l$ an arrow $D_e \colon D_k \to D_l$ of $C$.
+
+  The indices and the edges, without the objects and arrows placed on them, are the *shape* of the diagram. The two indices of an edge may be equal. There may be several edges from $k$ to $l$, one edge, or none.
+
+  *Nothing more is asked.* Identity arrows and composites belong to a diagram only if there are edges for them. Two routes in a diagram need not have equal composites.
+
+  *Small shapes.*
+
+  - *The empty diagram* has no index, and therefore no edge. Every category has exactly one.
+  - *A diagram without edges* is a family of objects $(D_j)_{j \in J}$.
+  - *A parallel pair* $f, g \colon X \to Y$ has two indices and two edges from the first to the second.
+
+  *Indices, not objects.* Two indices may carry the same object. The family $X, X$ with two indices is not the diagram with the single object $X$. The difference matters, because a cone will have one leg for each index ([[cat.limits.cone]]).
+
+  *Compare with drawings.* A diagram in this sense is a drawing in the sense of [[cat.diagrams.drawing]]: a directed graph with objects on its nodes and arrows on its edges. There the word diagram is used for what is left when the nodes are forgotten. In the atoms on limits the nodes are part of the diagram.
+
+  *Reversal.* Reverse every edge, and read $D_e$ as the arrow $D_e^\star \colon D_l \to D_k$ of the opposite category ([[cat.square.opposite]]). This gives a diagram $D^{op}$ in $C^{op}$ with the same indices and objects. Reversing twice gives back $D$ ([[cat.square.twice]]).
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.diagrams.drawing
+- cat.limits.cone
+- cat.square.opposite
+- cat.square.twice
+annotations:
+  provenance:
+  - 'Written by Archē for #499.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Objects, arrows and their ends are used.
+- atom: cat.diagrams.drawing
+  capability: read
+  reason: A diagram is compared with a drawing.
+relations:
+- relation: generalises
+  target: cat.cofinal.diagram
+  reason: A diagram over a poset has one edge for each i ≤ j, and its arrows respect identities and composites.
+    Here no edge has to be there, and no law is asked.

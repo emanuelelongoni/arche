@@ -1,0 +1,54 @@
+id: cat.limits.cone-category.proof
+kind: proof
+cluster: cat-limits
+status: draft
+body: |-
+  *Idea.* Everything is inherited from $C$. We have to check that the equations for the legs survive composition, and that inverses respect them as well.
+
+  *Step 1: identities and composites are maps of cones.* For a cone $(V, c_j)$ we have $c_j \circ 1_V = c_j$. Let $u$ be a map from $(V, c_j)$ to $(W, d_j)$, and $v$ one from $(W, d_j)$ to $(Z, e_j)$. Then for every $j$
+  $$e_j \circ (v \circ u) = (e_j \circ v) \circ u = d_j \circ u = c_j .$$
+  So $v \circ u$ is a map from $(V, c_j)$ to $(Z, e_j)$.
+
+  *Step 2: the laws.* Two arrows of $\mathrm{Cone}(D)$ with the same source and the same target are equal as soon as their arrows in $C$ are equal. The identity laws and associativity hold in $C$, so they hold here. This is clause 1.
+
+  *Step 3: limits.* The cone $(L, \lambda_j)$ is terminal if for every cone $(V, c_j)$ there is exactly one arrow from it to $(L, \lambda_j)$. Such an arrow is an arrow $u \colon V \to L$ of $C$ with $\lambda_j \circ u = c_j$ for every $j$. So the condition is word for word the definition of a limit. This is clause 2.
+
+  *Step 4: isomorphisms.* Let $u$ be a map from $(V, c_j)$ to $(W, d_j)$. If $u$ has an inverse in $\mathrm{Cone}(D)$, the two equations for the inverse hold in $C$. Conversely, let $v \colon W \to V$ be the inverse of $u$ in $C$. Then
+  $$c_j \circ v = (d_j \circ u) \circ v = d_j \circ (u \circ v) = d_j .$$
+  So $v$ is a map of cones from $(W, d_j)$ to $(V, c_j)$, and it is an inverse of $u$ in $\mathrm{Cone}(D)$. This is clause 3. $\blacksquare$
+
+  The last step is the only one in which something could go wrong. A map that respects extra data can have an inverse that does not. Here the equations for $u$ force those for $v$.
+source:
+  path: library/evidence/smith-limits.md
+references: []
+proves: cat.limits.cone-category
+annotations:
+  provenance:
+  - 'Written by Archē for #499.'
+requires:
+- atom: cat.limits.cone
+  capability: apply
+  reason: Use the equations for the legs.
+- atom: cat.limits.limit
+  capability: apply
+  reason: Compare with the definition of a terminal object.
+- atom: cat.cancel.initial
+  capability: apply
+  reason: Compare with the definition of a limit.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites and use the laws of the category.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Use both equations for an inverse.
+steps:
+- id: closed
+  output: Identities and composites of maps of cones are maps of cones.
+- id: laws
+  output: The laws hold because they hold in C.
+  after:
+  - closed
+- id: terminal
+  output: Terminal in Cone(D) is the definition of a limit.
+- id: inverse
+  output: The inverse in C of a map of cones is a map of cones.

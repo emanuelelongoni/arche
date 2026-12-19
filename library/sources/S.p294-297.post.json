@@ -9,7 +9,7 @@
   "assignment": "M024",
   "unit": "S.p294-297.post",
   "passage": "S.p294-297",
-  "conventions": "Read the second variable covariantly, using the category Set. Postcomposition applies the new arrow last.",
+  "conventions": "Read the second variable covariantly, using the category Set. Postcomposition applies the new arrow last. For a fixed target, precomposition applies the new arrow first. A contravariant functor satisfies F(g ∘ f) = Ff ∘ Fg. Smith keeps an arrow and exchanges its ends in the opposite category, and the parts contravariant and contravariant.proof (MA077) mark the change with a star.",
   "occurrences": {
     "S.p294-297.notation": {
       "order": 1,
@@ -25,9 +25,10 @@
         278
       ],
       "y": 330.0,
-      "summary": "Use the category name with an ordered pair of objects for a hom-set.",
+      "summary": "Use the category name with an ordered pair of objects for a hom-set. A category is locally small when a set indexes the arrows between any two objects. The members may be treated as the arrows themselves.",
       "parts": [
-        "post"
+        "post",
+        "contravariant"
       ]
     },
     "S.p294-297.post": {
@@ -57,11 +58,81 @@
       "parts": [
         "post.proof"
       ]
+    },
+    "S.p262-265.contravariant": {
+      "order": 4,
+      "role": "passage",
+      "section": "27.6(a)",
+      "label": "Definition 106",
+      "pdf": [
+        263,
+        263
+      ],
+      "printed": [
+        245,
+        245
+      ],
+      "y": 397.9,
+      "summary": "A contravariant functor reverses arrows, keeps identities and reverses composites. Theorem 130 (PDF page 264) reads the same data as a covariant functor on the opposite category.",
+      "parts": [
+        "contravariant"
+      ]
+    },
+    "S.p294-297.pre": {
+      "order": 5,
+      "role": "passage",
+      "section": "32.1(b)",
+      "label": "Theorem 151",
+      "pdf": [
+        297,
+        297
+      ],
+      "printed": [
+        279,
+        279
+      ],
+      "y": 388.1,
+      "summary": "A fixed target gives a contravariant hom-functor by precomposition. The check is left to the reader.",
+      "parts": [
+        "contravariant"
+      ]
+    },
+    "S.p294-297.pre-opposite": {
+      "order": 6,
+      "role": "passage",
+      "section": "32.1(b)",
+      "label": "Theorem 151*",
+      "pdf": [
+        297,
+        297
+      ],
+      "printed": [
+        279,
+        279
+      ],
+      "y": 478.1,
+      "summary": "The same data form a covariant functor from the opposite category to Set.",
+      "parts": [
+        "contravariant"
+      ]
+    },
+    "arche.yoneda.contravariant": {
+      "order": 7,
+      "role": "independent-solution",
+      "origin": "Archē MA077",
+      "summary": "Check both laws at each arrow, read them again in the opposite category, and transport them to sets that only index the arrows.",
+      "parts": [
+        "contravariant.proof"
+      ]
     }
   },
   "successors": {
     "post": "cat.forget.post",
-    "post.proof": "cat.forget.post.proof"
+    "post.proof": "cat.forget.post.proof",
+    "contravariant": "cat.yoneda.contravariant",
+    "contravariant.proof": "cat.yoneda.contravariant.proof"
   },
-  "gaps": {}
+  "gaps": {
+    "variance": "Theorem 130 for an arbitrary contravariant functor, on PDF pages 264–265, is not covered. Only its instance for the hom-functor is."
+  }
 }

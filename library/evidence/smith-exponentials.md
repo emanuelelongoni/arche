@@ -115,3 +115,33 @@ Where our argument differs from the book:
 * The terminal objects of the five examples are named in our proof. The book
   does not discuss them here. For sentences it has to be assumed that the
   language has at least one sentence.
+
+## Initial objects in Cartesian closed categories
+
+Ticket #508. Cluster [cat-closed](../clusters/cat-closed.json).
+
+| Unit | PDF | Atoms |
+|---|---|---|
+| `S.t80.1`, `S.t80.2` | 176 | [Products and powers with an initial object](../atoms/cat-closed/cat.closed.initial.yaml), clauses 1 and 2, with the [proof](../atoms/cat-closed/cat.closed.initial.proof.yaml) |
+| `S.t80.3`, `S.t80.4` | 176–177 | [Arrows into and out of an initial object](../atoms/cat-closed/cat.closed.strict.yaml), clauses 1 and 2, with the [proof](../atoms/cat-closed/cat.closed.strict.proof.yaml) |
+| `S.t80.5`, `S.t81` | 176–178 | [The collapse](../atoms/cat-closed/cat.closed.collapse.yaml) with the [proof](../atoms/cat-closed/cat.closed.collapse.proof.yaml), and the definition of [degenerate](../atoms/cat-closed/cat.closed.degenerate.yaml) |
+| `S.t80.6`, `S.n18.3.9-grp`, `S.n18.5.grp-fails` | 169, 172, 176–177 | [A null object forbids most exponentials](../atoms/cat-closed/cat.closed.null-object.yaml) with the [proof](../atoms/cat-closed/cat.closed.null-object.proof.yaml) |
+| `S.n19.2.no-initial` | 176 | [A category without an initial object](../atoms/cat-closed/cat.closed.no-initial.yaml) |
+
+The six challenges of Theorem 80 are set in one
+[problem](../atoms/cat-closed/x.cat.closed.initial.yaml) with a
+[solution](../atoms/cat-closed/x.cat.closed.initial.solution.yaml).
+
+Where our argument differs from the book:
+
+* The book derives that groups and pointed sets are not Cartesian closed from
+  the collapse. We count points instead, as the book does for groups on PDF
+  172. This gives more: it names pairs of objects without an exponential. Our
+  solution of the problem follows the book.
+* Theorem 81 is one of the implications in our theorem on the collapse. We
+  prove that every object becomes initial, and read off the rest.
+* The example without an initial object is ours. The book gives none.
+
+**A fault in print, PDF 177.** The definition of a degenerate category is
+satisfied by the category without objects, which is not Cartesian closed. Our
+definition asks for at least one object.

@@ -1,0 +1,42 @@
+id: cat.closed.no-initial
+kind: example
+cluster: cat-closed
+status: draft
+body: |-
+  *A Cartesian closed category without an initial object.* Let $P = \lbrace 0, -1, -2, \dots \rbrace$ be the integers that are not positive, with $\le$. Read $P$ as a category ([[cat.order.thin]]).
+
+  *Finite products.* The number $0$ is greatest, so it receives one arrow from every object and is terminal. The product of $x$ and $y$ is the smaller number $\min(x, y)$ ([[cat.product-examples.preorder]]).
+
+  *Exponentials.* By [[cat.exponentials.preorder]] an exponential $k^b$ is a greatest $x \in P$ with $\min(x, b) \le k$.
+
+  - If $b \le k$, every $x$ qualifies, and the greatest is $0$.
+  - If $k < b$, the condition says $x \le k$, and the greatest is $k$.
+
+  So $k^b$ exists for all $b$ and $k$, and $P$ is Cartesian closed.
+
+  *No initial object.* An initial object would be a least element of $P$. There is none, because $x - 1 < x$.
+
+  *The other way round.* The natural numbers with $\le$ have a least element and no greatest one. There the exponentials $k^b$ with $b \le k$ are missing ([[cat.exponentials.none]]). For the exponentials we need the greatest element, and not the least one.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.exponentials.none
+- cat.exponentials.preorder
+- cat.order.thin
+- cat.product-examples.preorder
+annotations:
+  provenance:
+  - 'Written by Archē for #508.'
+requires:
+- atom: cat.closed.category
+  capability: read
+  reason: It says what has to be checked.
+- atom: cat.exponentials.preorder
+  capability: apply
+  reason: Compute exponentials in an order.
+- atom: cat.product-examples.preorder
+  capability: apply
+  reason: Products are greatest lower bounds.
+- atom: cat.cancel.initial
+  capability: read
+  reason: It defines initial objects.

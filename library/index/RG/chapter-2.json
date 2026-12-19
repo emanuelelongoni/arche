@@ -182,6 +182,31 @@
       "note": "Formulation (a) of our definition."
     },
     {
+      "id": "RG.n2.identity-and-inverses-determined",
+      "kind": "argument",
+      "pdf": [
+        29,
+        29
+      ],
+      "about": "The product of a group determines its identity and the inverse of each element, so neither has to be specified.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.neutral-element-unique",
+        "grp.foundations.inverse-in-a-monoid-unique"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "fault": "false",
+        "note": "The book says this of any binary operation. Without associativity an element can have two inverses. The identity is still unique.",
+        "corrected": [
+          "grp.foundations.inverse-in-a-monoid-unique",
+          "grp.foundations.false-inverses-agree-without-associativity"
+        ]
+      }
+    },
+    {
       "id": "RG.n2.group-three-operations",
       "kind": "definition",
       "pdf": [
@@ -205,6 +230,7 @@
       "about": "Commuting elements, and families that commute in pairs.",
       "status": "exact",
       "atoms": [
+        "grp.foundations.abelian-group",
         "grp.foundations.commuting-elements"
       ]
     },
@@ -646,8 +672,8 @@
       "about": "The real $n \\times n$ matrices of determinant $1$ form a group.",
       "status": "exact",
       "atoms": [
-        "grp.linear.special-linear-group",
         "grp.foundations.eg-subgroups-of-numbers-and-matrices",
+        "grp.linear.special-linear-group",
         "grp.linear.special-linear-group-subgroup"
       ]
     },
@@ -1160,7 +1186,7 @@
         44
       ],
       "about": "If $|a| = rs$, then $|a^r| = s$.",
-      "status": "exact",
+      "status": "stronger",
       "atoms": [
         "grp.foundations.order-of-power",
         "x.grp.foundations.order-of-element.08"
@@ -1168,7 +1194,7 @@
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.foundations.order-of-power"
+          "grp.foundations.order-of-power.proof-solve-the-divisibility"
         ]
       },
       "note": "The book assumes that $r$ and $s$ are coprime. This is not needed, and the problem atom asks whether it is used."
@@ -1412,7 +1438,8 @@
       "atoms": [
         "grp.zoo.s3-exponent",
         "grp.abelian.maximal-order-and-exponent",
-        "grp.foundations.false-element-of-order-exponent"
+        "grp.foundations.false-element-of-order-exponent",
+        "x.grp.abelian.exponent.05"
       ],
       "proof": {
         "compare": "not-printed"
@@ -1429,7 +1456,8 @@
       "status": "exact",
       "atoms": [
         "grp.abelian.exponent",
-        "x.grp.foundations.coprime-orders.12"
+        "x.grp.foundations.coprime-orders.12",
+        "x.grp.abelian.exponent.08"
       ],
       "proof": {
         "compare": "same",
@@ -1526,7 +1554,7 @@
         50,
         50
       ],
-      "about": "$\\mathbb{Z} \\le \\mathbb{Q}$. The set $\\lbrace 0, \\dots, n - 1 \\rbrace$ under addition modulo $n$ is a group inside $\\mathbb{Z}$ but not a subgroup of $\\mathbb{Z}$.",
+      "about": "$\\mathbb{Z} \\le \\mathbb{Q}$. For $n \\ge 2$ the set $\\lbrace 0, \\dots, n - 1 \\rbrace$ under addition modulo $n$ is a group inside $\\mathbb{Z}$ but not a subgroup of $\\mathbb{Z}$.",
       "status": "exact",
       "atoms": [
         "grp.foundations.eg-subgroups-of-numbers-and-matrices",
@@ -1535,6 +1563,13 @@
       "proof": {
         "compare": "same",
         "atoms": [
+          "grp.foundations.false-group-inside-is-subgroup.witness"
+        ]
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "For $n = 1$ the set is $\\lbrace 0 \\rbrace$, which is a subgroup of $\\mathbb{Z}$.",
+        "corrected": [
           "grp.foundations.false-group-inside-is-subgroup.witness"
         ]
       }
@@ -1617,10 +1652,11 @@
       "about": "Two subgroups with $H \\cap K = \\lbrace e \\rbrace$, and the case $G = HK$.",
       "status": "exact",
       "atoms": [
+        "grp.cosets.product-set",
         "grp.cosets.trivial-intersection-product-size",
         "grp.products.unique-representation-iff-trivial-intersection"
       ],
-      "note": "We give the condition no name of its own. The book calls such subgroups essentially disjoint."
+      "note": "We call $G = HK$ with trivial intersection an exact factorisation. The condition on the intersection alone has no name of its own with us. The book calls such subgroups essentially disjoint."
     },
     {
       "id": "RG.n2.centre",
@@ -1902,17 +1938,19 @@
         54
       ],
       "about": "$C_3$ and $C_4$ are not isomorphic, because only the first has an element of order $3$.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "grp.classification.order-up-to-7",
         "grp.foundations.cyclic-classification",
         "grp.foundations.isomorphism-preserves-order"
       ],
       "proof": {
-        "compare": "same",
+        "compare": "different",
         "atoms": [
-          "grp.foundations.isomorphism-preserves-order"
+          "grp.classification.order-up-to-7.proof-assemble"
         ]
-      }
+      },
+      "note": "Our proof separates the two groups by their number of elements. The book uses an element of order $3$, an invariant by our third atom."
     },
     {
       "id": "RG.n2.up-to-isomorphism",
@@ -2094,7 +2132,14 @@
       "status": "exact",
       "atoms": [
         "grp.cosets.eg-similar-matrices"
-      ]
+      ],
+      "print": {
+        "fault": "edge-case",
+        "note": "The book does not ask the matrices to be invertible. Similar matrices that are not invertible are not elements of the general linear group.",
+        "corrected": [
+          "grp.cosets.eg-similar-matrices"
+        ]
+      }
     },
     {
       "id": "RG.n2.conjugacy-is-an-equivalence",
@@ -2541,6 +2586,14 @@
         "atoms": [
           "x.grp.foundations.cyclic-by-counting.18.solution"
         ]
+      },
+      "print": {
+        "where": "answer",
+        "fault": "misprint",
+        "note": "The upper bound for $k + 1$ is printed as $2^{n-1} - 1$ and must be $2^{n-1}$. The printed bound would exclude the involution $-1$.",
+        "corrected": [
+          "x.grp.foundations.cyclic-by-counting.18.solution"
+        ]
       }
     },
     {
@@ -2551,7 +2604,7 @@
         61
       ],
       "about": "If $|a| = p$, $|b| = q$ and $aba^{-1} = b^k$ with $k > 0$, then $k^p \\equiv 1 \\pmod q$.",
-      "status": "exact",
+      "status": "stronger",
       "atoms": [
         "x.grp.cosets.conjugation.16",
         "x.grp.products.semidirect-product.19"
@@ -2643,8 +2696,9 @@
         61
       ],
       "about": "Find the involutions of the group of units modulo a prime $p$.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "x.grp.foundations.order-of-element.15.solution",
         "grp.foundations.wilson-theorem.proof-pair-residues-with-inverses",
         "x.grp.homs.aut-of-cyclic.04",
         "x.grp.foundations.cyclic-by-counting.18"
@@ -2667,7 +2721,7 @@
           "grp.foundations.root-bound-mod-p"
         ]
       },
-      "note": "No atom states the result alone. It is the prime case of the count of square roots of 1, and a step in our first proof of Wilson's theorem."
+      "note": "No problem sets exactly this task. The result is stated at the end of our first solution, and it is a step in our first proof of Wilson's theorem."
     },
     {
       "id": "RG.x2.21.b",
@@ -2704,7 +2758,8 @@
       "status": "exact",
       "atoms": [
         "grp.foundations.wilson-theorem",
-        "x.grp.foundations.cyclic-by-counting.10"
+        "x.grp.foundations.cyclic-by-counting.10",
+        "x.grp.abelian.exponent.10"
       ],
       "answer": {
         "pdf": [

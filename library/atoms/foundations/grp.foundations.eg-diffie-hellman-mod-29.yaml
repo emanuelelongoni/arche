@@ -1,0 +1,45 @@
+id: grp.foundations.eg-diffie-hellman-mod-29
+kind: example
+cluster: foundations
+status: draft
+body: |-
+  **Example (a key agreement modulo $29$).** Take $p = 29$ and $g = 2$. Here $p - 1 = 28 = 2^2 \cdot 7$, and $2^{14} \equiv 28$ and $2^4 = 16$ are both different from $1$ modulo $29$. So $2$ generates $(\mathbb{Z}/29)^\times$ ([[grp.foundations.primitive-root-mod-p]], part 3). All computations are modulo $29$.
+
+  - *Alice* chooses $a = 9$. Since $2^9 = 512 = 17 \cdot 29 + 19$, she sends $A = 19$.
+  - *Bob* chooses $b = 20$. Since $2^{10} = 1024 \equiv 9$, $2^{20} \equiv 81 \equiv 23$, and he sends $B = 23$.
+  - *Alice* computes $23^9$. Repeated squaring gives $23^2 \equiv 7$, $23^4 \equiv 49 \equiv 20$ and $23^8 \equiv 400 \equiv 23$. So $23^9 \equiv 23 \cdot 23 \equiv 7$.
+  - *Bob* computes $19^{20}$. Repeated squaring gives $19^2 \equiv 13$, $19^4 \equiv 24$, $19^8 \equiv 25$ and $19^{16} \equiv 16$. So $19^{20} = 19^{16} \cdot 19^4 \equiv 16 \cdot 24 \equiv 7$.
+
+  Both have the key $K = 7$.
+
+  *Check.* By [[grp.foundations.diffie-hellman-keys-agree]] the key is $2^{9 \cdot 20} = 2^{180}$. Since $180 = 6 \cdot 28 + 12$ and $2^{28} \equiv 1$, it is $2^{12} = 4096 \equiv 7$.
+
+  *This key is not secret.* A listener sees $29$, $2$, $19$ and $23$. The powers $2, 4, 8, 16, 3, 6, 12, 24, 19$ reach $A = 19$ at the ninth step, so $a = 9$, and $23^9 \equiv 7$ is the key. The example shows the steps, not the security, which needs a prime far too large for such a list.
+source:
+  path: library/evidence/roman-index-groups.md
+lean:
+  path: lean/Arche/Lessons/Foundations/DiffieHellman.lean
+  declaration: Arche.Lessons.Foundations.DiffieHellman.numbers
+  scope: Every power modulo 29 that the example computes, the two ways to the key 7, and the listener's list
+    of nine powers of 2. That 2 generates the units modulo 29, by the test at the primes 2 and 7, is the
+    companion two_generates. Nothing is said about secrecy.
+references:
+- grp.foundations.primitive-root-mod-p
+- grp.foundations.diffie-hellman-keys-agree
+annotations:
+  provenance:
+  - 'Written by Archē for #402.'
+requires:
+- atom: grp.foundations.diffie-hellman
+  capability: read
+  reason: The example carries out its four steps.
+- atom: grp.foundations.primitive-root-mod-p
+  capability: apply
+  reason: Part 3 tests that 2 generates the units modulo 29.
+- atom: grp.foundations.diffie-hellman-keys-agree
+  capability: apply
+  reason: It predicts the common value used in the check.
+relations:
+- relation: illuminates
+  target: grp.foundations.diffie-hellman
+  reason: It carries out every step of the construction with numbers that can be checked by hand.

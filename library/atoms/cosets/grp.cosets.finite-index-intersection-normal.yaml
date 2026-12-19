@@ -1,0 +1,38 @@
+id: grp.cosets.finite-index-intersection-normal
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Theorem (the subgroups of finite index meet in a normal subgroup).** Let $G$ be any group, let $\mathcal{F}$ be the set of all subgroups of $G$ of finite index, and let
+
+  $$R = \bigcap_{K \in \mathcal{F}} K .$$
+
+  Then $R$ is a normal subgroup of $G$.
+
+  The set $\mathcal{F}$ is not empty, since it contains $G$. All finite indices are allowed at once, and nothing is said about the index of $R$, which can be infinite ([[grp.cosets.false-infinite-intersection-finite-index]]). If $G$ is finite, then $\lbrace e \rbrace \in \mathcal{F}$ and $R = \lbrace e \rbrace$. If $G$ has no subgroup of finite index other than itself, then $R = G$.
+source:
+  path: library/evidence/roman-index-groups.md
+references:
+- grp.cosets.false-infinite-intersection-finite-index
+annotations:
+  provenance:
+  - 'Written by Archē for #398.'
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The intersection runs over the subgroups whose number of cosets is finite.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion is that the intersection is normal.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: The intersection of a non-empty family of subgroups is a subgroup.
+relations:
+- relation: contrasts-with
+  target: grp.order.finite-index-sublattice
+  reason: Finitely many subgroups of finite index meet in a subgroup of finite index. The intersection of all of
+    them may leave that set, but it is still normal.
+- relation: same-idea-as
+  target: x.grp.homs.characteristic-subgroups.05
+  reason: That problem treats the subgroups of one fixed index and lets every automorphism permute them. Here all
+    finite indices are taken together and conjugations permute them.

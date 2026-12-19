@@ -2,6 +2,7 @@ import Arche.Lessons.Abelian.ProductOfAllElements
 import Arche.Lessons.Actions.FixedPoints
 import Arche.Lessons.Actions.OrbitCounting
 import Arche.Lessons.Actions.OrbitTrace
+import Arche.Lessons.Actions.PGroupCongruence
 import Arche.Lessons.Actions.TwoPointAction
 import Arche.Lessons.AlgebraicExchange
 import Arche.Lessons.Category.Adjoint
@@ -54,6 +55,7 @@ import Arche.Lessons.Cosets.Conjugation
 import Arche.Lessons.Cosets.CoreByConjugates
 import Arche.Lessons.Cosets.Cosets
 import Arche.Lessons.Cosets.DedekindLaw
+import Arche.Lessons.Cosets.FiniteIndexIntersection
 import Arche.Lessons.Cosets.Index
 import Arche.Lessons.Cosets.IndexTwo
 import Arche.Lessons.Cosets.Lagrange
@@ -62,6 +64,7 @@ import Arche.Lessons.Cosets.NormalClosureByConjugates
 import Arche.Lessons.Cosets.NormalSubgroups
 import Arche.Lessons.Cosets.OneWay
 import Arche.Lessons.Cosets.Poincare
+import Arche.Lessons.Cosets.PrimeIndexTwoSided
 import Arche.Lessons.Cosets.ProductFibreInverse
 import Arche.Lessons.Cosets.QuotientByCentre
 import Arche.Lessons.Cosets.QuotientGroup
@@ -77,6 +80,7 @@ import Arche.Lessons.Foundations.BinaryOperations
 import Arche.Lessons.Foundations.CoprimeOrders
 import Arche.Lessons.Foundations.CyclicByCounting
 import Arche.Lessons.Foundations.CyclicGroups
+import Arche.Lessons.Foundations.DiffieHellman
 import Arche.Lessons.Foundations.EvenOrderInvolution
 import Arche.Lessons.Foundations.Exponents
 import Arche.Lessons.Foundations.FirstConsequences
@@ -253,6 +257,7 @@ import Arche.Lessons.Rings.Reduction
 import Arche.Lessons.Solvable.DerivedSeries
 import Arche.Lessons.Straightedge
 import Arche.Lessons.ColumnLift
+import Arche.Lessons.Sylow.FrattiniFiniteNormal
 import Arche.Lessons.Sylow.NormalIffUnique
 import Arche.Lessons.Vanishing
 import Arche.Lessons.Vanishing.FactorTheorem

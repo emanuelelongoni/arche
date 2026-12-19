@@ -74,7 +74,9 @@ acceptance are outstanding on this draft.
 Use the [preview setup](../study/README.md) and [shared pins](two-point-action.md).
 The [finite Sage replay](replays/fld.finite.eight.sage.json) tests 36 ordered
 inclusions in one field of size 4096. Only the Lean proof treats all stages.
-The import test prints the axiom sets of the principal declarations. On the
+The import test was repeated at `f3b4ac90`, after the union field gained its
+negation step and the factorial stages their own certificate (#373).
+It prints the axiom sets of the principal declarations. On the
 pinned toolchain these are `propext`, `Classical.choice` and `Quot.sound`.
 
 ```sh

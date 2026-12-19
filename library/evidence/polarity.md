@@ -136,7 +136,8 @@ with 19 axiom inspections. Only `propext`, `Quot.sound` and `Classical.choice`
 appeared. The rectangle itself needed none. The witness and the finite
 exhaustion are Lean proofs. There was no separate finite replay.
 
-The proof records fingerprint 15 proof imports at `1569897a`. The generated
+The proof records first fingerprinted 15 proof imports at `1569897a`. They now
+refer to `f3b4ac90`, where the import test was repeated (#282). The generated
 declaration list passed. All seven source maps matched the supplied edition
 by digest, with 25 printed positions checked against the text. The catalogue
 and frozen graph passed, as did the anchor check. The cluster has 45 drafts

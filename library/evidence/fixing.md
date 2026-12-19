@@ -204,9 +204,10 @@ Writer checks used an isolated clone of the pinned cache with Lean
 4.37.0-rc1, Mathlib `6ebcce37335b` and TauCeti `1ecb9b509a56`.
 The supplied copy matched both public map fingerprints. The
 [passage](../../commission/coverage/F.p116-119.fixing.json) and
-[exercise](../../commission/coverage/F.x5.3.json) import records retain
-the checks at `8a704402` where their inputs are unchanged. The two
-revised proof records use `85ed3627`. The generator proof now names
+[exercise](../../commission/coverage/F.x5.3.json) import records first
+referred to the checks at `8a704402` and, for the two revised proofs, at
+`85ed3627`. They now refer to `f3b4ac90`, where the import test was repeated
+(#282). The generator proof now names
 the least-field convention, and the checklist proof names the translation
 from M093. The diagram solution explicitly applies the endpoint pairs
 and the quadratic degree calculation now requests the degree–index

@@ -394,13 +394,13 @@
         240
       ],
       "about": "A subgroup equal to its own normaliser.",
-      "status": "exact",
+      "status": "partial",
       "atoms": [
         "grp.sylow.self-normalising-sylow",
         "grp.sylow.normaliser-self-normalising",
         "grp.actions.number-of-conjugates"
       ],
-      "note": "We use the term for such subgroups inside these statements. No separate atom defines it."
+      "gap": "The term is used, and its meaning can be read off, in statements about Sylow subgroups and about the number of conjugates. No atom defines it for a general subgroup."
     },
     {
       "id": "RG.t13.6.1",
@@ -1198,7 +1198,7 @@
       "print": {
         "where": "proof",
         "fault": "false",
-        "note": "When the Sylow 2-subgroup is not cyclic and the group is abelian, the print still allows $C_{12}$. Only $C_6 \\times C_2$ is possible. The final list is right.",
+        "note": "When the Sylow 2-subgroup is not cyclic and the group is abelian, the print still allows $C_{12}$. Only $C_6 \\times C_2$ is possible. The final list is right. The proof also gives $ay$ the order 6 when $y$ inverts $a$. Then $(ay)^2 = e$, so the order is 2. This is not used.",
         "corrected": [
           "grp.classification.order-12"
         ]
@@ -1226,6 +1226,13 @@
           "x.grp.classification.order-12-completeness.06.solution"
         ],
         "note": "The print takes $xy$ as the reflection and ours takes $y$. Ours lists all six"
+      },
+      "print": {
+        "fault": "misprint",
+        "note": "The reflection is to be sought among the elements $a^i b^j$, but this case has no $b$. The generators are $a$, $x$ and $y$.",
+        "corrected": [
+          "x.grp.classification.order-12-completeness.06"
+        ]
       }
     },
     {
@@ -1262,11 +1269,11 @@
           294,
           294
         ],
-        "compare": "same",
+        "compare": "different",
         "atoms": [
           "grp.classification.order-12-five-distinct.proof-three-questions"
         ],
-        "note": "Both use elements of order 4 and subgroups of order 6. The print asks first whether the group is cyclic, ours whether it is abelian"
+        "note": "Both use elements of order 4 and subgroups of order 6. The print asks first whether the group is cyclic, and its table then cannot separate $C_6 \\times C_2$ from $D_6$. Ours asks first whether it is abelian"
       },
       "print": {
         "where": "answer",
@@ -1401,6 +1408,7 @@
       "status": "exact",
       "atoms": [
         "x.grp.sylow.counting-elements.04",
+        "x.grp.classification.simple-groups-up-to-200.02",
         "grp.sylow.mersenne-order",
         "grp.sylow.eg-order-56-both-ways"
       ]
@@ -1582,7 +1590,8 @@
       "about": "A group of order 60 with more than one Sylow 5-subgroup is simple.",
       "status": "exact",
       "atoms": [
-        "grp.sylow.order-60-several-sylow-5"
+        "grp.sylow.order-60-several-sylow-5",
+        "x.grp.sylow.order-60-and-168.02"
       ],
       "answer": {
         "pdf": [
@@ -1593,7 +1602,8 @@
         "atoms": [
           "grp.sylow.order-60-several-sylow-5.proof-orders-of-a-normal-subgroup"
         ]
-      }
+      },
+      "note": "Part (a) of the problem is the same claim, put as its contrapositive."
     },
     {
       "id": "RG.x13.20",
@@ -1686,11 +1696,12 @@
         252
       ],
       "about": "If $S$ is a Sylow $p$-subgroup of $G$ not contained in the normal subgroup $N$, then $SN/N$ is a Sylow $p$-subgroup of $G/N$.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "x.grp.homs.second-isomorphism.13",
         "grp.sylow.sylow-of-quotient"
       ],
-      "note": "Ours holds also when $S \\le N$."
+      "note": "Ours does not need $S \\not\\le N$. The second atom says so, and says that $SN/N$ is trivial when $S \\le N$."
     },
     {
       "id": "RG.x13.25",

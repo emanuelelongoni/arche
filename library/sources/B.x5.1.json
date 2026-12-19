@@ -1,0 +1,97 @@
+{
+  "edition": {
+    "code": "B",
+    "name": "Bradley, Bryson and Terilla, Topology",
+    "version": "Supplied copy beginning at the preface",
+    "pages": 153,
+    "sha256": "3194751bec834fa34561225a0e73612e5c44e01cc2327376a4fc210449477997"
+  },
+  "assignment": "MA088",
+  "unit": "B.x5.1",
+  "passage": "B.p090-113",
+  "conventions": "The book writes L: C → D and R: D → C for the two functors, X and Y for objects of C and D, and ϕ for the bijection from D(LX, Y) to C(X, RY). The atoms write F, G, A, B and φ, as in cat.adjoint.hom, with the same direction of the bijection. Composites are read right to left. The arrows between two objects form a set, as the hom-functors to Set require.",
+  "occurrences": {
+    "B.x5.1": {
+      "order": 1,
+      "role": "prompt",
+      "section": "5 Exercises",
+      "label": "1",
+      "pdf": [113, 113],
+      "printed": [114, 114],
+      "y": 99.7,
+      "summary": "Show that definitions 5.1 and 5.2 are equivalent. One request without parts, hint or answer.",
+      "parts": ["intact"]
+    },
+    "B.x5.1.request": {
+      "order": 2,
+      "role": "passage",
+      "section": "5.1.1",
+      "label": "Remark after Definition 5.2",
+      "pdf": [93, 93],
+      "printed": [94, 94],
+      "y": 409.2,
+      "summary": "Leaves the equivalence of the two definitions to the reader. This is the same request as exercise 1.",
+      "parts": ["intact"]
+    },
+    "B.x5.1.hom": {
+      "order": 3,
+      "role": "passage",
+      "section": "5.1",
+      "label": "Definition 5.1 and equation (5.1)",
+      "pdf": [91, 91],
+      "printed": [92, 92],
+      "y": 151.8,
+      "summary": "Adjunction as a bijection from D(LX, Y) to C(X, RY) for each pair of objects, natural in both. The text then explains naturality by hom-functors, with one variable fixed at a time. Misprint: the sentence at y 409.2 writes the bijection as one from C(LX, Y) to D(X, RY). The two categories are interchanged there, since LX is an object of D and RY an object of C. Equation (5.1) and the hom-functors displayed before and after that sentence are correct. The general definition is the atom cat.adjoint.hom.",
+      "parts": ["intact"]
+    },
+    "B.x5.1.unit": {
+      "order": 4,
+      "role": "passage",
+      "section": "5.1.1",
+      "label": "Unit and counit as adjuncts of identities",
+      "pdf": [92, 92],
+      "printed": [93, 93],
+      "y": 161.8,
+      "summary": "Put Y = LX and X = RY in the bijection and take the images of the two identities. The text states that both families are natural and leaves the check to the reader. Steps 2 and 3 of the solution supply it.",
+      "parts": ["solution"]
+    },
+    "B.x5.1.transpose": {
+      "order": 5,
+      "role": "passage",
+      "section": "5.1.1",
+      "label": "An arrow recovered from its adjunct and the unit",
+      "pdf": [92, 93],
+      "printed": [93, 94],
+      "y": 412.0,
+      "summary": "Apply naturality in Y to the identity of LX and obtain f as R of its adjunct after the unit. This is the first formula of step 1 of the solution, with d the adjunct of f. The formula for the inverse by the counit is not printed. Misprint in scope: the text at y 437.2 claims a unique arrow g from RLX to RY with g after the unit equal to f. The calculation that follows shows only that one such g is R of the adjunct of f. What the bijection makes unique is the adjunct, an arrow from LX to Y.",
+      "parts": ["solution"]
+    },
+    "B.x5.1.unit-counit": {
+      "order": 6,
+      "role": "passage",
+      "section": "5.1.1",
+      "label": "Definition 5.2",
+      "pdf": [93, 93],
+      "printed": [94, 94],
+      "y": 311.1,
+      "summary": "Adjunction as two natural transformations, from the identity of C to RL and from LR to the identity of D, with two commuting triangles drawn for each X and each Y.",
+      "parts": ["unit-counit", "intact"]
+    },
+    "arche.adjunction.two-definitions": {
+      "order": 7,
+      "role": "independent-solution",
+      "origin": "Archē MA088, the two definitions of an adjunction",
+      "summary": "Compute the bijection and its inverse from the images of identities, and read off naturality of the counit and both triangles. In the other direction define both maps by the same formulas, cancel with naturality and one triangle each, and check both naturality conditions. Then check that each construction undoes the other. The unit, the counit and the formula for f are in section 5.1.1. The remaining argument is not in the book.",
+      "parts": ["solution"]
+    }
+  },
+  "successors": {
+    "unit-counit": "cat.adjoint.unit-counit",
+    "intact": "x.cat.adjoint.two-definitions",
+    "solution": "x.cat.adjoint.two-definitions.solution"
+  },
+  "gaps": {
+    "uniqueness": "The uniqueness claim at y 437.2 of physical page 92, read for arbitrary arrows from RLX to RY, has no refuting atom here.",
+    "review": "Independent mathematics review on the assembled revision, then owner acceptance."
+  }
+}

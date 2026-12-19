@@ -1,0 +1,80 @@
+id: x.ring.residues.endomorphisms.solution
+kind: solution
+cluster: residues
+status: draft
+solves: x.ring.residues.endomorphisms
+body: |-
+  *Idea.* The elements of $\mathbb{Q}/\mathbb{Z}$ that $n$ kills are the fractions $a/n$, and they form a copy of $\mathbb{Z}/n\mathbb{Z}$. An endomorphism sends $1/n$ to such a fraction, so it picks one class modulo $n$. The equation $1/m = (n/m)\cdot(1/n)$ says that these classes are compatible. Conversely, a compatible tuple tells us how to multiply each fraction.
+
+  Write $[q]$ for the class in $\mathbb{Q}/\mathbb{Z}$ of a rational number $q$, and $E = \operatorname{End}(\mathbb{Q}/\mathbb{Z})$ for the ring of additive endomorphisms, with composition as multiplication. For $m \mid n$ let $\rho_{n,m} \colon \mathbb{Z}/n\mathbb{Z} \to \mathbb{Z}/m\mathbb{Z}$ be the reduction. An element of $\hat{\mathbb{Z}}$ is a tuple $x = (x_n)_{n \ge 1}$ with $\rho_{n,m}(x_n) = x_m$ whenever $m \mid n$.
+
+  *Step 1: a class modulo $n$ as a fraction.* Let $n \ge 1$. For integers $a, b$ we have $[a/n] = [b/n]$ exactly when $(a-b)/n$ is an integer, that is, when $a \equiv b \pmod n$. So
+  $$e_n \colon \mathbb{Z}/n\mathbb{Z} \to \mathbb{Q}/\mathbb{Z}, \qquad e_n(a \bmod n) = [a/n],$$
+  is well defined and injective, and it preserves sums. Its image is the set of elements killed by $n$. Indeed $n[a/n] = [a] = 0$. If $n[q] = 0$, then $nq$ is an integer $a$, and $[q] = [a/n]$.
+
+  *Step 2: change of denominator.* Let $n = mk$ with $m, k \ge 1$. For $y \in \mathbb{Z}/n\mathbb{Z}$ we have
+  $$e_m(\rho_{n,m}(y)) = k\, e_n(y), \tag{1}$$
+  because for $y = a \bmod n$ both sides are $[a/m] = [ka/n]$.
+
+  *Step 3: numerators of an endomorphism.* Let $f \in E$ and $n \ge 1$. Since $n f([1/n]) = f([1]) = f(0) = 0$, step 1 gives exactly one class $f_n$ modulo $n$ with
+  $$e_n(f_n) = f([1/n]). \tag{2}$$
+  The integer $g(n)$ with $0 \le g(n) < n$ in the book's hint is the representative of $f_n$ in that range. Let $n = mk$. Then $[1/m] = k[1/n]$, so by (1) and (2)
+  $$e_m(f_m) = f([1/m]) = k f([1/n]) = k\, e_n(f_n) = e_m(\rho_{n,m}(f_n)).$$
+  Since $e_m$ is injective, $\rho_{n,m}(f_n) = f_m$. So $\Phi(f) = (f_n)_{n \ge 1}$ is an element of $\hat{\mathbb{Z}}$.
+
+  *Step 4: the endomorphism of a compatible tuple.* Let $x \in \hat{\mathbb{Z}}$. Every element of $\mathbb{Q}/\mathbb{Z}$ is $[a/n]$ for some integer $a$ and some $n \ge 1$. We want to put
+  $$\Psi(x)([a/n]) = a\, e_n(x_n). \tag{3}$$
+  This is the decisive point: the right side must not depend on the fraction. Suppose $[a/n] = [b/m]$, and let $N = nm$. By (1) and the compatibility of $x$ we have $e_n(x_n) = m\, e_N(x_N)$ and $e_m(x_m) = n\, e_N(x_N)$. Hence
+  $$a\, e_n(x_n) - b\, e_m(x_m) = (am - bn)\, e_N(x_N).$$
+  Now $[am/N] = [a/n] = [b/m] = [bn/N]$, so $N$ divides $am - bn$ by step 1. Since $N$ kills $e_N(x_N)$, the difference is $0$. So $\Psi(x)$ is a well-defined map. It preserves sums, because two elements can be written with a common denominator $N$, and $(a+b)\,e_N(x_N) = a\,e_N(x_N) + b\,e_N(x_N)$. So $\Psi(x) \in E$.
+
+  *Step 5: $\Phi$ and $\Psi$ are inverse to each other.* Let $x \in \hat{\mathbb{Z}}$. By (3) with $a = 1$, $\Psi(x)([1/n]) = e_n(x_n)$. So $x_n$ is the class that (2) assigns to $\Psi(x)$, and $\Phi(\Psi(x)) = x$. Let $f \in E$. By (3) and (2),
+  $$\Psi(\Phi(f))([a/n]) = a\, e_n(f_n) = a f([1/n]) = f([a/n]),$$
+  and $\Psi(\Phi(f)) = f$.
+
+  *Step 6: $\Phi$ is a ring homomorphism.* Let $f, h \in E$ and $n \ge 1$. We compare classes modulo $n$ through the injective map $e_n$.
+
+  - Sum: $(f+h)([1/n]) = e_n(f_n) + e_n(h_n) = e_n(f_n + h_n)$, so $(f+h)_n = f_n + h_n$.
+  - Identity: $\operatorname{id}([1/n]) = [1/n] = e_n(1)$, so $\operatorname{id}_n = 1$.
+  - Product: let $a, b$ be integers that represent $f_n$ and $h_n$. Then $(f \circ h)([1/n]) = f([b/n]) = b f([1/n]) = [ab/n] = e_n(f_n h_n)$, so $(f \circ h)_n = f_n h_n$.
+
+  Hence $\Phi \colon \operatorname{End}(\mathbb{Q}/\mathbb{Z}) \to \hat{\mathbb{Z}}$ is an isomorphism of rings with inverse $\Psi$. $\blacksquare$
+
+  *Where the hypotheses enter.* The compatibility of a tuple is used only in step 4, to make (3) independent of the fraction. Step 3 shows that every endomorphism supplies it. For $n = 1$ there is only one class, and (2) says $0 = f(0)$.
+source:
+  path: library/sources/A.xVIII.1.20.json
+  part: endomorphisms-solution
+references:
+- arche.residues.numerators
+requires:
+- atom: ring.residues.all
+  capability: apply
+  reason: It gives the reductions along divisibility, the compatible tuples and their coordinatewise ring operations.
+steps:
+- id: fractions
+  output: The map sending a mod n to the class of a/n is an injective additive map whose image is the set of elements killed by n.
+- id: denominators
+  output: If n = mk, the fraction of the reduction of y modulo m is k times the fraction of y.
+  after:
+  - fractions
+  inputs:
+  - ring.residues.all
+- id: numerators
+  output: An endomorphism f sends 1/n to the fraction of exactly one class f_n, and these classes are compatible.
+  after:
+  - fractions
+  - denominators
+- id: extend
+  output: For a compatible tuple x the rule a/n ↦ a times the fraction of x_n does not depend on the fraction and preserves sums.
+  after:
+  - fractions
+  - denominators
+- id: inverse
+  output: The two assignments are inverse to each other, by evaluation at 1/n and at a/n.
+  after:
+  - numerators
+  - extend
+- id: operations
+  output: The class assigned to a sum, to the identity and to a composite is the sum, 1 and the product.
+  after:
+  - numerators

@@ -43,3 +43,10 @@ steps:
   output: The case C(M) gives the statement for a given monoid.
   after:
   - all
+lean:
+  path: lean/Arche/Lessons/Category/OneObjectMonoids.lean
+  declaration: Arche.Lessons.Category.OneObjectMonoids.groupsAreInvertible
+  scope: Both parts, for any Mathlib category with exactly one object and for any monoid, in independent universes.
+    That a monoid is a group means that some group structure has it as underlying monoid. inverseArrowIffElement
+    is step 1, isAGroup_iff and groupIffAllIso are step 2, and step 3 applies part 1 to the category of M through
+    monoidRoundTrip. The clause on inverse elements and inverse arrows is included.

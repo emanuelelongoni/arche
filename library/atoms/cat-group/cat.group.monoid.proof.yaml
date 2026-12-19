@@ -63,3 +63,13 @@ steps:
     for commutative M.
   after:
   - category
+lean:
+  path: lean/Arche/Lessons/Category/OneObjectMonoids.lean
+  declaration: Arche.Lessons.Category.OneObjectMonoids.monoidsAreOneObjectCategories
+  scope: All four parts, for any monoid, any type with a chosen object and any Mathlib category with exactly
+    one object, in independent universes. In Lean f ≫ g is the prose g ∘ f. ofMonoid is steps 1 and 2 and takes
+    its laws from the lemmas for monoids in OneObject.lean. endsMatch and arrows are step 3. monoidRoundTrip,
+    categoryRoundTrip (the same object, so equal categories), rename, renameBack and renameRoundTrips (another
+    object, so two functors that undo each other) are step 4. otherOrder is step 5, with the opposite category
+    on the same objects. Mathlib's SingleObj and End are not used. The remark on universes is not a separate
+    clause.

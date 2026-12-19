@@ -1,0 +1,37 @@
+id: fld.symm.lex-total.proof
+kind: proof
+cluster: symmetric-polynomials
+status: draft
+proves: fld.symm.lex-total
+body: |-
+  *Idea.* Two exponents are compared at the first index where they differ. For three exponents the smaller of the two indices decides.
+
+  *Step 1: no exponent precedes itself.* The relation $a \prec a$ would need an index $i$ with $a_i < a_i$.
+
+  *Step 2: transitivity.* Let $i$ be an index for $a \prec b$ and $k$ an index for $b \prec c$, and put $m = \min(i, k)$. For $j < m$ we have $a_j = b_j = c_j$. At $m$ we have $a_m \le b_m \le c_m$. The first inequality is strict if $m = i$, and the second is strict if $m = k$. So $a_m < c_m$, and $a \prec c$.
+
+  *Step 3: comparison.* Let $a \neq b$ and let $i$ be the least index with $a_i \neq b_i$. Then $a_j = b_j$ for $j < i$. If $a_i < b_i$, then $a \prec b$, and if $b_i < a_i$, then $b \prec a$.
+
+  *Step 4: the largest element.* We use induction on the size of the finite set. A set with one element is clear. Suppose that $a$ is the largest element of $S$, and add a new exponent $b$. By step 3 either $b \prec a$, and $a$ is still the largest, or $a \prec b$. In the second case step 2 shows that every element of $S$ precedes $b$, so $b$ is the largest. There cannot be two largest elements $a \neq b$. They would satisfy $a \prec b$ and $b \prec a$, hence $a \prec a$ by step 2, against step 1. $\blacksquare$
+source:
+  path: library/sources/F.p084-087.symmetric.json
+  part: order.total.proof
+references:
+- arche.symm.order
+requires:
+- atom: fld.symm.lex-order
+  capability: apply
+  reason: Every step works with the first index at which two exponents differ.
+steps:
+- id: irreflexive
+  output: No exponent precedes itself.
+- id: transitive
+  output: If a precedes b and b precedes c, then a precedes c, by the smaller of the two indices.
+- id: compare
+  output: Two different exponents are comparable, at the least index where they differ.
+- id: largest
+  output: Every nonempty finite set of exponents has exactly one largest element.
+  after:
+  - irreflexive
+  - transitive
+  - compare

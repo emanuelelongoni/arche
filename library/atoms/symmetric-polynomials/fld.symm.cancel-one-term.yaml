@@ -1,0 +1,32 @@
+id: fld.symm.cancel-one-term
+kind: statement
+cluster: symmetric-polynomials
+status: draft
+body: |-
+  Let $R$ be a commutative ring with identity and let $p \in R[t_1, \dots, t_n]$ be a nonzero symmetric polynomial with leading term $c\, t^a$ in the lexicographic order. Put
+  $$e = (a_1 - a_2,\; a_2 - a_3,\; \dots,\; a_{n-1} - a_n,\; a_n), \qquad q = p - c\, s_1^{a_1 - a_2} s_2^{a_2 - a_3} \cdots s_{n-1}^{a_{n-1} - a_n} s_n^{a_n} .$$
+
+  1. The entries of $e$ are natural numbers, and $T(e) = a$.
+  2. $q$ is symmetric.
+  3. The leading term has been cancelled. The coefficient of $q$ at $a$ is $0$, and every exponent that occurs in $q$ precedes $a$.
+
+  So $q = 0$, or $q$ is a nonzero symmetric polynomial whose leading exponent precedes that of $p$.
+
+  The coefficient $c$ is used as it stands and nothing is divided. So the step works over every commutative ring, and over $\mathbb{Z}$ it stays within integer coefficients.
+
+  *Degenerate cases.* If $p = c$ is constant, then $a = 0$, the subtracted product is $c$, and $q = 0$.
+
+  *Not claimed here.* This is a single step. That finitely many such steps always reach $0$ needs a further property of the order, and it would give one direction of Newton's theorem, Roman's Theorem 3.11. Roman proves that theorem in another way, by induction on $n$ and without leading terms.
+source:
+  path: library/sources/F.p084-087.symmetric.json
+  part: cancel
+references:
+- F.symm.newton
+- arche.symm.cancel
+requires:
+- atom: fld.symm.lex-order
+  capability: read
+  reason: Leading terms are taken in the lexicographic order.
+- atom: fld.symm.elementary
+  capability: read
+  reason: The polynomials s_k, symmetric polynomials and T(e) are defined there.

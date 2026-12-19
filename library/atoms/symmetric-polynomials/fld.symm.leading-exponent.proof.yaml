@@ -1,0 +1,56 @@
+id: fld.symm.leading-exponent.proof
+kind: proof
+cluster: symmetric-polynomials
+status: draft
+proves: fld.symm.leading-exponent
+body: |-
+  *Idea.* Read the product as a polynomial in $t_1$ alone. Its highest power of $t_1$ is multiplied by a product of the same kind in $t_2, \dots, t_n$. The lexicographic order also looks at the exponent of $t_1$ first, so induction on $n$ gives both parts together.
+
+  *Step 1: remove one variable.* Let $n \ge 1$ and write $s'_k = s_k(t_2, \dots, t_n)$. For $k \ge 1$ sort the $k$-element subsets $S$ of $\lbrace 1, \dots, n \rbrace$ by whether they contain $1$. If $1 \in S$, the remaining $k - 1$ elements form an arbitrary $(k-1)$-element subset of $\lbrace 2, \dots, n \rbrace$. If $1 \notin S$, then $S$ is a $k$-element subset of $\lbrace 2, \dots, n \rbrace$. So
+  $$s_k = t_1 s'_{k-1} + s'_k .$$
+  Here $s'_0 = 1$, and $s'_n = 0$ because $\lbrace 2, \dots, n \rbrace$ has only $n - 1$ elements.
+
+  *Step 2: the highest power of $t_1$.* This is the decisive step. View
+  $$s^e = \prod_{k=1}^{n} \bigl( t_1 s'_{k-1} + s'_k \bigr)^{e_k}$$
+  as a polynomial in $t_1$ with coefficients in $R[t_2, \dots, t_n]$. Put $N = e_1 + \dots + e_n$. The product has $N$ factors, and each has degree at most $1$ in $t_1$. So no power of $t_1$ above $t_1^N$ occurs. The power $t_1^N$ arises only by taking the term $t_1 s'_{k-1}$ from every factor. Its coefficient is therefore
+  $$\prod_{k=1}^{n} (s'_{k-1})^{e_k} = (s'_1)^{e_2} (s'_2)^{e_3} \cdots (s'_{n-1})^{e_n},$$
+  because $s'_0 = 1$. This is the product $s'^{\,e'}$ in the $n - 1$ variables $t_2, \dots, t_n$, with $e' = (e_2, \dots, e_n)$.
+
+  *Step 3: the marked exponent splits in the same way.* By definition $T(e) = (N, T(e'))$. Its first entry is $N$, and the remaining entries are the sums $e_i + \dots + e_n$ with $i \ge 2$.
+
+  *Step 4: induction on $n$.* For $n = 0$ the product is $1$, and the empty exponent is the only one. Let $n \ge 1$ and assume both parts for $n - 1$ variables.
+
+  Part 1. By steps 2 and 3 the coefficient of $s^e$ at $T(e) = (N, T(e'))$ is the coefficient of $s'^{\,e'}$ at $T(e')$. That is $1$ by the induction hypothesis.
+
+  Part 2. Let $a = (a_1, a')$ occur in $s^e$. By step 2, $a_1 \le N$. If $a_1 < N$, then $a \prec T(e)$, decided at the first index. If $a_1 = N$, then $a'$ occurs in $s'^{\,e'}$. By the induction hypothesis $a' = T(e')$ or $a' \prec T(e')$. Putting the same first entry $N$ in front gives $a = T(e)$ or $a \prec T(e)$. $\blacksquare$
+
+  *Where the convention enters.* Step 2 takes out the variable $t_1$ because $\prec$ compares the exponents of $t_1$ first. This is the only property of the order that is used.
+
+  *The printed proof.* Roman proves part 1 by the same induction, starting at $n = 1$. He calls the terms with $t_1^N$ the monomials divisible by $t_1^N$. That no higher power occurs is what makes the two descriptions agree. Part 2 comes from the terms he sets aside. In his proof of the recursion in step 1, for $k = n$, the second member of the displayed chain lacks the factor $t_1$. It should read $t_1 t_2 \cdots t_n + 0$.
+source:
+  path: library/sources/F.p084-087.symmetric.json
+  part: leading.proof
+references:
+- F.p084-087.symmetric
+- F.symm.lemma.proof
+requires:
+- atom: fld.symm.lex-order
+  capability: apply
+  reason: Step 4 compares exponents at the first index where they differ.
+- atom: fld.symm.elementary
+  capability: apply
+  reason: Step 1 sorts the subsets in the definition of s_k, and step 3 splits the sums that define T(e).
+steps:
+- id: recursion
+  output: s_k = t₁ s′_{k−1} + s′_k for k ≥ 1, with s′ the elementary symmetric polynomials in t₂, …, tₙ.
+- id: top-power
+  output: The degree of s^e in t₁ is at most N = e₁ + … + eₙ, and the coefficient of t₁^N is s′^{e′} with e′ = (e₂, …, eₙ).
+  after:
+  - recursion
+- id: split
+  output: T(e) = (N, T(e′)).
+- id: induct
+  output: The coefficient at T(e) is 1, and every other exponent that occurs precedes T(e).
+  after:
+  - top-power
+  - split

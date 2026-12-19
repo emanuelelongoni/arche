@@ -425,9 +425,10 @@
         96
       ],
       "about": "An epi-mono factorisation writes an arrow as an epic arrow followed by a monic one.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The notion is not defined for categories. Closest: `cat.quotients.comparison`, `grp.order.canonical-factorisation`."
+      "status": "exact",
+      "atoms": [
+        "cat.factor.epi-mono"
+      ]
     },
     {
       "id": "S.t26",
@@ -437,18 +438,16 @@
         97
       ],
       "about": "Every function factors as an epic arrow followed by a monic one, through its image.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "cat.factor.through-image",
         "cat.quotients.comparison",
-        "cat.quotients.maps",
         "grp.order.canonical-factorisation"
       ],
-      "gap": "The surjection and the inclusion are held; that they are epic and monic in the sense of categories is not put together.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "cat.quotients.comparison.proof-elements",
-          "cat.quotients.comparison.proof-arrows"
+          "cat.factor.through-image.proof"
         ]
       }
     },
@@ -460,11 +459,16 @@
         97
       ],
       "about": "In some categories an arrow has no such factorisation, as a small one-object category shows.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Missing: an example of an arrow without an epi-mono factorisation.",
+      "status": "exact",
+      "atoms": [
+        "cat.factor.always-exists.witness",
+        "cat.factor.always-exists"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.factor.always-exists.witness"
+        ]
       }
     },
     {
@@ -475,18 +479,24 @@
         97
       ],
       "about": "Two epi-mono factorisations of a function pass through isomorphic sets; the reader is asked to see why.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "cat.quotients.comparison",
-        "grp.order.canonical-factorisation"
+        "cat.factor.sets-unique"
       ],
-      "gap": "Proved between the set of classes and the image only. Missing: any two factorisations, the isomorphism commuting with both, and the problem put to the reader.",
       "proof": {
-        "compare": "not-printed"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.factor.sets-unique.proof"
+        ],
+        "note": "The book asks the reader to think it through, and refers to Theorem 237 on toposes."
       },
       "question": {
-        "state": "none"
-      }
+        "state": "set",
+        "atoms": [
+          "x.cat.factor.sets"
+        ]
+      },
+      "note": "The atom adds that the bijection is the only function that respects the monic arrows, and that it respects the epic arrows."
     },
     {
       "id": "S.n9.4.nat-int",
@@ -496,11 +506,18 @@
         97
       ],
       "about": "Among monoids the inclusion of the natural numbers in the integers has two factorisations through non-isomorphic objects.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Not held; needs the monic and epic inclusion of the natural numbers in the integers. Closest: `cat.cancel.balance`.",
+      "status": "exact",
+      "atoms": [
+        "cat.factor.same-middle.witness",
+        "cat.factor.same-middle",
+        "cat.group.nat-int"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "cat.factor.same-middle.witness"
+        ],
+        "note": "The book states that the two monoids are not isomorphic. The atom proves it."
       }
     },
     {
@@ -511,14 +528,23 @@
         97
       ],
       "about": "What is the epic arrow in the factorisation of the map from a disjoint union induced by two subsets?",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Neither the example nor the question is held. Closest: `cat.quotients.maps`.",
+      "status": "exact",
+      "atoms": [
+        "cat.factor.through-image",
+        "x.cat.factor.sets"
+      ],
       "proof": {
-        "compare": "not-held"
+        "compare": "not-printed",
+        "atoms": [
+          "cat.factor.through-image.proof",
+          "x.cat.factor.sets.solution"
+        ]
       },
       "question": {
-        "state": "none"
+        "state": "set",
+        "atoms": [
+          "x.cat.factor.sets"
+        ]
       }
     },
     {

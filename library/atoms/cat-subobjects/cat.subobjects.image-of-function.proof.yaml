@@ -1,0 +1,56 @@
+id: cat.subobjects.image-of-function.proof
+kind: proof
+cluster: cat-subobjects
+status: draft
+body: |-
+  *Idea.* If $f$ passes through $I'$ on its way to $Y$, then $m'$ reaches every value of $f$. Since $m'$ is injective, each value can be pulled back to exactly one element of $I'$.
+
+  *Part 1.* Let $e \colon X \to f[X]$ send $x$ to $f(x)$. Then $f = m \circ e$, and $m$ is injective, hence monic. So $f$ factors through the subobject $(f[X], m)$.
+
+  Now let $f = m' \circ e'$ with $m' \colon I' \to Y$ monic, that is, injective. Let $y$ be in $f[X]$, say $y = f(x)$. Then $y = m'(e'(x))$. So $y$ is a value of $m'$, and there is exactly one element $u(y)$ of $I'$ with $m'(u(y)) = y$. This defines a function $u \colon f[X] \to I'$, and $m' \circ u = m$. So $(f[X], m) \preccurlyeq (I', m')$. The element $u(y)$ does not depend on $x$, because it is determined by $y$ alone. We do not assume that $e'$ is epic.
+
+  *Part 2.* By part 1 and part 3 of [[cat.subobjects.image-unique]], the image $(I, n)$ is equivalent to $(f[X], m)$. Equivalent subobjects of a set have the same image, by [[cat.receipts.image]]. So $n[I] = m[f[X]] = f[X]$. Since $n$ is injective, it gives a bijection from $I$ to $n[I]$.
+
+  *Part 3.* By [[cat.receipts.image]], $m'$ factors through $m$ exactly when $m'[I'] \subseteq f[X]$. The other inclusion $f[X] \subseteq m'[I']$ always holds, since $f(x) = m'(e'(x))$. So $m'$ factors through $m$ exactly when the two sets are equal. In the example $1_Y$ has the image $\lbrace 0, 1 \rbrace$, and $f[X] = \lbrace 0 \rbrace$. $\blacksquare$
+
+  *Small case.* If $X$ is empty, then $f[X]$ is empty, $u$ is the empty function, and everything above remains true.
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.subobjects.image-unique
+- cat.receipts.image
+proves: cat.subobjects.image-of-function
+annotations:
+  provenance:
+  - 'Written by Archē for #519.'
+requires:
+- atom: cat.subobjects.image
+  capability: apply
+  reason: Check the two properties.
+- atom: cat.cancel.injective
+  capability: apply
+  reason: Pass between monic and injective functions.
+- atom: cat.subobjects.image-unique
+  capability: apply
+  reason: Two images of the same arrow are equivalent.
+- atom: cat.receipts.image
+  capability: apply
+  reason: Compare subobjects of a set by their images.
+- atom: cat.quotients.maps
+  capability: apply
+  reason: Use the description of the image and of its inclusion.
+steps:
+- id: least
+  output: Each value y of f has exactly one preimage u(y) under m′, and m′ ∘ u = m.
+- id: any-image
+  output: Any image (I, n) is equivalent to the usual one, so n is a bijection onto f[X].
+  after:
+  - least
+- id: way-back
+  output: m′ factors through m exactly when m′ has no values beyond those of f.
+lean:
+  path: lean/Arche/Lessons/Category/ImagesInCategories.lean
+  declaration: Arche.Lessons.Category.ImagesInCategories.imageOfFunction
+  scope: Parts 1 to 3 for sets of one arbitrary universe, the empty set included, and the example with {0} and {0,
+    1}. usualImage is part 1 with the written choice of the only preimage, anyImage is part 2 and wayBack part
+    3.

@@ -1,0 +1,32 @@
+id: x.cat.subobjects.spaces
+kind: problem
+cluster: cat-subobjects
+status: draft
+body: |-
+  In the category of sets the equivalence classes of subobjects of $X$ match the subsets of $X$, and in the category of groups the classes of subobjects of $G$ match the subgroups of $G$. In both cases a class is sent to its image. This problem asks why the same does not work in the category $\mathbf{Top}$ of topological spaces and continuous maps. A *subspace* of a space $X$ is a subset $A$ with the topology whose open sets are the sets $U \cap A$ with $U$ open in $X$.
+
+  (a) Show that a subspace with its inclusion is a subobject of $X$, and that different subspaces are never equivalent as subobjects.
+
+  (b) Let $I = \lbrace 0, 1 \rbrace$ with the indiscrete topology. Find a subobject of $I$ that is not equivalent to any subspace of $I$ with its inclusion.
+
+  (c) In the case of sets, an injection $r$ factors through an injection $s$ as soon as the image of $r$ is contained in the image of $s$. Say where the proof of this fails for spaces. Then show that there is no bijection at all between the classes of subobjects of $I$ and the subspaces of $I$.
+source:
+  path: library/evidence/smith-subobjects.md
+references: []
+task:
+  level: 2
+  marking: judged
+  form: explain
+annotations:
+  provenance:
+  - 'Written by Archē for #518.'
+requires:
+- atom: cat.subobjects.subobject
+  capability: read
+  reason: All parts are about subobjects and their equivalence.
+- atom: cat.receipts.sub
+  capability: read
+  reason: Part (c) counts classes of subobjects.
+- atom: top.limits.continuity
+  capability: read
+  reason: The arrows are the continuous maps.

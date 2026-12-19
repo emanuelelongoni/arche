@@ -24,6 +24,7 @@ import Arche.Lessons.Category.Equalisers
 import Arche.Lessons.Category.Evaluation
 import Arche.Lessons.Category.EvaluationBoundary
 import Arche.Lessons.Category.ExactKernel
+import Arche.Lessons.Category.Factorisations
 import Arche.Lessons.Category.FamilyProducts
 import Arche.Lessons.Category.Ferry
 import Arche.Lessons.Category.FiniteProducts
@@ -36,6 +37,7 @@ import Arche.Lessons.Category.GroupEpis
 import Arche.Lessons.Category.FunctionCategories
 import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.HomotopicCohomology
+import Arche.Lessons.Category.ImagesInCategories
 import Arche.Lessons.Category.InternalGroups
 import Arche.Lessons.Category.IsomorphismRules
 import Arche.Lessons.Category.JointlyMonic
@@ -68,6 +70,7 @@ import Arche.Lessons.Category.SizeOfCategories
 import Arche.Lessons.Category.SlipSquare
 import Arche.Lessons.Category.StructuredCategories
 import Arche.Lessons.Category.SubobjectMeets
+import Arche.Lessons.Category.Subobjects
 import Arche.Lessons.Category.SwapByReadings
 import Arche.Lessons.Category.TerminalFactors
 import Arche.Lessons.Category.TerminalObjects

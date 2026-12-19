@@ -1,0 +1,24 @@
+id: cat.factor.same-middle
+kind: refuted-claim
+cluster: cat-factor
+status: draft
+body: |-
+  **False: "in every category, two epi-mono factorisations of the same arrow go through isomorphic objects."**
+
+  *Why it is tempting.* It is true in the category of sets ([[cat.factor.sets-unique]]). There the middle set is always a copy of the image.
+
+  *What is missing.* The proof for sets reads epic as surjective. In another category an epic arrow may miss a part of its target. Then the middle object need not be determined.
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.factor.sets-unique
+annotations:
+  provenance:
+  - 'Written by Archē for #482.'
+requires:
+- atom: cat.factor.epi-mono
+  capability: read
+  reason: The claim compares two such factorisations.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The claim is that the middle objects are isomorphic.

@@ -84,12 +84,15 @@ proof by transport of a square.
 * [216–219 (198–201)](../sources/S.p216-219.triangles.json).
   Use Definitions 91–92 and the inverse direction of Theorem 107(3)
   in Set. Keep `M022/S.p216-219/order/factorisation` for the
-  opening two questions, the argument against a preferred inclusion,
-  the image comparison, examples, the mediator’s monicity and uniqueness,
-  both relation laws and the full categorical biconditional via Theorem 23.
+  opening two questions and the argument against a preferred inclusion.
+  The image comparison, examples, the mediator’s monicity and uniqueness,
+  both relation laws and the full categorical biconditional are covered
+  since #518 by the atoms of [smith-subobjects.md](smith-subobjects.md).
 * **220–223 (202–205)**. `M022/S.p220-223/images/least` keeps
-  Theorem 108, Definition 93 and its comparison question, the size
-  discussion, Theorem 109 and the Grp, Vect and Top comparisons.
+  Theorem 108 (2). Part (1), Definition 93 and its comparison question,
+  the size discussion, Theorem 109 and the Grp, Vect and Top comparisons
+  are covered since #518 and #519 by the atoms of
+  [smith-subobjects.md](smith-subobjects.md).
   Preserve the alternate conventions for subobjects. Definition 94 and
   Theorem 111 are drafted in [the pullback as a meet](../atoms/cat-receipts/cat.receipts.meet.yaml),
   and Theorem 110 in [the meet of classes](../atoms/cat-receipts/cat.receipts.meet-classes.yaml)

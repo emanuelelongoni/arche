@@ -1,0 +1,32 @@
+id: cat.factor.through-image
+kind: statement
+cluster: cat-factor
+status: draft
+body: |-
+  **Theorem (every function factors through its image).** Work in the category of sets.
+
+  1. Let $f \colon A \to B$ be a function with image $f[A] = \lbrace f(a) : a \in A \rbrace$. Let $e \colon A \to f[A]$ send $a$ to $f(a)$, and let $m \colon f[A] \to B$ be the inclusion. Then $e$ is epic, $m$ is monic and $f = m \circ e$. So every arrow of the category of sets has an epi-mono factorisation.
+  2. *Two subsets side by side.* Let $C$ and $C'$ be subsets of a set $D$. Their disjoint union is
+     $$C \sqcup C' = (C \times \lbrace 0 \rbrace) \cup (C' \times \lbrace 1 \rbrace) .$$
+     Let $j \colon C \sqcup C' \to D$ forget the label, so $j(x, t) = x$. The image of $j$ is $C \cup C'$. So the epic arrow of part 1 is
+     $$e \colon C \sqcup C' \to C \cup C', \qquad e(x, t) = x .$$
+     It glues the two copies of each element of $C \cap C'$ together, and it identifies nothing else. So $e$ is an isomorphism if and only if $C \cap C' = \varnothing$.
+
+  The set $A$ may be empty. Then $f[A]$ is empty too, and $e$ is the identity arrow of $\varnothing$.
+source:
+  path: library/evidence/smith-subobjects.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #482.'
+requires:
+- atom: cat.factor.epi-mono
+  capability: read
+  reason: The theorem provides such a factorisation.
+- atom: cat.quotients.maps
+  capability: read
+  reason: The image and the two functions e and m are defined there.
+relations:
+- relation: illuminates
+  target: cat.quotients.comparison
+  reason: There the function onto the image is split once more, into the projection to classes followed by a bijection.

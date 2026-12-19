@@ -1,0 +1,66 @@
+id: cat.subobjects.always-has-image.witness
+kind: witness
+cluster: cat-subobjects
+status: draft
+body: |-
+  *The category.* Take three sets as objects: $X = \lbrace p, q \rbrace$ with $p \neq q$, where $p$ and $q$ are not numbers, $A = \lbrace 0, 1 \rbrace$ and $Y = \lbrace 0, 1, 2 \rbrace$. Take the three identity functions and the following five functions as arrows.
+
+  - $t \colon X \to X$ exchanges $p$ and $q$.
+  - $e \colon X \to A$ sends $p$ and $q$ to $0$.
+  - $m \colon A \to Y$ has $m(0) = 0$ and $m(1) = 1$.
+  - $n \colon A \to Y$ has $n(0) = 0$ and $n(1) = 2$.
+  - $f \colon X \to Y$ sends $p$ and $q$ to $0$.
+
+  *Step 1: this is a category.* The composites of two arrows that are not identity arrows are
+  $$t \circ t = 1_X, \qquad e \circ t = e, \qquad f \circ t = f, \qquad m \circ e = f, \qquad n \circ e = f .$$
+  All of them are in the list. Composition of functions is associative, so the laws of a category hold.
+
+  *Step 2: the subobjects of $Y$.* The arrows into $Y$ are $1_Y$, $m$, $n$ and $f$. The first three are injective, hence monic ([[cat.cancel.by-underlying-function]]). The arrow $f$ is not monic, because $f \circ t = f = f \circ 1_X$ and $t \neq 1_X$. So the subobjects of $Y$ are $(Y, 1_Y)$, $(A, m)$ and $(A, n)$. The arrow $f$ factors through each of them:
+  $$f = 1_Y \circ f = m \circ e = n \circ e .$$
+
+  *Step 3: none of them is least.* This is the decisive step. The only arrow from $A$ to $A$ is $1_A$. So $m = n \circ h$ would give $m = n$, which is false, since $m(1) = 1$ and $n(1) = 2$. Hence $(A, m) \not\preccurlyeq (A, n)$, and in the same way $(A, n) \not\preccurlyeq (A, m)$. There is no arrow from $Y$ to $A$, so $(Y, 1_Y) \not\preccurlyeq (A, m)$. So each of the three fails to be included in some other one, and $f$ has no image in this category. $\blacksquare$
+
+  *What is missing.* As a function, $f$ has the usual image $\lbrace 0 \rbrace$. It lies inside the images of $m$ and of $n$. But $\lbrace 0 \rbrace$ is not an object of this category.
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.cancel.by-underlying-function
+refutes: cat.subobjects.always-has-image
+annotations:
+  provenance:
+  - 'Written by Archē for #519.'
+requires:
+- atom: cat.subobjects.image
+  capability: apply
+  reason: Test each candidate against the definition.
+- atom: cat.subobjects.subobject
+  capability: apply
+  reason: List the subobjects of Y and compare them by inclusion.
+- atom: cat.cancel.by-underlying-function
+  capability: apply
+  reason: An injective arrow is monic when arrows are functions.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: The equation f ∘ t = f ∘ 1 shows that f is not monic.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Check the composites and the laws of a category.
+steps:
+- id: category
+  output: The eight functions are closed under composition.
+- id: subobjects
+  output: The subobjects of Y are 1_Y, m and n, and f factors through all three.
+  after:
+  - category
+- id: no-least
+  output: m and n are not included in each other, and 1_Y is not included in m.
+  after:
+  - subobjects
+lean:
+  path: lean/Arche/Lessons/Category/ImagesInCategories.lean
+  declaration: Arche.Lessons.Category.ImagesInCategories.arrowWithoutImage
+  scope: The category has the sets Bool, Fin 2 and Fin 3 as objects, with false and true for p and q, and the listed
+    functions as arrows. listed checks the composites one pair of objects at a time and is step 1, with
+    allArrows for the complete list of arrows and tNeOne and mNeN for the two inequalities. threeSubobjects is
+    step 2 and noLeast step 3. The last clause refutes the claim for categories in the lowest universe. The
+    closing remark on the usual image is usualImageMissing.

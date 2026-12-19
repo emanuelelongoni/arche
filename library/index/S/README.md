@@ -19,7 +19,7 @@ python3 tools/source.py cat.cancel.mono  # an atom: see book_index in the report
 | [6. Diagrams, informally](chapter-6.md) | 10 | 10 | 0 | 0 | 0 | 0 of 0 | 2 of 2 | 5 of 10 | 0 of 10 | 3 |
 | [7. Categories beget categories](chapter-7.md) | 27 | 18 | 0 | 7 | 2 | 1 of 7 | 4 of 5 | 11 of 27 | 0 of 27 | 2 |
 | [8. Kinds of arrows](chapter-8.md) | 36 | 34 | 1 | 0 | 1 | 3 of 6 | 21 of 22 | 25 of 36 | 0 of 36 | 1 |
-| [9. Isomorphisms and isomorphic objects](chapter-9.md) | 29 | 22 | 0 | 3 | 4 | 1 of 4 | 9 of 12 | 20 of 29 | 0 of 29 | 1 |
+| [9. Isomorphisms and isomorphic objects](chapter-9.md) | 29 | 28 | 0 | 1 | 0 | 3 of 4 | 11 of 11 | 24 of 29 | 0 of 29 | 1 |
 | [10. Initial and terminal objects](chapter-10.md) | 42 | 27 | 1 | 4 | 10 | 1 of 4 | 12 of 14 | 26 of 42 | 0 of 42 | 1 |
 | [11. Pairs and products, pre-categorially](chapter-11.md) | 14 | 12 | 0 | 1 | 1 | 0 of 0 | 6 of 6 | 13 of 14 | 0 of 14 | 2 |
 | [12. Categorial products and coproducts](chapter-12.md) | 35 | 15 | 2 | 9 | 9 | 1 of 3 | 8 of 14 | 13 of 35 | 0 of 35 | 1 |
@@ -33,11 +33,11 @@ python3 tools/source.py cat.cancel.mono  # an atom: see book_index in the report
 | [20. Limits and colimits defined](chapter-20.md) | 31 | 4 | 0 | 5 | 22 | 0 of 10 | 0 of 13 | 3 of 31 | 0 of 31 | 2 |
 | [21. Pullbacks and pushouts](chapter-21.md) | 28 | 4 | 5 | 7 | 12 | 0 of 9 | 4 of 20 | 11 of 28 | 0 of 28 | 4 |
 | [22. The existence of limits](chapter-22.md) | 19 | 1 | 0 | 7 | 11 | 0 of 0 | 1 of 14 | 5 of 19 | 0 of 19 | 2 |
-| [23. Subobjects](chapter-23.md) | 26 | 9 | 0 | 9 | 8 | 0 of 2 | 3 of 16 | 12 of 26 | 0 of 26 | 0 |
+| [23. Subobjects](chapter-23.md) | 26 | 24 | 0 | 0 | 2 | 2 of 2 | 12 of 15 | 21 of 26 | 0 of 26 | 0 |
 | [24. Subobject classifiers](chapter-24.md) | 34 | 3 | 3 | 9 | 19 | 0 of 4 | 3 of 23 | 12 of 34 | 1 of 34 | 3 |
 | [25. Power objects](chapter-25.md) | 8 | 2 | 0 | 1 | 5 | 0 of 1 | 1 of 4 | 2 of 8 | 1 of 8 | 0 |
 | [26. An axiom of infinity: NNOs](chapter-26.md) | 26 | 7 | 1 | 4 | 14 | 3 of 6 | 2 of 12 | 6 of 26 | 0 of 26 | 1 |
-| **Chapters indexed** | 642 | 365 | 26 | 85 | 166 | 43 of 104 | 140 of 284 | 323 of 642 | 8 of 642 | 33 |
+| **Chapters indexed** | 642 | 386 | 26 | 74 | 156 | 47 of 104 | 151 of 282 | 336 of 642 | 8 of 642 | 33 |
 | Interlude and Chapters 27 onwards, PDF 252–528 (234–510) | not indexed |  |  |  |  |  |  |  |  |  |
 <!-- /table -->
 

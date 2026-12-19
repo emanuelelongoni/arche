@@ -1,0 +1,57 @@
+id: cat.subobjects.image-unique.proof
+kind: proof
+cluster: cat-subobjects
+status: draft
+body: |-
+  *Idea.* The definition says that arrows $e$ and $u$ exist. Each is followed by a monic arrow into $Y$, and a monic arrow leaves room for only one.
+
+  *Part 1.* An arrow $e$ exists by the first property of an image. If $m \circ e_1 = f = m \circ e_2$, then $e_1 = e_2$, because $m$ is monic.
+
+  *Part 2.* An arrow $u$ exists by the second property. Since $m' \circ u = m$ is an inclusion of subobjects, part 1 of [[cat.subobjects.order]] says that $u$ is monic and that no other arrow will do. Uniqueness comes from cancelling $m'$. It remains to compare $u \circ e$ with $e'$. We have
+  $$m' \circ (u \circ e) = m \circ e = f = m' \circ e' ,$$
+  and cancelling $m'$ once more gives $u \circ e = e'$.
+
+  *Part 3.* Let $(J, n)$ be an image of $f$. Then $f$ factors through both subobjects. Since $(I, m)$ is an image, $(I, m) \preccurlyeq (J, n)$. Since $(J, n)$ is an image, $(J, n) \preccurlyeq (I, m)$. So the two are equivalent.
+
+  Conversely, let $(J, n) \equiv (I, m)$, and let $u$ be the arrow with $m = n \circ u$. Then $f = m \circ e = n \circ (u \circ e)$, so $f$ factors through $(J, n)$. If $f$ also factors through a subobject $(I', m')$, then
+  $$(J, n) \preccurlyeq (I, m) \preccurlyeq (I', m') .$$
+  So $(J, n)$ is an image of $f$.
+
+  In both cases part 4 of [[cat.subobjects.order]] gives an isomorphism from $I$ to $J$ that satisfies the equation for $u$. By part 1 of that theorem it is $u$. $\blacksquare$
+
+  *Where the hypotheses enter.* Uniqueness in parts 1 and 2 uses that $m$ and $m'$ are monic. The existence of $u$ in part 2 uses that $(I, m)$ is least. Part 3 uses that each of two images is least.
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.subobjects.order
+proves: cat.subobjects.image-unique
+annotations:
+  provenance:
+  - 'Written by Archē for #519.'
+requires:
+- atom: cat.subobjects.image
+  capability: apply
+  reason: Use both properties of an image.
+- atom: cat.subobjects.order
+  capability: apply
+  reason: The comparing arrow is unique and monic. Inclusion is transitive, and equivalent subobjects are isomorphic
+    over Y.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Cancel m and m′.
+steps:
+- id: first-factor
+  output: Cancelling m shows that e is unique.
+- id: comparison
+  output: Cancelling m′ shows that u is unique and that u ∘ e = e′.
+  after:
+  - first-factor
+- id: two-images
+  output: Two images are included in each other, so they are equivalent. Conversely, the properties of an image
+    pass to equivalent subobjects.
+lean:
+  path: lean/Arche/Lessons/Category/ImagesInCategories.lean
+  declaration: Arche.Lessons.Category.ImagesInCategories.imageUnique
+  scope: Parts 1 to 3 for any category, with objects and arrows in independent universes. firstUnique is part 1,
+    comparison part 2 and imageIff the equivalence in part 3. The isomorphism comes from parts 1 and 4 of the
+    cited theorem on subobjects.

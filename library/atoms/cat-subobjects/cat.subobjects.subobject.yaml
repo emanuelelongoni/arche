@@ -1,0 +1,53 @@
+id: cat.subobjects.subobject
+kind: definition
+cluster: cat-subobjects
+status: draft
+body: |-
+  **Definition (subobject, inclusion, equivalence).** Let $X$ be an object of a category.
+
+  - A *subobject* of $X$ is a pair $(S, s)$ of an object $S$ and a monic arrow $s \colon S \to X$. The arrow $s$ determines its source $S$, so we may also call $s$ itself the subobject.
+  - Let $(R, r)$ and $(S, s)$ be subobjects of $X$. We say that $(R, r)$ is *included in* $(S, s)$, and write $(R, r) \preccurlyeq (S, s)$, if $r$ factors through $s$: there is an arrow $h \colon R \to S$ with
+    $$r = s \circ h .$$
+  - If $(R, r) \preccurlyeq (S, s)$ and $(S, s) \preccurlyeq (R, r)$, the two subobjects are *equivalent*, written $(R, r) \equiv (S, s)$.
+
+  A subobject is not a part of $X$ in the literal sense. It is an object together with a chosen arrow into $X$ that can be cancelled. In the category of sets this arrow is an injective function. In other categories whose arrows are functions it need not be injective ([[cat.cancel.monic-not-injective]]).
+
+  *Sets.* Here a subobject of $X$ is a set $S$ with an injective function $S \to X$ ([[cat.cues.subobject]]). Let $X = \lbrace 1, 2, 3 \rbrace$ and $S = \lbrace a, b \rbrace$ with $a \neq b$. The function with $a \mapsto 1$ and $b \mapsto 3$ makes $S$ a subobject of $X$, even if $a$ and $b$ are not elements of $X$. It is equivalent to the subset $\lbrace 1, 3 \rbrace$ with its inclusion.
+
+  *Groups.* Here a subobject of $G$ is a group $S$ with an injective homomorphism $S \to G$ ([[cat.cancel.monic-groups]]). The group $S$ need not be a subgroup of $G$. For example, $\mathbb{Z}/2$ becomes a subobject of the multiplicative group $\mathbb{Q}^{\times}$ by the homomorphism $k + 2\mathbb{Z} \mapsto (-1)^k$. The elements of $\mathbb{Z}/2$ are sets of integers, not rational numbers. This subobject is equivalent to the subgroup $\lbrace 1, -1 \rbrace$ with its inclusion.
+
+  *Two uses of the word.* In this definition each monic arrow counts as a subobject of its own. Some books reserve the word for the class of all monic arrows equivalent to a given one. We write $\mathrm{Sub}(X)$ for the collection of these classes ([[cat.receipts.sub]]).
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.cues.subobject
+- cat.cancel.monic-not-injective
+- cat.cancel.monic-groups
+- cat.receipts.sub
+annotations:
+  provenance:
+  - 'Written by Archē for #518.'
+requires:
+- atom: cat.cancel.mono
+  capability: read
+  reason: A subobject is given by a monic arrow.
+- atom: cat.products.arrows
+  capability: read
+  reason: Inclusion says that one arrow is a composite with the other.
+relations:
+- relation: generalises
+  target: cat.cues.subobject
+  reason: That is the definition for the category of sets, where the monic arrows are the injective functions.
+- relation: generalises
+  target: cat.cues.equivalent
+  reason: That is the equivalence of subobjects in the category of sets.
+- relation: illuminates
+  target: cat.receipts.sub
+  reason: Its classes consist of the equivalent subobjects defined here, and its order compares them by inclusion.
+lean:
+  path: lean/Arche/Lessons/Category/Subobjects.lean
+  declaration: Arche.Lessons.Category.Subobjects.subobjectExamples
+  scope: The definition is the structure SubobjectMeets.Monic with its relation Le and its setoid, for any category.
+    The theorem certifies the two examples. For sets, S is any type of the lowest universe with two elements a
+    and b. For groups, it gives the homomorphism from ZMod 2 by powers of -1 and the equivalence with the
+    subgroup {1, -1}.

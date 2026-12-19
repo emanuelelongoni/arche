@@ -1,0 +1,46 @@
+id: lin.coords.minimal.proof
+kind: proof
+cluster: coordinates
+status: draft
+proves: lin.coords.minimal
+body: |-
+  *Idea.* A vector of $S$ can be left out without loss exactly when it is a combination of the other vectors of $S$. So "nothing can be left out" and "there is no nontrivial relation" say the same thing.
+
+  *Step 1: nothing can be left out of a basis.* Let $S$ be a basis. Then $S$ spans $V$. Let $T$ be a proper subset of $S$ and choose $s \in S$ with $s \notin T$. Suppose that $T$ spans $V$. Then $s = c_1 t_1 + \cdots + c_m t_m$ with distinct $t_1, \dots, t_m \in T$ and $c_i \in K$, where $m = 0$ is allowed. So
+  $$1 \cdot s - c_1 t_1 - \cdots - c_m t_m = 0 .$$
+  The vectors $s, t_1, \dots, t_m$ are distinct members of $S$, because $s \notin T$. The coefficient of $s$ is $1 \ne 0$. This contradicts the independence of $S$. So $T$ does not span $V$.
+
+  *Step 2: a relation lets one vector be left out.* Suppose that $S$ spans $V$ and is not independent. Then there are distinct $s_1, \dots, s_m \in S$ and $c_1, \dots, c_m \in K$, not all zero, with $c_1 s_1 + \cdots + c_m s_m = 0$. Number them so that $c_1 \ne 0$. This is the decisive step: we may divide by $c_1$, and
+  $$s_1 = -c_1^{-1} (c_2 s_2 + \cdots + c_m s_m) .$$
+  Put $T = S \setminus \lbrace s_1 \rbrace$. The vectors $s_2, \dots, s_m$ lie in $T$, so $s_1$ lies in the span of $T$. All other members of $S$ lie in $T$ itself. So the span of $T$ is a subspace that contains $S$, and therefore it contains the span of $S$, which is $V$. The proper subset $T$ of $S$ spans $V$.
+
+  *Step 3: conclude.* Step 1 shows that 1 implies 2. Now suppose 2. By step 2, $S$ must be independent, since otherwise a proper subset of $S$ would span $V$. So $S$ is a basis.
+
+  *Step 4: the zero space.* Let $V = \lbrace 0 \rbrace$. The empty set spans $V$ and has no proper subset, so it satisfies 2. The only other subset is $\lbrace 0 \rbrace$. It spans $V$, but so does its proper subset $\emptyset$. So it fails 2. $\blacksquare$
+
+  *Where the hypotheses enter.* That $K$ is a field is used in step 2, for the inverse of $c_1$. No step chooses a basis or assumes that one exists, and no step assumes that $S$ is finite. Each relation involves only finitely many vectors.
+source:
+  path: library/evidence/coordinates.md
+references: []
+requires:
+- atom: grp.linear.vector-space-basis
+  capability: apply
+  reason: Steps 1 and 3 use both conditions in the definition of a basis.
+- atom: grp.linear.linear-independence
+  capability: apply
+  reason: Step 1 contradicts it with a relation among distinct vectors, and step 2 negates it.
+- atom: grp.linear.linear-span
+  capability: apply
+  reason: Step 2 uses that a span is a subspace and the smallest one containing the set. Step 4 uses the span of the empty set.
+steps:
+- id: basis
+  output: No proper subset of a basis spans V.
+- id: redundant
+  output: If S spans V and has a nontrivial relation, then S without one of its vectors still spans V.
+- id: conclude
+  output: Conditions 1 and 2 are equivalent.
+  after:
+  - basis
+  - redundant
+- id: zero-space
+  output: In the zero space the empty set is the only subset satisfying condition 2.

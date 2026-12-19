@@ -1,0 +1,152 @@
+{
+  "edition": {
+    "code": "A",
+    "name": "Paolo Aluffi, Algebra, Chapter 0",
+    "version": "Supplied corrected reprint",
+    "pages": 738,
+    "sha256": "cf1653d08a957fd1469f7db8c671ea0b7031142b2d64bfdba005b8fccd986d90"
+  },
+  "assignment": "MA063",
+  "unit": "A.p590-593.prop-1-12",
+  "passage": "A.p590-593",
+  "conventions": "The book writes A ⨿ B for the coproduct, A × B for the product, i_A and i_B for the injections, and (π_A, π_B) for the comparison. Its projections of the product carry no name in this passage and are ρ_A and ρ_B in Example 1.11. The atoms write S, P, i_A, i_B, p_A, p_B and c, and keep π_A and π_B for the morphisms out of the coproduct. Composition is written from right to left. The atoms need only morphisms that can be added bilinearly, and the given coproduct and product. No misprint was found in the passages listed here.",
+  "occurrences": {
+    "A.p057-060.coproducts": {
+      "role": "passage",
+      "section": "I.5.5",
+      "label": "Coproducts",
+      "pdf": [
+        59,
+        60
+      ],
+      "printed": [
+        36,
+        37
+      ],
+      "y": 506.7,
+      "order": 1,
+      "summary": "Reverse the arrows in the universal property of a product. The definition is stated for two objects of any category. The category is said to have coproducts if the problem has a solution for every pair of objects. Section I.5.4 says the same for products, and 'finite' there also refers to pairs. The disjoint union of sets, Proposition 5.6, is not treated in this map.",
+      "parts": [
+        "coproduct"
+      ]
+    },
+    "A.p582-585.additive": {
+      "role": "passage",
+      "section": "IX.1.2",
+      "label": "Definition 1.1",
+      "pdf": [
+        584,
+        584
+      ],
+      "printed": [
+        561,
+        561
+      ],
+      "y": 267.3,
+      "order": 2,
+      "summary": "A zero object, finite products, finite coproducts, and morphism sets that are abelian groups with bilinear composition. Additive functors are defined in the same place and are not treated here.",
+      "parts": [
+        "additive"
+      ]
+    },
+    "A.p590-593.crossed": {
+      "role": "passage",
+      "section": "IX.1.4",
+      "label": "The morphisms from the coproduct to A, to B and to the product",
+      "pdf": [
+        591,
+        591
+      ],
+      "printed": [
+        568,
+        568
+      ],
+      "y": 191.9,
+      "order": 3,
+      "summary": "The projections from the coproduct are defined by an identity and a zero morphism, and together they give the comparison. The book notes that this already works in an additive category. It also asks for a check that the injections are monomorphisms, which the atoms do not need.",
+      "parts": [
+        "comparison",
+        "comparison.proof"
+      ]
+    },
+    "A.p590-593.prop-1-12": {
+      "role": "passage",
+      "section": "IX.1.4",
+      "label": "Proposition 1.12",
+      "pdf": [
+        591,
+        591
+      ],
+      "printed": [
+        568,
+        568
+      ],
+      "y": 543.4,
+      "order": 4,
+      "summary": "In an abelian category finite products and coproducts coincide. The text before it deduces this from the claim that the comparison is both a monomorphism and an epimorphism, so it is an isomorphism. The text after it says that the claim already holds in additive categories.",
+      "parts": [
+        "comparison"
+      ]
+    },
+    "A.p590-593.prop-1-12.proof": {
+      "role": "passage",
+      "section": "IX.1.4",
+      "label": "Proof of Proposition 1.12",
+      "pdf": [
+        591,
+        593
+      ],
+      "printed": [
+        568,
+        570
+      ],
+      "y": 568.0,
+      "order": 5,
+      "summary": "The book shows that each injection is the kernel, and each projection of the coproduct the cokernel, of the opposite one. So the kernel of the comparison factors through both injections and is zero, and the comparison is a monomorphism. The epimorphism half is left as Exercise 1.17. Lemma 1.9 then gives an isomorphism. No inverse is written down. The atoms do not follow this argument. Their proof shares with it only the construction of the two projections and of the comparison.",
+      "parts": [
+        "comparison.proof"
+      ]
+    },
+    "A.xIX.1.22": {
+      "role": "prompt",
+      "section": "IX.1 Exercises",
+      "label": "1.22",
+      "pdf": [
+        599,
+        599
+      ],
+      "printed": [
+        576,
+        576
+      ],
+      "y": 465.6,
+      "order": 6,
+      "summary": "Finite products and coproducts coincide in any additive category. The hint proves that the coproduct has the universal property of the product, by sending a pair α, β to i_A α + i_B β. The atoms treat two objects. They take a coproduct and a product as given and show that the comparison has the inverse i_A p_A + i_B p_B, which is the hint applied to the two projections. The exercise has no problem atom of its own.",
+      "parts": [
+        "comparison",
+        "comparison.proof"
+      ]
+    },
+    "arche.biproduct.inverse": {
+      "role": "independent-solution",
+      "origin": "Archē MA063",
+      "order": 7,
+      "summary": "Both composites with the explicit inverse are computed. On the coproduct they are compared on the injections, on the product through the projections. The book gives only the hint of Exercise 1.22.",
+      "parts": [
+        "comparison.proof"
+      ]
+    }
+  },
+  "successors": {
+    "coproduct": "cat.biproduct.coproduct",
+    "additive": "cat.biproduct.additive",
+    "comparison": "cat.biproduct.comparison",
+    "comparison.proof": "cat.biproduct.comparison.proof"
+  },
+  "gaps": {
+    "abelian-route": "The printed argument for abelian categories is not written out or certified. It uses Lemmas 1.5, 1.8 and 1.9 and Exercise 1.17.",
+    "finite": "Only two objects are compared. The simple induction to finitely many objects, mentioned before Proposition 1.12 and needed for the full wording of Exercise 1.22, is open. So is the hint's own formulation, that the coproduct with π_A and π_B satisfies the universal property of the product.",
+    "scope": "Also open on these pages: pull-backs in Example 1.11, the proof that the injections are monomorphisms, the direct sum notation after the proof, and Exercise 1.5 on the zero morphism through the zero object.",
+    "review": "Independent mathematics and source review pending."
+  }
+}

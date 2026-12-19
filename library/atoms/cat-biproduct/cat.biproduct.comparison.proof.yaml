@@ -1,0 +1,85 @@
+id: cat.biproduct.comparison.proof
+kind: proof
+cluster: cat-biproduct
+status: draft
+proves: cat.biproduct.comparison
+body: |-
+  *Idea.* A coproduct tells us how to map out of it, and a product how to map into it. The comparison $c \colon S \to P$ fits both descriptions. A morphism $P \to S$ fits neither, so no universal property supplies one. Addition does: go through $A$, go through $B$, and add the two results.
+
+  *Step 1: zero absorbs.* For $f \colon X \to Y$ bilinearity gives $0 f = (0 + 0) f = 0 f + 0 f$, so $0 f = 0$ after cancelling. In the same way $g\,0 = g\,0 + g\,0$, so $g\,0 = 0$.
+
+  *Step 2: the morphisms exist and are unique.* Apply the universal property of $S$ to the pair $1_A \colon A \to A$, $0 \colon B \to A$. It gives exactly one $\pi_A$ with $\pi_A i_A = 1_A$ and $\pi_A i_B = 0$. The pair $0 \colon A \to B$, $1_B \colon B \to B$ gives exactly one $\pi_B$ with $\pi_B i_A = 0$ and $\pi_B i_B = 1_B$. The universal property of $P$, applied to the pair $\pi_A$, $\pi_B$, gives exactly one $c$ with $p_A c = \pi_A$ and $p_B c = \pi_B$. This $c$ satisfies the four equations in part 1. Conversely, if $c' \colon S \to P$ satisfies them, then $p_A c'$ has the two properties that determine $\pi_A$, and $p_B c'$ those that determine $\pi_B$. So $p_A c' = \pi_A$ and $p_B c' = \pi_B$, and hence $c' = c$.
+
+  *Step 3: split the identity of the coproduct.* This is the decisive step. Put $e = i_A \pi_A + i_B \pi_B \colon S \to S$. To show that $e = 1_S$ it is enough to compare the two on the injections. By bilinearity, step 2 and step 1,
+  $$\begin{aligned}
+  e\, i_A &= i_A (\pi_A i_A) + i_B (\pi_B i_A) = i_A 1_A + i_B 0 = i_A, \\
+  e\, i_B &= i_A (\pi_A i_B) + i_B (\pi_B i_B) = i_A 0 + i_B 1_B = i_B .
+  \end{aligned}$$
+  Also $1_S i_A = i_A$ and $1_S i_B = i_B$. The universal property of $S$ allows only one such morphism, so $e = 1_S$. This is part 2.
+
+  *Step 4: out and back on the coproduct.* Let $d = i_A p_A + i_B p_B$. Then
+  $$d\, c = i_A (p_A c) + i_B (p_B c) = i_A \pi_A + i_B \pi_B = 1_S .$$
+
+  *Step 5: out and back on the product.* Now compare $c\,d$ with $1_P$ on the projections. By step 2 and step 1,
+  $$\begin{aligned}
+  p_A (c\, d) &= \pi_A d = (\pi_A i_A) p_A + (\pi_A i_B) p_B = 1_A p_A + 0\, p_B = p_A, \\
+  p_B (c\, d) &= \pi_B d = (\pi_B i_A) p_A + (\pi_B i_B) p_B = 0\, p_A + 1_B p_B = p_B .
+  \end{aligned}$$
+  Also $p_A 1_P = p_A$ and $p_B 1_P = p_B$. The universal property of $P$ allows only one such morphism, so $c\,d = 1_P$. With step 4, $d$ is a two-sided inverse of $c$. This is part 3.
+
+  *Step 6: additive categories.* Let $A$ and $B$ be objects of an additive category. By definition they have a coproduct and a product. Steps 1 to 5 apply to any choice of the two. $\blacksquare$
+
+  *Where the hypotheses enter.* The zero morphisms are needed even to define $\pi_A$ and $\pi_B$. Addition is needed to define $d$. Both halves of bilinearity are used: $(g + g') f = g f + g' f$ in steps 3 and 4, and $g (f + f') = g f + g f'$ in step 5. The uniqueness in the property of the coproduct gives $e = 1_S$, and the uniqueness in that of the product gives $c\,d = 1_P$. The zero object of an additive category is never used. Nothing is assumed about $A$ and $B$. They may be equal, and either may be a zero object.
+
+  *The printed argument.* For an abelian category Aluffi constructs the same $\pi_A$, $\pi_B$ and $c$. He then shows that $c$ is a monomorphism, leaves to the reader that it is an epimorphism, and concludes because in an abelian category a morphism with both properties is an isomorphism. That argument uses kernels and cokernels and does not write down the inverse. The proof above needs neither and follows Exercise IX.1.22, which asks for the additive case. Its hint sends a pair $\alpha \colon C \to A$, $\beta \colon C \to B$ to $i_A \alpha + i_B \beta$. For $C = P$, $\alpha = p_A$ and $\beta = p_B$ this is $d$.
+source:
+  path: library/sources/A.p590-593.prop-1-12.json
+  part: comparison.proof
+references:
+- A.p590-593.crossed
+- A.p590-593.prop-1-12.proof
+- A.xIX.1.22
+- arche.biproduct.inverse
+requires:
+- atom: cat.biproduct.additive
+  capability: apply
+  reason: Bilinearity gives step 1 and expands every composite in steps 3 to 5. Step 6 uses the two existence requirements.
+- atom: cat.biproduct.coproduct
+  capability: apply
+  reason: It produces π_A and π_B in step 2, and its uniqueness clause identifies the sum in step 3 with the identity.
+- atom: cat.products.binary
+  capability: apply
+  reason: It produces c in step 2, and its uniqueness clause gives c d = 1 in step 5.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Steps 3 to 5 regroup composites and remove identities.
+steps:
+- id: absorb
+  output: Composing a zero morphism with any morphism, on either side, gives a zero morphism.
+- id: crossed
+  output: The four equations determine π_A and π_B, and these determine the comparison c.
+- id: split
+  output: The sum i_A π_A + i_B π_B agrees with the identity of S on both injections, so it is the identity.
+  after:
+  - absorb
+  - crossed
+- id: coproduct-return
+  output: With d = i_A p_A + i_B p_B, the composite d c is the sum in the previous step, so d c = 1_S.
+  after:
+  - crossed
+  - split
+- id: product-return
+  output: The composite c d has the projections p_A and p_B, so c d = 1_P.
+  after:
+  - absorb
+  - crossed
+- id: additive
+  output: In an additive category any two objects have a coproduct and a product, and any comparison of them is an isomorphism.
+  after:
+  - coproduct-return
+  - product-return
+relations:
+- relation: same-idea-as
+  target: cat.products.comparison.proof-equations
+  reason: Both proofs check a round trip by composing with projections and using uniqueness. There both directions come
+    from the universal property of a product. Here the way back is a sum of two morphisms.

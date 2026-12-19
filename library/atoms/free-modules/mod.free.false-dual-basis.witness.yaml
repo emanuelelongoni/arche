@@ -1,0 +1,55 @@
+id: mod.free.false-dual-basis.witness
+kind: witness
+cluster: free-modules
+status: draft
+refutes: mod.free.false-dual-basis
+body: |-
+  Let $R$ be any commutative ring with $1 \ne 0$ and let $I$ be any infinite set. Take for $M$ the module $R^{(I)}$ of functions $x \colon I \to R$ of finite support, with the unit families $\delta^i$. For $R = \mathbb{Z}$ and $I = \mathbb{N}$ these are the integer sequences with finitely many nonzero terms.
+
+  *Step 1: a free module.* The combination of the $\delta^i$ with coefficients $c$ is $c$ itself. So every $x \in M$ is the combination of exactly one coefficient family, namely $x$. Hence $(\delta^i)_{i \in I}$ is a basis of $M$, and the coordinates of $x$ are its entries.
+
+  *Step 2: add all the entries.* Let $\sigma(x) = \sum_{i \in I} x_i$. The sum is finite for each $x$. This is the functional $P(u)$ of [[mod.free.dual]] for the constant function $u_i = 1$. So $\sigma \in M^\vee$, and $\sigma(\delta^i) = 1$ for every $i$.
+
+  *Step 3: no finite combination reaches it.* By part 2 of that theorem a combination of the coordinate functionals is nonzero at only finitely many $\delta^i$. But $\sigma(\delta^i) = 1 \ne 0$ for all the infinitely many $i \in I$. So $\sigma$ is not a combination of the coordinate functionals. $\blacksquare$
+
+  *Which hypothesis is missing.* Steps 2 and 3 work for every infinite basis of every module over a nonzero ring, with $\sigma(x)$ the sum of the coordinates of $x$. For a finite index set the claim holds, by part 3 of the theorem. It also holds over the zero ring, for any index set: there $f(x) = 1 f(x) = 0$ for every functional, so $M^\vee = \lbrace 0 \rbrace$ and the combination with all coefficients $0$ reaches it.
+
+  *What it does not show.* It says that this family fails to generate. It does not decide whether $M$ and $M^\vee$ are isomorphic by some other map.
+source:
+  path: library/sources/A.p559-562.dual-sum.json
+  part: false-dual-basis.witness
+references:
+- A.p559-562.remark-5-8
+- arche.dual.sum-of-entries
+- mod.free.dual
+requires:
+- atom: mod.free.dual
+  capability: apply
+  reason: Part 1 makes σ a functional with value 1 on the basis, part 2 tests whether it is a combination, and part 3
+    covers finite index sets.
+- atom: mod.free.coordinates
+  capability: apply
+  reason: The unit families form a basis because every element has exactly one coefficient family.
+- atom: mod.free.dual-module
+  capability: apply
+  reason: Over the zero ring every functional is the zero functional.
+steps:
+- id: free
+  output: The unit families form a basis of the functions of finite support, and the coordinates of x are its entries.
+- id: sum
+  output: The sum of the entries is a functional with value 1 at every unit family.
+  after:
+  - free
+- id: miss
+  output: A combination of coordinate functionals is nonzero at only finitely many unit families, so it is not σ.
+  after:
+  - sum
+lean:
+  path: lean/Arche/Lessons/Modules/DualSum.lean
+  declaration: Arche.Lessons.Modules.DualSum.false_dual_basis
+  scope: >-
+    All three steps for every commutative ring with 1 ≠ 0 and every infinite index set, by unit_basis,
+    addEntries and missed. The second part gives the same conclusion for every module with an infinite basis,
+    and the two cases in which the claim holds, the zero ring and a finite index set. The third part is the
+    negation of the claim for all rings and index sets, in every choice of their two universes, from the
+    integers and the natural numbers.

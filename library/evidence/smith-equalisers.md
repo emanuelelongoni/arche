@@ -68,8 +68,8 @@ Where we differ from the book:
 * For spaces the book asks a question and gives no answer.
 
 *Fault in print.* PDF 163, §17.6(b), concludes that Q is a quotient of Y with
-respect to the congruence of a coequaliser q. The theorem it cites
-gives this for the image of q only. It also has to be shown that q is
+respect to the congruence of a coequaliser q. It cites Theorem 9 (PDF 36), which gives this
+for the image of q only. It also has to be shown that q is
 surjective. Clause 2 for groups does this.
 
 ## Lean certificates

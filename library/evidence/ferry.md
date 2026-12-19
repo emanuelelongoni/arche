@@ -88,8 +88,10 @@ alongside the question-first order in the preview.
   [Set instance](../atoms/cat-forks/cat.forks.fork.yaml). Reuse the general test under
   `M019/S.p153-156/structured/entering`. Other structured examples
   remain. [159–160 (141–142)](../sources/S.p157-160.cancel.json)
-  supplies monicity only. Keep the intact two-part challenge and the
-  epic clause open under `M019/S.p157-160/challenges/parallel` q02.
+  supplies monicity. The epic clause is in
+  [an epic equaliser is an isomorphism](../atoms/cat-equalisers/cat.equalisers.epic.yaml),
+  and a [problem](../atoms/cat-equalisers/x.cat.equalisers.parallel.yaml)
+  sets both parts as (c) and (d) (#502).
 * [S.p182-185](../sources/S.p182-185.cones.json) · Definitions 78–79
   on 183–184 (165–166) supply the cone and limit tests. Retain
   `M021/S.p182-185/examples/cones` for the motivation, Definition 19*,

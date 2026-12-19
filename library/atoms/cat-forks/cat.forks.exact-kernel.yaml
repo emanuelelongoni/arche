@@ -11,6 +11,8 @@ body: |-
   4. If $k$ is constant, then $k \circ f = k \circ g$ always holds, and $E_k$ relates any two elements of $Y$. In this case $E_k = E$ if and only if there is at most one $E$-class.
 
   *Example.* In the ledger of [[cat.forks.ledger]] the classes are $\lbrace a, b, c \rbrace$ and $\lbrace d \rbrace$ ([[cat.forks.folders]]). A constant map relates $a$ to $d$, and $E$ does not.
+
+  *Sizes.* The sets $X$, $Y$ and $Z$ may come from different universes. The test sets in the definition of a coequaliser then run over any one universe that contains $Y$.
 source:
   path: library/evidence/smith-equalisers.md
 references:
@@ -33,6 +35,9 @@ requires:
 - atom: cat.forks.cofork
   capability: read
   reason: Clause 3 is about coequalisers.
+- atom: cat.cancel.functions
+  capability: read
+  reason: Clauses 2 and 3 speak of injective and surjective maps and of an image.
 relations:
 - relation: illuminates
   target: cat.forks.discount

@@ -11,7 +11,7 @@ sys.path.insert(0, str(TOOLS))
 import book_index  # noqa: E402
 
 KNOWN = {"grp.one": {}, "grp.two": {}, "grp.one.proof": {}}
-EDITION = {"code": "ZZ", "pages": 20, "chapters": {"1": {"title": "One", "pdf": [1, 9], "counts": {
+EDITION = {"code": "ZZ", "pages": 20, "printed": [[1, 0], [9, 3]], "chapters": {"1": {"title": "One", "pdf": [1, 9], "counts": {
     "results": 1, "examples": 0, "exercises": 2, "parts": 2, "answers": 1}}}}
 PROOF = {"compare": "same", "atoms": ["grp.one.proof"]}
 CHAPTER = {"edition": "ZZ", "chapter": "1",
@@ -20,11 +20,11 @@ CHAPTER = {"edition": "ZZ", "chapter": "1",
                {"id": "ZZ.t1.1", "kind": "result", "pdf": [2, 2], "about": "A.", "status": "exact",
                 "atoms": ["grp.one"], "proof": PROOF},
                {"id": "ZZ.x1.1.a", "kind": "exercise", "pdf": [8, 8], "about": "B.", "status": "stronger",
-                "atoms": ["grp.two"], "answer": {"pdf": [12, 12], "compare": "not-held"}},
+                "atoms": ["grp.two"], "task": "set", "answer": {"pdf": [12, 12], "compare": "not-held"}},
                {"id": "ZZ.x1.1.b", "kind": "exercise", "pdf": [8, 8], "about": "C.", "status": "missing",
-                "atoms": [], "gap": "All of it."},
+                "atoms": [], "task": "none", "gap": "All of it."},
                {"id": "ZZ.x1.2", "kind": "exercise", "pdf": [9, 9], "about": "D.", "status": "partial",
-                "atoms": ["grp.two"], "gap": "The converse."}]}
+                "atoms": ["grp.two"], "task": "part", "gap": "The converse."}]}
 
 
 def faults(tmp_path, change=lambda record: None, maps=None):
@@ -67,9 +67,56 @@ def test_a_gap_must_be_described(tmp_path):
     assert any("gap" in fault for fault in faults(tmp_path, lambda r: r["entries"][2].pop("gap")))
 
 
+@pytest.mark.parametrize("change", [
+    lambda r: r["entries"][0].update(id="ZZ"),
+    lambda r: r["entries"][0].update(id="ZZ.t1"),
+    lambda r: r["entries"][3].pop("task"),
+    lambda r: r["entries"][0].update(task="set"),
+])
+def test_a_malformed_record_is_reported_not_raised(tmp_path, change):
+    assert len(faults(tmp_path, change)) == 1
+
+
+def test_a_partly_held_exercise_is_never_counted_as_set(tmp_path):
+    message = "ZZ.x1.2: an exercise held only in part cannot be set in full"
+    assert message in faults(tmp_path, lambda r: r["entries"][3].update(task="set"))
+
+
+def test_an_answer_under_another_number_needs_a_note(tmp_path):
+    def move(record):
+        record["entries"][3]["answer"] = {"pdf": [12, 12], "compare": "not-held"}
+    assert faults(tmp_path, move) == ["ZZ.x1.2: no answer carries this number, so a note must say where it is"]
+
+
+def test_a_deleted_chapter_is_noticed(tmp_path):
+    faults(tmp_path)
+    (tmp_path / "chapter-1.json").unlink()
+    assert list(book_index.errors(tmp_path, KNOWN, {})) == ["chapter-1: no such file"]
+
+
+def test_printed_pages_follow_the_dropped_blanks():
+    assert book_index.pages(EDITION, [8, 9]) == "8–9 (8–6)"
+    assert book_index.pages(EDITION, [12, 12]) == "12 (9)"
+
+
+def test_formulas_survive_markdown():
+    assert book_index.cell(r"$(1\,2) \in \{a\} | b$") == r"$(1\thinspace 2) \in \lbrace a\rbrace  \| b$"
+
+
+def test_a_chapter_or_a_book_is_not_a_lookup():
+    assert book_index.lookup("RG") == book_index.lookup("RG.x5") == []
+    assert {row["id"] for row in book_index.lookup("RG.x2.1")} == {
+        row["id"] for row in book_index.lookup("RG.x2.1") if row["id"].split(".")[2] == "1"}
+
+
 def test_an_existing_source_map_must_be_linked(tmp_path):
     maps = {"ZZ.x1.2": [9, 9], "ZZ.p010.later": [10, 10]}
     assert faults(tmp_path, maps=maps) == ["ZZ.x1.2: source map for an indexed chapter that no entry names"]
+
+
+def test_a_gap_row_needs_its_units(tmp_path):
+    (tmp_path / "gaps.json").write_text(json.dumps([{"obligation": "O"}]))
+    assert any("units" in fault for fault in faults(tmp_path))
 
 
 def test_every_gap_is_listed_once(tmp_path):

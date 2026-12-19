@@ -13,6 +13,8 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
+from source import unique
+
 ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "library"
 KINDS = {"result": "t", "example": "e", "exercise": "x", "definition": "n", "argument": "n"}
@@ -20,13 +22,6 @@ NAMES = {"t": "Result", "e": "Example", "x": "Exercise"}
 STATUS = {"exact": "Exact", "stronger": "From a stronger result", "partial": "Partial", "missing": "**Missing**"}
 TASKS = {"order-lines": "order the lines", "fill-step": "fill the step", "true-false": "true or false",
          "find-flaw": "find the flaw", "example-hunt": "find an example"}
-
-
-def unique(items):
-    result = dict(items)
-    if len(result) != len(items):
-        raise ValueError(f"duplicate key in {[k for k, _ in items]}")
-    return result
 
 
 def load(path):
@@ -87,16 +82,17 @@ def expected_units(code, record):
 
 def errors(book, known, maps):
     """Plain sentences, one for each fault in one book's index."""
-    schema = Draft202012Validator(load(ROOT / "schema/book-index.schema.json"))
+    shape = load(ROOT / "schema/book-index.schema.json")
+    schema = Draft202012Validator(shape)
     edition = load(book / "edition.json")
     code = edition["code"]
     seen, recorded = set(), set()
     covered_maps, open_units = set(), []
     for path, record in chapters(book):
         name = path.stem
-        shape = list(schema.iter_errors(record))
-        if shape:
-            yield from (f"{name}: {fault.json_path}: {fault.message[:200]}" for fault in shape)
+        malformed = list(schema.iter_errors(record))
+        if malformed:
+            yield from (f"{name}: {fault.json_path}: {fault.message[:200]}" for fault in malformed)
             continue
         key = record["chapter"]
         if path.stem != f"chapter-{key}" or record["edition"] != code or key not in edition["chapters"]:
@@ -132,6 +128,12 @@ def errors(book, known, maps):
             if unit[len(code) + 1] != "n" and not any(unit == u or unit.startswith(u + ".") for u in expected):
                 yield f"{unit}: not among the labels expected in chapter {key}"
         answered = {e["id"].split(".")[2] for e in record["entries"] if "answer" in e}
+        for entry in record["entries"]:
+            if "answer" in entry and "note" not in entry["answer"] and "note" not in entry \
+                    and entry["id"].split(".")[2] not in record["expected"]["answers"]:
+                yield f"{entry['id']}: no answer carries this number, so a note must say where it is"
+            if entry.get("task") == "set" and entry["status"] in ("partial", "missing"):
+                yield f"{entry['id']}: an exercise held only in part cannot be set in full"
         for number in record["expected"]["answers"]:
             if number not in answered:
                 yield f"{code}.x{key}.{number}: the printed answer is not compared"
@@ -144,10 +146,18 @@ def errors(book, known, maps):
                 yield f"{name}: the difference in {field} is explained but there is none"
         covered_maps |= {m for m in maps if maps[m] and first <= maps[m][0] <= last}
         open_units += [e["id"] for e in record["entries"] if e["status"] in ("partial", "missing")]
+    for key in edition["chapters"]:
+        if not (book / f"chapter-{key}.json").exists():
+            yield f"chapter-{key}: no such file"
     for unit in sorted(covered_maps - recorded):
         yield f"{unit}: source map for an indexed chapter that no entry names"
     if (book / "gaps.json").exists():
-        grouped = Counter(unit for row in load(book / "gaps.json") for unit in row["units"])
+        groups = load(book / "gaps.json")
+        malformed = list(Draft202012Validator({**shape["$defs"]["gaps"], "$defs": shape["$defs"]}).iter_errors(groups))
+        if malformed:
+            yield from (f"gaps: {fault.json_path}: {fault.message[:200]}" for fault in malformed)
+            return
+        grouped = Counter(unit for row in groups for unit in row["units"])
         for unit in open_units:
             if grouped[unit] != 1:
                 yield f"{unit}: named {grouped[unit]} times in gaps.json instead of once"
@@ -172,13 +182,16 @@ def source_maps(library, code):
 
 
 def lookup(key, library=LIB):
-    """Entries for a unit of a book, or for an atom, with the reason the atom is named."""
+    """Entries for a unit of a book, or for an atom, with the reason the atom is named.
+
+    A unit such as RG.x5.11 stands for all its parts. A bare chapter or book does not."""
+    whole = key.count(".") >= 2
     rows = []
     for book in sorted(p.parent for p in (library / "index").glob("*/edition.json")):
         for path, record in chapters(book):
             for entry in record["entries"]:
                 reasons = sorted({why for atom, why in entry_atoms(entry) if atom == key})
-                if reasons or key == entry["id"] or entry["id"].startswith(key + "."):
+                if reasons or key == entry["id"] or (whole and entry["id"].startswith(key + ".")):
                     row = dict(page=path.relative_to(library.parent).with_suffix(".md").as_posix(), **entry)
                     rows.append(dict(row, named_as=reasons) if reasons else row)
     return rows
@@ -195,7 +208,22 @@ def label(code, entry):
     return f"{NAMES[letter]} {number}" + (f", {' '.join(clause).replace('-', ' ')}" if clause else "")
 
 
+def pages(edition, span):
+    """Physical pages, then the printed numbers, which fall behind where blank pages were dropped."""
+    def printed(page):
+        return page - max((row for row in edition["printed"] if row[0] <= page), key=lambda row: row[0])[1]
+    def show(first, last):
+        return str(first) if first == last else f"{first}–{last}"
+    return f"{show(*span)} ({show(*map(printed, span))})"
+
+
+# GitHub's Markdown reads these as escapes before the formula reaches MathJax.
+ESCAPES = {r"\,": r"\thinspace ", r"\;": r"\thickspace ", r"\{": r"\lbrace ", r"\}": r"\rbrace "}
+
+
 def cell(text):
+    for escape, word in ESCAPES.items():
+        text = text.replace(escape, word)
     return text.replace("|", "\\|").replace("\n", " ")
 
 
@@ -209,23 +237,19 @@ def atom_link(key, known):
 
 
 def evidence(entry, known, proofs):
-    """The best Lean evidence on a matched atom or one of its proofs, witnesses or solutions."""
-    levels = {known[k]["lean"] for a in entry["atoms"] for k in (a, *proofs[a])}
+    """The best Lean evidence on the closest match or one of its proofs, witnesses or solutions."""
+    levels = {known[k]["lean"] for a in entry["atoms"][:1] for k in (a, *proofs[a])}
     return next((level for level in ("certificate", "comment") if level in levels), None)
 
 
-def is_task(entry, known):
-    return any(known[a]["kind"] == "problem" for a in entry["atoms"])
-
-
-def route_text(entry, known):
+def route_text(edition, entry, known):
     words = {"same": "Same route", "different": "Different route", "not-held": "Not held",
              "not-printed": "None printed"}
     out = []
     for field, title in (("proof", "Printed proof"), ("answer", "Printed answer")):
         if field in entry:
             row = entry[field]
-            page = f" (PDF {row['pdf'][0]})" if field == "answer" else ""
+            page = f" (PDF {pages(edition, row['pdf'])})" if field == "answer" else ""
             links = ", ".join(atom_link(a, known) for a in row.get("atoms", []))
             text = f"{title}{page}: {words[row['compare']].lower()}"
             out.append(text + (f", {links}" if links else "") + (f". {row['note'].rstrip('.')}" if "note" in row else "") + ".")
@@ -240,7 +264,7 @@ def page(edition, record, known, proofs):
     total = len(record["entries"])
     lines = ["<!-- Generated by tools/book_index.py --write. Edit the JSON file beside it. -->",
              f"# {heading}: {info['title']}", "",
-             f"[All chapters](README.md) · PDF pages {info['pdf'][0]}–{info['pdf'][1]}", "",
+             f"[All chapters](README.md) · PDF pages {pages(edition, info['pdf'])}", "",
              f"{total} entries: {status['exact']} exact, {status['stronger']} from a stronger result, "
              f"{status['partial']} partial, {status['missing']} missing.", ""]
     for field, why in record.get("differences", {}).items():
@@ -249,10 +273,12 @@ def page(edition, record, known, proofs):
         rows = [e for e in record["entries"] if e["kind"] in kinds]
         if not rows:
             continue
-        lines += [f"## {title}", "", "| Place | PDF | Mathematics | Held | Atoms | Proof, answer and remarks |",
+        lines += [f"## {title}", "", "| Place | PDF (printed) | Mathematics | Held | Atoms | Proof, answer and remarks |",
                   "|---|---|---|---|---|---|"]
         for e in rows:
-            remarks = [route_text(e, known)]
+            remarks = [route_text(edition, e, known)]
+            if e.get("task") == "part":
+                remarks.append(f"**Task set in part:** {cell(e.get('task_note', 'our problem asks for less.'))}")
             if "gap" in e:
                 remarks.append(f"Gap: {e['gap']}")
             if "print" in e:
@@ -262,10 +288,8 @@ def page(edition, record, known, proofs):
             if "record" in e:
                 remarks.append(f"Source map: [{e['record']}](../../sources/{e['record']}.json).")
             remarks.append(e.get("note", ""))
-            first, last = e["pdf"]
-            where = str(first) if first == last else f"{first}–{last}"
             links = "<br>".join(atom_link(a, known) for a in e["atoms"])
-            lines.append(f"| <a id=\"{e['id']}\"></a>{label(code, e)} | {where} | {cell(e['about'])} | {STATUS[e['status']]} "
+            lines.append(f"| <a id=\"{e['id']}\"></a>{label(code, e)} | {pages(edition, e['pdf'])} | {cell(e['about'])} | {STATUS[e['status']]} "
                          f"| {links} | {cell(' '.join(r for r in remarks if r))} |")
         lines.append("")
     return "\n".join(lines)
@@ -286,11 +310,12 @@ def gap_page(edition, book, known):
         units = "<br>".join(place(u) for u in row["units"])
         missing = "<br>".join(cell(rows[u][1]["gap"]) for u in row["units"])
         lines.append(f"| {cell(row['obligation'])} | {units} | {missing} |")
-    tasks = [u for u, (_, e) in rows.items() if e["kind"] == "exercise" and e["status"] in ("exact", "stronger")
-             and not is_task(e, known)]
-    lines += ["", "## Exercises we hold only as statements or examples", "",
-              f"{len(tasks)} exercise parts whose mathematics is held, but which no problem atom sets.", "",
-              "; ".join(place(u) for u in tasks) + "."]
+    for task, title, what in (
+            ("none", "Exercises we hold only as statements or examples", "whose mathematics is held, but which no problem atom sets"),
+            ("part", "Exercises our problems set only in part", "whose mathematics is held, where our problem asks for one step, "
+             "one direction, a special case or the order of given lines")):
+        tasks = [u for u, (_, e) in rows.items() if e.get("task") == task and e["status"] in ("exact", "stronger")]
+        lines += ["", f"## {title}", "", f"{len(tasks)} exercise parts {what}.", "", "; ".join(map(place, tasks)) + "."]
     routes = [(u, f) for u, (_, e) in rows.items() for f in ("proof", "answer")
               if e.get(f, {}).get("compare") in ("different", "not-held")]
     lines += ["", "## Printed arguments we do not hold by the same route", "",
@@ -310,40 +335,44 @@ def gap_page(edition, book, known):
 
 
 def totals(book, known, proofs):
-    """Counts of entries, never of accepted or reviewed mathematics."""
+    """Counts of entries, never of accepted or reviewed mathematics. A pair is a count and what it is out of."""
     result = {}
     for _, record in chapters(book):
         rows = record["entries"]
         exercises = [e for e in rows if e["kind"] == "exercise"]
-        printed = [e for e in rows if e.get("proof", {}).get("compare") in ("same", "different", "not-held")]
-        answers = [e for e in rows if "answer" in e]
+        printed = [e["proof"] for e in rows if e.get("proof", {}).get("compare", "not-printed") != "not-printed"]
+        answers = [e["answer"] for e in rows if "answer" in e]
+        lean = Counter(evidence(e, known, proofs) for e in rows)
         result[record["chapter"]] = dict(
             entries=len(rows), **{s: sum(e["status"] == s for e in rows) for s in STATUS},
-            exercises=len(exercises), exercises_as_problems=sum(is_task(e, known) for e in exercises),
-            printed_proofs=len(printed), same_route=sum(e["proof"]["compare"] == "same" for e in printed),
-            answers=len(answers), same_answer=sum(e["answer"]["compare"] == "same" for e in answers),
-            certificate=sum(evidence(e, known, proofs) == "certificate" for e in rows),
-            lean_comment=sum(evidence(e, known, proofs) == "comment" for e in rows), faults=sum("print" in e for e in rows))
+            exercises_set=[sum(e["task"] == "set" for e in exercises), len(exercises)],
+            same_proof=[sum(p["compare"] == "same" for p in printed), len(printed)],
+            same_answer=[sum(a["compare"] == "same" for a in answers), len(answers)],
+            lean_certificate=[lean["certificate"], len(rows)], lean_comment=[lean["comment"], len(rows)],
+            faults=sum("print" in e for e in rows))
     return result
 
 
+COLUMNS = {"entries": "Entries", "exact": "Exact", "stronger": "Stronger", "partial": "Partial", "missing": "Missing",
+           "exercises_set": "Exercise parts that a problem atom sets",
+           "same_proof": "Printed proofs held by the same route",
+           "same_answer": "Printed answers held by the same route",
+           "lean_certificate": "Closest match has a linked Lean certificate",
+           "lean_comment": "Closest match has Lean named only in a comment",
+           "faults": "Faults in print"}
+
+
 def overview(edition, counts):
-    head = ("| Chapter | Entries | Exact | Stronger | Partial | Missing | Exercise parts with a problem atom "
-            "| Printed proofs held by the same route | Printed answers held by the same route | Entries with a linked Lean certificate | Entries with Lean named only in a comment | Faults in print |")
-    lines = [head, "|" + "---|" * 12]
-    def row(name, c):
-        return (f"| {name} | {c['entries']} | {c['exact']} | {c['stronger']} | {c['partial']} | {c['missing']} "
-                f"| {c['exercises_as_problems']} of {c['exercises']} | {c['same_route']} of {c['printed_proofs']} "
-                f"| {c['same_answer']} of {c['answers']} | {c['certificate']} of {c['entries']} | {c['lean_comment']} of {c['entries']} | {c['faults']} |")
+    lines = ["| Chapter | " + " | ".join(COLUMNS.values()) + " |", "|---|" + "---|" * len(COLUMNS)]
+    def row(name, count):
+        cells = (" of ".join(map(str, v)) if isinstance(v, list) else str(v) for v in map(count.get, COLUMNS))
+        lines.append(f"| {name} | " + " | ".join(cells) + " |")
     for key, info in edition["chapters"].items():
-        name = f"{'Appendix ' if key.isalpha() else ''}{key}. {info['title']}" if key.isdigit() else f"Appendix {key}. {info['title']}"
-        lines.append(row(f"[{name}](chapter-{key}.md)", counts[key]) if key in counts
-                     else f"| {name} | not indexed yet |" + " |" * 10)
-    if counts:
-        total = Counter()
-        for c in counts.values():
-            total.update(c)
-        lines.append(row("**Indexed so far**" if len(counts) < len(edition["chapters"]) else "**Whole book**", total))
+        name = f"{key}. {info['title']}" if key.isdigit() else f"Appendix {key}. {info['title']}"
+        row(f"[{name}](chapter-{key}.md)", counts[key])
+    whole = {c: [sum(x) for x in zip(*(n[c] for n in counts.values()))] if isinstance(next(iter(counts.values()))[c], list)
+             else sum(n[c] for n in counts.values()) for c in COLUMNS}
+    row("**Whole book**", whole)
     return "\n".join(lines)
 
 

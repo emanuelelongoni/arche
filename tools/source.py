@@ -199,13 +199,18 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         report = trace(args.key)
-        places = book_index.lookup(args.key)
-        if places:
-            # A book index names older atoms too, and units without a source map.
-            report.pop("error", None)
-            report["book_index"] = places
     except (OSError, KeyError, TypeError, ValueError, yaml.YAMLError):
         report = {"error": "invalid-public-map"}
+    try:
+        places = book_index.lookup(args.key)
+    except (OSError, LookupError, TypeError, ValueError):
+        # tools/book_index.py --check names the fault. A source map stays readable without the index.
+        places = "invalid-book-index"
+    if places and report.get("error") != "invalid-public-map":
+        # A book index names older atoms too, and units without a source map.
+        if places != "invalid-book-index":
+            report.pop("error", None)
+        report["book_index"] = places
     if "edition" not in report:
         if (args.copy or args.imports) and "error" not in report:
             report["error"] = "no-edition"

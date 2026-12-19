@@ -31,6 +31,8 @@ python3 tools/source.py grp.actions.orbit-stabiliser-bijection
 
 The first report identifies the edition by SHA-256, the passage batch and the exercise unit. Follow each occurrence’s ordered `parts` through `successors` to a draft in `atoms`. A reverse lookup gives its `appearances` alongside the whole record. The field question occurs at the prompt and the supplied answer. Both the suggested correction and the independent solution have Archē origins and no printed locations. The last command follows an older group atom through its archived lesson and original revision. Try the historical marker `grp.actions.orbit-stabiliser` or document ID `lesson.grp.actions.orbit-stabiliser` too.
 
+Roman's *Group Theory* also has an [index](../index/RG/README.md) that compares every unit of the book with the atoms. Its entries appear in these reports under `book_index`. They say that the mathematics is the same, not where an atom came from.
+
 These are public reports. To resolve a private copy locally, set `PDF` to your file and add `--copy "$PDF"` to the first command. Only an exact byte match returns a private `locator`. It gives a one-based physical page and the heading’s distance from the top in points. A missing or changed copy exits 1 with the public fallback. Never transfer a locator to a new edition by label. Give the new edition a fresh identity and inspect the alignment separately.
 
 ## Follow a proposed test

@@ -15,7 +15,7 @@ python3 tools/source.py grp.cosets.product-fibres   # an atom: see book_index in
 | 2. Groups | not indexed yet | | | | | | | | | |
 | 3. Symmetric Groups and Free Groups | not indexed yet | | | | | | | | | |
 | 4. Entr'acte: Applications of Groups in Mathematics | not indexed yet | | | | | | | | | |
-| [5. Subgroups and External Direct Products](chapter-5.md) | 100 | 99 | 0 | 1 | 0 | 33 of 43 | 25 of 25 | 18 of 20 | 6 of 100 | 9 |
+| [5. Subgroups and External Direct Products](chapter-5.md) | 100 | 99 | 0 | 1 | 0 | 35 of 43 | 26 of 26 | 18 of 20 | 6 of 100 | 10 |
 | 6. Finitely-Generated Groups; Group Templates | not indexed yet | | | | | | | | | |
 | 7. Special Families of Groups | not indexed yet | | | | | | | | | |
 | 8. Cosets, Index and Normal Subgroups | not indexed yet | | | | | | | | | |
@@ -26,7 +26,7 @@ python3 tools/source.py grp.cosets.product-fibres   # an atom: see book_index in
 | 13. Sylow Theory | not indexed yet | | | | | | | | | |
 | Appendix A. Background | not indexed yet | | | | | | | | | |
 | Appendix B. Partially Ordered Sets and Lattices | not indexed yet | | | | | | | | | |
-| **Indexed so far** | 100 | 99 | 0 | 1 | 0 | 33 of 43 | 25 of 25 | 18 of 20 | 6 of 100 | 9 |
+| **Indexed so far** | 100 | 99 | 0 | 1 | 0 | 35 of 43 | 26 of 26 | 18 of 20 | 6 of 100 | 10 |
 <!-- /table -->
 
 Each column counts entries, and the figures after "of" say what they are out of. A theorem with several clauses, or an exercise with several parts, can have several entries. None of these figures counts an independent review or the owner's acceptance.

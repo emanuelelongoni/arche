@@ -3,6 +3,17 @@ kind: proof
 cluster: cat-biproduct
 status: draft
 proves: cat.biproduct.comparison
+lean:
+  path: lean/Arche/Lessons/Category/Biproduct.lean
+  declaration: Arche.Lessons.Category.Biproduct.additive_comparison
+  scope: >-
+    The whole statement, for arbitrary given coproducts and products in a preadditive category, with independent universes
+    for objects and morphisms. Entries holds the four equations for c, and Conclusions holds parts 1 to 3 with the inverse
+    written out. The second half takes an additive category, gives a coproduct and a product of every two objects, and for
+    every choice of them the one comparison as an isomorphism with that inverse. Step 1 is absorb_left and absorb_right,
+    step 2 crossed and matrix, step 3 split, step 4 coproduct_return, step 5 product_return, and step 6 additive_comparison.
+    Products are Arche.PairCodes.Binary. No biproduct, kernel or cokernel of Mathlib is used, and the field for the zero
+    object is never used. The printed argument for abelian categories is not certified.
 body: |-
   *Idea.* A coproduct tells us how to map out of it, and a product how to map into it. The comparison $c \colon S \to P$ fits both descriptions. A morphism $P \to S$ fits neither, so no universal property supplies one. Addition does: go through $A$, go through $B$, and add the two results.
 
@@ -44,6 +55,9 @@ requires:
 - atom: cat.biproduct.additive
   capability: apply
   reason: Bilinearity gives step 1 and expands every composite in steps 3 to 5. Step 6 uses the two existence requirements.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Step 1 cancels one of two equal summands in a group of morphisms.
 - atom: cat.biproduct.coproduct
   capability: apply
   reason: It produces π_A and π_B in step 2, and its uniqueness clause identifies the sum in step 3 with the identity.

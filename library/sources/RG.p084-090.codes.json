@@ -19,7 +19,7 @@
       "printed": [75, 75],
       "y": 501.1,
       "order": 1,
-      "summary": "The words of length n over two elements are a vector space. Scalar multiplication is trivial, so linear combinations are just sums and the space is nothing more than an abelian group. A linear code is therefore defined as a subgroup. The print gives this reason in one sentence and no proof. The step from a subgroup to a subspace rests on that sentence, which is step 3 of the proof here. That a nonempty finite subset closed under the product is a subgroup is Theorem 2.34(2) of the book, PDF 49, printed 36, proved there by translating the subset. The proof here uses v + v = 0 instead, and that route is Archē's. The group of binary words is Example 2.10, PDF 35, printed 22, and is already in grp.zoo.binary-words-hamming-weight. The definition is already in grp.pgroups.linear-code. It requires two codewords. The printed definition allows the zero word alone, for which no minimum distance δ exists.",
+      "summary": "The words of length n over two elements are a vector space. Scalar multiplication is trivial, so linear combinations are just sums and the space is nothing more than an abelian group. A linear code is therefore defined as a subgroup. The print gives this reason in one sentence and no proof. The step from a subgroup to a subspace rests on that sentence, which is step 3 of the proof here. That a nonempty finite subset closed under the product is a subgroup is Theorem 2.34(2) of the book, PDF 49, printed 36, proved there by translating the subset. The proof here uses v + v = 0 instead, and that route is Archē's. The group of binary words is Example 2.10, PDF 35, printed 22, and is already in grp.zoo.binary-words-hamming-weight. The definition is already in grp.pgroups.linear-code. It requires two codewords. The printed definition allows the zero word alone as a linear code. The parameters (n, m, δ) exclude it, because δ is introduced on PDF 87, printed 74, y 684.7, as the minimum distance between distinct codewords, and a single word has no such pair. The display of δ, continued at PDF 88, y 80.0, takes the minimum over all c and d in the code and leaves out c ≠ d. Read literally it gives 0.",
       "parts": ["closed-under-addition", "closed-under-addition.proof"]
     },
     "RG.p084-090.decoding": {
@@ -30,7 +30,7 @@
       "printed": [76, 76],
       "y": 110.1,
       "order": 2,
-      "summary": "The codeword 1101001 is sent, the third letter is changed and 1111001 arrives. The product with the Hamming matrix is 011, the number 3. The print takes for granted that the sent word is a codeword and does not say why the product names the position. Steps 1, 4 and 5 here supply both, and the uniqueness of the corrected word. The general rule is already in grp.pgroups.hamming-code, part 3.",
+      "summary": "The codeword 1101001 is sent, the third letter is changed and 1111001 arrives. The product with the Hamming matrix is 011, the number 3. The print takes for granted that the sent word is a codeword and does not say why the product names the position. Steps 1, 4 and 5 here supply both, and the uniqueness of the corrected word. The passage decodes this one word only. The rule for every r ≥ 2, every codeword and every error position is not stated by Roman. It is the library's theorem grp.pgroups.hamming-code, part 3.",
       "parts": ["decode"]
     }
   },

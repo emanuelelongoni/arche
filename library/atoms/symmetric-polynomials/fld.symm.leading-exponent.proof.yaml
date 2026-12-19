@@ -22,7 +22,9 @@ body: |-
 
   Part 1. By steps 2 and 3 the coefficient of $s^e$ at $T(e) = (N, T(e'))$ is the coefficient of $s'^{\,e'}$ at $T(e')$. That is $1$ by the induction hypothesis.
 
-  Part 2. Let $a = (a_1, a')$ occur in $s^e$. By step 2, $a_1 \le N$. If $a_1 < N$, then $a \prec T(e)$, decided at the first index. If $a_1 = N$, then $a'$ occurs in $s'^{\,e'}$. By the induction hypothesis $a' = T(e')$ or $a' \prec T(e')$. Putting the same first entry $N$ in front gives $a = T(e)$ or $a \prec T(e)$. $\blacksquare$
+  Part 2. Let $a = (a_1, a')$ occur in $s^e$. By step 2, $a_1 \le N$. If $a_1 < N$, then $a \prec T(e)$, decided at the first index. If $a_1 = N$, then $a'$ occurs in $s'^{\,e'}$. By the induction hypothesis $a' = T(e')$ or $a' \prec T(e')$. Putting the same first entry $N$ in front gives $a = T(e)$ or $a \prec T(e)$.
+
+  *Step 5: the marked monomial is selected once.* Multiply out $s^e$ over $\mathbb{Z}$. A term of the full expansion is a selection: for every $k$ and for each of the $e_k$ factors $s_k$, one subset of $\lbrace 1, \dots, n \rbrace$ with $k$ elements. It contributes the monomial in which the exponent of $t_i$ is the number of chosen subsets that contain $i$. So the coefficient of $s^e$ at an exponent is the number of selections with that exponent. By part 1 there is exactly one selection with exponent $T(e)$. It takes $\lbrace 1, \dots, k \rbrace$ from every factor $s_k$, because that selection contributes $t^{T(e)}$ ([[fld.symm.elementary]]). $\blacksquare$
 
   *Where the convention enters.* Step 2 takes out the variable $t_1$ because $\prec$ compares the exponents of $t_1$ first. This is the only property of the order that is used.
 
@@ -46,7 +48,9 @@ lean:
   scope: |-
     Both parts for every commutative ring in every universe, every n and every e, the zero ring included.
     Step 1 is elementary_succ and elementary_image, step 2 is top_power, step 3 is tail_succ, and step 4 is
-    the induction in leading_exponent, with the cases a₁ < N and a₁ = N.
+    the induction in leading_exponent, with the cases a₁ < N and a₁ = N. Step 5 is the companion theorem
+    selected_once. Over ℤ it says that the coefficient at an exponent is the number of selections with that
+    exponent, and that exactly one selection, the one of the initial segments, has the exponent T(e).
 steps:
 - id: recursion
   output: s_k = t₁ s′_{k−1} + s′_k for k ≥ 1, with s′ the elementary symmetric polynomials in t₂, …, tₙ.
@@ -61,3 +65,7 @@ steps:
   after:
   - top-power
   - split
+- id: count
+  output: Over ℤ exactly one term of the full expansion has the exponent T(e), the one that takes {1, …, k} from every factor s_k.
+  after:
+  - induct

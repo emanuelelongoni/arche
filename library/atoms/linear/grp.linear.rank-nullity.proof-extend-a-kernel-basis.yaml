@@ -7,13 +7,13 @@ source:
 body: |-
   *Idea.* Extend a basis of the kernel to a basis of $V$. The old vectors count $\dim \ker T$, and the images of the added ones are a basis of the image, so the added ones count $\dim \operatorname{im} T$.
 
-  *Step 1: extend a kernel basis.* By [[grp.order.basis-exists]] the vector space $\ker T$ has a basis $B_0$. It is linearly independent in $V$ too, so by the same theorem it lies in a basis $B$ of $V$. Let $A = B \setminus B_0$.
+  *Step 1: extend a kernel basis.* By [[grp.order.basis-exists]] the vector space $\ker T$ has a basis $B_0$. It is linearly independent in $V$ too, because a linear relation among its members is the same equation in $\ker T$ and in $V$. So by the same theorem it lies in a basis $B$ of $V$. Let $A = B \setminus B_0$.
 
   *Step 2: both parts are finite.* $V$ has a finite basis, with $\dim V$ elements. By [[grp.series.finite-bases-have-the-same-cardinality]] the basis $B$ has $\dim V$ elements as well. So $B_0$ and $A$ are finite.
 
   *Step 3: the images of the added vectors.* By [[grp.linear.range-basis-from-kernel]], $T$ is injective on $A$ and $T(A)$ is a basis of $\operatorname{im} T$. So $\operatorname{im} T$ is finite-dimensional, whatever the codomain, and $\dim \operatorname{im} T = |T(A)| = |A|$.
 
-  *Step 4: count.* $B$ is the disjoint union of $B_0$ and $A$, hence
+  *Step 4: count.* The basis $B_0$ of $\ker T$ is finite, so $\ker T$ is finite-dimensional with $\dim \ker T = |B_0|$. The set $B$ is the disjoint union of $B_0$ and $A$, hence
   $$\dim V = |B| = |B_0| + |A| = \dim \ker T + \dim \operatorname{im} T . \qquad \blacksquare$$
 
   *Where the hypothesis enters.* Finite dimension of $V$ is used in step 2, which makes $B_0$ and $A$ finite. Step 3 needs the finiteness of $A$ to conclude that $\operatorname{im} T$ is finite-dimensional, and step 4 needs it to add numbers. That $T(A)$ is a basis of $\operatorname{im} T$ holds without it. Nothing is assumed about the dimension of the codomain.

@@ -8,7 +8,7 @@ body: |-
 
   Write $[q]$ for the class in $\mathbb{Q}/\mathbb{Z}$ of a rational number $q$, and $E = \operatorname{End}(\mathbb{Q}/\mathbb{Z})$ for the ring of additive endomorphisms, with composition as multiplication. For $m \mid n$ let $\rho_{n,m} \colon \mathbb{Z}/n\mathbb{Z} \to \mathbb{Z}/m\mathbb{Z}$ be the reduction. An element of $\hat{\mathbb{Z}}$ is a tuple $x = (x_n)_{n \ge 1}$ with $\rho_{n,m}(x_n) = x_m$ whenever $m \mid n$.
 
-  *Step 1: a class modulo $n$ as a fraction.* Let $n \ge 1$. For integers $a, b$ we have $[a/n] = [b/n]$ exactly when $(a-b)/n$ is an integer, that is, when $a \equiv b \pmod n$. So
+  *Step 1: a class modulo $n$ as a fraction.* Two rational numbers have the same class in $\mathbb{Q}/\mathbb{Z}$ exactly when their difference is an integer, and $[q] = 0$ exactly when $q$ is an integer ([[grp.cosets.quotient-group]]). Let $n \ge 1$. For integers $a, b$ we have $[a/n] = [b/n]$ exactly when $(a-b)/n$ is an integer, that is, when $a \equiv b \pmod n$. So
   $$e_n \colon \mathbb{Z}/n\mathbb{Z} \to \mathbb{Q}/\mathbb{Z}, \qquad e_n(a \bmod n) = [a/n],$$
   is well defined and injective, and it preserves sums. Its image is the set of elements killed by $n$. Indeed $n[a/n] = [a] = 0$. If $n[q] = 0$, then $nq$ is an integer $a$, and $[q] = [a/n]$.
 
@@ -46,13 +46,19 @@ source:
   part: endomorphisms-solution
 references:
 - arche.residues.numerators
+- grp.cosets.quotient-group
 requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Step 1 tests equality of two classes and the zero class in ℚ/ℤ.
 - atom: ring.residues.all
   capability: apply
   reason: It gives the reductions along divisibility, the compatible tuples and their coordinatewise ring operations.
 steps:
 - id: fractions
   output: The map sending a mod n to the class of a/n is an injective additive map whose image is the set of elements killed by n.
+  inputs:
+  - grp.cosets.quotient-group
 - id: denominators
   output: If n = mk, the fraction of the reduction of y modulo m is k times the fraction of y.
   after:

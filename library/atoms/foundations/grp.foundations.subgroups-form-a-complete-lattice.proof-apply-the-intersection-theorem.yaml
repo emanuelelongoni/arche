@@ -103,8 +103,11 @@ lean:
   declaration: Arche.Lessons.Foundations.SubgroupMeets.subgroup_lattice
   scope: The whole theorem for every group and every indexed family, with the group and the index type in
     any two universes. Step 1 is closure_step. Steps 2 and 3 are the lemma indexed, which applies intersection_family
-    to the family of subgroups and never uses Mathlib's lattice structure on subgroups. The join is given
+    to the family of subgroups, and the two universal properties are proved there without Mathlib's lattice
+    structure on subgroups. The join is given
     as the intersection of the subgroups containing every member, as the generated subgroup and as the set
-    of products, the last from the certificate of grp.foundations.join-is-products-from-the-union. The clauses
+    of products. The last comes from the certificate of grp.foundations.join-is-products-from-the-union, which
+    speaks of Mathlib's join, and Subgroup.iSup_eq_closure identifies that join with the generated subgroup. The
+    clauses
     on the whole group and on the identity subgroup are step 4 and include the meet and the join of the empty
     family. The clause on two subgroups is step 5.

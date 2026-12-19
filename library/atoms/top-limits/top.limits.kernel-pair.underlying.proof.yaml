@@ -5,7 +5,7 @@ status: draft
 body: |-
   *Idea.* The set $R$ and its projections are the same data in Set and in Top. So the set theory settles which function $h$ is, and the topology is left with one question, whether $h$ is continuous. The quotient topology answers it by looking at inverse images in $X$, where only $k$ is visible.
 
-  *Step 1: two coequalisers in Set.* The relation $\sim$ is an equivalence relation, because it is equality of values of $f$. Its set of related pairs is $R$, and the projections of that set are $r_1$ and $r_2$. By [[cat.forks.kernel-pair]] the class projection $\pi$ is a coequaliser of $r_1$ and $r_2$. The function $f$ is a scheme for quotienting $X$ by $\sim$: it takes equal values on related points, it takes different values on unrelated points, and it is surjective. By part 3 of [[cat.forks.scheme-coequaliser]] it is a coequaliser of $r_1$ and $r_2$ too.
+  *Step 1: two coequalisers in Set.* The relation $\sim$ is an equivalence relation, because it is equality of values of $f$. Its set of related pairs is $R$, and the projections of that set are $r_1$ and $r_2$. By [[cat.forks.kernel-pair]] the class projection $\pi$ is a coequaliser of $r_1$ and $r_2$. The function $f$ is a scheme for quotienting $X$ by $\sim$: it takes equal values on related points, it takes different values on unrelated points, and it is surjective. Part 3 of [[cat.forks.scheme-coequaliser]] says in one direction that a scheme for $\sim$ is a coequaliser of the two projections, whatever the sizes of the sets. So $f$ is a coequaliser of $r_1$ and $r_2$ too. The other direction is not needed.
 
   *Step 2: the comparison $\beta$ and its inverse.* Test $\pi$ against $f$. This gives exactly one $\beta : X/{\sim} \to S$ with $\beta \circ \pi = f$. Test $f$ against $\pi$. This gives exactly one $\gamma : S \to X/{\sim}$ with $\gamma \circ f = \pi$. Then $\gamma \circ \beta \circ \pi = \gamma \circ f = \pi$. The identity of $X/{\sim}$ satisfies the same equation, so $\gamma \circ \beta$ is the identity by the uniqueness in the test of $\pi$ against itself. In the same way $\beta \circ \gamma \circ f = \beta \circ \pi = f$, and $\beta \circ \gamma$ is the identity of $S$. So $\beta$ and $\gamma$ are inverse to each other, and part 1 is proved.
 
@@ -43,7 +43,7 @@ requires:
   reason: Check the three clauses for f in step 1.
 - atom: cat.forks.scheme-coequaliser
   capability: apply
-  reason: In step 1 a scheme for the relation is a coequaliser of its two projections.
+  reason: In step 1 use one direction of part 3, that a scheme for the relation is a coequaliser of its two projections.
 - atom: cat.forks.cofork
   capability: apply
   reason: Use existence and uniqueness of the factor in steps 2 and 3.
@@ -87,6 +87,7 @@ lean:
     the explicit topology quotientSpace of the exercise. The relation is Mathlib's Setoid.ker f,
     equality of values of f. Both coequaliser statements in Set hold for test sets in every universe,
     and both inverse identities are stated for the named maps. The haves scheme, cp and cf are step 1,
-    from kernelPair and schemeIsCoequaliser. The haves compare, descend, pullback with continuity, and
+    from kernelPair and from schemeIsCoequaliser, which is the one direction of the cited part 3 that the
+    step uses. The haves compare, descend, pullback with continuity, and
     agree are steps 2 to 5. The lemma sameData in the same file records that the pairs and projections
     used in Set and in Top are the same.

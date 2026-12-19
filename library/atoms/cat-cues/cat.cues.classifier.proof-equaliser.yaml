@@ -1,0 +1,85 @@
+id: cat.cues.classifier.proof-equaliser
+kind: proof
+cluster: cat-cues
+status: draft
+body: |-
+  *Idea.* Compare the row of $s$ with the row that says yes everywhere. The two rows agree at a point exactly when the point lies in the image of $s$, so a map into $X$ along which they agree must factor through $s$. This says that $s$ is an equaliser of two parallel maps. The constant row passes through a one-element set, and when it is written that way the same property says that a square is a pullback.
+
+  *Notation.* Write $\Omega = \lbrace \mathsf{yes}, \mathsf{no} \rbrace$, and let $\top : \lbrace \star \rbrace \to \Omega$ select yes. For a set $T$ let $!_T : T \to \lbrace \star \rbrace$ be the only map there is, and put $\top_X = \top \circ {!_X} : X \to \Omega$, the row that is yes everywhere. Let $s : S \to X$ be injective. A *fork* for a row $\chi : X \to \Omega$ is a map $f : T \to X$ from any set $T$ with $\chi \circ f = \top_X \circ f$. That $s$ is an equaliser of $\chi$ and $\top_X$ means that $s$ is a fork and every fork $f$ has exactly one $u : T \to S$ with $s \circ u = f$.
+
+  *Step 1: $s$ is a fork for $\chi_s$.* For $d \in S$ the point $s(d)$ lies in the image of $s$, so $\chi_s(s(d)) = \mathsf{yes} = \top_X(s(d))$.
+
+  *Step 2: every fork for $\chi_s$ factors through $s$.* Let $\chi_s \circ f = \top_X \circ f$ with $f : T \to X$. At each $r \in T$ this reads $\chi_s(f(r)) = \mathsf{yes}$, so $f(r)$ lies in the image of $s$. Since $s$ is injective, $f(r)$ has exactly one preimage. Let $u(r)$ be that preimage. Then $s \circ u = f$.
+
+  *Step 3: the factor is unique.* If $s \circ w = f$ as well, then $s(w(r)) = f(r) = s(u(r))$ for each $r$, and injectivity gives $w(r) = u(r)$. So $s$ is an equaliser of $\chi_s$ and $\top_X$.
+
+  *Step 4: an equaliser of this kind is a pullback.* This is the decisive step, and it holds for every row $\chi : X \to \Omega$. Take any $f : T \to X$. The map $!_X \circ f$ goes from $T$ to a one-element set, so it is $!_T$, and
+  $$\top_X \circ f = \top \circ {!_X} \circ f = \top \circ {!_T}.$$
+  Hence $f$ is a fork for $\chi$ exactly when $\chi \circ f = \top \circ {!_T}$, that is, when the square with legs $f$ and $!_T$ commutes. Every commuting square has this form, because its leg to $\lbrace \star \rbrace$ can only be $!_T$. For the same reason a map $u : T \to S$ always satisfies $!_S \circ u = {!_T}$, so as a map between squares it has only the equation $s \circ u = f$ to meet. The two universal properties therefore ask for the same unique $u$ in the same cases. So $s$ is an equaliser of $\chi$ and $\top_X$ if and only if $s$ and $!_S$ form a pullback of $\top$ along $\chi$.
+
+  With $\chi = \chi_s$, steps 1 to 3 show that $\chi_s$ makes $s$ a pullback of $\top$.
+
+  *Step 5: no other row does this.* Let $\chi : X \to \Omega$ be any row that makes $s$ a pullback of $\top$. The leg from $S$ can only be $!_S$, so by step 4, read from right to left, $s$ is an equaliser of $\chi$ and $\top_X$. Since $s$ is a fork, $\chi(s(d)) = \mathsf{yes}$ for every $d \in S$. Conversely, let $\chi(x) = \mathsf{yes}$. The map $\hat x : \lbrace \star \rbrace \to X$ that picks $x$ is then a fork, so $\hat x = s \circ u$ for some $u$, and $x = s(u(\star))$ lies in the image of $s$. Thus $\chi$ says yes at exactly the points of the image, as $\chi_s$ does. There is only one other value, so both say no at the remaining points, and $\chi = \chi_s$. $\blacksquare$
+
+  *Where the hypotheses enter.* Injectivity of $s$ is used in steps 2 and 3, to make the preimage unique and then the factor. Step 4 uses only that $\lbrace \star \rbrace$ has one element, whatever the row and whatever $s$. That $\Omega$ has no third value is used once, at the end of step 5.
+
+  *If $S$ is empty.* Then $\chi_s$ says no everywhere, so a fork for $\chi_s$ can only start from the empty set. The argument needs no change.
+source:
+  path: library/sources/S.p224-227.classifier.json
+  part: classifier.proof-equaliser
+references:
+- S.p224-227.fork
+- S.p224-227.rearrange
+- arche.cues.unique-row
+requires:
+- atom: cat.cues.row
+  capability: apply
+  reason: Pass between the mark at a point and its membership in the image of s.
+- atom: cat.cues.subobject
+  capability: read
+  reason: The map s is an arbitrary injection, not only the inclusion of a subset.
+- atom: cat.forks.fork
+  capability: apply
+  reason: State steps 1 to 3 as the two demands on an equaliser, and test with a one-element source in step
+    5.
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Match the commuting squares over the corner with the forks in step 4.
+- atom: cat.cancel.functions
+  capability: apply
+  reason: Use injectivity of s for the unique preimage and for the unique factor.
+- atom: cat.quotients.triangle
+  capability: apply
+  reason: Rebracket the composite of f, the map to the singleton and the arrow selecting yes.
+proves: cat.cues.classifier
+lean:
+  path: lean/Arche/Lessons/Category/CharacteristicEqualiser.lean
+  declaration: Arche.Lessons.Category.CharacteristicEqualiser.classifier_by_equaliser
+  scope: For every injection s, its row makes s a pullback of the arrow selecting yes, and every row that does
+    so equals it. The declaration fork is step 1, factor is step 2, unique_factor and equaliser are step 3,
+    bang_only, allYes_comp and reread are step 4 for every row and every map s, and force is step 5. The case
+    of empty S is empty_source. S, X and the test sets T lie in one universe, which may be any, with Bool for
+    the two marks and Unit for the one-element set.
+steps:
+- id: fork
+  output: The row of s and the constant yes agree after s.
+- id: factor
+  output: A map along which they agree lands in the image of s and factors through s by unique preimages.
+- id: unique-factor
+  output: The factor is unique, so s is an equaliser of its row and the constant yes.
+  after:
+  - fork
+  - factor
+- id: reread
+  output: For any row, s is an equaliser of the row and the constant yes exactly when the square over the
+    arrow selecting yes is a pullback.
+- id: force
+  output: A row that makes s a pullback says yes exactly on the image of s, so it is the row of s.
+  after:
+  - reread
+relations:
+- relation: contrasts-with
+  target: cat.cues.classifier.proof
+  reason: That proof tests the pullback point by point, by a criterion for any injection in place of the arrow
+    selecting yes. This one shows first that s is an equaliser of two maps on X, and needs the one-element
+    corner to turn the equaliser into a pullback.

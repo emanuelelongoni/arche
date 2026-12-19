@@ -99,9 +99,11 @@ proof by transport of a square.
   question on 226 below the square. For any strict superset, exhibit
   the offending point, prove commutation and show why the pullback
   fails, then handle equality. Our singleton printer changes the mark
-  set. Retain Smith’s actual two-valued task. Also keep §24.1’s
-  fork argument with the change of diagram, all three categorical
-  arguments of 112, the class convention and Definition 96.
+  set. Retain Smith’s actual two-valued task. Also keep all three
+  categorical arguments of 112, the class convention and Definition 96.
+  §24.1’s fork argument with the change of diagram is now
+  [a second proof](../atoms/cat-cues/cat.cues.classifier.proof-equaliser.yaml)
+  of the Set case, under #357.
 * **228–231 (210–213)**. `M022/S.p228-231/negation/pasting`
   keeps Theorem 113, Definition 97, Theorem 114 and the excluded
   examples. Keep all three sketches of 115, checking Set × Set, the

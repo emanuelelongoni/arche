@@ -9,7 +9,7 @@
   "assignment": "M022",
   "unit": "S.p224-227.classifier",
   "passage": "S.p224-227",
-  "conventions": "The marks are yes and no. We specialise the definition and the first assertion of 112 to Set. The singleton probe and the all-request proof are Archē’s route. The unsuccessful printer is an original example.",
+  "conventions": "The marks are yes and no. We specialise the definition and the first assertion of 112 to Set. The singleton probe and the all-request proof are Archē’s route. The unsuccessful printer is an original example. The equaliser route follows 24.1, with yes for true and the atom’s test set T for Smith’s R. Section 17.4 (PDF 161, printed 143, y 76.6) prints the fork and the factor already for the inclusion of a subset.",
   "occurrences": {
     "S.p224-227.row": {
       "order": 1,
@@ -30,8 +30,46 @@
         "row"
       ]
     },
-    "S.p224-227.classifier": {
+    "S.p224-227.fork": {
       "order": 2,
+      "role": "passage",
+      "section": "24.1(a)",
+      "label": "The monic as an equaliser",
+      "pdf": [
+        224,
+        224
+      ],
+      "printed": [
+        206,
+        206
+      ],
+      "y": 390.7,
+      "summary": "The monic, its characteristic function and the constant function true form a commuting fork, and every other fork factors through it by unique preimages. This is steps 1 to 3 of the atom. Uniqueness of the factor is asserted in one sentence, and the atom derives it from injectivity.",
+      "parts": [
+        "classifier.proof-equaliser"
+      ]
+    },
+    "S.p224-227.rearrange": {
+      "order": 3,
+      "role": "passage",
+      "section": "24.1(b)",
+      "label": "The equaliser read as a pullback",
+      "pdf": [
+        225,
+        225
+      ],
+      "printed": [
+        207,
+        207
+      ],
+      "y": 114.0,
+      "summary": "The constant function true is replaced by the composite through a terminal object, which turns the fork into a square. This is step 4 of the atom. The book says that the two readings are equivalent. The atom supplies the check that the leg to the singleton, and the equation on it, hold automatically.",
+      "parts": [
+        "classifier.proof-equaliser"
+      ]
+    },
+    "S.p224-227.classifier": {
+      "order": 4,
       "role": "passage",
       "section": "24.2(a)",
       "label": "Definition 95",
@@ -50,7 +88,7 @@
       ]
     },
     "S.p224-227.same": {
-      "order": 3,
+      "order": 5,
       "role": "passage",
       "section": "24.2(b)",
       "label": "Theorem 112, first assertion",
@@ -69,7 +107,7 @@
       ]
     },
     "arche.cues.printer": {
-      "order": 4,
+      "order": 6,
       "role": "original-practice",
       "origin": "Archē M022",
       "summary": "Test the one-stamp proposal on the two singleton inclusions.",
@@ -79,7 +117,7 @@
       ]
     },
     "arche.cues.printer.answer": {
-      "order": 5,
+      "order": 7,
       "role": "independent-solution",
       "origin": "Archē M022",
       "summary": "The only possible readings agree and a consistent request cannot lift.",
@@ -89,7 +127,7 @@
       ]
     },
     "arche.cues.square": {
-      "order": 6,
+      "order": 8,
       "role": "original-practice",
       "origin": "Archē M022",
       "summary": "Find and justify a test for this pullback in Set and use it twice.",
@@ -98,7 +136,7 @@
       ]
     },
     "arche.cues.square.answer": {
-      "order": 7,
+      "order": 9,
       "role": "independent-solution",
       "origin": "Archē M022",
       "summary": "Use all requests for existence, singletons for necessity and compare the two image tests.",
@@ -108,6 +146,15 @@
         "classifier.proof",
         "same.proof",
         "question.solution"
+      ]
+    },
+    "arche.cues.unique-row": {
+      "order": 10,
+      "role": "independent-solution",
+      "origin": "Archē MA075",
+      "summary": "Recover the row from the pullback property: read the square as an equaliser, test it with one point and compare the yes marks. This is step 5. The book requires uniqueness in Definition 95 and says in 24.4 (PDF 229, printed 211) that Set has a classifier, but prints no argument for uniqueness in Set. After Definition 95 (PDF 226, printed 208, y 177.8) it asks why a strictly larger subset gives no pullback, which is one case of this step. The passage from the pullback back to the equaliser is printed later, for any category with a classifier, as Theorem 118 (PDF 235, printed 217, y 180.3).",
+      "parts": [
+        "classifier.proof-equaliser"
       ]
     }
   },
@@ -121,6 +168,7 @@
     "row": "cat.cues.row",
     "classifier": "cat.cues.classifier",
     "classifier.proof": "cat.cues.classifier.proof",
+    "classifier.proof-equaliser": "cat.cues.classifier.proof-equaliser",
     "same": "cat.cues.same",
     "same.proof": "cat.cues.same.proof",
     "question": "cat.cues.question",

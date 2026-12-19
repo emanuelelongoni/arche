@@ -33,7 +33,8 @@ Where our argument differs from the book:
   settles partial functions and pointed sets.
 * For the arrow category the book treats sets. We treat every category. The
   initial object, which the book leaves as a question, is the identity arrow of
-  an initial object.
+  an initial object. We also show that the two ends of any initial arrow are
+  initial.
 * The book says that contradictions are initial and tautologies terminal in the
   category of sentences. We add that there are no others if the language has
   negation.
@@ -65,10 +66,7 @@ Where our argument differs from the book:
 * For the arrow category and the slices the book sets the task for sets and
   gives no answer. The problem sets the same task. The theorem treats every
   category.
-
-**A step missing in print, PDF 161–162.** The proof for sets with an idempotent
-starts from a fork. It says that the values of the fork lie in the agreement
-set, and concludes that the idempotent maps this set into itself. But the
-elements of the set need not be values of the fork. The reason is another one:
-both maps of the pair commute with the idempotents. Step 1 of our proof shows
-this for every element of the set.
+* For sets with an idempotent the book says that the idempotent must map the
+  agreement set into itself if its cube of maps is to commute (PDF 161). It
+  does not write out the equations. Step 1 of our proof does, for every element
+  of the set. It uses only that both maps commute with the idempotents.

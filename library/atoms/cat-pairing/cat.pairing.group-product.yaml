@@ -1,0 +1,36 @@
+id: cat.pairing.group-product
+kind: statement
+cluster: cat-pairing
+status: draft
+body: |-
+  Let $G$ and $H$ be groups with identities $e$ and $d$, and let $(O, \mathrm{pr}, \pi_1, \pi_2)$ be a pairing scheme for their underlying sets. Multiply codes entry by entry:
+
+  $$o \diamond o' = \mathrm{pr}\big( \pi_1(o)\, \pi_1(o'),\ \pi_2(o)\, \pi_2(o') \big) .$$
+
+  In other words $\mathrm{pr}(x, y) \diamond \mathrm{pr}(x', y') = \mathrm{pr}(xx', yy')$.
+
+  1. $(O, \diamond)$ is a group, with identity $\mathrm{pr}(e, d)$. The inverse of $\mathrm{pr}(x, y)$ is $\mathrm{pr}(x^{-1}, y^{-1})$. The projections $\pi_1 : O \to G$ and $\pi_2 : O \to H$ are homomorphisms.
+  2. If $(O', \mathrm{pr}', \pi_1', \pi_2')$ is another pairing scheme for the same sets, the bijection $f : O \to O'$ with $f(\mathrm{pr}(x, y)) = \mathrm{pr}'(x, y)$ is an isomorphism of groups.
+
+  So every scheme gives *a* product of $G$ and $H$, and all these products are isomorphic. Ordered pairs give the direct product $G \times H$ of [[grp.products.direct-product]].
+source:
+  path: library/evidence/smith-products.md
+references:
+- grp.products.direct-product
+requires:
+- atom: cat.pairing.scheme
+  capability: read
+  reason: "The codes and the three functions form such a scheme."
+- atom: cat.pairing.scheme-comparison
+  capability: read
+  reason: "Part 2 is about the bijection found there."
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: "The projections and the comparison are claimed to preserve products."
+- atom: grp.foundations.group
+  capability: read
+  reason: "Part 1 claims the group laws."
+relations:
+- relation: generalises
+  target: grp.products.direct-product
+  reason: "Ordered pairs are replaced by the codes of any pairing scheme."

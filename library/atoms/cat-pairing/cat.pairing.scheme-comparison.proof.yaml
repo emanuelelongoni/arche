@@ -1,0 +1,33 @@
+id: cat.pairing.scheme-comparison.proof
+kind: proof
+cluster: cat-pairing
+status: draft
+body: |-
+  *Idea.* To translate a code, read its two entries in the first scheme and pair them again in the second.
+
+  *Step 1: the translation.* Put $f(o) = \mathrm{pr}'(\pi_1(o), \pi_2(o))$. By rule (I) in the first scheme, $f(\mathrm{pr}(x, y)) = \mathrm{pr}'(x, y)$. By rule (I) in the second scheme, $\pi_1'(f(o)) = \pi_1(o)$ and $\pi_2'(f(o)) = \pi_2(o)$.
+
+  *Step 2: the translation back.* Put $g(o') = \mathrm{pr}(\pi_1'(o'), \pi_2'(o'))$. Use step 1 and then rule (II) in the first scheme:
+  $$g(f(o)) = \mathrm{pr}\big( \pi_1'(f(o)), \pi_2'(f(o)) \big) = \mathrm{pr}(\pi_1(o), \pi_2(o)) = o .$$
+  With the two schemes exchanged, the same calculation gives $f(g(o')) = o'$. So $f$ is a bijection with inverse $g$.
+
+  *Step 3: there is no other.* Let $h : O \to O'$ satisfy $h(\mathrm{pr}(x, y)) = \mathrm{pr}'(x, y)$ for all $x$ and $y$. Let $o \in O$. By rule (II), $o = \mathrm{pr}(\pi_1(o), \pi_2(o))$. Hence $h(o) = \mathrm{pr}'(\pi_1(o), \pi_2(o)) = f(o)$. $\blacksquare$
+
+  *Where the rules enter.* Rule (I) makes $f$ respect pairing. Rule (II) makes it invertible, and it gives uniqueness, because every member of $O$ is a code. In step 3 we did not use that $h$ is a bijection.
+source:
+  path: library/evidence/smith-products.md
+references: []
+requires:
+- atom: cat.pairing.scheme
+  capability: apply
+  reason: "Use rules (I) and (II) in both schemes."
+proves: cat.pairing.scheme-comparison
+steps:
+- id: translate
+  output: "Reading and pairing again respects codes and projections."
+- id: back
+  output: "The same construction in the other direction undoes it."
+  after:
+  - translate
+- id: only
+  output: "Every member of O is a code, so the rule on codes fixes the function."

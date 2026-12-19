@@ -90,3 +90,46 @@ have to form a set. The argument is ours.
 
 For spaces the coordinate test for continuity is quoted from the pinned
 Mathlib, as in the atom that states it.
+
+## Pairing schemes
+
+Ticket #488. Clusters [cat-pairing](../clusters/cat-pairing.json),
+[cat-forks](../clusters/cat-forks.json) for quotients and
+[foundations](../clusters/foundations.json) for multiplication tables.
+
+| Unit | PDF | Atoms |
+|---|---|---|
+| `S.d3`, `S.d3*` | 26–27, 110 | [Pairing scheme](../atoms/cat-pairing/cat.pairing.scheme.yaml) |
+| `S.d4` | 27 | [The product of two groups by any scheme](../atoms/cat-pairing/cat.pairing.group-product.yaml), part 1, with the [proof](../atoms/cat-pairing/cat.pairing.group-product.proof.yaml) |
+| `S.d7` | 28–29 | [The quotient group by any scheme](../atoms/cat-forks/cat.forks.scheme-group.yaml), parts 1 and 2, with the [proof](../atoms/cat-forks/cat.forks.scheme-group.proof.yaml) |
+| `S.d46` | 114 | [Product of two sets](../atoms/cat-pairing/cat.pairing.product-of-sets.yaml) |
+| `S.t34`, `S.t35.1`, `S.t35.2` | 111 | [Laws of a scheme](../atoms/cat-pairing/cat.pairing.scheme-laws.yaml), clauses 1 to 4, with the [proof](../atoms/cat-pairing/cat.pairing.scheme-laws.proof.yaml) |
+| `S.t36` | 112 | [Two schemes compared](../atoms/cat-pairing/cat.pairing.scheme-comparison.yaml) and the [proof](../atoms/cat-pairing/cat.pairing.scheme-comparison.proof.yaml) |
+| `S.t37`, `S.t38` | 112–114 | [The test by projections](../atoms/cat-pairing/cat.pairing.scheme-test.yaml) and the [proof](../atoms/cat-pairing/cat.pairing.scheme-test.proof.yaml) |
+| `S.n2.3.coding-pairs`, `S.n11.1.prime-powers`, `S.n11.2.number-scheme` | 27, 108, 110 | [Codes by numbers and by sets](../atoms/cat-pairing/cat.pairing.number-codes.yaml) |
+| `S.n11.1.cantor` | 108 | [Cantor's coding](../atoms/cat-pairing/cat.pairing.cantor.yaml) and the [proof](../atoms/cat-pairing/cat.pairing.cantor.proof.yaml) |
+| `S.n2.3.remainder-scheme` | 28 | [Remainders as a quotient scheme](../atoms/cat-forks/cat.forks.remainders.yaml) |
+| `S.n2.5.same-table` | 33 | [One table, two groups](../atoms/foundations/grp.foundations.same-table.yaml) and the [proof](../atoms/foundations/grp.foundations.same-table.proof.yaml) |
+| `S.n2.5.schemes-agree` | 33 | Part 2 of the atom on products, and part 3 of the atom on quotients |
+| `S.n12.2.grp-needs-pairing` | 118 | [Products of groups need pairs](../atoms/cat-pairing/cat.pairing.needs-pairs.yaml) |
+
+The book leaves the group laws in Definitions 4 and 7 to the reader. One
+[problem](../atoms/cat-pairing/x.cat.pairing.groups-by-schemes.yaml) sets both.
+
+Where our argument differs from the book:
+
+* Theorem 34 says that both projections are onto. For sets this needs the
+  other factor to have a member. The book speaks of some objects in the
+  plural, and so does not meet the empty case.
+* **A gap in print, PDF 114.** The second half of the proof of Theorem 38
+  assumes that the pairing function of a scheme is the only function that
+  satisfies rule (I). Theorem 35 compares schemes only, so it gives uniqueness
+  among functions that satisfy rule (II) as well. Our proof fills the step:
+  a code with readings x and y is pr(x, y), by rule (II). The theorem is
+  correct.
+* Theorem 36 is proved in print by showing that the map is injective and
+  surjective. We name the inverse map and check both composites.
+* We add that every faithful coding gives a scheme on its set of values. This
+  serves for both examples on PDF 110.
+* The caution about groups without a pairing scheme is words in the book. We
+  add a category of groups in which one product does not exist.

@@ -1,0 +1,36 @@
+id: grp.foundations.same-table.proof
+kind: proof
+cluster: foundations
+status: draft
+body: |-
+  *Idea.* An interpretation is a bijection that preserves products. Two of them can be joined through the labels.
+
+  *Part 1.* Let $f = t \circ s^{-1}$, a bijection $G \to H$. Let $x, y \in G$, with labels $a = s^{-1}(x)$ and $b = s^{-1}(y)$. Since $s(a \ast b) = s(a) s(b) = xy$, the label of $xy$ is $a \ast b$. Hence
+  $$f(xy) = t(a \ast b) = t(a)\, t(b) = f(x) f(y) .$$
+
+  *Part 2.* The map $f \circ s$ is a bijection $L \to H$, and $f(s(a \ast b)) = f(s(a) s(b)) = f(s(a))\, f(s(b))$.
+
+  *The conclusion.* If $G$ and $H$ interpret one table, they are isomorphic by part 1. Conversely let $f : G \to H$ be an isomorphism. The group $G$ interprets its own table, with $L = G$ and $s$ the identity map. By part 2, $H$ interprets this table by $f$. $\blacksquare$
+
+  *What is not used.* The argument needs neither finiteness nor any law of the operation $\ast$. That $G$ is a group and interprets the table already makes $\ast$ a group operation.
+source:
+  path: library/evidence/smith-products.md
+references: []
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: "Check the definition of an isomorphism."
+- atom: grp.foundations.transport-of-structure
+  capability: apply
+  reason: "The last remark carries the group laws back along the bijection s."
+proves: grp.foundations.same-table
+steps:
+- id: through-labels
+  output: "The label of a product is the table entry of the labels, so t after the inverse of s preserves products."
+- id: rename
+  output: "An isomorphism after an interpretation is an interpretation."
+- id: own-table
+  output: "Every group interprets its own table."
+  after:
+  - through-labels
+  - rename

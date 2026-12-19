@@ -1,0 +1,47 @@
+id: cat.pairing.cantor.proof
+kind: proof
+cluster: cat-pairing
+status: draft
+body: |-
+  *Idea.* The diagonal $m + n = d$ contains $d + 1$ pairs. Their values fill a block of $d + 1$ consecutive numbers, and the next diagonal starts where this block ends.
+
+  *Step 1: rewrite.* With $d = m + n$ we have $(m + n)^2 + 3m + n = d^2 + d + 2m$. So $c(m, n) = T_d + m$ with $T_d = \frac{d(d+1)}{2}$. One of $d$ and $d + 1$ is even, so $T_d$ is a whole number.
+
+  *Step 2: one block for each diagonal.* On the diagonal $d$ the entry $m$ runs through $0, 1, \dots, d$. So the values are $T_d, T_d + 1, \dots, T_d + d$, each taken once. Since
+  $$T_{d+1} = \frac{(d+1)(d+2)}{2} = T_d + d + 1 ,$$
+  the block of $d + 1$ starts with the number after the last one in the block of $d$.
+
+  *Step 3: the blocks fill $\mathbb{N}$.* The first block starts at $T_0 = 0$, and the numbers $T_0 < T_1 < T_2 < \cdots$ grow without bound. So every natural number $N$ lies in exactly one block: there is exactly one $d$ with $T_d \le N < T_{d+1}$.
+
+  *Step 4: decode.* Let $N$ be given. If $c(m, n) = N$ then by step 2 the number $d = m + n$ is the one in step 3, and $m = N - T_d$, $n = d - m$. So there is at most one pair. Conversely put $m = N - T_d$ and $n = d - m$ for this $d$. Then $0 \le m \le d$, so $m$ and $n$ are natural numbers, and $c(m, n) = T_d + m = N$.
+
+  *Step 5: the scheme.* Let $\pi_1(N)$ and $\pi_2(N)$ be the numbers $m$ and $n$ from step 4. Then $c(\pi_1(N), \pi_2(N)) = N$, which is rule (II). The pair belonging to the number $c(m, n)$ is $(m, n)$ itself, since there is only one, and this is rule (I). $\blacksquare$
+
+  *Decoding in practice.* For $N = 17$ we have $T_5 = 15 \le 17 < 21 = T_6$. So $d = 5$, $m = 2$ and $n = 3$. Check: $(25 + 6 + 3)/2 = 17$.
+source:
+  path: library/evidence/smith-products.md
+references: []
+requires:
+- atom: cat.pairing.scheme
+  capability: apply
+  reason: "Check both rules for the decoding functions."
+proves: cat.pairing.cantor
+steps:
+- id: rewrite
+  output: "The value is the triangular number of d = m + n, plus m."
+- id: blocks
+  output: "The pairs with m + n = d take the d + 1 consecutive values from T_d on."
+  after:
+  - rewrite
+- id: fill
+  output: "Each natural number lies in exactly one block."
+  after:
+  - blocks
+- id: decode
+  output: "The block gives d, and the place in the block gives m."
+  after:
+  - fill
+- id: rules
+  output: "The decoding functions and c satisfy rules (I) and (II)."
+  after:
+  - decode

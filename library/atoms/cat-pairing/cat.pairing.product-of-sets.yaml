@@ -1,0 +1,29 @@
+id: cat.pairing.product-of-sets
+kind: definition
+cluster: cat-pairing
+status: draft
+body: |-
+  Let $\pi_1 : O \to X$ and $\pi_2 : O \to Y$ be functions between sets. The set $O$ with these functions is a *product of the sets* $X$ and $Y$ if
+
+  - (C) for every $x \in X$ and $y \in Y$ there is exactly one $o \in O$ with $\pi_1(o) = x$ and $\pi_2(o) = y$.
+
+  The definition mentions no pairing function. It speaks only of the two projections and of one code for each pair. For the dial of [[cat.products.dial]] it says that each of the four combinations of lamps is shown at exactly one stop, and the table there confirms it. The set $O$ alone is not a product: with other functions on the same set, (C) can fail ([[cat.products.size-test.witness]]).
+
+  *Two neighbours.* By [[cat.pairing.scheme-test]], condition (C) holds exactly when $\pi_1$ and $\pi_2$ are the projections of a pairing scheme. It also agrees with the definition in the language of arrows: the proof of [[cat.products.singleton-test]] shows that $O$ with its projections is a binary product in the category of sets exactly when (C) holds.
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.products.dial
+- cat.products.size-test.witness
+- cat.pairing.scheme-test
+- cat.products.singleton-test
+requires:
+- atom: cat.products.table
+  capability: apply
+  reason: "The four rows of the dial show each pair of readings once."
+- atom: cat.products.singleton-test.proof
+  capability: apply
+  reason: "It passes from the binary product property to unique entries, and from unique entries to the property for every source."
+- atom: cat.pairing.scheme
+  capability: read
+  reason: "The pairing function of a scheme is what this definition leaves out."

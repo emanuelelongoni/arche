@@ -1,0 +1,38 @@
+id: cat.adjoint.unit-counit
+kind: definition
+cluster: cat-adjoint
+status: draft
+body: |-
+  **Definition (adjunction by unit and counit).** Let $\mathcal C$ and $\mathcal D$ be categories, and let $F : \mathcal C \to \mathcal D$ and $G : \mathcal D \to \mathcal C$ be functors in opposite directions. An *adjunction by unit and counit* between $F$ and $G$ consists of two natural transformations
+  $$\eta : 1_{\mathcal C} \Rightarrow GF, \qquad \varepsilon : FG \Rightarrow 1_{\mathcal D},$$
+  called the *unit* and the *counit*, subject to two conditions, the *triangle identities*.
+
+  1. For every object $A$ of $\mathcal C$, the composite $FA \to FGFA \to FA$ is an identity:
+     $$\varepsilon_{FA} \circ F(\eta_A) = 1_{FA} \quad\text{in } \mathcal D.$$
+  2. For every object $B$ of $\mathcal D$, the composite $GB \to GFGB \to GB$ is an identity:
+     $$G(\varepsilon_B) \circ \eta_{GB} = 1_{GB} \quad\text{in } \mathcal C.$$
+
+  *How to read the data.* The component $\eta_A : A \to GFA$ is an arrow of $\mathcal C$ and the component $\varepsilon_B : FGB \to B$ is an arrow of $\mathcal D$. Naturality of the two families says that for all $c : A \to A'$ in $\mathcal C$ and $h : B \to B'$ in $\mathcal D$,
+  $$G(F(c)) \circ \eta_A = \eta_{A'} \circ c, \qquad h \circ \varepsilon_B = \varepsilon_{B'} \circ F(G(h)).$$
+  In condition 1 the functor $F$ is applied to a component of $\eta$, and $\varepsilon$ is taken at the object $FA$. In condition 2 the functor $G$ is applied to a component of $\varepsilon$, and $\eta$ is taken at the object $GB$.
+source:
+  path: library/sources/B.x5.1.json
+  part: unit-counit
+references:
+- B.x5.1.unit-counit
+requires:
+- atom: cat.forget.functor
+  capability: read
+  reason: The composites GF and FG, and the arrows F(η_A) and G(ε_B), come from applying functors to objects
+    and to arrows.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: The unit and the counit are natural transformations, each given by one component for every object.
+- atom: cat.products.arrows
+  capability: read
+  reason: The triangle identities compare composites, read from right to left, with identity arrows.
+relations:
+- relation: equivalent-to
+  target: cat.adjoint.hom
+  reason: For fixed functors F and G, each kind of data determines the other, and the two passages undo each
+    other. This is the content of the exercise x.cat.adjoint.two-definitions.

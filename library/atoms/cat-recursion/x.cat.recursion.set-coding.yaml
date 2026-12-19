@@ -1,0 +1,30 @@
+id: x.cat.recursion.set-coding
+kind: problem
+cluster: cat-recursion
+status: draft
+body: |-
+  Code the natural numbers as sets. Put $\nu(0) = \emptyset$ and $\nu(n+1) = \nu(n) \cup \lbrace \nu(n) \rbrace$, and let
+  $$N = \lbrace \nu(0), \nu(1), \nu(2), \dots \rbrace = \lbrace \emptyset,\ \lbrace \emptyset \rbrace,\ \lbrace \emptyset, \lbrace \emptyset \rbrace \rbrace,\ \dots \rbrace.$$
+  Let $1 = \lbrace \ast \rbrace$. Take the arrow $z : 1 \to N$ with $z(\ast) = \emptyset$ and the arrow $s : N \to N$ with $s(x) = x \cup \lbrace x \rbrace$. Show that $(N, z, s)$ is a natural numbers object in Set.
+source:
+  path: library/sources/S.p242-245.nno.json
+  part: x.set-coding
+task:
+  level: 2
+  marking: judged
+  form: prove
+references:
+- S.p242-245.reality
+requires:
+- atom: cat.recursion.nno
+  capability: read
+  reason: The conclusion asks for exactly one arrow to each sequence object.
+- atom: cat.recursion.sequence
+  capability: read
+  reason: Read a start and a step as arrows, and the two equations on an arrow between sequence objects.
+- atom: cat.products.singleton
+  capability: read
+  reason: The one-element set serves as the terminal object of Set.
+- atom: cat.recursion.naturals
+  capability: read
+  reason: The sets ν(n) are indexed by the ordinary natural numbers.

@@ -1,0 +1,85 @@
+id: x.cat.recursion.set-coding.solution
+kind: solution
+cluster: cat-recursion
+status: draft
+body: |-
+  *Idea.* An arrow out of $1$ is one element, so the two arrow equations are the two clauses of a recursion. For the ordinary numbers $\mathbb{N}$ these clauses have exactly one solution. To carry this over to $N$ we need to know that $\nu$ lists the elements of $N$ without leaving one out and without repeating one.
+
+  Let $Y$ be a set with arrows $j : 1 \to Y$ and $k : Y \to Y$.
+
+  *Step 1: read the arrow equations at elements.* Let $X$ be any set with arrows $a : 1 \to X$ and $f : X \to X$, and let $w : X \to Y$. Two functions are equal when they agree at every input, and $1$ has the single input $\ast$. Hence
+  $$w \circ a = j \iff w(a(\ast)) = j(\ast), \qquad w \circ f = k \circ w \iff w(f(x)) = k(w(x)) \text{ for all } x \in X.$$
+  So $w$ is an arrow of sequence objects from $(X, a, f)$ to $(Y, j, k)$ exactly when it has the right value at the start and respects each step.
+
+  *Step 2: the ordinary numbers.* By [[cat.recursion.iterator]] there is exactly one function $r : \mathbb{N} \to Y$ with $r(0) = j(\ast)$ and $r(n+1) = k(r(n))$ for all $n$. By step 1 this says that $\mathbb{N}$, with the arrow that picks $0$ and the successor function, is a natural numbers object.
+
+  *Step 3: $\nu$ is a bijection from $\mathbb{N}$ to $N$.* This is the decisive step. First, $z$ and $s$ do land in $N$, because
+  $$z(\ast) = \emptyset = \nu(0), \qquad s(\nu(n)) = \nu(n) \cup \lbrace \nu(n) \rbrace = \nu(n+1).$$
+  Every element of $N$ is some $\nu(n)$, by the definition of $N$. It remains to see that no value is repeated. We claim that $\nu(m) \in \nu(n)$ whenever $m < n$, and use induction on $n$. For $n = 0$ there is no such $m$. Let $m < n + 1$. If $m = n$, then $\nu(n)$ is the element added in forming $\nu(n+1)$. If $m < n$, then $\nu(m) \in \nu(n)$ by induction, and $\nu(n) \subseteq \nu(n+1)$. This proves the claim. Now if $\nu(m) = \nu(n)$ with $m < n$, then $\nu(n) = \nu(m) \in \nu(n)$, and no set is an element of itself. So $\nu$ is injective.
+
+  Let $c : N \to \mathbb{N}$ send $x$ to the only $n$ with $\nu(n) = x$. Then $c(\nu(n)) = n$ for every $n$ and $\nu(c(x)) = x$ for every $x \in N$, so $c$ and $\nu$ are inverse to each other. The first display gives
+  $$c(z(\ast)) = 0, \qquad c(s(x)) = c(x) + 1,$$
+  where the second equation holds because $x = \nu(c(x))$, so that $s(x) = \nu(c(x) + 1)$.
+
+  *Step 4: an arrow exists.* With $r$ from step 2 put $u = r \circ c : N \to Y$. Then
+  $$u(z(\ast)) = r(0) = j(\ast), \qquad u(s(x)) = r(c(x) + 1) = k(r(c(x))) = k(u(x)).$$
+  By step 1, $u \circ z = j$ and $u \circ s = k \circ u$.
+
+  *Step 5: there is no other.* Let $w : N \to Y$ satisfy $w \circ z = j$ and $w \circ s = k \circ w$. By step 1 and the first display in step 3,
+  $$w(\nu(0)) = w(z(\ast)) = j(\ast), \qquad w(\nu(n+1)) = w(s(\nu(n))) = k(w(\nu(n))).$$
+  So $w \circ \nu$ satisfies the two clauses that determine $r$, and $w \circ \nu = r$. Therefore $w(x) = w(\nu(c(x))) = r(c(x)) = u(x)$ for every $x \in N$. Hence $(N, z, s)$ is a natural numbers object. $\blacksquare$
+
+  *Where the facts about $N$ enter.* That the sets $\nu(n)$ are all different is used to define $c$, and so to obtain $u$. That $N$ has no other elements is used twice: it makes $c$ defined on all of $N$, and in step 5 it lets the values at the $\nu(n)$ determine $w$. The axiom of foundation is used once, to say that no set is an element of itself.
+
+  *Small targets.* If $Y$ is empty there is no arrow $1 \to Y$, so there is no sequence object on $Y$ and nothing to prove. If $Y$ has one element, $u$ is the constant function.
+source:
+  path: library/sources/S.p242-245.nno.json
+  part: x.set-coding.solution
+solves: x.cat.recursion.set-coding
+references:
+- arche.recursion.set-coding.answer
+requires:
+- atom: cat.recursion.iterator
+  capability: apply
+  reason: Supplies the function r on the ordinary numbers in step 2, and its uniqueness decides step 5.
+- atom: cat.recursion.sequence
+  capability: apply
+  reason: Step 1 reads the two equations of an arrow of sequence objects at elements.
+- atom: cat.recursion.nno
+  capability: apply
+  reason: Existence and uniqueness for every target are the two things to check.
+- atom: cat.recursion.naturals
+  capability: apply
+  reason: Step 3 defines ν by recursion and proves by induction that earlier values belong to later ones.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Functions are equal when they agree at every input.
+- atom: cat.products.singleton
+  capability: apply
+  reason: The one-element set is terminal, so a start is the choice of one element.
+steps:
+- id: read
+  output: The triangle and the square hold exactly when w has the right value at the start and respects each
+    step.
+- id: ordinary
+  output: The ordinary numbers with 0 and successor have exactly one arrow r to the target.
+  after:
+  - read
+- id: number
+  output: The function ν is a bijection from the ordinary numbers to N with inverse c, and c turns z and s
+    into 0 and successor.
+- id: exist
+  output: The composite of c and r satisfies both arrow equations.
+  after:
+  - read
+  - ordinary
+  - number
+- id: unique
+  output: Any arrow w gives r after composition with ν, so w is the composite of c and r.
+  after:
+  - exist
+relations:
+- relation: illuminates
+  target: cat.recursion.nno
+  reason: In this example the existence of the arrow rests on the numerals being distinct, and its uniqueness
+    on N having no further elements.

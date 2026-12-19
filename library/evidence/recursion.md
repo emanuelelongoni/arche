@@ -111,8 +111,12 @@ ticket are Archē contributions. All three surveys remain open under
 * [S.p242-245](../sources/S.p242-245.nno.json), printed 224–227.
   Use Definitions 100–102 for the two equations. Preserve
   `M023/S.p242-245/sequence/maps` for the opening infinity question,
-  Lawvere attribution, the category laws and corollary (C), repetition,
-  stray elements and the requested proof for the explicit set coding.
+  Lawvere attribution, the category laws and corollary (C), repetition
+  and stray elements. The requested proof for the explicit set coding is
+  [this problem](../atoms/cat-recursion/x.cat.recursion.set-coding.yaml)
+  with its [solution](../atoms/cat-recursion/x.cat.recursion.set-coding.solution.yaml)
+  (#358), certified in
+  [NaturalNumbersObject.lean](../../lean/Arche/Lessons/Category/NaturalNumbersObject.lean).
   Also keep Theorem 123, the trivial example, Definition 103,
   Theorem 124 with M022’s negation and non-degeneracy, Definition 104,
   the FinSet question and the start of Theorems 125–126 through 247.

@@ -1,0 +1,34 @@
+id: cat.closed.power-of-power
+kind: statement
+cluster: cat-closed
+status: draft
+body: |-
+  **Theorem (a power of a power).** Let $C$ be a category with binary products, and let $K$, $B$, $D$ be objects such that $K^B$, $(K^B)^D$ and $K^{B \times D}$ exist. Then
+  $$(K^B)^D \cong K^{B \times D} .$$
+
+  In detail, for every object $A$ let
+  $$\sigma_A \colon (A \times D) \times B \to A \times (B \times D)$$
+  be the isomorphism that regroups the three factors and exchanges the last two. In sets $\sigma_A((a, d), b) = (a, (b, d))$. Let $u$ and $v$ be given by
+  $$u \colon K^{B \times D} \to (K^B)^D, \quad u^{\flat\flat} = ev_{B \times D} \circ \sigma ; \qquad v \colon (K^B)^D \to K^{B \times D}, \quad v^\flat = ev_B \circ (ev_D \times 1_B) \circ \sigma^{-1} .$$
+  Then $u$ and $v$ are inverse to each other. Here $ev_D$ is the evaluation of $(K^B)^D$. The mark $u^{\flat\flat}$ means that we take $\flat$ twice, first for $(K^B)^D$ and then for $K^B$. We write $\sigma$ for $\sigma_A$ when $A$ is the source of $u$ or of $v$.
+
+  *In sets*, $u(F)(d)(b) = F(b, d)$ and $v(G)(b, d) = G(d)(b)$. A function of two inputs is fed one input at a time. For finite sets, counting the functions gives the law $(k^b)^d = k^{bd}$ for natural numbers.
+
+  *The order of the exponents.* With $D \times B$ in place of $B \times D$ the exchange is not needed. The two versions are isomorphic by [[cat.closed.same-exponent]].
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.closed.same-exponent
+annotations:
+  provenance:
+  - 'Written by Archē for #507.'
+requires:
+- atom: cat.transpose.all
+  capability: read
+  reason: It fixes the marks for transposes.
+- atom: cat.families.regroup
+  capability: read
+  reason: Three factors can be regrouped.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The theorem claims an isomorphism.

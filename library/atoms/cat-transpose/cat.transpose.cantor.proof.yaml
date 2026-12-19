@@ -1,0 +1,49 @@
+id: cat.transpose.cantor.proof
+kind: proof
+cluster: cat-transpose
+status: draft
+body: |-
+  *Idea.* By the fixed point theorem, a surjective function $A \to K^A$ would give every function $K \to K$ a fixed point. But with two members one can move everything.
+
+  *Step 1: nothing stays in place.* We have $j(k_0) = k_1 \ne k_0$. If $k \ne k_0$, then $j(k) = k_0 \ne k$. This proves clause 1. The function $j$ is given by a rule. Only two members of $K$ have to be named, so the axiom of choice is not used.
+
+  *Step 2: apply the fixed point theorem.* In the category of sets, $K^A$ with the usual evaluation is an exponential ([[cat.exponentials.set]]). Suppose that $\varphi \colon A \to K^A$ is surjective. Then it is point-surjective ([[cat.points.sets]], clause 5). By [[cat.transpose.fixed-point]] there is a point $\vec k$ of $K$ with $j \circ \vec k = \vec k$. It picks a member $k$ of $K$ with $j(k) = k$ ([[cat.points.sets]], clauses 1 and 2). This contradicts step 1. So clause 2 holds.
+
+  *Step 3: subsets.* Let $K = \lbrace \mathsf{yes}, \mathsf{no} \rbrace$. A subset $S$ of $A$ corresponds to the function $A \to K$ with value $\mathsf{yes}$ exactly on $S$. This is a bijection from $\mathcal{P}(A)$ to $K^A$. A surjective function $A \to \mathcal{P}(A)$ followed by this bijection would be a surjective function $A \to K^A$. So there is none, by clause 2. $\blacksquare$
+
+  *The argument without arrows.* Let $\varphi(a)$ be the function with label $a$. The function $a \mapsto j(\varphi(a)(a))$ differs from $\varphi(a)$ at the input $a$, for every $a$. So it has no label. In step 3 it describes the set of all $a$ that are not members of the subset with label $a$.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.exponentials.set
+- cat.points.sets
+- cat.transpose.fixed-point
+proves: cat.transpose.cantor
+annotations:
+  provenance:
+  - 'Written by Archē for #509.'
+requires:
+- atom: cat.transpose.fixed-point
+  capability: apply
+  reason: A surjective function would give j a fixed point.
+- atom: cat.exponentials.set
+  capability: apply
+  reason: Function sets are exponentials.
+- atom: cat.points.sets
+  capability: apply
+  reason: Points of a set are its members, and point-surjective means surjective.
+steps:
+- id: move
+  output: The function j moves every member.
+- id: clash
+  output: A surjection would give j a fixed point.
+  after:
+  - move
+- id: subsets
+  output: Subsets are functions with two values.
+  after:
+  - clash
+lean:
+  path: lean/Arche/Lessons/Category/FixedPoints.lean
+  declaration: Arche.Lessons.Category.FixedPoints.cantor
+  scope: "All three clauses, the argument without arrows, and the cases in which K has at most one member or A is empty. A and K may lie in different universes: clause 2 takes copies in a common universe and applies the fixed point theorem of this file. Clause 3 uses the bijection answers. Mathlib's Cantor lemmas are not used."

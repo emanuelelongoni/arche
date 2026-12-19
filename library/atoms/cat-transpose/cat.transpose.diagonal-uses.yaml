@@ -1,0 +1,40 @@
+id: cat.transpose.diagonal-uses
+kind: explanation
+cluster: cat-transpose
+status: draft
+body: |-
+  **One scheme, three theorems.** The arguments of Cantor, Tarski and Gödel all use the table in [[cat.transpose.diagonal-scheme]]. What changes is the table, and the direction in which the scheme is read.
+
+  *Cantor.* Let a subset $S_a$ of $A$ be given for every $a \in A$. Take $T = A$ and $K = \lbrace \mathsf{yes}, \mathsf{no} \rbrace$. Let $r(a, b)$ answer the question "is $b$ a member of $S_a$?", and let $j$ exchange the two answers. Then $j$ has no fixed point. So the changed diagonal, "is $b$ not a member of $S_b$?", is not a row, and the set of these $b$ is none of the $S_a$. Here clause 2 is used.
+
+  *Tarski.* Take a language in which one can speak about numbers and negate formulas, and give every formula $\psi$ a code number $\ulcorner \psi \urcorner$. Let $T$ be the set of the formulas with one free variable and $K = \lbrace \mathsf{true}, \mathsf{false} \rbrace$. Let $r(\varphi, \psi)$ be the truth value of the sentence $\varphi(\ulcorner \psi \urcorner)$, which says that $\varphi$ holds for the code of $\psi$. Again $j$ exchanges the two values. By clause 2 no formula $\varphi$ satisfies
+  $$\varphi(\ulcorner \psi \urcorner) \text{ is true if and only if } \psi(\ulcorner \psi \urcorner) \text{ is false, for all } \psi .$$
+  Now suppose that some formula of the language is true of exactly the codes of true sentences. Suppose also that the language can express the step from the code of $\psi$ to the code of $\psi(\ulcorner \psi \urcorner)$. Then one could write down such a $\varphi$. So the first supposition fails: the truth of the sentences of such a language cannot be defined in the language.
+
+  *Gödel.* Here the scheme is read forwards. Let $T$ be as before, for a formal theory of arithmetic. Let $K$ be the set of its sentences, where two sentences count as equal if the theory proves that they are equivalent. Let $r(\varphi, \psi) = \varphi(\ulcorner \psi \urcorner)$, and let $j$ send a sentence $S$ to the sentence "$S$ is not provable", written in the language of the theory. If the theory proves two sentences equivalent, it also proves that one is provable exactly when the other is, so $j$ is well defined. This time the changed diagonal is a row, because the theory can express the steps involved. So by clause 1 the function $j$ has a fixed point. It is a sentence $G$ that is equivalent, in the theory, to the statement that $G$ is not provable.
+
+  *What the scheme does not do.* It is one line. The work lies in finding out when the changed diagonal is a row of the table. For Tarski and Gödel this requires coding formulas by numbers and expressing substitution and provability in the language. From the sentence $G$ it is a further step to the incompleteness theorem. None of this is proved here.
+
+  *Sources.* As Yanofsky reports, F. W. Lawvere found the common pattern in 1969, in the language of Cartesian closed categories. The version for sets, with these and many more examples, is in N. Yanofsky, *A universal approach to self-referential paradoxes, incompleteness and fixed points*, *Bulletin of Symbolic Logic* 9 (2003), Sections 2 to 5.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.transpose.diagonal-scheme
+annotations:
+  provenance:
+  - 'Written by Archē for #509.'
+  quoted:
+  - The coding of formulas, the expressibility of substitution and of provability, that provability respects equivalence,
+    and the incompleteness theorem itself. See Yanofsky, Bulletin of Symbolic Logic 9 (2003), Section 5.
+requires:
+- atom: cat.transpose.diagonal-scheme
+  capability: apply
+  reason: Fill in the table, and read the scheme in one of its two directions.
+relations:
+- relation: illuminates
+  target: cat.size.russell
+  reason: The set of things that are not members of themselves is a changed diagonal too.
+lean:
+  path: lean/Arche/Lessons/Category/FixedPoints.lean
+  declaration: Arche.Lessons.Category.FixedPoints.uses
+  scope: "Only what follows from the scheme alone: the paragraph on Cantor, and that in a table of truth values no row is the negated diagonal, which is the displayed sentence on Tarski for an arbitrary table. Formulas, codes, definability of truth and the paragraph on Gödel are not certified."

@@ -1,0 +1,42 @@
+id: cat.exponentials.universe
+kind: explanation
+cluster: cat-exponentials
+status: draft
+body: |-
+  **Does every category of sets have exponentials?** It depends on what is counted as a set. The theorem [[cat.exponentials.set]] uses three things about sets $B$ and $K$:
+
+  - the functions $B \to K$ form a set $K^B$;
+  - the rule $(h, b) \mapsto h(b)$ is a function $K^B \times B \to K$;
+  - for every function $f \colon A \times B \to K$ the rule $a \mapsto f(a, \cdot)$ is a function $A \to K^B$.
+
+  In the usual set theories these follow from the axioms on pairs, unions, power sets and separation. So we take $\mathsf{Set}$ to be the category of the sets of a universe in which they hold, as in [[cat.size.setting]]. In type theory the second and the third hold by the rules for functions.
+
+  *A set theory where this fails.* Quine's theory NF, *New Foundations*, restricts which properties define a set. The variables of the defining formula must be given levels so that $x \in y$ occurs only with $y$ exactly one level above $x$. In $h(b) = k$ the function $h$ is a set of pairs, so it lies on a higher level than $b$ and $k$. But to form pairs $(h, b)$ in the usual way, $h$ and $b$ must have the same level. So the axiom that forms sets does not give a function for evaluation.
+
+  *Not only the usual evaluation fails.* There is an argument against every candidate, which needs only [[cat.transpose.points]]. NF has a set $V$ of all sets. If $V^V$ existed, its points $1 \to V^V$ would match the functions $V \to V$. A point picks one element, so there are at most as many points as there are singletons $\lbrace x \rbrace$. There are at least as many functions $V \to V$ as there are sets: give a set $S$ the function that has one fixed value on the members of $S$ and another fixed value on everything else. Different sets get different functions. But by a form of Cantor's theorem that does hold in NF, there are fewer singletons than sets. In this theory one cannot match every $x$ with $\lbrace x \rbrace$ by a function that is a set. This is also why constant functions do not help here: the constant function with value $x$ lies on the level of $\lbrace x \rbrace$, and not on that of $x$.
+
+  *Sources, quoted and not proved here.* The argument by counting is sketched by M. R. Holmes in a message to the FOM list, "Category theory in NF (or NFU)", 30 April 1999. NFU is a variant of NF that allows objects that are not sets. Holmes says that the usual construction of exponentials is not available in NFU either. That the category of sets in NF is not Cartesian closed is a theorem of C. McLarty, "Failure of cartesian closedness in NF", *Journal of Symbolic Logic* 57 (1992). Section 3.2 of T. Forster, A. Lewicki and A. Vidrine, *Category theory with stratified set theory*, reports it, and explains the failure of evaluation.
+
+  So "Set has all exponentials" is a statement about the sets we have chosen, and not about the word "set".
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.exponentials.set
+- cat.size.setting
+- cat.transpose.points
+annotations:
+  provenance:
+  - 'Written by Archē for #506.'
+  quoted:
+  - 'Holmes, FOM list, 30 April 1999: the counting argument. McLarty, Journal of Symbolic Logic 57 (1992): the theorem
+    for NF, as reported by Forster, Lewicki and Vidrine, Section 3.2. None of this is proved here.'
+requires:
+- atom: cat.exponentials.set
+  capability: read
+  reason: It is the theorem whose assumptions are examined.
+- atom: cat.size.setting
+  capability: read
+  reason: It fixes what counts as a set here.
+- atom: cat.transpose.points
+  capability: apply
+  reason: Count the points of a supposed exponential.

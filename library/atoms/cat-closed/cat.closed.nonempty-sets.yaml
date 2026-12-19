@@ -1,0 +1,36 @@
+id: cat.closed.nonempty-sets
+kind: example
+cluster: cat-closed
+status: draft
+body: |-
+  *A Cartesian closed category without all equalisers.* Let $\mathsf{Set}^+$ have the nonempty sets as objects and all functions between them as arrows. This is a full subcategory of $\mathsf{Set}$ ([[cat.build.subcategory]]).
+
+  *It has finite products.* A set with one member is not empty, and it is terminal. If $X$ and $Y$ are not empty, the set $X \times Y$ of pairs is not empty. It is their product in $\mathsf{Set}$, and all functions that its definition asks for are arrows of $\mathsf{Set}^+$.
+
+  *It has exponentials.* Let $B$ and $K$ be nonempty sets. The set $K^B$ of all functions $B \to K$ is not empty, since it contains the constant functions. It has the universal property for all sets $A$ ([[cat.exponentials.set]]), so in particular for the nonempty ones. So $\mathsf{Set}^+$ is Cartesian closed.
+
+  *It lacks an equaliser.* Let $f$ and $g$ be the two functions from $\lbrace \ast \rbrace$ to $\lbrace 0, 1 \rbrace$, with $f(\ast) = 0$ and $g(\ast) = 1$. An equaliser $e \colon E \to \lbrace \ast \rbrace$ would satisfy $f \circ e = g \circ e$. But $E$ has a member $t$, and $f(e(t)) = 0$, while $g(e(t)) = 1$. So no arrow of $\mathsf{Set}^+$ equalises $f$ and $g$, and they have no equaliser. In $\mathsf{Set}$ the empty set does this job.
+
+  So a Cartesian closed category need not have all equalisers ([[cat.equalisers.all]]).
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.build.subcategory
+- cat.equalisers.all
+- cat.exponentials.set
+annotations:
+  provenance:
+  - 'Written by Archē for #507.'
+requires:
+- atom: cat.closed.category
+  capability: read
+  reason: It says what has to be checked.
+- atom: cat.exponentials.set
+  capability: apply
+  reason: Function sets have the universal property for all sets.
+- atom: cat.families.sets
+  capability: apply
+  reason: Sets of pairs are products in the category of sets.
+- atom: cat.equalisers.all
+  capability: read
+  reason: It defines having all equalisers.

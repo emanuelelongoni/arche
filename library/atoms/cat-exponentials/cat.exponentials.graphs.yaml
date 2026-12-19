@@ -1,0 +1,38 @@
+id: cat.exponentials.graphs
+kind: statement
+cluster: cat-exponentials
+status: draft
+body: |-
+  **Theorem (exponentials of graphs).** Let $G$ and $H$ be directed multigraphs ([[cat.graphs.multigraph]]). Define a graph $H^G$ as follows.
+
+  - A *vertex* of $H^G$ is any function $\sigma \colon G_V \to H_V$ between the sets of vertices.
+  - An *edge* from $\sigma$ to $\tau$ is a function $\theta \colon G_E \to H_E$ that sends every edge $e \colon x \to y$ of $G$ to an edge $\theta(e) \colon \sigma(x) \to \tau(y)$ of $H$. The two ends $\sigma$ and $\tau$ belong to the edge. So an edge is a triple $(\sigma, \theta, \tau)$.
+
+  Let $ev \colon H^G \times G \to H$ send a vertex $(\sigma, x)$ to $\sigma(x)$ and an edge $((\sigma, \theta, \tau), e)$ to $\theta(e)$.
+
+  1. $ev$ is a homomorphism of graphs.
+  2. $H^G$ with $ev$ is an exponential of $H$ by $G$ in the category $\mathsf{Graph}$. So $\mathsf{Graph}$ has all exponentials.
+
+  *The vertices are not homomorphisms.* No condition is put on $\sigma$. A homomorphism $\varphi \colon G \to H$ appears as a *loop* of $H^G$, the loop $(\varphi_V, \varphi_E, \varphi_V)$ at the vertex $\varphi_V$. Every loop has this form.
+
+  *Example.* Let $G$ have one vertex and no edges. Then a vertex of $H^G$ is a vertex of $H$, and there is exactly one edge from any vertex to any other, and one loop at every vertex, because the only function $\varnothing \to H_E$ satisfies the condition. The edges of $H$ play no part.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.graphs.multigraph
+annotations:
+  provenance:
+  - 'Written by Archē for #506.'
+requires:
+- atom: cat.graphs.multigraph
+  capability: read
+  reason: It defines graphs and their homomorphisms.
+- atom: cat.graphs.category
+  capability: read
+  reason: It gives the category of graphs.
+- atom: cat.product-examples.graphs
+  capability: read
+  reason: Evaluation starts at a product of graphs.
+- atom: cat.transpose.all
+  capability: read
+  reason: It says what an exponential is.

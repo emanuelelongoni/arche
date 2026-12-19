@@ -1,0 +1,31 @@
+id: cat.closed.initial
+kind: statement
+cluster: cat-closed
+status: draft
+body: |-
+  **Theorem (products and powers with an initial object).** Let $C$ be a Cartesian closed category with an initial object $0$. For every object $A$:
+
+  1. $0 \times A$ and $A \times 0$ are initial objects. So $A \times 0 \cong 0 \cong 0 \times A$.
+  2. $A^0$ is a terminal object. So $A^0 \cong 1$.
+
+  *In sets* there is no pair with an entry in $\varnothing$, and there is exactly one function from $\varnothing$ to $A$. For numbers these are the rules $a \cdot 0 = 0$ and $a^0 = 1$. The second rule includes $0^0 \cong 1$.
+
+  *The exponentials are needed.* Having an initial object and all finite products is not enough for clause 1 ([[cat.terminal.zero-times]]). In groups $0 \times A$ is a copy of $A$.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.terminal.zero-times
+annotations:
+  provenance:
+  - 'Written by Archē for #508.'
+requires:
+- atom: cat.closed.category
+  capability: read
+  reason: It is the hypothesis on C.
+- atom: cat.cancel.initial
+  capability: read
+  reason: It defines initial and terminal objects.
+relations:
+- relation: contrasts-with
+  target: cat.terminal.zero-times
+  reason: That claim drops the exponentials, and it is false.

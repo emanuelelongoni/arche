@@ -1,0 +1,42 @@
+id: cat.exponentials.preorder
+kind: statement
+cluster: cat-exponentials
+status: draft
+body: |-
+  **Theorem (exponentials in a preorder).** Let $\preccurlyeq$ be a preorder on a collection $P$, read as a category ([[cat.order.thin]]). Suppose that any two elements $x, y$ have a greatest lower bound, and let $x \wedge y$ be one of them. Let $b$, $k$ and $e$ be elements of $P$. The following are equivalent.
+
+  - (a) There is an arrow $e \wedge b \to k$ that makes $e$ an exponential of $k$ by $b$.
+  - (b) For every $x$ in $P$: $\; x \wedge b \preccurlyeq k$ if and only if $x \preccurlyeq e$.
+  - (c) The element $e$ is a greatest element among all $x$ with $x \wedge b \preccurlyeq k$. That is, $e \wedge b \preccurlyeq k$, and $x \preccurlyeq e$ whenever $x \wedge b \preccurlyeq k$.
+
+  In (a) the evaluation arrow is the only arrow $e \wedge b \to k$. It records that $e \wedge b \preccurlyeq k$.
+
+  *Read as logic.* Read $x \preccurlyeq y$ as "$x$ entails $y$" and $\wedge$ as "and". Then $e$ is the weakest premise that together with $b$ gives $k$. This is the role of "if $b$ then $k$", so $e$ is often written $b \Rightarrow k$.
+
+  *Example: subsets.* Let $P$ consist of all subsets of a set $D$, ordered by inclusion. The greatest lower bound of two subsets is their intersection. By [[cat.receipts.set]] condition (b) holds for the subset $(D \setminus B) \cup K$. So this is the exponential $K^B$. In a family that contains only some of the subsets the exponential can be another one ([[cat.receipts.implication]]).
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.order.thin
+- cat.receipts.implication
+- cat.receipts.set
+annotations:
+  provenance:
+  - 'Written by Archē for #506.'
+requires:
+- atom: cat.order.thin
+  capability: read
+  reason: It explains how a preorder is a category.
+- atom: cat.product-examples.preorder
+  capability: read
+  reason: Products in a preorder are greatest lower bounds.
+- atom: cat.transpose.all
+  capability: read
+  reason: It says what an exponential is.
+- atom: cat.receipts.set
+  capability: read
+  reason: The example quotes the exponential of two subsets.
+relations:
+- relation: generalises
+  target: cat.receipts.test
+  reason: That definition is condition (c) for a family of subsets, with intersection as greatest lower bound.

@@ -1,0 +1,41 @@
+id: cat.closed.collapse.proof
+kind: proof
+cluster: cat-closed
+status: draft
+body: |-
+  *Idea.* Every object has an arrow to $1$. If $1$ has an arrow to $0$, then every object has an arrow to $0$. But only copies of $0$ have one.
+
+  *Step 1: (a) implies (d).* Let $f \colon 1 \to 0$ and let $X$ be any object. The composite $X \to 1 \to 0$ is an arrow from $X$ to $0$. By clause 1 of [[cat.closed.strict]] it is an isomorphism. So $X$ is a copy of $0$, and therefore initial ([[cat.terminal.closed-under-iso]]). Hence there is exactly one arrow from $X$ to any object $Y$. Since $C$ has at least one object, namely $1$, it is degenerate.
+
+  *Step 2: (d) implies (c).* In a degenerate category every arrow is an isomorphism, and there is an arrow between any two objects ([[cat.closed.degenerate]]).
+
+  *Step 3: (c) implies (b), and (b) implies (a).* The objects $0$ and $1$ are two of the objects in (c). And an isomorphism between $0$ and $1$ gives an arrow $1 \to 0$, itself or its inverse. $\blacksquare$
+
+  *Where the exponentials enter.* Only through [[cat.closed.strict]]. Without them (a) does not imply (d). In groups the one-element group is initial and terminal, and there are groups with more than one element.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.closed.degenerate
+- cat.closed.strict
+- cat.terminal.closed-under-iso
+proves: cat.closed.collapse
+annotations:
+  provenance:
+  - 'Written by Archē for #508.'
+requires:
+- atom: cat.closed.strict
+  capability: apply
+  reason: Every arrow into 0 is an isomorphism.
+- atom: cat.terminal.closed-under-iso
+  capability: apply
+  reason: A copy of an initial object is initial.
+- atom: cat.closed.degenerate
+  capability: apply
+  reason: In a degenerate category all arrows are isomorphisms.
+steps:
+- id: collapse
+  output: An arrow 1 → 0 makes every object initial.
+- id: isomorphic
+  output: In a degenerate category all objects are isomorphic.
+- id: back
+  output: Isomorphic objects 0 and 1 give an arrow 1 → 0.

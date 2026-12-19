@@ -1,0 +1,66 @@
+id: cat.exponentials.ordered-sets.proof
+kind: proof
+cluster: cat-exponentials
+status: draft
+body: |-
+  *Idea.* Between the sets there is only one possible transpose, the list of rows of a table. We have to check that every function in sight is monotone. There are three checks: for evaluation, for each row, and for the list of rows.
+
+  *Step 1: the order.* Take the conditions for a preorder at each $b$. From $h(b) \le h(b)$ for all $b$ we get $h \le h$. From $h(b) \le h'(b) \le h''(b)$ for all $b$ we get $h \le h''$. If $K$ is partially ordered and $h \le h' \le h$, then $h(b) = h'(b)$ for every $b$, so $h = h'$. This proves clause 1.
+
+  *Step 2: evaluation is monotone.* Let $(h, b) \le (h', b')$, that is, $h \le h'$ and $b \le b'$. Then
+  $$ev(h, b) = h(b) \le h(b') \le h'(b') = ev(h', b') .$$
+  The first inequality holds because $h$ is monotone. Here it matters that only monotone functions are members. The second is $h \le h'$ at the place $b'$. This proves clause 2.
+
+  *Step 3: the rows are monotone.* Let $A$ be a preordered set and $f \colon A \times B \to K$ monotone. For $a \in A$ put $f_a(b) = f(a, b)$. If $b \le b'$, then $(a, b) \le (a, b')$, so $f_a(b) \le f_a(b')$. Hence $f_a$ is a member of $K^B$.
+
+  *Step 4: the list of rows is monotone.* Let $a \le a'$. For every $b$ we have $(a, b) \le (a', b)$, so $f_a(b) \le f_{a'}(b)$. This says $f_a \le f_{a'}$. So $h \colon a \mapsto f_a$ is an arrow $A \to K^B$. This is the decisive step. The pointwise order was chosen to make it true.
+
+  *Step 5: exactly one transpose.* We have $ev(h(a), b) = f_a(b) = f(a, b)$, so $h$ has the required property. If $g \colon A \to K^B$ has it too, then $g(a)(b) = f(a, b) = f_a(b)$ for all $a$ and $b$. So $g(a) = f_a$ for all $a$, and $g = h$. This proves clause 3.
+
+  *Step 6: partial orders.* If $B$ and $K$ are partially ordered, then $K^B$ is as well, by step 1. The products in $\mathsf{Pos}$ are the same as in $\mathsf{Preord}$, by [[cat.product-examples.ordered-sets]]. The arrows between partially ordered sets are the same too. So steps 2 to 5 hold in $\mathsf{Pos}$. This proves clause 4. $\blacksquare$
+
+  *Empty sets are allowed.* If $B$ is empty, $K^B$ has one member, the empty function.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.product-examples.ordered-sets
+proves: cat.exponentials.ordered-sets
+annotations:
+  provenance:
+  - 'Written by Archē for #506.'
+requires:
+- atom: cat.examples.monotone-maps
+  capability: apply
+  reason: Check monotonicity of evaluation, of each row and of the list of rows.
+- atom: cat.product-examples.ordered-sets
+  capability: apply
+  reason: Products carry the componentwise order, in both categories.
+- atom: cat.transpose.all
+  capability: apply
+  reason: Check that there is exactly one transpose.
+steps:
+- id: order
+  output: The pointwise relation is an order.
+- id: evaluation
+  output: Evaluation is monotone.
+  after:
+  - order
+- id: rows
+  output: Each row is monotone.
+- id: list
+  output: The list of rows is monotone.
+  after:
+  - rows
+- id: only
+  output: There is exactly one transpose.
+  after:
+  - evaluation
+  - list
+- id: partial
+  output: The same holds for partial orders.
+  after:
+  - only
+lean:
+  path: lean/Arche/Lessons/Category/ExponentialExamples.lean
+  declaration: Arche.Lessons.Category.ExponentialExamples.orderedSets
+  scope: "All four clauses. The transposes are proved for preordered sets of any three universes, and as exponentials in Preord and Pos of any one universe. An empty exponent has one monotone function. The example with three functions, and the failure of (1, 0), is three_chain."

@@ -1,0 +1,33 @@
+id: cat.closed.collapse
+kind: statement
+cluster: cat-closed
+status: draft
+body: |-
+  **Theorem (when $0$ and $1$ meet, everything collapses).** Let $C$ be a Cartesian closed category with an initial object $0$ and a terminal object $1$. The following are equivalent.
+
+  - (a) There is an arrow $1 \to 0$.
+  - (b) $0 \cong 1$.
+  - (c) Any two objects of $C$ are isomorphic.
+  - (d) $C$ is degenerate: there is exactly one arrow from any object to any object ([[cat.closed.degenerate]]).
+
+  So a Cartesian closed category that is not degenerate has no null object. In sets there is no arrow $1 \to 0$, since there is no function from a set with a member to the empty set.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.closed.degenerate
+annotations:
+  provenance:
+  - 'Written by Archē for #508.'
+requires:
+- atom: cat.closed.category
+  capability: read
+  reason: It is the hypothesis on C.
+- atom: cat.closed.degenerate
+  capability: read
+  reason: It defines condition (d).
+- atom: cat.cancel.initial
+  capability: read
+  reason: It defines initial and terminal objects.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Conditions (b) and (c) are about isomorphic objects.

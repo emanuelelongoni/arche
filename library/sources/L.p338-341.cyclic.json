@@ -25,9 +25,10 @@
       ],
       "y": 421.3,
       "order": 1,
-      "summary": "A linear operator on a vector space turns polynomials into scalars by p(x)v = p(tau)v. The displayed rule is at y 453.0. Only this rule is used.",
+      "summary": "A linear operator on a vector space turns polynomials into scalars by p(x)v = p(tau)v. The displayed rule is at y 453.0. The evaluation map uses only this rule. The module itself is the case of a vector space over a field in the definition taken from Aluffi. The book asserts the module laws, on physical page 278, without a check.",
       "parts": [
-        "evaluation"
+        "evaluation",
+        "action"
       ]
     },
     "L.p281-284.invariant-submodules": {
@@ -149,6 +150,25 @@
         "quotient",
         "quotient.proof"
       ]
+    },
+    "L.p342-345.module-map": {
+      "role": "passage",
+      "section": "Chapter 9",
+      "label": "Isomorphisms of Operator Modules, test for a module map",
+      "pdf": [
+        344,
+        344
+      ],
+      "printed": [
+        339,
+        339
+      ],
+      "y": 210.1,
+      "order": 8,
+      "summary": "A linear operator is a module map between two operator modules on one space exactly when it carries multiplication by x to multiplication by x, that is, when it intertwines the two operators. The definition starts on physical page 343, y 689.4. Both operator modules are finite-dimensional, and no proof is printed. Theorem 9.6, on isomorphisms, follows and is not treated.",
+      "parts": [
+        "maps"
+      ]
     }
   },
   "successors": {
@@ -158,7 +178,13 @@
     "image": "lin.cyclic.image",
     "image.proof": "lin.cyclic.image.proof",
     "quotient": "lin.cyclic.quotient",
-    "quotient.proof": "lin.cyclic.quotient.proof"
+    "quotient.proof": "lin.cyclic.quotient.proof",
+    "action": "mod.operator.action",
+    "maps": "mod.operator.maps"
+  },
+  "reuses": {
+    "action": "A.p392-395.claim-7-1",
+    "maps": "A.p392-395.claim-7-1"
   },
   "gaps": {
     "scope": "Only the evaluation map at one vector, its image, its kernel and the induced quotient are treated. Open here: Theorem 7.8 in general, the annihilator of a subspace and of the whole module, the rest of Theorem 9.1 with the cyclic basis, the dimension and the companion matrix, Corollary 9.3, and Theorem 9.6 with the classification of cyclic submodules by their minimal polynomials.",

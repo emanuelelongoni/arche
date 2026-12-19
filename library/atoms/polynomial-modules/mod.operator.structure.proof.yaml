@@ -1,0 +1,85 @@
+id: mod.operator.structure.proof
+kind: proof
+cluster: polynomial-modules
+status: draft
+proves: mod.operator.structure
+body: |-
+  *Idea.* Every polynomial is built from constants and $t$ by sums and products. If constants act as the given scalars, then the only free choice is how $t$ acts. The module laws turn that choice into the formula $\sum_i a_i T^i(v)$. What remains is to check that the formula does obey the laws, and the one that needs an argument is the law for products.
+
+  Throughout, $p = \sum_i a_i t^i$ and $q = \sum_j b_j t^j$.
+
+  *Step 1: the laws without products.* Let $T$ be an operator and write $pv$ for $p \cdot_T v$. Each $T^i$ is additive and $a_i(x + y) = a_i x + a_i y$, so $p(v + w) = pv + pw$. The coefficients of $p + q$ are $a_i + b_i$ and $(a_i + b_i)x = a_i x + b_i x$, so $(p + q)v = pv + qv$. For $a \in R$ and $n \ge 0$ the formula has one term,
+  $$(a t^n)v = a\, T^n(v) .$$
+  With $n = 0$ this says that the constant $a$ acts as the scalar $a$. So the rule is compatible, and $1v = v$. With $a = 1$ and $n = 1$ it says $tv = T(v)$.
+
+  *Step 2: products.* This is the decisive step. For one term in each factor,
+  $$(a t^i)\bigl((b t^j)v\bigr) = a\, T^i\bigl(b\, T^j(v)\bigr) = ab\, T^i(T^j(v)) = ab\, T^{i+j}(v) = \bigl((a t^i)(b t^j)\bigr)v .$$
+  The second equality moves the scalar $b$ out through $T^i$, which is allowed because $T^i$ is $R$-linear. The last one is the rule for the product in $R[t]$. Now fix $v$. By step 1, both $p(qv)$ and $(pq)v$ are additive in $p$ and in $q$. Both polynomials are sums of terms, so $p(qv) = (pq)v$ for all $p$ and $q$. With step 1 this proves part 1.
+
+  *Step 3: from a structure to an operator.* Let a compatible structure be given and put $T(v) = tv$. The law $t(v + w) = tv + tw$ says that $T$ is additive. For $r \in R$, compatibility, the law for products and $tr = rt$ in $R[t]$ give
+  $$T(rv) = t(rv) = (tr)v = (rt)v = r(tv) = r\,T(v) .$$
+  So $T$ is an operator.
+
+  *Step 4: the action of $t$ determines the rest.* First, $t^i v = T^i(v)$ for all $i \ge 0$. For $i = 0$ this is $1v = v$. If it holds for $i$, then
+  $$t^{i+1}v = t(t^i v) = T(T^i(v)) = T^{i+1}(v) .$$
+  Next, $(a_i t^i)v = a_i(t^i v) = a_i T^i(v)$, by the law for products and compatibility. Finally $p$ is the sum of its terms, so
+  $$pv = \sum_i (a_i t^i)v = \sum_i a_i T^i(v) .$$
+  This proves part 2.
+
+  *Step 5: both composites.* Start from an operator $T$. In $M_T$ the indeterminate acts as $v \mapsto T(v)$ by step 1, so $\Psi(\Phi(T)) = T$. Start from a compatible structure and let $T = \Psi(\text{structure})$. By step 4 every product $pv$ of that structure equals $p \cdot_T v$. So the structure is $M_T$, and $\Phi(\Psi(\text{structure}))$ is the structure we started from. This proves part 3.
+
+  *Step 6: the zero module.* If $M = 0$, the only map $M \to M$ is the zero map, and it is an operator. By part 3 there is also exactly one compatible structure. If $R$ is the zero ring, then $1 = 0$ in $R$ and $v = 1v = 0v = 0$ for every $v \in M$. $\blacksquare$
+
+  *Where the hypotheses enter.* Linearity of $T$ over $R$ is what makes the law for products hold in step 2, and step 3 shows that it cannot be dropped: in a compatible structure $t$ always acts by an $R$-linear map. The reason is that $t$ commutes with constants. Nothing here needs two coefficients to commute. The module need not be free.
+
+  *The printed argument.* Aluffi takes $R$ commutative. He reads a compatible structure as a homomorphism of $R$-algebras from $R[t]$ to $\operatorname{End}_R(M)$, and the universal property of $R[t]$ says that such a homomorphism is given by the image of $t$. He then describes the same correspondence by the formula, without writing out the law for products. The proof above follows this second description and supplies that law, so it does not use the universal property.
+source:
+  path: library/sources/A.p392-395.claim-7-1.json
+  part: structure.proof
+references:
+- A.p392-395.claim-7-1.reason
+- A.p392-395.formula
+- A.p392-395.converse
+- A.p392-395.footnote-34
+- A.p154-157.example-2-3
+- A.xIII.5.11
+requires:
+- atom: mod.operator.action
+  capability: apply
+  reason: Use the formula for the action and the product in R[t] in steps 1 and 2, and compatibility in steps 3 and 4.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Use the module laws over R and over R[t], and linearity of T and of its powers.
+lean:
+  path: lean/Arche/Lessons/Modules/PolynomialAction.lean
+  declaration: Arche.Lessons.Modules.PolynomialAction.structure_all
+  scope: >-
+    The full statement, for every left module over any ring with 1, with independent universes for R and M.
+    Step 1 is the lemmas act_add_right to act_indeterminate, step 2 is act_terms, act_mul and operatorModule,
+    and step 3 is indeterminate. Step 4 is indeterminate_pow, term and determined. Step 5 is
+    indeterminate_operatorModule and operatorModule_indeterminate, the two composites of part 3, and
+    correspondence joins the two maps. Step 6 is zero_module and zero_ring. That M_T is a module over R[t] is the
+    type of operatorModule, and that v ↦ tv is R-linear is the type of indeterminate. A compatible structure is
+    the structure Compatible, whose field constant is the condition on constant polynomials.
+steps:
+- id: laws
+  output: The rule is additive in p and in v, (a tⁿ)v = a Tⁿ(v), constants act as the given scalars, 1v = v and tv = T(v).
+- id: products
+  output: p(qv) = (pq)v for all polynomials p and q, so M_T is a compatible R[t]-module.
+  after:
+  - laws
+- id: operator
+  output: In a compatible structure the map T(v) = tv is R-linear.
+- id: determined
+  output: In a compatible structure pv is the sum of the a_i Tⁱ(v), with T(v) = tv.
+  after:
+  - operator
+- id: trips
+  output: Ψ(Φ(T)) = T for every operator, and Φ(Ψ(s)) = s for every compatible structure s.
+  after:
+  - products
+  - determined
+- id: zero
+  output: If M = 0 there is one operator and one compatible structure. If R = 0 then M = 0.
+  after:
+  - trips

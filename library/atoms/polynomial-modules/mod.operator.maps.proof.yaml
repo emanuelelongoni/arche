@@ -1,0 +1,62 @@
+id: mod.operator.maps.proof
+kind: proof
+cluster: polynomial-modules
+status: draft
+proves: mod.operator.maps
+body: |-
+  *Idea.* Linearity over $R[t]$ asks for $f(pv) = pf(v)$ for every polynomial $p$. The constants and $t$ are among these polynomials, which gives one direction. In the other direction, a map that respects $t$ respects each power of $t$, and an $R$-linear map then respects every sum $\sum_i a_i t^i$.
+
+  *Step 1: a module map is $R$-linear and intertwines.* Let $f \colon M_T \to N_S$ be $R[t]$-linear. Then $f$ is additive. By part 1 of [[mod.operator.structure]], a constant $r$ acts on $M_T$ and on $N_S$ as the scalar $r$. So $f(rv) = rf(v)$, and $f$ is $R$-linear. By the same part, $t$ acts as $T$ on $M_T$ and as $S$ on $N_S$. So
+  $$f(T(v)) = f(tv) = t f(v) = S(f(v)) .$$
+
+  *Step 2: powers.* Now let $f \colon M \to N$ be any map with $f(T(v)) = S(f(v))$ for all $v$. Then $f(T^i(v)) = S^i(f(v))$ for every $i \ge 0$ and every $v$. For $i = 0$ both sides are $f(v)$. If the equality holds for $i$, then
+  $$f(T^{i+1}(v)) = f\bigl(T(T^i(v))\bigr) = S\bigl(f(T^i(v))\bigr) = S\bigl(S^i(f(v))\bigr) = S^{i+1}(f(v)) .$$
+  The second equality is the hypothesis at the element $T^i(v)$. This is why the hypothesis is needed for all elements of $M$.
+
+  *Step 3: polynomials.* This is the decisive step. Suppose that $f$ is also $R$-linear, and let $p = \sum_i a_i t^i$. Then $f$ passes through the finite sum and the coefficients:
+  $$f(p \cdot_T v) = f\Bigl(\sum_i a_i T^i(v)\Bigr) = \sum_i a_i f(T^i(v)) = \sum_i a_i S^i(f(v)) = p \cdot_S f(v) .$$
+  The third equality is step 2. So $f$ is $R[t]$-linear. Steps 1 to 3 prove the equivalence, and the equality of the two sets of maps restates it.
+
+  *Step 4: zero maps.* The zero map is $R$-linear, and $0 = S(0)$, so it intertwines $T$ and $S$ and is $R[t]$-linear by step 3. If $N = 0$, there is no other map. If $M = 0$, an additive map sends the only element $0$ to $0$. $\blacksquare$
+
+  *Where the hypotheses enter.* Linearity over $R$ handles the coefficients and the intertwining equation handles the powers of $t$. Both conditions are necessary by step 1. The modules $M$ and $N$ may be different, $f$ need not be invertible, and neither freeness nor commutativity of $R$ is used.
+
+  *The printed argument.* Aluffi proves one direction for an invertible map $\pi \colon F \to F$ with $\pi \circ \alpha = \beta \circ \pi$ on a free module. He checks $\pi(tv) = t\pi(v)$ and concludes that $\pi$ is $R[t]$-linear. Steps 2 and 3 write out that conclusion. The other direction is left to an exercise, and step 1 is the part of it that concerns linearity. Roman, in *Linear Algebra*, states the equivalence for linear operators on a finite-dimensional vector space and gives no proof.
+source:
+  path: library/sources/A.p392-395.claim-7-1.json
+  part: maps.proof
+references:
+- A.p396-399.lemma-7-2.proof
+- A.xVI.7.1
+requires:
+- atom: mod.operator.structure
+  capability: apply
+  reason: In step 1, constants act as scalars and t acts as T on M_T and as S on N_S.
+- atom: mod.operator.action
+  capability: apply
+  reason: Expand the action of p on both sides in step 3.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Use linearity of f over R[t] in step 1 and over R in step 3.
+lean:
+  path: lean/Arche/Lessons/Modules/PolynomialAction.lean
+  declaration: Arche.Lessons.Modules.PolynomialAction.maps
+  scope: >-
+    The full statement, for every function between two left modules over any ring with 1, with independent
+    universes for R, M and N. It gives the equivalence, the equality of the two sets of maps and the degenerate
+    case. Step 1 is restrict, step 2 is powers, step 3 is polynomials, where f is pushed through the finite
+    sum, and step 4 is zero_map. Linearity over R[t] is PolyLinear, which is IsLinearMap for the module
+    structures of operatorModule T and operatorModule S.
+steps:
+- id: restrict
+  output: An R[t]-linear map from M_T to N_S is R-linear and satisfies f(T(v)) = S(f(v)).
+- id: powers
+  output: A map that intertwines T and S satisfies f(Tⁱ(v)) = Sⁱ(f(v)) for every i.
+- id: polynomials
+  output: An R-linear map that intertwines T and S is R[t]-linear.
+  after:
+  - powers
+- id: zero
+  output: The zero map satisfies both conditions, and it is the only additive map if M = 0 or N = 0.
+  after:
+  - polynomials

@@ -117,10 +117,12 @@ import Arche.Lessons.Linear.Tensor
 import Arche.Lessons.Modules.DualSum
 import Arche.Lessons.Modules.FreeCoordinates
 import Arche.Lessons.Modules.KernelFactor
+import Arche.Lessons.Modules.PolynomialAction
 import Arche.Lessons.Modules.TensorHom
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Order.BlockOperations
 import Arche.Lessons.Order.Partitions
+import Arche.Lessons.PGroups.BinaryCodes
 import Arche.Lessons.Permutations.AlternatingSimple
 import Arche.Lessons.Permutations.Cayley
 import Arche.Lessons.Permutations.FinitaryAlternating
@@ -162,6 +164,7 @@ import Arche.Lessons.Fixing
 import Arche.Lessons.TowerReturn
 import Arche.Lessons.Rings.Centralisers
 import Arche.Lessons.Rings.Eisenstein
+import Arche.Lessons.Rings.Euclid
 import Arche.Lessons.Rings.FractionPairs
 import Arche.Lessons.Rings.LeftIdentity
 import Arche.Lessons.Rings.PrimeIrreducible

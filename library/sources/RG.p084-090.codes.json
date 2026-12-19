@@ -1,0 +1,47 @@
+{
+  "edition": {
+    "code": "RG",
+    "name": "Steven Roman, Abstract Algebra, A Comprehensive Introduction, Volume 2, Group Theory",
+    "version": "2.1.0",
+    "pages": 305,
+    "sha256": "3ecc51af94b1d56b515c17b77b1ee769b10b49070f5b8891061595d00c64203a"
+  },
+  "assignment": "MA018",
+  "unit": "RG.p084-090.codes",
+  "passage": "RG.p084-090",
+  "conventions": "Roman writes Z₂ for the field of two elements and (n, m, δ) for length, number of codewords and minimum distance. The library writes F₂ and (n, M, d). Both take the minimum over pairs of different codewords. The library asks a code to have at least two codewords, which Roman leaves unsaid. His H is the matrix M here, and his received word r is w, since r also numbers the Hamming codes.",
+  "occurrences": {
+    "RG.p084-090.codes": {
+      "role": "passage",
+      "section": "Linear Codes",
+      "label": "Linear Codes, with the definition of a binary linear code",
+      "pdf": [88, 88],
+      "printed": [75, 75],
+      "y": 501.1,
+      "order": 1,
+      "summary": "The words of length n over two elements are a vector space. Scalar multiplication is trivial, so linear combinations are just sums and the space is nothing more than an abelian group. A linear code is therefore defined as a subgroup. The print gives this reason in one sentence and no proof. The step from a subgroup to a subspace rests on that sentence, which is step 3 of the proof here. That a nonempty finite subset closed under the product is a subgroup is Theorem 2.34(2) of the book, PDF 49, printed 36, proved there by translating the subset. The proof here uses v + v = 0 instead, and that route is Archē's. The group of binary words is Example 2.10, PDF 35, printed 22, and is already in grp.zoo.binary-words-hamming-weight. The definition is already in grp.pgroups.linear-code. It requires two codewords. The printed definition allows the zero word alone, for which no minimum distance δ exists.",
+      "parts": ["closed-under-addition", "closed-under-addition.proof"]
+    },
+    "RG.p084-090.decoding": {
+      "role": "passage",
+      "section": "Hamming Codes",
+      "label": "Decoding in the Hamming code with seven letters",
+      "pdf": [89, 89],
+      "printed": [76, 76],
+      "y": 110.1,
+      "order": 2,
+      "summary": "The codeword 1101001 is sent, the third letter is changed and 1111001 arrives. The product with the Hamming matrix is 011, the number 3. The print takes for granted that the sent word is a codeword and does not say why the product names the position. Steps 1, 4 and 5 here supply both, and the uniqueness of the corrected word. The general rule is already in grp.pgroups.hamming-code, part 3.",
+      "parts": ["decode"]
+    }
+  },
+  "successors": {
+    "closed-under-addition": "grp.pgroups.binary-code-closed-under-addition",
+    "closed-under-addition.proof": "grp.pgroups.binary-code-closed-under-addition.proof-two-scalars",
+    "decode": "grp.pgroups.eg-hamming-decode-1101001"
+  },
+  "gaps": {
+    "hamming-parameters": "PDF 88, printed 75, y 625.1, continued on PDF 89. The print claims one Hamming code for each positive integer r, with parameters (2^r − 1, 2^(2^r − r − 1), 3). For r = 1 this would be a code of length 1 with a single codeword, which has no minimum distance. The claim needs r ≥ 2, as in grp.pgroups.hamming-code, which covers the printed parameters for r = 3, 4 and 5. That atom has no Lean certificate yet.",
+    "nearest-neighbour": "PDF 86 to 88, printed 73 to 75. Binary codes, the metric laws of the Hamming distance, nearest neighbour decoding, the uniqueness of a codeword at distance less than δ/2, and single error correction against double error detection are outside this ticket.",
+    "other-headings": "The sections of this chapter on geometry, analysis, algebraic topology and cryptology are outside this ticket."
+  }
+}

@@ -33,6 +33,7 @@ import Arche.Lessons.Category.GroupEpis
 import Arche.Lessons.Category.FunctionCategories
 import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.HomotopicCohomology
+import Arche.Lessons.Category.ImagesInCategories
 import Arche.Lessons.Category.InternalGroups
 import Arche.Lessons.Category.IsomorphismRules
 import Arche.Lessons.Category.JointlyMonic

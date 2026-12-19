@@ -209,4 +209,13 @@ theorem decode_third_place :
     rw [single, unique i hd, undo]
   exact ⟨columns, sent_mem, linear, syndrome, position, recover⟩
 
+/-- grp.pgroups.binary-code-closed-under-addition.proof-two-scalars, step 6. -/
+theorem smallest_codes :
+    (∀ v : Word 0, v = 0) ∧ ∀ n : ℕ,
+      {d | ∃ u ∈ ({0} : Set (Word n)), ∃ v ∈ ({0} : Set (Word n)),
+        u ≠ v ∧ hammingDist u v = d} = ∅ := by
+  refine ⟨fun _ => funext fun i => Fin.elim0 i, fun n => ?_⟩
+  ext d
+  simp
+
 end Arche.Lessons.PGroups.BinaryCodes

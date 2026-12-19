@@ -126,20 +126,40 @@ theorem word_mem (hL : IsLeftTransversal H L) (one : (1 : G) ∈ L)
     rw [factors, List.mem_cons] at hx
     exact hx.elim (fun e => ⟨w, hw w (by simp), _, hl, e⟩) (hf x)
 
+/-- grp.free.schreier-lemma.proof-move-representatives-to-the-left, step 3, positive words. -/
+theorem positive_word (S : Set G) (gen : Subgroup.closure S = ⊤) (g : G) :
+    ∃ ws : List G, (∀ w ∈ ws, w ∈ letters S) ∧ ws.prod = g := by
+  apply Submonoid.exists_list_of_mem_closure
+  rw [letters, ← Subgroup.closure_toSubmonoid, gen]
+  exact Subgroup.mem_top g
+
 /-- grp.free.schreier-lemma.proof-move-representatives-to-the-left, step 3. -/
 theorem translates_cover (S : Set G) (gen : Subgroup.closure S = ⊤)
     (hL : IsLeftTransversal H L) (one : (1 : G) ∈ L) (g : G) :
     ∃ l ∈ L, g ∈ l • (Subgroup.closure
       {x | ∃ w ∈ letters S, ∃ l ∈ L, x = delta hL w l} : Set G) := by
-  have hg : g ∈ Submonoid.closure (letters S) := by
-    rw [letters, ← Subgroup.closure_toSubmonoid, gen]
-    exact Subgroup.mem_top g
-  obtain ⟨ws, hw, rfl⟩ := Submonoid.exists_list_of_mem_closure hg
+  obtain ⟨ws, hw, rfl⟩ := positive_word S gen g
   obtain ⟨hl, hf⟩ := word_mem hL one ws hw
   refine ⟨_, hl, ?_⟩
   rw [mem_leftCoset_iff, telescope hL ws, inv_mul_cancel_left]
   exact Subgroup.list_prod_mem _ fun x hx => Subgroup.subset_closure (hf x hx)
 
+
+/-- grp.free.schreier-lemma.proof-move-representatives-to-the-left, steps 3 and 4. -/
+theorem word_in_subgroup (hL : IsLeftTransversal H L) (one : (1 : G) ∈ L)
+    {S : Set G} (ws : List G) (hw : ∀ w ∈ ws, w ∈ letters S) (hh : ws.prod ∈ H) :
+    endpoint hL ws = 1 ∧ ws.prod = (factors hL ws).prod ∧
+    ∀ x ∈ factors hL ws, (∃ w ∈ letters S, ∃ l ∈ L, x = delta hL w l) ∧ x ∈ H := by
+  obtain ⟨hl, hf⟩ := word_mem hL one ws hw
+  have inside (x) (hx : x ∈ factors hL ws) : x ∈ H := by
+    obtain ⟨w, _, l, _, rfl⟩ := hf x hx
+    exact delta_mem hL w l
+  have coset : endpoint hL ws ∈ ws.prod • (H : Set G) := by
+    rw [mem_leftCoset_iff, telescope hL ws, mul_inv_rev, mul_assoc, inv_mul_cancel, mul_one]
+    exact H.inv_mem (H.list_prod_mem inside)
+  have last := (leftRep_unique hL hl coset).symm.trans (leftRep_of_mem hL one hh)
+  exact ⟨last, by simpa only [last, one_mul] using telescope hL ws,
+    fun x hx => ⟨hf x hx, inside x hx⟩⟩
 
 /-- grp.free.schreier-lemma.proof-move-representatives-to-the-left, step 5. The map l ↦ lH. -/
 theorem left_bijective (hL : IsLeftTransversal H L) :
@@ -176,7 +196,7 @@ theorem pair_count {A B : Set G} (f : G → G → G) (ha : A.Finite) (hb : B.Fin
   rw [e, ← Set.ncard_prod]
   exact ⟨(ha.prod hb).image _, Set.ncard_image_le (ha.prod hb)⟩
 
-/-- grp.free.schreier-lemma.proof-move-representatives-to-the-left, steps 4 and 5. Compare the cover with the left cosets. -/
+/-- grp.free.schreier-lemma.proof-move-representatives-to-the-left, steps 4 and 5. Apply the endpoint calculation to a word in H. -/
 theorem left_transversal_generators (S : Set G) (gen : Subgroup.closure S = ⊤)
     (H : Subgroup G) (L : Set G) (hL : IsLeftTransversal H L) (one : (1 : G) ∈ L) :
     (∀ w ∈ letters S, ∀ l ∈ L, delta hL w l ∈ H) ∧
@@ -191,15 +211,10 @@ theorem left_transversal_generators (S : Set G) (gen : Subgroup.closure S = ⊤)
     exact delta_mem hL w l
   refine ⟨fun w _ l _ => delta_mem hL w l, le_antisymm sub ?_, ?_⟩
   · intro h hh
-    obtain ⟨l, hl, hc⟩ := translates_cover S gen hL one h
-    rw [mem_leftCoset_iff] at hc
-    have inCoset : h ∈ l • (H : Set G) := (mem_leftCoset_iff _).2 (sub hc)
-    have rep : leftRep hL h = l := by
-      apply leftRep_unique hL hl
-      rw [mem_leftCoset_iff]
-      simpa only [SetLike.mem_coe, mul_inv_rev, inv_inv] using H.inv_mem ((mem_leftCoset_iff _).1 inCoset)
-    have el : l = 1 := rep.symm.trans (leftRep_of_mem hL one hh)
-    simpa only [SetLike.mem_coe, el, inv_one, one_mul] using hc
+    obtain ⟨ws, hw, rfl⟩ := positive_word S gen h
+    obtain ⟨_, eq, hf⟩ := word_in_subgroup hL one ws hw hh
+    rw [eq]
+    exact Subgroup.list_prod_mem _ fun x hx => Subgroup.subset_closure (hf x hx).1
   · intro hs hi
     have fl : L.Finite := Set.finite_coe_iff.mp
       (Finite.of_injective _ (left_bijective hL).1)

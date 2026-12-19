@@ -325,4 +325,91 @@ theorem cancel_one_term {R : Type u} [CommRing R] (p : MvPolynomial (Fin n) R) (
     exact (occurs.elim (top b) (maximal b)).resolve_left fun eq => hb (eq.symm ▸ cancel)
   exact ⟨dec, fit, symmetric, cancel, smaller⟩
 
+/-- fld.symm.lex-total.proof step 5, including the empty exponent. -/
+theorem leading_exists (R : Type u) [CommRing R] :
+    (∀ p : MvPolynomial (Fin n) R, p ≠ 0 →
+      ∃! a, p.coeff a ≠ 0 ∧ ∀ b, p.coeff b ≠ 0 → b = a ∨ Before b a) ∧
+    ∀ p : MvPolynomial (Fin 0) R, p = C (p.coeff 0) := by
+  constructor
+  · intro p hp
+    simpa only [mem_support_iff] using lex_total.2.2.2 p.support (support_nonempty.mpr hp)
+  · intro p
+    ext a
+    rw [show a = 0 by ext i; exact Fin.elim0 i]
+    simp
+
+/-- fld.symm.cancel-one-term.proof step 5, the remainder and the constant case. -/
+theorem cancel_outcome {R : Type u} [CommRing R] (p : MvPolynomial (Fin n) R) (hp : Symmetric p)
+    (a : Fin n →₀ ℕ) (ha : p.coeff a ≠ 0) (top : ∀ b, p.coeff b ≠ 0 → b = a ∨ Before b a) :
+    let q := p - C (p.coeff a) * monomialIn R (steps a)
+    (q = 0 ∨ q ≠ 0 ∧ Symmetric q ∧
+      ∃! b, (q.coeff b ≠ 0 ∧ ∀ d, q.coeff d ≠ 0 → d = b ∨ Before d b) ∧ Before b a) ∧
+    (∀ c : R, p = C c → c ≠ 0 → a = 0 ∧ steps a = 0 ∧ q = 0) := by
+  intro q
+  obtain ⟨_, _, symm, _, smaller⟩ := cancel_one_term p hp a ha top
+  constructor
+  · by_cases h : q = 0
+    · exact .inl h
+    obtain ⟨b, hb, uniq⟩ := (leading_exists R).1 q h
+    exact .inr ⟨h, symm, b, ⟨hb, smaller b hb.1⟩, fun d hd => uniq d hd.1⟩
+  · intro c hc _
+    have az : a = 0 := by
+      by_contra ne
+      exact ha (by simp [hc, coeff_C, Ne.symm ne])
+    have ez : steps a = 0 := by ext i; simp [steps, az]
+    exact ⟨az, ez, by unfold q; rw [ez]; simp [az, hc, monomialIn]⟩
+
+/-- fld.symm.leading-exponent.proof step 5, one subset for each labelled copy. -/
+abbrev Selection (e : Fin n →₀ ℕ) :=
+  (k : Fin n) → Fin (e k) → {S : Finset (Fin n) // S.card = k.val + 1}
+
+/-- fld.symm.leading-exponent.proof step 5, count incidences across all copies. -/
+noncomputable def Selection.exponent {e : Fin n →₀ ℕ} (f : Selection e) : Fin n →₀ ℕ :=
+  Finsupp.equivFunOnFinite.symm fun i => ∑ k, ∑ c, if i ∈ (f k c).val then 1 else 0
+
+/-- fld.symm.leading-exponent.proof step 5, expansion over ℤ and its unique marked choice. -/
+theorem selected_once (e : Fin n →₀ ℕ) :
+    (∀ a, (monomialIn ℤ e).coeff a =
+      ((Finset.univ.filter fun f : Selection e => f.exponent = a).card : ℤ)) ∧
+    (∃! f : Selection e, f.exponent = tail e) ∧
+    Selection.exponent (e := e) (fun k _ => ⟨Finset.Iic k, Fin.card_Iic k⟩) = tail e := by
+  let term (S : Finset (Fin n)) : MvPolynomial (Fin n) ℤ := ∏ i ∈ S, X i
+  have copies (k : Fin n) : elementary ℤ n (k.val + 1) ^ e k =
+      ∑ g : Fin (e k) → {S : Finset (Fin n) // S.card = k.val + 1},
+        ∏ c, term (g c).val := by
+    rw [← Fintype.prod_sum (fun (_ : Fin (e k)) (S : {S : Finset (Fin n) // S.card = k.val + 1}) =>
+      term S.val), Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+    exact congrArg (· ^ e k) (Finset.sum_subtype _ (by intro S; simp) term)
+  have contribution (f : Selection e) :
+      ∏ k, ∏ c, term (f k c).val = monomial f.exponent 1 := by
+    have splitTerm (S : Finset (Fin n)) :
+        term S = ∏ i : Fin n, if i ∈ S then X i else 1 := by
+      rw [← Finset.prod_filter, Finset.filter_mem_eq_inter, Finset.univ_inter]
+    rw [monic_monomial_eq, Finsupp.prod_fintype _ _ (by simp)]
+    have incidence (i : Fin n) : f.exponent i = ∑ k, ∑ c,
+        if i ∈ (f k c).val then 1 else 0 := rfl
+    have indicator (i : Fin n) (p : Prop) [Decidable p] :
+        (X i : MvPolynomial _ ℤ) ^ (if p then 1 else 0 : ℕ) = if p then X i else 1 := by
+      split <;> simp
+    simp_rw [splitTerm, incidence, ← Finset.prod_pow_eq_pow_sum, indicator]
+    conv => rhs; rw [Finset.prod_comm]
+    exact Finset.prod_congr rfl fun _ _ => Finset.prod_comm
+  have count (a) : (monomialIn ℤ e).coeff a =
+      ((Finset.univ.filter fun f : Selection e => f.exponent = a).card : ℤ) := by
+    unfold monomialIn
+    simp_rw [copies]
+    rw [Fintype.prod_sum, coeff_sum]
+    simp_rw [contribution, coeff_monomial]
+    exact Finset.sum_boole _ _
+  have one := (count (tail e)).symm.trans (leading_exponent ℤ e).1
+  obtain ⟨f, hf⟩ := Finset.card_eq_one.mp (show
+      (Finset.univ.filter fun f : Selection e => f.exponent = tail e).card = 1 by
+    exact_mod_cast one)
+  have unique (g : Selection e) : g.exponent = tail e ↔ g = f := by
+    simpa using Finset.ext_iff.mp hf g
+  refine ⟨count, ⟨f, (unique f).mpr rfl, fun g => (unique g).mp⟩, ?_⟩
+  ext i
+  have finalSet : Finset.Ici i = Finset.univ.filter (i ≤ ·) := by ext; simp
+  simp [Selection.exponent, tail, finalSet, Finset.sum_filter]
+
 end Arche.SymmetricLeading

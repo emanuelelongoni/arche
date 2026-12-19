@@ -113,7 +113,9 @@ lean:
     hom_ext and descend_unique, whose target group is in any universe. Step 2 is rho, rho_mul, rho_one,
     rho_add and the module instance. Step 3 is restrict, step 4 is extend, and step 5 is restrict_extend,
     extend_restrict and restrict_add. Step 6 is tensorHom, inverse_pure and tensor_hom, with uniqueness of
-    the inverse image among all additive maps. Step 7 is central_law, value_smul, tensorHomLinear and
-    tensor_hom_commutative. There xr = rx is the class IsCentralScalar, and the module laws for rt and rψ
-    are those of Mathlib for values in P. The tensor product is the quotient Tensor, not the TensorProduct
+    the inverse image among all additive maps. In step 7 xr = rx is the
+    class IsCentralScalar, and central_law is the bimodule law used there. The definition valueModule builds
+    the action on values: it proves that the scaled map is again linear and checks the module laws value by
+    value. It gives rt and rα from central_law and rψ from scale_pre. The lemma pre_eq_value is αr = rα, and
+    tensorHomLinear and tensor_hom_commutative give the R-linear isomorphism for these actions. The tensor product is the quotient Tensor, not the TensorProduct
     of Mathlib.

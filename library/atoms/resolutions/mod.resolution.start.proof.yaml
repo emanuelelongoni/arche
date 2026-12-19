@@ -4,7 +4,7 @@ cluster: resolutions
 status: draft
 proves: mod.resolution.start
 body: |-
-  *Idea.* The map $\varphi \circ \pi$ ends in $A$. The augmentation $\mu$ onto $A$ is defined on the cycles in $M^0$. It need not extend to all of $M^0$. So we lift along $\mu$, whose source is $\ker d_M^0$, and pass to $M^0$ at the end.
+  *Idea.* The map $\varphi \circ \pi$ ends in $A$. The augmentation $\mu$ onto $A$ is defined on the cycles in $M^0$ only. So we take the lift along $\mu$ there, with values in $\ker d_M^0$, and pass to $M^0$ at the end.
 
   *Step 1: the two maps into $A$.* Since $P^1 = 0$, we have $d_P^0(x) = 0$ for every $x \in P^0$. Hence $[x]$ is defined for every $x$. The map $\pi$ is linear, because it is $x \mapsto x$ from $P^0$ to $\ker d_P^0$ followed by the projection to $H^0(P)$. The augmentation $\mu$ is linear too. It is the projection $\ker d_M^0 \to H^0(M)$ followed by $\theta$.
 
@@ -64,8 +64,9 @@ lean:
   path: lean/Arche/Lessons/Modules/ResolutionStart.lean
   declaration: Arche.Lessons.Modules.ResolutionStart.start
   scope: >-
-    The full statement, for any ring and any modules, with A in the same universe as the module in degree 0 of M.
+    The full statement, for any ring and any modules, each in its own universe.
     Step 1 is cycles, π and augmentation with their evaluation lemmas. Step 2 is augmentation_surjective, which
     takes a class and then a representative. Steps 3, 4 and 5 are in the proof of start, in this order.
-    Projectivity enters as the lifting condition of the definition atom, for test modules in the universe of A.
+    Projectivity enters as the lifting condition of the definition atom, for test modules in the larger of the
+    universes of M⁰ and A. The lemma lift_between applies it in step 3 to a map between modules of different sizes.
     The abelian-category form of the book is not certified.

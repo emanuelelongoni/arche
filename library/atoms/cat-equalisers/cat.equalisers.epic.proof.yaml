@@ -55,3 +55,12 @@ steps:
   - right
 - id: epic
   output: An isomorphism is epic.
+lean:
+  path: lean/Arche/Lessons/Category/Equalisers.lean
+  declaration: Arche.Lessons.Category.Equalisers.epic
+  scope: >-
+    The three equivalent clauses in any category, and the remark of the statement: a monic epic arrow that
+    is not an isomorphism is not an equaliser. That such an arrow exists is certified with
+    cat.cancel.balance. Steps 1 to 3 are equalOfEpic and inverseOfEqual, where the factor of the identity
+    arrow is shown to be a two-sided inverse. Step 4 uses CancelRules.isoCriteria, and that an equaliser is
+    monic is taken from Ferry.cancel.

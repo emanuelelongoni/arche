@@ -22,6 +22,17 @@ source:
   path: library/evidence/smith-cautions.md
 references: []
 proves: cat.pairing.kuratowski
+lean:
+  path: lean/Arche/Lessons/Category/PairCodesAsSets.lean
+  declaration: Arche.Lessons.Category.PairCodesAsSets.kuratowski
+  scope: >-
+    All four parts for every type of sets with a membership relation in which sets with the same
+    members are equal, an empty set exists and any two sets form an unordered pair. That no set is
+    a member of itself is a hypothesis of parts 2 and 3 only. The example with 0, 1 and 2, the
+    agreement of the two rules for different pairs and the remark on a set m = {m} are included.
+    The last clause says that Mathlib's ZFSet is such a type, that the assumption holds there, and
+    that k is the code of cat.size.graph-codes, which is faithful. Step 1 is count_equal and
+    count_different, steps 2 to 5 are first, second, other and differ.
 annotations:
   provenance:
   - 'Written by Archē for #527.'
@@ -39,7 +50,7 @@ steps:
 - id: other
   output: "The rule w determines both entries."
 - id: differ
-  output: "The two rules never give the same code."
+  output: "The two rules give different codes to the same pair."
   after:
   - count
   - other

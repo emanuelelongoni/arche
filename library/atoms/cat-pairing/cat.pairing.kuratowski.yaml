@@ -10,7 +10,9 @@ body: |-
   1. $k(m, n)$ has two members if $m \neq n$, and one member if $m = n$.
   2. Suppose that no set is a member of itself. Then $m$ is not a member of $k(m, n)$.
   3. Suppose again that no set is a member of itself. Then $n$ is a member of $k(m, n)$ if and only if $n = \lbrace m \rbrace$.
-  4. The rule $w(m, n) = \lbrace \lbrace \lbrace m \rbrace, \varnothing \rbrace, \lbrace \lbrace n \rbrace \rbrace \rbrace$ also gives different pairs different codes. The sets $k(m, n)$ and $w(m, n)$ are never equal.
+  4. The rule $w(m, n) = \lbrace \lbrace \lbrace m \rbrace, \varnothing \rbrace, \lbrace \lbrace n \rbrace \rbrace \rbrace$ also gives different pairs different codes. For the same $m$ and $n$ the sets $k(m, n)$ and $w(m, n)$ are never equal.
+
+  In part 4 the pair must be the same on both sides. For different pairs the two rules can give one set, for instance $k(\lbrace m \rbrace, \varnothing) = w(m, m)$.
 
   The assumption in parts 2 and 3 holds in the usual set theories, where it follows from the axiom of foundation.
 

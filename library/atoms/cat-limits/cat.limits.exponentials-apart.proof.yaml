@@ -21,6 +21,16 @@ references:
 - cat.complete.standard
 - cat.limits.familiar
 proves: cat.limits.exponentials-apart
+lean:
+  path: lean/Arche/Lessons/Category/Cautions.lean
+  declaration: Arche.Lessons.Category.Cautions.exponentialsApart
+  scope: >-
+    All three parts. In part 1 families of functions have B, K and S in independent universes, and
+    the product, the limit and the exponential are for the sets of one arbitrary universe. In part
+    2 groups lie in any universe, a small diagram has its set of indices in that universe, and
+    limits and colimits are constructed in groupLimit and groupColimit, as matching families and
+    as a quotient of a free product. Part 2 on exponentials and part 3 use the certificates of
+    cat.closed.null-object and cat.closed.nonempty-sets. Step 1 is familyOfValues.
 annotations:
   provenance:
   - 'Written by Archē for #527.'

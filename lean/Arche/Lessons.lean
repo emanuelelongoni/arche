@@ -53,6 +53,7 @@ import Arche.Lessons.Category.OneObjectMonoids
 import Arche.Lessons.Category.OppositeLaws
 import Arche.Lessons.Category.OppositeOfSets
 import Arche.Lessons.Category.PairCodes
+import Arche.Lessons.Category.PairCodesAsSets
 import Arche.Lessons.Category.PairingSchemes
 import Arche.Lessons.Category.PastingAndSlices
 import Arche.Lessons.Category.PointsAndProbes
@@ -74,6 +75,8 @@ import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Category.ArrowLaws
 import Arche.Lessons.Category.ArrowsOnly
 import Arche.Lessons.Category.CartesianClosedLaws
+import Arche.Lessons.Category.Cautions
+import Arche.Lessons.Category.CoExponentials
 import Arche.Lessons.Category.CoreCompact
 import Arche.Lessons.Category.CountableExponentials
 import Arche.Lessons.Category.ExponentialExamples

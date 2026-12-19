@@ -25,6 +25,17 @@ references:
 - cat.forks.scheme-coequaliser
 - cat.quotients.class-test
 proves: cat.coequalisers.quotients-compared
+lean:
+  path: lean/Arche/Lessons/Category/Cautions.lean
+  declaration: Arche.Lessons.Category.Cautions.quotientsCompared
+  scope: >-
+    Parts 1 and 2 in any category. In part 3 the coequaliser property is for functions, with X, Q
+    and the test sets in independent universes, and the bijection with the equivalence relations
+    is for the category of sets of one arbitrary universe. In part 4 the category has the monoids
+    of the lowest universe, and a last clause excludes the retraction of step 5 for a pair of
+    homomorphisms from a monoid in any universe. Step 1 is equivalent_iff, step 3 is
+    surjectiveScheme, step 4 is relationOfClass and sameRelation, and step 5 is noRetraction.
+    Steps 2 and 3 use the certificates of the cited atoms.
 annotations:
   provenance:
   - 'Written by Archē for #527.'

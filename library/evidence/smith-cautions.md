@@ -79,3 +79,20 @@ Burgess and Keränen. That the categorial product is not the one of most
 interest to graph theorists is given as Smith's remark.
 The category of sets in a set theory with a universal set was treated for
 ticket #506, in [Which sets?](../atoms/cat-exponentials/cat.exponentials.universe.yaml).
+
+## Lean certificates
+
+The theorems, the witness and the examples with mathematical content have a
+`lean:` block with its declaration and scope. The files are in
+`lean/Arche/Lessons/Category/`.
+
+| Atoms | File |
+|---|---|
+| Kuratowski's codes, two arguments in one | [PairCodesAsSets.lean](../../lean/Arche/Lessons/Category/PairCodesAsSets.lean) |
+| Co-exponentials, and the false claim on factorisation | [CoExponentials.lean](../../lean/Arche/Lessons/Category/CoExponentials.lean) |
+| All others | [Cautions.lean](../../lean/Arche/Lessons/Category/Cautions.lean) |
+
+The declarations use no axioms beyond `propext`, `Classical.choice` and
+`Quot.sound`. No certificate covers what is quoted from other sources, the notation for
+monic and epic arrows, and the paragraphs of explanation that only cite
+other atoms.

@@ -33,6 +33,8 @@ Each column counts entries, and the figures after "of" say what they are out of.
 
 Lean evidence comes in two strengths. A **linked certificate** is recorded in the atom, or in one of its proofs or solutions, with its declaration and scope. Where Lean is **named only in a comment**, an older Lean file compiles and mentions the atom, but nobody has recorded how much of the argument it covers. Neither figure says that the certificate follows Roman's route: the entry's own proof line says that.
 
+What is still to write, and every fault found in print, is in [one list](gaps.md).
+
 ## What an entry claims
 
 An entry says that an atom and a place in the book carry **the same mathematics**. It does not say that the atom was taken from Roman: most of the older group theory atoms were written from other sources. The index describes the mathematics in our own words and copies nothing from the book.
@@ -84,7 +86,7 @@ Pages are physical PDF pages. Printed page numbers are 13 lower in Chapter 2 and
 
 ## Changing the index
 
-Edit the `chapter-*.json` files. The pages beside them and the table above are generated. Each chapter lists the labels printed in it under `expected`, and [edition.json](edition.json) holds separate counts taken from the pages. The check fails if a printed unit has no entry, if an entry appears twice, if a count disagrees without an explanation, or if an atom no longer exists.
+Edit the `chapter-*.json` files, and name each new partial or missing unit once in [gaps.json](gaps.json). The pages beside them and the table above are generated. Each chapter lists the labels printed in it under `expected`, and [edition.json](edition.json) holds separate counts taken from the pages. The check fails if a printed unit has no entry, if an entry appears twice, if a count disagrees without an explanation, or if an atom no longer exists.
 
 ```sh
 python3 tools/book_index.py --write

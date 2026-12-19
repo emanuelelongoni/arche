@@ -72,6 +72,15 @@ def test_an_existing_source_map_must_be_linked(tmp_path):
     assert faults(tmp_path, maps=maps) == ["ZZ.x1.2: source map for an indexed chapter that no entry names"]
 
 
+def test_every_gap_is_listed_once(tmp_path):
+    def listed(*units):
+        (tmp_path / "gaps.json").write_text(json.dumps([{"obligation": "O", "units": units}]))
+        return faults(tmp_path)
+    assert listed("ZZ.x1.1.b", "ZZ.x1.2") == []
+    assert listed("ZZ.x1.2") == ["ZZ.x1.1.b: named 0 times in gaps.json instead of once"]
+    assert listed("ZZ.x1.1.b", "ZZ.x1.2", "ZZ.t1.1") == ["ZZ.t1.1: named in gaps.json but neither partial nor missing"]
+
+
 def test_the_published_index_is_complete_and_its_pages_are_current():
     result = run_tool("book_index.py", "--check")
     assert result.returncode == 0, result.stdout + result.stderr

@@ -72,7 +72,7 @@ Ticket #497. Cluster [cat-families](../clusters/cat-families.json).
 
 | Unit | PDF | Atoms |
 |---|---|---|
-| `S.d59` | 131 | [Having all small products](../atoms/cat-families/cat.families.small.yaml), with the [definition of a product of a family](../atoms/cat-families/cat.families.product.yaml) (Definition 58) |
+| `S.d59` | 130–131 | [Having all small products](../atoms/cat-families/cat.families.small.yaml), with the [definition of a product of a family](../atoms/cat-families/cat.families.product.yaml) (Definition 58) |
 | `S.n13.3.uniqueness` | 130 | [Comparison of two products](../atoms/cat-families/cat.families.comparison.yaml) and the [proof](../atoms/cat-families/cat.families.comparison.proof.yaml) |
 | `S.n13.3.set` | 130 | [Sets have all small products](../atoms/cat-families/cat.families.sets.yaml) with the [proof](../atoms/cat-families/cat.families.sets.proof.yaml), and [the limit on size](../atoms/cat-families/cat.families.size-limit.yaml) with the [proof](../atoms/cat-families/cat.families.size-limit.proof.yaml) |
 | `S.n13.3.ring-top` | 131 | [Rings and spaces](../atoms/cat-families/cat.families.rings-and-spaces.yaml) and the [proof](../atoms/cat-families/cat.families.rings-and-spaces.proof.yaml) |
@@ -101,7 +101,7 @@ Ticket #488. Clusters [cat-pairing](../clusters/cat-pairing.json),
 |---|---|---|
 | `S.d3`, `S.d3*` | 26–27, 110 | [Pairing scheme](../atoms/cat-pairing/cat.pairing.scheme.yaml) |
 | `S.d4` | 27 | [The product of two groups by any scheme](../atoms/cat-pairing/cat.pairing.group-product.yaml), part 1, with the [proof](../atoms/cat-pairing/cat.pairing.group-product.proof.yaml) |
-| `S.d7` | 28–29 | [The quotient group by any scheme](../atoms/cat-forks/cat.forks.scheme-group.yaml), parts 1 and 2, with the [proof](../atoms/cat-forks/cat.forks.scheme-group.proof.yaml) |
+| `S.d7` | 28–29 | [The quotient group by any scheme](../atoms/cat-forks/cat.forks.scheme-group.yaml), parts 1 and 2, with the [proof](../atoms/cat-forks/cat.forks.scheme-group.proof.yaml). The book changes one factor of a product at a time; we change both at once |
 | `S.d46` | 114 | [Product of two sets](../atoms/cat-pairing/cat.pairing.product-of-sets.yaml) |
 | `S.t34`, `S.t35.1`, `S.t35.2` | 111 | [Laws of a scheme](../atoms/cat-pairing/cat.pairing.scheme-laws.yaml), clauses 1 to 4, with the [proof](../atoms/cat-pairing/cat.pairing.scheme-laws.proof.yaml) |
 | `S.t36` | 112 | [Two schemes compared](../atoms/cat-pairing/cat.pairing.scheme-comparison.yaml) and the [proof](../atoms/cat-pairing/cat.pairing.scheme-comparison.proof.yaml) |

@@ -3,7 +3,7 @@ kind: example
 cluster: cat-pairing
 status: draft
 body: |-
-  *Products of groups are not for free.* Any two groups in the category Grp have a product there. The reason is that Grp consists of the groups in some universe of sets, and this universe contains a pairing scheme for any two of its sets. The product of $G$ and $H$ is built from the codes ([[cat.pairing.group-product]]). If we describe a category of groups without saying where the groups live, the existence of products is a further assumption.
+  *Products of groups are not for free.* Any two groups in the category Grp have a product there. The reason is that Grp consists of the groups in some universe of sets, and this universe contains a pairing scheme for any two of its sets. The group is built from the codes ([[cat.pairing.group-product]]). For ordered pairs it has the product property by [[grp.products.product-universal-property]]. If we describe a category of groups without saying where the groups live, the existence of products is a further assumption.
 
   *A category of groups without all products.* Take as objects the groups with at most two elements, and as arrows all homomorphisms between them. This is a category: it contains all identities and composites. Let $C$ be one of its groups of order two. We show that $C$ has no product with itself in this category.
 
@@ -14,10 +14,14 @@ source:
   path: library/evidence/smith-products.md
 references:
 - cat.pairing.group-product
+- grp.products.product-universal-property
 requires:
 - atom: cat.pairing.group-product
   capability: apply
   reason: "It builds the product of two groups from a pairing scheme."
+- atom: grp.products.product-universal-property
+  capability: apply
+  reason: "The group of ordered pairs with its projections has the product property in Grp."
 - atom: cat.products.binary
   capability: apply
   reason: "Each pair of arrows from C needs a separate arrow into the product."

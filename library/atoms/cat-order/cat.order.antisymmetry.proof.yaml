@@ -1,0 +1,61 @@
+id: cat.order.antisymmetry.proof
+kind: proof
+cluster: cat-order
+status: draft
+body: |-
+  *Idea.* In this category an arrow is nothing more than its two ends. An inverse of $(a, b)$ can therefore only be $(b, a)$, and that pair is an arrow exactly when $b \preccurlyeq a$. So "isomorphic" translates into "each precedes the other", and antisymmetry is a statement about isomorphisms.
+
+  *Step 1: an inverse gives the reverse relation.* Suppose that $f : a \to b$ has an inverse $g$. Then $g$ is an arrow from $b$ to $a$, and arrows from $b$ to $a$ exist only when $b \preccurlyeq a$.
+
+  *Step 2: the reverse relation gives an inverse.* This is the decisive step. Let $a \preccurlyeq b$ and $b \preccurlyeq a$. Then both $(a, b)$ and $(b, a)$ are arrows, and the rule for composites gives
+  $$(b, a) \circ (a, b) = (a, a) = 1_a, \qquad (a, b) \circ (b, a) = (b, b) = 1_b.$$
+  So $(b, a)$ is an inverse of $(a, b)$. With step 1 this proves part 1.
+
+  *Step 3: (a) implies (b).* Let $\preccurlyeq$ be antisymmetric, and let $f : a \to b$ have an inverse. The arrow $f$ itself gives $a \preccurlyeq b$, and step 1 gives $b \preccurlyeq a$. So $a = b$, and $f$ is the pair $(a, a) = 1_a$.
+
+  *Step 4: (b) implies (c).* Let $a$ and $b$ be isomorphic. Then some arrow $f : a \to b$ has an inverse. By (b) it is an identity arrow, and an identity arrow has equal source and target. So $a = b$.
+
+  *Step 5: (c) implies (a).* Let $a \preccurlyeq b$ and $b \preccurlyeq a$. By step 2 the arrow $(a, b)$ has an inverse, so $a$ and $b$ are isomorphic. By (c), $a = b$. $\blacksquare$
+
+  *Where the hypotheses enter.* Reflexivity and transitivity are used only to have the category, whose identities and composites are computed in step 2. Antisymmetry enters in step 3 and is never needed for part 1. If there is at most one object, (a), (b) and (c) all hold, so a preorder that fails them has at least two objects. Two are enough, by [[cat.order.two-way.witness]].
+source:
+  path: library/sources/S.p060-063.preorder.json
+  part: antisymmetry.proof
+references:
+- S.p060-063.identities
+- S.p060-063.isomorphisms
+- S.p060-063.skeleton
+- arche.order.antisymmetry
+- cat.order.two-way.witness
+requires:
+- atom: cat.order.thin
+  capability: apply
+  reason: Compute composites and identities as pairs in step 2, and use in step 3 that an arrow is determined
+    by its ends.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Check both inverse equations in step 2, and use the source and target of an inverse in step 1 and
+    of an identity in step 4.
+proves: cat.order.antisymmetry
+steps:
+- id: back
+  output: An inverse of an arrow a → b is an arrow b → a, so b ≼ a.
+- id: inverse
+  output: If a ≼ b and b ≼ a, then (b, a) is an inverse of (a, b).
+- id: only-identities
+  output: Under antisymmetry an arrow with an inverse has equal ends, so it is an identity arrow.
+  after:
+  - back
+- id: equal-ends
+  output: If only identity arrows have an inverse, then isomorphic objects are equal.
+- id: antisymmetric
+  output: If isomorphic objects are equal, then ≼ is antisymmetric.
+  after:
+  - inverse
+lean:
+  path: lean/Arche/Lessons/Category/Thin.lean
+  declaration: Arche.Lessons.Category.Thin.antisymmetry
+  scope: Part 1 for every arrow and the equivalence of (a), (b) and (c), for an arbitrary reflexive and transitive
+    relation on a type in any universe. Composites and identities are those of thinCat. back is step 1, inverse
+    is step 2, only_identities is step 3, identity_ends and equal_ends are step 4, and antisymmetric is step
+    5. at_most_one is the closing remark on at most one object and includes the empty case.

@@ -190,6 +190,7 @@ import Arche.Lessons.Rings.Content
 import Arche.Lessons.Rings.IdealChains
 import Arche.Lessons.Topology.ClosedTest
 import Arche.Lessons.Topology.Cylinder
+import Arche.Lessons.Topology.DenseExtension
 import Arche.Lessons.Topology.KernelPair
 import Arche.Lessons.Topology.KernelPairUnderlying
 import Arche.Lessons.Topology.MissingDistance

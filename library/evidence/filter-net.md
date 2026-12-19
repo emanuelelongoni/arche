@@ -135,7 +135,7 @@ A reference to a related issue assigns no new work and closes no unit.
 | B.p063-066/pushforward/base | Reconcile Definition 3.6 with exercise 7. Check continuity, partitions, primality, the chain bound and ultrafilter extension, with M069.q05. |
 | B.p067-070/compact/ultrafilters | Check both implications in Theorem 3.12. Retain the compact Hausdorff comparison, functor and monad discussion, Tychonoff proof and choice reversal. |
 | B.p071-074/exercises/context | Survey exercise introductions, definitions, figures and historical comments, including the attribution in 5 and the ordinal discussion spanning 73–74. |
-| B.x3.1/extensions/density | Separate uniqueness, multiple extensions and failure of existence in a, b and c. |
+| B.x3.1/extensions/density | Drafts for a–c in [B.x3.1](../sources/B.x3.1.json). Re-read independently. |
 | B.x3.2/limits/cocountable | Compare separation with sequential uniqueness on the real line. |
 | B.x3.3/tails/even | Check all claims of Example 3.14, including eventuality filter containment. Start here after the independent reading of 3.5. |
 | B.x3.4/closure/teeth | Prove closure and exclude sequential approximation for the full family. Coordinate with M069.q03. Our one-tooth example uses neither claim. |

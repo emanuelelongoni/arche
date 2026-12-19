@@ -23,6 +23,7 @@ import Arche.Lessons.Category.Evaluation
 import Arche.Lessons.Category.EvaluationBoundary
 import Arche.Lessons.Category.FamilyProducts
 import Arche.Lessons.Category.Ferry
+import Arche.Lessons.Category.FiniteProducts
 import Arche.Lessons.Category.Forget
 import Arche.Lessons.Category.FormalDuality
 import Arche.Lessons.Category.FormalDerivations

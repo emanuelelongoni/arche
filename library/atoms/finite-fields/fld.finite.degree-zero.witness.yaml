@@ -14,6 +14,12 @@ source:
   path: library/sources/F.x11.18.json
   part: degree-zero.witness
 refutes: fld.finite.degree-zero
+lean:
+  path: lean/Arche/Lessons/FiniteUnion.lean
+  declaration: Arche.FiniteUnion.degreeZero
+  scope: For every finite F inside any field Ω, with no closure assumption. EveryDegree is the refuted claim. The
+    have size is step 1 and uses FiniteTowers.noOrderOne, where 0 ≠ 1 excludes a field with one element. The have
+    equation is step 2, and the last clause says that the solution sets taken from n = 0 already cover Ω.
 references:
 - arche.finite.common-stage
 - fld.finite.fixed-field

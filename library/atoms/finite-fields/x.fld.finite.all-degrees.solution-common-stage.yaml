@@ -24,6 +24,13 @@ source:
   path: library/sources/F.x11.18.json
   part: common-stage
 solves: x.fld.finite.all-degrees
+lean:
+  path: lean/Arche/Lessons/FiniteUnion.lean
+  declaration: Arche.FiniteUnion.unionIsClosure
+  scope: Constructs the intermediate field E with membership in some K(n), n positive, proves IsAlgClosure F E and
+    then E = Ω. The haves field, algebraic, coefficients, split, closed and exhaust are steps 1 to 6, and E = Ω
+    is derived only in the last. The common stage dn of step 1 is FiniteTowers.positiveDirected. The introductory
+    remark on degree zero is certified by degreeZero.
 references:
 - F.x11.18.answer
 - arche.finite.common-stage

@@ -26,11 +26,21 @@ body: |-
 
   *Step 6: compose with currying.* By definition $\Omega = \Lambda \circ \Phi$, where $\Lambda$ is the isomorphism of [[mod.tensor.curry]] with inverse $\Upsilon$. So $\Omega$ is an isomorphism of abelian groups, and its inverse is $\Theta(\psi) = \overline{\Upsilon(\psi)}$, the only homomorphism with the value $\Upsilon(\psi)(m, n) = \psi(m)(n)$ at $m \otimes n$. By step 4 it is $S$-linear. If $M$, $N$ or $P$ is zero, the group on the right is zero by [[mod.tensor.curry]], hence so is the one on the left. This proves part 2.
 
-  *Step 7: one commutative ring.* Let $R = S$ be commutative and $xr = rx$ in $M$, $N$ and $P$. Then $N$ is an $(R, R)$-bimodule, because $(rn)s = s(rn) = r(sn) = r(ns)$. The map $x \mapsto r\,t(x)$ is $R$-linear because $r(t(x)s) = (r\,t(x))s$ in $P$, and the same law makes $n \mapsto r\,\psi(m)(n)$ linear. The map $r\psi$ is linear in $m$ because $r\,\psi(ms)(n) = r\,\psi(m)(sn)$, which is $\bigl((r\psi)(m)s\bigr)(n)$. The module laws hold value by value in $P$. Finally
+  *Step 7: one commutative ring.* Let $R = S$ be commutative and $xr = rx$ in $M$, $N$ and $P$. Then $N$ is an $(R, R)$-bimodule, because $(rn)s = s(rn) = r(sn) = r(ns)$. Here a scalar $r$ acts on homomorphisms through their values. We first check that this does not leave the two Hom groups.
+
+  - Let $t \in \operatorname{Hom}_R(T, P)$ and let $rt$ be the map $x \mapsto r\,t(x)$. It is additive, and
+    $$(rt)(xs) = r\,t(xs) = r\bigl(t(x)s\bigr) = \bigl(r\,t(x)\bigr)s = (rt)(x)\,s .$$
+    The third equality is the bimodule law in $P$, where both sides are $(rs)\,t(x)$ because $R$ is commutative.
+  - Let $\alpha \in \operatorname{Hom}_R(N, P)$. The same calculation shows that $r\alpha$, with $(r\alpha)(n) = r\,\alpha(n)$, is $R$-linear. It is also the element $\alpha r$ of step 6, since $(\alpha r)(n) = \alpha(rn) = \alpha(nr) = \alpha(n)r = r\,\alpha(n)$.
+  - Let $\psi \colon M \to \operatorname{Hom}_R(N, P)$ be $R$-linear and put $(r\psi)(m) = r\,\psi(m)$. This is additive in $m$, and for $s \in R$
+    $$(r\psi)(ms)(n) = r\,\psi(ms)(n) = r\,\psi(m)(sn) = (r\psi)(m)(sn) = \bigl((r\psi)(m)\,s\bigr)(n) .$$
+    So $r\psi$ is $R$-linear.
+
+  The module laws for $rt$ and $r\psi$ hold value by value in $P$. Finally
   $$\Omega(rt)(m)(n) = r\,t(m \otimes n) = \bigl(r\,\Omega(t)\bigr)(m)(n) .$$
   So $\Omega$ is $R$-linear, and part 3 follows from part 2. $\blacksquare$
 
-  *Where the hypotheses enter.* The left action of $R$ on $N$ enters the relations that define $T$. The right action of $S$ on $N$ gives the action on $T$, and the bimodule law is what makes this possible (step 2). Commutativity is used in step 7 only, where a scalar has to pass a second one.
+  *Where the hypotheses enter.* The left action of $R$ on $N$ enters the relations that define $T$. The right action of $S$ on $N$ gives the action on $T$, and the bimodule law is what makes this possible (step 2). Commutativity is used in step 7 only, where a scalar has to pass a second one. Step 7 also needs $xr = rx$ in all three modules. Over $R = \mathbb{Z} \times \mathbb{Z}$ take $N = R$, with $R$ acting on the left by multiplication and on the right by multiplication after exchanging the two coordinates. This is a bimodule over one commutative ring in which $xr$ and $rx$ differ, so equal rings alone do not give the hypothesis of part 3.
 
   *The printed argument.* For commutative rings, Aluffi's Lemma 3.5 uses the same steps: a balanced map, its factorisation through the tensor product, and linearity over $S$ checked on pure tensors. Lemma 2.4 is the case of one ring, and its inverse and linearity are left to Exercise 2.11. The right and left actions over rings that need not commute follow the sides given in his footnotes.
 source:
@@ -90,7 +100,8 @@ steps:
   after:
   - trips
 - id: commute
-  output: For one commutative ring, Ω is an isomorphism of R-modules.
+  output: For one commutative ring, rt and rψ are again linear, so both Hom groups are R-modules, and Ω is an isomorphism
+    of R-modules.
   after:
   - compose
 lean:
@@ -102,7 +113,9 @@ lean:
     hom_ext and descend_unique, whose target group is in any universe. Step 2 is rho, rho_mul, rho_one,
     rho_add and the module instance. Step 3 is restrict, step 4 is extend, and step 5 is restrict_extend,
     extend_restrict and restrict_add. Step 6 is tensorHom, inverse_pure and tensor_hom, with uniqueness of
-    the inverse image among all additive maps. Step 7 is central_law, value_smul, tensorHomLinear and
-    tensor_hom_commutative. There xr = rx is the class IsCentralScalar, and the module laws for rt and rψ
-    are those of Mathlib for values in P. The tensor product is the quotient Tensor, not the TensorProduct
+    the inverse image among all additive maps. In step 7 xr = rx is the
+    class IsCentralScalar, and central_law is the bimodule law used there. The definition valueModule builds
+    the action on values: it proves that the scaled map is again linear and checks the module laws value by
+    value. It gives rt and rα from central_law and rψ from scale_pre. The lemma pre_eq_value is αr = rα, and
+    tensorHomLinear and tensor_hom_commutative give the R-linear isomorphism for these actions. The tensor product is the quotient Tensor, not the TensorProduct
     of Mathlib.

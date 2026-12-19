@@ -155,7 +155,45 @@ def descend (c : K[X] ⧸ annihilator T v) : cyclic T v :=
   Quotient.liftOn' c (fun p => (⟨evaluate T v p, p, rfl⟩ : cyclic T v))
     (fun p p' h => Subtype.ext ((classes T v p p').mp (Quotient.sound' h)))
 
-/-- lin.cyclic.quotient.proof step 3. Compute each operation on representatives. -/
+/-- lin.cyclic.quotient.proof step 3. Compute the action on representatives. -/
+@[reducible] def cyclicModule : Module K[X] (cyclic T v) := by
+  have closed (q : K[X]) (w : cyclic T v) : evaluate T w q ∈ cyclic T v := by
+    obtain ⟨p, hp⟩ := w.property
+    exact ⟨q * p, by rw [evaluate_mul, hp]⟩
+  letI : SMul K[X] (cyclic T v) := ⟨fun q w => ⟨evaluate T w q, closed q w⟩⟩
+  obtain ⟨add, _, _⟩ := evaluate_linear T v
+  have distribute (q : K[X]) (w w' : cyclic T v) : q • (w + w') = q • w + q • w' := by
+    obtain ⟨p, hp⟩ := w.property
+    obtain ⟨p', hp'⟩ := w'.property
+    apply Subtype.ext
+    change evaluate T (↑w + ↑w') q = evaluate T w q + evaluate T w' q
+    rw [← hp, ← hp', ← add, ← evaluate_mul, mul_add, add, evaluate_mul, evaluate_mul]
+  have sumAction (q q' : K[X]) (w : cyclic T v) : (q + q') • w = q • w + q' • w := by
+    obtain ⟨p, hp⟩ := w.property
+    apply Subtype.ext
+    change evaluate T w (q + q') = evaluate T w q + evaluate T w q'
+    rw [← hp, ← evaluate_mul, add_mul, add, evaluate_mul, evaluate_mul]
+  have product (q q' : K[X]) (w : cyclic T v) : (q * q') • w = q • (q' • w) := by
+    obtain ⟨p, hp⟩ := w.property
+    apply Subtype.ext
+    change evaluate T w (q * q') = evaluate T (evaluate T w q') q
+    rw [← hp, ← evaluate_mul T v (q * q'), mul_assoc, evaluate_mul T v q, evaluate_mul]
+  have unit (w : cyclic T v) : (1 : K[X]) • w = w := by
+    obtain ⟨p, hp⟩ := w.property
+    apply Subtype.ext
+    change evaluate T w 1 = w
+    rw [← hp, ← evaluate_mul, one_mul]
+  exact {
+    smul_add := distribute
+    add_smul := sumAction
+    mul_smul := product
+    one_smul := unit
+    smul_zero := fun q => Subtype.ext (atZero T q)
+    zero_smul := fun w => Subtype.ext (by
+      change evaluate T w 0 = 0
+      simpa using (evaluate_linear T w).2.1 0 1) }
+
+/-- lin.cyclic.quotient.proof step 4. Compute each operation on representatives. -/
 theorem structure' :
     (∀ c d, descend T v (c + d) = descend T v c + descend T v d) ∧
     (∀ (r : K) c, descend T v (r • c) = r • descend T v c) ∧
@@ -176,16 +214,16 @@ theorem structure' :
     obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective c
     exact evaluate_X_mul T v p
 
-/-- lin.cyclic.quotient.proof step 4. Choose a polynomial giving w. -/
+/-- lin.cyclic.quotient.proof step 5. Choose a polynomial giving w. -/
 def lift (w : cyclic T v) : K[X] ⧸ annihilator T v :=
   Ideal.Quotient.mk _ (Classical.choose w.property)
 
-/-- lin.cyclic.quotient.proof step 4. Any representative gives the chosen class. -/
+/-- lin.cyclic.quotient.proof step 5. Any representative gives the chosen class. -/
 theorem inverse (w : cyclic T v) (p : K[X]) (hp : evaluate T v p = w) :
     lift T v w = Ideal.Quotient.mk _ p :=
   (classes T v _ p).mpr ((Classical.choose_spec w.property).trans hp.symm)
 
-/-- lin.cyclic.quotient.proof step 5. Use the original representative and the chosen one. -/
+/-- lin.cyclic.quotient.proof step 6. Use the original representative and the chosen one. -/
 theorem composites :
     (∀ c, lift T v (descend T v c) = c) ∧ (∀ w, descend T v (lift T v w) = w) := by
   constructor
@@ -204,6 +242,28 @@ def equivalence : (K[X] ⧸ annihilator T v) ≃ₗ[K] cyclic T v where
   map_add' := (structure' T v).1
   map_smul' := (structure' T v).2.1
 
+/-- lin.cyclic.quotient.proof steps 4–6. The same maps over the polynomial ring. -/
+def moduleEquivalence :
+    letI := cyclicModule T v
+    (K[X] ⧸ annihilator T v) ≃ₗ[K[X]] cyclic T v := by
+  letI := cyclicModule T v
+  exact {
+    toFun := descend T v
+    invFun := lift T v
+    left_inv := (composites T v).1
+    right_inv := (composites T v).2
+    map_add' := (structure' T v).1
+    map_smul' := fun q c => Subtype.ext ((structure' T v).2.2.1 q c) }
+
+/-- lin.cyclic.quotient.proof, zero vector. Every representative lies in the unit ideal. -/
+theorem extreme_zero : annihilator T (0 : V) = ⊤ ∧ cyclic T (0 : V) = ⊥ ∧
+    ∀ c : K[X] ⧸ annihilator T (0 : V), c = 0 := by
+  have full : annihilator T (0 : V) = ⊤ := eq_top_iff.mpr (fun p _ => atZero T p)
+  refine ⟨full, (image T 0).2.2.2 rfl, ?_⟩
+  intro c
+  obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective c
+  exact Ideal.Quotient.eq_zero_iff_mem.mpr (by rw [full]; exact Submodule.mem_top)
+
 /-- lin.cyclic.quotient. Kernel, explicit inverse, and polynomial action. -/
 theorem quotient :
     (∀ p, p ∈ annihilator T v ↔ evaluate T v p = 0) ∧
@@ -214,13 +274,32 @@ theorem quotient :
      (∀ w, equivalence T v ((equivalence T v).symm w) = w)) ∧
     ((∀ q c, (equivalence T v (Ideal.Quotient.mk _ q * c) : V) =
         evaluate T (equivalence T v c) q) ∧
-     (∀ c, (equivalence T v (Ideal.Quotient.mk _ X * c) : V) = T (equivalence T v c))) :=
-  ⟨ideal T v, ⟨fun _ => rfl, inverse T v, (composites T v).1, (composites T v).2⟩,
-    (structure' T v).2.2⟩
-
-/-- lin.cyclic.quotient.proof, zero vector. -/
-theorem extreme_zero : annihilator T (0 : V) = ⊤ ∧ cyclic T (0 : V) = ⊥ :=
-  ⟨eq_top_iff.mpr (fun p _ => atZero T p), (image T 0).2.2.2 rfl⟩
+     (∀ c, (equivalence T v (Ideal.Quotient.mk _ X * c) : V) = T (equivalence T v c))) ∧
+    (letI := cyclicModule T v
+     (∀ (q : K[X]) (w : cyclic T v), (↑(q • w) : V) = evaluate T w q) ∧
+     (∀ (r : K) (w : cyclic T v), C r • w = r • w) ∧
+     (∀ w : cyclic T v, (↑((X : K[X]) • w) : V) = T w) ∧
+     ∃ e : (K[X] ⧸ annihilator T v) ≃ₗ[K[X]] cyclic T v,
+       (∀ c, e c = equivalence T v c) ∧ (∀ w, e.symm w = (equivalence T v).symm w) ∧
+       ∀ p, (e (Ideal.Quotient.mk _ p) : V) = evaluate T v p) ∧
+    (v = 0 → (∀ c : K[X] ⧸ annihilator T v, c = 0) ∧ cyclic T v = ⊥) := by
+  let _ := cyclicModule T v
+  -- lin.cyclic.quotient.proof step 3. Constants act by the original scalars.
+  have constant (r : K) (w : cyclic T v) : C r • w = r • w := by
+    obtain ⟨p, hp⟩ := w.property
+    apply Subtype.ext
+    change evaluate T w (C r) = r • (w : V)
+    rw [← hp, ← evaluate_mul, ← smul_eq_C_mul, (evaluate_linear T v).2.1]
+  -- lin.cyclic.quotient.proof step 4. Specialize the product to X.
+  have shift (w : cyclic T v) : (↑((X : K[X]) • w) : V) = T w := by
+    obtain ⟨p, hp⟩ := w.property
+    change evaluate T w X = T w
+    rw [← hp, ← evaluate_mul, evaluate_X_mul]
+  refine ⟨ideal T v, ⟨fun _ => rfl, inverse T v, (composites T v).1, (composites T v).2⟩,
+    (structure' T v).2.2, ⟨fun _ _ => rfl, constant, shift, moduleEquivalence T v,
+      fun _ => rfl, fun _ => rfl, fun _ => rfl⟩, ?_⟩
+  rintro rfl
+  exact ⟨(extreme_zero T).2.2, (extreme_zero T).2.1⟩
 
 /-- lin.cyclic.quotient.proof, multiplication by X on the polynomial space. -/
 theorem extreme_free (K : Type*) [Field K] :

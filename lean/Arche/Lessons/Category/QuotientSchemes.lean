@@ -86,22 +86,22 @@ private lemma schemeUniversal (R : Setoid Y) (q : Y → Q) (s : Scheme R q) :
   exact ⟨h, hh, fun _ hj => only hj hh⟩
 
 /-- cat.forks.scheme-law.proof. Test existence on classes and uniqueness on two values. -/
-theorem schemeLaw (R : Setoid Y) (q : Y → Q) : Scheme R q ↔ Universal.{u,v,u} R q := by
+theorem schemeLaw (R : Setoid Y) (q : Y → Q) : Scheme R q ↔ Universal.{u,v,max u w} R q := by
   constructor
   · exact schemeUniversal R q
   · intro law
     -- Step 3. Test on classes.
     have separates (a b : Y) (e : q a = q b) : R.r a b := by
-      obtain ⟨h, hh⟩ := (law.2 (Classes R) (project R)
-        (fun i j => (classTest R i j).mpr)).exists
+      obtain ⟨h, hh⟩ := (law.2 (ULift.{w} (Classes R)) (fun y => ⟨project R y⟩)
+        (fun i j hij => congrArg ULift.up ((classTest R i j).mpr hij))).exists
       apply (classTest R a b).mp
-      exact (congrFun hh a).symm.trans ((congrArg h e).trans (congrFun hh b))
+      exact congrArg ULift.down ((congrFun hh a).symm.trans ((congrArg h e).trans (congrFun hh b)))
     -- Step 4. Test on two values.
     have onto : Function.Surjective q := by
       classical
-      let k : Y → ULift.{u} Bool := fun _ => ⟨false⟩
-      let zero : Q → ULift.{u} Bool := fun _ => ⟨false⟩
-      let outside : Q → ULift.{u} Bool := fun t =>
+      let k : Y → ULift.{max u w} Bool := fun _ => ⟨false⟩
+      let zero : Q → ULift.{max u w} Bool := fun _ => ⟨false⟩
+      let outside : Q → ULift.{max u w} Bool := fun t =>
         if t ∈ Set.range q then ⟨false⟩ else ⟨true⟩
       have hz : zero ∘ q = k := rfl
       have ho : outside ∘ q = k := by
@@ -160,32 +160,56 @@ theorem schemeIsCoequaliser (R : Setoid Y) (q : Y → Q) (s : Scheme R q) :
   have law := schemeUniversal.{u,v,w} R q s
   exact ⟨(translate R _ q).mpr law.1, fun Z k e => law.2 Z k ((tests Z k).mp e)⟩
 
-/-- cat.forks.scheme-coequaliser.proof. Translate both tests, then specialise to projections. -/
-theorem schemeCoequaliser {X Q : Type u} (f g : X → Y) (q : Y → Q) :
-    (IsCoequaliser.{u,u,u,u} f g q ↔ Scheme (generated f g) q) ∧
-    (IsCoequaliser.{u,u,u,u} f g q → ∀ a b, (generated f g).r a b ↔ q a = q b) ∧
-    ∀ R : Setoid Y, IsCoequaliser.{u,u,u,u} (first R) (second R) q ↔ Scheme R q := by
-  -- Step 1. Translate the equation into respect for the closure.
-  have tests {D : Type u} (p r : D → Y) (Z : Type u) (k : Y → Z) :
-      k ∘ p = k ∘ r ↔ ∀ a b, (generated p r).r a b → k a = k b :=
-    ⟨respectsRows p r k, fun hk => funext fun x => hk _ _ (atRow p r x)⟩
-  -- Step 2. Translate both universal properties.
-  have universal {D : Type u} (p r : D → Y) :
-      IsCoequaliser.{u,u,u,u} p r q ↔ Universal.{u,u,u} (generated p r) q := by
-    simp only [IsCoequaliser, Universal, tests p r]
-  -- Step 3. Recover the scheme and its equality test.
-  have scheme {D : Type u} (p r : D → Y) :
-      IsCoequaliser.{u,u,u,u} p r q ↔ Scheme (generated p r) q :=
-    (universal p r).trans (schemeLaw (generated p r) q).symm
-  have equality (h : IsCoequaliser.{u,u,u,u} f g q) (a b : Y) :
-      (generated f g).r a b ↔ q a = q b := by
-    have s := (scheme f g).mp h
+/-- cat.forks.scheme-coequaliser.proof, step 1. Intersect all setoids containing the pairs. -/
+def pairClosure (f g : X → Y) : Setoid Y :=
+  equivClosure fun a b => ∃ x, f x = a ∧ g x = b
+
+/-- cat.forks.scheme-coequaliser.proof, step 4. Agreement with the original closure. -/
+theorem pairClosure_eq_generated {D : Type u} (f g : D → Y) :
+    pairClosure f g = generated f g := rfl
+
+/-- cat.forks.scheme-coequaliser.proof, step 1. Each input supplies a related pair. -/
+theorem pairRelated (f g : X → Y) (x : X) : (pairClosure f g).r (f x) (g x) :=
+  contains ⟨x, rfl, rfl⟩
+
+/-- cat.forks.scheme-coequaliser.proof, step 1. The kernel contains the closure. -/
+theorem respectsPairs (f g : X → Y) {Z : Type w} (k : Y → Z) (h : k ∘ f = k ∘ g) :
+    ∀ a b, (pairClosure f g).r a b → k a = k b := by
+  intro a b hab
+  apply hab (⟨fun i j => k i = k j, fun _ => rfl, Eq.symm, Eq.trans⟩)
+  rintro _ _ ⟨x, rfl, rfl⟩
+  exact congrFun h x
+
+/-- cat.forks.scheme-coequaliser.proof, step 1. Translate a test in any universe. -/
+theorem pairTest (f g : X → Y) {Z : Type w} (k : Y → Z) :
+    k ∘ f = k ∘ g ↔ ∀ a b, (pairClosure f g).r a b → k a = k b :=
+  ⟨respectsPairs f g k, fun hk => funext fun x => hk _ _ (pairRelated f g x)⟩
+
+/-- cat.forks.scheme-coequaliser.proof, steps 1–3. Translate both tests for any domain. -/
+theorem schemeForPair (f g : X → Y) (q : Y → Q) :
+    IsCoequaliser.{u,v,max u w,t} f g q ↔ Scheme (pairClosure f g) q := by
+  have tests := pairTest f g q
+  have universal : IsCoequaliser.{u,v,max u w,t} f g q ↔
+      Universal.{u,v,max u w} (pairClosure f g) q := by
+    simp only [IsCoequaliser, Universal, tests, pairTest f g]
+  have scheme := universal.trans (schemeLaw.{u,v,w} (pairClosure f g) q).symm
+  exact scheme
+
+/-- cat.forks.scheme-coequaliser.proof, steps 1–4. Specialise also to projections. -/
+theorem schemeCoequaliser (f g : X → Y) (q : Y → Q) :
+    (IsCoequaliser.{u,v,max u w,t} f g q ↔ Scheme (pairClosure f g) q) ∧
+    (IsCoequaliser.{u,v,max u w,t} f g q → ∀ a b, (pairClosure f g).r a b ↔ q a = q b) ∧
+    ∀ R : Setoid Y, IsCoequaliser.{u,v,max u w,u} (first R) (second R) q ↔ Scheme R q := by
+  have scheme := schemeForPair.{u,v,w,t} f g q
+  have equality (h : IsCoequaliser.{u,v,max u w,t} f g q) (a b : Y) :
+      (pairClosure f g).r a b ↔ q a = q b := by
+    have s := scheme.mp h
     exact ⟨s.respects a b, s.separates a b⟩
-  -- Step 4. Specialise to the two projections.
-  have given (R : Setoid Y) : IsCoequaliser.{u,u,u,u} (first R) (second R) q ↔ Scheme R q := by
-    have result := scheme (first R) (second R)
-    rw [(kernelPair.{u,u} R).2.1] at result
+  have given (R : Setoid Y) :
+      IsCoequaliser.{u,v,max u w,u} (first R) (second R) q ↔ Scheme R q := by
+    have result := schemeForPair.{u,v,w,u} (first R) (second R) q
+    rw [pairClosure_eq_generated, (kernelPair.{u,u} R).2.1] at result
     exact result
-  exact ⟨scheme f g, equality, given⟩
+  exact ⟨scheme, equality, given⟩
 
 end Arche.Lessons.Category.QuotientSchemes

@@ -23,7 +23,7 @@ body: |-
 
   *Step 9: again only one.* Let $u$ and $u'$ be vertices of colimits of $F$. By step 7 both are least upper bounds of $S$, so $u \le u'$ and $u' \le u$, and antisymmetry gives $u = u'$. This proves part 3. $\blacksquare$
 
-  *Where the hypotheses enter.* Reflexivity and transitivity are used only to have the category $P$. Antisymmetry is used only in steps 5 and 9. The arrows of $D$ appear only in the equations checked in steps 2 and 6, which always hold, so whether a limit exists, and which element is its vertex, depend only on the set $S$ in $P$. The same holds for colimits. The argument does not show that a limit or a colimit exists. By parts 2 and 3, $F$ has a limit exactly when $\inf S$ exists, and a colimit exactly when $\sup S$ exists.
+  *Where the hypotheses enter.* Reflexivity and transitivity are used only to have the category $P$. Antisymmetry is used only in steps 5 and 9, where two vertices that precede each other have to be equal. This is why $P$ has to be an actual partial order. The book also proposes to define a poset as a small category with at most one arrow between any two objects. That condition leaves out antisymmetry, as [[cat.order.two-way.witness]] shows with two distinct isomorphic objects. The arrows of $D$ appear only in the equations checked in steps 2 and 6, which always hold, so whether a limit exists, and which element is its vertex, depend only on the set $S$ in $P$. The same holds for colimits. The argument does not show that a limit or a colimit exists. By parts 2 and 3, $F$ has a limit exactly when $\inf S$ exists, and a colimit exactly when $\sup S$ exists.
 
   *The empty diagram.* No step uses that $D$ has an object. If it has none, then $S = \emptyset$ and every element of $P$ is both a lower and an upper bound of $S$. The vertex of a limit is then a greatest element of $P$, and the vertex of a colimit is a least element.
 source:
@@ -42,7 +42,9 @@ lean:
     the first closing paragraph and empty_diagram the second.
 references:
 - arche.poset-limit
+- B.x4.6.category
 - B.x4.6.meet
+- cat.order.two-way.witness
 - B.x4.6.join
 - B.x4.6.empty
 requires:

@@ -42,11 +42,13 @@ requires:
 lean:
   path: lean/Arche/Lessons/Linear/DualKernel.lean
   declaration: Arche.Lessons.Linear.DualKernel.dualKernel
-  scope: The full statement, for every linear map between vector spaces over one field, with no condition on
-    the dimensions. It is an equality of sets of functionals on W, where annihilator is defined in the same
-    file for an arbitrary set of vectors. The haves unfold, evaluate, image and collect are steps 1 to 4, and
-    both directions of evaluate and image are written out. The line pull shows that f*(k) is k ∘ f. The closing
-    remark on f = 0 has no separate declaration.
+  scope: >-
+    The full statement, for every linear map between vector spaces over one field, with no condition on the
+    dimensions. It is an equality of sets of functionals on W, where annihilator is defined in the same file for
+    an arbitrary set of vectors. The haves unfold, evaluate, image and collect are steps 1 to 4, and both
+    directions of evaluate and image are written out. The line pull shows that f*(k) is k ∘ f. The second clause
+    of the type is the closing remark for f = 0, that each side is the set of all functionals, and the third
+    says that f = 0 if V or W is zero. They are the haves allDual and zeroMap.
 steps:
 - id: unfold
   output: k lies in the kernel of f* if and only if k ∘ f is the zero functional on V.

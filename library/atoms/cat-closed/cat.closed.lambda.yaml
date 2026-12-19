@@ -23,9 +23,11 @@ body: |-
   - The rule $(\lambda x.\, t)\, u = t[u/x]$ says that applying the function $\lambda x.\, t$ gives the value. It corresponds to $ev \circ (f^\sharp \times 1) = f$.
   - The rule $\lambda x.\, (t\, x) = t$, where $x$ does not occur in $t$, says that a function is determined by how it is applied. It corresponds to $(g^\flat)^\sharp = g$, where $g^\flat = ev \circ (g \times 1)$.
 
-  Both equations hold in every category with exponentials ([[cat.transpose.correspondence]], part 1). The first is the existence of a transpose, and the second its uniqueness.
+  Pairs have rules of their own: the entries of the pair of $t$ and $u$ are $t$ and $u$, and a term of type $T \times U$ is the pair of its two entries. They say that an arrow into a product is given by its two components, in exactly one way.
 
-  *Quoted: every such category is a model.* If two terms can be turned into each other by the rules, they have the same arrow in every Cartesian closed category, for every choice of objects for the basic types.
+  The two equations for transposes hold in every category with exponentials ([[cat.transpose.correspondence]], part 1). The first is the existence of a transpose, and the second its uniqueness.
+
+  *Quoted: every such category is a model.* If two terms can be turned into each other by the rules for functions and for pairs, they have the same arrow in every Cartesian closed category, for every choice of objects for the basic types.
 
   *Quoted: nothing more holds in all models.* From the language itself one can build a Cartesian closed category. Its objects are the types together with a terminal object. Its arrows are terms with at most one variable, and terms count as equal if the rules make them equal. Two terms have the same arrow there only if the rules make them equal.
 

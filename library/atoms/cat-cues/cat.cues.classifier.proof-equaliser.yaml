@@ -52,6 +52,14 @@ requires:
   capability: apply
   reason: Rebracket the composite of f, the map to the singleton and the arrow selecting yes.
 proves: cat.cues.classifier
+lean:
+  path: lean/Arche/Lessons/Category/CharacteristicEqualiser.lean
+  declaration: Arche.Lessons.Category.CharacteristicEqualiser.classifier_by_equaliser
+  scope: For every injection s, its row makes s a pullback of the arrow selecting yes, and every row that does
+    so equals it. The declaration fork is step 1, factor is step 2, unique_factor and equaliser are step 3,
+    bang_only, allYes_comp and reread are step 4 for every row and every map s, and force is step 5. The case
+    of empty S is empty_source. S, X and the test sets T lie in one universe, which may be any, with Bool for
+    the two marks and Unit for the one-element set.
 steps:
 - id: fork
   output: The row of s and the constant yes agree after s.

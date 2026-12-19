@@ -1,0 +1,63 @@
+id: cat.classifiers.transport.proof
+kind: proof
+cluster: cat-classifiers
+status: draft
+body: |-
+  In step 3 of [[cat.classifiers.unique.proof]] the isomorphism is cancelled in a test on arrows. This proof works with the squares themselves. It shows that one extra square, pasted to the right of all the others, does the whole work.
+
+  *Step 1: the extra square.* It commutes, since $j \circ \top = (j \circ \top) \circ 1_1$. Let $a \colon T \to \Omega$ and $b \colon T \to 1$ satisfy $j \circ a = (j \circ \top) \circ b$. Cancel $j$, which is an isomorphism. This gives $a = \top \circ b$. So $b \colon T \to 1$ is an arrow with $\top \circ b = a$ and $1_1 \circ b = b$, and the second equation leaves no other choice. So the square is a pullback. This is clause 1.
+
+  *Step 2: paste.* Let $s \colon S \to X$ be monic. Both squares of this diagram are pullbacks, the left one by the choice of $\chi_s$ and the right one by step 1.
+  $$\begin{array}{ccccc}
+  S & \xrightarrow{\;!_S\;} & 1 & \xrightarrow{\;1_1\;} & 1 \\
+  {\scriptstyle s}\downarrow & & {\scriptstyle \top}\downarrow & & \downarrow{\scriptstyle j \circ \top} \\
+  X & \xrightarrow[\;\chi_s\;]{} & \Omega & \xrightarrow[\;j\;]{} & \Omega'
+  \end{array}$$
+  By part 1 of the pullback lemma ([[cat.pullback-laws.pasting]]) the outer rectangle is a pullback. So $j \circ \chi_s$ classifies $s$ with respect to $j \circ \top$.
+
+  *Step 3: cut.* Let $\psi \colon X \to \Omega'$ be any arrow that classifies $s$ with respect to $j \circ \top$. Put $\chi = j^{-1} \circ \psi$, so that $j \circ \chi = \psi$, and replace $\chi_s$ by $\chi$ in the diagram. The outer rectangle is now the square of $\psi$, which is a pullback. The left square commutes, because
+  $$\chi \circ s = j^{-1} \circ \psi \circ s = j^{-1} \circ j \circ \top \circ {!_S} = \top \circ {!_S} .$$
+  The right square is still a pullback. By part 2 of the pullback lemma the left square is a pullback. So $\chi$ classifies $s$ with respect to $\top$, and therefore $\chi = \chi_s$. Hence $\psi = j \circ \chi_s$. This is the decisive step, and it gives uniqueness. $\blacksquare$
+
+  *Where the isomorphism enters.* Step 1 uses only that $j$ can be cancelled, that is, that $j$ is monic. The inverse itself is needed in step 3, to write $\psi$ as $j \circ \chi$.
+source:
+  path: library/evidence/smith-classifiers.md
+proves: cat.classifiers.transport
+references:
+- cat.classifiers.unique.proof
+- cat.pullback-laws.pasting
+annotations:
+  provenance:
+  - 'Written by Archē for #466.'
+requires:
+- atom: cat.classifiers.classifier
+  capability: apply
+  reason: Use the square of a characteristic arrow and its uniqueness.
+- atom: cat.pullback-laws.pasting
+  capability: apply
+  reason: Paste the square of j to another square, and cut it off again.
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Check the universal property of the extra square.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Cancel j, and compose with its inverse.
+steps:
+- id: extra
+  output: The square with j below is a pullback.
+- id: paste
+  output: The arrow j ∘ χₛ classifies s with respect to j ∘ ⊤.
+  after:
+  - extra
+- id: cut
+  output: No other arrow does.
+  after:
+  - extra
+lean:
+  path: lean/Arche/Lessons/Category/SecondProofs.lean
+  declaration: Arche.Lessons.Category.SecondProofs.transport
+  scope: >-
+    Both clauses for any category, for every monic arrow s. Step 1 is rightSquare. Steps 2 and 3 are exist and
+    only in the proof, with the two parts of our pullback lemma, paste and cancelWeak. The remark that step 1
+    needs only a monic j is the lemma monicSquare, and the sentence after clause 2 is carriedTrue. The test
+    by membership is not used.

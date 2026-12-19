@@ -1,0 +1,37 @@
+id: cat.forks.image-scheme
+kind: statement
+cluster: cat-forks
+status: draft
+body: |-
+  **Theorem (the image is a quotient).** Let $f \colon G \to H$ be a homomorphism of groups. For $x, y \in G$ let $x \sim y$ mean that $f(x) = f(y)$.
+
+  1. The relation $\sim$ is a congruence on $G$.
+  2. Let $q \colon G \to \operatorname{im} f$ send $x$ to $f(x)$. Then $(\operatorname{im} f, q)$ is a scheme for quotienting $G$ by $\sim$. The multiplication of $H$, restricted to $\operatorname{im} f$, is the only operation $\star$ on $\operatorname{im} f$ with $q(x) \star q(y) = q(xy)$ for all $x, y \in G$.
+
+  So $\operatorname{im} f$ is the quotient group of $G$ by $\sim$ that belongs to this scheme ([[cat.forks.scheme-group]]). Its members are elements of $H$, and not classes of elements of $G$.
+
+  *Example.* Let $f \colon \mathbb{Z} \to \mathbb{C}^{\times}$ send $n$ to $i^n$. Then $m \sim n$ means that $m - n$ is divisible by $4$. The group $\lbrace 1, i, -1, -i \rbrace$ is the quotient of $\mathbb{Z}$ by this congruence.
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.forks.scheme-group
+annotations:
+  provenance:
+  - 'Written by Archē for #466.'
+requires:
+- atom: cat.forks.scheme
+  capability: read
+  reason: Clause 2 says that the image satisfies the three clauses of a scheme.
+- atom: grp.order.well-defined-operation
+  capability: read
+  reason: It defines a congruence on a set with an operation.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map f preserves products.
+relations:
+- relation: same-idea-as
+  target: grp.homs.first-isomorphism
+  reason: That theorem compares the image with the group of cosets of the kernel. Here the image itself is recognised as a quotient, for the relation of having equal values.
+- relation: uses
+  target: cat.forks.scheme-group
+  reason: That theorem attaches a group to a congruence and a scheme. The image with the multiplication of H is this group.

@@ -48,6 +48,7 @@ Ticket #477.
 | --- | --- | --- |
 | `S.t16.1`, `S.t16.2.mono`, `S.t16.3.mono` | 87 | [Rules for monic arrows](../atoms/cat-cancel/cat.cancel.monic-rules.yaml) |
 | `S.t16.1`, `S.t16.2.epi`, `S.t16.3.epi` | 87 | [Rules for epic arrows](../atoms/cat-cancel/cat.cancel.epic-rules.yaml), [problem](../atoms/cat-cancel/x.cat.cancel.epic-rules.yaml) |
+| `S.t18.1.epi` | 88–89 | [A left inverse is epic](../atoms/cat-cancel/cat.cancel.loop.yaml), held before, now also with a [proof by duality](../atoms/cat-cancel/cat.cancel.loop.proof-by-duality.yaml), #466 |
 | `S.t18.2.epi` | 89 | [An epic arrow without a right inverse](../atoms/cat-cancel/cat.cancel.epic-splits.yaml) |
 | `S.t22.mono`, `S.t22.epi`, `S.n9.2.iso-monic-epic` | 94 | [When cancelling gives an isomorphism](../atoms/cat-cancel/cat.cancel.iso-criteria.yaml) |
 | `S.t23` | 94 | [Monic arrows that factor through each other](../atoms/cat-cancel/cat.cancel.mutual-factors.yaml) |
@@ -60,6 +61,9 @@ Where we differ from the book:
 * It proves the rules for monic arrows and gets those for epic arrows by
   duality, or leaves the direct argument to the reader. We write the direct
   argument in full. The argument by duality is a second proof, under #478.
+* For the first part of Theorem 18 it uses the rules for monic arrows and then
+  duality. The proof under #466 does the same. The older one is a direct
+  calculation.
 * It proves the last part of Theorem 18 by the same two-object category. We
   say separately why the arrow has no right inverse.
 * We state the example of the even integers for the multiples of any n ≥ 2.
@@ -136,6 +140,7 @@ and scope. The files are in `lean/Arche/Lessons/Category/`.
 | --- | --- |
 | #476 | [IsomorphismRules.lean](../../lean/Arche/Lessons/Category/IsomorphismRules.lean), [ArrowsOnly.lean](../../lean/Arche/Lessons/Category/ArrowsOnly.lean) |
 | #477 | [CancelRules.lean](../../lean/Arche/Lessons/Category/CancelRules.lean) |
+| #466 | [SecondProofs.lean](../../lean/Arche/Lessons/Category/SecondProofs.lean), for the proof that left inverses are epic by duality |
 | #478 | [FormalDuality.lean](../../lean/Arche/Lessons/Category/FormalDuality.lean) for truth, [FormalDerivations.lean](../../lean/Arche/Lessons/Category/FormalDerivations.lean) for proofs |
 | #479 | [FunctionCategories.lean](../../lean/Arche/Lessons/Category/FunctionCategories.lean) |
 

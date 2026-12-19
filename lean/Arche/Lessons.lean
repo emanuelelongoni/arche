@@ -98,6 +98,7 @@ import Arche.Lessons.Category.IntegersFromNumbers
 import Arche.Lessons.Category.NonTrivialNumbers
 import Arche.Lessons.Category.NumbersObjects
 import Arche.Lessons.Category.PeanoNumbers
+import Arche.Lessons.Category.SecondProofs
 import Arche.Lessons.Category.SeparatingTerminal
 import Arche.Lessons.Category.SetQuotients
 import Arche.Lessons.Category.SetsWithAction

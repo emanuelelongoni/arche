@@ -51,7 +51,7 @@ Ticket #504.
 | `S.d70`, `S.d71` | 162 | [Cofork and coequaliser](../atoms/cat-coequalisers/cat.coequalisers.coequaliser.yaml) |
 | `S.n17.5.unique` | 163 | [Unique up to a unique isomorphism](../atoms/cat-coequalisers/cat.coequalisers.unique.yaml) |
 | `S.n17.5.epic` | 163 | [Coequalisers are epic](../atoms/cat-coequalisers/cat.coequalisers.epic.yaml) |
-| `S.n17.6.grp` | 163 | [Coequalisers of groups](../atoms/cat-coequalisers/cat.coequalisers.groups.yaml), with an [example](../atoms/cat-coequalisers/cat.coequalisers.groups-and-sets.yaml) |
+| `S.n17.6.grp` | 163 | [Coequalisers of groups](../atoms/cat-coequalisers/cat.coequalisers.groups.yaml), with an [example](../atoms/cat-coequalisers/cat.coequalisers.groups-and-sets.yaml). By the route of the book, under #466: [a coequaliser of groups is a quotient](../atoms/cat-coequalisers/cat.coequalisers.groups-quotient.yaml) and the [proof](../atoms/cat-coequalisers/cat.coequalisers.groups-quotient.proof.yaml) |
 | `S.n17.6.top` | 163 | [Coequalisers of spaces](../atoms/cat-coequalisers/cat.coequalisers.spaces.yaml), [problem](../atoms/cat-coequalisers/x.cat.coequalisers.spaces.yaml) |
 
 Where we differ from the book:
@@ -61,16 +61,19 @@ Where we differ from the book:
   epic arrows. The book's argument for equalisers uses instead that an
   equaliser factors through itself only by an identity arrow.
 * For groups the book starts from a given coequaliser and says that it is a
-  quotient by a congruence. It does not say that one exists, or which
-  congruence it is. We construct it with the normal closure, and then
-  identify every coequaliser with this one.
+  quotient by a congruence. The proof under #466 does this, and adds a step
+  that the book omits (see below). The book does not say that a coequaliser
+  exists, or which congruence it is. For this we construct one with the normal
+  closure, and then identify every coequaliser with it.
 * The example that compares groups with sets is ours.
 * For spaces the book asks a question and gives no answer.
 
 *Fault in print.* PDF 163, §17.6(b), concludes that Q is a quotient of Y with
 respect to the congruence of a coequaliser q. It cites Theorem 9 (PDF 36), which gives this
 for the image of q only. It also has to be shown that q is
-surjective. Clause 2 for groups does this.
+surjective. Clause 2 for groups does this. Step 2 of the proof under #466 does
+it without a construction: q factors through its image, and the only factor of
+q through itself is the identity.
 
 ## Lean certificates
 
@@ -82,6 +85,7 @@ groups with sets. The files are in `lean/Arche/Lessons/Category/`.
 | --- | --- |
 | #502 | [Equalisers.lean](../../lean/Arche/Lessons/Category/Equalisers.lean), and [ExactKernel.lean](../../lean/Arche/Lessons/Category/ExactKernel.lean) for the kernel question |
 | #504 | [Coequalisers.lean](../../lean/Arche/Lessons/Category/Coequalisers.lean) |
+| #466 | [SecondProofs.lean](../../lean/Arche/Lessons/Category/SecondProofs.lean) |
 
 The declarations use no axioms beyond `propext`, `Classical.choice` and
 `Quot.sound`. They use neither Mathlib's limits nor its quotient topology.

@@ -15,7 +15,7 @@ Ticket #520. Cluster [cat-classifiers](../clusters/cat-classifiers.json).
 | `S.d95`, `S.n24.1.monic-not-source` | 224–226 | [Definition](../atoms/cat-classifiers/cat.classifiers.classifier.yaml), with one set that has two different characteristic functions |
 | `S.t112.1`, `S.t112.2` | 226–227 | [Subobjects and their characteristic arrows](../atoms/cat-classifiers/cat.classifiers.matching.yaml), clauses 1, 2 and 4, with the [proof](../atoms/cat-classifiers/cat.classifiers.matching.proof.yaml) |
 | `S.n24.2.discriminating` | 226 | [Problem](../atoms/cat-classifiers/x.cat.classifiers.larger-subset.yaml) and [solution](../atoms/cat-classifiers/x.cat.classifiers.larger-subset.solution.yaml). For every category, clause 1 of the theorem in the line above |
-| `S.t116.1`, `S.t116.2` | 233–234, 236 | [Uniqueness](../atoms/cat-classifiers/cat.classifiers.unique.yaml), clauses 1 and 2, with a [proof by pasting](../atoms/cat-classifiers/cat.classifiers.unique.proof.yaml) and a [proof from terminal objects](../atoms/cat-classifiers/cat.classifiers.unique.proof-terminal.yaml) |
+| `S.t116.1`, `S.t116.2` | 233–234, 236 | [Uniqueness](../atoms/cat-classifiers/cat.classifiers.unique.yaml), clauses 1 and 2, with a [proof by pasting](../atoms/cat-classifiers/cat.classifiers.unique.proof.yaml) and a [proof from terminal objects](../atoms/cat-classifiers/cat.classifiers.unique.proof-terminal.yaml). For `S.t116.2` also [carrying *true* along an isomorphism](../atoms/cat-classifiers/cat.classifiers.transport.yaml) and its [proof by pasting](../atoms/cat-classifiers/cat.classifiers.transport.proof.yaml), #466 |
 | `S.n24.5.choice-of-true` | 233 | [Uniqueness](../atoms/cat-classifiers/cat.classifiers.unique.yaml), clause 3, with sets as example. For graphs, clause 5 of [their classifier](../atoms/cat-classifiers/cat.classifiers.graphs.yaml) |
 | `S.t117` | 234–235 | [The source of a generic monic](../atoms/cat-classifiers/cat.classifiers.terminal-source.yaml) and the [proof](../atoms/cat-classifiers/cat.classifiers.terminal-source.proof.yaml) |
 | `S.d98`, `S.t119` | 235–236 | [The category of monic arrows](../atoms/cat-classifiers/cat.classifiers.monic-category.yaml) and [a classifier is a terminal object](../atoms/cat-classifiers/cat.classifiers.terminal-monic.yaml), with the [proof](../atoms/cat-classifiers/cat.classifiers.terminal-monic.proof.yaml) |
@@ -36,8 +36,9 @@ Where we differ from the book:
 * Two classifiers may have different terminal objects. We show that only one
   isomorphism respects the arrows *true*. From this we read off which points of
   a given object can serve as true.
-* For the second part of Theorem 116 the book pastes squares. We cancel the
-  isomorphism in the lemma above.
+* For the second part of Theorem 116 the book pastes squares. The proof under
+  #466 does the same. In the proof of uniqueness we cancel the isomorphism in
+  the lemma above.
 * The category of monic arrows needs no pullbacks beyond the squares that are
   its arrows. So we drop the hypothesis that all pullbacks exist.
 
@@ -160,6 +161,7 @@ its declaration and scope. The files are in `lean/Arche/Lessons/Category/`.
 | Ticket | Files |
 | --- | --- |
 | #520 | [Classifiers.lean](../../lean/Arche/Lessons/Category/Classifiers.lean) |
+| #466 | [SecondProofs.lean](../../lean/Arche/Lessons/Category/SecondProofs.lean) |
 | #521 | [TruthValues.lean](../../lean/Arche/Lessons/Category/TruthValues.lean) |
 | #522 | [ClassifierExamples.lean](../../lean/Arche/Lessons/Category/ClassifierExamples.lean) |
 | #523 | [NoClassifier.lean](../../lean/Arche/Lessons/Category/NoClassifier.lean) |

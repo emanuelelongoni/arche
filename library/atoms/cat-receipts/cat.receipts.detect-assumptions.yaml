@@ -3,7 +3,7 @@ kind: explanation
 cluster: cat-receipts
 status: draft
 body: |-
-  Smith lists ten axioms for sets and functions, presented as the objects and arrows of a category. Axiom (1) is the category laws, (2) gives a terminal object $1$, and (3) says that arrows which agree on all global elements are equal. The others give an object without global elements (4), binary products (5), exponentials (6), pullbacks along global elements (7), a subobject classifier (8), a natural numbers object (9) and, as an option, a section for every epic arrow (10). The last is the choice principle. The first nine describe a well-pointed topos with a natural numbers object, and ETCS is this theory together with (10).
+  Smith lists ten axioms for sets and functions, presented as the objects and arrows of a category. Axiom (1) is the category laws, (2) gives a terminal object $1$, and (3) says that arrows which agree on all global elements are equal. The others give an object without global elements (4), binary products (5), exponentials (6), pullbacks along global elements (7), a subobject classifier (8), a natural numbers object (9) and, as an option, a section for every epic arrow (10). The last is the choice principle. In Smith's account, the first nine describe a well-pointed topos with a natural numbers object, which he calls a classical arena, and ETCS is the theory of a classical arena with choice.
 
   *What is used.* By cat.receipts.detect, axiom (3) says exactly that $1$ is a separator. To pass from agreement on global elements to equality one needs this property of $1$ and nothing else on the list. The proof forms the composites $f \circ x$ and $g \circ x$ and uses the separator property once. No product, exponential, pullback, classifier, natural numbers object or section occurs in it.
 
@@ -19,11 +19,18 @@ references:
 - S.p104-107.topos
 - S.p104-107.axioms
 - S.p104-107.optional
+- S.p104-107.etcs
 - arche.receipts.detect
 requires:
 - atom: cat.receipts.detect.proof
   capability: read
   reason: The account follows what each step of that proof uses.
+- atom: cat.receipts.arena
+  capability: read
+  reason: It names the structure described by the first nine axioms.
+- atom: cat.receipts.etcs
+  capability: read
+  reason: It records Smith's description of ETCS as an arena with choice.
 - atom: cat.receipts.degenerate
   capability: read
   reason: Compare the clause of non-degeneracy with the condition on arrows.
@@ -36,6 +43,13 @@ requires:
 - atom: cat.receipts.split.witness
   capability: read
   reason: It has a separating terminal object and an epic arrow without a section.
+lean:
+  path: lean/Arche/Lessons/Category/SeparatingTerminal.lean
+  declaration: Arche.Lessons.Category.SeparatingTerminal.degenerate_detects
+  scope: The paragraph on non-degeneracy only. In a degenerate category parallel arrows are equal,
+    every object is a separator, and agreement after the arrows out of any object implies equality.
+    The statements on what is used, and on independence, are certified in cat.receipts.detect.proof
+    and the two witnesses.
 relations:
 - relation: illuminates
   target: cat.receipts.arena

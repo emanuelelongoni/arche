@@ -10,7 +10,7 @@ body: |-
   *Step 1: work in one coordinate at a time.* Two arrows are equal exactly when both coordinates are equal, and composites are coordinatewise. So an equation between arrows holds exactly when it holds in both coordinates. If in each coordinate exactly one function satisfies some given equations, then the pair of these two functions is the only arrow that satisfies them in $\mathbf{Set}^2$.
 
   *Step 2: the constructions.* Each of the following is the corresponding construction on sets in each coordinate, so step 1 applies.
-  - The object $1 = (\lbrace \star \rbrace, \lbrace \star \rbrace)$ is terminal. A global element of $X$ therefore consists of a member of $X_0$ and a member of $X_1$. The object $(\varnothing, \varnothing)$ has none.
+  - The object $1 = (\lbrace \star \rbrace, \lbrace \star \rbrace)$ is terminal, because there is exactly one function from a set to $\lbrace \star \rbrace$. A global element of $X$ therefore consists of a member of $X_0$ and a member of $X_1$. The object $(\varnothing, \varnothing)$ has none.
   - $X \times Y = (X_0 \times Y_0, X_1 \times Y_1)$, with the two projections in each coordinate. The only function with prescribed components $a$ and $b$ is $t \mapsto (a(t), b(t))$.
   - $Z^Y$ is the pair of function sets $Z_i^{Y_i}$, with evaluation in each coordinate. The arrow $g \times \mathrm{id}_Y$ is $g_i \times \mathrm{id}$ in coordinate $i$, and there exactly one $g_i$ works.
   - The pullback of $f : X \to Z$ and $g : Y \to Z$ has coordinates $\lbrace (x, y) : f_i(x) = g_i(y) \rbrace$. If $f_i \circ a = g_i \circ b$, then $t \mapsto (a(t), b(t))$ is the only function into this set with components $a$ and $b$.
@@ -38,9 +38,9 @@ references:
 - arche.receipts.rest
 refutes: cat.receipts.rest.claim
 requires:
-- atom: cat.products.singleton
+- atom: cat.products.arrows
   capability: apply
-  reason: A singleton is terminal among sets, which gives the terminal object in step 2 and the forced coordinate in step 3.
+  reason: Pairs of functions are composed and compared one coordinate at a time.
 - atom: cat.exponentials.set
   capability: apply
   reason: Exactly one family of functions corresponds to a function on pairs, in each coordinate.
@@ -62,6 +62,16 @@ requires:
 - atom: cat.receipts.separator
   capability: apply
   reason: Step 6 gives distinct arrows that no global element tells apart.
+lean:
+  path: lean/Arche/Lessons/Category/SeparatingTerminal.lean
+  declaration: Arche.Lessons.Category.SeparatingTerminal.rest_fails
+  scope: Pairs of types in any universe u, with every item of the claim as a field of the structure
+    Rest, and the two distinct arrows out of an object without global elements. The lemmas
+    coordinates and unique_pair are step 1. The lemmas pairs_terminal, global, pairs_void,
+    pairs_product, pairs_curry, pairs_pull and pairs_iterate are step 2, mono_coordinates and
+    epi_coordinates step 3, pull_coordinates and pairs_classify step 4, pairs_section step 5 and
+    fails step 6. The theorem rest_claim_false negates the claim for categories with objects in
+    universe u + 1 and arrows in universe u.
 steps:
 - id: coordinates
   output: Equations and unique solutions in pairs of sets can be handled in each coordinate separately.

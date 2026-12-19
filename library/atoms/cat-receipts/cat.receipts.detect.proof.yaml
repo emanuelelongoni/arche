@@ -23,6 +23,13 @@ requires:
   capability: apply
   reason: Step 1 takes a distinguishing arrow from the definition, and step 2 produces one.
 proves: cat.receipts.detect
+lean:
+  path: lean/Arche/Lessons/Category/SeparatingTerminal.lean
+  declaration: Arche.Lessons.Category.SeparatingTerminal.detect
+  scope: The equivalence and the case of an object without global elements, in any category with a
+    given terminal object. The lemmas equal, separate and empty are steps 1, 2 and 3. They are
+    stated for an arbitrary object S, which certifies the closing paragraph. The hypothesis that the
+    object is terminal is listed in detect and not used.
 steps:
 - id: equal
   output: If 1 is a separator, two arrows that agree on all global elements cannot differ.

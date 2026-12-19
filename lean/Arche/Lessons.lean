@@ -33,6 +33,7 @@ import Arche.Lessons.Category.Recursion
 import Arche.Lessons.Category.Retractions
 import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Category.ArrowLaws
+import Arche.Lessons.Category.SeparatingTerminal
 import Arche.Lessons.Category.SetQuotients
 import Arche.Lessons.Category.SlipSquare
 import Arche.Lessons.Category.SubobjectMeets

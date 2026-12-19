@@ -36,7 +36,17 @@ requires:
 - atom: cat.cancel.section
   capability: apply
   reason: A section of f would be an arrow from S to D.
+- atom: cat.receipts.detect
+  capability: apply
+  reason: The closing paragraph applies its last part to D, which has no global element.
 object: cat.cancel.order
+lean:
+  path: lean/Arche/Lessons/Category/SeparatingTerminal.lean
+  declaration: Arche.Lessons.Category.SeparatingTerminal.split_fails
+  scope: The order on Bool with false for D and true for S, read as a category. Its clauses follow
+    steps 1 to 3 in order, and the last one is the closing paragraph, obtained from detect. The
+    theorem split_claim_false negates the claim for categories whose objects and arrows lie in the
+    lowest universe.
 steps:
 - id: hypotheses
   output: S is a terminal separator in a category that is not degenerate.

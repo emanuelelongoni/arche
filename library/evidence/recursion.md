@@ -74,7 +74,7 @@ Neither argument is a prerequisite. No group records have changed.
 
 ## Follow the proofs
 
-All new Lean names below are in `Arche.Recursion`. Set uses functions
+The Lean names below are in `Arche.Recursion` unless written in full. Set uses functions
 and pairs, with independent universes for the ticket and state types.
 The general proof uses Mathlib categories with independent object and
 morphism universes. Lean writes f ≫ g for g ∘ f.
@@ -82,7 +82,8 @@ morphism universes. Lean writes f ≫ g for g ∘ f.
 | Draft and argument | Public declaration and steps |
 | --- | --- |
 | [Dial witness](../atoms/cat-recursion/cat.recursion.dial.witness.yaml) and [paint](../atoms/cat-recursion/cat.recursion.paint.solution.yaml) | `dial` checks the three edges of `next` on `Stop`. In `spare`, propagate false and compare all three stops. In `clash`, true at Oak and false at Ash force true at Ivy. Apply the universal demand at Bool, false, Bool.not. Already the small target universe suffices to refute it. |
-| [Iterator](../atoms/cat-recursion/cat.recursion.iterator.proof.yaml) | `iterator` constructs v by Nat.rec. Compare an arbitrary rival at zero and apply k to the induction hypothesis. Use function extensionality. This gives the Set interpretation of Definition 102 with ordinary ℕ. |
+| [Iterator](../atoms/cat-recursion/cat.recursion.iterator.proof.yaml) | `iterator` constructs v by Nat.rec. Compare an arbitrary rival at zero and apply k to the induction hypothesis. Use function extensionality. This gives the Set interpretation of Definition 102 with ordinary ℕ. The same statement with both arrow equations is `Arche.Lessons.Category.NaturalNumbersObject.ordinary`. |
+| [Coded numbers](../atoms/cat-recursion/x.cat.recursion.set-coding.solution.yaml) | `Arche.Lessons.Category.NaturalNumbersObject.coded_naturals` is the conclusion, with the step table in the atom’s scope. `read` turns the triangle and square into equations at elements, `index` inverts the list of codes and `recursion` composes it with the iterator. |
 | [Rows](../atoms/cat-recursion/cat.recursion.rows.proof.yaml) | `rows` applies `iterator` at g and H. Use `Arche.Evaluation.logbook` on w to read the swapped chart. Turn b into t, prove the initial and next rows by equality at every ticket, then evaluate the forced equality. The importer also tests empty sets. |
 | [Addition](../atoms/cat-recursion/cat.recursion.addition.proof.yaml) and [ticket](../atoms/cat-recursion/cat.recursion.ticket.solution.yaml) | `rows` covers the general part. `addition` takes id and Nat.succ, then for any solution uses induction on the second argument with Nat.add_succ. The calculation applies advance twice to the initial value at 4. |
 | [Numeral exercise](../atoms/cat-recursion/cat.recursion.check.solution.yaml) | `num` iterates the actual arrow s from z. `numeralPoint` factors the zero pair through the entrance by terminality, and the next pair through the advance by projection equations. The triangle and square yield the induction. Neither initiality nor an exponential is in its type. |
@@ -111,8 +112,12 @@ ticket are Archē contributions. All three surveys remain open under
 * [S.p242-245](../sources/S.p242-245.nno.json), printed 224–227.
   Use Definitions 100–102 for the two equations. Preserve
   `M023/S.p242-245/sequence/maps` for the opening infinity question,
-  Lawvere attribution, the category laws and corollary (C), repetition,
-  stray elements and the requested proof for the explicit set coding.
+  Lawvere attribution, the category laws and corollary (C), repetition
+  and stray elements. The requested proof for the explicit set coding is
+  [this problem](../atoms/cat-recursion/x.cat.recursion.set-coding.yaml)
+  with its [solution](../atoms/cat-recursion/x.cat.recursion.set-coding.solution.yaml)
+  (#358), certified in
+  [NaturalNumbersObject.lean](../../lean/Arche/Lessons/Category/NaturalNumbersObject.lean).
   Also keep Theorem 123, the trivial example, Definition 103,
   Theorem 124 with M022’s negation and non-degeneracy, Definition 104,
   the FinSet question and the start of Theorems 125–126 through 247.

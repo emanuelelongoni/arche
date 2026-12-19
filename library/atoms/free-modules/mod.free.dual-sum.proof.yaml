@@ -1,0 +1,79 @@
+id: mod.free.dual-sum.proof
+kind: proof
+cluster: free-modules
+status: draft
+proves: mod.free.dual-sum
+body: |-
+  *Idea.* An element of the direct sum is a finite sum of elements of the summands. So a functional is known once it is known on each summand, and any choice of functionals on the summands can be added up without asking whether a sum converges.
+
+  Write $D = \bigoplus_i M_i$.
+
+  *Step 1: restriction is linear.* Let $f \in D^\vee$. Each $\iota_i$ is linear, so $f \circ \iota_i \in M_i^\vee$. The operations on both sides are pointwise, hence $(rf + sf') \circ \iota_i = r\,(f \circ \iota_i) + s\,(f' \circ \iota_i)$ for every $i$. So $\Phi$ is linear.
+
+  *Step 2: the candidate inverse is defined.* Let $g \in \prod_i M_i^\vee$ and $m \in D$. If $m_i = 0$, then $g_i(m_i) = 0$, because $g_i$ is linear. So at most the finitely many indices with $m_i \ne 0$ contribute to $\sum_i g_i(m_i)$, whatever the $g_i$ are. Call this value $\Psi(g)(m)$.
+
+  *Step 3: $\Psi(g)$ is linear.* Let $m, m' \in D$, and let $F \subseteq I$ be a finite set that contains every index at which $m$ or $m'$ is nonzero. Outside $F$ the entries of $rm + sm'$ are $0$ too, so all three values are sums over $F$, and
+  $$\sum_{i \in F} g_i(r m_i + s m'_i) = r \sum_{i \in F} g_i(m_i) + s \sum_{i \in F} g_i(m'_i) .$$
+  Thus $\Psi(g) \in D^\vee$.
+
+  *Step 4: $\Phi \circ \Psi$ is the identity.* Let $a \in M_j$. The entry of $\iota_j(a)$ at $i \ne j$ is $0$ and contributes $g_i(0) = 0$. The entry at $j$ is $a$. So $\Psi(g)(\iota_j(a)) = g_j(a)$, that is, $\Psi(g) \circ \iota_j = g_j$ for every $j$.
+
+  *Step 5: $\Psi \circ \Phi$ is the identity.* This is the decisive step. Let $f \in D^\vee$ and $m \in D$, and let $F$ be the finite set of indices with $m_i \ne 0$. Compare entries: $m = \sum_{i \in F} \iota_i(m_i)$. A linear map can be taken through a finite sum, so
+  $$f(m) = \sum_{i \in F} f(\iota_i(m_i)) = \sum_{i \in F} (f \circ \iota_i)(m_i) = \Psi(\Phi(f))(m) .$$
+
+  By steps 1, 4 and 5 the linear map $\Phi$ has the two-sided inverse $\Psi$, so it is an isomorphism.
+
+  *Step 6: no summands.* If $I$ is empty, $D$ contains only the empty family, which is its $0$. A functional sends $0$ to $0$, so $D^\vee$ has one element. The product over the empty set also has one element, the empty family. $\blacksquare$
+
+  *Where the hypotheses enter.* Finite support of $m$ is used in step 2 to define the sum and in step 5 to write $m$ as a finite sum. Nothing is required of the support of $g$, and this is why the right-hand side is a product. Commutativity of $R$ enters only through the module structure on the duals.
+
+  *The printed argument.* Aluffi deduces the isomorphism from the adjunction of $\operatorname{Hom}$ with itself: a right adjoint preserves limits, and a direct sum becomes a limit in the opposite category. That route does not display the inverse. Exercise VIII.5.7 asks for it in the free case.
+source:
+  path: library/sources/A.p559-562.dual-sum.json
+  part: dual-sum.proof
+references:
+- A.p559-562.dual-sum
+- A.xVIII.5.7
+requires:
+- atom: mod.free.dual-module
+  capability: apply
+  reason: Compare functionals value by value, and use the pointwise operations in step 1.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Take linear maps through finite sums and scalar multiples, and use that they send 0 to 0.
+steps:
+- id: restrict
+  output: The map Φ, f ↦ (f ∘ ι_i), is linear from the dual of D to the product of the duals.
+- id: finite
+  output: For every family g and every m in D only finitely many g_i(m_i) are nonzero, so Ψ(g)(m) is defined.
+- id: linear
+  output: Ψ(g) is a functional on D.
+  after:
+  - finite
+- id: there
+  output: Ψ(g) ∘ ι_j = g_j for every j, so Φ ∘ Ψ is the identity.
+  after:
+  - restrict
+  - linear
+- id: back
+  output: Every m in D is the finite sum of the ι_i(m_i), so f(m) = Ψ(Φ(f))(m) and Ψ ∘ Φ is the identity.
+  after:
+  - restrict
+  - linear
+- id: empty
+  output: If I is empty, the dual of D and the product each have one element.
+relations:
+- relation: same-idea-as
+  target: grp.products.coproduct-of-abelian-groups.proof-finite-sums-of-images
+  reason: Both define the map out of the direct sum by the finite sum of the images. That proof cites a theorem on
+    commuting images for existence and uniqueness. This one writes both composites out.
+lean:
+  path: lean/Arche/Lessons/Modules/DualSum.lean
+  declaration: Arche.Lessons.Modules.DualSum.dualSum
+  scope: >-
+    The full statement, for every commutative ring, every index set and every family of modules, with
+    independent universes. The direct sum is DirectSum of Mathlib. The definition restrict is step 1. Step 2 is
+    finite_terms with pad, and step 3 is the law inside glue, on the union of two supports. Step 4 is
+    restrict_glue, where off gives the zero entries. Step 5 is expand followed by glue_restrict. The
+    isomorphism equiv is assembled from restrict, glue and the two composites. Step 6 is the last clause of
+    dualSum.

@@ -1,0 +1,80 @@
+id: mod.free.dual.proof
+kind: proof
+cluster: free-modules
+status: draft
+proves: mod.free.dual
+body: |-
+  *Idea.* A module with a basis indexed by $I$ is a direct sum of copies of $R$, one for each index. The dual of the sum is the product of the duals, and a functional on $R$ is known from its value at $1$.
+
+  *Step 1: replace $M$ by a direct sum.* Let $R^{(I)}$ be the direct sum of the modules $M_i = R$. Its elements are the coefficient families. Taking coordinates, $\kappa(x) = (x_i)_{i \in I}$, and forming combinations, $S(c) = \sum_i c_i b_i$, are inverse linear maps between $M$ and $R^{(I)}$, and $S(\iota_i(1)) = b_i$. Hence $f \mapsto f \circ S$ is an isomorphism $M^\vee \to (R^{(I)})^\vee$ with inverse $h \mapsto h \circ \kappa$.
+
+  *Step 2: the dual of $R$ is $R$.* The map $R^\vee \to R$, $h \mapsto h(1)$, is linear. Its inverse sends $a \in R$ to the functional $r \mapsto ra$. Indeed $1a = a$, and $r\,h(1) = h(r1) = h(r)$ for $h \in R^\vee$.
+
+  *Step 3: compose.* The theorem on the dual of a direct sum joins the two steps:
+  $$M^\vee \to (R^{(I)})^\vee \to \prod_{i \in I} R^\vee \to R^I, \qquad f \mapsto f \circ S \mapsto (f \circ S \circ \iota_i)_i \mapsto \bigl(f(S(\iota_i(1)))\bigr)_i = \bigl(f(b_i)\bigr)_i .$$
+  This is $E$. Read backwards, the inverses send $u$ first to the functionals $r \mapsto r u_i$, then to $c \mapsto \sum_i c_i u_i$, and then to $x \mapsto \sum_i x_i u_i$. This is $P(u)$, and part 1 is proved.
+
+  *Step 4: combinations of coordinate functionals.* Since $b_i$ has the coordinate $1$ at $i$ and $0$ elsewhere, $E(\check b_i)$ is the function $\delta^i$ with value $1$ at $i$ and $0$ elsewhere. Let $c$ be a coefficient family. The combination $\sum_i c_i \check b_i$ is a finite sum, and $E$ is linear, so
+  $$E\Bigl(\sum_i c_i\, \check b_i\Bigr) = \sum_i c_i\, \delta^i = c .$$
+  This is the decisive step. If the combination is $0$, then $c = 0$, so the family is independent. If $f = \sum_i c_i \check b_i$, then $f(b_i) = c_i$ for every $i$, so only finitely many $f(b_i)$ are nonzero. Conversely, if only finitely many $f(b_i)$ are nonzero, then $c = E(f)$ is a coefficient family, and $E$ takes the same value at $f$ and at $\sum_i c_i \check b_i$. Since $E$ is injective, $f = \sum_i f(b_i)\, \check b_i$.
+
+  *Step 5: a finite basis.* If $I$ is finite, every function on $I$ has finite support. By part 2 the $\check b_i$ then generate $M^\vee$, and they are independent, so they form a basis. The maps $J$ and $K$ are linear, because the coordinates of $x$ and the values of $f$ depend linearly on $x$ and $f$. The coordinates of $b_i$ give $J(b_i) = \check b_i$. By step 4, $J(x)(b_i) = x_i$, so $K(J(x)) = \sum_i x_i b_i = x$. The coordinates of $K(f)$ are the $f(b_i)$, so $J(K(f)) = \sum_i f(b_i)\, \check b_i = f$ by part 2. $\blacksquare$
+
+  *Where the hypotheses enter.* The basis supplies the coordinates in step 1. Finiteness of $I$ is used only in step 5, to turn an arbitrary function on $I$ into a coefficient family. If $I$ is empty, then $M$, $M^\vee$ and $R^I$ each have one element, and all three parts hold.
+source:
+  path: library/sources/A.p559-562.dual-sum.json
+  part: dual.proof
+references:
+- A.p559-562.dual-free.proof
+- A.p559-562.dual-basis
+- A.xVIII.5.7
+- arche.dual.sum-of-entries
+requires:
+- atom: mod.free.dual-sum
+  capability: apply
+  reason: Identify the dual of the direct sum of copies of R with the product of their duals in step 3, in both
+    directions.
+- atom: mod.free.coordinates
+  capability: apply
+  reason: Coordinates and combinations are linear and undo each other, and the coordinates of a basis element are its
+    unit family.
+- atom: mod.free.basis
+  capability: apply
+  reason: Conclude in step 5 that an independent family that generates is a basis.
+- atom: mod.free.dual-module
+  capability: apply
+  reason: Evaluation at an element is linear in the functional, because the operations are pointwise.
+- atom: mod.balance.linear
+  capability: apply
+  reason: Use h(r1) = rh(1) in step 2 and take E through a finite combination in step 4.
+steps:
+- id: transport
+  output: Composition with S and with the coordinate map identifies the dual of M with the dual of the direct sum of
+    copies of R.
+- id: one
+  output: Evaluation at 1 is an isomorphism from the dual of R to R, with inverse a ↦ (r ↦ ra).
+- id: compose
+  output: E is an isomorphism with inverse P.
+  after:
+  - transport
+  - one
+- id: combinations
+  output: E sends the combination of the coordinate functionals with coefficients c to c, so they are independent and
+    reach exactly the functionals with finitely many nonzero values on the basis.
+  after:
+  - compose
+- id: finite
+  output: For finite I the coordinate functionals form a basis, and J and K are inverse isomorphisms.
+  after:
+  - combinations
+lean:
+  path: lean/Arche/Lessons/Modules/DualSum.lean
+  declaration: Arche.Lessons.Modules.DualSum.freeDual
+  scope: >-
+    The full statement, for every commutative ring and every module with a basis on any index set, with
+    independent universes. The bases and coordinates are those of FreeCoordinates. Step 1 is kappa, S_unit and
+    transport, where the inverse of kappa is the map S and coefficient families are re-encoded as elements of a
+    direct sum. Step 2 is atOne. Step 3 is evaluate, the composite with the isomorphism of dualSum, with
+    evaluate_apply and evaluate_symm_apply. Step 4 is evaluate_coordinate, evaluate_combination, entries,
+    independent, recover and criterion. Step 5 is dual_basis, J, K, K_J and J_K. The empty index set is the
+    last clause.

@@ -1,0 +1,36 @@
+id: fld.unity.separable-iff
+kind: statement
+cluster: roots-of-unity
+status: draft
+body: |-
+  Let $F$ be a field, let $n \ge 1$ be an integer and let $f = X^n - 1$ in $F[X]$, with formal derivative $f'$. The following are equivalent.
+
+  1. $n \ne 0$ in $F$. In other words, the characteristic of $F$ is $0$ or a prime that does not divide $n$.
+  2. $f$ and $f'$ are relatively prime, that is, $Af + Bf' = 1$ for some $A, B \in F[X]$.
+  3. No extension $K$ of $F$ contains a multiple root of $f$, that is, an element $a$ for which $(X - a)^2$ divides $f$ in $K[X]$.
+  4. $f$ is separable, that is, its roots in a splitting field are simple.
+
+  The exponent $n = 0$ is left out because $X^0 - 1$ is the zero polynomial.
+source:
+  path: library/sources/F.x6.3.json
+  part: criterion
+references:
+- F.x6.3.unity
+- F.x6.3.derivative-test
+- arche.unity.criterion
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: The integer n is read in F as a sum of n copies of 1, which can be 0.
+- atom: ring.content.polynomials
+  capability: read
+  reason: The conditions concern divisibility and identities between formal polynomials.
+- atom: fld.tower.extension
+  capability: read
+  reason: Condition 3 ranges over all fields containing F.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Read the definitions of a splitting field and of a separable polynomial in condition 4.
+annotations:
+  quoted:
+  - 'The characteristic of a field is 0 or a prime, and n = 0 in F exactly when the characteristic divides n. See CharP.char_is_prime_or_zero and CharP.cast_eq_zero_iff.'

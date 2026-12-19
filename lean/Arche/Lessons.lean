@@ -129,6 +129,7 @@ import Arche.Lessons.Involution
 import Arche.Lessons.Labels
 import Arche.Lessons.TowerBasis
 import Arche.Lessons.RootChoices
+import Arche.Lessons.RootsOfUnity
 import Arche.Lessons.CubeRoutes
 import Arche.Lessons.Indets
 import Arche.Lessons.Fixing

@@ -38,3 +38,30 @@ Where our argument differs from the book:
   The book pastes the diagram again. We take Theorem 53 with two identities.
 * The book announces the product functor for a later chapter. We prove it here,
   from the two laws in Theorems 56 and 57.
+
+## Internal groups in groups and among manifolds
+
+Ticket #501. Cluster [cat-internal](../clusters/cat-internal.json), with one
+general fact in [top-interchange](../clusters/top-interchange.json).
+
+| Unit | PDF | Atoms |
+|---|---|---|
+| `S.t61.2` | 146 | [Manifolds and their products](../atoms/cat-internal/cat.internal.manifolds.yaml), [Lie groups](../atoms/cat-internal/cat.internal.lie-group.yaml), [the internal groups in Man](../atoms/cat-internal/cat.internal.smooth.yaml) and the [proof](../atoms/cat-internal/cat.internal.smooth.proof.yaml) |
+| `S.t62` | 147–148 | [Internal groups in Grp](../atoms/cat-internal/cat.internal.groups-in-groups.yaml) and the [proof](../atoms/cat-internal/cat.internal.groups-in-groups.proof.yaml) |
+| `S.n15.3.units-agree` | 147 | [Interchange forces equal units](../atoms/top-interchange/top.interchange.units-agree.yaml) and the [proof](../atoms/top-interchange/top.interchange.units-agree.proof.yaml) |
+| `S.n15.3.what-are-they` | 146 | The [problem](../atoms/cat-internal/x.cat.internal.groups-in-groups.yaml), part (a), and its [solution](../atoms/cat-internal/x.cat.internal.groups-in-groups.solution.yaml) |
+| `S.n15.3.not-an-object` | 146–148 | [The internal group as a tuple](../atoms/cat-internal/cat.internal.tuple.yaml), and parts (b) and (c) of the problem, which set the question in note 2 on PDF 148 |
+| `S.n15.3.not-every-group` | 148 | [The claim that every group is internal](../atoms/cat-internal/cat.internal.every-group-is-internal.yaml) and the [witness](../atoms/cat-internal/cat.internal.every-group-is-internal.witness.yaml) |
+| `S.n15.4.homomorphisms` | 148 | [Homomorphisms of internal groups](../atoms/cat-internal/cat.internal.homomorphism.yaml), the [comparison in sets](../atoms/cat-internal/cat.internal.homomorphism-in-sets.yaml) and its [proof](../atoms/cat-internal/cat.internal.homomorphism-in-sets.proof.yaml) |
+
+Where our argument differs from the book:
+
+* The proof of Theorem 62 follows the book. We add the converse, that every
+  abelian group is an internal group, so that the question on PDF 146 has a
+  complete answer. Note 1 on PDF 147 leaves open how the two units are related.
+  We point out that they agree at once, because e is a homomorphism too.
+* For manifolds the book gives no details. We quote the facts about product
+  manifolds and state the conventions. The sources are the pinned Mathlib and
+  the pages named in the atoms.
+* For homomorphisms between groups in sets we also prove that the first square
+  implies the other two.

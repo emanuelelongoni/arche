@@ -89,21 +89,15 @@ checked against the supplied copy. The public route is self-contained.
   locally and extends the point argument to any finite-product category.
   The printed Top implication has no detailed proof there. The proof,
   converse and integer return here are Archē’s.
-* **Next independent task** `M018/S.p143-146/interchange/two-units`.
-  Begin at §15.3(a) on 146, continue through Theorem 62 on 147–148.
-  Distinguish the ambient group law from the internal one, derive
-  interchange from the homomorphism, then compare both units and operations
-  and prove commutativity. Preserve note 1 and both questions in note 2,
-  including the tuple interpretation. Use the actual product in groups.
-  The [earlier group route](../study/one-probe.html) and this definition
-  are available. No Man prerequisite.
-* **Other open demands** `M018/S.p143-146/man/smooth` for Theorem 61(2),
-  its manifold assumptions and smooth maps, and
-  `M018/S.p147-148/hom/three-diagrams` for §15.4, the three preservation
-  tests in Set and the comments on quotients, other structures and categories
-  of internal groups. The latter block has no claimed coverage in this map.
-  Both passage surveys remain open, including the coding convention,
-  cross-references, qualifications, motivations and concluding discussion.
+* **Closed later, under ticket #501.** `M018/S.p143-146/interchange/two-units`
+  (Theorem 62 with notes 1 and 2), `M018/S.p143-146/man/smooth`
+  (Theorem 61(2)) and the three squares of
+  `M018/S.p147-148/hom/three-diagrams` (§15.4). The atoms are listed in
+  [Products in Smith](smith-products.md).
+* **Still open.** The comments of §15.4 on quotients, on other structures and
+  on categories of internal groups. Both passage surveys also remain open,
+  including cross-references, qualifications, motivations and concluding
+  discussion.
 
 ## Reproduce
 

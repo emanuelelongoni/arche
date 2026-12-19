@@ -1,0 +1,29 @@
+id: x.cat.internal.groups-in-groups
+kind: problem
+cluster: cat-internal
+status: draft
+body: |-
+  The definition of an internal group makes sense in every category with binary products and a terminal object. Take the category Grp of groups and homomorphisms.
+
+  (a) Which groups $G$ carry the structure $(m, e, i)$ of an internal group in Grp, and how many such structures does one group carry?
+
+  (b) Suppose that a group is coded as a triple: set, operation, identity. Is an internal group in Grp, coded as a tuple, one of the objects of Grp?
+
+  (c) In (a) you find a close connection between the structure of the internal group and that of the group $G$ it is built on. Does this mean that an internal group contains itself?
+source:
+  path: library/evidence/smith-products.md
+references: []
+requires:
+- atom: cat.internal.group
+  capability: read
+  reason: "Part (a) asks for this structure with homomorphisms as arrows."
+- atom: grp.products.direct-product
+  capability: read
+  reason: "The source of m is the direct product of G with itself."
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: "The arrows of Grp are homomorphisms."
+task:
+  hints:
+  - "In (a), write m(x, y) as x ⋆ y and apply m to a product of two pairs."
+  - "You now have two operations on one set. Compare their units first."

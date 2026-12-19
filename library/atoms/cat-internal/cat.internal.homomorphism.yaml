@@ -1,0 +1,26 @@
+id: cat.internal.homomorphism
+kind: definition
+cluster: cat-internal
+status: draft
+body: |-
+  Let $(G, m, e, i)$ and $(G', m', e', i')$ be internal groups in a category with chosen binary products and terminal object. A *homomorphism of internal groups* from the first to the second is an arrow $h : G \to G'$ such that
+
+  $$h \circ m = m' \circ (h \times h), \qquad h \circ e = e', \qquad h \circ i = i' \circ h .$$
+
+  So $h$ commutes with multiplication, with the unit and with inversion. Here $h \times h : G \times G \to G' \times G'$ is the componentwise arrow.
+
+  The identity arrow $\mathrm{id}_G$ is a homomorphism from an internal group to itself: the first equation holds because $\mathrm{id}_G \times \mathrm{id}_G = \mathrm{id}_{G \times G}$, and the other two are identity laws. For the category of sets see [[cat.internal.homomorphism-in-sets]].
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.internal.homomorphism-in-sets
+requires:
+- atom: cat.internal.group
+  capability: read
+  reason: "Both objects carry the three arrows of an internal group."
+- atom: cat.pairing.times
+  capability: read
+  reason: "The first square compares multiplication before and after h × h."
+- atom: cat.pairing.interchange
+  capability: apply
+  reason: "The componentwise product of identities is an identity, for the example."

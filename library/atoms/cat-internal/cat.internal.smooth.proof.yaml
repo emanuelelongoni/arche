@@ -1,0 +1,41 @@
+id: cat.internal.smooth.proof
+kind: proof
+cluster: cat-internal
+status: draft
+body: |-
+  *Idea.* The five equations are equations between functions, and they do not mention charts. So the equations give the group laws, and being arrows of Man gives smoothness.
+
+  *Step 1: from an internal group to a Lie group.* Suppose $m$, $e$ and $i$ are smooth and satisfy the five equations. Products and the terminal object of Man have the same underlying functions as in sets. So the equations hold in the category of sets, and by [[cat.internal.set]] they say that $m$, $e(\ast)$ and $i$ are the operations of a group. Multiplication and inversion are smooth because they are arrows of Man. This is a Lie group.
+
+  *Step 2: from a Lie group to an internal group.* Suppose $G$ is a Lie group with these operations. Then $m$ and $i$ are smooth by definition, and $e$ is smooth because it is constant. Every other map in the five equations is a projection, the map to the point, or is built from these and from $m$, $e$, $i$ by composing and pairing. All of them are smooth by [[cat.internal.manifolds]]. The group laws give the five equations between functions. Two smooth maps are equal when they are equal as functions. So the equations hold in Man. $\blacksquare$
+
+  *Where smoothness enters.* The arrow $e$ needs no condition of its own, since a map from a point is always smooth. The quoted facts about product manifolds are used in step 2, to know that the paths of the diagrams are arrows of Man.
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.internal.set
+- cat.internal.manifolds
+requires:
+- atom: cat.internal.set
+  capability: apply
+  reason: "Translate between the five equations of functions and the group laws."
+- atom: cat.internal.manifolds
+  capability: apply
+  reason: "The products of Man are those of sets, and pairings and constants are smooth."
+- atom: cat.internal.lie-group
+  capability: apply
+  reason: "Match the two smoothness conditions with the arrows m and i."
+proves: cat.internal.smooth
+steps:
+- id: forget
+  output: "The equations of smooth maps hold for the functions and give the group laws."
+- id: smooth
+  output: "All maps in the diagrams are smooth when m and i are."
+- id: recover
+  output: "The group laws give equal functions and hence equal smooth maps."
+  after:
+  - smooth
+relations:
+- relation: same-idea-as
+  target: cat.internal.top.proof
+  reason: "The argument for spaces has the same two directions."

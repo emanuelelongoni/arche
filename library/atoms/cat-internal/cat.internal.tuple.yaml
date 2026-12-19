@@ -1,0 +1,21 @@
+id: cat.internal.tuple
+kind: explanation
+cluster: cat-internal
+status: draft
+body: |-
+  *An internal group in Grp is not an object of Grp, if both are coded as tuples.* Suppose a group is coded as a triple $\Gamma = (G, \cdot, u)$ of a set, an operation and an identity. These triples are the objects of Grp. An internal group in Grp is an object of Grp with three arrows, so in the same style it is a quadruple $J = (\Gamma, m, e, i)$. Its first entry is a whole group and not a set of elements. The operation $m$ works on the elements of $G$, the first entry of the first entry. So $J$ has another form than the objects of Grp.
+
+  This is a fact about the coding, not about the mathematics. From $J$ we can read off the triple $(G, m, e(\ast))$, which is a group in the usual form. By [[cat.internal.groups-in-groups]] this triple is $\Gamma$ itself.
+
+  *Does $J$ then contain itself?* No. The first entry of $J$ is $\Gamma$, the group that $J$ implements. It is not $J$: one is a triple and the other is a quadruple that has this triple as an entry. That the structure $m$ repeats the operation of $\Gamma$ means that one function occurs in two roles, first as the operation of an object, and then as an arrow from $\Gamma \times \Gamma$ to $\Gamma$. Nothing is a member or a part of itself here.
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.internal.groups-in-groups
+requires:
+- atom: cat.internal.group
+  capability: read
+  reason: "The quadruple lists the object and the three arrows of this definition."
+- atom: cat.internal.groups-in-groups
+  capability: apply
+  reason: "The operation read off from the internal group is that of its underlying object."

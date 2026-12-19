@@ -1,0 +1,36 @@
+id: x.cat.internal.groups-in-groups.solution
+kind: solution
+cluster: cat-internal
+status: draft
+body: |-
+  (a) *Exactly the abelian groups, and each carries exactly one such structure.*
+
+  Let $(G, m, e, i)$ be an internal group in Grp and write $x \star y = m(x, y)$. Since $m$ is a homomorphism, applying it to $(x, y)(z, w) = (xz, yw)$ gives the interchange law $(xz) \star (yw) = (x \star y)(z \star w)$. The two operations on $G$ have units, and interchange forces the units to be equal. With the common unit $u$,
+  $$xy = (x \star u)(u \star y) = (xu) \star (uy) = x \star y \quad \text{and} \quad x \star y = (ux) \star (yu) = (u \star y)(x \star u) = yx .$$
+  So $\star$ is the product of $G$, and $G$ is abelian. Then $e$ has to name $u$ and $i$ has to be inversion, so the structure is forced. Conversely, in an abelian group the multiplication and the inversion are homomorphisms, and the group laws give the five equations. All steps are written out in [[cat.internal.groups-in-groups.proof]].
+
+  (b) *No.* The objects are triples $(G, \cdot, u)$. The internal group is a quadruple $((G, \cdot, u), m, e, i)$ whose first entry is such a triple. Still, the triple $(G, m, e(\ast))$ can be read off from it, and by (a) this is the object $(G, \cdot, u)$ again.
+
+  (c) *No.* The quadruple has the triple as its first entry, and it is different from the triple. What agrees is the operation of the triple and the function $m$ in the quadruple. One function in two places does not make a tuple an entry of itself.
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.internal.groups-in-groups.proof
+requires:
+- atom: cat.internal.groups-in-groups
+  capability: apply
+  reason: "It is the full answer to (a), with both directions."
+- atom: top.interchange.units-agree
+  capability: apply
+  reason: "The units of the two operations agree."
+- atom: cat.internal.tuple
+  capability: apply
+  reason: "It answers (b) and (c)."
+solves: x.cat.internal.groups-in-groups
+steps:
+- id: forced
+  output: "The structure is the group’s own, and the group is abelian."
+- id: converse
+  output: "Every abelian group has this structure."
+- id: tuples
+  output: "The quadruple is neither an object of Grp nor an entry of itself."

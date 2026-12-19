@@ -1,0 +1,27 @@
+id: x.cat.cancel.even-integers
+kind: problem
+cluster: cat-cancel
+status: draft
+body: |-
+  Let $i \colon 2\mathbb{Z} \to \mathbb{Z}$ be the inclusion of the even integers in the integers, both with addition. Regard it as an arrow in the category of groups.
+
+  (a) Why is $i$ monic?
+
+  (b) Show that no homomorphism $r \colon \mathbb{Z} \to 2\mathbb{Z}$ satisfies $r \circ i = 1_{2\mathbb{Z}}$.
+source:
+  path: library/evidence/smith-arrows.md
+references: []
+task:
+  level: 1
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #477.'
+requires:
+- atom: cat.cancel.mono
+  capability: read
+  reason: Part (a) asks whether the inclusion cancels on the left.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrows are homomorphisms of groups.

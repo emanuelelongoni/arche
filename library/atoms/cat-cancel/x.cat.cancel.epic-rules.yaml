@@ -1,0 +1,27 @@
+id: x.cat.cancel.epic-rules
+kind: problem
+cluster: cat-cancel
+status: draft
+body: |-
+  Let $f \colon A \to B$ and $g \colon B \to D$ be arrows of a category. Prove the following straight from the definition of an epic arrow, without using that the matching facts hold for monic arrows.
+
+  (a) If $f$ and $g$ are epic, then $g \circ f$ is epic.
+
+  (b) If $g \circ f$ is epic, then one of the two arrows $f$ and $g$ has to be epic. Decide which, and prove it.
+source:
+  path: library/evidence/smith-arrows.md
+references: []
+task:
+  level: 1
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #477.'
+requires:
+- atom: cat.cancel.epi
+  capability: read
+  reason: Both parts are about epic arrows.
+- atom: cat.products.arrows
+  capability: read
+  reason: The arrows in question are composites.

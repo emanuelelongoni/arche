@@ -1,0 +1,46 @@
+id: cat.cancel.epic-splits.witness
+kind: witness
+cluster: cat-cancel
+status: draft
+body: |-
+  Take the category with two objects $D$ and $S$ and one arrow $f \colon D \to S$ besides the two identity arrows ([[cat.cancel.order]]).
+
+  *Step 1: only the identity can follow $f$.* Let $u \colon S \to Y$ be any arrow with source $S$. There is no arrow from $S$ to $D$, so $Y = S$ and $u = 1_S$.
+
+  *Step 2: $f$ is epic.* Let $u, v \colon S \to Y$ satisfy $u \circ f = v \circ f$. By step 1 both are $1_S$. So $u = v$.
+
+  *Step 3: $f$ has no right inverse.* A right inverse would be an arrow $S \to D$, and there is none. So $f$ is epic without a right inverse, and the claim is false. $\blacksquare$
+
+  The same arrow is monic without a left inverse ([[cat.cancel.monic-splits]]). It refutes both claims, and for the same reason: no arrow leads back.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.cancel.order
+- cat.cancel.monic-splits
+refutes: cat.cancel.epic-splits
+object: cat.cancel.order
+annotations:
+  provenance:
+  - 'Written by Archē for #477.'
+requires:
+- atom: cat.cancel.order
+  capability: apply
+  reason: Read off which arrows exist, in particular that none goes from S to D.
+- atom: cat.cancel.moves
+  capability: apply
+  reason: The two objects with their three arrows form a category.
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Compare every pair of arrows with source S.
+- atom: cat.cancel.section
+  capability: apply
+  reason: A right inverse of f is in particular an arrow from S to D.
+steps:
+- id: after
+  output: Every arrow with source S is the identity at S.
+- id: epic
+  output: Two arrows that follow f are both the identity at S, so f is epic.
+  after:
+  - after
+- id: no-return
+  output: There is no arrow from S to D, so f has no right inverse.

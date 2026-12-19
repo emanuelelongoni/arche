@@ -1,0 +1,39 @@
+id: cat.cancel.epic-rules.proof
+kind: proof
+cluster: cat-cancel
+status: draft
+body: |-
+  *Idea.* To show that an arrow is epic, let $u$ and $v$ be two arrows that agree when they are applied after it. Now the known arrows stand on the right, so cancelling starts with the arrow applied first.
+
+  *Step 1: identities.* Let $u, v \colon A \to Y$ satisfy $u \circ 1_A = v \circ 1_A$. The two sides are $u$ and $v$. So $u = v$.
+
+  *Step 2: composites.* Let $f$ and $g$ be epic, and let $u, v \colon D \to Y$ satisfy $u \circ (g \circ f) = v \circ (g \circ f)$. Regroup:
+  $$(u \circ g) \circ f = (v \circ g) \circ f .$$
+  Cancel $f$, which is applied first, to get $u \circ g = v \circ g$. Then cancel $g$ to get $u = v$.
+
+  *Step 3: the last factor.* Let $g \circ f$ be epic, and let $u, v \colon D \to Y$ satisfy $u \circ g = v \circ g$. Put $f$ before both sides. This is the decisive step:
+  $$u \circ (g \circ f) = (u \circ g) \circ f = (v \circ g) \circ f = v \circ (g \circ f) .$$
+  Now $g \circ f$ can be cancelled, and $u = v$. $\blacksquare$
+
+  *Why clause 3 is about $g$.* The test pairs $u, v$ start at $D$, where $g$ ends. They meet $f$ only through $g$.
+source:
+  path: library/evidence/smith-arrows.md
+references: []
+proves: cat.cancel.epic-rules
+annotations:
+  provenance:
+  - 'Written by Archē for #477.'
+requires:
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Cancel an epic arrow, and check the definition for the arrow in question.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites and remove identity arrows.
+steps:
+- id: identity
+  output: u ∘ 1_A = v ∘ 1_A says u = v.
+- id: composite
+  output: Cancel f and then g.
+- id: factor
+  output: Putting f first turns u ∘ g = v ∘ g into an equation for the epic composite.

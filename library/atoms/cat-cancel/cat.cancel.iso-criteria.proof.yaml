@@ -1,0 +1,51 @@
+id: cat.cancel.iso-criteria.proof
+kind: proof
+cluster: cat-cancel
+status: draft
+body: |-
+  *Idea.* A right inverse $g$ of $f$ gives the equation $f \circ g = 1_B$. The other equation $g \circ f = 1_A$ is true after applying $f$. If $f$ is monic, it can be cancelled.
+
+  *Step 1: an isomorphism is monic and epic, and has both one-sided inverses.* Let $f$ be an isomorphism. Then $f^{-1}$ is a left inverse and a right inverse. An arrow with a left inverse is monic ([[cat.cancel.retraction]]), and one with a right inverse is epic ([[cat.cancel.loop]]). So 1 implies 2 and 3.
+
+  *Step 2: monic with a right inverse.* Let $f$ be monic and $f \circ g = 1_B$. Compare $g \circ f$ with $1_A$ after $f$:
+  $$f \circ (g \circ f) = (f \circ g) \circ f = 1_B \circ f = f = f \circ 1_A .$$
+  Cancel $f$ on the left. This gives $g \circ f = 1_A$. So $g$ is an inverse of $f$.
+
+  *Step 3: epic with a left inverse.* Let $f$ be epic and $g \circ f = 1_A$. Now compare $f \circ g$ with $1_B$ before $f$:
+  $$(f \circ g) \circ f = f \circ (g \circ f) = f \circ 1_A = f = 1_B \circ f .$$
+  Cancel $f$ on the right. This gives $f \circ g = 1_B$. So $g$ is an inverse of $f$. $\blacksquare$
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.cancel.retraction
+- cat.cancel.loop
+proves: cat.cancel.iso-criteria
+annotations:
+  provenance:
+  - 'Written by Archē for #477.'
+requires:
+- atom: cat.cancel.retraction
+  capability: apply
+  reason: An arrow with a left inverse is monic.
+- atom: cat.cancel.loop
+  capability: apply
+  reason: An arrow with a right inverse is epic.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Use and check the two inverse equations.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Cancel f on the left in step 2.
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Cancel f on the right in step 3.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites and remove identity arrows.
+steps:
+- id: both
+  output: The inverse of an isomorphism makes it monic and epic.
+- id: monic
+  output: f ∘ (g ∘ f) = f ∘ 1_A, so g ∘ f = 1_A when f is monic.
+- id: epic
+  output: (f ∘ g) ∘ f = 1_B ∘ f, so f ∘ g = 1_B when f is epic.

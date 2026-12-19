@@ -1,0 +1,40 @@
+id: cat.cancel.mutual-factors.proof
+kind: proof
+cluster: cat-cancel
+status: draft
+body: |-
+  *Idea.* Go from $R$ to $S$ and back. As seen from $X$, nothing has moved. A monic arrow into $X$ turns "nothing has moved in $X$" into "nothing has moved in $R$".
+
+  *Step 1: the round trip from $R$.* Use the two equations in turn:
+  $$r \circ (h \circ g) = (r \circ h) \circ g = s \circ g = r = r \circ 1_R .$$
+  Since $r$ is monic, $h \circ g = 1_R$.
+
+  *Step 2: the round trip from $S$.* In the same way
+  $$s \circ (g \circ h) = (s \circ g) \circ h = r \circ h = s = s \circ 1_S ,$$
+  and $s$ is monic, so $g \circ h = 1_S$.
+
+  By steps 1 and 2 each of $g$ and $h$ is the inverse of the other. $\blacksquare$
+
+  *Where the hypotheses enter.* Step 1 uses that $r$ is monic, and step 2 that $s$ is. Both factorisations are used in each step.
+source:
+  path: library/evidence/smith-arrows.md
+references: []
+proves: cat.cancel.mutual-factors
+annotations:
+  provenance:
+  - 'Written by Archē for #477.'
+requires:
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Cancel r in step 1 and s in step 2.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: The two round trips are the two inverse equations.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites and remove identity arrows.
+steps:
+- id: from-r
+  output: r ∘ (h ∘ g) = r, so h ∘ g = 1_R.
+- id: from-s
+  output: s ∘ (g ∘ h) = s, so g ∘ h = 1_S.

@@ -36,3 +36,29 @@ Where we differ from the book:
   from the two objects as well.
 * It calls any two closed intervals isomorphic. This needs intervals with
   more than one point. Our statement says so.
+
+## Cancelling monics and epics
+
+Ticket #477.
+
+| Unit | PDF | Atoms |
+| --- | --- | --- |
+| `S.t16.1`, `S.t16.2.mono`, `S.t16.3.mono` | 87 | [Rules for monic arrows](../atoms/cat-cancel/cat.cancel.monic-rules.yaml) |
+| `S.t16.1`, `S.t16.2.epi`, `S.t16.3.epi` | 87 | [Rules for epic arrows](../atoms/cat-cancel/cat.cancel.epic-rules.yaml), [problem](../atoms/cat-cancel/x.cat.cancel.epic-rules.yaml) |
+| `S.t18.2.epi` | 89 | [An epic arrow without a right inverse](../atoms/cat-cancel/cat.cancel.epic-splits.yaml) |
+| `S.t22.mono`, `S.t22.epi`, `S.n9.2.iso-monic-epic` | 94 | [When cancelling gives an isomorphism](../atoms/cat-cancel/cat.cancel.iso-criteria.yaml) |
+| `S.t23` | 94 | [Monic arrows that factor through each other](../atoms/cat-cancel/cat.cancel.mutual-factors.yaml) |
+| `S.n9.1.preorder` | 92 | [Every arrow of a preorder cancels](../atoms/cat-cancel/cat.cancel.thin-arrows.yaml) |
+| `S.n8.2.even-integers` | 89 | [Multiples in the integers](../atoms/cat-cancel/cat.cancel.monic-splits.witness-multiples-in-the-integers.yaml), [problem](../atoms/cat-cancel/x.cat.cancel.even-integers.yaml) |
+| `S.n8.3.polar` | 91 | [The plane without its origin](../atoms/cat-cancel/cat.cancel.punctured-plane.yaml) |
+
+Where we differ from the book:
+
+* It proves the rules for monic arrows and gets those for epic arrows by
+  duality, or leaves the direct argument to the reader. We write the direct
+  argument in full. The argument by duality is a second proof, under #478.
+* It proves the last part of Theorem 18 by the same two-object category. We
+  say separately why the arrow has no right inverse.
+* We state the example of the even integers for the multiples of any n ≥ 2.
+* The book shows that an arrow of a partial order cancels. The argument uses
+  no antisymmetry, so we state it for a preorder.

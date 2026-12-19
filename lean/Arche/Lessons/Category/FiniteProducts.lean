@@ -622,6 +622,15 @@ theorem strictBracketing :
   have equal := collapse h f hf identity (arrow fun _ => 0) (arrow fun _ => 1)
   exact absurd (congrFun (arrow_injective equal) 0) (by decide)
 
+/-- x.cat.families.strict-bracketing.solution, the summary. If isomorphic objects are equal, the two
+bracketings are the same object. -/
+theorem skeletal {C : Type u} [Category.{v} C] (c : Choice C)
+    (equal : ∀ X Y : C, Nonempty (X ≅ Y) → X = Y) (X Y Z : C) :
+    c.prod (c.prod X Y) Z = c.prod X (c.prod Y Z) := by
+  obtain ⟨f, _⟩ := regroupOnly (c.isProduct X Y) (c.isProduct _ Z) (c.isProduct Y Z)
+    (c.isProduct X _)
+  exact equal _ _ ⟨f⟩
+
 /-! ### Objects up to isomorphism -/
 
 /-- cat.families.monoid-like. The laws hold up to isomorphism, and isomorphic factors give
@@ -643,5 +652,69 @@ theorem monoidLike {C : Type u} [Category.{v} C] (c : Choice C) {T : C} (h : Ter
     exact ⟨f⟩
   · rw [(interchange (c.isProduct X Y)).2.1, hf.1, hg.1, (interchange (c.isProduct X Y)).1]
   · rw [(interchange (c.isProduct X' Y')).2.1, hf.2, hg.2, (interchange (c.isProduct X' Y')).1]
+
+/-- cat.families.monoid-like, partial orders. `m x y` is a greatest lower bound and `e` is the
+greatest element. -/
+theorem meetMonoid {P : Type u} [PartialOrder P] (m : P → P → P) (left : ∀ x y, m x y ≤ x)
+    (right : ∀ x y, m x y ≤ y) (greatest : ∀ x y s, s ≤ x → s ≤ y → s ≤ m x y) {e : P}
+    (top : ∀ x, x ≤ e) :
+    (∀ x y, Product (homOfLE (left x y)) (homOfLE (right x y))) ∧ HasFiniteProducts P ∧
+      (∀ x y z, m (m x y) z = m x (m y z)) ∧ ∀ x, m e x = x ∧ x = m x e := by
+  have product (x y : P) : Product (homOfLE (left x y)) (homOfLE (right x y)) :=
+    (order_product _ _).mpr (greatest x y)
+  have last : Terminal e := (terminal_iff e).mpr top
+  obtain ⟨assoc, unit, _, _⟩ := monoidLike ⟨m, _, _, product⟩ last
+  -- Isomorphic objects of a partial order are equal.
+  have equal {x y : P} : Nonempty (x ≅ y) → x = y :=
+    fun ⟨i⟩ => le_antisymm (leOfHom i.hom) (leOfHom i.inv)
+  exact ⟨product, finiteProducts.{u, u, 0}.2.2.2.mpr ⟨⟨e, last⟩, fun x y => ⟨_, _, _, product x y⟩⟩,
+    fun x y z => equal (assoc x y z), fun x => ⟨equal (unit x).1, equal (unit x).2⟩⟩
+
+/-- cat.families.monoid-like, classes of isomorphic objects. They form a commutative monoid. -/
+theorem classMonoid {C : Type u} [Category.{v} C] (c : Choice C) {T : C} (h : Terminal T) :
+    ∃ M : CommMonoid (Quotient (isIsomorphicSetoid C)),
+      (∀ X Y : C, M.mul (Quotient.mk _ X) (Quotient.mk _ Y) = Quotient.mk _ (c.prod X Y)) ∧
+      M.one = Quotient.mk _ T := by
+  obtain ⟨assoc, unit, swap, inverse⟩ := monoidLike c h
+  -- The product of two classes does not depend on the representatives.
+  let mul : Quotient (isIsomorphicSetoid C) → Quotient (isIsomorphicSetoid C) →
+      Quotient (isIsomorphicSetoid C) :=
+    Quotient.map₂ c.prod (by
+      rintro X X' ⟨f⟩ Y Y' ⟨g⟩
+      have i := inverse f.hom f.inv g.hom g.inv ⟨f.hom_inv_id, f.inv_hom_id⟩
+        ⟨g.hom_inv_id, g.inv_hom_id⟩
+      exact ⟨⟨_, _, i.1, i.2⟩⟩)
+  -- The isomorphisms become equations between classes.
+  have one_mul (x) : mul (Quotient.mk _ T) x = x := by
+    induction x using Quotient.ind with | _ X => exact Quotient.sound (unit X).1
+  have mul_one (x) : mul x (Quotient.mk _ T) = x := by
+    induction x using Quotient.ind with
+    | _ X => exact Quotient.sound ((unit X).2.map Iso.symm)
+  have mul_assoc (x y z) : mul (mul x y) z = mul x (mul y z) := by
+    induction x using Quotient.ind with | _ X =>
+    induction y using Quotient.ind with | _ Y =>
+    induction z using Quotient.ind with | _ Z => exact Quotient.sound (assoc X Y Z)
+  have mul_comm (x y) : mul x y = mul y x := by
+    induction x using Quotient.ind with | _ X =>
+    induction y using Quotient.ind with | _ Y => exact Quotient.sound (swap X Y)
+  exact ⟨{ mul, one := Quotient.mk _ T, one_mul, mul_one, mul_assoc, mul_comm },
+    fun _ _ => rfl, rfl⟩
+
+/-- cat.families.monoid-like, finite sets. The classes are the natural numbers, by the number of
+members, and products of sets are products of numbers. -/
+theorem finiteCount :
+    (∀ (X Y : Type u) [Finite X] [Finite Y], Nonempty (X ≅ Y) ↔ Nat.card X = Nat.card Y) ∧
+    (∀ n : ℕ, ∃ X : Type u, Finite X ∧ Nat.card X = n) ∧
+    (∀ {X Y P : Type u} [Finite X] [Finite Y] {p : P ⟶ X} {q : P ⟶ Y}, Product p q →
+      Finite P ∧ Nat.card P = Nat.card X * Nat.card Y) ∧
+    ∀ T : Type u, Terminal T → Nat.card T = 1 := by
+  refine ⟨fun X Y _ _ => ⟨fun ⟨i⟩ => Nat.card_congr i.toEquiv,
+      fun h => (Finite.card_eq.mp h).map Equiv.toIso⟩,
+    fun n => ⟨ULift (Fin n), inferInstance, by simp⟩, fun {X Y P} _ _ {p q} h => ?_, fun T h => ?_⟩
+  · -- Any product is a copy of the set of pairs.
+    obtain ⟨i, _⟩ := PairCodes.comparison h (setBinary X Y)
+    exact ⟨Finite.of_equiv _ i.toEquiv.symm, (Nat.card_congr i.toEquiv).trans (Nat.card_prod X Y)⟩
+  · obtain ⟨t, _, only⟩ := (terminalSet T).mp h
+    exact Nat.card_eq_one_iff_exists.mpr ⟨t, fun x => only x trivial⟩
 
 end Arche.Lessons.Category.FiniteProducts

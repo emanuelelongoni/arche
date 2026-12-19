@@ -142,6 +142,4 @@ and scope. The files are in `lean/Arche/Lessons/Category/`.
 
 The notions are written out as "exactly one arrow such that". Mathlib's limits
 and its separators are not used. The declarations depend on no axioms other
-than `propext`, `Classical.choice` and `Quot.sound`. Not certified: that the
-isomorphism classes of objects form a monoid, and the count for finite sets,
-in the explanation of products as a multiplication.
+than `propext`, `Classical.choice` and `Quot.sound`.

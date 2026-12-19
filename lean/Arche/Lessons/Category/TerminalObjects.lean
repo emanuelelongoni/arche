@@ -413,19 +413,26 @@ theorem pointedPart (B : Pointed.{u}) :
 /-- x.cat.terminal.arrows-to-initial.solution, part (b). -/
 theorem divisibilityPart :
     (∀ m : Div, Initial m ↔ m.val = 1 ∨ m.val = -1) ∧
-    (∀ n : Div, Nonempty (n ⟶ ⟨1⟩) ↔ n.val = 1 ∨ n.val = -1) ∧
-    (⟨-1⟩ : Div) ≠ ⟨1⟩ ∧ ∀ f : (⟨-1⟩ : Div) ⟶ ⟨1⟩, IsIso f := by
+    (∀ n : Div, (Nonempty (n ⟶ ⟨1⟩) ↔ n.val = 1 ∨ n.val = -1) ∧
+      (Nonempty (n ⟶ ⟨-1⟩) ↔ n.val = 1 ∨ n.val = -1)) ∧
+    (⟨-1⟩ : Div) ≠ ⟨1⟩ ∧ (∀ f : (⟨-1⟩ : Div) ⟶ ⟨1⟩, IsIso f) ∧
+      ∀ f : (⟨1⟩ : Div) ⟶ ⟨-1⟩, IsIso f := by
   have units (n : ℤ) (h : n ∣ 1) : n = 1 ∨ n = -1 := Int.isUnit_iff.mp (isUnit_of_dvd_one h)
   have divides {n : ℤ} (h : n = 1 ∨ n = -1) (k : ℤ) : n ∣ k := by
     rcases h with rfl | rfl
     · exact one_dvd k
     · exact ⟨-k, by ring⟩
-  refine ⟨fun m => ?_, fun n => ⟨fun ⟨f⟩ => units _ (leOfHom f),
-    fun h => ⟨homOfLE (divides h 1)⟩⟩, fun h => ?_, fun f => ?_⟩
+  -- An integer divides −1 exactly when it divides 1.
+  have sign (n : ℤ) : n ∣ -1 ↔ n ∣ 1 := dvd_neg
+  refine ⟨fun m => ?_, fun n => ⟨⟨fun ⟨f⟩ => units _ (leOfHom f),
+    fun h => ⟨homOfLE (divides h 1)⟩⟩, ⟨fun ⟨f⟩ => units _ ((sign _).mp (leOfHom f)),
+    fun h => ⟨homOfLE ((sign _).mpr (divides h 1))⟩⟩⟩, fun h => ?_, fun f => ?_, fun f => ?_⟩
   · rw [initial_iff]
     exact ⟨fun h => units _ (h ⟨1⟩), fun h y => divides h y.val⟩
   · exact absurd (congrArg Div.val h) (by decide)
   · have back : (⟨1⟩ : Div) ⟶ ⟨-1⟩ := homOfLE (one_dvd _)
+    exact ⟨back, Subsingleton.elim _ _, Subsingleton.elim _ _⟩
+  · have back : (⟨-1⟩ : Div) ⟶ ⟨1⟩ := homOfLE (divides (.inr rfl) 1)
     exact ⟨back, Subsingleton.elim _ _, Subsingleton.elim _ _⟩
 
 /-- x.cat.terminal.arrows-to-initial.solution, part (c), the first claim. Rings in any universe. -/
@@ -524,8 +531,10 @@ theorem arrowsToInitialSolution :
     (∀ B : Pointed.{u}, (Initial B ↔ ∀ x : B, x = B.point) ∧
       (Initial B → ∀ X : Pointed.{u}, ∃ f : X ⟶ B, ∀ g : X ⟶ B, g = f)) ∧
     ((∀ m : Div, Initial m ↔ m.val = 1 ∨ m.val = -1) ∧
-      (∀ n : Div, Nonempty (n ⟶ ⟨1⟩) ↔ n.val = 1 ∨ n.val = -1) ∧
-      (⟨-1⟩ : Div) ≠ ⟨1⟩ ∧ ∀ f : (⟨-1⟩ : Div) ⟶ ⟨1⟩, IsIso f) ∧
+      (∀ n : Div, (Nonempty (n ⟶ ⟨1⟩) ↔ n.val = 1 ∨ n.val = -1) ∧
+        (Nonempty (n ⟶ ⟨-1⟩) ↔ n.val = 1 ∨ n.val = -1)) ∧
+      (⟨-1⟩ : Div) ≠ ⟨1⟩ ∧ (∀ f : (⟨-1⟩ : Div) ⟶ ⟨1⟩, IsIso f) ∧
+        ∀ f : (⟨1⟩ : Div) ⟶ ⟨-1⟩, IsIso f) ∧
     (∀ (R : Type u) [Ring R], ∃ f : ℤ →+* R, (∀ n : ℤ, f n = n • (1 : R)) ∧
       ∀ g : ℤ →+* R, g = f) ∧
     Initial (RingCat.of ℤ) ∧

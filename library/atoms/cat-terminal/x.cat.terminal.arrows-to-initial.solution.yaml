@@ -5,7 +5,7 @@ status: draft
 body: |-
   *Part (a).* A pointed set $O = (\lbrace a \rbrace, a)$ with one element is a null object ([[cat.terminal.null]]). So it is initial, and every pointed set $(B, b)$ has exactly one arrow to it. These are the only initial objects. An initial object is isomorphic to $O$, so it has one element too.
 
-  *Part (b).* Divisibility is reflexive and transitive, so this is a preorder category. An integer $m$ is initial if and only if it divides every integer. Then it divides $1$, so $m = 1$ or $m = -1$, and these two do divide every integer. An integer $n$ has an arrow to $1$ if and only if $n$ divides $1$, so again $n = 1$ or $n = -1$. The arrow $-1 \to 1$ comes from another object. It is an isomorphism, as [[cat.terminal.arrows-to-initial]] says.
+  *Part (b).* Divisibility is reflexive and transitive, so this is a preorder category. An integer $m$ is initial if and only if it divides every integer. Then it divides $1$, so $m = 1$ or $m = -1$, and these two do divide every integer. An integer $n$ has an arrow to $1$ if and only if $n$ divides $1$, so again $n = 1$ or $n = -1$. The same integers have an arrow to $-1$, since $n$ divides $-1$ exactly when it divides $1$. So the only arrows from another object into an initial one are $-1 \to 1$ and $1 \to -1$. They are isomorphisms, as [[cat.terminal.arrows-to-initial]] says.
 
   *Part (c), $\mathbb{Z}$ is initial.* Let $R$ be a ring. A homomorphism $f \colon \mathbb{Z} \to R$ is a homomorphism of additive groups with $f(1) = 1_R$. There is exactly one homomorphism of additive groups with this value at $1$, namely $f(n) = n \cdot 1_R$ ([[grp.free.pair-maps-out-of-z-and-z-squared]]). It preserves products, since $(m \cdot 1_R)(n \cdot 1_R) = mn \cdot 1_R$ by the distributive laws. So there is exactly one ring homomorphism.
 
@@ -52,7 +52,7 @@ steps:
 - id: pointed
   output: Exactly one arrow from each pointed set.
 - id: divisibility
-  output: The initial objects are 1 and −1, and they are the only integers with an arrow to 1.
+  output: The initial objects are 1 and −1, and they are the only integers with an arrow to 1 or to −1.
 - id: integers
   output: The integers are initial among rings.
 - id: counts

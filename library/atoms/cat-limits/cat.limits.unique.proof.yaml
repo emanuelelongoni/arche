@@ -13,7 +13,7 @@ body: |-
   $$\lambda_j \circ (v \circ w) = \lambda'_j \circ w = \lambda_j, \qquad \lambda'_j \circ (w \circ v) = \lambda_j \circ v = \lambda'_j .$$
   By step 1, $v \circ w = 1_L$ and $w \circ v = 1_{L'}$. So $v$ is an isomorphism with inverse $w$. By step 2 it is the only arrow with the required equations. $\blacksquare$
 
-  *Where the edges are used.* They are used only in step 2 and only through the word cone: a family of legs that is not a cone need not factor.
+  *Where the edges are used.* Only through the word cone. The definition of a limit speaks about cones, so we may apply it in steps 1 and 2 because the legs of a limit form a cone. A family of legs that is not a cone need not factor.
 source:
   path: library/evidence/smith-limits.md
 references: []
@@ -45,3 +45,10 @@ relations:
 - relation: same-idea-as
   target: cat.families.comparison.proof
   reason: The same three steps, for a family without edges.
+lean:
+  path: lean/Arche/Lessons/Category/LimitCones.lean
+  declaration: Arche.Lessons.Category.LimitCones.unique
+  scope: >-
+    The whole statement. For a diagram of any shape, the empty one included, with indices, edges,
+    objects and arrows in independent universes. The inverse is named and both round trips are
+    proved. Step 1 is selfMap. uniqueArrow is the statement with IsIso.

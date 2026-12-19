@@ -16,7 +16,7 @@ body: |-
 
   (e) *Copies of $X$ again.* A cone has legs $a \colon V \to X$, $b \colon V \to Y$, $c \colon V \to Z$ with $f \circ a = b$ and $g \circ a = c$. Again $a$ is free and decides everything. The limits are the objects $L$ with the legs $f \circ o$, $o$ and $g \circ o$, to $Y$, $X$ and $Z$, for an isomorphism $o \colon L \to X$. The simplest one is the wedge itself, completed by $1_X$.
 
-  *The last questions.* In (b), (d) and (e) a limit exists in every category, and $X$ is the vertex of one. This is [[cat.diagram-size.first-index]]. In (a) and (c) a product need not exist. In the category with two objects and only identity arrows, two different objects have no product, because no object has arrows to both. The same category refutes (c), with $X, Y, Z$ taken as $X, Y, Y$. $\blacksquare$
+  *The last questions.* In (b), (d) and (e) a limit exists in every category, and $X$ is the vertex of one. This is [[cat.diagram-size.first-index]]. In (a) and (c) a product need not exist. In the category with two objects and only identity arrows, two different objects have no product, because no object has arrows to both. The same category refutes (c), with $X, Y, Z$ taken as $X, Y, Y$. And when a product exists, its vertex need not be one of the given objects. In sets, let $X$, $Y$ and $Z$ have two elements each. Then the products in (a) have four elements and the products in (c) have eight. $\blacksquare$
 source:
   path: library/evidence/smith-limits.md
 references:
@@ -60,3 +60,11 @@ steps:
   - identities
   - discrete
   - start
+lean:
+  path: lean/Arche/Lessons/Category/DiagramClosure.lean
+  declaration: Arche.Lessons.Category.DiagramClosure.fiveQueries
+  scope: >-
+    The answers (a) to (e) in any category. The argument for (b) is isoTest, and (d) and (e) come
+    from the theorem on a first index. The last questions are lastQuestions: the category with two
+    objects and only identity arrows is Discrete Bool, and products of two and of three sets with
+    two elements have four and eight elements.

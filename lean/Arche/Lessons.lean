@@ -4,6 +4,7 @@ import Arche.Lessons.Actions.OrbitCounting
 import Arche.Lessons.Actions.OrbitTrace
 import Arche.Lessons.Actions.TwoPointAction
 import Arche.Lessons.Category.Adjoint
+import Arche.Lessons.Category.AdjunctionDefinitions
 import Arche.Lessons.Category.Bidual
 import Arche.Lessons.Category.Cancellation
 import Arche.Lessons.Category.CofinalStages

@@ -63,7 +63,7 @@ theorem imageOnto : Surjective (recordValue f) := by
   exact ⟨a, rfl⟩
 
 /-- Every input has a name. The triangle fixes the answer on every name. -/
-theorem forced {Z : Type v} {X : Type*} {p : A → X} (onto : Surjective p)
+theorem forced {X : Type u} {p : A → X} (onto : Surjective p)
     {h k : X → Z} {φ : A → Z} (hh : h ∘ p = φ) (hk : k ∘ p = φ) : h = k := by
   funext x
   obtain ⟨a, rfl⟩ := onto x
@@ -71,7 +71,7 @@ theorem forced {Z : Type v} {X : Type*} {p : A → X} (onto : Surjective p)
 
 /-- Package a representative formula after checking independence. The graph
 has exactly one output per input. Choose that output, never a transversal. -/
-theorem formula {Z : Type v} {X : Type*} {p : A → X} (onto : Surjective p)
+theorem formula {X : Type u} {p : A → X} (onto : Surjective p)
     (φ : A → Z) (well : ∀ a b, p a = p b → φ a = φ b) :
     ∃ h : X → Z, h ∘ p = φ := by
   have graph (x : X) : ∃! z, ∃ a, p a = x ∧ φ a = z := by
@@ -84,7 +84,7 @@ theorem formula {Z : Type v} {X : Type*} {p : A → X} (onto : Surjective p)
   exact (graph (p a)).unique (graph (p a)).exists.choose_spec ⟨a, rfl, rfl⟩
 
 /-- Claim 5.5, uniqueness first. -/
-theorem classLaw {Z : Type v} (φ : A → Z) (ok : ∀ a b, R.r a b → φ a = φ b) :
+theorem classLaw (φ : A → Z) (ok : ∀ a b, R.r a b → φ a = φ b) :
     ∃! h : Classes R → Z, h ∘ project R = φ := by
   have only {h k : Classes R → Z} (hh : h ∘ project R = φ) (hk : k ∘ project R = φ) :=
     forced (classOnto R) hh hk

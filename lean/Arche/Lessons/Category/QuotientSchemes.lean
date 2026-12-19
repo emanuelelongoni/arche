@@ -40,6 +40,36 @@ def second (R : Setoid Y) : Pairs R → Y := fun p => p.val.2
 theorem classScheme (R : Setoid Y) : Scheme R (project R) :=
   ⟨fun a b => (classTest R a b).mpr, fun a b => (classTest R a b).mp, classOnto R⟩
 
+/-! The next three lemmas restate `forced`, `formula` and `classLaw` of
+Arche.SetQuotients, with the same proofs, for targets in any universe. -/
+
+/-- cat.forks.scheme-law.proof, step 1. Surjectivity forces every value of a factor. -/
+private lemma forcedAny {Z : Type w} {q : Y → Q} (onto : Function.Surjective q)
+    {h k : Q → Z} {φ : Y → Z} (hh : h ∘ q = φ) (hk : k ∘ q = φ) : h = k := by
+  funext x
+  obtain ⟨a, rfl⟩ := onto x
+  exact (congrFun hh a).trans (congrFun hk a).symm
+
+/-- cat.forks.scheme-law.proof, step 2. A consistent formula on names defines a factor. -/
+private lemma formulaAny {Z : Type w} {q : Y → Q} (onto : Function.Surjective q)
+    (φ : Y → Z) (well : ∀ a b, q a = q b → φ a = φ b) : ∃ h : Q → Z, h ∘ q = φ := by
+  have graph (x : Q) : ∃! z, ∃ a, q a = x ∧ φ a = z := by
+    obtain ⟨a, rfl⟩ := onto x
+    refine ⟨φ a, ⟨a, rfl, rfl⟩, ?_⟩
+    rintro z ⟨b, hb, rfl⟩
+    exact well b a hb
+  refine ⟨fun x => (graph x).exists.choose, ?_⟩
+  funext a
+  exact (graph (q a)).unique (graph (q a)).exists.choose_spec ⟨a, rfl, rfl⟩
+
+/-- cat.forks.kernel-pair.proof, step 4. The factorisation law for classes. -/
+private lemma classLawAny {Z : Type w} (R : Setoid Y) (φ : Y → Z)
+    (ok : ∀ a b, R.r a b → φ a = φ b) : ∃! h : Classes R → Z, h ∘ project R = φ := by
+  have only {h k : Classes R → Z} (hh : h ∘ project R = φ) (hk : k ∘ project R = φ) :=
+    forcedAny (classOnto R) hh hk
+  obtain ⟨h, hh⟩ := formulaAny (classOnto R) φ fun a b e => ok a b ((classTest R a b).mp e)
+  exact ⟨h, hh, fun _ hk => only hk hh⟩
+
 /-- cat.forks.scheme-law.proof, forward direction with arbitrary test sets. -/
 private lemma schemeUniversal (R : Setoid Y) (q : Y → Q) (s : Scheme R q) :
     Universal.{u,v,w} R q := by
@@ -47,11 +77,11 @@ private lemma schemeUniversal (R : Setoid Y) (q : Y → Q) (s : Scheme R q) :
   intro Z k hk
   -- Step 1. Surjectivity forces each value.
   have only {h j : Q → Z} (hh : h ∘ q = k) (hj : j ∘ q = k) : h = j :=
-    forced s.onto hh hj
+    forcedAny s.onto hh hj
   -- Step 2. Equal names have the same value.
   have defined : ∃ h : Q → Z, h ∘ q = k := by
     have well (a b : Y) (e : q a = q b) := hk a b (s.separates a b e)
-    exact formula s.onto k well
+    exact formulaAny s.onto k well
   obtain ⟨h, hh⟩ := defined
   exact ⟨h, hh, fun _ hj => only hj hh⟩
 
@@ -118,7 +148,7 @@ theorem kernelPair (R : Setoid Y) :
   -- Step 4. Factor by the class law.
   have factors (Z : Type w) (k : Y → Z) (e : k ∘ first R = k ∘ second R) :
       ∃! h : Classes R → Z, h ∘ project R = k :=
-    classLaw R k ((translate R Z k).mp e)
+    classLawAny R k ((translate R Z k).mp e)
   exact ⟨returns.1, returns.2, translate R, commutes, factors⟩
 
 /-- cat.forks.scheme-coequaliser.proof, part 3 from a scheme, for any test universe. -/

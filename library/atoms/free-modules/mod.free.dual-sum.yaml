@@ -1,0 +1,32 @@
+id: mod.free.dual-sum
+kind: statement
+cluster: free-modules
+status: draft
+body: |-
+  Let $R$ be a commutative ring with $1$ and let $(M_i)_{i \in I}$ be a family of $R$-modules. The index set $I$ may be infinite or empty. The **direct sum** $\bigoplus_i M_i$ consists of the families $m = (m_i)_{i \in I}$ with $m_i \in M_i$ and $m_i \ne 0$ for only finitely many $i$, with entrywise operations. The **injection** $\iota_j \colon M_j \to \bigoplus_i M_i$ puts an element at index $j$ and $0$ elsewhere.
+
+  Restriction to the summands,
+  $$\Phi \colon \Bigl(\bigoplus_{i \in I} M_i\Bigr)^{\!\vee} \to \prod_{i \in I} M_i^\vee, \qquad \Phi(f) = (f \circ \iota_i)_{i \in I},$$
+  is an isomorphism of $R$-modules. Its inverse $\Psi$ sends a family $g = (g_i)_{i \in I}$ of functionals to
+  $$\Psi(g)(m) = \sum_{i \in I} g_i(m_i) .$$
+  This sum is finite for every $m$. The family $g$ itself is arbitrary, and infinitely many of the $g_i$ may be nonzero.
+
+  *Degenerate case.* If $I$ is empty, then $\bigoplus_i M_i = \lbrace 0 \rbrace$, and both sides have exactly one element.
+source:
+  path: library/sources/A.p558-561.dual-sum.json
+  part: dual-sum
+references:
+- A.p558-561.hom-products
+- A.p558-561.dual-sum
+requires:
+- atom: mod.free.dual-module
+  capability: read
+  reason: Both sides are built from modules of functionals with pointwise operations.
+- atom: mod.balance.linear
+  capability: read
+  reason: The summands are modules, and the isomorphism preserves sums and scalar multiples.
+relations:
+- relation: contrasts-with
+  target: grp.products.coproduct-of-abelian-groups
+  reason: That theorem treats homomorphisms into any abelian group B. Here the target is the ring R itself, and the
+    isomorphism respects scalars. The two meet when R = ℤ and B = ℤ.

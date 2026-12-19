@@ -1,0 +1,48 @@
+id: mod.free.dual
+kind: statement
+cluster: free-modules
+status: draft
+body: |-
+  Let $R$ be a commutative ring with $1$ and let $M$ be an $R$-module with a basis $b = (b_i)_{i \in I}$. Write $(x_i)_{i \in I}$ for the coordinates of $x \in M$, and $R^I$ for the module of all functions $I \to R$.
+
+  1. The map
+  $$E \colon M^\vee \to R^I, \qquad E(f) = \bigl(f(b_i)\bigr)_{i \in I},$$
+  is an isomorphism of $R$-modules. Its inverse $P$ sends a function $u \colon I \to R$ to the functional
+  $$P(u)(x) = \sum_{i \in I} x_i\, u_i .$$
+  The sum is finite because $x$ has finitely many nonzero coordinates.
+
+  The **coordinate functional** $\check b_j \in M^\vee$ sends $x$ to its coordinate $x_j$.
+
+  2. The family $(\check b_i)_{i \in I}$ is linearly independent. A functional $f$ is a combination of it if and only if $f(b_i) \ne 0$ for only finitely many $i$, and then $f = \sum_i f(b_i)\,\check b_i$.
+
+  3. If $I$ is finite, then $(\check b_i)_{i \in I}$ is a basis of $M^\vee$, called the **dual basis**. In that case
+  $$J \colon M \to M^\vee, \quad J(x) = \sum_i x_i\, \check b_i \qquad\text{and}\qquad K \colon M^\vee \to M, \quad K(f) = \sum_i f(b_i)\, b_i$$
+  are inverse isomorphisms, and $J(b_i) = \check b_i$.
+
+  So $E$ carries the functionals that are combinations of the $\check b_i$ onto the functions of finite support, and it carries all of $M^\vee$ onto all functions. For infinite $I$ and $R \ne \lbrace 0 \rbrace$ these differ, by [[mod.free.false-dual-basis.witness]].
+source:
+  path: library/sources/A.p558-561.dual-sum.json
+  part: dual
+references:
+- A.p558-561.dual-free
+- A.p558-561.remark-5-8
+- A.p562-565.dual-basis
+- A.p566-569.x5.7
+- mod.free.false-dual-basis.witness
+requires:
+- atom: mod.free.dual-module
+  capability: read
+  reason: The domain of E is the module of linear functionals on M.
+- atom: mod.free.basis
+  capability: read
+  reason: Read bases, combinations with finitely many nonzero coefficients, and linear independence.
+- atom: mod.free.coordinates
+  capability: read
+  reason: The inverse map and the coordinate functionals use the coordinates of x in the basis.
+relations:
+- relation: generalises
+  target: cat.bidual.finite
+  reason: Part 3 over a field is that theorem on finite dual bases.
+- relation: generalises
+  target: cat.bidual.matching
+  reason: The isomorphism J over a field is the map that sends a finite basis to its dual basis.

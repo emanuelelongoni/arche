@@ -1,0 +1,25 @@
+id: mod.free.false-dual-basis
+kind: refuted-claim
+cluster: free-modules
+status: draft
+body: |-
+  Let $R$ be a commutative ring with $1$ and let $M$ be an $R$-module with a basis $(b_i)_{i \in I}$. Then the coordinate functionals $(\check b_i)_{i \in I}$ generate $M^\vee$.
+
+  This is part 3 of [[mod.free.dual]] without the hypothesis that $I$ is finite.
+source:
+  path: library/sources/A.p558-561.dual-sum.json
+  part: false-dual-basis
+references:
+- A.p558-561.remark-5-8
+- arche.dual.sum-of-entries
+- mod.free.dual
+requires:
+- atom: mod.free.dual
+  capability: read
+  reason: The coordinate functionals of a basis are defined there.
+- atom: mod.free.dual-module
+  capability: read
+  reason: The family is asked to generate the module of all linear functionals on M.
+- atom: mod.free.basis
+  capability: read
+  reason: To generate means to reach every element by a combination with finitely many nonzero coefficients.

@@ -1,0 +1,23 @@
+id: mod.free.dual-module
+kind: definition
+cluster: free-modules
+status: draft
+body: |-
+  Let $R$ be a commutative ring with $1$ and let $M$ be an $R$-module. A **linear functional** on $M$ is a linear map $M \to R$. The **dual** $M^\vee = \operatorname{Hom}_R(M, R)$ is the set of linear functionals on $M$ with the operations
+  $$(f + g)(m) = f(m) + g(m), \qquad (rf)(m) = r\,f(m) .$$
+  It is again an $R$-module, and its zero is the functional with value $0$ everywhere.
+
+  *Why $R$ is commutative.* The map $rf$ has to be linear. Since $(rf)(sm) = r s\,f(m)$ and $s\,(rf)(m) = s r\,f(m)$, the two agree for every $s$ because $rs = sr$.
+source:
+  path: library/sources/A.p558-561.dual-sum.json
+  part: dual-module
+references:
+- A.p558-561.dual
+requires:
+- atom: mod.balance.linear
+  capability: read
+  reason: A functional is a linear map whose target is R, seen as a module over itself.
+relations:
+- relation: generalises
+  target: cat.bidual.dual
+  reason: The dual of a vector space is the case in which R is a field.

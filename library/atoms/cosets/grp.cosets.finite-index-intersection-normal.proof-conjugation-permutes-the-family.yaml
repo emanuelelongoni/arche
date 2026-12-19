@@ -1,0 +1,58 @@
+id: grp.cosets.finite-index-intersection-normal.proof-conjugation-permutes-the-family
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof that the intersection is normal: conjugation permutes the family.**
+
+  *Idea.* Conjugation by $g$ moves the members of $\mathcal{F}$ around among themselves and leaves none out. The intersection of the whole family does not depend on the order in which its members are listed, so it does not move.
+
+  Fix $g \in G$.
+
+  *Step 1: conjugation keeps us inside $\mathcal{F}$.* If $K \in \mathcal{F}$, then $gKg^{-1}$ is a subgroup of $G$ with $[G : gKg^{-1}] = [G:K]$ ([[grp.cosets.conjugate-subgroup]], parts 1 and 3). So $gKg^{-1} \in \mathcal{F}$.
+
+  *Step 2: every member of $\mathcal{F}$ is reached.* By step 1 there are maps $\gamma_g : \mathcal{F} \to \mathcal{F}$, $K \mapsto gKg^{-1}$, and $\gamma_{g^{-1}} : \mathcal{F} \to \mathcal{F}$, $K \mapsto g^{-1}Kg$. They undo each other: $g(g^{-1}Kg)g^{-1} = K$ and $g^{-1}(gKg^{-1})g = K$. So $\gamma_g$ is a permutation of $\mathcal{F}$, with inverse $\gamma_{g^{-1}}$.
+
+  *Step 3: the intersection does not move.* This is the decisive step. The map $x \mapsto gxg^{-1}$ is a bijection of $G$, so it carries an intersection to the intersection of the images:
+
+  $$gRg^{-1} = \bigcap_{K \in \mathcal{F}} gKg^{-1} = \bigcap_{K \in \mathcal{F}} \gamma_g(K) = \bigcap_{L \in \mathcal{F}} L = R .$$
+
+  The third equality is step 2: as $K$ runs through $\mathcal{F}$, so does $L = \gamma_g(K)$.
+
+  Since $g$ was arbitrary, $gRg^{-1} = R$ for every $g \in G$, and $R$ is normal. $\blacksquare$
+
+  *Where the hypothesis enters.* Finite index is used only in step 1, as a property that a conjugate inherits. The proof never uses, and does not show, that $R$ or $gRg^{-1}$ belongs to $\mathcal{F}$.
+source:
+  path: library/index/RG/chapter-8.json
+proves: grp.cosets.finite-index-intersection-normal
+references:
+- grp.cosets.conjugate-subgroup
+annotations:
+  provenance:
+  - 'Written by Archē for #398.'
+requires:
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: A conjugate of a subgroup is a subgroup of the same index.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: Conjugation by g is a bijection of G, so it carries an intersection to the intersection of the images.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Conclude normality from gRg⁻¹ = R for every g.
+steps:
+- id: stays
+  output: A conjugate of a subgroup of finite index has the same finite index.
+- id: permutes
+  output: K ↦ gKg⁻¹ and K ↦ g⁻¹Kg are maps of 𝓕 to itself that undo each other.
+  after:
+  - stays
+- id: fixed
+  output: gRg⁻¹ is the intersection of the conjugates gKg⁻¹, which is R because the conjugates are the members of
+    𝓕 again.
+  after:
+  - permutes
+- id: normal
+  output: gRg⁻¹ = R for every g, so R is normal.
+  after:
+  - fixed

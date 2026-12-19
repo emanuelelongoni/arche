@@ -1,0 +1,31 @@
+id: grp.cosets.self-normalising
+kind: definition
+cluster: cosets
+status: draft
+body: |-
+  **Definition (self-normalising subgroup).** A subgroup $H$ of a group $G$ is *self-normalising in $G$* if it is equal to its own normaliser:
+
+  $$N_G(H) = H .$$
+
+  Every subgroup normalises itself, so $H \le N_G(H)$ always holds ([[grp.cosets.normaliser-universal-property]]). The condition is the other inclusion: an element $g \in G$ with $gHg^{-1} = H$ lies in $H$. Equivalently, for every $g \in G$, $gHg^{-1} = H$ if and only if $g \in H$.
+
+  *The opposite of normal.* $H$ is normal when its normaliser is as large as possible, $N_G(H) = G$, and self-normalising when its normaliser is as small as possible. Both happen together only for $H = G$. So a proper self-normalising subgroup is never normal. The trivial subgroup is normal, so it is self-normalising only in the trivial group.
+
+  *The ambient group matters.* The same $H$ can be self-normalising in one group and not in a larger one ([[grp.cosets.eg-transposition-self-normalising-or-not]]). For finite index, $H$ is self-normalising exactly when it has $[G:H]$ conjugates, the largest number possible ([[grp.actions.number-of-conjugates]]).
+source:
+  path: library/index/RG/chapter-13.json
+references:
+- grp.cosets.normaliser-universal-property
+- grp.cosets.eg-transposition-self-normalising-or-not
+- grp.actions.number-of-conjugates
+annotations:
+  provenance:
+  - 'Written by Archē for #398.'
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The definition compares H with its normaliser in G.
+relations:
+- relation: contrasts-with
+  target: grp.cosets.normal-subgroup
+  reason: Normal means that the normaliser is G, self-normalising that it is H. A proper subgroup cannot be both.

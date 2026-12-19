@@ -1,0 +1,32 @@
+id: x.grp.cosets.prime-index-one-two-sided-coset.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  *Idea.* Look at all elements that behave like $a$, not at $a$ alone. They form the normaliser $N_G(H)$, and a subgroup of prime index leaves the normaliser only two possible values.
+
+  The hypotheses are those of [[grp.cosets.prime-index-one-two-sided-coset]], with $G$ finite: the index $[G:H]$ is prime, and $aH = Hb$ is a left coset other than $H$ that is also a right coset. So $H$ is normal in $G$. $\blacksquare$
+
+  *How the proof of that theorem goes.* From $aH = Hb$ one gets $aHa^{-1} = H$, so $a$ lies in $N_G(H)$ and not in $H$. The subgroup $N_G(H)$ is therefore strictly larger than $H$. A subgroup of prime index is maximal, so $N_G(H) = G$. The details are in [[grp.cosets.prime-index-one-two-sided-coset.proof-enlarge-to-the-normaliser]].
+
+  *Where the hypotheses enter.* Primality is needed, as that proof shows by an example. The finiteness of $G$ is not: only the index has to be finite, and a prime number is.
+source:
+  path: library/index/RG/chapter-8.json
+solves: x.grp.cosets.prime-index-one-two-sided-coset
+references:
+- grp.cosets.prime-index-one-two-sided-coset
+- grp.cosets.prime-index-one-two-sided-coset.proof-enlarge-to-the-normaliser
+annotations:
+  provenance:
+  - 'Written by Archē for #398.'
+requires:
+- atom: grp.cosets.prime-index-one-two-sided-coset
+  capability: apply
+  reason: Apply the theorem to the given subgroup of prime index and the given coset.
+steps:
+- id: match
+  output: The index is prime and aH ≠ H is also a right coset, which are the hypotheses of the theorem.
+- id: conclude
+  output: H is normal in G.
+  after:
+  - match

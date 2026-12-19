@@ -36,6 +36,9 @@ annotations:
   packaging:
   - Direct; a chain of equivalences.
 requires:
+- atom: grp.cosets.self-normalising
+  capability: read
+  reason: The property N_G(S) = S is the one being characterised.
 - atom: grp.sylow.counting
   capability: apply
   reason: The number of Sylow conjugates is the index of the normaliser, and the Sylow subgroup has index

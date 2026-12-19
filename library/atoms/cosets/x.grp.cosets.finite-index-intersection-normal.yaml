@@ -1,0 +1,26 @@
+id: x.grp.cosets.finite-index-intersection-normal
+kind: problem
+cluster: cosets
+status: draft
+body: |-
+  Let $G$ be a group, not assumed to be finite, and let $M$ be the intersection of all the subgroups of $G$ that have finite index in $G$. Show that $M$ is a normal subgroup of $G$.
+
+  *Caution.* $M$ need not have finite index in $G$, so an argument that uses $[G:M] < \infty$ is not complete.
+source:
+  path: library/index/RG/chapter-8.json
+task:
+  level: 2
+  marking: judged
+  form: prove
+references:
+- grp.cosets.false-infinite-intersection-finite-index
+annotations:
+  provenance:
+  - 'Written by Archē for #398.'
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The family consists of the subgroups with finitely many cosets.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality is what has to be shown.

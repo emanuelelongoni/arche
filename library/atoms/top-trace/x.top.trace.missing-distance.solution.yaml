@@ -32,6 +32,20 @@ source:
   path: library/sources/B.x2.3.json
   part: solution
 solves: x.top.trace.missing-distance
+lean:
+  path: lean/Arche/Lessons/Topology/MissingDistance.lean
+  declaration: Arche.Lessons.Topology.MissingDistance.exercise
+  scope: >-
+    Both parts. For every countable metric space in any universe and all x ≠ y, the first clause gives
+    the radius s of step 1 and says that the two sets of step 2 are open, nonempty, disjoint and cover
+    the space, with x in the first and y in the second. The second clause says that a countable metric
+    space with two different points is not connected. The third says that the natural numbers are countable
+    and have three different points, that any two nonempty open sets of the cofinite topology meet, and that
+    this space is connected. The lemmas missing, cut, nearOpen with farOpen, metricDisconnected, cofiniteMeet
+    and cofiniteConnected are steps 1, 2, 3, 4, 6 and 7, and step 5 is inside exercise. Step 6 is Arche.Separation.overlap,
+    the same argument. The uncountability of the interval is quoted. Connected is the definition top.trace.connected
+    word for word, compared with Mathlib in connected_iff_isPreconnected. The companion cofiniteOpen checks
+    the topology, and atMostOne is the remark on spaces with at most one point.
 references:
 - arche.trace.missing-distance
 - B.x2.3.rationals
@@ -47,6 +61,9 @@ requires:
 - atom: top.limits.continuity
   capability: apply
   reason: In step 3 a union of open balls is open.
+- atom: top.base.sizes
+  capability: apply
+  reason: In step 1 the set of distances is the image of a countable set, hence countable.
 - atom: top.trace.interval-uncountable
   capability: apply
   reason: In step 1 the countable set of distances cannot fill the interval (0, r).

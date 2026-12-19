@@ -1,0 +1,39 @@
+id: x.grp.permutations.finitary-groups-compared.solution
+kind: solution
+cluster: permutations
+status: draft
+body: |-
+  **Answer.** $A_X \subset H_X \subset S_X$, and both containments are proper. Each group is normal in every larger one. The indices are
+
+  $$[H_X : A_X] = 2, \qquad [S_X : H_X] = \infty, \qquad [S_X : A_X] = \infty .$$
+
+  In the notation of the library, $H_X = \operatorname{FSym}(X)$, and $A_X = \operatorname{FAlt}(X)$ by the description through transpositions in [[grp.permutations.finitary-alternating-group]].
+
+  (a) A product of finitely many transpositions moves only finitely many points, so $A_X \subseteq H_X$, and $H_X \subseteq S_X$ by definition. Both containments are proper, because the indices found in (c) are not $1$.
+
+  (b) By part 1 of [[grp.permutations.finitary-groups-in-the-symmetric-group]], $H_X$ and $A_X$ are normal in $S_X$. A subgroup that is normal in $S_X$ is normal in every subgroup of $S_X$ that contains it, so $A_X$ is also normal in $H_X$.
+
+  (c) The sign is a homomorphism from $H_X$ to $\lbrace 1, -1 \rbrace$ with kernel $A_X$. It takes the value $-1$ on a transposition, and there is one because $X$ has two points. So $[H_X : A_X] = 2$, as recorded in [[grp.permutations.finitary-alternating-group]]. The other two indices are infinite by part 2 of [[grp.permutations.finitary-groups-in-the-symmetric-group]]: the powers of a permutation that shifts a sequence $(x_k)_{k \in \mathbb{Z}}$ of distinct points lie in pairwise different cosets. $\blacksquare$
+source:
+  path: library/evidence/roman-index-groups.md
+solves: x.grp.permutations.finitary-groups-compared
+lean:
+  path: lean/Arche/Lessons/Permutations/FinitaryInSymmetric.lean
+  declaration: Arche.Lessons.Permutations.FinitaryInSymmetric.groups_compared
+  scope: >-
+    The whole answer for every infinite set. The first conjunct identifies evenFinitary X, the kernel of the
+    sign on the finitary permutations, with the products of an even number of transpositions, which is the
+    group A of the problem. The others are the three proper containments, the three normality claims, the
+    index 2 and the two infinite indices, as infinite sets of left cosets. The index 2 is the lemma
+    index_two, from the kernel and the two values of the sign. The proper containments follow from the
+    indices, as in (a).
+references:
+- grp.permutations.finitary-alternating-group
+- grp.permutations.finitary-groups-in-the-symmetric-group
+requires:
+- atom: grp.permutations.finitary-groups-in-the-symmetric-group
+  capability: apply
+  reason: Gives normality in the full symmetric group and the two infinite indices.
+- atom: grp.permutations.finitary-alternating-group
+  capability: apply
+  reason: Identifies products of an even number of transpositions with the kernel of the sign, of index 2.

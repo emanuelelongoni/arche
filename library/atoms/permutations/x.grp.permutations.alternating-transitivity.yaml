@@ -1,0 +1,22 @@
+id: x.grp.permutations.alternating-transitivity
+kind: problem
+cluster: permutations
+status: draft
+body: |-
+  Call a subgroup $H$ of $S_n$ *$k$-transitive*, for $1 \le k \le n$, if for any distinct points $i_1, \dots, i_k$ and any distinct points $j_1, \dots, j_k$ of $\lbrace 1, \dots, n \rbrace$ there is $\sigma \in H$ with $\sigma(i_u) = j_u$ for $u = 1, \dots, k$. The two lists may share points.
+
+  Let $n \ge 3$.
+
+  (a) Prove that $A_n$ is $(n-2)$-transitive.
+  (b) Is $A_n$ $(n-1)$-transitive? Is it $n$-transitive? Prove your answers for every $n \ge 3$.
+source:
+  path: library/evidence/roman-index-groups.md
+task:
+  level: 2
+  marking: judged
+  form: prove
+references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The question is about the group of even permutations.

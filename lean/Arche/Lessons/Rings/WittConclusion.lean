@@ -18,7 +18,7 @@ theorem dimensionOne {R : Type*} [Ring R] [Finite R] (hne : (0 : R) ≠ 1)
     rw [hn, pow_zero] at card
     exact (Finite.one_lt_card_iff_nontrivial.mpr (inferInstance : Nontrivial R)).ne' card
   have classes := wittClasses hne inv C hC card
-  obtain ⟨_, _, d, _, _, _, _, _, bounds, exactDiv, _, eq, _⟩ := classes
+  obtain ⟨_, _, d, _, _, _, _, _, _, bounds, exactDiv, _, eq, _⟩ := classes
   exact (classEquation big positive d bounds exactDiv eq).2
 
 /-- x.ring.witt.conclude.solution step 2, also used in x.ring.witt.solution
@@ -76,6 +76,8 @@ theorem wittExercise {R : Type*} [Ring R] [Finite R] (hne : (0 : R) ≠ 1)
         Nat.card {u : Rˣ // ∀ v : Rˣ, u * v = v * u} = Nat.card C - 1 ∧
         (∀ i, ¬ ∀ v : Rˣ, x i * v = v * x i) ∧
         (∀ u : Rˣ, (¬ ∀ v : Rˣ, u * v = v * u) → ∃! i, IsConj (x i) u) ∧
+        (∀ i, ∃ Z : Submodule C R, (∀ r, r ∈ Z ↔ (x i : R) * r = r * x i) ∧
+          Module.finrank C Z = d i) ∧
         (∀ i, Nat.card {u : Rˣ // x i * u = u * x i} = Nat.card C ^ d i - 1) ∧
         (∀ i, 0 < d i ∧ d i < n) ∧
         (∀ i, (Nat.card C : ℤ) ^ d i - 1 ∣ (Nat.card C : ℤ) ^ n - 1) ∧
@@ -92,7 +94,7 @@ theorem wittExercise {R : Type*} [Ring R] [Finite R] (hne : (0 : R) ≠ 1)
   have centralisers := wittCentralisers hne inv C hC card
   -- Part 3. Form the class equation.
   have classes := wittClasses hne inv C hC card
-  obtain ⟨r, x, d, _, count, nc, reps, orders, bounds, exactDiv, sizes, eq, _⟩ := classes
+  obtain ⟨r, x, d, _, count, nc, reps, spaces, orders, bounds, exactDiv, sizes, eq, _⟩ := classes
   let : Nontrivial R := ⟨0, 1, hne⟩
   -- Part 4. Apply the cyclotomic argument.
   have cyclotomic := classEquation (q := Nat.card C)
@@ -104,7 +106,7 @@ theorem wittExercise {R : Type*} [Ring R] [Finite R] (hne : (0 : R) ≠ 1)
     rw [cyclotomic.2, pow_one] at card
     exact card
   exact ⟨p, k, n, hp, ⟨hk, hn, size, residue, iso, rank, card⟩, centralisers,
-    ⟨r, x, d, count, nc, reps, orders, bounds, exactDiv, sizes, eq⟩,
+    ⟨r, x, d, count, nc, reps, spaces, orders, bounds, exactDiv, sizes, eq⟩,
     cyclotomic, one, whole, fun r => (hC r).mp (whole r)⟩
 
 /-- ring.witt.wedderburn.proof, including the one-element ring. -/

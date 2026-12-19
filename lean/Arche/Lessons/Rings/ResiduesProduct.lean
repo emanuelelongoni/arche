@@ -124,4 +124,26 @@ theorem productSolution.{u} :
     rw [numeratorsAt, fractionAt]
     simpa [n] using ha
 
+/-- x.ring.residues.prime-product.solution, steps 1 and 2. Extension and product. -/
+theorem primeProductSolution.{u} :
+    (∀ (B : Type u) [CommRing B]
+      (f : ∀ p r : ℕ, p.Prime → 0 < r → B →+* ZMod (p ^ r)),
+    (∀ (p : ℕ) (hp : p.Prime) (s r : ℕ) (hs : 0 < s) (hr : 0 < r) (h : s ≤ r) (b : B),
+      reducePower p s r h (f p r hp hr b) = f p s hp hs b) →
+    ∃! g : ∀ n : Modulus, B →+* ZMod n.val,
+      (∀ (m n : Modulus) (h : m.val ∣ n.val) (b : B), reduceAll m n h (g n b) = g m b) ∧
+      ∀ (p r : ℕ) (hp : p.Prime) (hr : 0 < r), g ⟨p ^ r, pow_pos hp.pos r⟩ = f p r hp hr) ∧
+    (∀ (B : Type u) [CommRing B] (h : ∀ p : Nat.Primes, B →+* families (reducePower p.val)),
+      ∃! F : B →+* families reduceAll, ∀ p : Nat.Primes, (restrict p.property.pos).comp F = h p) ∧
+    (∃ θ : families reduceAll ≃+* ∀ p : Nat.Primes, families (reducePower p.val),
+      ∀ x p, θ x p = restrict p.property.pos x) ∧
+    ∃ T : AddMonoid.End Circle ≃+* ∀ p : Nat.Primes, families (reducePower p.val),
+      (∀ f (p : Nat.Primes) (r : ℕ),
+        fraction ⟨p.val ^ r, pow_pos p.property.pos r⟩ ((T f p).val r) =
+          f (point (1 / (p.val : ℚ) ^ r))) ∧
+      ∀ f (p : Nat.Primes) (r : ℕ) (a : ℤ),
+        f (point (1 / (p.val : ℚ) ^ r)) = point (a / (p.val : ℚ) ^ r) →
+          (T f p).val r = a :=
+  ⟨fun _ _ => combine, productSolution⟩
+
 end Arche.Residues

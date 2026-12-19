@@ -187,7 +187,7 @@ theorem factor {S X T : Type*} (s : S → X) (a : T → X) (h : ∀ t, a t ∈ S
     ∃ f : T → S, ∀ t, s (f t) = a t := ⟨fun t => (h t).choose, fun t => (h t).choose_spec⟩
 
 /-- An arrow factors through `s` when its values lie in the image of `s`, if every function whose
-composite with `s` is an arrow is itself an arrow. -/
+composite with `s` is `a` is itself an arrow. -/
 theorem belowByValues (F : Functions.{u, v, w} C) {S X T : C} (s : S ⟶ X) (a : T ⟶ X)
     (lift : ∀ f : F.carrier T → F.carrier S, (∀ t, F.fn s (f t) = F.fn a t) → ∃ g : T ⟶ S, F.fn g = f) :
     Below a s ↔ ∀ t, F.fn a t ∈ Set.range (F.fn s) := by

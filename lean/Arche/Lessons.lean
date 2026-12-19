@@ -68,6 +68,7 @@ import Arche.Lessons.Foundations.GeneratedSubgroup
 import Arche.Lessons.Foundations.GeneratorsAndTotient
 import Arche.Lessons.Foundations.GroupAxioms
 import Arche.Lessons.Foundations.MixedSheet
+import Arche.Lessons.Foundations.OrderIsomorphismBounds
 import Arche.Lessons.Foundations.OrderOfElement
 import Arche.Lessons.Foundations.OrderOfPower
 import Arche.Lessons.Foundations.RationalGenerators

@@ -48,3 +48,47 @@ complete homomorphism arises in this way, which is needed for the comparison.
 We prove all of it. The book announces that the two categories are equivalent
 in a sense explained later. We do not use that word. We say what is matched
 with what.
+
+## Products and coproducts in particular categories
+
+Ticket #498. Cluster [cat-product-examples](../clusters/cat-product-examples.json).
+
+| Unit | PDF | Atoms |
+|---|---|---|
+| `S.n12.2.pos` | 117–118 | [Products of ordered sets](../atoms/cat-product-examples/cat.product-examples.ordered-sets.yaml) and the [proof](../atoms/cat-product-examples/cat.product-examples.ordered-sets.proof.yaml) |
+| `S.n12.2.prop`, `S.n12.7.prop` | 118–119, 127 | [Conjunction and disjunction](../atoms/cat-product-examples/cat.product-examples.entailment.yaml) and the [proof](../atoms/cat-product-examples/cat.product-examples.entailment.proof.yaml) |
+| `S.n12.2.slice` | 119 | [Products in a slice are pullbacks](../atoms/cat-product-examples/cat.product-examples.slice.yaml) and the [proof](../atoms/cat-product-examples/cat.product-examples.slice.proof.yaml) |
+| `S.n12.2.two-set` | 119 | [Two categories without all products](../atoms/cat-product-examples/cat.product-examples.missing.yaml), second half |
+| `S.n12.2.preorder`, `S.n12.7.preorder` | 119–120, 127 | [Products and coproducts in a preorder](../atoms/cat-product-examples/cat.product-examples.preorder.yaml), the [proof](../atoms/cat-product-examples/cat.product-examples.preorder.proof.yaml), and the first half of the atom on missing products |
+| `S.n12.4.swap-on-square` | 122 | [The swap on a square](../atoms/cat-product-examples/cat.product-examples.swap.yaml) and the [proof](../atoms/cat-product-examples/cat.product-examples.swap.proof.yaml) |
+| `S.n12.7.injections` | 126 | [The claim that injections are injective](../atoms/cat-product-examples/cat.product-examples.injections.yaml) and the [witness](../atoms/cat-product-examples/cat.product-examples.injections.witness.yaml) |
+| `S.n12.7.set` | 126 | [The coproduct of two sets](../atoms/cat-product-examples/cat.product-examples.disjoint-union.yaml) and the [proof](../atoms/cat-product-examples/cat.product-examples.disjoint-union.proof.yaml) |
+| `S.n12.7.finord` | 126–127 | [Addition and multiplication](../atoms/cat-product-examples/cat.product-examples.finite-ordinals.yaml) and the [proof](../atoms/cat-product-examples/cat.product-examples.finite-ordinals.proof.yaml) |
+| `S.t59.1` | 141 | [Products of graphs](../atoms/cat-product-examples/cat.product-examples.graphs.yaml) and the [proof](../atoms/cat-product-examples/cat.product-examples.graphs.proof.yaml) |
+| `S.t59.2` | 141–142 | [Products of sets with an idempotent](../atoms/cat-product-examples/cat.product-examples.idempotents.yaml) and the [proof](../atoms/cat-product-examples/cat.product-examples.idempotents.proof.yaml) |
+
+One [problem](../atoms/cat-product-examples/x.cat.product-examples.two-categories.yaml)
+sets the two-part challenge of §14.6.
+
+Where our argument differs from the book:
+
+* **A fault in print, PDF 122.** The book names the identity and the swap on
+  X × X as two isomorphisms, without a condition on the set X. They are equal
+  if X has at most one member. Our statement gives the exact condition, in any category.
+* For sets with at most two members the book says that a product of two
+  two-member sets needs four members. This has to be shown for every object of
+  the small category, not only for the set of pairs. We count the arrows from
+  a one-element set.
+* For preorders the book says that some pairs have no greatest lower bound and
+  gives no example. We give one with two lower bounds and no greatest one.
+* The book warns that injections need not be injective and gives no example.
+  Ours are the rings of integers modulo 2 and modulo 3.
+* For the slice the book treats sets only. We prove that a product in any slice
+  is a pullback, and take the case of sets from the atom on pullbacks.
+* For finite ordinals the book makes a remark. We give the arrows, and show by
+  counting arrows that no other number is a coproduct or a product.
+* For graphs the book calls the last check routine. It is written out. For sets
+  with an idempotent the proof follows the book.
+
+The examples on groups and spaces in §12.2 and §12.7 have atoms elsewhere, and
+are not part of this ticket.

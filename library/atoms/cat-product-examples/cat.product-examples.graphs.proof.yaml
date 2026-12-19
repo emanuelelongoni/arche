@@ -1,0 +1,45 @@
+id: cat.product-examples.graphs.proof
+kind: proof
+cluster: cat-product-examples
+status: draft
+body: |-
+  *Idea.* A graph is two sets with two functions between them. Take the product of the sets of vertices and the product of the sets of edges. Everything about sources and targets can then be read in the two entries.
+
+  *Step 1: the graph and its projections.* Put $s(e, e') = (s_G(e), s_H(e'))$ and $t(e, e') = (t_G(e), t_H(e'))$. These are functions from pairs of edges to pairs of vertices, so $G \times H$ is a graph. The first entry of $s(e, e')$ is $s_G(e)$, and the first entry of $(e, e')$ is $e$. So $\pi_1$ sends the source of $(e, e')$ to the source of $\pi_1(e, e')$. The same holds for targets and for $\pi_2$. So $\pi_1$ and $\pi_2$ are homomorphisms. This proves part 1.
+
+  *Step 2: the only candidate.* Let $\varphi \colon K \to G$ and $\psi \colon K \to H$ be homomorphisms of graphs. Suppose that $u \colon K \to G \times H$ satisfies $\pi_1 \circ u = \varphi$ and $\pi_2 \circ u = \psi$. Composition is taken separately on vertices and on edges. So for every vertex $z$ and every edge $d$ of $K$
+  $$u_V(z) = (\varphi_V(z), \psi_V(z)), \qquad u_E(d) = (\varphi_E(d), \psi_E(d)) .$$
+  So there is at most one such $u$.
+
+  *Step 3: it is a homomorphism.* Define $u$ by these formulas. The source of $u_E(d)$ is
+  $$\bigl(s_G(\varphi_E(d)),\ s_H(\psi_E(d))\bigr) = \bigl(\varphi_V(s_K(d)),\ \psi_V(s_K(d))\bigr) = u_V(s_K(d)),$$
+  because $\varphi$ and $\psi$ respect sources. The same calculation with $t$ shows that $u$ respects targets. This is the decisive step. So $u$ is an arrow of $\mathsf{Graph}$, and it satisfies the two equations. This proves part 2. $\blacksquare$
+
+  *If a graph has no edges*, then $G \times H$ has no edges either. If one of them has no vertices, the product has none. The argument covers these cases.
+source:
+  path: library/evidence/smith-slices.md
+references: []
+proves: cat.product-examples.graphs
+annotations:
+  provenance:
+  - 'Written by Archē for #498.'
+requires:
+- atom: cat.graphs.multigraph
+  capability: apply
+  reason: Steps 1 and 3 check the conditions on sources and targets.
+- atom: cat.graphs.category
+  capability: apply
+  reason: Homomorphisms are composed separately on vertices and on edges.
+- atom: cat.products.binary
+  capability: apply
+  reason: Steps 2 and 3 are the two halves of its condition.
+steps:
+- id: graph
+  output: Sources and targets in the two entries make a graph, and the projections are homomorphisms.
+- id: candidate
+  output: The two equations fix the mediating map on vertices and on edges.
+- id: homomorphism
+  output: The map with these two entries respects sources and targets.
+  after:
+  - graph
+  - candidate

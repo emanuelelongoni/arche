@@ -1,0 +1,36 @@
+id: cat.product-examples.graphs
+kind: statement
+cluster: cat-product-examples
+status: draft
+body: |-
+  **Theorem (products of graphs).** Let $G$ and $H$ be directed multigraphs ([[cat.graphs.multigraph]]). Define $G \times H$ as follows. Its vertices are the pairs $(x, x')$ of a vertex $x$ of $G$ and a vertex $x'$ of $H$. Its edges are the pairs $(e, e')$ of an edge $e$ of $G$ and an edge $e'$ of $H$. If $e \colon x \to y$ and $e' \colon x' \to y'$, then
+  $$(e, e') \colon (x, x') \to (y, y') .$$
+  Let $\pi_1 \colon G \times H \to G$ take the first entry of each vertex and each edge, and $\pi_2 \colon G \times H \to H$ the second.
+
+  1. $G \times H$ is a graph, and $\pi_1$ and $\pi_2$ are homomorphisms.
+  2. $G \times H$ with $\pi_1$ and $\pi_2$ is a product of $G$ and $H$ in the category $\mathsf{Graph}$ ([[cat.graphs.category]]). So any two graphs have a product.
+
+  *Example.* Let $I$ have two vertices $0$ and $1$ and a single edge $0 \to 1$. Then $I \times I$ has four vertices but only one edge, from $(0, 0)$ to $(1, 1)$. No edge starts or ends at $(0, 1)$ or $(1, 0)$. A picture of a square with four sides would be wrong. Its sides would have to be sent by $\pi_1$ or $\pi_2$ to an edge that stays at one vertex, and $I$ has no such edge.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.graphs.category
+- cat.graphs.multigraph
+annotations:
+  provenance:
+  - 'Written by Archē for #498.'
+requires:
+- atom: cat.graphs.multigraph
+  capability: read
+  reason: It defines graphs and their homomorphisms.
+- atom: cat.graphs.category
+  capability: read
+  reason: The product is taken in this category.
+- atom: cat.products.binary
+  capability: read
+  reason: Part 2 asserts a product.
+relations:
+- relation: illuminates
+  target: grp.free.eg-fibre-product
+  reason: There the edges carry labels, and only edges with equal labels are paired. With a single label it is the
+    product defined here.

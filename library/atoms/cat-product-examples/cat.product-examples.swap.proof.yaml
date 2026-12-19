@@ -1,0 +1,44 @@
+id: cat.product-examples.swap.proof
+kind: proof
+cluster: cat-product-examples
+status: draft
+body: |-
+  *Idea.* An arrow into $P$ is fixed by its two projections. So the question whether $\sigma$ is the identity is a question about $p_1$ and $p_2$.
+
+  *Step 1: swapping twice.* We have $p_1 \circ \sigma \circ \sigma = p_2 \circ \sigma = p_1$ and $p_2 \circ \sigma \circ \sigma = p_1 \circ \sigma = p_2$. The identity $1_P$ has the same two projections. By uniqueness $\sigma \circ \sigma = 1_P$. So $\sigma$ is its own inverse.
+
+  *Step 2: (a) implies (b).* If $\sigma = 1_P$, then $p_1 = p_1 \circ \sigma = p_2$.
+
+  *Step 3: (b) implies (c).* Let $p_1 = p_2$, and let $a, b \colon S \to X$ be arrows. The product gives an arrow $u \colon S \to P$ with $p_1 \circ u = a$ and $p_2 \circ u = b$. So $a = p_1 \circ u = p_2 \circ u = b$. This is the decisive step. Any two arrows with target $X$ can be put into one arrow to $P$.
+
+  *Step 4: (c) implies (a).* By (c) with $S = P$ the arrows $p_1$ and $p_2$ are equal. So $\sigma$ and $1_P$ have the same two projections, and they are equal.
+
+  *Step 5: sets.* The function $(x, x') \mapsto (x', x)$ satisfies the two equations for $\sigma$. If $X$ has two different members $x$ and $x'$, it moves $(x, x')$. If $X$ has at most one member, every pair in $X \times X$ has equal entries and is not moved. $\blacksquare$
+
+  Step 5 uses that $X \times X$ with the coordinate projections is a product of sets ([[cat.internal.pair]]).
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.internal.pair
+proves: cat.product-examples.swap
+annotations:
+  provenance:
+  - 'Written by Archē for #498.'
+requires:
+- atom: cat.products.binary
+  capability: apply
+  reason: Arrows into P with the same two projections are equal, and any two arrows to X can be paired.
+- atom: cat.internal.pair
+  capability: apply
+  reason: It gives the product of sets used in step 5.
+steps:
+- id: twice
+  output: The swap is its own inverse.
+- id: projections
+  output: If the swap is the identity, the projections are equal.
+- id: arrows
+  output: If the projections are equal, any two arrows S → X are equal.
+- id: back
+  output: If there is at most one arrow P → X, the swap is the identity.
+- id: sets
+  output: On pairs the swap moves (x, x′) when x ≠ x′.

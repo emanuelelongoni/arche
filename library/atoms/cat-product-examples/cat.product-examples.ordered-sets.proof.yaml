@@ -1,0 +1,53 @@
+id: cat.product-examples.ordered-sets.proof
+kind: proof
+cluster: cat-product-examples
+status: draft
+body: |-
+  *Idea.* For sets the pairs already form a product. So the mediating function exists and is the only one. What is left is to see that it is monotone. The componentwise order is made for this.
+
+  *Step 1: the order.* Each law is checked in the two components. From $x \le x$ and $y \le y$ we get $(x, y) \le (x, y)$. If $(x, y) \le (x', y') \le (x'', y'')$, then $x \le x' \le x''$ and $y \le y' \le y''$, so $(x, y) \le (x'', y'')$. If both orders are antisymmetric and $(x, y) \le (x', y') \le (x, y)$, then $x = x'$ and $y = y'$. This proves part 1.
+
+  *Step 2: the projections.* If $(x, y) \le (x', y')$, then $x \le x'$ and $y \le y'$ by definition. So $p_1$ and $p_2$ are monotone.
+
+  *Step 3: the mediating function.* Let $S$ be a preordered set, and let $f \colon S \to X$ and $g \colon S \to Y$ be monotone. By [[cat.internal.pair]] there is exactly one function $u \colon S \to X \times Y$ with $p_1 \circ u = f$ and $p_2 \circ u = g$, namely $u(s) = (f(s), g(s))$.
+
+  *Step 4: it is monotone.* Let $s \le t$ in $S$. Then $f(s) \le f(t)$ and $g(s) \le g(t)$. By the definition of the componentwise order this says exactly that $u(s) \le u(t)$. This is the decisive step. So $u$ is an arrow of $\mathsf{Preord}$, and it is the only one with the two equations. This proves part 2.
+
+  *Step 5: partial orders.* Let $X$ and $Y$ be partially ordered. By step 1, $X \times Y$ is an object of $\mathsf{Pos}$. The arrows of $\mathsf{Pos}$ are all the monotone maps between its objects. So steps 2 to 4, for partially ordered $S$, prove part 3. $\blacksquare$
+
+  *Why no other order will do.* Take $X = Y = S = \lbrace 0, 1 \rbrace$ with $0 \le 1$, and let $f$ and $g$ be the identity. Then $u(0) = (0, 0)$ and $u(1) = (1, 1)$ must be comparable, so fewer comparisons are not enough. The lexicographic order has more comparisons. It puts $(0, 1)$ before $(1, 0)$, and then $p_2$ is not monotone.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.internal.pair
+proves: cat.product-examples.ordered-sets
+annotations:
+  provenance:
+  - 'Written by Archē for #498.'
+requires:
+- atom: cat.internal.pair
+  capability: apply
+  reason: For sets it gives the mediating function and its uniqueness.
+- atom: cat.examples.monotone-maps
+  capability: apply
+  reason: Steps 2 and 4 check the condition for a monotone map.
+- atom: cat.examples.orders
+  capability: apply
+  reason: Step 5 uses that the category of partial orders has all monotone maps between its objects.
+steps:
+- id: order
+  output: The componentwise relation is a preorder, and a partial order if both factors are.
+- id: projections
+  output: The projections are monotone.
+- id: function
+  output: Exactly one function has the two given components.
+- id: monotone
+  output: This function is monotone, because its two components are.
+  after:
+  - function
+- id: partial
+  output: The same argument works among partial orders.
+  after:
+  - order
+  - projections
+  - monotone

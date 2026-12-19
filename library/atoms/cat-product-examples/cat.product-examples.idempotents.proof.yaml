@@ -1,0 +1,60 @@
+id: cat.product-examples.idempotents.proof
+kind: proof
+cluster: cat-product-examples
+status: draft
+body: |-
+  *Idea.* The set $X \times Y$ is already a product of sets. So for two maps $j$ and $k$ there is only one candidate, the function $\langle j, k \rangle$. The laws for arrows into a product show that it respects the idempotents.
+
+  *Step 1: $e \times d$ is idempotent.* By the interchange law ([[cat.pairing.interchange]], part 2),
+  $$(e \times d) \circ (e \times d) = (e \circ e) \times (d \circ d) = e \times d .$$
+
+  *Step 2: the projections are maps.* By the definition of $e \times d$ we have $p_1 \circ (e \times d) = e \circ p_1$ and $p_2 \circ (e \times d) = d \circ p_2$. These are the conditions for maps to $(X, e)$ and to $(Y, d)$. With step 1 this proves part 1.
+
+  *Step 3: the candidate.* Let $(S, s)$ be an object of $\mathsf{M}_2$, and let $j \colon (S, s) \to (X, e)$ and $k \colon (S, s) \to (Y, d)$ be maps. So $j \circ s = e \circ j$ and $k \circ s = d \circ k$. Among all functions $S \to X \times Y$ only $\langle j, k \rangle$ has the composites $j$ and $k$ with $p_1$ and $p_2$. So at most one map into $(X \times Y, e \times d)$ can do this.
+
+  *Step 4: the candidate is a map.* We must show $\langle j, k \rangle \circ s = (e \times d) \circ \langle j, k \rangle$. Compute
+  $$\langle j, k \rangle \circ s = \langle j \circ s,\ k \circ s \rangle = \langle e \circ j,\ d \circ k \rangle = (e \times d) \circ \langle j, k \rangle .$$
+  The first equality is [[cat.pairing.precompose]]. The second holds because $j$ and $k$ are maps. The third is [[cat.pairing.times-after-pair]], read from right to left. This is the decisive step. It proves part 2. $\blacksquare$
+
+  *Where idempotence is used.* Only in step 1. So steps 2 to 4 show, for any functions $e \colon X \to X$ and $d \colon Y \to Y$, that $(X \times Y, e \times d)$ is a product among all sets with a self-map ([[cat.graphs.self-map]]).
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.graphs.self-map
+- cat.pairing.interchange
+- cat.pairing.precompose
+- cat.pairing.times-after-pair
+proves: cat.product-examples.idempotents
+annotations:
+  provenance:
+  - 'Written by Archē for #498.'
+requires:
+- atom: cat.pairing.interchange
+  capability: apply
+  reason: Part 2 composes two componentwise arrows.
+- atom: cat.pairing.times
+  capability: apply
+  reason: Its two equations say that the projections are maps.
+- atom: cat.pairing.precompose
+  capability: apply
+  reason: It moves s into the pairing.
+- atom: cat.pairing.times-after-pair
+  capability: apply
+  reason: It moves e × d into the pairing.
+- atom: cat.internal.pair
+  capability: apply
+  reason: The pairs form a product of sets, so the candidate is the only one.
+- atom: cat.graphs.idempotent-set
+  capability: apply
+  reason: Steps 2 to 4 check the condition for a map.
+steps:
+- id: idempotent
+  output: By the interchange law e × d is idempotent.
+- id: projections
+  output: The projections are maps.
+- id: candidate
+  output: Only ⟨j, k⟩ has the given components.
+- id: map
+  output: Both sides of the condition equal the pairing of e ∘ j and d ∘ k.
+  after:
+  - candidate

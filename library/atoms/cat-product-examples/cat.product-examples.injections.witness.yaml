@@ -1,0 +1,44 @@
+id: cat.product-examples.injections.witness
+kind: witness
+cluster: cat-product-examples
+status: draft
+body: |-
+  Take the category $\mathsf{Ring}$ of rings with an identity element $1$ and the homomorphisms that preserve $+$, $\cdot$ and $1$ ([[cat.examples.rings-and-boolean-algebras]]). The *zero ring* $O$ has one element, which is both $0$ and $1$. It is a ring. We show that $O$ is a coproduct of $\mathbb{Z}/2$ and $\mathbb{Z}/3$.
+
+  *Step 1: only the zero ring receives both.* Let $S$ be a ring with homomorphisms $f \colon \mathbb{Z}/2 \to S$ and $g \colon \mathbb{Z}/3 \to S$. In $\mathbb{Z}/2$ we have $1 + 1 = 0$, so $1 + 1 = 0$ in $S$. In $\mathbb{Z}/3$ we have $1 + 1 + 1 = 0$, so $1 + 1 + 1 = 0$ in $S$. Subtract the two equations. This gives $1 = 0$ in $S$. Then $s = s \cdot 1 = s \cdot 0 = 0$ for every $s \in S$. So $S$ has only one element. This is the decisive step.
+
+  *Step 2: the coproduct.* Let $i_1 \colon \mathbb{Z}/2 \to O$ and $i_2 \colon \mathbb{Z}/3 \to O$ be the only functions. They are homomorphisms, since all equations hold in $O$. Let $f$, $g$ and $S$ be as in step 1. There is exactly one function $O \to S$, because $S$ has one element. It is a homomorphism for the same reason, and its composites with $i_1$ and $i_2$ are $f$ and $g$. So $O$ with $i_1$ and $i_2$ is a coproduct of $\mathbb{Z}/2$ and $\mathbb{Z}/3$.
+
+  *Step 3: the failure.* The function $i_1$ sends the two members $0$ and $1$ of $\mathbb{Z}/2$ to the same element. So it is not injective, and neither is $i_2$. $\blacksquare$
+
+  *The injection is not even monic.* The two projections $\mathbb{Z}/2 \times \mathbb{Z}/2 \to \mathbb{Z}/2$ are different homomorphisms, and they become equal after $i_1$.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.cancel.mono
+- cat.examples.rings-and-boolean-algebras
+refutes: cat.product-examples.injections
+annotations:
+  provenance:
+  - 'Written by Archē for #498.'
+requires:
+- atom: cat.biproduct.coproduct
+  capability: apply
+  reason: Step 2 checks its condition.
+- atom: cat.examples.rings-and-boolean-algebras
+  capability: apply
+  reason: Ring homomorphisms preserve sums, products and 1.
+- atom: cat.iso.category-of-functions
+  capability: read
+  reason: Rings with their homomorphisms are such a category.
+steps:
+- id: zero
+  output: A ring that receives homomorphisms from both rings has 1 = 0, so it has one element.
+- id: coproduct
+  output: The zero ring is a coproduct of the two rings.
+  after:
+  - zero
+- id: failure
+  output: The injections identify different members.
+  after:
+  - coproduct

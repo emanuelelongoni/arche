@@ -106,6 +106,7 @@ import Arche.Lessons.Linear.Rail
 import Arche.Lessons.Linear.RepresentingVector
 import Arche.Lessons.Linear.Singular
 import Arche.Lessons.Linear.Tensor
+import Arche.Lessons.Modules.DualSum
 import Arche.Lessons.Modules.FreeCoordinates
 import Arche.Lessons.Modules.KernelFactor
 import Arche.Lessons.Nilpotent.Fitting

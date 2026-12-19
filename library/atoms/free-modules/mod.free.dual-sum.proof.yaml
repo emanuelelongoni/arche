@@ -67,3 +67,13 @@ relations:
   target: grp.products.coproduct-of-abelian-groups.proof-finite-sums-of-images
   reason: Both define the map out of the direct sum by the finite sum of the images. That proof cites a theorem on
     commuting images for existence and uniqueness. This one writes both composites out.
+lean:
+  path: lean/Arche/Lessons/Modules/DualSum.lean
+  declaration: Arche.Lessons.Modules.DualSum.dualSum
+  scope: >-
+    The full statement, for every commutative ring, every index set and every family of modules, with
+    independent universes. The direct sum is DirectSum of Mathlib. The definition restrict is step 1. Step 2 is
+    finite_terms with pad, and step 3 is the law inside glue, on the union of two supports. Step 4 is
+    restrict_glue, where off gives the zero entries. Step 5 is expand followed by glue_restrict. The
+    isomorphism equiv is assembled from restrict, glue and the two composites. Step 6 is the last clause of
+    dualSum.

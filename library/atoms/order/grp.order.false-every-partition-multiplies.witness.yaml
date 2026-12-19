@@ -1,0 +1,59 @@
+id: grp.order.false-every-partition-multiplies.witness
+kind: witness
+cluster: order
+status: draft
+body: |-
+  Take the commutative monoid $(\mathbb{Z}, \cdot, 1)$ with the three blocks
+
+  $$B_0 = \lbrace z : z \le -2 \rbrace, \qquad B_1 = \lbrace -1, 0, 1 \rbrace, \qquad B_2 = \lbrace z : z \ge 2 \rbrace .$$
+
+  *Idea.* The elements $0$ and $1$ share a block, but multiplying both by $2$ gives $0$ and $2$, which do not.
+
+  *Step 1: this is a partition.* Every integer satisfies exactly one of $z \le -2$, $-1 \le z \le 1$ and $z \ge 2$. The blocks are non-empty, since they contain $-2$, $0$ and $2$.
+
+  *Step 2: two choices give two answers.* For the product of $B_1$ and $B_2$, choose $0 \in B_1$ and $2 \in B_2$. Then $0 \cdot 2 = 0 \in B_1$. Choose $1 \in B_1$ and $2 \in B_2$ instead. Then $1 \cdot 2 = 2 \in B_2$.
+
+  *Step 3: no operation on the blocks fits both.* Suppose there were one as claimed. The block $B_1 B_2$ would contain $0 \cdot 2 = 0$ and $1 \cdot 2 = 2$. The only block containing $0$ is $B_1$, so $B_1 B_2 = B_1$. But $2 \notin B_1$, a contradiction.
+
+  *Which condition fails.* In the notation of [[grp.order.well-defined-operation]], $0 \sim 1$ and $2 \sim 2$, but $0 \cdot 2 \not\sim 1 \cdot 2$.
+source:
+  path: library/sources/RG.p024-025.blocks.json
+  part: every-partition.witness
+refutes: grp.order.false-every-partition-multiplies
+lean:
+  path: lean/Arche/Lessons/Order/BlockOperations.lean
+  declaration: Arche.Lessons.Order.BlockOperations.everyPartitionMultipliesFails
+  scope: The three named sets of integers under multiplication. The have partition is step 1, two_answers is step 2, no_operation
+    is step 3, which uses that only one block contains 0 and does not use the compatibility criterion, and failed_condition
+    is the last paragraph. The last conjunct is the negation of EveryPartitionMultiplies, the claim for every commutative
+    monoid and every partition, refuted for types in the lowest universe.
+references:
+- RG.p024-025.blocks.example
+- grp.cosets.eg-partition-of-multiplicative-integers
+- grp.order.well-defined-operation
+requires:
+- atom: grp.order.partition
+  capability: apply
+  reason: Step 1 checks the three conditions on a partition, and step 3 uses that only one block contains 0.
+- atom: grp.foundations.eg-integers-as-two-monoids
+  capability: apply
+  reason: The integers under multiplication are a commutative monoid with identity 1.
+steps:
+- id: partition
+  output: The sets B₀, B₁ and B₂ are a partition of the integers.
+- id: two-answers
+  output: The products 0 · 2 = 0 and 1 · 2 = 2 of elements of B₁ and B₂ lie in the different blocks B₁ and B₂.
+- id: no-operation
+  output: No operation on the blocks has ab in AB for all a in A and b in B.
+  after:
+  - partition
+  - two-answers
+- id: failed-condition
+  output: Here 0 ~ 1 and 2 ~ 2, but 0 · 2 and 1 · 2 are in different blocks.
+  after:
+  - two-answers
+relations:
+- relation: same-idea-as
+  target: grp.cosets.eg-partition-of-multiplicative-integers
+  reason: The example uses the same partition and the same two products. Here they refute a stated claim about
+    all partitions, with the operation on blocks ruled out in step 3.

@@ -1,0 +1,44 @@
+{
+  "edition": {
+    "code": "RG",
+    "name": "Steven Roman, Abstract Algebra, A Comprehensive Introduction, Volume 2, Group Theory",
+    "version": "2.1.0",
+    "pages": 305,
+    "sha256": "3ecc51af94b1d56b515c17b77b1ee769b10b49070f5b8891061595d00c64203a"
+  },
+  "assignment": "MA015",
+  "unit": "RG.p024-025.blocks",
+  "passage": "RG.p024-025",
+  "conventions": "A widget is a set with operations of given kinds. The passage restricts itself to one binary operation, written as a product, and sets the unary and nullary operations aside. The blocks are indexed, and the product of two blocks is read from one element of each.",
+  "occurrences": {
+    "RG.p024-025.blocks": {
+      "role": "passage",
+      "section": "Quotient Widgets",
+      "label": "Quotient Widgets",
+      "pdf": [24, 25],
+      "printed": [11, 12],
+      "y": 549.4,
+      "order": 1,
+      "summary": "The product of two blocks is the block of the product of one element from each. It is associative when the original product is, if it makes sense at all, and it is called ambiguous because other elements may give another block. The print states no criterion here. On PDF 155 (printed 144) it asserts the criterion for cosets: the product is well defined if and only if changing both representatives does not change the product coset. The criterion for any binary operation, with its proof and the associative law, is already in grp.order.well-defined-operation and its first proof, and for the joint condition alone in grp.order.quotient-operation-from-binary-compatibility. Slips in the print: the text before the figure has 'thought of a subsets' for 'as subsets', and the caption of Figure 1.2 speaks of a partition of a family of widgets where the figure and the text have a partition of one widget. The line for associativity equates blocks with elements. It stands for an equation between the blocks of those elements.",
+      "parts": ["every-partition"]
+    },
+    "RG.p024-025.blocks.example": {
+      "role": "passage",
+      "section": "Quotient Widgets",
+      "label": "The integers in three blocks",
+      "pdf": [25, 25],
+      "printed": [12, 12],
+      "y": 460.3,
+      "order": 2,
+      "summary": "The integers under multiplication, cut at -2 and 2 into three blocks. The elements 0 and 1 of the middle block, each multiplied by 2, give products in two different blocks. The same partition is in grp.cosets.eg-partition-of-multiplicative-integers.",
+      "parts": ["every-partition.witness"]
+    }
+  },
+  "successors": {
+    "every-partition": "grp.order.false-every-partition-multiplies",
+    "every-partition.witness": "grp.order.false-every-partition-multiplies.witness"
+  },
+  "gaps": {
+    "unary-nullary": "The unary and nullary operations of a quotient widget, which the passage sets aside, are covered only through identities and inverses in grp.order.well-defined-operation."
+  }
+}

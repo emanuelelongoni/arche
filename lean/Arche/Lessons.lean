@@ -117,6 +117,7 @@ import Arche.Lessons.Modules.FreeCoordinates
 import Arche.Lessons.Modules.KernelFactor
 import Arche.Lessons.Modules.TensorHom
 import Arche.Lessons.Nilpotent.Fitting
+import Arche.Lessons.Order.BlockOperations
 import Arche.Lessons.Order.Partitions
 import Arche.Lessons.Permutations.AlternatingSimple
 import Arche.Lessons.Permutations.Cayley

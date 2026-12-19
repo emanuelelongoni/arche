@@ -11,7 +11,7 @@ body: |-
   $$\varphi(\ulcorner \psi \urcorner) \text{ is true if and only if } \psi(\ulcorner \psi \urcorner) \text{ is false, for all } \psi .$$
   Now suppose that some formula of the language is true of exactly the codes of true sentences. Suppose also that the language can express the step from the code of $\psi$ to the code of $\psi(\ulcorner \psi \urcorner)$. Then one could write down such a $\varphi$. So the first supposition fails: the truth of the sentences of such a language cannot be defined in the language.
 
-  *Gödel.* Here the scheme is read forwards. Let $T$ be as before, for a formal theory of arithmetic. Let $K$ be the set of its sentences, where two sentences count as equal if the theory proves that they are equivalent. Let $r(\varphi, \psi) = \varphi(\ulcorner \psi \urcorner)$, and let $j$ send a sentence $S$ to the sentence "$S$ is not provable", written in the language of the theory. If the theory proves two sentences equivalent, it also proves that one is provable exactly when the other is, so $j$ is well defined. This time the changed diagonal is a row, because the theory can express the steps involved. So by clause 1 the function $j$ has a fixed point. It is a sentence $G$ that is equivalent, in the theory, to the statement that $G$ is not provable.
+  *Gödel.* Here the scheme is read forwards. Let $T$ be as before, for a formal theory of arithmetic. Let $K$ be the set of its sentences, where two sentences count as equal if the theory proves that they are equivalent. Let $r(\varphi, \psi) = \varphi(\ulcorner \psi \urcorner)$, and let $j$ send a sentence $S$ to the sentence "$S$ is not provable", written in the language of the theory. For this $j$ to be well defined, the theory has to prove, for two sentences that it proves equivalent, that one is provable exactly when the other is. This follows from two properties of the usual formula for provability, which we assume. First, if the theory proves $S$, it proves that $S$ is provable. Second, it proves: if $S \to S'$ and $S$ are provable, then so is $S'$. This time the changed diagonal is a row, because the theory can express the steps involved. So by clause 1 the function $j$ has a fixed point. It is a sentence $G$ that is equivalent, in the theory, to the statement that $G$ is not provable.
 
   *What the scheme does not do.* It is one line. The work lies in finding out when the changed diagonal is a row of the table. For Tarski and Gödel this requires coding formulas by numbers and expressing substitution and provability in the language. From the sentence $G$ it is a further step to the incompleteness theorem. None of this is proved here.
 
@@ -24,8 +24,7 @@ annotations:
   provenance:
   - 'Written by Archē for #509.'
   quoted:
-  - The coding of formulas, the expressibility of substitution and of provability, that provability respects equivalence,
-    and the incompleteness theorem itself. See Yanofsky, Bulletin of Symbolic Logic 9 (2003), Section 5.
+  - The coding of formulas, the expressibility of substitution and of provability, and the incompleteness theorem itself. See Yanofsky, Bulletin of Symbolic Logic 9 (2003), Section 5. The two properties of provability that make j well defined are assumed. Yanofsky does not discuss them.
 requires:
 - atom: cat.transpose.diagonal-scheme
   capability: apply

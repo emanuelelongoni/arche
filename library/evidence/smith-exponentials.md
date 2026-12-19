@@ -176,7 +176,7 @@ Where our argument differs from the book:
   arguments fit. What has to be known about formal theories is quoted from
   N. Yanofsky, *A universal approach to self-referential paradoxes,
   incompleteness and fixed points*, 2003
-  (<https://arxiv.org/abs/math/0305282>), opened on 19 December 2026.
+  (<https://arxiv.org/abs/math/0305282>), opened on 19 December 2026. That provability respects provable equivalence is not discussed there. We name the two properties of provability from which it follows, and assume them. For Tarski's theorem Yanofsky uses a fixed point, and we read the scheme backwards.
   Lawvere's paper of 1969 was not opened.
 
 **A fault in print, PDF 179.** In the proof of Theorem 82 the second leg of the

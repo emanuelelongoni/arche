@@ -5,11 +5,11 @@ status: draft
 body: |-
   **Definition (degenerate category).** A category is *degenerate* if it has at least one object, and if for any two objects $X$ and $Y$, equal or not, there is exactly one arrow $X \to Y$.
 
-  *All arrows are isomorphisms.* Let $f \colon X \to Y$ and $g \colon Y \to X$ be the arrows between two objects. Then $g \circ f$ and $1_X$ are both arrows $X \to X$, so they are equal. In the same way $f \circ g = 1_Y$. So this is Smith's description too: one isomorphism between any two objects, and no other arrows ([[cat.receipts.degenerate]]).
+  *All arrows are isomorphisms.* Let $f \colon X \to Y$ and $g \colon Y \to X$ be the arrows between two objects. Then $g \circ f$ and $1_X$ are both arrows $X \to X$, so they are equal. In the same way $f \circ g = 1_Y$. So there is exactly one isomorphism from any object to any object, and there are no other arrows. This is Smith's description ([[cat.receipts.degenerate]]). Conversely, a category that fits his description has exactly one arrow between any two objects. So for categories with at least one object the two descriptions say the same.
 
   *Examples.* The smallest one has one object and one arrow. If there are more objects, they are copies of one object, and between any two copies there is one arrow. Counting isomorphic objects once, a degenerate category has a single object.
 
-  *Why at least one object.* Smith uses the word for Cartesian closed categories. Such a category has a terminal object, so it has an object. The category without objects satisfies the condition on arrows, because there is nothing to check. But it is not Cartesian closed, so it has to be excluded.
+  *Why at least one object.* Smith uses the word for Cartesian closed categories. Such a category has a terminal object, so it has an object. The category without objects satisfies the condition on arrows, and Smith's description too, because there is nothing to check. But it is not Cartesian closed, so it has to be excluded. This is the only category on which the two descriptions differ.
 source:
   path: library/evidence/smith-exponentials.md
 references:

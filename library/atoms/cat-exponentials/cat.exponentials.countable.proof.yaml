@@ -13,7 +13,7 @@ body: |-
   $$r(c, b) = s(b) \quad \text{for every } b \in B .$$
   Call such a $c$ a code of $s$. So every function $s \colon B \to K$ has a code.
 
-  *Step 4: list the codes along $B$.* Some function $B \to K$ exists, for example the constant one, so $D$ is not empty. The set $B$ is infinite and countable, so it can be listed as $b_0, b_1, b_2, \dots$ without repetition. The set $D$ is countable and not empty, so it can be listed as $c_0, c_1, c_2, \dots$, perhaps with repetitions ([[cat.exponentials.sizes]]).
+  *Step 4: list the codes along $B$.* Some function $B \to K$ exists, for example the constant one, so $D$ is not empty. A countable set that is not empty can be listed by the natural numbers, perhaps with repetitions ([[cat.exponentials.sizes]]). List $D$ in this way as $c_0, c_1, c_2, \dots$. List $B$ in this way too, and leave out every member that has occurred before. Since $B$ is infinite, the list that remains does not stop. So we get $b_0, b_1, b_2, \dots$, with every member of $B$ exactly once.
 
   *Step 5: the diagonal.* Let $j \colon K \to K$ send $k_0$ to $k_1$ and every other member to $k_0$. Then $j(k) \ne k$ for every $k \in K$. Define $s(b_n) = j(r(c_n, b_n))$. By step 3, $s$ has a code, and it is $c_n$ for some $n$. Then
   $$r(c_n, b_n) = s(b_n) = j(r(c_n, b_n)) .$$
@@ -59,4 +59,4 @@ steps:
 lean:
   path: lean/Arche/Lessons/Category/CountableExponentials.lean
   declaration: Arche.Lessons.Category.CountableExponentials.countable
-  scope: "All three clauses and the last sentence, for the countable sets of any universe, with B and K empty allowed. Clause 3 is proved against the existence of transposes alone, and the last part says that the set of all functions is not countable. Step 1 is an induction on lists. That products of two countable sets are countable, and the two listings in step 4, are taken from Mathlib."
+  scope: "All three clauses and the last sentence, for the countable sets of any universe, with B and K empty allowed. Clause 3 is proved against the existence of transposes alone, and the last part says that the set of all functions is not countable. Step 1 is an induction on lists. That products of two countable sets are countable, and the two listings in step 4, are taken from Mathlib. This includes the listing of B without repetition, for which the text leaves out the repetitions."

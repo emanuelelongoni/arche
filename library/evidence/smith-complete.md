@@ -110,3 +110,30 @@ Where we differ from the book:
 * The book also says that a complete category need not be cocomplete. A partial order whose elements form a set cannot show this,
   because it is a complete lattice if it is complete. Our third example is the
   reversed order on all ordinals of the universe.
+
+## Lean certificates
+
+Every proof and every witness above has a `lean:` block with its declaration and
+scope. Some statements and definitions have a block for their examples or
+remarks. These remarks have no certificate: the triples in sets in the
+[limit of a corner from three objects](../atoms/cat-complete/cat.complete.corner-of-three.yaml),
+the remark on families with at most countably many members in
+[small limits](../atoms/cat-complete/cat.complete.small-limits.yaml), and the
+comparison with free products of groups in
+[coproducts of rings](../atoms/cat-cocomplete/cat.cocomplete.rings.yaml).
+
+The diagrams, limits and colimits are those of `Universal.lean`. Mathlib's limits
+and colimits, generated congruences, free products, free algebras and ring
+quotients by relations are not used.
+
+For the coproducts of groups the certificate goes another way than the prose,
+which cites the theorem on normal forms in free products. In Lean the coproduct
+of the groups as monoids is formed from words, and every class is shown to have
+an inverse. So the cocompleteness of groups is certified, and the cited theorem
+is not.
+
+| Ticket | Files |
+|---|---|
+| #514 | [FiniteLimits.lean](../../lean/Arche/Lessons/Category/FiniteLimits.lean) |
+| #515 | [CompleteCategories.lean](../../lean/Arche/Lessons/Category/CompleteCategories.lean) |
+| #516 | [Cocomplete.lean](../../lean/Arche/Lessons/Category/Cocomplete.lean), [MonoidColimits.lean](../../lean/Arche/Lessons/Category/MonoidColimits.lean), [FreeRings.lean](../../lean/Arche/Lessons/Category/FreeRings.lean), [CocompleteCategories.lean](../../lean/Arche/Lessons/Category/CocompleteCategories.lean) |

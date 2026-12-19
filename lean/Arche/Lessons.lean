@@ -14,6 +14,7 @@ import Arche.Lessons.Category.Cancellation
 import Arche.Lessons.Category.CancelRules
 import Arche.Lessons.Category.CharacteristicEqualiser
 import Arche.Lessons.Category.Cocomplete
+import Arche.Lessons.Category.CocompleteCategories
 import Arche.Lessons.Category.Coequalisers
 import Arche.Lessons.Category.CofinalStages
 import Arche.Lessons.Category.CompleteCategories

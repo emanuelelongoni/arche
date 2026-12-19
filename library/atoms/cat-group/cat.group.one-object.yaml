@@ -1,0 +1,38 @@
+id: cat.group.one-object
+kind: statement
+cluster: cat-group
+status: draft
+body: |-
+  **Theorem (a group is a category with one object).** Let $G$ be a group with identity $e$. Choose any object $\star$. It need not have anything to do with $G$. Take $\star$ as the only object and the elements of $G$ as the arrows from $\star$ to $\star$. Let composition be multiplication:
+  $$g \circ h = gh \qquad (g, h \in G).$$
+  The composite $g \circ h$ means first $h$, then $g$, so the arrow that comes first is the factor on the right.
+
+  1. *Category.* With $1_\star = e$ as the identity arrow, these data form a category. We write $\mathcal{G}$ for it.
+  2. *The identity arrow is forced.* If an arrow $i$ satisfies $i \circ g = g$ for every arrow $g$, then $i = e$. The same holds if $g \circ i = g$ for every arrow $g$.
+  3. *Every arrow is an isomorphism.* For each $g \in G$,
+     $$g^{-1} \circ g = 1_\star = g \circ g^{-1}.$$
+  4. *The inverse arrow is forced.* If an arrow $h$ satisfies $h \circ g = 1_\star$, or if it satisfies $g \circ h = 1_\star$, then $h = g^{-1}$.
+
+  So the multiplication of $G$ gives the composition, and the composition then leaves no choice for the identity arrow or the inverse arrows. If $G$ is trivial, $1_\star$ is the only arrow.
+source:
+  path: library/sources/S.p060-063.one-object.json
+  part: category
+references:
+- S.p060-063.one-object
+- S.p096-099.group
+- S.p345-348.monoid
+- S.p365-368.group
+- arche.group.one-object
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The arrows are the elements of a group, and the composites, the identity arrow and the inverse
+    arrows are its products, its identity and its inverses.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read what a category has to satisfy, and what makes an arrow an isomorphism.
+relations:
+- relation: illuminates
+  target: grp.actions.action-as-functor
+  reason: That statement reads a group action on the one-object category of G, with the same order of
+    composition. Here the category axioms for it are checked.

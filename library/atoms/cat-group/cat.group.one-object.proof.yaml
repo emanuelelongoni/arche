@@ -1,0 +1,69 @@
+id: cat.group.one-object.proof
+kind: proof
+cluster: cat-group
+status: draft
+body: |-
+  *Idea.* All arrows start and end at the same object, so any two of them can be composed. Composites are products of $G$. So each equation between arrows is an equation in $G$, and we can check it there.
+
+  *Step 1: the ends match.* Every arrow goes from $\star$ to $\star$. So $g \circ h$ has to be defined for all $g, h \in G$, and it has to be an arrow from $\star$ to $\star$ again. Both hold because $gh$ is an element of $G$. The element $e$ is also an arrow from $\star$ to $\star$, as an identity arrow has to be.
+
+  *Step 2: associativity.* For arrows $g, h, k$,
+  $$k \circ (h \circ g) = k(hg) = (kh)g = (k \circ h) \circ g.$$
+  The middle equality is the associative law of $G$.
+
+  *Step 3: the identity laws.* For every arrow $g$,
+  $$1_\star \circ g = eg = g, \qquad g \circ 1_\star = ge = g.$$
+  With steps 1 and 2 this proves part 1.
+
+  *Step 4: no other arrow can be the identity.* Test the arrow $i$ on $e$. If $i \circ g = g$ for every $g$, take $g = e$. Then $i = ie = i \circ e = e$. If $g \circ i = g$ for every $g$, the same choice gives $i = ei = e \circ i = e$. This is part 2. When $G$ has only one element, that element is $e$, so $1_\star$ is the only arrow.
+
+  *Step 5: the inverse element is the inverse arrow.* By the definition of composition,
+  $$g^{-1} \circ g = g^{-1}g = e = 1_\star, \qquad g \circ g^{-1} = gg^{-1} = e = 1_\star.$$
+  So $g$ is an isomorphism, which is part 3.
+
+  *Step 6: one equation already forces the inverse.* If $h \circ g = 1_\star$, then $hg = e$. Multiply by $g^{-1}$ on the right:
+  $$h = h(gg^{-1}) = (hg)g^{-1} = g^{-1}.$$
+  If $g \circ h = 1_\star$, then $gh = e$. Multiply by $g^{-1}$ on the left:
+  $$h = (g^{-1}g)h = g^{-1}(gh) = g^{-1}.$$
+  This is part 4. $\blacksquare$
+
+  *Where the hypotheses enter.* Each axiom of a group pays for one thing. Closure under the product gives the composites in step 1. Associativity gives step 2, and it is used again in step 6. The identity element gives steps 3 and 4. Inverses appear for the first time in step 5. So steps 1 to 4 hold for any monoid, which is the generality of Smith's example (C3). The factors are never exchanged, so $G$ need not be commutative.
+source:
+  path: library/sources/S.p060-063.one-object.json
+  part: category.proof
+references:
+- S.p060-063.one-object
+- S.p096-099.group
+- arche.group.one-object
+proves: cat.group.one-object
+requires:
+- atom: grp.foundations.group
+  capability: apply
+  reason: Closure, associativity, the identity and inverses are each used in the step that needs them.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Know which equations a category must satisfy, and which two equations make an arrow an isomorphism.
+steps:
+- id: ends
+  output: Any two arrows have a composite from ★ to ★, and e is an arrow from ★ to ★.
+- id: associativity
+  output: Both bracketings of three arrows are the same product in G.
+  after:
+  - ends
+- id: identities
+  output: Composing with e on either side changes nothing, so the data form a category.
+  after:
+  - ends
+- id: identity-forced
+  output: An arrow that acts as an identity on one side equals e, as testing it on e shows.
+  after:
+  - identities
+- id: inverses
+  output: The element g⁻¹ satisfies both inverse equations for the arrow g.
+  after:
+  - identities
+- id: inverse-forced
+  output: An arrow that satisfies one of the two inverse equations for g equals g⁻¹.
+  after:
+  - associativity
+  - inverses

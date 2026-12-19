@@ -25,20 +25,30 @@
       ],
       "y": 331.5,
       "order": 1,
-      "summary": "Pass from maps to all prime power systems to the product property. The final identification invokes VIII.1.20 as well.",
+      "summary": "Pass from maps to all prime power systems to the product property. The final identification invokes VIII.1.20 as well. The first bullet prints all r without a lower bound. The case r = 0 is the forced map to ℤ/1ℤ, so the task is read with r ≥ 1. It asks for maps to every ℤ/nℤ and does not repeat that they should agree with the given ones at n = pʳ. The second bullet needs that agreement.",
       "parts": [
         "intact",
         "combine",
         "product"
+      ]
+    },
+    "arche.residues.combined": {
+      "role": "independent-solution",
+      "origin": "Archē MA060",
+      "order": 2,
+      "summary": "Solve the first bullet. The book prints no solution. The Chinese remainder theorem defines each map from the largest prime powers in n, and equality at the primes proves the ring laws and every reduction along m ∣ n, with m = 1 and n = 1 included. The constructed family extends the given maps and is the only compatible family that does.",
+      "parts": [
+        "combine-solution"
       ]
     }
   },
   "successors": {
     "intact": "x.ring.residues.prime-product",
     "combine": "x.ring.residues.combine",
-    "product": "x.ring.residues.product"
+    "product": "x.ring.residues.product",
+    "combine-solution": "x.ring.residues.combine.solution"
   },
   "gaps": {
-    "product": "Construct compatible maps, verify the restrictions, prove existence and uniqueness for the product and compose with VIII.1.20."
+    "product": "The maps to every ℤ/nℤ are constructed in the solution of the first bullet. It remains to verify the restrictions to the rings ℤₚ, prove existence and uniqueness for the product and compose with VIII.1.20."
   }
 }

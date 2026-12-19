@@ -1,0 +1,94 @@
+id: x.ring.residues.combine.solution
+kind: solution
+cluster: residues
+status: draft
+solves: x.ring.residues.combine
+body: |-
+  *Idea.* A class modulo $n$ is the same thing as a list of classes, one modulo $p^{v}$ for each prime $p$ that divides $n$, where $p^v$ is the largest power of $p$ in $n$. The given maps supply such a list. Because the list determines the class, every equation we need can be checked one prime at a time.
+
+  Write $f_{p,r} \colon B \to \mathbb{Z}/p^r\mathbb{Z}$ for the given maps, with $p$ prime and $r \ge 1$. For $m \mid n$ write $\rho_{n,m} \colon \mathbb{Z}/n\mathbb{Z} \to \mathbb{Z}/m\mathbb{Z}$ for the reduction. It keeps an integer representative, so $\rho_{m,k} \circ \rho_{n,m} = \rho_{n,k}$ whenever $k \mid m \mid n$. The given compatibility says $\rho_{p^r,p^s} \circ f_{p,r} = f_{p,s}$ for $1 \le s \le r$. Write $v_p(n)$ for the exponent of $p$ in $n$.
+
+  We prove that there is exactly one family of ring homomorphisms $f_n \colon B \to \mathbb{Z}/n\mathbb{Z}$, one for each $n \ge 1$, such that $\rho_{n,m} \circ f_n = f_m$ whenever $m \mid n$ and $f_{p^r} = f_{p,r}$ for every prime $p$ and every $r \ge 1$.
+
+  *Step 1: a class is determined at the primes.* Let $n \ge 1$. For every prime $p \mid n$ choose a class $c_p$ modulo $p^{v_p(n)}$. Then exactly one class $y$ modulo $n$ satisfies
+  $$\rho_{n,\,p^{v_p(n)}}(y) = c_p \qquad \text{for every prime } p \mid n.$$
+  The numbers $p^{v_p(n)}$ are pairwise coprime with product $n$. So for $n \ge 2$ this is the Chinese remainder theorem, [[grp.products.crt-congruences]], applied to integers that represent the $c_p$. For $n = 1$ there is no condition, and $\mathbb{Z}/1\mathbb{Z}$ has exactly one element.
+
+  *Step 2: the maps.* Let $b \in B$. By step 1 there is exactly one class $f_n(b)$ modulo $n$ with
+  $$\rho_{n,\,p^{v_p(n)}}(f_n(b)) = f_{p,\,v_p(n)}(b) \qquad \text{for every prime } p \mid n. \tag{1}$$
+  The exponents used are positive, because $p \mid n$.
+
+  *Step 3: $f_n$ is a ring homomorphism.* Let $a, b \in B$. Since $\rho_{n,\,p^{v_p(n)}}$ and $f_{p,\,v_p(n)}$ preserve sums, the class $f_n(a) + f_n(b)$ reduces to $f_{p,\,v_p(n)}(a + b)$ for every prime $p \mid n$. The class $f_n(a+b)$ has the same reductions, so the two are equal by step 1. The same argument gives $f_n(a) f_n(b) = f_n(ab)$ and $f_n(1) = 1$.
+
+  *Step 4: every prime power that divides $n$.* Equation (1) speaks only of the largest power of $p$. Let $s \ge 1$ and $p^s \mid n$. Then $p \mid n$ and $s \le v_p(n)$. Reduce in two stages, and use the given compatibility in the second:
+  $$\rho_{n,p^s}(f_n(b)) = \rho_{p^{v_p(n)},\,p^s}\bigl(f_{p,\,v_p(n)}(b)\bigr) = f_{p,s}(b). \tag{2}$$
+
+  *Step 5: compatibility along divisibility.* Let $m \mid n$ and $b \in B$. Let $p$ be a prime that divides $m$, and put $s = v_p(m) \ge 1$. Then $p^s$ divides $n$, so by (2)
+  $$\rho_{m,p^s}\bigl(\rho_{n,m}(f_n(b))\bigr) = \rho_{n,p^s}(f_n(b)) = f_{p,s}(b) = \rho_{m,p^s}(f_m(b)).$$
+  The last equality is (1) for $m$. So $\rho_{n,m}(f_n(b))$ and $f_m(b)$ have the same reduction at every prime that divides $m$. By step 1 for the modulus $m$ they are equal. For $m = 1$ there is nothing to compare, and both are the only class modulo $1$.
+
+  *Step 6: the new maps extend the given ones.* Take $n = p^r$ with $r \ge 1$, and $s = r$ in (2). The reduction $\rho_{p^r,p^r}$ is the identity, so $f_{p^r}(b) = f_{p,r}(b)$.
+
+  *Step 7: there is no other family.* Let $(g_n)$ be a compatible family with $g_{p^r} = f_{p,r}$ for all $p$ and all $r \ge 1$. For a prime $p \mid n$, compatibility gives $\rho_{n,\,p^{v_p(n)}}(g_n(b)) = g_{p^{v_p(n)}}(b) = f_{p,\,v_p(n)}(b)$. So $g_n(b)$ satisfies the condition (1) that determines $f_n(b)$, and $g_n = f_n$. $\blacksquare$
+
+  *Where the hypotheses enter.* The maps for all primes are needed together, because step 2 uses every prime that divides $n$. The compatibility for one prime at a time is used in step 4 and nowhere else. No compatibility between different primes is asked for, because the Chinese remainder theorem allows any list $(c_p)$. The commutativity of $B$ is not used.
+source:
+  path: library/sources/A.xVIII.1.21.json
+  part: combine-solution
+references:
+- arche.residues.combined
+- ring.residues.restriction
+requires:
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: Step 1 uses existence and uniqueness of a class with prescribed classes modulo pairwise coprime numbers.
+- atom: ring.residues.all
+  capability: apply
+  reason: It gives the reductions along divisibility and the compatibility that the new maps must satisfy.
+- atom: ring.residues.tower
+  capability: read
+  reason: It gives the reductions between powers of one prime, for which the given maps are compatible.
+steps:
+- id: determined
+  output: A class modulo n is given by one arbitrary class modulo p^v_p(n) for each prime p dividing n. For n = 1 there is one class and no condition.
+  inputs:
+  - grp.products.crt-congruences
+- id: maps
+  output: Define f_n(b) as the only class that reduces to f_{p,v_p(n)}(b) for every prime p dividing n.
+  after:
+  - determined
+- id: operations
+  output: f_n preserves sums, products and 1, because both sides have the same reductions at the primes.
+  after:
+  - maps
+- id: powers
+  output: If p^s divides n and s ≥ 1, then f_n(b) reduces to f_{p,s}(b), through the largest power of p in n.
+  after:
+  - maps
+  inputs:
+  - ring.residues.tower
+- id: compatible
+  output: If m divides n, then the reduction of f_n(b) modulo m and f_m(b) agree at every prime dividing m, so they are equal.
+  after:
+  - determined
+  - powers
+  inputs:
+  - ring.residues.all
+- id: extends
+  output: For n = p^r the map f_n is the given map f_{p,r}.
+  after:
+  - powers
+- id: unique
+  output: A compatible family that extends the given maps satisfies the condition that defines f_n(b).
+  after:
+  - maps
+lean:
+  path: lean/Arche/Lessons/Rings/ResiduesCombine.lean
+  declaration: Arche.Residues.combine
+  scope: >-
+    For a commutative ring B with ring maps to ℤ/pʳℤ for every prime p and every r ≥ 1, compatible for s ≤ r, gives
+    exactly one family of ring maps to ℤ/nℤ over all n ≥ 1 that is compatible along divisibility and equals the given
+    map at each n = pʳ. Step 1 is classAtPrimes, with n = 1 as its own case and the cited theorem used through
+    finiteCongruencesByModulusInduction. The composition of reductions is reduceThrough, by an integer representative.
+    Steps 2 to 7 are the haves maps, operations, powers, compatible, «extends» and unique in combineAny, which proves
+    the same conclusion for a ring B that need not be commutative. The declaration combine is its commutative case.

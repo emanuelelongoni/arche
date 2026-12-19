@@ -9,7 +9,7 @@
   "assignment": "M057",
   "unit": "A.p626-629.cone",
   "passage": "A.p626-629",
-  "conventions": "Two-term cochain complexes of abelian groups in degrees 0 and 1. Shift left with a minus sign. Put the shifted source first in the cone and lift before applying its differential. The two practice tasks are original.",
+  "conventions": "Cochain complexes of abelian groups in degrees 0 and 1, except in the atoms on homotopic maps, which take complexes of left modules over any ring with 1 in all integer degrees. A homotopy from α to β satisfies β − α = dh + hd, as printed. Shift left with a minus sign. Put the shifted source first in the cone and lift before applying its differential. The two practice tasks are original.",
   "occurrences": {
     "A.p614-617.cochains": {
       "role": "passage",
@@ -25,9 +25,10 @@
       ],
       "y": 462.7,
       "order": 1,
-      "summary": "Read differentials in increasing degrees and take cycles modulo boundaries.",
+      "summary": "Read differentials in increasing degrees and take cycles modulo boundaries. The section fixes an abelian category and allows the reader to take modules over a ring instead (PDF 614, print 591). Footnote 13 adds that the ring need not be commutative.",
       "parts": [
-        "grading"
+        "grading",
+        "homotopy"
       ]
     },
     "A.p614-617.squares": {
@@ -47,7 +48,8 @@
       "summary": "Commuting squares give the morphisms. Retain the single square of two-term complexes.",
       "parts": [
         "grading",
-        "inverse"
+        "inverse",
+        "homotopy"
       ]
     },
     "A.p618-621.shift": {
@@ -83,9 +85,11 @@
       ],
       "y": 235.1,
       "order": 4,
-      "summary": "Follow cycles and boundaries to induce a map on classes.",
+      "summary": "Follow cycles and boundaries to induce a map on classes. The general module form on elements is step 1 of the proof about homotopic maps. That cohomology is an additive functor is not claimed there.",
       "parts": [
-        "quasi"
+        "quasi",
+        "homotopic-homology",
+        "homotopic-homology.proof"
       ]
     },
     "A.p618-621.connecting": {
@@ -210,17 +214,37 @@
       "label": "Definition 4.8",
       "pdf": [
         634,
-        635
+        634
       ],
       "printed": [
         611,
-        612
+        611
       ],
       "y": 540.9,
       "order": 11,
-      "summary": "A degree-lowering map corrects a difference. Here use identity minus composite.",
+      "summary": "Maps that lower the degree by one express β − α as dh + hd, in that order of α and β. The general definition keeps this degree and sign. The two-term atom uses it with the identity for β and a composite for α.",
       "parts": [
-        "inverse"
+        "inverse",
+        "homotopy"
+      ]
+    },
+    "A.p634-637.diagram": {
+      "role": "passage",
+      "section": "IX.4.3",
+      "label": "Text and diagram after Definition 4.8",
+      "pdf": [
+        635,
+        635
+      ],
+      "printed": [
+        612,
+        612
+      ],
+      "y": 91.3,
+      "order": 12,
+      "summary": "The maps lower the degree because the complexes are cochain complexes. In topology they raise the dimension of a chain. The parallelograms they form with the differentials are not assumed to commute.",
+      "parts": [
+        "homotopy"
       ]
     },
     "A.p634-637.inverse": {
@@ -236,7 +260,7 @@
         612
       ],
       "y": 318.0,
-      "order": 12,
+      "order": 13,
       "summary": "Use a reverse cochain map and two homotopies.",
       "parts": [
         "inverse"
@@ -255,10 +279,30 @@
         612
       ],
       "y": 421.5,
-      "order": 13,
-      "summary": "Check the correction on cycle representatives.",
+      "order": 14,
+      "summary": "Homotopic morphisms induce the same maps on cohomology, for complexes in an abelian category. The general atom states it for modules over any ring. The two-term atom uses it for composites.",
       "parts": [
-        "implications"
+        "implications",
+        "homotopic-homology"
+      ]
+    },
+    "A.p634-637.same.proof": {
+      "role": "passage",
+      "section": "IX.4.3",
+      "label": "Proof of Proposition 4.10",
+      "pdf": [
+        635,
+        635
+      ],
+      "printed": [
+        612,
+        612
+      ],
+      "y": 458.5,
+      "order": 15,
+      "summary": "Evaluate the homotopy on a cycle: the term through the next degree of L vanishes and the rest is a boundary. Misprint: the last display puts the difference in the image of the differential of M that leaves degree i. It must be the differential that leaves degree i − 1, as in the equation printed just before it. The written proof uses the corrected index in step 3.",
+      "parts": [
+        "homotopic-homology.proof"
       ]
     },
     "A.p634-637.bijection": {
@@ -274,7 +318,7 @@
         613
       ],
       "y": 647.2,
-      "order": 14,
+      "order": 16,
       "summary": "Apply the homotopy argument to the two composites.",
       "parts": [
         "implications"
@@ -293,16 +337,35 @@
         613
       ],
       "y": 135.1,
-      "order": 15,
+      "order": 17,
       "summary": "Distinguish a quasi-isomorphism from a map invertible up to homotopy. The strictness example points back to Example 4.6.",
       "parts": [
         "weak"
       ]
     },
+    "A.p640-643.same-again": {
+      "role": "passage",
+      "section": "IX.5.2",
+      "label": "Remark after Proposition 5.4",
+      "pdf": [
+        642,
+        642
+      ],
+      "printed": [
+        619,
+        619
+      ],
+      "y": 379.9,
+      "order": 18,
+      "summary": "Proposition 4.10 is recalled as the direct reason why cohomology is defined on the homotopic category. No new argument for it is given.",
+      "parts": [
+        "homotopic-homology"
+      ]
+    },
     "arche.cone.marks": {
       "role": "original-practice",
       "origin": "Archē M057, Which mark is missing?",
-      "order": 16,
+      "order": 19,
       "summary": "Try the integer square and a change of sign.",
       "parts": [
         "square",
@@ -315,7 +378,7 @@
     "arche.cone.differential": {
       "role": "independent-solution",
       "origin": "Archē M057, Which mark is missing?",
-      "order": 17,
+      "order": 20,
       "summary": "Check the two-term cone and exhibit the failed sign on one input.",
       "parts": [
         "cancel.proof",
@@ -327,7 +390,7 @@
     "arche.cone.cohomology": {
       "role": "independent-solution",
       "origin": "Archē M057, Which mark is missing?",
-      "order": 18,
+      "order": 21,
       "summary": "Compute three groups, then recover doubling on residues by an explicit chase.",
       "parts": [
         "parity",
@@ -342,7 +405,7 @@
     "arche.cone.undo": {
       "role": "original-practice",
       "origin": "Archē M057, Which mark is missing?",
-      "order": 19,
+      "order": 22,
       "summary": "Try two weaker tests for invertibility.",
       "parts": [
         "strict",
@@ -354,7 +417,7 @@
     "arche.cone.answers": {
       "role": "independent-solution",
       "origin": "Archē M057, Which mark is missing?",
-      "order": 20,
+      "order": 23,
       "summary": "Prove the two implications, distinguish both converses and return to the six marks.",
       "parts": [
         "implications.proof",
@@ -403,9 +466,13 @@
     "weak.witness": "mod.cone.weak.witness",
     "undo.solution": "x.mod.cone.undo.solution",
     "return": "mod.cone.return",
-    "return.proof": "mod.cone.return.proof"
+    "return.proof": "mod.cone.return.proof",
+    "homotopy": "mod.cone.homotopy",
+    "homotopic-homology": "mod.cone.homotopic-homology",
+    "homotopic-homology.proof": "mod.cone.homotopic-homology.proof"
   },
   "gaps": {
-    "survey": "All 21 passage surveys and 96 numbered starts remain open, including A.xIX.4.1 for general complexes. Its two-term case is used here. The full exact triangle, Corollary 4.2, the printed multiplication-by-two example, categorical scope and derived categories remain outstanding."
+    "survey": "All 21 passage surveys and 96 numbered starts remain open, including A.xIX.4.1 for general complexes. Its two-term case is used here. The full exact triangle, Corollary 4.2, the printed multiplication-by-two example, categorical scope and derived categories remain outstanding.",
+    "homotopic-maps": "Proposition 4.10 is covered for complexes of modules over any ring. Its form in an abelian category, which the book reaches by arguing with elements, has no atom or certificate here. Also open are Corollary 4.11 for general complexes, Exercises IX.4.4 to IX.4.6, and Lemma 5.1 (PDF 639, print 616, y 635.5) with its different proof through the cone of the identity."
   }
 }

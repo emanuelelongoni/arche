@@ -42,3 +42,11 @@ steps:
   output: If closed sets pull back to closed sets and U is open, the inverse image of U is the complement of a closed set.
   after:
   - law
+lean:
+  path: lean/Arche/Lessons/Topology/ClosedTest.lean
+  declaration: Arche.Lessons.Topology.ClosedTest.closedTest
+  scope: Both parts, for every function between types in two independent universes. The law holds for
+    every subset and is stated before any topology is given. The criterion quantifies over arbitrary
+    topologies, so empty spaces are included. The lemmas pullComplement, closedPullback and
+    continuousOfClosed are steps 1, 2 and 3. The companion oneFibre applies the criterion to the
+    two-point space of top.sierpinski.wrong and certifies that comparison.

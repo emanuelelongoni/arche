@@ -1,0 +1,1959 @@
+{
+  "edition": "RG",
+  "chapter": "5",
+  "expected": {
+    "results": [
+      "5.1",
+      "5.4",
+      "5.6",
+      "5.8",
+      "5.9",
+      "5.10",
+      "5.11",
+      "5.12",
+      "5.13",
+      "5.14",
+      "5.15",
+      "5.19"
+    ],
+    "examples": [
+      "5.2",
+      "5.5",
+      "5.7",
+      "5.18"
+    ],
+    "exercises": {
+      "1": [
+        "a",
+        "b"
+      ],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": [
+        "a",
+        "b"
+      ],
+      "6": [
+        "a",
+        "b"
+      ],
+      "7": [],
+      "8": [
+        "a",
+        "b"
+      ],
+      "9": [],
+      "10": [],
+      "11": [
+        "a",
+        "b"
+      ],
+      "12": [
+        "a",
+        "b"
+      ],
+      "13": [],
+      "14": [
+        "a",
+        "b"
+      ],
+      "15": [
+        "a",
+        "b"
+      ],
+      "16": [],
+      "17": [],
+      "18": [],
+      "19": [],
+      "20": [],
+      "21": [],
+      "22": [],
+      "23": [],
+      "24": [],
+      "25": [],
+      "26": [],
+      "27": [
+        "a",
+        "b",
+        "c"
+      ],
+      "28": [],
+      "29": [],
+      "30": [
+        "a",
+        "b"
+      ],
+      "31": [
+        "a",
+        "b"
+      ]
+    },
+    "answers": [
+      "1",
+      "5",
+      "7",
+      "9",
+      "11",
+      "13",
+      "15",
+      "17",
+      "21",
+      "23",
+      "25",
+      "27",
+      "29",
+      "31"
+    ]
+  },
+  "entries": [
+    {
+      "id": "RG.t5.1.intersection",
+      "kind": "result",
+      "pdf": [
+        91,
+        91
+      ],
+      "about": "The intersection of any nonempty family of subgroups of $G$ is a subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.intersection-of-subgroups"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.intersection-of-subgroups.proof-test-in-each-member"
+        ]
+      },
+      "print": {
+        "fault": "incomplete",
+        "note": "The printed argument checks closure but not that the intersection is nonempty. The identity lies in every member."
+      }
+    },
+    {
+      "id": "RG.t5.1.lattice",
+      "kind": "result",
+      "pdf": [
+        91,
+        91
+      ],
+      "about": "The subgroups of $G$ form a complete lattice under inclusion: the meet of a family is its intersection, and its join is the intersection of all subgroups that contain every member.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.subgroups-form-a-complete-lattice",
+        "grp.foundations.intersection-closed-family-is-complete-lattice",
+        "grp.order.subgroup-lattice"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.subgroups-form-a-complete-lattice.proof-apply-the-intersection-theorem"
+        ]
+      }
+    },
+    {
+      "id": "RG.n5.hasse-diagram",
+      "kind": "definition",
+      "pdf": [
+        92,
+        92
+      ],
+      "about": "The Hasse diagram of a finite subgroup lattice: a segment rises from one subgroup to another when nothing lies strictly between them.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.hasse-diagram"
+      ],
+      "note": "Our definition is for any finite poset."
+    },
+    {
+      "id": "RG.e5.2.c4",
+      "kind": "example",
+      "pdf": [
+        92,
+        92
+      ],
+      "about": "The subgroups of $C_4$ form a chain of three.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.pair-quarter-turns-and-rectangle",
+        "grp.foundations.subgroups-of-cyclic"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.pair-quarter-turns-and-rectangle"
+        ]
+      }
+    },
+    {
+      "id": "RG.e5.2.v4",
+      "kind": "example",
+      "pdf": [
+        92,
+        92
+      ],
+      "about": "The subgroups of $V_4$: the trivial group, three subgroups of order 2, and the whole group.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.v4-subgroup-lattice",
+        "grp.foundations.pair-quarter-turns-and-rectangle",
+        "grp.foundations.eg-subgroups-of-small-groups"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.e5.2.not-isomorphic",
+      "kind": "example",
+      "pdf": [
+        92,
+        92
+      ],
+      "about": "$C_4$ and $V_4$ are not isomorphic, because they have different numbers of subgroups of order 2.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.pair-quarter-turns-and-rectangle",
+        "grp.classification.pair-same-and-different"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.pair-quarter-turns-and-rectangle"
+        ]
+      },
+      "note": "The second atom separates the groups by counting solutions of $x^2 = e$."
+    },
+    {
+      "id": "RG.n5.cyclic-subgroup-smallest",
+      "kind": "argument",
+      "pdf": [
+        92,
+        92
+      ],
+      "about": "$\\langle a \\rangle$ is the smallest subgroup that contains $a$, and it is the intersection of all subgroups that contain $a$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.powers-form-a-subgroup",
+        "grp.foundations.generated-subgroup",
+        "grp.foundations.intersection-of-subgroups"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.powers-form-a-subgroup"
+        ]
+      }
+    },
+    {
+      "id": "RG.n5.generated-subgroup",
+      "kind": "definition",
+      "pdf": [
+        92,
+        92
+      ],
+      "about": "The subgroup $\\langle X \\rangle$ generated by a set $X$, as the intersection of all subgroups that contain $X$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.generated-subgroup"
+      ],
+      "note": "We allow $X$ to be empty. The book takes it nonempty."
+    },
+    {
+      "id": "RG.t5.4.smallest",
+      "kind": "result",
+      "pdf": [
+        92,
+        93
+      ],
+      "about": "$\\langle X \\rangle$ is the smallest subgroup that contains $X$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.generated-subgroup"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.generated-subgroup.proof-words-form-the-smallest-subgroup"
+        ]
+      }
+    },
+    {
+      "id": "RG.t5.4.words",
+      "kind": "result",
+      "pdf": [
+        92,
+        93
+      ],
+      "about": "$\\langle X \\rangle$ is the set of all finite products of elements of $X$ and their inverses.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.generated-subgroup",
+        "x.grp.foundations.generated-subgroup.07"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.generated-subgroup.proof-words-form-the-smallest-subgroup"
+        ]
+      }
+    },
+    {
+      "id": "RG.n5.relations-persist",
+      "kind": "argument",
+      "pdf": [
+        93,
+        93
+      ],
+      "about": "Relations among the elements of $X$ that hold in $G$ also hold in $\\langle X \\rangle$, in contrast with a free group on $X$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-words-name-elements-many-ways"
+      ]
+    },
+    {
+      "id": "RG.n5.two-words-in-s5",
+      "kind": "argument",
+      "pdf": [
+        93,
+        93
+      ],
+      "about": "Different words in the generators can name the same element: two products of 3-cycles in $S_5$ that agree.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.eg-cycles-products-right-to-left",
+        "grp.foundations.eg-words-name-elements-many-ways"
+      ]
+    },
+    {
+      "id": "RG.n5.generating-set",
+      "kind": "definition",
+      "pdf": [
+        94,
+        94
+      ],
+      "about": "Generating sets, and the remark that a set containing a generating set generates.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.generating-set"
+      ]
+    },
+    {
+      "id": "RG.e5.5.infinite-cyclic",
+      "kind": "example",
+      "pdf": [
+        94,
+        94
+      ],
+      "about": "The generators of an infinite cyclic group $\\langle a \\rangle$ are $a$ and $a^{-1}$ only.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.generators-of-cyclic",
+        "x.grp.foundations.cyclic-groups.04"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.e5.5.finite-cyclic",
+      "kind": "example",
+      "pdf": [
+        94,
+        94
+      ],
+      "about": "In a cyclic group $\\langle a \\rangle$ of order $n$, the power $a^k$ generates exactly when $\\gcd(k, n) = 1$.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.generators-of-cyclic"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.e5.5.dihedral",
+      "kind": "example",
+      "pdf": [
+        94,
+        94
+      ],
+      "about": "The dihedral group is generated by $\\lbrace \\sigma, \\rho \\rbrace$ and by $\\lbrace \\sigma, \\sigma\\rho \\rbrace$, and no single element generates it.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.dn-minimal-generating-sets"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "The book indexes a dihedral group by its order. We index it by the number $n$ of sides. For $n = 1$ the group is cyclic."
+    },
+    {
+      "id": "RG.e5.5.quaternion",
+      "kind": "example",
+      "pdf": [
+        94,
+        94
+      ],
+      "about": "The quaternion group is generated by any two of $A$, $B$, $C$, and by no single element.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.q8-generators",
+        "grp.zoo.q8"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.e5.5.symmetric",
+      "kind": "example",
+      "pdf": [
+        94,
+        94
+      ],
+      "about": "Generating sets of $S_n$: all transpositions, the $(1\\,j)$, the adjacent ones, $(1\\,2)$ with an $n$-cycle, and one $(1\\,k)$ with $(2\\,3\\cdots n)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.generators-of-sn",
+        "grp.permutations.standard-transpositions-generate-sn"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n5.join-generated-by-union",
+      "kind": "argument",
+      "pdf": [
+        94,
+        94
+      ],
+      "about": "The join of a family of subgroups is the subgroup generated by its union.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.join-of-subgroups",
+        "grp.foundations.subgroups-form-a-complete-lattice"
+      ]
+    },
+    {
+      "id": "RG.t5.6",
+      "kind": "result",
+      "pdf": [
+        94,
+        95
+      ],
+      "about": "The join of a family of subgroups is the set of all finite products of elements of its union.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.join-is-products-from-the-union",
+        "grp.order.join-of-subgroups"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.join-is-products-from-the-union.proof-inverses-stay-in-the-union"
+        ]
+      }
+    },
+    {
+      "id": "RG.n5.set-product",
+      "kind": "definition",
+      "pdf": [
+        95,
+        95
+      ],
+      "about": "The product set $XY$ of two subsets of a group.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.product-set",
+        "grp.cosets.set-product"
+      ]
+    },
+    {
+      "id": "RG.e5.7",
+      "kind": "example",
+      "pdf": [
+        95,
+        95
+      ],
+      "about": "In $S_3$, the product set of two subgroups of order 2 has four elements and is not a subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.s3-product-of-reflection-subgroups",
+        "grp.cosets.pair-two-products-in-s3",
+        "grp.cosets.eg-products-in-s3"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.pair-two-products-in-s3"
+        ]
+      }
+    },
+    {
+      "id": "RG.n5.swapping-rule",
+      "kind": "argument",
+      "pdf": [
+        95,
+        95
+      ],
+      "about": "$HK$ is a subgroup exactly when $KH \\subseteq HK$, that is, when each product $kh$ can be rewritten in the other order.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.product-is-subgroup"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.product-is-subgroup.proof-one-step-test"
+        ],
+        "note": "The printed text checks products and inverses separately. Ours uses the one-step test on the same rewriting."
+      }
+    },
+    {
+      "id": "RG.n5.permute",
+      "kind": "definition",
+      "pdf": [
+        96,
+        96
+      ],
+      "about": "Two subgroups permute when $HK = KH$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.product-set",
+        "grp.cosets.permutable-subgroups"
+      ]
+    },
+    {
+      "id": "RG.t5.8",
+      "kind": "result",
+      "pdf": [
+        95,
+        96
+      ],
+      "about": "For subgroups $H$ and $K$, the following are equivalent: $HK$ is a subgroup, $KH$ is one, $HK = KH$, either inclusion between them. When they hold, $HK$ is the join.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.product-is-subgroup"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.product-is-subgroup.proof-one-step-test"
+        ]
+      }
+    },
+    {
+      "id": "RG.t5.9",
+      "kind": "result",
+      "pdf": [
+        96,
+        97
+      ],
+      "about": "If each two members of a family of subgroups permute, the join consists of the products with at most one factor from each of finitely many members.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.join-of-permuting-family"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.join-of-permuting-family.proof-shorten-words"
+        ]
+      }
+    },
+    {
+      "id": "RG.n5.product-fibres",
+      "kind": "argument",
+      "pdf": [
+        97,
+        97
+      ],
+      "about": "Two products $hk$ and $h_1k_1$ are equal exactly when the factors differ by one element of $H \\cap K$, so each element of $HK$ arises $|H \\cap K|$ times.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.product-fibres",
+        "grp.cosets.product-fibre-inverse"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.product-fibres.proof-solve-for-the-overlap"
+        ]
+      },
+      "record": "RG.p091-108.product-size"
+    },
+    {
+      "id": "RG.t5.10.formula",
+      "kind": "result",
+      "pdf": [
+        97,
+        98
+      ],
+      "about": "For finite subgroups, $|HK|\\,|H \\cap K| = |H|\\,|K|$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.finite-subgroup-product-cardinality",
+        "grp.cosets.product-formula"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.product-formula.proof-fibres-of-multiplication"
+        ]
+      },
+      "record": "RG.p091-108.product-size"
+    },
+    {
+      "id": "RG.t5.10.trivial-intersection",
+      "kind": "result",
+      "pdf": [
+        98,
+        98
+      ],
+      "about": "For finite subgroups, $|HK| = |H|\\,|K|$ if $H \\cap K$ is trivial.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.trivial-intersection-product-size",
+        "grp.cosets.finite-subgroup-product-cardinality"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.trivial-intersection-product-size.proof-overlap-of-size-one"
+        ]
+      },
+      "record": "RG.p091-108.product-size"
+    },
+    {
+      "id": "RG.n5.cosets",
+      "kind": "definition",
+      "pdf": [
+        98,
+        98
+      ],
+      "about": "Left and right cosets of a subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.coset"
+      ]
+    },
+    {
+      "id": "RG.n5.coset-family-and-index",
+      "kind": "definition",
+      "pdf": [
+        98,
+        98
+      ],
+      "about": "The set of left cosets $G/H$ and the index $[G:H]$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.coset-space",
+        "grp.cosets.index"
+      ]
+    },
+    {
+      "id": "RG.n5.left-right-cosets",
+      "kind": "argument",
+      "pdf": [
+        98,
+        98
+      ],
+      "about": "$aH \\mapsto Ha^{-1}$ is a bijection from left to right cosets, so either kind gives the same index.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.left-right-bijection"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "The book states the bijection without a check. We prove it."
+    },
+    {
+      "id": "RG.n5.coset-equality",
+      "kind": "argument",
+      "pdf": [
+        98,
+        98
+      ],
+      "about": "Every element of a coset represents it: $bH = aH$ exactly when $b \\in aH$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.coset-equality"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.coset-equality.proof-absorb-into-h"
+        ]
+      }
+    },
+    {
+      "id": "RG.n5.coset-size",
+      "kind": "argument",
+      "pdf": [
+        99,
+        99
+      ],
+      "about": "Translation by $a$ is a bijection from $H$ to $aH$, so all cosets have $|H|$ elements.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.cosets-same-size"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.cosets-same-size.proof-translation-is-a-bijection"
+        ]
+      }
+    },
+    {
+      "id": "RG.t5.11.partition",
+      "kind": "result",
+      "pdf": [
+        98,
+        99
+      ],
+      "about": "Lying in the same left coset is an equivalence relation, so the left cosets partition $G$ into blocks of size $|H|$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.left-cosets-partition",
+        "grp.cosets.cosets-same-size",
+        "grp.cosets.lagrange"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.coset.proof-equivalence-relation",
+          "grp.cosets.cosets-same-size.proof-translation-is-a-bijection"
+        ]
+      }
+    },
+    {
+      "id": "RG.t5.11.lagrange",
+      "kind": "result",
+      "pdf": [
+        99,
+        99
+      ],
+      "about": "Lagrange: $|G| = [G:H]\\,|H|$ for a finite group $G$, so $|H|$ divides $|G|$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.lagrange",
+        "grp.cosets.index"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.lagrange.proof-cosets-equal-size"
+        ]
+      }
+    },
+    {
+      "id": "RG.t5.11.element-order",
+      "kind": "result",
+      "pdf": [
+        99,
+        99
+      ],
+      "about": "The order of an element of a finite group divides the order of the group.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.order-of-element-divides",
+        "grp.foundations.order-divides-group-order"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.order-of-element-divides.proof-lagrange-for-the-cyclic-subgroup"
+        ]
+      }
+    },
+    {
+      "id": "RG.n5.order-four",
+      "kind": "argument",
+      "pdf": [
+        99,
+        99
+      ],
+      "about": "Lagrange used to find all groups of order 4 up to isomorphism.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.classification.orders-up-to-7.05",
+        "grp.classification.order-4"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n5.converse-of-lagrange",
+      "kind": "argument",
+      "pdf": [
+        99,
+        99
+      ],
+      "about": "The converse of Lagrange fails: a divisor of $|G|$ need not be the order of a subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.false-converse-of-lagrange",
+        "grp.cosets.false-converse-of-lagrange.witness"
+      ]
+    },
+    {
+      "id": "RG.t5.12",
+      "kind": "result",
+      "pdf": [
+        99,
+        99
+      ],
+      "about": "$A_4$ has order 12 and no subgroup of order 6.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.a4-no-subgroup-of-order-6"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.a4-no-subgroup-of-order-6.proof-index-two-contains-every-square"
+        ],
+        "note": "Ours finds that a square lies in $H$ by squaring in the quotient. The print compares the two cosets directly."
+      }
+    },
+    {
+      "id": "RG.n5.a4-not-dihedral",
+      "kind": "argument",
+      "pdf": [
+        99,
+        100
+      ],
+      "about": "$A_4$ is not isomorphic to the dihedral group of order 12, because that group has a subgroup of order 6.",
+      "status": "exact",
+      "atoms": [
+        "grp.classification.eg-a4-not-d6"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.classification.eg-a4-not-d6"
+        ]
+      }
+    },
+    {
+      "id": "RG.n5.euler-function",
+      "kind": "definition",
+      "pdf": [
+        100,
+        100
+      ],
+      "about": "Euler's function $\\varphi(n)$ as the order of the group of units modulo $n$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.euler-phi",
+        "grp.foundations.units-mod-n-form-a-group"
+      ]
+    },
+    {
+      "id": "RG.t5.13",
+      "kind": "result",
+      "pdf": [
+        100,
+        100
+      ],
+      "about": "Euler: $a^{\\varphi(n)} \\equiv 1 \\pmod n$ when $\\gcd(a, n) = 1$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.fermat-euler"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.fermat-euler.proof-order-in-the-unit-group"
+        ]
+      }
+    },
+    {
+      "id": "RG.t5.14",
+      "kind": "result",
+      "pdf": [
+        100,
+        100
+      ],
+      "about": "Fermat: $a^{p-1} \\equiv 1 \\pmod p$ for a prime $p$ that does not divide $a$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.fermat-euler"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t5.15",
+      "kind": "result",
+      "pdf": [
+        100,
+        101
+      ],
+      "about": "Chinese remainder theorem: a system of congruences to pairwise coprime moduli has a solution, unique modulo their product.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.crt-congruences"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.products.crt-congruences.proof-euler-idempotents"
+        ]
+      }
+    },
+    {
+      "id": "RG.n5.direct-product",
+      "kind": "definition",
+      "pdf": [
+        101,
+        101
+      ],
+      "about": "The direct product of finitely many groups, with componentwise multiplication.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.direct-product"
+      ]
+    },
+    {
+      "id": "RG.e5.18.z2-z3",
+      "kind": "example",
+      "pdf": [
+        101,
+        101
+      ],
+      "about": "The six elements of $\\mathbb{Z}/2 \\times \\mathbb{Z}/3$ and sums computed entry by entry.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.pair-klein-and-six"
+      ]
+    },
+    {
+      "id": "RG.e5.18.klein-four",
+      "kind": "example",
+      "pdf": [
+        101,
+        101
+      ],
+      "about": "$V_4$ as the direct product of two groups of order 2.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.v4",
+        "grp.products.direct-product"
+      ]
+    },
+    {
+      "id": "RG.e5.18.mixed-operations",
+      "kind": "example",
+      "pdf": [
+        101,
+        101
+      ],
+      "about": "A direct product whose factors carry different operations, some written additively and some multiplicatively.",
+      "status": "partial",
+      "atoms": [
+        "grp.products.eg-mixed-operations",
+        "grp.products.direct-product"
+      ],
+      "gap": "Our example makes the same point with $\\mathbb{Z}$, $\\mathbb{R}^\\times$ and the units modulo 10. The printed one uses $\\mathbb{Q}$, $\\mathbb{Q}^\\times$ and the units modulo $n$."
+    },
+    {
+      "id": "RG.n5.cartesian-product",
+      "kind": "definition",
+      "pdf": [
+        101,
+        102
+      ],
+      "about": "The cartesian product of any family of sets, as a set of functions on the index set.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.infinite-direct-product"
+      ]
+    },
+    {
+      "id": "RG.n5.support",
+      "kind": "definition",
+      "pdf": [
+        102,
+        102
+      ],
+      "about": "The support of an element of a product of groups: the places where its coordinate is not the identity.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.support"
+      ]
+    },
+    {
+      "id": "RG.n5.support-examples",
+      "kind": "argument",
+      "pdf": [
+        102,
+        103
+      ],
+      "about": "Examples of families with finite and with infinite support.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.eg-supports"
+      ]
+    },
+    {
+      "id": "RG.n5.strong-weak-products",
+      "kind": "definition",
+      "pdf": [
+        103,
+        104
+      ],
+      "about": "The product of any family of groups, and inside it the elements of finite support.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.infinite-direct-product",
+        "grp.products.direct-sum"
+      ],
+      "note": "The book calls these the strong and weak direct products. We say direct product and direct sum, for nonabelian groups too."
+    },
+    {
+      "id": "RG.n5.products-are-groups",
+      "kind": "argument",
+      "pdf": [
+        103,
+        103
+      ],
+      "about": "Both constructions are groups: componentwise operations keep the group laws, and finite support is kept by products and inverses.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.family-product-group-laws",
+        "grp.products.direct-sum",
+        "grp.products.support"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "note": "The closure of finite support under products is left to the reader."
+      }
+    },
+    {
+      "id": "RG.n5.finite-family-products-agree",
+      "kind": "argument",
+      "pdf": [
+        104,
+        104
+      ],
+      "about": "For a finite family of groups the direct sum is the whole direct product.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.direct-sum",
+        "grp.products.false-sum-equals-product"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.products.direct-sum.proof-count-the-support"
+        ]
+      }
+    },
+    {
+      "id": "RG.n5.free-abelian-rank",
+      "kind": "definition",
+      "pdf": [
+        107,
+        107
+      ],
+      "about": "A free abelian group of rank $n$.",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.rank-of-free-abelian",
+        "grp.abelian.free-abelian-group"
+      ],
+      "note": "The book defines it as a direct product of $n$ infinite cyclic groups on formal symbols. We define it by a basis of $n$ elements and show that it is isomorphic to $\\mathbb{Z}^n$."
+    },
+    {
+      "id": "RG.t5.19",
+      "kind": "result",
+      "pdf": [
+        108,
+        108
+      ],
+      "about": "Universal property of $G \\times H$: two homomorphisms $X \\to G$ and $X \\to H$ are the coordinates of exactly one homomorphism $X \\to G \\times H$.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.product-universal-property",
+        "x.grp.products.direct-product.10"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "The book sets the proof as Exercise 30(a)."
+    },
+    {
+      "id": "RG.x5.1.a",
+      "kind": "exercise",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "Is a conjugate of a subgroup a subgroup?",
+      "status": "exact",
+      "atoms": [
+        "x.grp.foundations.subgroups.13",
+        "grp.cosets.conjugate-subgroup-closure"
+      ],
+      "answer": {
+        "pdf": [
+          276,
+          276
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.foundations.subgroups.13.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x5.1.b",
+      "kind": "exercise",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "When is a coset $aH$ a subgroup?",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.cosets.04",
+        "grp.cosets.cosets-characterised"
+      ],
+      "answer": {
+        "pdf": [
+          276,
+          276
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.cosets.cosets.04.solution",
+          "grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup"
+        ]
+      },
+      "note": "The problem atom asks only for one step of the proof."
+    },
+    {
+      "id": "RG.x5.2",
+      "kind": "exercise",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "If $a$ has order $n$, $a^k \\in H$ and $\\gcd(k, n) = 1$, then $a \\in H$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.foundations.subgroups.07"
+      ]
+    },
+    {
+      "id": "RG.x5.3",
+      "kind": "exercise",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "Prove that the subgroup lattice of $V_4$ is as drawn.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.klein-four-and-elementary-abelian.03",
+        "grp.zoo.v4-subgroup-lattice"
+      ]
+    },
+    {
+      "id": "RG.x5.4",
+      "kind": "exercise",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "Describe the subgroup lattice of an infinite cyclic group.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.subgroups-of-infinite-cyclic",
+        "grp.foundations.lattice-of-z"
+      ]
+    },
+    {
+      "id": "RG.x5.5.a",
+      "kind": "exercise",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "Conjugation by $a$ respects the meet and the join of two subgroups.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.conjugation-respects-meets-and-joins"
+      ]
+    },
+    {
+      "id": "RG.x5.5.b",
+      "kind": "exercise",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "Conjugation by $a$ respects the meet and the join of any nonempty family of subgroups.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.conjugation-respects-meets-and-joins"
+      ],
+      "answer": {
+        "pdf": [
+          276,
+          276
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.cosets.conjugation-respects-meets-and-joins.proof-order-preserving-bijection"
+        ]
+      }
+    },
+    {
+      "id": "RG.x5.6.a",
+      "kind": "exercise",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "Each reflection of an equilateral triangle, together with the identity, forms a subgroup.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.symmetric-group-s3.03"
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "The symmetry group of the triangle is written with the subscript 6 in some places and 3 in others."
+      }
+    },
+    {
+      "id": "RG.x5.6.b",
+      "kind": "exercise",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "The product set of two such subgroups has four elements and is not a subgroup.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.symmetric-group-s3.04",
+        "grp.zoo.s3-product-of-reflection-subgroups"
+      ]
+    },
+    {
+      "id": "RG.x5.7",
+      "kind": "exercise",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "The relation $b^{-1}a \\in H$ is the same as $aH = bH$, and it is an equivalence relation.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.cosets.08",
+        "grp.cosets.coset-equality",
+        "grp.cosets.lagrange"
+      ],
+      "answer": {
+        "pdf": [
+          276,
+          276
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.cosets.cosets.08.solution"
+        ]
+      },
+      "note": "The problem atom gives the lines of the proof to put in order."
+    },
+    {
+      "id": "RG.x5.8.a",
+      "kind": "exercise",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "Dedekind's law: $A(B \\cap C) = B \\cap AC$ when $A \\le B$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.series.schreier-refinement.11",
+        "grp.cosets.dedekind-law",
+        "x.grp.foundations.subgroup-lattice.14"
+      ]
+    },
+    {
+      "id": "RG.x5.8.b",
+      "kind": "exercise",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "If $A \\le B$, $A \\cap C = B \\cap C$ and $AC = BC$, then $A = B$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.dedekind-law.05",
+        "grp.cosets.dedekind-cancellation"
+      ],
+      "note": "The problem atom gives the lines of the proof to put in order."
+    },
+    {
+      "id": "RG.x5.9",
+      "kind": "exercise",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "Find all subgroups of $Q_8$ and draw their lattice.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.quaternion-group.03",
+        "grp.zoo.q8-subgroup-lattice",
+        "grp.zoo.eg-q8-hasse-diagram"
+      ],
+      "answer": {
+        "pdf": [
+          277,
+          277
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.q8-subgroup-lattice.proof-list-by-order"
+        ],
+        "note": "The printed answer does not draw the diagram, and once prints $\\mathbb{Q}$ for the quaternion group."
+      }
+    },
+    {
+      "id": "RG.x5.10",
+      "kind": "exercise",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "If $a$ and $b$ are congruent modulo $H$ and modulo $K$, they are congruent modulo $H \\cap K$.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.intersection-of-cosets"
+      ],
+      "note": "We prove an equivalence. The exercise asks for one direction."
+    },
+    {
+      "id": "RG.x5.11.a",
+      "kind": "exercise",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "If $H$, $K$ are finite and $HK$ is a subgroup, then the order of $hk$ divides $|H|\\,|K|$, with the case $H = \\langle h \\rangle$, $K = \\langle k \\rangle$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.product-of-subgroups.06"
+      ],
+      "answer": {
+        "pdf": [
+          277,
+          277
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.cosets.product-of-subgroups.06.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x5.11.b",
+      "kind": "exercise",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "If also $|N|$ is coprime to $|H|$ and $|K|$, then $HN = KN$ implies $H = K$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.dedekind-law.11"
+      ],
+      "answer": {
+        "pdf": [
+          277,
+          277
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.cosets.dedekind-law.11.solution"
+        ],
+        "note": "Both rest on $N$ meeting $HK$ trivially. Ours then applies Dedekind's law."
+      }
+    },
+    {
+      "id": "RG.x5.12.a",
+      "kind": "exercise",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "A subgroup of index 2 contains every square.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.index-two.02",
+        "grp.cosets.index-two-contains-squares"
+      ],
+      "print": {
+        "fault": "edge-case",
+        "note": "The opening remark, that the largest proper subgroups have half the order of $G$, holds only when a subgroup of index 2 exists. $A_4$ has none.",
+        "corrected": [
+          "grp.cosets.index-two-largest-proper"
+        ]
+      }
+    },
+    {
+      "id": "RG.x5.12.b",
+      "kind": "exercise",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "A subgroup $S$ lies inside a subgroup $H$ of index 2 or has exactly half its elements there.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.index-two.08",
+        "x.grp.cosets.index-two.11",
+        "grp.cosets.index-two-meets-subgroup"
+      ]
+    },
+    {
+      "id": "RG.x5.13",
+      "kind": "exercise",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "A group with finitely many subgroups is finite.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.foundations.subgroups.18",
+        "grp.foundations.finitely-many-subgroups",
+        "grp.order.finitely-many-subgroups"
+      ],
+      "answer": {
+        "pdf": [
+          277,
+          277
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.finitely-many-subgroups.proof-union-of-cyclic-subgroups",
+          "x.grp.foundations.subgroups.18.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x5.14.a",
+      "kind": "exercise",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "Find subgroups $H$ and $K$ whose product $HK$ is not a subgroup.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.foundations.subgroups.11",
+        "x.grp.cosets.product-of-subgroups.02"
+      ]
+    },
+    {
+      "id": "RG.x5.14.b",
+      "kind": "exercise",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "If $G = HKL$, must the three subgroups permute in pairs?",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.product-of-subgroups.07"
+      ]
+    },
+    {
+      "id": "RG.x5.15.a",
+      "kind": "exercise",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "The rationals with squarefree reduced denominator form a subgroup of $\\mathbb{Q}$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.rationals-and-pruefer-groups.03",
+        "x.grp.abelian.not-sums-of-cyclics.17"
+      ],
+      "answer": {
+        "pdf": [
+          277,
+          277
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.zoo.rationals-and-pruefer-groups.03.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x5.15.b",
+      "kind": "exercise",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "The rationals whose reduced denominator has bounded exponent at each prime form a subgroup of $\\mathbb{Q}$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.rationals-and-pruefer-groups.13",
+        "grp.zoo.q-subgroup-classification"
+      ],
+      "answer": {
+        "pdf": [
+          277,
+          277
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.zoo.rationals-and-pruefer-groups.13",
+          "x.grp.zoo.rationals-and-pruefer-groups.13.solution"
+        ]
+      },
+      "note": "The problem atom asks for one step of the proof. The theorem also allows infinite bounds."
+    },
+    {
+      "id": "RG.x5.16",
+      "kind": "exercise",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "Every nonzero subgroup of $\\mathbb{Q}$ properly contains another nonzero subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.q-no-minimal-or-maximal-subgroup"
+      ]
+    },
+    {
+      "id": "RG.x5.17",
+      "kind": "exercise",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "For subsets $S$, $T$ of a finite group, $|S| + |T| > |G|$ implies $ST = G$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.product-of-subgroups.11"
+      ],
+      "answer": {
+        "pdf": [
+          277,
+          277
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.cosets.product-of-subgroups.11.solution"
+        ],
+        "note": "Both make $S$ meet a translate by counting."
+      },
+      "print": {
+        "fault": "incomplete",
+        "note": "The claim is right. The printed answer translates $T$ instead of $T^{-1}$, which puts the element in $ST^{-1}$ and not in $ST$.",
+        "corrected": [
+          "x.grp.cosets.product-of-subgroups.11.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x5.18",
+      "kind": "exercise",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "If $Z(G) \\ne G$ and every element outside $Z(G)$ has finite order, then every element does.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.periodic-outside-centre"
+      ]
+    },
+    {
+      "id": "RG.x5.19",
+      "kind": "exercise",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "$G \\times H$ is abelian exactly when $G$ and $H$ are.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.product-abelian-iff"
+      ]
+    },
+    {
+      "id": "RG.x5.20",
+      "kind": "exercise",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "$G \\times H \\cong H \\times G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.product-commutative-associative",
+        "grp.products.product-isomorphism-swap-and-relabel"
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "The second group is introduced with a lower-case letter."
+      }
+    },
+    {
+      "id": "RG.x5.21",
+      "kind": "exercise",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "The diagonal is a subgroup of $G \\times G$. Describe its cosets.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.goursat.07",
+        "x.grp.products.direct-product.09"
+      ],
+      "answer": {
+        "pdf": [
+          277,
+          278
+        ],
+        "compare": "different",
+        "atoms": [
+          "x.grp.products.goursat.07.solution"
+        ],
+        "note": "Ours describes each coset by one equation between the coordinates. The print reduces each coset to a representative $(e, x)$."
+      },
+      "note": "The second problem covers only the subgroup claim."
+    },
+    {
+      "id": "RG.x5.22",
+      "kind": "exercise",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "Is the set of pairs with $(a, b)(c, d) = (ac, ad + b)$ a group, and is it a direct product?",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.semidirect-product.05",
+        "grp.products.affine-group"
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "As printed the second coordinate is nonzero, and the set is not closed: $(1, 1)(1, -1) = (1, 0)$. The operation gives a group when the first coordinate is nonzero, the case we treat.",
+        "corrected": [
+          "x.grp.products.semidirect-product.05"
+        ]
+      }
+    },
+    {
+      "id": "RG.x5.23",
+      "kind": "exercise",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "A product of two finite cyclic groups is cyclic exactly when their orders are coprime.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.crt.08",
+        "grp.products.product-of-cyclics-cyclic-iff"
+      ],
+      "answer": {
+        "pdf": [
+          278,
+          278
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.products.crt.08.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x5.24",
+      "kind": "exercise",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "The elements of finite support in a product of groups form a group.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.infinite-products-and-direct-sums.02",
+        "grp.products.direct-sum"
+      ]
+    },
+    {
+      "id": "RG.x5.25",
+      "kind": "exercise",
+      "pdf": [
+        107,
+        107
+      ],
+      "about": "List the elements of the subgroup of $S_3 \\times C_2$ generated by a 3-cycle in the first factor and the generator of the second.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.goursat.02"
+      ],
+      "answer": {
+        "pdf": [
+          278,
+          278
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.products.goursat.02.solution"
+        ]
+      },
+      "print": {
+        "fault": "misprint",
+        "note": "The printed answer lists $((1\\,3\\,2), a)$ twice. One of the two should be $((1\\,2\\,3), a)$.",
+        "corrected": [
+          "x.grp.products.goursat.02.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x5.26",
+      "kind": "exercise",
+      "pdf": [
+        107,
+        107
+      ],
+      "about": "$Z(G \\times H) = Z(G) \\times Z(H)$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.cosets.centre-and-centralisers.11",
+        "grp.products.centre-of-product",
+        "x.grp.products.internal-direct-product.13"
+      ],
+      "note": "The last problem is the version for internal direct products."
+    },
+    {
+      "id": "RG.x5.27.a",
+      "kind": "exercise",
+      "pdf": [
+        107,
+        107
+      ],
+      "about": "$S_3 \\times C_2$ is the product of $S_3 \\times \\lbrace e \\rbrace$ and the graph of the parity map.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.false-centreless-factor-gives-centreless-product.witness",
+        "x.grp.zoo.symmetric-group-s3.07"
+      ],
+      "answer": {
+        "pdf": [
+          278,
+          278
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.false-centreless-factor-gives-centreless-product.witness"
+        ]
+      },
+      "note": "The problem atom sets the same task in the symmetry group of the hexagon, which is isomorphic to $S_3 \\times C_2$."
+    },
+    {
+      "id": "RG.x5.27.b",
+      "kind": "exercise",
+      "pdf": [
+        107,
+        107
+      ],
+      "about": "Both of these subgroups have trivial centre.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.false-centreless-factor-gives-centreless-product.witness",
+        "x.grp.zoo.symmetric-group-s3.07"
+      ],
+      "answer": {
+        "pdf": [
+          278,
+          278
+        ],
+        "compare": "different",
+        "atoms": [
+          "grp.zoo.false-centreless-factor-gives-centreless-product.witness"
+        ],
+        "note": "Ours observes that both subgroups are isomorphic to $S_3$."
+      },
+      "print": {
+        "fault": "incomplete",
+        "note": "The claim is right. The printed reason, that the first coordinates run over $S_3$, holds for the whole group too, whose centre is not trivial. It must also be used that $(e, a)$ is not in the second subgroup.",
+        "corrected": [
+          "grp.zoo.false-centreless-factor-gives-centreless-product.witness"
+        ]
+      }
+    },
+    {
+      "id": "RG.x5.27.c",
+      "kind": "exercise",
+      "pdf": [
+        107,
+        107
+      ],
+      "about": "The whole group has a nontrivial centre, so a product of centreless subgroups need not be centreless.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.false-centreless-factor-gives-centreless-product",
+        "grp.zoo.false-centreless-factor-gives-centreless-product.witness",
+        "grp.zoo.s3-times-c2",
+        "x.grp.zoo.symmetric-group-s3.07"
+      ],
+      "answer": {
+        "pdf": [
+          278,
+          278
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.zoo.false-centreless-factor-gives-centreless-product.witness"
+        ]
+      }
+    },
+    {
+      "id": "RG.x5.28",
+      "kind": "exercise",
+      "pdf": [
+        107,
+        107
+      ],
+      "about": "Find the orders of the subgroups of $C_p \\times C_p$, and the number of each order.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.zoo.klein-four-and-elementary-abelian.02",
+        "x.grp.foundations.subgroup-lattice.12",
+        "grp.zoo.elementary-abelian-subgroup-count"
+      ]
+    },
+    {
+      "id": "RG.x5.29",
+      "kind": "exercise",
+      "pdf": [
+        107,
+        107
+      ],
+      "about": "Is a free abelian group of rank $n$ a free group on its $n$ generators?",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.false-zn-is-a-free-group",
+        "grp.abelian.false-zn-is-a-free-group.witness",
+        "x.grp.abelian.free-abelian.15"
+      ],
+      "answer": {
+        "pdf": [
+          278,
+          278
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.abelian.false-zn-is-a-free-group.witness"
+        ]
+      },
+      "note": "The answer is yes for $n = 1$."
+    },
+    {
+      "id": "RG.x5.30.a",
+      "kind": "exercise",
+      "pdf": [
+        107,
+        108
+      ],
+      "about": "Prove the universal property of $G \\times H$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.direct-product.10",
+        "grp.products.product-universal-property"
+      ],
+      "note": "The problem atom treats $n$ factors."
+    },
+    {
+      "id": "RG.x5.30.b",
+      "kind": "exercise",
+      "pdf": [
+        107,
+        107
+      ],
+      "about": "A group with two homomorphisms that has the same universal property is isomorphic to $G \\times H$.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.product-universal-property",
+        "grp.products.product-unique-with-projections",
+        "grp.products.product-universal-property.proof-uniqueness-by-two-maps"
+      ],
+      "note": "The last atom follows the printed hint."
+    },
+    {
+      "id": "RG.x5.31.a",
+      "kind": "exercise",
+      "pdf": [
+        108,
+        108
+      ],
+      "about": "For a homomorphism $\\theta : H \\to \\operatorname{Aut}(G)$, the rule $(a, x)(b, y) = (a\\,\\theta_x(b), xy)$ makes $G \\times H$ a group.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.semidirect-product-is-a-group",
+        "grp.products.semidirect-product"
+      ],
+      "answer": {
+        "pdf": [
+          278,
+          278
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.products.semidirect-product-is-a-group.proof-check-the-axioms"
+        ]
+      },
+      "print": {
+        "fault": "misprint",
+        "note": "The automorphism attached to $x$ is introduced with one letter and then written with another."
+      }
+    },
+    {
+      "id": "RG.x5.31.b",
+      "kind": "exercise",
+      "pdf": [
+        108,
+        108
+      ],
+      "about": "In what sense does this product generalise the direct product?",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.semidirect-product.10",
+        "grp.products.semidirect-direct-iff-trivial-action"
+      ],
+      "answer": {
+        "pdf": [
+          278,
+          278
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.products.semidirect-product.10.solution"
+        ]
+      }
+    }
+  ]
+}

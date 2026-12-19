@@ -29,7 +29,13 @@ requires:
   reason: Step 1 checks the definition for ℤ by choosing a preimage of p(1).
 - atom: mod.balance.homology
   capability: apply
-  reason: Two cycles have the same class when their difference is a boundary.
+  reason: H⁰ of each row is formed from its cycles and boundaries.
+- atom: mod.kernel.quotient
+  capability: apply
+  reason: Step 1 uses the module structure on H⁰(P) and H⁰(M) to see that φ is linear.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Step 2 uses that x and −x have the same class because their difference is a boundary.
 - atom: mod.balance.linear
   capability: apply
   reason: Linear maps over ℤ are used on elements, and k ↦ kn is linear by the module laws.
@@ -47,3 +53,13 @@ steps:
   output: The two lifts differ at 1.
   after:
   - lifts
+lean:
+  path: lean/Arche/Lessons/Modules/ResolutionStart.lean
+  declaration: Arche.Lessons.Modules.ResolutionStart.notUnique
+  scope: >-
+    The two explicit rows over ℤ with A = H⁰(M) and θ the identity. Step 1 is sourceRow, targetRow, phi and
+    intProjective, step 2 is the equation for both maps, and step 3 is their values at 1. The declaration also
+    contains the injectivity of doubling, the freeness of all six modules and the factorisation of α − β through
+    h(x) = x. The companion start_unique_false is the negation of the claim for all data in the lowest universe,
+    which refutes it in general. That M is the resolution of mod.tor.row is the identification of H⁰(M) with the
+    residues modulo 2 and is not part of this declaration.

@@ -1,0 +1,78 @@
+id: grp.sylow.frattini-finite-normal-subgroup.proof-correct-by-an-element-of-the-normal-subgroup
+kind: proof
+cluster: sylow
+status: draft
+body: |-
+  **Proof of the Frattini argument for a finite normal subgroup: undo a conjugation inside $N$.**
+
+  *Idea.* An element $g$ of $G$ carries $P$ to another Sylow $p$-subgroup of $N$. An element $n$ of $N$ can do the same. What is left of $g$ after $n$ is taken off does not move $P$.
+
+  Let $g \in G$.
+
+  *Step 1: $gPg^{-1}$ is a Sylow $p$-subgroup of $N$.* Since $N$ is normal, $gNg^{-1} = N$, so $x \mapsto gxg^{-1}$ restricts to an automorphism of $N$. An automorphism of the finite group $N$ carries Sylow $p$-subgroups of $N$ to Sylow $p$-subgroups of $N$ ([[grp.sylow.first-facts]], part (b)). So $gPg^{-1}$ is one.
+
+  *Step 2: an element of $N$ does the same.* This is the decisive step. $P$ and $gPg^{-1}$ are two Sylow $p$-subgroups of the finite group $N$. By the conjugacy theorem in $N$ ([[grp.sylow.conjugacy]]) there is $n \in N$ with $nPn^{-1} = gPg^{-1}$.
+
+  *Step 3: what is left normalises $P$.* Put $u = n^{-1}g$. Then $uPu^{-1} = n^{-1}(gPg^{-1})n = n^{-1}(nPn^{-1})n = P$, so $u \in N_G(P)$. And $g = nu \in N \, N_G(P)$.
+
+  Since $g$ was arbitrary, $G = N \, N_G(P)$. $\blacksquare$
+
+  *Where the hypotheses enter.* Normality of $N$ keeps $gPg^{-1}$ inside $N$ in step 1. Finiteness of $N$ is what the two Sylow facts need in steps 1 and 2. Nothing is counted in $G$, so its size plays no part. In the language of actions, $N$ is transitive on its Sylow $p$-subgroups and $N_G(P)$ is the stabiliser of one of them, so the result is a case of the factorisation in [[grp.actions.transitive-subgroup-factorisation]].
+source:
+  path: library/evidence/roman-index-groups.md
+proves: grp.sylow.frattini-finite-normal-subgroup
+lean:
+  path: lean/Arche/Lessons/Sylow/FrattiniFiniteNormal.lean
+  declaration: Arche.Lessons.Sylow.FrattiniFiniteNormal.frattini
+  scope: Every group G with a finite normal subgroup N, with P a Sylow p-subgroup of N seen in G. Gives G = N
+    N_G(P) as sets, and g = nu with n in N and uPu⁻¹ = P for every g. The steps are in the lemma factor, where
+    the haves moved and same_move are steps 1 and 2 and the lines from the comment rest on are step 3. That an
+    automorphism carries Sylow subgroups to Sylow subgroups, and that they are conjugate in N, are the cited
+    facts and come from Mathlib. The remark for p not dividing |N| is the companion coprime_case. The remark
+    on transitive actions is not certified.
+techniques:
+- atom: tech.frattini-argument
+  citation: Steps 2 and 3 correct g by an element of N so that the result fixes P.
+references:
+- grp.sylow.first-facts
+- grp.sylow.conjugacy
+- grp.actions.transitive-subgroup-factorisation
+annotations:
+  provenance:
+  - 'Written by Archē for #399.'
+requires:
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: An automorphism of N carries Sylow p-subgroups of N to Sylow p-subgroups of N.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Two Sylow p-subgroups of the finite group N are conjugate by an element of N.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: Conjugation by g is an automorphism of G, and conjugating twice is conjugating by the product.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: gNg⁻¹ = N, so conjugation by g restricts to N.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: Read uPu⁻¹ = P as membership of u in N_G(P).
+steps:
+- id: moved
+  output: gPg⁻¹ is a Sylow p-subgroup of N.
+- id: same-move
+  output: There is n in N with nPn⁻¹ = gPg⁻¹.
+  after:
+  - moved
+- id: rest
+  output: u = n⁻¹g normalises P, and g = nu.
+  after:
+  - same-move
+  technique: tech.frattini-argument
+relations:
+- relation: same-idea-as
+  target: grp.sylow.frattini-argument.proof-conjugate-back-inside
+  reason: Part (a) of that proof is the same argument, written for a finite group G. It never uses that G is finite.
+- relation: same-idea-as
+  target: grp.sylow.frattini-argument.proof-transitive-normal-subgroup
+  reason: That proof, for a finite group G, uses the same correction, stated first as a lemma about a transitive
+    subgroup. Its lemma needs no finiteness.

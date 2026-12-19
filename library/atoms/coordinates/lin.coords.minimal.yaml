@@ -1,0 +1,28 @@
+id: lin.coords.minimal
+kind: statement
+cluster: coordinates
+status: draft
+body: |-
+  **Bases are the minimal spanning sets.** Let $V$ be a vector space over a field $K$ and let $S \subseteq V$. The following are equivalent.
+
+  1. $S$ is a basis of $V$.
+  2. $S$ spans $V$, and no proper subset of $S$ spans $V$.
+
+  The space $V$ may have infinite dimension, and $S$ may be infinite. If $V = \lbrace 0 \rbrace$, the empty set is the only subset with these properties. The set $\lbrace 0 \rbrace$ also spans this space, but its proper subset $\emptyset$ does too.
+source:
+  path: library/evidence/coordinates.md
+references:
+- L.p073-076.basis
+- grp.order.basis-exists
+- lin.coords.maximal
+requires:
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: A basis is a subset that is linearly independent and spans the space.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: The empty set spans the zero subspace, which decides the case of the zero space.
+relations:
+- relation: contrasts-with
+  target: grp.free.false-generating-set-of-free-group-is-a-basis
+  reason: For a vector space every minimal spanning set is a basis. A minimal generating set of a free group need not be a free basis.

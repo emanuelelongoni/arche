@@ -1567,29 +1567,32 @@
         220
       ],
       "about": "$A_n$ is $(n-2)$-transitive. Is it $(n-1)$-transitive or $n$-transitive?",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.permutations.order-of-k-transitive-group",
-        "x.grp.actions.transitive-and-regular.15",
-        "x.grp.solvable.minimal-normal-and-maximal-subgroups.10.solution",
-        "grp.permutations.k-transitive"
+        "grp.permutations.alternating-exact-transitivity",
+        "x.grp.permutations.alternating-transitivity",
+        "x.grp.permutations.alternating-transitivity.solution"
       ],
-      "task": "part",
-      "gap": "That $A_n$ is $(n-2)$-transitive for general $n$. We show it for $n = 4$, and only 2-transitivity for $n = 5, 6$. The negative answer follows from our order formula, since $|A_n| = n!/2$ is less than $n!$.",
+      "task": "set",
       "answer": {
         "pdf": [
           289,
           289
         ],
-        "compare": "not-held",
-        "note": "A product of transpositions carries one list to the other, and an outside transposition corrects the parity."
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.alternating-exact-transitivity.proof-swap-the-two-targets-left-over"
+        ],
+        "note": "Both correct the parity with one transposition and refute higher transitivity with the list that exchanges 1 and 2. We replace the printed product of transpositions by one permutation that carries the whole list, and take the correcting transposition on the two targets left over. The book gets the $(n-1)$ case from the $n$ case, because the last point is forced. We refute both directly."
       },
       "print": {
         "where": "answer",
         "fault": "incomplete",
-        "note": "The product of transpositions need not carry one list to the other when the lists share points: for $1, 2$ and $2, 1$ it is $e$. The correcting transposition can also move a point of the first list."
-      },
-      "task_note": "The problem asks only about A_4 and ordered pairs of points, not (n-2)-transitivity of A_n."
+        "note": "The product of transpositions need not carry one list to the other when the lists share points: for $1, 2$ and $2, 1$ it is $e$. The correcting transposition can also move a point of the first list.",
+        "corrected": [
+          "grp.permutations.alternating-exact-transitivity.proof-swap-the-two-targets-left-over"
+        ]
+      }
     },
     {
       "id": "RG.n11.finitary-groups",
@@ -1617,16 +1620,20 @@
         220
       ],
       "about": "For infinite $X$, compare the even finitary permutations, the finitary permutations and $S_X$ by inclusion, normality and index.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "grp.permutations.finitary-groups-in-the-symmetric-group",
         "grp.permutations.finitary-alternating-group",
-        "x.grp.permutations.cycles.18",
-        "grp.free.fg-subgroup-not-fg.proof-finitary-permutations-of-the-integers",
-        "grp.permutations.finitary-sign"
+        "x.grp.permutations.finitary-groups-compared",
+        "x.grp.permutations.finitary-groups-compared.solution"
       ],
-      "task": "part",
-      "gap": "That both groups are normal in $S_X$, with infinite index. We show this only for the finitary permutations of $\\mathbb{Z}$. For general $X$ we have the inclusions and the index 2 of one group in the other.",
-      "task_note": "The problem asks only about the finitary permutations as a subgroup; the even ones, normality and index are not asked."
+      "task": "set",
+      "note": "The index 2 of one group in the other is in the second atom.",
+      "print": {
+        "where": "claim",
+        "fault": "misprint",
+        "note": "The exercise takes $A_X$ inside $S_n$, where $S_X$ is meant."
+      }
     },
     {
       "id": "RG.x11.18.b",
@@ -1886,15 +1893,14 @@
         222
       ],
       "about": "For any two sets of $n-2$ points, some even permutation carries one onto the other.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "x.grp.linear.iwasawa.16.solution",
-        "x.grp.linear.iwasawa.15.solution",
-        "x.grp.actions.transitive-and-regular.15"
+        "grp.permutations.alternating-moves-large-subsets",
+        "x.grp.permutations.alternating-on-large-subsets",
+        "x.grp.permutations.alternating-on-large-subsets.solution"
       ],
-      "task": "part",
-      "gap": "The statement for sets of $n-2$ points. For $n \\ge 5$ we show that $A_n$ carries any pair of points to any other, and taking complements gives the claim. For $n = 4$ we have it, as transitivity on ordered pairs.",
-      "task_note": "The problem asks only the case n = 4, as transitivity of A_4 on ordered pairs."
+      "task": "set",
+      "note": "The book calls this property of sets $(n-2)$-transitive. Our term is kept for ordered lists of distinct points, as in Exercise 17."
     },
     {
       "id": "RG.x11.25.a",

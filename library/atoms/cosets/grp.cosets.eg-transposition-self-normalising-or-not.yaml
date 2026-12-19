@@ -1,0 +1,42 @@
+id: grp.cosets.eg-transposition-self-normalising-or-not
+kind: example
+cluster: cosets
+status: draft
+body: |-
+  **Example and non-example (one subgroup in two groups).** Let $H = \lbrace e, (1\,2) \rbrace$. For a permutation $g$, $g (1\,2) g^{-1} = (g(1)\, g(2))$. So $gHg^{-1} = H$ exactly when $g$ maps the set $\lbrace 1, 2 \rbrace$ to itself.
+
+  *In $S_3$, $H$ is self-normalising.* If $g \in S_3$ maps $\lbrace 1, 2 \rbrace$ to itself, then $g$ fixes $3$, so $g$ is $e$ or $(1\,2)$. Hence $N_{S_3}(H) = H$.
+
+  *In $S_4$, $H$ is not self-normalising.* Now $g$ may also exchange $3$ and $4$, and
+
+  $$N_{S_4}(H) = \lbrace e, (1\,2), (3\,4), (1\,2)(3\,4) \rbrace ,$$
+
+  which has four elements. The element $(3\,4)$ commutes with $(1\,2)$, so it normalises $H$ without lying in it. $H$ is not normal in $S_4$ either, since $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3)$: a subgroup can be neither normal nor self-normalising.
+source:
+  path: library/evidence/roman-index-groups.md
+lean:
+  path: lean/Arche/Lessons/Cosets/PrimeIndexTwoSided.lean
+  declaration: Arche.Lessons.Cosets.PrimeIndexTwoSided.not_self_normalising_in_S4
+  scope: The S₄ half, with the points 1 to 4 written 0 to 3. The normaliser is the set of the four listed
+    permutations, (3 4) commutes with (1 2) and lies in the normaliser and outside H, and H is not normal
+    because (1 3)(1 2)(1 3)⁻¹ = (2 3). The S₃ half is the companion self_normalising_in_S3. The criterion that
+    g normalises H exactly when it maps {1, 2} to itself is the companion normalises_iff, for a transposition
+    of any set.
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #398.'
+requires:
+- atom: grp.cosets.self-normalising
+  capability: read
+  reason: The example tests the definition in two groups.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating (1 2) by g gives the transposition of g(1) and g(2).
+relations:
+- relation: example-of
+  target: grp.cosets.self-normalising
+  reason: In S₃ the normaliser of {e, (1 2)} is {e, (1 2)} itself.
+- relation: non-example-of
+  target: grp.cosets.self-normalising
+  reason: In S₄ the normaliser of {e, (1 2)} also contains (3 4), so it is larger than the subgroup.

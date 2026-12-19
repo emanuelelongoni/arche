@@ -1,0 +1,45 @@
+id: ring.divisors.field.proof
+kind: proof
+cluster: zero-divisors
+status: draft
+proves: ring.divisors.field
+body: |-
+  *Idea.* If one factor is not zero, it can be cancelled by its inverse.
+
+  *Step 1: cancel a nonzero factor.* Let $a b = 0$. If $b = 0$, there is nothing to prove. Suppose $b \ne 0$. As $F$ is a field, $b$ has an inverse $b^{-1}$. Then
+  $$a = a \cdot 1 = a (b b^{-1}) = (a b) b^{-1} = 0 \cdot b^{-1} = 0 .$$
+  So $a = 0$ or $b = 0$.
+
+  *Step 2: read this as a statement about zero divisors.* A zero divisor on the left would be an element $a \ne 0$ with some $x \ne 0$ such that $a x = 0$. Step 1 excludes this. On the right the product is $x a$, which step 1 excludes in the same way. A field is commutative with $1 \ne 0$, and by step 1 a product of two nonzero elements is nonzero. So it is an integral domain. $\blacksquare$
+
+  *Where the hypotheses enter.* The field property gives the inverse of $b$ in step 1. Commutativity of multiplication is used only in the last sentence, because it is part of the definition of an integral domain.
+source:
+  path: library/evidence/zero-divisors.md
+references: []
+requires:
+- atom: ring.witt.field
+  capability: apply
+  reason: Step 1 uses the inverse of a nonzero element. Step 2 uses commutativity and 1 ≠ 0.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Step 1 uses that a product with 0 is 0.
+- atom: ring.divisors.roman
+  capability: apply
+  reason: Step 2 compares the conclusion with the left and the right form of this definition.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Step 2 checks the conditions in this definition.
+steps:
+- id: cancel
+  output: If ab = 0 and b ≠ 0, then a = 0.
+- id: domain
+  output: A field has no zero divisor on either side and is an integral domain.
+  after:
+  - cancel
+lean:
+  path: lean/Arche/Lessons/Rings/FirstExamples.lean
+  declaration: Arche.Lessons.Rings.FirstExamples.field
+  scope: >-
+    For every field in every universe, the cancellation, the absence of left and right zero
+    divisors in Roman's sense, and the conditions on an integral domain. Step 1 is the lemma
+    cancel, which holds without commutativity.

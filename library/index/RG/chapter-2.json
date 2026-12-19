@@ -797,16 +797,33 @@
         37
       ],
       "about": "A group structure on the points of a circle: the product of $A$ and $B$ is the second point of the circle on the line through a fixed point $O$ parallel to $AB$. Pascal's theorem gives associativity.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "grp.zoo.chord-product",
+        "grp.zoo.circle-chord-group",
+        "grp.zoo.conic-chord-group",
+        "grp.zoo.chord-product-and-pascal",
+        "grp.zoo.eg-chord-product-3-4-5",
         "grp.zoo.circle"
       ],
-      "gap": "We hold the group itself, as the complex numbers of modulus one, but not the construction by parallel lines, its version for other conic sections, or the link with Pascal's theorem.",
       "print": {
         "where": "proof",
         "fault": "incomplete",
-        "note": "The proof that Pascal's theorem gives associativity is left to an exercise, but the exercises contain no such item."
-      }
+        "note": "The proof that Pascal's theorem gives associativity is left to an exercise, but the exercises contain no such item.",
+        "corrected": [
+          "grp.zoo.circle-chord-group.proof",
+          "grp.zoo.chord-product-and-pascal"
+        ]
+      },
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "grp.zoo.circle-chord-group.proof",
+          "grp.zoo.conic-chord-group.proof"
+        ],
+        "note": "The book points to Pascal's theorem for associativity and leaves the argument to an exercise that is not there. We prove the group law by coordinates, for coinciding points too. The explanation gives the hexagon for six different points and quotes Pascal's theorem."
+      },
+      "note": "For the hyperbola both branches belong to the group."
     },
     {
       "id": "RG.e2.14.product",
@@ -1246,16 +1263,15 @@
         45
       ],
       "about": "The order of a product of finitely many commuting elements divides the least common multiple of their orders.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.order-of-commuting-product",
-        "x.grp.foundations.coprime-orders.03"
+        "grp.foundations.order-of-several-commuting-product",
+        "grp.foundations.order-of-commuting-product"
       ],
-      "gap": "Our statement is for two factors. The version for any finite number of factors is not stated.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.foundations.order-of-commuting-product.proof-raise-to-kill-one-factor"
+          "grp.foundations.order-of-several-commuting-product.proof-raise-to-the-common-multiple"
         ]
       },
       "note": "The orders must be finite, which the book does not say."
@@ -1289,19 +1305,19 @@
         45
       ],
       "about": "If the order of a product of commuting elements is the product of their orders, then these are pairwise coprime.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "x.grp.foundations.coprime-orders.03",
-        "grp.foundations.false-factorisation-without-coprimality.witness",
-        "grp.foundations.commuting-coprime-orders"
+        "grp.foundations.product-order-forces-pairwise-coprime",
+        "x.grp.foundations.coprime-orders.03"
       ],
-      "gap": "We state the converse for two factors only.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "x.grp.foundations.coprime-orders.03.solution"
-        ]
-      }
+          "grp.foundations.product-order-forces-pairwise-coprime.proof-a-smaller-common-multiple"
+        ],
+        "note": "Both compare the product of the orders with their least common multiple. The book leaves the last step unproved, that equality makes the orders coprime in pairs. We prove it by dividing the product by a common factor of two orders."
+      },
+      "note": "The orders must be finite, which the book does not say."
     },
     {
       "id": "RG.n2.involution",

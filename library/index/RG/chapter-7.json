@@ -395,14 +395,18 @@
       "about": "A field has no zero divisors, because a nonzero factor can be cancelled.",
       "status": "exact",
       "atoms": [
+        "ring.divisors.field",
         "fld.unity.false-n-roots.witness",
         "grp.abelian.false-finite-subgroup-of-division-ring-cyclic",
         "lin.turn.fields"
       ],
       "proof": {
-        "compare": "not-held"
-      },
-      "note": "The atoms state the fact for every field in passing, and none of them proves it."
+        "compare": "same",
+        "atoms": [
+          "ring.divisors.field.proof"
+        ],
+        "note": "Both multiply by the inverse of the nonzero factor."
+      }
     },
     {
       "id": "RG.n7.zn-field",
@@ -465,20 +469,19 @@
         136
       ],
       "about": "Over a field, $c$ is a root of $f$ if and only if $X - c$ divides $f$.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.root-bound-mod-p.proof-split-off-one-root",
-        "fld.unity.separable-iff.proof"
+        "geo.vanish.factor",
+        "geo.vanish.factor.proof",
+        "grp.foundations.root-bound-mod-p.proof-split-off-one-root"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.foundations.root-bound-mod-p.proof-split-off-one-root"
+          "geo.vanish.factor.proof"
         ],
-        "note": "Both factor $x^k - c^k$ term by term."
-      },
-      "note": "The second atom uses the theorem over any field without proving it.",
-      "gap": "The statement over an arbitrary field. We prove the factorisation for polynomials modulo a prime, inside the proof of a root bound."
+        "note": "Both subtract the value at the point and factor each difference of powers."
+      }
     },
     {
       "id": "RG.n7.root-bound",

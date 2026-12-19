@@ -1,0 +1,47 @@
+id: grp.zoo.chord-product-and-pascal
+kind: explanation
+cluster: zoo
+status: draft
+body: |-
+  **Why Pascal's theorem makes the chord product associative.**
+
+  > **Pascal's theorem is quoted here, not proved.** Nothing else in the library rests on this explanation. That the chord product is a group is proved, in all cases, in [[grp.zoo.circle-chord-group]] and [[grp.zoo.conic-chord-group]], without Pascal's theorem.
+
+  *The theorem.* Add to the plane one point at infinity for each direction, so that parallel lines meet in the point at infinity of their common direction. These new points form one further line, the line at infinity. **Pascal's theorem** says: let $1, 2, 3, 4, 5, 6$ be six different points on an ellipse, a parabola or a hyperbola. Then the three points
+  $$12 \cap 45, \qquad 23 \cap 56, \qquad 34 \cap 61$$
+  in which opposite sides of the hexagon meet lie on one line. Some or all of them may be points at infinity.
+
+  *The consequence for parallels.* Suppose that $12 \parallel 45$ and $23 \parallel 56$. Then the first two points are at infinity. They are different, because $12$ and $23$ are different lines through the point $2$, so they are not parallel. The only line through them is the line at infinity. So the third point is also at infinity, which says $34 \parallel 61$.
+
+  *The hexagon for associativity.* Let $P = A * B$ and $Q = B * C$. We want $(A * B) * C = A * (B * C)$, that is, $P * C = A * Q$. Suppose that the six points $A, B, C, P, O, Q$ are all different, and take them in this order. The pairs of opposite sides are
+
+  - $AB$ and $PO$, which are parallel by the definition of $P = A * B$;
+  - $BC$ and $OQ$, which are parallel by the definition of $Q = B * C$;
+  - $CP$ and $QA$.
+
+  By Pascal's theorem the third pair is parallel too: $CP \parallel QA$. So the parallel through $O$ to $CP$ is also the parallel through $O$ to $QA$. One line gives both products: it gives $P * C$ as the parallel to $CP$, and $A * Q$ as the parallel to $QA$. Hence $(A * B) * C = A * (B * C)$.
+
+  *What this argument leaves open.* If some of the six points coincide, the hexagon degenerates. This happens, for example, whenever $A = B$. Then one needs versions of Pascal's theorem in which a side is replaced by a tangent, or a separate argument. The proofs by coordinates avoid this, because one formula there covers chords and tangents.
+
+  *What it shows.* In coordinates associativity is inherited from the multiplication of complex numbers, or from the addition or multiplication of real numbers. Pascal's theorem shows the same law as a fact about six points and parallel lines. Commutativity needs neither, because $\ell(A, B) = \ell(B, A)$.
+source:
+  path: library/evidence/roman-index-groups.md
+references:
+- grp.zoo.circle-chord-group
+- grp.zoo.conic-chord-group
+requires:
+- atom: grp.zoo.chord-product
+  capability: read
+  reason: The product and the lines ℓ(A, B) are defined there.
+relations:
+- relation: illuminates
+  target: grp.zoo.conic-chord-group
+  reason: It explains the associative law of that group by the geometry of a hexagon, for six different
+    points.
+- relation: illuminates
+  target: grp.zoo.circle-chord-group
+  reason: For a circle the hexagon is inscribed in the circle itself.
+annotations:
+  provenance:
+  - 'Archē, #406. Closes the gap named in the index of Roman, Group Theory 2.1.0, Example 2.13, physical
+    PDF pages 36 and 37.'

@@ -1,0 +1,29 @@
+id: grp.zoo.circle-chord-group
+kind: statement
+cluster: zoo
+status: draft
+body: |-
+  **Theorem (the chord product on a circle).** Let $\Gamma$ be a circle in the plane and let $O \in \Gamma$. Then:
+
+  1. For all $A, B \in \Gamma$ there is exactly one $P \in \Gamma$ with $\ell(O, P) \parallel \ell(A, B)$. So the chord product $A * B$ of [[grp.zoo.chord-product]] is defined for all pairs of points, equal or not.
+  2. Identify the plane with $\mathbb{C}$. Let $m$ be the centre of $\Gamma$ and $o$ the point $O$. Let $\mathbb{T}$ be the group of complex numbers of modulus one. The map
+  $$\varphi : \mathbb{T} \to \Gamma, \qquad \varphi(u) = m + (o - m)\, u$$
+  is a bijection with $\varphi(uv) = \varphi(u) * \varphi(v)$.
+  3. So $(\Gamma, *)$ is an abelian group with identity $O$, and $\varphi$ is an isomorphism from $\mathbb{T}$ onto it.
+
+  For the unit circle and $O = 1$ the map $\varphi$ is the identity: $A * B$ is the product of the complex numbers $A$ and $B$.
+source:
+  path: library/evidence/roman-index-groups.md
+references:
+- grp.zoo.chord-product
+requires:
+- atom: grp.zoo.chord-product
+  capability: read
+  reason: The line ℓ(A, B) and the product are defined there.
+- atom: grp.zoo.circle
+  capability: read
+  reason: The circle group 𝕋 is defined there.
+annotations:
+  provenance:
+  - 'Archē, #406. Closes the gap named in the index of Roman, Group Theory 2.1.0, Example 2.13, physical
+    PDF pages 36 and 37.'

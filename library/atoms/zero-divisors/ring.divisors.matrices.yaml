@@ -1,0 +1,24 @@
+id: ring.divisors.matrices
+kind: statement
+cluster: zero-divisors
+status: draft
+body: |-
+  **The ring of real matrices.** Let $n \ge 1$ and let $M_n(\mathbb{R})$ be the set of all $n \times n$ matrices with real entries. For $A = (a_{ij})$ and $B = (b_{ij})$ put
+  $$(A + B)_{ij} = a_{ij} + b_{ij}, \qquad (A B)_{ij} = \sum_{k=1}^{n} a_{ik} b_{kj} .$$
+  With these operations $M_n(\mathbb{R})$ is a ring. Its zero is the matrix with all entries $0$, the negative of $A$ is $(-a_{ij})$, and its multiplicative identity is the identity matrix $I$, with $I_{ij} = 1$ for $i = j$ and $I_{ij} = 0$ for $i \ne j$.
+source:
+  path: library/evidence/zero-divisors.md
+references:
+- grp.foundations.eg-invertible-matrices
+- ring.divisors.not-fields
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: The laws to be checked are the ones listed there. They do not include commutativity of multiplication.
+relations:
+- relation: same-idea-as
+  target: ring.divisors.rows
+  reason: That atom uses the 2 by 2 matrices with integer entries. They are added and multiplied by the same formulas.
+- relation: illuminates
+  target: grp.foundations.eg-invertible-matrices
+  reason: The multiplicative monoid of this ring is the monoid described there, and its invertible elements form the general linear group.

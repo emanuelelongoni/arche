@@ -1,0 +1,33 @@
+id: grp.permutations.finitary-groups-in-the-symmetric-group
+kind: statement
+cluster: permutations
+status: draft
+body: |-
+  **Theorem (the finitary groups inside the symmetric group).** Let $X$ be a non-empty set, let $\operatorname{FSym}(X)$ be the group of permutations of $X$ that move only finitely many points, and let $\operatorname{FAlt}(X) \le \operatorname{FSym}(X)$ be the group of even ones.
+
+  1. $\operatorname{FSym}(X)$ and $\operatorname{FAlt}(X)$ are normal subgroups of $\operatorname{Sym}(X)$.
+  2. If $X$ is infinite, then both have infinite index in $\operatorname{Sym}(X)$.
+
+  Part 1 holds for finite $X$ as well, where $\operatorname{FSym}(X) = \operatorname{Sym}(X)$. Between the two subgroups the index is finite: $[\operatorname{FSym}(X) : \operatorname{FAlt}(X)] = 2$ as soon as $X$ has two points ([[grp.permutations.finitary-alternating-group]]).
+source:
+  path: library/evidence/roman-index-groups.md
+references:
+- grp.permutations.finitary-alternating-group
+requires:
+- atom: grp.permutations.finitary-permutation
+  capability: read
+  reason: Defines the support and the group of finitary permutations.
+- atom: grp.permutations.finitary-alternating-group
+  capability: read
+  reason: Defines the group of even finitary permutations for any non-empty set.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part 1 asserts normality in the whole symmetric group.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part 2 compares the number of cosets with a finite number.
+relations:
+- relation: generalises
+  target: grp.permutations.alternating-group
+  reason: For finite X with n points, part 1 for the even permutations is the normality of Aₙ in Sₙ. The theorem
+    adds infinite sets.

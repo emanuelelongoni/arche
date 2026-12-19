@@ -1,0 +1,39 @@
+id: x.grp.cosets.finite-index-intersection-normal.solution
+kind: solution
+cluster: cosets
+status: draft
+body: |-
+  *Idea.* Conjugate the whole family, not the intersection by itself. Each conjugate of a subgroup of finite index is again in the family, and all members occur.
+
+  $M$ is the subgroup called $R$ in [[grp.cosets.finite-index-intersection-normal]], which holds for every group $G$. So $M$ is normal in $G$. $\blacksquare$
+
+  *How the proof of that theorem goes.* For $g \in G$, the rule $K \mapsto gKg^{-1}$ permutes the subgroups of finite index, with inverse $K \mapsto g^{-1}Kg$. So $gMg^{-1}$ is the intersection of the same subgroups as $M$. The details are in [[grp.cosets.finite-index-intersection-normal.proof-conjugation-permutes-the-family]].
+
+  *The trap.* It is tempting to say that $gMg^{-1}$ has finite index, so that it is one of the subgroups being intersected and contains $M$. Only the subgroups $K$ in the family are known to have finite index. In $\mathbb{Z}$ the intersection is $\lbrace 0 \rbrace$, of infinite index ([[grp.cosets.false-infinite-intersection-finite-index]]).
+source:
+  path: library/evidence/roman-index-groups.md
+solves: x.grp.cosets.finite-index-intersection-normal
+lean:
+  path: lean/Arche/Lessons/Cosets/FiniteIndexIntersection.lean
+  declaration: Arche.Lessons.Cosets.FiniteIndexIntersection.problem
+  scope: The problem for every group, with M given as the intersection of the sets of all subgroups of finite
+    index. The have is_meet is the first step, and the second applies meet_normal. The example of the integers
+    is cited, not certified here.
+references:
+- grp.cosets.finite-index-intersection-normal
+- grp.cosets.finite-index-intersection-normal.proof-conjugation-permutes-the-family
+- grp.cosets.false-infinite-intersection-finite-index
+annotations:
+  provenance:
+  - 'Written by Archē for #398.'
+requires:
+- atom: grp.cosets.finite-index-intersection-normal
+  capability: apply
+  reason: Apply the theorem to the given group.
+steps:
+- id: match
+  output: M is the intersection R of the theorem.
+- id: conclude
+  output: M is normal in G.
+  after:
+  - match

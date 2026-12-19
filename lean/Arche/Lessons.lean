@@ -2,6 +2,7 @@ import Arche.Lessons.Abelian.ProductOfAllElements
 import Arche.Lessons.Actions.FixedPoints
 import Arche.Lessons.Actions.OrbitCounting
 import Arche.Lessons.Actions.OrbitTrace
+import Arche.Lessons.Actions.PGroupCongruence
 import Arche.Lessons.Actions.TwoPointAction
 import Arche.Lessons.AlgebraicExchange
 import Arche.Lessons.Category.Adjoint
@@ -54,6 +55,7 @@ import Arche.Lessons.Cosets.Conjugation
 import Arche.Lessons.Cosets.CoreByConjugates
 import Arche.Lessons.Cosets.Cosets
 import Arche.Lessons.Cosets.DedekindLaw
+import Arche.Lessons.Cosets.FiniteIndexIntersection
 import Arche.Lessons.Cosets.Index
 import Arche.Lessons.Cosets.IndexTwo
 import Arche.Lessons.Cosets.Lagrange
@@ -62,6 +64,7 @@ import Arche.Lessons.Cosets.NormalClosureByConjugates
 import Arche.Lessons.Cosets.NormalSubgroups
 import Arche.Lessons.Cosets.OneWay
 import Arche.Lessons.Cosets.Poincare
+import Arche.Lessons.Cosets.PrimeIndexTwoSided
 import Arche.Lessons.Cosets.ProductFibreInverse
 import Arche.Lessons.Cosets.QuotientByCentre
 import Arche.Lessons.Cosets.QuotientGroup
@@ -77,6 +80,7 @@ import Arche.Lessons.Foundations.BinaryOperations
 import Arche.Lessons.Foundations.CoprimeOrders
 import Arche.Lessons.Foundations.CyclicByCounting
 import Arche.Lessons.Foundations.CyclicGroups
+import Arche.Lessons.Foundations.DiffieHellman
 import Arche.Lessons.Foundations.EvenOrderInvolution
 import Arche.Lessons.Foundations.Exponents
 import Arche.Lessons.Foundations.FirstConsequences
@@ -88,6 +92,7 @@ import Arche.Lessons.Foundations.OrderIsomorphismBounds
 import Arche.Lessons.Foundations.OrderOfElement
 import Arche.Lessons.Foundations.OrderOfPower
 import Arche.Lessons.Foundations.RationalGenerators
+import Arche.Lessons.Foundations.SeveralCommutingOrders
 import Arche.Lessons.Foundations.SubgroupLattice
 import Arche.Lessons.Foundations.SubgroupMeets
 import Arche.Lessons.Foundations.Subgroups
@@ -117,6 +122,7 @@ import Arche.Lessons.Linear.Closure
 import Arche.Lessons.Linear.Coordinates
 import Arche.Lessons.Linear.CyclicSpace
 import Arche.Lessons.Linear.DualKernel
+import Arche.Lessons.Linear.ExtremalBases
 import Arche.Lessons.Linear.IndependentEigenvectors
 import Arche.Lessons.Linear.LDU
 import Arche.Lessons.Linear.NextDirection
@@ -140,10 +146,13 @@ import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Order.BlockOperations
 import Arche.Lessons.Order.Partitions
 import Arche.Lessons.PGroups.BinaryCodes
+import Arche.Lessons.PGroups.NearestCodeword
 import Arche.Lessons.Permutations.AlternatingSimple
+import Arche.Lessons.Permutations.AlternatingTransitivity
 import Arche.Lessons.Permutations.Cayley
 import Arche.Lessons.Permutations.ClassSplitting
 import Arche.Lessons.Permutations.FinitaryAlternating
+import Arche.Lessons.Permutations.FinitaryInSymmetric
 import Arche.Lessons.Permutations.Conjugacy
 import Arche.Lessons.Permutations.Cycles
 import Arche.Lessons.Permutations.OrderAndCycleType
@@ -156,6 +165,7 @@ import Arche.Lessons.Products.OneProbe
 import Arche.Lessons.Products.LatticeProbe
 import Arche.Lessons.Products.Goursat
 import Arche.Lessons.Products.Holomorph
+import Arche.Lessons.Products.InfiniteCyclicCancellation
 import Arche.Lessons.Products.InfiniteProducts
 import Arche.Lessons.Products.InternalDirectProduct
 import Arche.Lessons.Products.InternalProductRecognition
@@ -188,6 +198,7 @@ import Arche.Lessons.Rings.Centralisers
 import Arche.Lessons.Rings.CoprimeLists
 import Arche.Lessons.Rings.Eisenstein
 import Arche.Lessons.Rings.Euclid
+import Arche.Lessons.Rings.FirstExamples
 import Arche.Lessons.Rings.FractionPairs
 import Arche.Lessons.Rings.LeftIdentity
 import Arche.Lessons.Rings.PrimeIrreducible
@@ -207,6 +218,7 @@ import Arche.Lessons.Topology.DenseExtension
 import Arche.Lessons.Topology.KernelPair
 import Arche.Lessons.Topology.KernelPairUnderlying
 import Arche.Lessons.Topology.MissingDistance
+import Arche.Lessons.Topology.TopologicalGroups
 import Arche.Lessons.TopologyTests
 import Arche.Lessons.Attachment
 import Arche.Lessons.Loops
@@ -246,6 +258,9 @@ import Arche.Lessons.Rings.Reduction
 import Arche.Lessons.Solvable.DerivedSeries
 import Arche.Lessons.Straightedge
 import Arche.Lessons.ColumnLift
+import Arche.Lessons.Sylow.FrattiniFiniteNormal
 import Arche.Lessons.Sylow.NormalIffUnique
 import Arche.Lessons.Vanishing
+import Arche.Lessons.Vanishing.FactorTheorem
 import Arche.Lessons.Vanishing.Reversal
+import Arche.Lessons.Zoo.ChordProduct

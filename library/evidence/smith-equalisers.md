@@ -71,3 +71,17 @@ Where we differ from the book:
 respect to the congruence of a coequaliser q. The theorem it cites
 gives this for the image of q only. It also has to be shown that q is
 surjective. Clause 2 for groups does this.
+
+## Lean certificates
+
+Every proof and solution above has a `lean:` block with its declaration and scope.
+So have the two definitions, for their examples, and the example that compares
+groups with sets. The files are in `lean/Arche/Lessons/Category/`.
+
+| Ticket | File |
+| --- | --- |
+| #502 | [Equalisers.lean](../../lean/Arche/Lessons/Category/Equalisers.lean), and [ExactKernel.lean](../../lean/Arche/Lessons/Category/ExactKernel.lean) for the kernel question |
+| #504 | [Coequalisers.lean](../../lean/Arche/Lessons/Category/Coequalisers.lean) |
+
+The declarations use no axioms beyond `propext`, `Classical.choice` and
+`Quot.sound`. They use neither Mathlib's limits nor its quotient topology.

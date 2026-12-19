@@ -69,3 +69,13 @@ steps:
   - topology
   - cofork
   - continuous
+lean:
+  path: lean/Arche/Lessons/Category/Coequalisers.lean
+  declaration: Arche.Lessons.Category.Coequalisers.spaces
+  scope: >-
+    Clauses 1 and 2. The first conjunct has X, Y and the test spaces in independent universes and does not
+    assume that f and g are continuous, as the last paragraph of the proof says. The quotient topology is
+    defined in quotientTopology, where the axioms are checked, and step 4 is in spaceFactor. The categorical
+    conclusions and clause 2 (anySpace) are for Mathlib's category of spaces of one arbitrary universe. The
+    example on the interval is the separate theorem interval in the same file, which finds the classes {0,
+    1} and {t}.

@@ -21,7 +21,7 @@ body: |-
 
   *Step 6: diagrams with marked labels.* As in step 4, the graph and the objects return, and the label $f$ has become $f^{\star\star} = T(f)$. Argue by induction on the number of edges of a path. Along a path with no edges the composite is an identity, and $T$ preserves identities. If a path $p$ with composite $c$ is followed by an edge with label $f$, the new composite is $T(f) \circ T(c) = T(f \circ c)$. So the composite along every path is the image under $T$ of the original one. If two original composites are equal, so are their images. If the images are equal, applying $U$ shows that the originals are equal. This is part 5. $\blacksquare$
 
-  *Where the hypotheses enter.* Steps 1 to 4 compare data and use no axiom of a category, except that $C$ and $C^{op}$ must be categories for the statement to make sense. Step 5 needs that a marked copy determines the arrow it copies. Without this $U$ would not be defined. If $C$ has no objects, every part holds with nothing to check.
+  *Where the hypotheses enter.* Steps 1 to 4 compare data and use no axiom of a category, except that $C$ and $C^{op}$ must be categories for the statement to make sense. Step 5 needs that a marked copy determines the arrow it copies. Without this $U$ would not be defined. Step 6 uses that $T$ preserves identities for a path with no edges, that it preserves composites for each further edge, and that $U \circ T = 1_C$ for the converse. If $C$ has no objects, the conditions on its objects and arrows hold with nothing to check, and the argument in step 3 is unchanged.
 source:
   path: library/sources/S.p071-074.paths.json
   part: twice.proof

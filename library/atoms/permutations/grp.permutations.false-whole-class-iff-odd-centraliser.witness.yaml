@@ -1,0 +1,47 @@
+id: grp.permutations.false-whole-class-iff-odd-centraliser.witness
+kind: witness
+cluster: permutations
+status: draft
+body: |-
+  Take $n = 1$ and $K = \lbrace e \rbrace$, the only conjugacy class of $S_1 = \lbrace e \rbrace$.
+
+  *Idea.* On one point there is no odd permutation, so nothing can commute with one. Yet a class with one element cannot split.
+
+  *Step 1: $K$ is a single $A_1$-class.* The identity is even, so $A_1 = \lbrace e \rbrace = S_1$ and $K \subseteq A_1$. The $A_1$-class of $e$ is $\lbrace e e e^{-1} \rbrace = \lbrace e \rbrace = K$.
+
+  *Step 2: no element of $K$ commutes with an odd permutation.* The only permutation in $S_1$ is $e$, and it is even. So $S_1$ has no odd permutation at all.
+
+  *Step 3: the equivalence fails.* By step 1 its left side is true for $K$, and by step 2 its right side is false.
+
+  *This is the only exception.* Let $n \ge 2$, let $K \subseteq A_n$ be a class of $S_n$ and let $x \in K$. If some element of $K$ commutes with an odd permutation, so does $x$, by part 3 of [[grp.permutations.splitting-by-centraliser]], and $K$ is the $A_n$-class of $x$ by part 1. If none does, $K$ is the union of two different $A_n$-classes by part 2, so it is not a single one. Hence the equivalence holds for all $K$ exactly when $n \ge 2$.
+source:
+  path: library/sources/RG.p212-216.splitting.json
+  part: one-point.witness
+refutes: grp.permutations.false-whole-class-iff-odd-centraliser
+references:
+- RG.p212-216.splitting.theorem
+- grp.permutations.splitting-by-centraliser
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: Steps 1 and 2 use that S_1 has only the identity and that the identity is even.
+- atom: grp.permutations.conjugate-by-even-or-odd
+  capability: apply
+  reason: Step 1 computes the class of the identity in A_1 from its definition.
+- atom: grp.permutations.splitting-by-centraliser
+  capability: apply
+  reason: The last paragraph uses parts 1 to 3 of the criterion for every n at least 2.
+steps:
+- id: whole
+  output: The class of the identity in S_1 is contained in A_1 and is a single class of A_1.
+- id: no-odd
+  output: No element of S_1 is odd, so no element of the class commutes with an odd permutation.
+- id: fails
+  output: For n = 1 the left side of the equivalence is true and the right side is false.
+  after:
+  - whole
+  - no-odd
+- id: range
+  output: Among the numbers n at least 1, the equivalence holds for all classes inside A_n exactly when n is at least 2.
+  after:
+  - fails

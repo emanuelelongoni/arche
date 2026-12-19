@@ -1,0 +1,24 @@
+id: cat.pairing.interchange
+kind: statement
+cluster: cat-pairing
+status: draft
+body: |-
+  Componentwise arrows respect identities and composition. In any category:
+
+  1. If $X \times Y$ is a product of $X$ and $Y$, used as source and as target, then $\mathrm{id}_X \times \mathrm{id}_Y = \mathrm{id}_{X \times Y}$.
+  2. *Interchange law.* Let products $X \times Y$, $X' \times Y'$ and $X'' \times Y''$ be given, and arrows $X \xrightarrow{f} X' \xrightarrow{j} X''$ and $Y \xrightarrow{g} Y' \xrightarrow{k} Y''$. Then
+
+  $$(j \times k) \circ (f \times g) = (j \circ f) \times (k \circ g) .$$
+
+  In clause 1 it matters that source and target are the same product with the same projections. If $P$ and $Q$ are two products of $X$ and $Y$, the arrow $\mathrm{id}_X \times \mathrm{id}_Y : P \to Q$ is the isomorphism of [[cat.products.comparison]].
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.products.comparison
+requires:
+- atom: cat.pairing.times
+  capability: read
+  reason: "All arrows in both laws are componentwise arrows between given products."
+- atom: cat.products.arrows
+  capability: read
+  reason: "Identities and composites are those of the category."

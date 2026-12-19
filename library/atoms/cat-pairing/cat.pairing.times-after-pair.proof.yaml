@@ -1,0 +1,40 @@
+id: cat.pairing.times-after-pair.proof
+kind: proof
+cluster: cat-pairing
+status: draft
+body: |-
+  *Idea.* The right side is fixed by its two projections, so compute the projections of the left side.
+
+  *Step 1: first projection.* Move $p_1'$ inwards, one arrow at a time:
+  $$p_1' \circ (f \times g) \circ \langle j, k \rangle = f \circ p_1 \circ \langle j, k \rangle = f \circ j .$$
+  The first equality is the defining equation of $f \times g$, the second that of $\langle j, k \rangle$.
+
+  *Step 2: second projection.* In the same way $p_2' \circ (f \times g) \circ \langle j, k \rangle = g \circ p_2 \circ \langle j, k \rangle = g \circ k$.
+
+  *Step 3: conclude.* Only one arrow $S \to X' \times Y'$ has the projections $f \circ j$ and $g \circ k$, and it is $\langle f \circ j, g \circ k \rangle$. $\blacksquare$
+
+  *In a picture.* Draw the two triangles of $\langle j, k \rangle$ above the two squares of $f \times g$. Steps 1 and 2 paste a triangle and a square along the left edge and along the right edge.
+source:
+  path: library/evidence/smith-products.md
+references: []
+requires:
+- atom: cat.pairing.times
+  capability: apply
+  reason: "Each projection after f × g is f or g after the old projection."
+- atom: cat.products.binary
+  capability: apply
+  reason: "Use the projections of the inner pairing and uniqueness for the outer one."
+- atom: cat.products.arrows
+  capability: apply
+  reason: "Associativity allows the composites of three arrows to be regrouped."
+proves: cat.pairing.times-after-pair
+steps:
+- id: left
+  output: "The first projection of the composite is f after j."
+- id: right
+  output: "The second projection of the composite is g after k."
+- id: conclude
+  output: "Uniqueness into the second product gives the pairing."
+  after:
+  - left
+  - right

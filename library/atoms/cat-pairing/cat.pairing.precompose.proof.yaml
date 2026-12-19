@@ -1,0 +1,35 @@
+id: cat.pairing.precompose.proof
+kind: proof
+cluster: cat-pairing
+status: draft
+body: |-
+  *Idea.* Ask what each projection sees of the left side. The right side is by definition the only arrow seen that way.
+
+  *Step 1: read the left side.* By associativity
+  $$p_1 \circ (\langle f, g \rangle \circ e) = (p_1 \circ \langle f, g \rangle) \circ e = f \circ e, \qquad p_2 \circ (\langle f, g \rangle \circ e) = (p_2 \circ \langle f, g \rangle) \circ e = g \circ e .$$
+
+  *Step 2: recognise it.* So $\langle f, g \rangle \circ e$ is an arrow $R \to P$ with projections $f \circ e$ and $g \circ e$. Exactly one arrow has these projections, namely $\langle f \circ e, g \circ e \rangle$. $\blacksquare$
+
+  *Where the product property enters.* Step 1 uses the equations of $\langle f, g \rangle$, with source $S$. Step 2 uses uniqueness for the other source $R$. This is why a product is tested against every source and not against one.
+source:
+  path: library/evidence/smith-products.md
+references: []
+requires:
+- atom: cat.products.binary
+  capability: apply
+  reason: "Use the equations at source S and uniqueness at source R."
+- atom: cat.products.arrows
+  capability: apply
+  reason: "Associativity moves the projection next to the pairing."
+proves: cat.pairing.precompose
+steps:
+- id: read
+  output: "The projections of the composite are f after e and g after e."
+- id: recognise
+  output: "Uniqueness at R identifies the composite with the pairing of these."
+  after:
+  - read
+relations:
+- relation: illuminates
+  target: cat.internal.unique.proof
+  reason: "There the law is used for a point e, as one step. Here it is stated for every arrow e and every product."

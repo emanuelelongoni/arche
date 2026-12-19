@@ -1,0 +1,27 @@
+id: cat.pairing.pair-or-times
+kind: explanation
+cluster: cat-pairing
+status: draft
+body: |-
+  The arrows $\langle f, g \rangle$ and $f \times g$ are both made from $f$ and $g$, and they are easy to confuse. Look at the sources.
+
+  * $\langle f, g \rangle$ exists only if $f$ and $g$ start at the *same* object: from $f : S \to X$ and $g : S \to Y$ we get $\langle f, g \rangle : S \to X \times Y$. One input is used twice.
+  * $f \times g$ needs nothing of the kind: from any $f : X \to X'$ and $g : Y \to Y'$ we get $f \times g : X \times Y \to X' \times Y'$, as soon as the two products exist. Two inputs are used once each.
+
+  Take the functions $f(n) = n + 1$ and $g(n) = 2n$ on the natural numbers. Then $\langle f, g \rangle (3) = (4, 6)$, while $(f \times g)(3, 5) = (4, 10)$. Both arrows exist here, but the first starts at $\mathbb{N}$ and the second at $\mathbb{N} \times \mathbb{N}$.
+
+  When $f$ and $g$ have the same source, the diagonal leads from one arrow to the other. It copies the input, and then $f \times g$ treats the two copies: $(f \times g)(3, 3) = (4, 6)$. The general rule is $\langle f, g \rangle = (f \times g) \circ \delta_X$, the second clause of [[cat.pairing.diagonal-laws]].
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.pairing.diagonal-laws
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: "The pairing is asked for two arrows with one common source."
+- atom: cat.pairing.times
+  capability: read
+  reason: "The componentwise arrow is defined for two arrows with any sources."
+- atom: cat.pairing.diagonal
+  capability: read
+  reason: "The diagonal copies an input."

@@ -1,0 +1,25 @@
+id: cat.pairing.swap-natural
+kind: statement
+cluster: cat-pairing
+status: draft
+body: |-
+  In any category let $f : X \to X'$ and $g : Y \to Y'$ be arrows, and let the products $X \times Y$, $Y \times X$, $X' \times Y'$ and $Y' \times X'$ be given. Let $o : X \times Y \to Y \times X$ be the swap: the arrow whose first component is the second projection and whose second component is the first projection. Let $o' : X' \times Y' \to Y' \times X'$ be the swap for the other pair. Then
+
+  $$o' \circ (f \times g) = (g \times f) \circ o .$$
+
+  It does not matter whether we first apply $f$ and $g$ and then exchange the components, or first exchange the components and then apply $g$ and $f$. For $X' = X$ and $Y' = Y$, with the same products, the two swaps are the same arrow $o$.
+
+  *Only the swap will do.* The swap is an isomorphism ([[cat.products.crossed]]), but the law does not hold for every isomorphism. Take $X = Y = \lbrace 0, 1 \rbrace$ in sets and put the identity in place of $o$ and $o'$. The law would say $f \times g = g \times f$. For $f$ the identity and $g$ constantly $0$, the first sends $(1, 1)$ to $(1, 0)$ and the second sends it to $(0, 1)$.
+source:
+  path: library/evidence/smith-products.md
+references: []
+requires:
+- atom: cat.pairing.times
+  capability: read
+  reason: "Both componentwise arrows are between given products."
+- atom: cat.products.binary
+  capability: read
+  reason: "A swap is a pairing of the two projections in the other order."
+- atom: cat.products.crossed
+  capability: read
+  reason: "This is the order-swapping isomorphism."

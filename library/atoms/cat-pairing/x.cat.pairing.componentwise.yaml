@@ -1,0 +1,35 @@
+id: x.cat.pairing.componentwise
+kind: problem
+cluster: cat-pairing
+status: draft
+body: |-
+  In each part, all the products that are named are given in some category. Write $\delta_X = \langle \mathrm{id}_X, \mathrm{id}_X \rangle$, and $f \times g$ for the arrow that acts as $f$ in the first component and as $g$ in the second.
+
+  First say what both sides do to an element or a pair in the category of sets, so that the equation is plausible. Then prove it in every category from the property that defines a product.
+
+  (a) $(f \times g) \circ \langle j, k \rangle = \langle f \circ j, g \circ k \rangle$ for $j : S \to X$, $k : S \to Y$, $f : X \to X'$, $g : Y \to Y'$.
+
+  (b) $o \circ (f \times g) = (g \times f) \circ o$ for $f : X \to X$, $g : Y \to Y$ and the order-swapping isomorphism $o : X \times Y \to Y \times X$.
+
+  (c) $\langle f, g \rangle = (f \times g) \circ \delta_X$ for $f, g : X \to Y$.
+
+  (d) $\mathrm{id}_X \times \mathrm{id}_Y = \mathrm{id}_{X \times Y}$.
+
+  (e) $(j \times k) \circ (f \times g) = (j \circ f) \times (k \circ g)$ for $X \xrightarrow{f} X' \xrightarrow{j} X''$ and $Y \xrightarrow{g} Y' \xrightarrow{k} Y''$.
+source:
+  path: library/evidence/smith-products.md
+references: []
+requires:
+- atom: cat.pairing.times
+  capability: read
+  reason: "The componentwise arrow occurs in every part."
+- atom: cat.pairing.diagonal
+  capability: read
+  reason: "The arrow that copies occurs in (c)."
+- atom: cat.products.crossed
+  capability: read
+  reason: "The swap occurs in (b), with its two projection equations."
+task:
+  hints:
+  - "One method does all five parts. When are two arrows into a product equal?"
+  - "Write down the two projections of f × g, of ⟨j, k⟩, of the swap and of the diagonal before you start."

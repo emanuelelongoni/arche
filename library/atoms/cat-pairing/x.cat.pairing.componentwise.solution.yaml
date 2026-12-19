@@ -1,0 +1,72 @@
+id: x.cat.pairing.componentwise.solution
+kind: solution
+cluster: cat-pairing
+status: draft
+body: |-
+  *One method for all parts.* Two arrows into a product are equal when their first projections agree and their second projections agree ([[cat.products.readings.solution]]). So we compute the two projections of each side. We use that a projection passes through a componentwise arrow: $p_1' \circ (f \times g) = f \circ p_1$ and $p_2' \circ (f \times g) = g \circ p_2$.
+
+  *In sets* both sides have these values.
+
+  | Part | Input | Common value | In words |
+  |---|---|---|---|
+  | (a) | $s$ | $(f(j(s)), g(k(s)))$ | answer with $j$ and $k$, then treat each answer |
+  | (b) | $(x, y)$ | $(g(y), f(x))$ | treat and swap, or swap and treat |
+  | (c) | $x$ | $(f(x), g(x))$ | use $x$ twice, or copy it first |
+  | (d) | $(x, y)$ | $(x, y)$ | do nothing in each component |
+  | (e) | $(x, y)$ | $(j(f(x)), k(g(y)))$ | two steps in each component |
+
+  *In every category* the table of projections replaces the table of values. Write $p_1, p_2$ for the projections of the first product in each part.
+
+  | Part | First projection of both sides | Second projection of both sides |
+  |---|---|---|
+  | (a) | $f \circ p_1 \circ \langle j, k \rangle = f \circ j$ | $g \circ p_2 \circ \langle j, k \rangle = g \circ k$ |
+  | (b) | $g \circ p_2$ | $f \circ p_1$ |
+  | (c) | $f \circ p_1 \circ \delta_X = f$ | $g \circ p_2 \circ \delta_X = g$ |
+  | (d) | $\mathrm{id}_X \circ p_1 = p_1$ | $\mathrm{id}_Y \circ p_2 = p_2$ |
+  | (e) | $j \circ p_1' \circ (f \times g) = j \circ f \circ p_1$ | $k \circ p_2' \circ (f \times g) = k \circ g \circ p_2$ |
+
+  *The entries of (b).* Let $q_1, q_2$ be the projections of $Y \times X$, so that $q_1 \circ o = p_2$ and $q_2 \circ o = p_1$. Then $q_1 \circ o \circ (f \times g) = p_2 \circ (f \times g) = g \circ p_2$, and $q_1 \circ (g \times f) \circ o = g \circ q_1 \circ o = g \circ p_2$. Second projections give $f \circ p_1$ in the same way.
+
+  In the other parts the table shows the calculation for the composite. The remaining side, which is $\langle f \circ j, g \circ k \rangle$, $\langle f, g \rangle$, $\mathrm{id}_{X \times Y}$ or $(j \circ f) \times (k \circ g)$, has the projections shown by its definition.
+
+  The laws are kept for later use as [[cat.pairing.times-after-pair]], [[cat.pairing.swap-natural]], [[cat.pairing.diagonal-laws]] and [[cat.pairing.interchange]].
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.products.readings.solution
+- cat.pairing.times-after-pair
+- cat.pairing.swap-natural
+- cat.pairing.diagonal-laws
+- cat.pairing.interchange
+requires:
+- atom: cat.products.readings.solution
+  capability: apply
+  reason: "Equality of both projections proves each equation."
+- atom: cat.pairing.times
+  capability: apply
+  reason: "Projections pass through componentwise arrows."
+- atom: cat.pairing.diagonal
+  capability: apply
+  reason: "Both projections of the diagonal are identities."
+- atom: cat.products.crossed
+  capability: apply
+  reason: "The swap exchanges the projections."
+- atom: cat.products.binary
+  capability: apply
+  reason: "The projections of a pairing are its components."
+- atom: cat.products.arrows
+  capability: apply
+  reason: "Regroup composites and remove identities."
+- atom: cat.internal.pair
+  capability: apply
+  reason: "Compute the values in sets."
+solves: x.cat.pairing.componentwise
+steps:
+- id: values
+  output: "In sets both sides of each equation have the same value."
+- id: projections
+  output: "In any category both sides of each equation have the same two projections."
+- id: equal
+  output: "Arrows into a product with equal projections are equal."
+  after:
+  - projections

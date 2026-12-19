@@ -1,0 +1,42 @@
+id: cat.pairing.interchange.proof
+kind: proof
+cluster: cat-pairing
+status: draft
+body: |-
+  *Idea.* Two arrows into a product are equal when both projections agree on them ([[cat.products.readings.solution]]). So compare the projections of the two sides.
+
+  *Clause 1.* By the definition of a componentwise arrow $p_1 \circ (\mathrm{id}_X \times \mathrm{id}_Y) = \mathrm{id}_X \circ p_1 = p_1 = p_1 \circ \mathrm{id}_{X \times Y}$. The same calculation with $p_2$ and $\mathrm{id}_Y$ gives the second projection. Hence the two arrows agree.
+
+  *Clause 2.* Write $p_1, p_1', p_1''$ for the three first projections. Push the projection through one factor at a time:
+  $$p_1'' \circ (j \times k) \circ (f \times g) = j \circ p_1' \circ (f \times g) = j \circ f \circ p_1 = p_1'' \circ \big( (j \circ f) \times (k \circ g) \big) .$$
+  The first three members use the defining equations of $j \times k$ and of $f \times g$. The last equality is the defining equation of the arrow on the right. With second projections the same steps give $k \circ g \circ p_2$ on both sides. Both projections into $X'' \times Y''$ agree, so the two arrows are equal. $\blacksquare$
+
+  *The remark on two products.* For products $P$ and $Q$ of the same pair the arrow $h = \mathrm{id}_X \times \mathrm{id}_Y : P \to Q$ satisfies $q_1 \circ h = p_1$ and $q_2 \circ h = p_2$. The comparison isomorphism satisfies these equations too, and only one arrow does.
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.products.readings.solution
+requires:
+- atom: cat.pairing.times
+  capability: apply
+  reason: "Each projection passes through a componentwise arrow and leaves its component behind."
+- atom: cat.products.readings.solution
+  capability: apply
+  reason: "Equal projections force equal arrows, in both clauses."
+- atom: cat.products.arrows
+  capability: apply
+  reason: "Use associativity and the identity laws."
+- atom: cat.products.comparison
+  capability: apply
+  reason: "The closing remark names the isomorphism that commutes with the projections."
+proves: cat.pairing.interchange
+steps:
+- id: identities
+  output: "Both projections of the product of two identities are the projections themselves."
+- id: composites
+  output: "Both sides of the interchange law have first projection j after f after the first projection, and likewise for the second."
+- id: compare
+  output: "The projections decide equality, in each clause."
+  after:
+  - identities
+  - composites

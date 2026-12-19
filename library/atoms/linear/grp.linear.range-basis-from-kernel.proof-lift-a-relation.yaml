@@ -61,3 +61,11 @@ steps:
   output: ker T = 0 gives B₀ = ∅ and A = B. T = 0 gives A = ∅.
   after:
   - injective
+lean:
+  path: lean/Arche/Lessons/Linear/RankNullity.lean
+  declaration: Arche.Lessons.Linear.RankNullity.range_basis
+  scope: All clauses of the statement over any field, with independent universes and no finiteness hypothesis.
+    A basis is a set that is independent and spans the subspace (IsBasisOf). The lemmas split, spans, independent
+    and injective are steps 1 to 3 and the first half of step 4. Inside range_basis, the have basis completes
+    step 4, ordered is step 5 and extremes is step 6. The ordered form is stated for a joint family indexed by
+    Fin k and Fin r, with r = m - k.

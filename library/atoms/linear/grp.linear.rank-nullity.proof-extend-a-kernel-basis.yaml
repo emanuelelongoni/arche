@@ -16,7 +16,7 @@ body: |-
   *Step 4: count.* $B$ is the disjoint union of $B_0$ and $A$, hence
   $$\dim V = |B| = |B_0| + |A| = \dim \ker T + \dim \operatorname{im} T . \qquad \blacksquare$$
 
-  *Where the hypothesis enters.* Finite dimension of $V$ is used in step 2 and makes the numbers in step 4 finite. Step 3 does not need it. Nothing is assumed about the dimension of the codomain.
+  *Where the hypothesis enters.* Finite dimension of $V$ is used in step 2, which makes $B_0$ and $A$ finite. Step 3 needs the finiteness of $A$ to conclude that $\operatorname{im} T$ is finite-dimensional, and step 4 needs it to add numbers. That $T(A)$ is a basis of $\operatorname{im} T$ holds without it. Nothing is assumed about the dimension of the codomain.
 references:
 - grp.linear.range-basis-from-kernel
 - grp.order.basis-exists
@@ -51,3 +51,11 @@ steps:
   output: dim V = |B₀| + |A| = dim ker T + dim im T.
   after:
   - images
+lean:
+  path: lean/Arche/Lessons/Linear/RankNullity.lean
+  declaration: Arche.Lessons.Linear.RankNullity.count
+  scope: Every linear map from a finite-dimensional space to an arbitrary one over the same field, with independent
+    universes. Concludes that the kernel and the image are finite-dimensional and that finrank V = finrank ker
+    T + finrank im T. The haves extend, finite, images and count are the four steps. The existence and extension
+    of a basis and the invariance of its size come from Mathlib, as the prose cites them. Step images applies
+    range_basis. No ready rank-nullity or quotient-dimension theorem is used.

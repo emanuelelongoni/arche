@@ -78,15 +78,19 @@ theorem element_ordinal {a b : ZFSet.{u}} (ha : Ordinal a) (hb : b ∈ a) : Ordi
   ⟨ha.2 b hb, fun c hc => ha.2 c (ha.1 b hb c hc)⟩
 
 /-- cat.size.no-graph.proof step 4. The set of all ordinals would be an element of itself. -/
-theorem no_successor_graph (B : ZFSet.{u}) : ¬ ∀ a, Ordinal a → kpair a (a ∪ {a}) ∈ B := by
+theorem no_set_of_ordinals (C : ZFSet.{u}) : ¬ ∀ a, Ordinal a → a ∈ C := by
   intro h
-  let W : ZFSet.{u} := (⋃₀ (⋃₀ B)).sep Ordinal
+  let W : ZFSet.{u} := C.sep Ordinal
   have mem (a : ZFSet.{u}) : a ∈ W ↔ Ordinal a :=
-    ZFSet.mem_sep.trans ⟨fun k => k.2, fun k => ⟨first_entry (h a k), k⟩⟩
+    ZFSet.mem_sep.trans ⟨fun k => k.2, fun k => ⟨h a k, k⟩⟩
   have transitive : Transitive W := fun b hb c hc =>
     (mem c).mpr (element_ordinal ((mem b).mp hb) hc)
   have ordinal : Ordinal W := ⟨transitive, fun b hb => ((mem b).mp hb).1⟩
   exact ZFSet.mem_irrefl W ((mem W).mpr ordinal)
+
+/-- cat.size.no-graph.proof step 4. The first entries would include every ordinal. -/
+theorem no_successor_graph (B : ZFSet.{u}) : ¬ ∀ a, Ordinal a → kpair a (a ∪ {a}) ∈ B :=
+  fun h => no_set_of_ordinals (⋃₀ (⋃₀ B)) fun a ha => first_entry (h a ha)
 
 /-- cat.size.no-graph.proof step 5. Over one set the pairs lie in an iterated power set. -/
 theorem inside (A : ZFSet.{u}) :
@@ -116,10 +120,11 @@ theorem no_graph :
     (∀ (F : ZFSet.{u} → ZFSet.{u}) (B : ZFSet.{u}), ¬ ∀ x, kpair x (F x) ∈ B) ∧
     (∀ B : ZFSet.{u}, ¬ ∀ x y : ZFSet.{u}, x ∈ y → kpair x y ∈ B) ∧
     (∀ B : ZFSet.{u}, ¬ ∀ a, Ordinal a → kpair a (a ∪ {a}) ∈ B) ∧
+    (∀ C : ZFSet.{u}, ¬ ∀ a, Ordinal a → a ∈ C) ∧
     ∀ A : ZFSet.{u}, (∃ G : ZFSet.{u}, ∀ z, z ∈ G ↔ ∃ x ∈ A, z = kpair x {x}) ∧
       ∃ G : ZFSet.{u}, ∀ z, z ∈ G ↔ ∃ x ∈ A, ∃ y ∈ A, x ∈ y ∧ z = kpair x y :=
   ⟨no_graph_of_rule, fun B h => no_graph_of_rule (fun x => {x}) B fun x =>
-    h x {x} (ZFSet.mem_singleton.mpr rfl), no_successor_graph, inside⟩
+    h x {x} (ZFSet.mem_singleton.mpr rfl), no_successor_graph, no_set_of_ordinals, inside⟩
 
 section Codes
 

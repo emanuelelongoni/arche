@@ -78,15 +78,15 @@ Ticket #489.
 * `S.n4.1.arena`, pages 44 to 47. [What group theory takes for granted](../atoms/cat-size/cat.size.toolkit.yaml)
 * `S.n4.2.big-functions`, pages 48 and 50. [Functions and relations too big to have a graph](../atoms/cat-size/cat.size.no-graph.yaml), with the [proof](../atoms/cat-size/cat.size.no-graph.proof.yaml)
 * `S.n4.2.arbitrary-coding`, pages 48 to 50. [One function, many codes](../atoms/cat-size/cat.size.graph-codes.yaml), with the [proof](../atoms/cat-size/cat.size.graph-codes.proof.yaml), and [the argument that a graph represents a function](../atoms/cat-size/cat.size.graph-represents.yaml)
-* `S.n5.3.choice-groups`, page 59. [A monoid structure on every non-empty set](../atoms/foundations/grp.foundations.every-nonempty-set-a-monoid.yaml), with the [proof](../atoms/foundations/grp.foundations.every-nonempty-set-a-monoid.proof-first-factor-that-counts.yaml). The claim about groups was already held as [a theorem](../atoms/order/grp.order.every-set-a-group.yaml). Its two proofs are outlines. They quote three facts of set theory that the library has not proved: the Schröder–Bernstein theorem, Hartogs' lemma, and that $X \times X$ is in bijection with $X$ for every infinite $X$
+* `S.n5.3.choice-groups`, page 59. [A monoid structure on every non-empty set](../atoms/foundations/grp.foundations.every-nonempty-set-a-monoid.yaml), with the [proof](../atoms/foundations/grp.foundations.every-nonempty-set-a-monoid.proof-first-factor-that-counts.yaml). The claim about groups was already held as [a theorem](../atoms/order/grp.order.every-set-a-group.yaml). Its two proofs are outlines. They quote three facts of set theory that the library has not proved: the Schröder–Bernstein theorem, Hartogs' lemma, and that $X \times X$ is in bijection with $X$ for every infinite $X$. The sources are given below
 * `S.n5.6.other-universe`, page 66. [Does the category of sets need set theory?](../atoms/cat-size/cat.size.other-settings.yaml)
 
 Where we differ from the book:
 
 * Russell's paradox is recalled in the book without an argument. The book adds
   that the sets, the ordinals and the singletons form no set either. The first
-  and the last are parts of our theorem. The ordinals are treated inside the
-  proof about the successor function.
+  and the last are parts of our theorem. The ordinals are in part 3 of the
+  theorem on functions and relations too big to have a graph.
 * The book says that the pairs of a set and its singleton are as many as all the
   sets, and so too many. We do not compare sizes. The union of the union of a
   set of such pairs would contain every set.
@@ -101,6 +101,24 @@ In print, page 59, note 6: the claim that making every set-sized collection a
 group is equivalent to the axiom of choice must leave out the empty set. The
 empty set carries no group structure, since a group has an identity element.
 The sentence before it, on monoids, does say non-empty.
+
+Sources for the claim about groups. The book gives no argument for it. We read
+these two, which are open, and we describe them in our own words.
+
+* A. Hajnal and A. Kertész, [*Some new algebraic equivalents of the Axiom of
+  Choice*](https://publi.math.unideb.hu/paper/3243), Publ. Math. Debrecen 19 (1972),
+  339–340. The theorem on page 339 says, in ZF, that choice is equivalent to the
+  claim that every non-empty set carries an operation with cancellation. Item (e)
+  of the corollary on page 340 is the claim about groups. Hartogs' lemma is proved
+  on page 339. From group structures to choice their argument is the one in our
+  outline. From choice to group structures they quote the upward
+  Löwenheim–Skolem theorem, and our outline uses finite subsets instead.
+* T. Banakh, [*Classical Set Theory: Theory of Sets and Classes*](https://arxiv.org/abs/2006.01613),
+  arXiv:2006.01613, version 6. It proves the three facts that our outlines quote:
+  the Schröder–Bernstein theorem (Theorem 42.6, page 100), Hartogs' lemma
+  (Theorem 26.9, page 49), and, under choice, the bijection between $X \times X$
+  and $X$ for infinite $X$ (Theorem 45.10, (4) ⇒ (3), pages 109 and 110, which
+  rests on Theorem 45.5). It works in a set theory with classes.
 
 ## Lean certificates
 

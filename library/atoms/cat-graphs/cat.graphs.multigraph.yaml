@@ -22,3 +22,11 @@ requires:
 - atom: cat.products.arrows
   capability: read
   reason: Functions are composed and compared at each input.
+lean:
+  path: lean/Arche/Lessons/Category/MultigraphCategory.lean
+  declaration: Arche.Lessons.Category.MultigraphCategory.component_counts
+  scope: >-
+    Only the example under "Neither component determines the other". For the graph with vertices false and
+    true and two edges from false to true, every homomorphism to itself fixes both vertices, and there are
+    4. For the graph with the same vertices and no edges, all homomorphisms to itself have the same edge
+    component, and there are 4. The definitions are the structures Graph and Hom in the same file.

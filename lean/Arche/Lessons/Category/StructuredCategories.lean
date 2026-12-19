@@ -313,27 +313,46 @@ theorem entails_preorder (truth : M → S → Prop) :
     ∀ X Y Z, Entails truth X Y → Entails truth Y Z → Entails truth X Z :=
   ⟨fun _ _ h => h, fun _ _ _ h k m hm => k m (h m hm)⟩
 
-/-- cat.examples.entailment.proof steps 1–4. In part 3 `len` is the length of a sentence. -/
+/-- cat.examples.entailment.proof steps 1–4. The last clause is part 3. -/
 theorem entailment (truth : M → S → Prop) :
     ((∀ X, Entails truth X X) ∧
       ∀ X Y Z, Entails truth X Y → Entails truth Y Z → Entails truth X Z) ∧
     (∃ _ : CatOn (Arr (Entails truth)), ∀ X Y,
       (Nonempty (Arr (Entails truth) X Y) ↔ Entails truth X Y) ∧
       ∀ f g : Arr (Entails truth) X Y, f = g) ∧
-    ∀ (conj : S → S → S) (len : S → ℕ), (∀ m X Y, truth m (conj X Y) ↔ truth m X ∧ truth m Y) →
-      (∀ X Y, len X < len (conj X Y)) →
-      ∀ X, X ≠ conj X X ∧ Entails truth X (conj X X) ∧ Entails truth (conj X X) X := by
+    ∀ conj : S → S → S, (∀ m X Y, truth m (conj X Y) ↔ truth m X ∧ truth m Y) →
+      (∀ X, X ≠ conj X X) →
+      (∀ X, Entails truth X (conj X X) ∧ Entails truth (conj X X) X) ∧
+      (Nonempty S → ¬ ∀ X Y, Entails truth X Y → Entails truth Y X → X = Y) := by
   have pre := entails_preorder truth
   refine ⟨pre, ?_, ?_⟩
   · obtain ⟨K, _⟩ := (thin (Entails truth)).1 pre.1 pre.2
     exact ⟨K, fun X Y => ⟨exists_arrow, ends⟩⟩
-  · intro conj len meaning longer X
-    have same (m : M) : truth m (conj X X) ↔ truth m X :=
+  · intro conj meaning differs
+    have same (X : S) (m : M) : truth m (conj X X) ↔ truth m X :=
       (meaning m X X).trans ⟨fun h => h.1, fun h => ⟨h, h⟩⟩
-    refine ⟨fun h => ?_, fun m => (same m).mpr, fun m => (same m).mp⟩
-    have := longer X X
-    rw [← h] at this
-    exact Nat.lt_irrefl _ this
+    have both (X : S) : Entails truth X (conj X X) ∧ Entails truth (conj X X) X :=
+      ⟨fun m => (same X m).mpr, fun m => (same X m).mp⟩
+    exact ⟨both, fun ⟨X⟩ antisymmetric =>
+      differs X (antisymmetric X (conj X X) (both X).1 (both X).2)⟩
+
+/-- cat.examples.entailment, the remark in part 3. Sentences built from atomic ones by conjunction. -/
+inductive Sentence (A : Type u) : Type u where
+  | atom : A → Sentence A
+  | conj : Sentence A → Sentence A → Sentence A
+
+/-- The number of symbols, with one symbol for each atomic sentence and each conjunction sign. -/
+def Sentence.length {A : Type u} : Sentence A → ℕ
+  | atom _ => 1
+  | conj X Y => X.length + 1 + Y.length
+
+/-- cat.examples.entailment, the remark in part 3. `X ∧ Y` is longer than `X`, and so different. -/
+theorem sentence_longer {A : Type u} (X Y : Sentence A) :
+    X.length < (X.conj Y).length ∧ X ≠ X.conj Y := by
+  have longer : X.length < (X.conj Y).length := by
+    change X.length < X.length + 1 + Y.length
+    omega
+  exact ⟨longer, fun h => Nat.ne_of_lt longer (congrArg Sentence.length h)⟩
 
 /-- cat.examples.entailment, the example. Structures have an element, and `F` is the predicate. -/
 theorem all_entails_some :

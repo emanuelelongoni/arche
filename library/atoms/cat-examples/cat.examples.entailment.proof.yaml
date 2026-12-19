@@ -12,7 +12,7 @@ body: |-
 
   *Step 3: the category.* By [[cat.order.thin]], part 1, a preorder gives a category with one arrow $a \to b$ exactly when $a$ precedes $b$. The identity arrow of $X$ is the arrow that exists because $X \vDash X$. The composite of $X \to Y$ and $Y \to Z$ is the only arrow $X \to Z$, which exists because $X \vDash Z$. This proves part 2.
 
-  *Step 4: not a partial order.* The sentence $X \wedge X$ is true in a structure exactly when $X$ is. So the two sentences have the same models, and each entails the other. They are different sentences, because the second is longer. $\blacksquare$
+  *Step 4: not a partial order.* The sentence $X \wedge X$ is true in a structure exactly when $X$ is. So the two sentences have the same models, and each entails the other. They are different sentences by assumption. Since $L$ has a sentence, entailment is not antisymmetric. $\blacksquare$
 
   *What was used about $L$.* Parts 1 and 2 use only that each sentence is either true or not true in each structure.
 source:
@@ -37,13 +37,15 @@ steps:
 - id: equivalent
   after:
   - models
-  output: X and X ∧ X have the same models and are different sentences.
+  output: X and X ∧ X have the same models and are different sentences, so entailment is not antisymmetric.
 lean:
   path: lean/Arche/Lessons/Category/StructuredCategories.lean
   declaration: Arche.Lessons.Category.StructuredCategories.entailment
   scope: >-
     Any type of sentences, any type of structures and any truth relation between them. Step 1 is
     entails_iff, step 2 is entails_preorder, and step 3 is the certificate of cat.order.thin. Step 4 is the
-    last clause. It takes a conjunction with its usual meaning and a length for which X ∧ Y is longer than
-    X, which is the fact about formal sentences used in the text. all_entails_some certifies the example,
+    last clause. It assumes, as the text does, a conjunction with its usual meaning and X ≠ X ∧ X for every
+    X, and it uses a sentence only for the failure of antisymmetry. sentence_longer certifies the remark that
+    X ∧ X is longer than X, and so different from it, for sentences built from atomic ones by conjunction
+    alone. all_entails_some certifies the example,
     with sentences read as statements about a predicate on a type.

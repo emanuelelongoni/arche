@@ -1,5 +1,6 @@
 import Arche.Lessons.Category.Thin
 import Mathlib.CategoryTheory.Functor.Basic
+import Mathlib.SetTheory.Cardinal.Finite
 
 /-!
 Directed multigraphs, their homomorphisms, and the graph of a category (issue 487). `K.comp f g` is the
@@ -37,6 +38,35 @@ theorem Hom.eq {f g : Hom G H} (hV : f.onV = g.onV) (hE : f.onE = g.onE) : f = g
   obtain rfl : fV = gV := hV
   obtain rfl : fE = gE := hE
   rfl
+
+/-- cat.graphs.multigraph, the example. Two vertices and two edges, both from `false` to `true`. -/
+def twoEdges : Graph.{0, 0} := ⟨Bool, Bool, fun _ => false, fun _ => true⟩
+
+/-- cat.graphs.multigraph, the example. The same two vertices and no edges. -/
+def noEdges : Graph.{0, 0} := ⟨Bool, Empty, Empty.elim, Empty.elim⟩
+
+/-- cat.graphs.multigraph, the example. Neither component determines the other. -/
+theorem component_counts :
+    ((∀ f : Hom twoEdges twoEdges, ∀ x, f.onV x = x) ∧ Nat.card (Hom twoEdges twoEdges) = 4) ∧
+    (∀ f g : Hom noEdges noEdges, f.onE = g.onE) ∧ Nat.card (Hom noEdges noEdges) = 4 := by
+  have fixed (f : Hom twoEdges twoEdges) : ∀ x, f.onV x = x
+    | false => (congrFun f.source false).symm
+    | true => (congrFun f.target false).symm
+  have empty (f g : Hom noEdges noEdges) : f.onE = g.onE := funext fun e => e.elim
+  have four : Nat.card (Bool → Bool) = 4 := by simp
+  refine ⟨⟨fixed, ?_⟩, empty, ?_⟩
+  · let edges : Hom twoEdges twoEdges ≃ (Bool → Bool) :=
+      { toFun := fun f => f.onE
+        invFun := fun k => ⟨fun x => x, k, rfl, rfl⟩
+        left_inv := fun f => Hom.eq (funext fun x => (fixed f x).symm) rfl
+        right_inv := fun _ => rfl }
+    exact (Nat.card_congr edges).trans four
+  · let vertices : Hom noEdges noEdges ≃ (Bool → Bool) :=
+      { toFun := fun f => f.onV
+        invFun := fun k => ⟨k, fun e => e, funext fun e => e.elim, funext fun e => e.elim⟩
+        left_inv := fun f => Hom.eq rfl (empty _ f)
+        right_inv := fun _ => rfl }
+    exact (Nat.card_congr vertices).trans four
 
 /-- cat.graphs.category.proof step 1. -/
 def Hom.one (G : Graph.{u, w}) : Hom G G := ⟨fun x => x, fun e => e, rfl, rfl⟩

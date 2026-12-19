@@ -82,3 +82,13 @@ steps:
   output: A compatible family that extends the given maps satisfies the condition that defines f_n(b).
   after:
   - maps
+lean:
+  path: lean/Arche/Lessons/Rings/ResiduesCombine.lean
+  declaration: Arche.Residues.combine
+  scope: >-
+    For a commutative ring B with ring maps to ℤ/pʳℤ for every prime p and every r ≥ 1, compatible for s ≤ r, gives
+    exactly one family of ring maps to ℤ/nℤ over all n ≥ 1 that is compatible along divisibility and equals the given
+    map at each n = pʳ. Step 1 is classAtPrimes, with n = 1 as its own case and the cited theorem used through
+    finiteCongruencesByModulusInduction. The composition of reductions is reduceThrough, by an integer representative.
+    Steps 2 to 7 are the haves maps, operations, powers, compatible, «extends» and unique in combineAny, which proves
+    the same conclusion for a ring B that need not be commutative. The declaration combine is its commutative case.

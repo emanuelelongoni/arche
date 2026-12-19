@@ -1,0 +1,50 @@
+id: cat.transpose.terminal.proof
+kind: proof
+cluster: cat-transpose
+status: draft
+body: |-
+  *Idea.* An arrow into $(E, ev)$ is an arrow $h$ with $ev \circ (h \times 1_B) = f$. So "exactly one arrow into $(E, ev)$" and "exactly one transpose" are the same sentence.
+
+  *Step 1: identities and composites are allowed.* Since $1_A \times 1_B$ is an identity arrow ([[cat.pairing.interchange]]), $f \circ (1_A \times 1_B) = f$. So $1_A$ is an arrow from $(A, f)$ to itself. Let $h$ be an arrow from $(A, f)$ to $(A', f')$ and $k$ an arrow from $(A', f')$ to $(A'', f'')$. By the interchange law
+  $$f'' \circ ((k \circ h) \times 1_B) = f'' \circ (k \times 1_B) \circ (h \times 1_B) = f' \circ (h \times 1_B) = f .$$
+  So $k \circ h$ is an arrow from $(A, f)$ to $(A'', f'')$.
+
+  *Step 2: the laws.* Composition is associative and the identities are neutral, because this holds in $C$. This proves clause 1.
+
+  *Step 3: the two definitions say the same.* The object $(E, ev)$ is terminal if for every $(A, f)$ there is exactly one arrow $h \colon A \to E$ with $ev \circ (h \times 1_B) = f$. The pairs $(A, f)$ are all objects $A$ with all arrows $f \colon A \times B \to K$. So this is the definition of an exponential. This proves clause 2.
+
+  *Step 4: isomorphisms.* An inverse of $h$ in the new category is also an inverse in $C$, since identities and composites are the same. Conversely let $h$ have the inverse $h^{-1}$ in $C$. Put $h^{-1} \times 1_B$ on the right of $f' \circ (h \times 1_B) = f$. By the interchange law the left side becomes $f'$. So $f' = f \circ (h^{-1} \times 1_B)$. This says that $h^{-1}$ is an arrow from $(A', f')$ to $(A, f)$. This proves clause 3. $\blacksquare$
+
+  *Why step 4 is needed.* It lets us carry an isomorphism of the new category back to $C$, and forward again. The second proof of uniqueness uses this ([[cat.transpose.unique.proof-terminal]]).
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.pairing.interchange
+- cat.transpose.unique.proof-terminal
+proves: cat.transpose.terminal
+annotations:
+  provenance:
+  - 'Written by Archē for #505.'
+requires:
+- atom: cat.transpose.parameterised
+  capability: apply
+  reason: Check the condition on an arrow for identities, composites and inverses.
+- atom: cat.pairing.interchange
+  capability: apply
+  reason: Componentwise arrows respect identities and composites.
+- atom: cat.transpose.all
+  capability: apply
+  reason: Compare the definition of an exponential with that of a terminal object.
+steps:
+- id: closed
+  output: Identities and composites satisfy the condition.
+- id: laws
+  output: The laws hold because they hold in C.
+  after:
+  - closed
+- id: same
+  output: Terminal and exponential are one condition.
+  after:
+  - laws
+- id: iso
+  output: An inverse in C satisfies the condition too.

@@ -68,3 +68,13 @@ steps:
   output: Two matrices that do not commute show that P is not commutative.
   after:
   - coproduct
+lean:
+  path: lean/Arche/Lessons/Category/FreeRings.lean
+  declaration: Arche.Lessons.Category.FreeRings.rings
+  scope: >-
+    Clauses 1 to 4 and the example with ℤ/2 and ℤ/3. Rings, index sets and test rings lie in any
+    universes, and the coequalisers and coproducts are stated again for RingCat and CommRingCat.
+    The ideal of a set is the intersection of the two-sided ideals that contain it. Step 1 is
+    force, which uses Arche.ForcedMaps.descent, step 2 is coequalise, step 3 is into, step 4 is
+    copairing, step 5 is commCopairing with commQuotient, and step 6 is notCommutative with the
+    two matrices. The comparison with free products of groups is not included.

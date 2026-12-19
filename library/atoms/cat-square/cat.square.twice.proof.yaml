@@ -1,0 +1,78 @@
+id: cat.square.twice.proof
+kind: proof
+cluster: cat-square
+status: draft
+body: |-
+  *Idea.* The opposite changes two things: it exchanges the ends of each arrow, and it exchanges the order of each composite. Doing either exchange twice undoes it. What remains is to say whether the arrows are the same arrows or copies of them.
+
+  *Step 1: objects, arrows and identities return.* Let $f^\star$ be $f$ with its ends exchanged. Neither reversal changes the objects. An arrow from $A$ to $B$ in $(C^{op})^{op}$ is an arrow from $B$ to $A$ in $C^{op}$, and that is an arrow from $A$ to $B$ in $C$. The identity of $A$ is $1_A$ in all three categories.
+
+  *Step 2: composites return.* This is the decisive step. Write $\circ^{op}$ and $\circ^{op\,op}$ for composition in $C^{op}$ and $(C^{op})^{op}$. For $f : A \to B$ and $g : B \to D$ in $C$,
+  $$g \circ^{op\,op} f = f \circ^{op} g = g \circ f.$$
+  By step 1 every composite in $(C^{op})^{op}$ is of this kind. A category is determined by its objects, arrows, identities and composites, since its axioms are conditions on these data and add no further data. So $(C^{op})^{op} = C$, which is part 1.
+
+  *Step 3: which categories have the opposite $C$.* If $D^{op} = C$, take opposites on both sides. Part 1 gives $D = (D^{op})^{op} = C^{op}$. Conversely, if $D = C^{op}$, then $D^{op} = (C^{op})^{op} = C$. If $C$ has one object and its identity as the only arrow, then exchanging the ends of that arrow and the factors of its one composite changes nothing, so $C^{op} = C$. This is part 2.
+
+  *Step 4: the diagram returns.* Each edge $e : i \to j$ becomes an edge $j \to i$ and then an edge $i \to j$ again. The object at each vertex and the arrow on each edge have not changed. So the diagram reversed twice has the original graph and labels. By part 1 it lies in $C$, where composites are formed as before. This is part 3.
+
+  *Step 5: marked copies.* Now let $f^\star$ be a marked copy of $f$. An arrow from $A$ to $B$ in $(C^{op})^{op}$ is $f^{\star\star}$ for exactly one $f : A \to B$, so $U$ is defined. The rule for composites, used once for each reversal, gives
+  $$g^{\star\star} \circ f^{\star\star} = (f^\star \circ g^\star)^\star = (g \circ f)^{\star\star}.$$
+  The identity of $A$ in $(C^{op})^{op}$ is $(1_A)^{\star\star}$. So $T$ preserves identities and composites. Read from right to left, the same equations say that $U$ does too. Finally $U(T(f)) = U(f^{\star\star}) = f$ and $T(U(f^{\star\star})) = T(f) = f^{\star\star}$, and neither functor moves an object. So $U \circ T$ and $T \circ U$ are the identity functors. This is part 4.
+
+  *Step 6: diagrams with marked labels.* As in step 4, the graph and the objects return, and the label $f$ has become $f^{\star\star} = T(f)$. Argue by induction on the number of edges of a path. Along a path with no edges the composite is an identity, and $T$ preserves identities. If a path $p$ with composite $c$ is followed by an edge with label $f$, the new composite is $T(f) \circ T(c) = T(f \circ c)$. So the composite along every path is the image under $T$ of the original one. If two original composites are equal, so are their images. If the images are equal, applying $U$ shows that the originals are equal. This is part 5. $\blacksquare$
+
+  *Where the hypotheses enter.* Steps 1 to 4 compare data and use no axiom of a category, except that $C$ and $C^{op}$ must be categories for the statement to make sense. Step 5 needs that a marked copy determines the arrow it copies. Without this $U$ would not be defined. Step 6 uses that $T$ preserves identities for a path with no edges, that it preserves composites for each further edge, and that $U \circ T = 1_C$ for the converse. If $C$ has no objects, the conditions on its objects and arrows hold with nothing to check, and the argument in step 3 is unchanged.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: twice.proof
+references:
+- S.p075-078.twice
+- arche.square.twice
+requires:
+- atom: cat.square.opposite
+  capability: apply
+  reason: Apply the rule for ends, identities and composites once for each reversal.
+- atom: cat.square.opposite-laws
+  capability: apply
+  reason: Form the opposite of the category C^op.
+- atom: cat.products.arrows
+  capability: apply
+  reason: In step 2, compare two categories through their objects, arrows, identities and composites.
+- atom: cat.square.paths
+  capability: apply
+  reason: Follow the edges and composites of a diagram in steps 4 and 6.
+- atom: cat.forget.functor
+  capability: apply
+  reason: Check that T and U preserve identities and composites in step 5.
+proves: cat.square.twice
+steps:
+- id: data
+  output: The objects, the arrows between given ends and the identities are those of C.
+- id: composites
+  output: The order of composition is exchanged twice, so (C^op)^op = C.
+  after:
+  - data
+- id: opposites
+  output: D^op = C exactly when D = C^op, and the category with one arrow is its own opposite.
+  after:
+  - composites
+- id: diagram
+  output: A diagram reversed twice has its original graph, objects, arrows and composites.
+  after:
+  - composites
+- id: marked
+  output: For marked copies T and U are functors, and both of their composites are identity functors.
+- id: marked-diagram
+  output: T carries the composite along each path to the composite along the same path, and U gives the converse
+    for equations.
+  after:
+  - marked
+lean:
+  path: lean/Arche/Lessons/Category/OppositeLaws.lean
+  declaration: Arche.Lessons.Category.OppositeLaws.twice
+  scope: All five parts, in order, for an arbitrary category and arbitrary directed graphs, each in its own
+    universes. dataReturns is step 1, compositesReturn, catOnExt and twice_eq are step 2, op_eq_iff and
+    oneArrow are step 3, diagramReturns is step 4, markedInverse is step 5, and markedAlong and
+    markedCommutes are step 6. Equality of categories is equality of the bundled data. Arrows are given as a
+    family indexed by their ends, which stands for Smith’s source and target assignments. T and U are named
+    functors and both composites are proved equal to identity functors. Paths with no edges are included.

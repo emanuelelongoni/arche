@@ -3,6 +3,7 @@ import Arche.Lessons.Actions.FixedPoints
 import Arche.Lessons.Actions.OrbitCounting
 import Arche.Lessons.Actions.OrbitTrace
 import Arche.Lessons.Actions.TwoPointAction
+import Arche.Lessons.AlgebraicExchange
 import Arche.Lessons.Category.Adjoint
 import Arche.Lessons.Category.AdjunctionDefinitions
 import Arche.Lessons.Category.Bidual
@@ -15,6 +16,7 @@ import Arche.Lessons.Category.Forget
 import Arche.Lessons.Category.Forks
 import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.InternalGroups
+import Arche.Lessons.Category.OppositeLaws
 import Arche.Lessons.Category.PairCodes
 import Arche.Lessons.Category.Polarity
 import Arche.Lessons.Category.PosetLimits
@@ -145,6 +147,7 @@ import Arche.Lessons.Rings.Centralisers
 import Arche.Lessons.Rings.Eisenstein
 import Arche.Lessons.Rings.LeftIdentity
 import Arche.Lessons.Rings.PrimeIrreducible
+import Arche.Lessons.Rings.PrimitiveProducts
 import Arche.Lessons.Rings.ZeroDivisors
 import Arche.Lessons.Rings.SequenceRings
 import Arche.Lessons.Rings.Splitting

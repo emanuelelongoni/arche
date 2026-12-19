@@ -1,0 +1,26 @@
+id: cat.square.opposite-laws
+kind: statement
+cluster: cat-square
+status: draft
+body: |-
+  **Theorem (the opposite of a category is a category).** Let $C$ be a category. As in [[cat.square.opposite]], $C^{op}$ has the objects of $C$. Each arrow $f : A \to B$ of $C$ is written $f^\star$ and goes from $B$ to $A$ in $C^{op}$. The identity of $A$ in $C^{op}$ is $(1_A)^\star$, and composition is
+  $$f^\star \circ g^\star = (g \circ f)^\star \qquad (f : A \to B,\ g : B \to D).$$
+  Then $C^{op}$ is a category. In detail:
+
+  1. *Ends.* $(1_A)^\star$ goes from $A$ to $A$. If $u : X \to Y$ and $v : Y \to Z$ are arrows of $C^{op}$, the rule defines $v \circ u$, and $v \circ u$ goes from $X$ to $Z$.
+  2. *Identity laws.* For every $u : X \to Y$ in $C^{op}$, composing with the identity of $X$ or with the identity of $Y$ gives $u$ back.
+  3. *Associativity.* If $u : X \to Y$, $v : Y \to Z$ and $w : Z \to W$ are arrows of $C^{op}$, then $w \circ (v \circ u) = (w \circ v) \circ u$.
+source:
+  path: library/sources/S.p071-074.paths.json
+  part: opposite-laws
+references:
+- S.p075-078.opposite
+- S.p075-078.order
+- S.p079-082.axioms
+requires:
+- atom: cat.square.opposite
+  capability: read
+  reason: Take the objects, arrows, identities and composites of the opposite category from this definition.
+- atom: cat.products.arrows
+  capability: read
+  reason: The conclusion is that these data satisfy the category axioms.

@@ -9,7 +9,7 @@
   "assignment": "M040",
   "unit": "R.p155-158.gauss",
   "passage": "R.p155-158",
-  "conventions": "Use integer content and ordinary irreducibility. Distinguish the comparison for primitive polynomials from the degreewise test.",
+  "conventions": "Use integer content and ordinary irreducibility. Distinguish the comparison for primitive polynomials from the degreewise test. In the parts gauss-ufd and gauss-ufd.proof the coefficients lie in an arbitrary unique factorisation domain, and primitive means that 1 is a gcd of the coefficients (PDF 153, print 143, y 276.5). The zero polynomial is then not primitive.",
   "occurrences": {
     "R.p155-158.gauss": {
       "role": "passage",
@@ -24,9 +24,10 @@
         146
       ],
       "y": 608.7,
-      "summary": "Retain the primitive product conclusion, specialised to integer coefficients.",
+      "summary": "The product of primitive polynomials over a unique factorisation domain is primitive, also kept in its integer case. The theorem speaks of polynomials over the field of fractions. A primitive one has its coefficients in the ring (remark on PDF 155, print 145), and the proof works there.",
       "parts": [
-        "gauss"
+        "gauss",
+        "gauss-ufd"
       ],
       "order": 1
     },
@@ -43,9 +44,10 @@
         147
       ],
       "y": 74.2,
-      "summary": "Reduce at a common prime and use the domain property.",
+      "summary": "Reduce at a common prime and use the domain property. That a product which is not primitive has a prime divisor is stated without a reason. It rests on unique factorisation and on fg ≠ 0. The localization map of the text is the projection to the residues, as defined on PDF 152, print 142. The rest of the proof, from y 150.0, concerns general contents.",
       "parts": [
-        "gauss.proof"
+        "gauss.proof",
+        "gauss-ufd.proof"
       ],
       "order": 2
     },
@@ -122,6 +124,53 @@
         "product.solution"
       ],
       "order": 8
+    },
+    "arche.content.nonzero": {
+      "role": "independent-solution",
+      "origin": "Archē MA034, the nonzero product before the choice of a prime",
+      "summary": "Primitive polynomials are not zero, so their product is not zero and a common divisor of its coefficients is not zero. Over a field this is the whole statement, since a field has no prime element.",
+      "parts": [
+        "gauss-ufd.proof"
+      ],
+      "order": 9
+    },
+    "R.p151-154.projection": {
+      "role": "passage",
+      "section": "6 Polynomials",
+      "label": "Induced Homomorphisms and Localization, the projection modulo a prime",
+      "pdf": [
+        152,
+        152
+      ],
+      "printed": [
+        142,
+        142
+      ],
+      "y": 427.9,
+      "summary": "For a prime p of an integral domain, the projection to the residues modulo p is a surjective ring map onto an integral domain. The text also names it the localization map modulo p. The same passage is mapped in R.p151-154.maps for induced maps in general.",
+      "parts": [
+        "gauss-ufd.proof"
+      ],
+      "order": 10
+    },
+    "R.p151-154.primitive": {
+      "role": "passage",
+      "section": "6 Polynomials",
+      "label": "Content and Primitivity, definition over a unique factorisation domain",
+      "pdf": [
+        153,
+        153
+      ],
+      "printed": [
+        143,
+        143
+      ],
+      "y": 276.5,
+      "summary": "A content is any gcd of the coefficients, and primitive means that 1 is a content. The same definition is mapped in R.p151-154.gcd for the integers.",
+      "parts": [
+        "gauss-ufd"
+      ],
+      "order": 11
     }
   },
   "successors": {
@@ -142,9 +191,12 @@
     "product": "x.ring.content.product",
     "product-hint1": "ring.content.product-hint1",
     "product-hint2": "ring.content.product-hint2",
-    "product.solution": "x.ring.content.product.solution"
+    "product.solution": "x.ring.content.product.solution",
+    "gauss-ufd": "ring.content.gauss-ufd",
+    "gauss-ufd.proof": "ring.content.gauss-ufd.proof"
   },
   "gaps": {
-    "survey": "General fractional contents, the full multiplicative formula, content shifting and both parts of the nonconstant comparison remain to be taught. Read into PDF 159 to finish Theorem 6.13."
+    "survey": "General fractional contents, the full multiplicative formula, content shifting and both parts of the nonconstant comparison remain to be taught. Read into PDF 159 to finish Theorem 6.13.",
+    "scope": "The formula c(fg) = c(f)c(g) of Theorem 6.8 for arbitrary polynomials over the field of fractions (PDF 156, print 146, y 639.0) and its proof (PDF 157, print 147, from y 150.0) are open."
   }
 }

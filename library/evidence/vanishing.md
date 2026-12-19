@@ -40,6 +40,7 @@ printed claims.
 | --- | --- |
 | V.5.1, 304 / 281, 103.4 | Quote the linear factor criterion in the field case. Keep the general proof with M052. |
 | VII.2.3, 430 / 407, 224.2 and 338.5 | Substitution as a homomorphism, then the two operations I and V. Tuples are field-valued throughout. |
+| 431 / 408, 118.3 | Added for #340 outside the study page. The inclusion reversal is asserted there without proof. The [equivalence](../atoms/vanishing/geo.vanish.galois.yaml) behind it and its proof by evaluation are ours. |
 | 432 / 409, 122.2 and 255.4 | Definition 2.13 permits exponent zero. Use the prime ideal observation in Example 2.14 as a quotation. |
 | 432 / 409, 286.3 and 321.4 | Lemma 2.15, including the pointwise argument for arbitrary sets. |
 | 432 / 409, 556.7 | Aluffi uses maximality of the real quadratic ideal. Our argument uses irreducibility to get primality directly. This proves the needed radicality and properness. It does not reconstruct his maximality step. |

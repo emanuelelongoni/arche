@@ -1,0 +1,32 @@
+id: geo.vanish.galois.proof
+kind: proof
+cluster: vanishing
+status: draft
+body: |-
+  *Idea.* Both inclusions say that every polynomial of $J$ takes the value $0$ at every point of $S$. One fixes the point first, the other fixes the polynomial first.
+
+  *Step 1: from points to polynomials.* Suppose $S \subseteq V(J)$, and let $f \in J$. To see that $f \in I(S)$, take any $a \in S$. Then $a \in V(J)$, so every member of $J$ vanishes at $a$. In particular $f(a) = 0$. Since $a$ was an arbitrary point of $S$, we have $f \in I(S)$. Hence $J \subseteq I(S)$.
+
+  *Step 2: from polynomials to points.* Suppose $J \subseteq I(S)$, and let $a \in S$. To see that $a \in V(J)$, take any $f \in J$. Then $f \in I(S)$, so $f$ vanishes at every point of $S$. In particular $f(a) = 0$. Since $f$ was an arbitrary member of $J$, we have $a \in V(J)$. Hence $S \subseteq V(J)$. $\blacksquare$
+
+  *Where the hypotheses enter.* Each step evaluates one polynomial at one point and reads off the definitions of $V$ and $I$. The field may be finite, or not algebraically closed, and the Nullstellensatz is not needed. The steps use only the membership of $f$ in $J$, not the closure properties of an ideal.
+
+  *Boundary cases.* The steps never choose a point of $S$ or a polynomial of $J$, so nothing changes when one of them is as small as possible. If $S = \varnothing$, both inclusions hold because there is no point to test. If $J = \lbrace 0 \rbrace$, both hold because the zero polynomial vanishes everywhere. If $J$ is the whole ring, it contains $1$, which vanishes nowhere, so both inclusions hold exactly when $S = \varnothing$. For $n = 0$ the only point is the empty tuple, and the steps are unchanged.
+source:
+  path: library/sources/A.p432-435.vanishing.json
+  part: galois.proof
+references:
+- arche.vanish.evaluation
+requires:
+- atom: geo.vanish.dictionary
+  capability: apply
+  reason: Unpack membership in V(J) and in I(S) as a vanishing condition, and rebuild it from one evaluation.
+- atom: geo.vanish.substitution
+  capability: apply
+  reason: Evaluate a polynomial at a tuple, with the constant 1 going to 1 and the zero polynomial to 0.
+proves: geo.vanish.galois
+steps:
+- id: points
+  output: If S ⊆ V(J), each f in J vanishes at each a in S, so J ⊆ I(S).
+- id: polynomials
+  output: If J ⊆ I(S), each a in S is a zero of each f in J, so S ⊆ V(J).

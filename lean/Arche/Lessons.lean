@@ -132,6 +132,7 @@ import Arche.Lessons.SwapField
 import Arche.Lessons.Involution
 import Arche.Lessons.Labels
 import Arche.Lessons.TowerBasis
+import Arche.Lessons.RadicalStep
 import Arche.Lessons.RootChoices
 import Arche.Lessons.RootsOfUnity
 import Arche.Lessons.CubeRoutes
@@ -139,6 +140,7 @@ import Arche.Lessons.Indets
 import Arche.Lessons.Fixing
 import Arche.Lessons.TowerReturn
 import Arche.Lessons.Rings.Centralisers
+import Arche.Lessons.Rings.Eisenstein
 import Arche.Lessons.Rings.LeftIdentity
 import Arche.Lessons.Rings.PrimeIrreducible
 import Arche.Lessons.Rings.ZeroDivisors

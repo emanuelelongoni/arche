@@ -314,7 +314,8 @@ theorem trivialGroup :
       ((∀ x : F.obj T, x = 1) ↔ Null T)) := by
   refine ⟨fun one G _ => oneElement one G, fun F _ _ T => ⟨⟨fun h => (oneElement_null F h).1,
     fun h => oneElement_of F (sameFrom h)⟩, ⟨fun h => (oneElement_null F h).2,
-    fun h => oneElement_of F (sameInto h)⟩, oneElement_null F, fun h => oneElement_of F (sameFrom h.1)⟩⟩
+    fun h => oneElement_of F (sameInto h)⟩, oneElement_null F,
+    fun h => oneElement_of F (sameFrom h.1)⟩⟩
 
 end Groups
 
@@ -329,7 +330,8 @@ theorem trivialGroupExamples :
     trivialGroup.{0}.2 (ObjectProperty.ι (fun G : GrpCat.{u} => Finite G))⟩
 
 /-- cat.terminal.trivial-group.proof, the last remark. One group, with its identity as only arrow. -/
-theorem identityOnly (G : GrpCat.{u}) : Null (Discrete.mk (⟨G, rfl⟩ : {H : GrpCat.{u} // H = G})) := by
+theorem identityOnly (G : GrpCat.{u}) :
+    Null (Discrete.mk (⟨G, rfl⟩ : {H : GrpCat.{u} // H = G})) := by
   constructor <;> rintro ⟨⟨_, rfl⟩⟩ <;> exact ⟨𝟙 _, fun _ => Subsingleton.elim _ _⟩
 
 /-! ### Arrows into an initial object -/

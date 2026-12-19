@@ -127,3 +127,21 @@ Where our argument differs from the book:
   matter. We prove it for every category, so that the two definitions do not
   depend on the choice.
 * For loops we add an example of two loops with the same points.
+
+## Lean certificates
+
+Every proof, solution and witness above has a `lean:` block with its declaration
+and scope. The files are in `lean/Arche/Lessons/Category/`.
+
+| Ticket | File |
+|---|---|
+| #491 | [TerminalObjects.lean](../../lean/Arche/Lessons/Category/TerminalObjects.lean) |
+| #495 | [TerminalFactors.lean](../../lean/Arche/Lessons/Category/TerminalFactors.lean) |
+| #496 | [FiniteProducts.lean](../../lean/Arche/Lessons/Category/FiniteProducts.lean) |
+| #493 | [PointsAndProbes.lean](../../lean/Arche/Lessons/Category/PointsAndProbes.lean) |
+
+The notions are written out as "exactly one arrow such that". Mathlib's limits
+and its separators are not used. The declarations depend on no axioms other
+than `propext`, `Classical.choice` and `Quot.sound`. Not certified: that the
+isomorphism classes of objects form a monoid, and the count for finite sets,
+in the explanation of products as a multiplication.

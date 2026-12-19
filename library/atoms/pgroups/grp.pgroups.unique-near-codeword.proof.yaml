@@ -43,6 +43,14 @@ steps:
   output: Such a codeword is the only nearest one.
   after:
   - push
+lean:
+  path: lean/Arche/Lessons/PGroups/NearestCodeword.lean
+  declaration: Arche.Lessons.PGroups.NearestCodeword.unique_near_codeword
+  scope: Both parts, for every word and every code over any alphabet, with the Hamming distance counted
+    directly. The minimum distance δ is a lower bound for the distances of different codewords that some two
+    codewords attain, and the bound δ/2 is a real number. Step 1 is the lemma triangle, proved letter by
+    letter, and step 2 is the lemma push. The companion strict_bound_needed is the example of 0011 and the
+    code with the codewords 0000 and 1111.
 annotations:
   origin:
   - 'Archē, #401. Closes a gap named in the index of Roman, Group Theory 2.1.0, physical PDF pages 87

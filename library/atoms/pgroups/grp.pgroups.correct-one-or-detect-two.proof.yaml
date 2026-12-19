@@ -39,6 +39,14 @@ steps:
   output: Every rule that corrects single errors sends this w to c′ ≠ c.
   after:
   - between
+lean:
+  path: lean/Arche/Lessons/PGroups/NearestCodeword.lean
+  declaration: Arche.Lessons.PGroups.NearestCodeword.correct_one_or_detect_two
+  scope: The three parts for minimum distance exactly 3. In part 3 the rule is any function to the
+    codewords together with one extra value for the error. Steps 1 and 2 are the lemmas correct_one and
+    detect_two, which hold for every minimum distance at least 3. Step 3 is the lemma between, which builds
+    the word from two of the three places. The companion nearest_decoder_corrects applies part 3 to every
+    decoder that returns the nearest codeword when there is only one.
 annotations:
   origin:
   - 'Archē, #401. Closes a gap named in the index of Roman, Group Theory 2.1.0, physical PDF pages 87

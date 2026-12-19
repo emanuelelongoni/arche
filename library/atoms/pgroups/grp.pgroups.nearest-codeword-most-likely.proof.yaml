@@ -65,6 +65,15 @@ steps:
   after:
   - count
   - monotone
+lean:
+  path: lean/Arche/Lessons/PGroups/NearestCodeword.lean
+  declaration: Arche.Lessons.PGroups.NearestCodeword.nearest_codeword_most_likely
+  scope: The four parts for a nonempty code over an alphabet with q ≥ 2 letters and 0 < p < 1, with P(w |
+    c) defined as a product over the letters. Part 3 takes P(c | w) as the quotient in step 5, whose
+    denominator, the sum over all codewords, is proved positive. Steps 1 to 3 are the lemmas count, factors
+    and monotone. The companions letter_sum and prob_sum show that the probabilities of the channel add up
+    to 1, no_errors and all_wrong hold the remarks on p = 0 and p = 1, and unequal_use is the closing
+    example.
 annotations:
   origin:
   - 'Archē, #401. Closes a gap named in the index of Roman, Group Theory 2.1.0, physical PDF pages 87

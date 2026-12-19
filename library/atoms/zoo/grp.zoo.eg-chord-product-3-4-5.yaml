@@ -1,0 +1,31 @@
+id: grp.zoo.eg-chord-product-3-4-5
+kind: example
+cluster: zoo
+status: draft
+body: |-
+  **Example (products on the unit circle with a ruler).** Let $\Gamma$ be the unit circle and $O = (1, 0)$.
+
+  *Two different points.* Let $A = \left( \frac{3}{5}, \frac{4}{5} \right)$ and $B = \left( \frac{4}{5}, \frac{3}{5} \right)$. The line $AB$ has slope $-1$. The parallel through $O$ is $x + y = 1$. It meets the circle again in $(0, 1)$, so $A * B = (0, 1)$. The complex numbers agree:
+  $$\frac{3 + 4i}{5} \cdot \frac{4 + 3i}{5} = \frac{12 + 9i + 16i - 12}{25} = i .$$
+
+  *A point with itself.* Let $A = B = (0, 1)$. The tangent at $A$ is the horizontal line $y = 1$. The parallel through $O$ is the $x$-axis, and its second point is $(-1, 0)$. So $A * A = (-1, 0)$, in agreement with $i^2 = -1$.
+
+  *A tangent at $O$.* Let $A = (0, 1)$ and $B = (0, -1)$. The line $AB$ is vertical. The parallel through $O$ is $x = 1$, which touches the circle at $O$ and has no second point. So $A * B = O$, in agreement with $i \cdot (-i) = 1$. The points $A$ and $B$ are inverse to each other.
+source:
+  path: library/index/RG/chapter-2.json
+references: []
+requires:
+- atom: grp.zoo.chord-product
+  capability: apply
+  reason: Each product is found by drawing the parallel through O.
+- atom: grp.zoo.circle-chord-group
+  capability: apply
+  reason: For the unit circle and O = 1 the chord product is the product of complex numbers.
+relations:
+- relation: illuminates
+  target: grp.zoo.chord-product
+  reason: The three cases are a chord, a tangent at A = B, and a parallel that is tangent at O.
+annotations:
+  origin:
+  - 'Archē, #406. Closes the gap named in the index of Roman, Group Theory 2.1.0, Example 2.13, physical
+    PDF pages 36 and 37.'

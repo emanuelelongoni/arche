@@ -1,0 +1,67 @@
+id: grp.zoo.circle-chord-group.proof
+kind: proof
+cluster: zoo
+status: draft
+proves: grp.zoo.circle-chord-group
+body: |-
+  *Idea.* The direction of a chord of the unit circle depends only on the product of its endpoints. The tangent at $u$ follows the same rule with the product $u \cdot u$. So two chords are parallel exactly when their products agree, and one endpoint of the second chord is $1$.
+
+  *Step 1: measure directions.* For a complex number $z \ne 0$ put $\theta(z) = z / \bar z$. Two lines with direction vectors $z$ and $w$ are parallel if and only if $\theta(z) = \theta(w)$. Indeed $z / \bar z = w / \bar w$ means $z \bar w = \bar z w = \overline{z \bar w}$, that is, $z \bar w$ is real. Since $z = \dfrac{z \bar w}{w \bar w}\, w$, this means that $z$ is a real multiple of $w$.
+
+  *Step 2: chords and tangents of the unit circle.* This is the decisive step. Let $u, v \in \mathbb{T}$, so that $\bar u = 1/u$ and $\bar v = 1/v$. If $u \ne v$, the chord has direction $u - v$, and
+  $$\theta(u - v) = \frac{u - v}{\frac{1}{u} - \frac{1}{v}} = \frac{u - v}{\frac{v - u}{uv}} = - uv .$$
+  The tangent at $u$ is perpendicular to the radius, so it has direction $iu$, and
+  $$\theta(iu) = \frac{iu}{-i / u} = - u^2 .$$
+  So in both cases the line of $u$ and $v$ has $\theta = -uv$.
+
+  *Step 3: move to the circle $\Gamma$.* Put $k = o - m \ne 0$. The map $\varphi(u) = m + ku$ is a bijection from $\mathbb{T}$ onto $\Gamma$, because $|k|$ is the radius. It sends $1$ to $O$. The line $\ell(\varphi(u), \varphi(v))$ has direction $k(u - v)$ if $u \ne v$, and $iku$ if $u = v$. Since $\theta(kz) = \theta(k)\, \theta(z)$, step 2 gives $\theta = -\theta(k)\, uv$ in both cases.
+
+  *Step 4: exactly one point.* Let $A = \varphi(u)$ and $B = \varphi(v)$. Every point of $\Gamma$ is $P = \varphi(x)$ for exactly one $x \in \mathbb{T}$. By step 3 the line $\ell(O, P)$ has $\theta = -\theta(k) \cdot 1 \cdot x$. By step 1,
+  $$\ell(O, P) \parallel \ell(A, B) \iff -\theta(k)\, x = -\theta(k)\, uv \iff x = uv .$$
+  Since $uv \in \mathbb{T}$, there is exactly one such $P$, namely $\varphi(uv)$. This proves part 1 and $\varphi(u) * \varphi(v) = \varphi(uv)$, which is part 2.
+
+  *Step 5: the group.* By part 2,
+  $$A * B = \varphi\big( \varphi^{-1}(A)\, \varphi^{-1}(B) \big) .$$
+  So $*$ is the operation that the bijection $\varphi$ carries from $\mathbb{T}$ to $\Gamma$. By [[grp.foundations.transport-of-structure]], $(\Gamma, *)$ is a group with identity $\varphi(1) = O$, it is abelian because $\mathbb{T}$ is, and $\varphi$ is an isomorphism. $\blacksquare$
+
+  *Where associativity comes from.* It is never checked on the circle. It is the associativity of the multiplication of complex numbers, carried over by $\varphi$. For an argument that stays inside the geometry see [[grp.zoo.chord-product-and-pascal]].
+
+  *The degenerate cases.* They need no separate treatment, because step 2 gives one formula for chords and tangents. The line $M$ through $O$ is the tangent at $O$ exactly when $uv = 1$. So the inverse of $\varphi(u)$ is $\varphi(u^{-1})$.
+source:
+  path: library/index/RG/chapter-2.json
+references:
+- grp.foundations.transport-of-structure
+- grp.zoo.chord-product-and-pascal
+requires:
+- atom: grp.zoo.chord-product
+  capability: apply
+  reason: Steps 3 and 4 use the definition of ℓ(A, B), with the tangent for A = B.
+- atom: grp.zoo.circle
+  capability: apply
+  reason: The complex numbers of modulus one form an abelian group under multiplication.
+- atom: grp.foundations.transport-of-structure
+  capability: apply
+  reason: Step 5 carries the group structure along the bijection φ.
+steps:
+- id: direction
+  output: Directions z and w are parallel exactly when z/z̄ = w/w̄.
+- id: unit
+  output: The line of u and v on the unit circle, chord or tangent, has θ = −uv.
+  after:
+  - direction
+- id: move
+  output: The line of φ(u) and φ(v) on Γ has θ = −θ(k)uv.
+  after:
+  - unit
+- id: unique
+  output: ℓ(O, φ(x)) is parallel to ℓ(φ(u), φ(v)) exactly when x = uv.
+  after:
+  - move
+- id: group
+  output: The chord product is the multiplication of 𝕋 carried over by φ.
+  after:
+  - unique
+annotations:
+  origin:
+  - 'Archē, #406. Closes the gap named in the index of Roman, Group Theory 2.1.0, Example 2.13, physical
+    PDF pages 36 and 37.'

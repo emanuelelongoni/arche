@@ -1,0 +1,64 @@
+id: grp.zoo.conic-chord-group.proof
+kind: proof
+cluster: zoo
+status: draft
+proves: grp.zoo.conic-chord-group
+body: |-
+  *Idea.* Affine coordinates change neither lines, nor tangents, nor parallels. So one curve of each kind is enough. On each of them the slope of a chord is a simple function of the endpoints, and it stays correct for a tangent.
+
+  *Step 1: pass to the standard curves.* Let $F : \mathbb{R}^2 \to \mathbb{R}^2$ be the affine bijection that sends a pair of coordinates to its point, and let $\Gamma_0$ be the standard curve, so $\Gamma = F(\Gamma_0)$. An affine bijection sends lines to lines, and it sends two lines to parallel lines exactly when they are parallel. It also sends the tangent to $\Gamma_0$ at $Q$ to the tangent to $\Gamma$ at $F(Q)$, by the chain rule. So $F(\ell(A, B)) = \ell(F(A), F(B))$ for all $A, B \in \Gamma_0$, equal or not. Hence $P$ is the chord product of $A$ and $B$ on $\Gamma_0$ with the fixed point $O$ if and only if $F(P)$ is the chord product of $F(A)$ and $F(B)$ on $\Gamma$ with the fixed point $F(O)$. From now on $\Gamma$ is a standard curve.
+
+  *Step 2: the ellipse.* Now $\Gamma$ is the unit circle. This is [[grp.zoo.circle-chord-group]] with centre $m = 0$ and $o = \omega$.
+
+  *Step 3: the parabola.* Write $X(s) = (s, s^2)$ for $s \in \mathbb{R}$. The line of $X(s)$ and $X(t)$ is not vertical, and for $s \ne t$ its slope is
+  $$\frac{s^2 - t^2}{s - t} = s + t .$$
+  The tangent at $X(s)$ has slope $2s = s + s$. So the slope of $\ell(X(s), X(t))$ is $s + t$ in all cases. Let $O = X(a)$. Then $\ell(O, X(p)) \parallel \ell(X(s), X(t))$ if and only if $a + p = s + t$, that is, $p = s + t - a$. So there is exactly one such point, and
+  $$X(a + s') * X(a + t') = X(a + s' + t') \qquad \text{for all } s', t' \in \mathbb{R} .$$
+
+  *Step 4: the hyperbola.* Write $Y(s) = (s, 1/s)$ for $s \in \mathbb{R}$, $s \ne 0$. For $s \ne t$ the line of $Y(s)$ and $Y(t)$ is not vertical, and its slope is
+  $$\frac{\frac{1}{s} - \frac{1}{t}}{s - t} = - \frac{1}{st} .$$
+  The tangent at $Y(s)$ has slope $-1/s^2$. So the slope of $\ell(Y(s), Y(t))$ is $-1/(st)$ in all cases. Let $O = Y(a)$. Then $\ell(O, Y(p)) \parallel \ell(Y(s), Y(t))$ if and only if $ap = st$, that is, $p = st/a$. This is not $0$, so there is exactly one such point, and
+  $$Y(a s') * Y(a t') = Y(a s' t') \qquad \text{for all } s', t' \in \mathbb{R}^\times .$$
+
+  *Step 5: carry the group over.* The maps $t \mapsto X(a + t)$ from $\mathbb{R}$ and $t \mapsto Y(at)$ from $\mathbb{R}^\times$ are bijections onto the parabola and the hyperbola. By steps 3 and 4 they turn the sum, or the product, into $*$. By [[grp.foundations.transport-of-structure]], $*$ is the operation of an abelian group. Its identity is $X(a + 0)$, or $Y(a \cdot 1)$, and both are $O$. With steps 1 and 2 this proves all three parts. $\blacksquare$
+
+  *The decisive point* is that the slope of a chord is $s + t$, or a one-to-one function of $st$. The parallel through $O$ then solves the equation $a + p = s + t$, or $ap = st$.
+
+  *Lines that meet the curve only once.* A vertical line meets the parabola $y = x^2$ in one point without being a tangent. So do the horizontal and vertical lines that meet $xy = 1$. Steps 3 and 4 show that no chord and no tangent has such a direction. So the construction never runs into them.
+
+  *The branches.* On $xy = 1$ the branch of $Y(s)$ is given by the sign of $s$. If $s$ and $t$ have different signs, then $p = st/a$ and $a$ have different signs, because $ap = st < 0$.
+source:
+  path: library/index/RG/chapter-2.json
+references:
+- grp.foundations.transport-of-structure
+- grp.zoo.circle-chord-group
+requires:
+- atom: grp.zoo.chord-product
+  capability: apply
+  reason: The standard equations, the line ℓ(A, B) and the product are used throughout.
+- atom: grp.zoo.circle-chord-group
+  capability: apply
+  reason: Step 2 is that theorem for the unit circle.
+- atom: grp.foundations.transport-of-structure
+  capability: apply
+  reason: Step 5 carries the group structure along the two bijections.
+steps:
+- id: standard
+  output: An affine bijection carries chord products to chord products.
+- id: ellipse
+  output: The unit circle with O = ω gives the group 𝕋.
+- id: parabola
+  output: On y = x² the line of X(s) and X(t) has slope s + t, so p = s + t − a.
+- id: hyperbola
+  output: On xy = 1 the line of Y(s) and Y(t) has slope −1/(st), so p = st/a.
+- id: group
+  output: The bijections carry ℝ under addition and ℝ^× under multiplication to the chord product.
+  after:
+  - standard
+  - ellipse
+  - parabola
+  - hyperbola
+annotations:
+  origin:
+  - 'Archē, #406. Closes the gap named in the index of Roman, Group Theory 2.1.0, Example 2.13, physical
+    PDF pages 36 and 37.'

@@ -66,9 +66,45 @@ Where we differ from the book:
 
 * The book draws both theorems at once from the ingredients. We name the
   ingredient for each category, and give one formula for the limit.
-* In the book a ring has an identity element and homomorphisms preserve it. We
-  use the same convention, and say that commutative rings are included.
+* Our rings have an identity element, and homomorphisms preserve it. This fits
+  the book, where the ring of integers is initial (PDF 101). We say that the
+  theorem holds for commutative rings as well.
 * The book calls it evident that the finite sets are not complete. We prove
   that a countable family of two-element sets has no product among them.
 * The book says that a partial order may lack products. We say exactly when a
   partial order is finitely complete and when it is complete.
+
+## Colimits from coproducts and coequalisers
+
+Ticket #516. Cluster [cat-cocomplete](../clusters/cat-cocomplete.json).
+
+| Unit | PDF | Atoms |
+|---|---|---|
+| `S.d90` | 214 | [Finitely cocomplete and cocomplete categories](../atoms/cat-cocomplete/cat.cocomplete.cocomplete.yaml). Colimits of diagrams of any shape are in [cocone and colimit](../atoms/cat-limits/cat.limits.colimit.yaml) |
+| `S.t105` | 215 | [Colimits from coproducts and coequalisers](../atoms/cat-cocomplete/cat.cocomplete.few-colimits.yaml), clauses 2 and 3, with the [proof by duality](../atoms/cat-cocomplete/cat.cocomplete.few-colimits.proof-by-duality.yaml) |
+| `S.t106` | 215 | [Six cocomplete categories](../atoms/cat-cocomplete/cat.cocomplete.standard.yaml) with the [proof](../atoms/cat-cocomplete/cat.cocomplete.standard.proof.yaml) |
+| `S.n22.6.poset` | 215 | The claim that finite limits bring finite colimits is [refuted](../atoms/cat-cocomplete/cat.cocomplete.from-limits.yaml) by a [witness](../atoms/cat-cocomplete/cat.cocomplete.from-limits.witness.yaml) with three partial orders. The finite limits come from [completeness of a partial order](../atoms/cat-complete/cat.complete.poset.yaml) |
+
+Coproducts and coequalisers that were not held before:
+
+* [coproducts of families of sets and of spaces](../atoms/cat-cocomplete/cat.cocomplete.disjoint-unions.yaml), with the [proof](../atoms/cat-cocomplete/cat.cocomplete.disjoint-unions.proof.yaml);
+* [both for monoids](../atoms/cat-cocomplete/cat.cocomplete.monoids.yaml), with the [proof](../atoms/cat-cocomplete/cat.cocomplete.monoids.proof.yaml);
+* [both for rings](../atoms/cat-cocomplete/cat.cocomplete.rings.yaml), commutative or not, with the [proof](../atoms/cat-cocomplete/cat.cocomplete.rings.proof.yaml), and for this the [free ring on a set](../atoms/cat-cocomplete/cat.cocomplete.free-ring.yaml), with the [proof](../atoms/cat-cocomplete/cat.cocomplete.free-ring.proof.yaml);
+* [coequalisers of abelian groups](../atoms/cat-cocomplete/cat.cocomplete.abelian.yaml), with the [proof](../atoms/cat-cocomplete/cat.cocomplete.abelian.proof.yaml).
+
+Where we differ from the book:
+
+* The book states Theorem 105 as the dual of earlier results. We write out the
+  dual construction. The products of the targets become coproducts of the
+  sources.
+* The book states Theorem 106 without a proof. We prove it. For monoids and
+  rings we build coproducts from words and divide by the relations of the given
+  structures.
+* The book does not say whether its rings are commutative. We treat both cases,
+  and show that the two coproducts can differ.
+* The book describes the kind of partial order that has finite limits and may
+  lack finite colimits, and gives no particular one. We give one without an
+  initial object and one without a coproduct.
+* The book also says that a complete category need not be cocomplete. A partial order whose elements form a set cannot show this,
+  because it is a complete lattice if it is complete. Our third example is the
+  reversed order on all ordinals of the universe.

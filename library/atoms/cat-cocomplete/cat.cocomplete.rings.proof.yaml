@@ -1,0 +1,70 @@
+id: cat.cocomplete.rings.proof
+kind: proof
+cluster: cat-cocomplete
+status: draft
+body: |-
+  *Idea.* To force equations in a ring, divide by the ideal that the differences generate. A homomorphism factors through the quotient exactly when it respects the equations.
+
+  *Step 1: forcing equations.* Let $A$ be a subset of a ring $S$. The ideal $(A)$ is the intersection of all two-sided ideals that contain $A$. Let $k \colon S \to T$ be a homomorphism. Its kernel is a two-sided ideal, so $k$ is zero on $A$ if and only if $(A) \subseteq \ker k$. By [[ring.forced.descent]] this holds if and only if $k = u \circ \pi$ for a homomorphism $u \colon S/(A) \to T$, where $\pi$ is the projection, and then $u$ is unique.
+
+  *Step 2: coequalisers.* We have $k \circ f = k \circ g$ if and only if $k(f(r) - g(r)) = 0$ for all $r \in R$. By step 1 the coforks are the homomorphisms that factor through $S \to S/I$, and each does so in exactly one way. The projection itself is one of them. This is clause 1.
+
+  *Step 3: the maps $i_j$.* In $P$ the generators of $K$ are zero. This says that $i_j(r) + i_j(s) = i_j(r + s)$, $i_j(r) i_j(s) = i_j(rs)$ and $i_j(1) = 1$. So each $i_j$ is a homomorphism of rings.
+
+  *Step 4: coproducts.* Let $a_j \colon R_j \to T$ be homomorphisms. By [[cat.cocomplete.free-ring]] exactly one homomorphism $h \colon \mathbb{Z}\langle X \rangle \to T$ has $h((j, r)) = a_j(r)$ for all letters. It is zero on the generators of $K$, because the $a_j$ preserve sums, products and $1$. This is the decisive step. By step 1 there is a homomorphism $u \colon P \to T$ with $u \circ \pi = h$, so $u \circ i_j = a_j$. If $u'$ also has $u' \circ i_j = a_j$ for all $j$, then $u' \circ \pi$ agrees with $h$ on the letters. So $u' \circ \pi = h$, and $u' = u$ by step 1. This is clause 2.
+
+  *Step 5: commutative rings.* A quotient of a commutative ring is commutative. So $S/I$ is one of the commutative rings, and the property in clause 1 holds in particular for commutative $T$. In $P'$ all products commute, since $ab - ba$ has become zero. Let $a_j \colon R_j \to T$ be homomorphisms into a commutative ring. Step 4 gives exactly one $u \colon P \to T$ with $u \circ i_j = a_j$. It sends every $ab - ba$ to $u(a) u(b) - u(b) u(a) = 0$. By step 1 it factors through $P'$ in exactly one way. If two homomorphisms $P' \to T$ have the same composites with all the maps $R_j \to P'$, then their composites with $P \to P'$ agree by step 4, and so they are equal by step 1. This is clause 3.
+
+  *Step 6: an example that does not commute.* Let $T$ be the ring of $2 \times 2$ matrices of integers, and let
+  $$a = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \quad b = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}, \qquad ab = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \quad ba = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} .$$
+  Putting $a$ for $x$ defines a homomorphism $\mathbb{Z}[x] \to T$, because the powers of $a$ commute with each other and with integers. In the same way put $b$ for $y$. By clause 2 there is a homomorphism $u \colon P \to T$ with $u(i_1(x)) = a$ and $u(i_2(y)) = b$. Since $ab \ne ba$, the elements $i_1(x)$ and $i_2(y)$ do not commute in $P$. This is clause 4. $\blacksquare$
+
+  *Where commutativity enters.* Only in the choice of the test rings $T$. With fewer test rings, more may be identified.
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.cocomplete.free-ring
+- ring.forced.descent
+proves: cat.cocomplete.rings
+annotations:
+  provenance:
+  - 'Written by Archē for #516.'
+requires:
+- atom: ring.forced.descent
+  capability: apply
+  reason: A homomorphism that is zero on an ideal factors through the quotient.
+- atom: cat.cocomplete.free-ring
+  capability: apply
+  reason: A homomorphism out of the free ring is given on the letters.
+- atom: cat.coequalisers.coequaliser
+  capability: apply
+  reason: Check the property of a coequaliser.
+- atom: cat.families.coproduct
+  capability: apply
+  reason: Check the property of a coproduct.
+relations:
+- relation: same-idea-as
+  target: cat.cocomplete.monoids.proof
+  reason: There a congruence is used, here an ideal.
+steps:
+- id: force
+  output: Homomorphisms that are zero on a set are the homomorphisms out of a quotient.
+- id: coequaliser
+  output: Divide by the differences of the values.
+  after:
+  - force
+- id: injections
+  output: The relations make the maps into P homomorphisms.
+- id: coproduct
+  output: Homomorphisms out of P are families of homomorphisms.
+  after:
+  - force
+  - injections
+- id: commutative
+  output: Dividing by the commutators gives the coproduct among commutative rings.
+  after:
+  - coproduct
+- id: matrices
+  output: Two matrices that do not commute show that P is not commutative.
+  after:
+  - coproduct

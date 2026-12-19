@@ -1,0 +1,36 @@
+id: cat.cocomplete.disjoint-unions
+kind: statement
+cluster: cat-cocomplete
+status: draft
+body: |-
+  **Theorem (coproducts of families of sets and of spaces).** Let $(X_j)_{j \in J}$ be sets, indexed by a set $J$. Their *disjoint union* is the set
+  $$\bigsqcup_{j} X_j = \lbrace (j, x) : j \in J,\ x \in X_j \rbrace, \qquad i_j(x) = (j, x) .$$
+
+  1. The disjoint union with the functions $i_j$ is a coproduct of the family in the category of sets. For functions $a_j \colon X_j \to S$ the mediating function is $u(j, x) = a_j(x)$.
+  2. Let the $X_j$ be topological spaces. Call a subset $U$ of the disjoint union open if $i_j^{-1}(U)$ is open in $X_j$ for every $j$. This is a topology, and the disjoint union with it is a coproduct of the family in the category of spaces and continuous maps.
+
+  So the categories of sets and of spaces have coproducts of all families that are indexed by a set.
+
+  *The first entry is a label.* It keeps the parts apart when the same element lies in several $X_j$. If all $X_j$ are the same set $X$, the disjoint union is $J \times X$. For $J$ empty it is the empty set, which is initial.
+
+  *In clause 2* each part $i_j(X_j)$ is open, and so is every union of parts. A map out of the union is continuous as soon as it is continuous on each part.
+source:
+  path: library/evidence/smith-complete.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #516.'
+requires:
+- atom: cat.families.coproduct
+  capability: read
+  reason: It defines the coproduct of a family.
+- atom: top.limits.continuity
+  capability: read
+  reason: Clause 2 is about topologies and continuous maps.
+relations:
+- relation: generalises
+  target: cat.product-examples.disjoint-union
+  reason: There two sets are joined, here any family.
+- relation: generalises
+  target: top.limits.coproduct
+  reason: There two spaces are joined, here any family.

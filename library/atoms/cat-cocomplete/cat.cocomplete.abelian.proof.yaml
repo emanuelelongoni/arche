@@ -1,0 +1,35 @@
+id: cat.cocomplete.abelian.proof
+kind: proof
+cluster: cat-cocomplete
+status: draft
+body: |-
+  *Step 1: the image.* Since $B$ is abelian, $f(a + a') - g(a + a') = \bigl(f(a) - g(a)\bigr) + \bigl(f(a') - g(a')\bigr)$. So $f - g$ is a homomorphism, and its image $N$ is a subgroup of $B$. Every subgroup of an abelian group is normal. Hence $N$ is the smallest normal subgroup that contains all elements $f(a) - g(a)$.
+
+  *Step 2: among all groups.* In additive notation $f(a) - g(a)$ is $f(a)\, g(a)^{-1}$. So clause 1 of [[cat.coequalisers.groups]] says that $\pi \colon B \to B/N$ is a coequaliser of $f$ and $g$ in the category of groups.
+
+  *Step 3: among abelian groups.* The quotient $B/N$ of an abelian group is abelian. The homomorphisms between abelian groups are the same in both categories. So the property of step 2, which holds for all groups as targets, holds in particular for abelian ones. $\blacksquare$
+
+  *Where commutativity is used.* In step 1 twice: the difference of two homomorphisms is a homomorphism, and its image is normal.
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.coequalisers.groups
+proves: cat.cocomplete.abelian
+annotations:
+  provenance:
+  - 'Written by Archē for #516.'
+requires:
+- atom: cat.coequalisers.groups
+  capability: apply
+  reason: It gives the coequaliser among all groups.
+steps:
+- id: image
+  output: The differences form a subgroup, and it is normal.
+- id: groups
+  output: The quotient is a coequaliser among all groups.
+  after:
+  - image
+- id: abelian
+  output: It is abelian, so it is one among abelian groups.
+  after:
+  - groups

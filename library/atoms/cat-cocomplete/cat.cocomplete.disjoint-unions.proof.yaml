@@ -1,0 +1,42 @@
+id: cat.cocomplete.disjoint-unions.proof
+kind: proof
+cluster: cat-cocomplete
+status: draft
+body: |-
+  *Step 1: sets.* Every element of the disjoint union has the form $(j, x)$ with exactly one $j \in J$ and one $x \in X_j$. So $u(j, x) = a_j(x)$ defines a function to $S$, and $u \circ i_j = a_j$ for every $j$. If $u' \circ i_j = a_j$ for every $j$, then $u'(j, x) = u'(i_j(x)) = a_j(x) = u(j, x)$ for every element. So $u' = u$. This is clause 1.
+
+  *Step 2: a topology.* For every $j$ the inverse images under $i_j$ of the empty set and of the whole set are $\varnothing$ and $X_j$. Taking inverse images commutes with unions and intersections. So the sets that we call open satisfy the conditions on a topology, because the open sets of each $X_j$ do. The functions $i_j$ are continuous by the definition of these sets. The part $i_j(X_j)$ is open, because its inverse image under $i_j$ is $X_j$, and under every other $i_k$ it is empty.
+
+  *Step 3: continuity out of the union.* Let $a_j \colon X_j \to S$ be continuous maps, and let $u$ be the function from step 1. For $W$ open in $S$,
+  $$i_j^{-1}\bigl(u^{-1}(W)\bigr) = (u \circ i_j)^{-1}(W) = a_j^{-1}(W) ,$$
+  and this is open in $X_j$ for every $j$. So $u^{-1}(W)$ is open, and $u$ is continuous. By step 1 no other function has the composites $a_j$ with the $i_j$, so no other continuous map has. This is clause 2. $\blacksquare$
+
+  *What was used.* In step 1, that each element has one label, so that $u$ is well defined, and that every element has a label, so that nothing is left free.
+source:
+  path: library/evidence/smith-complete.md
+references: []
+proves: cat.cocomplete.disjoint-unions
+annotations:
+  provenance:
+  - 'Written by Archē for #516.'
+requires:
+- atom: cat.families.coproduct
+  capability: apply
+  reason: Check the property of a coproduct.
+- atom: top.limits.continuity
+  capability: apply
+  reason: Check a topology and continuity by inverse images.
+relations:
+- relation: generalises
+  target: cat.product-examples.disjoint-union.proof
+  reason: The labels 0 and 1 are replaced by the indices.
+steps:
+- id: sets
+  output: A function on the disjoint union is given part by part, in one way.
+- id: topology
+  output: The open sets form a topology, and the injections are continuous.
+- id: continuous
+  output: The mediating function is continuous, because it is so on each part.
+  after:
+  - sets
+  - topology

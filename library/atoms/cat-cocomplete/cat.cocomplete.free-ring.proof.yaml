@@ -1,0 +1,46 @@
+id: cat.cocomplete.free-ring.proof
+kind: proof
+cluster: cat-cocomplete
+status: draft
+body: |-
+  *Step 1: the product is defined.* A word with $n$ letters can be cut in $n + 1$ places, so the sum is finite. If $(cd)(w) \ne 0$, then $w = w'w''$ with $c(w') \ne 0$ and $d(w'') \ne 0$. There are finitely many such $w'$ and $w''$, so $cd$ is zero at all but finitely many words. From the formula, $(c + c')d = cd + c'd$ and $c(d + d') = cd + cd'$.
+
+  *Step 2: words.* For two words $a$ and $b$ the product of the functions $a$ and $b$ is $1$ at the word $ab$ and $0$ elsewhere. For there is a cut $w = w'w''$ with $w' = a$ and $w'' = b$ only if $w = ab$, and then just one. Every $c$ is the sum of the $c(w)\, w$, and the sum is finite.
+
+  *Step 3: the ring laws.* The functions form an abelian group under addition. The distributive laws are in step 1. The laws $(ab)c = a(bc)$ and $\epsilon a = a = a \epsilon$ hold for words, as they are laws of concatenation. Both sides of each law are additive in every entry, and every element is a sum of words and their negatives. So the laws hold for all elements. This is clause 1.
+
+  *Step 4: at most one homomorphism.* Let $h$ be a homomorphism with $h(x) = \varphi(x)$. Then $h(x_1 \cdots x_n) = \varphi(x_1) \cdots \varphi(x_n)$ and $h(\epsilon) = 1$. Since $h$ respects sums and negatives, $h(c) = \sum_w c(w)\, h(w)$. So $h$ is determined.
+
+  *Step 5: there is one.* Put $h(x_1 \cdots x_n) = \varphi(x_1) \cdots \varphi(x_n)$ for words, $h(\epsilon) = 1$, and $h(c) = \sum_w c(w)\, h(w)$. Then $h$ is additive. For words, $h(ab) = h(a) h(b)$. Both sides of $h(cd) = h(c) h(d)$ are additive in $c$ and in $d$, so this equation holds for all elements. $\blacksquare$
+
+  *Why integers as coefficients.* A ring contains the multiples $n \cdot r$ of each of its elements $r$, for every integer $n$. So a sum of words with integer coefficients has a value in every ring, as soon as the letters have one.
+source:
+  path: library/evidence/smith-complete.md
+references: []
+proves: cat.cocomplete.free-ring
+annotations:
+  provenance:
+  - 'Written by Archē for #516.'
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: apply
+  reason: Concatenation of words is associative, with the empty word as identity.
+steps:
+- id: product
+  output: The product is a finite sum and is additive in each factor.
+- id: words
+  output: Words multiply by concatenation, and they generate.
+  after:
+  - product
+- id: laws
+  output: The ring laws hold for words, and so for all elements.
+  after:
+  - words
+- id: unique
+  output: A homomorphism is determined by the letters.
+  after:
+  - words
+- id: exists
+  output: The formula defines a homomorphism.
+  after:
+  - laws

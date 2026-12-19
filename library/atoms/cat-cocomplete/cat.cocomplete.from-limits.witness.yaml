@@ -1,0 +1,49 @@
+id: cat.cocomplete.from-limits.witness
+kind: witness
+cluster: cat-cocomplete
+status: draft
+body: |-
+  All three examples are partial orders, read as categories. By clause 2 of [[cat.complete.poset]] such a category has all finite limits if it has a greatest element and any two elements have a greatest lower bound.
+
+  *Example 1: no initial object.* Take the integers $n \le 0$ with their usual order. The greatest element is $0$, and the smaller of two numbers is their greatest lower bound. So there are all finite limits. A colimit of the empty diagram is an initial object, that is, a least element ([[cat.ends-examples.preorder]]). There is none, since $n - 1$ is less than $n$.
+
+  *Example 2: a missing coproduct.* Let $P$ consist of elements $0$, $a$, $b$ and $c_0, c_1, c_2, \dots$. Let $0$ be below all others, let $a$ and $b$ be below every $c_n$ and not related to each other, and let $c_0 > c_1 > c_2 > \cdots$.
+
+  - The greatest element is $c_0$. The greatest lower bound of $a$ and $b$ is $0$. Any two other elements are comparable, and the smaller one is their greatest lower bound. So there are all finite limits. There is also an initial object, $0$.
+  - The upper bounds of $a$ and $b$ are the $c_n$. None of them is the least, as $c_{n+1} < c_n$. So $a$ and $b$ have no least upper bound, and therefore no coproduct ([[cat.product-examples.preorder]]).
+
+  *Example 3: all small limits.* Take the ordinal numbers of the universe in which we work, with the reversed order: there is an arrow $\alpha \to \beta$ when $\alpha \ge \beta$. They do not form a set of this universe, and [[cat.order.thin]] allows this. Every set of these ordinals has a least upper bound among them in the usual order. For the empty set this is $0$. In the reversed order it is a greatest lower bound. So the category is complete by clause 3 of [[cat.complete.poset]]. An initial object would be an ordinal $\alpha$ with $\alpha \ge \beta$ for every $\beta$. There is none, since $\alpha + 1 > \alpha$. $\blacksquare$
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.complete.poset
+- cat.ends-examples.preorder
+- cat.order.thin
+- cat.product-examples.preorder
+refutes: cat.cocomplete.from-limits
+annotations:
+  provenance:
+  - 'Written by Archē for #516.'
+requires:
+- atom: cat.complete.poset
+  capability: apply
+  reason: It tests completeness of a partial order.
+- atom: cat.ends-examples.preorder
+  capability: apply
+  reason: An initial object is a least element.
+- atom: cat.product-examples.preorder
+  capability: apply
+  reason: A coproduct is a least upper bound.
+- atom: cat.limits.familiar-dual
+  capability: apply
+  reason: Initial objects and coproducts are colimits of finite diagrams.
+- atom: cat.order.thin
+  capability: apply
+  reason: The elements of a preorder need not form a set.
+steps:
+- id: initial
+  output: The integers up to 0 have finite limits and no initial object.
+- id: coproduct
+  output: A descending chain above two elements has no least member.
+- id: large
+  output: The reversed ordinals have all small limits and no initial object.

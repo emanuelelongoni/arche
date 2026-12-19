@@ -1,0 +1,76 @@
+id: cat.cocomplete.few-colimits.proof-by-duality
+kind: proof
+cluster: cat-cocomplete
+status: draft
+body: |-
+  *Idea.* The theorems on limits hold in every category, so also in $C^{op}$. We translate what they say there into $C$.
+
+  *Step 1: the dictionary.* For an arrow $f \colon A \to B$ of $C$ let $f^\star \colon B \to A$ be the same arrow in $C^{op}$. Then $(g \circ f)^\star = f^\star \circ g^\star$. Let $D^{op}$ be the reversed diagram, with the arrow $D_e^\star \colon D_{t(e)} \to D_{s(e)}$ for each edge $e$.
+
+  | In $C$ | In $C^{op}$ |
+  |---|---|
+  | colimit of $D$ | limit of $D^{op}$ ([[cat.limits.dual]]) |
+  | coproduct of a family | product of the family ([[cat.families.coproduct]]) |
+  | coequaliser of $f$ and $g$ | equaliser of $f^\star$ and $g^\star$ ([[cat.coequalisers.coequaliser]]) |
+  | initial object | terminal object ([[cat.duality.notions]]) |
+
+  *Step 2: the construction.* In $D^{op}$ the edge $e$ starts at the index $t(e)$ and ends at $s(e)$. So its target is $D_{s(e)}$. Hence $S$ with the arrows $\sigma_e^\star$ is a product in $C^{op}$ of the targets of the edges of $D^{op}$, and $T$ with the arrows $i_j^\star$ is a product of its objects. The two equations in clause 1 read
+  $$\sigma_e^\star \circ v^\star = i_{s(e)}^\star, \qquad \sigma_e^\star \circ w^\star = D_e^\star \circ i_{t(e)}^\star$$
+  in $C^{op}$. So $v^\star, w^\star \colon T \to S$ are the two arrows that [[cat.complete.equaliser-of-products]] assigns to $D^{op}$: the first reads off the coordinate at the end of the reversed edge, the second sends the coordinate at its beginning along it. The arrow $q^\star$ is an equaliser of them. By clause 3 of that theorem $L$ with the legs $i_j^\star \circ q^\star = (q \circ i_j)^\star$ is a limit of $D^{op}$. So $L$ with the legs $q \circ i_j$ is a colimit of $D$. This is clause 1.
+
+  *Step 3: finite colimits.* $D$ and $D^{op}$ have the same indices and the same edges, up to direction. Reversing twice gives back $D$, so every diagram in $C^{op}$ is the reverse of one in $C$. Therefore $C$ is finitely cocomplete if and only if $C^{op}$ is finitely complete. By [[cat.complete.finite-limits]] this holds if and only if $C^{op}$ has a terminal object, products of two objects and equalisers. By the dictionary this is the condition in clause 2.
+
+  *Step 4: small colimits.* In the same way $C$ is cocomplete if and only if $C^{op}$ is complete. Apply [[cat.complete.small-limits]] to $C^{op}$ and translate. This is clause 3. $\blacksquare$
+
+  *What makes this a proof.* The theorems on limits assume nothing about the category except the products and equalisers that they name.
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.coequalisers.coequaliser
+- cat.complete.equaliser-of-products
+- cat.complete.finite-limits
+- cat.complete.small-limits
+- cat.duality.notions
+- cat.families.coproduct
+- cat.limits.dual
+proves: cat.cocomplete.few-colimits
+annotations:
+  provenance:
+  - 'Written by Archē for #516.'
+requires:
+- atom: cat.complete.equaliser-of-products
+  capability: apply
+  reason: Use the construction in the opposite category.
+- atom: cat.complete.finite-limits
+  capability: apply
+  reason: Use the criterion in the opposite category.
+- atom: cat.complete.small-limits
+  capability: apply
+  reason: Use the criterion in the opposite category.
+- atom: cat.limits.dual
+  capability: apply
+  reason: Colimits are limits in the opposite category.
+- atom: cat.duality.notions
+  capability: apply
+  reason: Initial objects are terminal in the opposite category.
+- atom: cat.coequalisers.coequaliser
+  capability: apply
+  reason: Coequalisers are equalisers in the opposite category.
+- atom: cat.families.coproduct
+  capability: apply
+  reason: Coproducts are products in the opposite category.
+steps:
+- id: dictionary
+  output: Colimits, coproducts and coequalisers are read in the opposite category.
+- id: construction
+  output: The two arrows become those of the theorem on limits.
+  after:
+  - dictionary
+- id: finite
+  output: The criterion for finite limits is read back.
+  after:
+  - dictionary
+- id: small
+  output: The criterion for small limits is read back.
+  after:
+  - dictionary

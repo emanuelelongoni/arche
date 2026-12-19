@@ -138,10 +138,9 @@ alongside the question-first order in the preview.
   (#514). Theorem 100 with the diagonal construction is
   [drafted](../atoms/cat-pullback-laws/cat.pullback-laws.equalisers.yaml)
   (#513).
-* **S.p214-215** · Definitions 88 and 89 and Theorems 103 and 104 are now
-  [drafted](smith-complete.md) (#514, #515). `M021/S.p214-215/small/products`
-  keeps Definition 90, Theorems 105 and 106, duals and the final preorder
-  example.
+* **S.p214-215** · Definitions 88–90, Theorems 103–106, the duals and the
+  final example of a partial order are now [drafted](smith-complete.md)
+  (#514, #515, #516).
 
 All nine passage surveys remain open under #184. The named residuals
 include their diagrams, omitted arguments, notes, practice, formal work

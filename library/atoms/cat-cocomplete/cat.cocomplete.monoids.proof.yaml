@@ -1,0 +1,65 @@
+id: cat.cocomplete.monoids.proof
+kind: proof
+cluster: cat-cocomplete
+status: draft
+body: |-
+  *Idea.* A homomorphism $k$ defines a congruence, the relation $k(a) = k(b)$. If it contains the pairs of $R$, it contains the smallest congruence that does.
+
+  *Step 1: the quotient and the smallest congruence.* If $\sim$ is a congruence, the product $[a][b] = [ab]$ does not depend on the representatives. The laws of a monoid pass from $M$ to the classes. Any intersection of congruences on $M$ is again a congruence. There is at least one congruence that contains $R$, the relation that holds between any two elements. So the intersection of all congruences that contain $R$ is the smallest one.
+
+  *Step 2: factoring.* Let $k \colon M \to N$ be a homomorphism with $k(a) = k(b)$ for all $(a, b) \in R$. The relation "$k(a) = k(b)$" is an equivalence relation. It is a congruence, because $k(a) = k(a')$ and $k(b) = k(b')$ give $k(ab) = k(a) k(b) = k(a') k(b') = k(a'b')$. It contains $R$, so it contains $\approx$. This is the decisive step. Hence $u([a]) = k(a)$ is well defined. It satisfies $u([a][b]) = k(ab) = u([a]) u([b])$ and $u([1]) = k(1) = 1$, and $u \circ \pi = k$. No other $u$ is possible, since every class has the form $\pi(a)$. Conversely, if $k = u \circ \pi$ and $(a, b) \in R$, then $\pi(a) = \pi(b)$, so $k(a) = k(b)$. This is clause 1.
+
+  *Step 3: coequalisers.* A homomorphism $k \colon M \to N$ is a cofork on $f$ and $g$ if and only if $k(f(x)) = k(g(x))$ for all $x \in L$, that is, if $k$ respects $R$. Clause 1 says that $\pi$ is a cofork, as $\pi = 1 \circ \pi$, and that every cofork factors through it in exactly one way. This is clause 2.
+
+  *Step 4: homomorphisms out of words.* Let $a \colon A \to N$ be any function into a monoid. The function $h$ on words with $h(x_1 x_2 \cdots x_n) = a(x_1) a(x_2) \cdots a(x_n)$ and $h(\epsilon) = 1$ is a homomorphism $A^\ast \to N$. It is the only one with $h(x) = a(x)$ for every letter $x$, since every word is a product of letters.
+
+  *Step 5: the maps $i_j$ are homomorphisms.* The pairs in $R$ say $[(j, m)][(j, n)] = [(j, mn)]$ and $[(j, 1)] = [\epsilon]$.
+
+  *Step 6: coproducts.* Let $a_j \colon M_j \to N$ be homomorphisms. By step 4 there is exactly one homomorphism $h \colon A^\ast \to N$ with $h((j, m)) = a_j(m)$ for all letters. It respects $R$, because $a_j(m) a_j(n) = a_j(mn)$ and $a_j(1) = 1$. By clause 1 there is a homomorphism $u \colon A^\ast/{\approx} \to N$ with $u \circ \pi = h$. So $u(i_j(m)) = h((j, m)) = a_j(m)$. If $u'$ also satisfies $u' \circ i_j = a_j$ for all $j$, then $u' \circ \pi$ and $h$ agree on letters, so they are equal, and $u' = u$ by clause 1. This is clause 3. $\blacksquare$
+
+  *The example.* Call $a$ and $b$ related if $a = b$, or if both are at least $2$ and $a - b$ is a multiple of $3$. This is a congruence on $(\mathbb{N}, +, 0)$. It contains every pair $(2n, 5n)$. Any congruence with $2 \approx 5$ has $2 + k \approx 5 + k$, so it contains this relation. So this relation is $\approx$. The class of $1$ has no inverse, because $1 + b$ is never $0$ and $\lbrace 0 \rbrace$ is the class of $0$.
+source:
+  path: library/evidence/smith-complete.md
+references: []
+proves: cat.cocomplete.monoids
+annotations:
+  provenance:
+  - 'Written by Archē for #516.'
+requires:
+- atom: cat.coequalisers.coequaliser
+  capability: apply
+  reason: Check the property of a coequaliser.
+- atom: cat.families.coproduct
+  capability: apply
+  reason: Check the property of a coproduct.
+- atom: grp.free.words-over-an-alphabet
+  capability: apply
+  reason: Every word is a product of letters.
+relations:
+- relation: same-idea-as
+  target: cat.coequalisers.groups.proof
+  reason: There the kernel of a homomorphism contains a normal closure. For monoids a congruence takes the place
+    of the kernel.
+steps:
+- id: smallest
+  output: There is a smallest congruence that contains given pairs.
+- id: factor
+  output: Homomorphisms that respect the pairs are the homomorphisms out of the quotient.
+  after:
+  - smallest
+- id: coequaliser
+  output: Divide by the pairs of values.
+  after:
+  - factor
+- id: words
+  output: A homomorphism out of words is given freely on the letters.
+- id: injections
+  output: The relations make the injections homomorphisms.
+  after:
+  - smallest
+- id: coproduct
+  output: Divide the words by the relations of the given monoids.
+  after:
+  - factor
+  - words
+  - injections

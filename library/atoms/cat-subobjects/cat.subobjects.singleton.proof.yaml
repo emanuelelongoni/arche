@@ -50,3 +50,12 @@ steps:
   output: A set of all subobjects would give a set of all singletons.
   after:
   - many
+lean:
+  path: lean/Arche/Lessons/Category/Subobjects.lean
+  declaration: Arche.Lessons.Category.Subobjects.oneElement
+  scope: The first clause is part 1 for one-element types of any universe, with twoClasses for step 1 and sources for
+    step 2, and it adds that subobjects with nonempty sources are equivalent. The second clause is part 2 for
+    Mathlib's model ZFSet of set theory, where functions are graphs, with pointSubobject and pointsEquivalent
+    for step 3 and singletonReached and noSetOfSubobjects for step 4. It uses the cited theorem on singletons.
+    The remark on size is noSetInUniverse, which uses of a universe only that it is closed under pairs, unions
+    and subsets of its elements.

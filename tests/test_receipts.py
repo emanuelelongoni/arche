@@ -77,7 +77,7 @@ def test_prerequisites_are_available_at_the_consumer():
     for item in ("set", "set.proof"):
         assert "cat.receipts.sub" in needs(item)
         assert "cat.cues.equivalent" in needs(item)
-    assert atom("image")["lean"]["declaration"] == "Arche.Receipts.classicalOrder"
+    assert atom("image.proof")["lean"]["declaration"] == "Arche.Lessons.Category.Subobjects.subsets"
     assert needs("image")["cat.receipts.sub"] == "read"
     assert needs("set")["cat.receipts.image"] == "read"
     assert needs("set.proof")["cat.receipts.image"] == "apply"

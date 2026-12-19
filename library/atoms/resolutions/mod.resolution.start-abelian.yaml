@@ -1,0 +1,52 @@
+id: mod.resolution.start-abelian
+kind: statement
+cluster: resolutions
+status: draft
+body: |-
+  **The lift in degree zero, in an abelian category.** Let $\mathcal C$ be an abelian category. We use three parts of this: $\mathcal C$ is an additive category ([[cat.biproduct.additive]]), every morphism has a kernel, and every morphism has a cokernel.
+
+  *Kernels, cokernels, projective objects.* A *kernel* of $f \colon X \to Y$ is a morphism $k \colon K \to X$ with $f k = 0$ such that every $t \colon T \to X$ with $f t = 0$ has the form $t = k t'$ for exactly one $t' \colon T \to K$. A *cokernel* of $f$ is a morphism $p \colon Y \to Q$ with $p f = 0$ such that every $t \colon Y \to T$ with $t f = 0$ has the form $t = t' p$ for exactly one $t' \colon Q \to T$. An object $P$ is *projective* if for every epic $e \colon X \to Y$ and every $f \colon P \to Y$ there is a morphism $\hat f \colon P \to X$ with $e \hat f = f$.
+
+  *The data.* Let
+  $$P^{-1} \xrightarrow{\,d_P^{-1}\,} P^0 \xrightarrow{\,d_P^{0}\,} P^1, \qquad M^{-1} \xrightarrow{\,d_M^{-1}\,} M^0 \xrightarrow{\,d_M^{0}\,} M^1$$
+  be morphisms of $\mathcal C$ with $d_P^0 d_P^{-1} = 0$ and $d_M^0 d_M^{-1} = 0$. Let $k_M \colon Z(M) \to M^0$ be a kernel of $d_M^0$. There is exactly one $b_M \colon M^{-1} \to Z(M)$ with $k_M b_M = d_M^{-1}$. Let $p_M \colon Z(M) \to H^0(M)$ be a cokernel of $b_M$. Choose $k_P$, $b_P$ and $p_P \colon Z(P) \to H^0(P)$ for the other row in the same way.
+
+  Suppose that $P^0$ is projective and that $P^1$ is a zero object. Then $d_P^0 = 0$, so there is exactly one $s \colon P^0 \to Z(P)$ with $k_P s = 1$. Put
+  $$\pi = p_P\, s \colon P^0 \to H^0(P) .$$
+  Let $\theta \colon H^0(M) \to A$ be an isomorphism. The **augmentation** is $\mu = \theta\, p_M \colon Z(M) \to A$.
+
+  *Conclusion.* For every morphism $\varphi \colon H^0(P) \to A$ there is a morphism $\alpha^0 \colon P^0 \to Z(M)$ for which the square
+  $$\begin{array}{ccc}
+  P^0 & \xrightarrow{\ \ \pi\ \ } & H^0(P) \\
+  {\scriptstyle \alpha^0}\big\downarrow & & \big\downarrow{\scriptstyle \varphi} \\
+  Z(M) & \xrightarrow{\ \ \mu\ \ } & A
+  \end{array}$$
+  commutes, that is, $\mu\, \alpha^0 = \varphi\, \pi$. The morphism $k_M \alpha^0 \colon P^0 \to M^0$ satisfies $d_M^0 k_M \alpha^0 = 0$. So it also commutes with the differentials leaving degree $0$, with the zero morphism $P^1 \to M^1$ in degree $1$.
+
+  *Extreme cases.* If $P^0$ is a zero object, the zero morphism is the only such $\alpha^0$. If $A$ is a zero object, every morphism $P^0 \to Z(M)$ is one.
+
+  *What is not claimed.* Nothing is said about the lifts in negative degrees, or about homotopies between two morphisms of complexes.
+source:
+  path: library/sources/A.p650-653.lemma-6-3.json
+  part: start-abelian
+references:
+- A.p650-653.lemma-6-3
+- A.p650-653.lemma-6-3.existence
+- A.p642-645.projective
+- A.p614-617.resolution
+- A.xIX.3.1
+requires:
+- atom: cat.biproduct.additive
+  capability: read
+  reason: It defines an additive category, its zero morphisms and zero objects.
+- atom: cat.products.arrows
+  capability: read
+  reason: Objects, composition, identities and isomorphisms are those of a category.
+- atom: cat.cancel.epi
+  capability: read
+  reason: A projective object lifts along epic morphisms.
+relations:
+- relation: generalises
+  target: mod.resolution.start
+  reason: The modules over a ring form an abelian category. There Z(M) is the module of cycles, H⁰(M) is its quotient by the
+    boundaries, and the epic morphisms are the linear maps that are onto.

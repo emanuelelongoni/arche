@@ -136,7 +136,8 @@ used. No whole passage or numbered exercise is discharged.
    of projectives and injectives, resolutions and derived categories
    in the full passage surveys.
    The degree-zero lift in Lemma IX.6.3 is now
-   [written for modules](../atoms/resolutions/mod.resolution.start.yaml),
+   [written for modules](../atoms/resolutions/mod.resolution.start.yaml)
+   and [in an abelian category](../atoms/resolutions/mod.resolution.start-abelian.yaml),
    with its own [passage record](../sources/A.p650-653.lemma-6-3.json).
    The lifts in negative degrees and the uniqueness up to homotopy
    stay open.

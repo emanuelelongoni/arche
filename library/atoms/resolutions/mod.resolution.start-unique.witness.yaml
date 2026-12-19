@@ -14,7 +14,9 @@ body: |-
 
   *Step 3: they differ.* $\alpha(1) = 1$ and $\beta(1) = -1$. So there are two lifts of the same $\varphi$, and the claim is false. $\blacksquare$
 
-  *A resolution by free modules.* The map $k \mapsto 2k$ is injective. So the homology of $M$ in degree $-1$ is zero, and $M$, continued by zero modules, is the free resolution of $\mathbb Z / 2 \mathbb Z$ from [[mod.tor.row]] with $m = 2$.
+  *A resolution by free modules.* Let $r \colon \mathbb Z \to \mathbb Z / 2\mathbb Z$ be reduction modulo $2$. By [[mod.tor.row]] with $m = 2$, the map $d_M^{-1}$ is injective, its image is $\ker r$, and $r$ is onto. Every element of $M^0$ is a cycle, and the boundaries are the kernel of $r$. So $r$ induces a linear isomorphism
+  $$\rho \colon H^0(M) \to \mathbb Z / 2\mathbb Z, \qquad \rho([x]) = r(x) .$$
+  It carries the projection of cycles onto classes to reduction modulo $2$. This is the identification used in $A = H^0(M) = \mathbb Z / 2\mathbb Z$ above. The homology of $M$ in degree $-1$ is zero, because $d_M^{-1}$ is injective. So $M$, continued by zero modules, is the free resolution of $\mathbb Z / 2\mathbb Z$ in [[mod.tor.row]].
 
   *Uniqueness up to homotopy is not touched.* Let $h \colon P^0 \to M^{-1}$ be $h(x) = x$. Step 2 says $\alpha - \beta = d_M^{-1} \circ h$. So the two lifts differ by a map of the kind a homotopy allows.
 source:
@@ -41,7 +43,8 @@ requires:
   reason: Linear maps over ℤ are used on elements, and k ↦ kn is linear by the module laws.
 - atom: mod.tor.row
   capability: apply
-  reason: The closing remark recognises M as the free resolution of the residues modulo 2.
+  reason: For m = 2 it says that doubling is injective, that its image is the kernel of reduction, and that reduction is
+    onto. The remark on free modules builds ρ from this.
 steps:
 - id: hypotheses
   output: The two rows, θ and φ satisfy the hypotheses, and ℤ is projective.

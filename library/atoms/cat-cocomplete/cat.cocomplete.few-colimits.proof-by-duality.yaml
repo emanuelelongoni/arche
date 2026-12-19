@@ -74,3 +74,13 @@ steps:
   output: The criterion for small limits is read back.
   after:
   - dictionary
+lean:
+  path: lean/Arche/Lessons/Category/Cocomplete.lean
+  declaration: Arche.Lessons.Category.Cocomplete.fewColimits
+  scope: >-
+    Clauses 1 to 3 in any category. The two arrows of clause 1 exist and are unique. Clause 3 is
+    proved for shapes in the universe s of small sets, and a last clause extends the colimits to
+    shapes in any universes whose indices and edges are small for s. Step 1 is colimit_iff of
+    LimitCones.lean with three dictionaries, step 2 is colimitOfCoequaliser, which applies
+    limitOfEqualiser to the reversed diagram, and steps 3 and 4 apply finiteLimits and
+    smallLimits to the opposite category.

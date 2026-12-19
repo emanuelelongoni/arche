@@ -37,11 +37,13 @@ Where we differ from the book:
 * PDF 211, stage (iii) of the sketch, writes p with the index of the arrow
   where the index of the target of the arrow is meant. Theorem 99* on the same
   page has the right indices.
-* PDF 209 says that the proof of Theorem 98 works equally well if it starts
-  from the product of all three objects of the corner. With the two arrows of
-  that proof it does not. The third coordinate stays free, and the
-  equaliser can be too large. It has to be equated with the common value as
-  well, as in Theorem 99*.
+* PDF 209 remarks, after the proof of Theorem 98, that the argument works
+  equally well from the product of all three objects of the corner, with the
+  third object carried along. The remark names no other arrows and no further
+  condition. With the two arrows of that proof it fails at the step of
+  uniqueness: the third coordinate stays free, and the equaliser can be too
+  large. The remark is true if the third coordinate is equated with the common
+  value as well, as in Theorem 99\*.
 
 ## Which categories are complete
 
@@ -97,7 +99,7 @@ Where we differ from the book:
 * The book states Theorem 105 as the dual of earlier results. We write out the
   dual construction. The products of the targets become coproducts of the
   sources.
-* The book states Theorem 106 without a proof. We prove it. For monoids and
+* The book states Theorem 106 without a proof. We prove it. For monoids, groups and
   rings we build coproducts from words and divide by the relations of the given
   structures.
 * The book does not say whether its rings are commutative. We treat both cases,
@@ -108,3 +110,36 @@ Where we differ from the book:
 * The book also says that a complete category need not be cocomplete. A partial order whose elements form a set cannot show this,
   because it is a complete lattice if it is complete. Our third example is the
   reversed order on all ordinals of the universe.
+
+## Lean certificates
+
+Every proof and every witness above has a `lean:` block with its declaration and
+scope. Some statements and definitions have a block for their examples or
+remarks. Two remarks have no certificate: the one on
+families with at most countably many members in
+[small limits](../atoms/cat-complete/cat.complete.small-limits.yaml), and the one on
+reduced words in the proof that
+[groups are cocomplete](../atoms/cat-cocomplete/cat.cocomplete.standard.proof.yaml).
+
+The diagrams, limits and colimits are those of `Universal.lean`. Mathlib's limits
+and colimits, generated congruences, free products, free algebras and ring
+quotients by relations are not used.
+
+The coproduct of groups is built, in the prose and in Lean, as the coproduct of
+the groups as monoids. Every class of words has an inverse, so it is a group. It
+is the free product, described by classes of words and not by reduced words. The
+theorem on reduced words is named as another view and is not used.
+
+Where a product or a coproduct is stated in a category of all structures of one
+universe, the index set is taken from the same universe. The theorems on the six
+categories then cover every index set that is in bijection with one of it.
+
+The facts on ordinals in the third example of the
+[witness](../atoms/cat-cocomplete/cat.cocomplete.from-limits.witness.yaml) are quoted there, from the Stacks project.
+In Lean they are theorems of Mathlib.
+
+| Ticket | Files |
+|---|---|
+| #514 | [FiniteLimits.lean](../../lean/Arche/Lessons/Category/FiniteLimits.lean) |
+| #515 | [CompleteCategories.lean](../../lean/Arche/Lessons/Category/CompleteCategories.lean) |
+| #516 | [Cocomplete.lean](../../lean/Arche/Lessons/Category/Cocomplete.lean), [MonoidColimits.lean](../../lean/Arche/Lessons/Category/MonoidColimits.lean), [FreeRings.lean](../../lean/Arche/Lessons/Category/FreeRings.lean), [CocompleteCategories.lean](../../lean/Arche/Lessons/Category/CocompleteCategories.lean) |

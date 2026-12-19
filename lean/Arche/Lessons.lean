@@ -75,6 +75,7 @@ import Arche.Lessons.Foundations.OrderOfElement
 import Arche.Lessons.Foundations.OrderOfPower
 import Arche.Lessons.Foundations.RationalGenerators
 import Arche.Lessons.Foundations.SubgroupLattice
+import Arche.Lessons.Foundations.SubgroupMeets
 import Arche.Lessons.Foundations.Subgroups
 import Arche.Lessons.Foundations.SubgroupsOfCyclic
 import Arche.Lessons.Free.Mirror
@@ -114,6 +115,7 @@ import Arche.Lessons.Linear.Tensor
 import Arche.Lessons.Modules.DualSum
 import Arche.Lessons.Modules.FreeCoordinates
 import Arche.Lessons.Modules.KernelFactor
+import Arche.Lessons.Modules.TensorHom
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Order.Partitions
 import Arche.Lessons.Permutations.AlternatingSimple

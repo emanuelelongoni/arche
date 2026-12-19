@@ -1,0 +1,35 @@
+id: mod.tensor.curry
+kind: statement
+cluster: tensor-hom
+status: draft
+body: |-
+  Let $R$ and $S$ be rings with $1$. Let $M$ be a right $R$-module, $N$ an $(R, S)$-bimodule and $P$ a right $S$-module. Write $\operatorname{Hom}_S(N, P)$ for the $S$-linear maps $N \to P$. Linear maps between two fixed modules form an abelian group under pointwise addition, and both $\operatorname{Hom}$ groups below are read in this way.
+
+  1. $\operatorname{Hom}_S(N, P)$ is a right $R$-module under
+  $$(\alpha r)(n) = \alpha(rn) .$$
+  2. $\operatorname{Bal}_{R,S}(M \times N, P)$ is an abelian group under pointwise addition. The maps
+  $$\Lambda \colon \operatorname{Bal}_{R,S}(M \times N, P) \to \operatorname{Hom}_R\bigl(M, \operatorname{Hom}_S(N, P)\bigr), \qquad \Lambda(\varphi)(m)(n) = \varphi(m, n),$$
+  $$\Upsilon \colon \operatorname{Hom}_R\bigl(M, \operatorname{Hom}_S(N, P)\bigr) \to \operatorname{Bal}_{R,S}(M \times N, P), \qquad \Upsilon(\psi)(m, n) = \psi(m)(n),$$
+  are well defined and additive, and $\Upsilon \circ \Lambda$ and $\Lambda \circ \Upsilon$ are the identity maps. So $\Lambda$ is an isomorphism of abelian groups with inverse $\Upsilon$.
+
+  *Degenerate case.* If one of $M$, $N$, $P$ is the zero module, both groups are zero.
+source:
+  path: library/sources/A.p539-542.tensor-hom.json
+  part: curry
+references:
+- A.p527-530.bilinear-as-hom
+- A.p539-542.hom-action
+- A.p539-542.lemma-3-5.proof
+- A.p539-542.footnote-13
+requires:
+- atom: mod.tensor.balanced
+  capability: read
+  reason: It fixes the sides on which the scalars act and the four rules for a map in Bal.
+- atom: mod.balance.linear
+  capability: read
+  reason: Both Hom groups consist of linear maps, with the scalars on the right.
+relations:
+- relation: same-idea-as
+  target: cat.exponentials.trips
+  reason: The formulas are those of currying for functions of two variables. Here one also checks that they match
+    the balanced, S-linear maps with the linear maps into Hom.

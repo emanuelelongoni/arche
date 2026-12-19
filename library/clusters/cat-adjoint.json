@@ -1,20 +1,30 @@
 {
   "id": "cat.adjoint",
-  "scope": "Adjunctions between arbitrary categories, given by a bijection of hom-sets natural in both variables. At present the definition and the unit with its naturality square. The counit, the triangle identities and the definition by unit and counit are not covered. The case of two poset categories is in cat-polarity.",
+  "scope": "Adjunctions between arbitrary categories. The definition by a bijection of hom-sets natural in both variables, the definition by unit and counit with the triangle identities, the naturality of the unit, and the equivalence of the two definitions for fixed functors. Uniqueness of adjoints, limits and particular adjunctions are not covered. The case of two poset categories is in cat-polarity.",
   "anchors": [
     {
       "id": "cat.adjoint.hom",
       "gist": "bijections D(FA, B) → C(A, GB) natural in A and in B, with each condition written as an equation between arrows of C"
     },
     {
+      "id": "cat.adjoint.unit-counit",
+      "gist": "natural transformations from 1 to GF and from FG to 1 with the two triangle identities"
+    },
+    {
       "id": "cat.adjoint.unit",
       "gist": "the images of the identities of FA form a natural transformation from the identity functor of C to GF"
+    },
+    {
+      "id": "x.cat.adjoint.two-definitions",
+      "gist": "natural families of hom-set bijections and unit and counit pairs determine each other, and the two passages are inverse"
     }
   ],
   "inventory": {
-    "definition": 1,
+    "definition": 2,
     "statement": 1,
-    "proof": 1
+    "proof": 1,
+    "problem": 1,
+    "solution": 1
   },
   "blueprint": "library/sources/S.p416-419.triangles.json"
 }

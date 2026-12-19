@@ -1,0 +1,29 @@
+id: ring.reduction.false-eisenstein-full-degree
+kind: refuted-claim
+cluster: ring-reduction
+status: draft
+body: |-
+  Let $R$ be a commutative ring, let $P$ be a prime ideal of $R$, and let $f = a_0 + a_1 x + \cdots + a_n x^n$ in $R[x]$ with $a_n \notin P$ and $a_i \in P$ for $i < n$. Suppose that $f = gh$, where
+  $$g = b_0 + \cdots + b_d x^d, \qquad h = c_0 + \cdots + c_e x^e$$
+  have degrees $d < n$ and $e < n$. Then modulo $P$ each factor is equal to its own leading term, that is, $\bar g = \bar b_d x^d$ and $\bar h = \bar c_e x^e$ in $(R/P)[x]$.
+
+  This is the step of the printed proof of [[ring.reduction.eisenstein]] that fixes the two factors, with the hypotheses the text has used when it takes that step. The condition $a_0 \notin P^2$ comes in only afterwards.
+source:
+  path: library/sources/A.p310-313.eisenstein.json
+  part: full-degree
+references:
+- A.p310-313.eisenstein.monomials
+- ring.reduction.eisenstein
+requires:
+- atom: ring.spec.prime
+  capability: read
+  reason: Read the conditions on the coefficients and the quotient by a prime ideal.
+- atom: ring.forced.classeslaw
+  capability: read
+  reason: Read the bar as passage to classes in R/P.
+- atom: ring.content.maps
+  capability: read
+  reason: Reduce a polynomial coefficient by coefficient.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read the degree and the leading term of a nonzero polynomial.

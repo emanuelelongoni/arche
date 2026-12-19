@@ -89,9 +89,9 @@ def errors(book, known, maps):
     covered_maps = set()
     for path, record in chapters(book):
         name = path.stem
-        fault = next(schema.iter_errors(record), None)
-        if fault:
-            yield f"{name}: {fault.json_path}: {fault.message[:200]}"
+        shape = list(schema.iter_errors(record))
+        if shape:
+            yield from (f"{name}: {fault.json_path}: {fault.message[:200]}" for fault in shape)
             continue
         key = record["chapter"]
         if path.stem != f"chapter-{key}" or record["edition"] != code or key not in edition["chapters"]:
@@ -104,7 +104,8 @@ def errors(book, known, maps):
                 yield f"{unit}: entered twice"
             seen.add(unit)
             ids.add(unit)
-            if not unit.startswith(f"{code}.{KINDS[entry['kind']]}{key}."):
+            letters = KINDS[entry["kind"]] + ("n" if entry["kind"] == "example" else "")
+            if not unit.startswith(tuple(f"{code}.{letter}{key}." for letter in letters)):
                 yield f"{unit}: the name does not fit chapter {key} and kind {entry['kind']}"
             if not first <= entry["pdf"][0] <= entry["pdf"][1] <= last:
                 yield f"{unit}: page outside chapter {key}"
@@ -242,7 +243,8 @@ def page(edition, record, known, proofs):
                 remarks.append(f"Gap: {e['gap']}")
             if "print" in e:
                 fixed = ", ".join(atom_link(a, known) for a in e["print"].get("corrected", []))
-                remarks.append(f"In print ({e['print']['fault']}): {e['print']['note']}" + (f" Corrected in {fixed}." if fixed else ""))
+                where = {"proof": ", in the proof", "answer": ", in the answer"}.get(e["print"].get("where"), "")
+                remarks.append(f"In print ({e['print']['fault']}{where}): {e['print']['note']}" + (f" Corrected in {fixed}." if fixed else ""))
             if "record" in e:
                 remarks.append(f"Source map: [{e['record']}](../../sources/{e['record']}.json).")
             remarks.append(e.get("note", ""))
@@ -273,7 +275,7 @@ def totals(book, known, proofs):
 
 
 def overview(edition, counts):
-    head = ("| Chapter | Entries | Exact | Stronger | Partial | Missing | Exercise parts held as problems "
+    head = ("| Chapter | Entries | Exact | Stronger | Partial | Missing | Exercise parts with a problem atom "
             "| Printed proofs held by the same route | Printed answers held by the same route | Entries with a Lean certificate | Faults in print |")
     lines = [head, "|" + "---|" * 11]
     def row(name, c):

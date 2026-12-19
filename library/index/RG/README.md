@@ -9,6 +9,24 @@ python3 tools/source.py grp.cosets.product-fibres   # an atom: see book_index in
 ```
 
 <!-- table -->
+| Chapter | Entries | Exact | Stronger | Partial | Missing | Exercise parts with a problem atom | Printed proofs held by the same route | Printed answers held by the same route | Entries with a Lean certificate | Faults in print |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1. Introduction | not indexed yet | | | | | | | | | |
+| 2. Groups | not indexed yet | | | | | | | | | |
+| 3. Symmetric Groups and Free Groups | not indexed yet | | | | | | | | | |
+| 4. Entr'acte: Applications of Groups in Mathematics | not indexed yet | | | | | | | | | |
+| [5. Subgroups and External Direct Products](chapter-5.md) | 100 | 99 | 0 | 1 | 0 | 33 of 43 | 25 of 25 | 18 of 20 | 6 of 100 | 9 |
+| 6. Finitely-Generated Groups; Group Templates | not indexed yet | | | | | | | | | |
+| 7. Special Families of Groups | not indexed yet | | | | | | | | | |
+| 8. Cosets, Index and Normal Subgroups | not indexed yet | | | | | | | | | |
+| 9. Direct Products, Cauchy's Theorem and Finite Abelian Groups | not indexed yet | | | | | | | | | |
+| 10. The Isomorphism Theorems | not indexed yet | | | | | | | | | |
+| 11. Symmetric Groups | not indexed yet | | | | | | | | | |
+| 12. Group Actions | not indexed yet | | | | | | | | | |
+| 13. Sylow Theory | not indexed yet | | | | | | | | | |
+| Appendix A. Background | not indexed yet | | | | | | | | | |
+| Appendix B. Partially Ordered Sets and Lattices | not indexed yet | | | | | | | | | |
+| **Indexed so far** | 100 | 99 | 0 | 1 | 0 | 33 of 43 | 25 of 25 | 18 of 20 | 6 of 100 | 9 |
 <!-- /table -->
 
 Each column counts entries, and the figures after "of" say what they are out of. A theorem with several clauses, or an exercise with several parts, can have several entries. None of these figures counts an independent review or the owner's acceptance.
@@ -26,10 +44,10 @@ An entry says that an atom and a place in the book carry **the same mathematics*
 
 Rules that settle the recurring doubts:
 
-1. **An explicit clause counts as exact.** A specialisation that the reader still has to make, such as dropping finiteness or putting a particular group into a general theorem, counts as stronger.
-2. **The status describes the mathematics the book intends.** If the printed claim is false, fails in an edge case such as a trivial factor, assumes something impossible, has a step missing or is misprinted, the entry says so under "In print" and names the atoms that correct it. The status then says whether we hold the corrected mathematics.
+1. **An explicit clause counts as exact**, and so does one direction of an explicit equivalence. A specialisation that the reader still has to make, such as dropping finiteness or putting a particular group into a general theorem, counts as stronger.
+2. **The status describes the mathematics the book intends.** If the printed claim is false, fails in an edge case such as a trivial factor, assumes something impossible, has a step missing or is misprinted, the entry says so under "In print" and names the atoms that correct it. The status then says whether we hold the corrected mathematics. A fault in the proof or the printed answer is marked as such and does not touch the claim.
 3. **A proof has its own line.** "Same route" means the same decisive idea in the same order of argument, not the same words. A unit can be exact while its printed proof is not held.
-4. **An exercise is held as a problem only if a problem atom sets it.** The table counts this separately, because a proved statement gives the mathematics without giving the task. Order-the-lines and fill-the-step problems are marked as such.
+4. **An exercise is held as a problem only if a problem atom sets it.** The table counts this separately, because a proved statement gives the mathematics without giving the task. The count includes order-the-lines, fill-the-step and similar problems, whose form is shown beside the link.
 5. **Several atoms may carry one unit.** The closest match comes first. Duplicates in other clusters follow it.
 6. **A definition is exact when an atom defines the same notion.** Synonyms are fine. A different convention goes in a note.
 
@@ -41,7 +59,7 @@ Rules that settle the recurring doubts:
 | `RG.t5.1.meet` | one clause of Theorem 5.1 |
 | `RG.e5.2` | Example 5.2 |
 | `RG.x5.11.a` | Exercise 11(a) of Chapter 5, as in the [source maps](../../sources/README.md) |
-| `RG.n5.generated-subgroup` | an unnumbered definition or argument of Chapter 5, with a name of our own |
+| `RG.n5.generated-subgroup` | an unnumbered definition, example or argument of Chapter 5, with a name of our own |
 
 Pages are physical PDF pages. Printed page numbers are 13 lower in Chapter 2 and 8 lower in the appendices. The label "Example 2.2" is printed twice, on PDF 33 and 67. The second is indexed as `RG.e3.2`, its place in Chapter 3.
 

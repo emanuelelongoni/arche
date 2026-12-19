@@ -84,6 +84,7 @@
           "required": ["fault", "note"],
           "additionalProperties": false,
           "properties": {
+            "where": {"description": "Where the fault is, the claim unless stated.", "enum": ["claim", "proof", "answer"]},
             "fault": {"enum": ["false", "edge-case", "vacuous", "incomplete", "misprint"]},
             "note": {"$ref": "#/$defs/text"},
             "corrected": {"description": "Atoms that refute or correct it.", "$ref": "#/$defs/atoms"}

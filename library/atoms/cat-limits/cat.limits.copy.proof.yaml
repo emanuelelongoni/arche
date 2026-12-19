@@ -7,7 +7,7 @@ body: |-
 
   *Step 1: an isomorphism gives a limit.* Let $o$ be an isomorphism, and let $(V, c_j)$ be any cone over $D$. Let $u \colon V \to L$ be its mediating arrow, the only one with $\lambda_j \circ u = c_j$ for every $j$. For an arrow $v \colon V \to L'$ we have $\lambda'_j \circ v = \lambda_j \circ (o \circ v)$. So
   $$\lambda'_j \circ v = c_j \text{ for every } j \iff \lambda_j \circ (o \circ v) = c_j \text{ for every } j \iff o \circ v = u \iff v = o^{-1} \circ u .$$
-  The second equivalence is the uniqueness of $u$, and the third uses that $o$ is an isomorphism. So $(V, c_j)$ factors through $(L', \lambda'_j)$ by exactly one arrow, namely $o^{-1} \circ u$.
+  The second equivalence holds because $u$ has these composites and no other arrow has them, and the third uses that $o$ is an isomorphism. So $(V, c_j)$ factors through $(L', \lambda'_j)$ by exactly one arrow, namely $o^{-1} \circ u$.
 
   *Step 2: a limit gives an isomorphism.* Let $(L', \lambda'_j)$ be a limit too. By [[cat.limits.unique]] only one arrow $v \colon L' \to L$ satisfies $\lambda_j \circ v = \lambda'_j$ for every $j$, and it is an isomorphism. The arrow $o$ satisfies these equations. So $o$ is this isomorphism.
 
@@ -43,3 +43,11 @@ steps:
   after:
   - copy
   - converse
+lean:
+  path: lean/Arche/Lessons/Category/LimitCones.lean
+  declaration: Arche.Lessons.Category.LimitCones.copy
+  scope: >-
+    Both directions, and the description of all limits. For a diagram of any shape, the empty one
+    included, with indices, edges, objects and arrows in independent universes. The three
+    equivalences of step 1 are copyFactor and copyOfIso. Step 2 is the local isoOfCopy, which uses
+    the uniqueness theorem.

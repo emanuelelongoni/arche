@@ -26,6 +26,9 @@ annotations:
   provenance:
   - 'Written by Archē for #510.'
 requires:
+- atom: cat.families.sets
+  capability: apply
+  reason: In sets, the set of families is a product, so its elements can be counted.
 - atom: cat.limits.cone
   capability: apply
   reason: Combine the equations for consecutive edges.
@@ -50,3 +53,7 @@ steps:
   - compose
 - id: subcategory
   output: A subcategory contains a repeated object only once.
+lean:
+  path: lean/Arche/Lessons/Category/DiagramClosure.lean
+  declaration: Arche.Lessons.Category.DiagramClosure.closureSolution
+  scope: "Parts (a) and (b) with the converse, in any category, for the closure that has one edge for each arrow. The diagram of the problem can have several edges with the same arrow. It contains D and is contained in the closure, so DiagramClosure.sameCones covers it. The computation for two edges is twoEdges, and the induction along a path is alongPath. Part (c) is DiagramClosure.witness."

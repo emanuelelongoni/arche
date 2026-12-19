@@ -1,0 +1,45 @@
+id: cat.pushouts.corner-colimit.proof-by-duality
+kind: proof
+cluster: cat-pushouts
+status: draft
+body: |-
+  *Idea.* Reversed, the corner is a diagram that starts at $Z$, with one arrow from $Z$ to each of the other two objects.
+
+  *Step 1: reverse.* In $C^{op}$ the diagram becomes $X \xleftarrow{f^\star} Z \xrightarrow{g^\star} Y$. By clause 1 of [[cat.limits.dual]] a cocone under the corner in $C$ is a cone over this wedge in $C^{op}$, and colimits correspond to limits.
+
+  *Step 2: use the theorem on wedges.* By clause 1 of [[cat.diagram-size.first-index]] the object $Z$ with the legs $f^\star$, $1_Z$ and $g^\star$ is a limit of the wedge. By its clause 2 a cone is a limit if and only if its leg to $Z$ is an isomorphism.
+
+  *Step 3: translate back.* An arrow is an isomorphism in $C$ if and only if it is one in $C^{op}$ ([[cat.duality.notions]]). This gives both clauses. $\blacksquare$
+
+  *Without duality.* In a cocone with legs $a$, $b$ and $c$ from $X$, $Y$ and $Z$ we have $a = c \circ f$ and $b = c \circ g$. So $c$ determines the cocone, and $c$ is the only $u$ with $u \circ 1_Z = c$. This is clause 1 again.
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.diagram-size.first-index
+- cat.duality.notions
+- cat.limits.dual
+proves: cat.pushouts.corner-colimit
+annotations:
+  provenance:
+  - 'Written by Archē for #517.'
+requires:
+- atom: cat.limits.dual
+  capability: apply
+  reason: Cocones and colimits are cones and limits of the reversed diagram.
+- atom: cat.diagram-size.first-index
+  capability: apply
+  reason: The limits of a wedge are the copies of its source.
+- atom: cat.duality.notions
+  capability: apply
+  reason: Isomorphisms stay isomorphisms under reversal.
+steps:
+- id: reverse
+  output: The reversed corner is a wedge that starts at Z.
+- id: limits
+  output: Its limits are known.
+  after:
+  - reverse
+- id: back
+  output: Isomorphisms are the same in both categories.
+  after:
+  - limits

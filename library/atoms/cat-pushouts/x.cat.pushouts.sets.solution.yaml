@@ -1,0 +1,55 @@
+id: x.cat.pushouts.sets.solution
+kind: solution
+cluster: cat-pushouts
+status: draft
+body: |-
+  (a) The legs are $i(x) = [(x, 0)]$ and $j(y) = [(y, 1)]$. They satisfy $i(f(z)) = j(g(z))$, because $(f(z), 0)$ and $(g(z), 1)$ are related.
+
+  Let $a \colon X \to T$ and $b \colon Y \to T$ satisfy $a(f(z)) = b(g(z))$ for every $z$. Define $w$ on the disjoint union by $w(x, 0) = a(x)$ and $w(y, 1) = b(y)$. The relation "$w$ has the same value at both" is an equivalence relation, and it relates $(f(z), 0)$ to $(g(z), 1)$. The given relation is the *smallest* such relation, so related elements have the same value under $w$. Hence $u([s]) = w(s)$ defines a function $u \colon Q \to T$. It satisfies $u \circ i = a$ and $u \circ j = b$. It is the only one, because every class has the form $i(x)$ or $j(y)$.
+
+  Minimality is used only to see that $u$ is well defined. A strictly larger equivalence relation also gives a commuting square. But then the pair $i, j$ does not factor through it, because two elements with different classes in $Q$ would have to become equal.
+
+  (b) We leave out the labels. The pairs are $p \sim s$, $q \sim s$ and $q \sim t$. They link $p$, $s$, $q$ and $t$ in one chain. The element $r$ is not a value of $f$ and stays alone. The classes are $\lbrace p, q, s, t \rbrace$ and $\lbrace r \rbrace$, so $Q$ has two elements.
+
+  (c) The square commutes, so $c_1$ and $c_2$ agree on $h[A]$. Let $y \in B$ lie outside $h[A]$. Let $a \colon B \to \lbrace 0, 1 \rbrace$ be constantly $1$, and let $b$ be $1$ on $h[A]$ and $0$ elsewhere. Then $a \circ h = b \circ h$, so there is a $u$ with $u \circ c_1 = a$ and $u \circ c_2 = b$. Since $a(y) \ne b(y)$, also $c_1(y) \ne c_2(y)$.
+
+  So $c_1$ and $c_2$ agree exactly on $h[A]$. The subset where two functions agree is an equaliser of them, with its inclusion $m$ ([[cat.forks.equaliser]]). Since $c_1 \circ h = c_2 \circ h$, the function $h$ factors through $m$, by $e \colon A \to h[A]$ with $e(x) = h(x)$. This $e$ is surjective and $m$ is injective. So $h = m \circ e$ is the usual epi-mono factorisation through the image. $\blacksquare$
+
+  Compare [[cat.pushouts.sets]] and [[cat.pushouts.image]].
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.forks.equaliser
+- cat.pushouts.image
+- cat.pushouts.sets
+solves: x.cat.pushouts.sets
+annotations:
+  provenance:
+  - 'Written by Archē for #517.'
+requires:
+- atom: cat.pushouts.pushout
+  capability: apply
+  reason: Check the square and the unique factor, and use a mediating function in (c).
+- atom: cat.product-examples.disjoint-union
+  capability: apply
+  reason: Define functions on the disjoint union by cases.
+- atom: cat.forks.equaliser
+  capability: apply
+  reason: The subset where two functions agree is an equaliser.
+- atom: cat.cancel.surjective
+  capability: apply
+  reason: A surjective function is epic.
+- atom: cat.cancel.injective
+  capability: apply
+  reason: An injective function is monic.
+steps:
+- id: quotient
+  output: The combined function is constant on classes.
+- id: count
+  output: Two classes remain.
+- id: agree
+  output: The legs agree exactly on the image.
+- id: factor
+  output: The equaliser gives the epi-mono factorisation.
+  after:
+  - agree

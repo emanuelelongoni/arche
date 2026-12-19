@@ -1,0 +1,48 @@
+id: cat.pushouts.union.proof
+kind: proof
+cluster: cat-pushouts
+status: draft
+body: |-
+  *Step 1: the pullback.* The sets $X$ and $Y$ are subsets of $X \cup Y$. Apply clause 3 of [[cat.pullback-laws.sets]] with $X \cup Y$ as the large set.
+
+  *Step 2: the square commutes.* All four arrows are inclusions, so both ways send $w \in X \cap Y$ to $w$.
+
+  *Step 3: glue two functions.* Let $a$ and $b$ agree on $X \cap Y$. Put
+  $$u(w) = a(w) \ \text{ if } w \in X, \qquad u(w) = b(w) \ \text{ if } w \in Y .$$
+  Every $w \in X \cup Y$ falls under at least one of the two cases. If it falls under both, then $w \in X \cap Y$, and the two values are equal. So $u$ is a function on $X \cup Y$. This is the decisive step, and the only one that uses that $a$ and $b$ agree. By construction $u$ agrees with $a$ on $X$ and with $b$ on $Y$.
+
+  *Step 4: there is only one.* The two conditions prescribe $u(w)$ for every $w \in X$ and for every $w \in Y$, hence on all of $X \cup Y$. This proves clause 2.
+
+  *Step 5: disjoint subsets.* If $X \cap Y$ is empty, any two functions $a$ and $b$ agree on it. So clause 2 is the universal property of a coproduct. $\blacksquare$
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.pullback-laws.sets
+proves: cat.pushouts.union
+annotations:
+  provenance:
+  - 'Written by Archē for #517.'
+requires:
+- atom: cat.pullback-laws.sets
+  capability: apply
+  reason: Clause 3 says that an intersection is a pullback.
+- atom: cat.pushouts.pushout
+  capability: apply
+  reason: Check the two conditions of a pushout.
+steps:
+- id: pullback
+  output: The intersection is a pullback of the two inclusions.
+- id: commute
+  output: The square of inclusions commutes.
+- id: glue
+  output: Two functions that agree on the intersection give one function on the union.
+  after:
+  - commute
+- id: unique
+  output: Its values are prescribed everywhere.
+  after:
+  - glue
+- id: disjoint
+  output: Without common elements there is no condition.
+  after:
+  - unique

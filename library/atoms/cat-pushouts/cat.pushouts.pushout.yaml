@@ -1,0 +1,35 @@
+id: cat.pushouts.pushout
+kind: definition
+cluster: cat-pushouts
+status: draft
+body: |-
+  **Definition (pushout).** Let $f \colon Z \to X$ and $g \colon Z \to Y$ be arrows of a category with a common source. They form a *wedge*. A *pushout* of $f$ and $g$ is an object $Q$ with two arrows $i \colon X \to Q$ and $j \colon Y \to Q$, called its *legs*, such that
+
+  1. $i \circ f = j \circ g$;
+  2. for all arrows $a \colon X \to T$ and $b \colon Y \to T$ with $a \circ f = b \circ g$ there is exactly one arrow $u \colon Q \to T$ with
+     $$u \circ i = a \qquad \text{and} \qquad u \circ j = b .$$
+
+  We say that $j$ arises by *pushing out* $f$ along $g$, and $i$ by pushing out $g$ along $f$. In the commuting square $j$ lies opposite $f$.
+
+  *The dual of a pullback.* This is the definition of a pullback ([[cat.pullback.corner]]) with every arrow reversed. It is also the colimit of the wedge, when the leg $Z \to Q$ is left out. Both facts are made precise in clause 1 of [[cat.pushouts.dual]].
+
+  *Example: two sets glued at a point.* In sets let $Z = \lbrace \ast \rbrace$, $X = \lbrace x, x' \rbrace$ and $Y = \lbrace y, y' \rbrace$, with $f(\ast) = x$ and $g(\ast) = y$. Let $Q = \lbrace m, x', y' \rbrace$ have three elements. Let $i$ send $x$ to $m$ and $x'$ to $x'$, and let $j$ send $y$ to $m$ and $y'$ to $y'$. Functions $a$ on $X$ and $b$ on $Y$ with $a(x) = b(y)$ fit together to exactly one function on $Q$. It sends $m$ to the common value. So $Q$ is a pushout.
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.pullback.corner
+- cat.pushouts.dual
+annotations:
+  provenance:
+  - 'Written by Archē for #517.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Compare composites in a category.
+- atom: cat.pullback.corner
+  capability: read
+  reason: The definition is compared with the one of a pullback.
+relations:
+- relation: generalises
+  target: top.loops.span
+  reason: That is this definition in the category of groups.

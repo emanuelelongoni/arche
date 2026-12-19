@@ -1,0 +1,51 @@
+id: cat.pushouts.sets.proof
+kind: proof
+cluster: cat-pushouts
+status: draft
+body: |-
+  *Idea.* Apply the general recipe, first a coproduct and then a coequaliser.
+
+  *Step 1: the coproduct.* By [[cat.product-examples.disjoint-union]], $X + Y$ with $i_1(x) = (x, 0)$ and $i_2(y) = (y, 1)$ is a coproduct of $X$ and $Y$.
+
+  *Step 2: the coequaliser.* The two functions $i_1 \circ f$ and $i_2 \circ g$ from $Z$ to $X + Y$ have the values $(f(z), 0)$ and $(g(z), 1)$. The smallest equivalence relation that relates these two values for every $z$ is $\sim$. By [[cat.forks.coequaliser]] the projection $\pi \colon X + Y \to Q$, $\pi(s) = [s]$, is a coequaliser of them.
+
+  *Step 3: the pushout.* By [[cat.pushouts.from-coproduct]] the set $Q$ with $\pi \circ i_1 = i$ and $\pi \circ i_2 = j$ is a pushout of $f$ and $g$.
+
+  *Step 4: the mediating function.* Let $u$ be the mediating function for $a$ and $b$. The equations $u \circ i = a$ and $u \circ j = b$ say $u([(x, 0)]) = a(x)$ and $u([(y, 1)]) = b(y)$. Every class contains some $(x, 0)$ or some $(y, 1)$, so this describes $u$ completely. $\blacksquare$
+
+  *Why $u$ is well defined.* This is hidden in step 2. Let $w(x, 0) = a(x)$ and $w(y, 1) = b(y)$. Having the same value under $w$ is an equivalence relation on $X + Y$. It relates $(f(z), 0)$ to $(g(z), 1)$, because $a(f(z)) = b(g(z))$. So it contains $\sim$, and $w$ is constant on classes.
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.forks.coequaliser
+- cat.product-examples.disjoint-union
+- cat.pushouts.from-coproduct
+proves: cat.pushouts.sets
+annotations:
+  provenance:
+  - 'Written by Archē for #517.'
+requires:
+- atom: cat.product-examples.disjoint-union
+  capability: apply
+  reason: The disjoint union is a coproduct of sets.
+- atom: cat.forks.coequaliser
+  capability: apply
+  reason: The set of classes is a coequaliser.
+- atom: cat.pushouts.from-coproduct
+  capability: apply
+  reason: Combine the two constructions.
+steps:
+- id: coproduct
+  output: Put the two sets side by side.
+- id: coequaliser
+  output: Identify the two images of each z.
+  after:
+  - coproduct
+- id: pushout
+  output: The general theorem gives the pushout.
+  after:
+  - coequaliser
+- id: mediator
+  output: The mediating function is read off on representatives.
+  after:
+  - pushout

@@ -1,0 +1,83 @@
+id: cat.pushouts.dual.proof-by-duality
+kind: proof
+cluster: cat-pushouts
+status: draft
+body: |-
+  *Idea.* The theorems on pullbacks hold in every category, so they hold in $C^{op}$. We translate them with the rule $(k \circ h)^\star = h^\star \circ k^\star$.
+
+  *Step 1: pushouts and pullbacks.* For arrows of $C$,
+  $$a \circ f = b \circ g \iff f^\star \circ a^\star = g^\star \circ b^\star, \qquad u \circ i = a \iff i^\star \circ u^\star = a^\star, \qquad u \circ j = b \iff j^\star \circ u^\star = b^\star .$$
+  So the pairs $a, b$ that test a pushout of $f$ and $g$ are the pairs $a^\star, b^\star$ that test a pullback of $f^\star$ and $g^\star$, and their factors $u$ and $u^\star$ correspond. The first two conditions in clause 1 are therefore equivalent.
+
+  *Step 2: pushouts and colimits.* By [[cat.pullback.two-forms]], read in $C^{op}$, the second condition holds if and only if $Q$ with $i^\star$, $j^\star$ and $f^\star \circ i^\star = (i \circ f)^\star$ is a limit of the corner $X \xrightarrow{f^\star} Z \xleftarrow{g^\star} Y$ in $C^{op}$. This corner is the reversed wedge. By clause 1 of [[cat.limits.dual]] such a limit is the same as a colimit of the wedge in $C$ with the legs $i$, $j$ and $i \circ f$.
+
+  *Step 3: what changes its name.* An arrow $h$ is epic in $C$ if and only if $h^\star$ is monic in $C^{op}$. It is an isomorphism in $C$ if and only if $h^\star$ is one in $C^{op}$, and then $(h^\star)^{-1} = (h^{-1})^\star$ ([[cat.duality.notions]]).
+
+  *Step 4: read the theorems in $C^{op}$.* Each uses clause 1. A pullback of two arrows stays one when the two sides are exchanged, so the order in which we name them does not matter.
+
+  - *Clause 2.* By [[cat.pullback-laws.unique]] there is exactly one arrow $Q' \to Q$ of $C^{op}$ that respects the legs, and it is an isomorphism. It is $v^\star$ for an arrow $v \colon Q \to Q'$ of $C$.
+  - *Clause 3.* The arrow $o^\star \colon Q' \to Q$ is an isomorphism of $C^{op}$. Apply [[cat.pullback-laws.copy]].
+  - *Clause 4.* Apply [[cat.pullback-laws.isomorphism]] to the isomorphism $f^\star$ and the arrow $g^\star$. The pullback that it names has the vertex $Y$ and the legs $1_Y$ and $(f^\star)^{-1} \circ g^\star = (g \circ f^{-1})^\star$. Its second part says that $j^\star$ is an isomorphism.
+  - *Clause 5.* The arrow $f^\star$ is monic, and $j^\star$ arises by pulling it back along $g^\star$. So $j^\star$ is monic by [[cat.pullback-laws.monic]].
+  - *Clause 6.* This is [[cat.pullback-laws.monic-test]] for $f^\star \colon X \to Z$.
+  - *Clause 7.* In $C^{op}$ the square with the legs $j^\star$ and $i^\star$ is a pullback of $g^\star$ and $f^\star$. To its left lies the square with the legs $t^\star$ and $s^\star$ over $h^\star$ and $j^\star$. The outer rectangle has the legs $t^\star$ and $i^\star \circ s^\star = (s \circ i)^\star$ over $g^\star \circ h^\star = (h \circ g)^\star$ and $f^\star$. So both directions are given by [[cat.pullback-laws.pasting]]. $\blacksquare$
+
+  *Why this is a proof.* The theorems on pullbacks assume nothing about the category. So nothing has to be checked again for $C^{op}$.
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.duality.notions
+- cat.limits.dual
+- cat.pullback-laws.copy
+- cat.pullback-laws.isomorphism
+- cat.pullback-laws.monic
+- cat.pullback-laws.monic-test
+- cat.pullback-laws.pasting
+- cat.pullback-laws.unique
+- cat.pullback.two-forms
+proves: cat.pushouts.dual
+annotations:
+  provenance:
+  - 'Written by Archē for #517.'
+requires:
+- atom: cat.pullback.two-forms
+  capability: apply
+  reason: A pullback is a limit of its corner.
+- atom: cat.limits.dual
+  capability: apply
+  reason: Limits of the reversed diagram are colimits.
+- atom: cat.duality.notions
+  capability: apply
+  reason: Epic arrows and isomorphisms under reversal.
+- atom: cat.pullback-laws.unique
+  capability: apply
+  reason: Clause 2.
+- atom: cat.pullback-laws.copy
+  capability: apply
+  reason: Clause 3.
+- atom: cat.pullback-laws.isomorphism
+  capability: apply
+  reason: Clause 4.
+- atom: cat.pullback-laws.monic
+  capability: apply
+  reason: Clause 5.
+- atom: cat.pullback-laws.monic-test
+  capability: apply
+  reason: Clause 6.
+- atom: cat.pullback-laws.pasting
+  capability: apply
+  reason: Clause 7.
+steps:
+- id: square
+  output: The test data and the factors of a pushout are those of a pullback in the opposite category.
+- id: colimit
+  output: Both agree with the colimit of the wedge.
+  after:
+  - square
+- id: names
+  output: Epic becomes monic, and isomorphisms stay isomorphisms.
+- id: theorems
+  output: The theorems on pullbacks are read in the opposite category.
+  after:
+  - square
+  - names

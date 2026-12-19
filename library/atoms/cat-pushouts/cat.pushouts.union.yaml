@@ -1,0 +1,29 @@
+id: cat.pushouts.union
+kind: statement
+cluster: cat-pushouts
+status: draft
+body: |-
+  **Theorem (a union is a pushout of the intersection).** Let $X$ and $Y$ be subsets of a set, and consider the square of the four inclusions
+  $$X \cap Y \to X, \qquad X \cap Y \to Y, \qquad X \to X \cup Y, \qquad Y \to X \cup Y .$$
+  In the category of sets this square is both a pullback and a pushout.
+
+  1. $X \cap Y$ is a pullback of $X \to X \cup Y \leftarrow Y$.
+  2. $X \cup Y$ is a pushout of $X \leftarrow X \cap Y \to Y$. In detail, let $a \colon X \to T$ and $b \colon Y \to T$ be functions with $a(w) = b(w)$ for every $w \in X \cap Y$. Then there is exactly one function $u \colon X \cup Y \to T$ that agrees with $a$ on $X$ and with $b$ on $Y$.
+
+  *Disjoint subsets.* If $X \cap Y = \varnothing$, there is no condition on $a$ and $b$. Then $X \cup Y$ is a coproduct of $X$ and $Y$.
+source:
+  path: library/evidence/smith-pullbacks.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #517.'
+requires:
+- atom: cat.pushouts.pushout
+  capability: read
+  reason: Clause 2 is about a pushout.
+- atom: cat.pullback.corner
+  capability: read
+  reason: Clause 1 is about a pullback.
+- atom: cat.biproduct.coproduct
+  capability: read
+  reason: The last remark is about a coproduct.

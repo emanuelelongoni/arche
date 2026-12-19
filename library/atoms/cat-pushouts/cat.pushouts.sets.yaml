@@ -1,0 +1,36 @@
+id: cat.pushouts.sets
+kind: statement
+cluster: cat-pushouts
+status: draft
+body: |-
+  **Theorem (pushouts of sets).** Let $f \colon Z \to X$ and $g \colon Z \to Y$ be functions. Let $X + Y = (X \times \lbrace 0 \rbrace) \cup (Y \times \lbrace 1 \rbrace)$ be the disjoint union. Let $\sim$ be the smallest equivalence relation on $X + Y$ with
+  $$(f(z), 0) \sim (g(z), 1) \qquad \text{for every } z \in Z .$$
+  Let $Q$ be the set of classes, and write $[s]$ for the class of $s$. Then $Q$ with the legs
+  $$i \colon X \to Q, \ x \mapsto [(x, 0)], \qquad\qquad j \colon Y \to Q, \ y \mapsto [(y, 1)]$$
+  is a pushout of $f$ and $g$ in the category of sets. So every wedge of sets has a pushout.
+
+  For $a \colon X \to T$ and $b \colon Y \to T$ with $a \circ f = b \circ g$ the mediating function sends $[(x, 0)]$ to $a(x)$ and $[(y, 1)]$ to $b(y)$.
+
+  *Example.* Let $Z = \lbrace 1, 2 \rbrace$, $X = \lbrace p, q, r \rbrace$ and $Y = \lbrace s, t \rbrace$, with $f(1) = p$, $f(2) = q$ and $g(1) = g(2) = s$. If we leave out the labels, the classes are $\lbrace p, q, s \rbrace$, $\lbrace r \rbrace$ and $\lbrace t \rbrace$. The elements $p$ and $q$ become equal in $Q$, because both are related to $s$. So $i$ need not be injective.
+
+  *If $Z$ is empty,* nothing is identified, and $Q$ is a copy of $X + Y$.
+source:
+  path: library/evidence/smith-pullbacks.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #517.'
+requires:
+- atom: cat.pushouts.pushout
+  capability: read
+  reason: The statement is about a pushout.
+- atom: cat.product-examples.disjoint-union
+  capability: read
+  reason: The construction starts with the disjoint union.
+- atom: cat.forks.generated
+  capability: read
+  reason: The relation is the smallest equivalence relation that contains given pairs.
+relations:
+- relation: same-idea-as
+  target: top.limits.pushout
+  reason: The same quotient, there with a topology and continuous maps.

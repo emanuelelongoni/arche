@@ -152,7 +152,7 @@ M078 investigation. All three passage surveys remain open.
 | Key | Current disposition and first remaining demand |
 | --- | --- |
 | M078.q01 | Two circles by actual open sets, conditional on the quoted pointed theorem. Check the choice of product axes against a quotient presentation in a later treatment of general wedges. |
-| M078.q02 | Open. Present a general group pushout as a quotient of the free product. Prove the normal closure criterion on both legs. Compare the single-word descent in M049. |
+| M078.q02 | The quotient of the free product by a normal closure, its universal property and a leg that is not injective are [drafted](../atoms/cat-pushouts/cat.pushouts.groups.yaml) (#517). Compare the single-word descent in M049. |
 | M078.q03 | The cylinder identifies two copies along a whole ℤ. Next use a proper common subgroup, compute the induced maps and test a pair of scores again. |
 | M078.q04 | Only a particular two-path composition is checked here. Construct the subdivision argument and prove independence under refinement and homotopy. |
 | M078.q05 | The all-object theorem is quoted. Carry the subdivision proof through the two functor restrictions, with uniqueness and actual cover checks. |
@@ -160,11 +160,11 @@ M078 investigation. All three passage surveys remain open.
 | M078.q07 | Open. Compute the relation added by attaching one cell. Track the attaching map, conjugates and the kernel. |
 | M078.q08 | Open. Compare the existing free-action and coset-tree arguments before assigning a new proof. |
 
-The next independent problem is
-`M078/M078.q02/pushout/normal-closure`. Given two homomorphisms,
-build the quotient, prove both restrictions and uniqueness, and
-test one noninjective leg. Consult the public source and active claims
-before reserving that key. No opening exercise starts were added to
+The problem `M078/M078.q02/pushout/normal-closure` asked to build the
+quotient for two given homomorphisms, to prove both restrictions and
+uniqueness, and to test one noninjective leg. The
+[drafted theorem](../atoms/cat-pushouts/cat.pushouts.groups.yaml) does
+this (#517). No opening exercise starts were added to
 the edition. The M065 interchange argument, the remaining passage
 surveys and the five chapter exercises retain their own ownership.
 

@@ -122,10 +122,10 @@ alongside the question-first order in the preview.
 * **S.p198-201** · `M021/S.p198-201/pasting/two-squares`. Both parts of
   92, with the exact assumptions of the part that the book omits, and the
   challenges 93–97 are now [drafted](smith-pullbacks.md) (#511, #512).
-* **S.p202-205** · `M021/S.p202-205/pushouts/glue` keeps the end of 97,
-  Definition 86, the union, the tagged quotient and the group remark
-  coordinated with M078. Check the image claim on 205 and reconcile
-  the final use of “pullback” with the displayed pushout before reuse.
+* **S.p202-205** · `M021/S.p202-205/pushouts/glue`. The end of 97,
+  Definition 86, the union, the tagged quotient, the group remark and the
+  image claim on 205 are now [drafted](smith-pullbacks.md) (#511, #517).
+  The final use of “pullback” is a slip for the displayed pushout.
 * [S.p206-209](../sources/S.p206-209.square.json) · Theorem 98 on
   206 (188) and again with proof on 208–209 (190–191) has one target.
   `M021/S.p206-209/ternary/conditions` must specify how to constrain

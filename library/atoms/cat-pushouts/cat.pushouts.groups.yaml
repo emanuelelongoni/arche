@@ -1,0 +1,34 @@
+id: cat.pushouts.groups
+kind: statement
+cluster: cat-pushouts
+status: draft
+body: |-
+  **Theorem (pushouts of groups).** Let $f \colon Z \to X$ and $g \colon Z \to Y$ be homomorphisms of groups. Let $X \ast Y$ with $j_X \colon X \to X \ast Y$ and $j_Y \colon Y \to X \ast Y$ be a free product. Let $N$ be the normal closure in $X \ast Y$ of the elements
+  $$j_X(f(z))\, j_Y(g(z))^{-1}, \qquad z \in Z ,$$
+  and let $\pi \colon X \ast Y \to P$ be the projection onto $P = (X \ast Y)/N$. Then $P$ with the legs $\pi \circ j_X$ and $\pi \circ j_Y$ is a pushout of $f$ and $g$ in the category of groups. So every wedge of groups has a pushout.
+
+  *Name.* $P$ is called a *free product with amalgamation*, or an *amalgamated free product*, and is written $X \ast_Z Y$. Many books keep this name for injective $f$ and $g$. The notation does not show that $P$ depends on $f$ and $g$.
+
+  *Smallest case.* If $Z$ is trivial, then $N$ is trivial, and the free product itself is a pushout.
+
+  *The legs need not be injective.* Let $X$ be trivial, let $Y = Z$ be any nontrivial group and let $g = 1_Z$. In a pushout the leg from $Y$ sends every $z = g(z)$ to the same element as the leg from $X$ sends $f(z)$, and that is the identity. So this leg is trivial.
+source:
+  path: library/evidence/smith-pullbacks.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #517.'
+requires:
+- atom: cat.pushouts.pushout
+  capability: read
+  reason: The statement is about a pushout.
+- atom: grp.free.free-product
+  capability: read
+  reason: The construction starts with a free product.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrows are homomorphisms.
+relations:
+- relation: illuminates
+  target: top.loops.span
+  reason: It shows that the group asked for there always exists.

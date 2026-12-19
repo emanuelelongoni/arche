@@ -82,3 +82,32 @@ Where we differ from the book:
 **A fault in print, PDF 212.** The proof of Theorem 100 takes the product of Y
 with itself from Theorem 89. That theorem assumes that the product is there.
 Theorem 90 supplies it. Our proof cites the clause that does.
+
+## Pushouts
+
+Ticket #517. Cluster [cat-pushouts](../clusters/cat-pushouts.json).
+
+| Unit | PDF | Atoms |
+|---|---|---|
+| `S.d86` | 203 | [Definition](../atoms/cat-pushouts/cat.pushouts.pushout.yaml), and [pushouts are pullbacks in the opposite category](../atoms/cat-pushouts/cat.pushouts.dual.yaml), clause 1, for the link with colimits and pullbacks |
+| `S.n21.6.dual-theorems` | 203 | The same theorem, clauses 2 to 7, with the [proof by duality](../atoms/cat-pushouts/cat.pushouts.dual.proof-by-duality.yaml) |
+| `S.n21.6.trivial-colimit` | 203 | [The colimit of a corner](../atoms/cat-pushouts/cat.pushouts.corner-colimit.yaml) with the [proof](../atoms/cat-pushouts/cat.pushouts.corner-colimit.proof-by-duality.yaml) |
+| `S.n21.6.union` | 204 | [Unions are pushouts of intersections](../atoms/cat-pushouts/cat.pushouts.union.yaml) with the [proof](../atoms/cat-pushouts/cat.pushouts.union.proof.yaml) |
+| `S.n21.6.set-pushout` | 204 | [Pushouts of sets](../atoms/cat-pushouts/cat.pushouts.sets.yaml) with the [proof](../atoms/cat-pushouts/cat.pushouts.sets.proof.yaml), [problem](../atoms/cat-pushouts/x.cat.pushouts.sets.yaml) (a) and (b) |
+| `S.n21.6.amalgam` | 204 | [Pushouts of groups](../atoms/cat-pushouts/cat.pushouts.groups.yaml) with the [proof](../atoms/cat-pushouts/cat.pushouts.groups.proof.yaml) |
+| `S.n21.6.image` | 205 | [The image from a pushout](../atoms/cat-pushouts/cat.pushouts.image.yaml) with the [proof](../atoms/cat-pushouts/cat.pushouts.image.proof.yaml), the same problem (c) |
+
+Where we differ from the book:
+
+* The book does not prove the claims on sets and on groups in general, except
+  for the union. We prove that a pushout comes from
+  [a coproduct and a coequaliser](../atoms/cat-pushouts/cat.pushouts.from-coproduct.yaml), and read
+  off both cases. For groups this gives the quotient of the free product by a
+  normal closure. So pushouts of groups exist.
+* The book calls the description of the image a claim to think about. We prove
+  it with one test map to a set with two elements. The proof does not use how
+  the pushout is built.
+
+**A fault in print, PDF 205.** The last sentence of Chapter 21 speaks of a
+pullback and an equaliser. The construction on the page uses a pushout and an
+equaliser.

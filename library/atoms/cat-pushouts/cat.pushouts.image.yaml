@@ -1,0 +1,36 @@
+id: cat.pushouts.image
+kind: statement
+cluster: cat-pushouts
+status: draft
+body: |-
+  **Theorem (the image of a function from a pushout).** Let $f \colon X \to Y$ be a function. Let $C$ with the legs $c_1, c_2 \colon Y \to C$ be any pushout of $f$ and $f$ in the category of sets.
+
+  1. The set $\lbrace y \in Y : c_1(y) = c_2(y) \rbrace$ is the image $f[X]$. So the inclusion $m \colon f[X] \to Y$ is an equaliser of $c_1$ and $c_2$.
+  2. The function $f$ is a fork on $c_1$ and $c_2$. Its factor through $m$ is $e \colon X \to f[X]$, $e(x) = f(x)$. The function $e$ is epic, $m$ is monic, and $f = m \circ e$ is an epi-mono factorisation.
+
+  *Picture.* The pushout takes two copies of $Y$ and glues them along the values of $f$. The two copies of $y$ become equal exactly when $y$ is a value.
+
+  *Extreme cases.* If $f$ is surjective, then $c_1 = c_2$. If $X$ is empty, then $c_1(y) \ne c_2(y)$ for every $y$.
+source:
+  path: library/evidence/smith-pullbacks.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #517.'
+requires:
+- atom: cat.pushouts.pushout
+  capability: read
+  reason: The statement starts with a pushout.
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: Clause 1 is about an equaliser.
+- atom: cat.factor.epi-mono
+  capability: read
+  reason: Clause 2 is about such a factorisation.
+relations:
+- relation: illuminates
+  target: cat.factor.through-image
+  reason: It obtains the same factorisation from a colimit followed by a limit.
+- relation: illuminates
+  target: cat.subobjects.image-of-function
+  reason: Another description of the same subset by arrows.

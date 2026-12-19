@@ -1,0 +1,238 @@
+{
+  "edition": "S",
+  "chapter": "11",
+  "expected": {
+    "results": [
+      "34",
+      "35",
+      "36",
+      "37",
+      "38"
+    ],
+    "examples": [],
+    "definitions": [
+      "3-star",
+      "46"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.n11.1.cantor",
+      "kind": "example",
+      "pdf": [
+        108,
+        108
+      ],
+      "about": "$(m,n)\\mapsto((m+n)^2+3m+n)/2$ codes pairs of naturals bijectively by naturals.",
+      "status": "partial",
+      "atoms": [
+        "x.grp.actions.transitive-and-regular.11.solution"
+      ],
+      "gap": "The bijection is asserted in passing, with the two arguments exchanged. Its proof, and its use as a coding of pairs, are missing."
+    },
+    {
+      "id": "S.n11.1.prime-powers",
+      "kind": "example",
+      "pdf": [
+        108,
+        108
+      ],
+      "about": "$(m,n)\\mapsto2^m3^n$ codes pairs injectively, and the exponents decode them.",
+      "status": "partial",
+      "atoms": [
+        "x.grp.order.poset.02.solution"
+      ],
+      "gap": "Only divisors of $36$ are written as $2^i3^j$, as part of an ordering. The general coding of pairs is not held."
+    },
+    {
+      "id": "S.n11.1.kuratowski",
+      "kind": "remark",
+      "pdf": [
+        109,
+        109
+      ],
+      "about": "Kuratowski pairs are one arbitrary coding among others, no better founded than pair-numbers.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Kuratowski pairs and their defining property; our atoms take ordered pairs as known. Closest: `grp.order.cartesian-product`.",
+      "print": {
+        "where": "claim",
+        "fault": "edge-case",
+        "note": "Clause (ii') claims that the members of $\\{\\{m\\},\\{m,n\\}\\}$ are not members of the pair, and argues this for $m$ only. It can fail for $n$: with $n=\\{m\\}$, for example von Neumann's $m=0$, $n=1$, the number $n$ is a member of the Kuratowski set."
+      }
+    },
+    {
+      "id": "S.d3-star",
+      "kind": "definition",
+      "pdf": [
+        110,
+        110
+      ],
+      "about": "A pairing scheme: a pairing function and two projections that undo each other.",
+      "status": "partial",
+      "atoms": [
+        "cat.products.table",
+        "cat.products.dial",
+        "cat.forks.scheme"
+      ],
+      "gap": "One scheme is held: a lookup table and two readings that undo each other on a dial with four stops. The general definition by (I) and (II) is missing. The quotient analogue is held."
+    },
+    {
+      "id": "S.n11.2.number-scheme",
+      "kind": "example",
+      "pdf": [
+        110,
+        110
+      ],
+      "about": "Powers of two and three, and Kuratowski pairs, satisfy the definition of a pairing scheme.",
+      "status": "partial",
+      "atoms": [
+        "cat.products.table",
+        "cat.products.dial"
+      ],
+      "gap": "Our example of a scheme that does not use ordered pairs as codes is the dial. The two examples of the book are not checked."
+    },
+    {
+      "id": "S.t34",
+      "kind": "result",
+      "pdf": [
+        111,
+        111
+      ],
+      "about": "In a pairing scheme different pairs have different codes, and all three functions are surjective.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Both clauses. For sets the surjectivity of a projection needs the other factor to be non-empty; the plural convention of the book hides this.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t35.1",
+      "kind": "result",
+      "pdf": [
+        111,
+        111
+      ],
+      "about": "The pairing function determines the projections.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The statement.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t35.2",
+      "kind": "result",
+      "pdf": [
+        111,
+        111
+      ],
+      "about": "The projections determine the pairing function.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The statement.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t36",
+      "kind": "result",
+      "pdf": [
+        112,
+        112
+      ],
+      "about": "Two pairing schemes for the same factors are related by exactly one bijection that respects pairing.",
+      "status": "partial",
+      "atoms": [
+        "cat.products.comparison"
+      ],
+      "gap": "For sets this becomes the comparison of two products once schemes are identified with products. Neither the scheme statement nor that identification is held.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t37",
+      "kind": "result",
+      "pdf": [
+        112,
+        113
+      ],
+      "about": "If exactly one pairing function satisfies (I) for given projections, then (II) holds too.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The statement and the trick of redefining the pairing function at one escaped code.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.n11.3.unary-only",
+      "kind": "remark",
+      "pdf": [
+        113,
+        113
+      ],
+      "about": "Arrows have one source, so a binary pairing function cannot appear in a categorial definition.",
+      "status": "partial",
+      "atoms": [
+        "cat.internal.pair"
+      ],
+      "gap": "The replacement of two arguments by one pair is held for sets. The reason, that an arrow has exactly one source, is not stated."
+    },
+    {
+      "id": "S.t38",
+      "kind": "result",
+      "pdf": [
+        113,
+        114
+      ],
+      "about": "Projections extend to a pairing scheme iff every $x,y$ have exactly one common preimage code.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The equivalence between schemes and condition (C). Closest: `cat.products.singleton-test.proof`.",
+      "proof": {
+        "compare": "not-held"
+      },
+      "print": {
+        "where": "proof",
+        "fault": "incomplete",
+        "note": "The converse half takes for granted that the pairing function of a scheme is the only function satisfying (I). Theorem 35 gives uniqueness only among functions that satisfy (II) too. The step is short: if $\\pi_1o=x$ and $\\pi_2o=y$, then (II) gives $o=pr(\\pi_1o,\\pi_2o)=pr(x,y)$. The theorem is correct."
+      }
+    },
+    {
+      "id": "S.d46",
+      "kind": "definition",
+      "pdf": [
+        114,
+        114
+      ],
+      "about": "A product of two collections, defined by two projections and exactly one code for each pair.",
+      "status": "partial",
+      "atoms": [
+        "cat.products.singleton-test"
+      ],
+      "gap": "For sets the unique-code condition is used inside the proof of the singleton test. No atom defines a product of sets this way."
+    },
+    {
+      "id": "S.n11.3.not-by-itself",
+      "kind": "remark",
+      "pdf": [
+        113,
+        113
+      ],
+      "about": "A collection of pair-objects is not a product by itself: it depends on the projections that come with it.",
+      "status": "exact",
+      "atoms": [
+        "cat.products.size-test",
+        "cat.products.size-test.witness"
+      ]
+    }
+  ]
+}

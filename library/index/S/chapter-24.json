@@ -1,0 +1,621 @@
+{
+  "edition": "S",
+  "chapter": "24",
+  "expected": {
+    "results": [
+      "112",
+      "113",
+      "114",
+      "115",
+      "116",
+      "117",
+      "118",
+      "119"
+    ],
+    "examples": [],
+    "definitions": [
+      "95",
+      "96",
+      "97",
+      "98"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.n24.1.equaliser",
+      "kind": "argument",
+      "pdf": [
+        224,
+        224
+      ],
+      "about": "In Set every monic $s$ is an equaliser of its characteristic function and the constant function true.",
+      "status": "partial",
+      "atoms": [
+        "cat.cues.classifier.proof-equaliser"
+      ],
+      "gap": "As for S.n23.1.subset-limit: proved for sets in steps 1 to 3 of a proof and in Lean (CharacteristicEqualiser.equaliser), never stated.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.cues.classifier.proof-equaliser"
+        ]
+      }
+    },
+    {
+      "id": "S.n24.1.pullback",
+      "kind": "argument",
+      "pdf": [
+        225,
+        225
+      ],
+      "about": "The same property says that $s$ is a pullback of $\\top:1\\to\\Omega$ along $\\chi_s$.",
+      "status": "exact",
+      "atoms": [
+        "cat.cues.classifier",
+        "cat.cues.classifier.proof-equaliser"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.cues.classifier.proof-equaliser"
+        ]
+      },
+      "record": "S.p224-227.classifier"
+    },
+    {
+      "id": "S.d95",
+      "kind": "definition",
+      "pdf": [
+        225,
+        226
+      ],
+      "about": "A subobject classifier is an arrow $\\top:1\\to\\Omega$ such that each monic is its pullback along exactly one arrow.",
+      "status": "partial",
+      "atoms": [
+        "cat.receipts.rest.claim",
+        "cat.cues.classifier"
+      ],
+      "gap": "Written out only among the hypotheses of a refuted claim, and proved as a property of Set. There is no definition of its own for a general category, with the names characteristic arrow and truth-value object.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n24.2.discriminating",
+      "kind": "argument",
+      "pdf": [
+        226,
+        226
+      ],
+      "about": "In Set a characteristic function of a larger subset still gives a commuting square, but not a pullback.",
+      "status": "stronger",
+      "atoms": [
+        "cat.cues.square",
+        "cat.cues.classifier",
+        "cat.cues.stamp.witness"
+      ],
+      "note": "The general square test gives it, and the one-mark stamp shows one commuting square that is not a pullback. The claim for an arbitrary larger subset is left to the reader.",
+      "proof": {
+        "compare": "not-printed"
+      },
+      "question": {
+        "state": "part",
+        "atoms": [
+          "cat.cues.printer"
+        ]
+      }
+    },
+    {
+      "id": "S.t112.1",
+      "kind": "result",
+      "pdf": [
+        226,
+        226
+      ],
+      "about": "Subobjects of $X$ are equivalent exactly when their characteristic arrows are equal.",
+      "status": "partial",
+      "atoms": [
+        "cat.cues.same"
+      ],
+      "gap": "Proved for Set by comparing images. The statement and the arrow proof for any category with a classifier are missing.",
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "cat.cues.same.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t112.2",
+      "kind": "result",
+      "pdf": [
+        226,
+        227
+      ],
+      "about": "Every arrow $X\\to\\Omega$ is the characteristic arrow of a subobject, unique up to equivalence.",
+      "status": "partial",
+      "atoms": [
+        "grp.foundations.eg-symmetric-difference",
+        "cat.receipts.image"
+      ],
+      "gap": "For Set it can be put together: subsets correspond to two-valued functions, and to classes of injections. The statement and the proof for a category with a classifier, by pulling back $\\top$, are missing.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.n24.3.false-set",
+      "kind": "example",
+      "pdf": [
+        227,
+        227
+      ],
+      "about": "In Set the arrow that classifies $0\\to1$ picks out false.",
+      "status": "partial",
+      "atoms": [
+        "cat.cues.classifier.proof-equaliser"
+      ],
+      "gap": "The proof notes that the row of an injection from the empty set says no everywhere. The case $X=1$ and its use to define false are not drawn.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.d96",
+      "kind": "definition",
+      "pdf": [
+        227,
+        227
+      ],
+      "about": "$\\bot:1\\to\\Omega$ is the characteristic arrow of $0\\to1$.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The definition, with the reason why $0\\to1$ is monic.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.t113",
+      "kind": "result",
+      "pdf": [
+        228,
+        228
+      ],
+      "about": "In a non-degenerate Cartesian closed category with a subobject classifier, $\\bot\\ne\\top$.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Statement and proof; uses Theorem 81.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.d97",
+      "kind": "definition",
+      "pdf": [
+        228,
+        228
+      ],
+      "about": "$\\neg:\\Omega\\to\\Omega$ is the characteristic arrow of $\\bot$.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The definition.",
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "where": "claim",
+        "fault": "incomplete",
+        "note": "It says that a classifier and an initial object suffice for $\\bot$ to be defined. Definition 96 also assumes Cartesian closure, which makes $0\\to1$ monic, and something of the kind is needed. In the category of sets under a two-element set $A$, the arrow $A\\to1\\to\\{T,F\\}$ that picks $T$ is a subobject classifier, but $0\\to1$ is $A\\to1$, which is not monic."
+      }
+    },
+    {
+      "id": "S.t114",
+      "kind": "result",
+      "pdf": [
+        228,
+        229
+      ],
+      "about": "$\\neg\\circ\\bot=\\top$ and $\\neg\\circ\\top=\\bot$.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Statement and proof; the second equation needs the pullback lemma.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.n24.4.set",
+      "kind": "example",
+      "pdf": [
+        229,
+        229
+      ],
+      "about": "The two-element set classifies subobjects in Set.",
+      "status": "exact",
+      "atoms": [
+        "cat.cues.classifier"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n24.4.finset",
+      "kind": "example",
+      "pdf": [
+        229,
+        229
+      ],
+      "about": "The same two-element set is a classifier in FinSet.",
+      "status": "stronger",
+      "atoms": [
+        "cat.cues.classifier",
+        "cat.cues.square"
+      ],
+      "note": "The restriction to finite sets is not stated.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n24.4.two-set",
+      "kind": "example",
+      "pdf": [
+        229,
+        229
+      ],
+      "about": "The sets with at most two elements have a classifying object although they lack some binary products.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The example, in corrected form: 2Set lacks pullbacks, so a classifier without Cartesian closure should be shown in pointed sets.",
+      "proof": {
+        "compare": "not-held"
+      },
+      "print": {
+        "where": "claim",
+        "fault": "false",
+        "note": "Definition 95 speaks of a classifier only in a category with pullbacks. Section 12.2 (7) defines 2Set as the sets with at most two members and all functions between them. It has a terminal object, and the corner $2\\to1\\leftarrow2$ has no pullback: a pullback $P$ would be a product, so $P$ would have $2\\cdot2=4$ arrows from $1$, that is, four members. The set $\\{T,F\\}$ does classify its monics, and those pullbacks exist, but 2Set does not meet the stated definition. Pointed sets prove the point the book wants: they have all pullbacks and the classifier $\\{T,F\\}$ with base point $T$, and are not Cartesian closed because $0\\cong1$ without degeneracy (Theorem 81)."
+      }
+    },
+    {
+      "id": "S.n24.4.pos-top",
+      "kind": "example",
+      "pdf": [
+        229,
+        229
+      ],
+      "about": "Pos and Top are not balanced, so they have no subobject classifier, although Pos is Cartesian closed.",
+      "status": "partial",
+      "atoms": [
+        "grp.order.false-monotone-bijection-is-isomorphism",
+        "cat.arrows.continuous"
+      ],
+      "gap": "The bijections without inverse are held. That they are monic and epic, that Pos is Cartesian closed, and the conclusion about classifiers are missing.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.n24.4.grp",
+      "kind": "example",
+      "pdf": [
+        229,
+        229
+      ],
+      "about": "Grp is balanced and has no subobject classifier.",
+      "status": "partial",
+      "atoms": [
+        "grp.homs.false-every-subgroup-is-a-kernel",
+        "cat.pullback.kernel"
+      ],
+      "gap": "Two ingredients are held: some subgroup is not a kernel, and kernels are pullbacks of the trivial subgroup. The conclusion that Grp has no subobject classifier, and the balance of Grp, are missing.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n24.4.ring",
+      "kind": "example",
+      "pdf": [
+        229,
+        229
+      ],
+      "about": "The terminal ring has no homomorphism to a non-trivial ring, so Ring has no subobject classifier.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The example.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t115.1",
+      "kind": "result",
+      "pdf": [
+        229,
+        230
+      ],
+      "about": "$\\mathrm{Set}^2$ has a subobject classifier.",
+      "status": "partial",
+      "atoms": [
+        "cat.receipts.rest.witness"
+      ],
+      "gap": "The classifier of $\\mathrm{Set}^2$ is checked in step 4 of a witness for another claim, with a Lean theorem (SeparatingTerminal.pairs_classify). It has no statement of its own and no problem asks for the check.",
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "cat.receipts.rest.witness"
+        ]
+      },
+      "question": {
+        "state": "none"
+      }
+    },
+    {
+      "id": "S.n24.4.set2-points",
+      "kind": "example",
+      "pdf": [
+        230,
+        230
+      ],
+      "about": "The classifying object of $\\mathrm{Set}^2$ has four point elements.",
+      "status": "partial",
+      "atoms": [
+        "cat.receipts.rest.witness"
+      ],
+      "gap": "Step 2 of the witness describes global elements as pairs. The count of four, and the point that a classifier need not be two-valued, are not stated.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.t115.2",
+      "kind": "result",
+      "pdf": [
+        230,
+        231
+      ],
+      "about": "The category of directed graphs has a subobject classifier with two nodes and five edges.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The graph, the characteristic arrow of a subgraph and the pullback check. The category of graphs is not defined in the atoms.",
+      "proof": {
+        "compare": "not-held"
+      },
+      "question": {
+        "state": "none"
+      }
+    },
+    {
+      "id": "S.n24.4.graph-points",
+      "kind": "example",
+      "pdf": [
+        231,
+        231
+      ],
+      "about": "That classifier has exactly three point elements.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The three loops, and which of them is $\\bot$.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t115.3",
+      "kind": "result",
+      "pdf": [
+        231,
+        232
+      ],
+      "about": "Sets with an idempotent function have a subobject classifier with three elements.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The three-element object, its idempotent, the three cases and the final check that the book omits. The category itself is not defined in the atoms.",
+      "proof": {
+        "compare": "not-held"
+      },
+      "question": {
+        "state": "none"
+      }
+    },
+    {
+      "id": "S.n24.4.m2-points",
+      "kind": "example",
+      "pdf": [
+        232,
+        233
+      ],
+      "about": "That classifier has three elements but only two point elements.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The contrast between elements of the underlying set and arrows from the terminal object.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.n24.5.choice-of-true",
+      "kind": "example",
+      "pdf": [
+        233,
+        233
+      ],
+      "about": "The same $\\Omega$ can carry different arrows $\\top$, for instance in Set and for graphs.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The remark and its examples.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t116.1",
+      "kind": "result",
+      "pdf": [
+        233,
+        234
+      ],
+      "about": "The objects $\\Omega$ of two subobject classifiers are isomorphic.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Statement and proof; uses the pullback lemma.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t116.2",
+      "kind": "result",
+      "pdf": [
+        233,
+        234
+      ],
+      "about": "A subobject classifier can be carried along an isomorphism of $\\Omega$.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Statement and proof; uses the pullback lemma.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t117",
+      "kind": "result",
+      "pdf": [
+        234,
+        235
+      ],
+      "about": "If every monic is a pullback of a monic $Z\\to\\Omega$ along exactly one arrow, then $Z$ is terminal.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Statement and proof.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t118.1",
+      "kind": "result",
+      "pdf": [
+        235,
+        235
+      ],
+      "about": "In a category with a subobject classifier every monic $s$ is an equaliser of $\\chi_s$ and $\\top_X$.",
+      "status": "partial",
+      "atoms": [
+        "cat.cues.classifier.proof-equaliser"
+      ],
+      "gap": "Step 4 proves it for sets only. The general statement is missing.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.cues.classifier.proof-equaliser"
+        ]
+      }
+    },
+    {
+      "id": "S.t118.2",
+      "kind": "result",
+      "pdf": [
+        235,
+        235
+      ],
+      "about": "A category with a subobject classifier is balanced.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Statement and proof. It also needs that an epic equaliser is an isomorphism (Theorem 69). Only the balance of Set is held.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.d98",
+      "kind": "definition",
+      "pdf": [
+        235,
+        236
+      ],
+      "about": "Monic(C) has the monics of C as objects and pullback squares as arrows.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The definition and the check that it is a category, by pasting.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.t119",
+      "kind": "result",
+      "pdf": [
+        236,
+        236
+      ],
+      "about": "A subobject classifier for C is a terminal object of Monic(C).",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Statement and proof, and the second proof of Theorem 116 that it gives.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.n24.6.quotient-objects",
+      "kind": "remark",
+      "pdf": [
+        236,
+        236
+      ],
+      "about": "The dual of a class of monics into $X$ is a class of epics out of $X$, which some authors call a quotient.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The dual notion.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n24.6.no-dual",
+      "kind": "example",
+      "pdf": [
+        236,
+        236
+      ],
+      "about": "Set has no dual of a subobject classifier, because only $0$ maps to $0$.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The dual definition and the argument.",
+      "proof": {
+        "compare": "not-held"
+      },
+      "print": {
+        "where": "claim",
+        "fault": "misprint",
+        "note": "In the diagram the corner mark sits at $\\Psi$. By the convention introduced with Definition 86 it belongs at $S$, the vertex of the pushout."
+      }
+    },
+    {
+      "id": "S.n24.1.monic-not-source",
+      "kind": "remark",
+      "pdf": [
+        224,
+        224
+      ],
+      "about": "A characteristic function belongs to the monic and not to its source, since one set can be sent to different parts of $X$.",
+      "status": "stronger",
+      "atoms": [
+        "cat.cues.same",
+        "cat.cues.subobject"
+      ],
+      "note": "Rows are equal exactly when the subobjects are equivalent. An example with one source and two rows is not given.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    }
+  ]
+}

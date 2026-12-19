@@ -1,0 +1,174 @@
+{
+  "edition": "S",
+  "chapter": "6",
+  "expected": {
+    "results": [],
+    "examples": [],
+    "definitions": [
+      "18",
+      "19",
+      "20",
+      "20-star"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.d18",
+      "kind": "definition",
+      "pdf": [
+        71,
+        71
+      ],
+      "about": "A representational diagram is a labelled directed graph whose nodes and edges stand for objects and arrows.",
+      "status": "exact",
+      "atoms": [
+        "cat.square.paths"
+      ]
+    },
+    {
+      "id": "S.d19",
+      "kind": "definition",
+      "pdf": [
+        71,
+        71
+      ],
+      "about": "A diagram in a category is the collection of objects and arrows so represented.",
+      "status": "partial",
+      "atoms": [
+        "cat.square.paths"
+      ],
+      "gap": "The drawing and what it represents are not separated in the atom."
+    },
+    {
+      "id": "S.d20",
+      "kind": "definition",
+      "pdf": [
+        72,
+        72
+      ],
+      "about": "A diagram commutes when all directed paths between two given nodes have the same composite.",
+      "status": "exact",
+      "atoms": [
+        "cat.square.paths"
+      ],
+      "print": {
+        "where": "claim",
+        "fault": "edge-case",
+        "note": "With loops allowed (Definition 18 allows them) the definition compares the path $f$ with $ff$, so any drawn loop must be idempotent. This needs a convention for loops."
+      },
+      "record": "S.p071-074.paths"
+    },
+    {
+      "id": "S.n6.2.triangles",
+      "kind": "argument",
+      "pdf": [
+        72,
+        72
+      ],
+      "about": "Associativity pastes two commuting triangles into a larger commuting diagram.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Not stated for general arrows; only particular squares are pasted. Closest: `cat.square.commute`.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.n6.2.paste-squares",
+      "kind": "argument",
+      "pdf": [
+        73,
+        73
+      ],
+      "about": "Two commuting squares with a common side form a commuting rectangle.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The pasting statement for arbitrary commuting squares is not held; it is used inside arguments only. Closest: `cat.square.commute`.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.n6.2.planar",
+      "kind": "argument",
+      "pdf": [
+        73,
+        73
+      ],
+      "about": "In ordinary planar cases a diagram commutes when each minimal polygon does.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "No atom states or limits this rule.",
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "where": "claim",
+        "fault": "incomplete",
+        "note": "Without a condition on orientations it fails. Put a node $E$ between the routes $A\\to C\\to B$ and $A\\to D\\to B$, with arrows $E\\to C$ and $E\\to D$. The face on $A,C,E,D$ has no two parallel paths, and the face on $E,C,B,D$ may commute (take $E$ empty in Set), yet the outer routes may differ. The text only says \"ordinary\" planar cases."
+      }
+    },
+    {
+      "id": "S.n6.2.identity-square",
+      "kind": "example",
+      "pdf": [
+        73,
+        73
+      ],
+      "about": "The identity laws can be drawn as a commuting diagram of two triangles.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The diagram form of the identity laws is not held. Closest: `cat.products.arrows`."
+    },
+    {
+      "id": "S.n6.2.repeated-labels",
+      "kind": "remark",
+      "pdf": [
+        73,
+        73
+      ],
+      "about": "A label drawn twice still names one object or arrow.",
+      "status": "exact",
+      "atoms": [
+        "cat.square.paths"
+      ]
+    },
+    {
+      "id": "S.n6.2.drawing-not-proof",
+      "kind": "argument",
+      "pdf": [
+        73,
+        73
+      ],
+      "about": "Drawing two routes does not show that they agree.",
+      "status": "exact",
+      "atoms": [
+        "cat.square.idle"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.d20-star",
+      "kind": "definition",
+      "pdf": [
+        74,
+        74
+      ],
+      "about": "The revised definition does not compare two single edges, so that a fork may commute with distinct parallel arrows.",
+      "status": "exact",
+      "atoms": [
+        "cat.square.paths"
+      ],
+      "print": {
+        "where": "claim",
+        "fault": "edge-case",
+        "note": "If the loop $1_B$ is also drawn beside a parallel pair $f,g\\colon A\\to B$, the path $f$ then $1_B$ has two edges, so the revised definition still forces $f=g$. Identity loops need a convention."
+      }
+    }
+  ]
+}

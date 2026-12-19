@@ -1,0 +1,651 @@
+{
+  "edition": "S",
+  "chapter": "8",
+  "expected": {
+    "results": [
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "examples": [],
+    "definitions": [
+      "29",
+      "30",
+      "31",
+      "32",
+      "33"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.d29",
+      "kind": "definition",
+      "pdf": [
+        84,
+        84
+      ],
+      "about": "A monomorphism is an arrow that can be cancelled on the left.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.mono"
+      ],
+      "record": "S.p084-087.cancel"
+    },
+    {
+      "id": "S.t12",
+      "kind": "result",
+      "pdf": [
+        85,
+        85
+      ],
+      "about": "Where arrows are functions, injective ones are monic.",
+      "status": "partial",
+      "atoms": [
+        "cat.cancel.injective",
+        "x.grp.order.sets-families-multisets.09"
+      ],
+      "gap": "Held in Set. Missing: the same for any category whose arrows are functions composed as usual, such as Pos and Grp.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.injective.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t13.set",
+      "kind": "result",
+      "pdf": [
+        85,
+        85
+      ],
+      "about": "In sets, monic functions are injective.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.injective"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.injective.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t13.pos",
+      "kind": "result",
+      "pdf": [
+        85,
+        85
+      ],
+      "about": "In partial orders, monic maps are injective, by maps from a one-element order.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Missing for partially ordered sets. Closest: `cat.cancel.injective`.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t13.grp",
+      "kind": "result",
+      "pdf": [
+        85,
+        85
+      ],
+      "about": "In groups, monic homomorphisms are injective, by comparing the inclusion of the kernel with the trivial map.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Missing; only the equivalence of injective with trivial kernel is held. Closest: `grp.homs.injective-iff-trivial-kernel`.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.d30",
+      "kind": "definition",
+      "pdf": [
+        86,
+        86
+      ],
+      "about": "An epimorphism is an arrow that can be cancelled on the right.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.epi"
+      ]
+    },
+    {
+      "id": "S.n8.1.mono-epi-dual",
+      "kind": "argument",
+      "pdf": [
+        86,
+        86
+      ],
+      "about": "An arrow is monic in a category exactly when it is epic in the opposite.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The duality between the two notions is not stated. Closest: `cat.cancel.mono`, `cat.square.dual-rule`.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t14",
+      "kind": "result",
+      "pdf": [
+        86,
+        86
+      ],
+      "about": "Where arrows are functions, surjective ones are epic.",
+      "status": "partial",
+      "atoms": [
+        "cat.cancel.surjective"
+      ],
+      "gap": "Held in Set. Missing: the same for any category whose arrows are functions, such as Grp.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.surjective.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t15",
+      "kind": "result",
+      "pdf": [
+        86,
+        86
+      ],
+      "about": "In sets, epic functions are surjective.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.surjective"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.surjective.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n8.1.grp-epis",
+      "kind": "argument",
+      "pdf": [
+        86,
+        86
+      ],
+      "about": "In groups the epimorphisms are the surjections, though the argument for sets does not carry over.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The theorem for groups and the reason why the set proof fails (the test maps need not be homomorphisms) are missing. Closest: `cat.cancel.surjective`.",
+      "proof": {
+        "compare": "not-printed"
+      },
+      "question": {
+        "state": "none"
+      }
+    },
+    {
+      "id": "S.n8.1.not-always",
+      "kind": "example",
+      "pdf": [
+        86,
+        86
+      ],
+      "about": "In some categories of functions an epimorphism need not be surjective; a footnote points to monics that are not injective in divisible groups.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Missing: the quotient $\\mathbb Q\\to\\mathbb Q/\\mathbb Z$ is monic among divisible abelian groups but not injective, and an epic arrow that is not surjective. Closest: `grp.abelian.divisible-group`.",
+      "print": {
+        "where": "claim",
+        "fault": "misprint",
+        "note": "The cross-reference to later in this chapter, §9.2, should be to §9.1(3), in the next chapter."
+      }
+    },
+    {
+      "id": "S.t16.1",
+      "kind": "result",
+      "pdf": [
+        87,
+        87
+      ],
+      "about": "Identity arrows are monic and epic.",
+      "status": "partial",
+      "atoms": [
+        "cat.cancel.mono",
+        "cat.cancel.epi",
+        "cat.cancel.retraction.proof"
+      ],
+      "gap": "The monic half is a step in the proof about retractions, and the theorem identityMonic in lean/Arche/Lessons/Category/Retractions.lean. Missing: the statement, and the epic half.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t16.2.mono",
+      "kind": "result",
+      "pdf": [
+        87,
+        87
+      ],
+      "about": "A composite of monics is monic.",
+      "status": "partial",
+      "atoms": [
+        "cat.receipts.meet",
+        "cat.cancel.mono"
+      ],
+      "gap": "Only a step inside a proof about pullbacks. Missing as a statement.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.receipts.meet.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t16.2.epi",
+      "kind": "result",
+      "pdf": [
+        87,
+        87
+      ],
+      "about": "A composite of epics is epic.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Not held for epics. The nearest result says that a composite of surjective homomorphisms is surjective (grp.homs.composite-of-homomorphisms). Closest: `cat.cancel.epi`.",
+      "proof": {
+        "compare": "not-held"
+      },
+      "question": {
+        "state": "none"
+      }
+    },
+    {
+      "id": "S.t16.3.mono",
+      "kind": "result",
+      "pdf": [
+        87,
+        87
+      ],
+      "about": "If a composite is monic, the arrow applied first is monic.",
+      "status": "partial",
+      "atoms": [
+        "cat.cancel.retraction"
+      ],
+      "gap": "Only a step in a proof about retractions, and the theorem firstFactor in lean/Arche/Lessons/Category/Retractions.lean. Missing as a statement.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.retraction.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t16.3.epi",
+      "kind": "result",
+      "pdf": [
+        87,
+        87
+      ],
+      "about": "If a composite is epic, the arrow applied last is epic.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Not held. Closest: `cat.cancel.epi`.",
+      "proof": {
+        "compare": "not-held"
+      },
+      "question": {
+        "state": "none"
+      }
+    },
+    {
+      "id": "S.n8.1.by-duality",
+      "kind": "question",
+      "pdf": [
+        87,
+        87
+      ],
+      "about": "The reader checks that the halves on epics follow from those on monics by duality.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "No atom carries out this application; it needs the duality principle. Closest: `cat.square.dual-rule`.",
+      "question": {
+        "state": "none"
+      }
+    },
+    {
+      "id": "S.n8.1.decorations",
+      "kind": "remark",
+      "pdf": [
+        87,
+        87
+      ],
+      "about": "Special arrowheads mark monics and epics.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Notation only; not held."
+    },
+    {
+      "id": "S.d31.1",
+      "kind": "definition",
+      "pdf": [
+        87,
+        88
+      ],
+      "about": "One-sided inverses of an arrow are arrows that undo it on one side.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.section"
+      ]
+    },
+    {
+      "id": "S.d31.2",
+      "kind": "definition",
+      "pdf": [
+        88,
+        88
+      ],
+      "about": "An inverse undoes the arrow on both sides.",
+      "status": "exact",
+      "atoms": [
+        "cat.products.arrows",
+        "cat.cancel.balanced"
+      ]
+    },
+    {
+      "id": "S.n8.2.dual-inverses",
+      "kind": "argument",
+      "pdf": [
+        88,
+        88
+      ],
+      "about": "A left inverse in a category is a right inverse in its opposite.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Not stated. Closest: `cat.cancel.section`, `cat.square.dual-rule`.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.t17",
+      "kind": "result",
+      "pdf": [
+        88,
+        88
+      ],
+      "about": "For functions, a left inverse forces injectivity and a right inverse forces surjectivity.",
+      "status": "stronger",
+      "atoms": [
+        "grp.order.one-sided-inverses"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.one-sided-inverses.proof-send-each-value-back"
+        ]
+      }
+    },
+    {
+      "id": "S.t18.1.mono",
+      "kind": "result",
+      "pdf": [
+        88,
+        89
+      ],
+      "about": "Every right inverse is monic.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.retraction"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.retraction.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t18.1.epi",
+      "kind": "result",
+      "pdf": [
+        88,
+        89
+      ],
+      "about": "Every left inverse is epic.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.loop"
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "cat.cancel.loop.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t18.2.mono",
+      "kind": "result",
+      "pdf": [
+        89,
+        89
+      ],
+      "about": "A monic arrow need not be a right inverse: the one non-trivial arrow of 2 shows it.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.monic-splits"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.monic-splits.witness"
+        ]
+      }
+    },
+    {
+      "id": "S.t18.2.epi",
+      "kind": "result",
+      "pdf": [
+        89,
+        89
+      ],
+      "about": "An epic arrow need not be a left inverse.",
+      "status": "partial",
+      "atoms": [
+        "cat.cancel.balance.witness"
+      ],
+      "gap": "The arrow of 2 is shown epic with no inverse (Lean: fileEpic in Retractions.lean). That it has no right inverse, so that an epic need not be a left inverse, is not stated separately.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.balance.witness"
+        ]
+      }
+    },
+    {
+      "id": "S.n8.2.even-integers",
+      "kind": "example",
+      "pdf": [
+        89,
+        89
+      ],
+      "about": "The inclusion of the even integers in the integers is monic in groups but has no left inverse.",
+      "status": "partial",
+      "atoms": [
+        "grp.abelian.false-every-subgroup-is-a-summand"
+      ],
+      "gap": "Held as a subgroup without a complement. Missing: the statement on monics and left inverses, and the question why it is monic.",
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "grp.abelian.false-every-subgroup-is-a-summand.witness"
+        ]
+      },
+      "question": {
+        "state": "none"
+      }
+    },
+    {
+      "id": "S.t19.1",
+      "kind": "result",
+      "pdf": [
+        89,
+        89
+      ],
+      "about": "In sets every monic is a right inverse except a map from the empty set to a non-empty one.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.one-sided-inverses",
+        "cat.cancel.edges"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.one-sided-inverses.proof-send-each-value-back",
+          "cat.cancel.edges.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t19.2",
+      "kind": "result",
+      "pdf": [
+        89,
+        90
+      ],
+      "about": "That every epic function has a right inverse is a form of the axiom of choice.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.choice-formulations",
+        "cat.receipts.choice"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.choice-formulations.proof-choose-from-the-fibres"
+        ]
+      }
+    },
+    {
+      "id": "S.n8.2.many-left-inverses",
+      "kind": "argument",
+      "pdf": [
+        90,
+        90
+      ],
+      "about": "An arrow may have several left inverses.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.false-left-inverse-unique",
+        "x.grp.order.sets-families-multisets.08"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.t20",
+      "kind": "result",
+      "pdf": [
+        90,
+        90
+      ],
+      "about": "An arrow with a left and a right inverse has them equal, and this is its only inverse.",
+      "status": "partial",
+      "atoms": [
+        "grp.order.one-sided-inverses",
+        "grp.foundations.inverse-in-a-monoid-unique"
+      ],
+      "gap": "Held for maps and, as the same chain of equations, for monoids. Missing for arrows of a category.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.inverse-in-a-monoid-unique.proof-bracket-three-factors-two-ways"
+        ]
+      }
+    },
+    {
+      "id": "S.n8.2.idempotent",
+      "kind": "question",
+      "pdf": [
+        90,
+        91
+      ],
+      "about": "If one composite of two arrows is an identity, the other composite equals its own square.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Split idempotents in a category are not held; only endomorphisms of groups are treated. Closest: `grp.series.direct-factors-and-idempotents`.",
+      "proof": {
+        "compare": "not-held"
+      },
+      "question": {
+        "state": "none"
+      }
+    },
+    {
+      "id": "S.d32",
+      "kind": "definition",
+      "pdf": [
+        91,
+        91
+      ],
+      "about": "When one arrow undoes another, they are called a retraction and a section.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.section",
+        "cat.cancel.retraction"
+      ]
+    },
+    {
+      "id": "S.n8.3.polar",
+      "kind": "example",
+      "pdf": [
+        91,
+        91
+      ],
+      "about": "Projecting the punctured plane radially onto a circle is a retraction of the inclusion.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "This geometric example is not held. Closest: `top.homotopy.equivalence`."
+    },
+    {
+      "id": "S.d33",
+      "kind": "definition",
+      "pdf": [
+        91,
+        91
+      ],
+      "about": "A split monomorphism has a left inverse and a split epimorphism has a right inverse.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.retraction",
+        "cat.cancel.section"
+      ]
+    },
+    {
+      "id": "S.n8.3.choice-splits",
+      "kind": "remark",
+      "pdf": [
+        91,
+        91
+      ],
+      "about": "The axiom of choice can be read as the statement that every epimorphism of sets splits.",
+      "status": "exact",
+      "atoms": [
+        "cat.receipts.choice",
+        "grp.order.choice-formulations"
+      ]
+    }
+  ]
+}

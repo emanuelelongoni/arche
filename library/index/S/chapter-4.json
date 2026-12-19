@@ -1,0 +1,130 @@
+{
+  "edition": "S",
+  "chapter": "4",
+  "expected": {
+    "results": [],
+    "examples": [],
+    "definitions": [
+      "13"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.n4.1.arena",
+      "kind": "remark",
+      "pdf": [
+        44,
+        47
+      ],
+      "about": "Group theory needs functions, pairs and quotients; a universe of sets supplies copies of all the groups one wants.",
+      "status": "partial",
+      "atoms": [
+        "cat.size.setting"
+      ],
+      "gap": "The choice of a universe is held; the list of constructions that group theory needs from it is not."
+    },
+    {
+      "id": "S.d13",
+      "kind": "definition",
+      "pdf": [
+        48,
+        48
+      ],
+      "about": "The graph of a function is the set of ordered pairs of arguments and values.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.binary-relation",
+        "grp.order.family",
+        "grp.order.eg-partial-functions"
+      ]
+    },
+    {
+      "id": "S.n4.2.kuratowski",
+      "kind": "definition",
+      "pdf": [
+        48,
+        48
+      ],
+      "about": "An ordered pair can be implemented as a set by Kuratowski's device, one of several.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Ordered pairs are taken as known, with their equality rule. No atom builds them from sets or proves that the device recovers both members. Closest: `grp.order.cartesian-product`."
+    },
+    {
+      "id": "S.n4.2.graph-no-codomain",
+      "kind": "argument",
+      "pdf": [
+        48,
+        48
+      ],
+      "about": "A graph fixes the domain of a function but not its codomain.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.binary-relation",
+        "grp.order.family"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n4.2.big-functions",
+      "kind": "argument",
+      "pdf": [
+        48,
+        49
+      ],
+      "about": "The singleton function on all sets, and the membership relation, have no graph that is a set.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Missing: functions and relations defined on all sets are too big to have a set as graph. Closest: `cat.size.setting`.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n4.2.arbitrary-coding",
+      "kind": "argument",
+      "pdf": [
+        49,
+        51
+      ],
+      "about": "Since graphs can be coded in many ways, a graph represents a function rather than being it.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "No atom argues from the choice of coding, or the difference of type between a function and a set, that graphs only represent functions.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n4.2.pure-functions",
+      "kind": "remark",
+      "pdf": [
+        51,
+        51
+      ],
+      "about": "Category theory may be seen as a theory of functions that does not start from sets.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Not held; a programmatic remark."
+    },
+    {
+      "id": "S.n4.3.the-category",
+      "kind": "remark",
+      "pdf": [
+        52,
+        53
+      ],
+      "about": "\"The\" category of groups means the groups implemented in a fixed chosen universe.",
+      "status": "exact",
+      "atoms": [
+        "cat.size.setting",
+        "cat.size.groups"
+      ]
+    }
+  ]
+}

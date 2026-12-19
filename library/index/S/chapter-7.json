@@ -1,0 +1,456 @@
+{
+  "edition": "S",
+  "chapter": "7",
+  "expected": {
+    "results": [
+      "11"
+    ],
+    "examples": [],
+    "definitions": [
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.d21",
+      "kind": "definition",
+      "pdf": [
+        75,
+        75
+      ],
+      "about": "A subcategory keeps some objects and arrows, contains the identities and is closed under composition.",
+      "status": "partial",
+      "atoms": [
+        "cat.arrows.categories",
+        "cat.size.ends"
+      ],
+      "gap": "Defined only inside groups, and for full choices. Missing: the general notion and that the result is a category."
+    },
+    {
+      "id": "S.n7.1.subcategory-examples",
+      "kind": "example",
+      "pdf": [
+        75,
+        76
+      ],
+      "about": "Examples run from finite sets in sets and abelian groups in groups to choices that restrict the arrows.",
+      "status": "partial",
+      "atoms": [
+        "cat.size.dots",
+        "cat.size.ends"
+      ],
+      "gap": "Missing: examples that keep the objects and drop arrows, set against full ones."
+    },
+    {
+      "id": "S.d22",
+      "kind": "definition",
+      "pdf": [
+        76,
+        76
+      ],
+      "about": "A subcategory is full when it keeps every arrow between its objects.",
+      "status": "exact",
+      "atoms": [
+        "cat.size.ends"
+      ]
+    },
+    {
+      "id": "S.n7.1.grp-not-in-set",
+      "kind": "argument",
+      "pdf": [
+        76,
+        76
+      ],
+      "about": "The category of groups is not a subcategory of sets, since a group is more than its set of elements.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Missing: why one underlying set carries several groups, so that Grp is not a subcategory of Set. Closest: `cat.forget.reflects`.",
+      "proof": {
+        "compare": "not-held"
+      },
+      "question": {
+        "state": "none"
+      }
+    },
+    {
+      "id": "S.d23",
+      "kind": "definition",
+      "pdf": [
+        76,
+        77
+      ],
+      "about": "The product of two categories has pairs of objects and pairs of arrows, with componentwise composition.",
+      "status": "partial",
+      "atoms": [
+        "cat.receipts.rest.witness"
+      ],
+      "gap": "Only the product of Set with itself is described, inside a proof. Missing: the general definition and the check of the laws."
+    },
+    {
+      "id": "S.d24.1",
+      "kind": "definition",
+      "pdf": [
+        77,
+        77
+      ],
+      "about": "A congruence on a category relates only parallel arrows and is respected by composition on either side.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Held for groups only; missing for the arrows of a category. Closest: `grp.order.well-defined-operation`."
+    },
+    {
+      "id": "S.d24.2",
+      "kind": "definition",
+      "pdf": [
+        77,
+        77
+      ],
+      "about": "The quotient category has the same objects and classes of arrows.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Missing: the definition, that composites are well defined, and the category laws. Closest: `grp.cosets.quotient-group`.",
+      "print": {
+        "where": "claim",
+        "fault": "incomplete",
+        "note": "The definition does not say how classes compose or what the identities are; it needs $[g]\\circ[f]=[g\\circ f]$ and identities $[1_A]$."
+      }
+    },
+    {
+      "id": "S.n7.1.htop",
+      "kind": "example",
+      "pdf": [
+        77,
+        77
+      ],
+      "about": "Continuous maps taken up to homotopy give the homotopy category.",
+      "status": "partial",
+      "atoms": [
+        "top.homotopy.equivalence"
+      ],
+      "gap": "Homotopy of maps is defined. Missing: it is an equivalence relation respected by composition, and the category hTop."
+    },
+    {
+      "id": "S.n7.1.monoid-quotient",
+      "kind": "question",
+      "pdf": [
+        77,
+        77
+      ],
+      "about": "Quotienting a monoid and then forming its category agrees with doing the two in the other order.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The quotient monoid is held (associativity and identity pass to the classes). Missing: the category of a monoid, the quotient category, and the comparison of the two routes. Closest: `cat.group.one-object`, `grp.order.well-defined-operation`, `x.grp.cosets.quotient-group.23`, `x.grp.order.well-defined-map.19`.",
+      "proof": {
+        "compare": "not-printed"
+      },
+      "question": {
+        "state": "none"
+      }
+    },
+    {
+      "id": "S.d25",
+      "kind": "definition",
+      "pdf": [
+        78,
+        78
+      ],
+      "about": "The opposite category has the same objects and arrows, with ends exchanged and composition reversed.",
+      "status": "exact",
+      "atoms": [
+        "cat.square.opposite",
+        "cat.square.opposite-laws"
+      ]
+    },
+    {
+      "id": "S.n7.2.ends-relative",
+      "kind": "argument",
+      "pdf": [
+        78,
+        78
+      ],
+      "about": "An arrow has its ends only relative to a category.",
+      "status": "exact",
+      "atoms": [
+        "cat.square.twice"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n7.2.double-opposite",
+      "kind": "argument",
+      "pdf": [
+        78,
+        78
+      ],
+      "about": "Reversing twice gives back the category, so every category is an opposite.",
+      "status": "exact",
+      "atoms": [
+        "cat.square.twice"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.square.twice.proof"
+        ]
+      },
+      "print": {
+        "where": "claim",
+        "fault": "edge-case",
+        "note": "It is said that each category is the opposite of some other one; the opposite may be the category itself, for example when there is one object and one arrow."
+      }
+    },
+    {
+      "id": "S.n7.2.set-op",
+      "kind": "argument",
+      "pdf": [
+        78,
+        78
+      ],
+      "about": "The opposite of the category of sets is not an unfamiliar object: it is in effect the complete atomic Boolean algebras.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The correspondence between functions and complete homomorphisms of power sets in the other direction is not held. Closest: `cat.square.opposite`.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.d26",
+      "kind": "definition",
+      "pdf": [
+        79,
+        79
+      ],
+      "about": "The dual of a formula about arrows exchanges source with target and reverses each composite.",
+      "status": "partial",
+      "atoms": [
+        "cat.square.dual-rule"
+      ],
+      "gap": "Given as a rule for the formulas in use, not as an operation on all formulas of a fixed first-order language."
+    },
+    {
+      "id": "S.n7.2.axioms-self-dual",
+      "kind": "argument",
+      "pdf": [
+        79,
+        79
+      ],
+      "about": "The dual of each category axiom is again an axiom.",
+      "status": "exact",
+      "atoms": [
+        "cat.square.opposite-laws"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.square.opposite-laws.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t11",
+      "kind": "result",
+      "pdf": [
+        79,
+        80
+      ],
+      "about": "If the axioms entail a claim about categories, they entail its dual.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The principle is recorded as open. Missing: the statement, the proof by dualising a derivation, and the proof by reading the claim in the opposite category. Closest: `cat.square.dual-rule`, `cat.square.opposite-laws`.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.d27.provisional",
+      "kind": "definition",
+      "pdf": [
+        81,
+        81
+      ],
+      "about": "A first attempt takes the arrows of a slice category to be bare arrows making a triangle commute.",
+      "status": "partial",
+      "atoms": [
+        "cat.square.slice"
+      ],
+      "gap": "The atom remarks that Smith first records the bare arrow and later revises this. It does not show why that version fails.",
+      "question": {
+        "state": "none"
+      }
+    },
+    {
+      "id": "S.n7.3.snag",
+      "kind": "argument",
+      "pdf": [
+        81,
+        82
+      ],
+      "about": "One arrow can make many triangles commute, so bare arrows would lack a unique source and target and one identity would serve several objects.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Missing: the failure of the first definition, by way of distinct identities on distinct objects. Closest: `cat.square.slice`, `cat.size.ends`.",
+      "proof": {
+        "compare": "not-held"
+      },
+      "question": {
+        "state": "none"
+      }
+    },
+    {
+      "id": "S.d27",
+      "kind": "definition",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "An object of the slice over X is an arrow into X, and an arrow of it is a commuting triangle.",
+      "status": "exact",
+      "atoms": [
+        "cat.square.slice"
+      ]
+    },
+    {
+      "id": "S.n7.3.adjust",
+      "kind": "question",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "How must identities and composites be restated when arrows are triangles?",
+      "status": "partial",
+      "atoms": [
+        "cat.square.slice"
+      ],
+      "gap": "The answer is in the definition; no problem asks for it, and the laws are not checked.",
+      "question": {
+        "state": "none"
+      }
+    },
+    {
+      "id": "S.n7.3.coloured",
+      "kind": "example",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "Finite sets over an n-element set are finite sets coloured with n colours.",
+      "status": "partial",
+      "atoms": [
+        "grp.actions.colouring-action",
+        "cat.square.slice"
+      ],
+      "gap": "A colouring is held as a function $X\\to K$. Missing: colour-preserving maps as arrows, and the reading of the slice over $K$."
+    },
+    {
+      "id": "S.n7.3.coslice",
+      "kind": "definition",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "The coslice under X has arrows out of X as objects; it is dual to the slice.",
+      "status": "exact",
+      "atoms": [
+        "cat.square.coslice",
+        "cat.square.dual"
+      ],
+      "question": {
+        "state": "part",
+        "atoms": [
+          "cat.square.dual"
+        ]
+      }
+    },
+    {
+      "id": "S.n7.3.pointed",
+      "kind": "example",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "Sets or spaces under a one-point object are pointed sets or pointed spaces.",
+      "status": "partial",
+      "atoms": [
+        "cat.forget.point",
+        "cat.internal.point",
+        "cat.square.coslice"
+      ],
+      "gap": "Points as maps from a singleton, and marked groups as a comma category under one, are held. Missing: the coslice of sets or of spaces under a point read as pointed sets or spaces."
+    },
+    {
+      "id": "S.d28",
+      "kind": "definition",
+      "pdf": [
+        82,
+        83
+      ],
+      "about": "The arrow category has arrows as objects and commuting squares as arrows.",
+      "status": "partial",
+      "atoms": [
+        "cat.receipts.square"
+      ],
+      "gap": "Given for the category of sets only. Missing: an arbitrary base category."
+    },
+    {
+      "id": "S.n7.4.composition",
+      "kind": "question",
+      "pdf": [
+        83,
+        83
+      ],
+      "about": "How do commuting squares compose, and what are the identities?",
+      "status": "partial",
+      "atoms": [
+        "cat.receipts.square"
+      ],
+      "gap": "Componentwise composition is stated for sets; no problem asks for it and the pasting argument is not given.",
+      "proof": {
+        "compare": "not-printed"
+      },
+      "question": {
+        "state": "none"
+      }
+    },
+    {
+      "id": "S.n7.4.variable-sets",
+      "kind": "example",
+      "pdf": [
+        83,
+        83
+      ],
+      "about": "An object of the arrow category of sets can be read as a set changing between two stages.",
+      "status": "partial",
+      "atoms": [
+        "cat.receipts.square",
+        "cat.receipts.stages"
+      ],
+      "gap": "The objects $A_0\\to A_1$ and their squares are defined. Missing: the reading of such an object as one set changing between two stages."
+    },
+    {
+      "id": "S.n7.3.economical-objects",
+      "kind": "remark",
+      "pdf": [
+        81,
+        81
+      ],
+      "about": "With the base object fixed, an object of a slice can be given by its arrow alone.",
+      "status": "exact",
+      "atoms": [
+        "cat.square.slice"
+      ]
+    }
+  ]
+}

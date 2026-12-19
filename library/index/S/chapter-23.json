@@ -1,0 +1,480 @@
+{
+  "edition": "S",
+  "chapter": "23",
+  "expected": {
+    "results": [
+      "107",
+      "108",
+      "109",
+      "110",
+      "111"
+    ],
+    "examples": [],
+    "definitions": [
+      "91",
+      "92",
+      "93",
+      "94"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.n23.1.subset-limit",
+      "kind": "argument",
+      "pdf": [
+        216,
+        217
+      ],
+      "about": "In Set a subset with its inclusion is an equaliser of its characteristic function and the constant function true.",
+      "status": "partial",
+      "atoms": [
+        "cat.cues.classifier.proof-equaliser",
+        "cat.cues.row"
+      ],
+      "gap": "No statement says that an injection is an equaliser of its row and the constant row yes. It is steps 1 to 3 of the second proof of cat.cues.classifier, with a Lean theorem (CharacteristicEqualiser.equaliser).",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.cues.classifier.proof-equaliser"
+        ]
+      }
+    },
+    {
+      "id": "S.n23.2.inclusion-monic",
+      "kind": "argument",
+      "pdf": [
+        217,
+        218
+      ],
+      "about": "In Set a monic into $X$ is an inclusion up to an isomorphism of its source, and each such composite is monic.",
+      "status": "partial",
+      "atoms": [
+        "cat.receipts.image",
+        "cat.quotients.comparison",
+        "cat.cancel.injective"
+      ],
+      "gap": "The factorisation through the image is held. That $i\\circ u$ is monic for an isomorphism $u$, and the two-way dictionary itself, are not stated.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.d91",
+      "kind": "definition",
+      "pdf": [
+        218,
+        218
+      ],
+      "about": "A subobject of $X$ is an object together with a monic into $X$.",
+      "status": "partial",
+      "atoms": [
+        "cat.cues.subobject",
+        "cat.receipts.sub",
+        "cat.receipts.meet"
+      ],
+      "gap": "Single monics are called subobjects by definition only in Set. In a general category cat.receipts.sub introduces the classes, and cat.receipts.meet uses the word subobject in passing.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n23.2.grp",
+      "kind": "example",
+      "pdf": [
+        218,
+        218
+      ],
+      "about": "In Grp a subobject of $G$ is a group with a monic homomorphism into $G$, whether or not it is literally a subgroup.",
+      "status": "partial",
+      "atoms": [
+        "grp.homs.kinds-of-homomorphism"
+      ],
+      "gap": "Embeddings are held by the name monomorphism for an injective homomorphism. That the monic arrows of Grp are the injective homomorphisms is not stated.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.d92",
+      "kind": "definition",
+      "pdf": [
+        219,
+        219
+      ],
+      "about": "One subobject is included in another when it factors through it; mutual inclusion is equivalence.",
+      "status": "exact",
+      "atoms": [
+        "cat.receipts.sub",
+        "cat.receipts.meet-classes",
+        "cat.cues.equivalent"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n23.3.mediating",
+      "kind": "argument",
+      "pdf": [
+        219,
+        219
+      ],
+      "about": "The arrow that shows an inclusion of subobjects is itself monic and is the only one.",
+      "status": "partial",
+      "atoms": [
+        "cat.cancel.retraction.proof"
+      ],
+      "gap": "That the factor is monic is step 2 of the proof that a split arrow is monic (Lean: Retractions.firstFactor), but it is stated nowhere for subobjects. Uniqueness of the factor is not stated either.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t107.1",
+      "kind": "result",
+      "pdf": [
+        219,
+        219
+      ],
+      "about": "Inclusion of subobjects is a preorder.",
+      "status": "partial",
+      "atoms": [
+        "cat.receipts.meet-classes",
+        "cat.receipts.sub"
+      ],
+      "gap": "Used inside proofs and presupposed by the definition of Sub(D). No atom states reflexivity and transitivity. Lean has both in any category: SubobjectMeets.Monic.refl and Monic.Le.trans.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t107.2",
+      "kind": "result",
+      "pdf": [
+        219,
+        219
+      ],
+      "about": "Equivalence of subobjects is an equivalence relation.",
+      "status": "partial",
+      "atoms": [
+        "cat.receipts.sub",
+        "grp.order.preorder-quotient"
+      ],
+      "gap": "Presupposed when classes are formed. Not stated for subobjects. Lean has it in any category as SubobjectMeets.Monic.setoid.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t107.3",
+      "kind": "result",
+      "pdf": [
+        219,
+        219
+      ],
+      "about": "Two subobjects are equivalent exactly when they factor through each other by an isomorphism.",
+      "status": "partial",
+      "atoms": [
+        "cat.cues.inverses"
+      ],
+      "gap": "Proved only for injections of sets, by evaluating at elements. The statement for monics in any category (and Theorem 23 behind it) is missing.",
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "cat.cues.inverses.proof"
+        ]
+      },
+      "record": "S.p216-219.triangles"
+    },
+    {
+      "id": "S.t108.1",
+      "kind": "result",
+      "pdf": [
+        220,
+        220
+      ],
+      "about": "The identity of $X$ is a greatest subobject of $X$.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Statement and proof. That an identity is monic is only step 1 of cat.cancel.retraction.proof (Lean: Retractions.identityMonic).",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t108.2",
+      "kind": "result",
+      "pdf": [
+        220,
+        220
+      ],
+      "about": "In a Cartesian closed category with an initial object, $0\\to X$ is a least subobject.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Statement and proof; depends on Theorem 80(4).",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.n23.4.set-image",
+      "kind": "argument",
+      "pdf": [
+        220,
+        220
+      ],
+      "about": "In Set $f[X]$ lies below every subobject of $Y$ through which $f$ factors, and in general not above it.",
+      "status": "partial",
+      "atoms": [
+        "cat.quotients.comparison",
+        "cat.receipts.image"
+      ],
+      "gap": "The factorisation of $f$ through its image is held. Minimality among all factorising subobjects, and an example where there is no arrow back, are missing.",
+      "proof": {
+        "compare": "not-held"
+      },
+      "question": {
+        "state": "none"
+      }
+    },
+    {
+      "id": "S.d93",
+      "kind": "definition",
+      "pdf": [
+        221,
+        221
+      ],
+      "about": "An image of $f$ is a least subobject of its target through which $f$ factors.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The definition.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n23.4.unique",
+      "kind": "argument",
+      "pdf": [
+        221,
+        221
+      ],
+      "about": "An arrow need not have an image; if it has one, the factor $e$ and the comparison $u$ are unique.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The two cancellations, and an arrow without an image.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.n23.5.singleton",
+      "kind": "example",
+      "pdf": [
+        221,
+        221
+      ],
+      "about": "In Set a singleton has more than a set of subobjects, but only two up to equivalence.",
+      "status": "partial",
+      "atoms": [
+        "cat.receipts.image"
+      ],
+      "gap": "The two classes follow from the image correspondence. That there is a proper class of monics is not said.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.t109",
+      "kind": "result",
+      "pdf": [
+        221,
+        221
+      ],
+      "about": "In Set the subsets of $X$ correspond one-to-one with the classes of subobjects of $X$.",
+      "status": "exact",
+      "atoms": [
+        "cat.receipts.image",
+        "cat.cues.same"
+      ],
+      "note": "The atom quotes the result. It has a Lean certificate but no written proof.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "id": "S.n23.5.grp-vect",
+      "kind": "example",
+      "pdf": [
+        221,
+        221
+      ],
+      "about": "Classes of subobjects in Grp correspond to subgroups, and in vector spaces to subspaces.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Both correspondences. They depend on monic meaning injective in these categories.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n23.5.top",
+      "kind": "question",
+      "pdf": [
+        221,
+        221
+      ],
+      "about": "Explain why classes of subobjects in Top do not match subspaces.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "A monic continuous map whose source has a finer topology than the subspace topology on its image. The bijection of cat.arrows.continuous would serve as the example.",
+      "proof": {
+        "compare": "not-printed"
+      },
+      "question": {
+        "state": "none"
+      }
+    },
+    {
+      "id": "S.n23.5.convention",
+      "kind": "remark",
+      "pdf": [
+        222,
+        222
+      ],
+      "about": "Some authors take classes of monics, and not single monics, as the subobjects.",
+      "status": "exact",
+      "atoms": [
+        "cat.receipts.sub",
+        "cat.receipts.meet-classes"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "record": "S.p220-223.meet"
+    },
+    {
+      "id": "S.d94",
+      "kind": "definition",
+      "pdf": [
+        222,
+        222
+      ],
+      "about": "An intersection of two subobjects is the diagonal of a pullback of their monics.",
+      "status": "exact",
+      "atoms": [
+        "cat.receipts.meet"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n23.6.monic",
+      "kind": "argument",
+      "pdf": [
+        223,
+        223
+      ],
+      "about": "The legs and the diagonal of that pullback are monic, so an intersection is a subobject.",
+      "status": "exact",
+      "atoms": [
+        "cat.receipts.meet"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.receipts.meet.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t110",
+      "kind": "result",
+      "pdf": [
+        223,
+        223
+      ],
+      "about": "Any two intersections of the same pair are equivalent.",
+      "status": "exact",
+      "atoms": [
+        "cat.receipts.meet-classes"
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "cat.receipts.meet-classes.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t111",
+      "kind": "result",
+      "pdf": [
+        223,
+        223
+      ],
+      "about": "The intersection is a greatest lower bound of the two subobjects.",
+      "status": "exact",
+      "atoms": [
+        "cat.receipts.meet"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.receipts.meet.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n23.6.subsets",
+      "kind": "remark",
+      "pdf": [
+        223,
+        223
+      ],
+      "about": "The subsets of a set form an algebra in which intersections are infima.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-power-set-lattice",
+        "cat.receipts.set"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n23.1.order",
+      "kind": "remark",
+      "pdf": [
+        216,
+        216
+      ],
+      "about": "Monics must be taken as subobjects before truth values are defined; subobjects cannot first be defined as pullbacks of true.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The remark on the order of definitions.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n23.4.set-source",
+      "kind": "argument",
+      "pdf": [
+        221,
+        221
+      ],
+      "about": "In Set the source of a categorial image of $f$ is in bijection with $f[X]$.",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The statement; it follows from the minimality of $f[X]$ and the uniqueness of least subobjects.",
+      "proof": {
+        "compare": "not-held"
+      }
+    }
+  ]
+}

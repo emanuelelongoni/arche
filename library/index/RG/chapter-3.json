@@ -167,7 +167,14 @@
       "atoms": [
         "grp.permutations.cycle",
         "grp.permutations.finitary-permutation"
-      ]
+      ],
+      "print": {
+        "fault": "false",
+        "note": "Disjointness is restated as: a point is moved by one permutation if and only if the other fixes it. A point fixed by both breaks this. Only one direction holds: a point moved by one is fixed by the other.",
+        "corrected": [
+          "grp.permutations.cycle"
+        ]
+      }
     },
     {
       "id": "RG.n3.nonabelian",
@@ -225,7 +232,7 @@
         66,
         66
       ],
-      "about": "A cycle of length $k$ can be written in $k$ ways, one for each starting point.",
+      "about": "A cycle of length $k \\ge 2$ can be written in $k$ ways, one for each starting point.",
       "status": "exact",
       "atoms": [
         "grp.permutations.eg-cycles-names-and-inverses",
@@ -236,7 +243,48 @@
         "atoms": [
           "grp.permutations.eg-cycles-names-and-inverses"
         ]
+      },
+      "print": {
+        "fault": "edge-case",
+        "note": "The count fails for $k = 1$: every 1-cycle is the identity, so it has one spelling for each point of $X$.",
+        "corrected": [
+          "grp.permutations.eg-cycles-names-and-inverses"
+        ]
       }
+    },
+    {
+      "id": "RG.n3.cycle-or-arrangement",
+      "kind": "argument",
+      "pdf": [
+        66,
+        66
+      ],
+      "about": "The same symbols read as a cycle and as a row of images give different permutations.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.eg-cycles-names-and-inverses"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.permutations.eg-cycles-names-and-inverses"
+        ],
+        "note": "Both compare the two readings on an example"
+      }
+    },
+    {
+      "id": "RG.n3.product-of-cycles",
+      "kind": "example",
+      "pdf": [
+        66,
+        66
+      ],
+      "about": "Compute values of $(1\\,4\\,2)(4\\,5\\,3)$ in $S_6$ by applying the right-hand factor first.",
+      "status": "exact",
+      "atoms": [
+        "grp.permutations.eg-cycles-products-right-to-left"
+      ],
+      "note": "Our second product there differs from the printed one by renaming the points."
     },
     {
       "id": "RG.n3.power-of-cycle-not-a-cycle",
@@ -332,7 +380,7 @@
         68,
         68
       ],
-      "about": "Two ways to write a $k$-cycle as a product of $k-1$ transpositions, and the identity as the square of a transposition.",
+      "about": "A $k$-cycle with $k \\ge 2$ is a product of $k-1$ transpositions through its first entry, and a 1-cycle is the square of a transposition.",
       "status": "exact",
       "atoms": [
         "grp.permutations.cycle-as-transpositions",
@@ -558,7 +606,7 @@
         70,
         70
       ],
-      "about": "The conjugacy classes of $S_n$ correspond to the cycle types, that is, to the partitions of $n$.",
+      "about": "The conjugacy classes of $S_n$ correspond one to one to the cycle types.",
       "status": "exact",
       "atoms": [
         "grp.permutations.number-of-classes-of-sn",
@@ -569,7 +617,8 @@
         "atoms": [
           "grp.permutations.number-of-classes-of-sn.proof-classes-match-partitions"
         ]
-      }
+      },
+      "note": "We count the types as the partitions of $n$."
     },
     {
       "id": "RG.n3.classes-of-s4",
@@ -672,7 +721,8 @@
         "atoms": [
           "grp.permutations.eg-cayley-search-in-symmetric-groups"
         ]
-      }
+      },
+      "note": "Cayley's theorem is stated for every group. Our worked examples of the search take finite groups."
     },
     {
       "id": "RG.n3.galois-table",
@@ -686,7 +736,7 @@
       "atoms": [
         "grp.permutations.coherent-table"
       ],
-      "note": "We call such a table coherent."
+      "note": "We call such a table coherent, and we ask for distinct rows."
     },
     {
       "id": "RG.n3.galois-table-subgroup",
@@ -704,7 +754,8 @@
         "compare": "same",
         "atoms": [
           "grp.permutations.coherent-table-is-coset.proof-transition-sets-are-translates"
-        ]
+        ],
+        "note": "For the converse we first write the rows as a coset of the subgroup. The book compares two of the sets directly, by the same quotient of permutations"
       }
     },
     {
@@ -714,7 +765,7 @@
         74,
         74
       ],
-      "about": "These tables correspond to the subgroups of the finite symmetric groups. By Cayley's theorem they give every finite group up to isomorphism.",
+      "about": "The sets of permutations that come from these tables are the subgroups of the finite symmetric groups, so by Cayley's theorem they give every finite group up to isomorphism.",
       "status": "exact",
       "atoms": [
         "grp.permutations.coherent-table-is-coset",
@@ -972,8 +1023,10 @@
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.free.reduced-words.proof-cancel-the-last-insertion"
-        ]
+          "grp.free.reduced-words.proof-cancel-the-last-insertion",
+          "grp.free.free-equivalence-by-reduced-form.proof-insertion-is-undone-by-reduction"
+        ],
+        "note": "The first proof gives the one reduced word, the second that it is the least and the only shortest"
       }
     },
     {
@@ -992,7 +1045,8 @@
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.free.reduced-words.proof-cancel-the-last-insertion"
+          "grp.free.reduced-words.proof-cancel-the-last-insertion",
+          "grp.free.free-equivalence-by-reduced-form.proof-insertion-is-undone-by-reduction"
         ]
       }
     },
@@ -1250,7 +1304,7 @@
       "print": {
         "where": "answer",
         "fault": "edge-case",
-        "note": "The answer, agreement up to a shift, needs $k \\ge 2$. Every 1-cycle is the identity, so $(a) = (b)$ for all $a$ and $b$.",
+        "note": "The answer, agreement up to a shift, needs $k \\ge 2$. Every 1-cycle is the identity, so $(a) = (b)$ for all $a$ and $b$. The index is also said to wrap round from $n$, where $k$ is meant.",
         "corrected": [
           "x.grp.permutations.cycles.04.solution"
         ]
@@ -1333,7 +1387,7 @@
           "x.grp.permutations.cycles.23.solution"
         ]
       },
-      "note": "Our numbers differ from the printed ones by renaming the points."
+      "note": "Each of our two permutations is the printed one with its points renamed, but no single renaming does both."
     },
     {
       "id": "RG.x3.7.b",
@@ -1768,7 +1822,8 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.grp.permutations.generators-of-sn.13.solution"
+          "x.grp.permutations.generators-of-sn.13.solution",
+          "grp.permutations.generators-of-sn.proof-conjugate-up-from-two-generators"
         ]
       }
     },
@@ -2069,7 +2124,8 @@
       "about": "Prove the universal property of the free group.",
       "status": "exact",
       "atoms": [
-        "grp.free.universal-property"
+        "grp.free.universal-property",
+        "x.grp.free.free-group.16"
       ],
       "answer": {
         "pdf": [
@@ -2086,9 +2142,11 @@
         "fault": "incomplete",
         "note": "The check that the map respects products leaves out the case where the two words cancel at the junction. In the definition of the map the last factor should be $h_n^{e_n}$, not $h_1^{e_1}$.",
         "corrected": [
-          "grp.free.universal-property.proof-evaluate-words"
+          "grp.free.universal-property.proof-evaluate-words",
+          "x.grp.free.free-group.16"
         ]
-      }
+      },
+      "note": "Our problem asks for one step: the products of two words that cancel where they meet."
     }
   ]
 }

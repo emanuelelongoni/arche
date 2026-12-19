@@ -23,7 +23,7 @@ body: |-
   $$F(g^{-1}) \circ F(g) = F(g^{-1} \circ g) = F(1_{\star_G}) = 1_{\star_H}, \qquad F(g) \circ F(g^{-1}) = F(g \circ g^{-1}) = F(1_{\star_G}) = 1_{\star_H}.$$
   So $F(g^{-1})$ is an inverse of the arrow $F(g)$. By part 4 of [[cat.group.one-object]] the only such arrow is $F(g)^{-1}$. This is part 4. $\blacksquare$
 
-  *Where the hypotheses enter.* Inverses in $H$ are used in step 2 and, through the cited uniqueness, in step 5. Inverses in $G$ are used only in step 5. Smith works with monoids, where the cancellation in step 2 is not available. There he puts $f(e) = d$, with $d$ the identity of the target, into the definition of a homomorphism. Steps 1 and 3 need the same order of composition in both categories. Neither group has to be commutative.
+  *Where the hypotheses enter.* Inverses in $H$ are used in step 2 and, through the cited uniqueness, in step 5. Inverses in $G$ are used only in step 5. Smith works with monoids. Step 2 does not apply to them, because it uses an inverse in $H$. He puts $f(e) = d$, with $d$ the identity of the target, into the definition of a homomorphism. Steps 1 and 3 need the same order of composition in both categories. Neither group has to be commutative.
 source:
   path: library/sources/S.p060-063.one-object.json
   part: functors.proof
@@ -65,3 +65,13 @@ steps:
   - back
 - id: inverses
   output: Functor laws give both inverse equations for F(g⁻¹), which is therefore the inverse of F(g).
+lean:
+  path: lean/Arche/Lessons/Category/OneObject.lean
+  declaration: Arche.Lessons.Category.OneObject.homomorphismsAreFunctors
+  scope: All four parts, for any two groups and any two types with exactly one object, in four independent
+    universes. A homomorphism is a ProductMap, a function with the product rule and nothing else, and Functor
+    asks for both functor laws. The helpers follow the steps. preservesComposite is step 1, preservesIdentity
+    is the cancellation in step 2, toMap is step 3 and uses map_comp only. toFunctor and toMap are the two
+    named passages, and mapRoundTrip and functorRoundTrip are the two round trips in step 4. preservesInverse
+    is step 5, which ends with inverseForced from the one-object theorem. Composition is written in diagram
+    order. Mathlib's MonoidHom and SingleObj are not used.

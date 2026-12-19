@@ -54,6 +54,7 @@ steps:
   output: Composing with e on either side changes nothing, so the data form a category.
   after:
   - ends
+  - associativity
 - id: identity-forced
   output: An arrow that acts as an identity on one side equals e, as testing it on e shows.
   after:
@@ -67,3 +68,11 @@ steps:
   after:
   - associativity
   - inverses
+lean:
+  path: lean/Arche/Lessons/Category/OneObject.lean
+  declaration: Arche.Lessons.Category.OneObject.groupAsCategory
+  scope: All four parts and the trivial case, for any group and any type with exactly one object, in independent
+    universes. The category is oneObject, built on the structure CatOn, with composition written in diagram
+    order. The helpers follow the steps. composite is step 1, associative step 2, identities step 3, identityForced
+    step 4, inverseArrow step 5 and inverseForced step 6, with both chains of equalities. The helpers for steps
+    1 to 4 and the category oneObject itself are stated for any monoid. That is the remark on Smith's generality.

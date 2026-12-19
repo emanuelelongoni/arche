@@ -49,3 +49,10 @@ steps:
   output: i = i ∘ 1 goes through ℕ, and i = 1 ∘ i goes through ℤ.
 - id: not-isomorphic
   output: Every homomorphism from ℤ to ℕ sends 1 and 0 to 0, so none is an isomorphism.
+lean:
+  path: lean/Arche/Lessons/Category/Factorisations.lean
+  declaration: Arche.Lessons.Category.Factorisations.differentMiddle
+  scope: The category of all monoids in the lowest universe, with the sums written as products. The first two clauses
+    are step 1, integersToNatural and noIsomorphism are step 2. The other clauses give a bijection between the
+    two sets, repeat for test monoids in every universe that the inclusion cancels on both sides, and refute the
+    claim.

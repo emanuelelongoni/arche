@@ -46,3 +46,11 @@ steps:
     of C ∩ C′.
   after:
   - image-of-j
+lean:
+  path: lean/Arche/Lessons/Category/Factorisations.lean
+  declaration: Arche.Lessons.Category.Factorisations.throughImage
+  scope: Both parts and the remark on the empty set, for sets in one arbitrary universe. factorThrough is step 1,
+    imageOfForget step 2, glued and glueIso step 3. The disjoint union is the set of pairs with label 0 or 1.
+    Surjective and injective functions are passed to epic and monic arrows by the certificates of the cited
+    atoms. For an empty source the map onto the image is an isomorphism between empty sets. Lean does not say
+    that the two empty sets are the same.

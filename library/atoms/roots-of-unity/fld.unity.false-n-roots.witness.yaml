@@ -51,3 +51,15 @@ relations:
   target: fld.unity.separable-iff
   reason: When n = 0 in F the criterion gives one multiple root, namely 1. Here n = p and every root is that
     one.
+annotations:
+  quoted:
+  - 'The power rule for formal derivatives and the binomial theorem. See Polynomial.derivative_X_pow and add_pow.'
+  - 'A prime dividing a product of integers divides one of the factors. See Nat.Prime.dvd_mul.'
+lean:
+  path: lean/Arche/Lessons/RootsOfUnity.lean
+  declaration: Arche.RootsOfUnity.false_n_roots
+  scope: |-
+    The first conjunct holds for every prime p and every algebraic closure of the field of p elements. It gives
+    the zero derivative (step 1), the identity Xᵖ − 1 = (X − 1)ᵖ (step 2), the root set {1} with 1 < p, and so a
+    number of roots different from p (step 3). The binomial coefficients are handled in add_one_pow_prime as in the
+    prose. The second conjunct negates the universal claim, at p = 2. The true case in the claim is distinct_roots.

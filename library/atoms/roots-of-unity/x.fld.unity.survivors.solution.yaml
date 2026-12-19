@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* In characteristic $p$ the factor $p^e$ of the exponent comes out as a power of the whole polynomial. It repeats roots and creates no new ones. What remains is $X^k - 1$, whose roots are all different by the derivative.
 
-  Let $\Omega$ be an algebraic closure of $F$. Both have characteristic $p$.
+  Since $F$ has $p^m$ elements, its characteristic is $p$ by [[fld.finite.quoted-characteristic]]. Let $\Omega$ be an algebraic closure of $F$. It contains $F$, so it has characteristic $p$ too.
 
   *Step 1: take the factor $p^e$ out.* For $0 < i < p$ the prime $p$ divides $\binom{p}{i}$, because it divides $p! = \binom{p}{i}\, i!\,(p-i)!$ and divides neither $i!$ nor $(p-i)!$. So $(u + 1)^p = u^p + 1$ for every $u \in F[X]$. Apply this $e$ times to get $(u + 1)^{p^e} = u^{p^e} + 1$. With $u = X^k - 1$ it reads $X^{kp^e} = (X^k - 1)^{p^e} + 1$, that is,
   $$X^n - 1 = (X^k - 1)^{p^e}.$$
@@ -20,7 +20,7 @@ body: |-
 
   *Extreme cases.* If $p \nmid n$, then $e = 0$ and $k = n$, so all $n$ roots are distinct. If $n$ is a power of $p$, then $k = 1$ and the only $n$th root of unity is $1$.
 
-  *Where the hypotheses enter.* Characteristic $p$ is used in step 1, and $p \nmid k$ in step 3. The finiteness of $F$ is not used. The same four steps give $k$ roots over every field of characteristic $p$.
+  *Where the hypotheses enter.* Characteristic $p$ is used in step 1, and $p \nmid k$ in step 3. The size of $F$ is used only to find its characteristic. The same four steps give $k$ roots over every field of characteristic $p$.
 source:
   path: library/sources/F.x6.3.json
   part: survivors.solution
@@ -28,7 +28,11 @@ solves: x.fld.unity.survivors
 references:
 - F.x6.3.answer
 - fld.unity.separable-iff
+- fld.finite.quoted-characteristic
 requires:
+- atom: fld.finite.quoted-characteristic
+  capability: apply
+  reason: Deduce characteristic p from the number of elements of F.
 - atom: fld.unity.separable-iff
   capability: apply
   reason: Exclude multiple roots of Xᵏ − 1 from k ≠ 0 in F.
@@ -59,3 +63,17 @@ relations:
 - relation: contrasts-with
   target: fld.unity.false-n-roots.witness
   reason: The witness is the case n = p over the field of p elements, where k = 1 and only the root 1 is left.
+annotations:
+  quoted:
+  - 'The binomial theorem, and the fact that a prime dividing a product of integers divides one of the factors. See add_pow and Nat.Prime.dvd_mul.'
+  - 'A positive integer n is kpᵉ with p not dividing k. See Nat.exists_eq_pow_mul_and_not_dvd.'
+  - 'In characteristic p an integer k is 0 in F exactly when p divides k. See CharP.cast_eq_zero_iff.'
+lean:
+  path: lean/Arche/Lessons/RootsOfUnity.lean
+  declaration: Arche.RootsOfUnity.survivors_finite
+  scope: |-
+    Every finite field with pᵐ elements, p prime, every n ≥ 1 and every algebraic closure. The conjuncts are the
+    existence of k and e, the count k for any such k and e, the count n when p does not divide n, and the root set
+    {1} when n is a power of p. Step 1 is add_one_pow_prime, add_one_pow_prime_pow and collapse. Step 2 is
+    same_roots. Steps 3 and 4 are distinct_roots, which applies coprime and no_double and counts the linear factors.
+    The separate theorem survivors proves the count over every field of characteristic p, finite or not.

@@ -13,6 +13,9 @@ references:
 - arche.unity.divisible
 - fld.unity.separable-iff
 requires:
+- atom: fld.unity.separable-iff
+  capability: apply
+  reason: Exclude repeated linear factors when n ≠ 0 in F, for the case in which the claim is true.
 - atom: ring.witt.field
   capability: read
   reason: The claim ranges over all fields, including those of prime characteristic.

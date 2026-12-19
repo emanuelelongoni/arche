@@ -15,6 +15,7 @@ import Arche.Lessons.Category.CancelRules
 import Arche.Lessons.Category.CharacteristicEqualiser
 import Arche.Lessons.Category.Coequalisers
 import Arche.Lessons.Category.CofinalStages
+import Arche.Lessons.Category.CompleteCategories
 import Arche.Lessons.Category.ComposedArrows
 import Arche.Lessons.Category.ConcreteCategories
 import Arche.Lessons.Category.CommutingDrawings

@@ -1,0 +1,34 @@
+id: mod.tensor.balanced
+kind: definition
+cluster: tensor-hom
+status: draft
+body: |-
+  Let $R$ and $S$ be rings with $1$, not assumed commutative.
+
+  A **right $R$-module** is an abelian group $M$ with an action $(m, r) \mapsto mr$ that is additive in each variable and satisfies $(mr)r' = m(rr')$ and $m1 = m$. A map $f$ between right $R$-modules is **$R$-linear** if it is additive and $f(mr) = f(m)r$.
+
+  An **$(R, S)$-bimodule** is an abelian group $N$ that is a left $R$-module and a right $S$-module with
+  $$(rn)s = r(ns) \qquad \text{for all } r \in R,\ n \in N,\ s \in S .$$
+
+  Let $M$ be a right $R$-module and $N$ a left $R$-module. A map $\varphi \colon M \times N \to G$ into an abelian group is **$R$-balanced** if it is additive in each variable while the other is fixed, and
+  $$\varphi(mr, n) = \varphi(m, rn) \qquad \text{for all } m \in M,\ r \in R,\ n \in N .$$
+  A scalar may thus cross from the right of $m$ to the left of $n$. Nothing asks $G$ to have an action of $R$.
+
+  Suppose that $N$ is an $(R, S)$-bimodule and that $P$ is a right $S$-module. An $R$-balanced map $\varphi \colon M \times N \to P$ is **$S$-linear in $N$** if also $\varphi(m, ns) = \varphi(m, n)s$. The set of these maps is written $\operatorname{Bal}_{R,S}(M \times N, P)$.
+
+  *Commutative rings.* If the rings are commutative, every left module is a right module by $xr := rx$, and the bimodule law reads $r(sn) = s(rn)$. This is the convention in which Aluffi's main text is written.
+source:
+  path: library/sources/A.p539-542.tensor-hom.json
+  part: balanced
+references:
+- A.p535-538.balanced
+- A.p539-542.remark-3-3
+- A.p539-542.footnote-13
+- A.p539-542.bimodule
+requires:
+- atom: mod.balance.linear
+  capability: read
+  reason: Right modules and their linear maps are the left ones with the scalar written on the other side.
+- atom: ring.divisors.ring
+  capability: read
+  reason: R and S are rings with 1 whose multiplication need not commute.

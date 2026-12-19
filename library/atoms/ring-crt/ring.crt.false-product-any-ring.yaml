@@ -1,0 +1,25 @@
+id: ring.crt.false-product-any-ring
+kind: refuted-claim
+cluster: ring-crt
+status: draft
+body: |-
+  **False:** for every ring $R$ with $1$ and all two-sided ideals $I$ and $J$ of $R$ with $I + J = R$, the ring homomorphism
+  $$R/IJ \to R/I \times R/J, \qquad r + IJ \mapsto (r + I,\ r + J),$$
+  is an isomorphism.
+
+  Here $IJ$ is the two-sided ideal of all finite sums of products $xy$ with $x \in I$ and $y \in J$. It is contained in $I$ and in $J$, so the rule is well defined.
+source:
+  path: library/sources/R.p077-080.remainders.json
+  part: false-product
+references:
+- R.p077-080.surjective
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Read two-sided ideals with both absorption laws.
+- atom: ring.forced.classeslaw
+  capability: read
+  reason: The rule is given on classes by representatives.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: An isomorphism is injective, which is what fails.

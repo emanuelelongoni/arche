@@ -1,0 +1,43 @@
+id: ring.crt.kernel.proof
+kind: proof
+cluster: ring-crt
+status: draft
+proves: ring.crt.kernel
+body: |-
+  *Idea.* Everything in the product is tested one coordinate at a time, and each coordinate of $\varphi$ is a projection.
+
+  *Step 1: $\varphi$ is a ring homomorphism.* For $r, s \in R$, the rules for adding and multiplying classes give
+  $$\begin{aligned}
+  \varphi(r + s) &= (r + s + I,\ r + s + J) = \varphi(r) + \varphi(s), \\
+  \varphi(rs) &= (rs + I,\ rs + J) = \varphi(r)\,\varphi(s), \\
+  \varphi(1) &= (1 + I,\ 1 + J),
+  \end{aligned}$$
+  and the last pair is the identity of $R/I \times R/J$.
+
+  *Step 2: the kernel.* A pair is zero exactly when both coordinates are zero. So
+  $$\varphi(r) = 0 \iff r + I = I \text{ and } r + J = J \iff r \in I \text{ and } r \in J \iff r \in I \cap J. \qquad \blacksquare$$
+
+  *Where the hypotheses enter.* Two-sidedness is what makes $R/I$ and $R/J$ rings, and step 1 uses their multiplication. Step 2 uses only the test for a zero class. The factors $r$ and $s$ are never exchanged, so $R$ need not be commutative.
+source:
+  path: library/sources/R.p077-080.remainders.json
+  part: kernel.proof
+references:
+- arche.crt.kernel-answer
+requires:
+- atom: ring.forced.classeslaw
+  capability: apply
+  reason: Compute sums and products of classes on representatives, and test a zero class by membership in the ideal.
+- atom: ring.forced.map
+  capability: apply
+  reason: Check the three laws of a ring homomorphism in step 1.
+- atom: ring.forced.kernel
+  capability: apply
+  reason: Read the kernel as the elements sent to the zero pair in step 2.
+techniques:
+- atom: tech.map-into-a-product-by-components
+  citation: The map into the product is given by one projection into each factor, and its kernel is the intersection of their kernels.
+steps:
+- id: homomorphism
+  output: The map φ preserves sums, products and 1, checked in each coordinate.
+- id: kernel
+  output: φ(r) = 0 holds exactly when r lies in I and in J.

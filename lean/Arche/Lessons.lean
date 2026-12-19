@@ -74,6 +74,8 @@ import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Category.ArrowLaws
 import Arche.Lessons.Category.ArrowsOnly
 import Arche.Lessons.Category.CartesianClosedLaws
+import Arche.Lessons.Category.ClassifierExamples
+import Arche.Lessons.Category.Classifiers
 import Arche.Lessons.Category.CoreCompact
 import Arche.Lessons.Category.CountableExponentials
 import Arche.Lessons.Category.ExponentialExamples
@@ -99,6 +101,7 @@ import Arche.Lessons.Category.Thin
 import Arche.Lessons.Category.TotalComplex
 import Arche.Lessons.Category.Transposes
 import Arche.Lessons.Category.TradingLimits
+import Arche.Lessons.Category.TruthValues
 import Arche.Lessons.Category.UndoNatural
 import Arche.Lessons.Category.Universal
 import Arche.Lessons.Category.Yoneda

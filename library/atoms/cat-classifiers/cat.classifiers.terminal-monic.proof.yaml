@@ -37,6 +37,10 @@ requires:
 - atom: cat.classifiers.terminal-source
   capability: apply
   reason: A generic monic has a terminal source.
+lean:
+  path: lean/Arche/Lessons/Category/Classifiers.lean
+  declaration: Arche.Lessons.Category.Classifiers.terminalMonic
+  scope: "All three clauses for any category. Clause 1 says which pairs are arrows of Monic(C), and that identities and composites are formed in each entry. The category comes from the arrow category through BuildCategories.Subcategory, whose conditions (monics) are steps 1 and 2. Step 3 is lower and step 4 is terminal_iff_generic."
 steps:
 - id: identity
   output: The square of identities is a pullback.

@@ -32,6 +32,10 @@ requires:
 - atom: cat.closed.strict
   capability: apply
   reason: In a Cartesian closed category every arrow out of 0 is monic.
+lean:
+  path: lean/Arche/Lessons/Category/TruthValues.lean
+  declaration: Arche.Lessons.Category.TruthValues.leastSubobject
+  scope: "All three clauses for any category with an initial and a terminal object, the remark that step 2 holds for every initial object, and the greatest subobject. Step 1 is aToB together with cat.terminal.monic, step 2 is least, and step 3 uses the certificate of cat.closed.strict. The paragraphs of the statement on sets and on rings are leastExamples."
 steps:
 - id: conditions
   output: If 0 → 1 is monic, then so is every arrow out of 0.

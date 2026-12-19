@@ -9,7 +9,7 @@
   "assignment": "M027",
   "unit": "S.p416-419.triangles",
   "passage": "S.p416-419",
-  "conventions": "Compare the identity calculation in Smith with the poset specialisation. Our triangle proof uses uniqueness of parallel arrows. The proof for arbitrary categories by transposition is a separate demand.",
+  "conventions": "Compare the identity calculation in Smith with the poset specialisation. Our triangle proof uses uniqueness of parallel arrows. For arbitrary categories the parts unit and unit.proof (MA080) treat the unit by transposition. The counit and the triangle identities for arbitrary categories are a separate demand.",
   "occurrences": {
     "S.p416-419.triangles": {
       "order": 1,
@@ -31,8 +31,48 @@
         "triangles"
       ]
     },
-    "S.p416-419.two-paths": {
+    "S.p416-419.identity": {
       "order": 2,
+      "role": "passage",
+      "section": "43.1",
+      "label": "Proof of 222, only if, the arrow at A",
+      "pdf": [
+        416,
+        416
+      ],
+      "printed": [
+        398,
+        398
+      ],
+      "y": 176.3,
+      "summary": "Take B = FA and send the identity of FA to an arrow from A to GFA.",
+      "parts": [
+        "unit",
+        "unit.proof"
+      ]
+    },
+    "S.p416-419.square": {
+      "order": 3,
+      "role": "passage",
+      "section": "43.1",
+      "label": "Proof of 222, only if, naturality of the unit",
+      "pdf": [
+        416,
+        416
+      ],
+      "printed": [
+        398,
+        398
+      ],
+      "y": 213.6,
+      "summary": "Transpose both sides of a trivial square of identities in D. Naturality in B handles one side and naturality in A the other. Smith passes through the inverse transpose of the arrow at A′ to use the second condition. The proof here applies the same condition directly to the identity of FA′, which is that inverse transpose.",
+      "parts": [
+        "unit",
+        "unit.proof"
+      ]
+    },
+    "S.p416-419.two-paths": {
+      "order": 4,
       "role": "passage",
       "section": "43.1",
       "label": "Proof of 222, triangle diagram and dual instruction",
@@ -51,7 +91,7 @@
       ]
     },
     "arche.polarity.paths": {
-      "order": 3,
+      "order": 5,
       "role": "independent-solution",
       "origin": "Archē M027",
       "summary": "Read both bounds as arrows and use thinness for both triangle equations.",
@@ -63,7 +103,11 @@
   "successors": {
     "units": "cat.polarity.units",
     "triangles": "cat.polarity.triangles",
-    "triangles.proof": "cat.polarity.triangles.proof"
+    "triangles.proof": "cat.polarity.triangles.proof",
+    "unit": "cat.adjoint.unit",
+    "unit.proof": "cat.adjoint.unit.proof"
   },
-  "gaps": {}
+  "gaps": {
+    "counit": "For arbitrary categories the naturality of the counit, both triangle identities and the other direction of Theorem 222 are not covered."
+  }
 }

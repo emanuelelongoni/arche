@@ -1,0 +1,46 @@
+id: cat.adjoint.hom
+kind: definition
+cluster: cat-adjoint
+status: draft
+body: |-
+  **Definition (adjunction by hom-sets).** Let $\mathcal C$ and $\mathcal D$ be categories, and let $F : \mathcal C \to \mathcal D$ and $G : \mathcal D \to \mathcal C$ be functors in opposite directions. The arrows between two given objects are assumed to form a set, written $\mathcal C(X, Y)$ or $\mathcal D(X, Y)$.
+
+  An *adjunction* $F \dashv G$, with $F$ the *left adjoint* and $G$ the *right adjoint*, consists of a bijection
+  $$\varphi_{A,B} : \mathcal D(FA, B) \to \mathcal C(A, GB)$$
+  for every object $A$ of $\mathcal C$ and every object $B$ of $\mathcal D$, subject to two conditions.
+
+  1. *Natural in $B$.* For all arrows $d : FA \to B$ and $h : B \to B'$ of $\mathcal D$,
+     $$\varphi_{A,B'}(h \circ d) = G(h) \circ \varphi_{A,B}(d) \quad\text{in } \mathcal C(A, GB').$$
+  2. *Natural in $A$.* For every arrow $c : A \to A'$ of $\mathcal C$ and every arrow $d : FA' \to B$ of $\mathcal D$,
+     $$\varphi_{A,B}(d \circ F(c)) = \varphi_{A',B}(d) \circ c \quad\text{in } \mathcal C(A, GB).$$
+
+  The arrow $\varphi_{A,B}(d)$ is called the *transpose* of $d$. An arrow $d$ out of $FA$ lives in $\mathcal D$, and its transpose, an arrow out of $A$, lives in $\mathcal C$.
+
+  *How to read the conditions.* In condition 1 the object $A$ is fixed. Following $d$ by $h$ in $\mathcal D$ matches following its transpose by $G(h)$ in $\mathcal C$. In condition 2 the object $B$ is fixed. Preceding $d$ by $F(c)$ in $\mathcal D$ matches preceding its transpose by $c$ in $\mathcal C$. Here $d$ starts at $FA'$ and the composite starts at $FA$, so this variable is contravariant.
+
+  *Convention.* The family $\varphi$ is part of the data, because the unit is read off from it. Smith writes $F \dashv G$ when such a family exists.
+source:
+  path: library/sources/S.p400-403.arrows.json
+  part: hom
+references:
+- S.p400-403.functors
+- S.p400-403.variation
+- S.p400-403.transposes
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Both conditions equate composites of arrows, with the rightmost arrow applied first.
+- atom: cat.forget.functor
+  capability: read
+  reason: F and G act on objects and on arrows, so F(c) goes from FA to FA′ and G(h) from GB to GB′.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: Each φ is a bijection between two sets of arrows.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: The two conditions are naturality squares, one for each variable, applied to an arrow d.
+relations:
+- relation: generalises
+  target: top.exponential.job
+  reason: Take both categories to be Top. The single equation there changes both variables at once. It follows
+    from conditions 1 and 2, and it gives each of them back when one of the two changes is an identity.

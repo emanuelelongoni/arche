@@ -46,3 +46,12 @@ steps:
   output: From the axioms one gets unique composites and identity arrows that satisfy the laws.
 - id: duals
   output: The dual of each axiom is an axiom up to renaming, symmetry and order.
+lean:
+  path: lean/Arche/Lessons/Category/FormalDuality.lean
+  declaration: Arche.Lessons.Category.FormalDuality.axiomsTheorem
+  scope: 'Both parts. Part 1 is for any two collections in independent universes, possibly empty, with two functions
+    and two relations: the axioms are true exactly when some category on these objects has these arrows, with the
+    same ends and with Id and Comp read as stated. Steps 1 and 2 are categoryAxioms and axiomsDescribe. Part 2 gives
+    for each axiom the renaming of its dual and the changes of order that lead to an axiom. The inductive relation
+    Harmless allows an equation to be turned round and a conjunction to be reordered, below implications too, and
+    nothing else.'

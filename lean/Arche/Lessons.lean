@@ -19,6 +19,8 @@ import Arche.Lessons.Category.Evaluation
 import Arche.Lessons.Category.EvaluationBoundary
 import Arche.Lessons.Category.Ferry
 import Arche.Lessons.Category.Forget
+import Arche.Lessons.Category.FormalDuality
+import Arche.Lessons.Category.FormalDerivations
 import Arche.Lessons.Category.Forks
 import Arche.Lessons.Category.GroupSize
 import Arche.Lessons.Category.HomotopicCohomology

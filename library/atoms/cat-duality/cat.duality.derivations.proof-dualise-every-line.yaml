@@ -53,3 +53,11 @@ steps:
   after:
   - rules
   - axioms
+lean:
+  path: lean/Arche/Lessons/Category/FormalDerivations.lean
+  declaration: Arche.Lessons.Category.FormalDerivations.derivations
+  scope: Both parts. Part 1 is for every list of assumptions, every list of variables and every formula, and it
+    says that the lines of the new derivation are the duals of the lines of the given one. Steps 1 to 4 are op_putObj
+    with op_putArr, Derivation.op, dualAxiomsProved and splice. In step 3 the harmless changes are derived by the
+    rules (harmless), and renaming is done by taking the quantifiers off and putting them on again. Truth in categories
+    is not used. A derivation is a tree here, and its list of lines repeats a line that is used twice.

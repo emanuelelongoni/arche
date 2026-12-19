@@ -1,0 +1,51 @@
+id: cat.equalisers.group.proof
+kind: proof
+cluster: cat-equalisers
+status: draft
+body: |-
+  *Idea.* A fork on $g$ and $h$ is a solution $x$ of $gx = hx$. In a group $x$ can be cancelled.
+
+  *From 3 to 2.* An equaliser is in particular a fork.
+
+  *From 2 to 1.* Let $x$ be a fork. Composition in $\mathcal{G}$ is the product of $G$, so $gx = hx$. Multiply by $x^{-1}$ on the right. This gives $g = h$. This is the decisive step, and it is the only one that uses inverses.
+
+  *From 1 to 3.* If $g = h$, the identity arrow $1_\star = e$ is an equaliser of $g$ and $h$ by clause 1 of [[cat.equalisers.equal-pair]].
+
+  *All equalisers.* If $G$ is trivial, the only pair is $e, e$, and it has an equaliser. If $G$ is not trivial, it has an element $g \neq e$, and the pair $g, e$ has none. $\blacksquare$
+source:
+  path: library/evidence/smith-equalisers.md
+proves: cat.equalisers.group
+references:
+- cat.equalisers.equal-pair
+annotations:
+  provenance:
+  - 'Written by Archē for #502.'
+requires:
+- atom: cat.group.one-object
+  capability: apply
+  reason: Read composites in the category as products in G.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Cancel x from gx = hx.
+- atom: cat.pullback.equaliser
+  capability: apply
+  reason: An equaliser is a fork.
+- atom: cat.equalisers.equal-pair
+  capability: apply
+  reason: The identity arrow is an equaliser of equal arrows.
+- atom: cat.equalisers.all
+  capability: apply
+  reason: Check the condition on all pairs.
+steps:
+- id: fork
+  output: An equaliser is a fork.
+- id: cancel
+  output: gx = hx gives g = h.
+- id: identity
+  output: Equal arrows have the identity arrow as an equaliser.
+- id: all
+  output: A non-trivial group has a pair without an equaliser.
+  after:
+  - fork
+  - cancel
+  - identity

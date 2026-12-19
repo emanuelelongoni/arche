@@ -1,0 +1,64 @@
+id: cat.forks.exact-kernel.proof
+kind: proof
+cluster: cat-forks
+status: draft
+body: |-
+  *Idea.* All of $k$ is in the map $u$ on classes. Two classes that $u$ sends to the same value are exactly the extra identifications that $k$ makes and $E$ does not.
+
+  *Step 1: clause 1.* As $k \circ f = k \circ g$, the map $k$ agrees on every pair of $E$ ([[cat.forks.labels]]).
+
+  *Step 2: read $k$ on classes.* For $y, y' \in Y$ we have $u([y]) = k(y)$ and $u([y']) = k(y')$. So
+  $$u([y]) = u([y']) \iff y \mathrel{E_k} y', \qquad [y] = [y'] \iff y \mathrel{E} y' .$$
+
+  *Step 3: clause 2.* Every class is $[y]$ for some $y$. So $u$ is injective if and only if $u([y]) = u([y'])$ always implies $[y] = [y']$. By step 2 this says that $y \mathrel{E_k} y'$ always implies $y \mathrel{E} y'$. Together with clause 1 it says $E_k = E$.
+
+  *Step 4: clause 3.* By [[cat.forks.scheme-coequaliser]], a map with source $Y$ is a coequaliser of $f$ and $g$ if and only if it is a scheme for quotienting $Y$ by $E$. That means that it is surjective and that its kernel is $E$. The map $k'$ has the same kernel as $k$ and is surjective. So $k'$ is a scheme if and only if $E_k = E$. The map $k$ is a scheme if and only if $E_k = E$ and $k$ is surjective.
+
+  *Step 5: clause 4.* Let $k$ be constant. Then $k(f(x)) = k(g(x))$ for all $x$, and $k(y) = k(y')$ for all $y, y'$. So $E_k = E$ says that any two elements of $Y$ are related by $E$. That is, there is at most one class. $\blacksquare$
+
+  If $Y$ is empty, there are no classes, and $E_k = E$ holds for the empty map.
+source:
+  path: library/evidence/smith-equalisers.md
+proves: cat.forks.exact-kernel
+references:
+- cat.forks.labels
+- cat.forks.scheme-coequaliser
+annotations:
+  provenance:
+  - 'Written by Archē for #502.'
+requires:
+- atom: cat.forks.labels
+  capability: apply
+  reason: A map that closes the fork agrees on every pair of E.
+- atom: cat.forks.coequaliser
+  capability: apply
+  reason: Obtain u with u([y]) = k(y).
+- atom: cat.quotients.class-test
+  capability: apply
+  reason: Two classes are equal exactly when their elements are related.
+- atom: cat.quotients.projection
+  capability: apply
+  reason: Every class has a representative.
+- atom: cat.forks.scheme-coequaliser
+  capability: apply
+  reason: Coequalisers are the schemes for E.
+- atom: cat.forks.scheme
+  capability: apply
+  reason: Unfold the three clauses of a scheme.
+- atom: cat.quotients.same
+  capability: apply
+  reason: Compare the values of k.
+steps:
+- id: contains
+  output: E is contained in the kernel of k.
+- id: classes
+  output: Equal values of u on classes are equal values of k.
+- id: injective
+  output: u is injective exactly when the kernel of k is contained in E.
+  after:
+  - contains
+  - classes
+- id: scheme
+  output: The surjective part of k is a scheme for E exactly when the kernel is E.
+- id: constant
+  output: The kernel of a constant map relates everything.

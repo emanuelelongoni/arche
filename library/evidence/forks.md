@@ -40,7 +40,7 @@ discount tests whether that property alone entitles it to replace them.
   start, the reversible detour, progressive help and evidence downloads.
 
 [Cluster inventory](../clusters/cat-forks.json) ·
-[37 draft atoms](../atoms/cat-forks/). Each solution uses the proof
+[44 draft atoms](../atoms/cat-forks/). Each solution uses the proof
 steps named below. The seven atoms on quotient schemes were added for #354
 outside the study page, with [QuotientSchemes](../../lean/Arche/Lessons/Category/QuotientSchemes.lean).
 The class argument starts by
@@ -116,8 +116,9 @@ passage surveys stay open. Continue under #182 with the indicated keys.
   [both directions of Theorem 64](../atoms/cat-forks/cat.forks.scheme-law.yaml)
   are drafted (#354, [map](../sources/S.p149-152.schemes.json)). Next
   independent unit `M019/S.p149-152/schemes/triangle` starts on 152 with
-  the unique bijection of Theorem 65 and retains §16.1(c)’s kernel question
-  and constant counterexample on 150. Preserve the opening group
+  the unique bijection of Theorem 65. §16.1(c)’s kernel question and constant
+  counterexample on 150 are settled in
+  [the exact kernel](../atoms/cat-forks/cat.forks.exact-kernel.yaml) (#502). Preserve the opening group
   motivation, notes 1–2 and the diagrams.
   [Theorem 66](../atoms/cat-forks/cat.forks.scheme-coequaliser.yaml) on 152–153
   is drafted for sets with its converse (#354), and includes the step from
@@ -137,13 +138,14 @@ passage surveys stay open. Continue under #182 with the indicated keys.
   preserve the fork category of Definition 69, notes 2–3 requiring the
   entire commuting triangle as the arrow and Definition 67* identifying
   an equaliser with a terminal fork. `M019/S.p157-160/challenges/parallel`
-  keeps the four challenges on 159 as q01–q04 and the two bonus tasks
-  in note 4. Separate the preorder and one-object group, monicity and
-  epic equaliser claims, characteristic functions and idempotents.
-  The last two answers run into 161–162.
+  keeps the challenge on idempotents, answered on 161–162, and the two bonus
+  tasks in note 4. The preorder, the one-object group, monic and epic
+  equalisers and characteristic functions are drafted in
+  [cat-equalisers](smith-equalisers.md) (#502).
 * [S.p161-163](../sources/S.p161-163.labels.json) (143–145).
-  Backlink to q03–q04, including the question on image containment
-  and the stability of the agreement subset under the idempotent.
+  Backlink to the stability of the agreement subset under the idempotent.
+  The question on image containment is set in
+  [a problem](../atoms/cat-equalisers/x.cat.equalisers.subset.yaml) (#502).
   §§17.5–6, Definitions 70–71 in Set, arrow direction, the converse
   following Theorem 72 and the existence claim of Theorem 73 are used.
   The detailed proof from the class law and both print questions are

@@ -1,0 +1,34 @@
+id: x.cat.equalisers.subset.solution
+kind: solution
+cluster: cat-equalisers
+status: draft
+body: |-
+  (a) Let $r \in R$. The equation at $r$ says $\chi_S(k(r)) = \top_X(k(r)) = \mathsf{yes}$. The map $\chi_S$ says yes only at elements of $S$. So $k(r) \in S$.
+
+  (b) The inclusion is a fork: for $d \in S$ both maps say yes at $i(d) = d$.
+
+  Now let $k \colon R \to X$ be any fork. By (a) all its values lie in $S$. So the rule $u(r) = k(r)$ defines a map $u \colon R \to S$, and $i \circ u = k$. If $i \circ w = k$ as well, then $w(r) = i(w(r)) = k(r) = u(r)$ for every $r$, so $w = u$. There is exactly one factor, and $i$ is an equaliser.
+
+  The same holds for every injective map in place of the inclusion ([[cat.equalisers.subset]]).
+source:
+  path: library/evidence/smith-equalisers.md
+solves: x.cat.equalisers.subset
+references:
+- cat.equalisers.subset
+annotations:
+  provenance:
+  - 'Written by Archē for #502.'
+requires:
+- atom: cat.forks.fork
+  capability: apply
+  reason: Check the fork and the unique factor.
+- atom: cat.quotients.triangle
+  capability: apply
+  reason: Evaluate the composites at one point.
+steps:
+- id: lands
+  output: χ_S says yes at k(r), so k(r) is in S.
+- id: factor
+  output: The same rule with target S is the only factor.
+  after:
+  - lands

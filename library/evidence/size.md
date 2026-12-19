@@ -93,26 +93,26 @@ The reading borrows the example C5 later in Chapter 5 for the transfer.
 The [source map](../sources/S.p040-043.plurals.json) records the source
 order separately. The labels below give physical PDF pages followed by
 printed ones in parentheses. Prefix each continuation with
-`M014/<unit>/`. All eight passage surveys stay open, including informal
-questions, attributions, footnotes, diagrams and any continuation overleaf.
+`M014/<unit>/`. They are kept as names of places: the claims, examples and
+reader questions of Chapters 3 to 5 that the
+[index of Chapters 1 to 26](../index/S/README.md) lists are held by atoms
+since issue #466. The surveys of attributions, footnotes and diagrams are not
+recorded as done.
 
-| Unit | Used here and next work |
+| Unit | Used here, and where the rest is |
 | --- | --- |
-| S.p040-043 | §3.1 opening on 40 (22), §3.3 on 43 (25). `classes/usage` Reconstruct the examples of class terminology, the alternatives on 41 and the argument for keeping plurals in §3.2. |
-| S.p044-047 | Chapter 4 opening on 44 (26). `arena/rectangle` Revisit the symmetry question on 46, distinguish realisations from mathematical copies and complete §4.1 through the opening of §4.2. |
-| S.p048-051 | `functions/graph` Start with Definition 13 on 48 (30). Compare implementations of pairs and explain the role of the codomain. Retain the alternative foundational arguments and their sources. |
-| S.p052-055 | §4.3(a) on 52 (34) and the provisional policy in (d) on 53–54 (35–36). `alternatives/etcs` Account for the intervening positions, qualifications and notes, then the abstraction in §5.1 starting on 55. Coordinate later foundational comparisons with M091. |
-| S.p056-059 | Definition 14 and plural discussion on 56–57 (38–39). `identity/both-ways` Complete the eight remarks and prove both clauses of Theorem 10 on 58–59. Include the arrow-only variation and Definition 15. |
-| S.p060-063 | Example C5 on 62 (44), used only for the discrete construction. Example C3 for groups is drafted in the [one-object map](../sources/S.p060-063.one-object.json) for #349. Since #481 C3 for monoids in general and its converse are covered by [`cat.group.monoid`](../atoms/cat-group/cat.group.monoid.yaml), and C1 by [`cat.group.monoids`](../atoms/cat-group/cat.group.monoids.yaml). Definition 17 and example C4, a preorder as a category, are drafted in [`cat.order.thin`](../atoms/cat-order/cat.order.thin.yaml) (#350, [map](../sources/S.p060-063.preorder.json)). `monoids/one-object` Cover the monotone maps in Definition 16, example C2, the small diagrams of C5–C6 and the start of C7–C9. |
-| S.p064-067 | `sets/singleton` Complete C9 through C20 including the empty-domain discussion and the informal question on 66 (48). Preserve the transition from functions to actions. |
-| S.p068-070 | `actions/special-case` Recover C21–C25, the graph conventions, closing discussion and links forward. Compare the action representation in [M004](two-point-action.md). |
+| S.p040-043 | §3.1 opening on 40 (22), §3.3 on 43 (25). `classes/usage` The claims of §§3.1–3.3 on sets, classes and plurals are in [Chapter 3](../index/S/chapter-3.md). |
+| S.p044-047 | Chapter 4 opening on 44 (26). `arena/rectangle` What §4.1 asks of a universe of sets is in [`cat.size.toolkit`](../atoms/cat-size/cat.size.toolkit.yaml). |
+| S.p048-051 | `functions/graph` Definition 13, the coding of pairs, the role of the codomain and functions without a graph are covered, see [Chapter 4](../index/S/chapter-4.md). |
+| S.p052-055 | §4.3(a) on 52 (34) and the provisional policy in (d) on 53–54 (35–36). `alternatives/etcs` Other settings are the subject of [`cat.size.other-settings`](../atoms/cat-size/cat.size.other-settings.yaml). Coordinate later foundational comparisons with M091. |
+| S.p056-059 | Definition 14 and plural discussion on 56–57 (38–39). `identity/both-ways` Both clauses of Theorem 10 are in [`cat.iso.identity-unique`](../atoms/cat-iso/cat.iso.identity-unique.yaml), the arrow-only variation in [`cat.iso.arrows-only`](../atoms/cat-iso/cat.iso.arrows-only.yaml), Definition 15 in [`grp.foundations.monoid`](../atoms/foundations/grp.foundations.monoid.yaml). |
+| S.p060-063 | Example C5 on 62 (44), used only for the discrete construction. Example C3 for groups is drafted in the [one-object map](../sources/S.p060-063.one-object.json) for #349. Since #481 C3 for monoids in general and its converse are covered by [`cat.group.monoid`](../atoms/cat-group/cat.group.monoid.yaml), and C1 by [`cat.group.monoids`](../atoms/cat-group/cat.group.monoids.yaml). Definition 17 and example C4, a preorder as a category, are drafted in [`cat.order.thin`](../atoms/cat-order/cat.order.thin.yaml) (#350, [map](../sources/S.p060-063.preorder.json)). `monoids/one-object` Definition 16 and C2 are in [`cat.examples.monotone-maps`](../atoms/cat-examples/cat.examples.monotone-maps.yaml) and [`cat.examples.orders`](../atoms/cat-examples/cat.examples.orders.yaml), and C6 to C8 in [Chapter 5](../index/S/chapter-5.md). |
+| S.p064-067 | `sets/singleton` C9 through C20, the functions from the empty set and the question on 66 (48) are covered, see [Chapter 5](../index/S/chapter-5.md). |
+| S.p068-070 | `actions/special-case` C21 to C25 are in [`cat-graphs`](../clusters/cat-graphs.json) and [`cat-examples`](../clusters/cat-examples.json). Compare the action representation in [M004](two-point-action.md). |
 
-The next independent slice is **M014/S.p056-059/identity/both-ways**
-under [#177](https://github.com/emanuelelongoni/arche/issues/177).
-Compare two identities at a fixed object via their composite. Separately
-recover the object from a specified identity's source. Check the choice
-of endpoints against Definition 14. The current proof only needs an
-identity at each object. This is a proposed continuation with no new claim.
+The slice `M014/S.p056-059/identity/both-ways`, once named here as the next
+one, is covered by [the atom on Theorem 10](../atoms/cat-iso/cat.iso.identity-unique.yaml).
+The proof in this lesson only needs an identity at each object.
 
 ## Replay
 

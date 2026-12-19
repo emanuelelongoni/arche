@@ -72,18 +72,20 @@ retains the later printed occurrences in reading order. Its edition
 digest was checked against Peter Smith, *Introducing Category Theory*,
 third edition 3.4a. Physical PDF pages below precede printed pages in
 parentheses. The heading positions are in points from the top. All five
-problems and their solutions are original. No printed exercise, informal
-question, whole passage or independent reading has been marked complete.
+problems and their solutions are original. The claims, examples
+and reader questions of these pages that the
+[index of Chapters 1 to 26](../index/S/README.md) lists are held by atoms
+since issue #466. No independent reading has been marked complete.
 
 | Unit | Use and continuing work |
 | --- | --- |
-| S.p071-074 (53–56) | Definitions 18, 20 and 20* plus the path convention. `M015/S.p071-074/pasting/two-squares` is next. On PDF 73 paste two commuting squares by rebracketing and substituting both inner equations. Preserve the earlier associativity picture, the distinction of Definition 19, repeated labels and identity example, the warning about mere drawings, and the fork motivating 20*. The wider planar claim needs a precise domain before a proof. Since #484 the [pasting of squares](../atoms/cat-diagrams/cat.diagrams.pasting.yaml), the distinction of Definition 19, the identity example and a [condition for the planar claim](../atoms/cat-diagrams/cat.diagrams.polygons.yaml) are covered in the cluster `cat.diagrams`. |
-| S.p075-078 (57–60) | Definition 25 supplies the opposite construction. `M015/S.p075-078/quotient/monoid` addresses the challenge on 77. Compare quotienting before and after passing to one object. Specify the sense of sameness. This and the subcategory cautions, products, congruences and homotopy example are covered since #483 in the cluster `cat.build`. Keep the source/target remarks open. The laws of the opposite category are drafted in [`cat.square.opposite-laws`](../atoms/cat-square/cat.square.opposite-laws.yaml) and the double opposite in [`cat.square.twice`](../atoms/cat-square/cat.square.twice.yaml). |
-| S.p079-082 (61–64) | Definition 26, both versions of Definition 27 and the coslice discussion. `M015/S.p079-082/slice/tagged-identities` is the next independent task here. Explain why bare identities collide in the untyped presentation, repair identity and composition with complete triangles and check the laws including the coslice. Keep the coloured and pointed examples, the language of duality and both arguments for Theorem 11 distinct. The slice task, the coslice check and the coloured and pointed examples are covered since #485 in the cluster `cat.slices`. The language of duality and Theorem 11 are in `cat.duality`. |
+| S.p071-074 (53–56) | Definitions 18, 20 and 20* plus the path convention. Since #484 the [pasting of squares](../atoms/cat-diagrams/cat.diagrams.pasting.yaml), the distinction of Definition 19, the identity example and a [condition for the planar claim](../atoms/cat-diagrams/cat.diagrams.polygons.yaml) are covered in the cluster `cat.diagrams`. |
+| S.p075-078 (57–60) | Definition 25 supplies the opposite construction. `M015/S.p075-078/quotient/monoid` addresses the challenge on 77. Compare quotienting before and after passing to one object. Specify the sense of sameness. This and the subcategory cautions, products, congruences and homotopy example are covered since #483 in the cluster `cat.build`. The remark that an arrow has its ends only relative to a category is in the atom on the double opposite. The laws of the opposite category are drafted in [`cat.square.opposite-laws`](../atoms/cat-square/cat.square.opposite-laws.yaml) and the double opposite in [`cat.square.twice`](../atoms/cat-square/cat.square.twice.yaml). |
+| S.p079-082 (61–64) | Definition 26, both versions of Definition 27 and the coslice discussion. The slice task (why bare identities collide, and the repair by complete triangles), the coslice check and the coloured and pointed examples are covered since #485 in the cluster `cat.slices`. The language of duality and both arguments for Theorem 11 are in `cat.duality`. |
 | S.p083-083 (65) | Definition 28 begins on 82. `M015/S.p079-082/arrow/square-pasting` owns the identity and composition questions overleaf, with a backlink here. `M015/S.p083-083/variable/two-stages` then interprets the two stages in Set. Both are covered since #485 in the cluster `cat.slices`. |
 
-In each unit the remaining survey includes notes, attributions, diagrams
-and informal questions. Preserve the page of each prompt before assigning
+In each unit the surveys of notes, attributions and diagrams are not recorded as
+done. Preserve the page of each prompt before assigning
 a local ordinal. The passage keys subsist independently of the opening issue.
 
 ## Replay

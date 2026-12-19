@@ -120,7 +120,7 @@ Where we differ from the book:
   injective, and gives no example. We prove it for the quotient of the
   rationals by the integers.
 * For an epic arrow that is not surjective the book uses the natural numbers
-  inside the integers, with addition. That unit belongs to ticket #481. We use
+  inside the integers, with addition. That unit is covered by [another atom](../atoms/cat-group/cat.group.nat-int.yaml) (#481). We use
   the positive integers inside the positive rationals, with multiplication.
 
 *Fault in print.* PDF 86–87 promises an epic arrow that is not surjective

@@ -64,28 +64,28 @@ brackets. We introduce that notation before using the theorem.
 
 The principal work key is `M017/S.p120-123/comparison/equations`. The table
 below maps this opening contribution onto the continuing assignment.
-All nine survey units remain open. Read each row's last cell as a further
-work key after prefixing `M017/<unit>/`. The listed residuals also require
-their questions, diagrams, commentary and proof alternatives to be indexed
-in context. No claim of exhaustive occurrence coverage is made here.
+The claims, examples and reader questions of these pages that the
+[index of Chapters 1 to 26](../index/S/README.md) lists are held by atoms
+since issue #466. The last cell says where. Its keys, prefixed by `M017/<unit>/`,
+are kept as names of places. The surveys of diagrams and commentary are not
+recorded as done.
 
-| Unit | Located contribution, in source order | Open work |
+| Unit | Located contribution, in source order | What was left, and where it is now |
 | --- | --- | --- |
-| S.p108-111 | §11.2(b), Def. 3* on 110 (92), motivates the two inverse checks in `table`. The dial is an original instance. | `coding/arithmetic` Compare the two number codes in §11.1, then the set implementations, footnotes, notation, both scheme laws and Thms 34–35. Check the nonempty conventions before translating the surjectivity arguments. Since #527 the set codes are compared, with a correction, in [What is inside a Kuratowski pair](../atoms/cat-pairing/cat.pairing.kuratowski.yaml). |
-| S.p112-115 | §11.3, Def. 46 on 114 (96) motivates the single-row test. | `schemes/recovery` Reconstruct Thm 36 on pairing-preserving bijections and the distinct Thms 37–38. Track the unary-arrow discussion, its footnote and §12.1(a)'s diagram on 115 into 116. |
-| S.p116-119 | §12.1(b–c), Def. 47 on 116 (98) gives `binary` and its diagram. §12.2(1) on 117 (99) is illustrated for two lamps only. | `examples/all-sources` Link back to 115, reconcile the group counterexample with M005, and work through §12.2(1–8) including the preorder example continuing onto 120. Since #498 examples (2) and (5) to (8) are covered in the cluster `cat.product-examples`. |
-| S.p120-123 | §12.4(a), Thm 39 on 122–123 (104–105), first proof (i)–(vi), maps to `comparison.proof-equations`. | `comparison/wedges` Defs 48–50, the second proof via terminal objects. [Thm 40](product-swap.md) is now a separate draft. The preorder example and the warning about other isomorphisms are covered since #498 in the cluster `cat.product-examples`. |
-| S.p124-127 | §12.5, Def. 51 on 124 (106), adapted in `binary`. | `transport/wedges` Thms 41–42, diagonal, comments in §12.6 and coproducts including all five examples. Since #498 examples (1) to (4) are covered in the cluster `cat.product-examples`. |
+| S.p108-111 | §11.2(b), Def. 3* on 110 (92), motivates the two inverse checks in `table`. The dial is an original instance. | `coding/arithmetic` is covered: the two number codes and the set codes in §11.1, both scheme laws and Thms 34–35, with the conventions on empty collections, in [`cat-pairing`](../clusters/cat-pairing.json). Since #527 the set codes are compared, with a correction, in [What is inside a Kuratowski pair](../atoms/cat-pairing/cat.pairing.kuratowski.yaml). |
+| S.p112-115 | §11.3, Def. 46 on 114 (96) motivates the single-row test. | `schemes/recovery` is covered: Thms 36–38, Def. 46 and the remark that arrows have one source, in [`cat-pairing`](../clusters/cat-pairing.json). |
+| S.p116-119 | §12.1(b–c), Def. 47 on 116 (98) gives `binary` and its diagram. §12.2(1) on 117 (99) is illustrated for two lamps only. | `examples/all-sources` is covered. The group counterexample is [M005's](../atoms/products/grp.products.terminal-probe.yaml), and examples (1), (3) and (4) are in [Chapter 12](../index/S/chapter-12.md). Since #498 examples (2) and (5) to (8) are covered in the cluster `cat.product-examples`. |
+| S.p120-123 | §12.4(a), Thm 39 on 122–123 (104–105), first proof (i)–(vi), maps to `comparison.proof-equations`. | `comparison/wedges` is covered: Defs 48–50 in [`cat-limits`](../clusters/cat-limits.json), and the second proof via terminal objects in [a proof of Thm 39](../atoms/cat-products/cat.products.comparison.proof-terminal.yaml). [Thm 40](product-swap.md) is now a separate draft. The preorder example and the warning about other isomorphisms are covered since #498 in the cluster `cat.product-examples`. |
+| S.p124-127 | §12.5, Def. 51 on 124 (106), adapted in `binary`. | `transport/wedges` is covered: Thm 41 in [`cat.products.copy`](../atoms/cat-products/cat.products.copy.yaml), Thm 42 and the diagonal in [`cat-pairing`](../clusters/cat-pairing.json), the remark of §12.6 in [`cat.limits.universal-property`](../atoms/cat-limits/cat.limits.universal-property.yaml), and the free product in [`grp.free.free-product`](../atoms/free/grp.free.free-product.yaml). Since #498 examples (1) to (4) are covered in the cluster `cat.product-examples`. |
 | S.p128-131 | §13.2 on 129–130 (111–112), nullary paragraph only, maps to `empty-terminal.proof`. | `ternary/iteration` is covered: infinite products since #497, the rest since #496, in [`cat-families`](../clusters/cat-families.json). |
 | S.p132-135 | §14.1 challenge and §14.2(a) answer on 132–133 (114–115), Thm 47, tracked as `S.p132-135.q01` and `.answer`. [The next reading](product-swap.md) takes up 48 as q02. | `terminal/both-orders` is covered: Thms 49–51 and the remarks since #495 in [`cat-terminal`](../clusters/cat-terminal.json) and [`cat-families`](../clusters/cat-families.json), Thm 52 since #494 in [`cat-pairing`](../clusters/cat-pairing.json). |
 | S.p136-139 | Backlink to the answer for q06 on 136 (118). | `arrow-products/components` is covered: Def. 60 and Thms 53–57 since #494 in [`cat-pairing`](../clusters/cat-pairing.json), Thm 58 and the remark on f × 1 since #495 in [`cat-terminal`](../clusters/cat-terminal.json). |
-| S.p140-142 | Backlink to Thm 56 on 139 (121). | `arrow-products/composition` Thms 56–58 are covered as in the row above. Both constructions of Thm 59 are covered since #498 in the cluster `cat.product-examples`. Treat the closing discussion. |
+| S.p140-142 | Backlink to Thm 56 on 139 (121). | `arrow-products/composition` Thms 56–58 are covered as in the row above. Both constructions of Thm 59 are covered since #498 in the cluster `cat.product-examples`. The closing remark on the tensor product is in [`cat.product-examples.box-product`](../atoms/cat-product-examples/cat.product-examples.box-product.yaml). |
 
 [Which wire goes where?](../study/product-swap.html) takes up
 `M017/S.p132-135/swap/triangles` under [#272](https://github.com/emanuelelongoni/arche/issues/272).
-The [new handoff](product-swap.md) proposes
-`M017/S.p132-135/terminal/both-orders` next under [#180](https://github.com/emanuelelongoni/arche/issues/180).
-Claim it against the current frontier before writing.
+The [handoff](product-swap.md) named
+`M017/S.p132-135/terminal/both-orders` as the next place. It is covered since #495.
 
 ## Replay
 

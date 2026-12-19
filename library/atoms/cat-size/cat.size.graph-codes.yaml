@@ -7,7 +7,7 @@ body: |-
   $$\Gamma_p(f) = \lbrace p(x, f(x)) : x \in X \rbrace .$$
 
   1. For every pairing rule $p$, $\Gamma_p(f)$ is a set, and for $x \in X$ the value $f(x)$ is the only $y$ with $p(x, y) \in \Gamma_p(f)$. So, for fixed $X$, $Y$ and $p$, a function is determined by its code.
-  2. Kuratowski's rule $k(x, y) = \lbrace \lbrace x \rbrace, \lbrace x, y \rbrace \rbrace$ is a pairing rule. If $p$ is a pairing rule, then so is $p^*(x, y) = p(y, x)$.
+  2. Kuratowski's rule $k(x, y) = \lbrace \lbrace x \rbrace, \lbrace x, y \rbrace \rbrace$ is a pairing rule. If $p$ is a pairing rule, then so is $p^*(x, y) = p(y, x)$. Why Kuratowski's rule serves as a pairing scheme, next to a rule with numbers, is shown in [[cat.pairing.number-codes]].
   3. The code depends on the rule, and without the rule it does not determine the function. Put $0 = \varnothing$ and $1 = \lbrace \varnothing \rbrace$. Let $f$ be the only function from $\lbrace 0 \rbrace$ to $\lbrace 1 \rbrace$, and $g$ the only function from $\lbrace 1 \rbrace$ to $\lbrace 0 \rbrace$. Then
      $$\Gamma_{k^*}(f) \ne \Gamma_k(f) = \Gamma_{k^*}(g) .$$
      So $f$ has two different codes, and the set $\lbrace k(0, 1) \rbrace$ is a code of $f$ under one rule and of $g$ under the other.
@@ -15,7 +15,8 @@ body: |-
   *Which principle is used.* That $\Gamma_p(f)$ is a set is an instance of *replacement*, by which the values of a rule on the elements of a set form a set.
 source:
   path: library/evidence/smith-examples.md
-references: []
+references:
+- cat.pairing.number-codes
 requires:
 - atom: grp.order.binary-relation
   capability: read

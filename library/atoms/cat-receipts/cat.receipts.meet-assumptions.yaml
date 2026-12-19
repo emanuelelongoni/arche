@@ -1,0 +1,28 @@
+id: cat.receipts.meet-assumptions
+kind: explanation
+cluster: cat-receipts
+status: draft
+body: |-
+  Smith's elementary topos has all finite limits, all finite colimits, all exponentials and a subobject classifier. The proofs that pullbacks of subobjects are meets use very little of this.
+
+  - *Finite limits: one instance.* A corner is a finite diagram, so finite completeness provides its pullback. For two given monics $r$ and $s$ into $X$, the proof in cat.receipts.meet.proof uses the pullback of that one corner. No terminal object, product or equaliser appears.
+  - *A family of instances, for the operation.* To have $\wedge$ defined on all of $\mathrm{Sub}(X)$, the proof in cat.receipts.meet-classes.proof uses pullbacks for all pairs of monics into $X$. Nothing is asked about other objects or about arrows that are not monic.
+  - *Finite colimits, exponentials and the classifier: not used.* None of these occurs in either proof, so the results hold in any category in which the pullbacks named above exist.
+
+  The single pullback is also used in separate pieces. The commuting square gives the two lower bounds. The existence of mediating arrows gives the greatest lower bound and the independence of representatives. The uniqueness of mediating arrows is used only to show that the intersection is monic, together with the monicity of $r$ and $s$.
+
+  This is an account of what these two proofs use. It does not say that $r$ and $s$ can have a meet only if their corner has a pullback. It also concerns the definition of intersection by a pullback of $r$ and $s$. Smith's second definition pulls back the arrow *true* along a conjunction of characteristic arrows. It needs a classifier even to be stated, and the agreement of the two definitions is a separate theorem.
+source:
+  path: library/sources/S.p220-223.meet.json
+  part: meet-assumptions
+references:
+- S.p220-223.elementary
+- S.p220-223.reliance
+- arche.receipts.meet-assumptions
+requires:
+- atom: cat.receipts.meet.proof
+  capability: read
+  reason: The audit follows which property of the pullback each step uses.
+- atom: cat.receipts.meet-classes.proof
+  capability: read
+  reason: The audit separates the pullbacks used for two given pairs from those used for the operation.

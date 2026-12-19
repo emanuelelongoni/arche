@@ -1,0 +1,30 @@
+id: cat.receipts.meet-classes
+kind: statement
+cluster: cat-receipts
+status: draft
+body: |-
+  Let $X$ be an object of a category. For monics into $X$ write $t \le n$ when $t$ factors through $n$, write $t \equiv n$ when $t \le n$ and $n \le t$, and write $[n]$ for the class of $n$ in $\mathrm{Sub}(X)$.
+
+  Let $r, s$ and $r', s'$ be two pairs of monics into $X$. Suppose that the corner $(r, s)$ has a pullback with legs $p, q$ and diagonal $m = r \circ p$, and that $(r', s')$ has a pullback with legs $p', q'$ and diagonal $m' = r' \circ p'$. Then the following hold.
+
+  1. If $r \le r'$ and $s \le s'$, then $m \le m'$.
+  2. If $r \equiv r'$ and $s \equiv s'$, then $[m] = [m']$. In particular, two pullbacks of the same pair have the same class.
+  3. $[m]$ is the greatest lower bound of $[r]$ and $[s]$ in $\mathrm{Sub}(X)$.
+  4. Suppose that every pair of monics into $X$ has a pullback. Then there is exactly one binary operation $\wedge$ on $\mathrm{Sub}(X)$ such that $[r] \wedge [s] = [r \circ p]$ for every pair of monics $r, s$ into $X$ and every pullback of it, with $p$ the leg to the source of $r$. For all classes $\alpha$ and $\beta$, the class $\alpha \wedge \beta$ is their greatest lower bound.
+source:
+  path: library/sources/S.p220-223.meet.json
+  part: meet-classes
+references:
+- S.p220-223.any-two
+- S.p220-223.monotone
+- S.p220-223.well-defined
+requires:
+- atom: cat.receipts.sub
+  capability: read
+  reason: Compare monics by factorisation and pass to their classes.
+- atom: cat.pullback.corner
+  capability: read
+  reason: Each diagonal comes from a pullback of two monics into X.
+- atom: cat.receipts.meet
+  capability: read
+  reason: The two diagonals are monic, so they have classes in Sub(X).

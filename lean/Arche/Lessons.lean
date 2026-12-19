@@ -24,6 +24,7 @@ import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Category.ArrowLaws
 import Arche.Lessons.Category.SetQuotients
 import Arche.Lessons.Category.SlipSquare
+import Arche.Lessons.Category.SubobjectMeets
 import Arche.Lessons.Category.Yoneda
 import Arche.Lessons.Cosets.CentreAndCentralisers
 import Arche.Lessons.Cosets.ClassSize

@@ -65,3 +65,28 @@ Where our argument differs from the book:
   the pages named in the atoms.
 * For homomorphisms between groups in sets we also prove that the first square
   implies the other two.
+
+## Products of families
+
+Ticket #497. Cluster [cat-families](../clusters/cat-families.json).
+
+| Unit | PDF | Atoms |
+|---|---|---|
+| `S.d59` | 131 | [Having all small products](../atoms/cat-families/cat.families.small.yaml), with the [definition of a product of a family](../atoms/cat-families/cat.families.product.yaml) (Definition 58) |
+| `S.n13.3.uniqueness` | 130 | [Comparison of two products](../atoms/cat-families/cat.families.comparison.yaml) and the [proof](../atoms/cat-families/cat.families.comparison.proof.yaml) |
+| `S.n13.3.set` | 130 | [Sets have all small products](../atoms/cat-families/cat.families.sets.yaml) with the [proof](../atoms/cat-families/cat.families.sets.proof.yaml), and [the limit on size](../atoms/cat-families/cat.families.size-limit.yaml) with the [proof](../atoms/cat-families/cat.families.size-limit.proof.yaml) |
+| `S.n13.3.ring-top` | 131 | [Rings and spaces](../atoms/cat-families/cat.families.rings-and-spaces.yaml) and the [proof](../atoms/cat-families/cat.families.rings-and-spaces.proof.yaml) |
+
+The same page of the book names groups. They are covered by
+[the product of a family of groups](../atoms/products/grp.products.product-universal-property-family.yaml).
+
+**A fault in print, PDF 130.** The book says that a family of sets indexed by
+all the ordinals cannot have a product, because there are too many indices.
+This is too strong. If one factor is empty, the empty set is a product. If
+every factor has one member, so does the product. The book does not claim a
+proof. Our statement gives the exact condition, for families with a given
+member in each factor: the indices of the factors with at least two members
+have to form a set. The argument is ours.
+
+For spaces the coordinate test for continuity is quoted from the pinned
+Mathlib, as in the atom that states it.

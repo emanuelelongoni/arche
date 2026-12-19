@@ -49,7 +49,8 @@ Rules that settle the recurring doubts:
 3. **A proof has its own line.** "Same route" means the same decisive idea in the same order of argument, not the same words. A unit can be exact while its printed proof is not held.
 4. **An exercise is held as a problem only if a problem atom sets it.** The table counts this separately, because a proved statement gives the mathematics without giving the task. The count includes order-the-lines, fill-the-step and similar problems, whose form is shown beside the link.
 5. **Several atoms may carry one unit.** The closest match comes first. Duplicates in other clusters follow it.
-6. **A definition is exact when an atom defines the same notion.** Synonyms are fine. A different convention goes in a note.
+6. **Renaming changes nothing.** A numerical task is exact when ours becomes the book's by renaming points or letters. A task with other data or another group is partial at most.
+7. **A definition is exact when an atom defines the same notion.** Synonyms are fine. A different convention goes in a note.
 
 ## Unit names
 

@@ -16,8 +16,8 @@ body: |-
   - p₁ ∘ (g ∘ f) = (p₁ ∘ g) ∘ f = q₂ ∘ f = p₁ = p₁ ∘ id_P,
   - p₂ ∘ (g ∘ f) = (p₂ ∘ g) ∘ f = q₁ ∘ f = p₂ = p₂ ∘ id_P.
 
-  Each path leaves P by one p, crosses to the q with the same target, and
-  returns to the p it began with.
+  A projection after g becomes the projection of Q with the same target, and
+  that projection after f becomes the projection of P we began with.
 
   **3. Recognise id_P.** This is the decisive step. Theorem 47 for the product
   P, applied to the parallel arrows g ∘ f and id_P, asks for exactly the two
@@ -62,9 +62,13 @@ steps:
   after: [construct]
   output: q₁ and q₂ each read f ∘ g and id_Q alike.
 - id: homeQ
-  after: [readQ]
+  after: [readQ, homeP]
   output: f ∘ g = id_Q by Theorem 47 for Q, so f and g are inverse with the four required readings.
 relations:
 - relation: contrasts-with
   target: cat.products.crossed.proof
   reason: There each round trip and the identity are compared as two answers to one request, directly from the product property. Here that comparison is quoted as Theorem 47.
+lean:
+  declaration: Arche.Lessons.Category.SwapByReadings.swap
+  path: lean/Arche/Lessons/Category/SwapByReadings.lean
+  scope: Any category and any two chosen binary products in opposite orders, all four projection equations and both inverse equations, with i.hom for f and i.inv for g. Both uniqueness clauses are discarded in step 1, and steps 3 and 5 call PairCodes.sameReadings (Theorem 47). X, Y, P and Q are arbitrary, so X = Y is included.

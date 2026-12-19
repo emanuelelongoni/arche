@@ -67,3 +67,14 @@ steps:
   after:
   - inverse
   - square
+lean:
+  path: lean/Arche/Lessons/Category/PointwiseBijections.lean
+  declaration: Arche.Lessons.Category.PointwiseBijections.pointwise
+  scope: The whole witness, for the sets of any one universe level, with PUnit for 1 and a lifted Bool for B. It
+    gives the formulas for the components (encode) and for the maps back (decode), both composites and bijectivity
+    at every set, the two sides of the failing square and that they differ. It then gives that no natural transformation
+    has these components, the negation of cat.yoneda.pointwise, and that some natural isomorphism between
+    the two functors exists, taken from Arche.Yoneda.point. The declarations swap, code and encode are step
+    1, decode, decode_encode, encode_decode and encode_bijective are step 2, and f, encode_point, across, down
+    and square_fails are step 3. Classical logic decides whether a set is B. The empty set has no separate
+    clause, since step 2 covers every set.

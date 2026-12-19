@@ -22,6 +22,7 @@ import Arche.Lessons.Category.NaturalNumbersObject
 import Arche.Lessons.Category.OneObject
 import Arche.Lessons.Category.OppositeLaws
 import Arche.Lessons.Category.PairCodes
+import Arche.Lessons.Category.PointwiseBijections
 import Arche.Lessons.Category.Polarity
 import Arche.Lessons.Category.PosetLimits
 import Arche.Lessons.Category.ProductSwap

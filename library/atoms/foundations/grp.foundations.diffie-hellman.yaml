@@ -1,0 +1,40 @@
+id: grp.foundations.diffie-hellman
+kind: construction
+cluster: foundations
+status: draft
+body: |-
+  **Construction (the Diffie–Hellman key agreement).** Alice and Bob can send messages to each other, but anyone may read them. They want to end with a common secret, the *shared key*, without ever having sent it.
+
+  *Public data.* A prime $p \ge 5$ and a generator $g$ of the group $(\mathbb{Z}/p)^\times$, which is cyclic of order $p - 1$ ([[grp.foundations.units-mod-prime-cyclic]]). Both $p$ and $g$ may be printed in a newspaper. All powers below are taken in this group.
+
+  1. Alice chooses a whole number $a$ at random, all values with $2 \le a \le p - 2$ being equally likely. She keeps $a$ secret and sends $A = g^a$ to Bob.
+  2. Bob chooses $b$ in the same way and independently of her. He keeps $b$ secret and sends $B = g^b$ to Alice.
+  3. Alice knows $a$ and has received $B$. She computes $B^a$.
+  4. Bob knows $b$ and has received $A$. He computes $A^b$.
+
+  The two results are equal, and their common value $K = g^{ab}$ is the shared key ([[grp.foundations.diffie-hellman-keys-agree]]).
+
+  *Who knows what.* The channel carries $p$, $g$, $A$ and $B$. It never carries $a$, $b$ or $K$. Each party uses one secret number, its own, and one received number.
+
+  *The range of the secret numbers.* The keys agree for all integers $a$ and $b$, so the range matters only for secrecy. The values $1$ and $p - 1$ are left out because they send $g$ itself and the identity $1$, which give the secret number away at sight. Some descriptions allow one or both of them.
+
+  Whether the key is in fact secret is a separate question. It rests on an unproved assumption, and the steps above say nothing about who is at the other end of the line. Both points are in [[grp.foundations.diffie-hellman-assumption]].
+source:
+  path: library/index/RG/chapter-4.json
+references:
+- grp.foundations.units-mod-prime-cyclic
+- grp.foundations.diffie-hellman-keys-agree
+- grp.foundations.diffie-hellman-assumption
+annotations:
+  provenance:
+  - 'Written by Archē for #402.'
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The powers are taken in the group of invertible residues modulo p.
+- atom: grp.foundations.units-mod-prime-cyclic
+  capability: read
+  reason: A generator g exists because this group is cyclic, of order p − 1.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: g generates the group, so every unit is a power of g.

@@ -1,0 +1,23 @@
+id: grp.foundations.diffie-hellman-keys-agree
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Proposition (both parties compute the same key).** Let $G$ be a group, let $g \in G$, and let $a$ and $b$ be integers. Put $A = g^a$ and $B = g^b$. Then
+
+  $$B^a = g^{ab} = A^b .$$
+
+  In particular, in the key agreement [[grp.foundations.diffie-hellman]], where $G = (\mathbb{Z}/p)^\times$ and $g$ is a generator, Alice's value $B^a$ and Bob's value $A^b$ are the same element $g^{ab}$.
+
+  The group need not be abelian or finite, and $g$ need not generate it.
+source:
+  path: library/index/RG/chapter-4.json
+references:
+- grp.foundations.diffie-hellman
+annotations:
+  provenance:
+  - 'Written by Archē for #402.'
+requires:
+- atom: grp.foundations.diffie-hellman
+  capability: read
+  reason: It says which powers the two parties compute.

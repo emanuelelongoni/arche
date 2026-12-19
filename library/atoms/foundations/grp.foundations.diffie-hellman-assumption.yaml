@@ -1,0 +1,32 @@
+id: grp.foundations.diffie-hellman-assumption
+kind: explanation
+cluster: foundations
+status: draft
+body: |-
+  **What the secrecy of a Diffie–Hellman key rests on.** In the key agreement [[grp.foundations.diffie-hellman]] a listener learns $p$, $g$, $A = g^a$ and $B = g^b$. The group law gives $AB = g^{a+b}$ at once, but the key is $K = g^{ab}$.
+
+  *The assumption.* The **computational Diffie–Hellman assumption** for the groups $(\mathbb{Z}/p)^\times$ says: for large, suitably chosen primes $p$, no efficient method finds $g^{ab}$ from $p$, $g$, $g^a$ and $g^b$, for random $a$ and $b$, except with negligible probability. This is an assumption. Nobody has proved it. It is believed because the methods found so far are too slow for such primes.
+
+  *What it is not about.* The key is determined by the public data, since $A = g^a$ fixes $a$ modulo $p - 1$ when $g$ is a generator. With unlimited time a listener can list the powers of $g$ until $A$ appears, read off $a$, and compute $B^a$. For a small prime this takes moments ([[grp.foundations.eg-diffie-hellman-mod-29]]). So the claim is about the cost of a computation, not about missing information.
+
+  *The link with logarithms.* Finding $a$ from $g$ and $g^a$ is the *discrete logarithm problem*. Whoever can solve it efficiently can find the key. So the assumption can hold only if discrete logarithms are hard to compute. The converse is not known in general: perhaps the key can be found in some other way.
+
+  *The assumption covers a listener only.* Suppose that Mallory can also stop and replace messages. She picks her own number $m$ and sends $g^m$ to both parties in place of $A$ and $B$. Alice then computes $(g^m)^a = A^m$ and Bob computes $(g^m)^b = B^m$, and Mallory can compute both, because she has seen $A$ and $B$. Each of the two believes that the key is shared with the other, and each shares it with Mallory. No hard computation was needed, so the assumption gives no protection. The bare protocol does not say who sent a message. To resist such an active attacker, the parties need some separate way to check who sent $A$ and $B$, such as signatures.
+source:
+  path: library/index/RG/chapter-4.json
+references:
+- grp.foundations.diffie-hellman
+- grp.foundations.eg-diffie-hellman-mod-29
+annotations:
+  provenance:
+  - 'Written by Archē for #402.'
+requires:
+- atom: grp.foundations.diffie-hellman
+  capability: read
+  reason: The assumption is about the public and secret values of this key agreement.
+- atom: grp.foundations.diffie-hellman-keys-agree
+  capability: apply
+  reason: Applied to the exponents m and a, and m and b, it gives the two keys that Mallory shares.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Two equal powers of g have exponents that differ by a multiple of the order of g, which is p − 1.

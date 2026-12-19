@@ -1,0 +1,18 @@
+id: ring.factors.false-every-prime
+kind: refuted-claim
+cluster: ring-factors
+status: draft
+body: |-
+  In every integral domain, every prime element is irreducible.
+
+  This is [[ring.factors.prime-is-irreducible]] without the word nonzero. It fails at $0$, and only there.
+source:
+  path: library/sources/A.p270-273.prime-irreducible.json
+  part: every-prime
+references:
+- arche.factors.zero
+- ring.factors.prime-is-irreducible
+requires:
+- atom: ring.factors.prime-irreducible
+  capability: read
+  reason: Read prime through the ideal (a), which leaves 0 among the candidates.

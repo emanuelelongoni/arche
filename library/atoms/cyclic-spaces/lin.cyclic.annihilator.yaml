@@ -1,0 +1,23 @@
+id: lin.cyclic.annihilator
+kind: definition
+cluster: cyclic-spaces
+status: draft
+body: |-
+  Let $T$ be a linear operator on a vector space $V$ over a field $K$, and let $v \in V$. A polynomial $p \in K[x]$ *annihilates* $v$ when $p(T)v = 0$. The *annihilator* of $v$ is the set of all such polynomials:
+  $$\operatorname{ann}(v) = \lbrace p \in K[x] : p(T)v = 0 \rbrace.$$
+
+  The operator is understood from the context, although the set depends on it. Only the one vector $v$ is tested. A polynomial may annihilate $v$ while $p(T)$ is not the zero operator.
+source:
+  path: library/sources/L.p338-341.cyclic.json
+  part: annihilator
+references:
+- L.p281-284.vector-annihilator
+requires:
+- atom: lin.cyclic.evaluation
+  capability: read
+  reason: The condition p(T)v = 0 says that the evaluation map sends p to 0.
+relations:
+- relation: contrasts-with
+  target: lin.maps.annihilator
+  reason: That annihilator is a set of linear functionals vanishing on a set of vectors. This one is a set
+    of polynomials, and it depends on an operator.

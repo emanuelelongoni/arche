@@ -1,0 +1,76 @@
+id: ring.euclid.generator.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+proves: ring.euclid.generator
+body: |-
+  *Idea.* Divide any element of $I$ by an element $a$ of least norm. The remainder is again in $I$. A nonzero remainder would have smaller norm than $a$, so there is none.
+
+  Suppose first that $I \ne \lbrace 0 \rbrace$.
+
+  *Step 1: an element of least norm exists.* The set $\lbrace \delta(b) : b \in I,\ b \ne 0 \rbrace$ is a nonempty set of natural numbers, so it has a least member. Choose a nonzero $a \in I$ whose norm is this member. Then $\delta(a) \le \delta(b)$ for every nonzero $b \in I$.
+
+  From here on let $a$ be any nonzero element of $I$ with this property, and let $s \in I$.
+
+  *Step 2: divide.* Since $a \ne 0$, there are $q, r \in R$ with $s = qa + r$, and $r = 0$ or $\delta(r) < \delta(a)$.
+
+  *Step 3: the remainder is zero.* This is the decisive step. Since $I$ is an ideal, $qa \in I$, and so
+  $$r = s - qa \in I.$$
+  If $r$ were not $0$, it would be a nonzero element of $I$ with $\delta(r) < \delta(a)$. This contradicts the choice of $a$. So $r = 0$ and $s = qa$.
+
+  *Step 4: both inclusions.* By step 3 every $s \in I$ is a multiple of $a$, so $I \subseteq (a)$. Conversely $a \in I$, and $I$ absorbs products, so $qa \in I$ for every $q \in R$. Hence $I = (a)$. This proves part 1.
+
+  *Step 5: the zero ideal.* The multiples of $0$ are all $0$, so $(0) = \lbrace 0 \rbrace$. This proves part 2. Step 1 has nothing to choose from here, since the only element of $I$ is $0$, where $\delta$ is not defined.
+
+  *Step 6: every ideal is principal.* Let $R$ be a Euclidean domain and choose $\delta$ such that $(R, \delta)$ is a Euclidean pair. An ideal of $R$ is either nonzero, with a generator by steps 1 to 4, or zero, with generator $0$ by step 5. $\blacksquare$
+
+  *Where the hypotheses enter.* The values of $\delta$ are natural numbers, and step 1 uses this to find a least one. The division property is used once, in step 2. The inequality $\delta(a) \le \delta(ab)$ is never used, and neither is the absence of zero divisors. The same steps prove parts 1 and 2 for every commutative ring $R$ with $1$ and every function $\delta \colon R \setminus \lbrace 0 \rbrace \to \mathbb{N}$ with the division property.
+source:
+  path: library/sources/R.p127-130.principal.json
+  part: generator.proof
+references:
+- R.p127-130.principal-proof
+- arche.euclid.zero-ideal
+requires:
+- atom: ring.euclid.norm
+  capability: apply
+  reason: Divide s by a with a remainder that is zero or of smaller norm.
+- atom: ring.split.ideals
+  capability: apply
+  reason: The ideal contains qa and the difference s − qa.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Identify (a) with the set of multiples of a.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Use that every multiple of 0 is 0 in step 5.
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: Step 1 chooses a nonzero element of least norm, and step 3 shows that a nonzero remainder would be a better choice.
+steps:
+- id: least
+  output: A nonzero ideal I contains a nonzero a with δ(a) ≤ δ(b) for every nonzero b in I.
+  technique: tech.choose-an-extremal-object
+- id: divide
+  output: Every s in I is qa + r with r = 0 or δ(r) < δ(a).
+- id: remainder
+  output: The remainder r = s − qa lies in I, so it is zero by the choice of a.
+  technique: tech.choose-an-extremal-object
+  after:
+  - divide
+- id: inclusions
+  output: I ⊆ (a) by the previous step and (a) ⊆ I by absorption, so I = (a).
+  after:
+  - remainder
+- id: zero
+  output: The zero ideal is (0), and it has no element with a norm.
+- id: principal
+  output: Every ideal of a Euclidean domain is principal.
+  after:
+  - least
+  - inclusions
+  - zero
+relations:
+- relation: same-idea-as
+  target: grp.foundations.subgroups-of-z.proof-least-positive-element
+  reason: That proof divides a member of a subgroup of ℤ by its least positive element and shows that the remainder is zero. Here the least norm takes the place of the least positive element.

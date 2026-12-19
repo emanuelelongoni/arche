@@ -1,0 +1,31 @@
+id: cat.terminal.initial-separator.proof
+kind: proof
+cluster: cat-terminal
+status: draft
+body: |-
+  *Idea.* A separator shows a difference between two arrows by two different arrows that start at the separator. Out of an initial object there are no two different arrows to the same object.
+
+  *Clause 1.* Let $f, g \colon X \to Y$ be parallel arrows, and suppose that $f \ne g$. Since $I$ is a separator, there is an arrow $s \colon I \to X$ with $f \circ s \ne g \circ s$. But $f \circ s$ and $g \circ s$ are both arrows $I \to Y$, and $I$ is initial, so they are equal. This is a contradiction. Hence $f = g$.
+
+  *Clause 2.* If any two parallel arrows are equal, there is no pair $f \ne g$ that a separator would have to tell apart. So every object satisfies the definition. $\blacksquare$
+
+  *Where the hypotheses enter.* The separator gives $s$, and initiality makes the two composites equal. Of initiality only the half "at most one arrow" is used.
+source:
+  path: library/evidence/smith-points.md
+references: []
+proves: cat.terminal.initial-separator
+annotations:
+  provenance:
+  - 'Written by Archē for #491.'
+requires:
+- atom: cat.cancel.initial
+  capability: apply
+  reason: Use that exactly one arrow leaves an initial object, or reaches a terminal one, for each object.
+- atom: cat.receipts.separator
+  capability: apply
+  reason: A difference between f and g would be visible after some arrow out of I.
+steps:
+- id: collapse
+  output: f ∘ s and g ∘ s are equal, so no two parallel arrows differ.
+- id: converse
+  output: Without different parallel arrows the condition on a separator is empty.

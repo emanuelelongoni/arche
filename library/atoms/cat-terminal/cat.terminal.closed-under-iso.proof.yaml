@@ -1,0 +1,44 @@
+id: cat.terminal.closed-under-iso.proof
+kind: proof
+cluster: cat-terminal
+status: draft
+body: |-
+  *Idea.* An arrow out of $J$ becomes an arrow out of $I$ when we put $i$ in front of it. There is only one arrow out of $I$, and $i$ can be taken away again.
+
+  *Step 1: an arrow exists.* Let $I$ be initial and $X$ any object. Let $f \colon I \to X$ be the only arrow. Then $f \circ i^{-1}$ is an arrow $J \to X$.
+
+  *Step 2: there is no other.* This is the decisive step. Let $g \colon J \to X$ be any arrow. Then $g \circ i$ goes from $I$ to $X$, so $g \circ i = f$. Compose with $i^{-1}$ on the right:
+  $$g = g \circ i \circ i^{-1} = f \circ i^{-1} .$$
+  So $J$ is initial.
+
+  *Step 3: terminal objects.* Let $I$ be terminal in $C$. Then $I$ is initial in $C^{op}$, and $I$ and $J$ are isomorphic there too ([[cat.duality.notions]]). By steps 1 and 2, $J$ is initial in $C^{op}$, so it is terminal in $C$. Written out in $C$: for an arrow $g \colon X \to J$ we have $i^{-1} \circ g = f$, and hence $g = i \circ f$. $\blacksquare$
+
+  *Where the hypotheses enter.* Step 1 needs only some arrow $J \to I$. Step 2 uses that this arrow undoes $i$, in the equation $i \circ i^{-1} = 1_J$.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.duality.notions
+proves: cat.terminal.closed-under-iso
+annotations:
+  provenance:
+  - 'Written by Archē for #491.'
+requires:
+- atom: cat.cancel.initial
+  capability: apply
+  reason: Use that exactly one arrow leaves an initial object, or reaches a terminal one, for each object.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites and remove identity arrows.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Use the inverse of i.
+- atom: cat.duality.notions
+  capability: apply
+  reason: Initial and terminal are exchanged in the opposite category, and isomorphisms are kept.
+steps:
+- id: exists
+  output: f ∘ i⁻¹ is an arrow J → X.
+- id: unique
+  output: Every arrow J → X equals f ∘ i⁻¹.
+- id: dual
+  output: In the opposite category the first two steps give the claim for terminal objects.

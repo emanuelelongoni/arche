@@ -1,0 +1,25 @@
+id: cat.terminal.monic
+kind: statement
+cluster: cat-terminal
+status: draft
+body: |-
+  **Theorem (arrows out of a terminal object).** Let $1$ be a terminal object of a category.
+
+  1. Every arrow $f \colon 1 \to X$ is monic.
+  2. Suppose that the category also has an initial object $0$. Let $! \colon 0 \to 1$ be the only arrow. Then $!$ is monic if and only if for every object $Y$ there is at most one arrow $Y \to 0$.
+
+  *Examples.* In sets $! \colon \varnothing \to \lbrace \ast \rbrace$ is monic, since a set with a member has no function to $\varnothing$, and $\varnothing$ has just one. If $0$ is a null object, there is exactly one arrow from each object to $0$, so $!$ is monic. In rings with identity $!$ is not monic ([[x.cat.terminal.arrows-to-initial]]).
+source:
+  path: library/evidence/smith-points.md
+references:
+- x.cat.terminal.arrows-to-initial
+annotations:
+  provenance:
+  - 'Written by Archē for #491.'
+requires:
+- atom: cat.cancel.initial
+  capability: read
+  reason: The words initial and terminal are defined there.
+- atom: cat.cancel.mono
+  capability: read
+  reason: Both clauses say when an arrow is monic.

@@ -1,0 +1,61 @@
+id: x.cat.terminal.arrows-to-initial.solution
+kind: solution
+cluster: cat-terminal
+status: draft
+body: |-
+  *Part (a).* A pointed set $O = (\lbrace a \rbrace, a)$ with one element is a null object ([[cat.terminal.null]]). So it is initial, and every pointed set $(B, b)$ has exactly one arrow to it. These are the only initial objects. An initial object is isomorphic to $O$, so it has one element too.
+
+  *Part (b).* Divisibility is reflexive and transitive, so this is a preorder category. An integer $m$ is initial if and only if it divides every integer. Then it divides $1$, so $m = 1$ or $m = -1$, and these two do divide every integer. An integer $n$ has an arrow to $1$ if and only if $n$ divides $1$, so again $n = 1$ or $n = -1$. The arrow $-1 \to 1$ comes from another object. It is an isomorphism, as [[cat.terminal.arrows-to-initial]] says.
+
+  *Part (c), $\mathbb{Z}$ is initial.* Let $R$ be a ring. A homomorphism $f \colon \mathbb{Z} \to R$ is a homomorphism of additive groups with $f(1) = 1_R$. There is exactly one homomorphism of additive groups with this value at $1$, namely $f(n) = n \cdot 1_R$ ([[grp.free.pair-maps-out-of-z-and-z-squared]]). It preserves products, since $(m \cdot 1_R)(n \cdot 1_R) = mn \cdot 1_R$ by the distributive laws. So there is exactly one ring homomorphism.
+
+  *Part (c), the counts.* Let $g$ be a homomorphism from the named ring to $\mathbb{Z}$.
+
+  * *From $\mathbb{Z}/6$ there is none.* In $\mathbb{Z}/6$ the sum of six terms $1$ is $0$. So $g$ would give $6 = 0$ in $\mathbb{Z}$.
+  * *From $\mathbb{Z} \times \mathbb{Z}$ there are two.* Put $u = (1, 0)$ and $v = (0, 1)$. Then $u^2 = u$, so $g(u)^2 = g(u)$ and $g(u)$ is $0$ or $1$. Since $u + v$ is the identity element, $g(v) = 1 - g(u)$. Now $g(m, n) = m\, g(u) + n\, g(v)$, which is $m$ if $g(u) = 1$ and $n$ if $g(u) = 0$. Both coordinate functions are homomorphisms, and they are different.
+  * *From $\mathbb{Z}[x]$ there is one for each integer.* By the uniqueness above, $g$ sends each constant polynomial $n$ to $n$. So $g$ is fixed by $k = g(x)$, and $g(p) = p(k)$ for every polynomial $p$. For every integer $k$ the rule $p \mapsto p(k)$ is a homomorphism. So there are infinitely many.
+
+  *Part (d).* No. The ring $\lbrace 0 \rbrace$ is terminal: there is only one function to it, and this function is a homomorphism. By [[cat.terminal.monic]] the arrow $\mathbb{Z} \to \lbrace 0 \rbrace$ would be monic only if each ring had at most one arrow to $\mathbb{Z}$. But $\mathbb{Z} \times \mathbb{Z}$ has two. $\blacksquare$
+
+  *Compare.* Among pointed sets the number of arrows into an initial object is always one. Among rings it changes from object to object.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.terminal.arrows-to-initial
+- cat.terminal.monic
+- cat.terminal.null
+- grp.free.pair-maps-out-of-z-and-z-squared
+solves: x.cat.terminal.arrows-to-initial
+annotations:
+  provenance:
+  - 'Written by Archē for #491.'
+requires:
+- atom: cat.terminal.null
+  capability: apply
+  reason: The one-point pointed set is a null object.
+- atom: cat.quotients.initial-iso
+  capability: apply
+  reason: Every initial object is isomorphic to the one that was found.
+- atom: cat.terminal.arrows-to-initial
+  capability: apply
+  reason: Arrows into a minimum of a preorder are isomorphisms.
+- atom: grp.free.pair-maps-out-of-z-and-z-squared
+  capability: apply
+  reason: A homomorphism out of the integers is fixed by its value at 1, and every value is allowed.
+- atom: cat.examples.rings-and-boolean-algebras
+  capability: apply
+  reason: Ring homomorphisms preserve sums, products and 1.
+- atom: cat.terminal.monic
+  capability: apply
+  reason: It says when the arrow from the initial to the terminal object is monic.
+steps:
+- id: pointed
+  output: Exactly one arrow from each pointed set.
+- id: divisibility
+  output: The initial objects are 1 and −1, and they are the only integers with an arrow to 1.
+- id: integers
+  output: The integers are initial among rings.
+- id: counts
+  output: None from ℤ/6, two from ℤ × ℤ, one for each integer from ℤ[x].
+- id: monic
+  output: Two arrows ℤ × ℤ → ℤ show that ℤ → {0} is not monic.

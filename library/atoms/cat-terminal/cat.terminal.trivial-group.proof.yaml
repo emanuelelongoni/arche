@@ -1,0 +1,43 @@
+id: cat.terminal.trivial-group.proof
+kind: proof
+cluster: cat-terminal
+status: draft
+body: |-
+  *Idea.* For the converse it is enough to look at the homomorphisms from $T$ to itself. Every group has two that are easy to name, the identity and the trivial one. If they are equal, the group has one element.
+
+  *Step 1: out of $1$.* Let $e_1$ be the only element of $1$. A homomorphism $1 \to G$ has to send $e_1$, the identity of $1$, to the identity $e$ of $G$ ([[grp.homs.hom-preserves-structure]]). So there is at most one. The function with $e_1 \mapsto e$ is a homomorphism, because $e = e\,e$.
+
+  *Step 2: into $1$.* There is only one function $G \to 1$, since there is only one possible value. It is a homomorphism, because both sides of $f(ab) = f(a) f(b)$ lie in $1$.
+
+  *Step 3: (a) implies (d), (b) and (c).* If $T$ has one element, steps 1 and 2 hold for $T$ and every group $G$, so in particular for every object of $K$. All these homomorphisms are arrows of $K$. So $T$ is initial and terminal.
+
+  *Step 4: each of (b), (c) and (d) implies (a).* In each case there is exactly one arrow $T \to T$ in $K$. The identity function is such an arrow, and so is the trivial homomorphism $x \mapsto e$. Hence they are equal, and $x = e$ for every $x \in T$. $\blacksquare$
+
+  *Where the hypotheses enter.* Step 4 uses that $K$ contains the trivial homomorphism $T \to T$. If a category of groups has fewer arrows, the theorem can fail. With one group $T$ as object and its identity as only arrow, $T$ is a null object, however many elements it has.
+source:
+  path: library/evidence/smith-points.md
+references:
+- grp.homs.hom-preserves-structure
+proves: cat.terminal.trivial-group
+annotations:
+  provenance:
+  - 'Written by Archē for #491.'
+requires:
+- atom: cat.terminal.null
+  capability: apply
+  reason: Check that T is initial and terminal.
+- atom: cat.cancel.initial
+  capability: apply
+  reason: Use that exactly one arrow leaves an initial object, or reaches a terminal one, for each object.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: A homomorphism sends the identity to the identity.
+steps:
+- id: from-one
+  output: Exactly one homomorphism leaves the one-element group.
+- id: to-one
+  output: Exactly one homomorphism reaches it.
+- id: 'null'
+  output: A group with one element is a null object of K.
+- id: converse
+  output: The identity and the trivial homomorphism of T are equal, so T has one element.

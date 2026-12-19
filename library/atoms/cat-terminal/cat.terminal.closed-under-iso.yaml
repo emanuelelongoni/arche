@@ -1,0 +1,29 @@
+id: cat.terminal.closed-under-iso
+kind: statement
+cluster: cat-terminal
+status: draft
+body: |-
+  **Theorem (an isomorphic copy of an end is an end).** Let $i \colon I \to J$ be an isomorphism of a category.
+
+  1. If $I$ is initial, then $J$ is initial. The only arrow $J \to X$ is $f \circ i^{-1}$, where $f$ is the only arrow $I \to X$.
+  2. If $I$ is terminal, then $J$ is terminal. The only arrow $X \to J$ is $i \circ f$, where $f$ is the only arrow $X \to I$.
+
+  By [[cat.quotients.initial-iso]] any two initial objects are isomorphic. Together with clause 1 this describes all of them: if $I$ is initial, then the initial objects are exactly the objects isomorphic to $I$.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.quotients.initial-iso
+annotations:
+  provenance:
+  - 'Written by Archē for #491.'
+requires:
+- atom: cat.cancel.initial
+  capability: read
+  reason: The words initial and terminal are defined there.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The hypothesis is an isomorphism between the two objects.
+relations:
+- relation: illuminates
+  target: cat.quotients.initial-iso
+  reason: 'It is the converse: initial objects are isomorphic, and a copy of an initial object is initial.'

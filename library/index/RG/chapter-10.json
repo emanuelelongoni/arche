@@ -1,0 +1,1393 @@
+{
+  "edition": "RG",
+  "chapter": "10",
+  "expected": {
+    "results": [
+      "10.2",
+      "10.3",
+      "10.4",
+      "10.5",
+      "10.7",
+      "10.9",
+      "10.10"
+    ],
+    "examples": [
+      "10.1"
+    ],
+    "exercises": {
+      "1": [],
+      "2": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "3": [],
+      "4": [],
+      "5": [],
+      "6": [],
+      "7": [],
+      "8": [
+        "a",
+        "b"
+      ],
+      "9": [],
+      "10": [],
+      "11": [
+        "a",
+        "b"
+      ],
+      "12": [],
+      "13": [],
+      "14": [],
+      "15": [],
+      "16": [],
+      "17": [],
+      "18": [
+        "a",
+        "b",
+        "c"
+      ],
+      "19": [
+        "a",
+        "b"
+      ],
+      "20": [],
+      "21": [
+        "a",
+        "b"
+      ],
+      "22": [],
+      "23": [
+        "a",
+        "b"
+      ],
+      "24": [],
+      "25": [
+        "a",
+        "b"
+      ]
+    },
+    "answers": [
+      "3",
+      "5",
+      "7",
+      "9",
+      "11",
+      "13",
+      "15",
+      "17",
+      "19",
+      "21",
+      "23",
+      "25"
+    ]
+  },
+  "entries": [
+    {
+      "id": "RG.n10.induced-set-maps",
+      "kind": "definition",
+      "pdf": [
+        198,
+        198
+      ],
+      "about": "The maps on subsets induced by a function: direct image and inverse image.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.image-and-preimage"
+      ]
+    },
+    {
+      "id": "RG.n10.preimages-of-unions",
+      "kind": "argument",
+      "pdf": [
+        198,
+        198
+      ],
+      "about": "Inverse images preserve unions and intersections of families.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.image-preimage-set-rules"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n10.homomorphism",
+      "kind": "definition",
+      "pdf": [
+        198,
+        198
+      ],
+      "about": "Homomorphism, epimorphism, monomorphism or embedding, isomorphism, endomorphism, automorphism and $\\operatorname{Aut}(G)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.homomorphism",
+        "grp.homs.kinds-of-homomorphism",
+        "grp.homs.isomorphic-groups",
+        "grp.homs.automorphism-group"
+      ]
+    },
+    {
+      "id": "RG.e10.1.isomorphism",
+      "kind": "example",
+      "pdf": [
+        198,
+        199
+      ],
+      "about": "$s^i r^k \\mapsto (2\\,3)^i(1\\,2\\,3)^k$ is an isomorphism from the symmetry group $D_3$ of the triangle to $S_3$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.d3-is-s3",
+        "grp.homs.triangle-corner-isomorphism"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "The book indexes a dihedral group by its order. We index it by the number of sides."
+    },
+    {
+      "id": "RG.e10.1.larger-n",
+      "kind": "example",
+      "pdf": [
+        199,
+        199
+      ],
+      "about": "For $n > 3$ the group $D_n$ is not isomorphic to $S_n$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.d3-is-s3",
+        "grp.homs.false-dn-is-sn",
+        "grp.homs.false-dn-is-sn.witness"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n10.inverse-of-isomorphism",
+      "kind": "argument",
+      "pdf": [
+        199,
+        199
+      ],
+      "about": "The inverse of an isomorphism is an isomorphism.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.inverse-of-isomorphism"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n10.embedding-onto-image",
+      "kind": "argument",
+      "pdf": [
+        199,
+        199
+      ],
+      "about": "An embedding of $G$ in $H$ is an isomorphism from $G$ onto a subgroup of $H$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.inverse-of-isomorphism",
+        "grp.homs.eg-embedding-onto-image"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t10.2.1a",
+      "kind": "result",
+      "pdf": [
+        199,
+        199
+      ],
+      "about": "The image of a subgroup under a homomorphism is a subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.kernel-image-subgroups",
+        "grp.homs.image-of-normal-subgroup"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t10.2.1b",
+      "kind": "result",
+      "pdf": [
+        199,
+        199
+      ],
+      "about": "A surjective homomorphism sends normal subgroups to normal subgroups.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.image-of-normal-subgroup"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t10.2.2",
+      "kind": "result",
+      "pdf": [
+        199,
+        199
+      ],
+      "about": "The inverse image of a subgroup is a subgroup, and the inverse image of a normal subgroup is normal.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.preimage-of-subgroup",
+        "grp.homs.preimage-of-normal-subgroup"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n10.kernel",
+      "kind": "definition",
+      "pdf": [
+        199,
+        199
+      ],
+      "about": "The kernel of a homomorphism.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.homomorphism"
+      ]
+    },
+    {
+      "id": "RG.n10.kernels-are-normal",
+      "kind": "argument",
+      "pdf": [
+        199,
+        199
+      ],
+      "about": "The kernel of a homomorphism is a normal subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.kernel-normal"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.kernel-normal.proof-conjugate-lands-in-kernel"
+        ]
+      }
+    },
+    {
+      "id": "RG.n10.natural-projection",
+      "kind": "definition",
+      "pdf": [
+        199,
+        199
+      ],
+      "about": "The natural projection $a \\mapsto aN$ of $G$ onto $G/N$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.canonical-projection"
+      ]
+    },
+    {
+      "id": "RG.t10.3.1",
+      "kind": "result",
+      "pdf": [
+        199,
+        200
+      ],
+      "about": "The natural projection is a surjective homomorphism with kernel $N$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.canonical-projection"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.canonical-projection.proof-read-off-the-quotient"
+        ]
+      }
+    },
+    {
+      "id": "RG.t10.3.2",
+      "kind": "result",
+      "pdf": [
+        199,
+        200
+      ],
+      "about": "A subgroup is normal exactly when it is the kernel of a homomorphism defined on $G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.kernel-normal"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.kernel-normal.proof-conjugate-lands-in-kernel"
+        ]
+      }
+    },
+    {
+      "id": "RG.t10.4",
+      "kind": "result",
+      "pdf": [
+        200,
+        200
+      ],
+      "about": "A homomorphism is injective exactly when its kernel is trivial.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.injective-iff-trivial-kernel"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "The book refers to its Theorem 2.39."
+    },
+    {
+      "id": "RG.n10.induced-map",
+      "kind": "definition",
+      "pdf": [
+        200,
+        200
+      ],
+      "about": "The map $aK \\mapsto f(a)$ that a homomorphism $f$ with kernel $K$ induces on $G/K$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.induced-homomorphism"
+      ],
+      "note": "We define the induced map for every normal subgroup inside the kernel."
+    },
+    {
+      "id": "RG.t10.5",
+      "kind": "result",
+      "pdf": [
+        200,
+        201
+      ],
+      "about": "First isomorphism theorem: $f$ induces an embedding of $G/\\ker f$, and $G/\\ker f \\cong \\operatorname{im} f$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.first-isomorphism"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.first-isomorphism.proof-check-the-induced-map",
+          "grp.homs.first-isomorphism.proof-universal-property"
+        ],
+        "note": "The check that the map is well defined and multiplicative is in the first atom. Injectivity from the trivial kernel is in the second"
+      }
+    },
+    {
+      "id": "RG.n10.avoid-well-definedness",
+      "kind": "argument",
+      "pdf": [
+        201,
+        201
+      ],
+      "about": "A map defined on the group rather than on cosets needs no check of well-definedness. This gives $(H_1 \\times H_2)/(N_1 \\times N_2) \\cong H_1/N_1 \\times H_2/N_2$ again.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.eg-define-on-the-group-not-the-cosets",
+        "grp.products.quotient-of-internal-product",
+        "grp.homs.quotient-of-product"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.products.quotient-of-internal-product.proof-componentwise-surjection"
+        ]
+      }
+    },
+    {
+      "id": "RG.t10.7.1",
+      "kind": "result",
+      "pdf": [
+        202,
+        202
+      ],
+      "about": "First isomorphism theorem, stated again.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.first-isomorphism"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.first-isomorphism.proof-check-the-induced-map",
+          "grp.homs.first-isomorphism.proof-universal-property"
+        ]
+      },
+      "note": "The proof is the one given for Theorem 10.5."
+    },
+    {
+      "id": "RG.t10.7.2",
+      "kind": "result",
+      "pdf": [
+        202,
+        202
+      ],
+      "about": "Second isomorphism theorem: if $H \\le G$ and $N \\trianglelefteq G$, then $HN/N \\cong H/(H \\cap N)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.second-isomorphism"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.second-isomorphism.proof-restrict-the-projection"
+        ]
+      }
+    },
+    {
+      "id": "RG.t10.7.3.isomorphism",
+      "kind": "result",
+      "pdf": [
+        202,
+        202
+      ],
+      "about": "Third isomorphism theorem: for normal subgroups $N \\le M$ of $G$, $M/N \\trianglelefteq G/N$ and $(G/N)/(M/N) \\cong G/M$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.third-isomorphism"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t10.7.3.index",
+      "kind": "result",
+      "pdf": [
+        202,
+        202
+      ],
+      "about": "For a finite group, $[G : M] = [G/N : M/N]$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.third-isomorphism",
+        "grp.homs.correspondence"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.n10.subgroups-above",
+      "kind": "definition",
+      "pdf": [
+        203,
+        203
+      ],
+      "about": "The set of subgroups of $G$ that contain a normal subgroup $N$, ordered by inclusion.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.subgroups-above",
+        "grp.homs.subgroups-above-complete-lattice"
+      ]
+    },
+    {
+      "id": "RG.n10.lattice-isomorphism",
+      "kind": "definition",
+      "pdf": [
+        203,
+        203
+      ],
+      "about": "A lattice isomorphism between two such families of subgroups: a bijection that preserves and reflects inclusion.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.subgroups-above",
+        "grp.order.order-isomorphism",
+        "grp.foundations.order-isomorphism"
+      ]
+    },
+    {
+      "id": "RG.t10.9",
+      "kind": "result",
+      "pdf": [
+        203,
+        203
+      ],
+      "about": "A lattice isomorphism preserves the meets and joins of families of subgroups.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.order-iso-preserves-bounds",
+        "grp.foundations.order-isomorphism-preserves-bounds"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "fault": "misprint",
+        "note": "The members of the family are introduced with one letter and written with another in the formulas."
+      }
+    },
+    {
+      "id": "RG.n10.correspondence-map",
+      "kind": "definition",
+      "pdf": [
+        203,
+        203
+      ],
+      "about": "The correspondence map $H \\mapsto H/N$ on the subgroups that contain $N$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.correspondence",
+        "grp.order.correspondence-lattice-isomorphism"
+      ]
+    },
+    {
+      "id": "RG.t10.10.1",
+      "kind": "result",
+      "pdf": [
+        204,
+        204
+      ],
+      "about": "The correspondence map is a bijection onto the subgroups of $G/N$, and $H \\le K$ exactly when $H/N \\le K/N$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.correspondence",
+        "grp.order.correspondence-lattice-isomorphism"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.correspondence.proof-union-of-cosets"
+        ],
+        "note": "The book cites its Theorem 9.24"
+      },
+      "print": {
+        "where": "proof",
+        "fault": "incomplete",
+        "note": "The equivalence for inclusions is said to follow from bijectivity, which is not enough. It needs its own short check.",
+        "corrected": [
+          "grp.homs.correspondence.proof-union-of-cosets"
+        ]
+      }
+    },
+    {
+      "id": "RG.t10.10.2",
+      "kind": "result",
+      "pdf": [
+        204,
+        204
+      ],
+      "about": "The correspondence map preserves intersections and joins of families.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.correspondence",
+        "grp.order.correspondence-lattice-isomorphism"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "print": {
+        "fault": "misprint",
+        "note": "The correspondence map is written with the letter of the preceding theorem in both formulas."
+      }
+    },
+    {
+      "id": "RG.t10.10.3.normality",
+      "kind": "result",
+      "pdf": [
+        204,
+        205
+      ],
+      "about": "For $N \\le H, K \\le G$: $H \\trianglelefteq K$ exactly when $H/N \\trianglelefteq K/N$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.correspondence"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.correspondence.proof-union-of-cosets"
+        ]
+      },
+      "print": {
+        "where": "proof",
+        "fault": "incomplete",
+        "note": "Only the case $K = G$ is argued. The general case is the same theorem inside $K$.",
+        "corrected": [
+          "grp.homs.correspondence.proof-union-of-cosets"
+        ]
+      }
+    },
+    {
+      "id": "RG.t10.10.3.quotients",
+      "kind": "result",
+      "pdf": [
+        204,
+        204
+      ],
+      "about": "If $H/N \\trianglelefteq K/N$, then $K/H \\cong (K/N)/(H/N)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.correspondence",
+        "grp.homs.third-isomorphism"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "RG.t10.10.4",
+      "kind": "result",
+      "pdf": [
+        204,
+        204
+      ],
+      "about": "For a finite group, $[K : H] = [K/N : H/N]$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.correspondence",
+        "grp.order.correspondence-lattice-isomorphism"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "We prove it for every group."
+    },
+    {
+      "id": "RG.x10.1",
+      "kind": "exercise",
+      "pdf": [
+        205,
+        205
+      ],
+      "about": "Show that $s^i r^k \\mapsto (2\\,3)^i(1\\,2\\,3)^k$ is an isomorphism from $D_3$ to $S_3$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.d3-is-s3",
+        "grp.homs.triangle-corner-isomorphism",
+        "x.grp.homs.isomorphisms.06",
+        "x.grp.homs.isomorphisms.07"
+      ],
+      "note": "The problem atoms use this map. The first asks for the error in an argument that it is not a homomorphism."
+    },
+    {
+      "id": "RG.x10.2.a",
+      "kind": "exercise",
+      "pdf": [
+        205,
+        205
+      ],
+      "about": "The image of a subgroup is a subgroup.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.homs.homomorphisms.03",
+        "grp.homs.kernel-image-subgroups"
+      ]
+    },
+    {
+      "id": "RG.x10.2.b",
+      "kind": "exercise",
+      "pdf": [
+        205,
+        205
+      ],
+      "about": "A surjective homomorphism sends normal subgroups to normal subgroups.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.image-of-normal-subgroup"
+      ]
+    },
+    {
+      "id": "RG.x10.2.c",
+      "kind": "exercise",
+      "pdf": [
+        205,
+        205
+      ],
+      "about": "The inverse image of a subgroup is a subgroup.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.homs.kernels-and-projections.05",
+        "grp.homs.preimage-of-subgroup"
+      ]
+    },
+    {
+      "id": "RG.x10.2.d",
+      "kind": "exercise",
+      "pdf": [
+        205,
+        205
+      ],
+      "about": "The inverse image of a normal subgroup is normal.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.homs.kernels-and-projections.09",
+        "grp.homs.preimage-of-subgroup",
+        "grp.homs.preimage-of-normal-subgroup"
+      ]
+    },
+    {
+      "id": "RG.x10.3",
+      "kind": "exercise",
+      "pdf": [
+        205,
+        205
+      ],
+      "about": "Prove that kernels are normal.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.homs.kernels-and-projections.04",
+        "grp.homs.kernel-normal"
+      ],
+      "answer": {
+        "pdf": [
+          286,
+          286
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.homs.kernel-normal.proof-conjugate-lands-in-kernel"
+        ]
+      }
+    },
+    {
+      "id": "RG.x10.4",
+      "kind": "exercise",
+      "pdf": [
+        205,
+        205
+      ],
+      "about": "$G$ is abelian exactly when $a \\mapsto a^{-1}$ is an automorphism of $G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.inversion-automorphism",
+        "x.grp.foundations.mixed-sheet.15",
+        "x.grp.homs.homomorphisms.02"
+      ]
+    },
+    {
+      "id": "RG.x10.5",
+      "kind": "exercise",
+      "pdf": [
+        205,
+        205
+      ],
+      "about": "If $H_i \\trianglelefteq G_i$, then $(G_1 \\times G_2)/(H_1 \\times H_2) \\cong G_1/H_1 \\times G_2/H_2$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.internal-direct-product.09",
+        "grp.homs.quotient-of-product"
+      ],
+      "answer": {
+        "pdf": [
+          286,
+          286
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.homs.quotient-of-product.proof-surjection-onto-the-product"
+        ]
+      }
+    },
+    {
+      "id": "RG.x10.6",
+      "kind": "exercise",
+      "pdf": [
+        205,
+        205
+      ],
+      "about": "A homomorphism from a subgroup to $K$ need not extend to a homomorphism from the whole group to $K$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.homs.maps-from-cyclic.07",
+        "grp.homs.false-hom-extends-from-subgroup",
+        "grp.homs.false-hom-extends-from-subgroup.witness"
+      ]
+    },
+    {
+      "id": "RG.x10.7",
+      "kind": "exercise",
+      "pdf": [
+        205,
+        205
+      ],
+      "about": "If $G$ has exactly one maximal subgroup $M$, then $M$ is normal and $G/M$ is cyclic of prime order.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.unique-maximal-subgroup"
+      ],
+      "answer": {
+        "pdf": [
+          286,
+          286
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.homs.unique-maximal-subgroup.proof-normal-then-correspondence"
+        ]
+      }
+    },
+    {
+      "id": "RG.x10.8.a",
+      "kind": "exercise",
+      "pdf": [
+        205,
+        205
+      ],
+      "about": "Do isomorphic normal subgroups of a finite group have isomorphic quotients?",
+      "status": "exact",
+      "atoms": [
+        "x.grp.homs.first-isomorphism.09",
+        "grp.homs.false-iso-subgroups-iso-quotients",
+        "grp.cosets.false-isomorphic-normal-subgroups-isomorphic-quotients"
+      ]
+    },
+    {
+      "id": "RG.x10.8.b",
+      "kind": "exercise",
+      "pdf": [
+        205,
+        205
+      ],
+      "about": "Are normal subgroups of a finite group with isomorphic quotients isomorphic?",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.false-iso-quotients-iso-kernels",
+        "grp.homs.false-iso-quotients-iso-kernels.witness",
+        "grp.zoo.false-isomorphic-quotients-give-isomorphic-subgroups"
+      ]
+    },
+    {
+      "id": "RG.x10.9",
+      "kind": "exercise",
+      "pdf": [
+        205,
+        205
+      ],
+      "about": "Describe $GL_n(\\mathbb{R})/SL_n(\\mathbb{R})$ with the determinant.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.homs.first-isomorphism.01"
+      ],
+      "answer": {
+        "pdf": [
+          286,
+          286
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.homs.first-isomorphism.01.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.n10.inner-automorphism",
+      "kind": "definition",
+      "pdf": [
+        205,
+        205
+      ],
+      "about": "Inner automorphisms and the set $\\operatorname{Inn}(G)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.inner-automorphism",
+        "grp.homs.conjugation-automorphism"
+      ]
+    },
+    {
+      "id": "RG.x10.10",
+      "kind": "exercise",
+      "pdf": [
+        205,
+        205
+      ],
+      "about": "Find the kernel of $a \\mapsto c_a$, where $c_a$ is conjugation by $a$, and apply the first isomorphism theorem.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.central-quotient-is-inner-automorphisms",
+        "grp.homs.inner-automorphisms",
+        "grp.homs.conjugation-automorphism"
+      ]
+    },
+    {
+      "id": "RG.x10.11.a",
+      "kind": "exercise",
+      "pdf": [
+        205,
+        205
+      ],
+      "about": "The homomorphisms from an infinite cyclic group $\\langle a \\rangle$ to $G$ are the maps $a^i \\mapsto b^i$, one for each $b \\in G$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.homs.maps-from-cyclic.02",
+        "grp.homs.homs-from-cyclic"
+      ],
+      "answer": {
+        "pdf": [
+          286,
+          286
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.homs.maps-from-cyclic.02.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x10.11.b",
+      "kind": "exercise",
+      "pdf": [
+        205,
+        205
+      ],
+      "about": "The homomorphisms from a cyclic group $\\langle a \\rangle$ of order $m$ to $G$ are the maps $a^i \\mapsto b^i$, one for each $b \\in G$ whose order divides $m$.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.homs.maps-from-cyclic.03",
+        "grp.homs.homs-from-cyclic",
+        "grp.homs.homs-from-finite-cyclic"
+      ],
+      "answer": {
+        "pdf": [
+          286,
+          287
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.homs.maps-from-cyclic.03.solution",
+          "grp.homs.homs-from-cyclic.proof-normal-form"
+        ]
+      }
+    },
+    {
+      "id": "RG.x10.12",
+      "kind": "exercise",
+      "pdf": [
+        205,
+        205
+      ],
+      "about": "If a class of groups is closed under isomorphism, quotients and extensions, then the product of two members, one of them normal in $G$, is a member.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.extension-closed-class"
+      ]
+    },
+    {
+      "id": "RG.x10.13",
+      "kind": "exercise",
+      "pdf": [
+        206,
+        206
+      ],
+      "about": "If an automorphism $f$ of a finite group fixes only $e$, every element has the form $a^{-1}f(a)$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.fixed-point-free-automorphism",
+        "grp.homs.fixed-point-free-automorphism-bijection"
+      ],
+      "answer": {
+        "pdf": [
+          287,
+          287
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.homs.fixed-point-free-automorphism.proof-injective-then-count"
+        ]
+      },
+      "print": {
+        "where": "answer",
+        "fault": "misprint",
+        "note": "The printed answer writes $ha^{-1} = e$ where $ba^{-1} = e$ is meant."
+      }
+    },
+    {
+      "id": "RG.x10.14",
+      "kind": "exercise",
+      "pdf": [
+        206,
+        206
+      ],
+      "about": "Chinese remainder theorem for $k$ pairwise coprime moduli.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.crt.04",
+        "grp.products.crt-congruences"
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "The right-hand sides are numbered up to $n$ where $k$ is meant."
+      }
+    },
+    {
+      "id": "RG.x10.15",
+      "kind": "exercise",
+      "pdf": [
+        206,
+        206
+      ],
+      "about": "In a group of order $p^n$, a subgroup of index $p$ is normal. Use the action on its cosets.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.pgroups.normalisers-grow.05",
+        "grp.pgroups.maximal-subgroups",
+        "x.grp.nilpotent.normaliser-condition.04"
+      ],
+      "answer": {
+        "pdf": [
+          287,
+          287
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.pgroups.normalisers-grow.05.solution"
+        ],
+        "note": "The action on cosets is our part (c)"
+      }
+    },
+    {
+      "id": "RG.x10.16",
+      "kind": "exercise",
+      "pdf": [
+        206,
+        206
+      ],
+      "about": "In an abelian group, how are the $n$-th powers and the solutions of $x^n = e$ related?",
+      "status": "exact",
+      "atoms": [
+        "grp.abelian.power-and-torsion-subgroups",
+        "x.grp.abelian.finite-structure.10"
+      ]
+    },
+    {
+      "id": "RG.x10.17",
+      "kind": "exercise",
+      "pdf": [
+        206,
+        206
+      ],
+      "about": "Find the automorphism group of $V_4$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.aut-of-v4",
+        "grp.homs.automorphisms-of-v4-permute-nonidentity",
+        "x.grp.classification.list-up-to-15.07"
+      ],
+      "answer": {
+        "pdf": [
+          287,
+          287
+        ],
+        "compare": "different",
+        "atoms": [
+          "grp.homs.aut-of-v4.proof-by-the-table"
+        ],
+        "note": "Ours is $S_3$"
+      },
+      "print": {
+        "where": "answer",
+        "fault": "false",
+        "note": "The printed answer lists four automorphisms and concludes that $\\operatorname{Aut}(V_4) \\cong V_4$. The two that move all three nonidentity elements are left out, and the group is $S_3$.",
+        "corrected": [
+          "grp.homs.aut-of-v4"
+        ]
+      }
+    },
+    {
+      "id": "RG.n10.characteristic-subgroup",
+      "kind": "definition",
+      "pdf": [
+        206,
+        206
+      ],
+      "about": "Subgroups invariant under an automorphism, and characteristic subgroups.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.characteristic-subgroup"
+      ]
+    },
+    {
+      "id": "RG.x10.18.a",
+      "kind": "exercise",
+      "pdf": [
+        206,
+        206
+      ],
+      "about": "Condition (a) of three equivalent ones: $H$ is characteristic in $G$, that is, $f(H) \\subseteq H$ for every automorphism $f$ of $G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.characteristic-equivalent-forms"
+      ]
+    },
+    {
+      "id": "RG.x10.18.b",
+      "kind": "exercise",
+      "pdf": [
+        206,
+        206
+      ],
+      "about": "Condition (b): $f(H) = H$ for every automorphism $f$ of $G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.characteristic-equivalent-forms"
+      ]
+    },
+    {
+      "id": "RG.x10.18.c",
+      "kind": "exercise",
+      "pdf": [
+        206,
+        206
+      ],
+      "about": "Condition (c): every automorphism of $G$ restricts to an automorphism of $H$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.characteristic-equivalent-forms"
+      ]
+    },
+    {
+      "id": "RG.x10.19.a",
+      "kind": "exercise",
+      "pdf": [
+        206,
+        206
+      ],
+      "about": "A characteristic subgroup is normal.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.characteristic-implies-normal"
+      ],
+      "answer": {
+        "pdf": [
+          287,
+          287
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.homs.characteristic-implies-normal.proof-conjugations-are-automorphisms"
+        ]
+      }
+    },
+    {
+      "id": "RG.x10.19.b",
+      "kind": "exercise",
+      "pdf": [
+        206,
+        206
+      ],
+      "about": "Find a normal subgroup that is not characteristic.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.homs.characteristic-subgroups.14",
+        "grp.homs.false-normal-is-characteristic",
+        "grp.homs.false-normal-is-characteristic.witness"
+      ],
+      "answer": {
+        "pdf": [
+          287,
+          287
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.homs.false-normal-is-characteristic.witness"
+        ]
+      }
+    },
+    {
+      "id": "RG.x10.20",
+      "kind": "exercise",
+      "pdf": [
+        206,
+        206
+      ],
+      "about": "The centre of a group is characteristic.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.centre-is-characteristic",
+        "grp.homs.centre-characteristic"
+      ]
+    },
+    {
+      "id": "RG.x10.21.a",
+      "kind": "exercise",
+      "pdf": [
+        206,
+        207
+      ],
+      "about": "If $H$ is characteristic in $K$ and $K$ is characteristic in $G$, then $H$ is characteristic in $G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.characteristic-transitive"
+      ],
+      "answer": {
+        "pdf": [
+          287,
+          287
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.homs.characteristic-transitive.proof-restrict-to-the-middle"
+        ]
+      }
+    },
+    {
+      "id": "RG.x10.21.b",
+      "kind": "exercise",
+      "pdf": [
+        206,
+        207
+      ],
+      "about": "If $H$ is characteristic in $K$ and $K$ is normal in $G$, then $H$ is normal in $G$.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.characteristic-in-normal"
+      ],
+      "answer": {
+        "pdf": [
+          287,
+          287
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.homs.characteristic-in-normal.proof-restrict-a-conjugation"
+        ]
+      }
+    },
+    {
+      "id": "RG.x10.22",
+      "kind": "exercise",
+      "pdf": [
+        207,
+        207
+      ],
+      "about": "A normal subgroup of a finite group whose order is coprime to its index is characteristic.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.normal-hall-characteristic",
+        "x.grp.homs.characteristic-subgroups.10"
+      ],
+      "note": "The problem atom proves more: the subgroup is invariant under every endomorphism."
+    },
+    {
+      "id": "RG.x10.23.a",
+      "kind": "exercise",
+      "pdf": [
+        207,
+        207
+      ],
+      "about": "For a homomorphism $f : G \\to H$ from a $p$-group, when is $H$ a $p$-group?",
+      "status": "exact",
+      "atoms": [
+        "x.grp.pgroups.centre.04"
+      ],
+      "answer": {
+        "pdf": [
+          287,
+          287
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.pgroups.centre.04.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x10.23.b",
+      "kind": "exercise",
+      "pdf": [
+        207,
+        207
+      ],
+      "about": "For a homomorphism $f : G \\to H$ to a $p$-group, when is $G$ a $p$-group?",
+      "status": "exact",
+      "atoms": [
+        "x.grp.pgroups.centre.04"
+      ],
+      "answer": {
+        "pdf": [
+          287,
+          287
+        ],
+        "compare": "different",
+        "atoms": [
+          "x.grp.pgroups.centre.04.solution"
+        ],
+        "note": "Ours is that the kernel must be a $p$-group"
+      },
+      "print": {
+        "where": "answer",
+        "fault": "false",
+        "note": "The printed answer is that $G$ is always a $p$-group. The trivial homomorphism from a group that is not a $p$-group shows otherwise. The condition is that $\\ker f$ is a $p$-group.",
+        "corrected": [
+          "x.grp.pgroups.centre.04.solution"
+        ]
+      }
+    },
+    {
+      "id": "RG.x10.24",
+      "kind": "exercise",
+      "pdf": [
+        207,
+        207
+      ],
+      "about": "For $N \\trianglelefteq G$, $G$ is a $p$-group exactly when $N$ and $G/N$ are $p$-groups.",
+      "status": "stronger",
+      "atoms": [
+        "x.grp.pgroups.centre.04",
+        "x.tech.lift-from-a-quotient.12",
+        "grp.homs.eg-extension-closed-classes"
+      ],
+      "note": "Apply the first atom to the projection of $G$ onto $G/N$. The other two state the result for finite groups."
+    },
+    {
+      "id": "RG.x10.25.a",
+      "kind": "exercise",
+      "pdf": [
+        207,
+        207
+      ],
+      "about": "If $G_1$ is a $p$-group and $G_2$ a $q$-group with $p \\ne q$, every subgroup $L$ of $G_1 \\times G_2$ is the product of its intersections with the factors.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.goursat.05",
+        "x.grp.series.indecomposable-groups.16"
+      ],
+      "answer": {
+        "pdf": [
+          287,
+          287
+        ],
+        "compare": "same",
+        "atoms": [
+          "x.grp.products.goursat.05.solution"
+        ],
+        "note": "Both recover a component as a power of the element. The book raises to a power of $q$ and compares orders. Ours picks the exponent by Bezout's identity"
+      }
+    },
+    {
+      "id": "RG.x10.25.b",
+      "kind": "exercise",
+      "pdf": [
+        207,
+        207
+      ],
+      "about": "For $p = q$, find a nontrivial subgroup of $G_1 \\times G_2$ that meets both factors trivially.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.products.goursat.04",
+        "grp.abelian.false-subgroup-is-product-of-intersections.witness",
+        "grp.products.false-subgroups-are-products.witness"
+      ],
+      "answer": {
+        "pdf": [
+          287,
+          287
+        ],
+        "compare": "same",
+        "atoms": [
+          "grp.abelian.false-subgroup-is-product-of-intersections.witness"
+        ]
+      }
+    }
+  ]
+}

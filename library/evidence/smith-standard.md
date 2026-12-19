@@ -56,7 +56,8 @@ Where our argument differs from the book:
 
 * The book says that a category of monoids taken by itself would need an axiom
   for equalisers, and gives no example. Our example of a category of monoids
-  without some equalisers shows that such an axiom does not follow.
+  without some equalisers shows that such an axiom does not follow
+  from the laws of a category.
 * For spaces the book names the equaliser without an argument. We prove it, and
   say what goes wrong with a finer topology.
 * For the kernel the book shows that the inclusion is an equaliser. We also
@@ -67,6 +68,4 @@ Where our argument differs from the book:
   gives no answer. The problem sets the same task. The theorem treats every
   category.
 * For sets with an idempotent the book says that the idempotent must map the
-  agreement set into itself if its cube of maps is to commute (PDF 161). It
-  does not write out the equations. Step 1 of our proof does, for every element
-  of the set. It uses only that both maps commute with the idempotents.
+  agreement set into itself if its cube of maps is to commute (PDF 161). This is right, because the faces of the cube on the right say that both maps commute with the idempotents. The book does not write out the equations. Step 1 of our proof does, for every element of the set.

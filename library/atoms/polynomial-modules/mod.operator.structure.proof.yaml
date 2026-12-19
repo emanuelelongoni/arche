@@ -50,6 +50,17 @@ requires:
 - atom: mod.balance.linear
   capability: apply
   reason: Use the module laws over R and over R[t], and linearity of T and of its powers.
+lean:
+  path: lean/Arche/Lessons/Modules/PolynomialAction.lean
+  declaration: Arche.Lessons.Modules.PolynomialAction.structure_all
+  scope: >-
+    The full statement, for every left module over any ring with 1, with independent universes for R and M.
+    Step 1 is the lemmas act_add_right to act_indeterminate, step 2 is act_terms, act_mul and operatorModule,
+    and step 3 is indeterminate. Step 4 is indeterminate_pow, term and determined. Step 5 is
+    indeterminate_operatorModule and operatorModule_indeterminate, the two composites of part 3, and
+    correspondence joins the two maps. Step 6 is zero_module and zero_ring. That M_T is a module over R[t] is the
+    type of operatorModule, and that v ↦ tv is R-linear is the type of indeterminate. A compatible structure is
+    the structure Compatible, whose field constant is the condition on constant polynomials.
 steps:
 - id: laws
   output: The rule is additive in p and in v, (a tⁿ)v = a Tⁿ(v), constants act as the given scalars, 1v = v and tv = T(v).

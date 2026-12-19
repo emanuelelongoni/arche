@@ -45,3 +45,12 @@ steps:
   output: The two bracketings are the stars of (f ∘ g) ∘ h and f ∘ (g ∘ h), which are equal in C.
   after:
   - ends
+lean:
+  path: lean/Arche/Lessons/Category/OppositeLaws.lean
+  declaration: Arche.Lessons.Category.OppositeLaws.oppositeLaws
+  scope: For any category structure on a family of arrows, with objects and arrows in arbitrary universes.
+    The theorem covers both meanings of the star, arrows with their ends exchanged and marked copies, and
+    gives the stated identities and composites, both identity laws and associativity. Part 1, the ends, is
+    carried by the types of oppId and oppComp. oppIdentities is step 2 and uses the two identity laws of C
+    in exchanged places. oppAssoc is step 3 and uses associativity of C once. Composition is written in
+    diagram order.

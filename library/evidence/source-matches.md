@@ -21,3 +21,4 @@ Older atoms keep the source they were written from, so they cannot name a book o
 | L, definition of the dual map: precompose with the given map | PDF 153, printed 142 | `cat.bidual.pull` | None of its own; the line `pull` in `Arche.Lessons.Linear.DualKernel.dualKernel` shows the formula | #286 |
 | B, Definition 5.1, adjunction by a natural bijection of hom-sets | PDF 91, printed 92 | `cat.adjoint.hom` | Definition, no proof; its Lean structure is `Arche.Lessons.Category.Adjoint.HomAdjunction` | #370 |
 | B, section 5.1.1, the unit and its naturality, stated there without a check | PDF 92, printed 93 | `cat.adjoint.unit`, proved by `cat.adjoint.unit.proof` | `Arche.Lessons.Category.Adjoint.unit_natural` | #370 |
+| L, Theorem 1.44: the span is the smallest subspace containing the set | PDF 67, printed 55 | `grp.linear.linear-span` | Definition, no separate proof; its argument is replayed in the third clause of `Arche.Lessons.Linear.Closure.span` | #296 |

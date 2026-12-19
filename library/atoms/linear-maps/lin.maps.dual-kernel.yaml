@@ -1,0 +1,25 @@
+id: lin.maps.dual-kernel
+kind: statement
+cluster: linear-maps
+status: draft
+body: |-
+  Let $f : V \to W$ be a linear map of vector spaces over a field $K$. Its dual map goes the other way, $f^* : W^* \to V^*$, and sends a functional $k$ on $W$ to $f^*(k) = k \circ f$. Then
+  $$\ker f^* = (\operatorname{im} f)^0.$$
+
+  Both sides are sets of functionals on $W$. On the left are the $k \in W^*$ for which $f^*(k)$ is the zero functional on $V$. On the right are the $k \in W^*$ that vanish at every vector $f(v)$ with $v \in V$. The dimensions of $V$ and $W$ may be infinite.
+source:
+  path: library/sources/L.p153-156.dual-kernel.json
+  part: dual-kernel
+references:
+- L.p153-156.dual-map
+- L.p153-156.dual-kernel
+requires:
+- atom: lin.maps.annihilator
+  capability: read
+  reason: The right side is the annihilator of the set of values of f.
+- atom: cat.bidual.pull
+  capability: read
+  reason: Read f* as composition with f first, from W* to V*.
+- atom: lin.maps.linear
+  capability: read
+  reason: The map f is linear over the field K.

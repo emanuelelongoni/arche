@@ -1,11 +1,10 @@
+import Arche.Lessons.Category.CocompleteCategories
 import Arche.Lessons.Category.Coequalisers
 import Arche.Lessons.Category.Equalisers
 import Arche.Lessons.Category.FamiliarLimits
 import Arche.Lessons.Category.FunctionCategories
 import Arche.Lessons.Category.InitialInClosed
 import Arche.Lessons.Category.PairCodesAsSets
-import Mathlib.GroupTheory.CoprodI
-import Mathlib.GroupTheory.QuotientGroup.Basic
 
 /-!
 Certificates for short remarks of Smith, Chapters 1 to 26 (issue 527): what is assumed on functions,
@@ -34,17 +33,22 @@ abbrev Labelled (G H : Type u) [Group G] [Group H] : Type u := (G →* H) × ℤ
 /-- The rule `(g, l) ∘ (f, k) = (g ∘ f, l - k)`. -/
 def after (g : Labelled H K) (f : Labelled G H) : Labelled G K := (g.1.comp f.1, g.2 - f.2)
 
-/-- cat.arrows.background. Equal values and different arrows, the two ways to compose three arrows, and
-when they differ. -/
+/-- The rule `(g, l) ∘ (f, k) = (g ∘ f, l + k)`. -/
+def afterSum (g : Labelled H K) (f : Labelled G H) : Labelled G K := (g.1.comp f.1, g.2 + f.2)
+
+/-- cat.arrows.background. Equal values and different arrows, the two ways to compose three arrows, when
+they differ, and that they agree if labels are added. -/
 theorem labels :
     (∀ f : G →* H, (∀ x, ((f, 0) : Labelled G H).1 x = ((f, 1) : Labelled G H).1 x) ∧
       ((f, 0) : Labelled G H) ≠ (f, 1)) ∧
-    ∀ (f : G →* H) (g : H →* K) (h : K →* L) (j l k : ℤ),
+    (∀ (f : G →* H) (g : H →* K) (h : K →* L) (j l k : ℤ),
       after (after (h, j) (g, l)) (f, k) = ((h.comp g).comp f, j - l - k) ∧
       after (h, j) (after (g, l) (f, k)) = (h.comp (g.comp f), j - l + k) ∧
-      (after (after (h, j) (g, l)) (f, k) ≠ after (h, j) (after (g, l) (f, k)) ↔ k ≠ 0) := by
+      (after (after (h, j) (g, l)) (f, k) ≠ after (h, j) (after (g, l) (f, k)) ↔ k ≠ 0)) ∧
+    ∀ (f : Labelled G H) (g : Labelled H K) (h : Labelled K L),
+      afterSum (afterSum h g) f = afterSum h (afterSum g f) := by
   refine ⟨fun f => ⟨fun _ => rfl, fun same => zero_ne_one (α := ℤ) (congrArg Prod.snd same)⟩,
-    fun f g h j l k => ?_⟩
+    fun f g h j l k => ?_, fun f g h => Prod.ext rfl (add_assoc h.2 g.2 f.2)⟩
   have left : after (after (h, j) (g, l)) (f, k) = ((h.comp g).comp f, j - l - k) := rfl
   have right : after (h, j) (after (g, l) (f, k)) = (h.comp (g.comp f), j - l + k) :=
     Prod.ext rfl (show j - (l - k) = j - l + k by omega)
@@ -528,65 +532,14 @@ theorem functionsProduct (B K : Type u) : FamilyProduct (X := fun _ : B => K) (e
   refine ⟨↾g, fun b => ConcreteCategory.hom_ext _ _ (hg b), fun k hk => ?_⟩
   exact ConcreteCategory.hom_ext _ _ (congrFun (only (fun s => k s) fun b s => types_congr_hom (hk b) s))
 
-variable {J : Type u} [Quiver.{t} J]
-
-/-- The families of elements that match along every edge. -/
-def matching (D : Diagram J GrpCat.{u}) : Subgroup (∀ j, D.obj j) where
-  carrier := {x | ∀ {i j : J} (e : i ⟶ j), D.map e (x i) = x j}
-  mul_mem' hx hy _ _ e := (map_mul (D.map e).hom _ _).trans (congrArg₂ (· * ·) (hx e) (hy e))
-  one_mem' := fun e => map_one (D.map e).hom
-  inv_mem' hx _ _ e := (map_inv (D.map e).hom _).trans (congrArg (·⁻¹) (hx e))
-
-/-- Every small diagram of groups has a limit (cat.complete.standard). -/
-theorem groupLimit (D : Diagram J GrpCat.{u}) : ∃ (L : GrpCat.{u}) (l : ∀ j, L ⟶ D.obj j), Limit D l := by
-  refine ⟨GrpCat.of (matching D),
-    fun j => GrpCat.ofHom ((Pi.evalMonoidHom (fun j => D.obj j) j).comp (matching D).subtype), ?_, ?_⟩
-  · exact fun e => GrpCat.hom_ext (MonoidHom.ext fun x => x.2 e)
-  · intro S a ha
-    let m : S →* matching D := (MonoidHom.pi fun j => (a j).hom).codRestrict (matching D)
-      fun s _ _ e => ConcreteCategory.congr_hom (ha e) s
-    refine ⟨GrpCat.ofHom m, fun j => rfl, fun k hk => GrpCat.hom_ext (MonoidHom.ext fun s => ?_)⟩
-    exact Subtype.ext (funext fun j => ConcreteCategory.congr_hom (hk j) s)
-
-open Monoid in
-/-- The relations that identify an element with its image along an edge. -/
-def glue (D : Diagram J GrpCat.{u}) : Subgroup (CoprodI fun j => D.obj j) :=
-  Subgroup.normalClosure {z | ∃ (i j : J) (e : i ⟶ j) (x : D.obj i),
-    z = (CoprodI.of (M := fun j => D.obj j) (i := j) (D.map e x))⁻¹ * CoprodI.of (M := fun j => D.obj j) (i := i) x}
-
-instance (D : Diagram J GrpCat.{u}) : (glue D).Normal := Subgroup.normalClosure_normal
-
-open Monoid in
-/-- Every small diagram of groups has a colimit (cat.cocomplete.standard). -/
-theorem groupColimit (D : Diagram J GrpCat.{u}) : ∃ (L : GrpCat.{u}) (l : ∀ j, D.obj j ⟶ L), Colimit D l := by
-  classical
-  refine ⟨GrpCat.of ((CoprodI fun j => D.obj j) ⧸ glue D),
-    fun j => GrpCat.ofHom ((QuotientGroup.mk' (glue D)).comp (CoprodI.of (M := fun j => D.obj j) (i := j))), ?_, ?_⟩
-  · exact fun {i j} e => GrpCat.hom_ext (MonoidHom.ext fun x =>
-      QuotientGroup.eq.mpr (Subgroup.subset_normalClosure ⟨i, j, e, x, rfl⟩))
-  · intro S a ha
-    let m : (CoprodI fun j => D.obj j) →* S := CoprodI.lift fun j => (a j).hom
-    have dies : glue D ≤ m.ker := by
-      refine Subgroup.normalClosure_le_normal ?_
-      rintro _ ⟨i, j, e, x, rfl⟩
-      have same : (a j).hom (D.map e x) = (a i).hom x := ConcreteCategory.congr_hom (ha e) x
-      change m _ = 1
-      rw [map_mul, map_inv, CoprodI.lift_of, CoprodI.lift_of, same, inv_mul_cancel]
-    refine ⟨GrpCat.ofHom (QuotientGroup.lift (glue D) m dies),
-      fun j => GrpCat.hom_ext (MonoidHom.ext fun x =>
-        CoprodI.lift_of (fun j => (a j).hom) x), fun k hk => GrpCat.hom_ext ?_⟩
-    refine QuotientGroup.monoidHom_ext _ (CoprodI.ext_hom _ _ fun j => MonoidHom.ext fun x => ?_)
-    exact (ConcreteCategory.congr_hom (hk j) x).trans (CoprodI.lift_of (fun j => (a j).hom) x).symm
-
 /-- cat.limits.exponentials-apart, parts 1 to 3. -/
 theorem exponentialsApart :
     ((∀ {B : Type w} {K : Type v} {S : Type u} (a : B → S → K), ∃! g : S → B → K, ∀ b s, g s b = a b s) ∧
       (∀ B K : Type u, IsExp setChoice (setEv B K) ∧ FamilyProduct (X := fun _ : B => K) (evAt B K) ∧
         Limit (family (C := Type u) fun _ : B => K) (evAt B K)) ∧
       ∀ B K : Type u, IsEmpty B → Terminal (C := Type u) (B → K)) ∧
-    ((∀ {J : Type u} [Quiver.{t} J] (D : Diagram J GrpCat.{u}),
-        (∃ (L : GrpCat.{u}) (l : ∀ j, L ⟶ D.obj j), Limit D l) ∧
-        ∃ (L : GrpCat.{u}) (l : ∀ j, D.obj j ⟶ L), Colimit D l) ∧
+    ((FiniteLimits.Complete.{u, u + 1, w, t, u} GrpCat.{u} ∧
+        Cocomplete.HasSmallColimits.{u, u + 1, w, t, u} GrpCat.{u}) ∧
       (∀ {B K : GrpCat.{u}} (f : B →* K), f ≠ 1 →
         (¬ ∃ (E Q : GrpCat.{u}) (q₁ : Q ⟶ E) (q₂ : Q ⟶ B) (ev : Q ⟶ K), Exponential q₁ q₂ ev) ∧
         ∃ (P : GrpCat.{u}) (p : ∀ _ : B, P ⟶ K), FamilyProduct p ∧
@@ -596,11 +549,14 @@ theorem exponentialsApart :
       ¬ Equalisers.HasEqualisers (CartesianClosedLaws.Some (Nonempty : Type u → Prop))) := by
   refine ⟨⟨familyOfValues, fun B K => ⟨setExp B K, functionsProduct B K,
       ((noEdge (family (C := Type u) fun _ : B => K)).2 _).mpr (functionsProduct B K)⟩, fun B K none S => ?_⟩,
-    ⟨fun D => ⟨groupLimit D, groupColimit D⟩, fun {B K} f nontrivial => ?_, fun same => ?_⟩,
+    ⟨⟨CompleteCategories.standard.{u, w, t}.1.2.2.1, CocompleteCategories.standard.{u, w, t}.1.2.2.1.1⟩,
+      fun {B K} f nontrivial => ?_, fun same => ?_⟩,
     CartesianClosedLaws.nonemptySets.1, CartesianClosedLaws.nonemptySets.2.2.1⟩
   · exact ⟨↾fun _ b => none.elim b, fun g => ConcreteCategory.hom_ext _ _ fun s => funext fun b => none.elim b⟩
   · have missing := (InitialInClosed.nullObject.{0, u, 0}.2.1).1 f nontrivial
-    obtain ⟨P, p, hp⟩ := groupLimit (family fun _ : B => K)
+    -- The product is the limit of a small diagram without edges.
+    have : IsEmpty (FiniteLimits.Edge (Points B)) := ⟨fun e => isEmptyElim e.2.2⟩
+    obtain ⟨P, p, hp⟩ := CompleteCategories.standard.{u, u, 0}.1.2.2.1 (Points B) (family fun _ : B => K)
     exact ⟨missing, P, p, ((noEdge (family fun _ : B => K)).2 p).mp hp,
       fun ⟨Q, q₁, q₂, ev, h⟩ => missing ⟨P, Q, q₁, q₂, ev, h⟩⟩
   · have value : (⟨.ofAdd 1⟩ : ULift.{u} (Multiplicative ℤ)) = 1 := DFunLike.congr_fun same _

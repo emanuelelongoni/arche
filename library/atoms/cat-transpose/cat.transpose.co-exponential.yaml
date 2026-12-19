@@ -8,7 +8,7 @@ body: |-
   such that for every object $A$ and every arrow $f \colon K \to A + B$ there is exactly one arrow $h \colon E \to A$ with
   $$(h + 1_B) \circ coev = f .$$
 
-  *Compare with an exponential* ([[cat.transpose.all]]). There evaluation goes from $E \times B$ to $K$, and $f$ goes from $A \times B$ to $K$. Two things have changed. All arrows are reversed, and the products have become coproducts. Both are needed. If the products stay, a useless notion results ([[cat.transpose.co-exponential-laws]], part 2).
+  *Compare with an exponential* ([[cat.transpose.all]]). There evaluation goes from $E \times B$ to $K$, and $f$ goes from $A \times B$ to $K$. Two things have changed. All arrows are reversed, and the products have become coproducts. Both are needed if the notion is to be an exponential of $C^{op}$, because a product of $C^{op}$ is a coproduct of $C$. If the products stay, a useless notion results ([[cat.transpose.co-exponential-laws]], part 2).
 
   *Example: what is left of $K$ outside $B$.* Let $D$ be a set and take its subsets as objects, with one arrow $X \to Y$ when $X \subseteq Y$ ([[cat.order.thin]]). A coproduct of $A$ and $B$ is their union. The condition becomes: $K \subseteq E \cup B$, and for every $A$ with $K \subseteq A \cup B$ we have $E \subseteq A$. The set $E = K \setminus B$ satisfies it. Indeed $K \subseteq (K \setminus B) \cup B$. And if $K \subseteq A \cup B$, an element of $K$ outside $B$ lies in $A$. So a co-exponential is here a difference of sets. For $K = \lbrace 1, 2, 3 \rbrace$ and $B = \lbrace 3, 4 \rbrace$ it is $\lbrace 1, 2 \rbrace$.
 source:

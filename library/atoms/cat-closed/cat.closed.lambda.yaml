@@ -18,6 +18,8 @@ body: |-
   | $\lambda x.\, t$ | the transpose $f^\sharp$ of the arrow $f$ for $t$ |
   | application of $t$ to $u$ | $ev \circ \langle g, a \rangle$, for the arrows $g$ of $t$ and $a$ of $u$ |
 
+  A term without variables is an arrow from the terminal object, the product of no factors.
+
   *The two rules for functions are the two round trips.* Let $t[u/x]$ be $t$ with $u$ put for $x$.
 
   - The rule $(\lambda x.\, t)\, u = t[u/x]$ says that applying the function $\lambda x.\, t$ gives the value. It corresponds to $ev \circ (f^\sharp \times 1) = f$.
@@ -29,7 +31,7 @@ body: |-
 
   *Quoted: every such category is a model.* If two terms can be turned into each other by the rules for functions and for pairs, they have the same arrow in every Cartesian closed category, for every choice of objects for the basic types.
 
-  *Quoted: nothing more holds in all models.* From the language itself one can build a Cartesian closed category. Its objects are the types together with a terminal object. Its arrows are terms with at most one variable, and terms count as equal if the rules make them equal. Two terms have the same arrow there only if the rules make them equal.
+  *Quoted: nothing more holds in all models.* From the language itself one can build a Cartesian closed category. Its objects are the types together with a terminal object. An arrow from $T$ to $U$ is a term of type $U$ with at most one variable, of type $T$. An arrow from the terminal object to $U$ is a term of type $U$ without variables. Each object has one arrow to the terminal object. Terms count as equal if the rules make them equal, where the name of the variable does not matter. Let each basic type stand for itself. Then two terms have the same arrow in this category only if the rules make them equal.
 
   Smith mentions that one can go further, to an exact correspondence between such languages and Cartesian closed categories, and refers to J. Lambek and P. J. Scott for it. We do not state it here.
 source:
@@ -41,7 +43,7 @@ annotations:
   provenance:
   - 'Written by Archē for #527.'
   quoted:
-  - "The dictionary, the theorem that the translation respects the rules, and the category built from terms: S. Abramsky and N. Tzevelekos, Introduction to Categories and Categorical Logic, arXiv:1102.1313, Sections 1.6.3 to 1.6.6, Table 1.7, Definitions 96 and 102, Propositions 103 to 105. None of this is proved here."
+  - "The dictionary, the theorem that the translation respects the rules, and the category built from terms: S. Abramsky and N. Tzevelekos, Introduction to Categories and Categorical Logic, arXiv:1102.1313, Sections 1.6.3 to 1.6.6, Table 1.7, Definitions 92, 96 and 102, Propositions 103 to 105, the paragraph on validating the conversion rules in Section 1.6.5 and the remark after Exercise 106. Parts of the proofs are left there as exercises. None of this is proved here."
   - "The exact correspondence is mentioned as Smith reports it, PDF 180–181. The book of Lambek and Scott was not opened."
 requires:
 - atom: cat.closed.category

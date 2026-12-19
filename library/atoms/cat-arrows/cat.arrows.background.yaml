@@ -3,7 +3,7 @@ kind: explanation
 cluster: cat-arrows
 status: draft
 body: |-
-  **What the laws for homomorphisms rest on.** Homomorphisms compose, composition is associative, and identity maps are homomorphisms ([[cat.arrows.composite]], [[cat.arrows.regroup]]). These facts are so easy that they seem to follow from the definitions of group and homomorphism. They do not follow from these alone. The group axioms speak of the elements of one group. They say nothing about functions. The proofs also use the following.
+  **What the laws for homomorphisms rest on.** Homomorphisms compose, composition is associative, and identity maps are homomorphisms ([[cat.arrows.composite]], [[cat.arrows.regroup]]). These facts are so easy that they seem to follow from the definitions of group and homomorphism. They do not follow from these alone. The group axioms speak of the elements of one group and of one operation on them. They do not say how functions are composed, or when two functions are equal. The proofs also use the following.
 
   1. *Functions can be composed.* If $f \colon G \to H$ and $g \colon H \to K$ are functions, there is a function $g \circ f \colon G \to K$ with the values $g(f(x))$.
   2. *There are identity functions*, with $1_G(x) = x$.
@@ -15,9 +15,9 @@ body: |-
   $$(g, l) \circ (f, k) = (g \circ f,\ l - k) .$$
   The pairs $(f, 0)$ and $(f, 1)$ have the same values at every element of $G$, but they count as different arrows. Now composition is no longer associative:
   $$\bigl((h, j) \circ (g, l)\bigr) \circ (f, k) = (h \circ g \circ f,\ j - l - k), \qquad (h, j) \circ \bigl((g, l) \circ (f, k)\bigr) = (h \circ g \circ f,\ j - l + k) .$$
-  These differ whenever $k \neq 0$. No group axiom was touched. What was given up is that an arrow is determined by its values.
+  These differ whenever $k \neq 0$. No group axiom was touched. What was given up is that an arrow is determined by its values. This alone does not destroy associativity. With $l + k$ in place of $l - k$ it would hold. But without fact 3 it no longer comes for free and has to be checked.
 
-  *What to take from this.* The three facts are not in doubt, and every book uses them. But they are assumptions of a theory of functions, and group theory is done on this background. When we ask in which surroundings a category of groups can exist, the background becomes part of the question ([[cat.size.setting]]). For categories in general the matter is simpler. There composition, identities and associativity are the axioms themselves ([[cat.products.arrows]]).
+  *What to take from this.* The three facts are not in doubt, and books on group theory use them freely. But they are assumptions of a theory of functions, and group theory is done on this background. When we ask in which surroundings a category of groups can exist, the background becomes part of the question ([[cat.size.setting]]). For categories in general the matter is simpler. There composition, identities and associativity are the axioms themselves ([[cat.products.arrows]]).
 source:
   path: library/evidence/smith-cautions.md
 references:
@@ -30,8 +30,8 @@ lean:
   declaration: Arche.Lessons.Category.Cautions.labels
   scope: >-
     Only the paragraph on arrows with labels, for any groups of one universe: the two arrows with
-    equal values, the two ways to compose three arrows, and that they differ exactly when k is not
-    0.
+    equal values, the two ways to compose three arrows, that they differ exactly when k is not 0,
+    and that composition is associative if the labels are added.
 annotations:
   provenance:
   - 'Written by Archē for #527.'

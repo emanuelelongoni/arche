@@ -24,13 +24,13 @@ body: |-
 
   *A slip to avoid.* Every cone factors through a limit cone by exactly one arrow. One would like to say in the same way that every $f \colon A \times B \to K$ factors through $ev$ by exactly one arrow $A \times B \to K^B \times B$. This is false ([[cat.transpose.factors-once]]). There is exactly one arrow *of the form* $h \times 1_B$.
 
-  *Subobjects.* The definition of a subobject of $X$ asks for a monic arrow $s \colon S \to X$ and names no diagram either ([[cat.subobjects.subobject]]). It does not single out one object up to isomorphism, since $X$ has in general many subobjects. In sets every subobject is an equaliser ([[cat.equalisers.subset]]). But this is not part of the definition, and it fails in other categories. Among monoids, the inclusion of the positive integers in the positive rational numbers, both with multiplication, is monic, because it is injective. It is also epic ([[cat.cancel.epic-not-surjective.witness]]), and it is not an isomorphism. So it is not an equaliser of any pair of arrows ([[cat.equalisers.epic]]).
+  *Subobjects.* The definition of a subobject of $X$ asks for a monic arrow $s \colon S \to X$ and names no diagram either ([[cat.subobjects.subobject]]). It does not single out one object up to isomorphism, since $X$ has in general many subobjects. In sets every subobject is an equaliser ([[cat.equalisers.subset]]). But this is not part of the definition, and it fails in other categories. Among monoids, the inclusion of the positive integers in the positive rational numbers, both with multiplication, is monic and epic, and it is not an isomorphism ([[cat.cancel.unbalanced-functions]], part 2). So it is not an equaliser of any pair of arrows ([[cat.equalisers.epic]]).
 
-  So a proof that a category has all small limits says nothing yet about its exponentials. Nor does it make the monic arrows equalisers, as the category of monoids shows ([[cat.complete.standard]]).
+  So a proof that a category has all small limits does not yet show that it has exponentials. Nor does it make the monic arrows equalisers, as the category of monoids shows ([[cat.complete.standard]]).
 source:
   path: library/evidence/smith-cautions.md
 references:
-- cat.cancel.epic-not-surjective.witness
+- cat.cancel.unbalanced-functions
 - cat.complete.standard
 - cat.equalisers.epic
 - cat.equalisers.subset
@@ -75,9 +75,9 @@ requires:
 - atom: cat.equalisers.epic
   capability: apply
   reason: "An equaliser that is epic is an isomorphism."
-- atom: cat.cancel.epic-not-surjective.witness
+- atom: cat.cancel.unbalanced-functions
   capability: apply
-  reason: "It gives an epic inclusion of monoids."
+  reason: "An inclusion of monoids that is monic and epic and not an isomorphism."
 - atom: cat.equalisers.subset
   capability: apply
   reason: "In sets every subobject is an equaliser."

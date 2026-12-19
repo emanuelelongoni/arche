@@ -62,7 +62,8 @@ show by two categories that limits and exponentials do not give each other.
 
 * Structuralism, the identity problem and the replies: E. Reck and
   G. Schiemer, *Structuralism in the Philosophy of Mathematics*, Stanford
-  Encyclopedia of Philosophy, revised 17 September 2025, Sections 1.2, 1.3 and 2.1
+  Encyclopedia of Philosophy, revised 17 September 2025, Sections 1.2, 1.3, 2.1 and
+  2.3
   (<https://plato.stanford.edu/entries/structuralism-mathematics/>).
 * The typed lambda calculus: S. Abramsky and N. Tzevelekos, *Introduction to
   Categories and Categorical Logic*, Sections 1.6.3 to 1.6.6

@@ -1,0 +1,59 @@
+id: cat.cancel.monic-splits.witness
+kind: witness
+cluster: cat-cancel
+status: draft
+body: |-
+  Take the category with two objects and exactly one arrow besides the two identities. This is the filing category of [[cat.cancel.order]], with objects $D$ and $S$ and the arrow $f \colon D \to S$. Smith calls it $\mathbf{2}$ and writes $\bullet$ and $\star$ for $D$ and $S$. The arrow $f$ is monic, but it has no left inverse.
+
+  *Step 1: only the identity can come before $f$.* Let $g \colon X \to D$ be any arrow with target $D$. There is no arrow from $S$ to $D$, so $X$ is not $S$. Hence $X = D$, and $g = 1_D$ because $1_D$ is the only arrow from $D$ to $D$.
+
+  *Step 2: $f$ is monic.* Let $g, h \colon X \to D$ satisfy $f \circ g = f \circ h$. Both have target $D$, so step 1 applies to each. Thus $X = D$ and $g = 1_D = h$. There was nothing to cancel except an identity.
+
+  *Step 3: $f$ has no left inverse.* A left inverse would be an arrow $r \colon S \to D$ with $r \circ f = 1_D$. There is no arrow from $S$ to $D$ at all. So $f$ is monic without a left inverse, and the claim is false. $\blacksquare$
+
+  *The exception in $\mathbf{Set}$ is a different one.* If $B$ is a nonempty set, the function $\varnothing \to B$ is also monic without a left inverse ([[cat.cancel.edges]]). The reason lies in the sets: a function $B \to \varnothing$ would need a value at each member of $B$, and $\varnothing$ has none to offer. In the two-object category the argument never asks about members of $D$ or $S$. The return is absent because the order allows no arrow from $S$ to $D$. The two arrows also behave differently on the other side. The arrow $f$ is epic ([[cat.cancel.balance.witness]]), while $\varnothing \to B$ is not.
+source:
+  path: library/sources/S.p084-087.cancel.json
+  part: monic-splits.witness
+references:
+- S.p088-091.two
+- S.p088-091.exception
+requires:
+- atom: cat.cancel.order
+  capability: apply
+  reason: Read off which arrows exist, in particular that none goes from S to D.
+- atom: cat.cancel.moves
+  capability: apply
+  reason: The two objects with their three arrows do form a category.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Compare every pair of arrows with target D.
+- atom: cat.cancel.section
+  capability: apply
+  reason: A left inverse of f is in particular an arrow from S to D.
+- atom: cat.cancel.edges
+  capability: apply
+  reason: Compare with the empty function into a nonempty set, which is monic, not epic and has no arrow back.
+- atom: cat.cancel.balance.witness
+  capability: apply
+  reason: Use that f is also epic in the closing comparison.
+refutes: cat.cancel.monic-splits
+object: cat.cancel.order
+steps:
+- id: before
+  output: Every arrow with target D is the identity at D.
+- id: monic
+  output: Two arrows into D with the same source are both the identity at D, so f is monic.
+  after:
+  - before
+- id: no-return
+  output: There is no arrow from S to D, so f has no left inverse.
+lean:
+  path: lean/Arche/Lessons/Category/Retractions.lean
+  declaration: Arche.Lessons.Category.Retractions.monicWithoutRetraction
+  scope: The arrow f is monic, no arrow back composes with it to the identity at D, and so the claim fails.
+    D is false and S is true in the order on Bool. The claim is refuted for categories whose objects and
+    arrows lie in the lowest universe, which refutes it for all categories. Step 1 is onlyIdentityBefore,
+    step 2 is fileMonic and step 3 is noRetraction. The closing comparison is outside this declaration. Its
+    two companions are emptyDomain, for functions from an empty type to a nonempty one in any universe,
+    and fileEpic, which says that f is epic.

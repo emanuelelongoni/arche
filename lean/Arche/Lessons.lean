@@ -27,6 +27,7 @@ import Arche.Lessons.Category.PullbackForms
 import Arche.Lessons.Category.QuotientSchemes
 import Arche.Lessons.Category.Receipts
 import Arche.Lessons.Category.Recursion
+import Arche.Lessons.Category.Retractions
 import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Category.ArrowLaws
 import Arche.Lessons.Category.SetQuotients
@@ -156,6 +157,7 @@ import Arche.Lessons.Fixing
 import Arche.Lessons.TowerReturn
 import Arche.Lessons.Rings.Centralisers
 import Arche.Lessons.Rings.Eisenstein
+import Arche.Lessons.Rings.FractionPairs
 import Arche.Lessons.Rings.LeftIdentity
 import Arche.Lessons.Rings.PrimeIrreducible
 import Arche.Lessons.Rings.PrimitiveProducts

@@ -1,6 +1,6 @@
 {
   "id": "cat.receipts",
-  "scope": "Order semantics of propositional connectives in the subobjects of the terminal set arrow, its contrast with ordinary subsets, and a fork of possible outcomes. The meet of two subobjects by pullback in any category, with its independence of representatives. General classifier constructions and ETCS remain open.",
+  "scope": "Order semantics of propositional connectives in the subobjects of the terminal set arrow, its contrast with ordinary subsets, and a fork of possible outcomes. The meet of two subobjects by pullback in any category, with its independence of representatives. The terminal object of a category is a separator exactly when global elements detect equality of arrows, with examples that separate this condition from choice and the other ETCS axioms. General classifier constructions and the remaining theory of ETCS stay open.",
   "anchors": [
     {
       "id": "cat.receipts.meet",
@@ -9,6 +9,18 @@
     {
       "id": "cat.receipts.meet-classes",
       "gist": "Intersection by pullback is monotone in both arguments. Its class depends only on the classes of r and s and is their greatest lower bound in Sub(X). If all pairs of monics into X have pullbacks, this gives exactly one such operation on Sub(X)."
+    },
+    {
+      "id": "cat.receipts.detect",
+      "gist": "In a category with a terminal object 1, the object 1 is a separator if and only if parallel arrows that agree on all global elements are equal. Then an object without global elements has at most one arrow to each object."
+    },
+    {
+      "id": "cat.receipts.rest.claim",
+      "gist": "A category with a terminal object, an object without global elements, binary products, exponentials, pullbacks, a subobject classifier, a natural numbers object and a section for every epic arrow has a separating terminal object. Pairs of sets refute this."
+    },
+    {
+      "id": "cat.receipts.split.claim",
+      "gist": "In a non-degenerate category whose terminal object is a separator, every epic arrow has a section. The order with two members refutes this."
     },
     {
       "id": "cat.receipts.lattice",
@@ -60,15 +72,15 @@
     }
   ],
   "inventory": {
-    "definition": 10,
+    "definition": 11,
     "object": 3,
-    "statement": 10,
-    "proof": 10,
-    "refuted-claim": 2,
-    "witness": 2,
+    "statement": 11,
+    "proof": 11,
+    "refuted-claim": 4,
+    "witness": 4,
     "problem": 2,
     "solution": 2,
-    "explanation": 4
+    "explanation": 5
   },
   "blueprint": "library/evidence/receipts.md"
 }

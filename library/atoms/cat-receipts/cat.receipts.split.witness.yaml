@@ -1,0 +1,58 @@
+id: cat.receipts.split.witness
+kind: witness
+cluster: cat-receipts
+status: draft
+body: |-
+  *Idea.* Use a category in which parallel arrows are never different. Then global elements have nothing to detect, and every arrow is epic, while an arrow that cannot be reversed has no section.
+
+  Take the order $D < S$ as a category: one arrow $p \to q$ when $p \le q$, and none otherwise. Besides the two identities there is one arrow $f : D \to S$.
+
+  *Step 1: the hypotheses hold.* Each of $D$ and $S$ has exactly one arrow to $S$, so $S$ is terminal. Any two parallel arrows are equal. So there are no distinct parallel arrows to tell apart, and $S$ is a separator. There is no arrow $S \to D$, so $D$ and $S$ are not isomorphic and the category is not degenerate.
+
+  *Step 2: the arrow $f$ is epic.* If $g \circ f = h \circ f$, then $g$ and $h$ are parallel arrows out of $S$, so $g = h$.
+
+  *Step 3: $f$ has no section.* A section would be an arrow $S \to D$, and there is none. $\blacksquare$
+
+  *The object without global elements.* The arrows $S \to D$ are the global elements of $D$, so $D$ has none. As cat.receipts.detect says, there is then at most one arrow from $D$ to each object.
+source:
+  path: library/sources/S.p104-107.separator.json
+  part: split.witness
+references:
+- arche.receipts.split
+refutes: cat.receipts.split.claim
+requires:
+- atom: cat.cancel.order
+  capability: apply
+  reason: Use this category and its list of arrows.
+- atom: cat.receipts.separator
+  capability: apply
+  reason: The condition on distinct parallel arrows holds because there are none.
+- atom: cat.receipts.degenerate
+  capability: apply
+  reason: Two objects that are not isomorphic exclude the degenerate case.
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Test f against two arrows out of S.
+- atom: cat.cancel.section
+  capability: apply
+  reason: A section of f would be an arrow from S to D.
+- atom: cat.receipts.detect
+  capability: apply
+  reason: The closing paragraph applies its last part to D, which has no global element.
+object: cat.cancel.order
+lean:
+  path: lean/Arche/Lessons/Category/SeparatingTerminal.lean
+  declaration: Arche.Lessons.Category.SeparatingTerminal.split_fails
+  scope: The order on Bool with false for D and true for S, read as a category. Its clauses follow
+    steps 1 to 3 in order, and the last one is the closing paragraph, obtained from detect. The
+    theorem split_claim_false negates the claim for categories whose objects and arrows lie in the
+    lowest universe.
+steps:
+- id: hypotheses
+  output: S is a terminal separator in a category that is not degenerate.
+- id: epic
+  output: The arrow f is epic, because parallel arrows are equal.
+  after:
+  - hypotheses
+- id: no-section
+  output: There is no arrow from S to D, so f has no section.

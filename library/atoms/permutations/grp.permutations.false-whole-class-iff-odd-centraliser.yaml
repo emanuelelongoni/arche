@@ -1,0 +1,27 @@
+id: grp.permutations.false-whole-class-iff-odd-centraliser
+kind: refuted-claim
+cluster: permutations
+status: draft
+body: |-
+  **False: "let $n \ge 1$ and let $K$ be a conjugacy class of $S_n$ contained in $A_n$. Then $K$ is a single $A_n$-class if and only if some element of $K$ commutes with an odd permutation."**
+
+  *Why it is tempting.* The argument for it looks free of any condition on $n$. If $K$ is a single $A_n$-class, pick $x \in K$ and an odd permutation $t$. Then $t x t^{-1}$ lies in $K$, so $t x t^{-1} = g x g^{-1}$ for some even $g$, and $g^{-1} t$ is an odd permutation commuting with $x$. The words "pick an odd permutation" hide the assumption: there has to be one.
+
+  *What is true.* The equivalence holds for every $n \ge 2$, by parts 1 and 2 of [[grp.permutations.splitting-by-centraliser]].
+source:
+  path: library/sources/RG.p208-223.splitting.json
+  part: one-point
+references:
+- RG.p208-223.splitting
+- grp.permutations.splitting-by-centraliser
+requires:
+- atom: grp.permutations.conjugate-by-even-or-odd
+  capability: read
+  reason: The claim compares the classes of S_n and of A_n and speaks of commuting with an odd permutation.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The claim is about classes of S_n inside the group of even permutations.
+relations:
+- relation: contrasts-with
+  target: grp.permutations.splitting-by-centraliser
+  reason: The theorem assumes n at least 2. The claim drops that assumption and keeps the equivalence.

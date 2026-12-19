@@ -128,9 +128,9 @@ answer. Carry arguments over the boundary to their end and add backlinks.
 | [S.p474-477](../sources/S.p474-477.relative.json) | 456–459 | Finish 251 and 252–256. `M028/S.p474-477/conditional/equaliser` retains Definition 165, the challenge on 257, the general 258 proof through 478 and its link to our order test. |
 | [S.p478-481](../sources/S.p478-481.classes.json) | 460–463 | Backlink to 258. Keep Definitions 166–168, 259–260, representative checks and the challenges starting with 246–247. |
 | S.p482-485 | 464–467 | Preserve supplied solutions to 249, 252 and 257, including the comparison of the two composite pullbacks. |
-| [S.p486-489](../sources/S.p486-489.points.json) | 468–471 | Only Definition 169 here. Develop 261–268 including the route from well-pointedness to classicality. |
+| [S.p486-489](../sources/S.p486-489.points.json) | 468–471 | Only Definition 169 here. Its condition on arrows is compared with a separating terminal object in [S.p104-107](../sources/S.p104-107.separator.json). Develop 261–268 including the route from well-pointedness to classicality. |
 | [S.p490-493](../sources/S.p490-493.choice.json) | 472–475 | Finish membership, 269–270 and relations. Compare C1 with C2 both ways in 271. |
-| [S.p494-497](../sources/S.p494-497.arena.json) | 476–479 | Definition 172 and the optional condition are located. Develop the numbered axioms, constructions and alternative examples. Retain the opening of §50.3. |
+| [S.p494-497](../sources/S.p494-497.arena.json) | 476–479 | Definition 172 and the optional condition are located. Axiom (3) is separated from the other axioms and from choice in [S.p104-107](../sources/S.p104-107.separator.json). Develop the remaining numbered axioms, constructions and alternative examples. Retain the opening of §50.3. |
 | [S.p498-501](../sources/S.p498-501.etcs.json) | 480–483 | Reconstruct the two issues of §50.3 and the objections and replies about sets and functions. |
 | S.p502-505 | 484–487 | Capture §50.5 and begin the comparison with conventional set theory, including strength assumptions. |
 | S.p506-509 | 488–491 | Continue that comparison and distinguish the foundational questions in §51.2. |

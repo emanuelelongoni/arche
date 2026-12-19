@@ -33,15 +33,18 @@ import Arche.Lessons.Category.Recursion
 import Arche.Lessons.Category.Retractions
 import Arche.Lessons.Category.RoundTrips
 import Arche.Lessons.Category.ArrowLaws
+import Arche.Lessons.Category.SeparatingTerminal
 import Arche.Lessons.Category.SetQuotients
 import Arche.Lessons.Category.SlipSquare
 import Arche.Lessons.Category.SubobjectMeets
+import Arche.Lessons.Category.SwapByReadings
 import Arche.Lessons.Category.Thin
 import Arche.Lessons.Category.UndoNatural
 import Arche.Lessons.Category.Yoneda
 import Arche.Lessons.Cosets.CentreAndCentralisers
 import Arche.Lessons.Cosets.ClassSize
 import Arche.Lessons.Cosets.Conjugation
+import Arche.Lessons.Cosets.CoreByConjugates
 import Arche.Lessons.Cosets.Cosets
 import Arche.Lessons.Cosets.DedekindLaw
 import Arche.Lessons.Cosets.Index
@@ -127,6 +130,7 @@ import Arche.Lessons.Order.Partitions
 import Arche.Lessons.PGroups.BinaryCodes
 import Arche.Lessons.Permutations.AlternatingSimple
 import Arche.Lessons.Permutations.Cayley
+import Arche.Lessons.Permutations.ClassSplitting
 import Arche.Lessons.Permutations.FinitaryAlternating
 import Arche.Lessons.Permutations.Conjugacy
 import Arche.Lessons.Permutations.Cycles
@@ -165,6 +169,7 @@ import Arche.Lessons.Indets
 import Arche.Lessons.Fixing
 import Arche.Lessons.TowerReturn
 import Arche.Lessons.Rings.Centralisers
+import Arche.Lessons.Rings.CoprimeLists
 import Arche.Lessons.Rings.Eisenstein
 import Arche.Lessons.Rings.Euclid
 import Arche.Lessons.Rings.FractionPairs

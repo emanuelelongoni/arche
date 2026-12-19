@@ -1,0 +1,75 @@
+id: cat.bidual.undo.proof
+kind: proof
+cluster: cat-bidual
+status: draft
+body: |-
+  *Idea.* The square of $\alpha$ for $f : X \to Y$ is an equation between two arrows $FX \to GY$. Each side contains one component: $\alpha_Y$ is the last arrow of one route, and $\alpha_X$ is the first arrow of the other. Put $\alpha_Y^{-1}$ at the end of both routes and $\alpha_X^{-1}$ at the start. Each inverse meets its component on one route and stays on the other. What is left is the square for the inverses.
+
+  *Step 1: a component has only one inverse.* Let $b$ and $c$ both be two-sided inverses of $\alpha_X$. Then
+  $$b = b \circ 1_{GX} = b \circ (\alpha_X \circ c) = (b \circ \alpha_X) \circ c = 1_{FX} \circ c = c.$$
+  So the family $\alpha_X^{-1} : GX \to FX$ is determined by $\alpha$, and nothing is chosen.
+
+  *Step 2: compose the square with an inverse at each end.* Let $f : X \to Y$. Naturality of $\alpha$ says
+  $$G(f) \circ \alpha_X = \alpha_Y \circ F(f) \quad\text{as arrows } FX \to GY.$$
+  Compose both sides with $\alpha_X^{-1} : GX \to FX$ first and with $\alpha_Y^{-1} : GY \to FY$ last:
+  $$\alpha_Y^{-1} \circ \bigl(G(f) \circ \alpha_X\bigr) \circ \alpha_X^{-1} = \alpha_Y^{-1} \circ \bigl(\alpha_Y \circ F(f)\bigr) \circ \alpha_X^{-1} \quad\text{as arrows } GX \to FY.$$
+
+  *Step 3: cancel.* This is the decisive step. On the left the two arrows at $X$ meet, and on the right the two arrows at $Y$ meet. Rebracketing gives
+  $$\alpha_Y^{-1} \circ G(f) \circ (\alpha_X \circ \alpha_X^{-1}) = \alpha_Y^{-1} \circ G(f) \circ 1_{GX} = \alpha_Y^{-1} \circ G(f)$$
+  for the left side and
+  $$(\alpha_Y^{-1} \circ \alpha_Y) \circ F(f) \circ \alpha_X^{-1} = 1_{FY} \circ F(f) \circ \alpha_X^{-1} = F(f) \circ \alpha_X^{-1}$$
+  for the right side. By step 2 they are equal, so
+  $$F(f) \circ \alpha_X^{-1} = \alpha_Y^{-1} \circ G(f).$$
+
+  *Step 4: assemble the transformation.* The arrow $f$ was arbitrary, so step 3 gives every square that a transformation from $G$ to $F$ needs. Let $\alpha^{-1} : G \Rightarrow F$ be the natural transformation with components $(\alpha^{-1})_X = \alpha_X^{-1}$. This is part 1.
+
+  *Step 5: both inverse laws.* Composites of transformations are formed component by component, and two transformations with the same ends are equal when all their components are. At each object $X$,
+  $$(\alpha^{-1} \circ \alpha)_X = \alpha_X^{-1} \circ \alpha_X = 1_{FX} = (1_F)_X \quad\text{and}\quad (\alpha \circ \alpha^{-1})_X = \alpha_X \circ \alpha_X^{-1} = 1_{GX} = (1_G)_X.$$
+  Hence $\alpha^{-1} \circ \alpha = 1_F$ and $\alpha \circ \alpha^{-1} = 1_G$. $\blacksquare$
+
+  *Where the hypotheses enter.* Naturality of $\alpha$ is used once, in step 2, as the equation to start from. The calculation in step 3 uses one half of each inverse: $\alpha_X \circ \alpha_X^{-1} = 1_{GX}$ at the start of $f$ and $\alpha_Y^{-1} \circ \alpha_Y = 1_{FY}$ at its end. Step 5 uses both halves at every object. The arrow $f$ is never inverted.
+source:
+  path: library/sources/S.p301-304.iso.json
+  part: undo.proof
+references:
+- S.p301-304.inverse-proof
+- S.p317-320.inverse
+requires:
+- atom: cat.bidual.iso
+  capability: apply
+  reason: Take a two-sided inverse of each component, and the square to start from in step 2.
+- atom: cat.bidual.transformation
+  capability: apply
+  reason: Use the square of α for f, and recognise step 3 as the square that a transformation from G to F must
+    satisfy.
+- atom: cat.bidual.functors
+  capability: apply
+  reason: Compute composites and identity transformations at each object in step 5.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Rebracket composites and remove identities in steps 1 and 3.
+proves: cat.bidual.undo
+steps:
+- id: determined
+  output: Two inverses of one component are equal, so the family of inverses is determined by α.
+- id: compose
+  output: The square of α for f, with the inverse at X composed first and the inverse at Y composed last.
+- id: cancel
+  output: The inverses satisfy F(f) ∘ α_X⁻¹ = α_Y⁻¹ ∘ G(f).
+  after:
+  - compose
+- id: assemble
+  output: The inverses are the components of a natural transformation from G to F.
+  after:
+  - determined
+  - cancel
+- id: laws
+  output: Both composites with α have identity components, so they are the identity transformations.
+  after:
+  - assemble
+relations:
+- relation: generalises
+  target: cat.bidual.natural.proof
+  reason: Both compose a naturality square with an inverse on each side. That proof does it for evaluation on
+    finite-dimensional spaces, after showing that evaluation is natural and invertible there. This one takes
+    naturality and invertibility as its hypotheses and carries out the cancellation for arbitrary functors.

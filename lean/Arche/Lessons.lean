@@ -142,6 +142,7 @@ import Arche.Lessons.Rings.Centralisers
 import Arche.Lessons.Rings.Eisenstein
 import Arche.Lessons.Rings.LeftIdentity
 import Arche.Lessons.Rings.PrimeIrreducible
+import Arche.Lessons.Rings.PrimitiveProducts
 import Arche.Lessons.Rings.ZeroDivisors
 import Arche.Lessons.Rings.SequenceRings
 import Arche.Lessons.Rings.Splitting

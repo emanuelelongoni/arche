@@ -49,6 +49,9 @@ requires:
 - atom: ring.forced.domain
   capability: apply
   reason: Use 1 ≠ 0 in R, and recognise R/(p) as an integral domain in step 3.
+- atom: ring.witt.field
+  capability: apply
+  reason: In the closing remark on fields use that every nonzero element is a unit, so that none is prime.
 steps:
 - id: nonzero
   output: The product fg is not zero, so a common divisor d of its coefficients is not zero.
@@ -70,3 +73,13 @@ relations:
   reason: Both reduce modulo a common prime and use that polynomials over the quotient form an integral domain. Over
     the integers every nonunit, zero included, has a prime divisor, so that proof has no counterpart to step 1.
     Here the prime comes from unique factorisation, and R/(p) need not be a field.
+lean:
+  path: lean/Arche/Lessons/Rings/PrimitiveProducts.lean
+  declaration: Arche.PrimitiveProducts.gauss_ufd
+  scope: For every unique factorisation domain R, in every universe, and all primitive f, g in R[x], where primitive
+    says that 1 is a gcd of the coefficients. The theorem divisor_ne_zero is step 1 and common_prime is step 2, from
+    a factorisation into irreducibles. In step 3 residue_domain proves the domain laws of R/(p) and reduced_product
+    reduces fg. The theorem one_factor is step 4. Separate theorems give the reading by common divisors (primitive_iff),
+    the agreement with the integer atom's Mathlib predicate (primitive_iff_isPrimitive), zero and constants (degenerate_cases),
+    and fields, which have no prime element (field_case). No result on contents or Gauss's lemma from Mathlib is
+    used.

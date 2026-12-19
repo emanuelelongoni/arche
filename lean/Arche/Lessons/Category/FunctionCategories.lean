@@ -190,15 +190,18 @@ theorem monicGroups :
   ⟨monicAllGroups, monicSomeGroups, fun {G _} f => monicSomeGroups _ f
     fun a b => Subtype.ext (G.property a.1 b.1)⟩
 
-/-- grp.homs.subgroups-are-images, with the inclusion named. -/
+/-- grp.homs.subgroups-are-images, with the inclusion named. The last clause is step 1 for a group
+in any universe. -/
 theorem subgroupsAreImages {H : Type u} [Group H] (S : Set H) :
     ((∃ L : Subgroup H, (L : Set H) = S) ↔
       ∃ (G : Type u) (_ : Group G) (f : G →* H), Set.range f = S) ∧
-    ∀ L : Subgroup H, (∀ x : L, L.subtype x = x) ∧ Set.range L.subtype = L := by
+    (∀ L : Subgroup H, (∀ x : L, L.subtype x = x) ∧ Set.range L.subtype = L) ∧
+    ∀ {G : Type w} [Group G] (f : G →* H), ∃ L : Subgroup H, (L : Set H) = Set.range f := by
   have inclusion (L : Subgroup H) : Set.range L.subtype = L := by
     ext y
     exact ⟨fun ⟨x, hx⟩ => hx ▸ x.2, fun hy => ⟨⟨y, hy⟩, rfl⟩⟩
-  refine ⟨⟨?_, ?_⟩, fun L => ⟨fun _ => rfl, inclusion L⟩⟩
+  refine ⟨⟨?_, ?_⟩, fun L => ⟨fun _ => rfl, inclusion L⟩,
+    fun f => ⟨f.range, f.coe_range⟩⟩
   · rintro ⟨L, rfl⟩
     exact ⟨L, inferInstance, L.subtype, inclusion L⟩
   · rintro ⟨G, _, f, rfl⟩
@@ -244,7 +247,8 @@ theorem quotientNotInjective : ¬ Function.Injective quotientMap := by
   exact one_ne_zero (inj (one.trans zero.symm))
 
 /-- Step 3 (zero). An integer-valued homomorphism from a divisible group is zero. -/
-theorem integerValued {D : AddCommGrpCat.{0}} (hD : Divisible D) (h : D →+ ℚ)
+theorem integerValued {D : Type u} [AddCommGroup D]
+    (hD : ∀ (d : D) (n : ℕ), 1 ≤ n → ∃ d' : D, n • d' = d) (h : D →+ ℚ)
     (integers : ∀ d, ∃ k : ℤ, (k : ℚ) = h d) (d : D) : h d = 0 := by
   obtain ⟨k, hk⟩ := integers d
   have multiple : ∀ n : ℕ, 1 ≤ n → (n : ℤ) ∣ k := by
@@ -263,24 +267,29 @@ theorem integerValued {D : AddCommGrpCat.{0}} (hD : Divisible D) (h : D →+ ℚ
     omega
   rw [← hk, zero, Int.cast_zero]
 
-/-- Steps 2 and 3. The quotient map is monic among divisible groups. -/
-theorem divisibleQuotientMonic : Mono divisibleQuotient := by
-  constructor
-  intro D a b same
-  let diff : D.obj →+ ℚ := a.hom.hom - b.hom.hom
+/-- Steps 2 and 3, for a divisible test group in any universe. -/
+theorem quotientTest {D : Type u} [AddCommGroup D]
+    (hD : ∀ (d : D) (n : ℕ), 1 ≤ n → ∃ d' : D, n • d' = d) (a b : D →+ ℚ)
+    (same : ∀ d, quotientMap (a d) = quotientMap (b d)) : a = b := by
+  let diff : D →+ ℚ := a - b
   -- Step 2 (integers).
   have integers : ∀ d, ∃ k : ℤ, (k : ℚ) = diff d := by
     intro d
-    have values : quotientMap (a.hom.hom d : ℚ) = quotientMap (b.hom.hom d : ℚ) :=
-      congrArg (fun c => c.hom.hom d) same
     refine (quotientZero _).mp ?_
-    change quotientMap.hom (a.hom.hom d - b.hom.hom d) = 0
+    change quotientMap.hom (a d - b d) = 0
     rw [map_sub]
-    exact sub_eq_zero.mpr values
-  apply Divisible.hom_ext
-  apply ConcreteCategory.hom_ext
+    exact sub_eq_zero.mpr (same d)
+  apply AddMonoidHom.ext
   intro d
-  exact sub_eq_zero.mp (integerValued D.property diff integers d)
+  exact sub_eq_zero.mp (integerValued hD diff integers d)
+
+/-- The quotient map is monic in the category of divisible groups. -/
+theorem divisibleQuotientMonic : Mono divisibleQuotient := by
+  constructor
+  intro D a b same
+  apply Divisible.hom_ext
+  apply AddCommGrpCat.hom_ext
+  exact quotientTest D.property a.hom.hom b.hom.hom fun d => congrArg (fun c => c.hom.hom d) same
 
 /-- The closing paragraph. Among all abelian groups the same map is not monic, and the source of the
 two test arrows, the group of integers, is not divisible. -/
@@ -301,15 +310,18 @@ theorem quotientNotMonic : ¬ Mono quotientMap ∧ ¬ Divisible (AddCommGrpCat.o
     rw [nsmul_eq_mul] at hk
     omega
 
-/-- cat.cancel.monic-not-injective.witness. -/
+/-- cat.cancel.monic-not-injective.witness. The last clause is steps 2 and 3 for divisible test
+groups in any universe. -/
 theorem monicNotInjective :
     Mono divisibleQuotient ∧ ¬ Function.Injective divisibleQuotient.hom ∧
     (¬ Mono quotientMap ∧ ¬ Divisible (AddCommGrpCat.of ℤ)) ∧
-    ¬ ∀ (C : Type 1) [Category.{0} C] (F : Functions.{1, 0, 0} C) (A B : C) (f : A ⟶ B),
-      Mono f → Function.Injective (F.fn f) :=
+    (¬ ∀ (C : Type 1) [Category.{0} C] (F : Functions.{1, 0, 0} C) (A B : C) (f : A ⟶ B),
+      Mono f → Function.Injective (F.fn f)) ∧
+    ∀ {D : Type u} [AddCommGroup D], (∀ (d : D) (n : ℕ), 1 ≤ n → ∃ d' : D, n • d' = d) →
+      ∀ a b : D →+ ℚ, (∀ d, quotientMap (a d) = quotientMap (b d)) → a = b :=
   ⟨divisibleQuotientMonic, quotientNotInjective, quotientNotMonic, fun claim =>
     quotientNotInjective (claim _ (restrict (ofConcrete AddCommGrpCat.{0}) Divisible) _ _
-      divisibleQuotient divisibleQuotientMonic)⟩
+      divisibleQuotient divisibleQuotientMonic), quotientTest⟩
 
 /-! ### Epic and not surjective -/
 
@@ -339,20 +351,18 @@ theorem missesHalf : ∀ n : ℕ+, positives n ≠ (⟨1 / 2, by norm_num⟩ : P
   rw [value] at large
   norm_num at large
 
-/-- Steps 2 and 3 (reciprocals, all). -/
-theorem positivesEpic : Epi positives := by
-  constructor
-  intro M a b same
-  have integers (n : ℕ+) : a (positives n) = b (positives n) := ConcreteCategory.congr_hom same n
+/-- Steps 2 and 3 (reciprocals, all), for a test monoid in any universe. -/
+theorem positivesTest {M : Type u} [Monoid M] (a b : PosRat →* M)
+    (integers : ∀ n : ℕ+, a (positives n) = b (positives n)) : a = b := by
   -- Step 2. One element of M has a left and a right inverse.
   have reciprocals (n : ℕ+) : a (reciprocal n) = b (reciprocal n) := by
     have left : a (reciprocal n) * a (positives n) = 1 := by
-      rw [← map_mul a.hom, reciprocal_mul, map_one]
+      rw [← map_mul a, reciprocal_mul, map_one]
     have right : a (positives n) * b (reciprocal n) = 1 := by
-      rw [integers, ← map_mul b.hom, mul_comm, reciprocal_mul, map_one]
+      rw [integers, ← map_mul b, mul_comm, reciprocal_mul, map_one]
     exact left_inv_eq_right_inv left right
   -- Step 3. Every positive rational is m · 1/n.
-  apply ConcreteCategory.hom_ext
+  apply MonoidHom.ext
   rintro ⟨q, hq⟩
   have num : 0 < q.num.toNat := by
     have := Rat.num_pos.mpr hq
@@ -368,19 +378,29 @@ theorem positivesEpic : Epi positives := by
     rw [cast, mul_one_div, Rat.num_div_den]
   rw [split]
   calc
-    a (positives m * reciprocal n) = a (positives m) * a (reciprocal n) := map_mul a.hom _ _
+    a (positives m * reciprocal n) = a (positives m) * a (reciprocal n) := map_mul a _ _
     _ = b (positives m) * b (reciprocal n) := by rw [integers, reciprocals]
-    _ = b (positives m * reciprocal n) := (map_mul b.hom _ _).symm
+    _ = b (positives m * reciprocal n) := (map_mul b _ _).symm
 
-/-- cat.cancel.epic-not-surjective.witness. -/
+/-- The inclusion is epic in the category of monoids. -/
+theorem positivesEpic : Epi positives := by
+  constructor
+  intro M a b same
+  exact MonCat.hom_ext
+    (positivesTest a.hom b.hom fun n => ConcreteCategory.congr_hom same n)
+
+/-- cat.cancel.epic-not-surjective.witness. The last clause is steps 2 and 3 for test monoids in any
+universe. -/
 theorem epicNotSurjective :
     Epi positives ∧ ¬ Function.Surjective positives ∧
-    ¬ ∀ (C : Type 1) [Category.{0} C] (F : Functions.{1, 0, 0} C) (A B : C) (f : A ⟶ B),
-      Epi f → Function.Surjective (F.fn f) := by
+    (¬ ∀ (C : Type 1) [Category.{0} C] (F : Functions.{1, 0, 0} C) (A B : C) (f : A ⟶ B),
+      Epi f → Function.Surjective (F.fn f)) ∧
+    ∀ {M : Type u} [Monoid M] (a b : PosRat →* M),
+      (∀ n : ℕ+, a (positives n) = b (positives n)) → a = b := by
   have misses : ¬ Function.Surjective positives := fun onto =>
     (onto ⟨1 / 2, by norm_num⟩).elim missesHalf
   exact ⟨positivesEpic, misses, fun claim =>
-    misses (claim _ (ofConcrete MonCat.{0}) _ _ positives positivesEpic)⟩
+    misses (claim _ (ofConcrete MonCat.{0}) _ _ positives positivesEpic), positivesTest⟩
 
 /-! ### The integers in the reals -/
 
@@ -389,15 +409,19 @@ def integersIn (A : AddSubgroup ℝ) (h : ∀ k : ℤ, (k : ℝ) ∈ A) :
     AddGrpCat.of ℤ ⟶ AddGrpCat.of A :=
   AddGrpCat.ofHom ((Int.castAddHom ℝ).codRestrict A h)
 
-/-- cat.cancel.integers-in-reals, with the two named instances. -/
+/-- cat.cancel.integers-in-reals, with the two named instances. The last clause says that the
+inclusion cancels for test groups in any universe. -/
 theorem integersInReals :
     (∀ (A : AddSubgroup ℝ) (h : ∀ k : ℤ, (k : ℝ) ∈ A),
       (∃ n : ℕ, 2 ≤ n ∧ (1 / n : ℝ) ∈ A) →
       Function.Injective (integersIn A h) ∧ Mono (integersIn A h) ∧
       ¬ ∃ r : AddGrpCat.of A ⟶ AddGrpCat.of ℤ, integersIn A h ≫ r = 𝟙 _) ∧
     (∀ A : AddSubgroup ℝ, A = ⊤ ∨ A = (Rat.castHom ℝ).toAddMonoidHom.range →
-      (∀ k : ℤ, (k : ℝ) ∈ A) ∧ ∃ n : ℕ, 2 ≤ n ∧ (1 / n : ℝ) ∈ A) := by
-  constructor
+      (∀ k : ℤ, (k : ℝ) ∈ A) ∧ ∃ n : ℕ, 2 ≤ n ∧ (1 / n : ℝ) ∈ A) ∧
+    (∀ (A : AddSubgroup ℝ) (h : ∀ k : ℤ, (k : ℝ) ∈ A) {G : Type u} [AddGroup G] (a b : G →+ ℤ),
+      (∀ x, integersIn A h (a x) = integersIn A h (b x)) → a = b) := by
+  refine ⟨?_, ?_, fun A h _ _ a b same => AddMonoidHom.ext fun x =>
+    Int.cast_injective (congrArg Subtype.val (same x))⟩
   · rintro A h ⟨n, hn, member⟩
     -- Step 1 (monic).
     have inj : Function.Injective (integersIn A h) := fun a b same =>
@@ -464,14 +488,17 @@ theorem unbalancedOrders :
     obtain ⟨_, g, back, _⟩ := (criterion (ofConcrete Preord.{0}) _).2.mp iso
     exact broken g (fun _ _ h => g.hom.monotone h) back
 
-/-- cat.cancel.unbalanced-functions.proof, step 2 (monoids). -/
+/-- cat.cancel.unbalanced-functions.proof, step 2 (monoids): the inclusion is injective. -/
+theorem positivesInjective : Function.Injective positives := by
+  intro a b h
+  have value : ((a : ℕ) : ℚ) = (b : ℕ) := congrArg Subtype.val h
+  exact PNat.coe_injective (Nat.cast_injective value)
+
+/-- The same step in the category of monoids. -/
 theorem unbalancedMonoids : Mono positives ∧ Epi positives ∧ ¬ IsIso positives := by
-  refine ⟨monicOfInjective (ofConcrete MonCat.{0}) _ ?_, positivesEpic, ?_⟩
-  · intro a b h
-    have value : ((a : ℕ) : ℚ) = (b : ℕ) := congrArg Subtype.val h
-    exact PNat.coe_injective (Nat.cast_injective value)
+  refine ⟨monicOfInjective (ofConcrete MonCat.{0}) _ positivesInjective, positivesEpic, ?_⟩
   · intro iso
-    exact epicNotSurjective.2.1 ((criterion (ofConcrete MonCat.{0}) _).2.mp iso).1.2
+    exact epicNotSurjective.{0}.2.1 ((criterion (ofConcrete MonCat.{0}) _).2.mp iso).1.2
 
 open Real
 
@@ -587,7 +614,42 @@ theorem notBalanced {C : Type u} [Category.{v} C] {A B : C} {f : A ⟶ B}
     (h : Mono f ∧ Epi f ∧ ¬ IsIso f) : ¬ Balanced C := fun b =>
   h.2.2 (@Balanced.isIso_of_mono_of_epi _ _ b _ _ f h.1 h.2.1)
 
-/-- cat.cancel.unbalanced-functions, clauses 1–3 and the sentences on balance and bijections. -/
+/-- An injective function cancels, and a surjective function cancels, for test sets in any
+universe. -/
+theorem cancelFunctions {A : Type v} {B : Type w} (f : A → B) :
+    (Function.Injective f → ∀ {X : Type u} (a b : X → A), (∀ x, f (a x) = f (b x)) → a = b) ∧
+    (Function.Surjective f → ∀ {Y : Type u} (a b : B → Y), (∀ x, a (f x) = b (f x)) → a = b) := by
+  refine ⟨fun inj _ a b same => funext fun x => inj (same x), fun onto _ a b same => funext ?_⟩
+  intro y
+  obtain ⟨x, rfl⟩ := onto y
+  exact same x
+
+/-- The three arrows are monic and epic also for test objects in any universe. A partial order is a
+preorder, so the first two clauses cover both categories of orders. -/
+theorem unbalancedTests :
+    (∀ {X : Type u} [Preorder X] (a b : X →o Flat), (∀ x, flatten (a x) = flatten (b x)) → a = b) ∧
+    (∀ {Y : Type u} [Preorder Y] (a b : Fin 2 →o Y),
+      (∀ x, a (flatten x) = b (flatten x)) → a = b) ∧
+    (∀ {M : Type u} [Monoid M] (a b : M →* ℕ+),
+      (∀ x, positives (a x) = positives (b x)) → a = b) ∧
+    (∀ {M : Type u} [Monoid M] (a b : PosRat →* M),
+      (∀ n : ℕ+, a (positives n) = b (positives n)) → a = b) ∧
+    (∀ {X : Type u} [TopologicalSpace X] (a b : C(X, Set.Ico (0 : ℝ) 1)),
+      (∀ x, wrap (a x) = wrap (b x)) → a = b) ∧
+    (∀ {Y : Type u} [TopologicalSpace Y] (a b : C(UnitCircle, Y)),
+      (∀ t, a (wrap t) = b (wrap t)) → a = b) :=
+  ⟨fun a b same => OrderHom.ext _ _ ((cancelFunctions flatten).1 Function.injective_id a b same),
+    fun a b same => OrderHom.ext _ _ ((cancelFunctions flatten).2 Function.surjective_id a b same),
+    fun a b same => DFunLike.coe_injective
+      ((cancelFunctions positives).1 positivesInjective a b same),
+    positivesTest,
+    fun a b same => DFunLike.coe_injective
+      ((cancelFunctions wrap).1 wrapBijective.1 a b same),
+    fun a b same => DFunLike.coe_injective
+      ((cancelFunctions wrap).2 wrapBijective.2 a b same)⟩
+
+/-- cat.cancel.unbalanced-functions, clauses 1–3 and the sentences on balance and bijections. The
+last part says that the arrows cancel for test objects in any universe. -/
 theorem unbalancedFunctions :
     ((Mono (PartOrd.ofHom flatten) ∧ Epi (PartOrd.ofHom flatten) ∧
         ¬ IsIso (PartOrd.ofHom flatten)) ∧
@@ -595,13 +657,24 @@ theorem unbalancedFunctions :
         ¬ IsIso (Preord.ofHom flatten)) ∧ Function.Bijective flatten) ∧
     (Mono positives ∧ Epi positives ∧ ¬ IsIso positives) ∧
     ((Mono wrap ∧ Epi wrap ∧ ¬ IsIso wrap) ∧ Function.Bijective wrap) ∧
-    ¬ Balanced PartOrd.{0} ∧ ¬ Balanced Preord.{0} ∧ ¬ Balanced MonCat.{0} ∧
-    ¬ Balanced TopCat.{0} := by
+    (¬ Balanced PartOrd.{0} ∧ ¬ Balanced Preord.{0} ∧ ¬ Balanced MonCat.{0} ∧
+      ¬ Balanced TopCat.{0}) ∧
+    (∀ {X : Type u} [Preorder X] (a b : X →o Flat), (∀ x, flatten (a x) = flatten (b x)) → a = b) ∧
+    (∀ {Y : Type u} [Preorder Y] (a b : Fin 2 →o Y),
+      (∀ x, a (flatten x) = b (flatten x)) → a = b) ∧
+    (∀ {M : Type u} [Monoid M] (a b : M →* ℕ+),
+      (∀ x, positives (a x) = positives (b x)) → a = b) ∧
+    (∀ {M : Type u} [Monoid M] (a b : PosRat →* M),
+      (∀ n : ℕ+, a (positives n) = b (positives n)) → a = b) ∧
+    (∀ {X : Type u} [TopologicalSpace X] (a b : C(X, Set.Ico (0 : ℝ) 1)),
+      (∀ x, wrap (a x) = wrap (b x)) → a = b) ∧
+    (∀ {Y : Type u} [TopologicalSpace Y] (a b : C(UnitCircle, Y)),
+      (∀ t, a (wrap t) = b (wrap t)) → a = b) := by
   have spaces : Mono wrap ∧ Epi wrap ∧ ¬ IsIso wrap :=
     ⟨monicOfInjective (ofConcrete TopCat.{0}) _ wrapBijective.1,
       epicOfSurjective (ofConcrete TopCat.{0}) _ wrapBijective.2, wrapNotIso⟩
   exact ⟨unbalancedOrders, unbalancedMonoids, ⟨spaces, wrapBijective⟩,
-    notBalanced unbalancedOrders.1, notBalanced unbalancedOrders.2.1,
-    notBalanced unbalancedMonoids, notBalanced spaces⟩
+    ⟨notBalanced unbalancedOrders.1, notBalanced unbalancedOrders.2.1,
+      notBalanced unbalancedMonoids, notBalanced spaces⟩, unbalancedTests⟩
 
 end Arche.Lessons.Category.FunctionCategories

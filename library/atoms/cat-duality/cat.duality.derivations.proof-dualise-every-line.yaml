@@ -13,7 +13,7 @@ body: |-
 
   Hence dualising every formula of a derivation of $\Gamma \vdash_X \varphi$ gives a derivation of $\Gamma^{op} \vdash_X \varphi^{op}$. This is part 1.
 
-  *Step 3: the dual axioms are provable.* This is where category theory enters. By part 2 of [[cat.duality.axioms]], the dual of each axiom is an axiom after renaming bound variables, turning an equation or $\leftrightarrow$ round, and reordering a conjunction. The rules of proof allow each of these changes. So $\mathrm{CT} \vdash \delta^{op}$ for each axiom $\delta$.
+  *Step 3: the dual axioms are provable.* This is where category theory enters. By part 2 of [[cat.duality.axioms]], the dual of each axiom is an axiom after renaming bound variables, reordering the $\forall$ in front, turning an equation or $\leftrightarrow$ round, and reordering a conjunction. The rules of proof allow each of these changes. For the quantifiers, take them off and put them on again in the other order. So $\mathrm{CT} \vdash \delta^{op}$ for each axiom $\delta$.
 
   *Step 4: put the two together.* Let $\mathrm{CT} \vdash \varphi$. By part 1 there is a derivation of $\varphi^{op}$ from the dual axioms $\delta_1^{op}, \dots, \delta_8^{op}$. Extra assumptions that are never used do no harm, so it is also a derivation from these and $\mathrm{CT}$. Use the rule for introducing $\to$ eight times to obtain
   $$\mathrm{CT} \vdash \delta_1^{op} \to (\delta_2^{op} \to \cdots \to (\delta_8^{op} \to \varphi^{op}) \cdots ) .$$
@@ -57,7 +57,8 @@ lean:
   path: lean/Arche/Lessons/Category/FormalDerivations.lean
   declaration: Arche.Lessons.Category.FormalDerivations.derivations
   scope: Both parts. Part 1 is for every list of assumptions, every list of variables and every formula, and it
-    says that the lines of the new derivation are the duals of the lines of the given one. Steps 1 to 4 are op_putObj
-    with op_putArr, Derivation.op, dualAxiomsProved and splice. In step 3 the harmless changes are derived by the
-    rules (harmless), and renaming is done by taking the quantifiers off and putting them on again. Truth in categories
-    is not used. A derivation is a tree here, and its list of lines repeats a line that is used twice.
+    says that the lines of the new derivation are the duals of the lines of the given one. Steps 1 to 4 are
+    op_putObj with op_putArr, Derivation.op, dualAxiomsProved and splice. In step 3 the harmless changes are
+    derived by the rules (harmless), and renaming is done by taking the quantifiers off and putting them on again.
+    Truth in categories is not used. A derivation is a tree here, and its list of lines repeats a line that is
+    used twice.

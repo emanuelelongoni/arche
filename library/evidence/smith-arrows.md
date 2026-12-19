@@ -37,6 +37,9 @@ Where we differ from the book:
 * It calls any two closed intervals isomorphic. This needs intervals with
   more than one point. Our statement says so.
 
+*Fault in print.* PDF 95, §9.3, says any two closed intervals. A one-point
+interval must be excluded.
+
 ## Cancelling monics and epics
 
 Ticket #477.

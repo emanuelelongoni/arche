@@ -201,14 +201,21 @@ theorem epicWithoutSection :
 def multiples (n : ℤ) : AddGrpCat.of (AddSubgroup.zmultiples n) ⟶ AddGrpCat.of ℤ :=
   AddGrpCat.ofHom (AddSubgroup.zmultiples n).subtype
 
-/-- cat.cancel.monic-splits.witness-multiples-in-the-integers, step 1 (monic). -/
+/-- cat.cancel.monic-splits.witness-multiples-in-the-integers, step 1 (monic), for a test group in
+any universe. -/
+theorem multiplesTest (n : ℤ) {G : Type u} [AddGroup G] (g h : G →+ AddSubgroup.zmultiples n)
+    (same : ∀ x, multiples n (g x) = multiples n (h x)) : g = h := by
+  apply AddMonoidHom.ext
+  intro x
+  apply Subtype.ext
+  exact same x
+
+/-- The same step in the category of groups. -/
 theorem multiplesMonic (n : ℤ) : Mono (multiples n) := by
   constructor
   intro G g h same
-  apply ConcreteCategory.hom_ext
-  intro x
-  apply Subtype.ext
-  exact ConcreteCategory.congr_hom same x
+  exact AddGrpCat.hom_ext
+    (multiplesTest n g.hom h.hom fun x => ConcreteCategory.congr_hom same x)
 
 /-- The same atom, step 2 (no-left-inverse). Compute the value at `n` from the value at 1. -/
 theorem multiplesNoLeftInverse (n : ℤ) (hn : 2 ≤ n) :
@@ -254,23 +261,30 @@ theorem multiplesBoundary :
     change (0 : ℤ) = x
     simpa using hk
 
-/-- cat.cancel.monic-splits.witness-multiples-in-the-integers. -/
+/-- cat.cancel.monic-splits.witness-multiples-in-the-integers. The last clause is step 1 for test
+groups in any universe. -/
 theorem multiplesWitness :
     (∀ n : ℤ, 2 ≤ n → Mono (multiples n) ∧ ¬ ∃ r, multiples n ≫ r = 𝟙 _) ∧
     (∀ n : ℤ, ∃ r : ℤ → AddSubgroup.zmultiples n, ∀ x : AddSubgroup.zmultiples n, r x = x) ∧
     (∃ r, multiples 1 ≫ r = 𝟙 _) ∧ (∃ r, multiples 0 ≫ r = 𝟙 _) ∧
-    ¬ ∀ (C : Type 1) [Category.{0} C] (A B : C) (f : A ⟶ B),
-      Mono f → ∃ r : B ⟶ A, f ≫ r = 𝟙 A :=
+    (¬ ∀ (C : Type 1) [Category.{0} C] (A B : C) (f : A ⟶ B),
+      Mono f → ∃ r : B ⟶ A, f ≫ r = 𝟙 A) ∧
+    ∀ (n : ℤ) {G : Type u} [AddGroup G] (g h : G →+ AddSubgroup.zmultiples n),
+      (∀ x, multiples n (g x) = multiples n (h x)) → g = h :=
   ⟨fun n hn => ⟨multiplesMonic n, multiplesNoLeftInverse n hn⟩, multiplesBoundary.1,
     multiplesBoundary.2.1, multiplesBoundary.2.2, fun claim =>
-      multiplesNoLeftInverse 2 le_rfl (claim AddGrpCat _ _ (multiples 2) (multiplesMonic 2))⟩
+      multiplesNoLeftInverse 2 le_rfl (claim AddGrpCat _ _ (multiples 2) (multiplesMonic 2)),
+    multiplesTest⟩
 
-/-- x.cat.cancel.even-integers.solution, parts (a) and (b). In (b), 1 + 1 replaces the n ones. -/
+/-- x.cat.cancel.even-integers.solution, parts (a) and (b). In (b), 1 + 1 replaces the n ones.
+The last clause is part (a) for test groups in any universe. -/
 theorem evenIntegers :
     Mono (multiples 2) ∧
-    ¬ ∃ r : AddGrpCat.of ℤ ⟶ AddGrpCat.of (AddSubgroup.zmultiples (2 : ℤ)),
-      multiples 2 ≫ r = 𝟙 _ := by
-  refine ⟨multiplesMonic 2, ?_⟩
+    (¬ ∃ r : AddGrpCat.of ℤ ⟶ AddGrpCat.of (AddSubgroup.zmultiples (2 : ℤ)),
+      multiples 2 ≫ r = 𝟙 _) ∧
+    ∀ {G : Type u} [AddGroup G] (g h : G →+ AddSubgroup.zmultiples (2 : ℤ)),
+      (∀ x, multiples 2 (g x) = multiples 2 (h x)) → g = h := by
+  refine ⟨multiplesMonic 2, ?_, multiplesTest 2⟩
   rintro ⟨r, left⟩
   let one : AddSubgroup.zmultiples (2 : ℤ) := r.hom (1 : ℤ)
   have fixed : r.hom (2 : ℤ) = (⟨2, AddSubgroup.mem_zmultiples 2⟩ : AddSubgroup.zmultiples (2 : ℤ)) :=
@@ -302,23 +316,41 @@ noncomputable def radial : TopCat.of Plane ⟶ TopCat.of Circle :=
     refine Continuous.subtype_mk (Continuous.subtype_mk ?_ _) _
     exact (continuous_subtypeVal.norm.inv₀ normNe).smul continuous_subtypeVal⟩
 
-/-- cat.cancel.punctured-plane, in the category of spaces. -/
+/-- A point of the circle stays where it is. -/
+theorem circleFixed (c : Circle) : radial (circleIn c) = c := by
+  apply Subtype.ext
+  apply Subtype.ext
+  change ‖c.1.1‖⁻¹ • c.1.1 = c.1.1
+  rw [c.2, inv_one, one_smul]
+
+/-- The inclusion cancels, for a test space in any universe. Apply the retraction. -/
+theorem circleCancels {X : Type u} [TopologicalSpace X] (a b : C(X, Circle))
+    (same : ∀ x, circleIn (a x) = circleIn (b x)) : a = b :=
+  ContinuousMap.ext fun x =>
+    (circleFixed (a x)).symm.trans ((congrArg radial (same x)).trans (circleFixed (b x)))
+
+/-- The retraction cancels, for a test space in any universe. Every point is a value of it. -/
+theorem radialCancels {Y : Type u} [TopologicalSpace Y] (a b : C(Circle, Y))
+    (same : ∀ v, a (radial v) = b (radial v)) : a = b :=
+  ContinuousMap.ext fun c =>
+    (congrArg a (circleFixed c)).symm.trans ((same (circleIn c)).trans (congrArg b (circleFixed c)))
+
+/-- cat.cancel.punctured-plane, in the category of spaces. The last two clauses are the two ways of
+cancelling, for test spaces in any universe. -/
 theorem puncturedPlane :
     circleIn ≫ radial = 𝟙 _ ∧ Mono circleIn ∧ Epi radial ∧
     (∀ v : Plane, (radial ≫ circleIn) v = v ↔ ‖v.1‖ = 1) ∧
     (∀ v : Plane, v.1 0 = 3 → v.1 1 = 4 →
       ((radial ≫ circleIn) v).1 0 = 3 / 5 ∧ ((radial ≫ circleIn) v).1 1 = 4 / 5) ∧
-    (radial ≫ circleIn) ≫ (radial ≫ circleIn) = radial ≫ circleIn := by
+    (radial ≫ circleIn) ≫ (radial ≫ circleIn) = radial ≫ circleIn ∧
+    (∀ {X : Type u} [TopologicalSpace X] (a b : C(X, Circle)),
+      (∀ x, circleIn (a x) = circleIn (b x)) → a = b) ∧
+    (∀ {Y : Type u} [TopologicalSpace Y] (a b : C(Circle, Y)),
+      (∀ v, a (radial v) = b (radial v)) → a = b) := by
   have value (v : Plane) : ((radial ≫ circleIn) v).1 = ‖v.1‖⁻¹ • v.1 := rfl
-  have left : circleIn ≫ radial = 𝟙 _ := by
-    apply ConcreteCategory.hom_ext
-    intro v
-    apply Subtype.ext
-    apply Subtype.ext
-    change ‖v.1.1‖⁻¹ • v.1.1 = v.1.1
-    rw [v.2, inv_one, one_smul]
+  have left : circleIn ≫ radial = 𝟙 _ := ConcreteCategory.hom_ext _ _ circleFixed
   refine ⟨left, Retractions.retraction _ _ left, Cancellation.loop _ _ left, ?_, ?_,
-    idempotent _ _ left⟩
+    idempotent _ _ left, circleCancels, radialCancels⟩
   · intro v
     constructor
     · intro h

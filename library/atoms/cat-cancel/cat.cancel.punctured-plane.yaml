@@ -9,7 +9,7 @@ body: |-
 
   *One composite is an identity.* If $|v| = 1$, then $r(s(v)) = v$. So $r \circ s = 1_S$. Thus $r$ is a retraction of $s$, and $s$ is a section of $r$. It follows that $s$ is monic ([[cat.cancel.retraction]]) and that $r$ is epic ([[cat.cancel.loop]]).
 
-  *The other is not.* The composite $s \circ r$ sends $(3, 4)$ to $(\frac35, \frac45)$. It moves every point off the circle and fixes every point on it. So doing it twice is the same as doing it once ([[cat.iso.one-sided-idempotent]]).
+  *The other is not.* The composite $s \circ r$ sends $(3, 4)$ to $(\frac35, \frac45)$. It moves every point that does not lie on the circle, and fixes every point that does. So doing it twice is the same as doing it once ([[cat.iso.one-sided-idempotent]]).
 
   *Where it lives.* The example works in the category of sets and also in the category of topological spaces. The inclusion is continuous, and $r$ is continuous because $|v|$ is continuous and is never $0$ on $P$. This is why the origin has to be removed. The formula has no value there.
 source:
@@ -32,6 +32,7 @@ relations:
 lean:
   path: lean/Arche/Lessons/Category/CancelRules.lean
   declaration: Arche.Lessons.Category.CancelRules.puncturedPlane
-  scope: 'In the category of topological spaces: the retraction is continuous, r after s is the identity, s is monic,
-    r is epic, s after r fixes exactly the points of norm 1, sends (3, 4) to (3/5, 4/5) and is idempotent. The description
-    in polar coordinates is not part of it.'
+  scope: 'In the category of topological spaces: the retraction is continuous, r after s is the identity, s is
+    monic, r is epic, s after r fixes exactly the points of norm 1, sends (3, 4) to (3/5, 4/5) and is idempotent.
+    The category has the spaces of the lowest universe. That s and r cancel is also proved for continuous maps
+    from and to a space in any universe. The description in polar coordinates is not part of it.'

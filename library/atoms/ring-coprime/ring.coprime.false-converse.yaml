@@ -1,0 +1,23 @@
+id: ring.coprime.false-converse
+kind: refuted-claim
+cluster: ring-coprime
+status: draft
+body: |-
+  Let $m \ge 2$ and let $a_1, \dots, a_m$ be integers. If the list is relatively prime, then it is pairwise relatively prime.
+
+  This is the converse of [[ring.coprime.pairwise]].
+source:
+  path: library/sources/R.p199-202.coprime.json
+  part: converse
+references:
+- R.p199-202.example
+- L.p061-064.coprime
+- ring.coprime.pairwise
+requires:
+- atom: ring.coprime.lists
+  capability: read
+  reason: Keep the condition on the whole list apart from the condition on each pair of positions.
+relations:
+- relation: contrasts-with
+  target: ring.coprime.pairwise
+  reason: One relatively prime pair makes the whole list relatively prime, but a relatively prime list may contain a pair that is not.

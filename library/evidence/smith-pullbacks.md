@@ -105,7 +105,7 @@ Where we differ from the book:
   off both cases. For groups this gives the quotient of the free product by a
   normal closure. So pushouts of groups exist.
 * The book calls the description of the image a claim to think about. We prove
-  it with one test map to a set with two elements. The proof does not use how
+  it with one pair of test functions to a set with two elements. The proof does not use how
   the pushout is built.
 
 **A fault in print, PDF 205.** The last sentence of Chapter 21 speaks of a

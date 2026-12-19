@@ -22,6 +22,14 @@ requires:
 - atom: ring.coprime.lists
   capability: apply
   reason: Read the hypothesis at the positions 1 and 2, and test a common divisor of the whole list on these two entries.
+lean:
+  path: lean/Arche/Lessons/Rings/CoprimeLists.lean
+  declaration: Arche.Lessons.Rings.CoprimeLists.pairwise
+  scope: >-
+    Every list of integers of length m with 2 ≤ m. Step 1 is the lemma pair, which takes the first two positions. Step 2
+    is restrict, for a common divisor and any two positions. Step 3 is of_pair, which also certifies the last sentence,
+    that one relatively prime pair suffices, for every two different positions. The declaration applies of_pair to the
+    pair of step 1.
 steps:
 - id: pair
   output: The positions 1 and 2 are different, so a₁, a₂ is relatively prime.

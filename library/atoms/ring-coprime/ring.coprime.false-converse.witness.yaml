@@ -24,6 +24,15 @@ requires:
 - atom: ring.coprime.lists
   capability: apply
   reason: Test the common divisors of the whole list and of the entries at positions 1 and 3.
+lean:
+  path: lean/Arche/Lessons/Rings/CoprimeLists.lean
+  declaration: Arche.Lessons.Rings.CoprimeLists.converse_fails
+  scope: >-
+    The list 2, 3, 4 is relatively prime (step 1, whole, with 1 = d(l − k)) and is not pairwise relatively prime (step 2,
+    bad_pair, at the first and third positions). The third clause is the negation of the claim over all lists with at
+    least two entries. The remaining clauses are the last paragraph: the same common divisors and the same conditions for
+    two entries (two_agree), pairwise relatively prime for at most one entry (vacuous), and hence no example with fewer
+    than three entries (shortest).
 steps:
 - id: whole
   output: A common divisor of 2, 3, 4 divides 3 − 2 = 1, so it is 1.

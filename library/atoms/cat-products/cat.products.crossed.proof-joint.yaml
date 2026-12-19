@@ -1,0 +1,70 @@
+id: cat.products.crossed.proof-joint
+kind: proof
+cluster: cat-products
+status: draft
+body: |-
+  **Idea.** Two arrows into a product are equal once both projections read
+  them alike (Theorem 47). To recognise a round trip as the identity, read it
+  and the identity through the two projections and compare.
+
+  **1. Construct both arrows.** Q receives the pair p₂ : P → Y, p₁ : P → X, so
+  there is f : P → Q with q₁ ∘ f = p₂ and q₂ ∘ f = p₁. P receives the pair
+  q₂ : Q → X, q₁ : Q → Y, so there is g : Q → P with p₁ ∘ g = q₂ and
+  p₂ ∘ g = q₁.
+
+  **2. Read g ∘ f and id_P.** These are parallel arrows P → P. By associativity
+  - p₁ ∘ (g ∘ f) = (p₁ ∘ g) ∘ f = q₂ ∘ f = p₁ = p₁ ∘ id_P,
+  - p₂ ∘ (g ∘ f) = (p₂ ∘ g) ∘ f = q₁ ∘ f = p₂ = p₂ ∘ id_P.
+
+  Each path leaves P by one p, crosses to the q with the same target, and
+  returns to the p it began with.
+
+  **3. Recognise id_P.** This is the decisive step. Theorem 47 for the product
+  P, applied to the parallel arrows g ∘ f and id_P, asks for exactly the two
+  equations in step 2. Hence g ∘ f = id_P.
+
+  **4. Read f ∘ g and id_Q.** These are parallel arrows Q → Q, and now
+  - q₁ ∘ (f ∘ g) = (q₁ ∘ f) ∘ g = p₂ ∘ g = q₁ = q₁ ∘ id_Q,
+  - q₂ ∘ (f ∘ g) = (q₂ ∘ f) ∘ g = p₁ ∘ g = q₂ = q₂ ∘ id_Q.
+
+  **5. Recognise id_Q.** Theorem 47 for the product Q gives f ∘ g = id_Q.
+  So g is a two-sided inverse of f, and the four equations of step 1 hold.
+
+  **Where the hypotheses enter.** Step 1 uses only that the two pairings exist.
+  Uniqueness enters only through Theorem 47, for P in step 3 and for Q in
+  step 5. No other product is needed. The objects X and Y may coincide: the
+  equations match projections by name, so nothing changes.
+source:
+  path: library/sources/S.p132-135.q02.json
+  part: joint
+references: [S.p132-135.q02.joint]
+requires:
+- atom: cat.products.binary
+  capability: apply
+  reason: Step 1 takes from each product the arrow that answers the crossed pair of projections. Only existence is used.
+- atom: cat.products.readings.solution
+  capability: apply
+  reason: Steps 3 and 5 apply Theorem 47 to a round trip and an identity arrow, at P and then at Q.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Steps 2 and 4 use associativity and the identity law. The conclusion needs both composites.
+proves: cat.products.crossed
+steps:
+- id: construct
+  output: "f : P → Q with q₁ ∘ f = p₂ and q₂ ∘ f = p₁, and g : Q → P with p₁ ∘ g = q₂ and p₂ ∘ g = q₁."
+- id: readP
+  after: [construct]
+  output: p₁ and p₂ each read g ∘ f and id_P alike.
+- id: homeP
+  after: [readP]
+  output: g ∘ f = id_P by Theorem 47 for P.
+- id: readQ
+  after: [construct]
+  output: q₁ and q₂ each read f ∘ g and id_Q alike.
+- id: homeQ
+  after: [readQ]
+  output: f ∘ g = id_Q by Theorem 47 for Q, so f and g are inverse with the four required readings.
+relations:
+- relation: contrasts-with
+  target: cat.products.crossed.proof
+  reason: There each round trip and the identity are compared as two answers to one request, directly from the product property. Here that comparison is quoted as Theorem 47.

@@ -173,7 +173,7 @@ requirements, and the optional status of the lamp return.
 
 Read these suffixes after `M061/`. The four passage surveys are partial.
 Reconcile all 24 starts in B.p051-054. The independent solution of
-B.x2.1 remains a draft. The other 23 are open. Check live claims and the
+B.x2.1 remains a draft, as do B.x2.3 and B.x2.17. The other 21 are open. Check live claims and the
 continuing assignment under #170 before opening any successor.
 
 | Key | Remaining passage work |

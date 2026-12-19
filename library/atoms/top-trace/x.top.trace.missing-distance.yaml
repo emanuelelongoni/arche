@@ -1,0 +1,26 @@
+id: x.top.trace.missing-distance
+kind: problem
+cluster: top-trace
+status: draft
+body: |-
+  Countable includes finite. A space is disconnected when it is not connected.
+
+  1. Let $(X, d)$ be a countable metric space with at least two points. Show that $X$, with its metric topology, is disconnected.
+  2. Give a topological space with more than two points that is both countable and connected, and check these properties.
+source:
+  path: library/sources/B.x2.3.json
+  part: intact
+task:
+  level: 2
+  marking: judged
+  form: prove
+references:
+- B.x2.3
+requires:
+- atom: top.trace.connected
+  capability: read
+  reason: Part 1 asks for two nonempty disjoint open sets that cover X, and part 2 for a space without
+    such a pair.
+- atom: top.base.metric
+  capability: read
+  reason: Part 1 uses the topology given by the metric.

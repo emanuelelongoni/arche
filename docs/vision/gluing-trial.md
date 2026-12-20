@@ -321,7 +321,7 @@ This is the feedback to the level below.
 - `python3 tools/validate_atoms.py`, `python3 tools/validate.py` and `python3 tools/gen_anchor_check.py --check` exit 0.
 - `lake exe cache get && lake build` passed, including `Arche.Developments` and its seven `CheckNN` modules.
 - After the solution certificates were added, `lake build` passed again with the six `ProductProblemNN` modules, and the three validators again exit 0.
-- `python3 -m pytest -q tests`: 478 passed, exit 0. After the solution certificates, the full run had one failure: the generated book index (`library/index/RG`) was stale, because it counts Lean-backed solutions. Regenerating it with `python3 tools/book_index.py --write` fixed it, and `tests/test_book_index.py` then passed (37 tests). The full suite was not rerun after that.
+- `python3 -m pytest -q tests`: 478 passed, exit 0. After the solution certificates, the full run had one failure: the generated book index (`library/index/RG`) was stale, because it counts Lean-backed solutions. Regenerating it with `python3 tools/book_index.py --write` fixed it, and `tests/test_book_index.py` then passed (37 tests). After the two proof atoms were also linked, the full suite was rerun: 478 passed, exit 0.
 - The Lean statements were written by subagents briefed by the writer and read by the writer. Nothing in this iteration has been reviewed by an independent agent, and nothing has been accepted by the owner.
 
 ## Stage 0, the part not done

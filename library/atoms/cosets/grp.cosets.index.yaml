@@ -20,6 +20,10 @@ relations:
   target: grp.cosets.lagrange
   reason: The index of a subgroup of a finite group is computed as |G| / |H|, which is statement 2 of
     Lagrange's theorem.
+- relation: implies-in-context
+  target: grp.cosets.index-left-right-cardinal
+  reason: The sentence saying that the index equals the number of right cosets is that statement, restated
+    inside this definition.
 requires:
 - atom: grp.cosets.coset
   capability: read

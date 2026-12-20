@@ -11,3 +11,8 @@ requires:
 - atom: grp.cosets.product-set
   reason: Double cosets multiply subsets H, {x} and K inside one group.
   capability: read
+relations:
+- relation: same-idea-as
+  target: grp.actions.double-cosets
+  reason: That statement describes the same sets HxK as the orbits of H × K acting on G by (h,k)·x = hxk⁻¹,
+    which is why they partition G; the two atoms give one object by a formula and as orbits.

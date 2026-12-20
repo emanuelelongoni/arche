@@ -3,11 +3,11 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B: from the universal property.**
+  **Proof of the first isomorphism theorem from the universal property.**
 
-  *Idea.* The universal property hands over a homomorphism on $G/N$ for every normal $N$ inside the kernel, together with its image and its kernel. Take $N$ as large as allowed, $N = K$: the kernel of the induced map collapses.
+  *Idea.* The universal property of the quotient ([[grp.homs.quotient-universal-property]]) hands over a homomorphism on $G/N$ for every normal $N$ inside the kernel, together with its image and its kernel. Take $N$ as large as allowed, $N = K$: the kernel of the induced map collapses.
 
-  $K = \ker f$ is a normal subgroup of $G$, and $K \subseteq \ker f$. By part 1 of [[grp.homs.quotient-universal-property]] with $N = K$ there is a map $g : G/K \to H$ with $g(aK) = f(a)$ for all $a$; this is the rule $\bar f$, so $\bar f$ is well defined. By part 2, $g$ is a homomorphism, $\operatorname{im} g = \operatorname{im} f$ and $\ker g = \lbrace kK : k \in K \rbrace$.
+  $K = \ker f$ is a normal subgroup of $G$, and $K \subseteq \ker f$. By part 1 of [[grp.homs.quotient-universal-property]] with $N = K$ there is a map $g : G/K \to H$ with $g(aK) = f(a)$ for all $a$; this is the rule $\bar f$, so $\bar f$ is well defined. By part 2 of [[grp.homs.quotient-universal-property]], $g$ is a homomorphism, $\operatorname{im} g = \operatorname{im} f$ and $\ker g = \lbrace kK : k \in K \rbrace$.
 
   *The kernel is trivial.* If $k \in K$ then $kK = K$. So $\ker g$ consists of the identity coset $K$ alone. A homomorphism with trivial kernel is injective ([[grp.homs.injective-iff-trivial-kernel]]), hence $g$ is injective.
 

@@ -2,12 +2,8 @@ id: grp.homs.diamond-indices.proof-count-pairs.comparison
 kind: comparison
 cluster: homomorphisms
 status: draft
-body: '**Comparing the two proofs.** These are different ideas. Proof A matches cosets one for one, so
-  it works for infinite groups and gives an explicit bijection: the map that, when $K$ is normal, is the
-  isomorphism of the second isomorphism theorem. Proof B counts the fibres of multiplication $H \times
-  K \to HK$ and gives only sizes, so it needs $H$ and $K$ finite and says nothing about which coset corresponds
-  to which. Proof B''s count is the one to remember when $HK$ is not a subgroup and only its size matters;
-  Proof A''s bijection is the one that becomes a group isomorphism when $K$ is normal.'
+body: |-
+  **Comparing the two proofs.** These are different ideas. [[grp.homs.diamond-indices.proof-match-cosets]] matches cosets one for one, so it works for infinite groups and gives an explicit bijection: the map that, when $K$ is normal, is the isomorphism of the second isomorphism theorem ([[grp.homs.second-isomorphism]]). [[grp.homs.diamond-indices.proof-count-pairs]] counts the fibres of multiplication $H \times K \to HK$ and gives only sizes, so it needs $H$ and $K$ finite and says nothing about which coset corresponds to which. The count of [[grp.homs.diamond-indices.proof-count-pairs]] is the one to remember when $HK$ is not a subgroup and only its size matters; the bijection of [[grp.homs.diamond-indices.proof-match-cosets]] is the one that becomes a group isomorphism when $K$ is normal.
 source:
   path: lessons/groups/homomorphisms/06-second-isomorphism.md
   first: 296
@@ -15,4 +11,7 @@ source:
 source_proof_group:
 - grp.homs.diamond-indices.proof-match-cosets
 - grp.homs.diamond-indices.proof-count-pairs
-references: []
+references:
+- grp.homs.diamond-indices.proof-match-cosets
+- grp.homs.diamond-indices.proof-count-pairs
+- grp.homs.second-isomorphism

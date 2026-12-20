@@ -3,7 +3,7 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof A of the tower law: cut each coset of $H$ into cosets of $K$.**
+  **Proof of the tower law: cut each coset of $H$ into cosets of $K$.**
 
   *Idea.* Every left coset of $H$ is a disjoint union of left cosets of $K$, and translating by one element carries the cosets of $K$ inside $H$ onto the cosets of $K$ inside any other coset of $H$. So the cosets of $K$ are labelled by pairs (a coset of $H$, a coset of $K$ in $H$).
 
@@ -18,7 +18,7 @@ body: |-
 
   So $\Phi$ is a bijection, and $[G:K] = |G/K| = |(G/H) \times (H/K)| = [G:H]\,[H:K]$.
 
-  *Statement 1.* If both factors are finite, so is the product. Conversely, both sets $G/H$ and $H/K$ are non-empty, since they contain $H$ and $K$; if $(G/H) \times (H/K)$ is finite, then fixing an element of one factor shows that the other factor is finite. (Exercise 14 gives a proof of this direction that chooses nothing.)
+  *Statement 1.* If both factors are finite, so is the product. Conversely, both sets $G/H$ and $H/K$ are non-empty, since they contain $H$ and $K$; if $(G/H) \times (H/K)$ is finite, then fixing an element of one factor shows that the other factor is finite. ([[x.grp.cosets.index.14]] gives a proof of this direction that chooses nothing.)
 
   *Statement 2,* by induction on the length $n$. For $n = 0$ both sides are $1$: the left side is $[G_0 : G_0] = 1$ and the right side is the empty product. For $n = 1$ there is nothing to prove. For $n \ge 2$ apply the theorem to $G_n \le G_{n-1} \le G_0$, then the induction hypothesis to the tower $G_0 \ge \dots \ge G_{n-1}$ of length $n - 1$: $[G_0 : G_n] = [G_0 : G_{n-1}][G_{n-1} : G_n] = [G_0:G_1] \cdots [G_{n-2}:G_{n-1}] \cdot [G_{n-1} : G_n]$.
 
@@ -51,6 +51,7 @@ references:
 - grp.cosets.index
 - grp.cosets.transversal
 - grp.order.axiom-of-choice
+- x.grp.cosets.index.14
 annotations:
   uses_note:
   - '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.transversal]], [[grp.cosets.index]],

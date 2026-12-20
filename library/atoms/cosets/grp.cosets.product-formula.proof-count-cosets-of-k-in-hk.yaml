@@ -83,3 +83,11 @@ steps:
 - id: s5
   output: "For finite H and K, |HK| = [H : H ∩ K]·|K| = |H|·|K| / |H ∩ K|."
   after: [s4]
+lean:
+  declaration: Arche.Lessons.Cosets.SubgroupProducts.productCountByCosets
+  path: lean/Arche/Lessons/Cosets/SubgroupProducts.lean
+  scope: 'Part 2 only, for finite subgroups H and K of any group: |HK|·|H ∩ K| = |H|·|K| and the division
+    form, by the same route: HK is the preimage of the cosets hK (h ∈ H), which are in bijection with
+    the cosets of H ∩ K in H, each of size |K|; then Lagrange in H. The bijection of part 1 is constructed
+    for arbitrary subgroups as cosetsInProductByIntersection, a definition rather than a stated theorem,
+    so part 1 as a statement is not what this declaration certifies.'

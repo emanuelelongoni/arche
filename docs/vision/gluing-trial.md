@@ -71,7 +71,7 @@ The development was assembled by reading about sixty files and searching by keyw
 | with any relation recorded | 2 |
 | with a technique tagged on a proof or problem | 0 |
 | with proof steps recorded | 0 |
-| with a `lean` field | 0 |
+| with a `lean` field | 0 (2 proofs and 6 solutions linked in iteration 2) |
 
 - **The three views of the formula are not linked to each other.** The fibre proof is in `cosets`, the orbit view is an example in `techniques`, the double-coset statement is in `actions`. The formula itself has no outgoing relation.
 - **Problems say nothing about what they exercise.** The five set as work were chosen by reading all nineteen. None names the atom or capability it trains, whether its method is announced, or what kind of difficulty it carries.
@@ -258,7 +258,7 @@ Findings:
   - In 12, the elements of $H \cap A_4$ are found as the even permutations with $x^4 = 1$, by computation, where the prose argues from orders 1, 2 and 3.
   - The certificates of 19 compute by `decide` what the prose lists by hand.
 - **Contract feedback.** Item 10 asks nothing formal of problems, and R12 speaks only of proof atoms. A solution is mathematics the student is shown, so it should carry a certificate on the same terms as a proof. For an exploration such as 19, the certificate must also fix what an open-ended answer means: "no formula exists" was stated as the non-existence of any function of the seven numbers.
-- **The proof atoms are still unlinked.** `productCountByMultiplicationFibres` and `productCountByCosets` look like certificates of the two proofs the development shows, but they were not read against those proofs here, and no `lean` field was added to the proof atoms.
+- **The two proofs of the formula are now linked.** I read `productCountByMultiplicationFibres` and `productCountByCosets` against the two proofs the development shows, found that they follow the same routes, and added `lean` fields to both proof atoms. The fibre proof is certified as stated. The coset proof is certified for part 2 only: part 1's bijection exists in the file as the definition `cosetsInProductByIntersection` but not as a stated theorem, and its scope sentence says so.
 
 ### Judgement calls
 

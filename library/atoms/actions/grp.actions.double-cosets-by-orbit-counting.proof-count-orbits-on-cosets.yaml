@@ -11,7 +11,7 @@ body: |-
 
   *Which cosets are fixed.* By [[grp.cosets.coset-equality]], $hgK = gK$ holds exactly when $g^{-1}(hg) \in K$, that is $g^{-1} h g \in K$. This gives the second expression for $f(h)$. The condition depends only on the coset: for $k \in K$, $(gk)^{-1} h (gk) = k^{-1} (g^{-1} h g) k$, which lies in $K$ exactly when $g^{-1} h g$ does.
 
-  *Finite $G$.* Let $S_h = \lbrace g \in G : g^{-1} h g \in K \rbrace$. By the previous step $S_h$ is a union of left cosets of $K$, namely of the $f(h)$ cosets fixed by $h$. These cosets are disjoint and each has $|K|$ elements ([[grp.cosets.cosets-same-size]]), so $|S_h| = f(h)\,|K|$. Substituting $f(h) = |S_h| / |K|$ into part 1 gives
+  *Finite $G$.* Let $S_h = \lbrace g \in G : g^{-1} h g \in K \rbrace$. By the criterion for a fixed coset, $S_h$ is a union of left cosets of $K$, namely of the $f(h)$ cosets fixed by $h$. These cosets are disjoint and each has $|K|$ elements ([[grp.cosets.cosets-same-size]]), so $|S_h| = f(h)\,|K|$. Substituting $f(h) = |S_h| / |K|$ into part 1 gives
   $$|H \backslash G / K| = \frac{1}{|H|\,|K|} \sum_{h \in H} |S_h| ,$$
   and the sum counts the pairs $(h, g) \in H \times G$ with $g^{-1} h g \in K$. This is part 2. $\blacksquare$
 source:

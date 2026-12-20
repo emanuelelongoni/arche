@@ -1,7 +1,9 @@
 # Which lap are we on?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M023 · #186](https://github.com/emanuelelongoni/arche/issues/186)
-· [Study](../study/recursion.html) · [Cluster](../clusters/cat-recursion.json)
+· Study · [Cluster](../clusters/cat-recursion.json)
 · [Draft atoms](../atoms/cat-recursion/)
 · [Lean](../../lean/Arche/Lessons/Category/Recursion.lean)
 · [Public import](../../tests/recursion.lean)
@@ -11,25 +13,25 @@ This guide contains solutions.
 
 ## Five ways in
 
-* [Paint the platforms](../study/recursion.html). No earlier example
+* Paint the platforms. No earlier example
   is assumed. The first hint needs one transition, the second the
   same stop on a new visit. The spare gives a real success before the
   working lamp defeats the universal claim. We test one three-cycle.
   A theorem about all finite sets or all cycles remains separate.
-* [Make an adding machine](../study/recursion.html#sum).
+* Make an adding machine.
   Use ordinary ℕ with recursion and induction. The short route takes
   iteration as known and still gives both equations. The first hint
   freezes a coordinate. The second uses the set of functions as
   states. The solution uses ordinary addition only to compare outputs.
   A fixed update h sees just the previous state. No general scheme
   allowing the index as a second input to h is asserted.
-* [Try Smith’s numeral check](../study/recursion.html#numerals).
+* Try Smith’s numeral check.
   Use a terminal object, binary products and just the two equations
   on a given operation. Ask first which input moves, then where to
   insert the advance. The induction is on ordinary numbers outside
   the category. This exercise needs no existence proof, exponential
   or principle for detecting equality by points.
-* [Complete Smith’s sketch](../study/recursion.html#arrows).
+* Complete Smith’s sketch.
   Read the diagram as the triangle and square stated immediately
   below it. The first hint uses the sources of two transposes, the
   second the precomposition test. The answer uses both directions
@@ -37,7 +39,7 @@ This guide contains solutions.
   preceding calculation for add. This route assumes familiarity with
   [composition](../atoms/cat-products/cat.products.arrows.yaml) and
   [products](../atoms/cat-products/cat.products.binary.yaml).
-* [Change the stage](../study/recursion.html#stage).
+* Change the stage.
   The initial triple, lamp order, railway and iterator are supplied.
   The first hint only asks what to save. The second asks for the
   function at one tick. Recovering a classifier or a power object
@@ -151,11 +153,9 @@ can be obtained, with updates that depend on the argument, remains open.
 
 ## Reproduce
 
-From the checkout root, use the [study setup](../study/README.md)
-with Playwright and Chromium. The reading itself works offline.
+The reading itself works offline.
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/recursion.test.cjs
 python3 tools/source.py cat.recursion.dial.witness
 python3 tools/source.py S.p246-249.rules
 python3 tools/source.py S.p250-253.parameter

@@ -1,23 +1,25 @@
 # Can you hide a pulse?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M058 · #221](https://github.com/emanuelelongoni/arche/issues/221) under
 [#170](https://github.com/emanuelelongoni/arche/issues/170) ·
 [Cluster](../clusters/column-lift.json) · [Drafts](../atoms/column-lift/)
 
 ## Three ways in
 
-* [The pulse](../study/column-lift.html#pulse) starts with two needles.
+* The pulse starts with two needles.
   The guided route builds the pages. A reader familiar with filtered
   complexes can skip directly to the calculation. Keep the entries in
   their given positions. D raises the total degree by one and v already
   includes the sign. We start counting differentials at E₁. The vertical
   map that forms E₁ is itself nonzero.
-* [Two lamps](../study/column-lift.html#lamps) asks what an observer
+* Two lamps asks what an observer
   can learn from two reported pieces. Knowing a product group suffices
   to try the problem. Return to the last needle to see what the
-  actual inclusion adds. Reading [the switches](../study/carry.html)
+  actual inclusion adds. Reading the switches
   first makes this a return to a familiar pair.
-* [IX.9.9](../study/column-lift.html#deadline) asks when one can stop.
+* IX.9.9 asks when one can stop.
   Apply the given displacement in both directions. The solution gives
   the offending array even on direct entry. Return to the pulse for
   the full calculation. Both encounters use the same lift.
@@ -142,7 +144,6 @@ remain open.
 
 ## Reproduce
 
-Follow the [browser setup](../study/README.md#reproduce-the-checks).
 The source tool additionally accepts a private matching copy.
 
 ```sh
@@ -154,9 +155,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests/test_column_lift.py
-export NODE_PATH="$PWD/build/study/node_modules"
-node --test tests/column-lift.test.cjs
-ARCHE_EVIDENCE_READING=column-lift node --test tests/evidence-notes.test.cjs
 mkdir -p lean/.lake
 python3 tools/validate_atoms.py --lean-checks > lean/.lake/column-atoms.lean
 cd lean

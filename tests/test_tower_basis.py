@@ -1,4 +1,4 @@
-"""Trace Roman IV's field tower from the public study catalogue."""
+"""Trace Roman IV's field tower from the public drafts."""
 import json
 
 import yaml

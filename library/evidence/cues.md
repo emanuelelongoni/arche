@@ -1,7 +1,9 @@
 # Did the light change?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M022 · #185](https://github.com/emanuelelongoni/arche/issues/185)
-· [Study](../study/cues.html) · [Cluster](../clusters/cat-cues.json)
+· Study · [Cluster](../clusters/cat-cues.json)
 · [Draft atoms](../atoms/cat-cues/)
 · [Lean](../../lean/Arche/Lessons/Category/Cues.lean)
 · [Public import](../../tests/cues.lean)
@@ -15,17 +17,17 @@ Start at the buttons. The two wiring hints assume only the table and
 the meaning of a cue. One exchange changes the source and another
 changes the arrow with its source fixed. Ask for the lamp before asking
 for a bijection. The stronger requirement in the
-[printer](../study/cues.html#test) comes from an extra yes on an
+printer comes from an extra yes on an
 otherwise convincing printout. Both hints there ask for a single
 lookup. This part takes only the lamp names from the opening data and
 reintroduces them on entry.
 
-[Start with arrows](../study/cues.html#square) requires no encounter
+Start with arrows requires no encounter
 with buttons. The short route uses [pullbacks](../atoms/cat-pullback/cat.pullback.corner.yaml).
 The guided route supplies the test, the notation for composition,
 and the text equivalent of the diagram. Hint 1 uses the universal
 property on one request. Hint 2 needs both injection tests.
-The [programme](../study/cues.html#programme) gives its own stage and
+The programme gives its own stage and
 pair convention. The first hint requires only pairs. The second uses
 the square test and membership. For a cue with no entry the student
 must still return a value. The solution compares all three wirings
@@ -34,16 +36,16 @@ solution closed until requested. No attempt is graded. Notes last
 until reload. Without scripts, native disclosures still work but
 browser Find can expose a closed answer.
 
-* M021’s [ferry](../study/ferry.html#tour) constructs the set of
+* M021’s ferry constructs the set of
   matching pairs for two arbitrary functions. We ask when a **given**
   injection can be the left leg. The new proof uses the universal
   test itself. It has no group or equaliser prerequisite.
-* M048’s [quotient question](../study/set-quotients.html#comparison)
+* M048’s quotient question
   compares maps out of a source by translating outputs. Here the
   triangle translates inputs over a common target. Reuse
   [composition](../atoms/cat-quotients/cat.quotients.triangle.yaml),
   images and bijections. Neither projection theorem is required.
-* M059’s [survey](../study/sierpinski.html#file) uses an open singleton.
+* M059’s survey uses an open singleton.
   Its [test](../atoms/top-sierpinski/top.sierpinski.test.yaml) concerns
   continuity. Only the underlying two-valued writing rule is reused.
   Its Lean `readWrite` takes no topology. No topology prerequisite
@@ -133,13 +135,12 @@ independent review, are not recorded as done.
 
 ## Reproduce
 
-Open [the study page](../study/cues.html) directly. Run from the
+Open the study page directly. Run from the
 repository root with the Python test dependencies and Node with
 Playwright and Chromium available. To resolve a private copy append
 `--copy "$PDF"` to a source query. The public version needs no PDF.
 
 ```sh
-node --test tests/cues.test.cjs
 python3 tools/source.py cat.cues.same.proof
 python3 tools/source.py S.p236-239.power
 python3 tools/work.py coverage --edition S --passage S.p224-227 --unit S.p224-227

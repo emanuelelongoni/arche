@@ -1,13 +1,15 @@
 # Can you send a root round a corner?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M045/F.p147-150/cube/roots · #208 under #170 · Roman IV 2.0.0 · drafts
 
-[Start with the real field](../study/cube-routes.html#missing) ·
-[Try the permutation test](../study/cube-routes.html#moves) ·
-[Read the series](../study/cube-routes.html#series) ·
-[Exchange two roots](../study/cube-routes.html#exchange)
+Start with the real field ·
+Try the permutation test ·
+Read the series ·
+Exchange two roots
 
-This guide gives away the answers. The [study page](../study/cube-routes.html)
+This guide gives away the answers. The study page
 works from the checkout. Attempt a question before opening the two hints
 or its solution. You can follow a local reference, close the other tab
 and resume the same notes. They last only in this page. No attempt is
@@ -64,11 +66,11 @@ They make no assertion about what a particular reader knows.
    order three. The solution uses M043’s
    [cubic calculation](../atoms/root-choices/fld.choices.cube-test.yaml)
    for the minimum and odd-power injectivity. On that
-   [detour](../study/root-choices.html#cube) E is the real field.
+   detour E is the real field.
    Here it is K. Return to the still unaccounted-for roots.
 2. For `x.fld.cube.moves` take the three labels as data. The first
    hint needs only agreement on generators. The second uses
-   [M042’s tower law](../study/tower-basis.html#relay) and the finite
+   M042’s tower law and the finite
    Galois count. Compare the distinct tasks of bounding a group by
    permutations and realising every permutation. M043’s unique extension
    to a simple field alone does not grant the latter. The target E here
@@ -78,10 +80,10 @@ They make no assertion about what a particular reader knows.
 3. For `x.fld.cube.chain` take the two facts in the panel as given
    or derive them in the previous question. The first hint tests one
    ratio. The second quotes the degree–index equality. Compare
-   [M044’s pointwise fixer](../study/fixing.html#diamond) and close
+   M044’s pointwise fixer and close
    the detour to resume the series. Use `fld.fixing.generator`,
    `fld.fixing.recovery` and `fld.fixing.degree-index` with this E and M.
-   For practice with quotients see [the permutation chain](../study/factors.html#chain).
+   For practice with quotients see the permutation chain.
    Use `grp.permutations.symmetric-group` with labels 0,1,2 instead of
    1,2,3. We use `grp.cosets.normality-at-index-two`, the order formula
    of `grp.cosets.lagrange`, the cyclicity clause of
@@ -98,7 +100,6 @@ They make no assertion about what a particular reader knows.
 
 [Lean source](../../lean/Arche/Lessons/CubeRoutes.lean) ·
 [public import and step checks](../../tests/cube_routes.lean) ·
-[off-line tests](../../tests/cube-routes.test.cjs) ·
 [public provenance tests](../../tests/test_cube_routes.py)
 
 In `Arche.CubeRoutes`, K and E are genuine intermediate fields of ℂ over
@@ -168,12 +169,10 @@ Check the current claims and map before filing any successors.
 
 ## Reproduce
 
-Use the [study setup](../study/README.md) for Chromium and Playwright.
 The public checks below need no private copy. To check a private locator,
 add `--copy "$PDF"` to the first source lookup with the supplied edition.
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/cube-routes.test.cjs tests/evidence-notes.test.cjs
 python3 tools/source.py F.p147-150.cube
 python3 tools/source.py fld.cube.translations
 python3 tools/work.py coverage --edition F --passage F.p147-150 --unit F.p147-150

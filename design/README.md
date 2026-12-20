@@ -1,6 +1,6 @@
 # Archē design system (imported)
 
-A starting point for Archē's visual language, imported from the Algebra B study app (`apps/arche-app` there, where it was called Stoichea, "air + canopy": light, futuristic, in harmony with nature). It is not yet used by any page in this repo and it will be adapted. `library/study/` keeps its own styles for now.
+A starting point for Archē's visual language, imported from the Algebra B study app (`apps/arche-app` there, where it was called Stoichea, "air + canopy": light, futuristic, in harmony with nature). It is not yet used by any page in this repo and it will be adapted.
 
 ## What is here
 

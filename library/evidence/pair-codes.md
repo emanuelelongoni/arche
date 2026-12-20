@@ -1,6 +1,8 @@
 # Reading two lamps through one dial
 
-M017 · [Study the question](../study/pair-codes.html) · [Cluster](../clusters/cat-products.json) · [Certificate](../../lean/Arche/Lessons/Category/PairCodes.lean) · [Import tests](../../tests/pair_codes.lean)
+The HTML reading described in this note has been retired. It remains in git history.
+
+M017 · Study the question · [Cluster](../clusters/cat-products.json) · [Certificate](../../lean/Arche/Lessons/Category/PairCodes.lean) · [Import tests](../../tests/pair_codes.lean)
 
 ## What this route needs
 
@@ -82,19 +84,17 @@ recorded as done.
 | S.p136-139 | Backlink to the answer for q06 on 136 (118). | `arrow-products/components` is covered: Def. 60 and Thms 53–57 since #494 in [`cat-pairing`](../clusters/cat-pairing.json), Thm 58 and the remark on f × 1 since #495 in [`cat-terminal`](../clusters/cat-terminal.json). |
 | S.p140-142 | Backlink to Thm 56 on 139 (121). | `arrow-products/composition` Thms 56–58 are covered as in the row above. Both constructions of Thm 59 are covered since #498 in the cluster `cat.product-examples`. The closing remark on the tensor product is in [`cat.product-examples.box-product`](../atoms/cat-product-examples/cat.product-examples.box-product.yaml). |
 
-[Which wire goes where?](../study/product-swap.html) takes up
+Which wire goes where? takes up
 `M017/S.p132-135/swap/triangles` under [#272](https://github.com/emanuelelongoni/arche/issues/272).
 The [handoff](product-swap.md) named
 `M017/S.p132-135/terminal/both-orders` as the next place. It is covered since #495.
 
 ## Replay
 
-From the repository root use the [study preview setup](../study/README.md)
-and the [shared TauCeti pins](two-point-action.md). The root build imports the
+The root build imports the
 action and Yoneda examples alongside this module.
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/pair-codes.test.cjs
 python3 tools/source.py S.p132-135.q01
 python3 tools/source.py cat.products.readings.solution
 python3 tools/validate_atoms.py --report

@@ -1,7 +1,9 @@
 # Which trains meet the ferry?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M021 · #184](https://github.com/emanuelelongoni/arche/issues/184)
-· [Reading and practice](../study/ferry.html)
+· Reading and practice
 · [Cluster](../clusters/cat-pullback.json)
 · [Draft atoms](../atoms/cat-pullback/)
 · [Proofs](../../lean/Arche/Lessons/Category/Ferry.lean)
@@ -18,26 +20,26 @@ After changing the timetable, a different concern appears. Can a
 list of length zero be exactly what a universal property asks for?
 
 * Start with no history at the table. The first two hints use only
-  those three rows. At [the tour](../study/ferry.html#tour), the
+  those three rows. At the tour, the
   picks are functions. The text defines a function, gives the meaning
   of composition and introduces ordered pairs. The first tour hint
   supplies the [product and pair equality](../atoms/cat-pullback/cat.pullback.pair.yaml).
-  The second offers the [matching rows](../study/forks.html#maps)
+  The second offers the matching rows
   in a new tab. Returning to the original tab keeps the attempt.
-* [Begin with arrows](../study/ferry.html#corner) to skip the timetable.
+* Begin with arrows to skip the timetable.
   Read composition right to left. The short route assumes both universal
   tests. The guided one gives each test in full and offers the
-  [pairing experiment](../study/pair-codes.html). The first square hint
+  pairing experiment. The first square hint
   needs just the types. The second uses product uniqueness. The square
   is described both in words and by its four arrows and equation.
-* [Try groups](../study/ferry.html#groups) with the group laws, a
+* Try groups with the group laws, a
   subgroup test, componentwise operations and homomorphisms. Identity
   preservation drives the first hint. The second uses the product rule.
   The kernel step uses kernel closure and the restricted multiplication.
   These are quoted capabilities, with no power or image computation in
-  the argument. Open [the product question](../study/one-probe.html)
+  the argument. Open the product question
   separately. It concerns all pairs of homomorphisms. Here we retain
-  only compatible pairs. The optional contrast in [the return](../study/ferry.html#return)
+  only compatible pairs. The optional contrast in the return
   has a [separate solution](../atoms/cat-pullback/cat.pullback.contrast.solution.yaml)
   using identity preservation. The booking question, its hints and
   [its solution](../atoms/cat-pullback/cat.pullback.return.solution.yaml)
@@ -151,13 +153,12 @@ recorded as done.
 
 ## Reproduce
 
-Open [the study page](../study/ferry.html) directly. From the repository
+Open the study page directly. From the repository
 root with Python dependencies, Node, Playwright and its Chromium installed,
 run the following. For private resolution add `--copy "$PDF"` to a
 source query using the matching edition.
 
 ```sh
-node --test tests/ferry.test.cjs
 python3 tools/source.py cat.pullback.cancel.proof
 python3 tools/source.py S.p194-197.tickets
 python3 tools/source.py cat.pullback.square.proof
@@ -191,7 +192,6 @@ return to the same attempt. After refining the locators and wording,
 the three focused Python tests and all seven browser checks passed again.
 The only record without a non-empty prerequisite list is the timetable
 itself, which supplies the entire initial context.
-
 
 ## Response to the independent reading of `d320bb39`
 

@@ -1,12 +1,10 @@
 # Why does an orbit count once?
 
-M092 · [#264](https://github.com/emanuelelongoni/arche/issues/264) ·
-[Study instructions](../study/README.md) · [Browser journeys](../../tests/orbit-return.test.cjs)
+The HTML reading described in this note has been retired. It remains in git history.
+
+M092 · [#264](https://github.com/emanuelelongoni/arche/issues/264) 
 
 ## Try two starts
-
-Build with `python3 tools/orbit_reading.py` and open
-`build/study/orbit-return.html` in the same checkout.
 
 1. Choose the fixing table. Leave an idea about the two kinds of column.
    Ask for a hint and open A or B. You can finish here. For another route,
@@ -18,14 +16,8 @@ Build with `python3 tools/orbit_reading.py` and open
    Ask for A and C’s certificates together. Which one uses orbit–stabiliser?
    Practise on the sign line. Return to the comparison and then to your
    first argument. Try the field question without opening the matrix.
-3. Build with `python3 tools/orbit_reading.py --without-example` and open
-   `build/study/orbit-return-short.html`. The swap matrix and the links
-   to it are absent. The field problem supplies its own action. For a route
-   wholly independent of linear algebra use the [original grid](../study/orbit-counting.html).
 
-Both starts reproduce the same [finite theorem](../atoms/actions/grp.actions.orbit-counting.yaml).
-The [builder](../../tools/orbit_reading.py) inserts marked passages into
-[the reading](../study/orbit-return.template.html). It takes the original
+Both starts reproduce the same [finite theorem](../atoms/actions/grp.actions.orbit-counting.yaml). It takes the original
 proof lists, including their links and local assumptions, from the two
 registered pages. The dated checks below belong to those pages. The
 assembly shows no build verdict of its own.
@@ -73,7 +65,7 @@ No new theorem, proof, source batch or accepted atom is claimed.
 the two orbit pages. For the basis detour it reads the adjacent named
 steps “Tag and span” and “Split a relation” directly from the reviewed
 lesson. Missing or ambiguous steps stop assembly. The lesson retains
-its exact bytes at 3ff5bfaa and the [merge rehearsal](../../commission/rehearsal.md)
+its exact bytes at 3ff5bfaa and the merge rehearsal
 keeps its original fingerprints. #120, #167–169 and the outstanding M083
 work on basis independence and scalar extension remain separate.
 
@@ -92,18 +84,13 @@ work on basis independence and scalar extension remain separate.
 
 ## Reproduce the checks
 
-Use the [browser setup](../study/README.md) and [pinned Lake environment](two-point-action.md).
 Run the build jobs serially, including the project’s TauCeti imports.
 
 ```sh
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
-python3 tools/work.py rehearse
 python3 -m pytest -q tests
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/*.test.cjs
-LEAN_NUM_THREADS=2 python3 tools/validate_atoms.py --study orbit-counting
-LEAN_NUM_THREADS=2 python3 tools/validate_atoms.py --study orbit-trace
 (cd lean && LEAN_NUM_THREADS=2 lake env lean ../tests/basis_extension.lean)
 ```
 
@@ -123,10 +110,7 @@ the route from the projection without opening its proof.
 The matched reading of a1044ad4 found a further assumption on both
 ways into Proof C. The opening spoke as if the reader had already
 studied the averaging projection. The new question introduces P locally
-and leaves the comparison with the fixed vectors to the reader. The
-offline browser suite passed 93 tests, including eleven
-[return journeys](../../tests/orbit-return.test.cjs) at 320 pixels.
-These cover both direct entry and switching from the table before
+and leaves the comparison with the fixed vectors to the reader. These cover both direct entry and switching from the table before
 opening any proof. Independent re-reading of this change remains open.
 
 See the [count import](../../tests/orbit_counting.lean), [trace import](../../tests/orbit_trace.lean)

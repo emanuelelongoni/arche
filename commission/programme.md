@@ -1,9 +1,5 @@
 # What would still be unfinished if every opening issue closed?
 
-Try [the two teams’ maps](../library/study/gluing.html) and
-[the field tower](../library/study/finite-towers.html) before reading
-the report. It names steps of the solutions.
-
 Run from the root with Python 3, PyYAML and jsonschema. No PDF, network,
 Git history or running service is needed. This command never claims work.
 
@@ -98,7 +94,7 @@ duplicates. Findings pair each discrepancy with a unit, owner and next
 action. Compare physical positions as well as labels. A later edition
 requires alignment. The original denominators survive the comparison.
 
-## Rehearse a stop, a finish and a withdrawal
+## Rehearse a stop and a recovery
 
 All claims and verdicts below are fictional. Use the same entry point
 after an interruption. This exercise runs no Lean build.
@@ -106,31 +102,11 @@ after an interruption. This exercise runs no Lean build.
 ```sh
 recovery=tests/fixtures/work/recovery-simulation.jsonl
 python3 tools/work.py programme "$recovery" --sources F --summary --limit 2
-mini=tests/fixtures/work/gluing-verdicts-simulation.jsonl
-python3 tools/work.py programme --miniature "$mini" --summary | python3 -c \
-  'import json,sys; r=json.load(sys.stdin); print(r["miniature"], r["units"])'
-paused="$(mktemp)"
-sed '$d' "$mini" > "$paused"
-python3 tools/work.py programme --miniature "$paused" --summary | python3 -c \
-  'import json,sys; print(json.load(sys.stdin)["miniature"]["remaining"])'
 ```
 
 The [recovery rehearsal](README.md#resume-a-build-or-independent-reading)
 offers an independent reading at `locate/degree` and a rebuild at
 `field/together`. Check the stale verdicts and the hold on the cubic.
-The separate miniature reruns the [merge rehearsal](rehearsal.md).
-Its only inquiry asks where to test a rival map in the two constructions.
-It uses two simulated work keys, one for the two proofs and one for the
-assembled comparison. Each needs its own writer-briefed check and a
-different independent reader. The checks name the exact steps, assumptions,
-attempt, transfer, return and scope. The revision uses the
-[coverage digest](coverage/README.md) of gluing.html, reader.js,
-reader.css, the shared analogy technique and the three Lake and Lean pins.
-M098 checks the two contributing revisions separately.
-
-The closed miniature has one complete inquiry. Its verdicts never enter
-the real ledger. Removing the final event leaves the join review pending.
 Run `python3 -m pytest -q tests/test_programme.py` to also withdraw a
-specific proof witness, hide a prerequisite, remove an answer and solution,
-reuse a reviewer, change the target list and balance a missing page and
-heading with duplicates.
+specific proof witness, hide a prerequisite, remove an answer and solution
+and balance a missing page and heading with duplicates.

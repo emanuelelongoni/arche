@@ -1,6 +1,8 @@
 # What goes on the card?
 
-M020 · [Study the question](../study/evaluation.html) · [Cluster](../clusters/cat-exponentials.json) · [Source map](../sources/S.p164-167.cards.json) · [Certificate](../../lean/Arche/Lessons/Category/Evaluation.lean) · [Public import tests](../../tests/evaluation.lean)
+The HTML reading described in this note has been retired. It remains in git history.
+
+M020 · Study the question · [Cluster](../clusters/cat-exponentials.json) · [Source map](../sources/S.p164-167.cards.json) · [Certificate](../../lean/Arche/Lessons/Category/Evaluation.lean) · [Public import tests](../../tests/evaluation.lean)
 
 ## What changes between the two readings?
 
@@ -79,8 +81,8 @@ citation ledger. The group exponential map has a different type.
 No inherited object or pending group work changes here.
 
 For [#260](https://github.com/emanuelelongoni/arche/issues/260) use
-[the family question](../study/evaluation.html#family) from Set
-or [the point-first log](../study/evaluation.html#point-first)
+the family question from Set
+or the point-first log
 on returning from [#227](https://github.com/emanuelelongoni/arche/issues/227).
 In the log, (A,B,C) becomes (Z,X,Y). The chart used by K must have
 domain Z × X even when the record has domain X × Z. The reader takes
@@ -119,12 +121,9 @@ The slice `M020/S.p164-167/pos/monotone` is covered since #506 by
 
 ## Reproduce
 
-From the checkout root use the [study setup](../study/README.md)
-and [shared TauCeti environment](two-point-action.md).
 The project import includes the action and Yoneda checks.
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/evaluation.test.cjs
 python3 tools/source.py S.p164-167.cards
 python3 tools/source.py cat.exponentials.count.witness
 python3 tools/work.py coverage --edition S --passage S.p164-167 --unit S.p164-167

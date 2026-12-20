@@ -1,25 +1,27 @@
 # Can a switch remember two clicks?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M089 · [#251](https://github.com/emanuelelongoni/arche/issues/251) ·
-[Offline study](../study/carry.html) · [Drafts](../atoms/carry/) ·
+[Drafts](../atoms/carry/) ·
 [Blueprint](../clusters/carry.json) · [Lean](../../lean/Arche/Lessons/Carry.lean) ·
 [Public import](../../tests/carry.lean)
 
 ## What changes on a second reading?
 
-* Start at [the switches](../study/carry.html#switch) with addition of
+* Start at the switches with addition of
   residues, subgroups, kernels and isomorphisms. A reader who knows
   extensions can skip the vocabulary. The two hints separate finding
   the fibres from testing one sum. A series of length two need not
   exhibit the class. A lift which fails need not be the only lift.
-* Try [ten positions](../study/carry.html#ten) cold or after either
+* Try ten positions cold or after either
   machine. The change to C₅ makes the units of the error matter. The
   first hint asks for hidden units. The second asks how many copies of
   the adjustment enter. This question shares a method with the first.
   Seeing a worked comparison qualifies subsequent practice.
-* Start with [the general proof](../study/sections.html#argument) if
-  the change law is familiar. From [the lamp](../study/carry.html#change)
-  follow the same link, then [the inverse](../study/carry-change.html).
+* Start with the general proof if
+  the change law is familiar. From the lamp
+  follow the same link, then the inverse.
   Close each extra tab to recover the note. On the lamp, the
   quotient identity is 0 and the quotient law is addition. In the general proof multiplication in the quotient
   makes that identity 1. In both, c measures new minus old on the left.
@@ -89,7 +91,7 @@ that proof.
 
 ## Reproduce
 
-Use the [study setup](../study/README.md#reproduce-the-checks). Run
+Run
 large checks one at a time in the pinned workspace.
 
 ```sh
@@ -99,7 +101,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests/test_carry.py
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/carry.test.cjs
 mkdir -p build/dot_sage && DOT_SAGE="$PWD/build/dot_sage" timeout 60 sage -python library/evidence/replays/grp.carry.sage.py
 (cd lean && export LEAN_NUM_THREADS=2 && lake exe cache get && lake build Arche && lake env lean ../tests/carry.lean)
 python3 tools/validate_atoms.py --lean-checks > lean/.lake/carry-catalogue.lean

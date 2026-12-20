@@ -1,11 +1,13 @@
 # How far can a compass reach?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M054/A.p448-451/orders/real and M054/A.xVII.3.5/coordinates/eliminate · #217 under #170 · draft
 
-[Two orders](../study/straightedge.html#double) ·
-[Exercise VII.3.5](../study/straightedge.html#ink) ·
-[Build from a tower](../study/straightedge.html#build) ·
-[Test a degree](../study/straightedge.html#return)
+Two orders ·
+Exercise VII.3.5 ·
+Build from a tower ·
+Test a degree
 
 The reading works offline. This guide contains answers. The first
 question needs ordinary lengths and coordinates. Try it without algebra
@@ -40,21 +42,21 @@ criterion is never a prerequisite for the exercise.
 The archive, crosswalk and pending targets have no existing straightedge
 or quadratic-tower proof. The following cross-cluster uses matter.
 
-* [M042, the relay](../study/tower-basis.html#relay) supplies
+* M042, the relay supplies
   `fld.tower.degree` and `fld.tower.obstruction`. Its
   `fld.tower.quadratic` has rational base in ℂ. Here the step can be
   over any real subfield. A degree count in a finite field alone could
   never settle the drawing problem.
-* [M043, the real cubic](../study/root-choices.html#cube) supplies
+* M043, the real cubic supplies
   `fld.choices.cube-test`, `fld.choices.real-facts`, `fld.choices.binomial`
   and `fld.choices.powers`. The real root and polynomial agree literally.
   Only the minimal polynomial, uniqueness and degree enter the order.
   We need no embedding count or assumption of normality.
-  [M045](../study/cube-routes.html#missing) gives a different task on
+  M045 gives a different task on
   this same number. Its first radical step allows a cube root.
   `fld.cube.radical` is a comparison, never a prerequisite.
 * The quartic uses `ring.content.transfer` for the integer-to-rational
-  step. [M052](../study/reduction.html#three) proves a different
+  step. M052 proves a different
   sufficient test, `ring.reduction.test`. Here the polynomial is monic
   of positive degree four and 2 is an Eisenstein prime.
   A comparison of sufficient tests gives no conclusion about reduction at
@@ -100,7 +102,6 @@ the exercise parts and all answers. The following explains the joins.
 
 [Lean source](../../lean/Arche/Lessons/Straightedge.lean) ·
 [public imports and named steps](../../tests/straightedge.lean) ·
-[reader tests](../../tests/straightedge.test.cjs) ·
 [source tests](../../tests/test_straightedge.py)
 
 In `Arche.Straightedge`, `Marked` is the inductive closure of O and P
@@ -168,12 +169,10 @@ existing maps before opening or extending an issue under #217.
 
 ## Reproduce
 
-Use the [study setup](../study/README.md) for Chromium and Playwright.
 The original PDF is optional. Add `--copy "$PDF"` to a source lookup to
 resolve the private heading for this digest.
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/straightedge.test.cjs tests/evidence-notes.test.cjs
 python3 tools/source.py A.xVII.3.5
 python3 tools/source.py fld.draw.criterion
 python3 tools/work.py coverage --edition A --passage A.p448-451 --unit A.xVII.3.5

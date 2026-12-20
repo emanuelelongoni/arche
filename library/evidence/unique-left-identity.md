@@ -1,6 +1,8 @@
 # Can the identity change sides?
 
-M004 · #174 · [Open the exercise](../study/unique-left-identity.html) in a browser.
+The HTML reading described in this note has been retired. It remains in git history.
+
+M004 · #174 · Open the exercise in a browser.
 The first hint asks when uniqueness can be used. The second asks how to
 compare two products. Both point into the same independent solution.
 
@@ -50,9 +52,7 @@ arbitrary test element in `candidate` and to reassociation in `difference`.
 
 ## Replay
 
-From the repository root, use the [study preview setup](../study/README.md)
-for Node and Playwright. The two public source lookups need no private book.
-When a matching copy is available, append `--copy "$PDF"` to either lookup to
+The two public source lookups need no private book. When a matching copy is available, append `--copy "$PDF"` to either lookup to
 resolve both physical positions. No book, image or private path is distributed.
 
 ```sh
@@ -64,7 +64,6 @@ python3 tools/validate_atoms.py --report
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 -m pytest -q tests
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/unique-left-identity.test.cjs
 cd lean
 export LEAN_NUM_THREADS=2
 lake exe cache get

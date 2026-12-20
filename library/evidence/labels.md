@@ -1,25 +1,27 @@
 # Which subgroup did I mean?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M090.q01 and M090.q02 · [#252](https://github.com/emanuelelongoni/arche/issues/252)
-· [Reading](../study/labels.html#labels) · [Draft catalogue](../atoms/labels)
+· Reading · [Draft catalogue](../atoms/labels)
 · [Inventory](../clusters/labels.json) · **Answers below**
 
 ## Three ways in
 
-1. [Two labels](../study/labels.html#labels). Start with a faded mark.
+1. Two labels. Start with a faded mark.
    Ask for a rival first, then for a legal renaming. Open the vocabulary
    if needed. Bring elementary group arithmetic, cancellation and small
    finite sets. Compare the search with the [technique](../atoms/techniques/tech.search-the-small-groups-first.yaml)
    and the [table](../atoms/zoo/grp.zoo.v4.yaml) only after attempting.
    Stop when you can identify the extra evidence for the second failure.
-2. [How small?](../study/labels.html#minimum). This is a new demand on
+2. How small?. This is a new demand on
    the same example. Use the divisibility part of Lagrange. Exclude missing
    subgroup sizes as well as repeated ones. No classification or search
    result is assumed. The example repeats the first task, so recognition
    after the first solution provides no independent evidence of discovery.
-3. [The larger panel](../study/labels.html#extension). Enter with residue
+3. The larger panel. Enter with residue
    addition, injectivity, the homomorphism rule and composition. The optional
-   [lamp controller](../study/forget.html) distinguishes a set map from
+   lamp controller distinguishes a set map from
    an operation-preserving one. Returning to the square, the two proposed
    shortcuts already respect addition on the smaller panel. The new demand
    is extension along an injection, on every input. An old answer naming
@@ -92,7 +94,7 @@ here. Their Lagrange additions assess equivalence relations and the larger
 statement. Our proof quotes only the divisibility clause. Leave #168
 proof-route work, independent review and held work with their owners.
 
-[Two clicks](../study/carry.html#switch) (M089, introduced on the integration
+Two clicks (M089, introduced on the integration
 line at `f239d10b`) equips the same two tables with inclusion and projection
 maps. Compare [the machines](../atoms/carry/grp.carry.machines.yaml) after
 the first solution. Bring kernels and isomorphisms to that optional visit.
@@ -102,7 +104,6 @@ makes rediscovery on the other route a familiar encounter.
 
 ## Reproduction and limits
 
-Use the [study test setup](../study/README.md#reproduce-the-checks).
 Run the algebra and Lean commands one at a time.
 
 ```sh
@@ -110,7 +111,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests/test_labels.py
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/labels.test.cjs
 mkdir -p build/dot_sage && DOT_SAGE=build/dot_sage timeout 60 sage -python library/evidence/replays/labels.py
 (cd lean && export LEAN_NUM_THREADS=2 && lake exe cache get && lake build Arche.Lessons.Labels && lake env lean ../tests/labels.lean)
 ```

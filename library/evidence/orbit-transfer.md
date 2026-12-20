@@ -1,6 +1,8 @@
 # A change of words or a change of problem?
 
-Start at [Who else gets there?](../study/orbit-stabiliser.html).
+The HTML reading described in this note has been retired. It remains in git history.
+
+Start at Who else gets there?.
 The two alternatives below are original Archē practice for M010 (#262).
 Try either before reading the comparisons.
 
@@ -16,7 +18,7 @@ p(g) = g · x for the map to the orbit.
 
 You may use the group and action laws, the stabiliser subgroup and the left
 coset equality criterion. Open the two hints and solution at
-[the original question](../study/orbit-stabiliser.html). In that reading
+the original question. In that reading
 y is p(h). A preimage here asks for all g reaching y. The pairing and
 its representative check are unchanged. This translation just expands p.
 
@@ -81,25 +83,21 @@ No commutativity, finiteness or surjectivity is assumed.
 
 ## What a saved visit can tell you
 
-Both action formulations reuse the [M002 step map](../study/README.md#mathematical-scope)
-and [type check](../../tests/orbit_stabiliser.lean). The shared demand with
+The shared demand with
 Fibre is to recover every solution from one. The [fibre statement](../atoms/homomorphisms/grp.homs.fibres-of-homomorphism.yaml)
 records the comparison with the transporter. Fibre changes both the setting
 and the second demand. There is a second cancellation test in place of
 building the orbit pairing. Recognising a shared strategy after a reveal
 does not establish independence.
 
-[Browser replay](../../tests/orbit-transfer.test.cjs) uses the real private
-bookmark. A visit enters history only on an explicit save. The comparison
-orders saves by browser time and lists undated older bookmarks first.
-It recalculates from retained revisions. A missing save cannot rule out
+A visit enters history only on an explicit save. The comparison
+orders saves by browser time and lists undated older bookmarks first. It recalculates from retained revisions. A missing save cannot rule out
 prior exposure elsewhere. Edited prompts or inaccessible storage make
 the comparison unavailable. No arbitrary prose is graded. Hints, solutions,
 the optional lamp and a focussed coset detour are recorded separately
 from voluntary reports. The private download contains all three saved
 histories. The public download contains the chosen question only.
 
-Use the [study checks](../study/README.md#reproduce-the-checks). Readiness,
-unfamiliar arguments, independent review and owner acceptance remain open.
-This demonstration covers these three formulations only. Future comparisons
+Readiness,
+unfamiliar arguments, independent review and owner acceptance remain open. This demonstration covers these three formulations only. Future comparisons
 need their own demand, tool and solution checks before sharing history.

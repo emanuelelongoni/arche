@@ -79,16 +79,12 @@ def main():
         if name == "programme":
             sub.add_argument("--compare", type=Path, help="check an independent physical page and heading census")
             sub.add_argument("--summary", action="store_true", help="show totals and offers without the full ledger")
-            sub.add_argument("--miniature", type=Path, help="also replay an isolated gluing verdict simulation")
             sub.add_argument("--assume-openings-closed", action="store_true",
                              help="simulate closure of all opening issues")
             sub.add_argument("--require-complete", action="store_true",
                              help="exit 1 after reporting unfinished work")
         else:
             sub.add_argument("--all", action="store_true", help="include every state")
-    rehearsal = commands.add_parser("rehearse", help="combine two gluing lessons in a disposable copy")
-    rehearsal.add_argument("journal", type=Path, nargs="?",
-                           default=ROOT / "tests/fixtures/work/merge-simulation.jsonl")
     coverage = commands.add_parser("coverage", help="compare source maps and current work")
     coverage.add_argument("journal", type=Path, nargs="?")
     coverage.add_argument("--sources", default="", help="accessible edition codes, e.g. ABR")
@@ -102,10 +98,7 @@ def main():
     args = parser.parse_args()
     try:
         report = inventory()
-        if args.command == "rehearse":
-            from work_rehearsal import rehearse
-            report = rehearse(args.journal)
-        elif args.command == "coverage":
+        if args.command == "coverage":
             from work_coverage import coverage_report, selection
             units = selection(report, args)
             focus = argparse.Namespace(**vars(args), unit=list(units), all=True, limit=5)
@@ -114,10 +107,6 @@ def main():
             from work_programme import programme
             whole = argparse.Namespace(**dict(vars(args), unit=[], all=True))
             report = programme(report, replay(report["units"], whole), args)
-            if args.miniature:
-                from work_programme import miniature
-                whole.journal = args.miniature
-                report["miniature"] = miniature(whole, replay)
         elif args.command == "replay":
             report = replay(report["units"], args)
         elif args.command == "record":

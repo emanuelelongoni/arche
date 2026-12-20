@@ -1,8 +1,10 @@
 # Which prime sees the ten?
 
-[Start cold](../study/spectrum.html) · [Two readings](../study/spectrum.html#fifteen) ·
-[Change the ring](../study/spectrum.html#thickening) ·
-[Start with a clopen](../study/spectrum.html#reverse) ·
+The HTML reading described in this note has been retired. It remains in git history.
+
+Start cold · Two readings ·
+Change the ring ·
+Start with a clopen ·
 [Blueprint](../clusters/ring-spectrum.json) ·
 [Lean](../../lean/Arche/Lessons/Rings/Spectrum.lean) ·
 [Public import](../../tests/spectrum.lean)
@@ -91,9 +93,6 @@ are kernel-checked. There is no separate Sage replay or minimum claim.
 
 ## Reproduce
 
-From a clean checkout with the [study dependencies](../study/README.md)
-and the pinned Lake environment run the following.
-
 ```sh
 python3 tools/source.py R.p058-061.spectrum
 python3 tools/source.py ring.spec.naive.witness
@@ -103,7 +102,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/spectrum.test.cjs tests/ring-splitting.test.cjs tests/separation.test.cjs
 cd lean
 export LEAN_NUM_THREADS=2
 lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda

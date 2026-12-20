@@ -1,11 +1,13 @@
 # Which moves can we undo?
 
-M082 · [Study the ruler](../study/one-way.html) · [Earlier questions](conjugators.md)
+The HTML reading described in this note has been retired. It remains in git history.
+
+M082 · Study the ruler · [Earlier questions](conjugators.md)
 
 Start without a name for the set you want. Save a guess, try the inverse,
 then compare the three ways to get equality. A reader who knows the
-calculation can [start with the letters](../study/one-way.html#letters).
-To come back from [cosets](../study/one-way.html#sides), locate the missing
+calculation can start with the letters.
+To come back from cosets, locate the missing
 instruction and try giving the equality test without the word “conjugate”.
 The test is for one change throughout that exercise.
 
@@ -128,33 +130,20 @@ is already enough for the uniqueness step in G.
 
 ## Reproduce the reading
 
-Run from the root with Playwright and its Chromium installed as in the
-[study guide](../study/README.md). Open the printed HTML files from the
-same checkout.
-
 ```sh
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/conjugators.test.cjs
-before=$(python3 tools/study_revision.py --route one-way)
-python3 tools/study_revision.py --route one-way --since "${before%.html}.json"
 (cd lean && LEAN_NUM_THREADS=2 lake exe cache get)
-LEAN_NUM_THREADS=2 python3 tools/validate_atoms.py --study one-way
 (cd lean && LEAN_NUM_THREADS=2 lake env lean ../tests/conjugators.lean)
 ```
 
-The revision command follows both scoped detours. The tests change an
-exercise sentence in an isolated checkout and expect the comparison to
-reopen while retaining the unchanged unit proof. A substituted proof of
-the unit result fails the catalogue check for symmetric generators.
-The dated inspector runs the pinned project build and import test. The
-import checks the underlying map on units, the actual affine data, both
-coset tests, the failure at one specific point and the symmetric hypothesis.
-Removing symmetry must fail. It also checks direct dependencies of the
-imported proofs and the two TauCeti imports. Neither the dependency check
-nor a successful build evaluates the writing.
+The import test checks the underlying map on units, the actual affine data,
+both coset tests, the failure at one specific point and the symmetric
+hypothesis. Removing symmetry must fail. It also checks direct dependencies
+of the imported proofs and the two TauCeti imports. Neither the dependency
+check nor a successful build evaluates the writing.
 
 ### Author checks on the opening revision
 

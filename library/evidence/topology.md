@@ -1,6 +1,8 @@
 # Which pairs can you tell apart?
 
-M063 · [Start with the intact challenge](../study/topology.html) · [Cluster](../clusters/top-limits.json) · [Edition map](../sources/B.p079-082.squares.json)
+The HTML reading described in this note has been retired. It remains in git history.
+
+M063 · Start with the intact challenge · [Cluster](../clusters/top-limits.json) · [Edition map](../sources/B.p079-082.squares.json)
 
 ## Scope and entry
 
@@ -29,7 +31,7 @@ for the general proof.
   The solution invokes the pushout test on both lamp choices. At no point
   need a reader remember a specific trial to define a symbol.
 * [Composition](../atoms/cat-products/cat.products.arrows.yaml) supplies
-  the elementary convention. [Pair codes](../study/pair-codes.html) is
+  the elementary convention. Pair codes is
   an optional related route. Compare its two projection equations with
   the equations here, then return to the first prediction. Here a pair
   must also have equal images, and continuity is part of the task.
@@ -70,17 +72,16 @@ compositions individually. These checks cover no editorial judgement.
 
 ## Reproduce
 
-Open [the study page](../study/topology.html) offline. Use the keyboard to
+Open the study page offline. Use the keyboard to
 write a prediction, visit inverse images and return. Open each hint and
 comparison in turn. Try the gluing challenge before opening its solution.
 With scripts enabled, closed answers stay outside browser Find. Without
 scripts the native disclosures work but Find can open them. Notes are local
 to the open page. No study history or assessment is inferred.
 
-Use [the preview setup](../study/README.md) for Playwright. From the root run
+From the root run
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/topology.test.cjs
 python3 tools/source.py B.p079-082.pullback
 python3 tools/source.py top.limits.pushout.finest
 python3 tools/work.py coverage --edition B --passage B.p083-086

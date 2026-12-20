@@ -1,8 +1,10 @@
 # Which taps leave no echo?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M056 · #219](https://github.com/emanuelelongoni/arche/issues/219) under
 [#170](https://github.com/emanuelelongoni/arche/issues/170) ·
-[First dial](../study/cyclic-tor.html#echo) · [New dials](../study/cyclic-tor.html#swap) ·
+First dial · New dials ·
 [Blueprint](../clusters/cyclic-tor.json) · [Drafts](../atoms/cyclic-tor/).
 
 ## Ways in
@@ -15,7 +17,7 @@ Stop there or use a gcd to predict what changes with the counter.
 
 For the guided route bring integer divisibility, additive maps and
 residues. For the shorter route keep the handedness and the convention
-for degree 0. Read [middle homology](../study/balance.html) in a second
+for degree 0. Read middle homology in a second
 tab if needed. The swap also uses ordinary arithmetic of positive gcds,
 including coprimality after dividing by the gcd and Euclid's lemma.
 Both problems give the homology prescription. The second can be
@@ -133,7 +135,6 @@ been used. A source backlink does not close a block.
 
 ## Reproduce
 
-Use the [browser setup](../study/README.md#reproduce-the-checks).
 The source command optionally accepts a private copy via `--copy "$PDF"`.
 
 ```sh
@@ -143,7 +144,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests/test_cyclic_tor.py
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/cyclic-tor.test.cjs
 mkdir -p lean/.lake
 python3 tools/validate_atoms.py --lean-checks > lean/.lake/tor-atoms.lean
 cd lean

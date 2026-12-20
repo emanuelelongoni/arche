@@ -1,9 +1,11 @@
 # Can you clear both counters?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M050 · [#213](https://github.com/emanuelelongoni/arche/issues/213)
 under [#170](https://github.com/emanuelelongoni/arche/issues/170).
-Try [the counters](../study/balance.html) or
-[the transfer](../study/balance.html#transfer) before opening this guide.
+Try the counters or
+the transfer before opening this guide.
 Key `M050/A.p194-197/complex/counters` · [blueprint](../clusters/balance.json)
 · [sixteen draft atoms](../atoms/balance/).
 
@@ -16,7 +18,7 @@ Key `M050/A.p194-197/complex/counters` · [blueprint](../clusters/balance.json)
   comfortable with kernels can skip the reminder. Both entries keep
   the complex and exactness tests and the conditional quotient beside
   the attempt, even when the reminder is skipped.
-* In [M048](../study/set-quotients.html#gate), ask what a stamp must
+* In M048, ask what a stamp must
   tell you about the tickets in one pile. Close that tab to recover the
   open question. The [class law](../atoms/cat-quotients/cat.quotients.class-law.yaml)
   is optional. Here, beyond having a single label on a class, we want
@@ -32,7 +34,7 @@ Key `M050/A.p194-197/complex/counters` · [blueprint](../clusters/balance.json)
   and the [isomorphism test](../atoms/homomorphisms/grp.homs.isomorphic-groups.yaml).
   Step 5 returns to just one input. There is no need to identify
   other possible quotients to disprove this particular inclusion.
-* Enter [practice](../study/balance.html#transfer) on its own with
+* Enter practice on its own with
   signed integers. The first hint asks who picked the data. The next
   offers a candidate input. The solution checks the two inclusions
   independently and uses the vanishing criterion. The return states
@@ -145,8 +147,7 @@ new slice completes no whole passage.
 
 ## Reproduce
 
-Use the [study setup](../study/README.md#reproduce-the-checks) from
-the repository root. Start a fresh pinned environment with
+Start a fresh pinned environment with
 `lake exe cache get` in `lean` if needed.
 
 ```sh
@@ -159,7 +160,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests/test_balance.py
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/balance.test.cjs
 (cd lean && export LEAN_NUM_THREADS=2 && lake build && lake env lean ../tests/balance.lean && lake env lean ../tests/two_point_action.lean)
 ```
 

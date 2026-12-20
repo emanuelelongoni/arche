@@ -1,7 +1,9 @@
 # Can you match the marked lamps?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M085 · [#247](https://github.com/emanuelelongoni/arche/issues/247) ·
-[Study page](../study/pointed-action.html) · [Draft catalogue](../atoms/pointed-action) ·
+Study page · [Draft catalogue](../atoms/pointed-action) ·
 [Certificate](../../lean/Arche/Lessons/Actions/Pointed.lean) · **Answers below**
 
 ## Three ways in
@@ -10,15 +12,15 @@ M085 · [#247](https://github.com/emanuelelongoni/arche/issues/247) ·
   The two hints separate colour from number and invite you to hold one lamp
   still. Compare the rule against every command. The first stopping point
   is explaining why the matching need never be a move on the switchboard.
-* [Begin with a transitive source](../study/pointed-action.html#maps).
+* Begin with a transitive source.
   Use the group and action laws, left cosets, subgroups and inverse
   functions. The stabiliser subgroup property and left coset action are
   quoted. Use the guided pairing or choose *I know the coset bijection*.
   Both routes keep the mark visible. To revisit the undo test, open the
-  [pairing problem](../study/orbit-stabiliser.html) from the guided route.
+  pairing problem from the guided route.
   Close its tab and choose *Resume my test*. The first hint here needs
   equivariance alone. The second asks for the effect of undoing a command.
-* [Start with the three cosets](../study/pointed-action.html#cosets).
+* Start with the three cosets.
   Try the whole numbering problem before using either hint. The first
   recalls a starting point, the second tests one swap. The optional switch
   detour is about composing commands. It supplies no commutativity assumption.
@@ -95,15 +97,13 @@ consumer untouched. No edits to those branches or #120 and #168.
 
 ## Replay and relay
 
-Use the [browser setup](../study/README.md#reproduce-the-checks) and
-the [pinned Lake environment](two-point-action.md). Run build jobs serially.
+Run build jobs serially.
 
 ```sh
 python3 tools/validate.py
 python3 tools/validate_atoms.py --report
 python3 tools/gen_anchor_check.py --check
 python3 -m pytest -q tests
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/pointed-action.test.cjs
 (cd lean && export LEAN_NUM_THREADS=2 && lake exe cache get && lake build && lake env lean ../tests/pointed_action.lean && lake env lean ../tests/two_point_action.lean)
 ```
 

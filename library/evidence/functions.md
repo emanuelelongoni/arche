@@ -1,8 +1,9 @@
 # Can I send you just the rows?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M096 · #260](https://github.com/emanuelelongoni/arche/issues/260) ·
 [Cluster](../clusters/top-exponential.json) ·
-[Build the reading](../../tools/function_reading.py) ·
 [Lean](../../lean/Arche/Lessons/FunctionSpace.lean) ·
 [Public import tests](../../tests/functions.lean)
 
@@ -11,10 +12,7 @@ entrances share a question about recovering joint motion. Is knowing the
 readings at fixed positions enough? And if a row is itself a point in a
 space, which reader does the desired correspondence force on us?
 
-Run `python3 tools/function_reading.py` from the repository root.
-Open `build/study/functions.html` offline in the same checkout. Rebuild
-after changing a passage. Keep the tab open to retain your writing.
-No account, private edition or persistent storage is used. Without
+Keep the tab open to retain your writing. No account, private edition or persistent storage is used. Without
 scripts the answers open with Enter but browser Find may expose them.
 
 ## Which way in?
@@ -68,12 +66,10 @@ scripts the answers open with Enter but browser Find may expose them.
   `#proposal`. Compare other solutions by hand. No automatic judgement
   or independent transfer credit follows from seeing either problem.
 
-The [M002 reader](../study/README.md) supplies the page style and
-answer protection. The builder includes the actual
-[Set rehearsal and logbook](../study/evaluation.html) from #183 and
-[rectangle, two directions, sensor and translations](../study/family.html)
-from #227. The underlying problems and certificates retain their IDs.
-Local anchors give a way back even when scripts are off. These are
+The builder includes the actual
+Set rehearsal and logbook from #183 and
+rectangle, two directions, sensor and translations
+from #227. The underlying problems and certificates retain their IDs. Local anchors give a way back even when scripts are off. These are
 authored paths, without inferred readiness or cross-version persistence.
 
 ## Source correspondence
@@ -139,12 +135,10 @@ Their original teaching remains outside this comparison.
 
 ## Reproduce
 
-Follow the [study setup](../study/README.md) for Playwright. From
+From
 the root of the checkout run
 
 ```sh
-python3 tools/function_reading.py
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/functions.test.cjs tests/family.test.cjs tests/evaluation.test.cjs
 python3 tools/source.py top.exponential.identity.proof
 python3 tools/source.py top.exponential.natural.proof
 python3 tools/work.py coverage --edition B --unit B.p090-093

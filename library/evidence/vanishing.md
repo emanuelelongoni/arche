@@ -1,9 +1,11 @@
 # What can two dots remember?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M080 · [#242](https://github.com/emanuelelongoni/arche/issues/242) ·
-[First drawing](../study/vanishing.html#dots) ·
-[Both directions](../study/vanishing.html#both) ·
-[Change fields](../study/vanishing.html#field) ·
+First drawing ·
+Both directions ·
+Change fields ·
 [Draft blueprint](../clusters/vanishing.json)
 
 Start with polynomial arithmetic and evaluation. On the first visit
@@ -64,7 +66,7 @@ pending ledgers for a vanishing ideal, zero locus or Nullstellensatz
 did not yield an existing target. No legacy ID changes.
 
 * [M044](fixing.md), `1f06c57e`, offers
-  [changing the base to ℚ(i)](../study/fixing.html#base).
+  changing the base to ℚ(i).
   That is a different field and a different ambient extension.
   [M045](cube-routes.md), `67a405dc`, permutes the roots of a
   cubic over ℚ. The linked base problem and permutation statement
@@ -139,8 +141,7 @@ under the same key before commissioning it.
 
 ## Reproduction and limits
 
-Use the [browser setup](../study/README.md#reproduce-the-checks)
-and run from the project root. With a matching copy, add
+With a matching copy, add
 `--copy "$PDF"` to the corresponding source command.
 
 ```sh
@@ -151,8 +152,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests/test_vanishing.py tests/test_fixing.py tests/test_cube_routes.py tests/test_reduction.py
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/vanishing.test.cjs
-ARCHE_EVIDENCE_READING=vanishing NODE_PATH="$PWD/build/study/node_modules" node --test tests/evidence-notes.test.cjs
 mkdir -p build
 python3 tools/validate_atoms.py --lean-checks > build/vanishing-atoms.lean
 cd lean

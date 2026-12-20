@@ -1,49 +1,10 @@
 # What can two readings tell you?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M091 · [#263](https://github.com/emanuelelongoni/arche/issues/263) ·
-[Study instructions](../study/README.md) · [Browser journeys](../../tests/product-return.test.cjs) ·
 [New argument](../../lean/Arche/Lessons/Products/LatticeProbe.lean) ·
 [Public import tests](../../tests/lattice_probe.lean)
-
-## Reproduce the reading
-
-Run `python3 tools/product_reading.py` from the root and open
-`build/study/product-return.html` locally. Keep it in the checkout for the
-source links. The builder reads the [public template](../study/product-return.template.html)
-and marked passages of the three named lessons below. The two lamp diagrams,
-tables, inputs, help and solutions are the same ones used on those pages.
-Only the proposal's link to its prerequisite changes to a jump inside the
-assembled reading. A missing or ambiguous passage stops the build.
-
-* Starting with sets, try “right only” and the changed wire. The diagram asks
-  for a whole script. Shrink the source to one cue. Does the smaller question
-  still test what you need? Decide first. Try the desk at (1, 0) and (0, 0).
-  Compare the two proposed repairs, try the new readings and return to the
-  wiring. A reader who knows composition can skip the notation lesson.
-* Starting with groups, keep all three instructions in exercise 11. Write
-  an open question and an attempted proof. The return link does not name a
-  subgroup. Visit the desk, test a proposal and try the mixed projections.
-  Go back to your source rule, then to the exercise. What did your reasoning
-  use to distinguish two answers? Which source does the task require?
-* Try `ℤ × ℤ`. This was a valid unrecognised answer in M005. Follow its proof
-  to the integer test and back, then change it to `ℤ × C₂`. The latter
-  spelling is ungraded and keeps no verdict from the earlier proposal.
-  A match only identifies a named rule. No prose is graded.
-
-The open question and the attempted answers are separate text fields.
-Navigation keeps the same controls alive and restores the last writing
-place in each passage. A folded proposal stays folded. Exercise help closes
-on departure. The group proof can also be opened directly with `#probe`,
-without a claim that the reader visited the desk. A return to a previously
-seen example supplies no independent transfer evidence. The mixed readings
-are a different problem which may also be attempted with help.
-
-The page accepts no saved state. It writes no browser storage, study reports
-or scores. Local proof links open separately or download, keeping attempts in place. Reloading loses the writing. It does not import M007
-orbit bookmarks. Use the in-page return links. With scripts disabled, use
-the ordinary section links and open disclosures deliberately. Browser Find
-can then reveal their contents. Public builds take only checkout files as
-inputs. Private revision history and recovery across sessions remain open.
 
 ## What each passage assumes and proves
 
@@ -53,9 +14,9 @@ questions. The mathematical steps keep the hypotheses in the cited proofs.
 
 | Passage | Local use | Evidence |
 | --- | --- | --- |
-| [M017, dial and pairing](../study/pair-codes.html) | The first hint selects rows. The next copies a column. The guided passage introduces a function, composition and equality on inputs. The short passage assumes them. Neither needs groups. For any set S, existence reads the table and uniqueness uses the reverse lookup. | [PairCodes guide](pair-codes.md) maps the cue, rewiring, switches and dial to `rightOnly`, `table`, `rewired`, `switches`, `dial`. The two columns have type Bool. Set 0 for off and 1 for on. |
-| [M005, point request](../study/product-test.html) | The source is now a singleton. A global element is an arrow out of the terminal object. Into it there is exactly one arrow. The [singleton proof](../atoms/cat-products/cat.products.singleton-test.proof.yaml) needs constant functions and equality on every input. For groups use homomorphisms, preservation of identity in hint 1 and addition modulo two in hint 2. | `Arche.PairCodes.singletonTerminal`, then `Arche.OneProbe.singletonTest`, `terminal`, `point` and `pointTest`. [The witness](../atoms/products/grp.products.terminal-probe.witness.yaml) uses `missedRow` for identity and zero from C₂ and parity and zero from ℤ. One missing pair defeats existence. |
-| [M084, two repairs](../study/one-probe.html) | Read X, Y, p₁, p₂ as G, H, q₁, q₂. A code is an element of P. Keep every pair of requests and both equations. The [categorical rule](../atoms/cat-products/cat.products.binary.yaml) is the definition. For ℤ the first hint uses integer powers, the second compares lifts at 1 and the third uses uniqueness over a product. No commutativity is assumed. | [OneProbe guide](one-probe.md) maps evaluation, entries, multiplication of the inverse and arbitrary lifts to `evaluation`, `entries`, `inverseMap`, `allSources`, `oneSourceIff`. The guided pairing of homomorphisms uses `pairHomUnique`. |
+| M017, dial and pairing | The first hint selects rows. The next copies a column. The guided passage introduces a function, composition and equality on inputs. The short passage assumes them. Neither needs groups. For any set S, existence reads the table and uniqueness uses the reverse lookup. | [PairCodes guide](pair-codes.md) maps the cue, rewiring, switches and dial to `rightOnly`, `table`, `rewired`, `switches`, `dial`. The two columns have type Bool. Set 0 for off and 1 for on. |
+| M005, point request | The source is now a singleton. A global element is an arrow out of the terminal object. Into it there is exactly one arrow. The [singleton proof](../atoms/cat-products/cat.products.singleton-test.proof.yaml) needs constant functions and equality on every input. For groups use homomorphisms, preservation of identity in hint 1 and addition modulo two in hint 2. | `Arche.PairCodes.singletonTerminal`, then `Arche.OneProbe.singletonTest`, `terminal`, `point` and `pointTest`. [The witness](../atoms/products/grp.products.terminal-probe.witness.yaml) uses `missedRow` for identity and zero from C₂ and parity and zero from ℤ. One missing pair defeats existence. |
+| M084, two repairs | Read X, Y, p₁, p₂ as G, H, q₁, q₂. A code is an element of P. Keep every pair of requests and both equations. The [categorical rule](../atoms/cat-products/cat.products.binary.yaml) is the definition. For ℤ the first hint uses integer powers, the second compares lifts at 1 and the third uses uniqueness over a product. No commutativity is assumed. | [OneProbe guide](one-probe.md) maps evaluation, entries, multiplication of the inverse and arbitrary lifts to `evaluation`, `entries`, `inverseMap`, `allSources`, `oneSourceIff`. The guided pairing of homomorphisms uses `pairHomUnique`. |
 | [Practice](../atoms/products/x.grp.products.mixed-readings.solution.yaml) | Use the direct-product law in hint 1 and left division in hint 2. Only commuting the middle factors needs the abelian assumption on A. The conclusion needs the entry criterion backwards and the integer test. | `mix` and `mixedReadings` in OneProbe. The source group is arbitrary. |
 | [Exercise 11](../atoms/products/x.grp.products.direct-product.11.yaml) | Hint 1 asks for two lifts of one request. Hint 2 needs the kernel subgroup and identity preservation. Hint 3 uses integer power maps. The [solution](../atoms/products/x.grp.products.direct-product.11.solution.yaml) uses the trivial-kernel criterion, uniqueness on the subgroup and existence at ℤ. | [DirectProduct](../../lean/Arche/Lessons/Products/DirectProduct.lean), `directExerciseProductMapByKernelAndIntegers`, from `first`, `second`, `same`, `trivialKernel` to the lifted generator. The [comparison](../atoms/products/grp.products.cyclic-probe.comparison.yaml) keeps the inverse construction out of this task. |
 
@@ -69,7 +30,7 @@ its constraints and the two proofs are unchanged.
 
 For the next independent reading, compare direct `#groups` entry with arrival
 after studying the integer test. Also try *Start with groups* from the menu
-and the [standalone exercise](../study/one-probe.html#exercise-11). Each reader
+and the standalone exercise. Each reader
 now gets the same local orientation. Try the entire challenge before using
 the reminders. Record each reminder separately as help. Seeing the integer
 argument earlier may already have supplied the idea for surjectivity.
@@ -144,12 +105,10 @@ to #120, #167, #168 or #169 is implied.
 
 ## Replay and review boundary
 
-Use the [study setup](../study/README.md) for Playwright. Keep the existing
+Keep the existing
 pinned Lake environment with TauCeti and run the heavy checks serially.
 
 ```sh
-python3 tools/product_reading.py
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/*.test.cjs
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report

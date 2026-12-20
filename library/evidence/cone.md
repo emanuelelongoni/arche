@@ -1,22 +1,24 @@
 # Which mark is missing?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M057 · [#220](https://github.com/emanuelelongoni/arche/issues/220) ·
-[Read offline](../study/cone.html) · [Drafts](../atoms/cone/) ·
+[Drafts](../atoms/cone/) ·
 [Blueprint](../clusters/cone.json) · [Provenance](../sources/A.p626-629.cone.json)
 
 ## Scope and entry
 
-Open [the square](../study/cone.html#fold) with integer arithmetic,
+Open the square with integer arithmetic,
 kernels and residue classes. The class reminder is optional. Its
-[detour](../study/balance.html) uses the roles of the incoming and
+detour uses the roles of the incoming and
 outgoing maps. Here degrees increase. Choose a sign before reading
 the solution. The two hints concern the two paths and then the choice
 of coordinate. The extra practice on inverses is independent.
 
-At [the inverse tests](../study/cone.html#undo) start with ℤ-linear maps
+At the inverse tests start with ℤ-linear maps
 and additive quotients. The definitions and both rows are local. The
 first hint concerns corrections, the second suggests inputs. An optional
-[resolution](../study/cyclic-tor.html#echo) uses different indexing.
+resolution uses different indexing.
 The last disclosure combines both solutions. No previous attempt is
 assumed. Neither task is a verbatim exercise. In particular A.xIX.4.1
 still requires the unrestricted proof. There is no automated grading.
@@ -146,7 +148,6 @@ used. No whole passage or numbered exercise is discharged.
 
 ## Reproduce the checks
 
-Use the [browser setup](../study/README.md#reproduce-the-checks).
 For a private byte comparison append `--copy "$PDF"` to the source
 command. The public route is self-contained.
 
@@ -157,9 +158,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests/test_cone.py
-export NODE_PATH="$PWD/build/study/node_modules"
-node --test tests/cone.test.cjs
-ARCHE_EVIDENCE_READING=cone node --test tests/evidence-notes.test.cjs
 mkdir -p lean/.lake
 python3 tools/validate_atoms.py --lean-checks > lean/.lake/cone-atoms.lean
 cd lean

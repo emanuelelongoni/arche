@@ -1,33 +1,35 @@
 # Where should the hook stop? · M032 · #195
 
-[Try the question](../study/rail.html) before reading on. This guide
+The HTML reading described in this note has been retired. It remains in git history.
+
+Try the question before reading on. This guide
 contains answers. The [47 records](../atoms/rail/) are drafts.
 
 ## Five ways in
 
-1. [Hook](../study/rail.html#rail). Begin with the coordinate formula
+1. Hook. Begin with the coordinate formula
    for squared length and the order of the reals. Completing a square
    produces the penalty before there is any mention of a projection.
    The picture and the residual reading sit inside the solution.
-2. [Any line](../study/rail.html#line). Bring the vector space laws.
+2. Any line. Bring the vector space laws.
    Skip the reminder if the bracket is familiar. Either route fixes its
    linear slot. The two disclosures separate finding the point from
    proving it wins. Stop at the first to try the other half. The
    ordinary two-vector Pythagorean theorem is quoted only at the sum
    of the two legs. The argument works in arbitrary ambient dimension.
-3. [Complex pair](../study/rail.html#phase). The first hint locates a
+3. Complex pair. The first hint locates a
    conjugation. The second gives away the test. The answer applies
    the line result. The [M031 direction](../atoms/quarter-turn/lin.turn.families.yaml)
    occurs at λ = i and first entry 1. Its eigenvector equation plays
    no part here. The question is whether changing the numerator alone
    preserves a reading with a fixed convention.
-4. [Exercise 6.14](../study/rail.html#adjoint). Start with a given
+4. Exercise 6.14. Start with a given
    projection operator. The two hypotheses on its values say exactly
    where to test a residual. One hint identifies the subspace members,
    the next suggests a common middle term. The extra question then
    projects the output a second time. Open the last disclosure
    for a separate application to the line formula.
-5. [Meter](../study/rail.html#meter). Use the same target and rail as
+5. Meter. Use the same target and rail as
    in the first problem, both restated. Check the form before using
    the failure. The lost division and vanished penalty diagnose two
    uses of definiteness. Restore distance in a separate disclosure
@@ -148,7 +150,6 @@ also opens directly from the checkout. The optional argument
 `--copy "$PDF"` checks a supplied local edition with a source query.
 
 ```sh
-node --test tests/rail.test.cjs
 python3 tools/source.py L.x6.14
 python3 tools/source.py lin.rail.closest.proof
 python3 tools/source.py lin.rail.unique.witness

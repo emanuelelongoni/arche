@@ -1,6 +1,8 @@
 # Which promises can you keep?
 
-[Whole challenge](../study/filter-net.html#challenge) · [Page map](../sources/B.x3.5.json) · [Blueprint](../clusters/top-nets.json) · [Lean](../../lean/Arche/Lessons/FilterNet.lean) · [Public import](../../tests/filter_net.lean)
+The HTML reading described in this note has been retired. It remains in git history.
+
+Whole challenge · [Page map](../sources/B.x3.5.json) · [Blueprint](../clusters/top-nets.json) · [Lean](../../lean/Arche/Lessons/FilterNet.lean) · [Public import](../../tests/filter_net.lean)
 
 Opening demand `M062/B.x3.5/net/marked-pairs` for [#225](https://github.com/emanuelelongoni/arche/issues/225).
 The remaining M062 demands extend to B.x3.14.
@@ -23,16 +25,16 @@ topology. Its test uses every open set containing the given point.
   serve both stages. The second asks how many marks one tail tests.
   For c, switch from finding one point to varying every point of
   a single fixed member. For d, retain the direction of each inclusion.
-* Try [the switch](../study/filter-net.html#switch) without opening
+* Try the switch without opening
   the construction. Hold the set fixed and then change the family.
   One mistake erases points. Another leaves no point to mark.
-* Try [the archive](../study/filter-net.html#archive) without the switch.
+* Try the archive without the switch.
   Use the countability of a sequence’s range. The diagonal is repeated
-  in this solution. Compare [M066](../study/countable-base.html#signals)
+  in this solution. Compare M066
   where one signal is a point to be approximated. Here the demand concerns
   every subset of the set of whole signals. No conclusion about sequential
   closure follows from this example.
-* In [M076](../study/cofinal-stages.html) look for the reach test on a
+* In M076 look for the reach test on a
   subset of stages. In a the new map may repeat a stage. The
   [directed poset convention](../atoms/cat-cofinal/cat.cofinal.order.yaml)
   there requires antisymmetry. No extension theorem or category theory
@@ -104,11 +106,9 @@ is used.
 
 ## Reproduce
 
-Follow the [study setup](../study/README.md) from the repository root.
 Use the pinned dependencies or an existing matching cache.
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/filter-net.test.cjs tests/countable-base.test.cjs tests/cofinal-stages.test.cjs
 python3 tools/source.py B.x3.5
 python3 tools/source.py top.net.outward.proof
 python3 tools/work.py coverage --edition B --passage B.p071-074 --unit B.x3.5 --part c

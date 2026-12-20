@@ -1,27 +1,29 @@
 # Can two switches give you a dial?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M071 · #234](https://github.com/emanuelelongoni/arche/issues/234)
 covers `M071/M071.q01/separator/dyadic`. This guide contains answers.
-[Read offline](../study/dyadic.html) · [Cluster](../clusters/top-dyadic.json)
+[Cluster](../clusters/top-dyadic.json)
 · [Draft atoms](../atoms/top-dyadic/) · [Certificate](../../lean/Arche/Lessons/Dyadic.lean)
 · [Import test](../../tests/dyadic.lean)
 
 ## Three starts
 
-* [The dial](../study/dyadic.html#dial) starts from sets, induction and
+* The dial starts from sets, induction and
   real inequalities. Choose the open-set reminder or skip it. The
   first hint asks for one region of safety, the second offers a way
   to read a value. Stop after filling the first gap and check which
   set must be closed to repeat the operation. The solution uses choice,
   the real floor, unbounded powers of two, order completeness and the
   open ray criterion. These supplied results are identified below.
-* [The real line](../study/dyadic.html#line) gives a family directly.
+* The real line gives a family directly.
   Its full task includes every input, the endpoints and attainment at
   zero. It can be done without constructing opens by normality.
   The first hint suggests a closed container, the second a gap in
   the readings. Compare with the dial and ask what a minimum would
   have required.
-* [The reversal](../study/dyadic.html#reverse) keeps the two endpoint
+* The reversal keeps the two endpoint
   conditions on the family. Try the challenge before the second hint,
   which suggests the witness. Find a point that gets a wrong value
   even though every pair of marks passes the proposed test. Return
@@ -40,7 +42,7 @@ although browser Find may then reveal an answer.
 
 The [seven commissioned inquiries](../../commission/inquiries.csv)
 at lines 43–49 own this work. The original source for each draft is the
-inclusive line interval of the public [HTML](../study/dyadic.html).
+inclusive line interval of the public HTML.
 The opening, example and counterexample occupy lines 47–150,
 151–202 and 203–243 respectively. The assignment adds a construction
 to the surrounding topology. It takes no credit for a printed theorem
@@ -56,7 +58,7 @@ for metrisation is a separate demand.
   Use only `Protect F → Shrink F` for closed F. The names
   `container` and `recover` in [Separation](../../lean/Arche/Lessons/Separation.lean)
   give precisely the argument with the closed container X ∖ W.
-  Revisit [the problem](../study/separation.html#shrink) for the other
+  Revisit the problem for the other
   direction. The singleton reductions there have no role here.
 * Bradley, Bryson and Terilla, *Topology*, supplied copy beginning at
   the preface, §3.1 first paragraph, printed and PDF page 55 at y = 514.7
@@ -66,7 +68,7 @@ for metrisation is a separate demand.
   Use the closure clause of `top.family.compact`, the complement rule
   `top.sep.closed-set` and the open-set convention `top.limits.continuity`.
 * [M069](baire.md) uses [chosen responses](../atoms/top-baire/top.baire.build.proof.yaml)
-  to build nested balls. Compare that [question](../study/baire.html#book)
+  to build nested balls. Compare that question
   with the insertion here. In both, fix a legal response before recursion
   using [M068’s indexed choice](../atoms/top-tube/top.tube.choice.yaml).
   The inputs here are neighbours of a gap. There is no metric on X
@@ -76,7 +78,7 @@ for metrisation is a separate demand.
 * For [order bounds](../atoms/order/grp.order.supremum.yaml) take only
   the defining inequalities from the archived order lesson
   `04-poset.md` lines 173–181. No group theorem is needed.
-  [M027’s porter](../study/polarity.html#keys) uses the different
+  M027’s porter uses the different
   [return rule](../atoms/cat-polarity/cat.polarity.building.yaml).
   The comparison asks where an actual open complement is needed.
   In the high test each complement of a closure must be open.
@@ -122,8 +124,7 @@ the current assignment ledger and live claims before taking it.
 
 ## Reproduction and limits
 
-From the repository root with the [browser setup](../study/README.md#reproduce-the-checks)
-available, run the checks serially. The source command can optionally
+The source command can optionally
 take `--copy "$PDF"` to check the supplied edition.
 
 ```sh
@@ -132,7 +133,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests/test_dyadic.py tests/test_separation.py tests/test_baire.py
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/dyadic.test.cjs
 mkdir -p build
 python3 tools/validate_atoms.py --lean-checks > build/dyadic-atoms.lean
 cd lean

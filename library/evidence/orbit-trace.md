@@ -1,45 +1,30 @@
 # What survives the average?
 
-**M083 · #245 · Spoilers.** Try [four counters](../study/orbit-trace.html)
-first. From the [grid](../study/orbit-counting.html) the optional trace link
+The HTML reading described in this note has been retired. It remains in git history.
+
+**M083 · #245 · Spoilers.** Try four counters
+first. From the grid the optional trace link
 opens a new tab. Closing it returns to the original attempt. Either page
 works offline without the other. The basis detour opens at the direct sum.
 Notes live only in the open page. No readiness assessment or credit is implied.
 
 ## Replay from the repository root
 
-Use the [pinned Lake environment](two-point-action.md) and
-[local browser setup](../study/README.md).
-
 ```sh
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/orbit-counting.test.cjs tests/orbit-trace.test.cjs
 mkdir -p build/dot_sage
 DOT_SAGE=build/dot_sage timeout 90 sage -python library/evidence/replays/grp.actions.orbit-trace.sage.py
-LEAN_NUM_THREADS=2 python3 tools/validate_atoms.py --study orbit-trace
 ```
 
-The last command checks the two registered proof lists, builds the project
-including TauCeti's action and Yoneda imports, and runs
-[the import test](../../tests/orbit_trace.lean) against `Arche`. Open the
-dated HTML path printed on success. Its digest covers the registered
-proofs and their direct inputs, the page and reader assets, the Lean
-sources and pins and the import test. Follow links into the same checkout.
-The date says nothing about a later revision, unregistered links or an
-independent judgement. Rerun after changing these inputs.
-
-[Candidate-page regressions](../../tests/test_orbit_trace.py) exchange
-the proof and drop each local assumption. Lean checks the imported
+Lean checks the imported
 types, named dependencies, equality of the [witness](routes/orbit-trace.json)
 and the two displayed proof maps via the catalogue validator, and an
 axiom allowlist of propext, Classical.choice and Quot.sound. It rejects
-an equal-typed replacement and the missing nonzero order hypothesis.
-The rank check also traverses local OrbitTrace dependencies looking for
-the elementary counts, the diagonal shortcut and the named Mathlib counts.
-This is a guard against accidental reuse. It cannot certify the meaning
+an equal-typed replacement and the missing nonzero order hypothesis. The rank check also traverses local OrbitTrace dependencies looking for
+the elementary counts, the diagonal shortcut and the named Mathlib counts. This is a guard against accidental reuse. It cannot certify the meaning
 of every step or exclude every possible disguised proof.
 
 ## What to read in Lean

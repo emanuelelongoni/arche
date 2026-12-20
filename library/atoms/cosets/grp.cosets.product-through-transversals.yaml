@@ -34,3 +34,10 @@ relations:
   target: grp.cosets.transversal-product
   reason: There the subgroups form a tower K <= H <= G and transversals compose; here H and K are unrelated
     and the transversal is of their intersection.
+lean:
+  declaration: Arche.Lessons.Cosets.ProductThroughTransversals.productThroughTransversals
+  path: lean/Arche/Lessons/Cosets/ProductThroughTransversals.lean
+  scope: 'Arbitrary subgroups H and K. Transversals are given as Mathlib''s Subgroup.IsComplement, which
+    is unique factorisation h = tx (left) and k = xs (right), condition (ii) of the transversal definition.
+    Both bijections, and for finite H and K the count with |T| = [H : H n K]. leftTransversalWitness checks
+    the S_3 failure of a left transversal in part 2.'

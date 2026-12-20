@@ -7,10 +7,10 @@ body: |-
 
   1. *The bijection.* Choose, for each $y \in f(X)$, a bijection $\beta_y : f^{-1}(y) \to F$. Then
   $$\Phi : X \to f(X) \times F, \qquad \Phi(x) = \bigl(f(x),\ \beta_{f(x)}(x)\bigr),$$
-  is a bijection. It depends on the choice of the $\beta_y$, and nothing in $f$ singles out one choice. When there are infinitely many fibres, making all the choices at once uses the axiom of choice.
+  is a bijection. In general it depends on the choice of the $\beta_y$, and nothing in $f$ singles out one choice; only when $F$ has at most one element is there no choice to make. When there are infinitely many fibres, making all the choices at once uses the axiom of choice.
   2. *The count.* If $X$ is finite and every non-empty fibre has exactly $m$ elements, then
-  $$|X| = m \cdot |f(X)| .$$
-  So $f(X)$ has $|X| / m$ elements, and $m$ divides $|X|$.
+  $$|X| = m \cdot |f(X)| ,$$
+  and $m$ divides $|X|$. If $X$ is not empty, then $m \ge 1$ and $f(X)$ has $|X| / m$ elements.
 
   The empty fibres, over the points of $Y$ outside $f(X)$, play no part.
 source:
@@ -42,3 +42,8 @@ relations:
 - relation: illuminates
   target: grp.cosets.finite-subgroup-product-cardinality
   reason: Multiplication H x K -> HK has fibres of size |H n K|, so part 2 gives the product formula.
+lean:
+  declaration: Arche.Lessons.Order.UniformFibres.pairEachPoint
+  path: lean/Arche/Lessons/Order/UniformFibres.lean
+  scope: Part 1 for arbitrary types X, Y, F and a supplied family of bijections from the non-empty fibres
+    to F. The companion finiteCount proves part 2 with only X finite, the quotient under m > 0.

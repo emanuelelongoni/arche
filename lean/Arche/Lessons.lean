@@ -128,6 +128,7 @@ import Arche.Lessons.Cosets.Conjugation
 import Arche.Lessons.Cosets.CoreByConjugates
 import Arche.Lessons.Cosets.Cosets
 import Arche.Lessons.Cosets.DedekindLaw
+import Arche.Lessons.Cosets.DoubleCosetFibres
 import Arche.Lessons.Cosets.FiniteIndexIntersection
 import Arche.Lessons.Cosets.Index
 import Arche.Lessons.Cosets.IndexTwo
@@ -139,6 +140,8 @@ import Arche.Lessons.Cosets.OneWay
 import Arche.Lessons.Cosets.Poincare
 import Arche.Lessons.Cosets.PrimeIndexTwoSided
 import Arche.Lessons.Cosets.ProductFibreInverse
+import Arche.Lessons.Cosets.ProductFormulaOrbit
+import Arche.Lessons.Cosets.ProductThroughTransversals
 import Arche.Lessons.Cosets.QuotientByCentre
 import Arche.Lessons.Cosets.QuotientGroup
 import Arche.Lessons.Cosets.SubgroupProducts
@@ -219,6 +222,7 @@ import Arche.Lessons.Modules.TensorHom
 import Arche.Lessons.Nilpotent.Fitting
 import Arche.Lessons.Order.BlockOperations
 import Arche.Lessons.Order.Partitions
+import Arche.Lessons.Order.UniformFibres
 import Arche.Lessons.PGroups.BinaryCodes
 import Arche.Lessons.PGroups.NearestCodeword
 import Arche.Lessons.Permutations.AlternatingSimple
@@ -244,6 +248,7 @@ import Arche.Lessons.Products.InfiniteProducts
 import Arche.Lessons.Products.InternalDirectProduct
 import Arche.Lessons.Products.InternalProductRecognition
 import Arche.Lessons.Products.InternalSemidirectProducts
+import Arche.Lessons.Products.MultiplicationHomomorphism
 import Arche.Lessons.Products.ProductHomomorphisms
 import Arche.Lessons.Products.SemidirectFamilies
 import Arche.Lessons.Products.SemidirectIsomorphismCriterion

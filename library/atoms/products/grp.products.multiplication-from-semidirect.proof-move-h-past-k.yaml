@@ -20,7 +20,7 @@ body: |-
   $$(x^{-1}, x)(y^{-1}, y) = \bigl(x^{-1}\, x y^{-1} x^{-1},\ xy\bigr) = \bigl((xy)^{-1},\ xy\bigr) ,$$
   so it is a homomorphism onto the kernel.
 
-  *Step 5. The count.* If $H$ and $K$ are finite, $K \rtimes_\varphi H$ has $|K| \cdot |H|$ elements, and by [[grp.homs.first-isomorphism]] the image $KH$ has $|K| \cdot |H|$ divided by the order of the kernel, which is $|H \cap K|$. $\blacksquare$
+  *Step 5. The count.* If $H$ and $K$ are finite, $K \rtimes_\varphi H$ has $|K| \cdot |H|$ elements. By [[grp.homs.first-isomorphism]] the image $KH$ is isomorphic to the quotient of $K \rtimes_\varphi H$ by the kernel, and by [[grp.cosets.lagrange]] that quotient has $|K| \cdot |H|$ divided by the order of the kernel, which is $|H \cap K|$ by step 4. $\blacksquare$
 
   *Remark.* No hypothesis on $H \cap K$ is used. When $H \cap K = \lbrace e \rbrace$ the map is injective, and $KH$ is an internal semidirect product of $K$ by $H$.
 source:
@@ -30,6 +30,7 @@ references:
 - grp.products.multiplication-from-semidirect
 - grp.homs.kernel-image-subgroups
 - grp.homs.first-isomorphism
+- grp.cosets.lagrange
 proves: grp.products.multiplication-from-semidirect
 requires:
 - atom: grp.products.semidirect-product
@@ -44,7 +45,13 @@ requires:
   reason: Step 2 concludes that the image KH is a subgroup.
 - atom: grp.homs.first-isomorphism
   capability: apply
-  reason: Step 5 gives the order of the image as the order of the domain over the order of the kernel.
+  reason: Step 5 identifies the image with the quotient by the kernel.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Step 5 computes the order of that quotient.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: Steps 3 and 4 parametrise the kernel by the subgroup H n K.
 steps:
 - id: s0
   output: 'Conjugation phi : H -> Aut(K) is a homomorphism, so K x|_phi H is a group.'
@@ -69,3 +76,11 @@ steps:
   after:
   - s2
   - s4
+lean:
+  declaration: Arche.Lessons.Products.MultiplicationHomomorphism.semidirectByMoving
+  path: lean/Arche/Lessons/Products/MultiplicationHomomorphism.lean
+  scope: 'Follows steps 0 to 5 for any H in the normaliser of K in an arbitrary group: conjugation as
+    H ->* MulAut K, the multiplication homomorphism from K x|_phi H with the coordinate rearrangement
+    of step 1, image KH = HK, kernel {(x^-1, x)} isomorphic to H n K, the quotient, and the count for
+    finite H and K. Mathlib''s semidirect product has the same factor order and multiplication as the
+    definition atom.'

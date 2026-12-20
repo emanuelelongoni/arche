@@ -21,7 +21,7 @@ body: |-
   $$|H| \cdot |K| = |HK| \cdot |H \cap K| ,$$
   and dividing by $|H \cap K| \ge 1$ gives the formula. $\blacksquare$
 
-  *Remarks.* The other orbits of this action are the double cosets $HgK$ ([[grp.actions.double-cosets]]), and the stabiliser of $g$ is a copy of $H \cap gKg^{-1}$, which changes with $g$; so only the orbit of $e$ has the size given here. The proof never uses that $HK$ is a subgroup, and it is not one in general.
+  *Remarks.* The other orbits of this action are the double cosets $HgK$ ([[grp.actions.double-cosets]]). The stabiliser of $g$ is a copy of $H \cap gKg^{-1}$, so the orbit of $g$ has $|H| \cdot |K| / |H \cap gKg^{-1}|$ elements, and this intersection can vary with $g$. The proof never uses that $HK$ is a subgroup, and it is not one in general.
 source:
   path: library/evidence/uniform-fibres.md
   original: true
@@ -75,3 +75,10 @@ relations:
   target: grp.actions.double-cosets
   reason: The orbit counted here is the double coset HeK; the statement gives the action and its orbits
     without the count.
+lean:
+  declaration: Arche.Lessons.Cosets.ProductFormulaOrbit.finiteCount
+  path: lean/Arche/Lessons/Cosets/ProductFormulaOrbit.lean
+  scope: 'For finite H and K in an arbitrary group: the action productAction, orbitOne (the orbit of 1
+    is HK), stabilizerDiagonal and stabilizerEquiv (the stabiliser is the diagonal of H n K), and productCard
+    from Mathlib''s orbit-stabiliser theorem, in the order of steps 1 to 4. Also gives the case of trivial
+    intersection.'

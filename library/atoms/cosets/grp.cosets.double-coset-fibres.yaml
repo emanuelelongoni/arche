@@ -33,11 +33,18 @@ relations:
 - relation: generalises
   target: grp.cosets.product-fibres
   reason: Taking g = e gives the fibres of multiplication H x K -> HK.
-- relation: equivalent-to
+- relation: same-idea-as
   target: grp.actions.orbits-on-cosets-are-double-cosets
-  reason: 'The size formula is the same as part 2 there, |HgK| = [H : H n gKg^-1] |K|, reached through
-    the fibres of (h,k) -> hgk instead of the stabiliser of gK.'
+  reason: The finite size formula here is part 3 there; there it is reached through the stabiliser of
+    gK in H (part 2), here through the fibres of (h,k) -> hgk.
 - relation: illuminates
   target: grp.cosets.double-coset-counting
   reason: Each term |H||K|/|H n xKx^-1| of the sum is the size of one double coset, computed here from
     its fibres.
+lean:
+  declaration: Arche.Lessons.Cosets.DoubleCosetFibres.fibreCharacterisation
+  path: lean/Arche/Lessons/Cosets/DoubleCosetFibres.lean
+  scope: 'Exact unique-existence criterion for arbitrary subgroups H, K of an arbitrary group and any
+    g, with H n gKg^-1 as the subgroup overlap. Companions: fibreThrough and fibreAt (each fibre is in
+    bijection with the overlap, infinite fibres included) and finiteSize (the size formula with only H
+    and K finite).'

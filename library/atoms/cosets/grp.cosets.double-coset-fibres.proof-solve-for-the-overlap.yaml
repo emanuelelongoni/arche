@@ -35,7 +35,7 @@ requires:
     pair.
 - atom: grp.cosets.conjugate-subgroup
   capability: apply
-  reason: Membership in gKg^-1 is membership of the g-conjugate in K.
+  reason: An element x lies in gKg^-1 exactly when g^-1 x g lies in K.
 - atom: grp.order.uniform-fibres
   capability: apply
   reason: Step 6 counts H x K by the fibres of (h,k) -> hgk, all of one size.
@@ -67,3 +67,9 @@ relations:
 - relation: same-idea-as
   target: grp.cosets.product-fibres.proof-solve-for-the-overlap
   reason: The same solving for the correction factor, with the conjugate gKg^-1 in place of K.
+lean:
+  declaration: Arche.Lessons.Cosets.DoubleCosetFibres.finiteSize
+  path: lean/Arche/Lessons/Cosets/DoubleCosetFibres.lean
+  scope: Follows steps 1 to 6 through correction_mem_left, correction_conjugate, solveCorrection, move,
+    correction_unique, fibreThrough and fibreAt; the count in step 6 is the uniform-fibres pairing, restated
+    through Mathlib's sigma-fibre equivalence so that the file compiles on its own. G may be infinite.

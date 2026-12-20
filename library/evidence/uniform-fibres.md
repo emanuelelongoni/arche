@@ -35,4 +35,23 @@ Original writing by Fable, 20 December 2026, for the level-0 part of a planning 
 
 ## Evidence
 
-Evidence for these atoms is recorded with the replay and certificate files that name them, under `replays/` and `lean/Arche/Lessons/`, and in the pull request.
+Sol produced the evidence through the Codex plugin, in three runs briefed by the writer, and gave each atom a first mathematical read. That read is a pre-review; the independent review is still to come.
+
+| Replay (SageMath 10.10, GAP 4.15.1) | Finite scope | Atoms |
+|---|---|---|
+| `replays/grp.order.uniform-fibres.sage.py` | every map from a set of size at most 6 to a set of size at most 4 | N01 |
+| `replays/grp.cosets.double-coset-fibres.sage.py` | all 74 groups of order at most 24, every pair of subgroups, every g | N06, N07, N08 |
+| `replays/grp.cosets.product-through-transversals.sage.py` | all 74 groups of order at most 24, every ordered pair of subgroups | N04, N05, N25, N26, N27 |
+| `replays/grp.products.multiplication-homomorphism-iff-commute.sage.py` | all 74 groups of order at most 24, every ordered pair of subgroups | N20 to N23 |
+
+| Lean certificate (Lean 4.37.0-rc1, pinned Mathlib) | Atoms |
+|---|---|
+| `Order/UniformFibres.lean` | N01 and its proof |
+| `Cosets/DoubleCosetFibres.lean` | N06 and its proof, N07, N08 |
+| `Cosets/ProductFormulaOrbit.lean` | N04, N05 |
+| `Cosets/ProductThroughTransversals.lean` | N25, N26, N27 |
+| `Products/MultiplicationHomomorphism.lean` | N20 to N23 |
+
+The statements are general (arbitrary groups and subgroups); the witnesses are computed in `Equiv.Perm (Fin 3)`. Each atom's `lean.scope` says what its declaration covers. Not formalised: the remarks on choice in N01, and the minimality paragraphs of the two $S_3$ witnesses, which rest on cited atoms and on the replays. The writer reran every replay (exit 0, output and script hash equal to the record) and compiled every certificate.
+
+Sol's read found no error in any conclusion. It found wording and prerequisite defects, all accepted and fixed: the orbit-proof remark claimed that only the orbit of $e$ has the displayed size; N01 stated $|X|/m$ without excluding $m = 0$; N06 was marked `equivalent-to` a statement whose size formula is only one of its parts; N07 said the overlap "changes" with $g$ where it only can; the semidirect proof and both $S_3$ witnesses omitted prerequisites their counting and minimality paragraphs use.

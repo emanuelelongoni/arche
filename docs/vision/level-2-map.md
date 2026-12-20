@@ -421,7 +421,7 @@ Kinds are those of the schema. For a refuted claim the witness is a separate ato
 - **N21 (statement). When $H$ normalises $K$, multiplication is a homomorphism from the semidirect product.** If $H \le N_G(K)$, then $K \rtimes H \to G$, $(k,h) \mapsto kh$, with $H$ acting on $K$ by conjugation, is a homomorphism with image $KH$ and kernel $\lbrace (x^{-1}, x) : x \in H \cap K \rbrace \cong H \cap K$.
   *Wanted by:* iso-fails.
   *Checked:* Body search for a semidirect product with a kernel equal to an intersection: 5 hits, all with $N \cap H = 1$ (`grp.products.internal-semidirect-multiplication-isomorphism` and its proofs).
-- **N22 (refuted-claim). False: the first isomorphism theorem proves the product formula as it proves the dimension formula.** The claim that $(h,k) \mapsto hk$ is a homomorphism $H \times K \to G$ for subgroups $H, K$. A recorded failed transfer from `gr1`.
+- **N22 (refuted-claim). False: the first isomorphism theorem proves the product formula as it proves the dimension formula.** The claim that $(h,k) \mapsto hk$ is a homomorphism $H \times K \to G$ for subgroups $H, K$. A recorded failed transfer of the proof N13.
   *Wanted by:* iso-fails.
   *Checked:* As for the statement above. `grp.cosets.false-permuting-means-commuting` and `grp.cosets.false-disjoint-subgroups-commute` are neighbours and do not mention the map.
 - **N23 (witness). Witness: two subgroups of order 2 in $S_3$.** $H = \langle (1\,2) \rangle$, $K = \langle (1\,3) \rangle$: the image $HK$ has four elements and is not a subgroup, so no homomorphism from any group has it as image. The object of `grp.cosets.false-product-is-subgroup.witness`.

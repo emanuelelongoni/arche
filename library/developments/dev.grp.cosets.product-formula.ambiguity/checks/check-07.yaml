@@ -12,7 +12,7 @@ expression:
   accept:
   - "H \\cap gKg^{-1}"
   - "gKg^{-1} \\cap H"
-  keyboard: ["\\cap", "^{-1}", "H", "K", "g"]
+  keyboard: ["\\cap", "^{-1}"]
   placeholder: "e.g. H ∩ K"
 explanation: |-
   Multiplying $hgk = h'gk'$ on the left by $h^{-1}$ and on the right by $k'^{-1}g^{-1}$ gives
@@ -21,5 +21,7 @@ explanation: |-
 lean:
   path: lean/Arche/Developments/ProductFormulaAmbiguity/Check07.lean
   declaration: Arche.Developments.ProductFormulaAmbiguity.Check07.certificate
-  scope: PENDING
-  status: pending
+  scope: "Any group: hgk = h'gk' gives h⁻¹h' ∈ H and h⁻¹h' = g(kk'⁻¹)g⁻¹, so h⁻¹h' ∈ H ⊓ (MulAut.conj g • K). The tempting answer H ∩ K is refuted by an instance in Equiv.Perm (Fin 3) where h⁻¹h' ∉ K. Accepted spellings of the answer are compared by the page, not by Lean."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

@@ -15,5 +15,7 @@ explanation: |-
 lean:
   path: lean/Arche/Developments/ProductFormulaAmbiguity/Check03.lean
   declaration: Arche.Developments.ProductFormulaAmbiguity.Check03.certificate
-  scope: PENDING
-  status: pending
+  scope: "Decided in Equiv.Perm (Fin 3), with A₃ = alternatingGroup: the map x ↦ (x, x⁻¹(1 2 3)) sends e, (1 2 3), (1 3 2) to the three listed pairs, which are distinct and are exactly the pairs in A₃ × A₃ with product (1 2 3), so the matching is the only correct one."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

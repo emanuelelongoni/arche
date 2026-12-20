@@ -16,7 +16,7 @@ expression:
   - "h'^{-1}h"
   - "kk'^{-1}"
   - "k'k^{-1}"
-  keyboard: ["^{-1}", "'", "h", "k"]
+  keyboard: ["^{-1}", "'"]
   placeholder: "e.g. h^{-1}h'"
 explanation: |-
   Move the letters from $H$ to the left and the letters from $K$ to the right. Multiplying $hk = h'k'$ on the left by $h^{-1}$ and on the right by $k'^{-1}$ gives
@@ -25,5 +25,7 @@ explanation: |-
 lean:
   path: lean/Arche/Developments/ProductFormulaAmbiguity/Check02.lean
   declaration: Arche.Developments.ProductFormulaAmbiguity.Check02.certificate
-  scope: PENDING
-  status: pending
+  scope: "Any group: if hk = h'k' with h, h' ∈ H and k, k' ∈ K, each of the four accepted expressions lies in H ⊓ K, and kk'⁻¹ = h⁻¹h'. Certifies the accepted answers; an equivalent expression outside the list is marked wrong by the page, and Lean says nothing about it."
+  status: certified
+  axioms: [propext]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

@@ -12,9 +12,11 @@ locate:
 explanation: |-
   Closure is used in three steps. Step 1 needs $H$ closed under inverses and products to put $h^{-1}h'$ in $H$; step 3 needs the same of $K$ to put $kk'^{-1}$ in $K$; step 5 needs $H$ closed under products for $hx \in H$, and $K$ closed under inverses and products for $x^{-1}k \in K$. Steps 2, 4 and 6 are identities in $G$, and step 7 is cancellation in $G$: they hold for any elements whatever.
 
-  Nothing in the proof used that $G$ is finite; the lemma holds with infinite cardinals. Nothing used that $HK$ is a subgroup, and in general it is not one. So the subgroup hypothesis is spent entirely on making the fibres uniform.
+  Nothing in the proof used that $G$ is finite; the lemma holds with infinite cardinals. Nothing used that $HK$ is a subgroup, and in general it is not one.
 lean:
   path: lean/Arche/Developments/ProductFormulaAmbiguity/Check04.lean
   declaration: Arche.Developments.ProductFormulaAmbiguity.Check04.certificate
-  scope: PENDING
-  status: pending
+  scope: "Each step as an inference: steps 1, 3, 5 hold for subgroups of any group and fail for some subsets of Equiv.Perm (Fin 3); steps 2, 4, 6, 7 hold for arbitrary elements of any group. 'Uses closure' is formalised as 'is not valid for arbitrary subsets'. That the Lean steps are the prose steps is a reading by the author, not checked."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

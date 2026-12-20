@@ -1,4 +1,62 @@
-# Archē knowledge graph
+# Archē glossary
+
+Two vocabularies live in this file. **Part 1 is current**: the atom library and the teaching built on it, as set out in [the vision](docs/vision/vision.md) and [the strategy](docs/vision/strategy.md). **Part 2 is the frozen graph** and is kept only so that the frozen files stay readable. Where a word appears in both, Part 1 wins everywhere outside `graph/`, `spec/` and `jobs/`.
+
+Terms marked *(proposed)* come from the strategy and are not yet ruled on by the owner.
+
+## Part 1: the library and its teaching
+
+**Atom**:
+One exactly identified piece of mathematics, in one file with a stable ID: a definition, statement, proof, example, refuted claim, witness, problem, solution, comparison, technique, object, construction, representation or explanation. An atom is written to be read on its own. It is the unit of identity, reuse, verification and tracking.
+_Avoid_: node, unit, card, lesson
+
+**Cluster**:
+A named neighbourhood of atoms with a stated scope. Personalisation chooses and orders clusters and developments, not adjacent atoms.
+
+**Relation**:
+A typed link from one atom to another with a reason that can be checked. An atom owns its outgoing relations.
+
+**Technique**:
+A reusable mathematical move, written as an atom, with the places it occurs. Choosing a technique and executing it are different abilities.
+
+**Capability**:
+One thing a student can do with one atom: state it, recognise where it applies, apply it, reconstruct its proof, select it unprompted, explain it. Capabilities, not atoms, are what a student has or lacks.
+_Avoid_: mastery level, score
+
+**Prerequisite**:
+A named capability on a named atom that a piece of work needs, with the reason. Never a whole subject. A missing prerequisite blocks progression and leaves reading free.
+
+**Glue**:
+A loose word for five different things, which are never one data type: a mathematical connection (an atom), an explanatory connection (an atom), a pedagogical decision, authored prose, and composition. Say which is meant.
+
+**Development** *(proposed)*:
+A sustained piece of exposition, from a few pages to a chapter, with a purpose, a stated assumed background and its own prose, citing the atoms it uses. The unit of teaching. Several developments may treat the same mathematics for different readers.
+_Avoid_: lesson (that is the instance), study page, route
+
+**Block** *(proposed)*:
+One item in a development: an atom shown from the library, a passage of prose, an activity, or a slot the server fills.
+
+**Activity** *(proposed)*:
+Mathematical work placed inside a development: a **check** (a quick question of low load, answered in a minute or two) or an exercise (a problem atom).
+
+**Lesson**:
+A development as one student actually receives it: variants chosen, slots filled, stored as read. Two students may never read the same lesson. A lesson has no fixed length and may span several sessions.
+
+**Session**:
+What a student happens to do in one sitting. It may end one lesson, review older work and begin another.
+
+**Record**:
+The private history of one student's work, kept as events: what they encountered, attempted, were told, and did alone. The **profile** is the present picture of capabilities read off the record.
+
+**Curriculum**:
+A computed view of the library for a chosen depth, breadth and time. Nothing is ever completed.
+
+**Draft / machine-checked / reviewed**:
+The three states of content. Four facts are kept apart and none implies the next: validators pass; a formal or computational check passed for a stated scope; another agent reviewed the mathematics; the owner accepted it.
+
+---
+
+# Part 2: the frozen knowledge graph
 
 The vocabulary of the Archē knowledge graph: the topics a learner meets, the relations between them, and the routes and checks built on them. `spec/SCHEMA.md` is the authority; this file only names things, and where the two disagree the schema wins.
 

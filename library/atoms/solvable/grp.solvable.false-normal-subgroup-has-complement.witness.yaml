@@ -15,3 +15,13 @@ references:
 - grp.solvable.schur-zassenhaus-abelian-case.proof-act-on-classes-of-transversals
 - grp.solvable.schur-zassenhaus-abelian-case.proof-average-a-section
 - x.grp.solvable.schur-zassenhaus.11
+relations:
+- relation: uses
+  target: grp.zoo.cyclic-subgroup-divisor-correspondence
+  reason: The first witness rests on C₄ having exactly one subgroup of order 2, namely N; the same fact is the witness of grp.products.false-quotient-lifts-to-subgroup.
+- relation: uses
+  target: grp.zoo.q8-subgroup-lattice
+  reason: The second witness, Q₈ over its centre, rests on −1 being the only element of order 2 in Q₈, the fact shared by the Q₈ witnesses of grp.products.false-centre-has-complement and three other refuted claims.
+- relation: same-idea-as
+  target: grp.products.false-quotient-lifts-to-subgroup.witness
+  reason: Both exhibit C₄ over its subgroup of order 2, whose only subgroup of order 2 is N itself, so N has no complement.

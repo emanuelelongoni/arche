@@ -1,0 +1,49 @@
+id: x.cat.examples.composition.solution
+kind: solution
+cluster: cat-examples
+status: draft
+solves: x.cat.examples.composition
+body: |-
+  (a) *Where the composite is defined.* To find $g(f(x))$ we must be able to find $f(x)$, and then to apply $g$ to it. So let $g \circ f$ be defined at the $x \in \operatorname{dom} f$ with $f(x) \in \operatorname{dom} g$.
+
+  *The domains.* The composite $h \circ (g \circ f)$ is defined at $x$ when $g \circ f$ is defined at $x$ and $g(f(x)) \in \operatorname{dom} h$. That is, when $x \in \operatorname{dom} f$, $f(x) \in \operatorname{dom} g$ and $g(f(x)) \in \operatorname{dom} h$. The composite $(h \circ g) \circ f$ is defined at $x$ when $x \in \operatorname{dom} f$ and $h \circ g$ is defined at $f(x)$. The last condition means $f(x) \in \operatorname{dom} g$ and $g(f(x)) \in \operatorname{dom} h$. The three conditions are the same.
+
+  *The values.* At each such $x$ both composites have the value $h(g(f(x)))$. So they are equal. The identity laws are part 2 of [[cat.examples.partial-functions]].
+
+  (b) *The composite.* Use the first equation, then the second, and regroup:
+  $$(k \circ j) \circ f = k \circ (j \circ f) = k \circ (g \circ j) = (k \circ g) \circ j = (h \circ k) \circ j = h \circ (k \circ j) .$$
+  *The identity.* Here the equation is $1_X \circ f = f \circ 1_X$. Both sides are $f$, so it holds.
+
+  *The category.* The arrows are functions between the underlying sets, and we have shown that identities and composites of arrows are arrows. These are the two conditions of [[cat.examples.concrete]]. So by [[cat.examples.concrete-laws]] the other axioms hold too.
+
+  (c) Both relations consist of the pairs $(a, d)$ for which there are $b \in B$ and $c \in C$ with $a \mathrel{R} b$, $b \mathrel{S} c$ and $c \mathrel{T} d$. For $T \circ (S \circ R)$ we meet $c$ first and then $b$, and for $(T \circ S) \circ R$ we meet $b$ first and then $c$. This makes no difference. $\blacksquare$
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.examples.concrete
+- cat.examples.concrete-laws
+- cat.examples.partial-functions
+annotations:
+  provenance:
+  - 'Written by Archē for #487.'
+requires:
+- atom: cat.examples.partial-functions
+  capability: apply
+  reason: Part (a) quotes the identity laws from it.
+- atom: cat.examples.concrete-laws
+  capability: apply
+  reason: Part (b) obtains the category from closure under identities and composites.
+- atom: cat.arrows.regroup
+  capability: apply
+  reason: Part (b) regroups composites of three functions.
+- atom: grp.order.binary-relation
+  capability: apply
+  reason: Part (c) unfolds the composite of two relations.
+lean:
+  path: lean/Arche/Lessons/Category/SetsWithAction.lean
+  declaration: Arche.Lessons.Category.SetsWithAction.composition
+  scope: >-
+    All sets in one universe, in every universe. Part (a) gives the domain of the composite, the three
+    conditions for both triple composites, and their equality. Part (b) gives the composite, the identity,
+    and the category of all sets with a self-map, through the certificate of cat.examples.concrete-laws.
+    Part (c) is associativity of relations. The steps are partial_assoc, commutes_comp and rel_assoc.

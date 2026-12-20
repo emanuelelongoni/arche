@@ -1,0 +1,54 @@
+id: cat.iso.isomorphic-examples.proof
+kind: proof
+cluster: cat-iso
+status: draft
+body: |-
+  *Idea.* By [[cat.iso.concrete]] an isomorphism of any of these categories is in particular a bijection. This settles clause 1, and it gives an obstruction in the other two.
+
+  *Step 1: sets.* The isomorphisms of sets are the bijections.
+
+  *Step 2: intervals.* The map $h$ is increasing with $h(a) = c$ and $h(b) = d$, so it sends $[a, b]$ into $[c, d]$. It is continuous, as a polynomial in $t$. The same formula with the two intervals exchanged gives
+  $$k(u) = a + \frac{b - a}{d - c}\,(u - c) ,$$
+  a continuous map from $[c, d]$ into $[a, b]$. Substituting one formula into the other gives $k(h(t)) = t$ and $h(k(u)) = u$. So $h$ is an isomorphism with inverse $k$. Both divisions are allowed because $a < b$ and $c < d$. If $c < d$, then $[c, d]$ has more than one point, so there is no bijection from $[a, a]$ to $[c, d]$.
+
+  *Step 3: finite ordinals.* Let $f \colon \mathbf{m} \to \mathbf{n}$ be an isomorphism, so a bijection. Suppose that $m \neq n$. Replacing $f$ by its inverse if necessary, we may assume $m < n$. Let $g \colon \mathbf{n} \to \mathbf{m}$ be the inverse of $f$. Every element of $\mathbf{m}$ is an element of $\mathbf{n}$, so we may read $g$ as a function $\mathbf{n} \to \mathbf{n}$. It is injective. Its values are all less than $m$, so it misses the element $m$ of $\mathbf{n}$. But an injective map from a finite set to itself is surjective ([[grp.order.finite-injective-iff-surjective]]). This is a contradiction, so $m = n$.
+
+  *Step 4: the closing remark.* The exchange of $0$ and $1$ is its own inverse, and it is not the identity function. $\blacksquare$
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.iso.concrete
+- grp.order.finite-injective-iff-surjective
+proves: cat.iso.isomorphic-examples
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.iso.concrete
+  capability: apply
+  reason: An isomorphism in these categories is a bijection, with continuous inverse for spaces.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: An injective map from a finite set to itself misses nothing.
+- atom: top.limits.continuity
+  capability: apply
+  reason: The two affine maps are continuous.
+steps:
+- id: sets
+  output: Isomorphisms of sets are bijections.
+- id: intervals
+  output: h and k are continuous and undo each other. A one-point interval admits no bijection to a longer
+    one.
+- id: ordinals
+  output: A bijection between finite ordinals of different size would give an injective self-map that
+    is not surjective.
+- id: swap
+  output: The exchange of 0 and 1 is an isomorphism of 2 and not the identity.
+lean:
+  path: lean/Arche/Lessons/Category/IsomorphismRules.lean
+  declaration: Arche.Lessons.Category.IsomorphismRules.isomorphicExamples
+  scope: Clauses 1 to 3 and the closing remark on the exchange of 0 and 1. For intervals the maps h and k are inverse
+    arrows of the category of spaces, with the printed formula, and a one-point interval is not isomorphic to a
+    longer one. The finite ordinals are the category FinOrd, with the types Fin n and all functions. That
+    an injective map of a finite set to itself is surjective is taken from Mathlib, as the proof cites it. The remark
+    on groups of order four is not part of it.

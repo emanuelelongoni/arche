@@ -1,0 +1,44 @@
+id: cat.complete.free-coordinate.witness
+kind: witness
+cluster: cat-complete
+status: draft
+body: |-
+  Work in the category of sets. Let $X = Y = \lbrace \star \rbrace$ and $Z = \lbrace 0, 1 \rbrace$, with $f(\star) = g(\star) = 0$.
+
+  *Step 1: the equaliser.* Take $P = X \times Y \times Z$. It has the two elements $(\star, \star, 0)$ and $(\star, \star, 1)$. The arrow $P \to X \to Z$ has the value $f(\star) = 0$ at both, and so has $P \to Y \to Z$. The two arrows are equal, so $E = P$ with $1_P$ is an equaliser ([[cat.equalisers.equal-pair]]).
+
+  *Step 2: it is not a pullback.* Take the only functions $a \colon \lbrace \star \rbrace \to X$ and $b \colon \lbrace \star \rbrace \to Y$. They satisfy $f \circ a = g \circ b$. A function $u \colon \lbrace \star \rbrace \to E$ is the choice of an element of $E$, and there are two. Both give the composites $a$ and $b$, because $X$ and $Y$ have only one element. So the factor is not unique, and $E$ is not a pullback.
+
+  *For comparison.* Let $\varepsilon$ be the inclusion of $\lbrace (\star, \star, 0) \rbrace$ in $P$. It equalises the pair in [[cat.complete.corner-of-three]], because there the third coordinate has to be $0$. This one-element set is a pullback. $\blacksquare$
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.complete.corner-of-three
+- cat.equalisers.equal-pair
+refutes: cat.complete.free-coordinate
+annotations:
+  provenance:
+  - 'Written by Archē for #514.'
+requires:
+- atom: cat.equalisers.equal-pair
+  capability: apply
+  reason: An identity arrow equalises two equal arrows.
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Test the uniqueness of the factor.
+steps:
+- id: equaliser
+  output: The two arrows are equal, so the whole product is an equaliser.
+- id: two
+  output: A one-element set has two factors into it.
+  after:
+  - equaliser
+lean:
+  path: lean/Arche/Lessons/Category/FiniteLimits.lean
+  declaration: Arche.Lessons.Category.FiniteLimits.freeCoordinate
+  scope: >-
+    Steps 1 and 2 and the comparison, for sets of any one universe, with Bool for {0, 1}. The
+    three functions make the set of triples a product, the identity is an equaliser of the two
+    composites, and the square is not a pullback. The inclusion of the triple with third entry 0
+    is an equaliser of the pair from the corrected construction for every product Z × Z, and it
+    gives a pullback.

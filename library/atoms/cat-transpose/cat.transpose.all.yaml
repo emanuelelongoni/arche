@@ -1,0 +1,48 @@
+id: cat.transpose.all
+kind: definition
+cluster: cat-transpose
+status: draft
+body: |-
+  **Definition (transposes, having all exponentials).** Let $C$ be a category with binary products. Let $B$ and $K$ be objects. Recall ([[cat.recursion.reader]]) that an *exponential* of $K$ by $B$ is an object $E$ with an arrow $ev \colon E \times B \to K$, called *evaluation*, such that for every object $A$ and every arrow $f \colon A \times B \to K$ there is exactly one arrow $h \colon A \to E$ with
+  $$ev \circ (h \times 1_B) = f .$$
+
+  We write $K^B$ for $E$. The object $A$ is called the *parameter*. We use two marks for the two directions.
+
+  - For $f \colon A \times B \to K$, the arrow $f^\sharp \colon A \to K^B$ is the one arrow $h$ above. It is the *transpose* of $f$. Smith writes $\tilde f$, and others write $\mathrm{curry}(f)$.
+  - For any $h \colon A \to K^B$ we put $h^\flat = ev \circ (h \times 1_B) \colon A \times B \to K$.
+
+  The category $C$ *has all exponentials* if every two of its objects $B$ and $K$ have an exponential $K^B$.
+
+  *Examples.* In sets, take for $K^B$ the set of all functions $B \to K$, with $ev(h, b) = h(b)$. So sets have all exponentials ([[cat.exponentials.set]]). Here $f^\sharp(a)$ is the function $b \mapsto f(a, b)$. The countable sets, with all functions between them, have some exponentials and not all ([[cat.exponentials.countable]]).
+
+  *Which products are used.* Choose a product $A \times B$ for every two objects. Another choice gives the same theory. To see this, let $A \times' B$ be another product, and let $\theta_A \colon A \times B \to A \times' B$ be the isomorphism that respects the projections ([[cat.products.comparison]]). Then $(h \times' 1_B) \circ \theta_A = \theta_E \circ (h \times 1_B)$, because both sides have the same two components. So if $ev$ passes the test for the first choice, $ev \circ \theta_E^{-1}$ passes it for the second.
+
+  *The evaluation arrow belongs to the exponential.* The object alone is not enough. The notation $K^B$ leaves $ev$ out, and $ev$ depends on both $B$ and $K$. For the dual notion see [[cat.transpose.co-exponential]].
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.exponentials.countable
+- cat.exponentials.set
+- cat.products.comparison
+- cat.recursion.reader
+- cat.transpose.co-exponential
+annotations:
+  provenance:
+  - 'Written by Archē for #505.'
+requires:
+- atom: cat.recursion.reader
+  capability: read
+  reason: It defines an exponential of two fixed objects.
+- atom: cat.pairing.times
+  capability: read
+  reason: The equation uses the componentwise arrow h × 1.
+- atom: cat.products.comparison
+  capability: apply
+  reason: Two products of the same objects are compared by one isomorphism that respects the projections.
+- atom: cat.exponentials.set
+  capability: read
+  reason: The example of sets.
+lean:
+  path: lean/Arche/Lessons/Category/Transposes.lean
+  declaration: Arche.Lessons.Category.Transposes.definition
+  scope: "Sets have all exponentials, with the formula for the transpose, and the paragraph on the choice of products: θ commutes with h × 1 and carries evaluation to evaluation, for any two choices in any category. The notions are IsExp, sharp, flat and HasExponentials. exponential_iff and ofExponential show that IsExp agrees with Universal.Exponential, where the products are given by their projections. That countable sets have some exponentials and not all is in CountableExponentials.countableSets."

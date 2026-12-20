@@ -1,0 +1,57 @@
+id: cat.numbers.predecessor.proof
+kind: proof
+cluster: cat-numbers
+status: draft
+body: |-
+  *Idea.* Carry two numbers along: the present one and the one before. In sets this is the sequence
+  $$(0, 0), \ (1, 0), \ (2, 1), \ (3, 2), \ \dots$$
+  The second entry at place $n$ is the predecessor of $n$.
+
+  *Step 1: the sequence of pairs.* Let $\pi_1, \pi_2 \colon N \times N \to N$ be the projections. Put
+  $$v = \langle s \circ \pi_1, \pi_1 \rangle \colon N \times N \to N \times N .$$
+  In sets $v(a, b) = (a + 1, a)$. Let $u \colon N \to N \times N$ be the arrow from $(N, z, s)$ to the sequence object $(N \times N, \langle z, z \rangle, v)$. So $u \circ z = \langle z, z \rangle$ and $u \circ s = v \circ u$. Put $p = \pi_2 \circ u$.
+
+  *Step 2: the first entry is the number itself.* We have $\pi_1 \circ u \circ z = z$ and
+  $$\pi_1 \circ u \circ s = \pi_1 \circ v \circ u = s \circ \pi_1 \circ u .$$
+  So $\pi_1 \circ u$ is an arrow from $(N, z, s)$ to itself. The identity $1_N$ is one too, and there is only one. Hence $\pi_1 \circ u = 1_N$. This is the decisive step.
+
+  *Step 3: the second entry is the predecessor.* First, $p \circ z = \pi_2 \circ \langle z, z \rangle = z$. Second,
+  $$p \circ s = \pi_2 \circ u \circ s = \pi_2 \circ v \circ u = \pi_1 \circ u = 1_N .$$
+
+  *Step 4: there is no other.* Let $p'$ also satisfy the two equations, and put $w = \langle 1_N, p' \rangle$. Then $w \circ z = \langle z, z \rangle$. Also $w \circ s = \langle s, p' \circ s \rangle = \langle s, 1_N \rangle$, and $v \circ w = \langle s \circ \pi_1 \circ w, \pi_1 \circ w \rangle = \langle s, 1_N \rangle$. So $w$ is an arrow to the same sequence object as $u$, and $w = u$. Hence $p' = \pi_2 \circ w = \pi_2 \circ u = p$. $\blacksquare$
+source:
+  path: library/evidence/smith-numbers.md
+references: []
+proves: cat.numbers.predecessor
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.recursion.nno
+  capability: apply
+  reason: Apply the property to the sequence of pairs, and compare two arrows out of N.
+- atom: cat.products.binary
+  capability: apply
+  reason: Form pairs and compare them by their projections.
+- atom: cat.pairing.precompose
+  capability: apply
+  reason: Move an arrow inside a pair.
+steps:
+- id: pairs
+  output: Iterate the step that keeps the present number in the second place.
+- id: first
+  output: The first entry is the identity, by uniqueness.
+  after:
+  - pairs
+- id: second
+  output: The second entry satisfies both equations.
+  after:
+  - first
+- id: only
+  output: Another solution gives the same sequence of pairs.
+  after:
+  - pairs
+lean:
+  path: lean/Arche/Lessons/Category/InfiniteNumbers.lean
+  declaration: Arche.Lessons.Category.InfiniteNumbers.predecessor
+  scope: "Existence and uniqueness for any natural numbers object, trivial or not, and any product N × N. That 1 is terminal is not used. The values in sets are the companion predecessorValues."

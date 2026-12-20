@@ -1,8 +1,10 @@
 # Which pieces stay open?
 
-Try the [window test](../study/windows.html#window) before reading this
-guide. The guide contains answers. The [switchboard](../study/windows.html#switch)
-and [path question](../study/windows.html#paths) also accept direct entry.
+The HTML reading described in this note has been retired. It remains in git history.
+
+Try the window test before reading this
+guide. The guide contains answers. The switchboard
+and path question also accept direct entry.
 
 ## Blueprint for #233
 
@@ -24,13 +26,13 @@ a different partition and then asks why the two partitions agree.
 After seeing the window solution, its use here counts as assisted reuse.
 The prompts invite self-comparison. No score or capability is recorded.
 
-From the switchboard visit [one point in a product](../study/product-test.html).
+From the switchboard visit one point in a product.
 That detour starts with sets and functions. Its group question assumes
 homomorphisms. Return by closing the extra tab and name the open set
 omitted by testing the whole panel alone. This is an analogy about
 the range of a test. No result on products is transferred.
 The path detour instead uses a theorem. Try the
-[two-colour argument](../study/sine-curve.html#journey) to identify
+two-colour argument to identify
 which inclusion uses the connectedness of a path connected set.
 Return and consider how to keep a connected set from crossing the
 boundary of a path component.
@@ -151,8 +153,7 @@ the next suggested claim.
 
 ## Reproduce
 
-From the repository root with the [browser prerequisites](../study/README.md#reproduce-the-checks)
-installed, use the public files. An optional private `--copy "$PDF"`
+An optional private `--copy "$PDF"`
 on the source command checks the exact supplied edition.
 
 ```sh
@@ -163,7 +164,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests/test_windows.py tests/test_sine_curve.py tests/test_coverage.py
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/windows.test.cjs
 mkdir -p build
 python3 tools/validate_atoms.py --lean-checks > build/windows-atoms.lean
 cd lean

@@ -1,8 +1,8 @@
 # Which finite fields are actually there?
 
-[Try the question](../study/finite-towers.html) before reading the proof map.
-The shared [preview instructions](../study/README.md) include a keyboard route.
-The questions, detour and solutions work offline, including with scripting
+The HTML reading described in this note has been retired. It remains in git history.
+
+Try the question before reading the proof map. The questions, detour and solutions work offline, including with scripting
 disabled. Attempts last for this page only.
 
 ## Reading the evidence
@@ -71,16 +71,12 @@ acceptance are outstanding on this draft.
 
 ## Reproduce the checks
 
-Use the [preview setup](../study/README.md) and [shared pins](two-point-action.md).
 The [finite Sage replay](replays/fld.finite.eight.sage.json) tests 36 ordered
-inclusions in one field of size 4096. Only the Lean proof treats all stages.
-The import test was repeated at `f3b4ac90`, after the union field gained its
-negation step and the factorial stages their own certificate (#373).
-It prints the axiom sets of the principal declarations. On the
+inclusions in one field of size 4096. Only the Lean proof treats all stages. The import test was repeated at `f3b4ac90`, after the union field gained its
+negation step and the factorial stages their own certificate (#373). It prints the axiom sets of the principal declarations. On the
 pinned toolchain these are `propext`, `Classical.choice` and `Quot.sound`.
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/finite-towers.test.cjs
 python3 tools/source.py F.x11.18
 python3 tools/source.py fld.finite.directed-exhaustion.witness
 python3 tools/source.py F.x11.20

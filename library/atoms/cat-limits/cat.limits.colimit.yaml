@@ -1,0 +1,39 @@
+id: cat.limits.colimit
+kind: definition
+cluster: cat-limits
+status: draft
+body: |-
+  **Definition (cocone, colimit).** Let $D$ be a diagram in a category $C$ ([[cat.limits.diagram]]).
+
+  - A *cocone* $(V, c_j)$ under $D$ is an object $V$ with one arrow $c_j \colon D_j \to V$ for each index $j$, such that $c_l \circ D_e = c_k$ for every edge $e \colon k \to l$.
+  - A *map of cocones* from $(V, c_j)$ to $(W, d_j)$ is an arrow $u \colon V \to W$ with $u \circ c_j = d_j$ for every $j$.
+  - A cocone $(L, \lambda_j)$ is a *colimit* of $D$ if for every cocone $(V, c_j)$ under $D$ there is exactly one map of cocones from $(L, \lambda_j)$ to $(V, c_j)$, that is, exactly one $u \colon L \to V$ with $u \circ \lambda_j = c_j$ for every $j$.
+
+  *Directions.* These are the definitions of cone and limit with all arrows reversed. The legs now point away from the diagram, and the mediating arrow leaves $L$. So every cocone is obtained from the colimit by one further arrow. The exact relation with limits in $C^{op}$ is [[cat.limits.dual]].
+
+  *Example.* For the diagram with one index and the object $X$, a cocone is an arrow $c \colon X \to V$. The cocone $(X, 1_X)$ is a colimit, because $u \circ 1_X = c$ has the one solution $u = c$.
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.limits.diagram
+- cat.limits.dual
+annotations:
+  provenance:
+  - 'Written by Archē for #499.'
+requires:
+- atom: cat.limits.diagram
+  capability: read
+  reason: A cocone is a cocone under a diagram.
+- atom: cat.products.arrows
+  capability: read
+  reason: Compare composites of two arrows.
+relations:
+- relation: equivalent-to
+  target: cat.cofinal.colimit
+  reason: The same universal condition. The atoms there use it for diagrams over a poset.
+- relation: generalises
+  target: cat.cofinal.cocone
+  reason: That definition is written for diagrams with a poset as shape.
+- relation: contrasts-with
+  target: cat.limits.limit
+  reason: There the mediating arrow ends at L, here it starts there.

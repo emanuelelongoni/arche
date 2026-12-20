@@ -1,0 +1,63 @@
+id: cat.complete.finite-limits.proof
+kind: proof
+cluster: cat-complete
+status: draft
+body: |-
+  *Idea.* A limit is an equaliser between two products. For a finite diagram both products are finite, and finite products can be built from a terminal object and products of two objects.
+
+  *Step 1: from clause 2 to clause 1.* Let $C$ satisfy clause 2, and let $D$ be a finite diagram with $n$ indices and $m$ edges. By clause 3 of [[cat.families.finite-products]] the category $C$ has all finite products. So the $n$ objects of $D$ have a product $P$. The targets of the $m$ edges also have a product $Q$, in which an object is repeated if it is the target of several edges. By assumption the two arrows $v, w \colon P \to Q$ of [[cat.complete.equaliser-of-products]] have an equaliser. Clause 3 of that theorem says that its source, with suitable legs, is a limit of $D$. This is the decisive step.
+
+  *Step 2: from clause 1 to clause 3.* The empty diagram and the corners are finite diagrams. A limit of the empty diagram is a terminal object ([[cat.limits.familiar]]). A limit of a corner, without its leg to the common target, is a pullback ([[cat.pullback.two-forms]]).
+
+  *Step 3: from clause 3 to clause 2.* Let $C$ have a terminal object and all pullbacks. Then any two objects have a product, by clause 2 of [[cat.pullback-laws.over-terminal]]. Any two parallel arrows have an equaliser, by clause 2 of [[cat.pullback-laws.equalisers]]. $\blacksquare$
+
+  *Where the terminal object is used in step 1.* It is needed when $n = 0$ or $m = 0$. A diagram without edges leads to $m = 0$, and then $Q$ is a terminal object.
+
+  *What step 1 needs for one diagram.* One product of $n$ objects, one of $m$ objects, and one equaliser.
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.complete.equaliser-of-products
+- cat.families.finite-products
+- cat.limits.familiar
+- cat.pullback-laws.equalisers
+- cat.pullback-laws.over-terminal
+- cat.pullback.two-forms
+proves: cat.complete.finite-limits
+annotations:
+  provenance:
+  - 'Written by Archē for #514.'
+requires:
+- atom: cat.complete.equaliser-of-products
+  capability: apply
+  reason: It turns two products and an equaliser into a limit.
+- atom: cat.families.finite-products
+  capability: apply
+  reason: A terminal object and binary products give all finite products.
+- atom: cat.limits.familiar
+  capability: apply
+  reason: A terminal object is a limit of the empty diagram.
+- atom: cat.pullback.two-forms
+  capability: apply
+  reason: A pullback is a limit of a corner.
+- atom: cat.pullback-laws.over-terminal
+  capability: apply
+  reason: Products from pullbacks and a terminal object.
+- atom: cat.pullback-laws.equalisers
+  capability: apply
+  reason: Equalisers from pullbacks and a terminal object.
+steps:
+- id: build
+  output: Two finite products and one equaliser give the limit of a finite diagram.
+- id: instances
+  output: Terminal objects and pullbacks are limits of finite diagrams.
+- id: back
+  output: Pullbacks and a terminal object give binary products and equalisers.
+lean:
+  path: lean/Arche/Lessons/Category/FiniteLimits.lean
+  declaration: Arche.Lessons.Category.FiniteLimits.finiteLimits
+  scope: >-
+    The equivalence of the three clauses for every category. A finite shape has finitely many
+    indices and finitely many edges in all, taken from any two universes. Step 1 is
+    finiteFromTwo with the construction of limitOfEqualiser, step 2 is in smallShapes, step 3 is
+    twoFromThree, which uses the certificates of cat.pullback-laws.over-terminal and cat.pullback-laws.equalisers. The finite products come from the certificate of cat.families.finite-products.

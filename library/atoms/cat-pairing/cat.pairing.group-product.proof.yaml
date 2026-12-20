@@ -1,0 +1,55 @@
+id: cat.pairing.group-product.proof
+kind: proof
+cluster: cat-pairing
+status: draft
+body: |-
+  *Idea.* A code is known once its two readings are known. Both readings turn $\diamond$ into a group product, so every law can be checked reading by reading.
+
+  *Step 1: readings decide equality.* If $\pi_1(o) = \pi_1(o')$ and $\pi_2(o) = \pi_2(o')$, then $o = \mathrm{pr}(\pi_1(o), \pi_2(o)) = \mathrm{pr}(\pi_1(o'), \pi_2(o')) = o'$ by rule (II).
+
+  *Step 2: readings of a product.* By rule (I), $\pi_1(o \diamond o') = \pi_1(o) \pi_1(o')$ and $\pi_2(o \diamond o') = \pi_2(o) \pi_2(o')$. So once $O$ is known to be a group, the projections are homomorphisms. With $o = \mathrm{pr}(x, y)$ and $o' = \mathrm{pr}(x', y')$ the definition becomes $\mathrm{pr}(xx', yy')$, again by rule (I).
+
+  *Step 3: the group laws.* The first readings of $(o \diamond o') \diamond o''$ and $o \diamond (o' \diamond o'')$ are $(gg')g''$ and $g(g'g'')$, where $g, g', g''$ are the first readings of the three codes. They are equal in $G$. The second readings are equal in $H$ for the same reason. By step 1 the operation is associative.
+
+  Let $k = \mathrm{pr}(e, d)$, with readings $e$ and $d$. Then $k \diamond o$ and $o \diamond k$ have the same readings as $o$, so they equal $o$.
+
+  Let $o = \mathrm{pr}(x, y)$ and $\bar o = \mathrm{pr}(x^{-1}, y^{-1})$. Both $o \diamond \bar o$ and $\bar o \diamond o$ have the readings $e$ and $d$, so they equal $k$. This proves part 1.
+
+  *Step 4: the comparison.* By [[cat.pairing.scheme-comparison]], $f$ is a bijection. Every code is $\mathrm{pr}(x, y)$ for some $x$ and $y$, by rule (II). Now
+  $$f\big( \mathrm{pr}(x, y) \diamond \mathrm{pr}(x', y') \big) = f(\mathrm{pr}(xx', yy')) = \mathrm{pr}'(xx', yy') = \mathrm{pr}'(x, y) \diamond' \mathrm{pr}'(x', y') .$$
+  The last member is $f(\mathrm{pr}(x, y)) \diamond' f(\mathrm{pr}(x', y'))$. So $f$ preserves products, and it is an isomorphism. $\blacksquare$
+
+  *Where the rules enter.* Rule (I) computes the readings of a product. Rule (II) is needed to conclude from equal readings to equal codes. With members of $O$ that are no codes, $k$ would not be an identity for them.
+source:
+  path: library/evidence/smith-products.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #488.'
+requires:
+- atom: cat.pairing.scheme
+  capability: apply
+  reason: "Rule (I) reads products, rule (II) identifies codes with equal readings."
+- atom: cat.pairing.scheme-comparison
+  capability: apply
+  reason: "It supplies the bijection in part 2 and its formula on codes."
+- atom: grp.foundations.group
+  capability: apply
+  reason: "Use the laws of G and H for the readings, and establish them for codes."
+proves: cat.pairing.group-product
+steps:
+- id: detect
+  output: "Codes with equal readings are equal."
+- id: read
+  output: "Each projection turns the new product into the old one."
+- id: laws
+  output: "All group laws hold because they hold for both readings."
+  after:
+  - detect
+  - read
+- id: compare
+  output: "The bijection between two schemes preserves products."
+lean:
+  path: lean/Arche/Lessons/Category/PairingSchemes.lean
+  declaration: Arche.Lessons.Category.PairingSchemes.groupProduct
+  scope: "The group laws on codes, the identity, inverses, the projections as homomorphisms, and the isomorphism between the products of two schemes as the only function that respects pairing. Any universes."

@@ -1,8 +1,10 @@
 # Which factor survives?
 
-[Open the question](../study/witt.html) before reading the proof map below.
+The HTML reading described in this note has been retired. It remains in git history.
+
+Open the question before reading the proof map below.
 The page works offline. Attempt VII.5.13 on its own or start at
-[Witt’s five-part problem](../study/witt.html#whole). Both offer return
+Witt’s five-part problem. Both offer return
 links to the same notes. The text boxes hold work on the page only.
 No attempt is assessed. With scripts enabled, closed solutions also
 stay out of browser Find. With scripts disabled, native disclosures
@@ -99,15 +101,13 @@ python3 tools/source.py A.xVII.5.14
 python3 tools/source.py ring.witt.quotient.proof
 python3 tools/work.py coverage --edition A --passage A.p472-475 --unit A.xVII.5.14 --part deduction
 python3 -m pytest -q tests/test_witt.py
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/witt.test.cjs
 python3 tools/validate_atoms.py --report
 cd lean
 lake build
 lake env lean ../tests/witt.lean
 lake env lean ../tests/witt_conventions.lean
 ```
-
-See [study setup](../study/README.md) for Playwright. The pinned project
+The pinned project
 also imports the TauCeti action and Yoneda material. The numerical
 proofs use Mathlib. The import checks guard the declared axiom sets.
 

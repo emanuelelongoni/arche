@@ -1,0 +1,33 @@
+id: top.interchange.units-agree
+kind: statement
+cluster: top-interchange
+status: draft
+body: |-
+  Let $H$ and $V$ be two binary operations on a set, each with its own two-sided unit: $e$ for $H$ and $f$ for $V$. Suppose interchange holds,
+
+  $$H(V(a, c), V(b, d)) = V(H(a, b), H(c, d)) \quad \text{for all } a, b, c, d .$$
+
+  Then $e = f$.
+
+  So the common unit assumed in the Eckmann–Hilton argument [[top.interchange.laws]] need not be assumed. Two operations with units that satisfy interchange are the same operation, and it is commutative.
+source:
+  path: library/evidence/smith-products.md
+references:
+- top.interchange.laws
+annotations:
+  provenance:
+  - 'Written by Archē for #501.'
+requires:
+- atom: top.interchange.grid
+  capability: read
+  reason: "This is the interchange law, with H read across and V read down."
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: "Each operation has its own two-sided unit."
+- atom: top.interchange.laws
+  capability: apply
+  reason: "Once the units agree, it gives the last sentence."
+relations:
+- relation: generalises
+  target: top.interchange.laws
+  reason: "The hypothesis of one common unit is replaced by a unit for each operation."

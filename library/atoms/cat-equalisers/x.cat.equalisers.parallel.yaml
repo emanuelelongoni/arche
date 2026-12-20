@@ -1,0 +1,43 @@
+id: x.cat.equalisers.parallel
+kind: problem
+cluster: cat-equalisers
+status: draft
+body: |-
+  Work in an arbitrary category, except where one is named.
+
+  (a) In the category of a preorder there is at most one arrow from any object to any other. Show that every pair of parallel arrows in it has an equaliser.
+
+  (b) Let $G$ be a group, read as a category with one object. The arrows are the elements of $G$, and $g \circ h = gh$. Show that two different arrows have no equaliser.
+
+  (c) Let $e$ be an equaliser of $f$ and $g$. Show that $e$ is monic.
+
+  (d) Suppose that the equaliser $e$ in (c) is also epic. Show that $e$ is an isomorphism.
+source:
+  path: library/evidence/smith-equalisers.md
+task:
+  level: 1
+  marking: judged
+  form: prove
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #502.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: Every part asks about forks and equalisers.
+- atom: cat.order.thin
+  capability: read
+  reason: Part (a) is about the category of a preorder.
+- atom: cat.group.one-object
+  capability: read
+  reason: Part (b) is about a group read as a category.
+- atom: cat.cancel.mono
+  capability: read
+  reason: Part (c) asks for a monic arrow.
+- atom: cat.cancel.epi
+  capability: read
+  reason: Part (d) assumes an epic arrow.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Part (d) asks for an inverse.

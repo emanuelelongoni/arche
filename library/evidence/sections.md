@@ -1,27 +1,29 @@
 # Can you change the lifts?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M079 · [#241](https://github.com/emanuelelongoni/arche/issues/241) ·
-[Read offline](../study/sections.html) · [Drafts](../atoms/sections/) ·
+[Drafts](../atoms/sections/) ·
 [Blueprint](../clusters/sections.json) · [Proofs](../../lean/Arche/Lessons/Sections.lean) ·
 [Public import](../../tests/sections.lean)
 
 ## Reading choices
 
-* [The table](../study/sections.html#lifts) needs multiplication and arithmetic
+* The table needs multiplication and arithmetic
   modulo 7 and 3. Take the displayed group as given. The shorter reading
   retains the conventions for a reader who knows sections. Try to make all
   nine entries zero at once. The hints separate measuring a difference from
   choosing the new lifts.
-* [The proof](../study/sections.html#argument) starts anew with an arbitrary
+* The proof starts anew with an arbitrary
   extension, given a section. It needs homomorphisms, conjugation, the
   inverse of a product and cancellation. The room calculation at the end
   substitutes one actual change into the abstract formula.
-* [The other side](../study/sections.html#right) gives the product and
+* The other side gives the product and
   differential locally. Compare the chosen side and the sign against
   one product. Changing the sign alone and leaving the right-hand data
   unchanged give two distinct wrong answers. The hints ask first about
   order and then about the arguments in the formula.
-* Visit [the counters](../study/balance.html) to compare allowed changes
+* Visit the counters to compare allowed changes
   of representatives. This is an analogy. Return by closing the second
   tab. No earlier visit or solution is assumed. The two exercises share
   a group and technique, so seeing one solution qualifies later practice.
@@ -85,7 +87,7 @@ on this extension and no assertion that a section was constructively chosen.
 
 ## Reproduce
 
-Use the [offline setup](../study/README.md#reproduce-the-checks). Run
+Run
 expensive checks one at a time.
 
 ```sh
@@ -96,7 +98,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests/test_sections.py
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/sections.test.cjs
 (cd lean && export LEAN_NUM_THREADS=2 && lake exe cache get && lake build && lake env lean ../tests/sections.lean)
 python3 tools/validate_atoms.py --lean-checks > lean/.lake/sections-namechecks.lean
 (cd lean && LEAN_NUM_THREADS=2 lake env lean .lake/sections-namechecks.lean)

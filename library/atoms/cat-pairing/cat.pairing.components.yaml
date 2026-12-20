@@ -1,0 +1,21 @@
+id: cat.pairing.components
+kind: statement
+cluster: cat-pairing
+status: draft
+body: |-
+  In any category let $(P, p_1, p_2)$ be a product of $X$ and $Y$, and let $S$ be any object.
+
+  1. *Equal pairings have equal components.* For $a, a' : S \to X$ and $b, b' : S \to Y$, $\langle a, b \rangle = \langle a', b' \rangle$ if and only if $a = a'$ and $b = b'$.
+  2. *Every arrow into $P$ is a pairing.* For $u : S \to P$, $u = \langle p_1 \circ u,\ p_2 \circ u \rangle$. In particular $\mathrm{id}_P = \langle p_1, p_2 \rangle$.
+
+  So an arrow from $S$ into the product is the same thing as a pair of arrows from $S$, one into each factor. This holds although $\langle a, b \rangle$ is one arrow of the category and need not be an ordered pair.
+source:
+  path: library/evidence/smith-products.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #494.'
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: "The pairing is the one arrow with the two prescribed projections."

@@ -1,7 +1,6 @@
 # Where does the source argument stop?
 
-The [study route](../../library/study/finite-towers.html) keeps the answer
-hidden. The work report below reveals the disputed steps.
+The work report below reveals the disputed steps.
 
 Run from the root with Python 3, PyYAML and jsonschema. Start with the short
 edition report, then narrow the list to physical pages 212–215.

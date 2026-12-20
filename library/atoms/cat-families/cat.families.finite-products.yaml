@@ -1,0 +1,31 @@
+id: cat.families.finite-products
+kind: statement
+cluster: cat-families
+status: draft
+body: |-
+  **Theorem (finite products from a terminal object and binary products).** Let $C$ be a category.
+
+  1. *One factor.* Every object $X$, with $1_X$ as its only projection, is a product of the family with the single member $X$. So products with one factor exist in every category.
+  2. *One or more factors.* If $C$ has all binary products, then every family $X_1, \dots, X_n$ with $n \ge 1$ has a product. For $n \ge 2$ we can take
+     $$(\cdots((X_1 \times X_2) \times X_3) \cdots) \times X_n ,$$
+     with composites of the given projections as projections.
+  3. *All finite families.* $C$ has all finite products if and only if it has a terminal object and all binary products.
+
+  The terminal object in clause 3 cannot be left out ([[cat.families.finite]] has an example). It is the product of no factors, and binary products cannot produce it.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.families.finite
+annotations:
+  provenance:
+  - 'Written by Archē for #496.'
+requires:
+- atom: cat.families.finite
+  capability: read
+  reason: The statement compares the two notions defined there.
+- atom: cat.families.product
+  capability: read
+  reason: The statement is about products of families.
+- atom: cat.cancel.initial
+  capability: read
+  reason: Clause 3 asks for a terminal object.

@@ -1,0 +1,38 @@
+id: cat.duality.co-notions
+kind: definition
+cluster: cat-duality
+status: draft
+body: |-
+  **Definition (co-widgets).** Suppose that some notion, call it a *widget*, is defined for every category by a condition on objects and arrows. A *co-widget* of a category $C$ is a widget of $C^{op}$.
+
+  If the condition is a formula $\varphi$ of the language of [[cat.duality.language]], then the co-widgets of $C$ are the objects and arrows that satisfy $\varphi^{op}$ in $C$ ([[cat.duality.opposite-reading]]). So to write out what a co-widget of $C$ is, reverse every arrow and every composite in the definition of a widget.
+
+  *Example.* A product of $X$ and $Y$ is an object $P$ with arrows $p_1 \colon P \to X$ and $p_2 \colon P \to Y$, such that for all $a \colon S \to X$ and $b \colon S \to Y$ there is exactly one $u \colon S \to P$ with $p_1 \circ u = a$ and $p_2 \circ u = b$ ([[cat.products.binary]]). Reverse the arrows. A *coproduct* of $X$ and $Y$ is an object $P$ with arrows $i_1 \colon X \to P$ and $i_2 \colon Y \to P$, such that for all $a \colon X \to S$ and $b \colon Y \to S$ there is exactly one $u \colon P \to S$ with $u \circ i_1 = a$ and $u \circ i_2 = b$ ([[cat.biproduct.coproduct]]).
+
+  *Names.* The prefix is a convention, and some dual pairs have names of their own: monic and epic, initial and terminal, left and right inverse ([[cat.duality.notions]]). An isomorphism is its own dual, so nobody speaks of co-isomorphisms.
+
+  *Twice.* A co-widget of $C^{op}$ is a widget of $C$, because reversing twice gives back $C$ ([[cat.square.twice]]).
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.duality.language
+- cat.duality.opposite-reading
+- cat.products.binary
+- cat.biproduct.coproduct
+- cat.duality.notions
+- cat.square.twice
+annotations:
+  provenance:
+  - 'Written by Archē for #478.'
+requires:
+- atom: cat.square.opposite
+  capability: read
+  reason: Co-widgets are defined by means of the opposite category.
+- atom: cat.duality.opposite-reading
+  capability: read
+  reason: It translates the definition into a condition on C itself.
+lean:
+  path: lean/Arche/Lessons/Category/FormalDuality.lean
+  declaration: Arche.Lessons.Category.FormalDuality.coproductIsCoProduct
+  scope: 'Only the example: for two arrows i₁ and i₂ into P, the printed condition for a coproduct in a category
+    is the condition for a product in the opposite category.'

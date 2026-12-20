@@ -1,0 +1,25 @@
+id: x.cat.power-objects.unique
+kind: problem
+cluster: cat-power-objects
+status: draft
+body: |-
+  (a) Suppose that an object $Y$ of a category has two power objects, $PY$ with $\varepsilon$ and $P'Y$ with $\varepsilon'$. Show that $PY \cong P'Y$. You may use that two pullback squares side by side form a pullback. (The proof that subobject classifiers are unique can serve as a model.)
+
+  (b) In the category of sets let $Y = \lbrace 1, 2 \rbrace$. Let $PY$ be the set of all subsets of $Y$ and let $\ni_Y$ consist of the pairs $(U, y)$ with $y \in U$. Let $P'Y$ be the set of all functions $h \colon Y \to \lbrace \mathsf{yes}, \mathsf{no} \rbrace$, and let $\ni'_Y$ consist of the pairs $(h, y)$ with $h(y) = \mathsf{yes}$. Find the isomorphism $j \colon PY \to P'Y$ of part (a). List its four values. Suppose that someone takes the bijection $j'$ that sends $U$ to the characteristic function of the complement of $U$. Where does the argument of (a) exclude it?
+source:
+  path: library/evidence/smith-classifiers.md
+references: []
+task:
+  level: 2
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #524.'
+requires:
+- atom: cat.power-objects.power-object
+  capability: read
+  reason: It defines power objects.
+- atom: cat.classifiers.unique
+  capability: read
+  reason: It is named as a model.

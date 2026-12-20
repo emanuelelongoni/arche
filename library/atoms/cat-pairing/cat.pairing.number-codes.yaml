@@ -1,0 +1,38 @@
+id: cat.pairing.number-codes
+kind: example
+cluster: cat-pairing
+status: draft
+body: |-
+  Pair-objects need not be new things. Two examples use numbers and sets.
+
+  *Method.* By clause 5 of [[cat.pairing.scheme-laws]] it is enough to have a function $c$ of two arguments for which different pairs have different values. Then its set of values, with $c$ as pairing function, is a pairing scheme for exactly one choice of projections.
+
+  **Powers of two and three.** For natural numbers $m, n \ge 0$ let $c(m, n) = 2^m 3^n$. Suppose $2^m 3^n = 2^{m'} 3^{n'}$, where we may assume $m \le m'$. Divide by $2^m$ to get $3^n = 2^{m' - m} 3^{n'}$. The left side is odd, so $m' = m$. Then $3^n = 3^{n'}$, and $n = n'$. So this is a scheme for pairing numbers with numbers. The codes are the numbers of the form $2^m 3^n$, and the projections read the exponents of $2$ and of $3$. For example $72 = 2^3 3^2$ is the code of $3$ with $2$. Not every number is a code, for instance $5$ is not. A scheme only needs all members of its own set $O$ to be codes.
+
+  **Kuratowski's sets.** For $x \in X$ and $y \in Y$ let $c(x, y) = \lbrace \lbrace x \rbrace, \lbrace x, y \rbrace \rbrace$. We recover the entries from $k = c(x, y)$. The entry $x$ is the only object that belongs to every member of $k$. The objects that belong to some member of $k$ are $x$ and $y$. If there is such an object other than $x$, it is $y$, and otherwise $y = x$. So $k$ determines $x$ and $y$, and this is a pairing scheme for any two sets. When $x = y$ the code is $\lbrace \lbrace x \rbrace \rbrace$, a set with one member. What the members of such a code are is the subject of [[cat.pairing.kuratowski]].
+
+  The number $2^m 3^n$ and Kuratowski's set are built in quite different ways. For pairing natural numbers both do the job, and by [[cat.pairing.scheme-comparison]] exactly one bijection between the two sets of codes respects pairing.
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.pairing.kuratowski
+- cat.pairing.scheme-comparison
+- cat.pairing.scheme-laws
+annotations:
+  provenance:
+  - 'Written by Archē for #488.'
+requires:
+- atom: cat.pairing.scheme-laws
+  capability: apply
+  reason: "Clause 5 turns a faithful coding into a scheme on its set of values."
+- atom: cat.pairing.scheme-comparison
+  capability: apply
+  reason: "It compares the two schemes for natural numbers."
+relations:
+- relation: example-of
+  target: cat.pairing.scheme
+  reason: "Both codings satisfy rules (I) and (II) on their sets of values."
+lean:
+  path: lean/Arche/Lessons/Category/PairingSchemes.lean
+  declaration: Arche.Lessons.Category.PairingSchemes.numberCodes
+  scope: "Both codings on their sets of values, with the exponents as projections of the first, the codes 72 and 5, and the one bijection that respects pairing. Kuratowski's sets are formed for two sets of objects of one type."

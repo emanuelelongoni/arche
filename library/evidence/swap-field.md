@@ -1,6 +1,8 @@
 # Can squaring save a line?
 
-[Swap question](../study/swap-field.html#question) · [Trace challenge](../study/swap-field.html#practice) · [Involution return](../study/swap-field.html#return) · [Cluster](../clusters/swap-field.json) · [Proof source](../../lean/Arche/Lessons/SwapField.lean) · [Public check](../../tests/swap_field.lean)
+The HTML reading described in this note has been retired. It remains in git history.
+
+Swap question · Trace challenge · Involution return · [Cluster](../clusters/swap-field.json) · [Proof source](../../lean/Arche/Lessons/SwapField.lean) · [Public check](../../tests/swap_field.lean)
 
 Archē’s [M074 opening, #237](https://github.com/emanuelelongoni/arche/issues/237)
 asks what separability can tell us about finding a stable complement.
@@ -23,15 +25,15 @@ the calculation of the three lines.
 
 The [practice](../atoms/swap-field/x.lin.swap.trace.yaml) quotes the
 finite-field trace formula in degree two and can be entered directly.
-For ω + ω², follow the link to the [swap solution](../study/swap-field.html#swap-proof).
+For ω + ω², follow the link to the swap solution.
 Open it, read *Look for a moving pair* and use *Go to the trace test*.
 Your attempt stays in the box. The first hint asks for one test vector.
 The second asks for the cube and the order of the operations.
- The optional [averaging detour](../study/orbit-trace.html)
+ The optional averaging detour
 starts with four counters. Try the opening prediction before changing
 the arithmetic to compare traces of linear operators. Close that tab
 and resume the field calculation. The link back opens
-[Roman’s question](../study/swap-field.html#return) before the
+Roman’s question before the
 [numerator test](../atoms/swap-field/x.lin.swap.return.yaml).
 Notes last in the open page only. Nothing here grades an arbitrary proof.
 With scripts disabled, native disclosures still work and browser Find
@@ -86,16 +88,13 @@ are specified by identity and generator, with the relations
 
 The weight classification is independently claimable after checking current
 assignments. For [M033, #196](https://github.com/emanuelelongoni/arche/issues/196)
-the [separate reading](../study/involution.html) reuses the exercise and
+the separate reading reuses the exercise and
 recipe IDs. It treats the selected answer, injectivity, both inverse laws
 when 2 is invertible, the line obstruction and the general square-zero
 replacement. The [proof guide](involution.md) tracks the new draft claims.
 Missing this particular involution proves failure of this recipe only.
 
 ## Replay
-
-From the repository root with the [preview dependencies](../study/README.md)
-and pinned Lake environment run
 
 ```sh
 python3 tools/source.py L.x7.23.answer
@@ -106,7 +105,6 @@ python3 tools/validate_atoms.py --report
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 -m pytest -q tests
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/swap-field.test.cjs
 cd lean
 export LEAN_NUM_THREADS=2
 lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda

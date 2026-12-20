@@ -1,0 +1,39 @@
+id: cat.group.monoid
+kind: statement
+cluster: cat-group
+status: draft
+body: |-
+  **Theorem (monoids and categories with one object).** A monoid and a category with one object are the same information, arranged in two ways.
+
+  1. *From a monoid to a category.* Let $(M, \ast, e)$ be a monoid and choose any object $\bullet$. Take $\bullet$ as the only object, the elements of $M$ as the arrows from $\bullet$ to $\bullet$, and
+     $$a \circ b = a \ast b, \qquad 1_\bullet = e.$$
+     This is a category. We write $\mathcal{C}(M)$ for it.
+  2. *From a category to a monoid.* Let $\mathcal{C}$ be a category with exactly one object $c$. The arrows of $\mathcal{C}$, with composition as operation and $1_c$ as identity element, form a monoid. We write $\mathrm{End}(c)$ for it.
+  3. *There and back.* Starting from $M$, we get $M$ back: $\mathrm{End}(\bullet) = M$. Starting from $\mathcal{C}$, we get a category $\mathcal{C}(\mathrm{End}(c))$ with the same arrows, identity and composites. Only the name of the object may have changed. So $c \mapsto \bullet$, $f \mapsto f$ is a functor $\mathcal{C} \to \mathcal{C}(\mathrm{End}(c))$, and $\bullet \mapsto c$, $f \mapsto f$ is a functor that undoes it on both sides. If we choose $\bullet = c$, the two categories are equal.
+  4. *The other order.* We could also put $a \circ' b = b \ast a$ in part 1. With the same identity arrow this is a category too. It is the opposite of $\mathcal{C}(M)$, if an arrow of the opposite category is the same arrow with its ends exchanged. The two compositions on $M$ are equal exactly when $M$ is commutative.
+
+  The object $\bullet$ need not have anything to do with $M$. The arrows need not be functions either. If the arrows of $\mathcal{C}$ are too many for a set of the smallest universe, then the elements of $\mathrm{End}(c)$ are too.
+source:
+  path: library/evidence/smith-build.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #481.'
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The elements, the operation and the identity element become the arrows, the composition and the identity
+    arrow.
+- atom: cat.products.arrows
+  capability: read
+  reason: Read the axioms that a category has to satisfy.
+- atom: cat.forget.functor
+  capability: read
+  reason: Part 3 compares two categories by functors in both directions.
+- atom: cat.square.opposite
+  capability: read
+  reason: Part 4 identifies the reversed composition with the opposite category.
+relations:
+- relation: generalises
+  target: cat.group.one-object
+  reason: That theorem is part 1 for a group, with what the inverses add.

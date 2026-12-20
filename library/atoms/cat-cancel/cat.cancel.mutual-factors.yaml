@@ -1,0 +1,31 @@
+id: cat.cancel.mutual-factors
+kind: statement
+cluster: cat-cancel
+status: draft
+body: |-
+  **Theorem (monic arrows that factor through each other).** Let $r \colon R \to X$ and $s \colon S \to X$ be monic arrows of a category with the same target. Suppose that each factors through the other: there are arrows $g \colon R \to S$ and $h \colon S \to R$ with
+  $$s \circ g = r, \qquad r \circ h = s .$$
+  Then $g$ and $h$ are isomorphisms, and each is the inverse of the other.
+
+  So $R$ and $S$ are isomorphic, by an isomorphism that respects the arrows into $X$.
+source:
+  path: library/evidence/smith-arrows.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #477.'
+requires:
+- atom: cat.cancel.mono
+  capability: read
+  reason: Both arrows into X are monic.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The conclusion is that g and h are inverse isomorphisms.
+relations:
+- relation: generalises
+  target: cat.cues.inverses
+  reason: That is this theorem for injections between sets.
+- relation: illuminates
+  target: cat.receipts.sub
+  reason: Two monic arrows into D that factor through each other are identified there. Their sources are
+    then isomorphic.

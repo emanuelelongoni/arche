@@ -1,0 +1,34 @@
+id: cat.equalisers.epic
+kind: statement
+cluster: cat-equalisers
+status: draft
+body: |-
+  **Theorem (an epic equaliser is an isomorphism).** Let $e \colon E \to X$ be an equaliser of $f, g \colon X \to Y$ in a category. The following are equivalent.
+
+  1. $e$ is epic.
+  2. $f = g$.
+  3. $e$ is an isomorphism.
+
+  Every equaliser is monic ([[cat.pullback.cancel]]). But an arrow can be monic and epic without being an isomorphism ([[cat.cancel.balance]]). By this theorem, such an arrow is not an equaliser of any pair.
+source:
+  path: library/evidence/smith-equalisers.md
+references:
+- cat.pullback.cancel
+- cat.cancel.balance
+annotations:
+  provenance:
+  - 'Written by Archē for #502.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: The statement is about forks and equalisers in any category.
+- atom: cat.cancel.epi
+  capability: read
+  reason: Clause 1 asks whether e can be cancelled on the right.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Clause 3 says that e has an inverse.
+relations:
+- relation: contrasts-with
+  target: cat.cancel.iso-criteria
+  reason: There a monic arrow needs a right inverse to be an isomorphism. For an equaliser it is enough to be epic, and the right inverse is then found.

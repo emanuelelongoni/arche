@@ -1,0 +1,74 @@
+id: cat.build.quotient.proof
+kind: proof
+cluster: cat-build
+status: draft
+body: |-
+  *Idea.* To compose two classes, pick an arrow from each and compose. This makes sense only if another pick leads to the same class. The congruence condition allows us to change one arrow at a time, and that is enough.
+
+  *Step 1: change one arrow at a time.* This is the decisive step. Let $f \sim f' : A \to B$ and $g \sim g' : B \to D$. Composing $f \sim f'$ with $g$ on the left and $g \sim g'$ with $f'$ on the right gives
+  $$g \circ f \ \sim\ g \circ f' \ \sim\ g' \circ f'.$$
+  By transitivity $g \circ f \sim g' \circ f'$. This is part 1.
+
+  *Step 2: the data of the quotient.* Related arrows have the same source and the same target. So every class has a source and a target, and $[g]$ can be composed with $[f]$ when the target of $[f]$ is the source of $[g]$. By step 1 the class $[g \circ f]$ depends only on $[g]$ and $[f]$. It goes from the source of $f$ to the target of $g$.
+
+  *Step 3: the laws.* Let $f : A \to B$, $g : B \to D$ and $h : D \to E$ be arrows of $\mathcal{C}$. Every arrow of the quotient is the class of some arrow, so it is enough to compute
+  $$[h] \circ ([g] \circ [f]) = [h \circ (g \circ f)] = [(h \circ g) \circ f] = ([h] \circ [g]) \circ [f],$$
+  $$[f] \circ [1_A] = [f \circ 1_A] = [f] = [1_B \circ f] = [1_B] \circ [f].$$
+  This is part 2.
+
+  *Step 4: the functor $Q$.* By definition $Q(1_A) = [1_A]$ is the identity of $A$ in the quotient and $Q(g \circ f) = [g \circ f] = Q(g) \circ Q(f)$. Suppose that some other composition $\bullet$ of classes also makes $Q$ a functor. Then $[g] \bullet [f] = Q(g) \bullet Q(f) = Q(g \circ f) = [g \circ f]$ for all $f$ and $g$. Since every class has the form $[f]$, it is the composition of part 2. This is part 3.
+
+  *Step 5: the two extremes.* If $\sim$ is equality, then $[f] = \lbrace f \rbrace$. If $\sim$ relates all arrows with the same ends, then all arrows from $A$ to $B$ are in one class, and there is a class exactly when there is an arrow. $\blacksquare$
+
+  *Where the hypotheses enter.* Condition (i) gives each class its ends. Condition (ii) is used in step 1, once on each side. Transitivity joins the two changes.
+source:
+  path: library/evidence/smith-build.md
+proves: cat.build.quotient
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #483.'
+requires:
+- atom: cat.build.congruence
+  capability: apply
+  reason: Use both conditions, and the transitivity of the relation.
+- atom: grp.order.quotient-set
+  capability: apply
+  reason: Every class has a representative, and related arrows have the same class.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use the axioms of C on representatives.
+- atom: cat.forget.functor
+  capability: apply
+  reason: Check Q and use that it keeps composites.
+relations:
+- relation: same-idea-as
+  target: grp.order.well-defined-operation.proof-change-one-argument-at-a-time
+  reason: The same two changes, for one operation on a set.
+steps:
+- id: one-at-a-time
+  output: Changing first f and then g does not change the class of the composite.
+- id: data
+  output: Classes have ends, and composites of classes are well defined.
+  after:
+  - one-at-a-time
+- id: laws
+  output: The laws hold for classes because they hold for representatives.
+  after:
+  - data
+- id: functor
+  output: Q is a functor, and this determines the composition.
+  after:
+  - data
+- id: extremes
+  output: Equality changes nothing, and the largest congruence leaves at most one arrow between two objects.
+  after:
+  - data
+lean:
+  path: lean/Arche/Lessons/Category/BuildCategories.lean
+  declaration: Arche.Lessons.Category.BuildCategories.quotientLaws
+  scope: All three parts and both extremes, for any category in any two universes. Congruence is the definition
+    of cat.build.congruence, with condition (i) in the type. oneAtATime is step 1, Congruence.comp step 2,
+    quotientCategory step 3 and quotientFunctor step 4. The theorem states the two rules, the values of Q,
+    and that a composition of classes which Q respects is this one. equality and sameEnds are step 5. Mathlib's
+    quotient of a category is not used.

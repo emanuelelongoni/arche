@@ -1,0 +1,34 @@
+id: x.cat.pullback-laws.cut-and-slice
+kind: problem
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  (a) In a category let two commuting squares lie side by side:
+  $$\begin{array}{ccccc}
+  L & \xrightarrow{\;f\;} & M & \xrightarrow{\;g\;} & N \\
+  {\scriptstyle l}\downarrow & & {\scriptstyle m}\downarrow & & \downarrow{\scriptstyle n} \\
+  X & \xrightarrow[\;h\;]{} & Y & \xrightarrow[\;j\;]{} & Z
+  \end{array}$$
+  Suppose that the right-hand square and the outer rectangle are pullbacks. Show that the left-hand square is a pullback.
+
+  (b) Let $d_1 \colon D_1 \to V$ and $d_2 \colon D_2 \to V$ be arrows of a category $C$. They are also two objects of the slice category $C/V$. Let $p_1 \colon L \to D_1$ and $p_2 \colon L \to D_2$ satisfy $d_1 \circ p_1 = d_2 \circ p_2$. Which object of $C/V$ has $p_1$ and $p_2$ as arrows to $d_1$ and to $d_2$? Show that it is a product of $d_1$ and $d_2$ in $C/V$ if and only if $L$ with $p_1$ and $p_2$ is a pullback of $d_1$ and $d_2$ in $C$.
+source:
+  path: library/evidence/smith-pullbacks.md
+references: []
+task:
+  level: 2
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #512.'
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: Both parts are about pullbacks.
+- atom: cat.slices.slice-laws
+  capability: read
+  reason: Part (b) uses the slice category.
+- atom: cat.products.binary
+  capability: read
+  reason: Part (b) asks for a product.

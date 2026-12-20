@@ -6,7 +6,7 @@ Writers (Fable, in Claude Code) use the [group atom skill](../.claude/skills/wri
 
 ## Reading a record
 
-- `kind`, `id`, `cluster`, `body` and `source` identify the item and its origin. All records from this migration are drafts. For extracted material the inclusive line range locates the parent passage at the revision in [the source manifest](migration/revision.json). Several children can share a parent passage.
+- `kind`, `id`, `cluster`, `body` and `source` identify the item and its origin. All records from this migration are drafts. For extracted material the inclusive line range locates the parent passage at the revision in [the source manifest](migration/revision.json). Several children can share a parent passage. A source marked `original: true` is Archē’s own writing; its path names the evidence note that describes it, and it has no `part`.
 - `proves`, `solves` and `refutes` have exact target IDs. A witness can name the reusable mathematical object it uses. A comparison can name several proofs. Each local proof step can name preceding steps and a technique occurrence.
 - `requires` names a capability on a particular atom and gives the reason. Missing requirements are unassessed. A learner-facing consumer needs positive evidence for the complete prerequisite set before unlocking the corresponding material. The imported parent lesson's assumptions are historical evidence only.
 - `references` lists mentions. A historical document ID resolves to the archived record carrying that ID in its front matter. The report counts those documents separately. Mathematical prerequisites and proof targets must resolve to live atoms. Author notes about a solution's methods and other uses live in `annotations`. Source notes sometimes explicitly **exclude** a theorem from the argument. Treating every citation in such a note as a prerequisite would invert its meaning.
@@ -19,7 +19,7 @@ The [concrete group counterexample catalogue](atoms/zoo/grp.zoo.counterexamples.
 
 For a book exercise, [trace the prompt, supplied answer and proposed repair](sources/README.md). Run `python3 tools/source.py F.x11.19` or enter a draft successor ID to find its appearances.
 
-To see how much of Roman's *Group Theory* the atoms hold, and where, open the [book index](index/RG/README.md). It covers every result, example, exercise and printed answer, and lists what is missing. The same command follows it: `python3 tools/source.py RG.x5.11`.
+To see how much of Roman's *Group Theory* the atoms hold, and where, open the [book index](index/RG/README.md). It covers every result, example, exercise and printed answer, and lists what is missing. The same command follows it: `python3 tools/source.py RG.x5.11`. The [index of Smith](index/S/README.md) does the same for Chapters 1 to 26 of Smith's *Introducing Category Theory*, for example `python3 tools/source.py S.t64`.
 
 ## Worked paths through the data
 

@@ -1,14 +1,16 @@
 # What can we cross out?
 
-[Try the file](../study/cancellation.html) · [Try Set](../study/cancellation.html#sets)
-· [Try one round trip](../study/cancellation.html#split)
+The HTML reading described in this note has been retired. It remains in git history.
+
+Try the file · Try Set
+· Try one round trip
 · [Cluster](../clusters/cat-cancel.json) · [Source map](../sources/S.p084-087.cancel.json)
 · [Lean](../../lean/Arche/Lessons/Category/Cancellation.lean) · [Import](../../tests/cancellation.lean)
 
 ## Reading the tests
 
 Start cold with the filing rule, skip the composition reminder, or enter
-from the [integer slips](../study/round-trips.html#prediction). A file is
+from the integer slips. A file is
 represented by its status alone. We do not model changing its contents.
 The clerks use arbitrary parallel arrows of the stated category. Restricting
 their choices to actual moves is decisive.
@@ -18,7 +20,7 @@ supplies composition, the identity laws, function equality and the meaning
 of an isomorphism. The filing exercise asks for the two tests before naming
 them. The Set task repeats them in full. At the endpoint task, reuse just
 the [terminal definition](../atoms/cat-products/cat.products.empty.yaml).
-The [identity triangles](../study/opposite.html#dual) in M015 give a
+The identity triangles in M015 give a
 separate test of existence and uniqueness. Their objects are arrows in
 slice and coslice categories. Those proofs are optional. A reverse arrow
 in the original category would be a different demand from taking a star
@@ -80,28 +82,29 @@ appears in Chapters 8 and 9. The status names, clerks, practice and direct
 loop argument are Archē’s. Reporting one argument does not discharge every
 printed alternative or the survey of a passage.
 
+Since issue #466 the claims, examples and reader questions on these pages that
+the [index of Chapters 1 to 26](../index/S/README.md) lists are held by atoms. The
+index names the atom and gives the status of each. The task keys below are kept
+as names of places.
+
 | Passage | Opening use and named continuation |
 | --- | --- |
-| S.p084-087 (66–69) | Definitions 29–31, Theorems 12–15 for Set. Next **M016/S.p084-087/cancellation/composite** on 87. Prove Theorem 16(1)–(3) with the indicated direct and dual arguments, including the challenge in note 5. The monic halves of (1) and (3) are drafted as steps of the [retraction proof](../atoms/cat-cancel/cat.cancel.retraction.proof.yaml) for #352. Neither has its own atom. Retain the fork convention and decorations. Still open are broader hypotheses, Pos and Grp, the earlier Theorem 5 callback and footnotes. |
-| S.p088-091 (70–73) | Complete Definition 31. Theorem 18(1) supplies the result for a left inverse, with our own direct proof. First example in (2), empty exception in Theorem 19(1), section terminology in Definitions 32–33. The [monic half](../atoms/cat-cancel/cat.cancel.retraction.yaml) is drafted for #352 by the author's deduction via Theorem 16, with the [two-object witness](../atoms/cat-cancel/cat.cancel.monic-splits.witness.yaml) against its converse. `M016/S.p088-091/split/factor` still asks for that deduction in the epic half. Retain Theorem 17, the even-integer example, retraction construction, two directions of Choice, partition qualifications, Theorem 20, diagrams and geometric terminology. |
-| S.p092-095 (74–77) | Failure in §9.1, Definitions 34–35 and Set. `M016/S.p092-095/balance/preorder` changes the relation on a fixed pair. Still open are the general poset version, monoids, Theorems 21–24, Definition 36, examples, object identity discussion and Top footnote. |
-| S.p096-099 (78–81) | Initial and terminal functions on 99, continuing onto 100. `M016/S.p096-099/factor/image` builds the image factorisation with its hypotheses. Keep the remaining isomorphism discussion, Theorem 25, uniqueness comparison, groupoids and Chapter 10 motivation. Groups as categories in §9.5(a) are drafted in the [one-object map](../sources/S.p060-063.one-object.json) for #349. |
-| S.p100-103 (82–85) | Definition 38, Set example and specialisation of (3) to our order. `M016/S.p100-103/endpoint/unique` proves Theorems 28–29. Retain general preorder and other examples, null objects, Theorem 30, element motivation, notation and size qualifications. |
-| S.p104-107 (86–89) | No claimed coverage. `M016/S.p104-107/elements/separator` asks what points distinguish in Set and Grp. Preserve Definitions 41–45, Theorems 31–33, the broader probes and arrows to the initial object. |
+| S.p084-087 (66–69) | Definitions 29–31, Theorems 12–15 for Set. `M016/S.p084-087/cancellation/composite` on 87 is covered: Theorem 16 is in [`cat.cancel.monic-rules`](../atoms/cat-cancel/cat.cancel.monic-rules.yaml) and [`cat.cancel.epic-rules`](../atoms/cat-cancel/cat.cancel.epic-rules.yaml), with the direct and the dual argument, and note 5 is set in [a problem](../atoms/cat-duality/x.cat.duality.epic-rules.yaml). The special arrowheads are in [`cat.cancel.decorations`](../atoms/cat-cancel/cat.cancel.decorations.yaml). The epic half for Grp is proved since #480 in [`cat.group.epis`](../atoms/cat-group/cat.group.epis.yaml). The monic half for Grp, which is also Theorem 5, is in [`cat.cancel.monic-groups`](../atoms/cat-cancel/cat.cancel.monic-groups.yaml), the one for Pos in [`cat.cancel.monic-by-points`](../atoms/cat-cancel/cat.cancel.monic-by-points.yaml), and Theorems 12 and 14 for any category of functions in [`cat.cancel.by-underlying-function`](../atoms/cat-cancel/cat.cancel.by-underlying-function.yaml). |
+| S.p088-091 (70–73) | Complete Definition 31. Theorem 18(1) supplies the result for a left inverse, with our own direct proof. First example in (2), empty exception in Theorem 19(1), section terminology in Definitions 32–33. The [monic half](../atoms/cat-cancel/cat.cancel.retraction.yaml) is drafted for #352 by the author's deduction via Theorem 16, with the [two-object witness](../atoms/cat-cancel/cat.cancel.monic-splits.witness.yaml) against its converse. The epic half is in [`cat.cancel.loop`](../atoms/cat-cancel/cat.cancel.loop.yaml) and [`cat.cancel.epic-splits`](../atoms/cat-cancel/cat.cancel.epic-splits.yaml). Theorem 17, the even integers, the two readings of Choice, Theorem 20 and the retraction of the punctured plane are covered too, see [Chapter 8](../index/S/chapter-8.md). |
+| S.p092-095 (74–77) | Failure in §9.1, Definitions 34–35 and Set. `M016/S.p092-095/balance/preorder` changes the relation on a fixed pair. The inclusion of ℕ in ℤ among monoids is covered since #481 by [`cat.group.nat-int`](../atoms/cat-group/cat.group.nat-int.yaml). The general poset version, Theorems 21–24, Definition 36, the examples and the discussion of identifying isomorphic objects are covered, see [Chapter 9](../index/S/chapter-9.md). |
+| S.p096-099 (78–81) | Initial and terminal functions on 99, continuing onto 100. The image factorisation and its uniqueness for sets are covered since #482 by the atoms of [smith-subobjects.md](smith-subobjects.md). Theorem 25, the comparison of factorisations and the groupoids of §9.5 are covered, see [Chapter 9](../index/S/chapter-9.md). Groups as categories in §9.5(a) are drafted in the [one-object map](../sources/S.p060-063.one-object.json) for #349. |
+| S.p100-103 (82–85) | Definition 38, Set example and specialisation of (3) to our order. `M016/S.p100-103/endpoint/unique` proves Theorems 28–29. Null objects, Theorem 29, Theorem 30 and the number of ends are covered since #491 in [`cat-terminal`](../clusters/cat-terminal.json). The preorders and the other examples are in [`cat-ends-examples`](../clusters/cat-ends-examples.json), and the remarks on elements in [`cat-points`](../clusters/cat-points.json). |
+| S.p104-107 (86–89) | `M016/S.p104-107/elements/separator` is covered. Definitions 41, 43 and 44 are in the [separator map](../sources/S.p104-107.separator.json). Since #493 Definitions 42 and 45 and Theorems 31–33 are in [`cat-points`](../clusters/cat-points.json). Since #491 the initial separator and the arrows to an initial object are in [`cat-terminal`](../clusters/cat-terminal.json). |
 
-The next task on Theorem 16 can start directly with the cancellation
-definitions and [M015’s dual convention](../atoms/cat-square/cat.square.dual-rule.yaml).
-All six blocks still require a detailed survey of prose questions, diagrams,
-attributions and notes. No new issue, claim or completion is implied.
+The surveys of diagrams, attributions and notes in the six blocks are not recorded
+as done. No new issue, claim or completion is implied.
 
 ## Replay
 
-Open the HTML directly or use the [preview setup](../study/README.md).
 The source resolver accepts an optional `--copy "$PDF"` for an exact private
 edition. No private source is needed for the public reading or tests.
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/cancellation.test.cjs tests/round-trips.test.cjs tests/opposite.test.cjs
 python3 tools/source.py cat.cancel.balance.witness
 python3 tools/source.py S.p084-087.cancel
 python3 tools/work.py coverage --edition S --unit S.p084-087

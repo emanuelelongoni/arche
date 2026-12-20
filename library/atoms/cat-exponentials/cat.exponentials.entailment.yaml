@@ -1,0 +1,38 @@
+id: cat.exponentials.entailment
+kind: statement
+cluster: cat-exponentials
+status: draft
+body: |-
+  **Theorem (the conditional is an exponential).** Let $L$ be a language with sentences and structures, and let $\mathsf{Prop}_L$ be the category of its sentences, with one arrow from $X$ to $Y$ when $X \vDash Y$ ([[cat.examples.entailment]]). Suppose that $L$ has
+
+  - for any two sentences $X$, $Y$ a sentence $X \wedge Y$ that is true in exactly those structures in which both are true;
+  - for any two sentences $X$, $Y$ a sentence $X \to Y$ that is true in exactly those structures in which $X$ is not true or $Y$ is true.
+
+  Then for all sentences $B$ and $K$ the sentence $B \to K$ is an exponential of $K$ by $B$. So $\mathsf{Prop}_L$ has all exponentials. Evaluation is the arrow
+  $$(B \to K) \wedge B \;\longrightarrow\; K,$$
+  which records that $B \to K$ and $B$ together entail $K$. This is the rule of *modus ponens*.
+
+  That every arrow has a transpose means: if $A$ and $B$ together entail $K$, then $A$ alone entails $B \to K$. This is how one proves a conditional. Assume $B$, derive $K$, and then drop the assumption.
+
+  *Two meanings of an arrow.* The sentence $B \to K$ is an object of the category. The arrow $B \longrightarrow K$ of the category exists only when $B$ entails $K$.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.examples.entailment
+annotations:
+  provenance:
+  - 'Written by Archē for #506.'
+requires:
+- atom: cat.examples.entailment
+  capability: read
+  reason: It defines the category of sentences.
+- atom: cat.product-examples.entailment
+  capability: read
+  reason: Conjunctions are the products.
+- atom: cat.transpose.all
+  capability: read
+  reason: It says what an exponential is.
+relations:
+- relation: specialises
+  target: cat.exponentials.preorder
+  reason: Entailment is a preorder, and the conditional is the weakest premise.

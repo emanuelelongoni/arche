@@ -1,0 +1,21 @@
+id: cat.subobjects.always-has-image
+kind: refuted-claim
+cluster: cat-subobjects
+status: draft
+body: |-
+  **False: "in every category, every arrow has an image."**
+
+  *Why it is tempting.* It is true in the category of sets ([[cat.subobjects.image-of-function]]). Also, every arrow $f \colon X \to Y$ factors through at least one subobject of $Y$, namely $(Y, 1_Y)$.
+
+  *What is missing.* Among the subobjects through which $f$ factors there need not be a least one. The object that would be the source of the image may not belong to the category.
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.subobjects.image-of-function
+annotations:
+  provenance:
+  - 'Written by Archē for #519.'
+requires:
+- atom: cat.subobjects.image
+  capability: read
+  reason: The claim is that such a subobject always exists.

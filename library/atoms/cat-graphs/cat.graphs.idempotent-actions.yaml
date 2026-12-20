@@ -1,0 +1,30 @@
+id: cat.graphs.idempotent-actions
+kind: statement
+cluster: cat-graphs
+status: draft
+body: |-
+  **Theorem (actions of the two-element monoid with a zero).** Let $M_2$ be the monoid $\lbrace 0, 1 \rbrace$ under multiplication of numbers, with identity element $1$.
+
+  1. If $M_2$ acts on a set $X$, then $x \mapsto 0 \cdot x$ is an idempotent function.
+  2. If $e \colon X \to X$ is idempotent, then $1 \cdot x = x$ and $0 \cdot x = e(x)$ define an action of $M_2$ on $X$.
+  3. These two passages undo each other. So an action of $M_2$ on $X$ is the same information as an idempotent function $X \to X$.
+  4. Let $M_2$ act on $X$ and on $Y$, and let $e$ and $d$ be the functions $x \mapsto 0 \cdot x$ and $y \mapsto 0 \cdot y$. A function $j \colon X \to Y$ is equivariant exactly when $j \circ e = d \circ j$.
+  5. Hence the category of $M_2$-sets ([[cat.graphs.monoid-action]]) and the category $\mathsf{M}_2$ of sets with an idempotent ([[cat.graphs.idempotent-set]]) are isomorphic. The passages in 1 and 2, together with $j \mapsto j$ on arrows, are functors, and each is the inverse of the other.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.graphs.idempotent-set
+- cat.graphs.monoid-action
+annotations:
+  provenance:
+  - 'Written by Archē for #487.'
+requires:
+- atom: cat.graphs.monoid-action
+  capability: read
+  reason: It defines actions of a monoid and equivariant functions.
+- atom: cat.graphs.idempotent-set
+  capability: read
+  reason: It defines the category on the other side.
+- atom: cat.forget.functor
+  capability: read
+  reason: Part 5 speaks of functors.

@@ -1,0 +1,34 @@
+id: cat.ends-examples.sentences.proof
+kind: proof
+cluster: cat-ends-examples
+status: draft
+body: |-
+  *Idea.* Entailment is a preorder. So by clause 1 of [[cat.ends-examples.preorder]] an initial sentence is one that entails every sentence, and a terminal sentence is one that every sentence entails.
+
+  *Clause 1.* Let $X$ be false in every structure, and let $Y$ be any sentence. There is no structure in which $X$ is true and $Y$ is false. So $X \vDash Y$, and $X$ is initial. If $X$ is true in every structure, then every $Y$ entails $X$, and $X$ is terminal.
+
+  *Clause 2.* Let $X$ be initial. Then $X \vDash \neg X$. If $X$ were true in some structure, $\neg X$ would be true there too, and so $X$ would be false there. This is a contradiction. So $X$ is false in every structure. Now let $X$ be terminal. Then $\neg X \vDash X$. If $X$ were false in some structure, $\neg X$ would be true there, and so $X$ would be true there. This is again a contradiction. So $X$ is true in every structure. $\blacksquare$
+source:
+  path: library/evidence/smith-standard.md
+references:
+- cat.ends-examples.preorder
+proves: cat.ends-examples.sentences
+annotations:
+  provenance:
+  - 'Written by Archē for #492.'
+requires:
+- atom: cat.ends-examples.preorder
+  capability: apply
+  reason: "Initial means minimum and terminal means maximum."
+- atom: cat.examples.entailment
+  capability: apply
+  reason: "An arrow X → Y means that Y is true wherever X is true."
+steps:
+- id: existence
+  output: "False sentences entail everything, and true ones follow from everything."
+- id: no-others
+  output: "Compared with its own negation, an initial sentence is false everywhere and a terminal one is true everywhere."
+lean:
+  path: lean/Arche/Lessons/Category/EndsExamples.lean
+  declaration: Arche.Lessons.Category.EndsExamples.sentences
+  scope: "Both clauses, for any relation of truth between structures and sentences. Negation is assumed only for clause 2. The case of the preorder is minimum_iff, from the certificate of cat.ends-examples.preorder."

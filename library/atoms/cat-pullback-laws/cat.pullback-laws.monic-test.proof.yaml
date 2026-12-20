@@ -1,0 +1,42 @@
+id: cat.pullback-laws.monic-test.proof
+kind: proof
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  *Idea.* A factor through two identities has to be both legs at once. So a commuting pair factors exactly when its two members are equal.
+
+  *Step 1: what a factor is.* Let $a, b \colon T \to X$. An arrow $u \colon T \to X$ satisfies $1_X \circ u = a$ and $1_X \circ u = b$ if and only if $a = u = b$. So there is such a $u$ if and only if $a = b$, and then there is only one.
+
+  *Step 2: if $f$ is monic.* Let $f \circ a = f \circ b$. Then $a = b$, so by step 1 the pair has exactly one factor. Since $f \circ 1_X = f \circ 1_X$, the square is a pullback.
+
+  *Step 3: if the square is a pullback.* Let $f \circ a = f \circ b$. The pair factors through the square, so $a = b$ by step 1. So $f$ is monic. $\blacksquare$
+source:
+  path: library/evidence/smith-pullbacks.md
+references: []
+proves: cat.pullback-laws.monic-test
+annotations:
+  provenance:
+  - 'Written by Archē for #511.'
+requires:
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Test the square with a commuting pair.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Use and prove cancellation after f.
+steps:
+- id: factor
+  output: A pair factors through two identities exactly when its members are equal.
+- id: forward
+  output: If f is monic, every commuting pair has equal members.
+  after:
+  - factor
+- id: back
+  output: If the square is a pullback, every commuting pair has equal members.
+  after:
+  - factor
+lean:
+  path: lean/Arche/Lessons/Category/PullbackLaws.lean
+  declaration: Arche.Lessons.Category.PullbackLaws.monicTest
+  scope: >-
+    Both directions in any category. Step 1 is twoIdentities, and steps 2 and 3 are the two parts.

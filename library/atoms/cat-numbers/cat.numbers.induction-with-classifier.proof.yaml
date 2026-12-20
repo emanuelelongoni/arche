@@ -1,0 +1,53 @@
+id: cat.numbers.induction-with-classifier.proof
+kind: proof
+cluster: cat-numbers
+status: draft
+body: |-
+  The proof of the wider theorem [[cat.numbers.induction]] also begins with step 1 and then cancels the monic arrow $a$. This one first shows that $a$ is epic and then uses that the category is balanced. The reader sees two separate reasons: the natural numbers object makes $a$ epic, and the classifier turns monic and epic into isomorphism.
+
+  *Step 1: from $N$ to $A$ and back.* $(A, z', s')$ is a sequence object. So there is an arrow $u \colon N \to A$ with $u \circ z = z'$ and $u \circ s = s' \circ u$. The two equations for $a$ then give
+  $$a \circ u \circ z = a \circ z' = z, \qquad a \circ u \circ s = a \circ s' \circ u = s \circ a \circ u .$$
+  So $a \circ u$ is an arrow from the sequence object $(N, z, s)$ to itself. The identity $1_N$ is another one, and there is only one. Hence
+  $$a \circ u = 1_N .$$
+
+  *Step 2: $a$ is epic.* Let $g, k \colon N \to X$ be arrows with $g \circ a = k \circ a$. Then
+  $$g = g \circ a \circ u = k \circ a \circ u = k .$$
+  This proves clause 1.
+
+  *Step 3: monic and epic.* Now let $a$ be monic, and let $C$ have a subobject classifier. In such a category every arrow that is monic and epic is an isomorphism ([[cat.classifiers.equaliser]], clause 2). This is the decisive step. By step 2 the arrow $a$ is epic. So $a$ is an isomorphism, and $A \cong N$. $\blacksquare$
+
+  *Why step 3 works.* A classifier makes every monic arrow $a$ an equaliser of two arrows. An epic arrow can be cancelled from the equation that they satisfy, so the two arrows are equal. And an equaliser of two equal arrows is an isomorphism.
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.classifiers.equaliser
+- cat.numbers.induction
+proves: cat.numbers.induction-with-classifier
+annotations:
+  provenance:
+  - 'Written by Archē for #466.'
+requires:
+- atom: cat.recursion.nno
+  capability: apply
+  reason: Step 1 uses that there is exactly one arrow to each sequence object.
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Check that an arrow with a right inverse is epic.
+- atom: cat.classifiers.equaliser
+  capability: apply
+  reason: In a category with a subobject classifier a monic and epic arrow is an isomorphism.
+steps:
+- id: round-trip
+  output: a ∘ u = 1, by uniqueness.
+- id: epic
+  output: The right inverse u shows that a is epic.
+  after:
+  - round-trip
+- id: balance
+  output: Monic and epic give an isomorphism, by the classifier.
+  after:
+  - epic
+lean:
+  path: lean/Arche/Lessons/Category/PeanoNumbers.lean
+  declaration: Arche.Lessons.Category.PeanoNumbers.inductionWithClassifier
+  scope: "Both clauses, with the right inverse in clause 1, and the same conclusion in every balanced category. Step 2 is rightInverseEpic. Step 3 uses Classifiers.balanced, which is the theorem cat.classifiers.equaliser and contains the argument of the closing paragraph. The source of zero can be any object. The classifier comes with its own terminal object, and nothing links the two. The theorem PeanoNumbers.induction is not used."

@@ -1,0 +1,35 @@
+id: cat.build.subcategory
+kind: definition
+cluster: cat-build
+status: draft
+body: |-
+  **Definition (subcategory, full, wide).** Let $\mathcal{C}$ be a category. A *subcategory* $\mathcal{S}$ of $\mathcal{C}$ is a choice of some objects and some arrows of $\mathcal{C}$ such that
+
+  - (i) if an arrow $f : A \to B$ of $\mathcal{C}$ is chosen, then the objects $A$ and $B$ are chosen;
+  - (ii) if an object $A$ is chosen, then its identity arrow $1_A$ is chosen;
+  - (iii) if $f : A \to B$ and $g : B \to D$ are chosen, then their composite $g \circ f$ in $\mathcal{C}$ is chosen.
+
+  Sources, targets, identities and composites are those of $\mathcal{C}$. That such a choice is itself a category is checked in [[cat.build.subcategory-laws]].
+
+  A subcategory $\mathcal{S}$ is *full* if it contains every arrow $A \to B$ of $\mathcal{C}$ between objects $A$, $B$ of $\mathcal{S}$. Then only objects are dropped. It is *wide* if it contains every object of $\mathcal{C}$. Then only arrows are dropped.
+
+  The whole of $\mathcal{C}$ is a subcategory, both full and wide. Choosing nothing gives the empty subcategory, which is full. For examples see [[cat.build.subcategory-examples]].
+source:
+  path: library/evidence/smith-build.md
+references:
+- cat.build.subcategory-examples
+- cat.build.subcategory-laws
+annotations:
+  provenance:
+  - 'Written by Archē for #483.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: The objects, arrows, identities and composites are chosen from a category.
+relations:
+- relation: generalises
+  target: cat.arrows.categories
+  reason: That definition makes the same demands on a choice of groups and homomorphisms.
+- relation: generalises
+  target: cat.size.ends
+  reason: Its last sentence describes a full selection of objects.

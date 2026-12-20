@@ -1,8 +1,10 @@
 # Can a blank change the order?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M065 · #228](https://github.com/emanuelelongoni/arche/issues/228)
 under [#170](https://github.com/emanuelelongoni/arche/issues/170).
-[Reading](../study/interchange.html) · [Cluster](../clusters/top-interchange.json) ·
+Reading · [Cluster](../clusters/top-interchange.json) ·
 [34 drafts](../atoms/top-interchange/) · [Source record](../sources/B.x6.4.json) ·
 [Lean](../../lean/Arche/Lessons/Interchange.lean) · [Public import](../../tests/interchange.lean).
 
@@ -10,7 +12,7 @@ Opening key `M065/B.x6.4/commutativity/two-clocks`. This guide contains answers.
 
 ## What to try
 
-* [The book question](../study/interchange.html#loops) asks for a particular
+* The book question asks for a particular
   method. Keep the question intact before taking a hint. The first hint
   quotes the change of dimension. The second asks which equations need a
   deformation. The loop reminder defines a based loop, a homotopy class
@@ -18,18 +20,18 @@ Opening key `M065/B.x6.4/commutativity/two-clocks`. This guide contains answers.
   basepoint and the operation convention. Use continuous maps on products
   and the idea of transferring a group operation along a bijection.
   For the topology proof, read the quoted interval facts below.
-* [The tiles](../study/interchange.html#tiles) require only substitution into
+* The tiles require only substitution into
   binary operations. No group or topology experience is needed. A first
   hint asks what should survive a join, and the second suggests how to
   alter the vertical order alone. Try to make the columns agree twice.
   A reader who started here can take the same two fillings into the book
   problem. The book solution supplies both again for direct entry.
-* [The switches](../study/interchange.html#switches) require composition of
+* The switches require composition of
   two permutations. Try the test on one light before following the
   second hint about where the blanks belong. A correct alternative
   counterexample must keep both unit laws for each operation. To settle
   the two questions separately check failure of equality and of
-  commutativity. If visiting [the two buttons](../study/word-counts.html#lists),
+  commutativity. If visiting the two buttons,
   stay with the order of instructions. No knowledge of presentations
   or abelianisation is assumed for the switch problem.
 * Notes and disclosures last in the open tab until reload. Follow a
@@ -134,7 +136,6 @@ Check current claims and the work ledger before taking any key.
 From the repository root with Playwright and Chromium available, run
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/interchange.test.cjs
 python3 tools/source.py B.x6.4
 python3 tools/source.py top.interchange.sphere
 python3 tools/source.py top.interchange.missing.witness

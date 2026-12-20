@@ -1,0 +1,26 @@
+id: cat.iso.closure
+kind: statement
+cluster: cat-iso
+status: draft
+body: |-
+  **Theorem (how isomorphisms combine).** In any category:
+
+  1. Every identity arrow $1_A$ is an isomorphism, and $1_A^{-1} = 1_A$.
+  2. If $f \colon A \to B$ is an isomorphism, then so is $f^{-1} \colon B \to A$, and $(f^{-1})^{-1} = f$.
+  3. If $f \colon A \to B$ and $g \colon B \to D$ are isomorphisms, then so is $g \circ f \colon A \to D$, and
+     $$(g \circ f)^{-1} = f^{-1} \circ g^{-1} .$$
+     The order is reversed: the arrow applied last is undone first.
+source:
+  path: library/evidence/smith-arrows.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: The three clauses are about isomorphisms and their inverses.
+relations:
+- relation: generalises
+  target: grp.foundations.inverse-in-a-monoid-unique
+  reason: Its second statement is this one for a category with one object.

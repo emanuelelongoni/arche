@@ -1,0 +1,39 @@
+id: cat.exponentials.ordered-sets
+kind: statement
+cluster: cat-exponentials
+status: draft
+body: |-
+  **Theorem (exponentials of ordered sets).** Let $B$ and $K$ be preordered sets. Let $K^B$ be the set of all *monotone* functions $h \colon B \to K$, with
+  $$h \le h' \quad \text{if and only if} \quad h(b) \le h'(b) \text{ for every } b \in B .$$
+
+  1. This is a preorder on $K^B$. If $K$ is partially ordered, it is a partial order.
+  2. Evaluation $ev \colon K^B \times B \to K$, $ev(h, b) = h(b)$, is monotone for the componentwise order on pairs.
+  3. $K^B$ with $ev$ is an exponential of $K$ by $B$ in the category $\mathsf{Preord}$ of preordered sets and monotone maps. The transpose of $f$ sends $a$ to the function $b \mapsto f(a, b)$.
+  4. If $B$ and $K$ are partially ordered, the same holds in the category $\mathsf{Pos}$ of partially ordered sets.
+
+  So $\mathsf{Preord}$ and $\mathsf{Pos}$ have all exponentials.
+
+  *Example.* Let $B = K = \lbrace 0, 1 \rbrace$ with $0 \le 1$. Write a function $h$ as the pair $(h(0), h(1))$. The monotone functions are $(0,0)$, $(0,1)$ and $(1,1)$, and $K^B$ is a chain with three elements. The fourth function, $(1, 0)$, must be left out. If it were a member with the same order, evaluation would not be monotone: $((1,0), 0) \le ((1,0), 1)$, but the values are $1$ and $0$.
+source:
+  path: library/evidence/smith-exponentials.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #506.'
+requires:
+- atom: cat.examples.monotone-maps
+  capability: read
+  reason: It defines preorders and monotone functions.
+- atom: cat.examples.orders
+  capability: read
+  reason: It gives the two categories.
+- atom: cat.product-examples.ordered-sets
+  capability: read
+  reason: The product carries the componentwise order.
+- atom: cat.transpose.all
+  capability: read
+  reason: It says what an exponential is.
+relations:
+- relation: illuminates
+  target: cat.exponentials.preorder
+  reason: There the objects are elements of one preorder. Here they are whole ordered sets.

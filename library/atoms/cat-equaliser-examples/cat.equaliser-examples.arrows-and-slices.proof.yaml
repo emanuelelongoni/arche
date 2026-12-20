@@ -1,0 +1,63 @@
+id: cat.equaliser-examples.arrows-and-slices.proof
+kind: proof
+cluster: cat-equaliser-examples
+status: draft
+body: |-
+  *Idea.* Equalise the sources and equalise the targets. Then find the arrow between the two equalisers by using the universal property of the second one. In a slice only one equaliser is needed.
+
+  *Step 1: the arrow $h$.* The equations of the two squares are $k \circ f = g \circ j$ and $k' \circ f = g \circ j'$. With $j \circ a = j' \circ a$ we get
+  $$k \circ f \circ a = g \circ j \circ a = g \circ j' \circ a = k' \circ f \circ a .$$
+  So $f \circ a$ is a fork on $k$ and $k'$. Hence there is exactly one $h \colon A \to B$ with $b \circ h = f \circ a$. This equation says that $(a, b)$ is an arrow from $h$ to $f$ in $C^{\to}$. It is a fork on $(j, k)$ and $(j', k')$, because squares are composed entry by entry.
+
+  *Step 2: a fork of squares splits into two forks.* Let $t \colon P \to Q$ be an object of $C^{\to}$, and let $(r, s) \colon t \to f$ be a fork on $(j, k)$ and $(j', k')$. So $s \circ t = f \circ r$, $j \circ r = j' \circ r$ and $k \circ s = k' \circ s$. There is exactly one $u \colon P \to A$ with $a \circ u = r$, and exactly one $v \colon Q \to B$ with $b \circ v = s$. So there is at most one arrow $(u, v)$ from $t$ to $h$ with $(a, b) \circ (u, v) = (r, s)$.
+
+  *Step 3: the two factors form a square.* We need $v \circ t = h \circ u$. After composing with $b$ we have
+  $$b \circ v \circ t = s \circ t = f \circ r = f \circ a \circ u = b \circ h \circ u .$$
+  The equaliser $b$ is monic ([[cat.pullback.cancel]]), so $v \circ t = h \circ u$. This is the decisive step. Clause 1 is proved.
+
+  *Step 4: slices.* The equation $f \circ e = f \circ e$ says that $e$ is an arrow from $f \circ e$ to $f$ in $C/X$. It is a fork on $j$ and $j'$. Let $d \colon D \to X$ be an object of $C/X$, and let $w$ be an arrow from $d$ to $f$ with $j \circ w = j' \circ w$. There is exactly one $u \colon D \to E$ in $C$ with $e \circ u = w$. It is an arrow from $d$ to $f \circ e$ in $C/X$, because $(f \circ e) \circ u = f \circ w = d$. So $e$ is an equaliser in $C/X$.
+
+  *Step 5: having all equalisers.* If $C$ has all equalisers, the equalisers required in clauses 1 and 2 exist for every parallel pair. The category of sets has all equalisers, because the subset where two functions agree is one ([[cat.forks.equaliser]]). $\blacksquare$
+source:
+  path: library/evidence/smith-standard.md
+references:
+- cat.pullback.cancel
+- cat.forks.equaliser
+proves: cat.equaliser-examples.arrows-and-slices
+annotations:
+  provenance:
+  - 'Written by Archē for #503.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: apply
+  reason: "Show that every fork factors in exactly one way."
+- atom: cat.slices.arrow-category
+  capability: apply
+  reason: "Arrows are commuting squares, composed entry by entry."
+- atom: cat.slices.slice-laws
+  capability: apply
+  reason: "Arrows over X are commuting triangles, composed by their connecting arrows."
+- atom: cat.pullback.cancel
+  capability: apply
+  reason: "The equaliser b can be cancelled."
+- atom: cat.equalisers.all
+  capability: apply
+  reason: "It provides the equalisers that the first two clauses start from."
+- atom: cat.forks.equaliser
+  capability: apply
+  reason: "The category of sets has all equalisers."
+steps:
+- id: between
+  output: "The arrow f ∘ a is a fork on the second entries, so it factors through b."
+- id: split
+  output: "A fork of squares gives one factor in each entry."
+- id: square
+  output: "The two factors form a square, because b can be cancelled."
+- id: slice
+  output: "The factor in C is automatically a triangle over X."
+- id: all
+  output: "Apply both clauses to every parallel pair."
+lean:
+  path: lean/Arche/Lessons/Category/EqualiserExamples.lean
+  declaration: Arche.Lessons.Category.EqualiserExamples.arrowsAndSlices
+  scope: "All clauses, for any category in any universes, and for the sets of any one universe in clause 3. The first two parts of the type say that there is exactly one h, and that with it the square is an equaliser."

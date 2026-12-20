@@ -1,0 +1,714 @@
+{
+  "edition": "S",
+  "chapter": "17",
+  "expected": {
+    "results": [
+      "67",
+      "68",
+      "69",
+      "70",
+      "71",
+      "72",
+      "73"
+    ],
+    "examples": [],
+    "definitions": [
+      "66",
+      "67",
+      "68",
+      "69",
+      "67-star",
+      "70",
+      "71"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.d66",
+      "kind": "definition",
+      "pdf": [
+        154,
+        154
+      ],
+      "about": "A fork is an arrow into the common source of two parallel arrows that makes their composites equal.",
+      "status": "exact",
+      "atoms": [
+        "cat.pullback.equaliser",
+        "cat.forks.fork"
+      ]
+    },
+    {
+      "id": "S.d67",
+      "kind": "definition",
+      "pdf": [
+        154,
+        155
+      ],
+      "about": "An equalizer is a fork through which every fork on the same pair factors uniquely.",
+      "status": "exact",
+      "atoms": [
+        "cat.pullback.equaliser",
+        "cat.forks.fork"
+      ],
+      "record": "S.p153-156.rows"
+    },
+    {
+      "id": "S.d68",
+      "kind": "definition",
+      "pdf": [
+        155,
+        155
+      ],
+      "about": "A category has all equalizers when every parallel pair has one.",
+      "status": "exact",
+      "atoms": [
+        "cat.equalisers.all",
+        "cat.pullback.square"
+      ]
+    },
+    {
+      "id": "S.n17.2.set",
+      "kind": "example",
+      "pdf": [
+        155,
+        155
+      ],
+      "about": "In Set the subset where two functions agree, with its inclusion, is an equalizer, so Set has all equalizers.",
+      "status": "exact",
+      "atoms": [
+        "cat.forks.equaliser"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.forks.equaliser.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n17.2.mon",
+      "kind": "example",
+      "pdf": [
+        155,
+        156
+      ],
+      "about": "In Mon the submonoid where two homomorphisms agree is an equalizer, so Mon has all equalizers.",
+      "status": "exact",
+      "atoms": [
+        "cat.equaliser-examples.monoids",
+        "grp.homs.determined-on-generators",
+        "cat.forks.equaliser"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.equaliser-examples.monoids.proof"
+        ],
+        "note": "The book calls the universal property evident. We write it out."
+      },
+      "note": "Clauses 1 and 2."
+    },
+    {
+      "id": "S.n17.2.separation",
+      "kind": "remark",
+      "pdf": [
+        156,
+        156
+      ],
+      "about": "These constructions rely on a separation principle in the ambient universe. A category of monoids taken in isolation would need its own axiom for equalizers.",
+      "status": "exact",
+      "atoms": [
+        "cat.equaliser-examples.separation"
+      ],
+      "note": "The book gives no example. Ours is a category of monoids in which a pair has no equaliser."
+    },
+    {
+      "id": "S.n17.2.top",
+      "kind": "example",
+      "pdf": [
+        156,
+        156
+      ],
+      "about": "In Top the equalizer of two continuous maps is their agreement set with the subspace topology.",
+      "status": "exact",
+      "atoms": [
+        "cat.equaliser-examples.spaces",
+        "top.limits.quoted-subspace"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.equaliser-examples.spaces.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n17.2.grp-kernel",
+      "kind": "example",
+      "pdf": [
+        156,
+        157
+      ],
+      "about": "In Grp the kernel of $f$ with its inclusion is the equalizer of $f$ and the trivial homomorphism, which gives a definition of kernels by arrows.",
+      "status": "exact",
+      "atoms": [
+        "cat.equaliser-examples.kernel",
+        "cat.equaliser-examples.arrow-kernel",
+        "cat.pullback.kernel"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.equaliser-examples.kernel.proof"
+        ]
+      },
+      "note": "Clauses 1 and 2. Clause 3 and the definition make the remark on a definition by arrows precise."
+    },
+    {
+      "id": "S.n17.3.arrow-only",
+      "kind": "remark",
+      "pdf": [
+        157,
+        157
+      ],
+      "about": "One may call the arrow $e$ alone the equalizer, because it determines its source.",
+      "status": "exact",
+      "atoms": [
+        "cat.pullback.equaliser"
+      ]
+    },
+    {
+      "id": "S.t67",
+      "kind": "result",
+      "pdf": [
+        157,
+        158
+      ],
+      "about": "Two equalizers of the same pair are related by exactly one isomorphism commuting with the equalizing arrows.",
+      "status": "exact",
+      "atoms": [
+        "cat.equalisers.unique"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.equalisers.unique.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n17.3.self-factor",
+      "kind": "argument",
+      "pdf": [
+        157,
+        158
+      ],
+      "about": "If $(E,e)$ is an equalizer and $e\\circ u=e$, then $u=1_E$.",
+      "status": "stronger",
+      "atoms": [
+        "cat.pullback.cancel",
+        "cat.equalisers.unique"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.equalisers.unique.proof"
+        ],
+        "note": "Step 1. Both u and the identity factor e through itself, and there is only one factor."
+      },
+      "note": "An equaliser is monic, so it can be cancelled in e∘u = e∘1. The claim itself is step 1 of the proof that equalisers are unique."
+    },
+    {
+      "id": "S.d69",
+      "kind": "definition",
+      "pdf": [
+        158,
+        158
+      ],
+      "about": "The category $\\mathsf C_{f\\parallel g}$ of forks on a parallel pair, with arrows the maps of vertices commuting with the fork arrows.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.fork-category"
+      ],
+      "note": "The laws are checked by way of the slice category."
+    },
+    {
+      "id": "S.d67-star",
+      "kind": "definition",
+      "pdf": [
+        158,
+        158
+      ],
+      "about": "An equalizer is a terminal object of the category of forks.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.familiar"
+      ],
+      "note": "Clause 3, as an equivalence with the first definition."
+    },
+    {
+      "id": "S.n17.3.slick",
+      "kind": "argument",
+      "pdf": [
+        159,
+        159
+      ],
+      "about": "Second proof of Theorem 67: equalizers are terminal forks, so uniqueness of terminal objects applies, and an isomorphism of forks is an isomorphism in $\\mathsf C$.",
+      "status": "exact",
+      "atoms": [
+        "cat.equalisers.unique"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.equalisers.unique.proof-terminal"
+        ]
+      }
+    },
+    {
+      "id": "S.t68.1",
+      "kind": "result",
+      "pdf": [
+        159,
+        159
+      ],
+      "about": "A preorder category has an equalizer for every parallel pair.",
+      "status": "exact",
+      "atoms": [
+        "cat.equalisers.equal-pair",
+        "cat.order.thin"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.equalisers.equal-pair.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.equalisers.parallel"
+        ]
+      }
+    },
+    {
+      "id": "S.t68.2",
+      "kind": "result",
+      "pdf": [
+        159,
+        160
+      ],
+      "about": "A group seen as a category with one object has no equalizer for two distinct parallel arrows.",
+      "status": "exact",
+      "atoms": [
+        "cat.equalisers.group",
+        "cat.group.one-object"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.equalisers.group.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.equalisers.parallel"
+        ]
+      }
+    },
+    {
+      "id": "S.t69.1",
+      "kind": "result",
+      "pdf": [
+        159,
+        160
+      ],
+      "about": "Every equalizing arrow is monic.",
+      "status": "exact",
+      "atoms": [
+        "cat.pullback.cancel"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.pullback.cancel.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.equalisers.parallel"
+        ]
+      },
+      "record": "S.p157-160.cancel"
+    },
+    {
+      "id": "S.t69.2",
+      "kind": "result",
+      "pdf": [
+        159,
+        160
+      ],
+      "about": "An equalizing arrow that is also epic is an isomorphism.",
+      "status": "exact",
+      "atoms": [
+        "cat.equalisers.epic"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.equalisers.epic.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.equalisers.parallel"
+        ]
+      },
+      "note": "The atom adds that both conditions are equivalent to f = g."
+    },
+    {
+      "id": "S.t70",
+      "kind": "result",
+      "pdf": [
+        159,
+        161
+      ],
+      "about": "In Set every subset inclusion is the equalizer of the characteristic function and the constant true function into a two-element set.",
+      "status": "exact",
+      "atoms": [
+        "cat.equalisers.subset",
+        "cat.cues.classifier.proof-equaliser"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.equalisers.subset.proof"
+        ],
+        "note": "We prove it for any injection, as the book does in §24.1, and read off the case of an inclusion."
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.equalisers.subset"
+        ]
+      },
+      "note": "Clause 1 is the theorem for a subset, clause 2 for any injection."
+    },
+    {
+      "id": "S.t71",
+      "kind": "result",
+      "pdf": [
+        159,
+        162
+      ],
+      "about": "The category $\\mathsf M_2$ of sets with an idempotent function has all equalizers.",
+      "status": "exact",
+      "atoms": [
+        "cat.equaliser-examples.idempotents"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.equaliser-examples.idempotents.proof"
+        ],
+        "note": "The same agreement set and restriction. The book says that the idempotent preserves this set if its cube of maps is to commute. We write out the equations for every element."
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.equaliser-examples.three-categories",
+          "x.cat.equaliser-examples.three-categories.solution"
+        ]
+      },
+      "note": "The problem sets it as part (a)."
+    },
+    {
+      "id": "S.n17.4.bonus-arrow",
+      "kind": "question",
+      "pdf": [
+        159,
+        159
+      ],
+      "about": "Show that the arrow category of Set has all equalizers.",
+      "status": "exact",
+      "atoms": [
+        "cat.equaliser-examples.arrows-and-slices",
+        "x.cat.equaliser-examples.three-categories.solution"
+      ],
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.equaliser-examples.three-categories",
+          "x.cat.equaliser-examples.three-categories.solution"
+        ]
+      },
+      "note": "Clauses 1 and 3. The problem sets it as part (b).",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.equaliser-examples.arrows-and-slices.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n17.4.bonus-slice",
+      "kind": "question",
+      "pdf": [
+        159,
+        159
+      ],
+      "about": "Show that each slice $\\mathsf{Set}/X$ has all equalizers.",
+      "status": "exact",
+      "atoms": [
+        "cat.equaliser-examples.arrows-and-slices",
+        "x.cat.equaliser-examples.three-categories.solution"
+      ],
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.equaliser-examples.three-categories",
+          "x.cat.equaliser-examples.three-categories.solution"
+        ]
+      },
+      "note": "Clauses 2 and 3. The problem sets it as part (c).",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.equaliser-examples.arrows-and-slices.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.d70",
+      "kind": "definition",
+      "pdf": [
+        162,
+        162
+      ],
+      "about": "A co-fork is an arrow out of the common target of two parallel arrows that makes their composites equal.",
+      "status": "exact",
+      "atoms": [
+        "cat.coequalisers.coequaliser",
+        "cat.forks.cofork"
+      ]
+    },
+    {
+      "id": "S.d71",
+      "kind": "definition",
+      "pdf": [
+        162,
+        162
+      ],
+      "about": "A co-equalizer is a co-fork through which every co-fork on the same pair factors uniquely.",
+      "status": "exact",
+      "atoms": [
+        "cat.coequalisers.coequaliser",
+        "cat.forks.cofork"
+      ],
+      "record": "S.p161-163.labels"
+    },
+    {
+      "id": "S.n17.5.unique",
+      "kind": "argument",
+      "pdf": [
+        163,
+        163
+      ],
+      "about": "Dually, co-equalizers are unique up to a unique isomorphism.",
+      "status": "exact",
+      "atoms": [
+        "cat.coequalisers.unique",
+        "cat.quotients.compare-initial"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.coequalisers.unique.proof"
+        ],
+        "note": "The book refers to the dual argument. Ours cancels the two epic arrows."
+      }
+    },
+    {
+      "id": "S.n17.5.epic",
+      "kind": "argument",
+      "pdf": [
+        163,
+        163
+      ],
+      "about": "Dually, the arrow of a co-equalizer is epic.",
+      "status": "exact",
+      "atoms": [
+        "cat.coequalisers.epic"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.coequalisers.epic.proof"
+        ],
+        "note": "The proof is the dual of the printed one for equalisers."
+      }
+    },
+    {
+      "id": "S.t72",
+      "kind": "result",
+      "pdf": [
+        163,
+        163
+      ],
+      "about": "In Set a co-equalizer of $f,g$ is a scheme for quotienting by their equivalence projection.",
+      "status": "exact",
+      "atoms": [
+        "cat.forks.scheme-coequaliser"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.forks.scheme-coequaliser.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t73",
+      "kind": "result",
+      "pdf": [
+        163,
+        163
+      ],
+      "about": "Set has a co-equalizer for every parallel pair, formed by the classes of the equivalence projection.",
+      "status": "exact",
+      "atoms": [
+        "cat.forks.coequaliser",
+        "cat.forks.scheme-coequaliser"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.forks.coequaliser.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n17.6.grp",
+      "kind": "example",
+      "pdf": [
+        163,
+        163
+      ],
+      "about": "The co-equalizer of two group homomorphisms is a quotient of the target by a congruence.",
+      "status": "exact",
+      "atoms": [
+        "cat.coequalisers.groups-quotient",
+        "cat.coequalisers.groups",
+        "grp.order.congruence-on-group",
+        "grp.homs.quotient-universal-property"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.coequalisers.groups-quotient.proof",
+          "cat.coequalisers.groups.proof"
+        ],
+        "note": "The first proof applies the theorem on congruences to a given coequaliser, as the book does, and adds the missing step that q is onto. The second constructs a coequaliser by the normal closure and compares every other one with it."
+      },
+      "print": {
+        "where": "proof",
+        "fault": "incomplete",
+        "note": "Theorem 9 only identifies the image $q(Y)$ with the quotient by the congruence. That $q$ is onto, so that $Q$ itself is the quotient, is needed and not mentioned. It follows by factoring $q$ through its image and using uniqueness.",
+        "corrected": [
+          "cat.coequalisers.groups-quotient.proof"
+        ]
+      },
+      "note": "The first atom is the claim of the book. The second adds existence and names the congruence."
+    },
+    {
+      "id": "S.n17.6.top",
+      "kind": "question",
+      "pdf": [
+        163,
+        163
+      ],
+      "about": "What is the co-equalizer of two continuous maps in Top?",
+      "status": "exact",
+      "atoms": [
+        "cat.coequalisers.spaces",
+        "top.limits.kernel-pair.underlying",
+        "top.limits.pushout"
+      ],
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.coequalisers.spaces"
+        ]
+      },
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.coequalisers.spaces.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n17.3.triangles",
+      "kind": "remark",
+      "pdf": [
+        158,
+        158
+      ],
+      "about": "Strictly, an arrow of the category of forks is a whole commuting triangle and not the bare arrow between vertices, as for slices.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.fork-category",
+        "cat.limits.cone-category",
+        "x.cat.limits.recorded-ends"
+      ]
+    },
+    {
+      "id": "S.n17.4.epic-monic",
+      "kind": "remark",
+      "pdf": [
+        160,
+        160
+      ],
+      "about": "An arrow that is both epic and monic need not be an isomorphism, so Theorem 69 uses that the arrow is an equalizer.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.balance",
+        "cat.cancel.balanced"
+      ]
+    },
+    {
+      "id": "S.n17.4.image-in-subset",
+      "kind": "question",
+      "pdf": [
+        161,
+        161
+      ],
+      "about": "Why must a map $k$ that equalizes the characteristic function and the constant true function have its image in $S$?",
+      "status": "exact",
+      "atoms": [
+        "cat.equalisers.subset.proof",
+        "x.cat.equalisers.subset.solution",
+        "cat.cues.classifier.proof-equaliser"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.equalisers.subset.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.equalisers.subset"
+        ]
+      },
+      "note": "Step 2 of the proof. The book asks this on PDF 161 without an answer. For monic arrows it gives the reason in §24.1, PDF 224."
+    }
+  ]
+}

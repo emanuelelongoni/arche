@@ -1,0 +1,75 @@
+id: cat.closed.power-of-power.proof
+kind: proof
+cluster: cat-closed
+status: draft
+body: |-
+  *Idea.* An arrow $A \to (K^B)^D$ becomes, after two steps, an arrow $(A \times D) \times B \to K$. An arrow $A \to K^{B \times D}$ becomes an arrow $A \times (B \times D) \to K$. The two sources differ by $\sigma_A$. So $u$ should do nothing but insert $\sigma$, and $v$ nothing but remove it.
+
+  *Step 1: the regrouping.* Let $\sigma_A$ be the arrow with three components: the one into $A$, the one into $B$ and the one into $D$ are the projections of $(A \times D) \times B$ to $A$, to $B$ and to $D$. It is an isomorphism. By [[cat.families.regroup]] we may pass from $(A \times D) \times B$ to $A \times (D \times B)$, and then we exchange $D$ and $B$ by $1_A \times s$, where $s$ is the swap ([[cat.products.crossed]]).
+
+  For every arrow $h \colon A \to A'$ we have
+  $$\sigma_{A'} \circ ((h \times 1_D) \times 1_B) = (h \times 1_{B \times D}) \circ \sigma_A . \tag{1}$$
+  To check this, compare the components. Into $A'$ both sides are $h$ after the projection to $A$. Into $B$ and into $D$ both sides are the projection.
+
+  *Step 2: $u$ inserts $\sigma$.* Let $h \colon A \to K^{B \times D}$. Use the rule for a new parameter ([[cat.transpose.correspondence]], clause 3) twice. First $(u \circ h)^\flat = u^\flat \circ (h \times 1_D)$. Then
+  $$(u \circ h)^{\flat\flat} = u^{\flat\flat} \circ ((h \times 1_D) \times 1_B) = ev_{B \times D} \circ \sigma \circ ((h \times 1_D) \times 1_B) .$$
+  By (1) this is $ev_{B \times D} \circ (h \times 1_{B \times D}) \circ \sigma_A$. So
+  $$(u \circ h)^{\flat\flat} = h^\flat \circ \sigma_A . \tag{2}$$
+
+  *Step 3: $v$ removes $\sigma$.* Let $k \colon A \to (K^B)^D$. Then $k^\flat = ev_D \circ (k \times 1_D)$, and by the interchange law ([[cat.pairing.interchange]])
+  $$k^{\flat\flat} = ev_B \circ (k^\flat \times 1_B) = ev_B \circ (ev_D \times 1_B) \circ ((k \times 1_D) \times 1_B) .$$
+  By (1), read backwards, $((k \times 1_D) \times 1_B) \circ \sigma_A^{-1} = \sigma^{-1} \circ (k \times 1_{B \times D})$. So
+  $$k^{\flat\flat} \circ \sigma_A^{-1} = ev_B \circ (ev_D \times 1_B) \circ \sigma^{-1} \circ (k \times 1_{B \times D}) = v^\flat \circ (k \times 1_{B \times D}) = (v \circ k)^\flat . \tag{3}$$
+
+  *Step 4: the round trips.* Put $k = u$ in (3). This gives $(v \circ u)^\flat = u^{\flat\flat} \circ \sigma^{-1} = ev_{B \times D}$. So $v \circ u$ is the identity, by clause 2 of [[cat.transpose.correspondence]].
+
+  Put $h = v$ in (2). This gives $(u \circ v)^{\flat\flat} = v^\flat \circ \sigma = ev_B \circ (ev_D \times 1_B)$. For the identity $1$ of $(K^B)^D$ we have $1^\flat = ev_D$ and $1^{\flat\flat} = ev_B \circ (ev_D \times 1_B)$, the same arrow. Since $\flat$ can be undone each time, $u \circ v = 1$. $\blacksquare$
+
+  *The decisive point* is equation (1). It says that regrouping does not depend on what $h$ does to the parameter.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.families.regroup
+- cat.pairing.interchange
+- cat.products.crossed
+- cat.transpose.correspondence
+proves: cat.closed.power-of-power
+annotations:
+  provenance:
+  - 'Written by Archē for #507.'
+requires:
+- atom: cat.transpose.correspondence
+  capability: apply
+  reason: Compare arrows by their flats, and use the rule for a new parameter.
+- atom: cat.pairing.interchange
+  capability: apply
+  reason: Componentwise arrows compose in each component.
+- atom: cat.families.regroup
+  capability: apply
+  reason: Regrouping three factors is an isomorphism.
+- atom: cat.products.crossed
+  capability: apply
+  reason: The swap is an isomorphism.
+- atom: cat.pairing.components
+  capability: apply
+  reason: Two arrows into a product are equal if their components are.
+steps:
+- id: regroup
+  output: The regrouping is compatible with a change of parameter.
+- id: insert
+  output: Composition with u inserts the regrouping.
+  after:
+  - regroup
+- id: remove
+  output: Composition with v removes it.
+  after:
+  - regroup
+- id: trips
+  output: Both round trips are identities.
+  after:
+  - insert
+  - remove
+lean:
+  path: lean/Arche/Lessons/Category/CartesianClosedLaws.lean
+  declaration: Arche.Lessons.Category.CartesianClosedLaws.powerOfPower
+  scope: "Any category in any universes with a chosen product of every two objects. σ is built by regrouping and a swap and is the only arrow with its three components. The two arrows of the statement are inverse for every such σ. Equations (1), (2) and (3) are regroupNatural, insert and remove. The last part is the remark on the order of the exponents. The formulas in sets are in setLaws, and the law for numbers is numberLaws."

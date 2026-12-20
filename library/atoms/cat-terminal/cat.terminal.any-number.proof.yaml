@@ -1,0 +1,48 @@
+id: cat.terminal.any-number.proof
+kind: proof
+cluster: cat-terminal
+status: draft
+body: |-
+  *Idea.* Start with the integers, which have no least and no greatest element. Put the elements of $A$ below everything and the elements of $B$ above everything.
+
+  *Step 1: the preorder.* Take copies of $A$, $\mathbb{Z}$ and $B$ without common elements, and let $P$ be their union. For $x, y \in P$ let $x \preccurlyeq y$ if at least one of these holds:
+
+  * $x \in A$;
+  * $y \in B$;
+  * $x, y \in \mathbb{Z}$ and $x \le y$.
+
+  *Step 2: it is a preorder.* Every $x$ precedes itself: by the first rule if $x \in A$, by the second if $x \in B$, by the third if $x \in \mathbb{Z}$. Let $x \preccurlyeq y$ and $y \preccurlyeq z$. If $x \in A$ or $z \in B$, then $x \preccurlyeq z$ at once. Suppose that $x \notin A$ and $z \notin B$. If $y$ were in $B$, then $y \notin A$ and $y \notin \mathbb{Z}$, so $y \preccurlyeq z$ could only hold because $z \in B$, which is excluded. So $y \notin B$, and $x \preccurlyeq y$ must hold by the third rule: $x, y \in \mathbb{Z}$ and $x \le y$. Since now $y \notin A$ and $z \notin B$, the third rule also gives $z \in \mathbb{Z}$ and $y \le z$. So $x \le z$.
+
+  *Step 3: the initial objects.* In a preorder category there is at most one arrow from $x$ to $y$, and there is one exactly when $x \preccurlyeq y$ ([[cat.order.thin]]). So $x$ is initial if and only if $x \preccurlyeq y$ for all $y \in P$. Each $x \in A$ has this property, by the first rule. An integer $n$ does not have it, since $n \preccurlyeq n - 1$ fails. An element $b$ of $B$ does not have it, since $b \preccurlyeq 0$ fails for the integer $0$. So the initial objects are exactly the elements of $A$.
+
+  *Step 4: the terminal objects.* In the same way $y$ is terminal if and only if $x \preccurlyeq y$ for all $x$. Each $y \in B$ has this property. For an integer $n$ the relation $n + 1 \preccurlyeq n$ fails, and for $a \in A$ the relation $0 \preccurlyeq a$ fails. So the terminal objects are exactly the elements of $B$. $\blacksquare$
+
+  *What the integers do.* They keep the two groups apart and make sure that $\varnothing$ is allowed for $A$ and for $B$. Two different elements of $A$ precede each other, so the relation is in general not a partial order.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.order.thin
+proves: cat.terminal.any-number
+annotations:
+  provenance:
+  - 'Written by Archē for #491.'
+requires:
+- atom: cat.cancel.initial
+  capability: apply
+  reason: Use that exactly one arrow leaves an initial object, or reaches a terminal one, for each object.
+- atom: cat.order.thin
+  capability: apply
+  reason: Read the preorder as a category with at most one arrow between two objects.
+steps:
+- id: relation
+  output: A below everything, B above everything, the integers between them.
+- id: preorder
+  output: The relation is reflexive and transitive.
+- id: initial
+  output: Exactly the elements of A precede everything.
+- id: terminal
+  output: Exactly the elements of B are preceded by everything.
+lean:
+  path: lean/Arche/Lessons/Category/TerminalObjects.lean
+  declaration: Arche.Lessons.Category.TerminalObjects.anyNumber
+  scope: "For two types A and B in any universes: a preorder on copies of A, the integers and B, with injections of A and B whose values are exactly the initial and the terminal objects of its category. familiarOrders treats the natural numbers and the integers with ≤."

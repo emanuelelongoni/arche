@@ -1,6 +1,8 @@
 # How long is one letter? · M042 · #205
 
-[Try the message](../study/tower-basis.html) directly in a browser.
+The HTML reading described in this note has been retired. It remains in git history.
+
+Try the message directly in a browser.
 This guide contains answers. The [cluster](../clusters/tower-basis.json)
 is a draft reading of Roman IV, Theorem 1.11 with two finite bases.
 
@@ -8,20 +10,20 @@ is a draft reading of Roman IV, Theorem 1.11 with two finite bases.
 
 * **From a field.** Assume field arithmetic and finite sums. Open
   the page with “Explain the key” selected and try a candidate ordering. To see why
-  zero is enough, visit [the coefficient test](../study/coordinates.html#test).
+  zero is enough, visit the coefficient test.
   There K names any scalar field. On returning, decide first which of
   F and K supplies weights for the row under consideration. Try each
   hint before opening the array. Compare even the zero entry. Check
   your own ordering by distributing, with each weight attached to its
   vector. The reading can end at the two counts.
 * **From a basis.** With “I know bases” the explanation of coordinates
-  is skipped. Use the same keys or start with [the relay](../study/tower-basis.html#relay).
+  is skipped. Use the same keys or start with the relay.
   For that task 8 is the receiver’s degree. Revisit the message solution
   if the row count itself is unfamiliar. The relay solution links to
-  [Roman IV 11.18–19](../study/finite-towers.html). There K(d) denotes a
+  Roman IV 11.18–19. There K(d) denotes a
   particular subfield of a fixed closure of a **finite** base.
   In the relay task K is the proposed intermediate field.
-* **From finite fields.** At [the proposal](../study/tower-basis.html#return),
+* **From finite fields.** At the proposal,
   open the proposal to test whether the same converse survives over ℚ.
   This reveals the earlier relay test. Read the second hint
   for the two quoted results. Assume complex arithmetic and the
@@ -95,8 +97,8 @@ on whether the first basis vector is one in the general argument.
   sufficiency. It remains unchanged. Our relay only treats one proposed
   inclusion. The [eight-element example](../atoms/finite-fields/fld.finite.eight.yaml)
   also excludes capture by an entire union.
-* M075 [compares automorphisms](../study/frobenius.html) on the two
-  towers. M076 [changes stages](../study/cofinal-stages.html) in a
+* M075 compares automorphisms on the two
+  towers. M076 changes stages in a
   directed diagram. The degree obstruction alone makes no assertion
   about compatible residues, cofinality or cocones. These are optional
   continuations after the M047 repair. The
@@ -171,11 +173,10 @@ of 11.19 before picking up any continuation.
 
 ## Reproduce the checks
 
-Use the [study setup](../study/README.md) for Playwright. From the
+From the
 repository root run
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/tower-basis.test.cjs tests/coordinates.test.cjs tests/finite-towers.test.cjs tests/cofinal-stages.test.cjs tests/frobenius.test.cjs
 python3 tools/source.py F.p017-020.tower
 python3 tools/source.py fld.tower.independent.proof
 python3 tools/source.py fld.tower.converse.witness

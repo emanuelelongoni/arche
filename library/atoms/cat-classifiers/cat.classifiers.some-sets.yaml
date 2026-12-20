@@ -1,0 +1,38 @@
+id: cat.classifiers.some-sets
+kind: statement
+cluster: cat-classifiers
+status: draft
+body: |-
+  **Theorem (the classifier with two values, for some of the sets).** Let $\mathcal{K}$ be a full subcategory of the category of sets: some sets, with all functions between them. Suppose that $1 = \lbrace \ast \rbrace$ and $\Omega = \lbrace \mathsf{yes}, \mathsf{no} \rbrace$ are objects of $\mathcal{K}$, and let $\top \colon 1 \to \Omega$ select $\mathsf{yes}$.
+
+  1. An arrow of $\mathcal{K}$ is monic in $\mathcal{K}$ if and only if it is injective.
+  2. $(\Omega, \top)$ is a subobject classifier of $\mathcal{K}$. The characteristic arrow of $s \colon S \to X$ has the value $\mathsf{yes}$ exactly on the image of $s$.
+  3. *Finite and countable sets.* The category $\mathsf{FinSet}$ of finite sets and the category $\mathsf{Count}$ of the sets with at most countably many members also have a pullback of every corner.
+  4. *At most two members.* Let $\mathsf{2Set}$ be the category of the sets with at most two members, with all functions between them. By clause 2 it has the subobject classifier $(\Omega, \top)$. But the corner $\Omega \to 1 \leftarrow \Omega$ has no pullback in $\mathsf{2Set}$, and $\Omega$ has no product with itself there.
+
+  *Two definitions.* Smith calls $(\Omega, \top)$ a subobject classifier only if the category has all pullbacks. In that sense $\mathsf{FinSet}$ and $\mathsf{Count}$ have a classifier, and $\mathsf{2Set}$ does not, although every monic arrow in it has its characteristic arrow and its pullback square.
+
+  *A classifier does not bring exponentials.* $\mathsf{FinSet}$ is Cartesian closed ([[cat.closed.examples]]). $\mathsf{Count}$ has all pullbacks and a classifier, and it is not Cartesian closed ([[cat.exponentials.countable]]). A second example is the category of pointed sets ([[cat.classifiers.pointed]]).
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.pointed
+- cat.closed.examples
+- cat.exponentials.countable
+annotations:
+  provenance:
+  - 'Written by Archē for #522.'
+requires:
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: It defines subobject classifiers.
+- atom: cat.build.subcategory
+  capability: read
+  reason: It defines full subcategories.
+- atom: cat.cues.row
+  capability: read
+  reason: It gives the function with the value yes on the image of s.
+relations:
+- relation: generalises
+  target: cat.cues.classifier
+  reason: The case of all sets.

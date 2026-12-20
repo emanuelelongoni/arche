@@ -1,0 +1,64 @@
+id: cat.equaliser-examples.separation
+kind: example
+cluster: cat-equaliser-examples
+status: draft
+body: |-
+  **Example (a category of monoids without some equalisers).** In [[cat.equaliser-examples.monoids]] the equaliser is a set of elements cut out of $M$ by a condition. Two facts outside the language of objects and arrows are used there.
+
+  - *Separation.* For a set $M$ and a condition on its elements there is a set of exactly those elements that satisfy it. This is an axiom of the set theory in which the monoids live.
+  - *The new object belongs to the category.* The category contains all monoids of one universe of sets, and a subset of a set in the universe is again in the universe. So the monoid $E$ is one of the objects.
+
+  A category whose objects are some monoids need not have these equalisers. Here is a small one.
+
+  *The category.* Take $\mathbb{Z}/4$ under addition as the only object, and all homomorphisms $\mathbb{Z}/4 \to \mathbb{Z}/4$ as arrows. Each of them has the form $x \mapsto ax$, with $a$ the value at $1$. So there are four arrows, named $0, 1, 2, 3$, and composites are products modulo $4$.
+
+  *The pair $2, 0$ has no equaliser.* A fork on this pair is an arrow $a$ with $2a = 0$ modulo $4$. So $a = 0$ or $a = 2$. Neither is monic: we have $0 \cdot 0 = 0 \cdot 1$ and $2 \cdot 1 = 2 \cdot 3$ modulo $4$. But an equaliser is always monic ([[cat.pullback.cancel]]). So neither fork is an equaliser.
+
+  *What is missing.* Among all monoids the pair has the equaliser $\lbrace 0, 2 \rbrace$ with its inclusion in $\mathbb{Z}/4$. This monoid has two elements, and no object of our category has two elements.
+
+  So the laws of a category do not provide equalisers, even when the objects are monoids and the arrows are all the homomorphisms between them. Suppose that we described a category of monoids by its objects and arrows alone, without saying that the objects are sets of some universe. Then the existence of equalisers would have to be a further axiom.
+source:
+  path: library/evidence/smith-standard.md
+references:
+- cat.equaliser-examples.monoids
+- cat.pullback.cancel
+annotations:
+  provenance:
+  - 'Written by Archē for #503.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: "It defines forks and equalisers in any category."
+- atom: cat.equaliser-examples.monoids
+  capability: read
+  reason: "The example looks at what its construction uses."
+- atom: cat.pullback.cancel
+  capability: apply
+  reason: "An equaliser is monic, and neither fork is."
+- atom: cat.cancel.mono
+  capability: apply
+  reason: "Two different arrows with the same composite show that an arrow is not monic."
+- atom: cat.group.monoids
+  capability: apply
+  reason: "Any objects with all homomorphisms between them form a category."
+relations:
+- relation: non-example-of
+  target: cat.equalisers.all
+  reason: "One parallel pair in this category has no equaliser."
+- relation: same-idea-as
+  target: cat.product-examples.missing
+  reason: "There sets of pairs are too large to be objects. Here the agreement set is too small."
+- relation: contrasts-with
+  target: cat.equalisers.group
+  reason: "There no pair of different arrows has a fork. Here the pair has two forks, and none is universal."
+steps:
+- id: category
+  output: "One object ℤ/4 with the four homomorphisms x ↦ ax."
+- id: forks
+  output: "The forks on the pair 2, 0 are 0 and 2."
+- id: not-monic
+  output: "Neither can be cancelled, so neither is an equaliser."
+lean:
+  path: lean/Arche/Lessons/Category/EqualiserExamples.lean
+  declaration: Arche.Lessons.Category.EqualiserExamples.separation
+  scope: "The category with ℤ/4 as its only object: the four arrows and their composites, the forks on 2 and 0, why neither is monic, and that the pair has no equaliser. Also the set {0, 2} and the equaliser of the pair among the monoids of the lowest universe. The remarks on set theory and on a further axiom are not statements in Lean."

@@ -1,0 +1,31 @@
+id: x.cat.build.monoid-quotient
+kind: problem
+cluster: cat-build
+status: draft
+body: |-
+  Let $M$ be a monoid and let $\sim$ be a congruence on $M$: an equivalence relation such that $a \sim a'$ and $b \sim b'$ imply $ab \sim a'b'$. There are two ways to get from $M$ to a category with one object:
+
+  - read $M$ as a category with one object, and then form the quotient category by $\sim$;
+  - form the quotient monoid $M/{\sim}$, and then read it as a category with one object.
+
+  Check that $\sim$ can be used in the first way. Then show that both ways lead to the same category, and say exactly what "the same" means here.
+source:
+  path: library/evidence/smith-build.md
+task:
+  level: 2
+  marking: judged
+  form: prove
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #483.'
+requires:
+- atom: cat.group.monoid
+  capability: read
+  reason: It explains how a monoid is read as a category with one object.
+- atom: cat.build.quotient
+  capability: read
+  reason: It defines the quotient category.
+- atom: grp.order.well-defined-operation
+  capability: read
+  reason: It defines the quotient monoid.

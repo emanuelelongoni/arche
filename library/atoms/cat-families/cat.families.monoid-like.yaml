@@ -1,0 +1,48 @@
+id: cat.families.monoid-like
+kind: explanation
+cluster: cat-families
+status: draft
+body: |-
+  Let $C$ have all finite products. Choose a product $X \times Y$ for any two objects, and a terminal object $1$. Then for all objects
+  $$(X \times Y) \times Z \cong X \times (Y \times Z), \qquad 1 \times X \cong X \cong X \times 1$$
+  by [[cat.families.regroup]] and [[cat.terminal.product-with-terminal]]. These look like the laws of a monoid, with the objects as elements, $\times$ as multiplication and $1$ as unit. But they are isomorphisms and not equations, so in general the objects do not form a monoid.
+
+  *When they are equations.* In a partial order isomorphic objects are equal ([[cat.order.antisymmetry]]). Suppose that a partial order has a greatest element $1$ and that any two elements have a greatest lower bound $x \wedge y$. Read as a category, it has all finite products, with $x \wedge y$ as product. Here $(x \wedge y) \wedge z = x \wedge (y \wedge z)$ and $1 \wedge x = x = x \wedge 1$ hold exactly, so this is a monoid.
+
+  *A way to get equations.* Do not multiply objects but classes of isomorphic objects. Let $[X]$ be the class of $X$, and put $[X] \cdot [Y] = [X \times Y]$. This does not depend on the representatives: if $f \colon X \to X'$ and $g \colon Y \to Y'$ are isomorphisms, then $f \times g$ is one too, with inverse $f^{-1} \times g^{-1}$, by [[cat.pairing.interchange]]. Now the laws above are equations between classes. Since $X \times Y \cong Y \times X$ ([[cat.products.order]]), the multiplication is even commutative. For finite sets this is the multiplication of the natural numbers.
+
+  *What is lost.* A class remembers that two objects are isomorphic, and forgets by which arrow. The isomorphisms above are particular arrows, built from the projections. Structures that keep such arrows as part of their data are called *monoidal categories*. They are not treated here.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.families.regroup
+- cat.order.antisymmetry
+- cat.pairing.interchange
+- cat.products.order
+- cat.terminal.product-with-terminal
+annotations:
+  provenance:
+  - 'Written by Archē for #496.'
+requires:
+- atom: cat.families.regroup
+  capability: apply
+  reason: Three factors can be regrouped up to isomorphism.
+- atom: cat.terminal.product-with-terminal
+  capability: apply
+  reason: A terminal factor can be dropped up to isomorphism.
+- atom: cat.families.finite-products
+  capability: apply
+  reason: A terminal object and binary products give all finite products.
+- atom: cat.order.antisymmetry
+  capability: apply
+  reason: In a partial order isomorphic objects are equal.
+- atom: cat.pairing.interchange
+  capability: apply
+  reason: A componentwise arrow of two isomorphisms is an isomorphism.
+- atom: cat.products.order
+  capability: apply
+  reason: The factors can be exchanged up to isomorphism.
+lean:
+  path: lean/Arche/Lessons/Category/FiniteProducts.lean
+  declaration: Arche.Lessons.Category.FiniteProducts.monoidLike
+  scope: "For a choice of binary products and a terminal object in any category: the isomorphisms for regrouping, for the unit and for the exchange of factors, and the inverse of f × g for two isomorphisms. classMonoid is the commutative monoid of isomorphism classes, with the class of T as unit. finiteCount is the sentence on finite sets: the classes match the natural numbers by the number of members, and any product of two finite sets has the product of the two numbers. meetMonoid gives all finite products and the three equations in a partial order."

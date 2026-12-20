@@ -1,0 +1,56 @@
+id: cat.classifiers.no-quotient-classifier.proof
+kind: proof
+cluster: cat-classifiers
+status: draft
+body: |-
+  *Idea.* If only copies of $0$ have an arrow to $0$, then $V \colon \Psi \to 0$ is an isomorphism and carries no information. Pushing it out gives isomorphisms only.
+
+  *Step 1: every epic arrow is an isomorphism.* Let $(\Psi, V)$ be a quotient classifier. By hypothesis $V \colon \Psi \to 0$ is an isomorphism. Let $e \colon X \to S$ be epic. Then $e$ is a leg of a pushout: it arises by pushing $V$ out along some $\varphi \colon \Psi \to X$. An isomorphism pushed out along any arrow is an isomorphism ([[cat.pushouts.dual]], clause 4). So $e$ is an isomorphism. This proves clause 1.
+
+  *Step 2: four categories.* Each of the four categories is Cartesian closed ([[cat.closed.examples]]) and has an initial object, the empty set with its only structure ([[cat.cancel.empty]], [[cat.ends-examples.structured-sets]]). So every arrow into it is an isomorphism ([[cat.closed.strict]], clause 1). Consider the only function $e \colon \lbrace 0, 1 \rbrace \to \lbrace \ast \rbrace$. In $\mathsf{Pos}$ give $\lbrace 0, 1 \rbrace$ the order in which $0 \le 1$, and in $\mathsf{M}_2$ the identity function. Then $e$ is an arrow in each of the four categories. It is surjective, hence epic ([[cat.cancel.by-underlying-function]]). It is not injective, so it has no inverse. By step 1 there is no quotient classifier.
+
+  *Step 3: the opposite of sets.* A subobject classifier of $\mathsf{Set}^{op}$ would be a quotient classifier of $\mathsf{Set}$ ([[cat.classifiers.quotient-classifier]]), and there is none. $\blacksquare$
+
+  *Directly for sets.* If $V$ is a function $\Psi \to \varnothing$, then $\Psi$ is empty. So $\varphi$ is the empty function, and a pushout of $X \leftarrow \varnothing \to \varnothing$ is $X$ itself. Only bijections arise in this way.
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.cancel.by-underlying-function
+- cat.cancel.empty
+- cat.classifiers.quotient-classifier
+- cat.closed.examples
+- cat.closed.strict
+- cat.ends-examples.structured-sets
+- cat.pushouts.dual
+proves: cat.classifiers.no-quotient-classifier
+annotations:
+  provenance:
+  - 'Written by Archē for #523.'
+requires:
+- atom: cat.pushouts.dual
+  capability: apply
+  reason: Pushing out an isomorphism gives an isomorphism.
+- atom: cat.closed.strict
+  capability: apply
+  reason: Arrows into the initial object of a Cartesian closed category are isomorphisms.
+- atom: cat.closed.examples
+  capability: apply
+  reason: The four categories are Cartesian closed.
+- atom: cat.cancel.by-underlying-function
+  capability: apply
+  reason: Surjective arrows are epic.
+lean:
+  path: lean/Arche/Lessons/Category/NoClassifier.lean
+  declaration: Arche.Lessons.Category.NoClassifier.noQuotientClassifier
+  scope: "All three clauses, for sets in any universe in clauses 2 and 3, the sentence on Cartesian closed categories, and the paragraph on sets. Step 1 is everyEpic. Step 2 is closedNone with the function from a two-element set, and it uses the certificates of cat.closed.examples and cat.closed.strict."
+steps:
+- id: iso
+  output: Every epic arrow would be a pushout of an isomorphism.
+- id: four
+  output: A function that identifies two elements is epic and not an isomorphism.
+  after:
+  - iso
+- id: opposite
+  output: Reverse all arrows.
+  after:
+  - four

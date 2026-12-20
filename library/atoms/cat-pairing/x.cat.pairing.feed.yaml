@@ -1,0 +1,27 @@
+id: x.cat.pairing.feed
+kind: problem
+cluster: cat-pairing
+status: draft
+body: |-
+  Let $X \times Y$ be a product in some category, and let $f : S \to X$, $g : S \to Y$ and $e : R \to S$ be arrows.
+
+  (a) In the category of sets, what do the functions $\langle f, g \rangle \circ e$ and $\langle f \circ e, g \circ e \rangle$ do to an element $r$ of $R$?
+
+  (b) Prove that $\langle f, g \rangle \circ e = \langle f \circ e, g \circ e \rangle$ in every category. You may not use elements.
+source:
+  path: library/evidence/smith-products.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #494.'
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: "Both arrows in (b) are arrows into the given product."
+- atom: cat.internal.pair
+  capability: read
+  reason: "Part (a) uses ordered pairs."
+task:
+  hints:
+  - "In (b), which property describes the right side without mentioning how it was made?"
+  - "Follow the left side by each of the two projections."

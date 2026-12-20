@@ -1,0 +1,36 @@
+id: cat.size.other-settings
+kind: explanation
+cluster: cat-size
+status: draft
+body: |-
+  **Does the category of sets need set theory?** By default we take the objects of $\mathsf{Set}$ to be the sets in a universe of pure sets. Suppose that we prefer another kind of mathematical universe. It should still contain collections of things and functions between them. What must it provide, so that we can speak of *its* category of sets?
+
+  - There are collections, and functions, each with a definite source and a definite target.
+  - Two functions with the same source and target are equal when they have the same value at every element of the source.
+  - For $f \colon A \to B$ and $g \colon B \to C$ there is a function $A \to C$ with the values $g(f(x))$.
+  - Every collection has a function to itself that leaves each element where it is.
+
+  This is all that the laws of a category need. Both $h \circ (g \circ f)$ and $(h \circ g) \circ f$ have the value $h(g(f(x)))$ at $x$, so they are equal ([[cat.arrows.regroup]]). The identity laws are checked in the same way. At no point do we ask what the collections are made of, or whether one collection is an element of another. So we may keep the name $\mathsf{Set}$, and everything that is proved from the laws of a category holds there as well.
+
+  *Two examples.* In a *type theory* the collections are types. Functions are a basic notion there, and they are not coded as sets of pairs. The Lean certificates of this library are written in such a theory, and for them the objects of $\mathsf{Set}$ are the types at one fixed level, as in [[cat.size.small]]. In another approach one does not start from collections at all. One lists axioms for a category that make it behave like the category of sets, as in [[cat.receipts.arena]].
+
+  *What this does not say.* Two such settings need not prove the same theorems. They may differ on the axiom of choice, for example, or on which infinite collections exist. A statement that uses $x \in y$ between two collections may even have no meaning in one of them. So for results that use more than the laws of a category, one has to say which setting is meant.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.arrows.regroup
+- cat.receipts.arena
+- cat.size.small
+annotations:
+  provenance:
+  - 'Written by Archē for #489.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: It states the axioms of a category.
+- atom: cat.arrows.regroup
+  capability: apply
+  reason: It proves associativity by evaluating at one input.
+- atom: cat.size.setting
+  capability: read
+  reason: It introduces the default universe of pure sets.

@@ -1,0 +1,34 @@
+id: cat.classifiers.test
+kind: statement
+cluster: cat-classifiers
+status: draft
+body: |-
+  **Theorem (three ways to say that an arrow classifies a subobject).** Let $C$ be a category with a terminal object $1$, let $\top \colon 1 \to \Omega$ be any arrow, and let $\top_T = \top \circ {!_T}$ as in [[cat.classifiers.classifier]]. Let $s \colon S \to X$ be monic and let $\chi \colon X \to \Omega$ be any arrow. The following are equivalent.
+
+  1. *Pullback.* $S$ with the legs $s$ and $!_S$ is a pullback of $\chi$ and $\top$.
+  2. *Membership.* For every object $T$ and every arrow $a \colon T \to X$: $\chi \circ a = \top_T$ if and only if $a$ factors through $s$.
+  3. *Equaliser.* $s$ is an equaliser of $\chi$ and $\top_X$.
+
+  It is not assumed that $(\Omega, \top)$ is a subobject classifier. If it is one, the three conditions hold for $\chi = \chi_s$, and for no other arrow.
+
+  *In sets* let $T$ have one member. Then $a$ picks a member $x$ of $X$, and condition 2 says: $\chi(x) = \mathsf{yes}$ if and only if $x$ lies in the image of $s$. For an arbitrary $T$ it says that $\chi$ is $\mathsf{yes}$ on all values of $a$ exactly when all values of $a$ lie in the image of $s$.
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.classifier
+annotations:
+  provenance:
+  - 'Written by Archē for #520.'
+requires:
+- atom: cat.subobjects.subobject
+  capability: read
+  reason: The arrow s is a subobject of X.
+- atom: cat.pullback.corner
+  capability: read
+  reason: Condition 1 is about a pullback.
+- atom: cat.forks.fork
+  capability: read
+  reason: Condition 3 is about an equaliser.
+- atom: cat.cancel.initial
+  capability: read
+  reason: The leg to 1 is the only arrow there is.

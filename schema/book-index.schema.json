@@ -15,6 +15,8 @@
       "properties": {
         "results": {"$ref": "#/$defs/labels"},
         "examples": {"$ref": "#/$defs/labels"},
+        "definitions": {"$ref": "#/$defs/labels"},
+        "categories": {"$ref": "#/$defs/labels"},
         "exercises": {
           "description": "Exercise number to its lettered parts, empty when it has none.",
           "type": "object",
@@ -30,14 +32,14 @@
     "differences": {
       "description": "Why a count differs from the pinned count in edition.json.",
       "type": "object",
-      "propertyNames": {"enum": ["results", "examples", "exercises", "parts", "answers"]},
+      "propertyNames": {"enum": ["results", "examples", "definitions", "categories", "exercises", "parts", "answers"]},
       "additionalProperties": {"$ref": "#/$defs/text"}
     },
     "entries": {"type": "array", "items": {"$ref": "#/$defs/entry"}}
   },
   "$defs": {
     "text": {"type": "string", "pattern": "\\S"},
-    "labels": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^([0-9]+|[A-Z])\\.[0-9]+$"}},
+    "labels": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^(([0-9]+|[A-Z])\\.[0-9]+|[0-9]+(-star)?)$"}},
     "id": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9.-]*$"},
     "atoms": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
     "pages": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 1}},
@@ -65,8 +67,8 @@
       "required": ["id", "kind", "pdf", "about", "status", "atoms"],
       "additionalProperties": false,
       "properties": {
-        "id": {"type": "string", "pattern": "^[A-Z]+\\.[ntex]([0-9]+|[A-Z])\\.[A-Za-z0-9]+([.-][A-Za-z0-9]+)*$"},
-        "kind": {"enum": ["result", "example", "definition", "argument", "exercise"]},
+        "id": {"type": "string", "pattern": "^[A-Z]+\\.([ntex]([0-9]+|[A-Z])\\.[A-Za-z0-9]+([.-][A-Za-z0-9]+)*|[tdc][0-9]+(-star)?(\\.[A-Za-z0-9]+([.-][A-Za-z0-9]+)*)?)$"},
+        "kind": {"enum": ["result", "example", "definition", "argument", "question", "remark", "exercise"]},
         "pdf": {"$ref": "#/$defs/pages"},
         "about": {"description": "The mathematics in a few words of our own.", "type": "string", "pattern": "\\S", "maxLength": 240},
         "status": {"enum": ["exact", "stronger", "partial", "missing"]},
@@ -76,6 +78,17 @@
           "enum": ["set", "part", "none"]
         },
         "task_note": {"description": "Which part of the exercise our problems leave out.", "$ref": "#/$defs/text"},
+        "question": {
+          "description": "For a place where the text asks the reader something: whether problem atoms set it.",
+          "type": "object", "required": ["state"], "additionalProperties": false,
+          "properties": {
+            "state": {"enum": ["set", "part", "none"]},
+            "atoms": {"$ref": "#/$defs/atoms"},
+            "note": {"$ref": "#/$defs/text"}
+          },
+          "if": {"properties": {"state": {"enum": ["set", "part"]}}},
+          "then": {"required": ["atoms"], "properties": {"atoms": {"minItems": 1}}}
+        },
         "gap": {"description": "What we do not hold.", "$ref": "#/$defs/text"},
         "proof": {"description": "The argument printed with the unit.", "$ref": "#/$defs/route"},
         "answer": {
@@ -109,6 +122,7 @@
         {"if": {"properties": {"status": {"const": "missing"}}}, "then": {"required": ["gap"], "properties": {"atoms": {"maxItems": 0}}}, "else": {"properties": {"atoms": {"minItems": 1}}}},
         {"if": {"properties": {"status": {"const": "partial"}}}, "then": {"required": ["gap"]}},
         {"if": {"properties": {"kind": {"const": "result"}}}, "then": {"required": ["proof"]}},
+        {"if": {"properties": {"kind": {"const": "question"}}}, "then": {"required": ["question"]}},
         {"if": {"properties": {"kind": {"const": "exercise"}}}, "then": {"required": ["task"]}, "else": {"properties": {"task": false}}}
       ]
     }

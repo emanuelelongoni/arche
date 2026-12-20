@@ -1,0 +1,77 @@
+id: cat.complete.standard.proof
+kind: proof
+cluster: cat-complete
+status: draft
+body: |-
+  *Idea.* By the theorem on small limits only products and equalisers have to be found. We know both in each of the categories. To see what the limit looks like, we follow the construction.
+
+  *Step 1: products and equalisers.* By the results in the table every set-indexed family of objects has a product in the category. Its underlying set is the Cartesian product, with operations formed coordinate by coordinate, or with the product topology. Every two parallel arrows $f, g \colon A \to B$ have an equaliser. It is the set of all $x \in A$ with $f(x) = g(x)$, with the operations of $A$, or with the subspace topology. For commutative rings, the product of commutative rings is commutative ([[cat.families.rings-and-spaces]]), so it is a product among these rings as well, and the equaliser is in clause 3 of [[cat.complete.algebras]].
+
+  *Step 2: completeness.* By [[cat.complete.small-limits]] the category is complete. Finite diagrams are small, so it is finitely complete.
+
+  *Step 3: the limit.* Let $D$ be a small diagram. Put $P = \prod_j D_j$ and $Q = \prod_e D_{t(e)}$, where $e \colon s(e) \to t(e)$ runs through the edges. The two arrows of [[cat.complete.equaliser-of-products]] are
+  $$v\bigl((x_j)_j\bigr) = (x_{t(e)})_e, \qquad w\bigl((x_j)_j\bigr) = \bigl(D_e(x_{s(e)})\bigr)_e .$$
+  Two elements of $Q$ are equal exactly when they agree at every edge. So $v(x) = w(x)$ holds if and only if $D_e(x_{s(e)}) = x_{t(e)}$ for every edge $e$, that is, if and only if $x \in L$. Hence $L$, as a part of $P$, is an equaliser of $v$ and $w$. By clause 3 of the theorem cited, $L$ with the restricted projections is a limit of $D$. $\blacksquare$
+
+  *What is special about these categories.* The limit has the same underlying set as the limit of the underlying sets. For colimits this is no longer true in general ([[cat.coequalisers.groups-and-sets]]).
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.coequalisers.groups-and-sets
+- cat.complete.algebras
+- cat.complete.equaliser-of-products
+- cat.complete.small-limits
+- cat.families.rings-and-spaces
+proves: cat.complete.standard
+annotations:
+  provenance:
+  - 'Written by Archē for #515.'
+requires:
+- atom: cat.complete.small-limits
+  capability: apply
+  reason: Small products and equalisers give completeness.
+- atom: cat.complete.equaliser-of-products
+  capability: apply
+  reason: It gives the formula for the limit.
+- atom: cat.families.sets
+  capability: apply
+  reason: Products of sets.
+- atom: cat.forks.equaliser
+  capability: apply
+  reason: Equalisers of sets.
+- atom: cat.complete.algebras
+  capability: apply
+  reason: Products of monoids and abelian groups, equalisers of abelian groups and rings.
+- atom: cat.equaliser-examples.monoids
+  capability: apply
+  reason: Equalisers of monoids and groups.
+- atom: grp.products.product-universal-property-family
+  capability: apply
+  reason: Products of groups.
+- atom: cat.families.rings-and-spaces
+  capability: apply
+  reason: Products of rings and spaces.
+- atom: cat.equaliser-examples.spaces
+  capability: apply
+  reason: Equalisers of spaces.
+steps:
+- id: parts
+  output: Each category has small products and equalisers, with known underlying sets.
+- id: complete
+  output: So each is complete, and finitely complete.
+  after:
+  - parts
+- id: formula
+  output: The equaliser consists of the matching families.
+  after:
+  - parts
+lean:
+  path: lean/Arche/Lessons/Category/CompleteCategories.lean
+  declaration: Arche.Lessons.Category.CompleteCategories.standard
+  scope: >-
+    The six categories and the commutative rings, each with all structures whose underlying type
+    is in one universe u. They are complete for every shape with a u-small set of indices and a
+    u-small set of edges. Finite completeness follows by smallLimits in FiniteLimits.lean. The
+    description by matching families is proved for shapes with indices and edges in u. It says
+    that the operations are formed coordinate by coordinate and that the open sets are U ∩ L for
+    U open in the product.

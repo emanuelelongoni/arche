@@ -1,0 +1,116 @@
+id: cat.power-objects.give-exponentials.proof
+kind: proof
+cluster: cat-power-objects
+status: draft
+body: |-
+  *Idea.* An arrow $X \times Y \to Z$ is a relation that assigns one $z$ to each $(x, y)$. All relations are described by arrows $X \to P(Y \times Z)$. The condition "one $z$ for each $(x, y)$" can be written as an equation between two arrows out of $X$. So the arrows that satisfy it are the arrows into an equaliser $E$. This $E$ is the exponential $Z^Y$.
+
+  Let every object have a power object. By [[cat.power-objects.give-classifier]] there is a subobject classifier $(\Omega, \top)$. We fix $Y$ and $Z$, and let $X$ be any object and $h \colon X' \to X$ any arrow.
+
+  *Step 1: two translations.* For every $X$ there are bijections
+  $$\alpha_X \colon \lbrace g \colon X \to P(Y \times Z) \rbrace \to \lbrace k \colon X \times Y \to PZ \rbrace , \qquad \beta_X \colon \lbrace q \colon X \times Y \to \Omega \rbrace \to \lbrace p \colon X \to PY \rbrace$$
+  with
+  $$\alpha_{X'}(g \circ h) = \alpha_X(g) \circ (h \times 1_Y) , \qquad \beta_{X'}(q \circ (h \times 1_Y)) = \beta_X(q) \circ h . \tag{1}$$
+
+  For $\alpha$: by clauses 1 and 3 of [[cat.power-objects.matching]] the arrows $g$ match the classes of subobjects of $X \times (Y \times Z)$, and the arrows $k$ match the classes of subobjects of $(X \times Y) \times Z$. The isomorphism $(X \times Y) \times Z \to X \times (Y \times Z)$ of [[cat.families.regroup]] matches these classes with each other. By clause 2 of the same theorem, composing $g$ with $h$ corresponds to pulling back along $h \times 1_{Y \times Z}$, and composing $k$ with $h \times 1_Y$ corresponds to pulling back along $(h \times 1_Y) \times 1_Z$. These two arrows correspond under the regrouping, as one sees by comparing the three components. So the first equation in (1) holds.
+
+  For $\beta$: the arrows $q$ match the classes of subobjects of $X \times Y$ by clauses 2 and 4 of [[cat.classifiers.matching]], and so do the arrows $p$ by clauses 1 and 3 of [[cat.power-objects.matching]]. Composing $q$ with $h \times 1_Y$ corresponds to pulling back along $h \times 1_Y$ by clause 3 of the first theorem, and so does composing $p$ with $h$, by clause 2 of the second.
+
+  *Step 2: one value at each place.* Let $\sigma \colon Z \to PZ$ be the singleton arrow. It is monic ([[cat.power-objects.singleton]]). Let $\tau \colon PZ \to \Omega$ be its characteristic arrow. By [[cat.classifiers.test]] an arrow $k \colon X \times Y \to PZ$ has the form $\sigma \circ f$ with $f \colon X \times Y \to Z$ if and only if
+  $$\tau \circ k = \top_{X \times Y} . \tag{2}$$
+  Then $f$ is unique, because $\sigma$ is monic.
+
+  *Step 3: the condition as an equation on $X$.* Put
+  $$\theta = \beta(\tau \circ \alpha(1_{P(Y \times Z)})) \colon P(Y \times Z) \to PY , \qquad \lambda = \beta(\top_{1 \times Y}) \colon 1 \to PY .$$
+  Let $g \colon X \to P(Y \times Z)$. By (1), $\alpha(g) = \alpha(1) \circ (g \times 1_Y)$. So
+  $$\beta(\tau \circ \alpha(g)) = \beta\bigl(\tau \circ \alpha(1) \circ (g \times 1_Y)\bigr) = \theta \circ g .$$
+  Also $\top_{X \times Y} = \top_{1 \times Y} \circ (!_X \times 1_Y)$, hence $\beta(\top_{X \times Y}) = \lambda \circ {!_X}$. Since $\beta$ is injective, condition (2) for $k = \alpha(g)$ is equivalent to
+  $$\theta \circ g = \lambda \circ {!_X} . \tag{3}$$
+  This is the decisive step. The condition on $X \times Y$ has become a condition on $X$.
+
+  *Step 4: the object $E$.* Let $P = P(Y \times Z)$, and let $i \colon E \to P$ be an equaliser of $\theta$ and $\lambda \circ {!_P}$. Since $\lambda \circ {!_P} \circ g = \lambda \circ {!_X}$, an arrow $g \colon X \to P$ satisfies (3) if and only if $g = i \circ w$ for some $w \colon X \to E$, and then $w$ is unique.
+
+  Now put the steps together. Let $f \colon X \times Y \to Z$. There is exactly one $g$ with $\alpha(g) = \sigma \circ f$. It satisfies (2) and hence (3). So there is exactly one arrow $\Phi_X(f) \colon X \to E$ with
+  $$\alpha(i \circ \Phi_X(f)) = \sigma \circ f . \tag{4}$$
+  Conversely, let $w \colon X \to E$. Then $g = i \circ w$ satisfies (3), so $\alpha(g) = \sigma \circ f$ for exactly one $f$, and $\Phi_X(f) = w$. So $\Phi_X$ is a bijection from the arrows $X \times Y \to Z$ to the arrows $X \to E$.
+
+  *Step 5: changing $X$.* Let $f \colon X \times Y \to Z$ and $h \colon X' \to X$. By (1) and (4)
+  $$\alpha(i \circ \Phi_X(f) \circ h) = \alpha(i \circ \Phi_X(f)) \circ (h \times 1_Y) = \sigma \circ f \circ (h \times 1_Y) .$$
+  So $\Phi_X(f) \circ h$ has the property that defines $\Phi_{X'}(f \circ (h \times 1_Y))$, and
+  $$\Phi_{X'}(f \circ (h \times 1_Y)) = \Phi_X(f) \circ h . \tag{5}$$
+
+  *Step 6: evaluation.* Let $ev \colon E \times Y \to Z$ be the arrow with $\Phi_E(ev) = 1_E$. For every $w \colon X \to E$, (5) gives
+  $$\Phi_X(ev \circ (w \times 1_Y)) = \Phi_E(ev) \circ w = w .$$
+  Since $\Phi_X$ is a bijection, $ev \circ (w \times 1_Y) = f$ holds if and only if $w = \Phi_X(f)$. So for each $f$ there is exactly one such $w$. Hence $E$ with $ev$ is an exponential of $Z$ by $Y$. This proves clause 1.
+
+  *Step 7: clause 2.* From (a) to (b) use clause 1 and [[cat.power-objects.give-classifier]]. From (b) to (a) use [[cat.power-objects.from-classifier]], clause 2. $\blacksquare$
+
+  *Where the hypotheses are used.* Power objects are needed for $1$, for $Y$, for $Z$ and for $Y \times Z$. Pullbacks are needed so that every arrow into a power object or into $\Omega$ comes from a subobject, and the equaliser gives $E$.
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.matching
+- cat.classifiers.test
+- cat.families.regroup
+- cat.power-objects.from-classifier
+- cat.power-objects.give-classifier
+- cat.power-objects.matching
+- cat.power-objects.singleton
+proves: cat.power-objects.give-exponentials
+annotations:
+  provenance:
+  - 'Written by Archē for #524.'
+requires:
+- atom: cat.power-objects.matching
+  capability: apply
+  reason: Arrows into a power object match subobjects, and composing matches pulling back.
+- atom: cat.classifiers.matching
+  capability: apply
+  reason: The same for arrows into Ω.
+- atom: cat.power-objects.give-classifier
+  capability: apply
+  reason: There is a subobject classifier.
+- atom: cat.families.regroup
+  capability: apply
+  reason: Pass between (X × Y) × Z and X × (Y × Z).
+- atom: cat.power-objects.singleton
+  capability: apply
+  reason: The singleton arrow is monic.
+- atom: cat.classifiers.test
+  capability: apply
+  reason: An arrow factors through the singleton arrow exactly when its characteristic arrow is true on it.
+- atom: cat.forks.fork
+  capability: apply
+  reason: Arrows into an equaliser are the arrows that satisfy an equation.
+- atom: cat.complete.finite-limits
+  capability: apply
+  reason: A finitely complete category has products, pullbacks and equalisers.
+- atom: cat.power-objects.from-classifier
+  capability: apply
+  reason: The converse passage.
+lean:
+  path: lean/Arche/Lessons/Category/PowerObjects.lean
+  declaration: Arche.Lessons.Category.PowerObjects.giveExponentials
+  scope: "Both clauses in every finitely complete category, with finite shapes from any two universes, as in FiniteLimits.FinitelyComplete. The third clause names what the construction uses, which is a classifier, pullbacks, one equaliser and power objects of Y, Z and Y × Z. The last clause is the paragraph on sets. Steps 1 to 6 are the lemmas of the namespace Data, from α_comp and β_comp to condition, Φ_bijective, Φ_comp and evaluation. The name elementary topos and the comparison with Smith's definition are not covered."
+steps:
+- id: translate
+  output: Arrows into power objects and into Ω correspond, and the correspondence respects a change of X.
+- id: single
+  output: Relations with one value at each place are those that factor through the singleton arrow.
+- id: equation
+  output: This condition becomes an equation between arrows out of X.
+  after:
+  - translate
+  - single
+- id: object
+  output: An equaliser collects the solutions.
+  after:
+  - equation
+- id: natural
+  output: The bijection respects a change of X.
+  after:
+  - object
+- id: evaluation
+  output: The arrow that belongs to the identity of E is evaluation.
+  after:
+  - natural

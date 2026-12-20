@@ -1,0 +1,47 @@
+id: cat.pullback-laws.over-terminal.proof
+kind: proof
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  *Idea.* A pullback accepts only compatible pairs. Over a terminal object every pair is compatible.
+
+  *Step 1: every pair commutes.* Let $a \colon T \to X$ and $b \colon T \to Y$ be arrows. Then $!_X \circ a$ and $!_Y \circ b$ are both arrows from $T$ to $1$. There is only one, so they are equal. In particular $!_X \circ p = {!_Y} \circ q$.
+
+  *Step 2: the two definitions agree.* A product asks for exactly one $u \colon T \to P$ with $p \circ u = a$ and $q \circ u = b$ for every pair $a, b$. A pullback of $!_X$ and $!_Y$ asks for this only if $!_X \circ a = {!_Y} \circ b$. By step 1 that is no restriction. This is clause 1.
+
+  *Step 3: products exist.* Given $X$ and $Y$, take a pullback of $!_X$ and $!_Y$. By clause 1 it is a product of $X$ and $Y$. $\blacksquare$
+source:
+  path: library/evidence/smith-pullbacks.md
+references: []
+proves: cat.pullback-laws.over-terminal
+annotations:
+  provenance:
+  - 'Written by Archē for #513.'
+requires:
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Read the universal property of a pullback.
+- atom: cat.products.binary
+  capability: apply
+  reason: Read the universal property of a product.
+- atom: cat.cancel.initial
+  capability: apply
+  reason: There is only one arrow to a terminal object.
+steps:
+- id: commute
+  output: Any two arrows to X and Y from one object agree over 1.
+- id: agree
+  output: Both universal properties test the same pairs.
+  after:
+  - commute
+- id: exist
+  output: A pullback over 1 supplies the product.
+  after:
+  - agree
+lean:
+  path: lean/Arche/Lessons/Category/TradingLimits.lean
+  declaration: Arche.Lessons.Category.TradingLimits.overTerminalBoth
+  scope: >-
+    Both clauses in any category with a given terminal object. Step 1 is everyPair, step 2 is
+    overTerminal and step 3 is productsExist. HasPullbacks says that every pair of arrows with a common
+    target has a pullback.

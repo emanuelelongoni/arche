@@ -1,0 +1,39 @@
+id: cat.transpose.parameterised
+kind: definition
+cluster: cat-transpose
+status: draft
+body: |-
+  **Definition (the category of parameterised arrows).** Let $C$ be a category with binary products, and let $B$ and $K$ be objects of $C$. We describe a new category, which Smith writes $C_{E(B,K)}$.
+
+  - An *object* is a pair $(A, f)$ of an object $A$ of $C$ and an arrow $f \colon A \times B \to K$ of $C$.
+  - An *arrow* from $(A, f)$ to $(A', f')$ is an arrow $h \colon A \to A'$ of $C$ with
+    $$f' \circ (h \times 1_B) = f .$$
+  - Identity arrows and composites are those of $C$.
+
+  The two objects $(A, f)$ and $(A', f')$ belong to the arrow. The same $h$ can be an arrow between other pairs of objects too, and these count as different arrows. That this is a category is clause 1 of [[cat.transpose.terminal]].
+
+  *In sets*, an object is a set $A$ of labels together with one function $f_a \colon B \to K$ for every label $a$, where $f_a(b) = f(a, b)$. An arrow is a relabelling $h$ such that the function with label $a$ is the same as the function with label $h(a)$.
+
+  *Example.* Let $B = K = \lbrace 0, 1 \rbrace$. There are four functions $B \to K$. Let $A' = \lbrace p, q, r \rbrace$, where $p$ and $q$ both label the identity function and $r$ labels the function with constant value $0$. Let $A$ have a single label, for the identity function. Then there are two arrows from $A$ to $A'$, since the label can go to $p$ or to $q$. There is no arrow from $A'$ to $A$, because $r$ has nowhere to go.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.transpose.terminal
+annotations:
+  provenance:
+  - 'Written by Archē for #505.'
+requires:
+- atom: cat.pairing.times
+  capability: read
+  reason: The condition on an arrow uses h × 1.
+- atom: cat.products.binary
+  capability: read
+  reason: The objects use a product with B.
+relations:
+- relation: illuminates
+  target: cat.slices.bare-triangles
+  reason: There too an arrow of the derived category has to remember its two ends.
+lean:
+  path: lean/Arche/Lessons/Category/Transposes.lean
+  declaration: Arche.Lessons.Category.Transposes.parameterised
+  scope: "The condition on an arrow read in sets, and the example with two arrows one way and none back, with 0, 1, 2 for p, q, r. The objects and arrows are Param and Param.Hom, and that they form a category is an instance of the same file."

@@ -1,0 +1,35 @@
+id: cat.pairing.diagonal
+kind: definition
+cluster: cat-pairing
+status: draft
+body: |-
+  In any category let $(P, p_1, p_2)$ be a product of $X$ with itself, written $X \times X$. The *diagonal arrow* of $X$ is
+
+  $$\delta_X = \langle \mathrm{id}_X, \mathrm{id}_X \rangle : X \to X \times X .$$
+
+  It is the only arrow with $p_1 \circ \delta_X = \mathrm{id}_X$ and $p_2 \circ \delta_X = \mathrm{id}_X$.
+
+  *In sets*, with ordered pairs, $\delta_X(x) = (x, x)$, because both coordinates of $\delta_X(x)$ have to be $x$. In a square array of all pairs these are the entries on the diagonal.
+
+  *In groups*, with the direct product $G \times G$, it is the homomorphism $g \mapsto (g, g)$. Its image is the diagonal subgroup, studied in [[grp.products.diagonal-subgroup]].
+source:
+  path: library/evidence/smith-products.md
+references:
+- grp.products.diagonal-subgroup
+annotations:
+  provenance:
+  - 'Written by Archē for #494.'
+requires:
+- atom: cat.products.binary
+  capability: read
+  reason: "The diagonal is the pairing of two identity arrows."
+- atom: cat.internal.pair
+  capability: apply
+  reason: "In sets the pairing sends x to the pair of the two values at x."
+- atom: grp.products.product-universal-property
+  capability: apply
+  reason: "In groups the pairing of two homomorphisms has the same formula and is a homomorphism."
+lean:
+  path: lean/Arche/Lessons/Category/ProductArrows.lean
+  declaration: Arche.Lessons.Category.ProductArrows.diagonal_spec
+  scope: "Both projections of the diagonal are identities, and it is the only such arrow. setDiagonal proves the formula in sets, and GroupObjects.groupDiagonal the formula in groups. The image subgroup is not treated."

@@ -1,0 +1,28 @@
+id: cat.numbers.infinite-object
+kind: definition
+cluster: cat-numbers
+status: draft
+body: |-
+  **Definition (two ways of being infinite).** Let $C$ be a category with a terminal object $1$. A *point* of an object $X$ is an arrow $1 \to X$ ([[cat.points.point-maps]]).
+
+  - $X$ is *point-infinite* if there are points $x_0, x_1, x_2, \dots$ of $X$, one for each natural number, with $x_m \ne x_n$ whenever $m \ne n$. So some of the points of $X$ match the natural numbers one to one. There may be further points.
+  - $X$ is *Dedekind-infinite* if there is an arrow $f \colon X \to X$ that is point-injective and not point-surjective. So $f$ sends different points to different points and misses at least one.
+
+  *In sets* the points of $X$ are its members. The set $\mathbb{N}$ is infinite in both senses. Take $x_n = n$ for the first one and $f(n) = n + 1$, which misses $0$, for the second. A set with exactly $k$ members is infinite in neither sense, since an injective function from a finite set to itself is surjective.
+
+  *Both notions count points, not members.* In the category of groups every group has exactly one point. So no group is infinite in either sense, not even $\mathbb{Z}$.
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.points.point-maps
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.points.point-maps
+  capability: read
+  reason: It defines points, point-injective and point-surjective arrows.
+lean:
+  path: lean/Arche/Lessons/Category/NumbersObjects.lean
+  declaration: Arche.Lessons.Category.NumbersObjects.infiniteExamples
+  scope: "PointInfinite and DedekindInfinite are the two definitions, for a given object in the place of 1. The theorem contains the examples: the natural numbers with the points and the function of the text, sets with exactly k members, and groups, where every group has exactly one point."

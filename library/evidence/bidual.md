@@ -1,7 +1,9 @@
 # Who chose the unit?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M025 · #188](https://github.com/emanuelelongoni/arche/issues/188)
-· [Study the question](../study/bidual.html)
+· Study the question
 · [Cluster](../clusters/cat-bidual.json)
 · [Draft atoms](../atoms/cat-bidual/)
 · [Lean](../../lean/Arche/Lessons/Category/Bidual.lean)
@@ -11,7 +13,7 @@ Opening key `M025/S.p305-308/evaluation/two-matchings`. This guide contains answ
 
 ## What changes during the lesson?
 
-1. [Two workshops](../study/bidual.html#unit). Start with addition
+1. Two workshops. Start with addition
    and scaling on the real line. The long route explains a coordinate.
    The short one assumes the dual vector. Keep both inputs fixed.
    If a reader gets 1/2, ask which of the two arguments was rescaled.
@@ -19,16 +21,16 @@ Opening key `M025/S.p305-308/evaluation/two-matchings`. This guide contains answ
    [M030](basis-extension.md) teaches the coefficient and extension
    arguments. Prescribing images again in new coordinates can change
    the map. This differs from recomputing a fixed map on a new basis.
-2. [The square](../study/bidual.html#square). Read from here without
+2. The square. Read from here without
    either calculation. Precomposition uses right-to-left notation.
    Start by comparing scalar readings for arbitrary spaces. Stop there
    or use the second hint, which supplies the finite dual basis and
    unique extension results for building the inverse. The
-   [marked diagram in M024](../study/forget.html#marks) offers a
+   marked diagram in M024 offers a
    detour through composition and endpoints, with groups only on that
    route. Its postcomposition arrow preserves direction immediately.
    A pullback reverses direction once.
-3. [One star](../study/bidual.html#single). The supplied dual basis
+3. One star. The supplied dual basis
    theorem keeps V* in the finite-dimensional category for both
    choices of arrows. Hold apart three tests.
    The input categories differ in the first. The three-edge equation
@@ -38,9 +40,9 @@ Opening key `M025/S.p305-308/evaluation/two-matchings`. This guide contains answ
    removes that counterexample. Compare the inclusion with inverse
    pullback. The last calculation tests only the prescribed component.
    A reader who tried the workshops has met that component already.
-4. [A projection](../study/bidual.html#rail). Enter with real inner
+4. A projection. Enter with real inner
    products. Take the sliding law as given or derive it from two
-   orthogonal residuals in [M032](../study/rail.html#adjoint).
+   orthogonal residuals in M032.
    Only recognition of the pulled-back ruler needs the law.
    No representation theorem for linear functionals is assumed.
    Return to the first question and locate the initial choice.
@@ -128,11 +130,9 @@ Check the issue frontier before claiming the slice.
 
 ## Reproduce the checks
 
-Use the [study preview setup](../study/README.md) for Playwright.
 From the repository root run
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/bidual.test.cjs
 python3 tools/source.py S.p305-308.bidual
 python3 tools/source.py cat.bidual.square.proof
 python3 tools/work.py coverage --edition S --passage S.p305-308 --unit S.p305-308

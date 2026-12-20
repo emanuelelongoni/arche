@@ -1,0 +1,28 @@
+id: cat.examples.orders
+kind: statement
+cluster: cat-examples
+status: draft
+body: |-
+  **Theorem (the categories of preorders and of partial orders).** Let $P$, $Q$, $S$ be preordered collections, as in [[cat.examples.monotone-maps]].
+
+  1. The identity function of $P$ is monotone. If $f \colon P \to Q$ and $g \colon Q \to S$ are monotone, then so is $g \circ f$.
+  2. So any preordered sets, with monotone maps between them that include the identities and all composites, form a concrete category in the sense of [[cat.examples.concrete]]. With all preordered sets and all monotone maps we get the category $\mathsf{Preord}$.
+  3. With all partially ordered sets and all monotone maps between them we get the category $\mathsf{Pos}$. Its objects are the objects of $\mathsf{Preord}$ in which $a \preccurlyeq b \preccurlyeq a$ only for $a = b$. Between two such objects it has the same arrows as $\mathsf{Preord}$.
+
+  "All" means all those in a fixed universe of sets, as explained in [[cat.size.setting]].
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.examples.concrete
+- cat.examples.monotone-maps
+- cat.size.setting
+annotations:
+  provenance:
+  - 'Written by Archē for #486.'
+requires:
+- atom: cat.examples.monotone-maps
+  capability: read
+  reason: It defines preorders and monotone maps.
+- atom: cat.examples.concrete
+  capability: read
+  reason: Parts 2 and 3 use its two conditions.

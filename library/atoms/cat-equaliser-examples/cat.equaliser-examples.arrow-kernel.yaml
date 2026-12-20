@@ -1,0 +1,51 @@
+id: cat.equaliser-examples.arrow-kernel
+kind: definition
+cluster: cat-equaliser-examples
+status: draft
+body: |-
+  **Definition (zero arrow and kernel in a category with a null object).** Let $C$ be a category with a null object $O$ ([[cat.terminal.null]]). For objects $X$ and $Y$ the *zero arrow* $0_{XY} \colon X \to Y$ is the composite $X \to O \to Y$ of the only arrow to $O$ and the only arrow from $O$.
+
+  A *kernel* of an arrow $f \colon X \to Y$ is an equaliser of $f$ and $0_{XY}$.
+
+  *The choice of $O$ does not matter.* Let $O'$ be another null object and $t \colon O \to O'$ the only arrow. Then $X \to O \xrightarrow{t} O'$ is the only arrow $X \to O'$, and $O \xrightarrow{t} O' \to Y$ is the only arrow $O \to Y$. So $X \to O \to Y$ and $X \to O' \to Y$ are both equal to $X \to O \xrightarrow{t} O' \to Y$.
+
+  *The definition without equalisers.* For every $k \colon W \to X$ we have $0_{XY} \circ k = 0_{WY}$, because $W \to X \to O$ is the only arrow $W \to O$. So $k$ is a fork on $f$ and $0_{XY}$ exactly when $f \circ k = 0_{WY}$. Hence a kernel of $f$ is an arrow $k \colon K \to X$ with $f \circ k = 0_{KY}$ such that every $s \colon W \to X$ with $f \circ s = 0_{WY}$ has the form $s = k \circ u$ for exactly one $u \colon W \to K$.
+
+  *Example.* In pointed sets ([[cat.examples.pointed-sets]]) the zero arrow from $(A, a)$ to $(B, b)$ has the value $b$ everywhere. A kernel of $f$ is $K = \lbrace x \in A : f(x) = b \rbrace$ with base point $a$ and its inclusion. If $f \circ s$ has the value $b$ everywhere, then all values of $s$ lie in $K$, and this gives the only $u$. For groups see [[cat.equaliser-examples.kernel]].
+
+  *A kernel need not exist.* The definition only says what a kernel is. Take the groups $\lbrace 0 \rbrace$ and $\mathbb{Z}/4$ as the only objects, with all homomorphisms between them. Then $\lbrace 0 \rbrace$ is a null object. Let $f \colon \mathbb{Z}/4 \to \mathbb{Z}/4$ be $x \mapsto 2x$. Here $f \circ f = 0$ and $f \ne 0$, so $f$ does not factor through $\lbrace 0 \rbrace \to \mathbb{Z}/4$, and this arrow is not a kernel of $f$. The arrows $k \colon \mathbb{Z}/4 \to \mathbb{Z}/4$ with $f \circ k = 0$ are $x \mapsto 0$ and $x \mapsto 2x$. Neither is monic, as [[cat.equaliser-examples.separation]] shows, but an equaliser is always monic ([[cat.pullback.cancel]]). So $f$ has no kernel in this category.
+source:
+  path: library/evidence/smith-standard.md
+references:
+- cat.terminal.null
+- cat.examples.pointed-sets
+- cat.equaliser-examples.kernel
+- cat.equaliser-examples.separation
+- cat.pullback.cancel
+annotations:
+  provenance:
+  - 'Written by Archē for #503.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: "It defines forks and equalisers in any category."
+- atom: cat.terminal.null
+  capability: read
+  reason: "Zero arrows pass through a null object."
+- atom: cat.examples.pointed-sets
+  capability: apply
+  reason: "The example takes place in this category."
+- atom: cat.pullback.cancel
+  capability: apply
+  reason: "The last example has no kernel, because an equaliser is monic."
+- atom: cat.equaliser-examples.separation
+  capability: apply
+  reason: "It shows that neither 0 nor 2 is monic on ℤ/4."
+relations:
+- relation: illuminates
+  target: mod.resolution.start-abelian
+  reason: "The kernels defined there, in an abelian category, satisfy the same condition. There the zero arrows are given by the addition, and here by a null object."
+lean:
+  path: lean/Arche/Lessons/Category/EqualiserExamples.lean
+  declaration: Arche.Lessons.Category.EqualiserExamples.arrowKernel
+  scope: "All claims of the definition, for any category in any universes: there is exactly one zero arrow, it does not depend on the null object, and kernels are described without equalisers. The example is for Mathlib's Pointed of one universe. The last clause is the category with {0} and ℤ/4 in which doubling has no kernel."

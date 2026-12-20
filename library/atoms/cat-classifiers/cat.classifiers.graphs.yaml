@@ -1,0 +1,47 @@
+id: cat.classifiers.graphs
+kind: statement
+cluster: cat-classifiers
+status: draft
+body: |-
+  **Theorem (the subobject classifier of graphs).** Let $\mathsf{Graph}$ be the category of directed multigraphs ([[cat.graphs.multigraph]]).
+
+  1. A homomorphism $\varphi$ is monic if and only if both functions $\varphi_V$ and $\varphi_E$ are injective.
+  2. Every corner in $\mathsf{Graph}$ has a pullback.
+
+  Let $\Omega$ be the graph with the two vertices $\mathsf{in}$ and $\mathsf{out}$ and these five edges:
+
+  | Edge | From | To |
+  |---|---|---|
+  | $\mathsf{all}$ | $\mathsf{in}$ | $\mathsf{in}$ |
+  | $\mathsf{both}$ | $\mathsf{in}$ | $\mathsf{in}$ |
+  | $\mathsf{source}$ | $\mathsf{in}$ | $\mathsf{out}$ |
+  | $\mathsf{target}$ | $\mathsf{out}$ | $\mathsf{in}$ |
+  | $\mathsf{none}$ | $\mathsf{out}$ | $\mathsf{out}$ |
+
+  Let $1$ be the graph with one vertex and one loop, and let $\top \colon 1 \to \Omega$ send the vertex to $\mathsf{in}$ and the loop to $\mathsf{all}$.
+
+  3. $(\Omega, \top)$ is a subobject classifier of $\mathsf{Graph}$. Let $s \colon S \to X$ be monic. We say that a vertex or an edge of $X$ *belongs to* $S$ if it lies in the image of $s$. The arrow $\chi_s$ sends a vertex to $\mathsf{in}$ if it belongs to $S$, and to $\mathsf{out}$ otherwise. It sends an edge to $\mathsf{all}$ if the edge belongs to $S$. An edge that does not belong to $S$ goes to $\mathsf{both}$, $\mathsf{source}$, $\mathsf{target}$ or $\mathsf{none}$, according to which of its two ends belong to $S$.
+  4. $\Omega$ has exactly three points, one for each loop. The loop $\mathsf{all}$ gives $\top$, the loop $\mathsf{none}$ gives $\bot$, and the loop $\mathsf{both}$ gives a third point.
+  5. The point given by $\mathsf{both}$ can serve as *true* in place of $\top$, and the point $\bot$ cannot.
+
+  *Why five edges.* If an edge belongs to $S$, so do its two ends. If it does not, its ends may or may not belong to $S$, and there are four cases. So an edge can be in five positions with respect to $S$, and a vertex in two.
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.graphs.multigraph
+annotations:
+  provenance:
+  - 'Written by Archē for #522.'
+requires:
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: It defines subobject classifiers.
+- atom: cat.graphs.multigraph
+  capability: read
+  reason: It defines graphs and their homomorphisms.
+- atom: cat.ends-examples.graph
+  capability: read
+  reason: A graph with one vertex and one loop is terminal.
+- atom: cat.classifiers.false
+  capability: read
+  reason: It defines ⊥.

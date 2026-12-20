@@ -1,0 +1,553 @@
+{
+  "edition": "S",
+  "chapter": "7",
+  "expected": {
+    "results": [
+      "11"
+    ],
+    "examples": [],
+    "definitions": [
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.d21",
+      "kind": "definition",
+      "pdf": [
+        75,
+        75
+      ],
+      "about": "A subcategory keeps some objects and arrows, contains the identities and is closed under composition.",
+      "status": "exact",
+      "atoms": [
+        "cat.build.subcategory",
+        "cat.build.subcategory-laws"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n7.1.subcategory-examples",
+      "kind": "example",
+      "pdf": [
+        75,
+        76
+      ],
+      "about": "Examples run from finite sets in sets and abelian groups in groups to choices that restrict the arrows.",
+      "status": "exact",
+      "atoms": [
+        "cat.build.subcategory-examples",
+        "cat.build.subcategory-laws",
+        "cat.arrows.categories"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.d22",
+      "kind": "definition",
+      "pdf": [
+        76,
+        76
+      ],
+      "about": "A subcategory is full when it keeps every arrow between its objects.",
+      "status": "exact",
+      "atoms": [
+        "cat.size.ends"
+      ]
+    },
+    {
+      "id": "S.n7.1.grp-not-in-set",
+      "kind": "argument",
+      "pdf": [
+        76,
+        76
+      ],
+      "about": "The category of groups is not a subcategory of sets, since a group is more than its set of elements.",
+      "status": "exact",
+      "atoms": [
+        "cat.build.groups-in-sets.witness",
+        "cat.build.groups-in-sets"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.build.groups-in-sets.witness"
+        ],
+        "note": "The printed argument, with groups coded as triples, is the paragraph on codes. The two groups on one set are added."
+      }
+    },
+    {
+      "id": "S.d23",
+      "kind": "definition",
+      "pdf": [
+        76,
+        77
+      ],
+      "about": "The product of two categories has pairs of objects and pairs of arrows, with componentwise composition.",
+      "status": "exact",
+      "atoms": [
+        "cat.build.product",
+        "cat.receipts.rest.witness"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.d24.1",
+      "kind": "definition",
+      "pdf": [
+        77,
+        77
+      ],
+      "about": "A congruence on a category relates only parallel arrows and is respected by composition on either side.",
+      "status": "exact",
+      "atoms": [
+        "cat.build.congruence",
+        "grp.order.well-defined-operation"
+      ]
+    },
+    {
+      "id": "S.d24.2",
+      "kind": "definition",
+      "pdf": [
+        77,
+        77
+      ],
+      "about": "The quotient category has the same objects and classes of arrows.",
+      "status": "exact",
+      "atoms": [
+        "cat.build.quotient"
+      ],
+      "print": {
+        "where": "claim",
+        "fault": "incomplete",
+        "note": "The definition does not say how classes compose or what the identities are; it needs $[g]\\circ[f]=[g\\circ f]$ and identities $[1_A]$.",
+        "corrected": [
+          "cat.build.quotient"
+        ]
+      },
+      "note": "Composites and identities are stated here and not in print.",
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n7.1.htop",
+      "kind": "example",
+      "pdf": [
+        77,
+        77
+      ],
+      "about": "Continuous maps taken up to homotopy give the homotopy category.",
+      "status": "exact",
+      "atoms": [
+        "cat.build.homotopy",
+        "top.homotopy.equivalence"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n7.1.monoid-quotient",
+      "kind": "question",
+      "pdf": [
+        77,
+        77
+      ],
+      "about": "Quotienting a monoid and then forming its category agrees with doing the two in the other order.",
+      "status": "exact",
+      "atoms": [
+        "cat.build.monoid-quotient"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.build.monoid-quotient"
+        ]
+      }
+    },
+    {
+      "id": "S.d25",
+      "kind": "definition",
+      "pdf": [
+        78,
+        78
+      ],
+      "about": "The opposite category has the same objects and arrows, with ends exchanged and composition reversed.",
+      "status": "exact",
+      "atoms": [
+        "cat.square.opposite",
+        "cat.square.opposite-laws"
+      ]
+    },
+    {
+      "id": "S.n7.2.ends-relative",
+      "kind": "argument",
+      "pdf": [
+        78,
+        78
+      ],
+      "about": "An arrow has its ends only relative to a category.",
+      "status": "exact",
+      "atoms": [
+        "cat.square.twice"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n7.2.double-opposite",
+      "kind": "argument",
+      "pdf": [
+        78,
+        78
+      ],
+      "about": "Reversing twice gives back the category, so every category is an opposite.",
+      "status": "exact",
+      "atoms": [
+        "cat.square.twice"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.square.twice.proof"
+        ]
+      },
+      "print": {
+        "where": "claim",
+        "fault": "edge-case",
+        "note": "It is said that each category is the opposite of some other one; the opposite may be the category itself, for example when there is one object and one arrow.",
+        "corrected": [
+          "cat.square.twice"
+        ]
+      }
+    },
+    {
+      "id": "S.n7.2.set-op",
+      "kind": "argument",
+      "pdf": [
+        78,
+        78
+      ],
+      "about": "The opposite of the category of sets is not an unfamiliar object: it is in effect the complete atomic Boolean algebras.",
+      "status": "exact",
+      "atoms": [
+        "cat.examples.opposite-of-sets",
+        "cat.examples.preimages",
+        "cat.examples.atoms"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.examples.opposite-of-sets.proof",
+          "cat.examples.preimages.proof",
+          "cat.examples.atoms.proof"
+        ]
+      },
+      "note": "The book says that the categories are equivalent in a sense explained later. The atoms state what this amounts to, without the word: the assignment preserves identities and composites, matches all arrows one to one, and reaches every object up to isomorphism. That this is an equivalence of categories is not stated."
+    },
+    {
+      "id": "S.d26",
+      "kind": "definition",
+      "pdf": [
+        79,
+        79
+      ],
+      "about": "The dual of a formula about arrows exchanges source with target and reverses each composite.",
+      "status": "exact",
+      "atoms": [
+        "cat.duality.dual-formula",
+        "cat.duality.language",
+        "cat.square.dual-rule"
+      ],
+      "note": "Composition is a relation in our language, because a function symbol would need a value for every pair of arrows."
+    },
+    {
+      "id": "S.n7.2.axioms-self-dual",
+      "kind": "argument",
+      "pdf": [
+        79,
+        79
+      ],
+      "about": "The dual of each category axiom is again an axiom.",
+      "status": "exact",
+      "atoms": [
+        "cat.square.opposite-laws"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.square.opposite-laws.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t11",
+      "kind": "result",
+      "pdf": [
+        79,
+        80
+      ],
+      "about": "If the axioms entail a claim about categories, they entail its dual.",
+      "status": "exact",
+      "atoms": [
+        "cat.duality.derivations",
+        "cat.duality.principle",
+        "cat.duality.axioms",
+        "cat.duality.opposite-reading"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.duality.derivations.proof-dualise-every-line",
+          "cat.duality.principle.proof-read-in-the-opposite"
+        ],
+        "note": "Both printed proofs are held. Each proves its own form of the theorem, provable or true in every category, without the completeness theorem that the book uses to pass between them."
+      }
+    },
+    {
+      "id": "S.d27.provisional",
+      "kind": "definition",
+      "pdf": [
+        81,
+        81
+      ],
+      "about": "A first attempt takes the arrows of a slice category to be bare arrows making a triangle commute.",
+      "status": "exact",
+      "atoms": [
+        "cat.slices.bare-triangles"
+      ],
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.slices.composites",
+          "x.cat.slices.composites.solution"
+        ]
+      },
+      "note": "The provisional definition is stated there as a claim and refuted."
+    },
+    {
+      "id": "S.n7.3.snag",
+      "kind": "argument",
+      "pdf": [
+        81,
+        82
+      ],
+      "about": "One arrow can make many triangles commute, so bare arrows would lack a unique source and target and one identity would serve several objects.",
+      "status": "exact",
+      "atoms": [
+        "cat.slices.bare-triangles.witness",
+        "cat.slices.bare-triangles",
+        "cat.iso.identity-unique"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.slices.bare-triangles.witness"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.slices.composites",
+          "x.cat.slices.composites.solution"
+        ]
+      }
+    },
+    {
+      "id": "S.d27",
+      "kind": "definition",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "An object of the slice over X is an arrow into X, and an arrow of it is a commuting triangle.",
+      "status": "exact",
+      "atoms": [
+        "cat.square.slice"
+      ]
+    },
+    {
+      "id": "S.n7.3.adjust",
+      "kind": "question",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "How must identities and composites be restated when arrows are triangles?",
+      "status": "exact",
+      "atoms": [
+        "cat.slices.slice-laws",
+        "cat.square.slice"
+      ],
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.slices.composites",
+          "x.cat.slices.composites.solution"
+        ]
+      },
+      "note": "Part 1.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.slices.slice-laws.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n7.3.coloured",
+      "kind": "example",
+      "pdf": [
+        80,
+        80
+      ],
+      "about": "Finite sets over an n-element set are finite sets coloured with n colours.",
+      "status": "exact",
+      "atoms": [
+        "cat.slices.coloured",
+        "cat.square.slice"
+      ],
+      "note": "The example is printed on PDF 80."
+    },
+    {
+      "id": "S.n7.3.coslice",
+      "kind": "definition",
+      "pdf": [
+        82,
+        82
+      ],
+      "about": "The coslice under X has arrows out of X as objects; it is dual to the slice.",
+      "status": "exact",
+      "atoms": [
+        "cat.square.coslice",
+        "cat.slices.slice-laws"
+      ],
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.slices.composites",
+          "x.cat.slices.composites.solution"
+        ]
+      },
+      "note": "Parts 2 and 3 give the laws and the duality. Parts (b) and (a) of the problem set the exercise.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.slices.slice-laws.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n7.3.pointed",
+      "kind": "example",
+      "pdf": [
+        80,
+        80
+      ],
+      "about": "Sets or spaces under a one-point object are pointed sets or pointed spaces.",
+      "status": "exact",
+      "atoms": [
+        "cat.slices.pointed",
+        "cat.examples.pointed-sets",
+        "cat.square.coslice"
+      ],
+      "note": "The example is printed on PDF 80. The comparison that the book postpones is an isomorphism of categories, for sets and for spaces.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.slices.pointed.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.d28",
+      "kind": "definition",
+      "pdf": [
+        82,
+        83
+      ],
+      "about": "The arrow category has arrows as objects and commuting squares as arrows.",
+      "status": "exact",
+      "atoms": [
+        "cat.slices.arrow-category",
+        "cat.receipts.square"
+      ]
+    },
+    {
+      "id": "S.n7.4.composition",
+      "kind": "question",
+      "pdf": [
+        83,
+        83
+      ],
+      "about": "How do commuting squares compose, and what are the identities?",
+      "status": "exact",
+      "atoms": [
+        "cat.slices.arrow-laws",
+        "cat.slices.arrow-category"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.slices.arrow-laws.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.slices.composites",
+          "x.cat.slices.composites.solution"
+        ]
+      }
+    },
+    {
+      "id": "S.n7.4.variable-sets",
+      "kind": "example",
+      "pdf": [
+        83,
+        83
+      ],
+      "about": "An object of the arrow category of sets can be read as a set changing between two stages.",
+      "status": "exact",
+      "atoms": [
+        "cat.slices.two-stages",
+        "cat.slices.arrow-category",
+        "cat.receipts.square"
+      ]
+    },
+    {
+      "id": "S.n7.3.economical-objects",
+      "kind": "remark",
+      "pdf": [
+        81,
+        81
+      ],
+      "about": "With the base object fixed, an object of a slice can be given by its arrow alone.",
+      "status": "exact",
+      "atoms": [
+        "cat.square.slice"
+      ]
+    }
+  ]
+}

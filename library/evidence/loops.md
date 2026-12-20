@@ -1,8 +1,10 @@
 # Can two counters disagree?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M078 · #240](https://github.com/emanuelelongoni/arche/issues/240)
 under [#170](https://github.com/emanuelelongoni/arche/issues/170).
-[Reading](../study/loops.html) · [Cluster](../clusters/top-loops.json) ·
+Reading · [Cluster](../clusters/top-loops.json) ·
 [36 drafts](../atoms/top-loops/) · [Source map](../sources/B.p138-141.loops.json) ·
 [Proofs](../../lean/Arche/Lessons/Loops.lean) · [Import](../../tests/loops.lean).
 
@@ -12,7 +14,7 @@ contains answers. The related cylinder calculation belongs also to
 
 ## What to try and why
 
-* [The station](../study/loops.html#wager) starts with two payouts.
+* The station starts with two payouts.
   The written attempt is the full problem. The first hint asks what
   remains next to the station. The second uses the continuous
   [cut coordinate](../atoms/top-loops/top.loops.chart.yaml) and
@@ -21,7 +23,7 @@ contains answers. The related cylinder calculation belongs also to
   and path order are fixed before the calculation. U keeps the first
   track and V the second. In the proof each symbol introduced by a
   previous hint is introduced again.
-* The [words detour](../study/mirror.html) asks which values a pair of
+* The words detour asks which values a pair of
   names can take. The new tab is optional. Resume the score in the
   original tab. The [binary mapping property](../atoms/free/grp.free.free-product.yaml)
   suffices, without a choice of reduced words. The opener assumes group
@@ -30,7 +32,7 @@ contains answers. The related cylinder calculation belongs also to
   quoted. Missing the theorem, one can still predict the payout and
   compute the two overlap maps. Stop there before identifying the
   fundamental group of the wedge.
-* [The bands](../study/loops.html#bands) supply all the groups, names
+* The bands supply all the groups, names
   and basepoints afresh through the problem and its gluing reminder.
   The lower painter knows only the height bound in the first hint.
   The second hint requires a product projection. The positive lap is an
@@ -38,7 +40,7 @@ contains answers. The related cylinder calculation belongs also to
   now matters. For a different correct proof, check the two inclusion
   maps and the two maps from the pieces to the proposed result. A bare
   isomorphism of three groups cannot settle their pushout.
-* [The two cuts](../study/loops.html#cuts) use the interval chart,
+* The two cuts use the interval chart,
   intermediate values and winding. The first hint asks where the sign
   could change. The second supplies the real segment. A path from one
   station to the other in the overlap would have to pass the missing
@@ -152,7 +154,7 @@ M078 investigation. All three passage surveys remain open.
 | Key | Current disposition and first remaining demand |
 | --- | --- |
 | M078.q01 | Two circles by actual open sets, conditional on the quoted pointed theorem. Check the choice of product axes against a quotient presentation in a later treatment of general wedges. |
-| M078.q02 | Open. Present a general group pushout as a quotient of the free product. Prove the normal closure criterion on both legs. Compare the single-word descent in M049. |
+| M078.q02 | The quotient of the free product by a normal closure, its universal property and a leg that is not injective are [drafted](../atoms/cat-pushouts/cat.pushouts.groups.yaml) (#517). Compare the single-word descent in M049. |
 | M078.q03 | The cylinder identifies two copies along a whole ℤ. Next use a proper common subgroup, compute the induced maps and test a pair of scores again. |
 | M078.q04 | Only a particular two-path composition is checked here. Construct the subdivision argument and prove independence under refinement and homotopy. |
 | M078.q05 | The all-object theorem is quoted. Carry the subdivision proof through the two functor restrictions, with uniqueness and actual cover checks. |
@@ -160,11 +162,11 @@ M078 investigation. All three passage surveys remain open.
 | M078.q07 | Open. Compute the relation added by attaching one cell. Track the attaching map, conjugates and the kernel. |
 | M078.q08 | Open. Compare the existing free-action and coset-tree arguments before assigning a new proof. |
 
-The next independent problem is
-`M078/M078.q02/pushout/normal-closure`. Given two homomorphisms,
-build the quotient, prove both restrictions and uniqueness, and
-test one noninjective leg. Consult the public source and active claims
-before reserving that key. No opening exercise starts were added to
+The problem `M078/M078.q02/pushout/normal-closure` asked to build the
+quotient for two given homomorphisms, to prove both restrictions and
+uniqueness, and to test one noninjective leg. The
+[drafted theorem](../atoms/cat-pushouts/cat.pushouts.groups.yaml) does
+this (#517). No opening exercise starts were added to
 the edition. The M065 interchange argument, the remaining passage
 surveys and the five chapter exercises retain their own ownership.
 
@@ -174,7 +176,6 @@ Open the HTML directly or use the existing Playwright installation
 with Chromium and the following commands at the repository root.
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/loops.test.cjs
 python3 tools/source.py top.loops.pointed
 python3 tools/source.py top.loops.connected.witness
 python3 tools/work.py coverage --edition B --passage B.p138-141

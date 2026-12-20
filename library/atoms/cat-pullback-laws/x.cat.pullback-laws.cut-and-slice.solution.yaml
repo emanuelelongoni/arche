@@ -1,0 +1,60 @@
+id: x.cat.pullback-laws.cut-and-slice.solution
+kind: solution
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  (a) Let $c \colon T \to X$ and $v \colon T \to M$ satisfy $h \circ c = m \circ v$. We need exactly one $u \colon T \to L$ with $l \circ u = c$ and $f \circ u = v$.
+
+  *There is one.* Put $d = g \circ v$. Then $n \circ d = j \circ m \circ v = j \circ h \circ c$. Since the rectangle is a pullback, there is a $u$ with $l \circ u = c$ and $g \circ f \circ u = d$. It remains to show $f \circ u = v$. Both are arrows from $T$ to $M$, and they have the same composites with both legs of the right-hand square:
+  $$m \circ f \circ u = h \circ l \circ u = h \circ c = m \circ v, \qquad g \circ f \circ u = d = g \circ v .$$
+  Since the right-hand square is a pullback, $f \circ u = v$.
+
+  *There is only one.* If $l \circ u' = c$ and $f \circ u' = v$, then also $g \circ f \circ u' = d$. So $u'$ is the factor of $c, d$ through the rectangle, and this is $u$.
+
+  (b) The object is the common composite $e = d_1 \circ p_1 = d_2 \circ p_2 \colon L \to V$.
+
+  *The test data agree.* An object $s \colon S \to V$ of $C/V$ with an arrow $a$ to $d_1$ and an arrow $b$ to $d_2$ satisfies $d_1 \circ a = s = d_2 \circ b$. So $a$ and $b$ are a commuting pair over $d_1$ and $d_2$ in $C$. Conversely, every such pair comes from exactly one $s$, its common composite.
+
+  *The factors agree.* Let $u \colon S \to L$ satisfy $p_1 \circ u = a$ and $p_2 \circ u = b$ in $C$. Then $e \circ u = d_1 \circ p_1 \circ u = d_1 \circ a = s$. So $u$ is automatically an arrow from $s$ to $e$ in $C/V$. Hence the factors of $a, b$ in $C/V$ are the same arrows as the factors in $C$.
+
+  So in both categories the condition is that each such pair has exactly one factor. $\blacksquare$
+
+  Part (a) is the second part of [[cat.pullback-laws.pasting]], and part (b) is in [[cat.product-examples.slice]].
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.product-examples.slice
+- cat.pullback-laws.pasting
+solves: x.cat.pullback-laws.cut-and-slice
+annotations:
+  provenance:
+  - 'Written by Archē for #512.'
+requires:
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Use the given pullbacks and test the new one.
+- atom: cat.slices.slice-laws
+  capability: apply
+  reason: Arrows of the slice category are commuting triangles.
+- atom: cat.products.binary
+  capability: apply
+  reason: Read what a product in the slice category is.
+steps:
+- id: through
+  output: A factor through the rectangle has the right composite with f.
+- id: only
+  output: Every factor in the left-hand square is one in the rectangle.
+- id: data
+  output: Commuting pairs over the corner are pairs of arrows out of one object of the slice category.
+- id: same
+  output: Their factors are the same arrows.
+  after:
+  - data
+lean:
+  path: lean/Arche/Lessons/Category/PastingAndSlices.lean
+  declaration: Arche.Lessons.Category.PastingAndSlices.cutAndSlice
+  scope: >-
+    Parts (a) and (b) in any category. Part (a) is cut, in the order of the solution. Part (b) is
+    ProductExamples.slice_iff, which compares the test data and the factors in the slice category of
+    SliceCategories. The last conjunct answers the question which object of the slice has the two
+    arrows.

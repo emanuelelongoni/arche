@@ -1,0 +1,35 @@
+id: cat.complete.corner-of-three
+kind: statement
+cluster: cat-complete
+status: draft
+body: |-
+  **Theorem (a pullback from the product of all three objects).** Let $f \colon X \to Z$ and $g \colon Y \to Z$ be arrows of a category. Let $P$ with projections $x \colon P \to X$, $y \colon P \to Y$ and $z \colon P \to Z$ be a product of the three objects. Let $Q$ with projections $q_1, q_2 \colon Q \to Z$ be a product of $Z$ with itself. Let $v, w \colon P \to Q$ be the arrows with
+  $$q_1 \circ v = z, \quad q_2 \circ v = z, \qquad q_1 \circ w = f \circ x, \quad q_2 \circ w = g \circ y .$$
+  If $\varepsilon \colon E \to P$ is an equaliser of $v$ and $w$, then $E$ with the legs $x \circ \varepsilon$ and $y \circ \varepsilon$ is a pullback of $f$ and $g$.
+
+  This is the general construction [[cat.complete.equaliser-of-products]] for the corner $X \to Z \leftarrow Y$. The shorter construction in [[cat.pullback.square]] starts from $X \times Y$ and needs one equation, $f \circ x \circ \varepsilon = g \circ y \circ \varepsilon$. Here the third coordinate has to be tied down as well. So there are two equations, $f \circ x \circ \varepsilon = z \circ \varepsilon$ and $g \circ y \circ \varepsilon = z \circ \varepsilon$. To ask only for $f \circ x \circ \varepsilon = g \circ y \circ \varepsilon$ is in general not enough ([[cat.complete.free-coordinate]]).
+
+  *In sets.* $E$ consists of the triples $(a, b, c)$ with $f(a) = c = g(b)$. The entry $c$ adds nothing, since $a$ determines it.
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.complete.equaliser-of-products
+- cat.complete.free-coordinate
+- cat.pullback.square
+annotations:
+  provenance:
+  - 'Written by Archē for #514.'
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: The conclusion is about a pullback.
+- atom: cat.families.product
+  capability: read
+  reason: P is a product of three objects.
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: The vertex is an equaliser.
+relations:
+- relation: specialises
+  target: cat.complete.equaliser-of-products
+  reason: It is the case of a corner.

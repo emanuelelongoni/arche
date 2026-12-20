@@ -1,7 +1,9 @@
 # Which trains meet the ferry?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M021 · #184](https://github.com/emanuelelongoni/arche/issues/184)
-· [Reading and practice](../study/ferry.html)
+· Reading and practice
 · [Cluster](../clusters/cat-pullback.json)
 · [Draft atoms](../atoms/cat-pullback/)
 · [Proofs](../../lean/Arche/Lessons/Category/Ferry.lean)
@@ -18,26 +20,26 @@ After changing the timetable, a different concern appears. Can a
 list of length zero be exactly what a universal property asks for?
 
 * Start with no history at the table. The first two hints use only
-  those three rows. At [the tour](../study/ferry.html#tour), the
+  those three rows. At the tour, the
   picks are functions. The text defines a function, gives the meaning
   of composition and introduces ordered pairs. The first tour hint
   supplies the [product and pair equality](../atoms/cat-pullback/cat.pullback.pair.yaml).
-  The second offers the [matching rows](../study/forks.html#maps)
+  The second offers the matching rows
   in a new tab. Returning to the original tab keeps the attempt.
-* [Begin with arrows](../study/ferry.html#corner) to skip the timetable.
+* Begin with arrows to skip the timetable.
   Read composition right to left. The short route assumes both universal
   tests. The guided one gives each test in full and offers the
-  [pairing experiment](../study/pair-codes.html). The first square hint
+  pairing experiment. The first square hint
   needs just the types. The second uses product uniqueness. The square
   is described both in words and by its four arrows and equation.
-* [Try groups](../study/ferry.html#groups) with the group laws, a
+* Try groups with the group laws, a
   subgroup test, componentwise operations and homomorphisms. Identity
   preservation drives the first hint. The second uses the product rule.
   The kernel step uses kernel closure and the restricted multiplication.
   These are quoted capabilities, with no power or image computation in
-  the argument. Open [the product question](../study/one-probe.html)
+  the argument. Open the product question
   separately. It concerns all pairs of homomorphisms. Here we retain
-  only compatible pairs. The optional contrast in [the return](../study/ferry.html#return)
+  only compatible pairs. The optional contrast in the return
   has a [separate solution](../atoms/cat-pullback/cat.pullback.contrast.solution.yaml)
   using identity preservation. The booking question, its hints and
   [its solution](../atoms/cat-pullback/cat.pullback.return.solution.yaml)
@@ -85,74 +87,78 @@ alongside the question-first order in the preview.
 * [M019, 154–155 (136–137)](../sources/S.p153-156.rows.json).
   Definitions 66–67 each have one location pointing to both the
   [general test](../atoms/cat-pullback/cat.pullback.equaliser.yaml) and its
-  [Set instance](../atoms/cat-forks/cat.forks.fork.yaml). Reuse the general test under
-  `M019/S.p153-156/structured/entering`. Other structured examples
-  remain. [159–160 (141–142)](../sources/S.p157-160.cancel.json)
-  supplies monicity only. Keep the intact two-part challenge and the
-  epic clause open under `M019/S.p157-160/challenges/parallel` q02.
+  [Set instance](../atoms/cat-forks/cat.forks.fork.yaml). The other structured
+  examples are in [`cat-equaliser-examples`](../clusters/cat-equaliser-examples.json).
+  [159–160 (141–142)](../sources/S.p157-160.cancel.json)
+  supplies monicity. The epic clause is in
+  [an epic equaliser is an isomorphism](../atoms/cat-equalisers/cat.equalisers.epic.yaml),
+  and a [problem](../atoms/cat-equalisers/x.cat.equalisers.parallel.yaml)
+  sets both parts as (c) and (d) (#502).
 * [S.p182-185](../sources/S.p182-185.cones.json) · Definitions 78–79
-  on 183–184 (165–166) supply the cone and limit tests. Retain
-  `M021/S.p182-185/examples/cones` for the motivation, Definition 19*,
-  diagrams, notes and the empty, discrete and parallel examples. Theorem
+  on 183–184 (165–166) supply the cone and limit tests. Definition 19*
+  is in [`cat.limits.diagram`](../atoms/cat-limits/cat.limits.diagram.yaml) and the
+  empty, discrete and parallel examples in
+  [`cat.limits.familiar`](../atoms/cat-limits/cat.limits.familiar.yaml). Theorem
   84 begins on 185 and continues into the next block.
-* **S.p186-189** · `M021/S.p186-189/uniqueness/cones` keeps both proofs
-  of Theorem 84, Definitions 80–81 and the category checks. Preserve
-  §20.4 questions (a)–(e) and Theorems 85–87 with §20.5 replies and
-  Definition 82. The last proof continues on 190.
+* **S.p186-189** · Both proofs of Theorem 84, Definitions 80–81, the
+  questions (a)–(e) of §20.4, Theorems 85–87 and Definition 82 are covered by
+  the atoms of [smith-limits.md](smith-limits.md).
 * [S.p190-193](../sources/S.p190-193.corner.json) · 192–193 (174–175)
   supply the corner, diagonal and Definition 85. Keep the [M076 map](../sources/S.p190-193.cocone.json)
-  of Definitions 83–84 distinct. `M021/S.p190-193/dual/cocones` keeps
-  the completion of 87, cocone category, examples and commentary.
-  Retain Theorem 88 and its precise compatibility conditions, the
-  pullback naming convention and notation.
+  of Definitions 83–84 distinct. The completion of 87, the
+  category of cocones and the examples are covered by the atoms of
+  [smith-limits.md](smith-limits.md).
+  Theorem 88 with its precise compatibility conditions, and the warning
+  about the notation, are now [drafted](smith-pullbacks.md) (#511).
 * [S.p194-197](../sources/S.p194-197.tickets.json) · 194 (176) supplies
   the Set square. The factorisation proof here fills in the check.
   195–196 (177–178) give the kernel with the singleton on the other
   side. The general group argument, timetable and empty cases are
-  Archē’s. **Next independent slice** `M021/S.p194-197/intersection/diagonal`
-  starts on 194 at the two inclusions. That the diagonal of a pullback of
+  Archē’s. The place
+  `M021/S.p194-197/intersection/diagonal` starts on 194 at the two inclusions. That the diagonal of a pullback of
   two monics is their meet is drafted for any category in
-  [`cat.receipts.meet`](../atoms/cat-receipts/cat.receipts.meet.yaml) (#363). What
-  is left is the identification in Set: send ⟨z, z⟩ to z in X ∩ Y both
-  ways, check both legs and try disjoint subsets before returning to
-  the union square on 204. Then keep both inverse-image cases, including
-  the target restriction on 195. Theorems 89–91 and the start of 92
-  remain.
-* **S.p198-201** · `M021/S.p198-201/pasting/two-squares` finishes
-  both parts of 92 including the omitted converse with its exact
-  assumptions. Preserve the intact challenges 93–97, the isomorphism
-  and monomorphism cases, both implications in 95, slice products and
-  the replies, continuing on 202–203.
-* **S.p202-205** · `M021/S.p202-205/pushouts/glue` keeps the end of 97,
-  Definition 86, the union, the tagged quotient and the group remark
-  coordinated with M078. Check the image claim on 205 and reconcile
-  the final use of “pullback” with the displayed pushout before reuse.
+  [`cat.receipts.meet`](../atoms/cat-receipts/cat.receipts.meet.yaml) (#363). The
+  identification in Set, with disjoint subsets, and both inverse-image
+  cases are in
+  [`cat.pullback-laws.sets`](../atoms/cat-pullback-laws/cat.pullback-laws.sets.yaml)
+  (#511). Theorems 89–91 are [drafted](smith-pullbacks.md) too (#513).
+* **S.p198-201** · `M021/S.p198-201/pasting/two-squares`. Both parts of
+  92, with the exact assumptions of the part that the book omits, and the
+  challenges 93–97 are now [drafted](smith-pullbacks.md) (#511, #512).
+* **S.p202-205** · `M021/S.p202-205/pushouts/glue`. The end of 97,
+  Definition 86, the union, the tagged quotient, the group remark and the
+  image claim on 205 are now [drafted](smith-pullbacks.md) (#511, #517).
+  The final use of “pullback” is a slip for the displayed pushout.
 * [S.p206-209](../sources/S.p206-209.square.json) · Theorem 98 on
   206 (188) and again with proof on 208–209 (190–191) has one target.
-  `M021/S.p206-209/ternary/conditions` must specify how to constrain
-  the extra coordinate in the closing suggestion. Retain Definition
-  87, the introductory distinctions, set-theoretic caveats and statements
-  99–102 for reconciliation with their proofs.
-* **S.p210-213** · `M021/S.p210-213/finite/two-products` keeps
-  Theorems 99 and 99*, with each arrow occurrence, empty diagram and
-  uniqueness checked. Preserve 100–101 including the diagonal construction.
-* **S.p214-215** · `M021/S.p214-215/small/products` keeps Definitions
-  88–90, the hypotheses and proofs of 103–106, structured categories,
-  duals and the final preorder example.
+  The closing suggestion about the product of all three objects is
+  [drafted](../atoms/cat-complete/cat.complete.corner-of-three.yaml), with
+  the condition that the extra coordinate needs. So are Definition 87 and
+  Theorems 99, 101 and 102 ([guide](smith-complete.md), #514, #515). The
+  introductory remark on exponentials and subobjects is in
+  [`cat.limits.common-ground`](../atoms/cat-limits/cat.limits.common-ground.yaml).
+* **S.p210-213** · Theorems 99, 99* and 101, with each arrow occurrence,
+  the empty diagram and uniqueness, are now [drafted](smith-complete.md)
+  (#514). Theorem 100 with the diagonal construction is
+  [drafted](../atoms/cat-pullback-laws/cat.pullback-laws.equalisers.yaml)
+  (#513).
+* **S.p214-215** · Definitions 88–90, Theorems 103–106, the duals and the
+  final example of a partial order are now [drafted](smith-complete.md)
+  (#514, #515, #516).
 
-All nine passage surveys remain open under #184. The named residuals
-include their diagrams, omitted arguments, notes, practice, formal work
-and review. Check claims and linked work before taking the next key.
+The claims, examples and reader questions of these pages that the
+[index of Chapters 1 to 26](../index/S/README.md) lists are held by atoms
+since issue #466. The surveys under #184 of diagrams, notes and practice are not
+recorded as done.
 
 ## Reproduce
 
-Open [the study page](../study/ferry.html) directly. From the repository
+Open the study page directly. From the repository
 root with Python dependencies, Node, Playwright and its Chromium installed,
 run the following. For private resolution add `--copy "$PDF"` to a
 source query using the matching edition.
 
 ```sh
-node --test tests/ferry.test.cjs
 python3 tools/source.py cat.pullback.cancel.proof
 python3 tools/source.py S.p194-197.tickets
 python3 tools/source.py cat.pullback.square.proof
@@ -186,7 +192,6 @@ return to the same attempt. After refining the locators and wording,
 the three focused Python tests and all seven browser checks passed again.
 The only record without a non-empty prerequisite list is the timetable
 itself, which supplies the entire initial context.
-
 
 ## Response to the independent reading of `d320bb39`
 

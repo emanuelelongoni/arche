@@ -1,0 +1,27 @@
+id: x.cat.factor.sets
+kind: problem
+cluster: cat-factor
+status: draft
+body: |-
+  Work in the category of sets.
+
+  (a) A function $f \colon A \to B$ is written in two ways as an epic arrow followed by a monic arrow: $f = m \circ e$ through a set $I$, and $f = m' \circ e'$ through a set $I'$. Explain why there must be a bijection between $I$ and $I'$. Choose it so that it turns $e$ into $e'$ and $m'$ into $m$.
+
+  (b) Let $C$ and $C'$ be subsets of a set $D$, and let $C \sqcup C'$ be their disjoint union, made of a copy of $C$ and a separate copy of $C'$. Let $j \colon C \sqcup C' \to D$ send each copy to the element it is a copy of. Take the factorisation $j = m \circ e$ in which $m$ is the inclusion of $C \cup C'$ in $D$. What is $e$? Which elements does it identify?
+source:
+  path: library/evidence/smith-subobjects.md
+references: []
+task:
+  level: 2
+  marking: judged
+  form: explain
+annotations:
+  provenance:
+  - 'Written by Archē for #482.'
+requires:
+- atom: cat.factor.epi-mono
+  capability: read
+  reason: Both parts are about such factorisations.
+- atom: cat.products.arrows
+  capability: read
+  reason: The arrows are functions and composites of functions.

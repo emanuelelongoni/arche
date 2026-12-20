@@ -1,0 +1,32 @@
+id: cat.size.russell
+kind: statement
+cluster: cat-size
+status: draft
+body: |-
+  **Theorem (some sets do not form a set).**
+
+  1. *Russell's paradox.* There is no set $R$ whose elements are exactly the sets that are not elements of themselves. That is, no set $R$ satisfies
+     $$x \in R \iff x \notin x \qquad \text{for every set } x .$$
+  2. For every set $A$, the set $D_A = \lbrace x \in A : x \notin x \rbrace$ is not an element of $A$. So no set contains every set.
+  3. No set contains every singleton $\lbrace x \rbrace$, where $x$ is a set.
+
+  *Which principles are used.* Part 1 uses none of the axioms of set theory. Part 2 uses *separation*, by which the elements of a given set with a given property form a set. Part 3 also uses *union*, by which the elements of the elements of a given set form a set, and *pairing*, by which $\lbrace x \rbrace$ exists for every set $x$.
+
+  *What this says about plurals.* "The sets that are not elements of themselves" is a clear description of many things. By part 1 there is no set that has exactly these things as elements. So a phrase that speaks of many things at once cannot always be replaced by the name of one set.
+
+  Nothing is assumed about whether a set can be an element of itself. If no set is, then the sets described in part 1 are simply all sets.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- x.grp.order.sets-families-multisets.17
+annotations:
+  provenance:
+  - 'Written by Archē for #489.'
+requires:
+- atom: cat.size.setting
+  capability: read
+  reason: It raises the question whether many things must form a set.
+relations:
+- relation: same-idea-as
+  target: cat.size.diagonal
+  reason: There a function is changed at its own address. Here a set is tested for membership in itself.

@@ -1,0 +1,45 @@
+id: cat.numbers.finitely-many-points.proof
+kind: proof
+cluster: cat-numbers
+status: draft
+body: |-
+  *Idea.* The numerals of a natural numbers object are points. If they are all different, there are infinitely many of them.
+
+  Suppose that $(N, z, s)$ were a natural numbers object of $C$.
+
+  *Step 1: it is not trivial.* Some object of $C$ has two different points. So $s \circ z \ne z$ by [[cat.numbers.trivial]], clause 2.
+
+  *Step 2: too many points.* By [[cat.numbers.infinite]], clause 2, the numerals $z, s \circ z, s \circ s \circ z, \dots$ are all different. They are infinitely many points of $N$. But $N$ has only finitely many points by hypothesis. This is the contradiction. $\blacksquare$
+
+  *Where the assumptions enter.* Step 1 uses the object with two points. Step 2 uses that the one object $N$ has finitely many points. We cannot know beforehand which object would be $N$, so we ask it of every object.
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.numbers.infinite
+- cat.numbers.trivial
+proves: cat.numbers.finitely-many-points
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.numbers.trivial
+  capability: apply
+  reason: Two points of one object exclude a trivial natural numbers object.
+- atom: cat.numbers.infinite
+  capability: apply
+  reason: The numerals are all different.
+steps:
+- id: not-trivial
+  output: The successor of zero is not zero.
+- id: too-many
+  output: The numerals would be infinitely many points of one object.
+  after:
+  - not-trivial
+lean:
+  path: lean/Arche/Lessons/Category/FiniteOrdinals.lean
+  declaration: Arche.Lessons.Category.FiniteOrdinals.noNumbers
+  scope: >-
+    Both steps, for any category, any terminal object and any candidate. The steps are in
+    finitelyManyPoints, which uses the certificates of cat.numbers.trivial and
+    cat.numbers.infinite. The examples are not part of it. Finite sets and finite ordinals are
+    certified with cat.numbers.finite-ordinals, sets in NumbersObjects.nonTrivialExamples, the infinitely many points of the set of natural numbers in NumbersObjects.infiniteExamples, and a preorder in NumbersObjects.trivialExamples.

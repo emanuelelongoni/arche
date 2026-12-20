@@ -1,0 +1,39 @@
+id: cat.pullback-laws.in-two-steps.proof
+kind: proof
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  *Step 1: paste.* The two pullback squares lie side by side, with $m$ as their common side. By part 1 of [[cat.pullback-laws.pasting]] the outer rectangle is a pullback. Its legs are $l$ and $g \circ f$, and it stands over $j \circ h$ and $n$. This is clause 1.
+
+  *Step 2: compare.* By clause 1, $L$ with $l$ and $g \circ f$ and $L'$ with $l'$ and $k$ are two pullbacks of the same corner. Clause 2 is [[cat.pullback-laws.unique]] for them.
+
+  *The rule for sets.* An element $x \in X$ lies in either set if and only if $j(h(x)) \in N$. $\blacksquare$
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.pullback-laws.pasting
+- cat.pullback-laws.unique
+proves: cat.pullback-laws.in-two-steps
+annotations:
+  provenance:
+  - 'Written by Archē for #512.'
+requires:
+- atom: cat.pullback-laws.pasting
+  capability: apply
+  reason: Part 1 makes the rectangle a pullback.
+- atom: cat.pullback-laws.unique
+  capability: apply
+  reason: Compare the two pullbacks along the composite.
+steps:
+- id: paste
+  output: The outer rectangle is a pullback over the composite.
+- id: compare
+  output: Any other pullback over the composite is a copy, by one isomorphism that respects the legs.
+  after:
+  - paste
+lean:
+  path: lean/Arche/Lessons/Category/PastingAndSlices.lean
+  declaration: Arche.Lessons.Category.PastingAndSlices.inTwoSteps
+  scope: >-
+    Both clauses in any category, from paste and the certificate of cat.pullback-laws.unique, and the
+    rule for inverse images of sets in independent universes.

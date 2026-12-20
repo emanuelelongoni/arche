@@ -1,0 +1,32 @@
+id: cat.group.invertible
+kind: statement
+cluster: cat-group
+status: draft
+body: |-
+  **Theorem (groups and one-object categories with invertible arrows).** Use the notation $\mathcal{C}(M)$ and $\mathrm{End}(c)$ of [[cat.group.monoid]].
+
+  1. Let $\mathcal{C}$ be a category with exactly one object $c$. The monoid $\mathrm{End}(c)$ of its arrows is a group if and only if every arrow of $\mathcal{C}$ is an isomorphism. The inverse of an element is then the inverse arrow.
+  2. Let $M$ be a monoid. Then $M$ is a group if and only if every arrow of $\mathcal{C}(M)$ is an isomorphism.
+
+  So a group is the same as a category with one object in which every arrow is an isomorphism.
+source:
+  path: library/evidence/smith-build.md
+references:
+- cat.group.monoid
+annotations:
+  provenance:
+  - 'Written by Archē for #481.'
+requires:
+- atom: cat.group.monoid
+  capability: read
+  reason: The two passages between monoids and one-object categories are taken from this theorem.
+- atom: grp.foundations.group
+  capability: read
+  reason: A group is a monoid in which every element has an inverse.
+- atom: cat.products.arrows
+  capability: read
+  reason: An isomorphism is an arrow with a two-sided inverse.
+relations:
+- relation: generalises
+  target: cat.group.one-object
+  reason: Part 3 of that theorem is one direction of part 2. The converse and part 1 are added.

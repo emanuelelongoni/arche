@@ -1,0 +1,34 @@
+id: x.cat.pullback-laws.which-arrows
+kind: problem
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  Let $P$ with $p \colon P \to X$ and $q \colon P \to Y$ be a pullback of $f \colon X \to Z$ and $g \colon Y \to Z$ in a category.
+
+  (a) Suppose that $g$ is an isomorphism. Show that $p$ is an isomorphism. Show also that, for an isomorphism $g$, a pullback of $f$ and $g$ exists in every category, and write one down.
+
+  (b) Suppose that $g$ is monic. Show that $p$ is monic. Did you need anything about $f$?
+
+  (c) Show that an arrow $h \colon A \to B$ is monic if and only if $A$ with the legs $1_A$ and $1_A$ is a pullback of $h$ and $h$.
+
+  (d) Let $i$ be an isomorphism between $P$ and another object $P'$, and let $p' \colon P' \to X$ and $q' \colon P' \to Y$ be arrows. Write down the equations that say that $i$ respects the legs, first for $i \colon P' \to P$ and then for $i \colon P \to P'$. Show in both cases that $P'$ with $p'$ and $q'$ is a pullback of $f$ and $g$.
+source:
+  path: library/evidence/smith-pullbacks.md
+references: []
+task:
+  level: 2
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #511.'
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: All parts are about pullbacks.
+- atom: cat.cancel.mono
+  capability: read
+  reason: Parts (b) and (c) are about monic arrows.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Parts (a) and (d) are about isomorphisms.

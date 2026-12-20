@@ -1,0 +1,35 @@
+id: cat.size.graph-represents
+kind: explanation
+cluster: cat-size
+status: draft
+body: |-
+  **Is a function the same thing as its set of pairs?** Many books define a function to be its graph, or a triple made of the graph and two sets. This is a useful convention, and this library uses it too ([[grp.order.binary-relation]]). Smith argues that the graph *represents* the function and should not be taken to *be* the function. His reasons are of three kinds.
+
+  1. *Size.* Some functions have no graph. Sending each set $x$ to $\lbrace x \rbrace$ makes sense for all sets, but no set contains all the pairs $(x, \lbrace x \rbrace)$. This is a theorem, [[cat.size.no-graph]].
+  2. *Choice of code.* We can put aside functions that are too big. For the others there are still several codes. Pairs can be coded in different ways, and we may store $(y, x)$ for $f(x) = y$ just as well as $(x, y)$. By [[cat.size.graph-codes]] one function then has two codes, and one set is the code of two functions. Nothing about the function favours one of the codes. So we cannot say *which* set the function is.
+  3. *Type.* A function can be applied to an argument and then has a value. A set cannot be applied to anything. To find a value from the graph we look for the pair that begins with $x$ and take its second entry. This look-up takes a graph and an argument and gives a value, so it is itself a function. If it is replaced by a set of pairs in its turn, a further look-up is needed. The use of functions has not been removed.
+
+  *Relations* are in the same position. The relation $\in$ between all sets is not a set of pairs, by the same theorem. The pairs can again be coded in several ways. And a relation holds or fails for given things, while a set of pairs does neither.
+
+  *What remains true.* Inside a set theory the graph can stand in for the function, and statements about the function can be translated into statements about the graph. The translation $f(x) = y \iff p(x, y) \in \Gamma_p(f)$ mentions the pairing rule $p$, and this is as it should be.
+
+  The first point and the facts quoted in the second are proved. The conclusion from the second and third points is an argument about how to understand mathematics, and not a theorem. A reader who prefers to *define* functions as graphs makes a choice of code once and for all, and no calculation in this library will change.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.size.graph-codes
+- cat.size.no-graph
+- grp.order.binary-relation
+annotations:
+  provenance:
+  - 'Written by Archē for #489.'
+requires:
+- atom: cat.size.no-graph
+  capability: apply
+  reason: It proves the claim about size.
+- atom: cat.size.graph-codes
+  capability: apply
+  reason: It proves that the code depends on the pairing rule.
+- atom: grp.order.binary-relation
+  capability: read
+  reason: It states the convention under discussion.

@@ -1,0 +1,51 @@
+id: cat.equalisers.unique.proof
+kind: proof
+cluster: cat-equalisers
+status: draft
+body: |-
+  *Idea.* Each equaliser is a fork for the other. The round trips are identities, because an equaliser factors through itself only by the identity.
+
+  *Step 1: self-maps.* Let $r \colon E \to E$ satisfy $e \circ r = e$. Then $e$ factors through $e$ by $r$, and also by $1_E$. Since $e$ is a fork and $(E, e)$ is an equaliser, there is only one such arrow. So $r = 1_E$. The same holds for $(E', e')$.
+
+  *Step 2: one arrow each way.* The fork $e$ factors through the equaliser $e'$ by exactly one $v \colon E \to E'$, so $e' \circ v = e$. The fork $e'$ factors through $e$ by some $w \colon E' \to E$, so $e \circ w = e'$.
+
+  *Step 3: the round trips.* We have
+  $$e \circ (w \circ v) = e' \circ v = e, \qquad e' \circ (v \circ w) = e \circ w = e' .$$
+  By step 1, $w \circ v = 1_E$ and $v \circ w = 1_{E'}$. So $v$ is an isomorphism. By step 2 it is the only arrow with $e' \circ v = e$. $\blacksquare$
+source:
+  path: library/evidence/smith-limits.md
+references: []
+proves: cat.equalisers.unique
+annotations:
+  provenance:
+  - 'Written by Archē for #500.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: apply
+  reason: Use existence and uniqueness of factorisations.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Check both equations for the inverse.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites.
+steps:
+- id: self
+  output: e ∘ r = e forces r = 1.
+- id: there-and-back
+  output: Exactly one v with e′ ∘ v = e, and a w with e ∘ w = e′.
+- id: inverse
+  output: Both round trips are identities.
+  after:
+  - self
+  - there-and-back
+relations:
+- relation: same-idea-as
+  target: cat.limits.unique.proof
+  reason: The same three steps for the legs of any limit.
+lean:
+  path: lean/Arche/Lessons/Category/FamiliarLimits.lean
+  declaration: Arche.Lessons.Category.FamiliarLimits.equaliserUnique
+  scope: >-
+    The whole statement in any category. The inverse is named and both round trips are proved. Step
+    1 is equaliserSelf.

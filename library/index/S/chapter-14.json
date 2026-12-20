@@ -1,0 +1,580 @@
+{
+  "edition": "S",
+  "chapter": "14",
+  "expected": {
+    "results": [
+      "47",
+      "48",
+      "49",
+      "50",
+      "51",
+      "52",
+      "53",
+      "54",
+      "55",
+      "56",
+      "57",
+      "58",
+      "59"
+    ],
+    "examples": [],
+    "definitions": [
+      "60"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.t47",
+      "kind": "result",
+      "pdf": [
+        132,
+        133
+      ],
+      "about": "Arrows into a product are equal when both projections agree on them.",
+      "status": "exact",
+      "atoms": [
+        "cat.products.readings",
+        "cat.products.readings.solution"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.products.readings.solution"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "cat.products.readings"
+        ]
+      },
+      "record": "S.p132-135.q01"
+    },
+    {
+      "id": "S.t48",
+      "kind": "result",
+      "pdf": [
+        132,
+        133
+      ],
+      "about": "There is an order-swapping isomorphism $X\\times Y\\to Y\\times X$.",
+      "status": "exact",
+      "atoms": [
+        "cat.products.crossed",
+        "cat.products.order",
+        "cat.products.swap"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.products.crossed.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "cat.products.swap"
+        ]
+      },
+      "record": "S.p132-135.q02"
+    },
+    {
+      "id": "S.t49",
+      "kind": "result",
+      "pdf": [
+        132,
+        134
+      ],
+      "about": "With a terminal object, $1\\times X$ and $X\\times1$ exist and are isomorphic to $X$.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.product-with-terminal",
+        "grp.products.product-commutative-associative"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.terminal.product-with-terminal.proof"
+        ],
+        "note": "X with ! and the identity is shown to be a product as in the book. The book then uses uniqueness of products. We read the isomorphism off from Theorem 51."
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.terminal.product-with-an-end"
+        ]
+      },
+      "note": "Clause 1 and the last sentence."
+    },
+    {
+      "id": "S.n14.2.monoid-like",
+      "kind": "remark",
+      "pdf": [
+        134,
+        134
+      ],
+      "about": "Products with $1$ behave like a monoid on objects, but only up to isomorphism.",
+      "status": "exact",
+      "atoms": [
+        "cat.families.monoid-like",
+        "cat.families.regroup",
+        "cat.terminal.product-with-terminal"
+      ]
+    },
+    {
+      "id": "S.t50",
+      "kind": "result",
+      "pdf": [
+        132,
+        134
+      ],
+      "about": "$0\\times X$ need not be isomorphic to $0$; in Grp it is isomorphic to $X$.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.zero-times",
+        "cat.terminal.zero-times.witness",
+        "grp.products.product-commutative-associative"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.terminal.zero-times.witness"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.terminal.product-with-an-end"
+        ]
+      },
+      "note": "Stated as a refuted claim. The witness has both orders of the factors."
+    },
+    {
+      "id": "S.t51",
+      "kind": "result",
+      "pdf": [
+        132,
+        135
+      ],
+      "about": "The projection $1\\times X\\to X$ of any product is an isomorphism.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.product-with-terminal"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.terminal.product-with-terminal.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.terminal.product-with-an-end"
+        ]
+      },
+      "note": "Clause 2."
+    },
+    {
+      "id": "S.n14.2.projection-not-epic",
+      "kind": "example",
+      "pdf": [
+        135,
+        135
+      ],
+      "about": "Projections need not be epic: a category with four objects has a product whose first projection identifies two distinct arrows.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.projections-epic",
+        "cat.terminal.projections-epic.witness-four-objects",
+        "cat.terminal.projections-epic.witness"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.terminal.projections-epic.witness-four-objects",
+          "cat.terminal.projections-epic.witness"
+        ],
+        "note": "The same category with four objects, with all arrows and composites listed and the laws of a category checked. A second witness is in the category of sets, with an empty factor."
+      },
+      "print": {
+        "where": "claim",
+        "fault": "false",
+        "note": "The text says that in Set $f\\circ\\pi_1=g\\circ\\pi_1$ should give $f=g$. This fails when $Y$ is empty and $X$ is not: $X\\times\\varnothing=\\varnothing$, so any two $f,g:X\\to X^\\prime$ have equal composites with $\\pi_1$. The invented category is not needed. Projections in Set are epic when the other factor is non-empty.",
+        "corrected": [
+          "cat.terminal.projections-epic",
+          "cat.terminal.projections-epic.witness"
+        ]
+      }
+    },
+    {
+      "id": "S.t52",
+      "kind": "result",
+      "pdf": [
+        132,
+        136
+      ],
+      "about": "$\\langle\\langle f,g\\rangle\\rangle\\circ e=\\langle\\langle f\\circ e,g\\circ e\\rangle\\rangle$.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.precompose",
+        "cat.internal.unique.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.precompose.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.pairing.feed",
+          "x.cat.pairing.feed.solution"
+        ]
+      }
+    },
+    {
+      "id": "S.n14.2.diagonal-corollary",
+      "kind": "argument",
+      "pdf": [
+        136,
+        136
+      ],
+      "about": "$\\delta_X\\circ f=\\langle\\langle f,f\\rangle\\rangle$.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.diagonal-laws"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.diagonal-laws.proof"
+        ]
+      },
+      "note": "Clause 1."
+    },
+    {
+      "id": "S.d60",
+      "kind": "definition",
+      "pdf": [
+        136,
+        137
+      ],
+      "about": "$f\\times g=\\langle\\langle f\\circ\\pi_1,g\\circ\\pi_2\\rangle\\rangle$, the arrow between products that acts componentwise.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.times",
+        "cat.recursion.reader"
+      ]
+    },
+    {
+      "id": "S.t53",
+      "kind": "result",
+      "pdf": [
+        137,
+        138
+      ],
+      "about": "$(f\\times g)\\circ\\langle\\langle j,k\\rangle\\rangle=\\langle\\langle f\\circ j,g\\circ k\\rangle\\rangle$.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.times-after-pair"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.times-after-pair.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.pairing.componentwise",
+          "x.cat.pairing.componentwise.solution"
+        ]
+      },
+      "note": "Part (a) of the problem."
+    },
+    {
+      "id": "S.t54",
+      "kind": "result",
+      "pdf": [
+        137,
+        138
+      ],
+      "about": "Swapping factors commutes with componentwise action: $o\\circ(f\\times g)=(g\\times f)\\circ o$.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.swap-natural"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.swap-natural.proof"
+        ],
+        "note": "Projections written out, where the book pastes two diagrams."
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.pairing.componentwise",
+          "x.cat.pairing.componentwise.solution"
+        ]
+      },
+      "note": "Stated for f : X → X′ and g : Y → Y′. With X′ = X and Y′ = Y both swaps are the same arrow, as the statement says. The swap is meant, not any isomorphism. Part (b) of the problem."
+    },
+    {
+      "id": "S.n14.5.pairing-vs-times",
+      "kind": "remark",
+      "pdf": [
+        138,
+        138
+      ],
+      "about": "$f\\times g$ exists for any two arrows, $\\langle\\langle f,g\\rangle\\rangle$ only for arrows with a common source.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.pair-or-times"
+      ]
+    },
+    {
+      "id": "S.t55",
+      "kind": "result",
+      "pdf": [
+        137,
+        139
+      ],
+      "about": "$\\langle\\langle f,g\\rangle\\rangle=(f\\times g)\\circ\\delta_X$.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.diagonal-laws"
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "cat.pairing.diagonal-laws.proof"
+        ],
+        "note": "The book pastes the diagram of the diagonal on that of f × g and uses uniqueness. We apply Theorem 53 with two identities. The route of the book, by projections, is part (c) of the solution x.cat.pairing.componentwise.solution."
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.pairing.componentwise",
+          "x.cat.pairing.componentwise.solution"
+        ]
+      },
+      "note": "Clause 2, for arrows with a common source only. Part (c) of the problem."
+    },
+    {
+      "id": "S.n14.5.times-identity-not-faithful",
+      "kind": "example",
+      "pdf": [
+        139,
+        139
+      ],
+      "about": "$f\\times1_Y=g\\times1_Y$ does not give $f=g$, by the same four-object category.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.times-identity-faithful",
+        "cat.terminal.times-identity-faithful.witness-four-objects",
+        "cat.terminal.times-identity-faithful.witness"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.terminal.times-identity-faithful.witness-four-objects",
+          "cat.terminal.times-identity-faithful.witness"
+        ],
+        "note": "The same category and the same equation of pairs. We add the check that $X^\\prime$ and $Y$ have a product. A second witness is in the category of sets, with an empty factor."
+      },
+      "print": {
+        "where": "proof",
+        "fault": "incomplete",
+        "note": "The definition of $f\\times1_Y$ needs a product $X^\\prime\\times Y$ in the four-object category, and the book does not check that there is one. It exists: $V$ with $f\\circ\\pi_1$ and $\\pi_2$ is the only wedge, so the example stands.",
+        "corrected": [
+          "cat.terminal.times-identity-faithful.witness-four-objects",
+          "cat.terminal.times-identity-faithful.witness"
+        ]
+      }
+    },
+    {
+      "id": "S.t56",
+      "kind": "result",
+      "pdf": [
+        137,
+        140
+      ],
+      "about": "$1_X\\times1_Y=1_{X\\times Y}$.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.interchange"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.interchange.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.pairing.componentwise",
+          "x.cat.pairing.componentwise.solution"
+        ]
+      },
+      "note": "Clause 1. Part (d) of the problem."
+    },
+    {
+      "id": "S.t57",
+      "kind": "result",
+      "pdf": [
+        137,
+        140
+      ],
+      "about": "Interchange law $(j\\times k)\\circ(f\\times g)=(j\\circ f)\\times(k\\circ g)$.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.interchange",
+        "cat.recursion.parameter.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.interchange.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.pairing.componentwise",
+          "x.cat.pairing.componentwise.solution"
+        ]
+      },
+      "note": "Clause 2. Part (e) of the problem."
+    },
+    {
+      "id": "S.t58",
+      "kind": "result",
+      "pdf": [
+        137,
+        141
+      ],
+      "about": "For a point $\\vec x$ of $X$, $(\\vec x\\times1_X)\\circ\\pi^{-1}\\circ\\vec x=\\langle\\langle\\vec x,\\vec x\\rangle\\rangle$.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.point-twice"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.terminal.point-twice.proof"
+        ],
+        "note": "The book reads the two components off a pasted diagram. We move the arrows inside the pairings by Theorems 52 and 53."
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.terminal.product-with-an-end"
+        ]
+      }
+    },
+    {
+      "id": "S.n14.5.product-functor",
+      "kind": "remark",
+      "pdf": [
+        141,
+        141
+      ],
+      "about": "Taking products acts on objects and arrows together, and will later be a functor $C\\times C\\to C$.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.functor"
+      ],
+      "note": "The book announces the functor here and postpones it to §27.4.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.pairing.functor.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t59.1",
+      "kind": "result",
+      "pdf": [
+        141,
+        141
+      ],
+      "about": "Graph has binary products: pairs of vertices, and pairs of edges.",
+      "status": "exact",
+      "atoms": [
+        "cat.product-examples.graphs",
+        "grp.free.eg-fibre-product"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.product-examples.graphs.proof"
+        ],
+        "note": "The check that the book calls routine is written out."
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.product-examples.two-categories",
+          "x.cat.product-examples.two-categories.solution"
+        ]
+      }
+    },
+    {
+      "id": "S.t59.2",
+      "kind": "result",
+      "pdf": [
+        141,
+        142
+      ],
+      "about": "$M_2$ has binary products $(X\\times Y,f\\times g)$.",
+      "status": "exact",
+      "atoms": [
+        "cat.product-examples.idempotents"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.product-examples.idempotents.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.product-examples.two-categories",
+          "x.cat.product-examples.two-categories.solution"
+        ]
+      }
+    },
+    {
+      "id": "S.n14.6.tensor-product",
+      "kind": "remark",
+      "pdf": [
+        141,
+        141
+      ],
+      "about": "The categorial product of graphs, also called the tensor product, is not the product most used in graph theory.",
+      "status": "exact",
+      "atoms": [
+        "cat.product-examples.box-product",
+        "cat.product-examples.graphs"
+      ],
+      "note": "The other product is constructed and shown not to be the categorial one. That it is of more interest to graph theorists is given as Smith's remark.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.product-examples.box-product.proof"
+        ],
+        "note": "The book gives no argument at this place."
+      }
+    }
+  ]
+}

@@ -1,31 +1,33 @@
 # How much is a half worth?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M039 [#202](https://github.com/emanuelelongoni/arche/issues/202) ·
-[Try the clock](../study/forced-maps.html) · [Draft catalogue](../clusters/forced-maps.json) ·
+Try the clock · [Draft catalogue](../clusters/forced-maps.json) ·
 [Lean](../../lean/Arche/Lessons/Rings/ForcedMaps.lean) · [Public import](../../tests/forced_maps.lean)
 
 This guide gives away the answers. Read the study page first.
 
 ## Where to start
 
-* [The half](../study/forced-maps.html#half) needs remainders and elementary
+* The half needs remainders and elementary
   fractions. The first hint calls only for three multiplications. The next
   asks for the image of a product. Keep the two failures distinct. A bad
   spelling of a half loses uniqueness. A third has no possible image.
-* [The class test](../study/forced-maps.html#classes) needs ring arithmetic
+* The class test needs ring arithmetic
   and a little set language. The guided reading supplies the ideal,
   equality of classes and representative operations. The short reading
   retains the difference convention. The hints use the zero class and
   subtraction, then surjectivity. Readers who need help with composition
-  can visit [the set comparison](../study/set-quotients.html#comparison)
+  can visit the set comparison
   and return by closing that tab. A single-valued function on classes
   still owes the ring laws. No previous attempt is presumed.
-* [The fraction test](../study/forced-maps.html#fractions) starts afresh
+* The fraction test starts afresh
   with a domain, an inclusion j and a field. It needs ordinary fraction
   arithmetic. The first hint uses an inverse, the next uses the product
   with the denominator and the equality of cross products. A reader who
   knows quotient rings can skip straight here.
-* [A different prime](../study/forced-maps.html#return) gives every part
+* A different prime gives every part
   before the first hint. Use the two tests or derive them. Only the two
   quotient questions use the [generator criterion](../atoms/forced-maps/ring.forced.generator.yaml).
   The fraction counterexample needs only [reduction](../atoms/forced-maps/ring.forced.reduction.yaml)
@@ -108,8 +110,7 @@ the axiom list, permitting only `propext`, `Classical.choice` and
 
 ## Reproduce
 
-From the repository root with the [study dependencies](../study/README.md)
-and the pinned Lake environment run the following. Add
+Add
 `--copy "$PDF"` to any source command to check a local copy.
 
 ```sh
@@ -123,7 +124,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/forced-maps.test.cjs tests/set-quotients.test.cjs
 cd lean
 export LEAN_NUM_THREADS=2
 lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda

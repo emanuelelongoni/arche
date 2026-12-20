@@ -1,6 +1,6 @@
 # Can one group detect a product?
 
-M084 · [Read the question](../study/one-probe.html) · [Lean](../../lean/Arche/Lessons/Products/OneProbe.lean) · [Public import tests](../../tests/one_probe.lean) · [Browser tests](../../tests/one-probe.test.cjs)
+The HTML reading described in this note has been retired. It remains in git history.
 
 ## Scope and sources
 
@@ -24,7 +24,7 @@ factor A is abelian, while the source still ranges over all groups.
   from [M017](pair-codes.md). The single lamp dial tests recovery in sets.
   Here the homomorphism condition makes the passage from one entry to an
   entire lift a substantive extra step.
-* The [M005 fixture](../study/product-test.html) uses the same candidate,
+* The M005 fixture uses the same candidate,
   missing reading and two sources. Its Sources and scope disclosure opens
   the separate argument in a new tab. Closing it preserves the original
   page and prediction. A recognised source name remains ungraded as a proof.
@@ -124,8 +124,8 @@ remain open for kernels as equalisers, quotients in three categories,
 image factorisation and universal properties inside and outside
 abelian categories.
 
-Return `S.p116-119.q01` to [M017](https://github.com/emanuelelongoni/arche/issues/180)
-for the remaining §12.1 discussion and §12.2 examples. Hand
+The rest of §12.1 and the examples of §12.2 are covered, see
+[Chapter 12](../index/S/chapter-12.md). Hand
 `M091/M084.q01/product-test/return` to [#263](https://github.com/emanuelelongoni/arche/issues/263).
 The standalone link keeps two pages open. The
 [assembled reading](product-return.md) keeps both starts, attempts and
@@ -135,11 +135,7 @@ are separate outstanding judgements. These are draft records only.
 
 ## Replay from the repository root
 
-Use the [study setup](../study/README.md) for Node and Playwright and
-the project’s existing TauCeti and Mathlib pins.
-
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/product-test.test.cjs tests/one-probe.test.cjs
 python3 tools/source.py S.p116-119.q01
 python3 tools/source.py grp.products.terminal-probe.witness
 python3 tools/source.py x.grp.products.direct-product.11.solution

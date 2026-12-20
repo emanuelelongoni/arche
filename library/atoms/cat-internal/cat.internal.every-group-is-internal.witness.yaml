@@ -1,0 +1,38 @@
+id: cat.internal.every-group-is-internal.witness
+kind: witness
+cluster: cat-internal
+status: draft
+body: |-
+  Let $G = S_3$, the group of permutations of $1, 2, 3$. It is a group, so it is an object of Grp. It is not abelian: with $a = (1\,2)$ and $b = (2\,3)$, the product $ab$ sends $3$ to $1$, while $ba$ sends $3$ to $2$. By part 1 of [[cat.internal.groups-in-groups]] the underlying group of an internal group in Grp is abelian. So no choice of $m$, $e$ and $i$ makes $S_3$ an internal group.
+
+  *What goes wrong with the obvious choice.* The multiplication $m(x, y) = xy$ of $S_3$ is a function $S_3 \times S_3 \to S_3$, but not a homomorphism. In $S_3 \times S_3$ we have $(\mathrm{id}, b)(a, \mathrm{id}) = (a, b)$. Now $m(a, b) = ab$, but $m(\mathrm{id}, b)\, m(a, \mathrm{id}) = ba$. The same argument applies to any non-abelian group.
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.internal.groups-in-groups
+annotations:
+  provenance:
+  - 'Written by Archē for #501.'
+requires:
+- atom: cat.internal.groups-in-groups
+  capability: apply
+  reason: "An internal group in Grp has an abelian underlying group."
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: "The multiplication fails to preserve one product."
+refutes: cat.internal.every-group-is-internal
+steps:
+- id: not-abelian
+  output: "The two transpositions do not commute."
+- id: no-structure
+  output: "So S₃ carries no internal group structure in Grp."
+  after:
+  - not-abelian
+- id: multiplication
+  output: "Its multiplication is not a homomorphism from the square."
+  after:
+  - not-abelian
+lean:
+  path: lean/Arche/Lessons/Category/GroupObjects.lean
+  declaration: Arche.Lessons.Category.GroupObjects.symmetricGroup
+  scope: "Permutations of Fin 3 in place of 1, 2, 3. The two products at the last letter, no internal structure, multiplication not a homomorphism, and the claim for all groups refuted. multiplicationFails treats any group with two elements that do not commute."

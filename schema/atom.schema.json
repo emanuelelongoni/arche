@@ -76,11 +76,17 @@
         "last": {
           "type": "integer",
           "minimum": 1
+        },
+        "original": {
+          "const": true
         }
       },
       "required": [
         "path"
       ],
+      "not": {
+        "required": ["original", "part"]
+      },
       "additionalProperties": false
     },
     "references": {

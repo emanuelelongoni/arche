@@ -1,0 +1,39 @@
+id: cat.classifiers.equaliser.proof
+kind: proof
+cluster: cat-classifiers
+status: draft
+body: |-
+  *Idea.* The pullback square of $s$ can be read as a fork, because the way through $1$ is forced. And an epic equaliser is an isomorphism.
+
+  *Step 1: monic arrows are equalisers.* By definition $S$ with $s$ and $!_S$ is a pullback of $\chi_s$ and $\top$. By [[cat.classifiers.test]], from condition 1 to condition 3, $s$ is an equaliser of $\chi_s$ and $\top_X$.
+
+  *Step 2: balance.* Let $s$ be monic and epic. By step 1 it is an equaliser of two arrows. An epic equaliser is an isomorphism ([[cat.equalisers.epic]]). $\blacksquare$
+
+  *Why step 2 works.* Since $s$ equalises $\chi_s$ and $\top_X$ and is epic, the two arrows are equal. So the characteristic arrow of $s$ is the one of $1_X$, and $s$ is equivalent to the whole of $X$.
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.test
+- cat.equalisers.epic
+proves: cat.classifiers.equaliser
+annotations:
+  provenance:
+  - 'Written by Archē for #520.'
+requires:
+- atom: cat.classifiers.test
+  capability: apply
+  reason: Read the pullback as an equaliser.
+- atom: cat.equalisers.epic
+  capability: apply
+  reason: An epic equaliser is an isomorphism.
+lean:
+  path: lean/Arche/Lessons/Category/Classifiers.lean
+  declaration: Arche.Lessons.Category.Classifiers.balanced
+  scope: "Both clauses for any category with a classifier, and the paragraph on why step 2 works. Step 1 is equalises. The examples of the statement belong to other theorems."
+steps:
+- id: equaliser
+  output: A monic arrow equalises its characteristic arrow and true.
+- id: balance
+  output: If it is epic too, it is an isomorphism.
+  after:
+  - equaliser

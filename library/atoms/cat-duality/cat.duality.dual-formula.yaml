@@ -1,0 +1,40 @@
+id: cat.duality.dual-formula
+kind: definition
+cluster: cat-duality
+status: draft
+body: |-
+  **Definition (the dual of a formula).** Let $\varphi$ be a formula of the language $L$ of [[cat.duality.language]]. Its *dual* $\varphi^{op}$ is obtained by exchanging $\operatorname{src}$ with $\operatorname{tar}$ everywhere and reversing the order of every composite. In detail, the dual of a term is given by
+  $$A^{op} = A, \qquad (\operatorname{src} f)^{op} = \operatorname{tar} f, \qquad (\operatorname{tar} f)^{op} = \operatorname{src} f ,$$
+  and the dual of an atomic formula by
+  $$\operatorname{Comp}(f, g, h)^{op} = \operatorname{Comp}(g, f, h), \qquad \operatorname{Id}(f, a)^{op} = \operatorname{Id}(f, a^{op}), \qquad (a = b)^{op} = (a^{op} = b^{op}) .$$
+  Equations between arrows do not change. Everything else is left in place: $\bot^{op} = \bot$, $(\varphi \wedge \psi)^{op} = \varphi^{op} \wedge \psi^{op}$ and likewise for $\vee$ and $\to$, $(\forall x\, \varphi)^{op} = \forall x\, \varphi^{op}$ and likewise for $\exists$.
+
+  Only the direction of arrows is reversed. The quantifiers stay as they are, and an implication keeps its direction. Dualising twice gives back $\varphi$.
+
+  *Example.* The dual of $\operatorname{Mono}(f)$ is
+  $$\forall u\, \forall v\, \forall k\, \bigl(\operatorname{Comp}(f, u, k) \wedge \operatorname{Comp}(f, v, k) \to u = v\bigr) .$$
+  It says that $u \circ f = v \circ f$ implies $u = v$. So it says that $f$ is epic, and we write it $\operatorname{Epi}(f)$.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.duality.language
+annotations:
+  provenance:
+  - 'Written by Archē for #478.'
+requires:
+- atom: cat.duality.language
+  capability: read
+  reason: Formulas, the axioms and truth in a category are fixed there.
+- atom: cat.cancel.epi
+  capability: read
+  reason: The example reads the dual formula as the definition of an epic arrow.
+relations:
+- relation: generalises
+  target: cat.square.dual-rule
+  reason: That is this rule, used there for a few formulas. Here it is an operation on all formulas of
+    one fixed language.
+lean:
+  path: lean/Arche/Lessons/Category/FormalDuality.lean
+  declaration: Arche.Lessons.Category.FormalDuality.dualFormula
+  scope: Dualising twice gives back the formula, the dual of Mono(f) is Epi(f) as a formula, and Epi(f) is true
+    in a category exactly when f is epic. The dual itself is the function Formula.op.

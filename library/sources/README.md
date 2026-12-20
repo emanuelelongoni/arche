@@ -14,7 +14,7 @@ Roman IV, *Field and Galois Theory* 2.0.0, exercise 11.19 and its answer share p
 3. [Try Archē’s proposal](../atoms/finite-fields/x.fld.finite.directed-union.repair.yaml) from #170 and M047. Does every positive degree divide some entry? Test the proposal on your chosen element.
 4. [Return to the intact task](../atoms/finite-fields/x.fld.finite.directed-union.yaml). Which condition did the author give you, and which one did you introduce?
 
-The four original questions retain their IDs. The [study route](../study/finite-towers.html) keeps the answer behind a disclosure. It joins [11.18](F.x11.18.json) to 11.19 and checks the next use in [11.20](F.x11.20.json). Find Archē’s own argument under `independent-solution` in each map. The [evidence guide](../evidence/finite-towers.md) records its scope and open review, separately from the printed answer.
+The four original questions retain their IDs. The exercises run from [11.18](F.x11.18.json) to 11.19, with the next use in [11.20](F.x11.20.json). Find Archē’s own argument under `independent-solution` in each map. The [evidence guide](../evidence/finite-towers.md) records its scope and open review, separately from the printed answer.
 
 </details>
 
@@ -31,16 +31,11 @@ python3 tools/source.py grp.actions.orbit-stabiliser-bijection
 
 The first report identifies the edition by SHA-256, the passage batch and the exercise unit. Follow each occurrence’s ordered `parts` through `successors` to a draft in `atoms`. A reverse lookup gives its `appearances` alongside the whole record. The field question occurs at the prompt and the supplied answer. Both the suggested correction and the independent solution have Archē origins and no printed locations. The last command follows an older group atom through its archived lesson and original revision. Try the historical marker `grp.actions.orbit-stabiliser` or document ID `lesson.grp.actions.orbit-stabiliser` too.
 
-Roman's *Group Theory* also has an [index](../index/RG/README.md) that compares every unit of the book with the atoms. Its entries appear in these reports under `book_index`. They say that the mathematics is the same, not where an atom came from.
+Roman's *Group Theory* and Chapters 1–26 of Smith's *Introducing Category Theory* also have an index ([Roman](../index/RG/README.md), [Smith](../index/S/README.md)) that compares every unit with the atoms. The entries appear in these reports under `book_index`. They say that the mathematics is the same, not where an atom came from.
 
 These are public reports. To resolve a private copy locally, set `PDF` to your file and add `--copy "$PDF"` to the first command. Only an exact byte match returns a private `locator`. It gives a one-based physical page and the heading’s distance from the top in points. A missing or changed copy exits 1 with the public fallback. Never transfer a locator to a new edition by label. Give the new edition a fresh identity and inspect the alignment separately.
 
 ## Follow a proposed test
-
-Start with [the key chart](../study/polarity.html#keys) or
-[the real cube root](../study/cube-routes.html#missing). Try the question
-before opening the answer. Follow the proposal link in the answer to
-return to the exact test, with your notes still in the open tab.
 
 <details>
 <summary>Trace the claims in the catalogue · includes answers</summary>
@@ -63,7 +58,7 @@ retain their separate curation queue.
 
 ## When the answer has a different number
 
-Try [Roman III 1.6](../study/unique-left-identity.html) first. Then compare
+For Roman III 1.6, compare
 `python3 tools/source.py R.x1.6` and `python3 tools/source.py R.x1.6.answer`.
 Both resolve through the [same exercise map](R.x1.6.json). The supplied answer
 retains its own label. When labels differ, the catalogue requires an explicit
@@ -130,5 +125,4 @@ every occurrence. An import may keep its own matched occurrence ID or
 introduce a fresh local name. IDs of other occurrences and live atoms
 remain reserved across editions. Read both tasks and their
 restrictions before deciding to share a part. The validator checks the
-mapping. The [order reading](../study/order-return.html) uses the problem
-IDs to compare saved encounters, and the exercise starts to keep them apart.
+mapping.

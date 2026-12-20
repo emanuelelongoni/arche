@@ -1,6 +1,8 @@
 # Which triangle has turned round?
 
-[Try the square](../study/opposite.html) · [Study the dual claim](../study/opposite.html#dual)
+The HTML reading described in this note has been retired. It remains in git history.
+
+Try the square · Study the dual claim
 · [Cluster](../clusters/cat-square.json) · [Smith locators](../sources/S.p071-074.paths.json)
 · [Lean](../../lean/Arche/Lessons/Category/SlipSquare.lean) · [Public import](../../tests/opposite.lean)
 
@@ -15,7 +17,7 @@ start at the dual claim. Its two triangle equations are given there again.
 For the return to slips, P denotes all pairs of integers and N the integers.
 
 The detour in the other direction starts at the end of
-[the original study](../study/round-trips.html). Each opens the other in
+the original study. Each opens the other in
 a new tab. Leave the first tab open to keep the unfinished attempt.
 The initial reader g becomes r here. Its companion writer from M013
 is absent from the square. No earlier attempt and no group calculation
@@ -72,23 +74,24 @@ retains the later printed occurrences in reading order. Its edition
 digest was checked against Peter Smith, *Introducing Category Theory*,
 third edition 3.4a. Physical PDF pages below precede printed pages in
 parentheses. The heading positions are in points from the top. All five
-problems and their solutions are original. No printed exercise, informal
-question, whole passage or independent reading has been marked complete.
+problems and their solutions are original. The claims, examples
+and reader questions of these pages that the
+[index of Chapters 1 to 26](../index/S/README.md) lists are held by atoms
+since issue #466. No independent reading has been marked complete.
 
 | Unit | Use and continuing work |
 | --- | --- |
-| S.p071-074 (53–56) | Definitions 18, 20 and 20* plus the path convention. `M015/S.p071-074/pasting/two-squares` is next. On PDF 73 paste two commuting squares by rebracketing and substituting both inner equations. Preserve the earlier associativity picture, the distinction of Definition 19, repeated labels and identity example, the warning about mere drawings, and the fork motivating 20*. The wider planar claim needs a precise domain before a proof. |
-| S.p075-078 (57–60) | Definition 25 supplies the opposite construction. `M015/S.p075-078/quotient/monoid` addresses the challenge on 77. Compare quotienting before and after passing to one object. Specify the sense of sameness. Keep the subcategory cautions, products, congruences, homotopy example and source/target remarks open. The laws of the opposite category are drafted in [`cat.square.opposite-laws`](../atoms/cat-square/cat.square.opposite-laws.yaml) and the double opposite in [`cat.square.twice`](../atoms/cat-square/cat.square.twice.yaml). |
-| S.p079-082 (61–64) | Definition 26, both versions of Definition 27 and the coslice discussion. `M015/S.p079-082/slice/tagged-identities` is the next independent task here. Explain why bare identities collide in the untyped presentation, repair identity and composition with complete triangles and check the laws including the coslice. Keep the coloured and pointed examples, the language of duality and both arguments for Theorem 11 distinct. |
-| S.p083-083 (65) | No completed result. Definition 28 begins on 82. `M015/S.p079-082/arrow/square-pasting` owns the identity and composition questions overleaf, with a backlink here. `M015/S.p083-083/variable/two-stages` then interprets the two stages in Set. |
+| S.p071-074 (53–56) | Definitions 18, 20 and 20* plus the path convention. Since #484 the [pasting of squares](../atoms/cat-diagrams/cat.diagrams.pasting.yaml), the distinction of Definition 19, the identity example and a [condition for the planar claim](../atoms/cat-diagrams/cat.diagrams.polygons.yaml) are covered in the cluster `cat.diagrams`. |
+| S.p075-078 (57–60) | Definition 25 supplies the opposite construction. `M015/S.p075-078/quotient/monoid` addresses the challenge on 77. Compare quotienting before and after passing to one object. Specify the sense of sameness. This and the subcategory cautions, products, congruences and homotopy example are covered since #483 in the cluster `cat.build`. The remark that an arrow has its ends only relative to a category is in the atom on the double opposite. The laws of the opposite category are drafted in [`cat.square.opposite-laws`](../atoms/cat-square/cat.square.opposite-laws.yaml) and the double opposite in [`cat.square.twice`](../atoms/cat-square/cat.square.twice.yaml). |
+| S.p079-082 (61–64) | Definition 26, both versions of Definition 27 and the coslice discussion. The slice task (why bare identities collide, and the repair by complete triangles), the coslice check and the coloured and pointed examples are covered since #485 in the cluster `cat.slices`. The language of duality and both arguments for Theorem 11 are in `cat.duality`. |
+| S.p083-083 (65) | Definition 28 begins on 82. `M015/S.p079-082/arrow/square-pasting` owns the identity and composition questions overleaf, with a backlink here. `M015/S.p083-083/variable/two-stages` then interprets the two stages in Set. Both are covered since #485 in the cluster `cat.slices`. |
 
-In each unit the remaining survey includes notes, attributions, diagrams
-and informal questions. Preserve the page of each prompt before assigning
+In each unit the surveys of notes, attributions and diagrams are not recorded as
+done. Preserve the page of each prompt before assigning
 a local ordinal. The passage keys subsist independently of the opening issue.
 
 ## Replay
 
-Open the HTML directly or use the [preview setup](../study/README.md).
 Try the malformed order, follow the link back to the integer problem,
 then return to the attempt. The browser tests exercise keyboard controls,
 the narrow view, both entries, disabled scripts, both detours and the
@@ -96,7 +99,6 @@ evidence links. Native disclosures work offline. Browser Find may open
 closed answers when scripts are disabled.
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/opposite.test.cjs tests/round-trips.test.cjs
 python3 tools/source.py cat.square.slice
 python3 tools/source.py S.p071-074.paths
 python3 tools/work.py coverage --edition S --unit S.p071-074

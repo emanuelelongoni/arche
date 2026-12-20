@@ -1,0 +1,53 @@
+id: cat.pairing.scheme-test.proof
+kind: proof
+cluster: cat-pairing
+status: draft
+body: |-
+  *Idea.* We go round: (a) gives (b), (b) gives (c), and (c) gives (a). The last step is the interesting one. If some member of $O$ were not a code, we could use it to change the pairing function at one place.
+
+  *(a) implies (b).* Let $\mathrm{pr}$ be the pairing function of a scheme, and let $x \in X$, $y \in Y$. By rule (I), $o = \mathrm{pr}(x, y)$ has $\pi_1(o) = x$ and $\pi_2(o) = y$. Conversely let $o$ be any member of $O$ with these two values. By rule (II)
+  $$o = \mathrm{pr}(\pi_1(o), \pi_2(o)) = \mathrm{pr}(x, y) .$$
+  So there is exactly one.
+
+  *(b) implies (c).* Let $\mathrm{pr}(x, y)$ be the one $o$ given by (b). Then $\pi_1(\mathrm{pr}(x, y)) = x$ and $\pi_2(\mathrm{pr}(x, y)) = y$. If $\mathrm{pr}^\ast$ has the same property, then $\mathrm{pr}^\ast(x, y)$ is a member of $O$ with the values $x$ and $y$. By (b) it equals $\mathrm{pr}(x, y)$, for every $x$ and $y$.
+
+  *(c) implies (a).* Let $\mathrm{pr}$ be the only function with property (I).
+
+  *Step 1: every member of $O$ is a code.* Suppose that $o^\ast \in O$ is not a value of $\mathrm{pr}$. Put $x^\ast = \pi_1(o^\ast)$ and $y^\ast = \pi_2(o^\ast)$. Change $\mathrm{pr}$ at this one pair: let
+  $$\mathrm{pr}^\ast(x^\ast, y^\ast) = o^\ast, \qquad \mathrm{pr}^\ast(x, y) = \mathrm{pr}(x, y) \ \text{ at all other pairs.}$$
+  The new function has property (I) as well. At $(x^\ast, y^\ast)$ this is how $x^\ast$ and $y^\ast$ were chosen, and elsewhere nothing has changed. But $\mathrm{pr}^\ast \ne \mathrm{pr}$, since $o^\ast$ is a value of $\mathrm{pr}^\ast$ only. This contradicts (c).
+
+  *Step 2: rule (II).* Let $o \in O$. By step 1, $o = \mathrm{pr}(x, y)$ for some $x$ and $y$. By (I), $\pi_1(o) = x$ and $\pi_2(o) = y$. Hence $\mathrm{pr}(\pi_1(o), \pi_2(o)) = \mathrm{pr}(x, y) = o$. So we have a scheme.
+
+  *The two functions agree.* The pairing function of a scheme has property (I), so it is the only function in (c). $\blacksquare$
+
+  *Where each rule enters.* In "(a) implies (b)" the uniqueness comes from rule (II). Rule (I) alone would not give it.
+source:
+  path: library/evidence/smith-products.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #488.'
+requires:
+- atom: cat.pairing.scheme
+  capability: apply
+  reason: "Use both rules in the first step and establish them in the last."
+- atom: cat.pairing.product-of-sets
+  capability: apply
+  reason: "Read (b) as unique codes."
+proves: cat.pairing.scheme-test
+steps:
+- id: unique-code
+  output: "In a scheme any code with readings x and y equals pr(x, y), by rule (II)."
+- id: unique-function
+  output: "One code for each pair leaves one function with rule (I)."
+- id: no-escape
+  output: "A member of O that is not a code would allow a second function with rule (I)."
+- id: second-rule
+  output: "Once every member is a code, rule (I) gives rule (II)."
+  after:
+  - no-escape
+lean:
+  path: lean/Arche/Lessons/Category/PairingSchemes.lean
+  declaration: Arche.Lessons.Category.PairingSchemes.schemeTest
+  scope: "Both equivalences and the agreement of the two functions. The pairing function is changed at one pair, as in the proof. Sets in any universes."

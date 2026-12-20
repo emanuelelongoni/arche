@@ -1,0 +1,56 @@
+id: cat.factor.through-image.proof
+kind: proof
+cluster: cat-factor
+status: draft
+body: |-
+  *Idea.* Between $A$ and $B$ lies the set of values that $f$ takes. The function $f$ reaches all of it, and all of it lies in $B$.
+
+  *Step 1: the factorisation.* Each element of $f[A]$ is $f(a)$ for some $a$ in $A$, that is, $e(a)$. So $e$ is surjective, and a surjective function is epic. The inclusion $m$ sends different elements to different elements. So it is injective, and an injective function is monic. Finally $m(e(a)) = f(a)$ for every $a$, so $m \circ e = f$.
+
+  *Step 2: the image of $j$.* An element of $D$ is a value of $j$ exactly when it is $x$ for some $(x, 0)$ with $x \in C$ or some $(x, 1)$ with $x \in C'$. These are the elements of $C \cup C'$. So step 1, applied to $j$, gives the function $e$ of part 2.
+
+  *Step 3: what $e$ identifies.* Suppose that $e(x, t) = e(y, t')$ with $(x, t) \neq (y, t')$. Then $x = y$, so the labels differ. One label is $0$ and the other is $1$, hence $x$ lies in $C$ and in $C'$. Conversely, each $x$ in $C \cap C'$ gives two elements $(x, 0) \neq (x, 1)$ with the same value. So $e$ is injective exactly when $C \cap C'$ is empty. Since $e$ is surjective by step 1, it is then a bijection, and the isomorphisms among sets are the bijections ([[cat.iso.concrete]]). $\blacksquare$
+
+  *Where the labels enter.* Without labels, the union $C \cup C'$ would already contain each common element only once. The labels keep the two copies apart, and $e$ removes the labels.
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.iso.concrete
+proves: cat.factor.through-image
+annotations:
+  provenance:
+  - 'Written by Archē for #482.'
+requires:
+- atom: cat.factor.epi-mono
+  capability: apply
+  reason: Check the two conditions and the equation.
+- atom: cat.cancel.surjective
+  capability: apply
+  reason: The function onto the image is surjective, so it is epic.
+- atom: cat.cancel.injective
+  capability: apply
+  reason: The inclusion is injective, so it is monic.
+- atom: cat.quotients.maps
+  capability: apply
+  reason: Use the description of the image and of its inclusion.
+- atom: cat.iso.concrete
+  capability: apply
+  reason: In the category of sets the isomorphisms are the bijections.
+steps:
+- id: factor
+  output: e is surjective, m is injective and m ∘ e = f.
+- id: image-of-j
+  output: The image of j is C ∪ C′.
+- id: glue
+  output: Two different elements have the same value under e exactly when they are the two copies of an element
+    of C ∩ C′.
+  after:
+  - image-of-j
+lean:
+  path: lean/Arche/Lessons/Category/Factorisations.lean
+  declaration: Arche.Lessons.Category.Factorisations.throughImage
+  scope: Both parts and the remark on the empty set, for sets in one arbitrary universe. factorThrough is step 1,
+    imageOfForget step 2, glued and glueIso step 3. The disjoint union is the set of pairs with label 0 or 1.
+    Surjective and injective functions are passed to epic and monic arrows by the certificates of the cited
+    atoms. For an empty source the map onto the image is an isomorphism between empty sets. Lean does not say
+    that the two empty sets are the same.

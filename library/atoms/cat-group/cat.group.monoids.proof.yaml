@@ -1,0 +1,58 @@
+id: cat.group.monoids.proof
+kind: proof
+cluster: cat-group
+status: draft
+body: |-
+  *Idea.* Each condition on a homomorphism passes through a composite in two moves, first by $f$ and then by $g$. The category laws are then laws of functions, which hold already.
+
+  *Step 1: composites keep products.* For $x, y \in M$, use the product rule of $f$ and then that of $g$:
+  $$g(f(x \ast y)) = g(f(x) \star f(y)) = g(f(x)) \cdot g(f(y)),$$
+  where $\cdot$ is the operation of $O$.
+
+  *Step 2: composites keep the identity element.* Let $d$ and $i$ be the identity elements of $N$ and $O$. Then $g(f(e)) = g(d) = i$. With step 1 this is part 1.
+
+  *Step 3: identity maps.* $1_M(x \ast y) = x \ast y = 1_M(x) \ast 1_M(y)$ and $1_M(e) = e$. This is part 2.
+
+  *Step 4: the laws.* Two homomorphisms with the same source and target are equal when they agree on every element. At $x \in M$ both sides of the associative law give $h(g(f(x)))$. Both $f \circ 1_M$ and $1_N \circ f$ give $f(x)$. This is part 3.
+
+  *Step 5: a choice of monoids and homomorphisms.* By the assumption on the choice, the identities and composites that a category needs are among the chosen homomorphisms. The laws in step 4 hold for all homomorphisms, so they hold for the chosen ones. If we choose everything in one universe, steps 1 to 3 show that the assumption is met. $\blacksquare$
+
+  *Where the hypotheses enter.* The proof uses only the two conditions on homomorphisms. The associativity of the monoids themselves is never used.
+source:
+  path: library/evidence/smith-build.md
+proves: cat.group.monoids
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #481.'
+requires:
+- atom: grp.foundations.monoid
+  capability: apply
+  reason: Name the identity elements of the three monoids in step 2.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Compare functions element by element, and collect the axioms in step 5.
+steps:
+- id: products
+  output: g ∘ f satisfies the product rule.
+- id: identity-element
+  output: g ∘ f sends the identity element to the identity element.
+- id: identities
+  output: The identity map satisfies both conditions.
+- id: laws
+  output: Associativity and the identity laws hold at every element.
+- id: choice
+  output: A choice that contains its identities and composites is a category.
+  after:
+  - products
+  - identity-element
+  - identities
+  - laws
+lean:
+  path: lean/Arche/Lessons/Category/OneObjectMonoids.lean
+  declaration: Arche.Lessons.Category.OneObjectMonoids.chosenMonoids
+  scope: Step 5 for any family of monoids in one universe and any choice of homomorphisms that contains identities
+    and composites. The hypotheses are exactly this closure. MonoidMap is the definition of a homomorphism
+    with both conditions. MonoidMap.after is steps 1 and 2, MonoidMap.same is step 3, and mapLaws is step 4
+    for four monoids in independent universes. Mon.category is the category Mon of all monoids of one universe,
+    and length is the example on words. MonoidHom and MonCat are not used.

@@ -1,0 +1,75 @@
+id: cat.classifiers.idempotents.proof
+kind: proof
+cluster: cat-classifiers
+status: draft
+body: |-
+  *Idea.* An element $x$ of $(X, e)$ is an arrow from a small object with the two elements "$x$" and "$e(x)$". Testing with this object tells where $\chi$ has the value $\mathsf{now}$. The idempotent forces the other values.
+
+  *Step 1: elements as arrows.* Let $F = \lbrace g, h \rbrace$ with the idempotent $g \mapsto h$, $h \mapsto h$. For every $x \in X$ there is exactly one arrow $\hat{x} \colon F \to (X, e)$ with $\hat{x}(g) = x$. It sends $h$ to $e(x)$, which is allowed because $e(e(x)) = e(x)$. Let $m$ be monic and $m(x) = m(y)$. Then $m \circ \hat{x}$ and $m \circ \hat{y}$ agree at $g$, so they are equal. Hence $\hat{x} = \hat{y}$ and $x = y$. So $m$ is injective. Conversely, injective arrows are monic ([[cat.cancel.by-underlying-function]]).
+
+  *Step 2: pullbacks.* Let $f \colon (X, e) \to (Z, c)$ and $g \colon (Y, d) \to (Z, c)$ be arrows. Let $E$ be the set of the pairs $(x, y)$ with $f(x) = g(y)$, with the function $(x, y) \mapsto (e(x), d(y))$. This pair matches again, since $f(e(x)) = c(f(x)) = c(g(y)) = g(d(y))$. The function is idempotent, and the projections are arrows. For arrows $a$ and $b$ with $f \circ a = g \circ b$ the only function $w \mapsto (a(w), b(w))$ into $E$ ([[cat.pullback.book]]) commutes with the idempotents, because $a$ and $b$ do. So $E$ is a pullback.
+
+  *Step 3: $\chi_s$ is an arrow.* The set $J$ is mapped into itself by $e$, because $e(s(z)) = s(d(z))$. We check $\psi(\chi_s(x)) = \chi_s(e(x))$ in the three cases.
+  - If $x \in J$, then $e(x) \in J$, and both sides are $\mathsf{now}$.
+  - If $x \notin J$ and $e(x) \in J$, the left side is $\psi(\mathsf{next}) = \mathsf{now}$, and so is the right side.
+  - If $e(x) \notin J$, then $e(e(x)) = e(x) \notin J$. So the right side is $\mathsf{never} = \psi(\mathsf{never})$.
+
+  *Step 4: $\chi_s$ gives a pullback.* We use [[cat.classifiers.test]]. Let $a \colon (T, k) \to (X, e)$ be an arrow. Then $\chi_s \circ a = \top_T$ means that all values of $a$ lie in $J$. Since $s$ is injective, this means that $a = s \circ u$ for a function $u \colon T \to S$. And $u$ is an arrow, because
+  $$s(u(k(w))) = a(k(w)) = e(a(w)) = e(s(u(w))) = s(d(u(w)))$$
+  and $s$ is injective.
+
+  *Step 5: no other arrow works.* Let $\chi \colon (X, e) \to (\Psi, \psi)$ be an arrow whose square with $s$ is a pullback. Apply the test to $\hat{x}$. If $\chi(x) = \mathsf{now}$, then $\chi(e(x)) = \psi(\mathsf{now}) = \mathsf{now}$ as well. So $\chi \circ \hat{x} = \top_F$ if and only if $\chi(x) = \mathsf{now}$. On the other side, $\hat{x}$ factors through $s$ if and only if $x \in J$, for then $e(x) \in J$ too, and the factor is an arrow as in step 4. Therefore
+  $$\chi(x) = \mathsf{now} \iff x \in J .$$
+  Now let $x \notin J$, so that $\chi(x)$ is $\mathsf{next}$ or $\mathsf{never}$. We have $\psi(\chi(x)) = \chi(e(x))$. If $e(x) \in J$, this is $\mathsf{now}$, so $\chi(x) = \mathsf{next}$. If $e(x) \notin J$, it is not $\mathsf{now}$, so $\chi(x) = \mathsf{never}$. This is the decisive step. Hence $\chi = \chi_s$, and clause 3 is proved.
+
+  *Step 6: points.* An arrow $1 \to (\Psi, \psi)$ selects an element that $\psi$ fixes. The fixed elements are $\mathsf{now}$ and $\mathsf{never}$. So there are two points. The initial object is the empty set with the empty function ([[cat.ends-examples.structured-sets]]), and its arrow to $1$ is injective, hence monic. For it $J = \varnothing$, and so $\chi(\ast) = \mathsf{never}$. This is $\bot$.
+
+  *Step 7: the choice of true.* By clause 3 of [[cat.classifiers.unique]] the point $\bot$ could serve as true only if there were an isomorphism $j$ from $(\Psi, \psi)$ to itself with $j(\mathsf{now}) = \mathsf{never}$. But $\psi$ has the value $\mathsf{now}$ at two elements and the value $\mathsf{never}$ at one element only. An isomorphism would respect these numbers. So there is none. $\blacksquare$
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.cancel.by-underlying-function
+- cat.classifiers.test
+- cat.classifiers.unique
+- cat.ends-examples.structured-sets
+- cat.pullback.book
+proves: cat.classifiers.idempotents
+annotations:
+  provenance:
+  - 'Written by Archē for #522.'
+requires:
+- atom: cat.classifiers.test
+  capability: apply
+  reason: Check and force the characteristic arrow by a test object.
+- atom: cat.pullback.book
+  capability: apply
+  reason: Pullbacks of sets are sets of matching pairs.
+- atom: cat.cancel.by-underlying-function
+  capability: apply
+  reason: Injective arrows are monic.
+- atom: cat.classifiers.unique
+  capability: apply
+  reason: Decide which points can serve as true.
+lean:
+  path: lean/Arche/Lessons/Category/ClassifierExamples.lean
+  declaration: Arche.Lessons.Category.ClassifierExamples.idempotents
+  scope: "All five clauses for sets in any universe, with the sentences that the three cases exclude each other and that next is not the value of a point. In the namespace Idempotents, step 1 is hat_only and monic_iff, step 2 pullbacks, step 3 mark, step 4 below_iff and membership, step 5 only, step 6 points and step 7 noSwap."
+steps:
+- id: elements
+  output: Elements are arrows from an object with two elements.
+- id: pullbacks
+  output: Matching pairs, with the idempotent in each entry.
+- id: works
+  output: χ_s respects the idempotents and gives a pullback.
+  after:
+  - elements
+- id: only
+  output: The value now is forced by the test, the others by the idempotent.
+  after:
+  - elements
+- id: points
+  output: Points are fixed elements.
+- id: 'true'
+  output: The two fixed elements have different numbers of preimages.
+  after:
+  - points

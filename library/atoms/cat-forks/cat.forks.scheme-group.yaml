@@ -1,0 +1,37 @@
+id: cat.forks.scheme-group
+kind: statement
+cluster: cat-forks
+status: draft
+body: |-
+  Let $G$ be a group with identity $e$, let $\sim$ be a congruence on $G$, and let $(Q, q)$ be a scheme for quotienting the set $G$ by $\sim$.
+
+  1. There is exactly one operation $\star$ on $Q$ with $q(x) \star q(y) = q(xy)$ for all $x, y \in G$.
+  2. $(Q, \star)$ is a group with identity $q(e)$. The inverse of $q(x)$ is $q(x^{-1})$. The map $q : G \to Q$ is a surjective homomorphism, and $q(x) = q(y)$ if and only if $x \sim y$.
+  3. If $(Q', q')$ is another scheme for quotienting $G$ by $\sim$, there is exactly one map $j : Q \to Q'$ with $j \circ q = q'$, and it is an isomorphism of groups.
+
+  So every quotient scheme gives *a* quotient group of $G$ by $\sim$, and all of them are isomorphic. The classes give the usual one ([[grp.order.well-defined-operation]]). If $N$ is the class of $e$, these classes are the cosets of $N$, and the group is $G/N$ ([[grp.order.congruence-on-group]]).
+source:
+  path: library/evidence/smith-products.md
+references:
+- grp.order.well-defined-operation
+- grp.order.congruence-on-group
+annotations:
+  provenance:
+  - 'Written by Archē for #488.'
+requires:
+- atom: cat.forks.scheme
+  capability: read
+  reason: "The pair (Q, q) satisfies the three clauses of a quotient scheme."
+- atom: grp.order.well-defined-operation
+  capability: read
+  reason: "It defines a congruence: x ~ x′ and y ~ y′ imply xy ~ x′y′."
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: "Parts 2 and 3 claim that maps preserve products."
+relations:
+- relation: generalises
+  target: grp.cosets.quotient-group
+  reason: "Cosets are replaced by any objects that represent them faithfully."
+- relation: same-idea-as
+  target: cat.pairing.group-product
+  reason: "A group is built there from any scheme for pairs, and here from any scheme for classes."

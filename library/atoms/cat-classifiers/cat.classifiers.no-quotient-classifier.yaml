@@ -1,0 +1,32 @@
+id: cat.classifiers.no-quotient-classifier
+kind: statement
+cluster: cat-classifiers
+status: draft
+body: |-
+  **Theorem (categories without a quotient classifier).** Let $C$ be a category with an initial object $0$.
+
+  1. Suppose that every arrow $A \to 0$ is an isomorphism. If $C$ has a quotient classifier, then every epic arrow of $C$ is an isomorphism.
+  2. The categories $\mathsf{Set}$, $\mathsf{FinSet}$, $\mathsf{Pos}$ and $\mathsf{M}_2$ have no quotient classifier.
+  3. The opposite of the category of sets has no subobject classifier.
+
+  The hypothesis in clause 1 holds in every Cartesian closed category with an initial object ([[cat.closed.strict]]). *In sets* it says that only the empty set has a function to $\varnothing$.
+
+  So in the category of sets, and in categories like it, the dual of a subobject classifier is of no use. Quotients are described by coequalisers instead ([[cat.coequalisers.coequaliser]]).
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.closed.strict
+- cat.coequalisers.coequaliser
+annotations:
+  provenance:
+  - 'Written by Archē for #523.'
+requires:
+- atom: cat.classifiers.quotient-classifier
+  capability: read
+  reason: The claim is that none exists.
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: Clause 3 is about a subobject classifier.
+- atom: cat.closed.strict
+  capability: read
+  reason: It gives the hypothesis of clause 1 in many categories.

@@ -1,0 +1,22 @@
+id: cat.examples.entailment
+kind: statement
+cluster: cat-examples
+status: draft
+body: |-
+  **Theorem (sentences ordered by entailment).** Let $L$ be a formal language with a collection of sentences and a collection of structures, and for each structure $\mathfrak{M}$ and sentence $X$ let it be settled whether $X$ is true in $\mathfrak{M}$. Say that $X$ *entails* $Y$, written $X \vDash Y$, if $Y$ is true in every structure in which $X$ is true.
+
+  1. Entailment is a preorder on the sentences of $L$.
+  2. So there is a category $\mathsf{Prop}_L$ whose objects are the sentences of $L$, with exactly one arrow from $X$ to $Y$ if $X \vDash Y$ and none otherwise. An arrow records that a premise entails a conclusion. It is not a function.
+  3. Suppose that $L$ has at least one sentence and a conjunction $\wedge$ with its usual meaning, so that $X \wedge Y$ is true in a structure exactly when $X$ and $Y$ both are. Suppose also that $X \wedge X$ is never the same sentence as $X$. In a formal language this holds, because $X \wedge X$ is a longer string of symbols. Then entailment is not a partial order: $X$ and $X \wedge X$ are different sentences that entail each other.
+
+  *Example.* Let $L$ be a first-order language with a one-place predicate $F$. As usual, a structure for $L$ has at least one element. Then $\forall x\, F(x)$ entails $\exists x\, F(x)$, so there is one arrow from the first sentence to the second. There is none back, because in a structure with two elements, exactly one of which satisfies $F$, the second sentence is true and the first is false.
+source:
+  path: library/evidence/smith-examples.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #486.'
+requires:
+- atom: cat.order.thin
+  capability: read
+  reason: It explains how a preorder is regarded as a category.

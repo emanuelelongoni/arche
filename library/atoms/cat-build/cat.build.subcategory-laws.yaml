@@ -1,0 +1,30 @@
+id: cat.build.subcategory-laws
+kind: statement
+cluster: cat-build
+status: draft
+body: |-
+  **Proposition (a subcategory is a category).** Let $\mathcal{C}$ be a category.
+
+  1. A subcategory $\mathcal{S}$ of $\mathcal{C}$ is a category, with the identities and composites of $\mathcal{C}$.
+  2. Sending each object and each arrow of $\mathcal{S}$ to itself is a functor $\mathcal{S} \to \mathcal{C}$, the *inclusion*.
+  3. Choose any objects of $\mathcal{C}$. Together with all arrows of $\mathcal{C}$ between them they form a full subcategory, and it is the only full subcategory with exactly these objects.
+  4. All objects of $\mathcal{C}$ with only their identity arrows form a wide subcategory. It is the discrete category on the objects of $\mathcal{C}$.
+source:
+  path: library/evidence/smith-build.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #483.'
+requires:
+- atom: cat.build.subcategory
+  capability: read
+  reason: The three conditions on a choice, and the words full and wide, are defined there.
+- atom: cat.products.arrows
+  capability: read
+  reason: Part 1 claims the axioms of a category.
+- atom: cat.forget.functor
+  capability: read
+  reason: Part 2 claims that the inclusion is a functor.
+- atom: cat.size.discrete
+  capability: read
+  reason: Part 4 names the discrete category on a collection of objects.

@@ -1,6 +1,8 @@
 # How many steps to silence? · M034 · #197
 
-[Try the sealed recorder](../study/channels.html) before reading on.
+The HTML reading described in this note has been retired. It remains in git history.
+
+Try the sealed recorder before reading on.
 This guide includes the answers. All [61 atoms](../atoms/channels/) are drafts.
 
 ## Opening demands
@@ -23,19 +25,19 @@ attempt. Keep the tab open. Reloading can lose the notes. When scripts
 are disabled browser search can reveal closed disclosures. There is
 no grading or inference of mastery.
 
-1. [Sealed recorder](../study/channels.html#report). Read a shift on a
+1. Sealed recorder. Read a shift on a
    row of numbers. The long route explains a kernel dimension as a
    count of free coordinates. The short route retains the notation.
    The first hint isolates a row. The second asks what just became
    free. Look for an answer that gives column heights as lengths.
    The diagram checks both readings. The source discrepancy has
    its own disclosure so that it cannot answer the question first.
-2. [Two boxes](../study/channels.html#pair). The divider is part of
+2. Two boxes. The divider is part of
    each input. A direct entrant gets the full rule and the allowed
    nilpotent polynomial fact. Compare the first two powers, including
    the tempting tie at tick one. The second hint supplies the method
    without the arithmetic. This reuses the counting move.
-3. [Normality test](../study/channels.html#normal). Read the first
+3. Normality test. Read the first
    dimension and the fourth power without assuming any prior calculation.
    The two hints concern different hypotheses. Open the power argument
    without the spectral proof or try the latter for itself. Come back
@@ -177,11 +179,7 @@ and successors before opening either follow-up.
 
 ## Reproduce
 
-From the repository root, with the [preview dependencies](../study/README.md)
-and PyYAML, jsonschema and pytest installed, run
-
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/channels.test.cjs
 python3 tools/source.py L.p370-373.count
 python3 tools/source.py lin.channels.literal.witness
 python3 tools/source.py lin.channels.spectral

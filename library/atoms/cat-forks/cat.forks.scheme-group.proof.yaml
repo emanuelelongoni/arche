@@ -1,0 +1,63 @@
+id: cat.forks.scheme-group.proof
+kind: proof
+cluster: cat-forks
+status: draft
+body: |-
+  *Idea.* To multiply two members of $Q$, choose elements of $G$ that stand for them, multiply in $G$ and go back to $Q$. The congruence makes the result independent of the choice, and then every group law is inherited from $G$.
+
+  *Step 1: the operation is well defined.* By clause (iii) every member of $Q$ is $q(x)$ for some $x$. So there is at most one operation as in part 1. Let $q(x) = q(x')$ and $q(y) = q(y')$. By clause (ii), $x \sim x'$ and $y \sim y'$. Since $\sim$ is a congruence, $xy \sim x'y'$, and by clause (i) $q(xy) = q(x'y')$. So $q(x) \star q(y) = q(xy)$ defines an operation.
+
+  *Step 2: the group laws.* For $x, y, z \in G$
+  $$(q(x) \star q(y)) \star q(z) = q((xy)z) = q(x(yz)) = q(x) \star (q(y) \star q(z)) .$$
+  Also $q(e) \star q(x) = q(ex) = q(x) = q(x) \star q(e)$, and $q(x) \star q(x^{-1}) = q(e) = q(x^{-1}) \star q(x)$. Since $q$ is surjective, these equations cover all members of $Q$. The rule $q(xy) = q(x) \star q(y)$ says that $q$ is a homomorphism. The last claim of part 2 is clauses (i) and (ii).
+
+  *Step 3: the comparison map.* The map $q'$ respects $\sim$, by clause (i) for $(Q', q')$. By [[cat.forks.scheme-law]] there is exactly one map $j : Q \to Q'$ with $j \circ q = q'$. With the schemes exchanged, there is $j' : Q' \to Q$ with $j' \circ q' = q$. Then $j' \circ j \circ q = q$. The identity of $Q$ has this property too, and by the uniqueness in [[cat.forks.scheme-law]], now for $k = q$, we get $j' \circ j = \mathrm{id}_Q$. In the same way $j \circ j' = \mathrm{id}_{Q'}$. So $j$ is a bijection.
+
+  *Step 4: it preserves products.* For $x, y \in G$
+  $$j(q(x) \star q(y)) = j(q(xy)) = q'(xy) = q'(x) \star' q'(y) = j(q(x)) \star' j(q(y)) .$$
+  All members of $Q$ are covered, so $j$ is an isomorphism. $\blacksquare$
+
+  *Where the hypotheses enter.* Clause (ii) and the congruence are used in step 1. Clause (iii) lets us check laws on values of $q$ only.
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.forks.scheme-law
+annotations:
+  provenance:
+  - 'Written by Archē for #488.'
+requires:
+- atom: cat.forks.scheme
+  capability: apply
+  reason: "Use the three clauses to choose and to change representatives."
+- atom: grp.order.well-defined-operation
+  capability: apply
+  reason: "The defining property of a congruence makes the product independent of representatives."
+- atom: cat.forks.scheme-law
+  capability: apply
+  reason: "It gives the comparison map and its uniqueness."
+- atom: grp.foundations.group
+  capability: apply
+  reason: "Push the laws of G forward along q."
+proves: cat.forks.scheme-group
+steps:
+- id: defined
+  output: "Changing representatives does not change q(xy)."
+- id: laws
+  output: "The laws of G hold for the values of q."
+  after:
+  - defined
+- id: map
+  output: "Exactly one map respects q and q′, and it has an inverse of the same kind."
+- id: isomorphism
+  output: "This map preserves products."
+  after:
+  - defined
+  - map
+relations:
+- relation: same-idea-as
+  target: grp.cosets.quotient-group.proof-axioms-descend
+  reason: "The laws descend in the same way. There the members of the quotient are cosets."
+lean:
+  path: lean/Arche/Lessons/Category/PairingSchemes.lean
+  declaration: Arche.Lessons.Category.PairingSchemes.schemeGroup
+  scope: "Parts 1 to 3 for a congruence on a group and any two quotient schemes, in any universes. The comparison map is found from the scheme law, with its inverse. The closing remark on cosets is not included."

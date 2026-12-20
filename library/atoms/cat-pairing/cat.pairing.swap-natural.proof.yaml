@@ -1,0 +1,53 @@
+id: cat.pairing.swap-natural.proof
+kind: proof
+cluster: cat-pairing
+status: draft
+body: |-
+  *Idea.* Compute what the two projections of $Y' \times X'$ see along each path. The only care needed is that a swap exchanges the two projections.
+
+  *Names.* Let $p_1, p_2$ be the projections of $X \times Y$ and $q_1, q_2$ those of $Y \times X$. A dash marks the projections of the products of $X'$ and $Y'$. The swaps satisfy $q_1 \circ o = p_2$, $q_2 \circ o = p_1$, $q_1' \circ o' = p_2'$ and $q_2' \circ o' = p_1'$.
+
+  *Step 1: the path through $X' \times Y'$.*
+  $$q_1' \circ o' \circ (f \times g) = p_2' \circ (f \times g) = g \circ p_2, \qquad q_2' \circ o' \circ (f \times g) = p_1' \circ (f \times g) = f \circ p_1 .$$
+
+  *Step 2: the path through $Y \times X$.*
+  $$q_1' \circ (g \times f) \circ o = g \circ q_1 \circ o = g \circ p_2, \qquad q_2' \circ (g \times f) \circ o = f \circ q_2 \circ o = f \circ p_1 .$$
+
+  *Step 3: compare.* Both paths are arrows into the product $Y' \times X'$ with the same two projections. By [[cat.products.readings.solution]] they are equal. $\blacksquare$
+
+  *Where the hypotheses enter.* Only the projection equations of $o$ and $o'$ are used, not that they are isomorphisms.
+source:
+  path: library/evidence/smith-products.md
+references:
+- cat.products.readings.solution
+annotations:
+  provenance:
+  - 'Written by Archē for #494.'
+requires:
+- atom: cat.pairing.times
+  capability: apply
+  reason: "Pass each projection through f × g and through g × f."
+- atom: cat.products.binary
+  capability: apply
+  reason: "The projections of a swap are the projections of the old product in the other order."
+- atom: cat.products.readings.solution
+  capability: apply
+  reason: "Equal projections into Y′ × X′ force equal arrows."
+- atom: cat.products.arrows
+  capability: apply
+  reason: "Regroup the composites of three arrows."
+proves: cat.pairing.swap-natural
+steps:
+- id: act-then-swap
+  output: "The projections along the first path are g after p₂ and f after p₁."
+- id: swap-then-act
+  output: "The projections along the second path are the same."
+- id: compare
+  output: "Uniqueness into the last product makes the paths equal."
+  after:
+  - act-then-swap
+  - swap-then-act
+lean:
+  path: lean/Arche/Lessons/Category/ProductArrows.lean
+  declaration: Arche.Lessons.Category.ProductArrows.swapNatural
+  scope: "Four given products, with the swaps as the pairings of the projections in the other order. Four projections are computed and compared. notEveryIsomorphism certifies the example with identities in place of the swaps on a two-element set."

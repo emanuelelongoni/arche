@@ -1,0 +1,49 @@
+id: cat.subobjects.monics-first
+kind: statement
+cluster: cat-subobjects
+status: draft
+body: |-
+  **Theorem (what a chosen "true" can see).** Let $C$ be a category with a terminal object $1$, and let $t \colon 1 \to \Omega$ be any arrow.
+
+  1. If $s \colon S \to X$ with $S \to 1$ is a pullback of some $\chi \colon X \to \Omega$ and $t$, then $s$ is monic.
+  2. Let $C$ be the category of sets, and let $t$ pick the member $\tau$ of the set $\Omega$. Let $s \colon S \to X$ be injective. Then $s$ is a pullback of $\chi \colon X \to \Omega$ and $t$ if and only if $\chi(x) = \tau$ holds exactly for the $x$ in the image of $s$.
+  3. So the number of members of $\Omega$ decides what can be obtained in this way.
+
+  | $\Omega$ has | which injective $s$ are pullbacks of $t$ | along how many $\chi$ |
+  |---|---|---|
+  | one member | only the bijections | one |
+  | two members | all | one |
+  | three or more | all | more than one, unless $s$ is a bijection |
+
+  *The order of the definitions.* In sets a subset $S \subseteq X$ is described by its characteristic function into $\lbrace \mathsf{yes}, \mathsf{no} \rbrace$, and it is recovered as a pullback ([[cat.cues.classifier]]). It is tempting to carry this over to every category and to *define* a subobject as a pullback of the arrow "true". But then we must know which arrow $1 \to \Omega$ deserves the name. The theorem shows that any arrow $t$ yields some collection of monic arrows, and that another $t$ can yield another collection. With $\Omega$ of one member, only the whole of $X$ would count as a subobject of $X$. With three members every subset is found, but a proper subset has several characteristic functions.
+
+  To say that $\lbrace \mathsf{yes}, \mathsf{no} \rbrace$ is right and the others are wrong, we must already know what the subobjects are. So subobjects come first, as monic arrows ([[cat.subobjects.subobject]]). Then "true" is defined by the demand that every monic arrow is its pullback along exactly one arrow ([[cat.classifiers.classifier]]). Once there is such an arrow, the monic arrows are exactly its pullbacks, by part 1 and this demand. This is then a theorem and cannot serve as the definition.
+source:
+  path: library/evidence/smith-cautions.md
+references:
+- cat.classifiers.classifier
+- cat.cues.classifier
+- cat.subobjects.subobject
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: "It defines pullbacks."
+- atom: cat.cancel.mono
+  capability: read
+  reason: "Part 1 concludes that an arrow is monic."
+- atom: cat.cancel.initial
+  capability: read
+  reason: "It defines terminal objects."
+- atom: cat.subobjects.subobject
+  capability: read
+  reason: "The remark is about this definition."
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: "The remark compares it with the definition of a subobject."
+relations:
+- relation: illuminates
+  target: cat.classifiers.classifier
+  reason: "It explains why that definition presupposes monic arrows."

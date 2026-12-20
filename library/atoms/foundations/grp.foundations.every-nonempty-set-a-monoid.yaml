@@ -1,0 +1,30 @@
+id: grp.foundations.every-nonempty-set-a-monoid
+kind: statement
+cluster: foundations
+status: draft
+body: |-
+  **Theorem (every non-empty set carries a monoid structure).** Let $X$ be a non-empty set and let $e \in X$. Put
+  $$x \ast y = \begin{cases} y & \text{if } x = e, \\ x & \text{if } x \ne e. \end{cases}$$
+  Then $(X, \ast, e)$ is a monoid. So every non-empty set can be made into a monoid, and any chosen element can be its identity.
+
+  The axiom of choice is not used. We pick one element from one non-empty set, and the rule is then given by a formula.
+
+  *Compare groups.* By [[grp.order.every-set-a-group]], the corresponding claim for groups, "every non-empty set carries a group structure", is equivalent to the axiom of choice over the other usual axioms. The proofs given there are outlines. They quote three facts of set theory, which this library has not proved: the Schröder–Bernstein theorem, Hartogs' lemma, and that $X \times X$ is in bijection with $X$ for every infinite $X$. The last fact needs choice. All three are proved in T. Banakh, [*Classical Set Theory: Theory of Sets and Classes*](https://arxiv.org/abs/2006.01613) (arXiv:2006.01613, version 6): Theorem 42.6 on page 100, Theorem 26.9 on page 49, and Theorem 45.10, (4) ⇒ (3), on pages 109 and 110. The equivalence itself is in A. Hajnal and A. Kertész, [*Some new algebraic equivalents of the Axiom of Choice*](https://publi.math.unideb.hu/paper/3243), Publ. Math. Debrecen 19 (1972), 339–340: it is item (e) of the corollary on page 340. They prove Hartogs' lemma too, and their proof that group structures give choice is the one outlined here. In the other direction they quote the upward Löwenheim–Skolem theorem, where we use finite subsets. The empty set must be left out of both claims. It carries neither structure, because a monoid and a group each contain an identity element.
+
+  *Small cases.* If $X = \lbrace e \rbrace$, this monoid is a group. If $X$ has another element $x$, it is not a group, since $x \ast y$ is never $e$.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- grp.order.every-set-a-group
+annotations:
+  provenance:
+  - 'Written by Archē for #489.'
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: It defines a monoid.
+relations:
+- relation: contrasts-with
+  target: grp.order.every-set-a-group
+  reason: For a group structure on an arbitrary infinite set choice is needed. For a monoid structure
+    a formula suffices.

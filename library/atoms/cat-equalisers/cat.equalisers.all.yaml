@@ -1,0 +1,35 @@
+id: cat.equalisers.all
+kind: definition
+cluster: cat-equalisers
+status: draft
+body: |-
+  **Definition (having all equalisers).** A category *has all equalisers* if every pair of parallel arrows $f, g \colon X \to Y$ in it has an equaliser.
+
+  Equal arrows count as a pair too, but they cost nothing: $1_X$ is an equaliser of $f$ and $f$ ([[cat.equalisers.equal-pair]]). So only pairs of different arrows have to be checked. The definition asks that an equaliser exists for each pair. It does not choose one.
+
+  *Examples.* The category of sets has all equalisers, because the subset where two maps agree is one ([[cat.forks.equaliser]]). A group with more than one element, read as a category with one object, does not ([[cat.equalisers.group]]). In a category without objects there is nothing to check, so the condition holds.
+source:
+  path: library/evidence/smith-equalisers.md
+references:
+- cat.equalisers.equal-pair
+- cat.forks.equaliser
+- cat.equalisers.group
+annotations:
+  provenance:
+  - 'Written by Archē for #502.'
+requires:
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: The condition asks for an equaliser of each parallel pair.
+relations:
+- relation: illuminates
+  target: cat.pullback.square
+  reason: That theorem assumes this property together with binary products.
+lean:
+  path: lean/Arche/Lessons/Category/Equalisers.lean
+  declaration: Arche.Lessons.Category.Equalisers.allExamples
+  scope: >-
+    The examples. HasEqualisers is the definition, for any category. Certified are: the identity arrow is an
+    equaliser of f and f, the category of sets of any universe has all equalisers (by the subset where the
+    two maps agree), a group with an element other than the identity does not, and a category without
+    objects does.

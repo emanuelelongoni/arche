@@ -1,0 +1,46 @@
+id: cat.iso.closure.proof
+kind: proof
+cluster: cat-iso
+status: draft
+body: |-
+  *Idea.* In each case name the inverse and check its two equations. The inverse of an arrow is unique ([[cat.iso.inverse-unique]]), so an arrow that passes both checks is *the* inverse.
+
+  *Step 1: identities.* The equation $1_A \circ 1_A = 1_A$ is both equations at once.
+
+  *Step 2: inverses.* The two equations for $f$ are $f^{-1} \circ f = 1_A$ and $f \circ f^{-1} = 1_B$. Read from the side of $f^{-1}$, they say that $f$ is an inverse of $f^{-1}$.
+
+  *Step 3: composites.* The candidate $f^{-1} \circ g^{-1}$ goes from $D$ through $B$ to $A$. The inner pair cancels first:
+  $$(f^{-1} \circ g^{-1}) \circ (g \circ f) = f^{-1} \circ (g^{-1} \circ g) \circ f = f^{-1} \circ 1_B \circ f = f^{-1} \circ f = 1_A ,$$
+  $$(g \circ f) \circ (f^{-1} \circ g^{-1}) = g \circ (f \circ f^{-1}) \circ g^{-1} = g \circ 1_B \circ g^{-1} = g \circ g^{-1} = 1_D .$$
+  Each line uses one inverse equation of $g$ and one of $f$. $\blacksquare$
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.iso.inverse-unique
+proves: cat.iso.closure
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Check the two equations that define an inverse.
+- atom: cat.iso.inverse-unique
+  capability: apply
+  reason: An arrow that satisfies both equations is the inverse.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup the four factors and remove an identity arrow.
+steps:
+- id: identity
+  output: 1_A is its own inverse.
+- id: inverse
+  output: f is the inverse of f⁻¹.
+- id: composite
+  output: f⁻¹ ∘ g⁻¹ is the inverse of g ∘ f.
+lean:
+  path: lean/Arche/Lessons/Category/IsomorphismRules.lean
+  declaration: Arche.Lessons.Category.IsomorphismRules.closure
+  scope: All three clauses for any category. In each clause the arrow is an isomorphism, and every inverse of it
+    equals the named one. Steps 1 to 3 are identityInverse, inverseInverse and compositeInverse. The inner pair
+    is cancelled in the lemma middle.

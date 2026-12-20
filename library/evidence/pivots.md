@@ -1,6 +1,8 @@
 # Who lost the minus sign? · M035 · #198
 
-[Try the question](../study/pivots.html) before reading on.
+The HTML reading described in this note has been retired. It remains in git history.
+
+Try the question before reading on.
 This guide contains answers. The [blueprint](../clusters/pivots.json)
 covers [69 draft atoms](../atoms/pivots/). Begin with fraction
 arithmetic. The proofs use fields, finite sums and matrix multiplication.
@@ -8,23 +10,23 @@ There is no group theory requirement.
 
 ## How to read this family
 
-1. [Sign](../study/pivots.html#sign). A reader may know just the
+1. Sign. A reader may know just the
    diagonal product and use the second hint to get the rules.
    The first hint still leaves the choice of pivot open. Under
    the stated downward procedure an exchange has to come first.
    Either nonzero entry is available. The explanation chooses 1.
-2. [Three moves](../study/pivots.html#rules). Start here to derive
+2. Three moves. Start here to derive
    the rules. Take linearity and vanishing on repeated rows as
    separate inputs. Only the latter two moves need vanishing.
    This route works even when a sign is invisible in the field.
    The [inverse condition](../atoms/pivots/lin.pivot.invertible.yaml)
    means AB = BA = I. Only the last pivot problem needs the
    [determinant criterion](../atoms/pivots/lin.pivot.unit.yaml).
-3. [Last pivot](../study/pivots.html#last). Revisit the rows with
+3. Last pivot. Revisit the rows with
    one scalar left open. Compare t = 0 with t = 2 and go back to
    the initial prediction. The sign calculation is repeated practice.
    The new demand is to find the point at which a divisor is needed.
-4. [Reduced forms](../study/pivots.html#unique). For readers new
+4. Reduced forms. For readers new
    to matrix multiplication the reminder gives both readings of PR.
    Those who know it can go straight to the first differing column.
    The forward coefficients alone suffice at a free column of R.
@@ -32,10 +34,10 @@ There is no group theory requirement.
    [group problem](../atoms/linear/x.grp.linear.order-of-gl.19.yaml)
    to locate this argument inside another subject. Its given
    representative assumption also includes existence.
-5. [12.5](../study/pivots.html#swap). Distinguish getting a triangle
+5. 12.5. Distinguish getting a triangle
    from obtaining the specified factors of the input. Take the
    upward adjustment seriously even after ruling out LU.
-6. [12.6](../study/pivots.html#choice). Start directly with the
+6. 12.6. Start directly with the
    factor shapes. Looking back at reduced forms is an extra comparison
    after the two pairs have been found. The two exercises are intact.
 
@@ -171,10 +173,9 @@ Check claims and successors before assigning either.
 
 ## Reproduction
 
-Use the [study setup](../study/README.md). From the repository root run
+From the repository root run
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/pivots.test.cjs
 python3 tools/source.py L.x12.5
 python3 tools/source.py lin.pivot.exchange.proof
 python3 tools/source.py lin.pivot.only.witness

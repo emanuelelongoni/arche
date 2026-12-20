@@ -1,0 +1,90 @@
+id: cat.numbers.finite-ordinals.proof
+kind: proof
+cluster: cat-numbers
+status: draft
+body: |-
+  *Idea.* For finite sets, do what one does for sets and check that the results are finite. Then rename: every finite set is in bijection with a finite ordinal.
+
+  *Step 1: limits, exponentials and the classifier of finite sets.* $\mathsf{FinSet}$ has all finite limits ([[cat.complete.finite-sets]]). It is Cartesian closed ([[cat.closed.examples]], clause 1), so it has all exponentials. It has a subobject classifier with two elements ([[cat.classifiers.some-sets]], clause 2).
+
+  *Step 2: colimits of finite sets.* By [[cat.cocomplete.few-colimits]], clause 2, it is enough to find an initial object, a coproduct of any two objects and a coequaliser of any two parallel arrows. The empty set is initial. The disjoint union of two finite sets is finite. It is a coproduct among all sets ([[cat.product-examples.disjoint-union]]). For $f, g \colon X \to Y$ the classes of an equivalence relation on the finite set $Y$ are finitely many, and they form a coequaliser among all sets ([[cat.forks.coequaliser]]). The functions between finite sets are the same in both categories. So these constructions also have their properties among finite sets, where there are fewer objects to test.
+
+  *Step 3: renaming limits and colimits.* Let $D$ be a finite diagram in $\mathsf{FinOrd}$. It has a limit $(L, \lambda_j)$ in $\mathsf{FinSet}$. Let $k$ be the number of elements of $L$ and let $c \colon k \to L$ be a bijection. By [[cat.limits.copy]] the object $k$ with the legs $\lambda_j \circ c$ is also a limit of $D$ in $\mathsf{FinSet}$. It is an object of $\mathsf{FinOrd}$ with arrows of $\mathsf{FinOrd}$, so it is a limit there. For colimits use clause 4 of [[cat.limits.dual]] in the same way, with a bijection $L \to k$. This proves clause 1.
+
+  *Step 4: renaming exponentials.* Let $B$ and $K$ be finite ordinals, and let $E$ with $ev \colon E \times B \to K$ be an exponential in $\mathsf{FinSet}$. Let $c \colon e \to E$ be a bijection from a finite ordinal $e$. Use for $A \times B$ and $e \times B$ the products from step 3. They are products in $\mathsf{FinSet}$ too. Put $ev' = ev \circ (c \times 1_B) \colon e \times B \to K$. Let $f \colon A \times B \to K$ with a finite ordinal $A$. For a function $h' \colon A \to e$ we have $ev' \circ (h' \times 1_B) = ev \circ ((c \circ h') \times 1_B)$. This is $f$ if and only if $c \circ h'$ is the transpose $h$ of $f$, that is, if and only if $h' = c^{-1} \circ h$. So there is exactly one such $h'$. This proves clause 2.
+
+  *Step 5: the classifier.* $\mathsf{FinOrd}$ is a full subcategory of the category of sets. It contains the one-element set $1 = \lbrace 0 \rbrace$ and the two-element set $2 = \lbrace 0, 1 \rbrace$. Read $0$ in $1$ as $\ast$, and $1$ and $0$ in $2$ as $\mathsf{yes}$ and $\mathsf{no}$. Then [[cat.classifiers.some-sets]], clause 2, gives clause 3. For clause 4, the empty set is initial among all sets, and it is an object of both categories. There are two arrows $1 \to 2$, so the categories are not degenerate.
+
+  *Step 6: no natural numbers object.* A set with $k$ elements has $k$ points ([[cat.points.sets]]), so every object of the two categories has only finitely many. The set $\lbrace 0, 1 \rbrace$ has two. By [[cat.numbers.finitely-many-points]] neither category has a natural numbers object. This proves clause 5. $\blacksquare$
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.classifiers.some-sets
+- cat.closed.examples
+- cat.cocomplete.few-colimits
+- cat.complete.finite-sets
+- cat.forks.coequaliser
+- cat.limits.copy
+- cat.limits.dual
+- cat.numbers.finitely-many-points
+- cat.points.sets
+- cat.product-examples.disjoint-union
+proves: cat.numbers.finite-ordinals
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.complete.finite-sets
+  capability: apply
+  reason: Finite sets have all finite limits.
+- atom: cat.closed.examples
+  capability: apply
+  reason: Finite sets are Cartesian closed.
+- atom: cat.classifiers.some-sets
+  capability: apply
+  reason: Two values classify in every full subcategory of sets that contains them.
+- atom: cat.cocomplete.few-colimits
+  capability: apply
+  reason: Three kinds of colimits give all finite ones.
+- atom: cat.product-examples.disjoint-union
+  capability: apply
+  reason: The disjoint union is a coproduct of sets.
+- atom: cat.forks.coequaliser
+  capability: apply
+  reason: Classes form a coequaliser of sets.
+- atom: cat.limits.copy
+  capability: apply
+  reason: A limit can be replaced by an isomorphic copy.
+- atom: cat.limits.dual
+  capability: apply
+  reason: The same for colimits.
+- atom: cat.numbers.finitely-many-points
+  capability: apply
+  reason: Finitely many points in every object leave no natural numbers object.
+- atom: cat.points.sets
+  capability: apply
+  reason: The points of a set match its members.
+steps:
+- id: sets
+  output: Limits, exponentials and the classifier of finite sets are known.
+- id: colimits
+  output: Disjoint unions and sets of classes stay finite.
+- id: rename
+  output: Replace the vertex of a limit or colimit by an ordinal of the same size.
+  after:
+  - sets
+  - colimits
+- id: exponential
+  output: Replace the object of functions in the same way.
+  after:
+  - rename
+- id: classifier
+  output: The ordinal 2 has the two values.
+  after:
+  - sets
+- id: none
+  output: Finite sets have finitely many points, so there is no natural numbers object.
+lean:
+  path: lean/Arche/Lessons/Category/FiniteOrdinals.lean
+  declaration: Arche.Lessons.Category.FiniteOrdinals.finiteOrdinals
+  scope: "All five clauses, for finite sets of any universe and for the finite ordinals, where the ordinal n is the type Fin n. Finite shapes lie in any two universes, and any terminal object may be used in clause 5. The renaming steps are proved for every full subcategory that contains a copy of each object. Step 6 uses finitelyManyPoints, the certificate of cat.numbers.finitely-many-points."

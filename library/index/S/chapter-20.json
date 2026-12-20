@@ -1,0 +1,692 @@
+{
+  "edition": "S",
+  "chapter": "20",
+  "expected": {
+    "results": [
+      "84",
+      "85",
+      "86",
+      "87"
+    ],
+    "examples": [],
+    "definitions": [
+      "19-star",
+      "78",
+      "79",
+      "80",
+      "81",
+      "82",
+      "83",
+      "84"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.d19-star",
+      "kind": "definition",
+      "pdf": [
+        183,
+        183
+      ],
+      "about": "A diagram in a category is an indexed, possibly empty, family of objects with some, or no, arrows between them.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.diagram",
+        "cat.diagrams.drawing"
+      ],
+      "note": "Our edges have indices as ends. The book speaks of arrows between the indexed objects, which is the same when the objects are different."
+    },
+    {
+      "id": "S.d78",
+      "kind": "definition",
+      "pdf": [
+        183,
+        183
+      ],
+      "about": "A cone over a diagram: a vertex with one leg to each object, commuting with the arrows of the diagram.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.cone",
+        "cat.pullback.cone"
+      ],
+      "record": "S.p182-185.cones"
+    },
+    {
+      "id": "S.n20.1.sample",
+      "kind": "example",
+      "pdf": [
+        183,
+        183
+      ],
+      "about": "The equations that the legs must satisfy over one diagram with four objects, including a loop and a pair of opposite arrows.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.cone"
+      ],
+      "note": "The example in the definition is the same diagram, with the arrows renamed."
+    },
+    {
+      "id": "S.n20.1.vertex-inside",
+      "kind": "remark",
+      "pdf": [
+        183,
+        183
+      ],
+      "about": "The vertex of a cone may itself be an object of the diagram.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.cone"
+      ]
+    },
+    {
+      "id": "S.d79",
+      "kind": "definition",
+      "pdf": [
+        184,
+        184
+      ],
+      "about": "A limit cone is one through which every cone over the diagram factors uniquely.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.limit",
+        "cat.pullback.cone"
+      ]
+    },
+    {
+      "id": "S.n20.2.1-terminal",
+      "kind": "example",
+      "pdf": [
+        184,
+        185
+      ],
+      "about": "A limit over the empty diagram is a terminal object.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.familiar",
+        "cat.products.empty-terminal"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.limits.familiar.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n20.2.2-product",
+      "kind": "example",
+      "pdf": [
+        185,
+        185
+      ],
+      "about": "A limit over two objects without arrows is their binary product.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.familiar"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.limits.familiar.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n20.2.3-equalizer",
+      "kind": "example",
+      "pdf": [
+        185,
+        185
+      ],
+      "about": "A limit over a parallel pair is an equalizer with a second leg that is forced.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.familiar"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.limits.familiar.proof"
+        ],
+        "note": "Step 4 adds that the second leg puts no condition on a map of cones."
+      }
+    },
+    {
+      "id": "S.n20.2.not-exponentials",
+      "kind": "remark",
+      "pdf": [
+        185,
+        185
+      ],
+      "about": "Exponentials are not defined as limit cones.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.common-ground",
+        "cat.limits.exponentials-apart"
+      ],
+      "note": "The contrast concerns the definitions. In sets the object K^B is a limit, a product of copies of K.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.limits.exponentials-apart.proof"
+        ],
+        "note": "The book gives no argument at this place."
+      }
+    },
+    {
+      "id": "S.t84",
+      "kind": "result",
+      "pdf": [
+        185,
+        186
+      ],
+      "about": "Two limit cones over the same diagram are related by exactly one isomorphism commuting with the legs.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.unique"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.limits.unique.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n20.3.terminal-summary",
+      "kind": "argument",
+      "pdf": [
+        186,
+        186
+      ],
+      "about": "Terminal objects, products and equalizers are terminal in the category itself, in the category of wedges and in the category of forks.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.familiar",
+        "cat.limits.universal-property"
+      ]
+    },
+    {
+      "id": "S.d80",
+      "kind": "definition",
+      "pdf": [
+        186,
+        187
+      ],
+      "about": "The category $\\mathsf{Cone}(D)$ of cones over a diagram, with arrows the maps of vertices commuting with the legs.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.cone-category"
+      ],
+      "note": "Clause 1. The proof carries out the check that the book calls routine."
+    },
+    {
+      "id": "S.d81",
+      "kind": "definition",
+      "pdf": [
+        187,
+        187
+      ],
+      "about": "A limit of $D$ is a terminal object of $\\mathsf{Cone}(D)$.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.cone-category"
+      ],
+      "note": "Clause 2, as an equivalence with the first definition."
+    },
+    {
+      "id": "S.n20.3.succinct",
+      "kind": "argument",
+      "pdf": [
+        187,
+        187
+      ],
+      "about": "Second proof of Theorem 84, from uniqueness of terminal objects in $\\mathsf{Cone}(D)$.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.unique",
+        "cat.limits.cone-category"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.limits.unique.proof-terminal"
+        ]
+      }
+    },
+    {
+      "id": "S.n20.4.query-a",
+      "kind": "question",
+      "pdf": [
+        187,
+        188
+      ],
+      "about": "Adding identity arrows to a diagram, such as a pair of objects, does not change its cones or limits.",
+      "status": "exact",
+      "atoms": [
+        "cat.diagram-size.same-cones",
+        "x.cat.diagram-size.five-queries"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.diagram-size.same-cones.proof",
+          "x.cat.diagram-size.five-queries.solution"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.diagram-size.five-queries"
+        ]
+      }
+    },
+    {
+      "id": "S.n20.4.query-b",
+      "kind": "question",
+      "pdf": [
+        187,
+        188
+      ],
+      "about": "The limits over a single object $D$ are exactly the isomorphisms $L\\to D$.",
+      "status": "exact",
+      "atoms": [
+        "cat.diagram-size.first-index"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.diagram-size.first-index.proof",
+          "x.cat.diagram-size.five-queries.solution"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.diagram-size.five-queries"
+        ]
+      }
+    },
+    {
+      "id": "S.n20.4.query-c",
+      "kind": "question",
+      "pdf": [
+        187,
+        188
+      ],
+      "about": "A limit over three objects without arrows is a ternary product.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.familiar",
+        "cat.families.product",
+        "x.cat.diagram-size.five-queries"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.limits.familiar.proof",
+          "x.cat.diagram-size.five-queries.solution"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.diagram-size.five-queries"
+        ]
+      }
+    },
+    {
+      "id": "S.n20.4.query-d",
+      "kind": "question",
+      "pdf": [
+        187,
+        189
+      ],
+      "about": "A limit over one arrow $f:D_1\\to D_2$ is $D_1$ with legs $1$ and $f$, up to isomorphism.",
+      "status": "exact",
+      "atoms": [
+        "cat.diagram-size.first-index"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.diagram-size.first-index.proof",
+          "x.cat.diagram-size.five-queries.solution"
+        ],
+        "note": "The book calls the answer evident."
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.diagram-size.five-queries"
+        ]
+      }
+    },
+    {
+      "id": "S.n20.4.query-e",
+      "kind": "question",
+      "pdf": [
+        187,
+        189
+      ],
+      "about": "A limit over a wedge $D_1\\leftarrow D_2\\to D_3$ is $D_2$ with the two given arrows and its identity, up to isomorphism.",
+      "status": "exact",
+      "atoms": [
+        "cat.diagram-size.first-index"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.diagram-size.first-index.proof",
+          "x.cat.diagram-size.five-queries.solution"
+        ],
+        "note": "The book gives the answer by analogy."
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.diagram-size.five-queries"
+        ]
+      }
+    },
+    {
+      "id": "S.t85",
+      "kind": "result",
+      "pdf": [
+        187,
+        189
+      ],
+      "about": "A cone that factors through a limit cone by an isomorphism is itself a limit cone.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.copy"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.limits.copy.proof"
+        ],
+        "note": "Step 1 is the book's argument. The converse is added."
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.limits.copies-and-arrows"
+        ]
+      }
+    },
+    {
+      "id": "S.t86",
+      "kind": "result",
+      "pdf": [
+        187,
+        189
+      ],
+      "about": "Cones with vertex $C$ over $D$ correspond bijectively to arrows from $C$ to the vertex of a limit.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.arrows-into"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.limits.arrows-into.proof"
+        ],
+        "note": "The inverse map and both round trips are written out."
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.limits.copies-and-arrows"
+        ]
+      }
+    },
+    {
+      "id": "S.d82",
+      "kind": "definition",
+      "pdf": [
+        189,
+        189
+      ],
+      "about": "The closure of a diagram adds identities and all composites of its arrows, and is the smallest subcategory containing it.",
+      "status": "exact",
+      "atoms": [
+        "cat.diagram-size.closure",
+        "cat.diagram-size.closure-laws"
+      ],
+      "note": "The closure is taken index by index. It is the smallest subcategory if different indices carry different objects.",
+      "print": {
+        "where": "claim",
+        "fault": "edge-case",
+        "note": "The remark after the definition says that the closure is the smallest subcategory that contains the diagram. This holds if different indices carry different objects, which the book does not ask for. Let X, Y, Y, Z stand at four indices, with f from the first to the second and g from the third to the fourth. A subcategory that contains f and g contains their composite, but no path of the diagram has it as its composite.",
+        "corrected": [
+          "cat.diagram-size.closure-laws",
+          "cat.diagram-size.subcategory"
+        ]
+      }
+    },
+    {
+      "id": "S.t87.cone",
+      "kind": "result",
+      "pdf": [
+        188,
+        190
+      ],
+      "about": "A cone over $D$ is also a cone over the closure of $D$.",
+      "status": "exact",
+      "atoms": [
+        "cat.diagram-size.same-cones"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.diagram-size.same-cones.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.diagram-size.closure"
+        ]
+      },
+      "print": {
+        "where": "claim",
+        "fault": "edge-case",
+        "note": "The theorem is stated for the smallest subcategory. If an object occurs at two indices, which the book does not exclude, a cone has two legs to it, and they can differ. A cone over the subcategory has only one leg to each object. The claim holds for the closure taken index by index, and as printed if different indices carry different objects.",
+        "corrected": [
+          "cat.diagram-size.closure-laws",
+          "cat.diagram-size.subcategory",
+          "cat.diagram-size.same-cones"
+        ]
+      }
+    },
+    {
+      "id": "S.t87.limit",
+      "kind": "result",
+      "pdf": [
+        188,
+        190
+      ],
+      "about": "A limit cone over $D$ is also a limit cone over the closure of $D$.",
+      "status": "exact",
+      "atoms": [
+        "cat.diagram-size.same-cones"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.diagram-size.same-cones.proof",
+          "x.cat.diagram-size.closure.solution"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.diagram-size.closure"
+        ]
+      },
+      "print": {
+        "where": "claim",
+        "fault": "edge-case",
+        "note": "The theorem is stated for the smallest subcategory. This can fail if an object occurs at two indices, which the book does not exclude: in sets, a two-element X at two indices without arrows has the products X × X as limits, and the subcategory on X has only copies of X. The claim holds as printed if different indices carry different objects.",
+        "corrected": [
+          "cat.diagram-size.closure-laws",
+          "cat.diagram-size.subcategory",
+          "cat.diagram-size.same-cones"
+        ]
+      }
+    },
+    {
+      "id": "S.d83",
+      "kind": "definition",
+      "pdf": [
+        190,
+        190
+      ],
+      "about": "A cocone under a diagram: a vertex with one arrow from each object, commuting with the arrows of the diagram.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.colimit",
+        "cat.cofinal.cocone"
+      ]
+    },
+    {
+      "id": "S.d84",
+      "kind": "definition",
+      "pdf": [
+        190,
+        190
+      ],
+      "about": "A colimit is a cocone through which every cocone under the diagram factors by a unique arrow out of its vertex.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.colimit",
+        "cat.cofinal.colimit"
+      ],
+      "print": {
+        "where": "claim",
+        "fault": "misprint",
+        "note": "The text says that the colimit factors uniquely through any cocone. By the usage of Definition 79 it is the other cocones that factor through the colimit. The displayed equation $u\\circ\\lambda_j=c_j$ is right.",
+        "corrected": [
+          "cat.limits.colimit"
+        ]
+      },
+      "record": "S.p190-193.cocone"
+    },
+    {
+      "id": "S.n20.6.cocone-category",
+      "kind": "argument",
+      "pdf": [
+        191,
+        191
+      ],
+      "about": "Cocones under $D$ form a category, and a colimit is an initial object of it.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.dual",
+        "x.cat.limits.cocones"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.limits.dual.proof-by-duality",
+          "x.cat.limits.cocones.solution"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.limits.cocones"
+        ]
+      },
+      "note": "Clause 2. The proof is by duality, and the solution of the problem is direct."
+    },
+    {
+      "id": "S.n20.6.1-initial",
+      "kind": "example",
+      "pdf": [
+        191,
+        191
+      ],
+      "about": "A colimit under the empty diagram is an initial object.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.familiar-dual",
+        "cat.cancel.initial"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.limits.familiar-dual.proof-by-duality"
+        ]
+      }
+    },
+    {
+      "id": "S.n20.6.2-coproduct",
+      "kind": "example",
+      "pdf": [
+        191,
+        191
+      ],
+      "about": "A colimit under two objects without arrows is a coproduct.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.familiar-dual",
+        "cat.biproduct.coproduct"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.limits.familiar-dual.proof-by-duality"
+        ]
+      }
+    },
+    {
+      "id": "S.n20.6.3-coequalizer",
+      "kind": "example",
+      "pdf": [
+        191,
+        191
+      ],
+      "about": "A colimit under a parallel pair gives a co-equalizer.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.familiar-dual",
+        "cat.coequalisers.coequaliser"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.limits.familiar-dual.proof-by-duality"
+        ]
+      }
+    },
+    {
+      "id": "S.n20.6.common-ground",
+      "kind": "remark",
+      "pdf": [
+        191,
+        191
+      ],
+      "about": "Exponentials are neither limits nor colimits, but all three are terminal or initial objects of derived categories.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.common-ground",
+        "cat.transpose.factors-once",
+        "cat.transpose.factors-once.witness"
+      ],
+      "print": {
+        "where": "claim",
+        "fault": "false",
+        "note": "The factorisation of $f$ through $ev$ is unique only among arrows of the form $h\\times1_B$. Other arrows $A\\times B\\to C^B\\times B$ may also give $f$. The transpose is also written with a hat here instead of the tilde used before.",
+        "corrected": [
+          "cat.transpose.factors-once.witness",
+          "cat.limits.common-ground"
+        ]
+      }
+    }
+  ]
+}

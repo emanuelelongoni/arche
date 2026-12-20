@@ -1,0 +1,37 @@
+id: cat.pairing.two-arguments
+kind: statement
+cluster: cat-pairing
+status: draft
+body: |-
+  **Theorem (two arguments in one).** Let $(O, \mathrm{pr}, \pi_1, \pi_2)$ be a pairing scheme for the sets $X$ and $Y$ ([[cat.pairing.scheme]]). Let $c$ be a function of two arguments $x \in X$ and $y \in Y$, with values in a set $Z$. Then there is exactly one function $\bar c \colon O \to Z$ of one argument with
+  $$\bar c(\mathrm{pr}(x, y)) = c(x, y) \qquad \text{for all } x \in X,\ y \in Y .$$
+  It is $\bar c(o) = c(\pi_1(o), \pi_2(o))$.
+
+  *Example.* Addition of natural numbers takes two arguments. With the codes $2^m 3^n$ it becomes the function that sends $2^m 3^n$ to $m + n$, so $72 = 2^3 3^2$ goes to $5$.
+
+  *Why category theory needs this.* An arrow $f \colon A \to B$ has exactly one source. So when arrows are functions, they have one argument. A function of two arguments is not an arrow. It has to be replaced by an arrow whose source is one object that stands for the pairs.
+
+  *Why pairing cannot be used to define products of objects.* A scheme contains the function $\mathrm{pr}$, which has two arguments. We cannot name it in a definition about arrows. We cannot turn it into an arrow $X \times Y \to O$ either, because $X \times Y$ is what the definition is meant to supply. The way out has two steps. The projections $\pi_1$ and $\pi_2$ have one argument each, and by [[cat.pairing.scheme-test]] they alone decide whether there is a scheme: for every $x$ and $y$ there must be exactly one $o$ with $\pi_1(o) = x$ and $\pi_2(o) = y$. Then the elements $x$ and $y$ are replaced by two arrows $S \to X$ and $S \to Y$ with one common source, and $o$ by an arrow $S \to O$. The result is the definition of a product in any category ([[cat.products.binary]]).
+source:
+  path: library/evidence/smith-cautions.md
+references:
+- cat.pairing.scheme
+- cat.pairing.scheme-test
+- cat.products.binary
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+requires:
+- atom: cat.pairing.scheme
+  capability: read
+  reason: "The theorem starts from a pairing scheme."
+- atom: cat.pairing.scheme-test
+  capability: apply
+  reason: "The projections alone decide whether there is a scheme."
+- atom: cat.products.binary
+  capability: read
+  reason: "The last remark leads to this definition."
+relations:
+- relation: illuminates
+  target: cat.internal.pair
+  reason: "There an operation with two arguments is given one ordered pair. Here any scheme will do, and the reason is stated."

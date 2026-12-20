@@ -1,0 +1,55 @@
+id: cat.closed.strict.proof
+kind: proof
+cluster: cat-closed
+status: draft
+body: |-
+  *Idea.* An arrow $f \colon A \to 0$ lets us put $A$ next to $0$, by the pair $\langle 1_A, f \rangle \colon A \to A \times 0$. The object $A \times 0$ is initial, so there is nothing to choose for arrows out of it.
+
+  *Step 1: $A$ is a copy of $A \times 0$.* Let $f \colon A \to 0$. Let $p_1$ be the first projection of $A \times 0$ and $t = \langle 1_A, f \rangle$. Then $p_1 \circ t = 1_A$. The other composite $t \circ p_1$ is an arrow $A \times 0 \to A \times 0$. By [[cat.closed.initial]] the object $A \times 0$ is initial, so it has only one arrow to itself, the identity. Hence $t \circ p_1 = 1$. This is the decisive step. So $t$ is an isomorphism.
+
+  *Step 2: $f$ is an isomorphism.* By step 1 the object $A$ is a copy of an initial object. So $A$ is initial ([[cat.terminal.closed-under-iso]]). Now $A$ and $0$ are both initial. There is an isomorphism $A \to 0$ ([[cat.quotients.initial-iso]]). But $f$ is the only arrow $A \to 0$, because $A$ is initial. So $f$ is this isomorphism. This proves clause 1.
+
+  *Step 3: arrows out of $0$.* Let $m \colon 0 \to A$, and let $g, h \colon X \to 0$ with $m \circ g = m \circ h$. By step 2, with $X$ in place of $A$, the arrow $g$ is an isomorphism and $X$ is initial. So there is only one arrow $X \to 0$, and $g = h$. This proves clause 2. $\blacksquare$
+
+  *The equation $m \circ g = m \circ h$ was not used.* Any two arrows $X \to 0$ are equal. If there are none, there is nothing to prove.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.closed.initial
+- cat.quotients.initial-iso
+- cat.terminal.closed-under-iso
+proves: cat.closed.strict
+annotations:
+  provenance:
+  - 'Written by Archē for #508.'
+requires:
+- atom: cat.closed.initial
+  capability: apply
+  reason: The product A × 0 is initial.
+- atom: cat.products.binary
+  capability: apply
+  reason: Form the pairing ⟨1, f⟩ and use its first component.
+- atom: cat.terminal.closed-under-iso
+  capability: apply
+  reason: A copy of an initial object is initial.
+- atom: cat.quotients.initial-iso
+  capability: apply
+  reason: Two initial objects are isomorphic.
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Check the definition of monic.
+steps:
+- id: copy
+  output: A is a copy of A × 0.
+- id: iso
+  output: So A is initial and f is an isomorphism.
+  after:
+  - copy
+- id: monic
+  output: There is at most one arrow from X to 0.
+  after:
+  - iso
+lean:
+  path: lean/Arche/Lessons/Category/InitialInClosed.lean
+  declaration: Arche.Lessons.Category.InitialInClosed.strict
+  scope: "Both clauses in any Cartesian closed category, by the pair ⟨1, f⟩ and the initial object A × 0. The failures for groups of any universe and for rings, with the pairs of integers of even difference, are strictFails. There the rings are those of the lowest universe, the one that contains the integers."

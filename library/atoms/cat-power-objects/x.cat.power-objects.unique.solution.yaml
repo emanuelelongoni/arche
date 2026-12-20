@@ -1,0 +1,46 @@
+id: x.cat.power-objects.unique.solution
+kind: solution
+cluster: cat-power-objects
+status: draft
+body: |-
+  *(a)* Both $\varepsilon$ and $\varepsilon'$ are monic arrows into a product with $Y$. So each power object provides an arrow for the other one: $j \colon PY \to P'Y$ such that $\varepsilon$ is a pullback of $\varepsilon'$ along $j \times 1_Y$, and $k \colon P'Y \to PY$ such that $\varepsilon'$ is a pullback of $\varepsilon$ along $k \times 1_Y$. Paste the two squares. Then $\varepsilon$ is a pullback of $\varepsilon$ along $(k \circ j) \times 1_Y$. It is one along $1_{PY} \times 1_Y$ too. The definition of a power object allows only one such arrow $PY \to PY$, so $k \circ j = 1_{PY}$. In the same way $j \circ k = 1_{P'Y}$. The full argument is the proof of [[cat.power-objects.unique]].
+
+  *(b)* By the square test for sets ([[cat.cues.square]]), $\varepsilon$ is a pullback of $\varepsilon'$ along $j \times 1_Y$ exactly when, for all $U \subseteq Y$ and $y \in Y$,
+  $$(U, y) \in {\ni_Y} \iff (j(U), y) \in {\ni'_Y} , \qquad \text{that is,} \qquad y \in U \iff j(U)(y) = \mathsf{yes} .$$
+  So $j(U)$ is the characteristic function of $U$:
+
+  | $U$ | $j(U)(1)$ | $j(U)(2)$ |
+  |---|---|---|
+  | $\varnothing$ | $\mathsf{no}$ | $\mathsf{no}$ |
+  | $\lbrace 1 \rbrace$ | $\mathsf{yes}$ | $\mathsf{no}$ |
+  | $\lbrace 2 \rbrace$ | $\mathsf{no}$ | $\mathsf{yes}$ |
+  | $\lbrace 1, 2 \rbrace$ | $\mathsf{yes}$ | $\mathsf{yes}$ |
+
+  The function $j'$ is a bijection as well. But $\varepsilon$ is not a pullback of $\varepsilon'$ along $j' \times 1_Y$: for $U = \lbrace 1 \rbrace$ and $y = 1$ we have $y \in U$ and $j'(U)(y) = \mathsf{no}$. So $j'$ is an isomorphism between the two sets that does not respect the membership relations. Part (a) singles out one isomorphism by its square, and $j'$ does not have this square. $\blacksquare$
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.cues.square
+- cat.power-objects.unique
+solves: x.cat.power-objects.unique
+annotations:
+  provenance:
+  - 'Written by Archē for #524.'
+requires:
+- atom: cat.power-objects.unique
+  capability: apply
+  reason: It is the statement of part (a).
+- atom: cat.cues.square
+  capability: apply
+  reason: Test a pullback of sets on members.
+lean:
+  path: lean/Arche/Lessons/Category/PowerObjects.lean
+  declaration: Arche.Lessons.Category.PowerObjects.solution
+  scope: "Part (a) in every category. Part (b) for the set of the two Boolean values, with 1 as false and 2 as true: the function j has the square, its four values, and j' is bijective and does not have the square, with the subset of 1 as the place of failure."
+steps:
+- id: general
+  output: Each power object classifies the membership relation of the other.
+- id: sets
+  output: In sets the isomorphism sends a subset to its characteristic function.
+  after:
+  - general

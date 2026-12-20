@@ -1,0 +1,28 @@
+id: cat.examples.metric-spaces
+kind: statement
+cluster: cat-examples
+status: draft
+body: |-
+  **Theorem (the category of metric spaces).** Let $(X, d)$ and $(Y, d')$ be metric spaces. A function $f \colon X \to Y$ is *non-expansive* if it does not increase distances:
+  $$d'(f(x), f(y)) \le d(x, y) \qquad \text{for all } x, y \in X .$$
+
+  1. The identity function of a metric space is non-expansive.
+  2. If $f$ from $(X, d)$ to $(Y, d')$ and $g$ from $(Y, d')$ to $(Z, d'')$ are non-expansive, then so is $g \circ f$.
+  3. So metric spaces and non-expansive maps form a concrete category, called $\mathsf{Met}$.
+
+  *Example.* On the real line with $d(x, y) = |x - y|$, the map $x \mapsto x/2$ is non-expansive. The map $x \mapsto 2x$ is not, since it doubles every distance.
+
+  *Small cases.* The empty set with its only metric is an object. Every function into a space with one point is non-expansive.
+source:
+  path: library/evidence/smith-examples.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #486.'
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: It defines metrics.
+- atom: cat.examples.concrete
+  capability: read
+  reason: Part 3 states its two conditions.

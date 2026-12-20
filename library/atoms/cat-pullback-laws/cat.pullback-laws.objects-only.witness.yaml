@@ -1,0 +1,54 @@
+id: cat.pullback-laws.objects-only.witness
+kind: witness
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  Work in the category of sets. Let $X = Y = \lbrace \ast \rbrace$ and $Z = \lbrace 0, 1 \rbrace$. A function $\lbrace \ast \rbrace \to Z$ picks an element of $Z$.
+
+  *Step 1: the same element twice.* Let $f(\ast) = g(\ast) = 0$. The set of matching pairs is $\lbrace (\ast, \ast) \rbrace$. By [[cat.pullback.book]] it is the vertex of a pullback. It has one element.
+
+  *Step 2: two different elements.* Let $f(\ast) = 0$ and $g'(\ast) = 1$. No pair matches, so $\varnothing$ is the vertex of a pullback of $f$ and $g'$.
+
+  *Step 3: compare.* A set with one element is not in bijection with $\varnothing$. By [[cat.pullback-laws.unique]] all pullbacks of one corner have isomorphic vertices. So no pullback of the second corner has a vertex isomorphic to that of a pullback of the first. The objects are the same in both corners, so the claim fails.
+
+  *Step 4: no product.* A product of $X$ and $Y$ has to receive an arrow from $\lbrace \ast \rbrace$, because there are functions $\lbrace \ast \rbrace \to X$ and $\lbrace \ast \rbrace \to Y$. The set $\varnothing$ receives none. So the pullback in step 2 is not a product of $X$ and $Y$. $\blacksquare$
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.pullback-laws.unique
+- cat.pullback.book
+refutes: cat.pullback-laws.objects-only
+annotations:
+  provenance:
+  - 'Written by Archē for #511.'
+requires:
+- atom: cat.pullback.book
+  capability: apply
+  reason: The matching pairs form a pullback of sets.
+- atom: cat.pullback-laws.unique
+  capability: apply
+  reason: All pullbacks of one corner have isomorphic vertices.
+- atom: cat.products.binary
+  capability: apply
+  reason: A product receives an arrow for every pair of arrows.
+steps:
+- id: same
+  output: Over equal elements the vertex has one element.
+- id: different
+  output: Over different elements the vertex is empty.
+- id: compare
+  output: The two vertices are not isomorphic.
+  after:
+  - same
+  - different
+- id: product
+  output: The empty vertex is not a product of X and Y.
+  after:
+  - different
+lean:
+  path: lean/Arche/Lessons/Category/PullbackLaws.lean
+  declaration: Arche.Lessons.Category.PullbackLaws.objectsOnlyWitness
+  scope: >-
+    Steps 1 to 4 in the category of sets, with false and true for 0 and 1. Step 3 holds for any
+    pullbacks of the two corners, by the certificate of cat.pullback-laws.unique, and the claim is
+    refuted for the category of sets in the lowest universe.

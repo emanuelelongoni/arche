@@ -1,6 +1,8 @@
 # Is zero a zero divisor?
 
-M037 · [#200](https://github.com/emanuelelongoni/arche/issues/200) · [Study the sentence](../study/zero-divisors.html) · [Try the matrices](../study/zero-divisors.html?practice=matrix) · [Draft catalogue](../clusters/zero-divisors.json)
+The HTML reading described in this note has been retired. It remains in git history.
+
+M037 · [#200](https://github.com/emanuelelongoni/arche/issues/200) · Study the sentence · Try the matrices · [Draft catalogue](../clusters/zero-divisors.json)
 
 **Solutions follow.** The two questions are original. Neither consumes a numbered exercise.
 
@@ -19,8 +21,7 @@ Read the solution, save and try the matrix exercise. Compare saved encounters.
 A visit to one question may suggest the method in the other. The comparison
 cannot establish independence. Try a direct matrix visit too.
 
-[Shared study controls](../study/README.md) keep explicit saves in the browser,
-unencrypted. Use a private profile. Saving and history need scripts and
+Use a private profile. Saving and history need scripts and
 available storage. Browser policies for local files vary. With scripts off,
 both intact tasks, solutions, notes and return links remain on the page,
 and browser Find can open an answer. Links to the evidence open a separate
@@ -72,9 +73,6 @@ finite search or empirical evidence of teaching efficacy is claimed.
 
 ## Replay
 
-From the repository root with the [browser setup](../study/README.md)
-and the pinned Lake project, run
-
 ```sh
 python3 tools/source.py ring.divisors.ring
 python3 tools/source.py A.p142-145.subtract
@@ -82,7 +80,6 @@ python3 tools/source.py ring.divisors.silent.witness
 python3 tools/work.py coverage --edition R --passage R.p021-024 --unit R.p021-024 --part R.p021-024.divisors/matrix
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests/test_zero_divisors.py
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/zero-divisors.test.cjs
 cd lean
 lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda
 lake env lean ../tests/zero_divisors.lean
@@ -100,13 +97,8 @@ See the proof map above for the witnesses, hints, detour and solutions
 outside the proof count. No dependency pins changed.
 
 The catalogue reported 29 drafts in this cluster, including six proofs
-with six live statement targets. The graph and anchor checks passed.
-The Python suite passed 189 tests. The
-[browser checks](../../tests/zero-divisors.test.cjs) cover five local file
-visits at 320 pixels, including a script-free visit, and a public origin
-served from these files in the browser test. The latter follows real
-links to both books’ occurrence maps, the Lean file and Roman 1.6.
-There is no deployment step. All four new source maps also matched
+with six live statement targets. The graph and anchor checks passed. The Python suite passed 189 tests. The latter follows real
+links to both books’ occurrence maps, the Lean file and Roman 1.6. There is no deployment step. All four new source maps also matched
 their supplied editions using the private lookup.
 
 ## First rings that are not fields

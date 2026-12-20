@@ -1,0 +1,49 @@
+id: cat.pairing.scheme-laws.proof
+kind: proof
+cluster: cat-pairing
+status: draft
+body: |-
+  *Idea.* Rule (I) reads a code, and rule (II) shows that every member of $O$ is a code. Each clause needs one or both.
+
+  *Clause 1.* Let $\mathrm{pr}(x, y) = \mathrm{pr}(x', y')$. Apply $\pi_1$ to both sides. By (I), $x = x'$. Applying $\pi_2$ gives $y = y'$. The converse is clear.
+
+  *Clause 2.* By (II), $o$ is the value of $\mathrm{pr}$ at $\pi_1(o)$ and $\pi_2(o)$. For $\pi_1$, let $x \in X$. Take some $y \in Y$. This is where $Y$ must not be empty. By (I), $x = \pi_1(\mathrm{pr}(x, y))$. For $\pi_2$ exchange the roles of $X$ and $Y$.
+
+  *Clause 3.* Let $o \in O$. By clause 2, $o = \mathrm{pr}(x, y)$ for some $x$ and $y$. Rule (I) in the first scheme gives $\pi_1(o) = x$, and in the second $\pi_1'(o) = x$. So $\pi_1'(o) = \pi_1(o)$, and the second projections agree in the same way.
+
+  *Clause 4.* Let $x \in X$ and $y \in Y$, and put $o = \mathrm{pr}(x, y)$. By (I) in the first scheme $\pi_1(o) = x$ and $\pi_2(o) = y$. By (II) in the second scheme
+  $$\mathrm{pr}'(x, y) = \mathrm{pr}'(\pi_1(o), \pi_2(o)) = o = \mathrm{pr}(x, y) .$$
+
+  *Clause 5.* Every member of $O$ is $c(x, y)$ for some $x$ and $y$, and by hypothesis for only one $x$ and only one $y$. So $\pi_1(c(x, y)) = x$ and $\pi_2(c(x, y)) = y$ define two functions on $O$. This is rule (I). For $o = c(x, y)$ we get $c(\pi_1(o), \pi_2(o)) = c(x, y) = o$, which is rule (II). By clause 3 no other projections are possible. $\blacksquare$
+
+  *Where the empty case enters.* If $Y$ is empty, $X \ne \varnothing$ and $O$ is empty, then $\pi_1$ has no values. So the condition in clause 2 is needed there, and only there.
+source:
+  path: library/evidence/smith-products.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #488.'
+requires:
+- atom: cat.pairing.scheme
+  capability: apply
+  reason: "Each step is one use of rule (I) or rule (II)."
+proves: cat.pairing.scheme-laws
+steps:
+- id: injective
+  output: "Applying the projections to equal codes gives equal entries."
+- id: onto
+  output: "Rule (II) exhibits each code, and rule (I) exhibits each entry once the other factor has a member."
+- id: projections
+  output: "Two schemes with one pairing function read each code alike."
+  after:
+  - onto
+- id: pairing
+  output: "Two schemes with the same projections give each pair the same code."
+- id: faithful
+  output: "An injective coding can be read in one way on its set of values."
+  after:
+  - projections
+lean:
+  path: lean/Arche/Lessons/Category/PairingSchemes.lean
+  declaration: Arche.Lessons.Category.PairingSchemes.schemeLaws
+  scope: "All five clauses, with the empty case of clause 2, for sets in any universes. In clause 5 the codes are the subtype of values."

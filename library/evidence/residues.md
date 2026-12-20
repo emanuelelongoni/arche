@@ -1,7 +1,9 @@
 # Can the last reading be right?
 
-Try [the slip](../study/residues.html) before reading the calculations here.
-The [direct entry](../study/residues.html#challenge) starts with the whole
+The HTML reading described in this note has been retired. It remains in git history.
+
+Try the slip before reading the calculations here.
+The direct entry starts with the whole
 task available before help. No coins, previous attempts or group theory
 are required for that route. Compare your own answer in the same tab.
 Notes are temporary. Closed help stays out of browser Find while scripts
@@ -62,8 +64,8 @@ introduces its own base field, closure and field symbols in another tab.
 ## Pass the question on
 
 For [#258](https://github.com/emanuelelongoni/arche/issues/258) start at
-[every size](../study/residues.html#all) and
-[Roman’s directed union](../study/finite-towers.html#attempt).
+every size and
+Roman’s directed union.
 Use `M075/M075.q03/restriction/frobenius` to decide exactly when
 two powers of Frobenius give the same action on a finite subfield. Prove
 the compatibility law on an inclusion before constructing the two inverse
@@ -83,9 +85,6 @@ fixed fields and subgroup correspondence remain with M075.
 
 ## Replay
 
-From the repository root with the [browser setup](../study/README.md)
-and pinned toolchain available, run
-
 ```sh
 python3 tools/source.py A.xVIII.1.19
 python3 tools/source.py ring.residues.digits.proof
@@ -94,7 +93,6 @@ python3 tools/validate_atoms.py --report
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 -m pytest -q tests
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/residues.test.cjs
 mkdir -p build/dot_sage
 DOT_SAGE="$PWD/build/dot_sage" timeout 60 sage -python library/evidence/replays/ring.residues.sage.py
 cd lean

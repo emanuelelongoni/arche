@@ -1,0 +1,51 @@
+id: cat.slices.arrow-laws.proof
+kind: proof
+cluster: cat-slices
+status: draft
+body: |-
+  *Idea.* Draw $f$, $g$ and $h$ downwards, side by side. The two squares then have the side $g$ in common. Pasting them along $g$ gives the outer rectangle.
+
+  *Step 1: identities.* We have $1_Y \circ f = f = f \circ 1_X$.
+
+  *Step 2: pasting.* Let $k \circ f = g \circ j$ and $k' \circ g = h \circ j'$. Then
+  $$(k' \circ k) \circ f = k' \circ (k \circ f) = k' \circ (g \circ j) = (k' \circ g) \circ j = (h \circ j') \circ j = h \circ (j' \circ j) .$$
+  The second equality uses the first square and the fourth uses the second square. The others are the associative law. This is the decisive step, and it is part 2 of [[cat.diagrams.pasting]].
+
+  *Step 3: the laws.* The ends of the squares on both sides of each law agree. The other two entries are composed separately, $j$ with $j'$ and $k$ with $k'$. So each law for squares is the same law of $C$, used twice. For example
+  $$(1_W \circ j,\ 1_Z \circ k) = (j, k) \qquad \text{for } g \colon W \to Z .$$
+  $\blacksquare$
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.diagrams.pasting
+proves: cat.slices.arrow-laws
+annotations:
+  provenance:
+  - 'Written by Archē for #485.'
+requires:
+- atom: cat.slices.arrow-category
+  capability: apply
+  reason: Check its identities and composites.
+- atom: cat.diagrams.pasting
+  capability: apply
+  reason: Part 2 pastes two squares along a common side.
+- atom: cat.products.arrows
+  capability: apply
+  reason: The laws of C are used in each of the two entries.
+steps:
+- id: identity
+  output: The two identity arrows make a commuting square.
+- id: paste
+  output: Two squares with a common side have a commuting outer rectangle.
+- id: laws
+  output: Each law holds in both entries.
+  after:
+  - identity
+  - paste
+lean:
+  path: lean/Arche/Lessons/Category/SliceCategories.lean
+  declaration: Arche.Lessons.Category.SliceCategories.arrow_laws
+  scope: >-
+    The whole statement, for any category with objects and arrows in independent universes. Ar and Sq are
+    the objects and squares of the arrow category. The type of a square records f and g. Step 1 is Sq.one,
+    step 2 is paste with the five written equalities, step 3 is arrows.

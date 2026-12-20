@@ -1,7 +1,9 @@
 # Can you finish the list?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M041 · [#204](https://github.com/emanuelelongoni/arche/issues/204) ·
-[Try the game](../study/ideal-chains.html#list) ·
+Try the game ·
 [Draft blueprint](../clusters/ideal-chains.json)
 
 ## Three ways in
@@ -12,16 +14,16 @@ M041 · [#204](https://github.com/emanuelelongoni/arche/issues/204) ·
   spans. The second asks where to look for one list that controls the
   entire sequence. Test an empty list in the converse. Only the first
   direction uses the permission to fix infinitely many replies.
-* **[The count](../study/ideal-chains.html#length).** Use integer
+* **The count.** Use integer
   divisibility. Compare two members in a family, then seek maximality
   in an arbitrary family and finally try to control length. The two
   hints move from membership and the range to a choice of successor
   and a family of powers. Principality and the generation criterion
   can be quoted here. In the bound question the ring stays fixed.
-* **[7.3](../study/ideal-chains.html#variables).** Use formal
+* **7.3.** Use formal
   polynomials over a field. The first hint asks for two selections,
   the second for a substitution. Only then take the optional detour
-  to [ring maps](../study/forced-maps.html#classes). Bring back the
+  to ring maps. Bring back the
   kernel, close the tab and try the same map on an infinite set.
   The return asks for more than both failures. Could different
   generators save the ascending union? A direct reader gets the
@@ -116,8 +118,7 @@ Lean. No separate finite replay is claimed.
 
 ## Reproduce
 
-From the repository root with [browser dependencies](../study/README.md)
-and the pinned Lake environment. Add `--copy "$PDF"` locally to a source
+Add `--copy "$PDF"` locally to a source
 lookup for the edition check.
 
 ```sh
@@ -132,7 +133,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests/test_ideal_chains.py
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/ideal-chains.test.cjs
 cd lean
 export LEAN_NUM_THREADS=2
 lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda

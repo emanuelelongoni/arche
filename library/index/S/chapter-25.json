@@ -1,0 +1,190 @@
+{
+  "edition": "S",
+  "chapter": "25",
+  "expected": {
+    "results": [
+      "120",
+      "121",
+      "122"
+    ],
+    "examples": [],
+    "definitions": [
+      "99"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.n25.1.powerset",
+      "kind": "argument",
+      "pdf": [
+        237,
+        238
+      ],
+      "about": "Maps $X\\to PY$ match subsets of $X\\times Y$, and the subset is the inverse image of the converse membership relation.",
+      "status": "exact",
+      "atoms": [
+        "cat.cues.power",
+        "cat.cues.dictionary",
+        "cat.cues.entry"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.cues.power.proof",
+          "cat.cues.dictionary.proof"
+        ]
+      },
+      "record": "S.p236-239.power"
+    },
+    {
+      "id": "S.d99",
+      "kind": "definition",
+      "pdf": [
+        238,
+        238
+      ],
+      "about": "A power object of $Y$ is a monic into $PY\\times Y$ from which each monic into $X\\times Y$ is pulled back by exactly one arrow $X\\to PY$.",
+      "status": "exact",
+      "atoms": [
+        "cat.power-objects.power-object",
+        "cat.cues.power",
+        "cat.cues.entry"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      },
+      "note": "The book speaks of a given category and does not say that products are needed. The atom asks for the products with Y."
+    },
+    {
+      "id": "S.n25.2.points",
+      "kind": "argument",
+      "pdf": [
+        238,
+        239
+      ],
+      "about": "Point elements of $PY$ correspond to subobjects of $Y$ up to equivalence.",
+      "status": "exact",
+      "atoms": [
+        "cat.power-objects.matching"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.power-objects.matching.proof"
+        ]
+      },
+      "note": "Clause 4."
+    },
+    {
+      "id": "S.t120",
+      "kind": "result",
+      "pdf": [
+        239,
+        239
+      ],
+      "about": "Two power objects of the same object are isomorphic.",
+      "status": "exact",
+      "atoms": [
+        "cat.power-objects.unique"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.power-objects.unique.proof"
+        ],
+        "note": "The book sets it as an exercise on the model of Theorem 116, and so we prove it."
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.power-objects.unique",
+          "x.cat.power-objects.unique.solution"
+        ]
+      }
+    },
+    {
+      "id": "S.t121",
+      "kind": "result",
+      "pdf": [
+        239,
+        241
+      ],
+      "about": "In a properly Cartesian closed category with a subobject classifier, $\\Omega^Y$ is a power object of $Y$.",
+      "status": "exact",
+      "atoms": [
+        "cat.power-objects.from-classifier"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.power-objects.from-classifier.proof"
+        ],
+        "note": "The book shows that the transpose gives a pullback. That no other arrow does is claimed and not argued. Step 2, from left to right, supplies this."
+      },
+      "note": "Clause 2. Clause 1 names the product, exponential and pullback that are needed."
+    },
+    {
+      "id": "S.t122.1",
+      "kind": "result",
+      "pdf": [
+        239,
+        241
+      ],
+      "about": "Finite limits and power objects give a subobject classifier.",
+      "status": "exact",
+      "atoms": [
+        "cat.power-objects.give-classifier"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.power-objects.give-classifier.proof"
+        ],
+        "note": "The book gives a sketch. The removal of the factor 1 is written out."
+      },
+      "note": "Only a terminal object and a power object of it are assumed. With finite limits it is a classifier in the book's sense too."
+    },
+    {
+      "id": "S.t122.2",
+      "kind": "result",
+      "pdf": [
+        239,
+        239
+      ],
+      "about": "Finite limits and power objects give all exponentials.",
+      "status": "exact",
+      "atoms": [
+        "cat.power-objects.give-exponentials",
+        "cat.power-objects.singleton"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.power-objects.give-exponentials.proof",
+          "cat.power-objects.singleton.proof"
+        ]
+      },
+      "note": "Clause 1."
+    },
+    {
+      "id": "S.n25.0.two-valued",
+      "kind": "argument",
+      "pdf": [
+        237,
+        237
+      ],
+      "about": "Subsets of $Y$ correspond one-to-one to functions from $Y$ to a two-element set, so the power set is in effect an exponential.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-symmetric-difference",
+        "cat.exponentials.set"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    }
+  ]
+}

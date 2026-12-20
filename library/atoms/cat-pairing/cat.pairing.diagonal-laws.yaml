@@ -1,0 +1,24 @@
+id: cat.pairing.diagonal-laws
+kind: statement
+cluster: cat-pairing
+status: draft
+body: |-
+  In any category let a product $X \times X$ be given, with diagonal $\delta_X$.
+
+  1. For every arrow $f : S \to X$, $\delta_X \circ f = \langle f, f \rangle$.
+  2. Let $f : X \to Y$ and $g : X \to Z$ have the common source $X$, and let a product $Y \times Z$ be given. Then $(f \times g) \circ \delta_X = \langle f, g \rangle$.
+
+  The first law says that copying the output of $f$ is the same as answering twice with $f$. The second says that a pairing is a copy followed by a componentwise arrow. The targets $Y$ and $Z$ may be equal or different.
+source:
+  path: library/evidence/smith-products.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #494.'
+requires:
+- atom: cat.pairing.diagonal
+  capability: read
+  reason: "Both laws are about the arrow that copies."
+- atom: cat.pairing.times
+  capability: read
+  reason: "The second law joins X × X to Y × Z."

@@ -1,0 +1,28 @@
+id: cat.complete.free-coordinate
+kind: refuted-claim
+cluster: cat-complete
+status: draft
+body: |-
+  **False: "let $P$ be a product of $X$, $Y$ and $Z$, and let $\varepsilon \colon E \to P$ be an equaliser of the two arrows $P \to X \to Z$ and $P \to Y \to Z$ given by $f$ and $g$. Then $E$, with its arrows to $X$ and $Y$, is a pullback of $f$ and $g$."**
+
+  *Why it is tempting.* With the product $X \times Y$ in place of $P$ this is true, and it is the usual construction ([[cat.pullback.square]]). It looks harmless to let $Z$ come along.
+
+  *What goes wrong.* The equaliser puts a condition on the coordinates in $X$ and $Y$, and none on the coordinate in $Z$. So an arrow into $E$ is not determined by its composites to $X$ and $Y$. A second condition is needed, that the coordinate in $Z$ is the common value. [[cat.complete.corner-of-three]] includes it.
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.complete.corner-of-three
+- cat.pullback.square
+annotations:
+  provenance:
+  - 'Written by Archē for #514.'
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: The claim is about a pullback.
+- atom: cat.families.product
+  capability: read
+  reason: It uses a product of three objects.
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: It uses an equaliser.

@@ -1,0 +1,57 @@
+id: x.cat.limits.cocones.solution
+kind: solution
+cluster: cat-limits
+status: draft
+body: |-
+  (a) An arrow from $(V, c_j)$ to $(W, d_j)$ is an arrow $u \colon V \to W$ of $C$ with $u \circ c_j = d_j$ for every index $j$, recorded together with the two cocones. Identities and composites are those of $C$. They are allowed: $1_V \circ c_j = c_j$, and if also $v \circ d_j = e_j$ for every $j$, then
+  $$(v \circ u) \circ c_j = v \circ d_j = e_j .$$
+  The identity laws and associativity hold because they hold in $C$.
+
+  (b) The cocone $(L, \lambda_j)$ is initial if for every cocone $(V, c_j)$ there is exactly one arrow from $(L, \lambda_j)$ to it. Such an arrow is an arrow $u \colon L \to V$ of $C$ with $u \circ \lambda_j = c_j$ for every $j$. So this is the definition of a colimit.
+
+  (c) Let $(L, \lambda_j)$ and $(L', \lambda'_j)$ be colimits. By (b) both are initial. By [[cat.quotients.initial-iso]] there is exactly one isomorphism $v$ from the first to the second in the category of cocones.
+
+  It remains to return to $C$. An inverse of $v$ in the category of cocones is an inverse of $v$ in $C$, because identities and composites are those of $C$. So $v \colon L \to L'$ is an isomorphism of $C$ with $v \circ \lambda_j = \lambda'_j$. It is the only one, since by (b) it is even the only arrow with these equations. $\blacksquare$
+
+  These are clauses 2 and 3 of [[cat.limits.dual]], where they are derived from the results on limits.
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.limits.dual
+- cat.quotients.initial-iso
+solves: x.cat.limits.cocones
+annotations:
+  provenance:
+  - 'Written by Archē for #499.'
+requires:
+- atom: cat.limits.colimit
+  capability: apply
+  reason: Compare with the definition of an initial object.
+- atom: cat.quotients.initial-iso
+  capability: apply
+  reason: Two initial objects are isomorphic in exactly one way.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Use the laws of C.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Read the equations of an inverse in C.
+steps:
+- id: category
+  output: Maps of cocones compose as in C.
+- id: initial
+  output: Initial cocone and colimit are the same condition.
+  after:
+  - category
+- id: unique
+  output: Uniqueness of initial objects is carried back to C.
+  after:
+  - initial
+lean:
+  path: lean/Arche/Lessons/Category/LimitCones.lean
+  declaration: Arche.Lessons.Category.LimitCones.cocones
+  scope: >-
+    Parts (a) to (c), proved directly and not by duality. For a diagram of any shape, the empty one
+    included, with indices, edges, objects and arrows in independent universes. The category is
+    coconeCategory. Part (c) uses the certified uniqueness of initial objects, and shows that the
+    isomorphism is one in C and is the only arrow that commutes with the legs.

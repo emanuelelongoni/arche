@@ -1,0 +1,33 @@
+id: x.cat.equaliser-examples.three-categories
+kind: problem
+cluster: cat-equaliser-examples
+status: draft
+body: |-
+  (a) An object of $\mathsf{M}_2$ is a set with an idempotent function, and an arrow is a function that commutes with the idempotents. Show that $\mathsf{M}_2$ has all equalisers.
+
+  (b) Show that the arrow category $\mathsf{Set}^{\to}$ has all equalisers. Two arrows from $f \colon X \to Y$ to $g \colon W \to Z$ are given, $(j, k)$ and $(j', k')$, with $k \circ f = g \circ j$ and $k' \circ f = g \circ j'$. Say what the sets and the function in the equaliser are.
+
+  (c) Let $X$ be a set. Show that the slice $\mathsf{Set}/X$ has all equalisers.
+source:
+  path: library/evidence/smith-standard.md
+references: []
+task:
+  level: 2
+  marking: judged
+  form: prove
+annotations:
+  provenance:
+  - 'Written by Archē for #503.'
+requires:
+- atom: cat.equalisers.all
+  capability: read
+  reason: "All three parts ask for this property."
+- atom: cat.graphs.idempotent-set
+  capability: read
+  reason: "It defines the category in part (a)."
+- atom: cat.slices.arrow-category
+  capability: read
+  reason: "It defines the category in part (b)."
+- atom: cat.square.slice
+  capability: read
+  reason: "It defines the category in part (c)."

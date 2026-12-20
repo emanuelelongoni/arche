@@ -1,0 +1,41 @@
+id: cat.closed.null-object
+kind: statement
+cluster: cat-closed
+status: draft
+body: |-
+  **Theorem (a null object forbids most exponentials).** Let $C$ be a category with binary products and a null object $0$ ([[cat.terminal.null]]).
+
+  1. Let $B$ and $K$ be objects. If $K$ has an exponential by $B$, there is exactly one arrow $B \to K$.
+  2. If $C$ is Cartesian closed, then it is degenerate.
+  3. *Groups.* If there is a homomorphism $B \to K$ other than the trivial one, the exponential $K^B$ does not exist in the category of groups. In particular $G^G$ does not exist if $G$ has more than one element. So $\mathsf{Grp}$ is not Cartesian closed.
+  4. *Pointed sets.* If $B$ and $K$ are pointed sets with at least two elements each, the exponential $K^B$ does not exist in $\mathsf{Set}_\star$. So $\mathsf{Set}_\star$ is not Cartesian closed.
+
+  *Example.* A homomorphism $\mathbb{Z} \to K$ can send $1$ to any element of $K$. So $K^{\mathbb{Z}}$ does not exist if $K$ has more than one element.
+
+  *More structure on the homomorphisms does not help.* For abelian groups $B$ and $K$ the homomorphisms $B \to K$ form an abelian group again, under addition of values. Suppose that one of them is not trivial. Then this group is not an exponential, by clause 1. The evaluation map $(h, b) \mapsto h(b)$ shows what goes wrong. It is additive in each entry separately, but it is not a homomorphism on the product.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.terminal.null
+annotations:
+  provenance:
+  - 'Written by Archē for #508.'
+requires:
+- atom: cat.terminal.null
+  capability: read
+  reason: It defines null objects.
+- atom: cat.transpose.all
+  capability: read
+  reason: It says what an exponential is.
+- atom: cat.closed.category
+  capability: read
+  reason: Clause 2 is about Cartesian closed categories.
+- atom: cat.closed.degenerate
+  capability: read
+  reason: It defines degenerate.
+- atom: cat.examples.pointed-sets
+  capability: read
+  reason: It defines the category in clause 4.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Clause 3 is about homomorphisms.

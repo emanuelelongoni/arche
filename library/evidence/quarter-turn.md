@@ -1,6 +1,8 @@
 # Which eigenvectors survive a change of field? · M031 · #194
 
-[Try the clock](../study/quarter-turn.html) before reading this guide.
+The HTML reading described in this note has been retired. It remains in git history.
+
+Try the clock before reading this guide.
 It contains answers. All [41 atoms](../atoms/quarter-turn/) are drafts.
 
 ## Reading the route
@@ -12,15 +14,15 @@ It contains answers. All [41 atoms](../atoms/quarter-turn/) are drafts.
 * With eigenvectors familiar, select **I know eigenvectors**. The ground field
   and nonzero requirement remain visible. Neither entry assumes a lesson
   about groups or an earlier performance on the mixer.
-* [Exercise 4.9](../study/quarter-turn.html#nine) is also a direct entry.
+* Exercise 4.9 is also a direct entry.
   It retains the full challenge before hints, the worked proof, the
   separately disclosed printed answer and the additional question.
   Opening that last question reveals the pair. Trying it after seeing
   the pair is practice with help.
-* [The report](../study/quarter-turn.html#report) is a new task with a
+* The report is a new task with a
   repeated object. Its first polynomial calculation can be attempted
   before any solutions are open. Compare changing axes on the
-  [rational desks](../study/coordinates.html#desks) with keeping the axes
+  rational desks with keeping the axes
   and allowing complex coordinates. Open the link in the page and close
   the extra tab to resume the same report. Notes last only in the open
   document. Reloading can lose them. This reader assigns no mastery.
@@ -139,7 +141,6 @@ source query for a local copy of the exact edition. The study page and
 the public reports do not require one.
 
 ```sh
-node --test tests/quarter-turn.test.cjs
 python3 tools/source.py L.p175-178.turn
 python3 tools/source.py lin.turn.families
 python3 tools/source.py L.x4.9.answer

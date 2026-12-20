@@ -1,0 +1,23 @@
+id: cat.pullback-laws.equal-legs
+kind: statement
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  **Theorem (a pullback square with two equal legs).** Let $f, g \colon X \to Y$ be parallel arrows of a category and $e \colon E \to X$ an arrow. If $E$ with the legs $e$ and $e$ is a pullback of $f$ and $g$, then $e$ is an equaliser of $f$ and $g$.
+
+  The converse is false ([[cat.pullback-laws.every-equaliser]]). If there is a product $Y \times Y$, another square yields an equaliser from a pullback ([[cat.pullback-laws.equalisers]]).
+source:
+  path: library/evidence/smith-pullbacks.md
+references:
+- cat.pullback-laws.equalisers
+- cat.pullback-laws.every-equaliser
+annotations:
+  provenance:
+  - 'Written by Archē for #513.'
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: The hypothesis is that a square is a pullback.
+- atom: cat.pullback.equaliser
+  capability: read
+  reason: The conclusion is that e is an equaliser.

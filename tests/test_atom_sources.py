@@ -134,7 +134,7 @@ def with_source(archive):
     ("fld.finite.splitting.witness", "read"),
     ("x.fld.finite.all-degrees", "apply"),
 ])
-def test_refuting_a_claim_never_requires_it_in_the_study_catalogue(with_source, consumer, capability):
+def test_refuting_a_claim_never_requires_it_in_the_reading_catalogue(with_source, consumer, capability):
     # The intact map includes a real refutation and the definitions used to read it.
     validate_atoms.check()
     path = validate_atoms.LIB / "atoms" / "finite-fields" / f"{consumer}.yaml"
@@ -166,7 +166,7 @@ def test_an_optional_hint_cannot_require_a_refuted_claim(with_source, requiremen
     assert "hint" in str(error.value) and "fld.finite.splitting" in str(error.value)
 
 
-@pytest.mark.parametrize("origin", ["library/study/one-way.html", "library/evidence/one-way.md"])
+@pytest.mark.parametrize("origin", ["library/evidence/one-way.md"])
 def test_a_new_route_cannot_inherit_a_false_premise_from_a_legacy_record(archive, origin):
     path, atom = archive
     candidate = dict(atom, id="test.candidate", kind="refuted-claim")
@@ -204,7 +204,7 @@ def test_occurrence_and_legacy_mentions_can_coexist(with_source, capsys):
         atom = yaml.safe_load((lib / f"atoms/finite-fields/{key}.yaml").read_text())
         assert occurrence in atom["references"]
         assert rows[occurrence]["role"] == role
-        assert rows[occurrence]["origin"] == "Archē M047, library/study/finite-towers.html"
+        assert rows[occurrence]["origin"] == "Archē M047, library/evidence/finite-towers.md"
 
 
 @pytest.mark.parametrize("edge, error", [

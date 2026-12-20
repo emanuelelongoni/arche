@@ -1,0 +1,60 @@
+id: cat.equalisers.subset.proof
+kind: proof
+cluster: cat-equalisers
+status: draft
+body: |-
+  *Idea.* The maps $\chi_s$ and $\top_X$ agree at a point exactly when the point lies in the image of $s$. So a map along which they agree lands in the image, and from there it can be taken back to $S$.
+
+  We prove clause 2. Clause 1 is the case $s = i$, because the inclusion is injective and its image is $S$.
+
+  *Step 1: $s$ is a fork.* For $d \in S$ the point $s(d)$ is in the image of $s$. So $\chi_s(s(d)) = \mathsf{yes} = \top_X(s(d))$.
+
+  *Step 2: a fork lands in the image.* Let $k \colon R \to X$ satisfy $\chi_s \circ k = \top_X \circ k$. At $r \in R$ this says $\chi_s(k(r)) = \mathsf{yes}$. The map $\chi_s$ says yes only at points of the image of $s$. So $k(r)$ lies in the image of $s$. This is the decisive step.
+
+  *Step 3: the factor.* Since $s$ is injective, there is exactly one $d \in S$ with $s(d) = k(r)$. Call it $u(r)$. This defines a map $u \colon R \to S$ with $s \circ u = k$.
+
+  *Step 4: it is the only factor.* If $s \circ w = k$ as well, then $s(w(r)) = k(r) = s(u(r))$ for every $r$. As $s$ is injective, $w(r) = u(r)$. So $w = u$. $\blacksquare$
+
+  *Where the hypothesis enters.* Steps 3 and 4 use that $s$ is injective. Steps 1 and 2 hold for every map $s$.
+
+  *Extreme cases.* If $S$ is empty, then $\chi_s$ never says yes, so step 2 shows that a fork can only start at the empty set. If $s$ is onto, then $\chi_s = \top_X$, and every map into $X$ is a fork.
+source:
+  path: library/evidence/smith-equalisers.md
+proves: cat.equalisers.subset
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #502.'
+requires:
+- atom: cat.forks.fork
+  capability: apply
+  reason: Check the two demands on an equaliser in Set.
+- atom: cat.cues.row
+  capability: apply
+  reason: χ_s says yes at a point exactly when the point is in the image of s.
+- atom: cat.cancel.functions
+  capability: apply
+  reason: Use that s is injective for the unique preimage and the unique factor.
+- atom: cat.quotients.triangle
+  capability: apply
+  reason: Compare composites point by point.
+steps:
+- id: fork
+  output: Both maps say yes after s.
+- id: lands
+  output: A map k along which they agree has its values in the image of s.
+- id: factor
+  output: Taking preimages gives u with s ∘ u = k.
+  after:
+  - lands
+- id: unique
+  output: Injectivity leaves no other factor.
+lean:
+  path: lean/Arche/Lessons/Category/Equalisers.lean
+  declaration: Arche.Lessons.Category.Equalisers.subset
+  scope: >-
+    Clauses 1 and 2, the sentence on monic arrows, the factorisation of the constant map, and both extreme
+    cases, for functions. S, X and the test sets lie in independent universes in clause 2. In the sentence
+    on monic arrows S and X lie in one universe, as objects of one category of sets. Step 1 is subsetFork
+    and step 2 is lands, both without injectivity. Steps 3 and 4 are in injectionEqualiser. The two values
+    yes and no are those of Bool.

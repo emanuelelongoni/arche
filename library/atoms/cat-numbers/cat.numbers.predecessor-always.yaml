@@ -1,0 +1,24 @@
+id: cat.numbers.predecessor-always
+kind: refuted-claim
+cluster: cat-numbers
+status: draft
+body: |-
+  **False: "let $(N, z, s)$ be a non-trivial natural numbers object in a category with a terminal object. Then there is an arrow $p \colon N \to N$ with $p \circ z = z$ and $p \circ s = 1_N$."**
+
+  *Why it is tempting.* In sets the predecessor function seems to come for free with the numbers.
+
+  *What is missing.* The product $N \times N$. With it the claim is true ([[cat.numbers.predecessor]]).
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.numbers.predecessor
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.recursion.nno
+  capability: read
+  reason: It defines natural numbers objects.
+- atom: cat.numbers.non-trivial
+  capability: read
+  reason: It defines non-trivial.

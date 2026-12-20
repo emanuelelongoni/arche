@@ -1,0 +1,37 @@
+id: cat.iso.one-sided-idempotent.proof
+kind: proof
+cluster: cat-iso
+status: draft
+body: |-
+  *Idea.* Write $e$ twice. The known composite $g \circ f$ appears in the middle and disappears.
+
+  *Calculation.* By associativity,
+  $$e \circ e = (f \circ g) \circ (f \circ g) = f \circ (g \circ f) \circ g = f \circ 1_A \circ g = f \circ g = e .$$
+  The hypothesis is used once, in the middle.
+
+  *The example.* For the integer pairs, $e(x, y) = f(y - x) = (y - x, 2(y - x))$. So $e(4, 7) = f(3) = (3, 6)$, which is not $(4, 7)$. Applying $e$ again gives $e(3, 6) = f(3) = (3, 6)$. $\blacksquare$
+source:
+  path: library/evidence/smith-arrows.md
+references: []
+proves: cat.iso.one-sided-idempotent
+annotations:
+  provenance:
+  - 'Written by Archē for #476.'
+requires:
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup four arrows and remove an identity arrow.
+- atom: cat.cancel.section
+  capability: apply
+  reason: Replace g ∘ f by the identity arrow of A.
+steps:
+- id: collapse
+  output: In e ∘ e the middle pair g ∘ f is the identity, so e ∘ e = e.
+- id: example
+  output: The pair (4, 7) goes to (3, 6), which then stays fixed.
+lean:
+  path: lean/Arche/Lessons/Category/IsomorphismRules.lean
+  declaration: Arche.Lessons.Category.IsomorphismRules.oneSidedIdempotent
+  scope: The theorem for any category, and the example of integer pairs in the category of sets. There g after f
+    is the identity, the other composite is computed at every pair, (4, 7) goes to (3, 6), (3, 6) stays, and the
+    composite is not the identity.

@@ -1,0 +1,53 @@
+id: cat.complete.finitely-complete
+kind: definition
+cluster: cat-complete
+status: draft
+body: |-
+  **Definition (finite limits, finitely complete).** A diagram ([[cat.limits.diagram]]) is *finite* if it has finitely many indices and finitely many edges in all. A category *has all finite limits*, or is *finitely complete*, if every finite diagram in it has a limit ([[cat.limits.limit]]).
+
+  *Which diagrams are finite.* The empty diagram, two objects without edges, a parallel pair and a corner $X \to Z \leftarrow Y$ are finite. So a finitely complete category has a terminal object, a product of any two objects, an equaliser of any two parallel arrows and a pullback of every corner ([[cat.limits.familiar]], [[cat.pullback.two-forms]]). The first and the last of these are already enough for all finite limits ([[cat.complete.finite-limits]]).
+
+  *Finitely many indices are not enough.* A diagram with two indices can have infinitely many edges between them. It is not finite.
+
+  *Non-examples.* The natural numbers with $\le$, read as a category, have no terminal object. So they are not finitely complete. A group with more than one element, read as a category with one object, is not finitely complete either, because two different arrows have no equaliser ([[cat.equalisers.group]]). The category without objects fails too, since the empty diagram has no limit in it.
+
+  **Definition (properly Cartesian closed).** A category is *properly Cartesian closed* if it is finitely complete and has all exponentials ([[cat.transpose.all]]).
+
+  The usual notion, *Cartesian closed*, asks for all exponentials and only for all finite products ([[cat.closed.category]]). Finite products are finite limits, so every properly Cartesian closed category is Cartesian closed. The converse fails: the category of nonempty sets is Cartesian closed and lacks some equalisers ([[cat.closed.nonempty-sets]]).
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.closed.category
+- cat.closed.nonempty-sets
+- cat.complete.finite-limits
+- cat.equalisers.group
+- cat.limits.diagram
+- cat.limits.familiar
+- cat.limits.limit
+- cat.pullback.two-forms
+- cat.transpose.all
+annotations:
+  provenance:
+  - 'Written by Archē for #514.'
+requires:
+- atom: cat.limits.diagram
+  capability: read
+  reason: A diagram has indices and edges, and both are counted.
+- atom: cat.limits.limit
+  capability: read
+  reason: The condition is that limits exist.
+- atom: cat.transpose.all
+  capability: read
+  reason: It defines what it means to have all exponentials.
+- atom: cat.closed.category
+  capability: read
+  reason: The usual notion is compared with the stronger one.
+lean:
+  path: lean/Arche/Lessons/Category/FiniteLimits.lean
+  declaration: Arche.Lessons.Category.FiniteLimits.finitelyComplete
+  scope: >-
+    The remarks: the four small instances, that a properly Cartesian closed category is
+    Cartesian closed, the three non-examples, and a shape with two indices and infinitely many
+    edges. FinitelyComplete and ProperlyCartesianClosed are defined there, with finite shapes
+    from any two universes. HasExponentials and CartesianClosed are those of Transposes.lean.
+    The converse is certified with cat.closed.nonempty-sets.

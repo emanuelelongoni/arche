@@ -1,0 +1,1067 @@
+{
+  "edition": "S",
+  "chapter": "2",
+  "expected": {
+    "results": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "examples": [],
+    "definitions": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.d1",
+      "kind": "definition",
+      "pdf": [
+        24,
+        24
+      ],
+      "about": "A group is given by objects closed under an associative operation with an identity and an inverse for each object.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.group"
+      ]
+    },
+    {
+      "id": "S.n2.1.abelian",
+      "kind": "definition",
+      "pdf": [
+        25,
+        25
+      ],
+      "about": "A group is abelian when its operation commutes.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.abelian-group"
+      ]
+    },
+    {
+      "id": "S.n2.1.identity-unique",
+      "kind": "argument",
+      "pdf": [
+        25,
+        25
+      ],
+      "about": "A group has only one identity, by multiplying two candidates.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.neutral-element-unique"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.neutral-element-unique"
+        ]
+      }
+    },
+    {
+      "id": "S.n2.1.inverse-unique",
+      "kind": "argument",
+      "pdf": [
+        25,
+        25
+      ],
+      "about": "Each group element has only one inverse, by bracketing a product of three in two ways.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.inverse-in-a-monoid-unique"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.inverse-in-a-monoid-unique.proof-bracket-three-factors-two-ways"
+        ]
+      }
+    },
+    {
+      "id": "S.n2.1.one-object",
+      "kind": "example",
+      "pdf": [
+        25,
+        25
+      ],
+      "about": "One object with the only possible operation is a group.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-trivial-group"
+      ]
+    },
+    {
+      "id": "S.n2.1.two-object",
+      "kind": "example",
+      "pdf": [
+        25,
+        25
+      ],
+      "about": "On two objects there is one possible group table once the identity is named.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.order-two-forced",
+        "grp.zoo.eg-groups-of-order-two"
+      ]
+    },
+    {
+      "id": "S.n2.1.standard-examples",
+      "kind": "example",
+      "pdf": [
+        25,
+        25
+      ],
+      "about": "Residues, permutations, symmetries of figures and invertible matrices give standard groups.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.zn-is-a-group",
+        "grp.foundations.eg-bijections-of-a-set",
+        "grp.zoo.dn",
+        "grp.foundations.eg-invertible-matrices"
+      ]
+    },
+    {
+      "id": "S.n2.1.loops",
+      "kind": "example",
+      "pdf": [
+        25,
+        25
+      ],
+      "about": "Closed paths at a base point, with concatenation and reversal, give a group.",
+      "status": "exact",
+      "atoms": [
+        "top.loops.paths"
+      ],
+      "print": {
+        "where": "claim",
+        "fault": "false",
+        "note": "Directed closed paths themselves do not form a group under concatenation: a path followed by its reverse is not the constant path. One must pass to homotopy classes fixing the base point.",
+        "corrected": [
+          "top.loops.paths"
+        ]
+      }
+    },
+    {
+      "id": "S.n2.1.objects-relative",
+      "kind": "remark",
+      "pdf": [
+        26,
+        26
+      ],
+      "about": "What counts as an object is relative: anything that can be collected and operated on may serve, including functions.",
+      "status": "exact",
+      "atoms": [
+        "cat.arrows.any-things",
+        "grp.foundations.transport-of-structure"
+      ],
+      "note": "The examples are ours."
+    },
+    {
+      "id": "S.d2",
+      "kind": "definition",
+      "pdf": [
+        26,
+        26
+      ],
+      "about": "A subgroup has its objects in the larger group and the restricted operation.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.subgroup"
+      ]
+    },
+    {
+      "id": "S.n2.2.subgroup-examples",
+      "kind": "example",
+      "pdf": [
+        26,
+        26
+      ],
+      "about": "The even integers, and the unit circle in the non-zero complex numbers, are subgroups.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-subgroups-of-numbers-and-matrices",
+        "grp.foundations.pair-evens-and-rotations"
+      ]
+    },
+    {
+      "id": "S.d3",
+      "kind": "definition",
+      "pdf": [
+        26,
+        27
+      ],
+      "about": "A pairing scheme is any supply of objects with a pairing function and two unpairing functions that undo each other.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.scheme"
+      ],
+      "note": "The book asks in words that every pair-object is a code. Here this is rule (II)."
+    },
+    {
+      "id": "S.n2.3.coding-pairs",
+      "kind": "example",
+      "pdf": [
+        27,
+        27
+      ],
+      "about": "Numbers can serve as pairs of numbers, for example $2^m3^n$, so pair objects need not be new sets.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.number-codes"
+      ]
+    },
+    {
+      "id": "S.d4",
+      "kind": "definition",
+      "pdf": [
+        27,
+        27
+      ],
+      "about": "A product of two groups is the group of pairs, under any pairing scheme, with componentwise multiplication.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.group-product",
+        "grp.products.direct-product"
+      ],
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.pairing.groups-by-schemes",
+          "x.cat.pairing.groups-by-schemes.solution"
+        ]
+      },
+      "note": "Part 1. Part (a) of the problem.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.pairing.group-product.proof"
+        ],
+        "note": "The book calls the check routine."
+      }
+    },
+    {
+      "id": "S.n2.3.klein-product",
+      "kind": "example",
+      "pdf": [
+        27,
+        27
+      ],
+      "about": "The square of the two-element group is the Klein four-group, as its table shows.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.v4",
+        "grp.zoo.v4-realisations"
+      ]
+    },
+    {
+      "id": "S.d5",
+      "kind": "definition",
+      "pdf": [
+        28,
+        28
+      ],
+      "about": "A quotient scheme for an equivalence relation is a surjective function that identifies exactly the related objects.",
+      "status": "exact",
+      "atoms": [
+        "cat.forks.scheme"
+      ]
+    },
+    {
+      "id": "S.n2.3.remainder-scheme",
+      "kind": "example",
+      "pdf": [
+        28,
+        28
+      ],
+      "about": "Taking the remainder modulo 8 is a quotient scheme for congruence modulo 8 that uses no classes.",
+      "status": "exact",
+      "atoms": [
+        "cat.forks.remainders",
+        "grp.zoo.zn-is-a-group"
+      ]
+    },
+    {
+      "id": "S.d6",
+      "kind": "definition",
+      "pdf": [
+        28,
+        28
+      ],
+      "about": "A congruence on a group is an equivalence relation respected by multiplication on either side.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.well-defined-operation",
+        "grp.order.congruence-on-group"
+      ]
+    },
+    {
+      "id": "S.d7",
+      "kind": "definition",
+      "pdf": [
+        28,
+        29
+      ],
+      "about": "The quotient group multiplies quotient objects, under any quotient scheme, through representatives.",
+      "status": "exact",
+      "atoms": [
+        "cat.forks.scheme-group",
+        "grp.order.well-defined-operation",
+        "grp.cosets.quotient-group"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.forks.scheme-group.proof"
+        ],
+        "note": "The book changes one factor at a time and leaves the group laws to the reader."
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.pairing.groups-by-schemes",
+          "x.cat.pairing.groups-by-schemes.solution"
+        ]
+      },
+      "note": "Parts 1 and 2. Part (b) of the problem."
+    },
+    {
+      "id": "S.n2.3.integers-mod",
+      "kind": "example",
+      "pdf": [
+        29,
+        29
+      ],
+      "about": "Congruence modulo 8 on the additive integers gives the cyclic group of order 8 as quotient.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.zn-is-a-group"
+      ]
+    },
+    {
+      "id": "S.d8",
+      "kind": "definition",
+      "pdf": [
+        29,
+        29
+      ],
+      "about": "A subgroup is normal when it contains all conjugates of its objects.",
+      "status": "exact",
+      "atoms": [
+        "grp.cosets.normal-subgroup"
+      ]
+    },
+    {
+      "id": "S.t1.1",
+      "kind": "result",
+      "pdf": [
+        29,
+        29
+      ],
+      "about": "The objects congruent to the identity form a normal subgroup.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.congruence-on-group"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.congruence-on-group.proof-class-of-the-identity"
+        ]
+      }
+    },
+    {
+      "id": "S.t1.2",
+      "kind": "result",
+      "pdf": [
+        29,
+        30
+      ],
+      "about": "A normal subgroup determines a congruence by relating objects that differ by a factor from it.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.congruence-on-group"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.congruence-on-group.proof-class-of-the-identity"
+        ]
+      }
+    },
+    {
+      "id": "S.d9",
+      "kind": "definition",
+      "pdf": [
+        30,
+        30
+      ],
+      "about": "A group homomorphism sends products to products; source and target are part of it.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.homomorphism"
+      ]
+    },
+    {
+      "id": "S.n2.4.identity-inverse",
+      "kind": "argument",
+      "pdf": [
+        30,
+        30
+      ],
+      "about": "A homomorphism automatically preserves the identity and inverses.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.hom-preserves-structure"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.hom-preserves-structure.proof-cancel-in-the-target"
+        ]
+      }
+    },
+    {
+      "id": "S.n2.4.to-from-one-object",
+      "kind": "example",
+      "pdf": [
+        30,
+        30
+      ],
+      "about": "Each group has exactly one homomorphism to, and exactly one from, a one-object group.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.trivial-group",
+        "grp.homs.kinds-of-homomorphism",
+        "x.grp.products.point-requests.solution"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.terminal.trivial-group.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n2.4.collapse",
+      "kind": "example",
+      "pdf": [
+        30,
+        30
+      ],
+      "about": "Sending every object to the identity of the target is a homomorphism.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.kinds-of-homomorphism"
+      ]
+    },
+    {
+      "id": "S.n2.4.parity",
+      "kind": "example",
+      "pdf": [
+        30,
+        30
+      ],
+      "about": "Sending an integer to its parity is a homomorphism onto the two-element group.",
+      "status": "stronger",
+      "atoms": [
+        "grp.zoo.zn-is-a-group"
+      ]
+    },
+    {
+      "id": "S.n2.4.integers-into-rationals",
+      "kind": "example",
+      "pdf": [
+        30,
+        30
+      ],
+      "about": "The integers embed in the additive group of a larger number system.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.kinds-of-homomorphism",
+        "grp.foundations.eg-subgroups-of-numbers-and-matrices"
+      ]
+    },
+    {
+      "id": "S.n2.4.exponential",
+      "kind": "example",
+      "pdf": [
+        30,
+        30
+      ],
+      "about": "The exponential map wraps the additive reals round the unit circle and is a homomorphism.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.eg-circle-as-quotient",
+        "grp.homs.circle-models"
+      ]
+    },
+    {
+      "id": "S.t2.1",
+      "kind": "result",
+      "pdf": [
+        31,
+        31
+      ],
+      "about": "Composable homomorphisms compose to a homomorphism.",
+      "status": "exact",
+      "atoms": [
+        "cat.arrows.composite",
+        "grp.homs.composite-of-homomorphisms"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.arrows.composite.proof"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.arrows.composite-homomorphism"
+        ]
+      }
+    },
+    {
+      "id": "S.t2.2",
+      "kind": "result",
+      "pdf": [
+        31,
+        31
+      ],
+      "about": "Composition of homomorphisms is associative.",
+      "status": "exact",
+      "atoms": [
+        "cat.arrows.regroup"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.arrows.regroup.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t2.3",
+      "kind": "result",
+      "pdf": [
+        31,
+        31
+      ],
+      "about": "The identity function on a group is a homomorphism and is neutral for composition on either side.",
+      "status": "exact",
+      "atoms": [
+        "cat.arrows.idle"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.arrows.idle.proof"
+        ]
+      },
+      "record": "S.p029-032.arrows"
+    },
+    {
+      "id": "S.n2.4.background-functions",
+      "kind": "remark",
+      "pdf": [
+        31,
+        31
+      ],
+      "about": "These proofs use facts about functions in general, so group theory needs background beyond the group axioms.",
+      "status": "exact",
+      "atoms": [
+        "cat.arrows.background",
+        "cat.arrows.regroup"
+      ],
+      "note": "We add arrows with labels, where associativity fails although no law of groups has changed."
+    },
+    {
+      "id": "S.d10",
+      "kind": "definition",
+      "pdf": [
+        32,
+        32
+      ],
+      "about": "An isomorphism is a bijective homomorphism, isomorphic groups have one between them, and an automorphism has equal source and target.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.isomorphic-groups",
+        "grp.homs.kinds-of-homomorphism"
+      ]
+    },
+    {
+      "id": "S.n2.5.two-object-isomorphic",
+      "kind": "example",
+      "pdf": [
+        32,
+        32
+      ],
+      "about": "All two-object groups are isomorphic.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.order-two-forced"
+      ]
+    },
+    {
+      "id": "S.n2.5.integer-automorphism",
+      "kind": "example",
+      "pdf": [
+        32,
+        32
+      ],
+      "about": "The integers have two automorphisms, the identity and negation.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.z-automorphisms"
+      ]
+    },
+    {
+      "id": "S.n2.5.many-automorphisms",
+      "kind": "example",
+      "pdf": [
+        32,
+        32
+      ],
+      "about": "Other infinite groups, such as additive rationals or reals, have infinitely many automorphisms by scaling.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.homs.automorphisms.07"
+      ]
+    },
+    {
+      "id": "S.n2.5.klein-models",
+      "kind": "example",
+      "pdf": [
+        32,
+        32
+      ],
+      "about": "Several differently presented four-element groups are all Klein four-groups.",
+      "status": "exact",
+      "atoms": [
+        "grp.zoo.v4-realisations",
+        "grp.zoo.pair-rectangle-and-units-mod-8"
+      ]
+    },
+    {
+      "id": "S.n2.5.same-table",
+      "kind": "argument",
+      "pdf": [
+        33,
+        33
+      ],
+      "about": "Isomorphic groups have the same multiplication table after renaming.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.same-table",
+        "grp.foundations.isomorphic-groups"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "grp.foundations.same-table.proof"
+        ]
+      },
+      "note": "The definition of isomorphic groups already had the link with tables for finite groups."
+    },
+    {
+      "id": "S.n2.5.schemes-agree",
+      "kind": "argument",
+      "pdf": [
+        33,
+        33
+      ],
+      "about": "Products built with different pairing schemes, and quotients built with different quotient schemes, are isomorphic.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.group-product",
+        "cat.forks.scheme-group"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.pairing.group-product.proof",
+          "cat.forks.scheme-group.proof"
+        ],
+        "note": "The book names the two maps, which are ours, and calls the checks evident."
+      }
+    },
+    {
+      "id": "S.t3",
+      "kind": "result",
+      "pdf": [
+        33,
+        33
+      ],
+      "about": "Isomorphism of groups is an equivalence relation.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.isomorphism-equivalence"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.isomorphism-equivalence.proof-identity-inverse-composite"
+        ]
+      }
+    },
+    {
+      "id": "S.t4",
+      "kind": "result",
+      "pdf": [
+        33,
+        33
+      ],
+      "about": "A homomorphism is an isomorphism exactly when some homomorphism undoes it on both sides.",
+      "status": "exact",
+      "atoms": [
+        "cat.arrows.reversible",
+        "grp.homs.inverse-of-isomorphism"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.arrows.reversible.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n2.6.left-inverse-injective",
+      "kind": "argument",
+      "pdf": [
+        33,
+        33
+      ],
+      "about": "A homomorphism with a left inverse is injective.",
+      "status": "stronger",
+      "atoms": [
+        "grp.order.one-sided-inverses",
+        "cat.cancel.retraction"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.one-sided-inverses.proof-send-each-value-back",
+          "cat.cancel.retraction.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n2.6.injective-no-left-inverse",
+      "kind": "example",
+      "pdf": [
+        33,
+        34
+      ],
+      "about": "The inclusion of the integers in the additive reals is injective but no homomorphism undoes it on the left.",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.integers-in-reals"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.cancel.integers-in-reals.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.d11",
+      "kind": "definition",
+      "pdf": [
+        34,
+        34
+      ],
+      "about": "A monomorphism of groups is a homomorphism that can be cancelled on the left.",
+      "status": "stronger",
+      "atoms": [
+        "cat.cancel.mono"
+      ]
+    },
+    {
+      "id": "S.t5",
+      "kind": "result",
+      "pdf": [
+        34,
+        34
+      ],
+      "about": "In groups, injective and left-cancellable homomorphisms are the same (the proof is postponed to Chapter 8).",
+      "status": "exact",
+      "atoms": [
+        "cat.cancel.monic-groups"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.cancel.monic-groups.proof"
+        ],
+        "note": "Postponed in the book to Chapter 8. See S.t13.grp."
+      }
+    },
+    {
+      "id": "S.n2.6.group-epis",
+      "kind": "argument",
+      "pdf": [
+        34,
+        34
+      ],
+      "about": "The right-cancellable group homomorphisms are the surjective ones.",
+      "status": "exact",
+      "atoms": [
+        "cat.group.epis"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.t6",
+      "kind": "result",
+      "pdf": [
+        35,
+        35
+      ],
+      "about": "The image of a homomorphism is a subgroup of the target.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.kernel-image-subgroups"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.kernel-image-subgroups.proof-subgroup-test"
+        ]
+      }
+    },
+    {
+      "id": "S.t7",
+      "kind": "result",
+      "pdf": [
+        35,
+        35
+      ],
+      "about": "Every subgroup is the image of some homomorphism, namely its inclusion.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.subgroups-are-images"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.subgroups-are-images.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t8",
+      "kind": "result",
+      "pdf": [
+        35,
+        35
+      ],
+      "about": "The kernel of a homomorphism is a normal subgroup of the source.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.kernel-normal"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.kernel-normal.proof-conjugate-lands-in-kernel"
+        ]
+      }
+    },
+    {
+      "id": "S.n2.7.normal-is-kernel",
+      "kind": "argument",
+      "pdf": [
+        35,
+        36
+      ],
+      "about": "Every normal subgroup is the kernel of some homomorphism.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.kernel-normal"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.t9.1",
+      "kind": "result",
+      "pdf": [
+        36,
+        36
+      ],
+      "about": "The image of a homomorphism is a quotient of the source by the relation of having equal values.",
+      "status": "exact",
+      "atoms": [
+        "cat.forks.image-scheme",
+        "grp.homs.first-isomorphism",
+        "x.grp.order.equivalence-and-partition.09"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.forks.image-scheme.proof",
+          "grp.homs.first-isomorphism.proof-check-the-induced-map"
+        ],
+        "note": "The first proof is the route of the book. The second compares the image with the cosets of the kernel."
+      }
+    },
+    {
+      "id": "S.t9.2",
+      "kind": "result",
+      "pdf": [
+        36,
+        36
+      ],
+      "about": "Each quotient by a congruence is the image of the source under the quotient map.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.first-isomorphism",
+        "grp.order.well-defined-operation"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.homs.first-isomorphism.proof-universal-property",
+          "grp.homs.first-isomorphism.proof-check-the-induced-map"
+        ]
+      }
+    },
+    {
+      "id": "S.n2.8.up-to-isomorphism",
+      "kind": "remark",
+      "pdf": [
+        36,
+        37
+      ],
+      "about": "Speaking of \"the\" Klein four-group ignores which of many isomorphic groups is meant; whether there is an abstract group over and above them is left open.",
+      "status": "exact",
+      "atoms": [
+        "cat.iso.the-klein-group",
+        "grp.homs.isomorphic-groups"
+      ],
+      "note": "The philosophical views are quoted from the Stanford Encyclopedia. The question is left open, as in the book."
+    },
+    {
+      "id": "S.d12",
+      "kind": "definition",
+      "pdf": [
+        38,
+        38
+      ],
+      "about": "A category of groups is a choice of groups and homomorphisms closed under composition and containing the identities.",
+      "status": "exact",
+      "atoms": [
+        "cat.arrows.categories"
+      ]
+    },
+    {
+      "id": "S.n2.9.examples",
+      "kind": "example",
+      "pdf": [
+        39,
+        39
+      ],
+      "about": "One group alone, groups with only identities, finite groups with isomorphisms only, or with all homomorphisms, all give categories.",
+      "status": "exact",
+      "atoms": [
+        "cat.examples.choices-of-groups",
+        "cat.arrows.categories",
+        "cat.size.discrete",
+        "cat.size.dots"
+      ],
+      "note": "Stated for any collection of groups. The finite groups on sets of natural numbers are the example.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.examples.choices-of-groups.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n2.9.mega-category",
+      "kind": "question",
+      "pdf": [
+        39,
+        39
+      ],
+      "about": "Is there one inclusive category of all groups and all homomorphisms?",
+      "status": "exact",
+      "atoms": [
+        "x.cat.size.all-groups",
+        "x.cat.size.all-groups.solution",
+        "cat.size.setting",
+        "cat.size.groups"
+      ],
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.size.all-groups",
+          "x.cat.size.all-groups.solution"
+        ]
+      },
+      "note": "The solution gives the answer relative to a universe, as the book does at the end of Chapter 4, and leaves the question about plurals open."
+    },
+    {
+      "id": "S.n2.9.one-object-by-arrows",
+      "kind": "example",
+      "pdf": [
+        39,
+        39
+      ],
+      "about": "One-object groups are singled out by arrows alone: exactly one homomorphism to, and one from, every group.",
+      "status": "exact",
+      "atoms": [
+        "cat.terminal.trivial-group",
+        "cat.terminal.null"
+      ],
+      "note": "Clause 2, for every category of groups with all homomorphisms between its objects. The book speaks of homomorphisms to and from every other group. We count those from the group to itself too.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.terminal.trivial-group.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n2.7.image-quotient-and-subgroup",
+      "kind": "argument",
+      "pdf": [
+        36,
+        36
+      ],
+      "about": "The image of a homomorphism is at once a quotient of the source and a subgroup of the target.",
+      "status": "exact",
+      "atoms": [
+        "grp.homs.first-isomorphism",
+        "grp.homs.kernel-image-subgroups"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    }
+  ]
+}

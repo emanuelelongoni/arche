@@ -1,0 +1,41 @@
+id: cat.transpose.exchange.proof
+kind: proof
+cluster: cat-transpose
+status: draft
+body: |-
+  *Idea.* Go through arrows out of the product. There the exchange is the swap of the two factors.
+
+  *Step 1: three bijections.* Clause 1 of [[cat.transpose.correspondence]] matches arrows $A \to K^B$ with arrows $A \times B \to K$, by $\flat$ and $\sharp$. It also matches arrows $B \times A \to K$ with arrows $B \to K^A$. The swap $s$ is an isomorphism, with inverse $s^{-1}$ ([[cat.products.crossed]]). So $f \mapsto f \circ s$ matches arrows $A \times B \to K$ with arrows $B \times A \to K$, and $f' \mapsto f' \circ s^{-1}$ leads back ([[cat.iso.hom-bijections]]).
+
+  *Step 2: put them together.* Going through the three in turn sends $g$ to $g^\flat$, then to $g^\flat \circ s$, then to $(g^\flat \circ s)^\sharp$. Going back sends $h$ to $h^\flat$, then to $h^\flat \circ s^{-1}$, then to $(h^\flat \circ s^{-1})^\sharp$. Each stage undoes the corresponding one, so the two composites are inverse to each other. For example, if $h = (g^\flat \circ s)^\sharp$, then $h^\flat = g^\flat \circ s$, and $(h^\flat \circ s^{-1})^\sharp = (g^\flat)^\sharp = g$. $\blacksquare$
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- cat.iso.hom-bijections
+- cat.products.crossed
+- cat.transpose.correspondence
+proves: cat.transpose.exchange
+annotations:
+  provenance:
+  - 'Written by Archē for #505.'
+requires:
+- atom: cat.transpose.correspondence
+  capability: apply
+  reason: Transposing is a bijection for both exponentials.
+- atom: cat.products.crossed
+  capability: apply
+  reason: The swap has an inverse.
+- atom: cat.iso.hom-bijections
+  capability: apply
+  reason: Composition with an isomorphism is a bijection.
+steps:
+- id: three
+  output: Two transpositions and one swap are bijections.
+- id: compose
+  output: Their composite and its inverse are the two rules.
+  after:
+  - three
+lean:
+  path: lean/Arche/Lessons/Category/Transposes.lean
+  declaration: Arche.Lessons.Category.Transposes.exchange
+  scope: "Any category in any universes with a chosen product of every two objects. The two swaps are any arrows with the crossed projections. They are shown to be inverse, and both round trips are the identity. The rule in sets is setExchange."

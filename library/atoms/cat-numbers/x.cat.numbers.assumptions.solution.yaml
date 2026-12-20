@@ -1,0 +1,74 @@
+id: x.cat.numbers.assumptions.solution
+kind: solution
+cluster: cat-numbers
+status: draft
+body: |-
+  *(a)* In every row the category has a terminal object $1$ and the natural numbers object $(N, z, s)$. Without $1$ there is no definition. The table lists what else the proof uses.
+
+  | Result | What else is used | Where |
+  |---|---|---|
+  | 1. Uniqueness | nothing | Initial objects of one category are isomorphic. |
+  | 2. $s \circ z \ne z$ | an initial object, a subobject classifier, $0 \to 1$ monic, no arrow $1 \to 0$ | The first three are needed to define $\bot$ and $\neg$. The last gives $\bot \ne \top$. If the category is Cartesian closed and not degenerate, the last two conditions hold. |
+  | 3. Predecessor | a product $N \times N$ | The sequence of pairs lives there. |
+  | 4. Numerals are different | $s \circ z \ne z$ | Every sequence object in the proof has the object $N$ itself. Its step is composed of $z$, $s$, the arrow $N \to 1$ and arrows $N \to N$ that the natural numbers object has already given. So no product is formed. |
+  | 5. $s$ is point-injective and not point-surjective | $N \times N$ for the first, $s \circ z \ne z$ for the second | The predecessor cancels $s$. An arrow that separates $z$ from all successors shows that $z$ is missed. |
+  | 6. Induction | nothing | A monic arrow with a right inverse is an isomorphism. |
+  | 7. Recursion with a parameter, addition | binary products and one exponential, $K^A$ in general and $N^N$ for addition | The iteration runs in $K^A$. |
+
+  So equalisers are used nowhere in this list. The classifier occurs only in row 2. Rows 4 and 5 do not use it again, only the result $s \circ z \ne z$. There is another way to this result: it holds as soon as some object has two different points ([[cat.numbers.trivial]], clause 2). If $\bot \ne \top$, then $\Omega$ is such an object, with the points $\bot$ and $\top$. A classifier alone does not give this. In pointed sets $\bot = \top$ ([[cat.classifiers.pointed]]).
+
+  *(b)* Take the order $D < S$ with two elements, read as a category. It has all finite limits, all exponentials and an initial object, and it is not degenerate, as is said after the theorem [[cat.numbers.not-trivial]]. No object has two different points, since there is at most one arrow between any two objects. So $S$ with identity arrows is a natural numbers object with $s \circ z = z$ ([[cat.numbers.trivial]], clause 1).
+
+  *(c)* Take the sets $\lbrace \ast \rbrace$ and $\mathbb{N}$. Admit as arrows $\mathbb{N} \to \mathbb{N}$ only the functions that are injective or have finitely many values, and otherwise all functions. Then $\mathbb{N}$ is a natural numbers object with $s \circ z \ne z$. But a function $p$ with $p(n + 1) = n$ for all $n$ is of neither kind. The details are in [[cat.numbers.predecessor-always.witness]]. $\blacksquare$
+
+  *What the table does not say.* It lists what our proofs use. Except for the examples in (b) and (c) and those after [[cat.numbers.not-trivial]] we do not claim that a condition is necessary. The initial object in row 2 is not necessary. The proof uses it to define $\bot$, but in a Cartesian closed category the result holds without it, as is shown after the same theorem.
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.classifiers.pointed
+- cat.numbers.not-trivial
+- cat.numbers.predecessor-always.witness
+- cat.numbers.trivial
+solves: x.cat.numbers.assumptions
+annotations:
+  provenance:
+  - 'Written by Archē for #525.'
+requires:
+- atom: cat.numbers.unique
+  capability: apply
+  reason: Read off what its proof uses.
+- atom: cat.numbers.not-trivial
+  capability: apply
+  reason: Read off what its proof uses, and the example for part (b).
+- atom: cat.numbers.predecessor
+  capability: apply
+  reason: Read off what its proof uses.
+- atom: cat.numbers.infinite
+  capability: apply
+  reason: Read off what its proof uses.
+- atom: cat.numbers.induction
+  capability: apply
+  reason: Read off what its proof uses.
+- atom: cat.recursion.parameter
+  capability: apply
+  reason: Its hypotheses are binary products and one exponential.
+- atom: cat.recursion.numbers
+  capability: apply
+  reason: Its exponential is the one of N by N.
+- atom: cat.numbers.trivial
+  capability: apply
+  reason: It decides when a natural numbers object is trivial.
+- atom: cat.numbers.predecessor-always.witness
+  capability: apply
+  reason: It is the example for part (c).
+steps:
+- id: table
+  output: List the assumptions proof by proof.
+- id: order
+  output: In an order with two elements the natural numbers collapse.
+- id: functions
+  output: With fewer functions the predecessor is missing.
+lean:
+  path: lean/Arche/Lessons/Category/NonTrivialNumbers.lean
+  declaration: Arche.Lessons.Category.NonTrivialNumbers.assumptions
+  scope: "Parts (b) and (c). The rows of the table in part (a) are read from the hypotheses of these declarations: NumbersObjects.unique, NonTrivialNumbers.notTrivial, InfiniteNumbers.predecessor, InfiniteNumbers.infinite for rows 4 and 5, PeanoNumbers.induction, and for row 7 Arche.Recursion.parameter and Arche.Recursion.numbers. The other way to row 2 is the last part of clause 2 in NumbersObjects.trivialNumbers. That row 2 holds without the initial object is NonTrivialNumbers.withoutInitial. That false is true in pointed sets is ClassifierExamples.pointed."

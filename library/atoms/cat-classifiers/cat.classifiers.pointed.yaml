@@ -1,0 +1,38 @@
+id: cat.classifiers.pointed
+kind: statement
+cluster: cat-classifiers
+status: draft
+body: |-
+  **Theorem (the subobject classifier of pointed sets).** Let $\mathsf{Set}_\star$ be the category of pointed sets ([[cat.examples.pointed-sets]]).
+
+  1. A pointed map is monic if and only if it is injective.
+  2. Every corner in $\mathsf{Set}_\star$ has a pullback.
+  3. Let $\Omega = (\lbrace \mathsf{yes}, \mathsf{no} \rbrace, \mathsf{yes})$, with base point $\mathsf{yes}$, and let $\top \colon (\lbrace \ast \rbrace, \ast) \to \Omega$ be the only pointed map. This is a subobject classifier. The characteristic arrow of $s \colon (S, s_0) \to (X, x_0)$ has the value $\mathsf{yes}$ exactly on the image of $s$.
+  4. $\Omega$ has exactly one point, and $\bot = \top$. Nevertheless $\mathsf{Set}_\star$ is not degenerate.
+
+  So a category can have all pullbacks and a subobject classifier without being Cartesian closed. Pointed sets are not Cartesian closed by [[cat.closed.null-object]]. And here the two truth values *true* and *false*, as defined in [[cat.classifiers.false]], coincide, although $\Omega$ has two elements.
+
+  *The base point has no choice.* The image of every subobject of $(X, x_0)$ contains $x_0$. So a characteristic function says $\mathsf{yes}$ at the base point, and $\mathsf{yes}$ must be the base point of $\Omega$.
+source:
+  path: library/evidence/smith-classifiers.md
+references:
+- cat.classifiers.false
+- cat.closed.null-object
+- cat.examples.pointed-sets
+annotations:
+  provenance:
+  - 'Written by Archē for #522.'
+requires:
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: It defines subobject classifiers.
+- atom: cat.examples.pointed-sets
+  capability: read
+  reason: It defines the category.
+- atom: cat.classifiers.false
+  capability: read
+  reason: It defines ⊥.
+relations:
+- relation: same-idea-as
+  target: cat.classifiers.false-always.witness
+  reason: The same classifier with two marked elements instead of one.

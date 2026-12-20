@@ -1,7 +1,9 @@
 # What if nobody used the green?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M026 · #189](https://github.com/emanuelelongoni/arche/issues/189)
-· [Read and try](../study/yoneda.html)
+· Read and try
 · [Blueprint](../clusters/cat-yoneda.json)
 · [Drafts](../atoms/cat-yoneda/)
 · [Certificates](../../lean/Arche/Lessons/Category/Yoneda.lean)
@@ -11,27 +13,27 @@ Opening key `M026/S.p369-372/identity/covariant`. This guide contains answers.
 
 ## Five ways in
 
-1. [Two tiles](../study/yoneda.html). Bring sets and function composition.
+1. Two tiles. Bring sets and function composition.
    Try a target that includes one unused colour. If the poster changes,
    compare the two paths starting at the same painting. Ask which rule
    could survive all changes. The failure alone leaves this question open.
-2. [One question](../study/yoneda.html#one). The long entry builds
+2. One question. The long entry builds
    the square. A reader who knows functors can take the shorter entry.
    Either route gives the input direction and the naturality equation.
-   The optional [lamp](../study/forget.html#marks) uses group notation
+   The optional lamp uses group notation
    and postcomposition on singleton marks. Return at the question about
    one input. No group argument is required here.
-3. [Smith’s question](../study/yoneda.html#point). Try representing
+3. Smith’s question. Try representing
    the identity on Set. The two directions are written out, so one can
    try a domain before knowing Yoneda. The solution uses the construction
    in the one-question argument. A reader who needs that step can visit
    it and return to the same domain.
-4. [All domains](../study/yoneda.html#represent). Keep the first
+4. All domains. Keep the first
    solution closed to try both directions unaided. This extension asks
    explicitly for the covariant bijection. Choose the decoder as the
    natural transformation. Check that the encoder recovers even the
    identity and the constant at the answer.
-5. [Return](../study/yoneda.html#return). The receipt stands on its own.
+5. Return. The receipt stands on its own.
    Even allowing unseen colours leaves exactly two possible rules. A
    reader who used Yoneda on the decoder is revisiting the same evaluation
    formula. The extra work is recognising it, proving exhaustion and
@@ -125,11 +127,9 @@ acceptance. All records remain drafts.
 
 ## Reproduce
 
-Use the [study preview setup](../study/README.md) for Playwright.
 From the repository root run
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/yoneda.test.cjs
 python3 tools/source.py cat.yoneda.core.proof
 python3 tools/source.py S.p373-376.q01
 python3 tools/work.py coverage --edition S --passage S.p369-372 --unit S.p369-372

@@ -1,0 +1,47 @@
+id: cat.terminal.times-identity-faithful.witness-four-objects
+kind: witness
+cluster: cat-terminal
+status: draft
+body: |-
+  In the witness in the category of sets both products are empty, so there is only one function between them. Here the equality is read off from the definition of $f \times 1_Y$. So the reader sees where the first projection enters. The same argument works whenever both products exist and $f \circ \pi_1 = g \circ \pi_1$ for two different arrows $f$ and $g$.
+
+  Take the category with four objects from [[cat.terminal.projections-epic.witness-four-objects]]. Besides identities its arrows are $f, g \colon X \to X'$, $\pi_1 \colon V \to X$, $\pi_2 \colon V \to Y$ and $h \colon V \to X'$, with $f \ne g$ and
+  $$f \circ \pi_1 = h = g \circ \pi_1 .$$
+
+  *Step 1: both products exist.* The arrow $f \times 1_Y$ goes from a product of $X$ and $Y$ to a product of $X'$ and $Y$. The first one is $V$ with $\pi_1$ and $\pi_2$, as shown there. The second one is $V$ again, now with $h$ and $\pi_2$. To see this, let $a \colon S \to X'$ and $b \colon S \to Y$ be arrows. The arrows to $Y$ start at $V$ or at $Y$, and there is no arrow from $Y$ to $X'$. So $S = V$. There is only one arrow $V \to X'$ and only one arrow $V \to Y$, so $a = h$ and $b = \pi_2$. The only arrow $V \to V$ is $1_V$, and $h \circ 1_V = h$ and $\pi_2 \circ 1_V = \pi_2$.
+
+  *Step 2: the two arrows are equal.* By the definition of the componentwise arrow ([[cat.pairing.times]]), with pairs formed in the second product,
+  $$f \times 1_Y = \langle f \circ \pi_1,\ 1_Y \circ \pi_2 \rangle = \langle g \circ \pi_1,\ 1_Y \circ \pi_2 \rangle = g \times 1_Y .$$
+  The middle equation holds because $f \circ \pi_1 = g \circ \pi_1$. But $f \ne g$. $\blacksquare$
+
+  *Which arrow is it?* Both are arrows $V \to V$, so both are $1_V$.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.pairing.times
+- cat.terminal.projections-epic.witness-four-objects
+refutes: cat.terminal.times-identity-faithful
+annotations:
+  provenance:
+  - 'Written by Archē for #466.'
+requires:
+- atom: cat.terminal.projections-epic.witness-four-objects
+  capability: apply
+  reason: It builds the category and the first product.
+- atom: cat.products.binary
+  capability: apply
+  reason: Check that V is also a product of X′ and Y.
+- atom: cat.pairing.times
+  capability: apply
+  reason: The componentwise arrows are pairs of two composites.
+steps:
+- id: products
+  output: V is a product of X and Y, and also a product of X′ and Y.
+- id: equal
+  output: The two componentwise arrows are pairs with equal entries.
+  after:
+  - products
+lean:
+  path: lean/Arche/Lessons/Category/FourObjects.lean
+  declaration: Arche.Lessons.Category.FourObjects.timesIdentityWitness
+  scope: "The two products, f ≠ g, the equation f × 1 = g × 1, that this arrow is the identity of V, and the failure of the claim for all categories. The product of X′ and Y is secondProduct. The equation is proved from the two equal composites, as in step 2."

@@ -1,6 +1,8 @@
 # Which wire goes where?
 
-M017 · [Try the questions](../study/product-swap.html) · [Earlier dial](../study/pair-codes.html#prediction) · [Cluster](../clusters/cat-products.json) · [Issue 272](https://github.com/emanuelelongoni/arche/issues/272)
+The HTML reading described in this note has been retired. It remains in git history.
+
+M017 · Try the questions · Earlier dial · [Cluster](../clusters/cat-products.json) · [Issue 272](https://github.com/emanuelelongoni/arche/issues/272)
 
 ## What the two proofs share
 
@@ -27,20 +29,20 @@ the projections.
 
 ## Reading and prerequisites
 
-The [entry](../study/product-swap.html#rules) offers composition, identities,
+The entry offers composition, identities,
 function equality and the binary test. It assumes ordinary equality,
 ordered pairs and reading a small table. A reader who knows products may
-enter [47](../study/product-swap.html#readings) or
-[48](../study/product-swap.html#swap) directly. Each gives its own labels.
+enter 47 or
+48 directly. Each gives its own labels.
 At 47 the hints ask for the relevant product clause and then for one
 request. The one-cue suggestion uses functions. At 48 the first hint uses
 targets, the second uses pairing and composition. Neither proof needs the
 other proof open. Only the optional comparison imports
 [39](../atoms/cat-products/cat.products.comparison.proof-equations.yaml).
 
-At [rehearsal](../study/product-swap.html#cues), ℕ includes zero. Both
+At rehearsal, ℕ includes zero. Both
 hints require only functions and reading coordinates. At
-[the dial](../study/product-swap.html#dial), the first hint uses the
+the dial, the first hint uses the
 printed order and the second asks how to read an inverse through both
 projections. The solution uses the original products and the result of
 48. Compare a wrong target with a wrong yet well-typed connection.
@@ -69,18 +71,14 @@ The [group argument](../atoms/products/grp.products.product-commutative-associat
 reverses requests in part 1 for a specific group product. Its homomorphisms
 and relabelling claims remain distinct. The archived parent and pending
 citations supply no live premise. The step at 47 also occurs in the
-[internal group reading](../study/internal-groups.html), where the product
+internal group reading, where the product
 family has more structure.
 
 ## Reproduce the checks
 
-Use the [study setup](../study/README.md) and [shared pins](two-point-action.md).
 Run from the root with a local Playwright installation.
 
 ```sh
-export NODE_PATH="$PWD/build/study/node_modules"
-node --test --test-concurrency=1 tests/product-swap.test.cjs tests/pair-codes.test.cjs
-ARCHE_EVIDENCE_READING=product-swap node --test tests/evidence-notes.test.cjs
 python3 tools/source.py S.p132-135.q02.answer
 python3 tools/source.py cat.products.left-alone
 python3 tools/source.py cat.products.order.proof
@@ -114,12 +112,9 @@ The earlier comparison and desks additionally report Classical.choice.
 `M017/S.p132-135/swap/triangles` contributes the two challenges, the
 comparison in §12.4(b) and the original tests above as drafts. Independent
 mathematical and assembled reading review on the proposed revision remain
-open. Owner acceptance is unassessed. The next suggested claim under
-[#180](https://github.com/emanuelelongoni/arche/issues/180) is
-`M017/S.p132-135/terminal/both-orders`. Preserve the intact 49, the
-contrast with 50 and the projection question in 51 before the first
-proof. Start by deriving existence in both orders from terminality alone
-and recover the two isomorphisms. Keep 50, both sides of 51, 52 and its
-answer on 136, and 53 onward open. The
-[earlier handoff](pair-codes.md) retains the other survey obligations,
-including the alternative argument for 39.
+open. Owner acceptance is unassessed. The place
+`M017/S.p132-135/terminal/both-orders`, named here as the next one, is covered. Since #494 and #495 Theorems 49 to 58 are
+covered in [`cat-terminal`](../clusters/cat-terminal.json) and
+[`cat-pairing`](../clusters/cat-pairing.json). The
+[earlier handoff](pair-codes.md) says where the other
+passages of Chapters 11 to 14 are, including the second argument for 39.

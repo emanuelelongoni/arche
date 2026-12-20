@@ -1,7 +1,9 @@
 # Can I keep my reading?
 
-M097 · [Question](../study/attachment.html) · [Correction](../study/attachment.html#history) ·
-[Practice](../study/attachment.html#practice) · [M063 guide](topology.md)
+The HTML reading described in this note has been retired. It remains in git history.
+
+M097 · Question · Correction ·
+Practice · [M063 guide](topology.md)
 
 ## Reading the correction
 
@@ -60,44 +62,19 @@ search or separate computational replay is claimed.
 
 ## Reproduce
 
-Use the [offline entry](../study/attachment.html) or enter at
-[the edition note](../study/attachment.html#history). Keep an earlier
-tab open. You can re-enter an old attempt locally and compare, without
-recording a visit or awarding credit. The question and practice survive
-a detour in another tab. Notes last until reload. Without scripts native
-disclosures work, though browser Find can open them.
-
-From the root with the [preview dependencies](../study/README.md) run
-
 ```sh
-python3 tools/study_revision.py --route attachment
 python3 tools/source.py B.p083-086.attachment
 python3 tools/source.py top.limits.attachment.transfer.proof
 python3 tools/work.py coverage --edition B --passage B.p083-086
-python3 tools/work.py rehearse
 python3 tools/validate_atoms.py --report
-python3 tools/validate_atoms.py --study library/study/attachment.html
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 -m pytest -q tests
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/attachment.test.cjs tests/topology.test.cjs tests/gluing.test.cjs
 cd lean
 lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda
 lake env lean ../tests/attachment.lean
 lake env lean ../tests/topology.lean
 ```
-
-Open the file printed by the first command. *Inspect the changes* models
-the disputed inputs against today’s reading. It publishes only the
-repaired answer. For a real comparison, run the same command with
-`--since` and the JSON beside a previous build. The construction and
-task survive a rule change. The corresponding trial, the transport
-argument and the return to practice need a fresh reading. The proof of
-the four cases uses the quotient directly, so a change only to the
-finest claim need not invalidate that proof. These input comparisons
-confer no mathematical or editorial verdict. The catalogue checks the
-labelled extrema, targets and links. Human and independent checks of
-the surrounding prose remain necessary.
 
 ## Assignment and continuation
 

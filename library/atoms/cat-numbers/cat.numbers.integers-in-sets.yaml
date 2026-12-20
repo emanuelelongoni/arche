@@ -1,0 +1,40 @@
+id: cat.numbers.integers-in-sets
+kind: statement
+cluster: cat-numbers
+status: draft
+body: |-
+  **Theorem (the construction gives the integers).** Let $f$, $g$, $E$, $p$, $q$ and $I$ be as in [[cat.numbers.integers]].
+
+  1. *On numerals, in every category in which the construction is possible.* Put $[n] = s^n \circ z$. For natural numbers $m_1, n_1, m_2, n_2$ let
+     $$w = \langle \langle [m_1], [n_1] \rangle, \langle [m_2], [n_2] \rangle \rangle \colon 1 \to (N \times N) \times (N \times N) .$$
+     Then $f \circ w = [m_1 + n_2]$ and $g \circ w = [m_2 + n_1]$.
+
+  Now let $C$ be the category of sets and $N = \mathbb{N}$, with $E$ the set of all pairs of pairs on which $f$ and $g$ agree.
+
+  2. *The relation.* $((m_1, n_1), (m_2, n_2)) \in E$ if and only if $m_1 + n_2 = m_2 + n_1$. This is an equivalence relation $\sim$ on $\mathbb{N} \times \mathbb{N}$, and $p$ and $q$ are its two projections.
+  3. *The quotient.* The equivalence projection of $p$ and $q$, that is, the smallest equivalence relation that joins $p(x)$ to $q(x)$ for every $x \in E$, is $\sim$ itself. So for $I$ we can take the set of classes of $\sim$, with $i(m, n) = [(m, n)]$.
+  4. *The integers.* The rule $[(m, n)] \mapsto m - n$ is a bijection from $I$ to $\mathbb{Z}$.
+source:
+  path: library/evidence/smith-numbers.md
+references:
+- cat.numbers.integers
+annotations:
+  provenance:
+  - 'Written by Archē for #526.'
+requires:
+- atom: cat.numbers.integers
+  capability: read
+  reason: It defines the objects and arrows.
+- atom: cat.forks.generated
+  capability: read
+  reason: It defines the equivalence projection of two functions.
+- atom: cat.quotients.classes
+  capability: read
+  reason: I is a set of classes.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Clause 2 says that a relation is an equivalence relation.
+relations:
+- relation: uses
+  target: cat.forks.kernel-pair
+  reason: An equivalence relation is the equivalence projection of its two projections.

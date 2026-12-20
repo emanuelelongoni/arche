@@ -1,6 +1,8 @@
 # Can you send just one number?
 
-[M066 · #229](https://github.com/emanuelelongoni/arche/issues/229) · [Study](../study/countable-base.html) · [Cluster](../clusters/top-base.json) · [Lean](../../lean/Arche/Lessons/CountableBase.lean) · [Import checks](../../tests/countable_base.lean)
+The HTML reading described in this note has been retired. It remains in git history.
+
+[M066 · #229](https://github.com/emanuelelongoni/arche/issues/229) · Study · [Cluster](../clusters/top-base.json) · [Lean](../../lean/Arche/Lessons/CountableBase.lean) · [Import checks](../../tests/countable_base.lean)
 
 Opening demand `M066/M066.q05/separability/marked-balls`. The two
 implications answer the same request. The reverse one also works in
@@ -8,7 +10,7 @@ every topological space. The following notes include solutions.
 
 ## Ways in
 
-* [The map](../study/countable-base.html#maps) starts from points, subsets,
+* The map starts from points, subsets,
   natural numbers and elementary real inequalities. Keep the introduction
   for a picture of a ball or skip it and work directly with B(x,r).
   The first hint fixes x, the second estimates the two legs of a triangle.
@@ -17,22 +19,22 @@ every topological space. The following notes include solutions.
   which simultaneous choices are actually made. Compare a different
   family of radii by checking countability and an arbitrarily small
   positive member, then rerun the two inequalities.
-* [One point](../study/countable-base.html#local) starts with the two
+* One point starts with the two
   quantifier orders. Use the first hint on any base and the second on
   a discrete space. For the last implication of the failure use the
   [choice direction](../atoms/top-base/top.base.choose.proof.yaml).
   No metric is needed until testing if the counterexample survives
   the restriction to metric spaces.
-* [The signal](../study/countable-base.html#signals) starts from
+* The signal starts from
   functions on the natural numbers. The prefix base and metric are
   given. First try letting the choice of card depend on n. The second
   hint suggests disagreeing at one beat or padding with off. For a
   direct entry, the solution supplies the diagonal and the singleton
   argument. For the second countability step use the marked-ball result.
-  The [Count task](../study/evaluation.html#boundary) asks a different
+  The Count task asks a different
   question about existence of a single code for each whole signal.
   Leave the original tab open, follow *Try finite requests*, then close
-  the detour. The [moving sensor](../study/family.html#diagonal) link
+  the detour. The moving sensor link
   compares fixed input tests. Its continuity problem uses
   [pointwise topology](../atoms/top-family/top.family.product.yaml)
   on continuous real functions. No continuity of evaluation is inferred
@@ -97,11 +99,9 @@ spaces or infinite signals. There is no finite replay.
 
 ## Reproduce
 
-From the repository root, use the [study setup](../study/README.md)
-and the pinned Lake environment. A private book is unnecessary.
+A private book is unnecessary.
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/countable-base.test.cjs tests/evaluation.test.cjs tests/family.test.cjs
 python3 tools/validate_atoms.py --report
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
@@ -115,10 +115,7 @@ lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTh
 lake env lean ../tests/countable_base.lean
 lake env lean --stdin < ../build/atom-declarations.lean
 ```
-
-The [tests](../../tests/countable-base.test.cjs) use a 320-pixel
-offline viewport, keyboard activation, both script modes and returns
-to the original notes. Lean checks the declaration types and named
+Lean checks the declaration types and named
 dependencies and rejects axioms outside `propext`, `Classical.choice`
 and `Quot.sound`. This cannot establish that the prose accurately
 explains the declarations. Independent mathematical, source and

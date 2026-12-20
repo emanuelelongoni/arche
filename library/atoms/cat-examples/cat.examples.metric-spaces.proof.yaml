@@ -1,0 +1,52 @@
+id: cat.examples.metric-spaces.proof
+kind: proof
+cluster: cat-examples
+status: draft
+proves: cat.examples.metric-spaces
+body: |-
+  *Idea.* Two steps that do not increase distances do not increase them together.
+
+  *Step 1: the identity.* Here $d(1_X(x), 1_X(y)) = d(x, y)$, and equality is allowed.
+
+  *Step 2: the composite.* Let $x, y \in X$. Then
+  $$d''(g(f(x)), g(f(y))) \le d'(f(x), f(y)) \le d(x, y) .$$
+  The first inequality is the condition on $g$ for the two points $f(x)$ and $f(y)$ of $Y$. The second is the condition on $f$ for $x$ and $y$.
+
+  *Step 3: the category.* Steps 1 and 2 are conditions (I) and (II) of [[cat.examples.concrete]] for the non-expansive maps as admissible functions. $\blacksquare$
+
+  *What was not used.* The proof uses that $\le$ on the real numbers is reflexive and transitive. The laws of a metric, such as the triangle inequality, are not needed. They only select the objects.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.examples.concrete
+annotations:
+  provenance:
+  - 'Written by Archē for #486.'
+requires:
+- atom: cat.examples.concrete
+  capability: apply
+  reason: Step 3 verifies its two conditions.
+- atom: top.base.metric
+  capability: read
+  reason: The distances are values of metrics.
+relations:
+- relation: same-idea-as
+  target: cat.examples.orders.proof
+  reason: There an inequality between two elements is passed through the maps, here a bound on a distance.
+steps:
+- id: identity
+  output: The identity function keeps all distances.
+- id: composite
+  output: The two inequalities are chained.
+- id: category
+  after:
+  - identity
+  - composite
+  output: The two conditions for a concrete category hold.
+lean:
+  path: lean/Arche/Lessons/Category/StructuredCategories.lean
+  declaration: Arche.Lessons.Category.StructuredCategories.metric_spaces
+  scope: >-
+    All metric spaces in every universe. The three clauses are steps 1 to 3, and the composite is the
+    written chain of two inequalities. metric_examples certifies the maps x ↦ x/2 and x ↦ 2x on the real
+    line, and the remark on spaces with at most one point.

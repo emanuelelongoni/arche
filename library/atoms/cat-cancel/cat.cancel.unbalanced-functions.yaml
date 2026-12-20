@@ -1,0 +1,47 @@
+id: cat.cancel.unbalanced-functions
+kind: statement
+cluster: cat-cancel
+status: draft
+body: |-
+  **Theorem (monic and epic without an inverse, among functions).** In each of the following categories the given arrow is monic and epic, but it is not an isomorphism. So none of these categories is balanced ([[cat.cancel.balanced]]).
+
+  1. *Ordered sets.* In the category of partially ordered sets with monotone maps, and also in that of preordered sets: the identity function from $\{0, 1\}$ ordered by equality alone to $\{0, 1\}$ with $0 \le 1$.
+  2. *Monoids.* In the category of monoids: the inclusion of the positive integers in the positive rational numbers, both with multiplication.
+  3. *Spaces.* In the category of topological spaces: the map
+     $$w \colon [0, 1) \to S^1, \qquad w(t) = (\cos 2\pi t, \sin 2\pi t) ,$$
+     that wraps the half-open interval once round the unit circle.
+
+  The category of sets is balanced ([[cat.cancel.set]]). The arrows in clauses 1 and 3 are even bijections. Their inverse functions exist but are not arrows.
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.cancel.balanced
+- cat.cancel.set
+annotations:
+  provenance:
+  - 'Written by Archē for #479.'
+requires:
+- atom: cat.cancel.balanced
+  capability: read
+  reason: The theorem says that three categories do not have this property.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: In each clause the arrow has no inverse.
+- atom: cat.iso.category-of-functions
+  capability: read
+  reason: The arrows in all three categories are functions.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The arrows in clause 1 are monotone maps.
+- atom: top.limits.continuity
+  capability: read
+  reason: The arrows in clause 3 are continuous maps.
+relations:
+- relation: illuminates
+  target: grp.order.false-monotone-bijection-is-isomorphism
+  reason: The order in its witness is the one in clause 1. Here the bijection is shown to be monic and
+    epic.
+- relation: illuminates
+  target: cat.cancel.balance
+  reason: These are failures of balance among categories of functions. The witness there is a category
+    whose arrows are not given as functions.

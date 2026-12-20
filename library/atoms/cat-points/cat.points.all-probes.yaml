@@ -1,0 +1,27 @@
+id: cat.points.all-probes
+kind: statement
+cluster: cat-points
+status: draft
+body: |-
+  **Theorem (arrows are determined by generalised elements).** For parallel arrows $f, g \colon X \to Y$ of any category the following are equivalent.
+
+  1. $f = g$.
+  2. $f \circ s = g \circ s$ for every generalised element $s$ of $X$, of every shape.
+  3. $f \circ 1_X = g \circ 1_X$. That is, $f$ and $g$ agree on the one generalised element $1_X$, of shape $X$.
+
+  So with all shapes allowed, agreement on elements is enough for equality in every category. With only one shape $S$ allowed, for all $X$, it is enough exactly when $S$ is a separator. Points are the shape $1$, and they are enough in sets and not in groups ([[cat.points.sets]], [[cat.points.groups]]).
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.points.groups
+- cat.points.sets
+annotations:
+  provenance:
+  - 'Written by Archē for #493.'
+requires:
+- atom: cat.points.generalised
+  capability: read
+  reason: The second condition ranges over generalised elements.
+- atom: cat.receipts.separator
+  capability: read
+  reason: Points, separators and well-pointed categories are defined there.

@@ -1,0 +1,32 @@
+id: cat.families.finite-coproducts
+kind: statement
+cluster: cat-families
+status: draft
+body: |-
+  **Theorem (finite coproducts, by duality).** Let $C$ be a category.
+
+  1. *Uniqueness.* Let $P$ with injections $i_j$ and $Q$ with injections $k_j$ be coproducts of the same family $(X_j)_{j \in J}$. Then there is exactly one isomorphism $f \colon P \to Q$ with $f \circ i_j = k_j$ for all $j$.
+  2. *Regrouping.* Let the coproducts $X_1 + X_2$, $(X_1 + X_2) + X_3$, $X_2 + X_3$ and $X_1 + (X_2 + X_3)$ be given. Then $(X_1 + X_2) + X_3$ and $X_1 + (X_2 + X_3)$, with the composite injections, are both coproducts of $X_1, X_2, X_3$. So there is exactly one isomorphism between them that commutes with the three injections.
+  3. *One factor.* Every object $X$, with $1_X$ as its only injection, is a coproduct of the family with the single member $X$.
+  4. *Finite coproducts.* $C$ has all finite coproducts if and only if it has an initial object and all binary coproducts.
+
+  These are the duals of [[cat.families.comparison]], [[cat.families.regroup]] and [[cat.families.finite-products]].
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.families.comparison
+- cat.families.finite-products
+- cat.families.regroup
+annotations:
+  provenance:
+  - 'Written by Archē for #496.'
+requires:
+- atom: cat.families.coproduct
+  capability: read
+  reason: All clauses are about coproducts of families.
+- atom: cat.cancel.initial
+  capability: read
+  reason: Clause 4 asks for an initial object.
+- atom: cat.iso.isomorphic
+  capability: read
+  reason: Clauses 1 and 2 are about isomorphisms.

@@ -1,6 +1,8 @@
 # Recovering a linear map · M030 · #193
 
-Open [Can three readings agree?](../study/basis-extension.html) offline.
+The HTML reading described in this note has been retired. It remains in git history.
+
+Open Can three readings agree? offline.
 This guide contains solutions.
 
 * Start with **Try the survey**. Write down both ways to make the diagonal
@@ -12,7 +14,7 @@ This guide contains solutions.
   support of each expansion is finite. The basis need not be finite.
   Try the direct sum before opening its proof and return to the same
   extension argument. No prior survey calculation is assumed.
-* [Start at the functional](../study/basis-extension.html#functional).
+* Start at the functional.
   Check both cases of support membership. Choose **Open the extension
   question** to work through the rule, or **Open the hillside survey**
   to try the full question. Both links work on a first visit. Use the
@@ -133,11 +135,7 @@ try **M030/L.x3.1/congruence/equivalence** on page 168.
 
 ## Replay
 
-From the repository root, with the [preview dependencies](../study/README.md)
-installed, run
-
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/basis-extension.test.cjs
 python3 tools/source.py L.p093-096.extension
 python3 tools/source.py lin.maps.concatenate.proof
 python3 tools/work.py coverage --edition L --sources L --passage L.p105-108 --unit L.p105-108

@@ -1,0 +1,39 @@
+id: cat.subobjects.inclusions
+kind: statement
+cluster: cat-subobjects
+status: draft
+body: |-
+  **Theorem (injections are inclusions after a change of names).** Let $X$ be a set. For a subset $R \subseteq X$ write $i_R \colon R \to X$ for its inclusion.
+
+  1. If $R \subseteq X$ and $u \colon S \to R$ is a bijection, then $i_R \circ u \colon S \to X$ is monic, and its image is $R$.
+  2. Let $s \colon S \to X$ be monic, with image $s[S]$. There is exactly one function $u_s \colon S \to s[S]$ with $i_{s[S]} \circ u_s = s$, and it is a bijection. So $(S, s)$ is equivalent to the subset $s[S]$ with its inclusion.
+  3. For a fixed set $S$, the rules
+     $$(R, u) \longmapsto i_R \circ u \qquad \text{and} \qquad s \longmapsto (s[S], u_s)$$
+     are inverse to each other. They match the pairs of a subset $R \subseteq X$ and a bijection $u \colon S \to R$ with the monic arrows $S \to X$.
+
+  So a monic arrow $S \to X$ contains two pieces of information: which subset of $X$ it reaches, and how the elements of $S$ name the elements of that subset. In $\mathrm{Sub}(X)$ only the first is kept ([[cat.receipts.image]]).
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.receipts.image
+annotations:
+  provenance:
+  - 'Written by Archē for #518.'
+requires:
+- atom: cat.subobjects.subobject
+  capability: read
+  reason: Part 2 speaks of equivalent subobjects.
+- atom: cat.cancel.mono
+  capability: read
+  reason: The theorem describes the monic arrows into a set.
+- atom: cat.quotients.maps
+  capability: read
+  reason: The image and the inclusion are defined there.
+- atom: cat.quotients.bijection
+  capability: read
+  reason: The functions u are bijections.
+relations:
+- relation: specialises
+  target: cat.quotients.comparison
+  reason: For an injective function the classes of equal outputs have one element each, and the factorisation
+    there becomes the one here.

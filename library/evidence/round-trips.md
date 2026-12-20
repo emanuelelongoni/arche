@@ -1,6 +1,8 @@
 # Two ways to start a round trip
 
-M013 · [Study the question](../study/round-trips.html) · [Cluster](../clusters/cat-arrows.json) · [Lean source](../../lean/Arche/Lessons/Category/RoundTrips.lean) · [Import checks](../../tests/round_trips.lean)
+The HTML reading described in this note has been retired. It remains in git history.
+
+M013 · Study the question · [Cluster](../clusters/cat-arrows.json) · [Lean source](../../lean/Arche/Lessons/Category/RoundTrips.lean) · [Import checks](../../tests/round_trips.lean)
 
 ## What changes as you go
 
@@ -25,7 +27,7 @@ the first difference in a new rule, so it is related practice. Neither
 interaction earns credit. Entry readiness is unassessed. The page uses
 the existing reader's native disclosures. With scripts enabled the closed
 answers stay outside browser Find. Without them Find can open disclosures.
-Notes live only in the open page. The detour to [M063](../study/topology.html#open-sets)
+Notes live only in the open page. The detour to M063
 opens the inverse image reminder in a new tab. Close it and use *Resume my
 test on the spaces* to focus the same attempt.
 
@@ -83,36 +85,36 @@ topological development in §2.9. The lesson brings the family conditions
 forward to the point where composition is needed.
 
 Principal key `M013/S.p033-036/inverse/round-trips`, linked to
-`M013/S.p029-032/arrows/pointwise`. All ten original passage surveys stay
-open. For the next demands prefix each key with `M013/<unit>/`. Preserve
-diagrams, side arguments, footnotes and questions at their starts.
+`M013/S.p029-032/arrows/pointwise`. The
+claims, examples and reader questions of Chapters 1 and 2 that the
+[index of Chapters 1 to 26](../index/S/README.md) lists are held by atoms
+since issue #466. The keys below, prefixed by `M013/<unit>/`, are kept as names of
+places. The surveys of the front matter, diagrams and footnotes are not recorded
+as done.
 
-| Unit | Located contribution and next demand |
+| Unit | Located contribution, and where the rest is |
 | --- | --- |
 | S.p001-004 | `edition/front` Check cover, blank, title, edition and publication notes against the fingerprint. |
 | S.p005-008 | `contents/early` Align the early chapter headings, preliminary definitions and interludes with the contents. |
 | S.p009-012 | `contents/later` Continue the section alignment and check the transition to the later chapters. |
 | S.p013-016 | `preface/reading` Finish the contents and recover the preface's route and exercise guidance. |
 | S.p017-020 | §1.1(a) examples 1–2 on 19–20 (1–2) motivate [families](../atoms/cat-arrows/cat.arrows.families.yaml). `families/orders` Finish the preface, epigraphs, blank-page disposition, ordered structures and the transition to functors. |
-| S.p021-024 | Chapter 2 opening on 24 (6) returns to groups. `levels/objects` Finish §§1.1–1.3, the optional jump and Definition 1 continuing onto 25. |
-| S.p025-028 | `pairing/products` Check group examples, object conventions and notation, then Definitions 2–7 including quotient schemes and well-definedness on 29. Coordinate with M017. |
-| S.p029-032 | Definition 9 on 30 (12), Theorem 2 with §2.4(d) on 31–32 (13–14) and the first clause of Definition 10 on 32 (14). `hom/identity-right` Reconstruct the identity and inverse calculations. Also open are normality, Theorem 1, all six examples, automorphisms and the table continuing on 33. |
-| S.p033-036 | Theorem 4 on 33–34 (15–16), both implications. `injection/no-retraction` Take the integer inclusion and footnote 6, track Definition 11 and the proof deferred to §8.1. Preserve the table, products, quotients, Theorem 3 and the construction arguments in Theorems 6–9. |
-| S.p037-039 | Definition 12 on 38–39 (20–21). `families/selection` Resume §2.8 from 36, complete the discussion and examples in §2.9, and carry the closing size question into M014. |
+| S.p021-024 | Chapter 2 opening on 24 (6) returns to groups. `levels/objects` Definition 1 is in [`grp.foundations.group`](../atoms/foundations/grp.foundations.group.yaml). §§1.2–1.3 state no claim that the index lists. |
+| S.p025-028 | `pairing/products` The group examples, the remark on objects and Definitions 2–7 with quotient schemes are covered, see [Chapter 2](../index/S/chapter-2.md). |
+| S.p029-032 | Definition 9 on 30 (12), Theorem 2 with §2.4(d) on 31–32 (13–14) and the first clause of Definition 10 on 32 (14). `hom/identity-right` The identity and inverse calculations, normality, Theorem 1, the examples, the automorphisms and the table on 33 are covered, see [Chapter 2](../index/S/chapter-2.md). |
+| S.p033-036 | Theorem 4 on 33–34 (15–16), both implications. `injection/no-retraction` is covered by [`cat.cancel.integers-in-reals`](../atoms/cat-cancel/cat.cancel.integers-in-reals.yaml), and Theorem 5, whose proof is deferred to §8.1, by [`cat.cancel.monic-groups`](../atoms/cat-cancel/cat.cancel.monic-groups.yaml). Definition 11, Theorem 3 and Theorems 6–9 are in [Chapter 2](../index/S/chapter-2.md). |
+| S.p037-039 | Definition 12 on 38–39 (20–21). `families/selection` §2.8 is in [`cat.iso.the-klein-group`](../atoms/cat-iso/cat.iso.the-klein-group.yaml), the examples of §2.9 are in [Chapter 2](../index/S/chapter-2.md), and the closing question on size is set in [a problem](../atoms/cat-size/x.cat.size.all-groups.yaml). |
 
-Next independent task **M013/S.p029-032/hom/identity-right** under
-[#176](https://github.com/emanuelelongoni/arche/issues/176). Follow Smith's
-right-hand calculation on printed page 12 and compare with
-[the existing cancellation route](../atoms/homomorphisms/grp.homs.hom-preserves-structure.proof-cancel-in-the-target.yaml).
-Keep the distinction between an inverse element and an inverse function.
-This is proposed work. No new issue or claim is implied.
+The slice `M013/S.p029-032/hom/identity-right`, once named here as the next one,
+is Smith's right-hand calculation on printed page 12. It is held by
+[the proof that cancels in the target](../atoms/homomorphisms/grp.homs.hom-preserves-structure.proof-cancel-in-the-target.yaml).
+An inverse element and an inverse function are different things there.
 
 ## Replay
 
-Use the [preview setup](../study/README.md) for Playwright. From the root run
+From the root run
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/round-trips.test.cjs
 python3 tools/source.py S.p017-020.families
 python3 tools/source.py S.p033-036.inverse
 python3 tools/source.py cat.arrows.reversible.proof

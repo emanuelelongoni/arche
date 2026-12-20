@@ -1,0 +1,75 @@
+id: x.cat.diagram-size.five-queries.solution
+kind: solution
+cluster: cat-diagram-size
+status: draft
+body: |-
+  (a) *The products of $X$ and $Y$.* A cone has legs $a \colon V \to X$ and $b \colon V \to Y$ with $1_X \circ a = a$ and $1_Y \circ b = b$. These equations always hold. So the cones are the same as without the two identity arrows, namely all wedges, and the limits are the same too: the products of $X$ and $Y$. An identity arrow in a diagram never asks for anything ([[cat.diagram-size.same-cones]]).
+
+  (b) *The isomorphisms into $X$.* A cone is any arrow $c \colon V \to X$. So an arrow $\lambda \colon L \to X$ is a limit if each $c$ is $\lambda \circ u$ for exactly one $u$.
+
+  - If $\lambda$ is an isomorphism, this holds, with $u = \lambda^{-1} \circ c$.
+  - Let $\lambda$ be a limit. Then $1_X = \lambda \circ u$ for some $u$. Both $1_L$ and $u \circ \lambda$ solve $\lambda \circ v = \lambda$, the second because $\lambda \circ u \circ \lambda = \lambda$. There is only one solution, so $u \circ \lambda = 1_L$. So $\lambda$ is an isomorphism.
+
+  (c) *The products of three objects.* A cone is an object with any arrows to $X$, $Y$ and $Z$. The definition of a limit is now the definition of a product of the family $X, Y, Z$ ([[cat.families.product]]).
+
+  (d) *Copies of $X$.* A cone has legs $a \colon V \to X$ and $b \colon V \to Y$ with $f \circ a = b$. So $b$ is forced by $a$, and $a$ is free. If $u$ respects the leg to $X$, it respects the leg to $Y$ as well. So everything depends on the leg to $X$ only, as in (b). The limits are the objects $L$ with the legs $o$ and $f \circ o$, for an isomorphism $o \colon L \to X$. The simplest one is $X$ with $1_X$ and $f$.
+
+  (e) *Copies of $X$ again.* A cone has legs $a \colon V \to X$, $b \colon V \to Y$, $c \colon V \to Z$ with $f \circ a = b$ and $g \circ a = c$. Again $a$ is free and decides everything. The limits are the objects $L$ with the legs $f \circ o$, $o$ and $g \circ o$, to $Y$, $X$ and $Z$, for an isomorphism $o \colon L \to X$. The simplest one is the wedge itself, completed by $1_X$.
+
+  *The last questions.* In (b), (d) and (e) a limit exists in every category, and $X$ is the vertex of one. This is [[cat.diagram-size.first-index]]. In (a) and (c) a product need not exist. In the category with two objects and only identity arrows, two different objects have no product, because no object has arrows to both. The same category refutes (c), with $X, Y, Z$ taken as $X, Y, Y$. And when a product exists, its vertex need not be one of the given objects. In sets, let $X$, $Y$ and $Z$ have two elements each. Then the products in (a) have four elements and the products in (c) have eight. $\blacksquare$
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.diagram-size.first-index
+- cat.diagram-size.same-cones
+- cat.families.product
+solves: x.cat.diagram-size.five-queries
+annotations:
+  provenance:
+  - 'Written by Archē for #510.'
+requires:
+- atom: cat.families.sets
+  capability: apply
+  reason: In sets, the set of families is a product, so its elements can be counted.
+- atom: cat.families.comparison
+  capability: apply
+  reason: Any two products of the same family are isomorphic, so they have the same number of elements.
+- atom: cat.limits.limit
+  capability: apply
+  reason: Compare with the definition of a limit.
+- atom: cat.families.product
+  capability: apply
+  reason: Recognise products.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Check both equations for an inverse.
+- atom: cat.diagram-size.same-cones
+  capability: apply
+  reason: Leave out identity arrows.
+- atom: cat.diagram-size.first-index
+  capability: apply
+  reason: Diagrams that start at one object.
+steps:
+- id: identities
+  output: Identity arrows ask for nothing.
+- id: single
+  output: Limits over one object are isomorphisms.
+- id: discrete
+  output: Three objects give a product of three.
+- id: start
+  output: If all arrows start at X, only the leg to X counts.
+  after:
+  - single
+- id: existence
+  output: Products can fail to exist, copies of X cannot.
+  after:
+  - identities
+  - discrete
+  - start
+lean:
+  path: lean/Arche/Lessons/Category/DiagramClosure.lean
+  declaration: Arche.Lessons.Category.DiagramClosure.fiveQueries
+  scope: >-
+    The answers (a) to (e) in any category. The argument for (b) is isoTest, and (d) and (e) come
+    from the theorem on a first index. The last questions are lastQuestions: the category with two
+    objects and only identity arrows is Discrete Bool, and products of two and of three copies of the set Bool have four and eight elements. This is in the first universe of Lean.

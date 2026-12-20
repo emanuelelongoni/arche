@@ -1,6 +1,8 @@
 # Which lamps go dark?
 
-Start with [the proposed criterion](../study/infinity.html#build).
+The HTML reading described in this note has been retired. It remains in git history.
+
+Start with the proposed criterion.
 This guide contains solutions. [M072, #235](https://github.com/emanuelelongoni/arche/issues/235)
 asks for a construction. It also recovers a missing condition in a passage
 belonging to [M064, #227](https://github.com/emanuelelongoni/arche/issues/227).
@@ -43,16 +45,16 @@ We use that implication precisely where we take arbitrary compact omissions.
 
 ## Choose a way in
 
-* [The whole challenge](../study/infinity.html#build) assumes sets and functions.
+* The whole challenge assumes sets and functions.
   Review the definitions or skip them. The second hint supplies two compact-set
   laws. Try the test before the next task, which gives the topology.
-* [The sequence](../study/infinity.html#travel) uses the rule as given.
+* The sequence uses the rule as given.
   Check which set chooses the cutoff, then try the later question about
   failure of convergence. An old open and a general neighbourhood of an
   old point play different roles.
-* [The lamps](../study/infinity.html#lamps) can be entered directly.
+* The lamps can be entered directly.
   The two programmes separate eventual escape from merely having no old
-  limit. Compare with [the switchboard](../study/windows.html#switch)
+  limit. Compare with the switchboard
   and return to the same prediction. The limit lamp is in the panel.
   The hub is outside it. A reader who has used the earlier hints or solutions
   can compare their own method with the worked one. This is assisted practice
@@ -68,18 +70,18 @@ The names here are `top.infinity.*` and `x.top.infinity.*`. All are drafts.
 
 * M064 supplies the [local convention](../atoms/top-family/top.family.compact.yaml)
   from Definition 2.7 (PDF 51, printed 51, y 513.4).
-  Its [evaluation problem](../study/family.html#rectangle) needs a smaller
+  Its evaluation problem needs a smaller
   neighbourhood inside a prescribed open. Here we only need one compact
   neighbourhood at each point. We use `Local` with that exact meaning.
 * M066 supplies [density by opens](../atoms/top-base/top.base.dense.yaml).
   M067 supplies the disjoint pair test, closedness of compact sets in
   Hausdorff spaces, and the closed-subset compactness law.
   The latter is `top.sep.cut`, a quoted result. The
-  [shrinking argument](../study/separation.html#shrink) is a detour.
-* M068’s [finite cover argument](../study/tube.html#rail) carries
+  shrinking argument is a detour.
+* M068’s finite cover argument carries
   finitely many local choices across a product. Here taking one member
   first creates the compact set to cover. No product or tube lemma is needed.
-* M069’s [metric tail](../study/baire.html#book) uses distances.
+* M069’s metric tail uses distances.
   The tail here only tests opens, as in the natural-number instance of
   M062’s [net limit](../atoms/top-nets/top.net.limits.yaml).
   No metrisability, compact exhaustion or sequential characterisation of
@@ -153,8 +155,7 @@ revisions and reviews before using any key. Start with the first.
 
 ## Reproduce
 
-Use the [study setup](../study/README.md#reproduce-the-checks) with a pinned
-Lake cache. Run the following from the repository root. Add `--copy "$PDF"`
+Run the following from the repository root. Add `--copy "$PDF"`
 to the first command for an optional local edition check.
 
 ```sh
@@ -162,8 +163,6 @@ python3 tools/source.py B.p094-097.infinity
 python3 tools/source.py top.infinity.printed
 python3 tools/work.py coverage --edition B --passage B.p094-097 --unit B.p094-097
 python3 tools/work.py coverage --edition B --passage B.p098-101 --unit B.p098-101
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/infinity.test.cjs
-ARCHE_EVIDENCE_READING=infinity NODE_PATH="$PWD/build/study/node_modules" node --test tests/evidence-notes.test.cjs
 python3 tools/validate_atoms.py --report
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check

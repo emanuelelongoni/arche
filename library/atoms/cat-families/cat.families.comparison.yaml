@@ -1,0 +1,22 @@
+id: cat.families.comparison
+kind: statement
+cluster: cat-families
+status: draft
+body: |-
+  In any category let $P$ with projections $p_j$ and $Q$ with projections $q_j$ both be products of the same family $(X_j)_{j \in J}$. Then there is exactly one isomorphism $f : P \to Q$ with $q_j \circ f = p_j$ for every $j \in J$.
+
+  In short, a product of a family is unique up to a unique isomorphism that commutes with the projections.
+source:
+  path: library/evidence/smith-products.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #497.'
+requires:
+- atom: cat.families.product
+  capability: read
+  reason: "Both objects have the product property for the same family."
+relations:
+- relation: generalises
+  target: cat.products.comparison
+  reason: "That is the case of two factors."

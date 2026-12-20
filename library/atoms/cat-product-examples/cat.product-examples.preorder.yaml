@@ -1,0 +1,40 @@
+id: cat.product-examples.preorder
+kind: statement
+cluster: cat-product-examples
+status: draft
+body: |-
+  **Theorem (products and coproducts in a preorder).** Let $\preccurlyeq$ be a preorder on a collection $P$, read as a category with one arrow $a \to b$ when $a \preccurlyeq b$ and none otherwise ([[cat.order.thin]]). Let $p$ and $q$ be objects. A *lower bound* of $p$ and $q$ is an object $s$ with $s \preccurlyeq p$ and $s \preccurlyeq q$. It is a *greatest* lower bound if $t \preccurlyeq s$ for every lower bound $t$ of $p$ and $q$. *Upper bounds* and *least* upper bounds are defined with $\preccurlyeq$ reversed.
+
+  1. An object $m$ has projections that make it a product of $p$ and $q$ if and only if $m$ is a greatest lower bound of $p$ and $q$. The projections are then the only arrows $m \to p$ and $m \to q$.
+  2. An object $n$ has injections that make it a coproduct of $p$ and $q$ if and only if $n$ is a least upper bound of $p$ and $q$.
+  3. Let $m$ be a greatest lower bound of $p$ and $q$. Then $m'$ is one as well if and only if $m \preccurlyeq m'$ and $m' \preccurlyeq m$. The same holds for least upper bounds.
+
+  So if $\preccurlyeq$ is a partial order, there is at most one product, the meet $p \wedge q$, and at most one coproduct, the join $p \vee q$ ([[grp.order.supremum]]).
+
+  *Example without antisymmetry.* Order the integers by divisibility. Then $2$ and $-2$ are both products of $4$ and $6$, and $12$ and $-12$ are both coproducts.
+
+  The theorem does not say that products exist. For some pairs they do not ([[cat.product-examples.missing]]).
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.order.thin
+- cat.product-examples.missing
+- grp.order.supremum
+annotations:
+  provenance:
+  - 'Written by Archē for #498.'
+requires:
+- atom: cat.order.thin
+  capability: read
+  reason: It reads a preorder as a category with at most one arrow between two objects.
+- atom: cat.products.binary
+  capability: read
+  reason: Part 1 is about products of two objects.
+- atom: cat.biproduct.coproduct
+  capability: read
+  reason: Part 2 is about coproducts of two objects.
+relations:
+- relation: same-idea-as
+  target: x.cat.order.poset-limit
+  reason: That problem treats limits of any nonempty diagram in a partial order. Two objects without arrows between
+    them give the product in part 1. Here antisymmetry is not assumed.

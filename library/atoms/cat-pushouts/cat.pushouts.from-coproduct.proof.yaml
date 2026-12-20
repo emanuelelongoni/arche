@@ -1,0 +1,56 @@
+id: cat.pushouts.from-coproduct.proof
+kind: proof
+cluster: cat-pushouts
+status: draft
+body: |-
+  *Step 1: the square commutes.* Since $\pi$ is a cofork, $(\pi \circ i_1) \circ f = \pi \circ (i_1 \circ f) = \pi \circ (i_2 \circ g) = (\pi \circ i_2) \circ g$.
+
+  *Step 2: pairs become coforks.* Let $a \colon X \to T$ and $b \colon Y \to T$ be arrows. By the coproduct there is exactly one $w \colon S \to T$ with $w \circ i_1 = a$ and $w \circ i_2 = b$. Then
+  $$w \circ (i_1 \circ f) = a \circ f, \qquad w \circ (i_2 \circ g) = b \circ g .$$
+  So $a \circ f = b \circ g$ holds if and only if $w$ is a cofork on $i_1 \circ f$ and $i_2 \circ g$. This is the decisive step.
+
+  *Step 3: a factor.* Let $a \circ f = b \circ g$. By step 2 and the coequaliser there is a $u \colon Q \to T$ with $u \circ \pi = w$. Then $u \circ \pi \circ i_1 = w \circ i_1 = a$, and likewise $u \circ \pi \circ i_2 = b$.
+
+  *Step 4: only one factor.* Let $u' \circ \pi \circ i_1 = a$ and $u' \circ \pi \circ i_2 = b$. By the uniqueness of $w$ we get $u' \circ \pi = w$. By the uniqueness of factors through $\pi$ we get $u' = u$. $\blacksquare$
+
+  *What is used.* One coproduct and one coequaliser, for this wedge. The uniqueness in each of them is used in step 4.
+source:
+  path: library/evidence/smith-pullbacks.md
+references: []
+proves: cat.pushouts.from-coproduct
+annotations:
+  provenance:
+  - 'Written by Archē for #517.'
+requires:
+- atom: cat.biproduct.coproduct
+  capability: apply
+  reason: Combine two arrows into one out of S, and use its uniqueness.
+- atom: cat.coequalisers.coequaliser
+  capability: apply
+  reason: Factor a cofork through π in exactly one way.
+- atom: cat.pushouts.pushout
+  capability: apply
+  reason: Check the two conditions of a pushout.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites.
+steps:
+- id: commute
+  output: The two legs agree after f and g.
+- id: cofork
+  output: A pair is compatible exactly when its combined arrow is a cofork.
+- id: factor
+  output: The combined arrow factors through the coequaliser.
+  after:
+  - cofork
+- id: unique
+  output: Uniqueness passes through both constructions.
+  after:
+  - factor
+lean:
+  path: lean/Arche/Lessons/Category/Pushouts.lean
+  declaration: Arche.Lessons.Category.Pushouts.fromCoproducts
+  scope: >-
+    The theorem in any category, with steps 1 to 4 in fromCoproduct. The second conjunct is the last
+    sentence of the statement: with all binary coproducts and all coequalisers every wedge has a
+    pushout.

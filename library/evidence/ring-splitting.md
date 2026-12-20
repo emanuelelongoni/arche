@@ -1,7 +1,9 @@
 # Can we multiply the pieces separately?
 
-[Try 2.25](../study/ring-splitting.html#question) ·
-[Try three places](../study/ring-splitting.html#practice) ·
+The HTML reading described in this note has been retired. It remains in git history.
+
+Try 2.25 ·
+Try three places ·
 [Whole task](../atoms/ring-splitting/x.ring.split.roman.yaml) ·
 [Exercise record](../sources/R.x2.25.json) ·
 [Blueprint](../clusters/ring-splitting.json) ·
@@ -60,7 +62,7 @@ counterexample uses ordinary integer arithmetic.
 The direct entry on triples requires the same ring laws. Its solution
 invokes the product proof in the first disclosure. Only the return needs
 two-by-two multiplication. Follow the
-[earlier matrix problem](../study/zero-divisors.html?practice=matrix)
+earlier matrix problem
 in another tab, do the first two products and close that tab. Resume the
 same note. Compare QN with the product of the recorded pairs. Readers
 who have done the earlier calculation can test the right absorption of
@@ -108,9 +110,6 @@ membership supplied by the decomposition or `generator`.
 
 ## Reproduce
 
-From the repository root with the [preview dependencies](../study/README.md)
-and the pinned Lake environment run
-
 ```sh
 python3 tools/source.py R.x2.25.answer
 python3 tools/source.py ring.split.two-sided.witness
@@ -120,7 +119,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/ring-splitting.test.cjs tests/zero-divisors.test.cjs
 cd lean
 export LEAN_NUM_THREADS=2
 lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda

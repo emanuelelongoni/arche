@@ -1,6 +1,8 @@
 # Which sheets would you keep?
 
-[Read the question](../study/cofinal-stages.html) · [Cluster](../clusters/cat-cofinal.json) · [Lean source](../../lean/Arche/Lessons/Category/CofinalStages.lean) · [Import checks](../../tests/cofinal_stages.lean)
+The HTML reading described in this note has been retired. It remains in git history.
+
+Read the question · [Cluster](../clusters/cat-cofinal.json) · [Lean source](../../lean/Arche/Lessons/Category/CofinalStages.lean) · [Import checks](../../tests/cofinal_stages.lean)
 
 ## Route and dependencies
 
@@ -24,7 +26,7 @@ The grid's first hint uses coordinatewise maxima. Its second hint uses
 an extra step in just one coordinate. A different retained bound works
 whenever both choices reach it.
 
-For the detour open [M047](../study/finite-towers.html) in a new tab.
+For the detour open M047 in a new tab.
 Close it and use *Resume my grid argument*. Neither page presumes a
 completed field exercise. The optional application assumes finite fields
 and the inclusion test in one fixed closure. The independent reading of
@@ -39,7 +41,7 @@ Smith, *Introducing Category Theory*, third edition 3.4a, §20.6(a),
 Definitions 83 and 84, PDF 190, printed p. 172, supplies the [two definitions](../sources/S.p190-193.cocone.json).
 Use the equations to track the direction of the mediator. In this reading
 the test cocone factors through the universal one. Both occurrences
-remain attached to M021, S.p190-193. Its wider source survey stays open.
+remain attached to M021, S.p190-193. The rest of §20.6 is in [Chapter 20](../index/S/chapter-20.md).
 Roman IV, *Field and Galois Theory* 2.0.0, [11.19](../sources/F.x11.19.json),
 PDF 215, printed p. 222, is the return question. M047 retains the prompt,
 answer, repair, [factorial exhaustion](../atoms/finite-fields/fld.finite.factorials.proof.yaml)
@@ -86,7 +88,7 @@ Only q02 has this proposed partial disposition. None has a completion verdict.
 
 | Key after M076/ | Demand remaining |
 | --- | --- |
-| M076.q01/probes/change-target | Vary the test objects for a universal property. Compare the [product probes](../study/one-probe.html) before claiming a fresh result. |
+| M076.q01/probes/change-target | Vary the test objects for a universal property. Compare the product probes before claiming a fresh result. |
 | M076.q02/initial-final/reverse | Give both definitions with their variances. Test initial and final on the two endpoint inclusions into a single arrow. Follow with the dual cone argument for a coinitial inclusion. |
 | M076.q03/comma/connected | State the size and category assumptions, prove the appropriate nonempty connected comma-category test and revisit the two independent copies. |
 | M076.q04/set/representatives | Construct a filtered colimit of sets from representatives and prove the equality test, including the parallel-arrow condition. |
@@ -103,11 +105,7 @@ the assembled saved return. No new issue, allocation change or review is implied
 
 ## Replay
 
-From the repository root with the [preview dependencies](../study/README.md)
-installed, run
-
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/cofinal-stages.test.cjs
 python3 tools/source.py S.p190-193.cocone
 python3 tools/source.py cat.cofinal.colimit
 python3 tools/source.py F.x11.19

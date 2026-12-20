@@ -1,0 +1,681 @@
+{
+  "edition": "S",
+  "chapter": "12",
+  "expected": {
+    "results": [
+      "39",
+      "40",
+      "41",
+      "42"
+    ],
+    "examples": [],
+    "definitions": [
+      "47",
+      "48",
+      "49",
+      "50",
+      "51",
+      "52",
+      "53",
+      "54",
+      "55"
+    ],
+    "categories": [],
+    "exercises": {},
+    "answers": []
+  },
+  "entries": [
+    {
+      "id": "S.n12.1.first-shot",
+      "kind": "argument",
+      "pdf": [
+        115,
+        116
+      ],
+      "about": "In Set the product condition tested only from a singleton is equivalent to the full condition.",
+      "status": "exact",
+      "atoms": [
+        "cat.products.singleton-test"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n12.1.grp-fails",
+      "kind": "question",
+      "pdf": [
+        116,
+        116
+      ],
+      "about": "In Grp a one-element group passes the test from $1$ for any two factors; why? So it is not the right definition there.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.terminal-probe",
+        "x.grp.products.point-requests"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.products.terminal-probe.witness",
+          "x.grp.products.point-requests.solution"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.grp.products.point-requests"
+        ]
+      },
+      "record": "S.p116-119.q01"
+    },
+    {
+      "id": "S.d47",
+      "kind": "definition",
+      "pdf": [
+        116,
+        116
+      ],
+      "about": "Binary product: an object with two projections through which every pair of arrows from a common source factors uniquely.",
+      "status": "exact",
+      "atoms": [
+        "cat.products.binary"
+      ]
+    },
+    {
+      "id": "S.n12.2.set",
+      "kind": "example",
+      "pdf": [
+        117,
+        117
+      ],
+      "about": "The Cartesian product with its coordinate projections is a product in Set.",
+      "status": "exact",
+      "atoms": [
+        "cat.internal.pair"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.internal.pair"
+        ]
+      }
+    },
+    {
+      "id": "S.n12.2.pos",
+      "kind": "example",
+      "pdf": [
+        117,
+        118
+      ],
+      "about": "The componentwise order on the Cartesian product gives products in Pos.",
+      "status": "exact",
+      "atoms": [
+        "cat.product-examples.ordered-sets",
+        "grp.order.product-order"
+      ],
+      "note": "Part 3. Part 2 is the same for preorders.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.product-examples.ordered-sets.proof"
+        ],
+        "note": "The book leaves the last check to the reader."
+      }
+    },
+    {
+      "id": "S.n12.2.grp",
+      "kind": "example",
+      "pdf": [
+        118,
+        118
+      ],
+      "about": "The direct product of groups with its projections is a product in Grp, so Grp has all binary products.",
+      "status": "exact",
+      "atoms": [
+        "grp.products.product-universal-property"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.products.product-universal-property.proof-compose-with-projections"
+        ]
+      }
+    },
+    {
+      "id": "S.n12.2.top",
+      "kind": "example",
+      "pdf": [
+        118,
+        118
+      ],
+      "about": "The product topology gives binary products in Top.",
+      "status": "exact",
+      "atoms": [
+        "cat.internal.spaces",
+        "top.limits.quoted-product"
+      ],
+      "proof": {
+        "compare": "not-printed"
+      }
+    },
+    {
+      "id": "S.n12.2.prop",
+      "kind": "example",
+      "pdf": [
+        118,
+        119
+      ],
+      "about": "Conjunction is a product in the category of sentences under entailment.",
+      "status": "exact",
+      "atoms": [
+        "cat.product-examples.entailment"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.product-examples.entailment.proof"
+        ]
+      },
+      "note": "Part 1."
+    },
+    {
+      "id": "S.n12.2.slice",
+      "kind": "example",
+      "pdf": [
+        119,
+        119
+      ],
+      "about": "$\\mathrm{Set}/X$ has binary products: the pairs on which the two maps to $X$ agree.",
+      "status": "exact",
+      "atoms": [
+        "cat.product-examples.slice",
+        "cat.pullback.book",
+        "cat.slices.coloured"
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "cat.product-examples.slice.proof"
+        ],
+        "note": "The book takes the set of matching pairs and leaves the check of the property to the reader. We show that a product in any slice is a pullback, and take the pullback of sets as known."
+      },
+      "note": "Part 3. Part 1 is the fact for any category."
+    },
+    {
+      "id": "S.n12.2.two-set",
+      "kind": "example",
+      "pdf": [
+        119,
+        119
+      ],
+      "about": "Sets with at most two members do not have all binary products.",
+      "status": "exact",
+      "atoms": [
+        "cat.product-examples.missing"
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "cat.product-examples.missing"
+        ],
+        "note": "The book says only that four members are needed. We count arrows from a one-element set, which excludes every object of the category."
+      },
+      "note": "Second half."
+    },
+    {
+      "id": "S.n12.2.preorder",
+      "kind": "example",
+      "pdf": [
+        119,
+        120
+      ],
+      "about": "A product in a preorder category is a greatest lower bound, so it may fail to exist.",
+      "status": "exact",
+      "atoms": [
+        "cat.product-examples.preorder",
+        "cat.product-examples.missing",
+        "x.cat.order.poset-limit",
+        "grp.order.supremum"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.product-examples.preorder.proof"
+        ]
+      },
+      "note": "Part 1. The atom on missing products has the pair without a greatest lower bound."
+    },
+    {
+      "id": "S.d48",
+      "kind": "definition",
+      "pdf": [
+        120,
+        120
+      ],
+      "about": "A wedge to $X$ and $Y$: an object with an arrow to each.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.wedge-category",
+        "cat.pullback.cone"
+      ],
+      "note": "The wedge is defined in the first paragraph of the first atom. The second has cones over any diagram."
+    },
+    {
+      "id": "S.d49",
+      "kind": "definition",
+      "pdf": [
+        121,
+        121
+      ],
+      "about": "The wedge category $C/XY$: wedges as objects, arrows between vertices commuting with both legs.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.wedge-category"
+      ],
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.limits.recorded-ends"
+        ]
+      },
+      "note": "The problem sets the question of the footnote."
+    },
+    {
+      "id": "S.d50",
+      "kind": "definition",
+      "pdf": [
+        122,
+        122
+      ],
+      "about": "A product is a terminal object of the wedge category.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.familiar"
+      ],
+      "note": "Clause 2, as an equivalence with the first definition."
+    },
+    {
+      "id": "S.t39",
+      "kind": "result",
+      "pdf": [
+        122,
+        123
+      ],
+      "about": "Two products of the same objects are related by exactly one isomorphism that respects the projections.",
+      "status": "exact",
+      "atoms": [
+        "cat.products.comparison"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.products.comparison.proof-equations"
+        ]
+      }
+    },
+    {
+      "id": "S.n12.4.succinct-proof",
+      "kind": "argument",
+      "pdf": [
+        123,
+        123
+      ],
+      "about": "Second proof of Theorem 39: both products are terminal in the wedge category.",
+      "status": "exact",
+      "atoms": [
+        "cat.products.comparison"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.products.comparison.proof-terminal"
+        ]
+      }
+    },
+    {
+      "id": "S.n12.4.swap-on-square",
+      "kind": "example",
+      "pdf": [
+        122,
+        122
+      ],
+      "about": "$X\\times X$ has several automorphisms in Set, such as the swap, so uniqueness holds only with the projections.",
+      "status": "exact",
+      "atoms": [
+        "cat.product-examples.swap",
+        "grp.products.product-commutative-associative"
+      ],
+      "print": {
+        "where": "claim",
+        "fault": "edge-case",
+        "note": "The two maps named as different coincide when $X$ has at most one member. The example needs at least two members.",
+        "corrected": [
+          "cat.product-examples.swap"
+        ]
+      },
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.product-examples.swap.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.t40",
+      "kind": "result",
+      "pdf": [
+        123,
+        123
+      ],
+      "about": "$Y\\times X\\cong X\\times Y$ whenever both products exist.",
+      "status": "exact",
+      "atoms": [
+        "cat.products.order",
+        "cat.products.crossed"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.products.order.proof"
+        ]
+      },
+      "record": "S.p120-123.order"
+    },
+    {
+      "id": "S.t41",
+      "kind": "result",
+      "pdf": [
+        124,
+        124
+      ],
+      "about": "A wedge that factors through a product by an isomorphism is itself a product.",
+      "status": "exact",
+      "atoms": [
+        "cat.products.copy",
+        "cat.limits.copy"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.products.copy.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.d51",
+      "kind": "definition",
+      "pdf": [
+        124,
+        124
+      ],
+      "about": "Notation $\\langle\\langle f_1,f_2\\rangle\\rangle$ for the mediating arrow.",
+      "status": "exact",
+      "atoms": [
+        "cat.products.binary"
+      ]
+    },
+    {
+      "id": "S.t42",
+      "kind": "result",
+      "pdf": [
+        124,
+        124
+      ],
+      "about": "Equal mediating arrows have equal components.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.components",
+        "cat.products.binary"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.pairing.components.proof"
+        ]
+      },
+      "note": "Clause 1, with the converse."
+    },
+    {
+      "id": "S.d52",
+      "kind": "definition",
+      "pdf": [
+        124,
+        125
+      ],
+      "about": "The diagonal arrow $\\delta_X=\\langle\\langle1_X,1_X\\rangle\\rangle$, in Set $x\\mapsto\\langle x,x\\rangle$.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.diagonal",
+        "grp.products.diagonal-subgroup"
+      ]
+    },
+    {
+      "id": "S.n12.6.universal-property",
+      "kind": "remark",
+      "pdf": [
+        125,
+        125
+      ],
+      "about": "Being defined by a unique factorisation, as products and terminal objects are, is an instance of a universal mapping property.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.universal-property"
+      ]
+    },
+    {
+      "id": "S.d53",
+      "kind": "definition",
+      "pdf": [
+        125,
+        125
+      ],
+      "about": "A co-widget of $C$ is a widget of $C^{op}$.",
+      "status": "exact",
+      "atoms": [
+        "cat.duality.co-notions"
+      ]
+    },
+    {
+      "id": "S.d54",
+      "kind": "definition",
+      "pdf": [
+        126,
+        126
+      ],
+      "about": "Coproduct: an object with two injections from which every pair of arrows extends uniquely.",
+      "status": "exact",
+      "atoms": [
+        "cat.biproduct.coproduct"
+      ]
+    },
+    {
+      "id": "S.n12.7.injections",
+      "kind": "remark",
+      "pdf": [
+        126,
+        126
+      ],
+      "about": "The injections of a coproduct need not be injective.",
+      "status": "exact",
+      "atoms": [
+        "cat.product-examples.injections.witness",
+        "cat.product-examples.injections",
+        "cat.biproduct.coproduct"
+      ],
+      "note": "The book gives no example."
+    },
+    {
+      "id": "S.d55",
+      "kind": "definition",
+      "pdf": [
+        126,
+        126
+      ],
+      "about": "A corner from $X$ and $Y$: an object with an arrow from each.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.familiar-dual",
+        "x.cat.limits.corners",
+        "cat.cofinal.cocone"
+      ],
+      "note": "The corner is defined in clause 2 of the first atom and again in the problem. The third atom has cocones under any diagram."
+    },
+    {
+      "id": "S.n12.7.initial-corner",
+      "kind": "question",
+      "pdf": [
+        126,
+        126
+      ],
+      "about": "Define the category of corners and show that a coproduct is an initial object of it.",
+      "status": "exact",
+      "atoms": [
+        "x.cat.limits.corners",
+        "cat.limits.familiar-dual",
+        "cat.limits.dual"
+      ],
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.cat.limits.corners"
+        ]
+      },
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "x.cat.limits.corners.solution"
+        ]
+      }
+    },
+    {
+      "id": "S.n12.7.set",
+      "kind": "example",
+      "pdf": [
+        126,
+        126
+      ],
+      "about": "The disjoint union of two sets with its inclusions is their coproduct in Set.",
+      "status": "exact",
+      "atoms": [
+        "cat.product-examples.disjoint-union",
+        "top.limits.coproduct"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.product-examples.disjoint-union.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n12.7.finord",
+      "kind": "example",
+      "pdf": [
+        126,
+        127
+      ],
+      "about": "In FinOrd coproducts add and products multiply, so addition and multiplication are dual.",
+      "status": "exact",
+      "atoms": [
+        "cat.product-examples.finite-ordinals"
+      ],
+      "note": "Parts 1 and 2. Part 3 adds that no other number will do.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.product-examples.finite-ordinals.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n12.7.prop",
+      "kind": "example",
+      "pdf": [
+        127,
+        127
+      ],
+      "about": "Disjunction is a coproduct in the category of sentences under entailment.",
+      "status": "exact",
+      "atoms": [
+        "cat.product-examples.entailment"
+      ],
+      "note": "Part 2.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "cat.product-examples.entailment.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n12.7.preorder",
+      "kind": "example",
+      "pdf": [
+        127,
+        127
+      ],
+      "about": "A coproduct in a preorder category is a least upper bound.",
+      "status": "exact",
+      "atoms": [
+        "cat.product-examples.preorder",
+        "x.cat.order.poset-limit",
+        "grp.order.supremum"
+      ],
+      "note": "Part 2.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "cat.product-examples.preorder.proof"
+        ]
+      }
+    },
+    {
+      "id": "S.n12.7.free-product",
+      "kind": "example",
+      "pdf": [
+        127,
+        127
+      ],
+      "about": "The free product of two groups, built from reduced words, is their coproduct in Grp.",
+      "status": "exact",
+      "atoms": [
+        "grp.free.free-product-normal-form",
+        "grp.free.free-product"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.free.free-product-normal-form.proof-evaluate-sequences"
+        ]
+      }
+    },
+    {
+      "id": "S.n12.2.grp-needs-pairing",
+      "kind": "remark",
+      "pdf": [
+        118,
+        118
+      ],
+      "about": "That Grp has all binary products depends on pairs being available in the universe where the groups live.",
+      "status": "exact",
+      "atoms": [
+        "cat.pairing.needs-pairs"
+      ]
+    },
+    {
+      "id": "S.n12.3.factors-through",
+      "kind": "definition",
+      "pdf": [
+        121,
+        121
+      ],
+      "about": "A wedge factors through another when both its legs are the legs of the other after one mediating arrow.",
+      "status": "exact",
+      "atoms": [
+        "cat.limits.wedge-category",
+        "cat.limits.cone"
+      ]
+    }
+  ]
+}

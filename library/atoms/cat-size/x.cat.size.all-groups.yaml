@@ -1,0 +1,36 @@
+id: x.cat.size.all-groups
+kind: problem
+cluster: cat-size
+status: draft
+body: |-
+  Is there one category that has all groups as objects and all homomorphisms between them as arrows?
+
+  (a) Read the definition of a category again. Does any part of it fail, or lose its sense, because there are too many groups to form a set?
+
+  (b) Work in set theory, where a group is a pair $(G, \mu)$ of a set and an operation, with $(x, y) = \lbrace \lbrace x \rbrace, \lbrace x, y \rbrace \rbrace$. Show that no set contains every group.
+
+  (c) Let $U$ be a *transitive* set, which means that the elements of elements of $U$ are elements of $U$. Consider the groups $(G, \mu)$ that are elements of $U$, with all homomorphisms between them. Show that they form a category. Then find a group that is isomorphic to none of its objects.
+
+  (d) In the light of (a) to (c), what would you answer to the opening question?
+source:
+  path: library/evidence/smith-examples.md
+task:
+  level: 2
+  marking: judged
+  form: prove
+  hints:
+  - For (b), look at groups with one element.
+  - For (c), remember that the subsets of any set form a group under symmetric difference, and that no
+    function from a set to its power set is surjective.
+references:
+- cat.size.setting
+annotations:
+  provenance:
+  - 'Written by Archē for #489.'
+requires:
+- atom: cat.products.arrows
+  capability: read
+  reason: Part (a) asks about the definition of a category.
+- atom: grp.foundations.group
+  capability: read
+  reason: The objects are groups.

@@ -1,0 +1,37 @@
+id: cat.transpose.cantor
+kind: statement
+cluster: cat-transpose
+status: draft
+body: |-
+  **Theorem (Cantor's theorem for functions).** Let $A$ be any set, and let $K$ be a set with at least two members.
+
+  1. There is a function $j \colon K \to K$ with $j(k) \ne k$ for every $k \in K$. Choose two different members $k_0$ and $k_1$. Then
+     $$j(k) = \begin{cases} k_1 & \text{if } k = k_0, \\ k_0 & \text{if } k \ne k_0 \end{cases}$$
+     is such a function.
+  2. No function $A \to K^A$ is surjective, where $K^A$ is the set of all functions $A \to K$.
+  3. No function $A \to \mathcal{P}(A)$ is surjective, where $\mathcal{P}(A)$ is the set of all subsets of $A$.
+
+  Clause 3 is the form in which the theorem is best known ([[x.grp.order.sets-families-multisets.17]], part (c)).
+
+  *The small cases.* Clause 2 can fail only if $K$ has exactly one member. If $K$ has exactly one member, there is one function $A \to K$, and every function $A \to K^A$ is surjective as soon as $A$ is not empty. If $A$ is empty, there is still one function $A \to K$, the empty one. So $K^A$ has one member, and no function from $A$ reaches it. If $K$ is empty and $A$ is not, there is no function $A \to K$. Then $K^A$ is empty and there is no function $A \to K^A$ at all, so clause 2 holds in this case too.
+source:
+  path: library/evidence/smith-exponentials.md
+references:
+- x.grp.order.sets-families-multisets.17
+annotations:
+  provenance:
+  - 'Written by Archē for #509.'
+requires:
+- atom: cat.cancel.functions
+  capability: read
+  reason: It defines surjective functions.
+- atom: cat.exponentials.cards
+  capability: read
+  reason: It describes the set of functions.
+relations:
+- relation: generalises
+  target: x.grp.order.sets-families-multisets.17
+  reason: Part (c) there is clause 3, the case of two answers.
+- relation: same-idea-as
+  target: cat.exponentials.countable
+  reason: There the codes are listed along an infinite set. Here they are labelled by the set itself.

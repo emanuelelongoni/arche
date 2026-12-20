@@ -1,0 +1,31 @@
+id: cat.terminal.arrows-to-initial
+kind: statement
+cluster: cat-terminal
+status: draft
+body: |-
+  **Theorem (arrows into an initial object).** An initial object $0$ has exactly one arrow *to* each object. How many arrows $X \to 0$ there are depends on the category.
+
+  1. *Sets: none from elsewhere.* Here $0 = \varnothing$. There is a function $X \to \varnothing$ only if $X = \varnothing$.
+  2. *Preorders: at most one, and only from copies of $0$.* Let $a$ be a minimum of a preorder $P$, so that $a \preccurlyeq x$ for all $x$. Then $a$ is initial in the category $P$. There is an arrow $x \to a$ if and only if $x$ and $a$ are isomorphic. If $P$ is a partial order, this means $x = a$.
+  3. *Null objects: exactly one from each object.* If $0$ is a null object, every object $X$ has exactly one arrow $X \to 0$. In groups it is the homomorphism that sends every element of $X$ to the only element of $0$.
+
+  *Antisymmetry matters in clause 2.* Let $P = \lbrace a, b \rbrace$ with $x \preccurlyeq y$ for all $x, y \in P$. Then $a$ is a minimum, and there is an arrow $b \to a$ although $b \ne a$. So an initial object of a preorder can receive an arrow from another object.
+
+  In rings the number depends on $X$ ([[x.cat.terminal.arrows-to-initial]]).
+source:
+  path: library/evidence/smith-points.md
+references:
+- x.cat.terminal.arrows-to-initial
+annotations:
+  provenance:
+  - 'Written by Archē for #491.'
+requires:
+- atom: cat.cancel.initial
+  capability: read
+  reason: The words initial and terminal are defined there.
+- atom: cat.terminal.null
+  capability: read
+  reason: Clause 3 is about null objects.
+- atom: cat.order.thin
+  capability: read
+  reason: Clause 2 reads a preorder as a category.

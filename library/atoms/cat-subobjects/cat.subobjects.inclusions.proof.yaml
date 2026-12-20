@@ -1,0 +1,62 @@
+id: cat.subobjects.inclusions.proof
+kind: proof
+cluster: cat-subobjects
+status: draft
+body: |-
+  *Idea.* An injective function may change the names of elements, but it never confuses two of them. So it is a bijection onto its image, followed by an inclusion.
+
+  *Step 1: from a subset to a monic arrow.* The inclusion $i_R$ is injective, hence monic ([[cat.cancel.injective]]). The bijection $u$ is an isomorphism among sets, hence monic ([[cat.iso.concrete]], [[cat.cancel.iso-criteria]]). A composite of monic arrows is monic ([[cat.cancel.monic-rules]]). The image of $i_R \circ u$ is $u[S] = R$, because $u$ is surjective. This is part 1.
+
+  *Step 2: from a monic arrow to a subset.* Let $s$ be monic, hence injective. The equation $i_{s[S]} \circ u_s = s$ says that $u_s(x) = s(x)$ for every $x$ in $S$. This determines $u_s$, and it defines a function to $s[S]$. It is surjective by the definition of the image, and injective because $s$ is. So $u_s$ is an isomorphism with $i_{s[S]} \circ u_s = s$, and the two subobjects are equivalent by part 4 of [[cat.subobjects.order]]. This is part 2.
+
+  *Step 3: there and back.* Start with $s$. The pair $(s[S], u_s)$ is sent to $i_{s[S]} \circ u_s = s$. Now start with $(R, u)$ and put $s = i_R \circ u$. By step 1 its image is $s[S] = R$. The function $u$ satisfies $i_R \circ u = s$, and by step 2 only $u_s$ does. So $u_s = u$, and we are back at $(R, u)$. $\blacksquare$
+
+  *Where injectivity enters.* Every function $s$ factors through its image in this way. Only for an injective $s$ is the first factor a bijection.
+source:
+  path: library/evidence/smith-subobjects.md
+references:
+- cat.cancel.injective
+- cat.iso.concrete
+- cat.cancel.iso-criteria
+- cat.cancel.monic-rules
+- cat.subobjects.order
+proves: cat.subobjects.inclusions
+annotations:
+  provenance:
+  - 'Written by Archē for #518.'
+requires:
+- atom: cat.cancel.injective
+  capability: apply
+  reason: Pass between monic arrows and injective functions.
+- atom: cat.iso.concrete
+  capability: apply
+  reason: Among sets a bijection is an isomorphism.
+- atom: cat.cancel.iso-criteria
+  capability: apply
+  reason: An isomorphism is monic.
+- atom: cat.cancel.monic-rules
+  capability: apply
+  reason: A composite of monic arrows is monic.
+- atom: cat.subobjects.order
+  capability: apply
+  reason: Its part 4 turns the bijection u_s into an equivalence of subobjects.
+- atom: cat.quotients.maps
+  capability: apply
+  reason: Use the description of the image.
+steps:
+- id: to-monic
+  output: i_R ∘ u is monic with image R.
+- id: to-subset
+  output: u_s(x) = s(x) is the only choice, and it is a bijection onto the image.
+- id: round-trips
+  output: Both round trips are identities.
+  after:
+  - to-monic
+  - to-subset
+lean:
+  path: lean/Arche/Lessons/Category/Subobjects.lean
+  declaration: Arche.Lessons.Category.Subobjects.inclusions
+  scope: Parts 1 to 3 for sets of one arbitrary universe. toMonic is step 1, toSubset step 2, and Named.eq with the
+    two one-sided inverses is step 3. The structure Named holds a subset R and a bijection from S to R. The last
+    clause is the remark that the first factor of a function is a bijection exactly when the function is
+    injective.

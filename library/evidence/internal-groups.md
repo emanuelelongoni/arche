@@ -1,6 +1,8 @@
 # Who moved the brackets?
 
-[Try the envelopes](../study/internal-groups.html) first. This guide includes
+The HTML reading described in this note has been retired. It remains in git history.
+
+Try the envelopes first. This guide includes
 answers. M018 under [#181](https://github.com/emanuelelongoni/arche/issues/181)
 and [#170](https://github.com/emanuelelongoni/arche/issues/170), opening key
 `M018/S.p143-146/internal/diagrams`.
@@ -10,8 +12,8 @@ and [#170](https://github.com/emanuelelongoni/arche/issues/170), opening key
 Keep the order of the three entries fixed. Can moving a bracket change the
 answer? The learner first tests two arithmetic instructions, then separates
 the reversible change of brackets from the law that would make the two
-multiplication paths agree. The [unit challenge](../study/internal-groups.html#unit)
-asks how far terminality alone gets us. The [transfer](../study/internal-groups.html#top)
+multiplication paths agree. The unit challenge
+asks how far terminality alone gets us. The transfer
 asks which maps still qualify as arrows. Return to the same arithmetic
 obstruction after changing the category.
 
@@ -19,13 +21,10 @@ obstruction after changing the category.
   pairing and the three-operation group convention. The short reading keeps
   the notation. Both practices assume the diagrams. Read the first solution
   if they are new. No opening or completion of a prior route is inferred.
-* The [two readings test](../study/pair-codes.html#argument) from #180
+* The two readings test from #180
   is used twice on each round trip. It takes two projections of arrows
   from any common source. This step does not depend on testing arrows
-  at global points. For a different use of the singleton, run
-  `python3 tools/product_reading.py`, enter *Try one point* in #263,
-  write a prediction and follow *Try three entries*. Close the new tab
-  to return. The group homomorphism test with source ℤ stays in #246.
+  at global points. The group homomorphism test with source ℤ stays in #246.
 * Use [ordinary groups, formulation (b)](../atoms/foundations/grp.foundations.group.yaml).
   Multiplication, a unit and inversion are supplied. There is no choice
   of an inverse from a mere existence hypothesis in this argument.
@@ -85,33 +84,22 @@ checked against the supplied copy. The public route is self-contained.
   arrows and G1–G3, the calculation after G3, Definition 61, Theorem 60
   and converse, Theorem 61(1). Archē gives an explicit comparison and
   inverse for the case of three equal factors. The general Theorem 45
-  remains with #180. The unit argument supplies the use of Theorem 52
+  is covered since #496 by [regrouping](../atoms/cat-families/cat.families.regroup.yaml). The unit argument supplies the use of Theorem 52
   locally and extends the point argument to any finite-product category.
   The printed Top implication has no detailed proof there. The proof,
   converse and integer return here are Archē’s.
-* **Next independent task** `M018/S.p143-146/interchange/two-units`.
-  Begin at §15.3(a) on 146, continue through Theorem 62 on 147–148.
-  Distinguish the ambient group law from the internal one, derive
-  interchange from the homomorphism, then compare both units and operations
-  and prove commutativity. Preserve note 1 and both questions in note 2,
-  including the tuple interpretation. Use the actual product in groups.
-  The [earlier group route](../study/one-probe.html) and this definition
-  are available. No Man prerequisite.
-* **Other open demands** `M018/S.p143-146/man/smooth` for Theorem 61(2),
-  its manifold assumptions and smooth maps, and
-  `M018/S.p147-148/hom/three-diagrams` for §15.4, the three preservation
-  tests in Set and the comments on quotients, other structures and categories
-  of internal groups. The latter block has no claimed coverage in this map.
-  Both passage surveys remain open, including the coding convention,
-  cross-references, qualifications, motivations and concluding discussion.
+* **Closed later, under ticket #501.** `M018/S.p143-146/interchange/two-units`
+  (Theorem 62 with notes 1 and 2), `M018/S.p143-146/man/smooth`
+  (Theorem 61(2)) and the three squares of
+  `M018/S.p147-148/hom/three-diagrams` (§15.4). The atoms are listed in
+  [Products in Smith](smith-products.md).
+* **Not indexed.** The outlook of §15.4 on quotients, on other structures and
+  on categories of internal groups. It states no result, and no atom takes it up.
+  The other claims of Chapter 15 are in [Chapter 15](../index/S/chapter-15.md).
 
 ## Reproduce
 
-From the repository root with the [preview dependencies](../study/README.md)
-and the pinned Lake environment, run
-
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/internal-groups.test.cjs tests/product-return.test.cjs tests/pair-codes.test.cjs tests/topology.test.cjs
 python3 tools/source.py S.p143-146.internal
 python3 tools/source.py cat.internal.set.proof
 python3 tools/work.py coverage --edition S --unit S.p143-146

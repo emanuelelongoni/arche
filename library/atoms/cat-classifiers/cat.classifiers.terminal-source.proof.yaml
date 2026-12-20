@@ -1,0 +1,46 @@
+id: cat.classifiers.terminal-source.proof
+kind: proof
+cluster: cat-classifiers
+status: draft
+body: |-
+  *Idea.* Apply the hypothesis to the largest subobject of $X$, the identity $1_X$. The arrows $X \to Z$ turn out to be the possible upper sides of its square.
+
+  *Step 1: there is an arrow $X \to Z$.* Let $X$ be any object. The identity $1_X$ is monic. By hypothesis there are $\chi \colon X \to \Omega$ and $g \colon X \to Z$ such that $1_X$ and $g$ are the legs of a pullback. So there is an arrow $g \colon X \to Z$.
+
+  *Step 2: every arrow $X \to Z$ gives such a square.* Let $g \colon X \to Z$ be any arrow. We claim that $X$ with the legs $1_X$ and $g$ is a pullback of $\top \circ g$ and $\top$. The square commutes. Let $a \colon T \to X$ and $b \colon T \to Z$ satisfy $(\top \circ g) \circ a = \top \circ b$. Since $\top$ is monic, $g \circ a = b$. An arrow $u$ with $1_X \circ u = a$ can only be $u = a$, and it satisfies the second condition $g \circ u = b$. So the square is a pullback.
+
+  *Step 3: there is only one.* Let $f, g \colon X \to Z$. By step 2 both $\top \circ f$ and $\top \circ g$ have the property in the hypothesis for the monic $1_X$. Only one arrow has it, so $\top \circ f = \top \circ g$. This is the decisive step. Since $\top$ is monic, $f = g$.
+
+  *Step 4: conclusion.* By steps 1 and 3 there is exactly one arrow $X \to Z$ for every $X$. So $Z$ is terminal. Then the arrow $g$ in the hypothesis is always the only arrow $S \to Z$, and the hypothesis says that $(\Omega, \top)$ is a subobject classifier. $\blacksquare$
+
+  *Where the hypotheses are used.* That some $\chi$ exists gives step 1. That there is only one gives step 3. That $\top$ is monic is used in both steps 2 and 3.
+source:
+  path: library/evidence/smith-classifiers.md
+references: []
+proves: cat.classifiers.terminal-source
+annotations:
+  provenance:
+  - 'Written by Archē for #520.'
+requires:
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Cancel the arrow ⊤.
+- atom: cat.cancel.monic-rules
+  capability: apply
+  reason: Identity arrows are monic.
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Check the universal property of the square over 1_X.
+lean:
+  path: lean/Arche/Lessons/Category/Classifiers.lean
+  declaration: Arche.Lessons.Category.Classifiers.terminalSource
+  scope: "Any category, with no assumption on Z. Generic is the hypothesis of the theorem. Step 2 is overIdentity, and the other steps are the named facts of the proof. The paragraph on sets is twoMembers, for an injective function out of any set with two different members."
+steps:
+- id: some
+  output: The square of the identity gives an arrow X → Z.
+- id: square
+  output: Every arrow X → Z is the upper side of a pullback square over the identity.
+- id: one
+  output: Two arrows X → Z agree after ⊤, hence agree.
+  after:
+  - square

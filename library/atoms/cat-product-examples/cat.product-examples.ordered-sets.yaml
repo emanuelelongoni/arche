@@ -1,0 +1,38 @@
+id: cat.product-examples.ordered-sets
+kind: statement
+cluster: cat-product-examples
+status: draft
+body: |-
+  **Theorem (products of ordered sets).** Let $(X, \le_X)$ and $(Y, \le_Y)$ be preordered sets. On the set $X \times Y$ of pairs put the componentwise relation
+  $$(x, y) \le (x', y') \quad \text{if and only if} \quad x \le_X x' \text{ and } y \le_Y y' .$$
+
+  1. This is a preorder on $X \times Y$. If $\le_X$ and $\le_Y$ are partial orders, it is a partial order.
+  2. The projections $p_1(x, y) = x$ and $p_2(x, y) = y$ are monotone. With them $X \times Y$ is a product of $X$ and $Y$ in the category $\mathsf{Preord}$ of preordered sets and monotone maps ([[cat.examples.orders]]).
+  3. If $X$ and $Y$ are partially ordered sets, $X \times Y$ with the same projections is their product in the category $\mathsf{Pos}$ of partially ordered sets.
+
+  *Do not confuse two categories.* Here the objects are whole ordered sets, and the product is an ordered set of pairs. Inside one ordered set, read as a category, the product of two elements is their greatest lower bound ([[cat.product-examples.preorder]]).
+
+  *Example.* Let $X = Y = \lbrace 0, 1 \rbrace$ with $0 \le 1$. In the product $(0, 0)$ is least and $(1, 1)$ is greatest, and $(0, 1)$ and $(1, 0)$ are not comparable.
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.examples.orders
+- cat.product-examples.preorder
+annotations:
+  provenance:
+  - 'Written by Archē for #498.'
+requires:
+- atom: cat.examples.monotone-maps
+  capability: read
+  reason: It defines preorders and monotone maps.
+- atom: cat.examples.orders
+  capability: read
+  reason: It gives the two categories.
+- atom: cat.products.binary
+  capability: read
+  reason: Parts 2 and 3 assert products.
+relations:
+- relation: illuminates
+  target: grp.order.product-order
+  reason: That definition gives the order and the projections for any family of partial orders. Here the product
+    of two has its property for all monotone maps.

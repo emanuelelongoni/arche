@@ -1,0 +1,71 @@
+id: cat.examples.opposite-of-sets.proof
+kind: proof
+cluster: cat-examples
+status: draft
+body: |-
+  *Idea.* The two earlier theorems say that functions are complete homomorphisms between power sets read backwards, and that up to isomorphism there are no objects but power sets. It remains to put them together.
+
+  *Step 1: power sets.* Let $u \colon X \to Y$ and $v \colon Y \to Z$ be functions. By part 2 of [[cat.examples.preimages]], $u^{-1}$ is an arrow of $\mathsf{CABool}$. In $\mathsf{Set}^{op}$ we have $u^\star \circ v^\star = (v \circ u)^\star$. By part 4 of the same theorem, $(v \circ u)^{-1} = u^{-1} \circ v^{-1}$. So the assignment preserves composites, in the same order, and it preserves identities. By part 3 each complete homomorphism $\mathcal{P}(Y) \to \mathcal{P}(X)$ comes from exactly one $u$. This proves part 1.
+
+  *Step 2: all objects.* By [[cat.examples.atoms]] the map $\beta_A \colon A \to \mathcal{P}(\operatorname{At}(A))$, which sends $a$ to the set of atoms below $a$, is an isomorphism. This proves part 2.
+
+  *Step 3: carry an arrow over to power sets.* Let $A$ and $B$ be given. Sending $h$ to $\beta_B \circ h \circ \beta_A^{-1}$ matches the arrows $A \to B$ with the arrows $\mathcal{P}(\operatorname{At}(A)) \to \mathcal{P}(\operatorname{At}(B))$. The way back sends $g$ to $\beta_B^{-1} \circ g \circ \beta_A$. By step 1 each arrow between these power sets is $u^{-1}$ for exactly one function $u \colon \operatorname{At}(B) \to \operatorname{At}(A)$. So each $h$ has exactly one $u$ with
+  $$\beta_B \circ h = u^{-1} \circ \beta_A .$$
+  This is the decisive step.
+
+  *Step 4: the two formulas.* Let $q$ be an atom of $B$ and $a \in A$. The equation in step 3 says that $q \le h(a)$ if and only if $u(q) \le a$. For an atom $a = p$, the condition $u(q) \le p$ means $u(q) = p$, since $p$ is minimal. So $u(q)$ is the only atom $p$ with $q \le h(p)$. And $h(a)$ is the join of the atoms below it, which are the $q$ with $u(q) \le a$.
+
+  *Step 5: composites.* If also $\beta_C \circ k = v^{-1} \circ \beta_B$, then
+  $$\beta_C \circ k \circ h = v^{-1} \circ \beta_B \circ h = v^{-1} \circ u^{-1} \circ \beta_A = (u \circ v)^{-1} \circ \beta_A .$$
+  So $k \circ h$ corresponds to $u \circ v$. $\blacksquare$
+source:
+  path: library/evidence/smith-slices.md
+references:
+- cat.examples.atoms
+- cat.examples.preimages
+proves: cat.examples.opposite-of-sets
+annotations:
+  provenance:
+  - 'Written by Archē for #490.'
+requires:
+- atom: cat.examples.preimages
+  capability: apply
+  reason: Parts 2, 3 and 4 treat arrows between power sets.
+- atom: cat.examples.atoms
+  capability: apply
+  reason: It gives the isomorphism with the power set of the atoms.
+- atom: cat.square.opposite
+  capability: apply
+  reason: Step 1 uses the order of composition in the opposite category.
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Step 3 composes with the isomorphisms and their inverses.
+steps:
+- id: power-sets
+  output: Functions match complete homomorphisms between power sets, and composites are reversed.
+- id: objects
+  output: Every object is isomorphic to the power set of its atoms.
+- id: transport
+  output: An arrow between any two objects is carried to one between power sets, which comes from one function between
+    atoms.
+  after:
+  - power-sets
+  - objects
+- id: formulas
+  output: An atom q lies below h(a) exactly when u(q) lies below a.
+  after:
+  - transport
+- id: composites
+  output: Composites correspond in the reverse order.
+  after:
+  - transport
+lean:
+  path: lean/Arche/Lessons/Category/OppositeOfSets.lean
+  declaration: Arche.Lessons.Category.OppositeOfSets.opposite_of_sets
+  scope: >-
+    Parts 1 to 3 and the example of translation. Set is Mathlib's category of types in one universe, with
+    its opposite category, and CABool is the category CAB in the same universe. Part 1 says that identities
+    and composites are preserved and that arrows are matched by a bijection. No functor or equivalence is
+    used. Matches h u is the equation displayed in step 3. Step 1 is power_sets, step 2 is atoms_iso, step 3
+    is transport, step 4 is formulas, step 5 is composites. The remark that an object of
+    CABool need not be equal to a power set is not certified.

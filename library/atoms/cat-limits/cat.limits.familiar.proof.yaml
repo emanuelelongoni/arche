@@ -1,0 +1,70 @@
+id: cat.limits.familiar.proof
+kind: proof
+cluster: cat-limits
+status: draft
+body: |-
+  *Idea.* Write down what a cone is for each diagram. In the first two cases nothing is left to prove. In the third case one leg carries no information.
+
+  *Step 1: no index.* A cone has a vertex, no legs and no equations. Every arrow between two vertices is a map of cones, because there is nothing to check. So $\mathrm{Cone}(D)$ has the objects and arrows of $C$. A limit is an object that receives exactly one arrow from every object.
+
+  *Step 2: no edges.* A cone is an object $V$ with any arrows $c_j \colon V \to X_j$. It is a limit $(L, \lambda_j)$ if for all such $(V, c_j)$ there is exactly one $u \colon V \to L$ with $\lambda_j \circ u = c_j$ for every $j$. This is the definition of a product of the family ([[cat.families.product]]). For two indices it is the definition of a binary product ([[cat.products.binary]]). Here $\mathrm{Cone}(D)$ is $C/XY$, and limits are its terminal objects by [[cat.limits.cone-category]].
+
+  *Step 3: a parallel pair, the cones.* The two edges give the two equations $f \circ k = l$ and $g \circ k = l$. So $f \circ k = g \circ k$, and $k$ is a fork. Conversely, let $(W, k)$ be a fork. Then $k$ together with $l = f \circ k$ is a cone, because $g \circ k = f \circ k = l$. No other $l$ is possible. So leaving out $l$, and adding $f \circ k$, are inverse to each other.
+
+  *Step 4: a parallel pair, the maps.* Let $(W, k, l)$ and $(W', k', l')$ be cones and let $v \colon W \to W'$ satisfy $k' \circ v = k$. Then the other equation holds as well:
+  $$l' \circ v = f \circ k' \circ v = f \circ k = l .$$
+  So the maps of cones are exactly the arrows of the fork category. Identities and composites are those of $C$ on both sides. Hence the two categories are isomorphic.
+
+  *Step 5: limits and equalisers.* By [[cat.limits.cone-category]] a limit of $D$ is a terminal cone. By steps 3 and 4 the cone $(E, e, f \circ e)$ is terminal if and only if $(E, e)$ is a terminal fork. This says that $e$ is a fork and that for every fork $(W, k)$ there is exactly one $v \colon W \to E$ with $e \circ v = k$. That is the definition of an equaliser. $\blacksquare$
+
+  The decisive line is the equation in step 4. The leg to $Y$ is not only determined by $k$, it also puts no condition on a map.
+source:
+  path: library/evidence/smith-limits.md
+references:
+- cat.families.product
+- cat.limits.cone-category
+- cat.products.binary
+proves: cat.limits.familiar
+annotations:
+  provenance:
+  - 'Written by Archē for #500.'
+requires:
+- atom: cat.limits.cone-category
+  capability: apply
+  reason: Limits are terminal cones.
+- atom: cat.families.product
+  capability: apply
+  reason: Compare with the definition of a product of a family.
+- atom: cat.products.binary
+  capability: apply
+  reason: Compare with the definition of a binary product.
+- atom: cat.pullback.equaliser
+  capability: apply
+  reason: Compare with the definitions of fork and equaliser.
+- atom: cat.products.arrows
+  capability: apply
+  reason: Regroup composites.
+steps:
+- id: empty
+  output: Without indices a cone is an object.
+- id: discrete
+  output: Without edges a limit is a product.
+- id: forced
+  output: Over a parallel pair the second leg is f ∘ k.
+- id: maps
+  output: The second leg puts no condition on a map.
+  after:
+  - forced
+- id: equaliser
+  output: Terminal cone, terminal fork and equaliser agree.
+  after:
+  - maps
+lean:
+  path: lean/Arche/Lessons/Category/FamiliarLimits.lean
+  declaration: Arche.Lessons.Category.FamiliarLimits.familiar
+  scope: >-
+    Clauses 1 to 3 in any category. The empty diagram and diagrams without edges have any index type
+    with that property. The category of cones is compared with C, with the category of wedges
+    (wedgesAreCones) and with the category of forks by functors that undo each other. Step 1 is
+    noIndex, step 2 is noEdge and twoObjects, steps 3 and 4 are parCone, forkToCone and
+    forksAreCones, and step 5 is parallelPair.

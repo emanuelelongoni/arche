@@ -1,7 +1,9 @@
 # What survived the survey?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M059 · #222](https://github.com/emanuelelongoni/arche/issues/222) ·
-[Try the file](../study/sierpinski.html) · [Cluster](../clusters/top-sierpinski.json) ·
+Try the file · [Cluster](../clusters/top-sierpinski.json) ·
 [Lean](../../lean/Arche/Lessons/Sierpinski.lean) · [Import checks](../../tests/sierpinski.lean)
 
 **Includes solutions.** Start at `M059/B.p005-008/continuity/binary`.
@@ -10,26 +12,26 @@ The corresponding printed example belongs to
 
 ## Choose a question
 
-1. [The file](../study/sierpinski.html#file) asks what can be recovered
+1. The file asks what can be recovered
    when a survey loses its open sets. One route introduces inverse images
    by marking columns. The short route keeps the notation. Both assume
    sets, membership and equality of functions by their values. Before
    deciding whether a proposal works, try to reconstruct a row with
    no entries. A rule producing a distinct row for each constant label
    needs another look.
-2. [The second key](../study/sierpinski.html#switch) starts with its
+2. The second key starts with its
    own spaces. If someone suggests complementing the ones, compare the
    resulting set site by site with the zeroes. A failed proposal should
    exhibit a continuous row, then the subset it gets wrong. For the
    same obstruction in a different question visit
-   [the two alarms](../study/separation.html#alarms). Keep this tab open.
-3. [A change of sites](../study/sierpinski.html#move) puts the contractor
+   the two alarms. Keep this tab open.
+3. A change of sites puts the contractor
    before the survey in the composite. Each open U in the second space
    gets its own test. If the proposed proof picks a single row once and
    for all, check where the quantifier over U went. The failed-open
    task asks for a particular row.
-4. [A column](../study/sierpinski.html#column) uses the pointwise test
-   from [the sensor lesson](../study/family.html#diagonal). Only this
+4. A column uses the pointwise test
+   from the sensor lesson. Only this
    optional task needs the topology on the space of rows. The site x
    stays fixed, the setting z varies and the open lives in Z. No claim
    of continuity with both inputs moving is made. Close the sensor tab
@@ -111,7 +113,7 @@ subset. The equivalence uses subtypes of actual functions and subsets.
 
 ### Replay
 
-Use the [study setup](../study/README.md) in a checkout. The source
+The source
 commands work publicly. Add `--copy "$PDF"` locally for byte-checked
 page locations.
 
@@ -121,7 +123,6 @@ python3 tools/source.py B.p022-025.sierpinski
 python3 tools/source.py top.sierpinski.switch.witness
 python3 tools/work.py coverage --edition B --passage B.p005-008
 python3 tools/work.py coverage --edition B --passage B.p022-025
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/sierpinski.test.cjs tests/separation.test.cjs tests/family.test.cjs
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report

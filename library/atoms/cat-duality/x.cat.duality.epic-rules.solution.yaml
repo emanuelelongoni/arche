@@ -1,0 +1,57 @@
+id: x.cat.duality.epic-rules.solution
+kind: solution
+cluster: cat-duality
+status: draft
+body: |-
+  *Part (a).* With $\forall f\, \forall g\, \forall h$ in front of each,
+  $$\operatorname{Comp}(f, g, h) \wedge \operatorname{Mono}(f) \wedge \operatorname{Mono}(g) \to \operatorname{Mono}(h), \qquad \operatorname{Comp}(f, g, h) \wedge \operatorname{Mono}(h) \to \operatorname{Mono}(f) .$$
+
+  *Part (b).* Reverse every composite. Inside $\operatorname{Mono}$ this gives $\operatorname{Epi}$:
+  $$\operatorname{Comp}(g, f, h) \wedge \operatorname{Epi}(f) \wedge \operatorname{Epi}(g) \to \operatorname{Epi}(h), \qquad \operatorname{Comp}(g, f, h) \wedge \operatorname{Epi}(h) \to \operatorname{Epi}(f) .$$
+
+  *Part (c).* In both duals $h$ is $f \circ g$, so $g$ is applied first. The first dual says that a composite of two epic arrows is epic. The second says that if $f \circ g$ is epic, then $f$ is epic. So it is the arrow applied *last*. In the usual notation, with the names exchanged: if $g \circ f$ is epic, then $g$ is epic.
+
+  *Part (d).* The two sentences in (a) are true in every category. Let $C$ be a category. Then $C^{op}$ is one too, so the sentences hold in $C^{op}$. A sentence holds in $C^{op}$ exactly when its dual holds in $C$ ([[cat.duality.opposite-reading]]). So the duals hold in $C$. This is the duality principle ([[cat.duality.principle]]). $\blacksquare$
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.duality.opposite-reading
+- cat.duality.principle
+solves: x.cat.duality.epic-rules
+annotations:
+  provenance:
+  - 'Written by Archē for #478.'
+requires:
+- atom: cat.duality.dual-formula
+  capability: apply
+  reason: Form the two duals.
+- atom: cat.duality.opposite-reading
+  capability: apply
+  reason: Read the dual in C as the original in the opposite.
+- atom: cat.square.opposite-laws
+  capability: apply
+  reason: The opposite of a category is a category.
+- atom: cat.cancel.monic-rules
+  capability: apply
+  reason: The two given facts hold in every category.
+steps:
+- id: write
+  output: Both facts are sentences about Comp and Mono.
+- id: dualise
+  output: Reversing composites turns Mono into Epi and exchanges the two factors.
+  after:
+  - write
+- id: read
+  output: The second dual makes the arrow applied last epic.
+  after:
+  - dualise
+- id: justify
+  output: The originals hold in the opposite of every category, so the duals hold in every category.
+  after:
+  - dualise
+lean:
+  path: lean/Arche/Lessons/Category/FormalDuality.lean
+  declaration: Arche.Lessons.Category.FormalDuality.epicRulesExercise
+  scope: Parts (a) to (d). Part (a) includes that the two sentences say the two facts in each category, part (b)
+    that the duals are the printed formulas, and part (c) what the duals say about epic arrows. Part (d) is truth
+    in every category with objects and arrows in two fixed universes.

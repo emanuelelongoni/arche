@@ -1,0 +1,76 @@
+id: cat.coequalisers.quotients-compared.proof
+kind: proof
+cluster: cat-coequalisers
+status: draft
+body: |-
+  *Idea.* An epic arrow $e$ out of $X$ may be cancelled on the right. In sets, all that is left of $e$ up to renaming its values is the knowledge of which elements have equal values.
+
+  *Step 1: equivalent means isomorphic under $X$.* Let $e' = h \circ e$ and $e = h' \circ e'$. Then $(h' \circ h) \circ e = e = 1_Q \circ e$. Since $e$ is epic, $h' \circ h = 1_Q$. In the same way $h \circ h' = 1_{Q'}$, because $e'$ is epic. So $u = h$ is an isomorphism with $u \circ e = e'$. Conversely, if $u$ is such an isomorphism, take $h = u$ and $h' = u^{-1}$. This proves part 1.
+
+  *Step 2: coequalisers.* A coequaliser is epic by [[cat.coequalisers.epic]]. This proves part 2.
+
+  *Step 3: a surjective function is a coequaliser.* The relation $\sim_e$ is an equivalence relation. The function $e$ has equal values exactly on related elements, and it is surjective. So $(Q, e)$ is a scheme for quotienting $X$ by $\sim_e$, and by [[cat.forks.scheme-coequaliser]], part 3, it is a coequaliser of the two projections.
+
+  *Step 4: classes of quotient objects and relations.* In sets the epic arrows are the surjective functions ([[cat.cancel.surjective]]). If $e' = u \circ e$ with a bijection $u$, then $e'(x) = e'(x')$ if and only if $e(x) = e(x')$. So equivalent quotient objects give the same relation. Conversely let $\sim_e$ and $\sim_{e'}$ be the same. Put $u(e(x)) = e'(x)$. This defines $u$ on all of $Q$, because $e$ is surjective, and the value does not depend on $x$, because $e(x) = e(x')$ implies $e'(x) = e'(x')$. So $e' = u \circ e$. The same rule with $e$ and $e'$ exchanged gives $u'$ with $e = u' \circ e'$. So each arrow factors through the other, and the two quotient objects are equivalent. Finally, every equivalence relation $\sim$ occurs: for the projection $\pi$ onto classes, $\pi(x) = \pi(x')$ means $x \sim x'$ ([[cat.quotients.class-test]]), and $\pi$ is surjective. This proves part 3.
+
+  *Step 5: the inclusion $i$.* It is epic by [[cat.cancel.epic-not-surjective.witness]]. Suppose that $i$ is a coequaliser of $f, g \colon M \to P$. Then $i \circ f = i \circ g$, and $i$ is injective, so $f = g$. Hence the identity $1_P$ satisfies $1_P \circ f = 1_P \circ g$, and there is a homomorphism $u \colon L \to P$ with $u \circ i = 1_P$. So
+  $$u\bigl(\tfrac12\bigr) \cdot 2 = u\bigl(\tfrac12\bigr) \cdot u(2) = u(1) = 1$$
+  in the positive integers. This is impossible, since $1$ is odd. This proves part 4. $\blacksquare$
+source:
+  path: library/evidence/smith-cautions.md
+references:
+- cat.cancel.epic-not-surjective.witness
+- cat.cancel.surjective
+- cat.coequalisers.epic
+- cat.forks.scheme-coequaliser
+- cat.quotients.class-test
+proves: cat.coequalisers.quotients-compared
+lean:
+  path: lean/Arche/Lessons/Category/Cautions.lean
+  declaration: Arche.Lessons.Category.Cautions.quotientsCompared
+  scope: >-
+    Parts 1 and 2 in any category. In part 3 the coequaliser property is for functions, with X, Q
+    and the test sets in independent universes, and the bijection with the equivalence relations
+    is for the category of sets of one arbitrary universe. In part 4 the category has the monoids
+    of the lowest universe, and a last clause excludes the retraction of step 5 for a pair of
+    homomorphisms from a monoid in any universe. Step 1 is equivalent_iff, step 3 is
+    surjectiveScheme, step 4 is relationOfClass and sameRelation, and step 5 is noRetraction.
+    Steps 2 and 3 use the certificates of the cited atoms.
+annotations:
+  provenance:
+  - 'Written by Archē for #527.'
+requires:
+- atom: cat.cancel.epi
+  capability: apply
+  reason: "Step 1 cancels e and e′."
+- atom: cat.coequalisers.epic
+  capability: apply
+  reason: "Coequalisers are epic."
+- atom: cat.forks.scheme-coequaliser
+  capability: apply
+  reason: "A quotient scheme for a relation is a coequaliser of its projections."
+- atom: cat.cancel.surjective
+  capability: apply
+  reason: "In sets epic means surjective."
+- atom: cat.quotients.class-test
+  capability: apply
+  reason: "Every equivalence relation comes from its projection."
+- atom: cat.cancel.epic-not-surjective.witness
+  capability: apply
+  reason: "The inclusion of monoids is epic."
+- atom: cat.coequalisers.coequaliser
+  capability: apply
+  reason: "Step 5 uses the arrow out of a coequaliser."
+steps:
+- id: iso
+  output: "Two arrows that factor the epics through each other are inverse."
+- id: epic
+  output: "Coequalisers are epic."
+- id: scheme
+  output: "A surjective function is a quotient scheme of its own relation."
+- id: match
+  output: "Classes of surjective functions match equivalence relations."
+  after:
+  - iso
+- id: monoids
+  output: "A retraction of the inclusion would halve 1."

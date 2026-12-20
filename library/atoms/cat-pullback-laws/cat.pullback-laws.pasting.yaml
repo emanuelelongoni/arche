@@ -1,0 +1,27 @@
+id: cat.pullback-laws.pasting
+kind: statement
+cluster: cat-pullback-laws
+status: draft
+body: |-
+  **Theorem (the pullback lemma).** Suppose that both squares of this diagram in a category commute, so $h \circ l = m \circ f$ and $j \circ m = n \circ g$.
+  $$\begin{array}{ccccc}
+  L & \xrightarrow{\;f\;} & M & \xrightarrow{\;g\;} & N \\
+  {\scriptstyle l}\downarrow & & {\scriptstyle m}\downarrow & & \downarrow{\scriptstyle n} \\
+  X & \xrightarrow[\;h\;]{} & Y & \xrightarrow[\;j\;]{} & Z
+  \end{array}$$
+  Suppose also that the *right-hand* square is a pullback, that is, $M$ with the legs $m$ and $g$ is a pullback of $j$ and $n$.
+
+  1. *Pasting.* If the left-hand square is a pullback, then so is the outer rectangle. That is, if $L$ with $l$ and $f$ is a pullback of $h$ and $m$, then $L$ with $l$ and $g \circ f$ is a pullback of $j \circ h$ and $n$.
+  2. *Cancelling.* If the outer rectangle is a pullback, then so is the left-hand square.
+
+  *The hypothesis on the right-hand square cannot be dropped in part 2.* In sets let $L = X = Y = N = Z = \lbrace \ast \rbrace$ and $M = \lbrace 0, 1 \rbrace$, let $f(\ast) = 0$, and let all other arrows be the only functions there are. Both squares commute. The outer rectangle consists of identities, and it is a pullback. The left-hand square is not. The function $\lbrace \ast \rbrace \to M$ with value $1$ and the identity of $X$ have the same composite to $Y$, but this function does not factor through $f$.
+source:
+  path: library/evidence/smith-pullbacks.md
+references: []
+annotations:
+  provenance:
+  - 'Written by Archē for #512.'
+requires:
+- atom: cat.pullback.corner
+  capability: read
+  reason: All three squares are tested for this property.

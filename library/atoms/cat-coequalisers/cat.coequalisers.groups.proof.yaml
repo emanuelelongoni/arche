@@ -1,0 +1,90 @@
+id: cat.coequalisers.groups.proof
+kind: proof
+cluster: cat-coequalisers
+status: draft
+body: |-
+  *Idea.* A homomorphism $k$ out of $Y$ makes $f$ and $g$ equal exactly when it kills every $f(x)\, g(x)^{-1}$. The kernel of $k$ is normal. So $k$ then kills the whole normal closure $N$, and factors through $Y/N$.
+
+  *Step 1: coforks are the homomorphisms that kill $N$.* Let $k \colon Y \to Z$ be a homomorphism of groups. For $x \in X$,
+  $$k(f(x)) = k(g(x)) \iff k\bigl(f(x)\, g(x)^{-1}\bigr) = e .$$
+  So $k \circ f = k \circ g$ if and only if $\ker k$ contains all elements $f(x)\, g(x)^{-1}$. As $\ker k$ is a normal subgroup ([[grp.homs.kernel-normal]]) and $N$ is the smallest normal subgroup that contains them, this holds if and only if $N \subseteq \ker k$. This is the decisive step.
+
+  *Step 2: $\pi$ is a cofork.* The kernel of $\pi$ is $N$. Apply step 1 to $k = \pi$.
+
+  *Step 3: every cofork factors exactly once.* Let $k \colon Y \to Z$ be a cofork. By step 1, $N \subseteq \ker k$. By the universal property of the quotient group ([[grp.homs.quotient-universal-property]]) there is exactly one homomorphism $u \colon Y/N \to Z$ with $u \circ \pi = k$. This proves clause 1.
+
+  *Step 4: any coequaliser.* Let $(Q, q)$ be a coequaliser of $f$ and $g$. By [[cat.coequalisers.unique]] there is exactly one arrow $v \colon Y/N \to Q$ with $v \circ \pi = q$, and it is an isomorphism. So $v$ is bijective, since its inverse arrow is an inverse function. The map $q = v \circ \pi$ is a composite of surjective maps, so it is surjective. As $v$ is injective, $q(y) = e$ if and only if $\pi(y) = e$. So $\ker q = \ker \pi = N$.
+
+  *Step 5: the congruence.* As $v$ is injective, $q(y) = q(y')$ holds if and only if $\pi(y) = \pi(y')$, that is, $yN = y'N$. This says $y^{-1} y' \in N$. The relation $\sim$ is therefore the congruence that belongs to $N$ ([[grp.order.congruence-on-group]]). $\blacksquare$
+
+  *Why $q$ has to be surjective.* The definition speaks only of arrows and does not ask for this. A homomorphism $q$ always makes its image $q(Y)$ a quotient of $Y$. That $Q$ has no further elements comes from the uniqueness of factors, here through [[cat.coequalisers.unique]].
+source:
+  path: library/evidence/smith-equalisers.md
+proves: cat.coequalisers.groups
+references:
+- grp.homs.kernel-normal
+- grp.homs.quotient-universal-property
+- cat.coequalisers.unique
+- grp.order.congruence-on-group
+annotations:
+  provenance:
+  - 'Written by Archē for #504.'
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Rewrite the cofork equation with the product rule.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel of k is normal, and the kernel of π is N.
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: A normal subgroup contains the given elements exactly when it contains N.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: A homomorphism that kills N factors through Y/N exactly once.
+- atom: cat.coequalisers.coequaliser
+  capability: apply
+  reason: Check the cofork equation and the unique factor.
+- atom: cat.coequalisers.unique
+  capability: apply
+  reason: Compare an arbitrary coequaliser with Y/N.
+- atom: cat.iso.concrete
+  capability: apply
+  reason: An isomorphism in the category of groups is bijective.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: yN = y′N says that y⁻¹y′ is in N.
+- atom: grp.order.congruence-on-group
+  capability: apply
+  reason: The cosets of N are the classes of a congruence.
+steps:
+- id: coforks
+  output: k ∘ f = k ∘ g holds exactly when N lies in the kernel of k.
+- id: projection
+  output: π is a cofork.
+  after:
+  - coforks
+- id: factor
+  output: Every cofork factors through π exactly once.
+  after:
+  - coforks
+- id: onto
+  output: Any coequaliser is π followed by an isomorphism, so it is surjective with kernel N.
+  after:
+  - projection
+  - factor
+- id: congruence
+  output: Equal values of q are equal cosets of N.
+  after:
+  - onto
+lean:
+  path: lean/Arche/Lessons/Category/Coequalisers.lean
+  declaration: Arche.Lessons.Category.Coequalisers.groups
+  scope: >-
+    Clauses 1 and 2. Steps 1 to 3 are coforks, projection and factor, for homomorphisms between groups in
+    three independent universes. The equivalence of the cofork equation with N being contained in the kernel
+    is proved from the kernel being normal and N being the smallest normal subgroup. Step 3 uses the
+    universal property of the quotient group, as the prose does. The categorical conclusions of clause 1,
+    and clause 2 (steps 4 and 5, anyGroup), are for Mathlib's category of groups of one arbitrary universe.
+    The congruence is stated by elements, by cosets and as an equality of congruences. That it may relate
+    more than the relation for sets is the example cat.coequalisers.groups-and-sets.

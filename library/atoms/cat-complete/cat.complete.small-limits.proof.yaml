@@ -1,0 +1,45 @@
+id: cat.complete.small-limits.proof
+kind: proof
+cluster: cat-complete
+status: draft
+body: |-
+  *Step 1: products and equalisers suffice.* Let the category have all small products and all equalisers, and let $D$ be a small diagram. Its indices form a set $J$, so the family $(D_j)_{j \in J}$ has a product $P$. Its edges together form a set too. So the family of the targets $D_{t(e)}$, indexed by the edges $e$, has a product $Q$. The two arrows $v, w \colon P \to Q$ of [[cat.complete.equaliser-of-products]] have an equaliser. By clause 3 of that theorem it gives a limit of $D$.
+
+  *Step 2: they are needed.* Let the category be complete. A family of objects indexed by a set is a small diagram without edges, and a limit of it is a product of the family. A parallel pair is a small diagram with two edges, and a limit of it gives an equaliser. Both facts are in [[cat.limits.familiar]]. $\blacksquare$
+
+  *Where smallness is used.* Twice in step 1: the indices have to form a set for the first product, and the edges for the second. This is why [[cat.complete.complete]] puts a condition on both.
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.complete.complete
+- cat.complete.equaliser-of-products
+- cat.limits.familiar
+proves: cat.complete.small-limits
+annotations:
+  provenance:
+  - 'Written by Archē for #514.'
+requires:
+- atom: cat.complete.equaliser-of-products
+  capability: apply
+  reason: It turns two products and an equaliser into a limit.
+- atom: cat.limits.familiar
+  capability: apply
+  reason: Products and equalisers are limits of small diagrams.
+relations:
+- relation: same-idea-as
+  target: cat.complete.finite-limits.proof
+  reason: Step 1 is the same, with small families in place of finite ones.
+steps:
+- id: build
+  output: Two small products and one equaliser give the limit of a small diagram.
+- id: instances
+  output: Products and equalisers are limits of small diagrams.
+lean:
+  path: lean/Arche/Lessons/Category/FiniteLimits.lean
+  declaration: Arche.Lessons.Category.FiniteLimits.smallLimits
+  scope: >-
+    The equivalence for every category and every universe s of small sets, for shapes whose
+    indices and edges lie in s. The second part says that the shapes may come from any
+    universes, if their indices and their edges together are in bijection with types of s, and
+    that a complete category is finitely complete. Step 1 is smallFromProducts, step 2 is
+    productsFromSmall.

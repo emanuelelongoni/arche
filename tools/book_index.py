@@ -17,8 +17,9 @@ from source import unique
 
 ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "library"
-KINDS = {"result": "t", "example": "e", "exercise": "x", "definition": "n", "argument": "n"}
-NAMES = {"t": "Result", "e": "Example", "x": "Exercise"}
+KINDS = {"result": "t", "example": "enc", "exercise": "x", "definition": "dn", "argument": "n", "question": "n", "remark": "n"}
+NAMES = {"t": "Result", "e": "Example", "x": "Exercise", "d": "Definition", "c": "Category"}
+LABELS = {"results": "t", "examples": "e", "definitions": "d", "categories": "c"}
 STATUS = {"exact": "Exact", "stronger": "From a stronger result", "partial": "Partial", "missing": "**Missing**"}
 TASKS = {"order-lines": "order the lines", "fill-step": "fill the step", "true-false": "true or false",
          "find-flaw": "find the flaw", "example-hunt": "find an example"}
@@ -52,6 +53,11 @@ def order(key):
     return int(key) if key.isdigit() else 1000 + ord(key)
 
 
+def numbered_through(edition):
+    """Whether the numbers run through the whole book, not chapter by chapter."""
+    return edition.get("numbering") == "book"
+
+
 def chapters(book):
     """Every chapter record of one book, in the order of the book."""
     paths = [p for p in book.glob("chapter-*.json")]
@@ -62,7 +68,7 @@ def entry_atoms(entry):
     """Every atom an entry links, with the reason for the link."""
     for key in entry["atoms"]:
         yield key, "match"
-    for field in ("proof", "answer"):
+    for field in ("proof", "answer", "question"):
         for key in entry.get(field, {}).get("atoms", []):
             yield key, field
     for key in entry.get("print", {}).get("corrected", []):
@@ -72,8 +78,8 @@ def entry_atoms(entry):
 def expected_units(code, record):
     """The printed labels that must have an entry."""
     expected = record["expected"]
-    for field, letter in (("results", "t"), ("examples", "e")):
-        for label in expected[field]:
+    for field, letter in LABELS.items():
+        for label in expected.get(field, []):
             yield f"{code}.{letter}{label}"
     for number, parts in expected["exercises"].items():
         base = f"{code}.x{record['chapter']}.{number}"
@@ -105,8 +111,10 @@ def errors(book, known, maps):
                 yield f"{unit}: entered twice"
             seen.add(unit)
             ids.add(unit)
-            letters = KINDS[entry["kind"]] + ("n" if entry["kind"] == "example" else "")
-            if not unit.startswith(tuple(f"{code}.{letter}{key}." for letter in letters)):
+            # Where the numbers run through, expected says which chapter prints a label.
+            whole = numbered_through(edition)
+            if not unit.startswith(tuple(f"{code}.{letter}" + ("" if whole and letter != "n" else f"{key}.")
+                                         for letter in KINDS[entry["kind"]])):
                 yield f"{unit}: the name does not fit chapter {key} and kind {entry['kind']}"
             if not first <= entry["pdf"][0] <= entry["pdf"][1] <= last:
                 yield f"{unit}: page outside chapter {key}"
@@ -134,11 +142,16 @@ def errors(book, known, maps):
                 yield f"{entry['id']}: no answer carries this number, so a note must say where it is"
             if entry.get("task") == "set" and entry["status"] in ("partial", "missing"):
                 yield f"{entry['id']}: an exercise held only in part cannot be set in full"
+            if entry.get("question", {}).get("state") == "set" and entry["status"] in ("partial", "missing"):
+                yield f"{entry['id']}: a question on mathematics held only in part cannot be set in full"
         for number in record["expected"]["answers"]:
             if number not in answered:
                 yield f"{code}.x{key}.{number}: the printed answer is not compared"
         counts = actual_counts(record)
         for field, count in edition["chapters"][key]["counts"].items():
+            if field not in counts:
+                yield f"{name}: edition.json counts {field}, which the chapter does not list"
+                continue
             differs, explained = counts[field] != count, field in record.get("differences", {})
             if differs and not explained:
                 yield f"{name}: {counts[field]} {field}, but edition.json counts {count}"
@@ -167,7 +180,7 @@ def errors(book, known, maps):
 
 def actual_counts(record):
     expected = record["expected"]
-    return dict(results=len(expected["results"]), examples=len(expected["examples"]),
+    return dict({field: len(expected[field]) for field in LABELS if field in expected},
                 exercises=len(expected["exercises"]), answers=len(expected["answers"]),
                 parts=sum(map(len, expected["exercises"].values())))
 
@@ -197,15 +210,22 @@ def lookup(key, library=LIB):
     return rows
 
 
-def label(code, entry):
+def label(edition, entry):
     """RG.x5.11.a -> Exercise 5.11(a); a clause or an unnumbered unit has words instead."""
+    code, names = edition["code"], NAMES | edition.get("names", {})
     letter, rest = entry["id"][len(code) + 1], entry["id"][len(code) + 2:].split(".")
+    if numbered_through(edition):
+        # S.t16.2.epi -> Theorem 16(2), epi; S.d3-star -> Definition 3*; S.n21.1.notation -> §21.1, notation
+        if letter == "n":
+            return f"§{rest[0]}.{rest[1]}, {' '.join(rest[2:]).replace('-', ' ')}"
+        parts = "".join(f"({p})" if p.isdigit() else f", {p.replace('-', ' ')}" for p in rest[1:])
+        return f"{names[letter]} {'C' if letter == 'c' else ''}{rest[0].replace('-star', '*')}{parts}"
     number, clause = ".".join(rest[:2]), rest[2:]
     if letter == "n":
         return f"{entry['kind'].capitalize()}, {' '.join(rest[1:]).replace('-', ' ')}"
     if letter == "x" and clause and len(clause[0]) <= 2:
         number, clause = f"{number}({clause[0]})", clause[1:]
-    return f"{NAMES[letter]} {number}" + (f", {' '.join(clause).replace('-', ' ')}" if clause else "")
+    return f"{names[letter]} {number}" + (f", {' '.join(clause).replace('-', ' ')}" if clause else "")
 
 
 def pages(edition, span):
@@ -257,7 +277,7 @@ def route_text(edition, entry, known):
 
 
 def page(edition, record, known, proofs):
-    code, key = edition["code"], record["chapter"]
+    key = record["chapter"]
     info = edition["chapters"][key]
     heading = f"Appendix {key}" if key.isalpha() else f"Chapter {key}"
     status = Counter(e["status"] for e in record["entries"])
@@ -269,7 +289,7 @@ def page(edition, record, known, proofs):
              f"{status['partial']} partial, {status['missing']} missing.", ""]
     for field, why in record.get("differences", {}).items():
         lines += [f"Count of {field}: {why}", ""]
-    for title, kinds in (("Text", {"result", "example", "definition", "argument"}), ("Exercises", {"exercise"})):
+    for title, kinds in (("Text", {"result", "example", "definition", "argument", "question", "remark"}), ("Exercises", {"exercise"})):
         rows = [e for e in record["entries"] if e["kind"] in kinds]
         if not rows:
             continue
@@ -279,6 +299,12 @@ def page(edition, record, known, proofs):
             remarks = [route_text(edition, e, known)]
             if e.get("task") == "part":
                 remarks.append(f"**Task set in part:** {cell(e.get('task_note', 'our problem asks for less.'))}")
+            if "question" in e:
+                asked = e["question"]
+                asking = ", ".join(atom_link(a, known) for a in asked.get("atoms", []))
+                remarks.append({"set": "Question to the reader: set", "part": "**Question to the reader:** set in part",
+                                "none": "**Question to the reader:** not set"}[asked["state"]]
+                               + (f" by {asking}" if asking else "") + (f". {cell(asked['note'].rstrip('.'))}" if "note" in asked else "") + ".")
             if "gap" in e:
                 remarks.append(f"Gap: {e['gap']}")
             if "print" in e:
@@ -289,7 +315,7 @@ def page(edition, record, known, proofs):
                 remarks.append(f"Source map: [{e['record']}](../../sources/{e['record']}.json).")
             remarks.append(e.get("note", ""))
             links = "<br>".join(atom_link(a, known) for a in e["atoms"])
-            lines.append(f"| <a id=\"{e['id']}\"></a>{label(code, e)} | {pages(edition, e['pdf'])} | {cell(e['about'])} | {STATUS[e['status']]} "
+            lines.append(f"| <a id=\"{e['id']}\"></a>{label(edition, e)} | {pages(edition, e['pdf'])} | {cell(e['about'])} | {STATUS[e['status']]} "
                          f"| {links} | {cell(' '.join(r for r in remarks if r))} |")
         lines.append("")
     return "\n".join(lines)
@@ -300,7 +326,7 @@ def gap_page(edition, book, known):
     rows = {e["id"]: (r["chapter"], e) for _, r in chapters(book) for e in r["entries"]}
     def place(unit):
         key, entry = rows[unit]
-        return f"[{label(edition['code'], entry)}](chapter-{key}.md#{unit}) (ch. {key})"
+        return f"[{label(edition, entry)}](chapter-{key}.md#{unit}) (ch. {key})"
     lines = ["<!-- Generated by tools/book_index.py --write from gaps.json and the chapters. -->",
              "# What the atoms do not hold", "", "[All chapters](README.md)", "",
              "## Mathematics held only in part, or missing", "",
@@ -315,7 +341,13 @@ def gap_page(edition, book, known):
             ("part", "Exercises our problems set only in part", "whose mathematics is held, where our problem asks for one step, "
              "one direction, a special case or the order of given lines")):
         tasks = [u for u, (_, e) in rows.items() if e.get("task") == task and e["status"] in ("exact", "stronger")]
+        if not any("task" in e for _, e in rows.values()):
+            continue
         lines += ["", f"## {title}", "", f"{len(tasks)} exercise parts {what}.", "", "; ".join(map(place, tasks)) + "."]
+    asked = [u for u, (_, e) in rows.items() if e.get("question", {}).get("state") in ("none", "part")]
+    if asked:
+        lines += ["", "## Questions to the reader that no problem atom sets in full", "",
+                  f"{len(asked)} questions.", "", "; ".join(map(place, asked)) + "."]
     routes = [(u, f) for u, (_, e) in rows.items() for f in ("proof", "answer")
               if e.get(f, {}).get("compare") in ("different", "not-held")]
     lines += ["", "## Printed arguments we do not hold by the same route", "",
@@ -341,11 +373,13 @@ def totals(book, known, proofs):
         rows = record["entries"]
         exercises = [e for e in rows if e["kind"] == "exercise"]
         printed = [e["proof"] for e in rows if e.get("proof", {}).get("compare", "not-printed") != "not-printed"]
+        questions = [e["question"]["state"] for e in rows if "question" in e]
         answers = [e["answer"] for e in rows if "answer" in e]
         lean = Counter(evidence(e, known, proofs) for e in rows)
         result[record["chapter"]] = dict(
             entries=len(rows), **{s: sum(e["status"] == s for e in rows) for s in STATUS},
             exercises_set=[sum(e["task"] == "set" for e in exercises), len(exercises)],
+            questions_set=[questions.count("set"), len(questions)],
             same_proof=[sum(p["compare"] == "same" for p in printed), len(printed)],
             same_answer=[sum(a["compare"] == "same" for a in answers), len(answers)],
             lean_certificate=[lean["certificate"], len(rows)], lean_comment=[lean["comment"], len(rows)],
@@ -355,6 +389,7 @@ def totals(book, known, proofs):
 
 COLUMNS = {"entries": "Entries", "exact": "Exact", "stronger": "Stronger", "partial": "Partial", "missing": "Missing",
            "exercises_set": "Exercise parts that a problem atom sets",
+           "questions_set": "Questions to the reader that a problem atom sets",
            "same_proof": "Printed proofs held by the same route",
            "same_answer": "Printed answers held by the same route",
            "lean_certificate": "Closest match has a linked Lean certificate",
@@ -363,16 +398,21 @@ COLUMNS = {"entries": "Entries", "exact": "Exact", "stronger": "Stronger", "part
 
 
 def overview(edition, counts):
-    lines = ["| Chapter | " + " | ".join(COLUMNS.values()) + " |", "|---|" + "---|" * len(COLUMNS)]
+    whole = {c: [sum(x) for x in zip(*(n[c] for n in counts.values()))] if isinstance(next(iter(counts.values()))[c], list)
+             else sum(n[c] for n in counts.values()) for c in COLUMNS}
+    # A book without exercises, or without questions, has no column for them.
+    columns = {c: title for c, title in COLUMNS.items() if not isinstance(whole[c], list) or whole[c][1]}
+    lines = ["| Chapter | " + " | ".join(columns.values()) + " |", "|---|" + "---|" * len(columns)]
     def row(name, count):
-        cells = (" of ".join(map(str, v)) if isinstance(v, list) else str(v) for v in map(count.get, COLUMNS))
+        cells = (" of ".join(map(str, v)) if isinstance(v, list) else str(v) for v in map(count.get, columns))
         lines.append(f"| {name} | " + " | ".join(cells) + " |")
     for key, info in edition["chapters"].items():
         name = f"{key}. {info['title']}" if key.isdigit() else f"Appendix {key}. {info['title']}"
         row(f"[{name}](chapter-{key}.md)", counts[key])
-    whole = {c: [sum(x) for x in zip(*(n[c] for n in counts.values()))] if isinstance(next(iter(counts.values()))[c], list)
-             else sum(n[c] for n in counts.values()) for c in COLUMNS}
-    row("**Whole book**", whole)
+    later = edition.get("unindexed", [])
+    row("**Chapters indexed**" if later else "**Whole book**", whole)
+    for part in later:
+        lines.append(f"| {part['title']}, PDF {pages(edition, part['pdf'])} | " + " | ".join(["not indexed"] + [""] * (len(columns) - 1)) + " |")
     return "\n".join(lines)
 
 

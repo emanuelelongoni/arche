@@ -1,0 +1,37 @@
+id: x.cat.cancel.even-integers.solution
+kind: solution
+cluster: cat-cancel
+status: draft
+body: |-
+  *Part (a).* Let $g, h \colon G \to 2\mathbb{Z}$ be homomorphisms with $i \circ g = i \circ h$. The inclusion sends each even integer to itself. So for every $x$ in $G$ we get $g(x) = i(g(x)) = i(h(x)) = h(x)$. Hence $g = h$. The reason is that $i$ is injective as a function.
+
+  *Part (b).* Suppose that there were such an $r$. Then
+  $$r(1) + r(1) = r(1 + 1) = r(2) = r(i(2)) = 2 .$$
+  So $r(1) = 1$. But the values of $r$ are even. This is impossible. $\blacksquare$
+
+  The inclusion of the multiples of any $n \ge 2$ behaves in the same way ([[cat.cancel.monic-splits.witness-multiples-in-the-integers]]).
+source:
+  path: library/evidence/smith-arrows.md
+references:
+- cat.cancel.monic-splits.witness-multiples-in-the-integers
+solves: x.cat.cancel.even-integers
+annotations:
+  provenance:
+  - 'Written by Archē for #477.'
+requires:
+- atom: cat.cancel.mono
+  capability: apply
+  reason: Check the definition for two homomorphisms into the even integers.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Compute the value at 2 from the value at 1.
+steps:
+- id: monic
+  output: The inclusion is injective, so g(x) = h(x) for every x.
+- id: no-left-inverse
+  output: r(1) + r(1) = 2 forces the odd value r(1) = 1.
+lean:
+  path: lean/Arche/Lessons/Category/CancelRules.lean
+  declaration: Arche.Lessons.Category.CancelRules.evenIntegers
+  scope: Parts (a) and (b), in the category of groups written additively, in the lowest universe. Part (a) is also
+    proved for a test group in any universe. Part (b) is computed with 1 + 1 as in the solution.

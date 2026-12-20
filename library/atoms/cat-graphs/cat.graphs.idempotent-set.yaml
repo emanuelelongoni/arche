@@ -1,0 +1,36 @@
+id: cat.graphs.idempotent-set
+kind: definition
+cluster: cat-graphs
+status: draft
+body: |-
+  **Definition (sets with an idempotent).** A function $e \colon X \to X$ is *idempotent* if $e \circ e = e$, that is, if $e(e(x)) = e(x)$ for every $x \in X$. A *set with an idempotent* is a pair $(X, e)$ of a set $X$, possibly empty, and an idempotent function $e \colon X \to X$. A *map* from $(X, e)$ to $(Y, d)$ is a function $j \colon X \to Y$ with
+  $$j \circ e = d \circ j, \qquad \text{that is,} \qquad j(e(x)) = d(j(x)) \quad \text{for every } x \in X .$$
+
+  Sets with an idempotent and these maps form a concrete category, which we call $\mathsf{M}_2$, as Smith does. Its objects are the sets with a self-map ([[cat.graphs.self-map]]) whose self-map is idempotent, with all the maps between them. So the two conditions of [[cat.examples.concrete]] hold here because they hold there. The name is explained in [[cat.graphs.idempotent-actions]].
+
+  *What an idempotent does.* Call $x$ *fixed* if $e(x) = x$. The fixed elements are exactly the values of $e$. Every fixed $x$ is the value $e(x)$, and every value $e(y)$ is fixed because $e(e(y)) = e(y)$. So $e$ moves each element in one step to a fixed element, and leaves the fixed elements where they are. A map $j$ sends fixed elements to fixed elements, because $e(x) = x$ gives $d(j(x)) = j(e(x)) = j(x)$.
+
+  *Example.* On $X = \lbrace 1, 2, 3 \rbrace$ put $e(1) = e(2) = 1$ and $e(3) = 3$. This $e$ is idempotent, with fixed elements $1$ and $3$. The function that exchanges $1$ and $2$ and fixes $3$ is not idempotent.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.examples.concrete
+- cat.graphs.idempotent-actions
+- cat.graphs.self-map
+annotations:
+  provenance:
+  - 'Written by Archē for #487.'
+requires:
+- atom: cat.graphs.self-map
+  capability: apply
+  reason: The category consists of some of its objects with all the maps between them.
+- atom: cat.examples.concrete
+  capability: read
+  reason: It says what a concrete category is.
+lean:
+  path: lean/Arche/Lessons/Category/SetsWithAction.lean
+  declaration: Arche.Lessons.Category.SetsWithAction.idempotent_set
+  scope: >-
+    The two conditions for a concrete category, for any family of types with an idempotent, taken from the
+    certificate for self-maps. Also that the fixed elements are exactly the values, and that maps send fixed
+    elements to fixed elements. The example with three elements is not certified.

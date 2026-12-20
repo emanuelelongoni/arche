@@ -1,0 +1,28 @@
+id: cat.cocomplete.abelian
+kind: statement
+cluster: cat-cocomplete
+status: draft
+body: |-
+  **Theorem (coequalisers of abelian groups).** Let $f, g \colon A \to B$ be homomorphisms of abelian groups, written additively. Then $f - g$ is a homomorphism. Let $\operatorname{im}(f - g) = \lbrace f(a) - g(a) : a \in A \rbrace$ be its image. The projection
+  $$\pi \colon B \to B / \operatorname{im}(f - g)$$
+  is a coequaliser of $f$ and $g$ in the category of abelian groups, and also in the category of all groups.
+
+  So a coequaliser of abelian groups is a quotient by an image. For groups in general the values $f(a)\, g(a)^{-1}$ need not form a subgroup, and one has to take the normal closure ([[cat.coequalisers.groups]]). For example, let $c$ be a 3-cycle in $S_3$, let $f$ be the identity of $S_3$ and $g(a) = c a c^{-1}$. The values $f(a)\, g(a)^{-1}$ are $e$ and $c$ only, and $c^2$ is missing.
+
+  *Example.* Let $f, g \colon \mathbb{Z} \to \mathbb{Z}$ be $f(n) = 2n$ and $g(n) = 5n$. Then $f(n) - g(n) = -3n$, and the coequaliser is $\mathbb{Z} / 3\mathbb{Z}$, with three elements. For the natural numbers and the same formulas, the coequaliser of monoids has five elements ([[cat.cocomplete.monoids]]). There one cannot subtract.
+source:
+  path: library/evidence/smith-complete.md
+references:
+- cat.cocomplete.monoids
+- cat.coequalisers.groups
+annotations:
+  provenance:
+  - 'Written by Archē for #516.'
+requires:
+- atom: cat.coequalisers.coequaliser
+  capability: read
+  reason: The theorem describes a coequaliser.
+relations:
+- relation: specialises
+  target: cat.coequalisers.groups
+  reason: For abelian groups the normal closure is the image of one homomorphism.

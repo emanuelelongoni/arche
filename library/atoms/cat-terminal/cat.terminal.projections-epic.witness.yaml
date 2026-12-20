@@ -1,0 +1,40 @@
+id: cat.terminal.projections-epic.witness
+kind: witness
+cluster: cat-terminal
+status: draft
+body: |-
+  Take the category of sets with $X = \lbrace \ast \rbrace$ and $Y = \varnothing$.
+
+  *Step 1: the product.* The set of pairs $X \times \varnothing$ is empty, since there is nothing for the second entry. With the two empty functions as projections it is a product ([[cat.internal.pair]]).
+
+  *Step 2: two different functions with the same composite.* Let $f, g \colon \lbrace \ast \rbrace \to \lbrace 0, 1 \rbrace$ with $f(\ast) = 0$ and $g(\ast) = 1$. Then $f \ne g$. But $f \circ p_1$ and $g \circ p_1$ are both functions $\varnothing \to \lbrace 0, 1 \rbrace$, and there is only one ([[cat.cancel.empty]]). So $f \circ p_1 = g \circ p_1$, and $p_1$ is not epic. $\blacksquare$
+
+  *How general this is.* The same argument works for every non-empty set $X$ in place of $\lbrace \ast \rbrace$, with the two constant functions $X \to \lbrace 0, 1 \rbrace$. If $X$ is empty too, then $p_1 \colon \varnothing \to \varnothing$ is an identity arrow and is epic.
+source:
+  path: library/evidence/smith-points.md
+references:
+- cat.cancel.empty
+- cat.internal.pair
+refutes: cat.terminal.projections-epic
+annotations:
+  provenance:
+  - 'Written by Archē for #495.'
+requires:
+- atom: cat.internal.pair
+  capability: apply
+  reason: The set of pairs is a product also when one factor is empty.
+- atom: cat.cancel.empty
+  capability: apply
+  reason: Only one function leaves the empty set for a given target.
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Two different arrows with equal composites show that the projection is not epic.
+steps:
+- id: empty
+  output: X × ∅ is empty.
+- id: collapse
+  output: Different f and g have the same composite with the projection.
+lean:
+  path: lean/Arche/Lessons/Category/TerminalFactors.lean
+  declaration: Arche.Lessons.Category.TerminalFactors.projectionsEpicWitness
+  scope: "The product of {∗} and ∅ in Type u, its first projection that is not epic, the general case of a non-empty X and an empty Y, and the case in which X is empty. projectionEpic is the sentence of the claim on when it is true, in any category."

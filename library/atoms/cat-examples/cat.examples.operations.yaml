@@ -1,0 +1,38 @@
+id: cat.examples.operations
+kind: statement
+cluster: cat-examples
+status: draft
+body: |-
+  **Theorem (maps that preserve operations).** Let $\Omega$ be a set of symbols, and let each symbol $\omega$ have a set $I_\omega$ of *places*. An *$\Omega$-set* is a set $X$ with a function $\omega_X \colon X^{I_\omega} \to X$ for every $\omega \in \Omega$. So $\omega_X$ turns a family $(x_i)_{i \in I_\omega}$ of elements of $X$ into one element of $X$. An *$\Omega$-map* from $X$ to $Y$ is a function $f \colon X \to Y$ with
+  $$f\bigl(\omega_X((x_i)_{i})\bigr) = \omega_Y\bigl((f(x_i))_{i}\bigr) \qquad \text{for every } \omega \in \Omega \text{ and every family } (x_i)_{i \in I_\omega} \text{ in } X .$$
+
+  1. The identity function of an $\Omega$-set is an $\Omega$-map.
+  2. If $f \colon X \to Y$ and $g \colon Y \to Z$ are $\Omega$-maps, then so is $g \circ f$.
+  3. Hence any choice of $\Omega$-sets, with all $\Omega$-maps between them, is a concrete category in the sense of [[cat.examples.concrete]].
+
+  *How to read the number of places.* A symbol with two places is a binary operation, and one with a single place is a function $X \to X$. If $I_\omega$ is empty, there is exactly one family to apply $\omega_X$ to, the empty one. So $\omega_X$ is then just a chosen element of $X$, and an $\Omega$-map must send the chosen element of $X$ to that of $Y$.
+
+  *Laws are not used.* In part 3 we may choose only the $\Omega$-sets that obey some equations, such as an associative law. This makes fewer objects. It changes nothing in parts 1 and 2.
+
+  *Example.* For monoids take one symbol with two places, for the product, and one with no places, for the identity element. The $\Omega$-maps between two monoids are the monoid homomorphisms.
+
+  *Small cases.* If $\Omega$ is empty, every set is an $\Omega$-set in one way and every function is an $\Omega$-map. The empty set can be made an $\Omega$-set exactly when every symbol has at least one place.
+source:
+  path: library/evidence/smith-examples.md
+references:
+- cat.examples.concrete
+annotations:
+  provenance:
+  - 'Written by Archē for #487.'
+requires:
+- atom: cat.examples.concrete
+  capability: read
+  reason: Part 3 states its conditions (I) and (II).
+- atom: grp.order.family
+  capability: read
+  reason: An operation is applied to a family of elements indexed by its places.
+relations:
+- relation: illuminates
+  target: grp.order.eg-signatures
+  reason: That table lists the operations of the usual algebraic structures. Here it is shown that the
+    maps preserving any such list form a category.

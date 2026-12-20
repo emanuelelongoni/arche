@@ -133,8 +133,8 @@ Notes on the proposal.
 
 1. **`title` and `gist`.** A plain title and one sentence. The body no longer opens with its own heading.
 2. **A body that stands alone.** No reference to position or to a surrounding page: no "above", "below", "Exercise 6", "Proof A", "the Connections section". Every mention of another atom is a tagged reference, `[[atom-id]]`, which the reader renders as the target's title and the validator resolves. A lint catches the common positional phrases.
-3. **Parts that can be shown separately.** For a proof: `idea`, then the argument, then `remarks`. For a refuted claim: the claim, why it tempts. For a witness: the object, then where the argument fails. A development shows the parts it wants.
-4. **House form.** One list of conventions, kept with the skills and enforced by lint where it can be: a proof ends with $\blacksquare$ and nothing after it; a statement names its hypotheses before its conclusion; displayed and inline mathematics use one delimiter each; the same letter is not reused for two things in one atom. The list grows as developments expose inconsistencies.
+3. **Parts that can be shown separately, and that announce themselves.** For a proof: `idea`, then the argument, then `remarks`. For a refuted claim: the claim, why it tempts. For a witness: the object, then where the argument fails. A development shows the parts it wants. Each step or part opens with a small heading or a sentence saying what it does. A longer atom is divided into such parts, each with its reason for coming where it does; how far to divide is judged case by case.
+4. **House form.** One list of conventions, kept with the skills and enforced by lint where it can be: a proof ends with $\blacksquare$ and nothing after it; a list is set as a list, with each of (a), (b), (c) on its own line; a statement names its hypotheses before its conclusion; displayed and inline mathematics use one delimiter each; the same letter is not reused for two things in one atom. The list grows as developments expose inconsistencies.
 5. **Prerequisites with a capability from the defined list**, on statements, proofs and problems alike.
 
 **Required of proofs**

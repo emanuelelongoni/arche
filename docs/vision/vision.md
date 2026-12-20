@@ -72,6 +72,7 @@ Archē is a free place to pursue a serious intellectual life for a lifetime: an 
 | Composition | Which passages, proofs and exercises this reader gets. | Editorial constraints applied to knowledge of the reader. |
 
 - **Held.** The grain at which mathematics is stored is not the grain at which thought unfolds. A textbook has a memory and a current question; a graph does not. So there is authorship at several scales: inside a proof, between atoms, across a sustained development, between developments, and across years.
+- **Held.** An atom shows its own shape. A step or part opens with a small heading or a sentence that says what it does; a list is set as a list; a longer atom is divided into parts, each with a clear reason for coming where it does. How far to divide is judged case by case.
 - **Held.** Fine grain serves identity, reuse, verification and tracking. It does not make every atom separately schedulable, and no atom reads like a miniature lesson.
 - **Held.** Composition has levels, as atoms make compounds and compounds make larger compounds, up to living things.
 
@@ -79,13 +80,16 @@ Archē is a free place to pursue a serious intellectual life for a lifetime: an 
   |---|---|
   | 0 | Atoms. |
   | 1 | A **development**: a sustained piece of exposition with its own prose and checks, made of atoms. It is barely one level above an atom. |
-  | 2 | A small cluster of developments, with the interconnections between them written, and its design and experience thought through as a whole. |
-  | 3 | A cluster of such clusters. |
-  | 4 and up | The same again. |
+  | 2 | An **inquiry**: a small cluster of developments around one question, with the interconnections between them written, and its design and experience thought through as a whole. |
+  | 3 | A **treatise**: a cluster of inquiries. |
+  | 4 and up | The same again; a "level-$n$ unit" until one exists to be named. |
+
+  The names for levels 2 and 3 are **Proposed**, chosen by an agent at the owner's invitation; "level-$n$ unit" is always acceptable. *Inquiry* is the word the disciplines share: it is what *historia* first meant, it is the scientist's word and the philosopher's, and it is the *quaestio* of the scholastic theologians. *Treatise* is their *tractatus*, the gathering of questions on one matter, and the name mathematics, philosophy and the sciences have all given to a sustained and connected account.
 
 - **Held.** Archē is built the way it is. Work proceeds level by level, a format is multiplied only after it has been found good one level down, and what is learned at level $n$ revises level $n-1$ and, less, level $n-2$. The owner offered this as a way to work, not as a fixed procedure; the strategy sets it out.
 - **Held.** A level is not a linear order. Above level 1 the material is a partial order: the student is free to follow tangents, Archē may suggest a spine, and it marks clearly what is spine and what is tangent. Partial orders also suit the visual display of R11.
 - **Held.** A connection between two things may deserve a development of its own, which exists only in relation to that connection.
+- **Held.** Whoever writes at one level may ask for changes below it: the author of a development or an inquiry can request a new atom or an edit to an existing one. Each request is examined by a capable model before it is acted on, for whether the change is appropriate and whether an addition would duplicate what the library already holds. This matters most once the library is mature.
 - **Held.** A development contains **checks**: short pieces of work placed where the mathematics calls for them. A check is an atom with its own Lean certificate, but a dependent one: it lives only in reference to its development, as a temporary definition lives inside one argument. A check that does not ask the student to find a proof has a determinate answer, given through an interactive form (a number, a typed expression such as $A_3$ with a small keyboard for symbols, a choice, blanks with dropdowns, an ordering, or whatever better form is found).
 - **Held.** The trial development of 20 December is a good first step and not yet a model. No development is a paradigm for thousands until the levels above it have been worked through; any "reference example" is the reference only for the next few iterations.
 - **Proposed.** A development is a few pages to a chapter, with a purpose, a stated assumed background, its own prose, and references to the atoms it uses. Several developments may treat the same mathematics for different readers. A development offers marked places where it may vary (an opening for a reader who solved a given exercise, another for one who did not).
@@ -131,11 +135,12 @@ Anything open may receive proposals and is settled by iteration and experiment w
 4. Who or what decides the path (section 6).
 5. Whether and how the content states are shown.
 6. What each capability means exactly, and how each is tested. A proposal is in [the gluing trial](gluing-trial.md).
-7. What the level-2 unit is called. "Cluster" already names an inventory of atoms in the library.
 
 ## 10. Records
 
 These are history. They explain how the vision was reached and do not override this file.
+
+- [The owner's notes](notes.md): each note he gives, recorded in an agent's words with its date and where it was carried into this file or the strategy. New notes go there first.
 
 - [The 27 November conversation](2026-11-27-conversation.md).
 - [The 29 November vision statement](vision-statement.md): its fixed points are carried into R1 and R2; H27 is replaced by R3; its research plan ended on 4 December when the owner stopped the loop after the second synthesis.

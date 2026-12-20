@@ -55,17 +55,19 @@ The vision holds that composition has levels and that Archē is built the way it
 |---|---|---|
 | 0 | Write the few hundred atoms that a small cluster of developments needs, to the gluing contract. | The developments can be written without inventing mathematics. |
 | 1 | Write those developments, with their checks. Each check has a Lean certificate and, unless it asks for a proof, an interactive form with a determinate answer. | The owner would want hours of each. |
-| 2 | Write the interconnections between the developments, including developments that exist only for a connection. Design the reading and the map. Think the whole cluster through as teaching: its partial order, a suggested spine, what is marked as tangent. | The owner studies the cluster in Archē and the format seems right. |
-| 3 | Clusters of clusters: find how to present several, then produce each in the way level 2 found. | Production is routine and still good. |
+| 2 (inquiry) | Write the interconnections between the developments, including developments that exist only for a connection. Design the reading and the map. Think the whole cluster through as teaching: its partial order, a suggested spine, what is marked as tangent. | The owner studies the cluster in Archē and the format seems right. |
+| 3 (treatise) | Several inquiries: find how to present them together, then produce each in the way level 2 found. | Production is routine and still good. |
 | 4 and up | The same, one level higher. | |
 
 Three rules go with it.
 
 1. **Nothing is a paradigm early.** The contract, the development format and any reference example are the current iterate. Each is expected to change for several rounds, and the skills say so where they point to an example.
 2. **Findings flow down.** Work at level $n$ may revise level $n-1$ and, less often, level $n-2$. A level-2 finding that atoms need a new field is normal and is budgeted for, which is a reason to keep level 0 small until level 2 has been reached once.
+
+   The channel is a **change request**: the author of a development or an inquiry tickets the atom to be written or edited, with the place that needs it and the capability it must support. A capable model that did not make the request reviews it before any writing: is the change appropriate to the atom, not only to this one development; does a requested atom already exist under another name; do other open requests ask for the same thing; which developments already show the atom and would be altered by the edit. Early on, while the library is being backfilled anyway, review can be light. It becomes strict once atoms are reviewed and many developments depend on each. The mechanics are being proposed in the level-2 map.
 3. **Go up only when the level below is well oiled.**
 
-The first level-2 cluster is proposed to be the counting of cosets: Lagrange and index, the product formula, orbit and stabiliser, double cosets. The trial development sits in the middle of it, and the library already holds most of its atoms. The owner has not ruled on this choice.
+The first inquiry is proposed to be the counting of cosets: Lagrange and index, the product formula, orbit and stabiliser, double cosets. The trial development sits in the middle of it, and the library already holds most of its atoms. The owner has not ruled on this choice.
 
 ## Five tracks
 

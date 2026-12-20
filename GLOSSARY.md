@@ -42,8 +42,18 @@ Mathematical work placed inside a development: a check or an exercise (a problem
 **Check**:
 A short piece of work placed in a development where the mathematics calls for it. A dependent atom: it has its own Lean certificate and lives only in reference to its development. Unless it asks for a proof it has a determinate answer, given through an interactive form.
 
+**Inquiry** *(name proposed)*:
+The level-2 unit: a small cluster of developments around one question, with the interconnections between them written and the whole thought through as teaching.
+_Avoid_: cluster (that is an inventory of atoms), course, module
+
+**Treatise** *(name proposed)*:
+The level-3 unit: a cluster of inquiries.
+
+**Change request** *(proposed)*:
+A ticket from the author of a development or inquiry asking for a new atom or an edit to an existing one, reviewed for appropriateness and redundancy before it is acted on.
+
 **Level**:
-A scale of composition. Level 0 is atoms, level 1 developments, level 2 a small cluster of developments with their interconnections, level 3 a cluster of those, and so on. Above level 1 the material is a partial order with a suggested spine and marked tangents, not a sequence.
+A scale of composition. Level 0 is atoms, level 1 developments, level 2 inquiries, level 3 treatises, and so on; "level-$n$ unit" is always acceptable. Above level 1 the material is a partial order with a suggested spine and marked tangents, not a sequence.
 
 **Lesson**:
 A development as one student actually receives it: variants chosen, slots filled, stored as read. Two students may never read the same lesson. A lesson has no fixed length and may span several sessions.

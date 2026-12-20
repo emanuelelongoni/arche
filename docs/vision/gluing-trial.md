@@ -246,6 +246,20 @@ I opened the page in a browser:
 - each of the seven checks marked right for its key and wrong for a wrong answer;
 - the alternative spellings of 02 and 07 accepted, and $k^{-1}k'$ and $H \cap K$ rejected.
 
+### Certificates for the solutions of the problems
+
+The owner then asked that the solutions of the problems carry Lean certificates too. Each of the six solutions the development shows (problems 04, 10, 12, 13, 17 and 19) now has a `lean` field pointing to `lean/Arche/Lessons/Cosets/ProductProblemNN.lean`, declaration `Arche.Lessons.Cosets.ProductProblemNN.solution`, with a scope sentence. The same session wrote them through subagents, as the owner directed: Sonnet for the easy ones (04, 10, 17) and Opus for the rest (12, 13, 19). Each was briefed to prove the solution's claims in full generality, by the solution's own route, without weakening them. None reported a claim it could not prove. I read each `solution` statement against its exercise. `lake build` passed with the six modules imported from `Arche/Lessons.lean`, and each `solution` depends only on `propext`, `Classical.choice` and `Quot.sound`.
+
+Findings:
+
+- **The mathematics was mostly already in Lean.** `lean/Arche/Lessons/Cosets/SubgroupProducts.lean` proves nearly every exercise of the source lesson (`exercise04…` to `exercise13…`, and 17 and 19 under other names), together with both proofs of the product formula. No atom links to any of it, which is why the trial counted no `lean` field among the 23 atoms. The new files cite those theorems where they state the claim (12, 17, 19, and the product formula in 13). Where an existing statement went through private definitions or Finset encodings, the new file restates the claim about the subgroups themselves. Problems 04 and 10 were re-proved without reuse, so the library now holds two proofs of each; the duplication is harmless and is noted for curation.
+- **Two routes depart slightly from the prose.**
+  - In 04, the index $[H : H \cap K]$ is computed from indices in $\mathbb{Z}$, not by listing cosets.
+  - In 12, the elements of $H \cap A_4$ are found as the even permutations with $x^4 = 1$, by computation, where the prose argues from orders 1, 2 and 3.
+  - The certificates of 19 compute by `decide` what the prose lists by hand.
+- **Contract feedback.** Item 10 asks nothing formal of problems, and R12 speaks only of proof atoms. A solution is mathematics the student is shown, so it should carry a certificate on the same terms as a proof. For an exploration such as 19, the certificate must also fix what an open-ended answer means: "no formula exists" was stated as the non-existence of any function of the seven numbers.
+- **The proof atoms are still unlinked.** `productCountByMultiplicationFibres` and `productCountByCosets` look like certificates of the two proofs the development shows, but they were not read against those proofs here, and no `lean` field was added to the proof atoms.
+
 ### Judgement calls
 
 1. **Layout.** Each check is one YAML file in `<development-id>/checks/`, mirroring one-atom-per-file. A check's form data sits under a key named by its form (`table:`, `blanks:`, …).
@@ -306,7 +320,8 @@ This is the feedback to the level below.
 
 - `python3 tools/validate_atoms.py`, `python3 tools/validate.py` and `python3 tools/gen_anchor_check.py --check` exit 0.
 - `lake exe cache get && lake build` passed, including `Arche.Developments` and its seven `CheckNN` modules.
-- `python3 -m pytest -q tests`: 478 passed, exit 0.
+- After the solution certificates were added, `lake build` passed again with the six `ProductProblemNN` modules, and the three validators again exit 0.
+- `python3 -m pytest -q tests`: 478 passed, exit 0. After the solution certificates, the full run had one failure: the generated book index (`library/index/RG`) was stale, because it counts Lean-backed solutions. Regenerating it with `python3 tools/book_index.py --write` fixed it, and `tests/test_book_index.py` then passed (37 tests). The full suite was not rerun after that.
 - The Lean statements were written by subagents briefed by the writer and read by the writer. Nothing in this iteration has been reviewed by an independent agent, and nothing has been accepted by the owner.
 
 ## Stage 0, the part not done

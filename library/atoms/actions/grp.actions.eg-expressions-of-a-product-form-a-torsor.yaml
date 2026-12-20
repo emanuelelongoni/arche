@@ -57,3 +57,10 @@ relations:
 - relation: illuminates
   target: grp.cosets.product-fibres
   reason: The lemma's count of expressions is the size of a torsor for the intersection.
+lean:
+  declaration: Arche.Lessons.Actions.Torsors.expression_torsor
+  path: lean/Arche/Lessons/Actions/Torsors.lean
+  scope: For arbitrary subgroups H, K and any g, expressionAction is the stated left action of H meet
+    K on the pairs with product g, and expression_torsor proves it free and transitive, so a nonempty
+    set of expressions is a torsor. The comparison with the bijection of grp.cosets.product-fibre-inverse
+    and the S_4 instance are checked only by the Sage replay grp.actions.torsor.

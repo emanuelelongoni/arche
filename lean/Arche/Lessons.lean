@@ -1,8 +1,10 @@
 import Arche.Lessons.Abelian.ProductOfAllElements
+import Arche.Lessons.Actions.DoubleCosetCount
 import Arche.Lessons.Actions.FixedPoints
 import Arche.Lessons.Actions.OrbitCounting
 import Arche.Lessons.Actions.OrbitTrace
 import Arche.Lessons.Actions.PGroupCongruence
+import Arche.Lessons.Actions.Torsors
 import Arche.Lessons.Actions.TwoPointAction
 import Arche.Lessons.AlgebraicExchange
 import Arche.Lessons.Category.Adjoint

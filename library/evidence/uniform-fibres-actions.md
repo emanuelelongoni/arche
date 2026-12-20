@@ -18,4 +18,10 @@ The arguments are standard. Two points differ from the planning specification an
 - In N33 the rule $x \cdot (h, k) = (hx^{-1}, xk)$ is a left action, but its orbit map at $(h, k)$ is $x \mapsto \varphi(x^{-1})$, where $\varphi(x) = (hx, x^{-1}k)$ is the bijection of `grp.cosets.product-fibre-inverse`. The bijection $\varphi$ is itself the orbit map of the corresponding right action. The atom says so.
 - N35 states the classification of lifts of an arbitrary map $u \colon Y \to B$, with sections as the lifts of $\mathrm{id}_B$, so that "lifting" has a stated meaning. It also says that sections exist by the axiom of choice when $B$ is infinite.
 
-Computational and formal evidence, where it exists, is listed in `library/evidence/replays/` and in the `lean` field of each atom.
+## Evidence
+
+Sol produced the evidence through the Codex plugin, briefed by Fable; it is not the independent review.
+
+- SageMath replays: `library/evidence/replays/grp.actions.torsor.sage.py` (torsor conditions, the expressions of elements of $HK$ in four small groups and the printed $S_4$ instance, change of origin in two regular $S_3$-sets, transporters in $S_4$) and `library/evidence/replays/grp.actions.double-cosets-by-orbit-counting.sage.py` (both formulas for every ordered pair of subgroups of $S_3$, $D_4$, $Q_8$, $A_4$, $S_4$). Each JSON record states its exact scope.
+- Lean certificates: `lean/Arche/Lessons/Actions/Torsors.lean` and `lean/Arche/Lessons/Actions/DoubleCosetCount.lean`, linked from the `lean` field of the atoms they cover.
+- Not formalised: the comparison `grp.actions.lagrange-and-orbit-stabiliser-which-proves-which` (it asserts dependencies between proofs, which were read, not computed); the left-coset part of the coset and transporter example, and the relation of the $HK$ torsor to the bijection of `grp.cosets.product-fibre-inverse`, which have Sage checks only.

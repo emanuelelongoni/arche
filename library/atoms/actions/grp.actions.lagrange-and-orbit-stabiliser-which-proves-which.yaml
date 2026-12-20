@@ -3,20 +3,20 @@ kind: comparison
 cluster: actions
 status: draft
 body: |-
-  **Lagrange's theorem and the orbit–stabiliser theorem: which proves which.** Each of the two theorems has a proof that uses the other, so a reader can be led round a circle. This comparison names the five proofs involved, says what each one uses, and gives the two orders in which they can be read without a circle.
+  **Lagrange's theorem and the orbit–stabiliser theorem: which proves which.** Each of the two theorems has a proof that uses the other, so a reader can be led round a circle. This comparison names the proofs involved, says what each one uses, and gives the two orders in which they can be read without a circle.
 
-  *The five proofs.*
+  *The proofs.*
 
   - [[grp.cosets.lagrange.proof-cosets-equal-size]] proves [[grp.cosets.lagrange]] by cutting $G$ into the left cosets of $H$ and noting that each has $|H|$ elements, by the bijection $h \mapsto gh$. It uses no action.
-  - [[grp.cosets.lagrange.proof-free-action]] proves [[grp.cosets.lagrange]] by letting $H$ act on $G$ by left multiplication. The action is free, so every orbit has $|H|$ elements by the finite orbit–stabiliser count, and the orbits partition $G$. It uses the count [[grp.actions.orbit-stabiliser-finite-count]].
+  - [[grp.cosets.lagrange.proof-free-action]] proves [[grp.cosets.lagrange]] by letting $H$ act on $G$ by left multiplication. The action is free, so every orbit has $|H|$ elements by the finite orbit–stabiliser count, and the orbits partition $G$. It uses the count [[grp.actions.orbit-stabiliser-finite-count]], and the bijection between left and right cosets ([[grp.cosets.left-right-bijection]]) to pass from the orbits, which are right cosets, to the left cosets.
   - [[grp.actions.orbit-stabiliser.proof-coset-bijection]] proves the bijection [[grp.actions.orbit-stabiliser-bijection]], $gG_x \mapsto g \cdot x$ from $G/G_x$ to $G \cdot x$, from the lemma [[grp.actions.transporter-is-coset]] and the coset criterion. It counts nothing and uses neither Lagrange's theorem nor finiteness.
-  - [[grp.actions.orbit-stabiliser.proof-coset-bijection-count]] proves the count $|G| = |G \cdot x|\,|G_x|$ for finite $G$ as the bijection, through [[grp.actions.orbit-stabiliser-index]], followed by Lagrange's theorem for the subgroup $G_x$. It uses Lagrange's theorem.
+  - [[grp.actions.orbit-stabiliser.proof-coset-bijection-count]] proves the count $|G| = |G \cdot x|\,|G_x|$ for finite $G$ as the bijection, through the equality $|G \cdot x| = [G : G_x]$ of [[grp.actions.orbit-stabiliser-index]] (proved from the bijection by [[grp.actions.orbit-stabiliser.proof-coset-bijection-index]], which only compares cardinals), followed by Lagrange's theorem for the subgroup $G_x$. It uses Lagrange's theorem.
   - [[grp.actions.orbit-stabiliser.proof-count-fibres]] proves the same count directly: the fibres of the orbit map $g \mapsto g \cdot x$ ([[grp.actions.orbit-map]]) are the cosets $hG_x$, each of size $|G_x|$, one for each point of the orbit. It uses the lemma and the bijection $k \mapsto hk$, and not Lagrange's theorem.
 
   *The two orders without a circle.*
 
-  1. *Lagrange first.* Prove Lagrange's theorem by equal blocks, then the count by the bijection followed by Lagrange's theorem. In the library: [[grp.cosets.lagrange.proof-cosets-equal-size]], then [[grp.actions.orbit-stabiliser.proof-coset-bijection]], then [[grp.actions.orbit-stabiliser.proof-coset-bijection-count]].
-  2. *Orbit–stabiliser first.* Prove the count by fibres, then Lagrange's theorem from the free action of $H$ on $G$. In the library: [[grp.actions.orbit-stabiliser.proof-count-fibres]], then [[grp.cosets.lagrange.proof-free-action]].
+  1. *Lagrange first.* Prove Lagrange's theorem by equal blocks, then the count by the bijection followed by Lagrange's theorem. In the library: [[grp.cosets.lagrange.proof-cosets-equal-size]], then [[grp.actions.orbit-stabiliser.proof-coset-bijection]], then [[grp.actions.orbit-stabiliser.proof-coset-bijection-index]], then [[grp.actions.orbit-stabiliser.proof-coset-bijection-count]].
+  2. *Orbit–stabiliser first.* Prove the count by fibres, then Lagrange's theorem from the free action of $H$ on $G$. In the library: [[grp.actions.orbit-stabiliser.proof-count-fibres]], then [[grp.cosets.lagrange.proof-free-action]], which also uses [[grp.cosets.left-right-bijection]]; that bijection is defined directly, by $gH \mapsto Hg^{-1}$, and uses neither theorem.
 
   *The circle.* Proving Lagrange's theorem by the free action and the count by the bijection followed by Lagrange's theorem uses each theorem to prove the other. Each of the two proofs avoids this by naming the proof it relies on: the free-action proof of Lagrange's theorem relies on the fibre count, and the count through the bijection relies on the proof by equal blocks.
 
@@ -30,6 +30,7 @@ compares:
 - grp.cosets.lagrange.proof-cosets-equal-size
 - grp.cosets.lagrange.proof-free-action
 - grp.actions.orbit-stabiliser.proof-coset-bijection
+- grp.actions.orbit-stabiliser.proof-coset-bijection-index
 - grp.actions.orbit-stabiliser.proof-coset-bijection-count
 - grp.actions.orbit-stabiliser.proof-count-fibres
 references:
@@ -42,6 +43,8 @@ references:
 - grp.actions.transporter-is-coset
 - grp.actions.orbit-stabiliser.proof-coset-bijection-count
 - grp.actions.orbit-stabiliser-index
+- grp.actions.orbit-stabiliser.proof-coset-bijection-index
+- grp.cosets.left-right-bijection
 - grp.actions.orbit-stabiliser.proof-count-fibres
 - grp.actions.orbit-map
 - grp.actions.coset-action

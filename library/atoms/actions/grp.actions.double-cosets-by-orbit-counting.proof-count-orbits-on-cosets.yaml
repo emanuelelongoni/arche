@@ -52,3 +52,9 @@ steps:
 - id: finite
   after: [average, fixed]
   output: For finite G, f(h) is the number of g in G with g^{-1}hg in K, divided by |K|, so the count of pairs divided by |H||K| gives the answer.
+lean:
+  declaration: Arche.Lessons.Actions.DoubleCosetCount.count_average
+  path: lean/Arche/Lessons/Actions/DoubleCosetCount.lean
+  scope: 'Same route as the prose: the orbits of H on G/K are put in bijection with Mathlib double cosets
+    (doubleCosetEquiv), Mathlib''s orbit-counting lemma gives part 1 for finite H and finite G/K with
+    G arbitrary, fixed_iff is the fixed-coset criterion, and count_pairs gives part 2 for finite G.'

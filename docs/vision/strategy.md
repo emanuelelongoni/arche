@@ -1,12 +1,12 @@
 # Archē: the strategy
 
-**Status: proposal of 19 December 2026, written from [vision.md](vision.md).** The vision says what Archē is. This file says how to get there from the repository as it stands, and in what order. It is a proposal throughout: the owner rules on it stage by stage, and each stage is tested on the owner's real study before the next is multiplied.
+**Status: proposal of 19 December 2026, revised 20 December after the owner read the stage 1 trial; written from [vision.md](vision.md).** The vision says what Archē is. This file says how to get there from the repository as it stands, and in what order. It is a proposal throughout: the owner rules on it stage by stage, and each stage is tested on the owner's real study before the next is multiplied.
 
 ## Where things stand
 
 - **The library is large and growing fast.** 20,798 draft atoms in 122 clusters, with thousands more due in the coming weeks. By kind: about 4,600 problems with as many solutions, 2,900 proofs, 2,700 statements, 1,500 refuted claims with as many witnesses, 1,100 examples, 780 comparisons, 590 definitions, 270 techniques.
 - **It is not yet ready to be glued.** About 6,200 atoms carry an explicit prerequisite and about 2,300 carry a relation. A missing prerequisite means "unassessed", so most of the catalogue cannot yet be unlocked, ordered or connected by any engine.
-- **There is no teaching layer.** The schema has no place for a development, a pedagogical decision, a learner record or a capability vocabulary. The 94 study pages in `library/study/` are the model the owner rejected, and the README still points readers to them.
+- **There is no teaching layer.** The schema has no place for a development, a pedagogical decision, a learner record or a capability vocabulary. The study pages in `library/study/`, the model the owner rejected, were retired on `main` on 20 December.
 - **The documents disagree.** `GLOSSARY.md` defines the frozen node model, and the 29 November statement describes a research plan that ended on 4 December.
 
 ## The central decision: how a lesson is made without live AI
@@ -36,16 +36,36 @@ Three consequences follow.
 
 This is the urgent part, because it is cheap when an atom is written and expensive afterwards. The list is a hypothesis until stage 1 tests it.
 
-- **A capability and a reason on every prerequisite**, from a small fixed vocabulary (state, recognise, apply, reconstruct, select, explain).
+- **A capability and a reason on every prerequisite**, from a small fixed vocabulary whose words are defined by how each is tested ([proposal](gluing-trial.md#the-capabilities-defined)).
 - **Where each hypothesis enters**, for every proof.
 - **The idea of the proof in a sentence or two**, apart from its packaging.
-- **Two to five low-load checks** per definition and statement: instances, non-instances, near misses, "which hypothesis is used here".
+- **Material for checks** on definitions and statements: instances, non-instances, near misses, "which hypothesis is used here". The checks themselves belong to developments, not to the catalogue.
 - **Tags on every problem**: the capability it exercises and on which atom, the kind of difficulty (notation, length, idea, coordination), and whether the technique is named.
 - **Distance on technique occurrences**, so that practice can climb from near to far.
 - **Perspective** (classical, categorical, both) on definitions, examples and proofs.
 - **Failed transfers and deficient definitions as records**, each with the exact obstruction.
 - **Declared notation**, checked against a registry, so that atoms by different authors can stand on one page.
 - **A display title and a one-line gist**, for lists, links and the map.
+
+## Building by levels
+
+The vision holds that composition has levels and that Archē is built the way it is. As a method:
+
+| Level | Work | Done when |
+|---|---|---|
+| 0 | Write the few hundred atoms that a small cluster of developments needs, to the gluing contract. | The developments can be written without inventing mathematics. |
+| 1 | Write those developments, with their checks. Each check has a Lean certificate and, unless it asks for a proof, an interactive form with a determinate answer. | The owner would want hours of each. |
+| 2 | Write the interconnections between the developments, including developments that exist only for a connection. Design the reading and the map. Think the whole cluster through as teaching: its partial order, a suggested spine, what is marked as tangent. | The owner studies the cluster in Archē and the format seems right. |
+| 3 | Clusters of clusters: find how to present several, then produce each in the way level 2 found. | Production is routine and still good. |
+| 4 and up | The same, one level higher. | |
+
+Three rules go with it.
+
+1. **Nothing is a paradigm early.** The contract, the development format and any reference example are the current iterate. Each is expected to change for several rounds, and the skills say so where they point to an example.
+2. **Findings flow down.** Work at level $n$ may revise level $n-1$ and, less often, level $n-2$. A level-2 finding that atoms need a new field is normal and is budgeted for, which is a reason to keep level 0 small until level 2 has been reached once.
+3. **Go up only when the level below is well oiled.**
+
+The first level-2 cluster is proposed to be the counting of cosets: Lagrange and index, the product formula, orbit and stabiliser, double cosets. The trial development sits in the middle of it, and the library already holds most of its atoms. The owner has not ruled on this choice.
 
 ## Five tracks
 
@@ -61,11 +81,11 @@ Each has its own brief and its own standard. A contributor works on one.
 
 ## Stages
 
-No stage is scaled before its exit test passes. The exit test is always the owner studying.
+No stage is scaled before its exit test passes. The exit test is always the owner studying. Stages 1 to 3 together are the first pass through levels 0 to 2 on one small cluster; stage 5 is level 3.
 
-**Stage 0. One account of the project.** The vision, this strategy, pointers from the older documents. Then a rewritten glossary for the new terms (atom, capability, development, block, lesson, session, record) and the retirement of `library/study/` once the validator and the atoms that cite those pages are untangled.
+**Stage 0. One account of the project.** Done: the vision, this strategy, pointers from the older documents, a glossary for the new terms, and the retirement of `library/study/`.
 
-**Stage 1. The gluing trial.** Write one development by hand for the owner, in the neighbourhood of the subgroup product formula, using only what the library holds, and log everything that had to be invented or was missing. Outcome: the gluing contract, as a schema change and an amendment to the writing skills, before most of the incoming atoms land. *Exit: the owner reads the development and would want hours of such writing; the contract is merged.* The development is written and its findings are in [gluing-trial.md](gluing-trial.md); the owner's reading and ruling are outstanding.
+**Stage 1. The gluing trial.** Write one development by hand for the owner, in the neighbourhood of the subgroup product formula, using only what the library holds, and log everything that had to be invented or was missing. Outcome: the gluing contract, as a schema change and an amendment to the writing skills, before most of the incoming atoms land. *Exit: the owner reads the development and would want hours of such writing; the contract is merged.* The development is written and its findings are in [gluing-trial.md](gluing-trial.md). The owner read it on 20 December: a good first step, not yet a model, and the contract is to be revised as that file now records. Stage 1 therefore continues as iterations: the next one brings the development and its atoms to the revised contract, with certified, interactive checks.
 
 **Stage 2. A place to read, and the map.** A reader for developments and atom pages, and a first map of connections, built statically from the repository with no database. Design iteration starts here, on real content. The map also shows where the graph is thin. *Exit: the owner studies the stage 1 slice in a browser and prefers it to a PDF.*
 

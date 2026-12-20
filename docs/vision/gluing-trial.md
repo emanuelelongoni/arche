@@ -1,6 +1,6 @@
 # The gluing trial: findings and a proposed contract
 
-**Status: 20 December 2026. Findings are facts about the repository at this commit. The contract in the last section is a proposal awaiting the owner's ruling.** This is stage 1 of [the strategy](strategy.md).
+**Status: 20 December 2026. Findings are facts about the repository at the commit of the trial. The owner has read the development; the contract is in its second draft and is still a proposal.** This is stage 1 of [the strategy](strategy.md).
 
 ## What was done
 
@@ -90,49 +90,115 @@ The owner's own study of this theorem went further than the library can follow.
 
 Each is a ticket for the library track. None was written here.
 
-## A proposed gluing contract
+## The owner's reading, 20 December
 
-Ordered by what the trial needed most. "Required" means the writing skills demand it of every new atom; the schema accepts it as optional so that the existing catalogue stays valid until it is backfilled.
+The owner read the development and the first draft of the contract. His rulings are in [the vision](vision.md) (R3, R13 and section 5); what bears on this file:
+
+- The development is a good first step and not a model. The contract and any reference example are the current iterate of several.
+- The capabilities need exact meanings.
+- References to a page that no longer surrounds the atom go. Atoms refer to each other by tagged ID.
+- Presentation is consistent. Trivially, every proof ends with a square.
+- Checks are formally verified. They are dependent atoms: each has its own Lean certificate and lives only in reference to its development. A check that does not ask for a proof has a determinate answer in an interactive form.
+- A technique is not always a move on one line. It may be a strategy over a part of a proof or a chain of parts, and techniques nest.
+
+The contract below is the second draft, revised for these. It is still a proposal.
+
+## The capabilities, defined
+
+**Proposed.** A capability is one thing a student can do with one atom. Each is defined by the task that shows it, so that a prerequisite, a problem tag and a line in the student's record all mean the same thing. They are not rungs of one ladder: a student may apply a theorem fluently and be unable to reconstruct its proof, or the reverse.
+
+| Capability | The student can | Shown by | Checked without a judge? |
+|---|---|---|---|
+| `read` | Parse the atom: knows what each term and symbol in it means. | Reading it and answering a question about what it literally says. | Yes |
+| `state` | Write the definition or statement from memory, with every hypothesis and quantifier, given only its name. | Free recall; filling in or ordering the hypotheses and conclusion. | Mostly (blanks, ordering) |
+| `recognise` | Decide whether it holds or applies in a given situation, including near misses, and spot it when it is not named. | Instances, non-instances, near misses; "which of these is a coset of $H$?" | Yes |
+| `apply` | Use it as a step when it is known to be the tool: verify its hypotheses in the situation and draw its conclusion correctly. | A computation or short argument in which the atom is named or evident. | Yes when the result is a value |
+| `select` | Choose it unprompted, among alternatives, in a problem that does not name it. | A problem with no cue, mixed with problems that call for other tools. | By the result; the route needs the student's report or a judge |
+| `reconstruct` | Produce its proof or construction without the text, from the idea at most. | Writing the proof; ordering its steps; supplying a missing step. | Partly (ordering, missing step) |
+| `explain` | Say why it is true and why it is shaped as it is: where each hypothesis is used, what fails without it, how it differs from its neighbours. | "Which hypothesis does this line use?"; choosing the witness that breaks a weakened statement; a written account. | Partly |
+
+Notes on the proposal.
+
+- `read` is kept and defined, because 7,022 existing prerequisites use it and what they mean by it is this weakest thing. It is what a page needs of an atom it merely mentions.
+- A prerequisite on a proof atom most often asks `apply` of the statements it cites and `read` of the definitions; a problem with no cue asks `select`. Writers choose the weakest capability the work really needs.
+- `reconstruct` applies to proofs, constructions and techniques. For a definition it coincides with `state` and is not used.
+- The larger abilities in the vision (give other proofs, adapt, transfer, generalise, abstract) are not capabilities on one atom. They are evidenced by work on relations and comparisons, and are left out of this vocabulary.
+- The validator accepts only these seven words, lower case.
+
+## A proposed gluing contract, second draft
+
+"Required" means the writing skills demand it of every new atom; the schema accepts it as optional so that the existing catalogue stays valid until it is backfilled.
 
 **Required of every new atom**
 
 1. **`title` and `gist`.** A plain title and one sentence. The body no longer opens with its own heading.
-2. **A body that stands alone.** No reference to position or to a surrounding page: no "above", "below", "Exercise 6", "Proof A", "the Connections section". A validator lint catches the common phrases.
+2. **A body that stands alone.** No reference to position or to a surrounding page: no "above", "below", "Exercise 6", "Proof A", "the Connections section". Every mention of another atom is a tagged reference, `[[atom-id]]`, which the reader renders as the target's title and the validator resolves. A lint catches the common positional phrases.
 3. **Parts that can be shown separately.** For a proof: `idea`, then the argument, then `remarks`. For a refuted claim: the claim, why it tempts. For a witness: the object, then where the argument fails. A development shows the parts it wants.
-4. **Prerequisites with a capability from a fixed list**, on statements, proofs and problems alike: `state`, `recognise`, `apply`, `reconstruct`, `select`, `explain`. `read` is retired or defined.
+4. **House form.** One list of conventions, kept with the skills and enforced by lint where it can be: a proof ends with $\blacksquare$ and nothing after it; a statement names its hypotheses before its conclusion; displayed and inline mathematics use one delimiter each; the same letter is not reused for two things in one atom. The list grows as developments expose inconsistencies.
+5. **Prerequisites with a capability from the defined list**, on statements, proofs and problems alike.
 
 **Required of proofs**
 
-5. **`hypotheses`**: each hypothesis of the statement, and where it is used or that it is not.
-6. **Technique tags**, on the step where the move occurs.
+6. **`hypotheses`**: each hypothesis of the statement, and the steps where it is used, or that it is not used.
+7. **`steps`** recorded, so that hypotheses, techniques and checks have something to point at.
+8. **Technique tags with a span.** A tag names a technique atom and what it covers: one step, a range of steps, or the whole proof. Spans may nest and overlap, since the strategy of a proof and the move on one line are both techniques.
+
+**Required of techniques**
+
+9. **`grain`**: setup, strategy, tactic, move or chain. **`parts`**: the smaller techniques it is made of, in order where order matters. The broader techniques it belongs to follow from other atoms' `parts` and are not written twice. Every instance listed resolves.
 
 **Required of problems**
 
-7. **`exercises`**: the atoms and capabilities the problem trains. **`cue`**: whether the method is named. **`difficulty`**: notation, length, idea, or coordination.
+10. **`exercises`**: the atoms and capabilities the problem trains. **`cue`**: whether the method is named. **`difficulty`**: notation, length, idea, or coordination.
 
-**New kind**
+**Checks**
 
-8. **`check`**: a question answerable in a minute or two, with its answer, attached to one definition, statement or proof step. Two to five per definition and statement.
+11. A check is a dependent atom. It is stored with its development, its ID extends the development's (`dev.<…>.check-03`), and it is never listed in a cluster or scheduled on its own. If the development goes, its checks go.
+12. It records what it is `about` (an atom, or a step of a proof), the capability it tests, the question, the answer, and a short explanation shown after answering.
+13. It has a **Lean certificate** of its answer: the theorem that the stated answer is correct and, for a choice, that each other option is wrong.
+14. Unless it asks for a proof, it has a **form** with a determinate answer:
+
+    | Form | Answer | Example from the trial |
+    |---|---|---|
+    | `number` | An integer or rational. | "How many pairs $(h,k)$ have product $e$?" |
+    | `expression` | A typed expression from a declared small grammar, compared after normalisation; a small keyboard supplies the symbols. | "$H \cap K = {}$?" answered `A_3` |
+    | `choice` | One or several of the listed options. | "Which hypothesis does this line use?" |
+    | `blanks` | Dropdowns inside a sentence or formula. | "The fibre over $hk$ is a ⟨left/right⟩ coset of ⟨…⟩." |
+    | `order` | A sequence. | Put the steps of the fibre count in order. |
+    | `match` | A pairing between two lists. | Each element of $HK$ with its list of addresses. |
+    | `locate` | A step of a displayed proof, picked by clicking it. | "Where is finiteness used?" |
+    | `table` | A small grid filled in. | The multiplication $H \times K \to HK$ for the $S_3$ pair. |
+
+    The answer key is data, so the server marks it with no model. The list of forms is open; new ones are added when a development needs them.
+15. A check that does ask for a proof is marked as such. It is shown with a model answer for self-comparison, and its marking by a reader of proofs belongs to the supplement.
+
+Statements and definitions no longer carry "two to five checks" of their own, as the first draft asked. What they should carry is the raw material: instances, non-instances and near misses as example and witness atoms, from which a development's author builds checks.
 
 **Required of relations**
 
-9. **A comparison shows the correspondence** it claims, exactly, and is itself checkable.
-10. **A statement links to its direct consequences and generalisations**, and every ID named anywhere resolves. The validator already checks most targets; technique instance lists are an exception.
+16. **A comparison shows the correspondence** it claims, exactly, and is itself checkable.
+17. **A statement links to its direct consequences and generalisations**, and every ID named anywhere resolves.
 
 **Wanted, not yet required**
 
-11. Perspective (classical, categorical, both).
-12. Declared notation, checked against a registry.
-13. Failed transfers as records with the exact obstruction.
-14. Distance on technique occurrences.
+18. Perspective (classical, categorical, both).
+19. Declared notation, checked against a registry.
+20. Failed transfers as records with the exact obstruction.
+21. Distance on technique occurrences.
 
 ## What happens next
 
-1. **The owner reads the development.** Two questions: would he want hours of writing like the unframed prose, and which framed atoms read well enough as they are.
-2. **The contract is ruled on**, then made into a schema change and amendments to the two writing skills in one pull request, since every writer is affected.
-3. **This neighbourhood is backfilled to the contract** and becomes the reference example the skills point to.
-4. **The missing mathematics is ticketed.**
+The trial is iteration 1. Proposed for iteration 2, still on this one development:
+
+1. **Bring the development to the second draft.** Its seven checks become dependent atoms with forms and answer keys, and the renderer makes them interactive. Positional references in the 23 atoms it shows become tagged references, and the proofs get steps, hypotheses and spans.
+2. **Certify the checks in Lean**, through the verifier, as the delegation skill describes.
+3. **The owner reads it again**, this time answering the checks in the page.
+4. **Then** the contract goes into the schema and the two writing skills in one pull request, marked as the current iterate, and the missing mathematics is ticketed.
+
+After that the work moves to level 2 on the surrounding cluster, as [the strategy](strategy.md#building-by-levels) sets out.
 
 ## Stage 0, the part not done
+
+*Since done: `library/study/` was retired on `main` on 20 December. The paragraph below is kept as the record of what stood in the way.*
 
 Retiring `library/study/` is a job of its own. At this commit 378 atoms name one of 21 study pages as their source, `tools/validate_atoms.py` imports `study_evidence` and `study_revision`, and seven test files and nine tools depend on the pages. The directory holds 116 files. The atoms need new source records before the pages can go.

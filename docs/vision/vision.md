@@ -1,6 +1,6 @@
 # Archē: the vision
 
-**Status: 19 December 2026, with the owner's rulings of that day recorded.** This file is the single statement of what Archē is. Where another document disagrees with it, this file wins. The plan for getting there is in [strategy.md](strategy.md).
+**Status: 20 December 2026, with the owner's rulings of 19 and 20 December recorded.** This file is the single statement of what Archē is. Where another document disagrees with it, this file wins. The plan for getting there is in [strategy.md](strategy.md).
 
 Every item below carries one of four labels, and the label matters more than the wording.
 
@@ -19,7 +19,7 @@ Archē is a free place to pursue a serious intellectual life for a lifetime: an 
 
 - **R1. The aim.** Deep, durable, growing understanding, judged by the understanding itself and never by the feeling of it or by a score. In mathematics the aim has three parts, all intended: an extensive and lasting education; the competence and judgement of an excellent research mathematician; and the capacity to create mathematics (definitions, conjectures, theories, questions).
 - **R2. Who it is designed for.** The owner is the primary student, and for the foreseeable future a feature is judged by whether it improves the owner's actual study. That student has high ambition, substantial but uneven preparation, hours a day, an appetite for abstraction and for the unity of mathematics, and studies to understand. Archē stays free and open to anyone who recognises themselves in it, but it is not designed for hypothetical students.
-- **R3. One Archē.** Mathematics, philosophy, theology and the other humanities belong to one platform with equal standing in dignity, depth and independence. They are not sibling platforms. The empirical sciences are, for now, instruments for questions that arise elsewhere. Repositories and tooling may stay separate; the person is the point of unity. (This replaces H27 of the 29 November statement.)
+- **R3. One Archē.** Mathematics, the sciences, philosophy, theology and the other humanities belong to one platform with equal standing in dignity, depth and independence. They are not sibling platforms, and none is subordinate to another. The order in which they are built is a matter of timing and implies no ranking. Repositories and tooling may stay separate; the person is the point of unity. (This replaces H27 of the 29 November statement.)
 - **R4. Atoms first, bottom-up.** The library is built from small, exactly identified, densely linked records. A lesson is a gluing of atoms that exist independently of it. Two students may never read the same lesson.
 - **R5. The books set a floor, not a form.** A selected book fixes minimum coverage and is evidence of a sensible order. Nothing is copied or paraphrased from it; Archē writes its own mathematics, and goes beyond the union of the books.
 - **R6. The voice.** Archē reads like a good textbook for a mathematically serious adult: patient, exact and generous, in the manner of Smith or Aluffi. It is never a game. No lamps, dials, mysteries, points, streaks or leagues. "Not dry" means humane and motivated, not playful.
@@ -29,6 +29,7 @@ Archē is a free place to pursue a serious intellectual life for a lifetime: an 
 - **R10. Study happens in Archē.** The student studies in Archē's own website or app.
 - **R11. The connections can always be seen.** At any time the student can view the interconnections between atoms, in a design that is beautiful, even breathtaking.
 - **R12. Proof rules.** Every proof atom has a Lean certificate following the same route, and its prose is written for a learner. Only the owner moves an atom out of draft.
+- **R13. The value is in the network.** Archē's worth comes from how its mathematics is connected and composed, not from any single atom. Atoms compose into larger things that have properties no atom has, those compose again, and so on without a top level (section 5).
 
 ## 2. What Archē is made of
 
@@ -44,6 +45,7 @@ Archē is a free place to pursue a serious intellectual life for a lifetime: an 
 
 - **Held.** To understand a piece of mathematics is to be fluent in it, to see what it uses and what uses it, and to know it apart from its neighbours. Depth is breadth concentrated around a point. Techniques are understood in the same way as theorems. (H1 to H3.)
 - **Held.** Mastery is not one thing. For a single theorem a student may be able to state it, apply it, follow a proof, reconstruct it, find it unaided, say where each hypothesis enters, give other proofs, recognise the argument in other clothing, adapt it, explain why a generalisation fails, or abstract from it. These come in no fixed order.
+- **Held.** "Technique" is an umbrella word: a setup, a strategy, a tactic, a single move, a chain of moves. A technique may label one line of a proof, a part of it, or a sequence of parts. Techniques are made of smaller techniques and make up broader ones.
 - **Held.** A prerequisite names the particular capability the consuming work needs ("apply fluently", "reconstruct the fibre argument"), never a whole atom or subject. This is why one may study category theory before mastering group theory.
 - **Held.** Progress is recorded on connections as well as on atoms. Understanding a relation between two things one already knows is an achievement in its own right, and new mathematics should be experienced as a deepening of old.
 - **Held.** The record of a student distinguishes what they understand, have encountered, have attempted, how they approached it, what they were told, and what they can now do alone.
@@ -71,7 +73,22 @@ Archē is a free place to pursue a serious intellectual life for a lifetime: an 
 
 - **Held.** The grain at which mathematics is stored is not the grain at which thought unfolds. A textbook has a memory and a current question; a graph does not. So there is authorship at several scales: inside a proof, between atoms, across a sustained development, between developments, and across years.
 - **Held.** Fine grain serves identity, reuse, verification and tracking. It does not make every atom separately schedulable, and no atom reads like a miniature lesson.
-- **Proposed.** The **development** is the unit of teaching: a sustained piece of exposition of a few pages to a chapter, with a purpose, a stated assumed background, its own prose, and references to the atoms it uses. Several developments may treat the same mathematics for different readers. A development offers marked places where it may vary (an opening for a reader who solved a given exercise, another for one who did not).
+- **Held.** Composition has levels, as atoms make compounds and compounds make larger compounds, up to living things.
+
+  | Level | What it is |
+  |---|---|
+  | 0 | Atoms. |
+  | 1 | A **development**: a sustained piece of exposition with its own prose and checks, made of atoms. It is barely one level above an atom. |
+  | 2 | A small cluster of developments, with the interconnections between them written, and its design and experience thought through as a whole. |
+  | 3 | A cluster of such clusters. |
+  | 4 and up | The same again. |
+
+- **Held.** Archē is built the way it is. Work proceeds level by level, a format is multiplied only after it has been found good one level down, and what is learned at level $n$ revises level $n-1$ and, less, level $n-2$. The owner offered this as a way to work, not as a fixed procedure; the strategy sets it out.
+- **Held.** A level is not a linear order. Above level 1 the material is a partial order: the student is free to follow tangents, Archē may suggest a spine, and it marks clearly what is spine and what is tangent. Partial orders also suit the visual display of R11.
+- **Held.** A connection between two things may deserve a development of its own, which exists only in relation to that connection.
+- **Held.** A development contains **checks**: short pieces of work placed where the mathematics calls for them. A check is an atom with its own Lean certificate, but a dependent one: it lives only in reference to its development, as a temporary definition lives inside one argument. A check that does not ask the student to find a proof has a determinate answer, given through an interactive form (a number, a typed expression such as $A_3$ with a small keyboard for symbols, a choice, blanks with dropdowns, an ordering, or whatever better form is found).
+- **Held.** The trial development of 20 December is a good first step and not yet a model. No development is a paradigm for thousands until the levels above it have been worked through; any "reference example" is the reference only for the next few iterations.
+- **Proposed.** A development is a few pages to a chapter, with a purpose, a stated assumed background, its own prose, and references to the atoms it uses. Several developments may treat the same mathematics for different readers. A development offers marked places where it may vary (an opening for a reader who solved a given exercise, another for one who did not).
 - **Proposed.** Neither extreme is right: a model writing a personal textbook from bare atoms at reading time, or every combination written in advance.
 
 ## 6. Study
@@ -102,7 +119,7 @@ Archē is a free place to pursue a serious intellectual life for a lifetime: an 
 - Understanding a relation across disciplines is itself an achievement to be taught and returned to.
 - Academic scholarship never depends on apologetics. Private reflection is never scored.
 - The allocation of a life among worthwhile goods stays a human judgement. Archē explains its recommendations and says when the alternatives cannot be compared.
-- Mathematics is built first because its precision makes the machinery tractable, not because it ranks first.
+- Mathematics is built first because its precision makes the machinery tractable, not because it ranks first. The same holds for whatever is built second and third (R3).
 
 ## 9. Open questions
 
@@ -113,6 +130,8 @@ Anything open may receive proposals and is settled by iteration and experiment w
 3. How dense the activity in ordinary exposition should be. It probably depends on the inferred mastery of the prerequisites.
 4. Who or what decides the path (section 6).
 5. Whether and how the content states are shown.
+6. What each capability means exactly, and how each is tested. A proposal is in [the gluing trial](gluing-trial.md).
+7. What the level-2 unit is called. "Cluster" already names an inventory of atoms in the library.
 
 ## 10. Records
 

@@ -17,10 +17,10 @@ A named neighbourhood of atoms with a stated scope. Personalisation chooses and 
 A typed link from one atom to another with a reason that can be checked. An atom owns its outgoing relations.
 
 **Technique**:
-A reusable mathematical move, written as an atom, with the places it occurs. Choosing a technique and executing it are different abilities.
+A reusable way of arguing, written as an atom, with the places it occurs. An umbrella word: a setup, a strategy, a tactic, a single move or a chain of moves. It may cover one line of a proof, a part, or a sequence of parts, and techniques are made of smaller techniques. Choosing a technique and executing it are different abilities.
 
 **Capability**:
-One thing a student can do with one atom: state it, recognise where it applies, apply it, reconstruct its proof, select it unprompted, explain it. Capabilities, not atoms, are what a student has or lacks.
+One thing a student can do with one atom: read it, state it, recognise where it applies, apply it, select it unprompted, reconstruct its proof, explain it. Each is defined by the task that shows it; the definitions are proposed in [the gluing trial](docs/vision/gluing-trial.md#the-capabilities-defined). Capabilities, not atoms, are what a student has or lacks.
 _Avoid_: mastery level, score
 
 **Prerequisite**:
@@ -37,7 +37,13 @@ _Avoid_: lesson (that is the instance), study page, route
 One item in a development: an atom shown from the library, a passage of prose, an activity, or a slot the server fills.
 
 **Activity** *(proposed)*:
-Mathematical work placed inside a development: a **check** (a quick question of low load, answered in a minute or two) or an exercise (a problem atom).
+Mathematical work placed inside a development: a check or an exercise (a problem atom).
+
+**Check**:
+A short piece of work placed in a development where the mathematics calls for it. A dependent atom: it has its own Lean certificate and lives only in reference to its development. Unless it asks for a proof it has a determinate answer, given through an interactive form.
+
+**Level**:
+A scale of composition. Level 0 is atoms, level 1 developments, level 2 a small cluster of developments with their interconnections, level 3 a cluster of those, and so on. Above level 1 the material is a partial order with a suggested spine and marked tangents, not a sequence.
 
 **Lesson**:
 A development as one student actually receives it: variants chosen, slots filled, stored as read. Two students may never read the same lesson. A lesson has no fixed length and may span several sessions.

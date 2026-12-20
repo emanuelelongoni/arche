@@ -1,5 +1,7 @@
 # Archē: vision statement
 
+**Record, not current.** Since 19 December 2026 the statement of what Archē is lives in [vision.md](vision.md), which overrides this file. This file is kept as the record of 29 November and as the rules the research reports were written under.
+
 Written on 29 November 2026 from two working conversations between the repo owner and Claude. Where it differs from Part 1 of [the 27 November record](2026-11-27-conversation.md), this file is the later one. Three rulings the owner made after it was written are recorded where they apply, under "How the research runs", "Where reports live" and "What every report must meet".
 
 **If you are an agent starting a new session:** do not take a job; all jobs are retired. The specs, glossary and README still describe an older model, and `CLAUDE.md` opens with a notice for the research phase. Work the research task you were given, or ask the owner what they want.

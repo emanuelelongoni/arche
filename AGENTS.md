@@ -2,6 +2,8 @@
 
 Archē is an open mathematical library for long-term study. This repo is content as code: YAML checked by validators, by computer algebra and by Lean. Several agents work on it at once, from different tools, on one machine and in the cloud. This file is the shared contract. Claude Code reads it through `CLAUDE.md`; OpenAI Codex reads it directly.
 
+What Archē is, and what the owner has ruled, is in [docs/vision/vision.md](docs/vision/vision.md); the plan is in [docs/vision/strategy.md](docs/vision/strategy.md). Where any other document disagrees with the vision, the vision wins.
+
 ## Which work are you doing?
 
 | Work | Status | Where | Start by reading |
@@ -80,7 +82,7 @@ Skills are plain Markdown under `.claude/skills/<name>/SKILL.md`. Claude Code lo
 
 The research phase that began on 29 November 2026 still governs research work.
 
-- Read `docs/vision/vision-statement.md` first. It says what is fixed, what is a hypothesis, which fields are in scope and how the research runs.
+- Read `docs/vision/vision-statement.md` first. It says which fields are in scope and how the research runs. Its account of what Archē is has been replaced by `docs/vision/vision.md`.
 - Reports live in `docs/research/`. Each must meet the four criteria under "What every report must meet" in the vision statement.
 - Leave the validators and tests passing.
 

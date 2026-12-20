@@ -3,15 +3,15 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof A of the theorem: count the fixing pairs two ways.**
+  **Proof of [[grp.actions.orbit-counting]]: count the fixing pairs two ways.**
 
   *Idea.* Count the pairs $(g, x)$ with $g \cdot x = x$ by elements and by points. By points, each orbit contributes exactly $|G|$, because along an orbit of $m$ points the stabilisers have order $|G| / m$.
 
-  Let $F$ be as in the lemma [[grp.actions.fixing-pairs-count]]. By part 3 of the lemma,
+  Let $F$ be the set of fixing pairs of [[grp.actions.fixing-pairs-count]]. By part 3 of [[grp.actions.fixing-pairs-count]],
 
   $$|F| = |G| \sum_{x \in X} \frac{1}{|G \cdot x|} .$$
 
-  The orbits partition $X$ ([[grp.actions.orbits-partition]]), so the sum may be taken one orbit at a time. For a point $x$ of an orbit $O$ we have $G \cdot x = O$, so the points of $O$ contribute $|O| \cdot \frac{1}{|O|} = 1$ to the sum. There are $N$ orbits, so the sum is $N$ and $|F| = N|G|$. By part 1 of the lemma, $|F| = \sum_{g} |\mathrm{Fix}(g)|$. Setting the two values of $|F|$ equal and dividing by $|G|$ gives the theorem. $\blacksquare$
+  The orbits partition $X$ ([[grp.actions.orbits-partition]]), so the sum may be taken one orbit at a time. For a point $x$ of an orbit $O$ we have $G \cdot x = O$, so the points of $O$ contribute $|O| \cdot \frac{1}{|O|} = 1$ to the sum. There are $N$ orbits, so the sum is $N$ and $|F| = N|G|$. By part 1 of [[grp.actions.fixing-pairs-count]], $|F| = \sum_{g} |\mathrm{Fix}(g)|$. Setting the two values of $|F|$ equal and dividing by $|G|$ gives the theorem. $\blacksquare$
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 189
@@ -25,6 +25,7 @@ proves: grp.actions.orbit-counting
 scope_review: reconciled
 references:
 - grp.actions.fixing-pairs-count
+- grp.actions.orbit-counting
 - grp.actions.orbits-partition
 annotations:
   uses_note:

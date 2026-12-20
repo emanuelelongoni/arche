@@ -1,0 +1,51 @@
+id: grp.order.uniform-fibres.proof-pair-each-point-with-its-place
+kind: proof
+cluster: order
+status: draft
+body: |-
+  **Proof of [[grp.order.uniform-fibres]], by recording for each point its fibre and its place in the fibre.**
+
+  *Idea.* A point of $X$ is determined by two pieces of information: which fibre it lies in, and which point of $F$ the chosen bijection for that fibre assigns to it.
+
+  *Step 1. $\Phi$ is defined.* For $x \in X$ the point $f(x)$ lies in $f(X)$ and $x$ lies in the fibre $f^{-1}(f(x))$, so $\beta_{f(x)}(x)$ is defined.
+
+  *Step 2. $\Phi$ is injective.* Suppose $\Phi(x) = \Phi(x')$. The first coordinates give $f(x) = f(x') = y$, so $x$ and $x'$ lie in one fibre $f^{-1}(y)$. The second coordinates give $\beta_y(x) = \beta_y(x')$, and $\beta_y$ is injective, so $x = x'$.
+
+  *Step 3. $\Phi$ is surjective.* Let $(y, c) \in f(X) \times F$. Since $\beta_y$ is onto $F$, there is $x \in f^{-1}(y)$ with $\beta_y(x) = c$. Then $f(x) = y$ and $\Phi(x) = (y, c)$.
+
+  *Step 4. The count.* Let $X$ be finite with every non-empty fibre of size $m$, and take $F = \lbrace 1, \dots, m \rbrace$. Then $f(X)$ is finite, being the image of a finite set, and by part 1 $|X| = |f(X) \times F| = |f(X)| \cdot m$. $\blacksquare$
+
+  *Remarks.* Part 2 can also be read off [[grp.order.counting-by-classes]] applied to the kernel of $f$ ([[grp.order.kernel-of-a-map]]), whose classes are the non-empty fibres; that route gives the number only. Part 1 holds for infinite sets, where it is the form in which the principle is used: a bijection of $X$ with $f(X) \times F$ that exists, and that is not canonical.
+source:
+  path: library/evidence/uniform-fibres.md
+  original: true
+references:
+- grp.order.uniform-fibres
+- grp.order.counting-by-classes
+- grp.order.kernel-of-a-map
+proves: grp.order.uniform-fibres
+requires:
+- atom: grp.order.kernel-of-a-map
+  capability: apply
+  reason: Two points with the same value of f lie in one fibre; each point lies in the fibre over its
+    value.
+- atom: grp.order.cartesian-product
+  capability: read
+  reason: The target of the bijection is a set of ordered pairs, equal exactly when both coordinates are.
+steps:
+- id: s1
+  output: Phi(x) = (f(x), beta_{f(x)}(x)) is defined for every x in X.
+- id: s2
+  output: 'Phi is injective: equal first coordinates put x and x'' in one fibre, and beta_y is injective.'
+  after:
+  - s1
+- id: s3
+  output: 'Phi is surjective: beta_y is onto F for every y in f(X).'
+  after:
+  - s1
+- id: s4
+  output: For finite X with fibres of size m, |X| = |f(X)| m.
+  after:
+  - s2
+  - s3
+  technique: tech.count-by-fibres

@@ -1,0 +1,49 @@
+id: grp.products.multiplication-from-semidirect
+kind: statement
+cluster: products
+status: draft
+body: |-
+  **Proposition (multiplication from a semidirect product, when one subgroup normalises the other).** Let $H$ and $K$ be subgroups of a group $G$ such that $H$ normalises $K$: $hKh^{-1} = K$ for every $h \in H$, that is, $H \le N_G(K)$ ([[grp.cosets.normaliser]]). Let $\varphi : H \to \operatorname{Aut}(K)$ be conjugation, $\varphi_h(k) = hkh^{-1}$, and form the semidirect product $K \rtimes_\varphi H$ of [[grp.products.semidirect-product]]: the pairs $(k, h)$ with
+  $$(k_1, h_1)(k_2, h_2) = \bigl(k_1\, h_1 k_2 h_1^{-1},\ h_1 h_2\bigr) .$$
+  Then
+
+  1. $\mu : K \rtimes_\varphi H \to G$, $\mu(k, h) = kh$, is a homomorphism;
+  2. its image is $KH$, which equals $HK$ and is a subgroup of $G$;
+  3. its kernel is $\lbrace (x^{-1}, x) : x \in H \cap K \rbrace$, which is isomorphic to $H \cap K$ through $x \mapsto (x^{-1}, x)$.
+
+  So $KH$ is a quotient of $K \rtimes_\varphi H$ by a copy of $H \cap K$, and if $H$ and $K$ are finite, $|KH| = |K| \cdot |H| / |H \cap K|$.
+
+  $K$ need not be normal in $G$, only normalised by $H$.
+source:
+  path: library/evidence/uniform-fibres.md
+  original: true
+references:
+- grp.cosets.normaliser
+- grp.products.semidirect-product
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The hypothesis is that H lies in the normaliser of K.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The domain is the semidirect product with this multiplication.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The first conclusion is that mu preserves products.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The image is the set KH of products.
+relations:
+- relation: generalises
+  target: grp.products.multiplication-homomorphism-iff-commute
+  reason: If H and K commute elementwise, conjugation by H is trivial on K, the semidirect product is
+    the direct product K x H, and this gives the if-direction there with the factors written in the other
+    order.
+- relation: generalises
+  target: grp.products.internal-semidirect-multiplication-isomorphism
+  reason: There K is normal in G, G = KH and H n K = {e}; the kernel here is then trivial and mu is an
+    isomorphism onto G.
+- relation: illuminates
+  target: grp.products.false-trivial-intersection-not-needed.witness
+  reason: The surviving fact recorded there, a surjective multiplication homomorphism with kernel a copy
+    of N n H, is the case K normal and KH = G of this statement.

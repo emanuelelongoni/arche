@@ -1,0 +1,38 @@
+# Uniform fibres: new atoms in `order`, `cosets` and `products`
+
+Original writing by Fable, 20 December 2026, for the level-0 part of a planning map of the first level-2 unit ("uniform fibres": Lagrange, orbit and stabiliser, the product formula, double cosets, torsors). The map is a proposal on its own branch and is not on `main`; it numbers the atoms it found missing N01 to N35. This note records which of those the atoms below are, and what was decided in writing them. Nothing here has been reviewed by another agent.
+
+## The atoms
+
+| Map | Atom | Kind |
+|---|---|---|
+| N01 | `grp.order.uniform-fibres` | statement |
+| (added) | `grp.order.uniform-fibres.proof-pair-each-point-with-its-place` | proof |
+| N04 | `grp.cosets.product-formula.proof-orbit-of-h-times-k` | proof |
+| N05 | `grp.cosets.product-formula.proof-orbit-of-h-times-k.comparison` | comparison |
+| N06 | `grp.cosets.double-coset-fibres` | statement |
+| N06 | `grp.cosets.double-coset-fibres.proof-solve-for-the-overlap` | proof |
+| N07 | `grp.cosets.false-double-coset-size-divides-order` | refuted claim |
+| N08 | `grp.cosets.false-double-coset-size-divides-order.witness` | witness |
+| N20 | `grp.products.multiplication-homomorphism-iff-commute` | statement |
+| N20 | `grp.products.multiplication-homomorphism-iff-commute.proof-compare-the-two-products` | proof |
+| N21 | `grp.products.multiplication-from-semidirect` | statement |
+| N21 | `grp.products.multiplication-from-semidirect.proof-move-h-past-k` | proof |
+| N22 | `grp.products.false-multiplication-is-homomorphism` | refuted claim |
+| N23 | `grp.products.false-multiplication-is-homomorphism.witness` | witness |
+| N25 | `grp.cosets.product-through-transversals` | statement |
+| N26 | `grp.cosets.product-through-transversals.proof-factor-in-h` | proof |
+| N27 | `grp.cosets.product-formula.proof-choose-representatives` | proof |
+
+## Decisions
+
+- **N01 is filed in `order`.** It is a statement about a map of sets and uses no group structure. Its neighbours there are `grp.order.kernel-of-a-map` and `grp.order.counting-by-classes`, whose equal-classes clause is the finite count for the projection onto a quotient set. What N01 adds is the bijection $X \to f(X) \times F$, which needs no finiteness and depends on choices. A short proof was added so that the statement can be cited by proofs (the double-coset proof uses it).
+- **N04 and N27 prove `grp.cosets.finite-subgroup-product-cardinality`,** the finite count alone, which is the target of the existing fibre proof. Neither addresses the coset bijection of part 1 of `grp.cosets.product-formula`.
+- **N22 is stated about the direct product.** The witness then adds that in $S_3$ no group structure on $H \times K$ at all makes multiplication a homomorphism, because $HK$ is not a subgroup. The claim is not stated for "some group structure", since when $HK$ is a subgroup a structure can be transported along any bijection and the claim would become true for trivial reasons.
+- **N21 follows the conventions of `grp.products.semidirect-product`:** pairs $(k, h)$ with $(k_1, h_1)(k_2, h_2) = (k_1\,\varphi_{h_1}(k_2), h_1h_2)$ and $\varphi_h(k) = hkh^{-1}$. Under these, $(k, h) \mapsto kh$ is a homomorphism with kernel $\lbrace (x^{-1}, x) \rbrace$, as the map proposed.
+- **N25:** the two-transversal form needs $S$ to be a right transversal of $H \cap K$ in $K$. With a left transversal it can fail: in $S_3$, with $H \cap K = \langle (1\,2) \rangle$ and $K = S_3$, the left transversal $\lbrace e, (1\,3), (1\,3\,2) \rbrace$ gives only four products $xs$.
+- **N28 and N29 were not written.** For arbitrary subgroups the claim "$H \cap K$ has a complement in $H$" is equivalent, by taking $K \le H$, to "every subgroup has a complement", which the catalogue already refutes: `grp.abelian.false-every-subgroup-is-a-summand` (whose temptation is the complement of a subspace) with the witness $\lbrace 0, 2 \rbrace \le \mathbb{Z}/4$, and `grp.solvable.false-normal-subgroup-has-complement`. The $Q_8$ configuration $\langle i \rangle, \langle j \rangle$ reduces to the same $C_4$, and appears already in `grp.products.false-normal-and-product-suffice.witness`. The abelian configuration in $C_4 \times C_2$ was checked and is correct. N27 points to the existing refuted claim in a remark.
+
+## Evidence
+
+Evidence for these atoms is recorded with the replay and certificate files that name them, under `replays/` and `lean/Arche/Lessons/`, and in the pull request.

@@ -1,0 +1,71 @@
+id: grp.products.multiplication-from-semidirect.proof-move-h-past-k
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of [[grp.products.multiplication-from-semidirect]], by moving $h_1$ past $k_2$.**
+
+  *Idea.* In $G$, the product $k_1h_1 \cdot k_2h_2$ is rewritten as $k_1(h_1k_2h_1^{-1}) \cdot h_1h_2$, which is exactly $\mu$ of the product in $K \rtimes_\varphi H$.
+
+  *Step 0. The semidirect product is defined.* Since $hKh^{-1} = K$, each $\varphi_h$ maps $K$ onto $K$; it preserves products and has inverse $\varphi_{h^{-1}}$, so $\varphi_h \in \operatorname{Aut}(K)$. And $\varphi_{hh'}(k) = hh'k(hh')^{-1} = \varphi_h(\varphi_{h'}(k))$, so $\varphi$ is a homomorphism.
+
+  *Step 1. $\mu$ is a homomorphism.* For $(k_1, h_1), (k_2, h_2) \in K \rtimes_\varphi H$,
+  $$\mu\bigl((k_1, h_1)(k_2, h_2)\bigr) = k_1\,(h_1k_2h_1^{-1})\,h_1h_2 = k_1h_1\,k_2h_2 = \mu(k_1, h_1)\,\mu(k_2, h_2) .$$
+
+  *Step 2. The image.* The values of $\mu$ are the products $kh$, so the image is $KH$, which is a subgroup as the image of a homomorphism ([[grp.homs.kernel-image-subgroups]]). It equals $HK$: for $h \in H$ and $k \in K$, $hk = (hkh^{-1})h \in KH$ and $kh = h(h^{-1}kh) \in HK$, since $h^{-1} \in H$ also normalises $K$.
+
+  *Step 3. The kernel.* $\mu(k, h) = e$ means $k = h^{-1}$. Then $h$ lies in $H$, and in $K$ as the inverse of $k$. So the kernel is $\lbrace (x^{-1}, x) : x \in H \cap K \rbrace$, and every such pair lies in it.
+
+  *Step 4. The kernel is a copy of $H \cap K$.* The map $x \mapsto (x^{-1}, x)$ is injective. For $x, y \in H \cap K$,
+  $$(x^{-1}, x)(y^{-1}, y) = \bigl(x^{-1}\, x y^{-1} x^{-1},\ xy\bigr) = \bigl((xy)^{-1},\ xy\bigr) ,$$
+  so it is a homomorphism onto the kernel.
+
+  *Step 5. The count.* If $H$ and $K$ are finite, $K \rtimes_\varphi H$ has $|K| \cdot |H|$ elements, and by [[grp.homs.first-isomorphism]] the image $KH$ has $|K| \cdot |H|$ divided by the order of the kernel, which is $|H \cap K|$. $\blacksquare$
+
+  *Remark.* No hypothesis on $H \cap K$ is used. When $H \cap K = \lbrace e \rbrace$ the map is injective, and $KH$ is an internal semidirect product of $K$ by $H$.
+source:
+  path: library/evidence/uniform-fibres.md
+  original: true
+references:
+- grp.products.multiplication-from-semidirect
+- grp.homs.kernel-image-subgroups
+- grp.homs.first-isomorphism
+proves: grp.products.multiplication-from-semidirect
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: Step 0 checks that conjugation is an action by automorphisms and step 1 multiplies in the semidirect
+    product.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: Conjugation by elements of H, and of their inverses, maps K onto K.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Step 2 concludes that the image KH is a subgroup.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Step 5 gives the order of the image as the order of the domain over the order of the kernel.
+steps:
+- id: s0
+  output: 'Conjugation phi : H -> Aut(K) is a homomorphism, so K x|_phi H is a group.'
+- id: s1
+  output: mu((k1,h1)(k2,h2)) = k1 (h1 k2 h1^-1) h1 h2 = k1 h1 k2 h2.
+  after:
+  - s0
+- id: s2
+  output: The image is KH = HK, a subgroup.
+  after:
+  - s1
+- id: s3
+  output: 'The kernel is {(x^-1, x) : x in H n K}.'
+  after:
+  - s1
+- id: s4
+  output: x -> (x^-1, x) is an isomorphism from H n K onto the kernel.
+  after:
+  - s3
+- id: s5
+  output: For finite H and K, |KH| = |K||H| / |H n K|.
+  after:
+  - s2
+  - s4

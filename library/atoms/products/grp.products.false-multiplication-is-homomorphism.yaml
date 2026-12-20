@@ -1,0 +1,31 @@
+id: grp.products.false-multiplication-is-homomorphism
+kind: refuted-claim
+cluster: products
+status: draft
+body: |-
+  **False: "for subgroups $H$ and $K$ of a group $G$, the multiplication map $\mu : H \times K \to G$, $\mu(h, k) = hk$, is a homomorphism from the direct product $H \times K$."**
+
+  *Why it is tempting.* In an abelian group it is true, and then the first isomorphism theorem proves the product formula in one line: the image is $HK$ and the kernel is a copy of $H \cap K$. The map looks like the natural one, and the direct product looks like the natural group structure on its domain.
+
+  *What is true.* $\mu$ is a homomorphism exactly when $H$ and $K$ commute elementwise ([[grp.products.multiplication-homomorphism-iff-commute]]). When $H$ only normalises $K$, multiplication is a homomorphism from a semidirect product $K \rtimes H$ in place of the direct product ([[grp.products.multiplication-from-semidirect]]). In general no group structure on the domain can help when $HK$ is not a subgroup, since the image of a homomorphism is a subgroup.
+source:
+  path: library/evidence/uniform-fibres.md
+  original: true
+references:
+- grp.products.multiplication-homomorphism-iff-commute
+- grp.products.multiplication-from-semidirect
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The claim takes the direct product structure on H x K.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The claim is that the multiplication map preserves products.
+relations:
+- relation: contrasts-with
+  target: grp.products.false-normal-and-product-suffice
+  reason: That claim adds normality and HK = G and asks for an isomorphism; this one asks only for a homomorphism,
+    for any two subgroups.
+- relation: contrasts-with
+  target: grp.cosets.false-permuting-means-commuting
+  reason: Both confuse a property of the sets H and K (HK = KH, or HK a subgroup) with elementwise commuting.

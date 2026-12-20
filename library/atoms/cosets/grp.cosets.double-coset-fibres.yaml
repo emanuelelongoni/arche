@@ -1,0 +1,43 @@
+id: grp.cosets.double-coset-fibres
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Lemma (when two products $hgk$ agree).** Let $H$ and $K$ be subgroups of a group $G$, let $g \in G$, and let $h, h' \in H$ and $k, k' \in K$. Then
+  $$hgk = h'gk'$$
+  if and only if there is an $x \in H \cap gKg^{-1}$ with
+  $$h' = hx \quad\text{and}\quad k' = g^{-1}x^{-1}g\,k ,$$
+  and such an $x$ is unique, namely $x = h^{-1}h'$.
+
+  Consequently every element of the double coset $HgK$ is a product $hgk$ with $h \in H$ and $k \in K$ in exactly $|H \cap gKg^{-1}|$ ways, a cardinal that may be infinite. If $H$ and $K$ are finite,
+  $$|HgK| = \frac{|H| \cdot |K|}{|H \cap gKg^{-1}|} .$$
+
+  The subgroup that measures the ambiguity depends on $g$. For $g = e$ the lemma is [[grp.cosets.product-fibres]].
+source:
+  path: library/evidence/uniform-fibres.md
+  original: true
+references:
+- grp.cosets.product-fibres
+- grp.cosets.double-coset
+requires:
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: The lemma counts the expressions of the elements of HgK.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The overlap lies in the conjugate gKg^-1, which is a subgroup.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: The ambiguity is measured by the intersection of H with that conjugate.
+relations:
+- relation: generalises
+  target: grp.cosets.product-fibres
+  reason: Taking g = e gives the fibres of multiplication H x K -> HK.
+- relation: equivalent-to
+  target: grp.actions.orbits-on-cosets-are-double-cosets
+  reason: 'The size formula is the same as part 2 there, |HgK| = [H : H n gKg^-1] |K|, reached through
+    the fibres of (h,k) -> hgk instead of the stabiliser of gK.'
+- relation: illuminates
+  target: grp.cosets.double-coset-counting
+  reason: Each term |H||K|/|H n xKx^-1| of the sum is the size of one double coset, computed here from
+    its fibres.

@@ -1,0 +1,34 @@
+id: grp.cosets.false-double-coset-size-divides-order
+kind: refuted-claim
+cluster: cosets
+status: draft
+body: |-
+  **False: "if $H$ and $K$ are subgroups of a finite group $G$, the number of elements of every double coset $HgK$ divides $|G|$."**
+
+  *Why it is tempting.* Every left coset $gK$ has $|K|$ elements, and $|K|$ divides $|G|$ by Lagrange's theorem ([[grp.cosets.lagrange]]). The double cosets, like the cosets, partition $G$, and the size of a double coset is a multiple of $|K|$ and of $|H|$, since $HgK$ is a union of left cosets of $K$ and of right cosets of $H$. A double coset looks like a coset with more symmetry, so it is natural to expect its size to divide the order of the group as well.
+
+  *What is true.* The size is $|HgK| = |H| \cdot |K| / |H \cap gKg^{-1}|$ ([[grp.cosets.double-coset-fibres]]), and the subgroup in the denominator changes with $g$. So $|G|$ is a sum of these sizes, one for each double coset ([[grp.cosets.double-coset-counting]]), and not a product of one of them with their number.
+source:
+  path: library/evidence/uniform-fibres.md
+  original: true
+references:
+- grp.cosets.lagrange
+- grp.cosets.double-coset-fibres
+- grp.cosets.double-coset-counting
+requires:
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: The claim is about the sizes of the sets HgK.
+relations:
+- relation: contrasts-with
+  target: grp.cosets.lagrange
+  reason: Lagrange's theorem gives the divisibility for single cosets, which the claim extends to double
+    cosets.
+- relation: contrasts-with
+  target: tech.count-two-ways.false-double-coset-size
+  reason: That claim gets the size of HgK wrong; this one gets the size right in general but expects it
+    to divide |G|.
+- relation: contrasts-with
+  target: grp.linear.false-double-cosets-equal-size
+  reason: That claim, for Bruhat double cosets in GL_n, expects equal sizes; this one expects only divisibility,
+    and fails already in S_3.

@@ -1,0 +1,55 @@
+id: grp.cosets.product-formula.proof-choose-representatives
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of the finite count $|HK| = |H| \cdot |K| / |H \cap K|$ ([[grp.cosets.finite-subgroup-product-cardinality]]), by choosing representatives.**
+
+  *Idea.* Choose one element of $H$ from each left coset of $H \cap K$. Every element of $HK$ is then one of the chosen elements times an element of $K$, in exactly one way, so $HK$ is counted as a product of two sets.
+
+  Let $H$ and $K$ be finite subgroups of a group $G$.
+
+  *Step 1. Choose representatives.* Let $T$ be a left transversal of $H \cap K$ in $H$: one element from each left coset ([[grp.cosets.transversal]]). It has $[H : H \cap K]$ elements.
+
+  *Step 2. Factor through them.* By [[grp.cosets.product-through-transversals]], $(t, k) \mapsto tk$ is a bijection $T \times K \to HK$. So
+  $$|HK| = |T| \cdot |K| = [H : H \cap K] \cdot |K| .$$
+
+  *Step 3. Lagrange in $H$.* By [[grp.cosets.lagrange]] applied to the subgroup $H \cap K$ of the finite group $H$, $[H : H \cap K] = |H| / |H \cap K|$, which gives the formula. $\blacksquare$
+
+  *Remarks.* The choice of $T$ is free and the count does not depend on it. If $H \cap K$ had a complement in $H$, a subgroup $C$ of $H$ with $C \cap (H \cap K) = \lbrace e \rbrace$ and $C(H \cap K) = H$, then $C$ would be a left transversal of $H \cap K$ in $H$ that is also a subgroup, and the bijection $C \times K \to HK$ would be the subgroup counterpart of extending a basis of an intersection. Such a complement need not exist, already for a subgroup of order $2$ in a cyclic group of order $4$ ([[grp.abelian.false-every-subgroup-is-a-summand]]); a transversal always exists, and it is all the count needs.
+source:
+  path: library/evidence/uniform-fibres.md
+  original: true
+references:
+- grp.cosets.finite-subgroup-product-cardinality
+- grp.cosets.transversal
+- grp.cosets.product-through-transversals
+- grp.cosets.lagrange
+- grp.abelian.false-every-subgroup-is-a-summand
+proves: grp.cosets.finite-subgroup-product-cardinality
+requires:
+- atom: grp.cosets.transversal
+  capability: apply
+  reason: Step 1 chooses one element of H from each left coset of H n K.
+- atom: grp.cosets.product-through-transversals
+  capability: apply
+  reason: Step 2 counts HK through the bijection T x K -> HK.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Step 3 computes the index of H n K in H.
+steps:
+- id: s1
+  output: 'Choose a left transversal T of H n K in H; |T| = [H : H n K].'
+- id: s2
+  output: T x K -> HK, (t,k) -> tk, is a bijection, so |HK| = |T||K|.
+  after:
+  - s1
+- id: s3
+  output: Lagrange in H gives |HK| = |H||K| / |H n K|.
+  after:
+  - s2
+relations:
+- relation: same-idea-as
+  target: grp.cosets.product-formula.proof-count-cosets-of-k-in-hk
+  reason: 'Both count HK as [H : H n K] cosets of K; that proof matches cosets with cosets, this one names
+    each coset tK by a chosen representative t.'

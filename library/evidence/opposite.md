@@ -1,6 +1,8 @@
 # Which triangle has turned round?
 
-[Try the square](../study/opposite.html) · [Study the dual claim](../study/opposite.html#dual)
+The HTML reading described in this note has been retired. It remains in git history.
+
+Try the square · Study the dual claim
 · [Cluster](../clusters/cat-square.json) · [Smith locators](../sources/S.p071-074.paths.json)
 · [Lean](../../lean/Arche/Lessons/Category/SlipSquare.lean) · [Public import](../../tests/opposite.lean)
 
@@ -15,7 +17,7 @@ start at the dual claim. Its two triangle equations are given there again.
 For the return to slips, P denotes all pairs of integers and N the integers.
 
 The detour in the other direction starts at the end of
-[the original study](../study/round-trips.html). Each opens the other in
+the original study. Each opens the other in
 a new tab. Leave the first tab open to keep the unfinished attempt.
 The initial reader g becomes r here. Its companion writer from M013
 is absent from the square. No earlier attempt and no group calculation
@@ -90,7 +92,6 @@ a local ordinal. The passage keys subsist independently of the opening issue.
 
 ## Replay
 
-Open the HTML directly or use the [preview setup](../study/README.md).
 Try the malformed order, follow the link back to the integer problem,
 then return to the attempt. The browser tests exercise keyboard controls,
 the narrow view, both entries, disabled scripts, both detours and the
@@ -98,7 +99,6 @@ evidence links. Native disclosures work offline. Browser Find may open
 closed answers when scripts are disabled.
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/opposite.test.cjs tests/round-trips.test.cjs
 python3 tools/source.py cat.square.slice
 python3 tools/source.py S.p071-074.paths
 python3 tools/work.py coverage --edition S --unit S.p071-074

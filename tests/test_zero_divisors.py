@@ -1,4 +1,4 @@
-"""Follow both editions from the public study to the cancellation test."""
+"""Follow both editions from the public drafts to the cancellation test."""
 import json
 
 from conftest import run_tool

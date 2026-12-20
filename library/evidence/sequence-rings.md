@@ -1,7 +1,9 @@
 # Which sequences can stay?
 
-[Attempt Roman III 1.8](../study/sequence-rings.html#book) or
-[start at the pairs](../study/sequence-rings.html#pairs). Keep the lesson
+The HTML reading described in this note has been retired. It remains in git history.
+
+Attempt Roman III 1.8 or
+start at the pairs. Keep the lesson
 open to retain notes through an evidence visit. The solution and the
 following guide contain spoilers.
 
@@ -62,7 +64,6 @@ Roman’s general Theorem 1.40 here.
 
 ## Replay
 
-From the checkout use the [study setup](../study/README.md).
 Append `--copy "$PDF"` to any of the first three commands to check the supplied
 edition privately. The public route also works without it.
 
@@ -77,9 +78,6 @@ python3 tools/validate_atoms.py --report
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 -m pytest -q tests/test_sequence_rings.py tests/test_coverage.py tests/test_source.py tests/test_zero_divisors.py
-export NODE_PATH="$PWD/build/study/node_modules"
-node --test tests/sequence-rings.test.cjs
-ARCHE_EVIDENCE_READING=sequence-rings node --test tests/evidence-notes.test.cjs
 cd lean
 export LEAN_NUM_THREADS=2
 lake exe cache get

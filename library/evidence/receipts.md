@@ -1,7 +1,9 @@
 # Can you issue a negative receipt?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M028 · [#191](https://github.com/emanuelelongoni/arche/issues/191) ·
-[Offline lesson](../study/receipts.html) · [Drafts](../atoms/cat-receipts/) ·
+Offline lesson · [Drafts](../atoms/cat-receipts/) ·
 [Blueprint](../clusters/cat-receipts.json) ·
 [Lean source](../../lean/Arche/Lessons/Category/Receipts.lean) ·
 [Public import](../../tests/receipts.lean)
@@ -10,20 +12,20 @@ Opening key `M028/S.p474-477/implication/terminal-arrow`. This guide contains an
 
 ## Entrances
 
-* [The unsigned form](../study/receipts.html#desk) uses membership and a classical
+* The unsigned form uses membership and a classical
   split on each desk. The shorter entrance keeps both the assumption and the notation. A receipt names **all** desks where it is valid.
   Merely observing that the first desk lacks a signature does not tell the clerk
   whether it is safe to issue a lasting negative receipt. Keep the table hidden
   while testing this. Each hint is optional. The first asks about persistence,
   the second about greatestness.
-* [The arrow category](../study/receipts.html#arrows) needs functions and
+* The arrow category needs functions and
   composition. The source of a subobject is itself a function. Try to
   reconstruct each test square. The terminal probe only detects the first
   end and its forced image. Why change probes to detect the other end?
   The Set comparison assumes the order identification by image and
   classical cases. These assumptions are stated before the solution.
   The last paragraphs give orientation for Smith’s later chapters.
-* [The fork](../study/receipts.html#fork) starts with three desks.
+* The fork starts with three desks.
   Here recovery under two negations at **one input** still leaves a gap.
   What goes wrong if you leave b out of the picture? Each hint uses
   just this task. A reader who has used the two-desk solution is practising
@@ -31,7 +33,7 @@ Opening key `M028/S.p474-477/implication/terminal-arrow`. This guide contains an
   input in the fork is recovered by double negation. Both this solution
   and the arrow argument link to the start of the two-desk question.
   Writing desk notes adds a link straight to them. Clearing them hides it.
-* [The survey key](../study/sierpinski.html#file) uses 1 for the open singleton.
+* The survey key uses 1 for the open singleton.
   Compare its permitted sets with the receipts, then close the detour tab
   and follow “Resume my receipts”. The complement of {1} fails the same
   persistence test. Both tasks and notes work with scripts disabled.
@@ -64,7 +66,7 @@ The open group work was compared at local revisions `965f6f91` and
   cancellation test applies to squares. A test using global elements in groups, as in
   M091 `c99cd041`, cannot settle either probe calculation here.
 * M027 uses [classical membership](../atoms/cat-polarity/cat.polarity.classical.yaml)
-  in the [book club](../study/polarity.html#return). We use the same
+  in the book club. We use the same
   external assumption twice. For an arbitrary record we split on whether
   desk 0 occurs, then on desk 1 if needed. In Set we split on membership
   in A for the implication formula and the covering equation. Neither
@@ -148,7 +150,7 @@ The object probes here do not close q01 or the product work in q02.
 
 ## Reproduction and status
 
-Use the [study setup](../study/README.md#reproduce-the-checks). Run the
+Run the
 heavy checks one at a time.
 
 ```sh
@@ -161,7 +163,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests/test_receipts.py
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/receipts.test.cjs
 (cd lean && export LEAN_NUM_THREADS=2 && lake exe cache get && lake build && lake env lean ../tests/receipts.lean)
 ```
 

@@ -1,6 +1,8 @@
 # Which choices were fixed?
 
-M014 · [Read the question](../study/size.html) · [Cluster](../clusters/cat-size.json)
+The HTML reading described in this note has been retired. It remains in git history.
+
+M014 · Read the question · [Cluster](../clusters/cat-size.json)
 · [Source map](../sources/S.p040-043.plurals.json)
 · [Certificates](../../lean/Arche/Lessons/Category/GroupSize.lean)
 · [Public import](../../tests/group_size.lean)
@@ -66,7 +68,7 @@ is used, as in [the product definition, part 2](../atoms/products/grp.products.i
 | [Proposed self-inclusion](../atoms/cat-size/cat.size.all.witness.yaml) | The import checks type each fixed functor box at U. `onlyIdentities` extracts equality of labels from a discrete arrow. `missingCategory` uses `Discrete` on all integer functions and `discreteEquiv` to remove its wrapper before applying `escapes`. `categorySizes` excludes small copies. The [repair](../atoms/cat-size/cat.size.practice.solution.yaml) is `bounded`, packaging `Cat.{0,0}` as an object of `Cat.{0,1}`. The first parameter sets the Hom level. |
 | [Return](../atoms/cat-size/cat.size.return.solution.yaml) | `collect` uses the small dependent sum result twice, with a type of labels in U and individual boxes at V admitting small copies. This invokes classical choice of copies. `liftTriples` gives explicit bijections in the example and `groupSizes` excludes the proposed index for Grp(U). |
 
-The detour returns to [group homomorphisms](../study/round-trips.html).
+The detour returns to group homomorphisms.
 The product test from [Definition 9](../sources/S.p029-032.arrows.json)
 suffices for the bundled maps in `GrpCat`. The additional unit field
 comes from `fromRule`. Apply the rule to e · e and cancel on the left
@@ -116,18 +118,17 @@ The proof in this lesson only needs an identity at each object.
 
 ## Replay
 
-Open [the study page](../study/size.html) directly. Choose either entry,
+Open the study page directly. Choose either entry,
 write a prediction, then use Tab and Enter to request help. The link to
-[the category challenge](../study/size.html#transfer) skips the calculation
+the category challenge skips the calculation
 for someone familiar with the diagonal argument. The group detour opens a
 separate tab. After closing it use *Resume my objection*. All attempts are
 local to the open page. The cold route has no required prior interaction.
 Native disclosures work offline. Browser Find may open them without scripts.
 
-Use the [preview setup](../study/README.md) for Playwright. From the root run
+From the root run
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/size.test.cjs
 python3 tools/source.py S.p040-043.plurals
 python3 tools/source.py cat.size.discrete
 python3 tools/work.py coverage --edition S --unit S.p040-043

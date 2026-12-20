@@ -1,7 +1,9 @@
 # Which sets can the readers detect?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M060 · #223](https://github.com/emanuelelongoni/arche/issues/223) ·
-[Try the cards](../study/two-maps.html) · [Cluster](../clusters/top-choice.json) ·
+Try the cards · [Cluster](../clusters/top-choice.json) ·
 [Chapter 1](../sources/B.p030-033.arrows.json) · [Lean](../../lean/Arche/Lessons/TwoMaps.lean) ·
 [Import checks](../../tests/two_maps.lean)
 
@@ -10,26 +12,26 @@ Keep the backlink from `M060/B.p034-037/directions/summary` with it.
 
 ## Read and return
 
-Try [the copy machine](../study/two-maps.html#cards) before looking at
+Try the copy machine before looking at
 the formulas. The extra demand is to detect the absence of a stamp.
 For a first reading use sets, membership, functions and composition.
 The longer entry introduces inverse images by gathering cards. Both
 entries give the lamp space, open-set axioms and continuity test.
 
-* [Two maps](../study/two-maps.html#maps) rebinds X, A, B and Z.
+* Two maps rebinds X, A, B and Z.
   No earlier machine or example is assumed. The generating rules are
   given in the question. Hint 1 asks what continuity forces. Hint 2
   introduces safety for the inverse image under the chosen h. The hard
   direction uses all three closure rules, including arbitrary unions.
-* [Entrances](../study/two-maps.html#entrances) can be tried independently.
+* Entrances can be tried independently.
   The first hint requires only continuity. The second offers the
   construction and asks the reader to check the topology axioms.
   There is no joint surjectivity condition.
-* [Change a wire](../study/two-maps.html#wire) restates both spaces and
+* Change a wire restates both spaces and
   functions. Try the four possible subsets before looking up the general
   tests. Check a flash first, then reverse direction. Both arrow tests
   are used in the solution. A previous attempt at the first puzzle is
-  optional. Try [the matching and gluing squares](../study/topology.html)
+  optional. Try the matching and gluing squares
   in a new tab, then return to the exact prediction.
 
 All four tasks have two hints and a worked comparison. Keep a different
@@ -64,7 +66,7 @@ convention of Example 1.9 through the existing records below.
 At integration `afd1b907` the live records, migration crosswalk and
 pending references had no exact match for this pair of constructions.
 
-* M059, [the survey](../study/sierpinski.html), reconstructs opens using
+* M059, the survey, reconstructs opens using
   **all** continuous binary functions. Our machine test fixes two
   functions before choosing a topology. Both readings can use the
   [same two-point space](../atoms/top-separation/top.sep.example.yaml)
@@ -84,7 +86,6 @@ pending references had no exact match for this pair of constructions.
   includes a general subbasis criterion. Our reverse implication uses the
   reusable safety lemma, with the two families supplying its premise.
   It requires neither a map-space topology nor compactness.
-
 
 ## Check the routes
 
@@ -119,7 +120,7 @@ reverse inclusion of opens. Its ⊥ is discrete and ⊤ indiscrete.
 
 ### Replay
 
-Use the [study setup](../study/README.md) for Playwright. The source
+The source
 report works without a PDF. Add `--copy "$PDF"` locally to compare
 the exact edition and get the five locations.
 
@@ -128,7 +129,6 @@ python3 tools/source.py B.p030-033.arrows
 python3 tools/source.py top.choice.finest.witness
 python3 tools/work.py coverage --edition B --passage B.p030-033 --unit B.p030-033
 python3 tools/work.py coverage --edition B --passage B.p034-037 --unit B.p034-037
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/two-maps.test.cjs tests/topology.test.cjs tests/sierpinski.test.cjs
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report

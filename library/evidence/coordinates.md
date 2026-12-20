@@ -1,6 +1,8 @@
 # Can you recover the mix? · Roman I · M029 · #192
 
-[Open the question offline](../study/coordinates.html) from a checkout.
+The HTML reading described in this note has been retired. It remains in git history.
+
+Open the question offline from a checkout.
 Keep this guide closed until you have tried the tasks. It contains answers.
 
 * **Cold entry.** Assume rational arithmetic. Record the two settings
@@ -8,14 +10,14 @@ Keep this guide closed until you have tried the tasks. It contains answers.
   The two hints leave the recovery calculation to you. A different
   silent setting is welcome. Test it by adding up both channel totals.
 * **Known vector space laws.** Choose “I know vector addition” and
-  [try the coefficient test](../study/coordinates.html#test).
+  try the coefficient test.
   No earlier mix is needed. The extra calculation and choice step
   are separate disclosures. Read as far as the two implications for
   a natural stopping point. To revisit inclusion, open the four bags in
   the choice disclosure and return to the chain in the original tab.
-* **Transfer.** Start fresh at [the infinite track](../study/coordinates.html#track).
-  No choice or earlier desk setting is assumed. Try [a slip with no desk
-  name](../study/coordinates.html#return), then open the hillside in a
+* **Transfer.** Start fresh at the infinite track.
+  No choice or earlier desk setting is assumed. Try a slip with no desk
+  name, then open the hillside in a
   separate tab and close it to return to the same slip. The hill changes
   what a relation obstructs. A redundant direction can constrain a
   proposed reading. No arbitrary assignment on a redundant list is
@@ -63,7 +65,7 @@ The group statement includes further conclusions. No whole-record
 certification of it follows. The [Zorn statement](../atoms/order/grp.order.zorn-for-set-families.yaml)
 is used solely for the optional existence argument.
 
-The integrated [M030 survey](../study/basis-extension.html#survey)
+The integrated M030 survey
 uses (1, 0), (0, 1), (1, 1) and asks about linear readings. Here the
 spare desk uses (1, 0), (1, 1), (1, −1) and asks about coefficients.
 [M030’s broader coordinate record](../atoms/linear-maps/lin.maps.coordinates.yaml)
@@ -158,11 +160,9 @@ chain argument.
 
 ## Reproduce the checks
 
-Use [the study preview setup](../study/README.md) for the Playwright
-dependencies. From the repository root run
+From the repository root run
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/coordinates.test.cjs tests/basis-extension.test.cjs tests/order-return.test.cjs
 python3 tools/source.py lin.coords.test
 python3 tools/source.py lin.coords.spare.witness
 python3 tools/source.py L.p073-076.existence

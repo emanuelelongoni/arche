@@ -1,19 +1,21 @@
 # Which stamp goes on the ticket?
 
-[M048 · #211](https://github.com/emanuelelongoni/arche/issues/211) · [Study](../study/set-quotients.html) · [Cluster](../clusters/cat-quotients.json) · [Certificate](../../lean/Arche/Lessons/Category/SetQuotients.lean) · [Import checks](../../tests/set_quotients.lean)
+The HTML reading described in this note has been retired. It remains in git history.
+
+[M048 · #211](https://github.com/emanuelelongoni/arche/issues/211) · Study · [Cluster](../clusters/cat-quotients.json) · [Certificate](../../lean/Arche/Lessons/Category/SetQuotients.lean) · [Import checks](../../tests/set_quotients.lean)
 
 Opening demand `M048/A.p057-060/comparison/initial`. This guide includes solutions.
 
 ## Three starts
 
-* [The gate](../study/set-quotients.html#gate) assumes you can match two
+* The gate assumes you can match two
   lists. The guided start supplies sets, functions, bijections and composition.
   First count the stamps, then trace one ticket. A correct count and a wrong
   destination can coexist. Test the repair against every pile. The
   [repair](../atoms/cat-quotients/x.cat.quotients.tickets.solution.yaml)
   needs the two supplied piles, composition and bijectivity. Reuse
   the failed triangle [after proving initiality](../atoms/cat-quotients/cat.quotients.any.witness.yaml).
-* [The comparison](../study/set-quotients.html#comparison) introduces A, B,
+* The comparison introduces A, B,
   Q, I, π, r and ι again. The class test gives both directions, on demand.
   Element hints take a representative, then reverse the equality test.
   The arrow hints use the quantifier over all targets, first to travel to
@@ -21,12 +23,12 @@ Opening demand `M048/A.p057-060/comparison/initial`. This guide includes solutio
   independently. For the arrow proof we quote the inverse criterion from
   I.2, Corollary 2.2 (PDF 36, print 13). Only the implication from having a
   two-sided inverse to bijectivity is used. It needs no nonempty source.
-* [The exercise](../study/set-quotients.html#practice) supplies the objects,
+* The exercise supplies the objects,
   arrows and direction again. The first hint suggests forgetting distinctions.
   The second selects a test object. A solution must establish sufficiency
   and necessity, including the existence of a target member even for empty A.
   Revisit the clerk with the direction restored. The optional
-  [product comparison](../study/pair-codes.html#translation) assumes the
+  product comparison assumes the
   binary product test taught there. The links open a new tab in either
   direction so that closing the detour preserves the original notes.
 
@@ -91,10 +93,9 @@ output in `formula`. No transversal is a premise.
 
 ## Reproduce
 
-Use the [study setup](../study/README.md) for Playwright. From the repository root run
+From the repository root run
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/set-quotients.test.cjs tests/pair-codes.test.cjs tests/product-return.test.cjs
 python3 tools/source.py A.p057-060.claim
 python3 tools/source.py cat.quotients.comparison.proof-elements
 python3 tools/source.py A.xI.5.5

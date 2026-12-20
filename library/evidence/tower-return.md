@@ -1,6 +1,8 @@
 # Which field did you see?
 
-M093 · [Doubling](../study/tower-return.html) · [Mixed degrees](../study/tower-return.html?practice=mixed) · [Cluster](../clusters/tower-return.json) · [Lean](../../lean/Arche/Lessons/TowerReturn.lean) · [Import checks](../../tests/tower_return.lean)
+The HTML reading described in this note has been retired. It remains in git history.
+
+M093 · Doubling · Mixed degrees · [Cluster](../clusters/tower-return.json) · [Lean](../../lean/Arche/Lessons/TowerReturn.lean) · [Import checks](../../tests/tower_return.lean)
 
 This is the opening return for [#265](https://github.com/emanuelelongoni/arche/issues/265).
 The reading and problems are original. **Answers follow.**
@@ -16,25 +18,18 @@ Use the return link. Open the comparison when ready. Save again if you want to
 record that help. Change to the mixed degrees, work on them separately,
 then return to doubling and select the earlier revision.
 
-The [M007 reader](../study/README.md) keeps explicit, unencrypted, local saves
-in a private browser profile. These two questions have separate histories.
-The named detour replaces the default coset destination on this page only.
-The optional comparison and private download cover just these two histories.
-Earlier work on the source pages stays in its own tabs. This visit cannot
+These two questions have separate histories. The named detour replaces the default coset destination on this page only. The optional comparison and private download cover just these two histories. Earlier work on the source pages stays in its own tabs. This visit cannot
 infer earlier exposures there. Use a fresh private profile to reproduce a cold
 reading. A direct visit to the mixed problem does not require the other
 solution. It allows the closure theorem as an input. An earlier solution
 may suggest a method, so the comparison awards no independent credit.
 
-The nine [offline browser checks](../../tests/tower-return.test.cjs) use local files,
-a 320-pixel viewport, native keyboard activation and both script modes.
 They include a saved stop with one hint, resumed writing and focus, a return
 after a different pair of maps, discarding detour saves on both routes,
 a cancelled switch with unsaved writing,
 a fresh request for previously opened evidence, visits to five earlier studies,
 and a return from Frobenius with its original prediction still in place. The public page has no attempt data. Storage availability
-and file origins depend on the browser. Closing a tab discards unsaved work.
-With JavaScript disabled both tasks are readable and native Find can open answers.
+and file origins depend on the browser. Closing a tab discards unsaved work. With JavaScript disabled both tasks are readable and native Find can open answers.
 
 ## Printed inputs and existing work
 
@@ -73,18 +68,14 @@ subgroups of this group. No infinite correspondence theorem is assumed.
 
 ## Replay and relay
 
-Use the [browser setup](../study/README.md) and the pinned Lake project.
 The import checks also inspect the named steps used by the declarations and
-reject dependencies outside `propext`, `Classical.choice` and `Quot.sound`.
-Choice enters the selections of representatives, lifts and the union field.
-Finite modular arithmetic is proved in Lean. No separate Sage replay is claimed.
+reject dependencies outside `propext`, `Classical.choice` and `Quot.sound`. Choice enters the selections of representatives, lifts and the union field. Finite modular arithmetic is proved in Lean. No separate Sage replay is claimed.
 
 ```sh
 python3 tools/validate_atoms.py --report
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 -m pytest -q tests
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/*.test.cjs
 cd lean
 export LEAN_NUM_THREADS=2
 lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda

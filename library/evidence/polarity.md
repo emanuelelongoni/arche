@@ -1,7 +1,9 @@
 # Which keys came back?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M027 · #190](https://github.com/emanuelelongoni/arche/issues/190)
-· [Try the keys](../study/polarity.html)
+· Try the keys
 · [Blueprint](../clusters/cat-polarity.json)
 · [Drafts](../atoms/cat-polarity/)
 · [Certificates](../../lean/Arche/Lessons/Category/Polarity.lean)
@@ -11,9 +13,9 @@ Opening key `M027/S.p396-399/closure/rectangle`. This guide contains answers.
 
 ## Entrances and return points
 
-* Start with the [key chart](../study/polarity.html#keys). Use membership and the word “every”. A single key should be easy to remember. The porter’s receipt forgets the difference between Red alone and Red with Master. The surprise on the second visit is that the forgetting stops. To find every possible return, work from the receipts.
-* Enter at the [relation](../study/polarity.html#comparison) to work from sets or jump straight to posets. The two rectangle readings explain what the receipt can guarantee. The [monotone map definition](../atoms/order/grp.order.order-preserving-map.yaml) supplies the comparison test for the dual order and for mapping arrows. Stop after the two fixed families or open the optional category reading. Only the latter needs arrows, functors and natural transformations. The triangles and multiplication use these same functors.
-* Enter at the [book club](../study/polarity.html#return) with no assumed earlier attempt. The names serve on both sides. Test the veto, including an empty pile. Split on membership of any name in the list. Neither case needs a witness. This uses classical logic for the double complement. Compare with the [keys](../study/polarity.html#keys). A first return can enlarge a set even if a second one adds nothing.
+* Start with the key chart. Use membership and the word “every”. A single key should be easy to remember. The porter’s receipt forgets the difference between Red alone and Red with Master. The surprise on the second visit is that the forgetting stops. To find every possible return, work from the receipts.
+* Enter at the relation to work from sets or jump straight to posets. The two rectangle readings explain what the receipt can guarantee. The [monotone map definition](../atoms/order/grp.order.order-preserving-map.yaml) supplies the comparison test for the dual order and for mapping arrows. Stop after the two fixed families or open the optional category reading. Only the latter needs arrows, functors and natural transformations. The triangles and multiplication use these same functors.
+* Enter at the book club with no assumed earlier attempt. The names serve on both sides. Test the veto, including an empty pile. Split on membership of any name in the list. Neither case needs a witness. This uses classical logic for the double complement. Compare with the keys. A first return can enlarge a set even if a second one adds nothing.
 * A hint can be taken independently of the others. All three questions, notes and solutions work without scripts. Browser Find may expose native disclosures in that mode. With scripts enabled the reader detaches hidden answers. The learner judges their own argument. Notes can be edited in the open lesson tab. Nothing here saves them across a reload or awards credit. Evidence opens in another tab or downloads. Close the other tab and follow the link back to the same attempt.
 
 ## The group proof in ordinary inclusion order
@@ -39,13 +41,13 @@ assumes reversal. Here one derives it. The
 [centraliser task](../atoms/order/x.grp.order.closure-operator.13.yaml)
 asks further group questions. Neither task is a prerequisite.
 
-For [M044](../study/fixing.html#order), the [checklist](../atoms/fixing/fld.fixing.checklist.proof.yaml)
+For M044, the [checklist](../atoms/fixing/fld.fixing.checklist.proof.yaml)
 gives the comparison for actual subgroups and intermediate fields.
 The [new witness](../atoms/cat-polarity/cat.polarity.lost.yaml)
 refutes the same [shortcut](../atoms/fixing/fld.fixing.shortcut.yaml)
 as the older constant-map witness, this time preserving every input on
 one side. Recovering all partners in the finite extension needs the extra
-field argument. For [M093](../study/tower-return.html#question), open
+field argument. For M093, open
 the doubling solution and find “What does the fixed field remember?”.
 The [order calculation](../atoms/tower-return/fld.return.triple.proof.yaml)
 stops before the [topological identification](../atoms/tower-return/fld.return.krull.proof.yaml).
@@ -108,10 +110,9 @@ All drafts retain their original status.
 
 ## Reproduce the writer checks
 
-Use the [study preview setup](../study/README.md) for Playwright. From the repository root run
+From the repository root run
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/polarity.test.cjs
 python3 tools/source.py cat.polarity.rectangle.proof
 python3 tools/source.py cat.polarity.lost
 python3 tools/work.py coverage --edition S --passage S.p396-399 --unit S.p396-399

@@ -1,16 +1,18 @@
 # Which seat can you keep?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M088.q01 · [#250](https://github.com/emanuelelongoni/arche/issues/250) ·
-[Study](../study/fixed-points.html) · [Draft catalogue](../atoms/fixed-points) ·
+Study · [Draft catalogue](../atoms/fixed-points) ·
 [Cluster](../clusters/fixed-points.json) · **Answers below**
 
 ## Read and return
 
-* [The seats](../study/fixed-points.html#seats) ask for a decision before the
+* The seats ask for a decision before the
   moves are chosen. Use permutations with the rightmost first. Pick a seat,
   ask for just the first hint, then try the unrestricted group. The optional
   two-state switch takes the swap into a reading of actions as arrows.
-* [The count](../study/fixed-points.html#count) takes a left action and the
+* The count takes a left action and the
   finite order definition of a p-group. Choose the reminder or skip it.
   The coset detour pairs destinations with cosets. Use the two forms of
   orbit–stabiliser, the orbit equation, unique prime factorisation and
@@ -18,7 +20,7 @@ M088.q01 · [#250](https://github.com/emanuelelongoni/arche/issues/250) ·
   elements and the definition of the centre. Compare its known singleton
   with the two seats. Stop when you can identify the prime in the divisor
   argument and explain exactly when zero is excluded.
-* [The challenge](../study/fixed-points.html#sylow) keeps all parts together.
+* The challenge keeps all parts together.
   A direct entrant can open the permitted facts, visit the normaliser
   problem, then resume at the same note. Use maximality by inclusion,
   the subgroup conjugation action and the named normaliser lemma. Return to
@@ -86,7 +88,6 @@ both open proposals, the #168 review and all held work separate.
 
 ## Replay
 
-Follow the [browser instructions](../study/README.md#reproduce-the-checks).
 Use the project's existing Lean, Mathlib and TauCeti pins. Run Lake serially.
 
 ```sh
@@ -94,7 +95,6 @@ python3 tools/validate.py
 python3 tools/validate_atoms.py --report
 python3 tools/gen_anchor_check.py --check
 python3 -m pytest -q tests/test_fixed_points.py
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/fixed-points.test.cjs
 (cd lean && export LEAN_NUM_THREADS=2 && lake exe cache get && lake build && lake env lean ../tests/fixed_points.lean)
 ```
 

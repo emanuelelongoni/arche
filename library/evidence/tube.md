@@ -1,7 +1,9 @@
 # How far can you turn the dial?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M068 · #231](https://github.com/emanuelelongoni/arche/issues/231) ·
-[Start with the question](../study/tube.html) ·
+Start with the question ·
 [Blueprint](../clusters/top-tube.json) ·
 [Lean](../../lean/Arche/Lessons/Tube.lean) ·
 [Import test](../../tests/tube.lean)
@@ -14,28 +16,28 @@ The last is a conditional step in the filter proof.
 
 ## Read and return
 
-- [Two heaters](../study/tube.html#rail). Start with strict inequalities.
+- Two heaters. Start with strict inequalities.
   Try the union of the dial ranges at both ends. Try again with the
   intersection. Give the open-cover argument with just one rectangle
   at a time in the coverage check. Empty K still requires z ∈ W.
-- [Where could the cover miss?](../study/tube.html#miss) Start with
+- Where could the cover miss? Start with
   complements. The empty selection forces even the empty family to
   meet K to pass the hypothesis. Try the test on the first columns
   and keep the labels. Compare what is preserved when the proof changes.
-- [Exercise 2.17](../study/tube.html#shadow). Make your own attempt
+- Exercise 2.17. Make your own attempt
   before the second hint supplies the tube result. The ordinary real
   line works in both slots for the requested failure. Return via the
   swapped complement to a setting safe at every height with no room to
   move. A reader who found another space can compare both requirements
   without discarding the example.
-- [Assemble a tuple](../study/tube.html#tuple). Start with a filter
+- Assemble a tuple. Start with a filter
   already in hand. Individual limits are hypotheses. Try labelling
   the settings before deciding how many coordinates one particular
   neighbourhood will test. Return to the rail and underline the place
   where the simultaneous selection can be avoided.
 
 Select the short introduction to skip the reminder about opens. In the
-optional [sensor detour](../study/family.html#transpose), open “Take a log
+optional sensor detour, open “Take a log
 to a family”. The open is now the preimage of acceptable readings. The
 setting and the compact set are the same inputs to the tube statement.
 Close that tab to resume the original question. No function-space
@@ -105,7 +107,6 @@ provability in ZF.
 
 ## Reproduce
 
-Use the [study setup](../study/README.md) and run from the project root.
 The source command optionally accepts a local copy with `--copy "$PDF"`.
 
 ```sh
@@ -113,7 +114,6 @@ python3 tools/source.py B.x2.17
 python3 tools/source.py top.tube.widen.proof
 python3 tools/work.py coverage --edition B --passage B.p047-050 --unit B.p047-050
 python3 tools/work.py coverage --edition B --passage B.p051-054 --unit B.x2.17
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/tube.test.cjs tests/family.test.cjs
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report

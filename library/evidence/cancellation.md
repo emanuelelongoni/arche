@@ -1,14 +1,16 @@
 # What can we cross out?
 
-[Try the file](../study/cancellation.html) · [Try Set](../study/cancellation.html#sets)
-· [Try one round trip](../study/cancellation.html#split)
+The HTML reading described in this note has been retired. It remains in git history.
+
+Try the file · Try Set
+· Try one round trip
 · [Cluster](../clusters/cat-cancel.json) · [Source map](../sources/S.p084-087.cancel.json)
 · [Lean](../../lean/Arche/Lessons/Category/Cancellation.lean) · [Import](../../tests/cancellation.lean)
 
 ## Reading the tests
 
 Start cold with the filing rule, skip the composition reminder, or enter
-from the [integer slips](../study/round-trips.html#prediction). A file is
+from the integer slips. A file is
 represented by its status alone. We do not model changing its contents.
 The clerks use arbitrary parallel arrows of the stated category. Restricting
 their choices to actual moves is decisive.
@@ -18,7 +20,7 @@ supplies composition, the identity laws, function equality and the meaning
 of an isomorphism. The filing exercise asks for the two tests before naming
 them. The Set task repeats them in full. At the endpoint task, reuse just
 the [terminal definition](../atoms/cat-products/cat.products.empty.yaml).
-The [identity triangles](../study/opposite.html#dual) in M015 give a
+The identity triangles in M015 give a
 separate test of existence and uniqueness. Their objects are arrows in
 slice and coslice categories. Those proofs are optional. A reverse arrow
 in the original category would be a different demand from taking a star
@@ -99,12 +101,10 @@ as done. No new issue, claim or completion is implied.
 
 ## Replay
 
-Open the HTML directly or use the [preview setup](../study/README.md).
 The source resolver accepts an optional `--copy "$PDF"` for an exact private
 edition. No private source is needed for the public reading or tests.
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/cancellation.test.cjs tests/round-trips.test.cjs tests/opposite.test.cjs
 python3 tools/source.py cat.cancel.balance.witness
 python3 tools/source.py S.p084-087.cancel
 python3 tools/work.py coverage --edition S --unit S.p084-087

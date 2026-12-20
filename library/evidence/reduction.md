@@ -1,8 +1,10 @@
 # Which factors survive reduction?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M052 · [#215](https://github.com/emanuelelongoni/arche/issues/215) ·
-[Three originals](../study/reduction.html#three) ·
-[Choose a prime](../study/reduction.html#repair) ·
+Three originals ·
+Choose a prime ·
 [Draft blueprint](../clusters/ring-reduction.json)
 
 The reader may start at either task. The first asks for a general
@@ -23,7 +25,7 @@ irreducible integer polynomial has a good prime.
 Use ordinary polynomial and residue arithmetic, divisibility and
 positive gcds. In the first task, skip the definitions if the constant
 unit test and degree addition are familiar. Otherwise try the
-[line in two rings](../study/content.html#line) and come back to
+line in two rings and come back to
 ask whether the factor you can undo has changed. Only the integer
 unit convention is needed here.
 
@@ -158,8 +160,7 @@ boundary and record the backlink.
 
 ## Reproduce
 
-Use the [local preview dependencies](../study/README.md#reproduce-the-checks)
-and pinned Lake environment. Run from the repository root. Add
+Run from the repository root. Add
 `--copy "$PDF"` to either source command to check a local copy.
 
 ```sh
@@ -171,7 +172,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests/test_reduction.py tests/test_content.py tests/test_swap_classes.py
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/reduction.test.cjs tests/content.test.cjs tests/swap-classes.test.cjs
 cd lean
 export LEAN_NUM_THREADS=2
 lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda

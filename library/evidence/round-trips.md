@@ -1,6 +1,8 @@
 # Two ways to start a round trip
 
-M013 · [Study the question](../study/round-trips.html) · [Cluster](../clusters/cat-arrows.json) · [Lean source](../../lean/Arche/Lessons/Category/RoundTrips.lean) · [Import checks](../../tests/round_trips.lean)
+The HTML reading described in this note has been retired. It remains in git history.
+
+M013 · Study the question · [Cluster](../clusters/cat-arrows.json) · [Lean source](../../lean/Arche/Lessons/Category/RoundTrips.lean) · [Import checks](../../tests/round_trips.lean)
 
 ## What changes as you go
 
@@ -25,7 +27,7 @@ the first difference in a new rule, so it is related practice. Neither
 interaction earns credit. Entry readiness is unassessed. The page uses
 the existing reader's native disclosures. With scripts enabled the closed
 answers stay outside browser Find. Without them Find can open disclosures.
-Notes live only in the open page. The detour to [M063](../study/topology.html#open-sets)
+Notes live only in the open page. The detour to M063
 opens the inverse image reminder in a new tab. Close it and use *Resume my
 test on the spaces* to focus the same attempt.
 
@@ -110,10 +112,9 @@ An inverse element and an inverse function are different things there.
 
 ## Replay
 
-Use the [preview setup](../study/README.md) for Playwright. From the root run
+From the root run
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/round-trips.test.cjs
 python3 tools/source.py S.p017-020.families
 python3 tools/source.py S.p033-036.inverse
 python3 tools/source.py cat.arrows.reversible.proof

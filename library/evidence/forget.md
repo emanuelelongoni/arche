@@ -1,7 +1,9 @@
 # Can you swap the labels?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M024 · #187](https://github.com/emanuelelongoni/arche/issues/187)
-· [Study](../study/forget.html)
+· Study
 · [Cluster](../clusters/cat-forget.json)
 · [Draft atoms](../atoms/cat-forget/)
 · [Lean](../../lean/Arche/Lessons/Category/Forget.lean)
@@ -11,25 +13,25 @@ Opening key `M024/S.p270-273/forget/groups`. This guide contains answers.
 
 ## Four entrances
 
-1. [Try the switch](../study/forget.html). Assume group notation or use
+1. Try the switch. Assume group notation or use
    the two-entry multiplication rule supplied. First read the same table
    twice. Then take the two inputs to be idle instructions. Keep the
    endpoints fixed for the uniqueness test. A known action permits skipping
    the controller explanation. Only the optional loop note requires the
    action-as-functor convention.
-2. [Take a return ticket](../study/forget.html#inverse). Start with an
+2. Take a return ticket. Start with an
    arbitrary group homomorphism. The first hint invokes the unique
    preimage, the second the product law for the outward map. The two
    equations in Set already suffice for the reflection argument. This
    task can be done without seeing a failed lift.
-3. [Trace the marks](../study/forget.html#marks). The diagram includes
+3. Trace the marks. The diagram includes
    three identities, two successive resets and one direct reset. Each
    diagram has its paths in text. The first hint uses just a singleton
    probe. The second offers the identity equation, proved by cancellation
    in the solution. Postcomposition explains why carrying the starting
    light is functorial. The four comma hom-sets refer to these two objects
    only. The size convention enters after the calculation.
-4. [Translate clocks](../study/forget.html#clock). Read a function on
+4. Translate clocks. Read a function on
    arbitrary groups and then specialise to a lamp started one tick ahead.
    The first hint links an optional route for products. The second chooses
    an input in the **target**. The update functions need no algebraic
@@ -132,11 +134,9 @@ before assignment.
 
 ## Reproduce
 
-Use the [study setup](../study/README.md) with Playwright and Chromium.
 No PDF or server is needed to read the lesson.
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/forget.test.cjs
 python3 tools/source.py cat.forget.full.witness
 python3 tools/source.py S.p282-285.repair
 python3 tools/work.py coverage --edition S --passage S.p270-273 --unit S.p270-273

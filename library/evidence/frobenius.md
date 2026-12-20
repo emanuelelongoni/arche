@@ -1,6 +1,8 @@
 # Can you take a cube root of Frobenius?
 
-[Start with a prediction](../study/frobenius.html) · [Practice](../study/frobenius.html#pair) · [Cluster](../clusters/frobenius.json) · [Lean source](../../lean/Arche/Lessons/Frobenius.lean) · [Public import](../../tests/frobenius.lean)
+The HTML reading described in this note has been retired. It remains in git history.
+
+Start with a prediction · Practice · [Cluster](../clusters/frobenius.json) · [Lean source](../../lean/Arche/Lessons/Frobenius.lean) · [Public import](../../tests/frobenius.lean)
 
 This is the opening investigation for [M075, #258](https://github.com/emanuelelongoni/arche/issues/258).
 The question and the route are original to Archē. They use any finite
@@ -13,19 +15,19 @@ The prime 2 governs the degrees, independently of the characteristic of F.
 
 Start with field extensions, automorphisms and congruences. The first
 hint asks for the period at degree four. The second supplies the finite
-theorem and asks whether the cubic test is available. The [field detour](../study/finite-towers.html#attempt)
+theorem and asks whether the cubic test is available. The field detour
 covers actual subfields, the generator obstruction and the correction.
 Readers already comfortable with divisibility can skip the longer
 introduction. Both entries specify the tests and the notation.
 
-Use [every pile size](../study/residues.html#all) to change from
+Use every pile size to change from
 integers to compatible classes. The coordinate at degree one carries
 no choice. For the topology section assume neighbourhoods, the subspace
 and product topologies and the discrete topology. The last part quotes
 extension of embeddings into an algebraically closed field and the
 surjectivity of self-embeddings over an algebraic base extension.
 The factorial comparison uses cocones of functions, available from
-[the change of stages](../study/cofinal-stages.html). None of these
+the change of stages. None of these
 detours presumes a previous visit. Close the other tab to return.
 The two text areas hold separate, ungraded attempts on the open page.
 With scripts disabled the native disclosures work, but browser Find may
@@ -86,8 +88,8 @@ the M055 subrings `families reduceAll` and `families (reducePower 2)`.
 | M075.q08/cyclotomic/restrict | Set the base and finite cyclotomic levels, then determine the compatible restrictions and their image. |
 
 For [M093, #265](https://github.com/emanuelelongoni/arche/issues/265),
-enter through [the family comparison](../study/frobenius.html#comparison)
-or [the neighbourhood question](../study/frobenius.html#topology).
+enter through the family comparison
+or the neighbourhood question.
 Use `Tower.krull`, `Tower.fixedField`, `witness` and `factorialTest`.
 Keep the earlier prediction intact. Return to the missing cubic through
 the question of what information the restricted maps lose. The
@@ -98,9 +100,6 @@ equality nor a general closure theorem.
 
 ## Replay
 
-From the repository root with the [preview dependencies](../study/README.md)
-and the pinned Lake environment, run
-
 ```sh
 python3 tools/source.py F.p208-211.frobenius
 python3 tools/source.py fld.frobenius.finite
@@ -109,7 +108,6 @@ python3 tools/validate_atoms.py --report
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 -m pytest -q tests
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/frobenius.test.cjs
 cd lean
 export LEAN_NUM_THREADS=2
 lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda

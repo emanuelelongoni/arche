@@ -1,11 +1,13 @@
 # When can a label carry a bound?
 
-M095 · [Study](../study/order-return.html) · [Cluster](../clusters/order-transport.json) · [Lean](../../lean/Arche/Lessons/OrderTransport.lean) · [Import checks](../../tests/order_return.lean)
+The HTML reading described in this note has been retired. It remains in git history.
+
+M095 · Study · [Cluster](../clusters/order-transport.json) · [Lean](../../lean/Arche/Lessons/OrderTransport.lean) · [Import checks](../../tests/order_return.lean)
 
 ## A reading in both directions
 
 Try the bags, then seek the least of all rivals. In a quotient, look for a
-rival upstairs by taking a preimage. Start instead at [the field lattice](../study/order-return.html?practice=F.x5.13#fixing)
+rival upstairs by taking a preimage. Start instead at the field lattice
 and ask which of the two orderings to reverse. A direct entry assumes the
 finite Galois correspondence. Exercise 5.13 needs only ordered sets. The
 pair question needs no earlier experience of a quotient or field.
@@ -75,8 +77,6 @@ finite tower solution (#210) or cofinality proof (#238) is replaced.
 
 ## Reproduction and limits
 
-From the repository root with the [preview dependencies](../study/README.md) installed, run
-
 ```sh
 python3 tools/source.py x.order.transport.pair
 python3 tools/source.py F.x5.13
@@ -85,7 +85,6 @@ python3 tools/validate_atoms.py --report
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 -m pytest -q tests
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/*.test.cjs
 mkdir -p build/dot_sage
 DOT_SAGE="$PWD/build/dot_sage" timeout 60 sage -python library/evidence/replays/order.transport.sage.py
 (cd lean && lake build Arche && lake env lean ../tests/order_return.lean)

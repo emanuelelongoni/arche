@@ -1,7 +1,9 @@
 # The pen, the wall and the fold
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M061 · #224](https://github.com/emanuelelongoni/arche/issues/224) ·
-[Reading](../study/sine-curve.html) · [Chapter map](../sources/B.p039-042.trace.json) ·
+Reading · [Chapter map](../sources/B.p039-042.trace.json) ·
 [Exercise](../sources/B.x2.1.json) · [Cluster](../clusters/top-trace.json) ·
 [Certificate](../../lean/Arche/Lessons/SineCurve.lean) · [Import checks](../../tests/sine_curve.lean)
 
@@ -14,21 +16,21 @@ original tasks. Keep the two versions of the curve distinct.
 
 ## How to enter
 
-* [Colours](../study/sine-curve.html#colour) gives the whole numbered challenge.
+* Colours gives the whole numbered challenge.
   Choose either start. The short one hides the introduction to inverse images.
   The two hints shift from spotting a failed test to recovering its open sets.
   Test a domain with no points before trusting a definition of “constant”.
-* [Journey](../study/sine-curve.html#journey) supplies the discrete test, the
+* Journey supplies the discrete test, the
   interval fact, path endpoints and the subspace convention again. Try
   choosing the source of each composite before naming the maps.
-* [Wall](../study/sine-curve.html#wall) states the equations and gives the
+* Wall states the equations and gives the
   permitted analysis facts in a separate panel. An independent reader
   can stop after identifying the closure. The later hints select a time and
   narrow the interval, without requiring the earlier answer to stay open.
   The crossing repeats the exact-height construction. Try a time schedule
   that returns to the wall infinitely often. The last zero argument needs
   no count or ordering of the earlier visits.
-* [Fold](../study/sine-curve.html#fold) gives the map, the allowed facts and
+* Fold gives the map, the allowed facts and
   both directions of the task. Restricting to a connected output does not
   produce a connected fibre. Return to step 3 of the crossing. At positive
   horizontal coordinates the graph equation fixes the height. The fold
@@ -120,7 +122,6 @@ and the last zero is supplied by a separate compact-time theorem.
 
 ## Replay
 
-Follow the Playwright setup in the [preview guide](../study/README.md).
 The source reports need no private files. On an available copy add
 `--copy "$PDF"` locally to resolve the positions.
 
@@ -131,7 +132,6 @@ python3 tools/source.py top.trace.obstruction.proof
 python3 tools/work.py coverage --edition B --passage B.p039-042 --unit B.p039-042
 python3 tools/work.py coverage --edition B --passage B.p043-046 --unit B.p043-046
 python3 tools/work.py coverage --edition B --passage B.p051-054 --unit B.x2.1
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/sine-curve.test.cjs tests/sierpinski.test.cjs tests/two-maps.test.cjs tests/separation.test.cjs
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
@@ -163,9 +163,7 @@ have independent types in the test. Automated checks leave proof
 correspondence, independent mathematical and reading review on the
 resulting revision and owner acceptance open.
 
-The [browser tests](../../tests/sine-curve.test.cjs) cover direct entries,
-keyboard operation, narrow layout, later disclosure, offline notes and
-the neighbouring reading. The [catalogue tests](../../tests/test_sine_curve.py)
+The [catalogue tests](../../tests/test_sine_curve.py)
 check the consumers of compactness, the subspace and closed singleton
 requirements, and the optional status of the lamp return.
 

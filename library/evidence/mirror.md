@@ -1,8 +1,10 @@
 # Can a mirror undo a step?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M049 · [#212](https://github.com/emanuelelongoni/arche/issues/212)
 under [#170](https://github.com/emanuelelongoni/arche/issues/170).
-Try [the line](../study/mirror.html) or [the clock](../study/mirror.html#clock)
+Try the line or the clock
 before reading this guide. Opening key
 `M049/A.p092-095/extension/word-classes`. The [cluster](../clusters/mirror.json)
 has [twelve draft records](../atoms/mirror/).
@@ -19,7 +21,7 @@ reader has a reason to compare them.
   test. The reminder supplies the word-class convention. A reader who
   already knows it can skip the reminder. In both paths step 1 binds
   all three arrows. The group structure on word classes is quoted.
-* Leave a guess in the box. In [M019](../study/forks.html#maps)
+* Leave a guess in the box. In M019
   ask why a printer can use the name on a folder. Bring back only
   [independence of representative](../atoms/cat-forks/cat.forks.descent.proof.yaml).
   The word proof checks this on an elementary edit and then checks
@@ -39,8 +41,8 @@ reader has a reason to compare them.
   Follow the proof link for the word and quotient arguments, then
   return to the same settings. Compare (1, 1) and (2, 2). The names
   can coincide in the target even when the map descends. Return to
-  the line to locate the effect of order. An optional [next
-  question](../study/word-counts.html#lists) changes the relators.
+  the line to locate the effect of order. An optional next
+  question changes the relators.
   The board has fresh names for its test words. Keep attempts in
   the open tab or on paper. This page neither grades nor stores a
   durable history. With scripts disabled Find may open native details.
@@ -122,7 +124,7 @@ retains the comparison of presentations with coequalisers in groups.
 
 ## Reproduce the checks
 
-Use the [study setup](../study/README.md#reproduce-the-checks). From
+From
 the checkout root, with the project’s pinned dependencies, run
 
 ```sh
@@ -133,7 +135,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/mirror.test.cjs
 (cd lean && export LEAN_NUM_THREADS=2 && lake exe cache get && lake build && lake env lean ../tests/mirror.lean && lake env lean ../tests/two_point_action.lean)
 python3 tools/work.py coverage --edition A --passage A.p092-095
 python3 tools/work.py coverage --edition A --passage A.p096-099
@@ -157,8 +158,7 @@ drafts, two exact proof targets, twelve prerequisite lists and five
 reasoned links. The 64 pending citation targets are unrelated. Both
 original problems have solutions. The new map leaves the one M086 proof
 import on PDF 96–99 and all nine on PDF 120–123 under their existing
-owners. All six [offline browser journeys](../../tests/mirror.test.cjs)
-passed in Chromium with Playwright 1.65.2 at 320 pixels. The line and
+owners. The line and
 worked solution were also inspected at 360 pixels. These are writer
 checks. Independent mathematical and teaching readings of the actual
 revision and owner acceptance remain open.

@@ -1,7 +1,9 @@
 # How many swaps did we print?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M051 · [#214](https://github.com/emanuelelongoni/arche/issues/214) ·
-[Try the slips](../study/swap-classes.html) · [Draft catalogue](../atoms/swap-classes) ·
+Try the slips · [Draft catalogue](../atoms/swap-classes) ·
 [Cluster](../clusters/swap-classes.json) · **Answers below**
 
 ## Read and return
@@ -9,20 +11,20 @@ M051 · [#214](https://github.com/emanuelelongoni/arche/issues/214) ·
 1. A printer labels every slip by a permutation g. Start with a single
    instruction t. Read the key, group the labels on paper or in the box,
    then open the table. Which number did you have to watch?
-2. Enter [the count](../study/swap-classes.html#count) with only the group
+2. Enter the count with only the group
    laws, left cosets and Lagrange. Recover the first pile locally. Choose
    the direct calculation if you know the left coset test and that a
    centraliser is a subgroup. For the other argument use a left action
    and the coset form of orbit–stabiliser. Visit the optional lamp problem,
    close its tab and resume at the same note, or skip that visit. The
    comparison asks what the theorem saved. Both maps actually agree.
-3. At [the pin](../study/swap-classes.html#pin), ask who can give the
+3. At the pin, ask who can give the
    instruction and who can be moved. Try the
-   [seat game](../study/fixed-points.html#seats) as a contrast. There
+   seat game as a contrast. There
    the subgroup protects 3 and acts on seats. Here it protects 1 and
    acts on permutations. Restricting the labels keeps the point t
    available even when t cannot be a label.
-4. In [Example 1.10](../study/swap-classes.html#equation), start with the
+4. In Example 1.10, start with the
    given target or derive it first. Take the partition and class-size rule
    as supplied facts. Return to the first pile. It maps to one element of
    one class. The entire swap print run gives a single term in the sum.
@@ -94,8 +96,7 @@ Cosets are left cosets. Their space needs no quotient group structure.
 
 ## Replay and limits
 
-Use the [browser setup](../study/README.md#reproduce-the-checks) and
-the project’s existing pinned dependencies. For a fresh build fetch
+For a fresh build fetch
 the cache first. Run the Lake steps serially.
 
 ```sh
@@ -103,7 +104,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests/test_swap_classes.py
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/swap-classes.test.cjs
 python3 tools/source.py x.grp.slips.equation
 python3 tools/work.py coverage --edition A --passage A.p210-213 --unit A.p210-213
 python3 tools/work.py coverage --edition A --passage A.p214-217 --unit A.p214-217

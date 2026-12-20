@@ -1,11 +1,13 @@
 # How many fields fit inside?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M047 · #274](https://github.com/emanuelelongoni/arche/issues/274)
 under [#210](https://github.com/emanuelelongoni/arche/issues/210) and
 [#170](https://github.com/emanuelelongoni/arche/issues/170).
 
-Start with [the two fields](../study/subfields.html#roman) or
-[the prescribed field](../study/subfields.html#base). Each question
+Start with the two fields or
+the prescribed field. Each question
 has its own writing space, two hints and a worked comparison. Use Tab and
 Enter to follow the inclusion detour and return to your notes. External
 readings and evidence open separately. Keep the original tab open.
@@ -44,7 +46,7 @@ is assumed in the count.
 | [Both counts](../atoms/finite-fields/x.fld.finite.count.solution.yaml) | `both` instantiates `allOrders` with 2¹⁰ and 3⁶. Kernel computation checks each exact divisor set, the image by exponentiation and its cardinality. `listOrders` proves that order is a bijection on the actual subfields and transfers each count. |
 | [Counting embeddings](../atoms/finite-fields/fld.finite.count-maps.witness.yaml) | `duplicate` obtains the subfield of order four and computes its degree two. It uses the order assertion of [Theorem 11.13](../atoms/frobenius/fld.frobenius.finite.yaml) via `FiniteField.orderOf_frobeniusAlgEquivOfAlgebraic`. The two homomorphisms are inclusion and inclusion after squaring. Equality would give period one. Surjectivity of the automorphism makes both ranges the original S. This extra result enters only the warning about maps. |
 | [Change of base](../atoms/finite-fields/x.fld.finite.over-four.solution.yaml) | `changeBase` starts with **any** B in E of the indicated size. `allOrders` counts all six subfields of GF(4096). The second use of `listOrders` filters by 2 dividing d. Its domain is the actual set of subfields containing B. The last conjunct supplies [the size counterexample](../atoms/finite-fields/fld.finite.threshold.witness.yaml) by taking degree three. |
-| [Return to the tower](../study/finite-towers.html) | The question about doubling degrees reuses [the missing cubic](../atoms/finite-fields/fld.finite.eight.yaml), `Arche.FiniteTowers.missingCubic` and `eight`. A generator must occur in a single stage. A comparison with one finite upper field would not suffice to test a union. |
+| Return to the tower | The question about doubling degrees reuses [the missing cubic](../atoms/finite-fields/fld.finite.eight.yaml), `Arche.FiniteTowers.missingCubic` and `eight`. A generator must occur in a single stage. A comparison with one finite upper field would not suffice to test a union. |
 
 The coverage report binds the four proof records to the import test.
 Its hash check covers the statement, proof, certificate, test and pins.
@@ -64,7 +66,6 @@ fixed sets for exponents 1 to n in one model per size. It also checked the
 two equal images and the fields containing B. Exhaustiveness and the
 arbitrary-field assertions use the Lean proof.
 
-Use the [study preview setup](../study/README.md) and [pins](two-point-action.md).
 From the repository root run
 
 ```sh
@@ -75,8 +76,6 @@ python3 tools/validate_atoms.py --report
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 -m pytest -q tests/test_subfields.py tests/test_coverage.py tests/test_source.py
-export NODE_PATH="$PWD/build/study/node_modules"
-ARCHE_EVIDENCE_READING=subfields node --test tests/subfields.test.cjs tests/finite-towers.test.cjs tests/evidence-notes.test.cjs
 mkdir -p build/dot_sage && DOT_SAGE="$PWD/build/dot_sage" timeout 60 sage -python library/evidence/replays/fld.finite.subfields.sage.py
 cd lean
 export LEAN_NUM_THREADS=2

@@ -1,8 +1,10 @@
 # Which needle moved?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [Issue 243](https://github.com/emanuelelongoni/arche/issues/243) ·
 [Commission 170](https://github.com/emanuelelongoni/arche/issues/170) ·
-[Study](../study/dial.html) · [Cluster](../clusters/top-gear.json) ·
+Study · [Cluster](../clusters/top-gear.json) ·
 [Drafts](../atoms/top-gear/) · [Certificate](../../lean/Arche/Lessons/Gear.lean) ·
 [Import test](../../tests/dial.lean)
 
@@ -12,18 +14,18 @@ the reconstruction below once, with cross-references from q02 and q03.
 
 ## Try it
 
-* [The film](../study/dial.html#lap) shows the whole visible motion. Predict
+* The film shows the whole visible motion. Predict
   the two hidden readings. Keep your guess while choosing the action
   reminder or its short version. The first hint freezes one frame. The second
   proposes a label and asks about speed. Open the solution to compare the
   same film with and without a specified start.
-* [The repair](../study/dial.html#repair) gives away the motion in the first
+* The repair gives away the motion in the first
   task. It can be entered directly. The signed log and the orientation are
   given there. Ask whether marking a tooth and choosing a direction do
   the same job. The hints separate undoing a command from changing the
   length of a strip. An answer that draws the strip backwards can be
   checked against the projection at **every** real position.
-* [Loops](../study/loops.html) and [marked actions](../study/pointed-action.html#maps)
+* Loops and marked actions
   are optional visits. Close the new tab and use the resume link. Use
   Space on the route choice and Enter on hints, solutions and evidence.
   Notes stay in the open document until reload. There is no grading,
@@ -111,8 +113,7 @@ Mathlib `6ebcce37335bcb6bca64596e5d57bb3035648030`, under `Mathlib/Topology/`.
 
 ## Reproduction and limits
 
-Use the [browser setup](../study/README.md#reproduce-the-checks)
-and the [pinned Lake environment](two-point-action.md). Run the build
+Run the build
 and proof jobs one at a time.
 
 ```sh
@@ -120,8 +121,6 @@ python3 tools/validate.py
 python3 tools/validate_atoms.py --report
 python3 tools/gen_anchor_check.py --check
 python3 -m pytest -q tests/test_dial.py
-export NODE_PATH="$PWD/build/study/node_modules"
-ARCHE_EVIDENCE_READING=dial node --test --test-concurrency=1 tests/dial.test.cjs tests/evidence-notes.test.cjs
 (cd lean && export LEAN_NUM_THREADS=2 && lake exe cache get && lake build && lake env lean ../tests/dial.lean && lake env lean ../tests/two_point_action.lean)
 ```
 

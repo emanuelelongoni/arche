@@ -1,11 +1,13 @@
 # Who left the product alone?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M044/F.p116-119/fixing/eight · #207 under #170 · Roman IV 2.0.0 · drafts
 
-[Start at the product](../study/fixing.html#diamond) ·
-[Try the order question](../study/fixing.html#order) ·
-[Exercise 5.3](../study/fixing.html#one) ·
-[Change the base](../study/fixing.html#base)
+Start at the product ·
+Try the order question ·
+Exercise 5.3 ·
+Change the base
 
 ## Which information survives?
 
@@ -70,7 +72,7 @@ task to Roman’s progression. Page pairs below count PDF then print.
   the indicated directed finite-field tower. The paired constant
   maps here defeat an abstract inference even when the comparison
   holds. The witness is not a field counterexample.
-* The [bound detour](../study/order-return.html?practice=F.x5.13#fixing)
+* The bound detour
   uses M095’s [binary result](../atoms/order-transport/x.order.transport.fields.solution.yaml).
   Return to the unfinished drawing by closing the new tab. M095’s
   non-surjective comparison example concerns reflection and missing
@@ -87,10 +89,10 @@ task to Roman’s progression. Page pairs below count PDF then print.
 * The base task restates the labels and both elements. The first
   hint asks for one generator, the second offers power reduction
   and finite Galois recovery. Cancellation uses i ≠ 0.
-  M043’s [embedding test](../study/root-choices.html#maps) explains
+  M043’s embedding test explains
   how to constrain one image. Its normality and splitting definitions
   clarify the hypothesis of recovery. No cubic or inseparable example
-  is needed here. M047’s [finite stages](../study/finite-towers.html)
+  is needed here. M047’s finite stages
   use fixed points of Frobenius powers in a specified closure of a
   finite field. Neither such a stage nor its degree is being used
   for the rational extension.
@@ -176,9 +178,6 @@ cyclotomic input. No blanket passage or exercise completion follows.
 
 ## Reproduce
 
-From the repository root with [the offline test dependencies](../study/README.md)
-installed, use the public files alone.
-
 ```sh
 python3 tools/source.py F.p116-119.fixing
 python3 tools/source.py F.x5.3.answer
@@ -189,7 +188,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests/test_fixing.py tests/test_coverage.py tests/test_root_choices.py tests/test_tower_basis.py tests/test_order_return.py tests/test_source.py tests/test_atom_sources.py
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/fixing.test.cjs tests/order-return.test.cjs tests/root-choices.test.cjs
 mkdir -p build
 python3 tools/validate_atoms.py --lean-checks > build/fixing-imports.lean
 cd lean

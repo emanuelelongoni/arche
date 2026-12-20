@@ -14,7 +14,7 @@ Roman IV, *Field and Galois Theory* 2.0.0, exercise 11.19 and its answer share p
 3. [Try Archē’s proposal](../atoms/finite-fields/x.fld.finite.directed-union.repair.yaml) from #170 and M047. Does every positive degree divide some entry? Test the proposal on your chosen element.
 4. [Return to the intact task](../atoms/finite-fields/x.fld.finite.directed-union.yaml). Which condition did the author give you, and which one did you introduce?
 
-The four original questions retain their IDs. The [study route](../study/finite-towers.html) keeps the answer behind a disclosure. It joins [11.18](F.x11.18.json) to 11.19 and checks the next use in [11.20](F.x11.20.json). Find Archē’s own argument under `independent-solution` in each map. The [evidence guide](../evidence/finite-towers.md) records its scope and open review, separately from the printed answer.
+The four original questions retain their IDs. The exercises run from [11.18](F.x11.18.json) to 11.19, with the next use in [11.20](F.x11.20.json). Find Archē’s own argument under `independent-solution` in each map. The [evidence guide](../evidence/finite-towers.md) records its scope and open review, separately from the printed answer.
 
 </details>
 
@@ -37,11 +37,6 @@ These are public reports. To resolve a private copy locally, set `PDF` to your f
 
 ## Follow a proposed test
 
-Start with [the key chart](../study/polarity.html#keys) or
-[the real cube root](../study/cube-routes.html#missing). Try the question
-before opening the answer. Follow the proposal link in the answer to
-return to the exact test, with your notes still in the open tab.
-
 <details>
 <summary>Trace the claims in the catalogue · includes answers</summary>
 
@@ -63,7 +58,7 @@ retain their separate curation queue.
 
 ## When the answer has a different number
 
-Try [Roman III 1.6](../study/unique-left-identity.html) first. Then compare
+For Roman III 1.6, compare
 `python3 tools/source.py R.x1.6` and `python3 tools/source.py R.x1.6.answer`.
 Both resolve through the [same exercise map](R.x1.6.json). The supplied answer
 retains its own label. When labels differ, the catalogue requires an explicit
@@ -130,5 +125,4 @@ every occurrence. An import may keep its own matched occurrence ID or
 introduce a fresh local name. IDs of other occurrences and live atoms
 remain reserved across editions. Read both tasks and their
 restrictions before deciding to share a part. The validator checks the
-mapping. The [order reading](../study/order-return.html) uses the problem
-IDs to compare saved encounters, and the exercise starts to keep them apart.
+mapping.

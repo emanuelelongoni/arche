@@ -1,6 +1,8 @@
 # Which words does a counter forget?
 
-M086 · #248 · [Try the two lists](../study/word-counts.html) before reading
+The HTML reading described in this note has been retired. It remains in git history.
+
+M086 · #248 · Try the two lists before reading
 this guide. The [cluster](../clusters/word-counts.json) and its
 [31 draft atoms](../atoms/word-counts/) belong to the return through free
 and abelian groups in #170. The original task and both worked solutions
@@ -14,18 +16,18 @@ are part of the public, offline reading.
   of descent takes group maps, freeness, normal kernels and the quotient
   property as background. A reader who already knows descent can skip it.
   The list, the order of composition and the notation F, N, G, π remain visible.
-* At [the additive question](../study/word-counts.html#counts), the first
+* At the additive question, the first
   hint asks for separate tallies. The second offers directions in ℤ². Use
   signed integer combinations, congruences, and factorisation through a
   surjection when its kernel is killed. For the final comparison quote
   the usual universal property of the derived quotient. No choice of basis
   for an arbitrary module, rank theorem or general Smith algorithm is needed.
 * Leave a proposed change of coordinates in the box. Visit the optional
-  [mixer](../study/coordinates.html) from M029 and close its tab. Recover
+  mixer from M029 and close its tab. Recover
   each coefficient uniquely, as in `lin.coords.test`. Here only integer
   inverses work. No rational division is imported. The reader can enter
   without having mixed any signals.
-* On the [six-hour clock](../study/word-counts.html#clock), the first
+* On the six-hour clock, the first
   hint reduces the job to r. The second suggests comparing a full and
   half turn, then offers the two directions for reading a new word.
   A direct arrival can recover the lists and return to the same attempt.
@@ -112,8 +114,7 @@ No changes to those revisions, their owners, the two pending ledgers,
 
 ## Reproduce and continue
 
-Use the [browser setup](../study/README.md#reproduce-the-checks) and
-the project’s pinned dependencies. From the repository root run
+From the repository root run
 
 ```sh
 python3 tools/source.py grp.tally.evaluate
@@ -122,7 +123,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/word-counts.test.cjs
 (cd lean && export LEAN_NUM_THREADS=2 && lake exe cache get && lake build && lake env lean ../tests/word_counts.lean && lake env lean ../tests/two_point_action.lean)
 python3 tools/work.py coverage --edition A --passage A.p096-099
 python3 tools/work.py coverage --edition A --passage A.p120-123
@@ -165,8 +165,7 @@ frozen graph and anchor checks passed. Both passage reports again list
 all ten imports within their recorded scopes.
 
 Writer checks and review remain separate. The [public catalogue tests](../../tests/test_word_counts.py)
-trace the two printed passages and the independent exercise. The [browser checks](../../tests/word-counts.test.cjs)
-exercise the cold, familiar and clock entries. Finite swaps and clock
+trace the two printed passages and the independent exercise. Finite swaps and clock
 settings are proved in Lean. No separate Sage replay, exhaustive search
 or minimality claim. Independent mathematical and teaching readings of
 the actual revision and owner acceptance remain open. Every atom is draft.
@@ -178,7 +177,7 @@ the actual revision and owner acceptance remain open. Every atom is draft.
 * Next take `M086/M086.q02/relator-pair/coequaliser`. Start with the two
   maps out of a free group on relation labels, one sending the labels to
   the listed words and one to the identity. Test the coequaliser property
-  in groups, contrasting the [Set construction](../study/forks.html).
+  in groups, contrasting the Set construction.
   Treat the kernel and both universality directions explicitly.
 * M086.q01 retains the naturality and adjunction problem. M086.q04 and
   M086.q05 retain the PID comparison and divisibility versus injectivity.

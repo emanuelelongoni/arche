@@ -1,27 +1,28 @@
 # Which switches matter nearby?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M073 · #236](https://github.com/emanuelelongoni/arche/issues/236)
 opens [the inquiry about a subordinate partition of unity](../../commission/inquiries.csv#L62).
 The key is `M073/M073.q05/normalise/local-sum`.
-This guide contains answers. [Read offline](../study/weights.html) ·
-[Cluster](../clusters/top-weights.json) · [Drafts](../atoms/top-weights/) ·
+This guide contains answers. [Cluster](../clusters/top-weights.json) · [Drafts](../atoms/top-weights/) ·
 [Lean](../../lean/Arche/Lessons/Weights.lean) · [Import checks](../../tests/weights.lean)
 
 ## Four entries
 
-1. [The switchboard](../study/weights.html#lamps) asks whether reading
+1. The switchboard asks whether reading
    one lamp at a time justifies adding them. Try pulling back a range of
    values. The first hint suggests two pieces for one lamp. The second
    offers a particular range for the whole panel. Stop when you can
    distinguish what happens at ★ from what can happen near ★.
-2. [One list](../study/weights.html#weights) can be read directly.
+2. One list can be read directly.
    The first hint suggests a finite list for all nearby inputs and the
    second suggests rescaling. Check the signed sum before imposing a sign.
-3. [Two instruments](../study/weights.html#line) asks what the boundary
+3. Two instruments asks what the boundary
    of a territory costs. The first hint suggests closed containers and
    the second gives away the scaling operation. Try to fit the left
    score into the smaller territory before opening the solution.
-4. [The cover](../study/weights.html#cores) works backwards from
+4. The cover works backwards from
    territories without functions. The first hint suggests shrinking.
    The second specifies the two closed sets. Check which index set
    survives and name the extra results needed with just paracompactness
@@ -38,7 +39,7 @@ answers with scripting disabled.
 ## Sources and boundaries
 
 The original source for each draft is the inclusive line range in
-[the reading](../study/weights.html). The four tasks and solutions are
+the reading. The four tasks and solutions are
 at lines 46–95, 96–164, 165–228 and 229–297. The optional group
 return is at lines 299–305. These are Archē investigations under
 [#170](https://github.com/emanuelelongoni/arche/issues/170), with no
@@ -64,13 +65,13 @@ partition construction.
   positive lower bound there. The proof
   imports the actual dyadic construction. No singleton axiom is added.
 * [M072](infinity.md) already constructs the one-point extension of
-  discrete ℕ. In its [lamp exercise](../study/infinity.html#lamps)
+  discrete ℕ. In its lamp exercise
   take the numbered settings as old points and ★ as ∞. Use only
   [the rule for opens](../atoms/top-infinity/top.infinity.discrete.proof.yaml).
   M072 identifies that model with the panel in [M070](windows.md).
   The hub plays no role in the present example. Here lamps are
   real-valued functions on the space of settings.
-* In [the group detour](../study/orbit-counting.html) look only at the
+* In the group detour look only at the
   finite index set G in the [question](../atoms/actions/grp.actions.orbit-counting.yaml).
   Return to the neighbourhood in the sum proof and ask when one list
   can be fixed. This is a question about indexing. No group theorem
@@ -129,7 +130,6 @@ assignments for overlap.
 
 ## Reproduce
 
-Use the [offline browser setup](../study/README.md#reproduce-the-checks).
 Run from the root, with the pinned Lake environment and dependencies
 available. No private copy of B is needed.
 
@@ -140,9 +140,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests/test_weights.py tests/test_infinity.py tests/test_dyadic.py tests/test_separation.py
-export NODE_PATH="$PWD/build/study/node_modules"
-node --test tests/weights.test.cjs
-ARCHE_EVIDENCE_READING=weights node --test tests/evidence-notes.test.cjs
 mkdir -p build
 python3 tools/validate_atoms.py --lean-checks > build/weights-atoms.lean
 cd lean

@@ -1,6 +1,8 @@
 # What if the sensor moves?
 
-M064 · [Study](../study/family.html) · [Cluster](../clusters/top-family.json) · [Source map](../sources/B.p102-105.family.json) · [Lean](../../lean/Arche/Lessons/Family.lean) · [Import checks](../../tests/family.lean)
+The HTML reading described in this note has been retired. It remains in git history.
+
+M064 · Study · [Cluster](../clusters/top-family.json) · [Source map](../sources/B.p102-105.family.json) · [Lean](../../lean/Arche/Lessons/Family.lean) · [Import checks](../../tests/family.lean)
 
 The opening key is `M064/B.p102-105/evaluation/compact-neighbourhood`
 under [#227](https://github.com/emanuelelongoni/arche/issues/227).
@@ -12,7 +14,7 @@ can compare where the compact set came from.
 
 ## Three entrances
 
-* [Sensor](../study/family.html#diagonal). Read a function as a list
+* Sensor. Read a function as a list
   with one coordinate for each position. The
   [subspace test](../atoms/top-limits/top.limits.quoted-subspace.yaml)
   passes to the ambient product. The
@@ -31,7 +33,7 @@ can compare where the compact set came from.
   discontinuity of t ↦ fₜ(t) at zero. Discontinuity along another
   continuous path of pairs can refute continuity of the reader but
   leaves the requested diagonal test open.
-* [Rectangle](../study/family.html#rectangle). The task states the
+* Rectangle. The task states the
   subbasis and both hypotheses on X. Its reminder gives the open-set
   vocabulary. Hint 1 needs [inverse images](../atoms/top-limits/top.limits.continuity.yaml).
   Hint 2 supplies the [shrinking theorem](../atoms/top-family/top.family.shrink.yaml).
@@ -39,8 +41,8 @@ can compare where the compact set came from.
   In particular membership in a compact set need not make that set
   a neighbourhood. The singleton example stands alone. No sensor
   calculation or categorical result gates this argument.
-* [Log](../study/family.html#transpose). The optional detour through
-  [the point-first reading](../study/evaluation.html#point-first)
+* Log. The optional detour through
+  the point-first reading
   in M020 recovers the family as a set function. Its argument
   [exchanges two inputs](../atoms/cat-exponentials/x.cat.exponentials.log.solution.yaml).
   Our g uses the log order (x, z) and our a is the family called g
@@ -48,7 +50,7 @@ can compare where the compact set came from.
   [currying step](../atoms/top-family/top.family.split.proof.yaml).
   The former uses evaluation. Only the latter invokes the
   [Tube Lemma](../atoms/top-family/top.family.tube.yaml).
-  [Transfer](../study/family.html#return) gives the spaces afresh.
+  Transfer gives the spaces afresh.
   The first hint separates the given log from a possible family,
   the second supplies local compactness of the line and points to
   the input order for evaluation. The general negative test stands without the
@@ -93,8 +95,8 @@ real analysis are inherited results, with their teaching still open.
 
 For [#260](https://github.com/emanuelelongoni/arche/issues/260) use
 `M096/M096.q05/exponential-laws/ordinary-products`. Enter once from
-[the set reader](../study/evaluation.html#point-first) and once from
-[the rectangle](../study/family.html#rectangle). Ask which map needs the
+the set reader and once from
+the rectangle. Ask which map needs the
 compact neighbourhood before opening either direction of the log. Try
 the pointwise failure on the same line and return to the translation
 family. The [M020 solution](../atoms/cat-exponentials/x.cat.exponentials.log.solution.yaml)
@@ -157,11 +159,9 @@ assignments before claiming it.
 
 ## Reproduce
 
-Use the [study setup](../study/README.md) with the pinned Lake environment.
 All paths below start at the repository root.
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/family.test.cjs
 python3 tools/source.py B.p102-105.family
 python3 tools/source.py top.family.evaluate.proof
 python3 tools/work.py coverage --edition B --unit B.p102-105

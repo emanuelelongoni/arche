@@ -1,8 +1,10 @@
 # Can two counters disagree?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M078 · #240](https://github.com/emanuelelongoni/arche/issues/240)
 under [#170](https://github.com/emanuelelongoni/arche/issues/170).
-[Reading](../study/loops.html) · [Cluster](../clusters/top-loops.json) ·
+Reading · [Cluster](../clusters/top-loops.json) ·
 [36 drafts](../atoms/top-loops/) · [Source map](../sources/B.p138-141.loops.json) ·
 [Proofs](../../lean/Arche/Lessons/Loops.lean) · [Import](../../tests/loops.lean).
 
@@ -12,7 +14,7 @@ contains answers. The related cylinder calculation belongs also to
 
 ## What to try and why
 
-* [The station](../study/loops.html#wager) starts with two payouts.
+* The station starts with two payouts.
   The written attempt is the full problem. The first hint asks what
   remains next to the station. The second uses the continuous
   [cut coordinate](../atoms/top-loops/top.loops.chart.yaml) and
@@ -21,7 +23,7 @@ contains answers. The related cylinder calculation belongs also to
   and path order are fixed before the calculation. U keeps the first
   track and V the second. In the proof each symbol introduced by a
   previous hint is introduced again.
-* The [words detour](../study/mirror.html) asks which values a pair of
+* The words detour asks which values a pair of
   names can take. The new tab is optional. Resume the score in the
   original tab. The [binary mapping property](../atoms/free/grp.free.free-product.yaml)
   suffices, without a choice of reduced words. The opener assumes group
@@ -30,7 +32,7 @@ contains answers. The related cylinder calculation belongs also to
   quoted. Missing the theorem, one can still predict the payout and
   compute the two overlap maps. Stop there before identifying the
   fundamental group of the wedge.
-* [The bands](../study/loops.html#bands) supply all the groups, names
+* The bands supply all the groups, names
   and basepoints afresh through the problem and its gluing reminder.
   The lower painter knows only the height bound in the first hint.
   The second hint requires a product projection. The positive lap is an
@@ -38,7 +40,7 @@ contains answers. The related cylinder calculation belongs also to
   now matters. For a different correct proof, check the two inclusion
   maps and the two maps from the pieces to the proposed result. A bare
   isomorphism of three groups cannot settle their pushout.
-* [The two cuts](../study/loops.html#cuts) use the interval chart,
+* The two cuts use the interval chart,
   intermediate values and winding. The first hint asks where the sign
   could change. The second supplies the real segment. A path from one
   station to the other in the overlap would have to pass the missing
@@ -174,7 +176,6 @@ Open the HTML directly or use the existing Playwright installation
 with Chromium and the following commands at the repository root.
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/loops.test.cjs
 python3 tools/source.py top.loops.pointed
 python3 tools/source.py top.loops.connected.witness
 python3 tools/work.py coverage --edition B --passage B.p138-141

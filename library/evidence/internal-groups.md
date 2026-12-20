@@ -1,6 +1,8 @@
 # Who moved the brackets?
 
-[Try the envelopes](../study/internal-groups.html) first. This guide includes
+The HTML reading described in this note has been retired. It remains in git history.
+
+Try the envelopes first. This guide includes
 answers. M018 under [#181](https://github.com/emanuelelongoni/arche/issues/181)
 and [#170](https://github.com/emanuelelongoni/arche/issues/170), opening key
 `M018/S.p143-146/internal/diagrams`.
@@ -10,8 +12,8 @@ and [#170](https://github.com/emanuelelongoni/arche/issues/170), opening key
 Keep the order of the three entries fixed. Can moving a bracket change the
 answer? The learner first tests two arithmetic instructions, then separates
 the reversible change of brackets from the law that would make the two
-multiplication paths agree. The [unit challenge](../study/internal-groups.html#unit)
-asks how far terminality alone gets us. The [transfer](../study/internal-groups.html#top)
+multiplication paths agree. The unit challenge
+asks how far terminality alone gets us. The transfer
 asks which maps still qualify as arrows. Return to the same arithmetic
 obstruction after changing the category.
 
@@ -19,13 +21,10 @@ obstruction after changing the category.
   pairing and the three-operation group convention. The short reading keeps
   the notation. Both practices assume the diagrams. Read the first solution
   if they are new. No opening or completion of a prior route is inferred.
-* The [two readings test](../study/pair-codes.html#argument) from #180
+* The two readings test from #180
   is used twice on each round trip. It takes two projections of arrows
   from any common source. This step does not depend on testing arrows
-  at global points. For a different use of the singleton, run
-  `python3 tools/product_reading.py`, enter *Try one point* in #263,
-  write a prediction and follow *Try three entries*. Close the new tab
-  to return. The group homomorphism test with source ℤ stays in #246.
+  at global points. The group homomorphism test with source ℤ stays in #246.
 * Use [ordinary groups, formulation (b)](../atoms/foundations/grp.foundations.group.yaml).
   Multiplication, a unit and inversion are supplied. There is no choice
   of an inverse from a mere existence hypothesis in this argument.
@@ -100,11 +99,7 @@ checked against the supplied copy. The public route is self-contained.
 
 ## Reproduce
 
-From the repository root with the [preview dependencies](../study/README.md)
-and the pinned Lake environment, run
-
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/internal-groups.test.cjs tests/product-return.test.cjs tests/pair-codes.test.cjs tests/topology.test.cjs
 python3 tools/source.py S.p143-146.internal
 python3 tools/source.py cat.internal.set.proof
 python3 tools/work.py coverage --edition S --unit S.p143-146

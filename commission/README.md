@@ -25,12 +25,11 @@ Omit a source code to leave that edition visible as `missing-source`. No source 
 Run `python3 tools/work.py programme --summary` for the six editions,
 group returns, inquiries and named residuals. The [completion guide](programme.md)
 shows how to test the result after every opening ticket closes, resume a
-stopped build and withdraw a proof witness from a closed miniature inquiry.
+stopped build.
 
 ## Find where a printed proof needed repair
 
-After trying the [finite tower problem](../library/study/finite-towers.html),
-follow the [coverage report](coverage/README.md) from Roman IV to the
+Follow the [coverage report](coverage/README.md) from Roman IV to the
 splitting-field argument. It is drafted and awaits an independent reading. From the repository root run
 
 ```sh
@@ -39,13 +38,6 @@ python3 tools/work.py coverage --edition F --summary | python3 -m json.tool
 
 This report reads the catalogue and uses the same optional journal as
 `replay`. It never records an event or changes an atom.
-
-## Combine two lessons
-
-Try [Can the teams work apart?](../library/study/gluing.html) and run
-`python3 tools/work.py rehearse`. The [merge rehearsal](rehearsal.md)
-for M098 combines two reviewed lesson revisions in a temporary directory.
-It also shows how to reproduce a proposed identity conflict.
 
 ## Rehearse a handoff
 
@@ -84,7 +76,6 @@ Each line is one JSON object with a unique string `id`, `type`, `actor` and inte
 
 ## Resume a build or independent reading
 
-Start at [the finite tower problem](../library/study/finite-towers.html).
 In Roman IV, exercises 11.18–19 (PDF 214–215), locating one algebraic
 element, putting two elements in a common stage and proving that a union
 is a splitting field are distinct demands. Follow the [coverage report](coverage/README.md)

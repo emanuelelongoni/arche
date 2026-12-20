@@ -1,6 +1,8 @@
 # Can one meter carry the signal? · M036 · #199
 
-Try [the cable](../study/singular.html#meter) before reading on.
+The HTML reading described in this note has been retired. It remains in git history.
+
+Try the cable before reading on.
 This guide contains solutions.
 
 ## Reading the declarations
@@ -13,19 +15,19 @@ for the matching sign in the other room.
 
 ## Where to start
 
-* [The cable](../study/singular.html#meter) assumes ordinary real arithmetic.
+* The cable assumes ordinary real arithmetic.
   Set one control to one and the others to zero before asking for help.
   The first hint keeps the common arrow open and links to the M032 rail
   problem. Close that tab to finish the same attempt. The second offers
   an unnormalised arrow. **I know dot products** skips the reminder.
   Ask which length each factor of five paid for.
-* [Two sets of axes](../study/singular.html#bases) starts afresh with both
+* Two sets of axes starts afresh with both
   rows and the shape and order of all three matrices. Try changing just
   the two silent input axes. Read the solution to test an arbitrary
   proposal and then explain the difference between changing one leading
   sign and changing both. This repeats the cable's object. Seeing that
   calculation gives help with this exercise.
-* [Whole clicks](../study/singular.html#grid) uses the same rows with a
+* Whole clicks uses the same rows with a
   linked pair of controls. There is no assumption of a linear reading
   function in the failed test. Compare an unfamiliar repair by checking
   its values, integrality and length. Return to the original controls
@@ -73,7 +75,7 @@ concerns two input expansions. Here both rooms change basis. The
 and [finite product](../atoms/pivots/lin.pivot.product.yaml) apply.
 Use [M032's real pair](../atoms/rail/lin.rail.real.yaml), extended by
 one summand for triples. The real dot product is symmetric. The optional
-[rail detour](../study/rail.html#line) also treats complex inner products.
+rail detour also treats complex inner products.
 No complex adjoint or closest-point result enters this computation.
 M034's eigenbasis concerns endomorphisms. The two sets of axes here
 belong to different spaces.
@@ -143,13 +145,10 @@ successor before assigning either.
 
 ## Reproduce
 
-From the repository root with PyYAML, jsonschema, pytest and the
-[offline Playwright setup](../study/README.md#reproduce-the-checks),
-run the following. The source commands also accept `--copy "$PDF"`
+The source commands also accept `--copy "$PDF"`
 when the exact edition is available locally.
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/singular.test.cjs
 python3 tools/source.py L.p417-420.singular
 python3 tools/source.py lin.singular.tensor.proof
 python3 tools/source.py L.p429-432.grid

@@ -1,8 +1,10 @@
 # Can you recover the first move?
 
-[Exercise 7.23](../study/involution.html#question) ·
-[Plane](../study/involution.html#plane) ·
-[Return](../study/involution.html#return) ·
+The HTML reading described in this note has been retired. It remains in git history.
+
+Exercise 7.23 ·
+Plane ·
+Return ·
 [Source map](../sources/L.x7.23.json) ·
 [Blueprint](../clusters/involution.json) ·
 [Lean source](../../lean/Arche/Lessons/Involution.lean) ·
@@ -40,7 +42,7 @@ The second field gets a fresh choice too, so no change of scalar field
 for a chosen rational matrix is presumed.
 
 For the other direction, start with the
-[field visit](../study/swap-field.html#return), type a prediction,
+field visit, type a prediction,
 then open the general exercise. Close its tab and resume the stored
 prediction. From the plane solution the return leads to the same field
 test. That optional visit requires the four-element field calculation
@@ -50,11 +52,8 @@ different coordinates. Sharing a question about adding the identity
 implies no credit for an independent solution.
 
 The selected answer can be opened separately. At the end, return
-to the first attempt and mark the first step that uses the field.
-An unfamiliar solution needs a reader. There is no automated grading
-or claim of assessed prerequisites. Notes stay in the open page.
-The [browser checks](../../tests/involution.test.cjs) use local files,
-keyboard interaction and an offline context. When JavaScript is off
+to the first attempt and mark the first step that uses the field. An unfamiliar solution needs a reader. There is no automated grading
+or claim of assessed prerequisites. Notes stay in the open page. When JavaScript is off
 native disclosures still work, but browser Find may open closed ones.
 
 ## Proof map
@@ -79,9 +78,6 @@ justify using the half-sum as an inverse.
 
 ## Reproduce
 
-From the repository root with the [preview dependencies](../study/README.md)
-and pinned Lake environment run
-
 ```sh
 python3 tools/source.py L.x7.23.answer
 python3 tools/source.py lin.involution.unrestricted.witness
@@ -91,7 +87,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/involution.test.cjs tests/swap-field.test.cjs
 cd lean
 export LEAN_NUM_THREADS=2
 lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda

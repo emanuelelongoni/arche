@@ -1,6 +1,8 @@
 # How many folders?
 
-[Try the ledger](../study/forks.html) before reading this guide. It includes
+The HTML reading described in this note has been retired. It remains in git history.
+
+Try the ledger before reading this guide. It includes
 answers. M019 [#182](https://github.com/emanuelelongoni/arche/issues/182)
 under [#170](https://github.com/emanuelelongoni/arche/issues/170).
 Opening key `M019/S.p149-152/forks/closure`.
@@ -13,22 +15,22 @@ a limit on them by staging a possible photograph collection. A function
 that respects every row can be printed from the folders. The printer’s
 discount tests whether that property alone entitles it to replace them.
 
-* [Three photographs](../study/forks.html#list) need only matching letters.
+* Three photographs need only matching letters.
   Read the old entry first, even though sharing a folder treats the
   two ends alike. The first hint suggests following a name, the second
   asks for a possible cast. Different consistent casts are allowed.
   Distinguish a possible identification from one the rows require.
-* [Two constructions](../study/forks.html#maps) start afresh with
+* Two constructions start afresh with
   functions. The guided reading supplies relations, equivalence and
   [the class test](../atoms/cat-quotients/cat.quotients.class-test.proof.yaml).
   The short reading states that test. The first hint calls on equality
   of outputs, the second on the defining laws of an equivalence relation
   and a fork. Write the triangle even if the answer seems obvious.
-  Visit [Aluffi’s class test](../study/set-quotients.html#comparison)
+  Visit Aluffi’s class test
   and return by closing that tab. In Aluffi the single function on A
   supplies an equivalence relation. Here the two maps **into** Y supply
   pairs. Only after closure can we use the same test and factorisation.
-* [The print run](../study/forks.html#press) keeps the table available
+* The print run keeps the table available
   in text. The first hint uses row reading, the second uses composition.
   A printer that discards every distinction passes the cofork test.
   Recover the first order after repairing it to see why existence fails.
@@ -163,11 +165,7 @@ recorded as done.
 
 ## Replay
 
-From the repository root with the [preview setup](../study/README.md)
-and the pinned Lake environment run
-
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/forks.test.cjs tests/set-quotients.test.cjs tests/pair-codes.test.cjs
 python3 tools/source.py S.p149-152.kernel
 python3 tools/source.py cat.quotients.same
 python3 tools/source.py cat.forks.equaliser.proof

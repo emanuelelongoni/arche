@@ -1,6 +1,8 @@
 # A switch as an action and a functor
 
-M003 · [Open the draft study route](../study/two-point-action.html) in a browser from a checkout.
+The HTML reading described in this note has been retired. It remains in git history.
+
+M003 · Open the draft study route in a browser from a checkout.
 This original example takes the left-action convention from
 [grp.actions.action](../atoms/actions/grp.actions.action.yaml) and the permutation notation from
 [grp.actions.permutation-representation](../atoms/actions/grp.actions.permutation-representation.yaml).

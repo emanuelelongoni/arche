@@ -1,10 +1,12 @@
 # How much can a pair tell you?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M046/F.p180-183/independence/substitution · #209 · Roman IV, Chapters 9–10 · Draft
 
-[Open the question](../study/indets.html#pairs) in a browser. The
-[coefficient change](../study/indets.html#base) and the
-[sum and product problem](../study/indets.html#product)
+Open the question in a browser. The
+coefficient change and the
+sum and product problem
 each give their own data. Keep the tab open for scratch work. Revisit
 an answer using the link back to its text box. Other readings and evidence
 open separately. A reader can also take these questions on paper.
@@ -65,7 +67,7 @@ often say something else.
 Take field arithmetic as given. Use the field inclusions of
 `fld.tower.extension`, the one-slot polynomial language of
 `ring.content.polynomials`, and the fraction conventions in
-`ring.forced.arithmetic`. In the [ring detour](../study/forced-maps.html#fractions)
+`ring.forced.arithmetic`. In the ring detour
 read D as k[X,Y]. Return to the first pair and ask why the evaluation
 there can lose no polynomial. Take the domain instance for a polynomial
 ring over a field as given. No finite search is used.
@@ -154,12 +156,10 @@ source backlink exists.
 
 ## Reproduce
 
-Use the [study setup](../study/README.md) for Chromium and Playwright.
 The following public checks need no private files. To check a personal
 copy, add `--copy "$PDF"` to the first source lookup.
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/indets.test.cjs
 python3 tools/source.py F.p180-183.indets
 python3 tools/source.py fld.indets.quadratic
 python3 tools/work.py coverage --edition F --passage F.p180-183 --unit F.p180-183

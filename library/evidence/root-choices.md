@@ -1,11 +1,13 @@
 # Where can the cube root go?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M043/F.p065-068/simple/root-choices · #206 · Roman IV, 2.0.0 · drafts
 
-[Start with the three fields](../study/root-choices.html) ·
-[Start with σ](../study/root-choices.html#maps) ·
-[Try the square](../study/root-choices.html#square) ·
-[Compare counts](../study/root-choices.html#return)
+Start with the three fields ·
+Start with σ ·
+Try the square ·
+Compare counts
 
 ## What changes when the target changes?
 
@@ -37,7 +39,7 @@ coordinate convention. The short route assumes it. To constrain the
 image, use the generator equation and the laws of an embedding. The
 power basis enters when building the map. Division enters when extending
 the formula to a long expression. The optional
-[ring detour](../study/forced-maps.html#classes) rehearses the danger of
+ring detour rehearses the danger of
 different representatives. No ideal theorem gates this argument. Return
 to the proposed image with the original tab open.
 
@@ -57,17 +59,17 @@ answer leaves the neighbouring attempt intact.
 
 - M042 supplies `fld.tower.extension` and `fld.tower.degree-notation`.
   Its `fld.tower.simple` concerns complex numbers over ℚ. The unrestricted
-  power basis is a separate quote here. Compare [two quadratic subfields](../study/tower-basis.html#return).
+  power basis is a separate quote here. Compare two quadratic subfields.
 - M047 uses `fld.finite.quoted-root-count` in a fixed closure of a finite
   field. Here the base can be infinite. A count of embeddings gives no
-  identification of two prescribed subfields. Return to [11.19](../study/finite-towers.html).
-- M074's [swap](../study/swap-field.html#question) tests
+  identification of two prescribed subfields. Return to 11.19.
+- M074's swap tests
   `lin.swap.separable` over the finite base. For the square problem the
   base changes to a rational function field in the same characteristic.
   The swap itself and equivariant complements play no role in the count.
 - M075 uses `fld.frobenius.finite` on actual finite stages. An embedding
   into an arbitrary target has no such claim to be an automorphism.
-  [Restriction and powers](../study/frobenius.html#comparison) is a
+  Restriction and powers is a
   continuation. The cubic here concerns real numbers, not a cube root
   of an automorphism.
 
@@ -150,12 +152,9 @@ before opening work.
 
 ## Reproduce
 
-From the repository root, install the browser dependencies as in
-[the study setup](../study/README.md). Private book files are optional.
-Use the exact edition with `--copy` to resolve PDF locations locally.
+Private book files are optional. Use the exact edition with `--copy` to resolve PDF locations locally.
 
 ```sh
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/root-choices.test.cjs tests/forced-maps.test.cjs tests/swap-field.test.cjs
 python3 tools/source.py F.p065-068.choices
 python3 tools/source.py fld.choices.shortcut.witness
 python3 tools/work.py coverage --edition F --passage F.p065-068

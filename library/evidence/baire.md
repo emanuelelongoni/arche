@@ -1,8 +1,10 @@
 # One mark that lasts
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M069 · #232](https://github.com/emanuelelongoni/arche/issues/232)
 and the M062 exercise [B.x3.10](../sources/B.x3.10.json)
-share one problem. Try the [intact challenge](../study/baire.html#book)
+share one problem. Try the intact challenge
 before reading this guide. It contains solutions.
 
 ## Which argument belongs to whom?
@@ -43,17 +45,17 @@ the shared one-point argument, so an attempt after seeing either
 one is a transfer with that help. Notes are editable in the open
 tab only, with no grading, storage or certification of mastery.
 
-* M062, #225, owns [Exercise 3.5](../study/filter-net.html#challenge)
+* M062, #225, owns Exercise 3.5
   and its net and filter equivalence. A tail is relevant here, but
   no conversion between nets and filters is required. The optional
   two-point detour asks which sets contain a whole tail.
 * M066, #229, supplies `top.base.metric`, `top.base.dense`,
   `top.base.scale` and the checked positivity of the reciprocal.
-  The [fixed-centre problem](../study/countable-base.html#local)
+  The fixed-centre problem
   uses arbitrarily small radii too. In Baire we can change centre.
   No countable base or separability assumption is needed.
 * M067, #230, supplies `top.sep.closed-set` and
-  `top.sep.singletons`. Its [shrinking test](../study/separation.html#shrink)
+  `top.sep.singletons`. Its shrinking test
   also uses closure as the least closed superset, recorded in
   `top.family.compact`. Here we also require a quantitative bound on centre distances.
 * M068, #231, supplies the [choice principle](../atoms/top-tube/top.tube.choice.yaml).
@@ -61,10 +63,10 @@ tab only, with no grading, storage or certification of mastery.
   open, then recurse. Countable choice on an already fixed list of
   sets is not the stated justification. No minimal choice claim,
   compactness, tube lemma or product theorem is used.
-* For a reader arriving from [sets](../study/cancellation.html#sets),
+* For a reader arriving from sets,
   the live question is which feature of the list removes each
   possible rational. Only surjectivity is used. Return to the
-  [rational attempt](../study/baire.html#rational). No prior colour
+  rational attempt. No prior colour
   test or category-theoretic result is assumed.
 
 The four preceding local topic branches are ancestors of the checked
@@ -130,8 +132,6 @@ taking any key.
 
 ## Reproduce the checks
 
-From the repository root, with the [browser prerequisites](../study/README.md#reproduce-the-checks)
-installed, use the public source record and open the lesson directly.
 An optional local `--copy "$PDF"` checks the supplied edition against
 the recorded digest.
 
@@ -139,7 +139,6 @@ the recorded digest.
 python3 tools/source.py B.x3.10
 python3 tools/source.py x.top.baire.book
 python3 tools/work.py coverage --edition B --passage B.p071-074 --unit B.x3.10
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/baire.test.cjs
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report

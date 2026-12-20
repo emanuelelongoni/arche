@@ -10,8 +10,6 @@ import yaml
 from jsonschema import Draft202012Validator
 
 from source import sources
-from study_evidence import build_snapshot, check_routes
-from study_revision import check_revision_pages
 
 ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "library"
@@ -21,7 +19,7 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def check(emit_lean_checks=False, report=False, study=None):
+def check(emit_lean_checks=False, report=False):
     validator = Draft202012Validator(read_json(ROOT / "schema/atom.schema.json"))
     catalog = {}
     for path in sorted((LIB / "atoms").glob("*/*.yaml")):
@@ -114,7 +112,7 @@ def check(emit_lean_checks=False, report=False, study=None):
     # The inherited catalogue has its own curation queue. A new reading
     # must not turn even an inherited refuted claim into a prerequisite.
     readings = {k for k, a in catalog.items()
-                if k in mapped or a["source"]["path"].startswith(("library/study/", "library/evidence/"))}
+                if k in mapped or a["source"]["path"].startswith("library/evidence/")}
     refuted = {k: k for k, a in catalog.items() if a["kind"] == "refuted-claim"}
     try:
         for key in TopologicalSorter(prerequisites).static_order():
@@ -189,11 +187,7 @@ def check(emit_lean_checks=False, report=False, study=None):
         if recorded is None or Counter(recorded) != actual[cluster]:
             raise ValueError(f"{cluster}: cluster inventory {recorded} differs from actual {dict(actual[cluster])}")
 
-    revision_page = check_revision_pages(LIB, catalog, study)
-    routes = check_routes(LIB, catalog, None if revision_page else study)
     if report:
-        for slug, proofs in routes.items():
-            print(f"{slug}: {len(proofs)} proof maps matched to live drafts (structure only)")
         by_cluster = defaultdict(Counter)
         for atom in catalog.values():
             counts = by_cluster[atom["cluster"]]
@@ -216,20 +210,14 @@ def check(emit_lean_checks=False, report=False, study=None):
     else:
         print(f"{len(catalog)} atoms, {len(markers)} source markers, {len(missing)} unresolved citation targets, {len(cited_documents)} cited source documents, {len(cited_occurrences)} cited source occurrences")
 
-    if study in routes:
-        build_snapshot(ROOT, study, routes[study], catalog)
-    elif study:
-        print("Candidate proof maps matched (structure only). No Lean build requested.")
-
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--report", action="store_true", help="show atom and proof-target coverage by cluster")
     modes.add_argument("--lean-checks", action="store_true", help="emit Lean checks for curated atom declarations")
-    modes.add_argument("--study", help="inspect a named proof route or check a candidate HTML file")
     args = parser.parse_args()
     try:
-        check(args.lean_checks, args.report, args.study)
+        check(args.lean_checks, args.report)
     except ValueError as error:
         parser.error(str(error))

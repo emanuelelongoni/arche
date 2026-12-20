@@ -1,7 +1,9 @@
 # A line in two rings
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M040 · [#203](https://github.com/emanuelelongoni/arche/issues/203) ·
-[Try the line](../study/content.html#line) · [Try the product](../study/content.html#product) ·
+Try the line · Try the product ·
 [Draft catalogue](../clusters/ring-content.json)
 
 ## Reading plan
@@ -124,8 +126,7 @@ replay or independent verdict is claimed.
 
 ## Reproduce
 
-From the repository root with the [preview dependencies](../study/README.md)
-and pinned Lake environment. Add `--copy "$PDF"` to any source command
+Add `--copy "$PDF"` to any source command
 to check the edition locally.
 
 ```sh
@@ -138,7 +139,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests
-NODE_PATH="$PWD/build/study/node_modules" node --test --test-concurrency=1 tests/content.test.cjs tests/forced-maps.test.cjs
 cd lean
 export LEAN_NUM_THREADS=2
 lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda

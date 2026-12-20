@@ -1,8 +1,10 @@
 # Where can you walk?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M053 · [#216](https://github.com/emanuelelongoni/arche/issues/216)
 under [#170](https://github.com/emanuelelongoni/arche/issues/170) ·
-[Walk](../study/presentation.html#walk) · [Gear](../study/presentation.html#gear) ·
+Walk · Gear ·
 [Blueprint](../clusters/presentation.json) · [Drafts](../atoms/presentation/).
 
 ## Ways in
@@ -16,7 +18,7 @@ knows quotient groups can skip the longer explanation and keep the
 column convention, both directions of the colour test and the
 first isomorphism theorem.
 
-The [mixing desk](../study/coordinates.html#desks) practises recovering
+The mixing desk practises recovering
 inputs over a field. Close it to resume the walk. What if recovery
 requires a fraction? Try the pen problem directly. It needs rational
 arithmetic and dimension two for the full rational plane. The second
@@ -126,7 +128,6 @@ reclassified by this work.
 
 ## Reproduce
 
-Use the [browser setup](../study/README.md#reproduce-the-checks).
 The source command also accepts `--copy "$PDF"` for a local copy.
 
 ```sh
@@ -136,7 +137,6 @@ python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report
 python3 -m pytest -q tests/test_presentation.py
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/presentation.test.cjs
 cd lean
 export LEAN_NUM_THREADS=2
 lake build Arche TauCeti.CategoryTheory.ActionAsFunctor.Basic TauCeti.CategoryTheory.Yoneda

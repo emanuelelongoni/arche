@@ -1,7 +1,9 @@
 # Can both alarms ring?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 [M067 · #230](https://github.com/emanuelelongoni/arche/issues/230) ·
-[Try the alarms](../study/separation.html) ·
+Try the alarms ·
 [Blueprint](../clusters/top-separation.json) ·
 [Source map](../sources/B.p047-050.separation.json) ·
 [Lean](../../lean/Arche/Lessons/Separation.lean) ·
@@ -14,30 +16,30 @@ The original sensor return also supplies the open case quoted in M064.
 
 ## Five ways in
 
-1. [Two alarms](../study/separation.html#alarms). Start with sets and wiring
+1. Two alarms. Start with sets and wiring
    or skip the wiring. A proposed T₁ witness must work in the requested
    direction. A Hausdorff witness must also rule out a third reading that
    makes both alarms ring. Defeat a proposed implication by checking the
    premise on the whole example and exhibiting a failed conclusion.
-2. [A closed region](../study/separation.html#shrink). Start from opens,
+2. A closed region. Start from opens,
    closed complements and the least closed superset. Try a complement,
    then check it is open. If a reader brings a different rule, test both
    directions at the stated quantifiers. No T₁ convention is hidden in
    regularity or normality. In the last part only, the second hint permits
    using closed singletons without doing the alarm exercise.
-3. [A compact set](../study/separation.html#compact). Fix a reading,
+3. A compact set. Fix a reading,
    choose pairs by classical choice and use the finite subcover property.
    The first hint asks which column covers. The second keeps the partners.
    Check the empty family and deduce closedness. A direct citation of
    closedness leaves the two disjoint open sets to be constructed.
-4. [Two teams](../study/separation.html#zones). Keep the first team
+4. Two teams. Keep the first team
    entirely in each left open. The one-point result is provided in
    the first hint. Compactness of the space is used only upon changing
    the task from compact to closed regions. No inference from mere
    regularity to normality is taught.
-5. [A sensor](../study/separation.html#sensor). Start with one compact
+5. A sensor. Start with one compact
    neighbourhood, which may extend beyond the safe positions.
-   [Go to the safe rectangle](../study/family.html#rectangle) for the
+   Go to the safe rectangle for the
    reason to keep the closure compact. In that lesson the prescribed
    open is the inverse image of the acceptable readings. Keep the
    separation tab open, close the rectangle tab and finish the proof.
@@ -115,7 +117,6 @@ explicitly quoted background.
 
 ## Reproduce
 
-Use the [study setup](../study/README.md) from a clean checkout.
 The book is optional. For a private copy append `--copy "$PDF"` to
 the first source command.
 
@@ -123,7 +124,6 @@ the first source command.
 python3 tools/source.py B.p047-050.finite-cover
 python3 tools/source.py top.sep.sensor.proof
 python3 tools/work.py coverage --edition B --passage B.p047-050
-NODE_PATH="$PWD/build/study/node_modules" node --test tests/separation.test.cjs tests/family.test.cjs
 python3 tools/validate.py
 python3 tools/gen_anchor_check.py --check
 python3 tools/validate_atoms.py --report

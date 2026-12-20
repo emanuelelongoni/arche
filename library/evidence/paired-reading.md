@@ -1,5 +1,7 @@
 # What can I still discover on the return?
 
+The HTML reading described in this note has been retired. It remains in git history.
+
 M099 · [#269](https://github.com/emanuelelongoni/arche/issues/269) · **Spoilers for both lessons**
 
 The most consequential difference for exercise 11 was when I opened the
@@ -20,7 +22,7 @@ A second rendering checks navigation, never independent discovery.
 
 ## Repeat the reading
 
-Run `python3 tools/paired_reading.py --archive`. Open the printed local
+Open the printed local
 page. It checks both entire lessons against the [migration digests](../migration/revision.json)
 and extracts the selected lines without changing the files. Both Astra
 routes are rebuilt **from the checkout**. To reproduce a historical
@@ -170,16 +172,7 @@ Direct `#fields` now tells me how to draw the table before referring to
 it. To rebuild the old version separately, run the following in a fresh
 output directory inside the checkout.
 
-```sh
-mkdir -p build/study/m099-ef5db789
-git archive ef5db789 library/study tools/product_reading.py tools/orbit_reading.py | tar -xf - -C build/study/m099-ef5db789
-python3 build/study/m099-ef5db789/tools/orbit_reading.py
-```
-
-Open `build/study/m099-ef5db789/build/study/orbit-return.html` with
-each fragment in a fresh tab. The [browser checks](../../tests/paired-reading.test.cjs)
-also exercise matched prompts, distinct disclosures, the evidence for C
-and explicit failure without the archive. They do not measure learning.
+They do not measure learning.
 
 ## Second reading after both author repairs
 
@@ -195,7 +188,7 @@ before requesting the independent mathematical assessment below.
 subgroup on both sides, since the prompt requires choosing one. I
 withheld the kernel facts and power laws on direct entry. In the menu,
 at `#groups` and in the standalone
-[exercise](../study/one-probe.html#exercise-11), I could see what I
+exercise, I could see what I
 would need before committing to a proof. I could not find “kernel”
 in the assembled exercise before asking for help.
 
@@ -271,30 +264,16 @@ run the following from the repository root with both commits available.
 
 ```sh
 for rev in a1044ad4 0123b933; do
-  out="build/study/m099-$rev"
   mkdir -p "$out"
-  git archive "$rev" library/study tools/product_reading.py tools/orbit_reading.py | tar -xf - -C "$out"
-  python3 "$out/tools/product_reading.py"
-  python3 "$out/tools/orbit_reading.py"
 done
 ```
-
-Open each copy under `build/study/m099-<rev>/build/study/`. These
+These
 small copies omit the evidence files. Follow evidence links from a
 complete checkout of the corresponding revision. Compare the
 closed and opened reminders at `product-return.html#groups`, then the
 first question at `orbit-return.html#projection` and upon leaving the
-table. The [product](../../tests/product-return.test.cjs) and
-[orbit](../../tests/orbit-return.test.cjs) browser tests cover these
-regressions on the current checkout. The paired page also keeps the
+table. The paired page also keeps the
 prior encounter folded so the new question can be attempted first.
-
-With the [browser dependencies](../study/README.md) installed, repeat
-the paired checks with the historical passages explicitly selected.
-
-```sh
-ARCHE_M099_ARCHIVE=1 NODE_PATH="$PWD/build/study/node_modules" node --test tests/paired-reading.test.cjs
-```
 
 The ordinary browser suite uses the current drafts. Both modes also
 deny access to the archive in one isolated failure test. On the M099

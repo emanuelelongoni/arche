@@ -176,38 +176,6 @@ def test_census_names_a_lost_page_and_duplicate_heading_even_when_totals_agree(t
     assert not report["complete"]
 
 
-def test_miniature_can_close_then_reopen_without_changing_the_commission(tmp_path):
-    journal = REPO / "tests/fixtures/work/gluing-verdicts-simulation.jsonl"
-    options = ("--unit", "F.x11.19", "--assume-openings-closed", "--miniature")
-    result = programme(*options, str(journal))
-    mini = result["miniature"]
-    assert mini["simulation"] and mini["complete"] and mini["remaining"] == {}
-    assert mini["units"] == {"of": 1, "complete": 1, "unfinished": 0}
-    assert mini["reading"]["page"] == "library/study/gluing.html"
-    assert mini["reading"]["review"] == "unassessed"  # the real join
-    assert result["rows"]["F.x11.19"]["parts"]["closure"] == "disputed"
-    assert not result["complete"] and result["units"]["complete"] == 0
-
-    events = [json.loads(line) for line in journal.read_text().splitlines()]
-    damaged = tmp_path / "withheld.jsonl"
-
-    def rehearse(events):
-        damaged.write_text("".join(json.dumps(e) + "\n" for e in events))
-        report = programme(*options, str(damaged))
-        assert not report["miniature"]["complete"] and report["units"] == result["units"]
-        return report["miniature"]["remaining"]
-
-    pending = rehearse(events[:-1])
-    assert pending["join"]["role"] == "reviewer" and pending["join"]["next"]
-    proofs = next(e for e in events if e["id"] == "proof-review")
-    del proofs["checks"]["top.limits.pushout.factor.proof#unique"]
-    proofs["checks"]["prerequisites"] = "conditional"
-    remaining = rehearse(events)
-    assert remaining["top.limits.pushout.factor.proof#unique"]["state"] == "missing"
-    assert remaining["prerequisites"]["state"] == "conditional"
-    assert all(v["next"] and v["role"] for v in remaining.values())
-
-
 def test_summary_counts_evidence_and_offers_work_without_losing_owners_or_roles():
     report = programme("tests/fixtures/work/recovery-simulation.jsonl", "--sources", "F", "--summary")
     assert "rows" not in report
@@ -224,23 +192,6 @@ def test_summary_counts_evidence_and_offers_work_without_losing_owners_or_roles(
     assert report["obligations"]["evidence"]["scope-limited"] >= 1
     assert report["obligations"]["demands"]["disputed"] >= 1
     assert report["obligations"]["demands"]["missing"] >= 1
-
-
-def test_reviewer_overlap_and_a_relabelled_stale_build_block_the_comparison(tmp_path):
-    fixture = REPO / "tests/fixtures/work/gluing-verdicts-simulation.jsonl"
-    events = [json.loads(line) for line in fixture.read_text().splitlines()]
-    for event in events:
-        if event["actor"] == "Rae":
-            event["actor"] = " Quinn "
-        if "/proof/" in event["key"]:
-            event["revision"] = "simulated-earlier-revision"
-    journal = tmp_path / "conflict.jsonl"
-    journal.write_text("".join(json.dumps(e) + "\n" for e in events))
-    result = programme("--summary", "--miniature", str(journal))["miniature"]
-    assert not result["complete"]
-    assert result["remaining"]["join"]["state"] == "disputed"
-    assert result["remaining"]["join"]["role"] == "reviewer"
-    assert result["remaining"]["pinned-import"]["state"] == "stale"
 
 
 def test_p_cluster_names_are_returns_and_can_be_claimed_without_a_private_pdf(tmp_path):
@@ -262,20 +213,6 @@ def test_p_cluster_names_are_returns_and_can_be_claimed_without_a_private_pdf(tm
     assert counts == {"claimed": 3, "open": 1673, "missing-source": 2457}
 
 
-def test_wrong_targets_do_not_supply_a_review_of_the_gluing_steps(tmp_path):
-    fixture = REPO / "tests/fixtures/work/gluing-verdicts-simulation.jsonl"
-    events = [json.loads(line) for line in fixture.read_text().splitlines()]
-    for event in events:
-        if "/proof/" in event["key"] and "ids" in event:
-            event["ids"] = ["lin.maps.glue.proof"]
-    journal = tmp_path / "other.jsonl"
-    journal.write_text("".join(json.dumps(e) + "\n" for e in events))
-    result = programme("--summary", "--miniature", str(journal))["miniature"]
-    assert not result["complete"]
-    assert result["remaining"]["proof"]["state"] == "disputed"
-    assert "top.limits.pushout.factor.proof" in result["remaining"]["proof"]["next"]
-
-
 def test_excluded_survey_needs_a_reason_and_does_not_close_the_larger_inquiry(tmp_path):
     key = "M066/M066.q01/survey/investigation"
     claim = dict(type="claim", id="q", at=1, key=key, actor="Pat", role="writer", issue=229,
@@ -291,15 +228,3 @@ def test_excluded_survey_needs_a_reason_and_does_not_close_the_larger_inquiry(tm
     path.write_text(json.dumps(claim) + "\n" + json.dumps(finish))
     refused = run_tool("work.py", "programme", str(path))
     assert refused.returncode == 2 and "exclusion" in refused.stderr
-
-
-def test_newly_discovered_unresolved_obligation_blocks_an_otherwise_complete_inquiry(tmp_path):
-    fixture = REPO / "tests/fixtures/work/gluing-verdicts-simulation.jsonl"
-    events = [json.loads(line) for line in fixture.read_text().splitlines()]
-    events[-1]["checks"]["agreement-at-the-identified-points"] = "blocked"
-    journal = tmp_path / "additional-check.jsonl"
-    journal.write_text("".join(json.dumps(e) + "\n" for e in events))
-    mini = programme("--summary", "--miniature", str(journal))["miniature"]
-    assert mini["complete"] is False
-    remaining, = mini["remaining"].values()
-    assert remaining["state"] == "blocked" and "identified-points" in remaining["next"]

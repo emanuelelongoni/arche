@@ -292,7 +292,7 @@ def test_another_directed_family_is_original_practice_separate_from_its_solution
     assert question["unit"] == answer["unit"] == UNIT
     for name in (prompt, solution):
         row = question["occurrences"][name]
-        assert row["origin"] == "Archē M047, library/study/finite-towers.html"
+        assert row["origin"] == "Archē M047, library/evidence/finite-towers.md"
         assert "pdf" not in row
     assert question["occurrences"][prompt]["role"] == "original-practice"
     assert answer["occurrences"][solution]["role"] == "independent-solution"

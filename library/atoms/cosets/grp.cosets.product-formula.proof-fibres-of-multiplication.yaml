@@ -3,11 +3,17 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof A of part 2: count the pairs.**
+  **Proof of the finite count $|HK| = |H| \cdot |K| / |H \cap K|$ (part 2 of [[grp.cosets.product-formula]]), by sorting the pairs by their product.**
 
   *Idea.* Count the set $H \times K$ of pairs in two ways: there are $|H| \cdot |K|$ of them, and they fall into one pile for each element of $HK$, each pile with $|H \cap K|$ pairs.
 
-  Let $H$ and $K$ be finite, and let $\mu : H \times K \to HK$ be the map $\mu(h, k) = hk$. It is onto $HK$ by the definition of $HK$. For each $g \in HK$ the set $\mu^{-1}(g)$ of pairs with product $g$ is non-empty, and by the lemma [[grp.cosets.product-fibres]] it has exactly $|H \cap K|$ elements. These sets, one for each $g \in HK$, are disjoint and cover $H \times K$, since each pair has exactly one product. So
+  *Step 1. Multiplication maps the pairs onto $HK$.* Let $H$ and $K$ be finite, and let $\mu : H \times K \to HK$ be the map $\mu(h, k) = hk$. It is onto $HK$ by the definition of $HK$.
+
+  *Step 2. Every fibre has $|H \cap K|$ pairs.* For each $g \in HK$ the set $\mu^{-1}(g)$ of pairs with product $g$ is non-empty, and by the lemma [[grp.cosets.product-fibres]] it has exactly $|H \cap K|$ elements.
+
+  *Step 3. The fibres partition the pairs.* These sets, one for each $g \in HK$, are disjoint and cover $H \times K$, since each pair has exactly one product.
+
+  *Step 4. Add up and divide.* So
 
   $$|H| \cdot |K| = |H \times K| = \sum_{g \in HK} |\mu^{-1}(g)| = |HK| \cdot |H \cap K| ,$$
 
@@ -32,3 +38,19 @@ requires:
 - atom: grp.cosets.product-fibres
   capability: apply
   reason: Every value of multiplication has precisely |H ∩ K| preimages.
+steps:
+- id: s1
+  output: Multiplication maps H × K onto HK.
+- id: s2
+  output: Every fibre of multiplication has |H ∩ K| pairs.
+  after: [s1]
+- id: s3
+  output: The fibres partition H × K.
+  after: [s2]
+- id: s4
+  output: Adding up the fibres gives |H|·|K| = |HK|·|H ∩ K|; divide.
+  after: [s3]
+  technique: tech.count-by-fibres
+techniques:
+- atom: tech.count-two-ways
+  citation: The whole proof counts the set of pairs H × K in two ways.

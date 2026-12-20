@@ -1,0 +1,25 @@
+id: dev.grp.cosets.product-formula.ambiguity.check-06
+development: dev.grp.cosets.product-formula.ambiguity
+about:
+  atom: tech.fibres-are-cosets.eg-a-product-set-in-a4
+capability: recognise
+form: choice
+question: |-
+  Let $\mu(h, k) = hk$ and $\pi(h, k) = hk^{-1}$ on $H \times K$, and let $J(h, k) = (h, k^{-1})$, a bijection of $H \times K$ with $\mu = \pi \circ J$. Write $D = \lbrace (x, x) : x \in H \cap K \rbrace$. Apply $J$ to a typical member $(hx,\ x^{-1}k)$ of the fibre of $\mu$ through $(h, k)$. Which set is the image of that fibre under $J$?
+choice:
+  multiple: false
+  options:
+  - "the left coset $(h, k^{-1})\\,D$"
+  - "the right coset $D\\,(h, k^{-1})$"
+  - "the left coset $(h, k)\\,D$"
+  - "the subgroup $D$ itself"
+  answer: [0]
+explanation: |-
+  First, $\pi(J(h, k)) = \pi(h, k^{-1}) = h (k^{-1})^{-1} = hk = \mu(h, k)$. And
+  $$J(hx,\ x^{-1}k) = (hx,\ k^{-1}x) = (h, k^{-1}) \cdot (x, x) .$$
+  So $J$ carries the fibre of $\mu$ through $(h, k)$ onto the left coset of $D$ through $(h, k^{-1})$, and $D$ is the stabiliser of $e$ for the action $(h, k) \cdot g = hgk^{-1}$. The right coset $D(h, k^{-1})$ consists of the pairs $(xh, xk^{-1})$, which differ when $H$ is not abelian; $(h, k)D$ has $kx$ where $k^{-1}x$ is needed; and $D$ itself is the fibre over $e$ only.
+lean:
+  path: lean/Arche/Developments/ProductFormulaAmbiguity/Check06.lean
+  declaration: Arche.Developments.ProductFormulaAmbiguity.Check06.certificate
+  scope: PENDING
+  status: pending

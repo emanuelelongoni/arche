@@ -3,11 +3,15 @@ kind: solution
 cluster: cosets
 status: draft
 body: |-
-  **Answer.** (a) $|H \cap K| = 6$ and $HK = G$, of order $36$. (b) $|H \cap K| = 4$ and $HK = G$, of order $24$; in $S_4$, $H \cap A_4 = V_4$.
+  **Answer.**
 
-  (a) By [[grp.cosets.intersection-lower-bound]], $|H \cap K| \ge 12 \cdot 18 / 36 = 6$. The intersection is a subgroup of $H$ and of $K$, so by Lagrange's theorem its order divides $12$ and $18$, hence divides $6$. A divisor of $6$ that is at least $6$ is $6$. Then $|HK| = 12 \cdot 18 / 6 = 36$, so $HK = G$.
+  (a) $|H \cap K| = 6$ and $HK = G$, of order $36$.
 
-  (b) In the same way $|H \cap K| \ge 8 \cdot 12 / 24 = 4$ and $|H \cap K|$ divides the greatest common divisor of $8$ and $12$, which is $4$. So $|H \cap K| = 4$ and $|HK| = 8 \cdot 12 / 4 = 24$. In $S_4$, $H \cap A_4$ is a subgroup of $A_4$ of order $4$ consisting of even permutations in $H$; the only elements of $A_4$ of order $1$ or $2$ are $e$ and the three products of two disjoint transpositions, and a subgroup of order $4$ of $A_4$ has no element of order $3$, so it consists of these four elements: $V_4$.
+  (b) $|H \cap K| = 4$ and $HK = G$, of order $24$; in $S_4$, $H \cap A_4 = V_4$.
+
+  *Part (a). Bound the intersection from below, then by divisibility.* By [[grp.cosets.intersection-lower-bound]], $|H \cap K| \ge 12 \cdot 18 / 36 = 6$. The intersection is a subgroup of $H$ and of $K$, so by Lagrange's theorem its order divides $12$ and $18$, hence divides $6$. A divisor of $6$ that is at least $6$ is $6$. Then $|HK| = 12 \cdot 18 / 6 = 36$, so $HK = G$.
+
+  *Part (b). The same two bounds, then the elements of $A_4$.* In the same way $|H \cap K| \ge 8 \cdot 12 / 24 = 4$ and $|H \cap K|$ divides the greatest common divisor of $8$ and $12$, which is $4$. So $|H \cap K| = 4$ and $|HK| = 8 \cdot 12 / 4 = 24$. In $S_4$, $H \cap A_4$ is a subgroup of $A_4$ of order $4$ consisting of even permutations in $H$; the only elements of $A_4$ of order $1$ or $2$ are $e$ and the three products of two disjoint transpositions, and a subgroup of order $4$ of $A_4$ has no element of order $3$, so it consists of these four elements: $V_4$.
 
   Neither part needs to know whether such a group exists; both do, for instance the cyclic group of order $36$ and $S_4$ with a subgroup of order $8$.
 source:

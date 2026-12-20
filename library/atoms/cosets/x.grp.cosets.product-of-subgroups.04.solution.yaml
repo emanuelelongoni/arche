@@ -3,13 +3,17 @@ kind: solution
 cluster: cosets
 status: draft
 body: |-
-  **Answer.** (a) $H + K = 2\mathbb{Z}$; three cosets; $[4\mathbb{Z} : 12\mathbb{Z}] = 3$. (b) $H + K = 2\mathbb{Z}$; five cosets; $[4\mathbb{Z} : 20\mathbb{Z}] = 5$.
+  **Answer.**
 
-  (a) Every element of $4\mathbb{Z} + 6\mathbb{Z}$ is even, and $2 = 4 \cdot (-1) + 6 \cdot 1$, so every even number $2m = 4(-m) + 6m$ lies in it: $H + K = 2\mathbb{Z}$. The cosets of $6\mathbb{Z}$ in $2\mathbb{Z}$ are $6\mathbb{Z}$, $2 + 6\mathbb{Z}$ and $4 + 6\mathbb{Z}$: three. And $4\mathbb{Z} \cap 6\mathbb{Z} = 12\mathbb{Z}$, the multiples of the least common multiple, whose cosets in $4\mathbb{Z}$ are $12\mathbb{Z}$, $4 + 12\mathbb{Z}$, $8 + 12\mathbb{Z}$: three.
+  (a) $H + K = 2\mathbb{Z}$; three cosets; $[4\mathbb{Z} : 12\mathbb{Z}] = 3$.
 
-  (b) Again $2 = 4 \cdot 3 + 10 \cdot (-1)$, so $H + K = 2\mathbb{Z}$. The cosets of $10\mathbb{Z}$ in $2\mathbb{Z}$ are $2j + 10\mathbb{Z}$ for $j = 0, \dots, 4$: five. $4\mathbb{Z} \cap 10\mathbb{Z} = 20\mathbb{Z}$, with cosets $4j + 20\mathbb{Z}$ for $j = 0, \dots, 4$ in $4\mathbb{Z}$: five.
+  (b) $H + K = 2\mathbb{Z}$; five cosets; $[4\mathbb{Z} : 20\mathbb{Z}] = 5$.
 
-  The subgroups $H$ and $K$ are infinite, so part 2 of [[grp.cosets.product-formula]] does not apply, but part 1 does, and the two counts agree as it says.
+  *Part (a). Find the sum, then count each side.* Every element of $4\mathbb{Z} + 6\mathbb{Z}$ is even, and $2 = 4 \cdot (-1) + 6 \cdot 1$, so every even number $2m = 4(-m) + 6m$ lies in it: $H + K = 2\mathbb{Z}$. The cosets of $6\mathbb{Z}$ in $2\mathbb{Z}$ are $6\mathbb{Z}$, $2 + 6\mathbb{Z}$ and $4 + 6\mathbb{Z}$: three. And $4\mathbb{Z} \cap 6\mathbb{Z} = 12\mathbb{Z}$, the multiples of the least common multiple, whose cosets in $4\mathbb{Z}$ are $12\mathbb{Z}$, $4 + 12\mathbb{Z}$, $8 + 12\mathbb{Z}$: three.
+
+  *Part (b). The same with $10\mathbb{Z}$.* Again $2 = 4 \cdot 3 + 10 \cdot (-1)$, so $H + K = 2\mathbb{Z}$. The cosets of $10\mathbb{Z}$ in $2\mathbb{Z}$ are $2j + 10\mathbb{Z}$ for $j = 0, \dots, 4$: five. $4\mathbb{Z} \cap 10\mathbb{Z} = 20\mathbb{Z}$, with cosets $4j + 20\mathbb{Z}$ for $j = 0, \dots, 4$ in $4\mathbb{Z}$: five.
+
+  *What the counts show.* The subgroups $H$ and $K$ are infinite, so part 2 of [[grp.cosets.product-formula]] does not apply, but part 1 does, and the two counts agree as it says.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 468

@@ -3,19 +3,27 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof B of both parts: count the cosets of $K$ inside $HK$.**
+  **Proof of [[grp.cosets.product-formula]], both parts, by counting the cosets of $K$ inside $HK$.**
 
   *Idea.* $HK$ is made of whole left cosets $hK$, and two elements of $H$ name the same coset of $K$ exactly when they lie in the same coset of $H \cap K$.
 
-  *Part 1.* For $h \in H$ the coset $hK$ lies in $HK$, since each of its elements $hk$ does. Every element $hk$ of $HK$ lies in $hK$. So $HK$ is the union of the cosets $hK$ with $h \in H$, and a left coset of $K$ is contained in $HK$ exactly when it is one of these: if a coset $C$ of $K$ lies in $HK$, it contains some $hk$, and the left coset of $K$ containing $hk$ is $hK$ ([[grp.cosets.coset]]), so $C = hK$.
+  *Part 1.*
 
-  For $h, h' \in H$,
+  *Step 1. $HK$ is the union of the cosets $hK$.* For $h \in H$ the coset $hK$ lies in $HK$, since each of its elements $hk$ does. Every element $hk$ of $HK$ lies in $hK$. So $HK$ is the union of the cosets $hK$ with $h \in H$.
+
+  *Step 2. These are all the cosets of $K$ inside $HK$.* A left coset of $K$ is contained in $HK$ exactly when it is one of the cosets $hK$: if a coset $C$ of $K$ lies in $HK$, it contains some $hk$, and the left coset of $K$ containing $hk$ is $hK$ ([[grp.cosets.coset]]), so $C = hK$.
+
+  *Step 3. Two elements of $H$ name the same coset of $K$ exactly when they lie in the same coset of $H \cap K$.* For $h, h' \in H$,
 
   $$hK = h'K \iff h^{-1} h' \in K \iff h^{-1} h' \in H \cap K \iff h(H \cap K) = h'(H \cap K) .$$
 
-  The first and last steps are the criterion for equality of left cosets ([[grp.cosets.coset-equality]]), applied to $K$ in $G$ and to $H \cap K$ in $H$. The middle step holds because $h^{-1} h'$ lies in $H$ in any case. Read from right to left, the chain says that the rule $\varphi(h(H \cap K)) = hK$ does not depend on the element $h$ chosen to name the coset, so $\varphi$ is well defined; read from left to right, it says $\varphi$ is injective. It is onto the cosets of $K$ inside $HK$ by the first paragraph. So $\varphi$ is a bijection, and the number of left cosets of $K$ in $HK$ is the number of left cosets of $H \cap K$ in $H$, which is $[H : H \cap K]$ by definition ([[grp.cosets.index]]).
+  The first and last steps are the criterion for equality of left cosets ([[grp.cosets.coset-equality]]), applied to $K$ in $G$ and to $H \cap K$ in $H$. The middle step holds because $h^{-1} h'$ lies in $H$ in any case.
 
-  *Part 2.* Let $H$ and $K$ be finite. The $[H : H \cap K]$ cosets of $K$ in $HK$ are disjoint ([[grp.cosets.coset]]) and each has $|K|$ elements ([[grp.cosets.cosets-same-size]]). By Lagrange's theorem applied to the subgroup $H \cap K$ of the finite group $H$ ([[grp.cosets.lagrange]]), $[H : H \cap K] = |H| / |H \cap K|$. So $|HK| = |K| \cdot |H| / |H \cap K|$. $\blacksquare$
+  *Step 4. The rule $h(H \cap K) \mapsto hK$ is a bijection.* Read from right to left, the chain of step 3 says that the rule $\varphi(h(H \cap K)) = hK$ does not depend on the element $h$ chosen to name the coset, so $\varphi$ is well defined; read from left to right, it says $\varphi$ is injective. It is onto the cosets of $K$ inside $HK$ by steps 1 and 2. So $\varphi$ is a bijection, and the number of left cosets of $K$ in $HK$ is the number of left cosets of $H \cap K$ in $H$, which is $[H : H \cap K]$ by definition ([[grp.cosets.index]]).
+
+  *Part 2.*
+
+  *Step 5. Count the slabs and their sizes.* Let $H$ and $K$ be finite. The $[H : H \cap K]$ cosets of $K$ in $HK$ are disjoint ([[grp.cosets.coset]]) and each has $|K|$ elements ([[grp.cosets.cosets-same-size]]). By Lagrange's theorem applied to the subgroup $H \cap K$ of the finite group $H$ ([[grp.cosets.lagrange]]), $[H : H \cap K] = |H| / |H \cap K|$. So $|HK| = |K| \cdot |H| / |H \cap K|$. $\blacksquare$
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 188
@@ -60,3 +68,18 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Computes the finite index of the intersection in H.
+steps:
+- id: s1
+  output: HK is the union of the cosets hK with h in H.
+- id: s2
+  output: These are all the left cosets of K contained in HK.
+  after: [s1]
+- id: s3
+  output: hK = h'K exactly when h(H ∩ K) = h'(H ∩ K).
+  technique: tech.turn-coset-equality-into-membership
+- id: s4
+  output: "The rule h(H ∩ K) ↦ hK is a bijection, so HK holds [H : H ∩ K] cosets of K."
+  after: [s2, s3]
+- id: s5
+  output: "For finite H and K, |HK| = [H : H ∩ K]·|K| = |H|·|K| / |H ∩ K|."
+  after: [s4]

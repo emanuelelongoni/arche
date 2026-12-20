@@ -1,0 +1,29 @@
+id: dev.grp.cosets.product-formula.ambiguity.check-02
+development: dev.grp.cosets.product-formula.ambiguity
+about:
+  atom: grp.cosets.product-fibres.proof-solve-for-the-overlap
+  step: s1
+capability: reconstruct
+form: expression
+question: |-
+  Let $h, h' \in H$ and $k, k' \in K$ with $hk = h'k'$. Before reading on, write one element of $G$, in terms of $h, h', k, k'$, that you can show lies in both $H$ and $K$.
+expression:
+  grammar: >-
+    Letters h, k (optionally primed), products by juxtaposition or *, and inverses written
+    ^{-1}, ^-1 or ⁻¹.
+  accept:
+  - "h^{-1}h'"
+  - "h'^{-1}h"
+  - "kk'^{-1}"
+  - "k'k^{-1}"
+  keyboard: ["^{-1}", "'", "h", "k"]
+  placeholder: "e.g. h^{-1}h'"
+explanation: |-
+  Move the letters from $H$ to the left and the letters from $K$ to the right. Multiplying $hk = h'k'$ on the left by $h^{-1}$ and on the right by $k'^{-1}$ gives
+  $$k k'^{-1} = h^{-1} h' .$$
+  The right-hand side is built from elements of $H$, the left-hand side from elements of $K$. It is one element, so it lies in $H \cap K$. Its inverse $h'^{-1}h = k'k^{-1}$ serves equally well; any of these four ways of writing the two elements is accepted.
+lean:
+  path: lean/Arche/Developments/ProductFormulaAmbiguity/Check02.lean
+  declaration: Arche.Developments.ProductFormulaAmbiguity.Check02.certificate
+  scope: PENDING
+  status: pending

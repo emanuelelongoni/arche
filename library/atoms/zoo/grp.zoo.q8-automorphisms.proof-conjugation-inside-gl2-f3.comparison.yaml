@@ -2,16 +2,8 @@ id: grp.zoo.q8-automorphisms.proof-conjugation-inside-gl2-f3.comparison
 kind: comparison
 cluster: zoo
 status: draft
-body: '**Comparing the two proofs of the automorphism theorem.** Both take the upper bound $24$ from counting
-  where the generators can go, so on item 1 they share half an idea. They differ in how they produce automorphisms
-  and in how they recognise $S_4$. Proof A produces each of the $24$ automorphisms by checking the defining
-  relations for its pair of images; Proof B uses the presentation once, to recognise one copy of $Q_8$
-  inside $GL_2(\mathbb{F}_3)$, and then gets all the automorphisms at once from conjugation, because that
-  copy is normal. Proof A recognises $S_4$ through geometry (the cross product and the cube''s diagonals)
-  and shows why the answer is the rotation group of a cube: an automorphism must preserve the "right-hand
-  rule" $AB = C$. Proof B recognises $S_4$ as $PGL_2(\mathbb{F}_3)$ acting on four lines, and it generalises:
-  whenever a group sits as a normal subgroup with small centraliser in a larger group, conjugation gives
-  a lower bound on its automorphism group.'
+body: |-
+  **Comparing the two proofs of the automorphism theorem [[grp.zoo.q8-automorphisms]]: counting generating pairs ([[grp.zoo.q8-automorphisms.proof-count-ordered-generating-pairs]]) and conjugating inside $GL_2(\mathbb{F}_3)$ ([[grp.zoo.q8-automorphisms.proof-conjugation-inside-gl2-f3]]).** Both take the upper bound $24$ from counting where the generators can go, so on item 1 they share half an idea. They differ in how they produce automorphisms and in how they recognise $S_4$. The counting proof produces each of the $24$ automorphisms by checking the defining relations for its pair of images; the conjugation proof uses the presentation once, to recognise one copy of $Q_8$ inside $GL_2(\mathbb{F}_3)$, and then gets all the automorphisms at once from conjugation, because that copy is normal. The counting proof recognises $S_4$ through geometry (the cross product and the cube's diagonals) and shows why the answer is the rotation group of a cube: an automorphism must preserve the "right-hand rule" $AB = C$. The conjugation proof recognises $S_4$ as $PGL_2(\mathbb{F}_3)$ acting on four lines, and it generalises: whenever a group sits as a normal subgroup with small centraliser in a larger group, conjugation gives a lower bound on its automorphism group.
 source:
   path: lessons/groups/zoo/07-quaternion-group.md
   first: 347
@@ -19,4 +11,7 @@ source:
 source_proof_group:
 - grp.zoo.q8-automorphisms.proof-count-ordered-generating-pairs
 - grp.zoo.q8-automorphisms.proof-conjugation-inside-gl2-f3
-references: []
+references:
+- grp.zoo.q8-automorphisms
+- grp.zoo.q8-automorphisms.proof-conjugation-inside-gl2-f3
+- grp.zoo.q8-automorphisms.proof-count-ordered-generating-pairs

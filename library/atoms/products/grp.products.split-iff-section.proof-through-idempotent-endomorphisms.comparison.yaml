@@ -2,12 +2,12 @@ id: grp.products.split-iff-section.proof-through-idempotent-endomorphisms.compar
 kind: comparison
 cluster: products
 status: draft
-body: '**Comparing the two proofs.** Proof A works with the cosets directly and needs nothing beyond the
-  definition of a complement. Proof B does no work with cosets at all: it moves the question to idempotent
-  endomorphisms, where the previous lesson has already done the work. The two ideas are different: Proof
-  A inverts a bijection, Proof B factors an endomorphism through a quotient. Proof B shows something Proof
-  A hides, that sections, complements and idempotent endomorphisms with kernel $N$ are three descriptions
-  of one thing. Proof A is the one that generalises to sections that are not homomorphisms: every section,
+body: '**Comparing the two proofs.** The inversion proof ([[grp.products.split-iff-section.proof-invert-the-restricted-projection]]) works with the cosets directly and needs nothing beyond the
+  definition of a complement. The idempotent proof ([[grp.products.split-iff-section.proof-through-idempotent-endomorphisms]]) does no work with cosets at all: it moves the question to idempotent
+  endomorphisms, where the retraction criterion [[grp.products.semidirect-by-retraction]] has already done the work. The two ideas are different: the inversion
+  proof inverts a bijection, the idempotent proof factors an endomorphism through a quotient. The idempotent proof shows something the inversion
+  proof hides, that sections, complements and idempotent endomorphisms with kernel $N$ are three descriptions
+  of one thing. The inversion proof is the one that generalises to sections that are not homomorphisms: every section,
   homomorphic or not, has as its image a set meeting each coset once, which is where [[tech.choose-a-section-and-measure-its-failure]]
   starts.'
 source:
@@ -18,4 +18,7 @@ source_proof_group:
 - grp.products.split-iff-section.proof-invert-the-restricted-projection
 - grp.products.split-iff-section.proof-through-idempotent-endomorphisms
 references:
+- grp.products.semidirect-by-retraction
+- grp.products.split-iff-section.proof-invert-the-restricted-projection
+- grp.products.split-iff-section.proof-through-idempotent-endomorphisms
 - tech.choose-a-section-and-measure-its-failure

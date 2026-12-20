@@ -3,7 +3,7 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of the theorem on automorphisms of a coset space.**
+  **Proof of [[grp.actions.automorphisms-of-a-coset-space]].**
 
   *Idea.* An automorphism is an equivariant map $gH \mapsto gbH$; it is a bijection exactly when $bH$ has the same stabiliser as $H$, which means that $b$ normalises $H$. Multiplying on the right reverses products, so $n$ acts through $n^{-1}$.
 
@@ -18,7 +18,7 @@ body: |-
   By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $N_G(H)/H \cong \mathrm{Aut}_G(G/H)$. If $[N_G(H):H]$ is finite this is the number of automorphisms. Finally, $\beta_n(gH) = gnH$ is $\alpha_{n^{-1}}$, so it is an automorphism, but $\beta_n(\beta_m(gH)) = gmnH = \beta_{mn}(gH)$: the order of the product is reversed. $\blacksquare$
 
 
-  *Equivariant maps against automorphisms.* By part 3 of [[grp.actions.maps-between-coset-spaces]] with $K = H$, the equivariant maps $G/H \to G/H$ correspond to the cosets $bH$ fixed by $H$, that is to the $b$ with $b^{-1}Hb \le H$, by $gH \mapsto gbH$. The automorphisms are those with $b^{-1}Hb = H$, that is $b \in N_G(H)$. When $H$ is finite, or of finite index in $G$, the inclusion $b^{-1}Hb \le H$ already forces equality, because $b^{-1}Hb$ has the same order and the same index as $H$; then every equivariant map $G/H \to G/H$ is an automorphism, and the count $[N_G(H):H]$ is the number of cosets fixed by $H$, as in [[grp.actions.cosets-fixed-by-a-subgroup]]. In general the inclusion can be strict. Let $G$ be the group of maps $x \mapsto 2^k x + c$ of $\mathbb{Z}[1/2]$ to itself, with $k \in \mathbb{Z}$ and $c \in \mathbb{Z}[1/2]$; let $H$ be the translations $t_n(x) = x + n$ with $n \in \mathbb{Z}$, and $b(x) = x/2$. Then $b^{-1}t_n b = t_{2n}$, so $b^{-1}Hb$ is the group of translations by even integers, a proper subgroup of $H$. So the coset $bH$ is fixed by $H$ but $b \notin N_G(H)$, and the equivariant map $gH \mapsto gbH$ is not injective: it sends $t_{1/2}H \ne H$ and $H$ to the same coset, because $b^{-1}t_{1/2}b = t_1 \in H$. The proof above does not compare sizes: it gets $bHb^{-1} = H$ from the injectivity of $\alpha$, so it needs no finiteness.
+  *Equivariant maps against automorphisms.* By part 3 of [[grp.actions.maps-between-coset-spaces]] with $K = H$, the equivariant maps $G/H \to G/H$ correspond to the cosets $bH$ fixed by $H$, that is to the $b$ with $b^{-1}Hb \le H$, by $gH \mapsto gbH$. The automorphisms are those with $b^{-1}Hb = H$, that is $b \in N_G(H)$. When $H$ is finite, or of finite index in $G$, the inclusion $b^{-1}Hb \le H$ already forces equality, because $b^{-1}Hb$ has the same order and the same index as $H$; then every equivariant map $G/H \to G/H$ is an automorphism, and the count $[N_G(H):H]$ is the number of cosets fixed by $H$, as in [[grp.actions.cosets-fixed-by-a-subgroup]]. In general the inclusion can be strict. Let $G$ be the group of maps $x \mapsto 2^k x + c$ of $\mathbb{Z}[1/2]$ to itself, with $k \in \mathbb{Z}$ and $c \in \mathbb{Z}[1/2]$; let $H$ be the translations $t_n(x) = x + n$ with $n \in \mathbb{Z}$, and $b(x) = x/2$. Then $b^{-1}t_n b = t_{2n}$, so $b^{-1}Hb$ is the group of translations by even integers, a proper subgroup of $H$. So the coset $bH$ is fixed by $H$ but $b \notin N_G(H)$, and the equivariant map $gH \mapsto gbH$ is not injective: it sends $t_{1/2}H \ne H$ and $H$ to the same coset, because $b^{-1}t_{1/2}b = t_1 \in H$. This proof does not compare sizes: it gets $bHb^{-1} = H$ from the injectivity of $\alpha$, so it needs no finiteness.
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 398
@@ -42,6 +42,7 @@ cited_uses:
 proves: grp.actions.automorphisms-of-a-coset-space
 scope_review: reconciled
 references:
+- grp.actions.automorphisms-of-a-coset-space
 - grp.actions.coset-action
 - grp.actions.cosets-fixed-by-a-subgroup
 - grp.actions.maps-between-coset-spaces

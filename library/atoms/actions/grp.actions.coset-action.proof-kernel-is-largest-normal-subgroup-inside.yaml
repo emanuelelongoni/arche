@@ -3,11 +3,11 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof C of part 5: the kernel is the largest normal subgroup inside $H$.**
+  **Proof of [[grp.actions.kernel-of-left-coset-action]] (part 5 of [[grp.actions.coset-action]]): the kernel is the largest normal subgroup inside $H$.**
 
   *Idea.* The kernel is normal because it is a kernel, and it lies in $H$ because $H$ is a stabiliser; any normal subgroup inside $H$ fixes every coset, because conjugating it keeps it inside $H$.
 
-  Let $\mathcal{K} = \ker \mu$. It is a normal subgroup of $G$, as the kernel of the homomorphism $\mu$ of part 2 ([[grp.homs.kernel-normal]]). Every element of $\mathcal{K}$ fixes the coset $H$, so $\mathcal{K}$ lies in the stabiliser of $H$, which is $H$ by part 4 with $a = e$. Now let $N$ be any normal subgroup of $G$ with $N \subseteq H$. For $n \in N$ and $a \in G$, $a^{-1}na \in N$ because $N$ is normal, so $a^{-1}na \in H$, and then $naH = a(a^{-1}na)H = aH$, since $yH = H$ for $y \in H$. So $n$ fixes every coset and $N \subseteq \mathcal{K}$. Hence $\mathcal{K}$ is a normal subgroup of $G$ inside $H$ that contains every normal subgroup of $G$ inside $H$: it is the largest one. The core has the same property ([[grp.cosets.core]]), and a largest element is unique, so $\mathcal{K} = \operatorname{core}_G(H)$. $\blacksquare$
+  Let $\mathcal{K} = \ker \mu$. It is a normal subgroup of $G$, as the kernel of the homomorphism $\mu \colon G \to \mathrm{Sym}(G/H)$, $a \mapsto \mu_a$, of part 2 of [[grp.actions.coset-action]] ([[grp.homs.kernel-normal]]). Every element of $\mathcal{K}$ fixes the coset $H$, so $\mathcal{K}$ lies in the stabiliser of $H$, which is $H$ by part 4 of [[grp.actions.coset-action]] with $a = e$. Now let $N$ be any normal subgroup of $G$ with $N \subseteq H$. For $n \in N$ and $a \in G$, $a^{-1}na \in N$ because $N$ is normal, so $a^{-1}na \in H$, and then $naH = a(a^{-1}na)H = aH$, since $yH = H$ for $y \in H$. So $n$ fixes every coset and $N \subseteq \mathcal{K}$. Hence $\mathcal{K}$ is a normal subgroup of $G$ inside $H$ that contains every normal subgroup of $G$ inside $H$: it is the largest one. The core has the same property ([[grp.cosets.core]]), and a largest element is unique, so $\mathcal{K} = \operatorname{core}_G(H)$. $\blacksquare$
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 276
@@ -23,6 +23,7 @@ proves: grp.actions.kernel-of-left-coset-action
 scope_review: reconciled
 references:
 - grp.actions.coset-action
+- grp.actions.kernel-of-left-coset-action
 - grp.cosets.core
 - grp.homs.kernel-normal
 annotations:

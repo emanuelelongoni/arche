@@ -198,7 +198,7 @@ Each is a statement to be made to the reader, with the place it would be told. N
 
 ## 5. Where the inquiry meets the others
 
-By development. "UF" is the first inquiry, uniform fibres; the numbers are the tickets of the other three (581 orbit sums, 582 quotients, 584 complements). The maps of 581 and 582 were pushed while this one was being finished and were read then (`docs/vision/maps/orbit-sums.md` at `fa8488df`, `docs/vision/maps/quotients.md` at `58ea18cd`); the map of 584 was not up, so its side is stated from this side only. Handles repeat across maps (582 also has a **kernel**, a **blocks** and a **simple**); in this table an unmarked handle is this map's.
+By development. "UF" is the first inquiry, uniform fibres; the numbers are the tickets of the other three (581 orbit sums, 582 quotients, 584 complements). The other three maps were pushed while this one was being finished and were read then as drafts on their branches (`docs/vision/maps/orbit-sums.md` at `fa8488df`, `docs/vision/maps/quotients.md` at `e76ba5e3`, `docs/vision/maps/complements.md` at `523b4bd0`), by intersecting the atom IDs they name with those named here. Handles repeat across maps (582 also has a **kernel**, a **blocks** and a **simple**); in this table an unmarked handle is this map's.
 
 | Development | Meets | Where |
 |---|---|---|
@@ -233,10 +233,10 @@ By development. "UF" is the first inquiry, uniform fibres; the numbers are the t
 - *On the lists of 582, which edits first:* `grp.cosets.index-two-normal`, `grp.cosets.normality-at-index-two`, `grp.cosets.index-two-normal.proof-action-on-the-two-cosets`, `tech.check-well-definedness`. That map leaves `tech.act-on-cosets` to this one.
 - *A new atom of 582 that overlaps one here.* Its Q05 states, for any action and point, that the stabiliser is normal exactly when every point of the orbit has that stabiliser, exactly when it is the kernel of the action on the orbit, and that the quotient then acts freely and transitively. N03 below is that statement read on $G/H$, with one more condition (every element of $H$ fixes every coset). N03 and N04 wait for Q05 and Q06 and are then written as the special case, citing them; if Q05 takes the extra condition, N03 and N04 are dropped.
 - *Expected on one of those maps and found on neither, so this inquiry edits them:* `grp.cosets.core`, `grp.cosets.core.proof-conjugate-family`, `grp.actions.quotient-acts-faithfully`, `grp.actions.permutation-representation`, `grp.actions.kernel-is-intersection-of-stabilisers`, `grp.actions.stabilisers-conjugate`, `grp.sylow.simple-embeds-in-alternating`, `grp.sylow.false-index-a-prime-not-smallest`.
-- *Expected on 584, where this inquiry edits first:* `grp.actions.automorphisms-of-a-coset-space`, `grp.actions.transitive-subgroup-factorisation`, `tech.frattini-argument`, `grp.products.regular-normal-subgroup-stabiliser-action`.
+- *On the lists of 584, where this inquiry edits first:* `grp.actions.left-coset-action-transitive`, `grp.products.regular-normal-subgroup-stabiliser-action`, `grp.products.regular-normal-subgroup-stabiliser-action.proof-identify-points-with-the-regular-subgroup`; that map says the same, and offers its development **stabiliser** to this inquiry if the owner wants one development and not two. It does not list `grp.actions.automorphisms-of-a-coset-space`, `grp.actions.transitive-subgroup-factorisation` or `tech.frattini-argument`.
 - *Assumed here and not commissioned.* On the lists of 582: `grp.cosets.normal-subgroup`, `grp.cosets.quotient-group`, `grp.cosets.normaliser`, `grp.homs.homomorphism`, `grp.homs.kernel-normal`, `grp.homs.first-isomorphism`, `grp.homs.simple-group`. On the lists of 581: `grp.actions.fixed-points`, `grp.cosets.conjugate-subgroup`. On no map: `grp.actions.action`, `grp.actions.orbit`, `grp.actions.stabiliser`, `grp.permutations.symmetric-group`, `grp.permutations.sym-depends-only-on-cardinality`, `grp.permutations.sign`, `grp.permutations.alternating-group`, `grp.permutations.cycle-type`, `grp.permutations.an-simple`. None of the eighteen has a title. The spine developments cite them, and the last nine are in nobody's commission.
 
-**Developments of the first inquiry that an edit here touches.** `grp.actions.coset-action` is assumed by `dev.grp.cosets.double-cosets.count`; `grp.actions.equivariant-map` is assumed by `dev.grp.actions.torsors.fibre-of-multiplication`; `grp.actions.stabilisers-conjugate` is shown in `dev.grp.actions.orbit-map.fibres-are-cosets` and in `dev.grp.cosets.double-cosets.count`; `grp.actions.orbits-partition` is assumed by two developments. Each is read after the edit, as the contract's rule 6 requires. The first map listed the two proofs of `grp.actions.transitive-is-coset-action`, their comparison and `grp.actions.eg-left-regular-action` for editing; none has been edited, and all are commissioned below.
+**Developments of the first inquiry that an edit here touches.** `grp.actions.coset-action` is assumed by `dev.grp.cosets.double-cosets.count`; `grp.actions.equivariant-map` is assumed by `dev.grp.actions.torsors.fibre-of-multiplication`; `grp.actions.stabilisers-conjugate` is shown in `dev.grp.actions.orbit-map.fibres-are-cosets` and in `dev.grp.cosets.double-cosets.count`; `grp.actions.orbits-partition` is assumed by two developments. Each is read after the edit, as the contract's rule 6 requires. The first map listed the two proofs of `grp.actions.transitive-is-coset-action`, their comparison, `grp.actions.regular-criteria` and `grp.actions.eg-left-regular-action` for editing; none has been edited, and all but `grp.actions.regular-criteria` are commissioned below.
 
 ## 6. The level-0 commission
 
@@ -471,12 +471,12 @@ Kinds are those of the schema. Working titles are for the ticket and are not IDs
 | kernel | 3 | 12 | 17 | 29 | 6 | 4 |
 | factorial | 0 | 6 | 19 | 25 | 0 | 5 |
 | smallest-prime | 0 | 11 | 15 | 26 | 2 | 5 |
-| maps | 4 | 7 | 10 | 17 | 2 | 0 |
-| pieces | 1 | 5 | 4 | 9 | 0 | 0 |
-| factorise | 4 | 4 | 8 | 12 | 0 | 0 |
-| regular | 3 | 11 | 14 | 25 | 0 | 0 |
-| blocks | 0 | 2 | 12 | 14 | 2 | 0 |
-| simple | 0 | 1 | 10 | 11 | 0 | 0 |
+| maps | 4 | 7 | 10 | 17 | 2 | not proposed |
+| pieces | 1 | 5 | 4 | 9 | 0 | not proposed |
+| factorise | 4 | 4 | 8 | 12 | 0 | not proposed |
+| regular | 3 | 11 | 14 | 25 | 0 | not proposed |
+| blocks | 0 | 2 | 12 | 14 | 2 | not proposed |
+| simple | 0 | 1 | 10 | 11 | 0 | not proposed |
 | **Distinct atoms across the inquiry** | **19** | **73** | **133** | **206** | **8** | **22** |
 
 Rows do not overlap among the atoms to edit: each atom is listed under the first development that shows it. `grp.actions.regular-action`, `grp.actions.regular-is-the-group-itself` and `grp.actions.equivariant-automorphisms-act-regularly` are usable in two rows, and N03, N04, N07, N08 are each wanted by two. An atom is never usable in one row and to edit in another.
@@ -506,7 +506,7 @@ Four patterns account for nearly all the defects, and each is one sweep across t
 7. *Parts in place of splits.* I followed the precedent of `grp.actions.orbits-on-cosets-are-double-cosets`: a numbered statement keeps its ID and gets named parts. If the owner prefers one conclusion per atom, the stubs already exist to receive them, and the parents shrink to their first conclusion. That is a different and larger stage 2.
 8. *The stubs.* "Keep the prose" has nothing to act on. I counted them as edits; a reviewer may reasonably count them as new atoms that need the same review.
 9. *The change to `grp.actions.n-factorial`* (stating the homomorphism to $S_n$) alters what the atom asserts, slightly. It is entered separately for that reason.
-10. *Which atoms another inquiry lists.* The comparison in section 5 is by ID against two maps read once, late; the map of 584 was not up. It does not see an atom that another map wants under a different division.
+10. *Which atoms another inquiry lists.* The comparison in section 5 is by ID against three draft maps read once, late. It does not see an atom that another map wants under a different division.
 11. *The contract-form-only tier was judged by pattern.* An atom there may hold a positional phrase the pattern does not know, or a defect of mathematics. A second reader should open a sample.
 12. *The assumed atoms.* `grp.actions.action`, `grp.actions.orbit` and `grp.actions.stabiliser` are in no map's commission, and every development of this inquiry cites them. They are shown in a development of the first inquiry. Someone should be given them; I did not take them because they are not about cosets.
 

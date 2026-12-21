@@ -56,7 +56,7 @@ proofs:
     techniques:
     - atom: tech.turn-coset-equality-into-membership
       span: [s1]
-    - missing: "an injection between finite sets of the same size is onto (and its failure for infinite sets)"
+    - atom: tech.compare-sizes-to-force-equality
       span: [s6]
     certified_by_check: dev.grp.cosets.product-formula.without-finiteness.check-02
 
@@ -87,9 +87,6 @@ proofs:
     techniques:
     - missing: "descend through an intermediate subgroup and multiply the costs of the two steps (the tower law as a strategy)"
       span: [s1, s2]
-    - atom: tech.test-against-infinite-groups
-      span: [s3]
-      note: "Not a move of the proof; the place where the development applies the test."
 
   grp.cosets.poincare.proof-inject-into-pairs-of-cosets:
     proves: grp.cosets.poincare
@@ -147,6 +144,9 @@ proofs:
     techniques:
     - missing: "descend through an intermediate subgroup and multiply the costs of the two steps (the tower law as a strategy)"
       span: [s1, s2]
+    - atom: tech.compare-sizes-to-force-equality
+      span: [s3]
+      note: "Inside the cited statement 2."
     - missing: "pass to inverses to exchange HK and KH"
       span: [s4]
 

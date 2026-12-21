@@ -59,7 +59,7 @@ It is worth pausing on the phrase "nothing is finite", because there are three w
 
 - $H$ and $K$ may be finite, in a group of any size. Then both sets of cosets in the theorem are finite, and multiplying by $|K|$ gives the product formula. The group need not be finite for this: among the symmetries of the real line, the reflections $x \mapsto -x$ and $x \mapsto 1 - x$ each generate a subgroup of order $2$, the two subgroups meet in the identity, and their product set has $2 \cdot 2 / 1 = 4$ elements, in a group that is infinite.
 - $H$ and $K$ may have finite index, again in a group of any size. This is the case the rest of the development works out. The subgroups are now large, not small, and they are measured from the top of the group downwards.
-- Neither. Then only the statements about maps remain, as in $\mathbb{Z} \times \mathbb{Z}$ with $H = \mathbb{Z} \times \lbrace 0 \rbrace$ and $K = \lbrace 0 \rbrace \times \mathbb{Z}$: here $HK = G$, so $\varphi$ is a bijection from $H$ to the set of cosets of $K$, the horizontal lines, and that is a true and useful sentence in which every number is infinite.
+- Neither. Then only the statements about maps remain, as in $\mathbb{Z} \times \mathbb{Z}$ with $H = \mathbb{Z} \times \lbrace 0 \rbrace$ and $K = \lbrace 0 \rbrace \times \mathbb{Z}$: here $HK = G$, so $\varphi$ is a bijection from $H$ to the set of cosets of $K$, the vertical lines, each of which the horizontal axis $H$ meets once, and that is a true and useful sentence in which every number is infinite.
 
 Before going on, it is as well to see the theorem at work in a finite group where $HK$ is not a subgroup, so that "the cosets of $K$ inside $HK$" cannot be confused with the cosets of $K$ in some subgroup.
 
@@ -183,7 +183,7 @@ Of the three proofs of the product formula, this was the work of one. The proof 
 
 ## Work
 
-The problems are in increasing order of demand. The first asks you to decide four statements, two of which connect this development to what you know about orders. The second is a small theorem about an arbitrary group, to be proved with no counting of elements. The third and fourth test whether you know which numbers the three indices can be, and why a plausible proof of divisibility is wrong. The fifth is an exercise in testing against infinite groups. Its solution refers at one point to "Exercise 14"; that is the last problem here, which is harder than the others and has a use of its own.
+The problems are in increasing order of demand. The first asks you to decide four statements, two of which connect this development to what you know about orders. The second is a small theorem about an arbitrary group, to be proved with no counting of elements. The third and fourth test whether you know which numbers the three indices can be, and why a plausible proof of divisibility is wrong. The fifth is an exercise in testing against infinite groups. Its solution refers at one point to "Exercise 14"; that is the last problem here, which is harder than the others and has a use of its own. For it you will want Poincaré's inequality for several subgroups at once: if $H_1, \dots, H_r$ have finite index in $G$, then $[G : H_1 \cap \dots \cap H_r] \le [G:H_1] \cdots [G:H_r]$, which follows from the case of two subgroups by induction on $r$.
 
 ::problem x.grp.cosets.poincare.04
 

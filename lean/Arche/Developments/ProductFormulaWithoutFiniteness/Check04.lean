@@ -9,7 +9,9 @@ Certificate for the check `dev.grp.cosets.product-formula.without-finiteness.che
 
 In any group `G` (possibly infinite) with subgroups `H`, `K` of indices `4` and `10`, the index
 of `H ⊓ K` is nonzero, a multiple of `lcm 4 10 = 20` and at most `4 * 10 = 40`, hence `20` or
-`40`. Both values occur: in `ℤ` with `4ℤ`, `10ℤ`, and in `ℤ/4 × ℤ/10` with the two factors.
+`40`. Both values occur: in `ℤ` with `4ℤ`, `10ℤ` (index `20`, so `8`, `30` and `40` do not
+divide it and the bounds `14`, `10` fail), and in `ℤ/4 × ℤ/10` with the two factors (index `40`,
+so the bound `20` fails).
 `Subgroup.index` is `0` for infinite index, so every statement here also has the hypothesis
 `index = n` with `n > 0`, and the conclusion `index ≠ 0` is a real finiteness statement.
 -/
@@ -35,6 +37,8 @@ theorem instance_twenty :
     (AddSubgroup.zmultiples (4 : ℤ)).index = 4 ∧ (AddSubgroup.zmultiples (10 : ℤ)).index = 10 ∧
       (AddSubgroup.zmultiples (4 : ℤ) ⊓ AddSubgroup.zmultiples (10 : ℤ)).index = 20 ∧
       ¬ 40 ∣ (AddSubgroup.zmultiples (4 : ℤ) ⊓ AddSubgroup.zmultiples (10 : ℤ)).index ∧
+      ¬ 8 ∣ (AddSubgroup.zmultiples (4 : ℤ) ⊓ AddSubgroup.zmultiples (10 : ℤ)).index ∧
+      ¬ 30 ∣ (AddSubgroup.zmultiples (4 : ℤ) ⊓ AddSubgroup.zmultiples (10 : ℤ)).index ∧
       ¬ (AddSubgroup.zmultiples (4 : ℤ) ⊓ AddSubgroup.zmultiples (10 : ℤ)).index ≤ 14 ∧
       ¬ (AddSubgroup.zmultiples (4 : ℤ) ⊓ AddSubgroup.zmultiples (10 : ℤ)).index ≤ 10 := by
   have h4 : (AddSubgroup.zmultiples (4 : ℤ)).index = 4 := by
@@ -48,7 +52,7 @@ theorem instance_twenty :
       simp only [AddSubgroup.mem_inf, Int.mem_zmultiples_iff]
       omega
     rw [e, Int.index_zmultiples]; rfl
-  refine ⟨h4, h10, h20, ?_, ?_, ?_⟩ <;> rw [h20] <;> decide
+  refine ⟨h4, h10, h20, ?_, ?_, ?_, ?_, ?_⟩ <;> rw [h20] <;> decide
 
 /-- The index of `{0} × ℤ/10` in `ℤ/4 × ℤ/10` is `4`. -/
 theorem index_left : (AddSubgroup.prod (⊥ : AddSubgroup (ZMod 4)) (⊤ : AddSubgroup (ZMod 10))).index
@@ -94,14 +98,6 @@ theorem instance_forty :
     rw [e, AddSubgroup.index_bot, Nat.card_prod, Nat.card_zmod, Nat.card_zmod]
   exact ⟨index_left, index_right, h40, by rw [h40]; decide⟩
 
-/-- (W) `20` is strictly stronger than `2` and `10` as a divisibility requirement. -/
-theorem weaker_options :
-    (∀ n : ℕ, 20 ∣ n → 2 ∣ n ∧ 10 ∣ n) ∧
-      ¬ (∀ n : ℕ, 10 ∣ n → 20 ∣ n) ∧ ¬ (∀ n : ℕ, 2 ∣ n → 20 ∣ n) := by
-  refine ⟨fun n h => ⟨Nat.dvd_trans (by decide) h, Nat.dvd_trans (by decide) h⟩, ?_, ?_⟩
-  · intro h; exact absurd (h 10 (dvd_refl _)) (by decide)
-  · intro h; exact absurd (h 2 (dvd_refl _)) (by decide)
-
 /-- All claims of the check. -/
 theorem certificate :
     (∀ (G : Type) [Group G] (H K : Subgroup G), H.index = 4 → K.index = 10 →
@@ -110,6 +106,8 @@ theorem certificate :
     ((AddSubgroup.zmultiples (4 : ℤ)).index = 4 ∧ (AddSubgroup.zmultiples (10 : ℤ)).index = 10 ∧
       (AddSubgroup.zmultiples (4 : ℤ) ⊓ AddSubgroup.zmultiples (10 : ℤ)).index = 20 ∧
       ¬ 40 ∣ (AddSubgroup.zmultiples (4 : ℤ) ⊓ AddSubgroup.zmultiples (10 : ℤ)).index ∧
+      ¬ 8 ∣ (AddSubgroup.zmultiples (4 : ℤ) ⊓ AddSubgroup.zmultiples (10 : ℤ)).index ∧
+      ¬ 30 ∣ (AddSubgroup.zmultiples (4 : ℤ) ⊓ AddSubgroup.zmultiples (10 : ℤ)).index ∧
       ¬ (AddSubgroup.zmultiples (4 : ℤ) ⊓ AddSubgroup.zmultiples (10 : ℤ)).index ≤ 14 ∧
       ¬ (AddSubgroup.zmultiples (4 : ℤ) ⊓ AddSubgroup.zmultiples (10 : ℤ)).index ≤ 10) ∧
     ((AddSubgroup.prod (⊥ : AddSubgroup (ZMod 4)) (⊤ : AddSubgroup (ZMod 10))).index = 4 ∧
@@ -117,12 +115,10 @@ theorem certificate :
       (AddSubgroup.prod (⊥ : AddSubgroup (ZMod 4)) (⊤ : AddSubgroup (ZMod 10)) ⊓
         AddSubgroup.prod (⊤ : AddSubgroup (ZMod 4)) (⊥ : AddSubgroup (ZMod 10))).index = 40 ∧
       ¬ (AddSubgroup.prod (⊥ : AddSubgroup (ZMod 4)) (⊤ : AddSubgroup (ZMod 10)) ⊓
-        AddSubgroup.prod (⊤ : AddSubgroup (ZMod 4)) (⊥ : AddSubgroup (ZMod 10))).index ≤ 20) ∧
-    ((∀ n : ℕ, 20 ∣ n → 2 ∣ n ∧ 10 ∣ n) ∧
-      ¬ (∀ n : ℕ, 10 ∣ n → 20 ∣ n) ∧ ¬ (∀ n : ℕ, 2 ∣ n → 20 ∣ n)) :=
+        AddSubgroup.prod (⊤ : AddSubgroup (ZMod 4)) (⊥ : AddSubgroup (ZMod 10))).index ≤ 20) :=
   ⟨fun _ _ H K hh hk => by
       obtain ⟨a, b, c, d⟩ := general H K hh hk
       exact ⟨a, b, c, d⟩,
-    instance_twenty, instance_forty, weaker_options⟩
+    instance_twenty, instance_forty⟩
 
 end Arche.Developments.ProductFormulaWithoutFiniteness.Check04

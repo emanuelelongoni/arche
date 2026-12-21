@@ -140,7 +140,7 @@ In this example the letter $n$ is the length of a vector. The group $\mathbb{F}_
 
 ## 3. A prime that does not divide the size of the set
 
-The divisibility statement needed a number that divides every orbit with more than one point. Suppose we have no such number, and know only that a certain prime $p$ does not divide $|X|$. The sum can still be read. If $p$ divided every term, it would divide the sum; so $p$ does not divide some term. That is one orbit, of a size not divisible by $p$, and for a finite group the size of an orbit says something about the stabilisers of its points.
+The divisibility statement needed a number that divides every orbit with more than one point. Suppose we have no such number greater than $1$, and know only that a certain prime $p$ does not divide $|X|$. The sum can still be read. If $p$ divided every term, it would divide the sum; so $p$ does not divide some term. That is one orbit, of a size not divisible by $p$, and for a finite group the size of an orbit says something about the stabilisers of its points.
 
 In the statement that follows, the letter $k$ is an exponent and no longer a modulus, and $n$ is the exponent of $p$ in $|G|$.
 
@@ -158,7 +158,7 @@ Three cautions about what has been proved, each taken from the statement or from
 
 First, assertions (b) and (d) say that a power of $p$ divides the order of a stabiliser. They do not say that the order is that power. In the example of the three pairings the stabiliser has order exactly $8 = 2^3$, and that was found by computing it, not from the statement.
 
-Secondly, nothing here produces a fixed point. The orbit that is found has a size not divisible by $p$, and $1$ is only one such size: the orbit of the three pairings has $3$ points and that action has no fixed point at all.
+Secondly, nothing here produces a fixed point. The orbit that is found has a size not divisible by $p$ (in the graded form, not divisible by $p^{k+1}$), and $1$ is only one such size: the orbit of the three pairings has $3$ points and that action has no fixed point at all.
 
 Thirdly, the two halves of the statement use different hypotheses. The remarks after the proof observe that Steps 1 and 2, which find the orbit, do not use that $G$ is finite. The order of $G$ enters in Step 3, where the factors of $p$ are shared between the orbit and the stabiliser, and that step is also the only one to use that $p$ is prime.
 
@@ -184,7 +184,7 @@ In section 3 the prime $p$ fails to divide the sum. Then it fails to divide some
 
 In our example the first reading had nothing to say, because no number greater than $1$ divides both $2$ and $3$, and the second applied twice.
 
-The first reading asks for more than the second: a single number dividing the size of every orbit that is not a fixed point. The statement leaves it to the situation to supply that number. The question this leaves is which actions supply one for a reason that does not depend on knowing the orbits.
+The two readings ask for different things. The second asks only about the number $|X|$, and whether a prime divides it can be checked without knowing the orbits. The first asks about the orbits themselves: a single number, greater than $1$ if it is to tell us anything, that divides the size of every orbit with more than one point. The statement leaves it to the situation to supply that number. The question this leaves is which actions supply one for a reason that does not depend on knowing the orbits.
 
 ## Work
 

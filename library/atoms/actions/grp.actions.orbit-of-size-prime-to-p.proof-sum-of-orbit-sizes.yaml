@@ -28,7 +28,7 @@ body: |-
 
   *Remarks*
 
-  Steps 1 and 2 do not use that $G$ is finite: for any group acting on a finite set $X$ with $p^{k+1} \nmid |X|$, some orbit has size not divisible by $p^{k+1}$. The order of $G$ enters only in Step 3. The condition $k \le n$ is not used in the argument either; it only ensures that $p^{n-k}$ is an integer. Nothing here produces a fixed point: the orbit found may have any size prime to $p$, and the argument says nothing about the other orbits.
+  Steps 1 and 2 do not use that $G$ is finite: for any group acting on a finite set $X$ with $p^{k+1} \nmid |X|$, some orbit has size not divisible by $p^{k+1}$. The order of $G$ enters only in Step 3. The condition $k \le n$ is not used in the argument either; it only ensures that $p^{n-k}$ is an integer. Nothing here produces a fixed point: when $p \nmid |X|$ the orbit found has size prime to $p$, but that size need not be $1$, and in the graded form with $k \ge 1$ it may even be divisible by $p$, though not by $p^{k+1}$. The argument says nothing about the other orbits.
 parts:
 - id: idea
   title: The idea
@@ -60,8 +60,9 @@ hypotheses:
 - hypothesis: $G$ acts on $X$
   used_in:
   - s1
+  - s2
   - s3
-  note: s1 through grp.actions.orbits-partition; s3 through grp.actions.orbit-stabiliser-finite-count.
+  note: s1 through grp.actions.orbits-partition; s2 because an orbit is the orbit of each of its points; s3 through grp.actions.orbit-stabiliser-finite-count.
 - hypothesis: $X$ is finite
   used_in:
   - s1
@@ -78,9 +79,8 @@ hypotheses:
   used_in:
   - s2
 - hypothesis: $0 \le k \le n$
-  used_in:
-  - s4
-  note: s4 uses $0 \le n$ to take $k = 0$. The bound $k \le n$ is not used; it makes $p^{n-k}$ an integer in the statement.
+  used_in: []
+  note: No step uses these bounds; $k \le n$ makes $p^{n-k}$ an integer in the statement. That s4 may take $k = 0$ is the separate fact that $n \ge 0$.
 techniques:
 - atom: tech.orbit-sizes-divide-the-order
   citation: The size of the set is a sum of orbit sizes, and arithmetic modulo a power of $p$ forces an orbit of a particular kind.

@@ -3,16 +3,26 @@ kind: example
 cluster: actions
 status: draft
 body: |-
-  **Example (every transitive action of $S_3$).** The subgroups of $S_3$ are $\lbrace e \rbrace$, the three subgroups of order $2$ (one for each transposition), $A_3 = \langle (1\,2\,3) \rangle$ and $S_3$. The three subgroups of order $2$ are conjugate, since conjugating a transposition gives a transposition; each of the other three subgroups is alone in its class. So there are four conjugacy classes of subgroups, and by [[grp.actions.coset-actions-isomorphic-iff-conjugate]] exactly four transitive actions of $S_3$ up to isomorphism:
+  *The subgroups up to conjugacy*
+
+  The subgroups of $S_3$ are $\lbrace e \rbrace$, the three subgroups of order $2$ (one for each transposition), $A_3 = \langle (1\,2\,3) \rangle$ and $S_3$. The three subgroups of order $2$ are conjugate, since conjugating a transposition gives a transposition; each of the other three subgroups is alone in its class. So there are four conjugacy classes of subgroups, and by [[grp.actions.coset-actions-isomorphic-iff-conjugate]] exactly four transitive actions of $S_3$ up to isomorphism.
+
+  *The four actions*
 
   | Subgroup $L$ | Points of $S_3/L$ | Kernel | The action, recognised |
   |---|---|---|---|
   | $S_3$ | $1$ | $S_3$ | the trivial action on one point |
   | $A_3$ | $2$ | $A_3$ | even permutations fix both cosets, odd ones swap them: the sign |
-  | $\langle (1\,2) \rangle$ | $3$ | $\lbrace e \rbrace$ | the action on $\lbrace 1, 2, 3 \rbrace$ (Case 1 of [[grp.actions.pair-cosets-of-s3-and-d4]]) |
+  | $\langle (1\,2) \rangle$ | $3$ | $\lbrace e \rbrace$ | the action on $\lbrace 1, 2, 3 \rbrace$ (the computation with $S_3$ in [[grp.actions.pair-cosets-of-s3-and-d4]], where each coset is labelled by a point) |
   | $\lbrace e \rbrace$ | $6$ | $\lbrace e \rbrace$ | $S_3$ acting on itself by left multiplication |
 
-  The kernels come from part 5 of [[grp.actions.coset-action]]: $A_3$ and $S_3$ are normal, so each is its own core, and the conjugates of $\langle (1\,2) \rangle$ meet in $\lbrace e \rbrace$. So any action of $S_3$ on any set, transitive or not, is made of these four pieces ([[grp.actions.decomposition-into-orbits]]); in particular $S_3$ has no transitive action on $4$ or $5$ points, and only one, up to isomorphism, on $3$ points.
+  *The kernels*
+
+  The kernel of the action on $S_3/L$ is the core of $L$, the intersection of the conjugates of $L$ and the largest normal subgroup of $S_3$ inside $L$ ([[grp.actions.kernel-of-left-coset-action]], [[grp.cosets.core]]): $A_3$ and $S_3$ are normal, so each is its own core, and the conjugates of $\langle (1\,2) \rangle$ meet in $\lbrace e \rbrace$.
+
+  *What the list says*
+
+  Any action of $S_3$ on any set, transitive or not, is made of these four pieces ([[grp.actions.decomposition-into-orbits]]); in particular $S_3$ has no transitive action on $4$ or $5$ points, and only one, up to isomorphism, on $3$ points.
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 480
@@ -21,4 +31,44 @@ references:
 - grp.actions.coset-action
 - grp.actions.coset-actions-isomorphic-iff-conjugate
 - grp.actions.decomposition-into-orbits
+- grp.actions.kernel-of-left-coset-action
 - grp.actions.pair-cosets-of-s3-and-d4
+- grp.cosets.core
+title: Every transitive action of $S_3$
+gist: 'Listing the subgroups of $S_3$ up to conjugacy lists its transitive actions: there are four, on
+  one, two, three and six points.'
+parts:
+- id: subgroups
+  title: The subgroups up to conjugacy
+  reason: Six subgroups fall into four classes, and the count of classes is the count of actions.
+- id: actions
+  title: The four actions
+  reason: Each coset space is matched with an action of $S_3$ already known under another name.
+- id: kernels
+  title: The kernels
+  reason: The third column of the table is justified by computing three cores.
+- id: consequences
+  title: What the list says
+  reason: The indices 1, 2, 3 and 6 are the only sizes a transitive action of $S_3$ can have.
+requires:
+- atom: grp.actions.coset-actions-isomorphic-iff-conjugate
+  capability: apply
+  reason: Its classification turns the list of conjugacy classes of subgroups of $S_3$ into the list of
+    transitive actions.
+- atom: grp.actions.kernel-of-left-coset-action
+  capability: apply
+  reason: The kernel of each of the four actions is found as the core of the subgroup.
+- atom: grp.cosets.core
+  capability: read
+  reason: The core of the subgroup of order two is computed as the intersection of its three conjugates.
+- atom: grp.actions.decomposition-into-orbits
+  capability: read
+  reason: It is what makes the four transitive actions the pieces of every action of $S_3$.
+relations:
+- relation: illuminates
+  target: grp.actions.coset-actions-isomorphic-iff-conjugate
+  reason: The classification is carried out in full for the smallest non-abelian group.
+- relation: uses
+  target: grp.actions.pair-cosets-of-s3-and-d4
+  reason: The action on the three cosets of a subgroup of order two is identified there with the action
+    on three points.

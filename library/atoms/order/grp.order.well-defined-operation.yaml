@@ -3,17 +3,23 @@ kind: statement
 cluster: order
 status: draft
 body: |-
-  **Theorem (operations on classes).** Let $X$ be a set with a binary operation, written $(x, y) \mapsto xy$, and let $\sim$ be an equivalence relation on $X$. The following are equivalent.
+  *The three conditions*
+
+  Let $X$ be a set with a binary operation, written $(x, y) \mapsto xy$, and let $\sim$ be an equivalence relation on $X$. The following are equivalent.
 
   - (a) There is a binary operation on $X/{\sim}$ with $[x][y] = [xy]$ for all $x, y \in X$.
   - (b) $\sim$ is *compatible* with the operation: $x \sim x'$ and $y \sim y'$ imply $xy \sim x'y'$.
   - (c) $\sim$ is compatible on each side separately: $x \sim x'$ implies $zx \sim zx'$ and $xz \sim x'z$ for every $z \in X$.
 
-  When they hold the operation in (a) is unique and $\pi(xy) = \pi(x)\pi(y)$. If the operation on $X$ is associative, or commutative, then so is the operation on $X/{\sim}$. If it has an identity $e$, then $[e]$ is an identity of $X/{\sim}$; and if, given that identity, $x'$ is an inverse of $x$, that is $xx' = x'x = e$, then $[x']$ is an inverse of $[x]$. In particular, if $X$ is a group then $X/{\sim}$ is a group, in which $[x^{-1}]$ is the inverse of $[x]$, and $\pi$ is a surjective homomorphism. An equivalence relation satisfying (b) is called a *congruence*.
-
   The step from (b) to (c) uses that $\sim$ is reflexive, and the step from (c) to (b) uses that it is transitive.
 
-  *For a partition.* Let $P$ be a partition of $X$, and let $x \sim y$ mean that $x$ and $y$ lie in the same block. Then the classes are the blocks ([[grp.order.equivalence-and-partition]]), and (a) says that the product of two blocks does not depend on the elements chosen from them: there is an operation $(A, B) \mapsto AB$ on the blocks such that $xy \in AB$ for every $x \in A$ and every $y \in B$. This holds exactly when the partition is compatible with the operation, in the sense of (b), and there is then only one such operation.
+  *What the classes inherit*
+
+  When they hold the operation in (a) is unique and $\pi(xy) = \pi(x)\pi(y)$, where $\pi \colon X \to X/{\sim}$ is the projection $x \mapsto [x]$. If the operation on $X$ is associative, or commutative, then so is the operation on $X/{\sim}$. If it has an identity $e$, then $[e]$ is an identity of $X/{\sim}$; and if, given that identity, $x'$ is an inverse of $x$, that is $xx' = x'x = e$, then $[x']$ is an inverse of $[x]$. In particular, if $X$ is a group then $X/{\sim}$ is a group, in which $[x^{-1}]$ is the inverse of $[x]$, and $\pi$ is a surjective homomorphism. An equivalence relation satisfying (b) is called a *congruence*.
+
+  *For a partition*
+
+  Let $P$ be a partition of $X$, and let $x \sim y$ mean that $x$ and $y$ lie in the same block. Then the classes are the blocks ([[grp.order.equivalence-and-partition]]), and (a) says that the product of two blocks does not depend on the elements chosen from them: there is an operation $(A, B) \mapsto AB$ on the blocks such that $xy \in AB$ for every $x \in A$ and every $y \in B$. This holds exactly when the partition is compatible with the operation, in the sense of (b), and there is then only one such operation.
 source:
   path: lessons/groups/order/03-well-defined-map.md
   first: 127
@@ -36,3 +42,17 @@ requires:
 - atom: grp.homs.homomorphism
   capability: read
   reason: For a group X the statement says that π is a surjective homomorphism.
+title: Operations on classes
+gist: When a binary operation passes to the classes of an equivalence relation, and which laws the new
+  operation keeps.
+parts:
+- id: conditions
+  title: The three conditions
+  reason: Condition (c) is the form in which compatibility is checked, one side at a time.
+- id: inherited
+  title: What the classes inherit
+  reason: The laws of the operation on X pass to the classes one by one, which is why the classes of a
+    group form a group.
+- id: partition
+  title: For a partition
+  reason: The same criterion for the blocks of a partition, with no relation named.

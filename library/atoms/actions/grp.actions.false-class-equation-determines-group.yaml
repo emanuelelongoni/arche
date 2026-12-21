@@ -3,11 +3,33 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "two finite groups with the same class equation are isomorphic."**
+  *The false claim*
 
-  *Why it is tempting.* The class equation looks like a fingerprint: it records the centre and the size of every class, and small groups with different structure usually have different equations.
+  Two finite groups with the same class equation are isomorphic.
+
+  *Why it is tempting*
+
+  The class equation looks like a fingerprint: it records the centre and the size of every class, and small groups with different structure usually have different equations.
 source:
   path: lessons/groups/actions/06-class-equation.md
   first: 391
   last: 399
 references: []
+title: The class equation does not determine the group
+gist: Groups that are not isomorphic can have centres of the same order and classes of the same sizes.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+requires:
+- atom: grp.actions.class-equation
+  capability: state
+  reason: The claim takes the list of class sizes the equation records for a complete description of the group.
+relations:
+- relation: equivalent-to
+  target: grp.classification.false-class-equation-complete
+  reason: The same false claim, word for word, met there while sorting the groups of order at most 15, with witnesses at orders 4, 8, 9 and 12.
+- relation: equivalent-to
+  target: grp.zoo.false-class-equation-determines-the-group
+  reason: The same false claim, stated there for two groups of one order with the same class sizes and refuted by the dihedral and quaternion groups of order 8.

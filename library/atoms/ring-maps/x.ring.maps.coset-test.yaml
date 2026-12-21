@@ -10,9 +10,9 @@ requires:
 - atom: ring.split.ideals
   capability: read
   reason: Identify the two absorption tests to recover.
-- atom: grp.cosets.coset-multiplication-well-defined
+- atom: tech.check-well-definedness
   capability: read
-  reason: Compare the representative condition for a group operation with the proposed ring product.
+  reason: Recognize when two choices of representatives must give the same coset.
 source:
   path: library/evidence/map-images.md
   original: true
@@ -20,8 +20,13 @@ references: []
 exercises:
 - atom: ring.split.ideals
   capability: apply
-- atom: grp.cosets.coset-multiplication-well-defined
+- atom: tech.check-well-definedness
   capability: apply
 cue: unnamed
 difficulty:
 - idea
+relations:
+- relation: illuminates
+  target: grp.cosets.coset-multiplication-well-defined
+  reason: Changing representatives tests a coset operation in both settings. The group theorem concerns the group
+    law, whereas this question introduces a second operation.

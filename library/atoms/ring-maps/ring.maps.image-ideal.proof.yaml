@@ -2,8 +2,8 @@ id: ring.maps.image-ideal.proof
 kind: proof
 cluster: ring-maps
 status: draft
-title: Transporting products from $I$
-gist: A surjective ring map sends every two-sided ideal to a two-sided ideal.
+title: Lifting the multiplier
+gist: Surjectivity supplies a representative for every multiplier, so both products come from the source ideal.
 body: |-
   *The idea*
 
@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $f(I)$ is an additive subgroup of $S$. Restrict the additive map of $f$ to $I$ by composing with the inclusion, as in [[grp.homs.composite-of-homomorphisms]]. Its range is exactly $f(I)$, so [[grp.homs.kernel-image-subgroups]] gives additive closure.
+  *Step 1.* $f(I)$ is an additive subgroup of $S$. The map $f$ preserves sums and $I$ is an additive subgroup of $R$. Hence [[grp.homs.kernel-image-subgroups]] applies directly to $f$ and $I$.
 
   *Step 2.* The image absorbs multiplication on both sides by every $s\in S$. Choose $x\in I$ to represent the element $f(x)$ being multiplied. Since $f$ is onto, choose $r\in R$ with $f(r)=s$. Multiplicativity gives
 
@@ -28,9 +28,6 @@ requires:
 - atom: grp.homs.image-and-preimage
   capability: read
   reason: Translate ideal membership into a choice of representative.
-- atom: grp.homs.composite-of-homomorphisms
-  capability: apply
-  reason: Restrict the additive map to $I$.
 - atom: grp.homs.kernel-image-subgroups
   capability: apply
   reason: Identify the range on $I$ as an additive subgroup.
@@ -51,8 +48,6 @@ steps:
 - id: s2
   title: Lift the multiplier
   output: The image absorbs multiplication on both sides by every $s\in S$.
-  after:
-  - s1
 hypotheses:
 - hypothesis: The map preserves the ring operations and identity.
   used_in:

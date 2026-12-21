@@ -28,7 +28,7 @@ requires:
   reason: Apply the map laws to the two entries at a fixed index.
 - atom: ring.divisors.ring
   capability: read
-  reason: Identify the tuple of component identities as the product identity.
+  reason: Apply the ring identity law to each coordinate of a tuple.
 source:
   path: library/evidence/map-images.md
   original: true
@@ -45,8 +45,6 @@ steps:
 - id: s2
   title: Identity
   output: $F$ sends the source identity to the target identity.
-  after:
-  - s1
 hypotheses:
 - hypothesis: The product operations and map are coordinatewise.
   used_in:

@@ -26,7 +26,8 @@ relations:
   reason: Products of different reflection subgroups have forbidden size four.
 - relation: catalogue-instance
   target: x.grp.cosets.product-of-subgroups.01.solution
-  reason: Reversing the products distinguishes two outcomes of the same size.
+  reason: Both products have size four, a proper divisor of eight. Comparing with the reverse product decides
+    the two cases left open by the size test.
 source:
   path: docs/commissions/uniform-fibres-atoms-round-2.md
   original: true
@@ -57,7 +58,7 @@ parts:
 body: |-
   *When to use it*
 
-  For $H,K$ in a finite group $G$, the orders of the two subgroups and their intersection may be easier to find than a description of $HK$. Can those numbers decide whether $HK$ is a subgroup?
+  Let $H,K\le G$ with $G$ finite. The orders of the two subgroups and their intersection may be easier to find than a description of $HK$. Can those numbers decide whether $HK$ is a subgroup?
 
   *The method*
 
@@ -65,13 +66,13 @@ body: |-
 
   (a) If $n\nmid |G|$, [[grp.cosets.lagrange]] rules out a subgroup.
 
-  (b) If $n=|G|$, the subset $HK$ fills the finite set $G$.
+  (b) If $n=|G|$, the subset $HK$ fills the finite set $G$, so $HK=G$, a subgroup.
 
   (c) If $n$ is a proper divisor, compare $HK$ with $KH$. By [[grp.cosets.product-is-subgroup]] equality is necessary and sufficient.
 
   *In use*
 
-  In [[grp.cosets.eg-products-in-s3]] two distinct subgroups of order two give four elements, impossible for a subgroup of order dividing six.
+  In [[grp.cosets.eg-products-in-s3]] two distinct subgroups of order two give four elements. Four does not divide six, so the product is not a subgroup of $S_3$. Pairing either subgroup with $A_3$ gives six elements and hence the whole group.
 
   For the boundary case take the symmetries $D_4$ of a square, with quarter-turn $r$ and reflection $s$. Pair $\langle s\rangle$ with either of two other reflection subgroups. Both intersections are trivial, so both products have size four.
 

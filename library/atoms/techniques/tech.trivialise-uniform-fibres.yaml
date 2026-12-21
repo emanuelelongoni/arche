@@ -24,6 +24,10 @@ relations:
 - relation: catalogue-instance
   target: grp.actions.sections-of-a-family-of-torsors.proof-measure-against-one-section
   reason: Measuring from a section supplies the second coordinate.
+- relation: confusable-with
+  target: tech.choose-a-transversal
+  reason: Choosing representatives may supply the fibre coordinates. Using those coordinates needs no further
+    choice.
 source:
   path: docs/commissions/uniform-fibres-atoms-round-2.md
   original: true
@@ -34,7 +38,8 @@ details:
   instances:
   - grp.cosets.index-multiplicative.proof-refine-the-partition
   - grp.actions.sections-of-a-family-of-torsors.proof-measure-against-one-section
-  near: []
+  near:
+  - tech.choose-a-transversal
 parts:
 - id: cue
   title: When to use it
@@ -52,15 +57,17 @@ body: |-
 
   *The method*
 
-  The value $y=f(x)$ locates the fibre containing $x$. To locate $x$ within it, suppose we are given a bijection $\beta_y:f^{-1}(\{y\})\to D$ for each $y\in f(X)$. Use [[grp.order.uniform-fibres]] to write
+  The value $y=f(x)$ locates the fibre containing $x$. To locate $x$ within it, suppose we are given a bijection $\beta_y:f^{-1}(y)\to D$ for each $y\in f(X)$. Use [[grp.order.uniform-fibres]] to write
   $$X\longrightarrow f(X)\times D,\qquad x\longmapsto(f(x),\beta_{f(x)}(x)).$$
   To read the coordinates $(y,d)$, take $\beta_y^{-1}(d)$. This point already lies over $y$, so reading and writing undo each other.
+
+  Choosing representatives by [[tech.choose-a-transversal]] can supply the bijections $\beta_y$. The coordinate construction works however the family is obtained.
 
   No set need be finite. A family of bijections supplies all the data at once. If we know only that a bijection exists for each fibre, choosing them simultaneously may require choice.
 
   *In use*
 
-  In [[grp.cosets.index-multiplicative.proof-refine-the-partition]], a fine coset $B$ of $K$ lies in one coarse coset $C$ of $H$. A representative $s(C)$ makes $s(C)^{-1}B$ a point of $H/K$. The proof reconstructs $B$ by translating back.
+  In [[grp.cosets.index-multiplicative.proof-refine-the-partition]], for $K\le H\le G$ take $X=G/K$ and $D=H/K$. The map $f$ sends a fine coset $B$ to the coarse coset $C\in G/H$ containing it. A representative $\sigma(C)$ makes $\sigma(C)^{-1}B$ a point of $H/K$. The proof reconstructs $B$ by translating back.
 
   In [[grp.actions.sections-of-a-family-of-torsors.proof-measure-against-one-section]], a section chooses an origin in each fibre. The unique group element carrying that origin to the given point is the second coordinate.
 steps:
@@ -78,3 +85,4 @@ references:
 - grp.actions.sections-of-a-family-of-torsors.proof-measure-against-one-section
 - grp.cosets.index-multiplicative.proof-refine-the-partition
 - grp.order.uniform-fibres
+- tech.choose-a-transversal

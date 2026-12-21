@@ -7,7 +7,8 @@ gist: An element next to its own subgroup can be removed from a set product.
 requires:
 - atom: grp.foundations.subgroup
   capability: apply
-  reason: Closure in both directions makes translation onto.
+  reason: Product closure gives $hH\subseteq H$. Inverse closure lets us write $u=h(h^{-1}u)$ for every $u\in
+    H$.
 - atom: grp.cosets.set-product-laws
   capability: apply
   reason: Associativity exposes the adjacent factors.
@@ -57,15 +58,15 @@ body: |-
 
   Let $H\le G$, $h\in H$ and $a\in G$. The point of [[grp.cosets.set-product-laws]] here is that multiplying by $h$ merely permutes the elements of $H$.
 
-  (a) Every product $hk$ with $k\in H$ belongs to $H$, so $hH\subseteq H$.
+  (a) Every product $hu$ with $u\in H$ belongs to $H$, so $hH\subseteq H$.
 
-  (b) To reach any $k\in H$, start at $h^{-1}k\in H$. Then $k=h(h^{-1}k)$, so $H\subseteq hH$.
+  (b) To reach any $u\in H$, start at $h^{-1}u\in H$. Then $u=h(h^{-1}u)$, so $H\subseteq hH$.
 
-  Thus $ahH=aH$. On the right, $k=(kh^{-1})h$ gives the reverse inclusion for $Hh=H$, and $Hha=Ha$. Neither calculation moves $h$ past $a$.
+  Thus $ahH=aH$. On the right, $u=(uh^{-1})h$ gives the reverse inclusion for $Hh=H$, and $Hha=Ha$. Neither calculation moves $h$ past $a$.
 
   *In use*
 
-  In [[grp.cosets.coset-equality.proof-absorb-into-h]], writing $b=ah$ gives $bH=aH$. In [[grp.cosets.index-multiplicative.proof-refine-the-partition]], replacing $u$ by $uk$ with $k\in K$ changes $suK$ to $sukK$. Absorbing $k$ restores $suK$.
+  In [[grp.cosets.coset-equality.proof-absorb-into-h]], writing $b=ah$ gives $bH=aH$. In [[grp.cosets.index-multiplicative.proof-refine-the-partition]], replacing $h$ by $hk$ with $k\in K$ changes $\sigma(C)hK$ to $\sigma(C)hkK$. Absorbing $k$ restores $\sigma(C)hK$.
 steps:
 - id: absorb
   output: $ahH=aH$ and $Hha=Ha$ for $h\in H$.

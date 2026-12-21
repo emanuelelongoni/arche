@@ -22,6 +22,9 @@ explanation: |-
 
   By part 2, $f(f^{-1}(Y)) = Y \cap \operatorname{im} f = \lbrace 0, 2, 4, 6, 8, 10 \rbrace \cap \lbrace 0, 3, 6, 9 \rbrace = \lbrace 0, 6 \rbrace$, two elements. Directly, $3x$ is even modulo $12$ exactly when $x$ is even, so $f^{-1}(Y) = Y$, and $f(Y) = \lbrace 0, 6 \rbrace$. The round trip has cut $Y$ down to the image.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established in ZMod 12 for f(x) = 3x: the kernel is {0, 4, 8} and the range is {0, 3, 6, 9}; the preimage of the image of {1} is {1, 5, 9}, of card 3; the preimage of the image of {0, 6} is {0, 2, 4, 6, 8, 10}, of card 6; the image of the preimage of {0, 2, 4, 6, 8, 10} is {0, 6}, of card 2."
+  path: lean/Arche/Developments/HomsCorrespondenceSubgroupsOfAQuotient/Check02.lean
+  declaration: Arche.Developments.HomsCorrespondenceSubgroupsOfAQuotient.Check02.certificate
+  scope: "Computes all three round-trip cardinalities for multiplication by 3 in Z/12, directly by finite images and preimages. It does not formalize the alternative calculation by adding the kernel."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

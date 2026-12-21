@@ -27,6 +27,9 @@ explanation: |-
 
   Normality is relative on both sides: $H \trianglelefteq K$ if and only if $H/N \trianglelefteq K/N$. The last paragraph of the statement warns that normality of $H/N$ in $K/N$ gives normality of $H$ in $K$, and not in $G$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established, for every group G and normal subgroup N with projection π: H ↦ π(H) is a bijection from the subgroups of G containing N to the subgroups of G ⧸ N, with inverse S ↦ π⁻¹(S); for N ≤ H ≤ K, the relative indices [K : H] and [π(K) : π(H)] are equal, and H is normal in K if and only if π(H) is normal in π(K). The certificate covers the keyed completion only; the other options are not statements of the theorem and are not certified false in general."
+  path: lean/Arche/Developments/HomsCorrespondenceSubgroupsOfAQuotient/Check04.lean
+  declaration: Arche.Developments.HomsCorrespondenceSubgroupsOfAQuotient.Check04.certificate
+  scope: "For any normal N, proves both inverse identities on the specified subgroups, the union formula, an equivalence of relative coset spaces and relative normality in both directions. For distractors, S₃ with N trivial or total gives a collision, a nonnormal subgroup above N with nonnormal image, the missing empty set, unequal representatives in one fibre and distinct fibres, three wrong index comparisons and a subgroup normal in itself but neither it nor its image normal in the ambient group. These are witness facts, not formalizations of the wording."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

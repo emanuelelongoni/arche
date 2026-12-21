@@ -16,6 +16,9 @@ explanation: |-
 
   So in part 1 surjectivity is spent once, on the round trip that starts in $Q$. That is the round trip the witness of the next claim breaks.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "The key records which steps of the written proof invoke surjectivity, which is a reading of the text and not a theorem. A certificate could establish the mathematics beside it: for every homomorphism f : G → Q with kernel N, not assumed surjective, (a) the image of a subgroup containing N is a subgroup and the preimage of a subgroup contains N, (b) the preimage of the image of A is A for every subgroup A containing N, (c) for N ≤ H ≤ K the relative index of H in K equals that of f(H) in f(K), and H is normal in K if and only if f(H) is normal in f(K); and that the image of the preimage of B equals B for every subgroup B exactly when f is surjective."
+  path: lean/Arche/Developments/HomsCorrespondenceSubgroupsOfAQuotient/Check08.lean
+  declaration: Arche.Developments.HomsCorrespondenceSubgroupsOfAQuotient.Check08.certificate
+  scope: "For any group homomorphism, preimages contain the kernel, the source round trip fixes subgroups above it, and relative coset spaces and normality correspond there. The target round trip fixes every subgroup iff the map is onto, equivalently its range is top. Does not assign uses to prose steps or certify the entire nine-step proof."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

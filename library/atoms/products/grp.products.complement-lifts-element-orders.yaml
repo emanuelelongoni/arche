@@ -1,0 +1,70 @@
+id: grp.products.complement-lifts-element-orders
+kind: statement
+cluster: products
+status: draft
+title: A complement supplies an element of each order found in the quotient
+gist: When a normal subgroup has a complement, every coset holds an element whose order in the group is the order of that coset in the quotient, so one coset with no such element rules a complement out.
+body: |-
+  *The statement*
+
+  Let $N \trianglelefteq G$ and suppose that $N$ has a complement $H$ in $G$ ([[grp.products.complement]]). Let $x$ be an element of the quotient group $G/N$, that is, a coset of $N$. Then $x$ contains an element of $G$ whose order in $G$ equals the order of $x$ in $G/N$; this includes the case in which both orders are infinite. The element of $H$ that lies in $x$ is such an element.
+
+  *The test it gives*
+
+  Read in the other direction, the statement is a test for the absence of a complement. Let $N \trianglelefteq G$. If some coset $x$ of $N$ contains no element whose order equals the order of $x$ in $G/N$, then $N$ has no complement in $G$.
+
+  The orders being compared are always related one way. If $g \in x$ has finite order, then the order of $x$ divides $|g|$ ([[grp.cosets.order-in-quotient]]). So the elements of a coset of finite order $m$ have orders that are multiples of $m$, or infinite order, and the test asks whether the least value that could occur, $m$ itself, does occur.
+
+  *Three cosets that fail the test*
+
+  - (a) In $C_4 = \lbrace 0, 1, 2, 3 \rbrace$ with $N = \lbrace 0, 2 \rbrace$, the coset $\lbrace 1, 3 \rbrace$ has order $2$ in $G/N$, and $1$ and $3$ have order $4$.
+  - (b) In $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ with $N = \lbrace \pm 1 \rbrace$, the coset $\lbrace i, -i \rbrace$ has order $2$ in $G/N$, because $i^2 = -1 \in N$, and $i$ and $-i$ have order $4$.
+  - (c) In $\mathbb{Z}$ with $N = n\mathbb{Z}$ and $n \ge 2$, the coset $1 + n\mathbb{Z}$ has order $n$ in $\mathbb{Z}/n\mathbb{Z}$. It does not contain $0$, and every integer other than $0$ has infinite order.
+
+  So in each of the three the subgroup $N$ has no complement.
+
+  *The converse is false*
+
+  A subgroup $N$ can pass the test at every coset and still have no complement. The witness [[tech.split-with-a-section.false-generators-lift-to-their-orders.witness]] contains a group of order $16$ with a central subgroup $N$ of order $2$ in which every coset of $N$ contains an element of its own order, and $N$ has no complement. The test can only refute.
+parts:
+- id: statement
+  title: The statement
+- id: test
+  title: The test it gives
+  reason: The contrapositive is the form in which the statement is used, since it needs no knowledge of the subgroups of $G$, only of the orders of the elements in one coset.
+- id: instances
+  title: Three cosets that fail the test
+  reason: A finite cyclic group, a non-abelian group and an infinite group fail at one coset each, the last with infinite orders against a finite one.
+- id: converse
+  title: The converse is false
+  reason: Passing the test at every coset is necessary for a complement and not sufficient.
+source:
+  path: docs/vision/maps/complements.md
+  original: true
+references:
+- grp.cosets.order-in-quotient
+- grp.products.complement
+- tech.split-with-a-section.false-generators-lift-to-their-orders.witness
+requires:
+- atom: grp.products.complement
+  capability: state
+  reason: The hypothesis is that a subgroup $H$ with $NH = G$ and $N \cap H = \lbrace e \rbrace$ exists.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The order of a coset $x$ is its order as an element of the group $G/N$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The instances compute the orders of the elements of one coset and compare them with the order of the coset.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: It gives the order of a coset as the least positive $k$ with $g^k \in N$, and that this order divides the order of each element of the coset.
+relations:
+- relation: contrasts-with
+  target: tech.split-with-a-section.false-generators-lift-to-their-orders.witness
+  reason: That witness holds a group of order 16 and a central subgroup of order 2 in which every coset contains an element of its own order, and the subgroup has no complement, so the converse of this statement fails.
+- relation: illuminates
+  target: tech.rule-out-a-complement-by-element-orders
+  reason: The contrapositive of this statement is the reason the first form of that move is valid.
+- relation: uses
+  target: grp.products.complement-is-transversal-subgroup
+  reason: The element named in the conclusion is the one element of the complement in the coset, which exists because a complement is a transversal.

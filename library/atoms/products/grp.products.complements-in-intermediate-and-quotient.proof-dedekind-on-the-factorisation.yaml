@@ -2,18 +2,28 @@ id: grp.products.complements-in-intermediate-and-quotient.proof-dedekind-on-the-
 kind: proof
 cluster: products
 status: draft
+title: Intersect the factorisation
+gist: Dedekind's law carries the factorisation of the group into the two factors down to any subgroup containing one of them, and a computation with cosets handles the quotient.
 body: |-
-  **Proof of the theorem on subgroups and quotients: intersect the factorisation.**
+  *The idea*
 
-  *Idea.* Dedekind's law lets the factorisation $G = NH$ pass to any subgroup that contains one of the two factors.
+  Dedekind's law lets the factorisation $G = NH$ pass to any subgroup that contains one of the two factors.
 
-  Dedekind's law ([[grp.cosets.dedekind-law]]) says: if $A \le C$ then $A(B \cap C) = AB \cap C$ for subgroups $A, B, C$.
+  *The argument*
 
-  *Part 1.* With $A = N$, $B = H$, $C = K$: $N(H \cap K) = NH \cap K = G \cap K = K$. Also $N \cap (K \cap H) \subseteq N \cap H = \lbrace e \rbrace$, and $N \trianglelefteq K$ because $N$ is normal in $G$. So $K \cap H$ is a complement of $N$ in $K$. This is part 1 of [[grp.products.semidirect-intermediate-subgroups]].
+  Let $N \trianglelefteq G$ and let $H$ be a complement of $N$ in $G$, so that $NH = G$ and $N \cap H = \lbrace e \rbrace$. Dedekind's law ([[grp.cosets.dedekind-law]]) says: if $A \le C$ then $A(B \cap C) = AB \cap C$ for subgroups $A, B, C$.
 
-  *Part 2.* With $A = H$, $B = N$, $C = L$: $H(N \cap L) = HN \cap L = L$, using $HN = NH = G$, which holds because $N$ is normal. The subgroup $L \cap N$ is normal in $L$: for $l \in L$, $l(L \cap N)l^{-1} \subseteq L \cap lNl^{-1} = L \cap N$. So $(L \cap N)H = H(L \cap N) = L$, the first equality because the product of a normal subgroup and a subgroup does not depend on the order. Finally $(L \cap N) \cap H \subseteq N \cap H = \lbrace e \rbrace$.
+  *Step 1.* If $N \le K \le G$, then $K \cap H$ is a complement of $N$ in $K$. With $A = N$, $B = H$, $C = K$: $N(H \cap K) = NH \cap K = G \cap K = K$. Also $N \cap (K \cap H) \subseteq N \cap H = \lbrace e \rbrace$, and $N \trianglelefteq K$ because $N$ is normal in $G$. So $K \cap H$ is a complement of $N$ in $K$. The statement [[grp.products.semidirect-intermediate-subgroups]] records this as $K = N \rtimes (K \cap H)$.
 
-  *Part 3.* This is part 2 of [[grp.products.semidirect-intermediate-subgroups]]. Directly: $N/M$ is the image of the normal subgroup $N$ under the surjection $G \to G/M$, so it is normal. The products are $(N/M)(HM/M) = NHM/M = G/M$. If a coset $xM$ lies in both $N/M$ and $HM/M$, then $xM = nM = hM$ with $n \in N$ and $h \in H$; so $h \in nM \subseteq N$, because $M \le N$, hence $h \in N \cap H = \lbrace e \rbrace$ and $xM = M$. $\blacksquare$
+  *Step 2.* If $H \le L \le G$, then $L \cap N \trianglelefteq L$ and $H$ is a complement of $L \cap N$ in $L$. With $A = H$, $B = N$, $C = L$: $H(N \cap L) = HN \cap L = L$, using $HN = NH = G$, which holds because $N$ is normal. The subgroup $L \cap N$ is normal in $L$: for $l \in L$, $l(L \cap N)l^{-1} \subseteq L \cap lNl^{-1} = L \cap N$. So $(L \cap N)H = H(L \cap N) = L$, the first equality because the product of a normal subgroup and a subgroup does not depend on the order. Finally $(L \cap N) \cap H \subseteq N \cap H = \lbrace e \rbrace$.
+
+  *Step 3.* If $M \trianglelefteq G$ and $M \le N$, then $N/M \trianglelefteq G/M$ and $HM/M$ is a complement of $N/M$ in $G/M$. The statement [[grp.products.semidirect-intermediate-subgroups]] records this as $G/M = (N/M) \rtimes (HM/M)$. Directly: $N/M$ is the image of the normal subgroup $N$ under the surjection $G \to G/M$, so it is normal. The products are $(N/M)(HM/M) = NHM/M = G/M$. If a coset $xM$ lies in both $N/M$ and $HM/M$, then $xM = nM = hM$ with $n \in N$ and $h \in H$; so $h \in nM \subseteq N$, because $M \le N$, hence $h \in N \cap H = \lbrace e \rbrace$ and $xM = M$. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The first two steps are one application of the law each, with the roles of $N$ and $H$ exchanged, and the third works in the quotient without it.
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 389
@@ -49,3 +59,51 @@ requires:
 - atom: grp.products.complement
   capability: apply
   reason: Test for trivial intersection and full product in each of the three settings.
+- atom: grp.products.semidirect-intermediate-subgroups
+  capability: read
+  reason: The first and third steps name it as the place where the same two conclusions are stated for semidirect products.
+steps:
+- id: s1
+  title: A subgroup containing the normal subgroup
+  output: If $N \le K \le G$, then $K \cap H$ is a complement of $N$ in $K$.
+- id: s2
+  title: A subgroup containing the complement
+  output: If $H \le L \le G$, then $L \cap N \trianglelefteq L$ and $H$ is a complement of $L \cap N$ in $L$.
+- id: s3
+  title: A quotient by a normal subgroup inside the normal subgroup
+  output: If $M \trianglelefteq G$ and $M \le N$, then $N/M \trianglelefteq G/M$ and $HM/M$ is a complement of $N/M$ in $G/M$.
+hypotheses:
+- hypothesis: $N$ is normal in $G$
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: The step s1 uses it for $N \trianglelefteq K$, the step s2 for $HN = NH$ and for the normality of $L \cap N$ in $L$, and the step s3 for the normality of $N/M$.
+- hypothesis: $NH = G$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $N \cap H = \lbrace e \rbrace$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $N \le K \le G$
+  used_in:
+  - s1
+  note: The inclusion $N \le K$ is the condition $A \le C$ of the law.
+- hypothesis: $H \le L \le G$
+  used_in:
+  - s2
+  note: The inclusion $H \le L$ is the condition $A \le C$ of the law.
+- hypothesis: $M$ is normal in $G$ and $M \le N$
+  used_in:
+  - s3
+  note: Normality gives the quotient group $G/M$, and $M \le N$ gives $nM \subseteq N$.
+techniques:
+- atom: tech.apply-dedekind-modular-law
+  citation: Steps 1 and 2 each intersect the factorisation $G = NH$ with a subgroup containing one factor.
+  span:
+  - s1
+  - s2

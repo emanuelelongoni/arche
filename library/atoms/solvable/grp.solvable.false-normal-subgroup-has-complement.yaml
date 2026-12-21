@@ -2,10 +2,16 @@ id: grp.solvable.false-normal-subgroup-has-complement
 kind: refuted-claim
 cluster: solvable
 status: draft
+title: A normal subgroup of a finite group need not have a complement
+gist: Without coprime order and index, the conclusion of the Schur–Zassenhaus theorem can fail.
 body: |-
-  **False: "every normal subgroup of a finite group has a complement."**
+  *The false claim*
 
-  *Why it is tempting.* It holds in every example of a normal Hall subgroup ([[grp.solvable.pair-complements-in-d5-and-a4]], [[grp.solvable.eg-normal-hall-subgroups-of-small-groups]], [[grp.solvable.eg-sl2-f3-complement-of-q8]], [[grp.solvable.eg-groups-of-order-42-are-semidirect]]), and in an abelian group of square-free order every subgroup is a direct factor.
+  Every normal subgroup of a finite group has a complement.
+
+  *Why it is tempting*
+
+  It holds in every example of a normal Hall subgroup ([[grp.solvable.pair-complements-in-d5-and-a4]], [[grp.solvable.eg-normal-hall-subgroups-of-small-groups]], [[grp.solvable.eg-sl2-f3-complement-of-q8]], [[grp.solvable.eg-groups-of-order-42-are-semidirect]]), and in an abelian group of square-free order every subgroup is a direct factor.
 source:
   path: lessons/groups/solvable/07-schur-zassenhaus.md
   first: 487
@@ -15,3 +21,17 @@ references:
 - grp.solvable.eg-normal-hall-subgroups-of-small-groups
 - grp.solvable.eg-sl2-f3-complement-of-q8
 - grp.solvable.pair-complements-in-d5-and-a4
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: Every example of a normal Hall subgroup has a complement, and the claim forgets the condition on the orders.
+requires:
+- atom: grp.products.complement
+  capability: state
+  reason: The claim asserts that a subgroup satisfying the two conditions of that definition exists for every normal subgroup of a finite group.
+relations:
+- relation: specialises
+  target: grp.products.false-quotient-lifts-to-subgroup
+  reason: That claim is made for all groups and this one for finite groups only; the restriction does not rescue it, since the witness C₄ of that claim is finite.

@@ -2,12 +2,33 @@ id: grp.abelian.false-every-subgroup-is-a-summand
 kind: refuted-claim
 cluster: abelian
 status: draft
+title: Not every subgroup of an abelian group is a direct summand
+gist: In an abelian group every subgroup is normal and commutes with everything, and still a subgroup that is not divisible may have no complement.
 body: |-
-  **False: "every subgroup of an abelian group is a direct summand" (divisibility of the subgroup, dropped).**
+  *The false claim*
 
-  *Why it is tempting.* Every subspace of a vector space has a complementary subspace, and every subgroup of an elementary abelian $p$-group is a summand for that reason.
+  Every subgroup of an abelian group is a direct summand. This is [[grp.abelian.divisible-subgroup-is-summand]] with the divisibility of the subgroup dropped.
+
+  *Why it is tempting*
+
+  Every subspace of a vector space has a complementary subspace, and every subgroup of an elementary abelian $p$-group is a summand for that reason.
 source:
   path: lessons/groups/abelian/11-divisible.md
   first: 661
   last: 669
-references: []
+references:
+- grp.abelian.divisible-subgroup-is-summand
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: Vector spaces, and the abelian groups that are vector spaces over a field of prime order, have complements for every subspace.
+requires:
+- atom: grp.abelian.divisible-subgroup-is-summand
+  capability: state
+  reason: The claim is that theorem with one hypothesis removed, and a direct summand is defined there by $D + C = G$ and $D \cap C = 0$.
+relations:
+- relation: specialises
+  target: grp.products.false-quotient-lifts-to-subgroup
+  reason: In an abelian group every subgroup is normal and a complement is the same thing as a complementary direct summand, so this is that claim restricted to abelian groups; the restriction does not rescue it.

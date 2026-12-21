@@ -1,0 +1,89 @@
+id: grp.products.complement-lifts-element-orders.proof-restrict-the-projection
+kind: proof
+cluster: products
+status: draft
+proves: grp.products.complement-lifts-element-orders
+title: Restrict the projection to the complement
+gist: The projection onto the quotient is an isomorphism when restricted to a complement, and an isomorphism does not change the order of an element.
+body: |-
+  *The idea*
+
+  A complement is a copy of the quotient inside the group, and the copying map is the projection. An isomorphism keeps the order of every element, so each coset has, in the complement, an element of its own order.
+
+  *The argument*
+
+  Let $N \trianglelefteq G$, let $H$ be a complement of $N$ in $G$, and let $\pi : G \to G/N$, $\pi(g) = gN$, be the projection ([[grp.homs.canonical-projection]]).
+
+  *Step 1.* The restriction of $\pi$ to $H$ is an isomorphism $H \to G/N$. Since $H$ is a complement of $N$, the group $G$ is the internal semidirect product of $N$ and $H$ ([[grp.products.complement]]), and for such a product the map $h \mapsto hN$ is an isomorphism from $H$ onto $G/N$ ([[grp.products.semidirect-unique-factorisation]]). This map is the restriction of $\pi$ to $H$.
+
+  *Step 2.* Every coset $x$ of $N$ contains an element whose order in $G$ is the order of $x$ in $G/N$. By Step 1 there is exactly one $h \in H$ with $hN = x$, and $h \in hN = x$. An isomorphism sends each element to an element of the same order, finite or infinite ([[grp.homs.isomorphism-preserves-element-orders]]), so the order of $h$ in $H$ equals the order of $x$ in $G/N$. The order of $h$ in $H$ is its order in $G$, because the powers of $h$ are the same elements in both groups.
+
+  *Step 3.* If some coset of $N$ contains no element of its own order, then $N$ has no complement. This is the contrapositive of Step 2: if $N$ had a complement, Step 2 would give every coset such an element. $\blacksquare$
+
+  *Remarks*
+
+  The proof uses a complement only through the isomorphism of Step 1. The same argument applies to any subgroup $H$ of $G$ on which $\pi$ restricts to an isomorphism onto $G/N$, and by [[grp.products.complement-is-transversal-subgroup]] those subgroups are exactly the complements, so nothing is gained.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: It names the element of the coset that has the right order, which is the element of the complement in that coset.
+- id: remarks
+  title: Remarks
+  reason: Only the isomorphism of the complement with the quotient is used, and that property characterises complements.
+source:
+  path: docs/vision/maps/complements.md
+  original: true
+references:
+- grp.homs.canonical-projection
+- grp.homs.isomorphism-preserves-element-orders
+- grp.products.complement
+- grp.products.complement-is-transversal-subgroup
+- grp.products.semidirect-unique-factorisation
+requires:
+- atom: grp.products.complement
+  capability: state
+  reason: Step 1 starts from the two conditions on $H$ and reads them as an internal semidirect product.
+- atom: grp.products.semidirect-unique-factorisation
+  capability: apply
+  reason: Step 1 takes from it that $h \mapsto hN$ is an isomorphism from the complement onto the quotient.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: The isomorphism of Step 1 is the projection $g \mapsto gN$ restricted to $H$.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: Step 2 applies it to the isomorphism $H \to G/N$ and the element $h$, with infinite order allowed.
+relations:
+- relation: uses
+  target: grp.products.complement-is-transversal-subgroup
+  reason: The remark uses that a subgroup on which the projection is a bijection onto the quotient is a transversal, hence a complement.
+steps:
+- id: s1
+  title: The projection restricted to the complement
+  output: The restriction of $\pi$ to $H$ is an isomorphism $H \to G/N$.
+- id: s2
+  title: The element of the complement in a coset
+  output: Every coset $x$ of $N$ contains an element whose order in $G$ is the order of $x$ in $G/N$.
+  after:
+  - s1
+- id: s3
+  title: The contrapositive
+  output: If some coset of $N$ contains no element of its own order, then $N$ has no complement.
+  after:
+  - s2
+hypotheses:
+- hypothesis: $N$ is normal in $G$
+  used_in:
+  - s1
+  note: It makes $G/N$ a group and $\pi$ a homomorphism, and the definition of a complement asks for it.
+- hypothesis: $N$ has a complement $H$ in $G$
+  used_in:
+  - s1
+  - s2
+  note: The step s1 uses both conditions on $H$ through the cited isomorphism. The step s2 takes its element from $H$.
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: Step 2 carries the order of a coset back along the isomorphism of the complement with the quotient.
+  span:
+  - s2

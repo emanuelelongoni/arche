@@ -2,13 +2,36 @@ id: grp.products.false-complement-passes-to-smaller-normal
 kind: refuted-claim
 cluster: products
 status: draft
+title: A complement does not pass to a smaller normal subgroup
+gist: A normal subgroup inside a complemented one can itself have no complement.
 body: |-
-  **False statement.** *If $N$ has a complement in $G$, then so does every normal subgroup of $G$ contained in $N$.*
+  *The false claim*
 
-  *Why it is tempting.* A complement passes to every subgroup containing $N$ and to every quotient by a normal subgroup inside $N$ ([[grp.products.complements-in-intermediate-and-quotient]]); one expects it to pass downwards too.
+  If $N$ has a complement in $G$, then so does every normal subgroup of $G$ contained in $N$.
+
+  *Why it is tempting*
+
+  A complement passes to every subgroup containing $N$ and to every quotient by a normal subgroup inside $N$ ([[grp.products.complements-in-intermediate-and-quotient]]); one expects it to pass downwards too.
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 466
   last: 474
 references:
 - grp.products.complements-in-intermediate-and-quotient
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: The true statement passes complements in two directions, and the claim adds the third.
+requires:
+- atom: grp.products.complement
+  capability: state
+  reason: The claim is about which normal subgroups have a subgroup satisfying the two conditions of that definition.
+- atom: grp.products.complements-in-intermediate-and-quotient
+  capability: state
+  reason: The claim extends its two true directions, to larger subgroups and to quotients, by a third.
+relations:
+- relation: contrasts-with
+  target: grp.products.complements-in-intermediate-and-quotient
+  reason: That statement proves the passage to subgroups containing N and to quotients by normal subgroups inside N; this claim is the passage to normal subgroups inside N, which fails.

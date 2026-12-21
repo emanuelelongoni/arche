@@ -2,8 +2,10 @@ id: grp.products.complements-in-intermediate-and-quotient
 kind: statement
 cluster: products
 status: draft
+title: Complements in subgroups and quotients
+gist: A complement of a normal subgroup yields a complement in every subgroup containing either factor and in every quotient by a normal subgroup inside it.
 body: |-
-  **Theorem (complements in subgroups and quotients).** Let $H$ be a complement of $N$ in $G$.
+  Let $N \trianglelefteq G$ and let $H$ be a complement of $N$ in $G$ ([[grp.products.complement]]).
 
   1. If $N \le K \le G$, then $K \cap H$ is a complement of $N$ in $K$.
   2. If $H \le L \le G$, then $L \cap N \trianglelefteq L$ and $H$ is a complement of $L \cap N$ in $L$.
@@ -15,8 +17,19 @@ source:
   first: 226
   last: 234
 references:
+- grp.products.complement
 - grp.products.false-complement-passes-to-smaller-normal
+requires:
+- atom: grp.products.complement
+  capability: state
+  reason: The hypothesis and all three conclusions are instances of the two conditions on a complement, in $G$, in $K$, in $L$ and in $G/M$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The third conclusion is about the subgroups $N/M$ and $HM/M$ of the quotient group $G/M$.
 relations:
+- relation: contrasts-with
+  target: grp.products.false-complement-passes-to-smaller-normal
+  reason: This statement passes a complement up to subgroups containing N and to quotients by subgroups of N; that claim asks for the passage down to a normal subgroup inside N, and is false.
 - relation: uses
   target: grp.products.semidirect-intermediate-subgroups
   reason: Parts 1 and 3 are that theorem read with H as a complement, and the proof cites it for them;

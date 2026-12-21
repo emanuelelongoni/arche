@@ -1,0 +1,30 @@
+id: dev.grp.actions.orbit-equation.size-and-orbits.check-09
+development: dev.grp.actions.orbit-equation.size-and-orbits
+about:
+  atom: grp.actions.orbit-of-size-prime-to-p
+capability: apply
+form: blanks
+question: |-
+  A group $G$ of order $72 = 2^3 \cdot 3^2$ acts on a set $X$ of $10$ points. Read off what the statement gives for each of the two primes, in its notation: $p^n$ is the largest power of $p$ dividing $|G|$.
+blanks:
+  text: |-
+    For $p = 3$: the prime $3$ does not divide $10$, so assertions (a) and (b) apply, and they give a point $x$ with $|G_x|$ divisible by $p^n =$ {{1}}.
+
+    For $p = 2$: the prime $2$ divides $10$, so (a) and (b) do not apply. The least $k$ for which $2^{k+1}$ does not divide $10$ is {{2}}, and for that $k$ assertions (c) and (d) give a point $x$ with $|G_x|$ divisible by $p^{n-k} =$ {{3}}.
+  items:
+  - options: ["3", "8", "9", "72"]
+    answer: 2
+  - options: ["0", "1", "2", "3"]
+    answer: 1
+  - options: ["2", "4", "8"]
+    answer: 1
+explanation: |-
+  For $p = 3$ the exponent is $n = 2$, so $p^n = 9$: some point has an orbit of size not divisible by $3$, and the order of its stabiliser is divisible by $9$.
+
+  For $p = 2$ the exponent is $n = 3$. Since $2$ divides $10$, the value $k = 0$ is not allowed; since $4$ does not divide $10$, the value $k = 1$ is. So $p^{n-k} = 2^{3-1} = 4$: some point has an orbit of size not divisible by $4$, and the order of its stabiliser is divisible by $4$.
+
+  The graded form also applies with $k = 2$ and $k = 3$, because $8$ and $16$ do not divide $10$ either, but it then gives less: divisibility by $2$, and by $1$.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified. Arithmetic: the largest power of 3 dividing 72 is 9 (not 3, 8 or 72); 2 divides 10 and 4 does not, so the least k with 2^(k+1) not dividing 10 is 1 (not 0, 2 or 3); the largest power of 2 dividing 72 is 2^3, and 2^(3-1) = 4 (not 2 or 8). And the two instances of the statement: for any group of order 72 acting on a type with 10 elements, some point has an orbit of size not divisible by 3 and every such point has a stabiliser of order divisible by 9; some point has an orbit of size not divisible by 4 and every such point has a stabiliser of order divisible by 4."

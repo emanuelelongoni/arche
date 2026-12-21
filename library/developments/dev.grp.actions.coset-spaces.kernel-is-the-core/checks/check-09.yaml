@@ -22,6 +22,9 @@ explanation: |-
 
   The trivial subgroup has trivial core, which gives $n = 6$: the action of $S_3$ on itself by left multiplication. A subgroup of order $2$ has trivial core, because the three of them are conjugate and meet in $\lbrace e \rbrace$; this gives $n = 3$. The subgroup $A_3$ is normal, so its core is $A_3$, and it is the only subgroup of index $2$; so there is no faithful transitive action on $2$ points. The only subgroup of index $1$ is $S_3$, whose core is $S_3$; so there is none on $1$ point.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified. For any group G and whole number n ≥ 1: G has a faithful action with one orbit on a type of n elements if and only if G has a subgroup of index n the intersection of whose conjugates is trivial. In Equiv.Perm (Fin 3): the subgroups are exactly the six named, of indices 6, 3, 3, 3, 2, 1; the intersection of conjugates is trivial for the trivial subgroup and for each subgroup of order 2, and is the subgroup itself for A₃ and for the whole group. Hence the values of n among 1, 2, 3, 4, 6 for which such an action exists are 3 and 6."
+  path: lean/Arche/Developments/ActionsCosetSpacesKernelIsTheCore/Check09.lean
+  declaration: Arche.Developments.ActionsCosetSpacesKernelIsTheCore.Check09.certificate
+  scope: "Proves existence at 3 and 6 and impossibility at 1, 2 and 4 for S₃. Uses the degree bound and index divisibility instead of classifying all subgroups."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6 (Codex)"

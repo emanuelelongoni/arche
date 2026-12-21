@@ -13,7 +13,7 @@ body: |-
 
   *Step 2.* If the condition holds, $H$ is normal. If the condition holds, part 2 of [[grp.cosets.compatible-partition-is-normal-cosets]] says that the block containing $e$ is a normal subgroup; that block is $eH = H$.
 
-  *Step 3.* If $H$ is normal, the set product $(aH)(bH)$ is the coset $abH$. For this direction, part 1 of that theorem cannot be quoted, since its proof in [[grp.cosets.compatible-partition-is-normal-cosets.proof-block-of-the-identity]] rests on the theorem being proved here; instead use condition 7 of [[grp.cosets.normal-subgroup]]. If $H$ is normal, the set product $(aH)(bH)$ is the coset $abH$.
+  *Step 3.* If $H$ is normal, the set product $(aH)(bH)$ is the coset $abH$. For this direction, part 1 of that theorem cannot be quoted, since its proof in [[grp.cosets.compatible-partition-is-normal-cosets.proof-block-of-the-identity]] rests on the theorem being proved here; instead use condition 7 of [[grp.cosets.normal-subgroup]], which says exactly this.
 
   *Step 4.* So the rule is well defined when $H$ is normal. If $aH = a'H$ and $bH = b'H$, then $a'b'$ lies in the set product $(a'H)(b'H) = (aH)(bH) = abH$, so $a'b'H = abH$. $\blacksquare$
 source:
@@ -90,6 +90,14 @@ steps:
   after:
   - s3
 hypotheses:
+- hypothesis: G is a group
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  note: 's1 and s4: that the left cosets partition G; s2 and s3 through the theorem on compatible partitions
+    and the equivalence of the forms of normality, both of which use inverses.'
 - hypothesis: H is a subgroup of G
   used_in:
   - s1

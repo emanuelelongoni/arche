@@ -48,6 +48,11 @@ steps:
 - id: s2
   output: $na = a n''$ with $n'' = a^{-1} n a \in N$.
 hypotheses:
+- hypothesis: G is a group
+  used_in:
+  - s1
+  - s2
+  note: Both steps cancel a against its inverse.
 - hypothesis: N is normal in G
   used_in:
   - s1

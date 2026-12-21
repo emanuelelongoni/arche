@@ -9,9 +9,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If $H$ is normal, new representatives differ from the old by elements of $H$. Let $aH = a'H$ and $bH = b'H$. By [[grp.cosets.coset-equality]], $a' = an$ and $b' = bn'$ for some $n, n' \in H$.
+  *Step 1.* New representatives differ from the old by elements of $H$. Let $aH = a'H$ and $bH = b'H$. By [[grp.cosets.coset-equality]], $a' = an$ and $b' = bn'$ for some $n, n' \in H$.
 
-  *Step 2.* Then $a'b' = a\,b\,n''\,n'$ with $n'' \in H$. By [[grp.cosets.move-past-normal]], $nb = b n''$ with $n'' = b^{-1} n b \in H$. So
+  *Step 2.* If $H$ is normal, then $a'b' = a\,b\,n''\,n'$ with $n'' \in H$. By [[grp.cosets.move-past-normal]], $nb = b n''$ with $n'' = b^{-1} n b \in H$. So
 
   $$a'b' = a\,n\,b\,n' = a\,b\,n''\,n' .$$
 
@@ -79,6 +79,14 @@ steps:
   after:
   - s4
 hypotheses:
+- hypothesis: G is a group
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s5
+  note: s1, s3 and s5 through grp.cosets.coset-equality; s2 conjugates n by the inverse of b; s5 lets
+    g be the inverse of b.
 - hypothesis: H is a subgroup of G
   used_in:
   - s1

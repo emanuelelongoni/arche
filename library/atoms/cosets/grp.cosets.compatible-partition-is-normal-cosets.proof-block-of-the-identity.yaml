@@ -25,7 +25,7 @@ body: |-
 
   *Where inverses are used*
 
-  The proof uses inverses in three places: to show $x^{-1} \in N$, to conjugate by $g$ (multiplying on the right by $g^{-1}$), and to pass from $a \sim b$ to $e \sim a^{-1}b$. In a monoid none of these steps is available, and the theorem fails there ([[grp.cosets.false-compatible-partition-in-a-monoid]]). A second proof, which multiplies whole blocks as sets and never moves a relation to the identity, is given for the same theorem in the language of congruences: [[grp.order.congruence-on-group.proof-set-product-of-cosets]].
+  The proof uses inverses in three places: to show $x^{-1} \in N$, to conjugate by $g$ (multiplying on the right by $g^{-1}$), and to pass from $a \sim b$ to $e \sim a^{-1}b$. In a monoid none of these steps is available, and the theorem fails there ([[grp.cosets.false-compatible-partition-in-a-monoid]]). A second proof, which works with whole blocks multiplied as sets, is given for the same theorem in the language of congruences: [[grp.order.congruence-on-group.proof-set-product-of-cosets]].
 source:
   path: lessons/groups/cosets/11-quotient-group.md
   first: 310
@@ -145,7 +145,7 @@ relations:
 - relation: contrasts-with
   target: grp.order.congruence-on-group.proof-set-product-of-cosets
   reason: That proof reaches the same conclusions for a congruence by multiplying whole classes as sets;
-    this one translates each relation to the identity.
+    this one works element by element, translating each relation to the identity.
 - relation: same-idea-as
   target: grp.order.congruence-on-group.proof-class-of-the-identity
   reason: That proof makes the same translation to the identity for a congruence, and shows closure, inverses

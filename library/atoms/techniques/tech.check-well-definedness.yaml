@@ -17,7 +17,11 @@ body: |-
 
   (b) When the definition makes several choices, change one of them while the others stay fixed, and join the steps; this is enough because equality is transitive ([[tech.change-one-argument-at-a-time]]).
 
-  (c) What the check gives is a map, or an operation, on the objects themselves, and nothing else. That the map is a homomorphism, is injective or is surjective are separate statements. Injectivity is the converse of what was checked, "same output, so same object" against "same object, so same output", and the two are easily mistaken for each other ([[grp.order.false-well-defined-so-injective]]).
+  (c) When two names are not linked by a formula that can be used (two bases, two factorisations, two decompositions), show that $f(a)$ equals a quantity $Q(A)$ defined with no choice at all. Then $f(a) = Q(A) = f(a')$.
+
+  (d) When the definition chooses a whole transversal, one name for each of many objects at once, write the second transversal in terms of the first, $s_i = t_i k_i$, and follow how each piece of the output changes. Often each piece does change, and only some combination of the pieces does not.
+
+  (e) What the check gives is a map, or an operation, on the objects themselves, and nothing else. That the map is a homomorphism, is injective or is surjective are separate statements. Injectivity is the converse of what was checked, "same output, so same object" against "same object, so same output", and the two are easily mistaken for each other ([[grp.order.false-well-defined-so-injective]]).
 
   *In use*
 
@@ -108,8 +112,8 @@ parts:
     uses one of its names.'
 - id: method
   title: The method
-  reason: The check needs a computable test for when two names agree, and it delivers a map and no further
-    property of it.
+  reason: The check needs a computable test for when two names agree, takes a different form when there
+    is none, and delivers a map and no further property of it.
 - id: use
   title: In use
   reason: For the product of cosets the check succeeds exactly for normal subgroups, and one instance

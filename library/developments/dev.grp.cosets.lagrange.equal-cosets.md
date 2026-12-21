@@ -16,7 +16,7 @@ assumes:
   - {atom: grp.cosets.coset, capability: read}
 ---
 
-If $H$ is a subgroup of a finite group $G$, then $|H|$ divides $|G|$. This is Lagrange's theorem, and it is usually the first theorem about groups that surprises. A subgroup of a group of order $12$ may have $1$, $2$, $3$, $4$, $6$ or $12$ elements and never $5$, whatever the group is and however the subgroup arose.
+If $H$ is a subgroup of a finite group $G$, then $|H|$ divides $|G|$. This is Lagrange's theorem, and it is usually the first theorem about groups that surprises. A subgroup of a group of order $12$ may have $1, 2, 3, 4, 6$ or $12$ elements and never $5$, whatever the group is and however the subgroup arose.
 
 A statement that one number divides another says that something comes in equal portions. The equation $|G| = m \cdot |H|$ says that $G$ can be laid out in $m$ rows with $|H|$ elements in each. This development is about the rows: what they are, why no two of them overlap, and why they all have the same length. We shall arrange the argument so that each of these three questions is answered separately, because they are not equally deep and they do not use the same hypotheses. We shall also arrange it so that the answer can be used again. The same count returns several times in the developments that follow this one, each time with a different subgroup in the place of $H$, and Lagrange's theorem is the one case where that subgroup is in plain view.
 
@@ -72,7 +72,13 @@ One condition on $H$ pays for each property, as the idea of the proof says. A go
 
 ::check check-03
 
-For the non-negative integers $M$ the translates $a + M$ are nested, each containing the next, and no two of them are disjoint. Here is the companion case, a set that contains inverses and lacks closure under the operation.
+The library keeps this case as a false claim with its witness.
+
+::atom grp.cosets.false-translates-of-a-submonoid-partition
+
+::atom grp.cosets.false-translates-of-a-submonoid-partition.witness
+
+Here is the companion case, a set that contains inverses and lacks closure under the operation.
 
 ::atom grp.cosets.false-translates-of-any-subset-partition
 

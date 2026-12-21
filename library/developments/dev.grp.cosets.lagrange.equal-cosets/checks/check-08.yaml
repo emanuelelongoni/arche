@@ -21,5 +21,7 @@ explanation: |-
 lean:
   path: lean/Arche/Developments/LagrangeEqualCosets/Check08.lean
   declaration: Arche.Developments.LagrangeEqualCosets.Check08.certificate
-  status: uncertified
-  reason: certificate not yet written
+  scope: "In ℤ with zmultiples 2 and zmultiples 3: n ↦ 2n is a bijection of ℤ with 2ℤ, which is a proper subgroup (option 1 false); every coset a + 2ℤ is in bijection with 2ℤ; ℤ is in bijection with (ℤ ⧸ 2ℤ) × 2ℤ; 2ℤ and 3ℤ are in bijection and have indices 2 and 3, so option 4 fails as a universal statement."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

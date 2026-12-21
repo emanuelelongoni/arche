@@ -21,5 +21,7 @@ explanation: |-
 lean:
   path: lean/Arche/Developments/LagrangeEqualCosets/Check03.lean
   declaration: Arche.Developments.LagrangeEqualCosets.Check03.certificate
-  status: uncertified
-  reason: certificate not yet written
+  scope: "In ℤ with M = {n | 0 ≤ n} and R a b defined as −a + b ∈ M: M contains 0, is closed under addition and not under negation; R is reflexive and transitive, is not symmetric (R 0 1 and not R 1 0), is not an equivalence relation, and is the relation a ≤ b. So the keyed option holds and each of the other three fails."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

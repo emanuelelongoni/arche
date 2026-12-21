@@ -1,0 +1,25 @@
+id: dev.grp.actions.fixed-point-congruence.modulo-p.check-03
+development: dev.grp.actions.fixed-point-congruence.modulo-p
+about:
+  atom: grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p
+capability: explain
+form: match
+question: |-
+  The proof by orbit sizes has three steps. For each hypothesis of the theorem, choose the step at which the proof first calls on it.
+match:
+  left:
+  - "The order of $G$ is $p^n$"
+  - "The number $p$ is a prime"
+  - "The set $X$ is finite"
+  right: ["Step 1", "Step 2", "Step 3"]
+  answer: [0, 1, 2]
+explanation: |-
+  Step 1 writes the size of an orbit as $p^n / |G_x|$, and for that it needs the order of $G$. It would be as true with any number in the place of $p$.
+
+  Step 2 lists the divisors of $p^n$ as $1, p, \dots, p^n$, and that list is right because $p$ is a prime. For a number that is not a prime it can be wrong: $2$ divides $4^1$, and $2$ is neither a power of $4$ nor a multiple of $4$.
+
+  Step 3 uses the orbit equation, which is an equation between whole numbers and is stated for a finite set. Steps 1 and 2 concern one orbit at a time, and an orbit of a finite group is finite whether or not $X$ is.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "A certificate cannot decide where a written proof uses a hypothesis. To be proved instead, as the facts the key rests on: for a finite group G of order m acting on any type, each orbit is finite of size m / |G_x| (no primality, no finiteness of X); for p prime, every positive divisor of pⁿ is pᵗ with t ≤ n, while 2 divides 4 and is not a power of 4; for a finite type X, |X| is the number of fixed points plus the sum of the sizes of the other orbits. That the key matches the written steps is the writer's reading, and agrees with the hypotheses recorded on the proof atom."

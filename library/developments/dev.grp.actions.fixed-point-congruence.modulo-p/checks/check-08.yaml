@@ -1,0 +1,26 @@
+id: dev.grp.actions.fixed-point-congruence.modulo-p.check-08
+development: dev.grp.actions.fixed-point-congruence.modulo-p
+about:
+  atom: grp.actions.false-congruence-modulo-group-order
+capability: explain
+form: choice
+question: |-
+  Select every number $m$ for which the following is true: for every group $G$ of order $8$ and every action of $G$ on a finite set $X$, $|\operatorname{Fix}_G(X)| \equiv |X| \pmod m$.
+choice:
+  multiple: true
+  options:
+  - "$m = 2$"
+  - "$m = 4$"
+  - "$m = 8$"
+  - "$m = 3$"
+  answer: [0]
+explanation: |-
+  $8 = 2^3$, so the congruence holds modulo $2$ for every such action: that is the theorem.
+
+  One action disposes of the other three. Let $C_8 = \langle g \rangle$ act on two points with $g$ exchanging them; this is well defined because exchanging eight times is the identity. No point is fixed, so the difference between the number of points and the number of fixed points is $2$, and $2$ is not a multiple of $4$, of $8$ or of $3$.
+
+  The orbit of this action has size $2$, although the group has order $8$: the stabiliser of each point is $\langle g^2 \rangle$, of order $4$.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be proved: for every action of a group of order 8 on a finite type, the number of points fixed by the whole group is congruent to the number of points modulo 2. To be exhibited: the action of ZMod 8 on Fin 2 in which 1 acts as the swap is well defined, fixes no point, and has 2 ≢ 0 modulo 4, modulo 8 and modulo 3."

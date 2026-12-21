@@ -14,6 +14,9 @@ explanation: |-
 
   Step 1 uses that $X$ is finite, to add the sizes of the orbits; it asks nothing of $G$. Steps 2 and 3 rename the terms of that sum. They use that the orbit of $x$ has $[G : G_x]$ points, which holds for any group, and each index is finite because the orbit is a subset of the finite set $X$.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified. The assertions of Steps 1, 2 and 3 (both equalities, and that every index in the second sum is at least 2) hold for any group, with no finiteness assumption on it, acting on a finite type. The assertion of Step 4, that each index divides the order of the group, is stated only for a finite group. 'Uses that G is finite' is formalised as 'is not stated without that hypothesis'. That the Lean steps are the prose steps is a reading by the author, not checked."
+  path: lean/Arche/Developments/ActionsOrbitEquationSizeAndOrbits/Check05.lean
+  declaration: Arche.Developments.ActionsOrbitEquationSizeAndOrbits.Check05.certificate
+  scope: "Proves the partition sum, both equations and lower bound for arbitrary groups on finite sets. Gives the divisibility conclusion under finite G. The attribution of hypothesis use to prose steps is a reading judgment."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

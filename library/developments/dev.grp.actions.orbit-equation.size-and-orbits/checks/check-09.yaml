@@ -25,6 +25,9 @@ explanation: |-
 
   The graded form also applies with $k = 2$ and $k = 3$, because $8$ and $16$ do not divide $10$ either, but it then gives less: divisibility by $2$, and by $1$.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified. Arithmetic: the largest power of 3 dividing 72 is 9 (not 3, 8 or 72); 2 divides 10 and 4 does not, so the least k with 2^(k+1) not dividing 10 is 1 (not 0, 2 or 3); the largest power of 2 dividing 72 is 2^3, and 2^(3-1) = 4 (not 2 or 8). And the two instances of the statement: for any group of order 72 acting on a type with 10 elements, some point has an orbit of size not divisible by 3 and every such point has a stabiliser of order divisible by 9; some point has an orbit of size not divisible by 4 and every such point has a stabiliser of order divisible by 4."
+  path: lean/Arche/Developments/ActionsOrbitEquationSizeAndOrbits/Check09.lean
+  declaration: Arche.Developments.ActionsOrbitEquationSizeAndOrbits.Check09.certificate
+  scope: "Checks the exact prime powers in 72, the divisibility tests at k = 0 and 1, and all alternative numerical values. For every such action proves existence of each required orbit and the stabiliser bound for every qualifying point. The two points need not be chosen together."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -1,0 +1,50 @@
+id: grp.sylow.p-subgroup-normalising-a-sylow-lies-inside
+kind: statement
+cluster: sylow
+status: draft
+title: A p-subgroup that normalises a Sylow subgroup lies in it
+gist: The only p-subgroups inside the normaliser of a maximal p-subgroup are the subgroups of that maximal
+  one.
+body: |-
+  *The statement*
+
+  Let $G$ be a finite group, $p$ a prime, and $S$ a Sylow $p$-subgroup of $G$, that is, a maximal $p$-subgroup. Let $T$ be a $p$-subgroup of $G$ with $T \le N_G(S)$. Then $T \le S$.
+
+  *The hypotheses*
+
+  The hypothesis $T \le N_G(S)$ says that $T$ *normalises* $S$: $tSt^{-1} = S$ for every $t \in T$. Maximality of $S$ is needed: for a $p$-subgroup that is not maximal the statement is false ([[grp.sylow.false-normalising-p-subgroup-lies-inside]]).
+
+  *Its place in the lemma on the normaliser*
+
+  This is part 1 of [[grp.sylow.normaliser-p-elements]]. It is stated apart because its proof needs the product formula and no quotient group, and because it is the only part of that lemma used when a $p$-subgroup acts by conjugation on the Sylow $p$-subgroups: a Sylow $p$-subgroup $R$ is fixed by $T$ exactly when $T \le N_G(R)$, and by this statement that happens exactly when $T \le R$.
+parts:
+- id: statement
+  title: The statement
+- id: hypotheses
+  title: The hypotheses
+  reason: The hypothesis on T is unwound into conjugations, and the one on S is paired with the false
+    statement that drops it.
+- id: place
+  title: Its place in the lemma on the normaliser
+  reason: The other parts of that lemma include one whose proof needs a quotient group; this part does
+    not.
+source:
+  path: docs/vision/maps/orbit-sums.md
+  original: true
+references:
+- grp.sylow.false-normalising-p-subgroup-lies-inside
+- grp.sylow.normaliser-p-elements
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: S is a p-subgroup contained in no larger p-subgroup.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The hypothesis on T is membership of each of its elements in the normaliser of S.
+relations:
+- relation: specialises
+  target: grp.sylow.normaliser-p-elements
+  reason: It is the first of the four parts of that lemma, with the same hypotheses.
+- relation: contrasts-with
+  target: grp.sylow.false-normalising-p-subgroup-lies-inside
+  reason: The same sentence for a p-subgroup that is not maximal, which is false.

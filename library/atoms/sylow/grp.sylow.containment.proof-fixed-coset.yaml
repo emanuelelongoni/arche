@@ -3,11 +3,19 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof B of the containment theorem: $T$ fixes a coset of $S$.**
+  *The idea*
 
-  *Idea.* $S$ has index prime to $p$, so the $p$-group $T$ fixes one of its cosets.
+  $S$ has index prime to $p$, so the $p$-group $T$ fixes one of its cosets.
 
-  By [[grp.sylow.maximal-has-full-order]], $[G : S] = m$ is prime to $p$. Let $T$ act on the left cosets of $S$ by left multiplication. By [[grp.actions.fixed-point-congruence]] the number of fixed cosets is congruent to $m$ modulo $p$, so it is not $0$. If $gS$ is fixed then $tgS = gS$ for all $t \in T$, that is, $g^{-1}tg \in S$ for all $t \in T$, that is, $T \le gSg^{-1}$. $\blacksquare$
+  *The argument*
+
+  Write $|G| = p^n m$ with $p \nmid m$.
+
+  *Step 1.* The index of $S$ is prime to $p$. By [[grp.sylow.maximal-has-full-order]], $[G : S] = m$ is prime to $p$.
+
+  *Step 2.* The subgroup $T$ fixes a left coset of $S$. Let $T$ act on the left cosets of $S$ by left multiplication. By [[grp.actions.fixed-point-congruence]] the number of fixed cosets is congruent to $m$ modulo $p$, so it is not $0$.
+
+  *Step 3.* A fixed coset $gS$ gives $T \le gSg^{-1}$. If $gS$ is fixed then $tgS = gS$ for all $t \in T$, that is, $g^{-1}tg \in S$ for all $t \in T$, that is, $T \le gSg^{-1}$. $\blacksquare$
 source:
   path: lessons/groups/sylow/03-conjugacy-and-counting.md
   first: 382
@@ -41,3 +49,63 @@ requires:
 - atom: grp.actions.fixed-point-congruence
   capability: apply
   reason: The coset count prime to p forces a fixed coset.
+title: Proof by a fixed coset of the Sylow subgroup
+gist: The p-subgroup acts on the cosets of S, whose number is prime to p, and a coset it fixes names the
+  conjugate; these are the steps of [[grp.actions.p-subgroup-fixes-a-coset]] for the subgroup S.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The index is found first, because the count modulo p says something only when the index is prime
+    to p.
+steps:
+- id: s1
+  title: The index
+  output: '[G:S] = m, which is prime to p.'
+- id: s2
+  title: A fixed coset
+  output: T fixes at least one left coset of S.
+  after:
+  - s1
+- id: s3
+  title: Read the fixed coset
+  output: If T fixes gS then T ≤ gSg^{-1}.
+  after:
+  - s2
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s1
+  - s2
+  note: s1 through grp.sylow.maximal-has-full-order; s2 needs the set of cosets finite and T of order
+    a power of p.
+- hypothesis: S is a Sylow p-subgroup of G
+  used_in:
+  - s1
+  note: Only through its order p^n. s2 and s3 would hold for any subgroup of index prime to p.
+- hypothesis: T is a p-subgroup of G
+  used_in:
+  - s2
+- hypothesis: p is a prime
+  used_in:
+  - s2
+  note: Through grp.actions.fixed-point-congruence.
+techniques:
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: Only T acts on the cosets of S, on which all of G acts.
+  span:
+  - s2
+- atom: tech.count-fixed-points-mod-p
+  citation: The fixed cosets number m modulo p, and m is not 0 modulo p.
+  span:
+  - s2
+- atom: tech.interpret-the-fixed-points
+  citation: To fix gS is to lie in gSg^{-1}.
+  span:
+  - s3
+relations:
+- relation: same-idea-as
+  target: grp.actions.p-subgroup-fixes-a-coset.proof-count-the-fixed-cosets
+  reason: The second and third steps are that proof for the subgroup S; this proof adds only that the
+    index of a Sylow subgroup is prime to p.

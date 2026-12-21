@@ -3,19 +3,31 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof B of part 2 of the counting theorem: $S$ acting on its own cosets.**
+  *The idea*
 
-  *Idea.* Let $S$ act on the left cosets of $S$. The cosets it fixes are those inside $N_G(S)$, so $[N_G(S):S] \equiv [G:S] \pmod p$; divide by $[N_G(S):S]$, which is prime to $p$.
+  Let $S$ act on the left cosets of $S$. The cosets it fixes are those inside $N_G(S)$, so $[N_G(S):S] \equiv [G:S] \pmod p$; divide by $[N_G(S):S]$, which is prime to $p$.
 
-  Write $N = N_G(S)$. Let $S$ act on the set $X$ of left cosets of $S$ in $G$ by $s \cdot gS = sgS$. For $g \in G$,
+  *The argument*
+
+  Let $S$ be a Sylow $p$-subgroup of $G$ and write $N = N_G(S)$.
+
+  *Step 1.* The left cosets of $S$ fixed by $S$ are the cosets $gS$ with $g \in N$, and there are $[N : S]$ of them. Let $S$ act on the set $X$ of left cosets of $S$ in $G$ by $s \cdot gS = sgS$. For $g \in G$,
 
   $$sgS = gS \text{ for all } s \in S \iff g^{-1}sg \in S \text{ for all } s \in S \iff g^{-1}Sg \le S \iff g^{-1}Sg = S \iff g \in N .$$
 
-  The third step holds because $g^{-1}Sg$ and $S$ are finite of the same order; the last because $g^{-1} \in N$ exactly when $g \in N$, as $N$ is a subgroup. So the fixed cosets are the cosets $gS$ with $g \in N$, which are the left cosets of $S$ in $N$: there are $[N : S]$ of them. By [[grp.actions.fixed-point-congruence]],
+  The third step holds because $g^{-1}Sg$ and $S$ are finite of the same order; the last because $g^{-1} \in N$ exactly when $g \in N$, as $N$ is a subgroup. So the fixed cosets are the cosets $gS$ with $g \in N$, which are the left cosets of $S$ in $N$: there are $[N : S]$ of them.
+
+  *Step 2.* $[N : S] \equiv [G : S] \pmod p$. By [[grp.actions.fixed-point-congruence]],
 
   $$[N : S] \equiv [G : S] \pmod p .$$
 
-  By part 1 of the theorem and [[grp.cosets.index-multiplicative]], $[G : S] = n_p\,[N : S]$. So $p$ divides $(n_p - 1)\,[N : S]$. By part 3 of the lemma [[grp.sylow.normaliser-p-elements]], $p \nmid [N : S]$; as $p$ is prime, $p$ divides $n_p - 1$. $\blacksquare$
+  *Step 3.* $p$ divides $(n_p - 1)\,[N : S]$. By part 1 of [[grp.sylow.counting]] and [[grp.cosets.index-multiplicative]], $[G : S] = n_p\,[N : S]$. So $p$ divides $(n_p - 1)\,[N : S]$.
+
+  *Step 4.* $p$ divides $n_p - 1$. By part 3 of the lemma [[grp.sylow.normaliser-p-elements]], $p \nmid [N : S]$; as $p$ is prime, $p$ divides $n_p - 1$. $\blacksquare$
+
+  *Remarks*
+
+  This proof assumes more than [[grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others]]. Part 1 of [[grp.sylow.counting]], used in Step 3, rests on the conjugacy theorem, and part 3 of [[grp.sylow.normaliser-p-elements]], used in Step 4, is proved with Cauchy's theorem in a quotient group. Part 1 of [[grp.sylow.counting]] is proved in [[grp.sylow.counting.proof-orbit-stabiliser-on-sylows]] without the congruence, so citing it here makes no circle. Of the two statements of [[grp.sylow.number-is-one-modulo-p]], this proof gives the congruence and not the description of the fixed points of $S$ on the Sylow $p$-subgroups.
 source:
   path: lessons/groups/sylow/03-conjugacy-and-counting.md
   first: 312
@@ -36,14 +48,16 @@ cited_uses:
 - atom: grp.sylow.normaliser-p-elements
   citation: '[[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]], [[grp.sylow.normaliser-p-elements]]
     (part 3), [[grp.sylow.conjugacy]] (through part 1 of the theorem), [[grp.cosets.index-multiplicative]].'
-proves: grp.sylow.counting
+proves: grp.sylow.number-is-one-modulo-p
 scope_review: reconciled
 references:
-- grp.actions.coset-action
 - grp.actions.fixed-point-congruence
 - grp.cosets.index-multiplicative
-- grp.sylow.conjugacy
+- grp.sylow.counting
+- grp.sylow.counting.proof-orbit-stabiliser-on-sylows
 - grp.sylow.normaliser-p-elements
+- grp.sylow.number-is-one-modulo-p
+- grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others
 annotations:
   uses_note:
   - '[[grp.actions.coset-action]], [[grp.actions.fixed-point-congruence]], [[grp.sylow.normaliser-p-elements]]
@@ -57,18 +71,85 @@ requires:
 - atom: grp.actions.fixed-point-congruence
   capability: apply
   reason: The number of fixed cosets agrees modulo p with the full coset count.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Its part 1 identifies [G:N] with n_p; that part rests on conjugacy.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Factorises [G:S] through the normaliser.
 - atom: grp.sylow.normaliser-p-elements
   capability: apply
   reason: The number of fixed cosets, the index of S in its normaliser, is prime to p.
-- atom: grp.sylow.conjugacy
-  capability: apply
-  reason: All Sylow subgroups are conjugates of S, so their number is the index of its stabiliser.
-- atom: grp.actions.orbit-stabiliser-index
-  capability: apply
-  reason: The number of distinct conjugates equals the normaliser index.
-- atom: grp.sylow.maximal-has-full-order
-  capability: apply
-  reason: The index of S in G equals the prime-to-p part m.
-- atom: grp.cosets.index-multiplicative
-  capability: apply
-  reason: The equality of indices gives both cancellation modulo p and the divisibility by m.
+title: Proof by the cosets of the Sylow subgroup that it fixes
+gist: S acts on its own cosets, the fixed ones are those inside the normaliser, and the resulting congruence
+  between two indices is divided by the smaller one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The congruence obtained is between two indices, and n_p enters only when one of them is factorised.
+- id: remarks
+  title: Remarks
+  reason: Unlike the proof on the Sylow subgroups themselves, this one uses conjugacy and a quotient group,
+    and proves only the congruence.
+steps:
+- id: s1
+  title: The fixed cosets
+  output: The cosets gS fixed by S are those with g in N, and there are [N:S] of them.
+- id: s2
+  title: The congruence between indices
+  output: '[N:S] ≡ [G:S] (mod p).'
+  after:
+  - s1
+- id: s3
+  title: Bring in the number of Sylow subgroups
+  output: p divides (n_p − 1)[N:S].
+  after:
+  - s2
+- id: s4
+  title: Cancel the index
+  output: p divides n_p − 1.
+  after:
+  - s3
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  note: s1 compares the orders of S and of a conjugate inside it; s2 counts a finite set of cosets; s3
+    and s4 through the statements they cite.
+- hypothesis: p is a prime
+  used_in:
+  - s2
+  - s4
+  note: s2 through grp.actions.fixed-point-congruence; s4 because a prime dividing a product divides a
+    factor.
+- hypothesis: S is a Sylow p-subgroup, that is, a maximal p-subgroup
+  used_in:
+  - s2
+  - s3
+  - s4
+  note: s2 uses only that S has order a power of p; s3 through part 1 of grp.sylow.counting; s4 through
+    part 3 of grp.sylow.normaliser-p-elements. s1 holds for any finite subgroup.
+techniques:
+- atom: tech.interpret-the-fixed-points
+  citation: A coset gS fixed by S is one with g in the normaliser of S.
+  span:
+  - s1
+- atom: tech.count-fixed-points-mod-p
+  citation: Fixed points and set are both counted exactly, as [N:S] and [G:S], and the congruence relates
+    them.
+  span:
+  - s2
+relations:
+- relation: contrasts-with
+  target: grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others
+  reason: That proof acts on the Sylow subgroups and needs neither conjugacy nor a quotient group; this
+    one acts on cosets and needs both.
+- relation: uses
+  target: grp.sylow.counting.proof-orbit-stabiliser-on-sylows
+  reason: Its first step proves part 1 of the counting theorem without the congruence, which is what keeps
+    this proof from being circular.

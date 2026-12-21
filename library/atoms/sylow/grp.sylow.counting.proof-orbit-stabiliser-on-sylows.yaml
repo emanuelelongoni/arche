@@ -3,23 +3,29 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof A of the counting theorem: $G$ and then $S$ acting on the set of Sylow subgroups.**
+  *The idea*
 
-  *Idea.* The number $n_p$ is the size of one orbit of $G$, hence an index. The same set with only $S$ acting has exactly one fixed point, hence $n_p \equiv 1$.
+  The number $n_p$ is the size of one orbit of $G$, hence an index. The same set with only $S$ acting has exactly one fixed point, hence $n_p \equiv 1$.
 
-  *Part 1.* $G$ acts on $\operatorname{Syl}_p(G)$ by $g \cdot R = gRg^{-1}$: the conjugate is a Sylow $p$-subgroup by (F2), and the two axioms hold as in step 1 of Proof A of [[grp.sylow.conjugacy]]. By the conjugacy theorem the orbit of $S$ is all of $\operatorname{Syl}_p(G)$. The stabiliser of $S$ is $\lbrace g \in G : gSg^{-1} = S \rbrace = N_G(S)$. By the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-index]]),
+  *The argument*
+
+  *Step 1.* Part 1 holds: $n_p = [G : N_G(S)]$, and it divides $|G|$. $G$ acts on $\operatorname{Syl}_p(G)$ by $g \cdot R = gRg^{-1}$: the conjugate is a Sylow $p$-subgroup, and the rule is an action, by part (b) of [[grp.sylow.first-facts]]. By the conjugacy theorem ([[grp.sylow.conjugacy]]) the orbit of $S$ is all of $\operatorname{Syl}_p(G)$. The stabiliser of $S$ is $\lbrace g \in G : gSg^{-1} = S \rbrace = N_G(S)$. By the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-index]]),
 
   $$n_p = |\operatorname{Syl}_p(G)| = [G : N_G(S)] ,$$
 
   and this divides $|G|$ because $|G| = [G : N_G(S)] \cdot |N_G(S)|$.
 
-  *Part 2.* Let only the elements of $S$ act. A Sylow $p$-subgroup $R$ is fixed by $S$ exactly when $S \le N_G(R)$. Then $S \le R$ by part 1 of the lemma [[grp.sylow.normaliser-p-elements]], and so $S = R$, because $S$ is contained in no larger $p$-subgroup. Conversely $S$ is fixed by $S$. So $S$ has exactly one fixed point on $\operatorname{Syl}_p(G)$, and [[grp.actions.fixed-point-congruence]] gives $n_p \equiv 1 \pmod p$. Nothing in this part used that the action of $G$ is transitive.
+  *Step 2.* Part 2 holds: $n_p \equiv 1 \pmod p$. This is [[grp.sylow.number-is-one-modulo-p]]. Its proof [[grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others]] lets only the elements of $S$ act on $\operatorname{Syl}_p(G)$, shows that the one Sylow $p$-subgroup fixed by $S$ is $S$ itself, and reads the fixed-point congruence. It does not use that the action of $G$ is transitive.
 
-  *Part 3.* Since $S \le N_G(S) \le G$, the index is multiplicative ([[grp.cosets.index-multiplicative]]):
+  *Step 3.* Part 3 holds: $[G : S] = n_p \cdot [N_G(S) : S] = m$, so $n_p$ divides $m$. Since $S \le N_G(S) \le G$, the index is multiplicative ([[grp.cosets.index-multiplicative]]):
 
   $$[G : S] = [G : N_G(S)] \cdot [N_G(S) : S] = n_p \cdot [N_G(S) : S] ,$$
 
-  using part 1. By [[grp.sylow.maximal-has-full-order]], $|S| = p^n$, so $[G : S] = p^n m / p^n = m$, and $n_p$ divides $m$. That theorem is proved below, and its Proof A does not use the counting theorem, so this forward reference makes no circle. $\blacksquare$
+  using Step 1. By [[grp.sylow.maximal-has-full-order]], $|S| = p^n$, so $[G : S] = p^n m / p^n = m$, and $n_p$ divides $m$. $\blacksquare$
+
+  *Remarks*
+
+  The theorem [[grp.sylow.maximal-has-full-order]] cited in Step 3 has proofs that do not use the counting theorem, [[grp.sylow.maximal-has-full-order.proof-index-factorisation]] and [[grp.sylow.maximal-has-full-order.proof-conjugate-to-one-of-full-order]], so citing it makes no circle.
 source:
   path: lessons/groups/sylow/03-conjugacy-and-counting.md
   first: 290
@@ -52,12 +58,15 @@ cited_uses:
 proves: grp.sylow.counting
 scope_review: reconciled
 references:
-- grp.actions.fixed-point-congruence
 - grp.actions.orbit-stabiliser-index
 - grp.cosets.index-multiplicative
 - grp.sylow.conjugacy
+- grp.sylow.first-facts
 - grp.sylow.maximal-has-full-order
-- grp.sylow.normaliser-p-elements
+- grp.sylow.maximal-has-full-order.proof-conjugate-to-one-of-full-order
+- grp.sylow.maximal-has-full-order.proof-index-factorisation
+- grp.sylow.number-is-one-modulo-p
+- grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others
 annotations:
   uses_note:
   - '[[grp.sylow.conjugacy]] (part 1), [[grp.sylow.normaliser-p-elements]] (part 2), [[grp.actions.orbit-stabiliser-index]],
@@ -69,18 +78,78 @@ requires:
 - atom: grp.sylow.conjugacy
   capability: apply
   reason: The conjugation action on the Sylow subgroups is transitive.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Conjugation by an element of G carries a Sylow p-subgroup to a Sylow p-subgroup, and so is an
+    action on their set.
 - atom: grp.actions.orbit-stabiliser-index
   capability: apply
   reason: The number of conjugates is the index of the normaliser.
-- atom: grp.sylow.normaliser-p-elements
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The stabiliser of S under conjugation is its normaliser by definition.
+- atom: grp.sylow.number-is-one-modulo-p
   capability: apply
-  reason: The only Sylow subgroup fixed by S under conjugation is S itself.
-- atom: grp.actions.fixed-point-congruence
-  capability: apply
-  reason: The total number of Sylow subgroups is congruent modulo p to the unique fixed point.
-- atom: grp.sylow.maximal-has-full-order
-  capability: apply
-  reason: The Sylow subgroup has full p-power order, so its index is m.
+  reason: It is part 2.
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: The normaliser index divides the Sylow subgroup index.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: The Sylow subgroup has full p-power order, so its index is m.
+title: Proof by the orbit of one Sylow subgroup under conjugation
+gist: Conjugacy makes the Sylow p-subgroups one orbit of G, whose size is the index of the stabiliser
+  N_G(S); the tower law then puts that index inside m.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Only the first step uses conjugacy; the third is arithmetic on the index it produces.
+- id: remarks
+  title: Remarks
+  reason: The third step cites a theorem that could be suspected of resting on this one.
+steps:
+- id: s1
+  title: Part 1
+  output: 'n_p = [G : N_G(S)], which divides |G|.'
+- id: s2
+  title: Part 2
+  output: n_p ≡ 1 (mod p).
+- id: s3
+  title: Part 3
+  output: '[G:S] = n_p [N_G(S):S] = m, so n_p divides m.'
+  after:
+  - s1
+hypotheses:
+- hypothesis: G is finite of order p^n m with p not dividing m
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: s1 through grp.sylow.conjugacy and to write |G| as index times order; s2 through the statement
+    it cites; s3 through grp.sylow.maximal-has-full-order.
+- hypothesis: S is a Sylow p-subgroup of G
+  used_in:
+  - s1
+  - s3
+  note: s1 takes the orbit of S, which conjugacy makes everything; s3 uses |S| = p^n. s2 cites a statement
+    about n_p in which no particular S is given.
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: 'G conjugates the Sylow p-subgroups; the stabiliser of S is N_G(S), so the orbit has [G :
+    N_G(S)] members.'
+  span:
+  - s1
+relations:
+- relation: uses
+  target: grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others
+  reason: The argument for part 2, which this proof used to carry as its second part, is that proof; Step
+    2 cites and summarises it.
+- relation: uses
+  target: grp.sylow.maximal-has-full-order.proof-index-factorisation
+  reason: Named in the remarks as a proof of the cited theorem that does not use the counting theorem.
+- relation: uses
+  target: grp.sylow.maximal-has-full-order.proof-conjugate-to-one-of-full-order
+  reason: Named in the remarks as a second proof of the cited theorem independent of the counting theorem;
+    it rests on existence and a fixed coset.

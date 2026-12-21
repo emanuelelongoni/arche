@@ -3,11 +3,17 @@ kind: proof
 cluster: sylow
 status: draft
 body: |-
-  **Proof B that a maximal $p$-subgroup has order $p^n$: it is a conjugate of one that has.**
+  *The idea*
 
-  *Idea.* The existence theorem gives one subgroup of order $p^n$, and the fixed-coset argument puts every $p$-subgroup inside a conjugate of it.
+  The existence theorem gives one subgroup of order $p^n$, and the fixed-coset argument puts every $p$-subgroup inside a conjugate of it.
 
-  This proof uses the existence theorem of the previous lesson. Let $P$ be a subgroup of order $p^n$ ([[grp.sylow.existence]]) and let $S$ be a Sylow $p$-subgroup of $G$. By statement $(\ast)$ in Proof B of [[grp.sylow.conjugacy]], $S \le gPg^{-1}$ for some $g \in G$. The subgroup $gPg^{-1}$ is a $p$-subgroup, and $S$ is contained in no larger one, so $S = gPg^{-1}$ and $|S| = |P| = p^n$. $\blacksquare$
+  *The argument*
+
+  *Step 1.* There is a subgroup $P$ of order $p^n$, and its index $m$ is prime to $p$. Let $P$ be a subgroup of order $p^n$ ([[grp.sylow.existence]]) and let $S$ be a Sylow $p$-subgroup of $G$. The index of $P$ is $[G : P] = p^n m / p^n = m$ ([[grp.cosets.lagrange]]), and $p \nmid m$.
+
+  *Step 2.* The subgroup $S$ lies in a conjugate of $P$. By [[grp.actions.p-subgroup-fixes-a-coset]], applied to the $p$-subgroup $S$ and the subgroup $P$ of index prime to $p$, $S \le gPg^{-1}$ for some $g \in G$.
+
+  *Step 3.* $S = gPg^{-1}$, and so $|S| = p^n$. The subgroup $gPg^{-1}$ is a $p$-subgroup, and $S$ is contained in no larger one, so $S = gPg^{-1}$ and $|S| = |P| = p^n$. $\blacksquare$
 source:
   path: lessons/groups/sylow/03-conjugacy-and-counting.md
   first: 346
@@ -20,8 +26,8 @@ cited_uses:
 proves: grp.sylow.maximal-has-full-order
 scope_review: reconciled
 references:
-- grp.sylow.conjugacy
-- grp.sylow.conjugacy.proof-fixed-coset
+- grp.actions.p-subgroup-fixes-a-coset
+- grp.cosets.lagrange
 - grp.sylow.existence
 annotations:
   uses_note:
@@ -31,8 +37,51 @@ annotations:
 requires:
 - atom: grp.sylow.existence
   capability: apply
-  reason: There is at least one subgroup of full p-power order.
-- atom: grp.sylow.conjugacy.proof-fixed-coset
+  reason: Supplies a subgroup with which to compare the maximal p-subgroup.
+- atom: grp.cosets.lagrange
   capability: apply
-  reason: The coset action puts any maximal p-subgroup inside a conjugate of the full-order subgroup,
-    so maximality makes them equal.
+  reason: Computes the index of the subgroup of order p^n as m.
+- atom: grp.actions.p-subgroup-fixes-a-coset
+  capability: apply
+  reason: Puts the maximal p-subgroup S inside a conjugate of the subgroup of order p^n.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Maximality of S among p-subgroups is what the last step uses.
+- atom: grp.cosets.conjugate-subgroup
+  capability: state
+  reason: The conjugate gPg^{-1} has the order of P, which gives both that it is a p-subgroup and the
+    value p^n.
+title: Proof by conjugating into a subgroup of full order
+gist: A maximal p-subgroup lies in a conjugate of a subgroup of order $p^n$ by [[grp.actions.p-subgroup-fixes-a-coset]],
+  and so is that conjugate.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The order of S is read off a subgroup whose order is already known, so no index is factorised.
+steps:
+- id: s1
+  title: A subgroup of full order
+  output: G has a subgroup P of order p^n, and [G:P] = m with p not dividing m.
+- id: s2
+  title: Containment in a conjugate
+  output: S ≤ gPg^{-1} for some g in G.
+  after:
+  - s1
+- id: s3
+  title: Equality by maximality
+  output: S = gPg^{-1}, so |S| = p^n.
+  after:
+  - s2
+hypotheses:
+- hypothesis: G is finite of order p^n m with p prime and p not dividing m
+  used_in:
+  - s1
+  - s2
+  note: s1 through grp.sylow.existence and grp.cosets.lagrange; s2 needs S to have order a power of p.
+- hypothesis: S is a p-subgroup contained in no larger p-subgroup
+  used_in:
+  - s2
+  - s3
+  note: s2 uses only that S is a p-subgroup; s3 uses maximality.

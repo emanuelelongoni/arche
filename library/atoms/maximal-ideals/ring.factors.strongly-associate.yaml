@@ -1,0 +1,18 @@
+id: ring.factors.strongly-associate
+kind: definition
+cluster: maximal-ideals
+status: draft
+title: Strongly associate rings
+gist: In a strongly associate ring, each pair of mutual divisors differs by a unit factor.
+body: |-
+  A commutative ring $R$ with identity is **strongly associate** if for all $a,b\in R$,
+  $$a\mid b \text{and} b\mid a\quad\Longrightarrow\quad b=ua \text{for some unit }u\in R.$$
+  This asks for at least one unit multiplier. For example, $0=0\cdot0$ also equals $1\cdot0$, and $1$ is a unit in every ring.
+source:
+  path: library/evidence/radical-units.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.unit-related
+  capability: state
+  reason: Read both conditions without relying on the ambiguous word associates.

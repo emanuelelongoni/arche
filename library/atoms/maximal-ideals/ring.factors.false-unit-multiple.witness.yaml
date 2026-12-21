@@ -1,0 +1,64 @@
+id: ring.factors.false-unit-multiple.witness
+kind: witness
+cluster: maximal-ideals
+status: draft
+title: Mutual divisors with no unit multiplier
+gist: In a ring of integer and residue pairs, multiplying by $2$ can be undone on a particular element but
+  no unit has the same effect.
+body: |-
+  *The idea*
+
+  The integer units are only $1$ and $-1$, whereas multiplication by $2$ modulo $5$ can be undone by multiplication by $3$. A ring of pairs lets an integer act on a residue while forcing each ring unit to have an integer unit as its first coordinate.
+
+  *The argument*
+
+  *Step 1.* The pairs in $R=\mathbb Z\times(\mathbb Z/5)$ form a commutative ring with the operations below. Use coordinatewise addition and define
+  $$(m,x)(n,y)=(mn,my+nx),$$
+  where integers acting on residues are reduced modulo $5$. The formula is symmetric and additive in each input, with identity $(1,0)$. For a third pair $(p,z)$ either grouping gives $(mnp,mnz+mpy+npx)$, so multiplication is associative. The additive group is the product of the two additive groups.
+
+  *Step 2.* The elements $a=(0,1)$ and $b=(0,2)$ divide each other. Multiplication on pairs with first coordinate zero sees just the integer multiplier modulo $5$. Since $3\cdot2\equiv1\pmod5$,
+  $$(2,0)a=b,\qquad(3,0)b=a.$$
+  This gives both divisibilities.
+
+  *Step 3.* No unit carries $a$ to $b$. If $(m,x)$ has an inverse $(n,y)$, comparing first coordinates gives $mn=1$ in $\mathbb Z$. Hence $m=\pm1$. But $(m,x)a=(0,m\bmod5)$ then has second coordinate $1$ or $4$, never $2$. Thus these mutual divisors are not unit related and the ring is not strongly associate. $\blacksquare$
+source:
+  path: library/evidence/radical-units.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.strongly-associate
+  capability: apply
+  reason: Refute the condition by a single pair of mutual divisors.
+- atom: ring.residues.quotient
+  capability: apply
+  reason: Compute the second coordinate modulo five.
+- atom: ring.factors.unit-related
+  capability: apply
+  reason: Test a possible unit multiplier by its first coordinate.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Build the ring
+  output: The pairs in $R=\mathbb Z\times(\mathbb Z/5)$ form a commutative ring with the operations below.
+  after: []
+- id: s2
+  title: Find mutual divisors
+  output: The elements $a=(0,1)$ and $b=(0,2)$ divide each other.
+  after:
+  - s1
+- id: s3
+  title: Restrict units
+  output: No unit carries $a$ to $b$.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/RadicalUnits.lean
+  declaration: Arche.RadicalUnits.failure
+  scope: The commutative ring is TrivSqZeroExt of the integers by residues modulo five. Explicit divisibility
+    witnesses and the first projection exclude every unit factor and refute strong association.
+refutes: ring.factors.false-unit-multiple

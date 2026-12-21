@@ -1,0 +1,60 @@
+id: ring.jacobson.quotient.proof-by-lifting
+kind: proof
+cluster: maximal-ideals
+status: draft
+title: Lifting the unit tests from the quotient
+gist: Every radical class passes all the unit tests upstairs, so it must be zero.
+body: |-
+  *The idea*
+
+  The test for a representative $x$ asks about $1-rx$ for every $r$. Reducing this expression modulo the radical gives exactly the test for the class of $x$. Because units lift through this particular quotient, every successful test below gives a successful test above.
+
+  *The argument*
+
+  *Step 1.* If $x+J\in J(R/J)$ then $(1-rx)+J$ is a unit for every $r\in R$. Here $J=J(R)$. Apply [[ring.jacobson.units]] in the quotient with multiplier $r+J$. The quotient map preserves the operations, so the tested unit is
+  $$(1+J)-(r+J)(x+J)=(1-rx)+J.$$
+
+  *Step 2.* The class $x+J$ equals $0+J$. By [[ring.jacobson.lift-unit]] every $1-rx$ is therefore invertible in $R$. Applying the criterion now in $R$ gives $x\in J$. Thus only zero can belong to the quotient radical, and zero belongs because it lies in every ideal. $\blacksquare$
+source:
+  path: library/evidence/radical-units.md
+  original: true
+references: []
+requires:
+- atom: ring.jacobson.units
+  capability: apply
+  reason: Apply the unit criterion in both the quotient and the original ring.
+- atom: ring.jacobson.lift-unit
+  capability: apply
+  reason: Lift the tested units from the quotient with precisely this modulus.
+- atom: ring.residues.quotient
+  capability: apply
+  reason: Represent a class and compute its products by representatives.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Test a class
+  output: If $x+J\in J(R/J)$ then $(1-rx)+J$ is a unit for every $r\in R$.
+  after: []
+- id: s2
+  title: Test a representative
+  output: The class $x+J$ equals $0+J$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ambient ring is commutative with identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The modulus is the Jacobson radical of the original ring.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/RadicalUnits.lean
+  declaration: Arche.RadicalUnits.liftProof
+  scope: Use a representative, unitTest in the quotient, liftUnit for every multiplier, then unitTest upstairs
+    and the quotient kernel.
+proves: ring.jacobson.quotient

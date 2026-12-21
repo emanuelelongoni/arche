@@ -1,0 +1,60 @@
+id: ring.jacobson.factor.proof
+kind: proof
+cluster: maximal-ideals
+status: draft
+title: Testing the defect of a product
+gist: The unit test applied to $1-st$ with multiplier $1$ makes $st$ invertible and hence makes $s$ invertible.
+body: |-
+  *The idea*
+
+  The unit test subtracts a multiple from $1$. Here the element being tested is already a difference from $1$, so subtracting it once more recovers precisely the product whose factor we need.
+
+  *The argument*
+
+  *Step 1.* The product $st$ is a unit. For $1-st\in J(R)$, [[ring.jacobson.units]] permits the multiplier $1$. The resulting unit is
+  $$1-1(1-st)=st.$$
+
+  *Step 2.* The element $s$ is a unit, so $b=sa$ makes $a,b$ unit related. If $v$ is inverse to $st$, then $s(tv)=(st)v=1$. Commutativity gives $(tv)s=1$ too, proving invertibility. The assertion for $b$ is now [[ring.factors.unit-related]]. $\blacksquare$
+source:
+  path: library/evidence/radical-units.md
+  original: true
+references: []
+requires:
+- atom: ring.jacobson.units
+  capability: apply
+  reason: Use the test with the identity as multiplier.
+- atom: ring.factors.unit-related
+  capability: state
+  reason: Read the invertible factor as the required relation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Recover the product
+  output: The product $st$ is a unit.
+  after: []
+- id: s2
+  title: Extract a factor
+  output: The element $s$ is a unit, so $b=sa$ makes $a,b$ unit related.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ambient ring is commutative with identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The element 1 − st belongs to the radical.
+  used_in:
+  - s1
+- hypothesis: In the final assertion b = sa.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/RadicalUnits.lean
+  declaration: Arche.RadicalUnits.multiplier
+  scope: factorUnit proves the unconditional assertion for s. The companion multiplier includes the consequence
+    whenever b = s*a.
+proves: ring.jacobson.factor

@@ -1,0 +1,59 @@
+id: ring.factors.unit-implies-associates.proof
+kind: proof
+cluster: maximal-ideals
+status: draft
+title: Reversing a unit multiplication
+gist: The inverse unit supplies the multiplier for reverse divisibility.
+body: |-
+  *The idea*
+
+  The factor in $b=ua$ does more than certify a single divisibility. Since multiplication by $u$ can be undone in the same ring, the original element is also a multiple of the new one.
+
+  *The argument*
+
+  *Step 1.* We have $a\mid b$. Commutativity gives $b=ua=au$, which is the multiple required by [[ring.factors.associates]].
+
+  *Step 2.* We have $b\mid a$ as well. Since $u$ is a unit, its inverse belongs to the ring and
+  $$bu^{-1}=(au)u^{-1}=a.$$
+  Thus the same two elements divide each other. $\blacksquare$
+source:
+  path: library/evidence/radical-units.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: apply
+  reason: Interpret each product as a divisibility statement.
+- atom: ring.factors.unit-related
+  capability: read
+  reason: Obtain an invertible multiplier for the given pair.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Read the given product
+  output: We have $a\mid b$.
+  after: []
+- id: s2
+  title: Undo the multiplication
+  output: We have $b\mid a$ as well.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ambient ring is commutative with identity.
+  used_in:
+  - s1
+- hypothesis: The equality b = ua holds.
+  used_in:
+  - s1
+- hypothesis: The multiplier u is a unit.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/RadicalUnits.lean
+  declaration: Arche.RadicalUnits.mutualDivisors
+  scope: Extract a unit factor and its inverse, then supply the two divisibility witnesses.
+proves: ring.factors.unit-implies-associates

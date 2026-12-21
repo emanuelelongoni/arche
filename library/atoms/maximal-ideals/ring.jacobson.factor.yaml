@@ -1,0 +1,19 @@
+id: ring.jacobson.factor
+kind: statement
+cluster: maximal-ideals
+status: draft
+title: A multiplier invertible modulo the radical
+gist: If $1-st$ belongs to the Jacobson radical then $s$ is a unit.
+body: Let $R$ be a commutative ring with identity. For $s,t\in R$, if $1-st\in J(R)$ then $s$ is a unit. In
+  particular any $a,b\in R$ with $b=sa$ are then unit related.
+source:
+  path: library/evidence/radical-units.md
+  original: true
+references: []
+requires:
+- atom: ring.jacobson.units
+  capability: state
+  reason: Interpret the hypothesis on the defect of the product.
+- atom: ring.factors.unit-related
+  capability: state
+  reason: Identify the consequence for an arbitrary multiple.

@@ -1,0 +1,29 @@
+id: ring.jacobson.strict
+kind: example
+cluster: maximal-ideals
+status: draft
+title: A Jacobson radical larger than the nilradical
+gist: In rational formal power series the variable belongs to the Jacobson radical but is not nilpotent.
+body: |-
+  The formal series ring $R=\mathbb Q[\![x]\!]$ gives an example of strict inclusion in [[ring.jacobson.nilpotent]]. Every multiple $rx$ has zero constant coefficient. Consequently $1-rx$ has constant coefficient $1$ and is a unit by the formal series unit criterion. Thus $x\in J(R)$ by [[ring.jacobson.units]].
+
+  For example, when $r=2$ the inverse is $1+2x+4x^2+8x^3+\cdots$, since multiplication by $1-2x$ cancels every term of positive degree. But for any $n\ge1$ the coefficient of $x^n$ in the power $x^n$ is $1$. Thus no power vanishes and $x\notin\operatorname{Nil}(R)$.
+source:
+  path: library/evidence/radical-units.md
+  original: true
+references: []
+requires:
+- atom: ring.jacobson.nilpotent
+  capability: state
+  reason: Identify which inclusion needs a strict example.
+- atom: ring.jacobson.units
+  capability: apply
+  reason: Test the variable using the constant term of every difference.
+- atom: ring.spec.nil
+  capability: apply
+  reason: Exclude nilpotence by the nonzero powers.
+lean:
+  path: lean/Arche/Lessons/Rings/RadicalUnits.lean
+  declaration: Arche.RadicalUnits.strictExample
+  scope: The constant coefficient criterion proves membership. The variable is nonzero in the reduced rational
+    power series ring, hence cannot be nilpotent.

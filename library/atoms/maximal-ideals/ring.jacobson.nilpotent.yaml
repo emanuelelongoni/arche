@@ -1,0 +1,21 @@
+id: ring.jacobson.nilpotent
+kind: statement
+cluster: maximal-ideals
+status: draft
+title: Nilpotents pass every Jacobson unit test
+gist: Every nilpotent lies in the Jacobson radical and every multiple of it subtracted from $1$ gives a unit.
+body: |-
+  Let $R$ be a commutative ring with identity. Its nilradical $\operatorname{Nil}(R)$ is the intersection of all prime ideals, equivalently the set of nilpotents. Then
+  $$\operatorname{Nil}(R)\subseteq J(R).$$
+  In particular, if $a^n=0$ for some $n\ge1$, the element $1-ra$ is a unit for every $r\in R$.
+source:
+  path: library/evidence/radical-units.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.radical
+  capability: state
+  reason: Identify elements lying in every prime with the nilpotent elements.
+- atom: ring.jacobson.units
+  capability: state
+  reason: Interpret the unit test and the intersection defining the Jacobson radical.

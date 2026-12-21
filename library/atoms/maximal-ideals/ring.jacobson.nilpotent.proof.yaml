@@ -1,0 +1,63 @@
+id: ring.jacobson.nilpotent.proof
+kind: proof
+cluster: maximal-ideals
+status: draft
+title: From prime ideals to the unit test
+gist: The maximal ideals form a subfamily of the primes, so nilpotents satisfy the Jacobson unit test.
+body: |-
+  *The idea*
+
+  A prime ideal cannot contain a power without containing its base. This detects a nilpotent in every maximal ideal because maximal ideals in a commutative ring are prime. Once this membership is known, the same test works for all multipliers.
+
+  *The argument*
+
+  *Step 1.* Each nilpotent $a$ belongs to $J(R)$. Let $M$ be maximal. It is prime because $R/M$ is a field. If $a^n=0$ with $n\ge1$, then $a^n\in M$. Applying the prime product test to $a\cdot a^{n-1}$ and repeating if necessary gives $a\in M$. This holds for every $M$, so [[ring.spec.radical]] gives the asserted inclusion of radicals.
+
+  *Step 2.* For all $r\in R$ the element $1-ra$ is invertible. Since the element lies in every maximal ideal, [[ring.jacobson.units]] gives all these inverses at once. For example, modulo $9$ the class of $3$ squares to zero. At $r=2$ the test gives $1-6=4$ modulo $9$, whose inverse is $7$ since $28\equiv1\pmod9$. $\blacksquare$
+source:
+  path: library/evidence/radical-units.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.radical
+  capability: apply
+  reason: Pass from the nilpotent criterion to inclusion of the entire nilradical.
+- atom: ring.spec.prime
+  capability: apply
+  reason: Descend from a vanishing power to its base.
+- atom: ring.jacobson.units
+  capability: apply
+  reason: Convert maximal ideal membership into the assertion for every multiplier.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Test every maximal ideal
+  output: Each nilpotent $a$ belongs to $J(R)$.
+  after: []
+- id: s2
+  title: Apply the criterion
+  output: For all $r\in R$ the element $1-ra$ is invertible.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ambient ring is commutative with identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The element is nilpotent.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/RadicalUnits.lean
+  declaration: Arche.RadicalUnits.nilUnits
+  scope: Use IsMaximal.isPrime and mem_of_pow_mem at each maximal ideal, then apply unitTest.
+proves: ring.jacobson.nilpotent
+relations:
+- target: ring.divisors.geometric-inverse
+  reason: The geometric sum gives an explicit inverse for a nilpotent multiple, without going through maximal
+    ideals.
+  relation: illuminates

@@ -1,0 +1,57 @@
+id: ring.jacobson.units.proof
+kind: proof
+cluster: maximal-ideals
+status: draft
+title: How a maximal ideal detects a failed unit test
+gist: A failed unit test produces a maximal ideal missing the element, and a missing element produces a failed
+  test.
+body: |-
+  *The idea*
+
+  A proper ideal cannot hold two elements that add to $1$. Thus if every maximal ideal contains $a$, each contains $ra$ and must miss $1-ra$. In the other direction, adjoining a missing $a$ to a maximal ideal forces in $1$, so some multiple of $a$ supplies exactly the missing summand.
+
+  *The argument*
+
+  *Step 1.* If $a\in J(R)$ then every $1-ra$ is a unit. Suppose $1-ra$ were a nonunit. Its principal ideal would be proper, since an equation $v(1-ra)=1$ would give an inverse. By the maximal ideal existence theorem it lies in some maximal ideal $M$. Because $a\in M$, absorption and addition give
+  $$1=(1-ra)+ra\in M.$$
+  This contradicts properness. In the zero ring this obstruction never arises, since the only element is a unit.
+
+  *Step 2.* If every $1-ra$ is a unit then $a\in J(R)$. If a maximal ideal $M$ missed $a$, the ideal $M+(a)$ would strictly contain $M$ and hence equal $R$. Its elements are sums of an element of $M$ and a multiple of $a$. In particular
+  $$1=ra+m,\qquad m\in M.$$
+  But $m=1-ra$ would be a unit, so multiplication by its inverse would put $1$ in $M$. Thus no maximal ideal misses $a$. $\blacksquare$
+source:
+  path: library/evidence/radical-units.md
+  original: true
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Add the two elements of the maximal ideal and absorb the proposed inverse.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Interpret the principal ideal of a nonunit as the set of its multiples.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Exclude a nonunit
+  output: If $a\in J(R)$ then every $1-ra$ is a unit.
+  after: []
+- id: s2
+  title: Find an obstructing multiple
+  output: If every $1-ra$ is a unit then $a\in J(R)$.
+  after: []
+hypotheses:
+- hypothesis: The ambient ring is commutative with identity.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/RadicalUnits.lean
+  declaration: Arche.RadicalUnits.unitTest
+  scope: The radical is the infimum of all maximal ideals. The forward direction uses exists_max_ideal_of_mem_nonunits
+    and the reverse uses IsMaximal.exists_inv for the decomposition of the identity.
+proves: ring.jacobson.units

@@ -8,7 +8,8 @@ Run the checks from the repository root.
 python3 tools/validate_atoms.py
 python3 tools/validate.py --report
 python3 tools/gen_anchor_check.py --check
-python3 -m pytest -q tests
+python3 tools/affected_tests.py --run   # the tests a change can affect
+python3 -m pytest -q tests              # the full suite: minutes; add -n auto with pytest-xdist
 ```
 
 The earlier analysis and category theory graph is described in [its schema](spec/SCHEMA.md). It is frozen.

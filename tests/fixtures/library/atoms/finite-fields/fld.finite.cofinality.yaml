@@ -1,0 +1,15 @@
+id: fld.finite.cofinality
+cluster: finite-fields
+kind: statement
+status: draft
+body: |-
+  U(a) = Ω exactly when every positive d divides some aᵢ.
+  This condition on the list is cofinality for divisibility.
+source:
+  path: library/sources/F.x11.19.json
+  part: cofinality
+references: [arche.finite.directed-union]
+requires:
+  - atom: fld.finite.context
+    capability: read
+    reason: "Use the fixed base F, its cardinality q and the chosen closure Ω."

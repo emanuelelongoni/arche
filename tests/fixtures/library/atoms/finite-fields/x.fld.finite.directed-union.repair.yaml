@@ -1,0 +1,20 @@
+id: x.fld.finite.directed-union.repair
+cluster: finite-fields
+kind: problem
+status: draft
+body: |-
+  Keep the same closure Ω and sequence of degrees. Try this condition
+  from Archē. For every positive integer d, some aₙ is divisible by d.
+  This is called cofinality for divisibility. Would it suffice to reach
+  every element of Ω? If the union were Ω, would it force this condition?
+source:
+  path: library/sources/F.x11.19.json
+  part: repair
+references: [arche.finite.cofinality, x.fld.finite.directed-union]
+requires:
+  - atom: fld.finite.context
+    capability: read
+    reason: "Use the fixed base F, its cardinality q and the chosen closure Ω."
+  - atom: x.fld.finite.directed-union
+    capability: read
+    reason: "Keep the same list and ambient field while testing the new condition."

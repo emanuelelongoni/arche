@@ -1,0 +1,37 @@
+id: fld.finite.directed-exhaustion.witness
+cluster: finite-fields
+kind: witness
+status: draft
+refutes: fld.finite.directed-exhaustion
+body: |-
+  Let aᵢ = 2ⁱ from i = 0. Terms are positive and strictly increasing.
+  The later of two terms is divisible by both. Choose a generator z
+  of K(3) over F. If z appeared in K(2ⁱ), then K(3) would lie there,
+  forcing 3 to divide 2ⁱ and hence 2, which is impossible.
+source:
+  path: library/sources/F.x11.19.json
+  part: directed-exhaustion.witness
+references: [arche.finite.directed-union]
+requires:
+  - atom: fld.finite.generator
+    capability: apply
+    reason: "Use one generator to detect a whole finite subfield inside a single stage."
+  - atom: fld.finite.inclusion
+    capability: apply
+    reason: "Translate divisibility of positive degrees into actual inclusion, or read the required divisibility back."
+  - atom: fld.finite.quoted-divides-power
+    capability: apply
+    reason: "Rule out 3 dividing 2ⁱ."
+steps:
+  - id: list
+    output: "The later power is a common multiple."
+  - id: generator
+    after: [list]
+    output: "Any stage containing z would contain K(3)."
+  - id: prime
+    after: [generator]
+    output: "The prime 3 cannot divide a power of 2."
+lean:
+  path: lean/Arche/Lessons/FiniteTowers.lean
+  declaration: Arche.FiniteTowers.missingCubic
+  scope: "Strict growth, common multiple, a generator absent from every stage, and failure of exhaustion. Positivity is pow_pos in the divisibility step."

@@ -17,7 +17,7 @@ body: |-
 
   A set to be counted, often a group or a set of pairs, with a natural map out of it whose fibres can be recognised. A formula of the form "size of the domain $=$ size of the image $\times$ size of a fibre": Lagrange's theorem, orbit–stabiliser, the order of the image of a homomorphism, the product formula $|HK| \cdot |H \cap K| = |H| \cdot |K|$.
 
-  *Checking equality*
+  *Checking that the fibres have one size*
 
   That the fibres have one size is not part of the move. It is proved separately when it holds. For an orbit map or a homomorphism each fibre is a coset of one subgroup ([[tech.fibres-are-cosets]]), and one coset is translated onto another ([[tech.translate-by-an-element]]); for the multiplication map of two subgroups $H$ and $K$, which need not be a homomorphism, each fibre is put in bijection with $H \cap K$ directly. Without equal fibres the move still gives the sum, but no product.
 
@@ -27,7 +27,6 @@ body: |-
   - [[grp.homs.order-of-image.proof-count-the-fibres]] counts a finite group by a homomorphism $f$; each fibre is a coset of $\ker f$, so $|G| = |\operatorname{im} f| \cdot |\ker f|$.
   - [[grp.cosets.product-formula.proof-fibres-of-multiplication]] counts $H \times K$ by the multiplication map onto $HK$; each fibre has $|H \cap K|$ elements, so $|H| \cdot |K| = |HK| \cdot |H \cap K|$.
   - [[grp.cosets.lagrange.proof-cosets-equal-size]] counts $G$ by the map $g \mapsto gH$ to the set of left cosets; its fibres are the cosets themselves, each with $|H|$ elements, so $|G| = [G : H] \cdot |H|$.
-
   - [[grp.actions.orbit-counting.proof-reduce-to-one-orbit]] counts fixing pairs over each point of a single orbit. The stabilisers there have equal sizes.
 
   *Related counts*
@@ -109,26 +108,24 @@ relations:
   target: tech.partition-and-compare-sizes
   reason: Both count a set by cutting it into pieces of one size; this move gets the pieces as the fibres of
     a map, that one starts from a given partition and compares the pieces by bijections.
-- relation: illuminates
+- relation: uses
   target: grp.order.uniform-fibres
-  reason: Part 2 is the equal-size product.
+  reason: When the summands coincide, the finite fibre formula turns their sum into a product.
 - relation: catalogue-instance
   target: grp.actions.orbit-counting.proof-reduce-to-one-orbit
   reason: The fibres over points in one orbit have equal size.
 title: Count by fibres
 gist: Adding fibre sizes counts the domain, and equal sizes give a product.
 grain: strategy
-components:
-- tech.partition-and-compare-sizes
 parts:
-- id: partition
+- id: sum
   title: Counting the domain
   reason: The partition explains the sum and when it simplifies.
 - id: cue
   title: Recognising the situation
   reason: The formula suggests which map to look for.
-- id: equal
-  title: Checking equality
+- id: equal-fibres
+  title: Checking that the fibres have one size
   reason: The extra hypothesis must be justified before multiplication.
 - id: applications
   title: Applications

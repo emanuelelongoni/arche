@@ -5,7 +5,9 @@ status: draft
 body: |-
   *The idea*
 
-  Let $K$ fix $4$ in $S_4$. The $36$ pairs in $K\times K$ map onto $KgK$. To count the image, find how often each product occurs. [[tech.count-two-ways.false-double-coset-size]] warns that the overlap depends on $g$.
+  **Answer.** There are two double cosets, of sizes $6$ and $18$.
+
+  Let $K$ be the subgroup of $S_4$ fixing $4$. The $36$ pairs in $K\times K$ map onto $KgK$. To count the image, find how often each product occurs. [[tech.count-two-ways.false-double-coset-size]] warns that a fibre need not have $|K\cap K|=6$ elements. Its size depends on $g$.
 
   *The argument*
 
@@ -38,14 +40,15 @@ annotations:
   related_uses:
   - '[[grp.actions.orbits-on-cosets-are-double-cosets]]; [[grp.cosets.double-coset-counting]]; [[tech.count-two-ways.false-double-coset-size]].'
 title: Double cosets of a point stabiliser
-gist: The conjugated stabiliser fixes a second point exactly when the representative moves the first.
+gist: The point stabiliser in $S_4$ has double cosets of sizes $6$ and $18$ because the fibres of $(k,k^\prime)\mapsto
+  kgk^\prime$ have size $|K\cap gKg^{-1}|$.
 requires:
 - atom: grp.cosets.double-coset
   capability: read
-  reason: Recognise the image of the multiplication map.
+  reason: The double coset is precisely the image of the multiplication map.
 - atom: grp.order.uniform-fibres
   capability: apply
-  reason: Count all pairs mapping to one element.
+  reason: The common fibre size converts the number of ordered pairs into the image size.
 steps:
 - id: fibres
   output: Each fibre has size $|K\cap gKg^{-1}|$.
@@ -61,7 +64,7 @@ hypotheses:
 parts:
 - id: idea
   title: The idea
-  reason: The main observation explains the choice of argument.
+  reason: The two sizes suggest counting how often a product occurs.
 - id: argument
   title: The argument
-  reason: The details establish the claim under its stated hypotheses.
+  reason: The intersection records the multiplicity needed to exhaust the group.

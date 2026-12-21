@@ -9,13 +9,13 @@ body: |-
 
   *The method*
 
-  Let $H\le G$. A supplied left transversal $T$ contains one member of each left coset. If none is supplied, choose representatives. Finitely many cosets require only finitely many choices. For arbitrary families a rule may be available, or one may invoke choice.
+  Let $H\le G$. A supplied left transversal $T$ contains one member of each left coset. When no transversal is supplied, we have to construct one. For example, least non-negative remainders give representatives for the cosets of $n\mathbb Z$ in $\mathbb Z$ when $n>0$. With finitely many cosets we can always choose one element at a time. For an infinite family with no specified rule, simultaneous selection may require the axiom of choice.
 
   Given $g$, take the unique $t\in T\cap gH$. Then $g=th$ forces $h=t^{-1}g\in H$. Replacing $t$ by $tu$ with $u\in H$ replaces $h$ by $u^{-1}h$.
 
   *An application*
 
-  In [[grp.cosets.index-multiplicative.proof-refine-the-partition]] representatives for two successive inclusions give representatives for the composite inclusion. Choosing the representatives supplies the coordinates. [[tech.rewrite-along-a-transversal]] concerns calculation with coordinates already chosen.
+  In [[grp.cosets.index-multiplicative.proof-refine-the-partition]] we choose just one representative $\sigma(C)$ for each coset $C$ of $H$ in $G$. For $K\le H$, translation by this representative takes the cosets of $K$ in $H$ bijectively to those in $C$. Thus $(C,hK)\mapsto\sigma(C)hK$ needs no choice of $h$ within $hK$. To obtain representatives for $K$ in $G$ itself, [[grp.cosets.transversal-product]] uses a second transversal, for $K$ in $H$. [[tech.rewrite-along-a-transversal]] concerns calculation with coordinates already chosen.
 source:
   path: lessons/groups/cosets/proposals.yaml
 details:
@@ -38,9 +38,10 @@ requires:
   reason: Provides the disjoint pieces from which one representative is chosen.
 - atom: grp.cosets.transversal
   capability: read
-  reason: Specify exactly one point per coset.
+  reason: Exactly one representative per coset makes the first coordinate unique.
 references:
 - grp.cosets.index-multiplicative.proof-refine-the-partition
+- grp.cosets.transversal-product
 - tech.rewrite-along-a-transversal
 relations:
 - relation: catalogue-instance
@@ -67,10 +68,10 @@ grain: setup
 parts:
 - id: cue
   title: When to use it
-  reason: The form of the question suggests the move.
+  reason: A calculation on classes needs a consistent name for each class.
 - id: method
   title: The method
-  reason: The hypotheses explain when the move is valid.
+  reason: Once a representative is fixed, cancellation determines the residual subgroup element.
 - id: use
   title: An application
-  reason: An instance shows which conclusion the method supplies.
+  reason: Refining cosets shows which choices a change of coordinates actually needs.

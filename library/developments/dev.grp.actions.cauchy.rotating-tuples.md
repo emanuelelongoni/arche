@@ -52,7 +52,7 @@ Nothing in the hypotheses supplies the first three. The only group in sight is $
 
 What should the set be? Its fixed points are to be the solutions of $a^p = e$. Write such a solution out as a product, $a \cdot a \cdots a = e$ with $p$ factors, and look at it as a list: the list $(a, a, \dots, a)$ of length $p$ has product $e$. Among all lists of length $p$, the ones with every entry the same are those that do not change when the list is turned round by one place. That is a description of them as fixed points. It asks for the set of all lists of length $p$ with product $e$, and for rotation as the action.
 
-The construction does not need the length to be prime, and it is clearer without that assumption. Here it is for every length $n$.
+The construction does not need the length to be prime, and it is clearer without that assumption. Here it is for every length $n$. From here on the letter $\rho$ is the rotation, and no longer the remainder that it named in the proposition of section 1.
 
 ::atom grp.actions.rotation-of-tuples-with-product-e
 

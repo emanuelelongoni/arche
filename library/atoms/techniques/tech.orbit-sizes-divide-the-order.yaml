@@ -2,8 +2,24 @@ id: tech.orbit-sizes-divide-the-order
 kind: technique
 cluster: techniques
 status: draft
-body: The orbits partition the set and the size of each orbit divides the order of the group, so the size
-  of the set is a sum of divisors of that order; arithmetic then forces an orbit of a particular size.
+body: |-
+  *The move*
+
+  Let a finite group $G$ act on a finite set $X$. The orbits partition the set and the size of each orbit divides the order of the group, so the size of the set is a sum of divisors of that order; arithmetic then forces an orbit of a particular size.
+
+  *When to use it*
+
+  A group of known order acts on a set of known size, and the two numbers fit together awkwardly.
+
+  *In use*
+
+  In [[grp.actions.orbit-of-size-prime-to-p.proof-sum-of-orbit-sizes]] the size of the set is not divisible by a prime $p$. The orbit sizes add up to it, so one of them is not divisible by $p$; that orbit size and the order of a stabiliser multiply to $|G|$, so the stabiliser has all the factors $p$ of $|G|$.
+
+  *How it differs from its neighbours*
+
+  (a) [[tech.sum-over-orbits]] adds up a function on $X$ by working out the share of each orbit, and it ends in an equation. Here nothing is evaluated. The one fact used about each term is that it is a divisor of $|G|$, and the conclusion is that an orbit of some size exists, or that none can.
+
+  (b) [[tech.count-fixed-points-mod-p]] is this move when $|G|$ is a power of a prime $p$. Then every divisor of $|G|$ other than $1$ is a multiple of $p$, so the sum can be reduced modulo $p$, and what remains is the number of orbits of size $1$. For a general group the divisors of $|G|$ have no common factor, no modulus is given in advance, and what is forced depends on the two numbers at hand.
 source:
   path: lessons/techniques/registry.yaml
 details:
@@ -19,18 +35,29 @@ details:
   - grp.pgroups.centre-nontrivial
   - grp.sylow.counting
   - grp.actions.orbit
+  - grp.actions.orbit-of-size-prime-to-p.proof-sum-of-orbit-sizes
   near:
   - tech.count-fixed-points-mod-p
   - tech.count-two-ways
   - tech.partition-and-compare-sizes
   - tech.act-on-subsets-of-fixed-size
   - tech.build-normal-subgroups-from-classes
+  - tech.sum-over-orbits
 requires:
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: read
   reason: Explains why each orbit contributes a divisor of the group order.
-references: []
+- atom: grp.actions.orbits-partition
+  capability: read
+  reason: The orbits are the blocks whose sizes are added.
+references:
+- grp.actions.orbit-of-size-prime-to-p.proof-sum-of-orbit-sizes
+- tech.count-fixed-points-mod-p
+- tech.sum-over-orbits
 relations:
+- relation: catalogue-instance
+  target: grp.actions.orbit-of-size-prime-to-p.proof-sum-of-orbit-sizes
+  reason: The proof writes the size of the set as a sum of orbit sizes and finds a term that a power of $p$ does not divide.
 - relation: catalogue-instance
   target: grp.actions.class-equation
   reason: The technique author lists this mathematical unit as an instance of the move.
@@ -54,10 +81,27 @@ relations:
   reason: The technique catalogue identifies these moves as easily confused.
 - relation: confusable-with
   target: tech.count-fixed-points-mod-p
-  reason: The technique catalogue identifies these moves as easily confused.
+  reason: That technique is this one for a group of prime power order, where every divisor but $1$ is a multiple of $p$ and the sum is reduced modulo $p$; here no modulus is given in advance.
 - relation: confusable-with
   target: tech.count-two-ways
   reason: The technique catalogue identifies these moves as easily confused.
 - relation: confusable-with
   target: tech.partition-and-compare-sizes
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: confusable-with
+  target: tech.sum-over-orbits
+  reason: Both split a set into its orbits; that technique evaluates a sum orbit by orbit and ends in an equation, and this one uses only that each orbit size divides the group order and ends in the existence of an orbit.
+grain: tactic
+title: Writing the set as a sum of divisors of the group order
+gist: A group of known order acting on a set of known size leaves few ways for the orbit sizes to add up.
+parts:
+- id: move
+  title: The move
+- id: cue
+  title: When to use it
+- id: use
+  title: In use
+  reason: The size of the set is prime to $p$, and the orbit that is forced is one of size prime to $p$.
+- id: neighbours
+  title: How it differs from its neighbours
+  reason: Two other techniques also split a set into orbits, and each draws a different kind of conclusion.

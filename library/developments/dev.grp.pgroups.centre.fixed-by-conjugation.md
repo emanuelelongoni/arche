@@ -29,7 +29,7 @@ An element of a group is central when it commutes with every element, and the ce
 
 There is a family of orders for which a prediction can be made. If the order of $G$ is a power of a prime and $G$ is not the trivial group, then $G$ has a central element other than the identity. This development is about why. The reason is a count, and you already have it. When a group of order $p^n$ acts on a finite set $X$, the number of points fixed by the whole group is congruent to $|X|$ modulo $p$ ([[grp.actions.fixed-point-congruence]]). What remains is to choose the set and to say what a fixed point is. Here the choice costs nothing, because the set is the group.
 
-One convention before we begin. Throughout, $p$ is a prime, and a *finite $p$-group* is a finite group whose order is $p^n$ for some $n \ge 0$. That is the formulation by order in the definition of a $p$-group, and it is all we need until the last section. Since $p^0 = 1$, such a group is trivial exactly when $n = 0$.
+One convention before we begin. Throughout, $p$ is a prime, and a *finite $p$-group* is a finite group whose order is $p^n$ for some $n \ge 0$. That is the formulation by order in the definition of a $p$-group, and it is all we need until section 5. Since $p^0 = 1$, such a group is trivial exactly when $n = 0$.
 
 ## 1. The set that is already there
 
@@ -49,7 +49,7 @@ The translation we have just made, from a fixed point to a property of an elemen
 
 ::atom tech.interpret-the-fixed-points
 
-Only the middle clause concerns us here: an element fixed under conjugation is central.
+Only the middle clause concerns us here: an element fixed under conjugation by the whole group is central.
 
 ## 2. The theorem
 
@@ -71,7 +71,7 @@ Part 2 is the reading we need: $p$ divides the size of the set, one fixed point 
 
 ::atom grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation
 
-Step 1 cites a theorem: for a finite group, to have order a power of $p$ is the same as to have every element of order a power of $p$. With the convention we fixed at the start, step 1 needs no theorem: the order is $p^n$ by definition, and $n \ge 1$ because $G$ is not trivial.
+With the convention we fixed at the start, step 1 needs no theorem: the order is $p^n$ by definition, and $n \ge 1$ because $G$ is not trivial. The theorem that step 1 names is for a reader who starts from the elements: for a finite group, to have order a power of $p$ is the same as to have every element of order a power of $p$. Nothing in sections 1 to 4 depends on it.
 
 Steps 2 and 3 set up the action and say what its fixed points are. Step 1 records the order, and step 4 is where the order is used: the congruence asks for a group whose order is a power of $p$, and its conclusion is a divisibility because $p$ divides the size of the set. Step 5 brings in the fixed point known beforehand. The counting is quoted and not done. What is particular to conjugation is the action itself, the sentence that says what a fixed point is, and the remark that $e$ is one.
 
@@ -153,7 +153,7 @@ For each prime dividing the order of $S_3$ or of $A_4$, some class with more tha
 
 ::atom grp.pgroups.p-group
 
-For a finite group the theorem of section 2 holds under either formulation, since the two agree. For an infinite group only the element-wise formulation is available.
+For a finite group the theorem of section 2 holds under either formulation, since the two agree. That they agree is the theorem named in step 1 of both proofs, and it is quoted here, not proved: from the order to the elements it is Lagrange's theorem, and the other direction takes more. For an infinite group only the element-wise formulation is available.
 
 ::atom grp.pgroups.false-infinite-p-group-has-centre
 
@@ -165,7 +165,7 @@ So the action is still there, and its fixed points are still the central element
 
 ## 6. What was known beforehand
 
-Look back at how the congruence $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$ was used. Both of its sides were in play, and they played different parts. The size of the set was known completely: $p^n$ in section 2, the order of $N$ in section 4. Of the fixed points, one was known. The congruence turned one known fixed point into at least $p$. In each case the group and the set were given by the problem, and the only work was to say what a fixed point is.
+Look back at how the congruence $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$ was used. Both of its sides were in play, and they played different parts. The size of the set was known to be a multiple of $p$: it is $p^n$ with $n \ge 1$ in section 2, and the order of $N$, a power of $p$ greater than $1$, in section 4. Of the fixed points, one was known. The congruence turned one known fixed point into at least $p$. In each case the group and the set were given by the problem, and the only work was to say what a fixed point is.
 
 The congruence can be read in other ways, according to which of its two sides is known beforehand. [[grp.actions.fixed-point-counts-compared]] sets seven arguments side by side, each with its group, its set and its reading. Its first two rows are the two proofs by fixed points in this development.
 

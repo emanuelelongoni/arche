@@ -2,13 +2,43 @@ id: grp.cosets.false-index-two-splits-off.witness
 kind: witness
 cluster: cosets
 status: draft
+title: $C_4$ over its subgroup of order two
+gist: Both elements outside the subgroup of order two of the cyclic group of order four have order four.
 body: |-
-  $C_4 = \lbrace 0, 1, 2, 3 \rbrace$ under addition modulo $4$, with $H = \lbrace 0, 2 \rbrace$. The elements outside $H$ are $1$ and $3$, both of order $4$. And $C_4$ is not isomorphic to $H \times C_2$, a group of order $4$ in which every element has order at most $2$, because $C_4$ has an element of order $4$. No smaller group is a witness: the only group of order less than $4$ with a subgroup of index $2$ is $C_2$, where the element outside $\lbrace e \rbrace$ has order $2$. Even when an element of order $2$ lies outside $H$, $G$ need not be $H \times C_2$: $S_3$ is not abelian, while $A_3 \times C_2$ is.
+  *The example*
 
-  *Where the argument fails.* The parity rule gives $g^2 \in H$ for $g \notin H$, not $g^2 = e$.
+  $C_4 = \lbrace 0, 1, 2, 3 \rbrace$ under addition modulo $4$, with $H = \lbrace 0, 2 \rbrace$. The elements outside $H$ are $1$ and $3$, both of order $4$. And $C_4$ is not isomorphic to $H \times C_2$, a group of order $4$ in which every element has order at most $2$, because $C_4$ has an element of order $4$.
+
+  *No smaller witness, and a second failure*
+
+  No smaller group is a witness: the only group of order less than $4$ with a subgroup of index $2$ is $C_2$, where the element outside $\lbrace e \rbrace$ has order $2$. Even when an element of order $2$ lies outside $H$, $G$ need not be $H \times C_2$: $S_3$ is not abelian, while $A_3 \times C_2$ is.
+
+  *Where the argument fails*
+
+  The parity rule gives $g^2 \in H$ for $g \notin H$, not $g^2 = e$.
 source:
   path: lessons/groups/cosets/10-index-two.md
   first: 451
   last: 459
 refutes: grp.cosets.false-index-two-splits-off
 references: []
+parts:
+- id: example
+  title: The example
+- id: minimal
+  title: No smaller witness, and a second failure
+  reason: The claim has two conclusions; $C_4$ breaks the first and $S_3$ breaks the second alone.
+- id: failure
+  title: Where the argument fails
+requires:
+- atom: grp.zoo.cn
+  capability: read
+  reason: The witness is the cyclic group of order $4$, written additively.
+- atom: grp.cosets.index
+  capability: read
+  reason: The subgroup $\lbrace 0, 2 \rbrace$ has index $2$.
+relations:
+- relation: same-idea-as
+  target: grp.products.false-complemented-is-direct-factor.witness
+  reason: 'Its second failure, S_3 over A_3, is that witness: an element of order 2 outside the subgroup
+    gives a complement and not a direct factor.'

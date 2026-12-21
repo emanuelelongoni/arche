@@ -2,12 +2,23 @@ id: grp.products.semidirect-abelian-iff.proof-reduce-to-direct-product
 kind: proof
 cluster: products
 status: draft
+title: Reducing to a direct product
+gist: Commutativity of the whole group is passed to the two copies and to the pairs of elements taken
+  one from each.
 body: |-
-  **Proof A of the theorem on abelian semidirect products: reduce to a direct product.**
+  *The idea*
 
-  *Idea.* An abelian group makes condition (4) of the theorem on direct products hold, so it is a direct product, of abelian groups.
+  An abelian group makes condition 4 of [[grp.products.semidirect-direct-iff-trivial-action]] hold, so it is a direct product, of abelian groups.
 
-  Suppose $G = N \rtimes_\varphi H$ is abelian. Then $N \cong \widehat{N}$ and $H \cong \widehat{H}$ are isomorphic to subgroups of an abelian group ([[grp.products.semidirect-structure]]), so they are abelian. Every element of $\widehat{H}$ commutes with every element of $\widehat{N}$, so condition (4) of [[grp.products.semidirect-direct-iff-trivial-action]] holds and the action is trivial. Conversely, if $N$ and $H$ are abelian and the action is trivial, then $G$ is the direct product $N \times H$ by the same theorem, which is abelian by [[grp.products.product-abelian-iff]]. $\blacksquare$
+  *The argument*
+
+  Write $G = N \rtimes_\varphi H$, and $\widehat{N}$, $\widehat{H}$ for the copies of $N$ and $H$ in $G$.
+
+  *Step 1.* If $G$ is abelian, then $N$ and $H$ are abelian. Suppose $G$ is abelian. Then $N \cong \widehat{N}$ and $H \cong \widehat{H}$ are isomorphic to subgroups of an abelian group ([[grp.products.semidirect-structure]]), so they are abelian.
+
+  *Step 2.* If $G$ is abelian, then the action is trivial. Every element of $\widehat{H}$ commutes with every element of $\widehat{N}$, so condition 4 of [[grp.products.semidirect-direct-iff-trivial-action]] holds and the action is trivial.
+
+  *Step 3.* If $N$ and $H$ are abelian and the action is trivial, then $G$ is abelian. Conversely, if $N$ and $H$ are abelian and the action is trivial, then $G$ is the direct product $N \times H$ by the same theorem, which is abelian by [[grp.products.product-abelian-iff]]. $\blacksquare$
 source:
   path: lessons/groups/products/07-semidirect-product.md
   first: 424
@@ -44,3 +55,34 @@ requires:
 - atom: grp.products.product-abelian-iff
   capability: apply
   reason: Infer that the direct product of the abelian factors is abelian.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The forward direction has two conclusions, taken in separate steps, and the converse is the
+    third.
+steps:
+- id: s1
+  title: The factors
+  output: If $N \rtimes_\varphi H$ is abelian, then $N$ and $H$ are abelian.
+- id: s2
+  title: The action
+  output: If $N \rtimes_\varphi H$ is abelian, then $\varphi$ is trivial.
+- id: s3
+  title: The converse
+  output: If $N$ and $H$ are abelian and $\varphi$ is trivial, then $N \rtimes_\varphi H$ is abelian.
+hypotheses:
+- hypothesis: '$\varphi : H \to \operatorname{Aut}(N)$ is a homomorphism of groups'
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: Each step quotes a result about the group $N \rtimes_\varphi H$.
+- hypothesis: 'Forward direction: $N \rtimes_\varphi H$ is abelian'
+  used_in:
+  - s1
+  - s2
+- hypothesis: 'Converse: $N$ and $H$ are abelian and $\varphi$ is trivial'
+  used_in:
+  - s3

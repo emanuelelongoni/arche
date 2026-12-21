@@ -1,0 +1,60 @@
+id: grp.products.normal-complement-criteria
+kind: statement
+cluster: products
+status: draft
+title: When a complement is normal
+gist: For a complement of a normal subgroup, being normal, commuting with the normal subgroup, and either
+  of two maps being a homomorphism are one condition, and it makes the group an internal direct product.
+body: |-
+  Let $N \trianglelefteq G$ and let $H$ be a complement of $N$ in $G$ ([[grp.products.complement]]), so that every $g \in G$ is $nh$ for exactly one $n \in N$ and exactly one $h \in H$ ([[grp.products.semidirect-unique-factorisation]]). The following are equivalent.
+
+  - (a) $H$ is normal in $G$.
+  - (b) Every element of $H$ commutes with every element of $N$. In other words, $H$ acts trivially on $N$ by conjugation: $h n h^{-1} = n$ for all $h \in H$ and $n \in N$.
+  - (c) The coordinate map $\rho : G \to N$, $\rho(nh) = n$, is a homomorphism.
+  - (d) The multiplication map $\mu : N \times H \to G$, $\mu(n, h) = nh$, is a homomorphism from the direct product $N \times H$ ([[grp.products.direct-product]]).
+
+  When they hold, $G$ is the internal direct product of $N$ and $H$ ([[grp.products.direct-factor]]), the map $\mu$ is an isomorphism, and $\rho$ is a retraction of $G$ onto $N$ ([[grp.products.retraction-onto-subgroup]]) with kernel $H$.
+
+  The conditions concern the coordinate in $N$ only. The other coordinate, $nh \mapsto h$, is a homomorphism for every complement $H$ ([[grp.products.semidirect-unique-factorisation]]).
+source:
+  path: docs/vision/maps/complements.md
+  original: true
+references:
+- grp.products.complement
+- grp.products.direct-factor
+- grp.products.direct-product
+- grp.products.retraction-onto-subgroup
+- grp.products.semidirect-unique-factorisation
+requires:
+- atom: grp.products.complement
+  capability: state
+  reason: The statement is about a subgroup $H$ with $NH = G$ and $N \cap H = \lbrace e \rbrace$.
+- atom: grp.products.semidirect-unique-factorisation
+  capability: apply
+  reason: Conditions (c) and (d) are about the expression $g = nh$, which exists and is unique for a complement.
+- atom: grp.products.direct-factor
+  capability: state
+  reason: The conclusion is that $G$ is the internal direct product of $N$ and $H$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Condition (d) is about the coordinatewise multiplication on $N \times H$.
+- atom: grp.products.retraction-onto-subgroup
+  capability: read
+  reason: The conclusion names $\rho$ as a retraction onto $N$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Condition (a) asks that the complement be normal, as $N$ is.
+relations:
+- relation: same-idea-as
+  target: grp.products.semidirect-direct-iff-trivial-action
+  reason: 'That theorem gives the conditions for the external product N ⋊_φ H, with φ in the place of
+    conjugation: its conditions 1 and 4 together are (b) here, its condition 3 is (a), and its condition
+    2 is (d) read through the multiplication map. It has no condition on the coordinate in N.'
+- relation: illuminates
+  target: grp.products.retraction-gives-direct-factor
+  reason: That theorem matches the retractions onto N with the normal complements of N; this one says,
+    for a given complement H, that the map nh ↦ n is a retraction exactly when H is normal.
+- relation: illuminates
+  target: grp.products.false-complemented-is-direct-factor
+  reason: The refuted claim takes a complement for a direct complement; conditions (a) to (d) are what
+    a complement must satisfy in addition.

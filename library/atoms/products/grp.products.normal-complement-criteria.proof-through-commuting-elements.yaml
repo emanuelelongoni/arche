@@ -1,0 +1,138 @@
+id: grp.products.normal-complement-criteria.proof-through-commuting-elements
+kind: proof
+cluster: products
+status: draft
+proves: grp.products.normal-complement-criteria
+title: Every condition is compared with commuting
+gist: Conditions (a), (c) and (d) are each shown equivalent to condition (b), by the lemma on two normal
+  subgroups and by moving an element of $H$ past an element of $N$.
+body: |-
+  *The idea*
+
+  Condition (b) is the one that can be computed with: it says that in a product the elements of $H$ may be moved past the elements of $N$. Each of the other three conditions is compared with it. Throughout, the expression $g = nh$ with $n \in N$ and $h \in H$ exists and is unique for every $g \in G$ ([[grp.products.semidirect-unique-factorisation]]); this is what makes $\rho$ a well-defined map and $\mu$ a bijection.
+
+  *The argument*
+
+  *Step 1.* (a) implies (b). If $H$ is normal, then $N$ and $H$ are two normal subgroups of $G$ with $N \cap H = \lbrace e \rbrace$, and such subgroups commute elementwise ([[grp.products.normal-trivial-intersection-commute]]).
+
+  *Step 2.* (b) implies (a). Let $g \in G$ and write $g = nh$ with $n \in N$ and $h \in H$, which is possible because $NH = G$. For $h' \in H$,
+
+  $$g h' g^{-1} = n\,(h h' h^{-1})\,n^{-1} .$$
+
+  The element $h h' h^{-1}$ lies in $H$, because $H$ is a subgroup, so by (b) it commutes with $n$, and $g h' g^{-1} = h h' h^{-1} \in H$. So $g H g^{-1} \subseteq H$ for every $g \in G$, which says that $H$ is normal.
+
+  *Step 3.* (b) implies (c). Let $nh$ and $n'h'$ be two elements of $G$, with $n, n' \in N$ and $h, h' \in H$. By (b), $h n' = n' h$, so
+
+  $$(nh)(n'h') = n\,(h n')\,h' = (n n')(h h') .$$
+
+  Here $nn' \in N$ and $hh' \in H$, so this is the expression of the product, and $\rho\bigl((nh)(n'h')\bigr) = nn' = \rho(nh)\,\rho(n'h')$.
+
+  *Step 4.* (c) implies (b). Let $h \in H$ and $n \in N$. From $h = e \cdot h$ and $n = n \cdot e$ we read $\rho(h) = e$ and $\rho(n) = n$. Because $N$ is normal, $h n h^{-1} \in N$, so $hn = (h n h^{-1})\,h$ is the expression of $hn$, and $\rho(hn) = h n h^{-1}$. If $\rho$ is a homomorphism, then also $\rho(hn) = \rho(h)\,\rho(n) = n$. So $h n h^{-1} = n$.
+
+  *Step 5.* (b) and (d) are equivalent. For $n, n' \in N$ and $h, h' \in H$,
+
+  $$\mu\bigl((n, h)(n', h')\bigr) = \mu(nn', hh') = n\,n'\,h\,h', \qquad \mu(n, h)\,\mu(n', h') = n\,h\,n'\,h' .$$
+
+  Cancelling $n$ on the left and $h'$ on the right, the two are equal exactly when $n' h = h n'$. So $\mu$ is a homomorphism exactly when every $h \in H$ commutes with every $n' \in N$.
+
+  *Step 6.* When the conditions hold, $G$ is the internal direct product of $N$ and $H$, $\mu$ is an isomorphism, and $\rho$ is a retraction onto $N$ with kernel $H$. By Steps 1 to 5 the four conditions are equivalent; suppose they hold. Then $N$ and $H$ are normal, $NH = G$ and $N \cap H = \lbrace e \rbrace$, which is the definition of an internal direct product ([[grp.products.direct-factor]]). The map $\mu$ is a homomorphism by (d) and a bijection by the uniqueness of the expression $g = nh$, so it is an isomorphism. The map $\rho$ is a homomorphism by (c), and $\rho(n) = n$ for $n \in N$ because $n = n \cdot e$, so it is a retraction of $G$ onto $N$ ([[grp.products.retraction-onto-subgroup]]). Finally $\rho(nh) = e$ exactly when $n = e$, that is, exactly when $nh \in H$; so $\ker \rho = H$. $\blacksquare$
+
+  *Remarks*
+
+  Step 4 is the only place where an element of $H$ stands on the left of an element of $N$, and it is where normality of $N$ is used a second time: without it $hn$ could not be put in the form $n'h$ by a conjugation. The equivalence of (a) and (b) in Steps 1 and 2 does not use the maps $\rho$ and $\mu$ at all.
+source:
+  path: docs/vision/maps/complements.md
+  original: true
+references:
+- grp.products.direct-factor
+- grp.products.normal-trivial-intersection-commute
+- grp.products.retraction-onto-subgroup
+- grp.products.semidirect-unique-factorisation
+requires:
+- atom: grp.products.semidirect-unique-factorisation
+  capability: apply
+  reason: The maps $\rho$ and $\mu$ are read off the unique expression $g = nh$ in every step that mentions
+    them.
+- atom: grp.products.normal-trivial-intersection-commute
+  capability: apply
+  reason: Step 1 is this lemma for the two normal subgroups $N$ and $H$.
+- atom: grp.products.direct-factor
+  capability: state
+  reason: Step 6 checks the three conditions of the definition.
+- atom: grp.products.retraction-onto-subgroup
+  capability: state
+  reason: Step 6 checks that $\rho$ is a homomorphism fixing every element of $N$.
+- atom: grp.products.complement
+  capability: state
+  reason: Steps 2 and 6 use $NH = G$, and the uniqueness of $g = nh$ rests on $N \cap H = \lbrace e \rbrace$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: 'Condition (b) is the hub: no step passes between (a), (c) and (d) without going through it.'
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Normal, so commuting
+  output: (a) implies (b).
+- id: s2
+  title: Commuting, so normal
+  output: (b) implies (a).
+- id: s3
+  title: Commuting, so the coordinate is a homomorphism
+  output: (b) implies (c).
+- id: s4
+  title: The coordinate of $hn$
+  output: (c) implies (b).
+- id: s5
+  title: The multiplication map
+  output: (b) holds if and only if (d) holds.
+- id: s6
+  title: What the conditions give
+  output: If the conditions hold, $G$ is the internal direct product of $N$ and $H$, $\mu$ is an isomorphism,
+    and $\rho$ is a retraction of $G$ onto $N$ with kernel $H$.
+  after:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+hypotheses:
+- hypothesis: $N$ is normal in $G$
+  used_in:
+  - s1
+  - s4
+  - s6
+  note: s1 through the lemma, which needs both subgroups normal; s4 to have $h n h^{-1} \in N$; s6 for
+    the first condition of the definition of an internal direct product.
+- hypothesis: $H$ is a subgroup of $G$
+  used_in:
+  - s2
+  - s3
+  note: s2 needs $h h' h^{-1} \in H$, and s3 needs $h h' \in H$.
+- hypothesis: $NH = G$
+  used_in:
+  - s2
+  - s3
+  - s6
+  note: s2 writes an arbitrary $g$ as $nh$; s3 checks $\rho$ on two arbitrary elements written in that
+    form; s6 for the definition and for $\mu$ to be onto.
+- hypothesis: $N \cap H = \lbrace e \rbrace$
+  used_in:
+  - s1
+  - s3
+  - s4
+  - s6
+  note: s1 through the lemma; s3, s4 and s6 through the uniqueness of the expression $g = nh$, by which
+    the values of $\rho$ are read and $\mu$ is one to one.
+techniques:
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: Step 1 quotes the lemma that this move proves.
+  span:
+  - s1
+- atom: tech.recognise-a-product-from-inside
+  citation: Step 6 recognises the internal direct product from a normal subgroup and a normal complement.
+  span:
+  - s6

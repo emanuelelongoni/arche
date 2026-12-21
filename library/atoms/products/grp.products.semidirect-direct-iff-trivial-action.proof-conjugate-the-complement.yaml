@@ -2,16 +2,29 @@ id: grp.products.semidirect-direct-iff-trivial-action.proof-conjugate-the-comple
 kind: proof
 cluster: products
 status: draft
+title: Conjugating the complement by the normal factor
+gist: One conjugation in coordinates shows which elements of the normal factor keep the standard complement
+  in place.
 body: |-
-  **Proof B of (3) ⇒ (1): conjugate the complement directly.**
+  *The idea*
 
-  *Idea.* Conjugate an element of $\widehat{H}$ by an element of $\widehat{N}$ and see when the result stays in $\widehat{H}$.
+  Conjugate an element of $\widehat{H}$ by an element of $\widehat{N}$ and see when the result stays in $\widehat{H}$.
 
-  For $n \in N$ and $h \in H$, using $(n, e)^{-1} = (n^{-1}, e)$ (part 1 of [[grp.products.semidirect-structure]]),
+  *The argument*
+
+  Let $n \in N$ and $h \in H$.
+
+  *Step 1.* The conjugate of $(e, h)$ by $(n, e)$ is $\bigl(n\, \varphi_h(n)^{-1},\ h\bigr)$. Using $(n, e)^{-1} = (n^{-1}, e)$, which holds because $n \mapsto (n, e)$ is a homomorphism ([[grp.products.semidirect-structure]]),
 
   $$(n, e)(e, h)(n^{-1}, e) = (n, h)(n^{-1}, e) = \bigl(n\, \varphi_h(n^{-1}),\ h\bigr) = \bigl(n\, \varphi_h(n)^{-1},\ h\bigr) .$$
 
-  This lies in $\widehat{H}$ exactly when its first coordinate is $e$, that is, when $\varphi_h(n) = n$. If $\widehat{H}$ is normal, this holds for every $n$ and $h$, which is (1). $\blacksquare$
+  *Step 2.* The conjugate lies in $\widehat{H}$ exactly when $\varphi_h(n) = n$. It lies in $\widehat{H}$ exactly when its first coordinate is $e$, that is, when $\varphi_h(n) = n$.
+
+  *Step 3.* If $\widehat{H}$ is normal, then $\varphi_h = \mathrm{id}_N$ for every $h \in H$. If $\widehat{H}$ is normal, the condition of Step 2 holds for every $n$ and $h$. $\blacksquare$
+
+  *Remarks*
+
+  The statement proved is the implication from condition 3 to condition 1 in [[grp.products.semidirect-direct-iff-trivial-action]].
 source:
   path: lessons/groups/products/07-semidirect-product.md
   first: 408
@@ -22,6 +35,7 @@ cited_uses:
 proves: grp.products.normal-standard-complement-trivial-action
 scope_review: reconciled
 references:
+- grp.products.semidirect-direct-iff-trivial-action
 - grp.products.semidirect-structure
 annotations:
   uses_note:
@@ -39,3 +53,40 @@ requires:
 - atom: grp.homs.hom-preserves-structure
   capability: apply
   reason: Pass inverses through the twisting automorphism.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The conjugate is computed for one pair $n$, $h$ before normality is assumed, so the formula
+    holds whether or not $\widehat{H}$ is normal.
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The conjugate
+  output: $(n, e)(e, h)(n, e)^{-1} = (n\, \varphi_h(n)^{-1}, h)$ for $n \in N$ and $h \in H$.
+- id: s2
+  title: When it stays
+  output: This conjugate lies in $\widehat{H}$ if and only if $\varphi_h(n) = n$.
+  after:
+  - s1
+- id: s3
+  title: Normality
+  output: If $\widehat{H}$ is normal, then $\varphi_h = \mathrm{id}_N$ for every $h \in H$.
+  after:
+  - s2
+hypotheses:
+- hypothesis: '$\varphi : H \to \operatorname{Aut}(N)$ is a homomorphism'
+  used_in:
+  - s1
+  note: s1 multiplies in $N \rtimes_\varphi H$ and uses that each $\varphi_h$ is a homomorphism of $N$,
+    to write $\varphi_h(n^{-1}) = \varphi_h(n)^{-1}$.
+- hypothesis: $\widehat{H}$ is normal in $N \rtimes_\varphi H$
+  used_in:
+  - s3
+relations:
+- relation: illuminates
+  target: grp.products.semidirect-direct-iff-trivial-action
+  reason: The statement proved here is one implication of that theorem, from its condition 3 to its condition
+    1, and Step 1 gives the conjugate of (e, h) by (n, e) whether or not the complement is normal.

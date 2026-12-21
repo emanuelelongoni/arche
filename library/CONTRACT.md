@@ -7,10 +7,10 @@ This is the working form of the gluing contract (second draft, in [docs/vision/g
 | Field | What it holds | Checked |
 |---|---|---|
 | `title` | A plain title, a few words, no final full stop. A reader sees it wherever the atom is referred to. | One line, no full stop. |
-| `gist` | One sentence saying what the atom establishes or is for. | One line; needs a `title`. |
+| `gist` | One sentence saying what the atom establishes or is for, in words the body does not open with. A problem's title and gist name its subject and keep its answer. | One line; needs a `title`; differs from the body's first sentence. |
 | `body` | The mathematics, standing alone. It does not open with its own heading, since the title is a field. | No opening heading when `title` is present. |
-| `parts` | The parts of a longer body, in order: `id`, `title`, and a `reason` saying why the part comes where it does. Each part begins at a line of the body holding its title alone in italics, such as `*The idea*`. A development may show one part without the others. | Every part has its heading line, in order. |
-| `requires` | Each prerequisite as an atom, a capability and a reason. The capability is one of `read`, `state`, `recognise`, `apply`, `select`, `reconstruct`, `explain`, as defined in the gluing trial. | The atom resolves. |
+| `parts` | The parts of a longer body, in order: `id`, `title`, and, where there is one, a `reason` that is true of this part of this atom and of no other. A reason that would fit any atom is left out. Each part begins at a line of the body holding its title alone in italics, such as `*The idea*`. A development may show one part without the others. | Every part has its heading line, in order. |
+| `requires` | Each prerequisite as an atom, a capability and a reason particular to this atom: what the reader does with the prerequisite here. The capability is one of `read`, `state`, `recognise`, `apply`, `select`, `reconstruct`, `explain`, as defined in the gluing trial. | The atom resolves. |
 
 Rules for the body:
 
@@ -30,7 +30,7 @@ Rules for the body:
 | `hypotheses` | Each hypothesis of the statement proved, with `used_in`: the steps whose own argument uses it, directly or through a result the step cites. A hypothesis that is not used has `used_in: []` and a `note` saying so. | Steps exist; an unused hypothesis has a note. Needs `steps`. |
 | `techniques` | Each technique used: `atom`, `citation`, and `span`, which is `whole`, one step `[s3]`, or a range `[s1, s3]`. Spans may nest and overlap. | A span names real steps and a technique atom. |
 
-The usual parts of a proof are `idea`, `argument` and, where there is something to say, `remarks`.
+The usual parts of a proof are `idea`, `argument` and, where there is something to say, `remarks`. Step ids follow the order of the body, and a note or citation names a step by its id. A solution opens with a part `answer` that states the answer to every part of its problem; the argument follows.
 
 ## Techniques
 
@@ -48,6 +48,20 @@ The contract's draft called this second field `parts`. It is `components` here b
 | `exercises` | The atoms the problem trains, each with a capability from the seven. | The atom resolves; the capability is one of the seven. |
 | `cue` | `named` if the problem says which method to use, `hinted` if it points towards one, `unnamed` otherwise. | Problem atoms only. |
 | `difficulty` | Where the difficulty lies: any of `notation`, `length`, `idea`, `coordination`. | Problem atoms only. |
+
+## Editing an existing atom
+
+An edit adds structure around an argument and keeps the argument. The earlier body was written for a learner, and its sentences of motivation, its reasons and its citations are the content.
+
+1. **Do what the commission's entry asks.** Anything more (a new route, a rewritten example, a shorter proof) is a separate change with its own entry in the pull request.
+2. **Keep the prose.** Put headings, steps and parts around the existing sentences. Where the new body is shorter, the pull request says what moved and to which atom.
+3. **Keep what the atom is for.** A definition whose content has moved to another atom still says in one sentence what it defines, and then points.
+4. **Derive `hypotheses` from the new steps.** Read each step as it now stands and record what it uses. A table carried over from a development's sidecar describes the old division of the proof.
+5. **Open what you cite.** A sentence saying another atom shows, explains or uses something is written with that atom open, and says what is there.
+6. **Read the atom where it is shown.** Each development that shows or cites the atom (the lint lists them) is read after the edit, and its prose, checks and sidecar are brought into line in the same pull request.
+7. **Keep step and part ids that are cited.** A new step takes a new id, placed in the order of the body.
+
+`python3 tools/lint_atom_edits.py --base <the branch you started from>` compares every atom you changed with its earlier version. Fix its errors. Answer each of its review findings in the pull request under "Edit lint": what changed and why it is right.
 
 ## An example
 

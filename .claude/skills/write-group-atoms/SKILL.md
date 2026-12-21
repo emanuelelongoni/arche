@@ -13,7 +13,7 @@ Run `python3 tools/blueprint_candidates.py --cluster permutations` (or omit the 
 
 ## Write the atoms
 
-Every new atom, and every atom you edit for a development, follows library/CONTRACT.md: title, gist, a body that stands alone with tagged references, named parts, and for a proof its steps, hypotheses and technique spans. Read it before writing.
+Every new atom, and every atom you edit for a development, follows library/CONTRACT.md: title, gist, a body that stands alone with tagged references, named parts, and for a proof its steps, hypotheses and technique spans. Read it before writing. Editing an atom that exists has its own rules there, under "Editing an existing atom": follow them, and run `python3 tools/lint_atom_edits.py --base <your base branch>` before the pull request.
 
 Use one YAML file per ID under library/atoms/<cluster>. Start with the smallest connected family that fulfils the ticket. Read the general, index and finite orbit–stabiliser records and their proofs for worked examples. Follow the schema for required fields, including status draft, references and source.path. Cite the real repository blueprint or plan in source.path for new work. Give a line span only when it locates the actual source passage. Describe original arguments and their justification in the review handoff.
 

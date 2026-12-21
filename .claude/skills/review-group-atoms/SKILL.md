@@ -18,6 +18,17 @@ Follow the path a reader would take. Start from the blueprint item or the consum
 
 Run the checks listed in AGENTS.md on the PR head merged with origin/main.
 
+## Review an edit to atoms that exist
+
+Run `python3 tools/lint_atom_edits.py --base <the PR's base branch>` on the PR's branch first. It compares each changed atom with its earlier version; its errors are findings, and the writer owes an answer in the PR to each of its review findings. Then read old against new (`git diff <base> -- <atom>`) for what no lint can judge, by the rules under "Editing an existing atom" in library/CONTRACT.md:
+
+* Loss. Every reason, motivation and caveat of the earlier body is in the new one or in a named atom.
+* Assertion. The atom asserts what it did; a changed assertion has a new ID or a recorded successor.
+* Hypotheses. Each row is true of the step it names as that step now stands.
+* Attribution. Each atom the body cites for an argument contains that argument: open it.
+* Developments. Each development the lint lists still reads true: its prose, its checks' answers, its sidecar.
+* Reasons. A part, prerequisite or relation reason says something only this atom could say.
+
 ## Report
 
 Post a PR review headed "<your name> review of `<sha>`". Say first whether anything blocks merge. Number the required changes, each with the atom ID, what is wrong and what would settle it. Then list what you checked and found sound, and what you could not check. On re-review, head it "<your name> re-review of `<sha>`" and answer each earlier item.

@@ -1,0 +1,29 @@
+id: dev.grp.actions.n-factorial.small-index.check-06
+development: dev.grp.actions.n-factorial.small-index
+about:
+  atom: grp.actions.core-nontrivial-criterion
+capability: recognise
+form: choice
+question: |-
+  In each case below a group $G$ has a subgroup $H$ of index $n$, and $N$ is the core of $H$. Select every case in which one of the two cases named in the criterion holds ($G$ is infinite, or $G$ is finite and $|G|$ does not divide $n!$), so that the criterion gives $N \ne \lbrace e \rbrace$ from these data alone.
+choice:
+  multiple: true
+  options:
+  - '$|G| = 24$ and $n = 3$'
+  - '$|G| = 24$ and $n = 4$'
+  - '$|G| = 36$ and $n = 4$'
+  - '$|G| = 60$ and $n = 5$'
+  - '$G$ is infinite and $n = 7$'
+  - '$|G| = 48$ and $n = 6$'
+  - '$|G| = 25$ and $n = 5$'
+  answer: [0, 2, 4, 6]
+explanation: |-
+  In every case $n > 1$, so $H$ is a proper subgroup. The test is whether $|G|$ divides $n!$.
+
+  $24$ does not divide $3! = 6$. $36$ does not divide $4! = 24$. An infinite group is the second case of the criterion, whatever $n$ is. $25$ does not divide $5! = 120$, although $25$ is less than $120$: the criterion asks about divisibility, and "greater than $n!$" is only the most evident way for divisibility to fail.
+
+  In the other three cases $|G|$ divides $n!$: $24$ divides $4! = 24$, $60$ divides $5! = 120$, and $48$ divides $6! = 720 = 48 \cdot 15$. There the two named cases do not hold, and these data alone give no conclusion.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified. The arithmetic: 24 does not divide 6, 36 does not divide 24, 25 does not divide 120; 24 divides 24, 60 divides 120, 48 divides 720. And the criterion in the form used: for every group G with a subgroup H of finite index n > 1 and core N, if G is infinite, or G is finite and |G| does not divide n!, then N is not trivial and N is not G."

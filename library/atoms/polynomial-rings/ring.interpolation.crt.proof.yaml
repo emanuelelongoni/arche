@@ -8,7 +8,7 @@ gist: Bézout coefficients isolate each prescribed remainder and coprimality for
 body: |-
   *The idea*
 
-  For each index $i$, multiplying all the other moduli creates a polynomial that contributes zero in every congruence except possibly the one at $i$. Because none of its factors obstructs invertibility modulo $m_i$, a Bézout coefficient turns the remaining contribution into $1$. We can then prescribe each remainder independently.
+  For each index $i$, multiplying all the other moduli creates a polynomial that contributes zero in every congruence except possibly the one at $i$. Each of those factors is invertible modulo $m_i$ because it is coprime to $m_i$. Their product is therefore invertible too, so a suitable multiple of it is congruent to $1$ modulo $m_i$. We can then prescribe each remainder independently.
 
   *The argument*
 
@@ -20,9 +20,9 @@ body: |-
   $$p-q_k=q_k(e_k-1)+\sum_{i\ne k}q_i e_i.$$
   Every term on the right is a multiple of $m_k$, proving the desired congruence.
 
-  *Step 3.* All solutions form a single class modulo $M=\prod_i m_i$. Subtracting the congruences for any two solutions shows that every $m_i$ divides their difference $d$. To combine two coprime divisors $a,b$ of $d$, write $ua+vb=1$. Then
+  *Step 3.* All solutions form a single class modulo $M=\prod_i m_i$. Subtracting the congruences for any two solutions shows that every $m_i$ divides their difference $d$. We show by induction that the product of the first $k$ moduli divides $d$. For $k=0$ the product is $1$. Suppose the product $a$ of the first $k$ moduli divides $d$ and $k<n$. Multiplying their Bézout identities with the next modulus $b=m_{k+1}$ gives $ua+vb=1$. Then
   $$d=uad+vbd,$$
-  where $b\mid d$ makes the first term divisible by $ab$, and $a\mid d$ does the same for the second. The product of earlier moduli remains coprime to the next by the multiplication of Bézout identities. Repetition therefore gives $M\mid d$. Conversely each $m_i$ divides $M$, so adding $Mh$ for any polynomial $h$ preserves the solution already constructed. $\blacksquare$
+  where $b\mid d$ makes the first term divisible by $ab$, and $a\mid d$ does the same for the second. Thus $ab\mid d$, proving the induction step. At $k=n$ this gives $M\mid d$. Conversely each $m_i$ divides $M$, so adding $Mh$ for any polynomial $h$ preserves the solution already constructed. $\blacksquare$
 source:
   path: library/evidence/interpolation.md
   original: true
@@ -70,9 +70,10 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/Interpolation.lean
   declaration: Arche.Interpolation.polynomialCRT
-  scope: Construct complementary products, choose Bézout coefficients and check the sum termwise. Fintype.prod_dvd_of_coprime
-    combines all divisibilities for the difference of two solutions. The companion shift proves that adding
-    any multiple of the product preserves the solution.
+  scope: Use IsCoprime.prod_left for coprimality of each complementary product with the omitted modulus, choose
+    Bézout coefficients and check the sum termwise. Fintype.prod_dvd_of_coprime combines all divisibilities
+    for the difference of two solutions. The companion shift proves that adding any multiple of the product
+    preserves the solution.
 proves: ring.interpolation.crt
 techniques:
 - atom: tech.bezout-idempotents

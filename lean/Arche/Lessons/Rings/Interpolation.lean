@@ -142,4 +142,52 @@ theorem exercise :
     rw [h,← mul_assoc,← map_mul,inv_mul_cancel₀ (by norm_num : (2:ℝ) ≠ 0),map_one,one_mul]
   all_goals norm_num [p,eval_add,eval_sub,eval_mul,eval_pow]
 
+theorem exerciseClass (r : ℝ[X]) :
+    let p : ℝ[X] := 3*X^2-32*X+86
+    let M : ℝ[X] := (X-C 5)*(X-C 6)*(X-C 7)
+    (r.eval 5 = 1 ∧ r.eval 6 = 2 ∧ r.eval 7 = 9 ↔ M ∣ r-p) ∧
+    p.natDegree ≤ 2 ∧ (M ∣ r-p → r.natDegree ≤ 2 → r = p) := by
+  intro p M
+  obtain ⟨_,_,_,_,h5,h6,h7⟩ := exercise
+  have hp : p.natDegree ≤ 2 := by
+    dsimp [p]
+    apply (natDegree_add_le _ _).trans
+    apply max_le
+    · apply (natDegree_sub_le _ _).trans
+      apply max_le
+      · exact (natDegree_mul_le).trans (by simp [natDegree_pow])
+      · exact (natDegree_mul_le).trans (by simp)
+    · simp
+  refine ⟨?_,hp,?_⟩
+  · have c56 : IsCoprime (X-C (5:ℝ)) (X-C 6) :=
+      isCoprime_X_sub_C_of_isUnit_sub (show (5:ℝ)-6 ≠ 0 by norm_num).isUnit
+    have c57 : IsCoprime (X-C (5:ℝ)) (X-C 7) :=
+      isCoprime_X_sub_C_of_isUnit_sub (show (5:ℝ)-7 ≠ 0 by norm_num).isUnit
+    have c67 : IsCoprime (X-C (6:ℝ)) (X-C 7) :=
+      isCoprime_X_sub_C_of_isUnit_sub (show (6:ℝ)-7 ≠ 0 by norm_num).isUnit
+    have eq (a : ℝ) : X-C a ∣ r-p ↔ r.eval a = p.eval a := by
+      rw [dvd_iff_isRoot, IsRoot, eval_sub, sub_eq_zero]
+    change p.eval 5 = 1 at h5
+    change p.eval 6 = 2 at h6
+    change p.eval 7 = 9 at h7
+    rw [← h5,← h6,← h7,← eq,← eq,← eq]
+    constructor
+    · rintro ⟨a,b,c⟩
+      exact (c57.mul_left c67).mul_dvd (c56.mul_dvd a b) c
+    · intro u
+      exact ⟨dvd_trans (dvd_mul_right _ _) (dvd_trans (dvd_mul_right _ _) u),
+        dvd_trans (dvd_mul_left _ _) (dvd_trans (dvd_mul_right _ _) u),
+        dvd_trans (dvd_mul_left _ _) u⟩
+  · intro h hr
+    apply sub_eq_zero.mp
+    by_contra hn
+    have d : M.natDegree = 3 := by
+      dsimp [M]
+      rw [natDegree_mul (mul_ne_zero (X_sub_C_ne_zero _) (X_sub_C_ne_zero _)) (X_sub_C_ne_zero _),
+        natDegree_mul (X_sub_C_ne_zero _) (X_sub_C_ne_zero _)]
+      simp
+    have low := (natDegree_sub_le r p).trans (max_le hr hp)
+    have high := natDegree_le_of_dvd h hn
+    omega
+
 end Arche.Interpolation

@@ -7,7 +7,7 @@ gist: The polynomial $3x^2-32x+86$ gives $1,2,9$ at $5,6,7$ respectively.
 body: |-
   *Answer*
 
-  One answer is $p(x)=3x^2-32x+86$. The task is to change each of the three values independently. A product vanishing at two of the nodes lets us set the third value without disturbing the other two.
+  The unique answer of degree at most $2$ is $p(x)=3x^2-32x+86$. All answers have the form $p(x)+(x-5)(x-6)(x-7)h(x)$ with $h\in\mathbb R[x]$. The task is to change each of the three values independently. A product vanishing at two of the nodes lets us set the third value without disturbing the other two.
 
   *The argument*
 
@@ -27,7 +27,9 @@ body: |-
 
   *Step 3.* The polynomial meets all three conditions. Substitution in the expanded form gives
   $$p(5)=75-160+86=1,\quad p(6)=108-192+86=2,\quad p(7)=147-224+86=9.$$
-  These are exactly the requested values. $\blacksquare$
+  These are exactly the requested values.
+
+  *Step 4.* The other solutions differ from $p$ by nonzero multiples of $M=(x-5)(x-6)(x-7)$. By [[ring.interpolation.value]], matching the three evaluations amounts to satisfying three congruences. The moduli are pairwise coprime because subtracting any two gives a nonzero constant. Thus [[ring.interpolation.crt]] says that a polynomial $r$ solves the problem exactly when $M\mid(r-p)$. If $r\ne p$ the difference has degree at least $3$, so $r$ cannot have degree at most $2$. $\blacksquare$
 source:
   path: library/evidence/interpolation.md
   original: true
@@ -39,6 +41,12 @@ requires:
 - atom: ring.reduction.root
   capability: apply
   reason: Substitute the three numbers into the expanded polynomial.
+- atom: ring.interpolation.value
+  capability: apply
+  reason: Read the three conditions as congruences modulo the node factors.
+- atom: ring.interpolation.crt
+  capability: apply
+  reason: Combine the distinct linear moduli to describe all solutions.
 parts:
 - id: answer
   title: Answer
@@ -57,20 +65,26 @@ steps:
 - id: s3
   title: Check by substitution
   output: The polynomial meets all three conditions.
+- id: s4
+  title: Describe the whole solution class
+  output: The other solutions differ from $p$ by nonzero multiples of $M=(x-5)(x-6)(x-7)$.
   after:
-  - s2
+  - s3
 hypotheses:
 - hypothesis: The polynomial has real coefficients.
   used_in:
   - s1
   - s2
+  - s4
 - hypothesis: The nodes are 5, 6, 7 with respective values 1, 2, 9.
   used_in:
   - s1
   - s3
+  - s4
 lean:
   path: lean/Arche/Lessons/Rings/Interpolation.lean
   declaration: Arche.Interpolation.exercise
   scope: Check all three denominators in the reals, expand the sum after clearing the factor two, recover the
-    polynomial using the inverse of two, and check its values.
+    polynomial using the inverse of two, and check its values. The companion exerciseClass combines the three
+    coprime divisibilities and uses the degree bound for uniqueness.
 solves: x.ring.interpolation.three-values

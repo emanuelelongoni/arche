@@ -16,13 +16,13 @@ body: |-
   $$(a_j-a_i)^{-1}m_i-(a_j-a_i)^{-1}m_j=1,$$
   which proves coprimality.
 
-  *Step 2.* There is a solution $p$ which is zero or has degree below $n$. By [[ring.interpolation.crt]] there is some solution $f$. The product $M=\prod_i(x-a_i)$ is monic of degree $n$ because its $n$ factors are monic and linear. Polynomial division over a field gives
+  *Step 2.* There is a solution $p$ which is zero or has degree below $n$. By [[ring.interpolation.crt]] there is some solution $f$. The product $M=\prod_i(x-a_i)$ is monic of degree $n$ because its $n$ factors are monic and linear. The quoted division theorem for polynomials over a field gives
   $$f=hM+p,\qquad p=0\ \text{or}\ \deg p<n.$$
   Each $m_i$ divides $hM$, so $p$ and $f$ have the same prescribed values.
 
   *Step 3.* Any different solution has degree at least $n$. If another solution $r$ were zero or of degree below $n$, the difference $r-p$ would have no terms of degree $n$ or higher. But uniqueness modulo $M$ gives $M\mid(r-p)$. For a nonzero difference this forces
   $$\deg(r-p)\ge\deg M=n,$$
-  a contradiction. Hence $r=p$. When all values vanish, zero itself satisfies the conditions, so uniqueness covers that case too. $\blacksquare$
+  a contradiction. Hence $r=p$. When all values vanish, the unique small solution is the zero polynomial. It has no ordinary degree, which is why we allow zero separately from polynomials of degree below $n$. $\blacksquare$
 source:
   path: library/evidence/interpolation.md
   original: true
@@ -71,8 +71,9 @@ hypotheses:
   used_in:
   - s1
 - hypothesis: The number of nodes is positive.
-  used_in:
-  - s2
+  used_in: []
+  note: With no nodes the empty product is 1. The remainder is zero and there is no nonzero polynomial of degree
+    below 0. The Lean natural degree convention needs positive n because it assigns 0 to the zero polynomial.
 lean:
   path: lean/Arche/Lessons/Rings/Interpolation.lean
   declaration: Arche.Interpolation.interpolate

@@ -5,7 +5,7 @@ status: draft
 title: Evaluation as a polynomial congruence
 gist: A polynomial takes the value $b$ at $a$ exactly when its difference from $b$ is divisible by $x-a$.
 body: |-
-  For a field $F$, elements $a,b\in F$ and a polynomial $p\in F[x]$,
+  Let $F$ be a field. For $p,q,m\in F[x]$ write $p\equiv q\pmod m$ when $m$ divides $p-q$. Then for $a,b\in F$,
   $$p(a)=b\quad\Longleftrightarrow\quad (x-a)\mid(p(x)-b)
   \quad\Longleftrightarrow\quad p(x)\equiv b\pmod{x-a}.$$
   Here $b$ also denotes the constant polynomial with that value. For example, $x^2$ takes the value $9$ at $3$ because $x^2-9=(x-3)(x+3)$.
@@ -17,6 +17,3 @@ requires:
 - atom: ring.reduction.root
   capability: read
   reason: Read evaluation of a polynomial at a field element.
-- atom: ring.interpolation.crt
-  capability: read
-  reason: Interpret congruence modulo a polynomial as divisibility of a difference.

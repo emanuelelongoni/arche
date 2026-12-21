@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* The value condition is equivalent to $p\equiv b\pmod{x-a}$. For $p-b$ the factor theorem [[geo.vanish.factor]] gives
   $$(p-b)(a)=0\quad\Longleftrightarrow\quad (x-a)\mid(p-b).$$
-  This divisibility is exactly the congruence by [[ring.interpolation.crt]]. $\blacksquare$
+  This divisibility is exactly the congruence by definition. $\blacksquare$
 source:
   path: library/evidence/interpolation.md
   original: true
@@ -24,9 +24,6 @@ requires:
 - atom: geo.vanish.factor
   capability: apply
   reason: Apply the linear factor criterion to the polynomial after subtracting the constant.
-- atom: ring.interpolation.crt
-  capability: read
-  reason: Read the final divisibility as a congruence.
 parts:
 - id: idea
   title: The idea

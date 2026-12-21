@@ -3,11 +3,15 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of the proposition on moving an element past $N$.**
+  *The idea*
 
-  *Idea.* Solve $a n = n' a$ for $n'$.
+  Solve $a n = n' a$ for $n'$.
 
-  $(a n a^{-1}) a = a n (a^{-1} a) = a n$, so $an = n' a$ with $n' = a n a^{-1}$, and $n' \in N$ by condition 2 of [[grp.cosets.normal-subgroup]]. Likewise $a (a^{-1} n a) = n a$, so $na = a n''$ with $n'' = a^{-1} n a$, which is the conjugate of $n$ by $a^{-1}$ and so lies in $N$. $\blacksquare$
+  *The argument*
+
+  *Step 1.* $an = n'a$ with $n' = a n a^{-1} \in N$. $(a n a^{-1}) a = a n (a^{-1} a) = a n$, so $an = n' a$ with $n' = a n a^{-1}$, and $n' \in N$ by condition 2 of [[grp.cosets.normal-subgroup]].
+
+  *Step 2.* $na = a n''$ with $n'' = a^{-1} n a \in N$. Likewise $a (a^{-1} n a) = n a$, so $na = a n''$ with $n'' = a^{-1} n a$, which is the conjugate of $n$ by $a^{-1}$ and so lies in $N$. $\blacksquare$
 source:
   path: lessons/groups/cosets/08-normal-subgroups.md
   first: 248
@@ -30,3 +34,26 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Keeps the conjugated factor inside the subgroup.
+title: Solving for the new element
+gist: The element that must replace $n$ is found by solving the wanted equation, and it is a conjugate
+  of $n$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $an = n'a$ with $n' = a n a^{-1} \in N$.
+- id: s2
+  output: $na = a n''$ with $n'' = a^{-1} n a \in N$.
+hypotheses:
+- hypothesis: N is normal in G
+  used_in:
+  - s1
+  - s2
+  note: 'Only condition 2 of the definition is used: at a in s1 and at the inverse of a in s2.'
+- hypothesis: N is a subgroup
+  used_in: []
+  note: Closure of N under products and inverses is never used; the argument needs only that conjugates
+    of n lie in N.

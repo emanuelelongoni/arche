@@ -3,11 +3,33 @@ kind: refuted-claim
 cluster: sylow
 status: draft
 body: |-
-  **False: "two $p$-subgroups of the same order are conjugate" (maximality dropped from the conjugacy theorem).**
+  *The false claim*
 
-  *Why it is tempting.* The conjugacy theorem is often remembered as "subgroups of order $p^n$ are conjugate", and conjugate subgroups always have the same order.
+  Two $p$-subgroups of the same order are conjugate. This is the conjugacy theorem [[grp.sylow.conjugacy]] with maximality dropped.
+
+  *Why it is tempting*
+
+  The conjugacy theorem is often remembered as "subgroups of order $p^n$ are conjugate", and conjugate subgroups always have the same order.
 source:
   path: lessons/groups/sylow/03-conjugacy-and-counting.md
   first: 499
   last: 507
-references: []
+references:
+- grp.sylow.conjugacy
+title: Subgroups of the same prime power order need not be conjugate
+gist: Conjugacy belongs to the maximal p-subgroups and fails for smaller p-subgroups of equal order.
+parts:
+- id: claim
+  title: The false claim
+  reason: It keeps the conclusion of the conjugacy theorem and drops the maximality of the two subgroups.
+- id: temptation
+  title: Why it is tempting
+  reason: For the full power p^n the remembered sentence is true, and the converse, that conjugate subgroups
+    have equal order, always holds.
+requires:
+- atom: grp.sylow.conjugacy
+  capability: state
+  reason: The claim is this theorem with one hypothesis removed, so the reader must know which hypothesis.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The claim is about one subgroup being gHg^{-1} for another.

@@ -13,7 +13,7 @@ body: |-
 
   Let $G = N \rtimes_\varphi H$, which is a group by [[grp.products.semidirect-product-is-a-group]]. The conclusions of [[grp.products.semidirect-structure]] are taken in the order 1 and 2, then 4, then 3, then 5, because the normality claimed in conclusion 1 comes out of conclusion 4.
 
-  *Step 1.* The maps $\iota_N$ and $\iota_H$ are injective homomorphisms, so their images $\widehat{N}$ and $\widehat{H}$ are subgroups. $(n, e)(m, e) = (n\, \varphi_e(m),\ e) = (nm, e)$ because $\varphi_e = \mathrm{id}_N$, and $(e, h)(e, k) = (e\, \varphi_h(e),\ hk) = (e, hk)$ because $\varphi_h(e) = e$. So $\iota_N$ and $\iota_H$ are homomorphisms. Both are injective, since a pair determines its coordinates. Their images $\widehat{N}$ and $\widehat{H}$ are therefore subgroups. This is conclusion 2, and conclusion 1 except for the normality of $\widehat{N}$.
+  *Step 1.* The maps $\iota_N$ and $\iota_H$ are injective homomorphisms, so their images $\widehat{N}$ and $\widehat{H}$ are subgroups. $(n, e)(m, e) = (n\, \varphi_e(m),\ e) = (nm, e)$ because $\varphi_e = \mathrm{id}_N$, and $(e, h)(e, k) = (e\, \varphi_h(e),\ hk) = (e, hk)$ because $\varphi_h(e) = e$. So $\iota_N$ and $\iota_H$ are homomorphisms. Both are injective, since a pair determines its coordinates. Their images $\widehat{N}$ and $\widehat{H}$ are therefore subgroups ([[grp.homs.kernel-image-subgroups]]). This is conclusion 2, and conclusion 1 except for the normality of $\widehat{N}$.
 
   *Step 2.* The projection $\pi$ is a surjective homomorphism with kernel $\widehat{N}$, so $\widehat{N}$ is normal and $G / \widehat{N} \cong H$. The second coordinate of $(n_1, h_1)(n_2, h_2)$ is $h_1 h_2$, so $\pi$ is a homomorphism. It is surjective because $\pi(e, h) = h$. Its kernel is the set of pairs with second coordinate $e$, which is $\widehat{N}$. A kernel is normal ([[grp.homs.kernel-normal]]), which proves the rest of conclusion 1, and the first isomorphism theorem ([[grp.homs.first-isomorphism]]) gives $G / \widehat{N} \cong H$. This is conclusion 4.
 
@@ -90,6 +90,7 @@ proves: grp.products.semidirect-structure
 scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
+- grp.homs.kernel-image-subgroups
 - grp.homs.kernel-normal
 - grp.products.semidirect-product-is-a-group
 - grp.products.semidirect-structure
@@ -105,6 +106,9 @@ requires:
 - atom: grp.products.semidirect-product-is-a-group
   capability: read
   reason: Treat the twisted product as a group when forming its subgroups, conjugates and quotient.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Step 1 gets the two subgroups as the images of the two inclusions.
 - atom: grp.homs.kernel-normal
   capability: apply
   reason: Recognise the first factor as normal because it is the kernel of projection.

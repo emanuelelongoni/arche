@@ -30,7 +30,7 @@ explanation: |-
 lean:
   path: lean/Arche/Developments/ProductsSemidirectConjugationTwist/Check08.lean
   declaration: Arche.Developments.ProductsSemidirectConjugationTwist.Check08.certificate
-  scope: "Computes the four D₇ products in exponents modulo 7 and 2 using the given inversion rule. Assumes the normal form."
+  scope: "In Mathlib's dihedral group of order 14, with r = r 1 and s = sr 0, proves the relations r⁷ = s² = e and s r s⁻¹ = r⁻¹, that every element has the stated form, and that each of the four products has the keyed exponents and no others. The companion theorem rule proves the rule for products on all exponents."
   status: certified
-  axioms: [propext]
-  written_by: "GPT-6.3 Astra"
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra, strengthened by Opus 5.6"

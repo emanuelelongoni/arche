@@ -67,7 +67,8 @@ hypotheses:
 - hypothesis: $H$ is a subgroup of $G$
   used_in:
   - s1
-  note: s1 needs $h^{-1}$ and $hk$ in $H$ for the inverse of $\varphi_h$ and for $\varphi_{hk}$, and $H$ must be a group for $N \rtimes_\varphi H$ to be formed.
+  - s4
+  note: s1 needs $h^{-1}$ and $hk$ in $H$ for the inverse of $\varphi_h$ and for $\varphi_{hk}$, and $H$ must be a group for $N \rtimes_\varphi H$ to be formed; s4 needs $h^{-1}$ in $H$ to put $n = h^{-1}$ in $N \cap H$.
 - hypothesis: $NH = G$
   used_in:
   - s3
@@ -137,6 +138,9 @@ requires:
 - atom: grp.products.semidirect-product
   capability: apply
   reason: Compare the external twisted product with multiplication in G.
+- atom: grp.products.semidirect-product-is-a-group
+  capability: apply
+  reason: Step 1 takes from it that the pairs with the conjugation action form a group.
 - atom: grp.products.semidirect-structure
   capability: apply
   reason: Transport the two standard factor embeddings, trivial intersection and conjugation action in

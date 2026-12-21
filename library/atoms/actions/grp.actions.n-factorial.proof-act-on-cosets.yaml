@@ -73,12 +73,12 @@ annotations:
   packaging:
   - Direct.
 requires:
-- atom: grp.actions.left-coset-action-transitive
+- atom: grp.actions.coset-action
   capability: apply
-  reason: Use the coset action, the base stabiliser and transitivity of the permutation image.
-- atom: grp.actions.kernel-of-left-coset-action
+  reason: It gives the action on the cosets, its transitivity and the stabilisers aHa⁻¹, whose intersection is the core.
+- atom: grp.actions.action
   capability: apply
-  reason: Identify the kernel with the normal core contained in H.
+  reason: Its second form turns the action into the homomorphism φ whose kernel is computed.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Identify the quotient by the core with the permutation image.
@@ -154,4 +154,4 @@ techniques:
 lean:
   path: lean/Arche/Lessons/Actions/FactorialIndex.lean
   declaration: Arche.Lessons.Actions.FactorialIndex.act
-  scope: "All three parts, from the fixed cosets and kernel through transitivity and relabelling to Lagrange, the tower law and cancellation. Only the numbered action and numerical conclusions assume finite index."
+  scope: "All three parts, from the fixed cosets and kernel through transitivity and relabelling to Lagrange, the tower law and cancellation. Only the numbered action and numerical conclusions assume finite index. The core is Mathlib's normalCore, which Arche.Lessons.Cosets.CoreFamily shows to be the intersection of the conjugates."

@@ -1,0 +1,65 @@
+id: grp.products.no-complement-when-subgroups-all-meet
+kind: statement
+cluster: products
+status: draft
+title: No complement in a group whose non-trivial subgroups all meet
+gist: A group in which no two subgroups other than the trivial one have trivial intersection, for instance one with a subgroup lying inside every non-trivial subgroup, has no normal subgroup with a complement except the trivial subgroup and the whole group.
+body: |-
+  *The statement*
+
+  Let $G$ be a group in which any two subgroups $A \ne \lbrace e \rbrace$ and $B \ne \lbrace e \rbrace$ satisfy $A \cap B \ne \lbrace e \rbrace$. Let $N \trianglelefteq G$ with $N \ne \lbrace e \rbrace$ and $N \ne G$. Then $N$ has no complement in $G$ ([[grp.products.complement]]).
+
+  *A subgroup inside every non-trivial subgroup*
+
+  The hypothesis on $G$ holds whenever $G$ has a subgroup $M \ne \lbrace e \rbrace$ that is contained in every subgroup of $G$ other than $\lbrace e \rbrace$. So in such a group no normal subgroup other than $\lbrace e \rbrace$ and $G$ has a complement.
+
+  *Where the hypothesis holds*
+
+  - (a) A cyclic group of order $p^k$, with $p$ prime and $k \ge 1$, has such a subgroup $M$: its subgroup of order $p$. The subgroups of $C_4$ and $C_9$ are listed in [[grp.products.eg-no-decomposition]].
+  - (b) The quaternion group $Q_8$ has such a subgroup $M = \lbrace \pm 1 \rbrace$ ([[grp.zoo.q8-subgroup-lattice]]).
+  - (c) The group $\mathbb{Z}$ satisfies the hypothesis and has no such $M$. If $A$ and $B$ are subgroups of $\mathbb{Z}$ other than $\lbrace 0 \rbrace$, take $a \in A$ and $b \in B$ different from $0$; the integer $ab$ is a multiple of $a$ and a multiple of $b$, so it lies in $A \cap B$, and $ab \ne 0$. But a subgroup $M \ne \lbrace 0 \rbrace$ contains some $m \ne 0$, and $m$ does not lie in the subgroup $2m\mathbb{Z} \ne \lbrace 0 \rbrace$, so $M$ is not contained in every non-zero subgroup. The complements of $n\mathbb{Z}$ are treated directly in [[grp.products.eg-integers-do-not-split]].
+
+  The statement says nothing about a group such as $D_4$, where the subgroups $\langle s \rangle$ and $\langle r \rangle$ meet only in $e$.
+parts:
+- id: statement
+  title: The statement
+- id: common
+  title: A subgroup inside every non-trivial subgroup
+  reason: This is the form in which the hypothesis is usually checked, by reading one subgroup off a list of all of them.
+- id: instances
+  title: Where the hypothesis holds
+  reason: Two of the three groups have a subgroup inside every non-trivial subgroup and the third, the integers, has none and satisfies the hypothesis all the same.
+source:
+  path: docs/vision/maps/complements.md
+  original: true
+references:
+- grp.products.complement
+- grp.products.eg-integers-do-not-split
+- grp.products.eg-no-decomposition
+- grp.zoo.q8-subgroup-lattice
+requires:
+- atom: grp.products.complement
+  capability: state
+  reason: The conclusion denies that a subgroup $H$ with $NH = G$ and $N \cap H = \lbrace e \rbrace$ exists, and the second condition is the one the hypothesis contradicts.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The hypothesis is about all pairs of subgroups of $G$ and their intersections.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: read
+  reason: Instance (b) takes from it that $-1$ lies in every subgroup of $Q_8$ other than the trivial one.
+- atom: grp.zoo.cyclic-subgroup-divisor-correspondence
+  capability: read
+  reason: Instance (a) rests on a cyclic group of order $p^k$ having one subgroup of each order $p^i$, each containing the smaller ones.
+relations:
+- relation: generalises
+  target: grp.products.eg-no-decomposition
+  reason: That example lists the subgroups of C₄, C₉ and Q₈ and observes that the non-trivial ones all meet; this statement draws the conclusion for any group with that property.
+- relation: illuminates
+  target: grp.products.eg-integers-do-not-split
+  reason: That example shows directly that nℤ has no complement in ℤ; this statement gives the same conclusion from the fact that two non-zero subgroups of ℤ share a non-zero product.
+- relation: illuminates
+  target: tech.rule-out-a-complement-by-element-orders
+  reason: This statement is the reason the second form of that move is valid, in which every candidate for a complement contains one fixed subgroup.
+- relation: contrasts-with
+  target: grp.products.complement-lifts-element-orders
+  reason: Both rule out a complement. That statement looks at the orders of the elements of one coset of one N; this one looks at the subgroups of G and rules out every N at once.

@@ -446,11 +446,16 @@
         16
       ],
       "about": "Residues modulo n form a commutative ring with identity 1.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.eg-residues-under-addition"
+        "ring.residues.classes"
       ],
-      "gap": "Both operations and their separate laws are held. Distributivity and the word ring are missing."
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.residues.classes.proof"
+        ]
+      }
     },
     {
       "ticket": 411,
@@ -553,12 +558,10 @@
         17
       ],
       "about": "Polynomials in one or in finitely many variables over a field form a commutative ring.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
-        "grp.foundations.eg-polynomials-and-rational-functions",
-        "fld.indets.slots"
-      ],
-      "gap": "The additive group is held and the ring is used, but no atom states the ring."
+        "ring.seq.variables"
+      ]
     },
     {
       "ticket": 413,
@@ -569,12 +572,10 @@
         17
       ],
       "about": "Polynomials over a field in any set of variables form a ring; each element uses finitely many variables.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
-        "ring.chains.variables",
-        "fld.indets.slots"
-      ],
-      "gap": "Held for countably many variables. An arbitrary set of variables is missing."
+        "ring.seq.variables"
+      ]
     },
     {
       "ticket": 413,
@@ -585,11 +586,11 @@
         17
       ],
       "about": "Formal power series over a commutative ring form a ring.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "x.ring.residues.polynomial"
-      ],
-      "gap": "Only identified as a completion in a problem. The coefficientwise definition and the ring laws are missing."
+        "ring.seq.series",
+        "ring.seq.series.ring"
+      ]
     },
     {
       "ticket": 411,
@@ -683,7 +684,8 @@
       "status": "stronger",
       "atoms": [
         "lin.pivot.unit"
-      ]
+      ],
+      "note": "Quoted without proof in this example."
     },
     {
       "ticket": 413,
@@ -697,7 +699,8 @@
       "status": "stronger",
       "atoms": [
         "ring.content.units"
-      ]
+      ],
+      "note": "Quoted without proof in this example."
     },
     {
       "ticket": 413,
@@ -708,9 +711,16 @@
         19
       ],
       "about": "A formal power series over a commutative ring is a unit exactly when its constant term is, with the inverse found coefficient by coefficient.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A formal power series over a commutative ring is a unit exactly when its constant term is, with the inverse found coefficient by coefficient."
+      "status": "exact",
+      "atoms": [
+        "ring.seq.series.unit"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.seq.series.unit.recursion"
+        ]
+      }
     },
     {
       "ticket": 413,
@@ -721,12 +731,16 @@
         19
       ],
       "about": "The order of a nonzero formal power series.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The order of a nonzero formal power series.",
+      "status": "exact",
+      "atoms": [
+        "ring.seq.series.order"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The zero series has no nonzero coefficient, so its order must be excluded or set to infinity. The argument that follows needs this, since the series g there may be 0."
+        "fault": "incomplete",
+        "note": "The zero series has no nonzero coefficient, so its order must be excluded or set to infinity. The argument that follows needs this, since the series g there may be 0.",
+        "corrected": [
+          "ring.seq.series.order"
+        ]
       }
     },
     {
@@ -738,9 +752,16 @@
         19
       ],
       "about": "Second proof of the converse: factor out the constant term and sum a geometric series of a series with no constant term.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Second proof of the converse: factor out the constant term and sum a geometric series of a series with no constant term."
+      "status": "exact",
+      "atoms": [
+        "ring.seq.series.unit"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.seq.series.unit.geometric"
+        ]
+      }
     },
     {
       "ticket": 414,
@@ -759,8 +780,7 @@
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.foundations.units-mod-n-form-a-group",
-          "fld.frobenius.unit"
+          "grp.foundations.units-mod-n-form-a-group.proof-bezout"
         ]
       }
     },
@@ -789,7 +809,8 @@
       "status": "stronger",
       "atoms": [
         "ring.content.units"
-      ]
+      ],
+      "note": "Quoted without proof in this example."
     },
     {
       "ticket": 413,
@@ -800,9 +821,12 @@
         20
       ],
       "about": "Over a matrix ring a nonconstant polynomial can be a unit: identity plus x times the matrix unit with a one at top right.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Over a matrix ring a nonconstant polynomial can be a unit: identity plus x times the matrix unit with a one at top right."
+      "status": "exact",
+      "atoms": [
+        "ring.seq.false-constant.witness",
+        "ring.seq.false-constant",
+        "x.ring.seq.matrix-inverse.solution"
+      ]
     },
     {
       "ticket": 414,
@@ -813,9 +837,16 @@
         20
       ],
       "about": "The Gaussian integers form a commutative ring, and the square of the absolute value is multiplicative on them.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The Gaussian integers form a commutative ring, and the square of the absolute value is multiplicative on them."
+      "status": "exact",
+      "atoms": [
+        "ring.residues.gaussian-norm"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.residues.gaussian-norm.proof"
+        ]
+      }
     },
     {
       "ticket": 414,
@@ -826,9 +857,16 @@
         20
       ],
       "about": "The units of the Gaussian integers are 1, -1, i and -i.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The units of the Gaussian integers are 1, -1, i and -i."
+      "status": "exact",
+      "atoms": [
+        "ring.residues.gaussian-units"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.residues.gaussian-units.proof"
+        ]
+      }
     },
     {
       "ticket": 412,
@@ -1029,18 +1067,27 @@
         23,
         23
       ],
-      "about": "The zero divisors modulo n are the nonzero residues that share a factor with n, so every nonzero residue is a unit or a zero divisor.",
-      "status": "partial",
+      "about": "For n at least two, the zero divisors modulo n are the nonzero residues sharing a factor greater than one with n.",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.units-mod-n-form-a-group"
+        "ring.residues.annihilator",
+        "grp.foundations.units-mod-n-form-a-group",
+        "ring.residues.dichotomy"
       ],
-      "gap": "The unit half is held. The zero divisors are missing.",
       "print": {
-        "fault": "reported",
-        "note": "For n=1 the only class is both 0 and a unit, so the union with {0} is not disjoint. The proof also needs the residue to be nonzero: for r=0 and n prime there is no common factor strictly below n."
+        "fault": "edge-case",
+        "note": "For n=1 the only class is both 0 and a unit, so the union with {0} is not disjoint. The proof also needs the residue to be nonzero: for r=0 and n prime there is no common factor strictly below n.",
+        "corrected": [
+          "ring.residues.annihilator",
+          "ring.residues.annihilator.proof"
+        ],
+        "where": "claim"
       },
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.residues.annihilator.proof"
+        ]
       }
     },
     {
@@ -1068,16 +1115,25 @@
         23,
         24
       ],
-      "about": "In a finite commutative ring every nonzero element is either a unit or a zero divisor, never both.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In a finite commutative ring every nonzero element is either a unit or a zero divisor, never both.",
+      "about": "In a nonzero finite commutative ring each nonzero element is exactly one of a unit and a zero divisor.",
+      "status": "exact",
+      "atoms": [
+        "ring.residues.dichotomy"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The zero ring is said to be clear, but there 0 is a unit, so the unit group and {0} are equal and the union is not disjoint. Assume the ring is nonzero. The proof also omits that the products with r are distinct, which is what forces one of them to be 1."
+        "fault": "edge-case",
+        "note": "The zero ring is said to be clear, but there 0 is a unit, so the unit group and {0} are equal and the union is not disjoint. Assume the ring is nonzero. The proof also omits that the products with r are distinct, which is what forces one of them to be 1.",
+        "corrected": [
+          "ring.residues.dichotomy",
+          "ring.residues.dichotomy.proof"
+        ],
+        "where": "claim"
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.residues.dichotomy.proof"
+        ]
       }
     },
     {
@@ -1092,7 +1148,14 @@
       "status": "stronger",
       "atoms": [
         "ring.content.domain"
-      ]
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "ring.seq.leading-product"
+        ],
+        "note": "The text invokes the zero-product property. The atom proves it from the leading term."
+      }
     },
     {
       "ticket": 414,
@@ -1103,9 +1166,11 @@
         24
       ],
       "about": "The dichotomy fails for infinite rings.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The dichotomy fails for infinite rings."
+      "status": "exact",
+      "atoms": [
+        "ring.residues.false-unrestricted",
+        "ring.residues.false-unrestricted.witness"
+      ]
     },
     {
       "ticket": 415,
@@ -1247,14 +1312,16 @@
         25
       ],
       "about": "A finite integral domain is a field.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "ring.residues.finite-domain",
+        "ring.residues.finite-domain.comparison",
         "grp.foundations.finite-cancellative-monoid"
       ],
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "grp.foundations.finite-cancellative-monoid"
+          "ring.residues.finite-domain.proof"
         ]
       }
     },
@@ -1266,18 +1333,28 @@
         25,
         25
       ],
-      "about": "The residues modulo n form a field exactly when there are no zero divisors, that is when n is prime.",
-      "status": "partial",
+      "about": "For n at least two the residue ring is a field exactly when it has no zero divisors, equivalently when n is prime.",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.units-mod-n-form-a-group"
+        "ring.residues.field-test",
+        "ring.residues.annihilator",
+        "ring.residues.prime-field"
       ],
-      "gap": "The criterion for units is held. The conclusion for fields is missing.",
       "print": {
-        "fault": "reported",
-        "note": "The argument fails for n=1: there are no zero divisors and the list 1 to n-1 is empty, but the ring is not a field and 1 is not prime. Treat n=1 apart or assume n at least 2."
+        "fault": "edge-case",
+        "note": "The argument fails for n=1: there are no zero divisors and the list 1 to n-1 is empty, but the ring is not a field and 1 is not prime. Treat n=1 apart or assume n at least 2.",
+        "corrected": [
+          "ring.residues.field-test",
+          "ring.residues.field-test.proof"
+        ],
+        "where": "proof"
       },
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.residues.field-test.proof",
+          "ring.residues.prime-field.proof"
+        ]
       }
     },
     {
@@ -1289,15 +1366,18 @@
         25
       ],
       "about": "The residues modulo n form a field exactly when n is prime.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.units-mod-n-form-a-group",
+        "ring.residues.prime-field",
         "grp.foundations.units-mod-prime-cyclic"
       ],
-      "gap": "No atom states the equivalence.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "ring.residues.prime-field.proof"
+        ]
+      },
+      "note": "The argument precedes the numbered statement, in the discussion of the field test."
     },
     {
       "ticket": 415,
@@ -2371,16 +2451,20 @@
         37
       ],
       "about": "The inverse of identity plus x times a square-zero integer matrix.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The inverse of identity plus x times a square-zero integer matrix.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.seq.matrix-inverse"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           37,
           37
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.seq.matrix-inverse.solution"
+        ]
       }
     },
     {
@@ -2392,16 +2476,21 @@
         37
       ],
       "about": "An element that is neither a unit nor a zero divisor.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "An element that is neither a unit nor a zero divisor.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.residues.outside",
+        "x.ring.residues.outside.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           37,
           37
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.residues.outside.solution"
+        ]
       }
     },
     {

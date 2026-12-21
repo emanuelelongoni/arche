@@ -3,7 +3,7 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Theorem (when the core cannot be trivial).** Let $H$ be a proper subgroup of finite index $n$ in a group $G$, and let $N = \operatorname{core}_G(H)$. Suppose that $G$ is not isomorphic to a subgroup of $S_n$. This holds in particular in each of the following cases:
+  Let $H$ be a proper subgroup of finite index $n$ in a group $G$, and let $N = \operatorname{core}_G(H)$. Suppose that $G$ is not isomorphic to a subgroup of $S_n$. This holds in particular in each of the following cases:
 
   - $G$ is finite and $|G|$ does not divide $n!$ (for instance, when $|G| > n!$, since a divisor of $n!$ is at most $n!$);
   - $G$ is infinite.
@@ -16,3 +16,19 @@ source:
   first: 145
   last: 154
 references: []
+title: When the core cannot be trivial
+gist: A group too large to fit inside $S_n$, or infinite, has a normal subgroup other than the identity inside each proper subgroup of index $n$.
+requires:
+- atom: grp.cosets.core
+  capability: read
+  reason: The normal subgroup produced is the core of $H$, so it lies inside $H$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The hypothesis compares $G$ with the subgroups of the group of permutations of $n$ points, which has $n!$ elements.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The last conclusion is that $G$ has a normal subgroup forbidden in a simple group.
+relations:
+- relation: uses
+  target: grp.actions.n-factorial
+  reason: If the core were trivial, the n! theorem would make G itself isomorphic to a subgroup of S_n.

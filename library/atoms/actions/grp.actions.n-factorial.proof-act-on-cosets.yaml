@@ -3,23 +3,37 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of the $n!$ theorem.**
+  *The idea*
 
-  *Idea.* The action of $G$ on the cosets of $H$ is a homomorphism from $G$ to a symmetric group, and its kernel is the core. The first isomorphism theorem places $G/N$ inside the symmetric group, and Lagrange's theorem in $S_n$ gives the divisibility.
+  The action of $G$ on the cosets of $H$ is a homomorphism from $G$ to a symmetric group, and its kernel is the core. The first isomorphism theorem places $G/N$ inside the symmetric group, and Lagrange's theorem in $S_n$ gives the divisibility.
 
-  *Part 1.* Write $X = G/H$. By [[grp.actions.coset-action]], the rule $g \cdot aH = gaH$ is an action of $G$ on $X$; it is transitive; the stabiliser of the coset $aH$ is $aHa^{-1}$ (because $gaH = aH$ exactly when $a^{-1}ga \in H$); and so the set of elements that fix every coset is $\bigcap_{a \in G} aHa^{-1} = N$. In its second form ([[grp.actions.action]]) the action is the homomorphism
+  *The argument*
+
+  Throughout, $H$ is a subgroup of $G$ and $N = \operatorname{core}_G(H) = \bigcap_{a \in G} aHa^{-1}$.
+
+  *Step 1.* The elements of $G$ that fix every left coset of $H$ are exactly the elements of $N$. Write $X = G/H$. By [[grp.actions.coset-action]], the rule $g \cdot aH = gaH$ is an action of $G$ on $X$; it is transitive; the stabiliser of the coset $aH$ is $aHa^{-1}$ (because $gaH = aH$ exactly when $a^{-1}ga \in H$); and so the set of elements that fix every coset is $\bigcap_{a \in G} aHa^{-1} = N$.
+
+  *Step 2.* $N$ is the kernel of a homomorphism from $G$ to $\mathrm{Sym}(X)$. In its second form ([[grp.actions.action]]) the action is the homomorphism
 
   $$\varphi \colon G \to \mathrm{Sym}(X), \qquad \varphi(g)(aH) = gaH ,$$
 
-  and the kernel of $\varphi$ is the set of elements fixing every coset, which is $N$. A kernel is a normal subgroup ([[grp.homs.kernel-normal]]), so $N$ is normal in $G$. It is contained in $H$ because $H = eHe^{-1}$ is one of the conjugates that are intersected. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $G/N$ is isomorphic to the image $\varphi(G)$, a subgroup of $\mathrm{Sym}(X)$. The image is transitive on $X$: given cosets $aH$ and $bH$, the permutation $\varphi(ba^{-1})$ carries $aH$ to $bH$.
+  and the kernel of $\varphi$ is the set of elements fixing every coset, which is $N$ by Step 1.
 
-  *Part 2.* Now $X$ has $n$ elements. Choose a bijection $\beta$ from $X$ to the set with elements $1, \dots, n$. The map $\sigma \mapsto \beta \sigma \beta^{-1}$ is an isomorphism from $\mathrm{Sym}(X)$ to $S_n$: it is a homomorphism because $\beta \sigma \tau \beta^{-1} = (\beta \sigma \beta^{-1})(\beta \tau \beta^{-1})$, and $\tau \mapsto \beta^{-1} \tau \beta$ is its inverse. So $G/N$ is isomorphic to a subgroup $P$ of $S_n$. Then $[G : N] = |G/N| = |P|$ is finite, and by Lagrange's theorem ([[grp.cosets.lagrange]]) applied to $P \le S_n$ it divides $|S_n| = n!$. Since $N \le H \le G$, the index is multiplicative ([[grp.cosets.index-multiplicative]]):
+  *Step 3.* $N$ is a normal subgroup of $G$ contained in $H$. A kernel is a normal subgroup ([[grp.homs.kernel-normal]]), so $N$ is normal in $G$. It is contained in $H$ because $H = eHe^{-1}$ is one of the conjugates that are intersected.
+
+  *Step 4.* $G/N$ is isomorphic to $\varphi(G)$, a group of permutations of $X$ that is transitive on $X$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $G/N$ is isomorphic to the image $\varphi(G)$, a subgroup of $\mathrm{Sym}(X)$. The image is transitive on $X$: given cosets $aH$ and $bH$, the permutation $\varphi(ba^{-1})$ carries $aH$ to $bH$. This is the first part of the theorem.
+
+  *Step 5.* If $[G : H] = n$ is finite, there is a homomorphism $\psi \colon G \to S_n$ with kernel $N$ and transitive image, and $G/N$ is isomorphic to $\psi(G)$. Now $X$ has $n$ elements. Choose a bijection $\beta$ from $X$ to the set with elements $1, \dots, n$. The map $\sigma \mapsto \beta \sigma \beta^{-1}$ is an isomorphism from $\mathrm{Sym}(X)$ to $S_n$: it is a homomorphism because $\beta \sigma \tau \beta^{-1} = (\beta \sigma \beta^{-1})(\beta \tau \beta^{-1})$, and $\tau \mapsto \beta^{-1} \tau \beta$ is its inverse. Put $\psi(g) = \beta \varphi(g) \beta^{-1}$. Then $\psi$ is a homomorphism, being $\varphi$ followed by an isomorphism. Its kernel is the kernel of $\varphi$, which is $N$, because an isomorphism sends only the identity to the identity. Its image is transitive, because $\psi(ba^{-1})$ carries $\beta(aH)$ to $\beta(bH)$ and each of $1, \dots, n$ is $\beta(aH)$ for some $a$. The isomorphism $\sigma \mapsto \beta \sigma \beta^{-1}$ carries $\varphi(G)$ onto $\psi(G)$. So $G/N$ is isomorphic to a subgroup $P$ of $S_n$, namely $P = \psi(G)$.
+
+  *Step 6.* $[G : N]$ is finite and divides $n!$. By Step 5, $[G : N] = |G/N| = |P|$ is finite, and by Lagrange's theorem ([[grp.cosets.lagrange]]) applied to $P \le S_n$ it divides $|S_n| = n!$.
+
+  *Step 7.* $n$ divides $[G : N]$. Since $N \le H \le G$, the index is multiplicative ([[grp.cosets.index-multiplicative]]):
 
   $$[G : N] = [G : H]\,[H : N] = n\,[H : N] ,$$
 
-  so $n$ divides $[G : N]$.
+  so $n$ divides $[G : N]$. Steps 5, 6 and 7 are the second part of the theorem.
 
-  *Part 3.* By part 2 there is an integer $k$ with $n! = [G : N] \cdot k = n\,[H : N]\,k$. Dividing by $n$ gives $(n-1)! = [H : N] \cdot k$. $\blacksquare$
+  *Step 8.* $[H : N]$ divides $(n-1)!$. By Step 6 there is an integer $k$ with $n! = [G : N] \cdot k$, and by the equation of Step 7 this is $n\,[H : N]\,k$. Dividing by $n$ gives $(n-1)! = [H : N] \cdot k$. This is the third part. $\blacksquare$
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 180
@@ -77,3 +91,63 @@ requires:
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: Compare the indices of N in H and G to divide n factorial by n.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Conclude that the core is normal because it has been exhibited as a kernel.
+title: Acting on the cosets
+gist: Left multiplication on the cosets is a homomorphism to a symmetric group with kernel the core, and Lagrange's theorem in $S_n$ does the counting.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Steps s1 to s4 use no finiteness and give the first part of the theorem; the index of $H$ enters at s5.
+steps:
+- id: s1
+  title: The elements fixing every coset
+  output: The elements of $G$ that fix every left coset of $H$ are exactly the elements of $N$.
+- id: s2
+  title: The core as a kernel
+  output: $N$ is the kernel of the homomorphism $\varphi \colon G \to \mathrm{Sym}(G/H)$ given by the action.
+  after: [s1]
+- id: s3
+  title: Normal and inside the subgroup
+  output: $N$ is a normal subgroup of $G$ contained in $H$.
+  after: [s2]
+- id: s4
+  title: The quotient as a transitive permutation group
+  output: $G/N$ is isomorphic to $\varphi(G)$, which is transitive on $G/H$.
+  after: [s2]
+- id: s5
+  title: Number the cosets
+  output: If $[G:H] = n$ is finite, there is a homomorphism $\psi \colon G \to S_n$ with kernel $N$ and transitive image, and $G/N$ is isomorphic to $\psi(G)$.
+  after: [s2, s4]
+- id: s6
+  title: Lagrange in the symmetric group
+  output: $[G:N]$ is finite and divides $n!$.
+  after: [s5]
+- id: s7
+  title: The tower of indices
+  output: $[G:N] = n\,[H:N]$, so $n$ divides $[G:N]$.
+  after: [s3, s6]
+- id: s8
+  title: Divide by the index
+  output: $[H:N]$ divides $(n-1)!$.
+  after: [s6, s7]
+hypotheses:
+- hypothesis: H is a subgroup of G
+  used_in: [s1, s3, s7]
+  note: s1 through grp.actions.coset-action, which needs a subgroup for the action to be defined; s3 uses that H is its own conjugate by e; s7 needs the tower N ≤ H ≤ G.
+- hypothesis: The index of H in G is a finite number n
+  used_in: [s5, s6, s7, s8]
+  note: s5 numbers the n cosets; s6 uses that S_n has n! elements; s7 writes n for the index of H; s8 divides by n, which is at least 1. Steps s1 to s4 do not use it.
+- hypothesis: G is finite
+  used_in: []
+  note: Not assumed. Only the index of H is finite from s5 on, and the order of G is never taken.
+techniques:
+- atom: tech.act-on-cosets
+  citation: The action on the cosets of $H$ is turned into a homomorphism to $S_n$ whose kernel is the core.
+  span: [s1, s5]
+- atom: tech.show-normal-as-a-kernel
+  citation: The core is normal because it is the kernel of $\varphi$.
+  span: [s3]

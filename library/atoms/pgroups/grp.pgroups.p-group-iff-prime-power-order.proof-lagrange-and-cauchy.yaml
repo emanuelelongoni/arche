@@ -3,13 +3,15 @@ kind: proof
 cluster: pgroups
 status: draft
 body: |-
-  **Proof A of the criterion: Lagrange one way, Cauchy the other.**
+  *The idea*
 
-  *Idea.* An element's order divides the group's order; and a prime dividing the group's order is the order of some element.
+  An element's order divides the group's order; and a prime dividing the group's order is the order of some element.
 
-  *If $|G| = p^n$.* Let $g \in G$. The order of $g$ is the order of the subgroup $\langle g \rangle$, which divides $|G| = p^n$ by Lagrange's theorem ([[grp.cosets.lagrange]]). The positive divisors of $p^n$ are $1, p, \dots, p^n$, by unique factorisation. So $|g|$ is a power of $p$.
+  *The argument*
 
-  *If every element has order a power of $p$.* Suppose $|G|$ is not a power of $p$. Then some prime $q \ne p$ divides $|G|$, because $|G| \ge 1$ and a positive integer whose only prime factor is $p$ is a power of $p$. By Cauchy's theorem ([[grp.actions.cauchy]]) $G$ has an element of order $q$. The number $q$ is not a power of $p$, since $q \ne 1$ and the only prime factor of $q$ is $q$. This contradicts the hypothesis. So $|G|$ is a power of $p$. $\blacksquare$
+  *Step 1.* If $|G| = p^n$, every element of $G$ has order a power of $p$. Let $g \in G$. The order of $g$ is the order of the subgroup $\langle g \rangle$, which divides $|G| = p^n$ by Lagrange's theorem ([[grp.cosets.lagrange]]). The positive divisors of $p^n$ are $1, p, \dots, p^n$, by unique factorisation. So $|g|$ is a power of $p$.
+
+  *Step 2.* If every element has order a power of $p$, then $|G|$ is a power of $p$. Suppose $|G|$ is not a power of $p$. Then some prime $q \ne p$ divides $|G|$, because $|G| \ge 1$ and a positive integer whose only prime factor is $p$ is a power of $p$. By Cauchy's theorem ([[grp.actions.cauchy]]) $G$ has an element of order $q$. The number $q$ is not a power of $p$, since $q \ne 1$ and the only prime factor of $q$ is $q$. This contradicts the hypothesis. So $|G|$ is a power of $p$. $\blacksquare$
 source:
   path: lessons/groups/pgroups/01-centre.md
   first: 152
@@ -36,3 +38,37 @@ requires:
 - atom: grp.actions.cauchy
   capability: apply
   reason: Any prime dividing the finite group order must occur as an element order.
+title: Lagrange one way, Cauchy the other, by contradiction
+gist: A prime other than $p$ dividing the order would be the order of an element, against the hypothesis on
+  the elements.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The second direction is argued by contradiction from a prime other than p.
+steps:
+- id: s1
+  title: If $|G| = p^n$
+  output: If $|G| = p^n$, the order of every element of $G$ is a power of $p$.
+- id: s2
+  title: If every element has order a power of $p$
+  output: If the order of every element is a power of $p$, then $|G|$ is a power of $p$.
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s1
+  - s2
+  note: s1 applies grp.cosets.lagrange and s2 applies grp.actions.cauchy, and each needs the order of G to
+    be a number.
+- hypothesis: p is prime
+  used_in:
+  - s1
+  - s2
+  note: s1 reads off the divisors of p^n by unique factorisation; s2 uses that a prime q other than p is not
+    a power of p.
+relations:
+- relation: same-idea-as
+  target: grp.actions.prime-power-order-by-elements.proof-lagrange-one-way-cauchy-the-other
+  reason: The same two citations prove the same equivalence there; that proof argues the second direction
+    directly, and this one by contradiction.

@@ -3,7 +3,9 @@ kind: statement
 cluster: foundations
 status: draft
 body: |-
-  **Theorem (groups of even order have involutions).** Let $G$ be a finite group.
+  *The result*
+
+  Let $G$ be a finite group.
 
   1. The number of elements $g \in G$ with $g^2 = e$ has the same parity as $|G|$.
   2. $G$ has an involution if and only if $|G|$ is even.
@@ -18,5 +20,16 @@ references: []
 relations:
 - relation: same-idea-as
   target: grp.cosets.lagrange
-  reason: Proof B splits G into the pairs {x, ax}, which are the right cosets of the subgroup {e, a};
-    this is the argument of Lagrange's theorem for a subgroup of order 2.
+  reason: The proof grp.foundations.even-order-has-involution.proof-pair-x-with-ax splits G into the pairs
+    {x, ax}, which are the right cosets of the subgroup {e, a}; this is the argument of Lagrange's theorem
+    for a subgroup of order 2.
+title: Groups of even order have involutions
+gist: In a finite group the elements with square $e$ have the parity of the order, so an involution exists
+  exactly when the order is even.
+parts:
+- id: result
+  title: The result
+requires:
+- atom: grp.foundations.involution
+  capability: read
+  reason: All three parts are about the elements of order 2, called involutions there.

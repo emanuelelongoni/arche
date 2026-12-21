@@ -3,13 +3,21 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof of the parity and existence statements: pair each element with its inverse.**
+  *The idea*
 
-  *Idea.* Inversion $g \mapsto g^{-1}$ undoes itself, so it splits $G$ into pairs $\lbrace g, g^{-1} \rbrace$ and single elements; the single elements are the $g$ with $g = g^{-1}$, and there are as many of them, modulo $2$, as there are elements of $G$.
+  Inversion $g \mapsto g^{-1}$ undoes itself, so it splits $G$ into pairs $\lbrace g, g^{-1} \rbrace$ and single elements; the single elements are the $g$ with $g = g^{-1}$, and there are as many of them, modulo $2$, as there are elements of $G$.
 
-  Let $F = \lbrace g \in G : g = g^{-1} \rbrace$, which by [[grp.foundations.involution]] is the set of $g$ with $g^2 = e$; it contains $e$, and $F \setminus \lbrace e \rbrace$ is the set of involutions. For $g \notin F$, the set $\lbrace g, g^{-1} \rbrace$ has two elements, and $g^{-1} \notin F$ because $(g^{-1})^{-1} = g \ne g^{-1}$. Two such sets are equal or disjoint: if $h$ lies in $\lbrace g, g^{-1} \rbrace$, then that set is $\lbrace h, h^{-1} \rbrace$, because $(g^{-1})^{-1} = g$. So $G \setminus F$ is a disjoint union of two-element sets, and $|G \setminus F|$ is even. Hence $|F| = |G| - |G \setminus F|$ has the parity of $|G|$, which is part 1.
+  *The argument*
 
-  If $|G|$ is even, then $|F|$ is even, so the number of involutions, $|F| - 1$, is odd. That is part 3, and an odd number is at least $1$, so $G$ has an involution. Conversely, [[grp.foundations.involution-forces-even-order]] gives even order whenever an involution exists. $\blacksquare$
+  *Step 1.* The elements equal to their own inverses are $e$ and the involutions. Let $F = \lbrace g \in G : g = g^{-1} \rbrace$, which by [[grp.foundations.involution]] is the set of $g$ with $g^2 = e$; it contains $e$, and $F \setminus \lbrace e \rbrace$ is the set of involutions.
+
+  *Step 2.* The number of elements outside $F$ is even. For $g \notin F$, the set $\lbrace g, g^{-1} \rbrace$ has two elements, and $g^{-1} \notin F$ because $(g^{-1})^{-1} = g \ne g^{-1}$. Two such sets are equal or disjoint: if $h$ lies in $\lbrace g, g^{-1} \rbrace$, then that set is $\lbrace h, h^{-1} \rbrace$, because $(g^{-1})^{-1} = g$. So $G \setminus F$ is a disjoint union of two-element sets, and $|G \setminus F|$ is even.
+
+  *Step 3.* The number $|F|$ has the parity of $|G|$. Hence $|F| = |G| - |G \setminus F|$ has the parity of $|G|$, which is part 1.
+
+  *Step 4.* If $|G|$ is even, the number of involutions is odd, and so $G$ has one. If $|G|$ is even, then $|F|$ is even, so the number of involutions, $|F| - 1$, is odd. That is part 3, and an odd number is at least $1$, so $G$ has an involution.
+
+  *Step 5.* If $G$ has an involution, $|G|$ is even. Conversely, [[grp.foundations.involution-forces-even-order]] gives even order whenever an involution exists. With Step 4 this is part 2. $\blacksquare$
 source:
   path: lessons/groups/foundations/04-order-of-element.md
   first: 274
@@ -20,8 +28,8 @@ cited_uses:
 proves: grp.foundations.even-order-has-involution
 scope_review: reconciled
 references:
-- grp.foundations.involution
 - grp.foundations.inverse-of-product
+- grp.foundations.involution
 - grp.foundations.involution-forces-even-order
 annotations:
   uses_note:
@@ -38,3 +46,57 @@ requires:
 - atom: grp.foundations.involution-forces-even-order
   capability: apply
   reason: Supply the reverse implication from existence of an involution to even group order.
+title: Pairing each element with its inverse
+gist: The elements that differ from their inverses come in pairs, so those that do not have the parity of
+  the whole group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The set of self-inverse elements is named first, and everything else is counted against it.
+steps:
+- id: s1
+  title: The self-inverse elements
+  output: '$F = \lbrace g : g = g^{-1} \rbrace$ is the set of $g$ with $g^2 = e$, and $F \setminus \lbrace
+    e \rbrace$ is the set of involutions.'
+- id: s2
+  title: The pairs
+  output: $G \setminus F$ is a disjoint union of two-element sets $\lbrace g, g^{-1} \rbrace$, so $|G \setminus
+    F|$ is even.
+  after:
+  - s1
+- id: s3
+  title: Part 1
+  output: $|F|$ has the parity of $|G|$.
+  after:
+  - s2
+- id: s4
+  title: Part 3 and one direction of part 2
+  output: If $|G|$ is even, the number of involutions is odd, and $G$ has an involution.
+  after:
+  - s1
+  - s3
+- id: s5
+  title: The other direction of part 2
+  output: If $G$ has an involution, $|G|$ is even.
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s2
+  - s3
+  - s4
+  - s5
+  note: s2 to s4 speak of the parity of a count; s5 cites grp.foundations.involution-forces-even-order, which
+    is about finite groups.
+- hypothesis: G is a group
+  used_in:
+  - s1
+  - s2
+  note: s1 turns g = g^{-1} into g^2 = e, and s2 uses that the inverse of the inverse of g is g.
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: Inversion is its own inverse; the elements it pairs with themselves have the parity of the group.
+  span:
+  - s1
+  - s3

@@ -3,13 +3,15 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of the corollary on $p$-groups.**
+  *The idea*
 
-  *Idea.* Lagrange's theorem gives one direction and Cauchy's theorem the other.
+  Lagrange's theorem gives one direction and Cauchy's theorem the other.
 
-  *Only if.* Let $|G| = p^n$. The order of each element divides $p^n$ by Lagrange's theorem, and the divisors of $p^n$ are $1, p, \dots, p^n$.
+  *The argument*
 
-  *If.* Suppose every element has order a power of $p$, and let $q$ be any prime dividing $|G|$. By [[grp.actions.cauchy]], $G$ has an element of order $q$. That order is a power of $p$ and a prime, so it is $p$, and $q = p$. So $p$ is the only prime that can divide $|G|$, and $|G|$ is a power of $p$ (it is $1 = p^0$ if no prime divides it). $\blacksquare$
+  *Step 1.* If $|G|$ is a power of $p$, every element has order a power of $p$. Let $|G| = p^n$. The order of each element divides $p^n$ by Lagrange's theorem, and the divisors of $p^n$ are $1, p, \dots, p^n$.
+
+  *Step 2.* If every element has order a power of $p$, then $|G|$ is a power of $p$. Suppose every element has order a power of $p$, and let $q$ be any prime dividing $|G|$. By [[grp.actions.cauchy]], $G$ has an element of order $q$. That order is a power of $p$ and a prime, so it is $p$, and $q = p$. So $p$ is the only prime that can divide $|G|$, and $|G|$ is a power of $p$ (it is $1 = p^0$ if no prime divides it). $\blacksquare$
 source:
   path: lessons/groups/actions/09-cauchy.md
   first: 330
@@ -36,3 +38,30 @@ requires:
 - atom: grp.actions.cauchy
   capability: apply
   reason: Find an element of each prime order dividing the finite group order.
+title: Lagrange one way, Cauchy the other
+gist: The order of an element divides the order of the group, and a prime dividing the order of the group
+  is the order of an element.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Each direction is one citation and one remark about the divisors of a prime power.
+steps:
+- id: s1
+  title: Only if
+  output: If $|G| = p^n$, the order of every element of $G$ is a power of $p$.
+- id: s2
+  title: If
+  output: If the order of every element of $G$ is a power of $p$, then $|G|$ is a power of $p$.
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s1
+  - s2
+  note: s1 through Lagrange's theorem and s2 through grp.actions.cauchy; both speak of the order of G.
+- hypothesis: p is prime
+  used_in:
+  - s1
+  - s2
+  note: s1 needs the divisors of p^n to be powers of p; s2 needs a prime that is a power of p to be p itself.

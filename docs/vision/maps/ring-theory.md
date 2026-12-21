@@ -1,6 +1,6 @@
 # Ring theory: the inquiries and the order of work
 
-**Status: proposed by Opus 5.6 on 22 December 2026; read by GPT-6.3 Astra, and revised after that reading; the revision has not been read again; not accepted by the owner.** This page gathers four maps. Each map plans the spine of one inquiry (level 2), its developments (level 1), and the atoms (level 0) that neither the library nor the tickets of issue 408 supply. No atom, development or ticket was written.
+**Status: proposed by Opus 5.6 on 22 December 2026; read twice by GPT-6.3 Astra and revised after each reading; the last, short revision has not been read again; not accepted by the owner.** This page gathers four maps. Each map plans the spine of one inquiry (level 2), its developments (level 1), and the atoms (level 0) that neither the library nor the tickets of issue 408 supply. No atom, development or ticket was written.
 
 The words "inquiry", "development", "spine", "connection" and "tangent" are used as in [the map of the first inquiry](../level-2-map.md).
 
@@ -9,8 +9,8 @@ The words "inquiry", "development", "spine", "connection" and "tangent" are used
 | Map | Question | Answer in one sentence | Spine |
 |---|---|---|---|
 | [forcing](ring-forcing.md) | When an equation is imposed on a ring, which universal solution does it have, and what survives of the old ring? | Add a letter for what is new and divide by the ideal of what must vanish; the maps out are the solutions, and in the three basic cases the elements lost can be computed. | kill, reduce, root, field, invert |
-| [splitting](ring-splitting.md) | When is a ring a product of smaller rings, and how can one tell from inside? | When it has a central idempotent other than $0$ and $1$. Comaximal ideals $I$ and $J$ make $R/(I \cap J)$ a product, and a finite commutative ring splits into local rings in one way. | pair, idempotent, finite |
-| [factorisation](ring-factorisation.md) | What does it take for factorisation to be unique, and what can be done when it is not? | A finished factorisation must exist and irreducibles must be prime. Principal ideals give both. When the second fails, two factorisations can sometimes be refined to the same prime ideals. | two-notions, unique, stop, principal, polynomials, ideals |
+| [splitting](ring-splitting.md) | When does a ring come apart as a product of two nonzero rings, and how can one tell from inside? | Exactly when it has a central idempotent other than $0$ and $1$. Comaximal ideals $I$ and $J$ make $R/(I \cap J)$ a product, and a nonzero finite commutative ring splits into local rings in one way. | pair, idempotent, finite |
+| [factorisation](ring-factorisation.md) | What does it take for factorisation to be unique, and what can be done when it is not? | Every nonzero nonunit must have a finished factorisation, and irreducibles must be prime. In a domain, principal ideals give both. When the second fails, two factorisations can sometimes be refined to the same prime ideals. | two-notions, unique, stop, principal, polynomials, ideals |
 | [points](ring-points.md) | What do the maps from a ring to fields tell about its elements: what do field values lose, and what does local information recover? | Values determine an element exactly up to a nilpotent, and they decide which elements are units. The local rings together determine the element. | value, units, nilpotents, near, everywhere |
 
 A question was admitted if its answer uses results that a course places in different chapters, and if a reader could ask it before knowing the answer. "Ideals", "Euclidean domains" and "polynomial rings" are not questions of this kind. The first is a tool of all four inquiries, the second a reason for a hypothesis in **principal**, and the third a construction in **forcing** and a theorem in **polynomials**.
@@ -40,7 +40,7 @@ One equation returns in all four: $1 = a + b$ with $a$ and $b$ in two given idea
 | Coset actions (583) | A resemblance in form only: what does every view of an object miss? | New inquiry, **points**, with the resemblance told once. |
 | Orbit sums (581) | Nothing was found that serves a spine. | No connection. |
 
-**One connection development is proposed for the inquiry "quotients"**, and not planned in detail: **ring-case**, "Which theorems on quotient groups hold for rings without new work?" It would take the second and third isomorphism theorems and the correspondence between ideals, and show at each step that only absorption is new. It waits for ticket #431, and for #435 on pull request 663. Until it exists, the ring maps use these theorems as atoms.
+**One connection development is proposed for the inquiry "quotients"**, and not planned in detail: **ring-case**, "Which theorems on quotient groups hold for rings without new work?" It would take the second and third isomorphism theorems and the correspondence between ideals, and show at each step that only absorption is new. Its atoms are on pull requests 663 and 665. Until it exists, the ring maps use these theorems as atoms.
 
 **What a reader must know from group theory.** The quotient group and the property of maps out of it, from **quotient** and **first-iso** of "quotients". The equality of cosets, from the first inquiry. Direct products, for the comparison in **idempotent**. The rest of group theory is not needed.
 
@@ -48,30 +48,30 @@ The maps of "quotients", "orbit sums", "coset actions" and "complements" are on 
 
 ## 4. What is missing
 
-71 atoms are neither in the library, nor on a pull request, nor promised by a ticket of issue 408. Section 5 of each map lists them with their content.
+74 atoms are neither in the library, nor on a pull request, nor promised by a ticket of issue 408. Section 5 of each map lists them with their content.
 
 | Inquiry | statement | definition | proof | example | false claim | witness | comparison | explanation | total |
 |---|---|---|---|---|---|---|---|---|---|
 | forcing | 8 | 0 | 8 | 1 | 1 | 1 | 2 | 0 | 21 |
-| splitting | 6 | 0 | 6 | 3 | 2 | 2 | 3 | 0 | 22 |
-| factorisation | 3 | 0 | 4 | 1 | 1 | 1 | 2 | 1 | 13 |
+| splitting | 6 | 0 | 7 | 3 | 2 | 2 | 3 | 0 | 23 |
+| factorisation | 3 | 1 | 5 | 1 | 1 | 1 | 2 | 1 | 15 |
 | points | 3 | 1 | 4 | 1 | 2 | 2 | 2 | 0 | 15 |
-| all | 20 | 1 | 22 | 6 | 6 | 6 | 9 | 1 | 71 |
+| all | 20 | 2 | 24 | 6 | 6 | 6 | 9 | 1 | 74 |
 
-The writer checked every statement in these lists by a proof or a computation by hand, and GPT-6.3 Astra checked each of them in the first version of the plan. It found the assertions sound apart from the gaps and qualifications that this revision repairs. The four atoms S12, S13, P05 and P06 of the first version were withdrawn because the library has what they say. F20 and F21 were added and have not been read. The finite and numerical claims were also computed with SageMath 10.10: the pairs of remainders that occur, idempotents and nilpotents in quotients of $\mathbb{Z}$, the locality of finite rings of the form $(\mathbb{Z}/n)[t]/(q)$ with $q$ a monic quadratic, the elements lost when $s$ is made invertible in $\mathbb{Z}/n$, and the ideals over $2$, $3$ and $7$ in $\mathbb{Z}[\sqrt{-5}]$ and over $2$ in $\mathbb{Z}[\sqrt{-3}]$. These computations are not evidence files of the library. After the revision, every number in the proposed checks was computed again with a script.
+The writer checked every statement in these lists by a proof or a computation by hand, and GPT-6.3 Astra checked each of them in the first version of the plan. It found the assertions sound apart from gaps and qualifications, which were repaired. In its second reading it checked the changed assertions, accepted the four inquiries, and found one false entry (in U13), two dependencies on proofs that the plan had overlooked, and several boundary cases. These are repaired in the present text. The four atoms S12, S13, P05 and P06 of the first version were withdrawn because the library has what they say. F20 and F21 were added after the first reading. S25, U14 and U15 were added after the second and have not been read. The finite and numerical claims were also computed with SageMath 10.10: the pairs of remainders that occur, idempotents and nilpotents in quotients of $\mathbb{Z}$, the locality of finite rings of the form $(\mathbb{Z}/n)[t]/(q)$ with $q$ a monic quadratic, the elements lost when $s$ is made invertible in $\mathbb{Z}/n$, and the ideals over $2$, $3$ and $7$ in $\mathbb{Z}[\sqrt{-5}]$ and over $2$ in $\mathbb{Z}[\sqrt{-3}]$. These computations are not evidence files of the library. After the revision, every number in the proposed checks was computed again with a script.
 
-"Missing" was decided by searching the statements of the library and of the open ring theory pull requests up to 663, and by reading the ring theory index. A statement in other words may have escaped. The writer of an atom should search again.
+"Missing" was decided by searching the statements of the library and of the open ring theory pull requests up to 665, and by reading the ring theory index. A statement in other words may have escaped. The writer of an atom should search again.
 
 ## 5. The order of implementation
 
-1. **kill.** It needs no new atom. It can be written when pull requests 647, 648, 650 and 661 are merged. Of the atoms it shows, only `ring.forced.image` is then not in form (#431).
+1. **kill.** It needs no new atom. It can be written when pull requests 647, 648, 650, 661 and 665 are merged. Every atom it shows is then in form.
 2. **splitting, as the first complete inquiry.** It depends on nothing but **kill**, its examples are finite, and its answers are easy to check. Everything it needs from the tickets of issue 408 is on open pull requests, except the proof for Artinian rings (#450) that S20 compares.
    - **pair** needs three new atoms (S01, S02, S06) and pull requests 653 and 662. S06 is proved by hand on remainders $a + bx$ and does not wait for **reduce**.
    - **idempotent** needs three (S07 to S09) and pull request 656.
    - **finite** needs thirteen (S10, S11, S14 to S24) and pull request 651.
-   - **interpolate**, the connection, needs three (S03 to S05) and pull requests 653, 659 and 662. Uniqueness is proved there without F05. It can follow **pair** at any time, and the spine does not wait for it.
+   - **interpolate**, the connection, needs four (S03 to S05, S25) and pull requests 653, 659 and 662. It proves existence by Lagrange's formula and uniqueness by degrees, without F05 and without division. It can follow **pair** at any time, and the spine does not wait for it.
 3. **The rest of forcing.** **root** can follow **kill** at once, since its five atoms (F01 to F04, F12) depend on no unwritten ticket. **reduce** waits for #425. **field** waits for **reduce** and for #438, #441 and #467, and needs F20 and F21, which can be written at any time. **invert** waits for **root**, #453 and #454.
-4. **factorisation.** **two-notions** waits for #438, **unique** for #455, **stop** and **principal** for #438, #455 and #456. **polynomials** waits for **invert** and for #424 and #465, and for #439 if contents are treated through greatest common divisors. **ideals** needs #438 and eight new atoms (U05 to U12).
+4. **factorisation.** **two-notions** needs two new atoms (U14, U15) and waits for #438, **unique** for #455, **stop** and **principal** for #438, #455 and #456. **polynomials** waits for **invert** and for #424 and #465, and for pull request 654, which proves in full that $K[x]$ is a principal ideal domain, so that #425 is not needed here, and for #439 if contents are treated through greatest common divisors. **ideals** needs #438 and eight new atoms (U05 to U12).
 5. **points.** **units** has nearly all its atoms on pull request 649, but follows **value**. **value**, **nilpotents** and **near** wait for **invert** or for #453, and **everywhere** follows **near**.
 
 So the tickets without a pull request that unblock most of this plan are #425, #438, #453, #454, #455 and #456.
@@ -89,7 +89,7 @@ The first developments of the group inquiries showed where a plan of this kind g
 
 ## 7. Decisions for the owner
 
-GPT-6.3 Astra read the first version and answered each point. Where it agreed only with a qualification, the qualification is given.
+GPT-6.3 Astra answered each point in its first reading, and in its second it asked for no further change to the four inquiries. Where it agreed only with a qualification, the qualification is given.
 
 1. **Are these the right four questions?** I recommend accepting four and leaving finiteness for later. If work has to be postponed, **points** should be postponed and not dropped. The reader agreed.
 2. **Should quotient rings have an inquiry of their own?** I recommend not: **kill** and the connection **ring-case** cover it. The reader agreed.

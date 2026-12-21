@@ -1,6 +1,6 @@
 # A map of the inquiry "points"
 
-**Status: proposed by Opus 5.6 on 22 December 2026; read by GPT-6.3 Astra, and revised after that reading; the revision has not been read again; not accepted by the owner.** It is one of the four maps gathered in [ring-theory.md](ring-theory.md), which gives the order of work and the decisions asked of the owner. The form is that of [the map of the first inquiry](../level-2-map.md), and the capability words are those of [the gluing trial](../gluing-trial.md#the-capabilities-defined).
+**Status: proposed by Opus 5.6 on 22 December 2026; read twice by GPT-6.3 Astra and revised after each reading; the last, short revision has not been read again; not accepted by the owner.** It is one of the four maps gathered in [ring-theory.md](ring-theory.md), which gives the order of work and the decisions asked of the owner. The form is that of [the map of the first inquiry](../level-2-map.md), and the capability words are those of [the gluing trial](../gluing-trial.md#the-capabilities-defined).
 
 No atom, development or ticket was written for this map. Handles in bold are for these maps only. An atom numbered P01 to P17 does not exist yet and is specified in section 5; the numbers P05 and P06 were withdrawn. A unit such as `R.t2.41` is an entry of [the index of the source](../../../library/index/R/README.md), followed by the ticket that will supply it. All rings here are commutative with identity.
 
@@ -163,7 +163,7 @@ flowchart TD
 | units | none | `ring.maximal.definition` (649), `ring.maximal.above` (649), `ring.maximal.nonunits` (649), `ring.maximal.residues` (649), `ring.maximal.separation` (649), `ring.ideals.chain` (650), `ring.ideals.no-maximal` (654), `ring.maximal.false-partition` (649) | `grp.order.zorn-for-set-families`, `tech.maximal-with-respect-to-avoiding` (#429) |
 | nilpotents | `ring.spec.nil` | `ring.spec.powers` (652), `ring.spec.multiplicative` (657), `ring.spec.separation` (657), `ring.spec.radical` (657), `ring.nilradical` (657), `ring.nilradical.quotient` (657), `ring.jacobson` (657), `ring.jacobson.units` (658), `ring.jacobson.nilpotent` (658), `ring.jacobson.strict` (658), `ring.maximal.false-separator` (649) | none |
 | near | none | `ring.local` (651), `ring.local.nonunits` (651), `ring.local.germs` (651), `x.ring.local.odd-denominators` (651) | none |
-| everywhere | none | `ring.ideals.linear` (650), `ring.maximal.above` (649), `ring.residues.gaussian-norm` (641) | none |
+| everywhere | `ring.residues.gaussian-norm` | `ring.ideals.linear` (650), `ring.maximal.above` (649) | none |
 
 No ticket names these atoms that are not in form: `ring.spec.readers`.
 

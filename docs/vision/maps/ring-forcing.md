@@ -1,6 +1,6 @@
 # A map of the inquiry "forcing"
 
-**Status: proposed by Opus 5.6 on 22 December 2026; read by GPT-6.3 Astra, and revised after that reading; the revision has not been read again; not accepted by the owner.** It is one of the four maps gathered in [ring-theory.md](ring-theory.md), which gives the order of work and the decisions asked of the owner. The form is that of [the map of the first inquiry](../level-2-map.md), and the capability words are those of [the gluing trial](../gluing-trial.md#the-capabilities-defined).
+**Status: proposed by Opus 5.6 on 22 December 2026; read twice by GPT-6.3 Astra and revised after each reading; the last, short revision has not been read again; not accepted by the owner.** It is one of the four maps gathered in [ring-theory.md](ring-theory.md), which gives the order of work and the decisions asked of the owner. The form is that of [the map of the first inquiry](../level-2-map.md), and the capability words are those of [the gluing trial](../gluing-trial.md#the-capabilities-defined).
 
 No atom, development or ticket was written for this map. Handles in bold are for these maps only. An atom numbered F01 to F21 does not exist yet and is specified in section 5. A unit such as `R.t6.15` is an entry of [the index of the source](../../../library/index/R/README.md), followed by the ticket that will supply it.
 
@@ -15,7 +15,7 @@ The second question is what the map from $R$ to the new ring sends to zero. That
 | What is imposed | The elements of $R$ that become zero |
 |---|---|
 | $a = 0$, for $a$ in $R$ | the multiples $ra$ |
-| $f(x) = 0$, for a new $x$ and a monic $f$ of positive degree | only $0$, and each element of the new ring is written in one way as a polynomial of degree less than $\deg f$ |
+| $f(x) = 0$, for a new $x$ and a monic $f$ of positive degree | only $0$, and each element of the new ring is written in one way as a polynomial that is $0$ or of degree less than $\deg f$ |
 | $sx = 1$, for a new $x$ and an $s$ in $R$ | the $r$ with $s^n r = 0$ for some $n \ge 0$ |
 
 In a ring that is not commutative the first line needs two-sided sums $\sum r_i a s_i$. In $2 \times 2$ matrices over a field, killing the matrix unit $E_{11}$ kills the identity, although the identity is neither a left nor a right multiple of $E_{11}$.
@@ -77,9 +77,9 @@ Nine: five on the spine, one connection, three tangents.
 **field. When is the ring with a new root a field?** Proposed id `dev.ring.quotient.field.irreducible`.
 
 - *The idea it turns on.* If $f$ is irreducible and does not divide $g$, then $1 = uf + vg$ for some $u$ and $v$. Once $f$ is zero, this equation reads $1 = vg$.
-- *Purpose.* The class of $1 + x$ in $\mathbb{Q}[x]/(x^3 - 2)$ has an inverse, found from $(1 + x)(1 - x + x^2) = 1 + x^3 = 3$. Over $\mathbb{Z}/5$ the equation $x^2 + 1 = 0$ gives a ring that is not a field, because $(x - 2)(x - 3) = x^2 + 1$ there and neither factor became zero. The theorem is that for a nonconstant $f$ over a field $F$ the ring $F[x]/(f)$ is a field, or even a domain, exactly when $f$ is irreducible. Kronecker's construction follows. A nonconstant polynomial over a field has an irreducible factor, by descent on the degree (F20), and it has a root in the field made from that factor. The reader also recognises $\mathbb{R}[x]/(x^2 + 1)$ as $\mathbb{C}$: it is a field, so the map found in **root** is injective, and its image contains the real numbers and $i$.
+- *Purpose.* The class of $1 + x$ in $\mathbb{Q}[x]/(x^3 - 2)$ has an inverse, found from $(1 + x)(1 - x + x^2) = 1 + x^3 = 3$. Over $\mathbb{Z}/5$ the equation $x^2 + 1 = 0$ gives a ring that is not a field, because $(x - 2)(x - 3) = x^2 + 1$ there and neither factor became zero. The theorem is that for a nonconstant $f$ over a field $F$ the ring $F[x]/(f)$ is a field, or even a domain, exactly when $f$ is irreducible. Kronecker's construction follows. A nonconstant polynomial over a field has an irreducible factor, by descent on the degree (F20), and it has a root in the field made from that factor. The reader also recognises $\mathbb{R}[x]/(x^2 + 1)$ as $\mathbb{C}$: it is a field, so the map found in **root**, whose target is not the zero ring, is injective, and its image contains the real numbers and $i$.
 - *Carried by.* The field with four elements, met in **reduce** as a table, and the same equation $x^2 + 1 = 0$ over $\mathbb{R}$, $\mathbb{Z}/2$ and $\mathbb{Z}/5$, which gives a field, a ring with a nonzero nilpotent element, and a ring with zero divisors but no nonzero nilpotent.
-- *Proofs compared.* By maximal ideals: in $F[x]$ an irreducible polynomial generates a maximal ideal, and dividing by a maximal ideal gives a field. By Bézout: the inverse is written down. The first proves the theorem in one line from two others, the second computes. The same pair of proofs shows that $\mathbb{Z}/p$ is a field. For $\mathbb{C}$, the held solution `x.ring.quotient.complex.solution` uses normal forms, and the argument above uses that a map out of a field is injective.
+- *Proofs compared.* By maximal ideals: in $F[x]$ an irreducible polynomial generates a maximal ideal, and dividing by a maximal ideal gives a field. By Bézout: the inverse is written down. The first proves the theorem in one line from two others, the second computes. The same pair of proofs shows that $\mathbb{Z}/p$ is a field. For $\mathbb{C}$, the held solution `x.ring.quotient.complex.solution` uses normal forms, and the argument above uses that a ring map from a field to a nonzero ring is injective.
 - *Checks would test.* The inverse of a class (typed polynomial; every representative of the right class is accepted unless the reader is asked for the short one). Matching four quotients with "field", "domain but not a field", "nonzero nilpotents", "zero divisors and no nonzero nilpotents" (match; $\mathbb{Z}[x]/(x)$ supplies the second). The step of the Bézout proof that uses irreducibility (locate).
 - *Assumes.* `apply` on F05; `state` on F03; `state` on `ring.ideals.field`, `ring.ideals.polynomial-pid`, `ring.maximal.field` and `ring.content.criteria`.
 - *Leaves the reader able to.* `state` F09; `reconstruct` its proof by Bézout; compute inverses; `explain` why the coefficients must form a field for the argument; construct an extension in which a given polynomial has a root.
@@ -89,7 +89,7 @@ Nine: five on the spine, one connection, three tangents.
 
 - *The idea it turns on.* If $s$ is to have an inverse and $sr = 0$, then $r$ must be zero. Making $s$ invertible kills what the powers of $s$ kill, and nothing more.
 - *Purpose.* Make $2$ invertible in $\mathbb{Z}/6$. Since $2 \cdot 3 = 0$, the element $3$ becomes zero and the result is $\mathbb{Z}/3$. In $\mathbb{Z}$ the same demand loses nothing and gives the fractions with a power of $2$ below. The reader meets the two constructions, as $R[x]/(sx - 1)$ and as pairs $r/s^n$, and sees that the familiar rule "$a/b = c/d$ when $ad = bc$" can fail to be transitive when a denominator is a zero divisor, and what has to be added to it. Zero divisors elsewhere in the ring do no harm if every denominator can be cancelled. Taking all nonzero elements of a domain as denominators gives the field of fractions.
-- *Carried by.* $\mathbb{Z}/6$ with $2$ made invertible. It also refutes the claim that adjoining a root never loses anything (F07).
+- *Carried by.* $\mathbb{Z}/6$ with $2$ made invertible. It also refutes the claim that adjoining a root never loses anything (F07), and the reason given with it, a comparison of leading terms, says when nothing is lost. Normal forms are not used in this development.
 - *Proofs compared.* What dies is computed twice: by comparing coefficients in $r = (sx - 1)g$, which uses nothing but polynomials, and by the equivalence relation on pairs, where it is the definition of equality. That the two rings agree is proved by comparing the maps out of them, with no formula for the isomorphism needed in advance.
 - *Checks would test.* What remains of $\mathbb{Z}/12$ when $2$ is made invertible (typed ring, $\mathbb{Z}/3$). Which elements die in $\mathbb{Z}/12$ when $3$ is (typed set, $0, 4, 8$). The three pairs in $\mathbb{Z}/4$ that break transitivity (ordering or choice). When the new ring is zero (choice: when $s$ is nilpotent, $0$ included).
 - *Assumes.* `apply` on F03 and `ring.forced.descent`; `read` on `grp.order.equivalence-relation`; `state` on `ring.forced.domain`. The atom `ring.forced.arithmetic` takes the field of fractions as given; its construction is `R.t4.36.field` (#453).
@@ -98,7 +98,7 @@ Nine: five on the spine, one connection, three tangents.
 
 ### Connection and tangents (not planned in detail)
 
-- **order. Does it matter which equation is imposed first?** *Connection; joins this inquiry to **second-third** of "quotients".* It does not: $\mathbb{Z}[x]/(p, x^2 + 1)$ is reached through $\mathbb{Z}[i]$ or through $(\mathbb{Z}/p)[x]$, and the second route tells which $p$ stay prime in $\mathbb{Z}[i]$ (#431, #462).
+- **order. Does it matter which equation is imposed first?** *Connection; joins this inquiry to **second-third** of "quotients".* It does not: $\mathbb{Z}[x]/(p, x^2 + 1)$ is reached through $\mathbb{Z}[i]$ or through $(\mathbb{Z}/p)[x]$, and the second route tells which $p$ stay prime in $\mathbb{Z}[i]$ (#431 on pull request 665, #462).
 - **all-roots. Can all the roots be added at once?** *Tangent; from **field**.* Splitting fields by repetition, then an algebraic closure, whose existence the source only quotes (#467, #468).
 - **double. What does $x^2 = 0$ add to a ring?** *Tangent; from **reduce**.* The coefficient of $x$ in $f(a + x)$ is the derivative, and a multiple root is a common root with it (#469).
 - **words. Why can this be computed for rings and not for groups?** *Tangent; from **reduce**, toward presentations of groups.*
@@ -113,7 +113,7 @@ Nine: five on the spine, one connection, three tangents.
 | root | field | Kronecker's root is the class of $x$, read through the maps. |
 | root | invert | $R[x]/(sx - 1)$ is known by its maps, and so are fractions. |
 
-**reduce** and **root** may be read in either order. **field** and **invert** do not depend on each other. No development of this inquiry depends on another of the ring theory inquiries. The edges of all four maps together were checked by a script and contain no cycle.
+**reduce** and **root** may be read in either order. **field** and **invert** do not depend on each other, and **invert** does not depend on **reduce**. No development of this inquiry depends on another of the ring theory inquiries. The edges of all four maps together were checked by a script and contain no cycle.
 
 ```mermaid
 flowchart TD
@@ -142,9 +142,9 @@ flowchart TD
 
 ## 4. What is to be told at level 2
 
-1. **Three equations, three losses.** The table of section 1, told at the end of **invert** from F19.
+1. **Three equations, three losses.** The table of section 1, from F19. It is the conclusion of the inquiry, told after the whole spine and in none of its developments, because it needs both **reduce** and **invert**, and these do not depend on each other.
 2. **The same quotient known in two ways.** By the form of its elements (**reduce**) and by the maps out of it (**root**). A map out is defined by the second. To show that an element is not zero, either will do: a normal form different from $0$, or one map that sends the element to something nonzero. The reader should see both used on one element. Told in **field**, which has both.
-3. **Zero divisors decide what an inverse costs.** In a domain **invert** loses nothing unless $s = 0$. The reader has met the same elements as the obstruction to cancelling. Told in **invert**.
+3. **Zero divisors decide what an inverse costs.** In a domain **invert** loses nothing unless $s = 0$, and then it loses everything. The reader has met the same elements as the obstruction to cancelling. Told in **invert**.
 4. **What was free from group theory.** Told in **kill**, and pointed back to from the closing retrospect of **quotients**.
 5. **A polynomial that factors gives a ring that may split.** $x^2 + 1$ over $\mathbb{Z}/5$ gives $\mathbb{Z}/5 \times \mathbb{Z}/5$. Told at the end of **field**, pointing to **pair** of the inquiry "splitting".
 
@@ -156,10 +156,10 @@ flowchart TD
 
 | Development | In form on the base branch | In form on a pull request | Not in form |
 |---|---|---|---|
-| kill | none | `ring.split.ideals` (647), `ring.ideals.kernel` (647), `ring.ideals.unit` (647), `ring.ideals.field` (647), `ring.ideals.linear` (650), `ring.ideals.principal` (650), `ring.quotient.congruence` (648), `ring.quotient.ring` (648), `ring.quotient.false-left` (648), `ring.quotient.false-rational` (648), `ring.quotient.over` (648), `ring.forced.descent` (661), `x.ring.maps.coset-test` (661), `x.ring.quotient.residues` (648) | `ring.forced.image` (#431) |
+| kill | none | `ring.split.ideals` (647), `ring.ideals.kernel` (647), `ring.ideals.unit` (647), `ring.ideals.field` (647), `ring.ideals.linear` (650), `ring.ideals.principal` (650), `ring.quotient.congruence` (648), `ring.quotient.ring` (648), `ring.quotient.false-left` (648), `ring.quotient.false-rational` (648), `ring.quotient.over` (648), `ring.forced.descent` (661), `ring.forced.image` (665), `x.ring.maps.coset-test` (661), `x.ring.quotient.residues` (648) | none |
 | reduce | none | `ring.quotient.linear` (648), `ring.quotient.integers` (648), `ring.quotient.binary` (648), `ring.quotient.false-reduction` (648), `x.ring.quotient.kx` (648), `x.ring.quotient.complex` (648) | `ring.content.polynomials` (#437) |
 | root | none | `ring.forced.descent` (661), `x.ring.quotient.complex` (648) | `ring.content.maps` (#424), `ring.reduction.root` (#422), `geo.vanish.factor` (#425) |
-| field | none | `ring.ideals.field` (647), `ring.ideals.polynomial-pid` (654), `ring.maximal.field` (649), `ring.maximal.gain` (649), `ring.residues.prime-field` (641), `ring.quotient.binary` (648) | `ring.content.criteria` (#438), `geo.vanish.prime-generator` (#438), `ring.reduction.quadratic` (#462), `ring.reduction.binary` |
+| field | `ring.residues.prime-field` | `ring.maps.quadratic-polynomial` (665), `ring.ideals.field` (647), `ring.ideals.polynomial-pid` (654), `ring.maximal.field` (649), `ring.maximal.gain` (649), `ring.quotient.binary` (648) | `ring.content.criteria` (#438), `geo.vanish.prime-generator` (#438), `ring.reduction.quadratic` (#462), `ring.reduction.binary` |
 | invert | none | `x.ring.quotient.fractions` (648) | `ring.forced.pairs` (#419), `ring.forced.arithmetic` (#453), `ring.forced.false-pairs-any-ring` (#453), `ring.forced.extension` (#453), `ring.forced.unit`, `ring.forced.rationals` (#453) |
 
 No ticket names these atoms that are not in form: `ring.forced.unit`, `ring.reduction.binary`.
@@ -170,10 +170,9 @@ These statements have no proof in the library or on the pull requests read: `geo
 
 | Development | Units and tickets |
 |---|---|
-| kill | `R.t3.3.first` (#431) |
 | reduce | `R.t6.15` (#425), division by a polynomial whose leading coefficient is a unit; `R.n6.no-division-by-2x-mod-4` (#425); `R.n6.degree` (#424) |
 | root | `R.e1.44` and `R.e1.45` (#422), evaluation over a field and its kernel; `R.n6.induced-map` (#424); `R.t6.16` (#425) |
-| field | `R.t6.26` and `R.n6.root-in-quotient` (#467); `R.t4.5.pid` (#438); `R.n6.bezout-polynomials` (#441); `R.x3.16.b` (#431) |
+| field | `R.t6.26` and `R.n6.root-in-quotient` (#467); `R.t4.5.pid` (#438); `R.n6.bezout-polynomials` (#441) |
 | invert | `R.t4.36.field` and `R.t4.36.embedding` (#453); `R.x4.18.a`, `R.x4.18.b`, `R.x4.18.e`, `R.x4.18.f` and `R.x4.18.g` (#454) |
 
 ### Missing from both
@@ -186,7 +185,7 @@ Twenty-one atoms. Every ring map preserves $1$, as in `ring.forced.map`. IDs are
 - **F04** `ring.adjoin.maps-are-roots.proof` (proof). F01 followed by `ring.forced.descent`.
 - **F05** `ring.adjoin.normal-form` (statement). Let $R$ be a nonzero commutative ring and $f \in R[x]$ monic of degree $n \ge 1$. Each class of $R[x]/(f)$ contains exactly one polynomial that is $0$ or of degree less than $n$. In particular $R \to R[x]/(f)$ is injective. *For* **reduce**, **field**. It generalises `ring.quotient.linear`, which is the case $n = 2$; the two should be related.
 - **F06** `ring.adjoin.normal-form.proof` (proof). Existence and uniqueness of the remainder in `R.t6.15`.
-- **F07** `ring.adjoin.false-old-ring-survives` (false claim). "For every commutative ring $R$ and every nonconstant $f \in R[x]$ the map $R \to R[x]/(f)$ is injective." *For* **invert**. True when $f$ is monic (F05) and when $R$ is a domain, by degrees.
+- **F07** `ring.adjoin.false-old-ring-survives` (false claim). "For every commutative ring $R$ and every nonconstant $f \in R[x]$ the map $R \to R[x]/(f)$ is injective." *For* **invert**. It is true when the leading coefficient $c$ of $f$ is not a zero divisor, in particular when $f$ is monic or $R$ is a domain: if $g \ne 0$ has leading coefficient $b$ then $bc \ne 0$, so $\deg(gf) \ge \deg f \ge 1$ and $gf$ is not a nonzero constant. This uses leading terms and not F05.
 - **F08** `ring.adjoin.false-old-ring-survives.witness` (witness). $R = \mathbb{Z}/6$ and $f = 2x - 1$: $3f = 6x - 3 = 3$, so $3$ becomes zero.
 - **F09** `ring.adjoin.field-iff-irreducible` (statement). For a field $F$ and a nonconstant $f \in F[x]$ the following are equivalent: $F[x]/(f)$ is a field; $F[x]/(f)$ is an integral domain; $f$ is irreducible. *For* **field**. Ticket #467 supplies only that irreducibility gives a field.
 - **F10** `ring.adjoin.field-iff-irreducible.proof-bezout-inverse` (proof). A factorisation of $f$ into polynomials of smaller degree gives two nonzero classes with product zero; if $f$ is irreducible and $f \nmid g$, a relation $uf + vg = 1$ gives the inverse of the class of $g$.
@@ -198,7 +197,7 @@ Twenty-one atoms. Every ring map preserves $1$, as in `ring.forced.map`. IDs are
 - **F16** `ring.adjoin.inverse-kernel.proof` (proof). If $r = (sx - 1)\sum_{i=0}^{d} g_i x^i$ then $g_0 = -r$, $g_i = s g_{i-1}$ for $1 \le i \le d$, and $s g_d = 0$, so $s^{d+1} r = 0$. Conversely, if $s^n r = 0$ then $r = r(1 - s^n x^n)$ is a multiple of $sx - 1$.
 - **F17** `ring.adjoin.inverse-is-fractions` (statement). For $R$ commutative and $s \in R$ there is exactly one ring isomorphism between $R[x]/(sx - 1)$ and the ring of fractions of $R$ at $\lbrace 1, s, s^2, \dots \rbrace$ that is compatible with the maps from $R$. *For* **invert**.
 - **F18** `ring.adjoin.inverse-is-fractions.proof` (proof). Each ring receives a map from the other, by F03 and by F13, and both composites are the identity by uniqueness.
-- **F19** `ring.adjoin.what-survives` (comparison). The table of section 1, for commutative rings, naming `ring.quotient.ring`, F05 and F15, with one example of each.
+- **F19** `ring.adjoin.what-survives` (comparison). The table of section 1, for commutative rings, naming `ring.quotient.ring`, F05 and F15, with one example of each. *For* the conclusion of the inquiry (section 4, item 1), and for no single development.
 - **F20** `ring.adjoin.irreducible-factor` (statement). Every nonconstant polynomial over a field has an irreducible factor. *For* **field**. Ticket #467 uses this and no unit states it. It does not wait for the inquiry **factorisation**.
 - **F21** `ring.adjoin.irreducible-factor.proof` (proof). Among the nonconstant factors take one of least degree. A factorisation of it into two nonunits would give a nonconstant factor of smaller degree, since over a field the nonunits other than $0$ are the nonconstant polynomials.
 
@@ -206,16 +205,16 @@ Twenty-one atoms. Every ring map preserves $1$, as in `ring.forced.map`. IDs are
 
 ## 6. Where the inquiry meets the others
 
-- **quotients** (issue 582): **kill** assumes the group $G/N$ and the property of maps out of it, and stops where the ring adds nothing. The second and third isomorphism theorems and the correspondence for rings (#431, #435) are not taught here.
+- **quotients** (issue 582): **kill** assumes the group $G/N$ and the property of maps out of it, and stops where the ring adds nothing. The second and third isomorphism theorems and the correspondence for rings (pull requests 663 and 665) are not taught here.
 - **uniform fibres** (issue 535): the fibres of $R \to R/I$ are cosets, so $|R| = |I|\,|R/I|$ for a finite ring. One sentence in **kill**.
-- **splitting**: **pair** assumes **kill**. **interpolate** does not need this inquiry beyond **kill**, since the uniqueness of the interpolating polynomial is proved in `ring.interpolation.unique` from the remainder theorem.
+- **splitting**: **pair** assumes **kill**. **interpolate** does not need this inquiry beyond **kill**, since the uniqueness of the interpolating polynomial is proved there by degrees (S25).
 - **factorisation**: **principal** assumes **kill**, and **polynomials** assumes the field of fractions from **invert**.
 - **points**: **near** is **invert** with everything outside a prime made invertible, and the second proof in **nilpotents** is F15.
 
 ## 7. What I am unsure of
 
 1. Whether **reduce** and **root** should be one development. They are kept apart because each has its own theorem and its own failure, and because **invert** needs the second only.
-2. Whether the two questions hold the five developments together. GPT-6.3 Astra advised keeping one inquiry and organising it around them, and this revision does so. **reduce** and **invert** answer mostly the second question, **root** the first, and **kill** and **field** both.
+2. Whether the two questions hold the five developments together. GPT-6.3 Astra advised keeping one inquiry and organising it around them, and this revision does so. **invert** answers mostly the second question, **root** the first, and **kill**, **reduce** and **field** both.
 3. The equation $x^2 + 1 = 0$ over $\mathbb{Z}/2$ gives $(x + 1)^2 = 0$. The text of **field** should make clear that this is a fact about the field with two elements and not about $x^2 + 1$.
 4. The cluster for `ring.adjoin.*` and `ring.fractions.*`. The cluster plan of the source gives `quotient-rings` and `fractions`; I would use those.
 5. No search was made for the statements F01 to F21 in the category theory clusters beyond phrases about polynomials and fractions.

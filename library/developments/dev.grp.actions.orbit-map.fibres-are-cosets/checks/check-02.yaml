@@ -6,7 +6,7 @@ about:
 capability: reconstruct
 form: expression
 question: |-
-  Let $g, h \in G$ with $g \cdot x = h \cdot x$. Before reading on, write a product of two of the elements $g$, $h$, $g^{-1}$, $h^{-1}$ that must fix $x$.
+  Let $g, h \in G$ with $g \cdot x = h \cdot x$. Before reading on, write a product of two factors, one of them $g$ or $g^{-1}$ and the other $h$ or $h^{-1}$, in either order, that must fix $x$ whatever the action and the point are.
 expression:
   grammar: >-
     Letters g, h, products by juxtaposition or *, and inverses written ^{-1}, ^-1 or ⁻¹.
@@ -18,11 +18,13 @@ expression:
 explanation: |-
   Act by $h^{-1}$ on both sides of $g \cdot x = h \cdot x$. The right side becomes $(h^{-1}h) \cdot x = e \cdot x = x$ and the left side becomes $(h^{-1}g) \cdot x$, by the second law of an action. So $h^{-1}g$ fixes $x$, and so does its inverse $g^{-1}h$. Both are accepted.
 
-  The order matters. The element $gh^{-1}$ fixes the point $h \cdot x$, since $(gh^{-1}) \cdot (h \cdot x) = g \cdot x = h \cdot x$, and it need not fix $x$. In $S_3$ acting on $\lbrace 1, 2, 3 \rbrace$ with $x = 1$, the elements $g = (1\,2)$ and $h = (1\,2\,3)$ both send $1$ to $2$, and $gh^{-1} = (1\,2)(1\,3\,2) = (1\,3)$ sends $1$ to $3$.
+  The order matters. The element $gh^{-1}$ fixes the point $h \cdot x$, since $(gh^{-1}) \cdot (h \cdot x) = g \cdot x = h \cdot x$, and it need not fix $x$. In $S_3$ acting on $\lbrace 1, 2, 3 \rbrace$ with $x = 1$, the elements $g = (1\,2)$ and $h = (1\,2\,3)$ both send $1$ to $2$, and $gh^{-1} = (1\,2)(1\,3\,2) = (1\,3)$ sends $1$ to $3$; so does its inverse $hg^{-1}$.
+
+  There are eight products of the kind asked for. The remaining four, $gh$, $hg$, $g^{-1}h^{-1}$ and $h^{-1}g^{-1}$, fail already when $g = h$: with $g = h = (1\,2\,3)$ and $x = 1$, the first two are $(1\,3\,2)$, which sends $1$ to $3$, and the last two are $(1\,2\,3)$, which sends $1$ to $2$. So the two accepted answers are the only ones.
 lean:
   path: lean/Arche/Developments/OrbitMapFibres/Check02.lean
   declaration: Arche.Developments.OrbitMapFibres.Check02.certificate
-  scope: "Any group action: if g·x = h·x then h⁻¹g and g⁻¹h fix x, and gh⁻¹ fixes h·x. The tempting answer gh⁻¹ is refuted by the instance of the explanation in Equiv.Perm (Fin 3). Certifies the two accepted answers and that one wrong one; any other spelling is marked wrong by the page, and Lean says nothing about it."
+  scope: "Any group action: if g·x = h·x then h⁻¹g and g⁻¹h fix x, and gh⁻¹ fixes h·x. The tempting answer gh⁻¹ is refuted by the instance of the explanation in Equiv.Perm (Fin 3). The key is certified as complete: of the eight products the question allows (one factor g or g⁻¹, the other h or h⁻¹, in either order), exactly g⁻¹h and h⁻¹g fix x in every action; hg⁻¹ is refuted in the same instance, and gh, hg, g⁻¹h⁻¹, h⁻¹g⁻¹ with g = h = (1 2 3) at the point 1. An answer that is not one of these eight products is marked wrong by the page, and Lean says nothing about it."
   status: certified
   axioms: [propext, Classical.choice, Quot.sound]
   written_by: a Sonnet subagent in the writer's session, read against the check by the writer

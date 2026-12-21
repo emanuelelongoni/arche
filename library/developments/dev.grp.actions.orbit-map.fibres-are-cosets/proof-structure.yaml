@@ -19,7 +19,11 @@ proofs:
       used_in: [undo, recover]
     - hypothesis: The first law of an action, e·x = x
       used_in: [undo]
-      note: For (h⁻¹h)·x = x. Step recover returns from (h⁻¹g)·x = x to g·x = h·x by the second law and hh⁻¹g = g in G.
+      note: >-
+        For (h⁻¹h)·x = x, that is, for the value of the orbit map at e. Step recover returns from
+        (h⁻¹g)·x = x to g·x = h·x by the second law and hh⁻¹g = g in G. Equivariance of the orbit
+        map (the second law) does not by itself give the proof: the first law and the inverse of h
+        are both used, as section 3 of the development now says.
     - hypothesis: G is a group (h has an inverse)
       used_in: [undo, recover]
       note: >-
@@ -27,8 +31,11 @@ proofs:
         The inclusion hGₓ ⊆ {g : g·x = y} needs no inverse and holds for a monoid; the opposite
         inclusion fails for a monoid (grp.actions.false-monoid-orbit-stabiliser.witness).
     - hypothesis: y = h·x, so that y lies in the orbit of x
-      used_in: [undo]
-      note: For y outside the orbit the fibre is empty and the lemma says nothing.
+      used_in: [undo, recover]
+      note: >-
+        Step undo starts from g·x = y and rewrites y as h·x; step recover returns to g·x = h·x and
+        needs h·x = y once more to conclude g·x = y. For y outside the orbit the fibre is empty and
+        the lemma says nothing.
     - hypothesis: Gₓ is a subgroup
       used_in: []
       note: Not used. The proof needs Gₓ only as a set; that hGₓ is then called a coset is a matter of naming.

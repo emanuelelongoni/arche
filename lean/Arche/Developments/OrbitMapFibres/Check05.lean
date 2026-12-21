@@ -21,6 +21,12 @@ For a group `G`, a subgroup `H`, and an arbitrary map `f : G → X`:
 The wrong options of blanks 1 and 2 are refuted in `S₃` with `H = {1, (1 2)}`.
 Finally, for the orbit map `g ↦ g • x` and `H = stabilizer G x`, `gH = hH ↔ g • x = h • x`,
 and the induced map is an injection onto the orbit. The points `1, 2, 3` are `0, 1, 2`.
+
+The two wrong options of blank 3 are refuted by instances: `G` need not be finite
+(`Multiplicative ℤ` acting on itself, at the point `1`: `Infinite`, and the induced map is
+still injective onto the orbit), and `H` need not be normal (`S₃` acting on `Fin 3` at the
+point `1 = 0`: the stabiliser is not normal, since `(2 3)` is in it and its conjugate by `(1 2)`,
+which is `(1 3)`, is not; the induced map is still injective onto the orbit).
 -/
 
 /-- Coset equality in the quotient is equality of the coset sets. -/
@@ -171,6 +177,36 @@ theorem orbit_map_bijection :
 
 end
 
+/-- Blank 3, wrong option "G is finite": an infinite group, with the induced map still onto. -/
+theorem infinite_instance :
+    Infinite (Multiplicative ℤ) ∧
+    ∃ φ : Multiplicative ℤ ⧸ MulAction.stabilizer (Multiplicative ℤ) (1 : Multiplicative ℤ) →
+        Multiplicative ℤ,
+      (∀ g : Multiplicative ℤ,
+        φ (g : Multiplicative ℤ ⧸ MulAction.stabilizer (Multiplicative ℤ) (1 : Multiplicative ℤ))
+          = g • (1 : Multiplicative ℤ)) ∧
+      Function.Injective φ ∧
+      Set.range φ = MulAction.orbit (Multiplicative ℤ) (1 : Multiplicative ℤ) :=
+  ⟨inferInstance, orbit_map_bijection (G := Multiplicative ℤ) 1⟩
+
+/-- Blank 3, wrong option "H is normal": the stabiliser of `0` in `S₃` is not normal. -/
+theorem nonnormal_instance :
+    ¬ (MulAction.stabilizer (Equiv.Perm (Fin 3)) (0 : Fin 3)).Normal ∧
+    ∃ φ : Equiv.Perm (Fin 3) ⧸ MulAction.stabilizer (Equiv.Perm (Fin 3)) (0 : Fin 3) → Fin 3,
+      (∀ g : Equiv.Perm (Fin 3),
+        φ (g : Equiv.Perm (Fin 3) ⧸ MulAction.stabilizer (Equiv.Perm (Fin 3)) (0 : Fin 3))
+          = g • (0 : Fin 3)) ∧
+      Function.Injective φ ∧
+      Set.range φ = MulAction.orbit (Equiv.Perm (Fin 3)) (0 : Fin 3) := by
+  refine ⟨?_, orbit_map_bijection (G := Equiv.Perm (Fin 3)) (0 : Fin 3)⟩
+  intro hn
+  have hmem : Equiv.swap (1 : Fin 3) 2 ∈ MulAction.stabilizer (Equiv.Perm (Fin 3)) (0 : Fin 3) := by
+    rw [MulAction.mem_stabilizer_iff]; decide
+  have := hn.conj_mem _ hmem (Equiv.swap 0 1)
+  rw [MulAction.mem_stabilizer_iff] at this
+  revert this
+  decide
+
 theorem certificate :
     (∀ (G : Type) [Group G] (H : Subgroup G) (g h : G),
       (g : G ⧸ H) = (h : G ⧸ H) ↔ g • (H : Set G) = h • (H : Set G)) ∧
@@ -199,12 +235,28 @@ theorem certificate :
         g • x = h • x) ∧
       ∃ φ : G ⧸ MulAction.stabilizer G x → X,
         (∀ g : G, φ (g : G ⧸ MulAction.stabilizer G x) = g • x) ∧ Function.Injective φ ∧
-          Set.range φ = MulAction.orbit G x) :=
+          Set.range φ = MulAction.orbit G x) ∧
+    (Infinite (Multiplicative ℤ) ∧
+      ∃ φ : Multiplicative ℤ ⧸ MulAction.stabilizer (Multiplicative ℤ) (1 : Multiplicative ℤ) →
+          Multiplicative ℤ,
+        (∀ g : Multiplicative ℤ,
+          φ (g : Multiplicative ℤ ⧸ MulAction.stabilizer (Multiplicative ℤ) (1 : Multiplicative ℤ))
+            = g • (1 : Multiplicative ℤ)) ∧
+        Function.Injective φ ∧
+        Set.range φ = MulAction.orbit (Multiplicative ℤ) (1 : Multiplicative ℤ)) ∧
+    (¬ (MulAction.stabilizer (Equiv.Perm (Fin 3)) (0 : Fin 3)).Normal ∧
+      ∃ φ : Equiv.Perm (Fin 3) ⧸ MulAction.stabilizer (Equiv.Perm (Fin 3)) (0 : Fin 3) → Fin 3,
+        (∀ g : Equiv.Perm (Fin 3),
+          φ (g : Equiv.Perm (Fin 3) ⧸ MulAction.stabilizer (Equiv.Perm (Fin 3)) (0 : Fin 3))
+            = g • (0 : Fin 3)) ∧
+        Function.Injective φ ∧
+        Set.range φ = MulAction.orbit (Equiv.Perm (Fin 3)) (0 : Fin 3)) :=
   ⟨fun _ _ H g h => coset_eq_iff H g h,
    fun _ _ _ H f => blank1 H f,
    fun _ _ _ H f φ hφ => blank2 H f φ hφ,
    fun _ _ _ H f φ hφ => blank3 H f φ hφ,
    blank1_wrong, blank2_wrong,
-   fun _ _ _ _ x => ⟨orbit_coset_iff x, orbit_map_bijection x⟩⟩
+   fun _ _ _ _ x => ⟨orbit_coset_iff x, orbit_map_bijection x⟩,
+   infinite_instance, nonnormal_instance⟩
 
 end Arche.Developments.OrbitMapFibres.Check05

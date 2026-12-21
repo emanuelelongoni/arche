@@ -5,31 +5,25 @@ status: draft
 title: The conjugates of a complement
 gist: Finds the normaliser of a complement and counts its conjugates by the elements of the normal subgroup that commute with all of it, with nothing assumed finite or abelian.
 body: |-
-  *The setting*
+  *The normaliser*
 
   Let $N \trianglelefteq G$ and let $H$ be a complement of $N$ in $G$ ([[grp.products.complement]]). Write
 
   $$C_N(H) = \lbrace n \in N : nh = hn \text{ for all } h \in H \rbrace$$
 
-  for the set of elements of $N$ that commute with every element of $H$. It is the subgroup $N \cap C_G(H)$ of $N$, where $C_G(H)$ is the centraliser of $H$ ([[grp.cosets.centraliser]]). Write $N_G(H)$ for the normaliser of $H$ in $G$ ([[grp.cosets.normaliser]]). Neither $G$ nor $N$ is assumed finite, and $N$ is not assumed abelian.
-
-  *The normaliser*
-
-  In the setting just described:
+  for the set of elements of $N$ that commute with every element of $H$. It is the subgroup $N \cap C_G(H)$ of $N$, where $C_G(H)$ is the centraliser of $H$ ([[grp.cosets.centraliser]]). Write $N_G(H)$ for the normaliser of $H$ in $G$ ([[grp.cosets.normaliser]]). Neither $G$ nor $N$ is assumed finite, and $N$ is not assumed abelian. Then:
 
   - (a) an element of $N$ normalises $H$ if and only if it commutes with every element of $H$, that is, $N \cap N_G(H) = C_N(H)$;
   - (b) $N_G(H) = C_N(H)\, H$, the set of products $ch$ with $c \in C_N(H)$ and $h \in H$.
 
   *The conjugates*
 
-  In the same setting, for $n, m \in N$,
+  Let $N \trianglelefteq G$, let $H$ be a complement of $N$ in $G$, and let $C_N(H)$ be the subgroup of the elements of $N$ that commute with every element of $H$. Nothing is assumed finite or abelian. For $n, m \in N$,
 
   $$nHn^{-1} = mHm^{-1} \quad \text{if and only if} \quad n\, C_N(H) = m\, C_N(H) .$$
 
   Every conjugate $gHg^{-1}$ of $H$, with $g \in G$, is $nHn^{-1}$ for some $n \in N$ ([[grp.products.complements-are-isomorphic]]). So $n\, C_N(H) \mapsto nHn^{-1}$ is a bijection from the set of left cosets of $C_N(H)$ in $N$ to the set of conjugates of $H$ in $G$, and the number of conjugates of $H$ in $G$ is the index $[N : C_N(H)]$, finite or not.
 parts:
-- id: setting
-  title: The setting
 - id: normaliser
   title: The normaliser
   reason: Inside $N$, normalising a complement and commuting with each of its elements turn out to be the same condition.

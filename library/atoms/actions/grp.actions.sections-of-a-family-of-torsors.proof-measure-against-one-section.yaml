@@ -1,0 +1,62 @@
+id: grp.actions.sections-of-a-family-of-torsors.proof-measure-against-one-section
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  *Idea.* Each fibre is a torsor, so two points in one fibre differ by exactly one element of $D$. A section chooses an origin in every fibre at once; measuring every point against the origin of its fibre gives the trivialisation, and measuring a second lift against the first gives the function into $D$.
+
+  *The fibres are torsors.* Fix $b \in B$. The fibre $p^{-1}(b)$ is an orbit of the action, so $D$ maps it to itself and acts on it transitively; it is not empty because $p$ is surjective; and the action on it is free because the action on $E$ is. So for $z_1, z_2$ in one fibre there is exactly one $x \in D$ with $x \cdot z_1 = z_2$, the difference $\delta(z_2, z_1)$ ([[grp.actions.torsor]]). Moreover, $x \cdot z$ lies in the fibre of $z$ for every $x \in D$ and $z \in E$, because the fibre is the orbit of $z$.
+
+  *Part 3.* Let $\tilde u$ be a lift of $u$ and $c \colon Y \to D$ a function. Then $c(y) \cdot \tilde u(y)$ lies in the fibre of $\tilde u(y)$, which is the fibre over $u(y)$, so $y \mapsto c(y) \cdot \tilde u(y)$ is a lift of $u$. Conversely let $\tilde u'$ be a lift of $u$. For each $y$ the points $\tilde u(y)$ and $\tilde u'(y)$ lie in the fibre over $u(y)$, so there is exactly one $c(y) \in D$ with $c(y) \cdot \tilde u(y) = \tilde u'(y)$, namely $c(y) = \delta(\tilde u'(y), \tilde u(y))$. So $\tilde u'$ arises from this $c$ and from no other function. For $u = \mathrm{id}_B$ this is the description of the sections. The functions $B \to D$ form a group under pointwise multiplication, and $(c \cdot s)(b) = c(b) \cdot s(b)$ is a left action of it on the set of sections, by the laws of the action of $D$; it is free and transitive by the description of the lifts. The set of sections is not empty: since $p$ is surjective, choosing one point in each fibre gives a section (for infinite $B$ this choice is an instance of the axiom of choice). So the set of sections is a torsor.
+
+  *Part 1.* Let $s$ be a section. For $(b, x) \in B \times D$, the point $x \cdot s(b)$ lies in the fibre of $s(b)$, which is $p^{-1}(b)$; so $p(\Phi_s(b, x)) = b$. Injectivity: if $x \cdot s(b) = x' \cdot s(b')$, applying $p$ gives $b = b'$, and then $x = x'$ because the action on the fibre is free. Surjectivity: for $z \in E$ put $b = p(z)$; then $z$ and $s(b)$ lie in the same fibre, so $z = \delta(z, s(b)) \cdot s(b) = \Phi_s(b, \delta(z, s(b)))$. Equivariance: $y \cdot \Phi_s(b, x) = y \cdot (x \cdot s(b)) = (yx) \cdot s(b) = \Phi_s(y \cdot (b, x))$.
+
+  *Part 2.* Let $\Psi$ be equivariant and over $B$, and put $s(b) = \Psi(b, e)$. Then $p(s(b)) = b$, so $s$ is a section. For every $(b, x)$, $(b, x) = x \cdot (b, e)$, so by equivariance $\Psi(b, x) = x \cdot \Psi(b, e) = x \cdot s(b) = \Phi_s(b, x)$. Hence $\Psi = \Phi_s$, which is a bijection by part 1. If also $\Psi = \Phi_{s'}$, then $s'(b) = \Phi_{s'}(b, e) = \Psi(b, e) = s(b)$ for every $b$, so the section is unique. $\blacksquare$
+source:
+  path: library/evidence/uniform-fibres-actions.md
+  original: true
+references:
+- grp.actions.torsor
+proves: grp.actions.sections-of-a-family-of-torsors
+requires:
+- atom: grp.actions.torsor
+  capability: apply
+  reason: The difference of two points in a fibre gives both the inverse of the trivialisation and the function relating two lifts.
+- atom: grp.actions.orbit
+  capability: apply
+  reason: Moving a point by the action keeps it in its orbit, which is its fibre.
+- atom: grp.actions.free-action
+  capability: apply
+  reason: Freeness on each fibre gives injectivity of the trivialisation and uniqueness of the function between two lifts.
+- atom: grp.actions.equivariant-map
+  capability: apply
+  reason: Part 2 uses equivariance to recover a trivialisation from its values at the identity.
+- atom: cat.cancel.section
+  capability: read
+  reason: The argument checks the defining equation of a section.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: The action on each fibre, and the action of the functions B -> D on the sections, are shown to be transitive.
+- atom: grp.actions.action
+  capability: apply
+  reason: The laws of the action of D give the laws of the pointwise action on sections and the equivariance of the trivialisation.
+steps:
+- id: fibres
+  output: Each fibre is a D-torsor, and acting by D keeps a point in its fibre.
+- id: lifts
+  after: [fibres]
+  output: Two lifts of one map differ by exactly one function into D, and every such function moves a lift to a lift; the sections form a torsor for the functions B -> D.
+- id: trivialise
+  after: [fibres]
+  technique: tech.choose-a-transversal
+  output: For a section s, (b, x) -> x·s(b) is an equivariant bijection over B.
+- id: recover
+  after: [trivialise]
+  output: An equivariant map over B is determined by its values at the identity, which form a section.
+lean:
+  declaration: Arche.Lessons.Actions.Torsors.trivialise_properties
+  path: lean/Arche/Lessons/Actions/Torsors.lean
+  scope: 'Same route as the prose, for a surjective p and a free action whose orbits are the fibres: fibre_torsor,
+    lift_unique_move and lifts_torsor give the fibres as torsors and part 3 for lifts of an arbitrary
+    map, with existence of a lift by Classical.choose; trivialise_properties gives part 1 and recover_section
+    part 2.'

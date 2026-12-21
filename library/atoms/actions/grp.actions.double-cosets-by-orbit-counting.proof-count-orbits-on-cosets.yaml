@@ -1,0 +1,72 @@
+id: grp.actions.double-cosets-by-orbit-counting.proof-count-orbits-on-cosets
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  *Idea.* Double cosets are the orbits of $H$ on the left cosets of $K$, so the orbit-counting formula counts them. A coset $gK$ is fixed by $h$ exactly when $g^{-1} h g \in K$, and for a finite group each coset contributes $|K|$ elements $g$.
+
+  *Double cosets are orbits.* Let $H$ act on $G/K$ by $h \cdot gK = hgK$, the restriction to $H$ of the action of $G$ on its left cosets ([[grp.actions.coset-action]]). By [[grp.actions.orbits-on-cosets-are-double-cosets]], taking the union of the cosets in an orbit is a bijection from the orbits of $H$ on $G/K$ to the double cosets $HgK$. So $|H \backslash G / K|$ is the number of orbits of $H$ on $G/K$.
+
+  *Count the orbits.* The group $H$ is finite and the set $G/K$ is finite because its number of elements is the index $[G : K]$ ([[grp.cosets.index]]). By [[grp.actions.orbit-counting]] the number of orbits is $\frac{1}{|H|} \sum_{h \in H} |\mathrm{Fix}(h)|$, and $\mathrm{Fix}(h)$ is the set of cosets $gK$ with $hgK = gK$, which has $f(h)$ elements. This is part 1.
+
+  *Which cosets are fixed.* By [[grp.cosets.coset-equality]], $hgK = gK$ holds exactly when $g^{-1}(hg) \in K$, that is $g^{-1} h g \in K$. This gives the second expression for $f(h)$. The condition depends only on the coset: for $k \in K$, $(gk)^{-1} h (gk) = k^{-1} (g^{-1} h g) k$, which lies in $K$ exactly when $g^{-1} h g$ does.
+
+  *Finite $G$.* Let $S_h = \lbrace g \in G : g^{-1} h g \in K \rbrace$. By the criterion for a fixed coset, $S_h$ is a union of left cosets of $K$, namely of the $f(h)$ cosets fixed by $h$. These cosets are disjoint ([[grp.cosets.coset-partitions]]) and each has $|K|$ elements ([[grp.cosets.cosets-same-size]]), so $|S_h| = f(h)\,|K|$. Substituting $f(h) = |S_h| / |K|$ into part 1 gives
+  $$|H \backslash G / K| = \frac{1}{|H|\,|K|} \sum_{h \in H} |S_h| ,$$
+  and the sum counts the pairs $(h, g) \in H \times G$ with $g^{-1} h g \in K$. This is part 2. $\blacksquare$
+source:
+  path: library/evidence/uniform-fibres-actions.md
+  original: true
+references:
+- grp.actions.coset-action
+- grp.actions.orbits-on-cosets-are-double-cosets
+- grp.actions.orbit-counting
+- grp.cosets.coset-equality
+- grp.cosets.cosets-same-size
+- grp.cosets.coset-partitions
+- grp.cosets.index
+proves: grp.actions.double-cosets-by-orbit-counting
+requires:
+- atom: grp.actions.orbits-on-cosets-are-double-cosets
+  capability: apply
+  reason: Identifies the double cosets with the orbits of H on the left cosets of K.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: Counts the orbits of the finite group H on the finite set G/K.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: H acts on G/K by restricting the action of G on its left cosets.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Turns the fixed-coset condition hgK = gK into g^{-1}hg in K.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: In a finite group each fixed coset contributes |K| elements g.
+- atom: grp.cosets.coset-partitions
+  capability: apply
+  reason: The fixed cosets are disjoint, so the sizes of their union add.
+- atom: grp.cosets.index
+  capability: read
+  reason: The set G/K is finite because the index of K is finite.
+steps:
+- id: orbits
+  output: The double cosets correspond to the orbits of H on G/K.
+- id: average
+  after: [orbits]
+  technique: tech.count-orbits-by-averaging
+  output: The number of double cosets is the average over h in H of the number of cosets fixed by h.
+- id: fixed
+  output: hgK = gK exactly when g^{-1}hg lies in K, a condition that depends only on gK.
+- id: finite
+  after: [average, fixed]
+  output: For finite G, f(h) is the number of g in G with g^{-1}hg in K, divided by |K|, so the count of pairs divided by |H||K| gives the answer.
+lean:
+  declaration: Arche.Lessons.Actions.DoubleCosetCount.count_average
+  path: lean/Arche/Lessons/Actions/DoubleCosetCount.lean
+  scope: 'The statements and the main counting argument match the prose, with two constructions that
+    differ from it. doubleCosetEquiv matches the orbits of H on G/K with Mathlib double cosets by equality
+    of quotient labels, not by taking unions of cosets. Mathlib''s orbit-counting lemma then gives part
+    1 for finite H and finite G/K with G arbitrary, and fixed_iff is the fixed-coset criterion. For part
+    2, fixedRepresentativeEquiv uses a chosen representative of each fixed coset to build an equivalence
+    with the product of the fixed cosets and K, instead of adding the sizes of disjoint cosets, and count_pairs
+    gives part 2 for finite G.'

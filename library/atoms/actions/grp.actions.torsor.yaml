@@ -1,0 +1,46 @@
+id: grp.actions.torsor
+kind: definition
+cluster: actions
+status: draft
+body: |-
+  **Torsor.** Let $G$ be a group. A *$G$-torsor* is a set $X$ together with a left action of $G$ on $X$ that is free and transitive ([[grp.actions.free-action]], [[grp.actions.transitive-action]]), that is, a regular action ([[grp.actions.regular-action]]). A transitive action has a non-empty set, so a torsor is never empty.
+
+  The definition is the same as that of a regular action; the word changes what is looked at. Choosing any point of a torsor gives an equivariant bijection with $G$ acting on itself by left multiplication ([[grp.actions.torsor-choice-of-origin]]), but the definition includes no choice of point.
+
+  *The difference of two points.* For $x, y \in X$ there is exactly one $g \in G$ with $g \cdot x = y$. There is one because the action is transitive. There is at most one because $g \cdot x = g' \cdot x$ gives $(g^{-1} g') \cdot x = x$, so $g^{-1} g' = e$ because the action is free. This element is the *difference* of $y$ from $x$, written $\delta(y, x)$. So $\delta(y, x) \cdot x = y$, and $\delta(x, x) = e$.
+
+  *An equivalent form.* A set $X$ with a left action of $G$ is a $G$-torsor exactly when $X$ is not empty and the map $G \times X \to X \times X$, $(g, x) \mapsto (g \cdot x, x)$, is a bijection. Surjectivity says that every point can be reached from every point, which is transitivity. Injectivity says that $g \cdot x = g' \cdot x$ forces $g = g'$, which is freeness.
+
+  *Right torsors.* A *right $G$-torsor* is a set with a right action $(x, g) \mapsto x \cdot g$ that is free and transitive. The rule $g \ast x = x \cdot g^{-1}$ turns a right action into a left action with the same orbits and the same stabilisers, so a right torsor is a torsor for this left action, and everything said of torsors applies to right torsors after this translation.
+source:
+  path: library/evidence/uniform-fibres-actions.md
+  original: true
+references:
+- grp.actions.free-action
+- grp.actions.transitive-action
+- grp.actions.regular-action
+- grp.actions.torsor-choice-of-origin
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: A torsor carries a left action, and the right form uses the right actions defined with it.
+- atom: grp.actions.free-action
+  capability: read
+  reason: Freeness gives the uniqueness of the difference of two points.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Transitivity gives the existence of the difference of two points and makes a torsor non-empty.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: A torsor is a set with a regular action.
+relations:
+- relation: equivalent-to
+  target: grp.actions.regular-action
+  reason: A set with an action is a torsor exactly when the action is regular; the two definitions differ in emphasis, the set as an object or the action as having a property.
+lean:
+  declaration: Arche.Lessons.Actions.Torsors.torsor_iff_pair_bijective
+  path: lean/Arche/Lessons/Actions/Torsors.lean
+  scope: A torsor is formalised as a free, pretransitive action on a nonempty type; the declaration proves
+    this equivalent to nonemptiness with bijectivity of (g, x) -> (g x, x). The companion declaration
+    difference gives existence and uniqueness of the difference of two points. Right torsors are not formalised
+    separately.

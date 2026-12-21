@@ -1,0 +1,39 @@
+id: grp.actions.torsor-choice-of-origin
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  **A torsor is the group after a choice of point.** Let $X$ be a $G$-torsor ([[grp.actions.torsor]]), and for $x \in X$ let $\omega_x \colon G \to X$, $g \mapsto g \cdot x$, be the orbit map ([[grp.actions.orbit-map]]). For $a \in G$ write $\rho_a \colon G \to G$ for the right translation $\rho_a(g) = ga$.
+
+  1. *A choice of point identifies $X$ with $G$.* For every $x_0 \in X$, $\omega_{x_0}$ is a bijection from $G$ to $X$ that is equivariant for $G$ acting on itself by left multiplication, and it sends $e$ to $x_0$.
+  2. *Two choices differ by a right translation.* Let $x_0, x_1 \in X$ and let $a = \delta(x_1, x_0)$ be the difference, so that $x_1 = a \cdot x_0$. Then $\omega_{x_1} = \omega_{x_0} \circ \rho_a$. In particular $\omega_{x_1} = \omega_{x_0}$ only when $x_1 = x_0$.
+  3. *Equivariant automorphisms and change of origin.* Every equivariant map $X \to X$ is a bijection. For $x_0 \in X$ and $b \in G$ let $\Theta_{x_0}(b) \colon X \to X$ be the map $g \cdot x_0 \mapsto g b^{-1} \cdot x_0$. Then $\Theta_{x_0}$ is an isomorphism of groups from $G$ onto the group $\mathrm{Aut}_G(X)$ of equivariant bijections of $X$ ([[grp.actions.equivariant-map]]). If $x_1 = a \cdot x_0$, then
+  $$\Theta_{x_1}(b) = \Theta_{x_0}(a^{-1} b a) \qquad \text{for every } b \in G,$$
+  so changing the point changes the isomorphism by an inner automorphism of $G$. If $G$ is abelian, $\Theta_{x_0}$ does not depend on $x_0$. If $G$ is not abelian, it does: for $a, b$ that do not commute, $\Theta_{a \cdot x_0}(b) \ne \Theta_{x_0}(b)$.
+source:
+  path: library/evidence/uniform-fibres-actions.md
+  original: true
+references:
+- grp.actions.torsor
+- grp.actions.orbit-map
+- grp.actions.equivariant-map
+requires:
+- atom: grp.actions.torsor
+  capability: read
+  reason: The statement is about a set with a free and transitive action and uses the difference of two points.
+- atom: grp.actions.orbit-map
+  capability: read
+  reason: The identifications of the torsor with the group are orbit maps.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: The third part concerns the group of equivariant bijections of the torsor.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The change of point acts on the identification by an inner automorphism.
+relations:
+- relation: generalises
+  target: grp.actions.regular-is-the-group-itself
+  reason: Its first part is that statement; the second and third parts add what happens when the chosen point changes.
+- relation: illuminates
+  target: grp.actions.automorphisms-of-a-coset-space
+  reason: For the trivial subgroup that theorem gives the automorphisms of G acting on itself as the maps g -> gn^{-1}; the third part carries this to any torsor along an orbit map. Changing the point sent to e conjugates the parameter, so the identification depends on that point exactly when G is not abelian.

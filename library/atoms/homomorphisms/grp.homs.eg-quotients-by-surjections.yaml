@@ -51,3 +51,13 @@ parts:
   title: One group divided in two ways
   reason: The modulus and the direction divide $\mathbb{C}^{\times}$ by two subgroups, and each quotient is a copy
     of the other subgroup.
+requires:
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The last column of each row is its conclusion for the homomorphism in the second column.
+- atom: grp.permutations.sign
+  capability: state
+  reason: The last row uses that the sign is a homomorphism.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The kernel in the last row is $A_n$ by its definition.

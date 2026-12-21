@@ -117,9 +117,9 @@ Both proofs so far begin with the group $G/K$ and build a map out of it. Each ha
 
 ::check check-06
 
-Look at what was known at each step. In Step 2 (fibres multiply as their values do) the fibres were multiplied as subsets of $G$, and nothing was known about them except that they are the non-empty sets on which $f$ takes one value. In Step 3 (carry the group structure across) they became a group, and the group law came from $\operatorname{im} f$ through the bijection of Step 1 (one fibre for each value). Only in Step 4 (recognise the cosets of the kernel) were they recognised as cosets.
+Look at what was known at each step. In Step 2 (fibres multiply as their values do) the fibres were multiplied as subsets of $G$, and nothing was known about them except that each is the set of all elements which $f$ sends to one of its values. In Step 3 (carry the group structure across) they became a group, and the group law came from $\operatorname{im} f$ through the bijection of Step 1 (one fibre for each value). Only in Step 4 (recognise the cosets of the kernel) were they recognised as cosets.
 
-The product of two cosets as sets is something you have met. Part 1 of [[grp.cosets.quotient-group]] says that for a normal subgroup $N$ the rule $(aN)(bN) = abN$ agrees with the product of the two cosets as subsets of $G$. Condition 7 of [[grp.cosets.normal-subgroup]] says more: a subgroup is normal as soon as the set product of any two of its left cosets is a left coset. Now read Steps 2 and 4 together. The fibres of $f$ are the left cosets of $K$, and the set product of two fibres is a fibre. So the set product of two left cosets of $K$ is a left coset of $K$, and since $K$ is a subgroup ([[grp.homs.kernel-image-subgroups]]), condition 7 shows that $K$ is normal. The third proof did not need the normality of the kernel as an input. It produces it on the way.
+The product of two cosets as sets is something you have met. Part 1 of [[grp.cosets.quotient-group]] says that for a normal subgroup $N$ the rule $(aN)(bN) = abN$ agrees with the product of the two cosets as subsets of $G$. Condition 7 of [[grp.cosets.normal-subgroup]] says more: a subgroup is normal as soon as the set product of any two of its left cosets is a left coset. Now read Step 2 together with the first half of Step 4, which finds that the fibre containing $a$ is $aK$ and uses nothing about $K$ except that it is the kernel. The non-empty fibres of $f$ are the left cosets of $K$, and the set product of two of them is again one of them. So the set product of two left cosets of $K$ is a left coset of $K$, and since $K$ is a subgroup ([[grp.homs.kernel-image-subgroups]]), condition 7 shows that $K$ is normal. The third proof did not need the normality of the kernel as an input to reach the isomorphism. What it shows about the fibres is enough to prove that normality. Only consequence 3, in Step 5, speaks of normal subgroups, and there the normality of $\ker f$ is quoted.
 
 Step 1 used even less than Step 2. It did not use that $f$ is a homomorphism, or that $G$ is a group. What it says holds for every map between sets.
 
@@ -189,7 +189,7 @@ Section 1 began with the danger of a rule that reads its value off the name of a
 
 ::atom tech.identify-a-quotient-by-a-surjection
 
-The two cautions under "What to check" are the two halves of this development. If only $N \subseteq \ker f$ is known, section 1 applies, and the induced map is a homomorphism that need not be injective. If $f$ is not onto $H$, section 5 applies, and the quotient is isomorphic to the image.
+The two cautions under "What to check" are the two halves of this development. If $N$ is known to be normal and only $N \subseteq \ker f$ has been shown, section 1 applies, and the induced map is a homomorphism that need not be injective. If $f$ is not onto $H$, section 5 applies, and the quotient is isomorphic to the image.
 
 ::check check-09
 

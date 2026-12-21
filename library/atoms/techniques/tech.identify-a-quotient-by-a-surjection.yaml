@@ -9,7 +9,7 @@ body: |-
 
   *The method*
 
-  To prove that $G/N$ is isomorphic to $H$, do not build a map on cosets: build a surjective homomorphism from $G$ to $H$ and show that its kernel is $N$. Then [[grp.homs.first-isomorphism]] gives the isomorphism $aN \mapsto f(a)$ from $G/N$ to $H$, where $f$ is the homomorphism built. The map $f$ is defined on elements of $G$, each of which has one name, so there is no rule on cosets whose well-definedness has to be checked. Nor does $N$ have to be shown normal beforehand: it is a kernel, and a kernel is normal ([[grp.homs.kernel-normal]]).
+  To prove that $G/N$ is isomorphic to $H$, do not build a map on cosets: build a surjective homomorphism from $G$ to $H$ and show that its kernel is $N$. Then [[grp.homs.first-isomorphism]] gives the isomorphism $aN \mapsto f(a)$ from $G/N$ to $H$, where $f$ is the homomorphism built. The map $f$ is defined on elements of $G$ and no representative of a coset of $N$ is chosen, so there is no rule on the cosets of $N$ whose well-definedness has to be checked. Nor does $N$ have to be shown normal beforehand: it is a kernel, and a kernel is normal ([[grp.homs.kernel-normal]]).
 
   *What to check*
 
@@ -19,7 +19,7 @@ body: |-
 
   (c) $\ker f = N$. This is two inclusions: every element of $N$ goes to the identity, and every element that goes to the identity lies in $N$.
 
-  Each check guards against a different mistake. If only the first inclusion of (c) is proved, [[grp.homs.quotient-universal-property]] still gives a homomorphism from $G/N$ onto $H$, and it need not be injective: the sign of a permutation sends $V_4$ to $1$, and the map it induces on $S_4/V_4$ sends $6$ cosets onto $2$ values ([[tech.check-well-definedness.eg-induced-map]]). If (b) fails, the theorem gives $G/N \cong \operatorname{im} f$, and it does not give $G/N \cong H$ ([[grp.homs.false-quotient-is-codomain]]); then find the image and take it as $H$.
+  Each check guards against a different mistake. If only the first inclusion of (c) is proved, $N$ is not yet known to be a kernel, and its normality has to be shown separately, since a subgroup inside a kernel need not be normal. When $N$ is normal, [[grp.homs.quotient-universal-property]] still gives a homomorphism from $G/N$ onto $H$, and it need not be injective: the sign of a permutation sends $V_4$ to $1$, and the map it induces on $S_4/V_4$ sends $6$ cosets onto $2$ values ([[tech.check-well-definedness.eg-induced-map]]). If (b) fails, the theorem gives $G/N \cong \operatorname{im} f$, and it does not give $G/N \cong H$ ([[grp.homs.false-quotient-is-codomain]]); then find the image and take it as $H$.
 
   *An application*
 
@@ -93,7 +93,7 @@ relations:
   reason: The technique catalogue identifies these moves as easily confused.
 - relation: uses
   target: grp.homs.quotient-universal-property
-  reason: 'It describes what is left when only the inclusion $N \subseteq \ker f$ has been checked: a homomorphism
+  reason: 'It describes what is left when $N$ is normal and only the inclusion $N \subseteq \ker f$ has been checked: a homomorphism
     on $G/N$ whose kernel is $(\ker f)/N$.'
 - relation: illuminates
   target: grp.homs.eg-define-on-the-group-not-the-cosets
@@ -124,7 +124,7 @@ parts:
     a coset.
 - id: checks
   title: What to check
-  reason: Half of (c) alone gives a map that need not be injective, and a failure of (b) changes which group
+  reason: Half of (c) alone gives, for a normal $N$, a map that need not be injective, and a failure of (b) changes which group
     the quotient is.
 - id: use
   title: An application

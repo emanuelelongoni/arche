@@ -40,3 +40,13 @@ relations:
 - relation: uses
   target: tech.check-well-definedness.eg-coset-product
   reason: The product on $G/K$ used in the homomorphism check is the rule shown there to be well defined.
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: It passes between $gK = g'K$ and $g^{-1} g' \in K$, in both directions of the check.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The homomorphism check uses the product $gK \cdot g'K = gg'K$ of $G/K$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Injectivity uses $f(g^{-1} g') = f(g)^{-1} f(g')$.

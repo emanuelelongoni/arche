@@ -146,10 +146,14 @@ steps:
 hypotheses:
 - hypothesis: N is a subgroup of G
   used_in:
+  - s1
+  - s2
   - s3
   - s7
   - s8
-  note: s3 uses nN = N for n in N; s7 uses that a lies in aN; s8 passes between aN = bN and a⁻¹b ∈ N, by grp.cosets.coset-equality.
+  - s9
+  note: s1 writes two elements of one coset as a and an with n in N; s2 and s7 use that a lies in aN; s3 and
+    s9 use nN = N for n in N; s8 passes between aN = bN and a⁻¹b ∈ N, by grp.cosets.coset-equality.
 - hypothesis: N is normal in G
   used_in:
   - s5

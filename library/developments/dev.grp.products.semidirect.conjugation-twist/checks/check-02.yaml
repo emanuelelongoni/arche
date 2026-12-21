@@ -2,34 +2,31 @@ id: dev.grp.products.semidirect.conjugation-twist.check-02
 development: dev.grp.products.semidirect.conjugation-twist
 about:
   atom: grp.products.semidirect-product
-capability: apply
-form: table
+capability: state
+form: blanks
 question: |-
-  In $C_5 \rtimes_2 C_4$ the elements are the pairs $(x, j)$ with $x \in \mathbb{Z}/5$ and $j \in \mathbb{Z}/4$, and the product is $(x, j)(y, k) = (x + 2^j y,\ j + k)$. Compute each product. Give the first coordinate as one of $0, 1, 2, 3, 4$ and the second as one of $0, 1, 2, 3$.
-table:
-  columns: ['First coordinate', 'Second coordinate']
-  rows:
-  - label: '$(1, 1)(1, 1)$'
-    answers: [3, 2]
-  - label: '$(3, 2)(4, 1)$'
-    answers: [4, 3]
-  - label: '$(4, 1)(3, 2)$'
-    answers: [0, 3]
-  - label: '$(2, 3)(2, 2)$'
-    answers: [3, 1]
+  Complete the definition of the semidirect product from memory. Four candidates for the first coordinate of a product are
+
+  $$\text{A: } n_1 n_2 \qquad \text{B: } n_1\,\varphi_{h_1}(n_2) \qquad \text{C: } n_1\,\varphi_{h_2}(n_2) \qquad \text{D: } \varphi_{h_1}(n_1)\,n_2 .$$
+blanks:
+  text: |-
+    Let $N$ and $H$ be groups and let $\varphi$ be a {{1}} from $H$ to {{2}}, with $\varphi_h$ written for $\varphi(h)$. The semidirect product $N \rtimes_\varphi H$ is the set $N \times H$ with the multiplication in which the first coordinate of $(n_1, h_1)(n_2, h_2)$ is {{3}} and the second coordinate is $h_1 h_2$. The action is called trivial when {{4}}.
+  items:
+  - options: ["map", "homomorphism", "bijection"]
+    answer: 1
+  - options: ["Sym(N), the group of all bijections of N", "Aut(H)", "Aut(N)"]
+    answer: 2
+  - options: ["A", "B", "C", "D"]
+    answer: 1
+  - options: ["φ is injective", "N is abelian", "every φ(h) is the identity of N"]
+    answer: 2
 explanation: |-
-  The second coordinates are added in $\mathbb{Z}/4$. The first coordinate of the right-hand pair is multiplied by $2^j$, where $j$ is the second coordinate of the left-hand pair, and then added in $\mathbb{Z}/5$.
+  The definition asks for a homomorphism $\varphi : H \to \operatorname{Aut}(N)$ and sets $(n_1, h_1)(n_2, h_2) = \bigl(n_1\,\varphi_{h_1}(n_2),\ h_1 h_2\bigr)$, which is candidate B. The action is trivial when $\varphi_h = \mathrm{id}_N$ for every $h$.
 
-  $(1, 1)(1, 1) = (1 + 2 \cdot 1,\ 2) = (3, 2)$.
+  The second coordinate of the left-hand pair twists the first coordinate of the right-hand pair. In $C_3 \rtimes_{-1} C_2$ the product $(0, 1)(1, 0)$ is $(0 - 1,\ 1) = (2, 1)$ by the definition, while candidates A, C and D all give first coordinate $1$: for A, $0 + 1$; for C, $0 + \varphi_0(1)$; for D, $\varphi_1(0) + 1$.
 
-  $(3, 2)(4, 1) = (3 + 4 \cdot 4,\ 3) = (19, 3) = (4, 3)$.
-
-  $(4, 1)(3, 2) = (4 + 2 \cdot 3,\ 3) = (10, 3) = (0, 3)$.
-
-  $(2, 3)(2, 2) = (2 + 8 \cdot 2,\ 5) = (18, 1) = (3, 1)$.
-
-  The second and third rows multiply the same two pairs in the two orders. The second coordinates agree and the first do not.
+  "Homomorphism" and "$\operatorname{Aut}(N)$" are both part of the definition, and section 2 shows what each is for: with a map into $\operatorname{Aut}(N)$ that is not a homomorphism, or a homomorphism into the bijections of $N$, the same rule can fail to give a group.
 lean:
   status: uncertified
   reason: not yet written
-  scope: "To be certified. For the multiplication (x, j)(y, k) = (x + 2^j y, j + k) on ZMod 5 × ZMod 4, which is that of the semidirect product of the additive group of ZMod 5 by that of ZMod 4 acting through j ↦ multiplication by 2^j (a homomorphism into the automorphism group, since 2 is a unit modulo 5 and 2^4 = 1): the four products are (3, 2), (4, 3), (0, 3) and (3, 1), with the natural-number representatives in the stated ranges, so that no other table entry is correct."
+  scope: "To be certified. In Mathlib's semidirect product N ⋊[φ] H, for φ : H →* MulAut N, the product of ⟨n₁, h₁⟩ and ⟨n₂, h₂⟩ is ⟨n₁ * φ h₁ n₂, h₁ * h₂⟩ (candidate B). For the semidirect product of the additive group of ZMod 3 by that of ZMod 2 with the non-identity element acting by negation, the product of (0, 1) and (1, 0) is (2, 1), and each of the three other candidate first coordinates evaluates to 1 on this pair. The first, second and fourth blanks recall the wording of the definition and are not matters for Lean; that the weaker readings of the first two blanks do not define a group is the content of the two refuted claims shown on the page, whose witnesses are listed for certificates of their own."

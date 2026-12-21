@@ -22,11 +22,15 @@ assumes:
   - {atom: grp.cosets.normal-subgroup, capability: apply}
   - {atom: grp.cosets.transversal-unique-factorisation, capability: read}
   - {atom: grp.cosets.conjugate, capability: read}
+  - {atom: grp.cosets.normaliser, capability: read}
+  - {atom: grp.cosets.index-two-normal, capability: apply}
+  - {atom: grp.cosets.lagrange, capability: read}
   - {atom: grp.cosets.product-formula, capability: read}
   - {atom: grp.homs.homomorphism, capability: apply}
   - {atom: grp.homs.automorphism-group, capability: read}
   - {atom: grp.homs.conjugation-automorphism, capability: read}
   - {atom: grp.homs.kernel-normal, capability: read}
+  - {atom: grp.homs.kernel-image-subgroups, capability: read}
   - {atom: grp.homs.first-isomorphism, capability: read}
   - {atom: grp.homs.aut-of-cyclic, capability: read}
   - {atom: grp.homs.homs-from-cyclic, capability: read}
@@ -35,6 +39,10 @@ assumes:
   - {atom: grp.permutations.alternating-group, capability: read}
   - {atom: grp.zoo.s3, capability: read}
   - {atom: grp.zoo.dn, capability: read}
+  - {atom: grp.zoo.dn-vertex-labelling, capability: read}
+  - {atom: grp.zoo.dn-order, capability: read}
+  - {atom: grp.zoo.infinite-dihedral, capability: read}
+  - {atom: grp.foundations.order-of-power, capability: read}
   - {atom: grp.zoo.q8, capability: read}
 ---
 
@@ -158,6 +166,14 @@ Step 2 is the computation of section 1 read from right to left. The other steps 
 
 We can now answer the question of the title. Conclusions 1 and 2 start from a group with a normal subgroup $N$ and a complement $H$; they produce a homomorphism $\varphi : H \to \operatorname{Aut}(N)$ and show that $G$ is isomorphic to $N \rtimes_\varphi H$. Conclusion 3, with the statement of section 3, starts from two groups and a homomorphism; the semidirect product has a normal subgroup and a complement that are copies of the two groups, and its conjugation action is the homomorphism we started from. So besides $N$ and $H$ the group remembers the conjugation action of $H$ on $N$, and these three determine it up to isomorphism: it is isomorphic to the group built from them.
 
+### The same isomorphism, told with a section
+
+This subsection is for the reader who knows the sections of the quotient map $G \to G/N$ ([[grp.products.section-of-quotient-map]]) and families of torsors ([[grp.actions.family-of-torsors]]). Nothing later depends on it.
+
+::atom grp.products.eg-quotient-map-as-family-of-torsors
+
+Our complement $H$ gives a section. Each coset of $N$ contains exactly one element of $H$, so we may let $s(x)$ be the element of $H$ in the coset $x$; then $s(hN) = h$ for $h \in H$. This section is homomorphic: for $h, k \in H$ the product $hk$ lies in $H$ and in the coset $(hN)(kN)$, so $s\bigl((hN)(kN)\bigr) = hk = s(hN)\,s(kN)$. For this section $\psi_{hN}$ is conjugation by $h$ on $N$, which is $\varphi_h$, and the isomorphism $(n, hN) \mapsto n\,s(hN) = nh$ of the example is the map $\mu$ of the recognition theorem with the second coordinate $h$ renamed $hN$. The first two parts of the example hold for every section. The third is where the subgroup is used: with a section that is not homomorphic, the element $s(x_1)\,s(x_2)$ need not be the chosen representative $s(x_1 x_2)$, and the example stops at the first displayed product.
+
 ### When a hypothesis is missing
 
 The recognition theorem has three hypotheses on the pair of subgroups: $N$ is normal, $NH = G$, and $N \cap H = \lbrace e \rbrace$. The next statement keeps the multiplication map and weakens all three. Its letters differ: the subgroup acted on is $K$, the acting subgroup is still $H$, and $K$ is only required to be normalised by $H$.
@@ -171,6 +187,8 @@ So the multiplication map is a homomorphism as soon as the action exists. What t
 ::atom grp.products.false-trivial-intersection-not-needed
 
 ::atom grp.products.false-trivial-intersection-not-needed.witness
+
+::check check-07
 
 The twisted rule on the pairs is not a matter of taste either. With the componentwise rule on the pairs, the multiplication map fails to be a homomorphism already in $S_3$.
 
@@ -188,7 +206,9 @@ Every element of $N \rtimes_\varphi H$ is $(n, e)(e, h)$, so a homomorphism out 
 
 ::atom grp.products.semidirect-universal-property.proof-define-on-the-two-factors
 
-Condition $(\ast)$ is conclusion 5 of the statement of section 3, carried into $K$. With this statement the isomorphism of the recognition theorem can be obtained without multiplying pairs by hand.
+Condition $(\ast)$ is conclusion 5 of the statement of section 3, carried into $K$. With this statement the isomorphism of the recognition theorem can be obtained without multiplying pairs by hand. The library keeps conclusion 2 of that theorem as a statement of its own, and the second proof is a proof of it.
+
+::atom grp.products.internal-semidirect-multiplication-isomorphism
 
 ::atom grp.products.internal-semidirect-product.proof-by-universal-property
 
@@ -196,7 +216,11 @@ Condition $(\ast)$ is conclusion 5 of the statement of section 3, carried into $
 
 ## 6. Naming a group
 
-The recognition theorem is used to give a group a name of the form $N \rtimes_\varphi H$. The work is to find a normal subgroup and a complement, and then to compute the conjugation action. The dihedral groups are the first family. In the next statement the rotation and the reflection are written $r$ and $s$; the example after it writes them $\rho$ and $\sigma$.
+The recognition theorem is used to give a group a name of the form $N \rtimes_\varphi H$. The work is to find a normal subgroup and a complement, and then to compute the conjugation action. A name such as $C_n \rtimes_{-1} C_2$ replaces the two subgroups by standard groups isomorphic to them, and the next statement says what that replacement does to the action.
+
+::atom grp.products.semidirect-relabel-factors
+
+The dihedral groups are the first family. In the next statement the rotation and the reflection are written $r$ and $s$; the example after it writes them $\rho$ and $\sigma$.
 
 ::atom grp.products.dihedral-as-semidirect
 
@@ -206,7 +230,7 @@ The same groups can be reached from outside, starting from the pairs and using t
 
 ::atom grp.products.eg-dihedral
 
-::check check-07
+::check check-08
 
 The symmetric groups are a second family.
 
@@ -218,11 +242,9 @@ The third family returns to the affine maps of section 2, over any field. Here t
 
 The example reaches the decomposition by a criterion that this development does not prove ([[grp.products.semidirect-by-retraction]]). It can also be checked from the definition. A map $f_{a,b}$ determines $b$, its value at $0$, and then $a$, its value at $1$ less $b$. So $f_{a,b} \mapsto a$ is a well-defined map, and the formula $f_{a,b} \circ f_{c,d} = f_{ac,\,ad+b}$ shows that it is a homomorphism from $\operatorname{Aff}(F)$ to the multiplicative group $F^\ast$. Its kernel is the set of maps $f_{1,b}$, which is $N$, so $N$ is normal ([[grp.homs.kernel-normal]]). Every map is a product of an element of $N$ and an element of $H$, since $f_{1,b} \circ f_{a,0}$ is $x \mapsto ax + b$. And a map that is both $x \mapsto x + b$ and $x \mapsto ax$ has $b = 0$, by its value at $0$, and then $a = 1$, by its value at $1$; so $N \cap H$ is trivial.
 
-::check check-08
-
 ## 7. Computing in a semidirect product
 
-In a direct product everything is done coordinate by coordinate. In a semidirect product the second coordinate still is, by conclusion 4 of the statement of section 3, and the first is not. Inverses were found in section 2. Powers are next.
+In a direct product everything is done coordinate by coordinate. In a semidirect product the second coordinate still is, by conclusion 4 of the statement of section 3, and the first need not be. Inverses were found in section 2. Powers are next.
 
 ::atom grp.products.semidirect-inverse-and-powers
 
@@ -254,7 +276,7 @@ The second failure can be put to use. The next atom argues that a semidirect pro
 
 ## 8. Two parts without the action
 
-Section 4 said that $N$, $H$ and the conjugation action determine $G$ up to isomorphism. The next statement says this for two groups at once, and it is the form in which the fact is used to show that two groups are isomorphic. Its letters are not ours: here $\varphi$ and $\psi$ are isomorphisms between the two normal subgroups and between the two complements, and neither is an action. Condition $(\dagger)$ says that these isomorphisms carry conjugation by $h$ on $N$ to conjugation by $\psi(h)$ on $N'$.
+Section 4 said that $N$, $H$ and the conjugation action determine $G$ up to isomorphism. The next statement says this for two groups at once. Its letters are not ours: here $\varphi$ and $\psi$ are isomorphisms between the two normal subgroups and between the two complements, and neither is an action. Condition $(\dagger)$ says that these isomorphisms carry conjugation by $h$ on $N$ to conjugation by $\psi(h)$ on $N'$.
 
 ::atom grp.classification.split-data-determine-group
 
@@ -280,15 +302,13 @@ When the action is trivial the rule is the componentwise one and the semidirect 
 
 ## Work
 
-The first problem is computation with the twisted rule. The second supplies a step of the proof of section 4 and asks where normality enters. The third multiplies in $A_4$ by moving an element of the complement past an element of the normal subgroup. The fourth asks for the wrong step in an argument about orders. The fifth asks for a proof, by ordering its lines, that $\widehat{N}$ is normal without the projection. The last uses the statement of section 5.
+The first problem is computation with the twisted rule. The second supplies a step of the proof of section 4 and asks where normality enters. The third multiplies in $A_4$ by moving an element of the complement past an element of the normal subgroup. The fourth asks for a proof, by ordering its lines, that $\widehat{N}$ is normal without the projection. The last uses the statement of section 5.
 
 ::problem x.grp.products.semidirect-product.01
 
 ::problem x.grp.products.internal-semidirect-product.02
 
 ::problem x.grp.products.internal-semidirect-product.01
-
-::problem x.grp.products.semidirect-product.04
 
 ::problem x.grp.products.semidirect-product.09
 

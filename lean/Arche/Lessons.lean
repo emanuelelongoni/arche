@@ -397,3 +397,4 @@ import Arche.Lessons.Homomorphisms.ThirdTheoremRoutes
 import Arche.Lessons.Actions.FactorialIndex
 import Arche.Lessons.Actions.FixedCosetCounts
 import Arche.Lessons.Sylow.ConjugateAndCounted
+import Arche.Lessons.Actions.SmallestPrimeIndex

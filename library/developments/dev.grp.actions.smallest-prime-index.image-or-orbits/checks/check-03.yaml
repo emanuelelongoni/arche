@@ -26,6 +26,9 @@ explanation: |-
 
   About a subgroup of any other index the theorem is silent. It does not say that such a subgroup is normal, and it does not say that it is not.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified. The smallest prime factor of each of 15, 21, 30, 77, 1001, 625 is 3, 3, 2, 7, 7, 5 respectively (Nat.minFac), and for each of these orders the theorem of the development, applied to a group of that order, yields normality of a subgroup of exactly that index. No claim is certified about subgroups of other indices."
+  path: lean/Arche/Developments/ActionsSmallestPrimeIndexImageOrOrbits/Check03.lean
+  declaration: Arche.Developments.ActionsSmallestPrimeIndexImageOrOrbits.Check03.certificate
+  scope: "Computes all six least prime factors and proves normality at the resulting index for every group of each order. No assertion about other indices."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

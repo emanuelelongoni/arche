@@ -1,20 +1,21 @@
 ---
 id: dev.grp.actions.fixed-point-congruence.modulo-p
-title: Why does a $p$-group fix as many points as there are, modulo $p$?
+title: Why does a p-group fix as many points as there are, modulo p?
 status: draft
 commission: the entry "congruence" in docs/vision/maps/orbit-sums.md (inquiry "orbit sums", issue 581, the spine)
 checks: dev.grp.actions.fixed-point-congruence.modulo-p/checks/
 purpose: >-
   For a reader who can write the orbit equation of an action and read it modulo a number that
   divides every orbit with more than one point: why a group whose order is a power of a prime
-  $p$ supplies such a number by its order alone, so that the points it fixes are as many as the
-  points of the set, modulo $p$. The congruence is read in three ways, according to which of
+  p supplies such a number by its order alone, so that the points it fixes are as many as the
+  points of the set, modulo p. The congruence is read in three ways, according to which of
   its two numbers was known beforehand, with a small example of each, and its hypotheses are
-  broken one at a time: $p$ only dividing the order, the order in place of $p$ as modulus, and
+  broken one at a time: p only dividing the order, the order in place of p as modulus, and
   each element fixing a point while the group fixes none.
 assumes:
   - {atom: grp.actions.action, capability: read}
   - {atom: grp.actions.fixed-points, capability: read}
+  - {atom: grp.actions.conjugation-action, capability: read}
   - {atom: grp.actions.orbits-partition, capability: apply}
   - {atom: grp.actions.orbit-stabiliser-index, capability: apply}
   - {atom: grp.actions.orbit-stabiliser-finite-count, capability: apply}
@@ -89,7 +90,7 @@ Readings (a) and (b) draw a conclusion about fixed points from the size of the s
 
 ::atom grp.actions.fixed-point-exists.proof-read-the-congruence
 
-Both parts are lower bounds. Part 1 says that there are at least $\rho$ fixed points; it does not say that there are exactly $\rho$, and with $\rho = 0$ it says nothing at all.
+Both statements are lower bounds. Statement 1 says that there are at least $\rho$ fixed points; it does not say that there are exactly $\rho$, and with $\rho = 0$ it says nothing at all.
 
 ::check check-05
 
@@ -101,7 +102,7 @@ Here is one small example of each reading.
 
 Nothing was known beforehand about what a subgroup of order $8$ of $S_4$ does to the three pairings. The fixed pairing came from the fact that $3$ is odd.
 
-*Reading (b): one fixed point is known, and another is found.* Go back to the square of section 1. The group $D_4$, of order $2^3$, acts on its own eight elements by conjugation. The number of points, $8$, is a multiple of $2$. One fixed point is known without any computation: $g e g^{-1} = e$ for every $g$, so $e$ is fixed. By part 2 of the theorem there are at least $2$ fixed points. So some element $x \ne e$ satisfies $g x g^{-1} = x$ for every $g \in D_4$, which is to say that it commutes with every element. In section 1 the conjugacy classes were computed and the element $r^2$ was found. Part 2 finds that there is such an element without computing a class, and it does not say which element it is.
+*Reading (b): one fixed point is known, and another is found.* Go back to the square of section 1. The group $D_4$, of order $2^3$, acts on its own eight elements by conjugation. The number of points, $8$, is a multiple of $2$. One fixed point is known without any computation: $g e g^{-1} = e$ for every $g$, so $e$ is fixed. By statement 2 of the theorem there are at least $2$ fixed points. So some element $x \ne e$ satisfies $g x g^{-1} = x$ for every $g \in D_4$, which is to say that it commutes with every element. In section 1 the conjugacy classes were computed and the element $r^2$ was found. Statement 2 finds that there is such an element without computing a class, and it does not say which element it is.
 
 Look at what this argument used: that the group acts on itself by conjugation, that its order is a power of $2$ and is not $1$, so that the number of points is a multiple of $2$, and that $e$ is fixed.
 
@@ -121,7 +122,7 @@ The three examples used one theorem. They differ in which number was in hand bef
 
 ## 4. The hypotheses, broken one at a time
 
-The theorem has a group whose order is a power of a prime $p$, and a congruence modulo $p$. Each of these can be loosened in a way that looks harmless. We take three such loosenings in turn.
+The theorem has a group whose order is a power of a prime $p$, and a congruence modulo $p$. Each can be loosened in a way that looks harmless, and the conclusion can be asked to say more than it does. We take three such changes in turn; each gives a false statement.
 
 **The prime only divides the order.** Step 1 of the proof used that orbit sizes divide the order of the group, and that is true of every finite group. It is tempting to think that nothing more was needed.
 

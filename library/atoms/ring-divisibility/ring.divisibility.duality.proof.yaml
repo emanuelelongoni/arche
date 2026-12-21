@@ -1,0 +1,71 @@
+id: ring.divisibility.duality.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: Exchanging complementary factors
+gist: The same cancellation identifies the inverse on both sets.
+body: '*The idea*
+
+
+  Fix nonzero integers a,b. Each factor of ab is nonzero. Pair each factor with the one needed to complete
+  the product.
+
+
+  *The argument*
+
+
+  *Step 1.* A common divisor d gives a common multiple dividing ab. Since d divides a and b, ab/d equals
+  a(b/d) and b(a/d). Both expressions are integers, and multiplying by d returns ab.
+
+
+  *Step 2.* For a common multiple m dividing ab, the quotient q=ab/m divides both inputs. Write m=ax=by.
+  From ab=qm=qax cancel a to obtain b=qx. Cancel b in ab=qby to obtain a=qy.
+
+
+  *Step 3.* The two maps undo one another. For any factor t of ab, put s=ab/t. Then st=ab and s≠0, so
+  exact division gives ab/s=t. Apply this first to d and then to m. $\blacksquare$'
+source:
+  path: library/evidence/integer-divisibility.md
+  original: true
+references: []
+requires:
+- atom: ring.divisibility.quotient
+  capability: apply
+  reason: Recognise the second quotient from the product of the complementary factors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Forward
+  output: A common divisor d gives a common multiple dividing ab.
+  after: []
+- id: s2
+  title: Backward
+  output: For a common multiple m dividing ab, the quotient q=ab/m divides both inputs.
+  after:
+  - s1
+- id: s3
+  title: Inverse
+  output: The two maps undo one another.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: a is nonzero
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: b is nonzero
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/IntegerDivisibility.lean
+  declaration: Arche.IntegerDivisibility.duality
+  scope: Both maps on signed integers, Set.BijOn and Set.InvOn.
+proves: ring.divisibility.duality

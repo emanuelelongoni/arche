@@ -1,0 +1,20 @@
+id: ring.divisibility.quotient
+kind: statement
+cluster: ring-divisibility
+status: draft
+title: The exact integer quotient
+gist: A nonzero divisor fixes the multiplier uniquely.
+body: Let a and b be integers. If a≠0 and a divides b, there is exactly one integer x with b=xa. It is
+  b/a.
+source:
+  path: library/evidence/integer-divisibility.md
+  original: true
+references: []
+requires:
+- atom: grp.order.eg-preorders-on-groups
+  capability: read
+  reason: Interpret divisibility on signed integers.
+relations:
+- relation: illuminates
+  target: grp.order.false-divisibility-on-integers
+  reason: Uniqueness for a fixed divisor does not make divisibility antisymmetric.

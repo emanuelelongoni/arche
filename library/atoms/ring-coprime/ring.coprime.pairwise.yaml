@@ -2,10 +2,12 @@ id: ring.coprime.pairwise
 kind: statement
 cluster: ring-coprime
 status: draft
-body: |-
-  **Pairwise relatively prime lists are relatively prime.** Let $m \ge 2$ and let $a_1, \dots, a_m$ be integers. If the list is pairwise relatively prime, then it is relatively prime.
+body: 'Let $m \ge 2$ and let $a_1, \dots, a_m$ be integers. If the list is pairwise relatively prime,
+  then it is relatively prime.
 
-  The condition $m \ge 2$ cannot be dropped ([[ring.coprime.false-any-length]]), and the converse is false ([[ring.coprime.false-converse]]).
+
+  The condition $m \ge 2$ cannot be dropped ([[ring.coprime.false-any-length]]), and the converse is false
+  ([[ring.coprime.false-converse]]).'
 source:
   path: library/sources/R.p199-202.coprime.json
   part: pairwise
@@ -17,3 +19,12 @@ requires:
 - atom: ring.coprime.lists
   capability: read
   reason: Keep the condition on the whole list apart from the condition on each pair of positions.
+title: From pairs to the whole list
+gist: Any two positions already constrain every common divisor.
+relations:
+- relation: illuminates
+  target: ring.coprime.false-any-length
+  reason: The length restriction ensures there is a pair to test.
+- relation: illuminates
+  target: ring.coprime.false-converse
+  reason: Testing every pair can fail even when the whole list passes.

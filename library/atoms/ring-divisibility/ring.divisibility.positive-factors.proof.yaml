@@ -1,0 +1,57 @@
+id: ring.divisibility.positive-factors.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: Removing signs in the factor test
+gist: Absolute values convert a signed factorisation into a positive one.
+body: '*The idea*
+
+
+  For p>1 the integer p is neither zero nor a unit. Apply the equivalence for unique factorisation domains
+  to the integers.
+
+
+  *The argument*
+
+
+  *Step 1.* The positive factor test implies primality. If p=xy with arbitrary integers, both factors
+  are nonzero and p=|x||y|. The test makes one absolute value 1, so that factor is a unit. Thus p is irreducible,
+  and [[ring.content.ufd]] gives the product divisibility property.
+
+
+  *Step 2.* Primality implies the positive factor test. By [[ring.content.ufd]] one factor in every factorisation
+  is a unit. For positive factors the only unit available is 1. Without positivity the factorisation p=(−1)(−p)
+  illustrates why the literal test fails. $\blacksquare$'
+source:
+  path: library/evidence/integer-divisibility.md
+  original: true
+references: []
+requires:
+- atom: ring.content.ufd
+  capability: apply
+  reason: Use unique factorisation in the integers to pass between the two tests.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Forward
+  output: The positive factor test implies primality.
+  after: []
+- id: s2
+  title: Converse
+  output: Primality implies the positive factor test.
+  after:
+  - s1
+hypotheses:
+- hypothesis: p is an integer greater than one
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/IntegerDivisibility.lean
+  declaration: Arche.IntegerDivisibility.positiveFactors
+  scope: Positive factors versus the prime condition on signed products using integer units and irreducibility.
+proves: ring.divisibility.positive-factors

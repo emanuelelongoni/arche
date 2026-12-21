@@ -2,18 +2,39 @@ id: ring.coprime.lists
 kind: definition
 cluster: ring-coprime
 status: draft
-body: |-
-  Let $a_1, \dots, a_m$ be a finite list of integers, with $m \ge 0$. The same integer may stand at several positions. A **common divisor** of the list is a positive integer $d$ that divides every entry.
+body: '*Two tests*
+
+
+  Let $a_1, \dots, a_m$ be a finite list of integers, with $m \ge 0$. The same integer may stand at several
+  positions. A **common divisor** of the list is a positive integer $d$ that divides every entry.
+
 
   The list is **relatively prime** if $1$ is its only common divisor.
 
-  The list is **pairwise relatively prime** if for any two different positions $i \ne j$ the list $a_i, a_j$ of two entries is relatively prime.
 
-  The first condition tests one divisor against all the entries together. The second tests each pair separately. For two entries $a, b$ the first condition says that the integers $a$ and $b$ are relatively prime in the usual sense.
+  The list is **pairwise relatively prime** if for any two different positions $i \ne j$ the list $a_i,
+  a_j$ of two entries is relatively prime.
 
-  *With the greatest common divisor.* Every list has the common divisor $1$. So the list is relatively prime exactly when its common divisors have a greatest one and this is $1$, which is written $\gcd(a_1, \dots, a_m) = 1$. If all entries are $0$, as in the empty list, every positive integer is a common divisor. Then there is no greatest one, and the list is not relatively prime. The usual convention puts $\gcd = 0$ in this case.
 
-  *Positions, not values.* The list $2, 2$ is not pairwise relatively prime, because $2$ divides the entries at both positions. It makes no difference that only one value occurs.
+  The first condition tests one divisor against all the entries together. The second tests each pair separately.
+  For two entries $a, b$ the first condition says that the integers $a$ and $b$ are relatively prime in
+  the usual sense.
+
+
+  *With the greatest common divisor*
+
+
+  Every list has the common divisor $1$. So the list is relatively prime exactly when its common divisors
+  have a greatest one and this is $1$, which is written $\gcd(a_1, \dots, a_m) = 1$. If all entries are
+  $0$, as in the empty list, every positive integer is a common divisor. Then there is no greatest one,
+  and the list is not relatively prime. The usual convention puts $\gcd = 0$ in this case.
+
+
+  *Repeated positions*
+
+
+  The list $2, 2$ is not pairwise relatively prime, because $2$ divides the entries at both positions.
+  It makes no difference that only one value occurs.'
 source:
   path: library/sources/R.p199-202.coprime.json
   part: lists
@@ -23,9 +44,18 @@ references:
 lean:
   path: lean/Arche/Lessons/Rings/CoprimeLists.lean
   declaration: Arche.Lessons.Rings.CoprimeLists.lists
-  scope: >-
-    The definitions CommonDivisor, RelPrime and PairwiseRelPrime for lists of integers of every length, with the pairs
-    taken over different positions. The four clauses certify the remarks of the text: relatively prime is the same as
-    having 1 as greatest common divisor, a list of zeros (the empty list included) has every positive integer as a
-    common divisor, has no greatest one and is not relatively prime, the list 2, 2 is not pairwise relatively prime, and
-    for two integers the condition is gcd 1 in the library's sense. The convention gcd = 0 for zeros is only named.
+  scope: 'The definitions CommonDivisor, RelPrime and PairwiseRelPrime for lists of integers of every
+    length, with the pairs taken over different positions. The four clauses certify the remarks of the
+    text: relatively prime is the same as having 1 as greatest common divisor, a list of zeros (the empty
+    list included) has every positive integer as a common divisor, has no greatest one and is not relatively
+    prime, the list 2, 2 is not pairwise relatively prime, and for two integers the condition is gcd 1
+    in the library''s sense. The convention gcd = 0 for zeros is only named.'
+title: Relative primality of a list
+gist: Testing one pair at a time imposes a different condition from testing the whole list.
+parts:
+- id: tests
+  title: Two tests
+- id: gcd
+  title: With the greatest common divisor
+- id: repeat
+  title: Repeated positions

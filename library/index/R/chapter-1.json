@@ -1629,12 +1629,17 @@
         30
       ],
       "about": "A divisor determines the quotient of two integers.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A divisor determines the quotient of two integers.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.quotient",
+        "ring.divisibility.quotient.proof"
+      ],
       "print": {
         "fault": "reported",
-        "note": "From b=xa the quotient is printed as a/b. It is b/a. Uniqueness also needs a nonzero, since 0=x0 for every x."
+        "note": "From b=xa the quotient is printed as a/b. It is b/a. Uniqueness also needs a nonzero, since 0=x0 for every x.",
+        "corrected": [
+          "ring.divisibility.quotient"
+        ]
       }
     },
     {
@@ -1649,7 +1654,8 @@
       "status": "exact",
       "atoms": [
         "grp.order.eg-preorders-on-groups"
-      ]
+      ],
+      "note": "Compare the failure of antisymmetry in grp.order.false-divisibility-on-integers."
     },
     {
       "ticket": 418,
@@ -1660,13 +1666,17 @@
         30
       ],
       "about": "For an integer above 1, irreducible and prime are equivalent.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
-        "ring.content.ufd"
+        "ring.divisibility.positive-factors",
+        "ring.divisibility.positive-factors.proof"
       ],
       "print": {
         "fault": "reported",
-        "note": "The printed irreducibility condition fails over all integers, because a=(-1)(-a). The factors must be positive, or the condition must allow unit factors."
+        "note": "The printed irreducibility condition fails over all integers, because a=(-1)(-a). The factors must be positive, or the condition must allow unit factors.",
+        "corrected": [
+          "ring.divisibility.positive-factors"
+        ]
       }
     },
     {
@@ -1677,13 +1687,19 @@
         30,
         30
       ],
-      "about": "For integers a and b, d goes to ab/d and back gives a bijection from common divisors to the common multiples that divide ab.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For integers a and b, d goes to ab/d and back gives a bijection from common divisors to the common multiples that divide ab.",
+      "about": "For nonzero integers a and b, pairing d with ab/d exchanges common divisors and common multiples dividing ab.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.duality",
+        "ring.divisibility.duality.proof"
+      ],
       "print": {
         "fault": "reported",
-        "note": "False when a or b is 0. With a=0 and b=6 every nonzero common divisor goes to 0. Both integers must be nonzero, and then d is nonzero. For positive divisors and multiples the maps are inverse bijections."
+        "note": "For 0 and 6 the common divisors 1 and 2 have the same image 0. For nonzero inputs use signed divisors. With positive divisors and multiples use the absolute product.",
+        "corrected": [
+          "ring.divisibility.duality",
+          "ring.divisibility.false-zero.witness"
+        ]
       }
     },
     {
@@ -1698,7 +1714,8 @@
       "status": "exact",
       "atoms": [
         "grp.foundations.lattice-of-z"
-      ]
+      ],
+      "note": "Apply the nonnegative result to absolute values. Signs do not affect the positive common divisors or multiples."
     },
     {
       "ticket": 419,

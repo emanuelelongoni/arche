@@ -1,0 +1,20 @@
+id: ring.divisibility.duality
+kind: statement
+cluster: ring-divisibility
+status: draft
+title: Divisors paired with bounded multiples
+gist: The complementary factor of a common divisor is a common multiple with a divisibility constraint.
+body: Let a,b be nonzero integers. Use signed divisors and multiples. Then d ↦ ab/d is a bijection from
+  common divisors of a,b to common multiples of a,b dividing ab. Its inverse is m ↦ ab/m.
+source:
+  path: library/evidence/integer-divisibility.md
+  original: true
+references: []
+requires:
+- atom: ring.divisibility.quotient
+  capability: state
+  reason: Read both quotients as exact integers.
+relations:
+- relation: illuminates
+  target: grp.homs.eg-gcd-and-lcm
+  reason: For positive inputs the complementary factors include the gcd and lcm.

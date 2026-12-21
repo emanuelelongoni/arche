@@ -1,0 +1,59 @@
+id: ring.divisibility.coprime.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: Testing the least combination against one
+gist: The least positive combination cannot exceed one for a relatively prime list.
+body: '*The idea*
+
+
+  For a finite integer list, compare the divisors of the entries with the divisors of an integer combination.
+
+
+  *The argument*
+
+
+  *Step 1.* A relatively prime list has a combination equal to one. The entries cannot all vanish since
+  then 2 would divide every entry. By [[ring.divisibility.combinations.proof]], the least positive combination
+  divides every entry, using a remainder strictly smaller than that combination. Relative primality forces
+  it to be 1.
+
+
+  *Step 2.* A combination equal to one forces relative primality. Every positive common divisor divides
+  each summand, hence divides their sum 1. The only possible positive divisor is 1. $\blacksquare$'
+source:
+  path: library/evidence/integer-divisibility.md
+  original: true
+references: []
+requires:
+- atom: ring.divisibility.combinations.proof
+  capability: apply
+  reason: Use the strict remainder step to turn the minimum into a common divisor.
+- atom: ring.coprime.lists
+  capability: apply
+  reason: Test whether 2 can divide every entry and whether any common positive divisor exceeds 1.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Necessity
+  output: A relatively prime list has a combination equal to one.
+  after: []
+- id: s2
+  title: Sufficiency
+  output: A combination equal to one forces relative primality.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The list consists of finitely many integers
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/IntegerDivisibility.lean
+  declaration: Arche.IntegerDivisibility.coprime
+  scope: Uses combinationGcd with its least-positive construction and a direct divisor-of-sum argument.
+proves: ring.divisibility.coprime

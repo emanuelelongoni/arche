@@ -1,0 +1,63 @@
+id: ring.divisibility.coefficients.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: Recovering the Bézout parameter
+gist: A cross product of the old and new coefficients supplies the parameter without dividing by either
+  input.
+body: '*The idea*
+
+
+  Let a,b be integers not both zero, d their positive gcd and au+bv=d. Compare this with a second equation
+  ax+by=d by eliminating one input at a time.
+
+
+  *The argument*
+
+
+  *Step 1.* Every solution has the stated form. Put k=vx−uy. Multiplying au+bv=d by x and subtracting
+  u times ax+by=d gives d(x−u)=bk. Multiplying the first equation by y and subtracting v times the second
+  gives d(y−v)=−ak. Cancel the nonzero d, using d∣b and d∣a.
+
+
+  *Step 2.* Every integer k gives a solution. In a(u+k(b/d))+b(v−k(a/d)) the new terms cancel since a(b/d)=b(a/d).
+  The result is au+bv=d. Taking k=rd changes the coefficients by rb and −ra. This works even if one of
+  a and b vanishes. $\blacksquare$'
+source:
+  path: library/evidence/integer-divisibility.md
+  original: true
+references: []
+requires:
+- atom: ring.divisibility.quotient
+  capability: apply
+  reason: Cancel the positive gcd without requiring either original input to be nonzero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Recover
+  output: Every solution has the stated form.
+  after: []
+- id: s2
+  title: Verify
+  output: Every integer k gives a solution.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The integers a and b are not both zero and d is their positive gcd
+  used_in:
+  - s1
+  - s2
+- hypothesis: The original coefficients satisfy au+bv=d
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/IntegerDivisibility.lean
+  declaration: Arche.IntegerDivisibility.coefficients
+  scope: Both directions via k=vx−uy, and the unscaled special case, for any nonzero common divisor represented
+    by the starting pair.
+proves: ring.divisibility.coefficients

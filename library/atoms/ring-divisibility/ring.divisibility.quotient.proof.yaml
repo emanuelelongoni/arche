@@ -1,0 +1,57 @@
+id: ring.divisibility.quotient.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: Cancelling a fixed divisor
+gist: Divisibility supplies existence and cancellation supplies uniqueness.
+body: '*The idea*
+
+
+  Compare two possible multipliers of the same integer a.
+
+
+  *The argument*
+
+
+  *Step 1.* The quotient b/a gives a multiplier. Divisibility means b is an integer multiple of a. Exact
+  division gives (b/a)a=b.
+
+
+  *Step 2.* Any integer x with b=xa equals b/a. Divide xa by the nonzero a to recover x. The exclusion
+  of zero matters because every integer times zero gives zero. $\blacksquare$'
+source:
+  path: library/evidence/integer-divisibility.md
+  original: true
+references: []
+requires:
+- atom: grp.order.eg-preorders-on-groups
+  capability: apply
+  reason: Extract the existence of an integer multiplier.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Existence
+  output: The quotient b/a gives a multiplier.
+  after: []
+- id: s2
+  title: Uniqueness
+  output: Any integer x with b=xa equals b/a.
+  after:
+  - s1
+hypotheses:
+- hypothesis: a divides b
+  used_in:
+  - s1
+- hypothesis: a is nonzero
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/IntegerDivisibility.lean
+  declaration: Arche.IntegerDivisibility.quotient
+  scope: Characterisation of all multipliers by exact division.
+proves: ring.divisibility.quotient

@@ -7,13 +7,17 @@ gist: Divisibility supplies existence and cancellation supplies uniqueness.
 body: |-
   *The idea*
 
-  Compare two possible multipliers of the same integer a.
+  Divisibility tells us that some integer multiplier works. To see why it is unique, undo the multiplication by dividing by the nonzero divisor. For instance, knowing $18=6x$ leaves only the choice $x=3$.
 
   *The argument*
 
-  *Step 1.* The quotient b/a gives a multiplier. Divisibility means b is an integer multiple of a. Exact division gives (b/a)a=b.
+  *Step 1.* The quotient $b/a$ gives a multiplier. Suppose $a\ne0$ divides $b$. Since the remainder is zero, the division equation reads
+  $$b=(b/a)a+0.$$
+  Thus the integer quotient really does give a multiplier.
 
-  *Step 2.* Any integer x with b=xa equals b/a. Divide xa by the nonzero a to recover x. The exclusion of zero matters because every integer times zero gives zero. $\blacksquare$
+  *Step 2.* Any integer $x$ with $b=xa$ equals $b/a$. If $b=xa$, exact division by the nonzero $a$ recovers $x$:
+  $$\frac{b}{a}=\frac{xa}{a}=x.$$
+  The exclusion of zero matters because every integer times zero gives zero. $\blacksquare$
 source:
   path: library/evidence/integer-divisibility.md
   original: true
@@ -35,8 +39,7 @@ steps:
 - id: s2
   title: Uniqueness
   output: Any integer x with b=xa equals b/a.
-  after:
-  - s1
+  after: []
 hypotheses:
 - hypothesis: a divides b
   used_in:

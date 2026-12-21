@@ -7,17 +7,17 @@ gist: Eliminating each input in turn reveals a common parameter for the two shif
 body: |-
   *The idea*
 
-  Let a and b be integers not both zero, d their positive gcd and $au+bv=d$. Subtract this equation from $ax+by=d$ to get
+  Let $a$ and $b$ be integers not both zero, $d$ their positive gcd and $au+bv=d$. Subtract this equation from $ax+by=d$ to get
   $$a(x-u)=-b(y-v).$$
-  We want $x-u=k(b/d)$ and $y-v=-k(a/d)$. Rather than dividing by a or b, which might vanish, use the known equation for d to eliminate one input at a time.
+  We want $x-u=k(b/d)$ and $y-v=-k(a/d)$. Rather than dividing by $a$ or $b$, which might vanish, use the known equation for $d$ to eliminate one input at a time.
 
   *The argument*
 
-  *Step 1.* Every solution has the stated form. Multiply the original equation by x and subtract u times the new equation. This eliminates a. Doing the same with multipliers y and v eliminates b:
+  *Step 1.* Every solution has the stated form. Multiply the original equation by $x$ and subtract $u$ times the new equation. This eliminates $a$. Doing the same with multipliers $y$ and $v$ eliminates $b$:
   $$d(x-u)=b(vx-uy),\qquad d(y-v)=-a(vx-uy).$$
-  Both differences involve the same integer $k=vx-uy$. Divide by d, which is nonzero and divides a and b, to obtain the desired expressions.
+  Both differences involve the same integer $k=vx-uy$. Divide by $d$, which is nonzero and divides $a$ and $b$, to obtain the desired expressions.
 
-  *Step 2.* Every integer k gives a solution. Substitute the proposed pair into the linear combination:
+  *Step 2.* Every integer $k$ gives a solution. Substitute the proposed pair into the linear combination:
   $$a(u+k(b/d))+b(v-k(a/d))=au+bv+k(ab/d-ba/d)=d.$$
   For $a=6,b=15,d=3$ start with $(u,v)=(-2,1)$. The complete family is $(-2+5k,1-2k)$. In general the choice $k=rd$ shifts the pair by $(rb,-ra)$, a special case that can miss other solutions. $\blacksquare$
 source:

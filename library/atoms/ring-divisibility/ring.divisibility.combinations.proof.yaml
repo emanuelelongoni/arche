@@ -9,19 +9,19 @@ body: |-
 
   For a finite list of integers $a_1,\ldots,a_m$, let
   $$U=\left\{\sum_i x_i a_i : x_i\in\mathbb Z\right\}.$$
-  It contains zero by taking all coefficients zero. Each entry belongs to U by taking coefficient 1 at its position and 0 elsewhere. Subtraction and integer scaling stay in U by performing these operations on the coefficients. So if we divide an entry by a positive member of U, even the remainder belongs to U.
+  It contains zero by taking all coefficients zero. Each entry belongs to $U$ by taking coefficient 1 at its position and 0 elsewhere. Subtraction and integer scaling stay in $U$ by performing these operations on the coefficients. So if we divide an entry by a positive member of $U$, even the remainder belongs to $U$.
 
   *The argument*
 
-  *Step 1.* There is a nonnegative combination d, chosen least positive whenever possible. If every entry is zero, including the empty list, then U contains only zero. Take d=0. Otherwise either a nonzero entry or its negative is positive. Well-ordering now gives a least positive member d of U.
+  *Step 1.* There is a nonnegative combination $d$, chosen least positive whenever possible. If every entry is zero, including the empty list, then $U$ contains only zero. Take $d=0$. Otherwise either a nonzero entry or its negative is positive. Well-ordering now gives a least positive member $d$ of $U$.
 
-  *Step 2.* The number d divides every entry. When d=0 every entry equals $0\cdot d$. Otherwise divide each entry by d:
+  *Step 2.* The number $d$ divides every entry. When $d=0$ every entry equals $0\cdot d$. Otherwise divide each entry by $d$:
   $$a_i=q_i d+r_i,\qquad 0\le r_i<d.$$
-  Since both $a_i$ and d belong to U, so does $r_i=a_i-q_i d$. A positive remainder would contradict minimality. Thus all remainders vanish. The strict upper bound matters because a remainder equal to d would give no contradiction.
+  Since both $a_i$ and $d$ belong to $U$, so does $r_i=a_i-q_i d$. A positive remainder would contradict minimality. Thus all remainders vanish. The strict upper bound matters because a remainder equal to $d$ would give no contradiction.
 
-  *Step 3.* The number d is the nonnegative gcd and the combinations are exactly its multiples. Any common divisor divides each summand of each combination. In particular it divides d. Together with the preceding divisibilities this gives both gcd properties. Two nonnegative integers satisfying them divide each other and thus agree by [[grp.order.eg-preorders-on-groups]], since a difference of sign cannot distinguish two nonnegative values.
+  *Step 3.* The number $d$ is the nonnegative gcd and the combinations are exactly its multiples. Any common divisor divides each summand of each combination. In particular it divides $d$. Together with the preceding divisibilities this gives both gcd properties. Two nonnegative integers satisfying them divide each other and thus agree by [[grp.order.eg-preorders-on-groups]], since a difference of sign cannot distinguish two nonnegative values.
 
-  Every combination is divisible by d. Conversely if $d=\sum_i x_i a_i$, multiplying all coefficients by k gives
+  Every combination is divisible by $d$. Conversely if $d=\sum_i x_i a_i$, multiplying all coefficients by $k$ gives
   $$kd=\sum_i(kx_i)a_i.$$
   Thus $U=d\mathbb Z$. For 6 and 15 the combination $15-2\cdot6=3$ and the fact that 3 divides both entries show that the attainable integers are exactly the multiples of 3. $\blacksquare$
 source:

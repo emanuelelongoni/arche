@@ -16,6 +16,7 @@ purpose: >-
 assumes:
   - {atom: grp.actions.coset-action, capability: read}
   - {atom: grp.actions.pair-cosets-of-s3-and-d4, capability: read}
+  - {atom: grp.actions.eg-dihedral-on-vertices, capability: read}
   - {atom: grp.actions.action, capability: read}
   - {atom: grp.actions.stabiliser, capability: read}
   - {atom: grp.actions.transitive-action, capability: read}
@@ -54,7 +55,7 @@ In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$. It has three left cosets:
 
 $$H = \lbrace e, (1\,2) \rbrace, \qquad (1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace, \qquad (2\,3)H = \lbrace (2\,3), (1\,3\,2) \rbrace .$$
 
-In the group $D_4$ of the eight symmetries of a square, with the corners numbered $1, 2, 3, 4$ in order and each symmetry written as a permutation of the corners, let $r = (1\,2\,3\,4)$ be a quarter turn and $s = (2\,4)$ the reflection that fixes the corners $1$ and $3$. Every element of $D_4$ is $r^i$ or $r^i s$ for some $i$ among $0, 1, 2, 3$. We shall use two subgroups of order $2$ in it, $\lbrace e, s \rbrace$ and $\lbrace e, r^2 \rbrace$, where $r^2 = (1\,3)(2\,4)$ is the half turn. Each has four cosets.
+In the group $D_4$ of the eight symmetries of a square, with the corners numbered $1, 2, 3, 4$ in order and each symmetry written as a permutation of the corners, let $r = (1\,2\,3\,4)$ be a quarter turn and $s = (2\,4)$ the reflection that fixes the corners $1$ and $3$. Every element of $D_4$ is $r^i$ or $r^i s$ for some $i$ among $0, 1, 2, 3$ (`grp.actions.eg-dihedral-on-vertices`, which describes the symmetries of any regular polygon in this way). We shall use two subgroups of order $2$ in it, $\lbrace e, s \rbrace$ and $\lbrace e, r^2 \rbrace$, where $r^2 = (1\,3)(2\,4)$ is the half turn. Each has four cosets.
 
 ::check check-01
 
@@ -117,6 +118,8 @@ The route of section 1 needed the stabiliser of every coset, and then the theore
 Steps 1 to 3 do not mention the core. They show that the kernel is a normal subgroup of $G$ inside $H$ which contains every other one, and only Step 4 gives it the name it already had. Step 5 then draws the second and third parts of the theorem from those three steps, where section 1 drew them from the intersection.
 
 ::check check-03
+
+::check check-10
 
 The two routes are compared in the following note, which was written for the theorem that also constructs the action. Its first paragraph is about that construction and about two proofs of it which are not shown here. The "direct check" of its second paragraph is the route of our section 1.
 
@@ -198,7 +201,7 @@ The note of section 2 ended by saying what generalises: in a transitive action, 
 
 When the set is $G/H$ and the point $x$ is the coset $H$, whose stabiliser is $H$, the first part is the theorem of section 1 again. The proof shown does not use that theorem: it goes through the stabilisers, as section 1 did, with the points of an orbit in place of the cosets.
 
-The second part says what remains true when the action is not transitive, and Step 6 shows that one point is then not enough. The kernel must fix the points of every orbit, and the core of one stabiliser knows about one orbit only.
+The second part says what remains true when the action is not transitive, and Step 6 shows that one point may then not be enough. The kernel must fix the points of every orbit, and the core of the stabiliser of $x$ is the set of elements fixing the points of the orbit of $x$, as Step 2 shows.
 
 ::check check-07
 

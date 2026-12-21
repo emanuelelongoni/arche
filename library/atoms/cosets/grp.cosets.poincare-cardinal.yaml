@@ -1,0 +1,48 @@
+id: grp.cosets.poincare-cardinal
+kind: statement
+cluster: cosets
+status: draft
+title: Poincaré’s inequality for cardinal indices
+gist: The index of an intersection is bounded by the cardinal product of the two indices.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Interpret each index as a cardinal number.
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: The product counts pairs of left cosets.
+relations:
+- relation: generalises
+  target: grp.cosets.poincare
+  reason: The two-subgroup inequality survives without finite indices.
+- relation: same-idea-as
+  target: grp.cosets.poincare.proof-inject-into-pairs-of-cosets
+  reason: The same injection works before any count.
+- relation: contrasts-with
+  target: grp.cosets.false-equality-criterion-infinite-index
+  reason: Equal infinite cardinalities need not make this injection onto.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: bound
+  title: The cardinal bound
+  reason: Stating the bound for arbitrary subgroups makes its scope explicit.
+- id: meaning
+  title: The comparison of sets
+  reason: An injection explains what the inequality means for infinite sets.
+body: |-
+  *The cardinal bound*
+
+  Let $H$ and $K$ be subgroups of a group $G$. Then
+  $$[G:H\cap K]\le [G:H][G:K]$$
+  as cardinals. Either or both indices on the right may be infinite.
+
+  *The comparison of sets*
+
+  The comparison sends the coset of $H\cap K$ represented by $g$ to the pair $(gH,gK)$. Thus each coset of the intersection occupies a distinct position in $(G/H)\times(G/K)$. Even if the two sets have the same infinite cardinality, some positions can remain unoccupied.
+annotations:
+  source_comparison:
+  - Roman, RG.t8.1, uses a finite tower and a relative index. This unrestricted form instead uses the canonical
+    pair injection.
+references: []

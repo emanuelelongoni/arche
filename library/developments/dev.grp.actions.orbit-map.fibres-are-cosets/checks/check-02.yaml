@@ -22,5 +22,7 @@ explanation: |-
 lean:
   path: lean/Arche/Developments/OrbitMapFibres/Check02.lean
   declaration: Arche.Developments.OrbitMapFibres.Check02.certificate
-  scope: "PENDING"
-  status: uncertified
+  scope: "Any group action: if g·x = h·x then h⁻¹g and g⁻¹h fix x, and gh⁻¹ fixes h·x. The tempting answer gh⁻¹ is refuted by the instance of the explanation in Equiv.Perm (Fin 3). Certifies the two accepted answers and that one wrong one; any other spelling is marked wrong by the page, and Lean says nothing about it."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

@@ -24,5 +24,7 @@ explanation: |-
 lean:
   path: lean/Arche/Developments/OrbitMapFibres/Check05.lean
   declaration: Arche.Developments.OrbitMapFibres.Check05.certificate
-  scope: "PENDING"
-  status: uncertified
+  scope: "Any group G, subgroup H and map f out of G: a map on G/H with value f(g) at gH exists exactly when gH = hH ⇒ f(g) = f(h); it is injective exactly when f(g) = f(h) ⇒ gH = hH; its range is the range of f, with no finiteness or normality assumed. For the orbit map and H the stabiliser both implications hold, giving an injective map on G/Gₓ with range the orbit. The other option of blanks 1 and 2 is refuted in Equiv.Perm (Fin 3) (the identity map; a constant map). For blank 3, 'needs G finite' and 'needs H normal' are refuted only in the sense that the statement is proved without either."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

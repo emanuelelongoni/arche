@@ -1,0 +1,54 @@
+id: ring.nilradical.false-sum.witness
+kind: witness
+cluster: ring-spectrum
+status: draft
+title: Cancel a row of a permutation matrix
+gist: An invertible integer matrix and a square-zero matrix can sum to a matrix with no right inverse.
+body: |-
+  *The example*
+
+  In $M_2(\mathbb Z)$ the matrix interchanging the two coordinates is invertible. Its first row contains a single off-diagonal entry, which can be cancelled by adding a square-zero matrix.
+
+  *The argument*
+
+  *Step 1.* The first matrix is a unit and the second is nilpotent. Take
+  $$U=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad N=\begin{pmatrix}0&-1\\0&0\end{pmatrix}.$$
+  Two swaps undo each other, so $U^2=I_2$. The map $N$ takes $(x,y)$ to $(-y,0)$ and kills every vector with second coordinate zero, so $N^2=0$.
+
+  *Step 2.* The sum has no right inverse. The upper right entries cancel, giving
+  $$U+N=\begin{pmatrix}0&0\\1&0\end{pmatrix}.$$
+  Any product $(U+N)V$ still has zero first row and therefore differs from $I_2$. $\blacksquare$
+source:
+  path: library/evidence/radicals.md
+  original: true
+  first: 8
+  last: 8
+references: []
+requires:
+- atom: ring.spec.nil
+  capability: read
+  reason: Recognise square-zero matrices as nilpotent.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Test the identity equation for a right inverse in the matrix ring.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the summands
+  output: The first matrix is a unit and the second is nilpotent.
+  after: []
+- id: s2
+  title: Test a right inverse
+  output: The sum has no right inverse.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/Radicals.lean
+  declaration: Arche.Radicals.matrixFailure
+  scope: Explicit integer matrices. Checks both squares by decide and excludes a right inverse by its
+    product entry at (0,0).
+refutes: ring.nilradical.false-sum

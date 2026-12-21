@@ -1,6 +1,6 @@
 {
   "id": "ring.spec",
-  "scope": "Detect ring factors by clopen subsets of the prime spectrum. Track the residue projections, the missed nilpotent and the corrected lift.",
+  "scope": "Detect ring factors by clopen subsets of the prime spectrum. Track the residue projections, the missed nilpotent and the corrected lift. Separate ideals from multiplicative sets and identify the nilradical by powers.",
   "anchors": [
     {
       "id": "x.ring.spec.bells",
@@ -57,17 +57,49 @@
     {
       "id": "ring.spec.realise",
       "gist": "For any clopen U in the prime spectrum of any commutative ring with identity there exists e with e² = e, D(e) = U and D(1 − e) = Uᶜ."
+    },
+    {
+      "id": "ring.nilradical.false-sum",
+      "gist": "The claim says that adding any nilpotent to a unit preserves invertibility in every unital ring."
+    },
+    {
+      "id": "ring.nilradical.false-union",
+      "gist": "The proposed union would consist of exactly the nonzero zero divisors."
+    },
+    {
+      "id": "ring.nilradical.jacobson",
+      "gist": "Every element common to all primes belongs to every maximal ideal."
+    },
+    {
+      "id": "ring.nilradical.quotient",
+      "gist": "The quotient by the nilradical is reduced."
+    },
+    {
+      "id": "ring.spec.separation",
+      "gist": "An ideal maximal among those containing a fixed ideal and avoiding a multiplicative set is prime."
+    },
+    {
+      "id": "x.ring.nilradical.divisors",
+      "gist": "Determine the role of zero in representing the zero divisors by a union of prime ideals."
+    },
+    {
+      "id": "x.ring.nilradical.ideal",
+      "gist": "Decide whether the nilpotent elements form an ideal by working with powers alone."
+    },
+    {
+      "id": "x.ring.nilradical.sum",
+      "gist": "Determine when adding a nilpotent to an invertible element preserves invertibility."
     }
   ],
   "inventory": {
-    "definition": 3,
-    "problem": 4,
-    "statement": 9,
-    "proof": 8,
-    "solution": 4,
-    "explanation": 3,
-    "refuted-claim": 1,
-    "witness": 1
+    "definition": 7,
+    "witness": 3,
+    "refuted-claim": 3,
+    "proof": 12,
+    "statement": 12,
+    "explanation": 4,
+    "solution": 7,
+    "problem": 7
   },
   "blueprint": "library/evidence/ring-spectrum.md"
 }

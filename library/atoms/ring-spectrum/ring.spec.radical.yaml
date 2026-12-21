@@ -2,8 +2,8 @@ id: ring.spec.radical
 kind: statement
 cluster: ring-spectrum
 status: draft
-body: In a commutative ring with identity, an element belongs to every prime if and only if it is
-  nilpotent. This is the nilradical theorem.
+body: In a commutative ring with identity, an element belongs to every prime if and only if it is nilpotent.
+  This is the nilradical theorem. Equivalently, $\mathcal N(R)=\{a\in R:a^n=0\text{ for some }n\ge1\}$.
 source:
   path: library/sources/R.p058-061.spectrum.json
   part: radical
@@ -12,7 +12,12 @@ references:
 requires:
 - atom: ring.spec.prime
   capability: read
-  reason: Quantify over all proper primes.
+  reason: Read the universal quantifier over proper ideals satisfying the product test.
 - atom: ring.spec.nil
   capability: read
-  reason: Use nilpotence of a single element.
+  reason: Interpret a positive vanishing power as nilpotence of the tested element.
+- atom: ring.nilradical
+  capability: read
+  reason: Express membership in every prime as membership in a single ideal.
+title: The nilradical theorem
+gist: The nilradical consists exactly of the nilpotent elements.

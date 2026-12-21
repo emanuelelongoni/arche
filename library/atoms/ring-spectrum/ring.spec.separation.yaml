@@ -1,0 +1,22 @@
+id: ring.spec.separation
+kind: statement
+cluster: ring-spectrum
+status: draft
+title: Prime ideals by separation
+gist: An ideal maximal among those containing a fixed ideal and avoiding a multiplicative set is prime.
+body: Let $I$ be a proper ideal of a commutative ring $R$ with identity, and let $X$ be a multiplicative
+  set disjoint from $I$. Some ideal $M$ is maximal under inclusion among ideals containing $I$ and disjoint
+  from $X$. Every such maximal member is prime.
+source:
+  path: library/evidence/radicals.md
+  original: true
+  first: 21
+  last: 21
+references: []
+requires:
+- atom: ring.spec.multiplicative
+  capability: read
+  reason: Specify which elements every candidate ideal must avoid.
+- atom: ring.spec.prime
+  capability: read
+  reason: Distinguish the prime conclusion from maximality in a restricted family.

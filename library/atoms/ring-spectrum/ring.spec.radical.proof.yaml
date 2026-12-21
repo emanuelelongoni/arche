@@ -1,0 +1,73 @@
+id: ring.spec.radical.proof
+kind: proof
+cluster: ring-spectrum
+status: draft
+title: A prime missing a non-nilpotent element
+gist: Separating zero from all powers shows that every element in all primes is nilpotent.
+body: |-
+  *The idea*
+
+  In a commutative ring $R$ with identity, a prime containing $a$ automatically contains all its positive powers. To find a prime missing $a$, we can therefore forbid all these powers at once. They stay forbidden under multiplication and the zero ideal avoids them exactly when no positive power vanishes.
+
+  *The argument*
+
+  *Step 1.* Every nilpotent lies in every prime. If $a^n=0$ for some $n\ge1$, every prime $P$ contains $a^n$. The power test [[ring.spec.powers]] gives $a\in P$, so $a\in\mathcal N(R)$.
+
+  *Step 2.* For a non-nilpotent $a$, the powers form a multiplicative set missing $0$. Take $X=\{a^n:n\ge0\}$. Exponents add under multiplication and $a^0=1$, so $X$ is multiplicative. The positive powers are nonzero by assumption. Also $1\ne0$, since otherwise $a=a\cdot0=0$ would be nilpotent. Thus $X\cap(0)=\varnothing$.
+
+  *Step 3.* Some prime misses $a$. Apply [[ring.spec.separation]] with $I=(0)$ and this $X$ to get a prime $P$ with $P\cap X=\varnothing$. Since $a=a^1\in X$, we have $a\notin P$ and so $a\notin\mathcal N(R)$. This proves the reverse inclusion by contraposition. $\blacksquare$
+source:
+  path: library/evidence/radicals.md
+  original: true
+  first: 19
+  last: 19
+references: []
+requires:
+- atom: ring.spec.powers
+  capability: apply
+  reason: Pass from a vanishing power to membership of its base in each prime.
+- atom: ring.nilradical
+  capability: read
+  reason: Read failure of a single prime test as failure of intersection membership.
+- atom: ring.spec.nil
+  capability: read
+  reason: Negate the existence of a positive vanishing exponent.
+- atom: ring.spec.separation
+  capability: apply
+  reason: Find a prime excluding the entire set of powers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: From powers to primes
+  output: Every nilpotent lies in every prime.
+  after: []
+- id: s2
+  title: Choose the forbidden set
+  output: For a non-nilpotent $a$, the powers form a multiplicative set missing $0$.
+  after: []
+- id: s3
+  title: Separate the powers
+  output: Some prime misses $a$.
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Radicals.lean
+  declaration: Arche.Radicals.radical
+  scope: Uses Ideal.IsPrime.mem_of_pow_mem for the power test and separate with Submonoid.powers for the
+    converse. Lean permits exponent zero for nilpotence, equivalent because a vanishing identity forces
+    the zero ring.
+proves: ring.spec.radical
+hypotheses:
+- hypothesis: The ring is commutative.
+  used_in:
+  - s1
+  - s3
+- hypothesis: The ring has an identity.
+  used_in:
+  - s1
+  - s2
+  - s3

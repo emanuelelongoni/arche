@@ -1,0 +1,49 @@
+id: ring.nilradical.false-union.witness
+kind: witness
+cluster: ring-spectrum
+status: draft
+title: The obstruction modulo six
+gist: The nonempty set of zero divisors modulo six omits zero and cannot be a union of ideals.
+body: |-
+  *The example*
+
+  In $\mathbb Z/6\mathbb Z$, the product of two nonzero classes can vanish. This keeps the proposed union from being empty, but any ideal included in it would contribute $0$.
+
+  *The argument*
+
+  *Step 1.* Some ideal in the proposed family must contain $2$. Both $2$ and $3$ are nonzero modulo $6$, and $2\cdot3=0$. Thus $2$ is a zero divisor, so an equality with a union puts it in at least one member.
+
+  *Step 2.* No such union works. That member contains $2-2=0$, whereas [[ring.divisors.roman]] excludes $0$ from the zero divisors. This rules out even a union of arbitrary ideals. $\blacksquare$
+source:
+  path: library/evidence/radicals.md
+  original: true
+  first: 10
+  last: 10
+references: []
+requires:
+- atom: ring.divisors.roman
+  capability: read
+  reason: Use both nonzero conditions on the factors modulo six.
+- atom: ring.split.ideals
+  capability: read
+  reason: Subtract the chosen member from itself inside the ideal.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Force a member
+  output: Some ideal in the proposed family must contain $2$.
+  after: []
+- id: s2
+  title: Test zero
+  output: No such union works.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/Radicals.lean
+  declaration: Arche.Radicals.falseUnion
+  scope: Uses 2 and 3 in ZMod 6 and zero membership to contradict a union of any family of ideals.
+refutes: ring.nilradical.false-union

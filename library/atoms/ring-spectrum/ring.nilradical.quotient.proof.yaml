@@ -1,0 +1,65 @@
+id: ring.nilradical.quotient.proof
+kind: proof
+cluster: ring-spectrum
+status: draft
+title: A power of a power
+gist: A nilpotent class modulo the nilradical has a nilpotent representative.
+body: |-
+  *The idea*
+
+  For a commutative ring $R$ with identity, write $N=\mathcal N(R)$. The first vanishing power of a class only puts a power of its representative in $N$. But membership in $N$ supplies a second exponent, so multiplying the exponents produces genuine vanishing in $R$.
+
+  *The argument*
+
+  *Step 1.* A power of the representative belongs to $N$. Write a nilpotent class as $a+N$. Since the projection preserves multiplication, some $n\ge1$ gives
+  $$(a+N)^n=a^n+N=N.$$
+  Equality with the zero class means $a^n\in N$.
+
+  *Step 2.* The class itself vanishes. By [[ring.spec.radical]], $a^n\in N$ gives $(a^n)^m=0$ for some $m\ge1$. Since $a^{nm}=0$, the same theorem gives $a\in N$. Hence $a+N=N$, proving reducedness. $\blacksquare$
+source:
+  path: library/evidence/radicals.md
+  original: true
+  first: 14
+  last: 14
+references: []
+requires:
+- atom: ring.residues.quotient
+  capability: apply
+  reason: Lift the zero equality for the power to ideal membership.
+- atom: ring.spec.radical
+  capability: apply
+  reason: Convert membership into nilpotence and back after multiplying exponents.
+- atom: ring.spec.nil
+  capability: read
+  reason: Test reducedness on an arbitrary nilpotent class.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Lift the equality
+  output: A power of the representative belongs to $N$.
+  after: []
+- id: s2
+  title: Compose the powers
+  output: The class itself vanishes.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/Radicals.lean
+  declaration: Arche.Radicals.reduced
+  scope: Lifts a quotient representative by Ideal.Quotient.mk_surjective, tests its power via eq_zero_iff_mem
+    and invokes radical twice.
+proves: ring.nilradical.quotient
+hypotheses:
+- hypothesis: The ring is commutative with identity.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: The power represents the zero coset exactly when it lies in the ideal.
+  span:
+  - s1

@@ -1,0 +1,49 @@
+id: ring.nilradical.jacobson.proof
+kind: proof
+cluster: ring-spectrum
+status: draft
+title: Restricting the family of ideals
+gist: Intersecting all primes imposes at least the conditions imposed by all maximal ideals.
+body: |-
+  *The idea*
+
+  The more ideals we intersect, the more membership tests an element has to pass. In a commutative ring with identity, the maximal ideals already occur among the primes.
+
+  *The argument*
+
+  *Step 1.* Every element of $\mathcal N(R)$ passes every maximal ideal test. Let $x\in\mathcal N(R)$. For any maximal ideal $M$, the quoted maximal ideal theorem says $M$ is prime. Hence $x\in M$ by the defining condition on $x$. This gives $x\in\mathcal J(R)$ and proves the inclusion. $\blacksquare$
+source:
+  path: library/evidence/radicals.md
+  original: true
+  first: 12
+  last: 12
+references: []
+requires:
+- atom: ring.nilradical
+  capability: read
+  reason: Test membership against each prime.
+- atom: ring.jacobson
+  capability: read
+  reason: Conclude membership from all maximal tests.
+- atom: ring.spec.prime
+  capability: read
+  reason: Use primality of a maximal ideal as a quoted result.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Restrict the test
+  output: Every element of $\mathcal N(R)$ passes every maximal ideal test.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/Radicals.lean
+  declaration: Arche.Radicals.inclusion
+  scope: Ideal.mem_sInf for both intersections and Ideal.IsMaximal.isPrime for the quoted implication.
+proves: ring.nilradical.jacobson
+hypotheses:
+- hypothesis: The ring is commutative with identity.
+  used_in:
+  - s1

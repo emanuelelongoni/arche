@@ -1,0 +1,21 @@
+id: ring.nilradical.false-union
+kind: refuted-claim
+cluster: ring-spectrum
+status: draft
+title: Omitting zero from a union of primes
+gist: The proposed union would consist of exactly the nonzero zero divisors.
+body: In every nonzero commutative ring with identity, the set of zero divisors, excluding $0$, is a union
+  of prime ideals.
+source:
+  path: library/evidence/radicals.md
+  original: true
+  first: 11
+  last: 11
+references: []
+requires:
+- atom: ring.divisors.roman
+  capability: read
+  reason: Exclude zero from the proposed union.
+- atom: ring.spec.prime
+  capability: read
+  reason: Read each member of the union as a proper ideal.

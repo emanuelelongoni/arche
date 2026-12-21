@@ -1,0 +1,85 @@
+id: x.ring.nilradical.divisors.solution
+kind: solution
+cluster: ring-spectrum
+status: draft
+title: Separate the elements with no annihilator
+gist: In a nonzero commutative ring the zero divisors together with zero are a union of prime ideals.
+body: |-
+  *Answer*
+
+  The set $D$ need not be such a union, by [[ring.nilradical.false-union.witness]]. But $E=D\cup\{0\}$ is the union of all prime ideals contained in $E$. In a domain the family consists just of $(0)$. The key is that each $z\in E$ kills a nonzero element, which all multiples of $z$ also kill. This lets us enlarge $(z)$ while avoiding every element that kills nothing nonzero.
+
+  *The argument*
+
+  *Step 1.* The complement $X=R\setminus E$ is multiplicative. Because $1\ne0$, even $0$ kills a nonzero element, namely $1$. Thus
+  $$x\in X\iff \text{for all }y\in R,\ xy=0\implies y=0.$$
+  The identity passes this test. If $a,b$ pass and $(ab)y=0$, then $a(by)=0$ forces $by=0$, which forces $y=0$. So $ab$ passes too.
+
+  *Step 2.* Each $z\in E$ belongs to a prime contained in $E$. Choose $y\ne0$ with $zy=0$. Commutativity makes every element of $(z)$ a multiple $az$, and $(az)y=a(zy)=0$. Hence $(z)$ avoids $X$ and is proper because $1\in X$. By [[ring.spec.separation]] there is a prime $P$ with
+  $$z\in(z)\subseteq P,\qquad P\cap X=\varnothing.$$
+  The latter condition means $P\subseteq E$.
+
+  *Step 3.* The proposed union equals $E$. Each chosen prime lies in $E$, and every element of $E$ has a prime containing it. Therefore
+  $$E=\bigcup_{P\text{ prime},\ P\subseteq E}P.$$
+  For a domain $E=\{0\}$, so the prime covering $0$ must be $(0)$ and no other ideal can occur. $\blacksquare$
+source:
+  path: library/evidence/radicals.md
+  original: true
+  first: 23
+  last: 23
+references: []
+requires:
+- atom: ring.nilradical.false-union.witness
+  capability: apply
+  reason: Rule out the uncorrected assertion modulo six.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Recognise the complement by the annihilator test.
+- atom: ring.spec.separation
+  capability: apply
+  reason: Enlarge each principal ideal without admitting a regular element.
+- atom: ring.forced.domain
+  capability: read
+  reason: Compute the set of allowed elements in a domain.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Describe the complement
+  output: The complement $X=R\setminus E$ is multiplicative.
+  after: []
+- id: s2
+  title: Enlarge a principal ideal
+  output: Each $z\in E$ belongs to a prime contained in $E$.
+  after:
+  - s1
+- id: s3
+  title: Take the union
+  output: The proposed union equals $E$.
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Radicals.lean
+  declaration: Arche.Radicals.unionPrimes
+  scope: Pointwise membership in the union via regular and separate, including the zero case via the nonzero
+    identity. domainFamily identifies the unique eligible prime of a domain. The excluded-zero assertion
+    is refuted in falseUnion.
+solves: x.ring.nilradical.divisors
+hypotheses:
+- hypothesis: The ring is nonzero.
+  used_in:
+  - s1
+- hypothesis: There is a multiplicative identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The ring is commutative.
+  used_in:
+  - s2
+- hypothesis: Zero divisors are required to be nonzero.
+  used_in:
+  - s1
+  - s3

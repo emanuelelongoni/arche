@@ -11,20 +11,22 @@ body: |-
 
   *The hypotheses*
 
-  All three hypotheses are used: that $N$ is normal (so that it is a union of conjugacy classes), that $G$ is a $p$-group (so that every non-central class has size divisible by the one prime $p$), and that $G$ is finite. Dropping any one of them makes the statement false.
+  All four hypotheses are used: that $N$ is normal (so that it is a union of conjugacy classes), that $G$ is a $p$-group (so that every non-central class has size divisible by the one prime $p$), that $G$ is finite, and that $N \ne 1$ (so that $p$ divides $|N|$). Dropping any one of them makes the statement false.
 
   (a) Without normality of $N$: [[grp.pgroups.false-every-subgroup-meets-centre]].
 
   (b) Without $G$ being a $p$-group: [[grp.pgroups.false-normal-meets-centre-in-general]].
 
   (c) Without finiteness of $G$: [[grp.pgroups.false-normal-meets-centre-infinite]].
+
+  (d) Without $N \ne 1$: for $N = 1$ the intersection $N \cap Z(G)$ has one element, and $p$ does not divide $1$.
 parts:
 - id: statement
   title: The statement
   reason: The non-trivial intersection is a consequence of a divisibility, as in the theorem for $N = G$.
 - id: hypotheses
   title: The hypotheses
-  reason: Says what each hypothesis does in the count and names the false statement left when it is dropped.
+  reason: Says what each hypothesis does in the count and what refutes the statement when it is dropped.
 source:
   path: lessons/groups/pgroups/03-normal-meets-centre.md
   first: 145

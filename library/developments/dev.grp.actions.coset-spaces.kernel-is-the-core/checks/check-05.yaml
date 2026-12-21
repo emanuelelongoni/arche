@@ -23,6 +23,9 @@ explanation: |-
 
   Each other option fails for the cyclic group $C_3 = \lbrace e, c, c^2 \rbrace$ and $a = c$. The coset is $\lbrace c \rbrace$, which is not $G$, not $\lbrace c, c^{-1} \rbrace = \lbrace c, c^2 \rbrace$ and not $\lbrace e \rbrace$. The element $c$ sends $\lbrace c \rbrace$ to $\lbrace c^2 \rbrace$, so the stabiliser is neither $G$ nor $\lbrace e, c \rbrace$, and $c$ is not in the kernel; but $c$ commutes with every element, so the kernel is neither $G$ nor the set of elements commuting with every element. The action is not trivial, since $c$ moves a point, and it is transitive, like every action on the cosets of a subgroup.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified. For any group G and a in G, with H the trivial subgroup: the left coset aH is {a}; g fixes it under left multiplication exactly when g = 1; and g fixes every left coset of H exactly when g = 1. For a cyclic group of order 3 with generator c and a = c: {c} is none of the whole group, {c, c⁻¹}, {1}; c does not fix {c}, so the stabiliser is neither the whole group nor a set containing c, and the kernel is neither the whole group nor the centre (which is the whole group); the action moves a point and has one orbit."
+  path: lean/Arche/Developments/ActionsCosetSpacesKernelIsTheCore/Check05.lean
+  declaration: Arche.Developments.ActionsCosetSpacesKernelIsTheCore.Check05.certificate
+  scope: "Proves the singleton, stabiliser, trivial kernel and transitivity for every group. A central generator of C₃ moves its singleton and explicitly separates each wrong set and action option."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

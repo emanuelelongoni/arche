@@ -24,6 +24,9 @@ explanation: |-
 
   The principal crossed homomorphism of $n = r^j$ has $\delta_n(s) = r^j\, \varphi_s(r^j)^{-1}$. For inversion this is $r^j\, (r^{-j})^{-1} = r^{2j}$. As $j$ runs through the residues modulo $6$, $r^{2j}$ takes the three values $e, r^2, r^4$; modulo $5$ it takes all five values, because $2$ is invertible modulo $5$. For the trivial action $\delta_n(s) = r^j r^{-j} = e$ for every $j$, so there is one principal crossed homomorphism, the trivial one.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified, for H of order 2 with generator s and N cyclic of order m, and a homomorphism φ : H → Aut(N): the number of maps d : H → N with d(hk) = d(h) φ_h(d(k)) for all h, k, and the number of distinct maps of the form h ↦ n φ_h(n)⁻¹ with n ∈ N, are 6 and 3 for m = 6 with φ_s inversion; 2 and 1 for m = 6 with φ trivial; 5 and 5 for m = 5 with φ_s inversion; 1 and 1 for m = 5 with φ trivial."
+  path: lean/Arche/Developments/ProductsComplementsCountAndConjugacy/Check02.lean
+  declaration: Arche.Developments.ProductsComplementsCountAndConjugacy.Check02.certificate
+  scope: "Counts all normalised maps satisfying the crossed rule on C₂ and all distinct principal value pairs for both actions on C₆ and C₅. Uses xor and additive residue coordinates, with d(e) = e as given."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

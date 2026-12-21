@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The order of $G$ is $p^n$ with $n \ge 1$. Let $|G| = p^n$ with $n \ge 1$, which is possible because $G$ is a non-trivial finite $p$-group ([[grp.pgroups.p-group-iff-prime-power-order]]).
+  *Step 1.* The order of $G$ is $p^n$ with $n \ge 1$. Let $|G| = p^n$ with $n \ge 1$, which is possible because $G$ is a non-trivial finite $p$-group, taken in the formulation by order ([[grp.pgroups.p-group]]). If $G$ is given instead by the orders of its elements, its order is a power of $p$ by [[grp.pgroups.p-group-iff-prime-power-order]]; no later step uses that theorem.
 
   *Step 2.* Conjugation is an action of $G$ on the finite set $G$. The group $G$ acts on the finite set $G$ by $g \cdot x = g x g^{-1}$: $e x e^{-1} = x$, and $(gh) x (gh)^{-1} = g (h x h^{-1}) g^{-1}$.
 
@@ -66,15 +66,17 @@ steps:
 hypotheses:
 - hypothesis: p is a prime
   used_in:
+  - s1
   - s4
   note: s4 through grp.actions.fixed-point-congruence, which is a statement about a group of prime power
-    order.
+    order; s1 only when G is given by the orders of its elements, through
+    grp.pgroups.p-group-iff-prime-power-order.
 - hypothesis: G is finite
   used_in:
   - s1
   - s2
   - s4
-  note: s1 through grp.pgroups.p-group-iff-prime-power-order; s2 and s4 because the set acted on is G itself,
+  note: s1 writes the order of G as a number; s2 and s4 because the set acted on is G itself,
     and the congruence counts a finite set.
 - hypothesis: G is a p-group
   used_in:
@@ -118,6 +120,7 @@ references:
 - grp.actions.fixed-point-exists
 - grp.pgroups.centre-nontrivial
 - grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation.comparison
+- grp.pgroups.p-group
 - grp.pgroups.p-group-iff-prime-power-order
 annotations:
   uses_note:
@@ -129,13 +132,17 @@ requires:
   capability: apply
   reason: For a finite p-group action the number of fixed points agrees modulo p with the size of the acted-on
     set.
-- atom: grp.pgroups.p-group-iff-prime-power-order
-  capability: apply
-  reason: Nontriviality of the finite p-group makes its order divisible by p.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: A finite p-group is taken in the formulation by order, so its order is p^n by definition.
 - atom: grp.cosets.centre
   capability: read
   reason: The fixed points of conjugation are recognised as the elements of the centre.
 relations:
+- relation: uses
+  target: grp.pgroups.p-group-iff-prime-power-order
+  reason: Needed only by a reader who starts from the orders of the elements; it then says that the order
+    of G is a power of p.
 - relation: illuminates
   target: grp.actions.fixed-point-exists
   reason: 'The last two steps are its second reading in the plainest case: p divides the size of the set,

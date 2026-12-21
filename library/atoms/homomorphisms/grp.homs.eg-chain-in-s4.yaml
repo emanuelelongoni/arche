@@ -44,3 +44,19 @@ requires:
 - atom: grp.homs.third-isomorphism
   capability: apply
   reason: Parts 1 to 3 are read for the nested pair $V_4 \le A_4$.
+- atom: grp.homs.eg-s4-modulo-v4
+  capability: read
+  reason: That $S_4/V_4$ has order $6$ and is a copy of $S_3$ is taken from its table.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The list of the three normal subgroups of $S_3$ is what is carried back to $S_4$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: $A_4$ is the kernel of the sign, so it is normal, and it has order $12$.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The three products of two disjoint transpositions form one conjugacy class, so $V_4$ is normal.
+relations:
+- relation: illuminates
+  target: x.grp.homs.correspondence.05
+  reason: The problem asks for all the subgroups of $S_4$ above $V_4$, and the example finds the normal ones.

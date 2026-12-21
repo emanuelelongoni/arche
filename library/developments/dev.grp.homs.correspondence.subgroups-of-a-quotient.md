@@ -49,7 +49,7 @@ The first thing to know is whether the two operations take subgroups to subgroup
 
 Both this proof and the next one on images cite the subgroup test, by which a subset that contains $e$ and is closed under products and inverses is a subgroup.
 
-For part 2 alone the library holds a second proof, which computes nothing. It uses that a kernel is normal and that a normal subgroup is the kernel of its projection.
+For part 2 alone the library holds a second proof, which computes no conjugates. It uses that a kernel is normal and that a normal subgroup is the kernel of its projection.
 
 ::atom grp.homs.preimage-of-subgroup.proof-kernel-of-composite
 
@@ -107,7 +107,7 @@ The theorem says this and a good deal more.
 
 ::atom grp.homs.correspondence
 
-Part 1 is what we have just found, with the notation $H/N$ for $\pi(H)$. Parts 2 and 3 say that the bijection respects inclusion, proper inclusion, and the intersections and joins of non-empty families. Part 4 says that it respects the one number attached to a pair of subgroups, the index. Part 5 says that it respects normality, with a warning in the last paragraph about what "normality" is relative to. The last paragraph also names three false claims. One of them is shown in section 5; the other two, on indices and on normality in the whole group, are in the library and are not shown here.
+Part 1 is what we have just found, with the notation $H/N$ for $\pi(H)$. Parts 2 and 3 say that the bijection respects inclusion, proper inclusion, and the intersections and joins of non-empty families. Part 4 says that it respects the one number attached to a pair of subgroups, the index. Part 5 says that it respects normality, with a warning in the last paragraph about what "normality" is relative to. Part 5 also names the third isomorphism theorem, which is not assumed here; the proof in section 4 does not rest on it. The last paragraph also names three false claims. One of them is shown in section 5; the other two, on indices and on normality in the whole group, are in the library and are not shown here.
 
 ::check check-04
 
@@ -193,7 +193,7 @@ The application it names is this one.
 
 ::atom tech.lift-from-a-quotient.eg-subgroups-above-the-centre-of-d6
 
-Its first line names a statement of the library about the correspondence as a lattice isomorphism, which restates parts of the theorem of section 3 in the language of lattices and is not shown here. Its last paragraph uses a theorem on Sylow subgroups that this development does not assume; nothing here depends on it.
+Its first line names a statement of the library about the correspondence as a lattice isomorphism, which restates parts of the theorem of section 3 in the language of lattices and is not shown here. It takes from elsewhere in the library what the centre of $D_6$ is, that every non-abelian group of order $6$ is a copy of $S_3$, and how many subgroups $D_6$ has. Its last paragraph uses a theorem on Sylow subgroups that this development does not assume; nothing here depends on it.
 
 A second example works with normal subgroups only.
 

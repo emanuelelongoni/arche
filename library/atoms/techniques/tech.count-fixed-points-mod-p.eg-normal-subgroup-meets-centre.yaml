@@ -10,7 +10,7 @@ body: |-
 
   Let $G$ be a finite $p$-group and $N \ne \lbrace e \rbrace$ a normal subgroup. *Then $N \cap Z(G)$ has at least $p$ elements.*
 
-  Since $N$ is normal, $g n g^{-1} \in N$ for $g \in G$ and $n \in N$, so $G$ acts on the set $N$ by conjugation. An element $n$ of $N$ is fixed by all of $G$ exactly when it commutes with every element of $G$, so $\operatorname{Fix}_G(N) = N \cap Z(G)$. The order of $N$ divides $|G|$ ([[grp.cosets.lagrange]]) and is not $1$, so it is a positive power of $p$, and
+  Since $N$ is normal, $g n g^{-1} \in N$ for $g \in G$ and $n \in N$, so $G$ acts on the set $N$ by conjugation. An element $n$ of $N$ is fixed by all of $G$ exactly when it commutes with every element of $G$, so $\operatorname{Fix}_G(N) = N \cap Z(G)$. The order of $N$ divides $|G|$ ([[grp.cosets.lagrange]]) and is not $1$, so it is a positive power of $p$, and by the fixed-point congruence ([[grp.actions.fixed-point-congruence]])
 
   $$|N \cap Z(G)| \equiv |N| \equiv 0 \pmod p.$$
 
@@ -22,6 +22,7 @@ source:
   first: 144
   last: 156
 references:
+- grp.actions.fixed-point-congruence
 - grp.cosets.lagrange
 - grp.pgroups.centre-nontrivial
 - grp.pgroups.normal-meets-centre
@@ -32,6 +33,9 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The order of N divides the order of G, so it is a power of p.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: It makes the number of elements of N fixed by conjugation congruent to |N| modulo p.
 relations:
 - relation: illuminates
   target: tech.count-fixed-points-mod-p

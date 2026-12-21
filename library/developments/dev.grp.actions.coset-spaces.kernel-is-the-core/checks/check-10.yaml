@@ -29,6 +29,9 @@ explanation: |-
 
   No other matching will do: the fact about the stabiliser of one coset says nothing about normality or about $N$, the computation with $n$ and $a$ is about a subgroup $N$ and concludes that it lies in $\mathcal{K}$, and the fact about a largest subgroup can only identify $\mathcal{K}$ once the first three conclusions are in hand.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified, for any group G with a subgroup H and K the kernel of the action on the left cosets of H: K is normal, as the kernel of the homomorphism to the permutations of the cosets; K ≤ H, from the stabiliser of the coset H being H; every normal N ≤ H has N ≤ K, from naH = a(a⁻¹na)H = aH; and K equals the intersection of the conjugates of H, from these three and the corresponding three properties of that intersection. Not certified, and not a formal statement: that no other matching of conclusions to facts describes the proof. That rests on the wording, as the explanation says."
+  path: lean/Arche/Developments/ActionsCosetSpacesKernelIsTheCore/Check10.lean
+  declaration: Arche.Developments.ActionsCosetSpacesKernelIsTheCore.Check10.certificate
+  scope: "Proves normality from the permutation kernel, inclusion from fixing H, maximality by conjugating each element, and equality by uniqueness. Matching facts to prose and excluding alternative textual matches are not formal claims."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

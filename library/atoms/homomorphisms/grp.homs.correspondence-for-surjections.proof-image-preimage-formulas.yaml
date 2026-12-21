@@ -19,7 +19,7 @@ body: |-
 
   *Step 4.* The two maps are inverse bijections, and $A \subseteq A' \iff f(A) \subseteq f(A')$; this is part 1. By Steps 2 and 3 the two maps are inverse to each other, and in particular both are bijections. Both preserve inclusion ([[grp.homs.image-preimage-set-rules]]). If $f(A) \subseteq f(A')$, then $A = f^{-1}(f(A)) \subseteq f^{-1}(f(A')) = A'$. So $A \subseteq A' \iff f(A) \subseteq f(A')$, and $A \mapsto f(A)$ is a lattice isomorphism.
 
-  For the rest let $N \le H \le K \le G$. Steps 5 to 9 use only part 1, in the form
+  For the rest let $N \le H \le K \le G$. Steps 7 and 8 use part 1 only in the form
 
   $$x \in H \iff f(x) \in f(H) \qquad \text{for } x \in G , \qquad (\ast)$$
 
@@ -149,7 +149,7 @@ requires:
   capability: apply
   reason: Read the finite cardinality of an image subgroup from the index of the kernel.
 title: Surjections, by the two round trips
-gist: The formulas for image-then-preimage and preimage-then-image make the two maps inverse to each other, and every other clause is read off from $H = f^{-1}(f(H))$.
+gist: The formulas for image-then-preimage and preimage-then-image make the two maps inverse to each other, and the other clauses follow from this bijection, those on index and normality through $H = f^{-1}(f(H))$.
 parts:
 - id: idea
   title: The idea

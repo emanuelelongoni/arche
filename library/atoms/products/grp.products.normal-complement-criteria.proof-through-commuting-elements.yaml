@@ -39,7 +39,7 @@ body: |-
 
   *Remarks*
 
-  Step 4 is the only place where an element of $H$ stands on the left of an element of $N$, and it is where normality of $N$ is used a second time: without it $hn$ could not be put in the form $n'h$ by a conjugation. The equivalence of (a) and (b) in Steps 1 and 2 does not use the maps $\rho$ and $\mu$ at all.
+  Steps 3, 4 and 5 all meet a product with an element of $H$ on the left of an element of $N$. In Step 3 condition (b) is assumed, so the two can be exchanged, and Step 5 only asks when they can. Step 4 is the one that has to bring $hn$ to the form $n'h$ before anything is known about commuting. It does so by a conjugation, $hn = (h n h^{-1})\,h$, and this is where normality of $N$ is used a second time, after Step 1: without it $h n h^{-1}$ need not lie in $N$, and $\rho(hn)$ could not be read off. The equivalence of (a) and (b) in Steps 1 and 2 does not use the maps $\rho$ and $\mu$ at all.
 source:
   path: docs/vision/maps/complements.md
   original: true
@@ -56,6 +56,9 @@ requires:
 - atom: grp.products.normal-trivial-intersection-commute
   capability: apply
   reason: Step 1 is this lemma for the two normal subgroups $N$ and $H$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Step 5 multiplies two pairs coordinate by coordinate before applying $\mu$.
 - atom: grp.products.direct-factor
   capability: state
   reason: Step 6 checks the three conditions of the definition.
@@ -109,9 +112,15 @@ hypotheses:
     the first condition of the definition of an internal direct product.
 - hypothesis: $H$ is a subgroup of $G$
   used_in:
+  - s1
   - s2
   - s3
-  note: s2 needs $h h' h^{-1} \in H$, and s3 needs $h h' \in H$.
+  - s4
+  - s5
+  - s6
+  note: s1 through the lemma, which is about two subgroups; s2 needs $h h' h^{-1} \in H$, and s3 needs $h
+    h' \in H$; s4 and s6 need $e \in H$ to read $\rho(n)$ from $n = n \cdot e$; s5 needs $H$ to be a group,
+    so that $N \times H$ is one.
 - hypothesis: $NH = G$
   used_in:
   - s2
@@ -136,3 +145,7 @@ techniques:
   citation: Step 6 recognises the internal direct product from a normal subgroup and a normal complement.
   span:
   - s6
+lean:
+  path: lean/Arche/Lessons/Products/NormalComplementCriteria.lean
+  declaration: Arche.Lessons.Products.NormalComplementCriteria.certificate
+  scope: "The six steps in the order of the prose, for any group. Unique factorisation and the lemma on two normal subgroups are taken from Mathlib, where the prose cites them. The remarks are not covered."

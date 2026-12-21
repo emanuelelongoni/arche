@@ -26,7 +26,7 @@ body: |-
 
   the last equality because $(n, e)(m, h) = (n \varphi_e(m), h) = (nm, h)$.
 
-  *Step 3.* $K$ is a complement of $\widehat{N}$. An element of $K \cap \widehat{N}$ is $s(h)$ with second coordinate $e$, so $h = e$ and the element is $s(e) = (e, e)$. And every $(n, h)$ is $(n\, t(h), e)\, s(h)$, since $(n\, t(h), e)(t(h)^{-1}, h) = (n, h)$. So $\widehat{N} K = G$.
+  *Step 3.* $K$ is a complement of $\widehat{N}$. An element of $K \cap \widehat{N}$ is $s(h)$ with second coordinate $e$, so $h = e$ and the element is $s(e) = (e, e)$, since $t(e) = e$. And every $(n, h)$ is $(n\, t(h), e)\, s(h)$, since $(n\, t(h), e)(t(h)^{-1}, h) = (n, h)$. So $\widehat{N} K = G$.
 
   *Step 4.* $K$ is normal. Every element of $G$ is $ak$ with $a \in \widehat{N}$ and $k \in K$. Conjugation by $k$ maps $K$ to itself, and conjugation by $a$ fixes every element of $K$, as $a$ commutes with it. So $gKg^{-1} = K$ for all $g$.
 
@@ -104,6 +104,8 @@ steps:
 - id: s3
   title: It is a complement
   output: $K \cap \widehat{N}$ is trivial and $\widehat{N} K = G$.
+  after:
+  - s1
 - id: s4
   title: It is normal
   output: $K$ is normal in $G$.
@@ -133,8 +135,10 @@ hypotheses:
 - hypothesis: '$t : H \to N$ is a homomorphism'
   used_in:
   - s1
-  note: Only the fourth equality of s1 uses it. s2 and s3 hold for any map $t$ with $\varphi_h = c_{t(h)}$;
-    s4 and s5 use it through s1, since they need $K$ to be a subgroup.
+  - s3
+  note: The fourth equality of s1 uses it, and s3 uses $t(e) = e$ to see that $K$ meets $\widehat{N}$ only
+    in the identity. s2, and the equality $\widehat{N} K = G$ of s3, hold for any map $t$ with $\varphi_h
+    = c_{t(h)}$. s4 and s5 use it through s1 and s3, since they need $K$ to be a subgroup and a complement.
 - hypothesis: $\varphi_h = c_{t(h)}$ for every $h \in H$
   used_in:
   - s1

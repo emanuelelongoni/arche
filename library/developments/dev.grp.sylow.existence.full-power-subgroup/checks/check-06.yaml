@@ -19,6 +19,9 @@ explanation: |-
 
   The divisibility of $|H|$ by $p^n$ and the divisibility of $p^n$ by $|H|$ do not depend on each other, and a proof could state the bound for every member of $\Omega$ before choosing $S$. These sentences cannot be read in that order, because the bound is stated for the $H$ and $S$ of the sentence that chooses them.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified, for any finite group of order p^n · m with p prime and p not dividing m: the five sentences in the keyed order form a valid chain, each proved from the ones before it, ending in a subgroup of order p^n. The second sentence is the congruence Nat.choose (p^n · m) (p^n) ≡ m (mod p). Not to be certified, and not a formal statement: that no other order of the sentences is a proof; that rests on the wording, as the explanation says."
+  path: lean/Arche/Developments/SylowExistenceFullPowerSubgroup/Check06.lean
+  declaration: Arche.Developments.SylowExistenceFullPowerSubgroup.Check06.certificate
+  scope: "States the conclusion, a subgroup of order p^n, for every group and prime in the question; its proof goes through the five mathematical steps, iterating the one-digit congruence and counting free translation orbits for the upper divisibility. Does not decide uniqueness of the sentence order or dependencies imposed by the wording."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

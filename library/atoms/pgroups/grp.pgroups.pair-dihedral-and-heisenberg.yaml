@@ -59,6 +59,12 @@ requires:
 - atom: grp.zoo.heisenberg-p
   capability: read
   reason: The second case is the Heisenberg group over the field of three elements.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The last part takes the size of a class to be the index of a centraliser.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: That index divides the order of the group, so it is a power of the prime.
 relations:
 - relation: illuminates
   target: grp.pgroups.centre-nontrivial

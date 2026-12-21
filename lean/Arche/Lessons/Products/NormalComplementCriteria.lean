@@ -10,14 +10,23 @@ def μ (p : N × H) : G := p.1.val * p.2.val
 def preserves {A B : Type*} [Mul A] [Mul B] (f : A → B) :=
   ∀ x y, f (x*y) = f x * f y
 
-theorem certificate (hn : N.Normal) (comp : N.IsComplement' H) :
+-- The two conditions on a complement: NH = G and N ∩ H = {e}.
+def compl := (∀ g : G, ∃ n ∈ N, ∃ h ∈ H, n * h = g) ∧ N ⊓ H = ⊥
+
+theorem certificate (hn : N.Normal) (c : compl N H) :
     ∃ ρ : G → N, (∀ n : N, ∀ h : H, ρ (n.val*h.val) = n) ∧
     let B := ∀ h : H, ∀ n : N, h.val*n.val = n.val*h.val
     (H.Normal ↔ B) ∧ (B ↔ preserves ρ) ∧ (B ↔ preserves (μ N H)) ∧
-    (B → N.Normal ∧ H.Normal ∧ N.IsComplement' H ∧
+    (B → N.Normal ∧ H.Normal ∧ compl N H ∧
       (∃ e : N × H ≃* G, ⇑e = μ N H) ∧
       ∃ r : G →* N, ⇑r = ρ ∧ (∀ n : N, r n.val = n) ∧ r.ker = H) := by
   classical
+  -- Unique factorisation, which the proof quotes
+  have comp : N.IsComplement' H :=
+    Subgroup.isComplement'_of_disjoint_and_mul_eq_univ (disjoint_iff.mpr c.2)
+      (Set.eq_univ_iff_forall.mpr fun g => by
+        obtain ⟨n, hn, h, hh, e⟩ := c.1 g
+        exact ⟨n, hn, h, hh, e⟩)
   have bij : Function.Bijective (μ N H) := comp
   let e := Equiv.ofBijective (μ N H) bij
   let ρ := fun g => (e.symm g).1
@@ -67,7 +76,7 @@ theorem certificate (hn : N.Normal) (comp : N.IsComplement' H) :
   refine ⟨ρ,coord,⟨s1,s2⟩,⟨s3,s4⟩,s5,?_⟩
   intro b
   let r : G →* N := { toFun := ρ, map_one' := fixN 1, map_mul' := s3 b }
-  refine ⟨hn,s2 b,comp,⟨{ toEquiv := e, map_mul' := s5.mp b },rfl⟩,r,rfl,fixN,?_⟩
+  refine ⟨hn,s2 b,c,⟨{ toEquiv := e, map_mul' := s5.mp b },rfl⟩,r,rfl,fixN,?_⟩
   ext g
   change ρ g = 1 ↔ g ∈ H
   constructor

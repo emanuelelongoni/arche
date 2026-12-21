@@ -8,7 +8,7 @@ gist: Coprime orders, or a normal factor of order two, leave no room for a twist
 body: |-
   *Coprime orders*
 
-  If $H$ and $\operatorname{Aut}(N)$ are finite of coprime orders, the only homomorphism $H \to \operatorname{Aut}(N)$ is the trivial one: the order of its image divides $|H|$ by the first isomorphism theorem and divides $|\operatorname{Aut}(N)|$ by Lagrange's theorem, so it is $1$. Then every $N \rtimes H$ is $N \times H$ ([[grp.products.semidirect-direct-iff-trivial-action]]). So $C_5 \rtimes C_3$, $C_3 \rtimes C_5$ and $C_7 \rtimes C_5$ are all direct, because $\operatorname{Aut}(C_5)$, $\operatorname{Aut}(C_3)$, $\operatorname{Aut}(C_7)$ have orders $4, 2, 6$.
+  If $H$ and $\operatorname{Aut}(N)$ are finite of coprime orders, the only homomorphism $H \to \operatorname{Aut}(N)$ is the trivial one: the order of its image divides $|H|$ by the first isomorphism theorem and divides $|\operatorname{Aut}(N)|$ by Lagrange's theorem, so it is $1$. Then every $N \rtimes H$ is $N \times H$ ([[grp.products.semidirect-direct-iff-trivial-action]]). So $C_5 \rtimes C_3$, $C_3 \rtimes C_5$ and $C_7 \rtimes C_5$ are all direct, because $\operatorname{Aut}(C_5)$, $\operatorname{Aut}(C_3)$, $\operatorname{Aut}(C_7)$ have orders $4, 2, 6$ ([[grp.homs.aut-of-cyclic]]).
 
   *A normal factor of order two*
 
@@ -22,6 +22,7 @@ source:
   first: 512
   last: 514
 references:
+- grp.homs.aut-of-cyclic
 - grp.permutations.a5-simple
 - grp.products.semidirect-direct-iff-trivial-action
 parts:
@@ -37,6 +38,9 @@ requires:
 - atom: grp.products.semidirect-direct-iff-trivial-action
   capability: apply
   reason: A trivial action makes the semidirect product the direct product.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives the orders of the automorphism groups of $C_3$, $C_5$ and $C_7$.
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: The image of a homomorphism from $H$ has order dividing $|H|$.

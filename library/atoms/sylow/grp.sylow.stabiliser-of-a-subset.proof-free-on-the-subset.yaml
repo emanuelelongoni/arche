@@ -51,8 +51,9 @@ hypotheses:
   used_in:
   - s1
   - s2
+  - s3
   - s4
-  note: s1 checks the two axioms of an action; s2 uses that $hS = S$ for $h \in H$; s4 computes the orbit of $S$ under this action.
+  note: s1 checks the two axioms of an action; s2 uses that $hS = S$ for $h \in H$; s3 that an $l$ with $lS = S$ lies in $H$; s4 computes the orbit of $S$ under this action.
 - hypothesis: $S$ is finite
   used_in:
   - s2
@@ -108,3 +109,7 @@ requires:
   capability: apply
   reason: Right cosets of the stabiliser partition the subset into blocks of the same size, and rewriting
     one as a left coset identifies its orbit.
+lean:
+  path: lean/Arche/Lessons/Sylow/WielandtCounting.lean
+  declaration: Arche.Lessons.Sylow.WielandtCounting.subsetLemma
+  scope: "Uses the translation stabilizer and its disjoint right cosets to prove divisibility, the equality criterion in both directions and uniqueness of the subgroup. For every chosen member in the equality case, identifies the conjugate subgroup, the left coset, the full orbit and its unique member containing the identity."

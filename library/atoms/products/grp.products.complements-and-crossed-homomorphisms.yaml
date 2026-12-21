@@ -3,7 +3,7 @@ kind: statement
 cluster: products
 status: draft
 title: All complements from one
-gist: Once one complement is fixed, every other is obtained from it by a crossed homomorphism into the normal subgroup, and conjugating by that subgroup changes the crossed homomorphism by a principal one.
+gist: Once one complement is fixed, every other is obtained from it by a crossed homomorphism into the normal subgroup; conjugating by that subgroup changes the crossed homomorphism by an explicit formula, and by a principal one when the subgroup is abelian.
 body: |-
   *Which sets are subgroups*
 
@@ -46,7 +46,7 @@ parts:
   reason: It says which crossed homomorphisms give the conjugates of a complement, and for $H$ itself they are the principal ones.
 - id: abelian
   title: Classes when the normal subgroup is abelian
-  reason: Only for abelian $N$ do the crossed homomorphisms form a group, so that classes of complements become cosets of $B^1$.
+  reason: With $N$ abelian the pointwise product of two crossed homomorphisms is crossed, which can fail otherwise, so they form a group and classes of complements become cosets of $B^1$.
 - id: external
   title: In an external semidirect product
   reason: It restates the bijection for a group given as pairs, where the complement $H_d$ is the graph of $d$.
@@ -72,10 +72,11 @@ requires:
   capability: read
   reason: The last part carries the statement to an external semidirect product through the isomorphism given there.
 relations:
-- relation: equivalent-to
+- relation: generalises
   target: grp.extensions.complements-and-h1
-  reason: It is the same statement; the extensions cluster calls the crossed homomorphisms derivations
-    and the quotient Z^1/B^1 the first cohomology group.
+  reason: For abelian N the two say the same about complements and their classes; the extensions cluster calls the
+    crossed homomorphisms derivations and the quotient Z^1/B^1 the first cohomology group. That statement assumes
+    an abelian kernel throughout, while here only the part on classes does.
 - relation: same-idea-as
   target: grp.extensions.factor-set
   reason: Both measure how far a chosen section is from being a homomorphism; crossed homomorphisms record

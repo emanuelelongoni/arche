@@ -27,6 +27,9 @@ explanation: |-
 
   *Size $3$.* Here $p = 3$, $n = 1$, $m = 4$ and $k = 1 = n$. The subsets whose stabiliser has order $3$ are the $4$ cosets of the subgroup of order $3$, one orbit with $4 = m$ members. The other $216$ subsets form $216/12 = 18$ orbits. So $220 = 4 + 18 \cdot 12$, and the remainder on division by $3$ is that of $4$, which is $1$.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified, by decision in ZMod 12 under addition acting by translation: on the 66 two-element subsets there are exactly 1 orbit of 6 members and 5 orbits of 12 members and no others; on the 220 three-element subsets there are exactly 1 orbit of 4 members and 18 orbits of 12 members and no others; 66 % 4 = 2 and 220 % 3 = 1."
+  path: lean/Arche/Developments/SylowExistenceFullPowerSubgroup/Check09.lean
+  declaration: Arche.Developments.SylowExistenceFullPowerSubgroup.Check09.certificate
+  scope: "Counts distinct orbits on all pairs and triples in ZMod 12 and proves both remainders. Proves that enumeration through translates containing zero is exhaustive. The general cyclic-group argument is separate."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

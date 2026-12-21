@@ -18,10 +18,13 @@ choice:
 explanation: |-
   Take $p = 3$, so that $|G| = 3^1 \cdot 8$. Since $3$ does not divide $10$, assertion (a) gives a point whose orbit has a size that $3$ does not divide, and assertion (b) says that the stabiliser of that point has order divisible by $3$. So the first two statements must hold.
 
-  For $p = 2$ the statement says nothing, because $2$ divides $10$; and the third statement can fail. Let the integers modulo $24$, under addition, act on the disjoint union of one copy of the integers modulo $2$ and two copies of the integers modulo $4$, by $a \cdot x = x + a$ in each copy. That is $2 + 4 + 4 = 10$ points. A point of the first copy is fixed by the even residues, of which there are $12$; a point of the other copies is fixed by the multiples of $4$, of which there are $6$. Neither $12$ nor $6$ is divisible by $8$. In the same action the element $1$ moves every point, so the fifth statement fails too.
+  For $p = 2$ assertions (a) and (b) say nothing, because $2$ divides $10$. The graded form does apply, with $k = 1$, because $4$ does not divide $10$; but it promises only a stabiliser of order divisible by $2^{3-1} = 4$, and the third statement can fail. Let the integers modulo $24$, under addition, act on the disjoint union of one copy of the integers modulo $2$ and two copies of the integers modulo $4$, by $a \cdot x = x + a$ in each copy. That is $2 + 4 + 4 = 10$ points. A point of the first copy is fixed by the even residues, of which there are $12$; a point of the other copies is fixed by the multiples of $4$, of which there are $6$. Neither $12$ nor $6$ is divisible by $8$. In the same action the element $1$ moves every point, so the fifth statement fails too.
 
   For the fourth, let the integers modulo $24$ act in the same way on the disjoint union of the integers modulo $6$ and the integers modulo $4$, again $10$ points. A point of the first part is fixed by the multiples of $6$, of which there are $4$, and $3$ does not divide $4$. The statement promises one point with a large stabiliser, not all.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified: for every action of a group of order 24 on a finite type with 10 elements, some orbit has cardinality not divisible by 3 and some stabiliser has order divisible by 3. For ZMod 24 acting by translation on ZMod 2 ⊕ ZMod 4 ⊕ ZMod 4 (a disjoint sum, 10 points): the stabilisers have orders 12, 6, 6, none divisible by 8, and no point is fixed by every element. For ZMod 24 acting by translation on the disjoint sum ZMod 6 ⊕ ZMod 4: a point of the first summand has a stabiliser of order 4, which 3 does not divide."
+  path: lean/Arche/Developments/SylowExistenceFullPowerSubgroup/Check02.lean
+  declaration: Arche.Developments.SylowExistenceFullPowerSubgroup.Check02.certificate
+  scope: "For every action of a group of order 24 on ten points, proves the first two options together. Refutes the other three by one action of C₄ × C₆ on the disjoint sum C₄ ⊕ C₆, checking the action laws, cardinalities and stabilizers. The explanation uses different actions."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

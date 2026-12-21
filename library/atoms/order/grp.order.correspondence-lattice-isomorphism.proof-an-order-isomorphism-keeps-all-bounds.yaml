@@ -50,9 +50,9 @@ requires:
 - atom: grp.order.isomorphism-invariants
   capability: apply
   reason: The quotient correspondence preserves arbitrary meets and joins because it is an order isomorphism.
-- atom: grp.cosets.coset
+- atom: grp.cosets.coset-equality
   capability: apply
-  reason: Equality of the two cosets is tested by whether the difference lies in the relevant subgroup.
+  reason: In Step 3, gH = g'H is tested by whether g⁻¹g' lies in H, and the same test is used for the cosets of H/N.
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: The correspondence transports conjugation in both directions, so it matches normality.
@@ -90,8 +90,9 @@ hypotheses:
 - hypothesis: The subgroups considered contain N
   used_in:
   - s1
+  - s2
   - s3
-  note: In s1 it keeps intersections and joins inside the interval; in s3 it gives π⁻¹(π(H)) = H.
+  note: In s1 it keeps intersections and joins inside the interval; s2 takes the bijection from grp.homs.correspondence, which is stated for subgroups containing N; in s3 it gives π⁻¹(π(H)) = H.
 - hypothesis: The family is not empty, for the formulas by intersection and generated subgroup
   used_in:
   - s1

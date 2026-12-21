@@ -4,7 +4,7 @@ cluster: products
 status: draft
 title: An action by conjugation through a homomorphism gives the direct product
 gist: When the acting group acts as conjugation by the values of a homomorphism into the normal factor,
-  a second complement commutes with that factor and the semidirect product is isomorphic to the direct
+  some complement of that factor commutes with it and the semidirect product is isomorphic to the direct
   one.
 body: |-
   Let $N$ and $H$ be groups. For $m \in N$ write $c_m$ for conjugation by $m$, the inner automorphism $n \mapsto m\,n\,m^{-1}$ of $N$. Let $t : H \to N$ be a **homomorphism**, and let $H$ act on $N$ by $\varphi_h = c_{t(h)}$, that is $\varphi_h(n) = t(h)\, n\, t(h)^{-1}$. (This $\varphi$ is a homomorphism $H \to \operatorname{Aut}(N)$, being the composite of $t$ with $m \mapsto c_m$.) Write $\widehat{N} = \lbrace (n, e) : n \in N \rbrace$ and $\widehat{H} = \lbrace (e, h) : h \in H \rbrace$ for the copies of $N$ and $H$ in $N \rtimes_\varphi H$ ([[grp.products.semidirect-structure]]).
@@ -50,7 +50,7 @@ requires:
   reason: The target of $\theta$ has the coordinatewise multiplication.
 - atom: grp.products.complement
   capability: state
-  reason: Statement 1 exhibits a complement of $\widehat{N}$ other than $\widehat{H}$.
+  reason: Statement 1 exhibits a complement of $\widehat{N}$, which is different from $\widehat{H}$ unless $t$ is trivial.
 - atom: grp.homs.inner-automorphisms
   capability: read
   reason: The action is by inner automorphisms, and statement 3 uses that they form a copy of $N$ when

@@ -11,13 +11,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every two-sided ideal of $M_n(D)$ is zero or the whole ring. By [[x.ring.ideals.matrix-lattice.solution]] the ideal is $M_n(I)$ for some two-sided ideal $I$ of $D$. If $I$ has no nonzero element then all matrix entries vanish. Otherwise choose $a\ne0$ in $I$. We have $a^{-1}a=1\in I$, hence $d=d1\in I$ for every $d$. Now every matrix is allowed.
+  *Step 1.* Every two-sided ideal of $M_n(D)$ is zero or the whole ring. By [[ring.ideals.matrix-lattice]] the ideal is $M_n(I)$ for some two-sided ideal $I$ of $D$. If $I$ has no nonzero element then all matrix entries vanish. Otherwise choose $a\ne0$ in $I$. We have $a^{-1}a=1\in I$, hence $d=d1\in I$ for every $d$. Now every matrix is allowed. The two ideals differ because $n\ge1$ gives a first diagonal position and $1_D\ne0_D$ makes the matrix with $1_D$ there and zeros elsewhere nonzero.
 
   *Step 2.* For $n>1$ the matrix ring cannot be a field. Write $E_{ij}$ for the matrix with a single $1$ at $(i,j)$. Two distinct indices give
   $$E_{12}E_{21}=E_{11},\qquad E_{21}E_{12}=E_{22}.$$
   Their first diagonal entries are respectively $1$ and $0$. These differ by nontriviality of $D$, contradicting the commutativity required of a field. $\blacksquare$
 requires:
-- atom: x.ring.ideals.matrix-lattice.solution
+- atom: ring.ideals.matrix-lattice
   capability: apply
   reason: Transfer the two-sided ideal question to the division ring.
 - atom: ring.witt.division-literal
@@ -47,8 +47,9 @@ hypotheses:
 - hypothesis: Every nonzero element of D has a two-sided inverse.
   used_in:
   - s1
-- hypothesis: One differs from zero in D.
+- hypothesis: $1_D\ne0_D$.
   used_in:
+  - s1
   - s2
 - hypothesis: There is at least one matrix position.
   used_in:
@@ -60,3 +61,4 @@ lean:
   path: lean/Arche/Lessons/Rings/MatrixIdeals.lean
   declaration: Arche.MatrixIdeals.simpleCase
   scope: Combines the bottom or top classification with noncommuting matrix units for any two distinct indices.
+    A single diagonal entry distinguishes the two ideals.

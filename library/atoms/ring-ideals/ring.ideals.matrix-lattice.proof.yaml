@@ -1,0 +1,87 @@
+id: ring.ideals.matrix-lattice.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: Move one entry to any position
+gist: A matrix ideal is determined by the entries that can occur at a single fixed position.
+body: |-
+  *The idea*
+
+  The map is a bijection preserving and reflecting inclusion. For a matrix ideal $K$ recover the coefficient ideal as $I=\{a:E_{11}(a)\in K\}$, where $E_{ij}(a)$ has $a$ at position $(i,j)$ and zero elsewhere. The reason one position suffices is that matrix units can move any entry there and move it back.
+
+  *The argument*
+
+  *Step 1.* $M_n(I)$ is a two-sided ideal. The zero matrix belongs and differences stay inside because both tests operate entry by entry. The point to check is that matrix multiplication, which mixes entries, still leaves an ideal factor in each term. For $A\in M_n(I)$ and arbitrary $B$ the two products have entries
+  $$(BA)_{ij}=\sum_k B_{ik}A_{kj},\qquad (AB)_{ij}=\sum_k A_{ik}B_{kj}.$$
+  Every summand is in $I$ by left or right absorption respectively. Closure under finite sums finishes both tests.
+
+  *Step 2.* If $A\in K$, then $E_{kl}(A_{ij})\in K$ for any indices. Write $E_{uv}=E_{uv}(1)$. Left multiplication by $E_{ki}$ copies row $i$ into row $k$ and zeros the other rows. Right multiplication by $E_{jl}$ then keeps only column $j$, moving it to column $l$. Thus
+  $$E_{ki}AE_{jl}=E_{kl}(A_{ij}).$$
+  Both multiplications preserve $K$.
+
+  *Step 3.* $I=\{a:E_{11}(a)\in K\}$ is a two-sided ideal of $R$. There is a first position because $n\ge1$. The corner matrix of zero is zero and $E_{11}(a-b)=E_{11}(a)-E_{11}(b)$. For multiplication use
+  $$E_{11}(r)E_{11}(a)=E_{11}(ra),\qquad E_{11}(a)E_{11}(r)=E_{11}(ar).$$
+  These are exactly the two absorption tests.
+
+  *Step 4.* $K=M_n(I)$. Sending each entry of a member of $K$ to the first corner shows that all entries belong to $I$. Conversely if $A_{ij}\in I$ for every position, move the corresponding corner matrices back to obtain all $E_{ij}(A_{ij})\in K$. Addition now gives
+  $$A=\sum_i\sum_j E_{ij}(A_{ij})\in K.$$
+  Thus every matrix ideal is attained.
+
+  *Step 5.* $M_n(I)\subseteq M_n(J)$ if and only if $I\subseteq J$. An inclusion of coefficient ideals passes immediately to all entries. In the opposite direction test $E_{11}(a)$ for each $a\in I$. Its first entry must lie in $J$. Applying this in both directions also proves injectivity. $\blacksquare$
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Use both orders of multiplication to isolate an entry and prove the corner tests.
+source:
+  path: library/evidence/matrix-ideals.md
+  original: true
+references: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Verify the matrix ideal
+  output: $M_n(I)$ is a two-sided ideal.
+- id: s2
+  title: Isolate an entry
+  output: If $A\in K$, then $E_{kl}(A_{ij})\in K$ for any indices.
+- id: s3
+  title: Read the corner
+  output: $I=\{a:E_{11}(a)\in K\}$ is a two-sided ideal of $R$.
+- id: s4
+  title: Reassemble the matrix
+  output: $K=M_n(I)$.
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  title: Reflect inclusion
+  output: $M_n(I)\subseteq M_n(J)$ if and only if $I\subseteq J$.
+hypotheses:
+- hypothesis: R has an identity.
+  used_in:
+  - s2
+- hypothesis: The size is positive.
+  used_in:
+  - s3
+  - s4
+  - s5
+- hypothesis: I and J are two-sided coefficient ideals when comparing images.
+  used_in:
+  - s1
+  - s5
+- hypothesis: K is a two-sided matrix ideal.
+  used_in:
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Rings/MatrixIdeals.lean
+  declaration: Arche.MatrixIdeals.classify
+  scope: A chosen index ensures positive size. extract multiplies by matrix units, corner builds the inverse ideal
+    and restore sums the individual entries. A corner test reflects inclusion.
+proves: ring.ideals.matrix-lattice

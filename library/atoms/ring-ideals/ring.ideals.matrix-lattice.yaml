@@ -1,0 +1,17 @@
+id: ring.ideals.matrix-lattice
+kind: statement
+cluster: ring-ideals
+status: draft
+title: The ideal lattice of a matrix ring
+gist: Every matrix ideal is determined by the entries allowed at a single position.
+body: Let $R$ be a unital ring and $n\ge1$. For a two-sided ideal $I$ let $M_n(I)$ consist of matrices all of whose
+  entries lie in $I$. Then $I\mapsto M_n(I)$ is an order isomorphism from the two-sided ideals of $R$ onto those
+  of $M_n(R)$, ordered by inclusion.
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Order the coefficient ideals and the matrix ideals by inclusion.
+source:
+  path: library/evidence/matrix-ideals.md
+  original: true
+references: []

@@ -151,8 +151,17 @@ theorem noncomm {D : Type*} [DivisionRing D] (i j : ι) (h : i ≠ j) :
 
 theorem simpleCase {D : Type*} [DivisionRing D] (i : ι) :
     (∀ K : TwoSidedIdeal (Matrix ι ι D), K = ⊥ ∨ K = ⊤) ∧
+    (⊥ : TwoSidedIdeal (Matrix ι ι D)) ≠ ⊤ ∧
     (∀ j, i ≠ j → ∃ A B : Matrix ι ι D, A*B ≠ B*A) :=
-  ⟨simple i,fun j h => noncomm i j h⟩
+  (by
+    refine ⟨simple i, ?_, fun j h => noncomm i j h⟩
+    intro e
+    have h : single i i (1 : D) ∈ (⊥ : TwoSidedIdeal (Matrix ι ι D)) := by
+      rw [e]
+      exact trivial
+    rw [TwoSidedIdeal.mem_bot] at h
+    have := congrArg (fun A : Matrix ι ι D => A i i) h
+    simp at this)
 
 theorem productCase (T : Set (R × S)) :
     ((∃ K : TwoSidedIdeal (R × S), (K : Set (R × S)) = T) ↔

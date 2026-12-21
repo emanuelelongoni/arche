@@ -2,37 +2,20 @@ id: x.ring.ideals.matrix-quotient.solution
 kind: solution
 cluster: ring-ideals
 status: draft
-title: Lift representatives one entry at a time
-gist: Entrywise reduction induces a ring isomorphism from the quotient by the matrices over the ideal.
+title: Applying the entrywise quotient isomorphism
+gist: Matrices over a quotient ring form the quotient of the matrix ring by the matrices over the ideal.
 body: |-
   *Answer*
 
-  Send $A+M_n(I)$ to the matrix $(A_{ij}+I)_{ij}$. A change of representative changes each entry by a member of $I$, which is precisely what entrywise reduction forgets. This observation will also give injectivity.
+  The isomorphism takes $A+M_n(I)$ to $(A_{ij}+I)_{ij}$. Each entry forgets exactly the differences in $I$.
 
   *The argument*
 
-  *Step 1.* The formula gives a well-defined map $\Phi$. For a two-sided ideal $J$ the cosets modulo $J$ have equal representatives up to differences in $J$. The same test works at both levels.
-  $$A+M_n(I)=B+M_n(I)\ \Longleftrightarrow\ A-B\in M_n(I)
-  \ \Longleftrightarrow\ A_{ij}-B_{ij}\in I\ \text{for all }i,j.$$
-  The last condition says that all entries of the images agree. The ideal in the source is $M_n(I)$ throughout.
-
-  *Step 2.* $\Phi$ preserves addition, multiplication and $1$. Addition is entrywise on both sides. For a product one must also account for the sum over the intermediate index. In the quotient ring $R/I$ we get
-  $$(AB)_{ij}+I=\sum_k (A_{ik}+I)(B_{kj}+I).$$
-  This is exactly entry $(i,j)$ of the product of the images. The identity matrix maps to the identity because diagonal ones reduce to $1+I$ and off-diagonal zeros to $0+I$.
-
-  *Step 3.* $\Phi$ is onto. Given a matrix of classes in $R/I$, choose a representative $a_{ij}$ for each entry. Form $A=(a_{ij})$. Then $A+M_n(I)$ maps to the given matrix. The choices need not be compatible across positions.
-
-  *Step 4.* $\Phi$ is injective and hence an isomorphism. If the image is zero, every entry is in $I$, so $A\in M_n(I)$ and the original class is zero. More generally, equality of two images lets us read the equivalences in the first step backwards. The resulting bijective ring map is the desired isomorphism. $\blacksquare$
+  *Step 1.* Entrywise reduction gives the required isomorphism. Because $I$ is two-sided, [[ring.ideals.matrix-quotient]] applies. Its reduction map uses precisely the prescribed modulus $M_n(I)$, so it supplies a well-defined unital bijection preserving both operations. $\blacksquare$
 requires:
-- atom: x.ring.ideals.matrix-lattice.solution
+- atom: ring.ideals.matrix-quotient
   capability: apply
-  reason: Use the ideal of all matrices with entries in I as the source modulus.
-- atom: ring.forced.map
-  capability: apply
-  reason: Check both ring operations and the identity for the resulting bijection.
-- atom: tech.check-well-definedness
-  capability: apply
-  reason: Compare two representatives modulo the matrix ideal by checking every difference in the coefficient ideal.
+  reason: Apply the theorem on reducing a matrix entry by entry to the given rings.
 source:
   path: library/evidence/matrix-ideals.md
   original: true
@@ -45,46 +28,17 @@ parts:
   title: The argument
 steps:
 - id: s1
-  title: Check the representatives
-  output: The formula gives a well-defined map $\Phi$.
-- id: s2
-  title: Compare products
-  output: $\Phi$ preserves addition, multiplication and $1$.
-  after:
-  - s1
-- id: s3
-  title: Choose lifts
-  output: $\Phi$ is onto.
-  after:
-  - s1
-- id: s4
-  title: Recover the class
-  output: $\Phi$ is injective and hence an isomorphism.
-  after:
-  - s1
-  - s2
-  - s3
+  title: Apply the theorem
+  output: Entrywise reduction gives the required isomorphism.
 hypotheses:
 - hypothesis: I is a two-sided ideal of a ring with identity.
   used_in:
   - s1
-  - s2
-  - s4
 - hypothesis: The index set is finite.
   used_in:
-  - s2
-  - s3
-- hypothesis: The size is positive.
-  used_in: []
-  note: Entrywise reduction also gives the unique map between the two singleton rings on an empty index set.
+  - s1
 lean:
   path: lean/Arche/Lessons/Rings/MatrixIdeals.lean
   declaration: Arche.MatrixIdeals.quotient
   scope: Provides an actual RingEquiv and its entry formula on every representative. RingHom.mapMatrix handles the
     operations, RingCon.lift handles descent and the entry test proves injectivity.
-techniques:
-- atom: tech.check-well-definedness
-  citation: Compare two representatives modulo the matrix ideal by checking every difference in the coefficient
-    ideal.
-  span:
-  - s1

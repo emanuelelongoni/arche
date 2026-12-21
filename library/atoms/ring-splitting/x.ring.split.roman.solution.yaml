@@ -5,15 +5,15 @@ status: draft
 body: |-
   *The answer*
 
-  Splitting 1 gives central orthogonal idempotent generators, and each is the identity of its own summand. Both are nonzero exactly when both summands are. The integer example rules out the unrestricted demand. The converse gives an additive direct sum of left ideals. The stronger reading fails for the two matrix columns. It holds precisely for central e. Then e is the identity of Re and f the identity of Rf, and r ↦ (re, rf) is an isomorphism from R onto the product of these two rings. It sends 1 to (e, f), and its inverse adds the two entries. Conversely, separate multiplication forces the same centrality condition.
+  Products across the two ideals vanish because they belong to the intersection. Splitting $1$ therefore gives central orthogonal idempotent generators, and each is the identity of its own summand. Both are nonzero exactly when both summands are. The integer example rules out the unrestricted demand. The converse gives an additive direct sum of left ideals. The stronger reading fails for the two matrix columns. It holds precisely for central e. Then e is the identity of Re and f the identity of Rf, and r ↦ (re, rf) is an isomorphism from R onto the product of these two rings. It sends 1 to (e, f), and its inverse adds the two entries. Conversely, separate multiplication forces the same centrality condition.
 
   *The argument*
 
   *Step 1.* Splitting the identity gives the generators but cannot guarantee that both are nonzero. Choose $1=e+f$ with $e\in I$ and $f\in J$. Products of members from different ideals lie in both ideals, hence vanish in either order. Thus
   $$e=e(e+f)=e^2,\qquad f=f(e+f)=f^2.$$
-  For $r=x+y$ with $x\in I,y\in J$, multiplication on either side by $e$ gives $x$, since $xf=fx=0$ and $ye=ey=0$. Likewise $f$ gives $y$. This explains the centrality and generator conclusions of [[ring.split.outward]]. Since $e=1e\in Re$, we have $Re=\{0\}$ exactly when $e=0$, and likewise for $f$. In $\mathbb Z=\{0\}\oplus\mathbb Z$ the first generator must vanish, as in [[ring.split.nonzero.witness]]. At the other endpoint $f=0$ gives the reversed decomposition. In the zero ring both vanish, as in [[ring.split.endpoints]].
+  For $r=x+y$ with $x\in I,y\in J$, multiplication on either side by $e$ gives $x$, since $xf=fx=0$ and $ye=ey=0$. Likewise $f$ gives $y$. Thus $er=re$ for every $r$. Each $x\in I$ satisfies $x=xe\in Re$, and $re\in I$ because $e\in I$. Hence $I=Re$, and the same reasoning gives $J=Rf$ as in [[ring.split.outward]]. Since $e=1e\in Re$, we have $Re=\{0\}$ exactly when $e=0$, and likewise for $f$. In $\mathbb Z=\{0\}\oplus\mathbb Z$ the first generator must vanish, as in [[ring.split.nonzero.witness]]. At the other endpoint $f=0$ gives the reversed decomposition. In the zero ring both vanish, as in [[ring.split.endpoints]].
 
-  *Step 2.* The converse always gives an additive direct sum. Start afresh with complementary orthogonal idempotents. Every $r$ satisfies $r=re+rf$. To test the intersection in [[ring.split.additive]], multiply an element with both representations by $e$ on the right.
+  *Step 2.* The converse always gives an additive direct sum. For complementary orthogonal idempotents $e,f$, every $r$ satisfies $r=re+rf$. To test the intersection in [[ring.split.additive]], multiply an element with both representations by $e$ on the right.
   $$z=ae=bf\quad\Longrightarrow\quad z=ae^2=ze=bfe=0.$$
   Both sets are left ideals, since left multiplication changes only the coefficient.
 
@@ -25,7 +25,7 @@ body: |-
   $$(rg)s=r(gs)=(rs)g.$$
   This proves the missing absorption in [[ring.split.criterion]]. It also gives $(rg)(sg)=(rs)g$ by idempotence. Thus the additive coordinates preserve products. On $Rg$, multiplication by $g$ on either side is the identity. The map in [[ring.split.product]] sends the identity to $(e,f)$ and is inverted by addition, since each component is fixed by its own idempotent and killed by the other.
 
-  *Step 5.* Separate multiplication of coordinates forces centrality. For $x\in Re$ the second coordinate is zero. If coordinates multiply separately, $(xs)f=(xf)(sf)=0$ for every $s$, so $xs=(xs)e\in Re$. Exchanging the coordinates gives right absorption for $Rf$ too. The criterion just proved now yields centrality, as asserted in [[ring.split.test]]. $\blacksquare$
+  *Step 5.* Separate multiplication of coordinates forces centrality. For $x\in Re$ the second coordinate is zero. If coordinates multiply separately, $(xs)f=(xf)(sf)=0$ for every $s$, so $xs=(xs)e\in Re$. Exchanging the coordinates gives right absorption for $Rf$ too. Because both left ideals are now two-sided, $e$ is central by [[ring.split.test]]. $\blacksquare$
 source:
   path: library/sources/R.x2.25.json
   part: solution

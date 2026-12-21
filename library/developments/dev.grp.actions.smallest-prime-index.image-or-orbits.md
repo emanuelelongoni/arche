@@ -22,6 +22,7 @@ assumes:
   - {atom: grp.cosets.coset-equality, capability: apply}
   - {atom: grp.cosets.index, capability: read}
   - {atom: grp.cosets.double-coset, capability: read}
+  - {atom: grp.cosets.product-formula, capability: apply}
 ---
 
 A subgroup of index $2$ is normal. You have met this, and it is worth a second look, because the reason usually given for it cannot be repeated at any other index.
@@ -34,7 +35,7 @@ The reason is in the first conclusion. There is only one place for a second cose
 
 ::atom grp.actions.false-prime-index-is-normal
 
-So a prime index is not enough, and yet the prime $2$ is. The question of this development is what $2$ has that $3$ lacked in $S_3$. The answer will be that $2$ was the smallest prime dividing the order of the group and $3$ was not; and the way to that answer is a proof for index $2$ that does not count the complement.
+So a prime index is not enough, and yet the prime $2$ is. The question of this development is what $2$ has that $3$ lacked in $S_3$. For finite groups the answer will be that $2$, when it divides the order of a group, is the smallest prime that does, and that $3$ was not the smallest prime dividing the order of $S_3$; and the way to that answer is a proof for index $2$ that does not count the complement.
 
 ## 1. Index two, by an action
 
@@ -134,7 +135,7 @@ It has two proofs, as the theorem had. Here is the one by the core; its last par
 
 ::atom grp.actions.small-primes-missing-from-h.proof-squeeze-the-index-of-the-core
 
-When the hypothesis on the primes fails, the two divisibilities are still there, and they can be used as a method.
+The two divisibilities of that proof are there whether or not the hypothesis on the primes holds, and they can be used as a method.
 
 ::atom grp.actions.eg-normal-by-core-arithmetic
 

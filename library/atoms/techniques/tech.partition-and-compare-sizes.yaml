@@ -2,23 +2,34 @@ id: tech.partition-and-compare-sizes
 kind: technique
 cluster: techniques
 status: draft
-body: Split a finite set into disjoint pieces, show that the pieces all have the same size by giving bijections
-  between them, and conclude that the size of a piece divides the size of the set.
+body: |-
+  *When to use it*
+
+  A divisibility to be proved, and an equivalence relation (same coset, same image) whose classes look alike.
+
+  *The method*
+
+  For a finite set $X$, first check that the proposed nonempty pieces cover $X$ and that distinct pieces are disjoint. Each point then occurs exactly once in the sum of their sizes. Find a bijection from one fixed model to each piece. If there are $r$ pieces of size $m$, then $|X|=rm$ and $m$ divides $|X|$. With unequal sizes keep the sum.
+
+  *An application*
+
+  In [[grp.cosets.lagrange.proof-cosets-equal-size]] the left cosets partition the group, and translation transports the subgroup bijectively onto each piece. This uses one partition. In [[tech.count-two-ways]] one compares the totals of two counts.
 source:
   path: lessons/techniques/registry.yaml
 details:
   id: tech.partition-and-compare-sizes
   name: Partition and compare sizes
-  move: Split a finite set into disjoint pieces, show that the pieces all have the same size by giving
-    bijections between them, and conclude that the size of a piece divides the size of the set.
-  cue: A divisibility to be proved, and an equivalence relation (same coset, same image) whose classes
-    look alike.
+  move: Split a finite set into disjoint pieces, show that the pieces all have the same size by giving bijections
+    between them, and conclude that the size of a piece divides the size of the set.
+  cue: A divisibility to be proved, and an equivalence relation (same coset, same image) whose classes look
+    alike.
   instances:
-  - grp.cosets.lagrange
-  - grp.cosets.index-multiplicative
   - grp.cosets.coset
+  - grp.cosets.index-multiplicative
+  - grp.cosets.lagrange
   - grp.cosets.product-formula
   - grp.order.equivalence-and-partition
+  - grp.cosets.lagrange.proof-cosets-equal-size
   near:
   - tech.count-two-ways
   - tech.fibres-are-cosets
@@ -27,7 +38,9 @@ requires:
 - atom: grp.order.partition
   capability: read
   reason: Defines the disjoint pieces whose sizes must all agree.
-references: []
+references:
+- grp.cosets.lagrange.proof-cosets-equal-size
+- tech.count-two-ways
 relations:
 - relation: catalogue-instance
   target: grp.cosets.coset
@@ -53,3 +66,19 @@ relations:
 - relation: confusable-with
   target: tech.orbit-sizes-divide-the-order
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: catalogue-instance
+  target: grp.cosets.lagrange.proof-cosets-equal-size
+  reason: The equal pieces are the cosets.
+title: Partition and compare sizes
+gist: A partition into equal pieces turns a finite sum into a product.
+grain: strategy
+parts:
+- id: cue
+  title: When to use it
+  reason: The form of the question suggests the move.
+- id: method
+  title: The method
+  reason: The hypotheses explain when the move is valid.
+- id: use
+  title: An application
+  reason: An instance shows which conclusion the method supplies.

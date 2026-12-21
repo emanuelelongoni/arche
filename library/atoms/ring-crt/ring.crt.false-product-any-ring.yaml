@@ -8,6 +8,8 @@ body: |-
   is an isomorphism.
 
   Here $IJ$ is the two-sided ideal of all finite sums of products $xy$ with $x \in I$ and $y \in J$. It is contained in $I$ and in $J$, so the rule is well defined.
+
+  In the upper triangular matrix example of [[ring.crt.false-product-any-ring.witness]], $IJ$ is zero but the matrix with a single $1$ in the upper right belongs to both ideals. Its nonzero class maps to the zero pair.
 source:
   path: library/sources/R.p077-080.remainders.json
   part: false-product
@@ -23,3 +25,10 @@ requires:
 - atom: cat.quotients.bijection
   capability: read
   reason: An isomorphism is injective, which is what fails.
+title: A product that misses the kernel
+gist: For two comaximal ideals in a noncommutative ring the product can be too small to give an injective remainder
+  map.
+relations:
+- relation: illuminates
+  target: ring.crt.false-product-any-ring.witness
+  reason: The upper triangular example identifies a nonzero class lost under both reductions.

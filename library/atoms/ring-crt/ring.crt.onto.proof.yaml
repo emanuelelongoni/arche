@@ -1,0 +1,80 @@
+id: ring.crt.onto.proof
+kind: proof
+cluster: ring-crt
+status: draft
+title: Lift a tuple supported at one position
+gist: A lift of the identity in one coordinate and zero elsewhere recovers a splitting of the identity between
+  the two ideals.
+body: |-
+  *The idea*
+
+  To prescribe the $k$th coordinate independently we need a multiplier that is $1$ there and $0$ at the other positions. It must lie in $J_k$, and the amount by which it falls short of $1$ must lie in $I_k$. Those are exactly the two pieces in a splitting of $1$ between $I_k$ and $J_k$.
+
+  *The argument*
+
+  *Step 1.* If $\Phi$ is onto, then $I_k+J_k=R$ for every $k$. Fix $k$. Take a preimage $e_k$ of the tuple with $1+I_k$ at position $k$ and the zero class elsewhere. The class test in [[ring.forced.classeslaw]] gives
+  $$1-e_k\in I_k,\qquad e_k\in I_j\quad(j\ne k).$$
+  Thus $1=(1-e_k)+e_k$ belongs to $I_k+J_k$. An ideal containing $1$ contains every $r=r1$, so this sum is the whole ring.
+
+  *Step 2.* Conversely, if every $I_k+J_k=R$, suitable $e_k$ exist. Membership of $1$ in the sum gives $1=b_k+e_k$ with $b_k\in I_k$ and $e_k\in J_k$. Hence $e_k$ reduces to $1$ at $k$ and to zero elsewhere. For a single ideal, taking the empty intersection to be $R$ allows $e_1=1$, as the projection requires.
+
+  *Step 3.* The sum $\sum_k a_ke_k$ maps to $(a_i+I_i)_i$, so $\Phi$ is onto. Choose representatives $a_i$ of any target tuple. Since each quotient projection is a homomorphism, in coordinate $i$ we obtain
+  $$\Phi\left(\sum_k a_ke_k\right)_i=\sum_k (a_k+I_i)(e_k+I_i)=(a_i+I_i)(1+I_i)=a_i+I_i.$$
+  Every term except the one indexed by $i$ vanishes. The factors stayed in their given order throughout. $\blacksquare$
+source:
+  path: library/evidence/several-remainders.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.classeslaw
+  capability: apply
+  reason: Convert the identity and zero coordinates into membership in the corresponding ideals.
+- atom: ring.crt.family-map
+  capability: apply
+  reason: Project a sum of products to each quotient separately.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: necessary
+  title: Test one position at a time
+  output: If $\Phi$ is onto, then $I_k+J_k=R$ for every $k$.
+- id: choose
+  title: Split the identity
+  output: Conversely, if every $I_k+J_k=R$, suitable $e_k$ exist.
+- id: combine
+  title: Assemble the required tuple
+  output: The sum $\sum_k a_ke_k$ maps to $(a_i+I_i)_i$, so $\Phi$ is onto.
+  after:
+  - choose
+hypotheses:
+- hypothesis: R is a ring with identity and the ideals are two-sided.
+  used_in:
+  - necessary
+  - choose
+  - combine
+- hypothesis: The family of ideals is finite.
+  used_in:
+  - combine
+- hypothesis: The family is nonempty.
+  used_in: []
+  note: For an empty family there is a single target tuple and the empty sum maps to it.
+lean:
+  path: lean/Arche/Lessons/Rings/SeveralRemainders.lean
+  declaration: Arche.Rings.SeveralRemainders.onto
+  scope: split identifies the ideal sum with a coordinate lift. combine uses map_sum and Finset.sum_eq_single
+    for arbitrary representatives. onto proves both directions.
+proves: ring.crt.onto
+techniques:
+- atom: tech.map-into-a-product-by-components
+  span:
+  - necessary
+  - combine
+  citation: Isolate a coordinate, then verify the lifted tuple one projection at a time.
+- atom: tech.bezout-idempotents
+  span:
+  - choose
+  - combine
+  citation: Use elements with identity in one quotient and zero in the others to weight prescribed representatives.

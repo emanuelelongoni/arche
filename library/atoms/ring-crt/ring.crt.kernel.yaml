@@ -8,6 +8,8 @@ body: |-
   is a ring homomorphism, and its kernel is $I \cap J$.
 
   Nothing is assumed about $I + J$.
+
+  For example, reducing integers modulo $4$ and $6$ gives zero in both places precisely for multiples of $12$. Indeed, divisibility by $4$ supplies two factors of $2$ and divisibility by $6$ also forces a factor of $3$. Conversely, $12$ is a multiple of both moduli.
 source:
   path: library/sources/R.p077-080.remainders.json
   part: kernel
@@ -28,3 +30,5 @@ requires:
 - atom: ring.split.ideals
   capability: read
   reason: Both ideals are two-sided, so that both quotients are rings.
+title: The kernel of reduction modulo two ideals
+gist: Reduction to two quotient rings is a ring map with kernel the intersection of the two ideals.

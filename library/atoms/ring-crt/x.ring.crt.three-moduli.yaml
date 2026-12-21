@@ -1,0 +1,25 @@
+id: x.ring.crt.three-moduli
+kind: problem
+cluster: ring-crt
+status: draft
+title: Three simultaneous congruences
+gist: Determine every integer satisfying three specified congruences.
+body: |-
+  Find all integers $x$ satisfying
+  $$x\equiv5\pmod3,\qquad x\equiv1\pmod5,\qquad x\equiv2\pmod{14}.$$
+  Give a representative and justify the modulus describing all solutions.
+source:
+  path: library/evidence/several-remainders.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.integer-congruence
+  capability: read
+  reason: Interpret each prescribed residue as a divisibility condition.
+exercises:
+- atom: ring.crt.bezout-formula
+  capability: select
+cue: unnamed
+difficulty:
+- idea
+- coordination

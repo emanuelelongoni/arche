@@ -1,0 +1,19 @@
+id: dev.grp.sylow.conjugacy.conjugate-and-counted.check-07
+development: dev.grp.sylow.conjugacy.conjugate-and-counted
+about:
+  atom: grp.sylow.p-subgroup-normalising-a-sylow-lies-inside.proof-product-is-a-p-subgroup
+capability: explain
+form: locate
+question: |-
+  Here is the proof, step by step. Select every step that uses the hypothesis that $S$ is maximal, that is, contained in no larger $p$-subgroup: every step that would fail if $S$ were only assumed to be a $p$-subgroup of $G$ with $T \le N_G(S)$.
+locate:
+  proof: grp.sylow.p-subgroup-normalising-a-sylow-lies-inside.proof-product-is-a-p-subgroup
+  answer: [s3]
+explanation: |-
+  Step 1 uses only that every element of $T$ normalises $S$. Step 2 uses only that $|S|$ and $|T|$ are powers of $p$. So for any $p$-subgroup $S$ and any $p$-subgroup $T \le N_G(S)$, the product $ST$ is a $p$-subgroup of $G$ that contains $S$. Step 3 is where maximality enters: it is what forbids $ST$ to be larger than $S$.
+
+  Without it Step 3 fails. In $V_4 = \lbrace e, a, b, ab \rbrace$ with $p = 2$, let $S = \lbrace e, a \rbrace$ and $T = \lbrace e, b \rbrace$. The group is abelian, so $T \le N(S) = V_4$. The product $ST$ is all of $V_4$, a $2$-subgroup larger than $S$, and $T \not\le S$.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "Each step as an inference, to be proved for a finite group G and subgroups S, T of p-power order with T ≤ N_G(S), without assuming S maximal: ST = TS is a subgroup (Step 1) and its order is a power of p (Step 2). The conclusion of Step 3, ST = S and T ≤ S, to be proved when S is a maximal p-subgroup and refuted without maximality in the Klein four-group with S = {e, a}, T = {e, b}. 'Uses maximality' is formalised as 'is not valid for an arbitrary p-subgroup S'. That the formal steps are the prose steps is a reading by the author."

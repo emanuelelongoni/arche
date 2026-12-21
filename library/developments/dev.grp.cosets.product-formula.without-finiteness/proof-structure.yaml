@@ -17,46 +17,46 @@ proofs:
     proves: grp.cosets.index-of-intersection
     steps:
     - id: s1
-      covers: the displayed chain of equivalences and the sentence after it
-      output: For h, h' in H, h(H ∩ K) = h'(H ∩ K) if and only if hK = h'K.
+      covers: "the displayed chain of equivalences and the sentence after it"
+      output: "For h, h' in H, h(H ∩ K) = h'(H ∩ K) if and only if hK = h'K."
     - id: s2
-      covers: '"Read from left to right ... Read from right to left"'
-      output: The rule φ(h(H ∩ K)) = hK is a well-defined injective map from H/(H ∩ K) to G/K.
+      covers: "\"Read from left to right ... Read from right to left\""
+      output: "The rule φ(h(H ∩ K)) = hK is a well-defined injective map from H/(H ∩ K) to G/K."
     - id: s3
-      covers: '"The image."'
-      output: The image of φ is the set of left cosets of K contained in HK.
+      covers: "\"The image.\""
+      output: "The image of φ is the set of left cosets of K contained in HK."
     - id: s4
-      covers: '"Statement 1"'
-      output: There is an injection from H/(H ∩ K) into G/K.
+      covers: "\"Statement 1\""
+      output: "There is an injection from H/(H ∩ K) into G/K."
     - id: s5
-      covers: '"Statement 2", first two sentences'
-      output: If [G:K] = n is finite, then [H : H ∩ K] is finite and at most n.
+      covers: "\"Statement 2\", first two sentences"
+      output: "If [G:K] = n is finite, then [H : H ∩ K] is finite and at most n."
     - id: s6
-      covers: '"Statement 2", third sentence'
-      output: If [G:K] = n is finite, then [H : H ∩ K] = n if and only if φ is onto.
+      covers: "\"Statement 2\", third sentence"
+      output: "If [G:K] = n is finite, then [H : H ∩ K] = n if and only if φ is onto."
     - id: s7
-      covers: '"Statement 2", last sentence'
-      output: φ is onto if and only if HK = G.
+      covers: "\"Statement 2\", last sentence"
+      output: "φ is onto if and only if HK = G."
     hypotheses:
-    - hypothesis: H is a subgroup
+    - hypothesis: "H is a subgroup"
       used_in: [s1, s3]
-      note: Step 1 needs h⁻¹h' in H; step 3 names the image by elements of H.
-    - hypothesis: K is a subgroup
+      note: "Step 1 needs h⁻¹h' in H; step 3 names the image by elements of H."
+    - hypothesis: "K is a subgroup"
       used_in: [s1, s3, s7]
-      note: Through the coset criterion in step 1, hkK = hK in step 3, and the cosets of K covering G in step 7.
+      note: "Through the coset criterion in step 1, hkK = hK in step 3, and the cosets of K covering G in step 7."
     - hypothesis: "[G:K] is finite (statement 2 only)"
       used_in: [s5, s6]
-      note: Not used in steps 1 to 4 or in step 7. Step 7 holds in every group; check-02 turns on this.
-    - hypothesis: G, H or K finite
+      note: "Not used in steps 1 to 4 or in step 7. Step 7 holds in every group; check-02 turns on this."
+    - hypothesis: "G, H or K finite"
       used_in: []
-      note: Not assumed.
-    - hypothesis: HK is a subgroup
+      note: "Not assumed."
+    - hypothesis: "HK is a subgroup"
       used_in: []
-      note: Not assumed, and false in general.
+      note: "Not assumed, and false in general."
     techniques:
     - atom: tech.turn-coset-equality-into-membership
       span: [s1]
-    - missing: an injection between finite sets of the same size is onto (and its failure for infinite sets)
+    - missing: "an injection between finite sets of the same size is onto (and its failure for infinite sets)"
       span: [s6]
     certified_by_check: dev.grp.cosets.product-formula.without-finiteness.check-02
 
@@ -64,121 +64,121 @@ proofs:
     proves: grp.cosets.poincare
     steps:
     - id: s1
-      covers: first sentence
-      output: Since [G:K] is finite, [H : H ∩ K] is finite and at most [G:K].
+      covers: "first sentence"
+      output: "Since [G:K] is finite, [H : H ∩ K] is finite and at most [G:K]."
     - id: s2
-      covers: the tower law and the display
+      covers: "the tower law and the display"
       output: "[G : H ∩ K] = [G:H][H : H ∩ K] ≤ [G:H][G:K], and so [G : H ∩ K] is finite."
     - id: s3
-      covers: the induction on r
-      output: The intersection of finitely many subgroups of finite index has finite index.
+      covers: "the induction on r"
+      output: "The intersection of finitely many subgroups of finite index has finite index."
     hypotheses:
     - hypothesis: "[G:K] is finite"
       used_in: [s1]
     - hypothesis: "[G:H] is finite"
       used_in: [s2]
-      note: To multiply the inequality of step 1 by a positive whole number and to conclude finiteness.
-    - hypothesis: finitely many subgroups (last sentence of the statement)
+      note: "To multiply the inequality of step 1 by a positive whole number and to conclude finiteness."
+    - hypothesis: "finitely many subgroups (last sentence of the statement)"
       used_in: [s3]
-      note: The induction reaches every finite r and no further (grp.cosets.false-infinite-intersection-finite-index).
-    - hypothesis: G finite
+      note: "The induction reaches every finite r and no further (grp.cosets.false-infinite-intersection-finite-index)."
+    - hypothesis: "G finite"
       used_in: []
-      note: Not assumed.
+      note: "Not assumed."
     techniques:
-    - missing: descend through an intermediate subgroup and multiply the costs of the two steps (the tower law as a strategy)
+    - missing: "descend through an intermediate subgroup and multiply the costs of the two steps (the tower law as a strategy)"
       span: [s1, s2]
     - atom: tech.test-against-infinite-groups
       span: [s3]
-      note: Not a move of the proof; the place where the development applies the test.
+      note: "Not a move of the proof; the place where the development applies the test."
 
   grp.cosets.poincare.proof-inject-into-pairs-of-cosets:
     proves: grp.cosets.poincare
     steps:
     - id: s1
-      covers: the definition of ψ
-      output: ψ(g(H ∩ K)) = (gH, gK) is proposed as a map from G/(H ∩ K) to G/H × G/K.
+      covers: "the definition of ψ"
+      output: "ψ(g(H ∩ K)) = (gH, gK) is proposed as a map from G/(H ∩ K) to G/H × G/K."
     - id: s2
-      covers: the appeal to part 2 of the proposition on intersections of cosets
-      output: g(H ∩ K) = g'(H ∩ K) if and only if gH = g'H and gK = g'K; so ψ is well defined and injective.
+      covers: "the appeal to part 2 of the proposition on intersections of cosets"
+      output: "g(H ∩ K) = g'(H ∩ K) if and only if gH = g'H and gK = g'K; so ψ is well defined and injective."
     - id: s3
-      covers: the count of pairs
+      covers: "the count of pairs"
       output: "[G : H ∩ K] ≤ [G:H][G:K]."
     hypotheses:
-    - hypothesis: H and K are subgroups
+    - hypothesis: "H and K are subgroups"
       used_in: [s2]
     - hypothesis: "[G:H] and [G:K] are finite"
       used_in: [s3]
-      note: Only to read the injection as an inequality between whole numbers. Steps 1 and 2 hold in every group.
-    - hypothesis: G finite
+      note: "Only to read the injection as an inequality between whole numbers. Steps 1 and 2 hold in every group."
+    - hypothesis: "G finite"
       used_in: []
-      note: Not assumed.
+      note: "Not assumed."
     techniques:
     - atom: tech.bound-the-index-of-an-intersection
       span: whole
     - atom: tech.turn-coset-equality-into-membership
       span: [s2]
-      note: Inside the cited proposition.
+      note: "Inside the cited proposition."
 
   grp.cosets.index-of-intersection-equality.proof-tower:
     proves: grp.cosets.index-of-intersection-equality
     steps:
     - id: s1
-      covers: first sentence of the argument
+      covers: "first sentence of the argument"
       output: "[G : H ∩ K] = [G:H][H : H ∩ K], with all three numbers finite."
     - id: s2
-      covers: the cancellation of [G:H]
+      covers: "the cancellation of [G:H]"
       output: "[G : H ∩ K] = [G:H][G:K] if and only if [H : H ∩ K] = [G:K]."
     - id: s3
-      covers: the appeal to statement 2 of the theorem on [H : H ∩ K]
+      covers: "the appeal to statement 2 of the theorem on [H : H ∩ K]"
       output: "[H : H ∩ K] = [G:K] if and only if HK = G."
     - id: s4
-      covers: the paragraph on inverses
-      output: HK = G if and only if KH = G.
+      covers: "the paragraph on inverses"
+      output: "HK = G if and only if KH = G."
     hypotheses:
     - hypothesis: "[G:H] is finite"
       used_in: [s1, s2]
-      note: Cancelling [G:H] in step 2 needs it to be a positive whole number.
+      note: "Cancelling [G:H] in step 2 needs it to be a positive whole number."
     - hypothesis: "[G:K] is finite"
       used_in: [s1, s3]
-      note: Step 3 is where an injection between finite sets of equal size is onto; without finiteness the theorem fails (grp.cosets.false-equality-criterion-infinite-index).
-    - hypothesis: H and K are subgroups
+      note: "Step 3 is where an injection between finite sets of equal size is onto; without finiteness the theorem fails (grp.cosets.false-equality-criterion-infinite-index)."
+    - hypothesis: "H and K are subgroups"
       used_in: [s4]
-      note: Closure under inverses; and throughout, by way of the cited theorems.
+      note: "Closure under inverses; and throughout, by way of the cited theorems."
     techniques:
-    - missing: descend through an intermediate subgroup and multiply the costs of the two steps (the tower law as a strategy)
+    - missing: "descend through an intermediate subgroup and multiply the costs of the two steps (the tower law as a strategy)"
       span: [s1, s2]
-    - missing: pass to inverses to exchange HK and KH
+    - missing: "pass to inverses to exchange HK and KH"
       span: [s4]
 
   grp.cosets.coprime-indices.proof-both-indices-divide:
     proves: grp.cosets.coprime-indices
     steps:
     - id: s1
-      covers: the appeal to Poincaré's inequality
-      output: N = [G : H ∩ K] is finite and N ≤ mn.
+      covers: "the appeal to Poincaré's inequality"
+      output: "N = [G : H ∩ K] is finite and N ≤ mn."
     - id: s2
-      covers: the two towers
-      output: m divides N and n divides N.
+      covers: "the two towers"
+      output: "m divides N and n divides N."
     - id: s3
-      covers: Euclid's lemma
-      output: mn divides N.
+      covers: "Euclid's lemma"
+      output: "mn divides N."
     - id: s4
-      covers: '"A positive multiple of mn that is at most mn equals mn"'
-      output: N = mn = [G:H][G:K].
+      covers: "\"A positive multiple of mn that is at most mn equals mn\""
+      output: "N = mn = [G:H][G:K]."
     - id: s5
-      covers: the appeal to the equality criterion
-      output: G = HK = KH.
+      covers: "the appeal to the equality criterion"
+      output: "G = HK = KH."
     hypotheses:
-    - hypothesis: m = [G:H] and n = [G:K] are finite
+    - hypothesis: "m = [G:H] and n = [G:K] are finite"
       used_in: [s1, s2, s5]
-    - hypothesis: gcd(m, n) = 1
+    - hypothesis: "gcd(m, n) = 1"
       used_in: [s3]
-      note: Used once. Without it step 3 gives only that lcm(m, n) divides N.
-    - hypothesis: G finite
+      note: "Used once. Without it step 3 gives only that lcm(m, n) divides N."
+    - hypothesis: "G finite"
       used_in: []
-      note: Not assumed.
+      note: "Not assumed."
     techniques:
-    - missing: squeeze a number between a divisibility from below and a bound from above (the catalogue lists tech.squeeze-by-coprime-divisibility as a neighbour of tech.bound-the-index-of-an-intersection; not checked whether it is this move)
+    - missing: "squeeze a number between a divisibility from below and a bound from above (tech.squeeze-by-coprime-divisibility is the mirror move for orders, a number dividing two coprime numbers being 1, and is not this)"
       span: [s2, s4]
     - atom: tech.bound-the-index-of-an-intersection
       span: [s1]

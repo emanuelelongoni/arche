@@ -25,6 +25,7 @@ explanation: |-
 lean:
   path: lean/Arche/Developments/ProductFormulaWithoutFiniteness/Check07.lean
   declaration: Arche.Developments.ProductFormulaWithoutFiniteness.Check07.certificate
-  scope: "PENDING"
-  status: uncertified
+  scope: "Any group, H and K of finite index (index ≠ 0): N is finite, lcm(m, n) divides N, N ≤ mn. 'N = lcm(m, n)' and 'N divides mn' are refuted in Equiv.Perm (Fin 3) with H = {e, (1 2)}, K = {e, (1 3)}: m = n = 3, N = 6. 'N = mn implies gcd(m, n) = 1' is refuted in Multiplicative (ZMod 2 × ZMod 2) by two subgroups with m = n = 2, N = 4, given by an existence statement (from kleinFourFactorisationHasNoncoprimeIndices) that does not name them."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
   written_by: a Sonnet subagent in the writer's session, read against the check by the writer

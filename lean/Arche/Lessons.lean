@@ -400,3 +400,4 @@ import Arche.Lessons.Sylow.ConjugateAndCounted
 import Arche.Lessons.Actions.SmallestPrimeIndex
 import Arche.Lessons.Actions.CompareStabilisers
 import Arche.Lessons.Cosets.GroupBlocks
+import Arche.Lessons.Homomorphisms.KernelRoutes

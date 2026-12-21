@@ -1,0 +1,27 @@
+id: dev.grp.homs.first-isomorphism.dividing-out-the-kernel.check-06
+development: dev.grp.homs.first-isomorphism.dividing-out-the-kernel
+about:
+  atom: grp.homs.first-isomorphism.proof-transport-from-the-image
+  step: product
+capability: apply
+form: choice
+question: |-
+  Let $f : \mathbb{Z}/12 \to \mathbb{Z}/12$ be the homomorphism $f(x) = 4x$ of the additive group. Its fibres are
+  $$F_0 = \lbrace 0, 3, 6, 9 \rbrace, \qquad F_4 = \lbrace 1, 4, 7, 10 \rbrace, \qquad F_8 = \lbrace 2, 5, 8, 11 \rbrace .$$
+  The group is written additively, so the product of two subsets is their set of sums. Which set is $F_4 + F_8 = \lbrace a + b : a \in F_4,\ b \in F_8 \rbrace$?
+choice:
+  multiple: false
+  options:
+  - '$F_0$'
+  - '$F_4$'
+  - '$F_8$'
+  - 'All of $\mathbb{Z}/12$'
+  answer: [0]
+explanation: |-
+  Step 2 of the proof says that the product of the fibres over $x$ and $y$ is the fibre over the product of $x$ and $y$. In additive notation, $F_4 + F_8$ is the fibre over $4 + 8 = 0$.
+
+  By hand: an element of $F_4$ leaves remainder $1$ on division by $3$ and an element of $F_8$ leaves remainder $2$, so every sum is a multiple of $3$ and lies in $F_0$. All four elements of $F_0$ occur: $1 + 2 = 3$, $1 + 5 = 6$, $1 + 8 = 9$ and $1 + 11 = 0$.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established in ZMod 12 with f x = 4 x: the fibres of f over 0, 4 and 8 are {0, 3, 6, 9}, {1, 4, 7, 10} and {2, 5, 8, 11}; the set of sums a + b with a in the second and b in the third is the first, and so it is not the second, not the third and not the whole of ZMod 12."

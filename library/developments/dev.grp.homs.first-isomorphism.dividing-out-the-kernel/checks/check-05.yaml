@@ -1,0 +1,27 @@
+id: dev.grp.homs.first-isomorphism.dividing-out-the-kernel.check-05
+development: dev.grp.homs.first-isomorphism.dividing-out-the-kernel
+about:
+  atom: grp.homs.first-isomorphism.proof-check-the-induced-map
+  step: equal-values
+capability: reconstruct
+form: blanks
+question: |-
+  Let $f : G \to H$ be a homomorphism with kernel $K$, and let $\bar f$ be the rule $aK \mapsto f(a)$. Complete the three sentences. In the third, $N$ is a normal subgroup of $G$ with $N \subseteq K$ and $N \ne K$.
+blanks:
+  text: |-
+    The implication "if $aK = bK$ then $f(a) = f(b)$" is what makes $\bar f$ {{1}}. The implication "if $f(a) = f(b)$ then $aK = bK$" is what makes $\bar f$ {{2}}. With $N$ in the place of $K$ in both implications, {{3}}.
+  items:
+  - options: ['well defined', 'injective', 'surjective', 'a homomorphism']
+    answer: 0
+  - options: ['well defined', 'injective', 'surjective', 'a homomorphism']
+    answer: 1
+  - options: ['only the first holds for all a and b', 'only the second holds for all a and b', 'both hold for all a and b', 'neither holds for all a and b']
+    answer: 0
+explanation: |-
+  The first implication says that two names of one coset give one value, so the rule is a map: this is Step 2 of the proof. The second says that two cosets with one value are equal, so the map is injective: this is Step 4. They are the two directions of the equivalence $(\ast)$ of Step 1.
+
+  With $N$ in the place of $K$ the first implication holds: if $aN = bN$ then $b = an$ with $n \in N \subseteq K$, so $f(b) = f(a) f(n) = f(a)$. The second fails: an element $k$ of $K$ that is not in $N$ has $f(k) = f(e)$, and $kN \ne eN$.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established for every homomorphism f from a group G with kernel K: aK = bK implies f a = f b for all a, b (so that aK ↦ f a is a function on G ⧸ K), and f a = f b implies aK = bK for all a, b (so that this function is injective). For a normal subgroup N with N ≤ K and N ≠ K: aN = bN implies f a = f b for all a, b, and there are a, b with f a = f b and aN ≠ bN; this makes the keyed option of the third blank right and its three other options wrong. That the words surjective and a homomorphism do not fit the first two blanks is a matter of reading the definitions and is not a formal statement."

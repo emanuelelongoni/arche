@@ -1,0 +1,25 @@
+id: dev.grp.homs.first-isomorphism.dividing-out-the-kernel.check-10
+development: dev.grp.homs.first-isomorphism.dividing-out-the-kernel
+about:
+  atom: grp.homs.partition-normal-subgroup-kernel
+capability: explain
+form: choice
+question: |-
+  Let $f$ and $f'$ be surjective homomorphisms from a group $G$ onto one and the same group $H$, and suppose that $\ker f = \ker f'$. Which of the following must hold? Choose every one that must.
+choice:
+  multiple: true
+  options:
+  - '$f = f''$.'
+  - 'There is an isomorphism $\theta : H \to H$ with $\theta \circ f = f''$.'
+  - 'For all $a, b \in G$: $f(a) = f(b)$ if and only if $f''(a) = f''(b)$.'
+  answer: [1, 2]
+explanation: |-
+  The third option holds because the fibres of a homomorphism are the cosets of its kernel: $f(a) = f(b)$ exactly when $a^{-1} b$ lies in the common kernel, and the same is true of $f'$.
+
+  The second is the argument of the comparison. Let $N$ be the common kernel and $\pi_N$ the projection of $G$ onto $G/N$. By the first isomorphism theorem $\bar f$ and $\bar f'$ are isomorphisms from $G/N$ onto $H$ with $\bar f \circ \pi_N = f$ and $\bar f' \circ \pi_N = f'$. Put $\theta = \bar f' \circ \bar f^{-1}$. It is an isomorphism from $H$ to $H$, and $\theta \circ f = \bar f' \circ \bar f^{-1} \circ \bar f \circ \pi_N = \bar f' \circ \pi_N = f'$.
+
+  The first can fail. On $C_3 = \langle a \rangle$ the identity map and the map $x \mapsto x^{-1}$ are both surjective homomorphisms from $C_3$ onto $C_3$ with trivial kernel, and they differ at $a$, since $a^{-1} = a^2 \ne a$.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established: for surjective homomorphisms f, f′ from a group G onto a group H with ker f = ker f′, there is a group isomorphism θ of H with θ ∘ f = f′, and f a = f b ↔ f′ a = f′ b for all a, b. The first option fails for the identity and the inversion map on a cyclic group of order 3 (for instance Multiplicative (ZMod 3)), which are surjective homomorphisms with trivial kernel and are not equal."

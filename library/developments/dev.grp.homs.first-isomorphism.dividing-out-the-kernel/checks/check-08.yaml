@@ -1,0 +1,26 @@
+id: dev.grp.homs.first-isomorphism.dividing-out-the-kernel.check-08
+development: dev.grp.homs.first-isomorphism.dividing-out-the-kernel
+about:
+  atom: grp.homs.first-isomorphism
+capability: apply
+form: choice
+question: |-
+  A homomorphism $f$ is defined on $S_3$, with values in some group. Which of these numbers can be the number of elements of the image of $f$? Choose every one that can.
+choice:
+  multiple: true
+  options:
+  - '$1$'
+  - '$2$'
+  - '$3$'
+  - '$6$'
+  answer: [0, 1, 3]
+explanation: |-
+  By the theorem the image of $f$ has as many elements as $S_3/\ker f$, which is $6 / |\ker f|$, and the kernel is a normal subgroup of $S_3$.
+
+  The numbers $1$, $2$ and $6$ occur: for the homomorphism to the trivial group, for the sign, and for the identity map of $S_3$.
+
+  An image with $3$ elements would need a kernel with $2$ elements. A subgroup of $S_3$ with two elements consists of $e$ and an element of order $2$, and the elements of order $2$ in $S_3$ are the three transpositions. None of these subgroups is normal: conjugating $(1\,2)$ by $(1\,3)$ gives $(2\,3)$, conjugating $(1\,3)$ by $(1\,2)$ gives $(2\,3)$, and conjugating $(2\,3)$ by $(1\,2)$ gives $(1\,3)$. A kernel is normal, so no homomorphism defined on $S_3$ has a kernel with two elements, and $3$ does not occur.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established: there are homomorphisms from Equiv.Perm (Fin 3) whose ranges have 1, 2 and 6 elements (the trivial homomorphism, the sign, the identity), and no homomorphism from Equiv.Perm (Fin 3) to any group has a range with exactly 3 elements."

@@ -232,6 +232,16 @@ theorem poincareDivisibilityByTwoTowers (H K L : Subgroup G)
       mul_assoc, towerK]
   exact ⟨equation, ⟨L.index, equation.symm⟩⟩
 
+/-- The positive factors of the finite product also give both finiteness conclusions. -/
+theorem finiteProductByTwoTowers (H K L : Subgroup G) (fh : H.index ≠ 0)
+    (fk : K.index ≠ 0) (prod : (L : Set G) = (H : Set G) * (K : Set G)) :
+    L.index ≠ 0 ∧ (H ⊓ K).index ≠ 0 ∧
+    H.index * K.index = (H ⊓ K).index * L.index ∧
+    (H ⊓ K).index ∣ H.index * K.index := by
+  obtain ⟨eq, dvd⟩ := poincareDivisibilityByTwoTowers H K L fk prod
+  have pos : (H ⊓ K).index * L.index ≠ 0 := by rw [eq]; exact mul_ne_zero fh fk
+  exact ⟨right_ne_zero_of_mul pos, left_ne_zero_of_mul pos, eq.symm, dvd⟩
+
 -- grp.cosets.coprime-indices.proof-both-indices-divide
 theorem poincareCoprimeByBothTowers (H K : Subgroup G)
     (fh : H.index ≠ 0) (fk : K.index ≠ 0) (coprime : H.index.Coprime K.index) :

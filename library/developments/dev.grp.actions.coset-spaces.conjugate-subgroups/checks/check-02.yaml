@@ -1,0 +1,27 @@
+id: dev.grp.actions.coset-spaces.conjugate-subgroups.check-02
+development: dev.grp.actions.coset-spaces.conjugate-subgroups
+about:
+  atom: grp.actions.false-isomorphic-stabilisers-isomorphic-actions.witness
+capability: apply
+form: table
+question: |-
+  In $V_4 = \lbrace e, a, b, c \rbrace$ the cosets of $\langle a \rangle$ are $\lbrace e, a \rbrace$ and $\lbrace b, c \rbrace$, and the cosets of $\langle b \rangle$ are $\lbrace e, b \rbrace$ and $\lbrace a, c \rbrace$. The group acts on each pair of cosets by left multiplication. For each element, how many of the two cosets does it fix, in each action?
+table:
+  columns: ['Fixed in $V_4/\langle a \rangle$', 'Fixed in $V_4/\langle b \rangle$']
+  rows:
+  - label: '$e$'
+    answers: [2, 2]
+  - label: '$a$'
+    answers: [2, 0]
+  - label: '$b$'
+    answers: [0, 2]
+  - label: '$c$'
+    answers: [0, 0]
+explanation: |-
+  The identity fixes everything. Multiplying by $a$ sends $\lbrace e, a \rbrace$ to $\lbrace a, e \rbrace$ and $\lbrace b, c \rbrace$ to $\lbrace c, b \rbrace$, so $a$ fixes both cosets of $\langle a \rangle$; it sends $\lbrace e, b \rbrace$ to $\lbrace a, c \rbrace$, so it exchanges the two cosets of $\langle b \rangle$. For $b$ the two actions change places. Multiplying by $c$ sends $e$ to $c$, which lies in the other coset in both actions, so $c$ exchanges the two cosets in each.
+
+  The rows of $a$ and $b$ differ between the two columns. An isomorphism of actions keeps the number of points fixed by each element, so no bijection between the two coset spaces is an isomorphism of actions.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified, for a Klein four-group (for instance Multiplicative (ZMod 2 × ZMod 2)) with a, b, c its elements other than the identity: on the left cosets of ⟨a⟩ the elements e, a, b, c fix exactly 2, 2, 0, 0 cosets, and on the left cosets of ⟨b⟩ they fix exactly 2, 0, 2, 0."

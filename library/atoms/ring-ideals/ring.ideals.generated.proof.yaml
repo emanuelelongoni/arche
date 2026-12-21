@@ -1,0 +1,71 @@
+id: ring.ideals.generated.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: Intersecting all candidates
+gist: The ideal laws survive intersection and every generator survives each membership test.
+body: |-
+  *The idea*
+
+  There may be many ideals that contain the prescribed set. Keeping only the elements they all have in common leaves every generator in place. The crucial point is that each required product stays inside every candidate.
+
+  *The argument*
+
+  *Step 1.* The intersection $T$ of the candidates is an ideal of the chosen kind. The whole ring is a candidate. Every candidate contains zero and is closed under addition and negatives, so $T$ has these properties. For $x\in T$ and $a\in R$, every left ideal in the left problem contains $ax$, and every right ideal in the right problem contains $xa$. In the two-sided problem every candidate contains both. This verifies exactly the required absorption laws.
+
+  *Step 2.* The intersection is the least candidate. Every member of $X$ passes all the tests defining $T$. For any candidate $A$ this gives
+  $$X\subseteq T\subseteq A.$$
+  Thus $T$ satisfies [[ring.chains.span]], as in the least-member construction of [[grp.order.intersection-structure]]. For empty $X$ even $\{0\}$ qualifies, so $T=\{0\}$. $\blacksquare$
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Retain just the absorption laws of the selected kind.
+- atom: ring.chains.span
+  capability: apply
+  reason: Verify that the intersection meets the leastness condition.
+- atom: grp.order.intersection-structure
+  capability: recognise
+  reason: Identify the construction as closure by intersection.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the chosen laws
+  output: The intersection $T$ of the candidates is an ideal of the chosen kind.
+  after: []
+- id: s2
+  title: Test the generators
+  output: The intersection is the least candidate.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The generators belong to one ring.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The same absorption convention is used for every candidate.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The ring has an identity.
+  used_in: []
+  note: Intersection preserves each required law without multiplying by one.
+lean:
+  path: lean/Arche/Lessons/Rings/IdealLattice.lean
+  declaration: Arche.IdealLattice.generatedAll
+  scope: For all absorption flags the intersection is a least candidate, with the singleton zero for empty
+    X.
+proves: ring.ideals.generated
+techniques:
+- atom: tech.define-the-smallest-such-object
+  citation: Use closure under intersections to obtain the least ideal containing the generators.
+  span:
+  - s1
+  - s2

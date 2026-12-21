@@ -1,0 +1,57 @@
+id: x.ring.ideals.sum-meet.solution
+kind: solution
+cluster: ring-ideals
+status: draft
+title: Using the same decomposition twice
+gist: An element from the intersection supplies the second term for each of the two sums.
+body: |-
+  *Answer*
+
+  The inclusion $I+(J\cap K)\subseteq(I+J)\cap(I+K)$ holds for all three ideals.
+
+  *The argument*
+
+  *Step 1.* Each element on the left is $z=u+v$ with $u\in I$ and $v\in J\cap K$. Since [[ring.ideals.lattice]] makes $J\cap K$ an ideal, the description in [[ring.ideals.binary-sum]] applies to the left side.
+
+  *Step 2.* The same $z$ lies in both $I+J$ and $I+K$. Membership in the intersection gives $v\in J$ and $v\in K$ simultaneously. Keeping $u$ fixed, the binary formula gives
+  $$z=u+v\in I+J,\qquad z=u+v\in I+K.$$
+  Thus $z$ belongs to their intersection, proving the inclusion. $\blacksquare$
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.lattice
+  capability: apply
+  reason: Treat the intersection J with K as a summand ideal.
+- atom: ring.ideals.binary-sum
+  capability: apply
+  reason: Use one pair of terms in both target sums.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Choose a decomposition
+  output: Each element on the left is $z=u+v$ with $u\in I$ and $v\in J\cap K$.
+  after: []
+- id: s2
+  title: Reuse the second term
+  output: The same $z$ lies in both $I+J$ and $I+K$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The three sets are ideals of one ring.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The ring has an identity.
+  used_in: []
+  note: After translating the ideal sums into pairs, only set membership is used.
+lean:
+  path: lean/Arche/Lessons/Rings/IdealLattice.lean
+  declaration: Arche.IdealLattice.sumMeet
+  scope: For sums defined by pairs of elements, the inclusion holds even for arbitrary subsets I, J and K.
+solves: x.ring.ideals.sum-meet

@@ -1,0 +1,18 @@
+id: ring.ideals.elements
+kind: statement
+cluster: ring-ideals
+status: draft
+title: Elements of a generated two-sided ideal
+gist: A generated two-sided ideal consists of finite sums of generators multiplied on both sides.
+body: |-
+  Let $X$ be a subset of a ring $R$ with identity. Its generated two-sided ideal is
+  $$ (X)=\left\{\sum_{i=1}^{n} r_i x_i s_i : n\ge0,\ x_i\in X,\ r_i,s_i\in R\right\}.$$
+  Each occurrence of a generator has its own two coefficients. Repetitions are allowed. For nonempty $X$ one may require $n>0$, since $0=0x1$ for any $x\in X$.
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.span
+  capability: read
+  reason: Read the parentheses as the least two-sided ideal containing X.

@@ -1,0 +1,59 @@
+id: ring.ideals.binary-sum.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: Grouping terms by ideal
+gist: Separating a finite list of terms into two groups gives the binary sum formula.
+body: |-
+  *The idea*
+
+  An element in both ideals can go into either group. A missing group contributes zero, so one term from each ideal always suffices.
+
+  *The argument*
+
+  *Step 1.* Each allowed sum equals $u+v$ for some $u\in I$ and $v\in J$. Start with $0+0$ for an empty list. When adding a term $x$ to an already grouped sum, use associativity and commutativity of addition to write
+  $$x+(u+v)=(x+u)+v=u+(x+v).$$
+  If $x\in I$, use the first grouping, and otherwise $x\in J$, so use the second. The new group sum stays in its own ideal. Induction covers any length.
+
+  *Step 2.* Every such $u+v$ belongs to $I+J$. Both terms belong to $I\cup J$, so the two-term list is allowed by [[ring.ideals.sum]]. This gives the reverse inclusion. $\blacksquare$
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.sum
+  capability: apply
+  reason: Use the two-term list in the reverse inclusion.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Collect the list
+  output: Each allowed sum equals $u+v$ for some $u\in I$ and $v\in J$.
+  after: []
+- id: s2
+  title: Recover a list
+  output: Every such $u+v$ belongs to $I+J$.
+  after: []
+hypotheses:
+- hypothesis: The summands are ideals of the same ring.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The ring has an identity.
+  used_in: []
+  note: Only the additive subgroup laws matter here.
+lean:
+  path: lean/Arche/Lessons/Rings/IdealLattice.lean
+  declaration: Arche.IdealLattice.binary
+  scope: For two ideals, total on their pair equals the set of all pairwise sums.
+proves: ring.ideals.binary-sum
+techniques:
+- atom: tech.double-inclusion
+  citation: Regroup each list and conversely use each pair as a list.
+  span:
+  - s1
+  - s2

@@ -1,0 +1,18 @@
+id: ring.ideals.one-sided
+kind: statement
+cluster: ring-ideals
+status: draft
+title: One-sided combinations of generators
+gist: Left ideals use coefficients on the left and right ideals use coefficients on the right.
+body: |-
+  For a subset $X$ of a ring $R$ with identity the generated left and right ideals are respectively
+  $$ (X)_L=\left\{\sum_{i=1}^n a_i x_i\right\},\qquad (X)_R=\left\{\sum_{i=1}^n x_i a_i\right\},$$
+  where in each set $n\ge0$, $x_i\in X$ and $a_i\in R$, with repetitions allowed.
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.span
+  capability: state
+  reason: Distinguish the two one-sided generation problems.

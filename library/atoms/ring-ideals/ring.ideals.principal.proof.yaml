@@ -1,0 +1,61 @@
+id: ring.ideals.principal.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: Adding multiples of one generator
+gist: A finite sum of multiples of one element is again a multiple of that element.
+body: |-
+  *The idea*
+
+  With only one generator available, each term of a linear combination ends in the same factor. Distributivity in reverse extracts that factor from the whole sum.
+
+  *The argument*
+
+  *Step 1.* Every element of $(a)$ has the form $ra$. By [[ring.ideals.linear]] only $a$ can occur as a generator. Repeated distributivity gives
+  $$r_1a+\cdots+r_na=(r_1+\cdots+r_n)a.$$
+  For the empty sum take coefficient zero. This supplies one coefficient in all cases.
+
+  *Step 2.* Every $ra$ belongs to $(a)$. The single term $ra$ is already a linear combination of $a$. Hence the set of multiples and the generated ideal contain one another. $\blacksquare$
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.linear
+  capability: apply
+  reason: Reduce the list of generators to copies of a and use a one-term list in return.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Collect the coefficients
+  output: Every element of $(a)$ has the form $ra$.
+  after: []
+- id: s2
+  title: Use one term
+  output: Every $ra$ belongs to $(a)$.
+  after: []
+hypotheses:
+- hypothesis: The ring is commutative with identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The generating set has the single element a.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/IdealLattice.lean
+  declaration: Arche.IdealLattice.principal
+  scope: The least two-sided ideal on a singleton in a commutative ring is exactly the range of multiplication
+    by its element.
+proves: ring.ideals.principal
+techniques:
+- atom: tech.double-inclusion
+  citation: Factor a finite combination and then use the singleton list.
+  span:
+  - s1
+  - s2

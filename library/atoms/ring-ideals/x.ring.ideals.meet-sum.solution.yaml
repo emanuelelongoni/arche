@@ -1,0 +1,61 @@
+id: x.ring.ideals.meet-sum.solution
+kind: solution
+cluster: ring-ideals
+status: draft
+title: Keeping both summands inside the common ideal
+gist: Adding the two intersection terms preserves membership in the common ideal.
+body: |-
+  *Answer*
+
+  The inclusion $(I\cap J)+(I\cap K)\subseteq I\cap(J+K)$ holds for all three ideals.
+
+  *The argument*
+
+  *Step 1.* Each element on the left has the form $z=u+v$ with $u\in I\cap J$ and $v\in I\cap K$. The intersections are ideals by [[ring.ideals.lattice]], so [[ring.ideals.binary-sum]] gives such a decomposition.
+
+  *Step 2.* The element $z$ lies in $I\cap(J+K)$. The two memberships provide two kinds of information. Closure under addition in $I$ gives the first line and the sum formula gives the second.
+  $$u,v\in I\ \Longrightarrow\ u+v\in I,$$
+  $$u\in J,\ v\in K\ \Longrightarrow\ u+v\in J+K.$$
+  Since the same sum passes both tests, every element on the left lies on the right. $\blacksquare$
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.lattice
+  capability: apply
+  reason: Use the intersections of ideals as the two summand ideals.
+- atom: ring.ideals.binary-sum
+  capability: apply
+  reason: Read a sum as a pair and reassemble its two terms.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Add the two selected elements inside I.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Separate the summands
+  output: Each element on the left has the form $z=u+v$ with $u\in I\cap J$ and $v\in I\cap K$.
+  after: []
+- id: s2
+  title: Check both conditions
+  output: The element $z$ lies in $I\cap(J+K)$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: All three sets are ideals of one ring.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The ring has an identity.
+  used_in: []
+  note: Only additive closure of I and the binary sum formula enter the argument.
+lean:
+  path: lean/Arche/Lessons/Rings/IdealLattice.lean
+  declaration: Arche.IdealLattice.meetSum
+  scope: For pairwise sum sets, closure of I suffices for the stated inclusion with arbitrary J and K.
+solves: x.ring.ideals.meet-sum

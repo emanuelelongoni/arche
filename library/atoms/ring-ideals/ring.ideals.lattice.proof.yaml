@@ -1,0 +1,74 @@
+id: ring.ideals.lattice.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: Intersecting ideal laws
+gist: Every absorption and additive law passes to the intersection of any family of ideals.
+body: |-
+  *The idea*
+
+  The intersection tests membership in each ideal separately. A calculation that stays inside each of them passes every test at once. This also explains the empty meet, since no test can exclude an element when there are no ideals in the family.
+
+  *The argument*
+
+  *Step 1.* The intersection $T=\bigcap\mathcal F$ is an ideal. Each member contains zero, so $0\in T$. If $x,y\in T$ then each member contains $x+y$ and $-x$ by additive closure. For $r\in R$, both absorption laws hold in each member, so
+  $$x\in T\ \Longrightarrow\ rx,xr\in I\text{ for every }I\in\mathcal F\ \Longrightarrow\ rx,xr\in T.$$
+  Thus all the ideal laws hold in $T$.
+
+  *Step 2.* Every family has meet $T$ and join equal to the intersection of its upper bounds. The ideals now satisfy [[grp.order.intersection-structure]]. The meet is $T$ because every common lower bound lies in every member. An upper bound is precisely an ideal containing $\bigcup\mathcal F$. Their intersection still contains that union and is contained in every upper bound. These are the bounds in [[grp.foundations.intersection-closed-family-is-complete-lattice]], giving completeness.
+
+  *Step 3.* For $\mathcal F=\varnothing$ the bounds are $R$ and $\{0\}$ respectively. Every element passes the empty intersection test. Every ideal is an upper bound because the union is empty. Since they all contain zero and $\{0\}$ itself is an ideal, their intersection is exactly $\{0\}$. $\blacksquare$
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Check addition, negation and both products inside each member.
+- atom: grp.order.intersection-structure
+  capability: apply
+  reason: Use arbitrary intersections to obtain both lattice operations.
+- atom: grp.foundations.intersection-closed-family-is-complete-lattice
+  capability: recognise
+  reason: Read the join as the smallest closed member containing the union.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Keep both absorption laws
+  output: The intersection $T=\bigcap\mathcal F$ is an ideal.
+  after: []
+- id: s2
+  title: Identify the bounds
+  output: Every family has meet $T$ and join equal to the intersection of its upper bounds.
+  after:
+  - s1
+- id: s3
+  title: Evaluate the empty bounds
+  output: For $\mathcal F=\varnothing$ the bounds are $R$ and $\{0\}$ respectively.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The family consists of two-sided ideals in one ring.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The ring has an identity.
+  used_in: []
+  note: Intersections, the zero ideal and these bounds require no identity.
+lean:
+  path: lean/Arche/Lessons/Rings/IdealLattice.lean
+  declaration: Arche.IdealLattice.lattice
+  scope: For every family of two-sided ideals the intersection is greatest among lower bounds and the intersection
+    of upper ideals is least among them, with both empty values.
+proves: ring.ideals.lattice
+techniques:
+- atom: tech.define-the-smallest-such-object
+  citation: Take the intersection of all upper ideals to obtain the least one.
+  span:
+  - s2

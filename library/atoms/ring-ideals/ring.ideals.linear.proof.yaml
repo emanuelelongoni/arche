@@ -1,0 +1,59 @@
+id: ring.ideals.linear.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: Collecting the two coefficients
+gist: Commutativity combines the two outside multipliers into a single coefficient.
+body: |-
+  *The idea*
+
+  A right coefficient can cross the generator when multiplication commutes. Once on the left, it combines with the other coefficient. Conversely, inserting a factor of one restores the two-sided form.
+
+  *The argument*
+
+  *Step 1.* Every member of $(X)$ is a linear combination. Write the element as in [[ring.ideals.elements]]. Since $x_i s_i=s_i x_i$, associativity yields
+  $$\sum_i r_i x_i s_i=\sum_i(r_i s_i)x_i.$$
+  Each new coefficient $r_i s_i$ belongs to $R$.
+
+  *Step 2.* Every linear combination lies in $(X)$. Write $a_i x_i=a_i x_i1$ for each term. The two-sided description includes their sum, including the empty sum. The two inclusions prove equality. $\blacksquare$
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.elements
+  capability: apply
+  reason: Rewrite each two-sided term and recognise the reverse expression.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Combine coefficients
+  output: Every member of $(X)$ is a linear combination.
+  after: []
+- id: s2
+  title: Insert a factor
+  output: Every linear combination lies in $(X)$.
+  after: []
+hypotheses:
+- hypothesis: The ring is commutative.
+  used_in:
+  - s1
+- hypothesis: The ring has an identity and contains X.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/IdealLattice.lean
+  declaration: Arche.IdealLattice.linear
+  scope: Over a commutative ring least True True X equals the finite sums of terms a*x with x in X.
+proves: ring.ideals.linear
+techniques:
+- atom: tech.double-inclusion
+  citation: Rewrite the summands in each direction.
+  span:
+  - s1
+  - s2

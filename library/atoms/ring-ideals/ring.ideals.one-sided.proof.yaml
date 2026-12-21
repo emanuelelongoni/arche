@@ -1,0 +1,74 @@
+id: ring.ideals.one-sided.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: Keeping the multiplier on its own side
+gist: One-sided absorption suffices for every term of a one-sided combination.
+body: |-
+  *The idea*
+
+  The expressions $ax$ and $xa$ need not be equal. We can prove both descriptions at once by keeping track of which outer coefficient can absorb a new multiplier.
+
+  *The argument*
+
+  *Step 1.* Every proposed expression belongs to the corresponding ideal. Each generator lies in the intersection from [[ring.ideals.generated]]. Left absorption puts $ax$ in the left ideal, and right absorption puts $xa$ in the right ideal. Addition and zero give the sums in each case.
+
+  *Step 2.* Each family of sums forms an ideal of its indicated kind. Include the empty sum, concatenate lists for addition and negate each coefficient for additive inverses. For $u\in R$, associativity gives
+  $$u(ax)=(ua)x,\qquad (xa)u=x(au).$$
+  Distributivity applies these calculations to every term. The order of the factors has been preserved throughout.
+
+  *Step 3.* The generated ideals equal the indicated sets. Because $1x=x=x1$, both sets contain the generators. Leastness puts each generated ideal inside its set of sums, and the first inclusion gives equality. $\blacksquare$
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.generated
+  capability: apply
+  reason: Apply leastness with just one absorption requirement at a time.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Force each sum
+  output: Every proposed expression belongs to the corresponding ideal.
+  after: []
+- id: s2
+  title: Check one-sided absorption
+  output: Each family of sums forms an ideal of its indicated kind.
+  after: []
+- id: s3
+  title: Use the identity
+  output: The generated ideals equal the indicated sets.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The generators and coefficients belong to one ring.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: There is a two-sided identity.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/IdealLattice.lean
+  declaration: Arche.IdealLattice.oneSided
+  scope: For either choice of side the least one-sided ideal equals the finite sums of the corresponding one-sided
+    terms.
+proves: ring.ideals.one-sided
+techniques:
+- atom: tech.generate-from-above-and-from-below
+  citation: Build the one-sided closure explicitly and compare with its intersection description.
+  span:
+  - s1
+  - s3
+- atom: tech.double-inclusion
+  citation: Compare sums and the least ideal in each direction.
+  span:
+  - s1
+  - s3

@@ -2,8 +2,10 @@ id: ring.crt.product
 kind: statement
 cluster: ring-crt
 status: draft
+title: Intersection of two comaximal ideals
+gist: The intersection of comaximal ideals is the sum of their two ordered products.
 body: |-
-  **The intersection of two comaximal ideals.** Let $R$ be a ring with $1$, and let $I$ and $J$ be two-sided ideals of $R$ with $I + J = R$. Write $IJ$ for the two-sided ideal of all finite sums of products $xy$ with $x \in I$ and $y \in J$, and $JI$ for the same with the factors exchanged.
+  Let $R$ be a ring with $1$, and let $I$ and $J$ be two-sided ideals of $R$ with $I + J = R$. Write $IJ$ for the two-sided ideal of all finite sums of products $xy$ with $x \in I$ and $y \in J$, and $JI$ for the same with the factors exchanged.
 
   1. $I \cap J = IJ + JI$.
 
@@ -27,6 +29,9 @@ requires:
 - atom: ring.crt.preimage
   capability: read
   reason: Part 2 restates that isomorphism with the product in place of the intersection.
+- atom: ring.ideals.binary-sum
+  capability: read
+  reason: Read both the comaximality hypothesis and the sum of the ordered products.
 relations:
 - relation: contrasts-with
   target: ring.crt.false-product-any-ring

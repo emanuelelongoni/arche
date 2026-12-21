@@ -25,7 +25,7 @@ $$|G| = |G \cdot x| \cdot |G_x| ,$$
 
 so the orbit of $x$ has $|G| / |G_x|$ points. This development is about the question that comes next and is not answered by that formula: how many orbits are there?
 
-The question has become pressing. The study of double cosets (`dev.grp.cosets.double-cosets.count`) cut a finite group $G$ into the sets $HgK$, recognised them as the orbits of $H$ acting on the cosets of $K$, and found that they are not all of one size: the double coset $HgK$ has $|H| \cdot |K| / |H \cap gKg^{-1}|$ elements, and the subgroup in the denominator changes with $g$. So $|G|$ is a sum of unequal terms, and the number of terms cannot be found by dividing. How many double cosets there are was left open. We shall answer it here, by a method that has nothing in particular to do with cosets.
+The question has become pressing. The study of double cosets (`dev.grp.cosets.double-cosets.count`) cut a finite group $G$ into the sets $HgK$, and recognised each as the union of the cosets in one orbit of $H$ acting on the cosets of $K$. It found that they need not be all of one size: the double coset $HgK$ has $|H| \cdot |K| / |H \cap gKg^{-1}|$ elements, and the subgroup in the denominator can change with $g$, and its order with it. So $|G|$ is a sum of terms that may be unequal, and in general the number of terms cannot be found by dividing. How many double cosets there are was left open. We shall answer it here, by a method that has nothing in particular to do with cosets.
 
 One small example will be with us throughout. Let
 
@@ -41,7 +41,9 @@ The count that first comes to mind is a division.
 
 ::atom grp.actions.false-orbits-number-size-over-order.witness
 
-In our example the quotient is $5/4$. It would be a mistake, though, to think that the only trouble is a quotient that fails to be a whole number. Let the same group act on the four points $1, 2, 3, 4$ alone: then $|X| / |G| = 1$, and there are two orbits. The division is wrong because an orbit has $|G| / |G_x|$ points, and the stabilisers are not all of one order: in the example they have order $2$ at four of the points and order $4$ at the fifth. A division needs one number to divide by. What we want is a count that does not care whether the orbits are of one size.
+In our example the quotient is $5/4$. It would be a mistake, though, to think that the only trouble is a quotient that fails to be a whole number. Let the same group act on the four points $1, 2, 3, 4$ alone: then $|X| / |G| = 1$, and there are two orbits.
+
+The two examples fail in different ways, and it is worth keeping them apart. An orbit has $|G| / |G_x|$ points. To divide $|X|$ by $|G|$ is to suppose that every orbit has $|G|$ points, which requires every stabiliser to be trivial. On the four points every stabiliser has order $2$, so that supposition is false; but the stabilisers are all of one order, both orbits have $4/2 = 2$ points, and a division does count them: $|X| / 2 = 2$. Division by a common orbit size is available whenever the stabilisers have one order, and division by $|G|$ is the case in which that order is $1$. On the five points even this fails. The stabilisers have order $2$ at four of the points and order $4$ at the fifth, the orbits have $2$, $2$ and $1$ points, and there is no number to divide by. So there are three situations: free actions, actions whose orbits are of one size, and all the others. What we want is a count that does not care which of the three we are in.
 
 ## 1. A grid of marks
 
@@ -109,7 +111,21 @@ The fibre of the third map over an orbit $O$ consists of the marks in the column
 
 The equation $|F| = N \cdot |G|$ is part 2 of the proposition, with $m = |G|$: a set, a map onto the set of orbits, and fibres all of one size. The map was simply not one of the two that the definition of $F$ offers. And the first projection, whose fibres are as irregular as one pleases, serves only to compute $|F|$.
 
-It is worth asking how far the resemblance to the earlier quotients goes, and the answer is: as far as the sizes, and no further. The fibre over $O$ is the disjoint union of the stabilisers $G_y$ of the points $y$ of $O$. Fix a point $x$ of $O$. The group $G$ is also a disjoint union over the points of $O$: of the sets $\lbrace a \in G : a \cdot x = y \rbrace$, one for each $y \in O$, which are the fibres of the orbit map $a \mapsto a \cdot x$ and are the left cosets of $G_x$. If $t \cdot x = y$, then $g \mapsto gt$ carries $G_y$ bijectively onto $\lbrace a : a \cdot x = y \rbrace$. For if $g$ fixes $y$ then $gt \cdot x = g \cdot y = y$; and if $a \cdot x = y$ then $at^{-1}$ fixes $y$. So a choice of one such $t$ for every $y \in O$ matches the fibre over $O$ with $G$, piece by piece. That is a family of bijections of the kind part 1 of the proposition speaks of, and the proposition's warning applies in full: the matching depends on $x$ and on every one of those choices, and no single subgroup moves the fibre about freely and transitively, as $H \cap K$ moved the expressions of an element of $HK$. The fibres over the orbits are equal in size because orbit and stabiliser are in balance at each point separately.
+It is worth asking how far the resemblance to the earlier quotients goes. There the fibres were not only equal in size: one subgroup, such as $H \cap K$ for the expressions of an element of $HK$, moved each fibre about freely and transitively, and it did so by a formula that the situation itself supplied. Here the situation supplies less.
+
+The fibre over $O$ is the disjoint union of the stabilisers $G_y$ of the points $y$ of $O$, each tagged by its point. Fix a point $x$ of $O$. The group $G$ is also a disjoint union over the points of $O$: of the sets $\lbrace a \in G : a \cdot x = y \rbrace$, one for each $y \in O$, which are the fibres of the orbit map $a \mapsto a \cdot x$ and are the left cosets of $G_x$. If $t \cdot x = y$, then $g \mapsto gt$ carries $G_y$ bijectively onto $\lbrace a : a \cdot x = y \rbrace$. For if $g$ fixes $y$ then $gt \cdot x = g \cdot y = y$; and if $a \cdot x = y$ then $at^{-1}$ fixes $y$. So a choice of one such $t_y$ for every $y \in O$ gives a bijection
+
+$$b : \lbrace \text{marks over } O \rbrace \longrightarrow G, \qquad (g, y) \longmapsto g\,t_y .$$
+
+That is a family of bijections of the kind part 1 of the proposition speaks of. Through it, left multiplication in $G$ becomes an action of $G$ on the fibre, $a \cdot p = b^{-1}(a \, b(p))$, which is free and transitive because left multiplication is. So a single group, $G$ itself, can be made to act freely and transitively on every fibre. But this action was made by choosing: it depends on $x$ and on every $t_y$, and another choice gives another action.
+
+What the given action supplies without any choosing is different. $G$ acts on the marks by
+
+$$a \cdot (g, y) = (aga^{-1},\ a \cdot y) ,$$
+
+since $aga^{-1}$ fixes $a \cdot y$ when $g$ fixes $y$. This action carries each fibre to itself. It is free and transitive on the fibres when the original action is free, for then the marks over $O$ are the pairs $(e, y)$ and $a \cdot (e, y) = (e, a \cdot y)$. In general it is not transitive: it never carries a mark $(e, y)$ to a mark whose first entry is not $e$. In our example, where $G$ is abelian, it sends $(g, y)$ to $(g, a \cdot y)$, and over the orbit $\lbrace 1, 2 \rbrace$ the four marks fall into two orbits of two.
+
+So the fibres over the orbits are equal in size, and each can be identified with $G$; but the identification is chosen, and the action that comes with the data does not make it. The equality of sizes is orbit and stabiliser in balance at each point separately.
 
 The theorem has a second proof, which begins from the third map and does not find it at the end.
 
@@ -123,7 +139,7 @@ We return to the question that sent us here. Let $H$ and $K$ be subgroups of $G$
 
 ::atom grp.actions.orbits-on-cosets-are-double-cosets
 
-The orbits have $[H : H \cap gKg^{-1}]$ points, a number that varies with $g$, so that dividing $[G : K]$ by anything will not count them. But we no longer need the orbits to be of one size. We need to know how many cosets each element of $H$ fixes.
+The orbit of $gK$ has $[H : H \cap gKg^{-1}]$ points, a number that can vary with $g$. It need not: when $K$ is normal in $G$ the subgroup $H \cap gKg^{-1}$ is $H \cap K$ for every $g$, and different subgroups may in any case have one order. But nothing ensures a common orbit size, and without one there is nothing by which to divide $[G : K]$. We no longer need the orbits to be of one size. We need to know how many cosets each element of $H$ fixes.
 
 ::check check-07
 
@@ -137,7 +153,11 @@ With that, the theorem of section 2 applies as it stands.
 
 In the first row there is a single double coset, which is to say $HK = G$. That agrees with the product formula: $|HK| = 3 \cdot 2 / 1 = 6$.
 
-Part 2 of the theorem deserves a second look, because $H$ and $K$ enter it more evenly than the derivation suggests. To give a pair $(h, g)$ with $g^{-1}hg \in K$ is to give a triple $(h, g, k)$ with $h \in H$, $k \in K$ and $hg = gk$; the element $k$ is $g^{-1}hg$. Now double cosets are orbits in a second way: the group $H \times K$ acts on $G$ by $(h, k) \cdot g = hgk^{-1}$, and the orbit of $g$ is $HgK$. For this action $(h, k)$ fixes $g$ exactly when $hgk^{-1} = g$, that is, when $hg = gk$. So the triples are the marks of the grid for $H \times K$ acting on $G$, and part 2 is the theorem of section 2 for that action, where the group has order $|H| \cdot |K|$. The two ways of seeing a double coset as an orbit lead to one count.
+Part 2 of the theorem deserves a second look, because $H$ and $K$ enter it more evenly than the derivation suggests. To give a pair $(h, g)$ with $g^{-1}hg \in K$ is to give a triple $(h, g, k)$ with $h \in H$, $k \in K$ and $hg = gk$; the element $k$ is $g^{-1}hg$. Now double cosets are orbits in a second way: the group $H \times K$ acts on $G$ by $(h, k) \cdot g = hgk^{-1}$, and the orbit of $g$ is $HgK$. This is an action, and the inverse is what makes it one:
+
+$$(h_1, k_1) \cdot \bigl( (h_2, k_2) \cdot g \bigr) = h_1 (h_2 g k_2^{-1}) k_1^{-1} = (h_1 h_2)\, g\, (k_1 k_2)^{-1} = (h_1 h_2,\ k_1 k_2) \cdot g ,$$
+
+and $(e, e) \cdot g = g$. The orbit of $g$ is the set of all $hgk^{-1}$, which is $HgK$ because $k^{-1}$ runs over $K$ as $k$ does. For this action $(h, k)$ fixes $g$ exactly when $hgk^{-1} = g$, that is, when $hg = gk$. So the triples are the marks of the grid for $H \times K$ acting on $G$, and part 2 is the theorem of section 2 for that action, where the group has order $|H| \cdot |K|$. The two ways of seeing a double coset as an orbit lead to one count.
 
 ::problem x.grp.actions.orbit-counting.09
 
@@ -149,7 +169,7 @@ Two formulas now stand beside each other, and both are sums. The other is one yo
 
 ::atom grp.actions.orbit-equation
 
-The orbit equation has one term for each orbit, and to write it down one must already know the orbits, or at least a representative of each. Orbit counting has one term for each element of the group, and asks nothing about the orbits. The first is of little use for counting orbits. Its strength lies elsewhere: every term divides $|G|$, so that when $|G|$ is a power of a prime the equation becomes a congruence, and congruences prove that fixed points exist. That is another subject, and it begins where this one stops.
+The orbit equation has one term for each orbit, and to write it down one must already know the orbits, or at least a representative of each. Orbit counting has one term for each element of the group, and asks nothing about the orbits. The first is of little use for counting orbits. Its strength lies elsewhere: every term divides $|G|$. When $|G|$ is a power of a prime $p$, each index in the second sum is therefore a power of $p$ and is at least $2$, so it is divisible by $p$, and the equation becomes the congruence $|X^G| \equiv |X| \pmod p$. If $p$ does not divide $|X|$, there must then be a fixed point. The condition is needed: a group of order $p$ acting on itself by left multiplication has none. That is another subject, and it begins where this one stops.
 
 The action that leads there is the action of a group on itself by conjugation, $g \cdot x = gxg^{-1}$. Its orbits are the conjugacy classes, and $g$ fixes $x$ exactly when $gx = xg$. Try the theorem on it.
 

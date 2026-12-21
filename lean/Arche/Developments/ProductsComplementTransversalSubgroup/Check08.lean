@@ -20,7 +20,7 @@ theorem certificate :
     (∀ g : S, g ∈ alternatingGroup (Fin 4) ∨ g*t ∈ alternatingGroup (Fin 4)) ∧
     t*t = 1 ∧ t ≠ 1 ∧ d*d = 1 ∧ d ≠ 1 ∧
     V.card = 4 ∧ r*r ∈ V ∧ r*r ≠ 1 ∧
-    F.card = 6 ∧ (∀ f ∈ F, f 3 = 3) ∧
+    F.card = 6 ∧ (∀ g : S, g ∈ F ↔ g 3 = 3) ∧
     (∀ v ∈ V, v 3 = 3 → v = 1) ∧
     ((V ×ˢ F).image (fun p => p.1*p.2)).card = 24 ∧
     c*c*c = 1 ∧ ((V ×ˢ ({1,c,c*c} : Finset S)).image (fun p => p.1*p.2)).card = 12 := by

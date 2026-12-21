@@ -41,7 +41,7 @@ is a surjective homomorphism: the rule $(aN)(bN) = abN$ by which cosets are mult
 
 The two facts do not speak to each other. A transversal is a set of representatives of the elements of a group, and it is chosen with no regard to the multiplication of that group. The product of the representatives of two cosets $aN$ and $bN$ lies in the coset $abN$, but it need not be the representative that was chosen there.
 
-This development asks when the choice can be made so that this never happens: so that the chosen elements, one from each coset, are closed under the multiplication of $G$ and form a subgroup. When it can, the group $G/N$, which was built out of $G$ as a set of subsets, is found again inside $G$ as a set of elements. We begin with the smallest quotients there are.
+This development asks when the choice can be made so that this never happens: so that the chosen elements, one from each coset, are closed under the multiplication of $G$ and form a subgroup. When it can, the group $G/N$, which was built out of $G$ as a set of subsets, is found again inside $G$ as a set of elements. We begin with quotients of order $2$, the smallest after the trivial one.
 
 ::atom grp.products.pair-c4-and-s3-over-c2
 
@@ -61,7 +61,7 @@ Here is the definition.
 
 ::atom grp.products.complement
 
-The definition does not mention cosets. It imposes two conditions on the pair, $NH = G$ and $N \cap H = \lbrace e \rbrace$, and its second part announces that together they say what we have been asking for. Its first part also uses the words *extension* and *internal semidirect product*; of these we shall need only the notation $G = N \rtimes H$, in section 4. The sections and retractions of its third part are not used in this development.
+The definition does not mention cosets. It imposes two conditions on the pair, $NH = G$ and $N \cap H = \lbrace e \rbrace$, and its second part announces that together they say what we have been asking for. Its first part also uses the words *extension* and *internal semidirect product*; of these we shall need only the notation $G = N \rtimes H$, in section 4. The sections and retractions of its third part are not needed for the argument that follows.
 
 ::check check-02
 
@@ -127,7 +127,7 @@ The third part of the theorem contains two maps: the isomorphism $h \mapsto hN$ 
 
 ::atom grp.products.semidirect-unique-factorisation.proof-project-onto-h
 
-This second proof establishes the short statement and no more. It does not show that every $g$ is $h n'$ in one way, nor that each coset holds one element of $H$, nor that all complements of $N$ are isomorphic; those are parts of the long statement, and of the two proofs shown only the first proves them. The library compares the two.
+This second proof is aimed at the short statement and stops when it is reached. The long statement says three things more, which only the first proof draws out, though each is now a short step away. Every $g$ is $h n'$ in one way: $nh = h(h^{-1} n h)$ is such an expression, and $h n' = (h n' h^{-1}) h$ shows that $h$, and then $n'$, is determined by $g$ through the factorisation of Step 1. Each coset holds one element of $H$: by section 1 this says the same as that $h \mapsto hN$ is an isomorphism. And all complements of $N$ are isomorphic to each other, since each is isomorphic to $G/N$. The library compares the two proofs.
 
 ::atom grp.products.semidirect-unique-factorisation.proof-project-onto-h.comparison
 

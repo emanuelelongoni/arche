@@ -22,7 +22,8 @@ def pair (x : G) (hx : x*x = 1) : Subgroup G where
     · exact Or.inr (inv_eq_of_mul_eq_one_right hx)
 
 theorem certificate :
-    Nonempty ({x : G // x ∉ N ∧ x*x = 1} ≃ {H : Subgroup G // transversal N H}) := by
+    ∃ e : {x : G // x ∉ N ∧ x*x = 1} ≃ {H : Subgroup G // transversal N H},
+      ∀ x y, y ∈ (e x).val ↔ y = 1 ∨ y = x.val := by
   let f : {x : G // x ∉ N ∧ x*x = 1} → {H : Subgroup G // transversal N H} :=
     fun x => ⟨pair x.val x.property.2, by
       constructor
@@ -34,7 +35,7 @@ theorem certificate :
         rintro y ⟨(rfl | rfl),hy⟩
         · exact (hy N.one_mem).elim
         · rfl⟩
-  refine ⟨Equiv.ofBijective f ⟨?_, ?_⟩⟩
+  refine ⟨Equiv.ofBijective f ⟨?_, ?_⟩, fun _ _ => Iff.rfl⟩
   · intro x y he
     apply Subtype.ext
     have hm : x.val ∈ (f y).val := he ▸ (show x.val ∈ (f x).val from Or.inr rfl)

@@ -3,7 +3,7 @@ kind: example
 cluster: products
 status: draft
 title: The quotient map as a family of torsors
-gist: Every section of the projection onto a quotient group gives coordinates on the group as a set, and the coordinates respect the product exactly when the section is homomorphic.
+gist: Every section of the projection onto a quotient group gives coordinates on the group as a set, and in them the group is a semidirect product exactly when the section is homomorphic.
 body: |-
   *The cosets as torsors*
 
@@ -31,10 +31,12 @@ body: |-
 
   In the semidirect product $N \rtimes_\psi G/N$ of [[grp.products.semidirect-product]] the product is $(n_1, x_1)(n_2, x_2) = (n_1\, \psi_{x_1}(n_2),\ x_1 x_2)$. So the map $(n, x) \mapsto n\, s(x)$, which is $\Phi_s$ with its two coordinates written in the other order, is a homomorphism $N \rtimes_\psi G/N \to G$; being a bijection, it is an isomorphism of groups.
 
+  Only a homomorphic section does this. If $(n, x) \mapsto n\, s(x)$ is an isomorphism to $G$ from a semidirect product $N \rtimes_\theta G/N$, for any action $\theta$ of $G/N$ on $N$, then $s(x)$ is the image of $(e, x)$, and $(e, x_1)(e, x_2) = (e, x_1 x_2)$ gives $s(x_1)\, s(x_2) = s(x_1 x_2)$. For any other section the product in coordinates keeps the extra factor $s(x_1)\, s(x_2)\, s(x_1 x_2)^{-1}$, an element of $N$ that is not always $e$.
+
   *Two small cases*
 
   - (a) Let $G = S_3$ and $N = A_3$. The two cosets are $A_3$ and the set of the three transpositions. The section with $s(A_3) = e$ and $s$ of the other coset equal to $(1\,2)$ is homomorphic, because $(1\,2)^2 = e$. Here $\psi$ sends the non-identity coset to conjugation by $(1\,2)$, which exchanges $(1\,2\,3)$ and $(1\,3\,2)$, and the map $(n, x) \mapsto n\, s(x)$ is an isomorphism from $A_3 \rtimes_\psi S_3/A_3$ to $S_3$.
-  - (b) Let $G = \langle a \rangle$ be cyclic of order $4$ and $N = \lbrace e, a^2 \rbrace$. The cosets are $N$ and $aN = \lbrace a, a^3 \rbrace$, and there are four sections, each a bijection $\Phi_s$ from a set of $2 \cdot 2$ pairs to $G$. None is homomorphic: $aN$ has square $N$ in $G/N$, so a homomorphic section would send $aN$ to an element of $aN$ with square $e$, and $a^2 = (a^3)^2 \ne e$. The coordinates exist for each of the four sections, and for none of them is $s(x_1)\, s(x_2) = s(x_1 x_2)$ for all $x_1, x_2$.
+  - (b) Let $G = \langle a \rangle$ be cyclic of order $4$ and $N = \lbrace e, a^2 \rbrace$. The cosets are $N$ and $aN = \lbrace a, a^3 \rbrace$, and there are four sections, each giving a bijection $\Phi_s$ from a set of $2 \cdot 2$ pairs to $G$. None is homomorphic: $aN$ has square $N$ in $G/N$, so a homomorphic section would send $aN$ to an element of $aN$ with square $e$, and $a^2 = (a^3)^2 \ne e$. The coordinates exist for each of the four sections, and for none of them is $s(x_1)\, s(x_2) = s(x_1 x_2)$ for all $x_1, x_2$.
 parts:
 - id: torsors
   title: The cosets as torsors
@@ -44,7 +46,7 @@ parts:
   reason: A point chosen in each coset turns each coset into a copy of $N$.
 - id: homomorphic
   title: What a homomorphic section adds
-  reason: Only when the chosen points multiply like the cosets does the product of $G$ take a closed form in the coordinates.
+  reason: When the chosen points multiply like the cosets, and only then, the product of $G$ in the coordinates is that of a semidirect product.
 - id: cases
   title: Two small cases
   reason: The symmetric group on three letters has a homomorphic section over its subgroup of index two and the cyclic group of order four has none.
@@ -90,4 +92,4 @@ relations:
 lean:
   path: lean/Arche/Lessons/Products/QuotientMapAsFamilyOfTorsors.lean
   declaration: Arche.Lessons.Products.QuotientMapAsFamilyOfTorsors.certificate
-  scope: "For any section, proves bijectivity of the coordinates and equivalence of multiplicativity of the section with the displayed twisted product formula. Does not bundle the action or the semidirect isomorphism or enumerate the small cases."
+  scope: "For any section of the projection: the coordinate map is a bijection; the section is a homomorphism exactly when the displayed twisted product formula holds, and exactly when the coordinate map is an isomorphism to G from N ⋊ G/N for some action of G/N on N. The torsor action of the first part and the two small cases are not covered."

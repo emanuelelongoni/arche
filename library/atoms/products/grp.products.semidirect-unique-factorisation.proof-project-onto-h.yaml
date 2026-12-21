@@ -40,6 +40,7 @@ steps:
   output: The map $\pi$ is surjective, restricts to the identity on $H$, and has kernel $N$.
   after:
   - s1
+  - s2
 - id: s4
   title: The quotient
   output: The map $h \mapsto hN$ is an isomorphism $H \to G/N$.
@@ -96,6 +97,9 @@ annotations:
   packaging:
   - Direct.
 requires:
+- atom: grp.products.semidirect-decomposition
+  capability: state
+  reason: The argument opens by unfolding $G = N \rtimes H$ into normality of $N$, full product and trivial intersection.
 - atom: grp.products.unique-representation-iff-trivial-intersection
   capability: apply
   reason: Make the projection well defined from the trivial intersection and G=NH.

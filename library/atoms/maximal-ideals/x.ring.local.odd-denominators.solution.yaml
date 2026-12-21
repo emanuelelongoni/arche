@@ -1,0 +1,70 @@
+id: x.ring.local.odd-denominators.solution
+kind: solution
+cluster: maximal-ideals
+status: draft
+title: Read invertibility from numerator parity
+gist: Among fractions with odd denominator, those with even numerator form the unique maximal ideal.
+body: |-
+  *Answer*
+
+  The fractions form a unital subring of $\mathbb Q$. With the denominator odd, an odd numerator gives a unit and an even numerator gives a nonunit. The latter fractions form the unique maximal ideal. In particular $3/5$ has inverse $5/3$, whereas $2/5$ has no inverse in this ring.
+
+  *The argument*
+
+  *Step 1.* $A$ is a commutative subring containing one. The elements $0/1$ and $1/1$ belong, and negation changes only the numerator. For odd $b,d$, the same odd denominator works for both calculations.
+  $$\frac ab+\frac cd=\frac{ad+bc}{bd},\qquad \frac ab\frac cd=\frac{ac}{bd}.$$
+  This proves closure. The other ring laws hold because they hold in $\mathbb Q$.
+
+  *Step 2.* $a/b$ is a unit precisely when $a$ is odd. An odd $a$ is nonzero, and the reciprocal $b/a$ then has an allowed denominator. Conversely, if $c/d$ with $d$ odd were an inverse, we would have
+  $$\frac{ac}{bd}=1\quad\Longrightarrow\quad ac=bd.$$
+  The right side is odd. An even $a$ would make the left side even. This argument works for every representation with odd denominator, so no change of representation can evade the test.
+
+  *Step 3.* $A$ is local with maximal ideal consisting of the fractions with even numerator. If $a,c$ are even, both $ad$ and $bc$ are even. The displayed sum has even numerator and odd denominator. Thus nonunits are closed under addition. As $0\ne1$ in this subring, [[ring.local.criteria]] gives locality and [[ring.local.nonunits]] identifies the maximal ideal. In particular multiplying by any $c/d$ preserves the even numerator through the factor $ac$. $\blacksquare$
+requires:
+- atom: ring.local.criteria
+  capability: apply
+  reason: Apply the addition test to the common-denominator formula.
+- atom: ring.local.nonunits
+  capability: apply
+  reason: Identify the even-numerator fractions as the maximal ideal.
+source:
+  path: library/evidence/local-criteria.md
+  original: true
+references: []
+solves: x.ring.local.odd-denominators
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Keep denominators odd
+  output: $A$ is a commutative subring containing one.
+- id: s2
+  title: Test a proposed inverse
+  output: $a/b$ is a unit precisely when $a$ is odd.
+  after:
+  - s1
+- id: s3
+  title: Add the nonunits
+  output: $A$ is local with maximal ideal consisting of the fractions with even numerator.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The numerator and denominator are integers with denominator odd.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The operations are inherited from the rationals.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/LocalCriteria.lean
+  declaration: Arche.LocalCriteria.oddCase
+  scope: The subring oddDen is defined by existence of an odd denominator. oddUnit uses cross multiplication and
+    parity, and oddLocal proves locality and describes the maximal ideal for every representation.

@@ -1171,9 +1171,10 @@
         56
       ],
       "about": "Local ring: a commutative ring with exactly one maximal ideal; the set of nonunits of a ring.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Local ring: a commutative ring with exactly one maximal ideal; the set of nonunits of a ring."
+      "status": "exact",
+      "atoms": [
+        "ring.local"
+      ]
     },
     {
       "ticket": 432,
@@ -1184,12 +1185,18 @@
         57
       ],
       "about": "The maximal ideal of a local ring is the set of nonunits, and conversely a ring whose nonunits form an ideal is local.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The maximal ideal of a local ring is the set of nonunits, and conversely a ring whose nonunits form an ideal is local.",
+      "status": "exact",
+      "atoms": [
+        "ring.local.nonunits",
+        "ring.local.nonunits.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "\"All ideals lie in the nonunit set\" must read all proper ideals."
+        "fault": "false",
+        "note": "\"All ideals lie in the nonunit set\" must read all proper ideals.",
+        "where": "proof",
+        "corrected": [
+          "ring.local.nonunits.proof"
+        ]
       }
     },
     {
@@ -1201,11 +1208,16 @@
         57
       ],
       "about": "A nonzero commutative ring is local exactly when its nonunits form an ideal, which is then the maximal ideal.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A nonzero commutative ring is local exactly when its nonunits form an ideal, which is then the maximal ideal.",
+      "status": "exact",
+      "atoms": [
+        "ring.local.nonunits",
+        "ring.local.nonunits.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.local.nonunits.proof"
+        ]
       }
     },
     {
@@ -1217,9 +1229,10 @@
         57
       ],
       "about": "Every field is local.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Every field is local."
+      "status": "exact",
+      "atoms": [
+        "ring.local.field"
+      ]
     },
     {
       "ticket": 432,
@@ -1230,12 +1243,23 @@
         57
       ],
       "about": "The integers modulo a power of a prime are a local ring with the multiples of p as maximal ideal.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The integers modulo a power of a prime are a local ring with the multiples of p as maximal ideal.",
+      "status": "exact",
+      "atoms": [
+        "ring.local.prime-power"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The exponent must be at least 1: for exponent 0 the ring is zero and not local."
+        "fault": "edge-case",
+        "note": "The exponent must be at least 1: for exponent 0 the ring is zero and not local.",
+        "where": "claim",
+        "corrected": [
+          "ring.local.prime-power"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.local.prime-power"
+        ]
       }
     },
     {
@@ -1247,9 +1271,11 @@
         57
       ],
       "about": "The germs at 0 of continuous functions form a local ring whose nonunits are the germs vanishing at 0.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The germs at 0 of continuous functions form a local ring whose nonunits are the germs vanishing at 0."
+      "status": "exact",
+      "atoms": [
+        "ring.local.germs",
+        "ring.local.germs.proof"
+      ]
     },
     {
       "ticket": 432,
@@ -1260,9 +1286,10 @@
         57
       ],
       "about": "The rationals with odd denominator form a local ring.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The rationals with odd denominator form a local ring."
+      "status": "exact",
+      "atoms": [
+        "x.ring.local.odd-denominators.solution"
+      ]
     },
     {
       "ticket": 432,
@@ -1273,15 +1300,24 @@
         57
       ],
       "about": "Four equivalent conditions for a nonzero commutative ring: local; nonunits form an ideal; nonunits closed under addition; a or 1 - a is a unit for every a.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Four equivalent conditions for a nonzero commutative ring: local; nonunits form an ideal; nonunits closed under addition; a or 1 - a is a unit for every a.",
+      "status": "exact",
+      "atoms": [
+        "ring.local.criteria",
+        "ring.local.criteria.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "In the last step the proof says rx lies in M. It does not (otherwise 1 would). What is used, and true, is that rx is a nonunit because x is one."
+        "fault": "false",
+        "note": "In the last step the proof says rx lies in M. It does not (otherwise 1 would). What is used, and true, is that rx is a nonunit because x is one.",
+        "where": "proof",
+        "corrected": [
+          "ring.local.criteria.proof"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.local.criteria.proof"
+        ]
       }
     },
     {
@@ -2066,20 +2102,29 @@
         66
       ],
       "about": "The rationals with odd denominator form a ring; find its nonunits and show it is local.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The rationals with odd denominator form a ring; find its nonunits and show it is local.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.local.odd-denominators",
+        "x.ring.local.odd-denominators.solution"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The printed answer calls the set with odd numerators, which is the set of units, an ideal. The ideal is its complement: the fractions with even numerator and odd denominator."
+        "fault": "false",
+        "note": "The printed answer calls the set with odd numerators, which is the set of units, an ideal. The ideal is its complement: the fractions with even numerator and odd denominator.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.local.odd-denominators.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           66,
           66
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.local.odd-denominators.solution"
+        ]
       }
     },
     {
@@ -2112,16 +2157,21 @@
         67
       ],
       "about": "If R is local then so is its ring of formal power series, since a series is a unit exactly when its constant term is.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "If R is local then so is its ring of formal power series, since a series is a unit exactly when its constant term is.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.local.series",
+        "x.ring.local.series.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           66,
           67
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.local.series.solution"
+        ]
       }
     },
     {

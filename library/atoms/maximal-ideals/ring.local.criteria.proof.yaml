@@ -1,0 +1,79 @@
+id: ring.local.criteria.proof
+kind: proof
+cluster: maximal-ideals
+status: draft
+title: Express one using a maximal ideal and an outside element
+gist: A nonunit outside a maximal ideal would give two complementary nonunits.
+body: |-
+  *The idea*
+
+  The sum and complement tests are linked by the equation $a+(1-a)=1$. The hard direction is to recover an ideal from the complement test. Start with any maximal ideal and try to put a nonunit outside it. Adjoining that element must produce one. The expression for one then tells us which two elements to test.
+
+  *The argument*
+
+  *Step 1.* Locality is equivalent to the ideal condition, which implies closure under addition. The equivalence is [[ring.local.nonunits]]. An ideal is an additive subgroup, so if the nonunits form an ideal then the sum of any two of them is again a nonunit.
+
+  *Step 2.* Closure under addition implies the complement test. If $a$ and $1-a$ were both nonunits, their sum would be a nonunit. But
+  $$a+(1-a)=1,\qquad 1\cdot1=1.$$
+  The sum is therefore a unit, a contradiction.
+
+  *Step 3.* For a maximal ideal $M$ and $x\notin M$ there exist $m\in M$ and $r\in R$ with $m+rx=1$. Assume the complement test. Since $1\ne0$, the zero ideal is proper and has a maximal overideal $M$. Suppose a nonunit $x$ lies outside $M$. The set of sums $m+rx$ is an ideal. Subtraction combines the two $M$ terms and subtracts the coefficients of $x$, while multiplication by $t$ gives $tm+(tr)x$. This ideal contains $M$ and also $x=0+1x$. Maximality gives
+  $$M+Rx=R,$$
+  so one has the required expression.
+
+  *Step 4.* The nonunits form the ideal $M$. The product $rx$ cannot be a unit. Otherwise $(rx)v=1$ would give $x(rv)=1$ by commutativity, contradicting the choice of $x$. The complement test now makes
+  $$1-rx=m$$
+  a unit. But $m$ belongs to the proper ideal $M$, which contains no unit. Hence every nonunit belongs to $M$, and every member of $M$ is a nonunit. The ideal condition follows, completing the equivalence. $\blacksquare$
+requires:
+- atom: ring.local.nonunits
+  capability: apply
+  reason: Identify the local and ideal conditions before passing to the additive test.
+- atom: ring.local
+  capability: apply
+  reason: Exclude a unit from the chosen maximal ideal and use maximality of that ideal.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Check the enlarged ideal by subtraction and multiplication.
+source:
+  path: library/evidence/local-criteria.md
+  original: true
+references: []
+proves: ring.local.criteria
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Use the ideal criterion
+  output: Locality is equivalent to the ideal condition, which implies closure under addition.
+- id: s2
+  title: Rule out a sum of one
+  output: Closure under addition implies the complement test.
+- id: s3
+  title: Enlarge a maximal ideal
+  output: For a maximal ideal $M$ and $x\notin M$ there exist $m\in M$ and $r\in R$ with $m+rx=1$.
+- id: s4
+  title: Test the complement of the multiple
+  output: The nonunits form the ideal $M$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: R is commutative with identity.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: The identity differs from zero, ensuring a maximal ideal exists.
+  used_in:
+  - s3
+- hypothesis: For the last implication every element or its complement is a unit.
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Rings/LocalCriteria.lean
+  declaration: Arche.LocalCriteria.four
+  scope: Combines two, add, choose and back. The last uses Ideal.IsMaximal.exists_inv to write one as the sum of
+    a multiple and a member of the ideal.

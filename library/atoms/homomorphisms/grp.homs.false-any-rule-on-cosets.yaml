@@ -3,11 +3,31 @@ kind: refuted-claim
 cluster: homomorphisms
 status: draft
 body: |-
-  **False: "a homomorphism $f$ on $G$ gives a map $aN \mapsto f(a)$ on $G/N$, for any normal subgroup $N$" (the hypothesis $N \subseteq \ker f$, dropped).**
+  *The false claim*
 
-  *Why it is tempting.* The formula $aN \mapsto f(a)$ can always be written down, and for $N = \ker f$ it is the first isomorphism theorem.
+  Let $f : G \to H$ be a homomorphism and $N$ a normal subgroup of $G$. The claim is that $aN \mapsto f(a)$ is a map on $G/N$, for any such $N$. This is [[grp.homs.quotient-universal-property]] with the hypothesis $N \subseteq \ker f$ dropped.
+
+  *Why it is tempting*
+
+  The formula $aN \mapsto f(a)$ can always be written down, and for $N = \ker f$ it is the first isomorphism theorem.
 source:
   path: lessons/groups/homomorphisms/05-first-isomorphism.md
   first: 478
   last: 486
-references: []
+references:
+- grp.homs.quotient-universal-property
+title: A rule on cosets need not be a map
+gist: Writing a formula on cosets does not make it a map; the subgroup has to lie in the kernel.
+parts:
+- id: claim
+  title: The false claim
+  reason: It keeps every hypothesis of the universal property except the inclusion of $N$ in the kernel.
+- id: temptation
+  title: Why it is tempting
+  reason: The formula is the one that the first isomorphism theorem uses, where the inclusion holds
+    by the choice of $N$.
+relations:
+- relation: contrasts-with
+  target: grp.homs.quotient-universal-property
+  reason: Part 1 of the universal property says that the rule $aN \mapsto f(a)$ is a map exactly when
+    $N \subseteq \ker f$; the claim drops that condition.

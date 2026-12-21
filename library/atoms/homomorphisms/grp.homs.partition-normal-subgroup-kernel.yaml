@@ -1,0 +1,119 @@
+id: grp.homs.partition-normal-subgroup-kernel
+kind: comparison
+cluster: homomorphisms
+status: draft
+title: Compatible partition, normal subgroup, kernel
+gist: A partition of a group whose blocks multiply, a normal subgroup, and a surjective homomorphism taken up
+  to an isomorphism of its target each determine the other two.
+body: |-
+  *Three descriptions*
+
+  Fix a group $G$. Three kinds of thing attached to $G$ are compared.
+
+  (a) A compatible partition of $G$: a partition of $G$ into blocks such that the block containing a product $ab$ depends only on the block of $a$ and the block of $b$ ([[grp.cosets.compatible-partition]]).
+
+  (b) A normal subgroup of $G$ ([[grp.cosets.normal-subgroup]]).
+
+  (c) A surjective homomorphism out of $G$: a group $H$ together with a homomorphism $f$ from $G$ onto $H$. Two of them, $f : G \to H$ and $f' : G \to H'$, are counted as the same when there is an isomorphism $\theta : H \to H'$ with $\theta \circ f = f'$. Counting as the same is an equivalence relation, because the identity map of a group is an isomorphism, the inverse of an isomorphism is an isomorphism ([[grp.homs.inverse-of-isomorphism]]), and so is the composite of two.
+
+  *The three matchings*
+
+  *Between (a) and (b).* A compatible partition is sent to its block containing $e$. A normal subgroup $N$ is sent to the partition of $G$ into the cosets of $N$. By [[grp.cosets.compatible-partition-is-normal-cosets]] the first rule produces a normal subgroup, the second a compatible partition, and each undoes the other: the blocks of a compatible partition are the cosets of its block of $e$, and the block of $e$ among the cosets of $N$ is $N$. [[grp.order.congruence-on-group]] states the same bijection for relations in place of partitions: $N$ is sent to the relation that holds between $x$ and $y$ when $x^{-1} y \in N$, and a congruence is sent to its class of $e$.
+
+  *Between (b) and (c).* A surjective homomorphism is sent to its kernel, which is a normal subgroup by part 1 of [[grp.homs.kernel-normal]]. A normal subgroup $N$ is sent to the projection $\pi_N : G \to G/N$, which is a surjective homomorphism with kernel $N$ ([[grp.homs.canonical-projection]]). Two facts make these rules a matching.
+
+  First, every surjective homomorphism $f : G \to H$ with kernel $N$ counts as the same as $\pi_N$. By [[grp.homs.first-isomorphism]] the rule $\bar f(aN) = f(a)$ is an isomorphism from $G/N$ to the image of $f$, which is $H$; and $\bar f(aN) = f(a)$ says that $\bar f \circ \pi_N = f$. So $\theta = \bar f$ will do.
+
+  Second, two surjective homomorphisms that count as the same have the same kernel. If $\theta \circ f = f'$ with $\theta$ an isomorphism, then $f'(a) = e$ means $\theta(f(a)) = e$, and this holds exactly when $f(a) = e$, because $\theta$ is injective and sends the identity to the identity.
+
+  By the second fact the kernel depends only on the class of a surjective homomorphism. By the first, two surjective homomorphisms with the same kernel $N$ both count as the same as $\pi_N$, and so as each other. And every normal subgroup $N$ is the kernel of $\pi_N$. So the classes in (c) correspond one to one to the normal subgroups of $G$, each class to the common kernel of its members.
+
+  *Between (a) and (c).* A surjective homomorphism is sent to the partition of $G$ into its fibres, the sets on which it is constant. By [[grp.homs.fibres-of-homomorphism]] the fibres are the cosets of the kernel, so this rule is the kernel followed by the matching between (b) and (a), and nothing new has to be proved. In the other direction, a compatible partition with block $N$ of $e$ is sent to the map that takes each element to its block; by part 1 of [[grp.cosets.compatible-partition-is-normal-cosets]] the group of blocks is $G/N$, so this map is $\pi_N$.
+
+  So a compatible partition, a normal subgroup and a surjective homomorphism taken up to an isomorphism of its target are three descriptions of one thing.
+
+  *What each description is for*
+
+  The partition shows why the condition is forced. It starts from the wish to multiply blocks through their members and assumes nothing else; that the block of $e$ is then a subgroup closed under conjugation is a conclusion (part 2 of [[grp.cosets.compatible-partition-is-normal-cosets]]) and not a definition someone chose.
+
+  The subgroup is what one tests. Whether $g n g^{-1} \in N$ for all $g \in G$ and $n \in N$ is a question about elements of $G$, and it can be settled by computing in $G$. [[grp.cosets.normal-subgroup]] gives six further conditions equivalent to this one.
+
+  The map is what one uses. A subgroup is proved normal by exhibiting it as a kernel ([[tech.show-normal-as-a-kernel]]). A quotient $G/N$ is identified with a known group by writing a homomorphism on $G$ ([[tech.identify-a-quotient-by-a-surjection]]). And the homomorphisms out of $G/N$ are the homomorphisms out of $G$ whose kernel contains $N$ (part 3 of [[grp.homs.quotient-universal-property]]).
+
+  *What the third description costs*
+
+  A surjective homomorphism carries a target group, and the target is fixed only up to the isomorphisms $\theta$. Two homomorphisms from $G$ onto one group with one kernel need not be equal. On $C_3 = \langle a \rangle$ the identity map and the map $x \mapsto x^{-1}$ are both surjective homomorphisms $C_3 \to C_3$ with trivial kernel, and they differ at $a$. They count as the same, with $\theta$ the map $x \mapsto x^{-1}$. Part (c) of [[x.grp.homs.first-isomorphism.04]] asks about this. A homomorphism that is not surjective fits description (c) after its target is replaced by its image, which changes neither its kernel nor its fibres.
+source:
+  path: docs/vision/maps/quotients.md
+  original: true
+parts:
+- id: descriptions
+  title: Three descriptions
+  reason: 'The third needs a convention before it can be matched with the others: which surjective homomorphisms
+    are counted as one.'
+- id: matchings
+  title: The three matchings
+  reason: Two of the matchings are theorems already proved, and the third is the composite of the other two.
+- id: uses
+  title: What each description is for
+  reason: The partition explains the condition, the subgroup tests it and the map applies it.
+- id: cost
+  title: What the third description costs
+  reason: Only the map carries extra data, a target group, and that is why it is taken up to isomorphism.
+requires:
+- atom: grp.cosets.compatible-partition-is-normal-cosets
+  capability: state
+  reason: It is the matching between compatible partitions and normal subgroups, quoted in both directions.
+- atom: grp.cosets.compatible-partition
+  capability: read
+  reason: Description (a) is this definition, and the group of blocks is taken from it.
+- atom: grp.cosets.normal-subgroup
+  capability: state
+  reason: Description (b); its conjugation condition is the test named in the third part.
+- atom: grp.homs.kernel-normal
+  capability: state
+  reason: Part 1 makes the kernel of a surjective homomorphism a normal subgroup.
+- atom: grp.homs.canonical-projection
+  capability: state
+  reason: The projection onto $G/N$ is the surjective homomorphism with kernel $N$ that every other one is compared
+    with.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Applied to a surjective homomorphism, it supplies the isomorphism $\theta$ from $G/N$ to the target.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: state
+  reason: It identifies the partition into fibres with the partition into cosets of the kernel.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: read
+  reason: The inverse of an isomorphism is an isomorphism, which makes counting as the same a symmetric relation.
+relations:
+- relation: illuminates
+  target: grp.order.congruence-on-group
+  reason: That theorem is the matching between (a) and (b) with a congruence in place of a compatible partition.
+- relation: uses
+  target: grp.homs.quotient-universal-property
+  reason: Part 3 describes the homomorphisms out of $G/N$ as those out of $G$ whose kernel contains $N$.
+- relation: uses
+  target: tech.show-normal-as-a-kernel
+  reason: It is the use of description (c) to prove a statement of description (b).
+- relation: uses
+  target: tech.identify-a-quotient-by-a-surjection
+  reason: It is the use of description (c) to name the group of blocks.
+- relation: illuminates
+  target: x.grp.homs.first-isomorphism.04
+  reason: Part (c) of that problem asks whether two homomorphisms with one kernel and one image are equal; the
+    identity and inversion on $C_3$ show they need not be.
+references:
+- grp.cosets.compatible-partition
+- grp.cosets.normal-subgroup
+- grp.homs.inverse-of-isomorphism
+- grp.cosets.compatible-partition-is-normal-cosets
+- grp.order.congruence-on-group
+- grp.homs.kernel-normal
+- grp.homs.canonical-projection
+- grp.homs.first-isomorphism
+- grp.homs.fibres-of-homomorphism
+- tech.show-normal-as-a-kernel
+- tech.identify-a-quotient-by-a-surjection
+- grp.homs.quotient-universal-property
+- x.grp.homs.first-isomorphism.04

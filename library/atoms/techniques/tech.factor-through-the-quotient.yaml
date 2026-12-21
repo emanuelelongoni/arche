@@ -2,15 +2,41 @@ id: tech.factor-through-the-quotient
 kind: technique
 cluster: techniques
 status: draft
-body: To define a homomorphism out of G/N, define one out of G and check that N lies in its kernel; the
-  map on the quotient then exists and is unique.
+body: |-
+  *When to use it*
+
+  A map is wanted whose source is a quotient group $G/N$; for instance an abelianisation, or a group given by a presentation.
+
+  *The method*
+
+  To define a homomorphism out of $G/N$, define one out of $G$ and check that $N$ lies in its kernel; the map on the quotient then exists and is unique. In detail: let $N$ be a normal subgroup of $G$ and $f : G \to H$ a homomorphism with $f(n) = e$ for every $n \in N$. By [[grp.homs.quotient-universal-property]] there is exactly one map $g : G/N \to H$ with $g(aN) = f(a)$ for all $a \in G$, and it is a homomorphism with the same image as $f$.
+
+  *What to check*
+
+  (a) $f$ is a homomorphism on $G$.
+
+  (b) $f(n) = e$ for every $n \in N$. The kernel of $f$ is a subgroup, so it is enough to check this for $n$ in a set that generates $N$.
+
+  Nothing is checked on cosets. Without (b) the rule $aN \mapsto f(a)$ is not a map at all ([[grp.homs.false-any-rule-on-cosets]]).
+
+  *What it does not give*
+
+  The map $g$ need not be injective. Its kernel is $(\ker f)/N$, so $g$ is injective exactly when $N$ is the whole kernel of $f$, and that is a separate check.
+
+  *An application*
+
+  [[grp.homs.first-isomorphism.proof-universal-property]] applies the method to a homomorphism $f$ with $N = \ker f$. Check (b) then holds by the definition of the kernel, and the separate check for injectivity holds by the choice of $N$, so $g$ is an injective homomorphism from $G/\ker f$ onto the image of $f$.
+
+  *What it is not*
+
+  [[tech.identify-a-quotient-by-a-surjection]] aims at an isomorphism from $G/N$ to a given group and has to prove that the kernel equals $N$ and that the map is onto. [[tech.check-well-definedness]] is the check done by hand on two names of one coset; the present method replaces it by condition (b), which is checked inside $G$.
 source:
   path: lessons/techniques/registry.yaml
 details:
   id: tech.factor-through-the-quotient
   name: Factor through the quotient (the universal property of G/N)
-  move: To define a homomorphism out of G/N, define one out of G and check that N lies in its kernel;
-    the map on the quotient then exists and is unique.
+  move: To define a homomorphism out of G/N, define one out of G and check that N lies in its kernel; the map on the
+    quotient then exists and is unique.
   cue: A map is wanted whose source is a quotient group, an abelianisation or a group given by a presentation.
   instances:
   - grp.homs.quotient-universal-property
@@ -26,9 +52,14 @@ details:
   - tech.work-in-a-quotient
 requires:
 - atom: grp.homs.quotient-universal-property
-  capability: read
-  reason: Gives the kernel condition guaranteeing a unique descended map.
-references: []
+  capability: apply
+  reason: Gives the kernel condition that guarantees exactly one map on the quotient, and says that it is a homomorphism.
+references:
+- grp.homs.quotient-universal-property
+- grp.homs.false-any-rule-on-cosets
+- grp.homs.first-isomorphism.proof-universal-property
+- tech.identify-a-quotient-by-a-surjection
+- tech.check-well-definedness
 relations:
 - relation: catalogue-instance
   target: grp.free.von-dyck
@@ -60,3 +91,31 @@ relations:
 - relation: confusable-with
   target: tech.work-in-a-quotient
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: contrasts-with
+  target: grp.homs.false-any-rule-on-cosets
+  reason: That refuted claim is the method with check (b) left out.
+- relation: illuminates
+  target: grp.homs.first-isomorphism.proof-universal-property
+  reason: That proof is the method applied with $N$ equal to the whole kernel.
+title: Factor through the quotient
+gist: A homomorphism out of a quotient is obtained from one on the group that sends the subgroup to the identity.
+grain: tactic
+parts:
+- id: cue
+  title: When to use it
+  reason: The elements of the source are cosets, so a formula written on them would depend on a choice of names.
+- id: method
+  title: The method
+  reason: The universal property turns a check on the elements of $N$ into existence and uniqueness of the map on $G/N$.
+- id: checks
+  title: What to check
+  reason: Condition (b) is a statement about elements of $G$, and generators of $N$ suffice for it.
+- id: limits
+  title: What it does not give
+  reason: An inclusion of $N$ in the kernel says nothing about elements of the kernel outside $N$.
+- id: use
+  title: An application
+  reason: Taking $N$ to be the whole kernel is the case in which the induced map is injective.
+- id: contrast
+  title: What it is not
+  reason: One neighbour needs equality of $N$ with the kernel, and the other does the same check coset by coset.

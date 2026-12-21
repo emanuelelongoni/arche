@@ -3,11 +3,17 @@ kind: witness
 cluster: homomorphisms
 status: draft
 body: |-
+  *Two finite witnesses*
+
   The smallest is the homomorphism from the trivial group to $C_2$: the quotient has one element and the target has two. A less degenerate one: $f : \mathbb{Z}/2\mathbb{Z} \to \mathbb{Z}/4\mathbb{Z}$, $f(x + 2\mathbb{Z}) = 2x + 4\mathbb{Z}$. It is a homomorphism with trivial kernel and image $\lbrace 0, 2 \rbrace$, so $G/\ker f$ has two elements and $H$ has four.
+
+  *A witness that is not safe*
 
   The winding homomorphism $w : \mathbb{R} \to \mathbb{C}^{\times}$, $w(t) = e^{2\pi i t}$, of [[grp.homs.eg-circle-as-quotient]] is not a safe witness. Its image $\mathbb{T}$ is a proper subgroup of the target $\mathbb{C}^{\times}$, but for infinite groups a proper subgroup can be isomorphic to the whole group: $x \mapsto 2x$ is an isomorphism from $\mathbb{Z}$ onto its proper subgroup $2\mathbb{Z}$. So the conclusion $\mathbb{R}/\mathbb{Z} \cong \mathbb{T}$ of [[grp.homs.first-isomorphism]] does not by itself show that $\mathbb{R}/\mathbb{Z} \not\cong \mathbb{C}^{\times}$; a witness has to show that the quotient and the target differ as groups, as the finite witnesses do by counting. For $\mathbb{T}$ and $\mathbb{C}^{\times}$ the answer is a surprise, given in the solution of [[x.grp.homs.first-isomorphism.17]].
 
-  *Where the argument fails.* In [[grp.homs.first-isomorphism.proof-check-the-induced-map]], at "$\bar f$ is onto $\operatorname{im} f$": the elements reached are the values of $f$, and nothing reaches an element of $H$ outside $\operatorname{im} f$.
+  *Where the argument fails*
+
+  In [[grp.homs.first-isomorphism.proof-check-the-induced-map]], at the step showing that $\bar f$ is onto $\operatorname{im} f$: the elements reached are the values of $f$, and nothing reaches an element of $H$ outside $\operatorname{im} f$.
 source:
   path: lessons/groups/homomorphisms/05-first-isomorphism.md
   first: 487
@@ -18,3 +24,16 @@ references:
 - grp.homs.first-isomorphism
 - x.grp.homs.first-isomorphism.17
 - grp.homs.first-isomorphism.proof-check-the-induced-map
+title: A homomorphism that misses half of its target
+gist: An injective homomorphism from a group of order two into a group of order four has a quotient of
+  two elements and a target of four.
+parts:
+- id: witness
+  title: Two finite witnesses
+  reason: 'Counting separates the quotient from the target: one element against two, and two against four.'
+- id: caution
+  title: A witness that is not safe
+  reason: For infinite groups a proper image does not show that the quotient and the target differ as groups.
+- id: failure
+  title: Where the argument fails
+  reason: The step that proves surjectivity reaches the values of $f$ and nothing else.

@@ -3,32 +3,35 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof of the universal property.**
+  *The idea*
 
-  *Idea.* A map on $G$ comes from a map on the set of cosets exactly when it takes one value on each coset; for a homomorphism this happens exactly when it sends $N$ to $e$. Everything else is forced, because every element of $G/N$ is $\pi(a)$ for some $a$.
+  A map on $G$ comes from a map on the set of cosets exactly when it takes one value on each coset; for a homomorphism this happens exactly when it sends $N$ to $e$. Everything else is forced, because every element of $G/N$ is $\pi(a)$ for some $a$.
 
-  *Part 1.* (i) $\Rightarrow$ (ii). Let $a$ and $b$ lie in the same coset of $N$, so $b = an$ with $n \in N$. Then $f(b) = f(a) f(n) = f(a)$, because $f$ is a homomorphism and $n \in N \subseteq \ker f$.
+  *The argument*
 
-  (ii) $\Rightarrow$ (iii). For a coset $C$ of $N$ let $g(C)$ be the one value that $f$ takes on $C$. This defines a map $g : G/N \to H$ ([[grp.order.well-defined-map]]), and $g(aN) = f(a)$ because $a \in aN$.
+  *Step 1.* In part 1, (i) implies (ii): if $N \subseteq \ker f$ then $f$ is constant on each coset of $N$. Let $a$ and $b$ lie in the same coset of $N$, so $b = an$ with $n \in N$. Then $f(b) = f(a) f(n) = f(a)$, because $f$ is a homomorphism and $n \in N \subseteq \ker f$.
 
-  (iii) $\Rightarrow$ (i). Let $g$ be a map with $g(aN) = f(a)$ for all $a$, and let $n \in N$. Then $nN = N = eN$, so $f(n) = g(nN) = g(eN) = f(e) = e$. Hence $n \in \ker f$.
+  *Step 2.* (ii) implies (iii): if $f$ is constant on each coset of $N$ then $f$ factors through $G/N$. For a coset $C$ of $N$ let $g(C)$ be the one value that $f$ takes on $C$. This defines a map $g : G/N \to H$ ([[grp.order.well-defined-map]]), and $g(aN) = f(a)$ because $a \in aN$.
 
-  *Part 2.* *Uniqueness.* Every element of $G/N$ has the form $aN$, and the value of $g$ there is prescribed: $g(aN) = f(a)$. So two maps with the property agree everywhere.
+  *Step 3.* (iii) implies (i): if $f$ factors through $G/N$ then $N \subseteq \ker f$. Let $g$ be a map with $g(aN) = f(a)$ for all $a$, and let $n \in N$. Then $nN = N = eN$, so $f(n) = g(nN) = g(eN) = f(e) = e$. Hence $n \in \ker f$. This completes part 1.
 
-  *$g$ is a homomorphism.* For $a, b \in G$,
+  *Step 4.* In part 2, the map $g$ is the only one with $g(aN) = f(a)$ for all $a$. From this step to Step 8, conditions (i) to (iii) hold and $g : G/N \to H$ is a map with $g(aN) = f(a)$ for all $a \in G$, as part 2 supposes. Every element of $G/N$ has the form $aN$, and the value of $g$ there is prescribed: $g(aN) = f(a)$. So two maps with the property agree everywhere.
+
+  *Step 5.* $g$ is a homomorphism. For $a, b \in G$,
 
   $$g(aN \cdot bN) = g(abN) = f(ab) = f(a) f(b) = g(aN)\, g(bN),$$
 
   by the product in $G/N$ ([[grp.cosets.quotient-group]]), the property of $g$, the fact that $f$ is a homomorphism, and the property of $g$ again.
 
-  *Image.* $\operatorname{im} g = \lbrace g(aN) : a \in G \rbrace = \lbrace f(a) : a \in G \rbrace = \operatorname{im} f$.
+  *Step 6.* The image of $g$ is the image of $f$. $\operatorname{im} g = \lbrace g(aN) : a \in G \rbrace = \lbrace f(a) : a \in G \rbrace = \operatorname{im} f$.
 
-  *Kernel.* $g(aN) = e$ exactly when $f(a) = e$, that is when $a \in \ker f$. So $\ker g = \lbrace aN : a \in \ker f \rbrace$. Each such coset lies inside $\ker f$, because $N \subseteq \ker f$ and $\ker f$ is closed under products; and a coset $aN$ that lies inside $\ker f$ has $a \in \ker f$. So $\ker g$ is the set of cosets of $N$ contained in $\ker f$.
+  *Step 7.* The kernel of $g$ is the set of cosets of $N$ that lie in $\ker f$. $g(aN) = e$ exactly when $f(a) = e$, that is when $a \in \ker f$. So $\ker g = \lbrace aN : a \in \ker f \rbrace$. Each such coset lies inside $\ker f$, because $N \subseteq \ker f$ and $\ker f$ is closed under products; and a coset $aN$ that lies inside $\ker f$ has $a \in \ker f$. So $\ker g$ is the set of cosets of $N$ contained in $\ker f$.
 
-  *Injectivity.* If $N = \ker f$ and $g(aN) = g(bN)$, then $f(a) = f(b)$, so $f(a^{-1}b) = f(a)^{-1} f(b) = e$, so $a^{-1} b \in \ker f = N$ and $aN = bN$: $g$ is injective. Conversely, if $g$ is injective and $k \in \ker f$, then $g(kN) = f(k) = e = g(eN)$, so $kN = eN$ and $k \in N$; hence $\ker f \subseteq N$, and with (i) this gives $N = \ker f$.
+  *Step 8.* $g$ is injective if and only if $N = \ker f$. If $N = \ker f$ and $g(aN) = g(bN)$, then $f(a) = f(b)$, so $f(a^{-1}b) = f(a)^{-1} f(b) = e$, so $a^{-1} b \in \ker f = N$ and $aN = bN$: $g$ is injective. Conversely, if $g$ is injective and $k \in \ker f$, then $g(kN) = f(k) = e = g(eN)$, so $kN = eN$ and $k \in N$; hence $\ker f \subseteq N$, and with (i) this gives $N = \ker f$. This completes part 2.
 
-  *Part 3.* If $g : G/N \to H$ is a homomorphism then $g \circ \pi$ is a homomorphism, as a composite of two, and for $n \in N$ it sends $n$ to $g(N) = e$, the identity coset going to the identity. So $g \mapsto g \circ \pi$ does map into the set of homomorphisms whose kernel contains $N$. It is surjective onto that set by part 1 together with the fact, from part 2, that the induced map is a homomorphism. It is injective by the uniqueness in part 2: $g$ is the map induced by $g \circ \pi$. $\blacksquare$
+  *Step 9.* Part 3 holds: $g \mapsto g \circ \pi$ is a bijection from the homomorphisms $G/N \to H$ to the homomorphisms $G \to H$ whose kernel contains $N$. If $g : G/N \to H$ is a homomorphism then $g \circ \pi$ is a homomorphism, as a composite of two, and for $n \in N$ it sends $n$ to $g(N) = e$, the identity coset going to the identity. So $g \mapsto g \circ \pi$ does map into the set of homomorphisms whose kernel contains $N$. It is surjective onto that set by part 1 together with the fact, from part 2, that the induced map is a homomorphism. It is injective by the uniqueness in part 2: $g$ is the map induced by $g \circ \pi$. $\blacksquare$
 
+  *Remarks*
 
   Only one idea is on offer here. The implication (i) $\Rightarrow$ (iii) can also be written by choosing a representative of each coset and checking that the choice does not matter ([[tech.check-well-definedness]]); that is the same argument in other packaging, since "the choice does not matter" is statement (ii).
 source:
@@ -38,24 +41,19 @@ source:
 cited_uses:
 - atom: grp.cosets.coset-equality
   citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]] (the projection $\pi$ is a homomorphism,
-    in part 3), [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]] (in the injectivity step),
-    [[grp.order.well-defined-map]].'
+    in part 3), [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]] (in the injectivity step), [[grp.order.well-defined-map]].'
 - atom: grp.cosets.quotient-group
   citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]] (the projection $\pi$ is a homomorphism,
-    in part 3), [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]] (in the injectivity step),
-    [[grp.order.well-defined-map]].'
+    in part 3), [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]] (in the injectivity step), [[grp.order.well-defined-map]].'
 - atom: grp.homs.homomorphism
   citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]] (the projection $\pi$ is a homomorphism,
-    in part 3), [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]] (in the injectivity step),
-    [[grp.order.well-defined-map]].'
+    in part 3), [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]] (in the injectivity step), [[grp.order.well-defined-map]].'
 - atom: grp.homs.kernel-normal
   citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]] (the projection $\pi$ is a homomorphism,
-    in part 3), [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]] (in the injectivity step),
-    [[grp.order.well-defined-map]].'
+    in part 3), [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]] (in the injectivity step), [[grp.order.well-defined-map]].'
 - atom: grp.order.well-defined-map
   citation: '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]] (the projection $\pi$ is a homomorphism,
-    in part 3), [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]] (in the injectivity step),
-    [[grp.order.well-defined-map]].'
+    in part 3), [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]] (in the injectivity step), [[grp.order.well-defined-map]].'
 proves: grp.homs.quotient-universal-property
 scope_review: reconciled
 references:
@@ -67,8 +65,8 @@ references:
 - tech.check-well-definedness
 annotations:
   uses_note:
-  - '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]] (the projection $\pi$ is a homomorphism, in
-    part 3), [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]] (in the injectivity step), [[grp.order.well-defined-map]].'
+  - '[[grp.homs.homomorphism]], [[grp.homs.kernel-normal]] (the projection $\pi$ is a homomorphism, in part
+    3), [[grp.cosets.quotient-group]], [[grp.cosets.coset-equality]] (in the step s8), [[grp.order.well-defined-map]].'
   packaging:
   - Direct; part 1 is a cycle of three implications.
 requires:
@@ -97,3 +95,89 @@ requires:
 - atom: grp.homs.composite-of-homomorphisms
   capability: apply
   reason: Check that composing with the projection gives a homomorphism in the target set of the bijection.
+title: Proof by constancy on cosets
+gist: A homomorphism is constant on the cosets of a subgroup exactly when it sends the subgroup to the identity,
+  and the map on cosets is then forced value by value.
+parts:
+- id: idea
+  title: The idea
+  reason: 'It reduces a question about homomorphisms to one about maps of sets: taking one value on each coset.'
+- id: argument
+  title: The argument
+  reason: Part 1 is a cycle of three implications, and parts 2 and 3 only read off the formula $g(aN) = f(a)$.
+- id: remarks
+  title: Remarks
+  reason: Choosing a representative and checking that the choice does not matter is condition (ii) under another
+    name.
+steps:
+- id: s1
+  title: Kernel condition gives constancy
+  output: If N ⊆ ker f then f is constant on each coset of N.
+- id: s2
+  title: Constancy gives a map on cosets
+  output: 'If f is constant on each coset of N, there is a map g : G/N → H with g(aN) = f(a) for all a.'
+- id: s3
+  title: A map on cosets gives the kernel condition
+  output: 'If some map g : G/N → H has g(aN) = f(a) for all a, then N ⊆ ker f.'
+- id: s4
+  title: Uniqueness
+  output: 'At most one map g : G/N → H has g(aN) = f(a) for all a.'
+- id: s5
+  title: The homomorphism property
+  output: g(aN · bN) = g(aN) g(bN) for all a and b.
+- id: s6
+  title: The image
+  output: im g = im f.
+- id: s7
+  title: The kernel
+  output: 'ker g = {aN : a ∈ ker f}, the set of cosets of N contained in ker f.'
+- id: s8
+  title: Injectivity
+  output: g is injective if and only if N = ker f.
+- id: s9
+  title: Homomorphisms out of the quotient
+  output: g ↦ g ∘ π is a bijection from the homomorphisms G/N → H to the homomorphisms G → H whose kernel
+    contains N.
+  after:
+  - s1
+  - s2
+  - s4
+  - s5
+hypotheses:
+- hypothesis: N is a subgroup of G
+  used_in:
+  - s3
+  - s7
+  - s8
+  note: s3 uses nN = N for n in N; s7 uses that a lies in aN; s8 passes between aN = bN and a⁻¹b ∈ N, by grp.cosets.coset-equality.
+- hypothesis: N is normal in G
+  used_in:
+  - s5
+  - s9
+  note: Only so that G/N is a group with (aN)(bN) = abN and π is a homomorphism. The steps s1 to s4 and s6
+    to s8 treat G/N as the set of cosets.
+- hypothesis: 'f : G → H is a homomorphism'
+  used_in:
+  - s1
+  - s3
+  - s5
+  - s7
+  - s8
+  note: s1 uses f(an) = f(a)f(n); s3 uses f(e) = e; s5 uses f(ab) = f(a)f(b); s7 uses that ker f is closed
+    under products; s8 uses f(a⁻¹b) = f(a)⁻¹f(b). In s9 no homomorphism on G is fixed.
+- hypothesis: 'In part 2: N ⊆ ker f, and g(aN) = f(a) for all a'
+  used_in:
+  - s4
+  - s5
+  - s6
+  - s7
+  - s8
+  note: The formula for g is used in each of these steps; the inclusion N ⊆ ker f is used in s7 and in the
+    converse half of s8.
+techniques:
+- atom: tech.check-well-definedness
+  citation: s1 shows that two elements of one coset have one value under f, and s2 uses this to define g on
+    the coset; the remarks say this is the check on representatives under another name.
+  span:
+  - s1
+  - s2

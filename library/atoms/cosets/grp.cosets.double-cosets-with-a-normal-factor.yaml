@@ -1,0 +1,42 @@
+id: grp.cosets.double-cosets-with-a-normal-factor
+kind: statement
+cluster: cosets
+status: draft
+title: Double cosets with a normal factor
+gist: A normal factor lets the middle representative pass to one end, making every double coset equipotent
+  with the subgroup product.
+requires:
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: The middle representative is allowed to vary.
+- atom: grp.cosets.normal-subgroup-equivalences
+  capability: read
+  reason: Normality allows the factor and a representative to exchange places.
+relations:
+- relation: illuminates
+  target: grp.actions.normal-subgroup-orbits-equal-size
+  reason: For normal H consider its orbits on G/K. For normal K exchange the two factors by inversion and use
+    the corresponding action on G/grp.homs.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: sides
+  title: Which end receives the representative
+  reason: Which subgroup is normal determines the side of the resulting coset.
+- id: size
+  title: Equal cardinalities
+  reason: The resulting cosets are translates of one fixed set.
+body: |-
+  *Which end receives the representative*
+
+  Let $H,K\le G$ and $g\in G$.
+
+  (a) If $H\trianglelefteq G$, then $HK\le G$ and $HgK=gHK$.
+
+  (b) If $K\trianglelefteq G$, then $HK\le G$ and $HgK=HKg$.
+
+  *Equal cardinalities*
+
+  In either case every double coset is in bijection with $HK$. This holds even when the subgroups and their indices are infinite.
+references: []

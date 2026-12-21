@@ -1,0 +1,40 @@
+id: grp.cosets.coset-map
+kind: definition
+cluster: cosets
+status: draft
+title: The coset map
+gist: The coset map sends each element to the left coset it represents.
+requires:
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: Left cosets are the points of the target.
+relations:
+- relation: illuminates
+  target: grp.cosets.coset-space
+  reason: The map exhibits the coset space as an image.
+- relation: contrasts-with
+  target: grp.cosets.quotient-group
+  reason: The set map makes sense without normality.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: map
+  title: The map
+  reason: The choice of left cosets fixes the convention.
+- id: image
+  title: Why every coset occurs
+  reason: Surjectivity follows from the way the target was formed.
+body: |-
+  *The map*
+
+  Let $H$ be a subgroup of a group $G$. The *coset map* is the map of sets
+  $$\pi_H:G\longrightarrow G/H,\qquad g\longmapsto gH.$$
+  Here $G/H$ is the set of left cosets, as in [[grp.cosets.coset-space]].
+
+  *Why every coset occurs*
+
+  Every point of $G/H$ has the form $aH$, so $a$ is a preimage. This uses no normality assumption. Multiplication of cosets is a separate question, addressed in [[grp.cosets.quotient-group]].
+references:
+- grp.cosets.coset-space
+- grp.cosets.quotient-group

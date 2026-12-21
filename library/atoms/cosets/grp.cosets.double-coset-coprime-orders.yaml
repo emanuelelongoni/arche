@@ -1,0 +1,40 @@
+id: grp.cosets.double-coset-coprime-orders
+kind: statement
+cluster: cosets
+status: draft
+title: Double cosets of coprime factors
+gist: Coprime subgroup orders give every element of a double coset a unique expression with its middle factor
+  fixed.
+requires:
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: The middle element stays fixed.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The overlap uses the conjugate of the second subgroup.
+relations:
+- relation: specialises
+  target: grp.cosets.double-coset-size-divisibility
+  reason: The least common multiple and product coincide.
+- relation: specialises
+  target: grp.cosets.double-coset-fibres
+  reason: A trivial overlap leaves one expression per element.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: overlap
+  title: The intersection
+  reason: The hypothesis applies to every conjugate of the second factor.
+- id: unique
+  title: Unique expressions
+  reason: The intersection controls exactly the ambiguity with the representative held fixed.
+body: |-
+  *The intersection*
+
+  Let $H,K\le G$ be finite with $\gcd(|H|,|K|)=1$. For every $g\in G$ we have $H\cap gKg^{-1}=\{e\}$.
+
+  *Unique expressions*
+
+  For each such $g$ the map $H\times K\to HgK$, $(h,k)\mapsto hgk$, is bijective. In particular $|HgK|=|H||K|$.
+references: []

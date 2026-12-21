@@ -351,3 +351,8 @@ import Arche.Lessons.Vanishing
 import Arche.Lessons.Vanishing.FactorTheorem
 import Arche.Lessons.Vanishing.Reversal
 import Arche.Lessons.Zoo.ChordProduct
+import Arche.Lessons.Cosets.CosetMapFibres
+import Arche.Lessons.Cosets.OverlapConjugacy
+import Arche.Lessons.Cosets.DoubleConsequences
+import Arche.Lessons.Cosets.IndexTests
+import Arche.Lessons.Cosets.ProductExamples

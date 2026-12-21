@@ -1,0 +1,49 @@
+id: grp.cosets.false-relative-index-equality-without-finiteness.witness
+kind: witness
+cluster: cosets
+status: draft
+title: Even singletons among all integer singletons
+gist: The relative injection misses every odd singleton although its source and target are both countably infinite.
+requires:
+- atom: grp.cosets.false-relative-index-equality-without-finiteness
+  capability: read
+  reason: The claim concerns equality of the two cardinal indices.
+- atom: grp.cosets.index
+  capability: read
+  reason: Cosets of zero are singletons.
+- atom: grp.cosets.index-of-intersection
+  capability: apply
+  reason: Identify the relative injection.
+- atom: grp.cosets.index-of-intersection-onto
+  capability: apply
+  reason: Compare its image with the covering condition.
+relations:
+- relation: uses
+  target: tech.test-against-infinite-groups
+  reason: Doubling identifies the integers with a proper subset.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+refutes: grp.cosets.false-relative-index-equality-without-finiteness
+parts:
+- id: indices
+  title: Equal cardinalities
+  reason: The two indices must satisfy the proposed hypothesis.
+- id: miss
+  title: The missing cosets
+  reason: The injection in the claim is different from the bijection used to count.
+body: |-
+  *Equal cardinalities*
+
+  Take $G=\mathbb Z$, $H=2\mathbb Z$ and $K=\{0\}$ under addition. Then $H\cap K=K$. Cosets of $K$ are singletons, so the two indices count the even integers and all integers. Doubling is a bijection from $\mathbb Z$ to $2\mathbb Z$. Both indices are $\aleph_0$.
+
+  *The missing cosets*
+
+  The canonical injection sends $\{2n\}$ to that very singleton in $\mathbb Z/K$. It misses every $\{2n+1\}$. Accordingly $H+K=2\mathbb Z\ne\mathbb Z$, exactly as [[grp.cosets.index-of-intersection-onto]] predicts.
+references:
+- grp.cosets.index-of-intersection-onto
+lean:
+  path: lean/Arche/Lessons/Cosets/IndexTests.lean
+  declaration: Arche.Lessons.Cosets.IndexTests.evenWitness
+  scope: Both quotient cardinals are aleph zero. The inclusion misses every odd singleton, is not surjective
+    and the sum is the proper even subgroup.

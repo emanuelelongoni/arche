@@ -1,0 +1,55 @@
+id: grp.cosets.eg-product-in-the-infinite-dihedral-group
+kind: example
+cluster: cosets
+status: draft
+title: Two reflections on the integer line
+gist: Two order-two subgroups have a four-element product containing a translation of infinite order.
+requires:
+- atom: grp.zoo.infinite-dihedral
+  capability: read
+  reason: Work with affine permutations of the integers.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Count a product of finite factors in an infinite group.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Test closure under squaring.
+relations:
+- relation: specialises
+  target: grp.cosets.finite-subgroup-product-cardinality
+  reason: The finite count still applies to these two reflection subgroups.
+- relation: contrasts-with
+  target: grp.cosets.product-is-subgroup
+  reason: The set fails the closure test.
+- relation: illuminates
+  target: tech.test-against-infinite-groups
+  reason: The product has an element whose powers escape every finite set.
+- relation: non-example-of
+  target: grp.foundations.subgroup
+  reason: The square of the translation leaves the four-element product.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: maps
+  title: Two reflection subgroups
+  reason: The affine formulas specify the multiplication convention.
+- id: escape
+  title: A translation in the product
+  reason: The fourth product tests closure and reveals infinite order.
+body: |-
+  *Two reflection subgroups*
+
+  In [[grp.zoo.infinite-dihedral]] let $s(x)=-x$ and $t(x)=1-x$. Compose from right to left. Each reflection is a nonidentity involution, and they differ at zero. Thus $H=\{e,s\}$ and $K=\{e,t\}$ are subgroups with trivial intersection.
+
+  *A translation in the product*
+
+  By [[grp.cosets.product-formula]], $HK$ has $2\cdot2/1=4$ elements, namely $e,s,t,st$. But $st(x)=x-1$. Iterating gives $(st)^n(x)=x-n$ for all $n\ge0$, by induction since one more application subtracts one. No positive power is the identity. Already $(st)^2$ is outside $HK$. It sends zero to $-2$, whereas the four displayed maps send zero to $0,0,1,-1$ respectively.
+references:
+- grp.cosets.product-formula
+- grp.zoo.infinite-dihedral
+lean:
+  path: lean/Arche/Lessons/Cosets/ProductExamples.lean
+  declaration: Arche.Lessons.Cosets.ProductExamples.reflections
+  scope: The two involutions, intersection, set product, cardinality, escaping square and all positive powers
+    are checked as permutations of the integers. powers is the induction.

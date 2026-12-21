@@ -1,0 +1,44 @@
+id: grp.cosets.false-relative-index-equality-without-finiteness
+kind: refuted-claim
+cluster: cosets
+status: draft
+title: Does equality of relative indices force coverage?
+gist: Equal infinite cardinalities can conceal a proper image in the relative coset map.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Interpret both indices as cardinal numbers.
+- atom: grp.cosets.index-of-intersection
+  capability: apply
+  reason: The injection motivates the proposed conclusion.
+relations:
+- relation: contrasts-with
+  target: grp.cosets.false-equality-criterion-infinite-index
+  reason: That claim compares an ambient index with a product. This one compares the relative index with a
+    single ambient index.
+- relation: contrasts-with
+  target: tech.compare-sizes-to-force-equality
+  reason: That inference relies on finite size.
+- relation: uses
+  target: tech.test-against-infinite-groups
+  reason: A proper countably infinite subset can have the same size as its ambient set.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: claim
+  title: The false claim
+  reason: Removing finiteness tests the scope of the index criterion.
+- id: temptation
+  title: Why equality looks sufficient
+  reason: The actual injection explains the tempting inference.
+body: |-
+  *The false claim*
+
+  The following assertion is false. For arbitrary subgroups $H,K\le G$, if $[H:H\cap K]=[G:K]$ as cardinals, then $HK=G$.
+
+  *Why equality looks sufficient*
+
+  The injection in [[grp.cosets.index-of-intersection]] compares exactly these two cardinals. For finite sets equality of sizes forces the injection to be onto. The same step for infinite sets is the point at issue.
+references:
+- grp.cosets.index-of-intersection

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The zero ideal is $(0)$, and each nonzero ideal $I$ has a nonzero member $a$ of least degree. By [[ring.ideals.degree-norm]], degree gives the division required in [[ring.euclid.generator]]. Hence every least-degree nonzero member generates $I$. The reason is that division by it leaves a remainder in $I$ whose degree, if nonzero, would be smaller.
+  *Step 1.* The zero ideal is $(0)$, and each nonzero ideal $I$ has a nonzero member $a$ of least degree. By [[ring.ideals.degree-norm]], degree gives the division required in [[ring.euclid.generator]]. Hence every least-degree nonzero member generates $I$. The reason is that division by it leaves a remainder in $I$ which, if nonzero, would have smaller degree. Since $F[x]$ is a domain and every ideal now has a generator, it is a principal ideal domain.
 
   *Step 2.* There is a monic generator $f$ of least degree. If $a$ has leading coefficient $c$, the field contains $c^{-1}$ and $I$ absorbs this constant. Thus
   $$f=ac^{-1}\in I,\qquad \deg f=\deg a,\qquad \operatorname{lc}(f)=cc^{-1}=1.$$
@@ -68,8 +68,9 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/PrincipalExamples.lean
   declaration: Arche.PrincipalExamples.polynomial
-  scope: For every ideal of K[X] the zero case and existence, minimum degree and uniqueness of a monic generator
-    hold, using Euclid.generator and a monic divisibility comparison.
+  scope: Euclid.generator and leading coefficient normalisation give existence for every nonzero ideal. Degree
+    comparison forces the quotient of monic generators to be constant, then the leading coefficient forces
+    it to be 1. Includes the zero ideal.
 proves: ring.ideals.polynomial-pid
 techniques:
 - atom: tech.choose-an-extremal-object

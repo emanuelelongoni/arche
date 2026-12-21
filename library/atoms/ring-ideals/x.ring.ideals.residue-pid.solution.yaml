@@ -13,7 +13,15 @@ body: |-
 
   *Step 1.* Every modulus here gives principal ideals. Apply [[ring.ideals.residues]]. For a nonzero ideal divide representatives by the least positive integer whose class belongs to it. A smaller positive remainder in the ideal would contradict the choice. The zero ideal has generator $[0]$.
 
-  *Step 2.* The remaining domain condition holds exactly for primes. At $n=1$ the ring is zero. For $n=ab$ with $1<a,b<n$, two nonzero classes give $[a][b]=[0]$. At a prime modulus $n\mid ab$ implies $n\mid a$ or $n\mid b$, and $[1]\ne[0]$. This proves the criterion in [[ring.ideals.residue-pid]]. $\blacksquare$
+  *Step 2.* The remaining domain condition holds exactly for primes. For $n=1$ every integer represents the same class, so the ring fails the requirement $[1]\ne[0]$.
+
+  If $n$ is composite, write $n=ab$ with $1<a,b<n$. Neither factor is divisible by $n$, so both classes are nonzero. Yet
+  $$[a][b]=[n]=[0],$$
+  which excludes a domain.
+
+  If $n$ is prime it exceeds $1$, so $[1]\ne[0]$. Whenever $[a][b]=[0]$, primality gives
+  $$n\mid ab\quad\Longrightarrow\quad n\mid a\ \text{or}\ n\mid b.$$
+  Thus one class must already be zero, proving the domain property. This proves the criterion in [[ring.ideals.residue-pid]]. $\blacksquare$
 source:
   path: library/evidence/principal-examples.md
   original: true
@@ -38,8 +46,7 @@ steps:
 - id: s2
   title: Test nontriviality and products
   output: The remaining domain condition holds exactly for primes.
-  after:
-  - s1
+  after: []
 hypotheses:
 - hypothesis: The modulus is positive.
   used_in:

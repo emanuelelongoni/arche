@@ -652,7 +652,7 @@
       "print": {
         "fault": "false",
         "note": "The zero ideal is left out (an element of least order does not exist there). Also, the order of another element of I is at least, not greater than, the least order k.",
-        "where": "claim",
+        "where": "proof",
         "corrected": [
           "ring.ideals.series-pid"
         ]
@@ -688,11 +688,12 @@
         ]
       },
       "proof": {
-        "compare": "same",
+        "compare": "different",
         "atoms": [
           "ring.ideals.integer-polynomials.proof"
         ]
-      }
+      },
+      "note": "Both arguments force a constant generator. The printed argument lists the signed divisors of 2. Here its constant coefficient is even and would divide the linear coefficient 1."
     },
     {
       "ticket": 428,
@@ -2047,11 +2048,12 @@
           65,
           65
         ],
-        "compare": "same",
+        "compare": "different",
         "atoms": [
           "x.ring.ideals.two-variables.solution"
         ]
-      }
+      },
+      "note": "Both arguments remove the second variable by degree. Instead of repeating the degree comparison in the first variable, the solution compares the coefficient of the second variable to force a unit."
     },
     {
       "ticket": 433,

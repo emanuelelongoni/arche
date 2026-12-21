@@ -131,6 +131,7 @@ import Arche.Lessons.Cosets.CoreByConjugates
 import Arche.Lessons.Cosets.Cosets
 import Arche.Lessons.Cosets.DedekindLaw
 import Arche.Lessons.Cosets.DoubleCosetFibres
+import Arche.Lessons.Cosets.DoubleSum
 import Arche.Lessons.Cosets.FiniteIndexIntersection
 import Arche.Lessons.Cosets.Index
 import Arche.Lessons.Cosets.IndexTwo

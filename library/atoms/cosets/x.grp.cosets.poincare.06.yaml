@@ -3,6 +3,8 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
+  *The problem*
+
   Put the lines in order to prove: *if $[G:H] = m$ and $[G:K] = n$ are finite and coprime, then $G = HK$.* Two lines do not belong.
 
   - **A.** By Poincaré's inequality $[G : H \cap K]$ is finite, and by the tower law for $H \cap K \le H \le G$ it equals $m\,[H : H \cap K]$; so $m$ divides $[G : H \cap K]$.
@@ -22,3 +24,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+title: Ordering the coprime argument
+gist: Reconstruct the implication from coprimality to factorisation.
+cue: hinted
+difficulty:
+- coordination
+exercises:
+- atom: grp.cosets.coprime-indices
+  capability: reconstruct
+parts:
+- id: problem
+  title: The problem
+  reason: The given data specify the task.
+requires:
+- atom: grp.cosets.coprime-indices
+  capability: read
+  reason: The notation in the question presupposes this concept.

@@ -162,6 +162,8 @@ Section 3 tells us how such a $\beta_C$ can be chosen. Pick a representative $t$
 
 ::atom grp.cosets.transversal
 
+::atom grp.cosets.transversal-unique-factorisation
+
 ::atom grp.cosets.transversal.proof-one-representative-per-coset
 
 With a transversal $T$ in hand, $t \mapsto tH$ identifies $T$ with $G/H$, and the bijection of part 1 becomes $g \mapsto (t, h)$, where $g = th$. So $G$ is in bijection with $T \times H$. Seen from the map, a transversal is the image of a function $s : G/H \to G$ with $\pi \circ s$ equal to the identity of $G/H$: a function that picks one point in every fibre. Such a function is called a *section* of $\pi$. Unless $H$ is trivial there are many sections, and the bijection $G \to T \times H$ changes with the one chosen.

@@ -3,15 +3,21 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
+  *The setting*
+
   Let $A$, $B$, $C$ be subgroups of finite index in $G$.
 
-  (a) Suppose that the product sets $AB$ and $(A \cap B)C$ are subgroups. Show that
+  *(a)*
+
+  Suppose that the product sets $AB$ and $(A \cap B)C$ are subgroups. Show that
 
   $$[G:A]\,[G:B]\,[G:C] = [G : A \cap B \cap C]\,[G : AB]\,[G : (A \cap B)C] ,$$
 
   so that $[G : A \cap B \cap C]$ divides $[G:A][G:B][G:C]$.
 
-  (b) Deduce that the divisibility holds whenever $AB = BA$ and $C$ is normal in $G$.
+  *(b)*
+
+  Deduce that the divisibility holds whenever $AB = BA$ and $C$ is normal in $G$.
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 698
@@ -21,3 +27,26 @@ task:
   marking: judged
   form: prove
 references: []
+title: Divisibility for three subgroups
+gist: Test sufficient conditions for divisibility of the product of three indices.
+cue: unnamed
+difficulty:
+- idea
+- length
+exercises:
+- atom: grp.cosets.index-of-intersection-divides
+  capability: apply
+parts:
+- id: setting
+  title: The setting
+  reason: The data are common to the tasks.
+- id: task-a
+  title: (a)
+  reason: The first task fixes the objects to compare.
+- id: task-b
+  title: (b)
+  reason: The same setting permits a further test of the conclusion.
+requires:
+- atom: grp.cosets.index-of-intersection-divides
+  capability: read
+  reason: The notation in the question presupposes this concept.

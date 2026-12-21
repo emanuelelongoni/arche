@@ -3,11 +3,21 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
+  *The setting*
+
   True or false? Give a proof or a witness for each.
 
-  (a) If $H$ and $K$ are finite subgroups of $G$ and $HK$ is a subgroup, then for all $h \in H$ and $k \in K$ the order of $hk$ divides $|H| \cdot |K|$.
-  (b) If $h, k \in G$ have finite order, then the order of $hk$ divides $|h| \cdot |k|$.
-  (c) If $h, k \in G$ and the set $\langle h \rangle \langle k \rangle$ is a finite subgroup, then the order of $hk$ divides $|h| \cdot |k|$.
+  *(a)*
+
+  If $H$ and $K$ are finite subgroups of $G$ and $HK$ is a subgroup, then for all $h \in H$ and $k \in K$ the order of $hk$ divides $|H| \cdot |K|$.
+
+  *(b)*
+
+  If $h, k \in G$ have finite order, then the order of $hk$ divides $|h| \cdot |k|$.
+
+  *(c)*
+
+  If $h, k \in G$ and the set $\langle h \rangle \langle k \rangle$ is a finite subgroup, then the order of $hk$ divides $|h| \cdot |k|$.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 513
@@ -17,3 +27,32 @@ task:
   marking: rule
   form: true-false
 references: []
+title: Testing claims about subgroup orders
+gist: Separate the valid divisibility assertions from those needing extra hypotheses.
+cue: unnamed
+difficulty:
+- idea
+- length
+- coordination
+exercises:
+- atom: grp.cosets.product-formula
+  capability: apply
+- atom: grp.cosets.lagrange
+  capability: select
+parts:
+- id: setting
+  title: The setting
+  reason: The data are common to the tasks.
+- id: task-a
+  title: (a)
+  reason: The first task fixes the objects to compare.
+- id: task-b
+  title: (b)
+  reason: The same setting permits a further test of the conclusion.
+- id: task-c
+  title: (c)
+  reason: The same setting permits a further test of the conclusion.
+requires:
+- atom: grp.cosets.product-formula
+  capability: read
+  reason: The notation in the question presupposes this concept.

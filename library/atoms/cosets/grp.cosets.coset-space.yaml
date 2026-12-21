@@ -3,11 +3,17 @@ kind: definition
 cluster: cosets
 status: draft
 body: |-
-  **Definition (the sets of cosets).** For $H \le G$:
+  *Left and right cosets*
 
-  - $G/H$ is the set of left cosets of $H$ in $G$, and $H\backslash G$ is the set of right cosets. These are sets whose elements are subsets of $G$. (When $H$ is normal, $G/H$ is also made into a group, in [[grp.cosets.quotient-group]]; here it is only a set.)
-  - The number of left cosets, $|G/H|$, is the *index* $[G:H]$ of $H$ in $G$; it may be infinite. It is studied in [[grp.cosets.index]]. By [[grp.cosets.left-right-bijection]], $|G/H| = |H\backslash G|$, so counting right cosets gives the same number. When $G$ is finite, $[G:H] = |G|/|H|$; that is Lagrange's theorem ([[grp.cosets.lagrange]]).
-  - For a non-empty subset $X$ of $G$, $X/H = \lbrace xH : x \in X \rbrace$ is the set of left cosets of $H$ that meet $X$, and $|X/H|$ is their number. If $X$ is a union of left cosets of $H$ (equivalently, $XH = X$), then $X/H$ is exactly the set of left cosets contained in $X$, and $X$ is the disjoint union of them. The typical case is a product set $X = KH$ for another subgroup $K$, which is a union of left cosets of $H$ whether or not it is a subgroup ([[grp.cosets.product-formula]]).
+  Let $H\le G$. $G/H$ is the set of left cosets of $H$ in $G$, and $H\backslash G$ is the set of right cosets. These are sets whose elements are subsets of $G$. (When $H$ is normal, $G/H$ is also made into a group, in [[grp.cosets.quotient-group]]; here it is only a set.)
+
+  *Counting the cosets*
+
+  The number of left cosets, $|G/H|$, is the *index* $[G:H]$ of $H$ in $G$; it may be infinite. It is studied in [[grp.cosets.index]]. By [[grp.cosets.left-right-bijection]], $|G/H| = |H\backslash G|$, so counting right cosets gives the same number. When $G$ is finite, $[G:H] = |G|/|H|$; that is Lagrange's theorem ([[grp.cosets.lagrange]]).
+
+  *Cosets meeting a subset*
+
+  For a non-empty subset $X$ of $G$, $X/H = \lbrace xH : x \in X \rbrace$ is the set of left cosets of $H$ that meet $X$, and $|X/H|$ is their number. If $X$ is a union of left cosets of $H$ (equivalently, $XH = X$), then $X/H$ is exactly the set of left cosets contained in $X$, and $X$ is the disjoint union of them. The typical case is a product set $X = KH$ for another subgroup $K$, which is a union of left cosets of $H$ whether or not it is a subgroup ([[grp.cosets.product-formula]]).
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 139
@@ -18,3 +24,19 @@ references:
 - grp.cosets.left-right-bijection
 - grp.cosets.product-formula
 - grp.cosets.quotient-group
+title: Sets of cosets
+gist: A coset space collects subsets of a group, one for each distinct coset.
+parts:
+- id: sets
+  title: Left and right cosets
+  reason: No count is needed to specify the sets.
+- id: count
+  title: Counting the cosets
+  reason: Once the sets are fixed their sizes can be compared.
+- id: subset
+  title: Cosets meeting a subset
+  reason: Restricting the representatives selects part of the coset space.
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: Identify the side on which a representative acts.

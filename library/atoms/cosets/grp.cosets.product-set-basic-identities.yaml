@@ -2,13 +2,20 @@ id: grp.cosets.product-set-basic-identities
 kind: statement
 cluster: cosets
 status: draft
-body: For subsets S,T,U of a group, (ST)U = S(TU) and (ST)⁻¹ = T⁻¹S⁻¹. For every subgroup H, HH = H and
-  H⁻¹ = H.
+body: |-
+  *Subsets*
+
+  For subsets $S,T,U$ of a group $G$ we have $(ST)U=S(TU)$ and $(ST)^{-1}=T^{-1}S^{-1}$.
+
+  *Subgroups*
+
+  For $H\le G$ we have $HH=H$ and $H^{-1}=H$. These are the subgroup identities in [[grp.cosets.set-product-laws]].
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 98
   last: 106
-references: []
+references:
+- grp.cosets.set-product-laws
 requires:
 - atom: grp.cosets.product-set
   capability: read
@@ -19,5 +26,14 @@ relations:
   reason: These are the associativity, inverse-of-product and subgroup identities from the larger list.
 - relation: same-idea-as
   target: grp.cosets.product-set
-  reason: This atom extracts rules 1 to 3 from that definition and proposition, which also defines subset
-    products, inverses and translates.
+  reason: This atom extracts rules 1 to 3 from that definition and proposition, which also defines subset products,
+    inverses and translates.
+title: Four product identities
+gist: The four identities cover reassociation, reversal and subgroup absorption.
+parts:
+- id: sets
+  title: Subsets
+  reason: Start with arbitrary factors.
+- id: subgroups
+  title: Subgroups
+  reason: Closure and inverses allow the two reductions.

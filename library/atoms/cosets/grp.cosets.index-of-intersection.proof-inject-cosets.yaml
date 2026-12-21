@@ -3,21 +3,27 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of the theorem on $[H : H \cap K]$.**
+  *The idea*
 
-  *Idea.* For two elements of $H$, being congruent modulo $K$ is the same as being congruent modulo $H \cap K$, because the element that measures the difference already lies in $H$.
+  For representatives in $H$ one of the two membership tests is automatic. This makes it possible to enlarge the subgroup in the coset label.
 
-  Let $h, h' \in H$. By [[grp.cosets.coset-equality]], applied once in the group $H$ to its subgroup $H \cap K$ and once in $G$ to $K$,
+  *The argument*
 
-  $$h(H \cap K) = h'(H \cap K) \iff h^{-1} h' \in H \cap K \iff h^{-1} h' \in K \iff hK = h'K .$$
+  *Step 1.* For $h,h'\in H$, $h(H\cap K)=h'(H\cap K)$ exactly when $hK=h'K$. Use [[grp.cosets.coset-equality]]. The difference $h^{-1}h'$ already lies in $H$.
 
-  The middle step holds because $h^{-1} h'$ lies in $H$ in any case, so it lies in $H \cap K$ exactly when it lies in $K$. Read from left to right, the chain says that the value $hK$ does not depend on which element $h$ of the coset $h(H \cap K)$ is used to name it, so the rule $\varphi(h(H \cap K)) = hK$ is well defined. Read from right to left, it says that $\varphi$ is injective.
+  *Step 2.* $\phi(h(H\cap K))=hK$ is well defined. Equal inputs give the same coset of $K$.
 
-  *The image.* Every $hK$ with $h \in H$ is contained in $HK$. Conversely, if a coset $gK$ is contained in $HK$, then $g = ge \in HK$, say $g = hk$, and $gK = hkK = hK$ is in the image. So the image is the set of left cosets of $K$ contained in $HK$.
+  *Step 3.* $\phi$ is injective. The reverse implication recovers equality of the inputs.
 
-  *Statement 1* is the existence of the injection $\varphi$.
+  *Step 4.* The image consists of the $K$-cosets meeting $H$, equivalently those contained in $HK$. Each $hK$ contains $h$ and lies in the product. A coset meeting $H$ can be named by the point of contact. A coset in $HK$ contains some $hk$, hence equals $hK$.
 
-  *Statement 2.* Let $[G:K] = n$ be finite. An injective map into a set of $n$ elements has a domain of at most $n$ elements, so $[H : H \cap K]$ is finite and at most $n$. An injective map between two finite sets of the same size is onto, and an injective map onto a finite set has a domain of the same size as that set; so $[H : H \cap K] = n$ exactly when $\varphi$ is onto. Finally, $\varphi$ is onto exactly when every left coset of $K$ is contained in $HK$, and since the left cosets of $K$ cover $G$, that happens exactly when $HK = G$. $\blacksquare$
+  *Step 5.* $[H:H\cap K]\le [G:K]$ as cardinals. The injection itself gives the comparison.
+
+  *Step 6.* $\phi$ is onto exactly when $HK=G$. All the cosets together cover $G$. They all occur exactly when the product contains every one of them.
+
+  *Step 7.* If $[G:K]$ is finite, then $[H:H\cap K]$ is finite and at most $[G:K]$. The target of the injection is now finite.
+
+  *Step 8.* For finite $[G:K]$ the indices agree exactly when $HK=G$. An injection between finite sets of equal size is onto, and a bijection gives equal sizes. $\blacksquare$
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 178
@@ -38,3 +44,83 @@ requires:
 - atom: grp.cosets.coset-equality
   capability: apply
   reason: Identifies precisely the distinct K-cosets represented by H.
+title: Keeping the same representative
+gist: For representatives in $H$ one of the two membership tests is automatic.
+steps:
+- id: s1
+  output: For $h,h'\in H$, $h(H\cap K)=h'(H\cap K)$ exactly when $hK=h'K$.
+- id: s2
+  output: $\phi(h(H\cap K))=hK$ is well defined.
+  after:
+  - s1
+- id: injective
+  output: $\phi$ is injective.
+  after:
+  - s1
+  - s2
+- id: s3
+  output: The image consists of the $K$-cosets meeting $H$, equivalently those contained in $HK$.
+  after:
+  - s2
+- id: s4
+  output: $[H:H\cap K]\le [G:K]$ as cardinals.
+  after:
+  - injective
+- id: s7
+  output: $\phi$ is onto exactly when $HK=G$.
+  after:
+  - s3
+- id: s5
+  output: If $[G:K]$ is finite, then $[H:H\cap K]$ is finite and at most $[G:K]$.
+  after:
+  - s4
+- id: s6
+  output: For finite $[G:K]$ the indices agree exactly when $HK=G$.
+  after:
+  - s5
+  - s7
+hypotheses:
+- hypothesis: H is a subgroup
+  used_in:
+  - s1
+  - s3
+  note: Step 1 needs h⁻¹h' in H; step 3 names the image by elements of H.
+- hypothesis: K is a subgroup
+  used_in:
+  - s1
+  - s3
+  - s7
+  note: Through the coset criterion in step 1, hkK = hK in step 3, and the cosets of K covering G in step 7.
+- hypothesis: '[G:K] is finite (statement 2 only)'
+  used_in:
+  - s5
+  - s6
+  note: Not used in steps 1 to 4 or in step 7. Step 7 holds in every group; check-02 turns on this.
+- hypothesis: G, H or K finite
+  used_in: []
+  note: Not assumed.
+- hypothesis: HK is a subgroup
+  used_in: []
+  note: Not assumed, and false in general.
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: The indicated steps carry out this move.
+  span:
+  - s1
+- atom: tech.compare-sizes-to-force-equality
+  citation: The indicated steps carry out this move.
+  span:
+  - s6
+parts:
+- id: idea
+  title: The idea
+  reason: The observation explains the choice of method.
+- id: argument
+  title: The argument
+  reason: The deductions show exactly where the hypotheses enter.
+lean:
+  path: lean/Arche/Lessons/Cosets/Poincare.lean
+  declaration: Arche.Lessons.Cosets.Poincare.cosetsInsideFirstSubgroup
+  scope: cosetsInsideFirstSubgroupRange and cosetsInsideFirstSubgroupOntoIff give the image and surjectivity
+    without finiteness. indexInsideFirstSubgroup gives finiteness, the bound and equality test when K.index
+    is nonzero.

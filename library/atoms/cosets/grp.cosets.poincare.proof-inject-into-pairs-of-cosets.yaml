@@ -3,11 +3,21 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of Poincaré's inequality: a coset of $H \cap K$ is fixed by a pair of cosets.**
+  *The idea*
 
-  *Idea.* Send each coset of $H \cap K$ to the coset of $H$ and the coset of $K$ that contain it. Different cosets go to different pairs, so there are at most as many cosets of $H \cap K$ as pairs.
+  A pair of cosets remembers exactly one coset of the intersection when the two entries meet.
 
-  Define $\psi$ from $G/(H \cap K)$ to the set of pairs $G/H \times G/K$ by $\psi(g(H \cap K)) = (gH, gK)$. By Part 2 of [[grp.cosets.intersection-of-cosets]], $g(H \cap K) = g'(H \cap K)$ if and only if $gH = g'H$ and $gK = g'K$. The forward direction says that $\psi$ is well defined; the backward direction says that $\psi$ is injective. The set of pairs has $[G:H][G:K]$ elements, so $[G : H \cap K] \le [G:H][G:K]$. For finitely many subgroups the same argument, with tuples in place of pairs, is [[grp.cosets.poincare-several-subgroups.proof-inject-into-tuples]]. $\blacksquare$
+  *The argument*
+
+  *Step 1.* Two elements represent the same $(H\cap K)$-coset precisely when both coset labels agree. By [[grp.cosets.intersection-of-cosets]] their difference must lie in both subgroups.
+
+  *Step 2.* $\psi(g(H\cap K))=(gH,gK)$ is well defined. Changing representatives preserves both entries.
+
+  *Step 3.* $\psi$ is injective. The reverse implication recovers the original coset.
+
+  *Step 4.* $[G:H\cap K]\le [G:H][G:K]$ and is finite. The product target has the displayed finite size.
+
+  *Step 5.* The finite family version holds. Use one coordinate for each subgroup. All coordinates agree precisely when the difference belongs to their intersection, and the finite product of the finite targets is finite. $\blacksquare$
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 212
@@ -30,3 +40,60 @@ requires:
 - atom: grp.cosets.intersection-of-cosets
   capability: apply
   reason: The pair of cosets uniquely determines the coset of the intersection.
+title: Recording both cosets
+gist: A pair of cosets remembers exactly one coset of the intersection when the two entries meet.
+steps:
+- id: s2
+  output: Two elements represent the same $(H\cap K)$-coset precisely when both coset labels agree.
+- id: s1
+  output: $\psi(g(H\cap K))=(gH,gK)$ is well defined.
+  after:
+  - s2
+- id: injection
+  output: $\psi$ is injective.
+  after:
+  - s2
+  - s1
+- id: s3
+  output: $[G:H\cap K]\le [G:H][G:K]$ and is finite.
+  after:
+  - injection
+- id: s4
+  output: The finite family version holds.
+  after:
+  - s2
+hypotheses:
+- hypothesis: H and K are subgroups
+  used_in:
+  - s2
+- hypothesis: finitely many subgroups, each of finite index (last sentence of the statement)
+  used_in:
+  - s4
+  note: Used inside the cited proof by tuples.
+- hypothesis: '[G:H] and [G:K] are finite'
+  used_in:
+  - s3
+  note: Only to read the injection as an inequality between whole numbers. Steps 1 and 2 hold in every group.
+- hypothesis: G finite
+  used_in: []
+  note: Not assumed.
+techniques:
+- atom: tech.bound-the-index-of-an-intersection
+  citation: The indicated steps carry out this move.
+  span: whole
+- atom: tech.turn-coset-equality-into-membership
+  citation: Inside the cited proposition.
+  span:
+  - s2
+parts:
+- id: idea
+  title: The idea
+  reason: The observation explains the choice of method.
+- id: argument
+  title: The argument
+  reason: The deductions show exactly where the hypotheses enter.
+lean:
+  path: lean/Arche/Lessons/Cosets/Poincare.lean
+  declaration: Arche.Lessons.Cosets.Poincare.cosetPairEmbedding
+  scope: Unrestricted injection, poincareByPairs for finite indices and poincareSeveralByTuples for the finite
+    family.

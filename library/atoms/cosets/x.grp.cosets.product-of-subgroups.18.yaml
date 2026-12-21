@@ -3,11 +3,21 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
+  *The setting*
+
   Let $n \ge 3$. In $D_n$ the elements $s r^a$, for $a = 0, \dots, n-1$, are the $n$ reflections. For $a \ne b$ put $H = \lbrace e, s r^a \rbrace$ and $K = \lbrace e, s r^b \rbrace$.
 
-  (a) Compute $HK$ and $KH$.
-  (b) For which $n$ and which pairs $a \ne b$ is $HK$ a subgroup? Prove your answer.
-  (c) Describe your answer to (b) geometrically, for $D_n$ as the symmetries of a regular $n$-gon.
+  *(a)*
+
+  Compute $HK$ and $KH$.
+
+  *(b)*
+
+  For which $n$ and which pairs $a \ne b$ is $HK$ a subgroup? Prove your answer.
+
+  *(c)*
+
+  Describe your answer to (b) geometrically, for $D_n$ as the symmetries of a regular $n$-gon.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 788
@@ -17,3 +27,32 @@ task:
   marking: judged
   form: explore
 references: []
+title: Reflection pairs in a polygon
+gist: Determine which pairs of reflection subgroups permute.
+cue: unnamed
+difficulty:
+- notation
+- idea
+- coordination
+exercises:
+- atom: grp.cosets.set-product
+  capability: apply
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+parts:
+- id: setting
+  title: The setting
+  reason: The data are common to the tasks.
+- id: task-a
+  title: (a)
+  reason: The first task fixes the objects to compare.
+- id: task-b
+  title: (b)
+  reason: The same setting permits a further test of the conclusion.
+- id: task-c
+  title: (c)
+  reason: The same setting permits a further test of the conclusion.
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The notation in the question presupposes this concept.

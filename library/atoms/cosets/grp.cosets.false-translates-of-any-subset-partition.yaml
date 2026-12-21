@@ -3,11 +3,28 @@ kind: refuted-claim
 cluster: cosets
 status: draft
 body: |-
-  **False: "for any non-empty subset $S$ of $G$, two left translates $aS$ and $bS$ are equal or disjoint" (the hypothesis that $H$ is a subgroup, dropped).**
+  *The false claim*
 
-  *Why it is tempting.* Two of the three facts about cosets survive for any subset: the translates $gS$ all have the size of $S$, because translation is a bijection, and if $e \in S$ they cover $G$.
+  Let $G$ be a group and $\varnothing\ne S\subseteq G$. The claim is that any two left translates of $S$ are equal or disjoint.
+
+  *Why it is tempting*
+
+  Translation is a bijection, so all translates have equal size. For $S\ne\varnothing$, choose $s\in S$. Every $x\in G$ belongs to $(xs^{-1})S$. Thus coverage survives too.
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 444
   last: 452
 references: []
+title: Translates need not partition
+gist: Equal size and coverage do not imply that different translates are disjoint.
+parts:
+- id: claim
+  title: The false claim
+  reason: The proposed extension drops the subgroup hypothesis.
+- id: temptation
+  title: Why it is tempting
+  reason: Two genuine properties explain the temptation.
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: Identify the side on which a representative acts.

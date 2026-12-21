@@ -2,7 +2,14 @@ id: grp.cosets.coset-partitions
 kind: statement
 cluster: cosets
 status: draft
-body: For H ≤ G, the left cosets of H partition G. The right cosets also partition G.
+body: |-
+  *Left cosets*
+
+  Let $H$ be a subgroup of a group $G$. The distinct left cosets $gH$ form a partition of $G$.
+
+  *Right cosets*
+
+  Let $H\le G$. The distinct right cosets $Hg$ partition $G$.
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 122
@@ -21,10 +28,19 @@ relations:
   reason: The second assertion is the partition by right cosets.
 - relation: specialises
   target: grp.actions.orbits-partition
-  reason: Let H act on G by h·g = g h^{-1}; the orbit of g is gH, so the partition of G into left cosets
-    is the partition of a set into orbits, as in grp.cosets.coset.proof-orbits-of-right-multiplication.
+  reason: Let H act on G by h·g = g h^{-1}; the orbit of g is gH, so the partition of G into left cosets is
+    the partition of a set into orbits, as in grp.cosets.coset.proof-orbits-of-right-multiplication.
 - relation: uses
   target: grp.order.equivalence-from-subset
   reason: The left cosets of a subgroup H are the classes of the relation x^{-1} y ∈ H, and grp.order.equivalence-from-subset
-    identifies them as the classes of an equivalence relation; the classes of an equivalence relation
-    partition the set, as in grp.cosets.coset.proof-equivalence-relation.
+    identifies them as the classes of an equivalence relation; the classes of an equivalence relation partition
+    the set, as in grp.cosets.coset.proof-equivalence-relation.
+title: The two coset partitions
+gist: Cosets on either fixed side partition the group.
+parts:
+- id: left
+  title: Left cosets
+  reason: Fixing a side specifies which pieces are being compared.
+- id: right
+  title: Right cosets
+  reason: Changing sides gives another partition, possibly different.

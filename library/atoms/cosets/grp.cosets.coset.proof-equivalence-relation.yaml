@@ -3,21 +3,21 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof that the cosets partition $G$: an equivalence relation.**
+  *The idea*
 
-  *Idea.* Call $a$ and $b$ related when $a^{-1} b \in H$. The three properties of an equivalence relation come one each from the three conditions defining a subgroup, and the class of $a$ is $aH$.
+  Compare two elements by asking whether their difference lies in the subgroup. Equivalence classes will supply disjointness and coverage together.
 
-  Define $a \sim b$ to mean $a^{-1} b \in H$.
+  *The argument*
 
-  *Reflexive.* $a^{-1} a = e \in H$, because a subgroup contains the identity. So $a \sim a$.
+  *Step 1.* $a\sim b$ defined by $a^{-1}b\in H$ is reflexive. For $a\in G$, $a^{-1}a=e\in H$.
 
-  *Symmetric.* If $a^{-1} b \in H$, then its inverse $(a^{-1} b)^{-1} = b^{-1} a$ lies in $H$, because a subgroup contains inverses ([[grp.foundations.inverse-of-product]] gives the inverse). So $b \sim a$.
+  *Step 2.* The relation is symmetric. Invert $a^{-1}b$ in $H$ to obtain $b^{-1}a$.
 
-  *Transitive.* If $a^{-1} b \in H$ and $b^{-1} c \in H$, their product $(a^{-1} b)(b^{-1} c) = a^{-1} c$ lies in $H$, because a subgroup is closed under products. So $a \sim c$.
+  *Step 3.* The relation is transitive. Multiply $a^{-1}b$ and $b^{-1}c$ in $H$ to obtain $a^{-1}c$.
 
-  *The classes.* The class of $a$ is $\lbrace b \in G : a^{-1} b \in H \rbrace$. For $b \in G$, $a^{-1} b = h$ with $h \in H$ holds exactly when $b = ah$ with $h \in H$, that is, when $b \in aH$. So the class of $a$ is $aH$.
+  *Step 4.* The class of $a$ is $aH$. The condition $a^{-1}b\in H$ says precisely that $b=ah$ for some $h\in H$. Thus the left cosets partition $G$.
 
-  The classes of an equivalence relation partition the set on which it is defined ([[grp.order.equivalence-and-partition]]), so the left cosets partition $G$. For right cosets, define $a \approx b$ to mean $b a^{-1} \in H$; the same three steps, with products taken in the other order, show that $\approx$ is an equivalence relation whose class of $a$ is $Ha$. $\blacksquare$
+  *Step 5.* The right cosets also partition $G$. Use $ab^{-1}\in H$. Identity, inversion and $(ab^{-1})(bc^{-1})=ac^{-1}$ give equivalence. The class of $b$ consists of the $a=hb$ with $h\in H$. $\blacksquare$
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 191
@@ -47,3 +47,58 @@ requires:
 - atom: grp.foundations.subgroup
   capability: apply
   reason: Provides inverses and products to verify symmetry and transitivity.
+title: Cosets as equivalence classes
+gist: Compare two elements by asking whether their difference lies in the subgroup.
+steps:
+- id: s1
+  output: $a\sim b$ defined by $a^{-1}b\in H$ is reflexive.
+- id: s2
+  output: The relation is symmetric.
+- id: s3
+  output: The relation is transitive.
+- id: s4
+  output: The class of $a$ is $aH$.
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: The right cosets also partition $G$.
+hypotheses:
+- hypothesis: H contains e
+  used_in:
+  - s1
+  - s5
+- hypothesis: H is closed under inverses
+  used_in:
+  - s2
+  - s5
+- hypothesis: H is closed under products
+  used_in:
+  - s3
+  - s5
+- hypothesis: G is a group
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  note: a⁻¹a = e in s1, the inverse of a product in s2, associativity and b·b⁻¹ = e in s3, and solving a⁻¹b
+    = h for b in s4. The right-coset half of s5 repeats s1 to s4 for the relation ba⁻¹ ∈ H and uses every hypothesis
+    they use; the left-coset half of s5 only cites grp.order.equivalence-and-partition, which asks nothing
+    of G or H.
+- hypothesis: G or H finite
+  used_in: []
+  note: Not assumed.
+parts:
+- id: idea
+  title: The idea
+  reason: The observation explains the choice of method.
+- id: argument
+  title: The argument
+  reason: The deductions show exactly where the hypotheses enter.
+lean:
+  path: lean/Arche/Lessons/Cosets/Cosets.lean
+  declaration: Arche.Lessons.Cosets.BasicCosets.cosetsPartitionByEquivalence
+  scope: Both partitions via the two setoids and cosetsAreEquivalenceClasses.

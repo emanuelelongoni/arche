@@ -3,7 +3,9 @@ kind: statement
 cluster: cosets
 status: draft
 body: |-
-  **Theorem (divisibility when $HK$ is a subgroup).** Let $[G:H]$ and $[G:K]$ be finite, and suppose that the product set $HK$ is a subgroup of $G$. Then $[G : HK]$ is finite and
+  *The result*
+
+  Let $H,K\le G$. Suppose $[G:H]$ and $[G:K]$ be finite, and suppose that the product set $HK$ is a subgroup of $G$. Then $[G : HK]$ is finite and
 
   $$[G:H]\,[G:K] = [G : H \cap K]\,[G : HK] .$$
 
@@ -14,3 +16,18 @@ source:
   last: 147
 references:
 - grp.cosets.eg-lcm-and-gcd-in-z
+title: Divisibility for a subgroup product
+gist: When the product is a subgroup its index measures the quotient in the finite index bound.
+parts:
+- id: statement
+  title: The result
+  reason: The hypotheses determine where the conclusion applies.
+lean:
+  path: lean/Arche/Lessons/Cosets/Poincare.lean
+  declaration: Arche.Lessons.Cosets.Poincare.poincareDivisibilityByTwoTowers
+  scope: The natural index equation and divisibility when L is the product subgroup and K.index is nonzero.
+    The result does not itself return nonzero L.index or assert an infinite cardinal identity.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Read the index as the cardinality of a coset space.

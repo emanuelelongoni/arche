@@ -13,16 +13,17 @@ purpose: >-
   group a count tests a given subgroup. The reader meets three near misses.
 assumes:
   - {atom: grp.foundations.subgroup, capability: apply}
+  - {atom: grp.foundations.order-of-group, capability: read}
   - {atom: grp.cosets.coset, capability: read}
   - {atom: grp.cosets.coset-equality, capability: apply}
-  - {atom: grp.cosets.transversal, capability: state}
+  - {atom: grp.cosets.transversal, capability: recognise}
   - {atom: grp.cosets.transversal-unique-factorisation, capability: apply}
-  - {atom: grp.cosets.normal-subgroup, capability: read}
-  - {atom: grp.cosets.index-two-normal, capability: read}
+  - {atom: grp.cosets.normal-subgroup, capability: apply}
+  - {atom: grp.cosets.index-two-normal, capability: apply}
   - {atom: grp.cosets.product-set, capability: read}
   - {atom: grp.cosets.product-formula, capability: apply}
   - {atom: grp.cosets.lagrange, capability: apply}
-  - {atom: grp.cosets.quotient-group, capability: read}
+  - {atom: grp.cosets.quotient-group, capability: apply}
   - {atom: grp.homs.homomorphism, capability: read}
   - {atom: grp.homs.first-isomorphism, capability: apply}
   - {atom: grp.homs.second-isomorphism, capability: apply}
@@ -62,6 +63,8 @@ Here is the definition.
 
 The definition does not mention cosets. It imposes two conditions on the pair, $NH = G$ and $N \cap H = \lbrace e \rbrace$, and its second part announces that together they say what we have been asking for. Its first part also uses the words *extension* and *internal semidirect product*; of these we shall need only the notation $G = N \rtimes H$, in section 4. The sections and retractions of its third part are not used in this development.
 
+::check check-02
+
 ## 2. One condition for "at least one", one for "at most one"
 
 The definition has two conditions, and "exactly one element in each coset" has two halves. The first theorem says that they correspond, half for half.
@@ -70,15 +73,15 @@ The definition has two conditions, and "exactly one element in each coset" has t
 
 ::atom grp.products.complement-is-transversal-subgroup.proof-one-condition-at-a-time
 
-::check check-02
+::check check-03
 
 Each condition can hold without the other, and both can fail. The next check has one subgroup of each kind.
 
-::check check-03
+::check check-04
 
 Step 1 never multiplied two elements of $H$, and Step 2 did: it formed $h' h^{-1}$ and needed it to lie in $H$, and for the converse it needed $e \in H$. The next check shows that this is a real use.
 
-::check check-04
+::check check-05
 
 The library's record of this proof also notes that none of its steps uses the normality of $N$: Steps 1 and 2 are about the right cosets $Ng$. The statement is nevertheless made for a normal subgroup, because the definition of a complement is, and that is the only way we shall use it.
 
@@ -88,9 +91,9 @@ The theorem turns the search for complements into a search among transversals. W
 
 ::atom grp.products.eg-which-transversals-are-subgroups
 
-::check check-05
+::check check-06
 
-The table of the example separates two questions that are easy to run together. Transversals exist for every subgroup, and in the four groups of the example there were four or nine of them. A complement is a transversal with a property that most transversals lack, and whether any transversal has it depends on the group and not only on the orders.
+The table of the example separates two questions that are easy to run together. Transversals exist for every subgroup, and in the four groups of the example there were four or nine of them. A complement is a transversal that is also a subgroup, and whether any transversal is one depends on the group and not only on the orders: in the table the number of them ran from none to three.
 
 The count of transversals that happen to be subgroups can also be made for a subgroup that is not normal, and the library has such a count.
 
@@ -116,7 +119,7 @@ The theorem collects what a complement gives.
 
 ::atom grp.products.semidirect-unique-factorisation.proof-second-isomorphism
 
-::check check-06
+::check check-07
 
 The third part of the theorem contains two maps: the isomorphism $h \mapsto hN$ out of $H$, and the projection $\pi(nh) = h$ onto $H$. (The letter $\pi$, which we used for the map $G \to G/N$, is used in the theorem for this map $G \to H$; the proof above writes $q$ for the map to the quotient.) The proof above obtained the first map from the second isomorphism theorem and the projection last, as a composite. One can go the other way: build the projection first and read the isomorphism off it. The library states what that route proves as a separate, shorter statement.
 
@@ -136,7 +139,7 @@ To show that a given subgroup $H$ is a complement of $N$ one must check two thin
 
 ::atom grp.products.semidirect-finite-criterion.proof-count-the-product-set
 
-Two examples of its use follow. Both go on to rename the factors, by a relabelling and, in the first example, by the recognition theorem. Those belong to the study of the semidirect product as a construction, which this development does not take up; what is needed from the examples here is the first step of each, where a complement is recognised.
+Two examples follow. The first uses the criterion by name. The second passes from $s \notin R$ straight to $D_4 = R \rtimes \langle s \rangle$, and the step it leaves out is the criterion: $\langle s \rangle = \lbrace e, s \rbrace$ and $s \notin R$ give $R \cap \langle s \rangle = \lbrace e \rbrace$, and $|R| \cdot |\langle s \rangle| = 4 \cdot 2 = 8 = |D_4|$; the same two lines serve for $V$. Both examples go on to rename the factors, by a relabelling and, in the first example, by the recognition theorem. Those belong to the study of the semidirect product as a construction, which this development does not take up; what is needed from the examples here is the first step of each, where a complement is recognised.
 
 ::atom grp.products.eg-sn-by-a-transposition
 
@@ -144,7 +147,7 @@ Two examples of its use follow. Both go on to rename the factors, by a relabelli
 
 The second example makes a point about the word. "Complement" is said of a pair: $\langle s \rangle$ is a complement of $\langle r \rangle$ and also of $V$, two different normal subgroups of $D_4$.
 
-::check check-07
+::check check-08
 
 It is as well to be clear about what the count does. It tests a subgroup $H$ that has been given. It does not say whether $N$ has a complement: for that one has to search, as in section 3, and in the cyclic group of order $4$ the search fails although a subgroup of the right order, $N$ itself, is there.
 
@@ -178,13 +181,13 @@ In the terms of section 1, the subgroup $\lbrace 0 \rbrace \times 2\mathbb{Z}$ i
 
 Here $N = \langle i \rangle = \lbrace 1, i, -1, -i \rbrace$ and $H = \langle j \rangle = \lbrace 1, j, -1, -j \rbrace$. The cosets of $N$ are $N$ and $jN = \lbrace j, -k, -j, k \rbrace$, since $ji = -k$. The subgroup $H$ has the two elements $1, -1$ in the first and the two elements $j, -j$ in the second. So every coset of $N$ contains an element of $H$, and each contains two: condition (a) of the theorem of section 2 holds and condition (b) fails.
 
-::check check-08
+::check check-09
 
 ## Looking back
 
 The question was when a set of coset representatives of a normal subgroup $N$ is a subgroup. Such a set is a subgroup $H$ on which the projection $G \to G/N$ is an isomorphism, and the two halves of "exactly one element in each coset" are the two conditions $NH = G$ and $N \cap H = \lbrace e \rbrace$ that define a complement. When $H$ is a complement, every element of $G$ is $nh$ in one way, the coordinate $h$ is a homomorphism of $G$ onto $H$ with kernel $N$, and the coordinate $n$ is in general not a homomorphism. In a finite group, a given $H$ can be tested by checking one of the two conditions together with $|N| \cdot |H| = |G|$.
 
-What the development has not given is a way to decide whether a complement exists, beyond searching. In the cyclic group of order $4$ the search of section 3 found none, and in $S_3$ over $A_3$ it found three. Nor has it asked how $G$ is rebuilt from $N$ and $H$: unique factorisation gives a bijection of $G$ with $N \times H$, and the theorem of section 4 warns that only one of the two coordinates respects products.
+What the development has not given is a way to decide whether a complement exists, beyond searching. In the cyclic group of order $4$ the search of section 3 found none, and in $S_3$ over $A_3$ it found three. Nor has it asked how $G$ is rebuilt from $N$ and $H$: unique factorisation gives a bijection of $G$ with $N \times H$, and the theorem of section 4 warns that the coordinate in $N$ is in general not a homomorphism.
 
 ## Work
 

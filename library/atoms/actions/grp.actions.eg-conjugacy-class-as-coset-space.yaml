@@ -3,9 +3,13 @@ kind: example
 cluster: actions
 status: draft
 body: |-
-  **Example (a conjugacy class is a coset space of a centraliser).** Let $G$ act on itself by conjugation, $g \cdot x = gxg^{-1}$. The orbit of $x$ is its conjugacy class and the stabiliser is the centraliser $C_G(x)$, so by [[grp.actions.transitive-is-coset-action]] the class of $x$, with $G$ acting by conjugation, is isomorphic to $G/C_G(x)$, by $gC_G(x) \mapsto gxg^{-1}$.
+  *In any group*
 
-  In $S_3$, the class of the transposition $(1\,2)$ has centraliser $\langle (1\,2) \rangle$, so the three transpositions under conjugation form an action isomorphic to $S_3/\langle (1\,2) \rangle$, which is the action on $\lbrace 1, 2, 3 \rbrace$ (Case 1 of [[grp.actions.pair-cosets-of-s3-and-d4]], where the coset $a\langle (1\,2) \rangle$ is labelled by the point $a(3)$). The isomorphism can be written without cosets: send the transposition $(i\,j)$ to the third point $k$. It is equivariant because $g (i\,j) g^{-1} = (g(i)\,g(j))$, whose third point is $g(k)$. It is the only isomorphism, since $\langle (1\,2) \rangle$ is its own normaliser and so the action has only the identity as automorphism ([[grp.actions.automorphisms-of-a-coset-space]]).
+  Let $G$ act on itself by conjugation, $g \cdot x = gxg^{-1}$. The orbit of $x$ is its conjugacy class and the stabiliser is the centraliser $C_G(x)$, so by [[grp.actions.transitive-is-coset-action]] the class of $x$, with $G$ acting by conjugation, is isomorphic to $G/C_G(x)$, by $gC_G(x) \mapsto gxg^{-1}$.
+
+  *The transpositions of $S_3$*
+
+  In $S_3$, the class of the transposition $(1\,2)$ has centraliser $\langle (1\,2) \rangle$, so the three transpositions under conjugation form an action isomorphic to $S_3/\langle (1\,2) \rangle$, which is the action on $\lbrace 1, 2, 3 \rbrace$ (the case of $S_3$ in [[grp.actions.pair-cosets-of-s3-and-d4]], where the coset $a\langle (1\,2) \rangle$ is labelled by the point $a(3)$). The isomorphism can be written without cosets: send the transposition $(i\,j)$ to the third point $k$. It is equivariant because $g (i\,j) g^{-1} = (g(i)\,g(j))$, whose third point is $g(k)$. It is the only isomorphism, since $\langle (1\,2) \rangle$ is its own normaliser and so the action has only the identity as automorphism ([[grp.actions.automorphisms-of-a-coset-space]]).
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 501
@@ -14,3 +18,28 @@ references:
 - grp.actions.automorphisms-of-a-coset-space
 - grp.actions.pair-cosets-of-s3-and-d4
 - grp.actions.transitive-is-coset-action
+title: A conjugacy class as a coset space
+gist: Under conjugation the class of an element is the coset space of its centraliser; for the transpositions
+  of $S_3$ this is the action on three points.
+parts:
+- id: general
+  title: In any group
+  reason: Conjugation is an action whose orbits and stabilisers already have names.
+- id: s3
+  title: The transpositions of $S_3$
+  reason: Here the isomorphism can be written down without cosets, and there is only one.
+requires:
+- atom: grp.actions.transitive-is-coset-action
+  capability: apply
+  reason: Applied to the conjugation action, whose orbit is the class and whose stabiliser is the centraliser.
+- atom: grp.actions.pair-cosets-of-s3-and-d4
+  capability: read
+  reason: The labelling of the cosets of $\langle (1\,2) \rangle$ by the points $1, 2, 3$ is taken from it.
+- atom: grp.actions.automorphisms-of-a-coset-space
+  capability: apply
+  reason: A subgroup equal to its normaliser gives a coset space with no automorphism but the identity, so
+    the isomorphism is unique.
+relations:
+- relation: illuminates
+  target: grp.actions.transitive-is-coset-action
+  reason: The orbit is a conjugacy class and the stabiliser a centraliser.

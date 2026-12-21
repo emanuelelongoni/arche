@@ -3,15 +3,33 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of [[grp.actions.right-cosets-need-the-inverse]]: check each claim with the criterion for right cosets.**
+  *The idea*
 
-  *Idea.* $Ha = Hb$ means $ab^{-1} \in H$; multiplying both elements on the right by the same element leaves $ab^{-1}$ alone, while multiplying on the left conjugates it.
+  $Ha = Hb$ means $ab^{-1} \in H$; multiplying both elements on the right by the same element leaves $ab^{-1}$ alone, while multiplying on the left conjugates it.
 
-  *Part 1.* Suppose $Ha = Hb$, so $ab^{-1} \in H$ ([[grp.cosets.coset]]). Then $(ag^{-1})(bg^{-1})^{-1} = ag^{-1}gb^{-1} = ab^{-1} \in H$, so $Hag^{-1} = Hbg^{-1}$: the rule is well defined. The axioms: $e \cdot Ha = Hae^{-1} = Ha$, and $g \cdot (k \cdot Ha) = g \cdot Hak^{-1} = Hak^{-1}g^{-1} = Ha(gk)^{-1} = (gk) \cdot Ha$. Transitive: $Ha = a^{-1} \cdot H$ for every right coset. Stabiliser: $g \cdot Ha = Ha$ means $Hag^{-1} = Ha$, that is $ag^{-1}a^{-1} \in H$, that is $g^{-1} \in a^{-1}Ha$, that is $g \in a^{-1}Ha$. The kernel is the intersection of the stabilisers, $\bigcap_a a^{-1}Ha$; as $a$ runs over $G$ so does $a^{-1}$, so this is $\operatorname{core}_G(H)$.
+  *The argument*
 
-  *Part 2.* If $aH = bH$ then $b^{-1}a \in H$, so its inverse $a^{-1}b = a^{-1}(b^{-1})^{-1}$ lies in $H$, which says $Ha^{-1} = Hb^{-1}$. So $\iota$ is well defined; reading the same steps backwards shows it is injective. It is surjective, since $Hc = \iota(c^{-1}H)$. And $\iota(g \cdot aH) = \iota(gaH) = H(ga)^{-1} = Ha^{-1}g^{-1} = g \cdot Ha^{-1} = g \cdot \iota(aH)$.
+  *Step 1.* The rule $g \cdot Ha = Hag^{-1}$ is well defined. Suppose $Ha = Hb$, so $ab^{-1} \in H$ ([[grp.cosets.coset-equality]]). Then $(ag^{-1})(bg^{-1})^{-1} = ag^{-1}gb^{-1} = ab^{-1} \in H$, so $Hag^{-1} = Hbg^{-1}$: the rule is well defined.
 
-  *Part 3.* If $H$ is normal and $Ha = Hb$, then $(ga)(gb)^{-1} = g(ab^{-1})g^{-1} \in H$, so $Hga = Hgb$. Conversely suppose the rule is well defined for every $g$. For $h \in H$ we have $Hh = He$, so $Hgh = Hg$ for every $g$, which says $(gh)g^{-1} = ghg^{-1} \in H$. So $gHg^{-1} \subseteq H$ for every $g \in G$, and $H$ is normal ([[grp.cosets.normal-subgroup]]). When $H$ is normal, $Ha = aH$ for every $a$, so $Hga = gaH = g \cdot aH$. $\blacksquare$
+  *Step 2.* It satisfies the two axioms of an action ([[grp.actions.action]]). The axioms: $e \cdot Ha = Hae^{-1} = Ha$, and $g \cdot (k \cdot Ha) = g \cdot Hak^{-1} = Hak^{-1}g^{-1} = Ha(gk)^{-1} = (gk) \cdot Ha$.
+
+  *Step 3.* The action is transitive: $Ha = a^{-1} \cdot H$ for every right coset.
+
+  *Step 4.* The stabiliser of $Ha$ is $a^{-1}Ha$. Indeed $g \cdot Ha = Ha$ means $Hag^{-1} = Ha$, that is $ag^{-1}a^{-1} \in H$, that is $g^{-1} \in a^{-1}Ha$, that is $g \in a^{-1}Ha$.
+
+  *Step 5.* The kernel is $\operatorname{core}_G(H)$. The kernel is the intersection of the stabilisers ([[grp.actions.kernel-is-intersection-of-stabilisers]]), $\bigcap_a a^{-1}Ha$; as $a$ runs over $G$ so does $a^{-1}$, so this is $\operatorname{core}_G(H)$ ([[grp.cosets.core]]). Steps 1 to 5 are part 1 of [[grp.actions.right-cosets-need-the-inverse]].
+
+  *Step 6.* The rule $\iota(aH) = Ha^{-1}$ is well defined and injective. If $aH = bH$ then $b^{-1}a \in H$, so its inverse $a^{-1}b = a^{-1}(b^{-1})^{-1}$ lies in $H$, which says $Ha^{-1} = Hb^{-1}$. So $\iota$ is well defined; reading the same implications backwards shows it is injective.
+
+  *Step 7.* $\iota$ is surjective, since $Hc = \iota(c^{-1}H)$.
+
+  *Step 8.* $\iota$ is equivariant: $\iota(g \cdot aH) = \iota(gaH) = H(ga)^{-1} = Ha^{-1}g^{-1} = g \cdot Ha^{-1} = g \cdot \iota(aH)$. Steps 6 to 8 are part 2.
+
+  *Step 9.* If $H$ is normal, the rule $Ha \mapsto Hga$ is well defined for every $g$. If $H$ is normal and $Ha = Hb$, then $(ga)(gb)^{-1} = g(ab^{-1})g^{-1} \in H$, so $Hga = Hgb$.
+
+  *Step 10.* If the rule $Ha \mapsto Hga$ is well defined for every $g$, then $H$ is normal. Suppose the rule is well defined for every $g$. For $h \in H$ we have $Hh = He$, so $Hgh = Hg$ for every $g$, which says $(gh)g^{-1} = ghg^{-1} \in H$. So $gHg^{-1} \subseteq H$ for every $g \in G$, and $H$ is normal ([[grp.cosets.normal-subgroup]]).
+
+  *Step 11.* When $H$ is normal, the rule is the action on left cosets. In that case $Ha = aH$ for every $a$, so $Hga = gaH = g \cdot aH$. Steps 9 to 11 are part 3. $\blacksquare$
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 288
@@ -31,7 +49,8 @@ references:
 - grp.actions.action
 - grp.actions.kernel-is-intersection-of-stabilisers
 - grp.actions.right-cosets-need-the-inverse
-- grp.cosets.coset
+- grp.cosets.core
+- grp.cosets.coset-equality
 - grp.cosets.normal-subgroup
 annotations:
   uses_note:
@@ -58,3 +77,98 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Identify conjugation closure and coincidence of left and right cosets in the normal case.
+title: Checking each claim with the criterion for right cosets
+gist: Right multiplication leaves the test element of two right cosets unchanged and left multiplication conjugates
+  it, which settles all three parts.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Every claim is reduced to whether one element lies in the subgroup.
+steps:
+- id: s1
+  title: Well defined
+  output: If $Ha = Hb$ then $Hag^{-1} = Hbg^{-1}$ for every $g \in G$.
+- id: s2
+  title: An action
+  output: $e \cdot Ha = Ha$ and $g \cdot (k \cdot Ha) = (gk) \cdot Ha$.
+  after:
+  - s1
+- id: s3
+  title: Transitive
+  output: Every right coset is $a^{-1} \cdot H$.
+  after:
+  - s2
+- id: s4
+  title: Stabilisers
+  output: The stabiliser of $Ha$ is $a^{-1}Ha$.
+  after:
+  - s2
+- id: s5
+  title: Kernel
+  output: The kernel is $\bigcap_{a} a^{-1}Ha = \operatorname{core}_G(H)$.
+  after:
+  - s4
+- id: s6
+  title: Inversion is well defined and injective
+  output: $aH = bH$ if and only if $Ha^{-1} = Hb^{-1}$.
+- id: s7
+  title: Inversion is surjective
+  output: Every right coset $Hc$ is $\iota(c^{-1}H)$.
+  after:
+  - s6
+- id: s8
+  title: Inversion is equivariant
+  output: $\iota(g \cdot aH) = g \cdot \iota(aH)$ for all $g, a \in G$.
+  after:
+  - s1
+  - s6
+- id: s9
+  title: Normal implies well defined
+  output: If $H$ is normal in $G$, then $Ha = Hb$ implies $Hga = Hgb$ for every $g$.
+- id: s10
+  title: Well defined implies normal
+  output: If $Ha = Hb$ implies $Hga = Hgb$ for all $a, b, g$, then $H$ is normal in $G$.
+- id: s11
+  title: The normal case is the left action
+  output: If $H$ is normal, $Hga = g \cdot aH$ for all $g, a$.
+hypotheses:
+- hypothesis: G is a group
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s6
+  - s7
+  - s8
+  note: Each of these steps computes with inverses of elements or of products.
+- hypothesis: H is a subgroup of G
+  used_in:
+  - s1
+  - s4
+  - s5
+  - s6
+  - s9
+  - s10
+  note: Through the criteria for equal left and right cosets, which need a subgroup; s5 also through grp.cosets.core.
+- hypothesis: H is normal in G (one direction of part 3 and its last clause)
+  used_in:
+  - s9
+  - s11
+  note: s10 proves normality and does not assume it.
+- hypothesis: G or the index of H is finite
+  used_in: []
+  note: Not assumed; nothing is counted.
+techniques:
+- atom: tech.check-well-definedness
+  citation: Two names of one right coset are shown to give the same value.
+  span:
+  - s1
+- atom: tech.check-well-definedness
+  citation: Two names of one left coset are shown to give the same right coset.
+  span:
+  - s6
+- atom: tech.turn-coset-equality-into-membership
+  citation: Every equality of cosets in the proof is replaced by a membership of one element in H.
+  span: whole

@@ -4,10 +4,10 @@
 
 How to read it: Part A lists the atoms to write (W01 to W39, and W40 onwards in the addendum), Part B the edits to existing atoms (E01 to E54), Part C the requests declined or already served, Part D the doubts. Where the addendum changes a count or an entry, the addendum wins.
 
-Two things a writer must know before starting:
+Two things have changed since Astra read the branch, and they override Parts D1 and D2:
 
-- **The schema is unchanged.** Part D1 is right that the gluing contract asks for fields the schema rejects. Until the schema is extended, write to the current schema and meet the contract in the body and in existing fields (see the writing brief in issue 535 and `docs/vision/gluing-trial.md`).
-- **Seven developments cite these atoms and are not on this branch.** They are on the branches of pull requests 547, 549, 550, 551, 553, 555 and 557. Search those before retiring or splitting an ID (Part D2).
+- **The schema now holds the contract's fields.** `title`, `gist`, `parts`, `hypotheses`, technique `span`, `grain`, `components`, `exercises`, `cue` and `difficulty` are in `schema/atom.schema.json` and checked by the validator. Write them as [library/CONTRACT.md](../../library/CONTRACT.md) describes. Where this report says a technique's "parts", the field is `components`.
+- **All eight developments are on this branch**, under `library/developments/`, with their checks and proof-structure sidecars. Search them here before retiring or splitting an ID.
 
 ---
 

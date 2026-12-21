@@ -3,7 +3,9 @@ kind: statement
 cluster: cosets
 status: draft
 body: |-
-  **Theorem (Poincaré's inequality).** If $[G:H]$ and $[G:K]$ are finite, then
+  *The result*
+
+  Let $H,K\le G$. If $[G:H]$ and $[G:K]$ are finite, then
 
   $$[G : H \cap K] \le [G:H]\,[G:K] .$$
 
@@ -16,8 +18,23 @@ references: []
 relations:
 - relation: uses
   target: grp.cosets.index-multiplicative
-  reason: 'The proof grp.cosets.poincare.proof-tower-then-inject writes [G : H ∩ K] = [G:H][H : H ∩ K]
-    by the tower law and bounds the second factor by [G:K].'
+  reason: 'The proof grp.cosets.poincare.proof-tower-then-inject writes [G : H ∩ K] = [G:H][H : H ∩ K] by the
+    tower law and bounds the second factor by [G:K].'
 - relation: illuminates
   target: grp.order.finite-index-sublattice
   reason: It is the statement that the subgroups of finite index are closed under meets of two.
+title: Poincaré’s index bound
+gist: The index of an intersection is bounded by the product of the finite indices.
+parts:
+- id: statement
+  title: The result
+  reason: The hypotheses determine where the conclusion applies.
+lean:
+  path: lean/Arche/Lessons/Cosets/Poincare.lean
+  declaration: Arche.Lessons.Cosets.Poincare.poincareByTower
+  scope: The finite two-subgroup bound and finiteness by the tower law, with poincareSeveralByInduction for
+    finite families.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Read the index as the cardinality of a coset space.

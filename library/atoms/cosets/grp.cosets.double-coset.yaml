@@ -2,8 +2,14 @@ id: grp.cosets.double-coset
 kind: definition
 cluster: cosets
 status: draft
-body: For subgroups H,K of G and x in G the double coset HxK is the set of all hxk with h in H and k in
-  K. The set of these subsets as x ranges over G is written H∖G/K.
+body: |-
+  *Two subgroup factors*
+
+  Let $H,K\le G$ and $g\in G$. The double coset of $g$ is $HgK=\{hgk:h\in H,k\in K\}$. The set of double cosets is $H\backslash G/K=\{HgK:g\in G\}$.
+
+  *Products and ordinary cosets*
+
+  We have $HeK=HK$, $\{e\}gK=gK$ and $Hg\{e\}=Hg$.
 source:
   path: migration/source/groups/cosets/plan.yaml
 references: []
@@ -16,3 +22,12 @@ relations:
   target: grp.actions.double-cosets
   reason: That statement describes the same sets HxK as the orbits of H × K acting on G by (h,k)·x = hxk⁻¹,
     which is why they partition G; the two atoms give one object by a formula and as orbits.
+title: Double coset
+gist: Multiplying a representative on the left and right by prescribed subgroups gives a double coset.
+parts:
+- id: definition
+  title: Two subgroup factors
+  reason: The order of the subgroups determines the notation.
+- id: examples
+  title: Products and ordinary cosets
+  reason: An identity element or trivial factor recovers familiar sets.

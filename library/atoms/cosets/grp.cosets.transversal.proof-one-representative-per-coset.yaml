@@ -3,15 +3,23 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of the factorisation through a transversal.**
+  *The idea*
 
-  *Idea.* The coset containing $g$ picks out $t$; then $h = t^{-1} g$ is forced.
+  The coset determines the representative. Cancellation then determines the remaining factor.
 
-  *(i) implies (ii).* Let $T$ be a left transversal and $g \in G$. The element $g$ lies in exactly one left coset $C$ ([[grp.cosets.coset]]), and $T$ contains exactly one element $t$ of $C$. Then $C = tH$, since $t \in C$ ([[grp.cosets.coset-equality]]), so $g = th$ for some $h \in H$. If also $g = t'h'$ with $t' \in T$ and $h' \in H$, then $g$ lies in $tH$ and in $t'H$, so these cosets are equal; then $t$ and $t'$ are elements of $T$ in one left coset, so $t = t'$, and cancelling $t$ from $th = th'$ gives $h = h'$.
+  *The argument*
 
-  *(ii) implies (i).* Let $C = gH$ be a left coset. Write $g = th$; then $t = g h^{-1} \in gH = C$, so $T$ meets $C$. If $t, t' \in T$ both lie in $C$, then $t' \in tH$, say $t' = t k$ with $k \in H$. Then $t'$ has the two factorisations $t' \cdot e$ and $t \cdot k$, so by uniqueness $t' = t$. So $T$ meets each left coset exactly once.
+  *Step 1.* For a left transversal $T$ every $g$ is $th$ with $t\in T$, $h\in H$. Take the unique $t$ in $T\cap gH$. Since $tH=gH$, take $h=t^{-1}g$.
 
-  The map $t \mapsto tH$ from $T$ to $G/H$ is surjective because $T$ meets every coset, and injective because distinct elements of $T$ lie in distinct cosets. The statement for right transversals is the mirror image. $\blacksquare$
+  *Step 2.* This factorisation is unique. Any such $t$ lies in $gH$ and is therefore forced, after which cancellation fixes $h$.
+
+  *Step 3.* Conversely, unique factorisation ensures that every $gH$ meets $T$. In $g=th$ the element $t=gh^{-1}$ belongs to $gH$.
+
+  *Step 4.* There is only one such representative. Any $t'\in T\cap gH$ supplies a factorisation $g=t'(t'^{-1}g)$, and uniqueness forces $t'=t$.
+
+  *Step 5.* The map $t\mapsto tH$ is a bijection onto $G/H$. Each coset has exactly one preimage.
+
+  *Step 6.* The right version gives exactly the unique expressions $g=ht$. Take $t$ in $Hg$ and put $h=gt^{-1}$. Conversely each such expression gives $t\in Hg$, and two representatives would yield two expressions. $\blacksquare$
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 305
@@ -38,3 +46,64 @@ requires:
 - atom: grp.cosets.coset-partitions
   capability: apply
   reason: Each group element belongs to precisely one left or right coset.
+title: Reading coordinates from representatives
+gist: The coset determines the representative.
+steps:
+- id: s1
+  output: For a left transversal $T$ every $g$ is $th$ with $t\in T$, $h\in H$.
+- id: s2
+  output: This factorisation is unique.
+  after:
+  - s1
+- id: s3
+  output: Conversely, unique factorisation ensures that every $gH$ meets $T$.
+- id: s4
+  output: There is only one such representative.
+  after:
+  - s3
+- id: s5
+  output: The map $t\mapsto tH$ is a bijection onto $G/H$.
+  after:
+  - s3
+  - s4
+- id: s6
+  output: The right version gives exactly the unique expressions $g=ht$.
+hypotheses:
+- hypothesis: H is a subgroup
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s6
+  note: s1 and s2 use that the cosets partition G and that a coset is tH for each of its elements t (grp.cosets.coset-equality);
+    s3 uses h⁻¹ ∈ H; s4 uses the same criterion, to get t' ∈ tH from t, t' ∈ C, and e ∈ H, for the factorisation
+    t' = t'·e; s6 is the mirror image of s1 to s4.
+- hypothesis: G is a group
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s6
+  note: 'Directly: cancellation in s2, solving g = th for t in s3, and t''e = t'' in s4. Through grp.cosets.coset-equality
+    and the partition into cosets: s1, s2 and s4. s6 is the mirror image of s1 to s4.'
+- hypothesis: G finite, or [G:H] finite
+  used_in: []
+  note: Not assumed. No choice is made either, since T is given.
+techniques:
+- atom: tech.choose-a-transversal
+  citation: The proof justifies the technique's unique factorisation g = th.
+  span: whole
+parts:
+- id: idea
+  title: The idea
+  reason: The observation explains the choice of method.
+- id: argument
+  title: The argument
+  reason: The deductions show exactly where the hypotheses enter.
+lean:
+  path: lean/Arche/Lessons/Cosets/Cosets.lean
+  declaration: Arche.Lessons.Cosets.BasicCosets.leftTransversalIffFactorisation
+  scope: Both directions on the left, rightTransversalIffFactorisation on the right, and transversalToLeftCosets
+    for the bijection.

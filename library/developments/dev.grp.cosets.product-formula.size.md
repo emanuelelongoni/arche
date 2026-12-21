@@ -126,9 +126,13 @@ Here $H$ and $K$ are subgroups of the finite group $G$. The bound is at its best
 
 In the last check the count came out as $|HK| = |G|$. A subset of a finite set with as many elements as the whole set is the whole set, so there $G = HK$: every element of $G$ is a product $hk$. One says that $G$ *factorises* as $HK$. For a finite group the formula turns this into a condition on four numbers.
 
-::atom grp.cosets.factorisation-criterion
+::atom grp.cosets.factorisation
 
-As before, $H$ and $K$ are subgroups of $G$. The first sentence is the inversion argument of section 1 once more: the inverses of the elements of $HK$ are the elements of $KH$, and the inverses of the elements of $G$ are the elements of $G$. The second is the count: $HK = G$ exactly when $|HK| = |G|$, that is, when $|H| \cdot |K| / |H \cap K| = |G|$.
+::atom grp.cosets.factorisation-reverses
+
+::atom grp.cosets.factorisation-iff-count
+
+As before, $H$ and $K$ are subgroups of $G$. The reversal is the inversion argument of section 1 once more: the inverses of the elements of $HK$ are the elements of $KH$, and the inverses of the elements of $G$ are the elements of $G$. The numerical test is the count: $HK = G$ exactly when $|HK| = |G|$, that is, when $|H| \cdot |K| / |H \cap K| = |G|$.
 
 A factorisation $G = HK$ is called *exact* when moreover $H \cap K = \lbrace e \rbrace$. For a finite group the criterion then reads $|G| = |H| \cdot |K|$: the $|H| \cdot |K|$ pairs $(h, k)$ give $|G|$ different products, as many as there are pairs, so every element of $G$ is $hk$ for exactly one pair.
 

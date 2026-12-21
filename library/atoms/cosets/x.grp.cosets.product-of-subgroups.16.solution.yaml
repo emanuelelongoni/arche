@@ -2,20 +2,22 @@ id: x.grp.cosets.product-of-subgroups.16.solution
 kind: solution
 cluster: cosets
 status: draft
-body: |-
-  Every element of $J$ is a finite product $x_1 x_2 \cdots x_r$ with each $x_t$ in $K$ or in $L$ ([[grp.foundations.generated-subgroup]]; $K$ and $L$ contain the inverses of their elements, and $e$ is the empty product, or $e \in K$).
-
-  *Claim.* For every $r \ge 0$, every $h \in H$, and all $x_1, \dots, x_r$ in $K \cup L$, the element $h x_1 \cdots x_r$ lies in $JH$.
-
-  By induction on $r$. For $r = 0$: $h = e h \in JH$. Let $r \ge 1$. The element $h x_1$ lies in $HK$ or in $HL$, which equal $KH$ and $LH$, so $h x_1 = x_1' h'$ with $x_1' \in K \cup L$ and $h' \in H$. By the induction hypothesis applied to $h'$ and $x_2, \dots, x_r$, the element $h' x_2 \cdots x_r$ is $j h''$ with $j \in J$ and $h'' \in H$. So
-
-  $$h x_1 x_2 \cdots x_r = x_1' (h' x_2 \cdots x_r) = (x_1' j) h'' ,$$
-
-  and $x_1' j \in J$. This proves the claim, and the claim says $HJ \subseteq JH$.
-
-  For the other inclusion, take inverses: by the rules of [[grp.cosets.product-set]], $(HJ)^{-1} = JH$ and $(JH)^{-1} = HJ$, so $HJ \subseteq JH$ gives $JH \subseteq HJ$. Hence $HJ = JH$. $\blacksquare$
-
-  So the subgroups that permute with a fixed $H$ are closed under joins of two subgroups. The same induction, with each $x_t$ taken from any member of a family of subgroups that each permute with $H$, shows that they are closed under joins of any family, because every element of a join is a finite word.
+body: "*The idea*\n\nEvery member of the join is a finite word, so move the subgroup past one letter at a time.\n\
+  \n*The argument*\n\n*Step 1.* Elements of $J$ are products of letters from $K$ and $L$. Every element of\
+  \ $J$ is a finite product $x_1 x_2 \\cdots x_r$ with each $x_t$ in $K$ or in $L$ ([[grp.foundations.generated-subgroup]];\
+  \ $K$ and $L$ contain the inverses of their elements, and $e$ is the empty product, or $e \\in K$).\n\n*Step\
+  \ 2.* $HJ\\subseteq JH$. *Claim.* For every $r \\ge 0$, every $h \\in H$, and all $x_1, \\dots, x_r$ in $K\
+  \ \\cup L$, the element $h x_1 \\cdots x_r$ lies in $JH$.\n\nBy induction on $r$. For $r = 0$: $h = e h \\\
+  in JH$. Let $r \\ge 1$. The element $h x_1$ lies in $HK$ or in $HL$, which equal $KH$ and $LH$, so $h x_1\
+  \ = x_1' h'$ with $x_1' \\in K \\cup L$ and $h' \\in H$. By the induction hypothesis applied to $h'$ and\
+  \ $x_2, \\dots, x_r$, the element $h' x_2 \\cdots x_r$ is $j h''$ with $j \\in J$ and $h'' \\in H$. So\n\n\
+  $$h x_1 x_2 \\cdots x_r = x_1' (h' x_2 \\cdots x_r) = (x_1' j) h'' ,$$\n\nand $x_1' j \\in J$. This proves\
+  \ the claim, and the claim says $HJ \\subseteq JH$.\n\n*Step 3.* The reverse inclusion holds as well. For\
+  \ the other inclusion, take inverses: by the rules of [[grp.cosets.set-product-laws]], $(HJ)^{-1} = JH$ and\
+  \ $(JH)^{-1} = HJ$, so $HJ \\subseteq JH$ gives $JH \\subseteq HJ$. Hence $HJ = JH$. \n\nSo the subgroups\
+  \ that permute with a fixed $H$ are closed under joins of two subgroups. The same induction, with each $x_t$\
+  \ taken from any member of a family of subgroups that each permute with $H$, shows that they are closed under\
+  \ joins of any family, because every element of a join is a finite word. $\\blacksquare$"
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 738
@@ -24,18 +26,53 @@ solves: x.grp.cosets.product-of-subgroups.16
 techniques:
 - atom: tech.induct-on-word-length
   citation: '[[tech.induct-on-word-length]].'
+  span: whole
 references:
 - grp.cosets.join-of-permuting-family
 - grp.cosets.permutable-subgroups
 - grp.cosets.product-set
+- grp.cosets.set-product-laws
 - grp.foundations.generated-subgroup
 - tech.induct-on-word-length
 annotations:
   technique_note:
   - '[[tech.induct-on-word-length]].'
   related_uses:
-  - 'The same induction is Proof B of [[grp.cosets.join-of-permuting-family]]. A subgroup that permutes
-    with every subgroup is studied in [[grp.cosets.permutable-subgroups]]. To check that $H$ permutes
-    with every subgroup it is enough to check the cyclic subgroups: if it permutes with each, then for
-    any $K$ and $k \in K$, $Hk \subseteq H \langle k \rangle = \langle k \rangle H \subseteq KH$, so $HK
-    \subseteq KH$, and inverting gives equality.'
+  - 'The same induction is Proof B of [[grp.cosets.join-of-permuting-family]]. A subgroup that permutes with
+    every subgroup is studied in [[grp.cosets.permutable-subgroups]]. To check that $H$ permutes with every
+    subgroup it is enough to check the cyclic subgroups: if it permutes with each, then for any $K$ and $k
+    \in K$, $Hk \subseteq H \langle k \rangle = \langle k \rangle H \subseteq KH$, so $HK \subseteq KH$, and
+    inverting gives equality.'
+title: Moving a subgroup through a word
+gist: Every member of the join is a finite word, so move the subgroup past one letter at a time.
+requires:
+- atom: x.grp.cosets.product-of-subgroups.16
+  capability: read
+  reason: This supplies the hypotheses and the goal.
+steps:
+- id: s1
+  output: Elements of $J$ are products of letters from $K$ and $L$.
+- id: s2
+  output: $HJ\subseteq JH$.
+- id: s3
+  output: The reverse inclusion holds as well.
+hypotheses:
+- hypothesis: $J$ is the join
+  used_in:
+  - s1
+  - s2
+- hypothesis: $H$ permutes with $K$ and $L$
+  used_in:
+  - s2
+- hypothesis: The factors are subgroups
+  used_in:
+  - s1
+  - s2
+  - s3
+parts:
+- id: idea
+  title: The idea
+  reason: The observation explains the choice of method.
+- id: argument
+  title: The argument
+  reason: The deductions show exactly where the hypotheses enter.

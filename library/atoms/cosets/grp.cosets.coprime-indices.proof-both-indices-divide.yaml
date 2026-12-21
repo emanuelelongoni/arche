@@ -3,14 +3,23 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of the theorem on coprime indices.**
+  *The idea*
 
-  *Idea.* The index of $H \cap K$ is a multiple of $m$ and of $n$, so of $mn$, and it is at most $mn$.
+  The index is a common multiple with a sharp upper bound. One can also work with $t=[H:H\cap K]$. The towers give $n\mid mt$, hence $n\mid t$ by coprimality. Since $0<t\le n$ by [[grp.cosets.index-of-intersection]], this gives $t=n$ and $HK=G$.
 
-  By Poincaré's inequality ([[grp.cosets.poincare]]), $N = [G : H \cap K]$ is finite and $N \le mn$. By the tower law ([[grp.cosets.index-multiplicative]]) for $H \cap K \le H \le G$, $N = m\,[H : H \cap K]$, so $m$ divides $N$; by the tower law for $H \cap K \le K \le G$, $n$ divides $N$. Write $N = mt$. Then $n$ divides $mt$ and $\gcd(m, n) = 1$, so $n$ divides $t$ (Euclid's lemma), and $mn$ divides $N$. A positive multiple of $mn$ that is at most $mn$ equals $mn$. So $N = mn = [G:H][G:K]$, and by [[grp.cosets.index-of-intersection-equality]], $G = HK = KH$. $\blacksquare$
+  *The argument*
 
+  *Step 1.* $N=[G:H\cap K]$ is finite and $N\le mn$. Apply [[grp.cosets.poincare]] to $m=[G:H]$ and $n=[G:K]$.
 
-  A variant counts inside $H$ instead: with $t = [H : H \cap K]$, the number $mt$ is a multiple of $n$, since $mt = [G : H \cap K] = n\,[K : H \cap K]$ by the two towers, so $n$ divides $t$, while $t \le n$ by [[grp.cosets.index-of-intersection]]; so $t = n$ and $HK = G$. It is the same idea in a different order, not a second idea. No proof of this theorem by a different idea is known to the writer.
+  *Step 2.* $m\mid N$. The tower through $H$ gives $N=m[H:H\cap K]$ by [[grp.cosets.index-multiplicative]].
+
+  *Step 3.* Both $m$ and $n$ divide $N$. The other tower gives $N=n[K:H\cap K]$.
+
+  *Step 4.* $mn\mid N$. Write $N=mt$. Since $n\mid mt$ and $\gcd(m,n)=1$, Euclid’s lemma gives $n\mid t$.
+
+  *Step 5.* $N=mn$. A positive multiple of $mn$ at most $mn$ equals $mn$.
+
+  *Step 6.* $G=HK=KH$. Apply [[grp.cosets.index-of-intersection-equality]]. $\blacksquare$
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 275
@@ -44,3 +53,63 @@ requires:
 - atom: grp.cosets.index-of-intersection-equality
   capability: apply
   reason: Equality implies that both subgroup products fill the group.
+title: Squeezing a common multiple
+gist: The index is a common multiple with a sharp upper bound.
+steps:
+- id: s1
+  output: $N=[G:H\cap K]$ is finite and $N\le mn$.
+- id: first
+  output: $m\mid N$.
+  after:
+  - s1
+- id: s2
+  output: Both $m$ and $n$ divide $N$.
+  after:
+  - first
+- id: s3
+  output: $mn\mid N$.
+  after:
+  - s2
+- id: s4
+  output: $N=mn$.
+  after:
+  - s1
+  - s3
+- id: s5
+  output: $G=HK=KH$.
+  after:
+  - s4
+hypotheses:
+- hypothesis: $H,K\le G$
+  used_in:
+  - s1
+  - first
+  - s2
+  - s5
+- hypothesis: $m,n$ are finite indices
+  used_in:
+  - s1
+  - first
+  - s2
+  - s4
+  - s5
+- hypothesis: $\gcd(m,n)=1$
+  used_in:
+  - s3
+techniques:
+- atom: tech.bound-the-index-of-an-intersection
+  citation: The indicated steps carry out this move.
+  span:
+  - s1
+parts:
+- id: idea
+  title: The idea
+  reason: The observation explains the choice of method.
+- id: argument
+  title: The argument
+  reason: The deductions show exactly where the hypotheses enter.
+lean:
+  path: lean/Arche/Lessons/Cosets/Poincare.lean
+  declaration: Arche.Lessons.Cosets.Poincare.poincareCoprimeByBothTowers
+  scope: Both finite indices coprime give equality and both factorisations. poincareCoprimeByRelativeIndex
+    gives the relative equality and HK = G only.

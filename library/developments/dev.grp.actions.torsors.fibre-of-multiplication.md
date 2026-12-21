@@ -144,6 +144,8 @@ For the first family in the list above, sections are objects you have met under 
 
 ::atom grp.cosets.transversal
 
+::atom grp.cosets.transversal-unique-factorisation
+
 A left transversal of $H$ is the image of a section of $G \to G/H$, and the equivalence of (i) and (ii) is part 1 for this family: with $H$ acting by $h \cdot y = yh^{-1}$, the bijection is $\Phi_s(tH, h) = th^{-1}$, so that "every $g$ is $th$ in exactly one way" is "$\Phi_s$ is a bijection". Part 3 then says something about transversals that their definition does not make obvious.
 
 ::check check-08

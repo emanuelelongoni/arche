@@ -1,80 +1,14 @@
-# Proof structure for the one proof that dev.grp.cosets.product-formula.size shows.
-#
-# Sidecar, in the format of dev.grp.cosets.product-formula.ambiguity/proof-structure.yaml. Step ids
-# refer to the `steps` recorded on the proof atom. The sequel development shows the same proof and
-# keeps its own record of it; the two were written separately and should be reconciled when the
-# contract moves this data onto the atom.
-#
-# hypotheses: each hypothesis of the statement proved, and the steps that use it, or `[]` with a
-#   note when it is not used.
-# techniques: a technique atom and its span: `whole`, one step `[s3]`, or a range `[s1, s3]`
-#   (first and last step, inclusive). `principle` names a statement atom that a step instantiates,
-#   which is not a technique and has no field anywhere yet.
-
+# Steps, hypothesis uses and identified technique spans are held by the corresponding proof atoms.
+# Development-specific checks and observations remain here.
 proofs:
   grp.cosets.product-formula.proof-count-cosets-of-k-in-hk:
     proves: grp.cosets.product-formula
-    steps:
-    - id: s1
-      output: HK is the union of the left cosets hK with h in H.
-    - id: s2
-      output: A left coset of K is contained in HK if and only if it is hK for some h in H.
-    - id: s3
-      output: For h, h' in H, hK = h'K if and only if h(H ∩ K) = h'(H ∩ K).
-    - id: s4
-      output: >-
-        The rule h(H ∩ K) ↦ hK is a well-defined bijection from the left cosets of H ∩ K in H to
-        the left cosets of K contained in HK, so there are [H : H ∩ K] of the latter.
-    - id: s5
-      output: If H and K are finite, then |HK| = [H : H ∩ K]·|K| = |H|·|K| / |H ∩ K|.
-    hypotheses:
-    - hypothesis: K is a subgroup of G
-      used_in: [s2, s3, s5]
-      note: >-
-        Step 2 uses that the coset of K containing hk is hK; step 3 the criterion for equality of
-        cosets of K in G; step 5 that the cosets of K are disjoint and each has |K| elements.
-    - hypothesis: H is a subgroup of G
-      used_in: [s3, s5]
-      note: >-
-        Step 3 uses that h⁻¹h' lies in H, and that H ∩ K is a subgroup of the group H, so that the
-        criterion for equality of cosets applies there. Step 5 applies Lagrange's theorem in H.
-    - hypothesis: H is finite (part 2 only)
-      used_in: [s5]
-      note: Lagrange's theorem for H ∩ K in H.
-    - hypothesis: K is finite (part 2 only)
-      used_in: [s5]
-      note: >-
-        Makes each slab a finite set of |K| elements, so that, with the finitely many slabs that
-        finite H supplies, |HK| is a finite number and the product [H : H ∩ K]·|K| is ordinary
-        arithmetic. That each slab is in bijection with K needs no finiteness
-        (grp.cosets.cosets-same-size).
-    - hypothesis: G is finite
-      used_in: []
-      note: Not assumed in either part.
-    - hypothesis: HK is a subgroup
-      used_in: []
-      note: >-
-        Not assumed, and false in general (grp.cosets.false-product-is-subgroup). The cosets of K
-        are taken in G, and Lagrange's theorem is applied in H.
-    techniques:
-    - atom: tech.turn-coset-equality-into-membership
-      span: [s3]
-    - atom: tech.partition-and-compare-sizes
-      span: [s5]
-      note: HK is partitioned into the cosets hK, all of size |K|.
-    - atom: tech.count-by-fibres
-      span: [s3, s5]
-      note: >-
-        Read as the development reads it: the map h ↦ hK from H to the set of slabs has the cosets
-        of H ∩ K in H as its fibres. The proof atom does not phrase it so; it cites Lagrange's
-        theorem for the count.
     principles:
     - atom: grp.order.uniform-fibres
-      span: [s5]
-      note: >-
-        Twice: for h ↦ hK on H (fibres of size |H ∩ K|) and for x ↦ xK on HK (fibres of size |K|).
+      span:
+      - s5
+      note: 'Twice: for h ↦ hK on H (fibres of size |H ∩ K|) and for x ↦ xK on HK (fibres of size |K|).'
     certified_by_check: dev.grp.cosets.product-formula.size.check-04
-    check_note: >-
-      Check 04 certifies only where Lagrange's theorem is applied in step 5 (to H ∩ K in H, and
-      that neither "K in HK" nor "in G" is available). The other entries above are the writer's
-      reading and have no certificate.
+    check_note: Check 04 certifies only where Lagrange's theorem is applied in step 5 (to H ∩ K in H, and that
+      neither "K in HK" nor "in G" is available). The other entries above are the writer's reading and have
+      no certificate.

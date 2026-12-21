@@ -3,13 +3,19 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of the equality criterion: compare the second factor of the tower.**
+  *The idea*
 
-  *Idea.* In [[grp.cosets.poincare.proof-tower-then-inject]] the only loss is in the second factor, and that factor is compared with $[G:K]$ by a theorem that also says when the two are equal.
+  The tower isolates a common positive finite factor on both sides of the proposed equality.
 
-  By the tower law ([[grp.cosets.index-multiplicative]]), $[G : H \cap K] = [G:H]\,[H : H \cap K]$, all three numbers being finite by [[grp.cosets.index-of-intersection]]. Since $[G:H]$ is a positive whole number, $[G:H]\,[H : H \cap K] = [G:H]\,[G:K]$ holds if and only if $[H : H \cap K] = [G:K]$, and by statement 2 of [[grp.cosets.index-of-intersection]] that holds if and only if $HK = G$.
+  *The argument*
 
-  For the second equivalence: the set of inverses of the elements of $HK$ is $KH$, because $(hk)^{-1} = k^{-1} h^{-1}$ and $h, k$ range over the subgroups $H, K$ exactly when $h^{-1}, k^{-1}$ do. The set of inverses of the elements of $G$ is $G$. So $HK = G$ if and only if $KH = G$. $\blacksquare$
+  *Step 1.* $[G:H\cap K]=[G:H][H:H\cap K]$ with finite factors. Apply [[grp.cosets.index-multiplicative]] and the relative bound in [[grp.cosets.index-of-intersection]].
+
+  *Step 2.* Equality in the bound is equivalent to $[H:H\cap K]=[G:K]$. Cancel the positive integer $[G:H]$.
+
+  *Step 3.* The relative equality holds exactly when $HK=G$. Apply the finite equality criterion of [[grp.cosets.index-of-intersection]].
+
+  *Step 4.* This is equivalent to $KH=G$. Invert all products as in [[grp.cosets.factorisation-reverses]]. $\blacksquare$
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 227
@@ -22,6 +28,7 @@ cited_uses:
 proves: grp.cosets.index-of-intersection-equality
 scope_review: reconciled
 references:
+- grp.cosets.factorisation-reverses
 - grp.cosets.index-multiplicative
 - grp.cosets.index-of-intersection
 - grp.cosets.poincare.proof-tower-then-inject
@@ -37,3 +44,52 @@ requires:
 - atom: grp.cosets.index-of-intersection
   capability: apply
   reason: Identifies equality for the inner coset count with HK = G.
+title: Cancelling the common index
+gist: The tower isolates a common positive finite factor on both sides of the proposed equality.
+steps:
+- id: s1
+  output: $[G:H\cap K]=[G:H][H:H\cap K]$ with finite factors.
+- id: s2
+  output: Equality in the bound is equivalent to $[H:H\cap K]=[G:K]$.
+  after:
+  - s1
+- id: s3
+  output: The relative equality holds exactly when $HK=G$.
+  after:
+  - s2
+- id: s4
+  output: This is equivalent to $KH=G$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: '[G:H] is finite'
+  used_in:
+  - s1
+  - s2
+  note: Cancelling [G:H] in step 2 needs it to be a positive whole number.
+- hypothesis: '[G:K] is finite'
+  used_in:
+  - s1
+  - s3
+  note: Step 3 is where an injection between finite sets of equal size is onto; without finiteness the theorem
+    fails (grp.cosets.false-equality-criterion-infinite-index).
+- hypothesis: H and K are subgroups
+  used_in:
+  - s4
+  note: Closure under inverses; and throughout, by way of the cited theorems.
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: Inside the cited statement 2.
+  span:
+  - s3
+parts:
+- id: idea
+  title: The idea
+  reason: The observation explains the choice of method.
+- id: argument
+  title: The argument
+  reason: The deductions show exactly where the hypotheses enter.
+lean:
+  path: lean/Arche/Lessons/Cosets/Poincare.lean
+  declaration: Arche.Lessons.Cosets.Poincare.poincareEqualityByTower
+  scope: Both equivalences for finite indices including reversal of factors.

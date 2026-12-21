@@ -3,7 +3,9 @@ kind: statement
 cluster: cosets
 status: draft
 body: |-
-  **Proposition (intersections of cosets).** Let $a, b \in G$.
+  *The result*
+
+  Let $H,K\le G$ and $a, b \in G$.
 
   1. $a(H \cap K) = aH \cap aK$.
   2. Two elements $x, y \in G$ lie in the same left coset of $H \cap K$ if and only if they lie in the same left coset of $H$ and in the same left coset of $K$.
@@ -15,3 +17,18 @@ source:
   first: 114
   last: 122
 references: []
+title: Intersecting two cosets
+gist: A common point makes an intersection a translate of the intersection of subgroups.
+parts:
+- id: statement
+  title: The result
+  reason: The hypotheses determine where the conclusion applies.
+lean:
+  path: lean/Arche/Lessons/Cosets/Poincare.lean
+  declaration: Arche.Lessons.Cosets.Poincare.commonRepresentativeIntersection
+  scope: The common translate, sameCosetOfIntersection, intersectionCosetRenamed and cosetsMeetIffDifferenceInProduct
+    give the three conclusions including the nonempty intersection test.
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: Identify the side on which a representative acts.

@@ -3,6 +3,8 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
+  *The problem*
+
   Supply the missing reason in this proof that $HK$ is a subgroup when $HK = KH$.
 
   > Suppose $HK = KH$. The set $HK$ contains $e = ee$. It is closed under products, since $(HK)(HK) = H(KH)K = H(HK)K = (HH)(KK) = HK$. It is closed under inverses, since $\underline{\qquad\qquad}$. So $HK$ is a subgroup.
@@ -15,3 +17,21 @@ task:
   marking: rule
   form: fill-step
 references: []
+title: A missing inverse calculation
+gist: Supply the set identity needed in a closure argument.
+cue: hinted
+difficulty:
+- notation
+exercises:
+- atom: grp.cosets.set-product-laws
+  capability: apply
+- atom: grp.cosets.product-is-subgroup
+  capability: reconstruct
+parts:
+- id: problem
+  title: The problem
+  reason: The given data specify the task.
+requires:
+- atom: grp.cosets.set-product-laws
+  capability: read
+  reason: The notation in the question presupposes this concept.

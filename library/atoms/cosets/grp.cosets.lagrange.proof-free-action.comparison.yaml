@@ -2,15 +2,10 @@ id: grp.cosets.lagrange.proof-free-action.comparison
 kind: comparison
 cluster: cosets
 status: draft
-body: '**Comparing the two proofs.** By the standard of this library they are one idea in two packagings:
-  cut the group into blocks of size $|H|$. They differ in where the equal size of the blocks comes from.
-  [[grp.cosets.lagrange.proof-cosets-equal-size]] gets it from the bijection $h \mapsto gh$ between $H$ and a coset. [[grp.cosets.lagrange.proof-free-action]] gets it from the
-  fact that the action of $H$ by left multiplication is free (no element but $e$ fixes a point), and the
-  orbit–stabiliser count hides the same bijection inside it. The proof by a free action generalises in a direction that the proof
-  by equal blocks hides: whenever a finite group acts freely on a finite set, the order of the group divides the size
-  of the set. The proof by equal blocks generalises in another: it uses finiteness only to count, and without finiteness
-  it still gives a bijection from $G$ to the product of a set of coset representatives with $H$ ([[grp.cosets.transversal]]).
-  No proof of Lagrange''s theorem by a different idea is known to the writer.'
+body: |-
+  *The common count*
+
+  Both arguments cut the group into blocks of size $|H|$. They differ in where the equal size of the blocks comes from. [[grp.cosets.lagrange.proof-cosets-equal-size]] gets it from the bijection $h \mapsto gh$ between $H$ and a coset. [[grp.cosets.lagrange.proof-free-action]] gets it from the fact that the action of $H$ by left multiplication is free (no element but $e$ fixes a point), and the orbit–stabiliser count hides the same bijection inside it. The proof by a free action generalises in a direction that the proof by equal blocks hides: whenever a finite group acts freely on a finite set, the order of the group divides the size of the set. The proof by equal blocks generalises in another: it uses finiteness only to count, and without finiteness it still gives a bijection from $G$ to the product of a set of coset representatives with $H$ ([[grp.cosets.transversal-unique-factorisation]]).
 source:
   path: lessons/groups/cosets/02-lagrange.md
   first: 172
@@ -19,6 +14,17 @@ source_proof_group:
 - grp.cosets.lagrange.proof-cosets-equal-size
 - grp.cosets.lagrange.proof-free-action
 references:
-- grp.cosets.transversal
 - grp.cosets.lagrange.proof-cosets-equal-size
 - grp.cosets.lagrange.proof-free-action
+- grp.cosets.transversal
+- grp.cosets.transversal-unique-factorisation
+title: Equal blocks and free actions
+gist: Two ways to count the same blocks point to different generalisations.
+parts:
+- id: statement
+  title: The common count
+  reason: The hypotheses determine where the conclusion applies.
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: Identify the side on which a representative acts.

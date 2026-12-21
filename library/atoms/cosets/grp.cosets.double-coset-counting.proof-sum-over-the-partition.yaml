@@ -2,13 +2,31 @@ id: grp.cosets.double-coset-counting.proof-sum-over-the-partition
 kind: proof
 cluster: cosets
 status: draft
-body: For the left action of H on G/K the stabiliser of xK is H∩xKx⁻¹. Its orbit therefore has [H:H∩xKx⁻¹]
-  points. Summing over the disjoint orbits gives [G:K], also for finite index in an infinite group. If
-  G is finite, each point is a coset of size |K|. Multiplying the sum by |K| and using Lagrange in H gives
-  the formula for |G|.
+body: |-
+  *The idea*
+
+  The cosets inside one double coset form a single orbit. Count the cosets first, then the elements if their sizes are finite.
+
+  *The argument*
+
+  *Step 1.* Each $g\in R$ gives exactly one orbit representative $gK$ for $H$ on $G/K$. By [[grp.actions.orbits-on-cosets-are-double-cosets]], two orbit labels agree exactly when the double cosets agree. Every coset has a representative in $G$, so every orbit occurs.
+
+  *Step 2.* The stabiliser of $gK$ is $H\cap gKg^{-1}$. For $h\in H$, $hgK=gK$ precisely when $g^{-1}hg\in K$.
+
+  *Step 3.* The orbit of $gK$ has size $[H:H\cap gKg^{-1}]$. Apply [[grp.actions.orbit-stabiliser-bijection]]. The size therefore depends only on the orbit.
+
+  *Step 4.* $[G:K]=\sum_{g\in R}[H:H\cap gKg^{-1}]$. The finite coset space is partitioned into these orbits by [[grp.actions.orbit-equation]].
+
+  *Step 5.* For finite $G$, $|G|=\sum_{g\in R}[H:H\cap gKg^{-1}]|K|$. Multiply by $|K|$ and apply [[grp.cosets.lagrange]] in $G$.
+
+  *Step 6.* $|G|=\sum_{g\in R}|H|\,|K|/|H\cap gKg^{-1}|$. Apply [[grp.cosets.lagrange]] inside $H$ to each stabiliser. $\blacksquare$
 source:
   path: migration/source/blueprint/grp.cosets.yaml
-references: []
+references:
+- grp.actions.orbit-equation
+- grp.actions.orbit-stabiliser-bijection
+- grp.actions.orbits-on-cosets-are-double-cosets
+- grp.cosets.lagrange
 requires:
 - atom: grp.actions.orbits-on-cosets-are-double-cosets
   reason: Use the stabiliser and the size of each orbit on G/K.
@@ -18,3 +36,68 @@ requires:
   capability: apply
 proves: grp.cosets.double-coset-counting
 scope_review: reconciled
+title: Summing orbits on the coset space
+gist: The cosets inside one double coset form a single orbit.
+steps:
+- id: representatives
+  output: Each $g\in R$ gives exactly one orbit representative $gK$ for $H$ on $G/K$.
+- id: p1
+  output: The stabiliser of $gK$ is $H\cap gKg^{-1}$.
+- id: p2
+  output: The orbit of $gK$ has size $[H:H\cap gKg^{-1}]$.
+  after:
+  - p1
+- id: p3
+  output: $[G:K]=\sum_{g\in R}[H:H\cap gKg^{-1}]$.
+  after:
+  - representatives
+  - p2
+- id: p4
+  output: For finite $G$, $|G|=\sum_{g\in R}[H:H\cap gKg^{-1}]|K|$.
+  after:
+  - p3
+- id: p5
+  output: $|G|=\sum_{g\in R}|H|\,|K|/|H\cap gKg^{-1}|$.
+  after:
+  - p4
+hypotheses:
+- hypothesis: $H,K\le G$
+  used_in:
+  - representatives
+  - p1
+  - p2
+  - p3
+  - p4
+  - p5
+- hypothesis: $R$ contains one representative per double coset
+  used_in:
+  - representatives
+- hypothesis: $[G:K]$ is finite
+  used_in:
+  - p3
+- hypothesis: $G$ is finite for the order formula
+  used_in:
+  - p4
+  - p5
+techniques:
+- atom: tech.sum-over-orbits
+  citation: The indicated steps carry out this move.
+  span:
+  - p3
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: The indicated steps carry out this move.
+  span:
+  - p1
+  - p2
+parts:
+- id: idea
+  title: The idea
+  reason: The observation explains the choice of method.
+- id: argument
+  title: The argument
+  reason: The deductions show exactly where the hypotheses enter.
+lean:
+  path: lean/Arche/Lessons/Cosets/DoubleSum.lean
+  declaration: Arche.Lessons.Cosets.DoubleSum.indexSum
+  scope: doubleCosetEquiv matches orbit labels, stabilizerOverlap computes the subgroup, indexSum uses the
+    orbit fibres for finite coset space and orderSum then uses both order equations for finite G.

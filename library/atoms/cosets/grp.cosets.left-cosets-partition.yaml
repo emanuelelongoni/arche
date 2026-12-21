@@ -1,6 +1,9 @@
 id: grp.cosets.left-cosets-partition
 kind: statement
-body: For every subgroup H of G, the left cosets of H partition G.
+body: |-
+  *The partition*
+
+  Let $H\le G$. The distinct left cosets of $H$ partition $G$.
 cluster: cosets
 status: draft
 source:
@@ -8,3 +11,17 @@ source:
   first: 122
   last: 126
 references: []
+title: Left cosets partition the group
+gist: Each group element belongs to exactly one left coset.
+parts:
+- id: statement
+  title: The partition
+  reason: The hypotheses determine where the conclusion applies.
+relations:
+- relation: specialises
+  target: grp.cosets.coset-partitions
+  reason: This is the left part alone.
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: Identify the side on which a representative acts.

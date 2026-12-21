@@ -1,0 +1,26 @@
+id: grp.cosets.factorisation-iff-count
+kind: statement
+cluster: cosets
+status: draft
+title: Recognising a factorisation by orders
+gist: A finite product fills the group precisely when its size reaches the ambient order.
+requires:
+- atom: grp.cosets.factorisation
+  capability: read
+  reason: The target is equality with the ambient group.
+relations:
+- relation: illuminates
+  target: grp.cosets.product-formula
+  reason: Equality of sizes detects coverage for a finite group.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: statement
+  title: The numerical test
+  reason: The hypotheses determine where the conclusion applies.
+body: |-
+  *The numerical test*
+
+  Let $H,K$ be subgroups of a finite group $G$. Then $$G=HK\iff |H|\,|K|=|G|\,|H\cap K|.$$
+references: []

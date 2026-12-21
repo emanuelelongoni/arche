@@ -3,26 +3,27 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of the tower law: cut each coset of $H$ into cosets of $K$.**
+  *The idea*
 
-  *Idea.* Every left coset of $H$ is a disjoint union of left cosets of $K$, and translating by one element carries the cosets of $K$ inside $H$ onto the cosets of $K$ inside any other coset of $H$. So the cosets of $K$ are labelled by pairs (a coset of $H$, a coset of $K$ in $H$).
+  Each large coset contains a translated copy of the partition of $H$ by $K$. Choose one translation per large coset.
 
-  Choose one element $\sigma(C)$ in each left coset $C$ of $H$ in $G$, so that the elements $\sigma(C)$ form a left transversal of $H$ ([[grp.cosets.transversal]]). If $[G:H]$ is infinite this is a use of the axiom of choice ([[grp.order.axiom-of-choice]]). Since $\sigma(C) \in C$ and $C$ is a left coset of $H$, $C = \sigma(C) H$ ([[grp.cosets.coset]]). Define
-  $$\Phi : (G/H) \times (H/K) \to G/K, \qquad \Phi(C,\ hK) = \sigma(C)\, h\, K .$$
+  *The argument*
 
-  *$\Phi$ is well defined.* The coset $hK$ may be named by another element: if $hK = h'K$ then $h^{-1} h' \in K$ ([[grp.cosets.coset-equality]]), so $h' = hk$ for some $k \in K$, and $\sigma(C) h' K = \sigma(C) h k K = \sigma(C) h K$ because $kK = K$.
+  *Step 1.* For $K\le H\le G$ a choice of representatives supplies a candidate $\Phi:(G/H)\times(H/K)\to G/K$. Choose $\sigma(C)\in C$ for each left coset of $H$, using choice in general. Define $\Phi(C,hK)=\sigma(C)hK$.
 
-  *$\Phi$ is injective.* Suppose $\sigma(C) h K = \sigma(C') h' K$. Because $h \in H$ and $K \subseteq H$, every element $\sigma(C) h k$ of the left side lies in $\sigma(C) H = C$; likewise the right side lies inside $C'$. The two sides are one set, which is not empty, so $C$ and $C'$ share an element, and two left cosets of $H$ that share an element are equal: $C = C'$. Multiplying the equation $\sigma(C) h K = \sigma(C) h' K$ on the left by $\sigma(C)^{-1}$ gives $hK = h'K$.
+  *Step 2.* The map is well defined. If $hK=h'K$ then multiplying both sets by the same $\sigma(C)$ gives the same answer.
 
-  *$\Phi$ is surjective.* Let $gK$ be a left coset of $K$ in $G$, let $C = gH$ and $s = \sigma(C)$. Then $g \in C = sH$, so $g = sh$ for some $h \in H$, and $gK = s h K = \Phi(C, hK)$.
+  *Step 3.* The map is injective. Each image coset lies inside $C$ because $K\le H$. Equal images thus force equal large cosets. Cancel their common translate to recover $hK$.
 
-  So $\Phi$ is a bijection, and $[G:K] = |G/K| = |(G/H) \times (H/K)| = [G:H]\,[H:K]$.
+  *Step 4.* The map is surjective. For $gK$ take $C=gH$. By [[grp.cosets.transversal-unique-factorisation]] write $g=\sigma(C)h$ with $h\in H$.
 
-  *Statement 1.* If both factors are finite, so is the product. Conversely, both sets $G/H$ and $H/K$ are non-empty, since they contain $H$ and $K$; if $(G/H) \times (H/K)$ is finite, then fixing an element of one factor shows that the other factor is finite. ([[x.grp.cosets.index.14.solution]] gives a proof of this direction that chooses nothing.)
+  *Step 5.* $[G:K]=[G:H][H:K]$ as cardinals. Take sizes of the two sets in the bijection.
 
-  *Statement 2,* by induction on the length $n$. For $n = 0$ both sides are $1$: the left side is $[G_0 : G_0] = 1$ and the right side is the empty product. For $n = 1$ there is nothing to prove. For $n \ge 2$ apply the theorem to $G_n \le G_{n-1} \le G_0$, then the induction hypothesis to the tower $G_0 \ge \dots \ge G_{n-1}$ of length $n - 1$: $[G_0 : G_n] = [G_0 : G_{n-1}][G_{n-1} : G_n] = [G_0:G_1] \cdots [G_{n-2}:G_{n-1}] \cdot [G_{n-1} : G_n]$.
+  *Step 6.* The left side is finite exactly when both factors are finite. Each coset space is nonempty, so fixing a coordinate embeds the other factor in the product. Conversely a product of two finite sets is finite.
 
-  *Statement 3.* Take $K = \lbrace e \rbrace$ and use $[G : \lbrace e \rbrace] = |G|$ and $[H : \lbrace e \rbrace] = |H|$ ([[grp.cosets.index]]). $\blacksquare$
+  *Step 7.* For a finite tower $G_0\ge\cdots\ge G_n$ the total index is $\prod_{i=1}^n[G_{i-1}:G_i]$. Apply the identity successively, starting with the index one of a group in itself.
+
+  *Step 8.* $|G|=[G:H]|H|$ even for infinite groups. Put $K=\{e\}$. Cosets of the trivial subgroup are singletons. $\blacksquare$
 source:
   path: lessons/groups/cosets/03-index.md
   first: 159
@@ -50,6 +51,7 @@ references:
 - grp.cosets.coset-equality
 - grp.cosets.index
 - grp.cosets.transversal
+- grp.cosets.transversal-unique-factorisation
 - grp.order.axiom-of-choice
 - x.grp.cosets.index.14.solution
 annotations:
@@ -68,3 +70,104 @@ requires:
 - atom: grp.cosets.coset-equality
   capability: apply
   reason: Tests equality in the inner coset coordinate and recovers injectivity.
+- atom: grp.cosets.transversal-unique-factorisation
+  capability: apply
+  reason: A chosen representative gives unique coordinates in each larger block.
+title: Refining a partition by cosets
+gist: Each large coset contains a translated copy of the partition of $H$ by $K$.
+steps:
+- id: s1
+  output: For $K\le H\le G$ a choice of representatives supplies a candidate $\Phi:(G/H)\times(H/K)\to G/K$.
+- id: s2
+  output: The map is well defined.
+  after:
+  - s1
+- id: s3
+  output: The map is injective.
+  after:
+  - s2
+- id: s4
+  output: The map is surjective.
+  after:
+  - s2
+- id: s5
+  output: $[G:K]=[G:H][H:K]$ as cardinals.
+  after:
+  - s3
+  - s4
+- id: s6
+  output: The left side is finite exactly when both factors are finite.
+  after:
+  - s5
+- id: s7
+  output: For a finite tower $G_0\ge\cdots\ge G_n$ the total index is $\prod_{i=1}^n[G_{i-1}:G_i]$.
+  after:
+  - s5
+- id: s8
+  output: $|G|=[G:H]|H|$ even for infinite groups.
+  after:
+  - s5
+hypotheses:
+- hypothesis: G is a group
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  note: 'Directly: s2 reassociates σ(C)(hk)K = σ(C)h(kK); s3 multiplies on the left by σ(C)⁻¹; s4 solves g
+    ∈ sH as g = sh and reassociates (sh)K = s(hK). Through grp.cosets.coset-equality: s1 (C = σ(C)H), s2 and
+    s3.'
+- hypothesis: K is contained in H
+  used_in:
+  - s3
+  note: So that σ(C)hK lies inside σ(C)H = C. It is also what makes H/K, the second factor of the domain of
+    Φ, meaningful.
+- hypothesis: H is a subgroup of G
+  used_in:
+  - s1
+  - s3
+  - s4
+  - s6
+  note: s1 and s4 use that a coset is tH for each of its elements t; s3 that two cosets of H that meet are
+    equal; s6 uses that G/H is not empty, because it contains H = eH.
+- hypothesis: K is a subgroup
+  used_in:
+  - s2
+  - s3
+  - s6
+  note: s2 uses kK = K and the criterion for equal cosets of K; s3 uses that the coset σ(C)hK is not empty,
+    that is, e ∈ K; s6 uses that H/K is not empty, because it contains K = eK.
+- hypothesis: G, H or K finite, or an index finite
+  used_in: []
+  note: Not assumed in s1 to s5. If [G:H] is infinite, s1 uses the axiom of choice. s7 and s8 apply s5 and
+    use no hypothesis in an argument of their own.
+- hypothesis: A choice of representatives, supplied or obtained by choice
+  used_in:
+  - s1
+techniques:
+- atom: tech.choose-a-transversal
+  citation: The indicated steps carry out this move.
+  span:
+  - s1
+- atom: tech.turn-coset-equality-into-membership
+  citation: The indicated steps carry out this move.
+  span:
+  - s2
+- atom: tech.partition-and-compare-sizes
+  citation: The indicated steps carry out this move.
+  span:
+  - s1
+  - s5
+parts:
+- id: idea
+  title: The idea
+  reason: The observation explains the choice of method.
+- id: argument
+  title: The argument
+  reason: The deductions show exactly where the hypotheses enter.
+lean:
+  path: lean/Arche/Lessons/Cosets/Index.lean
+  declaration: Arche.Lessons.Cosets.Index.towerRefinementEquivalence
+  scope: The choice of quotient representatives gives the equivalence. towerByRefiningPartitions, towerFiniteIffBothFactorsFinite
+    and cardinalGroupOrderFromTower cover the cardinal equation, finiteness and trivial factor. cardinalChainIndexByInduction
+    proves the iterated equality.

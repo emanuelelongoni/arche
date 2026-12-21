@@ -3,22 +3,28 @@ kind: statement
 cluster: cosets
 status: draft
 body: |-
-  **Lemma (when two products $hgk$ agree).** Let $H$ and $K$ be subgroups of a group $G$, let $g \in G$, and let $h, h' \in H$ and $k, k' \in K$. Then
+  *Equality of products*
+
+  Let $H$ and $K$ be subgroups of a group $G$, let $g \in G$, and let $h, h' \in H$ and $k, k' \in K$. Then
   $$hgk = h'gk'$$
   if and only if there is an $x \in H \cap gKg^{-1}$ with
   $$h' = hx \quad\text{and}\quad k' = g^{-1}x^{-1}g\,k ,$$
   and such an $x$ is unique, namely $x = h^{-1}h'$.
 
+  *Counting the choices*
+
   Consequently every element of the double coset $HgK$ is a product $hgk$ with $h \in H$ and $k \in K$ in exactly $|H \cap gKg^{-1}|$ ways, a cardinal that may be infinite. If $H$ and $K$ are finite,
   $$|HgK| = \frac{|H| \cdot |K|}{|H \cap gKg^{-1}|} .$$
 
-  The subgroup that measures the ambiguity can depend on $g$; it is $H \cap K$ for every $g$ when $K$ is normal in $G$. For $g = e$ the lemma is [[grp.cosets.product-fibres]].
+  *Dependence on the representative*
+
+  The subgroup that measures the ambiguity can depend on $g$; it is $H \cap K$ for every $g$ when $K$ is normal in $G$. For $g = e$ the lemma is [[grp.cosets.product-fibres]]. At the value $g$, the set bijection $(h,k)\mapsto(h,k^{-1})$ carries the fibre to the stabiliser for $(h,k)\cdot g=hgk^{-1}$. Inversion need not be a homomorphism.
 source:
   path: library/evidence/uniform-fibres.md
   original: true
 references:
-- grp.cosets.product-fibres
 - grp.cosets.double-coset
+- grp.cosets.product-fibres
 requires:
 - atom: grp.cosets.double-coset
   capability: read
@@ -35,16 +41,27 @@ relations:
   reason: Taking g = e gives the fibres of multiplication H x K -> HK.
 - relation: same-idea-as
   target: grp.actions.orbits-on-cosets-are-double-cosets
-  reason: The finite size formula here is part 3 there; there it is reached through the stabiliser of
-    gK in H (part 2), here through the fibres of (h,k) -> hgk.
+  reason: The finite size formula here is part 3 there; there it is reached through the stabiliser of gK in
+    H (part 2), here through the fibres of (h,k) -> hgk.
 - relation: illuminates
   target: grp.cosets.double-coset-counting
-  reason: Each term |H||K|/|H n xKx^-1| of the sum is the size of one double coset, computed here from
-    its fibres.
+  reason: Each term |H||K|/|H n xKx^-1| of the sum is the size of one double coset, computed here from its
+    fibres.
 lean:
   declaration: Arche.Lessons.Cosets.DoubleCosetFibres.fibreCharacterisation
   path: lean/Arche/Lessons/Cosets/DoubleCosetFibres.lean
-  scope: 'Exact unique-existence criterion for arbitrary subgroups H, K of an arbitrary group and any
-    g, with H n gKg^-1 as the subgroup overlap. Companions: fibreThrough and fibreAt (each fibre is in
-    bijection with the overlap, infinite fibres included) and finiteSize (the size formula with only H
-    and K finite).'
+  scope: 'Exact unique-existence criterion for arbitrary subgroups H, K of an arbitrary group and any g, with
+    H n gKg^-1 as the subgroup overlap. Companions: fibreThrough and fibreAt (each fibre is in bijection with
+    the overlap, infinite fibres included) and finiteSize (the size formula with only H and K finite).'
+title: The fibres of a double product
+gist: A conjugated intersection parametrises all pairs giving one element of a double coset.
+parts:
+- id: equality
+  title: Equality of products
+  reason: A single equality locates the correction factor.
+- id: count
+  title: Counting the choices
+  reason: The parametrisation supplies a common size.
+- id: action
+  title: Dependence on the representative
+  reason: The action explains the conjugated overlap.

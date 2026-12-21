@@ -3,7 +3,9 @@ kind: statement
 cluster: cosets
 status: draft
 body: |-
-  **Theorem (the index of $H \cap K$ in $H$).** The rule $h(H \cap K) \mapsto hK$, for $h \in H$, is a well-defined injective map from $H/(H \cap K)$ to $G/K$. Its image is the set of left cosets of $K$ contained in the product set $HK$. Consequently:
+  *The result*
+
+  Let $H,K$ be subgroups of a group $G$. The rule $h(H \cap K) \mapsto hK$, for $h \in H$, is a well-defined injective map from $H/(H \cap K)$ to $G/K$. Its image is the set of left cosets of $K$ meeting $H$, equivalently those contained in the product set $HK$. The map is onto exactly when $HK=G$.
 
   1. $[H : H \cap K] \le [G : K]$, in the sense that there is an injection from the first set of cosets into the second. No finiteness is needed.
   2. If $[G:K]$ is finite, then $[H : H \cap K]$ is finite, and $[H : H \cap K] = [G:K]$ if and only if $HK = G$.
@@ -15,12 +17,27 @@ references: []
 relations:
 - relation: same-idea-as
   target: grp.cosets.product-formula
-  reason: Both rest on the rule h(H ∩ K) ↦ hK, which matches the left cosets of H ∩ K in H with the left
-    cosets of K inside the product set HK. Part 1 of the product formula states that bijection again, and
-    the formula counts elements with it; this statement counts cosets, and reads the same map into all
-    cosets of K as an inequality.
+  reason: Both rest on the rule h(H ∩ K) ↦ hK, which matches the left cosets of H ∩ K in H with the left cosets
+    of K inside the product set HK. Part 1 of the product formula states that bijection again, and the formula
+    counts elements with it; this statement counts cosets, and reads the same map into all cosets of K as an
+    inequality.
 - relation: same-idea-as
   target: grp.homs.diamond-indices
   reason: Part 1 of the diamond proposition is the same rule h(H ∩ K) ↦ hK, stated as a bijection onto the
-    left cosets of K that meet H. That is the image described here, so the two atoms state one bijection
-    twice.
+    left cosets of K that meet H. That is the image described here, so the two atoms state one bijection twice.
+title: Cosets of one subgroup meeting another
+gist: The relative coset space embeds in the ambient one with an explicit image.
+parts:
+- id: statement
+  title: The result
+  reason: The hypotheses determine where the conclusion applies.
+lean:
+  path: lean/Arche/Lessons/Cosets/Poincare.lean
+  declaration: Arche.Lessons.Cosets.Poincare.cosetsInsideFirstSubgroup
+  scope: cosetsInsideFirstSubgroupRange and cosetsInsideFirstSubgroupOntoIff give the image and surjectivity
+    without finiteness. indexInsideFirstSubgroup gives finiteness, the bound and equality test when K.index
+    is nonzero.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Read the index as the cardinality of a coset space.

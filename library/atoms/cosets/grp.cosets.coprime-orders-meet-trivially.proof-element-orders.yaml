@@ -3,11 +3,15 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of the coprime case ([[grp.cosets.coprime-order-intersection]]): look at one element at a time.**
+  *The idea*
 
-  *Idea.* An element of $H \cap K$ has order dividing $|H|$ and $|K|$.
+  The order of a common element must divide both subgroup orders.
 
-  Suppose $\gcd(|H|, |K|) = 1$ and let $x \in H \cap K$. By [[grp.cosets.order-of-element-divides]] applied in the finite group $H$, the order $|x|$ divides $|H|$; applied in $K$, it divides $|K|$. So $|x|$ divides $\gcd(|H|, |K|) = 1$, and $x = e$. $\blacksquare$
+  *The argument*
+
+  *Step 1.* For $x\in H\cap K$ its order divides $|H|$ and $|K|$. Apply [[grp.cosets.order-of-element-divides]] in each finite subgroup.
+
+  *Step 2.* $H\cap K=\{e\}$. The order divides the greatest common divisor, which is one. Hence $x=e$, and the identity belongs to both. $\blacksquare$
 source:
   path: lessons/groups/cosets/02-lagrange.md
   first: 246
@@ -18,8 +22,8 @@ cited_uses:
 proves: grp.cosets.coprime-order-intersection
 scope_review: reconciled
 references:
-- grp.cosets.order-of-element-divides
 - grp.cosets.coprime-order-intersection
+- grp.cosets.order-of-element-divides
 annotations:
   uses_note:
   - '[[grp.cosets.order-of-element-divides]].'
@@ -29,3 +33,37 @@ requires:
 - atom: grp.cosets.order-of-element-divides
   capability: apply
   reason: The order of an element in the intersection divides both group orders.
+title: Testing a common element
+gist: The order of a common element must divide both subgroup orders.
+steps:
+- id: s1
+  output: For $x\in H\cap K$ its order divides $|H|$ and $|K|$.
+- id: s2
+  output: $H\cap K=\{e\}$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $H,K$ are finite subgroups
+  used_in:
+  - s1
+  - s2
+- hypothesis: Their orders are coprime
+  used_in:
+  - s2
+parts:
+- id: idea
+  title: The idea
+  reason: The observation explains the choice of method.
+- id: argument
+  title: The argument
+  reason: The deductions show exactly where the hypotheses enter.
+lean:
+  path: lean/Arche/Lessons/Cosets/Lagrange.lean
+  declaration: Arche.Lessons.Cosets.Lagrange.coprimeIntersectionByElementOrders
+  scope: Element orders in the two finite subgroups prove triviality in any ambient group.
+techniques:
+- atom: tech.sieve-the-orders
+  citation: Only order one survives both divisibility tests.
+  span:
+  - s1
+  - s2

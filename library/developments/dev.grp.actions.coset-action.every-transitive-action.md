@@ -39,9 +39,9 @@ This has been used as a count, $|G \cdot x| = [G : G_x]$, and as a bijection bet
 
 The orbit is not only a set. The group acts on it: if $y = h \cdot x$ is a point of the orbit and $g$ is any element, then $g \cdot y = (gh) \cdot x$ is again a point of the orbit, so the rule $(g, y) \mapsto g \cdot y$ never leads out of $G \cdot x$, and the two laws of an action hold on the orbit because they hold on $X$. On the other side of the bijection stands $G/G_x$, which so far is only a set. Is there an action of $G$ on it too, and does the bijection carry the one action to the other? If so, the orbit would be reproduced, action and all, from a subgroup of $G$ and nothing else.
 
-Both answers will be yes. The first takes a construction: for any subgroup $H$ of $G$, an action of $G$ on the set $G/H$ of left cosets. The second takes a definition, of what it is for a map between two sets on which $G$ acts to respect the actions. Then the theorem is short. An action with a single orbit is called transitive, and the theorem will say that a transitive action is, up to such a map, the action on the cosets of one of its stabilisers. At the end we turn to the right cosets, where the obvious rule fails, and ask why.
+Both answers will be yes. The first takes a construction: for any subgroup $H$ of $G$, an action of $G$ on the set $G/H$ of left cosets. The second takes a definition, of what it is for a map between two sets on which $G$ acts to respect the actions. Then the theorem is short. An action with a single orbit is called transitive, and the theorem will say that a transitive action is, up to such a map, the action on the cosets of one of its stabilisers. At the end we turn to the right cosets, where the obvious rule is not a rule at all unless $H$ is normal, and ask why.
 
-Begin with the case you have already sorted into piles. The group $S_3$ acts on $\lbrace 1, 2, 3 \rbrace$ by $\sigma \cdot i = \sigma(i)$, products being read from right to left. The stabiliser of the point $3$ is $H = \lbrace e, (1\,2) \rbrace$, and its left cosets are the three piles of elements that send $3$ to $3$, to $1$ and to $2$:
+Begin with a small case. The group $S_3$ acts on $\lbrace 1, 2, 3 \rbrace$ by $\sigma \cdot i = \sigma(i)$, products being read from right to left. Sort its six elements into piles by where they send the point $3$. (You may have sorted them before by where they send $1$; this is the same action, looked at from another point.) The stabiliser of $3$ is $H = \lbrace e, (1\,2) \rbrace$, and its left cosets are the three piles of elements that send $3$ to $3$, to $1$ and to $2$:
 
 $$H = \lbrace e, (1\,2) \rbrace, \qquad (1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace, \qquad (2\,3)H = \lbrace (2\,3), (1\,3\,2) \rbrace .$$
 
@@ -63,7 +63,7 @@ Here is the theorem in full.
 
 ::atom grp.actions.coset-action
 
-A word on what this development takes from it. Conclusions 1 to 4 are our subject. Conclusion 5 and the closing paragraph speak of the kernel of the action and of the core of $H$. Neither notion has been introduced here, and nothing below depends on that conclusion; it appears because the theorem is shown whole.
+A word on what this development takes from it. Conclusions 1 to 4 are our subject. Conclusion 5 speaks of the kernel of the action and of the core of $H$. Neither notion has been introduced here, and nothing below depends on that conclusion. The closing paragraph, on subgroups of finite index, points to a theorem that is not part of this development. Both appear because the theorem is shown whole.
 
 Before reading the proof, find its first step yourself. You have the criterion for two names to name one coset: $xH = yH$ exactly when $y^{-1}x \in H$.
 
@@ -75,7 +75,7 @@ Steps 6 and 7 prove conclusion 5 from two results that are cited and not shown h
 
 ::check check-02
 
-So the criterion for equal cosets enters twice, and each time to do the same thing: to turn an equation between cosets into a membership in $H$. In Step 1 the element to be tested is unchanged when $a$ is put in front of both names. In Step 5 it is the membership itself that is wanted, and it comes out as $a^{-1}ga \in H$: the stabiliser of $aH$ is the conjugate $aHa^{-1}$, which need not be $H$.
+So the criterion for equal cosets enters in two steps, and each time to do the same thing: to turn an equation between cosets into a membership in $H$. In Step 1 the element to be tested is unchanged when $a$ is put in front of both names. In Step 5 it is the membership itself that is wanted, and it comes out as $a^{-1}ga \in H$: the stabiliser of $aH$ is the conjugate $aHa^{-1}$, which need not be $H$.
 
 ::check check-03
 
@@ -113,7 +113,7 @@ An isomorphism of actions is meant to be a renaming of the points under which no
 
 ::atom grp.actions.stabilisers-under-equivariant-maps.proof-apply-f-to-both-sides
 
-Every step is the move named in the idea. Two of them draw on results from outside this development: Step 7 on the multiplicativity of the index, and Step 10 on a description of the kernel of an action, a notion we have not introduced. We shall use parts 1, 2 and 3, and from part 5 the statements about stabilisers, orbits and fixed points.
+Most of the steps are the move named in the idea, made once. Two steps draw on results from outside this development: Step 7 on the multiplicativity of the index, and Step 10 on a description of the kernel of an action, a notion we have not introduced. We shall use parts 1, 2 and 3, and from part 5 the statements about stabilisers, orbits and fixed points.
 
 Part 2 deserves a moment. An equivariant map can only enlarge a stabiliser: whatever fixes $x$ fixes $f(x)$. The orbit map shows that the enlargement can be as great as one likes, for the stabiliser of every element $g$ under left multiplication is trivial, and the stabiliser of $\omega_x(g) = g \cdot x$ is whatever the action on $X$ makes it. And if $f$ is injective, there is no enlargement at all.
 
@@ -197,7 +197,7 @@ Part 1 again names the kernel and the core; as before, that clause is not used h
 
 ::atom grp.actions.right-cosets-need-the-inverse.proof-check-the-axioms-and-a-failing-case
 
-Two changes were made to the false rule, and each answers a different failure. Moving $g$ to the right answers the dependence on the name: the test element $ab^{-1}$ is unchanged by a right factor (Step 1) and conjugated by a left one (Step 9). But the rule $g \cdot Ha = Hag$, with $g$ on the right and no inverse, would bring a failure of another kind. It is well defined, and for it $g \cdot (k \cdot Ha) = Hakg$, which is what the element $kg$ gives, and the second law asks for what $gk$ gives. The inverse puts the order right, as Step 2 shows.
+Two changes were made to the false rule, and each answers a different failure. Moving $g$ to the right answers the dependence on the name: the test element $ab^{-1}$ is unchanged by a right factor (Step 1) and conjugated by a left one (Step 9). But the rule $g \cdot Ha = Hag$, with $g$ on the right and no inverse, brings a difficulty of another kind. It is well defined, and for it $g \cdot (k \cdot Ha) = Hakg$, which is what the element $kg$ gives, while the second law asks for what $gk$ gives. So it need not satisfy the second law; the next check has a case in $S_3$ where it does not. The inverse puts the order right, as Step 2 shows.
 
 ::check check-09
 
@@ -229,7 +229,7 @@ Conjugate subgroups give isomorphic coset spaces. Whether two subgroups that are
 
 ## Work
 
-The first problem tests the stabilisers of section 1. Its parts (c) and (d) are about the kernel and belong with conclusion 5 of the theorem; do (a) and (b) now. The second is about equivariant maps and what they do to stabilisers. In the third an action is changed by an automorphism of the group, and the theorem of section 3 identifies the result. Its part (d) asks you to show that two actions are not isomorphic; the solution compares kernels, and it can also be done by comparing stabilisers, with part 5 of the proposition of section 2.
+The first problem tests the stabilisers of section 1. Its parts (c) and (d) are about the kernel and belong with conclusion 5 of the theorem; do (a) and (b) now. The second is about equivariant maps and what they do to stabilisers. In the third an action is changed by an automorphism of the group, and the theorem of section 3 identifies the result. Its part (d) asks you to show that two actions are not isomorphic. The solution compares kernels. Stabilisers serve as well: $V_4$ is abelian, so every point of $V_4/\langle a \rangle$ has stabiliser $\langle a \rangle$; in the changed action the point $\langle a \rangle$ is fixed by $g$ exactly when $\alpha(g) \in \langle a \rangle$, that is, when $g \in \langle b \rangle$; and an isomorphism of actions preserves stabilisers (part 5 of the proposition of section 2).
 
 ::problem x.grp.actions.actions-on-cosets.02
 

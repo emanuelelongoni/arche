@@ -1,0 +1,18 @@
+id: ring.residues.field-test
+kind: statement
+cluster: residues
+status: draft
+title: The field test for a residue ring
+gist: Only nontrivial residue rings can be tested for fieldhood by looking for zero divisors.
+body: For an integer $n\ge2$, the ring $\mathbb Z/n$ is a field exactly when it has no zero divisors.
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.classes
+  capability: read
+  reason: Use the ring operations on the finitely many classes.
+- atom: ring.witt.field
+  capability: state
+  reason: A field requires distinct zero and one as well as inverses.

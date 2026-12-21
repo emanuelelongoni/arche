@@ -7,31 +7,41 @@ gist: Two different finiteness conditions keep the set of variables small.
 body: '*The idea*
 
 
-  Index a monomial by the finitely supported list of its exponents. The formal polynomial ring is the
-  monoid algebra of those lists over K.
+  Allowing an infinite set I of variables need not introduce any infinite sums. Each monomial names finitely
+  many variables, and each polynomial names finitely many monomials.
 
 
   *The argument*
 
 
-  *Step 1.* The coefficient arithmetic gives a commutative ring. Exponent lists add associatively and
-  commutatively with zero as identity. Multiply basis monomials by adding their lists and extend by distributivity.
-  Products still have finite support because only finitely many pairs of terms occur. Associativity and
-  commutativity on monomials extend to sums, with the zero list indexing the unit. Addition and negatives
-  act coefficientwise.
+  *Step 1.* The coefficient arithmetic gives a commutative ring. Let K be a commutative ring with identity.
+  Write a monomial as $X^u$, where $u:I\to\mathbb N$ vanishes except at finitely many positions. Exponents
+  add under multiplication, so a product of terms is
+
+  $$(aX^u)(bX^v)=(ab)X^{u+v}.$$
+
+  There are only finitely many pairs of terms to multiply. Collect equal exponents by adding their coefficients.
+  This defines a distributive multiplication because multiplication in K distributes over addition. On
+  three terms either bracketing gives $(abc)X^{u+v+w}$, so expanding finite sums proves associativity.
+  Swapping the two terms leaves the product unchanged. The exponent list of all zeros gives the identity
+  monomial with coefficient 1. Addition and additive inverses work coefficient by coefficient.
 
 
-  *Step 2.* Each polynomial uses only finitely many variables. Take the union of the supports of the exponent
-  lists of its nonzero terms. This finite union of finite sets suffices. Restrict each list to that union
-  and rename the variables by inclusion to recover the original polynomial. $\blacksquare$'
+  *Step 2.* Every polynomial comes from a finite subset of I. The support of an exponent list u is the
+  finite set of i where $u(i)\ne0$. Take the union S of these supports over the finitely many monomials
+  having nonzero coefficients. For instance, the two monomials in $X_i^2X_j+X_jX_k$ need only i, j and
+  k. In general restrict each list to S. Renaming its variables by the inclusion of S into I recovers
+  the original polynomial. $\blacksquare$'
 source:
   path: library/evidence/formal-series.md
   original: true
+  first: 13
+  last: 13
 references: []
 requires:
-- atom: fld.indets.slots
+- atom: ring.divisors.ring
   capability: apply
-  reason: Expand a finite sum into its monomials.
+  reason: Use the distributive and associative laws on coefficients.
 parts:
 - id: idea
   title: The idea
@@ -44,11 +54,10 @@ steps:
   after: []
 - id: s2
   title: Variables
-  output: Each polynomial uses only finitely many variables.
-  after:
-  - s1
+  output: Every polynomial comes from a finite subset of I.
+  after: []
 hypotheses:
-- hypothesis: K is a field
+- hypothesis: K is a commutative ring with identity
   used_in:
   - s1
 - hypothesis: I is any set of variables
@@ -58,6 +67,6 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/FormalSeries.lean
   declaration: Arche.FormalSeries.finiteVariables
-  scope: The monoid algebra ring instance and restriction to the finite set of occurring variables followed
-    by renaming.
+  scope: The ring laws use the monoid algebra instance. The proof forms the finite union of exponent supports
+    and uses the library renaming lemma to restrict the polynomial.
 proves: ring.seq.variables

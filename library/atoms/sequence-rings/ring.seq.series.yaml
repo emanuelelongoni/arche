@@ -4,13 +4,27 @@ cluster: sequence-rings
 status: draft
 title: Formal power series and convolution
 gist: Every coefficient of a product needs only finitely many entries of each input.
-body: For a commutative ring R with identity, write a sequence $(a_n)_{n\ge0}$ in R as $a=\sum_{n\ge0}a_n
-  x^n$. Equality in R⟦x⟧ means equality at every index. Add and negate entrywise. Define multiplication
-  by convolution, $(ab)_n=\sum_{i+j=n}a_i b_j$, over nonnegative indices. There are exactly n+1 pairs,
-  so no convergence is needed. A scalar has that value at index zero and zeros elsewhere.
+body: 'Let R be a commutative ring with identity. The set R⟦x⟧ consists of sequences $(a_0,a_1,\ldots)$
+  of elements of R. The expression
+
+  $$a=\sum_{n\ge0}a_n x^n$$
+
+  is notation for the sequence. No value is substituted for x and no convergence is required. Scalars
+  have only a possibly nonzero constant coefficient, and x denotes $(0,1,0,\ldots)$.
+
+
+  Equality, addition and negation are tested or computed entry by entry. Multiplication is different.
+  To obtain degree n choose all pairs of nonnegative indices summing to n:
+
+  $$(ab)_n=\sum_{i+j=n}a_i b_j.$$
+
+  This convolution uses only n+1 terms. For instance, over the integers the coefficient of degree two
+  in $(1+2x)(3+x+x^2)$ is $1\cdot1+2\cdot1+0\cdot3=3$.'
 source:
   path: library/evidence/formal-series.md
   original: true
+  first: 18
+  last: 18
 references: []
 requires:
 - atom: ring.divisors.ring

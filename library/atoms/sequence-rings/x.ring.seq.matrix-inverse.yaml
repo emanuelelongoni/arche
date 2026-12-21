@@ -2,24 +2,27 @@ id: x.ring.seq.matrix-inverse
 kind: problem
 cluster: sequence-rings
 status: draft
-title: An inverse with matrix coefficients
+title: A linear polynomial over a matrix ring
 gist: Determine whether a linear polynomial over a matrix ring can be inverted.
-body: In the polynomial ring over $M_2(\mathbb Z)$ with central variable x, let $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$.
+body: 'Work over the ring of two by two integer matrices. Write coefficients on the left of x and let
+  x commute with every matrix. Take
+
+  $$N=\begin{pmatrix}0&1\\0&0\end{pmatrix}.$$
+
   Find a two-sided inverse of $I+Nx$, or prove that none exists. What does this tell you about the possible
-  degrees of units?
+  degrees of units?'
 source:
   path: library/evidence/formal-series.md
   original: true
+  first: 10
+  last: 10
 references: []
 requires:
-- atom: ring.content.polynomials
+- atom: ring.divisors.rows
   capability: read
-  reason: Distinguish a coefficient from a power of the central variable.
-- atom: ring.divisors.matrices
-  capability: recognise
-  reason: Read the row by column rule, now with integer entries.
+  reason: Interpret the two rows of the given integer coefficient.
 exercises:
-- atom: ring.divisors.matrices
+- atom: ring.divisors.rows
   capability: apply
 - atom: ring.content.units
   capability: recognise

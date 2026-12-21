@@ -547,7 +547,7 @@
         17
       ],
       "about": "Polynomials over a field in any set of variables form a ring; each element uses finitely many variables.",
-      "status": "exact",
+      "status": "stronger",
       "atoms": [
         "ring.seq.variables"
       ]
@@ -711,7 +711,7 @@
         "ring.seq.series.order"
       ],
       "print": {
-        "fault": "reported",
+        "fault": "incomplete",
         "note": "The zero series has no nonzero coefficient, so its order must be excluded or set to infinity. The argument that follows needs this, since the series g there may be 0.",
         "corrected": [
           "ring.seq.series.order"
@@ -799,6 +799,7 @@
       "about": "Over a matrix ring a nonconstant polynomial can be a unit: identity plus x times the matrix unit with a one at top right.",
       "status": "exact",
       "atoms": [
+        "ring.seq.false-constant.witness",
         "x.ring.seq.matrix-inverse.solution"
       ]
     },

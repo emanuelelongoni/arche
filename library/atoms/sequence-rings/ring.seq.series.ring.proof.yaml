@@ -7,28 +7,43 @@ gist: Associativity amounts to two enumerations of the same triples.
 body: '*The idea*
 
 
-  For formal series a, b and c over a commutative ring R with identity, compare coefficients of arbitrary
-  degree n.
+  For formal series a, b and c over a commutative ring R with identity, equality means agreement at every
+  index. Fixing an arbitrary degree n reduces every question here to a finite calculation.
 
 
   *The argument*
 
 
-  *Step 1.* Addition makes the sequences an abelian group. Each coordinate inherits associativity, commutativity,
-  zero and additive inverses from R.
+  *Step 1.* Addition makes the sequences an abelian group. Each coordinate inherits associativity and
+  commutativity from R. The all-zero sequence is neutral and the inverse of a has entries −aᵢ.
 
 
-  *Step 2.* Convolution commutes, distributes and has identity 1. Interchange the two indices and commute
-  the factors for symmetry. Distribute inside each finite sum to obtain the sum of the two convolutions.
-  Multiplication by the scalar 1 leaves just the term with scalar index zero.
+  *Step 2.* Convolution commutes, distributes and has identity 1. Interchanging the two indices permutes
+  the pairs with sum n. Commutativity in R gives
+
+  $$(ab)_n=\sum_{i+j=n}a_i b_j=\sum_{j+i=n}b_j a_i=(ba)_n.$$
+
+  Distribute inside each summand to get
+
+  $$[a(b+c)]_n=\sum_{i+j=n}a_i(b_j+c_j)=(ab)_n+(ac)_n.$$
+
+  For the scalar 1 all terms in $(a\cdot1)_n$ vanish except possibly the term with j=0, which gives $a_n$.
 
 
-  *Step 3.* The two bracketings agree. The coefficient of (ab)c sums (aᵢbⱼ)cₖ over i+j+k=n by first grouping
-  i+j. The coefficient of a(bc) groups j+k instead. Each triple occurs once in each sum, and associativity
-  in R identifies its contributions. $\blacksquare$'
+  *Step 3.* The two bracketings agree. In the left product, first split n into r+k, then split r into
+  i+j. Distributivity in R lets us expand the inner sum:
+
+  $$[(ab)c]_n=\sum_{r+k=n}\left(\sum_{i+j=r}a_ib_j\right)c_k=\sum_{i+j+k=n}(a_ib_j)c_k.$$
+
+  Every triple appears once because r must equal i+j. Associate the three factors in R and group instead
+  by s=j+k:
+
+  $$\sum_{i+j+k=n}a_i(b_jc_k)=\sum_{i+s=n}a_i\left(\sum_{j+k=s}b_jc_k\right)=[a(bc)]_n.$$ $\blacksquare$'
 source:
   path: library/evidence/formal-series.md
   original: true
+  first: 11
+  last: 11
 references: []
 requires:
 - atom: ring.seq.series
@@ -47,14 +62,11 @@ steps:
 - id: s2
   title: Products
   output: Convolution commutes, distributes and has identity 1.
-  after:
-  - s1
+  after: []
 - id: s3
   title: Triples
   output: The two bracketings agree.
-  after:
-  - s1
-  - s2
+  after: []
 hypotheses:
 - hypothesis: R is a commutative ring with identity
   used_in:
@@ -64,6 +76,6 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/FormalSeries.lean
   declaration: Arche.FormalSeries.seriesLaws
-  scope: The coefficient product formula and ring laws via the formal series instance, whose associativity
-    reindexes nested antidiagonals.
+  scope: The coefficient product formula and basic laws use Mathlib. The associativity step reindexes
+    the nested antidiagonals explicitly.
 proves: ring.seq.series.ring

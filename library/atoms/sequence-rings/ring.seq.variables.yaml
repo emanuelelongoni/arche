@@ -4,17 +4,19 @@ cluster: sequence-rings
 status: draft
 title: Polynomials in an arbitrary set of variables
 gist: Each calculation takes place in some finite collection of slots.
-body: Let K be a field and I any set. Formal polynomials K[Xᵢ | i ∈ I] form a commutative ring with identity.
-  Each polynomial comes from a polynomial in a finite subset of I. This includes a single variable, any
-  finite list and the empty set, which gives K.
+body: Let K be a commutative ring with identity and I any set. Formal polynomials K[Xᵢ | i ∈ I] form a
+  commutative ring with identity. Each polynomial comes from a polynomial in a finite subset of I. This
+  includes a single variable, any finite list and the empty set, which gives K.
 source:
   path: library/evidence/formal-series.md
   original: true
+  first: 20
+  last: 20
 references: []
 requires:
-- atom: fld.indets.slots
+- atom: ring.divisors.ring
   capability: read
-  reason: Interpret finite sums of separate monomials.
+  reason: Interpret the ring operations on the coefficient set.
 relations:
 - relation: illuminates
   target: grp.foundations.eg-polynomials-and-rational-functions

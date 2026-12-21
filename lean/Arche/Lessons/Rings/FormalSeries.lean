@@ -6,13 +6,24 @@ open PowerSeries Finset
 
 variable {R : Type*} [CommRing R]
 
+private theorem regroup (a b c : PowerSeries R) : a * b * c = a * (b * c) := by
+  ext n
+  simp only [coeff_mul, sum_mul, mul_sum, sum_sigma']
+  apply sum_nbij' (fun s => ⟨(s.2.1, s.2.2 + s.1.2), (s.2.2, s.1.2)⟩)
+    (fun s => ⟨(s.1.1 + s.2.1, s.2.2), (s.1.1, s.2.1)⟩)
+  all_goals
+    rintro ⟨⟨i,j⟩,⟨k,l⟩⟩ h
+    simp only [mem_sigma, HasAntidiagonal.mem_antidiagonal] at h
+    simp [mul_assoc]
+  all_goals omega
+
 theorem seriesLaws (a b c : PowerSeries R) (n : ℕ) :
     coeff n (a * b) = ∑ p ∈ antidiagonal n, coeff p.1 a * coeff p.2 b ∧
     a + b = b + a ∧ a + b + c = a + (b + c) ∧ a + 0 = a ∧ -a + a = 0 ∧
     a * b = b * a ∧ a * b * c = a * (b * c) ∧ a * 1 = a ∧
     a * (b + c) = a * b + a * c :=
   ⟨coeff_mul .., add_comm .., add_assoc .., add_zero _, neg_add_cancel _,
-    mul_comm .., mul_assoc .., mul_one _, mul_add ..⟩
+    mul_comm .., regroup .., mul_one _, mul_add ..⟩
 
 def laws (A : Type*) [CommRing A] : Prop :=
   ∀ a b c : A, a + b = b + a ∧ a + b + c = a + (b + c) ∧ a + 0 = a ∧ -a + a = 0 ∧
@@ -22,10 +33,18 @@ private theorem checkLaws (A : Type*) [CommRing A] : laws A :=
   fun _ _ _ => ⟨add_comm .., add_assoc .., add_zero _, neg_add_cancel _,
     mul_comm .., mul_assoc .., mul_one _, mul_add ..⟩
 
-theorem finiteVariables {I K : Type*} [Field K] (p : MvPolynomial I K) :
+theorem finiteVariables {I K : Type*} [CommRing K] (p : MvPolynomial I K) :
     laws (MvPolynomial I K) ∧
-    ∃ q : MvPolynomial p.vars K, MvPolynomial.rename (↑) q = p :=
-  ⟨checkLaws _, MvPolynomial.exists_rename_coe_vars_eq p⟩
+    ∃ S : Finset I, (∀ i, i ∈ S ↔ ∃ d ∈ p.support, i ∈ d.support) ∧
+      ∃ q : MvPolynomial S K, MvPolynomial.rename (↑) q = p := by
+  classical
+  let S := p.support.biUnion (fun d => d.support)
+  have he : S = p.vars := by
+    ext i
+    exact mem_biUnion.trans (MvPolynomial.mem_vars_iff_mem_support _).symm
+  refine ⟨checkLaws _, S, fun _ => mem_biUnion, ?_⟩
+  rw [he]
+  exact MvPolynomial.exists_rename_coe_vars_eq p
 
 theorem recursiveUnit (f : PowerSeries R) :
     IsUnit f ↔ IsUnit (constantCoeff f) := by
@@ -119,8 +138,29 @@ theorem polynomialDomain {D : Type*} [CommRing D] [IsDomain D] :
     ∀ p q : Polynomial D, p ≠ 0 → q ≠ 0 → p * q ≠ 0 := by
   refine ⟨checkLaws _, one_ne_zero, ?_⟩
   intro p q hp hq
-  rw [← Polynomial.leadingCoeff_ne_zero, Polynomial.leadingCoeff_mul]
+  have top : (p * q).coeff (p.natDegree + q.natDegree) = p.leadingCoeff * q.leadingCoeff := by
+    rw [Polynomial.coeff_mul, sum_eq_single (p.natDegree,q.natDegree)]
+    · rfl
+    · intro t ht hn
+      have := mem_antidiagonal.mp ht
+      by_cases h : p.natDegree < t.1
+      · rw [Polynomial.coeff_eq_zero_of_natDegree_lt h, zero_mul]
+      have hq' : q.natDegree < t.2 := by by_contra; apply hn; ext <;> omega
+      rw [Polynomial.coeff_eq_zero_of_natDegree_lt hq', mul_zero]
+    · simp
+  intro h
+  rw [h, Polynomial.coeff_zero] at top
+  apply Ne.symm _ top
   exact mul_ne_zero (Polynomial.leadingCoeff_ne_zero.mpr hp)
     (Polynomial.leadingCoeff_ne_zero.mpr hq)
+
+theorem nonconstantUnit :
+    ∃ f : Polynomial (Matrix (Fin 2) (Fin 2) ℤ), IsUnit f ∧ ∀ A, f ≠ Polynomial.C A := by
+  obtain ⟨_, h, h', hn⟩ := matrixInverse
+  refine ⟨_, ⟨⟨_, _, h, h'⟩, rfl⟩, ?_⟩
+  intro A hA
+  change 1 + Polynomial.C !![(0:ℤ),1;0,0] * Polynomial.X = Polynomial.C A at hA
+  rw [hA, Polynomial.coeff_C] at hn
+  simp at hn
 
 end Arche.FormalSeries

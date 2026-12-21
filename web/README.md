@@ -20,7 +20,7 @@ Nothing is copied. The server reads the repository above `web/` (or the one name
 |---|---|---|
 | `library/developments/*.md` and their sidecars | `lib/developments.ts` | once, then kept |
 | `library/atoms/**/*.yaml` | `lib/repo.ts` | an atom when a page first needs it |
-| The inquiry maps in `library/developments/` | `lib/inquiries.ts` | once, then kept |
+| The inquiry maps, `docs/vision/level-2-map.md` and `docs/vision/maps/*.md` | `lib/inquiries.ts` | once, then kept |
 | `design/*.css` | `app/globals.css` | at build |
 
 The plant, the developments and the inquiries are made at build; atom pages are made when asked for. **After the content changes, build and start again.** A field the reader does not know is ignored; an atom or check that is missing leaves a line saying so.

@@ -163,7 +163,7 @@ export class PlantEngine {
 
   private bounded(v: View): View {
     const b = this.scene.box;
-    return { k: clamp(v.k, this.kFar * 0.72, this.kNear * 2.6), x: clamp(v.x, b.x0, b.x1), y: clamp(v.y, b.y0, b.y1) };
+    return { k: clamp(v.k, this.kFar * 0.72, this.kNear * 1.7), x: clamp(v.x, b.x0, b.x1), y: clamp(v.y, b.y0, b.y1) };
   }
 
   /** How far each of the two openings has gone: canopies into fronds, fronds into plants. */
@@ -192,7 +192,7 @@ export class PlantEngine {
   }
   private zoomAt(x: number, y: number, k: number) {
     const p = this.world(x, y);
-    const kk = clamp(k, this.kFar * 0.72, this.kNear * 2.6);
+    const kk = clamp(k, this.kFar * 0.72, this.kNear * 1.7);
     this.view = this.bounded({ k: kk, x: p.x - (x - this.cx) / kk, y: p.y - (y - this.cy) / kk });
   }
 
@@ -231,7 +231,7 @@ export class PlantEngine {
       const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? this.H : 1;
       const step = clamp(-e.deltaY * unit * (e.ctrlKey ? 0.011 : 0.0022), -0.5, 0.5);
       this.flight = this.drift = null;
-      const k = clamp((this.wheel?.k ?? this.view.k) * Math.exp(step), this.kFar * 0.72, this.kNear * 2.6);
+      const k = clamp((this.wheel?.k ?? this.view.k) * Math.exp(step), this.kFar * 0.72, this.kNear * 1.7);
       this.wheel = { k, at };
       this.stir();
     }, { passive: false });
@@ -783,11 +783,11 @@ export class PlantEngine {
             return [this.sx(p.x) + Math.sin(p.a) * L, this.sy(p.y) - Math.cos(p.a) * L];
           };
           // The twig it grows on: from the leaf that carries it, or from the stem.
-          ctx.fillStyle = css(mix(pal.sage, pal.moss, 0.35), 0.72 * q.open * quiet);
-          if (l.carried) taper(ctx, way(...tip(l.needs[0])), 1.9, 1);
+          ctx.fillStyle = css(mix(pal.sage, pal.moss, 0.35), 0.56 * q.open * quiet);
+          if (l.carried) taper(ctx, way(...tip(l.needs[0])), 1.6, 0.9);
           else {
             const a = onCubic(rib, lerp(0.2 + 0.8 * l.delay, l.at, q.open));
-            taper(ctx, way(this.sx(a.x), this.sy(a.y)), 2.9, 1);
+            taper(ctx, way(this.sx(a.x), this.sy(a.y)), 2.3, 0.9);
           }
           // Everything it needs, as threads; drawn out for the leaf pointed at.
           l.needs.forEach((j, n) => {

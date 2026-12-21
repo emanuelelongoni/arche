@@ -50,9 +50,10 @@ html {
   align-items: center;
   gap: 18px;
   padding: 0 24px;
-  background: var(--glass-fill-warm);
-  backdrop-filter: var(--glass-blur);
+  /* More opaque than the system's glass: lines of text pass under it. */
+  background: color-mix(in srgb, var(--air) 90%, transparent);
   -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   border-bottom: var(--hairline) solid var(--glass-stroke);
   line-height: 1.2;
 }
@@ -207,6 +208,7 @@ html {
   color: var(--ink-4);
 }
 .word--atom {
+  text-shadow: 0 0 2px var(--air), 0 0 3px var(--air), 0 0 3px var(--air), 0 0 4px var(--air), 0 0 5px var(--air), 0 0 6px var(--air), 0 0 8px var(--air);
   max-width: 158px;
   text-align: center;
   font-size: 13.5px;

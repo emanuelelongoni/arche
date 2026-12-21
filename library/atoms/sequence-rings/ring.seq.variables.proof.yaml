@@ -1,0 +1,72 @@
+id: ring.seq.variables.proof
+kind: proof
+cluster: sequence-rings
+status: draft
+title: Finite support of a polynomial
+gist: Two different finiteness conditions keep the set of variables small.
+body: '*The idea*
+
+
+  Allowing an infinite set I of variables need not introduce any infinite sums. Each monomial names finitely
+  many variables, and each polynomial names finitely many monomials.
+
+
+  *The argument*
+
+
+  *Step 1.* The coefficient arithmetic gives a commutative ring. Let K be a commutative ring with identity.
+  Write a monomial as $X^u$, where $u:I\to\mathbb N$ vanishes except at finitely many positions. Exponents
+  add under multiplication, so a product of terms is
+
+  $$(aX^u)(bX^v)=(ab)X^{u+v}.$$
+
+  There are only finitely many pairs of terms to multiply. Collect equal exponents by adding their coefficients.
+  This defines a distributive multiplication because multiplication in K distributes over addition. On
+  three terms either bracketing gives $(abc)X^{u+v+w}$, so expanding finite sums proves associativity.
+  Swapping the two terms leaves the product unchanged. The exponent list of all zeros gives the identity
+  monomial with coefficient 1. Addition and additive inverses work coefficient by coefficient.
+
+
+  *Step 2.* Every polynomial comes from a finite subset of I. The support of an exponent list u is the
+  finite set of i where $u(i)\ne0$. Take the union S of these supports over the finitely many monomials
+  having nonzero coefficients. For instance, the two monomials in $X_i^2X_j+X_jX_k$ need only i, j and
+  k. In general restrict each list to S. Renaming its variables by the inclusion of S into I recovers
+  the original polynomial. $\blacksquare$'
+source:
+  path: library/evidence/formal-series.md
+  original: true
+  first: 13
+  last: 13
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Use the distributive and associative laws on coefficients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Arithmetic
+  output: The coefficient arithmetic gives a commutative ring.
+  after: []
+- id: s2
+  title: Variables
+  output: Every polynomial comes from a finite subset of I.
+  after: []
+hypotheses:
+- hypothesis: K is a commutative ring with identity
+  used_in:
+  - s1
+- hypothesis: I is any set of variables
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FormalSeries.lean
+  declaration: Arche.FormalSeries.finiteVariables
+  scope: The ring laws use the monoid algebra instance. The proof forms the finite union of exponent supports
+    and uses the library renaming lemma to restrict the polynomial.
+proves: ring.seq.variables

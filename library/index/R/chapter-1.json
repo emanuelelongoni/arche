@@ -553,12 +553,10 @@
         17
       ],
       "about": "Polynomials in one or in finitely many variables over a field form a commutative ring.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
-        "grp.foundations.eg-polynomials-and-rational-functions",
-        "fld.indets.slots"
-      ],
-      "gap": "The additive group is held and the ring is used, but no atom states the ring."
+        "ring.seq.variables"
+      ]
     },
     {
       "ticket": 413,
@@ -569,12 +567,10 @@
         17
       ],
       "about": "Polynomials over a field in any set of variables form a ring; each element uses finitely many variables.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
-        "ring.chains.variables",
-        "fld.indets.slots"
-      ],
-      "gap": "Held for countably many variables. An arbitrary set of variables is missing."
+        "ring.seq.variables"
+      ]
     },
     {
       "ticket": 413,
@@ -585,11 +581,11 @@
         17
       ],
       "about": "Formal power series over a commutative ring form a ring.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "x.ring.residues.polynomial"
-      ],
-      "gap": "Only identified as a completion in a problem. The coefficientwise definition and the ring laws are missing."
+        "ring.seq.series",
+        "ring.seq.series.ring"
+      ]
     },
     {
       "ticket": 411,
@@ -683,7 +679,8 @@
       "status": "stronger",
       "atoms": [
         "lin.pivot.unit"
-      ]
+      ],
+      "note": "Quoted without proof in this example."
     },
     {
       "ticket": 413,
@@ -697,7 +694,8 @@
       "status": "stronger",
       "atoms": [
         "ring.content.units"
-      ]
+      ],
+      "note": "Quoted without proof in this example."
     },
     {
       "ticket": 413,
@@ -708,9 +706,16 @@
         19
       ],
       "about": "A formal power series over a commutative ring is a unit exactly when its constant term is, with the inverse found coefficient by coefficient.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A formal power series over a commutative ring is a unit exactly when its constant term is, with the inverse found coefficient by coefficient."
+      "status": "exact",
+      "atoms": [
+        "ring.seq.series.unit"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.seq.series.unit.recursion"
+        ]
+      }
     },
     {
       "ticket": 413,
@@ -721,12 +726,16 @@
         19
       ],
       "about": "The order of a nonzero formal power series.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The order of a nonzero formal power series.",
+      "status": "exact",
+      "atoms": [
+        "ring.seq.series.order"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The zero series has no nonzero coefficient, so its order must be excluded or set to infinity. The argument that follows needs this, since the series g there may be 0."
+        "fault": "incomplete",
+        "note": "The zero series has no nonzero coefficient, so its order must be excluded or set to infinity. The argument that follows needs this, since the series g there may be 0.",
+        "corrected": [
+          "ring.seq.series.order"
+        ]
       }
     },
     {
@@ -738,9 +747,16 @@
         19
       ],
       "about": "Second proof of the converse: factor out the constant term and sum a geometric series of a series with no constant term.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Second proof of the converse: factor out the constant term and sum a geometric series of a series with no constant term."
+      "status": "exact",
+      "atoms": [
+        "ring.seq.series.unit"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.seq.series.unit.geometric"
+        ]
+      }
     },
     {
       "ticket": 414,
@@ -789,7 +805,8 @@
       "status": "stronger",
       "atoms": [
         "ring.content.units"
-      ]
+      ],
+      "note": "Quoted without proof in this example."
     },
     {
       "ticket": 413,
@@ -800,9 +817,12 @@
         20
       ],
       "about": "Over a matrix ring a nonconstant polynomial can be a unit: identity plus x times the matrix unit with a one at top right.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Over a matrix ring a nonconstant polynomial can be a unit: identity plus x times the matrix unit with a one at top right."
+      "status": "exact",
+      "atoms": [
+        "ring.seq.false-constant.witness",
+        "ring.seq.false-constant",
+        "x.ring.seq.matrix-inverse.solution"
+      ]
     },
     {
       "ticket": 414,
@@ -1092,7 +1112,14 @@
       "status": "stronger",
       "atoms": [
         "ring.content.domain"
-      ]
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "ring.seq.leading-product"
+        ],
+        "note": "The text invokes the zero-product property. The atom proves it from the leading term."
+      }
     },
     {
       "ticket": 414,
@@ -2371,16 +2398,20 @@
         37
       ],
       "about": "The inverse of identity plus x times a square-zero integer matrix.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The inverse of identity plus x times a square-zero integer matrix.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.seq.matrix-inverse"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           37,
           37
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.seq.matrix-inverse.solution"
+        ]
       }
     },
     {

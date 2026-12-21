@@ -7,7 +7,7 @@ gist: A single zero factor in the target makes the product vanish in either orde
 body: |-
   *The idea*
 
-  Membership in the kernel is an equation in $S$. To decide whether a product belongs, compute its image before trying to describe the product in $R$. The distinction between multiplying two kernel elements and multiplying by an arbitrary element disappears once one image is zero.
+  A product with a zero factor is zero, whichever side that factor occupies. As soon as one factor belongs to the kernel, its image is zero. Since a ring map preserves products, this forces the image of the whole product to vanish even when the other factor is arbitrary.
 
   *The argument*
 
@@ -19,11 +19,11 @@ body: |-
   $$f(ra)=f(r)f(a)=f(r)0=0,\qquad f(ar)=f(a)f(r)=0f(r)=0.$$
   In particular this covers products of two kernel elements.
 
-  *Step 3.* The kernel is an ideal, containing one precisely for a zero target. The subgroup and absorption tests now both hold. Since $f(1_R)=1_S$, membership of $1_R$ says exactly $1_S=0_S$. This forces every $s\in S$ to equal $s1_S=s0_S=0_S$. In that case [[ring.ideals.unit]] gives $\ker f=R$. $\blacksquare$
+  *Step 3.* The kernel is an ideal, containing $1$ precisely for a zero target. The subgroup and absorption tests now both hold. Since $f(1_R)=1_S$, membership of $1_R$ says exactly $1_S=0_S$. This forces every $s\in S$ to equal $s1_S=s0_S=0_S$. In that case [[ring.ideals.unit]] gives $\ker f=R$. $\blacksquare$
 requires:
 - atom: ring.forced.map
   capability: apply
-  reason: Move differences, products and one across the map.
+  reason: Move differences, products and $1$ across the map.
 - atom: ring.forced.kernel
   capability: apply
   reason: Test membership by evaluating at zero in the codomain.
@@ -52,7 +52,7 @@ steps:
   output: The kernel absorbs products on both sides.
 - id: s3
   title: Test the identity
-  output: The kernel is an ideal, containing one precisely for a zero target.
+  output: The kernel is an ideal, containing $1$ precisely for a zero target.
   after:
   - s1
   - s2
@@ -68,4 +68,4 @@ lean:
   path: lean/Arche/Lessons/Rings/BasicIdeals.lean
   declaration: Arche.BasicIdeals.kernel
   scope: The zero fibre satisfies subtraction and both product laws. The identity test and the whole-kernel consequence
-    use preservation of one.
+    use preservation of $1$.

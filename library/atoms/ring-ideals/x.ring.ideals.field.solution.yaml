@@ -7,7 +7,7 @@ gist: The ideal of multiples of a nonzero element detects whether that element h
 body: |-
   *Answer*
 
-  The equivalence holds. In a field every nonzero ideal contains a unit. Conversely, in a simple commutative ring the multiples of each nonzero element include one, and nontriviality supplies the other field condition.
+  The equivalence holds. In a field every nonzero ideal contains a unit. Conversely, in a simple commutative ring the multiples of each nonzero element include $1$, and nontriviality supplies the other field condition.
 
   *The argument*
 
@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* In the simple ring each $a\ne0$ has an inverse. As in [[ring.ideals.field-iff-simple.proof]], consider the possible products $ra$. They include $a=1a$ and zero. Differences and ambient products stay among them because
   $$ra-sa=(r-s)a,\qquad t(ra)=(tr)a=(ra)t.$$
-  Simplicity forces this nonzero ideal to be $R$. Reading membership of one gives
+  Simplicity forces this nonzero ideal to be $R$. Reading membership of $1$ gives
   $$1\in Ra\quad\Longrightarrow\quad 1=ra=ar$$
   for a suitable $r$. Together with $0\ne1$ this makes $R$ a field. $\blacksquare$
 requires:
@@ -25,6 +25,12 @@ requires:
 - atom: ring.ideals.field-iff-simple.proof
   capability: apply
   reason: Reuse the principal ideal construction for the reverse implication.
+- atom: ring.witt.field
+  capability: apply
+  reason: Use nonzero inverses in the forward direction and the field test in the converse.
+- atom: ring.ideals.simple
+  capability: apply
+  reason: Apply simplicity to the nonzero ideal of multiples.
 source:
   path: library/evidence/basic-ideals.md
   original: true
@@ -47,7 +53,7 @@ hypotheses:
   used_in:
   - s1
   - s2
-- hypothesis: Zero differs from one.
+- hypothesis: Zero differs from $1$.
   used_in:
   - s2
 - hypothesis: R is a field in the forward implication.

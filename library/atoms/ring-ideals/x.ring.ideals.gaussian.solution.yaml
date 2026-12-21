@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The elements $a+0i$ form a unital subring. They include $0$ and $1$. Their differences have imaginary coefficient $0-0=0$, so they form an additive subgroup. In a product the imaginary coefficient is
+  *Step 1.* The elements $a+0i$ form a unital subring. The subset contains $0$ and $1$, and taking differences leaves the imaginary coefficient at $0-0=0$. This gives the additive subgroup. Multiplication mixes the two coefficients, but every contribution to the imaginary coefficient contains a zero factor, since
   $$\operatorname{Im}((a+0i)(b+0i))=a\cdot0+0\cdot b=0.$$
   Thus multiplication also stays inside.
 
@@ -21,10 +21,10 @@ body: |-
 requires:
 - atom: ring.seq.roman
   capability: apply
-  reason: Verify zero, one, additive closure and internal products by their coefficients.
+  reason: Verify zero, $1$, additive closure and internal products by their coefficients.
 - atom: ring.split.ideals
   capability: apply
-  reason: Apply the left test with the multiplier i and the member one.
+  reason: Apply the left test with the multiplier i and the member $1$.
 source:
   path: library/evidence/basic-ideals.md
   original: true
@@ -50,5 +50,5 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/BasicIdeals.lean
   declaration: Arche.BasicIdeals.gaussian
-  scope: Constructs the subring with zero imaginary coefficient and tests left multiplication of one by the Gaussian
-    integer with coordinates zero and one.
+  scope: Constructs the subring with zero imaginary coefficient and tests left multiplication of $1$ by the Gaussian
+    integer with coordinates zero and $1$.

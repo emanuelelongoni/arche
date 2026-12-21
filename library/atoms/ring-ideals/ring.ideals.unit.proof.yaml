@@ -3,7 +3,7 @@ kind: proof
 cluster: ring-ideals
 status: draft
 title: From a single unit to every element
-gist: Multiplication by the inverse puts one in the ideal, and every element is a multiple of one.
+gist: An ideal containing a unit contains $1$ and therefore every ring element.
 body: |-
   *The idea*
 
@@ -47,18 +47,21 @@ steps:
   after:
   - s1
 hypotheses:
-- hypothesis: I is a two-sided ideal of a unital ring R.
+- hypothesis: I is a left ideal of a unital ring R.
   used_in:
   - s1
   - s2
 - hypothesis: The unit u belongs to I.
   used_in:
   - s1
+- hypothesis: The ideal also absorbs on the right.
+  used_in: []
+  note: Both multipliers act on the left, so the argument applies to left ideals.
 lean:
   path: lean/Arche/Lessons/Rings/BasicIdeals.lean
-  declaration: Arche.BasicIdeals.unit
-  scope: A left inverse suffices to obtain one and equality with the full set. The subring exclusion reads off the
-    identity requirement.
+  declaration: Arche.BasicIdeals.unitAndSubring
+  scope: Gives membership of the identity and equality with the full set from a left inverse, and excludes every
+    unital subring for a proper ideal.
 techniques:
 - atom: tech.chase-an-element
   citation: Follow the unit through two successive left multiplications into the additive subgroup.

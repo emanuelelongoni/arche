@@ -5,7 +5,7 @@ status: draft
 body: |-
   A left ideal I is an additive subgroup of R, closed under x ↦ rx for every r in R. A right ideal uses x ↦ xr. An ideal without qualification is two-sided, with both properties. Neither absorption condition requires membership of 1.
 
-  Here $R$ has an identity. For each $a\in I$, write $Ra=\{ra:r\in R\}$ and $aR=\{ar:r\in R\}$. The left test is $Ra\subseteq I$ and the right test is $aR\subseteq I$. For both together one may test
+  These absorption laws make sense even when $R$ has no identity. For each $a\in I$, write $Ra=\{ra:r\in R\}$ and $aR=\{ar:r\in R\}$. The left test is $Ra\subseteq I$ and the right test is $aR\subseteq I$. When $R$ has an identity, the two tests together are equivalent to
   $$RaR=\{ras:r,s\in R\}\subseteq I.$$
   Indeed, successive left and right multiplications give this inclusion. Conversely, setting $s=1$ recovers the left test and setting $r=1$ recovers the right one. If multiplication commutes, $ra=ar$ and either test suffices.
 
@@ -20,5 +20,5 @@ requires:
   capability: read
   reason: Use the additive group and distinguish right from left multiplication.
 title: Left, right and two-sided ideals
-gist: An ideal absorbs products with arbitrary ring elements on both sides. A one-sided ideal need only do so on
-  the specified side.
+gist: A left or right ideal absorbs multiplication on the indicated side by every ring element, and a two-sided
+  ideal does both.

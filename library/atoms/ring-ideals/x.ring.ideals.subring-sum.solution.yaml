@@ -7,7 +7,7 @@ gist: The sum is a unital subring and is an ideal exactly when it fills the ring
 body: |-
   *Answer*
 
-  The sum always forms a subring. It is an ideal exactly when $S+I=R$. For example, inside $\mathbb Q$ the sum $\mathbb Z+\{0\}=\mathbb Z$ is not an ideal.
+  The sum always forms a subring. Addition lets us collect the two subring terms directly. For multiplication the key is that every term except the product of those two terms has an ideal factor, so all three remaining terms can be collected in the ideal. It is an ideal exactly when $S+I=R$. For example, inside $\mathbb Q$ the sum $\mathbb Z+\{0\}=\mathbb Z$ is not an ideal.
 
   *The argument*
 
@@ -15,28 +15,25 @@ body: |-
   $$(s+i)+(t+j)=(s+t)+(i+j),\qquad -(s+i)=(-s)+(-i).$$
   In each expression the first term lies in $S$ and the second in $I$.
 
-  *Step 2.* $S+I$ contains one and is closed under products. The only term that need not have an ideal factor is the product of the two subring terms. Separate it without interchanging factors.
+  *Step 2.* $S+I$ contains $1$ and is closed under products. The only term that need not have an ideal factor is the product of the two subring terms. Separate it without interchanging factors.
   $$(s+i)(t+j)=st+(it+sj+ij).$$
   Here $st\in S$. Right absorption gives $it,ij\in I$, left absorption gives $sj\in I$, and their sum belongs to $I$. Finally $1_R=1_R+0$ lies in $S+I$, completing the subring test.
 
-  *Step 3.* $S+I$ is an ideal precisely if $S+I=R$. An ideal containing one fills the ring by [[ring.ideals.unit]]. Conversely, $R$ itself absorbs products and is an additive subgroup of itself.
+  *Step 3.* $S+I$ is an ideal precisely if $S+I=R$. An ideal containing $1$ fills the ring by [[ring.ideals.unit]]. Conversely, $R$ itself absorbs products and is an additive subgroup of itself.
 
-  *Step 4.* The ideal property can fail. Take $S=\mathbb Z$ and $I=\{0\}$ in $\mathbb Q$. The integers contain one and are closed under sums, negatives and products. Adding zero changes nothing. Yet
+  *Step 4.* The ideal property can fail. Take $S=\mathbb Z$ and $I=\{0\}$ in $\mathbb Q$. The integers contain $1$ and are closed under sums, negatives and products. Adding zero changes nothing. Yet
   $$1\in\mathbb Z,\qquad \tfrac12\cdot1=\tfrac12\notin\mathbb Z,$$
-  since twice an integer cannot equal one. $\blacksquare$
+  since twice an integer cannot equal $1$. $\blacksquare$
 requires:
 - atom: ring.split.ideals
   capability: apply
   reason: Absorb the three mixed or ideal terms in the expansion.
 - atom: ring.seq.roman
   capability: apply
-  reason: Use the ambient one as the subring contribution to the sum.
+  reason: Use the ambient identity as the subring contribution to the sum.
 - atom: ring.ideals.unit
   capability: apply
   reason: Rule out every proper sum as an ideal.
-- atom: tech.chase-one-element
-  capability: apply
-  reason: Track the two chosen summands through sums, negatives and products.
 source:
   path: library/evidence/basic-ideals.md
   original: true
@@ -53,7 +50,7 @@ steps:
   output: $S+I$ is an additive subgroup.
 - id: s2
   title: Isolate the pure product
-  output: $S+I$ contains one and is closed under products.
+  output: $S+I$ contains $1$ and is closed under products.
   after:
   - s1
 - id: s3
@@ -82,9 +79,3 @@ lean:
   declaration: Arche.BasicIdeals.sumExercise
   scope: Combines the general subring construction and ideal criterion with the integer image in the rationals and
     its failure under multiplication by one half.
-techniques:
-- atom: tech.chase-one-element
-  citation: Track the two chosen summands through sums, negatives and products.
-  span:
-  - s1
-  - s2

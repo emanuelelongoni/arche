@@ -3,11 +3,11 @@ kind: proof
 cluster: ring-ideals
 status: draft
 title: Use the inverse of a nonzero member
-gist: An ideal in a field that contains a nonzero element also contains one.
+gist: An ideal of a field containing a nonzero element also contains $1$.
 body: |-
   *The idea*
 
-  The size of an ideal is difficult to estimate directly. Instead ask whether it contains a single unit. In a field this amounts to asking whether the ideal contains anything besides the zero it must already contain.
+  If the ideal has a nonzero member $a$, the field supplies an inverse. The ideal absorbs multiplication by that inverse, so it contains $a^{-1}a=1$. Every field element is then a multiple of an element already in the ideal.
 
   *The argument*
 
@@ -53,6 +53,12 @@ hypotheses:
 - hypothesis: Every nonzero element of F is invertible.
   used_in:
   - s2
+- hypothesis: Multiplication in a field commutes.
+  used_in: []
+  note: A left inverse of the chosen member suffices.
+- hypothesis: A field has distinct zero and identity.
+  used_in: []
+  note: If the two coincide, the zero ideal already exhausts the ring.
 lean:
   path: lean/Arche/Lessons/Rings/BasicIdeals.lean
   declaration: Arche.BasicIdeals.fieldSimple

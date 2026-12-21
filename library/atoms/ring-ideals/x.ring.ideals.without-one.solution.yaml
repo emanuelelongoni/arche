@@ -7,13 +7,13 @@ gist: Every ideal is a subring when no identity condition is imposed.
 body: |-
   *Answer*
 
-  Every ideal passes the subring test without an identity requirement. In a ring with identity, only the whole ring can be both an ideal and a subring containing that identity.
+  Every ideal passes the subring test without an identity requirement, but a subring need not be an ideal. In a ring with identity, only the whole ring can be both an ideal and a subring containing that identity.
 
   *The argument*
 
   *Step 1.* The ideal is a subring under the weaker convention. An ideal $I$ already has the required additive subgroup structure. For multiplication the ideal test allows the left factor to be any element of the ambient ring. Restrict that choice to $I$ itself. Then
   $$x,y\in I\quad\Longrightarrow\quad x\in R,\ y\in I\quad\Longrightarrow\quad xy\in I.$$
-  This uses no identity.
+  The converse fails even under this weaker convention. The integers form a subring of $\mathbb Q$, but multiplying their member $1$ by $1/2$ gives $1/2\notin\mathbb Z$.
 
   *Step 2.* With the ambient identity required, only $R$ qualifies. The extra test is $1_R\in I$. By [[ring.ideals.unit]] that forces $I=R$, which does pass both tests. $\blacksquare$
 requires:
@@ -25,7 +25,7 @@ requires:
   reason: Separate internal closure from the additional identity requirement.
 - atom: ring.ideals.unit
   capability: apply
-  reason: Apply the unit argument at one under the second convention.
+  reason: Apply the unit argument at $1$ under the second convention.
 source:
   path: library/evidence/basic-ideals.md
   original: true
@@ -53,6 +53,6 @@ hypotheses:
   - s2
 lean:
   path: lean/Arche/Lessons/Rings/BasicIdeals.lean
-  declaration: Arche.BasicIdeals.forget
-  scope: Builds a nonunital subring on exactly the original subset. The additional unital restriction is the unit
-    lemma in this file.
+  declaration: Arche.BasicIdeals.conventions
+  scope: Constructs the nonunital subring, proves the unital subring equivalence and excludes the integer image
+    in the rationals from the ideals.

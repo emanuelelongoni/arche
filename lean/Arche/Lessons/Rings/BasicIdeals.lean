@@ -208,3 +208,31 @@ theorem sumExercise (S : Subring R) (I : Set R) (h : Absorbs I) :
   ⟨sum S I h, rationals⟩
 
 end Arche.BasicIdeals
+
+namespace Arche.BasicIdeals
+variable {R : Type*} [Ring R]
+
+theorem unitAndSubring {I : Set R} (h : Absorbs I) :
+    (∀ u v : R, u ∈ I → v*u = 1 → (1 : R) ∈ I ∧ I = Set.univ) ∧
+    (I ≠ Set.univ → ∀ S : Subring R, (S : Set R) ≠ I) := by
+  refine ⟨fun _ _ hu hv => unit h hu hv,fun proper S e => ?_⟩
+  have one : (1 : R) ∈ I := e ▸ S.one_mem
+  exact proper (unit h one (one_mul _)).2
+
+theorem conventions {A : Type*} [NonUnitalRing A] {I : Set A} (h : Absorbs I) :
+    (∃ S : NonUnitalSubring A, (S : Set A) = I) ∧
+    (∀ J : Set R, Absorbs J → ((∃ S : Subring R, (S : Set R) = J) ↔ J = Set.univ)) ∧
+    ¬ Absorbs ((⊥ : Subring ℚ) : Set ℚ) := by
+  refine ⟨forget h,?_,?_⟩
+  · intro J hj
+    constructor
+    · rintro ⟨S,hs⟩
+      exact by_contra fun proper => (unitAndSubring hj).2 proper S hs
+    · rintro rfl
+      exact ⟨⊤,rfl⟩
+  · have eq : ((⊥ : Subring ℚ) : Set ℚ) = Set.range (Int.cast : ℤ → ℚ) := by
+      ext x
+      exact Subring.mem_bot
+    rw [eq,← rationals.1]
+    exact rationals.2
+end Arche.BasicIdeals

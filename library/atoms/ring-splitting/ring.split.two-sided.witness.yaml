@@ -5,19 +5,19 @@ status: draft
 body: |-
   *The idea*
 
-  Right multiplication can move a column. Choose a multiplier that moves the second column into the first, so that one product can disprove right absorption.
+  In $R=M_2(\mathbb Z)$ the left ideals $RP=\{XP:X\in R\}$ and $RQ=\{XQ:X\in R\}$ for the two diagonal projections consist of matrices supported in the first and second column respectively. Right multiplication can move the second column into the first. Such a product leaves $RQ$ as soon as the moved column is nonzero.
 
   *The argument*
 
   *Step 1.* Work in M₂(ℤ) with P = [1,0] [0,0], Q = [0,0] [0,1] and N = [0,0] [1,0] in row order. In matrix notation these are
   $$P=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad Q=\begin{pmatrix}0&0\\0&1\end{pmatrix},\quad N=\begin{pmatrix}0&0\\1&0\end{pmatrix}.$$
-  Each matrix has a visible entry equal to one.
+  Each matrix has a visible entry equal to $1$.
 
   *Step 2.* The diagonal entries give P² = P, Q² = Q, PQ = QP = 0, P + Q = 1, P,Q ≠ 0.
 
   *Step 3.* Row by column, PN = 0, NP = N, QN = N and NQ = 0. In particular P is not central.
 
-  *Step 4.* By [[ring.split.additive]], the two summands meet only at zero. Now Q belongs to RQ but QN = N lies in RP and is nonzero, so the zero intersection excludes it from RQ. Indeed $Q=1Q$ and $N=NP$, while
+  *Step 4.* By [[ring.split.additive]], $RP$ and $RQ$ meet only at zero. Now Q belongs to RQ but QN = N lies in RP and is nonzero, so the zero intersection excludes it from RQ. Indeed $Q=1Q$ and $N=NP$, while
   $$QN=\begin{pmatrix}0&0\\1&0\end{pmatrix}\ne0.$$
   Thus the left ideal $RQ$ is not two-sided. $\blacksquare$
 source:

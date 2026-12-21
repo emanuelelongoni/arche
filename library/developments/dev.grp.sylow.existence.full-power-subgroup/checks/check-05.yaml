@@ -1,0 +1,31 @@
+id: dev.grp.sylow.existence.full-power-subgroup.check-05
+development: dev.grp.sylow.existence.full-power-subgroup
+about:
+  atom: grp.sylow.binomial-congruence
+capability: apply
+form: table
+question: |-
+  Use the congruence to find each remainder without computing the binomial coefficient. The last two rows need the first display, with $k < n$.
+table:
+  columns: ["Remainder"]
+  rows:
+  - label: "$\\binom{6}{2}$ on division by $2$"
+    answers: [1]
+  - label: "$\\binom{20}{4}$ on division by $2$"
+    answers: [1]
+  - label: "$\\binom{45}{9}$ on division by $3$"
+    answers: [2]
+  - label: "$\\binom{12}{2}$ on division by $4$"
+    answers: [2]
+  - label: "$\\binom{18}{3}$ on division by $9$"
+    answers: [6]
+explanation: |-
+  In the first three rows the lower number is the full power $p^n$ and the remainder is that of $m$: $6 = 2 \cdot 3$ and $3$ is odd; $20 = 2^2 \cdot 5$ and $5$ is odd; $45 = 3^2 \cdot 5$ and $5$ leaves $2$ on division by $3$.
+
+  In the fourth row $p = 2$, $n = 2$, $m = 3$ and $k = 1$, so $\binom{12}{2} \equiv p^{n-k} m = 6 \pmod{4}$, and $6$ leaves $2$. In the fifth, $p = 3$, $n = 2$, $m = 2$ and $k = 1$, so $\binom{18}{3} \equiv 3 \cdot 2 = 6 \pmod 9$.
+
+  The numbers themselves are $15$, $4845$, $886163135$, $66$ and $816$.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified, by evaluation: Nat.choose 6 2 % 2 = 1, Nat.choose 20 4 % 2 = 1, Nat.choose 45 9 % 3 = 2, Nat.choose 12 2 % 4 = 2, Nat.choose 18 3 % 9 = 6, and the five values 15, 4845, 886163135, 66, 816. This certifies the keyed remainders, not the binomial congruence."

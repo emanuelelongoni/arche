@@ -3,7 +3,13 @@ kind: comparison
 cluster: homomorphisms
 status: draft
 body: |-
-  **Comparing the two proofs.** These are different ideas. [[grp.homs.diamond-indices.proof-match-cosets]] matches cosets one for one, so it works for infinite groups and gives an explicit bijection: the map that, when $K$ is normal, is the isomorphism of the second isomorphism theorem ([[grp.homs.second-isomorphism]]). [[grp.homs.diamond-indices.proof-count-pairs]] counts the fibres of multiplication $H \times K \to HK$ and gives only sizes, so it needs $H$ and $K$ finite and says nothing about which coset corresponds to which. The count of [[grp.homs.diamond-indices.proof-count-pairs]] is the one to remember when $HK$ is not a subgroup and only its size matters; the bijection of [[grp.homs.diamond-indices.proof-match-cosets]] is the one that becomes a group isomorphism when $K$ is normal.
+  *What each proof produces*
+
+  These are different ideas. [[grp.homs.diamond-indices.proof-match-cosets]] matches cosets one for one, so it works for infinite groups and gives an explicit bijection: the map that, when $K$ is normal, is the isomorphism of the second isomorphism theorem ([[grp.homs.second-isomorphism]]). [[grp.homs.diamond-indices.proof-count-pairs]] counts the fibres of multiplication $H \times K \to HK$ and gives only sizes, so it needs $H$ and $K$ finite and says nothing about which coset corresponds to which.
+
+  *When each is the one to use*
+
+  The count of [[grp.homs.diamond-indices.proof-count-pairs]] is the one to remember when $HK$ is not a subgroup and only its size matters; the bijection of [[grp.homs.diamond-indices.proof-match-cosets]] is the one that becomes a group isomorphism when $K$ is normal.
 source:
   path: lessons/groups/homomorphisms/06-second-isomorphism.md
   first: 296
@@ -12,6 +18,29 @@ source_proof_group:
 - grp.homs.diamond-indices.proof-match-cosets
 - grp.homs.diamond-indices.proof-count-pairs
 references:
+- grp.homs.diamond-indices.proof-count-pairs
+- grp.homs.diamond-indices.proof-match-cosets
+- grp.homs.second-isomorphism
+title: Matching cosets against counting pairs
+gist: One proof gives a bijection of cosets that works for infinite groups, the other a count that gives sizes only.
+compares:
 - grp.homs.diamond-indices.proof-match-cosets
 - grp.homs.diamond-indices.proof-count-pairs
-- grp.homs.second-isomorphism
+parts:
+- id: ideas
+  title: What each proof produces
+  reason: A bijection and a count are different kinds of result.
+- id: use
+  title: When each is the one to use
+  reason: The choice depends on whether a map or a number is wanted.
+requires:
+- atom: grp.homs.diamond-indices
+  capability: read
+  reason: One proof establishes its three parts for all subgroups.
+- atom: grp.homs.diamond-indices-finite
+  capability: read
+  reason: The other proof establishes this finite form only.
+relations:
+- relation: illuminates
+  target: grp.homs.second-isomorphism
+  reason: The bijection of cosets is the map of the second isomorphism theorem before any normality is assumed.

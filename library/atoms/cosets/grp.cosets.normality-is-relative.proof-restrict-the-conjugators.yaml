@@ -3,15 +3,17 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof that normality restricts to intermediate subgroups.**
+  *The idea*
 
-  *Idea.* "For every $g \in G$" includes every $g \in H$.
+  "For every $g \in G$" includes every $g \in H$.
 
-  *Part 1.* $N$ is a subgroup of $H$. For every $g \in G$, $g N g^{-1} = N$ (condition 1 of [[grp.cosets.normal-subgroup]]); in particular for every $g \in H$. That is condition 1 for $N$ inside the group $H$.
+  *The argument*
 
-  *Part 2.* It is the contrapositive of part 1, with $K$ in place of $N$: if $K$ were normal in $G$, then, as $K \le H \le G$, it would be normal in $H$.
+  *Step 1.* If $N \trianglelefteq G$ and $N \le H \le G$, then $N \trianglelefteq H$. $N$ is a subgroup of $H$. For every $g \in G$, $g N g^{-1} = N$ (condition 1 of [[grp.cosets.normal-subgroup]]); in particular for every $g \in H$. That is condition 1 for $N$ inside the group $H$. This is part 1.
 
-  *Part 3* is the false statement [[grp.cosets.false-normality-transitive]], with its witness. $\blacksquare$
+  *Step 2.* If $K \le H \le G$ and $K$ is not normal in $H$, then $K$ is not normal in $G$. It is the contrapositive of Step 1, with $K$ in place of $N$: if $K$ were normal in $G$, then, as $K \le H \le G$, it would be normal in $H$. This is part 2.
+
+  *Step 3.* Normality does not pass up a chain. Part 3 is the false statement [[grp.cosets.false-normality-transitive]], refuted by its witness [[grp.cosets.false-normality-transitive.witness]]. $\blacksquare$
 source:
   path: lessons/groups/cosets/09-normal-calculus.md
   first: 360
@@ -23,6 +25,7 @@ proves: grp.cosets.normality-is-relative
 scope_review: reconciled
 references:
 - grp.cosets.false-normality-transitive
+- grp.cosets.false-normality-transitive.witness
 - grp.cosets.normal-subgroup
 annotations:
   uses_note:
@@ -36,3 +39,33 @@ requires:
 - atom: grp.cosets.false-normality-transitive.witness
   capability: apply
   reason: Supplies the counterexample to extension up a normal chain.
+title: Restricting the conjugators
+gist: A condition on every element of $G$ holds in particular for the elements of a subgroup.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The three parts are a restriction, its contrapositive and a counterexample.
+steps:
+- id: s1
+  title: Restriction
+  output: If $N \trianglelefteq G$ and $N \le H \le G$, then $N \trianglelefteq H$.
+- id: s2
+  title: The contrapositive
+  output: If $K \le H \le G$ and $K$ is not normal in $H$, then $K$ is not normal in $G$.
+  after:
+  - s1
+- id: s3
+  title: No extension
+  output: $K \trianglelefteq N \trianglelefteq G$ does not imply $K \trianglelefteq G$.
+hypotheses:
+- hypothesis: 'Part 1: N is normal in G and N ≤ H ≤ G'
+  used_in:
+  - s1
+- hypothesis: 'Part 2: K ≤ H ≤ G and K is not normal in H'
+  used_in:
+  - s2
+- hypothesis: Part 3 has no hypothesis
+  used_in: []
+  note: It asserts that an implication fails, and s3 cites the witness.

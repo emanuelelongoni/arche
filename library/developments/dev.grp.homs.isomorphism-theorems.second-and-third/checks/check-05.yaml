@@ -19,6 +19,9 @@ explanation: |-
 
   The rule $n(H \cap N) \mapsto nH$ is still a bijection between the two sets of cosets. That is the matching of cosets for any two subgroups, with the roles of the two subgroups exchanged, and it is why the indices in the second statement agree. What fails is only that one of the two sets is not a group.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established in Equiv.Perm (Fin 3) with H = {1, (1 2)} and N = A₃: [HN : N] = [H : H ∩ N] = 2; [HN : H] = [N : H ∩ N] = 3; h(H ∩ N) ↦ hN is a group isomorphism from H/(H ∩ N) onto HN/N; H is not normal, and the rule (aH)(bH) = abH is not well defined on left cosets of H (two representatives of one coset give products in different cosets), so there is no quotient group HN/H; n(H ∩ N) ↦ nH is a bijection of coset sets."
+  path: lean/Arche/Developments/HomsIsomorphismTheoremsSecondAndThird/Check05.lean
+  declaration: Arche.Developments.HomsIsomorphismTheoremsSecondAndThird.Check05.certificate
+  scope: "Computes both index equalities in S₃. Equal fibres and full image certify the representative bijections, and all representatives give the prescribed product on the N side. Exhibits nonnormality and conflicting products on the H side. Uses explicit carriers and coset tables, without bundling the isomorphism."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

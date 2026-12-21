@@ -24,6 +24,9 @@ explanation: |-
 
   Normality of $M$ or of $N$ does not give $mN \subseteq M$: in the cyclic group $C_6 = \langle a \rangle$ both $\langle a^2 \rangle$ and $\langle a^3 \rangle$ are normal, and with $M = \langle a^2 \rangle$, $N = \langle a^3 \rangle$ and $m = e$ the coset $mN = \lbrace e, a^3 \rbrace$ is not contained in $M = \lbrace e, a^2, a^4 \rbrace$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established for any group G with normal subgroups N ≤ M and ψ the composite of the projections G → G/N → (G/N)/(M/N): ψ(a) = 1 if and only if aN ∈ M/N; if N ⊆ M then mN ⊆ M for every m in M; ker ψ = M; the first isomorphism theorem for ψ gives G/M ≅ (G/N)/(M/N). For the other options, an instance in which each fails: a nested pair with ker ψ ≠ N and ker ψ ≠ G, with aN in G/N but a outside ker ψ, and with aN ≠ N for some a in ker ψ; and in the cyclic group of order 6 two normal subgroups M, N and m in M with mN not contained in M."
+  path: lean/Arche/Developments/HomsIsomorphismTheoremsSecondAndThird/Check06.lean
+  declaration: Arche.Developments.HomsIsomorphismTheoremsSecondAndThird.Check06.certificate
+  scope: "For all nested normal pairs proves the kernel test, coset containment, kernel equality and first-theorem equivalence. Residues modulo 30 and 6 separate the alternatives, and the C₆ calculation witnesses failure of containment despite commutativity. Uses standard residue models, without formalising the wording of reasons."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

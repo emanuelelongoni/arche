@@ -20,6 +20,9 @@ explanation: |-
 
   The first two columns are indices as well. In the first row $|\mathbb{Z}/30\mathbb{Z}| = 30$ and $6\mathbb{Z}/30\mathbb{Z}$ has $30/6 = 5$ elements, as in the example. In the second row $|D_6/N| = 12/2 = 6$ and $|M/N| = 6/2 = 3$. In the third row $|S_4/V_4| = 24/4 = 6$ and $|A_4/V_4| = 12/4 = 3$. In each row the first column is the product of the other two, $30 = 5 \cdot 6$ and $6 = 3 \cdot 2$: this is Lagrange's theorem in the finite group $G/N$, whose subgroup $M/N$ has index $|(G/N)/(M/N)|$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established for the three named triples: in each, N and M are normal in G and N ≤ M; the cardinalities of G/N, of the image M/N of M in G/N, and of (G/N)/(M/N) are 30, 5, 6 for ℤ ≥ 6ℤ ≥ 30ℤ; 6, 3, 2 for the dihedral group of order 12 with its rotation subgroup and {1, r³}; and 6, 3, 2 for S₄ ≥ A₄ ≥ V₄."
+  path: lean/Arche/Developments/HomsIsomorphismTheoremsSecondAndThird/Check07.lean
+  declaration: Arche.Developments.HomsIsomorphismTheoremsSecondAndThird.Check07.certificate
+  scope: "Proves the three rows as actual quotient and image orders by index calculations, taking the specified finite subgroup carriers and normality of N as given. Does not reprove the nested normal pair assumptions."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -24,6 +24,9 @@ explanation: |-
 
   In the other three cases $|G|$ divides $n!$: $24$ divides $4! = 24$, $60$ divides $5! = 120$, and $48$ divides $6! = 720 = 48 \cdot 15$. There the two named cases do not hold, and these data alone give no conclusion.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified. The arithmetic: 24 does not divide 6, 36 does not divide 24, 25 does not divide 120; 24 divides 24, 60 divides 120, 48 divides 720. And the criterion in the form used: for every group G with a subgroup H of finite index n > 1 and core N, if G is infinite, or G is finite and |G| does not divide n!, then N is not trivial and N is not G."
+  path: lean/Arche/Developments/ActionsNFactorialSmallIndex/Check06.lean
+  declaration: Arche.Developments.ActionsNFactorialSmallIndex.Check06.certificate
+  scope: "All six finite divisibility tests and the infinite case at index 7, with nontriviality and properness of the core under either criterion at any finite index above one. Failure of the test makes no assertion about the actual core."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

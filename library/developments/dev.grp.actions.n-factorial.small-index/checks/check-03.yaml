@@ -14,6 +14,9 @@ explanation: |-
 
   One thing in Step 7 does hold without the hypothesis. The equation $[G:N] = [G:H]\,[H:N]$ is the tower law, which is an equation between cardinal numbers for any subgroups $N \le H \le G$. What Step 7 asserts, that $n$ divides $[G:N]$, is a statement about whole numbers and needs $n$.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified. The assertions of Steps 1 to 4 (the elements fixing every left coset of H are those of the core N; N is the kernel of the homomorphism from G to Sym(G/H); N is normal and contained in H; G/N is isomorphic to the image, which is transitive on G/H) hold for every group and every subgroup, with no hypothesis on the index. The assertions of Steps 5 to 8 (a homomorphism to S_n with kernel N and transitive image; [G:N] finite and dividing n!; n dividing [G:N]; [H:N] dividing (n-1)!) are stated under the hypothesis that [G:H] = n is finite. 'Made only for finite index' is formalised as 'is not stated without that hypothesis'. That the Lean steps are the prose steps is a reading by the author, not checked."
+  path: lean/Arche/Developments/ActionsNFactorialSmallIndex/Check03.lean
+  declaration: Arche.Developments.ActionsNFactorialSmallIndex.Check03.certificate
+  scope: "The fixed elements, kernel, normality, containment, quotient isomorphism and transitivity hold at arbitrary index. Numbering, finiteness of the core index and the three divisibilities follow at finite index. Matching these assertions to prose steps 5 through 8 is a reading judgment."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

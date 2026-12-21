@@ -1,0 +1,26 @@
+id: dev.grp.products.complements.no-copy-inside.check-04
+development: dev.grp.products.complements.no-copy-inside
+about:
+  atom: grp.products.complement-lifts-element-orders
+capability: apply
+form: blanks
+question: |-
+  In $\mathbb{Z}$ let $N = 6\mathbb{Z}$, and consider the coset $2 + 6\mathbb{Z}$. Complete the sentences.
+blanks:
+  text: |-
+    As an element of $\mathbb{Z}/6\mathbb{Z}$ the coset $2 + 6\mathbb{Z}$ has order {{1}}. The number of its elements that have finite order in $\mathbb{Z}$ is {{2}}. So the test at this coset {{3}} a complement of $6\mathbb{Z}$ in $\mathbb{Z}$.
+  items:
+  - options: ["2", "3", "6", "infinite"]
+    answer: 1
+  - options: ["0", "1", "infinitely many"]
+    answer: 0
+  - options: ["rules out", "does not rule out"]
+    answer: 0
+explanation: |-
+  The multiples of $2$ are $2, 4, 6$, and $6$ is the first that lies in $6\mathbb{Z}$, so the coset has order $3$. The only integer of finite order is $0$, and $0$ is not in the coset $2 + 6\mathbb{Z}$. So the coset has order $3$ and contains no element of order $3$: all of its elements have infinite order. By the statement, $6\mathbb{Z}$ has no complement in $\mathbb{Z}$.
+
+  The statement lists the coset $1 + n\mathbb{Z}$. Any coset of $n\mathbb{Z}$ other than $n\mathbb{Z}$ itself would do as well, for the same reason: it has finite order, because $\mathbb{Z}/n\mathbb{Z}$ is finite, and it does not contain $0$.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified. In ℤ with N = zmultiples 6: the coset of 2 has order 3 in the quotient (and not 2, 6 or infinite order); no element of that coset has finite additive order, since 0 is the only integer of finite order and 0 is not congruent to 2 modulo 6; and zmultiples 6 has no complement in ℤ. For the last sentence of the explanation: for n ≥ 2 every coset of nℤ other than nℤ has finite order and does not contain 0."

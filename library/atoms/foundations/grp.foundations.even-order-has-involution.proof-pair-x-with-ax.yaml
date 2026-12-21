@@ -3,11 +3,19 @@ kind: proof
 cluster: foundations
 status: draft
 body: |-
-  **Proof B of "an involution forces even order": pair $x$ with $ax$.**
+  *The idea*
 
-  *Idea.* If $a$ is an involution, the map $x \mapsto ax$ undoes itself and moves every element, so it splits $G$ into pairs with nothing left over.
+  If $a$ is an involution, the map $x \mapsto ax$ undoes itself and moves every element, so it splits $G$ into pairs with nothing left over.
 
-  Let $a$ be an involution of the finite group $G$ and let $\tau(x) = ax$. Then $\tau(\tau(x)) = a^2 x = x$, since $a^2 = e$. And $\tau(x) \ne x$ for every $x$: if $ax = x$, multiplying on the right by $x^{-1}$ gives $a = e$, but an involution is not $e$. So the sets $\lbrace x, ax \rbrace$ have two elements each, and two of them are equal or disjoint (if $y \in \lbrace x, ax \rbrace$ then the set is $\lbrace y, ay \rbrace$, because $a(ax) = x$). They cover $G$, so $|G|$ is twice the number of these sets, and is even. $\blacksquare$
+  *The argument*
+
+  Let $a$ be an involution of the finite group $G$ and let $\tau(x) = ax$.
+
+  *Step 1.* The map $\tau$ undoes itself and moves every element. First, $\tau(\tau(x)) = a^2 x = x$, since $a^2 = e$. And $\tau(x) \ne x$ for every $x$: if $ax = x$, multiplying on the right by $x^{-1}$ gives $a = e$, but an involution is not $e$.
+
+  *Step 2.* The sets $\lbrace x, ax \rbrace$ have two elements each, and two of them are equal or disjoint. Each has two elements by Step 1. If $y \in \lbrace x, ax \rbrace$ then the set is $\lbrace y, ay \rbrace$, because $a(ax) = x$.
+
+  *Step 3.* The order of $G$ is even. The sets $\lbrace x, ax \rbrace$ cover $G$, so $|G|$ is twice the number of these sets, and is even. $\blacksquare$
 source:
   path: lessons/groups/foundations/04-order-of-element.md
   first: 286
@@ -31,3 +39,46 @@ requires:
 - atom: grp.foundations.group
   capability: apply
   reason: Reassociate a(ax) and multiply ax = x on the right by x⁻¹ to rule out fixed points.
+title: Pairing $x$ with $ax$
+gist: Left multiplication by an involution sorts a finite group into pairs with nothing left over.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The pairs are the sets {x, ax}, and no element is paired with itself.
+steps:
+- id: s1
+  title: The map $x \mapsto ax$
+  output: $\tau(\tau(x)) = x$ and $\tau(x) \ne x$ for every $x \in G$.
+- id: s2
+  title: The pairs
+  output: The sets $\lbrace x, ax \rbrace$ have two elements each and partition $G$.
+  after:
+  - s1
+- id: s3
+  title: The count
+  output: $|G|$ is twice the number of pairs, so it is even.
+  after:
+  - s2
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s3
+  note: Only to speak of the parity of |G|; the pairing of s1 and s2 exists in any group with an involution.
+- hypothesis: a is an involution
+  used_in:
+  - s1
+  - s2
+  note: In s1, a^2 = e makes the map undo itself and a ≠ e makes it move every element; s2 uses a(ax) = x
+    again.
+- hypothesis: G is a group
+  used_in:
+  - s1
+  - s2
+  note: s1 multiplies by the inverse of x, and both steps regroup a(ax) as (aa)x.
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: Left multiplication by a is its own inverse and pairs no element with itself, so the whole group
+    is paired off.
+  span: whole

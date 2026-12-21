@@ -3,12 +3,13 @@ kind: technique
 cluster: techniques
 status: draft
 body: |-
-  Rotate a rotation-invariant set of $n$-tuples by one place. The tuples fixed by this rotation are the
-  constant ones. For prime $n$, every other orbit has size $n$, so the total and the number of constant
-  tuples agree modulo $n$. For composite $n$, account for the shorter orbits before drawing a congruence.
+  *The method*
 
-  Among the $16$ binary $4$-tuples, $2$ are constant and $(0,1,0,1)$ has orbit size $2$. The total and the
-  constant count differ modulo $4$. For the product-one version, see [[x.grp.actions.cauchy.23.solution]].
+  Rotate a rotation-invariant set of $n$-tuples by one place. The tuples fixed by this rotation are the constant ones. For prime $n$, every other orbit has size $n$, so the total and the number of constant tuples agree modulo $n$. For composite $n$, account for the shorter orbits before drawing a congruence. The tuples of elements of a group with product $e$ are such a set ([[grp.actions.rotation-of-tuples-with-product-e]]).
+
+  *A composite length*
+
+  Among the $16$ binary $4$-tuples, $2$ are constant and $(0,1,0,1)$ has orbit size $2$. The total and the constant count differ modulo $4$. For the product-one version, see [[x.grp.actions.cauchy.23.solution]].
 source:
   path: lessons/groups/actions/proposals.yaml
 details:
@@ -34,6 +35,7 @@ requires:
   capability: read
   reason: Identifies the constant tuples fixed by the generating rotation.
 references:
+- grp.actions.rotation-of-tuples-with-product-e
 - x.grp.actions.cauchy.23.solution
 relations:
 - relation: catalogue-instance
@@ -51,3 +53,16 @@ relations:
 - relation: confusable-with
   target: tech.build-a-set-to-act-on
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: generalises
+  target: grp.actions.rotation-of-tuples-with-product-e
+  reason: That construction is the move for one particular set, the n-tuples of group elements with product
+    e, with the invariance under rotation proved.
+title: Rotate the tuples
+gist: A cyclic group permutes the places of a tuple, and the tuples it leaves fixed are the constant ones.
+grain: move
+parts:
+- id: method
+  title: The method
+- id: composite
+  title: A composite length
+  reason: Sixteen tuples and two constant ones show the congruence failing modulo 4.

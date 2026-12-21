@@ -82,9 +82,11 @@ parts:
   reason: The deductions show exactly where the hypotheses enter.
 lean:
   path: lean/Arche/Lessons/Cosets/Poincare.lean
-  declaration: Arche.Lessons.Cosets.Poincare.poincareDivisibilityByTwoTowers
-  scope: The natural index equation and divisibility when L is the product subgroup and K.index is nonzero.
-    The result does not itself return nonzero L.index or assert an infinite cardinal identity.
+  declaration: Arche.Lessons.Cosets.Poincare.finiteProductByTwoTowers
+  scope: The natural index equation and divisibility follow from poincareDivisibilityByTwoTowers with K.index
+    nonzero. That lemma alone does not assert L.index is nonzero. With both indices finite, finiteProductByTwoTowers
+    proves that the product subgroup and intersection have nonzero indices as well. These natural-number declarations
+    do not establish the infinite cardinal identity.
 techniques:
 - atom: tech.count-cosets-of-a-subgroup
   citation: The diamond matches the two coset counts.

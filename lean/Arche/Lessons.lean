@@ -124,6 +124,7 @@ import Arche.Lessons.Category.UndoNatural
 import Arche.Lessons.Category.Universal
 import Arche.Lessons.Category.Yoneda
 import Arche.Lessons.ChainHomotopy
+import Arche.Lessons.Cosets.ChainCoordinates
 import Arche.Lessons.Cosets.CentreAndCentralisers
 import Arche.Lessons.Cosets.ClassSize
 import Arche.Lessons.Cosets.Conjugation

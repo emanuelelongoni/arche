@@ -5,7 +5,7 @@ status: draft
 body: |-
   *The move*
 
-  When a $p$-group acts on a finite set, every orbit other than a fixed point has size divisible by $p$, so the number of fixed points is congruent to the size of the set modulo $p$. The statement is [[grp.actions.fixed-point-congruence]]. To use it, name three things: a group whose order is a power of $p$, a finite set on which it acts, and what it means for a point of that set to be fixed. One of the two numbers in the congruence is then known, and the other is read from it.
+  When a $p$-group acts on a finite set, every orbit other than a fixed point has size divisible by $p$, so the number of fixed points is congruent to the size of the set modulo $p$. The statement is [[grp.actions.fixed-point-congruence]] for a group of order $p^n$, and [[grp.actions.p-group-fixed-point-congruence]] for any $p$-group, finite or infinite. To use it, name three things: a $p$-group, which for a finite group means a group whose order is a power of $p$; a finite set on which it acts; and what it means for a point of that set to be fixed. One of the two numbers in the congruence is then known, and the other is read from it.
 
   *Three readings*
 
@@ -15,11 +15,11 @@ body: |-
   (b) The size of the set is a multiple of $p$ and one fixed point is known. Then the number of fixed points is a positive multiple of $p$, so there are at least $p$ of them.
   (c) The fixed points are known. Then the size of the set is known modulo $p$.
 
-  Readings (a) and (b) are the two statements of [[grp.actions.fixed-point-exists]]. The arguments that use the move are set side by side, each with its group, its set and its reading, in [[grp.actions.fixed-point-counts-compared]].
+  Readings (a) and (b) are proved in [[grp.actions.fixed-point-exists]]. Reading (b) is its second statement. Reading (a) is part of its first, which says more: there are at least as many fixed points as the remainder of $|X|$ on division by $p$. The arguments that use the move are set side by side, each with its group, its set and its reading, in [[grp.actions.fixed-point-counts-compared]].
 
   *What the residue does not give*
 
-  The move yields a residue and nothing more. If $p$ divides the size of the set and no fixed point is known beforehand, the residue is $0$ and there may be no fixed point at all. And the group must have order a power of $p$: for a group whose order $p$ merely divides, an orbit can have size prime to $p$ and the congruence can fail.
+  The move yields a residue and nothing more. If $p$ divides the size of the set and no fixed point is known beforehand, the residue is $0$ and there may be no fixed point at all. And a finite group must have order a power of $p$: for a finite group whose order $p$ merely divides, an orbit can have size prime to $p$ and the congruence can fail.
 source:
   path: lessons/techniques/registry.yaml
 details:
@@ -42,7 +42,7 @@ details:
   - grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation
   - grp.actions.cauchy.proof-rotate-tuples-with-product-e
   - grp.sylow.conjugacy.proof-fixed-coset
-  - grp.sylow.counting.proof-orbit-stabiliser-on-sylows
+  - grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others
   - grp.sylow.counting.proof-fixed-cosets-of-the-sylow
   - grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets
   near:
@@ -65,6 +65,7 @@ requires:
   reason: The move is the use of this theorem; its hypotheses are what must be checked before the residue is read.
 references:
 - grp.actions.fixed-point-congruence
+- grp.actions.p-group-fixed-point-congruence
 - grp.actions.fixed-point-exists
 - grp.actions.fixed-point-counts-compared
 relations:
@@ -124,12 +125,12 @@ relations:
   reason: Its third step is the move for a central subgroup of order p, whose orbits have 1 or p points.
 - relation: catalogue-instance
   target: grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation
-  reason: A group of order p^n conjugates itself; the fixed points are the centre, the set has p^n points and e
-    is fixed, so the centre has at least p elements.
+  reason: A group of order p^n with n at least 1 conjugates itself; the fixed points are the centre, the set has
+    p^n points and e is fixed, so the centre has at least p elements.
 - relation: catalogue-instance
   target: grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation
-  reason: A group of order p^n conjugates a non-trivial normal subgroup N; the fixed points are the central elements
-    of N, and e is one of them.
+  reason: A group of order p^n conjugates a non-trivial normal subgroup N; the fixed points are the elements
+    of N that are central in the whole group, and e is one of them.
 - relation: catalogue-instance
   target: grp.actions.cauchy.proof-rotate-tuples-with-product-e
   reason: A group of order p rotates the p-tuples with product e; the fixed tuples are the constant ones, and the
@@ -138,8 +139,8 @@ relations:
   target: grp.sylow.conjugacy.proof-fixed-coset
   reason: A p-subgroup acts on the m cosets of a subgroup of order p^n; as p does not divide m, a coset is fixed.
 - relation: catalogue-instance
-  target: grp.sylow.counting.proof-orbit-stabiliser-on-sylows
-  reason: In its second part a Sylow subgroup conjugates the set of all Sylow subgroups and fixes only itself, so
+  target: grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others
+  reason: A Sylow subgroup conjugates the set of all Sylow subgroups and fixes only itself, so
     their number is 1 modulo p.
 - relation: catalogue-instance
   target: grp.sylow.counting.proof-fixed-cosets-of-the-sylow
@@ -152,12 +153,17 @@ relations:
 - relation: uses
   target: grp.actions.fixed-point-counts-compared
   reason: The comparison lists the arguments that make the move, each with its group, its set and its reading.
+- relation: uses
+  target: grp.actions.p-group-fixed-point-congruence
+  reason: This wider congruence lets the move be made with a p-group that may be infinite, as long as the set is
+    finite.
 - relation: illuminates
   target: grp.actions.fixed-point-exists
-  reason: The first two readings of the move are the two statements of that corollary.
+  reason: The first reading of the move is part of the first statement of that corollary, and the second reading
+    is its second statement.
 - relation: contrasts-with
   target: grp.actions.false-congruence-for-any-group
-  reason: The move needs a group of order a power of p; with p only dividing the order an orbit can have size prime
+  reason: For a finite group the move needs the order to be a power of p; with p only dividing the order an orbit can have size prime
     to p.
 - relation: contrasts-with
   target: grp.actions.false-elementwise-fixed-points-give-common-one

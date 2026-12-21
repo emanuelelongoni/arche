@@ -2,16 +2,18 @@ id: grp.permutations.cayley.proof-right-translation-by-inverses.comparison
 kind: comparison
 cluster: permutations
 status: draft
-body: '**Comparing the two proofs.** They are one idea, the group acting on itself by translation, in
-  two packagings, and should be counted as one. What the second shows that the first hides is where the
-  inverse comes from: on the right, $x \mapsto xg$ followed by $x \mapsto xh$ is $x \mapsto xgh$, so "multiply
-  on the right by $g$" sends $gh$ to the composite in the wrong order, and inverting each element puts
-  the order right again. The two images are different subgroups of $\mathrm{Sym}(G)$ in general (they
-  coincide only for abelian $G$, Exercise 11), but they are conjugate by inversion ([[grp.permutations.regular-representations-centralise]]).
-  A third packaging, as the action of $G$ on the cosets of its trivial subgroup, is the special case of
-  [[grp.actions.coset-action]] with $H=\lbrace e\rbrace$, whose core is trivial; it also counts as the
-  same idea. What does generalise is the habit: to see an abstract group as permutations, let it act on
-  a set built from itself.'
+body: |-
+  *One idea, two packagings*
+
+  They are one idea, the group acting on itself by translation, in two packagings, and should be counted as one. What [[grp.permutations.cayley.proof-right-translation-by-inverses]] shows that [[grp.permutations.cayley.proof-left-multiplication]] hides is where the inverse comes from: on the right, $x \mapsto xg$ followed by $x \mapsto xh$ is $x \mapsto xgh$, so "multiply on the right by $g$" sends $gh$ to the composite in the wrong order, and inverting each element puts the order right again. The two images are different subgroups of $\mathrm{Sym}(G)$ in general (they coincide only for abelian $G$, which is the problem [[x.grp.permutations.cayley.11]]), but they are conjugate by inversion ([[grp.permutations.regular-representations-centralise]]).
+
+  *A third packaging*
+
+  A third packaging, as the action of $G$ on the cosets of its trivial subgroup, is the special case of [[grp.actions.coset-action]] with $H=\lbrace e\rbrace$, whose core is trivial; it also counts as the same idea.
+
+  *What generalises*
+
+  What does generalise is the habit: to see an abstract group as permutations, let it act on a set built from itself.
 source:
   path: lessons/groups/permutations/07-cayley.md
   first: 217
@@ -21,4 +23,40 @@ source_proof_group:
 - grp.permutations.cayley.proof-right-translation-by-inverses
 references:
 - grp.actions.coset-action
+- grp.permutations.cayley.proof-left-multiplication
+- grp.permutations.cayley.proof-right-translation-by-inverses
 - grp.permutations.regular-representations-centralise
+- x.grp.permutations.cayley.11
+title: Left and right translations
+gist: The two proofs are one idea on two sides; the right-hand one shows where an inverse is forced, and
+  the action on the cosets of the trivial subgroup is the same idea a third time.
+compares:
+- grp.permutations.cayley.proof-left-multiplication
+- grp.permutations.cayley.proof-right-translation-by-inverses
+parts:
+- id: one-idea
+  title: One idea, two packagings
+  reason: The right-hand proof is the left-hand one with the order of products to be repaired.
+- id: third
+  title: A third packaging
+  reason: It places both proofs inside the action on the cosets of a subgroup, as the case of the trivial
+    subgroup.
+- id: which-generalises
+  title: What generalises
+requires:
+- atom: grp.permutations.cayley
+  capability: state
+  reason: Both proofs compared are proofs of this theorem.
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: The comparison is between the left and the right regular representation.
+- atom: grp.permutations.regular-representations-centralise
+  capability: read
+  reason: That the two images are conjugate by inversion is taken from there.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The third packaging is the action on the cosets of the trivial subgroup.
+relations:
+- relation: illuminates
+  target: grp.actions.faithful-transitive-iff-trivial-core
+  reason: The third packaging is the case of the trivial subgroup in that statement.

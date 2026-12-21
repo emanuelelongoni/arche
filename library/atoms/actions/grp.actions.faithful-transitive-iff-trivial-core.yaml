@@ -1,0 +1,79 @@
+id: grp.actions.faithful-transitive-iff-trivial-core
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  *Transitive actions*
+
+  Let $G$ be a group and $n \ge 1$ a whole number. Then $G$ has a faithful transitive action on a set of $n$ points if and only if $G$ has a subgroup of index $n$ whose core is trivial ([[grp.cosets.core]]). More exactly:
+
+  (a) if $H \le G$ has index $n$ and $\operatorname{core}_G(H) = \lbrace e \rbrace$, then the action of $G$ on the $n$ left cosets of $H$ by left multiplication is faithful and transitive;
+
+  (b) if $G$ acts faithfully and transitively on a set $X$ of $n$ points and $x \in X$, then the stabiliser $G_x$ has index $n$ and trivial core, and $X$ is isomorphic, as an action, to the coset space $G/G_x$.
+
+  *Cayley's theorem as a case*
+
+  Let $G$ be a finite group of order $n$. The trivial subgroup $\lbrace e \rbrace$ has index $n$ and trivial core, and the faithful transitive action that (a) of the transitive case gives for it is the action of $G$ on itself by left multiplication. Its being faithful is Cayley's theorem ([[grp.permutations.cayley]]).
+
+  *Actions that need not be transitive*
+
+  Let $G$ be a group and $n \ge 1$ a whole number. Then $G$ has a faithful action on a set of $n$ points if and only if there are subgroups $H_1, \dots, H_r$ of $G$, with $r \ge 1$ and repetitions allowed, such that
+
+  $$[G:H_1] + \dots + [G:H_r] = n \qquad \text{and} \qquad \operatorname{core}_G(H_1) \cap \dots \cap \operatorname{core}_G(H_r) = \lbrace e \rbrace .$$
+
+  The subgroups are the stabilisers of one point from each orbit; a subgroup $H_i = G$ is allowed and stands for a fixed point. For example, the cyclic group $C_6 = \langle c \rangle$ of order $6$ acts faithfully on $5$ points, through $H_1 = \langle c^2 \rangle$ and $H_2 = \langle c^3 \rangle$ of indices $2$ and $3$, although every faithful transitive action of $C_6$ has $6$ points.
+source:
+  path: library/evidence/coset-actions-kernel.md
+  original: true
+references:
+- grp.cosets.core
+- grp.permutations.cayley
+requires:
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Faithful means that only the identity fixes every point.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The first part is about actions with one orbit and the third about actions with several.
+- atom: grp.cosets.core
+  capability: state
+  reason: The condition on the subgroups is that their cores are trivial, or meet trivially.
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: The index of a subgroup is the number of its left cosets, the points of the action it gives.
+- atom: grp.actions.coset-action
+  capability: state
+  reason: A subgroup gives an action on its cosets; the statement says which of these actions are faithful.
+- atom: grp.permutations.cayley
+  capability: read
+  reason: The second part identifies Cayley's theorem with the case of the trivial subgroup.
+relations:
+- relation: generalises
+  target: grp.permutations.cayley
+  reason: The embedding of a finite group in the symmetric group on its own elements is the case of the
+    trivial subgroup; other subgroups with trivial core give embeddings in smaller symmetric groups.
+- relation: illuminates
+  target: grp.permutations.minimal-degree
+  reason: The minimal degree of a finite group is the least n for which subgroups as in the third part
+    exist.
+- relation: illuminates
+  target: grp.permutations.false-cayley-degree-is-least.witness
+  reason: The two embeddings given there, of S_3 in S_3 and of C_6 in S_5, are the action on the cosets
+    of a subgroup of order 2 with trivial core and the action through the subgroups of orders 3 and 2.
+title: Faithful actions and subgroups with trivial core
+gist: Seeing a group faithfully as permutations of $n$ points is the same as finding subgroups whose indices
+  add up to $n$ and whose cores have nothing in common; one subgroup is enough exactly when the action
+  is transitive.
+parts:
+- id: transitive
+  title: Transitive actions
+  reason: It turns the search for a faithful transitive action on few points into a search inside the
+    group, for a subgroup of small index containing no normal subgroup.
+- id: cayley
+  title: Cayley's theorem as a case
+  reason: 'The trivial subgroup always qualifies, and it is the most expensive choice: its index is the
+    whole order.'
+- id: general
+  title: Actions that need not be transitive
+  reason: A faithful action on the fewest points may have several orbits, as the cyclic group of order
+    6 shows.

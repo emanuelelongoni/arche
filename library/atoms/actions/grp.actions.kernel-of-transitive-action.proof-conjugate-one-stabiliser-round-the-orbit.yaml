@@ -1,0 +1,115 @@
+id: grp.actions.kernel-of-transitive-action.proof-conjugate-one-stabiliser-round-the-orbit
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  *The idea*
+
+  The kernel is the intersection of all the stabilisers. The stabiliser of $g \cdot x$ is $g G_x g^{-1}$, so the stabilisers of the points in the orbit of $x$ are exactly the conjugates of $G_x$, and their intersection is the core of $G_x$ by definition. If there is only one orbit, that is the whole kernel. If there are several, the kernel is the intersection of one core for each orbit, and can be smaller than any one of them.
+
+  *The argument*
+
+  Let $G$ act on $X$ with kernel $K$.
+
+  *Step 1.* $K = \bigcap_{y \in X} G_y$, and $K$ is normal in $G$. Both are in [[grp.actions.kernel-is-intersection-of-stabilisers]].
+
+  *Step 2.* For every $x \in X$, $\bigcap_{y \in G \cdot x} G_y = \operatorname{core}_G(G_x)$. Every point of the orbit $G \cdot x$ is $g \cdot x$ for some $g \in G$, and its stabiliser is $G_{g \cdot x} = g G_x g^{-1}$ ([[grp.actions.stabilisers-conjugate]]). In the other direction, every conjugate $g G_x g^{-1}$ is the stabiliser of the point $g \cdot x$ of the orbit. So the stabilisers of the points of the orbit and the conjugates of $G_x$ are the same subgroups, and the intersection of the first family is the intersection of the second, which is $\operatorname{core}_G(G_x)$ ([[grp.cosets.core]]).
+
+  *Step 3.* If the action is transitive, $K = \operatorname{core}_G(G_x)$ for every $x \in X$. Then $G \cdot x = X$ ([[grp.actions.transitive-action]]), so the intersection of Step 2 is the intersection of Step 1.
+
+  *Step 4.* If the action is transitive, it is faithful exactly when $G_x$ contains no normal subgroup of $G$ other than $\lbrace e \rbrace$. The action is faithful exactly when $K = \lbrace e \rbrace$ ([[grp.actions.permutation-representation]]). By Step 3 and [[grp.cosets.core]], $K$ is a normal subgroup of $G$ contained in $G_x$, and it contains every normal subgroup of $G$ contained in $G_x$. If $K = \lbrace e \rbrace$, every such subgroup lies in $\lbrace e \rbrace$. Conversely, if $\lbrace e \rbrace$ is the only such subgroup then $K$, which is one of them, is $\lbrace e \rbrace$.
+
+  *Step 5.* For any action, $K$ is the largest normal subgroup of $G$ contained in every point stabiliser, and $K \subseteq \operatorname{core}_G(G_x)$ for every $x \in X$. By Step 1, $K$ is normal in $G$ and lies in every $G_y$. If $N$ is a normal subgroup of $G$ with $N \subseteq G_y$ for every $y \in X$, then $N \subseteq \bigcap_{y \in X} G_y = K$. And $K$, the intersection over all of $X$, is contained in the intersection over the orbit of $x$, which is $\operatorname{core}_G(G_x)$ by Step 2.
+
+  *Step 6.* The inclusion of Step 5 can be strict. Let $S_3$ act on $\lbrace 1, 2, 3, 4 \rbrace$ by $\sigma \cdot i = \sigma(i)$ for $i \le 3$ and $\sigma \cdot 4 = 4$. This is an action: the identity fixes every point, and $(\sigma\tau) \cdot i = \sigma \cdot (\tau \cdot i)$ holds for $i \le 3$ because $\tau(i) \le 3$, and for $i = 4$ because both sides are $4$. An element of the kernel fixes $1$, $2$ and $3$, so it is the identity permutation: $K = \lbrace e \rbrace$. The stabiliser of $4$ is $G_4 = S_3$, whose only conjugate in $S_3$ is $S_3$, so $\operatorname{core}_{S_3}(G_4) = S_3 \ne K$. $\blacksquare$
+source:
+  path: library/evidence/coset-actions-kernel.md
+  original: true
+proves: grp.actions.kernel-of-transitive-action
+references:
+- grp.actions.kernel-is-intersection-of-stabilisers
+- grp.actions.permutation-representation
+- grp.actions.stabilisers-conjugate
+- grp.actions.transitive-action
+- grp.cosets.core
+requires:
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: The kernel is written as the intersection of all the stabilisers, and its normality is taken
+    from there.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: The stabiliser of g·x is the conjugate of the stabiliser of x by g, which turns the stabilisers
+    along an orbit into the conjugates of one subgroup.
+- atom: grp.cosets.core
+  capability: apply
+  reason: The intersection of the conjugates is the core by definition, and its maximality gives the test
+    for faithfulness.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Transitive means that the orbit of x is the whole set.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Faithful means that the kernel is trivial.
+- atom: grp.actions.action
+  capability: apply
+  reason: The action of S_3 on four points in the last step is checked against the two laws.
+title: Conjugate one stabiliser round the orbit
+gist: The stabilisers along one orbit are the conjugates of one of them, so their intersection is a core;
+  with a single orbit that intersection is the whole kernel.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The intersection of the stabilisers is taken one orbit at a time, so that the transitive case
+    and the general case separate only at the third step.
+steps:
+- id: s1
+  title: All the stabilisers
+  output: K is the intersection of the stabilisers of all points, and is normal in G.
+- id: s2
+  title: One orbit
+  output: The intersection of the stabilisers of the points of the orbit of x is core_G(G_x).
+- id: s3
+  title: One orbit only
+  output: If the action is transitive, K = core_G(G_x).
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Faithfulness
+  output: If the action is transitive, it is faithful exactly when {e} is the only normal subgroup of
+    G inside G_x.
+  after:
+  - s3
+- id: s5
+  title: Several orbits
+  output: In any action K is the largest normal subgroup of G inside every stabiliser, and K ⊆ core_G(G_x)
+    for each x.
+  after:
+  - s1
+  - s2
+- id: s6
+  title: A strict inclusion
+  output: For S_3 permuting 1, 2, 3 and fixing 4, K = {e} and core(G_4) = S_3.
+hypotheses:
+- hypothesis: G acts on X
+  used_in:
+  - s1
+  - s2
+  - s5
+  note: s1 through grp.actions.kernel-is-intersection-of-stabilisers, s2 through grp.actions.stabilisers-conjugate;
+    s5 uses s1 and s2 only.
+- hypothesis: The action is transitive (for the first part only)
+  used_in:
+  - s3
+  - s4
+  note: s3 is the only place where the orbit of x has to be all of X; s5 does without it and s6 shows
+    that the conclusion of s3 fails without it.
+techniques:
+- atom: tech.combine-all-conjugates
+  citation: The stabilisers along an orbit are all the conjugates of one stabiliser, and intersecting
+    them gives a normal subgroup, its core.
+  span:
+  - s2

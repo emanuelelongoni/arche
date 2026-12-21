@@ -3,18 +3,55 @@ kind: definition
 cluster: actions
 status: draft
 body: |-
-  **Definition (permutation representation, kernel, faithful).** Let $G$ act on $X$. The homomorphism
+  *The permutation representation*
+
+  Let $G$ act on $X$. The homomorphism
 
   $$\rho \colon G \to \mathrm{Sym}(X), \qquad \rho(g)(x) = g \cdot x,$$
 
-  is the *permutation representation* of the action. Its kernel,
+  is the *permutation representation* of the action.
+
+  *The kernel of an action*
+
+  Let $G$ act on $X$ with permutation representation $\rho$. The kernel of $\rho$,
 
   $$K = \lbrace g \in G : g \cdot x = x \text{ for every } x \in X \rbrace ,$$
 
-  is the *kernel of the action*. The action is *faithful* if $\rho$ is injective; since a homomorphism is injective exactly when its kernel is $\lbrace e \rbrace$ ([[grp.homs.homomorphism]]), the action is faithful exactly when the only element of $G$ fixing every point of $X$ is $e$. Two elements $g, h$ act in the same way, $\rho(g) = \rho(h)$, exactly when $h^{-1} g \in K$. The action with $g \cdot x = x$ for all $g$ and $x$ is the *trivial action*; its kernel is $G$.
+  is the *kernel of the action*. Two elements $g, h$ act in the same way, $\rho(g) = \rho(h)$, exactly when $h^{-1} g \in K$.
+
+  *Faithful actions*
+
+  Let $G$ act on $X$ with permutation representation $\rho$. The action is *faithful* if $\rho$ is injective; since a homomorphism is injective exactly when its kernel is $\lbrace e \rbrace$ ([[grp.homs.homomorphism]]), the action is faithful exactly when the only element of $G$ fixing every point of $X$ is $e$.
+
+  *The trivial action*
+
+  Let $G$ be a group and $X$ a set. The action with $g \cdot x = x$ for all $g$ and $x$ is the *trivial action*; its kernel is $G$.
 source:
   path: lessons/groups/actions/01-actions.md
   first: 123
   last: 133
 references:
 - grp.homs.homomorphism
+title: The permutation representation of an action
+gist: An action seen as one homomorphism into a symmetric group, with the names for what that homomorphism
+  loses and for the cases in which it loses nothing or everything.
+parts:
+- id: representation
+  title: The permutation representation
+  reason: It names the homomorphism that the second form of the definition of an action already holds.
+- id: kernel
+  title: The kernel of an action
+  reason: 'The kernel of the homomorphism is described on the set: the elements that move no point.'
+- id: faithful
+  title: Faithful actions
+  reason: Injectivity of the homomorphism is turned into a condition on single elements.
+- id: trivial
+  title: The trivial action
+  reason: 'It is the opposite extreme from a faithful action: the kernel is everything.'
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The rule ρ(g)(x) = g·x is the passage between the two forms of an action given there.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The kernel of the action is the kernel of the homomorphism ρ, and faithfulness is its injectivity.

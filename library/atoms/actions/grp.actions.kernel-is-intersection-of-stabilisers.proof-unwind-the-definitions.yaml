@@ -3,15 +3,21 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof A: unwind the definitions, then read the kernel as a kernel.**
+  *The idea*
 
-  *Idea.* "Fixes every point" is "fixes $x$" for each $x$, which is membership of each $G_x$. Normality is then free, because $K$ is the kernel of a homomorphism.
+  "Fixes every point" is "fixes $x$" for each $x$, which is membership of each $G_x$. Normality is then free, because $K$ is the kernel of a homomorphism.
 
-  Let $g \in G$. Then
+  *The argument*
+
+  Let $G$ act on $X$ with kernel $K$.
+
+  *Step 1.* $K = \bigcap_{x \in X} G_x$. Let $g \in G$. Then
 
   $$g \in K \iff g \cdot x = x \text{ for every } x \in X \iff g \in G_x \text{ for every } x \in X \iff g \in \bigcap_{x \in X} G_x .$$
 
-  The first equivalence is the definition of the kernel ([[grp.actions.permutation-representation]]), the second the definition of $G_x$, the third the definition of an intersection; if $X$ is empty, all three conditions hold for every $g$, which is why the empty intersection is read as $G$. The kernel $K$ is the kernel of the homomorphism $\rho \colon G \to \mathrm{Sym}(X)$, and the kernel of a homomorphism is a normal subgroup ([[grp.homs.kernel-normal]]). $\blacksquare$
+  The first equivalence is the definition of the kernel ([[grp.actions.permutation-representation]]), the second the definition of $G_x$, the third the definition of an intersection; if $X$ is empty, all three conditions hold for every $g$, which is why the empty intersection is read as $G$.
+
+  *Step 2.* $K$ is a normal subgroup of $G$. The kernel $K$ is the kernel of the homomorphism $\rho \colon G \to \mathrm{Sym}(X)$, and the kernel of a homomorphism is a normal subgroup ([[grp.homs.kernel-normal]]). $\blacksquare$
 source:
   path: lessons/groups/actions/01-actions.md
   first: 183
@@ -42,3 +48,32 @@ requires:
 - atom: grp.homs.kernel-normal
   capability: apply
   reason: Conclude normality by viewing the subgroup as the kernel of a group homomorphism.
+title: Unwind the definitions, then read the kernel as a kernel
+gist: Fixing every point is membership of every stabiliser, and normality comes from [[grp.homs.kernel-normal]]
+  with no computation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: 'The two conclusions are reached separately: the formula from three definitions, normality from
+    one theorem about homomorphisms.'
+steps:
+- id: s1
+  title: The formula
+  output: K is the intersection of the stabilisers G_x, read as G when X is empty.
+- id: s2
+  title: Normality
+  output: K is a normal subgroup of G.
+hypotheses:
+- hypothesis: G acts on X
+  used_in:
+  - s1
+  - s2
+  note: s1 uses only what the kernel and the stabilisers are; s2 uses the action as a homomorphism to
+    Sym(X), whose kernel is K.
+techniques:
+- atom: tech.show-normal-as-a-kernel
+  citation: K is normal because it is the kernel of the permutation representation.
+  span:
+  - s2

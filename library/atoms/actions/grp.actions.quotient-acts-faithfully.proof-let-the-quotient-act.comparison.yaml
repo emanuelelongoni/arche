@@ -2,14 +2,14 @@ id: grp.actions.quotient-acts-faithfully.proof-let-the-quotient-act.comparison
 kind: comparison
 cluster: actions
 status: draft
-body: '**Comparing the two proofs.** Proof B is the proof of the first isomorphism theorem carried out
-  for this one homomorphism, so by the standard of this library the two are one idea in two forms. They
-  differ in what they show. Proof A is two lines once the isomorphism theorem is known. Proof B shows
-  where each hypothesis enters: well-definedness uses only that the elements of $K$ fix every point, normality
-  of $K$ is needed only to make $G/K$ a group, and faithfulness is the statement that $K$ was all of the
-  failure. Proof B also produces the action of $G/K$ by a formula, which is the form in which later lessons
-  use it, for instance when $G$ acts on the cosets of a subgroup ([[grp.actions.n-factorial]]). The divisibility
-  by $n!$ is Lagrange''s theorem in both.'
+body: |-
+  *One idea in two forms*
+
+  [[grp.actions.quotient-acts-faithfully.proof-let-the-quotient-act]] is the proof of the first isomorphism theorem carried out for this one homomorphism, so by the standard of this library the two are one idea in two forms.
+
+  *What each shows*
+
+  They differ in what they show. [[grp.actions.quotient-acts-faithfully.proof-first-isomorphism]] is two lines once the isomorphism theorem is known. The proof by letting the quotient act shows where each hypothesis enters: well-definedness uses only that the elements of $K$ fix every point, normality of $K$ is needed only to make $G/K$ a group, and faithfulness is the statement that $K$ was all of the failure. It also produces the action of $G/K$ by a formula, which is the form in which it is used elsewhere, for instance when $G$ acts on the cosets of a subgroup ([[grp.actions.n-factorial]]). The divisibility by $n!$ is Lagrange's theorem in both.
 source:
   path: lessons/groups/actions/01-actions.md
   first: 231
@@ -19,3 +19,28 @@ source_proof_group:
 - grp.actions.quotient-acts-faithfully.proof-let-the-quotient-act
 references:
 - grp.actions.n-factorial
+- grp.actions.quotient-acts-faithfully.proof-first-isomorphism
+- grp.actions.quotient-acts-faithfully.proof-let-the-quotient-act
+title: The isomorphism theorem cited or carried out
+gist: The two proofs are one idea; the longer one repeats the proof of the isomorphism theorem for a single
+  homomorphism and so shows where each property of the kernel is spent.
+compares:
+- grp.actions.quotient-acts-faithfully.proof-first-isomorphism
+- grp.actions.quotient-acts-faithfully.proof-let-the-quotient-act
+parts:
+- id: one-idea
+  title: One idea in two forms
+- id: what-each-shows
+  title: What each shows
+  reason: The proof by hand separates three properties of the kernel that the citation of the theorem
+    uses at once.
+requires:
+- atom: grp.actions.quotient-acts-faithfully
+  capability: state
+  reason: Both proofs compared are proofs of this statement.
+- atom: grp.homs.first-isomorphism
+  capability: state
+  reason: One proof cites this theorem and the other repeats its proof for one homomorphism.
+- atom: grp.actions.n-factorial
+  capability: read
+  reason: It is named as a place where the action of the quotient is used through its formula.

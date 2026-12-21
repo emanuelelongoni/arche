@@ -3,14 +3,35 @@ kind: witness
 cluster: actions
 status: draft
 body: |-
-  $G = S_3$ and $H = \langle (1\,2) \rangle$. By Case 1 of [[grp.actions.pair-cosets-of-s3-and-d4]], which labels the coset $aH$ by the point $a(3)$, the action on the three cosets is the action on $\lbrace 1, 2, 3 \rbrace$, which is faithful: the kernel is $\lbrace e \rbrace \ne H$. Here $[G:H] = 3$, while the kernel has index $6$.
+  *The witness*
 
-  *Where the argument fails.* An element $h \in H$ fixes the coset $H$, but it fixes $aH$ only when $a^{-1}ha \in H$. The kernel is the intersection of all the stabilisers $aHa^{-1}$ ([[grp.actions.coset-action]], part 5), which equals $H$ exactly when $H$ is normal, since $H$ is then its own core, and otherwise the core is a smaller normal subgroup.
+  $G = S_3$ and $H = \langle (1\,2) \rangle$. By the example of $S_3$ in [[grp.actions.pair-cosets-of-s3-and-d4]], which labels the coset $aH$ by the point $a(3)$, the action on the three cosets is the action on $\lbrace 1, 2, 3 \rbrace$, which is faithful: the kernel is $\lbrace e \rbrace \ne H$. Here $[G:H] = 3$, while the kernel has index $6$.
+
+  *Where the argument fails*
+
+  An element $h \in H$ fixes the coset $H$, but it fixes $aH$ only when $a^{-1}ha \in H$. The kernel is the intersection of all the stabilisers $aHa^{-1}$ ([[grp.actions.kernel-of-left-coset-action]]), which equals $H$ exactly when $H$ is normal, since $H$ is then its own core, and otherwise the core is a smaller normal subgroup.
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 511
   last: 519
 refutes: grp.actions.false-kernel-of-coset-action-is-h
 references:
-- grp.actions.coset-action
+- grp.actions.kernel-of-left-coset-action
 - grp.actions.pair-cosets-of-s3-and-d4
+title: A transposition subgroup of $S_3$
+gist: The three cosets of a subgroup of order two in $S_3$ are permuted faithfully, so the kernel is trivial
+  and is not the subgroup.
+parts:
+- id: object
+  title: The witness
+  reason: It is the smallest group with a subgroup that is not normal.
+- id: failure
+  title: Where the argument fails
+  reason: Fixing the coset H and fixing the coset aH are conditions on different conjugates of the element.
+requires:
+- atom: grp.actions.pair-cosets-of-s3-and-d4
+  capability: read
+  reason: Its example with S_3 identifies the action on the three cosets with the action on three points.
+- atom: grp.actions.kernel-of-left-coset-action
+  capability: apply
+  reason: The kernel is computed as the core of H, the intersection of the three conjugates.

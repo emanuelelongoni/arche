@@ -3,15 +3,19 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof B of normality: conjugate and look at one point.**
+  *The idea*
 
-  *Idea.* The element $g k g^{-1}$ first moves $x$ to $g^{-1} \cdot x$, then lets $k$ act there, then moves back. Since $k$ fixes every point, it fixes $g^{-1} \cdot x$ in particular, and the round trip ends at $x$.
+  The element $g k g^{-1}$ first moves $x$ to $g^{-1} \cdot x$, then lets $k$ act there, then moves back. Since $k$ fixes every point, it fixes $g^{-1} \cdot x$ in particular, and the round trip ends at $x$.
 
-  An element lies in $K$ exactly when it fixes every point $x$, which says it lies in every $G_x$. This gives the intersection formula, including the empty intersection when $X=\varnothing$.
+  *The argument*
 
-  *$K$ is a subgroup.* By (A1), $e \in K$. If $g, h \in K$ then for every $x$, $(gh) \cdot x = g \cdot (h \cdot x) = g \cdot x = x$ by (A2), so $gh \in K$. If $g \in K$ then for every $x$, $g^{-1} \cdot x = g^{-1} \cdot (g \cdot x) = (g^{-1} g) \cdot x = e \cdot x = x$, where the first step replaces $x$ by $g \cdot x$, which equals $x$; so $g^{-1} \in K$.
+  Let $G$ act on $X$ with kernel $K$. The two laws of an action are used under the names they have in [[grp.actions.action]]: (A1) is $e \cdot x = x$, and (A2) is $(gh) \cdot x = g \cdot (h \cdot x)$.
 
-  *$K$ contains its conjugates.* Let $k \in K$, $g \in G$ and $x \in X$. Put $y = g^{-1} \cdot x$. By (A2) twice, then because $k$ fixes the point $y$, then by (A2) and (A1):
+  *Step 1.* $K = \bigcap_{x \in X} G_x$. An element lies in $K$ exactly when it fixes every point $x$, which says it lies in every $G_x$. This gives the intersection formula, including the empty intersection when $X=\varnothing$.
+
+  *Step 2.* $K$ is a subgroup of $G$. By (A1), $e \in K$. If $g, h \in K$ then for every $x$, $(gh) \cdot x = g \cdot (h \cdot x) = g \cdot x = x$ by (A2), so $gh \in K$. If $g \in K$ then for every $x$, $g^{-1} \cdot x = g^{-1} \cdot (g \cdot x) = (g^{-1} g) \cdot x = e \cdot x = x$, where the first step replaces $x$ by $g \cdot x$, which equals $x$; so $g^{-1} \in K$. So $K$ is a subgroup ([[grp.foundations.subgroup-tests]]).
+
+  *Step 3.* $g K g^{-1} \subseteq K$ for every $g \in G$, so $K$ is normal. Let $k \in K$, $g \in G$ and $x \in X$. Put $y = g^{-1} \cdot x$. By (A2) twice, then because $k$ fixes the point $y$, then by (A2) and (A1):
 
   $$(g k g^{-1}) \cdot x = g \cdot (k \cdot (g^{-1} \cdot x)) = g \cdot (k \cdot y) = g \cdot y = g \cdot (g^{-1} \cdot x) = (g g^{-1}) \cdot x = x .$$
 
@@ -30,6 +34,7 @@ scope_review: reconciled
 references:
 - grp.actions.action
 - grp.cosets.normal-subgroup
+- grp.foundations.subgroup-tests
 annotations:
   uses_note:
   - '[[grp.actions.action]], [[grp.cosets.normal-subgroup]].'
@@ -52,3 +57,32 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Use closure under conjugation by arbitrary elements to conclude normality.
+title: Conjugate and look at one point
+gist: A conjugate of an element that fixes every point is tested at one point and returns it, so the kernel
+  is normal without any homomorphism.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Everything is checked from the two laws of an action, so the subgroup property has to be proved
+    before normality can be.
+steps:
+- id: s1
+  title: The formula
+  output: K is the intersection of the stabilisers G_x, read as G when X is empty.
+- id: s2
+  title: A subgroup
+  output: K contains e and is closed under products and inverses, so it is a subgroup of G.
+- id: s3
+  title: Closed under conjugation
+  output: gKg⁻¹ ⊆ K for every g in G, so K is normal in G.
+  after:
+  - s2
+hypotheses:
+- hypothesis: G acts on X
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: s2 and s3 use the two laws (A1) and (A2) directly; the action is never read as a homomorphism.

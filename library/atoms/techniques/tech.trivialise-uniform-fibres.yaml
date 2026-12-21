@@ -1,0 +1,80 @@
+id: tech.trivialise-uniform-fibres
+kind: technique
+cluster: techniques
+status: draft
+title: Coordinates for uniform fibres
+gist: A common coordinate set for the fibres turns the domain into a product with the image.
+requires:
+- atom: grp.order.uniform-fibres
+  capability: apply
+  reason: Its first assertion assembles the individual bijections.
+- atom: grp.order.kernel-of-a-map
+  capability: read
+  reason: We need the partition by equal values.
+relations:
+- relation: uses
+  target: grp.order.uniform-fibres
+  reason: The product description is the bijection in the first assertion.
+- relation: contrasts-with
+  target: tech.count-by-fibres
+  reason: A sum of finite sizes can be formed without giving coordinates.
+- relation: catalogue-instance
+  target: grp.cosets.index-multiplicative.proof-refine-the-partition
+  reason: A transversal translates the fine cosets in each coarse coset back into the intermediate subgroup.
+- relation: catalogue-instance
+  target: grp.actions.sections-of-a-family-of-torsors.proof-measure-against-one-section
+  reason: Measuring from a section supplies the second coordinate.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+grain: strategy
+details:
+  cue: Given $f:X\to Y$, can one describe a point by its value under $f$ and one further coordinate, drawn
+    from the same set $D$ for every value?
+  instances:
+  - grp.cosets.index-multiplicative.proof-refine-the-partition
+  - grp.actions.sections-of-a-family-of-torsors.proof-measure-against-one-section
+  near: []
+parts:
+- id: cue
+  title: When to use it
+  reason: The question singles out the data missing from the value of the map.
+- id: method
+  title: The method
+  reason: The missing coordinate comes from a bijection on each fibre.
+- id: use
+  title: In use
+  reason: The two constructions show how a choice of origins supplies the bijections.
+body: |-
+  *When to use it*
+
+  Given $f:X\to Y$, can one describe a point by its value under $f$ and one further coordinate, drawn from the same set $D$ for every value?
+
+  *The method*
+
+  The value $y=f(x)$ locates the fibre containing $x$. To locate $x$ within it, suppose we are given a bijection $\beta_y:f^{-1}(\{y\})\to D$ for each $y\in f(X)$. Use [[grp.order.uniform-fibres]] to write
+  $$X\longrightarrow f(X)\times D,\qquad x\longmapsto(f(x),\beta_{f(x)}(x)).$$
+  To read the coordinates $(y,d)$, take $\beta_y^{-1}(d)$. This point already lies over $y$, so reading and writing undo each other.
+
+  No set need be finite. A family of bijections supplies all the data at once. If we know only that a bijection exists for each fibre, choosing them simultaneously may require choice.
+
+  *In use*
+
+  In [[grp.cosets.index-multiplicative.proof-refine-the-partition]], a fine coset $B$ of $K$ lies in one coarse coset $C$ of $H$. A representative $s(C)$ makes $s(C)^{-1}B$ a point of $H/K$. The proof reconstructs $B$ by translating back.
+
+  In [[grp.actions.sections-of-a-family-of-torsors.proof-measure-against-one-section]], a section chooses an origin in each fibre. The unique group element carrying that origin to the given point is the second coordinate.
+steps:
+- id: locate
+  output: The value of the map identifies a unique fibre.
+- id: record
+  output: The fibre bijection assigns the second coordinate.
+  after:
+  - locate
+- id: recover
+  output: The inverse fibre map recovers the original point.
+  after:
+  - record
+references:
+- grp.actions.sections-of-a-family-of-torsors.proof-measure-against-one-section
+- grp.cosets.index-multiplicative.proof-refine-the-partition
+- grp.order.uniform-fibres

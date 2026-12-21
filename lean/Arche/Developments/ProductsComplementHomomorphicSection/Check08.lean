@@ -9,9 +9,10 @@ abbrev Complement (H : Fin 4 → Prop) :=
 
 theorem certificate :
     (¬ ∃ s : Fin 2 → Fin 4, (s 1 = 1 ∨ s 1 = 3) ∧ ∀ x y, s (x+y) = s x + s y) ∧
+    (∀ x : Fin 4, x = 0 ∨ x = 1 ∨ x = 1+1 ∨ x = 1+1+1) ∧
     (¬ Complement (fun _ => True)) ∧
     (∀ H, Complement H → False) := by
-  refine ⟨?_, fun h => h.2.2.1 trivial, ?_⟩
+  refine ⟨?_, by decide, fun h => h.2.2.1 trivial, ?_⟩
   · rintro ⟨s,hs,h⟩
     have a : s 0 = s 1 + s 1 := h 1 1
     have b : s 0 = s 0 + s 0 := h 0 0

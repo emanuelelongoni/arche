@@ -3,7 +3,7 @@ kind: witness
 cluster: techniques
 status: draft
 title: The centre of the product of a group of order 2 with the square's symmetries
-gist: A group of order 16 whose centre has no complement although the group is a semidirect product of a second four-group by a third, with the place where the isomorphism moves the centre.
+gist: A group of order 16 whose centre has no complement although the group is a semidirect product of a second four-group by a third, and the isomorphism puts a subgroup that is not central in the place of the centre.
 body: |-
   *The object*
 
@@ -15,11 +15,11 @@ body: |-
 
   *The group is a semidirect product all the same*
 
-  Let $M = \lbrace 0 \rbrace \times \langle r^2, s \rangle$, normal because $\langle r^2, s \rangle$ has index $2$ in $D_4$, and a Klein four-group. Let $K = \lbrace (0, e), (1, e), (0, rs), (1, rs) \rbrace$, a Klein four-group since $(0, rs)$ has order $2$ and $(1, e)$ is central. $M \cap K$ is trivial because $rs \notin \langle r^2, s \rangle$, and $|M| \cdot |K| = 16 = |G|$, so $G = M \rtimes K$ ([[grp.products.semidirect-finite-criterion]]). As $M \cong N$ and $K \cong V_4 \cong G/N$, transporting the action gives $G \cong N \rtimes (G/N)$, with a non-trivial action: $(0, rs)$ conjugates $(0, s)$ to $(0, r^2 s)$. The isomorphism carries $N$, which is central, onto $M$, which is not.
+  Let $M = \lbrace 0 \rbrace \times \langle r^2, s \rangle$, normal because $\langle r^2, s \rangle$ has index $2$ in $D_4$, and a Klein four-group. Let $K = \lbrace (0, e), (1, e), (0, rs), (1, rs) \rbrace$, a Klein four-group since $(0, rs)$ has order $2$ and $(1, e)$ is central. $M \cap K$ is trivial because $rs \notin \langle r^2, s \rangle$, and $|M| \cdot |K| = 16 = |G|$, so $G = M \rtimes K$ ([[grp.products.semidirect-finite-criterion]]). As $M \cong N$ and $K \cong V_4 \cong G/N$, transporting the action gives $G \cong N \rtimes (G/N)$, with a non-trivial action: $(0, rs)$ conjugates $(0, s)$ to $(0, r^2 s)$. This isomorphism carries the normal factor of $N \rtimes (G/N)$ onto $M$, which is not central, and so not onto the given $N$, which is the centre of $G$.
 
   *No smaller witness*
 
-  A witness is not abelian: in an abelian group a semidirect product $N \rtimes Q$ has trivial action, so $G \cong N \times G/N$, and for finite abelian groups that forces a complement ([[x.grp.extensions.split-extensions.13]]). A computer check kept with the source lesson runs through all $28$ groups of order at most $15$, abelian or not, and finds none; that list of $28$ groups is taken from [[grp.classification.order-up-to-15]] and not checked.
+  A finite witness is not abelian: in an abelian group a semidirect product $N \rtimes Q$ has trivial action, so $G \cong N \times G/N$, and for finite abelian groups that forces a complement ([[x.grp.extensions.split-extensions.13]]). A computer check kept with the source lesson runs through all $28$ groups of order at most $15$, abelian or not, and finds none; that list of $28$ groups is taken from [[grp.classification.order-up-to-15]] and not checked.
 
   *The step that breaks*
 
@@ -48,7 +48,7 @@ parts:
   title: No smaller witness
 - id: failure
   title: The step that breaks
-  reason: The isomorphism found in the third part moves the centre to a subgroup that is not central, which is the one thing the claim forgot to ask.
+  reason: The isomorphism found in the third part carries the normal factor to a subgroup that is not central, so not to the given $N$; where that factor goes is the one thing the claim forgot to ask.
 requires:
 - atom: grp.products.complement
   capability: apply

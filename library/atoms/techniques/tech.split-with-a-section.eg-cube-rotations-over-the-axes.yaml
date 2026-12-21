@@ -3,11 +3,11 @@ kind: example
 cluster: techniques
 status: draft
 title: The rotations of a cube over the permutations of its axes
-gist: A splitting in which the obvious lifts of the quotient are not in the group and each has to be corrected by a sign before the relations can be checked.
+gist: A splitting in which the obvious lifts of the odd permutations are not in the group and have to be corrected by a sign before the relations can be checked.
 body: |-
   *The group and the map*
 
-  Let the cube have vertices $(\pm 1, \pm 1, \pm 1)$. Its rotation group $G$ consists of the $3 \times 3$ *signed permutation matrices* of determinant $1$: for $\sigma \in S_3$ let $P_\sigma$ be the matrix with $P_\sigma e_j = e_{\sigma(j)}$, where $e_1, e_2, e_3$ are the standard basis vectors, so that $P_\sigma P_\tau = P_{\sigma\tau}$ and $\det P_\sigma = \mathrm{sgn}(\sigma)$; then $G$ is the set of products $D P_\sigma$ with $D$ diagonal with entries $\pm 1$ and $\det D = \mathrm{sgn}(\sigma)$. There are $3! \cdot 4 = 24$ of them. Each rotation permutes the three coordinate axes, and $\pi(D P_\sigma) = \sigma$ is a surjective homomorphism $G \to S_3$. Its kernel $K$ is the four diagonal matrices of determinant $1$: the identity and the half turns about the three axes, a Klein four-group.
+  Let the cube have vertices $(\pm 1, \pm 1, \pm 1)$. Its rotation group $G$ consists of the $3 \times 3$ *signed permutation matrices* of determinant $1$: for $\sigma \in S_3$ let $P_\sigma$ be the matrix with $P_\sigma e_j = e_{\sigma(j)}$, where $e_1, e_2, e_3$ are the standard basis vectors, so that $P_\sigma P_\tau = P_{\sigma\tau}$ and $\det P_\sigma = \mathrm{sgn}(\sigma)$ ([[grp.permutations.eg-sign-permutation-matrices]]); then $G$ is the set of products $D P_\sigma$ with $D$ diagonal with entries $\pm 1$ and $\det D = \mathrm{sgn}(\sigma)$. There are $3! \cdot 4 = 24$ of them. Each rotation permutes the three coordinate axes, and $\pi(D P_\sigma) = \sigma$ is a surjective homomorphism $G \to S_3$. Its kernel $K$ is the four diagonal matrices of determinant $1$: the identity and the half turns about the three axes, a Klein four-group.
 
   *The first lifts fail*
 
@@ -25,6 +25,7 @@ source:
   first: 136
   last: 146
 references:
+- grp.permutations.eg-sign-permutation-matrices
 - grp.zoo.s4-cube
 - grp.free.dihedral-presentation
 - grp.linear.false-cube-rotations-faithful-on-face-pairs
@@ -50,11 +51,14 @@ requires:
   reason: The example carries out that method for a quotient with two generators, where three relators have to hold among the lifts.
 - atom: grp.permutations.sign
   capability: apply
-  reason: The correction of each lift is multiplication by the sign of the permutation, and the determinant of a permutation matrix is that sign.
+  reason: The correction of each lift is multiplication by the sign of the permutation, and the corrected lifts multiply correctly because the sign is a homomorphism.
+- atom: grp.permutations.eg-sign-permutation-matrices
+  capability: read
+  reason: It shows that $\det P_\sigma = \mathrm{sgn}(\sigma)$, which decides which of the matrices $P_\sigma$ are rotations and why the sign corrects the others.
 relations:
 - relation: illuminates
   target: tech.split-with-a-section
-  reason: Here the lifts have to be found, since the ones that first suggest themselves lie outside the group, and the three relators of a presentation of the quotient are checked on the corrected lifts.
+  reason: Here the lifts have to be found, since not all of those that first suggest themselves lie in the group, and the three relators of a presentation of the quotient are checked on the corrected lifts.
 - relation: same-idea-as
   target: grp.products.eg-s4-over-klein
   reason: That example obtains the same decomposition of S_4 as the normal four-group with the stabiliser of a point as complement, starting from the stabiliser and checking intersection and orders; this one produces the stabiliser as the image of a section.

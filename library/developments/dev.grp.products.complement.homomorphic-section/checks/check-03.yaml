@@ -22,7 +22,7 @@ explanation: |-
 lean:
   path: lean/Arche/Developments/ProductsComplementHomomorphicSection/Check03.lean
   declaration: Arche.Developments.ProductsComplementHomomorphicSection.Check03.certificate
-  scope: "For each of the five cosets in ℤ/6ℤ, membership in the specified complement and coset holds exactly for the keyed residue. This excludes every other value. Uses the inverse description of the section."
+  scope: "With ℤ/6ℤ as residues and each quotient as the residues modulo 3 or 2: a map from the quotient is a homomorphic section whose image is the stated complement exactly when it takes the keyed values. This covers all five rows and excludes every other value."
   status: certified
-  axioms: [propext]
-  written_by: GPT-6.3 Astra
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: GPT-6.3 Astra, strengthened by Opus 5.6

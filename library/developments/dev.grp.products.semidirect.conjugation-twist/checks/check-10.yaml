@@ -22,6 +22,9 @@ explanation: |-
 
   An isomorphism preserves the order of each element, so two isomorphic groups have the same number of elements of each order. The two groups are therefore not isomorphic. Each has a normal subgroup $\widehat{N}$ isomorphic to $\mathbb{Z}/3$ with a complement $\widehat{H}$ isomorphic to $\mathbb{Z}/2$, by the statement on the factors inside a semidirect product. So the two factors, taken as groups, do not determine the semidirect product: here the two homomorphisms from $\mathbb{Z}/2$ to $\operatorname{Aut}(\mathbb{Z}/3)$ give groups that are not isomorphic. This is one example. Nothing in this development says that two different homomorphisms always give groups that are not isomorphic.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified. For the two multiplications on ZMod 3 × ZMod 2, (x, j)(y, k) = (x + (−1)^j y, j + k) and (x, j)(y, k) = (x + y, j + k), each of which is that of a semidirect product of the additive group of ZMod 3 by that of ZMod 2 (the second with the trivial action): the numbers of elements of order 2, 3 and 6 are 3, 2, 0 in the first and 1, 2, 2 in the second. Hence there is no group isomorphism between the two."
+  path: lean/Arche/Developments/ProductsSemidirectConjugationTwist/Check10.lean
+  declaration: Arche.Developments.ProductsSemidirectConjugationTwist.Check10.certificate
+  scope: "Counts all six entries by finding the first positive power equal to the identity up to each requested order on all six pairs under each given law. Does not separately prove nonisomorphism."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -1,0 +1,69 @@
+id: ring.maximal.partition.proof
+kind: proof
+cluster: maximal-ideals
+status: draft
+title: Find a collision among the multiples
+gist: A nonunit misses one among its products, so two inputs give the same product and their difference is
+  annihilated.
+body: |-
+  *The idea*
+
+  For a fixed $a$, the list $a\cdot 0,\ldots,a\cdot(n-1)$ has exactly as many entries as there are residues. If $1$ never occurs, there must be a repeated entry. Subtraction converts a repetition into a nonzero factor annihilated by $a$.
+
+  *The argument*
+
+  *Step 1.* The classes coprime to $n$ are exactly the units, and no unit annihilates a nonzero element. The gcd test is [[grp.foundations.units-mod-n-form-a-group]]. For a unit $a$, multiplying $ab=0$ by $a^{-1}$ gives $b=0$. Since $1\ne0$, zero itself cannot be a unit.
+
+  *Step 2.* Every nonunit $a$ annihilates a nonzero class. If multiplication by $a$ were injective, its $n$ outputs would fill the $n$ classes, so some $b$ would satisfy $ab=1$. Commutativity would make $a$ a unit. Thus there are $s\ne t$ with $as=at$, and
+  $$s-t\ne0,\qquad a(s-t)=as-at=0.$$
+  This supplies the required nonzero class.
+
+  *Step 3.* The units, zero and nonzero zero divisors form a disjoint partition. The collision test accounts for every nonunit, but [[ring.divisors.roman]] excludes zero from the zero divisors. Keeping zero separately therefore exhausts the ring without counting any element twice. $\blacksquare$
+source:
+  path: library/evidence/maximal-ideals.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Identify the units by their integer representatives.
+- atom: ring.divisors.roman
+  capability: apply
+  reason: Separate the zero class from the other nonunits.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: unit
+  title: Separate the units
+  output: The classes coprime to $n$ are exactly the units, and no unit annihilates a nonzero element.
+- id: collision
+  title: Count the products
+  output: Every nonunit $a$ annihilates a nonzero class.
+- id: split
+  title: Single out zero
+  output: The units, zero and nonzero zero divisors form a disjoint partition.
+  after:
+  - unit
+  - collision
+hypotheses:
+- hypothesis: The modulus is an integer greater than one.
+  used_in:
+  - unit
+  - collision
+- hypothesis: The zero divisor convention excludes zero.
+  used_in:
+  - split
+lean:
+  path: lean/Arche/Lessons/Rings/MaximalIdeals.lean
+  declaration: Arche.Rings.MaximalIdeals.partition
+  scope: Finite.surjective_of_injective tests multiplication on the finite residue ring. The first conjunct
+    gives the full gcd test using ZMod.isUnit_iff_coprime.
+proves: ring.maximal.partition
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  span:
+  - collision
+  citation: Injectivity on n classes would give a product equal to one.

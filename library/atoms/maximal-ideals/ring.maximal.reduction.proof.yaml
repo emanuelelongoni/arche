@@ -1,0 +1,86 @@
+id: ring.maximal.reduction.proof
+kind: proof
+cluster: maximal-ideals
+status: draft
+title: Reduce representatives again
+gist: Reduction from modulus n to modulus p is onto and has kernel the multiples of the class of p.
+body: |-
+  *The idea*
+
+  An integer representative is determined only up to adding a multiple of $n$. If $p$ divides $n$, every such change disappears modulo $p$. This suggests a map to a field whose zero fibre we can read off before constructing any quotient classes.
+
+  *The argument*
+
+  *Step 1.* The rule $\rho([k]_n)=[k]_p$ is a surjective ring map. If $k-\ell=nt$, then $p\mid n$ gives $p\mid(k-\ell)$, so the target class is independent of the representative. Addition and multiplication use the same integer operations on both sides, and $[1]_n$ maps to $[1]_p$. Every target class $[k]_p$ has the displayed preimage.
+
+  *Step 2.* The kernel of $\rho$ is $([p]_n)$. A class goes to zero exactly when its representative is a multiple of $p$. Indeed,
+  $$[k]_p=0\iff p\mid k\quad\Longrightarrow\quad [k]_n=[p]_n[t]_n\quad(k=pt).$$
+  Conversely every multiple of $[p]_n$ maps to zero. This proves equality with the principal ideal.
+
+  *Step 3.* The quotient is isomorphic to $\mathbb Z/p$, so $([p]_n)$ is maximal. Two inputs have the same image precisely when their difference is in the kernel. Thus the induced map on cosets is bijective, and it preserves the ring operations inherited from the inputs. Modulo a prime every nonzero representative class has gcd one with the modulus, hence an inverse by [[grp.foundations.units-mod-n-form-a-group]]. Also $[1]_p\ne[0]_p$. The quotient is therefore a field, and [[ring.maximal.field]] gives maximality. $\blacksquare$
+source:
+  path: library/evidence/maximal-ideals.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.quotient
+  capability: apply
+  reason: Identify equality of cosets with vanishing of the image of the difference.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Read the kernel as the ideal of multiples of the prime class.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Invert each nonzero class modulo the prime.
+- atom: ring.maximal.field
+  capability: apply
+  reason: Convert the prime field quotient to maximality.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: map
+  title: Reduce a representative
+  output: The rule $\rho([k]_n)=[k]_p$ is a surjective ring map.
+- id: kernel
+  title: Identify the zero fibre
+  output: The kernel of $\rho$ is $([p]_n)$.
+  after:
+  - map
+- id: quotient
+  title: Recognise the field
+  output: The quotient is isomorphic to $\mathbb Z/p$, so $([p]_n)$ is maximal.
+  after:
+  - kernel
+hypotheses:
+- hypothesis: The integer n exceeds one.
+  used_in: []
+  note: This also follows from the positive modulus having a prime divisor.
+- hypothesis: p divides n.
+  used_in:
+  - map
+- hypothesis: p is prime.
+  used_in:
+  - quotient
+lean:
+  path: lean/Arche/Lessons/Rings/MaximalIdeals.lean
+  declaration: Arche.Rings.MaximalIdeals.primeQuotient
+  scope: ZMod.castHom_surjective supplies surjectivity. After computing the kernel, RingHom.quotientKerEquivOfSurjective
+    and the prime field instance give the field for fieldCriterion.
+proves: ring.maximal.reduction
+techniques:
+- atom: tech.check-well-definedness
+  span:
+  - map
+  citation: Changing the representative by a multiple of n leaves its class modulo p unchanged.
+- atom: tech.identify-a-quotient-by-a-surjection
+  span:
+  - map
+  - quotient
+  citation: Build reduction on residues, compute its kernel and pass to cosets.
+- atom: tech.double-inclusion
+  span:
+  - kernel
+  citation: Check both containment directions for the kernel and the multiples.

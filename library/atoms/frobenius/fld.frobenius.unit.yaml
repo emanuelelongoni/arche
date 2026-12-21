@@ -2,8 +2,10 @@ id: fld.frobenius.unit
 kind: statement
 cluster: frobenius
 status: draft
-body: A residue of a natural number a is a unit modulo a positive integer n when a and n are
-  coprime.
+body: |-
+  A residue of a natural number a is a unit modulo a positive integer n when a and n are coprime.
+
+  For example, $3$ is coprime to $8$, and $3\cdot3=9\equiv1\pmod 8$.
 source:
   path: library/evidence/frobenius.md
   original: true
@@ -11,7 +13,6 @@ references: []
 requires:
 - atom: ring.residues.quotient
   capability: read
-  reason: Interpret products and inverses in the quotient ring.
-annotations:
-  quoted:
-  - The coprime criterion is used only in the sufficient direction, implemented by ZMod.unitOfCoprime.
+  reason: Interpret a multiplicative inverse of a natural number reduced modulo n.
+title: Coprimality gives a unit
+gist: A natural number coprime to a positive modulus represents an invertible class.

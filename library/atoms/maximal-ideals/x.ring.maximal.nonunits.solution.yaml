@@ -1,0 +1,47 @@
+id: x.ring.maximal.nonunits.solution
+kind: solution
+cluster: maximal-ideals
+status: draft
+title: Partition by invertibility
+gist: The union of the maximal ideals is precisely the complement of the units.
+body: |-
+  *The answer*
+
+  The required disjoint union holds, including in the zero ring. An element outside the units generates a proper ideal, whereas no unit belongs to a proper ideal.
+
+  *The argument*
+
+  *Step 1.* For $a\in R$, membership in the union is equivalent to $a\notin R^\times$. Indeed [[ring.maximal.nonunits]] extends $(a)$ when $a$ is a nonunit and rules out units by multiplying by the inverse. Therefore
+  $$a\in\bigcup_{M\text{ maximal}}M\quad\Longleftrightarrow\quad
+  \exists M\text{ maximal with }a\in M\quad\Longleftrightarrow\quad a\notin R^\times.$$
+  The two sets cover $R$ because every element is either a unit or a nonunit, and their intersection is empty by the reverse implication. In the zero ring the sole element is its own inverse, and there are no maximal ideals to contribute to the union. $\blacksquare$
+source:
+  path: library/evidence/maximal-ideals.md
+  original: true
+references: []
+requires:
+- atom: ring.maximal.nonunits
+  capability: apply
+  reason: Use both implications to prove coverage and disjointness.
+- atom: ring.maximal.existence
+  capability: apply
+  reason: Interpret the empty union in the zero ring.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: membership
+  title: Compare element by element
+  output: For $a\in R$, membership in the union is equivalent to $a\notin R^\times$.
+hypotheses:
+- hypothesis: R is a commutative ring with identity.
+  used_in:
+  - membership
+lean:
+  path: lean/Arche/Lessons/Rings/MaximalIdeals.lean
+  declaration: Arche.Rings.MaximalIdeals.nonunits
+  scope: The equivalence is the pointwise form of coverage and disjointness. existence determines the empty
+    index case.
+solves: x.ring.maximal.nonunits

@@ -1,0 +1,48 @@
+id: ring.maximal.false-separator.witness
+kind: witness
+cluster: maximal-ideals
+status: draft
+title: Forbid all nonzero integers
+gist: The zero ideal is a maximal separator of zero from the nonzero integers but lies strictly inside the
+  even integers.
+body: |-
+  *The idea*
+
+  The more elements we forbid, the fewer enlargements we can see. Forbidding everything outside the starting ideal leaves only one candidate, even if the ring has larger proper ideals.
+
+  *The argument*
+
+  *Step 1.* In $\mathbb Z$ take $I=\{0\}$ and $X=\mathbb Z\setminus\{0\}$. Then $I$ is a maximal separator. The ideal $I$ is proper, and $X$ contains $1$ but misses $I$. Any separator must omit all nonzero integers, so it equals $I$.
+
+  *Step 2.* The same ideal is not maximal in $\mathbb Z$. Indeed,
+  $$\{0\}\subsetneq 2\mathbb Z\subsetneq\mathbb Z.$$
+  The first inclusion is strict because of $2$, the second because of $1$. This proper enlargement fails the separation test precisely because it contains nonzero elements. $\blacksquare$
+source:
+  path: library/evidence/maximal-ideals.md
+  original: true
+references: []
+requires:
+- atom: ring.maximal.separating
+  capability: apply
+  reason: Verify maximality by uniqueness of the separator.
+- atom: ring.maximal.definition
+  capability: apply
+  reason: Use the even integers as a proper enlargement.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: only
+  title: Leave only one separator
+  output: In $\mathbb Z$ take $I=\{0\}$ and $X=\mathbb Z\setminus\{0\}$. Then $I$ is a maximal separator.
+- id: larger
+  title: Allow even integers
+  output: The same ideal is not maximal in $\mathbb Z$.
+lean:
+  path: lean/Arche/Lessons/Rings/MaximalIdeals.lean
+  declaration: Arche.Rings.MaximalIdeals.relative
+  scope: The complement of zero forces any separator below the bottom ideal. The span of two contradicts ideal
+    maximality.
+refutes: ring.maximal.false-separator

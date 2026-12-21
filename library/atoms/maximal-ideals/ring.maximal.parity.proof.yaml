@@ -1,0 +1,40 @@
+id: ring.maximal.parity.proof
+kind: proof
+cluster: maximal-ideals
+status: draft
+title: Apply the polynomial ideal calculation
+gist: The parity calculation proves both properness and maximality of the example.
+body: |-
+  *The idea*
+
+  The generator $x$ removes every positive power, leaving only constant terms to distinguish this ideal from the whole ring. The computation in [[x.ring.maximal.parity.solution]] gives both tests in the definition.
+
+  *The argument*
+
+  *Step 1.* The ideal $(2,x)$ is proper and maximal. The solution shows that its elements have even constant term, excluding $1$, and that any strict enlargement contains $1$. These apply to exactly the stated ring and generators. $\blacksquare$
+source:
+  path: library/evidence/maximal-ideals.md
+  original: true
+references: []
+requires:
+- atom: x.ring.maximal.parity.solution
+  capability: apply
+  reason: Use the properness and enlargement conclusions for this worked example.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: apply
+  title: Use the exercise with these generators
+  output: The ideal $(2,x)$ is proper and maximal.
+hypotheses:
+- hypothesis: The two generators are 2 and x in the integer polynomial ring.
+  used_in:
+  - apply
+lean:
+  path: lean/Arche/Lessons/Rings/MaximalIdeals.lean
+  declaration: Arche.Rings.MaximalIdeals.parity
+  scope: The example and its exercise share the same constant-coefficient argument.
+proves: ring.maximal.parity

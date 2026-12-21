@@ -1,0 +1,40 @@
+id: ring.maximal.gain
+kind: example
+cluster: maximal-ideals
+status: draft
+title: A quotient that becomes a field
+gist: Modulo six there are zero divisors, but killing the class of two gives a field and hence a domain.
+body: |-
+  In $R=\mathbb Z/6$ the nonzero classes $[2]$ and $[3]$ have product zero. Thus $R$ is neither a domain nor a field. In the quotient by $I=([2])$, one of these factors has become zero. In fact [[ring.maximal.reduction]] identifies the quotient with $\mathbb Z/2$, a field and hence a domain by [[ring.divisors.field]].
+
+  The two tests for a commutative ring with identity and an ideal $I$ are visible in the cosets. A nonzero quotient requires $I$ proper. In that case the domain condition reads
+  $$[a][b]=[0]\ \Longrightarrow\ [a]=[0]\ \text{or}\ [b]=[0],$$
+  which means exactly $ab\in I\Rightarrow a\in I$ or $b\in I$. This is precisely the condition on a prime ideal in [[ring.spec.prime]]. Thus prime ideals give exactly the domain quotients, while maximal ideals give exactly the field quotients by [[ring.maximal.field]].
+source:
+  path: library/evidence/maximal-ideals.md
+  original: true
+references: []
+requires:
+- atom: ring.maximal.reduction
+  capability: apply
+  reason: Identify the example quotient via reduction from six to two.
+- atom: ring.divisors.field
+  capability: apply
+  reason: Exclude fields with a nonzero zero divisor and infer the quotient is a domain.
+- atom: ring.spec.prime
+  capability: apply
+  reason: Read the vanishing product test as ideal membership.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Require a nonzero quotient for the domain test.
+- atom: ring.residues.quotient
+  capability: apply
+  reason: Translate vanishing of a class to ideal membership.
+- atom: ring.maximal.field
+  capability: apply
+  reason: Compare the field and domain tests on the same quotient.
+lean:
+  path: lean/Arche/Lessons/Rings/MaximalIdeals.lean
+  declaration: Arche.Rings.MaximalIdeals.quotientExample
+  scope: The explicit product excludes both structures modulo six. fieldCriterion and Ideal.Quotient.isDomain_iff_prime
+    give the two properties of this quotient. quotientTests records both general criteria.

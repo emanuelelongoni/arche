@@ -1,0 +1,43 @@
+id: ring.maximal.prime.proof
+kind: proof
+cluster: maximal-ideals
+status: draft
+title: Include the modulus itself
+gist: Among the prime divisors only the modulus itself occurs, and its residue vanishes.
+body: |-
+  *The idea*
+
+  A generator is allowed to be zero. In fact the prime divisor of a prime modulus vanishes upon reduction, so the classification still produces an ideal.
+
+  *The argument*
+
+  *Step 1.* The list of maximal ideals consists of $\{[0]\}$ alone. The prime $p$ exceeds one, and its sole positive prime divisor is $p$. Hence [[ring.maximal.residues]] gives exactly
+  $$([p]_p)=([0]_p)=\{[0]_p\}.$$
+  This ideal really is proper because $[1]_p\ne[0]_p$. $\blacksquare$
+source:
+  path: library/evidence/maximal-ideals.md
+  original: true
+references: []
+requires:
+- atom: ring.maximal.residues
+  capability: apply
+  reason: Specialise the classification to the single prime divisor of p.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: list
+  title: Reduce the unique prime divisor
+  output: The list of maximal ideals consists of $\{[0]\}$ alone.
+hypotheses:
+- hypothesis: p is a positive prime.
+  used_in:
+  - list
+lean:
+  path: lean/Arche/Lessons/Rings/MaximalIdeals.lean
+  declaration: Arche.Rings.MaximalIdeals.primeCase
+  scope: The iff for an arbitrary ideal is simplified by the unique prime divisor and the vanishing of the
+    modulus.
+proves: ring.maximal.prime

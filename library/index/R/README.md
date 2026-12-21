@@ -29,7 +29,7 @@ passage carries the link.
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [1. Ring operations and subrings](chapter-1.md) | 157 | 51 | 21 | 31 | 54 | 18 of 37 | 9 of 21 | 17 of 19 | 43 of 157 | 20 of 157 | 34 |
 | [2. Ideals and quotients](chapter-2.md) | 133 | 13 | 0 | 32 | 88 | 1 of 38 | 9 of 22 | 3 of 6 | 17 of 133 | 2 of 133 | 42 |
-| [3. Ring maps and congruences](chapter-3.md) | 60 | 5 | 2 | 31 | 22 | 0 of 27 | 1 of 11 | 1 of 9 | 10 of 60 | 3 of 60 | 14 |
+| [3. Ring maps and congruences](chapter-3.md) | 60 | 17 | 1 | 24 | 18 | 6 of 27 | 5 of 12 | 6 of 12 | 17 of 60 | 3 of 60 | 14 |
 | [4. Domains and fractions](chapter-4.md) | 101 | 10 | 4 | 34 | 53 | 0 of 30 | 4 of 12 | 0 of 8 | 24 of 101 | 8 of 101 | 34 |
 | [5. Factorisation and Euclidean norms](chapter-5.md) | 81 | 3 | 1 | 17 | 60 | 0 of 18 | 3 of 14 | 0 of 2 | 4 of 81 | 1 of 81 | 29 |
 | [6. Polynomials](chapter-6.md) | 149 | 15 | 1 | 48 | 85 | 0 of 35 | 5 of 33 | 0 of 3 | 28 of 149 | 3 of 149 | 55 |
@@ -37,7 +37,7 @@ passage carries the link.
 | [Appendix A. Background](chapter-A.md) | 29 | 22 | 2 | 3 | 2 | 0 of 0 | 3 of 7 | 0 of 0 | 6 of 29 | 0 of 29 | 4 |
 | [Appendix B. Ordered sets](chapter-B.md) | 67 | 57 | 4 | 5 | 1 | 18 of 20 | 15 of 15 | 0 of 0 | 2 of 67 | 2 of 67 | 17 |
 | [Front and back matter](chapter-F.md) | 7 | 0 | 0 | 6 | 1 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 7 | 0 of 7 | 3 |
-| **Whole book** | 836 | 183 | 38 | 211 | 404 | 38 of 217 | 52 of 140 | 23 of 49 | 142 of 836 | 39 of 836 | 243 |
+| **Whole book** | 836 | 195 | 37 | 204 | 400 | 44 of 217 | 56 of 141 | 28 of 52 | 149 of 836 | 39 of 836 | 243 |
 <!-- /table -->
 
 ## Conventions

@@ -1,0 +1,67 @@
+id: x.ring.quotient.order.solution
+kind: solution
+cluster: quotient-rings
+status: draft
+title: Read inclusion from representatives
+gist: For both subrings and ideals, inclusion of the images is equivalent to inclusion before projection.
+body: |-
+  *Answer*
+
+  For both families, $A\subseteq B$ if and only if $A/I\subseteq B/I$. A restriction of the additive order isomorphism [[grp.order.correspondence-lattice-isomorphism]] to either bijection already gives this. Directly, the only possible loss would come from replacing a representative of a class by a different one. Both differ by an element already in $B$.
+
+  *The argument*
+
+  *Step 1.* $A\subseteq B$ implies $A/I\subseteq B/I$. Take $A,B$ both subrings or both ideals containing $I$. If $x+I\in A/I$ with $x\in A$, then $x\in B$ and the same representative puts $x+I$ in $B/I$.
+
+  *Step 2.* $A/I\subseteq B/I$ implies $A\subseteq B$. For $x\in A$, the image inclusion supplies $y\in B$ with $x+I=y+I$. By [[ring.quotient.membership]],
+  $$x-y\in I\subseteq B,\qquad x=(x-y)+y\in B.$$
+  Only additive closure of $B$ is needed here, so the argument covers both families. $\blacksquare$
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 35
+  last: 35
+references: []
+requires:
+- atom: grp.order.correspondence-lattice-isomorphism
+  capability: apply
+  reason: Restrict the additive order equivalence to the two given bijections.
+- atom: ring.quotient.membership
+  capability: apply
+  reason: Recover each element from its class in the larger image.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Project the inclusion
+  output: $A\subseteq B$ implies $A/I\subseteq B/I$.
+  after: []
+- id: s2
+  title: Recover the inclusion
+  output: $A/I\subseteq B/I$ implies $A\subseteq B$.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/Correspondence.lean
+  declaration: Arche.RingCorrespondence.orderBoth
+  scope: Applies the two constructed order isomorphisms, whose order proofs use the same representative
+    in the forward direction and member in reverse.
+solves: x.ring.quotient.order
+hypotheses:
+- hypothesis: The ideal defines the additive quotient.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $B$ is an additive subgroup containing $I$.
+  used_in:
+  - s2
+- hypothesis: $A$ contains $I$ so it belongs to the domain of the correspondence.
+  used_in:
+  - s1
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: Equal cosets put the difference in the common ideal.
+  span:
+  - s2

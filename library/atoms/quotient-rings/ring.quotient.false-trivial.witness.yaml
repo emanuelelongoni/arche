@@ -1,0 +1,54 @@
+id: ring.quotient.false-trivial.witness
+kind: witness
+cluster: quotient-rings
+status: draft
+title: When both ends coincide
+gist: Quotienting by the entire ring leaves no intermediate ideal although the defining ideal is not maximal.
+body: |-
+  *The example*
+
+  Take $I=R$ in any ring with identity, for instance $R=\mathbb Z$. The proposed test allows the two endpoint ideals to be equal.
+
+  *The argument*
+
+  *Step 1.* The quotient has only the zero class. Every $r\in R$ satisfies $r-0\in R$, so $r+R=0+R$. Thus the only possible ideal of $R/R$ is simultaneously zero and the whole quotient.
+
+  *Step 2.* The defining ideal fails maximality. The ideal $R$ is not proper. This defeats the proposed implication even though the quotient has no intermediate ideal. $\blacksquare$
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 13
+  last: 13
+references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Identify every additive coset with the zero coset.
+- atom: ring.quotient.simple
+  capability: read
+  reason: Use the properness clause of maximality.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Collapse all classes
+  output: The quotient has only the zero class.
+  after: []
+- id: s2
+  title: Check properness
+  output: The defining ideal fails maximality.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/Correspondence.lean
+  declaration: Arche.RingCorrespondence.whole
+  scope: Shows the top two-sided ideal is not a coatom and its quotient is subsingleton.
+refutes: ring.quotient.false-trivial
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: Every representative differs from zero by a member of the whole ring.
+  span:
+  - s1

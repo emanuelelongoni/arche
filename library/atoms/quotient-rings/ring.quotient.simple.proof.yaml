@@ -1,0 +1,65 @@
+id: ring.quotient.simple.proof
+kind: proof
+cluster: quotient-rings
+status: draft
+title: The two endpoints of the ideal interval
+gist: A maximal ideal leaves exactly the two distinct endpoint ideals in the quotient.
+body: |-
+  *The idea*
+
+  For a two-sided ideal $I$ of a unital ring $R$, the interval from $I$ to $R$ becomes the entire ideal lattice of $R/I$. A missing intermediate ideal means simplicity only if the two ends are distinct. Their distinctness is precisely properness of $I$.
+
+  *The argument*
+
+  *Step 1.* The endpoints become the zero ideal and the whole quotient. By [[ring.quotient.ideals]], every ideal downstairs has a unique form $J/I$ with $I\subseteq J\subseteq R$. The extremes are
+  $$I/I=\{0+I\},\qquad R/I=\{r+I:r\in R\}.$$
+  They differ exactly when $I\ne R$, because the correspondence is injective.
+
+  *Step 2.* Maximality and nonzero simplicity are equivalent. Order is preserved and reflected, so
+  $$I\subsetneq J\subsetneq R\iff \{0+I\}\subsetneq J/I\subsetneq R/I.$$
+  If $I$ is maximal, the endpoints are distinct and no such $J$ exists. Thus $R/I$ is nonzero and simple. Conversely, if $R/I$ is nonzero and simple then $I$ is proper and every larger ideal is $R$, giving maximality. $\blacksquare$
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 23
+  last: 23
+references: []
+requires:
+- atom: ring.quotient.ideals
+  capability: apply
+  reason: Transport both endpoints and every strict inclusion of the two-sided ideal interval.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Locate the endpoints
+  output: The endpoints become the zero ideal and the whole quotient.
+  after: []
+- id: s2
+  title: Exclude intermediate ideals
+  output: Maximality and nonzero simplicity are equivalent.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/Correspondence.lean
+  declaration: Arche.RingCorrespondence.maximalSimple
+  scope: Uses the constructed ideals order isomorphism and Set.isSimpleOrder_Ici_iff_isCoatom, the order
+    formulation of the two-endpoint test.
+proves: ring.quotient.simple
+hypotheses:
+- hypothesis: The ring has an identity and the ideal is two-sided.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The simple quotient is required to be nonzero.
+  used_in:
+  - s2
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: Read the whole ideal interval through the quotient.
+  span:
+  - s1
+  - s2

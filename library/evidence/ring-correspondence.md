@@ -1,0 +1,38 @@
+# Correspondence for rings
+
+Original treatments of Roman, Ring Theory (2022). The R index records corrections. Run `lake env lean Arche/Lessons/Rings/Correspondence.lean` inside lean.
+
+## Source units
+
+- `ring.quotient.additive` — R.n3.correspondence-figure (PDF 76), R.n3.additive-correspondence (PDF 76–77), R.t3.7.subrings (PDF 77–78), R.t3.7.ideals (PDF 77–78)
+- `ring.quotient.chain-conditions.proof` — R.x3.20.a (PDF 87–88), R.x3.20.b (PDF 88), R.x3.20.acc (PDF 88)
+- `ring.quotient.chain-conditions` — R.x3.20.a (PDF 87–88), R.x3.20.b (PDF 88), R.x3.20.acc (PDF 88)
+- `ring.quotient.correspondence-picture` — R.n3.correspondence-figure (PDF 76)
+- `ring.quotient.false-local.witness` — R.x3.11 (PDF 85)
+- `ring.quotient.false-local` — R.x3.11 (PDF 85)
+- `ring.quotient.false-trivial.witness` — R.n3.maximal-iff-simple (PDF 78), R.x3.10 (PDF 85)
+- `ring.quotient.false-trivial` — R.n3.maximal-iff-simple (PDF 78), R.x3.10 (PDF 85)
+- `ring.quotient.field-simple.proof` — R.t3.8 (PDF 78)
+- `ring.quotient.field-simple` — R.t3.8 (PDF 78)
+- `ring.quotient.ideals.proof` — R.t3.7.ideals (PDF 77–78)
+- `ring.quotient.ideals` — R.n3.correspondence-figure (PDF 76), R.t3.7.ideals (PDF 77–78)
+- `ring.quotient.maximal-power.proof` — R.x3.11 (PDF 85)
+- `ring.quotient.maximal-power` — R.x3.11 (PDF 85)
+- `ring.quotient.membership.proof` — R.n3.membership-from-coset (PDF 77)
+- `ring.quotient.membership` — R.n3.membership-from-coset (PDF 77), R.t3.7.subrings (PDF 77–78), R.t3.7.ideals (PDF 77–78)
+- `ring.quotient.simple.proof` — R.n3.maximal-iff-simple (PDF 78), R.x3.10 (PDF 85)
+- `ring.quotient.simple` — R.n3.maximal-iff-simple (PDF 78), R.x3.10 (PDF 85)
+- `ring.quotient.subrings.proof` — R.t3.7.subrings (PDF 77–78)
+- `ring.quotient.subrings` — R.n3.correspondence-figure (PDF 76), R.t3.7.subrings (PDF 77–78)
+- `x.ring.quotient.acc.solution` — R.x3.20.acc (PDF 88)
+- `x.ring.quotient.acc` — R.x3.20.acc (PDF 88)
+- `x.ring.quotient.dcc-down.solution` — R.x3.20.a (PDF 87–88)
+- `x.ring.quotient.dcc-down` — R.x3.20.a (PDF 87–88)
+- `x.ring.quotient.dcc-up.solution` — R.x3.20.b (PDF 88)
+- `x.ring.quotient.dcc-up` — R.x3.20.b (PDF 88)
+- `x.ring.quotient.local.solution` — R.x3.11 (PDF 85)
+- `x.ring.quotient.local` — R.x3.11 (PDF 85)
+- `x.ring.quotient.order.solution` — R.x3.17 (PDF 87)
+- `x.ring.quotient.order` — R.x3.17 (PDF 87)
+- `x.ring.quotient.simple.solution` — R.x3.10 (PDF 85)
+- `x.ring.quotient.simple` — R.x3.10 (PDF 85)

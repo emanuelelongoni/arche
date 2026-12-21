@@ -1,0 +1,24 @@
+id: ring.quotient.field-simple
+kind: statement
+cluster: quotient-rings
+status: draft
+title: Maximality, simplicity and fields
+gist: For commutative rings, maximality of the ideal, nonzero simplicity of the quotient and the field
+  condition are equivalent.
+body: |-
+  Let $I$ be an ideal of a commutative ring $R$ with identity. The following three conditions are equivalent.
+  $$I\text{ maximal}\iff R/I\text{ nonzero and simple}\iff R/I\text{ a field}.$$
+  Here simplicity rules out all two-sided ideals except zero and the whole ring.
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 16
+  last: 16
+references: []
+requires:
+- atom: ring.quotient.simple
+  capability: read
+  reason: Interpret maximality and the nonzero convention for simplicity.
+- atom: ring.witt.field
+  capability: read
+  reason: Read the inverse condition with zero distinct from the identity.

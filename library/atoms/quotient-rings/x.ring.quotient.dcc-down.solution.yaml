@@ -1,0 +1,75 @@
+id: x.ring.quotient.dcc-down.solution
+kind: solution
+cluster: quotient-rings
+status: draft
+title: Lift a descending sequence
+gist: DCC passes to the quotient and to the ambient two-sided ideals inside the given ideal.
+body: |-
+  *Answer*
+
+  Both families satisfy DCC. The ideals inside $I$ already occur in $R$. The quotient ideals can also be compared there because their full preimages preserve their order and distinguish distinct terms.
+
+  *The argument*
+
+  *Step 1.* Every descending sequence in $R/I$ stabilises. By [[ring.quotient.ideals]] write such a sequence as
+  $$J_1/I\supseteq J_2/I\supseteq\cdots,\qquad J_1\supseteq J_2\supseteq\cdots\supseteq I.$$
+  The second sequence descends because the correspondence reflects inclusion. DCC on $R$ gives $n$ such that $J_m=J_n$ for every $m\ge n$. Taking classes gives $J_m/I=J_n/I$, as required.
+
+  *Step 2.* Descending chains inside $I$ stabilise too. Each term is still a two-sided ideal of $R$. The DCC hypothesis applies to the sequence itself and gives eventual equality without changing the terms. $\blacksquare$
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 29
+  last: 29
+references: []
+requires:
+- atom: ring.quotient.ideals
+  capability: apply
+  reason: Pull downwards inclusions back to the full inverse images.
+- atom: ring.chains.conditions
+  capability: apply
+  reason: Apply eventual constancy to both sequences of ambient ideals.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Lift from the quotient
+  output: Every descending sequence in $R/I$ stabilises.
+  after: []
+- id: s2
+  title: Restrict the family
+  output: Descending chains inside $I$ stabilise too.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/Correspondence.lean
+  declaration: Arche.RingCorrespondence.dccDown
+  scope: descend with decreasing orientation lifts the sequence by the inverse of ideals and embeds the
+    lower interval by subtype projection.
+solves: x.ring.quotient.dcc-down
+hypotheses:
+- hypothesis: The ring is unital and the ideal is two-sided.
+  used_in:
+  - s1
+- hypothesis: The ring satisfies DCC on two-sided ideals.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The terms inside the ideal are ambient ideals.
+  used_in:
+  - s2
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: Take full preimages of all quotient terms.
+  span:
+  - s1
+relations:
+- relation: illuminates
+  target: grp.series.chain-conditions-closure
+  reason: The group extension argument compares images and intersections. Here every intermediate subgroup
+    used in a chain must also be an ambient two-sided ideal.
+- relation: illuminates
+  target: ring.quotient.chain-conditions
+  reason: The two directions are collected for both chain conditions in this equivalence.

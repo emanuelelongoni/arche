@@ -1,0 +1,77 @@
+id: ring.quotient.maximal-power.proof
+kind: proof
+cluster: quotient-rings
+status: draft
+title: Only one maximal ideal survives
+gist: Among maximal ideals, only the original ideal contains its positive power.
+body: |-
+  *The idea*
+
+  Let $M$ be maximal in a commutative unital ring $R$. The power $M^k$ may be much smaller than $M$, but it keeps the $k$th power of every element of $M$. A prime containing those powers must contain all the original elements. That is enough to identify every maximal ideal of the quotient.
+
+  *The argument*
+
+  *Step 1.* The image $M/M^k$ is maximal, and every maximal ideal downstairs is $N/M^k$ for a maximal ideal $N$ containing $M^k$. Since $k\ge1$, every product of $k$ elements of $M$ belongs to $M$, so $M^k\subseteq M$. By [[ring.quotient.ideals]] the proper ideals containing $M^k$ match the proper ideals of $R/M^k$ in both order directions. Every enlargement still contains $M^k$, so maximality in this family is ordinary maximality.
+
+  *Step 2.* Every such $N$ equals $M$. Use the quoted fact that a maximal ideal of a commutative ring with identity is prime. For any $a\in M$ the power test [[ring.spec.powers]] gives
+  $$a^k\in M^k\subseteq N\implies a\in N.$$
+  Hence $M\subseteq N$. As $M$ is maximal and $N$ is proper, they coincide. The quotient has exactly one maximal ideal, which is the local ring condition. $\blacksquare$
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 19
+  last: 19
+references: []
+requires:
+- atom: ring.quotient.ideals
+  capability: apply
+  reason: Identify maximal ideals by the interval above the power.
+- atom: ring.spec.prime
+  capability: read
+  reason: Read primality as the two-factor test underlying the power test.
+- atom: ring.spec.powers
+  capability: apply
+  reason: Recover an arbitrary member of the original ideal from its power.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Locate the maximal ideals
+  output: The image $M/M^k$ is maximal, and every maximal ideal downstairs is $N/M^k$ for a maximal ideal
+    $N$ containing $M^k$.
+  after: []
+- id: s2
+  title: Recover the original ideal
+  output: Every such $N$ equals $M$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/Correspondence.lean
+  declaration: Arche.RingCorrespondence.powerLocal
+  scope: Mathlib maximal ideal map and comap under the quotient, then Ideal.IsMaximal.isPrime and the
+    power test. IsLocalRing.of_unique_max_ideal packages uniqueness.
+proves: ring.quotient.maximal-power
+hypotheses:
+- hypothesis: The ring has an identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The ring is commutative.
+  used_in:
+  - s2
+- hypothesis: $M$ is maximal.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $k\ge1$.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: Lift all maximal ideals through the quotient before comparing powers.
+  span:
+  - s1

@@ -1,0 +1,65 @@
+id: x.ring.quotient.simple.solution
+kind: solution
+cluster: quotient-rings
+status: draft
+title: Count the distinct endpoint ideals
+gist: Maximality is equivalent to nonzero simplicity, and the zero quotient defeats the weaker test.
+body: |-
+  *Answer*
+
+  The equivalence holds. Without the nonzero requirement it fails for $I=R$. Taking the quotient removes everything below $I$ from the ideal comparison, so exactly the interval beginning at $I$ controls simplicity.
+
+  *The argument*
+
+  *Step 1.* Maximality gives nonzero simplicity and conversely. By [[ring.quotient.ideals]], the two-sided ideals of $R/I$ are precisely the images of the ideals from $I$ to $R$. The endpoints correspond to zero and the whole quotient. Thus $I$ is proper with no intermediate ideal precisely when the quotient has two distinct ideals and no others. This is the equivalence in [[ring.quotient.simple]].
+
+  *Step 2.* The nonzero condition is essential. For $I=R$ every class equals $0+R$, so the ideal alternatives coincide although $I$ is not proper. This is [[ring.quotient.false-trivial.witness]]. $\blacksquare$
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 37
+  last: 37
+references: []
+requires:
+- atom: ring.quotient.ideals
+  capability: apply
+  reason: Identify the interval including both endpoints.
+- atom: ring.quotient.simple
+  capability: apply
+  reason: Translate having exactly two ideals into the maximality criterion.
+- atom: ring.quotient.false-trivial.witness
+  capability: apply
+  reason: Test the weakened implication on the quotient by the whole ring.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Transport the interval
+  output: Maximality gives nonzero simplicity and conversely.
+  after: []
+- id: s2
+  title: Allow coincidence
+  output: The nonzero condition is essential.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/Correspondence.lean
+  declaration: Arche.RingCorrespondence.maximalSimple
+  scope: The correspondence argument is maximalSimple. The additional counterexample is the declaration
+    whole in this file.
+solves: x.ring.quotient.simple
+hypotheses:
+- hypothesis: The defining ideal is two-sided in a ring with identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: A simple quotient must be nonzero.
+  used_in:
+  - s1
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: Read simplicity by the full inverse image of the ideal interval.
+  span:
+  - s1

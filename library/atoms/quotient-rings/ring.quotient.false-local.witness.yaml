@@ -1,0 +1,58 @@
+id: ring.quotient.false-local.witness
+kind: witness
+cluster: quotient-rings
+status: draft
+title: Complementary projections defeat locality
+gist: The zero ideal of a full matrix ring can be maximal while the quotient has two nonunits summing
+  to the identity.
+body: |-
+  *The example*
+
+  Take $R=M_2(\mathbb F_2)$, the two by two matrices over the field of two elements, with $M=(0)$ and $k=1$. A coordinate projection loses a coordinate, so it cannot be invertible. Yet the two complementary projections together retain both coordinates.
+
+  *The argument*
+
+  *Step 1.* $M$ is maximal among proper two-sided ideals. For a nonzero matrix $A$ in an ideal choose an entry $a_{ij}=1$. Write $E_{pq}$ for the matrix with $1$ in position $(p,q)$ and zero elsewhere. Two-sided absorption gives
+  $$E_{pi}AE_{jq}=a_{ij}E_{pq}=E_{pq}$$
+  for all $p,q$. Adding the two diagonal matrix units puts the identity in the ideal, so every nonzero ideal is the whole ring. Hence $M$ is maximal.
+
+  *Step 2.* The quotient fails the unit test. Since $M^1=0$, each class has just one representative and the quotient identifies with $R$. Take
+  $$P=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad Q=\begin{pmatrix}0&0\\0&1\end{pmatrix}.$$
+  Both are nonzero and $PQ=QP=0$, so multiplying by an inverse would force the other to vanish. Neither is a unit, but $P+Q=I_2$. Thus the quotient is not local. $\blacksquare$
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 11
+  last: 11
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Multiply by matrix units on the two different sides.
+- atom: ring.witt.field
+  capability: read
+  reason: Use that the only nonzero entry available over the binary field is the identity.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Test invertibility by multiplying a zero product by a hypothetical inverse.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find the maximal ideal
+  output: $M$ is maximal among proper two-sided ideals.
+  after: []
+- id: s2
+  title: Check locality
+  output: The quotient fails the unit test.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/Correspondence.lean
+  declaration: Arche.RingCorrespondence.matrixFailure
+  scope: Uses the Mathlib simple matrix ring instance for the matrix-unit argument and RingEquiv.quotientBot.
+    Checks the diagonal matrices over ZMod 2 and contradicts IsLocalRing.isUnit_or_isUnit_of_add_one.
+refutes: ring.quotient.false-local

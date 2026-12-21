@@ -1,0 +1,42 @@
+id: grp.cosets.coset-pair-map-onto
+kind: statement
+cluster: cosets
+status: draft
+title: Which pairs of cosets occur together?
+gist: A pair occurs precisely when its cosets meet, and every pair occurs exactly when the subgroup product
+  fills the group.
+requires:
+- atom: grp.cosets.intersection-of-cosets
+  capability: read
+  reason: The image is expressed in terms of a product membership test.
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: Both entries of the pair are left cosets.
+relations:
+- relation: equivalent-to
+  target: grp.cosets.index-of-intersection-onto
+  reason: Each surjectivity test is equivalent to coverage by the subgroup product.
+- relation: implies-in-context
+  target: grp.cosets.index-of-intersection-equality
+  reason: Finite index makes equality of the two cardinalities equivalent to surjectivity.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: map
+  title: The pair map
+  reason: A single representative supplies both coordinates.
+- id: image
+  title: The occupied pairs
+  reason: The image question can be asked for one pair or for the whole product.
+body: |-
+  *The pair map*
+
+  Let $H,K\le G$. The map
+  $$\psi:G/(H\cap K)\longrightarrow G/H\times G/K,\qquad g(H\cap K)\longmapsto(gH,gK)$$
+  is a well-defined injection.
+
+  *The occupied pairs*
+
+  For $a,b\in G$, the pair $(aH,bK)$ belongs to the image exactly when $a^{-1}b\in HK$. Consequently $\psi$ is onto if and only if $HK=G$, even when the coset spaces are infinite.
+references: []

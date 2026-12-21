@@ -1,0 +1,78 @@
+id: grp.cosets.double-coset-size-divisibility.proof-divide-by-the-overlap
+kind: proof
+cluster: cosets
+status: draft
+title: Dividing by the overlap in either factor
+gist: The overlap order divides each factor, so either subgroup order can be kept intact in the quotient.
+requires:
+- atom: grp.cosets.double-coset-size-divisibility
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.cosets.double-coset-fibres
+  capability: apply
+  reason: Give the size by the common overlap.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The intersection order divides both containing subgroup orders.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: Conjugating preserves the order of the second factor.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.cosets.double-coset-size-divisibility
+steps:
+- id: size
+  output: For $I=H\cap gKg^{-1}$ and $d=|I|$ we have $|HgK|d=|H||K|$.
+- id: divisors
+  output: The integer $d$ divides $|H|$ and $|K|$.
+  after:
+  - size
+- id: multiple
+  output: We have $\operatorname{lcm}(|H|,|K|)\mid |HgK|$.
+  after:
+  - size
+  - divisors
+hypotheses:
+- hypothesis: $H,K$ are finite subgroups of $G$.
+  used_in:
+  - size
+  - divisors
+  - multiple
+- hypothesis: $g\in G$.
+  used_in:
+  - size
+  - divisors
+techniques:
+- atom: tech.count-by-fibres
+  citation: Use the common overlap in the count.
+  span:
+  - size
+parts:
+- id: idea
+  title: The idea
+  reason: Divisibility depends on where one places the denominator.
+- id: argument
+  title: The argument
+  reason: The order calculation identifies the denominator before it is divided out.
+body: |-
+  *The idea*
+
+  Let $H,K$ be finite subgroups of $G$ and $g\in G$. In the size formula the denominator counts an intersection. Because it divides both factors we can divide it out of either one, leaving the other as a visible divisor.
+
+  *The argument*
+
+  *Step 1.* For $I=H\cap gKg^{-1}$ and $d=|I|$ we have $|HgK|d=|H||K|$. The image of the finite set $H\times K$ under $(h,k)\mapsto hgk$ is $HgK$. By [[grp.cosets.double-coset-fibres]] each fibre has $d$ elements. This already shows $|HgK|\mid |H||K|$.
+
+  *Step 2.* The integer $d$ divides $|H|$ and $|K|$. Apply [[grp.cosets.lagrange]] inside $H$ and inside $gKg^{-1}$. The latter has order $|K|$ by [[grp.cosets.conjugation-preserves-structure]].
+
+  *Step 3.* We have $\operatorname{lcm}(|H|,|K|)\mid |HgK|$. Since $I$ contains the identity, $d>0$. Write $|HgK|=|H|(|K|/d)=|K|(|H|/d)$. Both quotients are integers, so $|HgK|$ is a common multiple as required. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Cosets/DoubleConsequences.lean
+  declaration: Arche.Lessons.Cosets.DoubleConsequences.divides
+  scope: Uses the two subgroup divisibilities and conjugate cardinality, then cancels the positive overlap
+    in the multiplication-fibre formula. Only the factors are finite.
+references:
+- grp.cosets.conjugation-preserves-structure
+- grp.cosets.double-coset-fibres
+- grp.cosets.lagrange

@@ -69,6 +69,12 @@ requires:
 - atom: grp.foundations.subgroup
   capability: apply
   reason: Each set $\lbrace e, x \rbrace$ is tested for closure under products and inverses.
+- atom: grp.products.complement
+  capability: state
+  reason: The subgroups found are named complements, and the count of them in each case is the count of complements.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Case (c) computes in the four-group with the relations $a^2 = b^2 = e$ and $ab = ba$.
 relations:
 - relation: illuminates
   target: grp.products.complement-is-transversal-subgroup

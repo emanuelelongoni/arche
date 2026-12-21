@@ -1,0 +1,55 @@
+id: ring.residues.finite-domain.proof
+kind: proof
+cluster: residues
+status: draft
+title: Eliminating the zero-divisor case
+gist: Apply the finite-ring partition first, then eliminate the alternative forbidden by the domain law.
+body: |-
+  *The idea*
+
+  To prove that a domain is a field we must produce an inverse for an arbitrary nonzero element. The finite-ring partition reduces that task to showing why one of two cases cannot occur.
+
+  *The argument*
+
+  *Step 1.* Every nonzero element is a unit or a zero divisor. Take any $r\ne0$ in the finite domain $D$. A domain is commutative with distinct identities, so the hypotheses of [[ring.residues.dichotomy]] hold. Its two alternatives apply to $r$.
+
+  *Step 2.* Every nonzero element is a unit. If $r$ were a zero divisor, there would exist $x\ne0$ with $rx=0$. But the product of two nonzero elements of a domain is nonzero. Thus the unit alternative holds for every $r\ne0$, precisely what is needed for $D$ to be a field. $\blacksquare$
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.dichotomy
+  capability: apply
+  reason: Separate nonzero elements into units and zero divisors.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Exclude a product of nonzero elements equal to zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Apply the partition
+  output: Every nonzero element is a unit or a zero divisor.
+  after: []
+- id: s2
+  title: Use the domain law
+  output: Every nonzero element is a unit.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The domain is finite.
+  used_in:
+  - s1
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FiniteDichotomy.lean
+  declaration: Arche.FiniteDichotomy.finiteDomain
+  scope: The finite-ring partition gives a field structure on every finite integral domain.
+proves: ring.residues.finite-domain

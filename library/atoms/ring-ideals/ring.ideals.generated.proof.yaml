@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The intersection $T$ of the candidates is an ideal of the chosen kind. The whole ring is a candidate. Every candidate contains zero and is closed under addition and negatives, so $T$ has these properties. For $x\in T$ and $a\in R$, every left ideal in the left problem contains $ax$, and every right ideal in the right problem contains $xa$. In the two-sided problem every candidate contains both. This verifies exactly the required absorption laws.
+  *Step 1.* The intersection $T$ of the candidates is an ideal of the chosen kind. Because $R$ contains $X$ and is an ideal of each kind, there is at least one candidate. Their intersection contains zero and is closed under addition and negatives because every candidate has these properties. For $x\in T$ and $a\in R$, choosing left ideals means every candidate contains $ax$, while choosing right ideals puts $xa$ in every candidate. Choosing two-sided ideals gives both products. This verifies exactly the required absorption laws.
 
   *Step 2.* The intersection is the least candidate. Every member of $X$ passes all the tests defining $T$. For any candidate $A$ this gives
   $$X\subseteq T\subseteq A.$$
@@ -56,7 +56,7 @@ hypotheses:
   - s2
 - hypothesis: The ring has an identity.
   used_in: []
-  note: Intersection preserves each required law without multiplying by one.
+  note: Intersection preserves each required law without multiplying by $1$.
 lean:
   path: lean/Arche/Lessons/Rings/IdealLattice.lean
   declaration: Arche.IdealLattice.generatedAll

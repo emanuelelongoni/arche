@@ -5,6 +5,8 @@ status: draft
 title: Three ideals in a ring of integer triples
 gist: Two coordinate axes and their diagonal give three ideals whose pairwise intersections are zero.
 body: |-
+  Here are three ideals that intersect pairwise in zero, yet each is contained in the sum of the others.
+
   Consider the ring of triples $(m,u,v)$ of integers with coordinatewise addition and product
   $$(m,u,v)(n,s,t)=(mn,ms+nu,mt+nv).$$
   For instance, $(2,3,4)(0,1,1)=(0,2,2)$. These rules come from ordinary matrix operations on
@@ -14,6 +16,8 @@ body: |-
   Write $e=(0,1,0)$ and $f=(0,0,1)$. Consider
   $$H=\mathbb Z e,\qquad V=\mathbb Z f,\qquad D=\mathbb Z(e+f).$$
   Each set is an additive subgroup. Since $(m,u,v)(0,s,t)=(0,ms,mt)$, multiplication on either side simply scales its last two coordinates by the same integer. Thus each subgroup is an ideal. A point on both axes has both coordinates zero. On the diagonal, if either coordinate vanishes then both do. Hence each pair of distinct ideals intersects in $\{0\}$.
+
+  Indeed $e+f$ is a sum of the two axis generators. Conversely $e=(e+f)-f$ and $f=(e+f)-e$, so each axis generator belongs to the sum of the other two ideals. The same holds for all their integer multiples.
 source:
   path: library/evidence/ideal-lattice.md
   original: true

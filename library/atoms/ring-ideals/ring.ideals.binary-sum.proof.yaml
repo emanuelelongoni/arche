@@ -36,8 +36,10 @@ steps:
   after: []
 - id: s2
   title: Recover a list
-  output: Every such $u+v$ belongs to $I+J$.
-  after: []
+  output: Every such $u+v$ belongs to $I+J$. Thus $I+J$ consists exactly of the sums $u+v$ with $u\in I$ and
+    $v\in J$.
+  after:
+  - s1
 hypotheses:
 - hypothesis: The summands are ideals of the same ring.
   used_in:

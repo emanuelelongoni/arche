@@ -36,8 +36,9 @@ steps:
   after: []
 - id: s2
   title: Use one term
-  output: Every $ra$ belongs to $(a)$.
-  after: []
+  output: Every $ra$ belongs to $(a)$. Thus $(a)=\{ra:r\in R\}$.
+  after:
+  - s1
 hypotheses:
 - hypothesis: The ring is commutative with identity.
   used_in:

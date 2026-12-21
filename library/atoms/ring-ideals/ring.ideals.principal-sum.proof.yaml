@@ -39,8 +39,9 @@ steps:
   after: []
 - id: s2
   title: Include every principal ideal
-  output: The sum $A$ lies in $(X)$.
-  after: []
+  output: The sum $A$ lies in $(X)$. Thus $A=(X)$.
+  after:
+  - s1
 hypotheses:
 - hypothesis: All principal ideals are two-sided ideals of the same ring.
   used_in:

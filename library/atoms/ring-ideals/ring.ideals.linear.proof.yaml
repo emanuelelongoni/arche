@@ -7,7 +7,7 @@ gist: Commutativity combines the two outside multipliers into a single coefficie
 body: |-
   *The idea*
 
-  A right coefficient can cross the generator when multiplication commutes. Once on the left, it combines with the other coefficient. Conversely, inserting a factor of one restores the two-sided form.
+  A right coefficient can cross the generator when multiplication commutes. Once on the left, it combines with the other coefficient. Conversely, inserting a factor of $1$ restores the two-sided form.
 
   *The argument*
 
@@ -36,8 +36,9 @@ steps:
   after: []
 - id: s2
   title: Insert a factor
-  output: Every linear combination lies in $(X)$.
-  after: []
+  output: Every linear combination lies in $(X)$. Thus $(X)$ is the set of linear combinations.
+  after:
+  - s1
 hypotheses:
 - hypothesis: The ring is commutative.
   used_in:

@@ -7,13 +7,13 @@ gist: Adding the two intersection terms preserves membership in the common ideal
 body: |-
   *Answer*
 
-  The inclusion $(I\cap J)+(I\cap K)\subseteq I\cap(J+K)$ holds for all three ideals.
+  The inclusion $(I\cap J)+(I\cap K)\subseteq I\cap(J+K)$ holds for all three ideals. The point is to keep the sum inside $I$. Both summands come from $I$, so its additive closure gives exactly what is needed.
 
   *The argument*
 
   *Step 1.* Each element on the left has the form $z=u+v$ with $u\in I\cap J$ and $v\in I\cap K$. The intersections are ideals by [[ring.ideals.lattice]], so [[ring.ideals.binary-sum]] gives such a decomposition.
 
-  *Step 2.* The element $z$ lies in $I\cap(J+K)$. The two memberships provide two kinds of information. Closure under addition in $I$ gives the first line and the sum formula gives the second.
+  *Step 2.* The element $z$ lies in $I\cap(J+K)$. Closure under addition in $I$ gives the first line and the sum formula gives the second.
   $$u,v\in I\ \Longrightarrow\ u+v\in I,$$
   $$u\in J,\ v\in K\ \Longrightarrow\ u+v\in J+K.$$
   Since the same sum passes both tests, every element on the left lies on the right. $\blacksquare$

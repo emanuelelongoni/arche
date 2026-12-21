@@ -293,7 +293,6 @@ import Arche.Lessons.Rings.FirstExamples
 import Arche.Lessons.Rings.FractionPairs
 import Arche.Lessons.Rings.LeftIdentity
 import Arche.Lessons.Rings.PrimeIrreducible
-import Arche.Lessons.Rings.RadicalUnits
 import Arche.Lessons.Rings.PrimitiveProducts
 import Arche.Lessons.Rings.Remainders
 import Arche.Lessons.Rings.Nilpotents
@@ -372,3 +371,6 @@ import Arche.Lessons.Actions.TwoDoubleCosets
 import Arche.Lessons.Actions.TwoSidedCounting
 import Arche.Lessons.Cosets.CardinalIndices
 import Arche.Lessons.Rings.Axioms
+import Arche.Lessons.Rings.FormalSeries
+import Arche.Lessons.Rings.FiniteDichotomy
+import Arche.Lessons.Rings.RadicalUnits

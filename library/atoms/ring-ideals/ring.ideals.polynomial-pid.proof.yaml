@@ -1,0 +1,78 @@
+id: ring.ideals.polynomial-pid.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: Normalising a least-degree member
+gist: Scaling a least-degree member to leading coefficient $1$ gives the unique monic generator.
+body: |-
+  *The idea*
+
+  The least-norm theorem selects a degree, but a nonzero scalar multiple has that same degree. Requiring leading coefficient $1$ removes this freedom. A second monic generator would have to differ by a constant, and that constant can only be $1$.
+
+  *The argument*
+
+  *Step 1.* The zero ideal is $(0)$, and each nonzero ideal $I$ has a nonzero member $a$ of least degree. By [[ring.ideals.degree-norm]], degree gives the division required in [[ring.euclid.generator]]. Hence every least-degree nonzero member generates $I$. The reason is that division by it leaves a remainder in $I$ whose degree, if nonzero, would be smaller.
+
+  *Step 2.* There is a monic generator $f$ of least degree. If $a$ has leading coefficient $c$, the field contains $c^{-1}$ and $I$ absorbs this constant. Thus
+  $$f=ac^{-1}\in I,\qquad \deg f=\deg a,\qquad \operatorname{lc}(f)=cc^{-1}=1.$$
+  Here $\operatorname{lc}$ denotes the leading coefficient. Since the degree is unchanged, the same least-degree test shows $I=(f)$.
+
+  *Step 3.* Any monic generator $g$ of $I$ equals $f$. Since $f\in(g)$, write $f=gq$ with $q\ne0$. Minimality and degree addition give
+  $$\deg f\le\deg g\le\deg g+\deg q=\deg f.$$
+  Thus $q$ is constant. Comparing leading coefficients gives $1=1\cdot q$, so $q=1$. $\blacksquare$
+source:
+  path: library/evidence/principal-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.degree-norm
+  capability: apply
+  reason: Use the division property and degree addition in the same polynomial ring.
+- atom: ring.euclid.generator
+  capability: apply
+  reason: Apply the least-norm result to the original and normalised polynomials.
+- atom: geo.vanish.principal
+  capability: apply
+  reason: Write one generator as a polynomial multiple of the other.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Use degree division
+  output: The zero ideal is $(0)$, and each nonzero ideal $I$ has a nonzero member $a$ of least degree.
+  after: []
+- id: s2
+  title: Scale to leading coefficient $1$
+  output: There is a monic generator $f$ of least degree.
+  after:
+  - s1
+- id: s3
+  title: Compare two generators
+  output: Any monic generator $g$ of $I$ equals $f$.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The coefficients form a field.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The ideal belongs to the polynomial ring in one variable.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalExamples.lean
+  declaration: Arche.PrincipalExamples.polynomial
+  scope: For every ideal of K[X] the zero case and existence, minimum degree and uniqueness of a monic generator
+    hold, using Euclid.generator and a monic divisibility comparison.
+proves: ring.ideals.polynomial-pid
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: The least degree rules out any smaller nonzero remainder.
+  span:
+  - s1

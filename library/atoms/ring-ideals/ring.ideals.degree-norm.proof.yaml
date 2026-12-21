@@ -1,0 +1,63 @@
+id: ring.ideals.degree-norm.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: Why polynomial division decreases degree
+gist: Products add degrees and cancellation of the leading term supplies the smaller remainder.
+body: |-
+  *The idea*
+
+  The leading coefficient of a nonzero divisor can be inverted in the field. This lets a multiple of the divisor match the highest term of a dividend exactly. Removing it leaves fewer degrees to consider.
+
+  *The argument*
+
+  *Step 1.* For nonzero $a,c$ one has $\deg a\le\deg(ac)$. The leading coefficients have nonzero product, and no other pair of terms reaches the sum of the two highest degrees. Consequently $F[x]$ is a domain and
+  $$\deg(ac)=\deg a+\deg c\ge\deg a.$$
+  The values are natural numbers, including zero on nonzero constants.
+
+  *Step 2.* Division by every nonzero $a$ produces the required remainder. Use polynomial division over a field. To see the degree bound, start with quotient zero and current remainder $b$. If the current remainder has leading term $u x^m$ and $a$ has leading term $v x^d$ with $m\ge d$, subtract
+  $$(u/v)x^{m-d}a$$
+  from that remainder and add $(u/v)x^{m-d}$ to the quotient. Their combination $qa+r$ remains $b$. The leading term cancels, so the remainder vanishes or its degree decreases. Natural numbers cannot decrease forever, so we reach zero or a degree less than $d$. This also covers a constant divisor, when only zero can remain. $\blacksquare$
+source:
+  path: library/evidence/principal-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.norm
+  capability: apply
+  reason: Check the two requirements on the same degree function.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Locate the coefficient of highest degree in a product.
+- atom: ring.witt.field
+  capability: apply
+  reason: Divide one leading coefficient by a nonzero one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the norm inequality
+  output: For nonzero $a,c$ one has $\deg a\le\deg(ac)$.
+  after: []
+- id: s2
+  title: Reduce the degree
+  output: Division by every nonzero $a$ produces the required remainder.
+  after: []
+hypotheses:
+- hypothesis: Coefficients form a field.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The norm is degree on nonzero polynomials.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalExamples.lean
+  declaration: Arche.PrincipalExamples.polynomialNorm
+  scope: The existing Euclid.IsPair predicate holds for natDegree on the nonzero subtype, using natDegree_mul
+    and the polynomial division identity and bound.
+proves: ring.ideals.degree-norm

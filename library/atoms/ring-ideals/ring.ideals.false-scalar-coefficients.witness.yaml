@@ -1,0 +1,48 @@
+id: ring.ideals.false-scalar-coefficients.witness
+kind: witness
+cluster: ring-ideals
+status: draft
+title: Testing the square of the variable
+gist: The square of the variable belongs to the ideal but is absent from the proposed list.
+body: |-
+  *The idea*
+
+  The ideal must absorb multiplication by $x$. Apply this to its generator $x$ and inspect degree two.
+
+  *The argument*
+
+  *Step 1.* We have $x^2\in(x,2)$. The ideal contains $x$ and hence contains $x\cdot x$.
+
+  *Step 2.* The square cannot be $ax+2b$ with integer $a,b$. The coefficient of $x^2$ would have to be both $1$ and $0$. Thus the proposed list omits a member of the ideal. $\blacksquare$
+source:
+  path: library/evidence/principal-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Multiply the generator by x in its ambient polynomial ring.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Compare the coefficient in degree two on the two sides.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Form a required product
+  output: We have $x^2\in(x,2)$.
+  after: []
+- id: s2
+  title: Inspect the missing coefficient
+  output: The square cannot be $ax+2b$ with integer $a,b$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalExamples.lean
+  declaration: Arche.PrincipalExamples.intPolynomial
+  scope: The same declaration checks membership of X squared and the impossibility of representing it with
+    integer coefficients.
+refutes: ring.ideals.false-scalar-coefficients

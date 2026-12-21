@@ -1,0 +1,25 @@
+id: dev.grp.cosets.lagrange.equal-cosets.check-04
+development: dev.grp.cosets.lagrange.equal-cosets
+about:
+  atom: grp.cosets.false-translates-of-any-subset-partition
+capability: explain
+form: choice
+question: |-
+  Let $S$ be a non-empty finite subset of a group $G$. It is not assumed to be a subgroup. Consider its left translates $gS = \lbrace gs : s \in S \rbrace$. Which of the following hold for every such $G$ and $S$? Select all that do.
+choice:
+  multiple: true
+  options:
+  - 'Every translate $gS$ has exactly $|S|$ elements.'
+  - 'Every element of $G$ lies in at least one translate of $S$.'
+  - 'Two translates of $S$ that have an element in common are equal.'
+  - 'If $G$ is finite, then $|S|$ divides $|G|$.'
+  answer: [0, 1]
+explanation: |-
+  The first holds because $s \mapsto gs$ is a bijection from $S$ onto $gS$, with inverse $x \mapsto g^{-1} x$; the proof of the proposition never used that $H$ is a subgroup. The second holds because, for $x \in G$ and any $s \in S$, the element $x = (x s^{-1}) s$ lies in the translate $(x s^{-1}) S$.
+
+  The third and the fourth fail together in $\mathbb{Z}/4$ under addition with $S = \lbrace 0, 1, 2 \rbrace$: the translates $S$ and $1 + S = \lbrace 1, 2, 3 \rbrace$ share $1$ and $2$ and are different, and $3$ does not divide $4$. So what the subgroup conditions add is the third statement. The divisibility follows from the first three statements together and from none of them alone.
+lean:
+  path: lean/Arche/Developments/LagrangeEqualCosets/Check04.lean
+  declaration: Arche.Developments.LagrangeEqualCosets.Check04.certificate
+  status: uncertified
+  reason: certificate not yet written

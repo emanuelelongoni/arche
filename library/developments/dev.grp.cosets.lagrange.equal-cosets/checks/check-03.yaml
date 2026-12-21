@@ -1,0 +1,25 @@
+id: dev.grp.cosets.lagrange.equal-cosets.check-03
+development: dev.grp.cosets.lagrange.equal-cosets
+about:
+  atom: grp.cosets.coset.proof-equivalence-relation
+capability: explain
+form: choice
+question: |-
+  In the group $\mathbb{Z}$ under addition let $M = \lbrace 0, 1, 2, \dots \rbrace$. The set $M$ contains $0$ and is closed under addition, but it does not contain the negatives of its elements. Define $a \sim b$ to mean $-a + b \in M$, as in the proof, with $M$ in the place of $H$. Which property of an equivalence relation does $\sim$ lack?
+choice:
+  multiple: false
+  options:
+  - 'It is not reflexive.'
+  - 'It is not symmetric.'
+  - 'It is not transitive.'
+  - 'None: it is an equivalence relation.'
+  answer: [1]
+explanation: |-
+  Here $a \sim b$ says that $b - a \ge 0$, that is, $a \le b$. This relation is reflexive, because $0 \in M$, and transitive, because $M$ is closed under addition: those two steps of the proof go through unchanged. It is not symmetric: $0 \sim 1$ but not $1 \sim 0$, since $-1 \notin M$. The step that fails is the one that used closure under inverses.
+
+  The sets $\lbrace b : a \sim b \rbrace = a + M$ that would be the classes are $\lbrace a, a + 1, a + 2, \dots \rbrace$. They cover $\mathbb{Z}$, and any two of them meet; they are equal only when they have the same $a$.
+lean:
+  path: lean/Arche/Developments/LagrangeEqualCosets/Check03.lean
+  declaration: Arche.Developments.LagrangeEqualCosets.Check03.certificate
+  status: uncertified
+  reason: certificate not yet written

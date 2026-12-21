@@ -1,0 +1,25 @@
+id: dev.grp.cosets.lagrange.equal-cosets.check-08
+development: dev.grp.cosets.lagrange.equal-cosets
+about:
+  atom: grp.cosets.false-proper-subgroup-is-smaller
+capability: explain
+form: choice
+question: |-
+  Let $G = \mathbb{Z}$ under addition and $H = 2\mathbb{Z}$, the even integers. Which of the following are true? Select all that are.
+choice:
+  multiple: true
+  options:
+  - 'There is no bijection between $2\mathbb{Z}$ and $\mathbb{Z}$, because $2\mathbb{Z}$ is a proper subgroup.'
+  - 'Each coset of $2\mathbb{Z}$ in $\mathbb{Z}$ is in bijection with $2\mathbb{Z}$.'
+  - 'There is a bijection from $\mathbb{Z}$ to $(\mathbb{Z}/2\mathbb{Z}) \times 2\mathbb{Z}$.'
+  - 'Any two subgroups of $\mathbb{Z}$ that are in bijection with each other have the same index in $\mathbb{Z}$.'
+  answer: [1, 2]
+explanation: |-
+  The second and third statements are sections 3 and 5, which never used finiteness. The coset $a + 2\mathbb{Z}$ is in bijection with $2\mathbb{Z}$ by $h \mapsto a + h$. With the transversal $\lbrace 0, 1 \rbrace$, every integer is $t + h$ in exactly one way, with $t \in \lbrace 0, 1 \rbrace$ its remainder on division by $2$ and $h$ even.
+
+  The first is false: $n \mapsto 2n$ is a bijection from $\mathbb{Z}$ onto $2\mathbb{Z}$. The fourth is false: $2n \mapsto 3n$ is a bijection from $2\mathbb{Z}$ onto $3\mathbb{Z}$, yet $[\mathbb{Z} : 2\mathbb{Z}] = 2$ and $[\mathbb{Z} : 3\mathbb{Z}] = 3$. So for an infinite group the sizes of $G$ and of $H$ do not determine the index. The product $|G| = [G:H] \cdot |H|$ survives as a bijection. The quotient $|G| / |H|$ does not survive as a way to compute $[G:H]$.
+lean:
+  path: lean/Arche/Developments/LagrangeEqualCosets/Check08.lean
+  declaration: Arche.Developments.LagrangeEqualCosets.Check08.certificate
+  status: uncertified
+  reason: certificate not yet written

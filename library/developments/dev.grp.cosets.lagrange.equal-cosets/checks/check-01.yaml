@@ -1,0 +1,24 @@
+id: dev.grp.cosets.lagrange.equal-cosets.check-01
+development: dev.grp.cosets.lagrange.equal-cosets
+about:
+  atom: grp.cosets.coset
+capability: apply
+form: table
+question: |-
+  For each group $G$ and subgroup $H$, count the distinct left cosets of $H$ in $G$, and the elements in each coset.
+table:
+  columns: ['Distinct left cosets', 'Elements in each']
+  rows:
+  - label: '$G = \mathbb{Z}/12$ under addition, $H = \lbrace 0, 4, 8 \rbrace$'
+    answers: [4, 3]
+  - label: '$G = S_3$, $H = A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$'
+    answers: [2, 3]
+  - label: '$G = S_3$, $H = \lbrace e \rbrace$'
+    answers: [6, 1]
+explanation: |-
+  In $\mathbb{Z}/12$ the cosets of $\lbrace 0, 4, 8 \rbrace$ are $\lbrace 0, 4, 8 \rbrace$, $\lbrace 1, 5, 9 \rbrace$, $\lbrace 2, 6, 10 \rbrace$ and $\lbrace 3, 7, 11 \rbrace$; adding $4$ to a representative gives the same coset again. In $S_3$ the cosets of $A_3$ are $A_3$ and the set of the three transpositions. The cosets of $\lbrace e \rbrace$ are the six one-element sets $\lbrace g \rbrace$. In each row the product of the two entries is the order of the group: $4 \cdot 3 = 12$, $2 \cdot 3 = 6$, $6 \cdot 1 = 6$.
+lean:
+  path: lean/Arche/Developments/LagrangeEqualCosets/Check01.lean
+  declaration: Arche.Developments.LagrangeEqualCosets.Check01.certificate
+  status: uncertified
+  reason: certificate not yet written

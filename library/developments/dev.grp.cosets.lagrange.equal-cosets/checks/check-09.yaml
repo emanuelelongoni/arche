@@ -1,0 +1,22 @@
+id: dev.grp.cosets.lagrange.equal-cosets.check-09
+development: dev.grp.cosets.lagrange.equal-cosets
+about:
+  atom: grp.cosets.index-multiplicative
+capability: apply
+form: table
+question: |-
+  In the group $\mathbb{Z}$ under addition take the tower $K = 12\mathbb{Z} \le H = 4\mathbb{Z} \le G = \mathbb{Z}$. Every group in it is infinite, so there are no orders to divide. Find the three indices.
+table:
+  columns: ['$[G : K]$', '$[G : H]$', '$[H : K]$']
+  rows:
+  - label: '$12\mathbb{Z} \le 4\mathbb{Z} \le \mathbb{Z}$'
+    answers: [12, 4, 3]
+explanation: |-
+  The cosets of $n\mathbb{Z}$ in $\mathbb{Z}$ are the $n$ residue classes modulo $n$, so $[\mathbb{Z} : 12\mathbb{Z}] = 12$ and $[\mathbb{Z} : 4\mathbb{Z}] = 4$. The tower law then gives $12 = 4 \cdot [4\mathbb{Z} : 12\mathbb{Z}]$, so $[4\mathbb{Z} : 12\mathbb{Z}] = 3$.
+
+  The third index can also be seen as a fibre of the map $\rho(g + 12\mathbb{Z}) = g + 4\mathbb{Z}$. The fibre over the point $4\mathbb{Z}$ is the set of residue classes modulo $12$ that consist of multiples of $4$: the classes of $0$, $4$ and $8$. Each of the four residue classes modulo $4$ is cut into three residue classes modulo $12$ in the same way.
+lean:
+  path: lean/Arche/Developments/LagrangeEqualCosets/Check09.lean
+  declaration: Arche.Developments.LagrangeEqualCosets.Check09.certificate
+  status: uncertified
+  reason: certificate not yet written

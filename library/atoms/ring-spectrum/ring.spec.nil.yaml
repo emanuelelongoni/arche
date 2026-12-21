@@ -2,15 +2,33 @@ id: ring.spec.nil
 kind: definition
 cluster: ring-spectrum
 status: draft
-body: A nilpotent element has a positive power equal to zero. A ring is reduced if the only nilpotent
-  is zero. Here a square-zero thickening is a surjective unital ring map q whose kernel has xy = 0
-  for any two kernel elements. A lift of b is an element sent to b.
+body: |-
+  *Powers*
+
+  Let $R$ be a ring with identity and $a\in R$. Multiplication need not commute. Call $a$ nilpotent if $a^n=0$ for some positive integer $n$. The smallest such $n$ is its index of nilpotence. For instance, modulo four we have $2\ne0$ and $2^2=0$, so the class of two has index two.
+
+  A ring is reduced if the only nilpotent is zero.
+
+  *Thickenings and lifts*
+
+  Here a square-zero thickening is a surjective unital ring map q whose kernel has xy = 0 for any two kernel elements. A lift of b is an element sent to b.
 source:
   path: library/sources/R.p058-061.spectrum.json
   part: nil
 references:
 - arche.spec.thickening
 requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Interpret powers in an associative ring even when matrix products depend on order.
 - atom: ring.residues.quotient
   capability: read
-  reason: Read the ring and unital map conventions.
+  reason: Read the quotient terminology for commutative examples of thickenings. The power test itself needs
+    no quotient.
+title: Nilpotence, reduced rings and square-zero thickenings
+gist: A reduced ring has no nonzero nilpotents. In a square-zero thickening, any two lifts of the same element differ by an element whose square is zero.
+parts:
+- id: powers
+  title: Powers
+- id: lifts
+  title: Thickenings and lifts

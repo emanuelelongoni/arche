@@ -1,0 +1,19 @@
+id: ring.divisors.geometric-inverse
+kind: statement
+cluster: zero-divisors
+status: draft
+title: A finite inverse from nilpotence
+gist: A vanishing power lets a geometric sum undo subtraction from the identity.
+body: |-
+  Let $R$ be a ring with identity, $a\in R$ and $n\ge1$ with $a^n=0$. Then $1-a$ is a unit with two-sided inverse $S=\sum_{i=0}^{n-1}a^i$, where $a^0=1$. Multiplication in $R$ need not commute.
+source:
+  path: library/evidence/ring-nilpotents.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.nil
+  capability: recognise
+  reason: Recognise that any vanishing positive power supplies a possible cutoff.
+- atom: ring.divisors.ring
+  capability: read
+  reason: The constant term of the inverse uses the identity of the ring.

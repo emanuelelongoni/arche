@@ -1,0 +1,68 @@
+id: ring.divisors.geometric-inverse.proof
+kind: proof
+cluster: zero-divisors
+status: draft
+title: Cancellation in the finite geometric sum
+gist: Only the two end terms survive multiplication on either side.
+body: |-
+  *The idea*
+
+  For a nilpotent element $a$ choose a positive integer $n$ with $a^n=0$. We want multiplication by $1-a$ to leave just $1$. Starting with $1$ produces an unwanted $-a$. Adding $a$ removes it but leaves $-a^2$. Continuing in this way makes sense because the unwanted power will eventually be zero.
+
+  *The argument*
+
+  *Step 1.* Both $aS$ and $Sa$ equal $\sum_{i=1}^{n}a^i$. Take the sum
+  $$S=\sum_{i=0}^{n-1}a^i.$$
+  Multiplying on the left or on the right shifts the exponent by one, since $aa^i=a^{i+1}=a^ia$. Distributivity therefore gives
+  $$aS=\sum_{i=0}^{n-1}aa^i=\sum_{i=1}^n a^i=\sum_{i=0}^{n-1}a^ia=Sa.$$
+  No interchange of distinct ring elements was needed.
+
+  *Step 2.* The two products with $1-a$ equal $1-a^n$. The shift tells us exactly which terms cancel. With $B=\sum_{i=1}^{n-1}a^i$ we have $S=1+B$ and $aS=Sa=B+a^n$, so
+  $$(1-a)S=S-aS=(1+B)-(B+a^n)=1-a^n=S-Sa=S(1-a).$$
+  For $n=1$ the middle sum $B$ is empty and contributes zero.
+
+  *Step 3.* The sum is a two-sided inverse. Substitute $a^n=0$ to obtain both products equal to $1$. Checking both sides matters because the ambient ring may be noncommutative. $\blacksquare$
+source:
+  path: library/evidence/ring-nilpotents.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Distribute over the two finite sums without interchanging arbitrary factors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: shift
+  title: Shift the sum
+  output: Both $aS$ and $Sa$ equal $\sum_{i=1}^{n}a^i$.
+- id: cancel
+  title: Cancel the overlap
+  output: The two products with $1-a$ equal $1-a^n$.
+  after:
+  - shift
+- id: unit
+  title: Use the cutoff
+  output: The sum is a two-sided inverse.
+  after:
+  - cancel
+hypotheses:
+- hypothesis: R is an associative ring with identity and a belongs to R.
+  used_in:
+  - shift
+  - cancel
+  - unit
+- hypothesis: The integer n is positive.
+  used_in:
+  - cancel
+- hypothesis: The nth power of a is zero.
+  used_in:
+  - unit
+lean:
+  path: lean/Arche/Lessons/Rings/Nilpotents.lean
+  declaration: Arche.Nilpotents.geometric
+  scope: The proof expands both shifted sums, aligns the endpoints and constructs a unit with the stated inverse.
+proves: ring.divisors.geometric-inverse

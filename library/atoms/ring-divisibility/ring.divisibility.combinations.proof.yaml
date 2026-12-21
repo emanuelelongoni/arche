@@ -3,30 +3,27 @@ kind: proof
 cluster: ring-divisibility
 status: draft
 title: The least positive combination
-gist: Division with a strict remainder forces a minimal positive combination to divide every entry.
-body: '*The idea*
+gist: The smallest positive combination forces every division remainder to vanish.
+body: |-
+  *The idea*
 
-
-  For a finite list of integers aᵢ, let U consist of sums of integer multiples of the entries. It contains
-  zero, and subtraction and integer scaling stay in U by performing those operations on the coefficients.
-
+  For a finite list of integers $a_1,\ldots,a_m$, let
+  $$U=\left\{\sum_i x_i a_i : x_i\in\mathbb Z\right\}.$$
+  It contains zero by taking all coefficients zero. Each entry belongs to U by taking coefficient 1 at its position and 0 elsewhere. Subtraction and integer scaling stay in U by performing these operations on the coefficients. So if we divide an entry by a positive member of U, even the remainder belongs to U.
 
   *The argument*
 
+  *Step 1.* There is a nonnegative combination d, chosen least positive whenever possible. If every entry is zero, including the empty list, then U contains only zero. Take d=0. Otherwise either a nonzero entry or its negative is positive. Well-ordering now gives a least positive member d of U.
 
-  *Step 1.* Unless all entries vanish, U has a least positive member d. If all entries vanish then U={0}.
-  Take d=0 in this case. Otherwise a nonzero entry or its negative supplies a positive combination, so
-  well-ordering gives a least one.
+  *Step 2.* The number d divides every entry. When d=0 every entry equals $0\cdot d$. Otherwise divide each entry by d:
+  $$a_i=q_i d+r_i,\qquad 0\le r_i<d.$$
+  Since both $a_i$ and d belong to U, so does $r_i=a_i-q_i d$. A positive remainder would contradict minimality. Thus all remainders vanish. The strict upper bound matters because a remainder equal to d would give no contradiction.
 
+  *Step 3.* The number d is the nonnegative gcd and the combinations are exactly its multiples. Any common divisor divides each summand of each combination. In particular it divides d. Together with the preceding divisibilities this gives both gcd properties. Two nonnegative integers satisfying them divide each other and thus agree by [[grp.order.eg-preorders-on-groups]], since a difference of sign cannot distinguish two nonnegative values.
 
-  *Step 2.* The number d divides every entry. In the zero case each entry is 0 times d. Otherwise divide
-  aᵢ by d to get aᵢ=qd+r with 0≤r<d. Then r=aᵢ−qd belongs to U. A positive remainder would be smaller
-  than d, so r=0. Allowing equality in the upper bound would defeat this argument.
-
-
-  *Step 3.* The number d is the nonnegative gcd and U=dℤ. Any common divisor divides each combination
-  and in particular d. Thus d has the gcd property. Since d divides each entry it divides every combination.
-  Conversely all multiples of d belong to U by scaling its coefficients. $\blacksquare$'
+  Every combination is divisible by d. Conversely if $d=\sum_i x_i a_i$, multiplying all coefficients by k gives
+  $$kd=\sum_i(kx_i)a_i.$$
+  Thus $U=d\mathbb Z$. For 6 and 15 the combination $15-2\cdot6=3$ and the fact that 3 divides both entries show that the attainable integers are exactly the multiples of 3. $\blacksquare$
 source:
   path: library/evidence/integer-divisibility.md
   original: true
@@ -35,6 +32,9 @@ requires:
 - atom: ring.coprime.lists
   capability: apply
   reason: Account for the list without a greatest positive common divisor.
+- atom: grp.order.eg-preorders-on-groups
+  capability: apply
+  reason: Prove uniqueness of the nonnegative generator from divisibility in both directions.
 parts:
 - id: idea
   title: The idea
@@ -43,7 +43,7 @@ parts:
 steps:
 - id: s1
   title: Minimum
-  output: Unless all entries vanish, U has a least positive member d.
+  output: There is a nonnegative combination d, chosen least positive whenever possible.
   after: []
 - id: s2
   title: Remainder
@@ -52,7 +52,7 @@ steps:
   - s1
 - id: s3
   title: Generator
-  output: The number d is the nonnegative gcd and U=dℤ.
+  output: The number d is the nonnegative gcd and the combinations are exactly its multiples.
   after:
   - s1
   - s2
@@ -65,12 +65,17 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/IntegerDivisibility.lean
   declaration: Arche.IntegerDivisibility.combinationGcd
-  scope: A nonnegative common divisor divisible by every common divisor, its coefficients, the set equality
-    pointwise and the zero case.
+  scope: The least positive construction gives the gcd divisibilities, uniqueness among nonnegative candidates,
+    a representing combination and all its multiples, including the zero case.
 proves: ring.divisibility.combinations
 techniques:
-- atom: tech.choose-an-extremal-object
-  citation: A nonzero remainder would improve the least positive choice.
+- atom: tech.take-least-exponent-and-divide
+  citation: Divide each entry by the minimum and use the smaller remainder.
   span:
   - s1
   - s2
+relations:
+- relation: illuminates
+  target: grp.foundations.subgroups-of-z.proof-least-positive-element
+  reason: The subgroup proof starts with an arbitrary subgroup. Here the coefficients exhibit closure
+    and supply a representation of the minimum.

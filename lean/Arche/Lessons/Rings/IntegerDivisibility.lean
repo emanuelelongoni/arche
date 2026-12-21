@@ -54,15 +54,17 @@ def Comb (a : Fin m → ℤ) (z : ℤ) := ∃ x : Fin m → ℤ, ∑ i, x i * a 
 
 theorem combinationGcd (a : Fin m → ℤ) :
     ∃ d : ℤ, 0 ≤ d ∧ (∀ i, d ∣ a i) ∧ (∀ c : ℤ, (∀ i, c ∣ a i) → c ∣ d) ∧
-      Comb a d ∧ (∀ z, Comb a z ↔ d ∣ z) ∧ ((∀ i, a i = 0) → d = 0) := by
+      Comb a d ∧ (∀ z, Comb a z ↔ d ∣ z) ∧ ((∀ i, a i = 0) → d = 0) ∧
+      (∀ e : ℤ, 0 ≤ e → (∀ i, e ∣ a i) → (∀ c : ℤ, (∀ i, c ∣ a i) → c ∣ e) → d = e) := by
   classical
   have divides (c : ℤ) (hc : ∀ i, c ∣ a i) (z) (hz : Comb a z) : c ∣ z := by
     obtain ⟨x,rfl⟩ := hz
     exact Finset.dvd_sum fun i _ => dvd_mul_of_dvd_right (hc i) _
   have finish (d : ℤ) (hd : 0 ≤ d) (hc : Comb a d) (h : ∀ i, d ∣ a i) :
       (∀ c : ℤ, (∀ i, c ∣ a i) → c ∣ d) ∧ Comb a d ∧
-      (∀ z, Comb a z ↔ d ∣ z) ∧ ((∀ i, a i = 0) → d = 0) := by
-    refine ⟨fun c h' => divides c h' d hc, hc, fun z => ⟨divides d h z, ?_⟩, ?_⟩
+      (∀ z, Comb a z ↔ d ∣ z) ∧ ((∀ i, a i = 0) → d = 0) ∧
+      (∀ e : ℤ, 0 ≤ e → (∀ i, e ∣ a i) → (∀ c : ℤ, (∀ i, c ∣ a i) → c ∣ e) → d = e) := by
+    refine ⟨fun c h' => divides c h' d hc, hc, fun z => ⟨divides d h z, ?_⟩, ?_, ?_⟩
     · rintro ⟨k,rfl⟩
       obtain ⟨x,rfl⟩ := hc
       refine ⟨fun i => x i*k, ?_⟩
@@ -70,6 +72,10 @@ theorem combinationGcd (a : Fin m → ℤ) :
       exact Finset.sum_congr rfl fun _ _ => by ring
     · intro hz
       exact zero_dvd_iff.mp (divides 0 (by simp [hz]) d hc)
+    · intro e he hec hemax
+      have hde := hemax d h
+      have hed := divides e hec d hc
+      exact Int.dvd_antisymm hd he hde hed
   by_cases zero : ∀ i, a i = 0
   · exact ⟨0, le_rfl, by simp [zero], finish 0 le_rfl ⟨fun _ => 0, by simp⟩ (by simp [zero])⟩
   push Not at zero
@@ -143,24 +149,41 @@ theorem coefficients {a b d u v : ℤ} (hd : d ≠ 0) (ha : d ∣ a) (hb : d ∣
 theorem positiveFactors {p : ℤ} (hp : 1 < p) :
     (∀ x y : ℤ, 0 < x → 0 < y → p = x*y → x = 1 ∨ y = 1) ↔
     (∀ x y : ℤ, p ∣ x*y → p ∣ x ∨ p ∣ y) := by
-  have pn : p ≠ 0 := by omega
-  have nu : ¬IsUnit p := by rw [Int.isUnit_iff]; omega
+  have hpos : 0 < p := by omega
   constructor
-  · intro h
-    have hi : Irreducible p := by
-      refine ⟨nu, ?_⟩
-      intro x y he
-      have hxy : x ≠ 0 ∧ y ≠ 0 := mul_ne_zero_iff.mp (he ▸ pn)
-      have := h |x| |y| (abs_pos.mpr hxy.1) (abs_pos.mpr hxy.2)
-        (by rw [← abs_mul, ← he, abs_of_pos (by omega : 0 < p)])
-      rw [Int.isUnit_iff,Int.isUnit_iff]
-      simp only [abs_eq_max_neg] at this
-      omega
-    exact fun _ _ => hi.prime.dvd_or_dvd
-  · intro h x y hx hy he
-    have hi : Irreducible p := (show Prime p from ⟨pn,nu,fun {a b} => h a b⟩).irreducible
-    have := hi.isUnit_or_isUnit he
-    rw [Int.isUnit_iff,Int.isUnit_iff] at this
-    omega
+  · intro test x y hd
+    by_cases h : p ∣ x
+    · exact Or.inl h
+    right
+    have hc : Comb ![p,x] 1 := by
+      apply (coprime _).mp
+      intro c hcp hcommon
+      obtain ⟨k,hk⟩ := (show c ∣ p from hcommon 0)
+      have hkpos : 0 < k := pos_of_mul_pos_right (hk ▸ hpos : 0 < c * k) hcp.le
+      rcases test c k hcp hkpos hk with hc | h1
+      · exact hc
+      · rw [h1, mul_one] at hk
+        exact (h (hk.symm ▸ (show c ∣ x from hcommon 1))).elim
+    obtain ⟨w, hw⟩ := hc
+    simp [Fin.sum_univ_two] at hw
+    have hy : y = p * (w 0 * y) + w 1 * (x * y) := by linear_combination -y * hw
+    rw [hy]
+    exact dvd_add (dvd_mul_right _ _) (dvd_mul_of_dvd_right hd _)
+  · intro prime x y hx hy he
+    rcases prime x y (he ▸ dvd_refl p) with h | h
+    · have hxp := Int.dvd_antisymm hx.le hpos.le (dvd_of_mul_right_eq _ he.symm) h
+      right
+      apply mul_left_cancel₀ hx.ne'
+      rw [← he, mul_one, hxp]
+    · have hyp := Int.dvd_antisymm hy.le hpos.le (dvd_of_mul_left_eq _ he.symm) h
+      left
+      apply mul_right_cancel₀ hy.ne'
+      rw [← he, one_mul, hyp]
+
+theorem examplePair :
+    (30 : ℤ) ∈ bounded 6 15 ∧ (6:ℤ)*15/30 = 3 ∧ (6:ℤ)*15/3 = 30 ∧
+    (6:ℤ) ∣ 180 ∧ (15:ℤ) ∣ 180 ∧ ¬(180:ℤ) ∣ 6*15 := by
+  unfold bounded
+  norm_num
 
 end Arche.IntegerDivisibility

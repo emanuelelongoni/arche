@@ -1635,7 +1635,7 @@
         "ring.divisibility.quotient.proof"
       ],
       "print": {
-        "fault": "reported",
+        "fault": "misprint",
         "note": "From b=xa the quotient is printed as a/b. It is b/a. Uniqueness also needs a nonzero, since 0=x0 for every x.",
         "corrected": [
           "ring.divisibility.quotient"
@@ -1672,7 +1672,7 @@
         "ring.divisibility.positive-factors.proof"
       ],
       "print": {
-        "fault": "reported",
+        "fault": "incomplete",
         "note": "The printed irreducibility condition fails over all integers, because a=(-1)(-a). The factors must be positive, or the condition must allow unit factors.",
         "corrected": [
           "ring.divisibility.positive-factors"
@@ -1691,10 +1691,11 @@
       "status": "exact",
       "atoms": [
         "ring.divisibility.duality",
-        "ring.divisibility.duality.proof"
+        "ring.divisibility.duality.proof",
+        "ring.divisibility.six-fifteen"
       ],
       "print": {
-        "fault": "reported",
+        "fault": "false",
         "note": "For 0 and 6 the common divisors 1 and 2 have the same image 0. For nonzero inputs use signed divisors. With positive divisors and multiples use the absolute product.",
         "corrected": [
           "ring.divisibility.duality",
@@ -1715,7 +1716,14 @@
       "atoms": [
         "grp.foundations.lattice-of-z"
       ],
-      "note": "Apply the nonnegative result to absolute values. Signs do not affect the positive common divisors or multiples."
+      "note": "Pass to absolute values. Use gcd(0,0)=0 and lcm(a,0)=0.",
+      "print": {
+        "fault": "edge-case",
+        "note": "For (0,0) every positive integer is a common divisor and there is no greatest one. The gcd convention assigns 0.",
+        "corrected": [
+          "grp.foundations.lattice-of-z"
+        ]
+      }
     },
     {
       "ticket": 419,

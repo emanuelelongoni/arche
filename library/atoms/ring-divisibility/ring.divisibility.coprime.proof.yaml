@@ -4,23 +4,18 @@ cluster: ring-divisibility
 status: draft
 title: Testing the least combination against one
 gist: The least positive combination cannot exceed one for a relatively prime list.
-body: '*The idea*
+body: |-
+  *The idea*
 
-
-  For a finite integer list, compare the divisors of the entries with the divisors of an integer combination.
-
+  Every positive common divisor of an integer list survives all integer combinations. The least positive combination, when it exists, goes further and divides all the entries itself. This lets one equation replace a search through all possible divisors.
 
   *The argument*
 
+  *Step 1.* A relatively prime list has a combination equal to one. The entries cannot all vanish since then 2 would divide every entry. By [[ring.divisibility.combinations.proof]], the least positive combination divides every entry, using a remainder strictly smaller than that combination. Relative primality forces it to be 1.
 
-  *Step 1.* A relatively prime list has a combination equal to one. The entries cannot all vanish since
-  then 2 would divide every entry. By [[ring.divisibility.combinations.proof]], the least positive combination
-  divides every entry, using a remainder strictly smaller than that combination. Relative primality forces
-  it to be 1.
-
-
-  *Step 2.* A combination equal to one forces relative primality. Every positive common divisor divides
-  each summand, hence divides their sum 1. The only possible positive divisor is 1. $\blacksquare$'
+  *Step 2.* A combination equal to one forces relative primality. Write the equation as $\sum_i x_i a_i=1$. If c is a positive common divisor, write $a_i=cb_i$. Then
+  $$1=\sum_i x_i(cb_i)=c\sum_i x_i b_i.$$
+  Thus c divides 1. The only possible positive divisor is 1. $\blacksquare$
 source:
   path: library/evidence/integer-divisibility.md
   original: true
@@ -45,8 +40,7 @@ steps:
 - id: s2
   title: Sufficiency
   output: A combination equal to one forces relative primality.
-  after:
-  - s1
+  after: []
 hypotheses:
 - hypothesis: The list consists of finitely many integers
   used_in:

@@ -1,0 +1,96 @@
+id: grp.actions.product-fibre-is-a-coset-iff-abelian-overlap.proof-translate-to-the-antidiagonal
+kind: proof
+cluster: actions
+status: draft
+title: Translating the fibre to the antidiagonal
+gist: Separate translations on the two sides reduce cosethood to closure of the inverse graph.
+requires:
+- atom: grp.actions.product-fibre-is-a-coset-iff-abelian-overlap
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Multiply pairs in the same order in both coordinates.
+- atom: grp.cosets.product-fibre-inverse
+  capability: apply
+  reason: Parametrise the entire fibre by the overlap.
+- atom: grp.cosets.conjugate-of-coset
+  capability: apply
+  reason: Track the subgroup when a coset is translated on the other side.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Recognise the equality of the two orders of multiplication.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.actions.product-fibre-is-a-coset-iff-abelian-overlap
+steps:
+- id: translate
+  output: With $D=\{(x,x^{-1}):x\in I\}$, we have $F_e=D$ and $F_g=(h,e)D(e,k)$.
+- id: sides
+  output: For either choice of side, $F_g$ is a coset of some subgroup exactly when $D$ is.
+  after:
+  - translate
+- id: identity
+  output: For $D$, either coset condition is equivalent to being a subgroup.
+  after:
+  - translate
+- id: closure
+  output: The set $D$ is a subgroup exactly when $I$ is abelian.
+  after:
+  - identity
+  - sides
+hypotheses:
+- hypothesis: $H,K\le G$.
+  used_in:
+  - translate
+  - closure
+- hypothesis: $g=hk$, $h\in H$, $k\in K$.
+  used_in:
+  - translate
+  - sides
+- hypothesis: The ambient group is the ordinary direct product.
+  used_in:
+  - translate
+  - closure
+techniques:
+- atom: tech.translate-by-an-element
+  citation: Remove the two outer factors on their respective sides.
+  span:
+  - translate
+  - sides
+- atom: tech.expand-and-cancel
+  citation: Compare coordinate multiplication with inversion of the product.
+  span:
+  - closure
+parts:
+- id: idea
+  title: The idea
+  reason: The identity fibre turns a question about unspecified subgroups into a closure test.
+- id: argument
+  title: The argument
+  reason: The two translations must preserve cosethood before we can use that test.
+body: |-
+  *The idea*
+
+  Let $H,K\le G$, $I=H\cap K$ and $g=hk$ with $h\in H$, $k\in K$. The fibre over $e$ contains the identity pair. That makes cosethood particularly easy to test there. To reach it we must undo $h$ on the left and $k$ on the right.
+
+  *The argument*
+
+  *Step 1.* With $D=\{(x,x^{-1}):x\in I\}$, we have $F_e=D$ and $F_g=(h,e)D(e,k)$. The first equality follows from $uv=e$. For the second, [[grp.cosets.product-fibre-inverse]] gives all pairs $(hx,x^{-1}k)$, exactly the displayed two-sided translate.
+
+  *Step 2.* For either choice of side, $F_g$ is a coset of some subgroup exactly when $D$ is. For elements $a,b,c$ of any group and a subgroup $U$, moving the outside factors past the subgroup gives
+  $$a(cU)b=(acb)(b^{-1}Ub),\qquad a(Uc)b=(aUa^{-1})(acb).$$
+  Both conjugates are subgroups by [[grp.cosets.conjugate-of-coset]]. This proves preservation in one direction. Translate back by $a^{-1}$ on the left and $b^{-1}$ on the right for the converse. Use $a=(h,e)$ and $b=(e,k)$ here.
+
+  *Step 3.* For $D$, either coset condition is equivalent to being a subgroup. A coset containing the identity equals its subgroup. Indeed if $e\in cU$ or $e\in Uc$, then $c^{-1}\in U$, hence $c\in U$. Conversely any subgroup is its own identity coset on either side.
+
+  *Step 4.* The set $D$ is a subgroup exactly when $I$ is abelian. Inverses stay in $D$, since $(x,x^{-1})^{-1}=(x^{-1},x)$. The product of the pairs belonging to $x,y\in I$ is $(xy,x^{-1}y^{-1})$. It belongs to $D$ precisely when $x^{-1}y^{-1}=(xy)^{-1}=y^{-1}x^{-1}$, or $xy=yx$. Requiring this for every pair proves the equivalences and the assertion for $F_e$. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Actions/Antidiagonal.lean
+  declaration: Arche.Lessons.Actions.Antidiagonal.criterion
+  scope: shiftLeft, shiftRight and undo transport both predicates in both directions. throughOne reduces to
+    a subgroup, middle describes the inverse graph and anti tests closure. criterion proves all three equivalences.
+references:
+- grp.cosets.conjugate-of-coset
+- grp.cosets.product-fibre-inverse

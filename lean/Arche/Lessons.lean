@@ -356,3 +356,7 @@ import Arche.Lessons.Cosets.OverlapConjugacy
 import Arche.Lessons.Cosets.DoubleConsequences
 import Arche.Lessons.Cosets.IndexTests
 import Arche.Lessons.Cosets.ProductExamples
+import Arche.Lessons.Actions.Antidiagonal
+import Arche.Lessons.Actions.CommutingTorsors
+import Arche.Lessons.Actions.OrbitCoordinates
+import Arche.Lessons.Actions.TransporterSides

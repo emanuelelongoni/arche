@@ -23,6 +23,9 @@ explanation: |-
 
   Step 2 uses the hypothesis that $s$ is a homomorphism at one point, to make the image a subgroup. With that, the image is a subgroup with one element in each coset, which is a complement.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified: for every group G, normal subgroup N and map s from G/N to G with π ∘ s = id, s is injective and every coset of N contains exactly one element of the range of s (options 0 and 1); and for G = Equiv.Perm (Fin 3), N = the alternating group, there is such an s (sending the identity coset to a 3-cycle and the other coset to a transposition) whose range is not the carrier of a subgroup, is not a complement of N, and whose value at the identity coset is not 1 (options 2, 3 and 4 fail)."
+  path: lean/Arche/Developments/ProductsComplementHomomorphicSection/Check05.lean
+  declaration: Arche.Developments.ProductsComplementHomomorphicSection.Check05.certificate
+  scope: "For any group homomorphism with a right inverse, proves injectivity and unique representation in each fibre. In S₃ a choice constant on sign fibres preserves sign and misses the identity, so its range cannot be a subgroup or complement and it is not normalised. Uses parity to represent S₃/A₃."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: GPT-6.3 Astra

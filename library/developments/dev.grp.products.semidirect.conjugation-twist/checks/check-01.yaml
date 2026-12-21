@@ -32,6 +32,9 @@ explanation: |-
 
   In $C_6$ the rule is $(nh)(mk) = (nm)(hk)$, with nothing twisted: $(g^2 g^3)(g^2 g^3) = (g^2)^2 (g^3)^2 = (g^2)^2$, since $(g^3)^2 = g^6 = e$. Compare the first row with the last. Both square the element with coordinates $(1, 1)$. In $S_3$ the square is the identity, and in $C_6$ it is not.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified. In Equiv.Perm (Fin 3) with c = (1 2 3) and t = (1 2), composed right to left: (c t)(c t) = 1, c² (c t) = t, t c = c² t and (c² t)(c t) = c, and each of the six elements is c^a t^b for exactly one (a, b) with a < 3 and b < 2, so that the keyed pair is the only correct entry in each row. In a cyclic group of order 6 with generator g: (g² g³)(g² g³) = (g²)² (g³)⁰, and the elements (g²)^a (g³)^b with a < 3, b < 2 are pairwise distinct."
+  path: lean/Arche/Developments/ProductsSemidirectConjugationTwist/Check01.lean
+  declaration: Arche.Developments.ProductsSemidirectConjugationTwist.Check01.certificate
+  scope: "Computes all five products in normal-form exponents modulo 3 and 2, using inversion for S₃ and the trivial action for C₆. Takes the two normal forms and their multiplication rules as given."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

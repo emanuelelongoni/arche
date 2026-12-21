@@ -17,7 +17,7 @@ body: |-
 
   *Step 2.* $\langle x \rangle$ is a complement of $N$, it is infinite cyclic, and $G = N \rtimes \langle x \rangle$. By [[grp.products.split-iff-section]], $\langle x \rangle$ is a complement of $N$, and $s$ is an isomorphism from $G/N$ onto it, so $\langle x \rangle$ is infinite cyclic. Then $G = N \rtimes \langle x \rangle$ by [[grp.products.internal-semidirect-product]].
 
-  *Step 3.* Every complement of $N$ is $\langle y \rangle$ for some $y$ with $yN$ a generator of $G/N$. If $K$ is any complement, $\pi|_K : K \to G/N$ is an isomorphism by [[grp.products.split-iff-section]], so $K$ is infinite cyclic, $K = \langle y \rangle$, and $\pi(y) = yN$ generates $G/N$. $\blacksquare$
+  *Step 3.* Every complement of $N$ is $\langle y \rangle$ for some $y$ with $yN$ a generator of $G/N$. If $K$ is any complement, $\pi|_K : K \to G/N$ is an isomorphism by [[grp.products.split-iff-section]], so $K$ is cyclic, $K = \langle y \rangle$, and $\pi(y) = yN$ generates $G/N$. $\blacksquare$
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 361
@@ -51,6 +51,9 @@ requires:
 - atom: grp.products.split-iff-section
   capability: apply
   reason: Use the image of a section as a complement and identify each complement with the quotient.
+- atom: grp.products.internal-semidirect-product
+  capability: read
+  reason: Step 2 passes from $N$ and its complement $\langle x \rangle$ to the decomposition $G = N \rtimes \langle x \rangle$ that this theorem describes.
 - atom: grp.foundations.generated-subgroup
   capability: apply
   reason: Read the image of the section as the subgroup of powers of the lifted generator.

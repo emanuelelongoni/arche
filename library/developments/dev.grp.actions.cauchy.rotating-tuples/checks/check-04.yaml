@@ -19,6 +19,9 @@ explanation: |-
 
   The order is: the set and its size; the action; the fixed tuples; the congruence; the element. The sentences follow the steps of the proof, with Steps 2 and 3 in one sentence and the end of Step 5 joined to Step 6.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "For every finite group G and every prime p dividing |G|: the five sentences in the keyed order form a valid chain, each proved from the ones before it, ending in an element of order p. That is: the tuples with product the identity number |G|^(p-1), which p divides; rotation gives an action of a cyclic group of order p on them; the fixed tuples are the constant ones on a with a^p = e; their number is congruent modulo p to the number of all the tuples, hence a multiple of p; and since the constant tuple on the identity is fixed there is another, whose entry has order p. Not a formal statement, and not to be certified: that no other order of the sentences is a proof. That rests on the wording, as the explanation says."
+  path: lean/Arche/Developments/ActionsCauchyRotatingTuples/Check04.lean
+  declaration: Arche.Developments.ActionsCauchyRotatingTuples.Check04.certificate
+  scope: "For every finite group and prime dividing its order, proves the tuple count and divisibility, rotation action by cyclic residues, fixed-tuple characterization, congruence, lower bound and existence of a nonidentity root of order p. Uses the tuple cardinality theorem. Uniqueness of the sentence order depends on wording and is outside the theorem."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

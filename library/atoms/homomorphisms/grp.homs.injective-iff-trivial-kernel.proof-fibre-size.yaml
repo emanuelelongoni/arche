@@ -37,9 +37,9 @@ requires:
 - atom: grp.homs.hom-preserves-structure
   capability: apply
   reason: Identify the singleton kernel with the identity singleton using preservation of the identity.
-title: All fibres have the size of the kernel
-gist: The kernel is one of the fibres and every other fibre is a copy of it, so one fibre is a single
-  point exactly when all of them are.
+title: All non-empty fibres have the size of the kernel
+gist: The kernel is one of the fibres and every other non-empty fibre is a copy of it, so the kernel is
+  a single point exactly when all of them are.
 parts:
 - id: idea
   title: The idea
@@ -72,6 +72,6 @@ hypotheses:
   note: Through grp.homs.fibres-of-homomorphism, whose proof inverts elements of G.
 techniques:
 - atom: tech.fibres-are-cosets
-  citation: 'Used for all fibres at once: each is a coset of the kernel and so has its size.'
+  citation: 'Used for all non-empty fibres at once: each is a coset of the kernel and so has its size.'
   span:
   - s1

@@ -26,6 +26,9 @@ explanation: |-
 
   In rows 1, 2 and 4 the coset contains no element of its own order, so by the statement $N$ has no complement in $G$. In rows 3 and 5 the coset passes the test, and that alone decides nothing. In row 3 there is a complement, $\lbrace 0, 2, 4 \rbrace$, which contains one element of each of the three cosets of $N$. In row 5 there is none, by row 4: the two rows have the same $G$ and $N$.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified. For each of the five named cosets, in ZMod 4, the quaternion group of order 8, ZMod 6 and the dihedral group of order 8: the order of the coset in the quotient group is the first table entry, and the minimum of the orders of its (two) elements is the second. For the explanation: {0, 2, 4} is a complement of {0, 3} in ZMod 6, and the centre of the dihedral group of order 8 has no complement."
+  path: lean/Arche/Developments/ProductsComplementsNoCopyInside/Check02.lean
+  declaration: Arche.Developments.ProductsComplementsNoCopyInside.Check02.certificate
+  scope: "All five rows by first positive powers entering the listed subgroup and first returns to the identity for both lifts, including the minimum. Uses the given coset descriptions. Complement examples in the explanation are outside scope."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

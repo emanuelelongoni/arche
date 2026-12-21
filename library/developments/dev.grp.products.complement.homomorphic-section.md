@@ -179,7 +179,7 @@ The example below applies this to the projection $\pi : G \to G/N$. Its third pa
 
 ::atom grp.products.eg-quotient-map-as-family-of-torsors
 
-So every section, homomorphic or not, lays $G$ out as the set $G/N \times N$. It is a bijection of the same kind as the one a transversal gave in the development on Lagrange's theorem. Asking the section to be a homomorphism is asking that the layout respect the product in the coordinate $G/N$: that the representative of a product be the product of the representatives.
+So every section, homomorphic or not, lays $G$ out as the set $G/N \times N$. It is a bijection of the same kind as the one a transversal gave in the development on Lagrange's theorem. In the coordinate $G/N$ the layout respects the product whatever the section, because $\pi$ is a homomorphism. The section matters in the coordinate $N$. The product of the representatives $s(x)\, s(y)$ lies in the coset $xy$, but it may differ from the representative $s(xy)$, by the factor $s(x)\, s(y)\, s(xy)^{-1}$ in $N$. Asking the section to be a homomorphism is asking that this factor be always $e$: that the representative of a product be the product of the representatives.
 
 By the statement quoted above, with $B = G/N$ and $D = N$, once one section $s$ is chosen the sections of $\pi$ are the maps $x \mapsto c(x)\, s(x)$, one for each function $c : G/N \to N$. That statement is about maps of sets. It does not say which functions $c$ carry a homomorphic section to another homomorphic section, and we do not pursue the question here.
 
@@ -199,7 +199,7 @@ The description by a section is the one that can be computed with. A homomorphic
 
 ## Work
 
-In the first problem the test on lifts has been carried out wrongly at one step, and you are asked to find it. The second asks whether the theorem of section 4 survives when the quotient is $\mathbb{Z} \times \mathbb{Z}$, which needs two generators. The last is harder: the lift that first suggests itself has the wrong order and must be replaced by one of its powers. Its solution uses the count that decides whether a subgroup of a finite group is a complement ([[grp.products.semidirect-finite-criterion]]).
+In the first problem the test on lifts has been carried out wrongly at one step, and you are asked to find it. The second asks whether the theorem of section 4 survives when the quotient is $\mathbb{Z} \times \mathbb{Z}$, which needs two generators. The last is harder: the lift that first suggests itself may have the wrong order, and then one of its powers has to be used in its place. Its solution uses the count that decides whether a subgroup of a finite group is a complement ([[grp.products.semidirect-finite-criterion]]).
 
 ::problem x.tech.split-with-a-section.03
 

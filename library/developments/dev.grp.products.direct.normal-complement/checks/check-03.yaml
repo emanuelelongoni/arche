@@ -20,6 +20,9 @@ blanks:
 explanation: |-
   The expressions $t = e \cdot t$ and $c = c \cdot e$ give $\rho(t) = e$ and $\rho(c) = c$. For the product, $tc = (t c t^{-1})\,t = c^{-1} t$, with $c^{-1} \in N$ and $t \in H$, so $\rho(tc) = c^{-1}$. But $\rho(t)\,\rho(c) = e \cdot c = c$, and $c \ne c^{-1}$ because $c$ has order $3$. So $\rho$ is not a homomorphism. This is Step 4 read in the other direction: $\rho(hn) = h n h^{-1}$ always, and it equals $\rho(h)\,\rho(n) = n$ only when $h$ and $n$ commute. Here $t$ and $c$ do not, and $H$ is not normal.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established in Equiv.Perm (Fin 3) with c the 3-cycle (1 2 3), t the transposition (1 2), N the alternating group and H = {1, t}: every element is n * h for exactly one n ∈ N and h ∈ H, so ρ is well defined; t * c * t⁻¹ = c⁻¹; ρ(t) = 1, ρ(c) = c, ρ(t * c) = c⁻¹; the four options 1, c, c⁻¹, t are distinct, so each other option in each blank is wrong; and ρ(t * c) ≠ ρ(t) * ρ(c)."
+  path: lean/Arche/Developments/ProductsDirectNormalComplement/Check03.lean
+  declaration: Arche.Developments.ProductsDirectNormalComplement.Check03.certificate
+  scope: "In S₃ proves coverage, the first-coordinate rule for every factorisation, all three values, distinct options and failure of multiplicativity. Uniqueness of the second factor by cancellation is implicit."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

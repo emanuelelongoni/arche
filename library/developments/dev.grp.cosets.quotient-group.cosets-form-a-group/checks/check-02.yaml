@@ -16,6 +16,9 @@ explanation: |-
 
   So normality is spent once, before any axiom is checked. For a subgroup that is not normal the argument stops at step 1: there is no operation for steps 2 to 5 to be about.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified, each step as an inference. Step 1: for a normal subgroup N of any group the rule on representatives is well defined, and for the subgroup {1, (1 2)} of Equiv.Perm (Fin 3) it is not. Steps 2 to 5: for any operation on the cosets that satisfies (aN)(bN) = abN, associativity, the identity N, the inverses and the rule for powers follow with no further hypothesis on N. Step 6: the number of left cosets is the index, and Lagrange's theorem, for every subgroup. Step 7: the criterion for equal cosets, for every subgroup. That the Lean statements are the prose steps, and that 'appeals to normality' means 'is not valid for an arbitrary subgroup', are readings that a certificate does not check."
+  path: lean/Arche/Developments/CosetsQuotientGroupCosetsFormAGroup/Check02.lean
+  declaration: Arche.Developments.CosetsQuotientGroupCosetsFormAGroup.Check02.certificate
+  scope: "For any subgroup, the representative rule defines an operation iff the subgroup is normal. Given the rule, the three axioms on representatives follow without a normality premise. Integer powers are preserved by any multiplicative map between groups. The index count (Nat.card), Lagrange product and coset criterion hold for arbitrary subgroups. That each step argues as the check describes is a reading of the proof."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

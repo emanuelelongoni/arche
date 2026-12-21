@@ -32,3 +32,9 @@ requires:
   capability: apply
   reason: Condition 2 of the definition is tested on one element of H and one element of the group, and
     fails.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Groups of order 2, 3 and 5 are cyclic, hence abelian, so none of them is a smaller witness.
+- atom: grp.classification.order-up-to-7
+  capability: read
+  reason: The list gives two groups of order 4, both abelian, which leaves no witness below order 6.

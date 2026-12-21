@@ -33,7 +33,7 @@ body: |-
 
   *Remarks*
 
-  Surjectivity is used only to reach every element of $X$, in Steps 2, 3 and 6. Steps 1, 4 and 5 hold for any map out of $G$, so (a) and (c) are equivalent for every map from a group to a set, when (c) is read for the non-empty fibres. That $G$ is a group is used in two places: in Step 6, where each axiom for $X$ is the image of the same axiom for $G$, and in Step 4, through the theorem on compatible partitions, whose description of the blocks is false for a monoid ([[grp.cosets.false-compatible-partition-in-a-monoid]]). The quotient group $G/N$ is not used anywhere, and neither is any theorem about homomorphisms: the group $X$ and the homomorphism $f$ are produced by the argument.
+  Surjectivity is used to reach every element of $X$, in Steps 2, 3 and 6, and once more in Step 7, to say that the homomorphism is onto. Steps 1, 4 and 5 hold for any map out of $G$, so (a) and (c) are equivalent for every map from a group to a set, when (c) is read for the non-empty fibres. That $G$ is a group is used in Step 6, where each axiom for $X$ is the image of the same axiom for $G$, and in Steps 4 and 5, through the theorem on compatible partitions. The description of the blocks in that theorem, which Step 4 uses, is false for a monoid ([[grp.cosets.false-compatible-partition-in-a-monoid]]). The quotient group $G/N$ is not used anywhere, and neither is any theorem about homomorphisms: the group $X$ and the homomorphism $f$ are produced by the argument.
 parts:
 - id: idea
   title: The idea
@@ -83,7 +83,8 @@ hypotheses:
   - s2
   - s3
   - s6
-  note: Each of these steps writes an arbitrary element of X as a value of f. s1, s4 and s5 do not use
+  - s7
+  note: s2, s3 and s6 write an arbitrary element of X as a value of f; s7 uses it to say that f is onto. s1, s4 and s5 do not use
     it.
 - hypothesis: X is a set
   used_in: []
@@ -113,6 +114,14 @@ relations:
   target: grp.cosets.false-compatible-partition-in-a-monoid
   reason: For a monoid a compatible partition need not consist of translates of the block of the identity,
     so the step from (a) to (c) has no analogue there.
+lean:
+  path: lean/Arche/Lessons/Homomorphisms/SurjectionWithMultiplyingFibres.lean
+  declaration: Arche.Lessons.Homomorphisms.SurjectionWithMultiplyingFibres.certificate
+  scope: >-
+    Follows the seven steps: step1 to step5 are Steps 1 to 5 and steps6and7 is Steps 6 and 7. In
+    Steps 4 and 5 the theorem on compatible partitions is replaced by Mathlib's correspondence between
+    congruences on a group and its normal subgroups. The remarks, among them the comparison with
+    monoids, are outside the theorem.
 source:
   path: docs/vision/maps/quotients.md
   original: true

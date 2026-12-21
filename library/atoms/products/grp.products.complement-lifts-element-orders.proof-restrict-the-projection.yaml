@@ -80,10 +80,13 @@ hypotheses:
 - hypothesis: $N$ has a complement $H$ in $G$
   used_in:
   - s1
-  - s2
-  note: The step s1 uses both conditions on $H$ through the cited isomorphism. The step s2 takes its element from $H$.
+  note: The step s1 uses both conditions on $H$ through the cited isomorphism. The step s2 uses only that $H$ is a subgroup and the isomorphism of s1.
 techniques:
 - atom: tech.transport-structure-along-an-isomorphism
   citation: Step 2 carries the order of a coset back along the isomorphism of the complement with the quotient.
   span:
   - s2
+lean:
+  path: lean/Arche/Lessons/Products/ComplementLiftsElementOrders.lean
+  declaration: Arche.Lessons.Products.ComplementLiftsElementOrders.certificate
+  scope: "Step 1 obtains the isomorphism of H with the quotient from the two conditions on H, through Mathlib, and checks that it is the restricted projection. Step 2 carries orders along it and the inclusion of H. Step 3 is the contrapositive. The remark is not covered."

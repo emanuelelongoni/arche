@@ -3,7 +3,7 @@ kind: statement
 cluster: products
 status: draft
 title: No complement in a group whose non-trivial subgroups all meet
-gist: A group in which no two subgroups other than the trivial one have trivial intersection, for instance one with a subgroup lying inside every non-trivial subgroup, has no normal subgroup with a complement except the trivial subgroup and the whole group.
+gist: A group in which no two subgroups other than the trivial one have trivial intersection, for instance one with a non-trivial subgroup lying inside every non-trivial subgroup, has no normal subgroup with a complement except the trivial subgroup and the whole group.
 body: |-
   *The statement*
 
@@ -28,7 +28,7 @@ parts:
   reason: This is the form in which the hypothesis is usually checked, by reading one subgroup off a list of all of them.
 - id: instances
   title: Where the hypothesis holds
-  reason: Two of the three groups have a subgroup inside every non-trivial subgroup and the third, the integers, has none and satisfies the hypothesis all the same.
+  reason: Two of the three groups have a non-trivial subgroup inside every non-trivial subgroup and the third, the integers, has none and satisfies the hypothesis all the same.
 source:
   path: docs/vision/maps/complements.md
   original: true
@@ -62,4 +62,8 @@ relations:
   reason: This statement is the reason the second form of that move is valid, in which every candidate for a complement contains one fixed subgroup.
 - relation: contrasts-with
   target: grp.products.complement-lifts-element-orders
-  reason: Both rule out a complement. That statement looks at the orders of the elements of one coset of one N; this one looks at the subgroups of G and rules out every N at once.
+  reason: Both rule out a complement. That statement looks at the orders of the elements of one coset of one N; this one looks at the subgroups of G and rules out every N other than {e} and G at once.
+lean:
+  path: lean/Arche/Lessons/Products/NoComplementWhenSubgroupsAllMeet.lean
+  declaration: Arche.Lessons.Products.NoComplementWhenSubgroupsAllMeet.certificate
+  scope: "For arbitrary subgroups, full product with a proper N forces H nontrivial, so the meeting hypothesis contradicts trivial intersection for nontrivial N. A common nontrivial subgroup implies the hypothesis. Normality is unnecessary. The examples are outside the proof."

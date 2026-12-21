@@ -28,6 +28,9 @@ explanation: |-
 
   The count agrees with the first isomorphism theorem: $16 / 2 = 8$. Steps 1, 2 and 3 of the proof of the recognition theorem go through for this pair of subgroups. Step 4 does not.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified. In the quaternion group of order 8 with N = ⟨i⟩ and H = ⟨j⟩: N is normal, both have order 4, N ⊓ H = {1, −1}, and N ⊔ H = ⊤. For φ the conjugation action of H on N, the semidirect product N ⋊[φ] H has 16 elements; the map (n, h) ↦ n h is a surjective homomorphism onto the group; its kernel is {(1, 1), (−1, −1)}, of order 2; and exactly two pairs (n, h) in N × H satisfy n h = k, namely (i, j) and (−i, −j)."
+  path: lean/Arche/Developments/ProductsSemidirectConjugationTwist/Check07.lean
+  declaration: Arche.Developments.ProductsSemidirectConjugationTwist.Check07.certificate
+  scope: "Enumerates the powers of i and j in QuaternionGroup 2, checks their fourth powers and counts the pairs, distinct products, products equal to one and products equal to ij. Uses the underlying pairs and the stated map without reproving that it is a homomorphism."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

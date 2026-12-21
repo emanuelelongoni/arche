@@ -19,7 +19,7 @@ choice:
 explanation: |-
   The statement applies with $k = 3$: the indices greater than $1$ are the sizes of the orbits with more than one point. So the number of fixed points is congruent to $20$ modulo $3$, that is, it leaves remainder $2$. The numbers $0$, $1$ and $3$ leave remainders $0$, $1$ and $0$, and are excluded.
 
-  The numbers $2$, $5$ and $8$ leave remainder $2$, so the statement does not exclude them. That alone does not show that they occur, so here are actions. Let $c$ be a product of $a$ disjoint cycles of length $3$ in $S_{20}$, where $a \le 6$. The group $\lbrace e, c, c^2 \rbrace$ has order $3$ and acts on the $20$ points with $a$ orbits of three points and $20 - 3a$ fixed points. Taking $a = 6$, $5$ and $4$ gives $2$, $5$ and $8$ fixed points.
+  The numbers $2$, $5$ and $8$ leave remainder $2$, so the statement does not exclude them. That alone does not show that they occur, so here are actions. Let $c$ be a product of $a$ disjoint cycles of length $3$ in $S_{20}$, where $1 \le a \le 6$. The group $\lbrace e, c, c^2 \rbrace$ has order $3$ and acts on the $20$ points with $a$ orbits of three points and $20 - 3a$ fixed points. Taking $a = 6$, $5$ and $4$ gives $2$, $5$ and $8$ fixed points.
 lean:
   path: lean/Arche/Developments/ActionsOrbitEquationSizeAndOrbits/Check07.lean
   declaration: Arche.Developments.ActionsOrbitEquationSizeAndOrbits.Check07.certificate

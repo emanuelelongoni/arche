@@ -3,11 +3,11 @@ kind: witness
 cluster: products
 status: draft
 title: Cyclic groups of prime-power order and the quaternion group
-gist: Groups whose non-trivial subgroups all share one subgroup have proper normal subgroups and no decomposition.
+gist: Each of these groups, the cyclic ones having order $p^k$ with $k \ge 2$, has a proper non-trivial normal subgroup and no decomposition, because one non-trivial subgroup lies inside all the others.
 body: |-
   *The object*
 
-  $C_4$, with normal subgroup $\lbrace 0, 2 \rbrace$; it is a smallest witness, because a group with a normal subgroup other than $\lbrace e \rbrace$ and itself has order at least $4$. More generally, the subgroups of a cyclic group of order $p^k$, $p$ prime, form a chain (there is one of each order $p^i$, and each contains the smaller ones), so for $k \ge 2$ any two non-trivial subgroups share the subgroup of order $p$, and [[grp.products.no-complement-when-subgroups-all-meet]] excludes a decomposition. Among non-abelian groups, $Q_8$ is a smallest witness: every non-trivial subgroup contains $-1$; and the only non-abelian group of order less than $8$ is $S_3$ ([[grp.zoo.smallest-nonabelian-group]]), which is $A_3 \rtimes \langle (1\,2) \rangle$.
+  $C_4$, with normal subgroup $\lbrace 0, 2 \rbrace$; it is a smallest witness, because a group with a normal subgroup other than $\lbrace e \rbrace$ and itself has order at least $4$. More generally, the subgroups of a cyclic group of order $p^k$, $p$ prime, form a chain (there is one of each order $p^i$, and each contains the smaller ones), so for $k \ge 2$ any two non-trivial subgroups share the subgroup of order $p$, and [[grp.products.no-complement-when-subgroups-all-meet]] excludes a decomposition. Among non-abelian groups, $Q_8$ is a smallest witness: every non-trivial subgroup contains $-1$; and the only non-abelian group of order less than $8$ is $S_3$ ([[grp.classification.order-up-to-7]]), which is $A_3 \rtimes \langle (1\,2) \rangle$.
 
   *Where the argument fails*
 
@@ -18,8 +18,8 @@ source:
   last: 529
 refutes: grp.products.false-nonsimple-groups-split
 references:
+- grp.classification.order-up-to-7
 - grp.products.no-complement-when-subgroups-all-meet
-- grp.zoo.smallest-nonabelian-group
 parts:
 - id: object
   title: The object
@@ -33,7 +33,7 @@ requires:
 - atom: grp.zoo.cyclic-subgroup-divisor-correspondence
   capability: apply
   reason: It gives the chain of subgroups of a cyclic group of order $p^k$, one of each order $p^i$.
-- atom: grp.zoo.smallest-nonabelian-group
+- atom: grp.classification.order-up-to-7
   capability: read
   reason: It names $S_3$ as the only non-abelian group of order less than $8$, which is needed for $Q_8$ to be a smallest non-abelian witness.
 relations:

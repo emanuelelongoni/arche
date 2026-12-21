@@ -22,6 +22,9 @@ explanation: |-
 
   The third and fourth options are a subgroup and a larger subgroup of one group. The larger is normal and the smaller is not.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established: the alternating group is normal in Equiv.Perm (Fin 3); in the dihedral group of the square with r = (1 2 3 4) and s = (2 4) as permutations of four points, r s r⁻¹ = (1 3), which is not in {1, s}; among the maps q ↦ αq + β of ℚ with α ≠ 0, the translations form a normal subgroup, while the translations by integers form a subgroup that is not normal, since conjugating q ↦ q + 1 by the inverse of q ↦ 2q gives q ↦ q + 1/2; and {1, −1} is a normal subgroup of the quaternion group of order 8."
+  path: lean/Arche/Developments/CosetsNormalSubgroupsBlocksThatMultiply/Check07.lean
+  declaration: Arche.Developments.CosetsNormalSubgroupsBlocksThatMultiply.Check07.certificate
+  scope: "Decides normality for all five subgroups, each in the group named: A₃ in S₃, the signs in QuaternionGroup 2, a reflection subgroup in DihedralGroup 4 (sr 0, taken as the reflection in a diagonal), and the integer translations and all the translations in the group of affine permutations of ℚ of nonzero slope, which the file builds with its group laws."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra, strengthened by Opus 5.6"

@@ -29,47 +29,34 @@ source:
   first: 294
   last: 309
 cited_uses:
-- atom: grp.cosets.coset-equality
-  citation: '[[grp.cosets.set-product]], [[grp.cosets.set-product-laws]], [[grp.cosets.normal-subgroup]];
-    for the powers and parts 3 and 4, as in Proof A, [[grp.cosets.index]], [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
-- atom: grp.cosets.index
-  citation: '[[grp.cosets.set-product]], [[grp.cosets.set-product-laws]], [[grp.cosets.normal-subgroup]];
-    for the powers and parts 3 and 4, as in Proof A, [[grp.cosets.index]], [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
-- atom: grp.cosets.lagrange
-  citation: '[[grp.cosets.set-product]], [[grp.cosets.set-product-laws]], [[grp.cosets.normal-subgroup]];
-    for the powers and parts 3 and 4, as in Proof A, [[grp.cosets.index]], [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
 - atom: grp.cosets.normal-subgroup
-  citation: '[[grp.cosets.set-product]], [[grp.cosets.set-product-laws]], [[grp.cosets.normal-subgroup]];
-    for the powers and parts 3 and 4, as in Proof A, [[grp.cosets.index]], [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
+  citation: '[[grp.cosets.set-product]], [[grp.cosets.set-product-laws]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.cosets.set-product
-  citation: '[[grp.cosets.set-product]], [[grp.cosets.set-product-laws]], [[grp.cosets.normal-subgroup]];
-    for the powers and parts 3 and 4, as in Proof A, [[grp.cosets.index]], [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
+  citation: '[[grp.cosets.set-product]], [[grp.cosets.set-product-laws]], [[grp.cosets.normal-subgroup]].'
 - atom: grp.cosets.set-product-laws
-  citation: '[[grp.cosets.set-product]], [[grp.cosets.set-product-laws]], [[grp.cosets.normal-subgroup]];
-    for the powers and parts 3 and 4, as in Proof A, [[grp.cosets.index]], [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
+  citation: '[[grp.cosets.set-product]], [[grp.cosets.set-product-laws]], [[grp.cosets.normal-subgroup]].'
 proves: grp.cosets.quotient-group
-scope_review: reconciled
+scope_review: reconciled; covers part 1 and the group axioms of part 2 with the identity and the inverses;
+  the powers and parts 3 and 4 are steps 5 to 7 of grp.cosets.quotient-group.proof-axioms-descend
 references:
-- grp.cosets.coset-equality
-- grp.cosets.index
-- grp.cosets.lagrange
 - grp.cosets.normal-subgroup
 - grp.cosets.quotient-group.proof-axioms-descend
 - grp.cosets.set-product
 - grp.cosets.set-product-laws
 annotations:
   uses_note:
-  - '[[grp.cosets.set-product]], [[grp.cosets.set-product-laws]], [[grp.cosets.normal-subgroup]]; for
-    the powers and parts 3 and 4, as in Proof A, [[grp.cosets.index]], [[grp.cosets.lagrange]], [[grp.cosets.coset-equality]].'
+  - '[[grp.cosets.set-product]], [[grp.cosets.set-product-laws]], [[grp.cosets.normal-subgroup]].'
   packaging:
   - Direct.
 requires:
 - atom: grp.cosets.normal-subgroup-equivalences
   capability: apply
-  reason: Identifies the set product of cosets as the coset of the product.
+  reason: Whichever of the seven conditions normality is known by, condition 3 follows, and that is the
+    one the display uses.
 - atom: grp.cosets.set-product-laws
   capability: apply
-  reason: Gives associativity and inverses at the level of sets.
+  reason: Associativity lets the brackets in the display be moved, $NN = N$ ends it, and step 2 is
+    associativity again.
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Condition 3, $Nb = bN$, is what moves $b$ past $N$ in the display.

@@ -24,6 +24,9 @@ explanation: |-
 
   In each row the second and third entries agree. The set of elements with the same value as $a$ is the coset of $a$, so each coset of the kernel is the set of elements with one value, and there is one coset for each value taken.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established for the three named homomorphisms: for x ↦ 4x on ZMod 12 the kernel has 4 elements, it has 3 left cosets and the range has 3 elements; for the sign on Equiv.Perm (Fin 3) the numbers are 3, 2, 2; for the homomorphism from a group of order 2 to Equiv.Perm (Fin 3) sending the generator to the transposition (1 2) they are 1, 2, 2."
+  path: lean/Arche/Developments/HomsFirstIsomorphismDividingOutTheKernel/Check01.lean
+  declaration: Arche.Developments.HomsFirstIsomorphismDividingOutTheKernel.Check01.certificate
+  scope: "Computes kernel size, index and range size for multiplication by four on ZMod 12, sign on S₃ and the map sending the nonidentity of Multiplicative (ZMod 2) to swap 0 1. All nine entries are proved."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

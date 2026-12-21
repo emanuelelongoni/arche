@@ -31,6 +31,9 @@ requires:
 - atom: grp.cosets.coset
   capability: apply
   reason: The cosets of H in S_3 are computed and compared.
+- atom: grp.classification.order-up-to-7
+  capability: read
+  reason: Every group on the list of order less than 6 is abelian, so none of them is a smaller witness.
 relations:
 - relation: uses
   target: grp.cosets.pair-residues-quaternions-and-s3

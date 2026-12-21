@@ -22,6 +22,9 @@ explanation: |-
 
   With $N$ in the place of $K$ the first implication holds: if $aN = bN$ then $b = an$ with $n \in N \subseteq K$, so $f(b) = f(a) f(n) = f(a)$. The second fails: an element $k$ of $K$ that is not in $N$ has $f(k) = f(e)$, and $kN \ne eN$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established for every homomorphism f from a group G with kernel K: aK = bK implies f a = f b for all a, b (so that aK ↦ f a is a function on G ⧸ K), and f a = f b implies aK = bK for all a, b (so that this function is injective). For a normal subgroup N with N ≤ K and N ≠ K: aN = bN implies f a = f b for all a, b, and there are a, b with f a = f b and aN ≠ bN; this makes the keyed option of the third blank right and its three other options wrong. That the words surjective and a homomorphism do not fit the first two blanks is a matter of reading the definitions and is not a formal statement."
+  path: lean/Arche/Developments/HomsFirstIsomorphismDividingOutTheKernel/Check05.lean
+  declaration: Arche.Developments.HomsFirstIsomorphismDividingOutTheKernel.Check05.certificate
+  scope: "Proves both implications at the kernel and existence of an injective function with the prescribed values. For every strictly smaller normal subgroup proves the forward implication and exhibits failure of the reverse, deciding all four endings. Which property each implication explains in blanks one and two is a reading of definitions, not a claim that the other properties are false."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

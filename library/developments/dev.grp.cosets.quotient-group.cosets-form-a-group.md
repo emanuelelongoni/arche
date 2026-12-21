@@ -48,7 +48,7 @@ From now on $N$ is a normal subgroup of $G$, and $G/N$ is the set of its cosets 
 
 ::atom grp.cosets.quotient-group
 
-The statement has five parts, and they are not of one kind.
+The statement has four numbered parts, and they are not of one kind. The paragraph after them writes the operation, the identity and the inverses again in additive notation.
 
 Part 1 makes two assertions about the rule $(aN)(bN) = abN$. The first is that it is an operation on $G/N$, which is to say that the coset $abN$ is determined by the cosets $aN$ and $bN$ and not by the elements $a$ and $b$ used to name them. For a normal subgroup that is the theorem just recalled. The second assertion is new: the coset $abN$ is also the product of $aN$ and $bN$ as subsets of $G$, the set of all products $xy$ with $x \in aN$ and $y \in bN$ ([[grp.cosets.set-product]]).
 
@@ -95,7 +95,7 @@ The library sets the two arguments side by side.
 
 ::atom grp.cosets.quotient-group.proof-set-product-of-cosets.comparison
 
-The last sentence of the comparison should be read with the definition of a compatible partition beside it ([[grp.cosets.compatible-partition]]). As that definition records, in a monoid a compatible partition gives an operation on the blocks that is associative and has an identity; the computations are those of steps 2 and 3 of the first proof. Step 4 of that proof is about inverses, and the definition supplies an inverse for each block when the monoid is a group.
+The last two sentences of the comparison should be read with the definition of a compatible partition beside it ([[grp.cosets.compatible-partition]]). As that definition records, in a monoid a compatible partition gives an operation on the blocks that is associative and has an identity; the computations are those of steps 2 and 3 of the first proof. Step 4 of that proof is about inverses, and the definition supplies an inverse for each block when the monoid is a group.
 
 Now the two arguments can be put together. The second proves part 1 and the group axioms. The first proves the group axioms, the rule for powers, and parts 3 and 4. The remarks of the second proof observe that steps 5, 6 and 7 of the first use only that $G/N$ is a group under this operation, together with the index and the criterion for equal cosets; so they may be read after either proof of the axioms. A proof of the whole statement is therefore step 1 of the second proof followed by all of the first, or the second proof followed by steps 5 to 7 of the first. Neither proof atom is such a proof on its own.
 
@@ -121,7 +121,7 @@ In the next example the group and the subgroup are both infinite, and the quotie
 
 This is part 3 at work. The order of $M/E$ is the index $[M:E] = 16$, and the formula $|G|/|N|$ has no meaning here. Notice also how the quotient was identified. A map was defined on cosets by doing something to a representative, reducing its entries, and so it had to be checked that the result does not depend on the representative. The check was part 4: two matrices in one coset differ by an element of $E$.
 
-The same pattern identifies a quotient of a group that is not abelian.
+The same pattern identifies a quotient of a group that need not be abelian.
 
 ::atom grp.cosets.eg-gl-mod-sl
 
@@ -201,7 +201,7 @@ Both quotients in the first witness were identified by the method of section 5. 
 
 The question was what group the cosets of a normal subgroup form. That they form a group was proved twice. Through representatives, each axiom for cosets is the same axiom of $G$, and the one thing that needs an argument, that the rule is an operation, is the theorem on multiplying cosets. Through products of subsets, the product of two cosets is a coset by one line that uses $Nb = bN$, and the operation needs no choice at all. The first argument also gave the rule for powers, the order $[G:N]$ and the working rule; the second also gave the agreement of the two descriptions of the product. The whole statement needs both.
 
-Which group it is was worked out case by case, and section 4 onwards showed the means. The order is the index. Two cosets are compared by testing one element of $G$ for membership in $N$. The order of a coset $gN$ is the least $k \ge 1$ with $g^k \in N$. With these, a quotient of small order can often be named from a list, and a larger one can be named by a map on cosets that is checked on representatives.
+Which group it is was worked out case by case, and section 4 onwards showed the means. The order is the index. Two cosets are compared by testing one element of $G$ for membership in $N$. The order of a coset $gN$ is the least $k \ge 1$ with $g^k \in N$, and it is infinite if there is no such $k$. With these, a quotient of small order can often be named from a list, and a larger one can be named by a map on cosets that is checked on representatives.
 
 Two things a quotient need not be: isomorphic to a subgroup of $G$, and determined by the isomorphism type of $N$.
 

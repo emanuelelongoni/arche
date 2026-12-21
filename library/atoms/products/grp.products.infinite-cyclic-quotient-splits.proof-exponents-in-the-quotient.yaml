@@ -73,11 +73,14 @@ hypotheses:
   used_in:
   - s1
   - s2
-  note: Both steps compute with powers of the coset $xN$ in the group $G/N$, and s1 also uses $x^k N = N x^k$.
+  - s3
+  note: Every step computes with powers of the coset $xN$ in the group $G/N$, and s1 also uses $x^k N = N x^k$.
 - hypothesis: $xN$ generates $G/N$
   used_in:
   - s1
-  note: This is the only use of the quotient being cyclic.
+  - s2
+  - s3
+  note: In s1 it makes every coset a power of $xN$. The steps s2 and s3 use it only through the infinite order of $xN$, which a generator of an infinite cyclic group has.
 - hypothesis: $G/N$ is infinite, so that its generator $xN$ has infinite order
   used_in:
   - s2

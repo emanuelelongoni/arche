@@ -35,6 +35,15 @@ requires:
 - atom: grp.actions.action
   capability: read
   reason: The rule is defined as an action of the group on the set of its own elements.
+- atom: grp.actions.conjugation-action-properties
+  capability: state
+  reason: Its part (d) gives the kernel $Z(G)$ of the homomorphism in the paragraph on inner automorphisms.
+- atom: grp.homs.inner-automorphisms
+  capability: read
+  reason: The maps $x \mapsto g x g^{-1}$ are named as the inner automorphisms, which form a group.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It turns the kernel $Z(G)$ into an isomorphism from $G / Z(G)$ to the group of inner automorphisms.
 relations:
 - relation: illuminates
   target: grp.homs.inner-automorphisms

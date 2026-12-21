@@ -21,6 +21,9 @@ explanation: |-
 
   The isomorphism of statement 2, $(n, h) \mapsto (nh, h)$, sends $(h^{-1}, h)$ to $(e, h)$: it carries $K$ onto the second factor of $S_3 \times S_3$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established in Equiv.Perm (Fin 3): 1⁻¹ = 1; (swap 0 1)⁻¹ = swap 0 1; the two 3-cycles are inverse to each other and each is different from its inverse; (swap 0 1)⁻¹ ≠ 1. So of the six pairs exactly the first, second, fourth and sixth have first entry the inverse of the second. Also, for h in any group, (h⁻¹ * h, h) = (1, h)."
+  path: lean/Arche/Developments/ProductsDirectNormalComplement/Check09.lean
+  declaration: Arche.Developments.ProductsDirectNormalComplement.Check09.certificate
+  scope: "Decides n = h⁻¹ or its negation for every listed pair and checks the shear on every such pair in S₃. Uses the given description of K without reproving the general isomorphism."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

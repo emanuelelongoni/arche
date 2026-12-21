@@ -9,13 +9,17 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The condition in the theorem says that the partition of $G$ into left cosets of $H$ is compatible with multiplication. The left cosets of $H$ partition $G$ ([[grp.cosets.coset]]), and $a \sim a'$ means $aH = a'H$. So the displayed condition in the theorem is word for word the condition that this partition is compatible with multiplication ([[grp.cosets.compatible-partition]]).
+  *Step 1.* The condition in the theorem says that the partition of $G$ into left cosets of $H$ is compatible with multiplication. The left cosets of $H$ ([[grp.cosets.coset]]) partition $G$ ([[grp.cosets.coset-partitions]]), and $a \sim a'$ means $aH = a'H$. So the displayed condition in the theorem is word for word the condition that this partition is compatible with multiplication ([[grp.cosets.compatible-partition]]).
 
   *Step 2.* If the condition holds, $H$ is normal. If the condition holds, part 2 of [[grp.cosets.compatible-partition-is-normal-cosets]] says that the block containing $e$ is a normal subgroup; that block is $eH = H$.
 
   *Step 3.* If $H$ is normal, the set product $(aH)(bH)$ is the coset $abH$. For this direction, part 1 of that theorem cannot be quoted, since its proof in [[grp.cosets.compatible-partition-is-normal-cosets.proof-block-of-the-identity]] rests on the theorem being proved here; instead use condition 7 of [[grp.cosets.normal-subgroup]], which says exactly this.
 
-  *Step 4.* So the rule is well defined when $H$ is normal. If $aH = a'H$ and $bH = b'H$, then $a'b'$ lies in the set product $(a'H)(b'H) = (aH)(bH) = abH$, so $a'b'H = abH$. $\blacksquare$
+  *Step 4.* So the rule is well defined when $H$ is normal. If $aH = a'H$ and $bH = b'H$, then $a'b'$ lies in the set product $(a'H)(b'H) = (aH)(bH) = abH$, so $a'b'H = abH$ by [[grp.cosets.coset-equality]]. $\blacksquare$
+
+  *What this proof leaves out*
+
+  The statement adds that the special case $a = e$, $a' \in H$, $b = b'$ of the condition already forces $H$ to be normal. Step 2 uses the condition for all cosets and all representatives, so it does not show this. Steps 4 and 5 of [[grp.cosets.coset-multiplication-well-defined.proof-change-representatives]] do.
 source:
   path: lessons/groups/cosets/11-quotient-group.md
   first: 258
@@ -37,12 +41,16 @@ cited_uses:
   citation: '[[grp.cosets.coset]], [[grp.cosets.compatible-partition]], [[grp.cosets.compatible-partition-is-normal-cosets]]
     (part 2), [[grp.cosets.normal-subgroup]], [[grp.cosets.set-product]].'
 proves: grp.cosets.coset-multiplication-well-defined
-scope_review: reconciled
+scope_review: reconciled; covers the equivalence; that the special case already forces normality is steps
+  4 and 5 of grp.cosets.coset-multiplication-well-defined.proof-change-representatives
 references:
 - grp.cosets.compatible-partition
 - grp.cosets.compatible-partition-is-normal-cosets
 - grp.cosets.compatible-partition-is-normal-cosets.proof-block-of-the-identity
 - grp.cosets.coset
+- grp.cosets.coset-equality
+- grp.cosets.coset-multiplication-well-defined.proof-change-representatives
+- grp.cosets.coset-partitions
 - grp.cosets.normal-subgroup
 annotations:
   uses_note:
@@ -66,6 +74,12 @@ requires:
 - atom: grp.cosets.coset
   capability: read
   reason: The left cosets of H are the blocks of the partition.
+- atom: grp.cosets.coset-partitions
+  capability: apply
+  reason: That the left cosets of H partition G is what lets the condition be read as one about a partition.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: An element a'b' of the coset abH names that coset, which ends the second direction.
 title: Through compatible partitions
 gist: The condition is compatibility of the coset partition, so the theorem on compatible partitions gives
   normality; the set product of cosets gives the converse.
@@ -76,6 +90,9 @@ parts:
   title: The argument
   reason: One direction is quoted from the theorem on compatible partitions; the other must avoid it,
     and uses the set product.
+- id: remarks
+  title: What this proof leaves out
+  reason: The statement says more than an equivalence, and the extra clause is not reached by this route.
 steps:
 - id: s1
   output: The condition in the theorem is compatibility of the partition of $G$ into left cosets of $H$.
@@ -118,3 +135,8 @@ techniques:
   span:
   - s3
   - s4
+relations:
+- relation: uses
+  target: grp.cosets.coset-multiplication-well-defined.proof-change-representatives
+  reason: The remarks point to its last two steps for the clause about the special case, which this proof
+    does not establish.

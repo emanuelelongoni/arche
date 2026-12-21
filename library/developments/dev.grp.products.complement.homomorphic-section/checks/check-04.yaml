@@ -25,6 +25,9 @@ explanation: |-
 
   No other pairing is right. With $H = G$ we have $NH = G$, and $\pi|_H = \pi$ is not injective unless $N$ is trivial. With $H = \lbrace e \rbrace$ we have $N \cap H = \lbrace e \rbrace$, and $\pi|_H$ is not surjective unless $N = G$. The trivial homomorphism $G/N \to G$ is a homomorphism and is not injective unless $N = G$. And in $S_3$ over $A_3$ the map sending the coset $A_3$ to $(1\,2\,3)$ and the other coset to $(1\,2)$ satisfies $\pi \circ s = \mathrm{id}$, and its image is not a subgroup.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified, for every group G with normal subgroup N, projection π, and subgroup H: the restriction of π to H is surjective if and only if N ⊔ H = ⊤, and injective if and only if N ⊓ H = ⊥; a map s from G/N to G with π ∘ s = id is injective; the range of a homomorphism is a subgroup. And that no other pairing holds in general, by the four examples in the explanation: H = ⊤ with N non-trivial; H = ⊥ with N proper; the trivial homomorphism with N proper; and in Equiv.Perm (Fin 3) over the alternating group a right inverse of π whose range is not the carrier of a subgroup."
+  path: lean/Arche/Developments/ProductsComplementHomomorphicSection/Check04.lean
+  declaration: Arche.Developments.ProductsComplementHomomorphicSection.Check04.certificate
+  scope: "For any surjective group homomorphism, proves both restriction equivalences with the product and intersection conditions, injectivity of right inverses and subgroup range of homomorphisms. Separates the competing hypotheses with first projection C₂ × C₂ → C₂, its singleton restriction, the zero map and a section missing zero. The two pairs of rows have different input data as in the question."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: GPT-6.3 Astra

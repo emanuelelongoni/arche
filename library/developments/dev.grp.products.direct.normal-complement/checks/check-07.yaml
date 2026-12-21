@@ -26,6 +26,9 @@ explanation: |-
 
   Line 4. Let $r : S_3 \to A_3$ be a homomorphism. A transposition $\tau$ has $\tau^2 = e$, so $r(\tau)^2 = e$; in a group of order $3$ the only element with square $e$ is $e$, so $r(\tau) = e$. Since $(1\,2\,3) = (1\,2)(2\,3)$ is a product of two transpositions, $r\bigl((1\,2\,3)\bigr) = e \ne (1\,2\,3)$. So no homomorphism $S_3 \to A_3$ fixes $A_3$, and $A_3$ has no normal complement in $S_3$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established: the number of homomorphisms r : G → N with r n = n for all n ∈ N is 2 for the Klein four-group and a subgroup of order 2, 0 for ZMod 4 and {0, 2}, 1 for ZMod 6 and {0, 3} (the map x ↦ 3x), and 0 for Equiv.Perm (Fin 3) and its alternating group (every homomorphism to the alternating group kills the transpositions, and the 3-cycle (1 2 3) is the product (1 2)(2 3)). As a table of numbers, any other entry is wrong once these four counts are proved."
+  path: lean/Arche/Developments/ProductsDirectNormalComplement/Check07.lean
+  declaration: Arche.Developments.ProductsDirectNormalComplement.Check07.certificate
+  scope: "Classifies all additive retractions by functions into the indicated subset, giving exactly two distinct maps, none and exactly x ↦ 3x respectively. In S₃ no multiplicative function into the listed A₃ fixes it. Counts follow from exhaustive classification without a separate cardinality operator."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

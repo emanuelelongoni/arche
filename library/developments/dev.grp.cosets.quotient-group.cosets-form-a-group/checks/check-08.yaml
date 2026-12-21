@@ -20,6 +20,9 @@ explanation: |-
 
   In the other three there is one. In $\mathbb{Z}/4$ the quotient by $\lbrace 0, 2 \rbrace$ has order $2$ and is isomorphic to $\lbrace 0, 2 \rbrace$ itself, as the witness notes. $D_4/Z$ is a four-group and so is the subgroup $\lbrace e, r^2, s, r^2 s \rbrace$ of $D_4$. $S_4/V$ is isomorphic to $S_3$, and the permutations in $S_4$ that fix one point form a subgroup isomorphic to $S_3$. The last two are the cases the false claim gives as its temptation.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified, for the five pairs: no injective group homomorphism exists from QuaternionGroup-of-order-8 modulo its centre {1, -1} into that group, nor from ℤ/2ℤ into ℤ; and an injective homomorphism into G exists from (ZMod 4)/{0, 2}, from D₄/{e, r²} (DihedralGroup 4 modulo its centre) and from S₄/V (Equiv.Perm (Fin 4) modulo the normal four-group). 'Isomorphic to a subgroup of G' is formalised as 'admits an injective homomorphism into G'."
+  path: lean/Arche/Developments/CosetsQuotientGroupCosetsFormAGroup/Check08.lean
+  declaration: Arche.Developments.CosetsQuotientGroupCosetsFormAGroup.Check08.certificate
+  scope: "Proves injective homomorphisms from the indicated quotients into ZMod 4, DihedralGroup 4 and the permutations of Fin 4, and excludes them for QuaternionGroup 2 and the integers. Identifies the first two kernels explicitly. In S₄ builds the normal subgroup of order four from its listed elements, and the embedding comes from the stabilizer of a point, which maps bijectively to the quotient. The types of the quotients and the element counts in the explanation are not stated."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: GPT-6.3 Astra, strengthened by Opus 5.6

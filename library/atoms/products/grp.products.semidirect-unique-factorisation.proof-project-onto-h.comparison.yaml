@@ -7,7 +7,7 @@ gist: One proof slides the complement across to the quotient and gets the projec
 body: |-
   *What each proves*
 
-  The two proofs have different targets. The second-isomorphism proof ([[grp.products.semidirect-unique-factorisation.proof-second-isomorphism]]) proves all of [[grp.products.semidirect-unique-factorisation]]: unique factorisation in both orders, one element of $H$ in each coset of $N$, the isomorphism $H \to G/N$ and the projection $\pi(nh) = h$. The projection proof ([[grp.products.semidirect-unique-factorisation.proof-project-onto-h]]) proves [[grp.products.semidirect-projection-and-quotient]], which is the part about the projection and the isomorphism alone: that $\pi$ is a surjective homomorphism with kernel $N$ that is the identity on $H$, and that $h \mapsto hN$ is an isomorphism. It takes unique factorisation from [[grp.products.unique-representation-iff-trivial-intersection]] and does not conclude that each coset holds one element of $H$.
+  The two proofs have different targets. The second-isomorphism proof ([[grp.products.semidirect-unique-factorisation.proof-second-isomorphism]]) proves all of [[grp.products.semidirect-unique-factorisation]]: unique factorisation in both orders, one element of $H$ in each coset of $N$, the isomorphism $H \to G/N$ and the projection $\pi(nh) = h$. The projection proof ([[grp.products.semidirect-unique-factorisation.proof-project-onto-h]]) proves [[grp.products.semidirect-projection-and-quotient]], which is the part about the projection and the isomorphism alone: that $\pi$ is a surjective homomorphism with kernel $N$ that is the identity on $H$, and that $h \mapsto hN$ is an isomorphism. It takes unique factorisation from [[grp.products.unique-representation-iff-trivial-intersection]] and stops without stating that each coset holds one element of $H$, which the isomorphism $h \mapsto hN$ would give.
 
   *Where each starts*
 
@@ -15,7 +15,7 @@ body: |-
 
   *What each costs and gives*
 
-  The second-isomorphism proof uses no computation in $G$ beyond normality; the projection proof needs the twisted rule to see that $\pi$ is a homomorphism, but in exchange it shows directly why the other coordinate $nh \mapsto n$ is not one: the $N$-coordinate of a product is $n \cdot hmh^{-1}$, not $nm$. The second-isomorphism proof generalises without change to any subgroup $H$ and normal $N$: it always identifies $H/(H \cap N)$ with the image of $H$ in $G/N$.
+  The second-isomorphism proof uses no computation in $G$ beyond normality; the projection proof needs the twisted rule to see that $\pi$ is a homomorphism, but in exchange it shows directly why the other coordinate $nh \mapsto n$ is in general not one: the $N$-coordinate of the product of $nh$ and $mk$ is $n \cdot hmh^{-1}$, which is $nm$ only when $h$ commutes with $m$. The second-isomorphism proof generalises without change to any subgroup $H$ and normal $N$: it always identifies $H/(H \cap N)$ with the image of $H$ in $G/N$.
 parts:
 - id: targets
   title: What each proves
@@ -24,7 +24,7 @@ parts:
   title: Where each starts
 - id: trade
   title: What each costs and gives
-  reason: The computation that the first proof avoids is the one that explains why only one of the two coordinates is a homomorphism.
+  reason: The computation that the first proof avoids is the one that explains why the coordinate in $H$ is always a homomorphism and the one in $N$ is in general not.
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 335

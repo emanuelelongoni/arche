@@ -21,6 +21,9 @@ explanation: |-
 
   The other three fail, and in each the two subgroups that show it are a normal subgroup and a complement of it. In $C_6 = \lbrace 0, \dots, 5 \rbrace$ the subgroups $\lbrace 0, 3 \rbrace$ and $\lbrace 0, 2, 4 \rbrace$ meet only in $0$. In $V_4$ two different subgroups of order $2$ meet only in the identity. In $S_3$ the subgroups $A_3$ and $\lbrace e, (1\,2) \rbrace$ meet only in $e$.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified. For ZMod 8, the quaternion group of order 8 and ℤ: any two subgroups other than ⊥ have intersection other than ⊥. For ZMod 6, the Klein four-group and Equiv.Perm (Fin 3): there are two subgroups other than ⊥ with intersection ⊥, namely the pairs the explanation names. So the keyed options hold and each other option fails."
+  path: lean/Arche/Developments/ProductsComplementsNoCopyInside/Check06.lean
+  declaration: Arche.Developments.ProductsComplementsNoCopyInside.Check06.certificate
+  scope: "All six options. C₈ and Q₈ have a common nonidentity power, integer subgroups share a nonzero product, and explicit disjoint nontrivial subgroups refute C₆, V₄ and S₃. No assertion about normality or full products of these pairs."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

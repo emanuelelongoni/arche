@@ -23,6 +23,9 @@ explanation: |-
 
   In the last case the only tuple is $(e)$, whatever the group. The answer is not $5$: a tuple of length $1$ has product $e$ only if its one entry is $e$.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "For every finite group G and every n ≥ 1, the tuples in G^n whose ordered product is the identity are |G|^(n-1) in number, by the bijection that forgets the last entry. Then the four instances: 6 for a group of order 6 with n = 2, 36 for a group of order 6 with n = 3, 8 for a group of order 2 with n = 4, and 1 for a group of order 5 with n = 1."
+  path: lean/Arche/Developments/ActionsCauchyRotatingTuples/Check02.lean
+  declaration: Arche.Developments.ActionsCauchyRotatingTuples.Check02.certificate
+  scope: "Proves the ordered product-one tuple count for all finite groups and all natural lengths, then the two S₃ counts and the counts for every group of order 2 or 5. Uses Mathlib’s cardinality theorem. The last-entry construction is certified separately."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -24,6 +24,9 @@ explanation: |-
 
   For a fixed $N$ the theorem puts the idempotent endomorphisms with kernel $N$ in bijection with the complements of $N$, so the second column repeats the first. The subgroups $\lbrace 0, 4, 8 \rbrace$ and $\lbrace 0, 3, 6, 9 \rbrace$ are complements of each other, and neither has another complement. The subgroups $\lbrace 0, 6 \rbrace$ and $\lbrace 0, 2, 4, 6, 8, 10 \rbrace$ have none. This agrees with the count of lifts in section 3, where the same subgroups $\lbrace 0, 4, 8 \rbrace$, $\lbrace 0, 6 \rbrace$ and $\lbrace 0, 3, 6, 9 \rbrace$ had one, no and one complement.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified, in ZMod 12: every additive endomorphism is x ↦ k • x for exactly one k in 0..11; exactly four of them satisfy r ∘ r = r (k = 0, 1, 4, 9); the number of these with kernel zmultiples 4, zmultiples 6, zmultiples 3, zmultiples 2 is 1, 0, 1, 0; and the number of subgroups H with H ⊓ N = ⊥ and H ⊔ N = ⊤ is 1, 0, 1, 0 for the same four N."
+  path: lean/Arche/Developments/ProductsComplementHomomorphicSection/Check10.lean
+  declaration: Arche.Developments.ProductsComplementHomomorphicSection.Check10.certificate
+  scope: "Counts idempotent multipliers modulo 12 with each specified kernel, using the question’s parametrisation of endomorphisms. Independently proves uniqueness or nonexistence of subgroup transversals for the four moduli. Does not reprove the parametrisation."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: GPT-6.3 Astra

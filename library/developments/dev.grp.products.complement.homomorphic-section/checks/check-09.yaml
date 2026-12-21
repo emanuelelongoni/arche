@@ -27,6 +27,9 @@ explanation: |-
 
   The map $x \mapsto 5x$ is an automorphism of $G$, with kernel $\lbrace 0 \rbrace$ and image $G$, but it is not the endomorphism attached to the pair $(\lbrace 0 \rbrace, G)$. That one is the identity map, as the theorem says.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified, in ZMod 6 for the additive endomorphisms x ↦ k • x: for k = 3 and k = 4 the map composed with itself is itself, with kernel {0, 2, 4} and range {0, 3} for k = 3, and kernel {0, 3} and range {0, 2, 4} for k = 4; for k = 2 and k = 5 the map composed with itself is a different map; the map for k = 2 has the same kernel and range as the map for k = 4; the map for k = 5 has trivial kernel and full range. These make each keyed option right and each other option wrong for its row."
+  path: lean/Arche/Developments/ProductsComplementHomomorphicSection/Check09.lean
+  declaration: Arche.Developments.ProductsComplementHomomorphicSection.Check09.certificate
+  scope: "Checks every row against all four choices by idempotence and exact kernel and image in C₆, including the kernel and image of each nonidempotent map."
+  status: certified
+  axioms: [propext, Quot.sound]
+  written_by: GPT-6.3 Astra

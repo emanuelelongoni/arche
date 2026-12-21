@@ -28,6 +28,9 @@ explanation: |-
 
   The first four rows agree and the last does not: the numbers of points fixed by the single elements do not determine the number fixed by all of them. In both columns every entry of the first four rows and the entry of the last row is even, as the congruence requires for a group of order $2^2$ acting on six points.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be decided for the Klein four-group V (for instance ZMod 2 × ZMod 2 with a, b, c its three non-identity elements): acting by left multiplication on the disjoint union of its three coset spaces V/⟨a⟩, V/⟨b⟩, V/⟨c⟩, the elements e, a, b, c fix 6, 2, 2, 2 points, there are 3 orbits, and no point is fixed by all of V; acting on V ⊕ Fin 2 by left multiplication on V and trivially on Fin 2, the elements fix 6, 2, 2, 2 points, there are 3 orbits, and exactly 2 points are fixed by all of V."
+  path: lean/Arche/Developments/ActionsFixedPointCongruenceModuloP/Check09.lean
+  declaration: Arche.Developments.ActionsFixedPointCongruenceModuloP.Check09.certificate
+  scope: "All twelve entries and both action laws. Cosets are labelled by fibres of three maps on pairs of residues modulo 2, with their kernels, surjectivity and compatibility with translation checked. No abstract classification of groups of order four."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

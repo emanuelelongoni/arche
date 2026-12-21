@@ -22,6 +22,9 @@ explanation: |-
 
   By hand: an element of $F_4$ leaves remainder $1$ on division by $3$ and an element of $F_8$ leaves remainder $2$, so every sum is a multiple of $3$ and lies in $F_0$. All four elements of $F_0$ occur: $1 + 2 = 3$, $1 + 5 = 6$, $1 + 8 = 9$ and $1 + 11 = 0$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established in ZMod 12 with f x = 4 x: the fibres of f over 0, 4 and 8 are {0, 3, 6, 9}, {1, 4, 7, 10} and {2, 5, 8, 11}; the set of sums a + b with a in the second and b in the third is the first, and so it is not the second, not the third and not the whole of ZMod 12."
+  path: lean/Arche/Developments/HomsFirstIsomorphismDividingOutTheKernel/Check06.lean
+  declaration: Arche.Developments.HomsFirstIsomorphismDividingOutTheKernel.Check06.certificate
+  scope: "Computes the three fibres of multiplication by four on ZMod 12 and their indicated sumset, proving equality to the zero fibre and inequality to the other two fibres and the whole group."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

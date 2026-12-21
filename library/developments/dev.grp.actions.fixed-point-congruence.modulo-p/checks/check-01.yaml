@@ -26,6 +26,9 @@ explanation: |-
 
   So $7 - 1 = 6 = 4 + 2$, the sum of the sizes of the orbits with more than one point. Both sizes divide $4$, the order of the group, and both are even.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be decided in Equiv.Perm (Fin 7) for g = (1 2 3 4)(5 6): the powers e, g, g², g³ are distinct and form a subgroup of order 4; under it the orbit of 1 has 4 points, the orbit of 5 has 2, the orbit of 7 has 1; exactly one point is fixed by all four elements; and 7 − 1 = 6."
+  path: lean/Arche/Developments/ActionsFixedPointCongruenceModuloP/Check01.lean
+  declaration: Arche.Developments.ActionsFixedPointCongruenceModuloP.Check01.certificate
+  scope: "All five entries by the faithful action of residues modulo 4 on zero-based labels. Checks the action laws and the generator permutation, without bundling its image as a permutation subgroup."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

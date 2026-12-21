@@ -155,12 +155,10 @@
         13
       ],
       "about": "A commutative ring is a ring whose product commutes.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.forced.domain",
-        "ring.witt.field"
-      ],
-      "gap": "The condition is used inside other definitions, but no atom defines a commutative ring by itself."
+        "ring.commutative"
+      ]
     },
     {
       "ticket": 410,
@@ -178,9 +176,10 @@
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.foundations.identity-and-inverse-unique-left-identity"
+          "grp.foundations.identity-and-inverse-unique-left-identity.proof"
         ]
-      }
+      },
+      "note": "Apply the monoid result to multiplication. A second two-sided identity in particular acts on the left."
     },
     {
       "ticket": 410,
@@ -191,12 +190,12 @@
         13
       ],
       "about": "Some authors drop the identity; the even integers satisfy every other axiom.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
         "ring.one-sided-identity",
-        "ring.seq.conventions"
-      ],
-      "gap": "The convention is held. The even integers as a ring without identity are not."
+        "ring.seq.conventions",
+        "ring.even-integers"
+      ]
     },
     {
       "ticket": 410,
@@ -224,8 +223,11 @@
       "status": "stronger",
       "atoms": [
         "grp.foundations.identity-and-inverse-unique-left-identity",
-        "grp.foundations.identity-and-inverse-unique-right-identity"
-      ]
+        "grp.foundations.identity-and-inverse-unique-right-identity",
+        "grp.foundations.identity-and-inverse-unique-left-identity.proof",
+        "grp.foundations.identity-and-inverse-unique-right-identity.proof"
+      ],
+      "note": "Any left or right identity must be the given two-sided identity. Consequently there is no strictly one-sided identity."
     },
     {
       "ticket": 410,
@@ -236,9 +238,18 @@
         14
       ],
       "about": "The real matrices with rows (a,a) and (b,b) form a noncommutative ring without identity, with infinitely many right identities: rows (x,x),(y,y) with x+y=1.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The real matrices with rows (a,a) and (b,b) form a noncommutative ring without identity, with infinitely many right identities: rows (x,x),(y,y) with x+y=1."
+      "status": "exact",
+      "atoms": [
+        "ring.equal-columns",
+        "ring.equal-columns.right-identities",
+        "ring.equal-columns.right-identities.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.equal-columns.right-identities.proof"
+        ]
+      }
     },
     {
       "ticket": 410,
@@ -249,9 +260,12 @@
         14
       ],
       "about": "That matrix ring has no left identity.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "That matrix ring has no left identity."
+      "status": "exact",
+      "atoms": [
+        "ring.equal-columns",
+        "x.ring.equal-columns.solution"
+      ],
+      "note": "The text leaves this to the reader. The argument appears with the matrix exercise."
     },
     {
       "ticket": 412,
@@ -367,15 +381,21 @@
         16
       ],
       "about": "Subtraction, sums of subsets, integer multiples ka and powers of a ring element, negative powers only for units.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.multiples-and-powers",
         "grp.foundations.integer-powers",
-        "grp.foundations.powers-in-a-monoid"
+        "grp.foundations.powers-in-a-monoid",
+        "ring.product-of-multiples",
+        "ring.product-of-multiples.proof"
       ],
-      "gap": "Not collected for a ring with both operations; sums of subsets of a ring and the joint laws such as (ma)(nb)=(mn)(ab) are missing.",
       "print": {
-        "fault": "reported",
-        "note": "The definition of ka gives the value 1 for k=0. It must be 0, the zero of the ring; only the power with exponent 0 is 1."
+        "fault": "misprint",
+        "note": "The definition of ka gives the value 1 for k=0. It must be 0, the zero of the ring; only the power with exponent 0 is 1.",
+        "where": "claim",
+        "corrected": [
+          "ring.multiples-and-powers"
+        ]
       },
       "record": "R.p013-016.zero"
     },
@@ -391,13 +411,13 @@
       "status": "exact",
       "atoms": [
         "ring.divisors.collapse",
-        "ring.witt.zero"
+        "ring.witt.zero",
+        "ring.divisors.collapse.proof"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "ring.divisors.collapse",
-          "ring.witt.zero"
+          "ring.divisors.collapse.proof"
         ]
       }
     },
@@ -533,12 +553,10 @@
         17
       ],
       "about": "Polynomials in one or in finitely many variables over a field form a commutative ring.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
-        "grp.foundations.eg-polynomials-and-rational-functions",
-        "fld.indets.slots"
-      ],
-      "gap": "The additive group is held and the ring is used, but no atom states the ring."
+        "ring.seq.variables"
+      ]
     },
     {
       "ticket": 413,
@@ -549,12 +567,10 @@
         17
       ],
       "about": "Polynomials over a field in any set of variables form a ring; each element uses finitely many variables.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
-        "ring.chains.variables",
-        "fld.indets.slots"
-      ],
-      "gap": "Held for countably many variables. An arbitrary set of variables is missing."
+        "ring.seq.variables"
+      ]
     },
     {
       "ticket": 413,
@@ -565,11 +581,11 @@
         17
       ],
       "about": "Formal power series over a commutative ring form a ring.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "x.ring.residues.polynomial"
-      ],
-      "gap": "Only identified as a completion in a problem. The coefficientwise definition and the ring laws are missing."
+        "ring.seq.series",
+        "ring.seq.series.ring"
+      ]
     },
     {
       "ticket": 411,
@@ -663,7 +679,8 @@
       "status": "stronger",
       "atoms": [
         "lin.pivot.unit"
-      ]
+      ],
+      "note": "Quoted without proof in this example."
     },
     {
       "ticket": 413,
@@ -677,7 +694,8 @@
       "status": "stronger",
       "atoms": [
         "ring.content.units"
-      ]
+      ],
+      "note": "Quoted without proof in this example."
     },
     {
       "ticket": 413,
@@ -688,9 +706,16 @@
         19
       ],
       "about": "A formal power series over a commutative ring is a unit exactly when its constant term is, with the inverse found coefficient by coefficient.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A formal power series over a commutative ring is a unit exactly when its constant term is, with the inverse found coefficient by coefficient."
+      "status": "exact",
+      "atoms": [
+        "ring.seq.series.unit"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.seq.series.unit.recursion"
+        ]
+      }
     },
     {
       "ticket": 413,
@@ -701,12 +726,16 @@
         19
       ],
       "about": "The order of a nonzero formal power series.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The order of a nonzero formal power series.",
+      "status": "exact",
+      "atoms": [
+        "ring.seq.series.order"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The zero series has no nonzero coefficient, so its order must be excluded or set to infinity. The argument that follows needs this, since the series g there may be 0."
+        "fault": "incomplete",
+        "note": "The zero series has no nonzero coefficient, so its order must be excluded or set to infinity. The argument that follows needs this, since the series g there may be 0.",
+        "corrected": [
+          "ring.seq.series.order"
+        ]
       }
     },
     {
@@ -718,9 +747,16 @@
         19
       ],
       "about": "Second proof of the converse: factor out the constant term and sum a geometric series of a series with no constant term.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Second proof of the converse: factor out the constant term and sum a geometric series of a series with no constant term."
+      "status": "exact",
+      "atoms": [
+        "ring.seq.series.unit"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.seq.series.unit.geometric"
+        ]
+      }
     },
     {
       "ticket": 414,
@@ -769,7 +805,8 @@
       "status": "stronger",
       "atoms": [
         "ring.content.units"
-      ]
+      ],
+      "note": "Quoted without proof in this example."
     },
     {
       "ticket": 413,
@@ -780,9 +817,12 @@
         20
       ],
       "about": "Over a matrix ring a nonconstant polynomial can be a unit: identity plus x times the matrix unit with a one at top right.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Over a matrix ring a nonconstant polynomial can be a unit: identity plus x times the matrix unit with a one at top right."
+      "status": "exact",
+      "atoms": [
+        "ring.seq.false-constant.witness",
+        "ring.seq.false-constant",
+        "x.ring.seq.matrix-inverse.solution"
+      ]
     },
     {
       "ticket": 414,
@@ -1072,7 +1112,14 @@
       "status": "stronger",
       "atoms": [
         "ring.content.domain"
-      ]
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "ring.seq.leading-product"
+        ],
+        "note": "The text invokes the zero-product property. The atom proves it from the leading term."
+      }
     },
     {
       "ticket": 414,
@@ -2034,19 +2081,20 @@
         36
       ],
       "about": "Additive cancellation in a ring.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.cancellation-right"
+        "x.ring.cancel-summand",
+        "x.ring.cancel-summand.solution"
       ],
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           36,
           36
         ],
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "grp.foundations.cancellation-right"
+          "x.ring.cancel-summand.solution"
         ]
       }
     },
@@ -2059,18 +2107,21 @@
         36
       ],
       "about": "The product with 0 on either side is 0.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.divisors.laws"
+        "x.ring.zero-products",
+        "x.ring.zero-products.solution"
       ],
-      "gap": "The identities are quoted without proof from the axioms.",
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           36,
           36
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.zero-products.solution"
+        ]
       }
     },
     {
@@ -2082,11 +2133,12 @@
         36
       ],
       "about": "The negative of the negative is the element itself.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.inverse-of-product"
+        "x.ring.double-negative",
+        "x.ring.double-negative.solution"
       ],
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           36,
@@ -2094,7 +2146,7 @@
         ],
         "compare": "same",
         "atoms": [
-          "grp.foundations.inverse-of-product"
+          "x.ring.double-negative.solution"
         ]
       }
     },
@@ -2107,16 +2159,21 @@
         36
       ],
       "about": "A minus sign moves out of either factor.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A minus sign moves out of either factor.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.one-minus",
+        "x.ring.one-minus.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           36,
           36
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.one-minus.solution"
+        ]
       }
     },
     {
@@ -2128,16 +2185,29 @@
         36
       ],
       "about": "The product of two negatives.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The product of two negatives.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.two-minuses",
+        "x.ring.two-minuses.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           36,
           36
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.two-minuses.solution"
+        ]
+      },
+      "print": {
+        "where": "answer",
+        "fault": "misprint",
+        "note": "The common right factor is −b. Factoring the sum must give (−a+a)(−b) = 0(−b). The dropped sign leaves the final zero unchanged.",
+        "corrected": [
+          "x.ring.two-minuses.solution"
+        ]
       }
     },
     {
@@ -2149,18 +2219,22 @@
         36
       ],
       "about": "A ring in which every element is its own negative.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.eg-symmetric-difference"
+        "x.ring.self-negative",
+        "x.ring.self-negative.solution"
       ],
-      "gap": "Additive groups of this kind are held, no ring.",
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           36,
           36
         ],
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "x.ring.self-negative.solution"
+        ],
+        "note": "The supplied answer gives the model. The solution checks both residues."
       }
     },
     {
@@ -2172,11 +2246,12 @@
         36
       ],
       "about": "A left identity and a right identity must be equal.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.identity-and-inverse-unique-left-identity"
+        "x.ring.opposite-identities",
+        "x.ring.opposite-identities.solution"
       ],
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           36,
@@ -2184,11 +2259,9 @@
         ],
         "compare": "same",
         "atoms": [
-          "grp.foundations.identity-and-inverse-unique-left-identity"
+          "x.ring.opposite-identities.solution"
         ]
-      },
-      "note": "Read the same computation without assuming a two-sided identity.",
-      "gap": "The monoid argument presupposes a two-sided identity. Here the two one-sided identities are all we may assume."
+      }
     },
     {
       "ticket": 412,
@@ -2249,21 +2322,31 @@
         36,
         37
       ],
-      "about": "A nonzero ring with a right identity in which nonzero elements have left inverses has a two-sided identity and two-sided inverses.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A nonzero ring with a right identity in which nonzero elements have left inverses has a two-sided identity and two-sided inverses.",
+      "about": "A ring with a right identity in which nonzero elements have left inverses has a two-sided identity and two-sided inverses.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.right-unit-left-inverses",
+        "x.ring.right-unit-left-inverses.solution"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer asserts a left inverse for each a in the ring; it exists only for nonzero a. The argument also needs the nonzero left inverse a', which follows because 1 is not 0."
+        "fault": "incomplete",
+        "note": "The answer asserts a left inverse for each a in the ring; it exists only for nonzero a. The argument also needs the nonzero left inverse a', which follows because 1 is not 0.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.right-unit-left-inverses.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           36,
           37
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.right-unit-left-inverses.solution"
+        ],
+        "note": "The singleton case is immediate. The argument using a nonzero right identity applies to the remaining rings."
       }
     },
     {
@@ -2279,11 +2362,18 @@
       "atoms": [
         "x.ring.unique-left-identity",
         "ring.left-identity.false-test",
-        "ring.left-identity.false-inference"
+        "ring.left-identity.false-inference",
+        "x.ring.unique-left-identity.repair"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The answer, which is printed with the label 7, uses be-b-e and concludes that be=e for all b. Both are wrong. The element be-b+e is a left identity, so uniqueness gives be-b+e=e and be=b."
+        "fault": "false",
+        "note": "The answer, which is printed with the label 7, uses be-b-e and concludes that be=e for all b. Both are wrong. The element be-b+e is a left identity, so uniqueness gives be-b+e=e and be=b.",
+        "corrected": [
+          "ring.left-identity.false-test.witness",
+          "ring.left-identity.false-inference.witness",
+          "x.ring.unique-left-identity.repair"
+        ],
+        "where": "answer"
       },
       "task": "set",
       "answer": {
@@ -2294,9 +2384,7 @@
         "compare": "different",
         "note": "Printed as 7.",
         "atoms": [
-          "x.ring.unique-left-identity",
-          "ring.left-identity.false-test",
-          "ring.left-identity.false-inference"
+          "x.ring.unique-left-identity.repair"
         ]
       },
       "record": "R.x1.6"
@@ -2310,16 +2398,20 @@
         37
       ],
       "about": "The inverse of identity plus x times a square-zero integer matrix.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The inverse of identity plus x times a square-zero integer matrix.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.seq.matrix-inverse"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           37,
           37
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.seq.matrix-inverse.solution"
+        ]
       }
     },
     {
@@ -2623,16 +2715,22 @@
         40
       ],
       "about": "The matrices with rows (a,a) and (b,b) have no left identity.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The matrices with rows (a,a) and (b,b) have no left identity.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.equal-columns",
+        "x.ring.equal-columns.solution",
+        "ring.equal-columns"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           40,
           40
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.equal-columns.solution"
+        ]
       }
     },
     {
@@ -2643,17 +2741,24 @@
         40,
         40
       ],
-      "about": "The real 2 by 2 matrices with zero second row have a left identity and no right identity.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The real 2 by 2 matrices with zero second row have a left identity and no right identity.",
-      "task": "none",
+      "about": "Real two by two matrices with zero second row form a noncommutative ring with a left identity and no right identity.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.zero-second-row",
+        "x.ring.zero-second-row.solution",
+        "ring.zero-second-row"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           40,
           40
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.zero-second-row.solution"
+        ],
+        "note": "The two identity tests are supplemented by an explicit pair of noncommuting matrices."
       }
     },
     {
@@ -2799,16 +2904,22 @@
         41
       ],
       "about": "A nonzero ring without identity in which all products are zero.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A nonzero ring without identity in which all products are zero.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.zero-multiplication",
+        "x.ring.zero-multiplication.solution",
+        "ring.isolated-entry"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           41,
           41
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.zero-multiplication.solution"
+        ]
       }
     },
     {

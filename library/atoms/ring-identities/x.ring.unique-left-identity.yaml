@@ -10,7 +10,8 @@ body: |-
 task:
   purpose: Recover the other side of a one-sided identity from uniqueness.
   method: No method is prescribed.
-  parts: [Prove the two-sided identity law for the given e.]
+  parts:
+  - Prove the two-sided identity law for the given e.
   hints:
   - Which test would a second candidate have to pass before you could use uniqueness?
   - Fix b and compare ba with (be)a. What could you add to e?
@@ -22,4 +23,13 @@ requires:
 source:
   path: library/sources/R.x1.6.json
   part: intact
-references: [R.x1.6]
+references:
+- R.x1.6
+title: A unique left identity
+gist: Investigate right multiplication by an element specified only by its action on the left.
+exercises:
+- atom: ring.one-sided-identity
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

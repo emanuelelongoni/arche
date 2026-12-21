@@ -289,7 +289,6 @@ import Arche.Lessons.Rings.Centralisers
 import Arche.Lessons.Rings.CoprimeLists
 import Arche.Lessons.Rings.Eisenstein
 import Arche.Lessons.Rings.Euclid
-import Arche.Lessons.Rings.PrincipalExamples
 import Arche.Lessons.Rings.FirstExamples
 import Arche.Lessons.Rings.FractionPairs
 import Arche.Lessons.Rings.LeftIdentity
@@ -371,3 +370,6 @@ import Arche.Lessons.Actions.OrbitFibres
 import Arche.Lessons.Actions.TwoDoubleCosets
 import Arche.Lessons.Actions.TwoSidedCounting
 import Arche.Lessons.Cosets.CardinalIndices
+import Arche.Lessons.Rings.Axioms
+import Arche.Lessons.Rings.FormalSeries
+import Arche.Lessons.Rings.PrincipalExamples

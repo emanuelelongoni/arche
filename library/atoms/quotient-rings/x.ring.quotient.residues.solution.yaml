@@ -7,8 +7,8 @@ gist: Least nonnegative residue gives a unital ring isomorphism on integer coset
 body: '*Answer*
 
 
-  For $n\ge1$ the isomorphism $\sigma:\mathbb Z/n\mathbb Z\to\mathbb Z_n$ sends $k+n\mathbb Z$ to $\bar
-  k$, the remainder of $k$ on division by $n$.
+  For $n\ge1$ the isomorphism $\sigma:\mathbb Z/n\mathbb Z\to\mathbb Z_n$ sends $[k]=k+n\mathbb Z$ to
+  $\bar k$, the remainder of $k$ on division by $n$.
 
 
   *The argument*
@@ -24,8 +24,16 @@ body: '*Answer*
   proves injectivity.
 
 
-  *Step 2.* The class map preserves sums, products and one. In the domain calculate on representatives.
-  In the codomain the operations themselves reduce the result. Thus
+  *Step 2.* The class map preserves sums, products and the identity. The target adds and multiplies the
+  integer representatives $\bar k,\bar j$ and then takes remainders. To compare with the source, note
+  that $k-\bar k$ and $j-\bar j$ are multiples of $n$. As in [[ring.quotient.ring]], the two differences
+
+  $$(k+j)-(\bar k+\bar j)=(k-\bar k)+(j-\bar j),$$
+
+  $$kj-\bar k\bar j=(k-\bar k)j+\bar k(j-\bar j)$$
+
+  are therefore multiples of $n$ as well. Taking remainders gives the same outputs on both sides. With
+  operations on the right now in $\mathbb Z_n$, we get
 
   $$\sigma([k]+[j])=\overline{k+j}=\bar k+\bar j,\qquad
 
@@ -51,6 +59,9 @@ requires:
 - atom: grp.homs.eg-cyclic-groups-as-quotients-of-z
   capability: read
   reason: Compare the additive quotient with the extra multiplicative check.
+- atom: ring.quotient.ring
+  capability: apply
+  reason: Split the difference of the products of two pairs of representatives.
 parts:
 - id: answer
   title: Answer
@@ -63,7 +74,7 @@ steps:
   after: []
 - id: s2
   title: Operations
-  output: The class map preserves sums, products and one.
+  output: The class map preserves sums, products and the identity.
   after:
   - s1
 - id: s3
@@ -75,8 +86,8 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/QuotientRings.lean
   declaration: Arche.QuotientRings.residues
-  scope: Uses the integer cast into ZMod, its divisibility criterion and surjectivity to construct the
-    class map with its evaluation formula.
+  scope: Chooses a representative of each coset, checks independence by divisibility and verifies the
+    operations on representatives. The isomorphism gives the least nonnegative remainder by ZMod.val_intCast.
 solves: x.ring.quotient.residues
 hypotheses:
 - hypothesis: The modulus n is a positive integer.

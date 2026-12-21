@@ -3,7 +3,7 @@ kind: refuted-claim
 cluster: quotient-rings
 status: draft
 title: Reducing every coefficient modulo k
-gist: The proposed description would reduce the constant term as well as every positive degree.
+gist: Reducing every coefficient modulo k gives the polynomial quotient by kx.
 body: For each integer $k\ge1$, the quotient ring $\mathbb Z[x]/(kx)$ is isomorphic to $(\mathbb Z/k\mathbb
   Z)[x]$.
 source:
@@ -15,4 +15,7 @@ references: []
 requires:
 - atom: ring.quotient.ring
   capability: read
-  reason: Interpret the ideal of polynomial multiples of kx.
+  reason: Read the quotient by an ideal of the polynomial ring.
+- atom: ring.factors.associates
+  capability: read
+  reason: Interpret (kx) as all polynomial multiples of kx.

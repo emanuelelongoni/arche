@@ -7,10 +7,10 @@ gist: Two-sided absorption makes the product independent of both choices of repr
 body: '*The idea*
 
 
-  In a ring $R$ take a two-sided ideal $I$. A change of representative adds an error from $I$. In a product
-  an error in the first factor is multiplied on the right, whereas an error in the second is multiplied
-  on the left. Changing one factor at a time separates those two demands. Once all operations respect
-  classes, the same computation can be done in $R$ and then projected.
+  In a ring $R$ take a two-sided ideal $I$ and write $[a]=a+I$. A change of representative adds an error
+  from $I$. In a product an error in the first factor is multiplied on the right, whereas an error in
+  the second is multiplied on the left. Changing one factor at a time separates those two demands. Once
+  all operations respect classes, the same computation can be done in $R$ and then projected.
 
 
   *The argument*
@@ -54,8 +54,8 @@ body: '*The idea*
 
 
   *Step 5.* Every ideal is the kernel of its quotient projection. The defining formulas preserve sums,
-  products and one under $\pi(a)=[a]$. Every coset has such a name, so $\pi$ is onto. To find the kernel
-  compare with the zero representative.
+  products and the identity under $\pi(a)=[a]$. Every coset has such a name, so $\pi$ is onto. To find
+  the kernel compare with the zero representative.
 
   $$\pi(a)=[0]\iff a-0\in I\iff a\in I.$$
 
@@ -112,8 +112,8 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/QuotientRings.lean
   declaration: Arche.QuotientRings.classes
-  scope: The cosets lemma checks the equivalence and its fibres, congruence splits the errors, and classes
-    checks the quotient identities on representatives and computes the kernel.
+  scope: The classes theorem combines cosets and congruence with the Mathlib quotient operations, explicitly
+    checking negation, both distributive laws, the other ring identities and the projection kernel.
 proves: ring.quotient.ring
 hypotheses:
 - hypothesis: R is a unital ring.
@@ -123,13 +123,18 @@ hypotheses:
   - s3
   - s4
   - s5
-- hypothesis: I is a two-sided ideal of R.
+- hypothesis: I is an additive subgroup.
   used_in:
   - s1
   - s2
   - s3
-  - s4
   - s5
+- hypothesis: I absorbs ring factors on the left.
+  used_in:
+  - s3
+- hypothesis: I absorbs ring factors on the right.
+  used_in:
+  - s3
 techniques:
 - atom: tech.check-well-definedness
   citation: Replace inputs in both binary operations and the additive inverse.

@@ -8,7 +8,8 @@ body: '*Answer*
 
 
   Write $[p]$ for the class of a real polynomial modulo $(x^2+1)$. The isomorphism $\sigma$ is given by
-  $\sigma([ax+b])=ai+b$ for real $a,b$ and $i^2=-1$. Its inverse sends $b+ai$ to $[ax+b]$.
+  $\sigma([ax+b])=ai+b$ for real $a,b$ and $i^2=-1$. The defining relation makes the square of $[x]$ equal
+  to $[-1]$, just as $i^2=-1$ in the target. The inverse of $\sigma$ sends $b+ai$ to $[ax+b]$.
 
 
   *The argument*
@@ -27,8 +28,8 @@ body: '*Answer*
   For the identity take $a=0,b=1$, giving $\sigma([1])=1$.
 
 
-  *Step 3.* The quadratic term contributes a minus sign to the constant. In the quotient $[x^2]=[-1]$,
-  because $x^2+1$ belongs to the defining ideal. Hence
+  *Step 3.* The map preserves products. In the quotient $[x^2]=[-1]$, because $x^2+1$ belongs to the defining
+  ideal. Hence
 
   $$[ax+b][cx+d]=[(ad+bc)x+(bd-ac)].$$
 
@@ -54,7 +55,7 @@ requires:
   reason: Choose the unique linear representative before reading its coefficients.
 - atom: ring.quotient.ring
   capability: apply
-  reason: Replace the square of x by the class of minus one when multiplying.
+  reason: Replace the square of x by the class of −1 when multiplying.
 parts:
 - id: answer
   title: Answer
@@ -72,7 +73,7 @@ steps:
   - s1
 - id: s3
   title: Multiplication
-  output: The quadratic term contributes a minus sign to the constant.
+  output: The map preserves products.
   after:
   - s1
 - id: s4
@@ -100,12 +101,12 @@ hypotheses:
   - s1
   - s3
   - s4
-- hypothesis: Complex numbers have unique real and imaginary parts with i² = −1.
+- hypothesis: The real and imaginary parts determine each complex number uniquely.
   used_in:
-  - s1
-  - s2
-  - s3
   - s4
+- hypothesis: The imaginary unit satisfies i² = −1.
+  used_in:
+  - s3
 techniques:
 - atom: tech.check-well-definedness
   citation: Use the unique coefficient pair for each class.

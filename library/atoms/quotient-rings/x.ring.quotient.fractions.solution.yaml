@@ -8,16 +8,17 @@ body: '*Answer*
 
 
   The odd-denominator fractions form a unital subring $S$ of $\mathbb Q$. The even-numerator fractions
-  $T$ form an ideal of $S$ but fail absorption in $\mathbb Q$. The map $[m/d]\mapsto m\bmod 2$ gives $S/T\cong\mathbb
-  Z/2\mathbb Z$.
+  $T$ form an ideal of $S$ but fail absorption in $\mathbb Q$. An odd denominator reduces to $1$ modulo
+  $2$, suggesting that only the numerator matters. For $[m/d]=m/d+T$, the map $[m/d]\mapsto m\bmod 2$
+  gives $S/T\cong\mathbb Z/2\mathbb Z$.
 
 
   *The argument*
 
 
-  *Step 1.* The set $S$ contains zero and one and is closed under the ring operations. Use denominator
-  one for the integers and negate a fraction by negating its numerator. For odd denominators $d,e$ the
-  product $de$ stays odd, so
+  *Step 1.* The set $S$ contains zero and $1$ and is closed under the ring operations. The issue is whether
+  forming sums or products forces an even denominator. Integers already use denominator $1$, and negation
+  changes only the numerator. For odd denominators $d,e$ the product $de$ stays odd, so
 
   $$\frac md+\frac ne=\frac{me+nd}{de},\qquad \frac md\frac ne=\frac{mn}{de}$$
 
@@ -25,7 +26,7 @@ body: '*Answer*
 
 
   *Step 2.* Numerator parity depends only on the rational number in $S$. Two presentations $m/d=n/e$ give
-  $me=nd$. Both denominators reduce to one modulo two, so reduction gives $m\equiv n\pmod 2$. Thus $\rho(m/d)=m\bmod
+  $me=nd$. Both denominators reduce to $1$ modulo two, so reduction gives $m\equiv n\pmod 2$. Thus $\rho(m/d)=m\bmod
   2$ is a function even if a fraction is left unreduced.
 
 
@@ -40,8 +41,8 @@ body: '*Answer*
   failure $(1/2)2=1\notin T$.
 
 
-  *Step 4.* The two classes correspond to zero and one with arithmetic modulo two. The integers zero and
-  one already reach both residues. Thus [[ring.forced.image]] identifies the quotient by $\ker\rho$ with
+  *Step 4.* The two classes correspond to zero and $1$ with arithmetic modulo two. The integers zero and
+  $1$ already reach both residues. Thus [[ring.forced.image]] identifies the quotient by $\ker\rho$ with
   the entire binary ring, carrying each class to its numerator parity. For instance $[5/3]=[1]$ because
   $5/3-1=2/3\in T$. $\blacksquare$'
 source:
@@ -68,7 +69,7 @@ parts:
 steps:
 - id: s1
   title: Subring
-  output: The set $S$ contains zero and one and is closed under the ring operations.
+  output: The set $S$ contains zero and $1$ and is closed under the ring operations.
   after: []
 - id: s2
   title: Independence
@@ -82,7 +83,7 @@ steps:
   - s2
 - id: s4
   title: Quotient
-  output: The two classes correspond to zero and one with arithmetic modulo two.
+  output: The two classes correspond to zero and $1$ with arithmetic modulo two.
   after:
   - s3
 lean:

@@ -45,12 +45,18 @@ theorem congruence {a b c d : R} (h : a - b ∈ I) (k : c - d ∈ I) :
 
 open Ideal.Quotient in
 theorem classes :
+    Equivalence (fun a b : R => a-b ∈ I) ∧
+    (∀ a x : R, x-a ∈ I ↔ ∃ i ∈ I, x = a+i) ∧
+    (∀ a b c d : R, a-b ∈ I → c-d ∈ I →
+      (a+c)-(b+d) ∈ I ∧ -a - -b ∈ I ∧ a*c-b*d ∈ I) ∧
+    (∀ a : R, mk I (-a) = -mk I a) ∧
     (∀ a b : R, mk I a = mk I b ↔ a - b ∈ I) ∧
     (∀ a b : R, mk I (a+b) = mk I a + mk I b ∧ mk I (a*b) = mk I a * mk I b) ∧
     mk I 1 = 1 ∧ Function.Surjective (mk I) ∧ RingHom.ker (mk I) = I ∧
     (∀ x y z : R ⧸ I, (x+y)+z = x+(y+z) ∧ x+y = y+x ∧ x+0=x ∧ -x+x=0 ∧
       (x*y)*z=x*(y*z) ∧ x*1=x ∧ 1*x=x ∧ x*(y+z)=x*y+x*z ∧ (x+y)*z=x*z+y*z) := by
-  refine ⟨fun _ _ => Ideal.Quotient.eq, fun _ _ => ⟨map_add _ _ _, map_mul _ _ _⟩,
+  refine ⟨(cosets I).1,(cosets I).2,fun _ _ _ _ h k => congruence I h k,
+    fun a => map_neg _ a,fun _ _ => Ideal.Quotient.eq, fun _ _ => ⟨map_add _ _ _, map_mul _ _ _⟩,
     map_one _, mk_surjective, ?_, ?_⟩
   · ext a
     exact eq_zero_iff_mem
@@ -107,14 +113,50 @@ theorem identify {R S : Type*} [CommRing R] [CommRing S] (I : Ideal R) (f : R �
     exact ⟨Ideal.Quotient.mk I a,rfl⟩
   exact ⟨RingEquiv.ofBijective g ⟨inj,onto⟩,fun _ => rfl⟩
 
-theorem residues (n : ℕ) :
-    ∃ e : ℤ ⧸ Ideal.span {(n : ℤ)} ≃+* ZMod n, ∀ a,
-      e (Ideal.Quotient.mk _ a) = (a : ZMod n) := by
-  apply identify _ (Int.castRingHom (ZMod n))
-  · intro a
-    rw [Ideal.mem_span_singleton]
-    exact ZMod.intCast_zmod_eq_zero_iff_dvd a n
-  exact ZMod.intCast_surjective
+theorem residues (n : ℕ) [NeZero n] :
+    ∃ e : ℤ ⧸ Ideal.span {(n : ℤ)} ≃+* ZMod n, ∀ a : ℤ,
+      e (Ideal.Quotient.mk _ a) = (a : ZMod n) ∧
+      ((e (Ideal.Quotient.mk _ a)).val : ℤ) = a % n := by
+  let I := Ideal.span {(n : ℤ)}
+  let π := Ideal.Quotient.mk I
+  have same (a b : ℤ) : π a = π b ↔ (a : ZMod n) = b := by
+    rw [eq_comm (a := π a),Ideal.Quotient.eq,Ideal.mem_span_singleton,
+      ZMod.intCast_eq_intCast_iff_dvd_sub]
+  let rep (x : ℤ ⧸ I) := (Ideal.Quotient.mk_surjective x).choose
+  let g (x : ℤ ⧸ I) : ZMod n := rep x
+  have value (a : ℤ) : g (π a) = a :=
+    (same _ _).mp (Ideal.Quotient.mk_surjective (π a)).choose_spec
+  let σ : ℤ ⧸ I →+* ZMod n := {
+    toFun := g
+    map_zero' := by rw [← map_zero π,value,Int.cast_zero]
+    map_one' := by rw [← map_one π,value,Int.cast_one]
+    map_add' := by
+      intro x y
+      obtain ⟨a,rfl⟩ := Ideal.Quotient.mk_surjective x
+      obtain ⟨b,rfl⟩ := Ideal.Quotient.mk_surjective y
+      change g (π a + π b) = g (π a) + g (π b)
+      rw [← map_add,value,value,value,Int.cast_add]
+    map_mul' := by
+      intro x y
+      obtain ⟨a,rfl⟩ := Ideal.Quotient.mk_surjective x
+      obtain ⟨b,rfl⟩ := Ideal.Quotient.mk_surjective y
+      change g (π a * π b) = g (π a) * g (π b)
+      rw [← map_mul,value,value,value,Int.cast_mul] }
+  have bij : Function.Bijective σ := by
+    constructor
+    · intro x y
+      obtain ⟨a,rfl⟩ := Ideal.Quotient.mk_surjective x
+      obtain ⟨b,rfl⟩ := Ideal.Quotient.mk_surjective y
+      change g (π a) = g (π b) → π a = π b
+      rw [value,value,same]
+      exact id
+    intro r
+    refine ⟨π r.val,?_⟩
+    change g (π r.val) = r
+    rw [value,Int.cast_natCast,ZMod.natCast_zmod_val]
+  refine ⟨RingEquiv.ofBijective σ bij, fun a => ⟨value a,?_⟩⟩
+  change ((g (π a)).val : ℤ) = a % n
+  rw [value,ZMod.val_intCast]
 
 section
 variable {R : Type*} [CommRing R] [Nontrivial R]

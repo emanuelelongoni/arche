@@ -3,7 +3,7 @@ kind: definition
 cluster: homomorphisms
 status: draft
 body: |-
-  **Definition (a nested pair of normal subgroups).** A *nested pair of normal subgroups* of $G$ is a chain
+  A *nested pair of normal subgroups* of $G$ is a chain
 
   $$N \le M \le G \qquad \text{with } N \trianglelefteq G \text{ and } M \trianglelefteq G .$$
 
@@ -15,3 +15,17 @@ source:
 references:
 - grp.cosets.false-normality-transitive
 - grp.cosets.normality-is-relative
+title: A nested pair of normal subgroups
+gist: Two normal subgroups of one group, one inside the other, so that all three quotients are groups.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Both subgroups of the pair are asked to be normal in the whole group.
+- atom: grp.cosets.normality-is-relative
+  capability: read
+  reason: It gives the normality of the smaller subgroup in the larger, which makes the third quotient a group.
+relations:
+- relation: contrasts-with
+  target: grp.cosets.false-normality-transitive
+  reason: A chain in which each subgroup is normal in the next is weaker than a nested pair, since the bottom subgroup
+    need not be normal in the whole group.

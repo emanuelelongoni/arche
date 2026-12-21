@@ -67,7 +67,7 @@ Three rules go with it.
    The channel is a **change request**: the author of a development or an inquiry tickets the atom to be written or edited, with the place that needs it and the capability it must support. A capable model that did not make the request reviews it before any writing: is the change appropriate to the atom, not only to this one development; does a requested atom already exist under another name; do other open requests ask for the same thing; which developments already show the atom and would be altered by the edit. Early on, while the library is being backfilled anyway, review can be light. It becomes strict once atoms are reviewed and many developments depend on each. The mechanics are being proposed in the level-2 map.
 3. **Go up only when the level below is well oiled.**
 
-The first inquiry is proposed to be the counting of cosets: Lagrange and index, the product formula, orbit and stabiliser, double cosets. The trial development sits in the middle of it, and the library already holds most of its atoms. The owner has not ruled on this choice.
+The first inquiry is *uniform fibres*: why a quotient in a counting formula means that something was counted the same number of times over every point. It was mapped on 20 December (`level-2-map.md` on the integration branch `claude/inquiry-uniform-fibres`) as eleven developments: five on the spine, three that exist for a connection, three tangents. Its group-theory atoms are written and have had one independent review. Seven developments are being written under tracker issue 535; the three that need linear algebra wait for those atoms. The owner has not ruled on the map.
 
 ## Five tracks
 

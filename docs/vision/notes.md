@@ -6,6 +6,13 @@ This is the running record of what the owner says about Archē, kept so that not
 
 Labels are those of the vision: Ruled, Held, Proposed, Open.
 
+## 21 December 2026
+
+| Note | Carried to |
+|---|---|
+| With the level-0 atoms of the first inquiry written, the developments they make ready are to be ticketed and written, by Fable, using what iteration 2 of the trial taught. | Tracker issue 535 with the common brief; tickets 536 to 542. Seven of the eleven mapped developments are ready; the three that touch linear algebra are not. The agent's choices: the spine (four) first and the tangents (three) after, to keep to four writers at once; developments do not edit atoms but file atom requests; check certificates may again be written by Sonnet subagents under the writer's verification. |
+| All work is to be committed and on GitHub; unfinished work is hosted by an umbrella PR. | Draft PR 534. The agent also made an integration branch, `claude/inquiry-uniform-fibres`, holding this branch, iteration 2, the map and the four atom branches together, as the base the developments are written on. No session branch was changed by it. |
+
 ## 20 December 2026, second set
 
 | Note | Carried to |

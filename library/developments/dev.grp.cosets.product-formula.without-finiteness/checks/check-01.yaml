@@ -1,0 +1,27 @@
+id: dev.grp.cosets.product-formula.without-finiteness.check-01
+development: dev.grp.cosets.product-formula.without-finiteness
+about:
+  atom: grp.cosets.index-of-intersection
+capability: apply
+form: table
+question: |-
+  Work in $\mathbb{Z}$ under addition, where the product set of two subgroups is $H + K$ and the cosets of $K$ are the sets $a + K$. Every subgroup below is infinite, so the formula for $|HK|$ has nothing to say. For each pair, count the cosets of $H \cap K$ in $H$, the cosets of $K$ that lie inside $H + K$, and all the cosets of $K$ in $\mathbb{Z}$.
+table:
+  columns: ["$[H : H \\cap K]$", "Cosets of $K$ inside $H + K$", "$[\\mathbb{Z} : K]$"]
+  rows:
+  - label: "$H = 6\\mathbb{Z}$, $K = 10\\mathbb{Z}$"
+    answers: [5, 5, 10]
+  - label: "$H = 3\\mathbb{Z}$, $K = 10\\mathbb{Z}$"
+    answers: [10, 10, 10]
+explanation: |-
+  *First pair.* $6\mathbb{Z} \cap 10\mathbb{Z} = 30\mathbb{Z}$, and the multiples of $6$ fall into five classes modulo $30$, those of $0, 6, 12, 18, 24$; so $[H : H \cap K] = 5$. The sum $6\mathbb{Z} + 10\mathbb{Z}$ is $2\mathbb{Z}$ (it contains $2 = 2 \cdot 6 - 10$, and everything in it is even), and the even numbers fall into five classes modulo $10$, those of $0, 2, 4, 6, 8$. All the cosets of $10\mathbb{Z}$ number ten.
+
+  *Second pair.* $3\mathbb{Z} \cap 10\mathbb{Z} = 30\mathbb{Z}$, of index $10$ in $3\mathbb{Z}$. Now $3\mathbb{Z} + 10\mathbb{Z}$ contains $10 - 3 \cdot 3 = 1$, so it is all of $\mathbb{Z}$ and contains all ten cosets of $10\mathbb{Z}$.
+
+  In both rows the first two entries agree. In the second row they also agree with the third, and that is the row in which $H + K$ is the whole group.
+lean:
+  path: lean/Arche/Developments/ProductFormulaWithoutFiniteness/Check01.lean
+  declaration: Arche.Developments.ProductFormulaWithoutFiniteness.Check01.certificate
+  scope: "PENDING"
+  status: uncertified
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

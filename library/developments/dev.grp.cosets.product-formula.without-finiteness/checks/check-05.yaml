@@ -1,0 +1,20 @@
+id: dev.grp.cosets.product-formula.without-finiteness.check-05
+development: dev.grp.cosets.product-formula.without-finiteness
+about:
+  atom: grp.cosets.intersection-of-cosets
+capability: apply
+form: number
+question: |-
+  In $\mathbb{Z}$ take $H = 6\mathbb{Z}$ and $K = 10\mathbb{Z}$ again. There are ten cosets $b + 10\mathbb{Z}$. How many of them meet the coset $1 + 6\mathbb{Z}$? In other words: for how many residues $b$ modulo $10$ do the congruences $x \equiv 1 \pmod 6$ and $x \equiv b \pmod{10}$ have a common solution?
+number:
+  answer: 5
+explanation: |-
+  The cosets $1 + 6\mathbb{Z}$ and $b + 10\mathbb{Z}$ meet exactly when $b - 1$ lies in $6\mathbb{Z} + 10\mathbb{Z} = 2\mathbb{Z}$, that is, when $b$ is odd: $b = 1, 3, 5, 7, 9$. Five of the ten.
+
+  This is the $5$ of the first check. There it counted the cosets of $10\mathbb{Z}$ that $6\mathbb{Z}$ itself meets; here it counts those that a translate of $6\mathbb{Z}$ meets. The number is $[H : H \cap K]$ for every coset of $H$, and the next proof says why.
+lean:
+  path: lean/Arche/Developments/ProductFormulaWithoutFiniteness/Check05.lean
+  declaration: Arche.Developments.ProductFormulaWithoutFiniteness.Check05.certificate
+  scope: "PENDING"
+  status: uncertified
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

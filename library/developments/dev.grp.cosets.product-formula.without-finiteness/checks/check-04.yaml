@@ -1,0 +1,26 @@
+id: dev.grp.cosets.product-formula.without-finiteness.check-04
+development: dev.grp.cosets.product-formula.without-finiteness
+about:
+  atom: grp.cosets.poincare
+capability: apply
+form: blanks
+question: |-
+  A group $G$, which may be infinite, has a subgroup $H$ of index $4$ and a subgroup $K$ of index $10$. Complete the sentence so that it says as much as can be said.
+blanks:
+  text: |-
+    The index $[G : H \cap K]$ is a multiple of {{1}} and is at most {{2}}.
+  items:
+  - options: ["20", "2", "10", "40"]
+    answer: 0
+  - options: ["40", "20", "14", "10"]
+    answer: 0
+explanation: |-
+  By the tower law for $H \cap K \le H \le G$, the index $[G : H \cap K] = 4\,[H : H \cap K]$ is a multiple of $4$; by the tower law through $K$ it is a multiple of $10$. So it is a multiple of $\mathrm{lcm}(4, 10) = 20$. By Poincaré's inequality it is at most $4 \cdot 10 = 40$. So it is $20$ or $40$.
+
+  Both values occur, which is why nothing stronger can be said. In $\mathbb{Z}$, $4\mathbb{Z} \cap 10\mathbb{Z} = 20\mathbb{Z}$ has index $20$: so "a multiple of $40$" is wrong, and so is any bound that claims more than "a multiple of $20$". In $\mathbb{Z}/4 \times \mathbb{Z}/10$, the subgroups $H = \lbrace 0 \rbrace \times \mathbb{Z}/10$ and $K = \mathbb{Z}/4 \times \lbrace 0 \rbrace$ have indices $4$ and $10$ and meet in the identity alone, of index $40$: so the bounds $20$, $14$ and $10$ are wrong. "A multiple of $2$" and "a multiple of $10$" are true but say less than "a multiple of $20$".
+lean:
+  path: lean/Arche/Developments/ProductFormulaWithoutFiniteness/Check04.lean
+  declaration: Arche.Developments.ProductFormulaWithoutFiniteness.Check04.certificate
+  scope: "PENDING"
+  status: uncertified
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

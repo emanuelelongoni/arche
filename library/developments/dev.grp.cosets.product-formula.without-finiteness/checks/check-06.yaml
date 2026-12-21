@@ -1,0 +1,26 @@
+id: dev.grp.cosets.product-formula.without-finiteness.check-06
+development: dev.grp.cosets.product-formula.without-finiteness
+about:
+  atom: grp.cosets.coprime-indices
+capability: apply
+form: blanks
+question: |-
+  A group $G$, which may be infinite, has a subgroup $H$ of index $3$ and a subgroup $K$ of index $5$. Complete the sentence.
+blanks:
+  text: |-
+    The index $[G : H \cap K]$ is {{1}}, and the elements of $H$ lie in {{2}} different left cosets of $K$.
+  items:
+  - options: ["15", "5", "3", "1"]
+    answer: 0
+  - options: ["5", "3", "1", "15"]
+    answer: 0
+explanation: |-
+  The indices $3$ and $5$ are coprime, so $[G : H \cap K] = 15$ and $HK = G$. The elements of $H$ lie in $[H : H \cap K]$ different cosets of $K$, and by the tower law $15 = [G:H]\,[H : H \cap K] = 3\,[H : H \cap K]$, so that number is $5$: the elements of $H$ visit every coset of $K$, which is what $HK = G$ says.
+
+  Nothing was assumed about the size of $G$. In $\mathbb{Z}$ with $H = 3\mathbb{Z}$ and $K = 5\mathbb{Z}$ the intersection is $15\mathbb{Z}$, and the multiples of $3$ take every residue modulo $5$.
+lean:
+  path: lean/Arche/Developments/ProductFormulaWithoutFiniteness/Check06.lean
+  declaration: Arche.Developments.ProductFormulaWithoutFiniteness.Check06.certificate
+  scope: "PENDING"
+  status: uncertified
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

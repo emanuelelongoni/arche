@@ -3,11 +3,25 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of [[grp.actions.transitive-is-coset-action]]: the orbit–stabiliser bijection respects the action.**
+  *The idea*
 
-  *Idea.* Two elements send $x$ to the same point exactly when they lie in the same coset of $G_x$; that is well-definedness and injectivity together. Equivariance is the second axiom of the action.
+  Two elements send $x$ to the same point exactly when they lie in the same coset of $G_x$; that is well-definedness and injectivity together. Equivariance is the second axiom of the action.
 
-  Let $g, g' \in G$. The set of elements carrying $x$ to $g \cdot x$ is the coset $gG_x$ ([[grp.actions.transporter-is-coset]]). So $g' \cdot x = g \cdot x$ holds exactly when $g' \in gG_x$, that is when $g'G_x = gG_x$. Read from right to left, this says that $\varphi(gG_x) = g \cdot x$ does not depend on the choice of $g$ in its coset; read from left to right, that $\varphi$ is injective. The image of $\varphi$ is $\lbrace g \cdot x : g \in G \rbrace = G \cdot x$. For $k \in G$, $\varphi(k \cdot gG_x) = \varphi(kgG_x) = (kg) \cdot x = k \cdot (g \cdot x) = k \cdot \varphi(gG_x)$, by the second axiom of an action, so $\varphi$ is equivariant. Hence $\varphi$ is an equivariant bijection from $G/G_x$ onto $G \cdot x$, which is an action of $G$ by [[grp.actions.decomposition-into-transitive-actions]]. If $G$ is transitive, $G \cdot x = X$. Conversely $G/H$ is transitive and the stabiliser of the point $H$ is $H$, by parts 3 and 4 of [[grp.actions.coset-action]]. $\blacksquare$
+  *The argument*
+
+  *Step 1.* For $g, g' \in G$: $g' \cdot x = g \cdot x$ exactly when $g'G_x = gG_x$. The set of elements carrying $x$ to $g \cdot x$ is the coset $gG_x$ ([[grp.actions.transporter-is-coset]]). So $g' \cdot x = g \cdot x$ holds exactly when $g' \in gG_x$, that is when $g'G_x = gG_x$.
+
+  *Step 2.* The rule $\varphi(gG_x) = g \cdot x$ is well defined and injective. Read from right to left, Step 1 says that $\varphi(gG_x) = g \cdot x$ does not depend on the choice of $g$ in its coset; read from left to right, that $\varphi$ is injective.
+
+  *Step 3.* The image of $\varphi$ is the orbit of $x$. It is $\lbrace g \cdot x : g \in G \rbrace = G \cdot x$.
+
+  *Step 4.* $\varphi$ is equivariant. For $k \in G$, $\varphi(k \cdot gG_x) = \varphi(kgG_x) = (kg) \cdot x = k \cdot (g \cdot x) = k \cdot \varphi(gG_x)$, by the second axiom of an action.
+
+  *Step 5.* $\varphi$ is an isomorphism of actions from $G/G_x$ onto $G \cdot x$. By Steps 2 to 4, $\varphi$ is an equivariant bijection from $G/G_x$ onto $G \cdot x$, which is an action of $G$ by [[grp.actions.decomposition-into-transitive-actions]].
+
+  *Step 6.* If $G$ is transitive on $X$, then $X \cong G/G_x$. In that case $G \cdot x = X$.
+
+  *Step 7.* Conversely, every coset space $G/H$ is transitive and the stabiliser of its point $H$ is $H$. Both are in [[grp.actions.left-coset-action-transitive]], which holds the transitivity and the stabilisers of the action of [[grp.actions.coset-action]]. $\blacksquare$
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 332
@@ -52,3 +66,87 @@ requires:
 - atom: grp.actions.left-coset-action-transitive
   capability: apply
   reason: Use transitivity and the stabiliser of the base coset for the converse.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: What has to be proved is that the bijection is equivariant, and so an isomorphism of actions.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The action on $G/G_x$ in the equivariance check is left multiplication of a representative.
+title: The orbit–stabiliser bijection respects the action
+gist: The map $gG_x \mapsto g \cdot x$ is a bijection onto the orbit because the transporters are cosets, and
+  it is equivariant by the second law of an action.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The bijection is taken from the transporter lemma; the one new verification is that it commutes with
+    the action.
+steps:
+- id: s1
+  title: Equal images, equal cosets
+  output: 'For $g, g'' \in G$: $g'' \cdot x = g \cdot x$ if and only if $g''G_x = gG_x$.'
+- id: s2
+  title: Well defined and injective
+  output: $\varphi(gG_x) = g \cdot x$ is a well-defined injective map $G/G_x \to X$.
+  after:
+  - s1
+- id: s3
+  title: The image
+  output: The image of $\varphi$ is $G \cdot x$.
+  after:
+  - s2
+- id: s4
+  title: Equivariance
+  output: $\varphi(k \cdot gG_x) = k \cdot \varphi(gG_x)$ for all $k, g \in G$.
+  after:
+  - s2
+- id: s5
+  title: An isomorphism onto the orbit
+  output: $\varphi$ is an isomorphism of actions from $G/G_x$ onto $G \cdot x$.
+  after:
+  - s2
+  - s3
+  - s4
+- id: s6
+  title: The transitive case
+  output: If $G$ is transitive on $X$, then $X \cong G/G_x$.
+  after:
+  - s5
+- id: s7
+  title: The converse
+  output: For every $H \le G$ the action on $G/H$ is transitive and the stabiliser of the point $H$ is $H$.
+hypotheses:
+- hypothesis: G acts on X
+  used_in:
+  - s1
+  - s4
+  - s5
+  note: s1 through grp.actions.transporter-is-coset; s4 uses the second law of an action directly; s5 needs
+    the orbit to be a set on which G acts.
+- hypothesis: x is a point of X
+  used_in:
+  - s1
+  - s3
+  note: Any point will do; the isomorphism depends on the choice.
+- hypothesis: G is transitive on X (the clause "in particular")
+  used_in:
+  - s6
+  note: 'Not used before s6: the first five steps hold for every action and give the orbit of x.'
+- hypothesis: H is a subgroup of G (the converse clause)
+  used_in:
+  - s7
+- hypothesis: G or X is finite
+  used_in: []
+  note: Not assumed; nothing is counted.
+techniques:
+- atom: tech.identify-image-with-coset-space
+  citation: The orbit map takes equal values exactly on the cosets of the stabiliser, so it gives a bijection
+    from the coset space onto its image.
+  span:
+  - s1
+  - s3
+- atom: tech.check-well-definedness
+  citation: The value $g \cdot x$ is shown not to depend on the representative $g$ of the coset.
+  span:
+  - s2

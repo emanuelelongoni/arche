@@ -3,17 +3,25 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of the proposition on transitive actions.**
+  *The idea*
 
-  *Idea.* A transitive action has one orbit, the whole of $X$, so the orbit–stabiliser theorem and the conjugacy of stabilisers along an orbit say everything at once.
+  A transitive action has one orbit, the whole of $X$, so the orbit–stabiliser theorem and the conjugacy of stabilisers along an orbit say everything at once.
 
-  Fix $x \in X$. By transitivity $G \cdot x = X$.
+  *The argument*
 
-  *Statement 1.* By [[grp.actions.orbit-stabiliser-index]] and [[grp.actions.orbit-stabiliser-finite-count]], $|X| = |G \cdot x| = [G : G_x]$, and if $G$ is finite, $|G| = |G \cdot x| \cdot |G_x| = |X| \cdot |G_x|$. Then $|X| \le |G|$ is finite and divides $|G|$.
+  *Step 1.* The orbit of every point is $X$. Fix $x \in X$. By transitivity $G \cdot x = X$.
 
-  *Statement 2.* Let $y \in X$. By transitivity $y = g \cdot x$ for some $g \in G$, and by [[grp.actions.stabilisers-conjugate]] $G_y = g G_x g^{-1}$. So every stabiliser is a conjugate of $G_x$. Conversely, for $g \in G$ the same proposition gives $g G_x g^{-1} = G_{g \cdot x}$, a stabiliser. The map $k \mapsto g k g^{-1}$ is a bijection from $G_x$ to $g G_x g^{-1}$, with inverse $m \mapsto g^{-1} m g$, so all stabilisers have the same order.
+  *Step 2.* $|X| = [G : G_x]$, and if $G$ is finite then $|X| \cdot |G_x| = |G|$, so that $X$ is finite and $|X|$ divides $|G|$. By [[grp.actions.orbit-stabiliser-index]] and [[grp.actions.orbit-stabiliser-finite-count]], $|X| = |G \cdot x| = [G : G_x]$, and if $G$ is finite, $|G| = |G \cdot x| \cdot |G_x| = |X| \cdot |G_x|$. Then $|X| \le |G|$ is finite and divides $|G|$. This is part 1 of [[grp.actions.transitive-orbit-stabiliser]].
 
-  *Statement 3.* $X$ is the only orbit, so $\lbrace x \rbrace$ is a set of orbit representatives and the first sum in [[grp.actions.orbit-equation]] has the single term $[G : G_x]$. A fixed point $y$ would form an orbit $\lbrace y \rbrace$; the only orbit is $X$, so this happens only when $X = \lbrace y \rbrace$. $\blacksquare$
+  *Step 3.* Every stabiliser is a conjugate of $G_x$. Let $y \in X$. By transitivity $y = g \cdot x$ for some $g \in G$, and by [[grp.actions.stabilisers-conjugate]] $G_y = g G_x g^{-1}$.
+
+  *Step 4.* Every conjugate of $G_x$ is a stabiliser. For $g \in G$ the same proposition gives $g G_x g^{-1} = G_{g \cdot x}$, a stabiliser.
+
+  *Step 5.* All the stabilisers have the same order. The map $k \mapsto g k g^{-1}$ is a bijection from $G_x$ to $g G_x g^{-1}$, with inverse $m \mapsto g^{-1} m g$, and by Step 3 every stabiliser is such a conjugate. Steps 3 to 5 are part 2.
+
+  *Step 6.* If $X$ is finite, the orbit equation has the single term $[G : G_x]$. $X$ is the only orbit, so $\lbrace x \rbrace$ is a set of orbit representatives and the first sum in [[grp.actions.orbit-equation]] has the single term $[G : G_x]$.
+
+  *Step 7.* There is no fixed point unless $X$ has exactly one point. A fixed point $y$ would form an orbit $\lbrace y \rbrace$; the only orbit is $X$, so this happens only when $X = \lbrace y \rbrace$. Steps 6 and 7 are part 3. $\blacksquare$
 source:
   path: lessons/groups/actions/03-transitive-and-regular.md
   first: 184
@@ -61,3 +69,72 @@ requires:
 - atom: grp.actions.orbit-equation
   capability: apply
   reason: Collapse the sum over orbit representatives to its one term.
+title: Reading the theorems on one orbit
+gist: Since the set is a single orbit, the orbit–stabiliser theorem, the conjugacy of stabilisers and the orbit
+  equation each give one part.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Each part of the statement is one general theorem about an orbit, read with the orbit equal to the
+    whole set.
+steps:
+- id: s1
+  title: One orbit
+  output: For every $x \in X$, $G \cdot x = X$.
+- id: s2
+  title: The count
+  output: '$|X| = [G : G_x]$; if $G$ is finite, $|X| \cdot |G_x| = |G|$, so $X$ is finite and $|X|$ divides
+    $|G|$.'
+  after:
+  - s1
+- id: s3
+  title: Stabilisers are conjugates
+  output: For every $y \in X$ there is $g \in G$ with $G_y = g G_x g^{-1}$.
+  after:
+  - s1
+- id: s4
+  title: Conjugates are stabilisers
+  output: For every $g \in G$, $g G_x g^{-1} = G_{g \cdot x}$.
+- id: s5
+  title: Equal orders
+  output: All the stabilisers $G_y$, $y \in X$, have the same order.
+  after:
+  - s3
+- id: s6
+  title: One term
+  output: 'If $X$ is finite, the orbit equation reads $|X| = [G : G_x]$.'
+  after:
+  - s1
+- id: s7
+  title: No fixed point
+  output: A point fixed by all of $G$ exists only if $X$ has exactly one point.
+  after:
+  - s1
+hypotheses:
+- hypothesis: G acts on X
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  - s6
+  - s7
+  note: Every step is about orbits or stabilisers of this action; s2, s3, s4 and s6 use it through the theorems
+    they cite.
+- hypothesis: The action is transitive
+  used_in:
+  - s1
+  - s3
+  note: s1 is the definition; s3 uses it again to reach an arbitrary point from x. s2, s6 and s7 use it only
+    through s1.
+- hypothesis: G is finite (second clause of part 1)
+  used_in:
+  - s2
+  note: Only for the product formula and the divisibility; the equation with the index needs no finiteness.
+- hypothesis: X is finite (part 3)
+  used_in:
+  - s6
+  note: The orbit equation is stated for a finite set. s7 does not use it.

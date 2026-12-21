@@ -3,13 +3,19 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Proposition (what orbit–stabiliser says for a transitive action).** Let $G$ act transitively on $X$.
+  *1. The count*
 
-  1. For every $x \in X$, $|X| = [G : G_x]$. If $G$ is finite, then $|X| \cdot |G_x| = |G|$; in particular $X$ is finite and $|X|$ divides $|G|$.
-  2. The stabilisers of the points of $X$ are exactly the conjugates of any one of them: for each $x \in X$,
+  Let $G$ act transitively on $X$. For every $x \in X$, $|X| = [G : G_x]$. If $G$ is finite, then $|X| \cdot |G_x| = |G|$; in particular $X$ is finite and $|X|$ divides $|G|$.
+
+  *2. The stabilisers form one conjugacy class*
+
+  Let $G$ act transitively on $X$. The stabilisers of the points of $X$ are exactly the conjugates of any one of them: for each $x \in X$,
   $$\lbrace G_y : y \in X \rbrace = \lbrace g G_x g^{-1} : g \in G \rbrace .$$
   So they form one conjugacy class of subgroups, and they all have the same order.
-  3. If $X$ is finite, the orbit equation [[grp.actions.orbit-equation]] has a single term: for any $x \in X$ it reads $|X| = [G : G_x]$, and there is no fixed point unless $X$ has exactly one point.
+
+  *3. The orbit equation has one term*
+
+  Let $G$ act transitively on a finite set $X$. The orbit equation [[grp.actions.orbit-equation]] has a single term: for any $x \in X$ it reads $|X| = [G : G_x]$, and there is no fixed point unless $X$ has exactly one point.
 source:
   path: lessons/groups/actions/03-transitive-and-regular.md
   first: 119
@@ -19,10 +25,34 @@ references:
 relations:
 - relation: specialises
   target: grp.actions.orbit-stabiliser-index
-  reason: Part 1 is the index form of orbit–stabiliser for the one orbit X of a transitive action; its finite clause is grp.actions.orbit-stabiliser-finite-count for that orbit.
+  reason: Part 1 is the index form of orbit–stabiliser for the one orbit X of a transitive action; its finite
+    clause is grp.actions.orbit-stabiliser-finite-count for that orbit.
 - relation: specialises
   target: grp.actions.stabilisers-conjugate
   reason: Part 2 is the conjugacy of stabilisers along an orbit, applied to the single orbit X.
 - relation: specialises
   target: grp.actions.orbit-equation
   reason: Part 3 is the orbit equation when there is only one orbit.
+title: Orbit and stabiliser for a transitive action
+gist: When there is one orbit, the set has the index of a point stabiliser as its size, the stabilisers are
+  the conjugates of one of them, and the orbit equation has one term.
+parts:
+- id: count
+  title: 1. The count
+  reason: With one orbit the orbit–stabiliser theorem measures the whole set.
+- id: conjugates
+  title: 2. The stabilisers form one conjugacy class
+  reason: Every point is reached from one point, so every stabiliser is reached from one stabiliser by conjugation.
+- id: one-term
+  title: 3. The orbit equation has one term
+  reason: A sum over orbit representatives has nothing to add when there is one orbit.
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The hypothesis of all three parts is that the set is one orbit.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Each part is about the stabilisers of the points.
+- atom: grp.actions.orbit-equation
+  capability: read
+  reason: Part 3 says what that equation becomes.

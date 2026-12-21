@@ -1,0 +1,18 @@
+id: ring.residues.prime-field
+kind: statement
+cluster: residues
+status: draft
+title: Which moduli give fields?
+gist: Primality detects whether the residue classes support division by every nonzero class.
+body: Let $n\ge1$ be an integer. The ring $\mathbb Z/n$ is a field if and only if $n$ is prime.
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.classes
+  capability: read
+  reason: Include the one-class residue ring among the moduli.
+- atom: ring.witt.field
+  capability: state
+  reason: Require a field to have distinct identities.

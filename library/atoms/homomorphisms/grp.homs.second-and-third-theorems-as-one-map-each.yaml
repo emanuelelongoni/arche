@@ -1,0 +1,101 @@
+id: grp.homs.second-and-third-theorems-as-one-map-each
+cluster: homomorphisms
+kind: comparison
+status: draft
+title: The second and third theorems as the first applied to one map each
+gist: 'Each of the two theorems is [[grp.homs.first-isomorphism]] for one homomorphism built from the projection
+  $G \to G/N$: its restriction to a subgroup, or its composite with a second projection.'
+compares:
+- grp.homs.second-isomorphism.proof-restrict-the-projection
+- grp.homs.third-isomorphism.proof-compose-projections
+source:
+  path: docs/vision/maps/quotients.md
+  original: true
+body: |-
+  *One projection, two maps*
+
+  Let $N \trianglelefteq G$ with projection $\pi : G \to G/N$, $\pi(a) = aN$. The first isomorphism theorem ([[grp.homs.first-isomorphism]]) takes one homomorphism $f$ and returns an isomorphism from the domain of $f$ modulo $\ker f$ onto $\operatorname{im} f$, by $a \ker f \mapsto f(a)$. So to use it one needs a homomorphism, its kernel and its image, and nothing else. The second and third isomorphism theorems are what it returns for two homomorphisms made from $\pi$.
+
+  | | The second theorem | The third theorem |
+  |---|---|---|
+  | Given besides $N$ | a subgroup $H \le G$ | a normal subgroup $M \trianglelefteq G$ with $N \le M$ |
+  | The map | $\rho : H \to G/N$, $\rho(h) = hN$: the restriction of $\pi$ to $H$ | $\psi : G \to (G/N)/(M/N)$, $\psi(a) = (aN)(M/N)$: $\pi$ followed by the projection $\sigma$ of $G/N$ onto $(G/N)/(M/N)$ |
+  | Its kernel | $H \cap N$ | $M$ |
+  | Its image | $HN/N$ | the whole of $(G/N)/(M/N)$ |
+  | What the first theorem returns | $H/(H \cap N) \cong HN/N$, by $h(H \cap N) \mapsto hN$ | $G/M \cong (G/N)/(M/N)$, by $aM \mapsto (aN)(M/N)$ |
+
+  *The second theorem: restrict the projection*
+
+  The kernel and the image of $\rho$ are parts 1 and 3 of [[grp.homs.restriction-of-projection]], and [[grp.homs.second-isomorphism.proof-restrict-the-projection]] applies the first theorem to $\rho$ to get part 4 of [[grp.homs.second-isomorphism]]. The map $\rho$ is not onto $G/N$ in general, so the work lies in naming its image. The image is a subgroup of $G/N$, and by part 1 of [[grp.homs.correspondence]] every subgroup of $G/N$ is $A/N$ for exactly one subgroup $A$ of $G$ that contains $N$, namely its preimage under $\pi$. Part 2 of [[grp.homs.restriction-of-projection]] computes the preimage of $\rho(H)$: it is $HN$. So $HN$ is the subgroup that the correspondence matches with the image of $H$, and this is why the theorem speaks of $HN/N$.
+
+  *The third theorem: compose two projections*
+
+  The second projection $\sigma$ exists only when $M/N$ is normal in $G/N$; [[grp.homs.third-isomorphism.proof-compose-projections]] gets that first, from [[grp.homs.image-of-normal-subgroup]]. The composite $\psi = \sigma \circ \pi$ is onto because both projections are, so here the work lies in the kernel: $\psi(a)$ is the identity exactly when $aN \in M/N$, and that says $a \in M$ because $N \le M$. The first theorem applied to $\psi$ is part 2 of [[grp.homs.third-isomorphism]]. The same isomorphism is a clause of part 5 of [[grp.homs.correspondence]]: for subgroups $N \le M \le L$ of $G$ with $M \trianglelefteq L$, that part gives $L/M \cong (L/N)/(M/N)$ by $aM \mapsto (aN)(M/N)$, in other letters. The case $L = G$ is part 2 of the third theorem, and the general case is its part 4.
+
+  *What the two share*
+
+  (a) Each map is defined on a group, $H$ or $G$, and not on a set of cosets. So neither proof checks that a rule on cosets is well defined; that check is made once, inside the first theorem.
+
+  (b) Each theorem also has a proof whose map starts from a quotient. [[grp.homs.second-isomorphism.proof-check-by-hand]] defines $h(H \cap N) \mapsto hN$ on cosets and verifies it directly. [[grp.homs.third-isomorphism.proof-induced-map]] obtains $aN \mapsto aM$ on $G/N$ from the universal property of the quotient, and applies the first theorem to that map.
+
+  (c) The two differ in where the effort goes. For $\rho$ the kernel is immediate and the image has to be named. For $\psi$ the image is everything and the kernel has to be computed, after the target has been shown to be a group.
+parts:
+- id: maps
+  title: One projection, two maps
+  reason: A table sets the two maps, their kernels and their images side by side.
+- id: second
+  title: 'The second theorem: restrict the projection'
+  reason: The image of the restricted map is the subgroup the correspondence attaches to $HN$.
+- id: third
+  title: 'The third theorem: compose two projections'
+  reason: The isomorphism it yields is the quotient clause of the correspondence.
+- id: shared
+  title: What the two share
+  reason: Both avoid a map on cosets, and each has another proof that does not.
+requires:
+- atom: grp.homs.first-isomorphism
+  capability: state
+  reason: Each theorem is read as this one applied to a named homomorphism, so its statement must be at hand with
+    the map it returns.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: Both maps are made from the projection onto $G/N$.
+- atom: grp.homs.second-isomorphism
+  capability: state
+  reason: Its part 4 is one of the two results being compared.
+- atom: grp.homs.third-isomorphism
+  capability: state
+  reason: Its parts 2 and 4 are the other.
+- atom: grp.homs.restriction-of-projection
+  capability: read
+  reason: It supplies the kernel, the image and the preimage of the image of the restricted map.
+- atom: grp.homs.correspondence
+  capability: state
+  reason: Its part 1 names the subgroup attached to the image of $H$, and its part 5 contains the isomorphism of
+    the third theorem.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: read
+  reason: It is what makes the second projection exist.
+relations:
+- relation: illuminates
+  target: tech.identify-a-quotient-by-a-surjection
+  reason: 'Both proofs compared are this technique: a homomorphism is defined on a group and its kernel and image
+    are found.'
+- relation: contrasts-with
+  target: grp.homs.second-isomorphism.proof-check-by-hand
+  reason: That proof of the second theorem defines its map on cosets and checks it directly.
+- relation: contrasts-with
+  target: grp.homs.third-isomorphism.proof-induced-map
+  reason: That proof of the third theorem starts from the quotient G/N, with the universal property in place of
+    a hand check.
+references:
+- grp.homs.correspondence
+- grp.homs.first-isomorphism
+- grp.homs.image-of-normal-subgroup
+- grp.homs.restriction-of-projection
+- grp.homs.second-isomorphism
+- grp.homs.second-isomorphism.proof-check-by-hand
+- grp.homs.second-isomorphism.proof-restrict-the-projection
+- grp.homs.third-isomorphism
+- grp.homs.third-isomorphism.proof-compose-projections
+- grp.homs.third-isomorphism.proof-induced-map

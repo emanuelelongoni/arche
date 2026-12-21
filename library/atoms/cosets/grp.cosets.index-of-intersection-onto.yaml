@@ -2,7 +2,7 @@ id: grp.cosets.index-of-intersection-onto
 kind: statement
 cluster: cosets
 status: draft
-title: When the relative coset map is onto
+title: Surjectivity of the relative coset map
 gist: Every left coset of the second subgroup meets the first exactly when their product fills the group.
 requires:
 - atom: grp.cosets.index-of-intersection
@@ -17,7 +17,8 @@ relations:
   reason: For finite target the injection is onto exactly when the two sizes agree.
 - relation: equivalent-to
   target: grp.actions.transitive-subgroup-factorisation
-  reason: The image is the orbit of the identity coset under the first subgroup.
+  reason: In part 3, transitivity of $H$ on $G/K$ means that the orbit of $K$, precisely the image of the relative
+    map, is all of $G/K$.
 source:
   path: docs/commissions/uniform-fibres-atoms-round-2.md
   original: true

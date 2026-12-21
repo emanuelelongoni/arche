@@ -2,7 +2,7 @@ id: grp.cosets.false-relative-index-equality-without-finiteness
 kind: refuted-claim
 cluster: cosets
 status: draft
-title: Does equality of relative indices force coverage?
+title: Equal relative indices force $HK=G$ (false without finiteness)
 gist: Equal infinite cardinalities can conceal a proper image in the relative coset map.
 requires:
 - atom: grp.cosets.index
@@ -35,10 +35,10 @@ parts:
 body: |-
   *The false claim*
 
-  The following assertion is false. For arbitrary subgroups $H,K\le G$, if $[H:H\cap K]=[G:K]$ as cardinals, then $HK=G$.
+  The following assertion is false. Let $G$ be a group. For arbitrary subgroups $H,K\le G$, if $[H:H\cap K]=[G:K]$ as cardinals, then $HK=G$.
 
   *Why equality looks sufficient*
 
-  The injection in [[grp.cosets.index-of-intersection]] compares exactly these two cardinals. For finite sets equality of sizes forces the injection to be onto. The same step for infinite sets is the point at issue.
+  The injection in [[grp.cosets.index-of-intersection]] compares exactly these two cardinals. When $[G:K]$ is finite, the conclusion follows from the finite criterion there. Indeed, for finite sets equality of sizes forces the injection to be onto. The same step for infinite sets is the point at issue.
 references:
 - grp.cosets.index-of-intersection

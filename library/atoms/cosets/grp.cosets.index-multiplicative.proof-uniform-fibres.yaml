@@ -53,6 +53,8 @@ hypotheses:
   - choices
   - tower
   - finite
+  note: The chain and order calculations apply the resulting identity to new triples, with the trivial subgroup
+    as the smallest term for the order calculation.
 - hypothesis: $G_0\ge\cdots\ge G_n$ is a finite chain of subgroups.
   used_in:
   - chain
@@ -79,9 +81,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Each fibre of $\rho:G/K\to G/H$ admits coordinates in $H/K$. Choose $s(C)\in C$ for each $C\in G/H$, using [[grp.order.axiom-of-choice]] for an arbitrary family. By [[grp.cosets.coset-map-through-a-subgroup]], the coordinate of $B$ over $C$ is $s(C)^{-1}B$.
+  *Step 1.* Each fibre of $\rho:G/K\to G/H$ admits coordinates in $H/K$. Choose $\sigma(C)\in C$ for each $C\in G/H$, using [[grp.order.axiom-of-choice]] for an arbitrary family. By [[grp.cosets.coset-map-through-a-subgroup]], the coordinate of $B$ over $C$ is $\sigma(C)^{-1}B$.
 
-  *Step 2.* The cardinal identity is $[G:K]=[G:H][H:K]$. By [[grp.order.uniform-fibres]], the map $B\mapsto(\rho(B),s(\rho(B))^{-1}B)$ is a bijection onto $(G/H)\times(H/K)$. It sends a set to a pair of sets. Its inverse sends $(C,hK)$ to $s(C)hK$. Taking cardinalities gives the formula.
+  *Step 2.* The cardinal identity is $[G:K]=[G:H][H:K]$. By [[grp.order.uniform-fibres]], the map $B\mapsto(\rho(B),\sigma(\rho(B))^{-1}B)$ is a bijection onto $(G/H)\times(H/K)$. It sends a set to a pair of sets. Its inverse is the refining map $\Phi(C,hK)=\sigma(C)hK$. Taking cardinalities gives the formula.
 
   *Step 3.* The full index is finite exactly when both factors are finite. Two finite sets have finite product. Conversely each factor embeds in the product by fixing the identity coset in the other. The factors are therefore positive integers in the finite case.
 

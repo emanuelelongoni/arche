@@ -3,7 +3,7 @@ kind: statement
 cluster: cosets
 status: draft
 title: Changing a double coset representative
-gist: The overlap subgroup can change by conjugacy inside the first subgroup when the representative changes.
+gist: Replacing the representative $g$ by $agb$ conjugates the overlap $H\cap gKg^{-1}$ by $a$.
 requires:
 - atom: grp.cosets.double-coset
   capability: read
@@ -39,5 +39,5 @@ body: |-
 
   *What the double coset determines*
 
-  Every representative of $HgK$ has the form $agb$. Thus the $H$-conjugacy class of $I_g$, its cardinality and its index in $H$ depend only on $HgK$. The formula allows $I_g$ itself to stay fixed.
+  Every representative of $HgK$ has the form $agb$. Thus the $H$-conjugacy class of $I_g$, its cardinality and its index in $H$ depend only on $HgK$. The subgroup remains the same precisely when $a$ normalises $I_g$. This happens, for example, whenever $a\in I_g$.
 references: []

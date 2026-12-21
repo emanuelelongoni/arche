@@ -3,11 +3,29 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "a finite group always has a subgroup whose index is the smallest prime dividing its order."**
+  *The false claim*
 
-  *Why it is tempting.* The theorem speaks of such a subgroup as though one were always at hand, and there is one in every finite abelian group and in every group of prime power order.
+  A finite group always has a subgroup whose index is the smallest prime dividing its order.
+
+  *Why it is tempting*
+
+  The theorem [[grp.actions.smallest-prime-index]] speaks of such a subgroup as though one were always at hand, and there is one in every finite abelian group and in every group of prime power order.
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 369
   last: 377
-references: []
+references:
+- grp.actions.smallest-prime-index
+title: A subgroup of smallest prime index need not exist
+gist: The theorem on the smallest prime index is conditional, and reading it as a statement of existence
+  is an error.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+relations:
+- relation: contrasts-with
+  target: grp.actions.smallest-prime-index
+  reason: The theorem says that a subgroup of index p is normal if there is one; this claim says that
+    there is one.

@@ -3,17 +3,47 @@ kind: example
 cluster: techniques
 status: draft
 body: |-
-  **Index two.** *Serves* [[grp.cosets.index-two-normal]].
+  *The case*
 
-  If $H$ has index $2$ in a finite group $G$ then $|G|$ is even and $2$ is the smallest prime dividing it, because there is no smaller prime. Use 1 of the move applies with $p = 2$: the action on the two cosets maps $G$ into $S_2$, the image has order $2$, and its kernel, which lies in $H$, has index $2$ and so equals $H$. Here the step "no prime smaller than $p$ divides $|G|$" costs nothing, which is why index $2$ is the case everyone knows.
+  If $H$ has index $2$ in a finite group $G$ then $|G|$ is even and $2$ is the smallest prime dividing it, because there is no smaller prime. The first use of the smallest prime, that a subgroup of index $p$ is normal ([[grp.actions.smallest-prime-index]]), applies with $p = 2$: the action on the two cosets maps $G$ into $S_2$, the image has order $2$, and its kernel, which lies in $H$, has index $2$ and so equals $H$. Here the step "no prime smaller than $p$ divides $|G|$" costs nothing, which is why index $2$ is the case everyone knows.
 
-  Examples: $A_4$ is the only subgroup of index $2$ in $S_4$ and is normal. $D_4$ has three subgroups of index $2$, namely $\langle r \rangle$, $\lbrace e, r^2, s, r^2 s \rbrace$ and $\lbrace e, r^2, rs, r^3 s \rbrace$; $D_6$ has three as well, $\langle r \rangle$, $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$; $Q_8$ has three, $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$; all are normal. $A_4$ has none ([[grp.actions.false-smallest-prime-index-exists]]).
+  *Examples*
 
-  For index $2$ a direct argument works in every group, finite or not: the left coset other than $H$ is the complement of $H$, and so is the right coset other than $H$, so left and right cosets agree. That argument has no analogue for index $3$.
+  $A_4$ is the only subgroup of index $2$ in $S_4$ and is normal. $D_4$ has three subgroups of index $2$, namely $\langle r \rangle$, $\lbrace e, r^2, s, r^2 s \rbrace$ and $\lbrace e, r^2, rs, r^3 s \rbrace$; $D_6$ has three as well, $\langle r \rangle$, $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$; $Q_8$ has three, $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$; all are normal. $A_4$ has none ([[grp.actions.false-smallest-prime-index-exists]]).
+
+  *The direct argument*
+
+  For index $2$ a direct argument works in every group, finite or not ([[grp.cosets.index-two-normal]]): the left coset other than $H$ is the complement of $H$, and so is the right coset other than $H$, so left and right cosets agree. That argument has no analogue for index $3$.
 source:
   path: lessons/techniques/use-the-smallest-prime-divisor.md
   first: 116
   last: 124
 references:
 - grp.actions.false-smallest-prime-index-exists
+- grp.actions.smallest-prime-index
 - grp.cosets.index-two-normal
+title: Index two as the smallest prime
+gist: At index $2$ the hypothesis on the smallest prime holds for free, with the subgroups of index $2$
+  in five small groups.
+parts:
+- id: case
+  title: The case
+- id: examples
+  title: Examples
+- id: direct
+  title: The direct argument
+  reason: It is special to index 2 and covers infinite groups, which the count with the smallest prime
+    does not.
+requires:
+- atom: grp.actions.smallest-prime-index
+  capability: state
+  reason: The example reads that theorem at p = 2.
+relations:
+- relation: illuminates
+  target: grp.cosets.index-two-normal
+  reason: 'The example serves that theorem: it is the smallest prime index at p = 2, where the hypothesis
+    on smaller primes is empty.'
+- relation: illuminates
+  target: grp.actions.false-smallest-prime-index-exists
+  reason: The alternating group on four letters, with no subgroup of index 2, is the witness against that
+    claim.

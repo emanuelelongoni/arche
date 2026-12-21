@@ -25,6 +25,9 @@ explanation: |-
 
   So each proof shows that $G/N$ is a group, and neither proves every clause of the statement.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "This check is about which of two proof atoms contains an argument for which clause; that attribution is a reading of the two texts and no certificate can establish it. What a certificate can establish is that each of the six clauses is true for a normal subgroup N of any group G: the set product of aN and bN is abN; the operation on the quotient is associative; (aN)^k = a^k N for every integer k; a⁻¹N is the inverse of aN; the cardinality of G/N is the index of N; and aN is the identity of G/N if and only if a ∈ N."
+  path: lean/Arche/Developments/CosetsQuotientGroupCosetsFormAGroup/Check04.lean
+  declaration: Arche.Developments.CosetsQuotientGroupCosetsFormAGroup.Check04.certificate
+  scope: "For every normal subgroup, proves the set product formula using fibres, associativity, integer powers, both inverse laws, a bijection with the set of left cosets even at infinite index, the Nat.card index identity and the identity test. Which proof contains each argument and the exclusion of other textual matches are assessed by reading."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

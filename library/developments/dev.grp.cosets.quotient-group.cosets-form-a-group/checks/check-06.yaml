@@ -26,6 +26,9 @@ explanation: |-
 
   In every row the second number divides the first (part 2) and divides $6 = [G:N]$ (part 3). The row $g = 4$ shows that the order need not drop.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified, in ZMod 12 with N = {0, 6}: the additive orders of 1, 2, 3, 4, 6 are 12, 6, 4, 3, 2; the additive orders of their cosets in the quotient by N are 6, 3, 2, 3, 1; the quotient has 6 elements."
+  path: lean/Arche/Developments/CosetsQuotientGroupCosetsFormAGroup/Check06.lean
+  declaration: Arche.Developments.CosetsQuotientGroupCosetsFormAGroup.Check06.certificate
+  scope: "For ZMod 12 modulo {0, 6}, proves the quotient has six elements and all ten additive orders for the five rows."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

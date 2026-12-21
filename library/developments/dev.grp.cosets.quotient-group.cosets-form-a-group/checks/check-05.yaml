@@ -20,6 +20,9 @@ explanation: |-
   $$6 \cdot 1 - 0 = 6, \qquad 1 \cdot 1 - 5 \cdot (-1) = 6, \qquad 9, \qquad 0 - 6 \cdot 1 = -6, \qquad \tfrac{1}{2} \cdot \tfrac{1}{3} = \tfrac{1}{6} .$$
   So the first two matrices lie in $AS$ and the other three do not. The fifth is $A^{-1}$; it lies in the coset $A^{-1}S$, which is the inverse of $AS$ in $G/S$ and is a different coset, since $1/6 \ne 6$.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified, in GL (Fin 2) ℚ with S the subgroup of matrices of determinant 1 and A = diag(2, 3): B lies in the left coset AS if and only if det B = det A; the matrices with rows (6, 0), (0, 1) and (1, 5), (-1, 1) have determinant 6 and lie in AS; those with rows (3, 0), (0, 3); (0, 6), (1, 0); (1/2, 0), (0, 1/3) have determinants 9, -6 and 1/6 and do not; the last is A⁻¹."
+  path: lean/Arche/Developments/CosetsQuotientGroupCosetsFormAGroup/Check05.lean
+  declaration: Arche.Developments.CosetsQuotientGroupCosetsFormAGroup.Check05.certificate
+  scope: "For the given rational matrices, proves the two inverse equations, the determinant criterion for being A times a determinant-one matrix, all six determinants and all five membership decisions. Uses underlying matrices with nonzero determinants instead of bundled units."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

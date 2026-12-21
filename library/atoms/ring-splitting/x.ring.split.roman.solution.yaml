@@ -2,13 +2,30 @@ id: x.ring.split.roman.solution
 kind: solution
 cluster: ring-splitting
 status: draft
-body: Splitting 1 gives central orthogonal idempotent generators, and each is the identity of its
-  own summand. Both are nonzero exactly when both summands are. The integer example rules out the
-  unrestricted demand. The converse gives an additive direct sum of left ideals. The stronger
-  reading fails for the two matrix columns. It holds precisely for central e. Then e is the identity
-  of Re and f the identity of Rf, and r ↦ (re, rf) is an isomorphism from R onto the product of
-  these two rings. It sends 1 to (e, f), and its inverse adds the two entries. Conversely, separate
-  multiplication forces the same centrality condition.
+body: |-
+  *The answer*
+
+  Splitting 1 gives central orthogonal idempotent generators, and each is the identity of its own summand. Both are nonzero exactly when both summands are. The integer example rules out the unrestricted demand. The converse gives an additive direct sum of left ideals. The stronger reading fails for the two matrix columns. It holds precisely for central e. Then e is the identity of Re and f the identity of Rf, and r ↦ (re, rf) is an isomorphism from R onto the product of these two rings. It sends 1 to (e, f), and its inverse adds the two entries. Conversely, separate multiplication forces the same centrality condition.
+
+  *The argument*
+
+  *Step 1.* Splitting the identity gives the generators but cannot guarantee that both are nonzero. Choose $1=e+f$ with $e\in I$ and $f\in J$. Products of members from different ideals lie in both ideals, hence vanish in either order. Thus
+  $$e=e(e+f)=e^2,\qquad f=f(e+f)=f^2.$$
+  For $r=x+y$ with $x\in I,y\in J$, multiplication on either side by $e$ gives $x$, since $xf=fx=0$ and $ye=ey=0$. Likewise $f$ gives $y$. This explains the centrality and generator conclusions of [[ring.split.outward]]. Since $e=1e\in Re$, we have $Re=\{0\}$ exactly when $e=0$, and likewise for $f$. In $\mathbb Z=\{0\}\oplus\mathbb Z$ the first generator must vanish, as in [[ring.split.nonzero.witness]]. At the other endpoint $f=0$ gives the reversed decomposition. In the zero ring both vanish, as in [[ring.split.endpoints]].
+
+  *Step 2.* The converse always gives an additive direct sum. Start afresh with complementary orthogonal idempotents. Every $r$ satisfies $r=re+rf$. To test the intersection in [[ring.split.additive]], multiply an element with both representations by $e$ on the right.
+  $$z=ae=bf\quad\Longrightarrow\quad z=ae^2=ze=bfe=0.$$
+  Both sets are left ideals, since left multiplication changes only the coefficient.
+
+  *Step 3.* Right absorption can fail. In the integer matrix example [[ring.split.two-sided.witness]] take
+  $$P=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad Q=\begin{pmatrix}0&0\\0&1\end{pmatrix},\quad N=\begin{pmatrix}0&0\\1&0\end{pmatrix}.$$
+  Here $Q\in RQ$ but $QN=N$ has a nonzero first column, impossible in $RQ$. In fact [[ring.split.separate.witness]] detects a failure in the first coordinate, where $(QN)P=N$ but $(QP)(NP)=0$.
+
+  *Step 4.* Centrality of $e$ is necessary and sufficient for two-sided ideals. If both are two-sided, apply the first calculation to the actual decomposition $1=e+f$ obtained in Step 2. Conversely a central $e$ makes $f=1-e$ central too. For $g=e$ or $f$,
+  $$(rg)s=r(gs)=(rs)g.$$
+  This proves the missing absorption in [[ring.split.criterion]]. It also gives $(rg)(sg)=(rs)g$ by idempotence. Thus the additive coordinates preserve products. On $Rg$, multiplication by $g$ on either side is the identity. The map in [[ring.split.product]] sends the identity to $(e,f)$ and is inverted by addition, since each component is fixed by its own idempotent and killed by the other.
+
+  *Step 5.* Separate multiplication of coordinates forces centrality. For $x\in Re$ the second coordinate is zero. If coordinates multiply separately, $(xs)f=(xf)(sf)=0$ for every $s$, so $xs=(xs)e\in Re$. Exchanging the coordinates gives right absorption for $Rf$ too. The criterion just proved now yields centrality, as asserted in [[ring.split.test]]. $\blacksquare$
 source:
   path: library/sources/R.x2.25.json
   part: solution
@@ -45,33 +62,61 @@ requires:
 lean:
   path: lean/Arche/Lessons/Rings/SplittingExercise.lean
   declaration: Arche.Lessons.Rings.SplittingExercise.roman_exercise
-  scope: >-
-    All conclusions in one type, for every ring R. A splitting into two-sided ideals gives central orthogonal
-    idempotent generators with sum 1, each the identity of its ideal on both sides, and e or f is zero exactly
-    when its ideal is zero. The integer example. The additive splitting for every pair e, f. The failure for the
-    two matrix columns. Both parts are two-sided exactly when e is central. In that case, for the same e and f,
-    e and f act as identities on Re and Rf, and r ↦ (re, rf) preserves sums and products, has the sum of the two
-    entries as its inverse and sends 1 to (e, f). Coordinates multiply separately exactly when e is central. The
-    steps quote splitOne, zeroWitness, additive, matrixFailure, criterion, ringProduct and separateIff from
-    Splitting.lean.
+  scope: All conclusions in one type, for every ring R. A splitting into two-sided ideals gives central orthogonal
+    idempotent generators with sum 1, each the identity of its ideal on both sides, and e or f is zero exactly when
+    its ideal is zero. The integer example. The additive splitting for every pair e, f. The failure for the two
+    matrix columns. Both parts are two-sided exactly when e is central. In that case, for the same e and f, e and
+    f act as identities on Re and Rf, and r ↦ (re, rf) preserves sums and products, has the sum of the two entries
+    as its inverse and sends 1 to (e, f). Coordinates multiply separately exactly when e is central. The steps quote
+    splitOne, zeroWitness, additive, matrixFailure, criterion, ringProduct and separateIff from Splitting.lean.
 steps:
 - id: out
-  output: Split 1, check that each piece is the identity of its summand and use the exact zero tests.
+  output: The summands have central idempotent generators, nonzero exactly for nonzero summands.
+  title: Split the identity
 - id: back
-  output: Read each coordinate by right multiplication.
+  output: The two left ideals sum to the ring and meet only in zero.
+  title: Recover both coordinates
+- id: test
+  output: The second column ideal can fail right absorption and the first coordinate can fail multiplicativity.
+  title: Multiply two matrix units
+- id: repair
+  output: The two ideals are two-sided exactly for central e, which gives the ring product.
+  title: Move the idempotents through a factor
   after:
   - out
-- id: test
-  output: Multiply Q by N in both representations.
+  - back
+- id: necessity
+  output: Separate multiplication implies centrality.
+  title: Test a vanishing coordinate
   after:
   - back
-- id: repair
-  output: Test the two-sided condition. For central e check both internal identities, build the ring
-    product and read the image of 1.
-  after:
-  - test
-- id: necessity
-  output: A missing coordinate must remain zero under right multiplication.
-  after:
   - repair
 solves: x.ring.split.roman
+title: Split the identity and test the two projections
+gist: The generators detect zero summands, while centrality decides whether the additive decomposition respects
+  multiplication.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+hypotheses:
+- hypothesis: R is a ring with identity.
+  used_in:
+  - out
+  - back
+  - test
+  - repair
+  - necessity
+- hypothesis: I and J are two-sided with full sum and zero intersection.
+  used_in:
+  - out
+- hypothesis: The converse starts with orthogonal idempotents summing to $1$.
+  used_in:
+  - back
+  - repair
+  - necessity
+- hypothesis: The converse assumes both generators nonzero.
+  used_in: []
+  note: The additive and centrality arguments also work at the endpoints. The matrix counterexample has both generators
+    nonzero.

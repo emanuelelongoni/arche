@@ -1,0 +1,19 @@
+id: ring.ideals.simple-matrices
+kind: statement
+cluster: ring-ideals
+status: draft
+title: Simple matrix rings over division rings
+gist: Matrices over a division ring form a simple ring, and in size greater than one they do not form a field.
+body: Let $D$ be a division ring with $1\ne0$, for example a field. For $n\ge1$, the only two-sided ideals of $M_n(D)$
+  are zero and the whole matrix ring. For $n>1$ multiplication is noncommutative, so this simple ring is not a field.
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: The conclusion is about two-sided ideals, allowing proper one-sided ideals.
+- atom: ring.witt.division-literal
+  capability: read
+  reason: Use the inverse condition together with the separate assumption of nontriviality.
+source:
+  path: library/evidence/matrix-ideals.md
+  original: true
+references: []

@@ -1,0 +1,28 @@
+id: x.ring.ideals.matrix-quotient
+kind: problem
+cluster: ring-ideals
+status: draft
+title: Reducing a matrix modulo an ideal
+gist: Compare reduction of a whole matrix with reduction of its individual entries.
+body: |-
+  Let $R$ be a ring with identity, $I$ a two-sided ideal and $n\ge1$. Write $M_n(I)$ for the ideal of matrices whose entries belong to $I$. Construct a unital ring isomorphism
+  $$M_n(R)/M_n(I)\ \cong\ M_n(R/I).$$
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: The quotient operations require two-sided absorption.
+- atom: ring.forced.map
+  capability: read
+  reason: The map on matrix classes must preserve $1$ as well as both operations.
+source:
+  path: library/evidence/matrix-ideals.md
+  original: true
+references: []
+exercises:
+- atom: ring.split.ideals
+  capability: apply
+- atom: ring.forced.map
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

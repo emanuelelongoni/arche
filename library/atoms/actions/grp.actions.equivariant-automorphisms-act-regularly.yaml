@@ -36,4 +36,7 @@ body: |-
   *One automorphism for each move*
 
   For every $x,y\in X$ there is exactly one $f\in\operatorname{Aut}_G(X)$ with $f(x)=y$. Thus evaluation is a regular action.
-references: []
+
+  For left multiplication on $G$ itself the equivariant maps are precisely the right translations $g\mapsto gb^{-1}$, since their value at the identity determines every value. More generally an origin $x$ gives an isomorphism $\Theta_x:G\to\operatorname{Aut}_G(X)$ by sending $b$ to the map $g\cdot x\mapsto gb^{-1}\cdot x$. Replacing $x$ by $a\cdot x$ replaces $b$ in this formula at $x$ by $a^{-1}ba$, as in [[grp.actions.torsor-choice-of-origin]]. Thus evaluation needs no origin, while this identification can depend on one.
+references:
+- grp.actions.torsor-choice-of-origin

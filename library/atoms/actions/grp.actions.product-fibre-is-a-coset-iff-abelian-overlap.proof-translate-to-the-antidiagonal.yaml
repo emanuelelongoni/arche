@@ -14,12 +14,12 @@ requires:
 - atom: grp.cosets.product-fibre-inverse
   capability: apply
   reason: Parametrise the entire fibre by the overlap.
-- atom: grp.cosets.conjugate-of-coset
-  capability: apply
-  reason: Track the subgroup when a coset is translated on the other side.
 - atom: grp.foundations.abelian-group
   capability: read
   reason: Recognise the equality of the two orders of multiplication.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: Moving a factor past a subgroup replaces it by another subgroup.
 source:
   path: docs/commissions/uniform-fibres-atoms-round-2.md
   original: true
@@ -77,11 +77,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* With $D=\{(x,x^{-1}):x\in I\}$, we have $F_e=D$ and $F_g=(h,e)D(e,k)$. The first equality follows from $uv=e$. For the second, [[grp.cosets.product-fibre-inverse]] gives all pairs $(hx,x^{-1}k)$, exactly the displayed two-sided translate.
+  *Step 1.* With $D=\{(x,x^{-1}):x\in I\}$, we have $F_e=D$ and $F_g=(h,e)D(e,k)$. If $uv=e$, then $u=v^{-1}$ belongs to $K$ as well as $H$, so $u\in I$. Conversely every pair in $D$ multiplies to $e$. For the second, [[grp.cosets.product-fibre-inverse]] gives all pairs $(hx,x^{-1}k)$, exactly the displayed two-sided translate.
 
   *Step 2.* For either choice of side, $F_g$ is a coset of some subgroup exactly when $D$ is. For elements $a,b,c$ of any group and a subgroup $U$, moving the outside factors past the subgroup gives
   $$a(cU)b=(acb)(b^{-1}Ub),\qquad a(Uc)b=(aUa^{-1})(acb).$$
-  Both conjugates are subgroups by [[grp.cosets.conjugate-of-coset]]. This proves preservation in one direction. Translate back by $a^{-1}$ on the left and $b^{-1}$ on the right for the converse. Use $a=(h,e)$ and $b=(e,k)$ here.
+  Both conjugates are subgroups by [[grp.cosets.conjugate-subgroup]]. This proves preservation in one direction. Translate back by $a^{-1}$ on the left and $b^{-1}$ on the right for the converse. Use $a=(h,e)$ and $b=(e,k)$ here.
 
   *Step 3.* For $D$, either coset condition is equivalent to being a subgroup. A coset containing the identity equals its subgroup. Indeed if $e\in cU$ or $e\in Uc$, then $c^{-1}\in U$, hence $c\in U$. Conversely any subgroup is its own identity coset on either side.
 
@@ -92,5 +92,5 @@ lean:
   scope: shiftLeft, shiftRight and undo transport both predicates in both directions. throughOne reduces to
     a subgroup, middle describes the inverse graph and anti tests closure. criterion proves all three equivalences.
 references:
-- grp.cosets.conjugate-of-coset
+- grp.cosets.conjugate-subgroup
 - grp.cosets.product-fibre-inverse

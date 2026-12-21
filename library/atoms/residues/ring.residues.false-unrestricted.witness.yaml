@@ -3,17 +3,19 @@ kind: witness
 cluster: residues
 status: draft
 title: Two in the integers
-gist: The nonzero integer two has neither a multiplicative inverse nor a nonzero annihilator.
+gist: Use parity and absolute values to show how the finite classification can fail.
 body: |-
   *The idea*
 
-  In an infinite ring an injective multiplication map can miss one.
+  The integers let us separate injectivity from surjectivity. Doubling never sends two different integers to the same value, but it misses all odd values.
 
   *The argument*
 
-  *Step 1.* The integer $2$ is nonzero and is not a unit. The ring $\mathbb Z$ is nonzero and commutative. Every product $2x$ is even, so none equals one.
+  *Step 1.* The integer $2$ is not a unit. In the commutative ring $\mathbb Z$ with identity $1$, an inverse for $2$ would have to be an integer $x$ with $2x=1$. This is impossible because the left side is even and the right side is odd.
 
-  *Step 2.* Two is not a zero divisor either. The integers have no zero divisors. In particular $2x=0$ forces $x=0$. $\blacksquare$
+  *Step 2.* The nonzero integer $2$ is not a zero divisor. To make it one we would need a nonzero integer $x$ with $2x=0$. Yet for every such $x$,
+  $$|2x|=2|x|>0.$$
+  Thus no nonzero integer is killed by doubling. $\blacksquare$
 source:
   path: library/evidence/finite-dichotomy.md
   original: true
@@ -30,11 +32,11 @@ parts:
 steps:
 - id: s1
   title: Exclude inverses
-  output: The integer $2$ is nonzero and is not a unit.
+  output: The integer $2$ is not a unit.
   after: []
 - id: s2
   title: Exclude annihilators
-  output: Two is not a zero divisor either.
+  output: The nonzero integer $2$ is not a zero divisor.
   after: []
 lean:
   path: lean/Arche/Lessons/Rings/FiniteDichotomy.lean

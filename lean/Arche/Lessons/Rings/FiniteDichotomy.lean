@@ -25,15 +25,28 @@ theorem two : (2 : ℤ) ≠ 0 ∧ ¬ IsUnit (2 : ℤ) ∧ ¬ Divisor (2 : ℤ) :
   · intro h
     obtain ⟨x, hx⟩ := h.exists_right_inv
     omega
-  · rintro ⟨h, x, hx, he⟩
-    exact hx ((mul_eq_zero.mp he).resolve_left h)
+  · rintro ⟨_, x, hx, he⟩
+    have hpos : 0 < |(2 : ℤ) * x| := by
+      rw [abs_mul]
+      exact mul_pos (by decide) (abs_pos.mpr hx)
+    simp [he] at hpos
 
 theorem residues (n : ℕ) [NeZero n] :
-    Nonempty (CommRing (ZMod n)) ∧
-    (∀ a b c : ℤ, (a : ZMod n) * (b + c : ℤ) = ((a*b+a*c : ℤ) : ZMod n)) ∧
+    (∀ a b : ℤ, (a : ZMod n) + b = ((a+b : ℤ) : ZMod n)) ∧
+    (∀ a b : ℤ, (a : ZMod n) * b = ((a*b : ℤ) : ZMod n)) ∧
+    ((1 : ℤ) : ZMod n) = 1 ∧
+    (∀ x y z : ZMod n, x * (y+z) = x*y + x*z) ∧
     (n = 1 → (0 : ZMod n) = 1 ∧ IsUnit (0 : ZMod n)) := by
-  refine ⟨⟨inferInstance⟩, fun a b c => ?_, fun h => ?_⟩
-  · rw [← Int.cast_mul, mul_add]
+  have add (a b : ℤ) : (a : ZMod n) + b = ((a+b : ℤ) : ZMod n) :=
+    (Int.cast_add a b).symm
+  have mul (a b : ℤ) : (a : ZMod n) * b = ((a*b : ℤ) : ZMod n) :=
+    (Int.cast_mul a b).symm
+  refine ⟨add, mul, Int.cast_one, ?_, fun h => ?_⟩
+  · intro x y z
+    obtain ⟨a,rfl⟩ := ZMod.intCast_surjective x
+    obtain ⟨b,rfl⟩ := ZMod.intCast_surjective y
+    obtain ⟨c,rfl⟩ := ZMod.intCast_surjective z
+    rw [add b c, mul a (b+c), mul a b, mul a c, add, mul_add]
   · subst n
     have e : (0 : ZMod 1) = 1 := Subsingleton.elim _ _
     exact ⟨e, e.symm ▸ isUnit_one⟩
@@ -115,10 +128,16 @@ theorem residueField (n : ℕ) (hn : 1 ≤ n) : IsField (ZMod n) ↔ n.Prime := 
 abbrev G := GaussianInt
 def weight (z : G) := z.re ^ 2 + z.im ^ 2
 
-theorem gaussian : Nonempty (CommRing G) ∧ Function.Injective GaussianInt.toComplex ∧
+theorem gaussian : (∀ a b c d : ℤ, (⟨a,b⟩ : G) * ⟨c,d⟩ = ⟨a*c-b*d,a*d+b*c⟩) ∧
+    Function.Injective GaussianInt.toComplex ∧
     (∀ z : G, (weight z : ℝ) = ‖(z : ℂ)‖ ^ 2) ∧
     ∀ z w : G, weight (z*w) = weight z * weight w := by
-  refine ⟨⟨inferInstance⟩, fun _ _ h => GaussianInt.toComplex_inj.mp h, ?_, ?_⟩
+  refine ⟨?_, fun _ _ h => GaussianInt.toComplex_inj.mp h, ?_, ?_⟩
+  · intro a b c d
+    apply Zsqrtd.ext
+    · change a*c + -1*b*d = a*c-b*d
+      ring
+    · rfl
   · intro z
     rw [← Complex.normSq_eq_norm_sq, ← GaussianInt.intCast_real_norm]
     congr 1

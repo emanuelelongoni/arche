@@ -3,17 +3,21 @@ kind: proof
 cluster: residues
 status: draft
 title: Passing distributivity to classes
-gist: The residue operations carry a commutative ring structure, including the single class modulo one.
+gist: Compute with integer representatives to transfer distributivity to residue classes.
 body: |-
   *The idea*
 
-  Taking representatives makes the interaction between the operations visible.
+  Arithmetic on residue classes is useful precisely because we can choose representatives, calculate in the integers and then reduce the answer.
 
   *The argument*
 
-  *Step 1.* The operations give a commutative ring. By [[grp.foundations.eg-residues-under-addition]] both operations are well defined, addition is an abelian group and multiplication is a commutative monoid with identity $[1]$. The missing link is $[a]([b]+[c])=[a(b+c)]=[ab+ac]=[a][b]+[a][c]$. Commutativity gives the other distributive law.
+  *Step 1.* The operations give a commutative ring. By [[grp.foundations.eg-residues-under-addition]], the rules
+  $$[a]+[b]=[a+b],\qquad [a][b]=[ab]$$
+  are independent of the chosen representatives. Addition makes the classes an abelian group and multiplication makes them a commutative monoid with identity $[1]$. To see why these two operations fit together, take any three classes and calculate
+  $$[a]([b]+[c])=[a(b+c)]=[ab+ac]=[a][b]+[a][c].$$
+  The middle equality is distributivity in the integers. Since multiplication commutes, this also proves distributivity on the other side.
 
-  *Step 2.* Modulo one, zero is a unit. Every difference is divisible by one, so even $[0]$ equals $[1]$ and is its own inverse. $\blacksquare$
+  *Step 2.* Modulo one, zero is a unit. Every difference is divisible by one, so even $[0]$ equals $[1]$. In particular $[0][0]=[1]$, which makes the only class its own inverse. $\blacksquare$
 source:
   path: library/evidence/finite-dichotomy.md
   original: true
@@ -35,17 +39,15 @@ steps:
 - id: s2
   title: Check the collapsed ring
   output: Modulo one, zero is a unit.
-  after:
-  - s1
+  after: []
 hypotheses:
 - hypothesis: The modulus is positive.
   used_in:
   - s1
-- hypothesis: For the boundary case the modulus is one.
-  used_in:
-  - s2
 lean:
   path: lean/Arche/Lessons/Rings/FiniteDichotomy.lean
   declaration: Arche.FiniteDichotomy.residues
-  scope: The residue operations carry a commutative ring structure, including the single class modulo one.
+  scope: The canonical ZMod operations satisfy the sum, product and identity cast equations. Integer representatives
+    give distributivity for all classes. Modulo one, zero equals one and is a unit. The other ring laws are
+    inherited from Mathlib.
 proves: ring.residues.classes

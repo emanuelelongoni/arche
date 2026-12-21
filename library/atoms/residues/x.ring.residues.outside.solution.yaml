@@ -3,17 +3,19 @@ kind: solution
 cluster: residues
 status: draft
 title: An integer missed by doubling
-gist: In the integer example, doubling misses one and kills only zero.
+gist: Check the products obtained by doubling an integer, looking for one and zero.
 body: |-
   *Answer*
 
-  Take the integer ring and the element $2$. It is neither a unit nor a zero divisor.
+  Take $\mathbb Z$ with its usual identity $1$ and the nonzero integer $2$. It is neither a unit nor a zero divisor.
 
   *The argument*
 
-  *Step 1.* Doubling cannot produce one. In the commutative ring $\mathbb Z$ with identity $1$, the element $2$ is nonzero. An inverse would make $2x=1$ for an integer $x$, contradicting parity.
+  *Step 1.* The integer $2$ is not a unit. In the commutative ring $\mathbb Z$ with identity $1$, an inverse for $2$ would have to be an integer $x$ with $2x=1$. This is impossible because the left side is even and the right side is odd.
 
-  *Step 2.* Doubling kills only zero. If $2x=0$, the integer domain law forces $x=0$. These two tests give the obstruction in [[ring.residues.false-unrestricted.witness]]. $\blacksquare$
+  *Step 2.* The nonzero integer $2$ is not a zero divisor. To make it one we would need a nonzero integer $x$ with $2x=0$. Yet for every such $x$,
+  $$|2x|=2|x|>0.$$
+  Thus no nonzero integer is killed by doubling. This is the obstruction described in [[ring.residues.false-unrestricted.witness]]. $\blacksquare$
 source:
   path: library/evidence/finite-dichotomy.md
   original: true
@@ -30,11 +32,11 @@ parts:
 steps:
 - id: s1
   title: Check the inverse equation
-  output: Doubling cannot produce one.
+  output: The integer $2$ is not a unit.
   after: []
 - id: s2
   title: Check the zero equation
-  output: Doubling kills only zero.
+  output: The nonzero integer $2$ is not a zero divisor.
   after: []
 hypotheses:
 - hypothesis: The chosen element and its possible partners are integers.

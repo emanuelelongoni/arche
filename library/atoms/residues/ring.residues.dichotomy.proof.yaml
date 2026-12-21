@@ -3,20 +3,25 @@ kind: proof
 cluster: residues
 status: draft
 title: Reaching one by multiplication
-gist: For every nonzero element, being a unit is equivalent to having no nonzero annihilator, and zero is not
-  a unit.
+gist: Turn collisions into annihilators by subtraction and use the finite image to find an inverse.
 body: |-
   *The idea*
 
-  A collision of products would supply an annihilator by subtraction.
+  Modulo six, multiplying $0,1,2,3,4,5$ by five gives $0,5,4,3,2,1$. Every class occurs, so we can find a product equal to one. Multiplying by two gives $0,2,4,0,2,4$. The repeated zero reveals that two kills three. The key is that even a repetition away from zero reveals an annihilator.
 
   *The argument*
 
-  *Step 1.* A unit cannot kill a nonzero element, and zero cannot be a unit. If $r$ has inverse $s$, then $rx=0$ implies $x=s(rx)=0$. Taking $x=1$ rules out a zero unit since $1\ne0$.
+  *Step 1.* A unit cannot kill a nonzero element, and zero cannot be a unit. If $s$ is an inverse of $r$, then $rx=0$ implies
+  $$x=(sr)x=s(rx)=s0=0.$$
+  In particular zero cannot have an inverse, because it kills $1$ and $1\ne0$.
 
-  *Step 2.* For a nonzero non-zero-divisor $r$, multiplication by $r$ is injective. If $rx=ry$, then $r(x-y)=0$. A nonzero difference would make $r$ a zero divisor. Thus $x=y$.
+  *Step 2.* If $r\ne0$ is not a zero divisor, multiplication by $r$ is injective. Suppose $rx=ry$. To use the zero-divisor condition we need a zero product. Subtract the outputs and factor:
+  $$0=rx-ry=r(x-y).$$
+  If the inputs were different, $x-y$ would be nonzero. This would make $r$ a zero divisor. Hence $x=y$.
 
-  *Step 3.* Such an $r$ is a unit. The products $rx$ are all distinct as $x$ ranges over $R$. Since $R$ is finite, they fill it. In particular $rx=1$ for some $x$, and commutativity gives $xr=1$. $\blacksquare$
+  *Step 3.* Every nonzero element belongs to exactly one of the two classes. Suppose $r\ne0$ is not a zero divisor. The products $rx$ are all distinct as $x$ ranges over the ring, so there are as many products as elements of the ring. Since the ring is finite, every element appears. In particular $rx=1$ for some $x$, and commutativity gives $xr=1$. This makes $r$ a unit.
+
+  Thus at least one alternative holds. The inverse calculation rules out both holding at once. Since zero is neither a unit nor a zero divisor under our convention, this proves the partition. $\blacksquare$
 source:
   path: library/evidence/finite-dichotomy.md
   original: true
@@ -40,12 +45,13 @@ steps:
   after: []
 - id: s2
   title: Exclude collisions
-  output: For a nonzero non-zero-divisor $r$, multiplication by $r$ is injective.
+  output: If $r\ne0$ is not a zero divisor, multiplication by $r$ is injective.
   after: []
 - id: s3
   title: Use the finite set
-  output: Such an $r$ is a unit.
+  output: Every nonzero element belongs to exactly one of the two classes.
   after:
+  - s1
   - s2
 hypotheses:
 - hypothesis: The ring has an identity and is nonzero.
@@ -64,6 +70,7 @@ hypotheses:
 - hypothesis: The element being classified is nonzero.
   used_in:
   - s2
+  - s3
 lean:
   path: lean/Arche/Lessons/Rings/FiniteDichotomy.lean
   declaration: Arche.FiniteDichotomy.dichotomy

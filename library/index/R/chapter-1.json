@@ -1035,12 +1035,13 @@
         "ring.residues.dichotomy"
       ],
       "print": {
-        "fault": "reported",
+        "fault": "edge-case",
         "note": "For n=1 the only class is both 0 and a unit, so the union with {0} is not disjoint. The proof also needs the residue to be nonzero: for r=0 and n prime there is no common factor strictly below n.",
         "corrected": [
           "ring.residues.annihilator",
           "ring.residues.annihilator.proof"
-        ]
+        ],
+        "where": "claim"
       },
       "proof": {
         "compare": "same",
@@ -1080,12 +1081,13 @@
         "ring.residues.dichotomy"
       ],
       "print": {
-        "fault": "reported",
+        "fault": "edge-case",
         "note": "The zero ring is said to be clear, but there 0 is a unit, so the unit group and {0} are equal and the union is not disjoint. Assume the ring is nonzero. The proof also omits that the products with r are distinct, which is what forces one of them to be 1.",
         "corrected": [
           "ring.residues.dichotomy",
           "ring.residues.dichotomy.proof"
-        ]
+        ],
+        "where": "claim"
       },
       "proof": {
         "compare": "same",
@@ -1283,12 +1285,13 @@
         "ring.residues.prime-field"
       ],
       "print": {
-        "fault": "reported",
+        "fault": "edge-case",
         "note": "The argument fails for n=1: there are no zero divisors and the list 1 to n-1 is empty, but the ring is not a field and 1 is not prime. Treat n=1 apart or assume n at least 2.",
         "corrected": [
           "ring.residues.field-test",
           "ring.residues.field-test.proof"
-        ]
+        ],
+        "where": "proof"
       },
       "proof": {
         "compare": "same",

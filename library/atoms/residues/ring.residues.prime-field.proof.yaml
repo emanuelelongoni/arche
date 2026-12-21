@@ -3,20 +3,24 @@ kind: proof
 cluster: residues
 status: draft
 title: Looking for a proper divisor
-gist: The field test and the common-factor criterion give primality for all positive moduli, with one handled
-  separately.
+gist: Translate a field test into an arithmetic question about the proper divisors of the modulus.
 body: |-
   *The idea*
 
-  A proper factor of the modulus is visible as a nonzero class that fails the coprimality test.
+  A positive proper divisor of the modulus represents a nonzero class. If that divisor is larger than one, its class cannot be invertible. We first need to set aside the modulus for which no positive representative is available.
 
   *The argument*
 
-  *Step 1.* At modulus one both assertions fail. One is not prime. By [[ring.residues.classes]] the only class is both identities, so the ring is not a field.
+  *Step 1.* At modulus one both assertions fail. The integer one is not prime. By [[ring.residues.classes]], modulo one the additive and multiplicative identities coincide. This excludes a field even though there are no nonzero classes to test.
 
-  *Step 2.* For $n\ge2$ the field condition is coprimality to $n$ for every $0<a<n$. Use [[ring.residues.field-test]] to exclude zero divisors, then [[ring.residues.annihilator]] to identify them among these representatives.
+  *Step 2.* For $n\ge2$ the field condition is coprimality to $n$ for every $0<a<n$. By [[ring.residues.field-test]] the ring is a field exactly when it has no zero divisors. Each nonzero class has a representative in the range $0<a<n$. By [[ring.residues.annihilator]] the class is a zero divisor exactly when the representative shares a factor greater than one with $n$. Together these give
+  $$\mathbb Z/n\text{ is a field}\iff \gcd(a,n)=1\text{ for every }0<a<n.$$
 
-  *Step 3.* The coprimality condition is equivalent to primality. If $n$ is prime, no positive $a<n$ is divisible by $n$, hence each such $a$ is coprime to $n$. Conversely every positive divisor $a<n$ has $\gcd(a,n)=a$, forcing $a=1$. Thus $n$ is prime. $\blacksquare$
+  *Step 3.* For $n\ge2$ the coprimality condition is equivalent to primality. If $n$ is prime, the positive divisor $\gcd(a,n)$ of $n$ can only be one or $n$. The latter cannot divide $a$ because $0<a<n$. Thus the gcd is one.
+
+  Conversely, suppose the coprimality condition holds. For every positive divisor $a<n$ we have
+  $$a=\gcd(a,n)=1.$$
+  Since $n\ge2$, the divisors one and $n$ are distinct. These are its only positive divisors, so $n$ is prime. This proves the field criterion for every positive modulus. $\blacksquare$
 source:
   path: library/evidence/finite-dichotomy.md
   original: true
@@ -47,14 +51,17 @@ steps:
   after: []
 - id: s3
   title: Read off primality
-  output: The coprimality condition is equivalent to primality.
+  output: For $n\ge2$ the coprimality condition is equivalent to primality.
   after:
+  - s1
   - s2
 hypotheses:
 - hypothesis: The modulus is positive.
   used_in:
   - s1
   - s2
+  - s3
+  note: After setting aside n = 1, positivity gives the bound n ≥ 2 used in both remaining steps.
 lean:
   path: lean/Arche/Lessons/Rings/FiniteDichotomy.lean
   declaration: Arche.FiniteDichotomy.residueField

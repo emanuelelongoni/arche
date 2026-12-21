@@ -1,0 +1,25 @@
+id: dev.grp.actions.smallest-prime-index.image-or-orbits.check-04
+development: dev.grp.actions.smallest-prime-index.image-or-orbits
+about:
+  atom: grp.actions.smallest-prime-index.proof-index-of-core-divides-p-minus-one-factorial
+  step: s3
+capability: reconstruct
+form: blanks
+question: |-
+  Rebuild step 3 of the proof. Here $m = [H : N]$, and $p$ is the smallest prime dividing $|G|$. For each blank choose what follows from the fact named just before it, taken alone.
+blanks:
+  text: |-
+    Suppose $m > 1$, and let $q$ be a prime dividing $m$. Since $m$ divides $(p-1)!$, we get {{1}}. Since $m$ divides $|G|$, we get {{2}}. The two cannot both hold, so $m = 1$.
+  items:
+  - options: ["q < p", "q > p", "q = p"]
+    answer: 0
+  - options: ["q ≥ p", "q < p", "q = p"]
+    answer: 0
+explanation: |-
+  If $m$ divides $(p-1)! = 1 \cdot 2 \cdots (p-1)$ then the prime $q$ divides that product, so it divides one of the factors $j$, and $q \le j \le p - 1 < p$. This excludes $q > p$ and $q = p$.
+
+  If $m$ divides $|G|$ then $q$ is a prime dividing $|G|$, and $p$ is the smallest such prime, so $q \ge p$. Neither $q < p$ nor $q = p$ follows from this alone: with $|G| = 15$, $p = 3$ and $m = 5$ the prime $q = 5$ divides $m$, and $5$ is neither smaller than $3$ nor equal to it.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified. First blank: for every prime p, every natural number m dividing (p-1)! and every prime q dividing m, q < p; hence q > p and q = p are impossible under that premise. Second blank: for natural numbers N > 1 and m dividing N, with p the smallest prime factor of N, every prime q dividing m satisfies q ≥ p; and for N = 15, p = 3, m = 5, q = 5 the premise holds while q < p and q = p are both false. Together: a number m dividing both (p-1)! and N, with p the smallest prime factor of N, is 1."

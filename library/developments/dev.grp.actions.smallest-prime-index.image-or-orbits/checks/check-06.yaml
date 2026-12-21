@@ -1,0 +1,19 @@
+id: dev.grp.actions.smallest-prime-index.image-or-orbits.check-06
+development: dev.grp.actions.smallest-prime-index.image-or-orbits
+about:
+  atom: grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points
+capability: explain
+form: locate
+question: |-
+  Here is the second proof, step by step. Select every step that uses the hypothesis that no prime smaller than $p$ divides $|G|$.
+locate:
+  proof: grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points
+  answer: [s3]
+explanation: |-
+  Only step 3 uses it. Step 1 uses $p$ as the number of cosets and nothing about primes. Step 2 is two divisibilities that hold for any finite group and any subgroup acting. Step 4 does not mention $p$.
+
+  The example of $S_3$ with $H = \lbrace e, (1\,2) \rbrace$ and $p = 3$ shows the same thing. There $3$ is a prime dividing $6$, and the smaller prime $2$ divides $6$ as well. What steps 1 and 2 say is true there: $H$ fixes the coset $H$, the other orbit lies among the remaining two cosets, and the orbit sizes $1$ and $2$ divide $6$. What step 3 says is false there, since one orbit has two cosets.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified. Each step as an inference. Steps 1, 2 and 4 hold without any hypothesis on primes: for a subgroup H of finite index n in a finite group G acting on its left cosets, the coset H is fixed and every other orbit has at most n - 1 elements; every orbit size divides |H| and |H| divides |G|; and if every orbit is a point then H is normal. Step 3 (every orbit is a point) follows from these when no prime smaller than n divides |G|, and its conclusion is false in Equiv.Perm (Fin 3) for H = {1, (1 2)}, n = 3, where the conclusions of steps 1 and 2 hold. 'Uses the hypothesis' is formalised as 'is not valid without it'. That the Lean steps are the prose steps is a reading by the author, not checked."

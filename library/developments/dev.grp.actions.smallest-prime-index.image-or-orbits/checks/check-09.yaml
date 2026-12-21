@@ -1,0 +1,31 @@
+id: dev.grp.actions.smallest-prime-index.image-or-orbits.check-09
+development: dev.grp.actions.smallest-prime-index.image-or-orbits
+about:
+  atom: grp.actions.eg-normal-by-core-arithmetic
+capability: apply
+form: table
+question: |-
+  In each row $G$ is a group of the given order with a subgroup $H$ of the given order, and $N$ is the core of $H$. Carry out the method: give the index $n = [G : H]$ and the number $\gcd((n-1)!,\ |H|)$, which $[H : N]$ must divide.
+table:
+  columns: ["$n$", "$\\gcd((n-1)!,\\ |H|)$"]
+  rows:
+  - label: "$|G| = 99$, $|H| = 11$"
+    answers: [9, 1]
+  - label: "$|G| = 75$, $|H| = 25$"
+    answers: [3, 1]
+  - label: "$|G| = 36$, $|H| = 9$"
+    answers: [4, 3]
+  - label: "$|G| = 30$, $|H| = 6$"
+    answers: [5, 6]
+  - label: "$|G| = 175$, $|H| = 25$"
+    answers: [7, 5]
+explanation: |-
+  The numbers are $\gcd(8!, 11) = 1$, $\gcd(2!, 25) = 1$, $\gcd(3!, 9) = 3$, $\gcd(4!, 6) = 6$ and $\gcd(6!, 25) = \gcd(720, 25) = 5$.
+
+  In the first two rows $[H : N] = 1$, so $H$ is normal. The second row is also a case of the theorem on the smallest prime index, since $3$ is the smallest prime dividing $75$. In the first row the index $9$ is not a prime, and it is the statement of section 6 that applies: no prime smaller than $9$ divides $11$.
+
+  In the last three rows the method bounds $[H : N]$ and decides nothing about normality. In the third row $[H : N]$ is $1$ or $3$, so the core has order $9$ or $3$. In the fifth it is $1$ or $5$, so the core has order $25$ or $5$. In the fourth $[H : N]$ divides $6$, which is $|H|$, and the method excludes nothing.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified. The arithmetic: 99/11 = 9, 75/25 = 3, 36/9 = 4, 30/6 = 5, 175/25 = 7; gcd(8!, 11) = 1, gcd(2!, 25) = 1, gcd(3!, 9) = 3, gcd(4!, 6) = 6, gcd(6!, 25) = 5. For any group G with a finite subgroup H of finite index n and core N: [H : N] divides gcd((n-1)!, |H|); hence in rows one and two H is normal, in row three |N| is 9 or 3, in row five |N| is 25 or 5. No claim is certified that a non-normal subgroup exists in rows three to five."

@@ -1,0 +1,27 @@
+id: dev.grp.actions.smallest-prime-index.image-or-orbits.check-08
+development: dev.grp.actions.smallest-prime-index.image-or-orbits
+about:
+  atom: grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points.comparison
+capability: recognise
+form: match
+question: |-
+  Look back at the two proofs of the theorem as they are written in sections 3 and 4. For each ingredient say which proof uses it in its text: the proof by the core, the proof by orbits, or both.
+match:
+  left:
+  - "That $[H : N]$ divides $(p-1)!$"
+  - "That the orbits partition the set acted on"
+  - "Lagrange's theorem"
+  - "The count $|H| = |O| \\cdot |H_x|$ for an orbit $O$ of the finite group $H$"
+  - "That the core is a normal subgroup"
+  - "The definition of a normal subgroup, verified directly"
+  - "That a prime dividing $|G|$ is at least $p$"
+  right: ["the proof by the core", "the proof by orbits", "both"]
+  answer: [0, 1, 2, 1, 0, 1, 2]
+explanation: |-
+  The proof by the core takes the divisibility by $(p-1)!$ in its step 1 and ends, in step 4, by quoting that the core is normal. The proof by orbits uses the partition into orbits in its step 1 and the count of an orbit in its step 2, and ends, in step 4, by checking that $gHg^{-1} \subseteq H$ for every $g$.
+
+  Two things are common to them. Each uses Lagrange's theorem in its step 2, to pass a divisibility from $|H|$ to $|G|$. And each ends its step 3 with the same arithmetic: a prime that divides $|G|$ cannot be smaller than $p$.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified, as far as a certificate can reach. The theorem proved twice with the ingredients as explicit hypotheses: once from (a) [H : N] divides (p-1)!, (b) Lagrange's theorem, (c) the core is normal, (d) a prime dividing |G| is at least p; and once from (e) the orbits of H partition the cosets, (f) |H| = |O| · |H_x|, (b), (d), ending with g H g⁻¹ ⊆ H for all g. Which proof 'uses an ingredient in its text' is a fact about the wording of the two proof atoms, to be read against their steps and their requires lists; it is not a mathematical statement and Lean does not check it."

@@ -1,0 +1,24 @@
+id: dev.grp.actions.smallest-prime-index.image-or-orbits.check-02
+development: dev.grp.actions.smallest-prime-index.image-or-orbits
+about:
+  atom: grp.actions.smallest-prime-index
+capability: state
+form: blanks
+question: |-
+  Complete the theorem so that it is true, and complete the remark on its scope.
+blanks:
+  text: |-
+    Let $G$ be a finite group with more than one element, and let $p$ be {{1}} dividing $|G|$. If $H$ is a subgroup of $G$ with $[G : H] = p$, then $H$ is normal in $G$. The theorem {{2}} that $G$ has a subgroup of index $p$.
+  items:
+  - options: ["the smallest prime", "the largest prime", "any prime"]
+    answer: 0
+  - options: ["does not say", "says"]
+    answer: 0
+explanation: |-
+  The theorem is about the smallest prime dividing $|G|$. With "any prime" or with "the largest prime" the sentence is false, and one subgroup shows both: in $S_3$ the subgroup $\lbrace e, (1\,2) \rbrace$ has index $3$, which is a prime dividing $6$ and the largest one, and it is not normal.
+
+  The theorem is conditional. It says that a subgroup of index $p$ is normal if there is one, and it does not say that there is one. The group $A_4$ has order $12$ and no subgroup of index $2$.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified. First blank: for every finite group G with more than one element and every subgroup H whose index is the smallest prime dividing |G|, H is normal; and in Equiv.Perm (Fin 3) the subgroup {1, (1 2)} has index 3, 3 is a prime dividing 6 and is the largest prime dividing 6, and the subgroup is not normal (this refutes both other options). Second blank: the alternating group on 4 letters has order 12, the smallest prime dividing 12 is 2, and it has no subgroup of index 2; so the sentence with 'says' would be false. That the theorem's wording asserts no existence is a reading of the statement, not checked."

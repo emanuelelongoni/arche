@@ -1,0 +1,17 @@
+id: ring.seq.series.order
+kind: definition
+cluster: sequence-rings
+status: draft
+title: Order of a formal series
+gist: The first surviving coefficient measures how far a series starts from degree zero.
+body: For a nonzero formal series over a commutative ring with identity, its order is the least index
+  with nonzero coefficient. Give the zero series order ∞, greater than every natural number. Thus order
+  at least n means exactly that every coefficient of index less than n vanishes.
+source:
+  path: library/evidence/formal-series.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.series
+  capability: read
+  reason: Test a series for zero by inspecting its coordinates.

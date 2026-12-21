@@ -1,0 +1,22 @@
+id: ring.seq.series
+kind: definition
+cluster: sequence-rings
+status: draft
+title: Formal power series and convolution
+gist: Every coefficient of a product needs only finitely many entries of each input.
+body: For a commutative ring R with identity, write a sequence $(a_n)_{n\ge0}$ in R as $a=\sum_{n\ge0}a_n
+  x^n$. Equality in R⟦x⟧ means equality at every index. Add and negate entrywise. Define multiplication
+  by convolution, $(ab)_n=\sum_{i+j=n}a_i b_j$, over nonnegative indices. There are exactly n+1 pairs,
+  so no convergence is needed. A scalar has that value at index zero and zeros elsewhere.
+source:
+  path: library/evidence/formal-series.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Use the base ring operations and distinguish their identities in each coefficient.
+relations:
+- relation: illuminates
+  target: grp.products.eg-polynomials-and-power-series
+  reason: Over the integers the additive structure is the full direct product.

@@ -1,0 +1,60 @@
+id: ring.seq.leading-product
+kind: proof
+cluster: sequence-rings
+status: draft
+title: The leading coefficient of a product
+gist: The top degree has one contributing pair of terms.
+body: '*The idea*
+
+
+  Take two nonzero polynomials over a commutative integral domain D. A single coefficient will certify
+  that their product is nonzero.
+
+
+  *The argument*
+
+
+  *Step 1.* The polynomial ring is commutative and its identity differs from zero. Formal sums and products
+  give the usual commutative polynomial ring. The constants 1 and 0 have different constant coefficients
+  because D is a domain.
+
+
+  *Step 2.* Two nonzero polynomials have a nonzero product. If their degrees are m and n, a term of degree
+  m+n can only come from the leading terms. Their coefficients are nonzero and their product is nonzero
+  in D. This rules out a zero product. $\blacksquare$'
+source:
+  path: library/evidence/formal-series.md
+  original: true
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Locate the unique pair reaching the sum of the two degrees.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Exclude a zero product of nonzero leading coefficients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Ring structure
+  output: The polynomial ring is commutative and its identity differs from zero.
+  after: []
+- id: s2
+  title: Highest term
+  output: Two nonzero polynomials have a nonzero product.
+  after:
+  - s1
+hypotheses:
+- hypothesis: D is a commutative integral domain
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FormalSeries.lean
+  declaration: Arche.FormalSeries.polynomialDomain
+  scope: The ring instance, distinct constants and nonzero products by multiplicativity of leading coefficients.
+proves: ring.content.domain

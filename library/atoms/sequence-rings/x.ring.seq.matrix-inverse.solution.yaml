@@ -1,0 +1,65 @@
+id: x.ring.seq.matrix-inverse.solution
+kind: solution
+cluster: sequence-rings
+status: draft
+title: Inverting a linear matrix polynomial
+gist: The quadratic term disappears because its coefficient vanishes.
+body: '*Answer*
+
+
+  For N with a single 1 at the upper right of a two by two integer matrix and zeros elsewhere, I−Nx inverts
+  I+Nx. Thus a unit can have positive degree.
+
+
+  *The argument*
+
+
+  *Step 1.* The polynomial T=Nx has square zero. In the row by column product NN, a contribution using
+  the only nonzero entry must next use the second row, which is zero. Since x is central, T²=N²x²=0.
+
+
+  *Step 2.* Both products are I. Expanding gives (I+T)(I−T)=I−T+T−T²=I and (I−T)(I+T)=I+T−T−T²=I. The
+  coefficient N is nonzero, so I+T has degree one. There is no conflict with [[ring.content.units]] since
+  this coefficient ring has a nonzero square-zero element. $\blacksquare$'
+source:
+  path: library/evidence/formal-series.md
+  original: true
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Distinguish a coefficient from a power of the central variable.
+- atom: ring.divisors.matrices
+  capability: recognise
+  reason: Read the row by column rule, now with integer entries.
+- atom: ring.content.units
+  capability: state
+  reason: Check why the degree restriction for domains cannot apply.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Square
+  output: The polynomial T=Nx has square zero.
+  after: []
+- id: s2
+  title: Products
+  output: Both products are I.
+  after:
+  - s1
+hypotheses:
+- hypothesis: N is the upper right matrix unit over the integers
+  used_in:
+  - s1
+  - s2
+- hypothesis: The variable commutes with the coefficients
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/FormalSeries.lean
+  declaration: Arche.FormalSeries.matrixInverse
+  scope: The integer matrix square, both polynomial products and nonzero linear coefficient.
+solves: x.ring.seq.matrix-inverse

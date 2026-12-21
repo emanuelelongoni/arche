@@ -1,0 +1,5 @@
+# Formal series and polynomial examples
+
+The R index for ticket #413 locates the source units. PDF 17 supplies the polynomial and series examples. PDF 19 gives the coefficient and geometric routes. The latter uses order infinity for zero so that the degree bound also handles constant inputs. PDF 20 and 37 give the matrix example and exercise. All explanations are original. The finite-support and convolution proofs supply details for laws invoked without proofs in the examples.
+
+Run `lake env lean Arche/Lessons/Rings/FormalSeries.lean` inside lean. Each proof and solution names its declaration. The series ring instance obtains associativity from the reindexing of convolution triples in MvPowerSeries.mul_assoc. The recursive proof uses the defining equation of the library construction and checks its product coefficientwise. The geometric proof constructs its own sequence from finite partial sums. The matrix calculation uses a central polynomial variable and verifies both multiplication orders.

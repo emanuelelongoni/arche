@@ -1,0 +1,78 @@
+id: ring.seq.series.unit.geometric
+kind: proof
+cluster: sequence-rings
+status: draft
+title: Summing a geometric series formally
+gist: A finite geometric identity in each degree replaces analytic convergence.
+body: '*The idea*
+
+
+  For a formal series f over a commutative ring R with identity, normalise the constant term so the error
+  starts in positive degree.
+
+
+  *The argument*
+
+
+  *Step 1.* An inverse forces the constant coefficient to be a unit. Write f with coefficients aₙ. If
+  fb=1, degree zero gives a₀b₀=1. Commutativity gives the reverse equality.
+
+
+  *Step 2.* If a₀ is a unit, the normalised error has powers that vanish in every fixed degree eventually.
+  Put $u=a_0^{-1}$ and $g=1-uf$. Then g has zero constant coefficient. Every term contributing to $g^k$
+  uses k indices, each positive for a nonzero contribution. Hence degrees below k vanish, also when g=0.
+  Define h in degree n by the coefficient of $S_n=\sum_{k=0}^n g^k$. For j≤n the coefficient of h at j
+  agrees with that of $S_n$ at j.
+
+
+  *Step 3.* The series hu inverts f. The degree n coefficient of $(1-g)h$ uses h only through n, so replace
+  h by $S_n$. Adjacent powers cancel in $(1-g)S_n=1-g^{n+1}$, leaving the coefficient of 1 in that degree.
+  This holds for every n. Thus $(uf)h=1$, and commutativity gives both inverse equations. $\blacksquare$'
+source:
+  path: library/evidence/formal-series.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.series
+  capability: apply
+  reason: Control the product through degree n using the partial sum through n.
+- atom: ring.seq.series.order
+  capability: apply
+  reason: Treat the vanishing error and positive-order errors with the same bound.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Necessity
+  output: An inverse forces the constant coefficient to be a unit.
+  after: []
+- id: s2
+  title: Stabilisation
+  output: If a₀ is a unit, the normalised error has powers that vanish in every fixed degree eventually.
+  after:
+  - s1
+- id: s3
+  title: Cancellation
+  output: The series hu inverts f.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: R is a commutative ring with identity
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: f belongs to R⟦x⟧
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/FormalSeries.lean
+  declaration: Arche.FormalSeries.geometricUnit
+  scope: The normalisation, finite stabilisation using order bounds, and telescoping identity in telescope.
+proves: ring.seq.series.unit

@@ -1,0 +1,69 @@
+id: ring.seq.series.ring.proof
+kind: proof
+cluster: sequence-rings
+status: draft
+title: Regrouping a convolution
+gist: Associativity amounts to two enumerations of the same triples.
+body: '*The idea*
+
+
+  For formal series a, b and c over a commutative ring R with identity, compare coefficients of arbitrary
+  degree n.
+
+
+  *The argument*
+
+
+  *Step 1.* Addition makes the sequences an abelian group. Each coordinate inherits associativity, commutativity,
+  zero and additive inverses from R.
+
+
+  *Step 2.* Convolution commutes, distributes and has identity 1. Interchange the two indices and commute
+  the factors for symmetry. Distribute inside each finite sum to obtain the sum of the two convolutions.
+  Multiplication by the scalar 1 leaves just the term with scalar index zero.
+
+
+  *Step 3.* The two bracketings agree. The coefficient of (ab)c sums (aᵢbⱼ)cₖ over i+j+k=n by first grouping
+  i+j. The coefficient of a(bc) groups j+k instead. Each triple occurs once in each sum, and associativity
+  in R identifies its contributions. $\blacksquare$'
+source:
+  path: library/evidence/formal-series.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.series
+  capability: apply
+  reason: Regroup the two successive convolutions into triples.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Addition
+  output: Addition makes the sequences an abelian group.
+  after: []
+- id: s2
+  title: Products
+  output: Convolution commutes, distributes and has identity 1.
+  after:
+  - s1
+- id: s3
+  title: Triples
+  output: The two bracketings agree.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: R is a commutative ring with identity
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/FormalSeries.lean
+  declaration: Arche.FormalSeries.seriesLaws
+  scope: The coefficient product formula and ring laws via the formal series instance, whose associativity
+    reindexes nested antidiagonals.
+proves: ring.seq.series.ring

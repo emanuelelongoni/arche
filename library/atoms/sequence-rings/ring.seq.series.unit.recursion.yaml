@@ -1,0 +1,78 @@
+id: ring.seq.series.unit.recursion
+kind: proof
+cluster: sequence-rings
+status: draft
+title: Solving one coefficient at a time
+gist: A triangular system determines each new coefficient from earlier ones.
+body: '*The idea*
+
+
+  For f over a commutative ring R with identity, isolate the term of degree n of the unknown inverse b
+  in the product fb.
+
+
+  *The argument*
+
+
+  *Step 1.* An inverse forces the constant coefficient to be a unit. Write f with coefficients aₙ. If
+  fb=1, degree zero gives a₀b₀=1. Commutativity gives the reverse equality.
+
+
+  *Step 2.* If a₀ is a unit, all coefficients of b can be chosen successively. Put $u=a_0^{-1}$ and $b_0=u$.
+  For $n>0$ put $b_n=-u\sum_{i=1}^n a_i b_{n-i}$. Every index of b here is strictly smaller than n.
+
+
+  *Step 3.* The resulting series is an inverse. Degree zero gives 1. At each positive degree the convolution
+  is $a_0 b_n+\sum_{i=1}^n a_i b_{n-i}=0$ by the choice of $b_n$. Hence fb=1 and commutativity gives bf=1.
+  $\blacksquare$'
+source:
+  path: library/evidence/formal-series.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.series
+  capability: apply
+  reason: Separate the term involving the next unknown coefficient from the convolution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Necessity
+  output: An inverse forces the constant coefficient to be a unit.
+  after: []
+- id: s2
+  title: Recursion
+  output: If a₀ is a unit, all coefficients of b can be chosen successively.
+  after:
+  - s1
+- id: s3
+  title: Verification
+  output: The resulting series is an inverse.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: R is a commutative ring with identity
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: f belongs to R⟦x⟧
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/FormalSeries.lean
+  declaration: Arche.FormalSeries.recursiveUnit
+  scope: The recursive coefficient equation for invOfUnit and the convolution split at the term with first
+    index zero.
+proves: ring.seq.series.unit
+techniques:
+- atom: tech.induct-along-a-well-ordering
+  citation: Recursion on the coefficient index.
+  span:
+  - s2

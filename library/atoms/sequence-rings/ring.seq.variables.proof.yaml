@@ -1,0 +1,63 @@
+id: ring.seq.variables.proof
+kind: proof
+cluster: sequence-rings
+status: draft
+title: Finite support of a polynomial
+gist: Two different finiteness conditions keep the set of variables small.
+body: '*The idea*
+
+
+  Index a monomial by the finitely supported list of its exponents. The formal polynomial ring is the
+  monoid algebra of those lists over K.
+
+
+  *The argument*
+
+
+  *Step 1.* The coefficient arithmetic gives a commutative ring. Exponent lists add associatively and
+  commutatively with zero as identity. Multiply basis monomials by adding their lists and extend by distributivity.
+  Products still have finite support because only finitely many pairs of terms occur. Associativity and
+  commutativity on monomials extend to sums, with the zero list indexing the unit. Addition and negatives
+  act coefficientwise.
+
+
+  *Step 2.* Each polynomial uses only finitely many variables. Take the union of the supports of the exponent
+  lists of its nonzero terms. This finite union of finite sets suffices. Restrict each list to that union
+  and rename the variables by inclusion to recover the original polynomial. $\blacksquare$'
+source:
+  path: library/evidence/formal-series.md
+  original: true
+references: []
+requires:
+- atom: fld.indets.slots
+  capability: apply
+  reason: Expand a finite sum into its monomials.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Arithmetic
+  output: The coefficient arithmetic gives a commutative ring.
+  after: []
+- id: s2
+  title: Variables
+  output: Each polynomial uses only finitely many variables.
+  after:
+  - s1
+hypotheses:
+- hypothesis: K is a field
+  used_in:
+  - s1
+- hypothesis: I is any set of variables
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FormalSeries.lean
+  declaration: Arche.FormalSeries.finiteVariables
+  scope: The monoid algebra ring instance and restriction to the finite set of occurring variables followed
+    by renaming.
+proves: ring.seq.variables

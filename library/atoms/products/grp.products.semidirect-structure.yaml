@@ -2,8 +2,10 @@ id: grp.products.semidirect-structure
 kind: statement
 cluster: products
 status: draft
+title: The two factors inside a semidirect product
+gist: The semidirect product contains a normal copy of $N$ and a copy of $H$ that is a complement of it, the quotient by the first is the second, and the twist is conjugation by the copy of $H$.
 body: |-
-  **Theorem (the two factors inside the product).** Let $G = N \rtimes_\varphi H$.
+  Let $N$ and $H$ be groups, let $\varphi : H \to \operatorname{Aut}(N)$ be a homomorphism, and let $G = N \rtimes_\varphi H$ be the semidirect product of [[grp.products.semidirect-product]], with $\widehat{N} = \lbrace (n, e) : n \in N \rbrace$ and $\widehat{H} = \lbrace (e, h) : h \in H \rbrace$.
 
   1. The map $\iota_N : n \mapsto (n, e)$ is an injective homomorphism $N \to G$ with image $\widehat{N}$, and $\widehat{N}$ is normal in $G$.
   2. The map $\iota_H : h \mapsto (e, h)$ is an injective homomorphism $H \to G$ with image $\widehat{H}$, a subgroup of $G$.
@@ -18,4 +20,19 @@ source:
   path: lessons/groups/products/07-semidirect-product.md
   first: 189
   last: 201
-references: []
+references:
+- grp.products.semidirect-product
+requires:
+- atom: grp.products.semidirect-product
+  capability: state
+  reason: Every conclusion is a computation with the twisted product of pairs and the two subsets $\widehat{N}$ and $\widehat{H}$ named there.
+- atom: grp.products.semidirect-product-is-a-group
+  capability: read
+  reason: The conclusions speak of subgroups, a normal subgroup and a quotient of $N \rtimes_\varphi H$, which needs it to be a group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The first conclusion says that $\widehat{N}$ is normal, and the fourth forms the quotient by it.
+relations:
+- relation: uses
+  target: grp.products.semidirect-product-is-a-group
+  reason: The five conclusions are about subgroups and a quotient of N x|_phi H, so they rest on its being a group.

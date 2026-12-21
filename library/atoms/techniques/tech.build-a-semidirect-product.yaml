@@ -2,8 +2,30 @@ id: tech.build-a-semidirect-product
 kind: technique
 cluster: techniques
 status: draft
-body: To construct a non-abelian group of a wanted order, choose groups N and H whose orders multiply
-  to it and a non-trivial homomorphism from H to Aut(N), and form the semidirect product.
+title: Build a group as a semidirect product
+gist: A group with a wanted order, or with a wanted normal subgroup and quotient, is made from two smaller groups and an action of one on the other.
+grain: strategy
+body: |-
+  *When to use it*
+
+  An existence question: is there a non-abelian group of order $n$, or a group with a given normal subgroup and a given quotient.
+
+  *The method*
+
+  To construct a non-abelian group of a wanted order, choose groups $N$ and $H$ whose orders multiply to it and a non-trivial homomorphism $\varphi$ from $H$ to $\operatorname{Aut}(N)$, and form the semidirect product $N \rtimes_\varphi H$ of [[grp.products.semidirect-product]]. It has $|N|\,|H|$ elements ([[grp.products.semidirect-product-is-a-group]]). It is not abelian: since $\varphi$ is not trivial there are $h \in H$ and $n \in N$ with $\varphi_h(n) \ne n$, and then $(e, h)(n, e) = (\varphi_h(n), h)$ differs from $(n, e)(e, h) = (n, h)$. It contains a normal copy of $N$ whose quotient is a copy of $H$ ([[grp.products.semidirect-structure]]).
+
+  *In use*
+
+  In [[grp.products.eg-dihedral]] the choice $N = \mathbb{Z}/n$, $H = \mathbb{Z}/2$ and $\varphi_1$ equal to inversion gives a group of order $2n$. For $n \ge 3$ inversion is not the identity of $\mathbb{Z}/n$, and the group is the dihedral group $D_n$, which is not abelian. For $n = 1$ and $n = 2$ inversion is the identity, the homomorphism is trivial, and the product is the direct product $C_n \times C_2$.
+parts:
+- id: cue
+  title: When to use it
+- id: method
+  title: The method
+  reason: The two factors fix the order, and the homomorphism is the only choice left that can make the group non-abelian.
+- id: use
+  title: In use
+  reason: Inversion on a cyclic group is the first non-trivial action, and it is trivial exactly when the cyclic group has order at most $2$.
 source:
   path: lessons/techniques/registry.yaml
 details:
@@ -15,6 +37,7 @@ details:
     subgroup and a given quotient.'
   instances:
   - grp.products.semidirect-product
+  - grp.products.eg-dihedral
   - grp.products.holomorph
   - grp.sylow.order-pq
   - grp.zoo.f20
@@ -28,8 +51,21 @@ requires:
 - atom: grp.products.semidirect-product
   capability: read
   reason: Defines how a homomorphism into the automorphism group determines the multiplication.
-references: []
+- atom: grp.products.semidirect-product-is-a-group
+  capability: apply
+  reason: It guarantees that the construction is a group and gives its order as the product of the two orders.
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: It finds the normal copy of $N$ with quotient $H$ inside the product, which answers the second form of the question.
+references:
+- grp.products.eg-dihedral
+- grp.products.semidirect-product
+- grp.products.semidirect-product-is-a-group
+- grp.products.semidirect-structure
 relations:
+- relation: catalogue-instance
+  target: grp.products.eg-dihedral
+  reason: The dihedral groups are built there from a cyclic group and a group of order 2 acting by inversion.
 - relation: catalogue-instance
   target: grp.pgroups.order-p-cubed
   reason: The technique author lists this mathematical unit as an instance of the move.

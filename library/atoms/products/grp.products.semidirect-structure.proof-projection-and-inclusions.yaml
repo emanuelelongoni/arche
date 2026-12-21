@@ -2,20 +2,79 @@ id: grp.products.semidirect-structure.proof-projection-and-inclusions
 kind: proof
 cluster: products
 status: draft
+title: The projection and the two inclusions
+gist: Projecting onto the second coordinate is a homomorphism with kernel $\widehat{N}$, and every other claim is the product formula with one coordinate equal to $e$.
 body: |-
-  **Proof of the structure theorem.**
+  *The idea*
 
-  *Idea.* The second coordinate multiplies on its own, so projecting onto it is a homomorphism, and its kernel is $\widehat{N}$. The rest is the product formula with one coordinate equal to $e$.
+  The second coordinate multiplies on its own, so projecting onto it is a homomorphism, and its kernel is $\widehat{N}$. The rest is the product formula with one coordinate equal to $e$.
 
-  *Parts 1 and 2.* $(n, e)(m, e) = (n\, \varphi_e(m),\ e) = (nm, e)$ because $\varphi_e = \mathrm{id}_N$, and $(e, h)(e, k) = (e\, \varphi_h(e),\ hk) = (e, hk)$ because $\varphi_h(e) = e$. So $\iota_N$ and $\iota_H$ are homomorphisms. Both are injective, since a pair determines its coordinates. Their images $\widehat{N}$ and $\widehat{H}$ are therefore subgroups.
+  *The argument*
 
-  *Part 4.* The second coordinate of $(n_1, h_1)(n_2, h_2)$ is $h_1 h_2$, so $\pi$ is a homomorphism. It is surjective because $\pi(e, h) = h$. Its kernel is the set of pairs with second coordinate $e$, which is $\widehat{N}$. A kernel is normal ([[grp.homs.kernel-normal]]), which proves the rest of part 1, and the first isomorphism theorem ([[grp.homs.first-isomorphism]]) gives $G / \widehat{N} \cong H$.
+  Let $G = N \rtimes_\varphi H$, which is a group by [[grp.products.semidirect-product-is-a-group]]. The conclusions of [[grp.products.semidirect-structure]] are taken in the order 1 and 2, then 4, then 3, then 5, because the normality claimed in conclusion 1 comes out of conclusion 4.
 
-  *Part 3.* A pair in both $\widehat{N}$ and $\widehat{H}$ has the form $(n, e) = (e, h)$, so $n = e$ and $h = e$. For any $(n, h)$, $(n, e)(e, h) = (n\, \varphi_e(e),\ h) = (n, h)$. So every element is such a product, and the factors are determined because $(n, e)(e, h) = (n, h)$ shows that they can be read off from the element.
+  *Step 1.* The maps $\iota_N$ and $\iota_H$ are injective homomorphisms, so their images $\widehat{N}$ and $\widehat{H}$ are subgroups. $(n, e)(m, e) = (n\, \varphi_e(m),\ e) = (nm, e)$ because $\varphi_e = \mathrm{id}_N$, and $(e, h)(e, k) = (e\, \varphi_h(e),\ hk) = (e, hk)$ because $\varphi_h(e) = e$. So $\iota_N$ and $\iota_H$ are homomorphisms. Both are injective, since a pair determines its coordinates. Their images $\widehat{N}$ and $\widehat{H}$ are therefore subgroups. This is conclusion 2, and conclusion 1 except for the normality of $\widehat{N}$.
 
-  *Part 5.* $(e, h)^{-1} = (e, h^{-1})$ because $\iota_H$ is a homomorphism. Then
+  *Step 2.* The projection $\pi$ is a surjective homomorphism with kernel $\widehat{N}$, so $\widehat{N}$ is normal and $G / \widehat{N} \cong H$. The second coordinate of $(n_1, h_1)(n_2, h_2)$ is $h_1 h_2$, so $\pi$ is a homomorphism. It is surjective because $\pi(e, h) = h$. Its kernel is the set of pairs with second coordinate $e$, which is $\widehat{N}$. A kernel is normal ([[grp.homs.kernel-normal]]), which proves the rest of conclusion 1, and the first isomorphism theorem ([[grp.homs.first-isomorphism]]) gives $G / \widehat{N} \cong H$. This is conclusion 4.
 
-  $$(e, h)(n, e)(e, h^{-1}) = \bigl(\varphi_h(n),\ h\bigr)(e, h^{-1}) = \bigl(\varphi_h(n)\, \varphi_h(e),\ e\bigr) = \bigl(\varphi_h(n), e\bigr) . \qquad \blacksquare$$
+  *Step 3.* The two subgroups meet only in $(e, e)$, and every element is $(n, e)(e, h)$ for exactly one pair $(n, h)$. A pair in both $\widehat{N}$ and $\widehat{H}$ has the form $(n, e) = (e, h)$, so $n = e$ and $h = e$. For any $(n, h)$, $(n, e)(e, h) = (n\, \varphi_e(e),\ h) = (n, h)$. So every element is such a product, and the factors are determined because $(n, e)(e, h) = (n, h)$ shows that they can be read off from the element. This is conclusion 3.
+
+  *Step 4.* Conjugation by $(e, h)$ sends $(n, e)$ to $(\varphi_h(n), e)$. $(e, h)^{-1} = (e, h^{-1})$ because $\iota_H$ is a homomorphism. Then
+
+  $$(e, h)(n, e)(e, h^{-1}) = \bigl(\varphi_h(n),\ h\bigr)(e, h^{-1}) = \bigl(\varphi_h(n)\, \varphi_h(e),\ e\bigr) = \bigl(\varphi_h(n), e\bigr) .$$
+
+  This is conclusion 5. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The projection is treated before the factorisation because it is what makes $\widehat{N}$ normal.
+steps:
+- id: s1
+  title: The inclusions
+  output: $\iota_N$ and $\iota_H$ are injective homomorphisms, and $\widehat{N}$ and $\widehat{H}$ are subgroups of $G$.
+- id: s2
+  title: The projection
+  output: $\pi$ is a surjective homomorphism with kernel $\widehat{N}$; so $\widehat{N}$ is normal in $G$ and $G / \widehat{N} \cong H$.
+- id: s3
+  title: The factorisation
+  output: $\widehat{N} \cap \widehat{H} = \lbrace (e, e) \rbrace$, and each $(n, h)$ equals $(n, e)(e, h)$ for that pair and no other.
+- id: s4
+  title: The conjugation
+  output: $(e, h)(n, e)(e, h)^{-1} = (\varphi_h(n), e)$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $N$ and $H$ are groups
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  note: Every step multiplies pairs, in $N$ in the first coordinate and in $H$ in the second.
+- hypothesis: Each $\varphi_h$ is an automorphism of $N$
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  note: s1 and s4 use $\varphi_h(e) = e$, and s3 uses $\varphi_e(e) = e$. s2 uses it only through [[grp.products.semidirect-product-is-a-group]], since a kernel and a quotient are taken in a group.
+- hypothesis: $\varphi$ is a homomorphism from $H$ to $\operatorname{Aut}(N)$
+  used_in:
+  - s1
+  - s2
+  - s4
+  note: s1 uses $\varphi_e = \mathrm{id}_N$. s2 and s4 use it only through [[grp.products.semidirect-product-is-a-group]], s2 for the kernel and the quotient and s4 for the inverse of $(e, h)$.
+techniques:
+- atom: tech.show-normal-as-a-kernel
+  citation: $\widehat{N}$ is shown to be normal as the kernel of the projection onto the second coordinate, with no conjugate computed.
+  span:
+  - s2
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: The quotient $G / \widehat{N}$ is identified with $H$ by the surjective projection and its kernel.
+  span:
+  - s2
 source:
   path: lessons/groups/products/07-semidirect-product.md
   first: 310
@@ -33,6 +92,7 @@ references:
 - grp.homs.first-isomorphism
 - grp.homs.kernel-normal
 - grp.products.semidirect-product-is-a-group
+- grp.products.semidirect-structure
 annotations:
   uses_note:
   - '[[grp.products.semidirect-product-is-a-group]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]].'

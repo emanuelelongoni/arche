@@ -2,13 +2,35 @@ id: grp.extensions.false-kernel-and-quotient-determine-group.witness
 kind: witness
 cluster: extensions
 status: draft
+title: Two pairs of groups with the same pieces
+gist: The groups of order $4$ share a normal subgroup and quotient of order $2$, and $C_6$ and $S_3$ share kernel $C_3$ and quotient $C_2$; what tells each pair apart is named.
 body: |-
-  $C_4$ and $V_4$, each with a normal subgroup of order $2$ and quotient of order $2$; also $C_6$ and $S_3$, with kernel $C_3$ and quotient $C_2$ (the pair). Order $4$ is the least: for orders $1$, $2$ and $3$ there is only one group of each order.
+  *The examples*
 
-  *Where the argument fails.* The multiplication of $G$ is not determined by those of $N$ and $Q$. Two more pieces of data are needed: how the quotient acts on $N$ by conjugation (different for $C_6$ and $S_3$), and in which element of $N$ products of lifts land (the square of a lift, different for $C_4$ and $V_4$).
+  $C_4$ and $V_4$, each with a normal subgroup of order $2$ and quotient of order $2$; also $C_6$ and $S_3$, with kernel $C_3$ and quotient $C_2$. Both pairs are worked out in [[grp.extensions.pair-two-ways-to-differ]]. Order $4$ is the least: for orders $1$, $2$ and $3$ there is only one group of each order.
+
+  *Where the argument fails*
+
+  The multiplication of $G$ is not determined by those of $N$ and $Q$. Two more pieces of data are needed: how the quotient acts on $N$ by conjugation (different for $C_6$ and $S_3$), and in which element of $N$ products of lifts land (the square of a lift, different for $C_4$ and $V_4$).
+parts:
+- id: examples
+  title: The examples
+  reason: The two pairs fail for different reasons, so both are kept.
+- id: failure
+  title: Where the argument fails
+  reason: It names the two pieces of data that a normal subgroup and a quotient leave out.
 source:
   path: lessons/groups/extensions/01-extension-problem.md
   first: 337
   last: 345
 refutes: grp.extensions.false-kernel-and-quotient-determine-group
-references: []
+references:
+- grp.extensions.pair-two-ways-to-differ
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Each example is checked by finding a normal subgroup and the order of its quotient.
+relations:
+- relation: uses
+  target: grp.extensions.pair-two-ways-to-differ
+  reason: The conjugation in S_3 and in C_6, and the squares in C_4 and in V_4, are computed there.

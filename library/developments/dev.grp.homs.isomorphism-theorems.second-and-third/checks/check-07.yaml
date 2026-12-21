@@ -1,0 +1,25 @@
+id: dev.grp.homs.isomorphism-theorems.second-and-third.check-07
+development: dev.grp.homs.isomorphism-theorems.second-and-third
+about:
+  atom: grp.homs.third-isomorphism
+capability: apply
+form: table
+question: |-
+  In each row $N \le M \le G$ is a nested pair of normal subgroups. Give the orders of $G/N$, of $M/N$ and of $(G/N)/(M/N)$. In the second row $D_6$ is the group of order $12$ with $r$ a rotation of order $6$. In the third row $V_4$ is the normal subgroup of $S_4$ consisting of $e$ and the three products of two disjoint transpositions.
+table:
+  columns: ['$\lvert G/N \rvert$', '$\lvert M/N \rvert$', '$\lvert (G/N)/(M/N) \rvert$']
+  rows:
+  - label: '$G = \mathbb{Z}$, $M = 6\mathbb{Z}$, $N = 30\mathbb{Z}$'
+    answers: [30, 5, 6]
+  - label: '$G = D_6$, $M = \langle r \rangle$, $N = \langle r^3 \rangle$'
+    answers: [6, 3, 2]
+  - label: '$G = S_4$, $M = A_4$, $N = V_4$'
+    answers: [6, 3, 2]
+explanation: |-
+  By the third isomorphism theorem $(G/N)/(M/N) \cong G/M$, so the last column is the index of $M$ in $G$: it is $6$ for $6\mathbb{Z}$ in $\mathbb{Z}$, and $2$ for $\langle r \rangle$ in $D_6$ and for $A_4$ in $S_4$.
+
+  The first two columns are indices as well. In the first row $|\mathbb{Z}/30\mathbb{Z}| = 30$ and $6\mathbb{Z}/30\mathbb{Z}$ has $30/6 = 5$ elements, as in the example. In the second row $|D_6/N| = 12/2 = 6$ and $|M/N| = 6/2 = 3$. In the third row $|S_4/V_4| = 24/4 = 6$ and $|A_4/V_4| = 12/4 = 3$. In each row the first column is the product of the other two, $30 = 5 \cdot 6$ and $6 = 3 \cdot 2$: this is Lagrange's theorem in the finite group $G/N$, whose subgroup $M/N$ has index $|(G/N)/(M/N)|$.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established for the three named triples: in each, N and M are normal in G and N ≤ M; the cardinalities of G/N, of the image M/N of M in G/N, and of (G/N)/(M/N) are 30, 5, 6 for ℤ ≥ 6ℤ ≥ 30ℤ; 6, 3, 2 for the dihedral group of order 12 with its rotation subgroup and {1, r³}; and 6, 3, 2 for S₄ ≥ A₄ ≥ V₄."

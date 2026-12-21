@@ -1,0 +1,24 @@
+id: dev.grp.homs.isomorphism-theorems.second-and-third.check-05
+development: dev.grp.homs.isomorphism-theorems.second-and-third
+about:
+  atom: grp.homs.false-diamond-other-side
+capability: explain
+form: choice
+question: |-
+  In $S_3$ let $H = \langle (1\,2) \rangle$ and $N = A_3$, so that $N \trianglelefteq S_3$, $HN = S_3$ and $H \cap N = \lbrace e \rbrace$. Exactly one of the following statements is false. Which one?
+choice:
+  multiple: false
+  options:
+  - '$[HN : N] = [H : H \cap N]$.'
+  - '$[HN : H] = [N : H \cap N]$.'
+  - 'The rule $h(H \cap N) \mapsto hN$ is an isomorphism of groups from $H/(H \cap N)$ onto $HN/N$.'
+  - 'The rule $n(H \cap N) \mapsto nH$ is an isomorphism of groups from $N/(H \cap N)$ onto $HN/H$.'
+  answer: [3]
+explanation: |-
+  The first statement reads $2 = 2$ and the second $3 = 3$. The third is part 4 of the second isomorphism theorem, which applies because $N$ is normal. The fourth is false because $HN/H$ is not a group: $H$ is not normal in $S_3$, and the witness shows that the rule $(aH)(bH) = abH$ gives two answers for one pair of cosets.
+
+  The rule $n(H \cap N) \mapsto nH$ is still a bijection between the two sets of cosets. That is the matching of cosets for any two subgroups, with the roles of the two subgroups exchanged, and it is why the indices in the second statement agree. What fails is only that one of the two sets is not a group.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established in Equiv.Perm (Fin 3) with H = {1, (1 2)} and N = A₃: [HN : N] = [H : H ∩ N] = 2; [HN : H] = [N : H ∩ N] = 3; h(H ∩ N) ↦ hN is a group isomorphism from H/(H ∩ N) onto HN/N; H is not normal, and the rule (aH)(bH) = abH is not well defined on left cosets of H (two representatives of one coset give products in different cosets), so there is no quotient group HN/H; n(H ∩ N) ↦ nH is a bijection of coset sets."

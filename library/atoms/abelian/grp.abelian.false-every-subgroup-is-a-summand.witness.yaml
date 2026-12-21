@@ -2,14 +2,53 @@ id: grp.abelian.false-every-subgroup-is-a-summand.witness
 kind: witness
 cluster: abelian
 status: draft
+title: Three subgroups of abelian groups with no complement
+gist: The even integers, the subgroup of order two of the cyclic group of order four, and the first layer of a Prüfer group each lie in a group whose non-zero subgroups all meet.
 body: |-
-  $2\mathbb{Z} \le \mathbb{Z}$: a complement would be a subgroup $C$ with $C \cap 2\mathbb{Z} = 0$, and a non-zero subgroup $c\mathbb{Z}$ contains $2c \ne 0$; so $C = 0$, and $2\mathbb{Z} + 0 \ne \mathbb{Z}$. Finite: $\lbrace 0, 2 \rbrace \le \mathbb{Z}/4$, since every non-zero subgroup of $\mathbb{Z}/4$ contains $2$. Inside a divisible group: $L_1 \le \mathbb{Z}(p^\infty)$, by part 3 of [[grp.abelian.subgroups-of-prufer]].
+  *The object*
 
-  *Where the argument fails.* In Proof A, the maximal subgroup $M$ with $M \cap D = 0$ still exists; Step 3 divides an element $d \in D$ by $p$ inside $D$, and for $D = 2\mathbb{Z}$, $p = 2$, $d = 2$ that is not possible. In Proof B, the identity map of $D$ need not extend to $G$, by the previous false statement.
+  $2\mathbb{Z} \le \mathbb{Z}$: a complement would be a subgroup $C$ with $C \cap 2\mathbb{Z} = 0$, and a non-zero subgroup $c\mathbb{Z}$ contains $2c \ne 0$; so $C = 0$, and $2\mathbb{Z} + 0 \ne \mathbb{Z}$. Finite: $\lbrace 0, 2 \rbrace \le \mathbb{Z}/4$, since every non-zero subgroup of $\mathbb{Z}/4$ contains $2$. Inside a divisible group: $L_1 \le \mathbb{Z}(p^\infty)$, since $\mathbb{Z}(p^\infty)$ is not the internal direct sum of two non-zero subgroups ([[grp.abelian.subgroups-of-prufer]]). In all three groups any two non-zero subgroups have a non-zero element in common, which is the hypothesis of [[grp.products.no-complement-when-subgroups-all-meet]].
+
+  *Where the argument fails*
+
+  In the proof [[grp.abelian.divisible-subgroup-is-summand.proof-largest-subgroup-avoiding-d]], the maximal subgroup $M$ with $M \cap D = 0$ still exists; its third step divides an element $d \in D$ by $p$ inside $D$, and for $D = 2\mathbb{Z}$, $p = 2$, $d = 2$ that is not possible. In the proof [[grp.abelian.divisible-subgroup-is-summand.proof-extend-the-identity]], the identity map of $D$ need not extend to $G$, because a homomorphism into a group that is not divisible need not extend ([[grp.abelian.false-extension-without-divisible-target]]).
 source:
   path: lessons/groups/abelian/11-divisible.md
   first: 661
   last: 669
 refutes: grp.abelian.false-every-subgroup-is-a-summand
 references:
+- grp.abelian.divisible-subgroup-is-summand.proof-extend-the-identity
+- grp.abelian.divisible-subgroup-is-summand.proof-largest-subgroup-avoiding-d
+- grp.abelian.false-extension-without-divisible-target
 - grp.abelian.subgroups-of-prufer
+- grp.products.no-complement-when-subgroups-all-meet
+parts:
+- id: object
+  title: The object
+- id: failure
+  title: Where the argument fails
+  reason: Each of the two proofs of the theorem for divisible subgroups is followed to the line where it divides inside the subgroup or extends a map into it.
+requires:
+- atom: grp.abelian.subgroups-of-prufer
+  capability: read
+  reason: The third object uses its list of the subgroups of the Prüfer group, which form a chain of layers.
+- atom: grp.products.no-complement-when-subgroups-all-meet
+  capability: apply
+  reason: Its hypothesis is checked in the integers, in the cyclic group of order $4$ and in the Prüfer group.
+- atom: grp.abelian.divisible-subgroup-is-summand.proof-largest-subgroup-avoiding-d
+  capability: read
+  reason: The witness finds the step of that proof which divides an element of $D$ by a prime inside $D$.
+- atom: grp.abelian.divisible-subgroup-is-summand.proof-extend-the-identity
+  capability: read
+  reason: The witness finds that the extension of the identity map of $D$, which that proof starts from, need not exist.
+relations:
+- relation: uses
+  target: grp.abelian.false-extension-without-divisible-target
+  reason: That refuted claim is the reason the identity map of 2ℤ has no extension to a homomorphism from ℤ to 2ℤ, the target not being divisible.
+- relation: same-idea-as
+  target: grp.products.eg-integers-do-not-split
+  reason: Both show that a subgroup nℤ of ℤ has no complement because a non-zero subgroup cℤ contains the non-zero element nc of nℤ; this witness takes n = 2.
+- relation: same-idea-as
+  target: grp.products.false-quotient-lifts-to-subgroup.witness
+  reason: The finite object here is that witness, the subgroup of order 2 of the cyclic group of order 4.

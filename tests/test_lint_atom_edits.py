@@ -55,6 +55,10 @@ def test_rules_across_atoms():
     assert rules(stock[:3])[0] == set()
     # A reason the atoms already carried is not reported against this edit.
     assert rules(stock, stock)[0] == set()
+    proofs = [{"id": f"t.{n}.proof", "kind": "proof", "title": "T", "proves": f"t.{n}", "body": "So. $\\blacksquare$",
+               "requires": [{"atom": f"t.{n}", "capability": "read", "reason": "This is the assertion to be proved."}]}
+              for n in range(5)]
+    assert rules(proofs)[0] == set()
     problem = {"id": "x.t.2", "kind": "problem", "title": "P", "body": "Do.",
                "exercises": [{"atom": "x.t.1", "capability": "apply"}]}
     assert rules([problem])[0] == {"exercises"}

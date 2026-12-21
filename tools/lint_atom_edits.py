@@ -52,9 +52,11 @@ def flat(atom):
 
 
 def reasons(atom):
+    target = atom.get("proves") or atom.get("solves")
     for field in ("parts", "requires", "relations"):
         for row in atom.get(field) or []:
-            if row.get("reason"):
+            # A proof needs its statement, and a solution its problem, for the same reason every time.
+            if row.get("reason") and not (field == "requires" and row.get("atom") == target):
                 yield field, row["reason"]
     for row in atom.get("techniques") or []:
         if row.get("citation"):

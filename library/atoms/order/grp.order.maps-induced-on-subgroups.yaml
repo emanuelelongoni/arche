@@ -3,7 +3,7 @@ kind: statement
 cluster: order
 status: draft
 body: |-
-  **Theorem (maps induced on subgroup posets).** Let $f \colon G \to H$ be a homomorphism. The image of a subgroup of $G$ is a subgroup of $H$, and the preimage of a subgroup of $H$ is a subgroup of $G$ ([[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]]), so there are maps
+  Let $f \colon G \to H$ be a homomorphism. The image of a subgroup of $G$ is a subgroup of $H$, and the preimage of a subgroup of $H$ is a subgroup of $G$ ([[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]]), so there are maps
 
   $$f_\ast \colon \operatorname{Sub}(G) \to \operatorname{Sub}(H),\ A \mapsto f(A), \qquad f^\ast \colon \operatorname{Sub}(H) \to \operatorname{Sub}(G),\ B \mapsto f^{-1}(B) .$$
 
@@ -42,3 +42,15 @@ relations:
   target: grp.order.galois-connection
   reason: Statement 1 of the former, f(A) <= B iff A <= f^{-1}(B), says that image and preimage of subgroups
     are an order-preserving Galois connection.
+title: Maps induced on subgroup posets
+gist: A homomorphism gives an image map and a preimage map between the posets of subgroups, tied together by one equivalence, and an isomorphism of groups gives an isomorphism of posets.
+requires:
+- atom: grp.homs.kernel-image-subgroups
+  capability: read
+  reason: It makes the image of a subgroup a subgroup, so that $f_\ast$ has values in $\operatorname{Sub}(H)$.
+- atom: grp.homs.preimage-of-subgroup
+  capability: read
+  reason: It makes the preimage of a subgroup a subgroup, so that $f^\ast$ has values in $\operatorname{Sub}(G)$.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: Statements 3 and 4 assert that certain induced maps are order isomorphisms.

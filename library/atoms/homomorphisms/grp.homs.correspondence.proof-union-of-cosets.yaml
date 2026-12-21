@@ -3,33 +3,37 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B of the correspondence theorem: by hand, with unions of cosets.**
+  *The idea*
 
-  *Idea.* A subgroup $H$ containing $N$ is the union of the cosets of $N$ that it meets, so an element $x$ lies in $H$ exactly when its coset $xN$ lies in $H/N$. Every clause is checked by moving between $x$ and $xN$ with this one fact.
+  A subgroup $H$ containing $N$ is the union of the cosets of $N$ that it meets, so an element $x$ lies in $H$ exactly when its coset $xN$ lies in $H/N$. Every clause is checked by moving between $x$ and $xN$ with this one fact.
 
-  For a set $\mathcal{S}$ of cosets of $N$ write $U(\mathcal{S})$ for the union of the cosets in $\mathcal{S}$. Since $x \in xN$ and the cosets of $N$ partition $G$,
+  *The argument*
+
+  Let $N \trianglelefteq G$. For a set $\mathcal{S}$ of cosets of $N$ write $U(\mathcal{S})$ for the union of the cosets in $\mathcal{S}$.
+
+  *Step 1.* An element lies in a union of cosets exactly when its own coset is one of them. Since $x \in xN$ and the cosets of $N$ partition $G$,
 
   $$x \in U(\mathcal{S}) \iff xN \in \mathcal{S} . \qquad (1)$$
 
-  *Step 1: $H/N$ is a subgroup, and $H = U(H/N)$.* Let $H \in \operatorname{Sub}(G;N)$. The set $H/N$ contains $eN = N$, the identity of $G/N$; it is closed under products, since $(hN)(h'N) = hh'N$ with $hh' \in H$; and under inverses, since $(hN)^{-1} = h^{-1}N$ with $h^{-1} \in H$. So $H/N \le G/N$. Next, $U(H/N) = H$. If $x \in H$ then $xN \in H/N$, so $x \in U(H/N)$ by (1). If $x \in U(H/N)$ then $xN = hN$ for some $h \in H$, so $x \in hN \subseteq H$, because $N \subseteq H$ and $H$ is closed under products. Combining with (1):
+  *Step 2.* For $H \in \operatorname{Sub}(G;N)$, the set $H/N$ is a subgroup of $G/N$, and $H = U(H/N)$. Let $H \in \operatorname{Sub}(G;N)$. The set $H/N$ contains $eN = N$, the identity of $G/N$; it is closed under products, since $(hN)(h'N) = hh'N$ with $hh' \in H$; and under inverses, since $(hN)^{-1} = h^{-1}N$ with $h^{-1} \in H$. So $H/N \le G/N$. Next, $U(H/N) = H$. If $x \in H$ then $xN \in H/N$, so $x \in U(H/N)$ by (1). If $x \in U(H/N)$ then $xN = hN$ for some $h \in H$, so $x \in hN \subseteq H$, because $N \subseteq H$ and $H$ is closed under products. Combining with (1):
 
   $$x \in H \iff xN \in H/N \qquad \text{for } H \in \operatorname{Sub}(G;N) . \qquad (2)$$
 
-  *Step 2: $U(\mathcal{S})$ is a subgroup containing $N$, and $U(\mathcal{S})/N = \mathcal{S}$.* Let $\mathcal{S} \le G/N$ and $U = U(\mathcal{S})$. The identity coset $N$ lies in $\mathcal{S}$, so $N \subseteq U$; in particular $e \in U$. If $x, y \in U$ then $xN, yN \in \mathcal{S}$ by (1), so $(xy)N = (xN)(yN) \in \mathcal{S}$ and $x^{-1}N = (xN)^{-1} \in \mathcal{S}$, because $\mathcal{S}$ is a subgroup; by (1) again $xy \in U$ and $x^{-1} \in U$. So $U$ is a subgroup of $G$ containing $N$. An element of $U/N$ is $uN$ with $u \in U$, which lies in $\mathcal{S}$ by (1); and an element of $\mathcal{S}$ is a coset $xN$, with $x \in U$ by (1), so it lies in $U/N$. Hence $U/N = \mathcal{S}$.
+  *Step 3.* For a subgroup $\mathcal{S}$ of $G/N$, the union $U(\mathcal{S})$ is a subgroup of $G$ containing $N$, and $U(\mathcal{S})/N = \mathcal{S}$. Let $\mathcal{S} \le G/N$ and $U = U(\mathcal{S})$. The identity coset $N$ lies in $\mathcal{S}$, so $N \subseteq U$; in particular $e \in U$. If $x, y \in U$ then $xN, yN \in \mathcal{S}$ by (1), so $(xy)N = (xN)(yN) \in \mathcal{S}$ and $x^{-1}N = (xN)^{-1} \in \mathcal{S}$, because $\mathcal{S}$ is a subgroup; by (1) again $xy \in U$ and $x^{-1} \in U$. So $U$ is a subgroup of $G$ containing $N$. An element of $U/N$ is $uN$ with $u \in U$, which lies in $\mathcal{S}$ by (1); and an element of $\mathcal{S}$ is a coset $xN$, with $x \in U$ by (1), so it lies in $U/N$. Hence $U/N = \mathcal{S}$.
 
-  *Part 1.* Steps 1 and 2 say that $H \mapsto H/N$ and $\mathcal{S} \mapsto U(\mathcal{S})$ are maps between $\operatorname{Sub}(G;N)$ and $\operatorname{Sub}(G/N)$ whose two composites are identities. So both are bijections, inverse to each other, and $U(\mathcal{S}) = \pi^{-1}(\mathcal{S})$ by (1).
+  *Step 4.* The maps $H \mapsto H/N$ and $\mathcal{S} \mapsto U(\mathcal{S})$ are inverse bijections, which is part 1. Steps 2 and 3 say that $H \mapsto H/N$ and $\mathcal{S} \mapsto U(\mathcal{S})$ are maps between $\operatorname{Sub}(G;N)$ and $\operatorname{Sub}(G/N)$ whose two composites are identities. So both are bijections, inverse to each other, and $U(\mathcal{S}) = \pi^{-1}(\mathcal{S})$ by (1), where $\pi : G \to G/N$ is the projection.
 
-  *Part 2.* If $H \le K$ then each $hN$ with $h \in H$ is a coset of an element of $K$, so $H/N \subseteq K/N$. If $H/N \subseteq K/N$ and $x \in H$, then $xN \in H/N \subseteq K/N$, so $x \in K$ by (2). So $H \le K \iff H/N \le K/N$. The inverse map also preserves inclusion, directly by (1): if $\mathcal{S} \subseteq \mathcal{T}$ and $x \in U(\mathcal{S})$, then $xN \in \mathcal{S} \subseteq \mathcal{T}$, so $x \in U(\mathcal{T})$. Since $H$ is a proper subgroup of $K$ exactly when $H \le K$ and $K \not\le H$, two uses of this equivalence give the clause on proper subgroups.
+  *Step 5.* For $H, K \in \operatorname{Sub}(G;N)$, $H \le K$ exactly when $H/N \le K/N$, and the same for proper subgroups, which is part 2. If $H \le K$ then each $hN$ with $h \in H$ is a coset of an element of $K$, so $H/N \subseteq K/N$. If $H/N \subseteq K/N$ and $x \in H$, then $xN \in H/N \subseteq K/N$, so $x \in K$ by (2). So $H \le K \iff H/N \le K/N$. The inverse map also preserves inclusion, directly by (1): if $\mathcal{S} \subseteq \mathcal{T}$ and $x \in U(\mathcal{S})$, then $xN \in \mathcal{S} \subseteq \mathcal{T}$, so $x \in U(\mathcal{T})$. Since $H$ is a proper subgroup of $K$ exactly when $H \le K$ and $K \not\le H$, two uses of this equivalence give the clause on proper subgroups.
 
-  *Part 3.* For $y \in G$: $\ yN \in \big(\bigcap_i H_i\big)/N \iff y \in \bigcap_i H_i \iff y \in H_i$ for all $i \iff yN \in H_i/N$ for all $i$, using (2) for the subgroup $\bigcap_i H_i$, which contains $N$, and for each $H_i$. So the two sets of cosets are equal. For joins put $J = \big\langle \bigcup_i H_i \big\rangle$ and $\mathcal{J} = \big\langle \bigcup_i (H_i/N) \big\rangle$. $J$ contains $N$, since $I$ is not empty and $N \subseteq H_i \subseteq J$ for any $i \in I$; so by Step 1, $J/N$ is a subgroup of $G/N$; it contains each $H_i/N$, so it contains $\mathcal{J}$. Conversely, every element of $J$ is a product $x_1^{\varepsilon_1} \cdots x_m^{\varepsilon_m}$ with each $x_j$ in some $H_i$ and each $\varepsilon_j = \pm 1$ ([[grp.foundations.generated-subgroup]]). Its coset is $(x_1N)^{\varepsilon_1} \cdots (x_mN)^{\varepsilon_m}$, by the product and inverse rules in $G/N$, and each $x_jN$ lies in some $H_i/N$; so the coset lies in $\mathcal{J}$. Hence $J/N = \mathcal{J}$.
+  *Step 6.* Intersections and joins of a non-empty family $(H_i)_{i \in I}$ in $\operatorname{Sub}(G;N)$ go to intersections and joins, which is part 3. For $y \in G$: $\ yN \in \big(\bigcap_i H_i\big)/N \iff y \in \bigcap_i H_i \iff y \in H_i$ for all $i \iff yN \in H_i/N$ for all $i$, using (2) for the subgroup $\bigcap_i H_i$, which contains $N$, and for each $H_i$. So the two sets of cosets are equal. For joins put $J = \big\langle \bigcup_i H_i \big\rangle$ and $\mathcal{J} = \big\langle \bigcup_i (H_i/N) \big\rangle$. $J$ contains $N$, since $I$ is not empty and $N \subseteq H_i \subseteq J$ for any $i \in I$; so by Step 2, $J/N$ is a subgroup of $G/N$; it contains each $H_i/N$, so it contains $\mathcal{J}$. Conversely, every element of $J$ is a product $x_1^{\varepsilon_1} \cdots x_m^{\varepsilon_m}$ with each $x_j$ in some $H_i$ and each $\varepsilon_j = \pm 1$ ([[grp.foundations.generated-subgroup]]). Its coset is $(x_1N)^{\varepsilon_1} \cdots (x_mN)^{\varepsilon_m}$, by the product and inverse rules in $G/N$, and each $x_jN$ lies in some $H_i/N$; so the coset lies in $\mathcal{J}$. Hence $J/N = \mathcal{J}$.
 
-  *Part 4.* Let $N \le H \le K \le G$. For $k, k' \in K$,
+  *Step 7.* For $N \le H \le K \le G$, the rule $kH \mapsto (kN)(H/N)$ is a bijection of left cosets, so $[K:H] = [K/N : H/N]$, which is part 4. Let $N \le H \le K \le G$. For $k, k' \in K$,
 
   $$kH = k'H \iff k^{-1}k' \in H \iff (k^{-1}k')N \in H/N \iff (kN)^{-1}(k'N) \in H/N \iff (kN)(H/N) = (k'N)(H/N) .$$
 
   The outer equivalences are the criterion for equality of left cosets ([[grp.cosets.coset-equality]]), in $K$ and in $K/N$. The second is (2) for $H$, and the third is the product rule in $G/N$. Read from left to right, the chain says that the rule $kH \mapsto (kN)(H/N)$ does not depend on the choice of $k$; read from right to left, that it is injective. It is surjective, because every element of $K/N$ is $kN$ with $k \in K$. So $[K:H] = [K/N : H/N]$ as cardinals. If $G$ is finite, $H/N$ and $K/N$ are the sets of left cosets of $N$ in $H$ and in $K$, so $|H/N| = |H|/|N|$ and $|K/N| = |K|/|N|$ by [[grp.cosets.lagrange]]. The same theorem gives $[K:H] = |K|/|H|$ and $[K/N:H/N] = |K/N|/|H/N|$, which is the displayed formula.
 
-  *Part 5.* Let $N \le H \le K \le G$, and let $k \in K$, $h \in H$. In $G/N$,
+  *Step 8.* For $N \le H \le K \le G$, $H \trianglelefteq K$ exactly when $H/N \trianglelefteq K/N$, and then the bijection of Step 7 is an isomorphism, which is part 5. Let $N \le H \le K \le G$, and let $k \in K$, $h \in H$. In $G/N$,
 
   $$(kN)(hN)(kN)^{-1} = (khk^{-1})N . \qquad (3)$$
 
@@ -37,9 +41,11 @@ body: |-
 
   For $K = G$ this reads: $H \trianglelefteq G$ if and only if $H/N \trianglelefteq G/N$. So the two inverse maps of part 1 send normal subgroups to normal subgroups, and they restrict to inverse bijections between the normal subgroups of $G$ containing $N$ and the normal subgroups of $G/N$. $\blacksquare$
 
-  *Where containment enters.* Let $H$ be any subgroup of $G$ and write $H/N$ for the set $\lbrace hN : h \in H \rbrace$. It is still a subgroup of $G/N$, by the same computation. The union of these cosets is the set $HN$, and $HN = H$ exactly when $N \subseteq H$: if $N \subseteq H$ this is the last line of Step 1, and if $HN = H$ then $N = eN \subseteq H$. So the round trip $H \mapsto H/N \mapsto U(H/N)$ returns $H$ for the subgroups that contain $N$ and for no others. The other round trip, Step 2, starts in $G/N$ and needs no such hypothesis, because $U(\mathcal{S})$ contains $N$ by itself. In part 2, $H \le K$ gives $H/N \le K/N$ for all subgroups, and the converse uses only that $K$ contains $N$.
+  *Remarks*
 
-  *Extreme cases.* If $N = \lbrace e \rbrace$, every subgroup contains $N$ and the hypothesis is empty. If $N = G$, then $G$ is the only subgroup above $N$, and $G/N$ is trivial, with one subgroup.
+  *Step 9.* For any subgroup $H$ of $G$, the union of the cosets $hN$ with $h \in H$ is $HN$, and it equals $H$ exactly when $N \subseteq H$. This is where containment enters. Let $H$ be any subgroup of $G$ and write $H/N$ for the set $\lbrace hN : h \in H \rbrace$. It is still a subgroup of $G/N$, by the same computation. The union of these cosets is the set $HN$, and $HN = H$ exactly when $N \subseteq H$: if $N \subseteq H$ this is the last line of Step 2, and if $HN = H$ then $N = eN \subseteq H$. So the round trip $H \mapsto H/N \mapsto U(H/N)$ returns $H$ for the subgroups that contain $N$ and for no others. The other round trip, Step 3, starts in $G/N$ and needs no such hypothesis, because $U(\mathcal{S})$ contains $N$ by itself. In part 2, $H \le K$ gives $H/N \le K/N$ for all subgroups, and the converse uses only that $K$ contains $N$.
+
+  The extreme cases: if $N = \lbrace e \rbrace$, every subgroup contains $N$ and the hypothesis is empty. If $N = G$, then $G$ is the only subgroup above $N$, and $G/N$ is trivial, with one subgroup.
 source:
   path: lessons/groups/homomorphisms/07-correspondence.md
   first: 338
@@ -122,44 +128,6 @@ requires:
 - atom: grp.cosets.left-cosets-partition
   capability: apply
   reason: The only coset of N containing x is xN, which gives statement (1).
-steps:
-- id: union
-  output: x lies in U(S) exactly when xN belongs to S, for every set S of cosets.
-- id: down
-  output: H/N is a subgroup of G/N. If H contains N then U(H/N) = H, so x ∈ H exactly when xN ∈ H/N.
-  after:
-  - union
-- id: up
-  output: For a subgroup S of G/N, U(S) is a subgroup of G containing N, and U(S)/N = S.
-  after:
-  - union
-- id: inverse-maps
-  output: H ↦ H/N and S ↦ U(S) are inverse bijections between Sub(G;N) and Sub(G/N).
-  after:
-  - down
-  - up
-- id: order
-  output: H ≤ K exactly when H/N ≤ K/N, and the same for proper inclusion.
-  after:
-  - down
-- id: families
-  output: The intersection and the join of a non-empty family correspond to those of the images.
-  after:
-  - down
-- id: index
-  output: kH ↦ (kN)(H/N) is a bijection from the cosets of H in K to those of H/N in K/N, with the ratios for
-    finite G.
-  after:
-  - down
-- id: normality
-  output: H is normal in K exactly when H/N is normal in K/N, and then the bijection of cosets is an isomorphism.
-  after:
-  - down
-  - index
-- id: containment
-  output: For any subgroup H, U(H/N) = HN, and this is H exactly when H contains N.
-  after:
-  - union
 lean:
   path: lean/Arche/Lessons/Homomorphisms/CorrespondenceByCosets.lean
   declaration: Arche.Lessons.Homomorphisms.CorrespondenceByCosets.correspondence
@@ -170,3 +138,112 @@ lean:
     K = G. The computations behind union, down, up and families are lemmas of Correspondence.lean, where
     they follow the written argument. That S ↦ U(S) preserves inclusion, by (1), is union_monotone. Step containment is the separate theorem containment, and the closing paragraph on
     extreme cases is extreme_cases, both in the same file.
+title: Correspondence by unions of cosets
+gist: The inverse map is built by hand as a union of cosets, and all five parts follow from one equivalence between $x \in H$ and $xN \in H/N$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Steps 1 to 3 set up the two maps and the equivalences (1) and (2); each later step proves one numbered part of the theorem from them.
+- id: remarks
+  title: Remarks
+  reason: Step 9 reruns the round trip of Step 2 for a subgroup that need not contain $N$, and shows it returns $HN$.
+steps:
+- id: union
+  title: Membership in a union of cosets
+  output: x lies in U(S) exactly when xN belongs to S, for every set S of cosets.
+- id: down
+  title: Down, and back up
+  output: H/N is a subgroup of G/N. If H contains N then U(H/N) = H, so x ∈ H exactly when xN ∈ H/N.
+  after:
+  - union
+- id: up
+  title: Up, and back down
+  output: For a subgroup S of G/N, U(S) is a subgroup of G containing N, and U(S)/N = S.
+  after:
+  - union
+- id: inverse-maps
+  title: Part 1, the bijection
+  output: H ↦ H/N and S ↦ U(S) are inverse bijections between Sub(G;N) and Sub(G/N).
+  after:
+  - down
+  - up
+- id: order
+  title: Part 2, order
+  output: H ≤ K exactly when H/N ≤ K/N, and the same for proper inclusion.
+  after:
+  - down
+- id: families
+  title: Part 3, meets and joins
+  output: The intersection and the join of a non-empty family correspond to those of the images.
+  after:
+  - down
+- id: index
+  title: Part 4, index
+  output: kH ↦ (kN)(H/N) is a bijection from the cosets of H in K to those of H/N in K/N, with the ratios for
+    finite G.
+  after:
+  - down
+- id: normality
+  title: Part 5, normality and quotients
+  output: H is normal in K exactly when H/N is normal in K/N, and then the bijection of cosets is an isomorphism.
+  after:
+  - down
+  - index
+- id: containment
+  title: Where containment enters
+  output: For any subgroup H, U(H/N) = HN, and this is H exactly when H contains N.
+  after:
+  - union
+hypotheses:
+- hypothesis: N is a normal subgroup of G
+  used_in:
+  - down
+  - up
+  - families
+  - index
+  - normality
+  - containment
+  note: Each of these steps multiplies or inverts cosets in the group G/N. Step union uses only that the cosets of the subgroup N partition G; inverse-maps and order use only (1) and (2).
+- hypothesis: The subgroups H, K and each H_i contain N
+  used_in:
+  - down
+  - order
+  - families
+  - index
+  - normality
+  note: Always through (2). In down it gives U(H/N) ⊆ H; in order it is needed of K only; containment shows it cannot be dropped from down.
+- hypothesis: S is a subgroup of G/N
+  used_in:
+  - up
+- hypothesis: The family (H_i) is not empty
+  used_in:
+  - families
+  note: It makes the join contain N. The intersection of the empty family is G, which also contains N, but the subgroup generated by the empty union is trivial.
+- hypothesis: H ≤ K, in parts 4 and 5
+  used_in:
+  - index
+  - normality
+- hypothesis: G is finite, for the ratios in part 4
+  used_in:
+  - index
+  note: Only the last two sentences of index use it, through grp.cosets.lagrange. The bijection of cosets and the equality of cardinals hold for every group.
+techniques:
+- atom: tech.chase-one-element
+  citation: From down to families, every equality of subgroups or of sets of cosets is proved by following one element x and its coset xN through (1) and (2).
+  span:
+  - down
+  - families
+- atom: tech.turn-coset-equality-into-membership
+  citation: Both ends of the chain in index rewrite an equality of cosets as membership of a quotient of representatives.
+  span:
+  - index
+- atom: tech.check-well-definedness
+  citation: The chain in index, read from left to right, shows that the rule on cosets does not depend on the representative k.
+  span:
+  - index
+- atom: tech.drop-a-hypothesis
+  citation: The step containment removes the hypothesis that H contains N and finds what the round trip returns instead.
+  span:
+  - containment

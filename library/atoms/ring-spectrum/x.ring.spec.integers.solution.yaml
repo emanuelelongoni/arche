@@ -4,25 +4,16 @@ cluster: ring-spectrum
 status: draft
 title: Choosing the positive generator
 gist: For a nonzero integer generator the prime number test applies to its absolute value.
-body: '*Answer*
+body: |-
+  *Answer*
 
-
-  For $m>0$, $(m)$ is prime exactly when $m$ is a prime number. For arbitrary nonzero $m$, use $|m|$ instead.
-
+  For $m>0$, $(m)$ is prime exactly when $m$ is a prime number. For arbitrary nonzero $m$, use $|m|$ instead. Divisibility is unchanged by replacing a generator with its negative, but only the positive choice can be a prime number.
 
   *The argument*
 
+  *Step 1.* A positive generator satisfies the usual prime number test exactly when its ideal is prime. For $m>0$ this is exactly [[ring.spec.integers]].
 
-  *Step 1.* A positive generator satisfies the usual prime number test exactly when its ideal is prime.
-  Apply [[ring.spec.integers.proof]] to $m$. Its forward calculation uses $m\mid ab$ to detect a multiple
-  of $m$ among $a,b$. Conversely properness excludes $m=1$ and the factorisation $m=ab$ with positive
-  factors forces a factor equal to $m$, leaving the other equal to one. Thus the ideal and number tests
-  agree.
-
-
-  *Step 2.* Changing the sign does not change the ideal. For $m<0$, one has $|m|=-m$. As $a$ ranges over
-  the integers so does $-a$, and $ma=|m|(-a)$. Hence $(m)=(|m|)$ and the positive case applies. For example
-  [[ring.spec.false-sign.witness]] shows why testing the signed generator would fail. $\blacksquare$'
+  *Step 2.* Changing the sign does not change the ideal. For $m<0$, one has $|m|=-m$. As $a$ ranges over the integers so does $-a$, and $ma=|m|(-a)$. Hence $(m)=(|m|)$ and the positive case applies. For example [[ring.spec.false-sign.witness]] shows why testing the signed generator would fail. $\blacksquare$
 source:
   path: library/evidence/prime-ideals.md
   original: true
@@ -30,9 +21,9 @@ source:
   last: 40
 references: []
 requires:
-- atom: ring.spec.integers.proof
+- atom: ring.spec.integers
   capability: apply
-  reason: Apply the positive divisor argument including the unit boundary.
+  reason: Use the positive generator equivalence before comparing signs.
 - atom: ring.spec.false-sign.witness
   capability: apply
   reason: See a negative generator for a prime ideal.

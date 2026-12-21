@@ -4,24 +4,16 @@ cluster: ring-spectrum
 status: draft
 title: The whole ring passes every product test
 gist: The whole ring contains every factor but gives the zero quotient.
-body: '*The example*
+body: |-
+  *The example*
 
-
-  In any commutative ring $R$ with identity choose $P=R$. For instance take the ideal $(1)$ of $\mathbb
-  Z$.
-
+  In any commutative ring $R$ with identity choose $P=R$. For instance take the ideal $(1)$ of $\mathbb Z$.
 
   *The argument*
 
+  *Step 1.* Every element test and every nonempty ideal product test succeeds. Both elements of any pair already lie in $P$, and every ideal is contained in $P$. For a nonempty finite list, even the first factor qualifies regardless of the product.
 
-  *Step 1.* Every element test and every nonempty ideal product test succeeds. Both elements of any pair
-  already lie in $P$, and every ideal is contained in $P$. For a nonempty finite list, even the first
-  factor qualifies regardless of the product.
-
-
-  *Step 2.* The ideal $P$ is not prime and its quotient is not a domain. The identity belongs to $P$,
-  so properness fails. Every difference lies in $P$, so every class in $R/P$ equals zero. In particular
-  $[1]=[0]$, which a domain forbids. $\blacksquare$'
+  *Step 2.* The ideal $P$ is not prime and its quotient is not a domain. The identity belongs to $P$, so properness fails. Every difference lies in $P$, so every class in $R/P$ equals zero. In particular $[1]=[0]$, which a domain forbids. $\blacksquare$
 source:
   path: library/evidence/prime-ideals.md
   original: true
@@ -55,6 +47,6 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/PrimeIdeals.lean
   declaration: Arche.PrimeIdeals.whole
-  scope: Checks the element, binary and finite ideal implications for the top ideal and excludes both
-    primality and a domain quotient.
+  scope: Checks the element, binary and finite ideal implications for the top ideal and excludes both primality
+    and a domain quotient.
 refutes: ring.spec.false-improper

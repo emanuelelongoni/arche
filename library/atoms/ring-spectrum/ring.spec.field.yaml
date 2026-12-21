@@ -2,13 +2,10 @@ id: ring.spec.field
 kind: explanation
 cluster: ring-spectrum
 status: draft
-body: 'Work with unital maps from commutative rings with identity. The residues modulo 3 and modulo 5
-  are fields, nonzero field elements have multiplicative inverses, and the kernel of a unital map to a
-  field is prime. The kernel consists of inputs sent to zero.
+body: |-
+  The calculation modulo $15$ in [[ring.spec.readers]] uses unital maps from commutative rings with identity. Two facts are taken as given. The residues modulo $3$ and modulo $5$ are fields, and nonzero field elements have multiplicative inverses. A third fact, proved in [[ring.spec.field-kernel.proof]], says that the kernel of a unital map to a field is prime. The kernel consists of inputs sent to zero.
 
-
-  For example, reduction modulo three sends $6$ to zero and $7$ to one. The multiples of three form its
-  kernel. The general kernel argument is in [[ring.spec.field-kernel]].'
+  For example, reduction modulo three sends $6$ to zero and $7$ to $1$. The multiples of three form its kernel.
 source:
   path: library/sources/R.p058-061.spectrum.json
   part: field
@@ -21,11 +18,15 @@ requires:
 - atom: ring.spec.prime
   capability: read
   reason: Apply the field test to get points of the spectrum.
-- atom: ring.spec.field-kernel
+- atom: ring.spec.field-kernel.proof
   capability: apply
   reason: Use the kernel criterion with targets of orders three and five.
 - atom: ring.forced.reduction
   capability: read
   reason: Read the prime fields of orders three and five as residue rings.
 title: Residues and maps to a field
-gist: The kernel of a unital map from a commutative ring to a field is prime.
+gist: Fields modulo 3 and 5 give prime kernels for the two reductions modulo 15.
+relations:
+- relation: illuminates
+  target: ring.spec.readers
+  reason: Both reductions are used to find the points of the spectrum modulo fifteen.

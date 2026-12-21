@@ -3,39 +3,23 @@ kind: proof
 cluster: ring-spectrum
 status: draft
 title: What becomes zero in the quotient
-gist: Properness keeps one distinct from zero while the prime product test rules out zero divisors.
-body: '*The idea*
+gist: Properness keeps $1$ distinct from zero while the prime product test rules out zero divisors.
+body: |-
+  *The idea*
 
-
-  An element of $R$ can become zero in $R/I$ without being zero in $R$. To recover the domain conditions
-  upstairs we need only translate each occurrence of “is zero” into “belongs to $I$”. One occurrence is
-  easy to miss. Even the identity must survive.
-
+  An element of $R$ can become zero in $R/I$ without being zero in $R$. To recover the domain conditions in $R$ we need only translate each occurrence of “is zero” into “belongs to $I$”. The quotient $R/I$ must itself be nonzero, so $1$ must stay outside $I$.
 
   *The argument*
 
-
-  *Step 1.* The quotient is nonzero exactly when $I$ is proper. In a commutative ring $R$ with identity,
-  the class of $a$ is zero precisely for $a\in I$ by [[ring.residues.quotient]]. In particular
-
+  *Step 1.* The quotient is nonzero exactly when $I$ is proper. In a commutative ring $R$ with identity, the class of $a$ is zero precisely for $a\in I$ by [[ring.residues.quotient]]. In particular
   $$[1]=[0]\iff 1\in I\iff I=R.$$
+  The last implication uses absorption, since every $r=r\cdot1$ then belongs. Thus the whole ring must be excluded.
 
-  The last implication uses absorption, since every $r=r\cdot1$ then belongs. Thus the whole ring must
-  be excluded.
-
-
-  *Step 2.* The factor test in $I$ is exactly the zero-product test in the quotient. Every pair of classes
-  has representatives $a,b$. The class product formula gives
-
+  *Step 2.* The factor test in $I$ is exactly the zero-product test in the quotient. Every pair of classes has representatives $a,b$. The class product formula gives
   $$[a][b]=[0]\iff [ab]=[0]\iff ab\in I.$$
+  The alternatives $[a]=[0]$ and $[b]=[0]$ translate to $a\in I$ and $b\in I$. Thus either test implies the other.
 
-  The alternatives $[a]=[0]$ and $[b]=[0]$ translate to $a\in I$ and $b\in I$. Thus either test implies
-  the other.
-
-
-  *Step 3.* Primality and the domain property are equivalent. If $R/I$ is a domain, the unit survives
-  and a zero product has a zero factor. Hence $I$ is proper and passes the product test. Conversely a
-  prime ideal supplies both conditions, so the commutative quotient is a domain. $\blacksquare$'
+  *Step 3.* Primality and the domain property are equivalent. If $R/I$ is a domain, the unit survives and a zero product has a zero factor. Hence $I$ is proper and passes the product test. Conversely a prime ideal supplies both conditions, so the commutative quotient is a domain. $\blacksquare$
 source:
   path: library/evidence/prime-ideals.md
   original: true

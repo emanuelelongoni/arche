@@ -2,32 +2,20 @@ id: ring.spec.powers.proof
 kind: proof
 cluster: ring-spectrum
 status: draft
-body: '*The idea*
+body: |-
+  *The idea*
 
-
-  Remove one copy of x at a time. If $P$ is prime in a commutative ring with identity, the product test
-  either supplies $x$ immediately or leaves a shorter power. The process must stop because a proper ideal
-  cannot contain the empty product.
-
+  Let $P$ be a prime ideal of a commutative ring with identity and $x$ an element of the ring. We prove by induction on $n\ge0$ that $x^n\in P$ implies $x\in P$. Removing one copy of $x$ at a time works because the prime test either supplies $x$ immediately or leaves a shorter power. A proper ideal cannot contain the empty product.
 
   *The argument*
 
-
-  *Step 1.* A power of positive exponent reduces to its base or a shorter power. If xⁿ⁺¹ belongs, primality
-  puts either x or xⁿ in P. Indeed
-
+  *Step 1.* Membership of a successor power gives the base or the preceding power. Split off a single copy of $x$ and apply primality to the two factors.
   $$x^{n+1}=x^n x\in P\implies x^n\in P\text{ or }x\in P.$$
+  In the first case the induction hypothesis gives $x\in P$. In the second case we already have that conclusion.
 
-  When the shorter power belongs, apply the induction hypothesis to it.
+  *Step 2.* A power in $P$ forces its base into $P$. To complete the induction we need the case $n=0$. Its premise would say $1=x^0\in P$, impossible because $P$ is proper. This proves the implication for every exponent.
 
-
-  *Step 2.* The induction starts even at exponent zero. At exponent zero the premise would say 1 belongs
-  to P, impossible. This settles the base case and the reduction now gives $x\in P$ from any positive
-  power in $P$.
-
-
-  *Step 3.* Every nilpotent lies in the prime. A vanishing power belongs to P since 0 does. Thus if $x^m=0$
-  for some positive $m$, the power test puts $x$ itself in $P$. $\blacksquare$'
+  *Step 3.* Every nilpotent belongs to $P$. A vanishing power belongs to $P$ since $0$ does. Thus if $x^m=0$ for some positive $m$, the power test puts $x$ itself in $P$. $\blacksquare$
 source:
   path: library/sources/R.p058-061.spectrum.json
   part: powers.proof
@@ -55,12 +43,12 @@ steps:
   title: Reduce the exponent
   after: []
 - id: base
-  output: A power in P forces its base into P.
+  output: A power in $P$ forces its base into $P$.
   after:
   - split
   title: Start the induction
 - id: zero
-  output: Every nilpotent belongs to P.
+  output: Every nilpotent belongs to $P$.
   after:
   - base
   title: Nilpotents

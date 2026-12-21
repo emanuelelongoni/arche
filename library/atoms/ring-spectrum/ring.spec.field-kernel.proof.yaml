@@ -4,24 +4,16 @@ cluster: ring-spectrum
 status: draft
 title: Testing products in the target field
 gist: A vanishing image product in a field forces one image to vanish.
-body: '*The idea*
+body: |-
+  *The idea*
 
-
-  For a unital homomorphism $f:R\to K$ from a commutative ring into a field, membership in the kernel
-  can be tested entirely in $K$. Every nonzero image has an inverse there, even when the inverse is outside
-  the image.
-
+  For a unital homomorphism $f:R\to K$ from a commutative ring into a field, membership in the kernel can be tested entirely in $K$. Every nonzero image has an inverse there, even when the inverse is outside the image.
 
   *The argument*
 
+  *Step 1.* The kernel omits $1$. The kernel is an ideal by [[ring.forced.kernel]]. Since $f(1)=1_K\ne0_K$, the source identity cannot belong to it.
 
-  *Step 1.* The kernel omits one. The kernel is an ideal by [[ring.forced.kernel]]. Since $f(1)=1_K\ne0_K$,
-  the source identity cannot belong to it.
-
-
-  *Step 2.* A product in the kernel has a factor in the kernel. If $ab\in\ker f$, multiplicativity gives
-  $0=f(ab)=f(a)f(b)$. If $f(a)\ne0$, multiplying by its inverse gives $f(b)=0$. Thus either $a$ or $b$
-  belongs to the kernel, proving primality with properness. $\blacksquare$'
+  *Step 2.* A product in the kernel has a factor in the kernel. If $ab\in\ker f$, multiplicativity gives $0=f(ab)=f(a)f(b)$. If $f(a)\ne0$, multiplying by its inverse gives $f(b)=0$. Thus either $a$ or $b$ belongs to the kernel, proving primality with properness. $\blacksquare$
 source:
   path: library/evidence/prime-ideals.md
   original: true
@@ -43,7 +35,7 @@ parts:
 steps:
 - id: s1
   title: Properness
-  output: The kernel omits one.
+  output: The kernel omits $1$.
   after: []
 - id: s2
   title: Products

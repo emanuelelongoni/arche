@@ -3,30 +3,20 @@ kind: solution
 cluster: ring-spectrum
 status: draft
 title: Multiplication outside the ideal
-gist: A prime ideal has a complement containing one and closed under multiplication, and these two conditions
+gist: A prime ideal has a complement containing $1$ and closed under multiplication, and these two conditions
   suffice.
-body: '*Answer*
+body: |-
+  *Answer*
 
-
-  An ideal $P$ of a commutative unital ring $R$ is prime exactly when $1\in R\setminus P$ and the complement
-  is closed under multiplication. For a proper ideal only the multiplication test remains.
-
+  An ideal $P$ of a commutative unital ring $R$ is prime exactly when $1\in R\setminus P$ and the complement is closed under multiplication. For a proper ideal only the multiplication test remains. The only obstruction to closure would be two elements outside the ideal whose product lies inside. That is exactly a failure of the prime product test.
 
   *The argument*
 
+  *Step 1.* The complement contains $1$ precisely when $P$ is proper. If $1\in P$, absorption gives $r=r\cdot1\in P$ for every $r$. Conversely the whole ring contains $1$. Thus properness excludes the empty complement.
 
-  *Step 1.* The complement contains one precisely when $P$ is proper. If $1\in P$, absorption gives $r=r\cdot1\in
-  P$ for every $r$. Conversely the whole ring contains one. Thus properness excludes the empty complement.
-
-
-  *Step 2.* Closure of the complement is equivalent to the product implication for $P$. If $P$ is prime
-  and $a,b\notin P$, their product cannot lie in $P$, since that would put a factor there. Conversely,
-  if the complement is closed, then
-
+  *Step 2.* Closure of the complement is equivalent to the product implication for $P$. If $P$ is prime and $a,b\notin P$, their product cannot lie in $P$, since that would put a factor there. Conversely, if the complement is closed, then
   $$a\notin P,\ b\notin P\implies ab\notin P.$$
-
-  Taking the contrapositive puts at least one factor of any product in $P$ inside $P$. Together with exclusion
-  of one this proves primality. $\blacksquare$'
+  Taking the contrapositive puts at least one factor of any product in $P$ inside $P$. Together with exclusion of $1$ this proves primality. $\blacksquare$
 source:
   path: library/evidence/prime-ideals.md
   original: true
@@ -45,7 +35,7 @@ parts:
 steps:
 - id: s1
   title: Identity
-  output: The complement contains one precisely when $P$ is proper.
+  output: The complement contains $1$ precisely when $P$ is proper.
   after: []
 - id: s2
   title: Closure
@@ -55,8 +45,7 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/PrimeIdeals.lean
   declaration: Arche.PrimeIdeals.complement
-  scope: Proves the equivalence with unit exclusion and closure on two arbitrary elements outside the
-    ideal.
+  scope: Proves the equivalence with unit exclusion and closure on two arbitrary elements outside the ideal.
 solves: x.ring.spec.complement
 hypotheses:
 - hypothesis: P is an ideal in a commutative ring with identity.

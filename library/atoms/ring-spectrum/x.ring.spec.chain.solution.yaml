@@ -4,25 +4,16 @@ cluster: ring-spectrum
 status: draft
 title: An index where one factor is absent
 gist: Every descending sequence of prime ideals has prime intersection.
-body: '*Answer*
+body: |-
+  *Answer*
 
-
-  Yes. If $P_1\supseteq P_2\supseteq\cdots$ are prime ideals of a commutative unital ring, their intersection
-  is prime.
-
+  Yes. If $P_1\supseteq P_2\supseteq\cdots$ are prime ideals of a commutative unital ring, their intersection is prime. A single index where a factor is missing splits the sequence into an initial segment and a tail. Both force the other factor into every ideal.
 
   *The argument*
 
+  *Step 1.* The sequence gives a nonempty chain. It has a first term. Any two indices are comparable, and if $j\le k$ then $P_k\subseteq P_j$ by descending inclusion. These inclusions are what allow the same missing factor to control the rest of the sequence.
 
-  *Step 1.* The sequence gives a nonempty chain. It has a first term. Any two indices are comparable,
-  and if $j\le k$ then $P_k\subseteq P_j$ by descending inclusion. Thus [[ring.spec.chain]] applies, even
-  when some terms repeat.
-
-
-  *Step 2.* The intersection is prime. To see the chain argument on these indices, let $ab$ belong to
-  every $P_j$ and suppose $a$ misses $P_k$. Then $b\in P_k$. For $j\le k$ this gives $b\in P_j$ by inclusion.
-  For $j\ge k$, $a$ still misses $P_j$, so primality puts $b$ there. Thus $b$ belongs to the intersection.
-  This ideal omits one because $P_1$ does, completing the test. $\blacksquare$'
+  *Step 2.* The intersection is prime. To make the argument of [[ring.spec.chain]] concrete for this sequence, let $ab$ belong to every $P_j$ and suppose $a$ misses $P_k$. Then $b\in P_k$. For $j\le k$ this gives $b\in P_j$ by inclusion. For $j\ge k$, $a$ still misses $P_j$, so primality puts $b$ there. Thus $b$ belongs to the intersection. This ideal omits $1$ because $P_1$ does, completing the test. $\blacksquare$
 source:
   path: library/evidence/prime-ideals.md
   original: true

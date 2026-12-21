@@ -4,27 +4,18 @@ cluster: ring-spectrum
 status: draft
 title: Squeezing an ideal between two equal sets
 gist: The product test finds a member inside the prime and equality then gives the reverse inclusion.
-body: '*Answer*
+body: |-
+  *Answer*
 
-
-  Some $I_k$ lies in $P$, and if $P=\bigcap_j I_j$ then $P=I_k$ for that index.
-
+  Some $I_k$ lies in $P$, and if $P=\bigcap_j I_j$ then $P=I_k$ for that index. The key inclusion comes from absorption. A product with a factor from every member belongs to every member, so product containment can be used to find the index.
 
   *The argument*
 
+  *Step 1.* The containment hypothesis supplies an index $k$ with $I_k\subseteq P$. In a commutative unital ring the single-ideal case takes $k=1$. For $n\ge2$, use the absorption argument of [[ring.spec.intersections.proof]]. Each product contains a factor from every $I_j$, so the whole product ideal lies in the intersection. Since the intersection lies in $P$, [[ring.spec.products]] gives the desired factor.
 
-  *Step 1.* The containment hypothesis supplies an index $k$ with $I_k\subseteq P$. In a commutative unital
-  ring the single-ideal case takes $k=1$. For $n\ge2$, use the absorption argument of [[ring.spec.intersections.proof]].
-  Each product contains a factor from every $I_j$, so the whole product ideal lies in the intersection.
-  Since the intersection lies in $P$, [[ring.spec.products]] gives the desired factor.
-
-
-  *Step 2.* Under equality this same member is $P$. A member of the intersection lies in every $I_j$,
-  in particular in $I_k$. Consequently
-
+  *Step 2.* Under equality this same member is $P$. A member of the intersection lies in every $I_j$, in particular in $I_k$. Consequently
   $$P=\bigcap_j I_j\subseteq I_k\subseteq P,$$
-
-  which proves both inclusions. $\blacksquare$'
+  which proves both inclusions. $\blacksquare$
 source:
   path: library/evidence/prime-ideals.md
   original: true
@@ -56,8 +47,7 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/PrimeIdeals.lean
   declaration: Arche.PrimeIdeals.intersections
-  scope: Instantiates both implications for the full finite list, with containment and equality handled
-    separately.
+  scope: Instantiates both implications for the full finite list, with containment and equality handled separately.
 solves: x.ring.spec.intersections
 hypotheses:
 - hypothesis: R is a commutative ring with identity.

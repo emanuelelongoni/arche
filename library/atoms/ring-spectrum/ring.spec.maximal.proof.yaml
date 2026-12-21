@@ -4,27 +4,18 @@ cluster: ring-spectrum
 status: draft
 title: Passing through a field
 gist: A field quotient cannot have a product of two nonzero classes equal to zero.
-body: '*The idea*
+body: |-
+  *The idea*
 
-
-  A maximal ideal leaves so few ideals in the quotient that every nonzero class has an inverse. This is
-  stronger than we need. Multiplying by just one inverse is enough to detect a zero factor.
-
+  A maximal ideal leaves so few ideals in the quotient that every nonzero class has an inverse. This is stronger than we need. Multiplying by just one inverse is enough to detect a zero factor.
 
   *The argument*
 
+  *Step 1.* The quotient $R/M$ is a field. The maximal ideal criterion for a commutative unital ring $R$ says that $R/M$ is a field exactly when $M$ is maximal. Since $M$ is maximal by hypothesis, every nonzero class has a multiplicative inverse.
 
-  *Step 1.* The quotient $R/M$ is a field. For a maximal ideal $M$ of a commutative unital ring $R$, apply
-  the maximal ideal criterion, used here as a prior result. A quotient by a proper ideal is a field exactly
-  when that ideal is maximal. The hypothesis gives the field direction.
-
-
-  *Step 2.* The ideal $M$ is prime. A field is nonzero. If $uv=0$ in this field with $u\ne0$, its inverse
-  gives
-
+  *Step 2.* The ideal $M$ is prime. A field is nonzero. If $uv=0$ in this field with $u\ne0$, its inverse gives
   $$v=(u^{-1}u)v=u^{-1}(uv)=0.$$
-
-  So $R/M$ is a domain. By [[ring.spec.quotient-domain]] this makes $M$ prime. $\blacksquare$'
+  So $R/M$ is a domain. By [[ring.spec.quotient-domain]] this makes $M$ prime. $\blacksquare$
 source:
   path: library/evidence/prime-ideals.md
   original: true
@@ -56,8 +47,8 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/PrimeIdeals.lean
   declaration: Arche.PrimeIdeals.maximal
-  scope: Applies Mathlib’s maximal ideal field criterion, obtains the field domain instance and invokes
-    the local quotient criterion.
+  scope: Applies Mathlib’s maximal ideal field criterion, obtains the field domain instance and invokes the
+    local quotient criterion.
 proves: ring.spec.maximal
 hypotheses:
 - hypothesis: R is a commutative ring with identity.
@@ -67,3 +58,6 @@ hypotheses:
 - hypothesis: M is maximal.
   used_in:
   - s1
+annotations:
+  quoted:
+  - Maximal ideal criterion for commutative rings with identity.

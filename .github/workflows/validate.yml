@@ -1,19 +1,30 @@
 name: validate
 
+# The validators run on every pull request. The Python tests run in full on a push
+# to main, nightly, on request, and on a pull request that touches tools/, schema/,
+# the Python tests or their fixtures, or a workflow. Any other pull request runs
+# only the tests that tools/affected_tests.py selects, which is usually none.
+# There are no path filters on the workflow or its jobs, so `graph` and `anchors`
+# always report and can be made required checks.
 on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
 
 jobs:
   graph:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2  # on a pull request HEAD is the merge commit and HEAD^1 the base
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyyaml jsonschema pytest
+      - run: pip install pyyaml jsonschema pytest pytest-xdist
       - name: Generate Lean checks for atom declarations
         run: python3 tools/validate_atoms.py --lean-checks > /tmp/atom-declarations.lean
       - uses: actions/upload-artifact@v4
@@ -26,8 +37,17 @@ jobs:
         run: python3 tools/validate.py --report-md report.md
       - name: Anchor file is up to date
         run: python3 tools/gen_anchor_check.py --check
-      - name: Validator and planner tests
-        run: python3 -m pytest -q tests
+      - name: Python tests (full, or only those the change can affect)
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != pull_request ]; then
+            echo "Full suite: $GITHUB_EVENT_NAME."
+          elif git diff --name-only HEAD^1 HEAD | grep -qE '^(tools/|schema/|tests/[^/]*\.py$|tests/fixtures/|\.github/workflows/)'; then
+            echo "Full suite: the change touches tools, schema, tests or a workflow."
+          else
+            python3 tools/affected_tests.py --base HEAD^1 --run
+            exit
+          fi
+          python3 -m pytest -q -n auto tests
       - uses: actions/upload-artifact@v4
         if: always()
         with:

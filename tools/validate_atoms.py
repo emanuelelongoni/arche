@@ -48,7 +48,7 @@ def check(emit_lean_checks=False, report=False):
             raise ValueError(f"{doc_id}: invalid archived document location")
     occurrences = set()
     mapped = defaultdict(set)
-    for path, record in sources(LIB):
+    for path, record in sources(LIB, cache=False):  # the validator trusts no earlier run
         for part, key in record["successors"].items():
             owner = record.get("reuses", {}).get(part, path.stem)
             path_key = path.with_name(owner + ".json").relative_to(LIB.parent).as_posix()

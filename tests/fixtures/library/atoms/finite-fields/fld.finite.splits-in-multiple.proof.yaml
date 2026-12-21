@@ -1,0 +1,75 @@
+id: fld.finite.splits-in-multiple.proof
+kind: proof
+cluster: finite-fields
+status: draft
+body: |-
+  *Idea.* Adjoin any one root and count. The size of the resulting field depends only on $d$ and $n$, and $\Omega$ has only one subfield of that size. So all the roots generate the same field.
+
+  *Step 1: a root exists.* An irreducible polynomial is not constant, so $d \ge 1$. Since $\Omega$ is algebraically closed, $p$ splits there, and so it has a root.
+
+  *Step 2: one root has degree $d$ over the stage.* Let $\alpha$ be any root of $p$ in $\Omega$. Dividing $p$ by its leading coefficient gives a monic irreducible polynomial over $K(n)$ that vanishes at $\alpha$. This is the minimal polynomial of $\alpha$ over $K(n)$. Its degree is $d$, so $[K(n)(\alpha) : K(n)] = d$.
+
+  *Step 3: count and identify.* This step carries the argument. The stage $K(n)$ has $q^n$ elements, so its extension $K(n)(\alpha)$ of degree $d$ has $(q^n)^d = q^{dn}$ elements. By [[fld.finite.fixed-field]] the only subfield of $\Omega$ with $q^{dn}$ elements is $K(dn)$. Hence $K(n)(\alpha) = K(dn)$, which is statement 1.
+
+  *Step 4: all roots at once.* The right-hand side of step 3 does not mention $\alpha$. So every root of $p$ lies in $K(dn)$, and the field generated over $K(n)$ by all of them is contained in $K(dn)$. It contains $K(n)(\alpha) = K(dn)$ for the root found in step 1. This gives statement 2.
+
+  *Step 5: the factors.* Over $\Omega$ the polynomial $p$ is its leading coefficient times a product of factors $X - \alpha_i$. The leading coefficient lies in $K(n) \subseteq K(dn)$, and every $\alpha_i$ lies in $K(dn)$ by step 4. So the same factorisation is one over $K(dn)$. $\blacksquare$
+
+  *Where the hypotheses enter.* Irreducibility over $K(n)$ is used in step 2, where it fixes the degree of every root. Finiteness of the stage is used for the count, and the surrounding field $\Omega$ for the uniqueness in step 3.
+
+  *The base matters.* The splitting field here is taken over $K(n)$. Over $F$ it can be smaller. The polynomial $X$ has degree $1$, and over $K(2)$ the theorem gives $K(2)$. Over $F$ its splitting field is $F$ itself, as computed in [[fld.finite.splitting.witness]].
+source:
+  path: library/sources/F.x11.18.json
+  part: splits-in-multiple.proof
+proves: fld.finite.splits-in-multiple
+lean:
+  path: lean/Arche/Lessons/FiniteUnion.lean
+  declaration: Arche.FiniteUnion.splitsInMultiple
+  scope: Every irreducible polynomial over K(n) with n positive, monic or not. It gives d ≥ 1, a root in Ω, and
+    statements 1 to 3, with the splitting stated over K(dn) through the inclusion of K(n). The haves root, degree,
+    identify, roots and factors are steps 1 to 5. The separate theorem linearBase certifies the closing comparison
+    for X over K(2) and over F.
+references:
+- arche.finite.common-stage
+- fld.finite.fixed-field
+- fld.finite.splitting.witness
+requires:
+- atom: fld.finite.fixed-field
+  capability: apply
+  reason: Count the stage K(n), and recognise a subfield of Ω with q^(dn) elements as K(dn).
+- atom: fld.finite.quoted-cardinality
+  capability: apply
+  reason: Count an extension of degree d of the finite field K(n), taken as the base.
+- atom: fld.finite.inclusion
+  capability: apply
+  reason: Place the leading coefficient in K(dn), since n divides dn.
+- atom: fld.choices.splitting
+  capability: apply
+  reason: Split p over the algebraically closed field Ω and obtain a root.
+- atom: fld.choices.binomial
+  capability: apply
+  reason: Recognise the monic irreducible multiple of p as the minimal polynomial of α.
+- atom: fld.choices.powers
+  capability: apply
+  reason: Read the degree of K(n)(α) over K(n) from the minimal polynomial.
+- atom: fld.finite.splitting.witness
+  capability: explain
+  reason: Compare with the splitting field of X over the smaller base F.
+steps:
+- id: root
+  output: An irreducible p has positive degree and splits over Ω, so it has a root there.
+- id: degree
+  output: 'For every root α, [K(n)(α) : K(n)] = d.'
+- id: identify
+  output: K(n)(α) has q^(dn) elements, so it is the unique subfield K(dn).
+  after:
+  - degree
+- id: roots
+  output: Every root lies in K(dn), and together they generate it over K(n).
+  after:
+  - root
+  - identify
+- id: factors
+  output: The factorisation of p over Ω already takes place over K(dn).
+  after:
+  - roots

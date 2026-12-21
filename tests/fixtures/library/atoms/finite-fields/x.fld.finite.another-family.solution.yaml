@@ -1,0 +1,33 @@
+id: x.fld.finite.another-family.solution
+cluster: finite-fields
+kind: solution
+status: draft
+solves: x.fld.finite.another-family
+body: |-
+  Take the powers of three starting at one. Each step triples the degree
+  and the later power is a common multiple. A field K(d) occurs in the
+  union exactly when d divides some 3ⁱ. The divisors of 3ⁱ are exactly
+  3ʲ for 0 ≤ j ≤ i. Thus all powers of three occur, and every other
+  degree is missing. In particular 3 occurs but 2 is missed.
+source:
+  path: library/sources/F.x11.19.json
+  part: x.another-family.solution
+references: [arche.finite.another-family.answer]
+requires:
+  - atom: fld.finite.capture
+    capability: apply
+    reason: "Determine membership of an entire K(d) by finding a listed multiple."
+  - atom: fld.finite.quoted-prime
+    capability: apply
+    reason: "Determine the full list of admitted degrees for powers of three."
+  - atom: fld.finite.quoted-divides-power
+    capability: apply
+    reason: "Rule out 2 dividing 3ⁱ."
+relations:
+  - relation: contrasts-with
+    target: fld.finite.directed-exhaustion.witness
+    reason: "Switching primes admits the missing cubic but loses the quadratic."
+lean:
+  path: lean/Arche/Lessons/FiniteTowers.lean
+  declaration: Arche.FiniteTowers.thirds
+  scope: "Divisor classification and converse. practice proves growth and directedness and tests 3 and 2."

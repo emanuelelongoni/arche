@@ -1,0 +1,22 @@
+id: x.fld.finite.directed-union.field.solution
+cluster: finite-fields
+kind: solution
+status: draft
+solves: x.fld.finite.directed-union.field
+body: |-
+  Yes. Bring both elements into the stage whose degree is a common
+  multiple. The sum and product can be taken there. Each negative and
+  each inverse of a nonzero element can be taken in the original stage.
+  Constants are present from the start.
+source:
+  path: library/sources/F.x11.19.json
+  part: x.directed-union.field.solution
+references: [arche.finite.directed-union]
+requires:
+  - atom: fld.finite.union-field.proof
+    capability: apply
+    reason: "Use the directed union construction for this list."
+lean:
+  path: lean/Arche/Lessons/FiniteTowers.lean
+  declaration: Arche.FiniteTowers.unionField
+  scope: "The same directed union argument, without requiring growth. Negatives and inverses are taken in the original stage."

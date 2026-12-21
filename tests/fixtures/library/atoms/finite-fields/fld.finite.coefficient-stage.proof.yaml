@@ -1,0 +1,42 @@
+id: fld.finite.coefficient-stage.proof
+kind: proof
+cluster: finite-fields
+status: draft
+body: |-
+  *Idea.* A polynomial has only finitely many nonzero coefficients. Each has a degree of its own, and the product of these degrees serves them all.
+
+  *Step 1: one degree for each coefficient.* Let $c_i$ be the coefficient of $X^i$ in $p$, and let $I$ be the finite set of those $i$ with $c_i \ne 0$. For each $i \in I$ choose $n_i \ge 1$ with $c_i \in K(n_i)$.
+
+  *Step 2: a common multiple.* Put $n = \prod_{i \in I} n_i$. It is positive, because every factor is, and each $n_i$ divides it.
+
+  *Step 3: one stage for all.* For $i \in I$ the divisibility $n_i \mid n$ gives $K(n_i) \subseteq K(n)$ by [[fld.finite.inclusion]], so $c_i \in K(n)$. For every other $i$ we have $c_i = 0$, which lies in every stage. $\blacksquare$
+
+  *Where the hypotheses enter.* Finiteness of $I$ makes the product in step 2 an integer. Positivity of the degrees is what the inclusion test asks for. If $p = 0$, then $I$ is empty, the product is $1$, and the stage is $K(1)$.
+source:
+  path: library/sources/F.x11.18.json
+  part: coefficient-stage.proof
+proves: fld.finite.coefficient-stage
+lean:
+  path: lean/Arche/Lessons/FiniteUnion.lean
+  declaration: Arche.FiniteUnion.coefficientStage
+  scope: Every polynomial over Ω whose coefficients each lie in some K(m) with m positive, the zero polynomial included.
+    The haves choose, multiple and stage are steps 1 to 3. The multiple is the product of the chosen degrees over
+    the support.
+references:
+- arche.finite.common-stage
+- fld.finite.inclusion
+requires:
+- atom: fld.finite.inclusion
+  capability: apply
+  reason: Turn the divisibility of nᵢ into n into the containment of K(nᵢ) in K(n).
+steps:
+- id: choose
+  output: Each nonzero coefficient cᵢ lies in a stage K(nᵢ) with nᵢ positive.
+- id: multiple
+  output: The product n of these finitely many degrees is positive and divisible by each nᵢ.
+  after:
+  - choose
+- id: stage
+  output: Every nonzero coefficient lies in K(n) by inclusion, and zero lies in every stage.
+  after:
+  - multiple

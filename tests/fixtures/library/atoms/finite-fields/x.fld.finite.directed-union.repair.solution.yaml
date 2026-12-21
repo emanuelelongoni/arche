@@ -1,0 +1,21 @@
+id: x.fld.finite.directed-union.repair.solution
+cluster: finite-fields
+kind: solution
+status: draft
+solves: x.fld.finite.directed-union.repair
+body: |-
+  Yes in both directions. To locate one element take a multiple of
+  its degree. Conversely, if the union covers Ω, one generator of K(d)
+  lies in a listed field, which forces the required divisibility.
+source:
+  path: library/sources/F.x11.19.json
+  part: x.directed-union.repair.solution
+references: [arche.finite.directed-union]
+requires:
+  - atom: fld.finite.cofinality.proof
+    capability: apply
+    reason: "Use the two directions of the generator and simple extension argument."
+lean:
+  path: lean/Arche/Lessons/FiniteTowers.lean
+  declaration: Arche.FiniteTowers.repair
+  scope: "The same cofinality proof, with growth and directedness dispensable."

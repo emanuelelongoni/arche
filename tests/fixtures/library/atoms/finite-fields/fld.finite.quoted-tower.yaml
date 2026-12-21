@@ -1,0 +1,17 @@
+id: fld.finite.quoted-tower
+cluster: finite-fields
+kind: statement
+status: draft
+body: |-
+  For finite extensions F ⊆ E ⊆ L, the degree [E : F] divides [L : F] by the tower law.
+source:
+  path: library/sources/F.x11.19.json
+  part: quoted-tower
+references: [arche.finite.directed-union]
+requires:
+  - atom: fld.finite.context
+    capability: read
+    reason: "Use the fixed base F, its cardinality q and the chosen closure Ω."
+annotations:
+  quoted:
+    - "Assumed at this point. See the pinned Mathlib declaration IntermediateField.finrank_dvd_of_le_right."

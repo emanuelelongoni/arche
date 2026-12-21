@@ -1,0 +1,14 @@
+id: fld.finite.inclusion
+cluster: finite-fields
+kind: statement
+status: draft
+body: |-
+  For d, m > 0 we have K(d) ⊆ K(m) exactly when d divides m.
+source:
+  path: library/sources/F.x11.19.json
+  part: inclusion
+references: [arche.finite.directed-union]
+requires:
+  - atom: fld.finite.context
+    capability: read
+    reason: "Use the fixed base F, its cardinality q and the chosen closure Ω."

@@ -1,0 +1,28 @@
+id: x.fld.finite.change-base.solution
+cluster: finite-fields
+kind: solution
+status: draft
+solves: x.fld.finite.change-base
+body: |-
+  Keep Ω fixed. It is algebraically closed and each element algebraic
+  over F stays algebraic over either larger base. Hence it serves as an
+  algebraic closure of both. Start k at 1 in Roman’s common degrees kmn.
+  Each positive d divides dmn, so these stages exhaust Ω.
+source:
+  path: library/sources/F.x11.20.json
+  part: solution
+references: [arche.finite.change-base]
+requires:
+  - atom: fld.finite.cofinality
+    capability: apply
+    reason: "Check the divisibility condition for every positive integer."
+  - atom: x.fld.finite.all-degrees.solution
+    capability: explain
+    reason: "The same forbidden degree zero occurs when k = 0."
+  - atom: fld.finite.inclusion
+    capability: apply
+    reason: "Both m and n divide every positive degree kmn."
+lean:
+  path: lean/Arche/Lessons/FiniteTowers.lean
+  declaration: Arche.FiniteTowers.commonMultiples
+  scope: "One ambient Ω is an algebraic closure of both intermediate fields, and the union for k positive is Ω."

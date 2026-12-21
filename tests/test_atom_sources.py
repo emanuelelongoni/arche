@@ -90,10 +90,11 @@ def test_archived_document_cannot_be_proved(archive):
 @pytest.fixture
 def with_source(archive):
     lib = validate_atoms.LIB
-    library = validate_atoms.ROOT / "library"
+    # A snapshot of exercises 11.18–20 and their successors, taken on 21 December
+    # 2026, so that later work on the live finite-fields cluster cannot change the
+    # counts below. Refresh it only when the atom or source schema requires it.
+    library = Path(__file__).parent / "fixtures/library"
     (lib / "sources").mkdir()
-    # The faults below target 11.18–20. Keep all their successors together
-    # without importing unrelated exercises as the finite-fields cluster grows.
     successors = set()
     for exercise in (18, 19, 20):
         name = f"sources/F.x11.{exercise}.json"

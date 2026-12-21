@@ -3,13 +3,13 @@ kind: statement
 cluster: homomorphisms
 status: draft
 body: |-
-  **Theorem (images of subgroups and of normal subgroups).** Let $f : G \to H$ be a homomorphism.
+  Let $f : G \to H$ be a homomorphism.
 
   1. If $A \le G$ then $f(A) \le H$.
   2. If $N \trianglelefteq G$ then $f(N) \trianglelefteq \operatorname{im} f$.
   3. So if $f$ is surjective and $N \trianglelefteq G$, then $f(N) \trianglelefteq H$.
 
-  Part 1 was met with the definition of a homomorphism ([[grp.homs.homomorphism]]); it is proved again below because part 2 rests on it. Part 3 needs surjectivity: see [[grp.homs.false-image-of-normal-is-normal]].
+  Part 1 is also part 2 of [[grp.homs.kernel-image-subgroups]]; it is proved again with this theorem because part 2 rests on it. Part 3 needs surjectivity: see [[grp.homs.false-image-of-normal-is-normal]].
 source:
   path: lessons/groups/homomorphisms/04-kernels-and-projections.md
   first: 147
@@ -17,3 +17,19 @@ source:
 references:
 - grp.homs.false-image-of-normal-is-normal
 - grp.homs.homomorphism
+title: Images of subgroups and of normal subgroups
+gist: A homomorphism carries subgroups to subgroups, and normal subgroups to subgroups normal in the image, which is the whole target only for a surjection.
+requires:
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: The statement is about the image $f(A)$ of a subset.
+- atom: grp.cosets.normality-is-relative
+  capability: read
+  reason: Part 2 asserts normality in the subgroup $\operatorname{im} f$ and not in $H$.
+relations:
+- relation: generalises
+  target: grp.homs.kernel-image-subgroups
+  reason: Part 1 here is part 2 of that theorem; parts 2 and 3 add what happens to normal subgroups.
+- relation: contrasts-with
+  target: grp.homs.false-image-of-normal-is-normal
+  reason: The inclusion of a subgroup of order $2$ in $S_3$ shows that part 3 fails without surjectivity.

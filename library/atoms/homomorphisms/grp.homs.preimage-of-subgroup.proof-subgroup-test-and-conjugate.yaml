@@ -3,17 +3,19 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof A of the theorem on preimages: test the conditions directly.**
+  *The idea*
 
-  *Idea.* Whether $x$ lies in $f^{-1}(L)$ is decided by $f(x)$, and $f$ carries products, inverses and conjugates in $G$ to products, inverses and conjugates in $H$. So each closure property of $L$ is pulled back to $f^{-1}(L)$.
+  Whether $x$ lies in $f^{-1}(L)$ is decided by $f(x)$, and $f$ carries products, inverses and conjugates in $G$ to products, inverses and conjugates in $H$. So each closure property of $L$ is pulled back to $f^{-1}(L)$.
 
-  Write $P = f^{-1}(L)$ and $K = \ker f$.
+  *The argument*
 
-  *Subgroup.* $f(e) = e \in L$, so $e \in P$. If $x, y \in P$ then $f(xy) = f(x) f(y) \in L$ because $L$ is closed under products, so $xy \in P$. If $x \in P$ then $f(x^{-1}) = f(x)^{-1} \in L$ because $L$ is closed under inverses, so $x^{-1} \in P$. By the subgroup test ([[grp.foundations.subgroup]]), $P \le G$.
+  Let $f : G \to H$ be a homomorphism and $L \le H$. Write $P = f^{-1}(L)$ and $K = \ker f$.
 
-  *Contains the kernel, and is a union of its cosets.* If $k \in K$ then $f(k) = e \in L$, so $K \subseteq P$. If $x \in P$ and $k \in K$ then $f(xk) = f(x) e = f(x) \in L$, so $xK \subseteq P$.
+  *Step 1.* $P$ is a subgroup of $G$. $f(e) = e \in L$, so $e \in P$. If $x, y \in P$ then $f(xy) = f(x) f(y) \in L$ because $L$ is closed under products, so $xy \in P$. If $x \in P$ then $f(x^{-1}) = f(x)^{-1} \in L$ because $L$ is closed under inverses, so $x^{-1} \in P$. By the subgroup test ([[grp.foundations.subgroup]]), $P \le G$.
 
-  *Normal case.* Let $L \trianglelefteq H$, $g \in G$ and $x \in P$. Then $f(g x g^{-1}) = f(g) f(x) f(g)^{-1}$, a conjugate of the element $f(x)$ of $L$ by an element of $H$, so it lies in $L$ because $L$ is normal. So $g x g^{-1} \in P$, and $g P g^{-1} \subseteq P$ for every $g$, which makes $P$ normal by [[grp.cosets.normal-subgroup]]. $\blacksquare$
+  *Step 2.* $P$ contains the kernel, and is a union of its cosets. If $k \in K$ then $f(k) = e \in L$, so $K \subseteq P$. If $x \in P$ and $k \in K$ then $f(xk) = f(x) e = f(x) \in L$, so $xK \subseteq P$. With Step 1 this is part 1.
+
+  *Step 3.* If $L \trianglelefteq H$ then $P \trianglelefteq G$, which is part 2. Let $L \trianglelefteq H$, $g \in G$ and $x \in P$. Then $f(g x g^{-1}) = f(g) f(x) f(g)^{-1}$, a conjugate of the element $f(x)$ of $L$ by an element of $H$, so it lies in $L$ because $L$ is normal. So $g x g^{-1} \in P$, and $g P g^{-1} \subseteq P$ for every $g$, which makes $P$ normal by [[grp.cosets.normal-subgroup]]. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/04-kernels-and-projections.md
   first: 236
@@ -47,3 +49,44 @@ requires:
   capability: apply
   reason: Keep the image of each conjugate inside the normal subgroup in the codomain and deduce normality
     in the domain.
+title: Pull each closure property back
+gist: The subgroup test and the conjugation test for the preimage are each reduced, through $f$, to the same test for $L$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Subgroup
+  output: $f^{-1}(L)$ is a subgroup of $G$.
+- id: s2
+  title: Kernel and cosets
+  output: $f^{-1}(L)$ contains $\ker f$, and with each $x$ it contains the coset $x \ker f$.
+- id: s3
+  title: Normal case
+  output: If $L$ is normal in $H$, then $f^{-1}(L)$ is normal in $G$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: f is a homomorphism
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: s1 uses that f carries the identity, products and inverses to the same in H; s2 uses f(xk) = f(x)f(k); s3 uses that f carries a conjugate to a conjugate.
+- hypothesis: L is a subgroup of H
+  used_in:
+  - s1
+  - s2
+  note: s1 uses all three closure properties of L; s2 uses only that e lies in L.
+- hypothesis: L is normal in H, for part 2
+  used_in:
+  - s3
+- hypothesis: f is surjective
+  used_in: []
+  note: Not assumed. In s3 the conjugating element f(g) lies in H, and that is all normality of L asks.
+techniques:
+- atom: tech.chase-one-element
+  citation: Each membership in the preimage is decided by following one element to its value under f.
+  span: whole

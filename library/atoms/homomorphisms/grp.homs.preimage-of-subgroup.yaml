@@ -3,10 +3,10 @@ kind: statement
 cluster: homomorphisms
 status: draft
 body: |-
-  **Theorem (preimages of subgroups).** Let $f : G \to H$ be a homomorphism and $L \le H$.
+  Let $f : G \to H$ be a homomorphism and $L \le H$.
 
   1. $f^{-1}(L)$ is a subgroup of $G$ that contains $\ker f$, and it is a union of cosets of $\ker f$: if $x \in f^{-1}(L)$ then $x \ker f \subseteq f^{-1}(L)$.
-  2. If $L \trianglelefteq H$ then $f^{-1}(L) \trianglelefteq G$.
+  2. If $L \trianglelefteq H$ then $f^{-1}(L) \trianglelefteq G$. This part is stated alone as [[grp.homs.preimage-of-normal-subgroup]].
 
   No hypothesis on $f$ is needed beyond its being a homomorphism.
 source:
@@ -14,9 +14,18 @@ source:
   first: 139
   last: 146
 references: []
+title: Preimages of subgroups
+gist: Pulling a subgroup back along any homomorphism gives a subgroup that contains the kernel, and a normal subgroup pulls back to a normal subgroup.
+requires:
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: The statement is about the preimage $f^{-1}(L)$ of a subset, for a map that need not be invertible.
 relations:
 - relation: contrasts-with
   target: grp.homs.image-of-normal-subgroup
   reason: Preimages carry normal subgroups to normal subgroups for every homomorphism; images do so only
     onto the image of the map, and the inclusion of a subgroup of order 2 in S_3 shows that surjectivity
     cannot be dropped.
+- relation: generalises
+  target: grp.homs.preimage-of-normal-subgroup
+  reason: Part 2 is that statement, and part 1 asks only that $L$ be a subgroup.

@@ -110,7 +110,7 @@ The fibre of multiplication is a transporter in disguise, and so it too has a se
 
 $$a \ast (h, k) = (ah,\ k\,g^{-1}a^{-1}g) .$$
 
-You can confirm directly that this is an expression of $g$ when $(h, k)$ is, and that it commutes with passing an element of $H \cap K$ across the gap. So the symmetries of the $(H \cap K)$-torsor $F_g$ are a concrete subgroup of $G$, namely $H \cap gKg^{-1}$. For $g = hk$ this is $h(H \cap K)h^{-1}$: a conjugate of $H \cap K$, by an element that depends on the expression chosen. The same thing happens here as in part 3.
+You can confirm directly that this is an expression of $g$ when $(h, k)$ is, and that it commutes with passing an element of $H \cap K$ across the gap. It also carries $(h, k)$ to any other expression $(h', k')$ of $g$, by $a = h'h^{-1}$, which equals $g\,k'^{-1}k\,g^{-1}$ and so lies in both subgroups. So the symmetries of the $(H \cap K)$-torsor $F_g$ are a concrete subgroup of $G$, namely $H \cap gKg^{-1}$. For $g = hk$ this is $h(H \cap K)h^{-1}$: a conjugate of $H \cap K$, by an element that depends on the expression chosen. The same thing happens here as in part 3.
 
 Two further instances will be familiar. The first is the one of which all the others are imitations.
 

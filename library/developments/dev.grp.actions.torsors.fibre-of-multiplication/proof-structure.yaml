@@ -1,0 +1,130 @@
+# Proof structure for the proofs that dev.grp.actions.torsors.fibre-of-multiplication shows.
+#
+# Sidecar, in the format of dev.grp.cosets.product-formula.ambiguity/proof-structure.yaml: the
+# atom schema has no field for where each hypothesis is used, and no way to tag a technique on a
+# range of steps, so both are kept here. Step ids are those recorded in `steps` on each proof
+# atom. These two proofs name their steps (identify, translate, ...) and do not number them.
+#
+# hypotheses: each hypothesis of the statement proved, and the steps that use it, or `[]` with a
+#   note when it is not used.
+# techniques: a technique atom and its span: `whole`, one step `[id]`, or a list of the steps it
+#   covers. `missing` names a technique the library does not yet hold as an atom.
+#
+# The development also argues three things in prose that no atom proves; they are listed under
+# `prose_arguments` so that a reviewer can find them. They are the writer's and are unreviewed.
+
+proofs:
+  grp.actions.torsor-choice-of-origin.proof-compare-orbit-maps:
+    proves: grp.actions.torsor-choice-of-origin
+    hypotheses:
+    - hypothesis: The action is transitive (every point is g·x0 for some g)
+      used_in: [identify, one-value, isomorphism, change-point]
+      note: >-
+        In identify it gives surjectivity of the orbit map. In one-value it is the whole argument.
+        In isomorphism it supplies the difference c of f(x0) from x0, and change-point uses it
+        through one-value.
+    - hypothesis: The action is free (g·x0 = x0 only for g = e)
+      used_in: [identify, homomorphism]
+      note: >-
+        In identify it gives injectivity of the orbit map. In homomorphism it is used twice: Θ(b)
+        is well defined because each point is g·x0 for exactly one g, and Θ is injective because
+        b⁻¹·x0 = x0 forces b = e.
+    - hypothesis: The laws of an action (e·x = x and (gh)·x = g·(h·x))
+      used_in: [identify, translate, homomorphism, change-point]
+      note: >-
+        Step translate uses nothing else. The formula ω_{a·x0} = ω_{x0} ∘ ρ_a holds for every
+        action, and its consequence that equal orbit maps have equal base points needs only
+        e·x = x.
+    - hypothesis: X is not empty
+      used_in: []
+      note: Part of transitivity in this library; the statement begins from a given point x0.
+    - hypothesis: G is not abelian (last sentence of part 3 only)
+      used_in: [change-point]
+    - hypothesis: G or X finite
+      used_in: []
+      note: Not assumed.
+    techniques:
+    - atom: tech.left-and-right-translations-commute
+      span: [homomorphism]
+      note: >-
+        Θ(b) is right translation by b⁻¹ carried to X by the orbit map; it is equivariant because
+        right and left translations commute. The proof does not name the technique.
+    - missing: an equivariant map out of a transitive set is determined by its value at one point,
+        so two such maps are compared by comparing one value of each
+      span: [one-value, isomorphism, change-point]
+    certified_by_check: null
+
+  grp.actions.sections-of-a-family-of-torsors.proof-measure-against-one-section:
+    proves: grp.actions.sections-of-a-family-of-torsors
+    hypotheses:
+    - hypothesis: p is surjective
+      used_in: [fibres, lifts]
+      note: >-
+        In fibres it makes each fibre non-empty, which a torsor must be. In lifts it gives the
+        existence of one section, so that the set of sections is not empty. Parts 1 and 2 start
+        from a section already given and do not use it again.
+    - hypothesis: D acts freely on E
+      used_in: [fibres, lifts, trivialise]
+      note: >-
+        Uniqueness of the difference of two points of a fibre (fibres), hence of the function c
+        relating two lifts (lifts), and injectivity of Φ_s (trivialise).
+    - hypothesis: The orbits of D are exactly the fibres of p
+      used_in: [fibres, lifts, trivialise]
+      note: >-
+        Used in both directions. "Each orbit lies in a fibre" makes x·z stay over p(z), so that
+        c·ũ is again a lift and Φ_s lies over B. "Each fibre lies in an orbit" gives the
+        difference of two points of one fibre, hence the function c and the surjectivity of Φ_s.
+    - hypothesis: Ψ is equivariant and lies over B (part 2 only)
+      used_in: [recover]
+      note: >-
+        Step recover uses neither freeness nor the orbits directly; that Ψ is a bijection is
+        then quoted from part 1.
+    - hypothesis: The axiom of choice
+      used_in: [lifts]
+      note: Only for the existence of a section when B is infinite.
+    - hypothesis: E, B or D finite
+      used_in: []
+      note: Not assumed. For finite sets part 1 gives |E| = |B|·|D|.
+    techniques:
+    - atom: tech.choose-a-transversal
+      span: [trivialise]
+      note: Recorded on the step by the proof atom.
+    - missing: measure each point against a chosen origin of its own fibre, the difference being
+        an element of the acting group
+      span: [lifts, trivialise]
+    certified_by_check: null
+
+prose_arguments:
+- where: opening, fourth paragraph
+  claim: >-
+    The fibre F_e = {(x, x⁻¹) : x ∈ H ∩ K} of multiplication is a subgroup of H × K exactly when
+    H ∩ K is abelian, and a fibre F_g is a left or right coset of a subgroup of H × K only when
+    H ∩ K is abelian.
+  argument: >-
+    If F_g = (h, k)S with S a subgroup then (h, k) ∈ F_g and S = {(x, k⁻¹x⁻¹k) : x ∈ H ∩ K};
+    the product of the pairs for x and y is (xy, k⁻¹x⁻¹y⁻¹k), which lies in S exactly when
+    x⁻¹y⁻¹ = (xy)⁻¹. On the right, S = {(hxh⁻¹, x⁻¹)} and the same computation applies.
+- where: section 1, third paragraph, and the display after check-03
+  claim: >-
+    Passing x and then y across the gap is passing xy, so (h, k)·x = (hx, x⁻¹k) is a right
+    action; δ(z, y)δ(y, x) = δ(z, x) and δ(x, y) = δ(y, x)⁻¹ in any torsor.
+  argument: Direct computation; uniqueness of the difference.
+- where: section 3, the paragraph beginning "The fibre of multiplication is a transporter"
+  claim: >-
+    For g ∈ HK, the subgroup H ∩ gKg⁻¹ acts on F_g by a ∗ (h, k) = (ah, k g⁻¹a⁻¹g); the action
+    commutes with that of H ∩ K, so by part 3 of grp.actions.torsor-choice-of-origin these maps
+    are equivariant automorphisms of the (H ∩ K)-torsor F_g; and for g = hk the subgroup is
+    h(H ∩ K)h⁻¹.
+  argument: >-
+    H × K acts on G by (h, k)·y = hyk⁻¹. The transporter from e to g is {(h, κ) : hκ⁻¹ = g},
+    which is F_g with the second coordinate inverted. The stabiliser of g is
+    {(a, g⁻¹ag) : a ∈ H ∩ gKg⁻¹}, and it acts on the transporter by left multiplication
+    (grp.actions.eg-cosets-and-transporters-are-torsors); written on F_g this is the rule above.
+    The development asserts that every equivariant automorphism of F_g arises so. That follows
+    because the action of H ∩ gKg⁻¹ is transitive: for (h, k), (h', k') in F_g the element
+    a = h'h⁻¹ = g k'⁻¹k g⁻¹ lies in H ∩ gKg⁻¹ and carries the first to the second.
+- where: section 4, after grp.cosets.transversal
+  claim: >-
+    For p : G → G/H with H acting by h·y = yh⁻¹, Φ_s(tH, h) = th⁻¹, so part 1 of
+    grp.actions.sections-of-a-family-of-torsors is the unique factorisation g = th.
+  argument: Substitution; the relation `generalises` on the statement atom says the same.

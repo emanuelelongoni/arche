@@ -20,6 +20,7 @@ explanation: |-
 lean:
   path: lean/Arche/Developments/TorsorFibreOfMultiplication/Check09.lean
   declaration: Arche.Developments.TorsorFibreOfMultiplication.Check09.certificate
-  scope: "PENDING"
-  status: uncertified
-  reason: certificate not yet written
+  scope: "Decided in Equiv.Perm (Fin 3), subgroups as explicit finsets (the one for A₃ shown equal to alternatingGroup, the two of order 2 shown closed). A section is a dependent function choosing, for each g in HK, a pair (h, k) with h ∈ H, k ∈ K, hk = g. The number of sections is the product of the fibre sizes, which is 1 in the first case (|H ∩ K| = 1, |HK| = 4) and 27 in the second (|H ∩ K| = 3, |HK| = 3). That the count equals |H ∩ K|^|HK| by part 3 of the theorem is not what Lean proves; it counts directly."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

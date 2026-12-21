@@ -23,6 +23,7 @@ explanation: |-
 lean:
   path: lean/Arche/Developments/TorsorFibreOfMultiplication/Check02.lean
   declaration: Arche.Developments.TorsorFibreOfMultiplication.Check02.certificate
-  scope: "PENDING"
-  status: uncertified
-  reason: certificate not yet written
+  scope: "Any group: rule (b) maps the fibre into itself, fixes every pair at x = e and satisfies x·(y·p) = (xy)·p. Rule (a) also stays in the fibre but satisfies x·(y·p) = (yx)·p in any group, and fails the second law for an instance in Equiv.Perm (Fin 3) with H = K = ⊤. Rules (c) and (d) each leave the fibre for an instance in Equiv.Perm (Fin 3)."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

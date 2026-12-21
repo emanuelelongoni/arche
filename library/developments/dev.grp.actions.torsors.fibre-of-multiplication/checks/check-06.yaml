@@ -22,6 +22,7 @@ explanation: |-
 lean:
   path: lean/Arche/Developments/TorsorFibreOfMultiplication/Check06.lean
   declaration: Arche.Developments.TorsorFibreOfMultiplication.Check06.certificate
-  scope: "PENDING"
-  status: uncertified
-  reason: certificate not yet written
+  scope: "For the model torsor only: Equiv.Perm (Fin 3) acting on itself by left multiplication, x₀ = e. The equivariant self-maps are in bijection with the group by f ↦ f(e), so there are 6 (as Nat.card and as Fintype.card with classical decidability), each bijective; one with f(e) = e is the identity; and x ↦ gx is equivariant exactly when g = e. The transfer to an arbitrary S₃-torsor, by an equivariant bijection with this model, is not formalised here (it is part 1 of grp.actions.torsor-choice-of-origin)."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

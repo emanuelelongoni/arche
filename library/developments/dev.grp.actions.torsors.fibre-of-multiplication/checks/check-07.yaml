@@ -21,6 +21,7 @@ explanation: |-
 lean:
   path: lean/Arche/Developments/TorsorFibreOfMultiplication/Check07.lean
   declaration: Arche.Developments.TorsorFibreOfMultiplication.Check07.certificate
-  scope: "PENDING"
-  status: uncertified
-  reason: certificate not yet written
+  scope: "Any action, for x and y in one orbit: a sends the transporter into itself by left multiplication exactly when a·y = y, and s does so by right multiplication exactly when s·x = x. The instance in the explanation is decided in Equiv.Perm (Fin 3) acting on Fin 3 with x = 1, y = 2: T, G_x, G_y are the sets named; (2 3) is in G_x and does not preserve T, which refutes 'G_x' and 'all of G'; (1 3) preserves T and is not in the trivial G_x ∩ G_y."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

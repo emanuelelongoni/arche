@@ -3,9 +3,13 @@ kind: witness
 cluster: actions
 status: draft
 body: |-
+  *The object*
+
   Let $C_2 = \lbrace e, t \rbrace$ act on a set with three elements $1, 2, 3$, with $t$ swapping $1$ and $2$ and fixing $3$. The orbits are the set with elements $1, 2$ and the set with the single element $3$.
 
-  *Where the argument fails.* [[grp.actions.stabilisers-conjugate]] compares $G_x$ with $G_y$ only when $y = g \cdot x$. Points in different orbits have unrelated stabilisers: here $G_1$ is trivial and $G_3 = C_2$.
+  *Where the argument fails*
+
+  [[grp.actions.stabilisers-conjugate]] compares $G_x$ with $G_y$ only when $y = g \cdot x$. Points in different orbits have unrelated stabilisers: here $G_1$ is trivial and $G_3 = C_2$.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 271
@@ -13,3 +17,18 @@ source:
 refutes: grp.actions.false-all-orbits-same-size
 references:
 - grp.actions.stabilisers-conjugate
+title: A swap on three points
+gist: A group of order two acting on three points has one orbit of two points and one orbit of a single point.
+parts:
+- id: object
+  title: The object
+- id: failure
+  title: Where the argument fails
+  reason: The two stabilisers that differ belong to points in different orbits.
+requires:
+- atom: grp.actions.orbit
+  capability: apply
+  reason: The two orbits are found by applying the one non-identity element to each point.
+- atom: grp.actions.stabilisers-conjugate
+  capability: read
+  reason: It is the fact that makes the claim tempting, and it compares stabilisers only within one orbit.

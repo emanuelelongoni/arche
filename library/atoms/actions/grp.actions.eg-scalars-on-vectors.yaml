@@ -3,9 +3,13 @@ kind: example
 cluster: actions
 status: draft
 body: |-
-  **Example (a divisibility from a group that is not a $p$-group).** Let $q$ be a prime and let the multiplicative group $\mathbb{F}_q^\times$ of non-zero elements of the field $\mathbb{F}_q = \mathbb{Z}/q\mathbb{Z}$, of order $q - 1$, act on the set $\mathbb{F}_q^n$ of vectors of length $n$ by scaling, $c \cdot v = cv$. The zero vector is fixed. If $v \ne 0$, then $cv = v$ forces $c = 1$ (look at a non-zero entry of $v$ and cancel it), so the stabiliser of $v$ is trivial and its orbit has $q - 1$ elements. So $k = q - 1$ divides every index greater than $1$, and [[grp.actions.fixed-points-divisibility]] gives
+  *The action and its orbits*
+
+  Let $q$ be a prime and let the multiplicative group $\mathbb{F}_q^\times$ of non-zero elements of the field $\mathbb{F}_q = \mathbb{Z}/q\mathbb{Z}$, of order $q - 1$, act on the set $\mathbb{F}_q^n$ of vectors of length $n$ by scaling, $c \cdot v = cv$. The zero vector is fixed. If $v \ne 0$, then $cv = v$ forces $c = 1$ (look at a non-zero entry of $v$ and cancel it), so the stabiliser of $v$ is trivial and its orbit has $q - 1$ elements. So $k = q - 1$ divides every index greater than $1$, and [[grp.actions.fixed-points-divisibility]] gives
 
   $$q^n \equiv 1 \pmod{q - 1} .$$
+
+  *A case with numbers*
 
   For $q = 7$ and $n = 2$: $49 = 1 + 8 \times 6$, the $8$ being the number of lines through the origin in $\mathbb{F}_7^2$. Here $k = 6$ is not a prime power, and $\mathbb{F}_7^\times$ is not a $p$-group. The congruence itself is elementary ($q \equiv 1$ modulo $q - 1$); the example shows only that the divisibility statement asks for nothing about the group.
 source:
@@ -14,3 +18,23 @@ source:
   last: 310
 references:
 - grp.actions.fixed-points-divisibility
+title: Scalars acting on vectors over a finite field
+gist: Scaling by the non-zero elements of $\mathbb{F}_q$ yields a divisibility by $q - 1$ from a group that need not be a $p$-group.
+parts:
+- id: action
+  title: The action and its orbits
+  reason: Every non-zero vector has trivial stabiliser, so every orbit but one has $q - 1$ points.
+- id: numbers
+  title: A case with numbers
+  reason: The modulus $6$ is not a prime power.
+requires:
+- atom: grp.actions.fixed-points-divisibility
+  capability: apply
+  reason: It is applied with $k = q - 1$ to the single fixed point and the orbits of size $q - 1$.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: A trivial stabiliser gives an orbit with as many points as the group has elements.
+relations:
+- relation: illuminates
+  target: grp.actions.fixed-points-divisibility
+  reason: The scaling action satisfies its hypothesis with $k = q - 1$, and the group is not a $p$-group when $q = 7$.

@@ -1,0 +1,54 @@
+id: grp.actions.orbit-of-size-prime-to-p
+kind: statement
+cluster: actions
+status: draft
+title: An orbit of size prime to p
+gist: A set whose size a power of $p$ fails to divide has an orbit that the same power fails to divide, and the stabilisers on that orbit take up the missing factors of $p$.
+body: |-
+  *The setting*
+
+  Let a finite group $G$ act on a finite set $X$. Let $p$ be a prime, and write $|G| = p^n m$ with $n \ge 0$ and $p \nmid m$, so that $p^n$ is the largest power of $p$ dividing $|G|$.
+
+  *When $p$ does not divide the size of the set*
+
+  Suppose that $p$ does not divide $|X|$. Then:
+
+  (a) some point $x \in X$ has an orbit $G \cdot x$ whose size is not divisible by $p$;
+
+  (b) for every such point $x$, the power $p^n$ divides the order $|G_x|$ of its stabiliser.
+
+  *The graded form*
+
+  Let $k$ be an integer with $0 \le k \le n$, and suppose that $p^{k+1}$ does not divide $|X|$. Then:
+
+  (c) some point $x \in X$ has an orbit $G \cdot x$ whose size is not divisible by $p^{k+1}$;
+
+  (d) for every such point $x$, the power $p^{n-k}$ divides $|G_x|$.
+
+  For $k = 0$ these are assertions (a) and (b). In both forms the set $X$ is not empty, because every integer divides $0$.
+parts:
+- id: setting
+  title: The setting
+- id: prime-to-p
+  title: When $p$ does not divide the size of the set
+  reason: This is the case in which the stabiliser receives the whole power of $p$ in the group order.
+- id: graded
+  title: The graded form
+  reason: Each factor of $p$ allowed in the size of the set is one factor the stabiliser may lack.
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The conclusion is about the number of points in the orbit of one point.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The conclusion bounds from below the power of $p$ in the order of a stabiliser.
+relations:
+- relation: contrasts-with
+  target: grp.actions.fixed-points-divisibility
+  reason: Both reduce the sum of the orbit sizes modulo a number; there the number divides every orbit with more than one point and the fixed points are counted, here it fails to divide the whole sum and one orbit is found.
+source:
+  path: docs/vision/maps/orbit-sums.md
+  original: true
+references:
+- grp.actions.orbit
+- grp.actions.stabiliser

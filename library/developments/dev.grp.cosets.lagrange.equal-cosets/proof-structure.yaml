@@ -1,0 +1,21 @@
+# Steps, hypothesis uses and identified technique spans are held by the corresponding proof atoms.
+# Development-specific checks and observations remain here.
+proofs:
+  grp.cosets.coset.proof-equivalence-relation:
+    proves: grp.cosets.coset-partitions
+    techniques:
+    - missing: show that a family of subsets is a partition by exhibiting an equivalence relation whose classes
+        they are
+      span: whole
+    certified_by_check: dev.grp.cosets.lagrange.equal-cosets.check-03
+    note: 'The check certifies one use of a hypothesis on the proof atom: with closure under inverses removed
+      (the non-negative integers in ℤ), s1 and s3 hold and s2 fails.'
+  grp.cosets.lagrange.proof-cosets-equal-size:
+    proves: grp.cosets.lagrange
+    certified_by_check: dev.grp.cosets.lagrange.equal-cosets.check-06
+    note: The check and its certificate follow the telling by fibres of the map g ↦ gH (the development's section
+      4), not each step of the proof atom separately.
+  grp.cosets.index-multiplicative.proof-refine-the-partition:
+    proves: grp.cosets.index-multiplicative
+    note: 'The development reads s1 to s5 as grp.order.uniform-fibres, part 1, for the map ρ : G/K → G/H, ρ(gK)
+      = gH, with β_C translation by σ(C)⁻¹; Φ is the inverse of the bijection that part 1 produces. The map is stated in grp.cosets.coset-map-through-a-subgroup and used in grp.cosets.index-multiplicative.proof-uniform-fibres.'

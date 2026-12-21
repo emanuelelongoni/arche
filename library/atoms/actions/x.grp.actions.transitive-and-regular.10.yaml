@@ -3,12 +3,25 @@ kind: problem
 cluster: actions
 status: draft
 body: |-
+  *The setting*
+
   Let $H$ be a subgroup of a group $G$, and let $H$ act on the set $G$ by $h \cdot g = hg$.
 
-  (a) Show that this is an action and that it is free.
-  (b) Describe its orbits.
-  (c) When is it transitive?
-  (d) Deduce that if $G$ is finite then $|H|$ divides $|G|$.
+  *(a)*
+
+  Show that this is an action and that it is free.
+
+  *(b)*
+
+  Describe its orbits.
+
+  *(c)*
+
+  When is it transitive?
+
+  *(d)*
+
+  Deduce that if $G$ is finite then $|H|$ divides $|G|$.
 source:
   path: lessons/groups/actions/03-transitive-and-regular.md
   first: 657
@@ -18,3 +31,39 @@ task:
   marking: judged
   form: prove
 references: []
+title: Left multiplication by a subgroup
+gist: Identify the orbits of a free action and deduce a divisibility result.
+cue: hinted
+difficulty:
+- coordination
+exercises:
+- atom: grp.actions.free-action
+  capability: apply
+- atom: grp.actions.orbit
+  capability: apply
+- atom: grp.cosets.lagrange
+  capability: reconstruct
+relations:
+- relation: illuminates
+  target: grp.actions.eg-cosets-and-transporters-are-torsors
+  reason: The free action on an orbit supplies a torsor.
+parts:
+- id: setting
+  title: The setting
+- id: task-a
+  title: (a)
+  reason: Check the action laws and freeness before using orbit sizes.
+- id: task-b
+  title: (b)
+- id: task-c
+  title: (c)
+- id: task-d
+  title: (d)
+  reason: Finiteness now permits the order comparison.
+requires:
+- atom: grp.actions.free-action
+  capability: read
+  reason: Part (a) asks that no element of $H$ other than $e$ fix an element of $G$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Part (b) asks for the orbits of $H$ on $G$, and part (c) when there is only one.

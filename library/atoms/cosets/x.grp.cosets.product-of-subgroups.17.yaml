@@ -2,8 +2,7 @@ id: x.grp.cosets.product-of-subgroups.17
 kind: problem
 cluster: cosets
 status: draft
-body: 'Let $G$ be a finite group with subgroups $H$ and $K$ whose indices $m = [G:H]$ and $n = [G:K]$
-  have no common factor greater than $1$. Prove that $[G : H \cap K] = mn$ and $G = HK$.'
+body: 'Let $G$ be a finite group with subgroups $H$ and $K$ whose indices $m = [G:H]$ and $n = [G:K]$ have no common factor greater than $1$. Prove that $[G : H \cap K] = mn$ and $G = HK$.'
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 764
@@ -13,3 +12,18 @@ task:
   marking: judged
   form: prove
 references: []
+title: Coprime indices and coverage
+gist: Decide how coprimality constrains the product set.
+cue: unnamed
+difficulty:
+- idea
+exercises:
+- atom: grp.cosets.coprime-indices
+  capability: reconstruct
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is that the two indices are coprime, and the first conclusion gives the index of $H\cap K$.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The second conclusion is that the product set $HK$ is all of $G$.

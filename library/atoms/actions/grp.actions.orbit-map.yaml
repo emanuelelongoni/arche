@@ -1,0 +1,56 @@
+id: grp.actions.orbit-map
+kind: definition
+cluster: actions
+status: draft
+body: |-
+  *Evaluation*
+
+  Let a group $G$ act on a set $X$ on the left, and let $x \in X$. The *orbit map* at $x$ is
+
+  $$\omega_x \colon G \to X, \qquad \omega_x(g) = g \cdot x .$$
+
+  *Image, fibres and equivariance*
+
+  - Its image is the orbit $G \cdot x$.
+  - Its fibre over a point $y \in X$ is the set $\lbrace g \in G : g \cdot x = y \rbrace$ of elements that carry $x$ to $y$, called the *transporter* from $x$ to $y$. The transporter is empty when $y$ is not in the orbit of $x$, and the transporter from $x$ to $x$ is the stabiliser $G_x$.
+  - It is equivariant for the action of $G$ on itself by left multiplication: $\omega_x(hg) = (hg) \cdot x = h \cdot (g \cdot x) = h \cdot \omega_x(g)$, by the second law of an action.
+
+  The orbit map is a map of sets. In general $X$ has no multiplication, so the question whether $\omega_x$ is a homomorphism does not arise. Even so, its non-empty fibres are left cosets of the stabiliser $G_x$, for a different reason, given in [[grp.actions.transporter-is-coset]].
+source:
+  path: library/evidence/uniform-fibres-actions.md
+  original: true
+references:
+- grp.actions.transporter-is-coset
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The orbit map is built from a left action and its equivariance is the second law of that action.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The image of the orbit map is the orbit of the point.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The fibre over the point itself is its stabiliser.
+- atom: grp.actions.transporter-is-coset
+  capability: read
+  reason: The remark that the non-empty fibres are left cosets of the stabiliser is that lemma.
+relations:
+- relation: illuminates
+  target: grp.actions.transporter-is-coset
+  reason: The lemma describes every non-empty fibre of the orbit map at x as a left coset of the stabiliser,
+    so it is a statement about the orbit map before the map has a name.
+lean:
+  declaration: Arche.Lessons.Actions.Torsors.orbit_map
+  path: lean/Arche/Lessons/Actions/Torsors.lean
+  scope: For any left group action, the image of the orbit map is the orbit, the fibre over the base point
+    is its stabiliser, and the map is equivariant for left multiplication. The transporter to another point
+    is the subtype used in transporter_torsors.
+title: The orbit map
+gist: Evaluation at a point gives a map whose image is its orbit and whose fibres are transporters.
+parts:
+- id: map
+  title: Evaluation
+  reason: Fix the point to define a map on the group.
+- id: properties
+  title: Image, fibres and equivariance
+  reason: The action laws describe what the map remembers.

@@ -13,7 +13,7 @@ body: |-
 
   The addition formulas for sine and cosine say that $\rho(s + t) = \rho(s)\rho(t)$. The matrix $\rho(t)$ is the identity exactly when $\cos 2\pi t = 1$ and $\sin 2\pi t = 0$, that is when $t \in \mathbb{Z}$. The image of $\rho$ is $SO_2(\mathbb{R})$, the group of real $2 \times 2$ matrices $A$ with $A A^{\mathsf T} = I$ and $\det A = 1$: each $\rho(t)$ is such a matrix, and conversely, for such a matrix $A$ the equation $A A^{\mathsf T} = I$ says that $A^{\mathsf T}$ is the inverse of $A$, so $A^{\mathsf T} A = I$ as well, which says that the columns of $A$ have length $1$ and are perpendicular. So the first column of $A$ is a vector $(c, s)$ of length $1$, its second column is a vector of length $1$ perpendicular to the first, so it is $(-s, c)$ or $(s, -c)$, and the determinant is $1$ only for $(-s, c)$; writing $c = \cos 2\pi t$, $s = \sin 2\pi t$ gives $A = \rho(t)$. So $\mathbb{R}/\mathbb{Z} \cong SO_2(\mathbb{R})$ by $t + \mathbb{Z} \mapsto \rho(t)$.
 
-  *Consequently $\mathbb{T} \cong SO_2(\mathbb{R})$*, since both are isomorphic to $\mathbb{R}/\mathbb{Z}$; the composite isomorphism sends $\cos x + i \sin x$ to the rotation through $x$. The lesson on isomorphisms proves the same three isomorphisms by writing the maps down directly; here none of the maps had to be defined on a coset.
+  *Consequently $\mathbb{T} \cong SO_2(\mathbb{R})$*, since both are isomorphic to $\mathbb{R}/\mathbb{Z}$; the composite isomorphism sends $\cos x + i \sin x$ to the rotation through $x$. [[grp.homs.circle-models.proof-explicit-maps]] proves the same three isomorphisms by writing the maps down directly; here none of the maps had to be defined on a coset.
 
   *Other periods.* The homomorphism $t \mapsto e^{it}$ has kernel $2\pi\mathbb{Z}$ and the same image, so $\mathbb{R}/2\pi\mathbb{Z} \cong \mathbb{T}$ too: angles are real numbers up to multiples of $2\pi$. For any real $c \ne 0$, $t \mapsto e^{2\pi i t / c}$ gives $\mathbb{R}/c\mathbb{Z} \cong \mathbb{T}$.
 
@@ -27,3 +27,4 @@ references:
 - grp.homs.first-isomorphism
 - grp.zoo.circle
 - grp.zoo.q-and-q-mod-z
+- grp.homs.circle-models.proof-explicit-maps

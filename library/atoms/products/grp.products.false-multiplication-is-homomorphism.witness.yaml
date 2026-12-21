@@ -1,0 +1,56 @@
+id: grp.products.false-multiplication-is-homomorphism.witness
+kind: witness
+cluster: products
+status: draft
+body: |-
+  $G = S_3$, $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$, with permutations composed from right to left. In $H \times K$ the elements $((1\,2), e)$ and $(e, (1\,3))$ commute, and their product in either order is $((1\,2), (1\,3))$. A homomorphism would send it to the product of their images in either order. But
+  $$\mu\bigl((1\,2), (1\,3)\bigr) = (1\,2)(1\,3) = (1\,3\,2), \qquad \mu\bigl(e, (1\,3)\bigr)\,\mu\bigl((1\,2), e\bigr) = (1\,3)(1\,2) = (1\,2\,3) ,$$
+  and these differ. So $\mu$ is not a homomorphism.
+
+  *The failure is not one of the chosen structure only.* The image of $\mu$ is $HK = \lbrace e, (1\,2), (1\,3), (1\,3\,2) \rbrace$, with four elements, which is not a subgroup of $S_3$ ([[grp.cosets.false-product-is-subgroup.witness]]). The image of a homomorphism is a subgroup, so no group structure on the set $H \times K$ makes $\mu$ a homomorphism.
+
+  *Where the argument fails.* $\mu$ of a product is $hh'kk'$, while the product of the values is $hkh'k'$; they agree only when $kh' = h'k$, and here $(1\,3)(1\,2) \ne (1\,2)(1\,3)$.
+
+  *No smaller witness.* In an abelian group the claim holds, since $H$ and $K$ then commute elementwise ([[grp.products.multiplication-homomorphism-iff-commute]]), and $S_3$ is the smallest group that is not abelian ([[grp.zoo.smallest-nonabelian-group]]).
+source:
+  path: library/evidence/uniform-fibres.md
+  original: true
+references:
+- grp.cosets.false-product-is-subgroup.witness
+- grp.products.multiplication-homomorphism-iff-commute
+- grp.zoo.smallest-nonabelian-group
+refutes: grp.products.false-multiplication-is-homomorphism
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The witness computes in the symmetric group on three letters.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The products are composed from right to left and written in cycle notation.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Two elements with one coordinate trivial commute in the direct product.
+- atom: grp.cosets.false-product-is-subgroup.witness
+  capability: read
+  reason: For this pair HK has four elements and is not closed, since (1 3)(1 2) = (1 2 3) is not in it.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image of a homomorphism is a subgroup, which HK is not.
+- atom: grp.products.multiplication-homomorphism-iff-commute
+  capability: apply
+  reason: In an abelian group the subgroups commute elementwise, so no abelian group is a witness.
+- atom: grp.zoo.smallest-nonabelian-group
+  capability: apply
+  reason: S_3 is the smallest non-abelian group, so no smaller witness exists.
+relations:
+- relation: same-idea-as
+  target: grp.cosets.false-product-is-subgroup.witness
+  reason: The same pair of subgroups of S_3; its product set, not a subgroup, is what rules out every
+    group structure on H x K.
+lean:
+  declaration: Arche.Lessons.Products.MultiplicationHomomorphism.witnessS3
+  path: lean/Arche/Lessons/Products/MultiplicationHomomorphism.lean
+  scope: 'In Equiv.Perm (Fin 3): the two displayed products, the failure of the homomorphism equation
+    on the pairs (1, (1 3)) and ((1 2), 1), and that HK is not closed under multiplication; the companion
+    witnessNoGroupStructure shows that no group structure on the set H x K makes multiplication a homomorphism.
+    The size of HK and the minimality paragraph are not formalised.'

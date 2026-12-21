@@ -1,0 +1,8 @@
+# Steps, hypothesis uses and identified technique spans are held by the corresponding proof atoms.
+# Development-specific checks and observations remain here.
+proofs:
+  grp.cosets.product-formula.proof-count-cosets-of-k-in-hk:
+    proves: grp.cosets.product-formula
+    certified_by_check: dev.grp.cosets.product-formula.size.check-04
+    check_note: Check 04 certifies only where Lagrange's theorem is applied in step 5 (to H ∩ K in H, and that
+      neither "K in HK" nor "in G" is available).

@@ -3,7 +3,7 @@ kind: proof
 cluster: linear
 status: draft
 body: |-
-  **Proof A of the Bruhat decomposition, first half (every matrix lies in some $BP_wB$): reduce by the operations that $B$ allows.**
+  **Proof of [[grp.linear.triangular-reduction-to-permutation]] (every matrix lies in some $BP_wB$): reduce by the operations that $B$ allows.**
 
   *Idea.* Multiplying on the left by elements of $B$ adds multiples of lower rows to higher rows; multiplying on the right adds multiples of earlier columns to later columns. Row swaps are not allowed. So in each column take as pivot the lowest non-zero entry, clear everything above it and everything to its right, and go on to the next column. The pivots end up in the pattern of a permutation matrix.
 
@@ -36,6 +36,7 @@ scope_review: reconciled
 references:
 - grp.linear.monomial-group
 - grp.linear.transvection
+- grp.linear.triangular-reduction-to-permutation
 annotations:
   uses_note:
   - '[[grp.linear.transvection]] (the effect of $E_{ab}(c)$ on rows and columns), [[grp.linear.monomial-group]]

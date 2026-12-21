@@ -1,0 +1,21 @@
+id: dev.grp.actions.orbit-map.fibres-are-cosets.check-01
+development: dev.grp.actions.orbit-map.fibres-are-cosets
+about:
+  atom: grp.actions.natural-action-s3
+capability: apply
+form: match
+question: |-
+  Let $S_3$ act on $\lbrace 1, 2, 3 \rbrace$ by $\sigma \cdot i = \sigma(i)$. Sort the six elements of $S_3$ into piles according to where they send the point $1$: for each permutation choose $\sigma(1)$. A cycle $(a\,b\,c)$ sends $a$ to $b$, $b$ to $c$ and $c$ to $a$.
+match:
+  left: ["$(1\\,2\\,3)$", "$(2\\,3)$", "$(1\\,3)$", "$e$", "$(1\\,3\\,2)$", "$(1\\,2)$"]
+  right: ["1", "2", "3"]
+  answer: [1, 0, 2, 0, 2, 1]
+explanation: |-
+  The pile over $1$ is $\lbrace e, (2\,3) \rbrace$, the pile over $2$ is $\lbrace (1\,2), (1\,2\,3) \rbrace$, and the pile over $3$ is $\lbrace (1\,3), (1\,3\,2) \rbrace$. Every element is in exactly one pile, every point of $\lbrace 1, 2, 3 \rbrace$ has a pile, and each pile has two elements.
+lean:
+  path: lean/Arche/Developments/OrbitMapFibres/Check01.lean
+  declaration: Arche.Developments.OrbitMapFibres.Check01.certificate
+  scope: "Decided in Equiv.Perm (Fin 3) acting on Fin 3: the six named permutations are distinct and are all of S₃, each sends the point 1 where the key says, and the three piles are the sets the explanation lists, each of two elements."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

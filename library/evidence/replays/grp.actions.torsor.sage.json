@@ -1,0 +1,30 @@
+{
+  "path": "library/evidence/replays/grp.actions.torsor.sage.py",
+  "sha256": "e191259f92149d49059b0d8d453f8e02944f6370a6d3a9d6154a86eab22d926d",
+  "exit": 0,
+  "output_lines": 8,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=\"$PWD/build/dot_sage\" timeout 300 sage -python library/evidence/replays/grp.actions.torsor.sage.py",
+  "version": "SageMath 10.10",
+  "failures": 0,
+  "atoms": [
+    "grp.actions.torsor",
+    "grp.actions.orbit-map",
+    "grp.actions.eg-expressions-of-a-product-form-a-torsor",
+    "grp.cosets.product-fibre-inverse",
+    "grp.actions.torsor-choice-of-origin",
+    "grp.actions.torsor-choice-of-origin.proof-compare-orbit-maps",
+    "grp.actions.eg-cosets-and-transporters-are-torsors"
+  ],
+  "scope": "All ordered pairs of actual subgroups of S_3, D_4 (order 8), Q_8 and A_4, and every nonempty product fibre, with the left action laws, simple transitivity and the formulas relating the orbit map to the product-fibre parametrisation. The printed (1 3) example in S_4 is checked using right-to-left permutation composition. For the left regular S_3 action and a relabelled copy, checks the orbit-map translation and the equivariant-permutation isomorphism and conjugation formulas at every base point and for every pair of group elements. Both transporter actions are checked for every ordered pair of points of the natural S_4 action. The general statements are not tested.",
+  "output": [
+    "S_3: 36 subgroup pairs, 154 product fibres checked",
+    "D_4: 100 subgroup pairs, 531 product fibres checked",
+    "Q_8: 36 subgroup pairs, 203 product fibres checked",
+    "A_4: 100 subgroup pairs, 691 product fibres checked",
+    "S_4: both printed expressions of (1 3) and their exchange checked",
+    "S_3 regular set: choice of origin checked at all 6 points",
+    "S_3 relabelled set: choice of origin checked at all 6 points",
+    "S_4: both transporter actions checked for all 16 ordered point pairs"
+  ]
+}

@@ -14,25 +14,23 @@ body: |-
 
   5. Parts 1 to 4 remain true when $N$ is only assumed to be a subgroup of $G$ normalised by $H$, that is $hNh^{-1} = N$ for every $h \in H$ (equivalently, $H \le N_G(N)$).
 
-  Part 2 is what makes $HN/N$ a group, and part 3 what makes $H/(H \cap N)$ a group. Of the normality of $N$ in $G$, Proof B below uses only that conjugation by each element of $H$ maps $N$ onto itself, which is why part 5 holds. Proof A forms $G/N$, so it needs $N \trianglelefteq G$; it reaches part 5 by working inside the normaliser $N_G(N)$, in which $N$ is normal. Without the hypothesis that $H$ normalises $N$, the set $HN$ need not be a subgroup ([[grp.homs.false-product-of-subgroups-is-subgroup]]).
+  Part 2 is what makes $HN/N$ a group, and part 3 what makes $H/(H \cap N)$ a group. Of the normality of $N$ in $G$, [[grp.homs.second-isomorphism.proof-check-by-hand]] uses only that conjugation by each element of $H$ maps $N$ onto itself, which is why part 5 holds. [[grp.homs.second-isomorphism.proof-restrict-the-projection]] forms $G/N$, so it needs $N \trianglelefteq G$; it reaches part 5 by working inside the normaliser $N_G(N)$, in which $N$ is normal. Without the hypothesis that $H$ normalises $N$, the set $HN$ need not be a subgroup ([[grp.homs.false-product-of-subgroups-is-subgroup]]).
 source:
   path: lessons/groups/homomorphisms/06-second-isomorphism.md
   first: 147
   last: 160
 references:
 - grp.homs.false-product-of-subgroups-is-subgroup
+- grp.homs.second-isomorphism.proof-check-by-hand
+- grp.homs.second-isomorphism.proof-restrict-the-projection
 relations:
 - relation: uses
   target: grp.homs.first-isomorphism
   reason: The second isomorphism theorem is the first applied to the projection G -> G/N restricted to
     H, whose kernel is the intersection of H and N and whose image is HN/N.
-- relation: uses
-  target: grp.homs.first-isomorphism
-  reason: Proof A applies the first isomorphism theorem to h -> hN on H, whose kernel is H cap N and whose
-    image is HN/N.
 - relation: illuminates
   target: grp.order.diamond-isomorphism
-  reason: Proof B of statement 2 composes the isomorphism H/(H ∩ N) ≅ HN/N with the correspondence theorem
+  reason: The proof grp.order.diamond-isomorphism.proof-second-isomorphism-and-correspondence, of statement 2 of that theorem, composes the isomorphism H/(H ∩ N) ≅ HN/N with the correspondence theorem
     on each side, and gets the bijection K ↦ KN between [H ∩ N, H] and [N, HN].
 requires:
 - atom: grp.cosets.quotient-group

@@ -2,8 +2,18 @@ id: grp.actions.regular-is-the-group-itself.proof-use-the-orbit-map
 kind: proof
 cluster: actions
 status: draft
-body: Transitivity gives surjectivity of the orbit map. Equality gx=hx implies that h⁻¹g fixes x, whence
-  h⁻¹g is the identity by freeness. Finally (ag)x = a(gx), which proves equivariance.
+body: |-
+  *The idea*
+
+  Let $G$ act regularly on $X$ on the left, that is, transitively and freely, and choose $x\in X$. Use the orbit map at the chosen point. The two halves of regularity give the two halves of bijectivity.
+
+  *The argument*
+
+  *Step 1.* The orbit map $g\mapsto g\cdot x$ is onto $X$. The action is transitive, so for every $y\in X$ there is a $g\in G$ with $g\cdot x=y$.
+
+  *Step 2.* The map is injective. If $g\cdot x=h\cdot x$ then $h^{-1}g$ fixes $x$. Freeness forces $h^{-1}g=e$, so $g=h$.
+
+  *Step 3.* This bijection is equivariant for left multiplication on $G$. Write $\omega_x(g)=g\cdot x$. For $a,g\in G$, $\omega_x(ag)=(ag)\cdot x=a\cdot(g\cdot x)=a\cdot\omega_x(g)$ by the second law of an action. $\blacksquare$
 source:
   path: migration/source/blueprint/grp.actions.yaml
 references: []
@@ -16,3 +26,44 @@ requires:
   capability: apply
 proves: grp.actions.regular-is-the-group-itself
 scope_review: reconciled
+title: A regular action from one point
+gist: A regular action is equivariantly isomorphic to left multiplication on the group.
+steps:
+- id: s1
+  output: $g\mapsto g\cdot x$ is onto $X$.
+- id: s2
+  output: The map is injective.
+- id: s3
+  output: This bijection is equivariant.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The action is transitive
+  used_in:
+  - s1
+- hypothesis: The action is free
+  used_in:
+  - s2
+- hypothesis: The group acts on the left and $x\in X$
+  used_in:
+  - s1
+  - s2
+  - s3
+techniques:
+- atom: tech.undo-one-solution
+  citation: Undo one mover to leave an element fixing the chosen point.
+  span:
+  - s2
+parts:
+- id: idea
+  title: The idea
+  reason: A chosen point gives a candidate coordinate map.
+- id: argument
+  title: The argument
+  reason: Transitivity supplies every coordinate and freeness ensures uniqueness.
+lean:
+  path: lean/Arche/Lessons/Actions/Torsors.lean
+  declaration: Arche.Lessons.Actions.Torsors.origin
+  scope: Transitivity supplies surjectivity and cancel_at uses freeness for injectivity. The action law gives
+    equivariance.

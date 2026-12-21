@@ -2,15 +2,31 @@ id: grp.actions.double-cosets
 kind: statement
 cluster: actions
 status: draft
-body: For subgroups H,K of G the action of H × K on G by (h,k)·x=hxk⁻¹ has the double cosets HxK as orbits.
-  They partition G and correspond bijectively to the orbits of H acting by left translation on G/K.
+body: |-
+  *The action*
+
+  Let $H,K$ be subgroups of a group $G$. Then $H\times K$ acts on $G$ on the left by $(h,k)\cdot g=hgk^{-1}$. Its orbits are the double cosets $HgK$, which partition $G$.
 source:
   path: migration/source/blueprint/grp.actions.yaml
 references: []
 requires:
 - atom: grp.cosets.double-coset
-  reason: The orbit sets are identified with these two-sided translates.
   capability: read
-- atom: grp.actions.coset-action
-  reason: The second action is on left cosets of K.
+  reason: These are the subsets to identify as orbits.
+- atom: grp.actions.action
   capability: read
+  reason: The inverse in the second coordinate gives a left action.
+relations:
+- relation: same-idea-as
+  target: grp.actions.orbits-on-cosets-are-double-cosets
+  reason: Projecting the two-sided orbits gives the correspondence in part 1.
+annotations:
+  successors:
+  - The two-sided action retains its ID. The orbit correspondence appears in [[grp.actions.orbits-on-cosets-are-double-cosets]]
+    and the projection argument in [[grp.actions.projected-double-cosets]].
+title: Double cosets as two-sided orbits
+gist: Multiplying from opposite sides gives a left action whose orbits partition the group.
+parts:
+- id: statement
+  title: The action
+  reason: The two-sided action puts the double cosets into an orbit partition.

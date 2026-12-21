@@ -3,34 +3,44 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof A of Lagrange's theorem: the cosets are equal blocks.**
+  *The idea*
 
-  *Idea.* The left cosets of $H$ cut $G$ into disjoint blocks, and every block has $|H|$ elements; so $|G|$ is the number of blocks times $|H|$.
+  Let $H$ be a subgroup of a finite group $G$. The left cosets of $H$ cut $G$ into disjoint blocks, and every block has $|H|$ elements; so $|G|$ is the number of blocks times $|H|$.
 
-  Each left coset of $H$ is a subset of $G$, so there are finitely many; let $g_1 H, \dots, g_m H$ be the distinct ones. The left cosets of $H$ partition $G$ ([[grp.cosets.coset]]): every element of $G$ lies in one of them, and two distinct ones do not meet. So $G$ is the disjoint union of $g_1 H, \dots, g_m H$, and
+  *The argument*
+
+  *Step 1.* There are finitely many distinct left cosets. Each left coset of $H$ is a subset of the finite set $G$, so there are finitely many; let $g_1 H, \dots, g_m H$ be the distinct ones.
+
+  *Step 2.* Their disjoint union is $G$. The left cosets of $H$ partition $G$ ([[grp.cosets.coset-partitions]]): every element of $G$ lies in one of them, and two distinct ones do not meet.
+
+  *Step 3.* The order of $G$ is the sum of the sizes of the cosets. Each element of $G$ is counted in exactly one coset, so
 
   $$|G| = |g_1 H| + |g_2 H| + \dots + |g_m H| .$$
 
-  Each $g_i H$ has exactly $|H|$ elements, because $h \mapsto g_i h$ is a bijection from $H$ onto $g_i H$ ([[grp.cosets.cosets-same-size]]). So the sum has $m$ terms, each equal to $|H|$, and $|G| = m |H|$. This is statement 1. Statement 2 follows: $|G|$ is a multiple of $|H|$, and $m = |G| / |H|$ because $|H| \ge 1$.
+  *Step 4.* Each summand equals $|H|$. Each $g_i H$ has exactly $|H|$ elements, because $h \mapsto g_i h$ is a bijection from $H$ onto $g_i H$ ([[grp.cosets.cosets-same-size]]).
 
-  For statement 3, run the same argument with right cosets: they also partition $G$, and each has $|H|$ elements by [[grp.cosets.cosets-same-size]], so their number is $|G| / |H|$ too. $\blacksquare$
+  *Step 5.* $|G| = m |H|$. The sum has $m$ terms, each equal to $|H|$. This is statement 1.
+
+  *Step 6.* $|H|$ divides $|G|$ and $m = |G| / |H|$. By Step 5, $|G|$ is a multiple of $|H|$. We may divide by $|H|$ because $|H| \ge 1$: a subgroup contains $e$. This is statement 2.
+
+  *Step 7.* The number of right cosets is $|G| / |H|$. Run the same argument with right cosets: they also partition $G$ ([[grp.cosets.coset-partitions]]), and each has $|H|$ elements by [[grp.cosets.cosets-same-size]], because $h \mapsto hg$ is a bijection from $H$ onto $Hg$. So their number times $|H|$ is $|G|$ too. This is statement 3. $\blacksquare$
 source:
   path: lessons/groups/cosets/02-lagrange.md
   first: 156
   last: 171
 cited_uses:
-- atom: grp.cosets.coset
-  citation: '[[grp.cosets.coset]], [[grp.cosets.cosets-same-size]].'
+- atom: grp.cosets.coset-partitions
+  citation: '[[grp.cosets.coset-partitions]], [[grp.cosets.cosets-same-size]].'
 - atom: grp.cosets.cosets-same-size
-  citation: '[[grp.cosets.coset]], [[grp.cosets.cosets-same-size]].'
+  citation: '[[grp.cosets.coset-partitions]], [[grp.cosets.cosets-same-size]].'
 proves: grp.cosets.lagrange
 scope_review: reconciled
 references:
-- grp.cosets.coset
+- grp.cosets.coset-partitions
 - grp.cosets.cosets-same-size
 annotations:
   uses_note:
-  - '[[grp.cosets.coset]], [[grp.cosets.cosets-same-size]].'
+  - '[[grp.cosets.coset-partitions]], [[grp.cosets.cosets-same-size]].'
   packaging:
   - 'Direct: a count of $G$ by a partition into equal pieces.'
 requires:
@@ -43,3 +53,81 @@ requires:
 - atom: grp.cosets.right-cosets-partition
   capability: apply
   reason: Repeats the equal-block count with right cosets.
+- atom: grp.cosets.coset-partitions
+  capability: apply
+  reason: Every element occurs in exactly one left coset and one right coset.
+title: Counting equal cosets
+gist: The disjoint cosets of equal size give the order formula and divisibility in Lagrange’s theorem.
+steps:
+- id: s1
+  output: There are finitely many distinct left cosets, say $m$.
+- id: s2
+  output: Their disjoint union is $G$.
+- id: s3
+  output: $|G|=\sum_{C\in G/H}|C|$.
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Each summand equals $|H|$.
+- id: s5
+  output: $|G|=m|H|$.
+  after:
+  - s1
+  - s3
+  - s4
+- id: s6
+  output: $|H|$ divides $|G|$ and $m=|G|/|H|$.
+  after:
+  - s5
+- id: s7
+  output: The number of right cosets is $|G|/|H|$.
+  after:
+  - s6
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s1
+  - s3
+  - s4
+  - s6
+  - s7
+  note: s1 and s3 need a finite set to count; s4 reads the bijection H → g_iH as an equation between whole
+    numbers, which needs H finite; s6 divides; s7 runs s1 to s6 again for right cosets.
+- hypothesis: H is a subgroup
+  used_in:
+  - s2
+  - s6
+  - s7
+  note: s2 through grp.cosets.coset-partitions; s6 uses |H| ≥ 1, that is, e ∈ H; s7 repeats s2 for right cosets.
+- hypothesis: G is a group
+  used_in:
+  - s2
+  - s4
+  - s7
+  note: s4 through grp.cosets.cosets-same-size, which asks nothing of H; s2 through grp.cosets.coset-partitions;
+    s7 through both.
+techniques:
+- atom: tech.count-by-fibres
+  citation: The projection has the cosets themselves as fibres.
+  span: whole
+- atom: tech.partition-and-compare-sizes
+  citation: Sum the cardinalities of the disjoint blocks.
+  span:
+  - s2
+  - s5
+- atom: tech.translate-by-an-element
+  citation: A representative translates the subgroup bijectively onto its coset.
+  span:
+  - s4
+parts:
+- id: idea
+  title: The idea
+  reason: The partition breaks the order into manageable summands.
+- id: argument
+  title: The argument
+  reason: Translation determines each summand before division recovers the index.
+lean:
+  path: lean/Arche/Lessons/Cosets/Lagrange.lean
+  declaration: Arche.Lessons.Cosets.Lagrange.lagrangeByEqualBlocks
+  scope: Counts both partitions by translations and derives divisibility and both quotient formulae.

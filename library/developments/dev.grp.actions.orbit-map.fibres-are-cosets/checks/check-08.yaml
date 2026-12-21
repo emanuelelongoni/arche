@@ -1,0 +1,30 @@
+id: dev.grp.actions.orbit-map.fibres-are-cosets.check-08
+development: dev.grp.actions.orbit-map.fibres-are-cosets
+about:
+  atom: grp.actions.false-monoid-orbit-stabiliser.witness
+capability: apply
+form: table
+question: |-
+  For the monoid $M = \lbrace \mathrm{id}, c_q, c_r \rbrace$ acting on $X = \lbrace p, q, r \rbrace$, take the point $q$ and sort the three elements of $M$ by where they send it. Then count the elements of the stabiliser $M_q$, the set of elements of $M$ that send $q$ to $q$, and of its translate $c_r M_q = \lbrace c_r \circ k : k \in M_q \rbrace$.
+table:
+  columns: ["How many"]
+  rows:
+  - label: "elements of $M$ sending $q$ to $p$"
+    answers: [0]
+  - label: "elements of $M$ sending $q$ to $q$"
+    answers: [2]
+  - label: "elements of $M$ sending $q$ to $r$"
+    answers: [1]
+  - label: "elements of the translate $c_r M_q$"
+    answers: [1]
+explanation: |-
+  $\mathrm{id}$ and $c_q$ send $q$ to $q$, and $c_r$ sends $q$ to $r$; nothing sends $q$ to $p$. So the orbit of $q$ is $\lbrace q, r \rbrace$, the stabiliser is $M_q = \lbrace \mathrm{id}, c_q \rbrace$, and the two non-empty fibres of the orbit map have sizes $2$ and $1$. The count would require $3 = 2 \times 2$.
+
+  The translate $c_r M_q$ consists of $c_r \circ \mathrm{id} = c_r$ and $c_r \circ c_q = c_r$: one element. Translation by $c_r$ is not injective, because $c_r$ cannot be cancelled.
+lean:
+  path: lean/Arche/Developments/OrbitMapFibres/Check08.lean
+  declaration: Arche.Developments.OrbitMapFibres.Check08.certificate
+  scope: "Decided in Function.End (Fin 3), with p, q, r as 0, 1, 2: {id, c_q, c_r} is a submonoid with three elements; 0, 2 and 1 of them send q to p, q and r; the stabiliser of q is {id, c_q}; its translate by c_r has one element; the orbit of q has two points and 2 · 2 ≠ 3."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

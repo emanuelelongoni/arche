@@ -2,8 +2,10 @@ id: grp.actions.natural-action-s3
 kind: object
 cluster: actions
 status: draft
-body: The symmetric group S₃ acts on {1, 2, 3} by evaluation, σ·i = σ(i). Composition is read right to
-  left.
+body: |-
+  *The action*
+
+  The group $S_3$ acts on $\{1,2,3\}$ by $\sigma\cdot i=\sigma(i)$. Read composition from right to left, so $(\sigma\tau)\cdot i=\sigma(\tau(i))$.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 289
@@ -16,3 +18,13 @@ relations:
 - relation: non-example-of
   target: grp.actions.free-action
   reason: The nonidentity transposition (2 3) fixes the letter 1.
+title: The natural action of $S_3$
+gist: A permutation acts by sending each letter to its image.
+parts:
+- id: statement
+  title: The action
+  reason: The three letters give the points on which the permutations act.
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Each permutation acts by evaluation on a letter.

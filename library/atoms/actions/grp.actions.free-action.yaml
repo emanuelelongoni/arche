@@ -2,13 +2,23 @@ id: grp.actions.free-action
 kind: definition
 cluster: actions
 status: draft
-body: '**Definition (free action).** The action is *free* if every stabiliser is trivial: for all $x \in
-  X$ and $g \in G$, $g \cdot x = x$ implies $g = e$. (A free action is also called *semiregular*.) Part
-  1 of [[grp.actions.regular-criteria]] gives the equivalent form: distinct elements of $G$ send each
-  point to distinct points.'
+body: |-
+  *The defining condition*
+
+  Let a group $G$ act on a set $X$ on the left. The action is *free* if every stabiliser is trivial: for all $x \in X$ and $g \in G$, $g \cdot x = x$ implies $g = e$. (A free action is also called *semiregular*.) Part 1 of [[grp.actions.regular-criteria]] gives the equivalent form: distinct elements of $G$ send each point to distinct points.
 source:
   path: lessons/groups/actions/03-transitive-and-regular.md
   first: 128
   last: 130
 references:
 - grp.actions.regular-criteria
+title: Free actions
+gist: Only the identity can fix a point in a free action.
+parts:
+- id: statement
+  title: The defining condition
+  reason: A stabiliser tests exactly which elements can fix a point.
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Freeness restricts which group elements can fix a point.

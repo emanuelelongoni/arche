@@ -3,13 +3,13 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof A of the automorphism theorem: count generating pairs, then rotate a cube.**
+  **Proof of [[grp.zoo.q8-automorphisms]]: count generating pairs, then rotate a cube.**
 
   *Idea.* An automorphism is fixed by the images of $A$ and $B$; those images must be a pair of elements of order $4$ that are not $\pm$ each other, and every such pair satisfies the defining relations. That gives $24$. To recognise the group, attach to $\pm A, \pm B, \pm C$ the six unit vectors $\pm e_1, \pm e_2, \pm e_3$ of space: multiplication of two non-parallel ones becomes the cross product, and the automorphisms become the rotations of a cube.
 
   *Item 1, at most $24$.* An automorphism $\varphi$ is determined by $\varphi(A)$ and $\varphi(B)$, since $A$ and $B$ generate ([[grp.zoo.q8-generators]]) and a homomorphism is determined on generators. $\varphi$ preserves orders, so $\varphi(A)$ is one of the $6$ elements of order $4$. $\varphi(B)$ has order $4$ and is not in $\langle \varphi(A) \rangle = \lbrace \pm I, \pm \varphi(A) \rbrace$, because $B \notin \langle A \rangle$ and $\varphi$ is injective; that leaves $4$ choices. So there are at most $6 \times 4 = 24$ automorphisms.
 
-  *Item 1, each of the $24$ pairs occurs.* Let $x, y$ have order $4$ with $y \ne \pm x$. Then $x^4 = I$; $x^2 = -I = y^2$; and $x, y$ anticommute (Proof B of [[grp.zoo.q8-hamiltonian]]), so $y x y^{-1} = -x = x^{-1}$. These are the relations of the presentation in [[grp.zoo.q8-generators]], so there is a homomorphism $Q_8 \to Q_8$ sending $A \mapsto x$ and $B \mapsto y$ ([[grp.free.presentation]]). Its image contains $x$ and $y$, so it is $Q_8$ by item 1 of [[grp.zoo.q8-generators]]. A surjective map from a set of $8$ elements to itself is a bijection, so this homomorphism is an automorphism. Hence $|\operatorname{Aut}(Q_8)| = 24$.
+  *Item 1, each of the $24$ pairs occurs.* Let $x, y$ have order $4$ with $y \ne \pm x$. Then $x^4 = I$; $x^2 = -I = y^2$; and $x, y$ anticommute ([[grp.zoo.q8-hamiltonian.proof-conjugates-are-the-element-or-its-inverse]]), so $y x y^{-1} = -x = x^{-1}$. These are the relations of the presentation in [[grp.zoo.q8-generators]], so there is a homomorphism $Q_8 \to Q_8$ sending $A \mapsto x$ and $B \mapsto y$ ([[grp.free.presentation]]). Its image contains $x$ and $y$, so it is $Q_8$ by item 1 of [[grp.zoo.q8-generators]]. A surjective map from a set of $8$ elements to itself is a bijection, so this homomorphism is an automorphism. Hence $|\operatorname{Aut}(Q_8)| = 24$.
 
   *Item 2.* Conjugation by $g$, the map $x \mapsto g x g^{-1}$, is the identity exactly when $g \in Z(Q_8) = \lbrace \pm I \rbrace$, and $g, -g$ give the same map. So there are $4$ inner automorphisms, given by $g = I, A, B, C$, and $\operatorname{Inn}(Q_8) \cong Q_8 / Z(Q_8)$, a Klein four-group by [[grp.zoo.q8-classes-and-centre]] ([[grp.homs.inner-automorphisms]]). Conjugation by $A$ fixes $A$ and sends $B \mapsto -B$, $C \mapsto -C$, since $A$ anticommutes with $B$ and $C$; likewise for $B$ and $C$.
 
@@ -52,9 +52,11 @@ scope_review: reconciled
 references:
 - grp.free.presentation
 - grp.homs.inner-automorphisms
+- grp.zoo.q8-automorphisms
 - grp.zoo.q8-classes-and-centre
 - grp.zoo.q8-generators
 - grp.zoo.q8-hamiltonian
+- grp.zoo.q8-hamiltonian.proof-conjugates-are-the-element-or-its-inverse
 - grp.zoo.q8-subgroup-lattice
 annotations:
   uses_note:

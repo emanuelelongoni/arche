@@ -3,9 +3,9 @@ kind: proof
 cluster: products
 status: draft
 body: |-
-  **Proof B of parts 1 and 2: through an idempotent endomorphism.**
+  **Proof of [[grp.products.complement-exists-iff-section-exists]]: through an idempotent endomorphism.**
 
-  *Idea.* Composing a homomorphic section with $\pi$ gives an endomorphism $r = s \circ \pi$ of $G$ with $r \circ r = r$, kernel $N$ and image $s(G/N)$; the retraction criterion of the previous lesson turns such an endomorphism into a semidirect decomposition, and back.
+  *Idea.* Composing a homomorphic section with $\pi$ gives an endomorphism $r = s \circ \pi$ of $G$ with $r \circ r = r$, kernel $N$ and image $s(G/N)$; the retraction criterion [[grp.products.semidirect-by-retraction]] turns such an endomorphism into a semidirect decomposition, and back.
 
   *From a section.* Let $s$ be a homomorphic section and $r = s \circ \pi : G \to G$, a homomorphism. Then $r \circ r = s \circ (\pi \circ s) \circ \pi = s \circ \pi = r$. The kernel of $r$ contains $N = \ker \pi$; and if $r(g) = e$ then $\pi(g) = \pi(s(\pi(g))) = \pi(r(g)) = \pi(e) = N$, so $g \in N$. Thus $\ker r = N$. Since $\pi$ is surjective, $r(G) = s(G/N)$. By [[grp.products.semidirect-by-retraction]], $G = N \rtimes s(G/N)$, that is, $s(G/N)$ is a complement of $N$.
 
@@ -23,6 +23,7 @@ proves: grp.products.complement-exists-iff-section-exists
 scope_review: reconciled
 references:
 - grp.homs.quotient-universal-property
+- grp.products.complement-exists-iff-section-exists
 - grp.products.semidirect-by-retraction
 annotations:
   uses_note:

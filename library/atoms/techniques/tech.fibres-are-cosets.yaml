@@ -2,24 +2,34 @@ id: tech.fibres-are-cosets
 kind: technique
 cluster: techniques
 status: draft
-body: For a homomorphism, or for the map g -> g.x of an action, show that each non-empty fibre is a coset
-  of the kernel or of the stabiliser, so that all fibres have the same size.
+body: |-
+  *When to use it*
+
+  A map out of a group that is not injective, and a need to know which elements, or how many, go to each value.
+
+  *The method*
+
+  Choose $h$ mapping to the desired value. For a homomorphism $f$, the equation $f(g)=f(h)$ means $h^{-1}g\in\ker f$, hence the fibre is $h\ker f$. For a left action and point $x$, the equation $g\cdot x=h\cdot x$ means $h^{-1}g\in G_x$. By [[grp.actions.transporter-is-coset]] the fibre is $hG_x$.
+
+  *An application*
+
+  In [[grp.actions.orbit-stabiliser.proof-count-fibres]] each fibre is a translate of the same stabiliser. This explains why their sizes agree before [[tech.partition-and-compare-sizes]] is applied. The order of multiplication matters, as [[tech.fibres-are-cosets.false-a-right-coset-of-the-stabiliser.witness]] illustrates.
 source:
   path: lessons/techniques/registry.yaml
 details:
   id: tech.fibres-are-cosets
   name: The fibres are cosets
-  move: For a homomorphism, or for the map g -> g.x of an action, show that each non-empty fibre is a
-    coset of the kernel or of the stabiliser, so that all fibres have the same size.
-  cue: A map out of a group that is not injective, and a need to know which elements, or how many, go
-    to each value.
+  move: For a homomorphism, or for the map g -> g.x of an action, show that each non-empty fibre is a coset
+    of the kernel or of the stabiliser, so that all fibres have the same size.
+  cue: A map out of a group that is not injective, and a need to know which elements, or how many, go to each
+    value.
   instances:
-  - grp.actions.orbit-stabiliser
-  - grp.homs.first-isomorphism
-  - grp.cosets.product-formula
   - grp.actions.transitive-is-coset-action
-  - grp.linear.projective-groups
+  - grp.cosets.product-formula
+  - grp.homs.first-isomorphism
   - grp.homs.homomorphism
+  - grp.linear.projective-groups
+  - grp.actions.orbit-stabiliser.proof-count-fibres
   near:
   - tech.partition-and-compare-sizes
   - tech.identify-a-quotient-by-a-surjection
@@ -31,7 +41,11 @@ requires:
 - atom: grp.order.kernel-of-a-map
   capability: read
   reason: Explains what the fibres classify before specialising to a homomorphism or an orbit map.
-references: []
+references:
+- grp.actions.orbit-stabiliser.proof-count-fibres
+- grp.actions.transporter-is-coset
+- tech.fibres-are-cosets.false-a-right-coset-of-the-stabiliser.witness
+- tech.partition-and-compare-sizes
 relations:
 - relation: catalogue-instance
   target: grp.actions.transitive-is-coset-action
@@ -57,3 +71,25 @@ relations:
 - relation: confusable-with
   target: tech.partition-and-compare-sizes
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: catalogue-instance
+  target: grp.actions.orbit-stabiliser.proof-count-fibres
+  reason: The orbit map has stabiliser cosets as fibres.
+- relation: uses
+  target: grp.actions.transporter-is-coset
+  reason: This identifies the fibre of the orbit map.
+- relation: contrasts-with
+  target: tech.fibres-are-cosets.false-a-right-coset-of-the-stabiliser.witness
+  reason: In the witness the fibre is the left coset $hG_x$ and is not the right coset $G_xh$.
+title: The fibres are cosets
+gist: Translating by a known preimage identifies a nonempty fibre with a subgroup.
+grain: tactic
+parts:
+- id: cue
+  title: When to use it
+  reason: A single equation may have many solutions in the group.
+- id: method
+  title: The method
+  reason: Undoing a known solution produces either a kernel element or a stabiliser element.
+- id: use
+  title: An application
+  reason: Translation explains uniformity and the witness distinguishes the two sides.

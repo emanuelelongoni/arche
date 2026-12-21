@@ -1,0 +1,30 @@
+id: dev.grp.cosets.double-cosets.count.check-02
+development: dev.grp.cosets.double-cosets.count
+about:
+  atom: grp.cosets.double-coset-fibres.proof-solve-for-the-overlap
+  step: s3
+capability: reconstruct
+form: choice
+question: |-
+  Let $h, h' \in H$ and $k, k' \in K$ with $hgk = h'gk'$, and put $x = h^{-1}h'$, so that $h' = hx$ and $x = g\,(kk'^{-1})\,g^{-1}$. Which formula for $k'$ holds in every group, for all such elements?
+choice:
+  multiple: false
+  options:
+  - "$k' = g^{-1}x^{-1}g\\,k$"
+  - "$k' = x^{-1}k$"
+  - "$k' = g\\,x^{-1}g^{-1}\\,k$"
+  - "$k' = k\\,g^{-1}x^{-1}g$"
+  answer: [0]
+explanation: |-
+  From $x = g\,(kk'^{-1})\,g^{-1}$ we get $g^{-1}xg = kk'^{-1}$, so $k'^{-1} = k^{-1}g^{-1}xg$ and
+  $$k' = g^{-1}x^{-1}g\,k .$$
+  As a test, $h'gk' = hx \cdot g \cdot g^{-1}x^{-1}g\,k = hgk$. The element passed across the gap is still $x$, but it has to cross $g$ on the way, and it arrives in $K$ as $g^{-1}xg$.
+
+  The other three fail already in $S_3$. "$x^{-1}k$" is the answer for $g = e$; in general $x^{-1}$ need not lie in $K$, and $hx \cdot g \cdot x^{-1}k = hgk$ only when $x$ commutes with $g$. "$g\,x^{-1}g^{-1}\,k$" conjugates in the wrong direction. "$k\,g^{-1}x^{-1}g$" lies in $K$ but puts the correction on the wrong side of $k$, and gives the right product only when $g^{-1}xg$ commutes with $k$.
+lean:
+  path: lean/Arche/Developments/DoubleCosetsCount/Check02.lean
+  declaration: Arche.Developments.DoubleCosetsCount.Check02.certificate
+  scope: "Any group: for x in H ⊓ gKg⁻¹ (stated as g⁻¹xg in K), the pair (hx, g⁻¹x⁻¹gk) lies in H x K and has hx·g·(g⁻¹x⁻¹gk) = hgk; and conversely hgk = h'gk' with x = h⁻¹h' forces k' = g⁻¹x⁻¹gk. Each of the three other options is refuted by an instance in Equiv.Perm (Fin 3) with x in the overlap where (hx)·g·k' differs from hgk."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

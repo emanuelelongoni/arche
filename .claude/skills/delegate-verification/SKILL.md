@@ -14,6 +14,8 @@ Fable writes atoms. Sol produces their evidence. When the plugin is available, d
 ## Prepare the worktree
 
 - Lean must compile without the network. A fresh worktree has no `lean/.lake/`. Link the package cache of a checkout that has built the pinned Mathlib: `mkdir -p lean/.lake && ln -s <that checkout>/lean/.lake/packages lean/.lake/packages`. First check that both `lean/lake-manifest.json` files name the same Mathlib revision. `lean/.lake/` is git-ignored.
+- Codex copies the repository's skills into an untracked `.agents/` directory in the worktree it runs in. Remove it after the run; never commit it.
+- The shell is zsh on macOS. Quote a `rev:path` argument (`git show "$B:library/x"`): unquoted, `$B:l` is a history modifier and the path loses its first letter. `sed -i` needs an empty suffix (`sed -i '' …`), and fails silently into building the unedited file if a subagent forgets. Say both in any brief to a subagent that edits or builds.
 - Sage must not write to the home directory, which Sol's sandbox forbids. The brief tells Sol to set `DOT_SAGE` to `build/dot_sage` inside the worktree. `build/` is git-ignored.
 
 ## Brief Sol

@@ -3,9 +3,17 @@ kind: witness
 cluster: cosets
 status: draft
 body: |-
-  $D_4$ with $H = \lbrace e, s \rbrace$ and $K = \lbrace e, sr \rbrace$. Since $s \cdot sr = r$, $HK = \lbrace e, s, sr, r \rbrace$, which has $4$ elements, and $4$ divides $8$. But $r^2 = r \cdot r$ is not in $HK$, so $HK$ is not a subgroup. No group of order less than $8$ is a witness: every group of order at most $7$ other than $S_3$ is abelian ([[grp.classification.order-up-to-7]]), where every $HK$ is a subgroup, and $S_3$ was just described.
+  *Two reflections*
 
-  *Where the argument fails.* Divisibility is a consequence of being a subgroup, not a test for it. The test is $HK = KH$, and here $KH = \lbrace e, s, sr, r^3 \rbrace$, since $sr \cdot s = s s r^{-1} = r^3$.
+  Use the symmetry group $D_4$ of the square from [[grp.zoo.d4]]. Write $r$ for a quarter-turn and $s$ for a reflection, so $r^4=s^2=e$ and $rs=sr^3$. Take $H = \lbrace e, s \rbrace$ and $K = \lbrace e, sr \rbrace$. Since $s \cdot sr = r$, $HK = \lbrace e, s, sr, r \rbrace$, which has $4$ elements, and $4$ divides $8$. But $r\in HK$ and $r^2 = r \cdot r$ is not in $HK$, so $HK$ is not a subgroup.
+
+  *Where the argument fails*
+
+  Divisibility is a consequence of being a subgroup, not a test for it. The test is $HK = KH$ ([[grp.cosets.product-is-subgroup]]), and here $KH = \lbrace e, s, sr, r^3 \rbrace$, since $sr \cdot s = s\,s\,r^3 = r^3$. This is not $HK$.
+
+  *Why eight is least*
+
+  By [[grp.classification.order-up-to-7]] every group of order at most $7$ other than $S_3$ is abelian, and in an abelian group every product $HK$ is a subgroup. In [[grp.cosets.eg-products-in-s3]] only distinct transposition subgroups give a product that is not a subgroup, and its size $4$ does not divide $6$.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 360
@@ -13,3 +21,31 @@ source:
 refutes: grp.cosets.false-product-size-divides-means-subgroup
 references:
 - grp.classification.order-up-to-7
+- grp.cosets.eg-products-in-s3
+- grp.cosets.product-is-subgroup
+- grp.zoo.d4
+title: Four products in the square group
+gist: Two reflection subgroups give four products but miss the square of a rotation.
+parts:
+- id: example
+  title: Two reflections
+  reason: A product of two reflections produces a rotation whose square tests closure.
+- id: failure
+  title: Where the argument fails
+  reason: The test that divisibility was mistaken for is applied to the same two subgroups.
+- id: minimal
+  title: Why eight is least
+  reason: Smaller orders must be excluded separately.
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The witness lists the two sets of products HK and KH and compares them.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Fixes r, s and the relation rs = sr^3 used in the two computations.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Supplies the test HK = KH, which the witness fails.
+- atom: grp.cosets.eg-products-in-s3
+  capability: read
+  reason: Disposes of S_3 in the argument that eight is the least order.

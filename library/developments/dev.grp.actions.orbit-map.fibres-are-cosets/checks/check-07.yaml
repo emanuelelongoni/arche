@@ -1,0 +1,35 @@
+id: dev.grp.actions.orbit-map.fibres-are-cosets.check-07
+development: dev.grp.actions.orbit-map.fibres-are-cosets
+about:
+  atom: grp.actions.lagrange-and-orbit-stabiliser-which-proves-which
+capability: apply
+form: blanks
+question: |-
+  Let $H$ be a subgroup of $G$. Find the orbit and the stabiliser of one point in each of two actions. Choose the answers that are correct for every group $G$, every subgroup $H$ and every point $g$.
+blanks:
+  text: |-
+    Let $G$ act on the set $G/H$ of left cosets by $a \cdot xH = axH$. The orbit of the point $H$ is {{1}}, and the stabiliser of the point $H$ is {{2}}.
+
+    Let $H$ act on the set $G$ by $h \cdot g = hg$. The orbit of a point $g$ is {{3}}, and the stabiliser of $g$ is {{4}}.
+  items:
+  - options: ["all of G/H", "the single point H"]
+    answer: 0
+  - options: ["H", "{e}", "G"]
+    answer: 0
+  - options: ["the right coset Hg", "the left coset gH", "all of G"]
+    answer: 0
+  - options: ["{e}", "H", "H ∩ gHg⁻¹"]
+    answer: 0
+explanation: |-
+  In the first action every coset is $aH = a \cdot H$, so the orbit of $H$ is all of $G/H$; and $a \cdot H = H$ means $aH = H$, that is $a \in H$, so the stabiliser is $H$. For finite $G$ the count reads $|G| = [G : H] \cdot |H|$.
+
+  In the second action the orbit of $g$ is $\lbrace hg : h \in H \rbrace = Hg$, a right coset; and $hg = g$ gives $h = e$ on cancelling $g$, so the stabiliser is trivial. For finite $H$ the count reads $|H| = |Hg| \cdot 1$: every right coset has as many elements as $H$.
+
+  The other options fail in $S_3$ with $H = \lbrace e, (1\,2) \rbrace$, where $G/H$ has three points, $(1\,3) \notin H$, and for $g = (1\,3)$ the right coset $Hg = \lbrace (1\,3), (1\,3\,2) \rbrace$ differs from the left coset $gH = \lbrace (1\,3), (1\,2\,3) \rbrace$; for $g = e$ the subgroup $H \cap gHg^{-1}$ is $H$, which is not trivial.
+lean:
+  path: lean/Arche/Developments/OrbitMapFibres/Check07.lean
+  declaration: Arche.Developments.OrbitMapFibres.Check07.certificate
+  scope: "Any group G and subgroup H: for G on G/H the orbit of the coset H is everything and its stabiliser is H; for H on G by left multiplication the orbit of g is the right coset Hg and its stabiliser is trivial. Every other option is refuted in Equiv.Perm (Fin 3) with H = {e, (1 2)}, by the instances the explanation names."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

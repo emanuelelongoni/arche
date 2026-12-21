@@ -2,17 +2,23 @@ id: grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-po
 kind: comparison
 cluster: actions
 status: draft
-body: '**Comparing the two proofs.** Proof A is the coset proof of the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser.proof-coset-bijection]])
+body: '**Comparing the two proofs that every transitive action is a coset action.** The orbit-map proof, [[grp.actions.transitive-is-coset-action.proof-orbit-map-is-equivariant]],
+  is the coset proof of the orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser.proof-coset-bijection]])
   with one more line, the check of equivariance; it uses the lemma that the elements carrying $x$ to $g
-  \cdot x$ form a coset. Proof B uses a property of $G/L$ that has nothing to do with $X$: maps out of
+  \cdot x$ form a coset ([[grp.actions.transporter-is-coset]]). The fixed-point proof, [[grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points]],
+  uses a property of $G/L$ that has nothing to do with $X$: maps out of
   $G/L$ are the same as points fixed by $L$. It shows that the isomorphism is not a lucky formula but
   the only equivariant map sending $L$ to $x$, and its injectivity step compares stabilisers: on a transitive
   action, an equivariant map that keeps stabilisers is injective. The converse comparison, that an injective
   equivariant map keeps stabilisers, is the step that proves the "only if" half of [[grp.actions.coset-actions-isomorphic-iff-conjugate]]
-  (Proof A) and the surjectivity in [[grp.actions.automorphisms-of-a-coset-space]]. Proof A is shorter,
+  in its proof [[grp.actions.coset-actions-isomorphic-iff-conjugate.proof-compare-stabilisers]] and the surjectivity in [[grp.actions.automorphisms-of-a-coset-space]]. The orbit-map proof is shorter,
   and apart from its last sentence, which proves the converse clause (every $G/H$ is transitive and $H$
-  is the stabiliser of the point $H$) from parts 3 and 4 of [[grp.actions.coset-action]], it needs nothing
-  from this lesson; Proof B uses three other results of this lesson.'
+  is the stabiliser of the point $H$) from parts 3 and 4 of [[grp.actions.coset-action]], it uses only
+  the equality of left cosets, the definition of the coset action, [[grp.actions.transporter-is-coset]],
+  the axioms of an action and the restriction of an action to an orbit ([[grp.actions.decomposition-into-transitive-actions]]);
+  it dispenses with the description of equivariant maps out of coset spaces.
+  The fixed-point proof uses three results about equivariant maps and coset spaces, [[grp.actions.maps-between-coset-spaces]], [[grp.actions.stabilisers-under-equivariant-maps]]
+  and [[grp.actions.coset-action]], besides [[grp.actions.stabilisers-conjugate]].'
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 342
@@ -24,4 +30,12 @@ references:
 - grp.actions.automorphisms-of-a-coset-space
 - grp.actions.coset-action
 - grp.actions.coset-actions-isomorphic-iff-conjugate
+- grp.actions.coset-actions-isomorphic-iff-conjugate.proof-compare-stabilisers
+- grp.actions.decomposition-into-transitive-actions
+- grp.actions.maps-between-coset-spaces
 - grp.actions.orbit-stabiliser.proof-coset-bijection
+- grp.actions.stabilisers-conjugate
+- grp.actions.stabilisers-under-equivariant-maps
+- grp.actions.transitive-is-coset-action.proof-maps-out-of-cosets-are-fixed-points
+- grp.actions.transitive-is-coset-action.proof-orbit-map-is-equivariant
+- grp.actions.transporter-is-coset

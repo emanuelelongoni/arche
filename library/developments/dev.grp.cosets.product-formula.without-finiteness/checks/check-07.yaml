@@ -1,0 +1,31 @@
+id: dev.grp.cosets.product-formula.without-finiteness.check-07
+development: dev.grp.cosets.product-formula.without-finiteness
+about:
+  atom: grp.cosets.poincare
+capability: recognise
+form: choice
+question: |-
+  Let $H$ and $K$ be subgroups of finite index in a group $G$, which may be infinite. Write $m = [G:H]$, $n = [G:K]$ and $N = [G : H \cap K]$. Select every statement that holds for all such $G$, $H$ and $K$.
+choice:
+  multiple: true
+  options:
+  - "$N$ is finite."
+  - "$N$ is a multiple of $\\mathrm{lcm}(m, n)$."
+  - "$N = \\mathrm{lcm}(m, n)$."
+  - "$N$ divides $mn$."
+  - "$N \\le mn$."
+  - "If $N = mn$, then $\\gcd(m, n) = 1$."
+  answer: [0, 1, 4]
+explanation: |-
+  Three hold always. $N \le mn$ is Poincaré's inequality, and with it $N$ is finite. The tower law, through $H$ and through $K$, makes $N$ a multiple of $m$ and of $n$, so of their least common multiple.
+
+  Three fail, and small groups show it. In $S_3$ with $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$: $m = n = 3$ and $N = 6$, which is not $\mathrm{lcm}(3, 3) = 3$ and does not divide $9$. In the Klein four-group with two different subgroups of order $2$: $m = n = 2$ and $N = 4 = mn$, but $\gcd(2, 2) = 2$.
+
+  Each failed statement is true in $\mathbb{Z}$, which is why it tempts. The divisibility holds whenever $HK$ is a subgroup and can fail when it is not; the other two rest on facts about $\mathbb{Z}$ that are not facts about indices. The three that survive need only the bijection and the tower law.
+lean:
+  path: lean/Arche/Developments/ProductFormulaWithoutFiniteness/Check07.lean
+  declaration: Arche.Developments.ProductFormulaWithoutFiniteness.Check07.certificate
+  scope: "Any group, H and K of finite index (index ≠ 0): N is finite, lcm(m, n) divides N, N ≤ mn. 'N = lcm(m, n)' and 'N divides mn' are refuted in Equiv.Perm (Fin 3) with H = {e, (1 2)}, K = {e, (1 3)}: m = n = 3, N = 6. 'N = mn implies gcd(m, n) = 1' is refuted in Multiplicative (ZMod 2 × ZMod 2) by two subgroups with m = n = 2, N = 4, given by an existence statement (from kleinFourFactorisationHasNoncoprimeIndices) that does not name them."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

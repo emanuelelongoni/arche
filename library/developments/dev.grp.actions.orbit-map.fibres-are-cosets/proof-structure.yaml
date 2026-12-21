@@ -1,0 +1,26 @@
+# Steps, hypothesis uses and identified technique spans are held by the corresponding proof atoms.
+# Development-specific checks and observations remain here.
+proofs:
+  grp.actions.transporter-is-coset.proof-translate-back:
+    proves: grp.actions.transporter-is-coset
+    certified_by_check: dev.grp.actions.orbit-map.fibres-are-cosets.check-09
+    certified_by_check_note: 'Check 09 certifies only the line on inverses: the inclusion that step undo proves
+      fails for some monoid action, and the other inclusion holds for all of them.'
+  grp.actions.orbit-stabiliser.proof-coset-bijection:
+    proves: grp.actions.orbit-stabiliser-bijection
+    certified_by_check:
+      check: dev.grp.actions.orbit-map.fibres-are-cosets.check-05
+      coverage: partial
+      covers:
+      - well-defined
+      - injective
+      - surjective
+      - bijection
+      note: Check 05 certifies, for an arbitrary map out of a group and an arbitrary subgroup, which implication
+        is the well-definedness of the map on cosets and which is its injectivity, and that surjectivity onto
+        the image needs neither.
+  grp.actions.orbit-stabiliser.proof-count-fibres:
+    proves: grp.actions.orbit-stabiliser-finite-count
+    certified_by_check: dev.grp.actions.orbit-map.fibres-are-cosets.check-09
+    certified_by_check_note: Check 09 certifies that the partition of the acting set into piles holds for every
+      monoid action and that injectivity of k ↦ hk fails for some monoid action.

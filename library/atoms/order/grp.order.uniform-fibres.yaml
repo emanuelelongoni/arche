@@ -1,0 +1,72 @@
+id: grp.order.uniform-fibres
+kind: statement
+cluster: order
+status: draft
+body: |-
+  *1. The bijection*
+
+  Let $f:X\to Y$ be a map and $F$ a set. For each $y\in f(X)$ let a bijection $\beta_y:f^{-1}(y)\to F$ be given. Then the following map is a bijection.
+  $$
+   \Phi:X\longrightarrow f(X)\times F,\qquad x\longmapsto(f(x),\beta_{f(x)}(x)).
+  $$
+  The first coordinate names the fibre and the second distinguishes its points. Only the image occurs because points outside it have empty fibres.
+
+  The bijection $\Phi$ depends on the choice of the family: changing any $\beta_y$ changes the second coordinate of some point of that fibre, and hence changes $\Phi$. In general nothing in $f$ singles out one choice.
+
+  If each fibre over the image admits a bijection with $F$ and $f(X)$ is finite, one can choose the bijections successively. For arbitrary families the axiom of choice suffices, though particular maps can supply the bijections themselves. The identity map of an infinite set, for example, has singleton fibres with a unique labelling by a fixed singleton.
+
+  When a family exists, it is the only one precisely when $f(X)$ is empty or $F$ has at most one element. Indeed, an empty image leaves no choices, and a singleton admits just one labelling by a fixed singleton. Otherwise choose a fibre over the image and interchange two labels after applying its $\beta_y$. This gives a second family.
+
+  *2. The count*
+
+  Let $f:X\to Y$ have finite domain and let $m$ be a nonnegative integer. If each nonempty fibre has $m$ elements, then
+  $$
+   |X|=m\,|f(X)|,\qquad m\mid |X|.
+  $$
+  If $X$ is nonempty then $m\ge 1$, so $|f(X)|=|X|/m$. The multiplication formula still holds when $X$ is empty, even if $m=0$.
+source:
+  path: library/evidence/uniform-fibres.md
+  original: true
+references:
+- grp.order.cartesian-product
+- grp.order.kernel-of-a-map
+requires:
+- atom: grp.order.kernel-of-a-map
+  capability: read
+  reason: The fibres of f are the classes of its kernel, so they are disjoint and cover X.
+- atom: grp.order.cartesian-product
+  capability: read
+  reason: The bijection lands in the product of the image with the common fibre.
+relations:
+- relation: same-idea-as
+  target: grp.order.counting-by-classes
+  reason: Its equal-classes part is the count of part 2 for the projection of X onto its set of classes; this
+    statement adds the bijection, which needs no finiteness.
+- relation: illuminates
+  target: grp.cosets.lagrange
+  reason: Lagrange's theorem is part 2 for the map g -> gH, whose fibres are the cosets of H, each in bijection
+    with H.
+- relation: illuminates
+  target: grp.actions.orbit-stabiliser-finite-count
+  reason: The orbit map g -> g.x has the cosets of the stabiliser as its non-empty fibres, so part 2 gives
+    |G| = |G.x| |G_x|.
+- relation: illuminates
+  target: grp.cosets.finite-subgroup-product-cardinality
+  reason: Multiplication H x K -> HK has fibres of size |H n K|, so part 2 gives the product formula.
+lean:
+  declaration: Arche.Lessons.Order.UniformFibres.pairEachPoint
+  path: lean/Arche/Lessons/Order/UniformFibres.lean
+  scope: Part 1 for arbitrary types X, Y, F and a supplied family of bijections from the non-empty fibres to
+    F. The companion finiteCount proves part 2 with only X finite, giving the count, divisibility, the quotient
+    under m > 0, and m > 0 for non-empty X. The remarks on how many families there are and on choice are not
+    formalised.
+title: Uniform fibres
+gist: Giving each point a coordinate in its fibre identifies the domain with a product and yields a count for
+  finite domains.
+parts:
+- id: bijection
+  title: 1. The bijection
+  reason: Coordinates in each fibre explain why a product appears.
+- id: count
+  title: 2. The count
+  reason: Once only sizes matter the labels can be discarded.

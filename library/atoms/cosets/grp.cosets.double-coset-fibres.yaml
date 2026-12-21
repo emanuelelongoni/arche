@@ -1,0 +1,83 @@
+id: grp.cosets.double-coset-fibres
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  *Equality of products*
+
+  Let $H$ and $K$ be subgroups of a group $G$, let $g \in G$, and let $h, h' \in H$ and $k, k' \in K$. Then
+  $$hgk = h'gk'$$
+  if and only if there is an $x \in H \cap gKg^{-1}$ with
+  $$h' = hx \quad\text{and}\quad k' = g^{-1}x^{-1}g\,k ,$$
+  and such an $x$ is unique, namely $x = h^{-1}h'$.
+
+  *Counting the choices*
+
+  For subgroups $H,K$ of a group $G$ and $g\in G$, every element of the double coset $HgK$ is a product $hgk$ with $h \in H$ and $k \in K$ in exactly $|H \cap gKg^{-1}|$ ways, a cardinal that may be infinite. If $H$ and $K$ are finite,
+  $$|HgK| = \frac{|H| \cdot |K|}{|H \cap gKg^{-1}|} .$$
+
+  *Dependence on the representative*
+
+  Let $H,K$ be subgroups of a group $G$ and $g\in G$. The subgroup $H\cap gKg^{-1}$ that measures the ambiguity can depend on $g$; it is $H \cap K$ for every $g$ when $K$ is normal in $G$. For $g = e$ the lemma is [[grp.cosets.product-fibres]].
+
+  *The fibre over the middle element*
+
+  For subgroups $H,K$ of a group $G$ consider the action of $H\times K$ on $G$ given by $(h,k)\cdot g=hgk^{-1}$ in [[grp.actions.double-cosets]]. The fibre of $(h,k)\mapsto hgk$ over $g$ itself consists of the pairs satisfying $hgk=g$. The bijection $(h,k)\mapsto(h,k^{-1})$ carries this fibre exactly onto the stabiliser of $g$. This is a bijection of sets. If $K$ is non-abelian, inversion on it is not a homomorphism.
+source:
+  path: library/evidence/uniform-fibres.md
+  original: true
+references:
+- grp.actions.double-cosets
+- grp.cosets.double-coset
+- grp.cosets.product-fibres
+requires:
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: The lemma counts the expressions of the elements of HgK.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The overlap lies in the conjugate gKg^-1, which is a subgroup.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: The ambiguity is measured by the intersection of H with that conjugate.
+- atom: grp.actions.double-cosets
+  capability: read
+  reason: The last part reads the pairs (h,k) through the action of H x K on G defined there.
+relations:
+- relation: generalises
+  target: grp.cosets.product-fibres
+  reason: Taking g = e gives the fibres of multiplication H x K -> HK.
+- relation: same-idea-as
+  target: grp.actions.orbits-on-cosets-are-double-cosets
+  reason: The finite size formula here is part 3 there; there it is reached through the stabiliser of gK in
+    H (part 2), here through the fibres of (h,k) -> hgk.
+- relation: illuminates
+  target: grp.cosets.double-coset-counting
+  reason: Each term |H||K|/|H n xKx^-1| of the sum is the size of one double coset, computed here from its
+    fibres.
+- relation: same-idea-as
+  target: grp.actions.two-sided-stabiliser
+  reason: Inverting the second coordinate gives a set bijection from the fibre over g to its stabiliser. Inversion
+    need not preserve multiplication.
+lean:
+  declaration: Arche.Lessons.Cosets.DoubleCosetFibres.fibreCharacterisation
+  path: lean/Arche/Lessons/Cosets/DoubleCosetFibres.lean
+  scope: 'Exact unique-existence criterion for arbitrary subgroups H, K of an arbitrary group and any g, with
+    H n gKg^-1 as the subgroup overlap. Companions: fibreThrough and fibreAt (each fibre is in bijection with
+    the overlap, infinite fibres included) and finiteSize (the size formula with only H and K finite).'
+title: The fibres of a double product
+gist: A conjugated intersection parametrises all pairs giving one element of a double coset.
+parts:
+- id: equality
+  title: Equality of products
+  reason: A single equality locates the correction factor.
+- id: count
+  title: Counting the choices
+  reason: The parametrisation supplies a common size.
+- id: action
+  title: Dependence on the representative
+  reason: The overlap is written with g, so the reader should know when it changes with g and when it does
+    not.
+- id: stabiliser
+  title: The fibre over the middle element
+  reason: The comparison explains why the same overlap appears in the stabiliser calculation.

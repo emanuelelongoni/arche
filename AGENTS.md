@@ -8,7 +8,8 @@ What Archē is, and what the owner has ruled, is in [docs/vision/vision.md](docs
 
 | Work | Status | Where | Start by reading |
 |---|---|---|---|
-| Group theory atoms | Current | `library/` | [library/README.md](library/README.md), `schema/atom.schema.json`, the skill for your role (below) |
+| Group theory atoms | Current | `library/atoms/` | [library/README.md](library/README.md), [library/CONTRACT.md](library/CONTRACT.md) (the form of a new or edited atom), the skill for your role (below) |
+| Developments (exposition built from atoms, with checks) | Current, by ticket | `library/developments/` | [library/developments/README.md](library/developments/README.md), which has its own rules for base branch, Lean and review |
 | Research reports | On assignment only | `docs/research/` | [docs/vision/vision-statement.md](docs/vision/vision-statement.md), then "Research assignments" below |
 | Analysis and category theory graph | Frozen | `graph/`, `spec/`, `jobs/` | Do not write nodes, courses, viewpoints or the node schema. All jobs are retired. [docs/agents/older-model.md](docs/agents/older-model.md) keeps the old instructions for reference. |
 
@@ -46,6 +47,8 @@ Atoms are one ID per file under `library/atoms/<cluster>/`, and each atom owns i
 - `library/clusters/*.json` (inventories and counts per cluster)
 - `library/migration/target-status.json`, `pending-references.json`, `pending-technique-links.json`, `crosswalk.json`
 - `library/evidence/*.json`
+- `lean/Arche/Lessons.lean` and `lean/Arche/Developments.lean` (import lists: on a conflict keep every line)
+- `library/index/RG/` and the other book indexes (generated: on a conflict or a failing index test, run `python3 tools/book_index.py --write`)
 - `library/README.md` and this file
 
 Change them only as far as your ticket requires. After merging `origin/main`, do not resolve a count or ledger conflict by picking a side: recompute it from the atoms, then run `python3 tools/validate_atoms.py`, which checks each inventory against the catalogue. If your atom resolves a name another atom cites, update the pending ledgers in the same PR.
@@ -57,8 +60,9 @@ python3 tools/validate_atoms.py            # atom schema, IDs, targets, cycles, 
 python3 tools/validate_atoms.py --report   # paste the changed cluster rows into the PR
 python3 tools/validate.py                  # the frozen graph must still pass
 python3 tools/gen_anchor_check.py --check
+python3 tools/lint_atom_edits.py --base <base>   # each atom you changed against its earlier version; paste the table into the PR
 python3 tools/affected_tests.py --run      # the Python tests your change can affect; often none
-(cd lean && lake exe cache get && lake build)   # when you add or change a Lean certificate; CI runs it anyway
+(cd lean && lake build)                    # when you add or change a Lean certificate; CI runs it anyway
 ```
 
 Do not run the full Python suite (`python3 -m pytest -q tests`) as a routine check. It takes minutes and mostly retests content you did not touch.
@@ -66,6 +70,8 @@ Do not run the full Python suite (`python3 -m pytest -q tests`) as a routine che
 - **Content only** (`library/`, `lean/`, `docs/`): run the validators, the Lean build of what you added, and `tools/affected_tests.py --run`. That last command compares your worktree with `origin/main` and runs only the tests that name a file you changed, which for new atoms is none.
 - **Tools, schema or tests**: run `tools/affected_tests.py --run` locally and leave the full suite to CI, which runs it on every PR that touches `tools/`, `schema/`, the Python tests or a workflow.
 - CI also runs the full suite on every push to `main` and nightly. If it fails there on a test your PR did not run, the fix is yours.
+
+A fresh worktree has no Mathlib. Link the package cache of a checkout that has built it, as [delegate-verification](.claude/skills/delegate-verification/SKILL.md) describes under "Prepare the worktree"; `lake exe cache get` downloads it again and has taken twenty minutes. `python3 tools/show_atom.py <id>` prints an atom, its body, or where it is cited. `git config core.hooksPath .githooks` makes each commit refuse conflict markers and home-directory paths; CI refuses them too.
 
 Fix every error, and every warning your change introduced. Computational evidence goes in `library/evidence/replays/` with the command, tool version, result and the exact atom IDs it covers. Prefer local SageMath or GAP to a remote service.
 

@@ -3,9 +3,13 @@ kind: witness
 cluster: cosets
 status: draft
 body: |-
-  $G = \mathbb{Z}$ and $H = K = \lbrace 0 \rbrace$. Then $H \cap K = \lbrace 0 \rbrace$, and $G/\lbrace 0 \rbrace$ is in bijection with $\mathbb{Z}$, which is countably infinite; the set of pairs $\mathbb{Z} \times \mathbb{Z}$ is countably infinite too, so $[G : H \cap K] = [G:H][G:K]$ as cardinals. But $H + K = \lbrace 0 \rbrace \ne \mathbb{Z}$.
+  *The example*
 
-  *Where the argument fails.* Both proofs of [[grp.cosets.index-of-intersection-equality]] use that an injective map between two finite sets of the same size is onto. For infinite sets this fails: here $\psi$ is the map $n \mapsto (n, n)$ from $\mathbb{Z}$ to $\mathbb{Z} \times \mathbb{Z}$, injective, between sets of the same cardinality, and not onto.
+  Take $G = \mathbb{Z}$ under addition and $H = K = \lbrace 0 \rbrace$. Then $H \cap K = \lbrace 0 \rbrace$, and $G/\lbrace 0 \rbrace$ is in bijection with $\mathbb{Z}$, which is countably infinite; the set of pairs $\mathbb{Z} \times \mathbb{Z}$ is countably infinite too, so $[G : H \cap K] = [G:H][G:K]$ as cardinals. But $H + K = \lbrace 0 \rbrace \ne \mathbb{Z}$.
+
+  *The failed inference*
+
+  Both proofs of [[grp.cosets.index-of-intersection-equality]] use that an injective map between two finite sets of the same size is onto. For infinite sets this fails: here the pair map $g(H\cap K)\mapsto(gH,gK)$, with each coset $\lbrace n \rbrace$ written $n$, is the map $n \mapsto (n, n)$ from $\mathbb{Z}$ to $\mathbb{Z} \times \mathbb{Z}$: injective, between sets of the same cardinality, and not onto.
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 369
@@ -13,3 +17,21 @@ source:
 refutes: grp.cosets.false-equality-criterion-infinite-index
 references:
 - grp.cosets.index-of-intersection-equality
+title: Equal counts with an incomplete diagonal
+gist: Two identical infinite quotients give a diagonal injection missing off-diagonal pairs.
+parts:
+- id: example
+  title: The example
+  reason: Countable coset sets allow the two cardinalities to agree.
+- id: failure
+  title: The failed inference
+  reason: The diagonal omits pairs despite that agreement.
+lean:
+  path: lean/Arche/Lessons/Cosets/Poincare.lean
+  declaration: Arche.Lessons.Cosets.Poincare.countablyInfiniteEqualCosetCountsWithoutSurjectivity
+  scope: The integer example with both subgroups zero, its cardinal counts and the diagonal injection. This
+    is distinct from the even-integer example.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Both sides of the claimed criterion are cardinals of sets of cosets, here countably infinite ones.

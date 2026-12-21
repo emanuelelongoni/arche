@@ -1,0 +1,34 @@
+id: grp.cosets.factorisation-reverses
+kind: statement
+cluster: cosets
+status: draft
+title: Reversing a factorisation
+gist: A factorisation remains a factorisation when the order of the subgroups is exchanged.
+requires:
+- atom: grp.cosets.factorisation
+  capability: read
+  reason: Both orders refer to products of subsets.
+relations:
+- relation: illuminates
+  target: grp.cosets.product-is-subgroup
+  reason: A factorisation makes the product a subgroup.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: remark
+  title: Permutability
+  reason: The subgroup test supplies one explanation for reversal.
+- id: statement
+  title: Reversal
+  reason: The equivalence states both directions independently of the route by inversion.
+body: |-
+  *Permutability*
+
+  Let $H,K$ be subgroups of a group $G$. One can already see reversal from the subgroup test. Whenever $HK=G$, the product is a subgroup, so [[grp.cosets.product-is-subgroup]] gives $KH=HK=G$; starting from $KH=G$ the same test gives $HK=G$. In particular the two factors of a factorisation permute.
+
+  *Reversal*
+
+  For any subgroups $H,K$ of a group $G$ we have $G=HK\iff G=KH$.
+references:
+- grp.cosets.product-is-subgroup

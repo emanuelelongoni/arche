@@ -1,0 +1,21 @@
+id: dev.grp.cosets.product-formula.size.check-07
+development: dev.grp.cosets.product-formula.size
+about:
+  atom: grp.cosets.intersection-lower-bound
+capability: apply
+form: number
+question: |-
+  A group $G$ of order $30$ has a subgroup $H$ of order $6$ and a subgroup $K$ of order $10$. How many elements has $H \cap K$?
+number:
+  answer: 2
+explanation: |-
+  From below: $|H \cap K| \ge |H| \cdot |K| / |G| = 60 / 30 = 2$. From above: $|H \cap K|$ divides both $6$ and $10$, by Lagrange's theorem in $H$ and in $K$, so it divides $2$. Hence $|H \cap K| = 2$, whatever the group and the subgroups are.
+
+  The formula now gives $|HK| = 6 \cdot 10 / 2 = 30 = |G|$. There are such groups: in the group of the thirty symmetries of a regular $15$-gon, the symmetries of an inscribed triangle and of an inscribed pentagon that share an axis are subgroups of orders $6$ and $10$, and they share that reflection and the identity.
+lean:
+  path: lean/Arche/Developments/ProductFormulaSize/Check07.lean
+  declaration: Arche.Developments.ProductFormulaSize.Check07.certificate
+  scope: "For every group of order 30 and subgroups H, K of orders 6 and 10: |H ⊓ K| = 2, |HK| = 30 and HK is the whole group. Existence: in DihedralGroup 15 the subgroups {r i, sr i : 5 ∣ i} and {r i, sr i : 3 ∣ i} have orders 6 and 10 and meet in {1, sr 0} (closure and cardinals by `decide +kernel`, which adds no axiom). That these are the symmetries of an inscribed triangle and pentagon is the explanation's gloss, not checked."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

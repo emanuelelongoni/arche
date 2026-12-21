@@ -3,21 +3,21 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof A that the cosets partition $G$: an equivalence relation.**
+  *The idea*
 
-  *Idea.* Call $a$ and $b$ related when $a^{-1} b \in H$. The three properties of an equivalence relation come one each from the three conditions defining a subgroup, and the class of $a$ is $aH$.
+  Let $H$ be a subgroup of a group $G$. Call $a$ and $b$ related when $a^{-1} b \in H$. The three properties of an equivalence relation come one each from the three conditions defining a subgroup, and the class of $a$ is $aH$.
 
-  Define $a \sim b$ to mean $a^{-1} b \in H$.
+  *The argument*
 
-  *Reflexive.* $a^{-1} a = e \in H$, because a subgroup contains the identity. So $a \sim a$.
+  *Step 1.* The relation is reflexive. Define $a \sim b$ to mean $a^{-1} b \in H$. Then $a^{-1} a = e \in H$, because a subgroup contains the identity. So $a \sim a$.
 
-  *Symmetric.* If $a^{-1} b \in H$, then its inverse $(a^{-1} b)^{-1} = b^{-1} a$ lies in $H$, because a subgroup contains inverses ([[grp.foundations.inverse-of-product]] gives the inverse). So $b \sim a$.
+  *Step 2.* The relation is symmetric. If $a^{-1} b \in H$, then its inverse $(a^{-1} b)^{-1} = b^{-1} a$ lies in $H$, because a subgroup contains inverses ([[grp.foundations.inverse-of-product]] gives the inverse). So $b \sim a$.
 
-  *Transitive.* If $a^{-1} b \in H$ and $b^{-1} c \in H$, their product $(a^{-1} b)(b^{-1} c) = a^{-1} c$ lies in $H$, because a subgroup is closed under products. So $a \sim c$.
+  *Step 3.* The relation is transitive. If $a^{-1} b \in H$ and $b^{-1} c \in H$, their product $(a^{-1} b)(b^{-1} c) = a^{-1} c$ lies in $H$, because a subgroup is closed under products. So $a \sim c$.
 
-  *The classes.* The class of $a$ is $\lbrace b \in G : a^{-1} b \in H \rbrace$. For $b \in G$, $a^{-1} b = h$ with $h \in H$ holds exactly when $b = ah$ with $h \in H$, that is, when $b \in aH$. So the class of $a$ is $aH$.
+  *Step 4.* The class of $a$ is $aH$, so the left cosets partition $G$. The class of $a$ is $\lbrace b \in G : a^{-1} b \in H \rbrace$. For $b \in G$, $a^{-1} b = h$ with $h \in H$ holds exactly when $b = ah$ with $h \in H$, that is, when $b \in aH$. So the class of $a$ is $aH$. The classes of an equivalence relation partition the set on which it is defined ([[grp.order.equivalence-and-partition]]), so the left cosets partition $G$.
 
-  The classes of an equivalence relation partition the set on which it is defined ([[grp.order.equivalence-and-partition]]), so the left cosets partition $G$. For right cosets, define $a \approx b$ to mean $b a^{-1} \in H$; the same three steps, with products taken in the other order, show that $\approx$ is an equivalence relation whose class of $a$ is $Ha$. $\blacksquare$
+  *Step 5.* The right cosets also partition $G$. Define $a \approx b$ to mean $b a^{-1} \in H$; the same four steps, with products taken in the other order, show that $\approx$ is an equivalence relation whose class of $a$ is $Ha$, and that these classes partition $G$. $\blacksquare$
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 191
@@ -47,3 +47,63 @@ requires:
 - atom: grp.foundations.subgroup
   capability: apply
   reason: Provides inverses and products to verify symmetry and transitivity.
+title: Cosets as equivalence classes
+gist: Congruence modulo a subgroup partitions the group into cosets.
+steps:
+- id: s1
+  output: $a\sim b$ defined by $a^{-1}b\in H$ is reflexive.
+- id: s2
+  output: The relation is symmetric.
+- id: s3
+  output: The relation is transitive.
+- id: s4
+  output: The class of $a$ is $aH$, so the left cosets of $H$ partition $G$.
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: The right cosets also partition $G$.
+hypotheses:
+- hypothesis: H contains e
+  used_in:
+  - s1
+  - s5
+- hypothesis: H is closed under inverses
+  used_in:
+  - s2
+  - s5
+- hypothesis: H is closed under products
+  used_in:
+  - s3
+  - s5
+- hypothesis: G is a group
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  note: a⁻¹a = e in s1, the inverse of a product in s2, associativity and b·b⁻¹ = e in s3, and solving a⁻¹b
+    = h for b in s4. s5 repeats s1 to s4 for the relation ba⁻¹ ∈ H and uses every hypothesis they use. The
+    passage from classes to a partition, in s4 and again in s5, only cites grp.order.equivalence-and-partition,
+    which asks nothing of G or H.
+- hypothesis: G or H finite
+  used_in: []
+  note: Not assumed.
+parts:
+- id: idea
+  title: The idea
+  reason: Subgroup closure is exactly what the three relation checks require.
+- id: argument
+  title: The argument
+  reason: The equivalence classes identify the blocks of the partition.
+lean:
+  path: lean/Arche/Lessons/Cosets/Cosets.lean
+  declaration: Arche.Lessons.Cosets.BasicCosets.cosetsPartitionByEquivalence
+  scope: Both partitions via the two setoids and cosetsAreEquivalenceClasses.
+techniques:
+- atom: tech.expand-and-cancel
+  span:
+  - s3
+  citation: In the product of successive differences the intervening factors cancel.

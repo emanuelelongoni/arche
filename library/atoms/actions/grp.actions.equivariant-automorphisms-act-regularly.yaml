@@ -1,0 +1,49 @@
+id: grp.actions.equivariant-automorphisms-act-regularly
+kind: statement
+cluster: actions
+status: draft
+title: The second regular action on a torsor
+gist: Equivariant automorphisms act freely and transitively and commute with the given action.
+requires:
+- atom: grp.actions.torsor
+  capability: read
+  reason: The original action is free and transitive.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: An equivariant permutation commutes with every translation.
+relations:
+- relation: implies-in-context
+  target: grp.actions.torsor-choice-of-origin
+  reason: Each change of origin is realised by exactly one equivariant automorphism.
+- relation: specialises
+  target: grp.actions.regular-action
+  reason: The evaluation action satisfies both conditions for regularity.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: evaluation
+  title: Evaluation
+  reason: Specifying composition fixes the side of this second action.
+- id: regular
+  title: One automorphism for each move
+  reason: The pointwise description spells out both freeness and transitivity.
+- id: model
+  title: The model, and what the result does not say
+  reason: Right translation on the group shows what the second action is, and the dependence on an origin shows why it is not the first action again.
+body: |-
+  *Evaluation*
+
+  Let $X$ be a left $G$-torsor. Write $\operatorname{Aut}_G(X)$ for the group of equivariant bijections of $X$ under composition. It acts on the left by $f\cdot x=f(x)$. This commutes with the given action, since $f(g\cdot x)=g\cdot f(x)$.
+
+  *One automorphism for each move*
+
+  For every $x,y\in X$ there is exactly one $f\in\operatorname{Aut}_G(X)$ with $f(x)=y$. Thus evaluation is a regular action.
+
+  *The model, and what the result does not say*
+
+  The model is $G$ acting on itself by left multiplication. There the equivariant bijections are precisely the right translations $g\mapsto gb^{-1}$ for $b\in G$: an equivariant map $f$ satisfies $f(g)=f(g\cdot e)=g\,f(e)$, so it is right multiplication by its value at the identity. The second regular action is then the action of $G$ on itself by right translation.
+
+  For a general torsor $X$ the group $\operatorname{Aut}_G(X)$ is isomorphic to $G$, but only after a choice. An origin $x$ gives the isomorphism $\Theta_x:G\to\operatorname{Aut}_G(X)$ sending $b$ to the map $g\cdot x\mapsto gb^{-1}\cdot x$, and another origin gives $\Theta_{a\cdot x}(b)=\Theta_x(a^{-1}ba)$, which differs from $\Theta_x$ by an inner automorphism of $G$ ([[grp.actions.torsor-choice-of-origin]]). So the second action is not the action of $G$ over again: evaluation needs no origin, while the identification of $\operatorname{Aut}_G(X)$ with $G$ depends on one unless $G$ is abelian.
+references:
+- grp.actions.torsor-choice-of-origin

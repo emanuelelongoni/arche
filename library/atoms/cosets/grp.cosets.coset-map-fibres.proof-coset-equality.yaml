@@ -1,0 +1,62 @@
+id: grp.cosets.coset-map-fibres.proof-coset-equality
+kind: proof
+cluster: cosets
+status: draft
+title: Testing which elements represent a coset
+gist: The equality test for two cosets is exactly the membership test for the fibre.
+requires:
+- atom: grp.cosets.coset-map-fibres
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.cosets.coset-map
+  capability: read
+  reason: Evaluate the function at a general element.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Equality with the prescribed coset tests membership.
+- atom: grp.order.kernel-of-a-map
+  capability: read
+  reason: The fibre is defined by a value of the map.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.cosets.coset-map-fibres
+steps:
+- id: test
+  output: For every $g\in G$, $g\in\pi_H^{-1}(\{aH\})$ exactly when $g\in aH$.
+hypotheses:
+- hypothesis: $H\le G$.
+  used_in:
+  - test
+- hypothesis: $a\in G$.
+  used_in:
+  - test
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: Replace equality of outputs by membership in the prescribed coset.
+  span:
+  - test
+parts:
+- id: idea
+  title: The idea
+  reason: Testing a single element reduces an equality of sets to a question about representatives.
+- id: argument
+  title: The argument
+  reason: The coset criterion answers that question in both directions.
+body: |-
+  *The idea*
+
+  Let $H$ be a subgroup of a group $G$ and $a\in G$. To compare the fibre over $aH$ with the subset $aH$, test the same arbitrary element $g\in G$ for membership in both.
+
+  *The argument*
+
+  *Step 1.* For every $g\in G$, $g\in\pi_H^{-1}(\{aH\})$ exactly when $g\in aH$. Using [[grp.cosets.coset-map]] and then [[grp.cosets.coset-equality]] gives
+  $$g\in\pi_H^{-1}(\{aH\})\iff gH=aH\iff g\in aH.$$
+  Two subsets of $G$ with the same elements are equal, so the fibre is $aH$. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Cosets/CosetMapFibres.lean
+  declaration: Arche.Lessons.Cosets.CosetMapFibres.cosetFibre
+  scope: Set extensionality, the quotient equality test and left coset membership for any subgroup.
+references:
+- grp.cosets.coset-equality
+- grp.cosets.coset-map

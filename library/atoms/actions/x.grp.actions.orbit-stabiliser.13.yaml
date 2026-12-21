@@ -2,8 +2,7 @@ id: x.grp.actions.orbit-stabiliser.13
 kind: problem
 cluster: actions
 status: draft
-body: How many permutations in $S_5$ commute with $(1\,2)(3\,4)$? List generators for the subgroup they
-  form.
+body: How many permutations in $S_5$ commute with $(1\,2)(3\,4)$? List generators for the subgroup they form.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 585
@@ -13,3 +12,20 @@ task:
   marking: rule
   form: compute
 references: []
+title: Centralising a double transposition
+gist: Count the commuting permutations and describe generators for their group.
+cue: unnamed
+difficulty:
+- idea
+- coordination
+exercises:
+- atom: grp.actions.conjugation-action
+  capability: select
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: select
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+requires:
+- atom: grp.permutations.cycle-decomposition
+  capability: read
+  reason: The permutation $(1\,2)(3\,4)$ is given as a product of disjoint cycles, and the generators are to be written in the same notation.

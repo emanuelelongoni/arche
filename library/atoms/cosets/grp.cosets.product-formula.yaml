@@ -3,19 +3,21 @@ kind: statement
 cluster: cosets
 status: draft
 body: |-
-  **Theorem (the product formula).**
+  *1. The decomposition*
 
-  1. For any subgroups $H$ and $K$ of any group, $HK$ is the union of the left cosets $hK$ with $h \in H$, and the rule $h(H \cap K) \mapsto hK$ is a bijection from the left cosets of $H \cap K$ in $H$ to the left cosets of $K$ contained in $HK$. So $HK$ is a union of exactly $[H : H \cap K]$ left cosets of $K$.
-  2. If $H$ and $K$ are finite, then
+  Let $H$ and $K$ be subgroups of a group $G$. The set $HK$ is the union of the left cosets $hK$ with $h \in H$, and the rule $h(H \cap K) \mapsto hK$ is a bijection from the left cosets of $H \cap K$ in $H$ to the left cosets of $K$ contained in $HK$. So $HK$ is a disjoint union of exactly $[H : H \cap K]$ left cosets of $K$. This holds in every group, with no finiteness assumed. The rule is the injection of [[grp.cosets.index-of-intersection]], with its image named.
+
+  *2. The count*
+
+  Let $H$ and $K$ be finite subgroups of a group $G$, which itself need not be finite. Then
   $$|HK| = \frac{|H| \cdot |K|}{|H \cap K|} ,$$
   whether or not $HK$ is a subgroup. In particular, if $H \cap K = \lbrace e \rbrace$ then $|HK| = |H| \cdot |K|$.
-
-  The group $G$ itself need not be finite in part 2.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 110
   last: 119
-references: []
+references:
+- grp.cosets.index-of-intersection
 requires:
 - atom: grp.cosets.product-set
   capability: read
@@ -23,3 +25,20 @@ requires:
 - atom: grp.cosets.index
   capability: read
   reason: The number of cosets in the formula is an index in a factor subgroup.
+title: The size of a subgroup product
+gist: A product $HK$ of subgroups is a disjoint union of $[H:H\cap K]$ cosets of $K$, so finite subgroups give
+  $|HK|=|H|\,|K|/|H\cap K|$.
+parts:
+- id: cosets
+  title: 1. The decomposition
+  reason: The correspondence needs no finite orders.
+- id: count
+  title: 2. The count
+  reason: Finite factors give a numerical size for each piece.
+relations:
+- relation: illuminates
+  target: grp.order.uniform-fibres
+  reason: Two finite fibre counts compare the sizes of H and HK.
+- relation: same-idea-as
+  target: grp.cosets.index-of-intersection
+  reason: Part 1 is the injection of that statement with its image named, the cosets of K contained in HK.

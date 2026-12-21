@@ -3,11 +3,19 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof A of part 2: count the pairs.**
+  *The idea*
 
-  *Idea.* Count the set $H \times K$ of pairs in two ways: there are $|H| \cdot |K|$ of them, and they fall into one pile for each element of $HK$, each pile with $|H \cap K|$ pairs.
+  Let $H,K$ be finite subgroups of a group $G$. Count the set $H \times K$ of pairs in two ways: there are $|H| \cdot |K|$ of them, and they fall into one pile for each element of $HK$, each pile with $|H \cap K|$ pairs.
 
-  Let $H$ and $K$ be finite, and let $\mu : H \times K \to HK$ be the map $\mu(h, k) = hk$. It is onto $HK$ by the definition of $HK$. For each $g \in HK$ the set $\mu^{-1}(g)$ of pairs with product $g$ is non-empty, and by the lemma [[grp.cosets.product-fibres]] it has exactly $|H \cap K|$ elements. These sets, one for each $g \in HK$, are disjoint and cover $H \times K$, since each pair has exactly one product. So
+  *The argument*
+
+  *Step 1.* Multiplication maps the pairs onto $HK$. Let $\mu : H \times K \to HK$ be the map $\mu(h, k) = hk$. It is onto $HK$ by the definition of $HK$.
+
+  *Step 2.* Every fibre has $|H \cap K|$ pairs. For each $g \in HK$ the set $\mu^{-1}(g)$ of pairs with product $g$ is non-empty, and by the lemma [[grp.cosets.product-fibres]] it has exactly $|H \cap K|$ elements.
+
+  *Step 3.* The fibres partition the pairs. These sets, one for each $g \in HK$, are disjoint and cover $H \times K$, since each pair has exactly one product.
+
+  *Step 4.* Counting the pairs one fibre at a time gives the formula. By Steps 2 and 3,
 
   $$|H| \cdot |K| = |H \times K| = \sum_{g \in HK} |\mu^{-1}(g)| = |HK| \cdot |H \cap K| ,$$
 
@@ -32,3 +40,53 @@ requires:
 - atom: grp.cosets.product-fibres
   capability: apply
   reason: Every value of multiplication has precisely |H ∩ K| preimages.
+steps:
+- id: s1
+  output: Multiplication maps $H\times K$ onto $HK$.
+- id: s2
+  output: Every fibre has size $|H\cap K|$.
+  after:
+  - s1
+- id: s3
+  output: These fibres partition $H\times K$.
+  after:
+  - s2
+- id: s4
+  output: $|H||K|=|HK||H\cap K|$.
+  after:
+  - s3
+techniques:
+- atom: tech.count-two-ways
+  citation: Count the pairs directly and after grouping by product.
+  span: whole
+- atom: tech.count-by-fibres
+  citation: Add one overlap order for every distinct value.
+  span:
+  - s2
+  - s4
+lean:
+  declaration: Arche.Lessons.Cosets.SubgroupProducts.productCountByMultiplicationFibres
+  path: lean/Arche/Lessons/Cosets/SubgroupProducts.lean
+  scope: 'For finite subgroups H and K of any group: |H|·|K| = |HK|·|H ∩ K| and |HK| = |H|·|K| / |H ∩ K|, by
+    the same route: each fibre of (h, k) ↦ hk is put in bijection with H ∩ K (productFibreByOverlap, from productEqualityThroughOverlap,
+    the lemma), and H × K is counted as the disjoint union of the fibres.'
+title: Counting pairs by their product
+gist: The product size follows by counting pairs according to their product.
+hypotheses:
+- hypothesis: H and K are finite
+  used_in:
+  - s4
+- hypothesis: H and K are subgroups
+  used_in:
+  - s2
+  note: Only through the lemma grp.cosets.product-fibres.
+- hypothesis: HK is a subgroup
+  used_in: []
+  note: Not assumed; s1 needs HK only as the image of multiplication.
+parts:
+- id: idea
+  title: The idea
+  reason: Each element of the product can have several names.
+- id: argument
+  title: The argument
+  reason: The fibre calculation supplies the common multiplicity to divide out.

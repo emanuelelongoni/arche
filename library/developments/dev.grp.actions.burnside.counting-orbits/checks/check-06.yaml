@@ -1,0 +1,24 @@
+id: dev.grp.actions.burnside.counting-orbits.check-06
+development: dev.grp.actions.burnside.counting-orbits
+about:
+  atom: grp.actions.orbit-counting
+capability: explain
+form: choice
+question: |-
+  Take once more $G = \lbrace e,\ (1\,2),\ (3\,4),\ (1\,2)(3\,4) \rbrace$ acting on the points $1, \dots, 5$, and let $F$ be its set of $12$ marks $(g, x)$ with $g \cdot x = x$. Select every map whose fibres all have the same number of elements.
+choice:
+  multiple: true
+  options:
+  - "$F \\to G$, sending $(g, x)$ to $g$"
+  - "$F \\to X$, sending $(g, x)$ to $x$"
+  - "$F \\to \\lbrace \\text{orbits} \\rbrace$, sending $(g, x)$ to the orbit of $x$"
+  answer: [2]
+explanation: |-
+  The fibres of the first map are the rows, of sizes $5, 3, 3, 1$. Those of the second are the columns, of sizes $2, 2, 2, 2, 4$. The fibres of the third are the columns gathered by orbit, of sizes $2 + 2$, $2 + 2$ and $4$: every one has $|G| = 4$ elements. This holds for every action of a finite group: the fibre over an orbit $O$ has $\sum_{y \in O} |G_y| = |G|$ elements.
+lean:
+  path: lean/Arche/Developments/BurnsideCountingOrbits/Check06.lean
+  declaration: Arche.Developments.BurnsideCountingOrbits.Check06.certificate
+  scope: "Decided for the four permutations of Fin 5: F has 12 elements; the fibres over G have sizes 5, 3, 3, 1 and those over X have sizes 2, 2, 2, 2, 4, so neither map is uniform; the fibres over the three orbits all have 4 elements. In general, for a finite group acting on a finite type, the fibre over each orbit has |G| elements."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

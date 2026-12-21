@@ -1,0 +1,61 @@
+id: grp.actions.eg-linear-equation-as-a-torsor
+kind: example
+cluster: actions
+status: draft
+title: The solutions of a linear equation as a torsor
+gist: A consistent linear equation has a solution set on which the kernel acts freely and transitively by addition.
+requires:
+- atom: grp.actions.torsor
+  capability: apply
+  reason: Check nonemptiness and a unique translating element.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: The additive map has fibres that are translates of its kernel.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Vector addition supplies the abelian group operation.
+relations:
+- relation: example-of
+  target: grp.actions.torsor
+  reason: A difference of solutions determines a unique translation.
+- relation: specialises
+  target: grp.homs.fibres-of-homomorphism
+  reason: A linear map preserves addition and the kernel describes each nonempty fibre.
+- relation: illuminates
+  target: grp.actions.torsor-choice-of-origin
+  reason: One solution gives coordinates for all others.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: equation
+  title: The solution set
+  reason: Consistency supplies a point before regularity can be asserted.
+- id: difference
+  title: The unique translation
+  reason: The difference of two solutions removes the inhomogeneous term.
+- id: origin
+  title: Choosing a solution
+  reason: The distinction between existence and choice explains the affine description.
+body: |-
+  *The solution set*
+
+  Let $T:V\to W$ be linear over a field and let $b\in\operatorname{im}T$. Put $S=\{v:T(v)=b\}$ and $N=\ker T$. We need only the additive law $T(u+v)=T(u)+T(v)$, which also gives $T(-v)=-T(v)$. If $u\in N$ and $v\in S$, then $T(u+v)=0+b=b$. Thus $N$ acts by addition on $S$, with the action laws inherited from vector addition.
+
+  *The unique translation*
+
+  If $v,v'\in S$, then $T(v'-v)=b-b=0$. The element $v'-v$ is the only $u$ satisfying $u+v=v'$. In particular only zero fixes a solution. Thus $S$ is an $N$-torsor.
+
+  *Choosing a solution*
+
+  By [[grp.homs.fibres-of-homomorphism]] the nonempty fibre is a coset of $N$ even before we choose an origin. For any $v_0\in S$ we have $S=v_0+N$. Choosing $v_0$ supplies the bijection $N\to S$, $u\mapsto v_0+u$, with inverse $v\mapsto v-v_0$. Different choices give different images of zero. For $b\notin\operatorname{im}T$ the fibre is empty and hence is excluded by the nonemptiness condition in [[grp.actions.torsor]].
+
+  For example, the real equation $x+y=1$ has solution set $S=\{(t,1-t):t\in\mathbb R\}$ and homogeneous solution space $N=\{(t,-t):t\in\mathbb R\}$. Either $(0,1)$ or $(1,0)$ can serve as origin on the same line.
+references:
+- grp.actions.torsor
+- grp.homs.fibres-of-homomorphism
+lean:
+  path: lean/Arche/Lessons/Actions/CommutingTorsors.lean
+  declaration: Arche.Lessons.Actions.CommutingTorsors.solution
+  scope: translations gives the additive action, solution the unique difference, atSolution the parametrisation
+    and inhabitedIff the image condition for any linear map over a field.

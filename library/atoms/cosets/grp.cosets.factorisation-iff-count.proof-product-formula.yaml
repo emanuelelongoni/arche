@@ -1,0 +1,61 @@
+id: grp.cosets.factorisation-iff-count.proof-product-formula
+kind: proof
+cluster: cosets
+status: draft
+title: Testing whether the product fills the group
+gist: Inside a finite group it suffices to compare the size of the product with the order of the group.
+requires:
+- atom: grp.cosets.factorisation-iff-count
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Express the size without listing products.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.cosets.factorisation-iff-count
+steps:
+- id: size
+  output: $HK=G$ if and only if $|HK|=|G|$.
+- id: count
+  output: This is equivalent to $|H|\,|K|=|G|\,|H\cap K|$.
+  after:
+  - size
+hypotheses:
+- hypothesis: $G$ is finite
+  used_in:
+  - size
+  - count
+- hypothesis: $H,K\le G$
+  used_in:
+  - size
+  - count
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: An inclusion and equal finite sizes give equality.
+  span:
+  - size
+parts:
+- id: idea
+  title: The idea
+  reason: Containment reduces the question to size.
+- id: argument
+  title: The argument
+  reason: The product count expresses size in the given orders.
+body: |-
+  *The idea*
+
+  Let $H,K$ be subgroups of a finite group $G$. The inclusion $HK\subseteq G$ is automatic, so only missing elements could prevent equality, and in a finite set a count detects them.
+
+  *The argument*
+
+  *Step 1.* $HK=G$ if and only if $|HK|=|G|$. A subset of a finite set is the whole set exactly when it has as many elements: any element of $G$ missing from $HK$ would make $HK$ strictly smaller than $G$.
+
+  *Step 2.* This is equivalent to $|H|\,|K|=|G|\,|H\cap K|$. By [[grp.cosets.product-formula]], $|HK|=|H|\,|K|/|H\cap K|$. Multiply the equation $|HK|=|G|$ by $|H\cap K|$, which is positive because $H\cap K$ contains $e$. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Cosets/SubgroupProducts.lean
+  declaration: Arche.Lessons.Cosets.SubgroupProducts.factorisationIffCount
+  scope: The finite size criterion via the product count and subset inclusion.
+references:
+- grp.cosets.product-formula

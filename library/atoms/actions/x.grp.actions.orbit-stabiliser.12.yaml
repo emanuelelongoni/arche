@@ -15,3 +15,18 @@ task:
   marking: rule
   form: fill-step
 references: []
+title: A missing stabiliser calculation
+gist: Fill the gap in the subgroup test for a point stabiliser.
+cue: named
+difficulty:
+- notation
+exercises:
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: reconstruct
+requires:
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The set shown to be closed under inverses is the stabiliser $G_x$.
+- atom: grp.actions.action
+  capability: read
+  reason: Of the two equalities next to the blank, the first is the composition law of an action and the second holds because $g^{-1}g=e$ in the group; the identity law of an action gives the last equality of the line.

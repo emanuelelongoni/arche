@@ -3,12 +3,33 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "if a monoid acts on a set, each of its elements acts as a bijection" (the hypothesis that $G$ has inverses, dropped).**
+  *The false claim*
 
-  *Why it is tempting.* Laws (A1) and (A2) make sense for a monoid, a set with an associative product and an identity, and part 1 of [[grp.actions.two-forms-agree]] seems to use only them.
+  If a monoid $M$ acts on $X$, every $m\in M$ acts as a bijection of $X$.
+
+  *Why it is tempting*
+
+  The identity acts as the identity map and a product acts by composition, just as in a group action. The argument in [[grp.actions.two-forms-agree]] can seem to use only those laws. To undo the map for $m$, however, it uses an inverse of $m$.
 source:
   path: lessons/groups/actions/01-actions.md
   first: 314
   last: 322
 references:
 - grp.actions.two-forms-agree
+title: A monoid action need not be by permutations
+gist: An element of an acting monoid can collapse distinct points.
+parts:
+- id: claim
+  title: The false claim
+  reason: The claim carries over to monoids the fact that each element of an acting group permutes the set.
+- id: temptation
+  title: Why it is tempting
+  reason: The proof for groups looks as if it used only the two action laws, and the one place it uses an inverse is easy to miss.
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The two laws of an action are what the claim keeps; the inverses of a group are what it drops.
+relations:
+- relation: illuminates
+  target: grp.actions.monoid-orbit-and-stabiliser
+  reason: The forward orbit in the two-point example exhibits an action by a map that collapses two points.

@@ -3,10 +3,17 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
+  *The setting*
+
   In the group $\mathbb{Z}$ under addition, the product set of two subgroups is written $H + K = \lbrace h + k : h \in H,\ k \in K \rbrace$ and its cosets $a + K$.
 
-  (a) For $H = 4\mathbb{Z}$ and $K = 6\mathbb{Z}$, find $H + K$, the number of cosets of $K$ contained in $H + K$, and $[H : H \cap K]$.
-  (b) The same for $H = 4\mathbb{Z}$ and $K = 10\mathbb{Z}$.
+  *(a)*
+
+  For $H = 4\mathbb{Z}$ and $K = 6\mathbb{Z}$, find $H + K$, the number of cosets of $K$ contained in $H + K$, and $[H : H \cap K]$.
+
+  *(b)*
+
+  The same for $H = 4\mathbb{Z}$ and $K = 10\mathbb{Z}$.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 468
@@ -16,3 +23,30 @@ task:
   marking: rule
   form: compute
 references: []
+title: Sums of integer subgroups
+gist: Interpret the coset decomposition of a sum of two infinite subgroups.
+cue: unnamed
+difficulty:
+- notation
+- coordination
+exercises:
+- atom: grp.cosets.product-formula
+  capability: apply
+- atom: grp.cosets.index-of-intersection
+  capability: apply
+parts:
+- id: setting
+  title: The setting
+  reason: Integer addition gives a model for set products.
+- id: task-a
+  title: (a)
+- id: task-b
+  title: (b)
+  reason: Vary a generator to change their common divisors.
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The sum $H+K$ is the product set in additive notation, as the setting recalls.
+- atom: grp.cosets.index
+  capability: read
+  reason: The third quantity asked for is the index $[H:H\cap K]$.

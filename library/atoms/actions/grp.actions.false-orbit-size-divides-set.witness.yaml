@@ -3,7 +3,7 @@ kind: witness
 cluster: actions
 status: draft
 body: |-
-  The same action: an orbit of size $2$ in a set of size $3$.
+  Let $C_2 = \lbrace e, t \rbrace$ act on a set $X$ with three elements $1, 2, 3$, with $t$ swapping $1$ and $2$ and fixing $3$; this is the action of [[grp.actions.false-all-orbits-same-size.witness]]. The orbit of $1$ has the two elements $1$ and $2$, and $2$ does not divide $|X| = 3$.
 
   *Where the argument fails.* The orbits partition $X$, so their sizes add up to $|X|$. Nothing makes them equal, so nothing makes them divide the total.
 source:
@@ -11,4 +11,5 @@ source:
   first: 280
   last: 288
 refutes: grp.actions.false-orbit-size-divides-set
-references: []
+references:
+- grp.actions.false-all-orbits-same-size.witness

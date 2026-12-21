@@ -3,12 +3,19 @@ kind: comparison
 cluster: actions
 status: draft
 body: |-
-  **Comparing the two proofs.** They rest on the same fact, the lemma, so by the standard of this library they are one idea in two forms, not two ideas. They differ in what they deliver and in what they need.
+  *The common fibre*
 
-  - Proof A gives a bijection, so it works for infinite groups and infinite orbits, and it gives more than a count: the bijection respects the action ($\varphi(k \cdot gH) = k \cdot \varphi(gH)$ where $G$ acts on cosets by $k \cdot gH = kgH$), which is the starting point of [[grp.actions.transitive-is-coset-action]]. For the formula with orders it needs Lagrange's theorem.
-  - Proof B needs $G$ to be finite and gives only the count, but it is self-contained. Applied to a finite group $G$ acting on the left cosets of a subgroup $H$ by $k \cdot gH = kgH$, where the orbit of the coset $H$ is the set of all cosets and its stabiliser is $H$, it gives $|G| = [G : H] \cdot |H|$. That is Lagrange's theorem, so Proof B proves Lagrange's theorem again instead of using it.
+  [[grp.actions.orbit-stabiliser.proof-coset-bijection]] and [[grp.actions.orbit-stabiliser.proof-count-fibres]] rest on the same fact, [[grp.actions.transporter-is-coset]]: the elements of $G$ carrying $x$ to one given point of its orbit form a left coset of $G_x$. So they are one idea in two forms, not two ideas. Both sort the elements of $G$ by the point to which they carry $x$. They differ in what they deliver and in what they need.
 
-  No proof of this theorem by a different idea is known to the writer of this lesson.
+  *What the bijection remembers*
+
+  The coset-bijection proof gives a bijection ([[grp.actions.orbit-stabiliser-bijection]]), so it works for infinite groups and infinite orbits, and it gives more than a count: the bijection respects the action ($\varphi(k \cdot gH) = k \cdot \varphi(gH)$ where $G$ acts on cosets by $k \cdot gH = kgH$), which is the starting point of [[grp.actions.transitive-is-coset-action]]. For the formula with orders, [[grp.actions.orbit-stabiliser-finite-count]], it needs Lagrange's theorem ([[grp.cosets.lagrange]]).
+
+  *What counting avoids*
+
+  The fibre-counting proof needs $G$ to be finite and gives only the count, but it is self-contained. Applied to a finite group $G$ acting on the left cosets of a subgroup $H$ by $k \cdot gH = kgH$, where the orbit of the coset $H$ is the set of all cosets and its stabiliser is $H$, it gives $|G| = [G : H] \cdot |H|$. That is Lagrange's theorem, so the fibre-counting proof proves Lagrange's theorem again instead of using it.
+
+  This use of the independent count is the argument of [[grp.cosets.lagrange.proof-action-on-the-coset-space]].
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 200
@@ -17,4 +24,41 @@ compares:
 - grp.actions.orbit-stabiliser.proof-coset-bijection
 - grp.actions.orbit-stabiliser.proof-count-fibres
 references:
+- grp.actions.orbit-stabiliser-bijection
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbit-stabiliser.proof-coset-bijection
+- grp.actions.orbit-stabiliser.proof-coset-bijection-count
+- grp.actions.orbit-stabiliser.proof-count-fibres
 - grp.actions.transitive-is-coset-action
+- grp.actions.transporter-is-coset
+- grp.cosets.lagrange
+- grp.cosets.lagrange.proof-action-on-the-coset-space
+- grp.cosets.lagrange.proof-cosets-equal-size
+- grp.cosets.lagrange.proof-free-action
+title: Two ways to count an orbit
+gist: A transporter identifies both a coset and a fibre. One reading gives an equivariant bijection, the other
+  counts the group without Lagrange.
+parts:
+- id: fibre
+  title: The common fibre
+  reason: Before the two proofs are told apart, the lemma they share is named.
+- id: bijection
+  title: What the bijection remembers
+  reason: Equivariance explains the usefulness of the bijection beyond counting.
+- id: count
+  title: What counting avoids
+  reason: The direct count can supply Lagrange independently.
+requires:
+- atom: grp.actions.orbit-map
+  capability: read
+  reason: The fibres are indexed by destinations of a chosen point.
+- atom: grp.actions.transporter-is-coset
+  capability: apply
+  reason: The same coset description underlies both arguments.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: The bijection preserves the action as well as cardinality.
+relations:
+- relation: illuminates
+  target: grp.cosets.lagrange.proof-action-on-the-coset-space
+  reason: That proof is the fibre count applied to the action on the cosets of a subgroup, which this comparison names as what the fibre count can do and the bijection cannot.

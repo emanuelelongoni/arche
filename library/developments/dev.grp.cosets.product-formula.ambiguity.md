@@ -2,7 +2,9 @@
 id: dev.grp.cosets.product-formula.ambiguity
 title: How many ways can an element of HK be written?
 status: draft
-trial: stage 1 gluing trial; see docs/vision/gluing-trial.md
+trial: stage 1 gluing trial, iteration 2; see docs/vision/gluing-trial.md
+checks: dev.grp.cosets.product-formula.ambiguity/checks/
+proof_structure: dev.grp.cosets.product-formula.ambiguity/proof-structure.yaml
 purpose: >-
   For a reader who has met the product formula and one proof of it, and wants command of it:
   what the division by |H ∩ K| counts, where each hypothesis is spent, the same count in three
@@ -26,17 +28,11 @@ A formula of this shape says that something has been counted $|H \cap K|$ times 
 
 Everything turns on the set of products.
 
-::atom grp.cosets.product-set
+::atom grp.cosets.set-product
 
-Only the first sentence is needed at once. The rest will be drawn on as we go.
+The product $HK$ consists of all values of the multiplication map. The question is how often each value occurs.
 
-::check
-In $S_3$ take $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$. There are four pairs $(h, k)$. Write down the four products $hk$. How many different elements do you get?
-
-Now take $H = K = A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$. There are nine pairs. How many different products?
-::answer
-In the first case the products are $e$, $(1\,2)$, $(1\,3)$ and $(1\,2)(1\,3) = (1\,3\,2)$: four pairs, four elements, each written once. In the second, $HK = A_3$: nine pairs, three elements. Each element of $A_3$ is written three times, for instance $e = e \cdot e = (1\,2\,3)(1\,3\,2) = (1\,3\,2)(1\,2\,3)$.
-::end
+::check check-01
 
 In the first case $H \cap K$ has one element, and every product is written once. In the second it has three, and every product is written three times. That each element should be written *the same number of times* is not obvious, and it is the whole content of the formula. A sum of unequal contributions would give no formula at all.
 
@@ -48,15 +44,7 @@ $$hk = h'k', \qquad h, h' \in H, \quad k, k' \in K .$$
 
 What can be said about the relation between the two expressions?
 
-::check
-Before reading on: from the equation $hk = h'k'$, produce a single element of $G$ which you can show lies in $H$ and also lies in $K$.
-::answer
-Move the letters from $H$ to the left and the letters from $K$ to the right. Multiplying on the left by $h^{-1}$ and on the right by $k'^{-1}$ gives
-
-$$k k'^{-1} = h^{-1} h' .$$
-
-The right-hand side is built from elements of $H$, the left-hand side from elements of $K$. It is one element, so it lies in $H \cap K$.
-::end
+::check check-02
 
 The equation had the letters of $H$ and of $K$ interleaved. There is essentially one thing to do with such an equation, which is to sort the letters, and sorting them produces an element with two addresses. Call it $x$. Then $h' = hx$, and a line of algebra gives $k' = x^{-1}k$. So any second expression is obtained from the first by passing an element of $H \cap K$ across the gap between the two factors:
 
@@ -68,11 +56,7 @@ Read from right to left, this is something you could have written down at the st
 
 ::atom grp.cosets.product-fibres.proof-solve-for-the-overlap
 
-::check
-In $S_3$ with $H = K = A_3$, start from the expression $(1\,2\,3) = e \cdot (1\,2\,3)$. Use the lemma to write down the other two expressions of $(1\,2\,3)$ as a product, without searching for them.
-::answer
-Pass each $x \in A_3$ across. With $x = (1\,2\,3)$: $\bigl(e \cdot (1\,2\,3),\ (1\,2\,3)^{-1}(1\,2\,3)\bigr) = \bigl((1\,2\,3),\ e\bigr)$. With $x = (1\,3\,2)$: $\bigl((1\,3\,2),\ (1\,3\,2)^{-1}(1\,2\,3)\bigr) = \bigl((1\,3\,2),\ (1\,3\,2)\bigr)$, and indeed $(1\,3\,2)^2 = (1\,2\,3)$.
-::end
+::check check-03
 
 The lemma is usually remembered as a count: each element of $HK$ has $|H \cap K|$ expressions. It says more than that. The set of expressions of a given element is not merely of the same size as $H \cap K$; once one expression has been chosen, the others are *labelled* by the elements of $H \cap K$, with the chosen one labelled by $e$.
 
@@ -84,13 +68,7 @@ Notice what is and is not canonical here. The bijection $\varphi$ depends on the
 
 It is worth going through the proof of the lemma once more with a single question in mind: at which lines did we use that $H$ and $K$ are subgroups, and not merely subsets?
 
-::check
-Find every place in the proof of the lemma where closure of $H$ or $K$ under products or inverses is used. Then say what in the proof used that $G$ is finite, and what used that $HK$ is a subgroup.
-::answer
-Closure is used three times. To see that $x = h^{-1}h'$ lies in $H$ we need $H$ closed under inverses and products; to see that $x = kk'^{-1}$ lies in $K$ we need the same of $K$. In the converse, $hx \in H$ needs closure of $H$ under products, and $x^{-1}k \in K$ needs closure of $K$ under inverses and products. Finally, distinct $x$ give distinct pairs by cancellation in $G$.
-
-Nothing used that $G$ is finite; the lemma holds with infinite cardinals. Nothing used that $HK$ is a subgroup, and in general it is not one.
-::end
+::check check-04
 
 So the subgroup hypothesis is spent entirely on making the fibres uniform. Without it the fibres exist but have different sizes, and no division is possible. Here is the smallest case in which that happens.
 
@@ -122,11 +100,7 @@ The first proof never mentions a coset. That is a merit, but it is also a sign t
 
 For each $h \in H$ the coset $hK$ lies inside $HK$, and $HK$ is the union of these cosets. So $HK$ is made of whole slabs, each a left coset of $K$ and each of size $|K|$. Different $h$ may give the same slab. The size of $HK$ is therefore $|K|$ times the number of distinct slabs, and everything depends on one question.
 
-::check
-For $h, h' \in H$, when is $hK = h'K$? Answer in terms of $h^{-1}h'$, and then say which subgroup of $H$ governs the answer.
-::answer
-$hK = h'K$ exactly when $h^{-1}h' \in K$. Since $h^{-1}h'$ lies in $H$ in any case, this is the condition $h^{-1}h' \in H \cap K$, which says that $h$ and $h'$ lie in the same left coset of $H \cap K$ in $H$. So the slabs correspond to the cosets of $H \cap K$ in $H$.
-::end
+::check check-05
 
 The element $h^{-1}h'$ is the same $x$ as before. In the first proof it was the label on a second expression of one element; here it is the difference between two names for one slab.
 
@@ -150,15 +124,7 @@ We have counted by the fibres of a map out of $H \times K$, and found the fibres
 
 There is a small discrepancy between this and section 1, and it repays attention. The orbit map here is $\pi(h, k) = hk^{-1}$, not our multiplication map $\mu(h, k) = hk$; and its fibre through $(h_0, k_0)$ consists of the pairs $(h_0 x, k_0 x)$, whereas the fibre of $\mu$ through $(h, k)$ consists of the pairs $(hx, x^{-1}k)$. Are these the same fact?
 
-::check
-Let $J : H \times K \to H \times K$ be the bijection $J(h, k) = (h, k^{-1})$. Check that $\mu = \pi \circ J$. Then apply $J$ to a typical member $(hx, x^{-1}k)$ of a fibre of $\mu$, and recognise the result.
-::answer
-$\pi(J(h, k)) = \pi(h, k^{-1}) = h (k^{-1})^{-1} = hk = \mu(h, k)$. And
-
-$$J(hx,\ x^{-1}k) = (hx,\ k^{-1}x) = (h, k^{-1}) \cdot (x, x) .$$
-
-So $J$ carries the fibre of $\mu$ through $(h, k)$ onto the left coset of the diagonal subgroup $\lbrace (x, x) : x \in H \cap K \rbrace$ through $(h, k^{-1})$, and that diagonal subgroup is the stabiliser of $e$.
-::end
+::check check-06
 
 So the first proof *is* the orbit–stabiliser count, written in coordinates in which the second factor has been inverted. This also explains why the resemblance did not hand us a homomorphism: $J$ is a bijection of sets, and inversion in $K$ does not respect multiplication unless $K$ is abelian.
 
@@ -172,15 +138,7 @@ $$(h, k) \longmapsto hgk$$
 
 from $H \times K$ onto the double coset $HgK$. For $g = e$ this is the multiplication map. It is tempting to suppose that the fibres are again of size $|H \cap K|$.
 
-::check
-Before reading on, run the argument of section 1 on the equation $hgk = h'gk'$. Sort the letters as before. In which two subgroups does the resulting element lie?
-::answer
-Multiplying on the left by $h^{-1}$ and on the right by $k'^{-1}g^{-1}$ gives
-
-$$h^{-1}h' = g\,(k k'^{-1})\,g^{-1} .$$
-
-The left side lies in $H$. The right side lies in $gKg^{-1}$, not in $K$. So the element with two addresses lives in $H \cap gKg^{-1}$.
-::end
+::check check-07
 
 ::atom tech.count-two-ways.false-double-coset-size
 

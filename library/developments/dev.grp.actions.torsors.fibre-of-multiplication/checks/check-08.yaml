@@ -1,0 +1,31 @@
+id: dev.grp.actions.torsors.fibre-of-multiplication.check-08
+development: dev.grp.actions.torsors.fibre-of-multiplication
+about:
+  atom: grp.actions.sections-of-a-family-of-torsors
+capability: apply
+form: blanks
+question: |-
+  In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$, acting on $S_3$ by $h \cdot y = yh^{-1}$. The left cosets are $H$, $(1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace$ and $(2\,3)H = \lbrace (2\,3), (1\,3\,2) \rbrace$. Two left transversals are
+  $$T = \lbrace e,\ (1\,3),\ (2\,3) \rbrace, \qquad T' = \lbrace (1\,2),\ (1\,2\,3),\ (2\,3) \rbrace ,$$
+  the images of sections $s$ and $s'$. By part 3 there is exactly one function $c$ from the set of cosets to $H$ with $s'(b) = c(b) \cdot s(b)$ for every coset $b$. Find it.
+blanks:
+  text: |-
+    $c(H) =$ {{1}}, $\quad c\bigl((1\,3)H\bigr) =$ {{2}}, $\quad c\bigl((2\,3)H\bigr) =$ {{3}}.
+  items:
+  - options: ["e", "(1 2)", "(1 3)"]
+    answer: 1
+  - options: ["e", "(1 2)", "(1 3)"]
+    answer: 1
+  - options: ["e", "(1 2)", "(1 3)"]
+    answer: 0
+explanation: |-
+  Since $c(b) \cdot s(b) = s(b)\,c(b)^{-1}$, the value $c(b)$ is the element of $H$ with $s'(b) = s(b)\,c(b)^{-1}$. In the coset $H$: $(1\,2) = e \cdot (1\,2)^{-1}$, so $c(H) = (1\,2)$. In $(1\,3)H$: $(1\,2\,3) = (1\,3)(1\,2) = (1\,3)(1\,2)^{-1}$, so $c = (1\,2)$ again. In $(2\,3)H$ the two transversals have the same element, so $c = e$. The option $(1\,3)$ is not an element of $H$ and cannot be a value of $c$.
+
+  Each value of $c$ is the difference, in one coset, of the new representative from the old. Any function from the three cosets to $H$ may be used, and the left transversals of $H$ form a torsor for the group of such functions: any two transversals have a difference, and no transversal is the origin.
+lean:
+  path: lean/Arche/Developments/TorsorFibreOfMultiplication/Check08.lean
+  declaration: Arche.Developments.TorsorFibreOfMultiplication.Check08.certificate
+  scope: "Decided in Equiv.Perm (Fin 3), with H and the cosets as explicit finsets: the three listed sets partition the group and are the classes of y⁻¹y' ∈ H; T and T' each meet every coset once; s'(b) = s(b)c(b)⁻¹ holds for the stated c, and for each coset the stated value is the only h in the whole group that solves it; (1 3) ∉ H; there are 8 triples with one element from each coset."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

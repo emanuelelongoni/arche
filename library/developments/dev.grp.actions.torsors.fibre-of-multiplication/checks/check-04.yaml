@@ -1,0 +1,31 @@
+id: dev.grp.actions.torsors.fibre-of-multiplication.check-04
+development: dev.grp.actions.torsors.fibre-of-multiplication
+about:
+  atom: grp.actions.torsor
+capability: recognise
+form: choice
+question: |-
+  Which of the following are torsors for the group named? Select all that are.
+choice:
+  multiple: true
+  options:
+  - "$A_3$ acting on $\\lbrace 1, 2, 3 \\rbrace$ by permuting the points"
+  - "$S_3$ acting on $\\lbrace 1, 2, 3 \\rbrace$ by permuting the points"
+  - "$\\mathbb{Z}$ acting on $\\mathbb{R}$ by $n \\cdot t = t + n$"
+  - "$\\mathbb{R}$ acting on $\\mathbb{R}$ by $s \\cdot t = t + s$"
+  - "$S_3$ acting on the set $S_3$ by conjugation, $g \\cdot y = gyg^{-1}$"
+  - "$H = \\lbrace e, (1\\,2) \\rbrace$ acting on the coset $(1\\,3)H$ in $S_3$ by $h \\cdot y = yh^{-1}$"
+  answer: [0, 3, 5]
+explanation: |-
+  In each case ask whether, for any two points, exactly one element of the group carries the first to the second.
+
+  $A_3$ on three points: yes; the difference of $j$ from $i$ is the rotation taking $i$ to $j$. $S_3$ on three points: no; both $(1\,2)$ and $(1\,2\,3)$ carry $1$ to $2$, so the action is not free. $\mathbb{Z}$ on $\mathbb{R}$: no; no integer carries $0$ to $\tfrac12$, so the action is free but not transitive. $\mathbb{R}$ on $\mathbb{R}$: yes; the difference of $t'$ from $t$ is $t' - t$. Conjugation: no; $e$ is carried only to itself, and every element fixes it. The coset $(1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace$: yes; $e$ fixes both points and $(1\,2)$ exchanges them, since $(1\,3)(1\,2) = (1\,2\,3)$.
+
+  The third case is not a torsor, but each of its orbits $t + \mathbb{Z}$ is one. It returns in section 4.
+lean:
+  path: lean/Arche/Developments/TorsorFibreOfMultiplication/Check04.lean
+  declaration: Arche.Developments.TorsorFibreOfMultiplication.Check04.certificate
+  scope: "Each option as a plain formula. (a), (f) decided in Equiv.Perm (Fin 3): exactly one element of A₃ carries i to j; H = {e, (1 2)} is closed, the coset (1 3)H is {(1 3), (1 2 3)}, y ↦ yh⁻¹ keeps it in place and exactly one h ∈ H carries y to y'. (b): (1 2) and (1 2 3) both carry 1 to 2. (c): no integer n has 0 + n = 1/2, and t + n = t forces n = 0. (d): for real t, t' exactly one s has t + s = t'. (e): every g fixes e under conjugation, some g ≠ e, and no g conjugates e to (1 2). The actions are not packaged as MulAction instances."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

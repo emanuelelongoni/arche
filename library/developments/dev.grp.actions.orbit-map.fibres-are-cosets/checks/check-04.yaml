@@ -1,0 +1,29 @@
+id: dev.grp.actions.orbit-map.fibres-are-cosets.check-04
+development: dev.grp.actions.orbit-map.fibres-are-cosets
+about:
+  atom: grp.actions.orbit-map
+capability: recognise
+form: choice
+question: |-
+  Let $S_3$ act on the set $S_3$ by conjugation, $g \cdot a = g a g^{-1}$, and take the point $a = (1\,2)$. The orbit map is $\omega(g) = g\,(1\,2)\,g^{-1}$, a map from the group $S_3$ to the group $S_3$. Which description of $\omega$ is correct?
+choice:
+  multiple: false
+  options:
+  - "It is a homomorphism, and its non-empty fibres are the cosets of its kernel."
+  - "It is not a homomorphism. Its non-empty fibres are the three left cosets of $\\lbrace e, (1\\,2) \\rbrace$."
+  - "It is not a homomorphism, and its non-empty fibres have different sizes."
+  - "It is not a homomorphism. Its non-empty fibres are the two cosets of $A_3$."
+  answer: [1]
+explanation: |-
+  $\omega(e) = (1\,2) \ne e$, and a homomorphism sends $e$ to $e$. So $\omega$ is not a homomorphism, although its domain and its target are both groups.
+
+  Its image is the orbit of $(1\,2)$, the three transpositions. The stabiliser of $(1\,2)$ is the set of $g$ with $g\,(1\,2)\,g^{-1} = (1\,2)$, which is $C = \lbrace e, (1\,2) \rbrace$. By the lemma the non-empty fibres are left cosets of $C$:
+  $$\omega^{-1}\bigl((1\,2)\bigr) = C, \qquad \omega^{-1}\bigl((1\,3)\bigr) = \lbrace (2\,3), (1\,3\,2) \rbrace = (2\,3)\,C, \qquad \omega^{-1}\bigl((2\,3)\bigr) = \lbrace (1\,3), (1\,2\,3) \rbrace = (1\,3)\,C .$$
+  Each has two elements. The cosets of $A_3$ have three elements each, and $\omega$ is not constant on $A_3$: $\omega(e) = (1\,2)$ and $\omega\bigl((1\,2\,3)\bigr) = (2\,3)$.
+lean:
+  path: lean/Arche/Developments/OrbitMapFibres/Check04.lean
+  declaration: Arche.Developments.OrbitMapFibres.Check04.certificate
+  scope: "Decided in Equiv.Perm (Fin 3): ω(e) ≠ e and no homomorphism S₃ → S₃ equals ω; the image is the three transpositions; C = {e, (1 2)} is the stabiliser; every non-empty fibre is a left coset gC (the fibre over ω(g), for each g), there are three such cosets, and each non-empty fibre has two elements; ω is not constant on A₃ and no fibre is A₃. Each wrong option is refuted."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

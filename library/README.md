@@ -6,6 +6,8 @@ Writers (Fable, in Claude Code) use the [group atom skill](../.claude/skills/wri
 
 ## Reading a record
 
+A new atom follows [the contract](CONTRACT.md): a title and gist, a body that stands alone, named parts, and for a proof its steps, the hypotheses each step uses and its techniques with their spans. The inherited records below mostly predate it.
+
 - `kind`, `id`, `cluster`, `body` and `source` identify the item and its origin. All records from this migration are drafts. For extracted material the inclusive line range locates the parent passage at the revision in [the source manifest](migration/revision.json). Several children can share a parent passage. A source marked `original: true` is Archē’s own writing; its path names the evidence note that describes it, and it has no `part`.
 - `proves`, `solves` and `refutes` have exact target IDs. A witness can name the reusable mathematical object it uses. A comparison can name several proofs. Each local proof step can name preceding steps and a technique occurrence.
 - `requires` names a capability on a particular atom and gives the reason. Missing requirements are unassessed. A learner-facing consumer needs positive evidence for the complete prerequisite set before unlocking the corresponding material. The imported parent lesson's assumptions are historical evidence only.

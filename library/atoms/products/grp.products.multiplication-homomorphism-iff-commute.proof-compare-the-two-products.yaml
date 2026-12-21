@@ -1,0 +1,70 @@
+id: grp.products.multiplication-homomorphism-iff-commute.proof-compare-the-two-products
+kind: proof
+cluster: products
+status: draft
+body: |-
+  **Proof of [[grp.products.multiplication-homomorphism-iff-commute]], by comparing $\mu$ of a product with the product of the values.**
+
+  *Idea.* For two pairs, $\mu$ of their product is $hh'kk'$ and the product of their values is $hkh'k'$. These differ only in the order of the middle letters $k$ and $h'$.
+
+  *Step 1. The two sides.* For $(h, k), (h', k') \in H \times K$ the product in $H \times K$ is $(hh', kk')$, so
+  $$\mu\bigl((h, k)(h', k')\bigr) = hh'kk', \qquad \mu(h, k)\,\mu(h', k') = hkh'k' .$$
+  If they are equal, cancelling $h$ on the left and $k'$ on the right gives $h'k = kh'$; conversely, if $h'k = kh'$, multiplying by $h$ on the left and $k'$ on the right gives back the equality. So they are equal exactly when $h'k = kh'$.
+
+  *Step 2. If $H$ and $K$ commute elementwise, $\mu$ is a homomorphism.* Then $h'k = kh'$ for every $h' \in H$ and $k \in K$, so by step 1 the two sides agree for all pairs.
+
+  *Step 3. If $\mu$ is a homomorphism, $H$ and $K$ commute elementwise.* Let $h' \in H$ and $k \in K$, and apply step 1 to the pairs $(e, k)$ and $(h', e)$: the two sides agree by hypothesis, so $h'k = kh'$.
+
+  *Step 4. The image.* The values of $\mu$ are the products $hk$, so its image is $HK$. The image of a homomorphism is a subgroup ([[grp.homs.kernel-image-subgroups]]), so $HK$ is a subgroup.
+
+  *Step 5. The kernel.* $\mu(h, k) = e$ means $h = k^{-1}$. Then $h$ lies in $H$, and in $K$ as the inverse of an element of $K$. So the kernel is $\lbrace (x, x^{-1}) : x \in H \cap K \rbrace$, and every such pair lies in it. The map $x \mapsto (x, x^{-1})$ from $H \cap K$ onto the kernel is injective. It is a homomorphism: for $x, y \in H \cap K$, $(x, x^{-1})(y, y^{-1}) = (xy, x^{-1}y^{-1})$, and $x^{-1}y^{-1} = y^{-1}x^{-1} = (xy)^{-1}$ because $x^{-1} \in H$ commutes with $y^{-1} \in K$. $\blacksquare$
+source:
+  path: library/evidence/uniform-fibres.md
+  original: true
+references:
+- grp.products.multiplication-homomorphism-iff-commute
+- grp.homs.kernel-image-subgroups
+proves: grp.products.multiplication-homomorphism-iff-commute
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Step 1 multiplies two pairs coordinatewise.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Step 1 cancels h on the left.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Step 1 cancels k' on the right.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Steps 2 and 3 test the defining equation of a homomorphism on all pairs and on two chosen pairs.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Step 4 concludes that the image HK is a subgroup.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: The kernel is parametrised by H n K.
+steps:
+- id: s1
+  output: mu of a product is hh'kk', the product of values is hkh'k'; they agree iff h'k = kh'.
+- id: s2
+  output: If H and K commute elementwise, mu is a homomorphism.
+  after:
+  - s1
+- id: s3
+  output: If mu is a homomorphism, testing (e,k) and (h',e) gives h'k = kh'.
+  after:
+  - s1
+- id: s4
+  output: The image is HK, a subgroup.
+  after:
+  - s2
+- id: s5
+  output: 'The kernel is {(x, x^-1) : x in H n K}, isomorphic to H n K.'
+  after:
+  - s2
+lean:
+  declaration: Arche.Lessons.Products.MultiplicationHomomorphism.directByComparing
+  path: lean/Arche/Lessons/Products/MultiplicationHomomorphism.lean
+  scope: 'Follows steps 1 to 5: compareProducts cancels the outer letters, the test pairs (1, k) and (h'',
+    1) give the converse, then the image HK and the kernel with its isomorphism to H n K.'

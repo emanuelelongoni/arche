@@ -1,0 +1,30 @@
+id: dev.grp.actions.torsors.fibre-of-multiplication.check-06
+development: dev.grp.actions.torsors.fibre-of-multiplication
+about:
+  atom: grp.actions.torsor-choice-of-origin
+capability: apply
+form: table
+question: |-
+  Let $X$ be the set $S_3$ with $S_3$ acting on it by left multiplication, $g \cdot x = gx$, and let $x_0 = e$. This is a torsor for $S_3$. Count the maps described in each row.
+table:
+  columns: ["Number"]
+  rows:
+  - label: "Equivariant maps $f \\colon X \\to X$"
+    answers: [6]
+  - label: "Equivariant maps $f \\colon X \\to X$ with $f(x_0) = x_0$"
+    answers: [1]
+  - label: "Elements $g \\in S_3$ for which the map $x \\mapsto g \\cdot x$ is equivariant"
+    answers: [1]
+explanation: |-
+  By part 3 the equivariant maps of $X$ are the six bijections $\Theta_{x_0}(b)$, $b \in S_3$. An equivariant map is determined by its value at $x_0$, and that value may be any of the six points; so exactly one of them fixes $x_0$, the identity. No point of $X$ is fixed by all the symmetries of $X$, and so no point can be singled out by the torsor structure.
+
+  The map $x \mapsto g \cdot x$ is equivariant when $g \cdot (h \cdot x) = h \cdot (g \cdot x)$ for all $h$ and $x$, that is, when $(gh) \cdot x = (hg) \cdot x$; since the action is free this says $gh = hg$ for all $h$. The centre of $S_3$ is trivial, so only $g = e$ qualifies. The six symmetries of $X$ are therefore not the six maps by which $S_3$ acts, apart from the identity.
+
+  The question was put for one torsor, but nothing in the answer used which one. By part 1 any $S_3$-torsor with a chosen point is carried to this one by an equivariant bijection that sends the chosen point to $e$, and equivariant maps correspond under it; so the three numbers are the same for every torsor for $S_3$ and every point of it.
+lean:
+  path: lean/Arche/Developments/TorsorFibreOfMultiplication/Check06.lean
+  declaration: Arche.Developments.TorsorFibreOfMultiplication.Check06.certificate
+  scope: "The check as asked: Equiv.Perm (Fin 3) acting on itself by left multiplication, x₀ = e. The equivariant self-maps are in bijection with the group by f ↦ f(e), so there are 6 (as Nat.card and as Fintype.card with classical decidability), each bijective; one with f(e) = e is the identity; and x ↦ gx is equivariant exactly when g = e. The last paragraph of the explanation, that the numbers are the same for every S₃-torsor, is not certified here; it rests on part 1 of grp.actions.torsor-choice-of-origin."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

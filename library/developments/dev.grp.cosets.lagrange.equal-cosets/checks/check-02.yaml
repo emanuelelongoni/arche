@@ -1,0 +1,27 @@
+id: dev.grp.cosets.lagrange.equal-cosets.check-02
+development: dev.grp.cosets.lagrange.equal-cosets
+about:
+  atom: grp.cosets.coset-equality
+capability: apply
+form: choice
+question: |-
+  In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$ and $a = (1\,3)$. Products are composed from right to left, so $(1\,3)(1\,2) = (1\,2\,3)$. Without listing the coset $aH$, use condition (ii) of the proposition to decide which of the following elements $b$ satisfy $bH = aH$. Select all that do.
+choice:
+  multiple: true
+  options:
+  - '$b = (1\,2\,3)$'
+  - '$b = (1\,3\,2)$'
+  - '$b = (2\,3)$'
+  - '$b = (1\,3)$'
+  answer: [0, 3]
+explanation: |-
+  Condition (ii) asks whether $a^{-1} b \in H$, and here $a^{-1} = (1\,3)$. The four products are
+  $$(1\,3)(1\,2\,3) = (1\,2), \qquad (1\,3)(1\,3\,2) = (2\,3), \qquad (1\,3)(2\,3) = (1\,3\,2), \qquad (1\,3)(1\,3) = e .$$
+  Only the first and the last lie in $H = \lbrace e, (1\,2) \rbrace$. So $bH = aH$ for $b = (1\,2\,3)$ and for $b = (1\,3)$, and for neither of the other two. This agrees with the table at the start, where $(1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace$. One membership test replaced the comparison of two sets.
+lean:
+  path: lean/Arche/Developments/LagrangeEqualCosets/Check02.lean
+  declaration: Arche.Developments.LagrangeEqualCosets.Check02.certificate
+  scope: "In Equiv.Perm (Fin 3) with H = {1, (1 2)} and a = (1 3): bH = aH if and only if a⁻¹b ∈ H, for every b; the cosets of (1 2 3) and (1 3) equal aH and those of (1 3 2) and (2 3) do not; the four products a⁻¹b are as the explanation states."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

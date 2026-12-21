@@ -19,3 +19,18 @@ task:
   marking: rule
   form: fill-step
 references: []
+title: A missing common point
+gist: Complete the argument that two cosets meet when the factors fill the group.
+cue: named
+difficulty:
+- notation
+exercises:
+- atom: grp.cosets.intersection-of-cosets
+  capability: reconstruct
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The statement proved is that the left cosets $aH$ and $bK$ have a common element.
+- atom: grp.cosets.factorisation
+  capability: read
+  reason: The hypothesis $G=HK$ is used in line 1 to write $a^{-1}b$ as a product $hk$.

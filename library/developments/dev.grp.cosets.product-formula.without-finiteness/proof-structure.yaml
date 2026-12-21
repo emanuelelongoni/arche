@@ -1,0 +1,16 @@
+# Steps, hypothesis uses and identified technique spans are held by the corresponding proof atoms.
+# Development-specific checks and observations remain here.
+proofs:
+  grp.cosets.index-of-intersection.proof-inject-cosets:
+    proves: grp.cosets.index-of-intersection
+    certified_by_check:
+      check: dev.grp.cosets.product-formula.without-finiteness.check-02
+      coverage: partial
+      covers:
+      - criterion
+      - well-defined
+      - injective
+      - onto
+      note: The check proves the coset criterion, that the assignment on classes is well defined and injective,
+        and both directions of the unrestricted surjectivity test. It omits the image description and index
+        comparisons.

@@ -3,19 +3,23 @@ kind: proof
 cluster: series
 status: draft
 body: |-
-  **Proof B of the order formula: every element has a normal form.**
+  *The idea*
 
-  *Idea.* Choose one representative of each coset at each level. Then every element of $G$ is, in exactly one way, a product of one chosen representative from each level followed by an element of the last term; count the products.
+  Choose one representative of each coset at each level. Then every element of $G$ is, in exactly one way, a product of one chosen representative from each level followed by an element of the last term; count the products.
 
-  For each $i < n$ choose a left transversal $T_i$ of $G_{i+1}$ in $G_i$: a set containing exactly one element of each left coset of $G_{i+1}$ in $G_i$ ([[grp.cosets.transversal]]). Then $|T_i| = [G_i : G_{i+1}]$, and $T_i$ is not empty, because $G_{i+1}$ is itself one of the cosets. Define
+  *The argument*
+
+  *Step 1.* The successive transversals define a map to $G/G_n$. Let $G=G_0\ge G_1\ge\cdots\ge G_n$ be a descending chain. For each $i < n$ choose a left transversal $T_i$ of $G_{i+1}$ in $G_i$: a set containing exactly one element of each left coset of $G_{i+1}$ in $G_i$ ([[grp.cosets.transversal]]). Then $|T_i| = [G_i : G_{i+1}]$, and $T_i$ is not empty, because $G_{i+1}$ is itself one of the cosets. Define
 
   $$\Phi : T_0 \times T_1 \times \cdots \times T_{n-1} \to \lbrace \text{left cosets of } G_n \text{ in } G \rbrace, \qquad (t_0, \dots, t_{n-1}) \mapsto t_0 t_1 \cdots t_{n-1}\, G_n .$$
 
-  *$\Phi$ is surjective.* Let $g \in G$. Since $g \in G_0$, it lies in exactly one left coset of $G_1$ in $G_0$; let $t_0 \in T_0$ be the representative of that coset, so $g \in t_0 G_1$ and $g_1 = t_0^{-1} g$ lies in $G_1$. Repeat with $g_1$ in place of $g$: there is $t_1 \in T_1$ with $g_2 = t_1^{-1} g_1 \in G_2$. After $n$ steps, $g_n = t_{n-1}^{-1} \cdots t_1^{-1} t_0^{-1} g$ lies in $G_n$, so $g = t_0 t_1 \cdots t_{n-1} g_n$ and $g G_n = t_0 \cdots t_{n-1} G_n = \Phi(t_0, \dots, t_{n-1})$.
+  *Step 2.* The map is surjective. Let $g \in G$. Since $g \in G_0$, it lies in exactly one left coset of $G_1$ in $G_0$; let $t_0 \in T_0$ be the representative of that coset, so $g \in t_0 G_1$ and $g_1 = t_0^{-1} g$ lies in $G_1$. Repeat with $g_1$ in place of $g$: there is $t_1 \in T_1$ with $g_2 = t_1^{-1} g_1 \in G_2$. After $n$ steps, $g_n = t_{n-1}^{-1} \cdots t_1^{-1} t_0^{-1} g$ lies in $G_n$, so $g = t_0 t_1 \cdots t_{n-1} g_n$ and $g G_n = t_0 \cdots t_{n-1} G_n = \Phi(t_0, \dots, t_{n-1})$.
 
-  *$\Phi$ is injective,* by induction on $n$; for $n = 0$ both sides have one element. Suppose $t_0 t_1 \cdots t_{n-1} G_n = u_0 u_1 \cdots u_{n-1} G_n$ with $t_i, u_i \in T_i$. Then $u_0 u_1 \cdots u_{n-1} = t_0 t_1 \cdots t_{n-1} h$ for some $h \in G_n$. Every $t_i$ and $u_i$ with $i \ge 1$ lies in $G_i \le G_1$, and $h \in G_n \le G_1$; so the element $x = u_0 (u_1 \cdots u_{n-1}) = t_0 (t_1 \cdots t_{n-1} h)$ lies in both $u_0 G_1$ and $t_0 G_1$. Two left cosets with a common element are equal, so $u_0 G_1 = t_0 G_1$, and since $T_0$ holds only one element of each coset, $u_0 = t_0$. Cancelling it leaves $t_1 \cdots t_{n-1} G_n = u_1 \cdots u_{n-1} G_n$, an equality of cosets of $G_n$ in $G_1$ for the chain $G_1 \ge \cdots \ge G_n$ of $n - 1$ steps, and the induction hypothesis gives $t_i = u_i$ for every $i \ge 1$.
+  *Step 3.* The coordinates are unique. We prove injectivity by induction on $n$. For $n = 0$ both sides have one element. Suppose $t_0 t_1 \cdots t_{n-1} G_n = u_0 u_1 \cdots u_{n-1} G_n$ with $t_i, u_i \in T_i$. Then $u_0 u_1 \cdots u_{n-1} = t_0 t_1 \cdots t_{n-1} h$ for some $h \in G_n$. Every $t_i$ and $u_i$ with $i \ge 1$ lies in $G_i \le G_1$, and $h \in G_n \le G_1$; so the element $x = u_0 (u_1 \cdots u_{n-1}) = t_0 (t_1 \cdots t_{n-1} h)$ lies in both $u_0 G_1$ and $t_0 G_1$. Two left cosets with a common element are equal, so $u_0 G_1 = t_0 G_1$, and since $T_0$ holds only one element of each coset, $u_0 = t_0$. Cancelling it leaves $t_1 \cdots t_{n-1} G_n = u_1 \cdots u_{n-1} G_n$, an equality of cosets of $G_n$ in $G_1$ for the chain $G_1 \ge \cdots \ge G_n$ of $n - 1$ steps, and the induction hypothesis gives $t_i = u_i$ for every $i \ge 1$.
 
-  So $\Phi$ is a bijection and $[G : G_n] = |T_0| \cdot |T_1| \cdots |T_{n-1}|$, the product of the indices, as an equality of cardinals. A product of finitely many non-empty sets is finite exactly when each of them is, which gives statement 1. Statement 2 follows from statement 1 as in Proof A. $\blacksquare$
+  *Step 4.* Taking sizes gives the index formula and the order formula for a subnormal series. So $\Phi$ is a bijection and $[G : G_n] = |T_0| \cdot |T_1| \cdots |T_{n-1}|$, the product of the indices, as an equality of cardinals. A product of finitely many non-empty sets is finite exactly when each of them is, which gives the finiteness criterion. Now suppose the chain is subnormal and $G_n=\lbrace e\rbrace$. Every coset of $G_n$ is a singleton, so the total index $[G:G_n]$ is $|G|$. Because $G_{i+1}$ is normal in $G_i$, the cosets counted by $[G_i:G_{i+1}]$ are exactly the elements of the quotient group $G_i/G_{i+1}$. Thus $G$ is finite exactly when every factor is finite, and
+  $$|G|=\prod_{i=0}^{n-1}|G_i/G_{i+1}|.$$
+  A trivial quotient contributes the multiplicative identity and can be omitted. $\blacksquare$
 source:
   path: lessons/groups/series/02-series-and-refinements.md
   first: 220
@@ -30,6 +34,7 @@ scope_review: reconciled
 references:
 - grp.cosets.quotient-group
 - grp.cosets.transversal
+- grp.cosets.transversal-unique-factorisation
 annotations:
   uses_note:
   - '[[grp.cosets.transversal]], [[grp.cosets.quotient-group]].'
@@ -40,10 +45,62 @@ requires:
   capability: apply
   reason: Choose unique representatives at each subgroup inclusion and peel them off from the left to get the
     normal form.
-- atom: grp.cosets.coset
+- atom: grp.cosets.coset-equality
   capability: apply
   reason: Identify equal cosets from a common element when proving uniqueness of the first representative.
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: Read each quotient's cardinality as the relevant index to recover the order formula for a subnormal
     series.
+- atom: grp.cosets.transversal-unique-factorisation
+  capability: apply
+  reason: Steps 2 and 3 carry its one-inclusion factorisation $g=th$, and its uniqueness, down the whole chain.
+title: Coordinates along a subgroup chain
+gist: Tuples of successive representatives count the total index and give the order of a group from its series
+  factors.
+steps:
+- id: s1
+  output: The successive transversals define a map to $G/G_n$.
+- id: s2
+  output: The map is surjective.
+- id: s3
+  output: The coordinates are unique.
+- id: s4
+  output: $[G:G_n]=\prod_{i<n}[G_i:G_{i+1}]$. For a subnormal series ending at the identity, $|G|=\prod_{i<n}|G_i/G_{i+1}|$,
+    finite exactly when each factor is finite.
+hypotheses:
+- hypothesis: The chain consists of nested subgroups
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: There are finitely many inclusions
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: The series is subnormal and ends at the identity for the order statement
+  used_in:
+  - s4
+techniques:
+- atom: tech.choose-a-transversal
+  span:
+  - s1
+  citation: Choose a transversal for each successive inclusion to define the coordinates.
+parts:
+- id: idea
+  title: The idea
+  reason: Each inclusion supplies one coordinate.
+- id: argument
+  title: The argument
+  reason: Proving the tuple bijection precedes using normality to read indices as quotient orders.
+lean:
+  path: lean/Arche/Lessons/Cosets/ChainCoordinates.lean
+  declaration: Arche.Lessons.Cosets.ChainCoordinates.orderFromFactors
+  scope: For any descending chain starting at the whole group, normalForm proves existence and uniqueness of
+    the tuple by removing the first chosen representative. coordinates gives the coset equivalence, cardinalProduct
+    the unrestricted product, and orderFromFactors the finiteness equivalence and the numerical product. Ending
+    at the trivial subgroup gives the order of the group, also with factors of order one removed. The coset
+    types underlie the quotient groups in the subnormal case.

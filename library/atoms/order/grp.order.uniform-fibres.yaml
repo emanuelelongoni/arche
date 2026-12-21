@@ -5,15 +5,17 @@ status: draft
 body: |-
   *1. The bijection*
 
-  Let $f:X\to Y$ be a map and $F$ a set. Suppose each nonempty fibre is in bijection with $F$. For every $y\in f(X)$ supply a bijection $\beta_y:f^{-1}(y)\to F$. Then the following map is a bijection.
+  Let $f:X\to Y$ be a map and $F$ a set. For each $y\in f(X)$ let a bijection $\beta_y:f^{-1}(y)\to F$ be given. Then the following map is a bijection.
   $$
    \Phi:X\longrightarrow f(X)\times F,\qquad x\longmapsto(f(x),\beta_{f(x)}(x)).
   $$
   The first coordinate names the fibre and the second distinguishes its points. Only the image occurs because points outside it have empty fibres.
 
-  Finitely many choices can be made successively. For arbitrary families the axiom of choice suffices, though particular maps can supply the bijections themselves. The identity map, for example, has singleton fibres with a unique labelling by a fixed singleton.
+  Changing any $\beta_y$ changes the second coordinate of some point and hence changes $\Phi$. In general $f$ alone singles out no such family.
 
-  Given one family, it is unique precisely when $f(X)$ is empty or $F$ has at most one element. Otherwise one can interchange two labels in one fibre.
+  If each fibre over the image admits a bijection with $F$ and $f(X)$ is finite, one can choose the bijections successively. For arbitrary families the axiom of choice suffices, though particular maps can supply the bijections themselves. The identity map of an infinite set, for example, has singleton fibres with a unique labelling by a fixed singleton.
+
+  When a family exists, it is the only one precisely when $f(X)$ is empty or $F$ has at most one element. Indeed, an empty image leaves no choices, and a singleton admits just one labelling by a fixed singleton. Otherwise choose a fibre over the image and interchange two labels after applying its $\beta_y$. This gives a second family.
 
   *2. The count*
 

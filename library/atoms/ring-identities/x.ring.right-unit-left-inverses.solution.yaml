@@ -1,0 +1,79 @@
+id: x.ring.right-unit-left-inverses.solution
+kind: solution
+cluster: ring-identities
+status: draft
+title: Invert the defect of a left identity
+gist: Testing the discrepancy in the missing identity law makes associativity decisive.
+body: |-
+  *Answer*
+
+  The element $e$ is a two-sided identity. For every nonzero $a$ there is a $b$ with $ba=e=ab$.
+
+  *Argument*
+
+  *Step 1.* $e$ is nonzero. Choose $u$ nonzero. If $e=0$, then $u=ue=u0=0$. Absorption by zero follows by distributing over $0+0$ and cancelling, without an identity.
+
+  *Step 2.* $ea=a$ for every $a$. If $ea-a$ were nonzero, choose $x$ with $x(ea-a)=e$. But $x(ea-a)=(xe)a-xa=xa-xa=0$, contradicting the nonzero identity.
+
+  *Step 3.* For $a$ nonzero and $ba=e$, the element $b$ is nonzero. Indeed $b=0$ would give $e=0a=0$. We can therefore choose $c$ with $cb=e$.
+
+  *Step 4.* $ab=e$. Compare the products by writing $c=ce=c(ba)=(cb)a=ea=a$. Substituting $a$ for $c$ in $cb=e$ finishes the proof. $\blacksquare$
+requires:
+- atom: ring.one-sided-identity
+  capability: apply
+  reason: Use the right identity on x before the left identity has been established.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: Argument
+steps:
+- id: s1
+  title: Exclude a zero identity
+  output: $e$ is nonzero.
+- id: s2
+  title: Test the discrepancy
+  output: $ea=a$ for every $a$.
+  after:
+  - s1
+- id: s3
+  title: Make a second inversion legitimate
+  output: For $a$ nonzero and $ba=e$, the element $b$ is nonzero.
+  after:
+  - s2
+- id: s4
+  title: Reassociate three factors
+  output: $ab=e$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: The associative ring is nonzero
+  used_in:
+  - s1
+- hypothesis: Addition is a group and multiplication distributes
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: Multiplication is associative
+  used_in:
+  - s2
+  - s4
+- hypothesis: e acts as a right identity
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: Each nonzero element has a left inverse relative to e
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/Axioms.lean
+  declaration: Arche.RingAxioms.division
+  scope: Exclude zero, invert the defect, prove the first inverse nonzero and invert it again.
+solves: x.ring.right-unit-left-inverses

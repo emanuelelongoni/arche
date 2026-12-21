@@ -285,6 +285,7 @@ import Arche.Lessons.Indets
 import Arche.Lessons.Fixing
 import Arche.Lessons.FixingByRelation
 import Arche.Lessons.TowerReturn
+import Arche.Lessons.Rings.Axioms
 import Arche.Lessons.Rings.Centralisers
 import Arche.Lessons.Rings.CoprimeLists
 import Arche.Lessons.Rings.Eisenstein

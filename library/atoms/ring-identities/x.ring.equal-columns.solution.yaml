@@ -1,0 +1,52 @@
+id: x.ring.equal-columns.solution
+kind: solution
+cluster: ring-identities
+status: draft
+title: Test the two coordinate columns
+gist: The same candidate would have to reproduce two different coordinate vectors.
+body: |-
+  *Answer*
+
+  There is no left identity.
+
+  *Argument*
+
+  *Step 1.* A proposed left identity $D(x,y)$ must have $x=y=0$. Write $D(a,b)$ for the matrix with both columns given by $a,b$. By [[ring.equal-columns]], $D(x,y)D(a,b)=D(x(a+b),y(a+b))$. Taking $(a,b)=(0,1)$ forces $x=0$ from the first row. Taking $(1,0)$ forces $y=0$ from the second.
+
+  *Step 2.* The zero matrix fails the left identity law. Its product with $D(1,0)$ is zero, whereas the required first entry is one. $\blacksquare$
+requires:
+- atom: ring.equal-columns
+  capability: apply
+  reason: Choose common columns whose sum of entries is one but whose first entries differ.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: Argument
+steps:
+- id: s1
+  title: Use two inputs
+  output: A proposed left identity $D(x,y)$ must have $x=y=0$.
+- id: s2
+  title: Test the only candidate
+  output: The zero matrix fails the left identity law.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The family consists of all real matrices with two equal columns
+  used_in:
+  - s1
+  - s2
+- hypothesis: The candidate acts as a left identity
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Axioms.lean
+  declaration: Arche.RingAxioms.dupLeft
+  scope: Two coordinate tests force both parameters to zero, contradicting the first entry.
+solves: x.ring.equal-columns

@@ -1,0 +1,41 @@
+id: ring.multiples-and-powers
+kind: definition
+cluster: ring-identities
+status: draft
+title: Sums, multiples and powers
+gist: A zero count gives the neutral element of the operation being repeated.
+body: |-
+  *Addition*
+
+  Let $R$ be a ring with identity. Subtraction means $a-b=a+(-b)$. For subsets $X,Y$ of $R$, put $X+Y=\{x+y\mid x\in X,\ y\in Y\}$. This set is empty if either input is empty, because a sum needs a choice from each.
+
+  For $n>0$ the multiple $na$ adds $n$ copies of $a$. Set $0a=0$ and $(-n)a=-(na)$. Under [[grp.foundations.integer-powers]] the additive group supplies these conventions and $(m+n)a=ma+na$ for integers $m,n$.
+
+  *Multiplication*
+
+  Use $a^0=1$ even at $a=0$, and $a^{n+1}=a^n a$ for natural $n$. The law $a^{m+n}=a^m a^n$ for natural exponents comes from [[grp.foundations.powers-in-a-monoid]]. To extend it to all integers, require a two-sided inverse $u$ with $au=ua=1$. Then $a$ is called a unit and $a^{-n}=u^n$ for $n>0$. The integer exponent law is [[grp.foundations.laws-of-exponents]] applied in the group supplied by [[grp.foundations.units-of-a-monoid]]. No inverse is needed to form a negative multiple.
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Distinguish the neutral elements for repetitions of the two ring operations.
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: Use additive inverses for negative multiples and multiplicative inverses only for units.
+- atom: grp.foundations.powers-in-a-monoid
+  capability: apply
+  reason: Concatenating finite products gives the nonnegative exponent law.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Combine signed exponents only after restricting the product to units.
+- atom: grp.foundations.units-of-a-monoid
+  capability: apply
+  reason: Pass from the multiplicative monoid of the ring to its invertible elements.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []
+parts:
+- id: addition
+  title: Addition
+- id: multiplication
+  title: Multiplication

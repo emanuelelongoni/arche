@@ -1,0 +1,55 @@
+id: x.ring.one-minus.solution
+kind: solution
+cluster: ring-identities
+status: draft
+title: Recognise the opposite of a product
+gist: A proposed negative is determined by the sum it makes with the original product.
+body: |-
+  *Answer*
+
+  Negating either factor gives the additive inverse of $ab$.
+
+  *Argument*
+
+  *Step 1.* $(-a)b=-(ab)$. To recognise the inverse, add $ab$. By distributivity, $(-a)b+ab=(-a+a)b=0b=0$ by [[x.ring.zero-products.solution]]. Cancel $ab$ against the same final term in $-(ab)+ab=0$.
+
+  *Step 2.* $a(-b)=-(ab)$. On the other side $a(-b)+ab=a(-b+b)=a0=0$, so comparison with the same zero sum gives the other equality. $\blacksquare$
+requires:
+- atom: x.ring.zero-products.solution
+  capability: apply
+  reason: Replace the two products involving zero by the additive identity.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Identify a negative by comparing sums with the same final product.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: Argument
+steps:
+- id: s1
+  title: Negate the first factor
+  output: $(-a)b=-(ab)$.
+- id: s2
+  title: Negate the second factor
+  output: $a(-b)=-(ab)$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: R is a ring with no commutativity assumption on multiplication
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Axioms.lean
+  declaration: Arche.RingAxioms.signs
+  scope: Expand each inverse pair and use the two proved absorption laws.
+techniques:
+- atom: tech.expand-and-cancel
+  citation: Collect the summands using distributivity and cancel the original product.
+  span: whole
+solves: x.ring.one-minus

@@ -1,0 +1,57 @@
+id: x.ring.zero-second-row.solution
+kind: solution
+cluster: ring-identities
+status: draft
+title: Preserve the top row
+gist: The first entry of the left factor controls the entire product.
+body: |-
+  *Answer*
+
+  These matrices form a ring with a left identity having top row $(1,0)$, but no right identity.
+
+  *Argument*
+
+  *Step 1.* The family is closed under the ring operations. Write $T(a,b)$ for the member with top row $(a,b)$. By [[ring.zero-second-row]] the parameters add and negate entrywise, zero belongs, and $T(a,b)T(x,y)=T(ax,ay)$. The other ring laws are inherited.
+
+  *Step 2.* $T(1,0)$ acts as a left identity. Putting $1,0$ in the first factor returns $T(x,y)$ for all $x,y$.
+
+  *Step 3.* No right identity can preserve $T(0,1)$. A fixed $T(x,y)$ would have to satisfy $ay=b$ for every $a,b$. At $(0,1)$ this requires $0=1$. $\blacksquare$
+requires:
+- atom: ring.zero-second-row
+  capability: apply
+  reason: Use the closed family and the ordinary matrix product with a variable first row.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: Argument
+steps:
+- id: s1
+  title: Compute the product
+  output: The family is closed under the ring operations.
+- id: s2
+  title: Choose a left factor
+  output: $T(1,0)$ acts as a left identity.
+  after:
+  - s1
+- id: s3
+  title: Obstruct a right factor
+  output: No right identity can preserve $T(0,1)$.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The matrices have arbitrary real first row and zero second row
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/Axioms.lean
+  declaration: Arche.RingAxioms.topSides
+  scope: Test the explicit left identity and rule out a right identity on the second coordinate. Closure is
+    certified by topClosed.
+solves: x.ring.zero-second-row

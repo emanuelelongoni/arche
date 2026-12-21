@@ -1,0 +1,43 @@
+id: x.ring.opposite-identities.solution
+kind: solution
+cluster: ring-identities
+status: draft
+title: One product with two readings
+gist: Evaluating a single product in both orders of reasoning compares the candidates.
+body: |-
+  *Answer*
+
+  Yes. They coincide and hence each is a two-sided identity.
+
+  *Argument*
+
+  *Step 1.* $l=r$. Choose the order $lr$ so that both laws apply. The right identity gives $lr=l$ and the left identity gives $lr=r$. $\blacksquare$
+requires:
+- atom: ring.one-sided-identity
+  capability: apply
+  reason: Use each law with the other candidate as its input.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: Argument
+steps:
+- id: s1
+  title: Evaluate the mixed product
+  output: $l=r$.
+hypotheses:
+- hypothesis: l is a left identity
+  used_in:
+  - s1
+- hypothesis: r is a right identity
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/Axioms.lean
+  declaration: Arche.RingAxioms.meet
+  scope: Compare the same product using only the two one-sided hypotheses.
+solves: x.ring.opposite-identities

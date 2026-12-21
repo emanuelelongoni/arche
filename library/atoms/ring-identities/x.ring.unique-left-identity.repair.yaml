@@ -4,22 +4,31 @@ cluster: ring-identities
 status: draft
 solves: x.ring.unique-left-identity
 body: |-
-  **Idea.** Keep the order of the first two terms in the supplied answer.
+  *Answer*
+
+  The element $e$ is a two-sided identity. For every $b$ the left identity to test is $be-b+e$.
+
+  *Argument*
+
+  Keep the terms $be-b$ together.
   End the candidate with +e so that its product with a contributes +a.
 
-  **Check it.** For arbitrary b and every a, distributivity gives
+  *Step 1.* The candidate acts as a left identity. For arbitrary b and every a, distributivity gives
   (be − b + e)a = (be)a − ba + ea. By associativity and ea = a this is
   b(ea) − ba + a = ba − ba + a = a.
 
-  **Read off the result.** Thus be − b + e is a left identity. Uniqueness
+  *Step 2.* The right identity law follows. Uniqueness
   gives be − b + e = e. Cancelling e additively gives be − b = 0, so
-  be = b. Together with eb = b this is the two-sided law.
+  be = b. Together with eb = b this is the two-sided law. $\blacksquare$
 steps:
 - id: candidate
   output: The corrected candidate be − b + e fixes every a on the left.
+  title: Test the candidate
 - id: cancel
-  after: [candidate]
+  after:
+  - candidate
   output: Equating that element to e and cancelling proves the missing law be = b.
+  title: Cancel the common summand
 relations:
 - relation: same-idea-as
   target: x.ring.unique-left-identity.solution
@@ -31,8 +40,30 @@ requires:
 source:
   path: library/sources/R.x1.6.json
   part: repair
-references: [arche.ring.blue-seven, ring.left-identity.false-test, ring.left-identity.false-inference]
+references:
+- arche.ring.blue-seven
+- ring.left-identity.false-test
+- ring.left-identity.false-inference
 lean:
   declaration: Arche.LeftIdentity.repair
   path: lean/Arche/Lessons/Rings/LeftIdentity.lean
   scope: Both laws via the corrected candidate be − b + e.
+title: Correct the sign of the test element
+gist: An additive perturbation that kills every right factor lets uniqueness force the missing identity law.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: Argument
+hypotheses:
+- hypothesis: R is an associative ring, possibly without identity
+  used_in:
+  - candidate
+  - cancel
+- hypothesis: e is a left identity
+  used_in:
+  - candidate
+  - cancel
+- hypothesis: Every left identity equals e
+  used_in:
+  - cancel

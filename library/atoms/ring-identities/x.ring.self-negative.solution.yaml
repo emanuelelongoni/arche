@@ -1,0 +1,44 @@
+id: x.ring.self-negative.solution
+kind: solution
+cluster: ring-identities
+status: draft
+title: Check both residues modulo two
+gist: There are just two possible inputs to the inverse operation.
+body: |-
+  *Answer*
+
+  Take the integers modulo two with their usual sum and product.
+
+  *Argument*
+
+  *Step 1.* The two distinct residue classes are both self-opposite. Congruence modulo two respects sums and products, so the ring laws descend from the integers. The class of zero is its own negative, and $1+1$ represents zero. Thus one is also its own negative. This exhausts the ring. $\blacksquare$
+requires:
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Check the quotient operations and the two additive inverses.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: Argument
+steps:
+- id: s1
+  title: Check the model
+  output: The two distinct residue classes are both self-opposite.
+hypotheses:
+- hypothesis: The modulus is two
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/Axioms.lean
+  declaration: Arche.RingAxioms.binary
+  scope: Exhaust the two elements of the nontrivial ring ZMod 2.
+solves: x.ring.self-negative
+relations:
+- relation: illuminates
+  target: grp.foundations.eg-symmetric-difference
+  reason: Symmetric difference also makes every input self-opposite, while the two residues supply multiplication as well.

@@ -1,0 +1,23 @@
+id: ring.equal-columns
+kind: example
+cluster: ring-identities
+status: draft
+title: Two equal columns
+gist: The product formula explains why the pattern of equal columns survives multiplication.
+body: For real $a,b$, let $D(a,b)$ denote the two by two matrix with both columns equal to the column with
+  entries $a,b$ in that order. Under ordinary matrix operations the family is an associative ring without any
+  identity requirement. Indeed, setting both parameters to zero gives zero. Addition adds corresponding parameters
+  and negation changes both signs. Row by column multiplication gives $D(a,b)D(x,y)=D(a(x+y),b(x+y))$, so products
+  stay in the family. Associativity and both distributive laws restrict from the ambient matrix ring.
+requires:
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Inherit associativity and distribution after checking closure for duplicated columns.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []
+lean:
+  path: lean/Arche/Lessons/Rings/Axioms.lean
+  declaration: Arche.RingAxioms.dupClosed
+  scope: Construct the nonunital subring of exactly these matrices using the displayed product.

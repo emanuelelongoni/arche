@@ -1,0 +1,24 @@
+id: ring.zero-second-row
+kind: example
+cluster: ring-identities
+status: draft
+title: A vanishing second row
+gist: The product formula explains why the pattern of a zero final row survives multiplication.
+body: For real $a,b$, let $T(a,b)$ denote the two by two matrix with first row $(a,b)$ and second row $(0,0)$.
+  Under ordinary matrix operations the family is an associative ring without any identity requirement. Indeed,
+  setting both parameters to zero gives zero. Addition adds corresponding parameters and negation changes both
+  signs. Row by column multiplication gives $T(a,b)T(x,y)=T(ax,ay)$, so products stay in the family. Associativity
+  and both distributive laws restrict from the ambient matrix ring.
+requires:
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Inherit associativity and distribution after checking closure for matrices supported on the first
+    row.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []
+lean:
+  path: lean/Arche/Lessons/Rings/Axioms.lean
+  declaration: Arche.RingAxioms.topClosed
+  scope: Construct the nonunital subring of exactly these matrices using the displayed product.

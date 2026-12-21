@@ -1,0 +1,43 @@
+id: x.ring.double-negative.solution
+kind: solution
+cluster: ring-identities
+status: draft
+title: Compare two inverses of the same element
+gist: An inverse can be recognised by the sum that it makes zero.
+body: |-
+  *Answer*
+
+  Negating twice recovers $a$.
+
+  *Argument*
+
+  *Step 1.* $-(-a)=a$. Both $-(-a)+(-a)$ and $a+(-a)$ are zero. Cancel $-a$ on the right using [[grp.foundations.cancellation-right]]. This is the additive case of [[grp.foundations.inverse-of-product]]. $\blacksquare$
+requires:
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Compare the two sums ending in the negative of a.
+- atom: grp.foundations.inverse-of-product
+  capability: read
+  reason: Identify the inverse-of-inverse clause in additive notation.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: Argument
+steps:
+- id: s1
+  title: Fix the common summand
+  output: $-(-a)=a$.
+hypotheses:
+- hypothesis: The ring addition is a group law
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/Axioms.lean
+  declaration: Arche.RingAxioms.twice
+  scope: Uniqueness of the inverse by cancelling the common negative.
+solves: x.ring.double-negative

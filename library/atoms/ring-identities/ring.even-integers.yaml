@@ -1,0 +1,22 @@
+id: ring.even-integers
+kind: example
+cluster: ring-identities
+status: draft
+title: The even integers without a unit
+gist: Closure under ring operations need not supply an identity.
+body: In the integers, take all elements $2k$ with $k$ integral. The set contains zero. Sums and negatives
+  have the forms $2(k+l)$ and $2(-k)$, and a product has the form $2(2kl)$. The associative and distributive
+  laws restrict from the integers. An identity $e$ here would have to satisfy $2e=2$, forcing $e=1$, which
+  is odd. Thus the even integers form a ring without identity.
+requires:
+- atom: ring.one-sided-identity
+  capability: apply
+  reason: Test a possible identity on the even element 2 without assuming it is the ambient unit.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []
+lean:
+  path: lean/Arche/Lessons/Rings/Axioms.lean
+  declaration: Arche.RingAxioms.evens
+  scope: Closure under zero, addition, negation and multiplication, with no identity even on the left.

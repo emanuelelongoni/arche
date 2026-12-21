@@ -1,0 +1,55 @@
+id: x.ring.zero-products.solution
+kind: solution
+cluster: ring-identities
+status: draft
+title: A product equal to its own double
+gist: Distributing over two copies of zero makes a summand available for cancellation.
+body: |-
+  *Answer*
+
+  Both products are zero.
+
+  *Argument*
+
+  *Step 1.* $a0=0$. Use $0+0=0$ to write $a0+a0=a(0+0)=a0=0+a0$. Cancel the common last summand by [[grp.foundations.cancellation-right]] in the additive group.
+
+  *Step 2.* $0a=0$. Change the side on which we distribute. Now $0a+0a=(0+0)a=0a=0+0a$, and the same cancellation removes $0a$. $\blacksquare$
+requires:
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Remove the repeated product from each sum after distribution.
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Expand a sum of zeros in each factor separately.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: Argument
+steps:
+- id: s1
+  title: Put zero on the right
+  output: $a0=0$.
+- id: s2
+  title: Put zero on the left
+  output: $0a=0$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: R has both distributive laws and an additive group
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Axioms.lean
+  declaration: Arche.RingAxioms.absorb
+  scope: Distribute over zero plus zero and use additive cancellation in each orientation.
+techniques:
+- atom: tech.expand-and-cancel
+  citation: Expand the doubled zero and cancel a common final summand.
+  span: whole
+solves: x.ring.zero-products

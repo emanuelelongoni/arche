@@ -1,0 +1,52 @@
+id: ring.product-of-multiples.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: Move coefficients through multiplication
+gist: Each fixed factor makes multiplication additive in the other variable.
+body: |-
+  *Idea*
+
+  An additive map preserves integer multiples. Use this once for each factor.
+
+  *Argument*
+
+  *Step 1.* $(ma)(nb)=m(a(nb))$. Right multiplication by $nb$ preserves sums by distributivity. It therefore preserves repeated sums, zero and additive inverses, covering all signs of $m$.
+
+  *Step 2.* The product equals $(mn)(ab)$. Left multiplication by $a$ also preserves sums, so $a(nb)=n(ab)$. Combining the repeated additions gives $m(n(ab))=(mn)(ab)$ in the additive group. $\blacksquare$
+requires:
+- atom: ring.multiples-and-powers
+  capability: apply
+  reason: Combine signed repetitions of the same product in the additive group.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []
+parts:
+- id: idea
+  title: Idea
+- id: argument
+  title: Argument
+steps:
+- id: s1
+  title: Extract the first coefficient
+  output: $(ma)(nb)=m(a(nb))$.
+- id: s2
+  title: Extract the second coefficient
+  output: The product equals $(mn)(ab)$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: R is a ring
+  used_in:
+  - s1
+  - s2
+- hypothesis: m and n are integers
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Axioms.lean
+  declaration: Arche.RingAxioms.multiples
+  scope: Move the two scalar actions out in order and combine them.
+proves: ring.product-of-multiples

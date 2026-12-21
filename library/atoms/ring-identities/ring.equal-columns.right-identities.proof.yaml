@@ -1,0 +1,65 @@
+id: ring.equal-columns.right-identities.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: Read off the column multiplier
+gist: A candidate on the right scales both entries of the common column by the same number.
+body: |-
+  *Idea*
+
+  Find the scale by testing one nonzero entry, then check every column.
+
+  *Argument*
+
+  *Step 1.* $D(x,y)$ is a right identity exactly when $x+y=1$. By [[ring.equal-columns]], $D(a,b)D(x,y)=D(a(x+y),b(x+y))$. The input $D(1,0)$ forces $x+y=1$. Conversely this equation leaves both entries unchanged for all $a,b$.
+
+  *Step 2.* There are infinitely many right identities. Each real $t$ gives $D(t,1-t)$, and the top left entry recovers $t$.
+
+  *Step 3.* The product depends on the order. Both $D(1,0)$ and $D(0,1)$ act as right identities. Their product in either order equals the first factor, which differs between the two orders. $\blacksquare$
+requires:
+- atom: ring.equal-columns
+  capability: apply
+  reason: Use the common column formula to isolate the scale factor.
+- atom: ring.one-sided-identity
+  capability: apply
+  reason: Test the identity on the right and then exchange two right identities.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []
+parts:
+- id: idea
+  title: Idea
+- id: argument
+  title: Argument
+steps:
+- id: s1
+  title: Determine the scale
+  output: $D(x,y)$ is a right identity exactly when $x+y=1$.
+- id: s2
+  title: Vary the first entry
+  output: There are infinitely many right identities.
+  after:
+  - s1
+- id: s3
+  title: Reverse two identities
+  output: The product depends on the order.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The parameters range over the real numbers
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: Both columns coincide
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/Axioms.lean
+  declaration: Arche.RingAxioms.dupRight
+  scope: Prove the criterion, exhibit an injective real family with infinite range and calculate two unequal
+    products.
+proves: ring.equal-columns.right-identities

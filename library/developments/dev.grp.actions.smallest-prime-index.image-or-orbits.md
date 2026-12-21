@@ -45,7 +45,7 @@ The proof below was written as the third of three proofs of that theorem, and it
 
 ::atom grp.cosets.index-two-normal.proof-action-on-the-two-cosets
 
-Find the sentence that used the number two. It is the last sentence of the paragraph headed "$H \subseteq N$": a permutation of a two-point set that fixes one point must fix the other. The rest would read the same at any index. If $x$ moves no coset then $xH = H$ and $x \in H$; and an element $h$ of $H$ fixes the coset $H$, since $hH = H$.
+Find the sentence that used the number two. It is the last but one of the paragraph headed "$H \subseteq N$": a permutation of a two-point set that fixes one point must fix the other. The rest would read the same at any index. If $x$ moves no coset then $xH = H$ and $x \in H$; and an element $h$ of $H$ fixes the coset $H$, since $hH = H$.
 
 So let $H$ have $p$ cosets. An element of $H$ fixes one of them and permutes the other $p - 1$, and $H$ is the kernel, and so is normal, exactly when no element of $H$ moves any of those $p - 1$ cosets. When $p = 2$ there is one coset left and nowhere to move it. When $p > 2$ something must be known that prevents the movement, and there are two things to measure: the group of permutations of the $p - 1$ cosets that the elements of $H$ produce, and the orbits into which $H$ sorts those cosets. Each measurement gives a proof of one theorem.
 
@@ -77,7 +77,7 @@ The second paragraph of that statement says where $n - 1$ comes from. It is wort
 
 Try the statement at small indices. For $n = 2$ it says that $[H : N]$ divides $1! = 1$. So $H = N$, which is normal: the theorem on index $2$ once more, and still for any group, since the statement asks only that the index be finite. For $n = 3$ it says that $[H : N]$ divides $2$, so that $[H : N]$ is $1$ or $2$. In $S_3$ with $H = \lbrace e, (1\,2) \rbrace$ it is $2$: the first check found a conjugate of $H$ other than $H$, and two different subgroups of order $2$ have only $e$ in common, so $N = \lbrace e \rbrace$.
 
-What could exclude the value $2$? By Lagrange's theorem $[H : N]$ divides $|H|$, and $|H|$ divides $|G|$. So if $G$ is a finite group of odd order with a subgroup $H$ of index $3$, then $[H : N]$ is odd and divides $2$; it is $1$, and $H$ is normal. In $S_3$ the order is even and the argument has nothing to say. What made it work was that the primes dividing $2!$ did not divide $|G|$. Here is the same argument for any prime.
+What could exclude the value $2$? Suppose that $G$ is finite. By Lagrange's theorem $[H : N]$ divides $|H|$, and $|H|$ divides $|G|$. So if $G$ has odd order and $H$ has index $3$, then $[H : N]$ is odd and divides $2$; it is $1$, and $H$ is normal. In $S_3$ the order is even and the argument has nothing to say. What made it work was that the primes dividing $2!$ did not divide $|G|$. Here is the same argument for any prime.
 
 ::atom grp.actions.smallest-prime-index.proof-index-of-core-divides-p-minus-one-factorial
 
@@ -95,7 +95,7 @@ In $S_3$ there is an orbit of two cosets, and two divides the order of the group
 
 ::check check-06
 
-Step 4 can be read apart from the theorem. It uses neither $p$ nor finiteness: for a subgroup $H$ of any group, if $H$ fixes every coset of $H$ then $H$ is normal. The converse holds as well. If $H$ is normal then $a^{-1}ha \in H$ for all $h \in H$ and $a \in G$, and $a^{-1}ha \in H$ says that $haH = aH$. So a subgroup $H$ is normal exactly when $H$, acting on its own cosets, fixes each of them. This is what the proof for index $2$ showed directly, and what the first section asked for: that no element of $H$ moves a coset.
+Step 4 can be read apart from the theorem. It uses neither $p$ nor finiteness: for a subgroup $H$ of any group, if $H$ fixes every coset of $H$ then $H$ is normal. The converse holds as well. If $H$ is normal then $a^{-1}ha \in H$ for all $h \in H$ and $a \in G$, and $a^{-1}ha \in H$ says that $haH = aH$. So a subgroup $H$ is normal exactly when $H$, acting on its own cosets, fixes each of them. (The library has this as conditions (a) and (b) of `grp.actions.normality-on-the-coset-space`.) This is what the proof for index $2$ showed directly, and what the first section asked for: that no element of $H$ moves a coset.
 
 Both proofs can now be run where the hypothesis fails, to see the step at which each stops.
 

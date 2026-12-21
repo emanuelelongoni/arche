@@ -9,7 +9,7 @@ body: |-
 
   *Examples*
 
-  $A_4$ is the only subgroup of index $2$ in $S_4$ and is normal. $D_4$ has three subgroups of index $2$, namely $\langle r \rangle$, $\lbrace e, r^2, s, r^2 s \rbrace$ and $\lbrace e, r^2, rs, r^3 s \rbrace$; $D_6$ has three as well, $\langle r \rangle$, $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$; $Q_8$ has three, $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$; all are normal. $A_4$ has none ([[grp.actions.false-smallest-prime-index-exists]]).
+  $A_4$ is the only subgroup of index $2$ in $S_4$ and is normal. $D_4$ has three subgroups of index $2$, namely $\langle r \rangle$, $\lbrace e, r^2, s, r^2 s \rbrace$ and $\lbrace e, r^2, rs, r^3 s \rbrace$; $D_6$ has three as well, $\langle r \rangle$, $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$; $Q_8$ has three, $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$; all are normal. $A_4$ has none ([[grp.actions.false-smallest-prime-index-exists.witness]]), which refutes [[grp.actions.false-smallest-prime-index-exists]].
 
   *The direct argument*
 
@@ -20,6 +20,7 @@ source:
   last: 124
 references:
 - grp.actions.false-smallest-prime-index-exists
+- grp.actions.false-smallest-prime-index-exists.witness
 - grp.actions.smallest-prime-index
 - grp.cosets.index-two-normal
 title: Index two as the smallest prime
@@ -38,6 +39,9 @@ requires:
 - atom: grp.actions.smallest-prime-index
   capability: state
   reason: The example reads that theorem at p = 2.
+- atom: grp.actions.false-smallest-prime-index-exists.witness
+  capability: read
+  reason: It shows that the alternating group on four letters has no subgroup of index 2.
 relations:
 - relation: illuminates
   target: grp.cosets.index-two-normal

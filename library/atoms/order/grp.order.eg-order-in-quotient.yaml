@@ -2,10 +2,9 @@ id: grp.order.eg-order-in-quotient
 kind: example
 cluster: order
 status: draft
-body: '**Example (the order of a coset is defined; the order of "a representative" is not).** Let $N \trianglelefteq
-  G$. The order of $gN$ in the group $G/N$ is a property of the coset, defined with no choice: it is the
-  least $k \ge 1$ with $(gN)^k = N$, that is with $g^k \in N$ ([[grp.cosets.order-in-quotient]]). The
-  order of a representative is not a function of the coset. In $G = \mathbb{Z}$ with $N = 4\mathbb{Z}$,
+body: 'Let $N \trianglelefteq G$. The order of $gN$ in the group $G/N$ is a property of the coset, defined
+  with no choice: it is the least $k \ge 1$ with $(gN)^k = N$, that is with $g^k \in N$ ([[grp.cosets.order-in-quotient]]).
+  The order of a representative is not a function of the coset. In $G = \mathbb{Z}$ with $N = 4\mathbb{Z}$,
   the coset $1 + 4\mathbb{Z}$ has order $4$ in $\mathbb{Z}/4\mathbb{Z}$, while every element of it is
   a non-zero integer and so has infinite order; the coset $4\mathbb{Z}$ has order $1$ and contains $0$,
   of order $1$, and $4$, of infinite order. In $G = \mathbb{Z}/8$ with $N = \lbrace 0, 4 \rbrace$, the
@@ -17,3 +16,20 @@ source:
   last: 354
 references:
 - grp.cosets.order-in-quotient
+title: The order of a coset and the orders of its elements
+gist: A coset has one order as an element of the quotient, while the elements inside it can have several
+  orders, and none need equal the order of the coset.
+requires:
+- atom: grp.cosets.order-in-quotient
+  capability: state
+  reason: Its part 1 is quoted as the definition of the order of a coset, and each computation in the
+    example is an instance of it.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The orders of $4$ in $\mathbb{Z}$ and of $2$, $4$ and $6$ in $\mathbb{Z}/8$ are computed from
+    the definition.
+relations:
+- relation: illuminates
+  target: grp.cosets.order-in-quotient
+  reason: Each of the four cosets has its order found as the least multiple of a representative that lies
+    in the subgroup.

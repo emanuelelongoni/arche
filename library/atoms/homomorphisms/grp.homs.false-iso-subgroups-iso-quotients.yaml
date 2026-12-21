@@ -3,20 +3,34 @@ kind: refuted-claim
 cluster: homomorphisms
 status: draft
 body: |-
-  **False: "if $N$ and $M$ are normal subgroups of $G$ and $N \cong M$, then $G/N \cong G/M$."**
+  *The false claim*
 
-  *Why it is tempting.* The notation $G/N$ looks like a function of two groups, and isomorphic groups are interchangeable for every question that can be asked about a group by itself.
+  Let $N$ and $M$ be normal subgroups of a group $G$ with $N \cong M$. The claim is that $G/N \cong G/M$.
 
-  *Witness, infinite.* Let $G = \langle a \rangle$ be an infinite cyclic group. The subgroups $\langle a^2 \rangle$ and $\langle a^3 \rangle$ are both infinite cyclic, so they are isomorphic to each other (and to $G$). But $G/\langle a^2 \rangle$ has $2$ elements and $G/\langle a^3 \rangle$ has $3$. In additive notation: $2\mathbb{Z} \cong 3\mathbb{Z}$, while $\mathbb{Z}/2\mathbb{Z}$ and $\mathbb{Z}/3\mathbb{Z}$ have different orders. Isomorphic subgroups can even have different indices.
+  *Why it is tempting*
 
-  *Witness, finite.* Let $G = C_4 \times C_2$ with $C_4 = \langle a \rangle$ and $C_2 = \langle b \rangle$, and put $N = \langle (a^2, e) \rangle$ and $M = \langle (e, b) \rangle$. Both have order $2$, so $N \cong M$, and both are normal because $G$ is abelian. By [[grp.homs.quotient-of-product]], $G/N \cong (C_4/\langle a^2 \rangle) \times C_2 \cong C_2 \times C_2$ and $G/M \cong C_4 \times (C_2/C_2) \cong C_4$. These are not isomorphic: in $G/N$ every square is the identity, and in $G/M$ the coset of $(a, e)$ has order $4$. No group of order less than $8$ is a witness (checked by a computer search against the list of [[grp.classification.order-up-to-7]]).
-
-  *Where the argument fails.* An isomorphism $\theta : N \to M$ knows only the elements of $N$. The quotient $G/N$ is made of the cosets $aN$ with $a$ anywhere in $G$, so it depends on how $N$ sits inside $G$, not only on $N$ as a group. The conclusion does hold when some automorphism of $G$ carries $N$ onto $M$ ([[x.grp.homs.first-isomorphism.11]]); in $\mathbb{Z}$ the only automorphisms are $x \mapsto x$ and $x \mapsto -x$, and neither carries $2\mathbb{Z}$ onto $3\mathbb{Z}$.
+  The notation $G/N$ looks like a function of two groups, and isomorphic groups are interchangeable for every question that can be asked about a group by itself.
 source:
   path: lessons/groups/homomorphisms/05-first-isomorphism.md
   first: 516
   last: 526
-references:
-- grp.classification.order-up-to-7
-- grp.homs.quotient-of-product
-- x.grp.homs.first-isomorphism.11
+references: []
+title: Isomorphic normal subgroups need not give isomorphic quotients
+gist: The symbol $G/N$ depends on how $N$ lies in $G$, so replacing $N$ by an isomorphic normal subgroup
+  can change the quotient and even its order.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: The notation shows two groups and hides the inclusion of one in the other.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The claim treats the quotient group as determined by the two groups $G$ and $N$ up to isomorphism.
+relations:
+- relation: same-idea-as
+  target: grp.cosets.false-isomorphic-normal-subgroups-isomorphic-quotients
+  reason: The same false statement, refuted there by the same two groups with the order of a coset and
+    no homomorphisms; the witness here computes the two finite quotients from the quotient of a direct
+    product.

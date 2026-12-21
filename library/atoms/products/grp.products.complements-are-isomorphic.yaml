@@ -2,18 +2,50 @@ id: grp.products.complements-are-isomorphic
 kind: statement
 cluster: products
 status: draft
+title: 'Complements: isomorphic, and conjugate only through the normal subgroup'
+gist: Any two complements of one normal subgroup are isomorphic groups, a conjugate of a complement is a complement, and whether two are conjugate is decided by the elements of the normal subgroup alone.
 body: |-
-  **Theorem (complements: isomorphic, and conjugate only through $N$).** Let $H$ be a complement of $N$ in $G$.
+  *Isomorphic*
 
-  1. $H \cong G/N$. So any two complements of $N$ are isomorphic.
-  2. For every $g \in G$, the conjugate $gHg^{-1}$ is a complement of $N$.
-  3. If $g = nh$ with $n \in N$ and $h \in H$, then $gHg^{-1} = nHn^{-1}$. Hence the conjugates of $H$ in $G$ are exactly the subgroups $nHn^{-1}$ with $n \in N$, and two complements of $N$ are conjugate in $G$ if and only if they are conjugate by an element of $N$.
+  Let $H$ be a complement of $N$ in $G$. Then $H \cong G/N$, by the isomorphism $h \mapsto hN$ ([[grp.products.semidirect-projection-and-quotient]]). So any two complements of $N$ are isomorphic.
+
+  *Conjugates are complements*
+
+  Let $H$ be a complement of $N$ in $G$. For every $g \in G$, the conjugate $gHg^{-1}$ is a complement of $N$.
+
+  *Conjugate by the normal subgroup*
+
+  Let $H$ be a complement of $N$ in $G$. If $g = nh$ with $n \in N$ and $h \in H$, then $gHg^{-1} = nHn^{-1}$. Hence the conjugates of $H$ in $G$ are exactly the subgroups $nHn^{-1}$ with $n \in N$, and two complements of $N$ are conjugate in $G$ if and only if they are conjugate by an element of $N$.
+parts:
+- id: isomorphic
+  title: Isomorphic
+  reason: Each complement is a copy of the same quotient.
+- id: conjugates
+  title: Conjugates are complements
+  reason: Conjugation fixes $N$ as a set, so it carries a complement of $N$ to a complement of $N$.
+- id: by-n
+  title: Conjugate by the normal subgroup
+  reason: The factor of $g$ that lies in $H$ does not move $H$, so only the factor in $N$ matters.
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 193
   last: 199
-references: []
+references:
+- grp.products.semidirect-projection-and-quotient
+requires:
+- atom: grp.products.complement
+  capability: state
+  reason: All three parts are about the complements of one normal subgroup $N$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The first part compares each complement with the quotient $G/N$.
+- atom: grp.products.semidirect-projection-and-quotient
+  capability: read
+  reason: The isomorphism $h \mapsto hN$ of the first part is the one stated there.
 relations:
 - relation: uses
   target: grp.products.semidirect-unique-factorisation
-  reason: Part 1, that a complement is a copy of G/N, is quoted from that theorem.
+  reason: The first part, that a complement is a copy of G/N, is quoted from that theorem.
+- relation: illuminates
+  target: grp.products.conjugates-of-a-complement
+  reason: The part on conjugating by the normal subgroup says the conjugates of H are the subgroups nHn^{-1} with n in N; that statement says when two of these are equal, and so counts them.

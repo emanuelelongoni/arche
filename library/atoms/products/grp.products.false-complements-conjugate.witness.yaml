@@ -2,10 +2,22 @@ id: grp.products.false-complements-conjugate.witness
 kind: witness
 cluster: products
 status: draft
+title: Two complements in the Klein four-group
+gist: An abelian group in which a subgroup of order two has two complements, which cannot be conjugate because conjugation moves nothing.
 body: |-
+  *The witness*
+
   $V_4 = \lbrace e, a, b, ab \rbrace$ with $N = \langle a \rangle$. Both $\langle b \rangle$ and $\langle ab \rangle$ are complements. In an abelian group conjugation does nothing, so two different subgroups are never conjugate. This is the smallest witness: in a group of order $1$, $2$ or $3$ the only normal subgroups are $\lbrace e \rbrace$ and the whole group, with the unique complements $G$ and $\lbrace e \rbrace$. In $D_4$ the four complements of $\langle r \rangle$ fall into two classes ([[grp.products.eg-complements-in-d4]]).
 
-  *Where the argument fails.* An isomorphism between two complements $H$ and $K$ is given by sending $h \in H$ to the element of $K$ in the coset $Nh$, that is $h \mapsto d(h)h$; to be conjugation by one element $n$ it would need $d = \delta_n$. In $V_4$ the crossed homomorphisms from $\langle b \rangle$ to $\langle a \rangle$ are the two homomorphisms, while the only principal one is trivial, so the map $b \mapsto ab$ is not conjugation.
+  *Where the argument fails*
+
+  An isomorphism between two complements $H$ and $K$ is given by sending $h \in H$ to the element of $K$ in the coset $Nh$, that is $h \mapsto d(h)h$; to be conjugation by one element $n$ it would need $d = \delta_n$. In $V_4$ the crossed homomorphisms from $\langle b \rangle$ to $\langle a \rangle$ are the two homomorphisms, while the only principal one is trivial, so the map $b \mapsto ab$ is not conjugation.
+parts:
+- id: witness
+  title: The witness
+- id: failure
+  title: Where the argument fails
+  reason: The isomorphism between the two complements exists, and it is given by a crossed homomorphism that is not principal.
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 457
@@ -13,3 +25,13 @@ source:
 refutes: grp.products.false-complements-conjugate
 references:
 - grp.products.eg-complements-in-d4
+requires:
+- atom: grp.products.false-complements-conjugate
+  capability: read
+  reason: The witness has two complements of one normal subgroup that are not conjugate.
+- atom: grp.products.complement
+  capability: recognise
+  reason: Each of $\langle b \rangle$ and $\langle ab \rangle$ is checked to be a complement of $\langle a \rangle$.
+- atom: grp.products.crossed-homomorphism
+  capability: read
+  reason: The second part says which crossed homomorphism carries one complement to the other and why it is not principal.

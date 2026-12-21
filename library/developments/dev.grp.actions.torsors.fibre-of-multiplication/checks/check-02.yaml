@@ -1,0 +1,28 @@
+id: dev.grp.actions.torsors.fibre-of-multiplication.check-02
+development: dev.grp.actions.torsors.fibre-of-multiplication
+about:
+  atom: grp.actions.eg-expressions-of-a-product-form-a-torsor
+capability: recognise
+form: choice
+question: |-
+  Let $F_g$ be the set of expressions $(h, k)$ of $g$, with $h \in H$, $k \in K$ and $hk = g$. Exactly one of the following rules is, for all subgroups $H$ and $K$ of every group and every $g \in HK$, a left action of $H \cap K$ on $F_g$: it sends $F_g$ into $F_g$, and it satisfies $e \cdot p = p$ and $x \cdot (y \cdot p) = (xy) \cdot p$. Which?
+choice:
+  multiple: false
+  options:
+  - "$x \\cdot (h, k) = (hx,\\ x^{-1}k)$"
+  - "$x \\cdot (h, k) = (hx^{-1},\\ xk)$"
+  - "$x \\cdot (h, k) = (xh,\\ kx^{-1})$"
+  - "$x \\cdot (h, k) = (hx,\\ xk)$"
+  answer: [1]
+explanation: |-
+  For the second rule, $(hx^{-1})(xk) = hk$, so the result is an expression of $g$, and
+  $$x \cdot (y \cdot (h, k)) = (hy^{-1}x^{-1},\ xyk) = (h(xy)^{-1},\ (xy)k) = (xy) \cdot (h, k) .$$
+  The first rule also stays in $F_g$, but $x \cdot (y \cdot (h, k)) = (hyx,\ x^{-1}y^{-1}k) = (yx) \cdot (h, k)$: it is a right action written on the left, and it fails the second law as soon as two elements of $H \cap K$ do not commute, for instance when $H = K = S_3$. The third rule leaves $F_g$: its product is $xhkx^{-1} = xgx^{-1}$, which is $g$ only when $x$ commutes with $g$. The fourth has product $hx^2k$, which is $g$ only when $x^2 = e$.
+
+  In an abelian group the first three rules cannot be told apart by trying them, which is why the computation has to be done with letters.
+lean:
+  path: lean/Arche/Developments/TorsorFibreOfMultiplication/Check02.lean
+  declaration: Arche.Developments.TorsorFibreOfMultiplication.Check02.certificate
+  scope: "PENDING"
+  status: uncertified
+  reason: certificate not yet written

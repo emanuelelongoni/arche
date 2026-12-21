@@ -1,0 +1,26 @@
+id: dev.grp.actions.torsors.fibre-of-multiplication.check-05
+development: dev.grp.actions.torsors.fibre-of-multiplication
+about:
+  atom: grp.actions.torsor-choice-of-origin
+capability: explain
+form: choice
+question: |-
+  Let $X$ be a $G$-torsor and $x_0 \in X$. A second point is $x_1 = a \cdot x_0$. Let $y \in X$ have coordinate $g$ from the origin $x_1$, meaning $y = g \cdot x_1$. What is the coordinate of the same point $y$ from the origin $x_0$?
+choice:
+  multiple: false
+  options:
+  - "$ag$"
+  - "$ga$"
+  - "$ga^{-1}$"
+  - "$a^{-1}ga$"
+  answer: [1]
+explanation: |-
+  $y = g \cdot x_1 = g \cdot (a \cdot x_0) = (ga) \cdot x_0$, by the second law of an action, and the coordinate from $x_0$ is unique because the action is free. So changing the origin from $x_1$ to $x_0$ multiplies every coordinate on the right by $a$, the difference $\delta(x_1, x_0)$.
+
+  In particular the point with coordinate $e$ from $x_1$, which is $x_1$ itself, has coordinate $a$ from $x_0$. The other three options agree with $ga$ for some $g$ and $a$ and not for all: $ag$ and $a^{-1}ga$ differ from it when $a$ and $g$ do not commute, and $ga^{-1}$ differs when $a^2 \ne e$.
+lean:
+  path: lean/Arche/Developments/TorsorFibreOfMultiplication/Check05.lean
+  declaration: Arche.Developments.TorsorFibreOfMultiplication.Check05.certificate
+  scope: "PENDING"
+  status: uncertified
+  reason: certificate not yet written

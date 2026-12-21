@@ -1,0 +1,28 @@
+id: dev.grp.actions.torsors.fibre-of-multiplication.check-03
+development: dev.grp.actions.torsors.fibre-of-multiplication
+about:
+  atom: grp.actions.torsor
+capability: state
+form: blanks
+question: |-
+  Complete the two forms of the definition.
+blanks:
+  text: |-
+    A $G$-torsor is a set $X$ with a left action of $G$ that is {{1}}. Equivalently: $X$ is {{2}}, and for all $x, y \in X$ there is {{3}} element $g \in G$ with $g \cdot x = y$.
+  items:
+  - options: ["free", "transitive", "free and transitive", "faithful and transitive"]
+    answer: 2
+  - options: ["not empty", "finite", "any set, empty or not"]
+    answer: 0
+  - options: ["at least one", "at most one", "exactly one"]
+    answer: 2
+explanation: |-
+  A torsor is a set with a free and transitive action. Transitivity includes that $X$ is not empty and gives at least one $g$ with $g \cdot x = y$; freeness gives at most one. The element is the difference $\delta(y, x)$.
+
+  Each other option describes a different class of actions. The group with one element acts freely on a set with two points, and no element carries one point to the other, so "free" and "at most one" are too weak. $S_3$ acts on $\lbrace 1, 2, 3 \rbrace$ transitively and faithfully, and two of its elements carry $1$ to $2$, so "transitive", "faithful and transitive" and "at least one" are too weak. The empty set satisfies "for all $x, y$ there is exactly one $g$" vacuously and is not a torsor, so non-emptiness must be said; and finiteness is neither needed (the group $\mathbb{Z}$ acting on itself is a torsor) nor enough (the empty set is finite).
+lean:
+  path: lean/Arche/Developments/TorsorFibreOfMultiplication/Check03.lean
+  declaration: Arche.Developments.TorsorFibreOfMultiplication.Check03.certificate
+  scope: "PENDING"
+  status: uncertified
+  reason: certificate not yet written

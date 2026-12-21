@@ -1,0 +1,27 @@
+id: dev.grp.actions.torsors.fibre-of-multiplication.check-06
+development: dev.grp.actions.torsors.fibre-of-multiplication
+about:
+  atom: grp.actions.torsor-choice-of-origin
+capability: explain
+form: table
+question: |-
+  Let $X$ be a torsor for $S_3$, and fix a point $x_0 \in X$. Count the maps described in each row.
+table:
+  columns: ["Number"]
+  rows:
+  - label: "Equivariant maps $f \\colon X \\to X$"
+    answers: [6]
+  - label: "Equivariant maps $f \\colon X \\to X$ with $f(x_0) = x_0$"
+    answers: [1]
+  - label: "Elements $g \\in S_3$ for which the map $x \\mapsto g \\cdot x$ is equivariant"
+    answers: [1]
+explanation: |-
+  By part 3 the equivariant maps of $X$ are the six bijections $\Theta_{x_0}(b)$, $b \in S_3$. An equivariant map is determined by its value at $x_0$, and that value may be any of the six points; so exactly one of them fixes $x_0$, the identity. No point of $X$ is fixed by all the symmetries of $X$, and so no point can be singled out by the torsor structure.
+
+  The map $x \mapsto g \cdot x$ is equivariant when $g \cdot (h \cdot x) = h \cdot (g \cdot x)$ for all $h$ and $x$, that is, when $(gh) \cdot x = (hg) \cdot x$; since the action is free this says $gh = hg$ for all $h$. The centre of $S_3$ is trivial, so only $g = e$ qualifies. The six symmetries of $X$ are therefore not the six maps by which $S_3$ acts, apart from the identity.
+lean:
+  path: lean/Arche/Developments/TorsorFibreOfMultiplication/Check06.lean
+  declaration: Arche.Developments.TorsorFibreOfMultiplication.Check06.certificate
+  scope: "PENDING"
+  status: uncertified
+  reason: certificate not yet written

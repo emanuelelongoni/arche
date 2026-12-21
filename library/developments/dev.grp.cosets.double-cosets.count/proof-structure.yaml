@@ -1,0 +1,138 @@
+# Proof structure for the proofs that dev.grp.cosets.double-cosets.count shows.
+#
+# Sidecar, in the format of dev.grp.cosets.product-formula.ambiguity/proof-structure.yaml.
+#
+# hypotheses: each hypothesis of the statement proved, and the steps that use it, or `[]` with a
+#   note when it is not used.
+# techniques: a technique atom and its span: `whole`, one step `[s3]`, or a range `[s1, s3]`
+#   (first and last step, inclusive). `missing` names a technique the library does not yet hold
+#   as an atom.
+#
+# One departure from that format. Only the first proof below records `steps` on its atom. The
+# other two do not, so their step ids are not on the atoms: for them `steps_on_atom: false` is
+# set and `proposed_steps` gives the steps this development reads in the proof, each with an
+# output that is a statement. The ids p1, p2, ... refer to that list. Recording the steps on the
+# atoms is asked for in the atom requests of this development.
+
+proofs:
+  grp.cosets.double-coset-fibres.proof-solve-for-the-overlap:
+    proves: grp.cosets.double-coset-fibres
+    hypotheses:
+    - hypothesis: H is a subgroup (closed under products and inverses)
+      used_in: [s1, s4]
+      note: Step 1 puts h⁻¹h' in H; step 4 puts hx in H.
+    - hypothesis: K is a subgroup (closed under products and inverses)
+      used_in: [s2, s4]
+      note: Step 2 puts kk'⁻¹ in K; step 4 needs x⁻¹ in gKg⁻¹, which is closure of K under
+        inverses, and then the product of g⁻¹x⁻¹g with k in K.
+    - hypothesis: G is a group (associativity, inverses, cancellation)
+      used_in: [s2, s3, s4, s5]
+    - hypothesis: H and K are finite (the size formula only)
+      used_in: [s6]
+    - hypothesis: G is finite
+      used_in: []
+      note: Not assumed. Steps 1 to 5 hold with infinite cardinals; step 6 needs only H and K
+        finite.
+    - hypothesis: K is normal in G, or g normalises K
+      used_in: []
+      note: Not assumed. When it holds, gKg⁻¹ = K and the overlap is H ∩ K for every g.
+    techniques:
+    - missing: sort the letters of an equation between interleaved products, so that one element
+        is written once with letters from each subgroup
+      span: [s1, s3]
+      note: The same missing technique as in the proof of grp.cosets.product-fibres; here the
+        letters from K reach the element only through conjugation by g.
+    - atom: tech.count-by-fibres
+      span: [s6]
+    checks:
+    - check: dev.grp.cosets.double-cosets.count.check-02
+      step: s3
+
+  grp.actions.orbits-on-cosets-are-double-cosets.proof-read-off-orbit-and-stabiliser:
+    proves: grp.actions.orbits-on-cosets-are-double-cosets
+    steps_on_atom: false
+    proposed_steps:
+    - id: p1
+      output: The rule h·gK = hgK is an action of H on G/K, the orbit of gK is the set of all hgK with h in H,
+        and the union of the cosets in that orbit is HgK.
+    - id: p2
+      output: An orbit of H on G/K is the set of left cosets of K contained in its union, so
+        sending an orbit to its union is a bijection from the orbits onto the double cosets.
+      after: [p1]
+    - id: p3
+      output: The double cosets HgK partition G.
+      after: [p2]
+    - id: p4
+      output: The stabiliser of gK in H is H ∩ gKg⁻¹, and the orbit of gK has [H:H ∩ gKg⁻¹]
+        points.
+      after: [p1]
+    - id: p5
+      output: If H and K are finite, |HgK| = |H||K| / |H ∩ gKg⁻¹|.
+      after: [p2, p4]
+    - id: p6
+      output: If [G:K] is finite and g_1, ..., g_m represent the double cosets, then
+        [G:K] is the sum of the indices [H:H ∩ g_i K g_i⁻¹].
+      after: [p3, p4]
+    hypotheses:
+    - hypothesis: H is a subgroup
+      used_in: [p1, p4]
+      note: Restricting an action to H is an action because H is a subgroup; step p4 is orbit and
+        stabiliser for the group H.
+    - hypothesis: K is a subgroup
+      used_in: [p2, p4]
+      note: Step p2 uses that two left cosets of K that meet are equal; step p4 uses that the
+        stabiliser of gK in G is gKg⁻¹.
+    - hypothesis: H and K are finite
+      used_in: [p5]
+    - hypothesis: "[G:K] is finite"
+      used_in: [p6]
+    - hypothesis: G is finite
+      used_in: []
+      note: Not assumed in any part.
+    techniques:
+    - atom: tech.restrict-the-action-to-a-subgroup
+      span: whole
+    - atom: tech.sum-over-orbits
+      span: [p6]
+    - missing: count a set by the number of blocks of a partition into equal blocks
+      span: [p5]
+      note: The double coset is cut into the cosets of K in one orbit, each of size |K|. Named as
+        missing in the proof structure of the ambiguity development as well.
+
+  grp.cosets.double-coset-counting.proof-sum-over-the-partition:
+    proves: grp.cosets.double-coset-counting
+    steps_on_atom: false
+    proposed_steps:
+    - id: p1
+      output: For the left action of H on G/K, the stabiliser of xK is H ∩ xKx⁻¹.
+    - id: p2
+      output: The orbit of xK has [H:H ∩ xKx⁻¹] points.
+      after: [p1]
+    - id: p3
+      output: If [G:K] is finite, [G:K] is the sum of [H:H ∩ xKx⁻¹] over one x in each double
+        coset.
+      after: [p2]
+    - id: p4
+      output: If G is finite, |G| is the sum of |K|·[H:H ∩ xKx⁻¹] over the same x.
+      after: [p3]
+    - id: p5
+      output: If G is finite, |G| is the sum of |H||K| / |H ∩ xKx⁻¹| over the same x.
+      after: [p4]
+    hypotheses:
+    - hypothesis: H and K are subgroups
+      used_in: [p1, p2, p5]
+      note: Step p5 uses Lagrange's theorem for the subgroup H ∩ xKx⁻¹ of H.
+    - hypothesis: "[G:K] is finite"
+      used_in: [p3]
+    - hypothesis: G is finite
+      used_in: [p4, p5]
+      note: Step p4 needs |K| finite and step p5 needs |H| finite; the statement asks for G
+        finite, which gives both.
+    techniques:
+    - atom: tech.sum-over-orbits
+      span: [p3]
+    - atom: tech.restrict-the-action-to-a-subgroup
+      span: [p1, p2]
+    note: The proof does not say that the orbits of H on G/K correspond to the double cosets,
+      which is what makes "one x in each double coset" a set of orbit representatives. It is
+      part 1 of grp.actions.orbits-on-cosets-are-double-cosets, which the proof requires.

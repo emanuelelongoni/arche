@@ -34,7 +34,11 @@ First the sets themselves.
 
 ::atom grp.cosets.double-coset
 
-For $x = e$ the double coset is the product $HK$. When $H$ is trivial, $HxK$ is the left coset $xK$, and when $K$ is trivial it is the right coset $Hx$; this accounts for the name. We shall write $g$ for the element in the middle.
+We shall write $g$ for the element in the middle, so that in symbols
+
+$$HgK = \lbrace hgk : h \in H,\ k \in K \rbrace .$$
+
+For $g = e$ the double coset is the product $HK$. When $H$ is trivial, $HgK$ is the left coset $gK$, and when $K$ is trivial it is the right coset $Hg$; this accounts for the name.
 
 ::check check-01
 
@@ -113,6 +117,10 @@ We can now say what the count is. The double cosets partition $G$, and we know t
 ::atom grp.cosets.double-coset-counting
 
 ::atom grp.cosets.double-coset-counting.proof-sum-over-the-partition
+
+In symbols, with $x$ running over one representative of each double coset,
+
+$$|G| = \sum_{x} \frac{|H| \cdot |K|}{|H \cap xKx^{-1}|} , \qquad [G : K] = \sum_{x} [H : H \cap xKx^{-1}] .$$
 
 Two remarks on the statement. It asks us to choose one representative of each double coset, and a sum that depends on a choice would be worthless; but by section 1 the term $|H|\,|K| / |H \cap xKx^{-1}|$ is the same for every $x$ in one double coset, because it is the size of that double coset. And the second formula is the first divided through by $|K|$. It counts slabs where the first counts elements, and for that reason it does not need $G$ to be finite, only that there be finitely many slabs.
 

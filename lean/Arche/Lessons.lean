@@ -405,3 +405,5 @@ import Arche.Lessons.Actions.TransitiveRoutes
 import Arche.Lessons.Homomorphisms.QuotientUniversalProperty
 import Arche.Lessons.Homomorphisms.CorrespondenceRoutes
 import Arche.Lessons.PGroups.PCentre
+import Arche.Lessons.Products.DihedralRecognition
+import Arche.Lessons.Products.TwistedPairs

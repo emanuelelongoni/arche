@@ -1,0 +1,29 @@
+id: dev.grp.homs.correspondence.subgroups-of-a-quotient.check-05
+development: dev.grp.homs.correspondence.subgroups-of-a-quotient
+about:
+  atom: grp.homs.correspondence.proof-union-of-cosets
+  step: down
+capability: reconstruct
+form: blanks
+question: |-
+  Let $N \trianglelefteq G$, let $H$ be a subgroup of $G$ that contains $N$, and write $U(H/N)$ for the union of the cosets $hN$ with $h \in H$. Complete the argument of the step `down` that $U(H/N) \subseteq H$, and the remark on what happens without the hypothesis.
+blanks:
+  text: |-
+    Let $x \in U(H/N)$. By (1), the coset $xN$ is an element of $H/N$, so $xN = hN$ for some {{1}}. Since $x = xe$, the element $x$ lies in {{2}}. And $hN \subseteq H$, because {{3}}. So $x \in H$. If $H$ is a subgroup that does not contain $N$, the union of the cosets $hN$ with $h \in H$ is {{4}}.
+  items:
+  - options: ["h in N", "h in H", "h in G"]
+    answer: 1
+  - options: ["the subgroup N", "the set H/N", "the coset hN"]
+    answer: 2
+  - options: ["N is normal in G and H is a subgroup", "the cosets of N partition G", "N is contained in H and H is closed under products", "H/N is closed under products"]
+    answer: 2
+  - options: ["the set H", "the set HN, which is larger than H", "the subgroup N", "the whole of G"]
+    answer: 1
+explanation: |-
+  An element of $H/N$ is by definition a coset $hN$ with $h \in H$. The element $x = xe$ lies in its own coset $xN$, which is $hN$. Every element of $hN$ is a product $hn$ with $h \in H$ and $n \in N \subseteq H$, and $H$ is closed under products; so $hN \subseteq H$. Both facts in the third blank are used, and this is the one place in the step where $N \subseteq H$ is used.
+
+  The step `containment` says what the union is in general: the set $HN$. It contains $H$, and it equals $H$ exactly when $N \subseteq H$. So for a subgroup that does not contain $N$ it is strictly larger than $H$. It is not $N$ or the whole of $G$ in general: in $D_4$ with $N = \lbrace e, r^2 \rbrace$ and $H = \lbrace e, s \rbrace$ it is $\lbrace e, r^2, s, r^2 s \rbrace$, as the witness of the next section computes.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established, for every group G, normal subgroup N and subgroup H: the union of the cosets hN with h in H is the set HN; if N ≤ H then this union is contained in H, the proof using N ≤ H and closure of H under products; if N is not contained in H then HN strictly contains H. For the wrong options of the last blank: in the dihedral group of order 8 with N = {e, r²} and H = {e, s}, the set HN is {e, r², s, r²s}, which is neither H, nor N, nor the whole group."

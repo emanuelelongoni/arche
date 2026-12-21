@@ -1,0 +1,32 @@
+id: dev.grp.homs.correspondence.subgroups-of-a-quotient.check-04
+development: dev.grp.homs.correspondence.subgroups-of-a-quotient
+about:
+  atom: grp.homs.correspondence
+capability: state
+form: blanks
+question: |-
+  Complete the statement of the correspondence theorem, as it was stated in this section, without looking back at it.
+blanks:
+  text: |-
+    Let $N$ be a normal subgroup of $G$. The rule $H \mapsto H/N$ is a bijection from {{1}} to {{2}}. Its inverse sends a subgroup $\mathcal{S}$ of $G/N$ to {{3}}. For subgroups $N \le H \le K \le G$, the index $[K : H]$ is equal to {{4}}, and $H$ is normal in $K$ if and only if {{5}}.
+  items:
+  - options: ["the set of all subgroups of G", "the set of subgroups of G that contain N", "the set of subgroups of G contained in N", "the set of normal subgroups of G"]
+    answer: 1
+  - options: ["the set of normal subgroups of G/N", "the set of all subsets of G/N", "the set of all subgroups of G/N"]
+    answer: 2
+  - options: ["one element chosen from each coset in S", "the intersection of the cosets in S", "the union of the cosets in S"]
+    answer: 2
+  - options: ["[K : N]", "[G/N : H/N]", "[K/N : H/N]", "[K/N : H/N] times |N|"]
+    answer: 2
+  - options: ["H/N is normal in G/N", "H/N is normal in K/N", "H is normal in G", "K/N is normal in G/N"]
+    answer: 1
+explanation: |-
+  Parts 1, 4 and 5 of the theorem. The domain of the bijection is $\operatorname{Sub}(G;N)$, the subgroups that contain $N$, and its target is the set of all subgroups of $G/N$, normal or not. The inverse is $\mathcal{S} \mapsto \pi^{-1}(\mathcal{S})$, the union of the cosets that are elements of $\mathcal{S}$.
+
+  The index is unchanged: $[K : H] = [K/N : H/N]$. It is orders, for a finite group, that are divided by $|N|$, and the two divisions cancel in the index.
+
+  Normality is relative on both sides: $H \trianglelefteq K$ if and only if $H/N \trianglelefteq K/N$. The last paragraph of the statement warns that normality of $H/N$ in $K/N$ gives normality of $H$ in $K$, and not in $G$.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established, for every group G and normal subgroup N with projection π: H ↦ π(H) is a bijection from the subgroups of G containing N to the subgroups of G ⧸ N, with inverse S ↦ π⁻¹(S); for N ≤ H ≤ K, the relative indices [K : H] and [π(K) : π(H)] are equal, and H is normal in K if and only if π(H) is normal in π(K). The certificate covers the keyed completion only; the other options are not statements of the theorem and are not certified false in general."

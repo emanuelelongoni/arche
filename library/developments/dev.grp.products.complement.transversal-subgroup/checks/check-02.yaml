@@ -1,0 +1,28 @@
+id: dev.grp.products.complement.transversal-subgroup.check-02
+development: dev.grp.products.complement.transversal-subgroup
+about:
+  atom: grp.products.complement
+capability: state
+form: blanks
+question: |-
+  Complete the definition, as it was just given.
+blanks:
+  text: |-
+    Let $N$ be {{1}} $G$. A complement of $N$ in $G$ is a {{2}} $H$ of $G$ with {{3}} and {{4}}.
+  items:
+  - options: ["a subgroup of", "a normal subgroup of", "a subset of"]
+    answer: 1
+  - options: ["subgroup", "normal subgroup", "subset"]
+    answer: 0
+  - options: ["$NH = N$", "$NH = H$", "$NH = G$"]
+    answer: 2
+  - options: ["$N \\cap H = N$", "$N \\cap H = \\lbrace e \\rbrace$", "$N \\cap H = H$"]
+    answer: 1
+explanation: |-
+  The definition is made for a normal subgroup $N$, and asks of $H$ only that it be a subgroup: $H$ is not required to be normal. The two conditions are $NH = G$ and $N \cap H = \lbrace e \rbrace$.
+
+  The rejected conditions say other things. For subgroups $N$ and $H$, $NH = N$ holds exactly when $H \subseteq N$, and so does $N \cap H = H$; $NH = H$ holds exactly when $N \subseteq H$, and so does $N \cap H = N$.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified: the completed sentence is the definition in grp.products.complement (N normal in G, H a subgroup, NH = G, N ∩ H = {e}), read against the atom. And for subgroups N, H of a group: NH = N if and only if H ≤ N, if and only if N ∩ H = H; NH = H if and only if N ≤ H, if and only if N ∩ H = N; so none of the four rejected conditions is equivalent to the keyed one in general (an instance for each). For blanks 1 and 2, an instance showing that the sentence completed with a rejected option defines a different notion: a subgroup H of S₃ with NH = G and N ∩ H = {e} for the non-normal N = ⟨(1 2)⟩; a complement that is not normal; a subset with NH = G and N ∩ H = {e} that is not a subgroup."

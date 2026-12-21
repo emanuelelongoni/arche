@@ -1,0 +1,28 @@
+id: dev.grp.products.complement.transversal-subgroup.check-03
+development: dev.grp.products.complement.transversal-subgroup
+about:
+  atom: grp.products.complement-is-transversal-subgroup.proof-one-condition-at-a-time
+capability: reconstruct
+form: blanks
+question: |-
+  Let $N \trianglelefteq G$ and $H \le G$, and write the cosets of $N$ as right cosets $Ng$. Complete the two arguments of the proof.
+blanks:
+  text: |-
+    An element $g$ lies in $NH$ exactly when the coset $Ng$ contains {{1}}. So every coset of $N$ contains an element of $H$ exactly when {{2}}. Two different elements $h, h'$ of $H$ lie in one coset of $N$ exactly when {{3}} lies in $N$. So no coset of $N$ contains two different elements of $H$ exactly when {{4}}.
+  items:
+  - options: ["an element of $H$", "an element of $N$", "every element of $H$"]
+    answer: 0
+  - options: ["$N \\cap H = \\lbrace e \\rbrace$", "$NH = G$", "$H = G$"]
+    answer: 1
+  - options: ["$h h'$", "$h' h^{-1}$", "$h'$"]
+    answer: 1
+  - options: ["$N \\cap H = \\lbrace e \\rbrace$", "$NH = G$", "$H = N$"]
+    answer: 0
+explanation: |-
+  If $g = nh$ with $n \in N$ and $h \in H$, then $h = n^{-1} g$ lies in $Ng$; and if $h \in H$ lies in $Ng$, say $h = mg$ with $m \in N$, then $g = m^{-1} h$ lies in $NH$. So $g \in NH$ exactly when $Ng$ contains an element of $H$, and $NH = G$ says this of every coset. This is Step 1.
+
+  Two elements $h, h'$ lie in one right coset of $N$ exactly when $h' h^{-1} \in N$. This element lies in $H$ as well, and it is not $e$ when $h \ne h'$. So two different elements of $H$ in one coset give a non-identity element of $N \cap H$; and a non-identity element $m$ of $N \cap H$ gives the two elements $e$ and $m$ of $H$ in the coset $N$. This is Step 2.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified, for a group G, a normal subgroup N and a subgroup H: g ∈ NH if and only if the right coset Ng contains an element of H; every right coset of N contains an element of H if and only if NH = G; h and h' lie in one right coset of N if and only if h'h⁻¹ ∈ N; no right coset of N contains two different elements of H if and only if N ∩ H = {e}. And, for each rejected option, an instance in which the completed sentence is false: for blank 1, 'an element of N' and 'every element of H'; for blank 2, N ∩ H = {e} and H = G; for blank 3, hh' and h'; for blank 4, NH = G and H = N."

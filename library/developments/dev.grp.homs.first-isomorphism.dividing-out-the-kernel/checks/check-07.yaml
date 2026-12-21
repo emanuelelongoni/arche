@@ -23,6 +23,9 @@ explanation: |-
 
   The third fails for the projection of $Q_8$ onto $Q_8/\lbrace 1, -1 \rbrace$. Its kernel is $\lbrace 1, -1 \rbrace$, and the quotient by it has four elements, each with square the identity, while $Q_8$ has only one element of order $2$, so no subgroup of $Q_8$ is isomorphic to the quotient.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established: for every homomorphism f between finite groups with kernel K, G ⧸ K is isomorphic to a subgroup of the target (the range of f), and card (range f) · card K = card G. The first option fails for the homomorphism ZMod 2 → ZMod 4 sending 1 to 2, where the quotient by the kernel has 2 elements and the target 4. The third fails for the projection of the quaternion group of order 8 onto its quotient by its centre {1, −1}: the quotient has 4 elements each of square 1, and the quaternion group has exactly one element of order 2, so no subgroup of it is isomorphic to the quotient."
+  path: lean/Arche/Developments/HomsFirstIsomorphismDividingOutTheKernel/Check07.lean
+  declaration: Arche.Developments.HomsFirstIsomorphismDividingOutTheKernel.Check07.certificate
+  scope: "Proves the range isomorphism and order formula for all finite groups. Refutes the target option by doubling from C₂ to C₄ and the source option by excluding every subgroup copy for the projection of QuaternionGroup 2 modulo its centre. Uses two distinct nonidentity cosets and uniqueness of the involution without separately counting the quotient."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -19,6 +19,9 @@ explanation: |-
 
   Directly: choose $k \in \ker f$ with $k \notin N$. The cosets $kN$ and $eN$ are different, and both are sent to $e$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established for every group G, normal subgroup N of G and homomorphism f from G to a group H with N ≤ ker f and N ≠ ker f: there is a map g on G ⧸ N with g (aN) = f a for all a; every such map is a homomorphism; and it is not injective. This makes the keyed option true and each of the other three false."
+  path: lean/Arche/Developments/HomsFirstIsomorphismDividingOutTheKernel/Check04.lean
+  declaration: Arche.Developments.HomsFirstIsomorphismDividingOutTheKernel.Check04.certificate
+  scope: "For any normal N strictly inside the kernel, proves existence and that every function satisfying the rule preserves identity and products and fails injectivity. This decides all four alternatives."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

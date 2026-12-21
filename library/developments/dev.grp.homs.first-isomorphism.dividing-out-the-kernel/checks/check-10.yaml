@@ -20,6 +20,9 @@ explanation: |-
 
   The first can fail. On $C_3 = \langle a \rangle$ the identity map and the map $x \mapsto x^{-1}$ are both surjective homomorphisms from $C_3$ onto $C_3$ with trivial kernel, and they differ at $a$, since $a^{-1} = a^2 \ne a$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established: for surjective homomorphisms f, f′ from a group G onto a group H with ker f = ker f′, there is a group isomorphism θ of H with θ ∘ f = f′, and f a = f b ↔ f′ a = f′ b for all a, b. The first option fails for the identity and the inversion map on a cyclic group of order 3 (for instance Multiplicative (ZMod 3)), which are surjective homomorphisms with trivial kernel and are not equal."
+  path: lean/Arche/Developments/HomsFirstIsomorphismDividingOutTheKernel/Check10.lean
+  declaration: Arche.Developments.HomsFirstIsomorphismDividingOutTheKernel.Check10.certificate
+  scope: "For arbitrary surjections with common source, target and kernel, constructs the intertwining automorphism and proves equivalence of equal values. Identity and inversion on Multiplicative (ZMod 3) give distinct surjections with trivial kernels."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

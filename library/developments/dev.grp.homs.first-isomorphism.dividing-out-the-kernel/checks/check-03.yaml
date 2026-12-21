@@ -26,6 +26,9 @@ explanation: |-
 
   In the first and third rows $N$ is smaller than the kernel of $f$, and $g$ is not injective.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established for the three named triples (G, f, N), with N ≤ ker f and g the homomorphism induced on G ⧸ N (QuotientGroup.lift): for the sign on Equiv.Perm (Fin 4) and N the Klein four-subgroup, G ⧸ N has 6 elements, the range of g has 2 and its kernel has 3; for the sign and N the alternating group the numbers are 2, 2, 1; for x ↦ 6x on ZMod 12 and N = {0, 4, 8} they are 4, 2, 2."
+  path: lean/Arche/Developments/HomsFirstIsomorphismDividingOutTheKernel/Check03.lean
+  declaration: Arche.Developments.HomsFirstIsomorphismDividingOutTheKernel.Check03.certificate
+  scope: "Proves all nine quotient, lifted range and lifted kernel sizes for sign modulo the displayed four permutations and modulo its kernel A₄, and for multiplication by six modulo {0,4,8}. Takes the subgroup, normality and containment hypotheses as in the question, without constructing the two listed subgroups."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

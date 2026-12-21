@@ -28,6 +28,9 @@ explanation: |-
 
   Fifth line: $f(6) = 12 + 8\mathbb{Z}$ is not zero. Not a map: $0$ and $6$ name one coset of $6\mathbb{Z}$, and they are sent to $0 + 8\mathbb{Z}$ and to $12 + 8\mathbb{Z} = 4 + 8\mathbb{Z}$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established: for integers m, n ≥ 1 and c, there is a map g from ℤ ⧸ mℤ to ℤ ⧸ nℤ with g (x + mℤ) = c x + nℤ for all x if and only if n divides c·m. For (m, n, c) = (8, 4, 1), (4, 8, 2) and (6, 8, 4) such a map exists; for (4, 8, 1) and (6, 8, 2) none exists, the pairs 0, 4 and 0, 6 being two names of one coset with different values."
+  path: lean/Arche/Developments/HomsFirstIsomorphismDividingOutTheKernel/Check02.lean
+  declaration: Arche.Developments.HomsFirstIsomorphismDividingOutTheKernel.Check02.certificate
+  scope: "Proves existence of a function taking every integer class x modulo m to cx modulo n exactly when n divides cm, then decides all five rules. The two particular collision pairs are not separately asserted."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -28,11 +28,11 @@ theorem step3 (M : Subgroup G) (hm : M ≠ ⊥)
   intro A B a b e
   exact hm (bot_unique ((le_inf (c A a) (c B b)).trans e.le))
 
-theorem certificate (N : Subgroup G) (n : N ≠ ⊥) (p : N ≠ ⊤) :
-    (meet G → ¬ ∃ H, full N H ∧ N ⊓ H = ⊥) ∧
+theorem certificate :
+    (meet G → ∀ N : Subgroup G, N ≠ ⊥ → N ≠ ⊤ → ¬ ∃ H, full N H ∧ N ⊓ H = ⊥) ∧
     (∀ M : Subgroup G, M ≠ ⊥ → (∀ A : Subgroup G, A ≠ ⊥ → M ≤ A) → meet G) := by
   refine ⟨?_, step3⟩
-  rintro m ⟨H, f, d⟩
+  rintro m N n p ⟨H, f, d⟩
   exact step2 N H m n (step1 N H p f) d
 
 #print axioms certificate

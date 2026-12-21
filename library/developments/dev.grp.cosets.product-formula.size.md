@@ -30,13 +30,13 @@ Throughout, $G$ is a group with identity $e$, written multiplicatively unless we
 
 Only the first display is needed now. The cosets you know are the case in which one of the two sets is a single element, and the case we are after is the opposite one, in which both sets are subgroups: $S = H$ and $T = K$. There are then $|H| \cdot |K|$ products $hk$ to form, one for each pair $(h, k)$, and nothing in the definition says that they are different elements of $G$.
 
-Start with the smallest group in which anything can happen. In $S_3$ permutations are multiplied as maps, the right-hand factor acting first, so that $(1\,2)(2\,3)$ sends $3$ to $2$ and then to $1$.
+Start with the smallest group in which a product of two subgroups can fail to be a subgroup. In $S_3$ permutations are multiplied as maps, the right-hand factor acting first, so that $(1\,2)(2\,3)$ sends $3$ to $2$ and then to $1$.
 
 ::check check-01
 
 Four pairs gave four different elements. That settles the size of this $HK$, and it settles something else as well. A subgroup of $S_3$ has order dividing $6$, by Lagrange's theorem, and $4$ does not divide $6$. So this set of products is not a subgroup, and we know it without testing closure. If you would like to see closure fail: $(1\,2\,3)$ lies in $HK$ and its square $(1\,3\,2)$ does not.
 
-Nothing was special about the two subgroups chosen.
+Any two different subgroups of order $2$ in $S_3$ would have served: they share only $e$, so they give four different products, and four is not a divisor of six. The library's record of the failure uses $(1\,3)$ where the check used $(2\,3)$.
 
 ::atom grp.cosets.false-product-is-subgroup
 
@@ -98,7 +98,7 @@ The proof never asked whether $HK$ is a subgroup, and it could not have used the
 
 The counting in step 5 has a shape you have seen before. Send each $h \in H$ to its slab $hK$. Step 3 says that two elements have the same image exactly when they lie in the same coset of $H \cap K$, so the elements sent to any one slab form a coset of $H \cap K$ in $H$, and there are $|H \cap K|$ of them whichever slab it is. A map all of whose non-empty fibres have $m$ elements has a domain $m$ times as large as its image, by [[grp.order.uniform-fibres]]. Here that reads $|H| = |H \cap K| \cdot (\text{number of slabs})$, which is Lagrange's theorem for $H \cap K$ in $H$ met from the other side. The same principle, applied to the map sending each element of $HK$ to the slab it lies in, gives $|HK| = |K| \cdot (\text{number of slabs})$. The proof is one step taken twice.
 
-Finally, part 1 of the theorem counts nothing. It is a one-to-one correspondence between two sets of cosets, and it holds for infinite subgroups as well as finite ones. We shall not use that here.
+Finally, part 1 of the theorem needs no finiteness. It is a one-to-one correspondence between two sets of cosets, and it holds for infinite subgroups as well as finite ones. We shall not use that here.
 
 ## 4. The formula at work
 
@@ -130,6 +130,8 @@ In the last check the count came out as $|HK| = |G|$. A subset of a finite set w
 
 As before, $H$ and $K$ are subgroups of $G$. The first sentence is the inversion argument of section 1 once more: the inverses of the elements of $HK$ are the elements of $KH$, and the inverses of the elements of $G$ are the elements of $G$. The second is the count: $HK = G$ exactly when $|HK| = |G|$, that is, when $|H| \cdot |K| / |H \cap K| = |G|$.
 
+A factorisation $G = HK$ is called *exact* when moreover $H \cap K = \lbrace e \rbrace$. For a finite group the criterion then reads $|G| = |H| \cdot |K|$: the $|H| \cdot |K|$ pairs $(h, k)$ give $|G|$ different products, as many as there are pairs, so every element of $G$ is $hk$ for exactly one pair.
+
 ::atom grp.cosets.eg-a5-as-a-product
 
 ::atom grp.cosets.eg-factorisations-of-s4
@@ -138,7 +140,7 @@ In none of these was a single product $hk$ computed. To show that sixty, or twen
 
 ### A test for a subgroup, in one direction
 
-We left open in section 1 how to decide whether $HK$ is a subgroup without listing $HK$ and $KH$. In a finite group the count decides many cases. If $HK$ is a subgroup, its order divides $|G|$. So if $|H| \cdot |K| / |H \cap K|$ does not divide $|G|$, then $HK$ is not a subgroup; this is how the four-element set in $S_3$ was dismissed. And if the count equals $|G|$, then $HK = G$, which is certainly a subgroup. Between these two cases the count is silent.
+We left open in section 1 how to decide whether $HK$ is a subgroup without listing $HK$ and $KH$. In a finite group the count decides many cases. If $HK$ is a subgroup, its order divides $|G|$. So if $|H| \cdot |K| / |H \cap K|$ does not divide $|G|$, then $HK$ is not a subgroup; this is how the four-element set in $S_3$ was dismissed. And if the count equals $|G|$, then $HK = G$, which is certainly a subgroup. When the count is a proper divisor of $|G|$, divisibility alone does not settle the question. Sometimes the other numbers do: if $|H \cap K| = |H|$, then $H$ lies in $K$ and $HK = K$. But in general they do not.
 
 ::atom grp.cosets.false-product-size-divides-means-subgroup
 
@@ -146,13 +148,15 @@ We left open in section 1 how to decide whether $HK$ is a subgroup without listi
 
 ::check check-08
 
-## 5. What the proof did not show
+## 5. What the proof did not ask
 
-We set out to count $HK$ and we have counted it. It is worth saying what has been left unexplained, because the formula itself points at it.
+We set out to count $HK$ and we have counted it. It is worth being exact about what the division by $|H \cap K|$ has been shown to count, because the formula suggests more than the proof said.
 
-There are $|H| \cdot |K|$ pairs $(h, k)$ and only $|H| \cdot |K| / |H \cap K|$ elements in $HK$. If the formula is to be believed, every element of $HK$ ought to be a product $hk$ in exactly $|H \cap K|$ ways, the same number for each element. The slab proof gives no reason for this and does not even say it: it never compares two products $hk$ and $h'k'$. It also treats the two subgroups differently, cutting $HK$ into cosets of $K$ and counting them inside $H$, although the formula does not change when $H$ and $K$ are exchanged.
+In the proof the divisor counted names. Each slab $hK$ is named by exactly $|H \cap K|$ elements of $H$, the members of one coset of $H \cap K$ in $H$, and that is why there are $|H| / |H \cap K|$ slabs. So far the division is understood.
 
-So the proof has told us that the formula is true and has not told us what the division by $|H \cap K|$ is counting. That question, in how many ways an element of $HK$ can be written and why the number is the same for all of them, is the subject of the development that follows this one.
+The formula can also be read another way. There are $|H| \cdot |K|$ pairs $(h, k)$ and $|H| \cdot |K| / |H \cap K|$ elements of $HK$. So, for finite $H$ and $K$, an element of $HK$ is a product $hk$ in $|H \cap K|$ ways *on average*. An average settles little: six things can be sent onto three with $1$, $2$ and $3$ of them going to the three targets just as well as with $2$, $2$ and $2$. Is every element of $HK$ a product in exactly $|H \cap K|$ ways, the same number for each? The proof did not ask. It counted the names of slabs and never set two products $hk$ and $h'k'$ side by side. It also treated the two subgroups differently, cutting $HK$ into cosets of $K$ and counting them inside $H$, although the formula does not change when $H$ and $K$ are exchanged.
+
+The answer is not far from what we already have, and it does not depend on anything being finite. That question, in how many ways an element of $HK$ can be written and why, is the subject of the development that follows this one.
 
 ## Work
 

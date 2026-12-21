@@ -69,7 +69,14 @@ hypotheses:
 - hypothesis: a is an involution
   used_in:
   - s1
-  note: a^2 = e makes the map undo itself, and a ≠ e makes it move every element.
+  - s2
+  note: In s1, a^2 = e makes the map undo itself and a ≠ e makes it move every element; s2 uses a(ax) = x
+    again.
+- hypothesis: G is a group
+  used_in:
+  - s1
+  - s2
+  note: s1 multiplies by the inverse of x, and both steps regroup a(ax) as (aa)x.
 techniques:
 - atom: tech.pair-off-with-an-involution
   citation: Left multiplication by a is its own inverse and pairs no element with itself, so the whole group

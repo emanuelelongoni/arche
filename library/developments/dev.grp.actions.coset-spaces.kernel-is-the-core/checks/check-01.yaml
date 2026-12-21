@@ -1,0 +1,33 @@
+id: dev.grp.actions.coset-spaces.kernel-is-the-core.check-01
+development: dev.grp.actions.coset-spaces.kernel-is-the-core
+about:
+  atom: grp.actions.left-coset-action-transitive
+capability: apply
+form: table
+question: |-
+  In $S_3$, with permutations composed from right to left, let $H = \lbrace e, (1\,2) \rbrace$. Its three left cosets are $H$, $(1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace$ and $(2\,3)H = \lbrace (2\,3), (1\,3\,2) \rbrace$, and $g$ sends the coset $aH$ to $gaH$. Count the cosets that each of the following elements sends to themselves, and then the elements of $S_3$ that send all three cosets to themselves.
+table:
+  columns: ["Number"]
+  rows:
+  - label: "Cosets fixed by $e$"
+    answers: [3]
+  - label: "Cosets fixed by $(1\\,2)$"
+    answers: [1]
+  - label: "Cosets fixed by $(1\\,3)$"
+    answers: [1]
+  - label: "Cosets fixed by $(1\\,2\\,3)$"
+    answers: [0]
+  - label: "Elements of $S_3$ that fix all three cosets"
+    answers: [1]
+explanation: |-
+  The stabiliser of the coset $aH$ is $aHa^{-1}$. Conjugating $(1\,2)$ by $(1\,3)$ gives $(2\,3)$, and by $(2\,3)$ gives $(1\,3)$. So the stabilisers of $H$, $(1\,3)H$ and $(2\,3)H$ are
+
+  $$\lbrace e, (1\,2) \rbrace, \qquad \lbrace e, (2\,3) \rbrace, \qquad \lbrace e, (1\,3) \rbrace .$$
+
+  The element $(1\,2)$ lies in the first only, and $(1\,3)$ in the third only: each fixes one coset. For instance $(1\,3)(2\,3) = (1\,3\,2)$, which lies in $(2\,3)H$, so $(1\,3)$ sends $(2\,3)H$ to itself. The element $(1\,2\,3)$ lies in none of the three stabilisers and fixes no coset. Only $e$ lies in all three.
+
+  Note that $(1\,2)$ is an element of $H$ and moves two of the three cosets of $H$.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified, in Equiv.Perm (Fin 3) with H = {1, swap 0 1} and the three left cosets as explicit finite sets: the cosets are the three named; the elements e, (1 2), (1 3), (1 2 3) send exactly 3, 1, 1, 0 of them to themselves under left multiplication; and the identity is the only element that sends all three to themselves."

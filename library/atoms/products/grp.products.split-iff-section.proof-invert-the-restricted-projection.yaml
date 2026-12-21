@@ -2,16 +2,22 @@ id: grp.products.split-iff-section.proof-invert-the-restricted-projection
 kind: proof
 cluster: products
 status: draft
+title: Invert the projection on the complement
+gist: Because a complement has one element in each coset, the projection restricted to it has an inverse, and that inverse is the homomorphic section; the image of a homomorphic section has one element in each coset for the same reason read backwards.
 body: |-
-  **Proof of [[grp.products.split-iff-section]]: invert the projection on the complement.**
+  *The idea*
 
-  *Idea.* A complement meets each coset once, so $\pi$ restricted to it is a bijection onto $G/N$; its inverse is the section. Conversely the image of a homomorphic section meets each coset once.
+  A complement meets each coset once, so $\pi$ restricted to it is a bijection onto $G/N$; its inverse is the section. Conversely the image of a homomorphic section meets each coset once.
 
-  *Part 1.* The restriction $\pi|_H$ is a homomorphism, being the restriction of one. It is surjective and injective because $H$ contains exactly one element of each coset of $N$ (the remark after [[grp.products.complement]]): every coset $x$ is $\pi(h)$ for one and only one $h \in H$. So $\pi|_H$ is an isomorphism $H \to G/N$, and its inverse $s_H$ is an isomorphism $G/N \to H$, hence a homomorphism $G/N \to G$ with image $H$. For a coset $x$, $s_H(x)$ is the element $h \in H$ with $\pi(h) = x$, so $\pi(s_H(x)) = x$.
+  *The argument*
 
-  *Part 2.* Let $s$ be a homomorphic section. If $s(x) = s(y)$ then $x = \pi(s(x)) = \pi(s(y)) = y$, so $s$ is injective. Its image $H = s(G/N)$ is a subgroup, being the image of a homomorphism. Each coset $x$ contains the element $s(x)$ of $H$. If $h \in H$ lies in the coset $x$, write $h = s(y)$; then $x = \pi(h) = \pi(s(y)) = y$, so $h = s(x)$. So $H$ contains exactly one element of each coset, and is a complement.
+  Let $N \trianglelefteq G$ and let $\pi : G \to G/N$ be the projection, which is a homomorphism ([[grp.cosets.quotient-group]]). The three steps prove (a), (b) and (c) of the statement in that order.
 
-  *Part 3.* Starting from a complement $H$, the image of $s_H$ is $H$ (part 1). Starting from a homomorphic section $s$ with image $H$, the map $s_H$ is the inverse of $\pi|_H$, and $s$ is a map into $H$ with $\pi|_H \circ s = \mathrm{id}$; so $s = s_H$. The two maps are therefore inverse to each other. $\blacksquare$
+  *Step 1.* If $H$ is a complement of $N$, then $\pi|_H$ is an isomorphism $H \to G/N$, and its inverse $s_H$ is a homomorphic section with image $H$. The restriction $\pi|_H$ is a homomorphism, being the restriction of one. It is surjective and injective because $H$ contains exactly one element of each coset of $N$ ([[grp.products.complement-is-transversal-subgroup]]): every coset $x$ is $\pi(h)$ for one and only one $h \in H$. So $\pi|_H$ is an isomorphism $H \to G/N$, and its inverse $s_H$ is an isomorphism $G/N \to H$, hence a homomorphism $G/N \to G$ with image $H$. For a coset $x$, $s_H(x)$ is the element $h \in H$ with $\pi(h) = x$, so $\pi(s_H(x)) = x$.
+
+  *Step 2.* A homomorphic section $s$ is injective, and its image is a complement of $N$. Let $s$ be a homomorphic section. If $s(x) = s(y)$ then $x = \pi(s(x)) = \pi(s(y)) = y$, so $s$ is injective. Its image $H = s(G/N)$ is a subgroup, being the image of a homomorphism. Each coset $x$ contains the element $s(x)$ of $H$. If $h \in H$ lies in the coset $x$, write $h = s(y)$; then $x = \pi(h) = \pi(s(y)) = y$, so $h = s(x)$. So $H$ contains exactly one element of each coset, and is a complement, by [[grp.products.complement-is-transversal-subgroup]] once more.
+
+  *Step 3.* The maps $H \mapsto s_H$ and $s \mapsto s(G/N)$ are inverse to each other. Starting from a complement $H$, the image of $s_H$ is $H$, as the first step showed. Starting from a homomorphic section $s$ with image $H$, the map $s_H$ is the inverse of $\pi|_H$, and $s$ is a map into $H$ with $\pi|_H \circ s = \mathrm{id}$; so $s = s_H$. The two maps are therefore inverse to each other. $\blacksquare$
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 237
@@ -26,6 +32,7 @@ scope_review: reconciled
 references:
 - grp.cosets.quotient-group
 - grp.products.complement
+- grp.products.complement-is-transversal-subgroup
 - grp.products.split-iff-section
 annotations:
   uses_note:
@@ -33,13 +40,53 @@ annotations:
   packaging:
   - Direct.
 requires:
-- atom: grp.products.semidirect-unique-factorisation
+- atom: grp.products.complement-is-transversal-subgroup
   capability: apply
-  reason: Use that a complement meets every coset in exactly one element and use this to recognise the
-    image of a section.
+  reason: Used in both directions; s1 passes from a complement to one element of $H$ in each coset, and s2 passes
+    from one element in each coset back to a complement.
+- atom: grp.products.section-of-quotient-map
+  capability: state
+  reason: The steps s1 and s2 check the two clauses of the definition of a homomorphic section, $\pi \circ s = \mathrm{id}$ and that $s$ is a homomorphism.
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: Restrict the quotient homomorphism to a subgroup and recover each coset by projecting the section.
 - atom: grp.homs.inverse-of-isomorphism
   capability: apply
   reason: Take the inverse of the bijective restricted projection as a homomorphism.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Each half of the idea becomes a step, and a third step checks that going there and back returns the complement or the section one started from.
+steps:
+- id: s1
+  title: From a complement to a section
+  output: 'If $H$ is a complement of $N$, then $\pi|_H$ is an isomorphism $H \to G/N$, and its inverse $s_H$ is a homomorphic section with image $H$.'
+- id: s2
+  title: From a section to a complement
+  output: A homomorphic section $s$ is injective, and its image is a complement of $N$.
+- id: s3
+  title: There and back
+  output: The maps $H \mapsto s_H$ and $s \mapsto s(G/N)$ are inverse to each other.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $N$ is normal in $G$
+  used_in:
+  - s1
+  - s2
+  note: It makes $G/N$ a group and $\pi$ a homomorphism, which s1 restricts and s2 composes with; both steps also use it through the statement that a complement is a transversal that is a subgroup. The step s3 only composes maps already built.
+- hypothesis: In (a), $H$ is a complement of $N$
+  used_in:
+  - s1
+- hypothesis: 'In (b), $s$ is a section of $\pi$, that is, $\pi \circ s = \mathrm{id}$'
+  used_in:
+  - s2
+  - s3
+  note: In s2 it gives the injectivity of $s$ and that $s(x)$ is the only element of the image in the coset $x$. In s3 it makes $s$ a right inverse of the bijection $\pi|_H$.
+- hypothesis: In (b), $s$ is a homomorphism
+  used_in:
+  - s2
+  note: Used once, to make the image of $s$ a subgroup. The injectivity of $s$ does not need it.

@@ -17,6 +17,12 @@ requires:
 - atom: grp.cosets.conjugation-respects-meets-and-joins
   capability: apply
   reason: Conjugate the two subgroups forming the intersection.
+- atom: grp.actions.orbits-on-cosets-are-double-cosets
+  capability: read
+  reason: The orbit interpretation identifies the overlap as a point stabiliser.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: The action interpretation uses the change of stabiliser along an orbit.
 source:
   path: docs/commissions/uniform-fibres-atoms-round-2.md
   original: true
@@ -45,12 +51,6 @@ hypotheses:
   used_in:
   - left
   - invariants
-techniques:
-- atom: tech.act-by-conjugation-on-subgroups
-  citation: Conjugation inside each subgroup fixes it as a set.
-  span:
-  - right
-  - left
 parts:
 - id: idea
   title: The idea
@@ -58,6 +58,10 @@ parts:
 - id: argument
   title: The argument
   reason: The resulting conjugation in the first subgroup acts on both elements and cosets.
+- id: remarks
+  title: Reading the formula as a stabiliser
+  reason: The direct computation identifies the conjugating element, which also moves one point of the orbit
+    to the other.
 body: |-
   *The idea*
 
@@ -67,12 +71,16 @@ body: |-
 
   *Step 1.* We have $I_{agb}=H\cap a(gKg^{-1})a^{-1}$. Conjugation by $b$ permutes $K$ because both $b$ and $b^{-1}$ belong to $K$. Thus $bKb^{-1}=K$ in the expanded conjugate.
 
-  *Step 2.* The new overlap is $aI_ga^{-1}$. Since $aHa^{-1}=H$, both sides of the intersection are conjugates by $a$. Apply [[grp.cosets.conjugation-respects-meets-and-joins]] to take the conjugation outside. This also explains the stabiliser interpretation. In [[grp.actions.orbits-on-cosets-are-double-cosets]], $I_g$ fixes $gK$ in $H$ and is its full stabiliser. The new point is $agK$, so [[grp.actions.stabilisers-conjugate]] gives the same formula.
+  *Step 2.* The new overlap is $aI_ga^{-1}$. Since $aHa^{-1}=H$, both sides of the intersection are conjugates by $a$. Apply [[grp.cosets.conjugation-respects-meets-and-joins]] to take the conjugation outside.
 
-  *Step 3.* The $H$-conjugacy class, cardinality and index are unchanged. Conjugation by $a$ is a bijection of $H$ and carries $I_g$ onto $I_{agb}$. It carries each coset $xI_g$ onto $(axa^{-1})I_{agb}$. Conjugating back by $a^{-1}$ inverts the resulting map of coset spaces, proving equality of indices even for infinite sets. $\blacksquare$
+  *Step 3.* The $H$-conjugacy class, cardinality and index are unchanged. Conjugation by $a$ is a bijection of $H$ and carries $I_g$ onto $I_{agb}$. It carries each coset $xI_g$ onto $(axa^{-1})I_{agb}$. Conjugating back by $a^{-1}$ inverts the resulting map of coset spaces, proving equality of indices even for infinite sets.
+
+  *Reading the formula as a stabiliser*
+
+  Let $H$ act on $G/K$. By [[grp.actions.orbits-on-cosets-are-double-cosets]], the stabiliser of the point $gK$ is $I_g$. Since $b\in K$, the new point is $agbK=agK=a\cdot(gK)$. Now [[grp.actions.stabilisers-conjugate]] gives precisely the conjugation by $a$ found in the calculation. $\blacksquare$
 lean:
   path: lean/Arche/Lessons/Cosets/OverlapConjugacy.lean
-  declaration: Arche.Lessons.Cosets.OverlapConjugacy.invariants
+  declaration: Arche.Lessons.Cosets.OverlapConjugacy.conjugate
   scope: conjugate proves equality of subgroups inside H using membership in the intersection. invariants transports
     elements and cosets by that conjugation. The stabiliser remark is explanatory.
 references:

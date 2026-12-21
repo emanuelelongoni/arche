@@ -15,7 +15,7 @@ requires:
   capability: apply
   reason: Test closure under squaring.
 relations:
-- relation: specialises
+- relation: illuminates
   target: grp.cosets.finite-subgroup-product-cardinality
   reason: The finite count still applies to these two reflection subgroups.
 - relation: contrasts-with
@@ -45,6 +45,8 @@ body: |-
   *A translation in the product*
 
   By [[grp.cosets.product-formula]], $HK$ has $2\cdot2/1=4$ elements, namely $e,s,t,st$. But $st(x)=x-1$. Iterating gives $(st)^n(x)=x-n$ for all $n\ge0$, by induction since one more application subtracts one. No positive power is the identity. Already $(st)^2$ is outside $HK$. It sends zero to $-2$, whereas the four displayed maps send zero to $0,0,1,-1$ respectively.
+
+  Thus $HK$ fails closure under multiplication. The equality $|HK|=|H||K|/|H\cap K|$ survives because it counts a set. Every subgroup containing both factors contains $st$ and all its powers, hence is infinite. No finite subgroup can have this product as its underlying set.
 references:
 - grp.cosets.product-formula
 - grp.zoo.infinite-dihedral

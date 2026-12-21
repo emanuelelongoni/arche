@@ -2,24 +2,95 @@ id: grp.products.internal-semidirect-product.proof-move-h-past-n
 kind: proof
 cluster: products
 status: draft
+title: Move $h$ past an element of $N$
+gist: The cost of carrying an element of the complement across an element of the normal subgroup is one conjugation, which is the twisted rule; the two conditions on $N$ and $H$ then make the multiplication map onto and one to one.
 body: |-
-  **Proof of [[grp.products.internal-semidirect-product]]: move $h$ past $m$.**
+  *The idea*
 
-  *Idea.* In $G$, carrying $h$ from the left of $m$ to its right costs a conjugation: $hm = (hmh^{-1})h$. So $(nh)(mk) = (n\, \varphi_h(m))(hk)$, which is the twisted rule of $N \rtimes_\varphi H$.
+  In $G$, carrying $h$ from the left of $m$ to its right costs a conjugation: $hm = (hmh^{-1})h$. So $(nh)(mk) = (n\, \varphi_h(m))(hk)$, which is the twisted rule of $N \rtimes_\varphi H$.
 
-  *Part 1.* Let $h \in H$. Since $N$ is normal, $h n h^{-1} \in N$ for every $n \in N$, so $\varphi_h$ maps $N$ to $N$. It is a homomorphism: $\varphi_h(nm) = h n m h^{-1} = (h n h^{-1})(h m h^{-1})$. It has inverse $\varphi_{h^{-1}}$, since $h^{-1}(h n h^{-1})h = n$ and $h(h^{-1} n h)h^{-1} = n$. So $\varphi_h \in \operatorname{Aut}(N)$. For $h, k \in H$ and $n \in N$, $\varphi_{hk}(n) = hk\, n\, k^{-1} h^{-1} = \varphi_h(\varphi_k(n))$, so $\varphi$ is a homomorphism. This is the restriction to $H$ and to $N$ of the homomorphism from $G$ to $\operatorname{Aut}$ given by conjugation ([[grp.homs.conjugation-automorphism]]). Hence $N \rtimes_\varphi H$ is defined, and it is a group ([[grp.products.semidirect-product-is-a-group]]).
+  *The argument*
 
-  *Part 2: $\mu$ is a homomorphism.* For $n, m \in N$ and $h, k \in H$,
+  The first five steps prove conclusions 1 and 2 of [[grp.products.internal-semidirect-product]] for $N \trianglelefteq G$ and $H \le G$ with $NH = G$ and $N \cap H = \lbrace e \rbrace$. The sixth proves conclusion 3, which has its own hypotheses.
+
+  *Step 1.* Each $\varphi_h$ is an automorphism of $N$, and $\varphi$ is a homomorphism. Let $h \in H$. Since $N$ is normal, $h n h^{-1} \in N$ for every $n \in N$, so $\varphi_h$ maps $N$ to $N$. It is a homomorphism: $\varphi_h(nm) = h n m h^{-1} = (h n h^{-1})(h m h^{-1})$. It has inverse $\varphi_{h^{-1}}$, since $h^{-1}(h n h^{-1})h = n$ and $h(h^{-1} n h)h^{-1} = n$. So $\varphi_h \in \operatorname{Aut}(N)$. For $h, k \in H$ and $n \in N$, $\varphi_{hk}(n) = hk\, n\, k^{-1} h^{-1} = \varphi_h(\varphi_k(n))$, so $\varphi$ is a homomorphism. This is the restriction to $H$ and to $N$ of the homomorphism from $G$ to $\operatorname{Aut}$ given by conjugation ([[grp.homs.conjugation-automorphism]]). Hence $N \rtimes_\varphi H$ is defined, and it is a group ([[grp.products.semidirect-product-is-a-group]]).
+
+  *Step 2.* $\mu$ is a homomorphism. For $n, m \in N$ and $h, k \in H$,
 
   $$\mu\bigl((n, h)(m, k)\bigr) = \mu\bigl(n\, \varphi_h(m),\ hk\bigr) = n\, h m h^{-1}\, h k = n h\, m k = \mu(n, h)\, \mu(m, k) .$$
 
-  *$\mu$ is surjective,* because its image is the product set $NH$, which is $G$.
+  *Step 3.* $\mu$ is surjective, because its image is the product set $NH$, which is $G$.
 
-  *$\mu$ is injective.* If $\mu(n, h) = e$ then $n = h^{-1}$, an element of $N \cap H = \lbrace e \rbrace$; so $n = h = e$. A homomorphism with trivial kernel is injective.
+  *Step 4.* $\mu$ is injective. If $\mu(n, h) = e$ then $n = h^{-1}$, an element of $N \cap H = \lbrace e \rbrace$; so $n = h = e$. A homomorphism with trivial kernel is injective.
 
-  So $\mu$ is an isomorphism. It sends $(n, e)$ to $n$ and $(e, h)$ to $h$, so it carries $\widehat{N}$ onto $N$ and $\widehat{H}$ onto $H$.
+  *Step 5.* $\mu$ is an isomorphism carrying $\widehat{N}$ onto $N$ and $\widehat{H}$ onto $H$. It is a bijective homomorphism by the three steps before, so it is an isomorphism. It sends $(n, e)$ to $n$ and $(e, h)$ to $h$, so it carries $\widehat{N}$ onto $N$ and $\widehat{H}$ onto $H$.
 
-  *Part 3.* By [[grp.products.semidirect-structure]], inside $N_0 \rtimes_\psi H_0$ the subgroup $\widehat{N_0}$ is normal, $\widehat{H_0}$ is a subgroup, every element is $(n, e)(e, h)$, $\widehat{N_0} \cap \widehat{H_0}$ is trivial, $n \mapsto (n, e)$ and $h \mapsto (e, h)$ are injective homomorphisms, and $(e, h)(n, e)(e, h)^{-1} = (\psi_h(n), e)$. An isomorphism $\theta$ preserves each of these: the image of a normal subgroup under a surjective homomorphism is normal, the image of a product set of subgroups is the product set of their images, $\theta$ is injective so the images still meet only in $e$, and composing an injective homomorphism with $\theta$ leaves it injective. Applying $\theta$ to the last identity gives the displayed formula. $\blacksquare$
+  *Step 6.* An isomorphism $\theta$ from $N_0 \rtimes_\psi H_0$ onto $G$ carries the two standard factors to a normal subgroup and a complement of it, and $\psi$ to conjugation. By [[grp.products.semidirect-structure]], inside $N_0 \rtimes_\psi H_0$ the subgroup $\widehat{N_0}$ is normal, $\widehat{H_0}$ is a subgroup, every element is $(n, e)(e, h)$, $\widehat{N_0} \cap \widehat{H_0}$ is trivial, $n \mapsto (n, e)$ and $h \mapsto (e, h)$ are injective homomorphisms, and $(e, h)(n, e)(e, h)^{-1} = (\psi_h(n), e)$. An isomorphism $\theta$ preserves each of these: the image of a normal subgroup under a surjective homomorphism is normal, the image of a product set of subgroups is the product set of their images, $\theta$ is injective so the images still meet only in $e$, and composing an injective homomorphism with $\theta$ leaves it injective. Applying $\theta$ to the last identity gives the formula of conclusion 3. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The conjugation action is set up first, since the semidirect product that $\mu$ starts from does not exist until it is.
+steps:
+- id: s1
+  title: The action
+  output: 'Each $\varphi_h$ is an automorphism of $N$ and $\varphi : H \to \operatorname{Aut}(N)$ is a homomorphism, so $N \rtimes_\varphi H$ is a group.'
+- id: s2
+  title: The twisted rule
+  output: $\mu\bigl((n, h)(m, k)\bigr) = \mu(n, h)\, \mu(m, k)$.
+  after:
+  - s1
+- id: s3
+  title: Onto
+  output: The image of $\mu$ is $NH = G$.
+- id: s4
+  title: One to one
+  output: The kernel of $\mu$ is trivial, so $\mu$ is injective.
+  after:
+  - s2
+- id: s5
+  title: The isomorphism
+  output: $\mu$ is an isomorphism with $\mu(\widehat{N}) = N$ and $\mu(\widehat{H}) = H$.
+  after:
+  - s2
+  - s3
+  - s4
+- id: s6
+  title: The converse
+  output: 'For an isomorphism $\theta : N_0 \rtimes_\psi H_0 \to G$, the images $N_1$ and $H_1$ of the standard factors satisfy $G = N_1 \rtimes H_1$, and $\theta(\psi_h(n), e) = \theta(e, h)\, \theta(n, e)\, \theta(e, h)^{-1}$.'
+hypotheses:
+- hypothesis: $N$ is normal in $G$
+  used_in:
+  - s1
+  note: It puts $h n h^{-1}$ back in $N$, so that $\varphi_h$ is a map from $N$ to itself. The computation of s2 is then an identity in $G$ that uses no more.
+- hypothesis: $H$ is a subgroup of $G$
+  used_in:
+  - s1
+  note: s1 needs $h^{-1}$ and $hk$ in $H$ for the inverse of $\varphi_h$ and for $\varphi_{hk}$, and $H$ must be a group for $N \rtimes_\varphi H$ to be formed.
+- hypothesis: $NH = G$
+  used_in:
+  - s3
+- hypothesis: $N \cap H = \lbrace e \rbrace$
+  used_in:
+  - s4
+- hypothesis: 'In conclusion 3, $\psi : H_0 \to \operatorname{Aut}(N_0)$ is a homomorphism'
+  used_in:
+  - s6
+  note: Through [[grp.products.semidirect-structure]], which is stated for a semidirect product.
+- hypothesis: In conclusion 3, $\theta$ is an isomorphism onto $G$
+  used_in:
+  - s6
+  note: Surjectivity carries normality and the full product to $G$; injectivity keeps the intersection trivial and the two inclusions injective; the homomorphism property carries the conjugation identity.
+techniques:
+- atom: tech.insert-a-cancelling-pair
+  citation: In the first step, $h n m h^{-1}$ becomes $(h n h^{-1})(h m h^{-1})$ by inserting $h^{-1} h$ between $n$ and $m$.
+  span:
+  - s1
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: The converse proves nothing afresh; it carries each conclusion of the structure theorem across $\theta$.
+  span:
+  - s6
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 261

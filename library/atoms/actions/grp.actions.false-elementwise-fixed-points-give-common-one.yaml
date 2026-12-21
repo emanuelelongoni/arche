@@ -3,11 +3,35 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "if a $p$-group acts on a finite set and each of its elements fixes some point, then some point is fixed by all of them."**
+  *The false claim*
 
-  *Why it is tempting.* By the theorem, each cyclic subgroup $\langle g \rangle$ fixes a number of points congruent to $|X|$, and the whole group fixes a number congruent to the same thing; it seems the common fixed points should exist whenever the separate ones do.
+  The following assertion is false. If a $p$-group acts on a finite set and each of its elements fixes some point, then some point is fixed by all of them.
+
+  *Why it is tempting*
+
+  By [[grp.actions.fixed-point-congruence]], each cyclic subgroup $\langle g \rangle$ fixes a number of points congruent to $|X|$, and the whole group fixes a number congruent to the same thing; it seems the common fixed points should exist whenever the separate ones do.
 source:
   path: lessons/groups/actions/08-fixed-point-congruence.md
   first: 329
   last: 337
-references: []
+references:
+- grp.actions.fixed-point-congruence
+title: Each element fixes a point, so the group fixes one (false)
+gist: Tests whether fixed points of the separate elements of a $p$-group can be traded for a point fixed by all
+  of them.
+parts:
+- id: claim
+  title: The false claim
+  reason: It passes from the points fixed by one element at a time to the points fixed by all at once.
+- id: temptation
+  title: Why it is tempting
+  reason: The congruence gives the same residue for every cyclic subgroup and for the whole group.
+requires:
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The claim sets the points fixed by one element against the points fixed by every element.
+relations:
+- relation: contrasts-with
+  target: grp.actions.fixed-point-congruence
+  reason: The theorem fixes the number of common fixed points only modulo p, and when p divides the size of the
+    set that number may be 0.

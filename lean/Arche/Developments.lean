@@ -241,3 +241,11 @@ import Arche.Developments.HomsIsomorphismTheoremsSecondAndThird.Check06
 import Arche.Developments.HomsIsomorphismTheoremsSecondAndThird.Check07
 import Arche.Developments.HomsIsomorphismTheoremsSecondAndThird.Check08
 import Arche.Developments.HomsIsomorphismTheoremsSecondAndThird.Check09
+import Arche.Developments.ActionsNFactorialSmallIndex.Check01
+import Arche.Developments.ActionsNFactorialSmallIndex.Check02
+import Arche.Developments.ActionsNFactorialSmallIndex.Check03
+import Arche.Developments.ActionsNFactorialSmallIndex.Check04
+import Arche.Developments.ActionsNFactorialSmallIndex.Check05
+import Arche.Developments.ActionsNFactorialSmallIndex.Check06
+import Arche.Developments.ActionsNFactorialSmallIndex.Check07
+import Arche.Developments.ActionsNFactorialSmallIndex.Check08

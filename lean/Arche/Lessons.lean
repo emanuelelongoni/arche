@@ -394,3 +394,4 @@ import Arche.Lessons.Cosets.RelativeNormalityRoutes
 import Arche.Lessons.Homomorphisms.DiamondIndexRoutes
 import Arche.Lessons.Homomorphisms.RestrictedProjectionRoutes
 import Arche.Lessons.Homomorphisms.ThirdTheoremRoutes
+import Arche.Lessons.Actions.FactorialIndex

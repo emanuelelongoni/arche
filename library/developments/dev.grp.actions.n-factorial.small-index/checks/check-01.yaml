@@ -13,6 +13,9 @@ explanation: |-
 
   This count shows only that $2$ is the least value not excluded. That it occurs is seen in the second of the two cases that follow.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified. For every group G of order 12, every subgroup H of order 4 and the kernel K of the action of G on the left cosets of H: the image of the action has 12/|K| elements and at most 6, so |K| is at least 2 and is not 1. The value 2 satisfies 12/2 <= 6. Optionally, that the value 2 occurs: in the dihedral group of order 12 the subgroup {e, r^3, s, r^3 s} has index 3 and the kernel of the action on its cosets is {e, r^3}."
+  path: lean/Arche/Developments/ActionsNFactorialSmallIndex/Check01.lean
+  declaration: Arche.Developments.ActionsNFactorialSmallIndex.Check01.certificate
+  scope: "For every group of order 12 and subgroup of order 4 the coset image has size 12 divided by the kernel order and at most 6. The kernel order is at least 2 and 2 meets the inequality. Actual attainment is outside this numerical question."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

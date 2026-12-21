@@ -22,6 +22,9 @@ explanation: |-
 
   So in the first row $[H:N]$ is $1$ or $2$, and section 1 showed both: $1$ for $V$ in $A_4$ and $2$ for $K$ in $D_6$. In the second row $[H:N]$ is $1$ or $3$, so the core has order $9$ or $3$; the table does not say whether both occur. In the third row $[H:N] = 1$. In the fourth the bound is $|H|$ itself.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified. The arithmetic: 12/4 = 3, 36/9 = 4, 75/25 = 3, 56/8 = 7; 2! = 2, 3! = 6, 6! = 720; gcd(2,4) = 2, gcd(6,9) = 3, gcd(2,25) = 1, gcd(720,8) = 8. And the statement the question relies on: for every finite group G and subgroup H of index n with core N, [H:N] divides gcd((n-1)!, |H|). The explanation's two instances for the first row: in A_4 the subgroup V of order 4 is its own core, and in the dihedral group of order 12 the subgroup {e, r^3, s, r^3 s} has core {e, r^3}."
+  path: lean/Arche/Developments/ActionsNFactorialSmallIndex/Check05.lean
+  declaration: Arche.Developments.ActionsNFactorialSmallIndex.Check05.certificate
+  scope: "All twelve entries, the index formula and divisibility of the relative core index by the stated gcd for every finite group. The examples of attainment in the explanation are outside the table."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

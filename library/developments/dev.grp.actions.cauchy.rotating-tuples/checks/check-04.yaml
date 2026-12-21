@@ -1,0 +1,24 @@
+id: dev.grp.actions.cauchy.rotating-tuples.check-04
+development: dev.grp.actions.cauchy.rotating-tuples
+about:
+  atom: grp.actions.cauchy.proof-rotate-tuples-with-product-e
+capability: reconstruct
+form: order
+question: |-
+  Let $G$ be a finite group and $p$ a prime that divides $|G|$. The five sentences below, in the right order, prove that $G$ has an element of order $p$. Give each its position.
+order:
+  items:
+  - 'By the fixed-point congruence, the number of these fixed tuples is congruent to $|X|$ modulo $p$, and so is a multiple of $p$.'
+  - 'Rotation by one place maps $X$ to itself, and rotating $p$ times returns every tuple, so a cyclic group of order $p$ acts on $X$ by rotation.'
+  - 'The tuple $(e, \dots, e)$ is one of them, so there are at least $p \ge 2$; another of them is $(a, \dots, a)$ with $a \ne e$ and $a^p = e$, and the order of $a$ divides $p$ and is not $1$, so it is $p$.'
+  - 'Let $X$ be the set of $p$-tuples of elements of $G$ with product $e$. The first $p - 1$ entries may be chosen freely and they determine the last, so $|X| = |G|^{p-1}$, which is a multiple of $p$.'
+  - 'A tuple fixed by this action has all its entries equal, so the fixed tuples are the $(a, \dots, a)$ with $a^p = e$.'
+  answer: [3, 1, 4, 0, 2]
+explanation: |-
+  The set $X$ must be named before anything is said of it, so the sentence that defines it comes first. "This action" is the action by rotation, so the sentence about the fixed tuples follows the one that sets the action up. "These fixed tuples" are the ones just described, and their number is compared with $|X|$, whose size the first sentence gave. "One of them" is one of the fixed tuples, and "at least $p$" needs their number to be a multiple of $p$, so that sentence comes last.
+
+  The order is: the set and its size; the action; the fixed tuples; the congruence; the element. The sentences follow the steps of the proof, with Steps 2 and 3 in one sentence and the end of Step 5 joined to Step 6.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "For every finite group G and every prime p dividing |G|: the five sentences in the keyed order form a valid chain, each proved from the ones before it, ending in an element of order p. That is: the tuples with product the identity number |G|^(p-1), which p divides; rotation gives an action of a cyclic group of order p on them; the fixed tuples are the constant ones on a with a^p = e; their number is congruent modulo p to the number of all the tuples, hence a multiple of p; and since the constant tuple on the identity is fixed there is another, whose entry has order p. Not a formal statement, and not to be certified: that no other order of the sentences is a proof. That rests on the wording, as the explanation says."

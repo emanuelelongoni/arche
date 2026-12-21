@@ -1,0 +1,29 @@
+id: dev.grp.actions.cauchy.rotating-tuples.check-01
+development: dev.grp.actions.cauchy.rotating-tuples
+about:
+  atom: grp.actions.pair-element-orders-in-s3-and-a4
+capability: apply
+form: table
+question: |-
+  Count the solutions of $x^p = e$, the identity included, in three more cases. Here $C_n = \langle g \rangle$ is a cyclic group of order $n$, and $V_4 = \lbrace e, a, b, ab \rbrace$ is the group of order $4$ with $a^2 = b^2 = e$ and $ab = ba$.
+table:
+  columns: ["Number of $x$ with $x^p = e$"]
+  rows:
+  - label: "$C_6$, with $p = 2$"
+    answers: [2]
+  - label: "$C_6$, with $p = 3$"
+    answers: [3]
+  - label: "$C_4$, with $p = 2$"
+    answers: [2]
+  - label: "$V_4$, with $p = 2$"
+    answers: [4]
+explanation: |-
+  In $C_n = \langle g \rangle$ the power $g^k$ satisfies $(g^k)^p = g^{kp} = e$ exactly when $n$ divides $kp$. For $n = 6$ and $p = 2$ that is $k = 0$ or $3$: the solutions are $e$ and $g^3$. For $n = 6$ and $p = 3$ it is $k = 0, 2$ or $4$: the solutions are $e$, $g^2$ and $g^4$. For $n = 4$ and $p = 2$ it is $k = 0$ or $2$: the solutions are $e$ and $g^2$.
+
+  In $V_4$ we have $a^2 = b^2 = e$ and $(ab)^2 = a^2 b^2 = e$, because $a$ and $b$ commute. So all four elements are solutions of $x^2 = e$.
+
+  Each of the four counts is a multiple of the prime $p$, as the four counts of the example were.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be decided in the cyclic groups of order 6 and of order 4 and in the product of two groups of order 2, standing for V_4: the number of x with x^2 = e is 2 in the cyclic group of order 6, 2 in the cyclic group of order 4 and 4 in V_4, and the number of x with x^3 = e in the cyclic group of order 6 is 3. The certificate should also list the solutions in each case as the explanation does."

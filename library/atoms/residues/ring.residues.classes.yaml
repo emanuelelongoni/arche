@@ -1,0 +1,19 @@
+id: ring.residues.classes
+kind: statement
+cluster: residues
+status: draft
+title: The ring of residues
+gist: Distributivity survives reduction modulo a positive integer.
+body: For an integer $n\ge1$, the classes $[a]$ of integers modulo $n$ form a commutative ring with $[a]+[b]=[a+b]$,
+  $[a][b]=[ab]$ and identity $[1]$. At $n=1$ the only class is $[0]=[1]$, itself a unit.
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Read equality of classes as divisibility of differences by the modulus.
+- atom: ring.divisors.ring
+  capability: state
+  reason: Identify the laws required to combine the two operations into a ring.

@@ -7,7 +7,7 @@ gist: A series over a local ring is a nonunit exactly when its constant term bel
 body: |-
   *Answer*
 
-  The series ring is local. Its maximal ideal consists of series with constant term in $M$. To see why the constant term controls the whole inverse, compare the coefficients of $fg=1$ in increasing order.
+  The series ring is local. Its maximal ideal consists of series with constant term in $M$. The key is that each coefficient equation for an inverse introduces only one new unknown, always multiplied by the same constant term. Its invertibility lets us solve successively for every coefficient.
 
   *The argument*
 
@@ -16,9 +16,9 @@ body: |-
   *Step 2.* If $a_0$ is a unit, an inverse exists. Put $b_0=a_0^{-1}$. In positive degree $n$ we need zero. Separating the only term involving $b_n$ gives
   $$a_0b_n+\sum_{k=1}^n a_k b_{n-k}=0,\qquad
   b_n=-a_0^{-1}\sum_{k=1}^n a_k b_{n-k}.$$
-  Every index $n-k$ in the sum is smaller than $n$. For instance $b_1=-a_0^{-1}a_1 b_0$. Thus the recursion defines a series with product one in every degree. No convergence argument is involved.
+  Every index $n-k$ in the sum is smaller than $n$. For instance $b_1=-a_0^{-1}a_1 b_0$. Thus the recursion defines every coefficient of a formal series $g$. Substitution gives constant coefficient $1$ and coefficient $0$ in every positive degree of $fg$, so $fg=1$. Equality of formal series is coefficientwise and requires no convergence.
 
-  *Step 3.* The series ring is local with nonunits exactly the series whose constant term lies in $M$. By [[ring.local.nonunits]], $M$ consists of the nonunits of $R$. The two directions above put a series among the nonunits exactly when $a_0\in M$. If two such series have constant terms $a_0,c_0$, the sum has constant term $a_0+c_0\in M$. Since the constant series zero and one differ, [[ring.local.criteria]] applies. The nonunit ideal criterion now identifies the unique maximal ideal upstairs. $\blacksquare$
+  *Step 3.* The series ring is local with nonunits exactly the series whose constant term lies in $M$. By [[ring.local.nonunits]], $M$ consists of the nonunits of $R$. By the unit test for series, a series is therefore a nonunit exactly when $a_0\in M$. If two such series have constant terms $a_0,c_0$, the sum has constant term $a_0+c_0\in M$. Because $R$ is local it has a proper ideal, so $1\ne0$ in $R$. The constant series $0$ and $1$ therefore differ in degree zero. The series ring is nonzero and its nonunits are closed under addition, so [[ring.local.criteria]] gives locality. Its nonunits form the unique maximal ideal of the series ring. $\blacksquare$
 requires:
 - atom: ring.local.nonunits
   capability: apply
@@ -50,15 +50,22 @@ steps:
   - s1
   - s2
 hypotheses:
-- hypothesis: R is commutative with identity.
+- hypothesis: R is commutative.
   used_in:
   - s1
   - s2
+  - s3
+- hypothesis: R has an identity.
+  used_in:
+  - s1
+  - s2
+  - s3
 - hypothesis: R is local with unique maximal ideal M.
   used_in:
   - s3
 lean:
   path: lean/Arche/Lessons/Rings/LocalCriteria.lean
   declaration: Arche.LocalCriteria.seriesCase
-  scope: The recurrence lemma uses PowerSeries.invOfUnit, its coefficient recurrence and product identity. Constant
-    coefficients of sums give closure and the complement test gives locality.
+  scope: PowerSeries.invOfUnit supplies a series with the recurrence coeff_invOfUnit. The proof isolates the
+    coefficient pair (0,n) in coeff_mul, uses the recurrence to cancel every positive coefficient and applies
+    the addition test.

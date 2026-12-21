@@ -2,12 +2,14 @@ id: ring.local.criteria.proof
 kind: proof
 cluster: maximal-ideals
 status: draft
-title: Express one using a maximal ideal and an outside element
-gist: A nonunit outside a maximal ideal would give two complementary nonunits.
+title: Express $1$ using a maximal ideal and an outside element
+gist: The complement test forces the nonunits to form the unique maximal ideal.
 body: |-
   *The idea*
 
-  The sum and complement tests are linked by the equation $a+(1-a)=1$. The hard direction is to recover an ideal from the complement test. Start with any maximal ideal and try to put a nonunit outside it. Adjoining that element must produce one. The expression for one then tells us which two elements to test.
+  The sum and complement tests are linked by $a+(1-a)=1$. To recover an ideal from the complement test, consider what would happen if a nonunit $x$ lay outside a maximal ideal $M$. Enlarging $M$ by $x$ would give
+  $$m+rx=1\qquad(m\in M,\ r\in R).$$
+  Both terms would be nonunits. The first belongs to a proper ideal, and an inverse of the second would give an inverse of $x$. This would contradict the complement test applied to $rx$.
 
   *The argument*
 
@@ -17,23 +19,28 @@ body: |-
   $$a+(1-a)=1,\qquad 1\cdot1=1.$$
   The sum is therefore a unit, a contradiction.
 
-  *Step 3.* For a maximal ideal $M$ and $x\notin M$ there exist $m\in M$ and $r\in R$ with $m+rx=1$. Assume the complement test. Since $1\ne0$, the zero ideal is proper and has a maximal overideal $M$. Suppose a nonunit $x$ lies outside $M$. The set of sums $m+rx$ is an ideal. Subtraction combines the two $M$ terms and subtracts the coefficients of $x$, while multiplication by $t$ gives $tm+(tr)x$. This ideal contains $M$ and also $x=0+1x$. Maximality gives
+  *Step 3.* For a maximal ideal $M$ and $x\notin M$ there exist $m\in M$ and $r\in R$ with $m+rx=1$. Since $1\ne0$, the zero ideal is proper. By the maximal ideal extension theorem, every proper ideal lies in a maximal ideal, so we may choose such an $M$. For $x\notin M$, adjoining $x$ gives the ideal of sums $m+rx$. Indeed, it contains $0$, and for $m,m'\in M$ and $r,r',t\in R$ we have
+  $$(m+rx)-(m'+r'x)=(m-m')+(r-r')x,\qquad t(m+rx)=tm+(tr)x.$$
+  These sums contain $M$ by taking $r=0$, and they also include $x=0+1x$. The enlargement is strict, so maximality gives
   $$M+Rx=R,$$
-  so one has the required expression.
+  and in particular $1=m+rx$ for some $m\in M$ and $r\in R$.
 
-  *Step 4.* The nonunits form the ideal $M$. The product $rx$ cannot be a unit. Otherwise $(rx)v=1$ would give $x(rv)=1$ by commutativity, contradicting the choice of $x$. The complement test now makes
+  *Step 4.* The nonunits form the ideal $M$. Assume the complement test and suppose that a nonunit $x$ lies outside $M$. Write $1=m+rx$ as in the enlargement calculation. The product $rx$ cannot be a unit. Otherwise $(rx)v=1$ would give $x(rv)=1$ by commutativity, contradicting the choice of $x$. The complement test now makes
   $$1-rx=m$$
-  a unit. But $m$ belongs to the proper ideal $M$, which contains no unit. Hence every nonunit belongs to $M$, and every member of $M$ is a nonunit. The ideal condition follows, completing the equivalence. $\blacksquare$
+  a unit. But $m$ belongs to the proper ideal $M$, which contains no unit by [[ring.local.nonunits.proof]]. Hence every nonunit belongs to $M$, and every member of $M$ is a nonunit. The ideal condition follows, completing the equivalence. $\blacksquare$
 requires:
 - atom: ring.local.nonunits
   capability: apply
   reason: Identify the local and ideal conditions before passing to the additive test.
 - atom: ring.local
   capability: apply
-  reason: Exclude a unit from the chosen maximal ideal and use maximality of that ideal.
+  reason: Use maximality among proper ideals to identify the strict enlargement with R.
 - atom: ring.split.ideals
   capability: apply
   reason: Check the enlarged ideal by subtraction and multiplication.
+- atom: ring.local.nonunits.proof
+  capability: apply
+  reason: Exclude units from the chosen proper ideal M.
 source:
   path: library/evidence/local-criteria.md
   original: true
@@ -49,7 +56,7 @@ steps:
   title: Use the ideal criterion
   output: Locality is equivalent to the ideal condition, which implies closure under addition.
 - id: s2
-  title: Rule out a sum of one
+  title: Rule out a sum equal to $1$
   output: Closure under addition implies the complement test.
 - id: s3
   title: Enlarge a maximal ideal
@@ -60,14 +67,20 @@ steps:
   after:
   - s3
 hypotheses:
-- hypothesis: R is commutative with identity.
+- hypothesis: R has an identity.
   used_in:
   - s1
   - s2
   - s3
   - s4
+- hypothesis: Multiplication in R is commutative.
+  used_in:
+  - s1
+  - s3
+  - s4
 - hypothesis: The identity differs from zero, ensuring a maximal ideal exists.
   used_in:
+  - s1
   - s3
 - hypothesis: For the last implication every element or its complement is a unit.
   used_in:
@@ -75,5 +88,5 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/LocalCriteria.lean
   declaration: Arche.LocalCriteria.four
-  scope: Combines two, add, choose and back. The last uses Ideal.IsMaximal.exists_inv to write one as the sum of
-    a multiple and a member of the ideal.
+  scope: The four implications use two, add, choose and back. The last extends the zero ideal with Ideal.exists_le_maximal.
+    It tests the enlarged ideal using Ideal.isMaximal_iff and decomposes the identity with Ideal.mem_span_singleton_sup.

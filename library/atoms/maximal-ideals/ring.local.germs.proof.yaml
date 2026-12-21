@@ -7,7 +7,7 @@ gist: Continuity keeps a function away from zero near any point where its value 
 body: |-
   *The idea*
 
-  A reciprocal can fail to exist far away from zero without causing any difficulty for a germ. For example $f(t)=1-t$ vanishes at one, but $1/(1-t)$ is continuous for $|t|<1/2$. Only the behaviour on a small interval around zero matters. Continuity supplies such an interval whenever the value at zero permits inversion.
+  A reciprocal can fail to exist far away from zero without causing any difficulty for a germ. For example $f(t)=1-t$ vanishes at $1$, but $1/(1-t)$ is continuous for $|t|<1/2$. Only the behaviour on a small interval around zero matters. Continuity supplies such an interval whenever the value at zero permits inversion.
 
   *The argument*
 
@@ -17,7 +17,7 @@ body: |-
   $$|f(t)-f(0)|<\tfrac12|f(0)|.$$
   Then $|f(t)|\ge |f(0)|-|f(t)-f(0)|>|f(0)|/2$. On this interval put $g(t)=1/f(t)$. The reciprocal is continuous there and $f(t)g(t)=1$, so $[f][g]=[1]$.
 
-  *Step 3.* The germs vanishing at zero form the unique maximal ideal. By the inverse test just proved these are exactly the nonunits. Their sums still vanish, since $(f+g)(0)=f(0)+g(0)$. The constant germs zero and one differ at zero. Thus the addition test in [[ring.local.criteria]] gives locality and [[ring.local.nonunits]] identifies the maximal ideal. $\blacksquare$
+  *Step 3.* The germs vanishing at zero form the unique maximal ideal. By the inverse test just proved these are exactly the nonunits. Their sums still vanish, since $(f+g)(0)=f(0)+g(0)$. The constant germs $0$ and $1$ differ at $0$, so the germ ring is nonzero. Thus the addition test in [[ring.local.criteria]] gives locality and [[ring.local.nonunits]] identifies the maximal ideal. $\blacksquare$
 requires:
 - atom: ring.local.criteria
   capability: apply

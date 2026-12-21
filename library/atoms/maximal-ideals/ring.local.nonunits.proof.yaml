@@ -7,17 +7,17 @@ gist: If there is just one maximal ideal, every nonunit belongs to it and no uni
 body: |-
   *The idea*
 
-  A unit is easy to exclude from a proper ideal. For the other direction we must put a given nonunit somewhere. Its multiples form a proper ideal, since producing one would give an inverse. Extending this ideal to a maximal one is useful precisely because in a local ring we know which maximal ideal we will get.
+  A unit is easy to exclude from a proper ideal. For the other direction we must put a given nonunit somewhere. Its multiples form a proper ideal, because an equation $rx=1$ would make the nonunit $x$ invertible. Extending this ideal to a maximal one is useful precisely because in a local ring we know which maximal ideal we will get.
 
   *The argument*
 
-  *Step 1.* Every proper ideal lies in $N(R)$. If a unit $u$ belonged to a proper ideal $J$, absorption would give $u^{-1}u=1\in J$. Then $r=r1\in J$ for each $r\in R$, contrary to properness. The restriction to proper ideals matters because $R$ itself contains one.
+  *Step 1.* Every proper ideal lies in $N(R)$. If a unit $u$ belonged to a proper ideal $J$, absorption would give $u^{-1}u=1\in J$. Then $r=r1\in J$ for each $r\in R$, contrary to properness. The restriction to proper ideals matters because $R$ itself contains $1$.
 
-  *Step 2.* In a local ring with maximal ideal $M$, we have $N(R)=M$. Choose $x\in N(R)$. Its multiples form the ideal $Rx$ since differences and further multiples are still multiples of $x$. If $Rx=R$, then $rx=1$ for some $r$, and commutativity would make $x$ a unit. Thus $Rx$ is proper. By the maximal ideal existence theorem, every proper ideal is contained in some maximal ideal. Uniqueness forces that ideal to be $M$, giving
+  *Step 2.* In a local ring with maximal ideal $M$, we have $N(R)=M$. Choose $x\in N(R)$. Its multiples form the ideal $Rx$ since differences and further multiples are still multiples of $x$. If $Rx=R$, then $rx=1$ for some $r$, and commutativity would make $x$ a unit. Thus $Rx$ is proper. By the maximal ideal extension theorem, every proper ideal is contained in some maximal ideal. Uniqueness forces that ideal to be $M$, giving
   $$x=1x\in Rx\subseteq M.$$
-  Together with the first inclusion this proves equality.
+  Since $M$ is proper, we also have $M\subseteq N(R)$. This proves equality.
 
-  *Step 3.* If $N(R)$ is an ideal, it is the unique maximal ideal. The element $1$ is its own inverse, so $N(R)$ is proper. It contains every proper ideal by the first step. Hence a strictly larger ideal would have to be the whole ring. Conversely, if $J$ is maximal, the inclusion $J\subseteq N(R)$ between proper ideals forces equality. This proves both existence and uniqueness. $\blacksquare$
+  *Step 3.* If $N(R)$ is an ideal, it is the unique maximal ideal. The element $1$ is its own inverse, so $N(R)$ is proper. Every proper ideal contains only nonunits and is therefore contained in $N(R)$. Hence a strictly larger ideal would have to be the whole ring. For uniqueness, let $J$ be maximal. The inclusion $J\subseteq N(R)$ between proper ideals forces equality. This proves both existence and uniqueness. $\blacksquare$
 requires:
 - atom: ring.local
   capability: apply
@@ -53,9 +53,13 @@ steps:
   after:
   - s1
 hypotheses:
-- hypothesis: R is commutative with identity.
+- hypothesis: R has an identity.
   used_in:
   - s1
+  - s2
+  - s3
+- hypothesis: Multiplication in R is commutative.
+  used_in:
   - s2
 - hypothesis: R has a unique maximal ideal in the forward implication.
   used_in:
@@ -69,8 +73,8 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/LocalCriteria.lean
   declaration: Arche.LocalCriteria.identified
-  scope: The two directions use localMembers and fromMembers. They identify the ideal as well as establishing existence,
-    using Ideal.exists_le_maximal for the extension.
+  scope: The two directions use localMembers and fromMembers. They identify the ideal as well as establishing
+    existence, using Ideal.exists_le_maximal for the extension.
 techniques:
 - atom: tech.chase-one-element
   citation: Start with an arbitrary nonunit and follow its principal ideal into the unique maximal ideal.

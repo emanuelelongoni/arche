@@ -50,10 +50,13 @@ theorem choose (h : Closed R) : Choice R := by
   exact by_contra fun hn => h x (1-x) hx hn (by rw [add_sub_cancel]; exact isUnit_one)
 
 theorem back [Nontrivial R] (h : Choice R) : Together R := by
-  obtain ⟨M,hM⟩ := Ideal.exists_maximal R
+  have hzero : (⊥ : Ideal R) ≠ ⊤ := (Ideal.ne_top_iff_one _).mpr one_ne_zero
+  obtain ⟨M,hM,_⟩ := Ideal.exists_le_maximal _ hzero
   refine ⟨M,fun x => ⟨excludes hM.ne_top, fun hx => ?_⟩⟩
   by_contra hn
-  obtain ⟨r,m,hm,e⟩ := hM.exists_inv hn
+  have h1 := (Ideal.isMaximal_iff.mp hM).2 (Ideal.span {x} ⊔ M) x le_sup_right hn
+    (Ideal.mem_sup_left (Ideal.mem_span_singleton_self x))
+  obtain ⟨r,m,hm,e⟩ := Ideal.mem_span_singleton_sup.mp h1
   have bad : ¬IsUnit (r*x) := fun hu => hx (IsUnit.mul_iff.mp hu).2
   have inM : 1-r*x ∈ M := by rw [← e,add_sub_cancel_left]; exact hm
   exact excludes hM.ne_top inM ((h _).resolve_left bad)
@@ -69,16 +72,19 @@ theorem fieldCase (K : Type*) [Field K] : Local K ∧ Captures (⊥ : Ideal K) :
 theorem primeCase {p n : ℕ} (hp : p.Prime) (hn : 0 < n) :
     Local (ZMod (p^n)) ∧ Captures (Ideal.span {(p : ZMod (p^n))}) := by
   let : NeZero (p^n) := ⟨pow_ne_zero _ hp.ne_zero⟩
+  have test (a : ℕ) : IsUnit (a : ZMod (p^n)) ↔ ¬p ∣ a := by
+    rw [ZMod.isUnit_iff_coprime, Nat.coprime_pow_right_iff hn, Nat.coprime_comm,
+      hp.coprime_iff_not_dvd]
   have h : Captures (Ideal.span {(p : ZMod (p^n))}) := by
     intro x
     rw [Ideal.mem_span_singleton]
     constructor
     · rintro ⟨r,rfl⟩ hu
-      exact ZMod.prime_natCast_not_isUnit_pow hp hn (IsUnit.mul_iff.mp hu).1
+      exact (test p).mp (IsUnit.mul_iff.mp hu).1 (dvd_refl p)
     · intro hx
       have hd : p ∣ x.val := by
         by_contra he
-        have hu : IsUnit (x.val : ZMod (p^n)) := (ZMod.isUnit_natCast_iff_not_dvd_pow hp hn).mpr he
+        have hu : IsUnit (x.val : ZMod (p^n)) := (test x.val).mpr he
         exact hx (by simpa using hu)
       simpa using (map_dvd (Nat.castRingHom (ZMod (p^n))) hd)
   exact ⟨two.mpr ⟨_,h⟩,h⟩
@@ -137,12 +143,31 @@ open PowerSeries Finset in
 theorem recurrence (f : PowerSeries R) : IsUnit f ↔ IsUnit (constantCoeff f) := by
   refine ⟨fun h => h.map constantCoeff, ?_⟩
   rintro ⟨u,hu⟩
-  have build : ∃ b : PowerSeries R, f*b = 1 ∧ ∀ n : ℕ, coeff n b =
-      if n = 0 then ↑u⁻¹ else -↑u⁻¹ *
-        ∑ p ∈ antidiagonal n, if p.2 < n then coeff p.1 f * coeff p.2 b else 0 :=
-    ⟨invOfUnit f u,mul_invOfUnit f u hu.symm,fun n => coeff_invOfUnit n f u⟩
-  obtain ⟨b,hb,_⟩ := build
-  exact isUnit_iff_exists_inv.mpr ⟨b,hb⟩
+  let b := invOfUnit f u
+  refine isUnit_iff_exists_inv.mpr ⟨b, ?_⟩
+  ext n
+  by_cases hn : n = 0
+  · subst n
+    simp [b, ← hu]
+  let term (p : ℕ × ℕ) := coeff p.1 f * coeff p.2 b
+  let lower := (antidiagonal n).erase (0, n)
+  have tail : (∑ p ∈ antidiagonal n, if p.2 < n then term p else 0) =
+      ∑ p ∈ lower, term p := by
+    rw [← add_sum_erase _ _ (show (0, n) ∈ antidiagonal n by simp)]
+    simp only [lt_self_iff_false, ite_false, zero_add]
+    apply sum_congr rfl
+    intro p hp
+    obtain ⟨hne, hm⟩ := mem_erase.mp hp
+    have e := mem_antidiagonal.mp hm
+    exact ite_eq_left (show p.2 < n by by_contra h; apply hne; ext <;> omega)
+  have bn : coeff n b = -↑u⁻¹ * ∑ p ∈ lower, term p := by
+    rw [← tail]
+    exact (coeff_invOfUnit n f u).trans (ite_eq_right hn)
+  have split : coeff n (f * b) = constantCoeff f * coeff n b + ∑ p ∈ lower, term p := by
+    rw [coeff_mul, ← add_sum_erase _ _ (show (0, n) ∈ antidiagonal n by simp)]
+    simp only [term, lower, coeff_zero_eq_constantCoeff_apply]
+  rw [split, bn, ← hu, ← mul_assoc, mul_neg, Units.mul_inv, neg_one_mul, neg_add_cancel]
+  simp [coeff_one, hn]
 
 theorem series (h : Local R) : Local (PowerSeries R) := by
   have : Nontrivial R := by

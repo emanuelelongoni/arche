@@ -23,6 +23,9 @@ explanation: |-
 
   The rejected conditions say other things. For subgroups $N$ and $H$, $NH = N$ holds exactly when $H \subseteq N$, and so does $N \cap H = H$; $NH = H$ holds exactly when $N \subseteq H$, and so does $N \cap H = N$.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified: the completed sentence is the definition in grp.products.complement (N normal in G, H a subgroup, NH = G, N ∩ H = {e}), read against the atom. And for subgroups N, H of a group: NH = N if and only if H ≤ N, if and only if N ∩ H = H; NH = H if and only if N ≤ H, if and only if N ∩ H = N; so none of the four rejected conditions is equivalent to the keyed one in general (an instance for each). For blanks 1 and 2, an instance showing that the sentence completed with a rejected option defines a different notion: a subgroup H of S₃ with NH = G and N ∩ H = {e} for the non-normal N = ⟨(1 2)⟩; a complement that is not normal; a subset with NH = G and N ∩ H = {e} that is not a subgroup."
+  path: lean/Arche/Developments/ProductsComplementTransversalSubgroup/Check02.lean
+  declaration: Arche.Developments.ProductsComplementTransversalSubgroup.Check02.certificate
+  scope: "Proves the four containment equivalences for arbitrary subgroups. The two orders of A₃ and a transposition subgroup give full product and trivial intersection, distinguish all four rejected equalities and exhibit nonnormality of the transposition subgroup. The set {0,1} in ZMod 4 witnesses failure of subgroup closure despite both conditions. The wording of the definition is read from the atom."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: GPT-6.3 Astra

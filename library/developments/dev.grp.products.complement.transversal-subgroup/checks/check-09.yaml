@@ -22,6 +22,9 @@ explanation: |-
 
   Only in the first row is $H$ a complement of $N$: the intersection is trivial and $NH$ has $6 = |G|$ elements. In the second row $H$ is isomorphic to $G/N$, both having two elements, but it is $N$. In the third row $NH$ is all of $G$, and the intersection is not trivial. In the fourth row the intersection is trivial, and $N + H$ has $6$ of the $12$ elements.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified for the four named pairs (alternatingGroup and ⟨(1 2)⟩ in Equiv.Perm (Fin 3); the subgroup of order 2 of a cyclic group of order 4, taken twice; ⟨i⟩ and ⟨j⟩ in the quaternion group of order 8; zmultiples 4 and zmultiples 6 in ZMod 12): N is normal, the number of elements of N ⊓ H is 1, 2, 2, 1 and the number of elements of the product set NH is 6, 2, 8, 6; H is a complement of N in the first pair and in none of the other three."
+  path: lean/Arche/Developments/ProductsComplementTransversalSubgroup/Check09.lean
+  declaration: Arche.Developments.ProductsComplementTransversalSubgroup.Check09.certificate
+  scope: "Computes intersection and product sizes and tests both defining conditions in all four rows. Uses the named subgroups and normality as given, with C₄ written additively and i = a 1, j = xa 0 in QuaternionGroup 2."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: GPT-6.3 Astra

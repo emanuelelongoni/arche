@@ -20,6 +20,9 @@ explanation: |-
 
   Of the others, $\lbrace 0, 1 \rbrace$ has one element in each coset; and $\lbrace 0, 2 \rbrace$ and $\lbrace 0, 1, 2 \rbrace$ both contain $2$, so their intersection with $N$ is $N$, not $\lbrace 0 \rbrace$.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified, in ZMod 4 with N = {0, 2}: the subset {0, 1, 3} meets N in {0} only and contains two different elements of the coset {1, 3}, and it is not closed under subtraction; {0, 1} has exactly one element in each of the two cosets; {0, 2} and {0, 1, 2} each meet N in {0, 2}. So the keyed option satisfies both requirements of the question and each of the other three fails one."
+  path: lean/Arche/Developments/ProductsComplementTransversalSubgroup/Check05.lean
+  declaration: Arche.Developments.ProductsComplementTransversalSubgroup.Check05.certificate
+  scope: "Computes intersections and both coset counts for all four subsets of ZMod 4, and the failure of subtraction closure for {0,1,3}. The location of this use in the prose is outside the theorem."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: GPT-6.3 Astra

@@ -19,6 +19,9 @@ explanation: |-
 
   The sets $\lbrace 0, 1, 2 \rbrace$ and $\lbrace 0, 4, 5 \rbrace$ also contain one element from each coset, but they are not subgroups: $1 + 2 = 3$ is not in the first, and $4 + 4 = 2$ is not in the second. The set $\lbrace 0, 3 \rbrace$ is a subgroup, but it is $N$ itself: it has two elements in the coset $N$ and none in the other two.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified, in ZMod 6 with N = {0, 3}: the cosets of N are {0, 3}, {1, 4} and {2, 5}; {0, 2, 4} is the carrier of a subgroup and contains exactly one element of each coset; {0, 1, 2} and {0, 4, 5} each contain exactly one element of each coset and neither is closed under addition; {0, 3} is a subgroup with two elements in the coset N and none in the other two. So the keyed option holds and each of the other three fails."
+  path: lean/Arche/Developments/ProductsComplementTransversalSubgroup/Check01.lean
+  declaration: Arche.Developments.ProductsComplementTransversalSubgroup.Check01.certificate
+  scope: "In ZMod 6, tests zero and subtraction closure and counts hits in all three cosets for each option. Only {0,2,4} passes both tests."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: GPT-6.3 Astra

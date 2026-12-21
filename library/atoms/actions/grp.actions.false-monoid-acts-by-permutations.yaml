@@ -3,12 +3,29 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "if a monoid acts on a set, each of its elements acts as a bijection" (the hypothesis that $G$ has inverses, dropped).**
+  *The false claim*
 
-  *Why it is tempting.* Laws (A1) and (A2) make sense for a monoid, a set with an associative product and an identity, and part 1 of [[grp.actions.two-forms-agree]] seems to use only them.
+  If a monoid $M$ acts on $X$, every $m\in M$ acts as a bijection of $X$.
+
+  *Why it is tempting*
+
+  Laws (A1) and (A2) make sense for a monoid, a set with an associative product and an identity, and part 1 of [[grp.actions.two-forms-agree]] seems to use only them.
 source:
   path: lessons/groups/actions/01-actions.md
   first: 314
   last: 322
 references:
 - grp.actions.two-forms-agree
+title: A monoid action need not be by permutations
+gist: An element of an acting monoid can collapse distinct points.
+parts:
+- id: claim
+  title: The false claim
+  reason: Specify the proposed generalisation.
+- id: temptation
+  title: Why it is tempting
+  reason: The action laws still make sense without inverses.
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Compare the identity and composition axioms with those for groups.

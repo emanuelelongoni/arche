@@ -3,15 +3,17 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of [[grp.actions.orbit-counting]]: count the fixing pairs two ways.**
+  *The idea*
 
-  *Idea.* Count the pairs $(g, x)$ with $g \cdot x = x$ by elements and by points. By points, each orbit contributes exactly $|G|$, because along an orbit of $m$ points the stabilisers have order $|G| / m$.
+  An orbit of size $m$ contributes one unit if each of its points contributes $1/m$. The column count already contains those weights.
 
-  Let $F$ be the set of fixing pairs of [[grp.actions.fixing-pairs-count]]. By part 3 of [[grp.actions.fixing-pairs-count]],
+  *The argument*
 
-  $$|F| = |G| \sum_{x \in X} \frac{1}{|G \cdot x|} .$$
+  *Step 1.* Each orbit $O$ contributes $\sum_{x\in O}1/|G\cdot x|=1$. All its $|O|$ terms equal $1/|O|$, and $O$ is non-empty.
 
-  The orbits partition $X$ ([[grp.actions.orbits-partition]]), so the sum may be taken one orbit at a time. For a point $x$ of an orbit $O$ we have $G \cdot x = O$, so the points of $O$ contribute $|O| \cdot \frac{1}{|O|} = 1$ to the sum. There are $N$ orbits, so the sum is $N$ and $|F| = N|G|$. By part 1 of [[grp.actions.fixing-pairs-count]], $|F| = \sum_{g} |\mathrm{Fix}(g)|$. Setting the two values of $|F|$ equal and dividing by $|G|$ gives the theorem. $\blacksquare$
+  *Step 2.* The total weight of $X$ is $N$. By [[grp.actions.orbits-partition]] the sum splits into one sum for each of the $N$ orbits. An empty set contributes zero.
+
+  *Step 3.* $\sum_g|\mathrm{Fix}(g)|=N|G|$, so the average equals $N$. In [[grp.actions.fixing-pairs-count]] the row sum counts the fixing pairs, while the column formula gives $|G|$ times the total weight. Equate them and divide by $|G|>0$. $\blacksquare$
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 189
@@ -41,14 +43,57 @@ requires:
   reason: Sum once over each orbit by giving its members reciprocal orbit-size weights.
 steps:
 - id: orbitWeight
-  output: Each orbit of m points contributes m copies of 1/m.
+  output: Each orbit $O$ contributes $\sum_{x\in O}1/|G\cdot x|=1$.
 - id: totalWeight
-  after: [orbitWeight]
-  output: Sum over the disjoint union of the orbits to obtain N.
+  output: The total weight of $X$ is $N$.
+  after:
+  - orbitWeight
 - id: countFirst
-  after: [totalWeight]
-  output: Compare the row and reciprocal counts of F and divide by the positive group order.
+  output: $\sum_g|\mathrm{Fix}(g)|=N|G|$, so the average equals $N$.
+  after:
+  - totalWeight
 lean:
   path: lean/Arche/Lessons/Actions/OrbitCounting.lean
   declaration: Arche.OrbitCounting.countFirst
   scope: The finite average in ℚ via fixing pairs and reciprocal weights. Excludes comments on infinite actions.
+title: Giving every orbit unit weight
+gist: An orbit of size $m$ contributes one unit if each of its points contributes $1/m$.
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - countFirst
+  note: countFirst takes part 3 of grp.actions.fixing-pairs-count, which needs it, and divides by |G|. The
+    two steps on reciprocal weights do not use it; their Lean statements omit it.
+- hypothesis: X is finite
+  used_in:
+  - orbitWeight
+  - totalWeight
+  - countFirst
+  note: orbitWeight computes m · (1/m) = 1 and needs the orbit to have a finite positive number m of points;
+    here that comes from X being finite, as in its Lean statement, which keeps the finiteness of X and omits
+    that of G. totalWeight and countFirst need the sum over the points and the number N of orbits to be finite.
+- hypothesis: G acts on X
+  used_in:
+  - orbitWeight
+  - totalWeight
+  note: orbitWeight uses that the orbit of a point of O is O; totalWeight uses that the orbits partition X
+    (grp.actions.orbits-partition).
+- hypothesis: the action is transitive, or free
+  used_in: []
+  note: Not assumed. The stabilisers may differ from orbit to orbit.
+techniques:
+- atom: tech.count-two-ways
+  citation: The indicated steps carry out this move.
+  span: whole
+- atom: tech.sum-over-orbits
+  citation: The indicated steps carry out this move.
+  span:
+  - orbitWeight
+  - totalWeight
+parts:
+- id: idea
+  title: The idea
+  reason: The observation explains the choice of method.
+- id: argument
+  title: The argument
+  reason: The deductions show exactly where the hypotheses enter.

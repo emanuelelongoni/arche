@@ -3,27 +3,67 @@ kind: solution
 cluster: actions
 status: draft
 body: |-
-  (a) *Well defined.* If $(a'H, b'K) = g \cdot (aH, bK)$, then $a' = gah$ and $b' = gbk$ for some $h \in H$, $k \in K$, so $a'^{-1}b' = h^{-1}a^{-1}bk \in Ha^{-1}bK$, and $Ha'^{-1}b'K = Ha^{-1}bK$. Also the coset names $a$ and $b$ may be changed within their cosets, which changes $a^{-1}b$ only by such factors $h$ and $k$. So the double coset depends only on the orbit. *Surjective.* $(H, cK)$ goes to $HcK$. *Injective.* Every orbit contains a point with first coordinate $H$: apply $a^{-1}$ to $(aH, bK)$ to get $(H, a^{-1}bK)$. Two points $(H, cK)$ and $(H, c'K)$ lie in one orbit exactly when some $g$ has $gH = H$ and $gcK = c'K$, that is some $h \in H$ has $hcK = c'K$: the cosets $cK$ and $c'K$ are in one orbit of $H$ on $G/K$. By [[grp.actions.orbits-on-cosets-are-double-cosets]] that happens exactly when $HcK = Hc'K$.
+  *The idea*
 
-  (b) By the pair, $S_3/H$ is the action on $\lbrace 1, 2, 3 \rbrace$, so the action is on the $9$ ordered pairs of points. The three pairs $(i, i)$ form one orbit and the six pairs $(i, j)$ with $i \ne j$ form another, because $S_3$ can send any ordered pair of distinct points to any other. Sizes $3$ and $6$. There are two double cosets, $H$ and $H(1\,3)H$ (Exercise 7), as (a) predicts.
+  Translate the first coordinate to the base coset and record the remaining ambiguity in the second.
 
-  (c) The pairs $(x, x)$ form one orbit, since $G$ is transitive on $G/H$; it corresponds to the double coset $HeH = H$. The other pairs, which exist because $[G:H] \ge 2$, form one orbit or several, and $G$ is transitive on them exactly when they form one. By (a) that is exactly when there is one double coset besides $H$.
+  *The argument*
+
+  *Step 1.* The double coset is a complete orbit invariant. (a) *Well defined.* If $(a'H, b'K) = g \cdot (aH, bK)$, then $a' = gah$ and $b' = gbk$ for some $h \in H$, $k \in K$, so $a'^{-1}b' = h^{-1}a^{-1}bk \in Ha^{-1}bK$, and $Ha'^{-1}b'K = Ha^{-1}bK$. Also the coset names $a$ and $b$ may be changed within their cosets, which changes $a^{-1}b$ only by such factors $h$ and $k$. So the double coset depends only on the orbit. *Surjective.* $(H, cK)$ goes to $HcK$. *Injective.* Every orbit contains a point with first coordinate $H$: apply $a^{-1}$ to $(aH, bK)$ to get $(H, a^{-1}bK)$. Two points $(H, cK)$ and $(H, c'K)$ lie in one orbit exactly when some $g$ has $gH = H$ and $gcK = c'K$, that is some $h \in H$ has $hcK = c'K$: the cosets $cK$ and $c'K$ are in one orbit of $H$ on $G/K$. By [[grp.actions.orbits-on-cosets-are-double-cosets]] that happens exactly when $HcK = Hc'K$.
+
+  *Step 2.* The three cosets correspond to the three letters. (b) By the first case of [[grp.actions.pair-cosets-of-s3-and-d4]], $S_3/H$ is the action on $\lbrace 1, 2, 3 \rbrace$, so the action is on the $9$ ordered pairs of points. The three pairs $(i, i)$ form one orbit and the six pairs $(i, j)$ with $i \ne j$ form another, because $S_3$ can send any ordered pair of distinct points to any other. Sizes $3$ and $6$. There are two double cosets, $H$ and $H(1\,3)H$ ([[x.grp.actions.actions-on-cosets.07]]), as (a) predicts.
+
+  *Step 3.* Equal and unequal pairs form the two orbits. (c) The pairs $(x, x)$ form one orbit, since $G$ is transitive on $G/H$; it corresponds to the double coset $HeH = H$. The other pairs, which exist because $[G:H] \ge 2$, form one orbit or several, and $G$ is transitive on them exactly when they form one. By (a) that is exactly when there is one double coset besides $H$. $\blacksquare$
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 967
   last: 988
 solves: x.grp.actions.actions-on-cosets.17
 techniques:
+- atom: tech.let-the-group-act
+  citation: Pass to the diagonal action.
+  span: whole
 - atom: tech.restrict-the-action-to-a-subgroup
   citation: '[[tech.restrict-the-action-to-a-subgroup]].'
+  span: whole
 references:
 - grp.actions.orbits-on-cosets-are-double-cosets
+- grp.actions.pair-cosets-of-s3-and-d4
 - grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points
 - grp.cosets.double-coset-counting
 - tech.restrict-the-action-to-a-subgroup
+- x.grp.actions.actions-on-cosets.07
 annotations:
   technique_note:
   - '[[tech.restrict-the-action-to-a-subgroup]].'
   related_uses:
   - The orbit count in (a) for $H = K$ is the number of orbits of $H$ on its own cosets, used in [[grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points]].
     The counting formula for double cosets is [[grp.cosets.double-coset-counting]].
+title: Pairs of cosets under simultaneous translation
+gist: Translate the first coordinate to the base coset and record the remaining ambiguity in the second.
+requires:
+- atom: x.grp.actions.actions-on-cosets.17
+  capability: read
+  reason: This supplies the hypotheses and the goal.
+steps:
+- id: s1
+  output: The double coset is a complete orbit invariant.
+- id: s2
+  output: The three cosets correspond to the three letters.
+- id: s3
+  output: Equal and unequal pairs form the two orbits.
+hypotheses:
+- hypothesis: $H$ is a subgroup of $G$
+  used_in:
+  - s1
+- hypothesis: $H$ fixes the third letter in $S_3$ for the example
+  used_in:
+  - s2
+  - s3
+parts:
+- id: idea
+  title: The idea
+  reason: The observation explains the choice of method.
+- id: argument
+  title: The argument
+  reason: The deductions show exactly where the hypotheses enter.

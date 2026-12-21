@@ -3,11 +3,13 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Theorem (commuting pairs and the number of classes).** Let $G$ be a finite group with $k$ conjugacy classes. Then the number of ordered pairs $(x, y) \in G \times G$ with $xy = yx$ is $k|G|$. Equivalently, $k$ is the average order of a centraliser:
+  *Counting ordered pairs*
 
-  $$k = \frac{1}{|G|} \sum_{x \in G} |C_G(x)| .$$
+  Let $G$ be a finite group with $k$ conjugacy classes. The number of ordered pairs $(x,y)$ with $xy=yx$ is $k|G|$. Equivalently $k=|G|^{-1}\sum_{x\in G}|C_G(x)|$.
 
-  So the probability that two elements of $G$, chosen independently and uniformly, commute is $k / |G|$. How large that probability can be for a non-abelian group (at most $5/8$) is left to a later lesson of this cluster, on classes and subgroups.
+  *Commuting probability*
+
+  Two independent uniform elements of $G$ commute with probability $k/|G|$.
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 166
@@ -16,5 +18,23 @@ references: []
 relations:
 - relation: specialises
   target: grp.actions.orbit-counting
-  reason: For G acting on itself by conjugation the orbits are the conjugacy classes and Fix(g) is the
-    centraliser of g, so the lemma says that the number of classes is the average order of a centraliser.
+  reason: For G acting on itself by conjugation the orbits are the conjugacy classes and Fix(g) is the centraliser
+    of g, so the lemma says that the number of classes is the average order of a centraliser.
+title: Counting commuting pairs
+gist: Each conjugacy class accounts for one group order of commuting pairs.
+parts:
+- id: count
+  title: Counting ordered pairs
+  reason: Grouping by the first coordinate relates counting to centralisers.
+- id: probability
+  title: Commuting probability
+  reason: Normalise by the number of ordered pairs.
+lean:
+  path: lean/Arche/Lessons/Cosets/CentreAndCentralisers.lean
+  declaration: Arche.Lessons.Cosets.CentreAndCentralisers.centreExercise17CommutingPairsByClasses
+  scope: Counts commuting pairs by centraliser fibres and class contributions for finite G. The rational average
+    and probability are consequences, not separate conclusions of this declaration.
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Read the left action and its identity and composition laws.

@@ -2,19 +2,77 @@ id: grp.actions.double-cosets.proof-project-the-two-sided-orbits
 kind: proof
 cluster: actions
 status: draft
-body: The identity acts trivially and applying (h₂,k₂) then (h₁,k₁) gives h₁h₂x(k₁k₂)⁻¹. As k⁻¹ runs over
-  K the orbit of x is exactly HxK. The quotient map to the coset set sends this orbit onto the H-orbit
-  of xK. Its inverse image is the union of the cosets hxK, which is exactly HxK, so the assignment is
-  bijective. Orbits of an action partition the set.
+body: |-
+  *The idea*
+
+  Right multiplication composes in the opposite order. Inverting the second coordinate compensates for that reversal.
+
+  *The argument*
+
+  *Step 1.* The identity fixes every $g\in G$. Indeed $ege^{-1}=g$.
+
+  *Step 2.* The rule respects multiplication in $H\times K$. Applying $(h',k')$ then $(h,k)$ gives $hh'g(k')^{-1}k^{-1}=(hh')g(kk')^{-1}$.
+
+  *Step 3.* The orbit of $g$ is $HgK$. As $k$ runs over $K$, so does $k^{-1}$. Thus all and only the stated products occur.
+
+  *Step 4.* These double cosets partition $G$. Every element belongs to its orbit and distinct orbits are disjoint by [[grp.actions.orbits-partition]]. $\blacksquare$
 source:
   path: migration/source/blueprint/grp.actions.yaml
-references: []
+references:
+- grp.actions.orbits-partition
 requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: Check the identity and composition laws.
 - atom: grp.actions.orbits-partition
-  reason: The two-sided orbits partition G.
   capability: apply
-- atom: grp.cosets.coset-equality
-  reason: Equality of the coset images identifies precisely the same double coset.
-  capability: apply
+  reason: Distinct orbits cannot meet.
 proves: grp.actions.double-cosets
 scope_review: reconciled
+annotations:
+  successors:
+  - The action argument stays here. Its projection continues in [[grp.actions.projected-double-cosets.proof-inverse-image]].
+title: The two-sided action
+gist: Right multiplication composes in the opposite order.
+steps:
+- id: s1
+  output: The identity fixes every $g\in G$.
+- id: s2
+  output: The rule respects multiplication in $H\times K$.
+- id: s3
+  output: The orbit of $g$ is $HgK$.
+  after:
+  - s1
+  - s2
+- id: s4
+  output: These double cosets partition $G$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: $H,K\le G$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $G$ is a group
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+techniques:
+- atom: tech.let-the-group-act
+  citation: Recognise the desired pieces as orbits.
+  span: whole
+parts:
+- id: idea
+  title: The idea
+  reason: The observation explains the choice of method.
+- id: argument
+  title: The argument
+  reason: The deductions show exactly where the hypotheses enter.
+lean:
+  path: lean/Arche/Lessons/Actions/Projection.lean
+  declaration: Arche.Lessons.Actions.Projection.twoSided
+  scope: ProductFormulaOrbit.productAction proves the action laws. twoSided identifies every orbit and partition
+    gives coverage and disjointness.

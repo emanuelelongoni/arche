@@ -3,6 +3,8 @@ kind: problem
 cluster: actions
 status: draft
 body: |-
+  *The problem*
+
   Supply the missing expression, and the reason for the two equalities next to it, in this proof that a stabiliser is closed under inverses.
 
   > Let $g \in G_x$. Then $g^{-1} \cdot x = g^{-1} \cdot (g \cdot x) = \ \underline{\qquad}\ = e \cdot x = x$. So $g^{-1} \in G_x$.
@@ -15,3 +17,19 @@ task:
   marking: rule
   form: fill-step
 references: []
+title: A missing stabiliser calculation
+gist: Fill the gap in the subgroup test for a point stabiliser.
+cue: hinted
+difficulty:
+- notation
+exercises:
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: reconstruct
+parts:
+- id: problem
+  title: The problem
+  reason: The given data specify the task.
+requires:
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: read
+  reason: The notation in the question presupposes this concept.

@@ -3,12 +3,17 @@ kind: comparison
 cluster: actions
 status: draft
 body: |-
-  **Comparing the coset-bijection proof and the fibre-counting proof of orbit–stabiliser.** [[grp.actions.orbit-stabiliser.proof-coset-bijection]] and [[grp.actions.orbit-stabiliser.proof-count-fibres]] rest on the same fact, [[grp.actions.transporter-is-coset]], so by the standard of this library they are one idea in two forms, not two ideas. They differ in what they deliver and in what they need.
+  *Starting with cosets*
 
-  - The coset-bijection proof gives a bijection ([[grp.actions.orbit-stabiliser-bijection]]), so it works for infinite groups and infinite orbits, and it gives more than a count: the bijection respects the action ($\varphi(k \cdot gH) = k \cdot \varphi(gH)$ where $G$ acts on cosets by $k \cdot gH = kgH$), which is the starting point of [[grp.actions.transitive-is-coset-action]]. For the formula with orders, [[grp.actions.orbit-stabiliser-finite-count]], it needs Lagrange's theorem ([[grp.cosets.lagrange]]).
-  - The fibre-counting proof needs $G$ to be finite and gives only the count, but it is self-contained. Applied to a finite group $G$ acting on the left cosets of a subgroup $H$ by $k \cdot gH = kgH$, where the orbit of the coset $H$ is the set of all cosets and its stabiliser is $H$, it gives $|G| = [G : H] \cdot |H|$. That is Lagrange's theorem, so the fibre-counting proof proves Lagrange's theorem again instead of using it.
+  Use [[grp.cosets.lagrange.proof-cosets-equal-size]] to prove Lagrange by translation. The bijection in [[grp.actions.orbit-stabiliser.proof-coset-bijection]] works without counting. Applying Lagrange to the stabiliser now gives [[grp.actions.orbit-stabiliser.proof-coset-bijection-count]].
 
-  The source of these proofs knew no proof of orbit–stabiliser by a different idea, and none is recorded in this library.
+  *Starting with the fibres*
+
+  In [[grp.actions.orbit-stabiliser.proof-count-fibres]] each destination accounts for one translate of the stabiliser. Summing gives the finite formula directly. Now [[grp.cosets.lagrange.proof-free-action]] is available. Alternatively let $G$ act on $G/H$. The orbit of $H$ has size $[G:H]$ and its stabiliser is $H$, so the same count gives $|G|=[G:H]|H|$.
+
+  *Where circularity would enter*
+
+  Using the finite orbit formula to prove Lagrange and then that same proof of Lagrange to justify the orbit formula leaves both counts unsupported. Either independent translation argument breaks the circle. The underlying bijection is valid even when there are infinitely many cosets.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 200
@@ -20,7 +25,26 @@ references:
 - grp.actions.orbit-stabiliser-bijection
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.orbit-stabiliser.proof-coset-bijection
+- grp.actions.orbit-stabiliser.proof-coset-bijection-count
 - grp.actions.orbit-stabiliser.proof-count-fibres
 - grp.actions.transitive-is-coset-action
 - grp.actions.transporter-is-coset
 - grp.cosets.lagrange
+- grp.cosets.lagrange.proof-cosets-equal-size
+- grp.cosets.lagrange.proof-free-action
+title: Two ways to count an orbit
+gist: The orbit count can use Lagrange or follow directly from the partition into transporters.
+parts:
+- id: cosets
+  title: Starting with cosets
+  reason: An independent coset count justifies the use of Lagrange.
+- id: fibres
+  title: Starting with the fibres
+  reason: Counting transporters first permits the reverse deduction.
+- id: dependence
+  title: Where circularity would enter
+  reason: The direction of dependence distinguishes the routes.
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Read the left action and its identity and composition laws.

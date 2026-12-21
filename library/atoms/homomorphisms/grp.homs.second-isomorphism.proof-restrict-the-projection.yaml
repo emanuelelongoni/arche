@@ -3,21 +3,23 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof of the second isomorphism theorem: restrict the projection and apply the first isomorphism theorem.**
+  *The idea*
 
-  *Idea.* Do not define a map on the quotient $H/(H \cap N)$ at all. Define one on $H$, namely $h \mapsto hN$, which is a homomorphism because it is a restriction of the projection. Its kernel is $H \cap N$ and its image is $HN/N$; the first isomorphism theorem turns those two facts into the isomorphism.
+  Do not define a map on the quotient $H/(H \cap N)$ at all. Define one on $H$, namely $h \mapsto hN$, which is a homomorphism because it is a restriction of the projection. Its kernel is $H \cap N$ and its image is $HN/N$; the first isomorphism theorem turns those two facts into the isomorphism.
 
-  Let $\rho : H \to G/N$, $\rho(h) = hN$.
+  *The argument*
 
-  *Part 1.* By part 2 of [[grp.homs.restriction-of-projection]], $HN = NH$ and it is a subgroup of $G$. It contains $H$ (take $n = e$) and $N$ (take $h = e$). Any subgroup that contains $H$ and $N$ contains every product $hn$, so it contains $HN$.
+  Let $H \le G$ and $N \trianglelefteq G$, and let $\rho : H \to G/N$, $\rho(h) = hN$.
 
-  *Part 2.* This is part 3 of [[grp.homs.restriction-of-projection]].
+  *Step 1.* $HN = NH$ is a subgroup of $G$, and it is the smallest subgroup containing $H$ and $N$. By part 2 of [[grp.homs.restriction-of-projection]], $HN = NH$ and it is a subgroup of $G$. It contains $H$ (take $n = e$) and $N$ (take $h = e$). Any subgroup that contains $H$ and $N$ contains every product $hn$, so it contains $HN$. This is part 1.
 
-  *Part 3.* By part 1 of [[grp.homs.restriction-of-projection]], $H \cap N = \ker \rho$, and the kernel of a homomorphism is normal in its domain ([[grp.homs.kernel-normal]]).
+  *Step 2.* $N \trianglelefteq HN$. This is part 3 of [[grp.homs.restriction-of-projection]], and it is part 2 of the theorem.
 
-  *Part 4.* By [[grp.homs.first-isomorphism]] applied to $\rho$, the rule $h \ker\rho \mapsto \rho(h)$ is a well-defined isomorphism from $H/\ker\rho$ onto $\operatorname{im}\rho$. Here $\ker \rho = H \cap N$ (part 1 of [[grp.homs.restriction-of-projection]]), $\rho(h) = hN$, and $\operatorname{im}\rho = HN/N$ (part 3 of the same). So the rule is $h(H \cap N) \mapsto hN$, which is $\varphi$, and $\varphi$ is an isomorphism onto $HN/N$.
+  *Step 3.* $H \cap N \trianglelefteq H$. By part 1 of [[grp.homs.restriction-of-projection]], $H \cap N = \ker \rho$, and the kernel of a homomorphism is normal in its domain ([[grp.homs.kernel-normal]]). This is part 3.
 
-  *Part 5.* Suppose only that $N \le G$ and $hNh^{-1} = N$ for every $h \in H$. Let $L = N_G(N) = \lbrace g \in G : gNg^{-1} = N \rbrace$, the normaliser of $N$. It is a subgroup of $G$ that contains $N$, and $N \trianglelefteq L$ ([[grp.cosets.normaliser]]). The hypothesis says exactly that $H \le L$. So parts 1 to 4 apply with $L$ in place of $G$. Their conclusions concern only the sets $HN$, $H \cap N$, their cosets and their products, which are the same sets whether they are formed in $L$ or in $G$; and a subgroup of $L$ is a subgroup of $G$. The one clause that mentions the ambient group, that $HN$ is the smallest subgroup containing $H$ and $N$, holds in $G$ by the argument of part 1. $\blacksquare$
+  *Step 4.* The rule $h(H \cap N) \mapsto hN$ is an isomorphism from $H/(H \cap N)$ onto $HN/N$. By [[grp.homs.first-isomorphism]] applied to $\rho$, the rule $h \ker\rho \mapsto \rho(h)$ is a well-defined isomorphism from $H/\ker\rho$ onto $\operatorname{im}\rho$. Here $\ker \rho = H \cap N$ (part 1 of [[grp.homs.restriction-of-projection]]), $\rho(h) = hN$, and $\operatorname{im}\rho = HN/N$ (part 3 of the same). So the rule is $h(H \cap N) \mapsto hN$, which is $\varphi$, and $\varphi$ is an isomorphism onto $HN/N$. This is part 4.
+
+  *Step 5.* Parts 1 to 4 hold when $H$ only normalises $N$. Suppose only that $N \le G$ and $hNh^{-1} = N$ for every $h \in H$. Let $L = N_G(N) = \lbrace g \in G : gNg^{-1} = N \rbrace$, the normaliser of $N$ ([[grp.cosets.normaliser]]). It is a subgroup of $G$ that contains $N$, and $N \trianglelefteq L$ ([[grp.cosets.normaliser-universal-property]]). The hypothesis says exactly that $H \le L$. So Steps 1 to 4 apply with $L$ in place of $G$. Their conclusions concern only the sets $HN$, $H \cap N$, their cosets and their products, which are the same sets whether they are formed in $L$ or in $G$; and a subgroup of $L$ is a subgroup of $G$. The one clause that mentions the ambient group, that $HN$ is the smallest subgroup containing $H$ and $N$, holds in $G$ by the argument of Step 1. This is part 5. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/06-second-isomorphism.md
   first: 196
@@ -39,20 +41,19 @@ proves: grp.homs.second-isomorphism
 scope_review: reconciled
 references:
 - grp.cosets.normaliser
+- grp.cosets.normaliser-universal-property
 - grp.homs.first-isomorphism
 - grp.homs.kernel-normal
 - grp.homs.restriction-of-projection
 annotations:
   uses_note:
-  - '[[grp.homs.restriction-of-projection]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
-    [[grp.cosets.normaliser]].'
+  - '[[grp.homs.restriction-of-projection]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]], [[grp.cosets.normaliser]].'
   packaging:
   - Direct; part 5 by reduction to the normal case inside a smaller group.
 requires:
 - atom: grp.homs.restriction-of-projection
   capability: apply
-  reason: Read off the kernel, image and properties of the preimage of the image from the subgroup-restricted
-    projection.
+  reason: Read off the kernel, image and properties of the preimage of the image from the subgroup-restricted projection.
 - atom: grp.homs.kernel-normal
   capability: apply
   reason: Infer that H intersect N is normal in H because it is the kernel of the restriction.
@@ -62,3 +63,75 @@ requires:
 - atom: grp.actions.conjugation-on-subgroups
   capability: apply
   reason: Use the subgroup of conjugators preserving N as the ambient group when H only normalises N.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The last step takes the normaliser of $N$ as the ambient group.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: The normaliser is a subgroup containing $N$ in which $N$ is normal, so the normal case applies inside
+    it.
+title: Restricting the projection
+gist: The map $h \mapsto hN$ on $H$ has kernel $H \cap N$ and image $HN/N$, and [[grp.homs.first-isomorphism]] does
+  the rest.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Each of the five parts of the theorem is one step, and four of them are read off one proposition about
+    the restricted projection.
+steps:
+- id: s1
+  title: The product
+  output: $HN = NH$ is a subgroup of $G$, the smallest containing $H$ and $N$.
+- id: s2
+  title: Normality in the product
+  output: $N \trianglelefteq HN$.
+- id: s3
+  title: The intersection is a kernel
+  output: $H \cap N \trianglelefteq H$.
+- id: s4
+  title: The first isomorphism theorem
+  output: $h(H \cap N) \mapsto hN$ is an isomorphism $H/(H \cap N) \to HN/N$.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: Inside the normaliser
+  output: The conclusions of s1 to s4 hold when $N \le G$ and $hNh^{-1} = N$ for every $h \in H$.
+  after:
+  - s1
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: H is a subgroup of G
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  note: s1 to s4 through grp.homs.restriction-of-projection, which restricts the projection to a subgroup; s5 needs
+    H to be a subgroup of the normaliser.
+- hypothesis: N is a normal subgroup of G (parts 1 to 4)
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  note: 'Each of s1 to s4 cites grp.homs.restriction-of-projection, which forms G/N. s5 does not assume it: it replaces
+    G by the normaliser of N, in which N is normal.'
+- hypothesis: N is a subgroup of G and hNh⁻¹ = N for every h in H (part 5)
+  used_in:
+  - s5
+  note: It says that H lies in the normaliser of N.
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: The map is defined on H and its kernel and image are computed; no map is defined on cosets.
+  span:
+  - s4
+- atom: tech.show-normal-as-a-kernel
+  citation: The intersection is normal in H because it is the kernel of the restricted projection.
+  span:
+  - s3

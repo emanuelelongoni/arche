@@ -1,0 +1,25 @@
+id: dev.grp.products.complements.no-copy-inside.check-03
+development: dev.grp.products.complements.no-copy-inside
+about:
+  atom: grp.products.complement-lifts-element-orders.proof-restrict-the-projection
+  step: s1
+capability: explain
+form: choice
+question: |-
+  In $C_4 = \lbrace 0, 1, 2, 3 \rbrace$ let $N = \lbrace 0, 2 \rbrace$ and take $H = C_4$. Then $NH = G$, but $N \cap H = N$, so $H$ is not a complement of $N$. Let $\pi : G \to G/N$ be the projection. Each of the following is true when $H$ is a complement. Which one is false for this $H$?
+choice:
+  multiple: false
+  options:
+  - 'The restriction of $\pi$ to $H$ is onto $G/N$.'
+  - 'The restriction of $\pi$ to $H$ is one-to-one.'
+  - 'Every $h \in H$ lies in the coset $hN$.'
+  - 'The order of an element of $H$ is the same in $H$ as in $G$.'
+  answer: [1]
+explanation: |-
+  The restriction of $\pi$ to $H = C_4$ is $\pi$ itself. It is onto. It is not one-to-one: $\pi(1) = \pi(3)$, since $1$ and $3$ lie in the same coset. The third and fourth options hold for every subgroup $H$ of every group.
+
+  This is what the condition $N \cap H = \lbrace e \rbrace$ pays for in Step 1. Without it the restriction of $\pi$ to $H$ need not be an isomorphism, and Step 2 has no isomorphism to carry orders along. Here the coset $\lbrace 1, 3 \rbrace$ has order $2$ and both of its elements lie in $H$ with order $4$.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified. In ZMod 4 with N = {0, 2} and H = ⊤: N ⊔ H = ⊤ and N ⊓ H = N ≠ ⊥; the quotient map restricted to H is surjective and is not injective (it identifies 1 and 3). For any subgroup H of any group and any normal N: h ∈ hN, and the order of h in H equals its order in G. So option 2 is false for this H and options 1, 3 and 4 are true."

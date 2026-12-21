@@ -15,7 +15,7 @@ body: |-
 
   *Step 3.* The coset $eN = N$ is an identity. $(eN)(aN) = (ea)N = aN$ and $(aN)(eN) = aN$, so $eN = N$ is an identity.
 
-  *Step 4.* The coset $a^{-1}N$ is an inverse of $aN$. $(a^{-1}N)(aN) = (a^{-1}a)N = N$ and $(aN)(a^{-1}N) = N$, so $a^{-1}N$ is an inverse of $aN$. With the two steps before, $G/N$ is a group ([[grp.foundations.group]]).
+  *Step 4.* The coset $a^{-1}N$ is an inverse of $aN$. $(a^{-1}N)(aN) = (a^{-1}a)N = N$ and $(aN)(a^{-1}N) = N$, so $a^{-1}N$ is an inverse of $aN$. An associative operation with an identity and inverses makes $G/N$ a group ([[grp.foundations.group]]).
 
   *Step 5.* $(aN)^k = a^kN$ for every integer $k$. This holds for $k = 0$ and $k = 1$; if it holds for $k \ge 1$ then $(aN)^{k+1} = (a^kN)(aN) = a^{k+1}N$; and $(aN)^{-k} = ((aN)^{k})^{-1} = (a^kN)^{-1} = a^{-k}N$ by the rule for inverses. This completes part 2.
 
@@ -132,9 +132,10 @@ hypotheses:
   - s3
   - s4
   - s5
+  - s6
   - s7
-  note: s2, s3 and s4 each quote one axiom of G; s5 multiplies powers in G; s1 through grp.cosets.coset-multiplication-well-defined
-    and s7 through grp.cosets.coset-equality.
+  note: s2, s3 and s4 each quote one axiom of G; s5 multiplies powers in G; s1, s6 and s7 through the
+    results they cite, which are about a subgroup of a group.
 - hypothesis: N is a subgroup of G
   used_in:
   - s1

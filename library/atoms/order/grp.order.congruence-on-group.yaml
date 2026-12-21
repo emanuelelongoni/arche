@@ -3,20 +3,44 @@ kind: statement
 cluster: order
 status: draft
 body: |-
-  **Theorem (congruences on a group).** Let $G$ be a group.
+  Let $G$ be a group. A *congruence* on $G$ is an equivalence relation $\sim$ on $G$ that is compatible with the multiplication ([[grp.order.well-defined-operation]]).
 
   1. If $\sim$ is a congruence on $G$, then the class $N = [e]$ of the identity is a normal subgroup of $G$, and $x \sim y$ if and only if $x^{-1} y \in N$. The classes are the cosets $xN = Nx$.
   2. Conversely, if $N \trianglelefteq G$, then "$x \sim_N y$ when $x^{-1} y \in N$" is a congruence on $G$ whose class of $e$ is $N$.
 
   So $N \mapsto {\sim_N}$ is a bijection from the normal subgroups of $G$ to the congruences on $G$, with inverse ${\sim} \mapsto [e]$, and the group $G/{\sim_N}$ given by the theorem on operations is the quotient group $G/N$ ([[grp.cosets.quotient-group]]).
+
+  This is the theorem in the language of equivalence relations. The same theorem in the language of partitions whose blocks multiply is [[grp.cosets.compatible-partition-is-normal-cosets]], which has a proof of its own.
 source:
   path: lessons/groups/order/03-well-defined-map.md
   first: 138
   last: 145
 references:
+- grp.cosets.compatible-partition-is-normal-cosets
 - grp.cosets.quotient-group
+- grp.order.well-defined-operation
 relations:
 - relation: contrasts-with
   target: grp.order.false-class-of-identity-is-subgroup
   reason: For an arbitrary equivalence relation on a group the class of the identity need not be a subgroup;
     compatibility with the multiplication is exactly what makes it a normal subgroup.
+- relation: equivalent-to
+  target: grp.cosets.compatible-partition-is-normal-cosets
+  reason: The classes of a congruence form a partition compatible with the multiplication, and every such
+    partition comes from one congruence. Part 1 here is part 2 there and part 2 here is part 1 there;
+    this statement adds the test x^{-1} y ∈ N and the bijection with normal subgroups.
+title: Congruences on a group
+gist: The equivalence relations on a group that respect its multiplication are matched with its normal
+  subgroups.
+requires:
+- atom: grp.order.well-defined-operation
+  capability: read
+  reason: A congruence is an equivalence relation satisfying condition (b) there, and the group of classes
+    is the one that theorem provides.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The class of the identity is found to be a normal subgroup, and every normal subgroup arises
+    so.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The group of classes is identified with the quotient group.

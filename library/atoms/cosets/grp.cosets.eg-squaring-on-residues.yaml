@@ -3,7 +3,7 @@ kind: example
 cluster: cosets
 status: draft
 body: |-
-  **Example (a rule on cosets that is not a function, and two that are).** A rule that names a coset by a representative defines a function only if equal cosets give equal answers. Let $E = 2\mathbb{Z}$ in $\mathbb{Z}$.
+  A rule that names a coset by a representative defines a function only if equal cosets give equal answers. Let $E = 2\mathbb{Z}$ in $\mathbb{Z}$.
 
   - *$a + E \mapsto a^2$, into $\mathbb{Z}$: not well defined.* $3 + E = 5 + E$ because $5 - 3 = 2 \in E$, but $3^2 = 9$ and $5^2 = 25$.
   - *$a + E \mapsto a^2 + E$, into $\mathbb{Z}/2\mathbb{Z}$: well defined.* If $a' = a + 2k$ then $a'^2 = a^2 + 2(2ak + 2k^2)$, so $a'^2 + E = a^2 + E$. In fact $a^2 + E = a + E$, since $a^2 - a = a(a-1)$ is a product of two consecutive integers, one of them even.
@@ -16,3 +16,14 @@ source:
   last: 441
 references:
 - grp.cosets.quotient-group
+title: A rule on cosets that is not a function, and two that are
+gist: Rules on the cosets of the even integers, each tested by changing the representative.
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Two integers name the same coset of the even integers exactly when they differ by an even integer.
+relations:
+- relation: illuminates
+  target: tech.check-well-definedness
+  reason: 'Each of the four rules is settled by the check that technique describes: two names of one coset,
+    and a comparison of the outputs.'

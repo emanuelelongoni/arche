@@ -3,17 +3,23 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof A of the theorem on well-definedness: change the representatives.**
+  *The idea*
 
-  *Idea.* Changing $a$ and $b$ to $an$ and $bn'$ changes $ab$ to $an\,bn'$, and normality lets $n$ move past $b$. Conversely, the two representatives $e$ and $h$ of the coset $H$ must give the same answer when multiplied by $b$, and that says $b^{-1} h b \in H$.
+  Changing $a$ and $b$ to $an$ and $bn'$ changes $ab$ to $an\,bn'$, and normality lets $n$ move past $b$. Conversely, the two representatives $e$ and $h$ of the coset $H$ must give the same answer when multiplied by $b$, and that says $b^{-1} h b \in H$.
 
-  *If $H$ is normal, the rule is well defined.* Let $aH = a'H$ and $bH = b'H$. By [[grp.cosets.coset-equality]], $a' = an$ and $b' = bn'$ for some $n, n' \in H$. By [[grp.cosets.move-past-normal]], $nb = b n''$ with $n'' = b^{-1} n b \in H$. So
+  *The argument*
 
-  $$a'b' = a\,n\,b\,n' = a\,b\,n''\,n' ,$$
+  *Step 1.* New representatives differ from the old by elements of $H$. Let $aH = a'H$ and $bH = b'H$. By [[grp.cosets.coset-equality]], $a' = an$ and $b' = bn'$ for some $n, n' \in H$.
 
-  and $n'' n' \in H$ because $H$ is a subgroup. Hence $a'b' \in abH$, and $a'b'H = abH$ by [[grp.cosets.coset-equality]].
+  *Step 2.* If $H$ is normal, then $a'b' = a\,b\,n''\,n'$ with $n'' \in H$. By [[grp.cosets.move-past-normal]], $nb = b n''$ with $n'' = b^{-1} n b \in H$. So
 
-  *If the rule is well defined, $H$ is normal.* Let $h \in H$ and $b \in G$. Then $eH = H = hH$, because $h \in H$; and $bH = bH$. Well-definedness applied to $a = e$, $a' = h$ and $b = b'$ gives $ebH = hbH$, that is $bH = hbH$. By [[grp.cosets.coset-equality]], $b^{-1} h b \in H$. As $h \in H$ and $b \in G$ were arbitrary, $b^{-1} H b \subseteq H$ for every $b \in G$; writing $g = b^{-1}$, which runs over all of $G$ as $b$ does, $g H g^{-1} \subseteq H$ for every $g$. That is condition 2 of [[grp.cosets.normal-subgroup]], so $H \trianglelefteq G$. Only the special case named in the statement was used. $\blacksquare$
+  $$a'b' = a\,n\,b\,n' = a\,b\,n''\,n' .$$
+
+  *Step 3.* So the rule is well defined when $H$ is normal. Here $n'' n' \in H$ because $H$ is a subgroup. Hence $a'b' \in abH$, and $a'b'H = abH$ by [[grp.cosets.coset-equality]].
+
+  *Step 4.* If the rule is well defined, then $bH = hbH$ for all $h \in H$ and $b \in G$. Let $h \in H$ and $b \in G$. Then $eH = H = hH$, because $h \in H$; and $bH = bH$. Well-definedness applied to $a = e$, $a' = h$ and $b = b'$ gives $ebH = hbH$, that is $bH = hbH$.
+
+  *Step 5.* So $H$ is normal when the rule is well defined. By [[grp.cosets.coset-equality]], $b^{-1} h b \in H$. As $h \in H$ and $b \in G$ were arbitrary, $b^{-1} H b \subseteq H$ for every $b \in G$; writing $g = b^{-1}$, which runs over all of $G$ as $b$ does, $g H g^{-1} \subseteq H$ for every $g$. That is condition 2 of [[grp.cosets.normal-subgroup]], so $H \trianglelefteq G$. Only the special case named in the statement was used. $\blacksquare$
 source:
   path: lessons/groups/cosets/11-quotient-group.md
   first: 242
@@ -43,3 +49,70 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Restricts conjugates of elements of H to H.
+- atom: grp.cosets.move-past-normal
+  capability: apply
+  reason: Carries the element n of H past b, at the price of a conjugate.
+title: Changing the representatives
+gist: New names for the two cosets change the product by an element of $H$ when $H$ is normal, and two
+  names of the coset $H$ itself show that nothing less will do.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Three steps for each normal subgroup, then two that use a single instance of the rule.
+steps:
+- id: s1
+  output: If $aH = a'H$ and $bH = b'H$, then $a' = an$ and $b' = bn'$ with $n, n' \in H$.
+- id: s2
+  output: If $H$ is normal, $a'b' = a\,b\,n''\,n'$ with $n'' = b^{-1} n b \in H$.
+  after:
+  - s1
+- id: s3
+  output: 'If $H$ is normal, $a''b''H = abH$: the rule is well defined.'
+  after:
+  - s2
+- id: s4
+  output: If the rule is well defined, $bH = hbH$ for all $h \in H$ and $b \in G$.
+- id: s5
+  output: If the rule is well defined, $H$ is normal.
+  after:
+  - s4
+hypotheses:
+- hypothesis: G is a group
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s5
+  note: s1, s3 and s5 through grp.cosets.coset-equality; s2 conjugates n by the inverse of b; s5 lets
+    g be the inverse of b.
+- hypothesis: H is a subgroup of G
+  used_in:
+  - s1
+  - s3
+  - s4
+  - s5
+  note: s1, s3 and s5 through grp.cosets.coset-equality; s3 also uses closure under products; s4 uses
+    hH = H for h ∈ H.
+- hypothesis: H is normal (the first direction)
+  used_in:
+  - s2
+  note: Used once, to carry n past b.
+- hypothesis: The rule is well defined (the second direction)
+  used_in:
+  - s4
+  note: Only the instance a = e, a′ = h ∈ H, b = b′ is used.
+- hypothesis: G or H is finite
+  used_in: []
+  note: Not assumed; nothing is counted.
+techniques:
+- atom: tech.check-well-definedness
+  citation: Two names are taken for each coset and the two products are compared.
+  span:
+  - s1
+  - s3
+- atom: tech.turn-coset-equality-into-membership
+  citation: The equality bH = hbH of cosets is read as a membership in H.
+  span:
+  - s5

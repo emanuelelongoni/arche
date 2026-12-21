@@ -1,0 +1,73 @@
+id: grp.actions.sum-of-stabilisers-on-an-orbit.proof-equal-stabiliser-orders
+kind: proof
+cluster: actions
+status: draft
+title: Summing equal stabiliser orders
+gist: Orbit–stabiliser gives the same quotient at every point of the orbit.
+requires:
+- atom: grp.actions.sum-of-stabilisers-on-an-orbit
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The group order is the orbit size times the stabiliser order.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Points on one orbit have the same orbit.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.actions.sum-of-stabilisers-on-an-orbit
+steps:
+- id: finite
+  output: The orbit $O$ is finite and nonempty.
+- id: term
+  output: For every $y\in O$ we have $|G_y|=|G|/|O|$.
+  after:
+  - finite
+- id: total
+  output: The sum of stabiliser orders over $O$ is $|G|$.
+  after:
+  - term
+hypotheses:
+- hypothesis: $G$ is finite.
+  used_in:
+  - finite
+  - term
+- hypothesis: $G$ acts on $X$ and $O=G\cdot x$.
+  used_in:
+  - finite
+  - term
+  - total
+techniques:
+- atom: tech.sum-over-orbits
+  citation: Compute one orbit contribution by orbit–stabiliser.
+  span:
+  - term
+  - total
+parts:
+- id: idea
+  title: The idea
+  reason: One orbit makes the terms comparable.
+- id: argument
+  title: The argument
+  reason: Finiteness and nonemptiness justify the division.
+body: |-
+  *The idea*
+
+  Let a finite group $G$ act on $X$ and let $O=G\cdot x$. Evaluate each summand using the orbit of its own point. Those orbits are all $O$, so a single calculation will give every term.
+
+  *The argument*
+
+  *Step 1.* The orbit $O$ is finite and nonempty. It is the image of the finite set $G$ under $g\mapsto g\cdot x$, and the identity sends $x$ to itself.
+
+  *Step 2.* For every $y\in O$ we have $|G_y|=|G|/|O|$. Write $y=h\cdot x$. The elements $gh$ range over $G$ with $g$, so $G\cdot y=O$. Apply [[grp.actions.orbit-stabiliser-finite-count]] at $y$ and divide by the positive integer $|O|$.
+
+  *Step 3.* The sum of stabiliser orders over $O$ is $|G|$. There are $|O|$ terms. Their sum is $|O|\,(|G|/|O|)=|G|$. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Actions/OrbitFibres.lean
+  declaration: Arche.Lessons.Actions.OrbitFibres.oneOrbit
+  scope: The orbit is finite and nonempty and the summands are the common quotient. The ambient type has no
+    finiteness assumption.
+references:
+- grp.actions.orbit-stabiliser-finite-count

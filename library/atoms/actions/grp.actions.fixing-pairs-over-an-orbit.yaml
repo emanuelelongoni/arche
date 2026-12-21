@@ -1,0 +1,51 @@
+id: grp.actions.fixing-pairs-over-an-orbit
+kind: statement
+cluster: actions
+status: draft
+title: Fixing pairs over a single orbit
+gist: Transporters from a chosen point identify the fixing pairs over its orbit with the acting group.
+requires:
+- atom: grp.actions.orbit-map
+  capability: read
+  reason: The base point and each group element determine the second coordinate.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: A fixing pair consists of a point and a member of its stabiliser.
+relations:
+- relation: specialises
+  target: grp.order.uniform-fibres
+  reason: The orbit label has the group as common fibre model once transporters are chosen.
+- relation: illuminates
+  target: grp.actions.sum-of-stabilisers-on-an-orbit
+  reason: The bijection counts the same pairs as the stabiliser sum.
+- relation: illuminates
+  target: grp.actions.orbit-counting
+  reason: Counting the pairs by group element gives the numerator of the orbit average.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: projection
+  title: The orbit label
+  reason: The projection determines which pairs are to be compared.
+- id: bijection
+  title: Coordinates on the fibre
+  reason: Choosing paths from one point allows each stabiliser to be compared with the group.
+- id: actions
+  title: Dependence on the choices
+  reason: Uniform sizes do not identify a preferred regular action.
+body: |-
+  *The orbit label*
+
+  Let $G$ act on $X$ on the left. Put $F=\{(g,y)\in G\times X:g\cdot y=y\}$ and send $(g,y)$ to the orbit $G\cdot y$ in $X/G$. Write $F_O$ for the fibre over an orbit $O$.
+
+  *Coordinates on the fibre*
+
+  Fix $x\in O$ and specify $t_y\in G$ with $t_y\cdot x=y$ for each $y\in O$. There is a bijection
+  $$F_O\longrightarrow G,\qquad (g,y)\longmapsto gt_y,$$
+  with inverse $a\mapsto(at_{a\cdot x}^{-1},a\cdot x)$. No finiteness is needed. If $G$ and $X$ are finite, then $|F|=|G||X/G|$.
+
+  *Dependence on the choices*
+
+  Projecting onto a group element counts its fixed points, and projecting onto a point counts its stabiliser. Either count may vary, though both are constant for a trivial action. Transporting left multiplication along the displayed bijection uses the chosen coordinates. The natural action $(g,y)\mapsto(aga^{-1},a\cdot y)$ preserves $F_O$ but need not be transitive. For a nontrivial group acting on one point it acts by conjugation, and the identity forms a separate orbit.
+references: []

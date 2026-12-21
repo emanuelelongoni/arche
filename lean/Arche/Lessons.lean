@@ -360,3 +360,7 @@ import Arche.Lessons.Actions.Antidiagonal
 import Arche.Lessons.Actions.CommutingTorsors
 import Arche.Lessons.Actions.OrbitCoordinates
 import Arche.Lessons.Actions.TransporterSides
+import Arche.Lessons.Actions.GraphStabiliser
+import Arche.Lessons.Actions.OrbitFibres
+import Arche.Lessons.Actions.TwoDoubleCosets
+import Arche.Lessons.Actions.TwoSidedCounting

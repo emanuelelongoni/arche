@@ -1,0 +1,29 @@
+id: dev.grp.homs.isomorphism-theorems.second-and-third.check-06
+development: dev.grp.homs.isomorphism-theorems.second-and-third
+about:
+  atom: grp.homs.third-isomorphism.proof-compose-projections
+  step: s3
+capability: reconstruct
+form: blanks
+question: |-
+  Let $N \le M \le G$ be a nested pair of normal subgroups, let $\pi_N : G \to G/N$ and $\rho : G/N \to (G/N)/(M/N)$ be the two projections, and let $\psi = \rho \circ \pi_N$. Complete the computation of the kernel of $\psi$ and the conclusion drawn from it.
+blanks:
+  text: |-
+    An element $a$ of $G$ lies in $\ker \psi$ exactly when the coset $aN$ is an element of {{1}}, that is, when $aN = mN$ for some $m \in M$. In that case $a \in mN$, and $mN \subseteq M$ because {{2}}. So $\ker \psi$ is {{3}}, and the first isomorphism theorem applied to $\psi$ gives an isomorphism from {{4}} onto $(G/N)/(M/N)$.
+  items:
+  - options: ['$G/N$', '$M/N$', 'the trivial subgroup of $G/N$']
+    answer: 1
+  - options: ['$M$ is normal in $G$', '$N$ is normal in $G$', '$N \subseteq M$ and $M$ is closed under products']
+    answer: 2
+  - options: ['$N$', '$G$', '$M$']
+    answer: 2
+  - options: ['$G/M$', '$G/N$', '$M/N$']
+    answer: 0
+explanation: |-
+  This is Step 3 of the proof, followed by the first sentence of Step 4. The kernel of $\rho$ is $M/N$, so $\psi(a) = \rho(aN)$ is the identity exactly when $aN \in M/N$. An element of $mN$ is $mn$ with $n \in N$; since $N \subseteq M$, both $m$ and $n$ lie in $M$, and $M$ is closed under products. This is where Step 3 uses the containment $N \subseteq M$. Conversely, if $a \in M$ then $aN$ is an element of $M/N$. So $\ker \psi = M$, and the first isomorphism theorem identifies $G/\ker\psi = G/M$ with the image of $\psi$, which is all of $(G/N)/(M/N)$.
+
+  Normality of $M$ or of $N$ does not give $mN \subseteq M$: in the cyclic group $C_6 = \langle a \rangle$ both $\langle a^2 \rangle$ and $\langle a^3 \rangle$ are normal, and with $M = \langle a^2 \rangle$, $N = \langle a^3 \rangle$ and $m = e$ the coset $mN = \lbrace e, a^3 \rbrace$ is not contained in $M = \lbrace e, a^2, a^4 \rbrace$.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established for any group G with normal subgroups N ≤ M and ψ the composite of the projections G → G/N → (G/N)/(M/N): ψ(a) = 1 if and only if aN ∈ M/N; if N ⊆ M then mN ⊆ M for every m in M; ker ψ = M; the first isomorphism theorem for ψ gives G/M ≅ (G/N)/(M/N). For the other options, an instance in which each fails: a nested pair with ker ψ ≠ N and ker ψ ≠ G, with aN in G/N but a outside ker ψ, and with aN ≠ N for some a in ker ψ; and in the cyclic group of order 6 two normal subgroups M, N and m in M with mN not contained in M."

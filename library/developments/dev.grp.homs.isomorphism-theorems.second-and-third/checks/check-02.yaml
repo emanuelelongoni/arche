@@ -1,0 +1,28 @@
+id: dev.grp.homs.isomorphism-theorems.second-and-third.check-02
+development: dev.grp.homs.isomorphism-theorems.second-and-third
+about:
+  atom: grp.homs.eg-gcd-and-lcm
+capability: apply
+form: blanks
+question: |-
+  In $\mathbb{Z}$, written additively, let $H = 4\mathbb{Z}$ and $N = 6\mathbb{Z}$. Complete the sentences.
+blanks:
+  text: |-
+    The sum $H + N$ is {{1}} and the intersection $H \cap N$ is {{2}}. Each of the groups $(H + N)/N$ and $H/(H \cap N)$ has {{3}} elements. The isomorphism of the second isomorphism theorem, from $H/(H \cap N)$ onto $(H + N)/N$, sends the coset $8 + (H \cap N)$ to {{4}}.
+  items:
+  - options: ['$2\mathbb{Z}$', '$\mathbb{Z}$', '$10\mathbb{Z}$', '$24\mathbb{Z}$']
+    answer: 0
+  - options: ['$24\mathbb{Z}$', '$2\mathbb{Z}$', '$12\mathbb{Z}$', '$6\mathbb{Z}$']
+    answer: 2
+  - options: ['$2$', '$3$', '$6$', '$12$']
+    answer: 1
+  - options: ['$4 + 6\mathbb{Z}$', '$6\mathbb{Z}$', '$8 + 12\mathbb{Z}$', '$2 + 6\mathbb{Z}$']
+    answer: 3
+explanation: |-
+  As in the example, $4\mathbb{Z} + 6\mathbb{Z} = d\mathbb{Z}$ with $d = \gcd(4, 6) = 2$, and $4\mathbb{Z} \cap 6\mathbb{Z} = m\mathbb{Z}$ with $m = \operatorname{lcm}(4, 6) = 12$. The cosets of $6\mathbb{Z}$ in $2\mathbb{Z}$ are those of $0, 2, 4$, and the cosets of $12\mathbb{Z}$ in $4\mathbb{Z}$ are those of $0, 4, 8$: three each, and $6/2 = 3 = 12/4$.
+
+  The isomorphism is $h + (H \cap N) \mapsto h + N$. It sends $8 + 12\mathbb{Z}$ to $8 + 6\mathbb{Z}$, which is the coset $2 + 6\mathbb{Z}$ because $8 - 2 = 6$ lies in $6\mathbb{Z}$. It is not $4 + 6\mathbb{Z}$, since $8 - 4 = 4$ is not a multiple of $6$; it is not $6\mathbb{Z}$, since $8$ is not a multiple of $6$; and $8 + 12\mathbb{Z}$ is a coset of $12\mathbb{Z}$, not an element of $(H + N)/N$.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established in the additive group ℤ: 4ℤ + 6ℤ = 2ℤ, which is none of ℤ, 10ℤ, 24ℤ; 4ℤ ∩ 6ℤ = 12ℤ, which is none of 24ℤ, 2ℤ, 6ℤ; 2ℤ/6ℤ and 4ℤ/12ℤ each have exactly 3 elements; the map h + 12ℤ ↦ h + 6ℤ on 4ℤ/12ℤ sends the class of 8 to the class of 2 in 2ℤ/6ℤ, which is not the class of 4 and not the class of 0."

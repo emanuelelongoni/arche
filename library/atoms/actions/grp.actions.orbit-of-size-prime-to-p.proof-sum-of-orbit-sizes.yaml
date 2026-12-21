@@ -16,15 +16,15 @@ body: |-
 
   *Step 1.* The size of $X$ is the sum of the sizes of the orbits. By [[grp.actions.orbits-partition]] every point of $X$ lies in exactly one orbit. Since $X$ is finite there are finitely many orbits, each finite, and counting the points of $X$ orbit by orbit gives $|X| = |O_1| + \dots + |O_r|$, where $O_1, \dots, O_r$ are the distinct orbits. If $X$ is empty, then $r = 0$ and the sum is $0$.
 
-  *Step 2.* Some orbit has size not divisible by $p^{k+1}$. Suppose instead that $p^{k+1}$ divides $|O_i|$ for every $i$. Then it divides the sum in Step 1, which is $|X|$; this includes the case $r = 0$, where the sum is $0$. That contradicts the hypothesis $p^{k+1} \nmid |X|$. So $p^{k+1} \nmid |O_i|$ for some $i$, and any point $x \in O_i$ has $G \cdot x = O_i$. This is assertion (a).
+  *Step 2.* Some orbit has size not divisible by $p^{k+1}$. Suppose instead that $p^{k+1}$ divides $|O_i|$ for every $i$. Then it divides the sum in Step 1, which is $|X|$; this includes the case $r = 0$, where the sum is $0$. That contradicts the hypothesis $p^{k+1} \nmid |X|$. So $p^{k+1} \nmid |O_i|$ for some $i$, and any point $x \in O_i$ has $G \cdot x = O_i$. This is assertion (c).
 
   *Step 3.* If $p^{k+1} \nmid |G \cdot x|$, then $p^{n-k}$ divides $|G_x|$. Let $p^j$ be the largest power of $p$ dividing $|G \cdot x|$ and $p^s$ the largest power of $p$ dividing $|G_x|$. Then $j \le k$, because $p^{k+1}$ does not divide $|G \cdot x|$. By [[grp.actions.orbit-stabiliser-finite-count]],
 
   $$p^n m = |G| = |G \cdot x| \, |G_x| .$$
 
-  Because $p$ is prime, the exponent of $p$ in a product of positive integers is the sum of its exponents in the factors. So $n = j + s$, and $s = n - j \ge n - k$. Hence $p^{n-k}$ divides $p^s$, which divides $|G_x|$. This is assertion (b).
+  Because $p$ is prime, the exponent of $p$ in a product of positive integers is the sum of its exponents in the factors. So $n = j + s$, and $s = n - j \ge n - k$. Hence $p^{n-k}$ divides $p^s$, which divides $|G_x|$. This is assertion (d).
 
-  *Step 4.* The form for $p \nmid |X|$ is the case $k = 0$. Take $k = 0$, which is allowed because $n \ge 0$. The hypothesis becomes $p \nmid |X|$; Step 2 gives a point whose orbit has size not divisible by $p$, and Step 3 gives that $p^n$ divides $|G_x|$ for every such point. $\blacksquare$
+  *Step 4.* The form for $p \nmid |X|$ is the case $k = 0$. Take $k = 0$, which is allowed because $n \ge 0$. The hypothesis becomes $p \nmid |X|$; Step 2 gives a point whose orbit has size not divisible by $p$, which is assertion (a), and Step 3 gives that $p^n$ divides $|G_x|$ for every such point, which is assertion (b). $\blacksquare$
 
   *Remarks*
 

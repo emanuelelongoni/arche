@@ -11,6 +11,8 @@ Labels are those of the vision: Ruled, Held, Proposed, Open.
 | Note | Carried to |
 |---|---|
 | With the level-0 atoms of the first inquiry written, the developments they make ready are to be ticketed and written, by Fable, using what iteration 2 of the trial taught. | Tracker issue 535 with the common brief; tickets 536 to 542. Seven of the eleven mapped developments are ready; the three that touch linear algebra are not. The agent's choices: the spine (four) first and the tangents (three) after, to keep to four writers at once; developments do not edit atoms but file atom requests; check certificates may again be written by Sonnet subagents under the writer's verification. |
+| The three tangents (tickets 540 to 542) may be written in cloud sessions under a second account. | Tracker 535, section "Cloud sessions" |
+| Codex is available again. Major Lean done on the local machine goes to it; the very simple certificates of checks stay with Sonnet subagents. A cloud session cannot reach Codex. | Tracker 535, item 5 of the common brief. This settles, for now, the question left open on 20 December: checks have a standing exception to the rule that the verifier writes certificates. `AGENTS.md` is not yet changed to say so. |
 | All work is to be committed and on GitHub; unfinished work is hosted by an umbrella PR. | Draft PR 534. The agent also made an integration branch, `claude/inquiry-uniform-fibres`, holding this branch, iteration 2, the map and the four atom branches together, as the base the developments are written on. No session branch was changed by it. |
 
 ## 20 December 2026, second set

@@ -2,12 +2,72 @@ id: grp.products.semidirect-unique-factorisation.proof-project-onto-h
 kind: proof
 cluster: products
 status: draft
+title: Proof by building the projection first
+gist: Unique factorisation makes $nh \mapsto h$ a map, moving $h$ past $m$ makes it a homomorphism, and the first isomorphism theorem turns its kernel $N$ into $G/N \cong H$.
 body: |-
-  **Proof of [[grp.products.semidirect-projection-and-quotient]]: build the projection first.**
+  *The idea*
 
-  *Idea.* Define $\pi(nh) = h$ using unique factorisation; the twisted rule shows it is a homomorphism, and the first isomorphism theorem turns it into $G/N \cong H$.
+  Define $\pi(nh) = h$ using unique factorisation; the twisted rule shows it is a homomorphism, and the first isomorphism theorem turns it into $G/N \cong H$.
 
-  The trivial intersection gives unique factorisation in $NH=G$, so $\pi(nh) = h$ is a well-defined map $G \to H$. It is a homomorphism: $(nh)(mk) = (n\, h m h^{-1})(hk)$ with $n\, hmh^{-1} \in N$ and $hk \in H$, so $\pi\bigl((nh)(mk)\bigr) = hk = \pi(nh)\pi(mk)$. It is surjective, since $\pi(h) = h$. Its kernel consists of the $nh$ with $h = e$, which is $N$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $nhN \mapsto h$ is an isomorphism $G/N \to H$. Its inverse sends $h$ to $hN$, so $h \mapsto hN$ is an isomorphism $H \to G/N$. $\blacksquare$
+  *The argument*
+
+  Let $G = N \rtimes H$ internally, so that $N \trianglelefteq G$, $H \le G$, $NH = G$ and $N \cap H = \lbrace e \rbrace$.
+
+  *Step 1.* The rule $\pi(nh) = h$ is a well-defined map $G \to H$. The trivial intersection gives unique factorisation in $NH = G$ ([[grp.products.unique-representation-iff-trivial-intersection]]), so each $g \in G$ is $nh$ for one pair only and $\pi(g)$ does not depend on a choice.
+
+  *Step 2.* The map $\pi$ is a homomorphism. For $n, m \in N$ and $h, k \in H$, $(nh)(mk) = (n\, h m h^{-1})(hk)$ with $n\, hmh^{-1} \in N$, because $N$ is normal ([[grp.cosets.normal-subgroup]]), and $hk \in H$, so $\pi\bigl((nh)(mk)\bigr) = hk = \pi(nh)\pi(mk)$.
+
+  *Step 3.* The map $\pi$ is surjective, it is the identity on $H$, and its kernel is $N$. It is surjective, since $\pi(h) = h$. Its kernel consists of the $nh$ with $h = e$, which is $N$.
+
+  *Step 4.* The map $h \mapsto hN$ is an isomorphism $H \to G/N$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $nhN \mapsto h$ is an isomorphism $G/N \to H$. Its inverse sends $h$ to $hN$, so $h \mapsto hN$ is an isomorphism $H \to G/N$. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The projection is built before anything is said about cosets, and the quotient appears only in the last step.
+steps:
+- id: s1
+  title: The projection is a map
+  output: The rule $\pi(nh) = h$ is a well-defined map $G \to H$.
+- id: s2
+  title: It respects products
+  output: The map $\pi$ is a homomorphism.
+  after:
+  - s1
+- id: s3
+  title: Image and kernel
+  output: The map $\pi$ is surjective, restricts to the identity on $H$, and has kernel $N$.
+  after:
+  - s1
+- id: s4
+  title: The quotient
+  output: The map $h \mapsto hN$ is an isomorphism $H \to G/N$.
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $N$ is normal in $G$
+  used_in:
+  - s2
+  note: The step s2 uses it to keep $h m h^{-1}$ in $N$. The step s4 forms $G/N$, which it may do because s3 shows $N$ to be a kernel.
+- hypothesis: $H$ is a subgroup of $G$
+  used_in:
+  - s1
+  - s2
+  note: The step s1 uses it through the proposition on unique representation, which is about two subgroups, and s2 to have $hk \in H$.
+- hypothesis: $NH = G$
+  used_in:
+  - s1
+  note: It makes $\pi$ defined on all of $G$.
+- hypothesis: $N \cap H = \lbrace e \rbrace$
+  used_in:
+  - s1
+  note: It makes the factor $h$ of $g = nh$ unique.
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: Steps 1 to 4 build a surjective homomorphism from $G$ to $H$, find its kernel to be $N$, and read off $G/N \cong H$ without defining a map on cosets.
+  span: whole
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 335

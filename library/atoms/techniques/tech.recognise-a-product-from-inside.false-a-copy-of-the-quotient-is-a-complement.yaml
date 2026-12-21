@@ -2,14 +2,35 @@ id: tech.recognise-a-product-from-inside.false-a-copy-of-the-quotient-is-a-compl
 kind: refuted-claim
 cluster: techniques
 status: draft
+title: A copy of the quotient that misses the normal subgroup need not be a complement
+gist: For finite groups an isomorphism with the quotient replaces the condition $NH = G$ by a count, and for infinite groups there is no count to make.
 body: |-
-  **False: "if $N \trianglelefteq G$ and $H \le G$ meets $N$ only in $e$ and is isomorphic to $G/N$, then $NH = G$."**
+  *The false claim*
 
-  *The claim.* To find a complement it is enough to find a subgroup that meets $N$ only in $e$ and is isomorphic to the quotient.
+  If $N \trianglelefteq G$ and $H \le G$ meets $N$ only in $e$ and is isomorphic to $G/N$, then $NH = G$. Said as advice: to find a complement it is enough to find a subgroup that meets $N$ only in $e$ and is isomorphic to the quotient.
 
-  *Why it is tempting.* For finite groups it is true: $H \cong G/N$ gives $|H| = |G|/|N|$, and then $|NH| = |N| \cdot |H| = |G|$. The shortcut "a count replaces condition 2" is used so often that it stops looking like a count.
+  *Why it is tempting*
+
+  For finite groups it is true: $H \cong G/N$ gives $|H| = |G|/|N|$, and then $|NH| = |N| \cdot |H| = |G|$. The shortcut "a count replaces the condition $NH = G$" is used so often that it stops looking like a count.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: The finite case is a theorem, and its proof is a count that is easy to forget having made.
 source:
   path: lessons/techniques/recognise-a-product-from-inside.md
   first: 268
   last: 278
 references: []
+requires:
+- atom: grp.products.complement
+  capability: state
+  reason: The claim offers a way to verify the two conditions of that definition, replacing the condition $NH = G$ by an isomorphism of $H$ with the quotient.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The subgroup $H$ is compared with the group $G/N$.
+relations:
+- relation: contrasts-with
+  target: grp.products.semidirect-finite-criterion
+  reason: For a finite group that theorem makes the claim true, since a trivial intersection and the count |N||H| = |G| give NH = G; the claim fails only where orders cannot be compared.

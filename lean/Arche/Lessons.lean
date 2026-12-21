@@ -285,7 +285,6 @@ import Arche.Lessons.Indets
 import Arche.Lessons.Fixing
 import Arche.Lessons.FixingByRelation
 import Arche.Lessons.TowerReturn
-import Arche.Lessons.Rings.BasicIdeals
 import Arche.Lessons.Rings.Centralisers
 import Arche.Lessons.Rings.CoprimeLists
 import Arche.Lessons.Rings.Eisenstein
@@ -371,3 +370,6 @@ import Arche.Lessons.Actions.OrbitFibres
 import Arche.Lessons.Actions.TwoDoubleCosets
 import Arche.Lessons.Actions.TwoSidedCounting
 import Arche.Lessons.Cosets.CardinalIndices
+import Arche.Lessons.Rings.Axioms
+import Arche.Lessons.Rings.FormalSeries
+import Arche.Lessons.Rings.BasicIdeals

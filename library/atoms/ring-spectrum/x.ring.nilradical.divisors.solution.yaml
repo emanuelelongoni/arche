@@ -7,7 +7,7 @@ gist: In a nonzero commutative ring the zero divisors together with zero are a u
 body: |-
   *Answer*
 
-  The set $D$ need not be such a union, by [[ring.nilradical.false-union.witness]]. But $E=D\cup\{0\}$ is the union of all prime ideals contained in $E$. In a domain the family consists just of $(0)$. The key is that each $z\in E$ kills a nonzero element, which all multiples of $z$ also kill. This lets us enlarge $(z)$ while avoiding every element that kills nothing nonzero.
+  The set $D$ need not be such a union, by [[ring.nilradical.false-union.witness]]. By [[ring.nilradical.divisors]], $E=D\cup\{0\}$ is the union of all prime ideals contained in $E$. In a domain the family consists just of $(0)$. The key is that each $z\in E$ kills a nonzero element, which all multiples of $z$ also kill. This lets us enlarge $(z)$ while avoiding every element that kills nothing nonzero.
 
   *The argument*
 
@@ -41,6 +41,9 @@ requires:
 - atom: ring.forced.domain
   capability: read
   reason: Compute the set of allowed elements in a domain.
+- atom: ring.nilradical.divisors
+  capability: apply
+  reason: Use the corrected prime union to identify the eligible family.
 parts:
 - id: answer
   title: Answer

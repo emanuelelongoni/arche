@@ -1,0 +1,26 @@
+id: ring.nilradical.divisors
+kind: statement
+cluster: ring-spectrum
+status: draft
+title: A union of primes for the zero divisors
+gist: In a nonzero commutative ring the zero divisors together with zero are a union of prime ideals.
+body: |-
+  In a nonzero commutative ring $R$ with identity let $D$ be the set of nonzero zero divisors and put $E=D\cup\{0\}$. Then
+  $$E=\bigcup_{P\text{ prime},\ P\subseteq E}P.$$
+  For a domain this family has the single member $(0)$.
+source:
+  path: library/evidence/radicals.md
+  original: true
+  first: 33
+  last: 33
+references: []
+requires:
+- atom: ring.divisors.roman
+  capability: read
+  reason: Separate zero from the nonzero elements with a nonzero annihilator.
+- atom: ring.spec.prime
+  capability: read
+  reason: Read the restriction on the ideals in the union.
+- atom: ring.forced.domain
+  capability: read
+  reason: Interpret the case of no nonzero zero divisors.

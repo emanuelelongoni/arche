@@ -7,11 +7,11 @@ gist: Every linear combination of two nilpotents in a commutative ring is nilpot
 body: |-
   *Answer*
 
-  The nilpotents form an ideal. Multiplication by a scalar preserves a vanishing power because the scalar can be moved past every copy of the element. Addition is harder, since mixed terms appear. A sufficiently large total degree forces each mixed term to contain a vanishing power of at least one summand.
+  Yes, the nilpotents form an ideal as in [[ring.nilradical.ideal]]. Multiplication by a scalar preserves a vanishing power because the scalar can be moved past every copy of the element. Addition is harder, since mixed terms appear. A sufficiently large total degree forces each mixed term to contain a vanishing power of at least one summand.
 
   *The argument*
 
-  *Step 1.* Two nilpotents $x,y$ have a common positive vanishing exponent $n$. In the commutative ring $R$ choose positive $p,q$ with $x^p=y^q=0$. Every higher power is a multiple of the corresponding vanishing power, so $n=p+q+1$ gives $x^n=y^n=0$.
+  *Step 1.* Two nilpotents $x,y$ have a common positive vanishing exponent $n$. In the commutative ring $R$ choose positive $p,q$ with $x^p=y^q=0$. Every higher power is a multiple of the corresponding vanishing power. Taking the larger exponent $n=\max(p,q)$ therefore gives $x^n=y^n=0$.
 
   *Step 2.* Every linear combination $ax+by$ has vanishing $2n$th power. Since the factors commute, the binomial formula gives, for $a,b\in R$,
   $$(ax+by)^{2n}=\sum_{i=0}^{2n}\binom{2n}{i}a^i b^{2n-i} x^i y^{2n-i}.$$
@@ -31,6 +31,9 @@ requires:
 - atom: ring.split.ideals
   capability: read
   reason: Derive the ideal conditions from closure under linear combinations.
+- atom: ring.nilradical.ideal
+  capability: apply
+  reason: Apply the direct ideal criterion and exhibit its common exponent.
 parts:
 - id: answer
   title: Answer
@@ -64,6 +67,7 @@ hypotheses:
   - s3
 - hypothesis: The ring has an identity.
   used_in:
+  - s2
   - s3
 techniques:
 - atom: tech.expand-a-power-of-a-sum-of-commuting-nilpotents

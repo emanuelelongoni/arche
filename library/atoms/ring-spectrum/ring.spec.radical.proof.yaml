@@ -11,11 +11,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every nilpotent lies in every prime. If $a^n=0$ for some $n\ge1$, every prime $P$ contains $a^n$. The power test [[ring.spec.powers]] gives $a\in P$, so $a\in\mathcal N(R)$.
+  *Step 1.* Every nilpotent lies in every prime. If $a^n=0$ for some $n\ge1$, every prime $P$ contains $a^n$. The power test [[ring.spec.powers]] gives $a\in P$, so $a\in\operatorname{Nil}(R)$.
 
   *Step 2.* For a non-nilpotent $a$, the powers form a multiplicative set missing $0$. Take $X=\{a^n:n\ge0\}$. Exponents add under multiplication and $a^0=1$, so $X$ is multiplicative. The positive powers are nonzero by assumption. Also $1\ne0$, since otherwise $a=a\cdot0=0$ would be nilpotent. Thus $X\cap(0)=\varnothing$.
 
-  *Step 3.* Some prime misses $a$. Apply [[ring.spec.separation]] with $I=(0)$ and this $X$ to get a prime $P$ with $P\cap X=\varnothing$. Since $a=a^1\in X$, we have $a\notin P$ and so $a\notin\mathcal N(R)$. This proves the reverse inclusion by contraposition. $\blacksquare$
+  *Step 3.* Some prime misses $a$. Apply [[ring.spec.separation]] with $I=(0)$ and this $X$ to get a prime $P$ with $P\cap X=\varnothing$. Since $a=a^1\in X$, we have $a\notin P$ and so $a\notin\operatorname{Nil}(R)$. This proves the reverse inclusion by contraposition. $\blacksquare$
 source:
   path: library/evidence/radicals.md
   original: true

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every element of $\mathcal N(R)$ passes every maximal ideal test. Let $x\in\mathcal N(R)$. For any maximal ideal $M$, the quoted maximal ideal theorem says $M$ is prime. Hence $x\in M$ by the defining condition on $x$. This gives $x\in\mathcal J(R)$ and proves the inclusion. $\blacksquare$
+  *Step 1.* Every element of $\operatorname{Nil}(R)$ passes every maximal ideal test. Let $x\in\operatorname{Nil}(R)$. Let $M$ be any maximal ideal. Since $M$ is proper, it misses $\{1\}$. A larger ideal would be the whole ring and would contain $1$. Thus $M$ itself is maximal among the ideals containing $M$ and avoiding $\{1\}$. By [[ring.spec.separation]] with $I=M$ and $X=\{1\}$, it is prime. Hence $x\in M$ by the defining condition on $x$. This gives $x\in J(R)$ and proves the inclusion. $\blacksquare$
 source:
   path: library/evidence/radicals.md
   original: true
@@ -25,9 +25,9 @@ requires:
 - atom: ring.jacobson
   capability: read
   reason: Conclude membership from all maximal tests.
-- atom: ring.spec.prime
-  capability: read
-  reason: Use primality of a maximal ideal as a quoted result.
+- atom: ring.spec.separation
+  capability: apply
+  reason: Deduce primality by forbidding the identity above the maximal ideal itself.
 parts:
 - id: idea
   title: The idea
@@ -36,12 +36,13 @@ parts:
 steps:
 - id: s1
   title: Restrict the test
-  output: Every element of $\mathcal N(R)$ passes every maximal ideal test.
+  output: Every element of $\operatorname{Nil}(R)$ passes every maximal ideal test.
   after: []
 lean:
   path: lean/Arche/Lessons/Rings/Radicals.lean
   declaration: Arche.Radicals.inclusion
-  scope: Ideal.mem_sInf for both intersections and Ideal.IsMaximal.isPrime for the quoted implication.
+  scope: Applies prime to the maximal ideal and the trivial submonoid. Ideal.mem_sInf evaluates membership in each
+    intersection.
 proves: ring.nilradical.jacobson
 hypotheses:
 - hypothesis: The ring is commutative with identity.

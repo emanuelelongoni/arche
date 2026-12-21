@@ -3,7 +3,8 @@ kind: proof
 cluster: ring-spectrum
 status: draft
 title: Why avoiding products forces a prime
-gist: A maximal separator is prime because a product of two forced intersections would break disjointness.
+gist: A maximal separator is prime because otherwise two larger ideals would meet the forbidden set in
+  elements whose product belongs to the separator.
 body: |-
   *The idea*
 
@@ -11,9 +12,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* A maximal separator exists. Order the ideals containing $I$ and avoiding $X$ by inclusion. The family contains $I$. In a nonempty chain any two elements of the union occur together in the larger of two members, so their difference belongs to the union. Multiplying an element by any scalar keeps it in its own member. The union therefore gives an ideal containing $I$ and still missing $X$. The empty chain has upper bound $I$. Zorn’s lemma gives a maximal member. Take any such $M$. Since $1\in X$, it is proper.
+  *Step 1.* A maximal separator exists. Order the ideals containing $I$ and avoiding $X$ by inclusion. The family contains $I$. A union of ideals could fail to be an ideal if two elements came from incomparable members. In a nonempty chain, however, the larger of the two members contains both elements and hence their difference. Scalar multiples stay in the same member as the original element, so the union is an ideal. It contains $I$ and still misses $X$ because each element lies in a member of the chain. The empty chain has upper bound $I$. Zorn’s lemma gives a maximal member. Take any such $M$. Since $1\in X$, it is proper.
 
-  *Step 2.* Each outsider gives a hit on $X$. Suppose $ab\in M$ with $a,b\notin M$. The ideals $M+(a)$ and $M+(b)$ strictly enlarge $M$, so both meet $X$. A multiple of $a$ plus a member of $M$ describes every element of the first ideal, and likewise for $b$. We obtain
+  *Step 2.* Adjoining an element outside $M$ makes the enlarged ideal meet $X$. Suppose $ab\in M$ with $a,b\notin M$. The ideals $M+(a)$ and $M+(b)$ strictly enlarge $M$, so both meet $X$. A multiple of $a$ plus a member of $M$ describes every element of the first ideal, and likewise for $b$. We obtain
   $$x_1=m_1+r_1a,\qquad x_2=m_2+r_2b,\qquad x_1,x_2\in X,$$
   with $m_1,m_2\in M$ and $r_1,r_2\in R$.
 
@@ -47,20 +48,20 @@ steps:
   output: A maximal separator exists.
   after: []
 - id: s2
-  title: Force two hits
-  output: Each outsider gives a hit on $X$.
+  title: Enlarge by each element
+  output: Adjoining an element outside $M$ makes the enlarged ideal meet $X$.
   after:
   - s1
 - id: s3
-  title: Multiply the hits
+  title: Multiply the two elements of the set
   output: The product would belong to both $M$ and $X$.
   after:
   - s2
 lean:
   path: lean/Arche/Lessons/Rings/Radicals.lean
   declaration: Arche.Radicals.separate
-  scope: Zorn on ideals avoiding the submonoid, then prime proves the two enlargements and product contradiction
-    for every maximal member. Disjointness implies properness.
+  scope: prime proves primality for every maximal separator by multiplying elements of the two larger
+    ideals. separate supplies existence using Zorn and chain suprema.
 proves: ring.spec.separation
 hypotheses:
 - hypothesis: $I$ is an ideal disjoint from $X$, hence proper because $1\in X$.

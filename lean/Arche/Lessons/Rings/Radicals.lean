@@ -41,11 +41,23 @@ theorem separate (I : Ideal R) (S : Submonoid R) (hd : Disjoint (I : Set R) S) :
 
 def nil (R : Type*) [CommRing R] := sInf {P : Ideal R | P.IsPrime}
 
+theorem avoidsOne (M : Ideal R) (h : M ≠ ⊤) :
+    Disjoint (M : Set R) ((⊥ : Submonoid R) : Set R) := by
+  apply Set.disjoint_left.mpr
+  intro x hx hu
+  rw [Submonoid.mem_bot.mp hu] at hx
+  exact h ((Ideal.eq_top_iff_one M).mpr hx)
+
 theorem inclusion : nil R ≤ sInf {M : Ideal R | M.IsMaximal} := by
   intro x hx
   apply Ideal.mem_sInf.mpr
   intro M hm
-  exact Ideal.mem_sInf.mp hx (show M.IsPrime from Ideal.IsMaximal.isPrime hm)
+  have maximal : M.IsMaximal := hm
+  have hp := prime M M ⊥ le_rfl (avoidsOne M maximal.ne_top) (by
+    intro J _ hlt hd
+    have top := maximal.out.2 J hlt
+    exact Set.disjoint_left.mp hd (show (1:R) ∈ J by simp [top]) (Submonoid.one_mem _))
+  exact Ideal.mem_sInf.mp hx hp
 
 theorem radical (a : R) : a ∈ nil R ↔ IsNilpotent a := by
   constructor
@@ -71,10 +83,10 @@ theorem reduced (z : R ⧸ nil R) (hz : IsNilpotent z) : z = 0 := by
 
 theorem unitSum (u r : R) (hu : IsUnit u) (hr : IsNilpotent r) : IsUnit (u+r) := by
   by_contra h
-  obtain ⟨M,hm,hM⟩ := Ideal.ne_top_iff_exists_maximal.mp
-    (mt Ideal.span_singleton_eq_top.mp h)
+  obtain ⟨M,hm,hM,_,_⟩ := separate (Ideal.span {u+r}) ⊥
+    (avoidsOne _ (mt Ideal.span_singleton_eq_top.mp h))
   have hsum := hM (Ideal.subset_span (Set.mem_singleton (u+r)))
-  have hrM : r ∈ M := Ideal.mem_sInf.mp ((radical r).mpr hr) hm.isPrime
+  have hrM : r ∈ M := Ideal.mem_sInf.mp ((radical r).mpr hr) hm
   have hum : u ∈ M := by simpa using M.sub_mem hsum hrM
   have hle : Ideal.span {u} ≤ M := Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hum)
   rw [Ideal.span_singleton_eq_top.mpr hu] at hle
@@ -85,7 +97,14 @@ theorem commuteSum {A : Type*} [Ring A] (u : Aˣ) (r : A) (hr : IsNilpotent r)
   have hi := hc.units_inv_right
   obtain ⟨n,hn⟩ := hr
   have hn' : IsNilpotent (r * (↑u⁻¹ : A)) := ⟨n,by rw [hi.mul_pow,hn,zero_mul]⟩
-  simpa [add_mul] using hn'.isUnit_one_add.mul u.isUnit
+  let a := -(r * (↑u⁻¹ : A))
+  obtain ⟨m,hm⟩ := hn'.neg
+  have hzero : a^m = 0 := hm
+  have left := mul_neg_geom_sum a m
+  have right := geom_sum_mul_neg a m
+  rw [hzero,sub_zero] at left right
+  have hu : IsUnit (1-a) := ⟨⟨1-a,_,left,right⟩,rfl⟩
+  simpa [a,add_mul] using hu.mul u.isUnit
 
 open Matrix in
 theorem matrixFailure :
@@ -105,7 +124,7 @@ theorem combinations {x y : R} (hx : IsNilpotent x) (hy : IsNilpotent y)
     (a b : R) : IsNilpotent (a*x + b*y) := by
   obtain ⟨p,hp⟩ := hx
   obtain ⟨q,hq⟩ := hy
-  let n := p+q+1
+  let n := max p q
   refine ⟨2*n, ?_⟩
   rw [add_pow]
   apply Finset.sum_eq_zero

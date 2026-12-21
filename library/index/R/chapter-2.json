@@ -1603,7 +1603,8 @@
         "compare": "same",
         "atoms": [
           "ring.spec.radical.proof"
-        ]
+        ],
+        "note": "Writes Nil(R) for the intersection of primes and uses X throughout for the powers."
       }
     },
     {
@@ -1970,7 +1971,9 @@
         "x.ring.nilradical.sum",
         "x.ring.nilradical.sum.solution",
         "ring.nilradical.false-sum",
-        "ring.nilradical.false-sum.witness"
+        "ring.nilradical.false-sum.witness",
+        "ring.nilradical.sum",
+        "ring.nilradical.sum.proof"
       ],
       "print": {
         "fault": "false",
@@ -1989,9 +1992,10 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.nilradical.sum.solution"
+          "x.ring.nilradical.sum.solution",
+          "ring.nilradical.sum.proof"
         ],
-        "note": "Prime avoidance in the commutative case, supplying a maximal ideal for a nonunit. Adds a commuting-pair proof and the matrix obstruction."
+        "note": "Prime avoidance in the commutative case. A prime above a hypothetical nonunit comes from separating its principal ideal from the identity. Adds the commuting-pair proof and matrix obstruction."
       }
     },
     {
@@ -2053,7 +2057,9 @@
       "atoms": [
         "x.ring.nilradical.ideal",
         "x.ring.nilradical.ideal.solution",
-        "tech.expand-a-power-of-a-sum-of-commuting-nilpotents"
+        "tech.expand-a-power-of-a-sum-of-commuting-nilpotents",
+        "ring.nilradical.ideal",
+        "ring.nilradical.ideal.proof"
       ],
       "print": {
         "fault": "misprint",
@@ -2072,7 +2078,8 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.nilradical.ideal.solution"
+          "x.ring.nilradical.ideal.solution",
+          "ring.nilradical.ideal.proof"
         ],
         "note": "Uses the corrected binomial coefficient with top 2n and supplies the ideal closure details."
       }
@@ -2672,7 +2679,9 @@
         "x.ring.nilradical.divisors",
         "x.ring.nilradical.divisors.solution",
         "ring.nilradical.false-union",
-        "ring.nilradical.false-union.witness"
+        "ring.nilradical.false-union.witness",
+        "ring.nilradical.divisors",
+        "ring.nilradical.divisors.proof"
       ],
       "print": {
         "fault": "false",
@@ -2691,7 +2700,8 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.nilradical.divisors.solution"
+          "x.ring.nilradical.divisors.solution",
+          "ring.nilradical.divisors.proof"
         ],
         "note": "Uses z throughout in place of the change to a and includes zero. X excludes zero and consists of the regular elements. The union ranges over all primes contained in the corrected set."
       }

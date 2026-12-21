@@ -1,0 +1,60 @@
+id: grp.cosets.product-through-transversals.proof-factor-in-h
+kind: proof
+cluster: cosets
+status: draft
+body: |-
+  **Proof of [[grp.cosets.product-through-transversals]], by factoring the letter from $H$ through $T$.**
+
+  *Idea.* Write the letter from $H$ as a representative times an element of $H \cap K$, and move that element into the letter from $K$. Two such expressions of one element differ by an element of $H \cap K$, which cannot change the representative.
+
+  *Step 1. Every element of $HK$ is some $tk$.* Let $hk \in HK$. Since $T$ is a left transversal of $H \cap K$ in $H$, there are $t \in T$ and $x \in H \cap K$ with $h = tx$ ([[grp.cosets.transversal]]). Then $hk = t(xk)$, and $xk \in K$.
+
+  *Step 2. In only one way.* Suppose $tk = t'k'$ with $t, t' \in T$ and $k, k' \in K$. By [[grp.cosets.product-fibres]] there is $y \in H \cap K$ with $t' = ty$ and $k' = y^{-1}k$. So $t'$ lies in the left coset $t(H \cap K)$. A transversal has exactly one element in each left coset, so $t' = t$, hence $y = e$ and $k' = k$. This proves part 1.
+
+  *Step 3. Splitting the letter from $K$.* Since $S$ is a right transversal of $H \cap K$ in $K$, the map $(H \cap K) \times S \to K$, $(x, s) \mapsto xs$, is a bijection ([[grp.cosets.transversal]]).
+
+  *Step 4. Composing.* The map of part 2 is the bijection $(t, x, s) \mapsto (t, xs)$ from $T \times (H \cap K) \times S$ to $T \times K$, given by step 3, followed by the bijection of part 1. So it is a bijection.
+
+  *Step 5. The count.* If $H$ and $K$ are finite, part 1 gives $|HK| = |T| \cdot |K|$, and $|T| = [H : H \cap K]$ because $t \mapsto t(H \cap K)$ is a bijection from $T$ to the left cosets of $H \cap K$ in $H$. $\blacksquare$
+source:
+  path: library/evidence/uniform-fibres.md
+  original: true
+references:
+- grp.cosets.product-through-transversals
+- grp.cosets.transversal
+- grp.cosets.product-fibres
+proves: grp.cosets.product-through-transversals
+requires:
+- atom: grp.cosets.transversal
+  capability: apply
+  reason: Steps 1 and 3 use unique factorisation through a left and a right transversal; step 2 uses one
+    element per coset.
+- atom: grp.cosets.product-fibres
+  capability: apply
+  reason: Step 2 describes two expressions tk = t'k' of one element.
+- atom: grp.cosets.index
+  capability: read
+  reason: Step 5 counts the left cosets of H n K in H.
+steps:
+- id: s1
+  output: h = tx with t in T and x in H n K, so hk = t(xk).
+- id: s2
+  output: tk = t'k' forces t' in t(H n K), so t' = t and k' = k.
+  after:
+  - s1
+- id: s3
+  output: (x, s) -> xs is a bijection (H n K) x S -> K.
+- id: s4
+  output: (t, x, s) -> txs is the composite of two bijections.
+  after:
+  - s2
+  - s3
+- id: s5
+  output: 'For finite H and K, |HK| = [H : H n K] |K|.'
+  after:
+  - s2
+lean:
+  declaration: Arche.Lessons.Cosets.ProductThroughTransversals.productThroughTransversals
+  path: lean/Arche/Lessons/Cosets/ProductThroughTransversals.lean
+  scope: 'Follows steps 1 to 5: multiplySurjective, multiplyInjective (through the overlap identity of
+    the product-fibres lemma, proved locally), splitK, partTwo, and count.'

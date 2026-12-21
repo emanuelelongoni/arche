@@ -1,0 +1,45 @@
+id: grp.cosets.product-through-transversals
+kind: statement
+cluster: cosets
+status: draft
+body: |-
+  **Proposition (factorising $HK$ through transversals).** Let $H$ and $K$ be subgroups of a group $G$, and let $T$ be a left transversal of $H \cap K$ in $H$ ([[grp.cosets.transversal]]).
+
+  1. The map $T \times K \to HK$, $(t, k) \mapsto tk$, is a bijection: every element of $HK$ is $tk$ with $t \in T$ and $k \in K$ in exactly one way.
+  2. If also $S$ is a right transversal of $H \cap K$ in $K$, the map
+  $$T \times (H \cap K) \times S \to HK, \qquad (t, x, s) \mapsto txs ,$$
+  is a bijection.
+
+  So, when $H$ and $K$ are finite, $|HK| = |T| \cdot |K| = [H : H \cap K] \cdot |K|$.
+
+  The assertion is about bijections of sets: $T$ and $S$ are only sets of representatives, no subgroup structure is asked of them, and none is needed (one of them may happen to be a subgroup). In part 2, $S$ must be a right transversal: the factorisation used is $k = xs$ with $x \in H \cap K$, and a left transversal of $H \cap K$ in $K$ need not be a right one ([[grp.cosets.false-left-transversal-is-right-transversal]]).
+source:
+  path: library/evidence/uniform-fibres.md
+  original: true
+references:
+- grp.cosets.transversal
+- grp.cosets.false-left-transversal-is-right-transversal
+requires:
+- atom: grp.cosets.transversal
+  capability: read
+  reason: The statement is about left and right transversals of H n K.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The bijections land in the set HK of products.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: The transversals are of the subgroup H n K.
+relations:
+- relation: contrasts-with
+  target: grp.cosets.transversal-product
+  reason: There the subgroups form a tower K <= H <= G and transversals compose; here H and K are unrelated
+    and the transversal is of their intersection.
+lean:
+  declaration: Arche.Lessons.Cosets.ProductThroughTransversals.productThroughTransversals
+  path: lean/Arche/Lessons/Cosets/ProductThroughTransversals.lean
+  scope: 'Arbitrary subgroups H and K. Transversals are given as Mathlib''s Subgroup.IsComplement, which
+    is unique factorisation h = tx (left) and k = xs (right), condition (ii) of the transversal definition.
+    Both bijections, and for finite H and K the count with |T| = [H : H n K]. leftTransversalWitness gives
+    the two product-set sizes of the S_3 example: with the right-transversal condition checked separately,
+    the size-six product shows S is a left transversal and the size-four product shows that right factorisation
+    fails.'

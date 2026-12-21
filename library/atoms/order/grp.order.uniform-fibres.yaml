@@ -1,0 +1,51 @@
+id: grp.order.uniform-fibres
+kind: statement
+cluster: order
+status: draft
+body: |-
+  **Proposition (a map whose fibres have one size).** Let $f : X \to Y$ be a map of sets, and let $F$ be a set such that every non-empty fibre $f^{-1}(y)$, for $y \in f(X)$, is in bijection with $F$.
+
+  1. *The bijection.* Choose, for each $y \in f(X)$, a bijection $\beta_y : f^{-1}(y) \to F$. Then
+  $$\Phi : X \to f(X) \times F, \qquad \Phi(x) = \bigl(f(x),\ \beta_{f(x)}(x)\bigr),$$
+  is a bijection. In general it depends on the choice of the $\beta_y$, and nothing in $f$ singles out one choice. The family of bijections is unique exactly when $f(X)$ is empty or $F$ has at most one element: if $f(X)$ is not empty and $c \ne c'$ in $F$, following one $\beta_y$ by the swap of $c$ and $c'$ gives a second family. That some family exists is clear for finitely many fibres; in general it is the axiom of choice that supplies one, although particular maps, such as the identity of an infinite set, come with an evident family.
+  2. *The count.* If $X$ is finite and every non-empty fibre has exactly $m$ elements, then
+  $$|X| = m \cdot |f(X)| ,$$
+  and $m$ divides $|X|$. If $X$ is not empty, then $m \ge 1$ and $f(X)$ has $|X| / m$ elements.
+
+  The empty fibres, over the points of $Y$ outside $f(X)$, play no part.
+source:
+  path: library/evidence/uniform-fibres.md
+  original: true
+references:
+- grp.order.kernel-of-a-map
+- grp.order.cartesian-product
+requires:
+- atom: grp.order.kernel-of-a-map
+  capability: read
+  reason: The fibres of f are the classes of its kernel, so they are disjoint and cover X.
+- atom: grp.order.cartesian-product
+  capability: read
+  reason: The bijection lands in the product of the image with the common fibre.
+relations:
+- relation: same-idea-as
+  target: grp.order.counting-by-classes
+  reason: Its equal-classes part is the count of part 2 for the projection of X onto its set of classes;
+    this statement adds the bijection, which needs no finiteness.
+- relation: illuminates
+  target: grp.cosets.lagrange
+  reason: Lagrange's theorem is part 2 for the map g -> gH, whose fibres are the cosets of H, each in
+    bijection with H.
+- relation: illuminates
+  target: grp.actions.orbit-stabiliser-finite-count
+  reason: The orbit map g -> g.x has the cosets of the stabiliser as its non-empty fibres, so part 2 gives
+    |G| = |G.x| |G_x|.
+- relation: illuminates
+  target: grp.cosets.finite-subgroup-product-cardinality
+  reason: Multiplication H x K -> HK has fibres of size |H n K|, so part 2 gives the product formula.
+lean:
+  declaration: Arche.Lessons.Order.UniformFibres.pairEachPoint
+  path: lean/Arche/Lessons/Order/UniformFibres.lean
+  scope: Part 1 for arbitrary types X, Y, F and a supplied family of bijections from the non-empty fibres
+    to F. The companion finiteCount proves part 2 with only X finite, giving the count, divisibility, the quotient
+    under m > 0, and m > 0 for non-empty X. The remarks on how many families there are and on choice
+    are not formalised.

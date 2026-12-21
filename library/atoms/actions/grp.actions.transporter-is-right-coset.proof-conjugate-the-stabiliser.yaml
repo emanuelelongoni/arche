@@ -1,0 +1,73 @@
+id: grp.actions.transporter-is-right-coset.proof-conjugate-the-stabiliser
+kind: proof
+cluster: actions
+status: draft
+title: Moving a stabiliser past a transporter
+gist: Conjugating by the chosen transporter changes the source stabiliser into the target stabiliser.
+requires:
+- atom: grp.actions.transporter-is-right-coset
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.actions.transporter-is-coset
+  capability: apply
+  reason: This identifies the transporter as a left coset.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Conjugating converts the stabiliser at the source to the one at the destination.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Set translations express both cosets.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.actions.transporter-is-right-coset
+steps:
+- id: source
+  output: The transporter is $hG_x$.
+- id: target
+  output: The same set is $G_yh$.
+  after:
+  - source
+hypotheses:
+- hypothesis: $G$ acts on $X$ on the left.
+  used_in:
+  - source
+  - target
+- hypothesis: $x\in X$, $h\in G$ and $y=h\cdot x$.
+  used_in:
+  - source
+  - target
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: Undo the known transporter.
+  span:
+  - source
+- atom: tech.insert-a-cancelling-pair
+  citation: Insert the inverse and the transporter to expose conjugation.
+  span:
+  - target
+parts:
+- id: idea
+  title: The idea
+  reason: The placement of the correction explains the conjugation.
+- id: argument
+  title: The argument
+  reason: The left coset supplies all corrections before they are moved.
+body: |-
+  *The idea*
+
+  Let $G$ act on the left on $X$, and suppose $h\cdot x=y$. To move a correction $s$ from before $h$ to after it, write $hs=(hsh^{-1})h$. The question is which elements occur as $hsh^{-1}$.
+
+  *The argument*
+
+  *Step 1.* The transporter is $hG_x$. Indeed $g\cdot x=h\cdot x$ holds precisely when $h^{-1}g$ fixes $x$, the test in [[grp.actions.transporter-is-coset]].
+
+  *Step 2.* The same set is $G_yh$. By [[grp.actions.stabilisers-conjugate]], $G_y=hG_xh^{-1}$. Thus as $s$ ranges over $G_x$, $hsh^{-1}$ ranges over all of $G_y$. Multiplying each such element by $h$ on the right gives exactly the elements $hs$. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Actions/TransporterSides.lean
+  declaration: Arche.Lessons.Actions.TransporterSides.transporterSides
+  scope: The first equality uses the stabiliser test and the second rewrites the target stabiliser by conjugacy.
+    Both cosets are set images.
+references:
+- grp.actions.stabilisers-conjugate
+- grp.actions.transporter-is-coset

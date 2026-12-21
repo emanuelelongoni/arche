@@ -352,3 +352,6 @@ import Arche.Lessons.Vanishing.FactorTheorem
 import Arche.Lessons.Vanishing.Reversal
 import Arche.Lessons.Zoo.ChordProduct
 import Arche.Lessons.Actions.GraphStabiliser
+import Arche.Lessons.Actions.OrbitFibres
+import Arche.Lessons.Actions.TwoSidedCounting
+import Arche.Lessons.Actions.TwoDoubleCosets

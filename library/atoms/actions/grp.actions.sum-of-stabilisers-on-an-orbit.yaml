@@ -1,0 +1,38 @@
+id: grp.actions.sum-of-stabilisers-on-an-orbit
+kind: statement
+cluster: actions
+status: draft
+title: The stabiliser sum on one orbit
+gist: Each orbit of a finite group contributes exactly the group order to the sum of stabiliser orders.
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The sum runs over the points reachable from one point.
+relations:
+- relation: illuminates
+  target: grp.actions.orbit-counting.proof-reduce-to-one-orbit
+  reason: This computes the entire transitive contribution.
+- relation: illuminates
+  target: grp.actions.orbit-counting.proof-count-pairs-two-ways
+  reason: Sorting fixing pairs by point gives precisely these summands.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: scope
+  title: A single orbit
+  reason: Finiteness is needed only for the group.
+- id: sum
+  title: The contribution
+  reason: Each summand counts the elements fixing one point in this orbit.
+body: |-
+  *A single orbit*
+
+  Let a finite group $G$ act on a set $X$ and choose $x\in X$. The orbit $O=G\cdot x$ is finite and nonempty even when $X$ is infinite.
+
+  *The contribution*
+
+  Writing $G_y$ for the stabiliser of $y$, we have
+  $$\sum_{y\in O}|G_y|=|G|.$$
+  Thus larger orbits contribute more terms, but each term is correspondingly smaller.
+references: []

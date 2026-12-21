@@ -1,0 +1,40 @@
+id: grp.actions.double-cosets-by-fixing-pairs
+kind: statement
+cluster: actions
+status: draft
+title: Double cosets from fixing pairs
+gist: The number of double cosets in a finite group is a count of conjugation tests divided by the product
+  of the subgroup orders.
+requires:
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: The left side counts the parts of the double coset partition.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Membership in a conjugate subgroup is the test in the numerator.
+relations:
+- relation: specialises
+  target: grp.actions.double-cosets-by-orbit-counting
+  reason: This is the finite pair count alone, without the more general fixed-coset formula.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: pairs
+  title: The pairs to count
+  reason: The membership test defines the numerator before we take the average.
+- id: count
+  title: The number of double cosets
+  reason: The denominator is the order of the group acting on both sides.
+body: |-
+  *The pairs to count*
+
+  Let $G$ be a finite group and $H,K\le G$. Form the set
+  $$P=\{(h,g)\in H\times G:g^{-1}hg\in K\}.$$
+  Equivalently, for a given $g$ we count the elements of $H$ lying in $gKg^{-1}$.
+
+  *The number of double cosets*
+
+  The number of distinct double cosets $HgK$ is
+  $$|H\backslash G/K|=\frac{|P|}{|H||K|}.$$
+references: []

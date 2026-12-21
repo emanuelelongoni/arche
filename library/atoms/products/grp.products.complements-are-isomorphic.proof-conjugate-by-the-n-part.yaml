@@ -2,19 +2,73 @@ id: grp.products.complements-are-isomorphic.proof-conjugate-by-the-n-part
 kind: proof
 cluster: products
 status: draft
+title: Conjugating by the factor in the normal subgroup
+gist: Proves the three facts about the complements of one normal subgroup in turn, the last by splitting the conjugating element into a factor in $N$ and a factor in the complement.
 body: |-
-  **Proof of the theorem on isomorphic complements: conjugate by the $N$-part.**
+  *The idea*
 
-  *Idea.* Write $g = nh$ with $h$ in the complement $H$. Conjugating $H$ by $h$ does nothing, so conjugating by $g$ is conjugating by $n$.
+  Write $g = nh$ with $h$ in the complement $H$. Conjugating $H$ by $h$ does nothing, so conjugating by $g$ is conjugating by $n$.
 
-  *Part 1.* By [[grp.products.split-iff-section]], part 1, $\pi|_H$ is an isomorphism $H \to G/N$; this is also part 3 of [[grp.products.semidirect-unique-factorisation]]. Two complements, each isomorphic to $G/N$, are isomorphic to each other.
+  *The argument*
 
-  *Part 2.* Conjugation by $g$ is an automorphism of $G$, so $gHg^{-1}$ is a subgroup. Since $N$ is normal, $gNg^{-1} = N$ ([[grp.cosets.normal-subgroup]]). Conjugation by $g$ is a bijection of $G$, so it carries intersections to intersections and products of subsets to products: $N \cap gHg^{-1} = gNg^{-1} \cap gHg^{-1} = g(N \cap H)g^{-1} = \lbrace e \rbrace$, and $N \cdot gHg^{-1} = gNg^{-1} \cdot gHg^{-1} = g(NH)g^{-1} = gGg^{-1} = G$. So $gHg^{-1}$ is a complement.
+  Let $H$ be a complement of $N$ in $G$, and let $\pi : G \to G/N$ be the projection.
 
-  *Part 3.* If $g = nh$ with $n \in N$, $h \in H$, then $gHg^{-1} = n(hHh^{-1})n^{-1} = nHn^{-1}$, because $hHh^{-1} = H$ for $h \in H$. Every $g \in G$ can be written so, since $NH = G$. Hence the set of conjugates $gHg^{-1}$, $g \in G$, equals the set of conjugates $nHn^{-1}$, $n \in N$. Finally, if $K$ is a complement and $K = gHg^{-1}$ for some $g \in G$, then $K = nHn^{-1}$ for some $n \in N$; conversely each $nHn^{-1}$ is a conjugate of $H$ in $G$. $\blacksquare$
+  *Step 1.* $H \cong G/N$, and any two complements of $N$ are isomorphic. By [[grp.products.split-iff-section]], the restriction $\pi|_H$ is an isomorphism $H \to G/N$; [[grp.products.semidirect-unique-factorisation]] states the same isomorphism, $h \mapsto hN$. Two complements, each isomorphic to $G/N$, are isomorphic to each other.
 
+  *Step 2.* For every $g \in G$, the conjugate $gHg^{-1}$ is a complement of $N$. Conjugation by $g$ is an automorphism of $G$, so $gHg^{-1}$ is a subgroup. Since $N$ is normal, $gNg^{-1} = N$ ([[grp.cosets.normal-subgroup]]). Conjugation by $g$ is a bijection of $G$, so it carries intersections to intersections and products of subsets to products: $N \cap gHg^{-1} = gNg^{-1} \cap gHg^{-1} = g(N \cap H)g^{-1} = \lbrace e \rbrace$, and $N \cdot gHg^{-1} = gNg^{-1} \cdot gHg^{-1} = g(NH)g^{-1} = gGg^{-1} = G$. So $gHg^{-1}$ is a complement.
+
+  *Step 3.* If $g = nh$ with $n \in N$ and $h \in H$, then $gHg^{-1} = nHn^{-1}$, and every $g \in G$ is of this form. For such $g$, $gHg^{-1} = n(hHh^{-1})n^{-1} = nHn^{-1}$, because $hHh^{-1} = H$ for $h \in H$. Every $g \in G$ can be written so, since $NH = G$.
+
+  *Step 4.* The conjugates of $H$ in $G$ are the subgroups $nHn^{-1}$ with $n \in N$, and two complements are conjugate in $G$ exactly when they are conjugate by an element of $N$. Hence the set of conjugates $gHg^{-1}$, $g \in G$, equals the set of conjugates $nHn^{-1}$, $n \in N$. Finally, if $K$ is a complement and $K = gHg^{-1}$ for some $g \in G$, then $K = nHn^{-1}$ for some $n \in N$; conversely each $nHn^{-1}$ is a conjugate of $H$ in $G$. $\blacksquare$
+
+  *Remarks*
 
   No proof by a different idea is offered. Letting $G$ act on its complements by conjugation and noting that $H$ lies in the stabiliser of $H$ gives the same factorisation $g = nh$ in other words.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The first two steps transport structure along an isomorphism and an automorphism; the last two carry out the idea.
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Each complement is a copy of the quotient
+  output: $H \cong G/N$, so any two complements of $N$ are isomorphic.
+- id: s2
+  title: A conjugate of a complement
+  output: For every $g \in G$, $gHg^{-1}$ is a complement of $N$.
+- id: s3
+  title: Only the factor in the normal subgroup matters
+  output: If $g = nh$ with $n \in N$ and $h \in H$ then $gHg^{-1} = nHn^{-1}$, and every $g \in G$ has such an expression.
+- id: s4
+  title: Conjugacy through the normal subgroup
+  output: The conjugates of $H$ in $G$ are exactly the subgroups $nHn^{-1}$ with $n \in N$, and two complements of $N$ are conjugate in $G$ if and only if they are conjugate by an element of $N$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: N is a normal subgroup of G
+  used_in:
+  - s1
+  - s2
+  note: s1 needs the quotient group and uses grp.products.split-iff-section; s2 uses $gNg^{-1} = N$. s3 and s4 do not use it.
+- hypothesis: H is a subgroup of G with NH = G
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: s1 through grp.products.split-iff-section; s2 transports $NH = G$; s3 uses $hHh^{-1} = H$ and that every $g$ is $nh$.
+- hypothesis: N ∩ H = {e}
+  used_in:
+  - s1
+  - s2
+  note: s1 through grp.products.split-iff-section, where it makes $h \mapsto hN$ injective; s2 transports it. s3 and s4 do not use it.
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: Step 2 carries the two conditions for a complement through conjugation by $g$, an automorphism of $G$ that fixes $N$ as a set.
+  span:
+  - s2
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 265

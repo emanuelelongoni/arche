@@ -2,36 +2,147 @@ id: grp.products.complements-and-crossed-homomorphisms.proof-one-point-in-each-c
 kind: proof
 cluster: products
 status: draft
+title: One point in each coset
+gist: Treats a complement as a choice of one point in each coset of the normal subgroup and reads the crossed rule off the product of two chosen points.
 body: |-
-  **Proof of [[grp.products.complements-and-crossed-homomorphisms]]: one point in each coset.**
+  *The idea*
 
-  *Idea.* The cosets of $N$ are the sets $Nh$ with $h \in H$, one for each $h$. A complement picks one point $d(h)h$ from each; multiplying two such points and moving $h$ past $d(k)$ gives the crossed rule.
+  The cosets of $N$ are the sets $Nh$ with $h \in H$, one for each $h$. A complement picks one point $d(h)h$ from each; multiplying two such points and moving $h$ past $d(k)$ gives the crossed rule.
 
-  Throughout we use unique factorisation ([[grp.products.semidirect-unique-factorisation]]): every element of $G$ is $mh$ with $m \in N$, $h \in H$, for exactly one pair. In particular the coset $Nh$ contains $d(l)\, l$ only for $l = h$.
+  *Unique factorisation*
 
-  *Part 1.* Let $d : H \to N$ be a map. For $h, k \in H$,
+  Let $N \trianglelefteq G$ with a complement $H$, let $\varphi_h(n) = hnh^{-1}$, and for a map $d : H \to N$ put $H_d = \lbrace d(h)\, h : h \in H \rbrace$.
+
+  *Step 1.* The coset $Nh$ contains $d(l)\, l$ only for $l = h$. Throughout we use unique factorisation ([[grp.products.semidirect-unique-factorisation]]): every element of $G$ is $mh$ with $m \in N$, $h \in H$, for exactly one pair. The elements of the coset $Nh$ are those whose second factor is $h$, and $d(l)\, l$ is the expression of an element with second factor $l$.
+
+  *Which sets are subgroups*
+
+  *Step 2.* The set $H_d$ is closed under multiplication if and only if $d$ is a crossed homomorphism. Let $d : H \to N$ be a map. For $h, k \in H$,
 
   $$\bigl(d(h)\, h\bigr)\bigl(d(k)\, k\bigr) = d(h)\, \bigl(h\, d(k)\, h^{-1}\bigr)\, hk = d(h)\, \varphi_h\bigl(d(k)\bigr) \cdot hk ,$$
 
   with $d(h)\varphi_h(d(k)) \in N$ and $hk \in H$. This element lies in $H_d$ exactly when it equals $d(l)\, l$ for some $l \in H$, and by unique factorisation exactly when $l = hk$ and $d(hk) = d(h)\, \varphi_h(d(k))$. So $H_d$ is closed under multiplication if and only if $d$ is a crossed homomorphism.
 
-  If $d$ is a crossed homomorphism, $d(e) = e$ (the definition [[grp.products.crossed-homomorphism]]), so $e = d(e)\, e \in H_d$; and the inverse of $d(h)h$ is $h^{-1} d(h)^{-1} = \varphi_{h^{-1}}(d(h)^{-1})\, h^{-1}$, which equals $d(h^{-1})\, h^{-1}$ because $e = d(h^{-1} h) = d(h^{-1})\, \varphi_{h^{-1}}(d(h))$. So $H_d$ is a subgroup. Conversely, if $H_d$ is a subgroup it is closed under multiplication, so $d$ is crossed. Each coset $Nh$ contains exactly one element of $H_d$, namely $d(h)h$, by unique factorisation; so a subgroup $H_d$ is a complement (the remark after [[grp.products.complement]]).
+  *Step 3.* The set $H_d$ is a subgroup if and only if $d$ is a crossed homomorphism. If $d$ is a crossed homomorphism, $d(e) = e$ (the definition [[grp.products.crossed-homomorphism]]), so $e = d(e)\, e \in H_d$; and the inverse of $d(h)h$ is $h^{-1} d(h)^{-1} = \varphi_{h^{-1}}(d(h)^{-1})\, h^{-1}$, which equals $d(h^{-1})\, h^{-1}$ because $e = d(h^{-1} h) = d(h^{-1})\, \varphi_{h^{-1}}(d(h))$. So $H_d$ is a subgroup. Conversely, if $H_d$ is a subgroup it is closed under multiplication, so $d$ is crossed.
 
-  *Part 2.* Let $K$ be a complement. It contains exactly one element of each coset $Nh$, and that element is $m h$ for a unique $m \in N$; call it $d(h)$. Then $K = H_d$, and $d$ is crossed by part 1. If also $K = H_{d'}$, then $d(h)h$ and $d'(h)h$ are both the element of $K$ in $Nh$, so $d = d'$. The trivial map gives $H_d = H$.
+  *Step 4.* A subgroup $H_d$ is a complement of $N$. Each coset $Nh$ contains exactly one element of $H_d$, namely $d(h)h$, by unique factorisation; so a subgroup $H_d$ is a complement ([[grp.products.complement-is-transversal-subgroup]]).
 
-  *Part 3.* For $n \in N$ and $h \in H$,
+  *Every complement, once*
+
+  *Step 5.* Every complement is $H_d$ for exactly one crossed homomorphism $d$, and $H$ is the one for the trivial map. Let $K$ be a complement. It contains exactly one element of each coset $Nh$, and that element is $m h$ for a unique $m \in N$; call it $d(h)$. Then $K = H_d$, and $d$ is crossed by Step 3. If also $K = H_{d'}$, then $d(h)h$ and $d'(h)h$ are both the element of $K$ in $Nh$, so $d = d'$. The trivial map gives $H_d = H$.
+
+  *Conjugating by an element of the normal subgroup*
+
+  *Step 6.* For $n \in N$ and a crossed homomorphism $d$, $n H_d n^{-1} = H_{d'}$ with $d'(h) = n\, d(h)\, \varphi_h(n)^{-1}$, and $d'$ is crossed. For $n \in N$ and $h \in H$,
 
   $$n\, d(h)\, h\, n^{-1} = n\, d(h)\, \bigl(h n^{-1} h^{-1}\bigr)\, h = \bigl(n\, d(h)\, \varphi_h(n)^{-1}\bigr)\, h = d'(h)\, h ,$$
 
-  so $n H_d n^{-1} = H_{d'}$. This set is a subgroup, being a conjugate of one, so $d'$ is crossed by part 1. With $d$ trivial, $d' = \delta_n$.
+  so $n H_d n^{-1} = H_{d'}$. This set is a subgroup, being a conjugate of one, so $d'$ is crossed by Step 3. With $d$ trivial, $d' = \delta_n$.
 
-  *Part 4.* Let $N$ be abelian. If $d, d'$ are crossed then
+  *Classes when the normal subgroup is abelian*
+
+  *Step 7.* If $N$ is abelian, $Z^1(H, N)$ is an abelian group under the pointwise product. Let $N$ be abelian. If $d, d'$ are crossed then
 
   $$(dd')(hk) = d(h)\, \varphi_h(d(k))\, d'(h)\, \varphi_h(d'(k)) = (dd')(h)\, \varphi_h\bigl((dd')(k)\bigr),$$
 
-  rearranging in the abelian group $N$ and using that $\varphi_h$ is a homomorphism. The trivial map is crossed, and the pointwise inverse $h \mapsto d(h)^{-1}$ is crossed by the same rearrangement. So $Z^1(H, N)$ is a group, abelian because $N$ is. The map $n \mapsto \delta_n$ is a homomorphism: $\delta_{nm}(h) = nm\, \varphi_h(nm)^{-1} = n \varphi_h(n)^{-1} \cdot m \varphi_h(m)^{-1} = \delta_n(h)\, \delta_m(h)$, again because $N$ is abelian. Its image is $B^1(H, N)$ by definition, which is therefore a subgroup. Its kernel is the set of $n$ with $\varphi_h(n) = n$, that is $hnh^{-1} = n$, for all $h$: the centraliser $C_N(H)$.
+  rearranging in the abelian group $N$ and using that $\varphi_h$ is a homomorphism. The trivial map is crossed, and the pointwise inverse $h \mapsto d(h)^{-1}$ is crossed by the same rearrangement. So $Z^1(H, N)$ is a group, abelian because $N$ is.
 
-  By [[grp.products.complements-are-isomorphic]], part 3, $H_d$ and $H_{d'}$ are conjugate in $G$ exactly when $H_{d'} = n H_d n^{-1}$ for some $n \in N$. By part 3 of this theorem and the uniqueness in part 2, that happens exactly when $d'(h) = n\, d(h)\, \varphi_h(n)^{-1} = \delta_n(h)\, d(h)$ for all $h$ (using again that $N$ is abelian), that is, when $d' d^{-1} = \delta_n \in B^1(H, N)$. So the conjugacy class of $H_d$ is $\lbrace H_{d''} : d'' \in d\, B^1(H, N) \rbrace$, and classes correspond to cosets of $B^1(H, N)$. Since $d \mapsto H_d$ is injective, the class of $H_d$ has $|B^1(H, N)|$ members, and $|B^1(H, N)| = [N : C_N(H)]$ by the first isomorphism theorem ([[grp.homs.first-isomorphism]]) applied to $n \mapsto \delta_n$. $\blacksquare$
+  *Step 8.* If $N$ is abelian, $n \mapsto \delta_n$ is a homomorphism $N \to Z^1(H, N)$ with image $B^1(H, N)$ and kernel $C_N(H)$. The map $n \mapsto \delta_n$ is a homomorphism: $\delta_{nm}(h) = nm\, \varphi_h(nm)^{-1} = n \varphi_h(n)^{-1} \cdot m \varphi_h(m)^{-1} = \delta_n(h)\, \delta_m(h)$, again because $N$ is abelian. Its image is $B^1(H, N)$ by definition, which is therefore a subgroup. Its kernel is the set of $n$ with $\varphi_h(n) = n$, that is $hnh^{-1} = n$, for all $h$: the centraliser $C_N(H)$.
+
+  *Step 9.* If $N$ is abelian, $H_d$ and $H_{d'}$ are conjugate in $G$ exactly when $d' d^{-1} \in B^1(H, N)$, and each class has $[N : C_N(H)]$ members. By [[grp.products.complements-are-isomorphic]], which shows that a conjugate of a complement by an element of $G$ is its conjugate by an element of $N$, $H_d$ and $H_{d'}$ are conjugate in $G$ exactly when $H_{d'} = n H_d n^{-1}$ for some $n \in N$. By Step 6 and the uniqueness in Step 5, that happens exactly when $d'(h) = n\, d(h)\, \varphi_h(n)^{-1} = \delta_n(h)\, d(h)$ for all $h$ (using again that $N$ is abelian), that is, when $d' d^{-1} = \delta_n \in B^1(H, N)$. So the conjugacy class of $H_d$ is $\lbrace H_{d''} : d'' \in d\, B^1(H, N) \rbrace$, and classes correspond to cosets of $B^1(H, N)$. Since $d \mapsto H_d$ is injective, the class of $H_d$ has $|B^1(H, N)|$ members, and $|B^1(H, N)| = [N : C_N(H)]$ by the first isomorphism theorem ([[grp.homs.first-isomorphism]]) applied to $n \mapsto \delta_n$. $\blacksquare$
+
+  *Remarks*
+
+  The steps follow the parts of [[grp.products.complements-and-crossed-homomorphisms]] in order. Its last part, on an external semidirect product, is not argued here: the statement itself carries it over by [[grp.products.internal-semidirect-product]]. Steps 1 to 6 do not use that $N$ is abelian.
+parts:
+- id: idea
+  title: The idea
+- id: factorisation
+  title: Unique factorisation
+  reason: Every later step compares two expressions $mh$ of one element and concludes from their uniqueness.
+- id: subgroup
+  title: Which sets are subgroups
+  reason: Multiplying two chosen points and moving $h$ past $d(k)$ is where the crossed rule appears.
+- id: bijection
+  title: Every complement, once
+  reason: A complement is recovered from, and recovers, the $N$-coordinates of its points.
+- id: conjugates
+  title: Conjugating by an element of the normal subgroup
+  reason: The same move, $h$ past $n^{-1}$, computes the points of a conjugate complement.
+- id: abelian
+  title: Classes when the normal subgroup is abelian
+  reason: With $N$ abelian the correction $n\,d(h)\,\varphi_h(n)^{-1}$ factors as $\delta_n(h)\,d(h)$, which turns conjugacy into a coset of $B^1$.
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: One point of the set in each coset
+  output: Every element of $G$ is $mh$ with $m \in N$, $h \in H$ for exactly one pair, so $Nh$ contains $d(l)\,l$ only for $l = h$.
+- id: s2
+  title: Closure is the crossed rule
+  output: $H_d$ is closed under multiplication if and only if $d$ is a crossed homomorphism.
+  after:
+  - s1
+- id: s3
+  title: Identity and inverses
+  output: $H_d$ is a subgroup if and only if $d$ is a crossed homomorphism.
+  after:
+  - s2
+- id: s4
+  title: A subgroup of this form is a complement
+  output: If $H_d$ is a subgroup, it is a complement of $N$.
+  after:
+  - s1
+- id: s5
+  title: Reading off the coordinates
+  output: Every complement of $N$ is $H_d$ for exactly one crossed homomorphism $d$, and the trivial map gives $H$.
+  after:
+  - s1
+  - s3
+- id: s6
+  title: The points of a conjugate
+  output: For $n \in N$ and $d$ crossed, $nH_dn^{-1} = H_{d'}$ with $d'(h) = n\,d(h)\,\varphi_h(n)^{-1}$, and $d'$ is crossed; for trivial $d$, $d' = \delta_n$.
+  after:
+  - s3
+- id: s7
+  title: The group of crossed homomorphisms
+  output: If $N$ is abelian, $Z^1(H, N)$ is an abelian group under the pointwise product.
+- id: s8
+  title: The principal ones as an image
+  output: If $N$ is abelian, $n \mapsto \delta_n$ is a homomorphism $N \to Z^1(H, N)$ with image $B^1(H, N)$ and kernel $C_N(H)$.
+  after:
+  - s7
+- id: s9
+  title: Classes as cosets
+  output: 'If $N$ is abelian, $H_d$ and $H_{d''}$ are conjugate in $G$ if and only if $d''d^{-1} \in B^1(H, N)$; the classes correspond to the cosets of $B^1(H, N)$ and each has $[N : C_N(H)]$ members.'
+  after:
+  - s5
+  - s6
+  - s8
+hypotheses:
+- hypothesis: N is a normal subgroup of G
+  used_in:
+  - s1
+  - s2
+  - s4
+  - s5
+  - s6
+  - s7
+  - s8
+  - s9
+  note: Conjugation by $h$ must carry $N$ into $N$ for $\varphi_h$, the crossed rule and $\delta_n$ to make sense (s2, s6, s7, s8); s1 uses grp.products.semidirect-unique-factorisation, s4 and s5 use grp.products.complement-is-transversal-subgroup, and s9 uses grp.products.complements-are-isomorphic, all stated for a normal subgroup. s3 uses it only through s2.
+- hypothesis: H is a complement of N in G
+  used_in:
+  - s1
+  - s5
+  - s9
+  note: s1 is unique factorisation for the pair $N$, $H$; s5 uses that the cosets $Nh$ with $h \in H$ are all the cosets of $N$; s9 through grp.products.complements-are-isomorphic. s2, s3, s4 and s6 use it only through s1 or s3.
+- hypothesis: N is abelian (in the part on classes only)
+  used_in:
+  - s7
+  - s8
+  - s9
+  note: s7 and s8 rearrange products in $N$; s9 writes $n\,d(h)\,\varphi_h(n)^{-1}$ as $\delta_n(h)\,d(h)$. The first three parts of the statement do not assume it, and s1 to s6 do not use it.
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 281
@@ -56,10 +167,11 @@ proves: grp.products.complements-and-crossed-homomorphisms
 scope_review: reconciled
 references:
 - grp.homs.first-isomorphism
-- grp.products.complement
+- grp.products.complement-is-transversal-subgroup
 - grp.products.complements-and-crossed-homomorphisms
 - grp.products.complements-are-isomorphic
 - grp.products.crossed-homomorphism
+- grp.products.internal-semidirect-product
 - grp.products.semidirect-unique-factorisation
 annotations:
   uses_note:
@@ -77,6 +189,9 @@ requires:
 - atom: grp.foundations.subgroup-tests
   capability: apply
   reason: Recognise closed sets of representatives containing the identity and inverses as subgroups.
+- atom: grp.products.complement-is-transversal-subgroup
+  capability: apply
+  reason: A subgroup with exactly one element in each coset of $N$ is a complement, and a complement has exactly one element in each coset.
 - atom: grp.products.complements-are-isomorphic
   capability: apply
   reason: Reduce conjugacy of complements under G to conjugacy by elements of N.
@@ -86,3 +201,7 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: apply
   reason: Read the number of coboundaries from the kernel of the map from N.
+relations:
+- relation: illuminates
+  target: grp.products.internal-semidirect-product
+  reason: The statement proved here cites that theorem to carry its conclusions to an external semidirect product; the remarks say that this proof leaves that transfer to the citation.

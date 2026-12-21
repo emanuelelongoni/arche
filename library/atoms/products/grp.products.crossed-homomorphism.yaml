@@ -2,18 +2,37 @@ id: grp.products.crossed-homomorphism
 kind: definition
 cluster: products
 status: draft
+title: Crossed homomorphism
+gist: Names the maps from an acting group to the group acted on that satisfy the homomorphism rule twisted by the action, and the principal ones, which come from a single element.
 body: |-
-  **Definition (crossed homomorphism).** Let $H$ and $N$ be groups and $\varphi : H \to \operatorname{Aut}(N)$ a homomorphism, $h \mapsto \varphi_h$. A *crossed homomorphism* from $H$ to $N$ is a map $d : H \to N$ with
+  *The crossed rule*
+
+  Let $H$ and $N$ be groups and $\varphi : H \to \operatorname{Aut}(N)$ a homomorphism, $h \mapsto \varphi_h$. A *crossed homomorphism* from $H$ to $N$ is a map $d : H \to N$ with
 
   $$d(hk) = d(h)\, \varphi_h\bigl(d(k)\bigr) \qquad \text{for all } h, k \in H .$$
 
-  Write $Z^1(H, N)$ for the set of them (not to be confused with a centre). Every crossed homomorphism has $d(e) = e$, since $d(e) = d(e \cdot e) = d(e)\, \varphi_e(d(e)) = d(e)^2$. For $n \in N$ the map
+  Write $Z^1(H, N)$ for the set of them (not to be confused with a centre). Every crossed homomorphism has $d(e) = e$, since $d(e) = d(e \cdot e) = d(e)\, \varphi_e(d(e)) = d(e)^2$.
+
+  *Principal crossed homomorphisms*
+
+  For $n \in N$ the map
 
   $$\delta_n : H \to N, \qquad \delta_n(h) = n\, \varphi_h(n)^{-1}$$
 
   is a crossed homomorphism, because $\delta_n(h)\, \varphi_h(\delta_n(k)) = n\, \varphi_h(n)^{-1}\, \varphi_h(n)\, \varphi_h(\varphi_k(n))^{-1} = n\, \varphi_{hk}(n)^{-1} = \delta_n(hk)$, using that $\varphi_h$ is a homomorphism and $\varphi_h \circ \varphi_k = \varphi_{hk}$. These are the *principal* crossed homomorphisms; write $B^1(H, N)$ for the set of them. When the action is trivial, a crossed homomorphism is a homomorphism and every principal one is trivial. Crossed homomorphisms are also called derivations or $1$-cocycles ([[grp.extensions.derivation]]).
 
+  *The action by conjugation*
+
   In the applications to complements and splitting, for example [[grp.products.complements-and-crossed-homomorphisms]], the action is conjugation inside a group $G$ containing $N$ as a normal subgroup and $H$ as a subgroup: $\varphi_h(n) = h n h^{-1}$. Then $\delta_n(h) = n h n^{-1} h^{-1}$.
+parts:
+- id: rule
+  title: The crossed rule
+- id: principal
+  title: Principal crossed homomorphisms
+  reason: Each element of $N$ gives a crossed homomorphism, and these are the ones that will correspond to conjugating a complement.
+- id: conjugation
+  title: The action by conjugation
+  reason: Inside a group the action is conjugation, and the principal crossed homomorphism of $n$ becomes a commutator.
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 171
@@ -21,3 +40,16 @@ source:
 references:
 - grp.extensions.derivation
 - grp.products.complements-and-crossed-homomorphisms
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The crossed rule is the rule for a homomorphism with the second factor moved by the action, and the action itself is a homomorphism into the automorphism group.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The action is a homomorphism $h \mapsto \varphi_h$ from $H$ to the automorphism group of $N$.
+relations:
+- relation: generalises
+  target: grp.extensions.derivation
+  reason: When N is abelian and written additively, with x · a for the action, the crossed rule reads d(xy) = d(x) + x · d(y),
+    which is the rule defining a derivation there, and the principal crossed homomorphism of a is the principal
+    derivation a − x · a. This definition allows N not abelian, where Z^1 is a set with no group structure.

@@ -3,22 +3,31 @@ kind: statement
 cluster: order
 status: draft
 body: |-
-  **Proposition (a map whose fibres have one size).** Let $f : X \to Y$ be a map of sets, and let $F$ be a set such that every non-empty fibre $f^{-1}(y)$, for $y \in f(X)$, is in bijection with $F$.
+  *1. The bijection*
 
-  1. *The bijection.* Choose, for each $y \in f(X)$, a bijection $\beta_y : f^{-1}(y) \to F$. Then
-  $$\Phi : X \to f(X) \times F, \qquad \Phi(x) = \bigl(f(x),\ \beta_{f(x)}(x)\bigr),$$
-  is a bijection. In general it depends on the choice of the $\beta_y$, and nothing in $f$ singles out one choice. The family of bijections is unique exactly when $f(X)$ is empty or $F$ has at most one element: if $f(X)$ is not empty and $c \ne c'$ in $F$, following one $\beta_y$ by the swap of $c$ and $c'$ gives a second family. That some family exists is clear for finitely many fibres; in general it is the axiom of choice that supplies one, although particular maps, such as the identity of an infinite set, come with an evident family.
-  2. *The count.* If $X$ is finite and every non-empty fibre has exactly $m$ elements, then
-  $$|X| = m \cdot |f(X)| ,$$
-  and $m$ divides $|X|$. If $X$ is not empty, then $m \ge 1$ and $f(X)$ has $|X| / m$ elements.
+  Let $f:X\to Y$ be a map and $F$ a set. Suppose each nonempty fibre is in bijection with $F$. For every $y\in f(X)$ supply a bijection $\beta_y:f^{-1}(y)\to F$. Then the following map is a bijection.
+  $$
+   \Phi:X\longrightarrow f(X)\times F,\qquad x\longmapsto(f(x),\beta_{f(x)}(x)).
+  $$
+  The first coordinate names the fibre and the second distinguishes its points. Only the image occurs because points outside it have empty fibres.
 
-  The empty fibres, over the points of $Y$ outside $f(X)$, play no part.
+  Finitely many choices can be made successively. For arbitrary families the axiom of choice suffices, though particular maps can supply the bijections themselves. The identity map, for example, has singleton fibres with a unique labelling by a fixed singleton.
+
+  Given one family, it is unique precisely when $f(X)$ is empty or $F$ has at most one element. Otherwise one can interchange two labels in one fibre.
+
+  *2. The count*
+
+  Let $f:X\to Y$ have finite domain and let $m$ be a nonnegative integer. If each nonempty fibre has $m$ elements, then
+  $$
+   |X|=m\,|f(X)|,\qquad m\mid |X|.
+  $$
+  If $X$ is nonempty then $m\ge 1$, so $|f(X)|=|X|/m$. The multiplication formula still holds when $X$ is empty, even if $m=0$.
 source:
   path: library/evidence/uniform-fibres.md
   original: true
 references:
-- grp.order.kernel-of-a-map
 - grp.order.cartesian-product
+- grp.order.kernel-of-a-map
 requires:
 - atom: grp.order.kernel-of-a-map
   capability: read
@@ -29,12 +38,12 @@ requires:
 relations:
 - relation: same-idea-as
   target: grp.order.counting-by-classes
-  reason: Its equal-classes part is the count of part 2 for the projection of X onto its set of classes;
-    this statement adds the bijection, which needs no finiteness.
+  reason: Its equal-classes part is the count of part 2 for the projection of X onto its set of classes; this
+    statement adds the bijection, which needs no finiteness.
 - relation: illuminates
   target: grp.cosets.lagrange
-  reason: Lagrange's theorem is part 2 for the map g -> gH, whose fibres are the cosets of H, each in
-    bijection with H.
+  reason: Lagrange's theorem is part 2 for the map g -> gH, whose fibres are the cosets of H, each in bijection
+    with H.
 - relation: illuminates
   target: grp.actions.orbit-stabiliser-finite-count
   reason: The orbit map g -> g.x has the cosets of the stabiliser as its non-empty fibres, so part 2 gives
@@ -45,7 +54,17 @@ relations:
 lean:
   declaration: Arche.Lessons.Order.UniformFibres.pairEachPoint
   path: lean/Arche/Lessons/Order/UniformFibres.lean
-  scope: Part 1 for arbitrary types X, Y, F and a supplied family of bijections from the non-empty fibres
-    to F. The companion finiteCount proves part 2 with only X finite, giving the count, divisibility, the quotient
-    under m > 0, and m > 0 for non-empty X. The remarks on how many families there are and on choice
-    are not formalised.
+  scope: Part 1 for arbitrary types X, Y, F and a supplied family of bijections from the non-empty fibres to
+    F. The companion finiteCount proves part 2 with only X finite, giving the count, divisibility, the quotient
+    under m > 0, and m > 0 for non-empty X. The remarks on how many families there are and on choice are not
+    formalised.
+title: Uniform fibres
+gist: Giving each point a coordinate in its fibre identifies the domain with a product and yields a count for
+  finite domains.
+parts:
+- id: bijection
+  title: 1. The bijection
+  reason: Coordinates in each fibre explain why a product appears.
+- id: count
+  title: 2. The count
+  reason: Once only sizes matter the labels can be discarded.

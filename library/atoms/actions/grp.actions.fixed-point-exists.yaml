@@ -3,7 +3,7 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Corollary (when a fixed point must exist).** Let $G$ be a group of order $p^n$ acting on a finite set $X$, and let $\rho$ be the remainder of $|X|$ on division by $p$, so $0 \le \rho \le p - 1$.
+  Let $p$ be a prime, let $G$ be a group of order $p^n$ acting on a finite set $X$, and let $\rho$ be the remainder of $|X|$ on division by $p$, so $0 \le \rho \le p - 1$.
 
   1. $G$ fixes at least $\rho$ points. In particular, if $p$ does not divide $|X|$, then $G$ fixes at least one point.
   2. If $p$ divides $|X|$ and $G$ fixes at least one point, then $G$ fixes at least $p$ points.
@@ -12,3 +12,18 @@ source:
   first: 131
   last: 136
 references: []
+title: When a fixed point must exist
+gist: 'Two ways the congruence yields fixed points: a set of size prime to $p$ has one, and a set of size divisible
+  by $p$ with one has $p$.'
+requires:
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Both statements count the points fixed by every element of the group.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The group is assumed to have order a power of the prime.
+relations:
+- relation: uses
+  target: grp.actions.fixed-point-congruence
+  reason: 'Both statements are that congruence read for a non-negative whole number: one congruent to the remainder
+    is at least the remainder, and a positive multiple of p is at least p.'

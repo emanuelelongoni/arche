@@ -3,11 +3,11 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof A of the orbit–stabiliser theorem: a bijection from cosets to points.**
+  **Proof of [[grp.actions.orbit-stabiliser-bijection]]: a bijection from cosets to points.**
 
   *Idea.* Two elements of $G$ send $x$ to the same point exactly when they lie in the same left coset of $G_x$. So "which coset" and "which point" carry the same information.
 
-  Write $H = G_x$, a subgroup by [[grp.actions.stabiliser-is-subgroup]]. For $g, h \in G$, the lemma [[grp.actions.transporter-is-coset]] gives $g \cdot x = h \cdot x$ if and only if $g \in hH$, and $g \in hH$ if and only if $gH = hH$, because two left cosets are equal as soon as they share an element ([[grp.cosets.coset-equality]]) and, conversely, if $gH = hH$ then $g = ge \in gH = hH$. So
+  Write $H = G_x$, a subgroup by [[grp.actions.stabiliser-is-subgroup]]. For $g, h \in G$, [[grp.actions.transporter-is-coset]] gives $g \cdot x = h \cdot x$ if and only if $g \in hH$, and $g \in hH$ if and only if $gH = hH$, because two left cosets are equal as soon as they share an element ([[grp.cosets.coset-equality]]) and, conversely, if $gH = hH$ then $g = ge \in gH = hH$. So
 
   $$gH = hH \iff g \cdot x = h \cdot x . \qquad (\ast)$$
 
@@ -19,7 +19,7 @@ body: |-
 
   *$\varphi$ is surjective.* Every point of the orbit is $g \cdot x$ for some $g \in G$, by the definition of the orbit, and $g \cdot x = \varphi(gH)$.
 
-  So the map is bijective.
+  So the map is bijective. $\blacksquare$
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 178
@@ -37,6 +37,7 @@ requires:
   reason: Makes Gₓ a subgroup so the coset criterion applies.
 scope_review: reconciled
 references:
+- grp.actions.orbit-stabiliser-bijection
 - grp.actions.stabiliser-is-subgroup
 - grp.actions.transporter-is-coset
 - grp.cosets.coset-equality

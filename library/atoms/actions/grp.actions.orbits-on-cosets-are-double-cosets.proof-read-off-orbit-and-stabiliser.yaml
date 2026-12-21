@@ -3,7 +3,7 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of the theorem on the orbits of a subgroup on a coset space.**
+  **Proof of [[grp.actions.orbits-on-cosets-are-double-cosets]].**
 
   *Idea.* Restricting the action on $G/K$ to $H$ is still an action; its orbits are sets of cosets whose unions are the double cosets, and its stabilisers are the stabilisers in $G$ cut down to $H$.
 
@@ -11,32 +11,33 @@ body: |-
 
   *Part 2.* An element $h \in H$ fixes $gK$ exactly when it lies in $gKg^{-1}$, by part 4 of [[grp.actions.coset-action]]. So the stabiliser of $gK$ in $H$ is $H \cap gKg^{-1}$, and by the orbit–stabiliser theorem for $H$ ([[grp.actions.orbit-stabiliser-index]]) the orbit has $[H : H \cap gKg^{-1}]$ points.
 
-  *Part 3.* $HgK$ is the disjoint union of the cosets in the orbit of $gK$, each with $|K|$ elements; if $H$ and $K$ are finite, Lagrange's theorem in $H$ gives $|HgK| = |K| \cdot |H| / |H \cap gKg^{-1}|$. If $[G:K]$ is finite, the orbits of $H$ partition the $[G:K]$ points of $G/K$ ([[grp.actions.orbits-partition]]), and adding the orbit sizes over the representatives gives the last formula. $\blacksquare$
+  *Part 3.* $HgK$ is the disjoint union of the cosets in the orbit of $gK$, each with $|K|$ elements; if $H$ and $K$ are finite, Lagrange's theorem in $H$ ([[grp.cosets.lagrange]]) gives $|HgK| = |K| \cdot |H| / |H \cap gKg^{-1}|$. If $[G:K]$ is finite, the orbits of $H$ partition the $[G:K]$ points of $G/K$ ([[grp.actions.orbits-partition]]), and adding the orbit sizes over representatives $g_1, \dots, g_m$ of the double cosets gives $[G:K] = \sum_{i=1}^{m} [H : H \cap g_i K g_i^{-1}]$. $\blacksquare$
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 464
   last: 477
 cited_uses:
 - atom: grp.actions.coset-action
-  citation: '[[grp.actions.coset-action]], [[grp.cosets.coset]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbits-partition]],
+  citation: '[[grp.actions.coset-action]], [[grp.cosets.coset]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbits-partition]],
     [[grp.cosets.lagrange]].'
 - atom: grp.actions.orbit-stabiliser-index
   citation: '[[grp.actions.coset-action]], [[grp.cosets.coset]], [[grp.actions.orbit-stabiliser-index]],
     [[grp.actions.orbits-partition]], [[grp.cosets.lagrange]].'
 - atom: grp.actions.orbits-partition
-  citation: '[[grp.actions.coset-action]], [[grp.cosets.coset]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbits-partition]],
+  citation: '[[grp.actions.coset-action]], [[grp.cosets.coset]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbits-partition]],
     [[grp.cosets.lagrange]].'
 - atom: grp.cosets.coset
-  citation: '[[grp.actions.coset-action]], [[grp.cosets.coset]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbits-partition]],
+  citation: '[[grp.actions.coset-action]], [[grp.cosets.coset]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbits-partition]],
     [[grp.cosets.lagrange]].'
 - atom: grp.cosets.lagrange
-  citation: '[[grp.actions.coset-action]], [[grp.cosets.coset]], [[grp.actions.orbit-stabiliser]], [[grp.actions.orbits-partition]],
+  citation: '[[grp.actions.coset-action]], [[grp.cosets.coset]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbits-partition]],
     [[grp.cosets.lagrange]].'
 proves: grp.actions.orbits-on-cosets-are-double-cosets
 scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.actions.orbit-stabiliser-index
+- grp.actions.orbits-on-cosets-are-double-cosets
 - grp.actions.orbits-partition
 - grp.cosets.coset
 - grp.cosets.lagrange

@@ -3,17 +3,21 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof that normal subgroups are the subgroups that are unions of classes.**
+  *The idea*
 
-  *Idea.* "Normal" says that $N$ is closed under conjugation, and a set closed under conjugation is a union of orbits of conjugation.
+  "Normal" says that $N$ is closed under conjugation, and a set closed under conjugation is a union of orbits of conjugation.
 
-  A subgroup $N$ is normal when $g n g^{-1} \in N$ for every $g \in G$ and $n \in N$ ([[grp.cosets.normal-subgroup]]). If $N$ is normal and $n \in N$, then every element $g n g^{-1}$ of $\mathrm{cl}(n)$ lies in $N$, so $\mathrm{cl}(n) \subseteq N$. Every $n \in N$ lies in its own class, so $N$ is the union of the classes $\mathrm{cl}(n)$ with $n \in N$. Conversely, if $N$ is a union of classes and $n \in N$, then the class of $n$ is one of them, because classes are disjoint or equal; so $g n g^{-1} \in \mathrm{cl}(n) \subseteq N$ for every $g$, and $N$ is normal.
+  *The argument*
 
-  *Item 1.* When $N$ is normal, $g \cdot n = g n g^{-1}$ lies in $N$ for $n \in N$, and the two axioms hold because they hold on all of $G$ ([[grp.actions.conjugation-action]]). So $G$ acts on $N$. The orbit of $n$ is still $\mathrm{cl}(n)$, which lies in $N$, and $n$ is fixed exactly when $n \in Z(G)$, by item 3 of [[grp.actions.conjugation-action]]. So the fixed points are the elements of $N \cap Z(G)$.
+  *Step 1.* A normal subgroup is a union of conjugacy classes. A subgroup $N$ is normal when $g n g^{-1} \in N$ for every $g \in G$ and $n \in N$ ([[grp.cosets.normal-subgroup]]). If $N$ is normal and $n \in N$, then every element $g n g^{-1}$ of $\mathrm{cl}(n)$ lies in $N$, so $\mathrm{cl}(n) \subseteq N$. Every $n \in N$ lies in its own class, so $N$ is the union of the classes $\mathrm{cl}(n)$ with $n \in N$.
 
-  *Item 2.* The orbits partition $N$ ([[grp.actions.orbits-partition]]). The one-element orbits are the sets $\lbrace z \rbrace$ with $z \in N \cap Z(G)$, and together they contribute $|N \cap Z(G)|$. Each other orbit is $\mathrm{cl}(b_j)$ for exactly one $j$, of size $[G : C_G(b_j)]$ by [[grp.actions.orbit-stabiliser-index]] for the restricted action.
+  *Step 2.* A subgroup that is a union of conjugacy classes is normal. Conversely, if $N$ is a union of classes and $n \in N$, then the class of $n$ is one of them, because classes are disjoint or equal; so $g n g^{-1} \in \mathrm{cl}(n) \subseteq N$ for every $g$, and $N$ is normal.
 
-  *Item 3.* Each term divides $|G|$ by [[grp.actions.orbit-stabiliser-finite-count]] and is greater than $1$. A divisor $d > 1$ of $|G|$ has a prime factor $q$, which divides $|G|$, so $q \ge p$ and $d \ge q \ge p$. $\blacksquare$
+  *Step 3.* When $N$ is normal, $G$ acts on $N$ by conjugation, with orbits the classes of $G$ lying in $N$ and fixed points the elements of $N \cap Z(G)$; this is item 1 of the statement. When $N$ is normal, $g \cdot n = g n g^{-1}$ lies in $N$ for $n \in N$, and the two axioms hold because they hold on all of $G$ ([[grp.actions.conjugation-action-properties]]). So $G$ acts on $N$. The orbit of $n$ is still $\mathrm{cl}(n)$, which lies in $N$, and $n$ is fixed exactly when $n \in Z(G)$, by (c) of [[grp.actions.conjugation-action-properties]]. So the fixed points are the elements of $N \cap Z(G)$.
+
+  *Step 4.* The order of $N$ is $|N \cap Z(G)|$ plus the indices $[G : C_G(b_j)]$; this is item 2. The orbits partition $N$ ([[grp.actions.orbits-partition]]). The one-element orbits are the sets $\lbrace z \rbrace$ with $z \in N \cap Z(G)$, and together they contribute $|N \cap Z(G)|$. Each other orbit is $\mathrm{cl}(b_j)$ for exactly one $j$, of size $[G : C_G(b_j)]$ by [[grp.actions.orbit-stabiliser-index]] for the restricted action.
+
+  *Step 5.* Each term divides $|G|$ and is at least $p$; this is item 3. Each term divides $|G|$ by [[grp.actions.orbit-stabiliser-finite-count]] and is greater than $1$. A divisor $d > 1$ of $|G|$ has a prime factor $q$, which divides $|G|$, so $q \ge p$ and $d \ge q \ge p$. $\blacksquare$
 source:
   path: lessons/groups/actions/06-class-equation.md
   first: 287
@@ -35,7 +39,7 @@ proves: grp.actions.normal-subgroup-is-union-of-classes
 scope_review: reconciled
 references:
 - grp.actions.class-size-is-centraliser-index
-- grp.actions.conjugation-action
+- grp.actions.conjugation-action-properties
 - grp.actions.orbits-partition
 - grp.cosets.normal-subgroup
 annotations:
@@ -64,3 +68,54 @@ requires:
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
   reason: Show that each orbit size divides the order of the acting group.
+title: Closed under conjugation means a union of orbits
+gist: Normality is closure under conjugation, and the count of a normal subgroup is the orbit count for conjugation restricted to it.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Normal implies a union of classes
+  output: If $N$ is normal then $N$ is the union of the classes $\mathrm{cl}(n)$ with $n \in N$.
+- id: s2
+  title: A union of classes is normal
+  output: If the subgroup $N$ is a union of conjugacy classes of $G$ then $N$ is normal.
+- id: s3
+  title: The restricted action
+  output: When $N$ is normal, $G$ acts on $N$ by conjugation; the orbits are the classes of $G$ in $N$ and the fixed points are $N \cap Z(G)$.
+  after:
+  - s1
+- id: s4
+  title: The count
+  output: '$|N| = |N \cap Z(G)| + \sum_{j=1}^{m} [G : C_G(b_j)]$.'
+  after:
+  - s3
+- id: s5
+  title: The size of a term
+  output: 'Each $[G : C_G(b_j)]$ divides $|G|$ and is at least the smallest prime dividing $|G|$.'
+  after:
+  - s4
+hypotheses:
+- hypothesis: '$N$ is a subgroup of $G$'
+  used_in:
+  - s1
+  - s2
+- hypothesis: '$N$ is normal in $G$ (for items 1 to 3)'
+  used_in:
+  - s3
+  - s4
+- hypothesis: '$G$ is finite (for items 2 and 3)'
+  used_in:
+  - s4
+  - s5
+- hypothesis: '$p$ is the smallest prime dividing $|G|$'
+  used_in:
+  - s5
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: The conjugation action is restricted to the normal subgroup, and its orbits and fixed points are read there.
+  span:
+  - s3
+  - s4

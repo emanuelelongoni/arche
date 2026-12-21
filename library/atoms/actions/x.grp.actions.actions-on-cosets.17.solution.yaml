@@ -3,6 +3,14 @@ kind: solution
 cluster: actions
 status: draft
 body: |-
+  *Answer*
+
+  (a) The double coset $Ha^{-1}bK$ is the same for every pair in the orbit of $(aH, bK)$, every double coset $HcK$ arises in this way, and two pairs with the same double coset lie in one orbit. So the rule is a bijection from the set of orbits to the set of double cosets.
+
+  (b) Name the three cosets of $H$ by the letters $1, 2, 3$. There are two orbits: the three pairs $(i, i)$, and the six pairs $(i, j)$ with $i \ne j$.
+
+  (c) Each of the two conditions says that the pairs of distinct cosets form a single orbit.
+
   *The idea*
 
   Translate the first coordinate to the base coset and record the remaining ambiguity in the second.
@@ -11,15 +19,15 @@ body: |-
 
   **(a)**
 
-  *Step 1.* If $(a'H, b'K) = g \cdot (aH, bK)$, then $a' = gah$ and $b' = gbk$ for some $h \in H$, $k \in K$, so $a'^{-1}b' = h^{-1}a^{-1}bk \in Ha^{-1}bK$, and $Ha'^{-1}b'K = Ha^{-1}bK$. Also the coset names $a$ and $b$ may be changed within their cosets, which changes $a^{-1}b$ only by such factors $h$ and $k$. So the double coset depends only on the orbit. Every label occurs, since $(H, cK)$ goes to $HcK$. To see why the label determines the orbit, translate the first entry to $H$. Every orbit contains a point with first coordinate $H$: apply $a^{-1}$ to $(aH, bK)$ to get $(H, a^{-1}bK)$. Two points $(H, cK)$ and $(H, c'K)$ lie in one orbit exactly when some $g$ has $gH = H$ and $gcK = c'K$, that is some $h \in H$ has $hcK = c'K$: the cosets $cK$ and $c'K$ are in one orbit of $H$ on $G/K$. By [[grp.actions.orbits-on-cosets-are-double-cosets]] that happens exactly when $HcK = Hc'K$.
+  *Step 1.* The double coset $Ha^{-1}bK$ depends only on the orbit of $(aH, bK)$, every double coset occurs, and pairs with the same double coset lie in one orbit. If $(a'H, b'K) = g \cdot (aH, bK)$, then $a' = gah$ and $b' = gbk$ for some $h \in H$, $k \in K$, so $a'^{-1}b' = h^{-1}a^{-1}bk \in Ha^{-1}bK$, and $Ha'^{-1}b'K = Ha^{-1}bK$. Also the coset names $a$ and $b$ may be changed within their cosets, which changes $a^{-1}b$ only by such factors $h$ and $k$. So the double coset depends only on the orbit. Every label occurs, since $(H, cK)$ goes to $HcK$. To see why the label determines the orbit, translate the first entry to $H$. Every orbit contains a point with first coordinate $H$: apply $a^{-1}$ to $(aH, bK)$ to get $(H, a^{-1}bK)$. Two points $(H, cK)$ and $(H, c'K)$ lie in one orbit exactly when some $g$ has $gH = H$ and $gcK = c'K$, that is some $h \in H$ has $hcK = c'K$: the cosets $cK$ and $c'K$ are in one orbit of $H$ on $G/K$. By [[grp.actions.orbits-on-cosets-are-double-cosets]] that happens exactly when $HcK = Hc'K$.
 
   **(b)**
 
-  *Step 2.* By the first case of [[grp.actions.pair-cosets-of-s3-and-d4]], $S_3/H$ is the action on $\lbrace 1, 2, 3 \rbrace$, so the action is on the $9$ ordered pairs of points. The three pairs $(i, i)$ form one orbit and the six pairs $(i, j)$ with $i \ne j$ form another, because $S_3$ can send any ordered pair of distinct points to any other. Sizes $3$ and $6$. There are two double cosets, $H$ and $H(1\,3)H$ ([[x.grp.actions.actions-on-cosets.07]]), as (a) predicts.
+  *Step 2.* For $G = S_3$ and $H = K = \langle (1\,2) \rangle$ there are two orbits, of sizes $3$ and $6$. By the first case of [[grp.actions.pair-cosets-of-s3-and-d4]], $S_3/H$ is the action on $\lbrace 1, 2, 3 \rbrace$, so the action is on the $9$ ordered pairs of points. The three pairs $(i, i)$ form one orbit and the six pairs $(i, j)$ with $i \ne j$ form another, because $S_3$ can send any ordered pair of distinct points to any other. Correspondingly there are two double cosets, $H$ and $H(1\,3)H$ ([[x.grp.actions.actions-on-cosets.07]]), as (a) predicts.
 
   **(c)**
 
-  *Step 3.* The pairs $(x, x)$ form one orbit, since $G$ is transitive on $G/H$; it corresponds to the double coset $HeH = H$. The other pairs, which exist because $[G:H] \ge 2$, form one orbit or several, and $G$ is transitive on them exactly when they form one. By (a) that is exactly when there is one double coset besides $H$. $\blacksquare$
+  *Step 3.* $G$ is transitive on the pairs of distinct cosets exactly when $H$ has two double cosets. The pairs $(x, x)$ form one orbit, since $G$ is transitive on $G/H$; it corresponds to the double coset $HeH = H$. The other pairs, which exist because $[G:H] \ge 2$, form one orbit or several, and $G$ is transitive on them exactly when they form one. By (a) that is exactly when there is one double coset besides $H$. $\blacksquare$
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 967
@@ -54,7 +62,7 @@ requires:
   reason: A residual orbit is exactly the projection of one double coset.
 - atom: grp.actions.pair-cosets-of-s3-and-d4
   capability: read
-  reason: Identify the three cosets with the three letters.
+  reason: Its first case identifies the three cosets of $H$ in $S_3$ with the three letters.
 steps:
 - id: s1
   output: The orbit of $(aH,bK)$ corresponds bijectively to the label $Ha^{-1}bK$ among the double cosets.
@@ -76,9 +84,15 @@ hypotheses:
   used_in:
   - s3
 parts:
+- id: answer
+  title: Answer
 - id: idea
   title: The idea
   reason: Fixing the first coordinate exposes a residual subgroup action.
 - id: argument
   title: The argument
   reason: The orbit labels give both the example and the criterion for transitivity on distinct pairs.
+relations:
+- relation: uses
+  target: x.grp.actions.actions-on-cosets.07
+  reason: That problem asks for the double cosets of $H$ in $S_3$. The two it finds, $H$ and $H(1\,3)H$, are matched here with the two orbits.

@@ -9,7 +9,7 @@ body: |-
 
   *What the numerical proof hides*
 
-  Dividing orders is short because [[grp.cosets.lagrange]] has already done the counting. Its proof by equal cosets cuts $G$ into copies of $H$. Now ask how many copies of $K$ occur inside each of those copies. The partition of $H$ into $K$-cosets supplies the answer, provided we can carry it to every translate of $H$. This is Lagrange's argument repeated at a finer scale. Taking $K=\{e\}$ recovers Lagrange's count itself.
+  Dividing orders is short because [[grp.cosets.lagrange]] has already done the counting. Its proof by equal cosets cuts $G$ into copies of $H$. Now ask how many copies of $K$ occur inside each of those copies; [[grp.cosets.index-multiplicative.proof-refine-the-partition]] makes this cutting visible. The partition of $H$ into $K$-cosets supplies the answer, provided we can carry it to every translate of $H$. This is Lagrange's argument repeated at a finer scale. Taking $K=\{e\}$ recovers Lagrange's count itself (statement 3 of [[grp.cosets.index-multiplicative]]).
 
   Dividing finite orders requires no representatives. To exhibit a single bijection from all the separate translations we must select one representative per coarse coset. In return the bijection works for infinite groups and even infinite indices.
 
@@ -17,7 +17,11 @@ body: |-
 
   For any $G$, choose a representative $\sigma(C)$ of each $H$-coset $C$. In [[grp.cosets.index-multiplicative.proof-refine-the-partition]] the refining map is $\Phi(C,hK)=\sigma(C)hK$. In [[grp.cosets.index-multiplicative.proof-uniform-fibres]], a fine coset $B$ gives $(\rho(B),\sigma(\rho(B))^{-1}B)$, where $\rho$ is [[grp.cosets.coset-map-through-a-subgroup]].
 
-  For $B=\sigma(C)hK$ the containing coset is $C$ and the second coordinate is $hK$. Starting with $B$ instead, translating back recovers $B$. Thus the maps are inverses. Keeping a representative of $hK$ too yields [[grp.cosets.transversal-product]]. For finitely many coarse cosets the choices are finite, as in [[x.grp.cosets.index.04]]. For an arbitrary coset space the construction uses a transversal. Thus the three proofs offer two ideas. One divides orders. Refinement and uniform fibres read the same bijection in opposite directions.
+  The two maps undo each other. Start from a pair $(C,hK)$. The fine coset $B=\Phi(C,hK)=\sigma(C)hK$ lies in $\sigma(C)H=C$, so $\rho(B)=C$, and $\sigma(C)^{-1}B=hK$: the pair is recovered. Start instead from a fine coset $B$ with $\rho(B)=C$. Its second coordinate is $\sigma(C)^{-1}B$, and $\Phi$ sends the pair back to $\sigma(C)\sigma(C)^{-1}B=B$.
+
+  [[grp.cosets.transversal-product]] is the refining proof with the representatives kept: the coset $\Phi(C, hK)$ is named by $\sigma(C) t$, where $t$ is the representative of $hK$ in a transversal of $K$ in $H$. For finitely many coarse cosets the representatives can be chosen one at a time, as in [[x.grp.cosets.index.04]]. For an arbitrary coset space choosing them uses the axiom of choice ([[grp.order.axiom-of-choice]]), which dividing orders never needs.
+
+  So the three proofs offer two ideas, not three. One divides orders. Refinement and uniform fibres read one bijection in opposite directions.
 source:
   path: lessons/groups/cosets/03-index.md
   first: 184
@@ -34,6 +38,7 @@ references:
 - grp.cosets.lagrange
 - grp.cosets.pair-two-towers-of-index-six
 - grp.cosets.transversal-product
+- grp.order.axiom-of-choice
 - x.grp.cosets.index.04
 title: Three routes to the tower law
 gist: Refining a partition and coordinating its fibres give inverse bijections, while dividing orders needs
@@ -58,6 +63,12 @@ requires:
 - atom: grp.cosets.index-multiplicative.proof-divide-orders
   capability: read
   reason: Distinguish the role of finiteness.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Dividing orders rests on it, and the refining proof repeats its argument at a finer scale.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: Names what choosing representatives costs when there are infinitely many coarse cosets.
 parts:
 - id: division
   title: Dividing finite orders

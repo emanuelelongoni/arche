@@ -39,14 +39,15 @@ exercises:
 parts:
 - id: setting
   title: The setting
-  reason: Three subgroups introduce two successive intersections.
 - id: task-a
   title: (a)
   reason: Establish the bound before testing equality.
 - id: task-b
   title: (b)
-  reason: Identify the extra conditions under which every factor reaches its bound.
 requires:
 - atom: grp.cosets.index
   capability: read
-  reason: The indices count cosets of the specified subgroups.
+  reason: The inequality of part (a) is between the index of $A\cap B\cap C$ and the product of three indices.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The condition for equality in part (b) is that two product sets are all of $G$.

@@ -47,6 +47,15 @@ def test_rules_that_compare_with_the_base():
     assert rules([dict(tech, details={"instances": ["t.a"]})], [tech])[1] == {"instances"}
 
 
+def test_remarks_may_follow_the_square():
+    parts = [{"id": "argument", "title": "The argument"}, {"id": "remarks", "title": "Remarks"}]
+    good = "*The argument*\n\nSo. $\\blacksquare$\n\n*Remarks*\n\nFiniteness was not used."
+    bad = "*The argument*\n\nSo.\n\n*Remarks*\n\nFiniteness was not used. $\\blacksquare$"
+    base = {"id": "t.p", "kind": "proof", "title": "T", "parts": parts}
+    assert "square" not in rules([dict(base, body=good)])[0]
+    assert "square" in rules([dict(base, body=bad)])[0]
+
+
 def test_a_new_mention_needs_a_link():
     assert rules([dict(NEW, requires=LINKS[:1])])[1] == {"unlinked"}
     # A mention the earlier body already made is not this edit's doing.

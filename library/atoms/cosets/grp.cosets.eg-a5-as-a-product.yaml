@@ -18,7 +18,13 @@ gist: A five-cycle subgroup and a point stabiliser give an exact factorisation.
 requires:
 - atom: grp.cosets.factorisation
   capability: read
-  reason: Identify what it means to cover the group by products.
+  reason: The conclusion, A_5 = AC with trivial intersection, is an exact factorisation in this sense.
+- atom: grp.cosets.factorisation-iff-count
+  capability: apply
+  reason: Turns 12 · 5 = 60 and the trivial intersection into A_5 = AC.
+- atom: grp.cosets.factorisation-reverses
+  capability: apply
+  reason: Gives A_5 = CA from A_5 = AC.
 parts:
 - id: factors
   title: The factors

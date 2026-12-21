@@ -87,11 +87,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Congruence modulo $H$ is an equivalence relation with classes the left cosets. Indeed $a^{-1}b\in H$ exactly when $aH=bH$ by [[grp.cosets.coset-equality]]. Equality of images is an equivalence relation. The class of $a$ is $aH$, since $a^{-1}b\in H$ says $b\in aH$, giving [[grp.cosets.coset-partitions]].
+  *Step 1.* Congruence modulo $H$ is an equivalence relation with classes the left cosets. Indeed $a^{-1}b\in H$ exactly when $aH=bH$ by [[grp.cosets.coset-equality]], and equality of cosets is reflexive, symmetric and transitive because equality is. The class of $a$ is $aH$, since $a^{-1}b\in H$ says $b\in aH$, giving [[grp.cosets.coset-partitions]].
 
   *Step 2.* The orbit of $H$ is $G/H$ and its stabiliser is $H$. Under [[grp.actions.coset-action]], $g$ takes $H$ to $gH$. This reaches every coset and returns to $H$ exactly when $g\in H$.
 
-  *Step 3.* Writing $m=[G:H]$, we have $|G|=m|H|$. Use [[grp.actions.orbit-stabiliser.proof-count-fibres]] for [[grp.actions.orbit-stabiliser-finite-count]]. It counts elements of $G$ according to the point they reach. The fibre over $gH$ is $\{u:uH=gH\}=gH$ itself, so we are counting the very partition used in [[grp.cosets.lagrange.proof-cosets-equal-size]]. Each fibre is a translate of the stabiliser and has its size by translation, independently of any divisibility conclusion. The $m$ fibres thus have $|H|$ elements each.
+  *Step 3.* Writing $m=[G:H]$, we have $|G|=m|H|$. Use [[grp.actions.orbit-stabiliser.proof-count-fibres]] for [[grp.actions.orbit-stabiliser-finite-count]]. It counts elements of $G$ according to the point they reach. The fibre over $gH$ is $\lbrace u:uH=gH\rbrace=gH$ itself, so we are counting the very partition used in [[grp.cosets.lagrange.proof-cosets-equal-size]]. Each fibre is a translate of the stabiliser and has its size by translation, independently of any divisibility conclusion. The $m$ fibres thus have $|H|$ elements each.
 
   *Step 4.* The order $|H|$ divides $|G|$ and both coset counts equal $|G|/|H|$. The product proves divisibility. Divide by $|H|>0$ to recover $m$. Inversion sends $gH$ bijectively to $Hg^{-1}$ and pairs the two families by [[grp.cosets.left-right-bijection]]. $\blacksquare$
 lean:

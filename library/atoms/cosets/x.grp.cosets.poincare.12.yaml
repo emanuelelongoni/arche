@@ -41,14 +41,18 @@ exercises:
 parts:
 - id: setting
   title: The setting
-  reason: Both products arise from grouping three subgroups.
 - id: task-a
   title: (a)
-  reason: Consider products that are already subgroups.
 - id: task-b
   title: (b)
-  reason: Seek hypotheses ensuring those products are subgroups.
+  reason: The hypotheses of part (a) are to be derived from conditions that are easier to check.
 requires:
 - atom: grp.cosets.index
   capability: read
-  reason: The indices count cosets of the specified subgroups.
+  reason: The identity of part (a) relates six indices.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The hypotheses are that the product sets $AB$ and $(A\cap B)C$ are subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (b) assumes that $C$ is normal in $G$.

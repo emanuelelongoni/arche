@@ -44,7 +44,10 @@ relations:
 requires:
 - atom: grp.actions.orbit
   capability: read
-  reason: Restricting the acting group changes which points are reachable from one another.
+  reason: The two orbits of the subgroup of order two are computed directly.
 - atom: grp.actions.transitive-action
   capability: read
-  reason: Transitivity is assumed for the ambient action.
+  reason: The whole group $S_3$ must be seen to act transitively for the example to refute the claim.
+- atom: grp.actions.pair-cosets-of-s3-and-d4
+  capability: read
+  reason: The coset calculation identifies the three points with the cosets of the subgroup, as that pair of examples does.

@@ -46,17 +46,14 @@ parts:
   reason: The same symmetries act on three different sets.
 - id: task-a
   title: (a)
-  reason: A vertex gives the basic action.
 - id: task-b
   title: (b)
-  reason: A diagonal can be preserved by exchanging its endpoints.
 - id: task-c
   title: (c)
-  reason: A triangle tests preservation of an entire subset.
 requires:
 - atom: grp.actions.orbit
   capability: read
-  reason: The orbit records all possible destinations.
+  reason: For a vertex, a long diagonal and a triangle in turn, the size of its orbit under the twelve symmetries is asked.
 - atom: grp.actions.stabiliser
   capability: read
-  reason: The stabiliser records the elements leaving a point unchanged.
+  reason: The symmetries to be listed are those that carry the chosen vertex, diagonal or triangle to itself.

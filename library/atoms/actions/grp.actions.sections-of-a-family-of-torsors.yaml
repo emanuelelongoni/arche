@@ -7,15 +7,15 @@ body: |-
 
   Let $p:E\to B$ be a family of $D$-torsors as in [[grp.actions.family-of-torsors]]. For a section $s$, the map
   $$\Phi_s \colon B \times D \to E, \qquad \Phi_s(b, x) = x \cdot s(b),$$
-  is a bijection. It is equivariant, and it lies over $B$: $p(\Phi_s(b, x)) = b$.
+  is a bijection. It is equivariant for the standard left action $d\cdot(b,x)=(b,dx)$ on $B\times D$, and it lies over $B$: $p(\Phi_s(b, x)) = b$.
 
   *2. Recovering a section*
 
-  For such a family $p:E\to B$, consider $B\times D$ with the standard left action. Every equivariant map $\Psi \colon B \times D \to E$ with $p(\Psi(b, x)) = b$ for all $(b, x)$ equals $\Phi_s(b,x)=x\cdot s(b)$ pointwise for exactly one section $s$, namely $s(b) = \Psi(b, e)$. In particular such a $\Psi$ is a bijection.
+  Let $p:E\to B$ be a family of $D$-torsors as in [[grp.actions.family-of-torsors]], and give $B\times D$ the standard left action $d\cdot(b,x)=(b,dx)$. For a section $s$ write $\Phi_s(b,x)=x\cdot s(b)$. Every equivariant map $\Psi \colon B \times D \to E$ with $p(\Psi(b, x)) = b$ for all $(b, x)$ equals $\Phi_s$ for exactly one section $s$, namely $s(b) = \Psi(b, e)$. In particular such a $\Psi$ is a bijection.
 
   *3. The difference between lifts*
 
-  For a family of $D$-torsors $p:E\to B$, suppose one lift is given. Let $u \colon Y \to B$ be a map and $\tilde u$ a lift of $u$. The lifts of $u$ are exactly the maps $y \mapsto c(y) \cdot \tilde u(y)$ for functions $c \colon Y \to D$, and each lift arises from exactly one $c$. For $u = \mathrm{id}_B$: once one section $s$ is chosen, the sections of $p$ are the maps $b \mapsto c(b) \cdot s(b)$, one for each function $c \colon B \to D$. So the set of sections is a torsor for the group of all functions $B \to D$ under pointwise multiplication, acting by $(c \cdot s)(b) = c(b) \cdot s(b)$.
+  Let $p:E\to B$ be a family of $D$-torsors as in [[grp.actions.family-of-torsors]], let $u \colon Y \to B$ be a map, and suppose one lift $\tilde u$ of $u$ is given. The lifts of $u$ are exactly the maps $y \mapsto c(y) \cdot \tilde u(y)$ for functions $c \colon Y \to D$, and each lift arises from exactly one $c$. For $u = \mathrm{id}_B$: once one section $s$ is chosen, the sections of $p$ are the maps $b \mapsto c(b) \cdot s(b)$, one for each function $c \colon B \to D$. So the set of sections is a torsor for the group of all functions $B \to D$ under pointwise multiplication, acting by $(c \cdot s)(b) = c(b) \cdot s(b)$.
 source:
   path: library/evidence/uniform-fibres-actions.md
   original: true

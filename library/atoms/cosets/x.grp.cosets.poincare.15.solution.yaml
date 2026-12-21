@@ -3,21 +3,25 @@ kind: solution
 cluster: cosets
 status: draft
 body: |-
+  *Answer*
+
+  $R(\mathbb{Z}) = \lbrace 0 \rbrace$, $R(\mathbb{Q}) = \mathbb{Q}$ and $R(\mathbb{Z} \times \mathbb{Q}) = \lbrace 0 \rbrace \times \mathbb{Q}$.
+
   *The idea*
 
   Separate the integer coordinate by finite quotients and test whether the rational coordinate can survive in such a quotient.
 
   *The argument*
 
-  **Answer.** $R(\mathbb{Z}) = \lbrace 0 \rbrace$, $R(\mathbb{Q}) = \mathbb{Q}$ and $R(\mathbb{Z} \times \mathbb{Q}) = \lbrace 0 \rbrace \times \mathbb{Q}$.
+  *Step 1.* $R(\mathbb{Z}) = \lbrace 0 \rbrace$. The subgroups $n\mathbb{Z}$, $n \ge 1$, have finite index and meet only in $0$ ([[grp.cosets.false-infinite-intersection-finite-index]]).
 
-  *Step 1.* The subgroups $n\mathbb{Z}$, $n \ge 1$, have finite index and meet only in $0$ ([[grp.cosets.false-infinite-intersection-finite-index]]).
+  *Step 2.* $R(\mathbb{Q}) = \mathbb{Q}$, because $\mathbb{Q}$ is its only subgroup of finite index. Let $H$ have finite index $n$ in $\mathbb{Q}$, and let $x \in \mathbb{Q}$. Put $y = x / n!$. In additive notation, [[grp.cosets.power-lands-in-finite-index]] says that $ky \in H$ for some $k$ with $1 \le k \le n$. Since $k$ divides $n!$, the element $x = n!\,y = (n!/k)(ky)$ is a sum of copies of $ky$, so $x \in H$. So $H = \mathbb{Q}$: the only subgroup of finite index is $\mathbb{Q}$ itself, and $R(\mathbb{Q}) = \mathbb{Q}$.
 
-  *Step 2.* Let $H$ have finite index $n$ in $\mathbb{Q}$, and let $x \in \mathbb{Q}$. Put $y = x / n!$. In additive notation, [[grp.cosets.power-lands-in-finite-index]] says that $ky \in H$ for some $k$ with $1 \le k \le n$. Since $k$ divides $n!$, the element $x = n!\,y = (n!/k)(ky)$ is a sum of copies of $ky$, so $x \in H$. So $H = \mathbb{Q}$: the only subgroup of finite index is $\mathbb{Q}$ itself, and $R(\mathbb{Q}) = \mathbb{Q}$.
+  *Step 3.* $R(\mathbb{Z} \times \mathbb{Q}) = \lbrace 0 \rbrace \times \mathbb{Q}$. Let $H$ have finite index in $G = \mathbb{Z} \times \mathbb{Q}$, and let $Q_0 = \lbrace 0 \rbrace \times \mathbb{Q}$. By [[grp.cosets.index-of-intersection]], $[Q_0 : Q_0 \cap H] \le [G:H]$, which is finite. The bijection $(0, q) \mapsto q$ from $Q_0$ to $\mathbb{Q}$ respects addition, so it carries $Q_0 \cap H$ to a subgroup of $\mathbb{Q}$ of the same finite index, which is all of $\mathbb{Q}$, because $\mathbb{Q}$ has no other subgroup of finite index, as was just shown. So $Q_0 \subseteq H$ for every such $H$, and $Q_0 \subseteq R(G)$. Conversely, the subgroups $n\mathbb{Z} \times \mathbb{Q}$ have index $n$, and their intersection is $Q_0$. So $R(G) = Q_0$. $\blacksquare$
 
-  *Step 3.* Let $H$ have finite index in $G = \mathbb{Z} \times \mathbb{Q}$, and let $Q_0 = \lbrace 0 \rbrace \times \mathbb{Q}$. By [[grp.cosets.index-of-intersection]], $[Q_0 : Q_0 \cap H] \le [G:H]$, which is finite. The bijection $(0, q) \mapsto q$ from $Q_0$ to $\mathbb{Q}$ respects addition, so it carries $Q_0 \cap H$ to a subgroup of $\mathbb{Q}$ of the same finite index, which is all of $\mathbb{Q}$ by divisibility of the additive rationals. So $Q_0 \subseteq H$ for every such $H$, and $Q_0 \subseteq R(G)$. Conversely, the subgroups $n\mathbb{Z} \times \mathbb{Q}$ have index $n$, and their intersection is $Q_0$. So $R(G) = Q_0$.
+  *What else a reader might find*
 
-  *What else a reader might find.* A group with $R(G)$ trivial is called residually finite: its elements are told apart by its finite quotients (by [[x.grp.cosets.poincare.14]], which gives a finite-index normal subgroup inside each finite-index subgroup, so the subgroups of finite index may be taken normal). $\mathbb{Z}$ and every finite group are residually finite, and $\mathbb{Q}$ is as far from it as possible. By Poincaré's inequality every finite set of subgroups of finite index meets in a subgroup of finite index, but $R(G)$ itself need not have finite index ([[grp.cosets.false-infinite-intersection-finite-index]]). A reader might also look for a description of $R(G)$ for other abelian groups, such as $\mathbb{Z} \times \mathbb{Q}/\mathbb{Z}$. $\blacksquare$
+  A group with $R(G)$ trivial is called residually finite: its elements are told apart by its finite quotients (by [[x.grp.cosets.poincare.14]], which gives a finite-index normal subgroup inside each finite-index subgroup, so the subgroups of finite index may be taken normal). $\mathbb{Z}$ and every finite group are residually finite, and $\mathbb{Q}$ is as far from it as possible. By Poincaré's inequality every finite set of subgroups of finite index meets in a subgroup of finite index, but $R(G)$ itself need not have finite index ([[grp.cosets.false-infinite-intersection-finite-index]]). A reader might also look for a description of $R(G)$ for other abelian groups, such as $\mathbb{Z} \times \mathbb{Q}/\mathbb{Z}$.
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 774
@@ -33,7 +37,6 @@ references:
 - grp.cosets.index-of-intersection
 - grp.cosets.power-lands-in-finite-index
 - grp.foundations.q-no-maximal-subgroup
-- tech.test-against-infinite-groups
 - x.grp.cosets.poincare.14
 annotations:
   related_uses:
@@ -56,16 +59,25 @@ hypotheses:
   - s2
   - s3
 parts:
+- id: answer
+  title: Answer
 - id: idea
   title: The idea
   reason: Multiples behave differently in the two additive groups.
 - id: argument
   title: The argument
   reason: The two separate calculations give both inclusions for the product.
+- id: remarks
+  title: What else a reader might find
+  reason: The three answers are the two extremes of residual finiteness and a mixture of them.
 requires:
 - atom: grp.cosets.power-lands-in-finite-index
   capability: apply
-  reason: A suitable multiple belongs to the subgroup.
+  reason: Puts a multiple $ky$ with $1\le k\le n$ inside a subgroup of index $n$.
 - atom: grp.cosets.index-of-intersection
   capability: apply
-  reason: Restrict a finite-index subgroup to a factor.
+  reason: Bounds $[Q_0:Q_0\cap H]$ by the finite index $[G:H]$.
+relations:
+- relation: uses
+  target: x.grp.cosets.poincare.14
+  reason: The closing remark uses it to take the subgroups of finite index normal.

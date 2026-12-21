@@ -5,24 +5,24 @@ status: draft
 body: |-
   *The idea*
 
-  Let $H,K$ be subgroups of a group $G$. Inverting the set $HK$ reverses the factors: $(HK)^{-1} = K^{-1} H^{-1} = KH$. A subgroup equals its own inverse, so a subgroup $HK$ must equal $KH$; and if $HK = KH$, the rules for products of subsets show at once that $HK$ is closed.
+  Let $H,K$ be subgroups of a group $G$. Inverting the set $HK$ reverses the factors: $(HK)^{-1} = K^{-1} H^{-1} = KH$. A subgroup equals its own inverse, so a subgroup $HK$ must equal $KH$; and if $HK = KH$, the rules for products of subsets show at once that $HK$ is closed. The conditions are labelled (a) to (e) as in [[grp.cosets.product-is-subgroup]].
 
   *The argument*
 
-  *Step 1.* By the rules for products of subsets ([[grp.cosets.set-product-laws]]),
+  *Step 1.* Inverting $HK$ gives $KH$. By the rules for products of subsets ([[grp.cosets.set-product-laws]]),
   $$(HK)^{-1} = K^{-1} H^{-1} = KH . \qquad (\ast)$$
 
-  *Step 2.* Suppose $HK$ is a subgroup. A subgroup $X$ satisfies $X^{-1} = X$, by rule 5 of [[grp.cosets.set-product-laws]]. So if $HK$ is a subgroup, $HK = (HK)^{-1} = KH$ by $(\ast)$.
+  *Step 2.* (a) implies (e). Suppose $HK$ is a subgroup. A subgroup $X$ satisfies $X^{-1} = X$, by rule 5 of [[grp.cosets.set-product-laws]]. So if $HK$ is a subgroup, $HK = (HK)^{-1} = KH$ by $(\ast)$.
 
-  *Step 3.* Conversely suppose $HK = KH$. The set $HK$ contains $e = ee$. It is closed under products, because, using rules 1 and 5 of [[grp.cosets.set-product-laws]],
+  *Step 3.* (e) implies (a). Conversely suppose $HK = KH$. The set $HK$ contains $e = ee$. It is closed under products, because, using rules 1 and 5 of [[grp.cosets.set-product-laws]],
   $$(HK)(HK) = H(KH)K = H(HK)K = (HH)(KK) = HK .$$
   It is closed under inverses, because $(HK)^{-1} = KH = HK$ by $(\ast)$. So $HK$ is a subgroup.
 
-  *Step 4.* Taking inverses of all elements preserves inclusions between sets. If $KH \subseteq HK$, then $(KH)^{-1} \subseteq (HK)^{-1}$, which by $(\ast)$ and the same rule with $H$ and $K$ exchanged says $HK \subseteq KH$; so $HK = KH$. The case (c) is the same with the roles of $H$ and $K$ exchanged.
+  *Step 4.* (b) implies (e), and (c) implies (e). Taking inverses of all elements preserves inclusions between sets. If $KH \subseteq HK$, then $(KH)^{-1} \subseteq (HK)^{-1}$, which by $(\ast)$ and the same rule with $H$ and $K$ exchanged says $HK \subseteq KH$; so $HK = KH$. The case (c) is the same with the roles of $H$ and $K$ exchanged.
 
-  *Step 5.* Exchanging $H$ and $K$ in the two subgroup implications gives precisely the equivalence of $KH$ being a subgroup with $KH=HK$. Thus the subgroup tests and both inclusions are all equivalent.
+  *Step 5.* (d) is equivalent to (e), and so all five conditions are equivalent. Exchanging $H$ and $K$ in Steps 2 and 3 gives precisely the equivalence of $KH$ being a subgroup with $KH=HK$. Each of the inclusions (b) and (c) is half of (e). Thus the subgroup tests and both inclusions are all equivalent.
 
-  *Step 6.* Suppose $HK$ is a subgroup. It contains $H$ and $K$. Any subgroup containing $H$ and $K$ contains every product $hk$, so it contains $HK$. So $HK$ is the smallest subgroup containing both, which is the join ([[grp.foundations.join-of-subgroups]]). $\blacksquare$
+  *Step 6.* When the conditions hold, $HK$ is the join of $H$ and $K$. Suppose $HK$ is a subgroup. It contains $H$ and $K$. Any subgroup containing $H$ and $K$ contains every product $hk$, so it contains $HK$. So $HK$ is the smallest subgroup containing both, which is the join ([[grp.foundations.join-of-subgroups]]). $\blacksquare$
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 208
@@ -35,6 +35,7 @@ cited_uses:
 proves: grp.cosets.product-is-subgroup
 scope_review: reconciled
 references:
+- grp.cosets.product-is-subgroup
 - grp.cosets.product-set
 - grp.cosets.set-product-laws
 - grp.foundations.join-of-subgroups

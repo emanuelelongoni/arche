@@ -14,16 +14,16 @@ references: []
 requires:
 - atom: grp.actions.action
   capability: read
-  reason: Specifies a left action.
+  reason: The map sends a group element to the point it carries $x$ to, in a left action.
 - atom: grp.actions.orbit
   capability: read
-  reason: Identifies the target of the map.
+  reason: The orbit of $x$ is the set the map lands in and fills.
 - atom: grp.actions.stabiliser
   capability: read
-  reason: Identifies the subgroup H.
+  reason: The cosets in the domain are those of the stabiliser $G_x$.
 - atom: grp.cosets.coset
   capability: read
-  reason: The domain consists of left cosets.
+  reason: The domain is the set of left cosets of that subgroup, and the map is defined on a coset through a representative.
 relations:
 - relation: implies-in-context
   target: grp.actions.orbit-stabiliser-index

@@ -17,7 +17,7 @@ Rules for the body:
 - **No reference to position or to a page.** No "above", "below", "Exercise 6", "the previous proof". Mention another atom only as `[[atom-id]]`, which the reader shows as that atom's title. In an atom with a `title`, every such reference must resolve.
 - **A statement names its hypotheses before its conclusion.**
 - **A list is set as a list**, with (a), (b), (c) each on its own line.
-- **A proof ends with `$\blacksquare$`** and nothing after it.
+- **A proof has one `$\blacksquare$`, where its argument ends.** Only a last part `remarks` may follow it.
 - **One letter means one thing** within an atom.
 - **A longer atom is divided into parts**, and each part or step opens by saying what it does.
 - **The prose is for a learner**: a serious adult meeting the idea for the first time. It is patient and exact, and it gives the reason for a step before the step. It is never chatty.
@@ -30,7 +30,7 @@ Rules for the body:
 | `hypotheses` | Each hypothesis of the statement proved, with `used_in`: the steps whose own argument uses it, directly or through a result the step cites. A hypothesis that is not used has `used_in: []` and a `note` saying so. | Steps exist; an unused hypothesis has a note. Needs `steps`. |
 | `techniques` | Each technique used: `atom`, `citation`, and `span`, which is `whole`, one step `[s3]`, or a range `[s1, s3]`. Spans may nest and overlap. | A span names real steps and a technique atom. |
 
-The usual parts of a proof are `idea`, `argument` and, where there is something to say, `remarks`. Step ids follow the order of the body, and a note or citation names a step by its id. A solution opens with a part `answer` that states the answer to every part of its problem; the argument follows.
+The usual parts of a proof are `idea`, `argument` and, where there is something to say, a last part `remarks` (what the proof did not use, how it compares with another, what it leaves open), which comes after the square. Step ids follow the order of the body, and a note or citation names a step by its id. A solution opens with a part `answer` that states the answer to every part of its problem; the argument follows.
 
 ## Techniques
 

@@ -5,15 +5,17 @@ status: draft
 body: |-
   *The idea*
 
-  Two elements of $G$ send $x$ to the same point exactly when they lie in the same left coset of $G_x$. So counting the points of the orbit is counting the cosets.
+  Let $G$ act on $X$ on the left and let $x\in X$, with stabiliser $G_x$ and orbit $G\cdot x$. Two elements of $G$ send $x$ to the same point exactly when they lie in the same left coset of $G_x$. So counting the points of the orbit is counting the cosets.
 
   *The argument*
 
-  *Step 1.* By [[grp.actions.orbit-stabiliser-bijection]] the map $gG_x \mapsto g \cdot x$ is a bijection from the set $G/G_x$ of left cosets to the orbit $G \cdot x$.
+  *Step 1.* The cosets of $G_x$ are paired with the points of the orbit. By [[grp.actions.orbit-stabiliser-bijection]] the map $gG_x \mapsto g \cdot x$ is a bijection from the set $G/G_x$ of left cosets to the orbit $G \cdot x$.
 
-  *Step 2.* Sets in bijection have the same cardinal, so $|G \cdot x| = |G/G_x|$. The index $[G : G_x]$ is by definition the cardinal of $G/G_x$ ([[grp.cosets.index]]). Hence $|G \cdot x| = [G : G_x]$.
+  *Step 2.* The two sets have the same size, which is the index. Sets in bijection have the same cardinal, so $|G \cdot x| = |G/G_x|$. The index $[G : G_x]$ is by definition the cardinal of $G/G_x$ ([[grp.cosets.index]]). Hence $|G \cdot x| = [G : G_x]$. $\blacksquare$
 
-  The comparison is one of cardinals, so it remains valid for infinite orbits. For infinite $G$ the index counts cosets directly. There is no division of infinite orders. $\blacksquare$
+  *Where finiteness enters*
+
+  Nowhere. Step 2 compares cardinals, so the equality holds for infinite orbits as well. No division takes place: for infinite $G$ the index is a count of cosets, not a quotient of orders.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 178
@@ -62,3 +64,6 @@ parts:
 - id: argument
   title: The argument
   reason: Taking cardinalities of this bijection requires no finiteness.
+- id: remarks
+  title: Where finiteness enters
+  reason: The statement is about cardinals, and a reader used to the formula with orders will look for a division.

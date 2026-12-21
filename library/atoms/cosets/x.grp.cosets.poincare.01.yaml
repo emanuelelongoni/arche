@@ -33,11 +33,13 @@ exercises:
 parts:
 - id: task-a
   title: (a)
-  reason: Integer multiples give a direct index computation.
 - id: task-b
   title: (b)
   reason: The order-thirty example supplies only subgroup orders.
 requires:
 - atom: grp.cosets.index
   capability: read
-  reason: The indices count cosets of the specified subgroups.
+  reason: Part (a) asks for the index of an intersection in $\mathbb{Z}$ and compares it with the product of two indices.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Part (a) asks for the sums $6\mathbb{Z}+10\mathbb{Z}$ and $6\mathbb{Z}+35\mathbb{Z}$, and part (b) for the size of the product set $HK$.

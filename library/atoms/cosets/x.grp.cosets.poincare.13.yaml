@@ -45,7 +45,6 @@ parts:
   reason: The displayed condition singles out a pair.
 - id: task-a
   title: (a)
-  reason: Test whether the order actually matters.
 - id: task-b
   title: (b)
   reason: Compare simultaneous coverage with pairwise coverage.
@@ -55,4 +54,11 @@ parts:
 requires:
 - atom: grp.cosets.index
   capability: read
-  reason: The indices count cosets of the specified subgroups.
+  reason: The equality under study is between $[G:A\cap B\cap C]$ and the product of the three indices.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Every condition proposed says that some product set is all of $G$.
+relations:
+- relation: uses
+  target: x.grp.cosets.poincare.11
+  reason: The setting quotes, in full, the criterion for equality proved there.

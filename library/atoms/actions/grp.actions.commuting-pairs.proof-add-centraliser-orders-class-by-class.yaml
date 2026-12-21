@@ -5,17 +5,17 @@ status: draft
 body: |-
   *The idea*
 
-  Centralisers in a large class are correspondingly small. The two sizes multiply to the group order.
+  Let $G$ be a finite group with $k$ conjugacy classes. Every class contributes exactly $|G|$ to the sum of the centraliser orders: the elements of a large class have correspondingly small centralisers, and the two sizes multiply to the group order.
 
   *The argument*
 
-  *Step 1.* The count is $\sum_x|C_G(x)|$. Fix $x$. The allowed second coordinates are the elements commuting with $x$.
+  *Step 1.* The number of commuting pairs is $\sum_{x \in G} |C_G(x)|$. For a fixed $x$, the pairs $(x, y)$ with $xy = yx$ are the pairs with $y \in C_G(x)$, so there are $|C_G(x)|$ of them. Every commuting pair has exactly one first entry, so adding over $x$ counts each pair once.
 
-  *Step 2.* Each conjugacy class $C$ contributes $|G|$. For $x\in C$, [[grp.actions.orbit-stabiliser-finite-count]] applied to conjugation gives $|C||C_G(x)|=|G|$. There are $|C|$ terms of this same size.
+  *Step 2.* Each conjugacy class $C$ contributes $|G|$ to this sum. Conjugation is an action of $G$ on itself whose orbits are the classes and in which the stabiliser of $x$ is $C_G(x)$ ([[grp.actions.conjugation-action-properties]]). For $x$ in a class $C$, [[grp.actions.orbit-stabiliser-finite-count]] applied to this action gives $|C| \cdot |C_G(x)| = |G|$, so $|C_G(x)| = |G| / |C|$. The $|C|$ elements of $C$ therefore contribute $|C|\cdot|G|/|C| = |G|$ in total.
 
-  *Step 3.* The total is $k|G|$. The $k$ classes partition $G$.
+  *Step 3.* The sum is $k|G|$. The classes partition $G$ ([[grp.actions.orbits-partition]]), so the sum over $G$ is the sum of the contributions of the classes. There are $k$ classes, each contributing $|G|$.
 
-  *Step 4.* The average centraliser order is $k$ and the commuting probability is $k/|G|$. Divide the count by $|G|$ for the average and by $|G|^2$ for the probability. $\blacksquare$
+  *Step 4.* The average centraliser order is $k$ and the commuting probability is $k/|G|$. Divide the count $k|G|$ by the number $|G|$ of elements for the average, and by the number $|G|^2$ of ordered pairs for the probability. $\blacksquare$
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 333
@@ -31,7 +31,9 @@ references:
 - grp.actions.class-size-finite-order
 - grp.actions.commuting-pairs
 - grp.actions.conjugacy-class
+- grp.actions.conjugation-action-properties
 - grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbits-partition
 annotations:
   uses_note:
   - '[[grp.actions.class-size-is-centraliser-index]], [[grp.actions.conjugacy-class]].'
@@ -48,7 +50,7 @@ requires:
   capability: apply
   reason: Use that the product of the class size and the centraliser order is the whole group order.
 title: Adding one conjugacy class at a time
-gist: Summing stabiliser sizes over conjugacy classes gives one group order per class.
+gist: The centraliser orders add up to one group order for each conjugacy class, which gives the count of commuting pairs.
 steps:
 - id: s1
   output: The count is $\sum_x|C_G(x)|$.
@@ -82,10 +84,10 @@ techniques:
 parts:
 - id: idea
   title: The idea
-  reason: Commutation can be tested one element at a time.
+  reason: It says why the class, and not the single element, is the unit in which centraliser orders add up evenly.
 - id: argument
   title: The argument
-  reason: Centralisers change with the element but their sizes are constant within a class.
+  reason: It sorts the commuting pairs by first entry and then gathers the first entries into classes.
 lean:
   path: lean/Arche/Lessons/Cosets/CentreAndCentralisers.lean
   declaration: Arche.Lessons.Cosets.CentreAndCentralisers.centreExercise17CommutingPairsByClasses

@@ -5,19 +5,19 @@ status: draft
 body: |-
   *The idea*
 
-  Let $H,K$ be subgroups of a group $G$. A pair of cosets remembers exactly one coset of the intersection when the two entries meet.
+  Let $H,K$ be subgroups of a group $G$. Send each coset of $H \cap K$ to the coset of $H$ and the coset of $K$ that contain it. Different cosets go to different pairs, so there are at most as many cosets of $H \cap K$ as pairs.
 
   *The argument*
 
-  *Step 1.* Two elements represent the same $(H\cap K)$-coset precisely when both coset labels agree. By [[grp.cosets.intersection-of-cosets]] their difference must lie in both subgroups.
+  *Step 1.* Two elements represent the same coset of $H \cap K$ precisely when they represent the same coset of $H$ and the same coset of $K$. This is part 2 of [[grp.cosets.intersection-of-cosets]]: for $g, u \in G$, $g(H \cap K) = u(H \cap K)$ if and only if $gH = uH$ and $gK = uK$, because $g^{-1} u$ lies in $H \cap K$ exactly when it lies in $H$ and in $K$.
 
-  *Step 2.* $\psi(g(H\cap K))=(gH,gK)$ is well defined. Changing representatives preserves both entries.
+  *Step 2.* The rule $\psi(g(H \cap K)) = (gH, gK)$ is a well-defined map from $G/(H \cap K)$ to the set of pairs $G/H \times G/K$. A coset has many representatives, and the rule must give the same pair for each of them. The forward direction of Step 1 says that it does: if $g(H \cap K) = u(H \cap K)$, then $gH = uH$ and $gK = uK$.
 
-  *Step 3.* $\psi$ is injective. If $\psi(g(H\cap K))=\psi(u(H\cap K))$, then $gH=uH$ and $gK=uK$. Thus $g^{-1}u$ lies in both subgroups, so $g(H\cap K)=u(H\cap K)$.
+  *Step 3.* $\psi$ is injective. If $\psi(g(H \cap K)) = \psi(u(H \cap K))$, then $gH = uH$ and $gK = uK$, and the backward direction of Step 1 gives $g(H \cap K) = u(H \cap K)$.
 
-  *Step 4.* $[G:H\cap K]\le [G:H][G:K]$ and is finite. The product target has the displayed finite size.
+  *Step 4.* $[G : H \cap K] \le [G:H][G:K]$, and so it is finite. Suppose $[G:H]$ and $[G:K]$ are finite. The set of pairs has $[G:H][G:K]$ elements, and a set that injects into a finite set has at most as many elements.
 
-  *Step 5.* The finite family version holds. Use one coordinate for each subgroup. All coordinates agree precisely when the difference belongs to their intersection, and the finite product of the finite targets is finite. $\blacksquare$
+  *Step 5.* The intersection of finitely many subgroups of finite index has finite index, with index at most the product of theirs. The same argument, with one coordinate for each subgroup and tuples in place of pairs, is [[grp.cosets.poincare-several-subgroups.proof-inject-into-tuples]]: all coordinates of two tuples agree precisely when $g^{-1} u$ lies in every subgroup, and a product of finitely many finite sets is finite. $\blacksquare$
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 212

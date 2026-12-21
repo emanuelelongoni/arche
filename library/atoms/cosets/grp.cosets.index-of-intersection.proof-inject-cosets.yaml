@@ -5,25 +5,27 @@ status: draft
 body: |-
   *The idea*
 
-  Let $H,K$ be subgroups of a group $G$. For representatives in $H$ one of the two membership tests is automatic. This makes it possible to enlarge the subgroup in the coset label.
+  Let $H,K$ be subgroups of a group $G$. For two elements of $H$, being congruent modulo $K$ is the same as being congruent modulo $H \cap K$, because the element that measures the difference already lies in $H$.
 
   *The argument*
 
-  *Step 1.* For $h,h'\in H$, $h(H\cap K)=h'(H\cap K)$ exactly when $hK=h'K$. Use [[grp.cosets.coset-equality]]. The difference $h^{-1}h'$ already lies in $H$.
+  *Step 1.* For $h,h'\in H$, $h(H\cap K)=h'(H\cap K)$ exactly when $hK=h'K$. By [[grp.cosets.coset-equality]], applied once in the group $H$ to its subgroup $H \cap K$ and once in $G$ to $K$,
+  $$h(H \cap K) = h'(H \cap K) \iff h^{-1} h' \in H \cap K \iff h^{-1} h' \in K \iff hK = h'K .$$
+  The middle step holds because $h^{-1} h'$ lies in $H$ in any case, so it lies in $H \cap K$ exactly when it lies in $K$.
 
-  *Step 2.* $\varphi(h(H\cap K))=hK$ is well defined. Equal inputs give the same coset of $K$.
+  *Step 2.* $\varphi(h(H\cap K))=hK$ is well defined. Read from left to right, the chain of Step 1 says that the value $hK$ does not depend on which element $h$ of the coset $h(H \cap K)$ is used to name it.
 
-  *Step 3.* $\varphi$ is injective. The reverse implication recovers equality of the inputs.
+  *Step 3.* $\varphi$ is injective. Read from right to left, the chain says that equal values $hK=h'K$ come from equal cosets $h(H\cap K)=h'(H\cap K)$.
 
-  *Step 4.* The image consists of the $K$-cosets meeting $H$, equivalently those contained in $HK$. Each $hK$ contains $h$ and lies in the product. A coset meeting $H$ can be named by the point of contact. A coset in $HK$ contains some $hk$, hence equals $hK$.
+  *Step 4.* The image consists of the $K$-cosets meeting $H$, equivalently those contained in $HK$. Every value $hK$ with $h \in H$ contains $h$, so it meets $H$, and it is contained in $HK$. A coset of $K$ that meets $H$ at a point $h$ equals $hK$, so it is a value. And if a coset $gK$ is contained in $HK$, then $g = ge \in HK$, say $g = hk$, and $gK = hkK = hK$ is a value.
 
-  *Step 5.* $[H:H\cap K]\le [G:K]$ as cardinals. The injection itself gives the comparison.
+  *Step 5.* $[H:H\cap K]\le [G:K]$ as cardinals. The injection $\varphi$ is the comparison. This is statement 1 of the theorem, and nothing finite has been used.
 
-  *Step 6.* $\varphi$ is onto exactly when $HK=G$. All the cosets together cover $G$. They all occur exactly when the product contains every one of them.
+  *Step 6.* $\varphi$ is onto exactly when $HK=G$. By Step 4, $\varphi$ is onto exactly when every left coset of $K$ is contained in $HK$, and since the left cosets of $K$ cover $G$, that happens exactly when $HK = G$.
 
-  *Step 7.* If $[G:K]$ is finite, then $[H:H\cap K]$ is finite and at most $[G:K]$. The target of the injection is now finite.
+  *Step 7.* If $[G:K]$ is finite, then $[H:H\cap K]$ is finite and at most $[G:K]$. Let $[G:K] = n$. An injective map into a set of $n$ elements has a domain of at most $n$ elements.
 
-  *Step 8.* For finite $[G:K]$ the indices agree exactly when $HK=G$. An injection between finite sets of equal size is onto, and a bijection gives equal sizes. $\blacksquare$
+  *Step 8.* For finite $[G:K]$ the indices agree exactly when $HK=G$. An injective map between two finite sets of the same size is onto, and an injective map onto a finite set has a domain of the same size as that set; so $[H : H \cap K] = n$ exactly when $\varphi$ is onto, which by Step 6 is exactly when $HK=G$. $\blacksquare$
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 178
@@ -107,7 +109,8 @@ techniques:
 parts:
 - id: idea
   title: The idea
-  reason: On the subgroup one membership test is automatic.
+  reason: The observation that the difference of two elements of H already lies in H is what all eight steps
+    rest on.
 - id: argument
   title: The argument
   reason: The image and cardinal comparison must be settled before invoking finiteness.

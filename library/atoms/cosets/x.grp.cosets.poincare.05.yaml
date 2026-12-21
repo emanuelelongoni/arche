@@ -3,8 +3,6 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
-  *Possible triples of indices*
-
   For each line, find a group $G$ and subgroups $H$ and $K$ with the stated indices, or show that none exist.
 
   | | $[G:H]$ | $[G:K]$ | $[G : H \cap K]$ |
@@ -37,11 +35,7 @@ exercises:
   capability: select
 - atom: grp.cosets.coprime-indices
   capability: select
-parts:
-- id: problem
-  title: Possible triples of indices
-  reason: Prescribed triples require either constructions or exclusions.
 requires:
 - atom: grp.cosets.index
   capability: read
-  reason: The indices count cosets of the specified subgroups.
+  reason: Each line of the table prescribes the indices of $H$, $K$ and $H\cap K$.

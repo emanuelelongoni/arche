@@ -5,21 +5,21 @@ status: draft
 body: |-
   *The idea*
 
-  The cosets inside one double coset form a single orbit. Count the cosets first, then the elements if their sizes are finite.
+  Let $H,K$ be subgroups of a group $G$ with $[G:K]$ finite, and let $R$ contain one representative of each double coset. Let $H$ act on the set $G/K$ of left cosets by $h\cdot gK=hgK$. The cosets inside one double coset form a single orbit. Count the cosets orbit by orbit first, then the elements when $G$ is finite.
 
   *The argument*
 
-  *Step 1.* Each $g\in R$ gives exactly one orbit representative $gK$ for $H$ on $G/K$. By the first assertion of [[grp.actions.orbits-on-cosets-are-double-cosets]], the orbits of $gK$ and $g'K$ coincide exactly when $HgK=Hg'K$. Every coset has a representative in $G$, so every orbit occurs.
+  *Step 1.* The cosets $gK$ with $g\in R$ represent each orbit of $H$ on $G/K$ exactly once. By part 1 of [[grp.actions.orbits-on-cosets-are-double-cosets]], the union of the orbit of $gK$ is the double coset $HgK$, so the orbits of $gK$ and $g'K$ coincide exactly when $HgK=Hg'K$. Every coset $xK$ lies in the orbit whose union is $HxK$, so every orbit occurs.
 
-  *Step 2.* The stabiliser of $gK$ is $H\cap gKg^{-1}$. For $h\in H$, $hgK=gK$ precisely when $g^{-1}hg\in K$.
+  *Step 2.* The stabiliser of $gK$ is $H\cap gKg^{-1}$. For $h\in H$, $hgK=gK$ precisely when $g^{-1}hg\in K$, that is, when $h\in gKg^{-1}$.
 
-  *Step 3.* The orbit of $gK$ has size $[H:H\cap gKg^{-1}]$. Apply [[grp.actions.orbit-stabiliser-bijection]]. The size therefore depends only on the orbit.
+  *Step 3.* The orbit of $gK$ has size $[H:H\cap gKg^{-1}]$. Apply [[grp.actions.orbit-stabiliser-bijection]] to the action of $H$ at the point $gK$, with the stabiliser of Step 2.
 
-  *Step 4.* $[G:K]=\sum_{g\in R}[H:H\cap gKg^{-1}]$. The finite coset space is partitioned into these orbits by [[grp.actions.orbit-equation]].
+  *Step 4.* $[G:K]=\sum_{g\in R}[H:H\cap gKg^{-1}]$. The finite set $G/K$ is the disjoint union of the orbits of $H$; this is [[grp.actions.orbit-equation]] for that action, with the orbit representatives of Step 1 and the orbit sizes of Step 3.
 
-  *Step 5.* For finite $G$, $|G|=\sum_{g\in R}[H:H\cap gKg^{-1}]|K|$. Multiply by $|K|$ and apply [[grp.cosets.lagrange]] in $G$.
+  *Step 5.* For finite $G$, $|G|=\sum_{g\in R}[H:H\cap gKg^{-1}]|K|$. Multiply the equation of Step 4 by $|K|$ and use $|G|=[G:K]\,|K|$, which is [[grp.cosets.lagrange]] in $G$.
 
-  *Step 6.* $|G|=\sum_{g\in R}|H|\,|K|/|H\cap gKg^{-1}|$. Apply [[grp.cosets.lagrange]] inside $H$ to each stabiliser. Changing the representative conjugates the overlap inside $H$ by [[grp.cosets.double-coset-overlap-conjugate]], so each summand stays unchanged. $\blacksquare$
+  *Step 6.* $|G|=\sum_{g\in R}|H|\,|K|/|H\cap gKg^{-1}|$. Apply [[grp.cosets.lagrange]] inside $H$ to each stabiliser: $[H:H\cap gKg^{-1}]=|H|/|H\cap gKg^{-1}|$. The sum does not depend on the choice of $R$: changing the representative conjugates the overlap inside $H$ by [[grp.cosets.double-coset-overlap-conjugate]], so each summand stays unchanged. $\blacksquare$
 source:
   path: migration/source/blueprint/grp.cosets.yaml
 references:
@@ -30,18 +30,27 @@ references:
 - grp.cosets.lagrange
 requires:
 - atom: grp.actions.orbits-on-cosets-are-double-cosets
-  reason: Use the stabiliser and the size of each orbit on G/K.
+  reason: Its first part matches the orbits of H on G/K with the double cosets.
   capability: apply
 - atom: grp.cosets.lagrange
   reason: Write the finite subgroup index as a quotient of orders.
   capability: apply
+- atom: grp.actions.orbit-stabiliser-bijection
+  capability: apply
+  reason: Turns the stabiliser of the coset gK into the size of its orbit under H.
+- atom: grp.actions.orbit-equation
+  capability: apply
+  reason: Adds the orbit sizes to the number of cosets of K.
+- atom: grp.cosets.double-coset-overlap-conjugate
+  capability: read
+  reason: Shows that each summand is the same for every representative of its double coset.
 proves: grp.cosets.double-coset-counting
 scope_review: reconciled
 title: Summing orbits on the coset space
 gist: Summing the sizes of subgroup orbits gives the index sum and the double-coset order sum.
 steps:
 - id: representatives
-  output: Each $g\in R$ gives exactly one orbit representative $gK$ for $H$ on $G/K$.
+  output: The cosets $gK$ with $g\in R$ represent each orbit of $H$ on $G/K$ exactly once.
 - id: p1
   output: The stabiliser of $gK$ is $H\cap gKg^{-1}$.
 - id: p2

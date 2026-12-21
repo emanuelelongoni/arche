@@ -68,7 +68,7 @@ body: |-
 
   *Step 2.* At $e_H$ the orbit map is $f$ and the stabiliser is $\ker f$. Evaluating gives $g\cdot e_H=f(g)$. This equals $e_H$ precisely when $g\in\ker f$.
 
-  *Step 3.* A homomorphic orbit map must have normal point stabiliser. Suppose $G$ acts on $X$ and $g\mapsto g\cdot x$ is a homomorphism for some group law on its target. The image of $e_G$ must be the target identity. It is $x$, so its kernel is exactly $G_x$. By [[grp.homs.kernel-normal]] this subgroup is normal. The argument uses only the target point $x$, so it also applies with codomain the orbit. $\blacksquare$
+  *Step 3.* A homomorphic orbit map must have normal point stabiliser. Suppose $G$ acts on $X$ and $g\mapsto g\cdot x$ is a homomorphism for some group law on its target. A homomorphism sends $e_G$ to the identity of its target, and the orbit map sends $e_G$ to $e_G\cdot x=x$. So $x$ is the identity for that group law, and the kernel of the orbit map is $\{g\in G:g\cdot x=x\}=G_x$. By [[grp.homs.kernel-normal]] this subgroup is normal. The argument uses the target only through its identity $x$, so it applies equally when the group law is given on the orbit $G\cdot x$ instead of on all of $X$. $\blacksquare$
 lean:
   path: lean/Arche/Lessons/Actions/OrbitCoordinates.lean
   declaration: Arche.Lessons.Actions.OrbitCoordinates.atIdentity

@@ -3,15 +3,17 @@ kind: solution
 cluster: cosets
 status: draft
 body: |-
+  *Answer*
+
+  $(HK)^{-1} = K^{-1} H^{-1} = KH = HK$.
+
   *The idea*
 
   Check inversion of a product before using the permuting hypothesis.
 
   *The argument*
 
-  **Answer.** $(HK)^{-1} = K^{-1} H^{-1} = KH = HK$.
-
-  *Step 1.* In words: the inverse of an element $hk$ is $k^{-1} h^{-1}$, which lies in $KH$ because $k^{-1} \in K$ and $h^{-1} \in H$; and $KH = HK$ by hypothesis. The first equality is rule 3 of [[grp.cosets.set-product-laws]] and the second is rule 5, applied to $H$ and to $K$. $\blacksquare$
+  *Step 1.* The set $HK$ is its own inverse. The inverse of an element $hk$ is $k^{-1} h^{-1}$, which lies in $KH$ because $k^{-1} \in K$ and $h^{-1} \in H$; and $KH = HK$ by hypothesis. The first equality is rule 3 of [[grp.cosets.set-product-laws]] and the second is rule 5, applied to $H$ and to $K$. $\blacksquare$
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 450
@@ -23,12 +25,12 @@ techniques:
   - s1
   citation: The inverse of a product has the opposite order of factors.
 references:
+- grp.cosets.factorisation-reverses
 - grp.cosets.left-right-bijection
-- grp.cosets.product-set
 - grp.cosets.set-product-laws
 annotations:
   related_uses:
-  - The reversal is rule 3 of [[grp.cosets.set-product-laws]].
+  - The same identity $(HK)^{-1} = KH$ proves [[grp.cosets.factorisation-reverses]], and the rule $(gH)^{-1} = H g^{-1}$ behind the bijection of [[grp.cosets.left-right-bijection]] is the same inversion rule with one factor a single element. The reversal is rule 3 of [[grp.cosets.set-product-laws]].
 title: Reversing the product under inversion
 gist: The missing equality follows from reversing the factors under inversion.
 steps:
@@ -39,6 +41,8 @@ hypotheses:
   used_in:
   - s1
 parts:
+- id: answer
+  title: Answer
 - id: idea
   title: The idea
   reason: Inversion acts on each product in reverse order.
@@ -48,4 +52,4 @@ parts:
 requires:
 - atom: grp.cosets.set-product-laws
   capability: apply
-  reason: Invert a product of two subsets.
+  reason: Rule 3 inverts the product, and rule 5 gives $H^{-1}=H$ and $K^{-1}=K$.

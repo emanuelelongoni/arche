@@ -40,11 +40,10 @@ parts:
   reason: The given rotations specify what may be assumed about the faces.
 - id: task-a
   title: (a)
-  reason: A face gives access to the order of the rotation group.
 - id: task-b
   title: (b)
-  reason: With that order known the vertex question can be addressed independently.
+  reason: The count of part (a) is available here, and nothing else about the solid is.
 requires:
-- atom: grp.actions.stabiliser
+- atom: grp.actions.orbit
   capability: read
-  reason: Fixing a face allows a rotation within it.
+  reason: Part (b) asks for the size of the orbit of a vertex under the rotations.

@@ -50,23 +50,20 @@ relations:
 parts:
 - id: setting
   title: The setting
-  reason: The subgroup acts on the ambient group.
 - id: task-a
   title: (a)
   reason: Check the action laws and freeness before using orbit sizes.
 - id: task-b
   title: (b)
-  reason: Identify each orbit as a subset.
 - id: task-c
   title: (c)
-  reason: A single orbit characterises transitivity.
 - id: task-d
   title: (d)
   reason: Finiteness now permits the order comparison.
 requires:
 - atom: grp.actions.free-action
   capability: read
-  reason: Freeness asks which elements can fix a point.
+  reason: Part (a) asks that no element of $H$ other than $e$ fix an element of $G$.
 - atom: grp.actions.orbit
   capability: read
-  reason: The acting subgroup supplies the allowed translations.
+  reason: Part (b) asks for the orbits of $H$ on $G$, and part (c) when there is only one.

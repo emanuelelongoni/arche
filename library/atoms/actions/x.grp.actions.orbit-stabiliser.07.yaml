@@ -2,10 +2,7 @@ id: x.grp.actions.orbit-stabiliser.07
 kind: problem
 cluster: actions
 status: draft
-body: |-
-  *An element fixing no point*
-
-  Let a finite group $G$ act transitively on a set $X$ with at least two elements. Prove that some element of $G$ fixes no point of $X$.
+body: Let a finite group $G$ act transitively on a set $X$ with at least two elements. Prove that some element of $G$ fixes no point of $X$.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 448
@@ -25,14 +22,10 @@ exercises:
   capability: select
 - atom: tech.count-two-ways
   capability: select
-parts:
-- id: problem
-  title: An element fixing no point
-  reason: Transitivity is the condition under which a fixed-point-free element is sought.
 requires:
-- atom: grp.actions.action
+- atom: grp.actions.transitive-action
   capability: read
-  reason: The question concerns how group elements move points.
+  reason: The hypothesis is that $X$ is a single orbit of $G$.
 - atom: grp.actions.fixed-points
   capability: read
-  reason: The claim distinguishes points unchanged by the action.
+  reason: The element sought is one whose fixed set $\mathrm{Fix}(g)$ is empty.

@@ -5,25 +5,27 @@ status: draft
 body: |-
   *The idea*
 
-  An orbit is a collection of cosets. Take its union to return to the group, then check whether the union remembers the orbit.
+  Restricting the action on $G/K$ to $H$ is still an action; its orbits are sets of cosets whose unions are the double cosets, and its stabilisers are the stabilisers in $G$ cut down to $H$. An orbit is a set of cosets, so to return to the group we take its union, and then we must check that the union remembers the orbit.
 
   *The argument*
 
-  *Step 1.* $h\cdot gK=hgK$ defines a left action of $H$. Restrict [[grp.actions.coset-action]] to $H$. Its identity and composition laws are unchanged.
+  Throughout, $H,K\le G$ and $g\in G$.
 
-  *Step 2.* The union of the orbit of $gK$ is $HgK$. The orbit lists the cosets $hgK$, so its union consists of the products $hgk$.
+  *Step 1.* The rule $h\cdot gK=hgK$ defines a left action of $H$ on $G/K$. It is the action of $G$ on its left cosets ([[grp.actions.coset-action]]) with only elements of $H$ acting. The identity of $H$ is that of $G$ and products in $H$ are products in $G$, so the two laws of an action still hold.
 
-  *Step 3.* The union determines the orbit uniquely. Any coset contained in the union meets one of its cosets and therefore equals it by [[grp.cosets.coset-partitions]]. Conversely every coset of the orbit is contained in the union.
+  *Step 2.* The union of the orbit of $gK$ is $HgK$. The orbit of $gK$ is $\lbrace hgK : h \in H \rbrace$ by definition, and the union of these cosets is $\lbrace hgk : h \in H, k \in K \rbrace = HgK$. In particular every double coset $HgK$ is the union of an orbit, that of $gK$.
 
-  *Step 4.* The double cosets partition $G$. The orbits partition $G/K$ and its cosets partition $G$. Taking unions therefore preserves coverage and disjointness. Each double coset occurs.
+  *Step 3.* The union determines the orbit, so $\mathcal{O} \mapsto \bigcup \mathcal{O}$ is a bijection from the orbits to the double cosets. Let $\mathcal{O}$ be an orbit with union $U$. A left coset $cK$ with $cK \subseteq U$ contains $c$, which lies in some coset $hgK$ of $\mathcal{O}$; two left cosets that meet are equal ([[grp.cosets.coset-partitions]]), so $cK = hgK \in \mathcal{O}$. Conversely every coset of $\mathcal{O}$ lies in $U$. Thus $\mathcal{O}$ is the set of left cosets of $K$ inside $U$, and two orbits with the same union are equal. So $\mathcal{O} \mapsto \bigcup \mathcal{O}$ is injective, and by Step 2 its image is the set of double cosets.
 
-  *Step 5.* The stabiliser is $H\cap gKg^{-1}$. For $h\in H$, fixing $gK$ means $hgK=gK$. By [[grp.cosets.coset-equality]] this means $g^{-1}hg\in K$, or equivalently $h\in gKg^{-1}$. Intersecting with $H$ imposes both conditions.
+  *Step 4.* The double cosets partition $G$. The orbits partition $G/K$ ([[grp.actions.orbits-partition]]) and the cosets of $K$ partition $G$. Every element of $G$ lies in a coset, which lies in an orbit, so the unions cover $G$. If two unions share an element, they share the coset of that element, so by Step 3 they are unions of the same orbit.
 
-  *Step 6.* The orbit has size $[H:H\cap gKg^{-1}]$. Apply [[grp.actions.orbit-stabiliser-index]] to the restricted action.
+  *Step 5.* The stabiliser of $gK$ in $H$ is $H\cap gKg^{-1}$. An element $h\in H$ fixes $gK$ when $hgK=gK$. By [[grp.cosets.coset-equality]] this holds exactly when $g^{-1}hg\in K$, that is, when $h\in gKg^{-1}$. This is the stabiliser $gKg^{-1}$ of $gK$ in $G$, from part 4 of [[grp.actions.coset-action]], cut down to $H$.
 
-  *Step 7.* For finite $H,K$, $|HgK|=|H|\,|K|/|H\cap gKg^{-1}|$. Each coset contributes $|K|$ points by [[grp.cosets.cosets-same-size]]. The cosets are disjoint, so their union has size $[H:H\cap gKg^{-1}]|K|$. By [[grp.cosets.lagrange]] inside $H$ the index is $|H|/|H\cap gKg^{-1}|$. This uses no finiteness of $G$.
+  *Step 6.* The orbit of $gK$ has $[H:H\cap gKg^{-1}]$ points. This is [[grp.actions.orbit-stabiliser-index]] for the action of the group $H$, with the stabiliser of Step 5.
 
-  *Step 8.* For finite $[G:K]$, $[G:K]=\sum_{g\in R}[H:H\cap gKg^{-1}]$. Choose one representative $g$ per double coset. The $gK$ now represent distinct orbits and exhaust them. Add their sizes. $\blacksquare$
+  *Step 7.* If $H$ and $K$ are finite, $|HgK|=|H|\,|K|/|H\cap gKg^{-1}|$. By Step 2, $HgK$ is the union of the cosets in the orbit of $gK$. These cosets are disjoint, there are $[H:H\cap gKg^{-1}]$ of them by Step 6, and each has $|K|$ elements ([[grp.cosets.cosets-same-size]]). So $|HgK|=[H:H\cap gKg^{-1}]\,|K|$. Lagrange's theorem in the finite group $H$ ([[grp.cosets.lagrange]]) gives $[H:H\cap gKg^{-1}]=|H|/|H\cap gKg^{-1}|$. Nothing here needs $G$ to be finite.
+
+  *Step 8.* If $[G:K]$ is finite and $g_1,\dots,g_m$ represent the double cosets, then $[G:K]=\sum_{i=1}^{m}[H:H\cap g_iKg_i^{-1}]$. By Step 3 the cosets $g_1K,\dots,g_mK$ lie in different orbits and every orbit contains one of them. The orbits of $H$ partition the $[G:K]$ points of $G/K$ ([[grp.actions.orbits-partition]]), so $[G:K]$ is the sum of the sizes of the orbits, and by Step 6 the orbit of $g_iK$ has $[H:H\cap g_iKg_i^{-1}]$ points. $\blacksquare$
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 464
@@ -84,8 +86,7 @@ requires:
   capability: apply
   reason: Being fixed by h is equality of the initial and translated cosets.
 title: Reading the orbit and stabiliser
-gist: Orbits of the left subgroup on the coset space give a disjoint decomposition and size formula for double
-  cosets.
+gist: The union of an orbit of cosets is a double coset and remembers the orbit; the stabiliser of a coset then gives the orbit's size and both counts.
 steps:
 - id: restrict
   output: $h\cdot gK=hgK$ defines a left action of $H$.
@@ -116,7 +117,7 @@ steps:
   - index
   - p1
 - id: p6
-  output: For finite $[G:K]$, $[G:K]=\sum_{g\in R}[H:H\cap gKg^{-1}]$.
+  output: For finite $[G:K]$ and representatives $g_1,\dots,g_m$ of the double cosets, $[G:K]=\sum_i[H:H\cap g_iKg_i^{-1}]$.
   after:
   - p2
   - p3
@@ -171,10 +172,10 @@ techniques:
 parts:
 - id: idea
   title: The idea
-  reason: Moving cosets retains the partition inside a double coset.
+  reason: An orbit here is a set of cosets and a double coset is a set of elements, and the idea says how to pass between them.
 - id: argument
   title: The argument
-  reason: Computing a stabiliser gives the number of pieces before their sizes are added.
+  reason: The correspondence comes first, then the stabiliser, and the two counts use both.
 lean:
   path: lean/Arche/Lessons/Actions/Projection.lean
   declaration: Arche.Lessons.Actions.Projection.preimage

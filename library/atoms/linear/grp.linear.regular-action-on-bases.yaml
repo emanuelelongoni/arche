@@ -5,15 +5,17 @@ status: draft
 body: |-
   *1. Ordered bases*
 
-  Let $F$ be a field and $n\ge1$. By [[grp.linear.ordered-bases-are-a-torsor]], $GL_n(F)$ acts regularly on the ordered bases of $F^n$ by applying a matrix to each entry. Thus exactly one matrix takes any prescribed ordered basis to any other. The orbit map at the standard basis sends a matrix to its columns bijectively.
+  Let $F$ be any field and $n \ge 1$. An *ordered basis* of $F^n$ is a list $(v_1, \dots, v_n)$ of vectors forming a basis. The rule
+  $$g \cdot (v_1, \dots, v_n) = (g v_1, \dots, g v_n)$$
+  is an action of $GL_n(F)$ on the set of ordered bases, and by [[grp.linear.ordered-bases-are-a-torsor]] it is *simply transitive*, or *regular*: for any two ordered bases there is exactly one $g \in GL_n(F)$ carrying the first to the second. In particular, sending $g$ to its list of columns $(g e_1, \dots, g e_n)$ is a bijection from $GL_n(F)$ to the set of ordered bases of $F^n$.
 
   *2. Independent tuples*
 
-  For $1\le k\le n$, $GL_n(F)$ acts transitively on the ordered linearly independent $k$-tuples in $F^n$ by applying a matrix to each entry.
+  Let $F$ be any field and $n\ge1$. For $1 \le k \le n$, $GL_n(F)$ acts transitively on the set of linearly independent $k$-tuples $(v_1,\dots,v_k)$ of vectors of $F^n$, by the rule $g\cdot(v_1,\dots,v_k)=(gv_1,\dots,gv_k)$.
 
   *3. Subspaces*
 
-  For $0\le k\le n$, $GL_n(F)$ acts transitively on the $k$-dimensional subspaces of $F^n$ by $g\cdot W=\{gw:w\in W\}$.
+  Let $F$ be any field and $n\ge1$. For $0 \le k \le n$, $GL_n(F)$ acts transitively on the set of $k$-dimensional subspaces of $F^n$, by $g \cdot W = gW = \lbrace gw : w \in W \rbrace$.
 source:
   path: lessons/groups/linear/02-order-of-gl.md
   first: 125
@@ -29,10 +31,10 @@ requires:
   reason: Each conclusion concerns a single orbit.
 - atom: grp.linear.general-linear-group
   capability: read
-  reason: Invertible matrices act by invertible linear maps.
+  reason: All three actions are of this group, by applying a matrix to vectors.
 - atom: grp.linear.vector-space-basis
   capability: read
-  reason: A basis gives unique coordinates for every vector.
+  reason: Parts 2 and 3 are about linearly independent lists and the subspaces they span, which are parts of bases.
 - atom: grp.linear.ordered-bases-are-a-torsor
   capability: read
   reason: Regularity gives the unique change of ordered basis.

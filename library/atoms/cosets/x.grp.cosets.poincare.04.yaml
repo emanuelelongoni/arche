@@ -50,7 +50,6 @@ parts:
   reason: The claims share the same two subgroups.
 - id: task-a
   title: (a)
-  reason: Start with two finite indices.
 - id: task-b
   title: (b)
   reason: Test what finiteness of the ambient group changes.
@@ -63,4 +62,7 @@ parts:
 requires:
 - atom: grp.cosets.index
   capability: read
-  reason: The indices count cosets of the specified subgroups.
+  reason: Each of the four claims is about the indices of $H$, $K$ and $H\cap K$.
+- atom: grp.cosets.poincare
+  capability: read
+  reason: Part (b) names Poincaré's inequality and asks what it says in a finite group.

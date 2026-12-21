@@ -6,7 +6,7 @@ status: draft
 body: |-
   *The idea*
 
-  Work over $\mathbb Q$ with basis $e_x$ indexed by the points and $\rho(g)e_x=e_{g\cdot x}$. Read the trace of $P=|G|^{-1}\sum_g\rho(g)$ in two ways.
+  Let a finite group $G$ act on a finite set $X$ with $N$ orbits. Work in the rational vector space with a basis $e_x$ indexed by the points, on which $g$ acts by the linear map $\rho(g)$ with $\rho(g)e_x=e_{g\cdot x}$. The average $P=|G|^{-1}\sum_g\rho(g)$ has a trace that can be read in two ways: as the average of the traces of the $\rho(g)$, and as the sum of its own diagonal entries. The first is the average number of fixed points and the second is the number of orbits.
 
   *The argument*
 
@@ -14,9 +14,9 @@ body: |-
 
   *Step 2.* $\mathrm{tr}\,P$ is the average fixed-point count. Put $P=|G|^{-1}\sum_{g\in G}\rho(g)$. By linearity of trace, each permutation contributes its fixed-point count with the same coefficient $1/|G|$.
 
-  *Step 3.* $P_{xx}=|G_x|/|G|=1/|G\cdot x|$. The diagonal receives one contribution from each element fixing $x$. Apply [[grp.actions.orbit-stabiliser-finite-count]].
+  *Step 3.* $P_{xx}=|G_x|/|G|=1/|G\cdot x|$. The diagonal entry of $\rho(g)$ at $x$ is $1$ exactly when $g\in G_x$, so the entry of the average $P$ at $x$ is $|G_x|/|G|$. By [[grp.actions.orbit-stabiliser-finite-count]], $|G|=|G\cdot x|\,|G_x|$, so this entry is $1/|G\cdot x|$.
 
-  *Step 4.* The trace equals $N$, the number of orbits. An orbit with $m$ points contributes $m$ copies of $1/m$. Hence the average computed from the trace equals $N$. $\blacksquare$
+  *Step 4.* The trace equals $N$, the number of orbits. The trace of $P$ is the sum of its diagonal entries, one for each point. Every point of an orbit $O$ with $m$ points has orbit $O$, so by Step 3 the orbit contributes $m$ entries equal to $1/m$, which add to $1$. The orbits partition $X$, so the trace is $N$. By Step 2 the trace is also the average number of fixed points, which is therefore $N$. $\blacksquare$
 source:
   path: library/evidence/orbit-trace.md
   original: true
@@ -61,7 +61,7 @@ lean:
   declaration: Arche.OrbitTrace.byColumns
   scope: Rational orbit count by diagonal entries, columnSize and totalWeight. No invariant-space argument.
 title: Reading the diagonal of the average
-gist: The diagonal of the average permutation matrix counts orbits by its trace.
+gist: The trace of the average permutation matrix is the average number of fixed points, and its diagonal entries add to one on each orbit.
 hypotheses:
 - hypothesis: $G$ acts on $X$
   used_in:
@@ -85,7 +85,7 @@ techniques:
 parts:
 - id: idea
   title: The idea
-  reason: A diagonal entry detects a fixed basis vector.
+  reason: It sets up the one matrix whose trace is computed twice, with no use of invariant vectors.
 - id: argument
   title: The argument
-  reason: The same trace can be evaluated by matrices or by orbits of basis labels.
+  reason: The trace is read first matrix by matrix and then entry by entry along the diagonal.

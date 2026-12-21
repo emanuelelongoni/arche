@@ -3,8 +3,6 @@ kind: problem
 cluster: actions
 status: draft
 body: |-
-  *A proposed proof that stabilisers on one orbit are equal*
-
   The following argument claims to show that two points in the same orbit have the same stabiliser. Exactly one step is wrong. Which, and why?
 
   > Let $y = g \cdot x$ and let $h \in G_x$.
@@ -31,14 +29,13 @@ difficulty:
 exercises:
 - atom: grp.actions.stabilisers-conjugate
   capability: explain
-parts:
-- id: problem
-  title: A proposed proof that stabilisers on one orbit are equal
-  reason: The proposed calculation isolates a single step to diagnose.
 requires:
 - atom: grp.actions.orbit
   capability: read
-  reason: The orbit records all possible destinations.
+  reason: The claim under examination concerns two points $x$ and $y=g\cdot x$ of one orbit.
 - atom: grp.actions.stabiliser
   capability: read
-  reason: The stabiliser records the elements leaving a point unchanged.
+  reason: The argument takes $h\in G_x$ and concludes $h\in G_y$.
+- atom: grp.actions.action
+  capability: read
+  reason: Steps (2) and (4) cite the second axiom of an action.

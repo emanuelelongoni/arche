@@ -14,6 +14,9 @@ requires:
 - atom: grp.actions.orbit-map
   capability: read
   reason: Evaluating the action at a point gives a map on the acting group.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: In the three-point example it rules out a subgroup of order two in a group of order three.
 relations:
 - relation: specialises
   target: grp.actions.transporter-is-coset

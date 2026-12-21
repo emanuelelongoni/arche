@@ -32,3 +32,13 @@ requires:
 - atom: grp.cosets.coset
   capability: read
   reason: One argument counts blocks given by cosets.
+relations:
+- relation: contrasts-with
+  target: grp.cosets.lagrange.proof-action-on-the-coset-space
+  reason: That proof makes the whole group act transitively on the cosets with stabiliser H, where the two proofs compared here cut the group into blocks.
+- relation: uses
+  target: grp.actions.orbit-stabiliser.proof-count-fibres
+  reason: Both action proofs need an orbit count that does not itself rest on Lagrange, and this proof supplies it.
+- relation: uses
+  target: grp.cosets.transversal-unique-factorisation
+  reason: Without finiteness the proof by equal blocks still gives that statement, a bijection between the group and a transversal times H.

@@ -16,7 +16,7 @@ body: |-
   - The stabiliser $G_y$, a subgroup of $G$ ([[grp.actions.stabiliser-is-subgroup]]), acts on $T$ on the left by $(k, g) \mapsto kg$: if $g \cdot x = y$ and $k \cdot y = y$, then $(kg) \cdot x = k \cdot y = y$. The action is free, since $kg = g$ gives $k = e$. It is transitive: for $g, g' \in T$, $(g' g^{-1}) \cdot y = g' \cdot x = y$, so $g' g^{-1} \in G_y$, and it carries $g$ to $g'$.
   - The stabiliser $G_x$ acts on $T$ on the right by $(g, s) \mapsto gs$: if $s \cdot x = x$, then $(gs) \cdot x = g \cdot x = y$. The action is free, and it is transitive because $(g^{-1} g') \cdot x = g^{-1} \cdot y = x$, so $g^{-1} g' \in G_x$, and it carries $g$ to $g'$.
 
-  So $T$ is a left $G_y$-torsor and a right $G_x$-torsor, and the two actions commute: $(kg)s = k(gs)$. The right torsor is the structure of a left coset as a right torsor for its subgroup, because $T = hG_x$ for any $h \in T$ ([[grp.actions.transporter-is-coset]]); likewise $T = G_y h$. When $y = x$, the transporter is $G_x$ itself, and $e$ is a natural point to choose. The two actions are defined without choosing any particular element of $T$. The transporter can still have a single element: this happens exactly when $G_x$ is trivial, as for the two points of $C_2$ acting on itself by left multiplication.
+  So $T$ is a left $G_y$-torsor and a right $G_x$-torsor, and the two actions commute: $(kg)s = k(gs)$. The right torsor is the structure of a left coset as a right torsor for its subgroup, because $T = hG_x$ for any $h \in T$ ([[grp.actions.transporter-is-coset]]); likewise $T = G_y h$ ([[grp.actions.transporter-is-right-coset]]). When $y = x$, the transporter is $G_x$ itself, and $e$ is a natural point to choose. The two actions are defined without choosing any particular element of $T$. The transporter can still have a single element: this happens exactly when $G_x$ is trivial, as for the two points of $C_2$ acting on itself by left multiplication.
 source:
   path: library/evidence/uniform-fibres-actions.md
   original: true
@@ -25,6 +25,7 @@ references:
 - grp.actions.stabiliser-is-subgroup
 - grp.actions.torsor
 - grp.actions.transporter-is-coset
+- grp.actions.transporter-is-right-coset
 - grp.cosets.cosets-same-size
 requires:
 - atom: grp.actions.torsor
@@ -48,6 +49,9 @@ requires:
 - atom: grp.actions.transporter-is-coset
   capability: read
   reason: Identifies the right torsor structure on a transporter with that of a left coset of the stabiliser.
+- atom: grp.actions.transporter-is-right-coset
+  capability: read
+  reason: Identifies the left torsor structure on a transporter with that of a right coset of the stabiliser of the target.
 relations:
 - relation: example-of
   target: grp.actions.torsor
@@ -71,7 +75,7 @@ gist: A coset admits one regular action and a transporter carries commuting acti
 parts:
 - id: coset
   title: A left coset as a right torsor
-  reason: Right multiplication keeps a left coset fixed.
+  reason: The subgroup acts on its own left coset from the right, and no element of the coset is singled out by that action.
 - id: transporter
   title: A transporter on both sides
-  reason: Two endpoints supply the two stabilisers.
+  reason: A transporter has a source and a target, and the stabiliser of each acts on it, from opposite sides.

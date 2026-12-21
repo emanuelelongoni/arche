@@ -41,11 +41,16 @@ parts:
   reason: The number of generators is fixed throughout.
 - id: task-a
   title: (a)
-  reason: First bound the number of subgroups.
 - id: task-b
   title: (b)
   reason: A bound on the number of terms controls the intersection.
 requires:
 - atom: grp.cosets.index
   capability: read
-  reason: The indices count cosets of the specified subgroups.
+  reason: The subgroups counted are those of index $n$, and $M_n$ is to have finite index.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The hypothesis is that $g_1,\dots,g_r$ generate $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (b) asks that $M_n$ be normal.

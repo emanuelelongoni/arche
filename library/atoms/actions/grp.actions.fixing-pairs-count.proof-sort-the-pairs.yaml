@@ -5,17 +5,18 @@ status: draft
 body: |-
   *The idea*
 
-  Draw $F$ as marks in a grid with a row for each element and a column for each point. The row of $g$ has $|\mathrm{Fix}(g)|$ marks and the column of $x$ has $|G_x|$ marks.
+  Let a finite group $G$ act on a finite set $X$, and let $F=\{(g,x)\in G\times X:g\cdot x=x\}$ be the set of fixing pairs. Draw $F$ as marks in a grid with a row for each element and a column for each point. The row of $g$ has $|\mathrm{Fix}(g)|$ marks and the column of $x$ has $|G_x|$ marks.
 
   *The argument*
 
-  *Step 1.* Write $F=\{(g,x):g\cdot x=x\}$. For each $g \in G$, the pairs in $F$ with first entry $g$ are the pairs $(g, x)$ with $x \in \mathrm{Fix}(g)$, by the definition of $\mathrm{Fix}(g)$; there are $|\mathrm{Fix}(g)|$ of them. Every pair in $F$ has exactly one first entry, so $F$ is the disjoint union of these sets as $g$ runs over $G$, and $|F| = \sum_{g} |\mathrm{Fix}(g)|$.
+  *Step 1.* Counting by rows gives part 1. For each $g \in G$, the pairs in $F$ with first entry $g$ are the pairs $(g, x)$ with $x \in \mathrm{Fix}(g)$, by the definition of $\mathrm{Fix}(g)$; there are $|\mathrm{Fix}(g)|$ of them. Every pair in $F$ has exactly one first entry, so $F$ is the disjoint union of these sets as $g$ runs over $G$, and $|F| = \sum_{g} |\mathrm{Fix}(g)|$.
 
-  *Step 2.* For each $x \in X$, the pairs in $F$ with second entry $x$ are the pairs $(g, x)$ with $g \in G_x$, by the definition of the stabiliser; there are $|G_x|$ of them. Sorting $F$ by second entries in the same way gives $|F| = \sum_{x} |G_x|$.
+  *Step 2.* Counting by columns gives part 2. For each $x \in X$, the pairs in $F$ with second entry $x$ are the pairs $(g, x)$ with $g \in G_x$, by the definition of the stabiliser; there are $|G_x|$ of them. Sorting $F$ by second entries in the same way gives $|F| = \sum_{x} |G_x|$.
 
-  *Step 3.* $G$ is finite, so [[grp.actions.orbit-stabiliser-finite-count]] gives $|G| = |G \cdot x| \cdot |G_x|$, that is $|G_x| = |G| / |G \cdot x|$, for each $x$.
+  *Step 3.* The column of $x$ has $|G|/|G\cdot x|$ marks. $G$ is finite, so [[grp.actions.orbit-stabiliser-finite-count]] gives $|G| = |G \cdot x| \cdot |G_x|$, that is $|G_x| = |G| / |G \cdot x|$, for each $x$.
 
-  *Step 4.* Substitute this expression in the column sum. Since the row and column sums count the same marks, we obtain $$\sum_{g\in G}|\mathrm{Fix}(g)|=|F|=\sum_{x\in X}|G_x|=|G|\sum_{x\in X}\frac{1}{|G\cdot x|}.$$ $\blacksquare$
+  *Step 4.* The three counts agree. Substituting the value of $|G_x|$ from Step 3 in the column sum of Step 2 gives part 3. The row sum and the column sum count the same marks, so
+  $$\sum_{g\in G}|\mathrm{Fix}(g)|=|F|=\sum_{x\in X}|G_x|=|G|\sum_{x\in X}\frac{1}{|G\cdot x|}.$$ $\blacksquare$
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 175
@@ -67,7 +68,7 @@ lean:
   declaration: Arche.OrbitCounting.fixingPairs
   scope: All three counts for a finite group acting on a finite set. The reciprocal sum is rational.
 title: Reading the incidence table
-gist: Counting fixing pairs by element and by point equates the two sums.
+gist: Sorting the fixing pairs by element gives the fixed-point sum, sorting them by point gives the stabiliser sum, and orbit–stabiliser turns the second into reciprocal orbit sizes.
 hypotheses:
 - hypothesis: $G$ is finite.
   used_in:
@@ -103,4 +104,4 @@ parts:
   reason: A marked rectangle displays both projections at once.
 - id: argument
   title: The argument
-  reason: Rows give fixed sets and columns give stabilisers, which can then be grouped by orbit.
+  reason: It reads the grid by rows, then by columns, and only then uses that the grid comes from an action.

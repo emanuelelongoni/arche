@@ -24,9 +24,7 @@ body: |-
 
   *Lagrange from the orbit of a coset*
 
-  The proof in [[grp.cosets.lagrange.proof-action-on-the-coset-space]] starts with the independent fibre count.
-
-  The count also gives the main part of Lagrange's theorem in a second way, for $G$ acting on its left cosets $G/H$: there is one orbit, all of $G/H$, and the stabiliser of the coset $H$ is $H$ ([[grp.actions.coset-action]]), so $|G| = [G : H]\,|H|$, and $|H|$ divides $|G|$. The number of right cosets then follows from the bijection [[grp.cosets.left-right-bijection]]. If the count is proved by fibres, this is again free of circularity.
+  The count also gives the main part of Lagrange's theorem in a second way, for $G$ acting on its left cosets $G/H$: there is one orbit, all of $G/H$, and the stabiliser of the coset $H$ is $H$ ([[grp.actions.coset-action]]), so $|G| = [G : H]\,|H|$, and $|H|$ divides $|G|$. The number of right cosets then follows from the bijection [[grp.cosets.left-right-bijection]]. This argument is the proof [[grp.cosets.lagrange.proof-action-on-the-coset-space]]. It takes the count from the proof by fibres, so it is again free of circularity.
 
   *What the circle hides*
 
@@ -87,6 +85,9 @@ relations:
   target: grp.actions.orbit-stabiliser.proof-count-fibres.comparison
   reason: That comparison observes that the fibre count proves Lagrange's theorem again; this one names the
     proofs of Lagrange's theorem and says which pairings are circular.
+- relation: illuminates
+  target: grp.cosets.lagrange.proof-action-on-the-coset-space
+  reason: That proof takes the orbit count from the proof by fibres; this comparison says why that choice keeps it free of a circle.
 title: Which counting theorem can be proved first?
 gist: Both theorems have independent proofs by translation. Circularity arises only when each numerical formula
   is used to establish the other.

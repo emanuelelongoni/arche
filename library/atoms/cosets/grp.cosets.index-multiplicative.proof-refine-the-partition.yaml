@@ -5,26 +5,26 @@ status: draft
 body: |-
   *The idea*
 
-  Let $K\le H\le G$ be a tower of subgroups. Every left coset of $H$ is a disjoint union of left cosets of $K$, and translating by one element carries the cosets of $K$ inside $H$ onto the cosets of $K$ inside any other coset of $H$. So the cosets of $K$ are labelled by pairs (a coset of $H$, a coset of $K$ in $H$).
+  Let $K\le H\le G$ be a tower of subgroups of a group $G$. Every left coset of $H$ is a disjoint union of left cosets of $K$, and translating by one element carries the cosets of $K$ inside $H$ onto the cosets of $K$ inside any other coset of $H$. So the cosets of $K$ are labelled by pairs (a coset of $H$, a coset of $K$ in $H$).
 
   *The argument*
 
-  *Step 1.* Choose one element $\sigma(C)$ in each left coset $C$ of $H$ in $G$, so that the elements $\sigma(C)$ form a left transversal of $H$ ([[grp.cosets.transversal]]). If $[G:H]$ is infinite this is a use of the axiom of choice ([[grp.order.axiom-of-choice]]). Since $\sigma(C) \in C$ and $C$ is a left coset of $H$, $C = \sigma(C) H$ ([[grp.cosets.coset]]). Define
+  *Step 1.* A choice of representatives defines a map $\Phi$. Choose one element $\sigma(C)$ in each left coset $C$ of $H$ in $G$, so that the elements $\sigma(C)$ form a left transversal of $H$ ([[grp.cosets.transversal]]). If $[G:H]$ is infinite this is a use of the axiom of choice ([[grp.order.axiom-of-choice]]). Since $\sigma(C) \in C$ and $C$ is a left coset of $H$, $C = \sigma(C) H$ ([[grp.cosets.coset]]). Define
   $$\Phi : (G/H) \times (H/K) \to G/K, \qquad \Phi(C,\ hK) = \sigma(C)\, h\, K .$$
 
-  *Step 2.* The coset $hK$ may be named by another element: if $hK = h'K$ then $h^{-1} h' \in K$ ([[grp.cosets.coset-equality]]), so $h' = hk$ for some $k \in K$, and $\sigma(C) h' K = \sigma(C) h k K = \sigma(C) h K$ because $kK = K$.
+  *Step 2.* $\Phi$ is well defined. The coset $hK$ may be named by another element: if $hK = h'K$ then $h^{-1} h' \in K$ ([[grp.cosets.coset-equality]]), so $h' = hk$ for some $k \in K$, and $\sigma(C) h' K = \sigma(C) h k K = \sigma(C) h K$ because $kK = K$.
 
-  *Step 3.* Suppose $\sigma(C) h K = \sigma(C') h' K$. Because $h \in H$ and $K \subseteq H$, every element $\sigma(C) h k$ of the left side lies in $\sigma(C) H = C$; likewise the right side lies inside $C'$. The two sides are one set, which is not empty, so $C$ and $C'$ share an element, and two left cosets of $H$ that share an element are equal: $C = C'$. Multiplying the equation $\sigma(C) h K = \sigma(C) h' K$ on the left by $\sigma(C)^{-1}$ gives $hK = h'K$.
+  *Step 3.* $\Phi$ is injective. Suppose $\sigma(C) h K = \sigma(C') h' K$. Because $h \in H$ and $K \subseteq H$, every element $\sigma(C) h k$ of the left side lies in $\sigma(C) H = C$; likewise the right side lies inside $C'$. The two sides are one set, which is not empty, so $C$ and $C'$ share an element, and two left cosets of $H$ that share an element are equal: $C = C'$. Multiplying the equation $\sigma(C) h K = \sigma(C) h' K$ on the left by $\sigma(C)^{-1}$ gives $hK = h'K$.
 
-  *Step 4.* Let $gK$ be a left coset of $K$ in $G$, let $C = gH$ and $s = \sigma(C)$. Then $g \in C = sH$, so $g = sh$ for some $h \in H$, and $gK = s h K = \Phi(C, hK)$.
+  *Step 4.* $\Phi$ is surjective. Let $gK$ be a left coset of $K$ in $G$, let $C = gH$ and $s = \sigma(C)$. Then $g \in C = sH$, so $g = sh$ for some $h \in H$, and $gK = s h K = \Phi(C, hK)$.
 
-  *Step 5.* So $\Phi$ is a bijection, and $[G:K] = |G/K| = |(G/H) \times (H/K)| = [G:H]\,[H:K]$.
+  *Step 5.* $[G:K] = [G:H]\,[H:K]$ as cardinals. By Steps 2 to 4, $\Phi$ is a bijection, so $[G:K] = |G/K| = |(G/H) \times (H/K)| = [G:H]\,[H:K]$.
 
-  *Step 6.* If both factors are finite, so is the product. Conversely, both sets $G/H$ and $H/K$ are non-empty, since they contain $H$ and $K$; if $(G/H) \times (H/K)$ is finite, then fixing an element of one factor shows that the other factor is finite. ([[x.grp.cosets.index.14.solution]] gives a proof of this direction that chooses nothing.)
+  *Step 6.* $[G:K]$ is finite exactly when $[G:H]$ and $[H:K]$ both are. If both factors are finite, so is the product. Conversely, both sets $G/H$ and $H/K$ are non-empty, since they contain $H$ and $K$; if $(G/H) \times (H/K)$ is finite, then fixing an element of one factor shows that the other factor is finite. ([[x.grp.cosets.index.14.solution]] gives a proof of this direction that chooses nothing.)
 
-  *Step 7.* For a chain of subgroups the formula follows by induction on the length $n$. For $n = 0$ both sides are $1$: the left side is $[G_0 : G_0] = 1$ and the right side is the empty product. For $n = 1$ there is nothing to prove. For $n \ge 2$ apply the theorem to $G_n \le G_{n-1} \le G_0$, then the induction hypothesis to the tower $G_0 \ge \dots \ge G_{n-1}$ of length $n - 1$: $[G_0 : G_n] = [G_0 : G_{n-1}][G_{n-1} : G_n] = [G_0:G_1] \cdots [G_{n-2}:G_{n-1}] \cdot [G_{n-1} : G_n]$.
+  *Step 7.* For a tower $G = G_0 \ge G_1 \ge \dots \ge G_n$, $[G_0 : G_n] = [G_0:G_1][G_1:G_2] \cdots [G_{n-1}:G_n]$. This follows by induction on the length $n$. For $n = 0$ both sides are $1$: the left side is $[G_0 : G_0] = 1$ and the right side is the empty product. For $n = 1$ there is nothing to prove. For $n \ge 2$ apply Step 5 to $G_n \le G_{n-1} \le G_0$, then the induction hypothesis to the tower $G_0 \ge \dots \ge G_{n-1}$ of length $n - 1$: $[G_0 : G_n] = [G_0 : G_{n-1}][G_{n-1} : G_n] = [G_0:G_1] \cdots [G_{n-2}:G_{n-1}] \cdot [G_{n-1} : G_n]$.
 
-  *Step 8.* Take $K = \lbrace e \rbrace$ and use $[G : \lbrace e \rbrace] = |G|$ and $[H : \lbrace e \rbrace] = |H|$ ([[grp.cosets.index]]). $\blacksquare$
+  *Step 8.* $|G| = [G:H]\,|H|$ for every group $G$, finite or not. Take $K = \lbrace e \rbrace$ in Step 5 and use $[G : \lbrace e \rbrace] = |G|$ and $[H : \lbrace e \rbrace] = |H|$ ([[grp.cosets.index]]). $\blacksquare$
 source:
   path: lessons/groups/cosets/03-index.md
   first: 159
@@ -52,7 +52,6 @@ references:
 - grp.cosets.coset-equality
 - grp.cosets.index
 - grp.cosets.transversal
-- grp.cosets.transversal-unique-factorisation
 - grp.order.axiom-of-choice
 - x.grp.cosets.index.14.solution
 annotations:
@@ -71,24 +70,21 @@ requires:
 - atom: grp.cosets.coset-equality
   capability: apply
   reason: Tests equality in the inner coset coordinate and recovers injectivity.
-- atom: grp.cosets.transversal-unique-factorisation
-  capability: apply
-  reason: A chosen representative gives unique coordinates in each larger block.
 title: Refining a partition by cosets
 gist: Translating the finer cosets into each coarse coset proves multiplication of indices.
 steps:
 - id: s1
   output: For $K\le H\le G$ a choice of representatives supplies a candidate $\Phi:(G/H)\times(H/K)\to G/K$.
 - id: s2
-  output: The map is well defined.
+  output: '$\Phi$ is well defined: if $hK=h''K$, then $\sigma(C)hK=\sigma(C)h''K$.'
   after:
   - s1
 - id: s3
-  output: The map is injective.
+  output: '$\Phi$ is injective: if $\sigma(C)hK=\sigma(C'')h''K$, then $C=C''$ and $hK=h''K$.'
   after:
   - s2
 - id: s4
-  output: The map is surjective.
+  output: '$\Phi$ is surjective: every coset $gK$ is $\Phi(gH,hK)$ for some $h\in H$.'
   after:
   - s2
 - id: s5
@@ -97,7 +93,7 @@ steps:
   - s3
   - s4
 - id: s6
-  output: The left side is finite exactly when both factors are finite.
+  output: $[G:K]$ is finite exactly when $[G:H]$ and $[H:K]$ are both finite.
   after:
   - s5
 - id: s7

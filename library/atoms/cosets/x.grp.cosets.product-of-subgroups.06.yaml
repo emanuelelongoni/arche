@@ -43,7 +43,6 @@ parts:
   reason: Distinguish the orders of subgroups from the orders of elements.
 - id: task-a
   title: (a)
-  reason: Start with a subgroup product.
 - id: task-b
   title: (b)
   reason: Test the corresponding claim for individual elements.
@@ -53,4 +52,7 @@ parts:
 requires:
 - atom: grp.cosets.set-product
   capability: read
-  reason: The product denotes the set of all pairwise products.
+  reason: Parts (a) and (c) assume that a product set of two subgroups is a subgroup.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Each claim is about the order of the product $hk$.

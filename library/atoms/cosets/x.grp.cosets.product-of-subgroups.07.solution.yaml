@@ -3,21 +3,25 @@ kind: solution
 cluster: cosets
 status: draft
 body: |-
+  *Answer*
+
+  (a) True: if $G = HK$ then also $G = KH$.
+
+  (b) False: $S_3$ is the product of its three subgroups of order $2$, and no two of them permute.
+
   *The idea*
 
   Inversion exchanges two factors but reverses the whole list for three.
 
   *The argument*
 
-  **Answer.** (a) True. (b) False.
-
   **(a)**
 
-  *Step 1.* This is [[grp.cosets.factorisation-reverses]]: $KH = (HK)^{-1} = G^{-1} = G = HK$.
+  *Step 1.* If $G = HK$ then $KH = G$ too, so $H$ and $K$ permute. This is [[grp.cosets.factorisation-reverses]]: $KH = (HK)^{-1} = G^{-1} = G = HK$.
 
   **(b)**
 
-  *Step 2.* In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$, $K = \lbrace e, (1\,3) \rbrace$ and $L = \lbrace e, (2\,3) \rbrace$. The eight products $hkl$ are
+  *Step 2.* $S_3$ is a product $HKL$ of three subgroups no two of which permute. In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$, $K = \lbrace e, (1\,3) \rbrace$ and $L = \lbrace e, (2\,3) \rbrace$. The eight products $hkl$ are
 
   $$e,\ (2\,3),\ (1\,3),\ (1\,3)(2\,3) = (1\,3\,2),\ (1\,2),\ (1\,2)(2\,3) = (1\,2\,3),\ (1\,2)(1\,3) = (1\,3\,2),\ (1\,2)(1\,3)(2\,3) = (1\,3),$$
 
@@ -38,7 +42,6 @@ references:
 - grp.cosets.eg-products-in-s3
 - grp.cosets.factorisation-reverses
 - grp.cosets.join-of-permuting-family
-- tech.search-the-small-groups-first
 - x.grp.cosets.product-of-subgroups.19
 annotations:
   related_uses:
@@ -57,6 +60,8 @@ hypotheses:
   - s1
   - s2
 parts:
+- id: answer
+  title: Answer
 - id: idea
   title: The idea
   reason: Inversion explains why the number of factors matters.
@@ -66,10 +71,10 @@ parts:
 requires:
 - atom: grp.cosets.factorisation-reverses
   capability: apply
-  reason: Reverse the two factors.
+  reason: It is the statement needed for part (a).
 - atom: grp.cosets.eg-products-in-s3
   capability: apply
-  reason: Test the shorter products in the example.
+  reason: Two distinct subgroups of order two in $S_3$ have a product of four elements, which is not a subgroup.
 - atom: grp.classification.order-up-to-7
   capability: read
-  reason: Exclude smaller non-abelian examples.
+  reason: Every group of order at most five is abelian, so no smaller witness exists.

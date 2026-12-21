@@ -7,16 +7,17 @@ body: |-
 
   Let a finite group $G$ act on a finite set $X$ and write $N$ for the number of orbits. Then
   $$N=\frac{1}{|G|}\sum_{g\in G}|\mathrm{Fix}(g)|.$$
-  This identity is also called Burnside’s lemma.
+  In words: the number of orbits is the average, over the elements of $G$, of the number of points each one fixes ([[grp.actions.fixed-points]]). This identity is also called the Cauchy–Frobenius lemma and Burnside’s lemma.
 
   *Why the sets are finite*
 
-  The displayed arithmetic uses a finite sum over $G$. For finite $G$ and infinite $X$, the identity fixes infinitely many points. There must also be infinitely many orbits since each has at most $|G|$ points.
+  Both hypotheses are needed for the formula to say anything. If $G$ is infinite there is no average to take. If $G$ is finite and $X$ infinite, the identity fixes infinitely many points and every orbit is finite, having at most $|G|$ points, so there are infinitely many orbits: both sides are infinite.
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 125
   last: 133
-references: []
+references:
+- grp.actions.fixed-points
 relations:
 - relation: uses
   target: grp.actions.fixed-points
@@ -41,11 +42,14 @@ gist: The average number of fixed points of a group element equals the number of
 parts:
 - id: average
   title: The Cauchy–Frobenius formula
-  reason: The finite average is the quantity to evaluate.
+  reason: It states the formula and reads it as an average.
 - id: finite
   title: Why the sets are finite
-  reason: The two finiteness conditions do different work.
+  reason: It says what goes wrong with the formula when either the group or the set is infinite.
 requires:
-- atom: grp.actions.action
+- atom: grp.actions.orbit
   capability: read
-  reason: The average counts fixed points of the given action.
+  reason: The left side is the number of orbits of the action.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Each summand is the number of points fixed by one element.

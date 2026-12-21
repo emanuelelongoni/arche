@@ -5,21 +5,21 @@ status: draft
 body: |-
   *1. Products and inverses*
 
-  Let $G$ be a group. For subsets $S,T\subseteq G$ define
-  $$ST=\{st:s\in S,\ t\in T\},\qquad S^{-1}=\{s^{-1}:s\in S\}.$$
-  For $a\in G$ the translates $aS$ and $Sa$ are the products $\{a\}S$ and $S\{a\}$, as in [[grp.cosets.set-product]].
+  Let $G$ be a group. Products of elements extend to products of whole subsets, which is the language in which a product of two subgroups is stated. For subsets $S$ and $T$ of $G$, their *product* and the *inverse* of $S$ are the sets
+  $$ST=\lbrace st:s\in S,\ t\in T\rbrace,\qquad S^{-1}=\lbrace s^{-1}:s\in S\rbrace.$$
+  For $a\in G$ the translates $aS$ and $Sa$ are the products $\lbrace a\rbrace S$ and $S\lbrace a\rbrace$. The definition is given in full, with products of several subsets and a warning about powers, in [[grp.cosets.set-product]].
 
   *2. Calculating with subsets*
 
-  Associativity, reversal under inversion and absorption are rules 1, 3 and 5 of [[grp.cosets.set-product-laws]]. The four identities used for subgroup products are collected in [[grp.cosets.product-set-basic-identities]].
+  A few rules let products of subsets be handled like products of elements, without opening them up each time. Associativity, reversal under inversion and absorption are rules 1, 3 and 5 of [[grp.cosets.set-product-laws]]. The four identities used for subgroup products are collected in [[grp.cosets.product-set-basic-identities]].
 
   *3. Containment*
 
-  Let $H,K\le G$. The product $HK$ contains $H$ and $K$ because $h=he$ and $k=ek$.
+  The case that matters most is a product of two subgroups. Let $H,K\le G$. The product $HK$ contains $H$ and $K$, because $h=he$ and $k=ek$.
 
   *4. Permuting and factorising*
 
-  Two subgroups $H,K\le G$ *permute* when $HK=KH$. This equality allows the individual factors in a product to change. It does not demand $hk=kh$. When $HK=G$ we have a [[grp.cosets.factorisation]], exact if $H\cap K=\{e\}$.
+  Two names recur when $HK$ is studied. Two subgroups $H,K\le G$ *permute* when $HK=KH$. This is an equality of sets: it lets each $hk$ be rewritten as some $k'h'$, with factors that may differ from the old ones, and it does not ask that $hk=kh$ for each $h\in H$ and $k\in K$. If $G=HK$, this is a *factorisation* of $G$ ([[grp.cosets.factorisation]]); it is *exact* if moreover $H\cap K=\lbrace e\rbrace$. Some texts write $G=H\cdot K$ for an exact factorisation.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 98
@@ -30,7 +30,8 @@ references:
 - grp.cosets.set-product
 - grp.cosets.set-product-laws
 title: From subsets to factorisations
-gist: Products of subgroups always contain both factors and may fill the group.
+gist: Names the product and inverse of subsets, and says what a product of two subgroups always contains and
+  when the two permute or factorise the group.
 parts:
 - id: notation
   title: 1. Products and inverses
@@ -48,3 +49,16 @@ requires:
 - atom: grp.foundations.group
   capability: read
   reason: The product and inverse are those of group elements.
+relations:
+- relation: same-idea-as
+  target: grp.cosets.set-product
+  reason: Part 1 restates its definition of the product and the inverse of subsets, and that atom is the full definition.
+- relation: uses
+  target: grp.cosets.set-product-laws
+  reason: Part 2 names its rules 1, 3 and 5 as the rules for calculating with products of subsets.
+- relation: uses
+  target: grp.cosets.product-set-basic-identities
+  reason: Part 2 points to its four identities for products of subgroups.
+- relation: same-idea-as
+  target: grp.cosets.factorisation
+  reason: Part 4 names a factorisation and an exact factorisation, which that atom defines.

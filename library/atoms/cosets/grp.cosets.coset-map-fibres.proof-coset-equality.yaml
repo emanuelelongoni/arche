@@ -23,7 +23,7 @@ source:
 proves: grp.cosets.coset-map-fibres
 steps:
 - id: test
-  output: The two membership tests agree.
+  output: For every $g\in G$, $g\in\pi_H^{-1}(\{aH\})$ exactly when $g\in aH$.
 hypotheses:
 - hypothesis: $H\le G$.
   used_in:
@@ -46,13 +46,13 @@ parts:
 body: |-
   *The idea*
 
-  Let $H\le G$ and $a\in G$. To compare the fibre over $aH$ with the subset $aH$, test the same arbitrary element $g\in G$ for membership in both.
+  Let $H$ be a subgroup of a group $G$ and $a\in G$. To compare the fibre over $aH$ with the subset $aH$, test the same arbitrary element $g\in G$ for membership in both.
 
   *The argument*
 
-  *Step 1.* The two membership tests agree. Using [[grp.cosets.coset-map]] and then [[grp.cosets.coset-equality]] gives
+  *Step 1.* For every $g\in G$, $g\in\pi_H^{-1}(\{aH\})$ exactly when $g\in aH$. Using [[grp.cosets.coset-map]] and then [[grp.cosets.coset-equality]] gives
   $$g\in\pi_H^{-1}(\{aH\})\iff gH=aH\iff g\in aH.$$
-  The equivalence for every $g$ proves equality of the sets. $\blacksquare$
+  Two subsets of $G$ with the same elements are equal, so the fibre is $aH$. $\blacksquare$
 lean:
   path: lean/Arche/Lessons/Cosets/CosetMapFibres.lean
   declaration: Arche.Lessons.Cosets.CosetMapFibres.cosetFibre

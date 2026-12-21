@@ -23,7 +23,13 @@ gist: The square symmetries and a point stabiliser fill the symmetric group alth
 requires:
 - atom: grp.cosets.factorisation
   capability: read
-  reason: Identify what it means to cover the group by products.
+  reason: The witness is the factorisation S_4 = DS, whose two factors are then tested for normality.
+- atom: grp.cosets.eg-factorisations-of-s4
+  capability: read
+  reason: Supplies the factorisation S_4 = DS and its two factors.
+- atom: grp.cosets.factorisation-reverses
+  capability: read
+  reason: States the one thing a factorisation does force, HK = KH.
 parts:
 - id: factors
   title: The factors

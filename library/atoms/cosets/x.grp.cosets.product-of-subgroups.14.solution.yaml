@@ -3,17 +3,21 @@ kind: solution
 cluster: cosets
 status: draft
 body: |-
+  *Answer*
+
+  Only the identity lies in both $S$ and $C$, so the product set $SC$ has $(n-1)! \cdot n = n!$ elements and is all of $S_n$. Reversing the factors gives $CS = S_n$. The trivial intersection also makes the expression $\sigma = \tau c^k$ unique; the exponent is the one $k$ with $c^{-k}(n) = \sigma^{-1}(n)$.
+
   *The idea*
 
   Only the identity power of a full cycle fixes the chosen point.
 
   *The argument*
 
-  *Step 1.* $S$ is a copy of $S_{n-1}$ and has $(n-1)!$ elements. The cycle $c$ sends $i$ to $i + 1$ for $i < n$ and sends $n$ to $1$, so $c^k(n) = k$ for $1 \le k \le n - 1$, and $c^n = e$. Hence $c$ has order $n$, $C = \lbrace e, c, \dots, c^{n-1} \rbrace$ has $n$ elements, and no $c^k$ with $1 \le k \le n - 1$ fixes $n$. So $S \cap C = \lbrace e \rbrace$.
+  *Step 1.* Only the identity lies in both $S$ and $C$. $S$ is a copy of $S_{n-1}$ and has $(n-1)!$ elements. The cycle $c$ sends $i$ to $i + 1$ for $i < n$ and sends $n$ to $1$, so $c^k(n) = k$ for $1 \le k \le n - 1$, and $c^n = e$. Hence $c$ has order $n$, $C = \lbrace e, c, \dots, c^{n-1} \rbrace$ has $n$ elements, and no $c^k$ with $1 \le k \le n - 1$ fixes $n$. So $S \cap C = \lbrace e \rbrace$.
 
-  *Step 2.* By [[grp.cosets.product-formula]], $|SC| = (n-1)! \cdot n = n!$. The set $SC$ is contained in $S_n$, which has $n!$ elements, so $SC = S_n$. By [[grp.cosets.factorisation-reverses]], also $CS = S_n$. Since $S \cap C = \lbrace e \rbrace$, each element of $SC$ is $\tau c^k$ for exactly one pair ([[grp.cosets.product-fibres]]), and the $n$ elements of $C$ are $c^0, \dots, c^{n-1}$.
+  *Step 2.* $SC = CS = S_n$, and each permutation is $\tau c^k$ for exactly one pair. By [[grp.cosets.product-formula]], $|SC| = (n-1)! \cdot n = n!$. The set $SC$ is contained in $S_n$, which has $n!$ elements, so $SC = S_n$. By [[grp.cosets.factorisation-reverses]], also $CS = S_n$. Since $S \cap C = \lbrace e \rbrace$, each element of $SC$ is $\tau c^k$ for exactly one pair ([[grp.cosets.product-fibres]]), and the $n$ elements of $C$ are $c^0, \dots, c^{n-1}$.
 
-  *Step 3.* The factors of a given $\sigma$ can be found directly: $\tau = \sigma c^{-k}$ must fix $n$, that is $c^{-k}(n) = \sigma^{-1}(n)$. The points $c^{-k}(n)$ for $k = 0, \dots, n-1$ are the $n$ points in some order, so exactly one $k$ satisfies this. $\blacksquare$
+  *Step 3.* The exponent $k$ is determined by $\sigma^{-1}(n)$. The factors of a given $\sigma$ can be found directly: $\tau = \sigma c^{-k}$ must fix $n$, that is $c^{-k}(n) = \sigma^{-1}(n)$. The points $c^{-k}(n)$ for $k = 0, \dots, n-1$ are the $n$ points in some order, so exactly one $k$ satisfies this. $\blacksquare$
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 701
@@ -29,7 +33,6 @@ references:
 - grp.cosets.product-fibres
 - grp.cosets.product-formula
 - grp.products.complement
-- tech.compare-sizes-to-force-equality
 annotations:
   related_uses:
   - The same count gives $A_5 = A_4 C_5$ in [[grp.cosets.eg-a5-as-a-product]], and exact factorisations of
@@ -53,6 +56,8 @@ hypotheses:
   - s2
   - s3
 parts:
+- id: answer
+  title: Answer
 - id: idea
   title: The idea
   reason: A nontrivial power of the cycle moves the chosen point.
@@ -62,10 +67,10 @@ parts:
 requires:
 - atom: grp.cosets.product-formula
   capability: apply
-  reason: Count the product using its trivial overlap.
+  reason: Gives $|SC|=(n-1)!\cdot n$ once $S\cap C$ is known to be trivial.
 - atom: grp.cosets.product-fibres
   capability: apply
-  reason: Read uniqueness from the fibre size.
+  reason: Each element of $SC$ has $|S\cap C|=1$ expressions $\tau c^k$.
 - atom: grp.cosets.factorisation-reverses
   capability: apply
-  reason: Obtain the second order of factors.
+  reason: Turns $SC=S_n$ into $CS=S_n$.

@@ -82,15 +82,15 @@ parts:
 body: |-
   *The idea*
 
-  For $K\le H\le G$, record two things about a $K$-coset. First record its containing $H$-coset. Then translate it into $H$ and record which $K$-coset there it becomes. A fixed choice of translation for each fibre lets us recover the original set.
+  For subgroups $K\le H$ of a group $G$, record two things about a $K$-coset. First record its containing $H$-coset. Then translate it into $H$ and record which $K$-coset there it becomes. A fixed choice of translation for each fibre lets us recover the original set.
 
   *The argument*
 
-  *Step 1.* Each fibre of $\rho:G/K\to G/H$ admits coordinates in $H/K$. Choose $\sigma(C)\in C$ for each $C\in G/H$, using [[grp.order.axiom-of-choice]] for an arbitrary family. By [[grp.cosets.coset-map-through-a-subgroup]], the coordinate of $B$ over $C$ is $\sigma(C)^{-1}B$.
+  *Step 1.* Each fibre of $\rho:G/K\to G/H$ admits coordinates in $H/K$. Here $\rho(xK)=xH$ is the map of [[grp.cosets.coset-map-through-a-subgroup]]. Choose $\sigma(C)\in C$ for each $C\in G/H$, using [[grp.order.axiom-of-choice]] when there are infinitely many cosets. By that statement, applied with the representative $\sigma(C)$ of $C$, the map $hK\mapsto\sigma(C)hK$ is a bijection from $H/K$ to the fibre of $\rho$ over $C$, and its inverse sends a fine coset $B$ in that fibre to its coordinate $\sigma(C)^{-1}B$.
 
-  *Step 2.* The cardinal identity is $[G:K]=[G:H][H:K]$. By [[grp.order.uniform-fibres]], the map $B\mapsto(\rho(B),\sigma(\rho(B))^{-1}B)$ is a bijection onto $(G/H)\times(H/K)$. It sends a set to a pair of sets. Its inverse is the refining map $\Phi(C,hK)=\sigma(C)hK$. Taking cardinalities gives the formula.
+  *Step 2.* The cardinal identity is $[G:K]=[G:H][H:K]$. The map $\rho$ is onto, and by Step 1 each of its fibres has a bijection to $H/K$. So by [[grp.order.uniform-fibres]] the map $B\mapsto(\rho(B),\sigma(\rho(B))^{-1}B)$ is a bijection from $G/K$ onto $(G/H)\times(H/K)$. Its inverse is the refining map $\Phi(C,hK)=\sigma(C)hK$. Taking cardinalities gives the formula.
 
-  *Step 3.* The full index is finite exactly when both factors are finite. Two finite sets have finite product. Conversely each factor embeds in the product by fixing the identity coset in the other. The factors are therefore positive integers in the finite case.
+  *Step 3.* The full index is finite exactly when both factors are finite. Two finite sets have a finite product. Conversely both $G/H$ and $H/K$ are non-empty, since they contain $H$ and $K$, so each embeds in the product by fixing that coset in the other coordinate; if the product is finite, so is each factor. In the finite case the identity of Step 2 is one between positive integers.
 
   *Step 4.* For $G=G_0\ge\cdots\ge G_n$, the index $[G_0:G_n]$ is $\prod_{i=0}^{n-1}[G_i:G_{i+1}]$. For length zero the empty product and the index are both one. Extending a chain by $G_{n+1}$ multiplies its endpoint index by $[G_n:G_{n+1}]$ by the two-factor identity. Induction proves the formula.
 

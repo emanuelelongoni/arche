@@ -5,13 +5,13 @@ status: draft
 body: |-
   *The idea*
 
-  A left transversal of the intersection separates the overlap from the first factor.
+  Let $H,K$ be subgroups of a group $G$, let $T$ be a left transversal of $H \cap K$ in $H$ and, for part 2, $S$ a right transversal of $H \cap K$ in $K$. Write the letter from $H$ as a representative times an element of $H \cap K$, and move that element into the letter from $K$. Two such expressions of one element differ by an element of $H \cap K$, which cannot change the representative.
 
   *The argument*
 
   *Step 1.* Every product can be written as $tk$. Let $hk \in HK$. Since $T$ is a left transversal of $H \cap K$ in $H$, there are $t \in T$ and $x \in H \cap K$ with $h = tx$ ([[grp.cosets.transversal-unique-factorisation]]). Then $hk = t(xk)$, and $xk \in K$.
 
-  *Step 2.* This expression is unique. Suppose $tk = t'k'$ with $t, t' \in T$ and $k, k' \in K$. By [[grp.cosets.product-fibres]] there is $y \in H \cap K$ with $t' = ty$ and $k' = y^{-1}k$. So $t'$ lies in the left coset $t(H \cap K)$. A transversal has exactly one element in each left coset, so $t' = t$, hence $y = e$ and $k' = k$. Thus multiplication identifies $T\times K$ with $HK$.
+  *Step 2.* This expression is unique. Suppose $tk = t'k'$ with $t, t' \in T$ and $k, k' \in K$. By [[grp.cosets.product-fibres]] there is $y \in H \cap K$ with $t' = ty$ and $k' = y^{-1}k$. So $t'$ lies in the left coset $t(H \cap K)$. A transversal has exactly one element in each left coset ([[grp.cosets.transversal]]), so $t' = t$, hence $y = e$ and $k' = k$. Thus multiplication identifies $T\times K$ with $HK$.
 
   *Step 3.* The second factor splits uniquely using a right transversal. Since $S$ is a right transversal of $H \cap K$ in $K$, the map $(H \cap K) \times S \to K$, $(x, s) \mapsto xs$, is a bijection ([[grp.cosets.transversal-unique-factorisation]]).
 
@@ -30,8 +30,7 @@ proves: grp.cosets.product-through-transversals
 requires:
 - atom: grp.cosets.transversal
   capability: apply
-  reason: Steps 1 and 3 use unique factorisation through a left and a right transversal; step 2 uses one element
-    per coset.
+  reason: Step 2 uses that $T$ has only one element in each left coset of $H\cap K$ in $H$.
 - atom: grp.cosets.product-fibres
   capability: apply
   reason: Step 2 describes two expressions tk = t'k' of one element.
@@ -40,7 +39,8 @@ requires:
   reason: Step 5 counts the left cosets of H n K in H.
 - atom: grp.cosets.transversal-unique-factorisation
   capability: apply
-  reason: Factor each element uniquely using the chosen coset representative.
+  reason: Steps 1 and 3 write $h=tx$ through the left transversal $T$ and $k=xs$ through the right transversal
+    $S$.
 steps:
 - id: s1
   output: Every product can be written as $tk$.

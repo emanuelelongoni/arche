@@ -27,7 +27,6 @@ details:
   near:
   - tech.count-two-ways
   - tech.orbit-sizes-divide-the-order
-  - tech.reduce-an-additive-identity-to-one-orbit
   cue: The terms are indexed by points, but the terms on one orbit have equal values or an equal total.
 requires:
 - atom: grp.actions.orbit-stabiliser-finite-count
@@ -59,10 +58,9 @@ relations:
 - relation: catalogue-instance
   target: grp.actions.sum-of-stabilisers-on-an-orbit.proof-equal-stabiliser-orders
   reason: The stabiliser sum on one orbit is its size times the common stabiliser order.
-- relation: confusable-with
-  target: tech.reduce-an-additive-identity-to-one-orbit
-  reason: Summing one function by orbit is a component of the larger argument, which must establish additivity
-    for both sides of an identity.
+- relation: illuminates
+  target: grp.actions.sum-of-stabilisers-on-an-orbit
+  reason: Its value $|G|$ is the contribution $|O||G_x|$ of one orbit.
 grain: tactic
 title: Summing one orbit at a time
 gist: Group the terms by orbit and calculate what one orbit contributes.

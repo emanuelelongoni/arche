@@ -69,7 +69,7 @@ parts:
 body: |-
   *The idea*
 
-  Let $K\le H\le G$. A left $K$-coset should lie in just one left $H$-coset. Once we have identified the cosets lying inside $gH$, multiplying the entire picture by $g^{-1}$ brings them into $H$.
+  Let $K\le H$ be subgroups of a group $G$. A left $K$-coset should lie in just one left $H$-coset. Once we have identified the cosets lying inside $gH$, multiplying the entire picture by $g^{-1}$ brings them into $H$.
 
   *The argument*
 
@@ -77,9 +77,9 @@ body: |-
 
   *Step 2.* The fibre over $gH$ consists exactly of the $xK\subseteq gH$. If $xH=gH$, then $xK\subseteq xH=gH$. Conversely $x\in xK$, so containment gives $x\in gH$, hence $xH=gH$.
 
-  *Step 3.* Left translation by $g$ maps $H/K$ into this fibre. For $h\in H$, the set $hK$ lies in $H$. Its translate is $(gh)K\subseteq gH$ by [[grp.cosets.set-product-laws]]. Translating a set gives the same answer under any name for that set.
+  *Step 3.* Left translation by $g$ maps $H/K$ into this fibre. For $h\in H$, the set $hK$ lies in $H$. Its translate is $(gh)K\subseteq gH$ by [[grp.cosets.set-product-laws]]. The translate depends only on the set $hK$, not on the element $h$ used to name it, so $hK\mapsto ghK$ is a well-defined map.
 
-  *Step 4.* Left translation by $g^{-1}$ is the inverse. If $xK\subseteq gH$, then $g^{-1}x\in H$ and $g^{-1}(xK)=(g^{-1}x)K$ belongs to $H/K$. Both composites are identity translations. $\blacksquare$
+  *Step 4.* Left translation by $g^{-1}$ is the inverse. If $xK\subseteq gH$, then $g^{-1}x\in H$ and $g^{-1}(xK)=(g^{-1}x)K$ belongs to $H/K$. Translating by $g$ and then by $g^{-1}$, in either order, returns the set one started with, so the two maps are inverse to each other. $\blacksquare$
 lean:
   path: lean/Arche/Lessons/Cosets/CosetMapFibres.lean
   declaration: Arche.Lessons.Cosets.CosetMapFibres.fibreEquiv

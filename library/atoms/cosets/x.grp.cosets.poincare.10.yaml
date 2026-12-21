@@ -42,11 +42,16 @@ parts:
   reason: Distinctness matters even though the indices agree.
 - id: task-a
   title: (a)
-  reason: Determine the product and index.
 - id: task-b
   title: (b)
   reason: The index allows a sharper description of the quotient.
 requires:
 - atom: grp.cosets.index
   capability: read
-  reason: The indices count cosets of the specified subgroups.
+  reason: Both subgroups have index two, and part (a) asks for the index of their intersection.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Part (a) asserts that the product set $HK$ is all of $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (b) is about the quotient of $G$ by the normal subgroup $H\cap K$.

@@ -40,14 +40,13 @@ parts:
   reason: Both assertions ask whether a common fixed point is forced.
 - id: task-a
   title: (a)
-  reason: Seven points give the first test.
 - id: task-b
   title: (b)
   reason: Changing only the set size tests the scope of the conclusion.
 requires:
 - atom: grp.actions.action
   capability: read
-  reason: The question concerns how group elements move points.
+  reason: Each claim is about every action of a group of order fifteen on seven or on eight points.
 - atom: grp.actions.fixed-points
   capability: read
-  reason: The claim distinguishes points unchanged by the action.
+  reason: 'Each claim asserts a fixed point of the action: one point fixed by all fifteen elements.'

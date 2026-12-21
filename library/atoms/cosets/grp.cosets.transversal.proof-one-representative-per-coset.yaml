@@ -5,21 +5,21 @@ status: draft
 body: |-
   *The idea*
 
-  The coset determines the representative. Cancellation then determines the remaining factor.
+  Let $H$ be a subgroup of a group $G$ and $T$ a subset of $G$. The coset containing $g$ picks out $t$; then $h = t^{-1} g$ is forced.
 
   *The argument*
 
-  *Step 1.* For a left transversal $T$ every $g$ is $th$ with $t\in T$, $h\in H$. Take the unique $t$ in $T\cap gH$. Since $tH=gH$, take $h=t^{-1}g$.
+  *Step 1.* For a left transversal $T$, every $g \in G$ is $th$ with $t\in T$ and $h\in H$. The element $g$ lies in exactly one left coset $C$ ([[grp.cosets.coset-partitions]]), and $T$ contains exactly one element $t$ of $C$. Then $C = tH$, since $t \in C$ ([[grp.cosets.coset-equality]]), so $g = th$ for some $h \in H$.
 
-  *Step 2.* This factorisation is unique. If $g=t'h'$ also, then $t'=g(h')^{-1}\in gH$. Since $T$ meets $gH$ only at $t$, we get $t'=t$. Cancelling $t$ gives $h'=h$.
+  *Step 2.* This factorisation is unique. If also $g = t'h'$ with $t' \in T$ and $h' \in H$, then $g$ lies in $tH$ and in $t'H$, so these cosets are equal. Then $t$ and $t'$ are elements of $T$ in one left coset, so $t = t'$, and cancelling $t$ from $th = th'$ gives $h = h'$.
 
-  *Step 3.* Conversely, unique factorisation ensures that every $gH$ meets $T$. In $g=th$ the element $t=gh^{-1}$ belongs to $gH$.
+  *Step 3.* Conversely, suppose every $g \in G$ is $th$ with $t \in T$ and $h \in H$ in exactly one way. Then $T$ meets every left coset. Let $C = gH$ be a left coset and write $g = th$; then $t = g h^{-1} \in gH = C$.
 
-  *Step 4.* There is only one such representative. Any $t'\in T\cap gH$ supplies a factorisation $g=t'(t'^{-1}g)$, and uniqueness forces $t'=t$.
+  *Step 4.* Under the same assumption, $T$ meets each left coset in only one element. Let $t' \in T$ also lie in $C = gH$. Then $t'^{-1} g \in H$ ([[grp.cosets.coset-equality]]), so $g = t' \cdot (t'^{-1} g)$ is a factorisation of $g$ with first factor $t'$. Since $g = th$ is another, uniqueness forces $t' = t$.
 
-  *Step 5.* The map $t\mapsto tH$ is a bijection onto $G/H$. Each coset has exactly one preimage.
+  *Step 5.* For a left transversal $T$, the map $t\mapsto tH$ is a bijection from $T$ onto $G/H$. It is surjective because $T$ meets every coset, and injective because distinct elements of $T$ lie in distinct cosets.
 
-  *Step 6.* The right version gives exactly the unique expressions $g=ht$. Take $t$ in $Hg$ and put $h=gt^{-1}$. Conversely each such expression gives $t\in Hg$, and two representatives would yield two expressions. $\blacksquare$
+  *Step 6.* A subset $T$ is a right transversal exactly when every $g \in G$ is $ht$ with $h \in H$ and $t \in T$ in exactly one way. This is the mirror image of Steps 1 to 4: take $t$ in $Hg$ and put $h = g t^{-1}$; conversely each expression $g = ht$ gives $t = h^{-1} g \in Hg$, and two elements of $T$ in $Hg$ would give two expressions of $g$. $\blacksquare$
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 305
@@ -34,6 +34,7 @@ scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.coset-equality
+- grp.cosets.coset-partitions
 annotations:
   uses_note:
   - '[[grp.cosets.coset]], [[grp.cosets.coset-equality]].'
@@ -56,18 +57,18 @@ steps:
   after:
   - s1
 - id: s3
-  output: Conversely, unique factorisation ensures that every $gH$ meets $T$.
+  output: If every $g\in G$ is uniquely $th$ with $t\in T$ and $h\in H$, then $T$ meets every left coset.
 - id: s4
   output: Unique factorisation in $TH$ implies that $T$ meets each left coset in at most one element.
   after:
   - s3
 - id: s5
-  output: The map $t\mapsto tH$ is a bijection onto $G/H$.
+  output: For a left transversal $T$, the map $t\mapsto tH$ is a bijection from $T$ onto $G/H$.
   after:
   - s3
   - s4
 - id: s6
-  output: The right version gives exactly the unique expressions $g=ht$.
+  output: $T$ is a right transversal exactly when every $g\in G$ is uniquely $ht$ with $h\in H$ and $t\in T$.
 hypotheses:
 - hypothesis: $H$ is a subgroup of $G$.
   used_in:

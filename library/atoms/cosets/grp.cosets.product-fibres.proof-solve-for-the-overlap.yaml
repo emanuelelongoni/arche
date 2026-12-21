@@ -9,19 +9,19 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Suppose $hk = h'k'$, and let $x = h^{-1} h'$. Then $x \in H$, because $h$ and $h'$ do and $H$ is closed under inverses and products.
+  *Step 1.* The correction factor lies in $H$. Suppose $hk = h'k'$, and let $x = h^{-1} h'$. Then $x \in H$, because $h$ and $h'$ do and $H$ is closed under inverses and products.
 
-  *Step 2.* Multiplying $hk = h'k'$ on the left by $h^{-1}$ and on the right by $k'^{-1}$ gives $k k'^{-1} = h^{-1} h' = x$.
+  *Step 2.* The same factor is a quotient of letters from $K$. Multiplying $hk = h'k'$ on the left by $h^{-1}$ and on the right by $k'^{-1}$ gives $k k'^{-1} = h^{-1} h' = x$.
 
-  *Step 3.* Since $k, k' \in K$ and $K$ is closed under inverses and products, $x = k k'^{-1} \in K$. Hence $x \in H \cap K$.
+  *Step 3.* So the factor lies in $H \cap K$. Since $k, k' \in K$ and $K$ is closed under inverses and products, $x = k k'^{-1} \in K$. Hence $x \in H \cap K$.
 
-  *Step 4.* By the definition of $x$, $h' = hx$. And $k' = h'^{-1} h k = (hx)^{-1} h k = x^{-1} h^{-1} h k = x^{-1} k$.
+  *Step 4.* The second pair is the first, moved by $x$. By the definition of $x$, $h' = hx$. And $k' = h'^{-1} h k = (hx)^{-1} h k = x^{-1} h^{-1} h k = x^{-1} k$.
 
-  *Step 5.* Let $x \in H \cap K$, $h' = hx$ and $k' = x^{-1} k$. Then $h' \in H$ and $k' \in K$, since $x \in H$, $x^{-1} \in K$, and both subgroups are closed under products.
+  *Step 5.* Conversely, moving by any $x \in H \cap K$ gives a pair in $H \times K$. Let $x \in H \cap K$, $h' = hx$ and $k' = x^{-1} k$. Then $h' \in H$ and $k' \in K$, since $x \in H$, $x^{-1} \in K$, and both subgroups are closed under products.
 
-  *Step 6.* $h'k' = h x x^{-1} k = hk$.
+  *Step 6.* The moved pair has the same product: $h'k' = h x x^{-1} k = hk$.
 
-  *Step 7.* Fix $g = hk$ in $HK$. The correction and its converse show that the pairs $(h', k') \in H \times K$ with $h'k' = g$ are exactly the pairs $(hx, x^{-1} k)$ with $x \in H \cap K$. Distinct $x$ give distinct pairs, because $hx = hx'$ forces $x = x'$. So $g$ has exactly $|H \cap K|$ such expressions. $\blacksquare$
+  *Step 7.* Distinct $x$ give distinct pairs, so each fibre has $|H \cap K|$ elements. Fix $g = hk$ in $HK$. Steps 4 to 6 show that the pairs $(h', k') \in H \times K$ with $h'k' = g$ are exactly the pairs $(hx, x^{-1} k)$ with $x \in H \cap K$. Distinct $x$ give distinct pairs, because $hx = hx'$ forces $x = x'$. So $g$ has exactly $|H \cap K|$ such expressions. $\blacksquare$
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 160
@@ -90,7 +90,7 @@ hypotheses:
   - s7
 - hypothesis: G, H or K finite
   used_in: []
-  note: Not assumed. The count in step 7 is a statement about cardinals.
+  note: Not assumed. The count in s7 is a statement about cardinals.
 - hypothesis: HK is a subgroup
   used_in: []
   note: Not assumed, and false in general (grp.cosets.false-product-is-subgroup).

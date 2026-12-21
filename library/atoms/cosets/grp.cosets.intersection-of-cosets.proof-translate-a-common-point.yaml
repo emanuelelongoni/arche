@@ -5,17 +5,17 @@ status: draft
 body: |-
   *The idea*
 
-  Let $H,K$ be subgroups of a group $G$. Translate both cosets back by the same element. A common point supplies just such an element.
+  Let $H,K$ be subgroups of a group $G$ and $a, b \in G$. Membership of a coset is membership of the subgroup after translating back; and two cosets with a common point can both be renamed by that point.
 
   *The argument*
 
-  *Step 1.* $aH\cap aK=a(H\cap K)$. Membership of $x$ on either side says $a^{-1}x$ belongs to both subgroups.
+  *Step 1.* $aH\cap aK=a(H\cap K)$. Let $x \in G$. By [[grp.cosets.coset-equality]], $x \in a(H \cap K)$ if and only if $a^{-1} x \in H \cap K$, that is, if and only if $a^{-1} x \in H$ and $a^{-1} x \in K$, that is, if and only if $x \in aH$ and $x \in aK$.
 
-  *Step 2.* Two elements lie in one $(H\cap K)$-coset exactly when they agree modulo each subgroup. By [[grp.cosets.coset-equality]], $xH=yH$ and $xK=yK$ mean $x^{-1}y\in H$ and $x^{-1}y\in K$. Together these say $x^{-1}y\in H\cap K$, which by the same criterion is $x(H\cap K)=y(H\cap K)$.
+  *Step 2.* Two elements lie in the same left coset of $H\cap K$ exactly when they lie in the same left coset of $H$ and in the same left coset of $K$. By [[grp.cosets.coset-equality]], $x$ and $y$ lie in the same left coset of $H \cap K$ if and only if $x^{-1} y \in H \cap K$. That holds if and only if $x^{-1} y \in H$ and $x^{-1} y \in K$, which by the same criterion says that $x$ and $y$ lie in the same left coset of $H$ and in the same left coset of $K$.
 
-  *Step 3.* If $c\in aH\cap bK$, then $aH\cap bK=c(H\cap K)$. By [[grp.cosets.coset-partitions]] both cosets can be renamed using $c$.
+  *Step 3.* If $c\in aH\cap bK$, then $aH\cap bK=c(H\cap K)$. Two left cosets of $H$ with a common element are equal ([[grp.cosets.coset-partitions]]), and $c \in cH$, so $aH = cH$; in the same way $bK = cK$. By Step 1, $aH \cap bK = cH \cap cK = c(H \cap K)$, a left coset of $H \cap K$. So the intersection is either empty or a single left coset of $H \cap K$.
 
-  *Step 4.* The intersection is nonempty exactly when $a^{-1}b\in HK$. From $ah=bk$ obtain $a^{-1}b=hk^{-1}$. Conversely $a^{-1}b=hu$ with $h\in H,u\in K$ gives $ah=bu^{-1}$. $\blacksquare$
+  *Step 4.* The intersection is non-empty exactly when $a^{-1}b\in HK$. An element of $aH \cap bK$ is $ah = bk$ with $h \in H$ and $k \in K$, and then $a^{-1} b = h k^{-1} \in HK$. Conversely, if $a^{-1} b = h u$ with $h \in H$ and $u \in K$, then $ah = b u^{-1}$ lies in $aH$ and in $bK$. $\blacksquare$
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 164
@@ -43,6 +43,9 @@ requires:
 - atom: grp.cosets.coset-equality
   capability: apply
   reason: Replaces each original representative with a common point.
+- atom: grp.cosets.coset-partitions
+  capability: apply
+  reason: Step 3 renames both cosets by a common element, since two left cosets with a common element are equal.
 title: Renaming both cosets
 gist: A common point translates the intersection of two cosets into the intersection of the subgroups.
 steps:

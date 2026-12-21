@@ -22,8 +22,7 @@ steps:
 - id: image
   output: The cosets of $H\cap K$ in $H$ correspond bijectively to the left $K$-cosets meeting $H$.
 - id: product
-  output: Taking the identity in either factor shows $H,K\le P$. The cosets meeting $H$ are precisely the left
-    $K$-cosets in $P$.
+  output: $H,K\le P$, and the left $K$-cosets meeting $H$ are precisely the left $K$-cosets in $P$.
   after:
   - image
 - id: index
@@ -60,13 +59,13 @@ parts:
 body: |-
   *The idea*
 
-  Let $H,K\le G$ and suppose $P=HK$ is a subgroup. The injection $h(H\cap K)\mapsto hK$ already accounts for the cosets meeting $H$. To compare the indices it remains to see why every coset of $K$ in $P$ meets $H$.
+  Let $H,K$ be subgroups of a group $G$ and suppose $P=HK$ is a subgroup. The injection $h(H\cap K)\mapsto hK$ already accounts for the cosets meeting $H$. To compare the indices it remains to see why every coset of $K$ in $P$ meets $H$.
 
   *The argument*
 
   *Step 1.* The cosets of $H\cap K$ in $H$ correspond bijectively to the left $K$-cosets meeting $H$. By [[grp.cosets.index-of-intersection]] the assignment $h(H\cap K)\mapsto hK$ is well defined and injective. Its value meets $H$ at $h$. Conversely, if $xK$ meets $H$ at $h$, then $xK=hK$ by [[grp.cosets.coset-equality]], so this coset occurs as a value.
 
-  *Step 2.* Taking the identity in either factor shows $H,K\le P$. The cosets meeting $H$ are precisely the left $K$-cosets in $P$. For $h\in H$ we have $hK\subseteq HK$. Conversely take $x\in P$. Write $x=hk$ with $h\in H$ and $k\in K$. Since $h^{-1}x=k$, [[grp.cosets.coset-equality]] gives $xK=hK$.
+  *Step 2.* Both $H$ and $K$ lie in $P$, and the left $K$-cosets meeting $H$ are precisely the left $K$-cosets in $P$. Since $h=he$ and $k=ek$, both subgroups are contained in $HK=P$. For $h\in H$ we have $hK\subseteq HK$, so a coset meeting $H$ lies in $P$. Conversely take $x\in P$. Write $x=hk$ with $h\in H$ and $k\in K$. Since $h^{-1}x=k$, [[grp.cosets.coset-equality]] gives $xK=hK$.
 
   *Step 3.* The indices satisfy $[P:K]=[H:H\cap K]$. Since $P$ is a subgroup, the size of its set of left $K$-cosets is the index $[P:K]$. Take cardinalities in the bijection. $\blacksquare$
 lean:

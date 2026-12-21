@@ -40,14 +40,12 @@ parts:
   reason: Commutativity applies throughout.
 - id: task-a
   title: (a)
-  reason: First compare points in one orbit.
 - id: task-b
   title: (b)
-  reason: Transitivity extends the comparison to all points.
 requires:
 - atom: grp.actions.orbit
   capability: read
-  reason: The orbit records all possible destinations.
+  reason: Part (a) compares two points of one orbit.
 - atom: grp.actions.stabiliser
   capability: read
-  reason: The stabiliser records the elements leaving a point unchanged.
+  reason: Part (a) asserts that the two stabilisers are equal, and part (b) that every stabiliser is trivial.

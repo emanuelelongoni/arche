@@ -2,10 +2,7 @@ id: x.grp.cosets.product-of-subgroups.16
 kind: problem
 cluster: cosets
 status: draft
-body: |-
-  *Permuting with a join*
-
-  Let $H$, $K$ and $L$ be subgroups of $G$ with $HK = KH$ and $HL = LH$. Let $J$ be the join of $K$ and $L$. Prove that $HJ = JH$.
+body: Let $H$, $K$ and $L$ be subgroups of $G$ with $HK = KH$ and $HL = LH$. Let $J$ be the join of $K$ and $L$. Prove that $HJ = JH$.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 738
@@ -28,11 +25,10 @@ exercises:
   capability: apply
 - atom: grp.cosets.set-product-laws
   capability: apply
-parts:
-- id: problem
-  title: Permuting with a join
-  reason: The join allows arbitrary words in the two subgroups.
 requires:
 - atom: grp.cosets.set-product
   capability: read
-  reason: The product denotes the set of all pairwise products.
+  reason: The two hypotheses and the conclusion are equalities of product sets, such as $HK=KH$.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: $J$ is the join of $K$ and $L$.

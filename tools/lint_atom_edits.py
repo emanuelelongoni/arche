@@ -89,8 +89,12 @@ def lint(new, old, shown=None):
             hit = POSITIONAL.search(body)
             if hit:
                 errors.append((key, "positional", f"'{hit.group(0)}': name the atom with [[id]], not its position"))
-            if atom["kind"] == "proof" and not body.rstrip().endswith(r"$\blacksquare$"):
-                errors.append((key, "square", r"a proof ends with $\blacksquare$ and nothing after it"))
+            if atom["kind"] == "proof":
+                argument, parts = body, atom.get("parts") or []
+                if parts and parts[-1]["id"] == "remarks":  # remarks may follow the square, nothing else may
+                    argument = body.split(f"*{parts[-1]['title']}*")[0]
+                if not argument.rstrip().endswith(r"$\blacksquare$") or body.count(r"$\blacksquare$") != 1:
+                    errors.append((key, "square", r"one $\blacksquare$, closing the argument; only a last part `remarks` may follow it"))
             prose = re.sub(r"(?m)^\*[^*\n]+\*[ \t]*$", "", body).strip()
             if atom.get("gist") and atom["gist"].strip() == re.split(r"(?<=[.!?])\s", prose, maxsplit=1)[0].strip():
                 errors.append((key, "gist", "the gist repeats the first sentence of the body"))
@@ -107,7 +111,7 @@ def lint(new, old, shown=None):
 
         if "title" in atom:
             linked = {row.get("atom") or row.get("target") for field in ("requires", "relations", "techniques", "exercises")
-                      for row in atom.get(field) or []} | {atom.get(f) for f in ("proves", "solves", "refutes", "about", "object")}
+                      for row in atom.get(field) or []} | {atom.get(f) for f in ("proves", "solves", "refutes", "about", "object")} | set(atom.get("components") or [])
             loose = refs(body) - linked - {key} - (refs(before.get("body")) if before else set())
             if loose:
                 review.append((key, "unlinked", "mentioned in the body but in no requires or relation: " + ", ".join(sorted(loose))))

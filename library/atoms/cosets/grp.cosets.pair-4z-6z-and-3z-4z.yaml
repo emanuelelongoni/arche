@@ -5,7 +5,7 @@ status: draft
 body: |-
   *Modulo four and six*
 
-  Let $H=4\mathbb Z$ and $K=6\mathbb Z$. An integer lies in both exactly when it is a multiple of $12$, so $H \cap K = 12\mathbb{Z}$, with $12$ cosets. Send the coset $r + 12\mathbb{Z}$ to the pair of cosets $(r + 4\mathbb{Z},\ r + 6\mathbb{Z})$; write the pair as (remainder mod $4$, remainder mod $6$).
+  In the additive group $\mathbb Z$, let $H=4\mathbb Z$ and $K=6\mathbb Z$. An integer lies in both exactly when it is a multiple of $12$, so $H \cap K = 12\mathbb{Z}$, with $12$ cosets. Send the coset $r + 12\mathbb{Z}$ to the pair of cosets $(r + 4\mathbb{Z},\ r + 6\mathbb{Z})$; write the pair as (remainder mod $4$, remainder mod $6$).
 
   | $r$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
   |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ body: |-
 
   *Modulo three and four*
 
-  Let $H=3\mathbb Z$ and $K=4\mathbb Z$. $H \cap K = 12\mathbb{Z}$, and the map taking a residue modulo twelve to its two remainders, now with remainders mod $3$ and mod $4$, gives
+  Now let $H=3\mathbb Z$ and $K=4\mathbb Z$. Again $H \cap K = 12\mathbb{Z}$, and the map taking a residue modulo twelve to its two remainders, now with remainders mod $3$ and mod $4$, gives
 
   | $r$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
   |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -59,6 +59,9 @@ relations:
 - relation: illuminates
   target: grp.cosets.intersection-of-cosets
   reason: A common residue occupies a pair.
+- relation: illuminates
+  target: grp.cosets.coset-pair-map-onto
+  reason: The two tables are its criterion in the integers, where every pair is hit exactly when H + K is the whole group.
 lean:
   path: lean/Arche/Lessons/Cosets/Poincare.lean
   declaration: Arche.Lessons.Cosets.Poincare.openingTwelveResidueTables

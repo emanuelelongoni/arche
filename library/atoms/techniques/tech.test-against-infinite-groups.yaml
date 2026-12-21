@@ -73,11 +73,13 @@ relations:
   reason: An infinite product can absorb an extra factor.
 - relation: catalogue-instance
   target: grp.free.fg-subgroup-not-fg
-  reason: The subgroup requires infinitely many generators although its ambient group has a finite generating
-    set.
+  reason: The subgroup requires infinitely many generators although its ambient group has a finite generating set.
 - relation: catalogue-instance
   target: grp.cosets.false-relative-index-equality-without-finiteness.witness
   reason: The even integers have the same size as the integers but miss every odd integer.
+- relation: uses
+  target: grp.cosets.power-lands-in-finite-index
+  reason: 'The test on the rationals rests on it: a subgroup of index $n$ contains every $n!$-fold multiple.'
 title: Test against infinite groups
 gist: Infinite groups separate the conclusions of a finite argument from the steps that depended on counting.
 grain: strategy

@@ -46,13 +46,13 @@ parts:
 body: |-
   *The idea*
 
-  The inclusion $HK\subseteq G$ is automatic, so only missing elements could prevent equality.
+  Let $H,K$ be subgroups of a finite group $G$. The inclusion $HK\subseteq G$ is automatic, so only missing elements could prevent equality, and in a finite set a count detects them.
 
   *The argument*
 
-  *Step 1.* $HK=G$ if and only if $|HK|=|G|$. Any missing element would make this finite subset strictly smaller.
+  *Step 1.* $HK=G$ if and only if $|HK|=|G|$. A subset of a finite set is the whole set exactly when it has as many elements: any element of $G$ missing from $HK$ would make $HK$ strictly smaller than $G$.
 
-  *Step 2.* This is equivalent to $|H|\,|K|=|G|\,|H\cap K|$. Use [[grp.cosets.product-formula]] and multiply by the positive order of $H\cap K$, which contains $e$. $\blacksquare$
+  *Step 2.* This is equivalent to $|H|\,|K|=|G|\,|H\cap K|$. By [[grp.cosets.product-formula]], $|HK|=|H|\,|K|/|H\cap K|$. Multiply the equation $|HK|=|G|$ by $|H\cap K|$, which is positive because $H\cap K$ contains $e$. $\blacksquare$
 lean:
   path: lean/Arche/Lessons/Cosets/SubgroupProducts.lean
   declaration: Arche.Lessons.Cosets.SubgroupProducts.factorisationIffCount

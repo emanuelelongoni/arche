@@ -5,15 +5,15 @@ status: draft
 body: |-
   *Congruence modulo a subgroup*
 
-  For $H\le G$, call $a,b\in G$ congruent modulo $H$ if $a^{-1}b\in H$. By [[grp.cosets.coset-equality]] this means $aH=bH$. As [[grp.cosets.coset.proof-equivalence-relation]] shows, the equivalence classes are the left cosets.
+  Let $H$ be a subgroup of a group $G$. Say that $a \in G$ is *congruent to $b \in G$ modulo $H$* when $a^{-1} b \in H$. This is an equivalence relation, and its classes are the left cosets of $H$ ([[grp.cosets.coset]]), as [[grp.cosets.coset.proof-equivalence-relation]] shows. So $a$ and $b$ are congruent modulo $H$ exactly when $aH = bH$ ([[grp.cosets.coset-equality]]).
 
   *Counting a finite group*
 
-  Let $G$ be a finite group, $H\le G$ and $m=[G:H]$ the number of left cosets as in [[grp.cosets.index]]. Then
+  Let $G$ be a finite group and $H$ a subgroup of $G$. Let $m$ be the number of distinct left cosets of $H$, which is the index $[G:H]$ of $H$ in $G$ ([[grp.cosets.index]]). Then:
 
-  1. $|G|=m|H|$.
-  2. $|H|$ divides $|G|$ and $m=|G|/|H|$.
-  3. There are also $|G|/|H|$ right cosets.
+  1. $|G| = m \cdot |H|$.
+  2. $|H|$ divides $|G|$, and $m = |G| / |H|$.
+  3. The number of distinct right cosets of $H$ is also $|G| / |H|$.
 source:
   path: lessons/groups/cosets/02-lagrange.md
   first: 129
@@ -36,6 +36,9 @@ relations:
   target: grp.foundations.order-divides-group-order
   reason: The set of powers of g is a subgroup with |g| elements, so Lagrange's theorem for that subgroup gives
     that |g| divides |G|.
+- relation: uses
+  target: grp.cosets.coset.proof-equivalence-relation
+  reason: The first part rests on it, as it shows that congruence modulo H is an equivalence relation whose classes are the left cosets.
 requires:
 - atom: grp.cosets.coset
   capability: read

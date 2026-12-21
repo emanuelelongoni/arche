@@ -18,11 +18,11 @@ body: |-
 
   *Dependence on the representative*
 
-  Let $H,K$ be subgroups of $G$. The subgroup that measures the ambiguity can depend on $g$; it is $H \cap K$ for every $g$ when $K$ is normal in $G$. For $g = e$ the lemma is [[grp.cosets.product-fibres]].
+  Let $H,K$ be subgroups of a group $G$ and $g\in G$. The subgroup $H\cap gKg^{-1}$ that measures the ambiguity can depend on $g$; it is $H \cap K$ for every $g$ when $K$ is normal in $G$. For $g = e$ the lemma is [[grp.cosets.product-fibres]].
 
   *The fibre over the middle element*
 
-  For $H,K\le G$ consider the action of $H\times K$ on $G$ given by $(h,k)\cdot g=hgk^{-1}$ in [[grp.actions.double-cosets]]. The fibre of $(h,k)\mapsto hgk$ over $g$ itself consists of the pairs satisfying $hgk=g$. The bijection $(h,k)\mapsto(h,k^{-1})$ carries this fibre exactly onto the stabiliser of $g$. This is a bijection of sets. If $K$ is non-abelian, inversion on it is not a homomorphism.
+  For subgroups $H,K$ of a group $G$ consider the action of $H\times K$ on $G$ given by $(h,k)\cdot g=hgk^{-1}$ in [[grp.actions.double-cosets]]. The fibre of $(h,k)\mapsto hgk$ over $g$ itself consists of the pairs satisfying $hgk=g$. The bijection $(h,k)\mapsto(h,k^{-1})$ carries this fibre exactly onto the stabiliser of $g$. This is a bijection of sets. If $K$ is non-abelian, inversion on it is not a homomorphism.
 source:
   path: library/evidence/uniform-fibres.md
   original: true
@@ -40,6 +40,9 @@ requires:
 - atom: grp.foundations.intersection-of-subgroups
   capability: read
   reason: The ambiguity is measured by the intersection of H with that conjugate.
+- atom: grp.actions.double-cosets
+  capability: read
+  reason: The last part reads the pairs (h,k) through the action of H x K on G defined there.
 relations:
 - relation: generalises
   target: grp.cosets.product-fibres
@@ -73,7 +76,8 @@ parts:
   reason: The parametrisation supplies a common size.
 - id: action
   title: Dependence on the representative
-  reason: The action explains the conjugated overlap.
+  reason: The overlap is written with g, so the reader should know when it changes with g and when it does
+    not.
 - id: stabiliser
   title: The fibre over the middle element
   reason: The comparison explains why the same overlap appears in the stabiliser calculation.

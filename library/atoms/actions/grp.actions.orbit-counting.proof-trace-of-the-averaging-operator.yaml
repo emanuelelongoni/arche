@@ -5,29 +5,37 @@ status: draft
 body: |-
   *The idea*
 
-  Let $G$ permute a basis of a vector space indexed by $X$. The average of the permutation matrices is a projection onto the vectors fixed by $G$. Its trace is the average number of fixed points, and its rank is the number of orbits.
+  Let a finite group $G$ act on a finite set $X$ with $N$ orbits. Let $G$ permute a basis of a vector space indexed by $X$. The average of the permutation matrices is a projection onto the vectors fixed by $G$. Its trace is the average number of fixed points, and its rank is the number of orbits.
 
   *Linear algebra used*
 
-  We work over $\mathbb Q$. Every subspace of a finite-dimensional vector space has a basis. For a direct sum, concatenating bases of the two summands gives a basis of the whole space. The trace is linear in the operator and is the sum of its diagonal entries in any basis. Its independence of the basis lets us compare two different calculations.
+  The proof assumes linear algebra over the field $\mathbb{Q}$ of rational numbers:
+
+  - every subspace of a finite-dimensional space has a basis;
+  - if $V$ is the direct sum of two subspaces, a basis of the one followed by a basis of the other is a basis of $V$;
+  - the trace of a linear map of a finite-dimensional space is the sum of the diagonal entries of its matrix in any basis, it does not depend on the basis, and it is linear in the map.
+
+  The independence of the basis is what lets two different calculations of one trace be compared.
 
   *The argument*
 
-  *Step 1.* Let $V$ be the vector space over $\mathbb{Q}$ with basis $\lbrace e_x : x \in X \rbrace$, of dimension $|X|$. For $g \in G$ let $\rho(g)$ be the linear map with $\rho(g) e_x = e_{g \cdot x}$. By the axioms of an action, $\rho(e)$ is the identity and $\rho(gh) = \rho(g) \rho(h)$, since both send $e_x$ to $e_{(gh) \cdot x} = e_{g \cdot (h \cdot x)}$. Put
+  *Step 1.* The action gives linear maps $\rho(g)$ that permute a basis, and they have an average $P$. Let $V$ be the vector space over $\mathbb{Q}$ with basis $\lbrace e_x : x \in X \rbrace$, of dimension $|X|$. For $g \in G$ let $\rho(g)$ be the linear map with $\rho(g) e_x = e_{g \cdot x}$. By the axioms of an action, $\rho(e)$ is the identity and $\rho(gh) = \rho(g) \rho(h)$, since both send $e_x$ to $e_{(gh) \cdot x} = e_{g \cdot (h \cdot x)}$. Put
 
   $$P = \frac{1}{|G|} \sum_{g \in G} \rho(g) .$$
 
-  *Step 2.* For $h \in G$, $\rho(h) P = \frac{1}{|G|} \sum_{g} \rho(hg)$, and as $g$ runs over $G$ so does $hg$, because $g \mapsto hg$ is a bijection of $G$ (its inverse is $g \mapsto h^{-1} g$). So $\rho(h) P = P$.
+  *Step 2.* The average $P$ is a projection onto the fixed vectors. First, $P$ absorbs each $\rho(h)$. For $h \in G$, $\rho(h) P = \frac{1}{|G|} \sum_{g} \rho(hg)$, and as $g$ runs over $G$ so does $hg$, because $g \mapsto hg$ is a bijection of $G$ (its inverse is $g \mapsto h^{-1} g$). So $\rho(h) P = P$.
 
   Let $V^G$ be the set of vectors $v$ with $\rho(g) v = v$ for every $g$. Since $\rho(h)P=P$ for every $h$, every vector $Pv$ lies in $V^G$. If $v \in V^G$ then $Pv = \frac{1}{|G|} \sum_g v = v$. So the image of $P$ is exactly $V^G$, and $P(Pv) = Pv$ for every $v$, that is $P^2 = P$.
 
-  *Step 3.* Write $v = \sum_x c_x e_x$. Then $\rho(g) v = \sum_x c_x e_{g \cdot x}$, whose coefficient at $e_y$ is $c_{g^{-1} \cdot y}$. So $v \in V^G$ exactly when $c_{g^{-1} \cdot y} = c_y$ for all $g$ and $y$, that is, when $x \mapsto c_x$ is constant on each orbit. For an orbit $O$ put $s_O = \sum_{x \in O} e_x$. The vectors $s_O$ lie in $V^G$; they are linearly independent, because they involve disjoint sets of basis vectors; and a vector of $V^G$ with value $c_O$ on the orbit $O$ is $\sum_O c_O s_O$. So the $N$ vectors $s_O$ are a basis of $V^G$, and $\dim V^G = N$.
+  *Step 3.* The space $V^G$ of fixed vectors has dimension $N$, with one basis vector for each orbit. Write $v = \sum_x c_x e_x$. Then $\rho(g) v = \sum_x c_x e_{g \cdot x}$, whose coefficient at $e_y$ is $c_{g^{-1} \cdot y}$. So $v \in V^G$ exactly when $c_{g^{-1} \cdot y} = c_y$ for all $g$ and $y$, that is, when $x \mapsto c_x$ is constant on each orbit. For an orbit $O$ put $s_O = \sum_{x \in O} e_x$. The vectors $s_O$ lie in $V^G$; they are linearly independent, because they involve disjoint sets of basis vectors; and a vector of $V^G$ with value $c_O$ on the orbit $O$ is $\sum_O c_O s_O$. So the $N$ vectors $s_O$ are a basis of $V^G$, and $\dim V^G = N$.
 
-  *Step 4.* Every $v$ is $Pv + (v - Pv)$ with $Pv \in V^G$ and $P(v - Pv) = Pv - P^2 v = 0$; and a vector $u$ in $V^G$ with $Pu = 0$ is $u = Pu = 0$. So $V$ is the direct sum of $V^G$ and the kernel of $P$. In a basis made of a basis of $V^G$ followed by a basis of the kernel, the matrix of $P$ is diagonal with $N$ entries $1$ and the rest $0$. So the trace of $P$ is $N$.
+  *Step 4.* The trace of $P$ is $N$. Every $v$ is $Pv + (v - Pv)$ with $Pv \in V^G$ and $P(v - Pv) = Pv - P^2 v = 0$; and a vector $u$ in $V^G$ with $Pu = 0$ is $u = Pu = 0$. So $V$ is the direct sum of $V^G$ and the kernel of $P$. In a basis made of a basis of $V^G$ followed by a basis of the kernel, the matrix of $P$ is diagonal with $N$ entries $1$ and the rest $0$. So the trace of $P$ is $N$.
 
-  *Step 5.* In the basis $\lbrace e_x \rbrace$, the diagonal entry of $\rho(g)$ at $x$ is $1$ if $g \cdot x = x$ and $0$ otherwise. So the trace of $\rho(g)$ is $|\mathrm{Fix}(g)|$, and by linearity the trace of $P$ is $\frac{1}{|G|} \sum_g |\mathrm{Fix}(g)|$.
+  *Step 5.* The trace of $P$ is also the average number of fixed points. In the basis $\lbrace e_x \rbrace$, the diagonal entry of $\rho(g)$ at $x$ is $1$ if $g \cdot x = x$ and $0$ otherwise. So the trace of $\rho(g)$ is $|\mathrm{Fix}(g)|$, and by linearity the trace of $P$ is $\frac{1}{|G|} \sum_g |\mathrm{Fix}(g)|$.
 
-  *Step 6.* The two calculations give $$N=\mathrm{tr}(P)=\frac{1}{|G|}\sum_{g\in G}|\mathrm{Fix}(g)|.$$ Both calculations were made over $\mathbb Q$, where $|G|$ is nonzero. $\blacksquare$
+  *Step 6.* The number of orbits is the average number of fixed points. The trace of $P$ does not depend on the basis in which it is computed, so the two values found for it are equal:
+  $$N=\mathrm{tr}(P)=\frac{1}{|G|}\sum_{g\in G}|\mathrm{Fix}(g)|.$$
+  Both calculations were made over $\mathbb Q$, where division by $|G|$ is possible. $\blacksquare$
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 219
@@ -143,10 +151,10 @@ techniques:
 parts:
 - id: idea
   title: The idea
-  reason: Averaging turns a permuted vector into an invariant one.
+  reason: It names the one operator whose trace is read twice, as a rank and as an average.
 - id: assumptions
   title: Linear algebra used
-  reason: The trace calculation needs a basis adapted to a projection.
+  reason: These are the three facts of linear algebra the argument takes on trust, set out before they are used.
 - id: argument
   title: The argument
-  reason: The image supplies a basis for computing the same trace as the fixed-point count.
+  reason: It computes the trace of the average once in a basis adapted to the fixed vectors and once in the basis of points.

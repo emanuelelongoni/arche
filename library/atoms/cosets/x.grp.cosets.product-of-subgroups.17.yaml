@@ -2,10 +2,7 @@ id: x.grp.cosets.product-of-subgroups.17
 kind: problem
 cluster: cosets
 status: draft
-body: |-
-  *Coprime indices and coverage*
-
-  Let $G$ be a finite group with subgroups $H$ and $K$ whose indices $m = [G:H]$ and $n = [G:K]$ have no common factor greater than $1$. Prove that $[G : H \cap K] = mn$ and $G = HK$.
+body: 'Let $G$ be a finite group with subgroups $H$ and $K$ whose indices $m = [G:H]$ and $n = [G:K]$ have no common factor greater than $1$. Prove that $[G : H \cap K] = mn$ and $G = HK$.'
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 764
@@ -23,14 +20,10 @@ difficulty:
 exercises:
 - atom: grp.cosets.coprime-indices
   capability: reconstruct
-parts:
-- id: problem
-  title: Coprime indices and coverage
-  reason: The indices are the only numerical data available to establish coverage.
 requires:
 - atom: grp.cosets.index
   capability: read
-  reason: The indices count cosets of the specified subgroups.
+  reason: The hypothesis is that the two indices are coprime, and the first conclusion gives the index of $H\cap K$.
 - atom: grp.cosets.set-product
   capability: read
-  reason: The product denotes the set of all pairwise products.
+  reason: The second conclusion is that the product set $HK$ is all of $G$.

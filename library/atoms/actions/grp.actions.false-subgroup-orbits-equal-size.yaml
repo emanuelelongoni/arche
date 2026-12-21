@@ -35,7 +35,11 @@ parts:
 requires:
 - atom: grp.actions.orbit
   capability: read
-  reason: Restricting the acting group changes which points are reachable from one another.
+  reason: The claim compares the orbits of a subgroup, which are pieces of the single orbit of the whole group.
 - atom: grp.actions.transitive-action
   capability: read
-  reason: Transitivity is assumed for the ambient action.
+  reason: Transitivity of the whole group is the hypothesis the claim hopes will be enough.
+relations:
+- relation: contrasts-with
+  target: grp.actions.normal-subgroup-orbits-equal-size
+  reason: That theorem proves the conclusion when the subgroup is normal, and its first part is the step that fails without normality.

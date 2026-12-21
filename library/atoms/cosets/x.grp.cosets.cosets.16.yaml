@@ -41,7 +41,6 @@ relations:
 parts:
 - id: task-a
   title: (a)
-  reason: First describe an entire solution set under commutativity.
 - id: task-b
   title: (b)
   reason: Test the description on a cyclic group.
@@ -51,4 +50,7 @@ parts:
 requires:
 - atom: grp.foundations.abelian-group
   capability: read
-  reason: The first question assumes commutativity.
+  reason: Part (a) is set in an abelian group, and part (c) asks what is lost in $S_3$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The solution set is to be shown to be a coset of $A[n]$ in (a) and (b), and not a coset of anything in (c).

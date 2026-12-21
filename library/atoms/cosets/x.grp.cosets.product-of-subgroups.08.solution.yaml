@@ -3,13 +3,15 @@ kind: solution
 cluster: cosets
 status: draft
 body: |-
+  *Answer*
+
+  Step (4) is wrong: it takes $kh' = h'k$, and nothing in the hypotheses says that $k$ and $h'$ commute. The claim itself is false. The argument becomes correct when $KH \subseteq HK$ is added as a hypothesis.
+
   *The idea*
 
   A product can be rewritten with new factors even when the original elements do not commute.
 
   *The argument*
-
-  **Answer.** Step (4).
 
   *Step 1.* Step (4) assumes that $k$ and $h'$ commute, and nothing in the hypotheses says so. The other steps are sound: (6) is the subgroup test for finite subsets ([[grp.foundations.finite-subgroup-test]]). The claim is false: in $S_3$ with $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$, take $x = e (1\,3)$ and $y = (1\,2) e$; then $xy = (1\,3)(1\,2) = (1\,2\,3)$, which is not in $HK = \lbrace e, (1\,2), (1\,3), (1\,3\,2) \rbrace$.
 
@@ -32,13 +34,8 @@ references:
 - grp.cosets.product-is-subgroup.proof-one-step-test
 - grp.foundations.finite-subgroup-test
 annotations:
-  technique_note:
-  - None from the registry. Each step is tested against the hypotheses, and the failing step is confirmed by
-    a witness.
   related_uses:
-  - The same unjustified swap is the flaw to look for in any claim that a set of products is closed; compare
-    [[grp.cosets.false-permuting-means-commuting]], and the product of cosets in [[grp.cosets.coset-multiplication-well-defined]],
-    where the swap is exactly what normality supplies.
+  - The same unjustified swap is the flaw to look for in any claim that a set of products is closed; compare [[grp.cosets.false-permuting-means-commuting]], and the product of cosets in [[grp.cosets.coset-multiplication-well-defined]], where the swap is exactly what normality supplies.
 title: Repairing the interchange
 gist: Line four exchanges elements without justification. Permuting the subgroups suffices.
 steps:
@@ -55,6 +52,8 @@ hypotheses:
   used_in:
   - s2
 parts:
+- id: answer
+  title: Answer
 - id: idea
   title: The idea
   reason: An inclusion of products is weaker than elementwise commutation.
@@ -64,7 +63,14 @@ parts:
 requires:
 - atom: grp.cosets.product-is-subgroup
   capability: apply
-  reason: Use the inclusion criterion.
+  reason: The repaired argument proves, for finite groups, that its condition $KH\subseteq HK$ makes $HK$ a subgroup.
 - atom: grp.foundations.finite-subgroup-test
   capability: apply
-  reason: Deduce the subgroup property from finite closure.
+  reason: Justifies step (6).
+relations:
+- relation: same-idea-as
+  target: grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors
+  reason: Its computation $(HK)(HK)=H(KH)K=HK$ is the repaired steps (3) to (5) carried out for whole sets.
+- relation: contrasts-with
+  target: grp.cosets.product-is-subgroup.proof-one-step-test
+  reason: It tests $xy^{-1}$ in place of $xy$ and so needs no finiteness.

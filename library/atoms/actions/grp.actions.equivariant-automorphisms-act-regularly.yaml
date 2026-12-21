@@ -28,6 +28,9 @@ parts:
 - id: regular
   title: One automorphism for each move
   reason: The pointwise description spells out both freeness and transitivity.
+- id: model
+  title: The model, and what the result does not say
+  reason: Right translation on the group shows what the second action is, and the dependence on an origin shows why it is not the first action again.
 body: |-
   *Evaluation*
 
@@ -37,6 +40,10 @@ body: |-
 
   For every $x,y\in X$ there is exactly one $f\in\operatorname{Aut}_G(X)$ with $f(x)=y$. Thus evaluation is a regular action.
 
-  For left multiplication on $G$ itself the equivariant maps are precisely the right translations $g\mapsto gb^{-1}$, since their value at the identity determines every value. More generally an origin $x$ gives an isomorphism $\Theta_x:G\to\operatorname{Aut}_G(X)$ by sending $b$ to the map $g\cdot x\mapsto gb^{-1}\cdot x$. Replacing $x$ by $a\cdot x$ replaces $b$ in this formula at $x$ by $a^{-1}ba$, as in [[grp.actions.torsor-choice-of-origin]]. Thus evaluation needs no origin, while this identification can depend on one.
+  *The model, and what the result does not say*
+
+  The model is $G$ acting on itself by left multiplication. There the equivariant bijections are precisely the right translations $g\mapsto gb^{-1}$ for $b\in G$: an equivariant map $f$ satisfies $f(g)=f(g\cdot e)=g\,f(e)$, so it is right multiplication by its value at the identity. The second regular action is then the action of $G$ on itself by right translation.
+
+  For a general torsor $X$ the group $\operatorname{Aut}_G(X)$ is isomorphic to $G$, but only after a choice. An origin $x$ gives the isomorphism $\Theta_x:G\to\operatorname{Aut}_G(X)$ sending $b$ to the map $g\cdot x\mapsto gb^{-1}\cdot x$, and another origin gives $\Theta_{a\cdot x}(b)=\Theta_x(a^{-1}ba)$, which differs from $\Theta_x$ by an inner automorphism of $G$ ([[grp.actions.torsor-choice-of-origin]]). So the second action is not the action of $G$ over again: evaluation needs no origin, while the identification of $\operatorname{Aut}_G(X)$ with $G$ depends on one unless $G$ is abelian.
 references:
 - grp.actions.torsor-choice-of-origin

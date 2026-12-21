@@ -3,6 +3,14 @@ kind: solution
 cluster: linear
 status: draft
 body: |-
+  *Answer*
+
+  (a) The double coset $Ha^{-1}cH$ does not depend on the representatives $a$ and $c$, is the same for all pairs in one orbit, takes every value, and is different for pairs in different orbits. So it gives a bijection from the orbits of $\Gamma$ on $X \times X$ to the double cosets of $H$.
+
+  (b) Each condition says that $\Gamma$ has exactly two orbits on $X \times X$: the pairs $(x, x)$, and the pairs of distinct points.
+
+  (c) For $n = 2$, $GL_2(F)$ carries any ordered pair of distinct points of the projective line to any other. For $n \ge 3$ the action on complete flags is transitive, but the pairs of distinct flags fall into $n! - 1$ orbits.
+
   *The idea*
 
   Translate the first coordinate to the base point and keep track of the freedom left in the second coordinate.
@@ -11,21 +19,21 @@ body: |-
 
   **(a)**
 
-  *Step 1.* If $aH = a'H$ and $cH = c'H$, then $a' = ah$ and $c' = ch'$ with $h, h' \in H$, and $Ha'^{-1}c'H = Hh^{-1}a^{-1}ch'H = Ha^{-1}cH$.
+  *Step 1.* The double coset does not depend on the representatives. If $aH = a'H$ and $cH = c'H$, then $a' = ah$ and $c' = ch'$ with $h, h' \in H$, and $Ha'^{-1}c'H = Hh^{-1}a^{-1}ch'H = Ha^{-1}cH$.
 
-  *Step 2.* $(gaH, gcH) \mapsto H(ga)^{-1}(gc)H = Ha^{-1}cH$.
+  *Step 2.* The double coset is the same for all pairs in one orbit. Indeed $(ga)^{-1}(gc) = a^{-1}c$, so $(gaH, gcH) \mapsto H(ga)^{-1}(gc)H = Ha^{-1}cH$.
 
-  *Step 3.* $(H, gH) \mapsto HgH$.
+  *Step 3.* Every double coset is a value: $(H, gH) \mapsto HgH$.
 
-  *Step 4.* Suppose $Ha^{-1}cH = Ha'^{-1}c'H$. Then $a'^{-1}c' = h\,a^{-1}c\,h'$ for some $h, h' \in H$. Put $g = a'ha^{-1}$. Then $g \cdot aH = a'hH = a'H$, and $g \cdot cH = a'ha^{-1}cH = c'h'^{-1}H = c'H$. So $(a'H, c'H)$ is in the orbit of $(aH, cH)$.
+  *Step 4.* Two pairs with the same double coset lie in one orbit. Suppose $Ha^{-1}cH = Ha'^{-1}c'H$. Then $a'^{-1}c' = h\,a^{-1}c\,h'$ for some $h, h' \in H$. Put $g = a'ha^{-1}$. Then $g \cdot aH = a'hH = a'H$, and $g \cdot cH = a'ha^{-1}cH = c'h'^{-1}H = c'H$. So $(a'H, c'H)$ is in the orbit of $(aH, cH)$. The rule on orbits is therefore well defined, onto and one-to-one.
 
   **(b)**
 
-  *Step 5.* The action on $X$ is transitive, so the diagonal $\lbrace (x, x) : x \in X \rbrace$ is one orbit on $X \times X$; under the bijection of (a) it corresponds to the double coset $Ha^{-1}aH = H$. Since $H \ne \Gamma$, $X$ has at least two points, so the set of pairs of distinct points is not empty; it is a union of orbits. The condition in (b) says that it is a single orbit, that is, that $\Gamma$ has exactly two orbits on $X \times X$; by (a) this is the same as $H$ having exactly two double cosets.
+  *Step 5.* $\Gamma$ is transitive on the pairs of distinct points exactly when $H$ has two double cosets. The action on $X$ is transitive, so the diagonal $\lbrace (x, x) : x \in X \rbrace$ is one orbit on $X \times X$; under the bijection of (a) it corresponds to the double coset $Ha^{-1}aH = H$. Since $H \ne \Gamma$, $X$ has at least two points, so the set of pairs of distinct points is not empty; it is a union of orbits. The condition in (b) says that it is a single orbit, that is, that $\Gamma$ has exactly two orbits on $X \times X$; by (a) this is the same as $H$ having exactly two double cosets.
 
   **(c)**
 
-  *Step 6.* For $H = B$, $X$ is the set of complete flags ([[grp.linear.flag-action]]). For $n = 2$ the flags are the points of the projective line, and $B$ has two double cosets ([[grp.linear.bruhat-gl2]]): so $GL_2(F)$ carries any ordered pair of distinct points of the projective line to any other. For $n \ge 3$ there are $n! > 2$ double cosets ([[grp.linear.bruhat]]), so the action on complete flags is transitive but pairs of distinct flags fall into $n! - 1$ orbits, one for each $w \ne e$. $\blacksquare$
+  *Step 6.* The Borel subgroup $B$ has two double cosets when $n = 2$ and $n!$ when $n \ge 3$. For $H = B$, $X$ is the set of complete flags ([[grp.linear.flag-action]]). For $n = 2$ the flags are the points of the projective line, and $B$ has two double cosets ([[grp.linear.bruhat-gl2]]): so $GL_2(F)$ carries any ordered pair of distinct points of the projective line to any other. For $n \ge 3$ there are $n! > 2$ double cosets ([[grp.linear.bruhat]]), so the action on complete flags is transitive but pairs of distinct flags fall into $n! - 1$ orbits, one for each $w \ne e$. $\blacksquare$
 source:
   path: lessons/groups/linear/08-borel-and-bruhat.md
   first: 1047
@@ -43,6 +51,7 @@ techniques:
   citation: Diagonal translation carries both cosets at once and leaves the relative double coset unchanged.
 references:
 - grp.actions.double-cosets
+- grp.actions.orbits-on-cosets-are-double-cosets
 - grp.actions.orbits-on-pairs
 - grp.linear.bruhat
 - grp.linear.bruhat-gl2
@@ -71,7 +80,7 @@ gist: Double cosets classify pairs of flags and give transitivity on distinct pa
 requires:
 - atom: grp.linear.flag-action
   capability: apply
-  reason: Identify flags with cosets of the Borel subgroup.
+  reason: Identifies the cosets of $B$ with the complete flags.
 - atom: grp.linear.bruhat-gl2
   capability: apply
   reason: Two double cosets leave one orbit of distinct pairs.
@@ -92,7 +101,7 @@ steps:
 - id: s6
   output: There is one orbit of distinct flag pairs for $n=2$ and $n!-1$ for $n\ge3$.
 hypotheses:
-- hypothesis: $H\le\Gamma$ acts inside the diagonal $\Gamma$-action on pairs of left cosets.
+- hypothesis: $H\le\Gamma$, and $\Gamma$ acts on pairs of left cosets of $H$ by $g\cdot(x,y)=(g\cdot x,g\cdot y)$.
   used_in:
   - s1
   - s2
@@ -106,6 +115,8 @@ hypotheses:
   used_in:
   - s6
 parts:
+- id: answer
+  title: Answer
 - id: idea
   title: The idea
   reason: Relative position is unchanged by simultaneous translation.

@@ -5,17 +5,17 @@ status: draft
 body: |-
   *The idea*
 
-  Sort the elements of a finite group $G$ into piles according to the point they send $x$ to, as in the table for the symmetries of a square in [[grp.actions.pair-square-vertices-and-two-subsets]]. There is one pile for each point of the orbit, and every pile has $|G_x|$ elements.
+  Let a finite group $G$ act on a set $X$ on the left and let $x\in X$. Sort the elements of $G$ into piles according to the point they send $x$ to, as in the table for the symmetries of a square in [[grp.actions.pair-square-vertices-and-two-subsets]]. There is one pile for each point of the orbit, and every pile has $|G_x|$ elements.
 
   *The argument*
 
-  *Step 1.* Let $G$ be finite. For each point $y$ of the orbit $G \cdot x$ let $T_y = \lbrace g \in G : g \cdot x = y \rbrace$. Every $g \in G$ lies in exactly one of these sets, namely $T_{g \cdot x}$. So $G$ is the disjoint union of the sets $T_y$ as $y$ runs over the orbit, and
+  *Step 1.* The elements of $G$ are sorted into one pile for each point of the orbit. For each point $y$ of the orbit $G \cdot x$ let $T_y = \lbrace g \in G : g \cdot x = y \rbrace$. Every $g \in G$ lies in exactly one of these sets, namely $T_{g \cdot x}$. So $G$ is the disjoint union of the sets $T_y$ as $y$ runs over the orbit.
 
+  *Step 2.* Every pile has $|G_x|$ elements. Fix $y$ in the orbit and choose $h \in G$ with $h \cdot x = y$. By [[grp.actions.transporter-is-coset]], $T_y = h G_x$. The map $k \mapsto hk$ from $G_x$ to $h G_x$ is surjective by the definition of $h G_x$ and injective because $hk = hk'$ implies $k = k'$ on multiplying by $h^{-1}$. So $|T_y| = |G_x|$ for every $y$ in the orbit.
+
+  *Step 3.* Adding the piles gives the count. Let $G$ be finite. The orbit is the image of $G$ under $g\mapsto g\cdot x$, so it is finite even if $X$ is infinite. By Step 1 the finite set $G$ is the disjoint union of the finitely many piles $T_y$, so
   $$|G| = \sum_{y \in G \cdot x} |T_y| .$$
-
-  *Step 2.* Fix $y$ in the orbit and choose $h \in G$ with $h \cdot x = y$. By [[grp.actions.transporter-is-coset]], $T_y = h G_x$. The map $k \mapsto hk$ from $G_x$ to $h G_x$ is surjective by the definition of $h G_x$ and injective because $hk = hk'$ implies $k = k'$ on multiplying by $h^{-1}$. So $|T_y| = |G_x|$ for every $y$ in the orbit.
-
-  *Step 3.* The sum has $|G\cdot x|$ terms of size $|G_x|$, so $|G|=|G\cdot x|\,|G_x|$. The orbit is finite as an image of $G$, even if $X$ is infinite. $\blacksquare$
+  The sum has $|G \cdot x|$ terms, each equal to $|G_x|$ by Step 2. Hence $|G| = |G \cdot x| \cdot |G_x|$. $\blacksquare$
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 200
@@ -59,7 +59,7 @@ hypotheses:
 - hypothesis: G is finite
   used_in:
   - count
-  note: So that the sizes of the piles are numbers that can be added.
+  note: So that the sizes of the piles are numbers that can be added. Steps partition and fibres hold for any group; only count needs G finite.
 - hypothesis: G acts on X on the left
   used_in:
   - fibres
@@ -90,10 +90,10 @@ techniques:
 parts:
 - id: idea
   title: The idea
-  reason: The orbit map sorts the group by destination.
+  reason: It describes the piles into which the group is sorted before any of them is counted.
 - id: argument
   title: The argument
-  reason: Knowing the number of piles and their common size determines the group order.
+  reason: The piles are shown to cover the group once, then to be equal, and only the last step counts.
 lean:
   path: lean/Arche/Lessons/Actions/Projection.lean
   declaration: Arche.Lessons.Actions.Projection.orbitStabiliserCountByFibres

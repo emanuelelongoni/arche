@@ -3,8 +3,6 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
-  *Ordering the coprime argument*
-
   Put the lines in order to prove: *if $[G:H] = m$ and $[G:K] = n$ are finite and coprime, then $G = HK$.* Two lines do not belong.
 
   - **A.** By Poincaré's inequality $[G : H \cap K]$ is finite, and by the tower law for $H \cap K \le H \le G$ it equals $m\,[H : H \cap K]$; so $m$ divides $[G : H \cap K]$.
@@ -32,11 +30,16 @@ difficulty:
 exercises:
 - atom: grp.cosets.coprime-indices
   capability: reconstruct
-parts:
-- id: problem
-  title: Ordering the coprime argument
-  reason: Dependencies among the lines determine their order.
 requires:
 - atom: grp.cosets.index
   capability: read
-  reason: The indices count cosets of the specified subgroups.
+  reason: The statement to be proved starts from two finite coprime indices.
+- atom: grp.cosets.poincare
+  capability: read
+  reason: Lines A and E cite Poincaré's inequality.
+- atom: grp.cosets.index-multiplicative
+  capability: read
+  reason: Lines A and B use the tower law for $H\cap K\le H\le G$.
+- atom: grp.cosets.index-of-intersection-equality
+  capability: read
+  reason: Line F cites the equality criterion.

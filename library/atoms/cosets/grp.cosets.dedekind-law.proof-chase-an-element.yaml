@@ -5,17 +5,17 @@ status: draft
 body: |-
   *The idea*
 
-  Let $H,K$ be subgroups of a group $G$. If $x = hk$ lies in $L$, then $k = h^{-1}x$ lies in $L$ as well, because $h$ does.
+  Let $H$, $K$, $L$ be subgroups of a group $G$ with $H \le L$. If $x = hk$ lies in $L$, then $k = h^{-1}x$ lies in $L$ as well, because $h$ does.
 
   *The argument*
 
-  *Step 1.* Let $x = hk$ with $h \in H$ and $k \in K \cap L$. Then $x \in HK$ because $k \in K$. Also $h \in L$, because $H \le L$, and $k \in L$; since $L$ is closed under products ([[grp.foundations.subgroup]]), $x \in L$.
+  *Step 1.* $H(K\cap L)\subseteq HK\cap L$. Let $x = hk$ with $h \in H$ and $k \in K \cap L$. Then $x \in HK$ because $k \in K$. Also $h \in L$, because $H \le L$, and $k \in L$; since $L$ is closed under products ([[grp.foundations.subgroup]]), $x \in L$.
 
-  *Step 2.* Let $x \in HK \cap L$, and write $x = hk$ with $h \in H$ and $k \in K$. Then $k = h^{-1}x$. Here $h^{-1} \in L$, because $h \in H \subseteq L$ and $L$ is closed under inverses, and $x \in L$; so $k \in L$, because $L$ is closed under products. Hence $k \in K \cap L$ and $x = hk \in H(K \cap L)$.
+  *Step 2.* $HK\cap L\subseteq H(K\cap L)$. Let $x \in HK \cap L$, and write $x = hk$ with $h \in H$ and $k \in K$. Then $k = h^{-1}x$. Here $h^{-1} \in L$, because $h \in H \subseteq L$ and $L$ is closed under inverses, and $x \in L$; so $k \in L$, because $L$ is closed under products. Hence $k \in K \cap L$ and $x = hk \in H(K \cap L)$.
 
-  *Step 3.* Take inverses of all elements in the first. The inverse of a product set is the product of the inverses in the opposite order, $(ST)^{-1} = T^{-1}S^{-1}$ ([[grp.cosets.set-product-laws]]); inversion is a bijection of $G$, so it carries an intersection of two sets to the intersection of their images; and a subgroup is its own inverse. So the inverse of $H(K \cap L)$ is $(K \cap L)H$ and the inverse of $HK \cap L$ is $KH \cap L$, and these are equal because the sets they invert are equal.
+  *Step 3.* $(K\cap L)H=KH\cap L$. Take inverses of all elements in the equality $H(K\cap L)=HK\cap L$ of Steps 1 and 2. The inverse of a product set is the product of the inverses in the opposite order, $(ST)^{-1} = T^{-1}S^{-1}$ (rule 3 of [[grp.cosets.set-product-laws]]); inversion is a bijection of $G$, so it carries an intersection of two sets to the intersection of their images; and a subgroup is its own inverse (rule 5). So the inverse of $H(K \cap L)$ is $(K \cap L)H$ and the inverse of $HK \cap L$ is $KH \cap L$, and these are equal because the sets they invert are equal.
 
-  *Step 4.* Both equalities still hold for subsets $H\subseteq L$ and $K\subseteq G$. The first calculation only needs $L$ to be a subgroup. For the other order use $k=(kh)h^{-1}$ whenever $kh\in L$. Conversely $k\in K\cap L$ and $h\in H$ give $kh\in KH\cap L$. $\blacksquare$
+  *Step 4.* Both equalities still hold for subsets $H\subseteq L$ and $K\subseteq G$, as long as $L$ is a subgroup. Steps 1 and 2 never used that $H$ or $K$ is a subgroup: if $hk$ lies in $L$ with $h \in H$ and $k \in K$, then $k = h^{-1}(hk)$ lies in $L$, and conversely a product $hk$ with $k$ also in $L$ lies in $L$. Step 3 did use it, to invert $H$ and $K$. For the second equality argue directly instead: if $kh\in L$ with $k\in K$ and $h\in H$, then $k=(kh)h^{-1}$ lies in $L$, so $kh\in(K\cap L)H$; conversely $k\in K\cap L$ and $h\in H$ give $kh\in KH\cap L$. These implications also cover empty subsets. $\blacksquare$
 source:
   path: lessons/groups/cosets/06-dedekind-law.md
   first: 155
@@ -28,7 +28,6 @@ cited_uses:
 proves: grp.cosets.dedekind-law
 scope_review: reconciled
 references:
-- grp.cosets.product-set
 - grp.cosets.set-product-laws
 - grp.foundations.subgroup
 annotations:

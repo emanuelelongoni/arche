@@ -5,15 +5,15 @@ status: draft
 body: |-
   *The idea*
 
-  Let $S,T$ be left transversals for $H$ in $G$ and $K$ in $H$ respectively, as in [[grp.cosets.transversal]]. Factor $g = sh$ along $S$, then $h = tk$ along $T$; each factorisation is unique.
+  Let $K \le H \le G$ be subgroups of a group $G$, and let $S$ be a left transversal of $H$ in $G$ and $T$ a left transversal of $K$ in $H$, as in [[grp.cosets.transversal]]. Factor $g = sh$ along $S$, then $h = tk$ along $T$; each factorisation is unique.
 
   *The argument*
 
-  *Step 1.* By [[grp.cosets.transversal-unique-factorisation]], every $g \in G$ is $g = sh$ for exactly one pair $s \in S$, $h \in H$, and every $h \in H$ is $h = tk$ for exactly one pair $t \in T$, $k \in K$. So every $g \in G$ can be written $g = stk$ with $s \in S$, $t \in T$, $k \in K$. This expression is unique: if $stk = s't'k'$, then $tk$ and $t'k'$ lie in $H$, so uniqueness of the first factorisation gives $s = s'$ and $tk = t'k'$, and uniqueness of the second gives $t = t'$ and $k = k'$.
+  *Step 1.* Every $g \in G$ is $stk$ with $s \in S$, $t \in T$ and $k \in K$ in exactly one way. By [[grp.cosets.transversal-unique-factorisation]], every $g \in G$ is $g = sh$ for exactly one pair $s \in S$, $h \in H$, and every $h \in H$ is $h = tk$ for exactly one pair $t \in T$, $k \in K$. So every $g \in G$ can be written $g = stk$ with $s \in S$, $t \in T$, $k \in K$. This expression is unique: if $stk = s't'k'$, then $tk$ and $t'k'$ lie in $H$, so uniqueness of the first factorisation gives $s = s'$ and $tk = t'k'$, and uniqueness of the second gives $t = t'$ and $k = k'$.
 
-  *Step 2.* If $st = s't'$, apply uniqueness to the element $st = st e = s't' e$: then $s = s'$ and $t = t'$.
+  *Step 2.* The products $st$ are pairwise distinct. If $st = s't'$, apply uniqueness to the element $st = st e = s't' e$: then $s = s'$ and $t = t'$.
 
-  *Step 3.* Let $gK$ be a left coset and write $g = stk$. Then $gK = stkK = stK$, which contains $st$. If $s't' \in gK = stK$ as well, then $s't' = st k''$ for some $k'' \in K$, so the element $s't'$ has the two expressions $s' t' e$ and $s t k''$; by uniqueness $s' = s$ and $t' = t$. $\blacksquare$
+  *Step 3.* The set $ST$ contains exactly one element of each left coset of $K$ in $G$. Let $gK$ be a left coset and write $g = stk$. Then $gK = stkK = stK$, which contains $st$. If $s't' \in gK = stK$ as well, then $s't' = st k''$ for some $k'' \in K$, so the element $s't'$ has the two expressions $s' t' e$ and $s t k''$; by uniqueness $s' = s$ and $t' = t$. $\blacksquare$
 source:
   path: lessons/groups/cosets/03-index.md
   first: 197

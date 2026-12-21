@@ -5,16 +5,16 @@ status: draft
 body: |-
   *Left representatives*
 
-  Let $H\le G$ and $T\subseteq G$. The following conditions are equivalent.
+  Let $H$ be a subgroup of a group $G$ and $T$ a subset of $G$. The following conditions are equivalent.
 
-  - (i) $T$ is a left transversal.
+  - (i) $T$ is a left transversal of $H$ in $G$.
   - (ii) Every $g\in G$ has a unique expression $g=th$ with $t\in T$, $h\in H$.
 
   In this case $t\mapsto tH$ is a bijection $T\to G/H$.
 
   *Right representatives*
 
-  For $H\le G$ and $T\subseteq G$, $T$ is a right transversal if and only if every $g\in G$ is uniquely $ht$ with $h\in H$ and $t\in T$.
+  Let $H$ be a subgroup of a group $G$ and $T$ a subset of $G$. Then $T$ is a right transversal of $H$ in $G$ if and only if every $g\in G$ is uniquely $ht$ with $h\in H$ and $t\in T$.
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 153
@@ -23,7 +23,7 @@ references: []
 requires:
 - atom: grp.cosets.transversal
   capability: read
-  reason: Identifies each choice of a coset representative.
+  reason: Both parts characterise the left and right transversals defined there.
 relations:
 - relation: illuminates
   target: grp.cosets.transversal

@@ -44,14 +44,15 @@ parts:
   reason: Each subgroup imposes a parity constraint.
 - id: task-a
   title: (a)
-  reason: Count the indices before comparing them.
 - id: task-b
   title: (b)
-  reason: Determine when those counts reach the products.
 - id: task-c
   title: (c)
   reason: The final sum tests how the third constraint interacts with the first two.
 requires:
 - atom: grp.cosets.index
   capability: read
-  reason: The indices count cosets of the specified subgroups.
+  reason: 'Seven indices are asked for: of three subgroups of $\mathbb{Z}\times\mathbb{Z}$ given by parity conditions, and of their four intersections.'
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Part (c) asks for the sum $(H\cap K)+L$, the product set in additive notation.

@@ -71,7 +71,7 @@ body: |-
 
   *Step 2.* The possible first coordinates form $I_g=H\cap gKg^{-1}$. We already need $h\in H$. The condition $g^{-1}hg\in K$ says exactly $h\in gKg^{-1}$. Conversely every $x\in I_g$ gives the fixing pair $(x,g^{-1}xg)$. This assignment and first projection undo one another.
 
-  *Step 3.* These inverse maps preserve products. As the intersection of two subgroups, $H$ and the conjugate subgroup $gKg^{-1}$, the set $I_g$ is a subgroup. The projection preserves multiplication by the direct product law. A bijective homomorphism has a homomorphic inverse, so the two maps give a group isomorphism. $\blacksquare$
+  *Step 3.* These inverse maps preserve products. The set $I_g$ is a subgroup, being the intersection of the subgroup $H$ with $gKg^{-1}$, which is a subgroup by part 1 of [[grp.cosets.conjugate-subgroup]]. The projection preserves multiplication by the direct product law. A bijective homomorphism has a homomorphic inverse, so the two maps give a group isomorphism. $\blacksquare$
 lean:
   path: lean/Arche/Lessons/Actions/GraphStabiliser.lean
   declaration: Arche.Lessons.Actions.GraphStabiliser.project
@@ -80,4 +80,4 @@ lean:
 references:
 - grp.actions.double-cosets
 - grp.actions.stabiliser
-- grp.cosets.conjugation-preserves-structure
+- grp.cosets.conjugate-subgroup

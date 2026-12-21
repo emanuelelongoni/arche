@@ -23,7 +23,7 @@ task:
   marking: rule
   form: true-false
 references: []
-title: Reversing two and three factors
+title: Factorisations and permuting factors
 gist: Determine what a factorisation implies about permuting the factors.
 cue: unnamed
 difficulty:
@@ -40,11 +40,12 @@ parts:
   reason: The number of factors is the variable being tested.
 - id: task-a
   title: (a)
-  reason: First reverse two factors.
 - id: task-b
   title: (b)
-  reason: Then test a rearrangement with a third factor.
 requires:
 - atom: grp.cosets.set-product
   capability: read
-  reason: The product denotes the set of all pairwise products.
+  reason: $G=HK$ and $G=HKL$ are equalities of product sets, the second with three factors.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Two subgroups permute when $HK=KH$, as part 4 of that atom defines.

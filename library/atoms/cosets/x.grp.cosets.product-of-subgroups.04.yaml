@@ -40,11 +40,13 @@ parts:
   reason: Integer addition gives a model for set products.
 - id: task-a
   title: (a)
-  reason: Begin with two even generators.
 - id: task-b
   title: (b)
   reason: Vary a generator to change their common divisors.
 requires:
 - atom: grp.cosets.set-product
   capability: read
-  reason: The product denotes the set of all pairwise products.
+  reason: The sum $H+K$ is the product set in additive notation, as the setting recalls.
+- atom: grp.cosets.index
+  capability: read
+  reason: The third quantity asked for is the index $[H:H\cap K]$.

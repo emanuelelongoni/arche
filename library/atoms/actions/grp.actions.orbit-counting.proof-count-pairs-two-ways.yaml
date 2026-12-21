@@ -5,15 +5,17 @@ status: draft
 body: |-
   *The idea*
 
-  An orbit of size $m$ contributes one unit if each of its points contributes $1/m$. The column count already contains those weights.
+  Let a finite group $G$ act on a finite set $X$ with $N$ orbits. Count the pairs $(g, x)$ with $g \cdot x = x$ by elements and by points. By points, each orbit contributes exactly $|G|$, because along an orbit of $m$ points the stabilisers have order $|G| / m$. Put another way, if each point is given the weight $1/m$, where $m$ is the size of its orbit, then every orbit has total weight $1$, and the count by points is $|G|$ times the total weight.
 
   *The argument*
 
-  *Step 1.* Each orbit $O$ contributes $\sum_{x\in O}1/|G\cdot x|=1$. All its $|O|$ terms equal $1/|O|$, and $O$ is non-empty. Multiplying this unit by $|G|$ gives the contribution of the orbit in [[grp.actions.sum-of-stabilisers-on-an-orbit]].
+  *Step 1.* Each orbit $O$ has total weight $\sum_{x\in O}1/|G\cdot x|=1$. For a point $x$ of an orbit $O$ we have $G \cdot x = O$, so each of the $|O|$ terms is $1/|O|$. An orbit is not empty, so the division is allowed, and the points of $O$ contribute $|O| \cdot \frac{1}{|O|} = 1$ to the sum. Multiplied by $|G|$, this is the contribution $\sum_{x\in O}|G_x|=|G|$ of one orbit computed in [[grp.actions.sum-of-stabilisers-on-an-orbit]].
 
-  *Step 2.* The total weight of $X$ is $N$. By [[grp.actions.orbits-partition]] the sum splits into one sum for each of the $N$ orbits. An empty set contributes zero.
+  *Step 2.* The total weight of $X$ is $N$, that is $\sum_{x\in X}1/|G\cdot x|=N$. The orbits partition $X$ ([[grp.actions.orbits-partition]]), so the sum may be taken one orbit at a time. There are $N$ orbits and by Step 1 each contributes $1$. If $X$ is empty, the sum is empty and $N=0$.
 
-  *Step 3.* $\sum_g|\mathrm{Fix}(g)|=N|G|$, so the average equals $N$. In [[grp.actions.fixing-pairs-count]] the row sum counts the fixing pairs, while the column formula gives $|G|$ times the total weight. Equate them and divide by $|G|>0$. $\blacksquare$
+  *Step 3.* $\sum_g|\mathrm{Fix}(g)|=N|G|$, so the average equals $N$. Let $F$ be the set of fixing pairs of [[grp.actions.fixing-pairs-count]]. By part 3 of that lemma and Step 2,
+  $$|F| = |G| \sum_{x \in X} \frac{1}{|G \cdot x|} = N|G| .$$
+  By part 1 of the same lemma, $|F| = \sum_{g} |\mathrm{Fix}(g)|$. Setting the two values of $|F|$ equal and dividing by $|G|$, which is positive, gives the theorem. $\blacksquare$
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 189
@@ -58,7 +60,7 @@ lean:
   declaration: Arche.OrbitCounting.countFirst
   scope: The finite average in ℚ via fixing pairs and reciprocal weights. Excludes comments on infinite actions.
 title: Giving every orbit unit weight
-gist: Each orbit contributes one group order to the total number of fixing pairs.
+gist: Counted by points, the fixing pairs number one group order for each orbit, and counted by elements they are the sum of the fixed-point counts.
 hypotheses:
 - hypothesis: G is finite
   used_in:
@@ -77,8 +79,10 @@ hypotheses:
   used_in:
   - orbitWeight
   - totalWeight
+  - countFirst
   note: orbitWeight uses that the orbit of a point of O is O; totalWeight uses that the orbits partition X
-    (grp.actions.orbits-partition).
+    (grp.actions.orbits-partition); countFirst uses it only through part 3 of grp.actions.fixing-pairs-count,
+    whose proof applies orbit and stabiliser.
 - hypothesis: the action is transitive, or free
   used_in: []
   note: Not assumed. The stabilisers may differ from orbit to orbit.
@@ -100,7 +104,11 @@ techniques:
 parts:
 - id: idea
   title: The idea
-  reason: The sizes of the stabilisers explain why different orbits carry equal weight.
+  reason: It says why every orbit, large or small, accounts for the same number of fixing pairs.
 - id: argument
   title: The argument
-  reason: Grouping by point first yields the total to compare with the fixed sets.
+  reason: It weighs one orbit, then all of them, and only then compares with the count by elements.
+relations:
+- relation: same-idea-as
+  target: grp.actions.sum-of-stabilisers-on-an-orbit
+  reason: The unit of reciprocal weight carried by one orbit is, after multiplying by the group order, the stabiliser sum of that orbit.

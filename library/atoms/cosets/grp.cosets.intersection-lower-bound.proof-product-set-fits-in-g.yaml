@@ -5,19 +5,23 @@ status: draft
 body: |-
   *The idea*
 
-  A small intersection makes the product large. Compare its size with the available space in the group. Equivalently, if the intersection were trivial, multiplication would inject $H\times K$ into $G$.
-
-  The same bound can be read from the injection $h(H\cap K)\mapsto hK$ of [[grp.cosets.index-of-intersection]]. For a finite group $G$ this gives $|H|/|H\cap K|\le |G|/|K|$. This is the coset count in [[grp.cosets.product-formula.proof-count-cosets-of-k-in-hk]] read as an inequality.
+  Let $H,K$ be subgroups of a finite group $G$. The product set $HK$ is a subset of $G$, and the product formula says how large it is: the smaller the intersection, the larger the product. Comparing that size with the room available in $G$ bounds the intersection from below.
 
   *The argument*
 
-  *Step 1.* $|HK|\le |G|$. Every product belongs to $G$, so $HK\subseteq G$.
+  *Step 1.* $|HK|\le |G|$. Every product $hk$ belongs to $G$, so $HK\subseteq G$.
 
-  *Step 2.* $|H|\,|K|/|H\cap K|\le |G|$. Substitute [[grp.cosets.product-formula]] for the left side.
+  *Step 2.* $|H|\,|K|/|H\cap K|\le |G|$. By [[grp.cosets.product-formula]] the left side of Step 1 is $|H|\,|K|/|H\cap K|$.
 
-  *Step 3.* $|H\cap K|\ge |H|\,|K|/|G|$. Both $H\cap K$ and $G$ contain $e$, so multiplication and division by their orders preserve the inequality.
+  *Step 3.* $|H\cap K|\ge |H|\,|K|/|G|$. Multiply the inequality of Step 2 by $|H\cap K|$ and divide by $|G|$. Both orders are positive, because $H\cap K$ and $G$ contain $e$, so the inequality is preserved.
 
-  *Step 4.* If $|H|\,|K|>|G|$, the intersection is nontrivial. The lower bound is then greater than one. $\blacksquare$
+  *Step 4.* If $|H|\,|K|>|G|$, then $H\cap K\ne\lbrace e\rbrace$. The right side of Step 3 is then greater than $1$, so $H \cap K$ has more than one element. $\blacksquare$
+
+  *Remarks*
+
+  The same bound can be read from the injection $h(H\cap K)\mapsto hK$ of [[grp.cosets.index-of-intersection]]. For a finite group $G$ it gives $|H|/|H\cap K|\le |G|/|K|$. This is the coset count in [[grp.cosets.product-formula.proof-count-cosets-of-k-in-hk]] read as an inequality.
+
+  The last sentence of the statement can also be seen directly. If $H \cap K = \lbrace e \rbrace$, then $hk = h'k'$ gives $h^{-1} h' = k k'^{-1} \in H \cap K$, so $h = h'$ and $k = k'$: multiplication is an injection from $H \times K$ into $G$, which is impossible when $|H|\,|K| > |G|$.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 264
@@ -76,6 +80,10 @@ parts:
 - id: argument
   title: The argument
   reason: The ambient order limits the product before any division is made.
+- id: remarks
+  title: Remarks
+  reason: The injection of cosets gives the same bound without the product formula, and trivial intersection
+    gives the strict case by hand.
 lean:
   path: lean/Arche/Lessons/Cosets/SubgroupProducts.lean
   declaration: Arche.Lessons.Cosets.SubgroupProducts.intersectionLowerBoundByFitsInGroup

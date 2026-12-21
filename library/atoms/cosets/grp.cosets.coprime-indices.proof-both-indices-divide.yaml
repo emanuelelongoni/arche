@@ -5,25 +5,25 @@ status: draft
 body: |-
   *The idea*
 
-  Let $H,K$ have finite coprime indices $m,n$ in a group $G$. The index is a common multiple with a sharp upper bound.
-
-  *The relative index variant*
-
-  One can also work with $t=[H:H\cap K]$. The towers give $n\mid mt$, hence $n\mid t$ by coprimality. Since $0<t\le n$ by [[grp.cosets.index-of-intersection]], this gives $t=n$ and $HK=G$.
+  Let $H,K$ be subgroups of a group $G$ with finite coprime indices $m=[G:H]$ and $n=[G:K]$. The index of $H \cap K$ is a multiple of $m$ and of $n$, so of $mn$, and it is at most $mn$.
 
   *The argument*
 
-  *Step 1.* $N=[G:H\cap K]$ is finite and $N\le mn$. Apply [[grp.cosets.poincare]] to $m=[G:H]$ and $n=[G:K]$.
+  *Step 1.* $N=[G:H\cap K]$ is finite and $N\le mn$. This is Poincaré's inequality ([[grp.cosets.poincare]]) for the finite indices $m$ and $n$.
 
-  *Step 2.* $m\mid N$. The tower through $H$ gives $N=m[H:H\cap K]$ by [[grp.cosets.index-multiplicative]].
+  *Step 2.* $m\mid N$. By the tower law ([[grp.cosets.index-multiplicative]]) for $H \cap K \le H \le G$, $N = m\,[H : H \cap K]$, and both factors are positive integers because $N$ is finite.
 
-  *Step 3.* Both $m$ and $n$ divide $N$. The other tower gives $N=n[K:H\cap K]$.
+  *Step 3.* Both $m$ and $n$ divide $N$. The tower law for $H \cap K \le K \le G$ gives $N=n\,[K:H\cap K]$ in the same way.
 
-  *Step 4.* $mn\mid N$. Write $N=mt$ with $t=[H:H\cap K]$. Since $n\mid mt$ and $\gcd(m,n)=1$, Euclid’s lemma gives $n\mid t$.
+  *Step 4.* $mn\mid N$. Write $N=mt$ with $t=[H:H\cap K]$, as in Step 2. Then $n$ divides $mt$ and $\gcd(m,n)=1$, so $n$ divides $t$ (Euclid’s lemma), and $mn$ divides $mt=N$.
 
-  *Step 5.* $N=mn$. A positive multiple of $mn$ at most $mn$ equals $mn$.
+  *Step 5.* $N=mn$. A positive multiple of $mn$ that is at most $mn$ equals $mn$.
 
-  *Step 6.* $G=HK=KH$. Apply [[grp.cosets.index-of-intersection-equality]]. $\blacksquare$
+  *Step 6.* $G=HK=KH$. Since $N = mn = [G:H][G:K]$, [[grp.cosets.index-of-intersection-equality]] applies. $\blacksquare$
+
+  *The relative index variant*
+
+  A variant counts inside $H$ instead. Let $H,K$ have finite coprime indices $m,n$ in $G$ and put $t = [H : H \cap K]$. The number $mt$ is a multiple of $n$, since $mt = [G : H \cap K] = n\,[K : H \cap K]$ by the two towers; so $n$ divides $t$, because $\gcd(m,n)=1$. But $1\le t \le n$ by [[grp.cosets.index-of-intersection]]. So $t = n$, and the same theorem gives $HK = G$. It is the same idea in a different order, not a second idea.
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 275
@@ -57,6 +57,9 @@ requires:
 - atom: grp.cosets.index-of-intersection-equality
   capability: apply
   reason: Equality implies that both subgroup products fill the group.
+- atom: grp.cosets.index-of-intersection
+  capability: apply
+  reason: The variant takes from it the bound on the relative index and the test for HK = G.
 title: Squeezing a common multiple
 gist: Coprime indices force both subgroup products to fill the group by bounding a common multiple.
 steps:
@@ -121,13 +124,13 @@ techniques:
 parts:
 - id: idea
   title: The idea
-  reason: The two towers have the same total index.
-- id: remarks
-  title: The relative index variant
-  reason: The shorter variant isolates the divisibility before the symmetric calculation.
+  reason: A divisibility from below and a bound from above are the whole proof, so both are named first.
 - id: argument
   title: The argument
   reason: Both factors must divide the total before coprimality can force equality.
+- id: remarks
+  title: The relative index variant
+  reason: The variant counts inside one subgroup, and shows the same divisibility without the symmetric calculation.
 lean:
   path: lean/Arche/Lessons/Cosets/Poincare.lean
   declaration: Arche.Lessons.Cosets.Poincare.poincareCoprimeByBothTowers

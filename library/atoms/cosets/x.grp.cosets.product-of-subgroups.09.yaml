@@ -3,8 +3,6 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
-  *Reconstructing the coset correspondence*
-
   These lines, put in the right order, prove that for any subgroups $H$ and $K$ of any group, the left cosets of $H \cap K$ in $H$ are in one-to-one correspondence with the set $X$ of left cosets of $K$ contained in $HK$. Two lines do not belong to the proof. Give the order and name the lines that do not belong.
 
   - **A.** To compare two values of $\varphi$, let $h, h' \in H$. Then $hK = h'K$ if and only if $h^{-1} h' \in K$.
@@ -32,11 +30,10 @@ difficulty:
 exercises:
 - atom: grp.cosets.product-formula
   capability: reconstruct
-parts:
-- id: problem
-  title: Reconstructing the coset correspondence
-  reason: The correspondence cannot be used until its independence of representatives is established.
 requires:
 - atom: grp.cosets.set-product
   capability: read
-  reason: The product denotes the set of all pairwise products.
+  reason: The set $X$ consists of the left cosets of $K$ that lie inside the product set $HK$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Both sides of the correspondence are sets of left cosets, and lines A and G test when two cosets are equal.

@@ -50,13 +50,10 @@ exercises:
 parts:
 - id: setting
   title: The setting
-  reason: The matrix action specifies the field and the space of columns.
 - id: task-a
   title: (a)
-  reason: Identify the possible images of one column.
 - id: task-b
   title: (b)
-  reason: Determine which matrices preserve it.
 - id: task-c
   title: (c)
   reason: The two counts now determine the order in dimension two.
@@ -66,10 +63,10 @@ parts:
 requires:
 - atom: grp.actions.orbit
   capability: read
-  reason: The orbit records all possible destinations.
+  reason: Part (a) asks for the orbit of the column $e_1$.
 - atom: grp.actions.stabiliser
   capability: read
-  reason: The stabiliser records the elements leaving a point unchanged.
+  reason: Part (b) asks for the matrices that fix $e_1$, and how many there are.
 - atom: grp.linear.general-linear-group
   capability: read
-  reason: The matrices must be invertible.
+  reason: The acting group is $GL_2(\mathbb{F}_p)$, and part (d) asks for the order of $GL_n(\mathbb{F}_p)$.

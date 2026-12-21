@@ -3,21 +3,25 @@ kind: solution
 cluster: actions
 status: draft
 body: |-
+  *Answer*
+
+  At least $|G|/n$ elements of $G$ fix no point. Equality holds exactly when $G$ is transitive on the ordered pairs of distinct points and every element that fixes a point fixes exactly one point or all $n$.
+
   *The idea*
 
   The action on pairs gives a second moment of the fixed-point count. Combine it with the first moment so that only derangements contribute positively.
 
   *The argument*
 
-  *Step 1.* Write $f(g)$ for the number of points fixed by $g$, and $r$ for the number of orbits of $G$ on $X \times X$. By [[grp.actions.orbit-counting]] and [[grp.actions.orbits-on-pairs]],
+  *Step 1.* The first two moments of the number of fixed points are known. Write $f(g)$ for the number of points fixed by $g$, and $r$ for the number of orbits of $G$ on $X \times X$. By [[grp.actions.orbit-counting]] and [[grp.actions.orbits-on-pairs]],
 
   $$\sum_{g \in G} f(g) = |G|, \qquad \sum_{g \in G} f(g)^2 = r|G|, \qquad r \ge 2 .$$
 
-  *Step 2.* Consider the sum
+  *Step 2.* A sum to which only the elements without fixed points contribute positively equals $(r - 1)|G|$. Consider the sum
 
   $$S = \sum_{g \in G} \big( f(g) - 1 \big) \big( f(g) - n \big) = \sum_g f(g)^2 - (n + 1) \sum_g f(g) + n |G| = |G| \big( r - (n + 1) + n \big) = (r - 1)|G| .$$
 
-  *Step 3.* Now bound each term. If $g$ fixes at least one point, then $1 \le f(g) \le n$, so the first factor is at least $0$ and the second at most $0$: the term is at most $0$. If $g$ fixes no point, the term is $(-1)(-n) = n$. So, with $D$ the number of elements fixing no point,
+  *Step 3.* At least $|G|/n$ elements fix no point. Now bound each term. If $g$ fixes at least one point, then $1 \le f(g) \le n$, so the first factor is at least $0$ and the second at most $0$: the term is at most $0$. If $g$ fixes no point, the term is $(-1)(-n) = n$. So, with $D$ the number of elements fixing no point,
 
   $$(r - 1)|G| = S \le nD ,$$
 
@@ -56,20 +60,19 @@ gist: At least $|G|/n$ elements are derangements, with equality characterised by
 requires:
 - atom: grp.actions.orbit-counting
   capability: apply
-  reason: Compute the fixed counts on points and on pairs.
+  reason: Gives $\sum_g f(g)=|G|$, since there is one orbit on points.
 - atom: grp.actions.orbits-on-pairs
   capability: apply
-  reason: Separate the diagonal from the distinct pairs.
+  reason: Gives $\sum_g f(g)^2=r|G|$ and, for a transitive action on at least two points, $r\ge2$ with equality exactly for transitivity on pairs of distinct points.
 steps:
 - id: s1
-  output: The two actions determine the first two moments.
+  output: $\sum_g f(g)=|G|$ and $\sum_g f(g)^2=r|G|$ with $r\ge2$, where $f(g)$ is the number of points fixed by $g$ and $r$ the number of orbits on $X\times X$.
 - id: s2
   output: The sum of the products $(f(g)-1)(f(g)-n)$ is $(r-1)|G|$.
 - id: s3
   output: The number of derangements satisfies $D\ge |G|/n$.
 - id: s4
-  output: Equality requires two orbits on pairs and only one or all points fixed by each element having a fixed
-    point.
+  output: Equality requires two orbits on pairs and only one or all points fixed by each element having a fixed point.
 hypotheses:
 - hypothesis: The group and set are finite
   used_in:
@@ -86,9 +89,18 @@ hypotheses:
   - s3
   - s4
 parts:
+- id: answer
+  title: Answer
 - id: idea
   title: The idea
   reason: Pairs encode the squares of fixed-point counts.
 - id: argument
   title: The argument
   reason: The two sums bound the number of derangements and reveal when both inequalities are sharp.
+relations:
+- relation: uses
+  target: x.grp.actions.orbit-counting.07
+  reason: Part (b) there shows that $A_4$ has two orbits on ordered pairs.
+- relation: contrasts-with
+  target: x.grp.actions.orbit-counting.15
+  reason: Under the stronger hypothesis there the number is exactly $n-1$.

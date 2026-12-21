@@ -5,23 +5,25 @@ status: draft
 body: |-
   *The idea*
 
-  Count the elements one coset at a time. Translation makes the summands equal.
+  Let $H$ be a subgroup of a finite group $G$. The left cosets of $H$ cut $G$ into disjoint blocks, and every block has $|H|$ elements; so $|G|$ is the number of blocks times $|H|$.
 
   *The argument*
 
-  *Step 1.* There are finitely many distinct left cosets, say $m$. Each is a subset of the finite set $G$.
+  *Step 1.* There are finitely many distinct left cosets. Each left coset of $H$ is a subset of the finite set $G$, so there are finitely many; let $g_1 H, \dots, g_m H$ be the distinct ones.
 
-  *Step 2.* Their disjoint union is $G$. Apply [[grp.cosets.coset-partitions]] to $H\le G$.
+  *Step 2.* Their disjoint union is $G$. The left cosets of $H$ partition $G$ ([[grp.cosets.coset-partitions]]): every element of $G$ lies in one of them, and two distinct ones do not meet.
 
-  *Step 3.* $|G|=\sum_{C\in G/H}|C|$. Disjointness counts every element exactly once.
+  *Step 3.* The order of $G$ is the sum of the sizes of the cosets. Each element of $G$ is counted in exactly one coset, so
 
-  *Step 4.* Each summand equals $|H|$. For $C=gH$ the map $h\mapsto gh$ is a bijection by [[grp.cosets.cosets-same-size]].
+  $$|G| = |g_1 H| + |g_2 H| + \dots + |g_m H| .$$
 
-  *Step 5.* $|G|=m|H|$. The sum has $m$ terms, each equal to $|H|$. In particular, if $g_1H,\ldots,g_mH$ are the distinct left cosets, then $|G|=|g_1H|+\cdots+|g_mH|=m|H|$.
+  *Step 4.* Each summand equals $|H|$. Each $g_i H$ has exactly $|H|$ elements, because $h \mapsto g_i h$ is a bijection from $H$ onto $g_i H$ ([[grp.cosets.cosets-same-size]]).
 
-  *Step 6.* $|H|$ divides $|G|$ and $m=|G|/|H|$. The product gives divisibility and $e\in H$ gives positivity for division.
+  *Step 5.* $|G| = m |H|$. The sum has $m$ terms, each equal to $|H|$. This is statement 1.
 
-  *Step 7.* The number of right cosets is $|G|/|H|$. The right partition also has blocks of size $|H|$, by right translation. Its number of blocks therefore satisfies the same equation. $\blacksquare$
+  *Step 6.* $|H|$ divides $|G|$ and $m = |G| / |H|$. By Step 5, $|G|$ is a multiple of $|H|$. We may divide by $|H|$ because $|H| \ge 1$: a subgroup contains $e$. This is statement 2.
+
+  *Step 7.* The number of right cosets is $|G| / |H|$. Run the same argument with right cosets: they also partition $G$ ([[grp.cosets.coset-partitions]]), and each has $|H|$ elements by [[grp.cosets.cosets-same-size]], because $h \mapsto hg$ is a bijection from $H$ onto $Hg$. So their number times $|H|$ is $|G|$ too. This is statement 3. $\blacksquare$
 source:
   path: lessons/groups/cosets/02-lagrange.md
   first: 156

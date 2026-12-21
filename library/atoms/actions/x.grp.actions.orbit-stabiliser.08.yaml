@@ -39,17 +39,14 @@ exercises:
 parts:
 - id: setting
   title: The setting
-  reason: Both subgroups must be specified to form the sets being counted.
 - id: task-a
   title: (a)
-  reason: Count distinct cosets before counting elements.
 - id: task-b
   title: (b)
-  reason: The union of the cosets is the whole product.
 requires:
 - atom: grp.cosets.coset
   capability: read
-  reason: Interpret the sets $hK$.
+  reason: The sets $hK$ counted in part (a) are left cosets of $K$.
 - atom: grp.cosets.index
   capability: read
-  reason: Read the number of cosets of the intersection.
+  reason: The count in part (a) is stated as the index $[H:H\cap K]$.

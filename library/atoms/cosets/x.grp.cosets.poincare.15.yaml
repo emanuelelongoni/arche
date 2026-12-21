@@ -2,10 +2,7 @@ id: x.grp.cosets.poincare.15
 kind: problem
 cluster: cosets
 status: draft
-body: |-
-  *The intersection of all finite-index subgroups*
-
-  For a group $G$, let $R(G)$ be the intersection of all subgroups of finite index in $G$. Find $R(\mathbb{Z})$, $R(\mathbb{Q})$ and $R(\mathbb{Z} \times \mathbb{Q})$, all under addition.
+body: For a group $G$, let $R(G)$ be the intersection of all subgroups of finite index in $G$. Find $R(\mathbb{Z})$, $R(\mathbb{Q})$ and $R(\mathbb{Z} \times \mathbb{Q})$, all under addition.
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 774
@@ -26,11 +23,7 @@ exercises:
   capability: select
 - atom: grp.cosets.index-of-intersection
   capability: apply
-parts:
-- id: problem
-  title: The intersection of all finite-index subgroups
-  reason: The definition applies unchanged to the two additive groups and their direct product.
 requires:
 - atom: grp.cosets.index
   capability: read
-  reason: The indices count cosets of the specified subgroups.
+  reason: $R(G)$ is defined as the intersection of the subgroups of finite index.

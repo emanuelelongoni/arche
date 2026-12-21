@@ -22,21 +22,21 @@ source:
 parts:
 - id: pairs
   title: The pairs to count
-  reason: The membership test defines the numerator before we take the average.
+  reason: The set of pairs is defined, and counted one group element at a time, before it is divided.
 - id: count
   title: The number of double cosets
-  reason: The denominator is the order of the group acting on both sides.
+  reason: The pair count is divided by the order of the group acting on both sides, which is the product of the two subgroup orders.
 body: |-
   *The pairs to count*
 
   Let $G$ be a finite group and $H,K\le G$. Form the set
   $$P=\{(h,g)\in H\times G:g^{-1}hg\in K\}.$$
-  Equivalently, for a given $g$ we count the elements of $H$ lying in $gKg^{-1}$.
+  The condition $g^{-1}hg\in K$ says that $h\in gKg^{-1}$. So for a given $g$ the pairs in $P$ with second entry $g$ are given by the elements of $H$ lying in the conjugate subgroup $gKg^{-1}$, and sorting $P$ by its second entry gives
+  $$|P|=\sum_{g\in G}|H\cap gKg^{-1}|.$$
 
   *The number of double cosets*
 
-  The number of distinct double cosets $HgK$ is
+  Let $G$ be a finite group, let $H,K\le G$, and let $P$ be the set of pairs $(h,g)\in H\times G$ with $g^{-1}hg\in K$. The number of distinct double cosets $HgK$ ([[grp.cosets.double-coset]]) is
   $$|H\backslash G/K|=\frac{|P|}{|H||K|}.$$
-
-  Counting first by $g$ therefore gives $|P|=\sum_{g\in G}|H\cap gKg^{-1}|$.
-references: []
+references:
+- grp.cosets.double-coset

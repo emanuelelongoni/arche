@@ -3,15 +3,17 @@ kind: solution
 cluster: cosets
 status: draft
 body: |-
+  *Answer*
+
+  B, E, F, C, A. Lines D and G do not belong.
+
   *The idea*
 
   Choose an element outside the subgroup to see both cosets before using the product formula.
 
   *The argument*
 
-  **Answer.** B, E, F, C, A. Lines D and G do not belong.
-
-  *Step 1.* B chooses the element that E and F use; F needs the two cosets named in E; C needs $|SH| = |G|$ from F; A rearranges the equation of C, using $|G| / |H| = 2$. Line D is false: normality of $H$ says nothing about $S \cap H$, and in $S_3$ with $H = A_3$ and $S = S_3$, $S \cap H = A_3$. Line G is false: in the same example $|S| = 6$ does not divide $|H| = 3$. $\blacksquare$
+  *Step 1.* In the order B, E, F, C, A each line uses only what stands before it, and lines D and G are false. B chooses the element that E and F use; F needs the two cosets named in E; C needs $|SH| = |G|$ from F; A rearranges the equation of C, using $|G| / |H| = 2$. Line D is false: normality of $H$ says nothing about $S \cap H$, and in $S_3$ with $H = A_3$ and $S = S_3$, $S \cap H = A_3$. Line G is false: in the same example $|S| = 6$ does not divide $|H| = 3$. $\blacksquare$
 source:
   path: lessons/groups/cosets/10-index-two.md
   first: 636
@@ -37,6 +39,8 @@ hypotheses:
   used_in:
   - s1
 parts:
+- id: answer
+  title: Answer
 - id: idea
   title: The idea
   reason: The element outside the subgroup determines the two cosets.

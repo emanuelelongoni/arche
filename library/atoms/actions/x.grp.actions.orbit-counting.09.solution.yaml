@@ -3,13 +3,17 @@ kind: solution
 cluster: actions
 status: draft
 body: |-
+  *Answer*
+
+  (a) $2$ double cosets, of sizes $2$ and $4$.
+
+  (b) $2$ double cosets, of sizes $8$ and $16$.
+
   *The idea*
 
   For a subgroup $H$ of a finite group $G$, every double coset $HgH$ is a union of left cosets. Moving just the left cosets by $H$ lets us count these unions on a much smaller set. In both examples there are only three left cosets.
 
   *The argument*
-
-  **Answer.** (a) $2$ double cosets, of sizes $2$ and $4$. (b) $2$ double cosets, of sizes $8$ and $16$.
 
   *Step 1.* The double cosets correspond to the orbits of $H$ on $G/H$. Indeed the translates $hgH$ for $h\in H$ fill $HgH$ by [[grp.actions.orbits-on-cosets-are-double-cosets]]. To use [[grp.actions.orbit-counting]], test when $h$ fixes $gH$. By [[grp.cosets.coset-equality]] this means $g^{-1}hg\in H$.
 
@@ -54,9 +58,6 @@ references:
 - grp.cosets.coset-equality
 - grp.linear.bruhat
 - grp.linear.false-double-cosets-equal-size
-- tech.count-orbits-by-averaging
-- tech.interpret-the-fixed-points
-- tech.restrict-the-action-to-a-subgroup
 annotations:
   related_uses:
   - '[[grp.actions.orbits-on-cosets-are-double-cosets]]; [[grp.linear.false-double-cosets-equal-size]], of
@@ -73,7 +74,7 @@ requires:
   reason: Averaging the counts yields the number of orbits.
 - atom: grp.cosets.coset-equality
   capability: apply
-  reason: Test whether a translate gives back the original coset.
+  reason: Gives the test $g^{-1}hg\in H$ for $h$ to fix the coset $gH$.
 - atom: grp.actions.orbits-on-cosets-are-double-cosets
   capability: apply
   reason: Interpret each orbit as a double coset and check its size.
@@ -107,13 +108,15 @@ hypotheses:
   - kernel
   - others
   - four
-- hypothesis: Both subgroups are the same in each case.
+- hypothesis: $H=K$ in both cases.
   used_in:
   - action
   - three
   - kernel
   - four
 parts:
+- id: answer
+  title: Answer
 - id: idea
   title: The idea
   reason: Acting on three cosets reduces both counts to fixed points.

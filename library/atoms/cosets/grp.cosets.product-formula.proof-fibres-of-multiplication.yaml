@@ -5,17 +5,17 @@ status: draft
 body: |-
   *The idea*
 
-  Let $H,K$ be subgroups of a group $G$. Count the set $H \times K$ of pairs in two ways: there are $|H| \cdot |K|$ of them, and they fall into one pile for each element of $HK$, each pile with $|H \cap K|$ pairs.
+  Let $H,K$ be finite subgroups of a group $G$. Count the set $H \times K$ of pairs in two ways: there are $|H| \cdot |K|$ of them, and they fall into one pile for each element of $HK$, each pile with $|H \cap K|$ pairs.
 
   *The argument*
 
-  *Step 1.* Let $H$ and $K$ be finite, and let $\mu : H \times K \to HK$ be the map $\mu(h, k) = hk$. It is onto $HK$ by the definition of $HK$.
+  *Step 1.* Multiplication maps the pairs onto $HK$. Let $\mu : H \times K \to HK$ be the map $\mu(h, k) = hk$. It is onto $HK$ by the definition of $HK$.
 
-  *Step 2.* For each $g \in HK$ the set $\mu^{-1}(g)$ of pairs with product $g$ is non-empty, and by the lemma [[grp.cosets.product-fibres]] it has exactly $|H \cap K|$ elements.
+  *Step 2.* Every fibre has $|H \cap K|$ pairs. For each $g \in HK$ the set $\mu^{-1}(g)$ of pairs with product $g$ is non-empty, and by the lemma [[grp.cosets.product-fibres]] it has exactly $|H \cap K|$ elements.
 
-  *Step 3.* These sets, one for each $g \in HK$, are disjoint and cover $H \times K$, since each pair has exactly one product.
+  *Step 3.* The fibres partition the pairs. These sets, one for each $g \in HK$, are disjoint and cover $H \times K$, since each pair has exactly one product.
 
-  *Step 4.* So
+  *Step 4.* Counting the pairs one fibre at a time gives the formula. By Steps 2 and 3,
 
   $$|H| \cdot |K| = |H \times K| = \sum_{g \in HK} |\mu^{-1}(g)| = |HK| \cdot |H \cap K| ,$$
 
@@ -82,7 +82,7 @@ hypotheses:
   note: Only through the lemma grp.cosets.product-fibres.
 - hypothesis: HK is a subgroup
   used_in: []
-  note: Not assumed; step 1 needs HK only as the image of multiplication.
+  note: Not assumed; s1 needs HK only as the image of multiplication.
 parts:
 - id: idea
   title: The idea

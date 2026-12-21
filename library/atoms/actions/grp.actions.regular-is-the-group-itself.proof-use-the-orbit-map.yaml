@@ -5,15 +5,15 @@ status: draft
 body: |-
   *The idea*
 
-  Use the orbit map at the chosen point. The two halves of regularity give the two halves of bijectivity.
+  Let $G$ act regularly on $X$ on the left, that is, transitively and freely, and choose $x\in X$. Use the orbit map at the chosen point. The two halves of regularity give the two halves of bijectivity.
 
   *The argument*
 
-  *Step 1.* $g\mapsto g\cdot x$ is onto $X$. Transitivity gives a group element carrying $x$ to any prescribed point.
+  *Step 1.* The orbit map $g\mapsto g\cdot x$ is onto $X$. The action is transitive, so for every $y\in X$ there is a $g\in G$ with $g\cdot x=y$.
 
   *Step 2.* The map is injective. If $g\cdot x=h\cdot x$ then $h^{-1}g$ fixes $x$. Freeness forces $h^{-1}g=e$, so $g=h$.
 
-  *Step 3.* This bijection is equivariant. For $a,g\in G$, $(ag)\cdot x=a\cdot(g\cdot x)$ by the action law. $\blacksquare$
+  *Step 3.* This bijection is equivariant for left multiplication on $G$. Write $\omega_x(g)=g\cdot x$. For $a,g\in G$, $\omega_x(ag)=(ag)\cdot x=a\cdot(g\cdot x)=a\cdot\omega_x(g)$ by the second law of an action. $\blacksquare$
 source:
   path: migration/source/blueprint/grp.actions.yaml
 references: []

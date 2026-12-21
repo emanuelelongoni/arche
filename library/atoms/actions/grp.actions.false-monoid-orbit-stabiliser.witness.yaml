@@ -35,6 +35,12 @@ parts:
   title: Where the argument fails
   reason: Varying the representative separates the two failures.
 requires:
-- atom: grp.actions.action
+- atom: grp.actions.monoid-orbit-and-stabiliser
+  capability: apply
+  reason: The orbit and the stabiliser of the point $q$ are computed for a monoid of three maps.
+- atom: grp.actions.orbit-stabiliser.proof-count-fibres
   capability: read
-  reason: Compare the identity and composition axioms with those for groups.
+  reason: The witness goes through this proof and finds the two places where it uses an inverse.
+- atom: grp.actions.transporter-is-coset
+  capability: read
+  reason: The first failure is that a fibre of the orbit map can be larger than the translate of the stabiliser.

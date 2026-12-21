@@ -23,3 +23,13 @@ requires:
 - atom: grp.actions.action
   capability: read
   reason: The acting group moves a real point by integer translation.
+- atom: grp.actions.orbit-stabiliser-bijection
+  capability: apply
+  reason: The example writes out the bijection for a trivial stabiliser, where the cosets are single elements.
+relations:
+- relation: illuminates
+  target: grp.actions.orbit-stabiliser-bijection
+  reason: With trivial stabiliser the bijection is the orbit map n -> x + n itself.
+- relation: contrasts-with
+  target: grp.actions.orbit-stabiliser-finite-count
+  reason: The acting group is infinite, so the hypothesis of the count fails although the bijection holds.

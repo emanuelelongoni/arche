@@ -74,11 +74,11 @@ parts:
 body: |-
   *The idea*
 
-  Let $H,K\le G$, put $I=H\cap K$ and assume $L=HK$ is a subgroup. The two chains $K\le L\le G$ and $I\le H\le G$ appear to involve different relative indices. Representing the $K$-cosets in $L$ by elements of $H$ will identify them.
+  Let $H,K$ be subgroups of a group $G$, put $I=H\cap K$ and assume $L=HK$ is a subgroup. The two chains $K\le L\le G$ and $I\le H\le G$ appear to involve different relative indices. Representing the $K$-cosets in $L$ by elements of $H$ will identify them.
 
   *The argument*
 
-  *Step 1.* The first tower gives $[G:K]=[G:L][L:K]$. Each $k\in K$ equals $ek\in HK$, so $K\le L$. Likewise $h=he\in HK$ for each $h\in H$, so $H\le L$ and $hK\subseteq L$. Apply [[grp.cosets.index-multiplicative]]. In both towers the cardinal form uses the axiom of choice ([[grp.order.axiom-of-choice]]) to choose representatives.
+  *Step 1.* The first tower gives $[G:K]=[G:L][L:K]$. Each $k\in K$ equals $ek\in HK$, so $K\le L$. Likewise $h=he\in HK$ for each $h\in H$, so $H\le L$ and $hK\subseteq L$. Apply [[grp.cosets.index-multiplicative]]. For infinite index the tower law is proved by choosing one representative in every coset, which uses the axiom of choice ([[grp.order.axiom-of-choice]]). The identity proved here inherits that dependence through both towers. Step 2 chooses nothing.
 
   *Step 2.* The relative indices satisfy $[L:K]=[H:I]$. The map $hI\mapsto hK$ from $H/I$ to $L/K$ is well defined and injective because for $h,u\in H$ the element $h^{-1}u$ belongs to $K$ precisely when it belongs to $I$. Every element of $L$ has the form $hk$, and $hkK=hK$. This proves surjectivity, the key point of [[grp.homs.diamond-index-equality]].
 

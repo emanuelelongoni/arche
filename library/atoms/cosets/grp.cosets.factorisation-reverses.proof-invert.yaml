@@ -44,13 +44,13 @@ parts:
 body: |-
   *The idea*
 
-  Inverting an equality of subsets reverses the order of the factors without changing the ambient group.
+  Let $H,K$ be subgroups of a group $G$. Taking the inverse of every element reverses the order of the two factors and changes neither subgroup, nor $G$.
 
   *The argument*
 
-  *Step 1.* $(HK)^{-1}=KH$. Rules 3 and 5 of [[grp.cosets.set-product-laws]] give $K^{-1}H^{-1}=KH$.
+  *Step 1.* $(HK)^{-1}=KH$. Rule 3 of [[grp.cosets.set-product-laws]] gives $(HK)^{-1}=K^{-1}H^{-1}$, and rule 5 gives $K^{-1}=K$ and $H^{-1}=H$.
 
-  *Step 2.* $G=HK$ exactly when $G=KH$. Invert both sets. This preserves and reflects equality since inversion is an involution, and $G^{-1}=G$. $\blacksquare$
+  *Step 2.* $G=HK$ exactly when $G=KH$. If $G=HK$, taking inverses of both sets gives $G=G^{-1}=(HK)^{-1}=KH$ by Step 1. The same argument with $H$ and $K$ exchanged gives the converse. $\blacksquare$
 lean:
   path: lean/Arche/Lessons/Cosets/SubgroupProducts.lean
   declaration: Arche.Lessons.Cosets.SubgroupProducts.factorisationReversesByInversion

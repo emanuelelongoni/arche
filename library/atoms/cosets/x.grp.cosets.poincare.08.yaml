@@ -3,8 +3,6 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
-  *A missing common point*
-
   The following proves: *if $G = HK$, then every left coset of $H$ meets every left coset of $K$.* One line is missing. Supply it.
 
   1. Let $a, b \in G$. Since $G = HK$, the element $a^{-1} b$ can be written as $hk$ with $h \in H$ and $k \in K$.
@@ -29,11 +27,10 @@ difficulty:
 exercises:
 - atom: grp.cosets.intersection-of-cosets
   capability: reconstruct
-parts:
-- id: problem
-  title: A missing common point
-  reason: A missing expression must satisfy both coset conditions.
 requires:
-- atom: grp.cosets.index
+- atom: grp.cosets.coset
   capability: read
-  reason: The indices count cosets of the specified subgroups.
+  reason: The statement proved is that the left cosets $aH$ and $bK$ have a common element.
+- atom: grp.cosets.factorisation
+  capability: read
+  reason: The hypothesis $G=HK$ is used in line 1 to write $a^{-1}b$ as a product $hk$.

@@ -5,17 +5,19 @@ status: draft
 body: |-
   *The idea*
 
-  Count the smaller cosets in a single large coset before multiplying by the number of large cosets.
+  Let $H,K$ be subgroups of a group $G$ with $[G:H]$ and $[G:K]$ finite. Pass from $G$ down to $H$ and then from $H$ down to $H \cap K$. The first step costs $[G:H]$; the second costs the number of cosets of $H \cap K$ inside $H$, which is at most the number of cosets of $K$ in $G$.
 
   *The argument*
 
-  *Step 1.* $[H:H\cap K]\le [G:K]$ and is finite. Apply the injection in [[grp.cosets.index-of-intersection]] with finite target.
+  *Step 1.* $[H : H \cap K] \le [G:K]$, and so it is finite. By [[grp.cosets.index-of-intersection]], the rule $h(H \cap K) \mapsto hK$ is an injection from the cosets of $H \cap K$ in $H$ into the cosets of $K$ in $G$, and $[G:K]$ is finite.
 
-  *Step 2.* $[G:H\cap K]=[G:H][H:H\cap K]$. Use [[grp.cosets.index-multiplicative]] through $H$.
+  *Step 2.* $[G : H \cap K] = [G:H]\,[H : H \cap K]$. This is the tower law ([[grp.cosets.index-multiplicative]]) applied to $H \cap K \le H \le G$. Both factors on the right are finite, the second by Step 1.
 
-  *Step 3.* $[G:H\cap K]\le [G:H][G:K]$ and is finite. Multiply the relative bound by the finite index $[G:H]$.
+  *Step 3.* $[G : H \cap K] \le [G:H]\,[G:K]$, and so it is finite. Multiply the bound of Step 1 by $[G:H]$:
 
-  *Step 4.* A finite family of finite-index subgroups has finite-index intersection. Start with $G$ of index one and intersect with the subgroups one at a time. Each step preserves finite index. $\blacksquare$
+  $$[G : H \cap K] = [G:H]\,[H : H \cap K] \le [G:H]\,[G:K] .$$
+
+  *Step 4.* The intersection of finitely many subgroups $H_1, \dots, H_r$ of finite index has finite index. Argue by induction on $r$: the case $r = 1$ is the hypothesis, and $H_1 \cap \dots \cap H_r = (H_1 \cap \dots \cap H_{r-1}) \cap H_r$ is the intersection of two subgroups of finite index, the first by the induction hypothesis, so Step 3 applies to it. $\blacksquare$
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 198

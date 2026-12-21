@@ -3,9 +3,11 @@ kind: solution
 cluster: techniques
 status: draft
 body: |-
-  *The idea*
+  *Answer*
 
-  **Answer.** There are two double cosets, of sizes $6$ and $18$.
+  There are two double cosets, of sizes $6$ and $18$.
+
+  *The idea*
 
   Let $K$ be the subgroup of $S_4$ fixing $4$. The $36$ pairs in $K\times K$ map onto $KgK$. To count the image, find how often each product occurs. [[tech.count-two-ways.false-double-coset-size]] warns that a fibre need not have $|K\cap K|=6$ elements. Its size depends on $g$.
 
@@ -62,9 +64,15 @@ hypotheses:
   - fibres
   - sizes
 parts:
+- id: answer
+  title: Answer
 - id: idea
   title: The idea
   reason: The two sizes suggest counting how often a product occurs.
 - id: argument
   title: The argument
   reason: The intersection records the multiplicity needed to exhaust the group.
+relations:
+- relation: contrasts-with
+  target: tech.count-two-ways.false-double-coset-size
+  reason: The false claim gives every fibre $|K\cap K|$ elements; the true size is $|K\cap gKg^{-1}|$ and depends on $g$.

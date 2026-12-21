@@ -182,7 +182,7 @@ One question has not been touched. *How many double cosets are there?* When all 
 
 ## Work
 
-The first problem is a direct use of the lemma and the sum, in a group large enough that listing is unattractive. The second asks for the number of double cosets as well as their sizes; do it with the tools of this development. Its printed solution counts the double cosets by the average just mentioned, which we have not developed, and you may read it as a preview. One sentence of that solution needs a correction: in part (b), the three products of two transpositions form a normal subgroup $V$ only *together with the identity*, so $V$ has four elements, as the computation that follows assumes. The third problem puts the double cosets in correspondence with the orbits of yet another action, this time of the whole group $G$. Those orbits are not the double cosets themselves, and their sizes are different, but there is exactly one for each double coset; and the problem draws from this a criterion you will meet again.
+The first problem is a direct use of the lemma and the sum, in a group large enough that listing is unattractive. The second asks for the number of double cosets as well as their sizes; do it with the tools of this development. Its printed solution counts the double cosets by the average just mentioned, which we have not developed, and you may read it as a preview. The third problem puts the double cosets in correspondence with the orbits of yet another action, this time of the whole group $G$. Those orbits are not the double cosets themselves, and their sizes are different, but there is exactly one for each double coset; and the problem draws from this a criterion you will meet again.
 
 ::problem x.tech.count-two-ways.09
 

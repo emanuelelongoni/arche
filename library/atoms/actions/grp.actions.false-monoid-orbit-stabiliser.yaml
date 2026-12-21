@@ -21,11 +21,14 @@ gist: The stabiliser size need not count all the fibres of a monoid orbit map.
 parts:
 - id: claim
   title: The false claim
-  reason: Specify the proposed generalisation.
+  reason: The claim is the finite orbit–stabiliser formula with the group replaced by a monoid.
 - id: temptation
   title: Why it is tempting
-  reason: The action laws still make sense without inverses.
+  reason: Orbit and stabiliser can be defined for a monoid, and the formula never shows the inverse its proof needs.
 requires:
-- atom: grp.actions.action
+- atom: grp.actions.monoid-orbit-and-stabiliser
   capability: read
-  reason: Compare the identity and composition axioms with those for groups.
+  reason: The two sets whose sizes the claim multiplies are the forward orbit and the stabiliser of a monoid action.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: state
+  reason: The claim is this formula for groups, carried over word for word.

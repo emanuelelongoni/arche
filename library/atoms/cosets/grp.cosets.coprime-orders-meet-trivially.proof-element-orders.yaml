@@ -5,13 +5,13 @@ status: draft
 body: |-
   *The idea*
 
-  The order of a common element must divide both subgroup orders.
+  Let $H,K$ be finite subgroups of a group $G$ with $\gcd(|H|,|K|)=1$. An element of $H \cap K$ has order dividing $|H|$ and $|K|$.
 
   *The argument*
 
-  *Step 1.* For $x\in H\cap K$ its order divides $|H|$ and $|K|$. Apply [[grp.cosets.order-of-element-divides]] in each finite subgroup.
+  *Step 1.* For $x\in H\cap K$ its order divides $|H|$ and $|K|$. By [[grp.cosets.order-of-element-divides]] applied in the finite group $H$, the order $|x|$ divides $|H|$; applied in $K$, it divides $|K|$.
 
-  *Step 2.* $H\cap K=\{e\}$. The order divides the greatest common divisor, which is one. Hence $x=e$, and the identity belongs to both. $\blacksquare$
+  *Step 2.* $H\cap K=\{e\}$. By Step 1 the order of each $x\in H\cap K$ divides $\gcd(|H|, |K|) = 1$, so $x = e$. And $e$ lies in both subgroups. $\blacksquare$
 source:
   path: lessons/groups/cosets/02-lagrange.md
   first: 246

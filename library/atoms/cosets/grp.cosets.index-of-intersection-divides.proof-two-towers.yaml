@@ -5,17 +5,23 @@ status: draft
 body: |-
   *The idea*
 
-  Let $H,K$ be subgroups of finite index in $G$ and suppose $HK$ is a subgroup. The subgroup hypothesis gives the coset count in $HK$ a place in a tower. Without it divisibility can fail, as in [[grp.cosets.false-index-of-intersection-divides-product]].
+  Let $H,K$ be subgroups of finite index in a group $G$ and suppose $HK$ is a subgroup. Then the number of cosets of $K$ inside $HK$ is an index, $[HK : K]$, and it appears in a tower from $K$ up to $G$ as well as in the tower from $H \cap K$ up to $G$.
 
   *The argument*
 
-  *Step 1.* For $L=HK$, $[G:K]=[G:L][L:K]$. The identity in $H$ gives $K\le L$. Since $L$ is a subgroup, apply [[grp.cosets.index-multiplicative]].
+  *Step 1.* For $L=HK$, $[G:K]=[G:L][L:K]$. Each $k\in K$ is $ek\in HK$, so $K \le L \le G$, and $L$ is a subgroup by hypothesis. Apply the tower law ([[grp.cosets.index-multiplicative]]).
 
-  *Step 2.* $[H:H\cap K]=[L:K]$ as cardinals. Use the coset bijection in [[grp.homs.diamond-index-equality]]. Each $x=hk$ in $L$ represents the coset $hK$.
+  *Step 2.* $[H:H\cap K]=[L:K]$ as cardinals. This is [[grp.homs.diamond-index-equality]]: each element $hk$ of $L$ represents the coset $hkK=hK$, and $h(H\cap K)\mapsto hK$ is a bijection from $H/(H\cap K)$ to $L/K$. No finiteness is used.
 
-  *Step 3.* $[G:H\cap K][G:L]=[G:H][G:K]$ as cardinals. Apply the tower through $H$ to the first factor, substitute $[L:K]$ and regroup. This yields [[grp.cosets.index-of-intersection-product-cardinal]] without cancellation. Only the passage to divisibility requires finite indices.
+  *Step 3.* $[G:H\cap K][G:L]=[G:H][G:K]$ as cardinals. The tower law for $H \cap K \le H \le G$ and Step 2 give
+  $$[G : H \cap K] = [G:H]\,[H : H \cap K] = [G:H]\,[L:K] .$$
+  Multiply both sides by $[G:L]$ and use $[G:L]\,[L:K] = [G:K]$ from Step 1. Nothing has been cancelled and no index has yet been assumed finite; the identity is [[grp.cosets.index-of-intersection-product-cardinal]].
 
-  *Step 4.* $[G:L]$ is finite and $[G:H\cap K]$ divides $[G:H][G:K]$. The product on the right is a positive integer by the finite-index assumptions. Both coset sets on the left are nonempty. Fixing a point in either embeds the other in their Cartesian product. An infinite factor would therefore make the product infinite. Thus both indices are positive integers. The equation gives the quotient. $\blacksquare$
+  *Step 4.* $[G:L]$ is finite and $[G:H\cap K]$ divides $[G:H][G:K]$. Now use that $[G:H]$ and $[G:K]$ are finite, so that the right side of Step 3 is a positive integer. Both sets of cosets on the left are non-empty, and fixing a point in either embeds the other in their Cartesian product; an infinite factor would therefore make the product infinite. Thus $[G:H\cap K]$ and $[G:L]$ are positive integers, and the equation of Step 3 says that $[G : H \cap K]$ divides $[G:H][G:K]$, with quotient $[G : HK]$. $\blacksquare$
+
+  *The subgroup hypothesis*
+
+  The hypothesis that $HK$ is a subgroup is used in Steps 1 and 2 only, to give the number of cosets of $K$ inside $HK$ a place in a tower. Without it the number $[G:H][G:K] / [G : H \cap K] = [G:K] / [H : H \cap K]$ need not be a whole number: see [[grp.cosets.false-index-of-intersection-divides-product]].
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 253
@@ -30,7 +36,6 @@ scope_review: reconciled
 references:
 - grp.cosets.false-index-of-intersection-divides-product
 - grp.cosets.index-multiplicative
-- grp.cosets.index-of-intersection
 - grp.cosets.index-of-intersection-product-cardinal
 - grp.homs.diamond-index-equality
 annotations:
@@ -77,10 +82,13 @@ hypotheses:
 parts:
 - id: idea
   title: The idea
-  reason: The subgroup condition makes the tower through the product legitimate.
+  reason: Seeing the coset count inside the product as an index is what suggests a second tower.
 - id: argument
   title: The argument
   reason: The relative coset bijection identifies the factors that appear in both towers.
+- id: remarks
+  title: The subgroup hypothesis
+  reason: Says where the one hypothesis beyond finite index enters and what fails without it.
 lean:
   path: lean/Arche/Lessons/Cosets/Poincare.lean
   declaration: Arche.Lessons.Cosets.Poincare.finiteProductByTwoTowers
@@ -93,4 +101,8 @@ techniques:
   span:
   - s1
   - s3
-  citation: The two factorizations expose the equal relative indices.
+  citation: The two factorisations expose the equal relative indices.
+relations:
+- relation: illuminates
+  target: grp.cosets.index-of-intersection-product-cardinal
+  reason: The step s3 is that cardinal identity, reached before any index is assumed finite.

@@ -5,7 +5,7 @@ status: draft
 body: |-
   *The idea*
 
-  Choose one transversal at each inclusion to recover a representative one factor at a time.
+  Choose one representative of each coset at each level. Then every element of $G$ is, in exactly one way, a product of one chosen representative from each level followed by an element of the last term; count the products.
 
   *The argument*
 
@@ -17,7 +17,7 @@ body: |-
 
   *Step 3.* The coordinates are unique. We prove injectivity by induction on $n$. For $n = 0$ both sides have one element. Suppose $t_0 t_1 \cdots t_{n-1} G_n = u_0 u_1 \cdots u_{n-1} G_n$ with $t_i, u_i \in T_i$. Then $u_0 u_1 \cdots u_{n-1} = t_0 t_1 \cdots t_{n-1} h$ for some $h \in G_n$. Every $t_i$ and $u_i$ with $i \ge 1$ lies in $G_i \le G_1$, and $h \in G_n \le G_1$; so the element $x = u_0 (u_1 \cdots u_{n-1}) = t_0 (t_1 \cdots t_{n-1} h)$ lies in both $u_0 G_1$ and $t_0 G_1$. Two left cosets with a common element are equal, so $u_0 G_1 = t_0 G_1$, and since $T_0$ holds only one element of each coset, $u_0 = t_0$. Cancelling it leaves $t_1 \cdots t_{n-1} G_n = u_1 \cdots u_{n-1} G_n$, an equality of cosets of $G_n$ in $G_1$ for the chain $G_1 \ge \cdots \ge G_n$ of $n - 1$ steps, and the induction hypothesis gives $t_i = u_i$ for every $i \ge 1$.
 
-  *Step 4.* Taking sizes gives the index formula and the order formula for a subnormal series. So $\Phi$ is a bijection and $[G : G_n] = |T_0| \cdot |T_1| \cdots |T_{n-1}|$, the product of the indices, as an equality of cardinals. A product of finitely many non-empty sets is finite exactly when each of them is, which gives the finiteness criterion. Now suppose the chain is subnormal and $G_n=\{e\}$. Every coset of $G_n$ is a singleton, so the total index $[G:G_n]$ is $|G|$. Because $G_{i+1}$ is normal in $G_i$, the cosets counted by $[G_i:G_{i+1}]$ are exactly the elements of the quotient group $G_i/G_{i+1}$. Thus $G$ is finite exactly when every factor is finite, and
+  *Step 4.* Taking sizes gives the index formula and the order formula for a subnormal series. So $\Phi$ is a bijection and $[G : G_n] = |T_0| \cdot |T_1| \cdots |T_{n-1}|$, the product of the indices, as an equality of cardinals. A product of finitely many non-empty sets is finite exactly when each of them is, which gives the finiteness criterion. Now suppose the chain is subnormal and $G_n=\lbrace e\rbrace$. Every coset of $G_n$ is a singleton, so the total index $[G:G_n]$ is $|G|$. Because $G_{i+1}$ is normal in $G_i$, the cosets counted by $[G_i:G_{i+1}]$ are exactly the elements of the quotient group $G_i/G_{i+1}$. Thus $G$ is finite exactly when every factor is finite, and
   $$|G|=\prod_{i=0}^{n-1}|G_i/G_{i+1}|.$$
   A trivial quotient contributes the multiplicative identity and can be omitted. $\blacksquare$
 source:
@@ -54,7 +54,7 @@ requires:
     series.
 - atom: grp.cosets.transversal-unique-factorisation
   capability: apply
-  reason: Factor each element uniquely using the chosen coset representative.
+  reason: Steps 2 and 3 carry its one-inclusion factorisation $g=th$, and its uniqueness, down the whole chain.
 title: Coordinates along a subgroup chain
 gist: Tuples of successive representatives count the total index and give the order of a group from its series
   factors.

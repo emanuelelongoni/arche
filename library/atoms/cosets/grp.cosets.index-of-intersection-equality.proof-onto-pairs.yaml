@@ -5,11 +5,11 @@ status: draft
 body: |-
   *The idea*
 
-  An occupied pair has a common representative. Thus surjectivity asks whether every pair meets.
+  Let $H,K$ have finite index in a group $G$. An occupied pair has a common representative. Thus surjectivity asks whether every pair meets.
 
   *The argument*
 
-  *Step 1.* Equality in the bound is equivalent to surjectivity of the pair map. By [[grp.cosets.poincare.proof-inject-into-pairs-of-cosets]] it is an injection into a finite set of the proposed size.
+  *Step 1.* By [[grp.cosets.poincare.proof-inject-into-pairs-of-cosets]] the map $\psi:G/(H\cap K)\to(G/H)\times(G/K)$ given by $\psi(g(H\cap K))=(gH,gK)$ is injective. Its target has size $[G:H][G:K]$, so the bound is $[G:H\cap K]\le [G:H][G:K]$. Equality in the bound is equivalent to surjectivity of the pair map. By [[grp.cosets.poincare.proof-inject-into-pairs-of-cosets]] it is an injection into a finite set of the proposed size.
 
   *Step 2.* $(aH,bK)$ occurs exactly when $a^{-1}b\in HK$. A representative must lie in both cosets. Apply [[grp.cosets.intersection-of-cosets]].
 
@@ -45,10 +45,10 @@ requires:
   capability: apply
   reason: Provides the injection whose surjectivity detects equality.
 title: Filling every pair of cosets
-gist: An occupied pair has a common representative.
+gist: The pair injection attains equality precisely when the subgroup product covers the group.
 steps:
 - id: s1
-  output: Equality in the bound is equivalent to surjectivity of the pair map.
+  output: $[G:H\cap K]=[G:H][G:K]$ exactly when the coset-pair injection is onto.
 - id: s2
   output: $(aH,bK)$ occurs exactly when $a^{-1}b\in HK$.
 - id: s3
@@ -72,16 +72,16 @@ hypotheses:
   - s1
 techniques:
 - atom: tech.compare-sizes-to-force-equality
-  citation: The target is finite.
+  citation: An injection of finite sets of equal size reaches every pair.
   span:
   - s1
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: A common representative detects an occupied pair.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: Surjectivity tests every pair at once and becomes a condition on products.
 lean:
   path: lean/Arche/Lessons/Cosets/Poincare.lean
   declaration: Arche.Lessons.Cosets.Poincare.cosetPairInImageIffMeet

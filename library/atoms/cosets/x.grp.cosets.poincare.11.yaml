@@ -34,17 +34,19 @@ exercises:
   capability: apply
 - atom: grp.cosets.index-of-intersection-equality
   capability: apply
+- atom: grp.cosets.index-of-intersection
+  capability: apply
 parts:
 - id: setting
   title: The setting
-  reason: The data are common to the tasks.
+  reason: Three subgroups introduce two successive intersections.
 - id: task-a
   title: (a)
-  reason: The first task fixes the objects to compare.
+  reason: Establish the bound before testing equality.
 - id: task-b
   title: (b)
-  reason: The same setting permits a further test of the conclusion.
+  reason: Identify the extra conditions under which every factor reaches its bound.
 requires:
-- atom: grp.cosets.poincare
+- atom: grp.cosets.index
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: The indices count cosets of the specified subgroups.

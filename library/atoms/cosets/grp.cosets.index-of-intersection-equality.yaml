@@ -5,7 +5,7 @@ status: draft
 body: |-
   *The result*
 
-  Let $H,K\le G$. Suppose $[G:H]$ and $[G:K]$ are finite. Then
+  Let $H,K$ be subgroups of a group $G$. Suppose $[G:H]$ and $[G:K]$ are finite. Then
 
   $$[G : H \cap K] = [G:H]\,[G:K] \iff HK = G \iff KH = G .$$
 source:
@@ -28,7 +28,7 @@ gist: Equality of the finite indices in the bound detects a factorisation.
 parts:
 - id: statement
   title: The result
-  reason: The hypotheses determine where the conclusion applies.
+  reason: Finite indices let the number of pairs detect coverage.
 lean:
   path: lean/Arche/Lessons/Cosets/Poincare.lean
   declaration: Arche.Lessons.Cosets.Poincare.poincareEqualityByTower

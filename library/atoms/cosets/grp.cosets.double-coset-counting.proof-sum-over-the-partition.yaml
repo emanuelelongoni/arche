@@ -9,7 +9,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Each $g\in R$ gives exactly one orbit representative $gK$ for $H$ on $G/K$. By [[grp.actions.orbits-on-cosets-are-double-cosets]], two orbit labels agree exactly when the double cosets agree. Every coset has a representative in $G$, so every orbit occurs.
+  *Step 1.* Each $g\in R$ gives exactly one orbit representative $gK$ for $H$ on $G/K$. By the first assertion of [[grp.actions.orbits-on-cosets-are-double-cosets]], the orbits of $gK$ and $g'K$ coincide exactly when $HgK=Hg'K$. Every coset has a representative in $G$, so every orbit occurs.
 
   *Step 2.* The stabiliser of $gK$ is $H\cap gKg^{-1}$. For $h\in H$, $hgK=gK$ precisely when $g^{-1}hg\in K$.
 
@@ -37,7 +37,7 @@ requires:
 proves: grp.cosets.double-coset-counting
 scope_review: reconciled
 title: Summing orbits on the coset space
-gist: The cosets inside one double coset form a single orbit.
+gist: Summing the sizes of subgroup orbits gives the index sum and the double-coset order sum.
 steps:
 - id: representatives
   output: Each $g\in R$ gives exactly one orbit representative $gK$ for $H$ on $G/K$.
@@ -81,21 +81,21 @@ hypotheses:
   - p5
 techniques:
 - atom: tech.sum-over-orbits
-  citation: The indicated steps carry out this move.
+  citation: Add the sizes of the disjoint orbits of cosets.
   span:
   - p3
 - atom: tech.restrict-the-action-to-a-subgroup
-  citation: The indicated steps carry out this move.
+  citation: Restrict translation to the subgroup determining the left factor.
   span:
   - p1
   - p2
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: A double-coset representative also names an orbit of cosets.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: The stabiliser gives each summand before the partition gives the total.
 lean:
   path: lean/Arche/Lessons/Cosets/DoubleSum.lean
   declaration: Arche.Lessons.Cosets.DoubleSum.indexSum

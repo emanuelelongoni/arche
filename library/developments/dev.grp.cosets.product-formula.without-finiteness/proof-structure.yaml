@@ -7,21 +7,21 @@ proofs:
       check: dev.grp.cosets.product-formula.without-finiteness.check-02
       coverage: partial
       covers:
-      - s1
-      - s2
-      - s7
-      note: The check's certificate proves the coset equivalence of step 1, that φ sends the class of h to
-        the class of h and is injective (step 2), and both directions of step 7. It does not state the image
-        description of step 3 or the finite counting of steps 5 and 6, and it is not a certificate of the proof
-        atom.
+      - criterion
+      - well-defined
+      - injective
+      - onto
+      note: The check proves the coset criterion, that the assignment on classes is well defined and injective,
+        and both directions of the unrestricted surjectivity test. It omits the image description and index
+        comparisons.
   grp.cosets.poincare.proof-tower-then-inject:
     proves: grp.cosets.poincare
     techniques:
     - missing: descend through an intermediate subgroup and multiply the costs of the two steps (the tower
         law as a strategy)
       span:
-      - s1
-      - s2
+      - tower
+      - bound
   grp.cosets.poincare.proof-inject-into-pairs-of-cosets:
     proves: grp.cosets.poincare
   grp.cosets.index-of-intersection-equality.proof-tower:
@@ -41,5 +41,5 @@ proofs:
     - missing: squeeze a number between a divisibility from below and a bound from above (tech.squeeze-by-coprime-divisibility
         is the mirror move for orders, a number dividing two coprime numbers being 1, and is not this)
       span:
-      - s2
-      - s4
+      - through-h
+      - squeeze

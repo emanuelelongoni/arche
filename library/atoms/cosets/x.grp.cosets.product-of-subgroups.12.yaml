@@ -20,7 +20,7 @@ task:
   form: compute
 references: []
 title: Determining an intersection order
-gist: Combine an order bound and divisibility to determine the product size.
+gist: Determine the possible sizes of the intersection and the product in two finite groups.
 cue: unnamed
 difficulty:
 - idea
@@ -30,14 +30,16 @@ exercises:
   capability: select
 - atom: grp.cosets.lagrange
   capability: apply
+- atom: grp.cosets.product-formula
+  capability: apply
 parts:
 - id: task-a
   title: (a)
-  reason: The first task fixes the objects to compare.
+  reason: The first pair of subgroup orders constrains the possible overlap.
 - id: task-b
   title: (b)
-  reason: The same setting permits a further test of the conclusion.
+  reason: Repeat with a different ambient order.
 requires:
-- atom: grp.cosets.intersection-lower-bound
+- atom: grp.cosets.set-product
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: The product denotes the set of all pairwise products.

@@ -5,7 +5,7 @@ status: draft
 body: |-
   *One point per coset*
 
-  Let $H\le G$. A *left transversal* is a subset $T\subseteq G$ meeting each left coset of $H$ in exactly one element. A *right transversal* meets each right coset in exactly one element.
+  Let $H$ be a subgroup of a group $G$. A *left transversal* is a subset $T\subseteq G$ meeting each left coset of $H$ in exactly one element. A *right transversal* meets each right coset in exactly one element.
 
   *Choosing representatives*
 
@@ -19,8 +19,7 @@ references:
 relations:
 - relation: implies-in-context
   target: grp.cosets.transversal-unique-factorisation
-  reason: The proposition half of this atom, that T is a left transversal exactly when each g is uniquely th,
-    is that statement restated.
+  reason: The single point chosen in a coset determines the first factor, and cancellation determines the second.
 title: Transversals
 gist: A transversal selects exactly one representative in every coset on a specified side.
 parts:
@@ -33,4 +32,4 @@ parts:
 requires:
 - atom: grp.cosets.coset
   capability: read
-  reason: Identify the side on which a representative acts.
+  reason: The representative must belong to the coset it names.

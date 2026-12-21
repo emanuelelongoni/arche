@@ -3,7 +3,7 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
-  *The problem*
+  *Ordering the coprime argument*
 
   Put the lines in order to prove: *if $[G:H] = m$ and $[G:K] = n$ are finite and coprime, then $G = HK$.* Two lines do not belong.
 
@@ -26,7 +26,7 @@ task:
 references: []
 title: Ordering the coprime argument
 gist: Reconstruct the implication from coprimality to factorisation.
-cue: hinted
+cue: named
 difficulty:
 - coordination
 exercises:
@@ -34,9 +34,9 @@ exercises:
   capability: reconstruct
 parts:
 - id: problem
-  title: The problem
-  reason: The given data specify the task.
+  title: Ordering the coprime argument
+  reason: Dependencies among the lines determine their order.
 requires:
-- atom: grp.cosets.coprime-indices
+- atom: grp.cosets.index
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: The indices count cosets of the specified subgroups.

@@ -124,7 +124,7 @@ The congruence modulo $H$ in the statement is the relation "same fibre of $\pi$"
 
 ::atom grp.cosets.lagrange.proof-cosets-equal-size
 
-The library's proof speaks of the blocks of a partition and adds up their sizes. It is the proof we have just given. The blocks are the fibres of $\pi$, and "the sum has $m$ terms, each equal to $|H|$" is part 2 of the counting principle. For the right cosets one uses the map $g \mapsto Hg$ in the same way, or passes from left to right cosets by inversion ([[grp.cosets.left-right-bijection]]).
+The sum over distinct left cosets is the same count. Each coset is one fibre of $\pi$, so the counting principle adds $m$ terms of size $|H|$. For the right cosets one uses the map $g \mapsto Hg$ in the same way, or passes from left to right cosets by inversion ([[grp.cosets.left-right-bijection]]).
 
 ::check check-06
 

@@ -5,13 +5,13 @@ status: draft
 body: |-
   *The idea*
 
-  Translate both cosets back by the same element. A common point supplies just such an element.
+  Let $H,K$ be subgroups of a group $G$. Translate both cosets back by the same element. A common point supplies just such an element.
 
   *The argument*
 
   *Step 1.* $aH\cap aK=a(H\cap K)$. Membership of $x$ on either side says $a^{-1}x$ belongs to both subgroups.
 
-  *Step 2.* Two elements lie in one $(H\cap K)$-coset exactly when they agree modulo each subgroup. Apply [[grp.cosets.coset-equality]] to their difference in the two subgroups.
+  *Step 2.* Two elements lie in one $(H\cap K)$-coset exactly when they agree modulo each subgroup. By [[grp.cosets.coset-equality]], $xH=yH$ and $xK=yK$ mean $x^{-1}y\in H$ and $x^{-1}y\in K$. Together these say $x^{-1}y\in H\cap K$, which by the same criterion is $x(H\cap K)=y(H\cap K)$.
 
   *Step 3.* If $c\in aH\cap bK$, then $aH\cap bK=c(H\cap K)$. By [[grp.cosets.coset-partitions]] both cosets can be renamed using $c$.
 
@@ -44,7 +44,7 @@ requires:
   capability: apply
   reason: Replaces each original representative with a common point.
 title: Renaming both cosets
-gist: Translate both cosets back by the same element.
+gist: A common point translates the intersection of two cosets into the intersection of the subgroups.
 steps:
 - id: s1
   output: $aH\cap aK=a(H\cap K)$.
@@ -70,16 +70,16 @@ hypotheses:
   - s4
 techniques:
 - atom: tech.turn-coset-equality-into-membership
-  citation: Test a single difference.
+  citation: Apply the membership test to the same difference for both subgroups.
   span:
   - s2
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: A shared representative lets one translation undo both cosets.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: The common representative gives the intersection formula before its existence is tested.
 lean:
   path: lean/Arche/Lessons/Cosets/Poincare.lean
   declaration: Arche.Lessons.Cosets.Poincare.commonRepresentativeIntersection

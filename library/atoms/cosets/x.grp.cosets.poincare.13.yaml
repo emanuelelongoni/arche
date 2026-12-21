@@ -37,20 +37,22 @@ difficulty:
 exercises:
 - atom: grp.cosets.index-of-intersection-equality
   capability: apply
+- atom: grp.cosets.poincare-several-subgroups
+  capability: explain
 parts:
 - id: setting
   title: The setting
-  reason: The data are common to the tasks.
+  reason: The displayed condition singles out a pair.
 - id: task-a
   title: (a)
-  reason: The first task fixes the objects to compare.
+  reason: Test whether the order actually matters.
 - id: task-b
   title: (b)
-  reason: The same setting permits a further test of the conclusion.
+  reason: Compare simultaneous coverage with pairwise coverage.
 - id: task-c
   title: (c)
-  reason: The same setting permits a further test of the conclusion.
+  reason: Integer subgroups give an arithmetic test.
 requires:
-- atom: grp.cosets.index-of-intersection-equality
+- atom: grp.cosets.index
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: The indices count cosets of the specified subgroups.

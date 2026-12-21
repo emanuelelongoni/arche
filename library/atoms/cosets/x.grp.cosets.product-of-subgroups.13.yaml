@@ -28,7 +28,7 @@ task:
   form: prove
 references: []
 title: Uniqueness for a large prime
-gist: Use a strict size comparison to decide whether two distinct subgroups can exist.
+gist: Decide when a subgroup of prime order must be unique.
 cue: unnamed
 difficulty:
 - idea
@@ -36,20 +36,24 @@ difficulty:
 exercises:
 - atom: grp.cosets.intersection-lower-bound
   capability: select
+- atom: grp.cosets.product-formula
+  capability: apply
+- atom: grp.cosets.lagrange
+  capability: apply
 parts:
 - id: setting
   title: The setting
-  reason: The data are common to the tasks.
+  reason: Primality is shared by the three questions.
 - id: task-a
   title: (a)
-  reason: The first task fixes the objects to compare.
+  reason: Study uniqueness below the stated threshold.
 - id: task-b
   title: (b)
-  reason: The same setting permits a further test of the conclusion.
+  reason: Examine the boundary order.
 - id: task-c
   title: (c)
-  reason: The same setting permits a further test of the conclusion.
+  reason: Decide how far the first conclusion extends.
 requires:
-- atom: grp.cosets.intersection-lower-bound
+- atom: grp.cosets.set-product
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: The product denotes the set of all pairwise products.

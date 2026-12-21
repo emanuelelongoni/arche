@@ -5,7 +5,7 @@ status: draft
 body: |-
   *The result*
 
-  Let $H,K\le G$. If $[G:H]$ and $[G:K]$ are finite, then
+  Let $H,K$ be subgroups of a group $G$. If $[G:H]$ and $[G:K]$ are finite, then
 
   $$[G : H \cap K] \le [G:H]\,[G:K] .$$
 
@@ -28,7 +28,7 @@ gist: The index of an intersection is bounded by the product of the finite indic
 parts:
 - id: statement
   title: The result
-  reason: The hypotheses determine where the conclusion applies.
+  reason: A pair of finite indices bounds the number of cosets of the intersection.
 lean:
   path: lean/Arche/Lessons/Cosets/Poincare.lean
   declaration: Arche.Lessons.Cosets.Poincare.poincareByTower

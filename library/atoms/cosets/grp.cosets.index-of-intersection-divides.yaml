@@ -5,7 +5,7 @@ status: draft
 body: |-
   *The result*
 
-  Let $H,K\le G$. Suppose $[G:H]$ and $[G:K]$ are finite, and suppose that the product set $HK$ is a subgroup of $G$. Then $[G : HK]$ is finite and
+  Let $H,K$ be subgroups of a group $G$. Suppose $[G:H]$ and $[G:K]$ are finite, and suppose that the product set $HK$ is a subgroup of $G$. Then $[G : HK]$ is finite and
 
   $$[G:H]\,[G:K] = [G : H \cap K]\,[G : HK] .$$
 
@@ -21,14 +21,14 @@ gist: When the product is a subgroup its index measures the quotient in the fini
 parts:
 - id: statement
   title: The result
-  reason: The hypotheses determine where the conclusion applies.
+  reason: The product must itself be a subgroup to supply the extra index.
 lean:
   path: lean/Arche/Lessons/Cosets/Poincare.lean
   declaration: Arche.Lessons.Cosets.Poincare.finiteProductByTwoTowers
-  scope: The natural index equation and divisibility follow from poincareDivisibilityByTwoTowers with K.index
-    nonzero. That lemma alone does not assert L.index is nonzero. With both indices finite, finiteProductByTwoTowers
-    proves that the product subgroup and intersection have nonzero indices as well. These natural-number declarations
-    do not establish the infinite cardinal identity.
+  scope: poincareDivisibilityByTwoTowers obtains the middle equality by cosetsInsideFirstSubgroupOntoIff inside
+    the product subgroup and cardinality of that bijection. The tower laws give the natural index identity
+    and divisibility. finiteProductByTwoTowers also proves nonzero indices for the intersection and product
+    when both input indices are finite.
 requires:
 - atom: grp.cosets.index
   capability: read

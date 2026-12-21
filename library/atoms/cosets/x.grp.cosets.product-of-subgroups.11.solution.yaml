@@ -9,9 +9,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The strict bound implies $ST=G$. (a) Let $g \in G$; we find $s \in S$ and $t \in T$ with $g = st$. Consider the set $g T^{-1} = \lbrace g t^{-1} : t \in T \rbrace$. The map $t \mapsto g t^{-1}$ is injective, because $g t^{-1} = g u^{-1}$ gives $t^{-1} = u^{-1}$ and so $t = u$; hence $|g T^{-1}| = |T|$. Now $S$ and $g T^{-1}$ are subsets of $G$ with $|S| + |gT^{-1}| > |G|$. If they were disjoint, their union would have $|S| + |T| > |G|$ elements, which is impossible. So some $s \in S$ equals $g t^{-1}$ for some $t \in T$, and then $g = st$.
+  **(a)**
 
-  *Step 2.* Equality of sizes does not suffice. (b) In $S_3$ take $S = T = A_3$, of order $3$. Then $|S| + |T| = 6 = |S_3|$, but $ST = A_3 A_3 = A_3 \ne S_3$. In general any subgroup $H$ of index $2$ gives $|H| + |H| = |G|$ and $HH = H \ne G$. $\blacksquare$
+  *Step 1.* Let $g \in G$; we find $s \in S$ and $t \in T$ with $g = st$. Consider the set $g T^{-1} = \lbrace g t^{-1} : t \in T \rbrace$. The map $t \mapsto g t^{-1}$ is injective, because $g t^{-1} = g u^{-1}$ gives $t^{-1} = u^{-1}$ and so $t = u$; hence $|g T^{-1}| = |T|$. Now $S$ and $g T^{-1}$ are subsets of $G$ with $|S| + |gT^{-1}| > |G|$. If they were disjoint, their union would have $|S| + |T| > |G|$ elements, which is impossible. So some $s \in S$ equals $g t^{-1}$ for some $t \in T$, and then $g = st$.
+
+  **(b)**
+
+  *Step 2.* In $S_3$ take $S = T = A_3$, of order $3$. Then $|S| + |T| = 6 = |S_3|$, but $ST = A_3 A_3 = A_3 \ne S_3$. In general any subgroup $H$ of index $2$ gives $|H| + |H| = |G|$ and $HH = H \ne G$. $\blacksquare$
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 637
@@ -35,11 +39,7 @@ annotations:
     The useful forms for subgroups are [[grp.cosets.intersection-lower-bound]] and [[grp.cosets.intersection-lower-bound]],
     which compare $|H| \cdot |K|$, not $|H| + |K|$, with $|G|$.'
 title: Forcing two translates to meet
-gist: To represent $g$ as $st$, look for a common point of $S$ and $gT^{-1}$.
-requires:
-- atom: x.grp.cosets.product-of-subgroups.11
-  capability: read
-  reason: This supplies the hypotheses and the goal.
+gist: The strict size bound gives coverage, but equality need not.
 steps:
 - id: s1
   output: The strict bound implies $ST=G$.
@@ -55,7 +55,11 @@ hypotheses:
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: Translate the inverse set to seek a factorisation of one prescribed element.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: A forced intersection proves coverage before the boundary case is tested.
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Membership requires one factor from each subset.

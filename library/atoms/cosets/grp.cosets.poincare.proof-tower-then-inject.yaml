@@ -43,48 +43,40 @@ requires:
   capability: apply
   reason: Bounds the inner index by counting cosets in G.
 title: Refining one coset at a time
-gist: Count the smaller cosets in a single large coset before multiplying by the number of large cosets.
+gist: The tower law and a relative index bound give Poincaré’s inequality and its finite-family extension.
 steps:
-- id: s1
+- id: relative
   output: $[H:H\cap K]\le [G:K]$ and is finite.
 - id: tower
   output: $[G:H\cap K]=[G:H][H:H\cap K]$.
-- id: s2
+- id: bound
   output: $[G:H\cap K]\le [G:H][G:K]$ and is finite.
   after:
   - tower
-  - s1
-- id: s3
+  - relative
+- id: family
   output: A finite family of finite-index subgroups has finite-index intersection.
   after:
-  - s2
+  - bound
 hypotheses:
-- hypothesis: '[G:K] is finite'
+- hypothesis: $H,K$ are subgroups of $G$.
   used_in:
-  - s1
-- hypothesis: '[G:H] is finite'
+  - relative
+  - tower
+- hypothesis: $[G:H]$ and $[G:K]$ are finite.
   used_in:
-  - s2
-  note: To multiply the inequality of step 1 by a positive whole number and to conclude finiteness.
-- hypothesis: each of the subgroups H_1, ..., H_r has finite index (last sentence of the statement)
+  - relative
+  - bound
+- hypothesis: A finite family of finite-index subgroups is given for the extension.
   used_in:
-  - s3
-  note: The induction applies the case of two subgroups to an intersection of finite index, by the induction
-    hypothesis, and one more subgroup of finite index.
-- hypothesis: finitely many subgroups (last sentence of the statement)
-  used_in:
-  - s3
-  note: The induction reaches every finite r and no further (grp.cosets.false-infinite-intersection-finite-index).
-- hypothesis: G finite
-  used_in: []
-  note: Not assumed.
+  - family
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: The first subgroup supplies an intermediate level in the tower.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: The relative comparison bounds one factor before iteration.
 lean:
   path: lean/Arche/Lessons/Cosets/Poincare.lean
   declaration: Arche.Lessons.Cosets.Poincare.poincareByTower
@@ -92,6 +84,6 @@ lean:
     finite families.
 techniques:
 - atom: tech.bound-the-index-of-an-intersection
-  citation: Compare the relative index with the ambient index.
+  citation: Inject the relative cosets into the ambient coset space.
   span:
-  - s1
+  - relative

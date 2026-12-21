@@ -3,7 +3,7 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
-  *The problem*
+  *The intersection of all finite-index subgroups*
 
   For a group $G$, let $R(G)$ be the intersection of all subgroups of finite index in $G$. Find $R(\mathbb{Z})$, $R(\mathbb{Q})$ and $R(\mathbb{Z} \times \mathbb{Q})$, all under addition.
 source:
@@ -22,13 +22,15 @@ difficulty:
 - idea
 - length
 exercises:
-- atom: x.grp.cosets.poincare.14
+- atom: grp.cosets.power-lands-in-finite-index
   capability: select
+- atom: grp.cosets.index-of-intersection
+  capability: apply
 parts:
 - id: problem
-  title: The problem
-  reason: The given data specify the task.
+  title: The intersection of all finite-index subgroups
+  reason: The definition applies unchanged to the two additive groups and their direct product.
 requires:
-- atom: x.grp.cosets.poincare.14
+- atom: grp.cosets.index
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: The indices count cosets of the specified subgroups.

@@ -5,21 +5,24 @@ status: draft
 body: |-
   *The idea*
 
-  Inversion fixes a subgroup as a set. Applied to a product it also reverses the factors.
+  Let $H,K$ be subgroups of a group $G$. Inverting the set $HK$ reverses the factors: $(HK)^{-1} = K^{-1} H^{-1} = KH$. A subgroup equals its own inverse, so a subgroup $HK$ must equal $KH$; and if $HK = KH$, the rules for products of subsets show at once that $HK$ is closed.
 
   *The argument*
 
-  *Step 1.* $(HK)^{-1}=KH$ for $H,K\le G$. Use rules 3 and 5 of [[grp.cosets.set-product-laws]] to get $K^{-1}H^{-1}=KH$.
+  *Step 1.* By the rules for products of subsets ([[grp.cosets.set-product-laws]]),
+  $$(HK)^{-1} = K^{-1} H^{-1} = KH . \qquad (\ast)$$
 
-  *Step 2.* If $HK$ is a subgroup, then $HK=KH$. A subgroup is closed under inversion, so $HK=(HK)^{-1}$.
+  *Step 2.* Suppose $HK$ is a subgroup. A subgroup $X$ satisfies $X^{-1} = X$, by rule 5 of [[grp.cosets.set-product-laws]]. So if $HK$ is a subgroup, $HK = (HK)^{-1} = KH$ by $(\ast)$.
 
-  *Step 3.* If $HK=KH$, then $HK$ is a subgroup. It contains $e$, is closed under inversion and satisfies $(HK)(HK)=H(KH)K=(HH)(KK)=HK$.
+  *Step 3.* Conversely suppose $HK = KH$. The set $HK$ contains $e = ee$. It is closed under products, because, using rules 1 and 5 of [[grp.cosets.set-product-laws]],
+  $$(HK)(HK) = H(KH)K = H(HK)K = (HH)(KK) = HK .$$
+  It is closed under inverses, because $(HK)^{-1} = KH = HK$ by $(\ast)$. So $HK$ is a subgroup.
 
-  *Step 4.* Either inclusion implies equality. Inverting an inclusion preserves its direction and exchanges $HK$ and $KH$.
+  *Step 4.* Taking inverses of all elements preserves inclusions between sets. If $KH \subseteq HK$, then $(KH)^{-1} \subseteq (HK)^{-1}$, which by $(\ast)$ and the same rule with $H$ and $K$ exchanged says $HK \subseteq KH$; so $HK = KH$. The case (c) is the same with the roles of $H$ and $K$ exchanged.
 
-  *Step 5.* $KH$ is a subgroup exactly when the two products agree. Apply the necessity and sufficiency arguments with $H$ and $K$ interchanged.
+  *Step 5.* Exchanging $H$ and $K$ in the two subgroup implications gives precisely the equivalence of $KH$ being a subgroup with $KH=HK$. Thus the subgroup tests and both inclusions are all equivalent.
 
-  *Step 6.* $HK$ is then the join of $H$ and $K$. The identity lies in both factors, so $HK$ contains both. Every subgroup containing them contains all their products. $\blacksquare$
+  *Step 6.* Suppose $HK$ is a subgroup. It contains $H$ and $K$. Any subgroup containing $H$ and $K$ contains every product $hk$, so it contains $HK$. So $HK$ is the smallest subgroup containing both, which is the join ([[grp.foundations.join-of-subgroups]]). $\blacksquare$
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 208
@@ -32,6 +35,7 @@ cited_uses:
 proves: grp.cosets.product-is-subgroup
 scope_review: reconciled
 references:
+- grp.cosets.product-set
 - grp.cosets.set-product-laws
 - grp.foundations.join-of-subgroups
 annotations:
@@ -47,7 +51,7 @@ requires:
   capability: apply
   reason: Identifies the subgroup product as the least upper bound.
 title: Inversion exchanges the factors
-gist: Inversion fixes a subgroup as a set.
+gist: Inversion interchanges the products, so either inclusion is equivalent to the product being a subgroup.
 steps:
 - id: s1
   output: $(HK)^{-1}=KH$ for $H,K\le G$.
@@ -69,7 +73,7 @@ steps:
   - s2
   - s3
 - id: s6
-  output: $HK$ is then the join of $H$ and $K$.
+  output: When $HK=KH$, the product is the join of $H$ and $K$.
   after:
   - s3
   - s5
@@ -85,16 +89,16 @@ hypotheses:
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: Inversion reverses the order of factors while preserving containment.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: The reversal identifies the necessary equality before closure and the join are checked.
 lean:
   path: lean/Arche/Lessons/Cosets/SubgroupProducts.lean
   declaration: Arche.Lessons.Cosets.SubgroupProducts.productSubgroupByInversion
   scope: Inversion and closure prove the equivalences and the join assertion.
 techniques:
 - atom: tech.double-inclusion
-  citation: Inversion gives the reverse containment.
+  citation: Invert one inclusion to obtain its reverse.
   span:
   - s4

@@ -329,11 +329,12 @@ theorem intersectionLowerBoundByFitsInGroup [Finite G] (H K : Subgroup G) :
   rw [trivial, Subgroup.card_bot, mul_one] at bound
   exact big.not_ge bound
 
--- grp.cosets.factorisation-criterion.proof-count-and-invert
+-- grp.cosets.factorisation-reverses.proof-invert
 theorem factorisationReversesByInversion (H K : Subgroup G) :
     (H : Set G) * (K : Set G) = Set.univ ↔ (K : Set G) * (H : Set G) = Set.univ := by
   constructor <;> intro eq <;> rw [← invertProduct, eq, Set.inv_univ]
 
+-- grp.cosets.factorisation-iff-count.proof-product-formula
 theorem factorisationIffCount [Finite G] (H K : Subgroup G) :
     (H : Set G) * (K : Set G) = Set.univ ↔
       Nat.card H * Nat.card K = Nat.card G * Nat.card (H ⊓ K : Subgroup G) := by
@@ -348,6 +349,7 @@ theorem factorisationIffCount [Finite G] (H K : Subgroup G) :
     rw [eq, Set.ncard_univ]
 
 section PermutingFamilies
+-- grp.cosets.join-of-permuting-family.proof-build-up-from-pairs
 
 variable {ι : Type*}
 

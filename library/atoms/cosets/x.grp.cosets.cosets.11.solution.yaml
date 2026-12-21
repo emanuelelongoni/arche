@@ -9,11 +9,19 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The two families are circles and rays. (a) This is [[grp.cosets.eg-geometric-cosets]]: $z\mathbb{T}$ is the circle of radius $|z|$ about $0$, because $|zw| = |z||w|$, and $z\mathbb{R}_{>0}$ is the set of positive multiples of $z$, the open ray from $0$ through $z$. The group is abelian, so left and right cosets agree.
+  **Answer.** (a) The cosets of $\mathbb{T}$ are the circles about $0$ of positive radius; the cosets of $\mathbb{R}_{>0}$ are the open rays from $0$. (c) $\mathbb{R}_{>0}$ is a transversal of $\mathbb{T}$, and $\mathbb{T}$ is a transversal of $\mathbb{R}_{>0}$.
 
-  *Step 2.* Each circle meets each ray exactly once. (b) Take the circle of radius $\rho > 0$ and the ray through $z \ne 0$. A point of the ray is $tz$ with $t > 0$, and it lies on the circle exactly when $t|z| = \rho$, that is, $t = \rho/|z|$. So the circle and the ray meet in the single point $\rho z / |z|$.
+  **(a)**
 
-  *Step 3.* Each subgroup represents the cosets of the other. (c) Take the ray through $1$, which is $\mathbb{R}_{>0}$ itself: by (b) it meets every circle about $0$ once, so it is a transversal of $\mathbb{T}$. Take the circle of radius $1$, which is $\mathbb{T}$ itself: it meets every ray once, so it is a transversal of $\mathbb{R}_{>0}$. Both are subgroups. By [[grp.cosets.transversal-unique-factorisation]], every $w \ne 0$ is $t u$ with $t > 0$ and $|u| = 1$ in exactly one way, namely $t = |w|$ and $u = w/|w|$: the polar form. $\blacksquare$
+  *Step 1.* This is [[grp.cosets.eg-geometric-cosets]]: $z\mathbb{T}$ is the circle of radius $|z|$ about $0$, because $|zw| = |z||w|$, and $z\mathbb{R}_{>0}$ is the set of positive multiples of $z$, the open ray from $0$ through $z$. The group is abelian, so left and right cosets agree.
+
+  **(b)**
+
+  *Step 2.* Take the circle of radius $\rho > 0$ and the ray through $z \ne 0$. A point of the ray is $tz$ with $t > 0$, and it lies on the circle exactly when $t|z| = \rho$, that is, $t = \rho/|z|$. So the circle and the ray meet in the single point $\rho z / |z|$.
+
+  **(c)**
+
+  *Step 3.* Take the ray through $1$, which is $\mathbb{R}_{>0}$ itself: by (b) it meets every circle about $0$ once, so it is a transversal of $\mathbb{T}$. Take the circle of radius $1$, which is $\mathbb{T}$ itself: it meets every ray once, so it is a transversal of $\mathbb{R}_{>0}$. Both are subgroups. By [[grp.cosets.transversal-unique-factorisation]], every $w \ne 0$ is $t u$ with $t > 0$ and $|u| = 1$ in exactly one way, namely $t = |w|$ and $u = w/|w|$: the polar form. $\blacksquare$
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 715
@@ -37,12 +45,8 @@ annotations:
   - Two subgroups each of which is a transversal of the other, meeting only in the identity, give a decomposition
     of the group as a product; here $\mathbb{C}^\times$ is the internal direct product of $\mathbb{R}_{>0}$
     and $\mathbb{T}$ ([[grp.products.internal-direct-product]]). The circle group is [[grp.zoo.circle]].
-requires:
-- atom: grp.cosets.transversal-unique-factorisation
-  capability: apply
-  reason: Factor each element uniquely using the chosen coset representative.
 title: Polar coordinates as transversals
-gist: The modulus and the direction give complementary representatives.
+gist: Circles and rays are the two coset families and supply reciprocal transversals.
 steps:
 - id: s1
   output: The two families are circles and rays.
@@ -59,7 +63,14 @@ hypotheses:
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: Modulus and direction give separate coordinates.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: Their unique intersection identifies the representatives.
+requires:
+- atom: grp.cosets.eg-geometric-cosets
+  capability: apply
+  reason: Identify the two coset families.
+- atom: grp.cosets.transversal-unique-factorisation
+  capability: apply
+  reason: Read the unique coordinates as representatives.

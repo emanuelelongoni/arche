@@ -5,16 +5,18 @@ status: draft
 body: |-
   *The idea*
 
-  One representative from each class removes the ambiguity in the first factor.
+  Let $H$ and $K$ be finite subgroups of a group $G$. Choose one element of $H$ from each left coset of $H \cap K$. Every element of $HK$ is then one of the chosen elements times an element of $K$, in exactly one way, so $HK$ is counted as a product of two sets.
+
+  The choice of $T$ is free and the count does not depend on it. If $H \cap K$ had a complement in $H$, a subgroup $C$ of $H$ with $C \cap (H \cap K) = \lbrace e \rbrace$ and $C(H \cap K) = H$, then $C$ would be a left transversal of $H \cap K$ in $H$ that is also a subgroup, and the bijection $C \times K \to HK$ would be the subgroup counterpart of extending a basis of an intersection. Such a complement need not exist, already for the subgroup of order $2$ in a cyclic group of order $4$, since every non-trivial subgroup of that group contains its element of order $2$ ([[grp.abelian.false-every-subgroup-is-a-summand.witness]]); a transversal always exists, and it is all the count needs.
 
   *The argument*
 
-  *Step 1.* A transversal $T$ in $H$ has size $[H:H\cap K]$. Let $H$ and $K$ be finite subgroups of a group $G$. Let $T$ be a left transversal of $H \cap K$ in $H$: one element from each left coset ([[grp.cosets.transversal-unique-factorisation]]). It has $[H : H \cap K]$ elements.
+  *Step 1.* Let $T$ be a left transversal of $H \cap K$ in $H$: one element from each left coset ([[grp.cosets.transversal]]). It has $[H : H \cap K]$ elements.
 
-  *Step 2.* Multiplication identifies $T\times K$ with $HK$. By [[grp.cosets.product-through-transversals]], $(t, k) \mapsto tk$ is a bijection $T \times K \to HK$. So
+  *Step 2.* By [[grp.cosets.product-through-transversals]], $(t, k) \mapsto tk$ is a bijection $T \times K \to HK$. So
   $$|HK| = |T| \cdot |K| = [H : H \cap K] \cdot |K| .$$
 
-  *Step 3.* The product has size $|H||K|/|H\cap K|$. By [[grp.cosets.lagrange]] applied to the subgroup $H \cap K$ of the finite group $H$, $[H : H \cap K] = |H| / |H \cap K|$, which gives the formula. $\blacksquare$
+  *Step 3.* By [[grp.cosets.lagrange]] applied to the subgroup $H \cap K$ of the finite group $H$, $[H : H \cap K] = |H| / |H \cap K|$, which gives the formula. $\blacksquare$
 source:
   path: library/evidence/uniform-fibres.md
   original: true
@@ -62,27 +64,27 @@ lean:
     the bijection T x K -> HK, and applies Lagrange in H; also the case of trivial intersection. The remark
     on complements is not formalised.'
 title: Counting with chosen representatives
-gist: One representative from each class removes the ambiguity in the first factor.
+gist: A transversal of the overlap gives a bijection counting the subgroup product.
 hypotheses:
-- hypothesis: $H,K\le G$
+- hypothesis: $H,K\le G$.
   used_in:
   - s1
   - s2
   - s3
-- hypothesis: $H,K$ are finite
+- hypothesis: $H,K$ are finite.
   used_in:
-  - s1
-  - s2
   - s3
+  note: An arbitrary transversal gives the same bijection without finiteness. Only the numerical formula uses
+    finite orders.
 techniques:
 - atom: tech.choose-a-transversal
-  citation: Choose representatives in the first factor.
+  citation: Pick one element in each coset of the intersection inside the first subgroup.
   span:
   - s1
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: A representative absorbs all ambiguity in the first factor.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: Having fixed the first factor we can count the second independently.

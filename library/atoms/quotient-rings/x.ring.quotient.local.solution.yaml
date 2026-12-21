@@ -3,19 +3,18 @@ kind: solution
 cluster: quotient-rings
 status: draft
 title: Which maximal ideals contain a power?
-gist: The unique maximal ideal of the commutative quotient by a positive power of M is the image of M.
+gist: Quotienting by a positive power of a maximal ideal gives a local ring in the commutative case. The
+  image of the maximal ideal is its unique maximal ideal.
 body: |-
   *Answer*
 
-  For a commutative ring with identity the quotient $R/M^k$ is local with maximal ideal $M/M^k$. For arbitrary rings the unit test can fail. The reason for uniqueness in the commutative case is that a maximal ideal containing $M^k$ is prime. It therefore contains every element whose $k$th power lies in $M^k$, including every member of $M$.
+  For a commutative ring $R$ with identity and maximal ideal $M$, the quotient $R/M^k$ is local with maximal ideal $M/M^k$. For arbitrary rings the unit test can fail. The reason for uniqueness in the commutative case is that a maximal ideal containing $M^k$ is prime by the quoted maximal ideal criterion. It therefore contains every element whose $k$th power lies in $M^k$, including every member of $M$.
 
   *The argument*
 
-  *Step 1.* The candidates correspond to maximal ideals of $R$ containing $M^k$. Each product of $k\ge1$ elements of $M$ lies in $M$, so $M^k\subseteq M$. By [[ring.quotient.ideals]], proper ideals above $M^k$ correspond in order to proper ideals of $R/M^k$. Any larger ideal still contains $M^k$, so maximality in this interval is maximality among all proper ideals. In particular $M/M^k$ is maximal.
+  *Step 1.* The image of $M$ is maximal. The hypotheses of [[ring.quotient.maximal-power]] hold because the ring is commutative with identity, $M$ is maximal and $k\ge1$. The theorem gives the maximal ideal $M/M^k$.
 
-  *Step 2.* No other maximal ideal occurs. Let $N$ be any maximal ideal above $M^k$. Use the quoted fact that a maximal ideal in a commutative unital ring is prime. For $a\in M$,
-  $$a^k\in M^k\subseteq N\implies a\in N$$
-  by [[ring.spec.powers]]. Now $M\subseteq N$, and maximality of $M$ forces $N=M$ because $N$ is proper. This proves uniqueness downstairs and hence locality.
+  *Step 2.* No other maximal ideal occurs. The uniqueness clause of the same theorem shows that the quotient is local.
 
   *Step 3.* Two-sided maximality alone does not ensure locality. For $M=0$ in $M_2(\mathbb F_2)$ and $k=1$, the two noninvertible coordinate projections in [[ring.quotient.false-local.witness]] sum to the identity of the quotient. $\blacksquare$
 source:
@@ -25,15 +24,9 @@ source:
   last: 33
 references: []
 requires:
-- atom: ring.quotient.ideals
+- atom: ring.quotient.maximal-power
   capability: apply
-  reason: Move maximality to the interval above the power ideal.
-- atom: ring.spec.prime
-  capability: read
-  reason: Interpret the primeness of the lifted ideal in the power argument.
-- atom: ring.spec.powers
-  capability: apply
-  reason: Pass from the power of each member to that member in the lifted prime.
+  reason: Identify the sole maximal ideal by applying the power theorem to the given exponent.
 - atom: ring.quotient.false-local.witness
   capability: apply
   reason: Test the unrestricted version by two complementary projections.
@@ -44,11 +37,11 @@ parts:
   title: The argument
 steps:
 - id: s1
-  title: Lift maximal ideals
-  output: The candidates correspond to maximal ideals of $R$ containing $M^k$.
+  title: Apply the power theorem
+  output: The image of $M$ is maximal.
   after: []
 - id: s2
-  title: Force equality
+  title: Read uniqueness
   output: No other maximal ideal occurs.
   after:
   - s1
@@ -59,30 +52,16 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/Correspondence.lean
   declaration: Arche.RingCorrespondence.powerLocal
-  scope: Uses Mathlib maximal ideal map and comap along the quotient and the prime power test. Establishes
-    IsLocalRing by uniqueness and identifies every maximal ideal. matrixFailure certifies the unrestricted
-    case.
+  scope: powerLocal uses the interval correspondence to prove the commutative result. matrixFailure supplies
+    the complementary projections for the unrestricted question.
 solves: x.ring.quotient.local
 hypotheses:
 - hypothesis: The ring is commutative with identity.
   used_in:
   - s1
-  - s2
 - hypothesis: $M$ is maximal.
   used_in:
   - s1
-  - s2
 - hypothesis: $k\ge1$.
   used_in:
   - s1
-  - s2
-techniques:
-- atom: tech.lift-from-a-quotient
-  citation: Lift maximal ideals to compare them with the original maximal ideal.
-  span:
-  - s1
-  - s2
-relations:
-- relation: illuminates
-  target: ring.quotient.maximal-power
-  reason: The local quotient assertion is the general result applied in the commutative case.

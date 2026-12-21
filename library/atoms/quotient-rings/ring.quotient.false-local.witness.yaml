@@ -8,7 +8,7 @@ gist: The zero ideal of a full matrix ring can be maximal while the quotient has
 body: |-
   *The example*
 
-  Take $R=M_2(\mathbb F_2)$, the two by two matrices over the field of two elements, with $M=(0)$ and $k=1$. A coordinate projection loses a coordinate, so it cannot be invertible. Yet the two complementary projections together retain both coordinates.
+  Take $R=M_2(\mathbb F_2)$, the two by two matrices over the field of two elements, with $M=(0)$ and $k=1$. A unit is an element with a two-sided inverse. A coordinate projection loses a coordinate, so it cannot be invertible. Yet the two complementary projections together retain both coordinates.
 
   *The argument*
 
@@ -32,9 +32,6 @@ requires:
 - atom: ring.witt.field
   capability: read
   reason: Use that the only nonzero entry available over the binary field is the identity.
-- atom: ring.divisors.ring
-  capability: read
-  reason: Test invertibility by multiplying a zero product by a hypothetical inverse.
 parts:
 - id: example
   title: The example
@@ -48,11 +45,10 @@ steps:
 - id: s2
   title: Check locality
   output: The quotient fails the unit test.
-  after:
-  - s1
+  after: []
 lean:
   path: lean/Arche/Lessons/Rings/Correspondence.lean
   declaration: Arche.RingCorrespondence.matrixFailure
-  scope: Uses the Mathlib simple matrix ring instance for the matrix-unit argument and RingEquiv.quotientBot.
-    Checks the diagonal matrices over ZMod 2 and contradicts IsLocalRing.isUnit_or_isUnit_of_add_one.
+  scope: Checks maximality of zero by multiplying a nonzero matrix by matrix units over ZMod 2. Uses RingEquiv.quotientBot
+    and the two projections to contradict IsLocalRing.isUnit_or_isUnit_of_add_one.
 refutes: ring.quotient.false-local

@@ -36,3 +36,4 @@ Original treatments of Roman, Ring Theory (2022). The R index records correction
 - `x.ring.quotient.order` — R.x3.17 (PDF 87)
 - `x.ring.quotient.simple.solution` — R.x3.10 (PDF 85)
 - `x.ring.quotient.simple` — R.x3.10 (PDF 85)
+- `ring.quotient.additive.proof` — R.n3.additive-correspondence (PDF 76–77)

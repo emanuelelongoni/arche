@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* $I$ is maximal exactly when $R/I$ is nonzero and simple. Apply [[ring.quotient.simple]] to the ideal $I$ of the commutative unital ring $R$. In particular, if $I=R$ the quotient has only one element and both conditions fail.
 
-  *Step 2.* The remaining condition is exactly that $R/I$ be a field. The quotient inherits commutativity, so the quoted simple ring criterion applies. In a nonzero simple commutative ring, a nonzero $a$ generates the whole ring and therefore
+  *Step 2.* The remaining condition is exactly that $R/I$ be a field. The quotient inherits commutativity. We show that nonzero simplicity implies the field condition and conversely. In a nonzero simple commutative ring, a nonzero $a$ generates the whole ring and therefore
   $$1\in(a)\implies 1=ba=ab\quad\text{for some }b.$$
   This makes every nonzero element invertible. Conversely, in a field any ideal containing a nonzero $a$ contains $a^{-1}a=1$, so is the whole field. A zero quotient is excluded by the field definition as well. This proves all three equivalences. $\blacksquare$
 source:
@@ -42,13 +42,12 @@ steps:
 - id: s2
   title: Use the commutative criterion
   output: The remaining condition is exactly that $R/I$ be a field.
-  after:
-  - s1
+  after: []
 lean:
   path: lean/Arche/Lessons/Rings/Correspondence.lean
   declaration: Arche.RingCorrespondence.field
-  scope: Uses maximalSimple and the Mathlib theorem isSimpleRing_iff_isField for the quoted commutative
-    criterion. Includes the zero ambient ring.
+  scope: Combines maximalSimple with simpleField, which extracts an inverse from a principal ideal and
+    puts the identity in each nonzero ideal of a field. Includes the zero ambient ring.
 proves: ring.quotient.field-simple
 hypotheses:
 - hypothesis: The ring has an identity.

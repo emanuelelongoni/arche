@@ -4,9 +4,10 @@ cluster: quotient-rings
 status: draft
 title: Dropping commutativity from the local quotient test
 gist: The claim predicts locality for every quotient by a positive power of a maximal two-sided ideal.
-body: It is claimed that in any unital ring, if $M$ is a maximal two-sided ideal and $k\ge1$, the quotient by $M^k$ is local.
-  For the proposed extension to arbitrary rings, locality requires that whenever two elements sum to the
-  identity, at least one of them is a unit.
+body: It is claimed that in any unital ring, if $M$ is a maximal two-sided ideal and $k\ge1$, the quotient
+  by $M^k$ is local. For the proposed extension to arbitrary rings, locality requires that whenever two
+  elements sum to the identity, at least one of them is a unit. Here a unit means an element with a two-sided
+  inverse.
 source:
   path: library/evidence/ring-correspondence.md
   original: true
@@ -16,7 +17,7 @@ references: []
 requires:
 - atom: ring.split.ideals
   capability: read
-  reason: Use two-sided maximality even when multiplication depends on order.
-- atom: ring.divisors.ring
+  reason: Read two-sided absorption for every ideal considered in the quotient test.
+- atom: ring.quotient.simple
   capability: read
-  reason: Read the unit test with two-sided inverses.
+  reason: Interpret maximality among proper two-sided ideals in the noncommutative test.

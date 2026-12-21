@@ -5,6 +5,12 @@ open Ideal.Quotient
 noncomputable section
 variable {R : Type*} [Ring R]
 
+theorem additive (I : Ideal R) [I.IsTwoSided] :
+    ∃ e : Set.Ici I.toAddSubgroup ≃o AddSubgroup (R ⧸ I),
+      (∀ H, e H = H.val.map (mk I).toAddMonoidHom) ∧
+      (∀ X, (e.symm X).val = X.comap (mk I).toAddMonoidHom) :=
+  ⟨(QuotientAddGroup.comapMk'OrderIso I.toAddSubgroup).symm,fun _ => rfl,fun _ => rfl⟩
+
 theorem member (I : Ideal R) [I.IsTwoSided] (H : AddSubgroup R)
     (hi : ∀ x ∈ I, x ∈ H) (r : R) :
     mk I r ∈ mk I '' (H : Set R) ↔ r ∈ H := by
@@ -123,23 +129,54 @@ theorem whole (A : Type*) [Ring A] :
   obtain ⟨y,rfl⟩ := mk_surjective y
   exact Ideal.Quotient.eq.mpr (by simp)
 
+theorem simpleField (A : Type*) [CommRing A] : IsSimpleRing A ↔ IsField A := by
+  constructor
+  · intro hs
+    have simple : IsSimpleOrder (Ideal A) :=
+      (TwoSidedIdeal.orderIsoIdeal (R := A)).isSimpleOrder_iff.mp hs.simple
+    refine ⟨⟨0,1,zero_ne_one⟩,mul_comm,?_⟩
+    intro a ha
+    have hne : Ideal.span {a} ≠ (⊥ : Ideal A) := by
+      intro h
+      have ha' : a ∈ Ideal.span {a} := Ideal.subset_span (Set.mem_singleton a)
+      rw [h] at ha'
+      exact ha (Ideal.mem_bot.mp ha')
+    have ht := (simple.eq_bot_or_eq_top (Ideal.span {a})).resolve_left hne
+    obtain ⟨b,hb⟩ := Ideal.mem_span_singleton.mp ((Ideal.eq_top_iff_one _).mp ht)
+    exact ⟨b,hb.symm⟩
+  · intro hf
+    let : Nontrivial A := ⟨hf.exists_pair_ne⟩
+    have simple : IsSimpleOrder (Ideal A) := by
+      constructor
+      intro J
+      by_cases h : J = ⊥
+      · exact Or.inl h
+      obtain ⟨a,ha,ha0⟩ := exists_mem_notMem_of_lt (bot_lt_iff_ne_bot.mpr h)
+      obtain ⟨b,hb⟩ := hf.mul_inv_cancel (fun he => ha0 (Ideal.mem_bot.mpr he))
+      exact Or.inr ((Ideal.eq_top_iff_one J).mpr (hb ▸ J.mul_mem_right b ha))
+    exact ⟨(TwoSidedIdeal.orderIsoIdeal (R := A)).isSimpleOrder_iff.mpr simple⟩
+
 theorem field {A : Type*} [CommRing A] (J : TwoSidedIdeal A) :
     (IsCoatom J ↔ IsSimpleRing (Q J)) ∧ (IsSimpleRing (Q J) ↔ IsField (Q J)) ∧
       (IsField (Q J) ↔ IsCoatom J) :=
-  ⟨maximalSimple J,isSimpleRing_iff_isField _,((maximalSimple J).trans
-    (isSimpleRing_iff_isField _)).symm⟩
+  ⟨maximalSimple J,simpleField _,((maximalSimple J).trans
+    (simpleField _)).symm⟩
 
 theorem powerLocal {A : Type*} [CommRing A] (M : Ideal A) [M.IsMaximal] (k : ℕ) (hk : 0 < k) :
     IsLocalRing (A ⧸ M^k) ∧ ∀ P : Ideal (A ⧸ M^k),
       P.IsMaximal ↔ P = M.map (mk (M^k)) := by
   have hle : M^k ≤ M := Ideal.pow_le_self hk.ne'
-  have hm : (M.map (mk (M^k))).IsMaximal :=
-    Ideal.IsMaximal.map_of_surjective_of_ker_le mk_surjective (by
-      intro x hx
-      exact hle (Ideal.Quotient.eq_zero_iff_mem.mp hx))
-  have uniq (P : Ideal (A ⧸ M^k)) (hP : P.IsMaximal) : P = M.map (mk (M^k)) := by
-    let N := P.comap (mk (M^k))
-    have hn : N.IsMaximal := Ideal.comap_isMaximal_of_surjective _ mk_surjective
+  let π := mk (M^k)
+  let K := Ideal.comap π ⊥
+  let e : Ideal (A ⧸ M^k) ≃o Set.Ici K := Ideal.relIsoOfSurjective π mk_surjective
+  have above : K ≤ M := fun _ hx => hle (Ideal.Quotient.eq_zero_iff_mem.mp (Ideal.mem_bot.mp hx))
+  have hm : (M.map π).IsMaximal :=
+    Ideal.isMaximal_def.mpr ((e.symm.isCoatom_iff ⟨M,above⟩).mpr
+      ((Ideal.isMaximal_def.mp (inferInstance : M.IsMaximal)).Ici above))
+  have uniq (P : Ideal (A ⧸ M^k)) (hP : P.IsMaximal) : P = M.map π := by
+    let N := P.comap π
+    have hn : N.IsMaximal := Ideal.isMaximal_def.mpr
+      (IsCoatom.of_isCoatom_coe_Ici ((e.isCoatom_iff P).mpr hP.out))
     have hl : M ≤ N := by
       intro x hx
       apply hn.isPrime.mem_of_pow_mem k
@@ -157,7 +194,26 @@ theorem matrixFailure :
     IsCoatom (⊥ : TwoSidedIdeal A) ∧ (⊥ : Ideal A)^1 = ⊥ ∧ ¬ IsLocalRing (A ⧸ (⊥ : Ideal A)) := by
   intro A
   constructor
-  · exact isSimpleOrder_iff_isCoatom_bot.mp (inferInstance : IsSimpleOrder (TwoSidedIdeal A))
+  · refine ⟨bot_ne_top, ?_⟩
+    intro J hj
+    obtain ⟨x,hx,hx0⟩ := exists_mem_notMem_of_lt hj
+    have hne : ∃ i j, x i j ≠ 0 := by
+      by_contra! h
+      have he : x = 0 := Matrix.ext (fun i j => h i j)
+      exact hx0 (he.symm ▸ (⊥ : TwoSidedIdeal A).zero_mem)
+    obtain ⟨i,j,hij⟩ := hne
+    have one : x i j = 1 := (show ∀ z : ZMod 2, z ≠ 0 → z = 1 by decide) _ hij
+    have units (p q : Fin 2) : single p q (1 : ZMod 2) ∈ J := by
+      have hm := J.mul_mem_right _ (single j q 1) (J.mul_mem_left (single p i 1) x hx)
+      have he := Matrix.single_mul_mul_single p i j q (1 : ZMod 2) x 1
+      rw [one,one_mul,mul_one] at he
+      rw [← he]
+      exact hm
+    have h1 : (1 : A) ∈ J := by
+      have he : single (0 : Fin 2) (0 : Fin 2) (1 : ZMod 2) + single 1 1 1 = (1:A) := by decide
+      rw [← he]
+      exact J.add_mem (units 0 0) (units 1 1)
+    exact top_unique fun a _ => by simpa using J.mul_mem_left a 1 h1
   refine ⟨Submodule.pow_one _, ?_⟩
   intro hl
   let e := RingEquiv.quotientBot A

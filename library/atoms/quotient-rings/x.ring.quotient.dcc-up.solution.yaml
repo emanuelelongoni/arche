@@ -3,7 +3,7 @@ kind: solution
 cluster: quotient-rings
 status: draft
 title: Recover a term from its image and intersection
-gist: DCC on the quotient and on the ambient ideals inside I implies DCC on the whole ring.
+gist: DCC on the quotient and on the ideals inside the fixed ideal implies DCC on the whole ring.
 body: |-
   *Answer*
 
@@ -80,8 +80,8 @@ techniques:
 relations:
 - relation: illuminates
   target: grp.series.chain-conditions-closure
-  reason: The group extension argument compares images and intersections. Here every intermediate subgroup
-    used in a chain must also be an ambient two-sided ideal.
+  reason: The subtraction argument is the additive version of recovering a nested normal subgroup from
+    its intersection and image.
 - relation: illuminates
   target: ring.quotient.chain-conditions
-  reason: The two directions are collected for both chain conditions in this equivalence.
+  reason: This reconstructs DCC on all ideals from the two smaller families.

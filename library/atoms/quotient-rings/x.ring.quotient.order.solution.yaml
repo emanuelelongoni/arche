@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* $A\subseteq B$ implies $A/I\subseteq B/I$. Take $A,B$ both subrings or both ideals containing $I$. If $x+I\in A/I$ with $x\in A$, then $x\in B$ and the same representative puts $x+I$ in $B/I$.
 
-  *Step 2.* $A/I\subseteq B/I$ implies $A\subseteq B$. For $x\in A$, the image inclusion supplies $y\in B$ with $x+I=y+I$. By [[ring.quotient.membership]],
+  *Step 2.* $A/I\subseteq B/I$ implies $A\subseteq B$. For $x\in A$, the image inclusion supplies $y\in B$ with $x+I=y+I$. By the equality test for additive cosets in [[grp.cosets.quotient-group]],
   $$x-y\in I\subseteq B,\qquad x=(x-y)+y\in B.$$
   Only additive closure of $B$ is needed here, so the argument covers both families. $\blacksquare$
 source:
@@ -26,9 +26,9 @@ requires:
 - atom: grp.order.correspondence-lattice-isomorphism
   capability: apply
   reason: Restrict the additive order equivalence to the two given bijections.
-- atom: ring.quotient.membership
+- atom: grp.cosets.quotient-group
   capability: apply
-  reason: Recover each element from its class in the larger image.
+  reason: Read equal additive cosets as membership of the difference in the common ideal.
 parts:
 - id: answer
   title: Answer
@@ -57,9 +57,10 @@ hypotheses:
 - hypothesis: $B$ is an additive subgroup containing $I$.
   used_in:
   - s2
-- hypothesis: $A$ contains $I$ so it belongs to the domain of the correspondence.
-  used_in:
-  - s1
+- hypothesis: $A$ contains $I$.
+  used_in: []
+  note: This places $A$ in the domain of the correspondence. The representative argument itself only needs
+    $I\subseteq B$.
 techniques:
 - atom: tech.turn-coset-equality-into-membership
   citation: Equal cosets put the difference in the common ideal.

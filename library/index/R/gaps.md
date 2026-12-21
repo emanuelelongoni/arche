@@ -123,7 +123,6 @@ Each row is one small obligation. It closes every unit it names.
 | #427 [Exercise 3.5(b)](chapter-3.md#R.x3.5.b) (ch. 3) | answer | none |
 | #427 [Exercise 3.9](chapter-3.md#R.x3.9) (ch. 3) | answer | none |
 | #431 [Exercise 3.12(b)](chapter-3.md#R.x3.12.b) (ch. 3) | answer | none |
-| #435 [Exercise 3.20, acc](chapter-3.md#R.x3.20.acc) (ch. 3) | answer | [`x.ring.quotient.acc.solution`](../../atoms/quotient-rings/x.ring.quotient.acc.solution.yaml) (solution, Lean) |
 | #437 [Example 4.1, polynomials](chapter-4.md#R.e4.1.polynomials) (ch. 4) | proof | none |
 | #438 [Result 4.5, pid](chapter-4.md#R.t4.5.pid) (ch. 4) | proof | none |
 | #452 [Corollary 4.28](chapter-4.md#R.c4.28) (ch. 4) | proof | none |

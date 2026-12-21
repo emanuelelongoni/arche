@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The image $M/M^k$ is maximal, and every maximal ideal downstairs is $N/M^k$ for a maximal ideal $N$ containing $M^k$. Since $k\ge1$, every product of $k$ elements of $M$ belongs to $M$, so $M^k\subseteq M$. By [[ring.quotient.ideals]] the proper ideals containing $M^k$ match the proper ideals of $R/M^k$ in both order directions. Every enlargement still contains $M^k$, so maximality in this family is ordinary maximality.
+  *Step 1.* The image $M/M^k$ is maximal, and every maximal ideal in the quotient is $N/M^k$ for a maximal ideal $N$ containing $M^k$. Since $k\ge1$, every product of $k$ elements of $M$ belongs to $M$, so $M^k\subseteq M$. By [[ring.quotient.ideals]] the proper ideals containing $M^k$ match the proper ideals of $R/M^k$ in both order directions. Every enlargement still contains $M^k$, so maximality in this family is ordinary maximality.
 
   *Step 2.* Every such $N$ equals $M$. Use the quoted fact that a maximal ideal of a commutative ring with identity is prime. For any $a\in M$ the power test [[ring.spec.powers]] gives
   $$a^k\in M^k\subseteq N\implies a\in N.$$
@@ -40,8 +40,8 @@ parts:
 steps:
 - id: s1
   title: Locate the maximal ideals
-  output: The image $M/M^k$ is maximal, and every maximal ideal downstairs is $N/M^k$ for a maximal ideal
-    $N$ containing $M^k$.
+  output: The image $M/M^k$ is maximal, and every maximal ideal in the quotient is $N/M^k$ for a maximal
+    ideal $N$ containing $M^k$.
   after: []
 - id: s2
   title: Recover the original ideal
@@ -51,8 +51,8 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/Correspondence.lean
   declaration: Arche.RingCorrespondence.powerLocal
-  scope: Mathlib maximal ideal map and comap under the quotient, then Ideal.IsMaximal.isPrime and the
-    power test. IsLocalRing.of_unique_max_ideal packages uniqueness.
+  scope: Transfers maximality across the ideal interval by Ideal.relIsoOfSurjective and the coatom criterion.
+    The prime power test forces equality and IsLocalRing.of_unique_max_ideal packages the result.
 proves: ring.quotient.maximal-power
 hypotheses:
 - hypothesis: The ring has an identity.

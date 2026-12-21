@@ -1,0 +1,67 @@
+id: ring.quotient.additive.proof
+kind: proof
+cluster: quotient-rings
+status: draft
+title: Apply the subgroup theorem to addition
+gist: The additive quotient map gives an order isomorphism on subgroups containing the ideal.
+body: |-
+  *The idea*
+
+  In a ring $R$ with identity, the two-sided ideal $I$ is an additive subgroup. Addition is commutative, so conjugation in the additive group fixes every element. This lets the subgroup correspondence recover all the additive information before any multiplicative closure is tested.
+
+  *The argument*
+
+  *Step 1.* Full preimage inverts the image map. Write $\pi(r)=r+I$. Since $I$ is normal in the additive group, [[grp.homs.correspondence]] gives
+  $$\pi^{-1}(\pi(H))=H,\qquad \pi(\pi^{-1}(X))=X$$
+  for every additive subgroup $H$ containing $I$ and every additive subgroup $X$ of $R/I$. Thus each $X$ has exactly one such lift.
+
+  *Step 2.* The two maps preserve inclusion in both directions. By [[grp.order.correspondence-lattice-isomorphism]] the same quotient map gives the lattice correspondence for the additive group. In particular,
+  $$H\subseteq K\iff H/I\subseteq K/I.$$
+  Thus the maps are inverse order isomorphisms. Restricting them to subrings or to two-sided ideals leaves just the question of multiplicative closure. $\blacksquare$
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 39
+  last: 39
+references: []
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Identify the additive lift as the full inverse image of the subgroup.
+- atom: grp.order.correspondence-lattice-isomorphism
+  capability: apply
+  reason: Restrict the complete lattice comparison to inclusion of two additive subgroups.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Identify the inverse
+  output: Full preimage inverts the image map.
+  after: []
+- id: s2
+  title: Compare inclusion
+  output: The two maps preserve inclusion in both directions.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/Correspondence.lean
+  declaration: Arche.RingCorrespondence.additive
+  scope: Specialises QuotientAddGroup.comapMk’OrderIso to the additive subgroup of the ideal and records
+    both maps explicitly.
+proves: ring.quotient.additive
+hypotheses:
+- hypothesis: The ideal is an additive subgroup of the ring.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The additive group is commutative.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: Recover the additive subgroup by full inverse image.
+  span:
+  - s1

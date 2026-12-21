@@ -7,13 +7,17 @@ gist: Each multiplication puts one more diagonal beyond reach.
 body: |-
   *The answer*
 
-  In either orientation $A^n=0$, so $A$ is nilpotent. Its least vanishing exponent may be smaller.
+  For a real $n\times n$ triangular matrix $A$ with zero diagonal and $n\ge1$, in either orientation $A^n=0$, so $A$ is nilpotent. Its least vanishing exponent may be smaller. For instance, when $n\ge2$ the zero matrix already vanishes at exponent one.
 
   *The argument*
 
-  *Step 1.* For an upper triangular input the first power vanishes whenever $j<i+1$. With indices from $1$ through $n$, this is exactly the triangular condition together with the zero diagonal. We track the levels of [[grp.linear.superdiagonal-filtration]] directly by entries.
+  *Step 1.* For an upper triangular input the first power vanishes whenever $j<i+1$. With indices from $1$ through $n$, this is exactly the triangular condition together with the zero diagonal. In a product, a nonzero entry can only send us to a strictly larger column index. To count how many increases are possible we track the levels of [[grp.linear.superdiagonal-filtration]] directly by entries.
 
-  *Step 2.* If $(A^m)_{kj}=0$ for $j<k+m$, then $(A^{m+1})_{ij}=0$ for $j<i+m+1$. In $\sum_{k=1}^n A_{ik}(A^m)_{kj}$ the first factor requires $k>i$ for a nonzero term. The second requires $k\le j-m$. When $j\le i+m$ these bounds cannot both hold. This advances the band by induction.
+  *Step 2.* If $(A^m)_{kj}=0$ for $j<k+m$, then $(A^{m+1})_{ij}=0$ for $j<i+m+1$. To see which indices could contribute, expand the product before dropping any terms.
+  $$(A^{m+1})_{ij}=\sum_{k=1}^{n} A_{ik}(A^m)_{kj}.$$
+  The triangular hypothesis forces $i<k$ for a nonzero first factor. The induction hypothesis forces $k+m\le j$ for a nonzero second factor. Thus only indices up to $j-m$ need be considered. If $j\le i+m$, a contributing index would satisfy
+  $$k\le j-m\le i<k,$$
+  which is impossible. By induction, for every $m\ge1$ the entry $(A^m)_{ij}$ vanishes whenever $j<i+m$.
 
   *Step 3.* The upper triangular matrix has $A^n=0$. Every column index satisfies $j\le n<i+n$, so the band now covers all entries.
 
@@ -43,7 +47,7 @@ steps:
   output: For an upper triangular input the first power vanishes whenever $j<i+1$.
 - id: advance
   title: Bound the intermediate index
-  output: If $(A^m)_{kj}=0$ for $j<k+m$, then $(A^{m+1})_{ij}=0$ for $j<i+m+1$.
+  output: For every $m\ge1$, the entry $(A^m)_{ij}$ vanishes if $j<i+m$.
   after:
   - band
 - id: end
@@ -65,11 +69,13 @@ hypotheses:
 - hypothesis: A is upper or lower triangular and its diagonal vanishes.
   used_in:
   - band
+  - advance
   - transpose
 lean:
   path: lean/Arche/Lessons/Rings/Nilpotents.lean
   declaration: Arche.Nilpotents.triangular
-  scope: level proves the entry bound by induction. triangular uses it and transpose for both orientations.
+  scope: The level lemma eliminates each summand by its index bounds. The final declaration covers both orientations
+    by transposition.
 solves: x.ring.divisors.triangular
 techniques:
 - atom: tech.filter-by-superdiagonals

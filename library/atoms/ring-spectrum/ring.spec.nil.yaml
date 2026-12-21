@@ -5,7 +5,9 @@ status: draft
 body: |-
   *Powers*
 
-  A nilpotent element has a positive power equal to zero. Its index of nilpotence is the least positive integer $n$ with $a^n=0$, where $a$ denotes that element. A ring is reduced if the only nilpotent is zero.
+  Let $R$ be a ring with identity and $a\in R$. Multiplication need not commute. A nilpotent element has a positive power equal to zero. Its index of nilpotence is the least positive integer $n$ with $a^n=0$ when $a$ is nilpotent. For instance, modulo four we have $2\ne0$ and $2^2=0$, so the class of two has index two.
+
+  A ring is reduced if the only nilpotent is zero.
 
   *Thickenings and lifts*
 
@@ -16,12 +18,15 @@ source:
 references:
 - arche.spec.thickening
 requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Interpret powers in an associative ring even when matrix products depend on order.
 - atom: ring.residues.quotient
   capability: read
-  reason: Read the surjection in a thickening as a unital map and its fibres as classes modulo the kernel.
+  reason: Read the quotient terminology for commutative examples of thickenings. The power test itself needs
+    no quotient.
 title: Nilpotence, reduced rings and square-zero thickenings
-gist: The first vanishing power measures nilpotence, while a square-zero kernel controls products of errors
-  in a lift.
+gist: The index measures how many factors it takes for a power to vanish.
 parts:
 - id: powers
   title: Powers

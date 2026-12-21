@@ -1,0 +1,71 @@
+id: ring.maps.image-ideal.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Transporting products from $I$
+gist: A surjective ring map sends every two-sided ideal to a two-sided ideal.
+body: |-
+  *The idea*
+
+  The multiplier in an ideal test can be any $s\in S$, even when the element being multiplied lies in a small image. Surjectivity lets us write $s=f(r)$. Now the two products in $S$ come from products in $R$ in which one factor lies in $I$.
+
+  *The argument*
+
+  *Step 1.* $f(I)$ is an additive subgroup of $S$. Restrict the additive map of $f$ to $I$ by composing with the inclusion, as in [[grp.homs.composite-of-homomorphisms]]. Its range is exactly $f(I)$, so [[grp.homs.kernel-image-subgroups]] gives additive closure.
+
+  *Step 2.* The image absorbs multiplication on both sides by every $s\in S$. Choose $x\in I$ to represent the element $f(x)$ being multiplied. Since $f$ is onto, choose $r\in R$ with $f(r)=s$. Multiplicativity gives
+
+  $$sf(x)=f(rx),\qquad f(x)s=f(xr).$$
+
+  Both $rx$ and $xr$ lie in $I$ by its two absorption laws, so both products belong to $f(I)$. $\blacksquare$
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Rewrite products in the image test for ideal absorption.
+- atom: ring.split.ideals
+  capability: read
+  reason: Apply absorption to both lifted products.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: Translate ideal membership into a choice of representative.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Restrict the additive map to $I$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Identify the range on $I$ as an additive subgroup.
+source:
+  path: library/evidence/map-images.md
+  original: true
+references: []
+proves: ring.maps.image-ideal
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Additive image
+  output: $f(I)$ is an additive subgroup of $S$.
+- id: s2
+  title: Lift the multiplier
+  output: The image absorbs multiplication on both sides by every $s\in S$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The map preserves the ring operations and identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The source subset is a two-sided ideal.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Every target multiplier has a lift.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/MapImages.lean
+  declaration: Arche.MapImages.idealImage
+  scope: Map the additive subgroup and exhibit representatives for both absorbed products.

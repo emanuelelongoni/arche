@@ -1,0 +1,27 @@
+id: x.ring.maps.coset-test
+kind: problem
+cluster: ring-maps
+status: draft
+title: When do cosets admit multiplication?
+gist: Recover a property of the additive subgroup from the quotient operations.
+body: Let $H$ be an additive subgroup of a unital ring $R$. Suppose the cosets form a ring under addition and multiplication
+  of representatives. Prove that $H$ is a two-sided ideal of $R$.
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Identify the two absorption tests to recover.
+- atom: grp.cosets.coset-multiplication-well-defined
+  capability: read
+  reason: Compare the representative condition for a group operation with the proposed ring product.
+source:
+  path: library/evidence/map-images.md
+  original: true
+references: []
+exercises:
+- atom: ring.split.ideals
+  capability: apply
+- atom: grp.cosets.coset-multiplication-well-defined
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

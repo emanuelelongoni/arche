@@ -1,0 +1,50 @@
+id: ring.maps.false-image.witness
+kind: witness
+cluster: ring-maps
+status: draft
+title: The integers inside the rationals
+gist: Multiplication by a half takes an integer outside the integer image.
+body: |-
+  *The example*
+
+  Take the inclusion $\mathbb Z\hookrightarrow\mathbb Q$ and the whole ideal $I=\mathbb Z$. The target has multipliers that the source cannot supply. In particular, multiplying $1$ by a rational can produce any rational.
+
+  *The argument*
+
+  *Step 1.* The image contains $1$. The inclusion preserves addition, multiplication and the identity because rational arithmetic extends integer arithmetic. The whole source absorbs multiplication on either side, and its image consists of all integers inside $\mathbb Q$.
+
+  *Step 2.* This image fails the ideal test. The test permits the rational multiplier $1/2$, so it would require
+
+  $$\tfrac12\cdot 1=\tfrac12\in\mathbb Z.$$
+
+  But $0<1/2<1$ and no integer lies strictly between consecutive integers. Thus the image is not an ideal. $\blacksquare$
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Test absorption by a rational outside the image.
+- atom: ring.forced.map
+  capability: read
+  reason: Regard the integer inclusion as a unital map.
+source:
+  path: library/evidence/map-images.md
+  original: true
+references: []
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The image
+  output: The image contains $1$.
+- id: s2
+  title: Failure of absorption
+  output: This image fails the ideal test.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/MapImages.lean
+  declaration: Arche.MapImages.inclusion
+  scope: The image of the whole integer ideal contains the identity but excludes its product with a half.
+refutes: ring.maps.false-image

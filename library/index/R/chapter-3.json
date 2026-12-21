@@ -109,13 +109,16 @@
         73
       ],
       "about": "The image of a subring is a subring.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.homs.composite-of-homomorphisms"
+        "ring.maps.image-subring",
+        "ring.maps.image-subring.proof"
       ],
-      "gap": "Only facts on group homomorphisms are held.",
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.maps.image-subring.proof"
+        ]
       }
     },
     {
@@ -127,11 +130,18 @@
         73
       ],
       "about": "A surjective ring map sends ideals to ideals.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A surjective ring map sends ideals to ideals.",
+      "status": "exact",
+      "atoms": [
+        "ring.maps.image-ideal",
+        "ring.maps.image-ideal.proof",
+        "ring.maps.false-image",
+        "ring.maps.false-image.witness"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.maps.image-ideal.proof"
+        ]
       }
     },
     {
@@ -143,13 +153,24 @@
         73
       ],
       "about": "The preimage of a subring is a subring.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.homs.preimage-of-subgroup"
+        "ring.maps.preimage-subring",
+        "ring.maps.preimage-subring.proof"
       ],
-      "gap": "Held for subgroups.",
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.maps.preimage-subring.proof"
+        ]
+      },
+      "print": {
+        "fault": "misprint",
+        "where": "claim",
+        "note": "The inverse image is a subring of R, not S. The exercise repeats the target letter.",
+        "corrected": [
+          "ring.maps.preimage-subring"
+        ]
       }
     },
     {
@@ -161,13 +182,16 @@
         74
       ],
       "about": "The preimage of an ideal is an ideal.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.homs.preimage-of-subgroup"
+        "ring.maps.preimage-ideal",
+        "ring.maps.preimage-ideal.proof"
       ],
-      "gap": "Held for subgroups and normal subgroups.",
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.maps.preimage-ideal.proof"
+        ]
       }
     },
     {
@@ -179,9 +203,11 @@
         74
       ],
       "about": "Finitely many ring maps give one map between the direct products.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Finitely many ring maps give one map between the direct products."
+      "status": "exact",
+      "atoms": [
+        "ring.maps.product",
+        "x.ring.maps.product.solution"
+      ]
     },
     {
       "ticket": 427,
@@ -194,10 +220,10 @@
       "about": "The kernel of a ring map is an ideal, and every ideal is a kernel.",
       "status": "partial",
       "atoms": [
-        "ring.forced.kernel",
-        "ring.residues.quotient"
+        "ring.forced.classeslaw",
+        "ring.forced.kernel"
       ],
-      "gap": "The first half is quoted inside a definition. The second half is missing.",
+      "gap": "Awaiting integration of the quotient projection proof in #648 and the kernel ideal proof in #647.",
       "proof": {
         "compare": "not-held"
       }
@@ -213,10 +239,10 @@
       "about": "The projection onto a quotient ring is a surjective ring map with the ideal as kernel.",
       "status": "partial",
       "atoms": [
-        "ring.residues.quotient",
-        "ring.forced.descent"
+        "ring.forced.classeslaw",
+        "ring.forced.kernel"
       ],
-      "gap": "The projection is used, for commutative rings in one atom, but no statement gives it with surjectivity and kernel.",
+      "gap": "Awaiting integration of the quotient projection proof in #648.",
       "proof": {
         "compare": "not-held"
       }
@@ -738,18 +764,21 @@
         84
       ],
       "about": "The image of a subring is a subring.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.homs.composite-of-homomorphisms"
+        "x.ring.maps.image-subring",
+        "x.ring.maps.image-subring.solution"
       ],
-      "gap": "Only facts on group homomorphisms are held.",
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           83,
           84
         ],
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "x.ring.maps.image-subring.solution"
+        ]
       }
     },
     {
@@ -761,16 +790,21 @@
         84
       ],
       "about": "A surjective ring map sends ideals to ideals.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A surjective ring map sends ideals to ideals.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.maps.image-ideal",
+        "x.ring.maps.image-ideal.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           83,
           84
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.maps.image-ideal.solution"
+        ]
       }
     },
     {
@@ -782,22 +816,31 @@
         84
       ],
       "about": "Preimages of subrings and of ideals are subrings and ideals.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.homs.preimage-of-subgroup"
+        "x.ring.maps.preimages",
+        "x.ring.maps.preimages.solution"
       ],
-      "gap": "Held for subgroups.",
       "print": {
-        "fault": "reported",
-        "note": "The answer treats the inverse image as a map on elements, as if the homomorphism were bijective. Correct: if f(x) and f(y) lie in X, then f(xy)=f(x)f(y) lies in X; if f(x) lies in I and r is in R, then f(rx) and f(xr) lie in I."
+        "fault": "false",
+        "note": "The subring preimage lies in R, not S. The answer applies an inverse to individual values without bijectivity and writes a source multiplier as an inverse image. Test membership by applying the given map to source products.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.maps.preimages.solution",
+          "ring.maps.preimage-subring.proof",
+          "ring.maps.preimage-ideal.proof"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           83,
           84
         ],
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "x.ring.maps.preimages.solution"
+        ]
       }
     },
     {
@@ -834,16 +877,21 @@
         85
       ],
       "about": "The product of finitely many ring maps is a ring map.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The product of finitely many ring maps is a ring map.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.maps.product",
+        "x.ring.maps.product.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           84,
           85
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.maps.product.solution"
+        ]
       }
     },
     {
@@ -876,22 +924,29 @@
         85
       ],
       "about": "If the cosets of an additive subgroup multiply to a ring, the subgroup is an ideal.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.cosets.coset-multiplication-well-defined"
+        "x.ring.maps.coset-test",
+        "x.ring.maps.coset-test.solution"
       ],
-      "gap": "The analogue for groups is held.",
       "print": {
-        "fault": "reported",
-        "note": "The answer proves only that ai lies in I. For an ideal of a noncommutative ring ia must be shown to lie in I too, from the product in the other order."
+        "fault": "incomplete",
+        "note": "The answer proves only that ai lies in I. For an ideal of a noncommutative ring ia must be shown to lie in I too, from the product in the other order.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.maps.coset-test.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           85,
           85
         ],
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "x.ring.maps.coset-test.solution"
+        ]
       }
     },
     {

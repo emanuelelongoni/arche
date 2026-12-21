@@ -1,0 +1,46 @@
+id: x.ring.maps.image-ideal.solution
+kind: solution
+cluster: ring-maps
+status: draft
+title: Using the surjective ideal image theorem
+gist: A surjective ring map sends every two-sided ideal to a two-sided ideal.
+body: |-
+  *Answer*
+
+  If $f$ is onto and $I$ is a two-sided ideal of $R$, then $f(I)$ is a two-sided ideal of $S$. For example, to absorb $s\in S$ on the left we need a representative of $sf(x)$ for $x\in I$. Surjectivity supplies $r$ with $f(r)=s$, so $rx\in I$ is such a representative.
+
+  *The argument*
+
+  *Step 1.* The subset $f(I)$ is a two-sided ideal of $S$. The assumed surjection allows every ambient multiplier to be lifted, so [[ring.maps.image-ideal]] applies to $I$. $\blacksquare$
+requires:
+- atom: ring.maps.image-ideal
+  capability: apply
+  reason: Use the image theorem for the given $I$.
+source:
+  path: library/evidence/map-images.md
+  original: true
+references: []
+solves: x.ring.maps.image-ideal
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Apply the image theorem
+  output: The subset $f(I)$ is a two-sided ideal of $S$.
+hypotheses:
+- hypothesis: The map preserves the ring operations and identity.
+  used_in:
+  - s1
+- hypothesis: The source subset is a two-sided ideal.
+  used_in:
+  - s1
+- hypothesis: Every target multiplier has a lift.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/MapImages.lean
+  declaration: Arche.MapImages.idealImage
+  scope: The same theorem applied with the stated source subset.

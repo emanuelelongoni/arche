@@ -1,0 +1,64 @@
+id: ring.divisors.geometric-inverse.proof
+kind: proof
+cluster: zero-divisors
+status: draft
+title: Cancellation in the finite geometric sum
+gist: Only the two end terms survive multiplication on either side.
+body: |-
+  *The idea*
+
+  Multiplication by $a$ shifts each power forward once. Align the shifted sum with the original to see which terms survive.
+
+  *The argument*
+
+  *Step 1.* Both $aS$ and $Sa$ equal $\sum_{i=1}^{n}a^i$. For $S=\sum_{i=0}^{n-1}a^i$, distribute on each side and use $aa^i=a^{i+1}=a^ia$. Only powers of a single element are involved.
+
+  *Step 2.* The two products with $1-a$ equal $1-a^n$. Indeed $(1-a)S=S-aS$ and $S(1-a)=S-Sa$. Each difference cancels precisely the powers indexed from $1$ to $n-1$. For $n=1$ the overlap is empty.
+
+  *Step 3.* The sum is a two-sided inverse. Since $a^n=0$, both products equal $1$, which makes $1-a$ a unit. $\blacksquare$
+source:
+  path: library/evidence/ring-nilpotents.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Distribute over the two finite sums without interchanging arbitrary factors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: shift
+  title: Shift the sum
+  output: Both $aS$ and $Sa$ equal $§sum_{i=1}^{n}a^i$.
+- id: cancel
+  title: Cancel the overlap
+  output: The two products with $1-a$ equal $1-a^n$.
+  after:
+  - shift
+- id: unit
+  title: Use the cutoff
+  output: The sum is a two-sided inverse.
+  after:
+  - cancel
+hypotheses:
+- hypothesis: R is an associative ring with identity and a belongs to R.
+  used_in:
+  - shift
+  - cancel
+  - unit
+- hypothesis: The integer n is positive.
+  used_in:
+  - shift
+  - cancel
+- hypothesis: The nth power of a is zero.
+  used_in:
+  - unit
+lean:
+  path: lean/Arche/Lessons/Rings/Nilpotents.lean
+  declaration: Arche.Nilpotents.geometric
+  scope: Left and right geometric identities followed by substitution of the vanishing power and construction
+    of the unit.
+proves: ring.divisors.geometric-inverse

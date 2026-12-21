@@ -1130,11 +1130,12 @@
         24
       ],
       "about": "Nilpotent elements and the index of nilpotence.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.spec.nil"
-      ],
-      "gap": "The index of nilpotence is not defined."
+        "ring.spec.nil",
+        "ring.divisors.zero-index",
+        "ring.divisors.zero-index.proof"
+      ]
     },
     {
       "ticket": 416,
@@ -1159,9 +1160,10 @@
         24
       ],
       "about": "The idempotents modulo 6 are 0, 1, 3 and 4.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The idempotents modulo 6 are 0, 1, 3 and 4."
+      "status": "exact",
+      "atoms": [
+        "ring.divisors.idempotents-six"
+      ]
     },
     {
       "ticket": 416,
@@ -1172,11 +1174,11 @@
         24
       ],
       "about": "A real triangular matrix with zero diagonal is nilpotent.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.ring.divisors.triangular.solution",
         "grp.linear.superdiagonal-filtration"
-      ],
-      "gap": "Follows at once for upper triangular matrices over any field. Lower triangular matrices and the statement on nilpotency are not written."
+      ]
     },
     {
       "ticket": 416,
@@ -1187,11 +1189,17 @@
         24
       ],
       "about": "If a is nilpotent then 1-a is a unit, with a finite geometric sum as inverse.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "If a is nilpotent then 1-a is a unit, with a finite geometric sum as inverse.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisors.geometric-inverse",
+        "ring.divisors.geometric-inverse.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.divisors.geometric-inverse.proof"
+        ],
+        "note": "The calculation also checks the product in the reverse order."
       }
     },
     {
@@ -2811,16 +2819,20 @@
         41
       ],
       "about": "A real triangular matrix with zero diagonal is nilpotent.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.linear.superdiagonal-filtration"
+        "x.ring.divisors.triangular",
+        "x.ring.divisors.triangular.solution"
       ],
-      "gap": "Follows at once for upper triangular matrices. The lower case and the task are missing.",
       "print": {
-        "fault": "reported",
-        "note": "In the induction step the first sum must run to n, not m, and the second must stop at k=j-m, not j-m+1. With the printed bound the entries with j=i+m are not covered and the induction does not close."
+        "fault": "misprint",
+        "note": "In the induction step the first sum must run to n, not m, and the second must stop at k=j-m, not j-m+1. With the printed bound the entries with j=i+m are not covered and the induction does not close.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.divisors.triangular.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           41,
@@ -2828,8 +2840,9 @@
         ],
         "compare": "same",
         "atoms": [
-          "grp.linear.superdiagonal-filtration"
-        ]
+          "x.ring.divisors.triangular.solution"
+        ],
+        "note": "The entry induction is followed by transposition."
       }
     },
     {
@@ -2841,20 +2854,30 @@
         41
       ],
       "about": "All idempotents among the real 2 by 2 matrices.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "All idempotents among the real 2 by 2 matrices.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.divisors.idempotent-matrices",
+        "x.ring.divisors.idempotent-matrices.solution"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "For c=0 the answer lists only the identity. It misses the zero matrix, the matrices with rows (1,b),(0,0) and the matrices with rows (0,b),(0,1), for every real b. The case of nonzero c is right. In all, the idempotents are 0, the identity and the matrices of trace 1 and determinant 0."
+        "fault": "incomplete",
+        "note": "For c=0 the answer lists only the identity. It misses the zero matrix, the matrices with rows (1,b),(0,0) and the matrices with rows (0,b),(0,1), for every real b. The case of nonzero c is right. In all, the idempotents are 0, the identity and the matrices of trace 1 and determinant 0.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.divisors.idempotent-matrices.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           41,
           41
         ],
-        "compare": "pending"
+        "compare": "different",
+        "atoms": [
+          "x.ring.divisors.idempotent-matrices.solution"
+        ],
+        "note": "Separate the scalar cases by trace before solving for the lower-left entry cases."
       }
     },
     {

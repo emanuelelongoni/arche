@@ -1,0 +1,71 @@
+id: x.ring.divisors.idempotent-matrices.solution
+kind: solution
+cluster: zero-divisors
+status: draft
+title: Classifying idempotents by their entries
+gist: The off-diagonal equations determine when the diagonal entries must add to one.
+body: |-
+  *The answer*
+
+  The list consists of $0$, $I$ and all matrices $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ with trace $a+d=1$ and determinant $ad-bc=0$.
+
+  *The argument*
+
+  *Step 1.* Idempotence is equivalent to four scalar equations. Multiply the rows by the columns and move the off-diagonal entries to the left. The equations are $a^2+bc=a$, $b(a+d-1)=0$, $c(a+d-1)=0$ and $d^2+bc=d$.
+
+  *Step 2.* When $a+d\ne1$, the only possibilities are $0$ and $I$. Both off-diagonal entries must vanish. Now $a(a-1)=d(d-1)=0$, so each diagonal entry is zero or one. Mixed choices have sum one. Both remaining matrices square to themselves.
+
+  *Step 3.* For $a+d=1$ the sole remaining condition is $ad=bc$. Both off-diagonal equations hold automatically. Each diagonal equation reduces to this same equality since $a(1-a)=ad=d(1-d)$. Thus the determinant test works in both directions.
+
+  *Step 4.* The trace-one locus has one parametrisation for $c\ne0$ and two families for $c=0$. For $c\ne0$ take any real $d$, put $a=1-d$ and divide to obtain $b=d(1-d)/c$. For $c=0$, the equation $ad=0$ forces $(a,d)=(1,0)$ or $(0,1)$, leaving $b$ arbitrary. This gives $\begin{pmatrix}1&b\\0&0\end{pmatrix}$ and $\begin{pmatrix}0&b\\0&1\end{pmatrix}$ for every real $b$. $\blacksquare$
+source:
+  path: library/evidence/ring-nilpotents.md
+  original: true
+references: []
+requires:
+- atom: ring.split.notation
+  capability: apply
+  reason: Use the fixed-point equation for squaring as the classification test.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Compute the four entries of the square in the given coordinate order.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: square
+  title: Compare entries
+  output: Idempotence is equivalent to four scalar equations.
+- id: trace
+  title: Separate the scalar cases
+  output: When $a+d§ne1$, the only possibilities are $0$ and $I$.
+  after:
+  - square
+- id: det
+  title: Check necessity and sufficiency
+  output: For $a+d=1$ the sole remaining condition is $ad=bc$.
+  after:
+  - trace
+- id: families
+  title: Solve without losing a branch
+  output: The trace-one locus has one parametrisation for $c§ne0$ and two families for $c=0$.
+  after:
+  - det
+hypotheses:
+- hypothesis: The matrix has size two over the real field.
+  used_in:
+  - square
+  - trace
+  - det
+  - families
+- hypothesis: The equation to solve is idempotence.
+  used_in:
+  - square
+lean:
+  path: lean/Arche/Lessons/Rings/Nilpotents.lean
+  declaration: Arche.Nilpotents.two
+  scope: The matrix equivalence follows by entry comparison and a trace split. Arche.Nilpotents.parameters
+    gives both directions of the c split.
+solves: x.ring.divisors.idempotent-matrices

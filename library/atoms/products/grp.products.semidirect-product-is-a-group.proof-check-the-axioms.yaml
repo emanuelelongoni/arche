@@ -2,14 +2,20 @@ id: grp.products.semidirect-product-is-a-group.proof-check-the-axioms
 kind: proof
 cluster: products
 status: draft
+title: Checking the axioms
+gist: Associativity comes down to two properties of the twist, and the identity and the inverse are found one coordinate at a time.
 body: |-
-  **Proof A that $N \rtimes_\varphi H$ is a group: check the axioms.**
+  *The idea*
 
-  *Idea.* Associativity needs two facts: each $\varphi_h$ respects products in $N$, and $\varphi$ turns products in $H$ into composites. The identity and the inverse are found by solving equations coordinate by coordinate.
+  Associativity needs two facts: each $\varphi_h$ respects products in $N$, and $\varphi$ turns products in $H$ into composites. The identity and the inverse are found by solving equations coordinate by coordinate.
 
-  *Closure.* The product of two pairs is a pair $(n, h)$ with $n \in N$ and $h \in H$, since $\varphi_{h_1}(n_2) \in N$.
+  *The argument*
 
-  *Associativity.* Let $x = (n_1, h_1)$, $y = (n_2, h_2)$ and $z = (n_3, h_3)$. Applying the definition of the product twice,
+  Let $N$ and $H$ be groups, let $\varphi : H \to \operatorname{Aut}(N)$ be a homomorphism, and let $N \rtimes_\varphi H$ be the set $N \times H$ with the product $(n_1, h_1)(n_2, h_2) = \bigl(n_1\, \varphi_{h_1}(n_2),\ h_1 h_2\bigr)$ of [[grp.products.semidirect-product]].
+
+  *Step 1.* The product of two pairs is a pair. It is $(n, h)$ with $n \in N$ and $h \in H$, since $\varphi_{h_1}(n_2) \in N$.
+
+  *Step 2.* The product is associative. Let $x = (n_1, h_1)$, $y = (n_2, h_2)$ and $z = (n_3, h_3)$. Applying the definition of the product twice,
 
   $$(xy)z = \bigl(n_1 \varphi_{h_1}(n_2),\ h_1 h_2\bigr)(n_3, h_3) = \bigl(n_1\, \varphi_{h_1}(n_2)\, \varphi_{h_1 h_2}(n_3),\ (h_1 h_2) h_3\bigr) ,$$
 
@@ -17,15 +23,82 @@ body: |-
 
   Because $\varphi_{h_1}$ is a homomorphism of $N$, $\varphi_{h_1}(n_2 \varphi_{h_2}(n_3)) = \varphi_{h_1}(n_2)\, \varphi_{h_1}(\varphi_{h_2}(n_3))$. Because $\varphi$ is a homomorphism from $H$ to $\operatorname{Aut}(N)$, whose operation is composition, $\varphi_{h_1}(\varphi_{h_2}(n_3)) = \varphi_{h_1 h_2}(n_3)$. So the first coordinates of $(xy)z$ and $x(yz)$ are both $n_1\, \varphi_{h_1}(n_2)\, \varphi_{h_1 h_2}(n_3)$, a product of three elements of $N$, which does not depend on the bracketing because $N$ is associative. The second coordinates agree because $H$ is associative.
 
-  *Identity.* A homomorphism sends the identity to the identity, so $\varphi_e = \mathrm{id}_N$, the identity of $\operatorname{Aut}(N)$, and $\varphi_h(e) = e$ for every $h$, since $\varphi_h$ is a homomorphism of $N$. Hence $(e, e)(n, h) = (e\, \varphi_e(n),\ h) = (n, h)$ and $(n, h)(e, e) = (n\, \varphi_h(e),\ h) = (n, h)$.
+  *Step 3.* The pair $(e, e)$ is an identity. A homomorphism sends the identity to the identity, so $\varphi_e = \mathrm{id}_N$, the identity of $\operatorname{Aut}(N)$, and $\varphi_h(e) = e$ for every $h$, since $\varphi_h$ is a homomorphism of $N$. Hence $(e, e)(n, h) = (e\, \varphi_e(n),\ h) = (n, h)$ and $(n, h)(e, e) = (n\, \varphi_h(e),\ h) = (n, h)$.
 
-  *Inverses.* Look for $(m, k)$ with $(n, h)(m, k) = (e, e)$, that is, $n\, \varphi_h(m) = e$ and $hk = e$. The second forces $k = h^{-1}$. The first says $\varphi_h(m) = n^{-1}$; the automorphism $\varphi_h$ has inverse $\varphi_{h^{-1}}$, because $\varphi_h \circ \varphi_{h^{-1}} = \varphi_e = \mathrm{id}_N$ and likewise in the other order, so $m = \varphi_{h^{-1}}(n^{-1})$. This pair is also a left inverse:
+  *Step 4.* The pair $\bigl(\varphi_{h^{-1}}(n^{-1}),\ h^{-1}\bigr)$ is an inverse of $(n, h)$. Look for $(m, k)$ with $(n, h)(m, k) = (e, e)$, that is, $n\, \varphi_h(m) = e$ and $hk = e$. The second forces $k = h^{-1}$. The first says $\varphi_h(m) = n^{-1}$; the automorphism $\varphi_h$ has inverse $\varphi_{h^{-1}}$, because $\varphi_h \circ \varphi_{h^{-1}} = \varphi_e = \mathrm{id}_N$ and likewise in the other order, so $m = \varphi_{h^{-1}}(n^{-1})$. This pair is also a left inverse:
 
   $$\bigl(\varphi_{h^{-1}}(n^{-1}),\ h^{-1}\bigr)(n, h) = \bigl(\varphi_{h^{-1}}(n^{-1})\, \varphi_{h^{-1}}(n),\ h^{-1} h\bigr) = \bigl(\varphi_{h^{-1}}(n^{-1} n),\ e\bigr) = (e, e) ,$$
 
   using once more that $\varphi_{h^{-1}}$ is a homomorphism.
 
-  *Order.* The underlying set is $N \times H$, which has $|N|\,|H|$ elements when both are finite. $\blacksquare$
+  *Step 5.* If $N$ and $H$ are finite, the group has $|N|\,|H|$ elements. The underlying set is $N \times H$, which has $|N|\,|H|$ elements when both are finite. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Each axiom is traced to the property of $\varphi$ or of the two groups that gives it.
+steps:
+- id: s1
+  title: Closure
+  output: The product of two pairs of $N \times H$ is a pair of $N \times H$.
+- id: s2
+  title: Associativity
+  output: $(xy)z = x(yz)$ for all pairs $x, y, z$.
+  after:
+  - s1
+- id: s3
+  title: Identity
+  output: $\varphi_e = \mathrm{id}_N$, $\varphi_h(e) = e$ for every $h$, and $(e, e)$ is a two-sided identity.
+- id: s4
+  title: Inverses
+  output: The pair $\bigl(\varphi_{h^{-1}}(n^{-1}),\ h^{-1}\bigr)$ is a two-sided inverse of $(n, h)$.
+  after:
+  - s3
+- id: s5
+  title: Order
+  output: If $N$ and $H$ are finite, $N \rtimes_\varphi H$ has $|N|\,|H|$ elements.
+hypotheses:
+- hypothesis: $N$ is a group
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  note: s1 multiplies in $N$; s2 uses that $N$ is associative; s3 uses its identity; s4 uses $n^{-1}$.
+- hypothesis: $H$ is a group
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  note: The second coordinate is multiplied in $H$, so each axiom for pairs uses the same axiom for $H$.
+- hypothesis: Each $\varphi_h$ respects products in $N$
+  used_in:
+  - s2
+  - s3
+  - s4
+  note: s2 splits $\varphi_{h_1}(n_2\, \varphi_{h_2}(n_3))$; s3 uses $\varphi_h(e) = e$; s4 combines $\varphi_{h^{-1}}(n^{-1})\, \varphi_{h^{-1}}(n)$.
+- hypothesis: Each $\varphi_h$ is a bijection of $N$
+  used_in:
+  - s3
+  note: It makes $\operatorname{Aut}(N)$ a group, and s3 uses that a homomorphism into a group sends $e$ to its identity, which gives $\varphi_e = \mathrm{id}_N$. The step s4 then gets the inverse of $\varphi_h$ from $\varphi_e = \mathrm{id}_N$ and does not use bijectivity again.
+- hypothesis: $\varphi_{hk} = \varphi_h \circ \varphi_k$ for all $h, k \in H$
+  used_in:
+  - s2
+  - s3
+  - s4
+  note: s2 replaces $\varphi_{h_1}(\varphi_{h_2}(n_3))$ by $\varphi_{h_1 h_2}(n_3)$; s3 uses it for $\varphi_e = \mathrm{id}_N$; s4 for $\varphi_h \circ \varphi_{h^{-1}} = \varphi_e$.
+- hypothesis: $N$ and $H$ are finite
+  used_in:
+  - s5
+  note: Only the count uses it. The steps s1 to s4 hold for groups of any size.
+techniques:
+- atom: tech.work-coordinatewise
+  citation: Each axiom is an equation between pairs, checked in the first coordinate and in the second.
+  span:
+  - s2
+  - s4
 source:
   path: lessons/groups/products/07-semidirect-product.md
   first: 256

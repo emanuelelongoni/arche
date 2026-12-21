@@ -2,14 +2,19 @@
 import argparse
 import hashlib
 import json
+import os
 import re
+import tempfile
+from importlib.metadata import version
 from pathlib import Path
 
 import yaml
-from jsonschema import Draft202012Validator
 
 
 LIB = Path(__file__).resolve().parents[1] / "library"
+# Digests of source maps that have passed the schema. A lookup starts a new process
+# and would otherwise validate every map again, which was most of its running time.
+CACHE = LIB.parent / ".cache/valid-sources.json"
 
 
 def unique(items):
@@ -19,15 +24,50 @@ def unique(items):
     return result
 
 
-def sources(library):
-    schema = LIB.parent / "schema/source.schema.json"
-    validator = Draft202012Validator(json.loads(schema.read_text(encoding="utf-8")))
+def remembered():
+    try:
+        return set(json.loads(CACHE.read_text(encoding="utf-8")))
+    except (OSError, ValueError, TypeError):
+        return set()  # No cache, or an unreadable one: validate everything.
+
+
+def remember(digests):
+    try:
+        CACHE.parent.mkdir(exist_ok=True)
+        with tempfile.NamedTemporaryFile(mode="w", dir=CACHE.parent, delete=False) as out:
+            # Another process may have written since this one read. Start again from
+            # this run alone once the file is mostly maps that have since changed.
+            merged = digests | remembered()
+            json.dump(sorted(merged if len(merged) < 5000 else digests), out)
+        os.replace(out.name, CACHE)
+    except OSError:
+        pass  # A read-only checkout still works, without the saving.
+
+
+def sources(library, cache=True):
+    """Every public source map, checked. With cache=False the schema is applied to each map again.
+
+    Only the schema check is remembered, by a digest of the schema, the jsonschema
+    version and the exact bytes of the map. Every other check below runs each time.
+    """
+    schema = (LIB.parent / "schema/source.schema.json").read_bytes()
+    seal = hashlib.sha256(schema + version("jsonschema").encode()).digest()
+    known = remembered() if cache else set()
+    seen = set()
+    validator = None
     records = {}
     for path in sorted((library / "sources").glob("*.json")):
-        record = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
-        error = next(validator.iter_errors(record), None)
-        if error:
-            raise ValueError(f"{path.stem}: invalid public source at {error.json_path}")
+        text = path.read_bytes()
+        record = json.loads(text.decode("utf-8"), object_pairs_hook=unique)
+        digest = hashlib.sha256(seal + text).hexdigest()
+        if digest not in known:
+            if validator is None:
+                from jsonschema import Draft202012Validator
+                validator = Draft202012Validator(json.loads(schema))
+            error = next(validator.iter_errors(record), None)
+            if error:
+                raise ValueError(f"{path.stem}: invalid public source at {error.json_path}")
+        seen.add(digest)
         rows = record["occurrences"]
         heading = rows.get(path.stem, {}).get("role")
         if path.stem != record["unit"] or heading not in {"prompt", "passage"}:
@@ -55,6 +95,8 @@ def sources(library):
         if missing:
             raise ValueError(f"{path.stem}: no local occurrence for {sorted(missing)}")
         records[path.stem] = (path, record)
+    if cache and not seen <= known:
+        remember(seen)
     for path, record in records.values():
         for part, unit in record.get("reuses", {}).items():
             owner = records.get(unit)

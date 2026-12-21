@@ -2,21 +2,57 @@ id: grp.products.semidirect-universal-property.proof-define-on-the-two-factors
 kind: proof
 cluster: products
 status: draft
+title: Define the map on the two factors
+gist: A homomorphism out of the semidirect product is fixed by its values on the two standard factors, and the conjugation identity between the factors is the only condition those values must meet.
 body: |-
-  **Proof of the universal property.**
+  *The idea*
 
-  *Idea.* Every element is $(n, e)(e, h)$, so a homomorphism is fixed by what it does on the two factors; and the only relation between the factors is that conjugation by $(e, h)$ acts on $\widehat{N}$ as $\varphi_h$, which is condition $(\ast)$.
+  Every element is $(n, e)(e, h)$, so a homomorphism is fixed by what it does on the two factors; and the only relation between the factors is that conjugation by $(e, h)$ acts on $\widehat{N}$ as $\varphi_h$, which is condition $(\ast)$.
 
-  *A homomorphism gives a pair satisfying $(\ast)$, and is fixed by it.* Let $\theta : N \rtimes_\varphi H \to K$ be a homomorphism and put $\alpha = \theta \circ \iota_N$, $\beta = \theta \circ \iota_H$, homomorphisms as composites of homomorphisms. Applying $\theta$ to the identity $(e, h)(n, e)(e, h)^{-1} = (\varphi_h(n), e)$ of part 5 of [[grp.products.semidirect-structure]] gives $\beta(h)\, \alpha(n)\, \beta(h)^{-1} = \alpha(\varphi_h(n))$, which is $(\ast)$. And $\theta(n, h) = \theta\bigl((n, e)(e, h)\bigr) = \alpha(n)\, \beta(h)$, so $\theta$ is determined by $\alpha$ and $\beta$.
+  *The argument*
 
-  *A pair satisfying $(\ast)$ gives a homomorphism.* Given $\alpha$ and $\beta$ with $(\ast)$, define $\theta(n, h) = \alpha(n)\, \beta(h)$. Then
+  The notation is that of [[grp.products.semidirect-universal-property]]: $K$ is a group, and $(\ast)$ is the condition $\alpha(\varphi_h(n)) = \beta(h)\, \alpha(n)\, \beta(h)^{-1}$ for all $n \in N$ and $h \in H$.
+
+  *Step 1.* A homomorphism gives a pair satisfying $(\ast)$, and is fixed by it. Let $\theta : N \rtimes_\varphi H \to K$ be a homomorphism and put $\alpha = \theta \circ \iota_N$, $\beta = \theta \circ \iota_H$, homomorphisms as composites of homomorphisms. Applying $\theta$ to the identity $(e, h)(n, e)(e, h)^{-1} = (\varphi_h(n), e)$, the fifth conclusion of [[grp.products.semidirect-structure]], gives $\beta(h)\, \alpha(n)\, \beta(h)^{-1} = \alpha(\varphi_h(n))$, which is $(\ast)$. And $\theta(n, h) = \theta\bigl((n, e)(e, h)\bigr) = \alpha(n)\, \beta(h)$, so $\theta$ is determined by $\alpha$ and $\beta$.
+
+  *Step 2.* A pair satisfying $(\ast)$ gives a homomorphism, and only one. Given $\alpha$ and $\beta$ with $(\ast)$, define $\theta(n, h) = \alpha(n)\, \beta(h)$. Then
 
   $$\begin{aligned}
   \theta\bigl((n_1, h_1)(n_2, h_2)\bigr) &= \theta\bigl(n_1 \varphi_{h_1}(n_2),\ h_1 h_2\bigr) = \alpha(n_1)\, \alpha\bigl(\varphi_{h_1}(n_2)\bigr)\, \beta(h_1)\, \beta(h_2) \\
   &= \alpha(n_1)\, \beta(h_1)\, \alpha(n_2)\, \beta(h_1)^{-1}\, \beta(h_1)\, \beta(h_2) = \bigl(\alpha(n_1)\beta(h_1)\bigr)\bigl(\alpha(n_2)\beta(h_2)\bigr) ,
   \end{aligned}$$
 
-  using that $\alpha$ and $\beta$ are homomorphisms in the first line and $(\ast)$ in the second. So $\theta$ is a homomorphism, with $\theta(n, e) = \alpha(n)\beta(e) = \alpha(n)$ and $\theta(e, h) = \alpha(e)\beta(h) = \beta(h)$. It is the only one, by the first paragraph. $\blacksquare$
+  using that $\alpha$ and $\beta$ are homomorphisms in the first line and $(\ast)$ in the second. So $\theta$ is a homomorphism, with $\theta(n, e) = \alpha(n)\beta(e) = \alpha(n)$ and $\theta(e, h) = \alpha(e)\beta(h) = \beta(h)$. It is the only one, by Step 1. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Uniqueness is proved first, because it produces the formula that existence then has to check.
+steps:
+- id: s1
+  title: From a homomorphism to a pair
+  output: For a homomorphism $\theta$, the restrictions $\alpha = \theta \circ \iota_N$ and $\beta = \theta \circ \iota_H$ satisfy $(\ast)$, and $\theta(n, h) = \alpha(n)\, \beta(h)$.
+- id: s2
+  title: From a pair to a homomorphism
+  output: For $\alpha$ and $\beta$ with $(\ast)$, the map $\theta(n, h) = \alpha(n)\, \beta(h)$ is a homomorphism restricting to $\alpha$ and $\beta$, and it is the only such homomorphism.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $N \rtimes_\varphi H$ is a semidirect product
+  used_in:
+  - s1
+  - s2
+  note: s1 uses the factorisation $(n, h) = (n, e)(e, h)$ and the conjugation identity of [[grp.products.semidirect-structure]]; s2 uses the product rule of the definition.
+- hypothesis: $K$ is a group
+  used_in:
+  - s1
+  - s2
+  note: s1 takes $\beta(h)^{-1}$ in $K$; s2 cancels $\beta(h_1)^{-1} \beta(h_1)$.
+- hypothesis: $\alpha$ and $\beta$ are homomorphisms satisfying $(\ast)$
+  used_in:
+  - s2
+  note: In s1 the pair is produced from $\theta$, and these properties are proved, not assumed.
 source:
   path: lessons/groups/products/07-semidirect-product.md
   first: 464
@@ -31,6 +67,7 @@ scope_review: reconciled
 references:
 - grp.homs.homomorphism
 - grp.products.semidirect-structure
+- grp.products.semidirect-universal-property
 annotations:
   uses_note:
   - '[[grp.products.semidirect-structure]], [[grp.homs.homomorphism]].'

@@ -2,16 +2,68 @@ id: grp.products.internal-semidirect-product.proof-by-universal-property
 kind: proof
 cluster: products
 status: draft
+title: The two inclusions induce the multiplication map
+gist: The inclusions of $N$ and $H$ in $G$ satisfy the compatibility condition for maps out of a semidirect product, and the homomorphism they induce is multiplication.
 body: |-
-  **Proof of [[grp.products.internal-semidirect-multiplication-isomorphism]]: the two inclusions induce $\mu$.**
+  *The idea*
 
-  *Idea.* A homomorphism out of $N \rtimes_\varphi H$ is the same as a pair of homomorphisms out of $N$ and out of $H$ that satisfy one compatibility condition. The inclusions of $N$ and $H$ in $G$ satisfy it because $\varphi$ is conjugation in $G$.
+  A homomorphism out of $N \rtimes_\varphi H$ is the same as a pair of homomorphisms out of $N$ and out of $H$ that satisfy one compatibility condition. The inclusions of $N$ and $H$ in $G$ satisfy it because $\varphi$ is conjugation in $G$.
 
-  Part 1 of [[grp.products.internal-semidirect-product]], that the conjugation action is defined, is proved as in [[grp.products.internal-semidirect-product.proof-move-h-past-n]]. Let $\alpha : N \to G$ and $\beta : H \to G$ be the inclusions. The condition of [[grp.products.semidirect-universal-property]] is
+  *The argument*
+
+  Let $N \trianglelefteq G$ and $H \le G$ with $NH = G$ and $N \cap H = \lbrace e \rbrace$, and let $\varphi_h(n) = h n h^{-1}$, as in [[grp.products.internal-semidirect-multiplication-isomorphism]].
+
+  *Step 1.* The conjugation action is defined. That each $\varphi_h$ is an automorphism of $N$ and that $\varphi$ is a homomorphism, which is the first conclusion of [[grp.products.internal-semidirect-product]], is proved as in the first step of [[grp.products.internal-semidirect-product.proof-move-h-past-n]].
+
+  *Step 2.* The inclusions induce a homomorphism, and it is $\mu$. Let $\alpha : N \to G$ and $\beta : H \to G$ be the inclusions. The condition of [[grp.products.semidirect-universal-property]] is
 
   $$\alpha\bigl(\varphi_h(n)\bigr) = \beta(h)\, \alpha(n)\, \beta(h)^{-1} \qquad (n \in N,\ h \in H),$$
 
-  and both sides equal $h n h^{-1}$, by the definition of $\varphi$. So there is exactly one homomorphism $\theta : N \rtimes_\varphi H \to G$ with $\theta(n, e) = n$ and $\theta(e, h) = h$, namely $\theta(n, h) = \alpha(n) \beta(h) = nh$; that is, $\theta = \mu$. Its image is $NH = G$. Its kernel consists of the pairs $(n, h)$ with $nh = e$, so $n = h^{-1} \in N \cap H = \lbrace e \rbrace$, and the kernel is trivial. So $\mu$ is an isomorphism. $\blacksquare$
+  and both sides equal $h n h^{-1}$, by the definition of $\varphi$. So there is exactly one homomorphism $\theta : N \rtimes_\varphi H \to G$ with $\theta(n, e) = n$ and $\theta(e, h) = h$, namely $\theta(n, h) = \alpha(n) \beta(h) = nh$; that is, $\theta = \mu$.
+
+  *Step 3.* $\mu$ is surjective. Its image is $NH = G$.
+
+  *Step 4.* $\mu$ is injective, hence an isomorphism. Its kernel consists of the pairs $(n, h)$ with $nh = e$, so $n = h^{-1} \in N \cap H = \lbrace e \rbrace$, and the kernel is trivial. So $\mu$ is an isomorphism. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Nothing is computed with pairs; the homomorphism property of $\mu$ is taken from the universal property.
+steps:
+- id: s1
+  title: The action
+  output: '$\varphi : H \to \operatorname{Aut}(N)$, $\varphi_h(n) = h n h^{-1}$, is a homomorphism, so $N \rtimes_\varphi H$ is defined.'
+- id: s2
+  title: The induced map
+  output: The homomorphism induced by the two inclusions is $\mu(n, h) = nh$, with $\mu(n, e) = n$ and $\mu(e, h) = h$.
+  after:
+  - s1
+- id: s3
+  title: Onto
+  output: The image of $\mu$ is $NH = G$.
+- id: s4
+  title: One to one
+  output: The kernel of $\mu$ is trivial, so $\mu$ is an isomorphism.
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $N$ is normal in $G$
+  used_in:
+  - s1
+  note: Only to make $\varphi_h$ a map from $N$ to itself.
+- hypothesis: $H$ is a subgroup of $G$
+  used_in:
+  - s1
+  - s2
+  note: s1 needs it for $\varphi$ to be a homomorphism on $H$; s2 uses that the inclusion of a subgroup is a homomorphism.
+- hypothesis: $NH = G$
+  used_in:
+  - s3
+- hypothesis: $N \cap H = \lbrace e \rbrace$
+  used_in:
+  - s4
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 283

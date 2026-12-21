@@ -2,7 +2,7 @@ id: grp.homs.diamond-index-equality.proof-match-cosets
 kind: proof
 cluster: homomorphisms
 status: draft
-title: Which cosets occur in the product?
+title: Every coset in the product meets the first subgroup
 gist: Writing a representative as a product shows that its coset meets the first factor.
 requires:
 - atom: grp.homs.diamond-index-equality
@@ -22,7 +22,8 @@ steps:
 - id: image
   output: The cosets of $H\cap K$ in $H$ correspond bijectively to the left $K$-cosets meeting $H$.
 - id: product
-  output: These are precisely the left $K$-cosets in $P$.
+  output: Taking the identity in either factor shows $H,K\le P$. The cosets meeting $H$ are precisely the left
+    $K$-cosets in $P$.
   after:
   - image
 - id: index
@@ -39,9 +40,9 @@ hypotheses:
 - hypothesis: $P=HK$
   used_in:
   - product
-  - index
 - hypothesis: $P$ is a subgroup
   used_in:
+  - product
   - index
 techniques:
 - atom: tech.turn-coset-equality-into-membership
@@ -51,22 +52,23 @@ techniques:
 parts:
 - id: idea
   title: The idea
-  reason: The main observation explains the choice of argument.
+  reason: The known injection reduces the index question to identifying which cosets occur.
 - id: argument
   title: The argument
-  reason: The details establish the claim under its stated hypotheses.
+  reason: Describing the image first by intersection with $H$ and then by containment in $P$ gives the bijection
+    before any counting.
 body: |-
   *The idea*
 
-  Use the same representative to compare the two coset spaces. The only possible obstruction is that some coset in $P$ might miss $H$.
+  Let $H,K\le G$ and suppose $P=HK$ is a subgroup. The injection $h(H\cap K)\mapsto hK$ already accounts for the cosets meeting $H$. To compare the indices it remains to see why every coset of $K$ in $P$ meets $H$.
 
   *The argument*
 
-  *Step 1.* The cosets of $H\cap K$ in $H$ correspond bijectively to the left $K$-cosets meeting $H$. Indeed [[grp.cosets.index-of-intersection]] sends $h(H\cap K)$ to $hK$. Each such coset contains $h$, and any coset containing $h$ equals $hK$.
+  *Step 1.* The cosets of $H\cap K$ in $H$ correspond bijectively to the left $K$-cosets meeting $H$. By [[grp.cosets.index-of-intersection]] the assignment $h(H\cap K)\mapsto hK$ is well defined and injective. Its value meets $H$ at $h$. Conversely, if $xK$ meets $H$ at $h$, then $xK=hK$ by [[grp.cosets.coset-equality]], so this coset occurs as a value.
 
-  *Step 2.* These are precisely the left $K$-cosets in $P$. For $h\in H$ we have $hK\subseteq HK$. Conversely take $x\in P$. Write $x=hk$ with $h\in H$ and $k\in K$. Since $h^{-1}x=k$, [[grp.cosets.coset-equality]] gives $xK=hK$.
+  *Step 2.* Taking the identity in either factor shows $H,K\le P$. The cosets meeting $H$ are precisely the left $K$-cosets in $P$. For $h\in H$ we have $hK\subseteq HK$. Conversely take $x\in P$. Write $x=hk$ with $h\in H$ and $k\in K$. Since $h^{-1}x=k$, [[grp.cosets.coset-equality]] gives $xK=hK$.
 
-  *Step 3.* The indices satisfy $[P:K]=[H:H\cap K]$. Both $H$ and $K$ lie in $P$ by using the identity in the other factor. Since $P$ is a subgroup, the size of its set of left $K$-cosets is the index $[P:K]$. Take cardinalities in the bijection. $\blacksquare$
+  *Step 3.* The indices satisfy $[P:K]=[H:H\cap K]$. Since $P$ is a subgroup, the size of its set of left $K$-cosets is the index $[P:K]$. Take cardinalities in the bijection. $\blacksquare$
 lean:
   path: lean/Arche/Lessons/Homomorphisms/SecondIsomorphism.lean
   declaration: Arche.Lessons.Homomorphisms.SecondIsomorphism.diamondCosetBijectionIfSubgroup

@@ -3,10 +3,17 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
+  *The setting*
+
   True or false? Give a proof or a witness for each.
 
-  (a) If $G = HK$ for subgroups $H$ and $K$, then $H$ and $K$ permute.
-  (b) If $G = HKL$ for subgroups $H$, $K$ and $L$, then each two of $H$, $K$, $L$ permute.
+  *(a)*
+
+  If $G = HK$ for subgroups $H$ and $K$, then $H$ and $K$ permute.
+
+  *(b)*
+
+  If $G = HKL$ for subgroups $H$, $K$ and $L$, then each two of $H$, $K$, $L$ permute.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 537
@@ -16,3 +23,28 @@ task:
   marking: rule
   form: true-false
 references: []
+title: Reversing two and three factors
+gist: Determine what a factorisation implies about permuting the factors.
+cue: unnamed
+difficulty:
+- idea
+- coordination
+exercises:
+- atom: grp.cosets.factorisation-reverses
+  capability: recognise
+- atom: grp.cosets.product-is-subgroup
+  capability: recognise
+parts:
+- id: setting
+  title: The setting
+  reason: The number of factors is the variable being tested.
+- id: task-a
+  title: (a)
+  reason: First reverse two factors.
+- id: task-b
+  title: (b)
+  reason: Then test a rearrangement with a third factor.
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The product denotes the set of all pairwise products.

@@ -1,0 +1,53 @@
+id: grp.actions.fixing-pairs-over-an-orbit
+kind: statement
+cluster: actions
+status: draft
+title: Fixing pairs over a single orbit
+gist: Transporters from a chosen point identify the fixing pairs over its orbit with the acting group.
+requires:
+- atom: grp.actions.orbit-map
+  capability: read
+  reason: The base point and each group element determine the second coordinate.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: A fixing pair consists of a point and a member of its stabiliser.
+relations:
+- relation: specialises
+  target: grp.order.uniform-fibres
+  reason: The orbit label has the group as common fibre model once transporters are chosen.
+- relation: illuminates
+  target: grp.actions.sum-of-stabilisers-on-an-orbit
+  reason: The bijection counts the same pairs as the stabiliser sum.
+- relation: illuminates
+  target: grp.actions.orbit-counting
+  reason: Counting the pairs by group element gives the numerator of the orbit average.
+- relation: illuminates
+  target: grp.actions.fixing-pairs-over-an-orbit.choices
+  reason: Different bijections can induce different regular actions on the same fibre.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: projection
+  title: The orbit label
+  reason: The projection determines which pairs are to be compared.
+- id: bijection
+  title: Coordinates on the fibre
+  reason: A transporter turns the fixing condition into a way to recover the point from one group element.
+body: |-
+  *The orbit label*
+
+  Let $G$ act on $X$ on the left. Put $F=\{(g,y)\in G\times X:g\cdot y=y\}$ and send $(g,y)$ to the orbit $G\cdot y$ in $X/G$. Write $F_O$ for the fibre over an orbit $O$.
+
+  *Coordinates on the fibre*
+
+  Fix $x\in O$ and specify $t_y\in G$ with $t_y\cdot x=y$ for each $y\in O$. Such an element exists because $O=G\cdot x$. For each $y$ the possible transporters form the left coset $t_yG_x$ by [[grp.actions.transporter-is-coset]]. Choosing one simultaneously for every $y$ can require choice for an infinite orbit. With the family supplied, no choice is needed. There is a bijection
+  $$F_O\longrightarrow G,\qquad (g,y)\longmapsto gt_y,$$
+  with inverse $a\mapsto(at_{a\cdot x}^{-1},a\cdot x)$. No finiteness is needed. If $G$ and $X$ are finite, then $|F|=|G||X/G|$.
+
+  For finite $G$, counting by the point of a single orbit gives $|F_O|=\sum_{y\in O}|G_y|=|G|$, as in [[grp.actions.sum-of-stabilisers-on-an-orbit]]. When $X$ is finite too, counting instead by group element gives $|F|=\sum_g|\mathrm{Fix}(g)|$. Equating the counts yields [[grp.actions.orbit-counting]]. For the role of the choices, see [[grp.actions.fixing-pairs-over-an-orbit.choices]].
+references:
+- grp.actions.fixing-pairs-over-an-orbit.choices
+- grp.actions.orbit-counting
+- grp.actions.sum-of-stabilisers-on-an-orbit
+- grp.actions.transporter-is-coset

@@ -2,7 +2,16 @@ id: tech.sum-over-orbits
 kind: technique
 cluster: techniques
 status: draft
-body: Split a sum over the set acted on into its orbits and evaluate each orbit's share by orbit-stabiliser.
+body: |-
+  *Splitting the sum*
+
+  Let a group act on a finite set $X$, and let $f$ be a real-valued function on $X$. Since the orbits partition $X$, the sum of $f$ on $X$ is the sum of its totals on the individual orbits. If $f$ is constant on an orbit $O$, its contribution is $|O|f(x)$ for any $x\in O$. The empty set contributes zero.
+
+  *An orbit contribution*
+
+  For a finite group take $f(x)=|G_x|$. The stabilisers on one orbit are conjugate, so its contribution is $|O||G_x|=|G|$ by [[grp.actions.orbit-stabiliser-finite-count]]. The same calculation works in an infinite set if we sum only over a single orbit, as in [[grp.actions.sum-of-stabilisers-on-an-orbit]].
+
+  For an identity between two quantities one must check additivity on both sides before using [[tech.reduce-an-additive-identity-to-one-orbit]].
 source:
   path: lessons/groups/actions/proposals.yaml
 details:
@@ -14,14 +23,20 @@ details:
   - grp.actions.weighted-orbit-counting.proof-count-pairs-with-weights
   - grp.actions.commuting-pairs.proof-add-centraliser-orders-class-by-class
   - grp.actions.orbit-equation.proof-sum-over-orbits
+  - grp.actions.sum-of-stabilisers-on-an-orbit.proof-equal-stabiliser-orders
   near:
   - tech.count-two-ways
   - tech.orbit-sizes-divide-the-order
+  - tech.reduce-an-additive-identity-to-one-orbit
+  cue: The terms are indexed by points, but the terms on one orbit have equal values or an equal total.
 requires:
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: read
   reason: Provides the orbit sizes used to turn the sum into contributions of orbit representatives.
-references: []
+references:
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.sum-of-stabilisers-on-an-orbit
+- tech.reduce-an-additive-identity-to-one-orbit
 relations:
 - relation: catalogue-instance
   target: grp.actions.commuting-pairs.proof-add-centraliser-orders-class-by-class
@@ -41,3 +56,20 @@ relations:
 - relation: confusable-with
   target: tech.orbit-sizes-divide-the-order
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: catalogue-instance
+  target: grp.actions.sum-of-stabilisers-on-an-orbit.proof-equal-stabiliser-orders
+  reason: The stabiliser sum on one orbit is its size times the common stabiliser order.
+- relation: confusable-with
+  target: tech.reduce-an-additive-identity-to-one-orbit
+  reason: Summing one function by orbit is a component of the larger argument, which must establish additivity
+    for both sides of an identity.
+grain: tactic
+title: Summing one orbit at a time
+gist: Group the terms by orbit and calculate what one orbit contributes.
+parts:
+- id: split
+  title: Splitting the sum
+  reason: A partition accounts for each term exactly once.
+- id: use
+  title: An orbit contribution
+  reason: The stabiliser order offsets the orbit size.

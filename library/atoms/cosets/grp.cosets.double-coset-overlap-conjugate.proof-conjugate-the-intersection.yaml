@@ -1,0 +1,89 @@
+id: grp.cosets.double-coset-overlap-conjugate.proof-conjugate-the-intersection
+kind: proof
+cluster: cosets
+status: draft
+title: Conjugating the overlap inside the first subgroup
+gist: The right multiplier preserves the second subgroup and the left multiplier conjugates the intersection.
+requires:
+- atom: grp.cosets.double-coset-overlap-conjugate
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: All representatives have the prescribed form.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The overlap is a subgroup of the first factor.
+- atom: grp.cosets.conjugation-respects-meets-and-joins
+  capability: apply
+  reason: Conjugate the two subgroups forming the intersection.
+- atom: grp.actions.orbits-on-cosets-are-double-cosets
+  capability: read
+  reason: The orbit interpretation identifies the overlap as a point stabiliser.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: The action interpretation uses the change of stabiliser along an orbit.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.cosets.double-coset-overlap-conjugate
+steps:
+- id: right
+  output: We have $I_{agb}=H\cap a(gKg^{-1})a^{-1}$.
+- id: left
+  output: The new overlap is $aI_ga^{-1}$.
+  after:
+  - right
+- id: invariants
+  output: The $H$-conjugacy class, cardinality and index are unchanged.
+  after:
+  - left
+hypotheses:
+- hypothesis: $H,K\le G$ and $g\in G$.
+  used_in:
+  - right
+  - left
+  - invariants
+- hypothesis: $b\in K$.
+  used_in:
+  - right
+- hypothesis: $a\in H$.
+  used_in:
+  - left
+  - invariants
+parts:
+- id: idea
+  title: The idea
+  reason: The inner conjugation disappears without changing the first subgroup.
+- id: argument
+  title: The argument
+  reason: The resulting conjugation in the first subgroup acts on both elements and cosets.
+- id: remarks
+  title: Reading the formula as a stabiliser
+  reason: The direct computation identifies the conjugating element, which also moves one point of the orbit
+    to the other.
+body: |-
+  *The idea*
+
+  Let $H,K\le G$, $g\in G$, $a\in H$ and $b\in K$. Write $I_g=H\cap gKg^{-1}$. In the expression for $I_{agb}$ the multiplier $b$ acts directly on its own subgroup. Remove that conjugation first.
+
+  *The argument*
+
+  *Step 1.* We have $I_{agb}=H\cap a(gKg^{-1})a^{-1}$. Conjugation by $b$ permutes $K$ because both $b$ and $b^{-1}$ belong to $K$. Thus $bKb^{-1}=K$ in the expanded conjugate.
+
+  *Step 2.* The new overlap is $aI_ga^{-1}$. Since $aHa^{-1}=H$, both sides of the intersection are conjugates by $a$. Apply [[grp.cosets.conjugation-respects-meets-and-joins]] to take the conjugation outside.
+
+  *Step 3.* The $H$-conjugacy class, cardinality and index are unchanged. Conjugation by $a$ is a bijection of $H$ and carries $I_g$ onto $I_{agb}$. It carries each coset $xI_g$ onto $(axa^{-1})I_{agb}$. Conjugating back by $a^{-1}$ inverts the resulting map of coset spaces, proving equality of indices even for infinite sets.
+
+  *Reading the formula as a stabiliser*
+
+  Let $H$ act on $G/K$. By [[grp.actions.orbits-on-cosets-are-double-cosets]], the stabiliser of the point $gK$ is $I_g$. Since $b\in K$, the new point is $agbK=agK=a\cdot(gK)$. Now [[grp.actions.stabilisers-conjugate]] gives precisely the conjugation by $a$ found in the calculation. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Cosets/OverlapConjugacy.lean
+  declaration: Arche.Lessons.Cosets.OverlapConjugacy.conjugate
+  scope: conjugate proves equality of subgroups inside H using membership in the intersection. invariants transports
+    elements and cosets by that conjugation. The stabiliser remark is explanatory.
+references:
+- grp.actions.orbits-on-cosets-are-double-cosets
+- grp.actions.stabilisers-conjugate
+- grp.cosets.conjugation-respects-meets-and-joins

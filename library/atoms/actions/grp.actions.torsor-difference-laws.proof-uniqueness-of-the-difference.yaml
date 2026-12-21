@@ -1,0 +1,72 @@
+id: grp.actions.torsor-difference-laws.proof-uniqueness-of-the-difference
+kind: proof
+cluster: actions
+status: draft
+title: Identifying differences by their effect
+gist: Evaluate each proposed difference at its source and use the uniqueness of a transporter in a torsor.
+requires:
+- atom: grp.actions.torsor-difference-laws
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.actions.torsor
+  capability: apply
+  reason: A prescribed source and destination determine one group element.
+- atom: grp.actions.action
+  capability: apply
+  reason: Products act from right to left.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.actions.torsor-difference-laws
+steps:
+- id: compose
+  output: For $x,y,z\in X$, $\delta(z,y)\delta(y,x)=\delta(z,x)$.
+- id: reverse
+  output: We have $\delta(x,y)=\delta(y,x)^{-1}$.
+- id: translate
+  output: For $a,b\in G$, $\delta(a\cdot y,b\cdot x)=a\delta(y,x)b^{-1}$.
+hypotheses:
+- hypothesis: $X$ is a left $G$-torsor.
+  used_in:
+  - compose
+  - reverse
+  - translate
+- hypothesis: $x,y,z\in X$.
+  used_in:
+  - compose
+  - reverse
+  - translate
+- hypothesis: $a,b\in G$.
+  used_in:
+  - translate
+techniques:
+- atom: tech.expand-and-cancel
+  citation: Cancel the action of the element used to move the source.
+  span:
+  - reverse
+  - translate
+parts:
+- id: idea
+  title: The idea
+  reason: Uniqueness reduces group equalities to point evaluations.
+- id: argument
+  title: The argument
+  reason: Each formula specifies a source at which it can be tested.
+body: |-
+  *The idea*
+
+  Let $X$ be a left $G$-torsor. To recognise $\delta(y,x)$ it suffices to send $x$ to $y$. This is more convenient than introducing coordinates on $X$.
+
+  *The argument*
+
+  *Step 1.* For $x,y,z\in X$, $\delta(z,y)\delta(y,x)=\delta(z,x)$. The right factor sends $x$ to $y$ and the left factor sends $y$ to $z$. By the action law the product sends $x$ to $z$, which determines it uniquely.
+
+  *Step 2.* We have $\delta(x,y)=\delta(y,x)^{-1}$. Apply $\delta(y,x)^{-1}$ to $\delta(y,x)\cdot x=y$. It carries $y$ back to $x$ and so is the required difference.
+
+  *Step 3.* For $a,b\in G$, $\delta(a\cdot y,b\cdot x)=a\delta(y,x)b^{-1}$. Starting at $b\cdot x$, undo $b$, move from $x$ to $y$, then apply $a$. The resulting product sends the specified source to the specified destination. Uniqueness gives the formula. Setting $b=a$ gives conjugation, which fixes the difference precisely when the two elements commute. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Actions/CommutingTorsors.lean
+  declaration: Arche.Lessons.Actions.CommutingTorsors.laws
+  scope: The unique difference is obtained from Torsors.difference. Evaluation and cancellation prove composition,
+    inversion, independent translation and simultaneous conjugation.
+references: []

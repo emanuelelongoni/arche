@@ -3,12 +3,25 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
+  *The setting*
+
   True or false? Throughout, $H$ and $K$ are subgroups of $G$. Give a proof or a witness for each.
 
-  (a) If $[G:H]$ and $[G:K]$ are finite, then $[G : H \cap K]$ is a multiple of $\mathrm{lcm}([G:H], [G:K])$.
-  (b) If $G$ is finite, Poincaré's inequality for $H$ and $K$ says the same as $|H \cap K| \ge |H||K| / |G|$.
-  (c) If $[G:H]$ is finite and $K$ is infinite, then $H \cap K$ is infinite.
-  (d) If $[G:H] = 4$ and $[G:K] = 6$, then $[G : H \cap K]$ is $12$ or $24$, and both values occur.
+  *(a)*
+
+  If $[G:H]$ and $[G:K]$ are finite, then $[G : H \cap K]$ is a multiple of $\mathrm{lcm}([G:H], [G:K])$.
+
+  *(b)*
+
+  If $G$ is finite, Poincaré's inequality for $H$ and $K$ says the same as $|H \cap K| \ge |H||K| / |G|$.
+
+  *(c)*
+
+  If $[G:H]$ is finite and $K$ is infinite, then $H \cap K$ is infinite.
+
+  *(d)*
+
+  If $[G:H] = 4$ and $[G:K] = 6$, then $[G : H \cap K]$ is $12$ or $24$, and both values occur.
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 487
@@ -18,3 +31,36 @@ task:
   marking: rule
   form: true-false
 references: []
+title: Which index claims survive
+gist: Test assertions about finite indices by proof or example.
+cue: unnamed
+difficulty:
+- idea
+- length
+exercises:
+- atom: grp.cosets.poincare
+  capability: select
+- atom: grp.cosets.index-multiplicative
+  capability: select
+- atom: grp.cosets.index-of-intersection
+  capability: select
+parts:
+- id: setting
+  title: The setting
+  reason: The claims share the same two subgroups.
+- id: task-a
+  title: (a)
+  reason: Start with two finite indices.
+- id: task-b
+  title: (b)
+  reason: Test what finiteness of the ambient group changes.
+- id: task-c
+  title: (c)
+  reason: Allow an infinite subgroup.
+- id: task-d
+  title: (d)
+  reason: Concrete indices test how sharp the conclusions are.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The indices count cosets of the specified subgroups.

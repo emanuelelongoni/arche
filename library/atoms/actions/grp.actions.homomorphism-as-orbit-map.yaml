@@ -1,0 +1,45 @@
+id: grp.actions.homomorphism-as-orbit-map
+kind: statement
+cluster: actions
+status: draft
+title: A homomorphism as an orbit map
+gist: Translation by the images of a homomorphism makes its kernel a point stabiliser.
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map takes values in a group.
+- atom: grp.actions.action
+  capability: read
+  reason: The action is on the underlying set of that group.
+- atom: grp.actions.orbit-map
+  capability: read
+  reason: Evaluating the action at a point gives a map on the acting group.
+relations:
+- relation: specialises
+  target: grp.actions.transporter-is-coset
+  reason: Applying the transporter description at the identity gives the kernel cosets.
+- relation: illuminates
+  target: grp.homs.fibres-of-homomorphism
+  reason: The fibre theorem follows by using the action through the homomorphism.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: translation
+  title: Translation through a homomorphism
+  reason: The target group supplies both the action and a distinguished point.
+- id: obstruction
+  title: An obstruction to the converse
+  reason: The identity in any proposed target group would be forced.
+body: |-
+  *Translation through a homomorphism*
+
+  Let $f:G\to H$ be a group homomorphism. The rule $g\cdot y=f(g)y$ defines a left action of $G$ on the set $H$. Its orbit map at $e_H$ is $f$ and its stabiliser there is $\ker f$.
+
+  *An obstruction to the converse*
+
+  Conversely let $G$ act on a set $X$ and let $x\in X$. If $G_x$ is not normal in $G$, no group law on $X$ makes the orbit map $g\mapsto g\cdot x$ a homomorphism. The same obstruction applies if the target is restricted to the orbit.
+
+  If $G_x$ is normal, the orbit inherits a group law through the bijection $G/G_x\to G\cdot x$, so the orbit map to it becomes a homomorphism. The whole set may still admit no such law. Let the group of order two interchange two of three points and fix the third. At either moved point the stabiliser is trivial, yet an image of order two cannot be a subgroup of a group of order three by [[grp.cosets.lagrange]].
+references:
+- grp.cosets.lagrange

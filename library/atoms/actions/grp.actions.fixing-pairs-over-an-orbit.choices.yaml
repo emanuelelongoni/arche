@@ -1,0 +1,64 @@
+id: grp.actions.fixing-pairs-over-an-orbit.choices
+kind: explanation
+cluster: actions
+status: draft
+title: Which choices change the action on fixing pairs?
+gist: A choice of transporters gives regular coordinates on the fixing pairs over an orbit. Simultaneous conjugation
+  and translation give a different, intrinsic action.
+requires:
+- atom: grp.actions.fixing-pairs-over-an-orbit
+  capability: apply
+  reason: The fibre bijection supplies the coordinates for transporting multiplication.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: Regularity asks for a unique group element carrying one pair to another.
+- atom: grp.actions.transporter-is-coset
+  capability: apply
+  reason: The stabiliser parametrises the choices at one point.
+relations:
+- relation: illuminates
+  target: grp.actions.fixing-pairs-over-an-orbit
+  reason: Counting requires only a bijection, whereas transporting an action records which bijection was used.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: family
+  title: Changing a transporter
+  reason: The possible changes of coordinates are already visible at the identity pairs.
+- id: transport
+  title: Transporting left multiplication
+  reason: The explicit formula distinguishes changing one coordinate from translating all of them together.
+- id: natural
+  title: An action without choices
+  reason: The invariant identity pairs show exactly when the natural action is transitive.
+- id: projections
+  title: The other two projections
+  reason: The comparison explains why the orbit label is useful for counting.
+body: |-
+  *Changing a transporter*
+
+  Fix $x$ in an orbit $O$ of a left $G$-set $X$. Write $F_O$ for the pairs $(g,y)$ with $y\in O$ and $g\cdot y=y$. The bijection of [[grp.actions.fixing-pairs-over-an-orbit]] is $b_t(g,y)=gt_y$, where $t_y\cdot x=y$. If $s\in G_x$, replacing $t_y$ by $t_ys$ still takes $x$ to $y$. For $s\ne e$ it changes the image of $(e,y)$ from $t_y$ to $t_ys$. These are all the possibilities by [[grp.actions.transporter-is-coset]]. For fixed $x$, the family is forced precisely when $G_x$ is trivial.
+
+  *Transporting left multiplication*
+
+  Let $G$ act on itself by left multiplication. To transfer this action, apply $b_t$, multiply by $a$ on the left and apply $b_t^{-1}$. Since $(agt_y)\cdot x=a\cdot y$, the result is
+  $$a\star_t(g,y)=(agt_y t_{a\cdot y}^{-1},a\cdot y).$$
+  The bijection carries the identity and composition laws back to $F_O$. Left multiplication has a unique mover between any two group elements, so this action is regular.
+
+  For $S_3$ acting on three points take $x=1$ and $t_1=e$. Either $(1\,2)$ or $(1\,2\,3)$ can serve as $t_2$. They give different images of $(e,2)$ under $b_t$. For $a=(1\,2)$ they also give different values of $a\star_t(e,1)$, since the first coordinate is $a t_2^{-1}$.
+
+  A change need not alter the action. Multiplying all $t_y$ on the right by the same $s\in G_x$ changes the coordinates by a common right translation, which cancels out of the formula. In particular a one-point orbit admits no variation in the transported action.
+
+  *An action without choices*
+
+  There is also a rule $a\cdot(g,y)=(aga^{-1},a\cdot y)$. It is an action because conjugation and the action on $X$ both obey the action laws. It preserves $F_O$ because $a\cdot y\in O$ and $(aga^{-1})\cdot(a\cdot y)=a\cdot(g\cdot y)=a\cdot y$.
+
+  The pairs $(e,y)$ form one orbit. If any stabiliser on $O$ is nontrivial, these pairs omit some of $F_O$, so the action is not transitive. For instance, on a one-point orbit this is conjugation, which fixes the identity. On a free orbit all pairs are of the form $(e,y)$, and the original free transitive action on $O$ makes this rule regular.
+
+  *The other two projections*
+
+  For a trivial action every pair is fixed in the sense $g\cdot y=y$. The two projections of $F=G\times X$ therefore have constant fibre sizes. For $S_3$ acting on the three points and one additional fixed point, the identity fixes four points and a transposition fixes two. The extra point has stabiliser of size six and each original point has stabiliser of size two. Neither projection has uniform fibres in this example.
+references:
+- grp.actions.fixing-pairs-over-an-orbit
+- grp.actions.transporter-is-coset

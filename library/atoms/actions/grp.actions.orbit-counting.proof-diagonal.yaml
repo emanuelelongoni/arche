@@ -4,18 +4,24 @@ proves: grp.actions.orbit-counting
 cluster: actions
 status: draft
 body: |-
-  Idea. Sum the grid down its columns by taking the diagonal of an average.
-  Work over ℚ and put P = |G|⁻¹ ∑_g ρ(g) for the action on point vectors.
+  *The idea*
 
-  In the point basis, tr ρ(g) counts the ones on the diagonal, namely
-  |Fix(g)|, so tr P is the average of these row totals. On the other hand
-  Pₓₓ = |Gₓ|/|G| = 1/|Gx| by the stabiliser fraction and orbit–stabiliser.
-  An orbit of m points supplies m copies of 1/m. Summing the diagonal
-  gives the number of orbits, proving the formula.
+  Work over $\mathbb Q$ with basis $e_x$ indexed by the points and $\rho(g)e_x=e_{g\cdot x}$. Read the trace of $P=|G|^{-1}\sum_g\rho(g)$ in two ways.
+
+  *The argument*
+
+  *Step 1.* $\mathrm{tr}\,\rho(g)=|\mathrm{Fix}(g)|$. In the rational vector space with basis $(e_x)_{x\in X}$, put $\rho(g)e_x=e_{g\cdot x}$. The diagonal entry at $x$ is one when $g$ fixes $x$ and zero otherwise.
+
+  *Step 2.* $\mathrm{tr}\,P$ is the average fixed-point count. Put $P=|G|^{-1}\sum_{g\in G}\rho(g)$. By linearity of trace, each permutation contributes its fixed-point count with the same coefficient $1/|G|$.
+
+  *Step 3.* $P_{xx}=|G_x|/|G|=1/|G\cdot x|$. The diagonal receives one contribution from each element fixing $x$. Apply [[grp.actions.orbit-stabiliser-finite-count]].
+
+  *Step 4.* The trace equals $N$, the number of orbits. An orbit with $m$ points contributes $m$ copies of $1/m$. Hence the average computed from the trace equals $N$. $\blacksquare$
 source:
   path: library/evidence/orbit-trace.md
   original: true
-references: []
+references:
+- grp.actions.orbit-stabiliser-finite-count
 requires:
 - atom: grp.actions.stabiliser-fraction
   capability: apply
@@ -35,21 +41,51 @@ requires:
 relations:
 - relation: same-idea-as
   target: grp.actions.orbit-counting.proof-count-pairs-two-ways
-  reason: The diagonal counts the same pairs and uses exactly the reciprocal weights of Proof A.
+  reason: The diagonal counts the same pairs and uses exactly the reciprocal weights of [[grp.actions.orbit-counting.proof-count-pairs-two-ways]].
 steps:
 - id: row
-  output: A permutation trace counts a row of marks.
+  output: $\mathrm{tr}\,\rho(g)=|\mathrm{Fix}(g)|$.
 - id: rows
-  inputs: [nonzero order in K]
-  after: [row]
-  output: Trace of the average equals the average of the row totals in K.
+  output: $\mathrm{tr}\,P$ is the average fixed-point count.
+  after:
+  - row
 - id: diagonal
-  inputs: [nonzero order in K]
-  output: Each diagonal entry is the stabiliser fraction in K.
+  output: $P_{xx}=|G_x|/|G|=1/|G\cdot x|$.
 - id: byColumns
-  after: [rows, diagonal]
-  output: In ℚ use orbit–stabiliser and the sum of the reciprocal weights.
+  output: The trace equals $N$, the number of orbits.
+  after:
+  - rows
+  - diagonal
 lean:
   path: lean/Arche/Lessons/Actions/OrbitTrace.lean
   declaration: Arche.OrbitTrace.byColumns
   scope: Rational orbit count by diagonal entries, columnSize and totalWeight. No invariant-space argument.
+title: Reading the diagonal of the average
+gist: The diagonal of the average permutation matrix counts orbits by its trace.
+hypotheses:
+- hypothesis: $G$ acts on $X$
+  used_in:
+  - row
+  - diagonal
+  - byColumns
+- hypothesis: $G$ is finite
+  used_in:
+  - rows
+  - diagonal
+- hypothesis: $X$ is finite
+  used_in:
+  - row
+  - rows
+  - byColumns
+techniques:
+- atom: tech.sum-over-orbits
+  citation: The diagonal entries on each orbit sum to one.
+  span:
+  - byColumns
+parts:
+- id: idea
+  title: The idea
+  reason: A diagonal entry detects a fixed basis vector.
+- id: argument
+  title: The argument
+  reason: The same trace can be evaluated by matrices or by orbits of basis labels.

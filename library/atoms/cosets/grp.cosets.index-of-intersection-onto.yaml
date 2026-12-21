@@ -1,0 +1,47 @@
+id: grp.cosets.index-of-intersection-onto
+kind: statement
+cluster: cosets
+status: draft
+title: Surjectivity of the relative coset map
+gist: Every left coset of the second subgroup meets the first exactly when their product fills the group.
+requires:
+- atom: grp.cosets.index-of-intersection
+  capability: read
+  reason: The relative coset map is already known to be injective.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The product is a set, whether or not it is a subgroup.
+relations:
+- relation: implies-in-context
+  target: grp.cosets.index-of-intersection
+  reason: For finite target the injection is onto exactly when the two sizes agree.
+- relation: equivalent-to
+  target: grp.actions.transitive-subgroup-factorisation
+  reason: In part 3, transitivity of $H$ on $G/K$ means that the orbit of $K$, precisely the image of the relative
+    map, is all of $G/K$.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: map
+  title: The injection
+  reason: Its source identifies representatives in the first subgroup giving the same target coset.
+- id: onto
+  title: The covering condition
+  reason: Surjectivity tests whether the cosets obtained this way cover the group.
+body: |-
+  *The injection*
+
+  For any group $G$ and subgroups $H,K\le G$, consider the injection
+  $$\varphi:H/(H\cap K)\longrightarrow G/K,\qquad h(H\cap K)\longmapsto hK$$
+  of [[grp.cosets.index-of-intersection]].
+
+  *The covering condition*
+
+  The map $\varphi$ is onto, and hence bijective, if and only if $HK=G$. No finiteness is required. What matters is whether every coset occurs in the image.
+annotations:
+  source_comparison:
+  - Roman, RG.t8.1, uses finite indices in discussing equality. The criterion here concerns the actual image
+    and survives without finite cardinal arithmetic.
+references:
+- grp.cosets.index-of-intersection

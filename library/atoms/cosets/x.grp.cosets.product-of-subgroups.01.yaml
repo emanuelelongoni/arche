@@ -3,10 +3,17 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
-  In $D_4$, with $r$ the quarter turn and $s$ a reflection, list the sets $HK$ and $KH$ for each pair below, and say whether $HK$ is a subgroup.
+  *The setting*
 
-  (a) $H = \lbrace e, s \rbrace$ and $K = \lbrace e, sr^2 \rbrace$.
-  (b) $H = \lbrace e, s \rbrace$ and $K = \lbrace e, sr \rbrace$.
+  In the square group $D_4$ of [[grp.zoo.d4]], with $r$ the quarter turn and $s$ a reflection, list the sets $HK$ and $KH$ for each given pair, and say whether $HK$ is a subgroup.
+
+  *(a)*
+
+  $H = \lbrace e, s \rbrace$ and $K = \lbrace e, sr^2 \rbrace$.
+
+  *(b)*
+
+  $H = \lbrace e, s \rbrace$ and $K = \lbrace e, sr \rbrace$.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 409
@@ -15,4 +22,33 @@ task:
   level: 1
   marking: rule
   form: compute
-references: []
+references:
+- grp.zoo.d4
+title: Two reflection products in a square
+gist: Compare the products of two pairs of reflection subgroups in both orders.
+cue: hinted
+difficulty:
+- notation
+- coordination
+exercises:
+- atom: grp.cosets.set-product
+  capability: apply
+- atom: grp.cosets.product-is-subgroup
+  capability: recognise
+parts:
+- id: setting
+  title: The setting
+  reason: Fix one quarter-turn and one reflection.
+- id: task-a
+  title: (a)
+  reason: Compare opposite reflection axes.
+- id: task-b
+  title: (b)
+  reason: Change only the second reflection.
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The product denotes the set of all pairwise products.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The generators describe symmetries of a square.

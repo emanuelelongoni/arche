@@ -1,0 +1,84 @@
+id: grp.cosets.coset-pair-map-onto.proof-meeting-cosets
+kind: proof
+cluster: cosets
+status: draft
+title: Finding a common representative
+gist: Looking at the pairs whose first entry is the identity coset tests the entire product.
+requires:
+- atom: grp.cosets.coset-pair-map-onto
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.cosets.intersection-of-cosets
+  capability: apply
+  reason: Use simultaneous equality and the meeting criterion.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Every point of a coset represents it.
+- atom: grp.cosets.poincare-cardinal
+  capability: read
+  reason: The same injection also gives the cardinal bound. The two implications are checked here directly.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.cosets.coset-pair-map-onto
+steps:
+- id: inject
+  output: The rule $g(H\cap K)\mapsto(gH,gK)$ is well defined and injective.
+- id: image
+  output: The pair $(aH,bK)$ occurs exactly when $a^{-1}b\in HK$.
+  after:
+  - inject
+- id: onto
+  output: The map is onto exactly when $HK=G$.
+  after:
+  - image
+hypotheses:
+- hypothesis: $H,K\le G$.
+  used_in:
+  - inject
+  - image
+  - onto
+- hypothesis: $a,b\in G$ name the requested cosets.
+  used_in:
+  - image
+  - onto
+techniques:
+- atom: tech.bound-the-index-of-an-intersection
+  citation: Record the two containing cosets.
+  span:
+  - inject
+- atom: tech.turn-coset-equality-into-membership
+  citation: Recognise a common representative.
+  span:
+  - inject
+  - image
+parts:
+- id: idea
+  title: The idea
+  reason: Seeking one representative converts an image problem to intersection.
+- id: argument
+  title: The argument
+  reason: A test for an arbitrary pair is needed before specialising the first entry.
+body: |-
+  *The idea*
+
+  Let $H,K\le G$. A pair $(aH,bK)$ is reached when one element can represent both entries. The question is therefore whether two specified cosets have a common point.
+
+  *The argument*
+
+  *Step 1.* The rule $g(H\cap K)\mapsto(gH,gK)$ is well defined and injective. Two representatives $g,u$ give the same pair exactly when $g^{-1}u$ belongs to both $H$ and $K$. This is precisely equality modulo $H\cap K$ by [[grp.cosets.intersection-of-cosets]].
+
+  The injection is the one giving the bound in [[grp.cosets.poincare-cardinal]].
+
+  *Step 2.* The pair $(aH,bK)$ occurs exactly when $a^{-1}b\in HK$. If $\psi(g(H\cap K))=(aH,bK)$, then $gH=aH$ and $gK=bK$, so $g$ belongs to both cosets. Conversely, if $g\in aH\cap bK$, then [[grp.cosets.coset-equality]] gives both equalities, and $g(H\cap K)$ maps to the desired pair. By the meeting criterion of [[grp.cosets.intersection-of-cosets]] such a $g$ exists precisely when $a^{-1}b\in HK$.
+
+  *Step 3.* The map is onto exactly when $HK=G$. If every pair occurs, take $a=e$ and allow $b$ to vary. Then every $b$ belongs to $HK$. Conversely if $HK=G$, the test holds for every $a,b$. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Cosets/IndexTests.lean
+  declaration: Arche.Lessons.Cosets.IndexTests.pairTest
+  scope: Uses the unrestricted Poincare.cosetPairEmbedding and meeting lemma. Tests the general image and proves
+    both implications of surjectivity, taking the identity in the first coordinate.
+references:
+- grp.cosets.coset-equality
+- grp.cosets.intersection-of-cosets
+- grp.cosets.poincare-cardinal

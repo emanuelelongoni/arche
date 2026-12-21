@@ -3,20 +3,29 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **The number of double cosets as an average.** Let $H$ and $K$ be subgroups of a group $G$, with $H$ finite and $[G : K]$ finite. For $h \in H$ let $f(h)$ be the number of left cosets of $K$ fixed by $h$:
-  $$f(h) = \bigl| \lbrace gK \in G/K : hgK = gK \rbrace \bigr| = \bigl| \lbrace gK \in G/K : g^{-1} h g \in K \rbrace \bigr| .$$
-  Then:
+  *1. Fixed cosets*
 
-  1. The number of double cosets $HgK$ ([[grp.cosets.double-coset]]) is
+  Let $H$ and $K$ be subgroups of a group $G$, with $H$ finite and $[G : K]$ finite. For $h \in H$ let $f(h)$ be the number of left cosets of $K$ fixed by $h$:
+  $$f(h) = \bigl| \lbrace gK \in G/K : hgK = gK \rbrace \bigr| = \bigl| \lbrace gK \in G/K : g^{-1} h g \in K \rbrace \bigr| .$$
+
+  The number of double cosets $HgK$ ([[grp.cosets.double-coset]]) is
   $$|H \backslash G / K| = \frac{1}{|H|} \sum_{h \in H} f(h) .$$
-  2. If $G$ is finite, then $f(h) = \bigl| \lbrace g \in G : g^{-1} h g \in K \rbrace \bigr| / |K|$, and so
+
+  *2. Counting representatives*
+
+  Let $H,K$ be subgroups of a finite group $G$. For $h\in H$ write $f(h)$ for the number of cosets $gK$ fixed by left multiplication by $h$. Then $f(h) = \bigl| \lbrace g \in G : g^{-1} h g \in K \rbrace \bigr| / |K|$, and so
   $$|H \backslash G / K| = \frac{\bigl| \lbrace (h, g) \in H \times G : g^{-1} h g \in K \rbrace \bigr|}{|H|\,|K|} .$$
 
-  For example, in $S_3$ with $H = K = \langle (1\,2) \rangle$, the identity fixes all $3$ cosets of $K$ and $(1\,2)$ fixes only $K$, so there are $(3 + 1)/2 = 2$ double cosets.
+  For a direct proof of this finite formula, see [[grp.actions.double-cosets-by-fixing-pairs]].
+
+  *An alternating subgroup*
+
+  In $S_3$ take $H=A_3$ and $K=\langle(1\,2)\rangle$. The identity fixes all three cosets. Neither three-cycle can be conjugate into $K$, so both fix none. The average $(3+0+0)/3=1$ gives one double coset.
 source:
   path: library/evidence/uniform-fibres-actions.md
   original: true
 references:
+- grp.actions.double-cosets-by-fixing-pairs
 - grp.cosets.double-coset
 requires:
 - atom: grp.cosets.double-coset
@@ -31,7 +40,25 @@ requires:
 relations:
 - relation: specialises
   target: grp.actions.orbit-counting
-  reason: Part 1 is the orbit-counting formula for H acting on the finite set G/K by left multiplication, read through the bijection of grp.actions.orbits-on-cosets-are-double-cosets between those orbits and the double cosets. Part 2 adds a count of the representatives of each fixed coset.
+  reason: Part 1 is the orbit-counting formula for H acting on the finite set G/K by left multiplication, read
+    through the bijection of grp.actions.orbits-on-cosets-are-double-cosets between those orbits and the double
+    cosets. Part 2 adds a count of the representatives of each fixed coset.
 - relation: contrasts-with
   target: grp.cosets.double-coset-counting
-  reason: That statement writes |G| as a sum of the sizes of the double cosets, which can differ from one another; this one counts the double cosets without knowing their sizes.
+  reason: That statement writes |G| as a sum of the sizes of the double cosets, which can differ from one another;
+    this one counts the double cosets without knowing their sizes.
+- relation: implies-in-context
+  target: grp.actions.double-cosets-by-fixing-pairs
+  reason: For finite G, counting representatives turns the fixed-coset sum into the pair formula.
+title: Counting double cosets by an average
+gist: Averaging fixed cosets counts double cosets even when the ambient group is infinite.
+parts:
+- id: average
+  title: 1. Fixed cosets
+  reason: Finite orbit counting needs only the acting subgroup and coset set to be finite.
+- id: finite
+  title: 2. Counting representatives
+  reason: Finite ambient order makes the numerator an ordinary pair count.
+- id: example
+  title: An alternating subgroup
+  reason: The example tests the conjugacy condition before averaging.

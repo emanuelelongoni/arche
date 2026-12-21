@@ -1,0 +1,49 @@
+id: grp.cosets.coset-map-fibres
+kind: statement
+cluster: cosets
+status: draft
+title: Fibres of the coset map
+gist: The elements representing a left coset are exactly the elements in it.
+requires:
+- atom: grp.cosets.coset-map
+  capability: read
+  reason: This specifies the function.
+- atom: grp.order.kernel-of-a-map
+  capability: read
+  reason: A fibre collects all inputs with one value.
+relations:
+- relation: specialises
+  target: grp.order.kernel-of-a-map
+  reason: The equivalence classes of equal outputs are the cosets themselves.
+- relation: illuminates
+  target: grp.cosets.coset-partitions
+  reason: The partition into left cosets is a fibre partition.
+- relation: contrasts-with
+  target: grp.cosets.quotient-group
+  reason: No group operation on the target is needed.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: data
+  title: A point of the coset space
+  reason: The same coset plays two roles in the formula.
+- id: fibre
+  title: All representatives
+  reason: The singleton distinguishes the target point from the subset of the domain.
+body: |-
+  *A point of the coset space*
+
+  Let $H\le G$, let $\pi_H:G\to G/H$ be [[grp.cosets.coset-map]], and fix $a\in G$. We may regard $aH$ either as one point in $G/H$ or as a subset of $G$.
+
+  *All representatives*
+
+  The fibre over this point is
+  $$\pi_H^{-1}(\{aH\})=aH.$$
+  Thus every element of the subset represents the same point, and no element outside it does.
+annotations:
+  source_comparison:
+  - Roman, RG.n5.coset-equality, gives the representative criterion. The inverse-image formulation isolates
+    the fibre.
+references:
+- grp.cosets.coset-map

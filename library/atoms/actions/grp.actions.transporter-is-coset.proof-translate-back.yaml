@@ -3,15 +3,17 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of the lemma.**
+  *The idea*
 
-  *Idea.* An element $g$ carries $x$ to $h \cdot x$ exactly when $h^{-1} g$ carries $x$ to itself.
+  An element $g$ carries $x$ to $h \cdot x$ exactly when $h^{-1} g$ carries $x$ to itself.
 
-  Let $g \in G$. Acting by $h^{-1}$ on both sides of the equation $g \cdot x = h \cdot x$ gives $(h^{-1} g) \cdot x = (h^{-1} h) \cdot x = x$; acting by $h$ on both sides of $(h^{-1} g) \cdot x = x$ gives back $g \cdot x = h \cdot x$. So
+  *The argument*
 
-  $$g \cdot x = h \cdot x \iff (h^{-1} g) \cdot x = x \iff h^{-1} g \in G_x \iff g \in h G_x .$$
+  *Step 1.* Suppose $g\cdot x=y=h\cdot x$. Acting by $h^{-1}$ and using [[grp.actions.action]] gives
+  $$(h^{-1}g)\cdot x=h^{-1}\cdot(g\cdot x)=h^{-1}\cdot(h\cdot x)=e\cdot x=x.$$
+  Thus $h^{-1}g$ belongs to $G_x$ by [[grp.actions.stabiliser]]. Calling this element $s$, we have $g=hs\in hG_x$.
 
-  The last step holds because $h^{-1} g = k$ with $k \in G_x$ is the same as $g = hk$ with $k \in G_x$. $\blacksquare$
+  *Step 2.* Conversely, take $g=hs$ with $s\in G_x$. Then $g\cdot x=h\cdot(s\cdot x)=h\cdot x=y$. This inclusion uses composition alone and would still hold in a monoid. The two inclusions identify the transporter with $hG_x$. $\blacksquare$
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 164
@@ -42,17 +44,45 @@ requires:
   reason: The target expresses the answer as a left coset.
 steps:
 - id: undo
-  technique: tech.undo-one-solution
-  inputs:
-  - h·x = y
-  - g·x = y
-  output: h⁻¹g ∈ Gₓ
+  output: If $g\cdot x=y$, then $h^{-1}g\in G_x$.
 - id: recover
+  output: The transporter equals $hG_x$.
   after:
   - undo
-  output: g ∈ hGₓ, with the reverse implication by acting with h
 lean:
   path: lean/Arche/Lessons/Actions/OrbitStabiliser.lean
   declaration: Arche.Lessons.Actions.OrbitStabiliser.transporter
-  scope: For any left group action, point x and element h, undo h and recover the original equality
-    to identify the full set of moves sending x to h · x with the left coset of the stabiliser.
+  scope: For any left group action, point x and element h, undo h and recover the original equality to identify
+    the full set of moves sending x to h · x with the left coset of the stabiliser.
+title: A transporter is a stabiliser coset by translation
+gist: All elements carrying one point to another form a left coset of the source stabiliser.
+hypotheses:
+- hypothesis: $h\cdot x=y$
+  used_in:
+  - undo
+  - recover
+  note: This identifies the prescribed destination.
+- hypothesis: $h$ has an inverse in $G$.
+  used_in:
+  - undo
+  note: Acting by the inverse brings the destination back to the source and gives the factorisation.
+- hypothesis: The identity acts trivially.
+  used_in:
+  - undo
+  note: After undoing the action of h the identity fixes x.
+- hypothesis: The action respects products.
+  used_in:
+  - undo
+  - recover
+  note: Products act by composition in both inclusions.
+techniques:
+- atom: tech.undo-one-solution
+  citation: Apply the inverse of one transporter to compare every other solution with it.
+  span: whole
+parts:
+- id: idea
+  title: The idea
+  reason: A known transporter turns the destination condition into a fixing condition.
+- id: argument
+  title: The argument
+  reason: Reversing the calculation shows that the entire coset works.

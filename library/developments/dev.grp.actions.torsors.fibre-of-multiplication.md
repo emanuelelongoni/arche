@@ -116,7 +116,7 @@ Two further instances will be familiar. The first is the one of which all the ot
 
 ::atom grp.homs.fibres-of-homomorphism
 
-A non-empty fibre of a homomorphism is a torsor for the kernel. In linear algebra this is the rule that the solutions of an inhomogeneous equation $T(v) = b$, when there are any, are one particular solution plus the solutions of $T(v) = 0$: the particular solution is a choice of origin, and no solution is more particular than another. (The library does not yet hold this as an atom.) The second instance is that the ordered bases of $F^n$ form a torsor for $GL_n(F)$, by part 1 of [[grp.linear.regular-action-on-bases]]; there the standard basis is an origin supplied by the extra structure of $F^n$ and not by the action, and it is the passage to a vector space with no standard basis that removes it.
+A non-empty fibre of a homomorphism is a torsor for the kernel. In linear algebra this is the rule that the solutions of an inhomogeneous equation $T(v) = b$, when there are any, are one particular solution plus the solutions of $T(v) = 0$: the particular solution is a choice of origin, and no solution is more particular than another. The equation in [[grp.actions.eg-linear-equation-as-a-torsor]] exhibits two choices on the same line. The second instance is that the ordered bases of $F^n$ form a torsor for $GL_n(F)$, by [[grp.linear.ordered-bases-are-a-torsor]]; there the standard basis is an origin supplied by the extra structure of $F^n$ and not by the action, and it is the passage to a vector space with no standard basis that removes it.
 
 ## 4. Many torsors at once
 
@@ -143,6 +143,8 @@ Here $E = \mathbb{R}$, the map $p$ sends a real number to its class modulo $\mat
 For the first family in the list above, sections are objects you have met under another name.
 
 ::atom grp.cosets.transversal
+
+::atom grp.cosets.transversal-unique-factorisation
 
 A left transversal of $H$ is the image of a section of $G \to G/H$, and the equivalence of (i) and (ii) is part 1 for this family: with $H$ acting by $h \cdot y = yh^{-1}$, the bijection is $\Phi_s(tH, h) = th^{-1}$, so that "every $g$ is $th$ in exactly one way" is "$\Phi_s$ is a bijection". Part 3 then says something about transversals that their definition does not make obvious.
 

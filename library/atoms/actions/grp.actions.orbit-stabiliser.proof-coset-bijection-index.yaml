@@ -3,13 +3,17 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  *Idea.* Two elements of $G$ send $x$ to the same point exactly when they lie in the same left coset of $G_x$. So counting the points of the orbit is counting the cosets.
+  *The idea*
 
-  *Step 1: pair the cosets with the points.* By [[grp.actions.orbit-stabiliser-bijection]] the map $gG_x \mapsto g \cdot x$ is a bijection from the set $G/G_x$ of left cosets to the orbit $G \cdot x$.
+  Two elements of $G$ send $x$ to the same point exactly when they lie in the same left coset of $G_x$. So counting the points of the orbit is counting the cosets.
 
-  *Step 2: compare the sizes.* Sets in bijection have the same cardinal, so $|G \cdot x| = |G/G_x|$. The index $[G : G_x]$ is by definition the cardinal of $G/G_x$ ([[grp.cosets.index]]). Hence $|G \cdot x| = [G : G_x]$. $\blacksquare$
+  *The argument*
 
-  *Where finiteness enters.* Nowhere. Step 2 compares cardinals, so the equality holds for infinite orbits as well. No division takes place: for infinite $G$ the index is a count of cosets, not a quotient of orders.
+  *Step 1.* By [[grp.actions.orbit-stabiliser-bijection]] the map $gG_x \mapsto g \cdot x$ is a bijection from the set $G/G_x$ of left cosets to the orbit $G \cdot x$.
+
+  *Step 2.* Sets in bijection have the same cardinal, so $|G \cdot x| = |G/G_x|$. The index $[G : G_x]$ is by definition the cardinal of $G/G_x$ ([[grp.cosets.index]]). Hence $|G \cdot x| = [G : G_x]$.
+
+  The comparison is one of cardinals, so it remains valid for infinite orbits. For infinite $G$ the index counts cosets directly. There is no division of infinite orders. $\blacksquare$
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 178
@@ -28,16 +32,33 @@ references:
 - grp.cosets.index
 steps:
 - id: pair
-  output: gGₓ ↦ g·x is a bijection from G/Gₓ to the orbit G·x.
-  technique: tech.identify-image-with-coset-space
+  output: The orbit is in bijection with $G/G_x$.
 - id: compare
-  output: '|G·x| = |G/Gₓ| = [G:Gₓ] as cardinals.'
+  output: $|G\cdot x|=[G:G_x]$.
   after:
   - pair
 lean:
   path: lean/Arche/Lessons/Actions/OrbitSize.lean
   declaration: Arche.Lessons.Actions.OrbitSize.orbit_index
-  scope: Any left action, with no finiteness and with the group and the set in independent universes. The
-    have pair is step pair, the bijection of OrbitStabiliser.orbitPairing. The have compare is step compare,
-    an equality of cardinals lifted to a common universe. The second conjunct restates it with Nat.card and
-    Subgroup.index, where an infinite size counts as 0.
+  scope: Any left action, with no finiteness and with the group and the set in independent universes. The have
+    pair is step pair, the bijection of OrbitStabiliser.orbitPairing. The have compare is step compare, an
+    equality of cardinals lifted to a common universe. The second conjunct restates it with Nat.card and Subgroup.index,
+    where an infinite size counts as 0.
+title: Orbit size as an index by bijection
+gist: The orbit and the stabiliser coset space have the same cardinality.
+hypotheses:
+- hypothesis: $G$ acts on $X$ on the left and $x\in X$
+  used_in:
+  - pair
+techniques:
+- atom: tech.identify-image-with-coset-space
+  citation: Count the cosets corresponding to the orbit points.
+  span:
+  - pair
+parts:
+- id: idea
+  title: The idea
+  reason: The orbit map makes the index visible as a set of cosets.
+- id: argument
+  title: The argument
+  reason: Taking cardinalities of this bijection requires no finiteness.

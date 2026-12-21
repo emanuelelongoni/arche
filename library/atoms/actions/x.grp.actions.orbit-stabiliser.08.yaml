@@ -3,10 +3,17 @@ kind: problem
 cluster: actions
 status: draft
 body: |-
+  *The setting*
+
   Let $H$ and $K$ be finite subgroups of a group $G$.
 
-  (a) Show that the number of distinct sets of the form $hK$ with $h \in H$ is $[H : H \cap K]$.
-  (b) Find the number of elements of the set $HK = \lbrace hk : h \in H,\ k \in K \rbrace$ in terms of $|H|$, $|K|$ and $|H \cap K|$.
+  *(a)*
+
+  Show that the number of distinct sets of the form $hK$ with $h \in H$ is $[H : H \cap K]$.
+
+  *(b)*
+
+  Find the number of elements of the set $HK = \lbrace hk : h \in H,\ k \in K \rbrace$ in terms of $|H|$, $|K|$ and $|H \cap K|$.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 474
@@ -16,3 +23,33 @@ task:
   marking: judged
   form: prove
 references: []
+title: The number of cosets $hK$
+gist: Count the distinct cosets represented in $H$ and determine the size of $HK$.
+cue: unnamed
+difficulty:
+- notation
+- coordination
+exercises:
+- atom: grp.cosets.product-formula
+  capability: reconstruct
+- atom: grp.actions.orbit-stabiliser-index
+  capability: select
+- atom: tech.let-the-group-act
+  capability: select
+parts:
+- id: setting
+  title: The setting
+  reason: Both subgroups must be specified to form the sets being counted.
+- id: task-a
+  title: (a)
+  reason: Count distinct cosets before counting elements.
+- id: task-b
+  title: (b)
+  reason: The union of the cosets is the whole product.
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: Interpret the sets $hK$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Read the number of cosets of the intersection.

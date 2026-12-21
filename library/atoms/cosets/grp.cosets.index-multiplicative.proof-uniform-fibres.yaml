@@ -1,0 +1,108 @@
+id: grp.cosets.index-multiplicative.proof-uniform-fibres
+kind: proof
+cluster: cosets
+status: draft
+title: The tower law by uniform fibres
+gist: A representative in each coarse coset gives product coordinates for the fine cosets.
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.cosets.coset-map-through-a-subgroup
+  capability: apply
+  reason: The map has a translated copy of the relative coset space as each fibre.
+- atom: grp.order.uniform-fibres
+  capability: apply
+  reason: Assemble these fibre bijections into a single product.
+- atom: grp.order.axiom-of-choice
+  capability: apply
+  reason: Select representatives simultaneously for an arbitrary family of cosets.
+- atom: grp.cosets.index
+  capability: read
+  reason: Interpret cardinalities and the index of the trivial subgroup.
+relations:
+- relation: same-idea-as
+  target: grp.cosets.index-multiplicative.proof-refine-the-partition
+  reason: With the same representatives these are inverse bijections.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.cosets.index-multiplicative
+steps:
+- id: choices
+  output: Each fibre of $\rho:G/K\to G/H$ admits coordinates in $H/K$.
+- id: tower
+  output: The cardinal identity is $[G:K]=[G:H][H:K]$.
+  after:
+  - choices
+- id: finite
+  output: The full index is finite exactly when both factors are finite.
+  after:
+  - tower
+- id: chain
+  output: For $G=G_0\ge\cdots\ge G_n$, the index $[G_0:G_n]$ is $\prod_{i=0}^{n-1}[G_i:G_{i+1}]$.
+  after:
+  - tower
+- id: order
+  output: For every subgroup $H$, $|G|=[G:H]|H|$.
+  after:
+  - tower
+hypotheses:
+- hypothesis: $K\le H\le G$.
+  used_in:
+  - choices
+  - tower
+  - finite
+  note: The chain and order calculations apply the resulting identity to new triples, with the trivial subgroup
+    as the smallest term for the order calculation.
+- hypothesis: $G_0\ge\cdots\ge G_n$ is a finite chain of subgroups.
+  used_in:
+  - chain
+- hypothesis: $K=\{e\}$ in the order formula.
+  used_in:
+  - order
+techniques:
+- atom: tech.translate-by-an-element
+  citation: Translate each fine coset into the intermediate subgroup and back.
+  span:
+  - choices
+  - tower
+- atom: tech.trivialise-uniform-fibres
+  span:
+  - choices
+  - tower
+  citation: The chosen coordinates give one product bijection over the entire base.
+parts:
+- id: idea
+  title: The idea
+  reason: Two coordinates explain the product in the formula.
+- id: argument
+  title: The argument
+  reason: The bijection gives the cardinal identity before any finiteness argument.
+body: |-
+  *The idea*
+
+  For $K\le H\le G$, record two things about a $K$-coset. First record its containing $H$-coset. Then translate it into $H$ and record which $K$-coset there it becomes. A fixed choice of translation for each fibre lets us recover the original set.
+
+  *The argument*
+
+  *Step 1.* Each fibre of $\rho:G/K\to G/H$ admits coordinates in $H/K$. Choose $\sigma(C)\in C$ for each $C\in G/H$, using [[grp.order.axiom-of-choice]] for an arbitrary family. By [[grp.cosets.coset-map-through-a-subgroup]], the coordinate of $B$ over $C$ is $\sigma(C)^{-1}B$.
+
+  *Step 2.* The cardinal identity is $[G:K]=[G:H][H:K]$. By [[grp.order.uniform-fibres]], the map $B\mapsto(\rho(B),\sigma(\rho(B))^{-1}B)$ is a bijection onto $(G/H)\times(H/K)$. It sends a set to a pair of sets. Its inverse is the refining map $\Phi(C,hK)=\sigma(C)hK$. Taking cardinalities gives the formula.
+
+  *Step 3.* The full index is finite exactly when both factors are finite. Two finite sets have finite product. Conversely each factor embeds in the product by fixing the identity coset in the other. The factors are therefore positive integers in the finite case.
+
+  *Step 4.* For $G=G_0\ge\cdots\ge G_n$, the index $[G_0:G_n]$ is $\prod_{i=0}^{n-1}[G_i:G_{i+1}]$. For length zero the empty product and the index are both one. Extending a chain by $G_{n+1}$ multiplies its endpoint index by $[G_n:G_{n+1}]$ by the two-factor identity. Induction proves the formula.
+
+  *Step 5.* For every subgroup $H$, $|G|=[G:H]|H|$. Take $K=\{e\}$. Its cosets are singletons, so the two indices over $K$ are $|G|$ and $|H|$ by [[grp.cosets.index]]. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Cosets/CosetMapFibres.lean
+  declaration: Arche.Lessons.Cosets.CosetMapFibres.tower
+  scope: towerCoordinates uses the inverse of fibreEquiv over the chosen representative and coordinates. towerFiniteIffBothFactorsFinite,
+    cardinalChainIndexByInduction and cardinalGroupOrderFromTower give the three consequences in this same
+    module.
+references:
+- grp.cosets.coset-map-through-a-subgroup
+- grp.cosets.index
+- grp.order.axiom-of-choice
+- grp.order.uniform-fibres

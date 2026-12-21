@@ -3,14 +3,29 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
+  *The setting*
+
   Let $H$ and $K$ be subgroups of $G$, and $a, b \in G$. Prove:
 
-  (a) if $aH \subseteq bK$, then $H \subseteq K$;
-  (b) if $aH = bK$, then $H = K$; so a subset of $G$ is a left coset of at most one subgroup;
-  (c) $aH \cap aK = a(H \cap K)$;
-  (d) $a H a^{-1}$ is a subgroup of $G$, and $aH = (a H a^{-1}) a$.
+  *(a)*
 
-  Then find, in $S_3$ with $H = \lbrace e, (1\,2) \rbrace$, a left coset of $H$ that is a right coset of a subgroup other than $H$.
+  if $aH \subseteq bK$, then $H \subseteq K$;
+
+  *(b)*
+
+  if $aH = bK$, then $H = K$; so a subset of $G$ is a left coset of at most one subgroup;
+
+  *(c)*
+
+  $aH \cap aK = a(H \cap K)$;
+
+  *(d)*
+
+  $a H a^{-1}$ is a subgroup of $G$, and $aH = (a H a^{-1}) a$.
+
+  *Changing sides in a permutation group*
+
+  Find, in $S_3$ with $H = \lbrace e, (1\,2) \rbrace$, a left coset of $H$ that is a right coset of a subgroup other than $H$.
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 739
@@ -20,3 +35,37 @@ task:
   marking: judged
   form: prove
 references: []
+title: Comparing translates of different subgroups
+gist: Recover the subgroup information determined by an inclusion or equality of translates.
+cue: unnamed
+difficulty:
+- notation
+- idea
+exercises:
+- atom: grp.cosets.conjugate-of-coset
+  capability: apply
+- atom: grp.actions.eg-cosets-and-transporters-are-torsors
+  capability: recognise
+parts:
+- id: setting
+  title: The setting
+  reason: Fix the two subgroups and representatives.
+- id: task-a
+  title: (a)
+  reason: Translate an inclusion back to the subgroups.
+- id: task-b
+  title: (b)
+  reason: Equality gives inclusions in both directions.
+- id: task-c
+  title: (c)
+  reason: A shared representative simplifies the intersection.
+- id: task-d
+  title: (d)
+  reason: Switching sides brings conjugation into view.
+- id: example
+  title: Changing sides in a permutation group
+  reason: The permutation example tests whether the subgroup can change.
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The two sides of a translate are distinguished.

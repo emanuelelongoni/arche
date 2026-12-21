@@ -2,8 +2,10 @@ id: x.grp.cosets.product-of-subgroups.02
 kind: problem
 cluster: cosets
 status: draft
-body: Find a group $G$ of the smallest possible order with two subgroups $H$ and $K$ such that $HK$ is
-  not a subgroup. Say why no group of smaller order will do.
+body: |-
+  *The smallest failure of closure*
+
+  Find a group $G$ of the smallest possible order with two subgroups $H$ and $K$ such that $HK$ is not a subgroup. Say why no group of smaller order will do.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 432
@@ -13,3 +15,22 @@ task:
   marking: rule
   form: example-hunt
 references: []
+title: The smallest failure of closure
+gist: Find and justify a least-order example where a subgroup product fails to be a subgroup.
+cue: unnamed
+difficulty:
+- idea
+- coordination
+exercises:
+- atom: grp.cosets.product-is-subgroup
+  capability: select
+- atom: tech.search-the-small-groups-first
+  capability: select
+parts:
+- id: problem
+  title: The smallest failure of closure
+  reason: Minimality requires excluding every smaller group.
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The product denotes the set of all pairwise products.

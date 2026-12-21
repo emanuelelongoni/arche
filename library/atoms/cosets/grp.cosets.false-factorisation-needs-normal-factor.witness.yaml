@@ -3,13 +3,31 @@ kind: witness
 cluster: cosets
 status: draft
 body: |-
-  $S_4 = DS$ from the example of three factorisations, with $D$ the symmetries of a square and $S$ the permutations fixing $4$. Neither is normal. Conjugating $S$ by $(3\,4)$ gives the permutations fixing $3$, a different subgroup. Conjugating $(1\,3) \in D$ by $(1\,2)$ gives $(1\,2)(1\,3)(1\,2)^{-1} = (2\,3)$, which is not in $D$.
+  *The factors*
 
-  *Where the argument fails.* There is no argument: normality is one way to make two subgroups permute, but the only thing a factorisation forces is $HK = KH$ ([[grp.cosets.factorisation-criterion]]).
+  $S_4 = DS$ from [[grp.cosets.eg-factorisations-of-s4]], with $D$ the symmetries of a square and $S$ the permutations fixing $4$. Neither is normal. Conjugating $S$ by $(3\,4)$ gives the permutations fixing $3$, a different subgroup. Conjugating $(1\,3) \in D$ by $(1\,2)$ gives $(1\,2)(1\,3)(1\,2)^{-1} = (2\,3)$, which is not in $D$.
+
+  *Where the argument fails*
+
+  There is no argument: normality is one way to make two subgroups permute, but the only thing a factorisation forces is $HK = KH$ ([[grp.cosets.factorisation-reverses]]).
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 378
   last: 386
 refutes: grp.cosets.false-factorisation-needs-normal-factor
 references:
-- grp.cosets.factorisation-criterion
+- grp.cosets.eg-factorisations-of-s4
+- grp.cosets.factorisation-reverses
+title: Two nonnormal factors
+gist: The square symmetries and a point stabiliser fill the symmetric group although neither is normal.
+requires:
+- atom: grp.cosets.factorisation
+  capability: read
+  reason: Identify what it means to cover the group by products.
+parts:
+- id: factors
+  title: The factors
+  reason: Conjugating each factor tests normality after coverage is established.
+- id: failure
+  title: Where the argument fails
+  reason: Reversal explains what coverage forces without normality.

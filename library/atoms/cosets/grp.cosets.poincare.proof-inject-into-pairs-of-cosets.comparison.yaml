@@ -3,9 +3,19 @@ kind: comparison
 cluster: cosets
 status: draft
 body: |-
-  **Comparing the two proofs.** Both rest on the same fact: two elements are congruent modulo $H \cap K$ exactly when they are congruent modulo $H$ and modulo $K$. [[grp.cosets.poincare.proof-tower-then-inject]] uses it only for elements of $H$, and so is [[grp.cosets.poincare.proof-inject-into-pairs-of-cosets]] read one fibre at a time: the cosets of $H \cap K$ that lie inside $H$ are those that $\psi$ sends to a pair with first entry $H$. They differ in what they need and what they give.
+  *The row over a coset*
 
-  - The tower proof needs the tower law. In return it says exactly how much is lost: $[G:H][G:K] - [G : H \cap K] = [G:H]\,([G:K] - [H : H \cap K])$, which is $[G:H]$ times the number of cosets of $K$ not contained in $HK$. The equality criterion and the divisibility theorem fall out of it ([[grp.cosets.index-of-intersection-equality.proof-tower]] and [[grp.cosets.index-of-intersection-divides.proof-two-towers]]).
+  Let $H,K\le G$ and fix a representative $g$ of $gH$. The maps in [[grp.cosets.poincare.proof-tower-then-inject]] and [[grp.cosets.poincare.proof-inject-into-pairs-of-cosets]] fit together as
+  $$h(H\cap K)\longmapsto gh(H\cap K)\longmapsto(gH,ghK).$$
+  Every occupied cell in this row has a common representative $gh$ with $h\in H$. Two last entries coincide exactly when the two choices of $h$ agree modulo $H\cap K$. The first map identifies the row with the fibre over $gH$ by [[grp.cosets.coset-map-through-a-subgroup]]. The injection into pairs in [[grp.cosets.poincare-cardinal]] needs no finiteness. It extends to tuples by testing each coordinate.
+
+  *Unoccupied cells*
+
+  When both indices are finite, subtract the number of occupied cells from the total to obtain
+  $$[G:H][G:K]-[G:H\cap K]=[G:H]\bigl([G:K]-[H:H\cap K]\bigr).$$
+  The second factor counts the cosets of $K$ missing $H$. This gives the equality test of [[grp.cosets.index-of-intersection-equality.proof-tower]]. If $HK$ is a subgroup, [[grp.cosets.index-of-intersection-divides.proof-two-towers]] also gives divisibility.
+
+  - The tower argument needs the tower law to pass from the count within one row to the total. In return it expresses the shortfall in terms of just that row.
   - The pairs proof needs nothing beyond the description of cosets of $H \cap K$. It treats $H$ and $K$ alike, it gives an injection with no finiteness assumed at all, and it carries over at once to any finite number of subgroups. Its image is the set of pairs of congruences that have a common solution, which is what the equality criterion is about ([[grp.cosets.index-of-intersection-equality.proof-onto-pairs]]). It is the move recorded as [[tech.bound-the-index-of-an-intersection]].
 source:
   path: lessons/groups/cosets/05-poincare.md
@@ -15,10 +25,25 @@ source_proof_group:
 - grp.cosets.poincare.proof-tower-then-inject
 - grp.cosets.poincare.proof-inject-into-pairs-of-cosets
 references:
+- grp.cosets.coset-map-through-a-subgroup
 - grp.cosets.index-of-intersection-divides.proof-two-towers
 - grp.cosets.index-of-intersection-equality
-- tech.bound-the-index-of-an-intersection
-- grp.cosets.poincare.proof-tower-then-inject
-- grp.cosets.poincare.proof-inject-into-pairs-of-cosets
-- grp.cosets.index-of-intersection-equality.proof-tower
 - grp.cosets.index-of-intersection-equality.proof-onto-pairs
+- grp.cosets.index-of-intersection-equality.proof-tower
+- grp.cosets.poincare-cardinal
+- grp.cosets.poincare.proof-inject-into-pairs-of-cosets
+- grp.cosets.poincare.proof-tower-then-inject
+- tech.bound-the-index-of-an-intersection
+title: The pair map one row at a time
+gist: Every row of occupied pairs is a translated copy of the relative coset space.
+parts:
+- id: row
+  title: The row over a coset
+  reason: A fixed row exposes the relative injection.
+- id: count
+  title: Unoccupied cells
+  reason: Only the finite calculation uses subtraction.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Read the index as the cardinality of a coset space.

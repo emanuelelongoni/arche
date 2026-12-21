@@ -2,17 +2,43 @@ id: grp.actions.eg-free-not-transitive
 kind: example
 cluster: actions
 status: draft
-body: '**Example (a free action that is not transitive, and a set of representatives).** Let $\mathbb{Z}$
-  act on $\mathbb{R}$ by $n \cdot t = t + n$, as in [[grp.actions.eg-translations-of-the-line]]. If $t
-  + n = t$ then $n = 0$, so the action is free. The orbit of $t$ is $t + \mathbb{Z}$, so $0$ and $\tfrac12$
-  lie in different orbits and the action is not transitive. The interval $[0, 1)$ is a set of orbit representatives:
-  each real number $t$ is $\lfloor t \rfloor + (t - \lfloor t \rfloor)$ with $t - \lfloor t \rfloor \in
-  [0, 1)$, so its orbit meets $[0, 1)$; and two points of $[0, 1)$ differ by less than $1$, so they differ
-  by an integer only if they are equal. There are no fixed points, so $[0,1)$ is also a set of representatives
-  of the non-trivial orbits. The orbit equation does not apply, since $\mathbb{R}$ is infinite.'
+body: |-
+  *A free action with many orbits*
+
+  Let $\mathbb{Z}$ act on $\mathbb{R}$ by $n \cdot t = t + n$, as in [[grp.actions.eg-translations-of-the-line]]. If $t + n = t$ then $n = 0$, so the action is free. The orbit of $t$ is $t + \mathbb{Z}$, so $0$ and $\tfrac12$ lie in different orbits and the action is not transitive. The interval $[0, 1)$ is a set of orbit representatives: each real number $t$ is $\lfloor t \rfloor + (t - \lfloor t \rfloor)$ with $t - \lfloor t \rfloor \in [0, 1)$, so its orbit meets $[0, 1)$; and two points of $[0, 1)$ differ by less than $1$, so they differ by an integer only if they are equal. There are no fixed points, so $[0,1)$ is also a set of representatives of the non-trivial orbits. The orbit equation does not apply, since $\mathbb{R}$ is infinite.
+
+  *A section of the quotient map*
+
+  Let $p:\mathbb R\to\mathbb R/\mathbb Z$ send $t$ to its class $[t]$. The fibres are $\mathbb Z$-torsors. Define $s([t])=t-\lfloor t\rfloor$. Adding an integer changes the floor by that same integer, so the value depends only on the class.
+
+  The bijection from [[grp.actions.sections-of-a-family-of-torsors]] sends $([t],n)$ to $s([t])+n$. Its inverse sends $t$ to $([t],\lfloor t\rfloor)$. If we identify the base with $[0,1)$ the same inverse reads $(t-\lfloor t\rfloor,\lfloor t\rfloor)$.
 source:
   path: lessons/groups/actions/03-transitive-and-regular.md
   first: 355
   last: 357
 references:
 - grp.actions.eg-translations-of-the-line
+- grp.actions.sections-of-a-family-of-torsors
+title: A free action with many orbits by integer translation
+gist: The fractional part gives a section and the integer part gives the coordinate along the fibre.
+parts:
+- id: action
+  title: A free action with many orbits
+  reason: The interval gives one representative of each orbit.
+- id: family
+  title: A section of the quotient map
+  reason: The floor calculation now supplies an inverse over the quotient.
+relations:
+- relation: example-of
+  target: grp.actions.family-of-torsors
+  reason: Integer translation acts freely and transitively in each fibre.
+- relation: illuminates
+  target: grp.actions.sections-of-a-family-of-torsors
+  reason: The section is the fractional part.
+requires:
+- atom: grp.actions.family-of-torsors
+  capability: read
+  reason: Each orbit is the fibre of reduction modulo the integers.
+- atom: grp.actions.action
+  capability: read
+  reason: Translations by integers compose by addition.

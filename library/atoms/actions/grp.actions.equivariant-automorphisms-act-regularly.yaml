@@ -1,0 +1,42 @@
+id: grp.actions.equivariant-automorphisms-act-regularly
+kind: statement
+cluster: actions
+status: draft
+title: The second regular action on a torsor
+gist: Equivariant automorphisms act freely and transitively and commute with the given action.
+requires:
+- atom: grp.actions.torsor
+  capability: read
+  reason: The original action is free and transitive.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: An equivariant permutation commutes with every translation.
+relations:
+- relation: implies-in-context
+  target: grp.actions.torsor-choice-of-origin
+  reason: Each change of origin is realised by exactly one equivariant automorphism.
+- relation: specialises
+  target: grp.actions.regular-action
+  reason: The evaluation action satisfies both conditions for regularity.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: evaluation
+  title: Evaluation
+  reason: Specifying composition fixes the side of this second action.
+- id: regular
+  title: One automorphism for each move
+  reason: The pointwise description spells out both freeness and transitivity.
+body: |-
+  *Evaluation*
+
+  Let $X$ be a left $G$-torsor. Write $\operatorname{Aut}_G(X)$ for the group of equivariant bijections of $X$ under composition. It acts on the left by $f\cdot x=f(x)$. This commutes with the given action, since $f(g\cdot x)=g\cdot f(x)$.
+
+  *One automorphism for each move*
+
+  For every $x,y\in X$ there is exactly one $f\in\operatorname{Aut}_G(X)$ with $f(x)=y$. Thus evaluation is a regular action.
+
+  For left multiplication on $G$ itself the equivariant maps are precisely the right translations $g\mapsto gb^{-1}$, since their value at the identity determines every value. More generally an origin $x$ gives an isomorphism $\Theta_x:G\to\operatorname{Aut}_G(X)$ by sending $b$ to the map $g\cdot x\mapsto gb^{-1}\cdot x$. Replacing $x$ by $a\cdot x$ replaces $b$ in this formula at $x$ by $a^{-1}ba$, as in [[grp.actions.torsor-choice-of-origin]]. Thus evaluation needs no origin, while this identification can depend on one.
+references:
+- grp.actions.torsor-choice-of-origin

@@ -3,15 +3,19 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of Poincaré's inequality: the tower law, then the cosets inside $H$.**
+  *The idea*
 
-  *Idea.* Pass from $G$ down to $H$ and then from $H$ down to $H \cap K$. The first step costs $[G:H]$; the second costs the number of cosets of $H \cap K$ inside $H$, which is at most the number of cosets of $K$ in $G$.
+  Count the smaller cosets in a single large coset before multiplying by the number of large cosets.
 
-  By [[grp.cosets.index-of-intersection]], since $[G:K]$ is finite, $[H : H \cap K]$ is finite and at most $[G:K]$. Apply the tower law ([[grp.cosets.index-multiplicative]]) to $H \cap K \le H \le G$, where both $[G:H]$ and $[H : H \cap K]$ are finite:
+  *The argument*
 
-  $$[G : H \cap K] = [G:H]\,[H : H \cap K] \le [G:H]\,[G:K] .$$
+  *Step 1.* $[H:H\cap K]\le [G:K]$ and is finite. Apply the injection in [[grp.cosets.index-of-intersection]] with finite target.
 
-  So $[G : H \cap K]$ is finite. For finitely many subgroups $H_1, \dots, H_r$ of finite index, argue by induction on $r$: the case $r = 1$ is the hypothesis, and $H_1 \cap \dots \cap H_r = (H_1 \cap \dots \cap H_{r-1}) \cap H_r$ is the intersection of two subgroups of finite index, the first by the induction hypothesis. $\blacksquare$
+  *Step 2.* $[G:H\cap K]=[G:H][H:H\cap K]$. Use [[grp.cosets.index-multiplicative]] through $H$.
+
+  *Step 3.* $[G:H\cap K]\le [G:H][G:K]$ and is finite. Multiply the relative bound by the finite index $[G:H]$.
+
+  *Step 4.* A finite family of finite-index subgroups has finite-index intersection. Start with $G$ of index one and intersect with the subgroups one at a time. Each step preserves finite index. $\blacksquare$
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 198
@@ -38,3 +42,52 @@ requires:
 - atom: grp.cosets.index-of-intersection
   capability: apply
   reason: Bounds the inner index by counting cosets in G.
+title: Refining one coset at a time
+gist: The tower law and a relative index bound give Poincaré’s inequality and its finite-family extension.
+steps:
+- id: relative
+  output: $[H:H\cap K]\le [G:K]$ and is finite.
+- id: tower
+  output: $[G:H\cap K]=[G:H][H:H\cap K]$.
+- id: bound
+  output: $[G:H\cap K]\le [G:H][G:K]$ and is finite.
+  after:
+  - tower
+  - relative
+- id: family
+  output: A finite family of finite-index subgroups has finite-index intersection.
+  after:
+  - bound
+hypotheses:
+- hypothesis: $H,K$ are subgroups of $G$.
+  used_in:
+  - relative
+  - tower
+- hypothesis: $[G:H]$ and $[G:K]$ are finite.
+  used_in:
+  - relative
+  - bound
+- hypothesis: A finite family of finite-index subgroups is given for the extension.
+  used_in:
+  - family
+parts:
+- id: idea
+  title: The idea
+  reason: The first subgroup supplies an intermediate level in the tower.
+- id: argument
+  title: The argument
+  reason: The relative comparison bounds one factor before iteration.
+lean:
+  path: lean/Arche/Lessons/Cosets/Poincare.lean
+  declaration: Arche.Lessons.Cosets.Poincare.poincareByTower
+  scope: The finite two-subgroup bound and finiteness by the tower law, with poincareSeveralByInduction for
+    finite families.
+techniques:
+- atom: tech.bound-the-index-of-an-intersection
+  citation: Inject the relative cosets into the ambient coset space.
+  span:
+  - relative
+- atom: tech.factor-an-index-through-a-subgroup
+  span:
+  - tower
+  citation: The tower through H isolates the relative index to be bounded.

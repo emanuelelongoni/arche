@@ -3,23 +3,42 @@ kind: definition
 cluster: cosets
 status: draft
 body: |-
-  **Definition and proposition (index).** The *index* of $H$ in $G$, written $[G:H]$, is the number of left cosets of $H$ in $G$: the cardinal of the set $G/H$. It may be finite or infinite. It equals the number of right cosets of $H$ in $G$. If $G$ is finite, then $[G:H] = |G| / |H|$.
+  *Counting left cosets*
 
-  Two facts follow at once from the definition and are used throughout: $[G:H] = 1$ exactly when $H = G$ (the only coset is then $H$ itself, and $e H = H$ must be all of $G$); and $[G : \lbrace e \rbrace] = |G|$, since the left cosets of $\lbrace e \rbrace$ are the one-element sets $\lbrace g \rbrace$.
+  Let $G$ be a group and $H\le G$. The *index* of $H$ in $G$ is the number of its left cosets, the cardinal $[G:H]=|G/H|$, possibly infinite.
+
+  *Right cosets*
+
+  For $H$ a subgroup of $G$, inversion pairs left and right cosets by [[grp.cosets.left-right-bijection]], so $[G:H]=|H\backslash G|$ by [[grp.cosets.index-left-right-cardinal]].
+
+  *A finite ambient group*
+
+  For a finite group $G$ and subgroup $H$, [[grp.cosets.lagrange]] gives $[G:H]=|G|/|H|$.
+
+  *Index one*
+
+  For any $H\le G$, $[G:H]=1$ exactly when $H=G$, since $eH=H$ must be the sole coset.
+
+  *The trivial subgroup*
+
+  For any group $G$, $[G:\{e\}]=|G|$ since $g\{e\}=\{g\}$.
 source:
   path: lessons/groups/cosets/03-index.md
   first: 110
   last: 114
-references: []
+references:
+- grp.cosets.index-left-right-cardinal
+- grp.cosets.lagrange
+- grp.cosets.left-right-bijection
 relations:
 - relation: uses
   target: grp.cosets.left-right-bijection
-  reason: The index is defined as the number of left cosets, and the bijection gH -> H g^{-1} shows that
-    counting right cosets gives the same number.
+  reason: The index is defined as the number of left cosets, and the bijection gH -> H g^{-1} shows that counting
+    right cosets gives the same number.
 - relation: uses
   target: grp.cosets.lagrange
-  reason: The index of a subgroup of a finite group is computed as |G| / |H|, which is statement 2 of
-    Lagrange's theorem.
+  reason: The index of a subgroup of a finite group is computed as |G| / |H|, which is statement 2 of Lagrange's
+    theorem.
 - relation: implies-in-context
   target: grp.cosets.index-left-right-cardinal
   reason: The sentence saying that the index equals the number of right cosets is that statement, restated
@@ -28,3 +47,21 @@ requires:
 - atom: grp.cosets.coset
   capability: read
   reason: Index is the cardinality of the set of cosets, including for groups of infinite order.
+title: The index of a subgroup
+gist: Index counts distinct left cosets, including when there are infinitely many.
+parts:
+- id: definition
+  title: Counting left cosets
+  reason: The definition uses only the coset set.
+- id: right
+  title: Right cosets
+  reason: A change of side leaves the count unchanged.
+- id: finite
+  title: A finite ambient group
+  reason: Finite orders allow division.
+- id: one
+  title: Index one
+  reason: The minimum count identifies the whole group.
+- id: trivial
+  title: The trivial subgroup
+  reason: Singleton classes give the opposite extreme.

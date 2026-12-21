@@ -3,9 +3,17 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
-  (a) Find all integers $x$ with $x \equiv 2 \pmod 9$ and $x \equiv 5 \pmod{12}$.
-  (b) Find all integers $x$ with $x \equiv 1 \pmod 9$ and $x \equiv 5 \pmod{12}$.
-  (c) For how many of the twelve residues $b$ modulo $12$ do the congruences $x \equiv 2 \pmod 9$ and $x \equiv b \pmod{12}$ have a common solution?
+  *(a)*
+
+  Find all integers $x$ with $x \equiv 2 \pmod 9$ and $x \equiv 5 \pmod{12}$.
+
+  *(b)*
+
+  Find all integers $x$ with $x \equiv 1 \pmod 9$ and $x \equiv 5 \pmod{12}$.
+
+  *(c)*
+
+  For how many of the twelve residues $b$ modulo $12$ do the congruences $x \equiv 2 \pmod 9$ and $x \equiv b \pmod{12}$ have a common solution?
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 626
@@ -15,3 +23,22 @@ task:
   marking: rule
   form: compute
 references: []
+title: Simultaneous congruences
+gist: Find the occupied pairs of residues and all representatives of a given pair.
+cue: unnamed
+difficulty:
+- notation
+- coordination
+exercises:
+- atom: grp.cosets.intersection-of-cosets
+  capability: select
+parts:
+- id: task-a
+  title: (a)
+  reason: Start with one compatible pair of residues.
+- id: task-b
+  title: (b)
+  reason: Vary one residue while keeping the moduli.
+- id: task-c
+  title: (c)
+  reason: Count the admissible choices systematically.

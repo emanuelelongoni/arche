@@ -1,0 +1,99 @@
+id: grp.actions.fixing-pairs-over-an-orbit.proof-choose-transporters
+kind: proof
+cluster: actions
+status: draft
+title: Recovering a fixing pair from a transporter
+gist: The product remembers the point as the image of the chosen origin, after which the transporter can be
+  removed.
+requires:
+- atom: grp.actions.fixing-pairs-over-an-orbit
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.actions.orbit-map
+  capability: apply
+  reason: The image of the origin recovers the forgotten point.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Test membership of the recovered group element.
+- atom: grp.actions.fixing-pairs-count
+  capability: read
+  reason: Identify the finite set being counted.
+- atom: grp.order.uniform-fibres
+  capability: apply
+  reason: Assemble the fibre bijections for the finite count.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.actions.fixing-pairs-over-an-orbit
+steps:
+- id: destination
+  output: For $(g,y)\in F_O$ we have $(gt_y)\cdot x=y$.
+- id: inverse
+  output: For $a\in G$ put $z=a\cdot x$. Then $(at_z^{-1},z)\in F_O$.
+- id: roundtrip
+  output: The two assignments are inverse bijections.
+  after:
+  - destination
+  - inverse
+- id: finite
+  output: For finite $G$ and $X$, $|F|=|G||X/G|$.
+  after:
+  - roundtrip
+hypotheses:
+- hypothesis: $G$ acts on $X$ on the left.
+  used_in:
+  - destination
+  - inverse
+  - finite
+- hypothesis: $x\in O$ and $t_y\cdot x=y$ for each $y\in O$.
+  used_in:
+  - destination
+  - inverse
+  - roundtrip
+- hypothesis: $G$ and $X$ are finite for the numerical consequence.
+  used_in:
+  - finite
+techniques:
+- atom: tech.expand-and-cancel
+  citation: Cancel exactly the transporter selected for the recovered point.
+  span:
+  - roundtrip
+- atom: tech.count-by-fibres
+  citation: Use the orbit label as the map out of the fixing pairs.
+  span:
+  - finite
+- atom: tech.trivialise-uniform-fibres
+  span:
+  - destination
+  - finite
+  citation: Chosen transporters identify the fixing pairs over each orbit with the group. These bijections
+    assemble into product coordinates over the orbit set.
+parts:
+- id: idea
+  title: The idea
+  reason: The destination determines which transporter to remove.
+- id: argument
+  title: The argument
+  reason: Landing in the fibre must be checked before either composite is used.
+body: |-
+  *The idea*
+
+  Let $G$ act on $X$, let $F$ consist of pairs $(g,y)$ with $g\cdot y=y$, and write $X/G$ for the set of orbits. For $O\in X/G$ let $F_O$ consist of those pairs with $y\in O$. Fix $x\in O$ and choose $t_y$ carrying $x$ to each $y\in O$. If $g$ fixes $y$, appending $g$ after $t_y$ does not change the destination. The product $gt_y$ therefore retains enough information to recover both entries of $(g,y)$.
+
+  *The argument*
+
+  *Step 1.* For $(g,y)\in F_O$ we have $(gt_y)\cdot x=y$. The action law gives $g\cdot(t_y\cdot x)=g\cdot y=y$. Thus the orbit map at $x$ reads off the second coordinate from the product.
+
+  *Step 2.* For $a\in G$ put $z=a\cdot x$. Then $(at_z^{-1},z)\in F_O$. Indeed $z\in O$. Since $t_z^{-1}\cdot z=x$, the element $at_z^{-1}$ sends $z$ to $a\cdot x=z$. This is precisely the required fixing condition.
+
+  *Step 3.* The two assignments are inverse bijections. Starting with $a$ gives $(at_z^{-1})t_z=a$. Starting with $(g,y)$ gives $a=gt_y$ and hence $z=y$. The same chosen transporter is therefore used on the return trip, and $(gt_y)t_y^{-1}=g$.
+
+  *Step 4.* For finite $G$ and $X$, $|F|=|G||X/G|$. Project the pairs of [[grp.actions.fixing-pairs-count]] to their orbit labels. Every orbit occurs because $(e,y)$ is a fixing pair for every $y$. Choose the data separately on each of the finitely many orbits. By [[grp.order.uniform-fibres]] the whole set of fixing pairs is in bijection with $(X/G)\times G$. If $X$ is empty, both sets are empty. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Actions/OrbitFibres.lean
+  declaration: Arche.Lessons.Actions.OrbitFibres.overOrbit
+  scope: overOrbit uses the supplied family and checks membership and both composites. chosen and count assemble
+    all fibres for the finite consequence.
+references:
+- grp.actions.fixing-pairs-count
+- grp.order.uniform-fibres

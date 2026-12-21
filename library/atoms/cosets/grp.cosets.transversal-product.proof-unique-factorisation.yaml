@@ -3,15 +3,17 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof that the products of transversals form a transversal.**
+  *The idea*
 
-  *Idea.* Factor $g = sh$ along $S$, then $h = tk$ along $T$; each factorisation is unique.
+  Let $S,T$ be left transversals for $H$ in $G$ and $K$ in $H$ respectively, as in [[grp.cosets.transversal]]. Factor $g = sh$ along $S$, then $h = tk$ along $T$; each factorisation is unique.
 
-  By [[grp.cosets.transversal]], every $g \in G$ is $g = sh$ for exactly one pair $s \in S$, $h \in H$, and every $h \in H$ is $h = tk$ for exactly one pair $t \in T$, $k \in K$. So every $g \in G$ can be written $g = stk$ with $s \in S$, $t \in T$, $k \in K$. This expression is unique: if $stk = s't'k'$, then $tk$ and $t'k'$ lie in $H$, so uniqueness of the first factorisation gives $s = s'$ and $tk = t'k'$, and uniqueness of the second gives $t = t'$ and $k = k'$.
+  *The argument*
 
-  *The products are distinct.* If $st = s't'$, apply uniqueness to the element $st = st e = s't' e$: then $s = s'$ and $t = t'$.
+  *Step 1.* By [[grp.cosets.transversal-unique-factorisation]], every $g \in G$ is $g = sh$ for exactly one pair $s \in S$, $h \in H$, and every $h \in H$ is $h = tk$ for exactly one pair $t \in T$, $k \in K$. So every $g \in G$ can be written $g = stk$ with $s \in S$, $t \in T$, $k \in K$. This expression is unique: if $stk = s't'k'$, then $tk$ and $t'k'$ lie in $H$, so uniqueness of the first factorisation gives $s = s'$ and $tk = t'k'$, and uniqueness of the second gives $t = t'$ and $k = k'$.
 
-  *Each left coset of $K$ contains exactly one product.* Let $gK$ be a left coset and write $g = stk$. Then $gK = stkK = stK$, which contains $st$. If $s't' \in gK = stK$ as well, then $s't' = st k''$ for some $k'' \in K$, so the element $s't'$ has the two expressions $s' t' e$ and $s t k''$; by uniqueness $s' = s$ and $t' = t$. $\blacksquare$
+  *Step 2.* If $st = s't'$, apply uniqueness to the element $st = st e = s't' e$: then $s = s'$ and $t = t'$.
+
+  *Step 3.* Let $gK$ be a left coset and write $g = stk$. Then $gK = stkK = stK$, which contains $st$. If $s't' \in gK = stK$ as well, then $s't' = st k''$ for some $k'' \in K$, so the element $s't'$ has the two expressions $s' t' e$ and $s t k''$; by uniqueness $s' = s$ and $t' = t$. $\blacksquare$
 source:
   path: lessons/groups/cosets/03-index.md
   first: 197
@@ -23,6 +25,7 @@ proves: grp.cosets.transversal-product
 scope_review: reconciled
 references:
 - grp.cosets.transversal
+- grp.cosets.transversal-unique-factorisation
 annotations:
   uses_note:
   - '[[grp.cosets.transversal]].'
@@ -32,3 +35,35 @@ requires:
 - atom: grp.cosets.transversal-unique-factorisation
   capability: apply
   reason: Applies the unique decomposition successively in the two subgroup inclusions.
+title: Two successive factorisations
+gist: Products of successive representatives give a transversal for the whole tower.
+steps:
+- id: s1
+  output: Each $g\in G$ is uniquely $stk$.
+- id: s2
+  output: All the products $st$ are distinct.
+- id: s3
+  output: $ST$ meets every left coset of $K$ exactly once.
+hypotheses:
+- hypothesis: $K\le H\le G$
+  used_in:
+  - s1
+  - s3
+- hypothesis: $S,T$ are successive left transversals
+  used_in:
+  - s1
+techniques:
+- atom: tech.choose-a-transversal
+  citation: Choose representatives first in the group and then within the intermediate subgroup.
+  span: whole
+parts:
+- id: idea
+  title: The idea
+  reason: Each level contributes one representative.
+- id: argument
+  title: The argument
+  reason: Uniqueness of the two choices distinguishes the products before counting representatives.
+lean:
+  path: lean/Arche/Lessons/Cosets/Index.lean
+  declaration: Arche.Lessons.Cosets.Index.transversalProductByTwoFactorisations
+  scope: Products of representatives give the transversal by unique factorisations.

@@ -1,0 +1,83 @@
+id: grp.actions.two-sided-stabiliser.proof-solve-the-fixing-equation
+kind: proof
+cluster: actions
+status: draft
+title: Solving the fixing equation
+gist: Solving for the right coordinate gives a conjugation map, so the parametrisation preserves multiplication.
+requires:
+- atom: grp.actions.two-sided-stabiliser
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.actions.double-cosets
+  capability: apply
+  reason: Use the action with the second factor inverted.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Membership is the fixing equation.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Products of pairs are taken coordinatewise.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The second subgroup in the intersection is a conjugate of K.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.actions.two-sided-stabiliser
+steps:
+- id: solve
+  output: A pair fixes $g$ exactly when $k=g^{-1}hg$.
+- id: range
+  output: The possible first coordinates form $I_g=H\cap gKg^{-1}$.
+  after:
+  - solve
+- id: product
+  output: These inverse maps preserve products.
+  after:
+  - range
+hypotheses:
+- hypothesis: $H,K\le G$.
+  used_in:
+  - range
+  - product
+- hypothesis: The action is $(h,k)\cdot z=hzk^{-1}$.
+  used_in:
+  - solve
+- hypothesis: $g\in G$.
+  used_in:
+  - solve
+  - range
+  - product
+techniques:
+- atom: tech.expand-and-cancel
+  citation: Isolate the second coordinate.
+  span:
+  - solve
+parts:
+- id: idea
+  title: The idea
+  reason: Uniqueness suggests projecting to the first coordinate.
+- id: argument
+  title: The argument
+  reason: Membership must precede the check of the group law.
+body: |-
+  *The idea*
+
+  Let $H,K\le G$ act through $H\times K$ by $(h,k)\cdot z=hzk^{-1}$. For a fixed $g\in G$, the equation $hgk^{-1}=g$ leaves no choice for $k$ once $h$ is known. Its solution must still belong to $K$.
+
+  *The argument*
+
+  *Step 1.* A pair fixes $g$ exactly when $k=g^{-1}hg$. By [[grp.actions.stabiliser]], fixing $g$ under the action of [[grp.actions.double-cosets]] means $hgk^{-1}=g$. Multiply on the right by $k$ and on the left by $g^{-1}$. Both operations are reversible.
+
+  *Step 2.* The possible first coordinates form $I_g=H\cap gKg^{-1}$. We already need $h\in H$. The condition $g^{-1}hg\in K$ says exactly $h\in gKg^{-1}$. Conversely every $x\in I_g$ gives the fixing pair $(x,g^{-1}xg)$. This assignment and first projection undo one another.
+
+  *Step 3.* These inverse maps preserve products. As the intersection of two subgroups, $H$ and the conjugate subgroup $gKg^{-1}$, the set $I_g$ is a subgroup. The projection preserves multiplication by the direct product law. A bijective homomorphism has a homomorphic inverse, so the two maps give a group isomorphism. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Actions/GraphStabiliser.lean
+  declaration: Arche.Lessons.Actions.GraphStabiliser.project
+  scope: graph proves the fixing criterion with both membership tests. project is the multiplicative equivalence
+    with first projection. graphMultiplication checks the inverse formula directly.
+references:
+- grp.actions.double-cosets
+- grp.actions.stabiliser
+- grp.cosets.conjugation-preserves-structure

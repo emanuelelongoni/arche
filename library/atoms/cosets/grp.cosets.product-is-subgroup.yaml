@@ -3,15 +3,22 @@ kind: statement
 cluster: cosets
 status: draft
 body: |-
-  **Theorem (when the product is a subgroup).** For subgroups $H$ and $K$ of $G$ the following are equivalent:
+  *The core equivalence*
 
-  - (a) $HK$ is a subgroup of $G$;
-  - (b) $KH \subseteq HK$;
-  - (c) $HK \subseteq KH$;
-  - (d) $KH$ is a subgroup of $G$;
-  - (e) $HK = KH$.
+  Let $H,K$ be subgroups of a group $G$. The following conditions are equivalent.
 
-  When they hold, $HK$ is the join $\langle H, K \rangle$ of $H$ and $K$, the smallest subgroup of $G$ containing both.
+  - (a) $HK$ is a subgroup of $G$.
+  - (e) $HK=KH$.
+
+  *Equivalent tests*
+
+  For the same subgroups each of the following conditions is equivalent to (a) and (e).
+
+  - (b) $KH\subseteq HK$.
+  - (c) $HK\subseteq KH$.
+  - (d) $KH$ is a subgroup of $G$.
+
+  Whenever they hold, $HK=\langle H,K\rangle$, the smallest subgroup containing both factors.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 120
@@ -20,5 +27,24 @@ references: []
 relations:
 - relation: contrasts-with
   target: grp.foundations.false-join-is-product-set
-  reason: The join of H and K always contains HK, and the theorem says the two are equal exactly when
-    HK = KH; the false statement is the case where this condition is forgotten.
+  reason: The join of H and K always contains HK, and the theorem says the two are equal exactly when HK =
+    KH; the false statement is the case where this condition is forgotten.
+- relation: contrasts-with
+  target: grp.cosets.false-product-is-subgroup
+  reason: Permutability is necessary.
+- relation: contrasts-with
+  target: grp.cosets.false-product-size-divides-means-subgroup
+  reason: Divisibility cannot replace permutability.
+title: When a product is a subgroup
+gist: A product of subgroups is a subgroup precisely when the factors permute.
+parts:
+- id: core
+  title: The core equivalence
+  reason: This is the test one can use directly.
+- id: tests
+  title: Equivalent tests
+  reason: A one-sided inclusion may be easier to establish than equality.
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Interpret a product as a subset of the ambient group.

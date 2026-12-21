@@ -1,0 +1,109 @@
+id: grp.cosets.lagrange.proof-action-on-the-coset-space
+kind: proof
+cluster: cosets
+status: draft
+title: Lagrange by acting on the coset space
+gist: The identity coset has the whole coset space as its orbit and the original subgroup as its stabiliser.
+requires:
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Translate left cosets by group elements.
+- atom: grp.actions.orbit-stabiliser.proof-count-fibres
+  capability: reconstruct
+  reason: Counting fibres gives the needed orbit formula independently of Lagrange.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Compute the order of the acting group from one orbit.
+- atom: grp.cosets.left-right-bijection
+  capability: apply
+  reason: Inversion pairs left and right cosets.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Identify congruence with equality of cosets.
+- atom: grp.cosets.coset-partitions
+  capability: apply
+  reason: The equivalence classes are the partition into left cosets.
+relations:
+- relation: same-idea-as
+  target: grp.cosets.lagrange.proof-cosets-equal-size
+  reason: The orbit map has the cosets themselves as fibres.
+- relation: contrasts-with
+  target: grp.cosets.lagrange.proof-free-action
+  reason: That action uses the subgroup acting on the group instead of the group acting on cosets.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.cosets.lagrange
+steps:
+- id: classes
+  output: Congruence modulo $H$ is an equivalence relation with classes the left cosets.
+- id: action
+  output: The orbit of $H$ is $G/H$ and its stabiliser is $H$.
+  after:
+  - classes
+- id: count
+  output: Writing $m=[G:H]$, we have $|G|=m|H|$.
+  after:
+  - action
+- id: conclude
+  output: The order $|H|$ divides $|G|$ and both coset counts equal $|G|/|H|$.
+  after:
+  - count
+hypotheses:
+- hypothesis: $H\le G$.
+  used_in:
+  - classes
+  - action
+  - count
+  - conclude
+- hypothesis: $G$ is finite.
+  used_in:
+  - count
+  - conclude
+techniques:
+- atom: tech.act-on-cosets
+  citation: Use the identity coset as the base point.
+  span:
+  - action
+  - count
+- atom: tech.count-by-fibres
+  citation: Count the orbit map fibres by translation.
+  span:
+  - count
+parts:
+- id: idea
+  title: The idea
+  reason: The desired factors suggest an action.
+- id: argument
+  title: The argument
+  reason: The fibre proof of the orbit formula avoids dependence on Lagrange itself.
+body: |-
+  *The idea*
+
+  Let $H$ be a subgroup of a finite group $G$. Choose an action in which the two quantities in the product $[G:H]|H|$ occur as an orbit size and a stabiliser order. Left translation on $G/H$ does exactly this at the point $H$.
+
+  *The argument*
+
+  *Step 1.* Congruence modulo $H$ is an equivalence relation with classes the left cosets. Indeed $a^{-1}b\in H$ exactly when $aH=bH$ by [[grp.cosets.coset-equality]]. Equality of images is an equivalence relation. The class of $a$ is $aH$, since $a^{-1}b\in H$ says $b\in aH$, giving [[grp.cosets.coset-partitions]].
+
+  *Step 2.* The orbit of $H$ is $G/H$ and its stabiliser is $H$. Under [[grp.actions.coset-action]], $g$ takes $H$ to $gH$. This reaches every coset and returns to $H$ exactly when $g\in H$.
+
+  *Step 3.* Writing $m=[G:H]$, we have $|G|=m|H|$. Use [[grp.actions.orbit-stabiliser.proof-count-fibres]] for [[grp.actions.orbit-stabiliser-finite-count]]. It counts elements of $G$ according to the point they reach. The fibre over $gH$ is $\{u:uH=gH\}=gH$ itself, so we are counting the very partition used in [[grp.cosets.lagrange.proof-cosets-equal-size]]. Each fibre is a translate of the stabiliser and has its size by translation, independently of any divisibility conclusion. The $m$ fibres thus have $|H|$ elements each.
+
+  *Step 4.* The order $|H|$ divides $|G|$ and both coset counts equal $|G|/|H|$. The product proves divisibility. Divide by $|H|>0$ to recover $m$. Inversion sends $gH$ bijectively to $Hg^{-1}$ and pairs the two families by [[grp.cosets.left-right-bijection]]. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Cosets/Lagrange.lean
+  declaration: Arche.Lessons.Cosets.Lagrange.byCosetAction
+  scope: Proves congruence, classes, full orbit and stabiliser, applies orbitStabiliserCountByFibres with its
+    independent partition count, and uses invertClasses for right cosets.
+references:
+- grp.actions.coset-action
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbit-stabiliser.proof-count-fibres
+- grp.cosets.coset-equality
+- grp.cosets.coset-partitions
+- grp.cosets.lagrange.proof-cosets-equal-size
+- grp.cosets.left-right-bijection

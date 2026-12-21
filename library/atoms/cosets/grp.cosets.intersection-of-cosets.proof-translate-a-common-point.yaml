@@ -3,15 +3,19 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of the proposition on intersections of cosets.**
+  *The idea*
 
-  *Idea.* Membership of a coset is membership of the subgroup after translating back; and two cosets with a common point can both be renamed by that point.
+  Let $H,K$ be subgroups of a group $G$. Translate both cosets back by the same element. A common point supplies just such an element.
 
-  *Part 1.* Let $x \in G$. By [[grp.cosets.coset-equality]], $x \in a(H \cap K)$ if and only if $a^{-1} x \in H \cap K$, that is, if and only if $a^{-1} x \in H$ and $a^{-1} x \in K$, that is, if and only if $x \in aH$ and $x \in aK$.
+  *The argument*
 
-  *Part 2.* By [[grp.cosets.coset-equality]], $x$ and $y$ lie in the same left coset of $H \cap K$ if and only if $x^{-1} y \in H \cap K$. That holds if and only if $x^{-1} y \in H$ and $x^{-1} y \in K$, which by the same criterion says that $x$ and $y$ lie in the same left coset of $H$ and in the same left coset of $K$.
+  *Step 1.* $aH\cap aK=a(H\cap K)$. Membership of $x$ on either side says $a^{-1}x$ belongs to both subgroups.
 
-  *Part 3.* Suppose $c \in aH \cap bK$. Two left cosets of $H$ with a common element are equal ([[grp.cosets.coset]]), and $c \in cH$, so $aH = cH$; in the same way $bK = cK$. By Part 1, $aH \cap bK = cH \cap cK = c(H \cap K)$, a left coset of $H \cap K$. As for when the intersection is non-empty: an element of $aH \cap bK$ is $ah = bk$ with $h \in H$ and $k \in K$, and then $a^{-1} b = h k^{-1} \in HK$. Conversely, if $a^{-1} b = h k'$ with $h \in H$ and $k' \in K$, then $ah = b k'^{-1}$ lies in $aH$ and in $bK$. $\blacksquare$
+  *Step 2.* Two elements lie in one $(H\cap K)$-coset exactly when they agree modulo each subgroup. By [[grp.cosets.coset-equality]], $xH=yH$ and $xK=yK$ mean $x^{-1}y\in H$ and $x^{-1}y\in K$. Together these say $x^{-1}y\in H\cap K$, which by the same criterion is $x(H\cap K)=y(H\cap K)$.
+
+  *Step 3.* If $c\in aH\cap bK$, then $aH\cap bK=c(H\cap K)$. By [[grp.cosets.coset-partitions]] both cosets can be renamed using $c$.
+
+  *Step 4.* The intersection is nonempty exactly when $a^{-1}b\in HK$. From $ah=bk$ obtain $a^{-1}b=hk^{-1}$. Conversely $a^{-1}b=hu$ with $h\in H,u\in K$ gives $ah=bu^{-1}$. $\blacksquare$
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 164
@@ -28,6 +32,7 @@ scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.coset-equality
+- grp.cosets.coset-partitions
 - grp.foundations.intersection-of-subgroups
 annotations:
   uses_note:
@@ -38,3 +43,45 @@ requires:
 - atom: grp.cosets.coset-equality
   capability: apply
   reason: Replaces each original representative with a common point.
+title: Renaming both cosets
+gist: A common point translates the intersection of two cosets into the intersection of the subgroups.
+steps:
+- id: s1
+  output: $aH\cap aK=a(H\cap K)$.
+- id: s2
+  output: Two elements lie in one $(H\cap K)$-coset exactly when they agree modulo each subgroup.
+- id: s3
+  output: If $c\in aH\cap bK$, then $aH\cap bK=c(H\cap K)$.
+  after:
+  - s1
+- id: s4
+  output: The intersection is nonempty exactly when $a^{-1}b\in HK$.
+hypotheses:
+- hypothesis: $H,K\le G$
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $a,b\in G$
+  used_in:
+  - s1
+  - s3
+  - s4
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: Apply the membership test to the same difference for both subgroups.
+  span:
+  - s2
+parts:
+- id: idea
+  title: The idea
+  reason: A shared representative lets one translation undo both cosets.
+- id: argument
+  title: The argument
+  reason: The common representative gives the intersection formula before its existence is tested.
+lean:
+  path: lean/Arche/Lessons/Cosets/Poincare.lean
+  declaration: Arche.Lessons.Cosets.Poincare.commonRepresentativeIntersection
+  scope: The common translate, sameCosetOfIntersection, intersectionCosetRenamed and cosetsMeetIffDifferenceInProduct
+    give the three conclusions including the nonempty intersection test.

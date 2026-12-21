@@ -3,10 +3,17 @@ kind: problem
 cluster: actions
 status: draft
 body: |-
+  *The setting*
+
   True or false? Give a proof or a witness for each.
 
-  (a) Whenever a group of order $15$ acts on a set with $7$ elements, some point is fixed by every element of the group.
-  (b) Whenever a group of order $15$ acts on a set with $8$ elements, some point is fixed by every element of the group.
+  *(a)*
+
+  Whenever a group of order $15$ acts on a set with $7$ elements, some point is fixed by every element of the group.
+
+  *(b)*
+
+  Whenever a group of order $15$ acts on a set with $8$ elements, some point is fixed by every element of the group.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 389
@@ -16,3 +23,31 @@ task:
   marking: rule
   form: true-false
 references: []
+title: Fixed points of a group of order fifteen
+gist: Decide whether a common fixed point must exist on seven or on eight points.
+cue: unnamed
+difficulty:
+- idea
+- coordination
+exercises:
+- atom: grp.actions.orbit-equation
+  capability: select
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: select
+parts:
+- id: setting
+  title: The setting
+  reason: Both assertions ask whether a common fixed point is forced.
+- id: task-a
+  title: (a)
+  reason: Seven points give the first test.
+- id: task-b
+  title: (b)
+  reason: Changing only the set size tests the scope of the conclusion.
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The question concerns how group elements move points.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The claim distinguishes points unchanged by the action.

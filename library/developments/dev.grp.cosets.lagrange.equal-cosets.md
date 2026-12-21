@@ -124,7 +124,7 @@ The congruence modulo $H$ in the statement is the relation "same fibre of $\pi$"
 
 ::atom grp.cosets.lagrange.proof-cosets-equal-size
 
-The library's proof speaks of the blocks of a partition and adds up their sizes. It is the proof we have just given. The blocks are the fibres of $\pi$, and "the sum has $m$ terms, each equal to $|H|$" is part 2 of the counting principle. For the right cosets one uses the map $g \mapsto Hg$ in the same way, or passes from left to right cosets by inversion ([[grp.cosets.left-right-bijection]]).
+The sum over distinct left cosets is the same count. Each coset is one fibre of $\pi$, so the counting principle adds $m$ terms of size $|H|$. For the right cosets one uses the map $g \mapsto Hg$ in the same way, or passes from left to right cosets by inversion ([[grp.cosets.left-right-bijection]]).
 
 ::check check-06
 
@@ -161,6 +161,8 @@ is a bijection.
 Section 3 tells us how such a $\beta_C$ can be chosen. Pick a representative $t$ of $C$ and take the inverse of $\lambda_t$, that is, $\beta_C(x) = t^{-1} x$. So the choice that is needed is one element in each coset, and such a choice has a name.
 
 ::atom grp.cosets.transversal
+
+::atom grp.cosets.transversal-unique-factorisation
 
 ::atom grp.cosets.transversal.proof-one-representative-per-coset
 

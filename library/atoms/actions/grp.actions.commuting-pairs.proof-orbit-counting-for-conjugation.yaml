@@ -3,11 +3,19 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of [[grp.actions.commuting-pairs]]: orbit counting for conjugation.**
+  *The idea*
 
-  *Idea.* Under conjugation, the points fixed by $x$ are the elements commuting with $x$, and the orbits are the classes.
+  Commuting pairs are exactly the fixing pairs for conjugation. Burnside counts these from the orbit labels.
 
-  Let $G$ act on itself by conjugation, $x \cdot y = x y x^{-1}$ ([[grp.actions.conjugation-action]]). The orbits are the conjugacy classes ([[grp.actions.conjugacy-class]]), so there are $k$ of them. An element $x$ fixes $y$ when $x y x^{-1} = y$, that is when $xy = yx$; so $\mathrm{Fix}(x) = C_G(x)$ ([[grp.cosets.centraliser]]). The number of commuting pairs is therefore $\sum_{x} |C_G(x)| = \sum_x |\mathrm{Fix}(x)|$, and by [[grp.actions.orbit-counting]] this is $k |G|$. $\blacksquare$
+  *The argument*
+
+  *Step 1.* The action has $k$ orbits. Let $G$ act by $x\cdot y=xyx^{-1}$ as in [[grp.actions.conjugation-action]]. Its orbits are the conjugacy classes.
+
+  *Step 2.* The fixed set of $x$ is $C_G(x)$. The equation $xyx^{-1}=y$ is equivalent to $xy=yx$.
+
+  *Step 3.* There are $k|G|$ commuting pairs. The sum of the fixed-set sizes counts these pairs. By [[grp.actions.orbit-counting]] this sum is the number of orbits times the group order.
+
+  *Step 4.* The average centraliser order is $k$ and the commuting probability is $k/|G|$. Divide the count by $|G|$ for the average and by $|G|^2$ for the probability. $\blacksquare$
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 323
@@ -35,8 +43,7 @@ references:
 - grp.cosets.centraliser
 annotations:
   uses_note:
-  - '[[grp.actions.conjugation-action]], [[grp.actions.conjugacy-class]], [[grp.cosets.centraliser]],
-    [[grp.actions.orbit-counting]].'
+  - '[[grp.actions.conjugation-action]], [[grp.actions.conjugacy-class]], [[grp.cosets.centraliser]], [[grp.actions.orbit-counting]].'
   packaging:
   - Direct.
 requires:
@@ -49,3 +56,44 @@ requires:
 - atom: grp.actions.orbit-counting
   capability: apply
   reason: Use the orbit count to evaluate the sum of the centraliser orders.
+title: Applying Burnside to conjugation
+gist: The fixed points of conjugation count commuting partners, so averaging counts classes.
+steps:
+- id: s1
+  output: The action has $k$ orbits.
+- id: s2
+  output: The fixed set of $x$ is $C_G(x)$.
+- id: s3
+  output: There are $k|G|$ commuting pairs.
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The average centraliser order is $k$ and the commuting probability is $k/|G|$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: $G$ is finite
+  used_in:
+  - s3
+  - s4
+- hypothesis: $G$ has $k$ conjugacy classes
+  used_in:
+  - s1
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: Average centraliser orders for conjugation on the group.
+  span:
+  - s3
+parts:
+- id: idea
+  title: The idea
+  reason: Commuting partners are precisely the fixed points to average.
+- id: argument
+  title: The argument
+  reason: The average becomes an integer count of pairs after multiplication by the group order.
+lean:
+  path: lean/Arche/Lessons/Actions/Projection.lean
+  declaration: Arche.Lessons.Actions.Projection.burnsideCommuting
+  scope: Conjugation identifies the orbit relation with conjugacy. The fixed-pair equivalence and Burnside
+    sum give the count. The two rational divisions give the mean number of commuting partners and probability.

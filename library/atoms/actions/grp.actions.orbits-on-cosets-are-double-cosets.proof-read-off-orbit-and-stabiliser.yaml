@@ -3,35 +3,47 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of [[grp.actions.orbits-on-cosets-are-double-cosets]].**
+  *The idea*
 
-  *Idea.* Restricting the action on $G/K$ to $H$ is still an action; its orbits are sets of cosets whose unions are the double cosets, and its stabilisers are the stabilisers in $G$ cut down to $H$.
+  An orbit is a collection of cosets. Take its union to return to the group, then check whether the union remembers the orbit.
 
-  *Part 1.* The rule $h \cdot gK = hgK$ is the action of [[grp.actions.coset-action]] with only elements of $H$ acting, so it is an action of $H$; its orbit of $gK$ is $\lbrace hgK : h \in H \rbrace$ by definition, and the union of these cosets is $\lbrace hgk : h \in H, k \in K \rbrace = HgK$. Every double coset $HgK$ is the union of the orbit of $gK$. Conversely the orbit $\mathcal{O}$ can be recovered from its union $U$: a left coset $cK$ with $cK \subseteq U$ meets some $hgK$ in $\mathcal{O}$, and two left cosets that meet are equal ([[grp.cosets.coset]]), so $cK \in \mathcal{O}$; thus $\mathcal{O}$ is the set of left cosets of $K$ inside $U$. So $\mathcal{O} \mapsto \bigcup \mathcal{O}$ is injective, and it is a bijection onto the set of double cosets. The orbits partition $G/K$ and the cosets partition $G$, so the double cosets partition $G$.
+  *The argument*
 
-  *Part 2.* An element $h \in H$ fixes $gK$ exactly when it lies in $gKg^{-1}$, by part 4 of [[grp.actions.coset-action]]. So the stabiliser of $gK$ in $H$ is $H \cap gKg^{-1}$, and by the orbit–stabiliser theorem for $H$ ([[grp.actions.orbit-stabiliser-index]]) the orbit has $[H : H \cap gKg^{-1}]$ points.
+  *Step 1.* $h\cdot gK=hgK$ defines a left action of $H$. Restrict [[grp.actions.coset-action]] to $H$. Its identity and composition laws are unchanged.
 
-  *Part 3.* $HgK$ is the disjoint union of the cosets in the orbit of $gK$, each with $|K|$ elements; if $H$ and $K$ are finite, Lagrange's theorem in $H$ ([[grp.cosets.lagrange]]) gives $|HgK| = |K| \cdot |H| / |H \cap gKg^{-1}|$. If $[G:K]$ is finite, the orbits of $H$ partition the $[G:K]$ points of $G/K$ ([[grp.actions.orbits-partition]]), and adding the orbit sizes over representatives $g_1, \dots, g_m$ of the double cosets gives $[G:K] = \sum_{i=1}^{m} [H : H \cap g_i K g_i^{-1}]$. $\blacksquare$
+  *Step 2.* The union of the orbit of $gK$ is $HgK$. The orbit lists the cosets $hgK$, so its union consists of the products $hgk$.
+
+  *Step 3.* The union determines the orbit uniquely. Any coset contained in the union meets one of its cosets and therefore equals it by [[grp.cosets.coset-partitions]]. Conversely every coset of the orbit is contained in the union.
+
+  *Step 4.* The double cosets partition $G$. The orbits partition $G/K$ and its cosets partition $G$. Taking unions therefore preserves coverage and disjointness. Each double coset occurs.
+
+  *Step 5.* The stabiliser is $H\cap gKg^{-1}$. For $h\in H$, fixing $gK$ means $hgK=gK$. By [[grp.cosets.coset-equality]] this means $g^{-1}hg\in K$, or equivalently $h\in gKg^{-1}$. Intersecting with $H$ imposes both conditions.
+
+  *Step 6.* The orbit has size $[H:H\cap gKg^{-1}]$. Apply [[grp.actions.orbit-stabiliser-index]] to the restricted action.
+
+  *Step 7.* For finite $H,K$, $|HgK|=|H|\,|K|/|H\cap gKg^{-1}|$. Each coset contributes $|K|$ points by [[grp.cosets.cosets-same-size]]. The cosets are disjoint, so their union has size $[H:H\cap gKg^{-1}]|K|$. By [[grp.cosets.lagrange]] inside $H$ the index is $|H|/|H\cap gKg^{-1}|$. This uses no finiteness of $G$.
+
+  *Step 8.* For finite $[G:K]$, $[G:K]=\sum_{g\in R}[H:H\cap gKg^{-1}]$. Choose one representative $g$ per double coset. The $gK$ now represent distinct orbits and exhaust them. Add their sizes. $\blacksquare$
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 464
   last: 477
 cited_uses:
 - atom: grp.actions.coset-action
-  citation: '[[grp.actions.coset-action]], [[grp.cosets.coset]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbits-partition]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.actions.coset-action]], [[grp.cosets.coset-partitions]], [[grp.actions.orbit-stabiliser-index]],
+    [[grp.actions.orbits-partition]], [[grp.cosets.lagrange]].'
 - atom: grp.actions.orbit-stabiliser-index
-  citation: '[[grp.actions.coset-action]], [[grp.cosets.coset]], [[grp.actions.orbit-stabiliser-index]],
+  citation: '[[grp.actions.coset-action]], [[grp.cosets.coset-partitions]], [[grp.actions.orbit-stabiliser-index]],
     [[grp.actions.orbits-partition]], [[grp.cosets.lagrange]].'
 - atom: grp.actions.orbits-partition
-  citation: '[[grp.actions.coset-action]], [[grp.cosets.coset]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbits-partition]],
-    [[grp.cosets.lagrange]].'
-- atom: grp.cosets.coset
-  citation: '[[grp.actions.coset-action]], [[grp.cosets.coset]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbits-partition]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.actions.coset-action]], [[grp.cosets.coset-partitions]], [[grp.actions.orbit-stabiliser-index]],
+    [[grp.actions.orbits-partition]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.coset-partitions
+  citation: '[[grp.actions.coset-action]], [[grp.cosets.coset-partitions]], [[grp.actions.orbit-stabiliser-index]],
+    [[grp.actions.orbits-partition]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.lagrange
-  citation: '[[grp.actions.coset-action]], [[grp.cosets.coset]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbits-partition]],
-    [[grp.cosets.lagrange]].'
+  citation: '[[grp.actions.coset-action]], [[grp.cosets.coset-partitions]], [[grp.actions.orbit-stabiliser-index]],
+    [[grp.actions.orbits-partition]], [[grp.cosets.lagrange]].'
 proves: grp.actions.orbits-on-cosets-are-double-cosets
 scope_review: reconciled
 references:
@@ -39,30 +51,133 @@ references:
 - grp.actions.orbit-stabiliser-index
 - grp.actions.orbits-on-cosets-are-double-cosets
 - grp.actions.orbits-partition
-- grp.cosets.coset
+- grp.cosets.coset-equality
+- grp.cosets.coset-partitions
+- grp.cosets.cosets-same-size
 - grp.cosets.lagrange
 annotations:
   uses_note:
-  - '[[grp.actions.coset-action]], [[grp.cosets.coset]], [[grp.actions.orbit-stabiliser-index]], [[grp.actions.orbits-partition]],
-    [[grp.cosets.lagrange]].'
+  - '[[grp.actions.coset-action]], [[grp.cosets.coset-partitions]], [[grp.actions.orbit-stabiliser-index]],
+    [[grp.actions.orbits-partition]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct.
 requires:
-- atom: grp.actions.left-coset-action-transitive
+- atom: grp.actions.coset-action
   capability: apply
-  reason: Restrict the action to H and intersect the ambient stabiliser with H.
-- atom: grp.cosets.cosets-characterised
+  reason: Restrict the action to the first subgroup.
+- atom: grp.cosets.coset-partitions
   capability: apply
-  reason: Recover each orbit from its union because two intersecting left cosets coincide.
+  reason: Meeting cosets coincide.
 - atom: grp.actions.orbit-stabiliser-index
   capability: apply
-  reason: Compute the number of constituent cosets by the index of their stabiliser in H.
+  reason: Identify the orbit size.
 - atom: grp.cosets.cosets-same-size
   capability: apply
-  reason: Each K-coset in the orbit contributes |K| elements.
+  reason: Count each block.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: Compute the stabiliser index in finite H by dividing its order by the stabiliser order.
+  reason: Convert the index inside H into orders.
 - atom: grp.actions.orbits-partition
   capability: apply
-  reason: Partition the full coset space so summing the orbit indices gives the index of K.
+  reason: Sum over distinct orbits.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Being fixed by h is equality of the initial and translated cosets.
+title: Reading the orbit and stabiliser
+gist: Orbits of the left subgroup on the coset space give a disjoint decomposition and size formula for double
+  cosets.
+steps:
+- id: restrict
+  output: $h\cdot gK=hgK$ defines a left action of $H$.
+- id: p1
+  output: The union of the orbit of $gK$ is $HgK$.
+  after:
+  - restrict
+- id: p2
+  output: The union determines the orbit uniquely.
+  after:
+  - p1
+- id: p3
+  output: The double cosets partition $G$.
+  after:
+  - p1
+  - p2
+- id: p4
+  output: The stabiliser is $H\cap gKg^{-1}$.
+  after:
+  - restrict
+- id: index
+  output: The orbit has size $[H:H\cap gKg^{-1}]$.
+  after:
+  - p4
+- id: p5
+  output: For finite $H,K$, $|HgK|=|H|\,|K|/|H\cap gKg^{-1}|$.
+  after:
+  - index
+  - p1
+- id: p6
+  output: For finite $[G:K]$, $[G:K]=\sum_{g\in R}[H:H\cap gKg^{-1}]$.
+  after:
+  - p2
+  - p3
+  - index
+hypotheses:
+- hypothesis: $H$ is a subgroup of $G$.
+  used_in:
+  - restrict
+  - p1
+  - p3
+  - p4
+  - index
+  - p5
+  - p6
+  note: Restriction gives an action of a group. Its orbits partition the coset set and their sizes are indices
+    in this group.
+- hypothesis: $K$ is a subgroup of $G$.
+  used_in:
+  - restrict
+  - p1
+  - p2
+  - p3
+  - p4
+  - index
+  - p5
+  - p6
+  note: The action is on left cosets of K. These partition G and equality of cosets gives the stabiliser needed
+    for the index.
+- hypothesis: $H$ and $K$ are finite.
+  used_in:
+  - p5
+  note: Only the conversion to a quotient of orders uses these finiteness assumptions.
+- hypothesis: $[G:K]$ is finite.
+  used_in:
+  - p6
+  note: There are finitely many cosets to count by orbits.
+- hypothesis: $G$ is finite.
+  used_in: []
+  note: No count requires finiteness of the ambient group.
+techniques:
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: Restrict left translation to the subgroup acting on the cosets.
+  span: whole
+- atom: tech.sum-over-orbits
+  citation: The cosets in one orbit contribute their common size to the union.
+  span:
+  - p6
+- atom: tech.partition-and-compare-sizes
+  span:
+  - p5
+  citation: Each coset in this orbit contributes the same number of elements.
+parts:
+- id: idea
+  title: The idea
+  reason: Moving cosets retains the partition inside a double coset.
+- id: argument
+  title: The argument
+  reason: Computing a stabiliser gives the number of pieces before their sizes are added.
+lean:
+  path: lean/Arche/Lessons/Actions/Projection.lean
+  declaration: Arche.Lessons.Actions.Projection.preimage
+  scope: The restricted coset action, preimage and recover identify the union and recover its orbit. partition,
+    stabilizerMeet and orbitIndex establish the partition, stabiliser and actual bijection. splitBlock and
+    blockSize count by cosets when H and K are finite. indexSum sums the orbits for finite G/K.

@@ -3,19 +3,19 @@ kind: statement
 cluster: cosets
 status: draft
 body: |-
-  **Theorem (the product formula).** Let $H$ and $K$ be subgroups of a group $G$.
+  *1. The decomposition*
 
-  1. *Cosets.* $HK$ is the union of the left cosets $hK$ with $h \in H$, and the rule $h(H \cap K) \mapsto hK$ is a bijection from the left cosets of $H \cap K$ in $H$ to the left cosets of $K$ contained in $HK$. So $HK$ is a union of exactly $[H : H \cap K]$ left cosets of $K$.
-  2. *The count.* If $H$ and $K$ are finite, then
-  $$|HK| = \frac{|H| \cdot |K|}{|H \cap K|} ,$$
-  whether or not $HK$ is a subgroup. In particular, if $H \cap K = \lbrace e \rbrace$ then $|HK| = |H| \cdot |K|$.
+  Let $H,K$ be subgroups of a group $G$. By [[grp.cosets.index-of-intersection]], $h(H\cap K)\mapsto hK$ bijects $H/(H\cap K)$ with the left $K$-cosets contained in $HK$. Their union is $HK=\bigcup_{h\in H}hK$, a disjoint union when each of the $[H:H\cap K]$ distinct cosets is taken once.
 
-  Part 1 holds in every group. The group $G$ itself need not be finite in part 2.
+  *2. The count*
+
+  If $H,K$ are finite subgroups of any group $G$, then $|HK|=|H|\,|K|/|H\cap K|$, even when $HK$ is not a subgroup. In particular $|HK|=|H|\,|K|$ when $H\cap K=\{e\}$.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 110
   last: 119
-references: []
+references:
+- grp.cosets.index-of-intersection
 requires:
 - atom: grp.cosets.product-set
   capability: read
@@ -23,3 +23,16 @@ requires:
 - atom: grp.cosets.index
   capability: read
   reason: The number of cosets in the formula is an index in a factor subgroup.
+title: The size of a subgroup product
+gist: The intersection controls the number of distinct cosets in a product of subgroups.
+parts:
+- id: cosets
+  title: 1. The decomposition
+  reason: The correspondence needs no finite orders.
+- id: count
+  title: 2. The count
+  reason: Finite factors give a numerical size for each piece.
+relations:
+- relation: illuminates
+  target: grp.order.uniform-fibres
+  reason: Two finite fibre counts compare the sizes of H and HK.

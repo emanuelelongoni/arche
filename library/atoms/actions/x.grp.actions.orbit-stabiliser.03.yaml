@@ -3,10 +3,17 @@ kind: problem
 cluster: actions
 status: draft
 body: |-
+  *The setting*
+
   A regular dodecahedron has $12$ faces, each a regular pentagon, and $20$ vertices; three faces meet at each vertex. Take as known that for any two faces some rotation of space carries the solid to itself and the first face to the second, and that a rotation by a fifth of a turn about the axis through the centre of the solid and the centre of any face carries the solid to itself.
 
-  (a) How many rotations of space, the identity included, carry the dodecahedron to itself?
-  (b) Without assuming anything further about the solid, find the size of the orbit of a vertex under these rotations.
+  *(a)*
+
+  How many rotations of space, the identity included, carry the dodecahedron to itself?
+
+  *(b)*
+
+  Without assuming anything further about the solid, find the size of the orbit of a vertex under these rotations.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 366
@@ -16,3 +23,28 @@ task:
   marking: rule
   form: compute
 references: []
+title: Counting rotations of a dodecahedron
+gist: Count the rotations of the solid and decide whether any vertex can be carried to any other.
+cue: hinted
+difficulty:
+- idea
+- coordination
+exercises:
+- atom: grp.actions.stabiliser
+  capability: apply
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: select
+parts:
+- id: setting
+  title: The setting
+  reason: The given rotations specify what may be assumed about the faces.
+- id: task-a
+  title: (a)
+  reason: A face gives access to the order of the rotation group.
+- id: task-b
+  title: (b)
+  reason: With that order known the vertex question can be addressed independently.
+requires:
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Fixing a face allows a rotation within it.

@@ -1,0 +1,90 @@
+id: grp.actions.double-cosets-by-orbit-counting.proof-two-sided-action
+kind: proof
+cluster: actions
+status: draft
+title: Averaging over the two-sided action
+gist: A fixing triple has just one possible right multiplier, so the fixed-point sum counts pairs.
+requires:
+- atom: grp.actions.double-cosets-by-fixing-pairs
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.actions.double-cosets
+  capability: apply
+  reason: Identify the orbits of the two-sided action.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: Average the numbers of fixed elements over the acting group.
+- atom: grp.actions.two-sided-stabiliser
+  capability: apply
+  reason: The graph description determines the missing coordinate uniquely.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The acting group has order equal to the product of the two subgroup orders.
+relations:
+- relation: same-idea-as
+  target: grp.actions.double-cosets-by-orbit-counting.proof-count-orbits-on-cosets
+  reason: A surviving pair names a representative of a fixed coset. Inserting the unique right multiplier gives
+    a fixing triple.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.actions.double-cosets-by-fixing-pairs
+steps:
+- id: average
+  output: The number of double cosets is the number of triples $(h,k,g)$ with $hgk^{-1}=g$ divided by $|H||K|$.
+- id: eliminate
+  output: For given $h$ and $g$ the only possible $k$ is $g^{-1}hg$.
+  after:
+  - average
+- id: count
+  output: The required number is $|P|/(|H||K|)$ for $P=\{(h,g)\in H\times G:g^{-1}hg\in K\}$.
+  after:
+  - average
+  - eliminate
+hypotheses:
+- hypothesis: $G$ is finite.
+  used_in:
+  - average
+- hypothesis: $H,K\le G$.
+  used_in:
+  - average
+  - eliminate
+  - count
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: Average the fixed-point counts for the two-sided action.
+  span:
+  - average
+  - count
+- atom: tech.expand-and-cancel
+  citation: Solve for the right multiplier.
+  span:
+  - eliminate
+parts:
+- id: idea
+  title: The idea
+  reason: The acting group suggests counting triples.
+- id: argument
+  title: The argument
+  reason: The average can be simplified only after the missing coordinate is recovered uniquely.
+body: |-
+  *The idea*
+
+  Let $H,K$ be subgroups of a finite group $G$. In the action $(h,k)\cdot g=hgk^{-1}$ we can count the fixed points of every pair $(h,k)$ together. This gives triples. Solving the fixing equation removes one coordinate without losing information.
+
+  *The argument*
+
+  *Step 1.* The number of double cosets is the number of triples $(h,k,g)$ with $hgk^{-1}=g$ divided by $|H||K|$. The orbits are the double cosets by [[grp.actions.double-cosets]]. In [[grp.actions.orbit-counting]] each fixed $g$ contributes one triple for its acting element $(h,k)\in H\times K$. The denominator is the order of this direct product.
+
+  *Step 2.* For given $h$ and $g$ the only possible $k$ is $g^{-1}hg$. Rearrange the equation as $hg=gk$. By [[grp.actions.two-sided-stabiliser]], the resulting element furnishes a fixing pair precisely when it belongs to $K$.
+
+  *Step 3.* The required number is $|P|/(|H||K|)$ for $P=\{(h,g)\in H\times G:g^{-1}hg\in K\}$. Forgetting $k$ sends each triple to $P$. Inserting $g^{-1}hg$ recovers a triple from every pair in $P$, and the two operations are inverse. Substitute this count into the average. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Actions/TwoSidedCounting.lean
+  declaration: Arche.Lessons.Actions.TwoSidedCounting.burnside
+  scope: orbits identifies the orbit quotient, discard deletes the forced coordinate by the graph lemma, and
+    burnside applies the fixed-point sum to the two-sided action. Only the finite pair formula is claimed.
+references:
+- grp.actions.double-cosets
+- grp.actions.orbit-counting
+- grp.actions.two-sided-stabiliser

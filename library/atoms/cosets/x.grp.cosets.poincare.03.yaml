@@ -3,13 +3,23 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
+  *The setting*
+
   In $G = \mathbb{Z} \times \mathbb{Z}$ under addition let
 
   $$H = \lbrace (x, y) : x \text{ even} \rbrace, \qquad K = \lbrace (x, y) : y \text{ even} \rbrace, \qquad L = \lbrace (x, y) : x + y \text{ even} \rbrace .$$
 
-  (a) Find the indices of $H$, $K$, $L$, of the three intersections of two of them, and of $H \cap K \cap L$.
-  (b) For which of the four intersections is the index the product of the indices of the subgroups intersected?
-  (c) Find $(H \cap K) + L$.
+  *(a)*
+
+  Find the indices of $H$, $K$, $L$, of the three intersections of two of them, and of $H \cap K \cap L$.
+
+  *(b)*
+
+  For which of the four intersections is the index the product of the indices of the subgroups intersected?
+
+  *(c)*
+
+  Find $(H \cap K) + L$.
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 459
@@ -19,3 +29,29 @@ task:
   marking: rule
   form: compute
 references: []
+title: Three parity conditions
+gist: Compare pairwise constraints and simultaneous constraints in the integer lattice.
+cue: unnamed
+difficulty:
+- idea
+- coordination
+exercises:
+- atom: grp.cosets.poincare
+  capability: apply
+parts:
+- id: setting
+  title: The setting
+  reason: Each subgroup imposes a parity constraint.
+- id: task-a
+  title: (a)
+  reason: Count the indices before comparing them.
+- id: task-b
+  title: (b)
+  reason: Determine when those counts reach the products.
+- id: task-c
+  title: (c)
+  reason: The final sum tests how the third constraint interacts with the first two.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The indices count cosets of the specified subgroups.

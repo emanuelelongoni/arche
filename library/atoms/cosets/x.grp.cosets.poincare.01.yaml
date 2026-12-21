@@ -3,9 +3,13 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
-  (a) Find $[\mathbb{Z} : 6\mathbb{Z} \cap 10\mathbb{Z}]$ and $[\mathbb{Z} : 6\mathbb{Z} \cap 35\mathbb{Z}]$, compare each with the product of the two indices, and find $6\mathbb{Z} + 10\mathbb{Z}$ and $6\mathbb{Z} + 35\mathbb{Z}$.
+  *(a)*
 
-  (b) A group $G$ of order $30$ has a subgroup $H$ of order $10$ and a subgroup $K$ of order $6$. Find $|H \cap K|$ and the number of elements of the product set $HK$.
+  Find $[\mathbb{Z} : 6\mathbb{Z} \cap 10\mathbb{Z}]$ and $[\mathbb{Z} : 6\mathbb{Z} \cap 35\mathbb{Z}]$, compare each with the product of the two indices, and find $6\mathbb{Z} + 10\mathbb{Z}$ and $6\mathbb{Z} + 35\mathbb{Z}$.
+
+  *(b)*
+
+  A group $G$ of order $30$ has a subgroup $H$ of order $10$ and a subgroup $K$ of order $6$. Find $|H \cap K|$ and the number of elements of the product set $HK$.
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 402
@@ -15,3 +19,25 @@ task:
   marking: rule
   form: compute
 references: []
+title: Indices in $\mathbb Z$ and in a group of order thirty
+gist: Compare intersection indices with the products of the individual indices.
+cue: unnamed
+difficulty:
+- notation
+- coordination
+exercises:
+- atom: grp.cosets.poincare
+  capability: apply
+- atom: grp.cosets.coprime-indices
+  capability: select
+parts:
+- id: task-a
+  title: (a)
+  reason: Integer multiples give a direct index computation.
+- id: task-b
+  title: (b)
+  reason: The order-thirty example supplies only subgroup orders.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The indices count cosets of the specified subgroups.

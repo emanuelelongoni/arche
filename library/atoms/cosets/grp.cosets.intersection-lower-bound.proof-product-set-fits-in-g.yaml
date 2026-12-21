@@ -3,14 +3,21 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof that large subgroups meet.**
+  *The idea*
 
-  *Idea.* The product set $HK$ is a subset of $G$, and the product formula says how large it is.
+  A small intersection makes the product large. Compare its size with the available space in the group. Equivalently, if the intersection were trivial, multiplication would inject $H\times K$ into $G$.
 
-  Let $G$ be finite. $HK \subseteq G$, so $|HK| \le |G|$. By the product formula [[grp.cosets.product-formula]], $|H| \cdot |K| / |H \cap K| \le |G|$, that is, $|H \cap K| \ge |H| \cdot |K| / |G|$. If $|H| \cdot |K| > |G|$, the right side is greater than $1$, so $H \cap K$ has more than one element. $\blacksquare$
+  The same bound can be read from the injection $h(H\cap K)\mapsto hK$ of [[grp.cosets.index-of-intersection]]. For a finite group $G$ this gives $|H|/|H\cap K|\le |G|/|K|$. This is the coset count in [[grp.cosets.product-formula.proof-count-cosets-of-k-in-hk]] read as an inequality.
 
+  *The argument*
 
-  No second proof with a different idea is given. The natural alternative, the injection $h(H \cap K) \mapsto hK$ of [[grp.cosets.index-of-intersection]], gives $|H| / |H \cap K| \le |G| / |K|$; that is the argument of [[grp.cosets.product-formula.proof-count-cosets-of-k-in-hk]], read as an inequality.
+  *Step 1.* $|HK|\le |G|$. Every product belongs to $G$, so $HK\subseteq G$.
+
+  *Step 2.* $|H|\,|K|/|H\cap K|\le |G|$. Substitute [[grp.cosets.product-formula]] for the left side.
+
+  *Step 3.* $|H\cap K|\ge |H|\,|K|/|G|$. Both $H\cap K$ and $G$ contain $e$, so multiplication and division by their orders preserve the inequality.
+
+  *Step 4.* If $|H|\,|K|>|G|$, the intersection is nontrivial. The lower bound is then greater than one. $\blacksquare$
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 264
@@ -33,3 +40,49 @@ requires:
 - atom: grp.cosets.product-formula
   capability: apply
   reason: Computes the size of the product set inside the ambient finite group.
+title: Fitting the product inside the group
+gist: The product fits inside the group, giving a lower bound for the intersection order.
+steps:
+- id: s1
+  output: $|HK|\le |G|$.
+- id: s2
+  output: $|H|\,|K|/|H\cap K|\le |G|$.
+  after:
+  - s1
+- id: s3
+  output: $|H\cap K|\ge |H|\,|K|/|G|$.
+  after:
+  - s2
+- id: s4
+  output: If $|H|\,|K|>|G|$, the intersection is nontrivial.
+  after:
+  - s3
+hypotheses:
+- hypothesis: $H,K\subseteq G$.
+  used_in:
+  - s1
+- hypothesis: $H,K$ are subgroups of $G$.
+  used_in:
+  - s2
+- hypothesis: $G$ is finite.
+  used_in:
+  - s1
+  - s2
+  - s3
+parts:
+- id: idea
+  title: The idea
+  reason: The product formula trades a smaller overlap for a larger product.
+- id: argument
+  title: The argument
+  reason: The ambient order limits the product before any division is made.
+lean:
+  path: lean/Arche/Lessons/Cosets/SubgroupProducts.lean
+  declaration: Arche.Lessons.Cosets.SubgroupProducts.intersectionLowerBoundByFitsInGroup
+  scope: Subset bound, product count and strict consequence.
+techniques:
+- atom: tech.product-set-too-big
+  span:
+  - s1
+  - s4
+  citation: The product must fit in the ambient group.

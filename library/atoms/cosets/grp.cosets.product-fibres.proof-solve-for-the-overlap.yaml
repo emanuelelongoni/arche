@@ -3,23 +3,25 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of [[grp.cosets.product-fibres]], by solving for the overlap.**
+  *The idea*
 
-  *Idea.* From $hk = h'k'$, the element $h^{-1} h' = k k'^{-1}$ is written once with letters from $H$ and once with letters from $K$, so it lies in both.
+  Let $H,K$ be subgroups of a group $G$. From $hk = h'k'$, the element $h^{-1} h' = k k'^{-1}$ is written once with letters from $H$ and once with letters from $K$, so it lies in both.
 
-  *Step 1. The correction factor lies in $H$.* Suppose $hk = h'k'$, and let $x = h^{-1} h'$. Then $x \in H$, because $h$ and $h'$ do and $H$ is closed under inverses and products.
+  *The argument*
 
-  *Step 2. The same factor is a quotient of letters from $K$.* Multiplying $hk = h'k'$ on the left by $h^{-1}$ and on the right by $k'^{-1}$ gives $k k'^{-1} = h^{-1} h' = x$.
+  *Step 1.* Suppose $hk = h'k'$, and let $x = h^{-1} h'$. Then $x \in H$, because $h$ and $h'$ do and $H$ is closed under inverses and products.
 
-  *Step 3. So the factor lies in $H \cap K$.* Since $k, k' \in K$ and $K$ is closed under inverses and products, $x = k k'^{-1} \in K$. Hence $x \in H \cap K$.
+  *Step 2.* Multiplying $hk = h'k'$ on the left by $h^{-1}$ and on the right by $k'^{-1}$ gives $k k'^{-1} = h^{-1} h' = x$.
 
-  *Step 4. The second pair is the first, moved by $x$.* By the definition of $x$, $h' = hx$. And $k' = h'^{-1} h k = (hx)^{-1} h k = x^{-1} h^{-1} h k = x^{-1} k$.
+  *Step 3.* Since $k, k' \in K$ and $K$ is closed under inverses and products, $x = k k'^{-1} \in K$. Hence $x \in H \cap K$.
 
-  *Step 5. Conversely, moving by any $x \in H \cap K$ gives a pair in $H \times K$.* Let $x \in H \cap K$, $h' = hx$ and $k' = x^{-1} k$. Then $h' \in H$ and $k' \in K$, since $x \in H$, $x^{-1} \in K$, and both subgroups are closed under products.
+  *Step 4.* By the definition of $x$, $h' = hx$. And $k' = h'^{-1} h k = (hx)^{-1} h k = x^{-1} h^{-1} h k = x^{-1} k$.
 
-  *Step 6. The moved pair has the same product.* $h'k' = h x x^{-1} k = hk$.
+  *Step 5.* Let $x \in H \cap K$, $h' = hx$ and $k' = x^{-1} k$. Then $h' \in H$ and $k' \in K$, since $x \in H$, $x^{-1} \in K$, and both subgroups are closed under products.
 
-  *Step 7. Distinct $x$ give distinct pairs, so each fibre has $|H \cap K|$ elements.* Fix $g = hk$ in $HK$. By steps 1 to 6, the pairs $(h', k') \in H \times K$ with $h'k' = g$ are exactly the pairs $(hx, x^{-1} k)$ with $x \in H \cap K$. Distinct $x$ give distinct pairs, because $hx = hx'$ forces $x = x'$. So $g$ has exactly $|H \cap K|$ such expressions. $\blacksquare$
+  *Step 6.* $h'k' = h x x^{-1} k = hk$.
+
+  *Step 7.* Fix $g = hk$ in $HK$. The correction and its converse show that the pairs $(h', k') \in H \times K$ with $h'k' = g$ are exactly the pairs $(hx, x^{-1} k)$ with $x \in H \cap K$. Distinct $x$ give distinct pairs, because $hx = hx'$ forces $x = x'$. So $g$ has exactly $|H \cap K|$ such expressions. $\blacksquare$
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 160
@@ -42,23 +44,75 @@ requires:
   reason: Uses closure in each subgroup to locate the unique correction factor in their intersection.
 steps:
 - id: s1
-  output: The correction factor x = h⁻¹h' lies in H.
+  output: If $hk=h'k'$ then $x=h^{-1}h'\in H$.
 - id: s2
-  output: The same factor is a quotient of letters from K, kk'⁻¹ = h⁻¹h' = x.
-  after: [s1]
+  output: The same $x$ equals $k(k')^{-1}$.
+  after:
+  - s1
 - id: s3
-  output: So the factor lies in H ∩ K.
-  after: [s2]
+  output: For equal products $h^{-1}h'\in H\cap K$.
+  after:
+  - s2
 - id: s4
-  output: The second pair is the first moved by x, h' = hx and k' = x⁻¹k.
-  after: [s3]
+  output: The second pair satisfies $(h',k')=(hx,x^{-1}k)$.
+  after:
+  - s3
 - id: s5
-  output: Conversely, moving by any x in H ∩ K gives a pair (hx, x⁻¹k) in H × K.
-  after: [s4]
+  output: Each $x\in H\cap K$ gives $(hx,x^{-1}k)\in H\times K$.
+  after:
+  - s4
 - id: s6
-  output: The moved pair has the same product, hx·x⁻¹k = hk.
-  after: [s5]
+  output: $(hx)(x^{-1}k)=hk$ for each such $x$.
+  after:
+  - s5
 - id: s7
-  output: Distinct x give distinct pairs, so each fibre has |H ∩ K| elements.
-  after: [s6]
+  output: Distinct $x$ give distinct pairs, so every fibre over $HK$ has $|H\cap K|$ elements.
+  after:
+  - s6
   technique: tech.count-by-fibres
+title: Solving for the common factor
+gist: Every factorisation of a fixed product is obtained uniquely by inserting an element of the intersection
+  and its inverse.
+hypotheses:
+- hypothesis: H is a subgroup (closed under products and inverses)
+  used_in:
+  - s1
+  - s5
+- hypothesis: K is a subgroup (closed under products and inverses)
+  used_in:
+  - s3
+  - s5
+- hypothesis: G is a group (associativity, inverses, cancellation)
+  used_in:
+  - s2
+  - s4
+  - s6
+  - s7
+- hypothesis: G, H or K finite
+  used_in: []
+  note: Not assumed. The count in step 7 is a statement about cardinals.
+- hypothesis: HK is a subgroup
+  used_in: []
+  note: Not assumed, and false in general (grp.cosets.false-product-is-subgroup).
+techniques:
+- atom: tech.count-by-fibres
+  citation: A freely chosen overlap element labels each representation exactly once.
+  span:
+  - s7
+- atom: tech.separate-the-subgroup-factors
+  span:
+  - s1
+  - s3
+  citation: Move the two factors from each subgroup to the same side of the equation.
+parts:
+- id: idea
+  title: The idea
+  reason: The change in either factor determines the other.
+- id: argument
+  title: The argument
+  reason: Reversibility and uniqueness are needed to turn a correction into a fibre count.
+lean:
+  path: lean/Arche/Lessons/Cosets/SubgroupProducts.lean
+  declaration: Arche.Lessons.Cosets.SubgroupProducts.productFibreByOverlap
+  scope: productEqualityThroughOverlap identifies the correction and productFibreByOverlap gives the equivalence
+    without counting.

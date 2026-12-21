@@ -3,15 +3,49 @@ kind: statement
 cluster: cosets
 status: draft
 body: |-
-  **Proposition (rules for products of subsets).** Let $S, T, U$ be subsets of $G$ and $a, b \in G$.
+  *1. Associativity*
 
-  1. *Associativity.* $(ST)U = S(TU)$; both equal the set of all products $stu$ with $s \in S$, $t \in T$, $u \in U$. In particular $(ab)S = a(bS)$, $(Sa)b = S(ab)$ and $(aS)b = a(Sb)$, so these may be written without brackets.
-  2. *Identity.* $eS = S = Se$.
-  3. *Inverses.* $(ST)^{-1} = T^{-1} S^{-1}$, and $(S^{-1})^{-1} = S$.
-  4. *Translation is invertible.* $a^{-1}(aS) = S$. Hence $aS = aT$ if and only if $S = T$, and $aS \subseteq aT$ if and only if $S \subseteq T$; the same holds with $a$ on the right.
-  5. *Subgroups absorb their elements.* If $H \le G$ and $h \in H$, then $hH = H = Hh$. Moreover $HH = H$ and $H^{-1} = H$.
+  Let $S,T,U$ be subsets of a group $G$ and $a,b\in G$. $(ST)U = S(TU)$; both equal the set of all products $stu$ with $s \in S$, $t \in T$, $u \in U$. In particular $(ab)S = a(bS)$, $(Sa)b = S(ab)$ and $(aS)b = a(Sb)$, so these may be written without brackets.
+
+  *2. Identity*
+
+  For a subset $S$ of a group $G$ with identity $e$, $eS = S = Se$.
+
+  *3. Inverse*
+
+  For subsets $S,T$ of a group $G$, $(ST)^{-1} = T^{-1} S^{-1}$, and $(S^{-1})^{-1} = S$.
+
+  *4. Translation*
+
+  For $a\in G$ and subsets $S,T$ of a group $G$, $a^{-1}(aS) = S$. Hence $aS = aT$ if and only if $S = T$, and $aS \subseteq aT$ if and only if $S \subseteq T$; the same holds with $a$ on the right.
+
+  *5. Absorption*
+
+  Let $G$ be a group. If $H \le G$ and $h \in H$, then $hH = H = Hh$. Moreover $HH = H$ and $H^{-1} = H$.
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 113
   last: 121
 references: []
+title: Five laws for products of subsets
+gist: Set products inherit associativity and reverse order under inversion.
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The products and inverses are operations on subsets.
+parts:
+- id: associativity
+  title: 1. Associativity
+  reason: The placement of brackets comes first.
+- id: identity
+  title: 2. Identity
+  reason: A singleton gives the neutral factor.
+- id: inverse
+  title: 3. Inverse
+  reason: Inversion reverses the order fixed by multiplication.
+- id: translation
+  title: 4. Translation
+  reason: Undoing a translation uses inverses.
+- id: absorption
+  title: 5. Absorption
+  reason: For a subgroup certain translations preserve the whole set.

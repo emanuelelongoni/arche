@@ -3,9 +3,13 @@ kind: witness
 cluster: cosets
 status: draft
 body: |-
+  *The example*
+
   In $S_3$, let $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$. Then $[S_3 : H \cap K] = 6$ and $[S_3:H][S_3:K] = 9$. No abelian group is a witness, by [[grp.cosets.index-of-intersection-divides]].
 
-  *Where the argument fails.* [[grp.cosets.index-of-intersection-divides.proof-two-towers]] turns $[H : H \cap K]$, the number of cosets of $K$ inside $HK$, into the index $[HK : K]$ of a subgroup, and divides $[G:K]$ by it; that step needs its hypothesis that $HK$ is a subgroup. The tempting argument drops this hypothesis, and here it fails: $HK$ is a set of $4$ elements made of $2$ cosets of $K$, and $2$ does not divide $[S_3 : K] = 3$. [[x.grp.cosets.poincare.07]] is this argument, with the wrong step to be found.
+  *The failed inference*
+
+  [[grp.cosets.index-of-intersection-divides.proof-two-towers]] turns $[H : H \cap K]$, the number of cosets of $K$ inside $HK$, into the index $[HK : K]$ of a subgroup, and divides $[G:K]$ by it; that step needs its hypothesis that $HK$ is a subgroup. The tempting argument drops this hypothesis, and here it fails: $HK$ is a set of $4$ elements made of $2$ cosets of $K$, and $2$ does not divide $[S_3 : K] = 3$. [[x.grp.cosets.poincare.07]] is this argument, with the wrong step to be found.
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 351
@@ -15,3 +19,21 @@ references:
 - grp.cosets.index-of-intersection-divides
 - grp.cosets.index-of-intersection-divides.proof-two-towers
 - x.grp.cosets.poincare.07
+title: An intersection index that does not divide the product
+gist: Two transposition subgroups have indices three and intersection index six.
+parts:
+- id: example
+  title: The example
+  reason: The transposition subgroups make both indices easy to compute.
+- id: failure
+  title: The failed inference
+  reason: The missing subgroup property prevents the proposed tower.
+lean:
+  path: lean/Arche/Lessons/Cosets/Poincare.lean
+  declaration: Arche.Lessons.Cosets.Poincare.symmetricThreeLcmAndDivisibilityWitness
+  scope: The specified subgroups of S3, indices 3, 3 and 6, failure of divisibility and product size four.
+    The abelian exclusion also needs the divisibility theorem.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Read the index as the cardinality of a coset space.

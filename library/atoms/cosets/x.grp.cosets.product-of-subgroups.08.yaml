@@ -3,6 +3,8 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
+  *A proposed proof of closure*
+
   The following argument claims that in a finite group the product of two subgroups is always a subgroup. Exactly one step is wrong. Which, and why?
 
   > Let $H$ and $K$ be subgroups of a finite group $G$.
@@ -21,3 +23,19 @@ task:
   marking: rule
   form: find-flaw
 references: []
+title: A proposed proof of closure
+gist: Locate the first error and repair the argument if possible.
+cue: hinted
+difficulty:
+- idea
+exercises:
+- atom: grp.cosets.product-is-subgroup
+  capability: explain
+parts:
+- id: problem
+  title: A proposed proof of closure
+  reason: Each inference in the proposed argument must be checked against the given assumptions.
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The product denotes the set of all pairwise products.

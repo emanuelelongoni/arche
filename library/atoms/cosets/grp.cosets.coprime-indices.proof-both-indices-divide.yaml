@@ -3,14 +3,27 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of the theorem on coprime indices.**
+  *The idea*
 
-  *Idea.* The index of $H \cap K$ is a multiple of $m$ and of $n$, so of $mn$, and it is at most $mn$.
+  Let $H,K$ have finite coprime indices $m,n$ in a group $G$. The index is a common multiple with a sharp upper bound.
 
-  By Poincaré's inequality ([[grp.cosets.poincare]]), $N = [G : H \cap K]$ is finite and $N \le mn$. By the tower law ([[grp.cosets.index-multiplicative]]) for $H \cap K \le H \le G$, $N = m\,[H : H \cap K]$, so $m$ divides $N$; by the tower law for $H \cap K \le K \le G$, $n$ divides $N$. Write $N = mt$. Then $n$ divides $mt$ and $\gcd(m, n) = 1$, so $n$ divides $t$ (Euclid's lemma), and $mn$ divides $N$. A positive multiple of $mn$ that is at most $mn$ equals $mn$. So $N = mn = [G:H][G:K]$, and by [[grp.cosets.index-of-intersection-equality]], $G = HK = KH$. $\blacksquare$
+  *The relative index variant*
 
+  One can also work with $t=[H:H\cap K]$. The towers give $n\mid mt$, hence $n\mid t$ by coprimality. Since $0<t\le n$ by [[grp.cosets.index-of-intersection]], this gives $t=n$ and $HK=G$.
 
-  A variant counts inside $H$ instead: with $t = [H : H \cap K]$, the number $mt$ is a multiple of $n$, since $mt = [G : H \cap K] = n\,[K : H \cap K]$ by the two towers, so $n$ divides $t$, while $t \le n$ by [[grp.cosets.index-of-intersection]]; so $t = n$ and $HK = G$. It is the same idea in a different order, not a second idea. No proof of this theorem by a different idea is known to the writer.
+  *The argument*
+
+  *Step 1.* $N=[G:H\cap K]$ is finite and $N\le mn$. Apply [[grp.cosets.poincare]] to $m=[G:H]$ and $n=[G:K]$.
+
+  *Step 2.* $m\mid N$. The tower through $H$ gives $N=m[H:H\cap K]$ by [[grp.cosets.index-multiplicative]].
+
+  *Step 3.* Both $m$ and $n$ divide $N$. The other tower gives $N=n[K:H\cap K]$.
+
+  *Step 4.* $mn\mid N$. Write $N=mt$ with $t=[H:H\cap K]$. Since $n\mid mt$ and $\gcd(m,n)=1$, Euclid’s lemma gives $n\mid t$.
+
+  *Step 5.* $N=mn$. A positive multiple of $mn$ at most $mn$ equals $mn$.
+
+  *Step 6.* $G=HK=KH$. Apply [[grp.cosets.index-of-intersection-equality]]. $\blacksquare$
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 275
@@ -44,3 +57,79 @@ requires:
 - atom: grp.cosets.index-of-intersection-equality
   capability: apply
   reason: Equality implies that both subgroup products fill the group.
+title: Squeezing a common multiple
+gist: Coprime indices force both subgroup products to fill the group by bounding a common multiple.
+steps:
+- id: upper
+  output: $N=[G:H\cap K]$ is finite and $N\le mn$.
+- id: through-h
+  output: $m\mid N$.
+  after:
+  - upper
+- id: through-k
+  output: Both $m$ and $n$ divide $N$.
+  after:
+  - through-h
+- id: multiple
+  output: $mn\mid N$.
+  after:
+  - through-k
+- id: squeeze
+  output: $N=mn$.
+  after:
+  - upper
+  - multiple
+- id: product
+  output: $G=HK=KH$.
+  after:
+  - squeeze
+hypotheses:
+- hypothesis: $H,K\le G$.
+  used_in:
+  - upper
+  - through-h
+  - through-k
+  - product
+- hypothesis: $m=[G:H]$ and $n=[G:K]$ are finite.
+  used_in:
+  - upper
+  - through-h
+  - through-k
+  - multiple
+  - squeeze
+  - product
+  note: The group itself can be infinite.
+- hypothesis: $\gcd(m,n)=1$.
+  used_in:
+  - multiple
+  note: Without coprimality the two divisibilities only force divisibility by the least common multiple.
+techniques:
+- atom: tech.bound-the-index-of-an-intersection
+  citation: The injection bounds the common multiple by the product of the indices.
+  span:
+  - upper
+- atom: tech.factor-an-index-through-a-subgroup
+  span:
+  - through-h
+  - through-k
+  citation: Factor the intersection index through each subgroup.
+- atom: tech.squeeze-a-common-multiple
+  span:
+  - through-h
+  - squeeze
+  citation: The least possible positive common multiple reaches the upper bound.
+parts:
+- id: idea
+  title: The idea
+  reason: The two towers have the same total index.
+- id: remarks
+  title: The relative index variant
+  reason: The shorter variant isolates the divisibility before the symmetric calculation.
+- id: argument
+  title: The argument
+  reason: Both factors must divide the total before coprimality can force equality.
+lean:
+  path: lean/Arche/Lessons/Cosets/Poincare.lean
+  declaration: Arche.Lessons.Cosets.Poincare.poincareCoprimeByBothTowers
+  scope: Both finite indices coprime give equality and both factorisations. poincareCoprimeByRelativeIndex
+    gives the relative equality and HK = G only.

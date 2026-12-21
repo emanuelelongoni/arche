@@ -1,0 +1,90 @@
+id: grp.cosets.coset-map-through-a-subgroup.proof-translate-the-fibre
+kind: proof
+cluster: cosets
+status: draft
+title: Translating the fibre back into the subgroup
+gist: Left multiplication by the inverse representative carries the entire fibre back to the cosets inside
+  the subgroup.
+requires:
+- atom: grp.cosets.coset-map-through-a-subgroup
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: A change by an element of the smaller subgroup leaves the larger coset unchanged.
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: Points of the fibre are themselves sets.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Translations compose and undo one another.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.cosets.coset-map-through-a-subgroup
+steps:
+- id: map
+  output: The rule $\rho(xK)=xH$ is well defined and onto.
+- id: inside
+  output: The fibre over $gH$ consists exactly of the $xK\subseteq gH$.
+  after:
+  - map
+- id: translate
+  output: Left translation by $g$ maps $H/K$ into this fibre.
+  after:
+  - inside
+- id: inverse
+  output: Left translation by $g^{-1}$ is the inverse.
+  after:
+  - translate
+hypotheses:
+- hypothesis: $K\le H\le G$.
+  used_in:
+  - map
+  - inside
+  - translate
+  - inverse
+- hypothesis: $g\in G$ represents the chosen coset.
+  used_in:
+  - inside
+  - translate
+  - inverse
+techniques:
+- atom: tech.check-well-definedness
+  citation: Compare representatives of one fine coset.
+  span:
+  - map
+- atom: tech.translate-by-an-element
+  citation: Translate the entire coset in either direction.
+  span:
+  - translate
+  - inverse
+parts:
+- id: idea
+  title: The idea
+  reason: Moving the containing coset to the identity suggests a uniform model.
+- id: argument
+  title: The argument
+  reason: The description by containment makes the two translations possible.
+body: |-
+  *The idea*
+
+  Let $K\le H\le G$. A left $K$-coset should lie in just one left $H$-coset. Once we have identified the cosets lying inside $gH$, multiplying the entire picture by $g^{-1}$ brings them into $H$.
+
+  *The argument*
+
+  *Step 1.* The rule $\rho(xK)=xH$ is well defined and onto. If $xK=yK$, then $x^{-1}y\in K\le H$, so $xH=yH$ by [[grp.cosets.coset-equality]]. Each $gH$ is reached from $gK$.
+
+  *Step 2.* The fibre over $gH$ consists exactly of the $xK\subseteq gH$. If $xH=gH$, then $xK\subseteq xH=gH$. Conversely $x\in xK$, so containment gives $x\in gH$, hence $xH=gH$.
+
+  *Step 3.* Left translation by $g$ maps $H/K$ into this fibre. For $h\in H$, the set $hK$ lies in $H$. Its translate is $(gh)K\subseteq gH$ by [[grp.cosets.set-product-laws]]. Translating a set gives the same answer under any name for that set.
+
+  *Step 4.* Left translation by $g^{-1}$ is the inverse. If $xK\subseteq gH$, then $g^{-1}x\in H$ and $g^{-1}(xK)=(g^{-1}x)K$ belongs to $H/K$. Both composites are identity translations. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Cosets/CosetMapFibres.lean
+  declaration: Arche.Lessons.Cosets.CosetMapFibres.fibreEquiv
+  scope: coarse and coarseOnto define the surjection, coarseFibre proves containment iff fibre membership,
+    fibreEquiv is forward translation and reverseTranslation evaluates its inverse.
+references:
+- grp.cosets.coset-equality
+- grp.cosets.set-product-laws

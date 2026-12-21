@@ -2,9 +2,10 @@ id: x.grp.actions.orbit-counting.15
 kind: problem
 cluster: actions
 status: draft
-body: A finite group $G$ acts transitively on a set $X$ with $n \ge 2$ points, and every element other
-  than $e$ fixes at most one point. Prove that exactly $n - 1$ elements of $G$ fix no point. Check the
-  statement for $A_4$ on four points and for the maps $x \mapsto ax + b$ of Exercise 7(c).
+body: |-
+  *Counting derangements with few fixed points*
+
+  A finite group $G$ acts transitively on a set $X$ with $n \ge 2$ points, and every element other than $e$ fixes at most one point. Prove that exactly $n - 1$ elements of $G$ fix no point. Check the statement for $A_4$ on four points and for the maps $x \mapsto ax + b$ of [[x.grp.actions.orbit-counting.07]] part (c).
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 831
@@ -13,4 +14,25 @@ task:
   level: 2
   marking: judged
   form: prove
-references: []
+references:
+- x.grp.actions.orbit-counting.07
+title: Counting derangements with few fixed points
+gist: Determine the number of derangements when nonidentity elements fix at most one point.
+cue: unnamed
+difficulty:
+- idea
+- coordination
+exercises:
+- atom: grp.actions.orbit-counting
+  capability: select
+parts:
+- id: problem
+  title: Counting derangements with few fixed points
+  reason: The bound on individual fixed sets is what makes an exact derangement count possible.
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The question concerns how group elements move points.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The claim distinguishes points unchanged by the action.

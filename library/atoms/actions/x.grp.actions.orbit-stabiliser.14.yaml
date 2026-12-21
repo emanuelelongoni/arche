@@ -3,12 +3,25 @@ kind: problem
 cluster: actions
 status: draft
 body: |-
+  *The setting*
+
   Let $p$ be a prime and let $GL_2(\mathbb{F}_p)$ be the group of invertible $2 \times 2$ matrices over the field with $p$ elements, acting on column vectors by multiplication.
 
-  (a) Find the orbit of the vector $e_1$ with entries $1, 0$.
-  (b) Find the stabiliser of $e_1$ and its order.
-  (c) Find the order of $GL_2(\mathbb{F}_p)$.
-  (d) Guess a formula for the order of $GL_3(\mathbb{F}_p)$, then for $GL_n(\mathbb{F}_p)$, and prove it.
+  *(a)*
+
+  Find the orbit of the vector $e_1$ with entries $1, 0$.
+
+  *(b)*
+
+  Find the stabiliser of $e_1$ and its order.
+
+  *(c)*
+
+  Find the order of $GL_2(\mathbb{F}_p)$.
+
+  *(d)*
+
+  Guess a formula for the order of $GL_3(\mathbb{F}_p)$, then for $GL_n(\mathbb{F}_p)$, and prove it.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 603
@@ -18,3 +31,45 @@ task:
   marking: judged
   form: explore
 references: []
+title: A nonzero column vector
+gist: Recover the order of the general linear group from its action on vectors.
+cue: hinted
+difficulty:
+- idea
+- length
+- coordination
+exercises:
+- atom: grp.actions.orbit
+  capability: apply
+- atom: grp.actions.stabiliser
+  capability: apply
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+- atom: grp.linear.order-of-gl
+  capability: reconstruct
+parts:
+- id: setting
+  title: The setting
+  reason: The matrix action specifies the field and the space of columns.
+- id: task-a
+  title: (a)
+  reason: Identify the possible images of one column.
+- id: task-b
+  title: (b)
+  reason: Determine which matrices preserve it.
+- id: task-c
+  title: (c)
+  reason: The two counts now determine the order in dimension two.
+- id: task-d
+  title: (d)
+  reason: Higher dimensions ask for a conjecture and an induction.
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The orbit records all possible destinations.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The stabiliser records the elements leaving a point unchanged.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The matrices must be invertible.

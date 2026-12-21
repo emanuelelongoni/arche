@@ -3,23 +3,49 @@ kind: solution
 cluster: cosets
 status: draft
 body: |-
+  *The idea*
+
+  Check inversion of a product before using the permuting hypothesis.
+
+  *The argument*
+
   **Answer.** $(HK)^{-1} = K^{-1} H^{-1} = KH = HK$.
 
-  In words: the inverse of an element $hk$ is $k^{-1} h^{-1}$, which lies in $KH$ because $k^{-1} \in K$ and $h^{-1} \in H$; and $KH = HK$ by hypothesis. The first equality is rule 2 of [[grp.cosets.product-set]] and the second is rule 3, applied to $H$ and to $K$.
+  *Step 1.* In words: the inverse of an element $hk$ is $k^{-1} h^{-1}$, which lies in $KH$ because $k^{-1} \in K$ and $h^{-1} \in H$; and $KH = HK$ by hypothesis. The first equality is rule 3 of [[grp.cosets.set-product-laws]] and the second is rule 5, applied to $H$ and to $K$. $\blacksquare$
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 450
   last: 467
 solves: x.grp.cosets.product-of-subgroups.03
-techniques: []
+techniques:
+- atom: tech.invert-a-product-of-subgroups
+  span:
+  - s1
+  citation: The inverse of a product has the opposite order of factors.
 references:
-- grp.cosets.factorisation-criterion
 - grp.cosets.left-right-bijection
 - grp.cosets.product-set
+- grp.cosets.set-product-laws
 annotations:
-  technique_note:
-  - None from the registry. The step is the rule for inverting a product of subsets.
   related_uses:
-  - The same identity $(HK)^{-1} = KH$ proves [[grp.cosets.factorisation-criterion]], and the rule $(gH)^{-1}
-    = H g^{-1}$ behind the bijection of [[grp.cosets.left-right-bijection]] is the same inversion rule
-    with one factor a single element.
+  - The reversal is rule 3 of [[grp.cosets.set-product-laws]].
+title: Reversing the product under inversion
+gist: The missing equality follows from reversing the factors under inversion.
+steps:
+- id: s1
+  output: $(HK)^{-1}=HK$.
+hypotheses:
+- hypothesis: $H,K$ are permuting subgroups
+  used_in:
+  - s1
+parts:
+- id: idea
+  title: The idea
+  reason: Inversion acts on each product in reverse order.
+- id: argument
+  title: The argument
+  reason: Subgroup closure and permutability recover the original product.
+requires:
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Invert a product of two subsets.

@@ -3,17 +3,27 @@ kind: solution
 cluster: cosets
 status: draft
 body: |-
+  *The idea*
+
+  Inversion exchanges two factors but reverses the whole list for three.
+
+  *The argument*
+
   **Answer.** (a) True. (b) False.
 
-  (a) This is [[grp.cosets.factorisation-criterion]]: $KH = (HK)^{-1} = G^{-1} = G = HK$.
+  **(a)**
 
-  (b) In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$, $K = \lbrace e, (1\,3) \rbrace$ and $L = \lbrace e, (2\,3) \rbrace$. The eight products $hkl$ are
+  *Step 1.* This is [[grp.cosets.factorisation-reverses]]: $KH = (HK)^{-1} = G^{-1} = G = HK$.
+
+  **(b)**
+
+  *Step 2.* In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$, $K = \lbrace e, (1\,3) \rbrace$ and $L = \lbrace e, (2\,3) \rbrace$. The eight products $hkl$ are
 
   $$e,\ (2\,3),\ (1\,3),\ (1\,3)(2\,3) = (1\,3\,2),\ (1\,2),\ (1\,2)(2\,3) = (1\,2\,3),\ (1\,2)(1\,3) = (1\,3\,2),\ (1\,2)(1\,3)(2\,3) = (1\,3),$$
 
   which between them give all six elements of $S_3$. So $S_3 = HKL$. But no two of $H$, $K$, $L$ permute: they are distinct subgroups of order $2$, and by [[grp.cosets.eg-products-in-s3]] the product of two of them has $4$ elements and is not a subgroup. A more degenerate witness: $L = G$ and $H$, $K$ any two subgroups that do not permute. $S_3$ is the smallest group with a witness: in an abelian group any two subgroups permute, and every group of order at most $5$ is abelian ([[grp.classification.order-up-to-7]]).
 
-  So the argument of (a) does not extend. Inverting $G = HKL$ gives only $G = LKH$, which says nothing about a pair.
+  So the argument of (a) does not extend. Inverting $G = HKL$ gives only $G = LKH$, which says nothing about a pair. $\blacksquare$
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 537
@@ -21,16 +31,45 @@ source:
 solves: x.grp.cosets.product-of-subgroups.07
 techniques:
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.search-the-small-groups-first]].'
+  citation: Check products in the first non-abelian permutation group.
+  span: whole
 references:
 - grp.classification.order-up-to-7
 - grp.cosets.eg-products-in-s3
-- grp.cosets.factorisation-criterion
+- grp.cosets.factorisation-reverses
 - grp.cosets.join-of-permuting-family
 - tech.search-the-small-groups-first
+- x.grp.cosets.product-of-subgroups.19
 annotations:
-  technique_note:
-  - '[[tech.search-the-small-groups-first]].'
   related_uses:
   - 'Products of three or more subgroups behave well when the subgroups permute in pairs: [[grp.cosets.join-of-permuting-family]].
-    Exercise 19 asks whether $|HKL|$ has a formula.'
+    [[x.grp.cosets.product-of-subgroups.19]] asks whether $|HKL|$ has a formula.'
+title: What reversal tells us
+gist: Two factors covering a group can be reversed, but three need not permit arbitrary rearrangement.
+steps:
+- id: s1
+  output: Two factors filling $G$ permute.
+- id: s2
+  output: Three factors filling a group need not permute in pairs.
+hypotheses:
+- hypothesis: The product covers the group
+  used_in:
+  - s1
+  - s2
+parts:
+- id: idea
+  title: The idea
+  reason: Inversion explains why the number of factors matters.
+- id: argument
+  title: The argument
+  reason: A small permutation group distinguishes reversal from an arbitrary exchange.
+requires:
+- atom: grp.cosets.factorisation-reverses
+  capability: apply
+  reason: Reverse the two factors.
+- atom: grp.cosets.eg-products-in-s3
+  capability: apply
+  reason: Test the shorter products in the example.
+- atom: grp.classification.order-up-to-7
+  capability: read
+  reason: Exclude smaller non-abelian examples.

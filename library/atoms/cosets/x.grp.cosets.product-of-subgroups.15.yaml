@@ -3,8 +3,13 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
-  (a) Show that every two subgroups of the quaternion group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ permute.
-  (b) List all pairs of distinct subgroups of $D_4$ that do not permute.
+  *(a)*
+
+  Show that every two subgroups of the quaternion group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ permute.
+
+  *(b)*
+
+  List all pairs of distinct subgroups of $D_4$ that do not permute.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 719
@@ -14,3 +19,26 @@ task:
   marking: rule
   form: example-hunt
 references: []
+title: Permuting pairs in two groups of order eight
+gist: Compare all pairs of subgroups in the quaternion and square groups.
+cue: unnamed
+difficulty:
+- length
+- coordination
+exercises:
+- atom: grp.cosets.product-is-subgroup
+  capability: recognise
+parts:
+- id: task-a
+  title: (a)
+  reason: Start in the quaternion group.
+- id: task-b
+  title: (b)
+  reason: Compare the square group of the same order.
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The product denotes the set of all pairwise products.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The comparison uses the square group.

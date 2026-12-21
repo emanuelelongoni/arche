@@ -1,0 +1,43 @@
+id: grp.cosets.double-coset-overlap-conjugate
+kind: statement
+cluster: cosets
+status: draft
+title: Changing a double coset representative
+gist: Replacing the representative $g$ by $agb$ conjugates the overlap $H\cap gKg^{-1}$ by $a$.
+requires:
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: The permissible changes multiply on both sides.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The overlap uses the conjugate of the second subgroup.
+relations:
+- relation: specialises
+  target: grp.actions.stabilisers-conjugate
+  reason: Apply conjugacy to the action of the first subgroup on left cosets of the second.
+- relation: uses
+  target: grp.actions.orbits-on-cosets-are-double-cosets
+  reason: The overlap is the stabiliser of the represented coset.
+- relation: illuminates
+  target: grp.cosets.double-coset-counting
+  reason: The cardinal and the index used in counting are independent of the representative.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: change
+  title: Changing the representative
+  reason: The two multipliers have different effects on the overlap.
+- id: invariants
+  title: What the double coset determines
+  reason: The formula separates the subgroup from the data that are unchanged.
+body: |-
+  *Changing the representative*
+
+  Let $H,K\le G$. For $g\in G$ put $I_g=H\cap gKg^{-1}$. If $a\in H$ and $b\in K$, then
+  $$I_{agb}=aI_ga^{-1}.$$
+
+  *What the double coset determines*
+
+  Every representative of $HgK$ has the form $agb$. Thus the $H$-conjugacy class of $I_g$, its cardinality and its index in $H$ depend only on $HgK$. The subgroup remains the same precisely when $a$ normalises $I_g$. This happens, for example, whenever $a\in I_g$.
+references: []

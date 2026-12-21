@@ -3,11 +3,21 @@ kind: problem
 cluster: actions
 status: draft
 body: |-
+  *The setting*
+
   The group $D_6$ of the twelve symmetries of a regular hexagon acts on each of the following sets. In each case find the size of the orbit of one element and list the symmetries in its stabiliser.
 
-  (a) The six vertices.
-  (b) The three long diagonals, each joining two opposite vertices.
-  (c) The two equilateral triangles whose corners are alternate vertices of the hexagon.
+  *(a)*
+
+  The six vertices.
+
+  *(b)*
+
+  The three long diagonals, each joining two opposite vertices.
+
+  *(c)*
+
+  The two equilateral triangles whose corners are alternate vertices of the hexagon.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 338
@@ -17,3 +27,36 @@ task:
   marking: rule
   form: compute
 references: []
+title: Symmetries of a hexagon
+gist: Compute orbit and stabiliser data for several sets acted on by the same symmetry group.
+cue: hinted
+difficulty:
+- length
+- coordination
+exercises:
+- atom: grp.actions.orbit
+  capability: apply
+- atom: grp.actions.stabiliser
+  capability: apply
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+parts:
+- id: setting
+  title: The setting
+  reason: The same symmetries act on three different sets.
+- id: task-a
+  title: (a)
+  reason: A vertex gives the basic action.
+- id: task-b
+  title: (b)
+  reason: A diagonal can be preserved by exchanging its endpoints.
+- id: task-c
+  title: (c)
+  reason: A triangle tests preservation of an entire subset.
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The orbit records all possible destinations.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The stabiliser records the elements leaving a point unchanged.

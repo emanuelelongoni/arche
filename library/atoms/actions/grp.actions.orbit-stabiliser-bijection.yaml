@@ -2,8 +2,10 @@ id: grp.actions.orbit-stabiliser-bijection
 kind: statement
 cluster: actions
 status: draft
-body: For a left action of G on X and x ∈ X, the map gGₓ ↦ g·x is a bijection from the left coset space
-  G/Gₓ to the orbit G·x.
+body: |-
+  *The result*
+
+  Let a group $G$ act on a set $X$ on the left and let $x\in X$. Then $G/G_x\to G\cdot x$, $gG_x\mapsto g\cdot x$, is a bijection of sets.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 115
@@ -29,3 +31,9 @@ relations:
 - relation: implies-in-context
   target: grp.actions.orbit-stabiliser-finite-count
   reason: For finite G, compose the index equality with Lagrange applied to the stabiliser.
+title: Orbit–stabiliser bijection
+gist: The left cosets of a point stabiliser label the points in its orbit.
+parts:
+- id: statement
+  title: The result
+  reason: The coset label explains how to recover each point of the orbit.

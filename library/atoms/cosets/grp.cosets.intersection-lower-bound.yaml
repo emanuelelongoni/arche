@@ -2,8 +2,10 @@ id: grp.cosets.intersection-lower-bound
 kind: statement
 cluster: cosets
 status: draft
-body: '**Corollary (large subgroups meet).** If $G$ is finite, then $|H \cap K| \ge |H| \cdot |K| / |G|$.
-  In particular, if $|H| \cdot |K| > |G|$ then $H \cap K \ne \lbrace e \rbrace$.'
+body: |-
+  *The bound*
+
+  Let $H,K$ be subgroups of a finite group $G$. Then $|H\cap K|\ge |H|\,|K|/|G|$. In particular, if $|H|\,|K|>|G|$, then $H\cap K\ne\{e\}$.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 131
@@ -12,5 +14,15 @@ references: []
 relations:
 - relation: uses
   target: grp.cosets.product-formula
-  reason: This is a corollary of the finite product formula. The set HK lies in G, so |H||K|/|H ∩ K| = |HK| is
-    at most |G|, which rearranges to the bound.
+  reason: This is a corollary of the finite product formula. The set HK lies in G, so |H||K|/|H ∩ K| = |HK|
+    is at most |G|, which rearranges to the bound.
+title: Large subgroups must meet
+gist: The ambient order limits how small a subgroup intersection can be.
+parts:
+- id: statement
+  title: The bound
+  reason: Bounding the product size forces a minimum overlap.
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Interpret a product as a subset of the ambient group.

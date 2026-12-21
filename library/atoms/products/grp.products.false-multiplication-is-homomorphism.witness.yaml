@@ -2,16 +2,36 @@ id: grp.products.false-multiplication-is-homomorphism.witness
 kind: witness
 cluster: products
 status: draft
+title: Two transpositions in $S_3$
+gist: Two subgroups of order $2$ whose generators do not commute, for which the product set is not even a subgroup.
 body: |-
+  *The example*
+
   $G = S_3$, $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$, with permutations composed from right to left. In $H \times K$ the elements $((1\,2), e)$ and $(e, (1\,3))$ commute, and their product in either order is $((1\,2), (1\,3))$. A homomorphism would send it to the product of their images in either order. But
   $$\mu\bigl((1\,2), (1\,3)\bigr) = (1\,2)(1\,3) = (1\,3\,2), \qquad \mu\bigl(e, (1\,3)\bigr)\,\mu\bigl((1\,2), e\bigr) = (1\,3)(1\,2) = (1\,2\,3) ,$$
   and these differ. So $\mu$ is not a homomorphism.
 
-  *The failure is not one of the chosen structure only.* The image of $\mu$ is $HK = \lbrace e, (1\,2), (1\,3), (1\,3\,2) \rbrace$, with four elements, which is not a subgroup of $S_3$ ([[grp.cosets.false-product-is-subgroup.witness]]). The image of a homomorphism is a subgroup, so no group structure on the set $H \times K$ makes $\mu$ a homomorphism.
+  *No group structure on the pairs helps*
 
-  *Where the argument fails.* $\mu$ of a product is $hh'kk'$, while the product of the values is $hkh'k'$; they agree only when $kh' = h'k$, and here $(1\,3)(1\,2) \ne (1\,2)(1\,3)$.
+  The image of $\mu$ is $HK = \lbrace e, (1\,2), (1\,3), (1\,3\,2) \rbrace$, with four elements, which is not a subgroup of $S_3$ ([[grp.cosets.false-product-is-subgroup.witness]]). The image of a homomorphism is a subgroup, so no group structure on the set $H \times K$ makes $\mu$ a homomorphism.
 
-  *No smaller witness.* In an abelian group the claim holds, since $H$ and $K$ then commute elementwise ([[grp.products.multiplication-homomorphism-iff-commute]]), and $S_3$ is the smallest group that is not abelian ([[grp.zoo.smallest-nonabelian-group]]).
+  *Where the argument fails*
+
+  $\mu$ of a product is $hh'kk'$, while the product of the values is $hkh'k'$; they agree only when $kh' = h'k$, and here $(1\,3)(1\,2) \ne (1\,2)(1\,3)$.
+
+  *No smaller witness*
+
+  In an abelian group the claim holds, since $H$ and $K$ then commute elementwise ([[grp.products.multiplication-homomorphism-iff-commute]]), and $S_3$ is the smallest group that is not abelian ([[grp.zoo.smallest-nonabelian-group]]).
+parts:
+- id: example
+  title: The example
+- id: structure
+  title: No group structure on the pairs helps
+  reason: The image has four elements in a group of order $6$, so it cannot be the image of any homomorphism.
+- id: failure
+  title: Where the argument fails
+- id: minimal
+  title: No smaller witness
 source:
   path: library/evidence/uniform-fibres.md
   original: true

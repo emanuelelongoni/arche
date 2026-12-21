@@ -1,0 +1,27 @@
+id: x.ring.ideals.gaussian
+kind: problem
+cluster: ring-ideals
+status: draft
+title: A subring inside the Gaussian integers
+gist: Compare internal products with products by arbitrary Gaussian integers.
+body: Find a unital subring of $\mathbb Z[i]=\{a+bi:a,b\in\mathbb Z,\ i^2=-1\}$ that fails the ideal test. Verify
+  both claims.
+requires:
+- atom: ring.seq.roman
+  capability: read
+  reason: Check the inherited identity in the proposed example.
+- atom: ring.split.ideals
+  capability: read
+  reason: Look for an ambient multiplier taking a member outside the subset.
+source:
+  path: library/evidence/basic-ideals.md
+  original: true
+references: []
+exercises:
+- atom: ring.seq.roman
+  capability: apply
+- atom: ring.split.ideals
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,18 @@
+id: ring.ideals.field-iff-simple
+kind: statement
+cluster: ring-ideals
+status: draft
+title: Fields and simple commutative rings
+gist: Among nonzero commutative rings with identity, simplicity is equivalent to being a field.
+body: Let $R$ be a commutative ring with $1\ne0$. Then $R$ is a field if and only if $R$ is simple.
+requires:
+- atom: ring.ideals.simple
+  capability: read
+  reason: Interpret simplicity with the convention that admits the zero ring.
+- atom: ring.witt.field
+  capability: read
+  reason: Compare the ideal condition with invertibility of each nonzero element.
+source:
+  path: library/evidence/basic-ideals.md
+  original: true
+references: []

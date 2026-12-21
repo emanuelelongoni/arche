@@ -1,0 +1,71 @@
+id: ring.ideals.kernel.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: Test products by mapping them to zero
+gist: A single zero factor in the target makes the product vanish in either order.
+body: |-
+  *The idea*
+
+  Membership in the kernel is an equation in $S$. To decide whether a product belongs, compute its image before trying to describe the product in $R$. The distinction between multiplying two kernel elements and multiplying by an arbitrary element disappears once one image is zero.
+
+  *The argument*
+
+  *Step 1.* $\ker f$ is an additive subgroup. It contains zero since $f(0)=0$. For $a,b\in\ker f$ we have
+  $$f(a-b)=f(a)-f(b)=0-0=0.$$
+  Taking $a=0$ gives negatives, and subtracting a negative gives sums.
+
+  *Step 2.* The kernel absorbs products on both sides. Fix $a\in\ker f$ and let $r$ range over all of $R$. Multiplication is preserved, so
+  $$f(ra)=f(r)f(a)=f(r)0=0,\qquad f(ar)=f(a)f(r)=0f(r)=0.$$
+  In particular this covers products of two kernel elements.
+
+  *Step 3.* The kernel is an ideal, containing one precisely for a zero target. The subgroup and absorption tests now both hold. Since $f(1_R)=1_S$, membership of $1_R$ says exactly $1_S=0_S$. This forces every $s\in S$ to equal $s1_S=s0_S=0_S$. In that case [[ring.ideals.unit]] gives $\ker f=R$. $\blacksquare$
+requires:
+- atom: ring.forced.map
+  capability: apply
+  reason: Move differences, products and one across the map.
+- atom: ring.forced.kernel
+  capability: apply
+  reason: Test membership by evaluating at zero in the codomain.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Combine the additive and two absorption checks.
+- atom: ring.ideals.unit
+  capability: apply
+  reason: Apply the unit criterion to the identity in the kernel.
+source:
+  path: library/evidence/basic-ideals.md
+  original: true
+references: []
+proves: ring.ideals.kernel
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Take differences
+  output: $\ker f$ is an additive subgroup.
+- id: s2
+  title: Check both orders
+  output: The kernel absorbs products on both sides.
+- id: s3
+  title: Test the identity
+  output: The kernel is an ideal, containing one precisely for a zero target.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: f preserves addition and multiplication.
+  used_in:
+  - s1
+  - s2
+- hypothesis: f preserves the identity.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/BasicIdeals.lean
+  declaration: Arche.BasicIdeals.kernel
+  scope: The zero fibre satisfies subtraction and both product laws. The identity test and the whole-kernel consequence
+    use preservation of one.

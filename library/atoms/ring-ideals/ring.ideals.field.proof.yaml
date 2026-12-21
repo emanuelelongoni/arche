@@ -1,0 +1,59 @@
+id: ring.ideals.field.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: Use the inverse of a nonzero member
+gist: An ideal in a field that contains a nonzero element also contains one.
+body: |-
+  *The idea*
+
+  The size of an ideal is difficult to estimate directly. Instead ask whether it contains a single unit. In a field this amounts to asking whether the ideal contains anything besides the zero it must already contain.
+
+  *The argument*
+
+  *Step 1.* Either $I=\{0\}$ or some $a\in I$ is nonzero. The additive subgroup condition gives $0\in I$. If no other element belongs, this accounts for the entire ideal.
+
+  *Step 2.* In the second case $I=F$. Since $a\ne0$, its inverse exists in $F$. Multiplication by this ambient element gives
+  $$a^{-1}a=1\in I.$$
+  Now [[ring.ideals.unit]] puts every element of $F$ in $I$. $\blacksquare$
+requires:
+- atom: ring.witt.field
+  capability: apply
+  reason: Obtain an inverse for the chosen nonzero member.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Use membership of zero and multiplication on the left.
+- atom: ring.ideals.unit
+  capability: apply
+  reason: Conclude that the ideal containing a unit fills the field.
+source:
+  path: library/evidence/basic-ideals.md
+  original: true
+references: []
+proves: ring.ideals.field
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Separate the zero case
+  output: Either $I=\{0\}$ or some $a\in I$ is nonzero.
+- id: s2
+  title: Use the field inverse
+  output: In the second case $I=F$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: I is an ideal of F.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Every nonzero element of F is invertible.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/BasicIdeals.lean
+  declaration: Arche.BasicIdeals.fieldSimple
+  scope: A case split on a nonzero member reduces the second case to the unit lemma. Only left inverses are needed.

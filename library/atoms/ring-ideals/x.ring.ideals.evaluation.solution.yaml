@@ -1,0 +1,58 @@
+id: x.ring.ideals.evaluation.solution
+kind: solution
+cluster: ring-ideals
+status: draft
+title: Test a constant function
+gist: At any real input, exactly the functions required to vanish there form an ideal among these families.
+body: |-
+  *Answer*
+
+  Every real $a$ works, and the only possible prescribed value is $b=0$.
+
+  *The argument*
+
+  *Step 1.* If $I$ is an ideal then $b=0$. The constant function $f(x)=b$ ensures that there is a member to multiply. If $I$ absorbs all continuous multipliers $g$, then
+  $$b=(gf)(a)=g(a)f(a)=g(a)b.$$
+  For $b\ne0$ division would give $g(a)=1$ for every $g$. The zero function contradicts this. Equivalently, putting $g=0$ directly gives $b=0$.
+
+  *Step 2.* For $b=0$ the set is an ideal. The zero function belongs. If $f(a)=h(a)=0$ and $g$ is arbitrary, pointwise operations give
+  $$(f-h)(a)=0-0=0,\qquad (gf)(a)=g(a)0=0=(fg)(a).$$
+  These functions are continuous, so subtraction and both product tests hold. No property of the location $a$ was needed. $\blacksquare$
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Test all multipliers on a constant member, then verify both absorption laws for functions vanishing at
+    a.
+source:
+  path: library/evidence/basic-ideals.md
+  original: true
+references: []
+solves: x.ring.ideals.evaluation
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Force the prescribed value
+  output: If $I$ is an ideal then $b=0$.
+- id: s2
+  title: Check vanishing
+  output: For $b=0$ the set is an ideal.
+hypotheses:
+- hypothesis: Operations on continuous real functions are pointwise.
+  used_in:
+  - s1
+  - s2
+- hypothesis: I is an ideal in the necessity direction.
+  used_in:
+  - s1
+- hypothesis: The prescribed value is zero in the sufficiency direction.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/BasicIdeals.lean
+  declaration: Arche.BasicIdeals.evaluation
+  scope: Uses continuous maps and the constant member with value b, specialises the multiplier to zero and checks
+    closure at the prescribed input.

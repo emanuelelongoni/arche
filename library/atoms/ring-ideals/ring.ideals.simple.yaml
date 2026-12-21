@@ -1,0 +1,17 @@
+id: ring.ideals.simple
+kind: definition
+cluster: ring-ideals
+status: draft
+title: Simple ring
+gist: In a simple ring every nonzero two-sided ideal is the whole ring.
+body: Call a ring $R$ with identity simple if every two-sided ideal equals $\{0\}$ or $R$. We allow these alternatives
+  to coincide. Thus the zero ring is simple under this convention. The integers are not simple, since $2\mathbb
+  Z$ contains $2$ but misses $1$.
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Exclude only two-sided ideals strictly between zero and the whole ring.
+source:
+  path: library/evidence/basic-ideals.md
+  original: true
+references: []

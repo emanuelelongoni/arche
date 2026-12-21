@@ -1,0 +1,28 @@
+id: ring.ideals.row
+kind: example
+cluster: ring-ideals
+status: draft
+title: A right ideal of real matrices that fails on the left
+gist: Real two by two matrices with zero second row form a right ideal but fail left absorption.
+body: |-
+  In $M_2(\mathbb R)$ let $I$ consist of matrices with second row zero. The zero matrix belongs and differences preserve that row. To see which multiplication preserves it, write
+  $$A=\begin{pmatrix}a&b\\0&0\end{pmatrix},\qquad B=\begin{pmatrix}w&x\\y&z\end{pmatrix}.$$
+  On the right the second row of $A$ supplies both dot products in the second row of the result. On the left the entry $y$ can copy the first row of $A$ there. In detail,
+  $$AB=\begin{pmatrix}aw+by&ax+bz\\0&0\end{pmatrix},\qquad BA=\begin{pmatrix}wa&wb\\ya&yb\end{pmatrix}.$$
+  Thus $AB\in I$ for every $B$. Taking $a=y=1$ and all other entries zero gives
+  $$\begin{pmatrix}0&0\\1&0\end{pmatrix}\begin{pmatrix}1&0\\0&0\end{pmatrix}
+  =\begin{pmatrix}0&0\\1&0\end{pmatrix}\notin I.$$
+  This proves the right ideal property and disproves the left one.
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Distinguish the ambient multiplier on the right from the one on the left.
+source:
+  path: library/evidence/basic-ideals.md
+  original: true
+references: []
+lean:
+  path: lean/Arche/Lessons/Rings/BasicIdeals.lean
+  declaration: Arche.BasicIdeals.matrixRow
+  scope: Over the real numbers the zero row survives differences and all right products. The explicit left product
+    has bottom left entry one.

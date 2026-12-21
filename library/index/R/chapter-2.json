@@ -144,11 +144,12 @@
         42
       ],
       "about": "An ideal is an additive subgroup absorbing products with any ring element; in rings with identity an ideal that contains 1 is the whole ring, so proper ideals are not subrings.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.split.ideals"
-      ],
-      "gap": "We have the definition and the note that 1 need not belong; nothing says that 1 in I forces I = R or compares ideals with subrings."
+        "ring.split.ideals",
+        "ring.ideals.unit",
+        "x.ring.ideals.without-one.solution"
+      ]
     },
     {
       "ticket": 423,
@@ -161,14 +162,23 @@
       "about": "The kernel of a ring homomorphism is an additive subgroup that absorbs multiplication on both sides.",
       "status": "exact",
       "atoms": [
-        "ring.forced.kernel"
+        "ring.forced.kernel",
+        "ring.ideals.kernel",
+        "ring.ideals.kernel.proof"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The text says 1 never lies in a kernel. It does when the target is the zero ring: then the kernel is the whole ring, which is a subring. The claim holds for a nonzero target."
+        "fault": "edge-case",
+        "note": "The text says 1 never lies in a kernel. It does when the target is the zero ring: then the kernel is the whole ring, which is a subring. The claim holds for a nonzero target.",
+        "where": "claim",
+        "corrected": [
+          "ring.ideals.kernel.proof"
+        ]
       },
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.kernel.proof"
+        ]
       },
       "record": "R.p042-045.ideals"
     },
@@ -195,12 +205,17 @@
         43
       ],
       "about": "The zero ideal and the whole ring are ideals of every ring; the others are the nontrivial proper ones.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The zero ideal and the whole ring are ideals of every ring; the others are the nontrivial proper ones.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.extremes"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "\"Two ideals\" fails for the zero ring, where the two coincide."
+        "fault": "edge-case",
+        "note": "\"Two ideals\" fails for the zero ring, where the two coincide.",
+        "where": "claim",
+        "corrected": [
+          "ring.ideals.extremes"
+        ]
       }
     },
     {
@@ -227,15 +242,14 @@
         44
       ],
       "about": "In the real 2 by 2 matrices those with zero second row form a right ideal that is not a left ideal.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.split.two-sided.witness"
+        "ring.ideals.row"
       ],
-      "gap": "We only show, over the integers, that a column (a left ideal) is not two-sided. The row right ideal and its failure on the left are not stated.",
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "ring.split.two-sided.witness"
+          "ring.ideals.row"
         ]
       }
     },
@@ -248,11 +262,16 @@
         44
       ],
       "about": "A proper ideal contains no unit.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A proper ideal contains no unit.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.unit",
+        "ring.ideals.unit.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "atoms": [
+          "ring.ideals.unit.proof"
+        ]
       }
     },
     {
@@ -264,9 +283,17 @@
         44
       ],
       "about": "A field has no nontrivial proper ideal, because a nonzero element of an ideal brings in 1.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A field has no nontrivial proper ideal, because a nonzero element of an ideal brings in 1."
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.field",
+        "ring.ideals.field.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.field.proof"
+        ]
+      }
     },
     {
       "ticket": 423,
@@ -277,9 +304,10 @@
         44
       ],
       "about": "Simple ring: no nontrivial proper two-sided ideal.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Simple ring: no nontrivial proper two-sided ideal."
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.simple"
+      ]
     },
     {
       "ticket": 423,
@@ -290,11 +318,16 @@
         44
       ],
       "about": "A nonzero commutative ring is a field exactly when it is simple.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A nonzero commutative ring is a field exactly when it is simple.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.field-iff-simple",
+        "ring.ideals.field-iff-simple.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "atoms": [
+          "ring.ideals.field-iff-simple.proof"
+        ]
       }
     },
     {
@@ -1711,19 +1744,21 @@
         63
       ],
       "about": "Compare ideals and subrings when rings need no identity.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.split.ideals",
-        "ring.seq.conventions"
+        "x.ring.ideals.without-one",
+        "x.ring.ideals.without-one.solution"
       ],
-      "gap": "Conventions with and without identity are compared for subrings only; that an ideal is then a subring is missing.",
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           63,
           63
         ],
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "x.ring.ideals.without-one.solution"
+        ]
       }
     },
     {
@@ -1735,20 +1770,29 @@
         63
       ],
       "about": "For which a and b do the continuous functions with f(a) = b form an ideal of the continuous real functions?",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For which a and b do the continuous functions with f(a) = b form an ideal of the continuous real functions?",
+      "status": "exact",
+      "atoms": [
+        "x.ring.ideals.evaluation",
+        "x.ring.ideals.evaluation.solution"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The printed answer has a phrase missing after \"we must have\"; intended: g(a)b = b for every g, hence g(a) = 1 for every g when b is not 0."
+        "fault": "incomplete",
+        "note": "The missing equality is g(a)b = b. The constant function with value b supplies a member to multiply.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.ideals.evaluation.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           63,
           63
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.ideals.evaluation.solution"
+        ]
       }
     },
     {
@@ -1760,16 +1804,21 @@
         63
       ],
       "about": "The annihilator of a nonempty subset of a commutative ring is an ideal.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The annihilator of a nonempty subset of a commutative ring is an ideal.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.ideals.annihilator",
+        "x.ring.ideals.annihilator.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           63,
           63
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.ideals.annihilator.solution"
+        ]
       }
     },
     {
@@ -2133,20 +2182,29 @@
         67
       ],
       "about": "The sum of a subring and an ideal is a subring, not always an ideal.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The sum of a subring and an ideal is a subring, not always an ideal.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.ideals.subring-sum",
+        "x.ring.ideals.subring-sum.solution"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer ends by showing that 0 lies in the sum; it should show that 1 does. The last clause gets no example: the integers plus the zero ideal in the rationals. In fact the sum is an ideal only when it is the whole ring."
+        "fault": "incomplete",
+        "note": "The decomposition of one establishes membership of one. The final line names zero instead, and the answer lacks a counterexample to absorption.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.ideals.subring-sum.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           67,
           67
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.ideals.subring-sum.solution"
+        ]
       }
     },
     {
@@ -2158,16 +2216,21 @@
         67
       ],
       "about": "A subring of the Gaussian integers that is not an ideal.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A subring of the Gaussian integers that is not an ideal.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.ideals.gaussian",
+        "x.ring.ideals.gaussian.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           67,
           67
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.ideals.gaussian.solution"
+        ]
       }
     },
     {
@@ -2179,16 +2242,21 @@
         67
       ],
       "about": "Prove that a commutative ring with 0 and 1 distinct is a field exactly when it is simple.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Prove that a commutative ring with 0 and 1 distinct is a field exactly when it is simple.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.ideals.field",
+        "x.ring.ideals.field.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           67,
           67
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.ideals.field.solution"
+        ]
       }
     },
     {

@@ -1,0 +1,67 @@
+id: ring.ideals.unit.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: From a single unit to every element
+gist: Multiplication by the inverse puts one in the ideal, and every element is a multiple of one.
+body: |-
+  *The idea*
+
+  To prove that $I$ contains an arbitrary $r$, look for a fixed member of $I$ from which all $r$ can be obtained. The identity would do, since $r=r1$. The inverse of $u$ gives a way to reach that identity even if we have no reason to think the inverse itself belongs to $I$.
+
+  *The argument*
+
+  *Step 1.* $1\in I$. Choose the inverse $v$ of $u$ in $R$. The left absorption law applies to the member $u$ and the ambient multiplier $v$, giving
+  $$1=vu\in I.$$
+
+  *Step 2.* $I=R$. For each $r\in R$ apply the same law to $1$ to obtain
+  $$r=r1\in I.$$
+  Thus a proper ideal misses every unit, in particular $1$ itself. This rules out a subring containing the ambient identity. $\blacksquare$
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Apply left absorption first to the unit and then to the identity.
+- atom: ring.seq.roman
+  capability: apply
+  reason: Compare the missing identity with the unital subring test.
+- atom: tech.chase-an-element
+  capability: apply
+  reason: Follow the unit through two successive left multiplications into the additive subgroup.
+source:
+  path: library/evidence/basic-ideals.md
+  original: true
+references: []
+proves: ring.ideals.unit
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Recover the identity
+  output: $1\in I$.
+- id: s2
+  title: Generate every element
+  output: $I=R$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: I is a two-sided ideal of a unital ring R.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The unit u belongs to I.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/BasicIdeals.lean
+  declaration: Arche.BasicIdeals.unit
+  scope: A left inverse suffices to obtain one and equality with the full set. The subring exclusion reads off the
+    identity requirement.
+techniques:
+- atom: tech.chase-an-element
+  citation: Follow the unit through two successive left multiplications into the additive subgroup.
+  span:
+  - s1
+  - s2

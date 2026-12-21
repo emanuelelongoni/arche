@@ -17,9 +17,9 @@ requires:
 - atom: grp.products.direct-product
   capability: read
   reason: Products of pairs are taken coordinatewise.
-- atom: grp.cosets.conjugation-preserves-structure
+- atom: grp.cosets.conjugate-subgroup
   capability: apply
-  reason: Conjugation preserves products.
+  reason: The second subgroup in the intersection is a conjugate of K.
 source:
   path: docs/commissions/uniform-fibres-atoms-round-2.md
   original: true
@@ -53,10 +53,6 @@ techniques:
   citation: Isolate the second coordinate.
   span:
   - solve
-- atom: tech.expand-and-cancel
-  citation: Cancel the inner conjugating factors.
-  span:
-  - product
 parts:
 - id: idea
   title: The idea
@@ -71,13 +67,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* A pair fixes $g$ exactly when $k=g^{-1}hg$. By [[grp.actions.double-cosets]] we must have $hgk^{-1}=g$. Multiply on the right by $k$ and on the left by $g^{-1}$. Both operations are reversible.
+  *Step 1.* A pair fixes $g$ exactly when $k=g^{-1}hg$. By [[grp.actions.stabiliser]], fixing $g$ under the action of [[grp.actions.double-cosets]] means $hgk^{-1}=g$. Multiply on the right by $k$ and on the left by $g^{-1}$. Both operations are reversible.
 
   *Step 2.* The possible first coordinates form $I_g=H\cap gKg^{-1}$. We already need $h\in H$. The condition $g^{-1}hg\in K$ says exactly $h\in gKg^{-1}$. Conversely every $x\in I_g$ gives the fixing pair $(x,g^{-1}xg)$. This assignment and first projection undo one another.
 
-  *Step 3.* These inverse maps preserve products. First projection preserves products by the direct product law. In the reverse direction, for $x,y\in I_g$ the second coordinates multiply to
-  $$(g^{-1}xg)(g^{-1}yg)=g^{-1}xyg,$$
-  as in [[grp.cosets.conjugation-preserves-structure]]. The first coordinate is $xy$, so the product is the pair assigned to $xy$. $\blacksquare$
+  *Step 3.* These inverse maps preserve products. As the intersection of two subgroups, $H$ and the conjugate subgroup $gKg^{-1}$, the set $I_g$ is a subgroup. The projection preserves multiplication by the direct product law. A bijective homomorphism has a homomorphic inverse, so the two maps give a group isomorphism. $\blacksquare$
 lean:
   path: lean/Arche/Lessons/Actions/GraphStabiliser.lean
   declaration: Arche.Lessons.Actions.GraphStabiliser.project
@@ -85,4 +79,5 @@ lean:
     with first projection. graphMultiplication checks the inverse formula directly.
 references:
 - grp.actions.double-cosets
+- grp.actions.stabiliser
 - grp.cosets.conjugation-preserves-structure

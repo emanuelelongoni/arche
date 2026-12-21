@@ -72,7 +72,7 @@ parts:
 body: |-
   *The idea*
 
-  Let $G$ act on $X$, fix $x$ in an orbit $O$ and choose $t_y$ carrying $x$ to each $y\in O$. If $g$ fixes $y$, appending $g$ after $t_y$ does not change the destination. The product $gt_y$ therefore retains enough information to recover both entries of $(g,y)$.
+  Let $G$ act on $X$, let $F$ consist of pairs $(g,y)$ with $g\cdot y=y$, and write $X/G$ for the set of orbits. For $O\in X/G$ let $F_O$ consist of those pairs with $y\in O$. Fix $x\in O$ and choose $t_y$ carrying $x$ to each $y\in O$. If $g$ fixes $y$, appending $g$ after $t_y$ does not change the destination. The product $gt_y$ therefore retains enough information to recover both entries of $(g,y)$.
 
   *The argument*
 
@@ -82,11 +82,12 @@ body: |-
 
   *Step 3.* The two assignments are inverse bijections. Starting with $a$ gives $(at_z^{-1})t_z=a$. Starting with $(g,y)$ gives $a=gt_y$ and hence $z=y$. The same chosen transporter is therefore used on the return trip, and $(gt_y)t_y^{-1}=g$.
 
-  *Step 4.* For finite $G$ and $X$, $|F|=|G||X/G|$. Every orbit occurs because $(e,y)$ is a fixing pair for every $y$. Choose the data separately on each of the finitely many orbits. By [[grp.order.uniform-fibres]] the whole set of fixing pairs is in bijection with $(X/G)\times G$. If $X$ is empty, both sets are empty. $\blacksquare$
+  *Step 4.* For finite $G$ and $X$, $|F|=|G||X/G|$. Project the pairs of [[grp.actions.fixing-pairs-count]] to their orbit labels. Every orbit occurs because $(e,y)$ is a fixing pair for every $y$. Choose the data separately on each of the finitely many orbits. By [[grp.order.uniform-fibres]] the whole set of fixing pairs is in bijection with $(X/G)\times G$. If $X$ is empty, both sets are empty. $\blacksquare$
 lean:
   path: lean/Arche/Lessons/Actions/OrbitFibres.lean
   declaration: Arche.Lessons.Actions.OrbitFibres.overOrbit
   scope: overOrbit uses the supplied family and checks membership and both composites. chosen and count assemble
-    all fibres for the finite consequence. The remarks on other actions are outside the certificate.
+    all fibres for the finite consequence.
 references:
+- grp.actions.fixing-pairs-count
 - grp.order.uniform-fibres

@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Torsor.** Let $G$ be a group. A *$G$-torsor* is a set $X$ together with a left action of $G$ on $X$ that is free and transitive ([[grp.actions.free-action]], [[grp.actions.transitive-action]]), that is, a regular action ([[grp.actions.regular-action]]). A transitive action has a non-empty set, so a torsor is never empty.
 
-  The definition is the same as that of a regular action; the word changes what is looked at. A torsor is a set that is a copy of $G$ in every respect except one: none of its points has been marked as the identity.
+  The definition is the same as that of a regular action; the word changes what is looked at. Choosing any point of a torsor gives an equivariant bijection with $G$ acting on itself by left multiplication ([[grp.actions.torsor-choice-of-origin]]), but the definition includes no choice of point.
 
   *The difference of two points.* For $x, y \in X$ there is exactly one $g \in G$ with $g \cdot x = y$. There is one because the action is transitive. There is at most one because $g \cdot x = g' \cdot x$ gives $(g^{-1} g') \cdot x = x$, so $g^{-1} g' = e$ because the action is free. This element is the *difference* of $y$ from $x$, written $\delta(y, x)$. So $\delta(y, x) \cdot x = y$, and $\delta(x, x) = e$.
 
@@ -19,6 +19,7 @@ references:
 - grp.actions.free-action
 - grp.actions.transitive-action
 - grp.actions.regular-action
+- grp.actions.torsor-choice-of-origin
 requires:
 - atom: grp.actions.action
   capability: read

@@ -33,7 +33,13 @@ requires:
   reason: Part 2 uses equivariance to recover a trivialisation from its values at the identity.
 - atom: cat.cancel.section
   capability: read
-  reason: The argument checks the defining equation of a section and of a lift.
+  reason: The argument checks the defining equation of a section.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: The action on each fibre, and the action of the functions B -> D on the sections, are shown to be transitive.
+- atom: grp.actions.action
+  capability: apply
+  reason: The laws of the action of D give the laws of the pointwise action on sections and the equivariance of the trivialisation.
 steps:
 - id: fibres
   output: Each fibre is a D-torsor, and acting by D keeps a point in its fibre.

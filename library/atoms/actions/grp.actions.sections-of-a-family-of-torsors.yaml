@@ -37,10 +37,10 @@ requires:
 relations:
 - relation: generalises
   target: grp.cosets.transversal-unique-factorisation
-  reason: For H a subgroup of G, p the map G -> G/H and H acting by h·g = gh^{-1}, a section picks one element of each left coset, its image is a left transversal T, and part 1 becomes the unique factorisation g = th.
-- relation: generalises
+  reason: For H a subgroup of G, p the map G -> G/H and H acting by h·g = gh^{-1}, a section picks one element of each left coset and its image is a left transversal T; conversely a left transversal gives a section. Part 1 reads Φ_s(gH, x) = s(gH)x^{-1}, so it becomes the unique factorisation g = th with h = x^{-1}. The clause on right transversals is the same with the projection to right cosets and H acting by left multiplication.
+- relation: illuminates
   target: grp.sections.change
-  reason: For an extension with kernel A acting on the middle group by left multiplication, the fibres of the projection are the cosets of A; part 3 gives the unique function c with t(x) = c(x)s(x), and normalisation of both sections forces c(1) = 0.
+  reason: Part 3 generalises the classification of sections in that statement, not its formula for the change of factor set. For an extension with kernel A, embedded by i, acting on the middle group by left multiplication, the fibres of the projection are the cosets of i(A); part 3 gives the unique function c with t(x) = i(c(x))s(x), and normalisation of both sections forces c(1) = 0.
 - relation: contrasts-with
   target: grp.products.split-iff-section
   reason: That theorem asks for homomorphic sections of a quotient map, which need not exist; the sections here are maps of sets, which always exist and are classified by functions into the acting group.

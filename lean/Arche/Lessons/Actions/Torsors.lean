@@ -107,8 +107,9 @@ section Origin
 variable (hf : Free G X) [MulAction.IsPretransitive G X]
 
 /-- grp.actions.torsor-choice-of-origin: transport right translation by the inverse along the orbit map.
-The prose proves bijectivity after identifying all equivariant maps; here transport constructs
-the inverse permutation first. -/
+The prose computes the composition law first and obtains the inverse of Θ(b) from it; here
+transport along the orbit bijection makes Θ(b) a permutation first, and the composition law is
+proved afterwards. -/
 noncomputable def thetaPerm (x : X) (b : G) : Equiv.Perm X :=
   let w := Equiv.ofBijective _ (origin hf x).1
   (w.symm.trans (Equiv.mulRight b⁻¹)).trans w

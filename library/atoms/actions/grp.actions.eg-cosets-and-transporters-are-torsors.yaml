@@ -9,10 +9,10 @@ body: |-
 
   *A transporter is a torsor on both sides.* Let $G$ act on $X$ on the left, let $x \in X$ and let $y$ be a point of the orbit of $x$. Let $T = \lbrace g \in G : g \cdot x = y \rbrace$, the transporter from $x$ to $y$, which is the fibre of the orbit map $\omega_x$ over $y$ ([[grp.actions.orbit-map]]). It is not empty because $y$ is in the orbit.
 
-  - The stabiliser $G_y$ acts on $T$ on the left by $(k, g) \mapsto kg$: if $g \cdot x = y$ and $k \cdot y = y$, then $(kg) \cdot x = k \cdot y = y$. The action is free, since $kg = g$ gives $k = e$. It is transitive: for $g, g' \in T$, $(g' g^{-1}) \cdot y = g' \cdot x = y$, so $g' g^{-1} \in G_y$, and it carries $g$ to $g'$.
+  - The stabiliser $G_y$, a subgroup of $G$ ([[grp.actions.stabiliser-is-subgroup]]), acts on $T$ on the left by $(k, g) \mapsto kg$: if $g \cdot x = y$ and $k \cdot y = y$, then $(kg) \cdot x = k \cdot y = y$. The action is free, since $kg = g$ gives $k = e$. It is transitive: for $g, g' \in T$, $(g' g^{-1}) \cdot y = g' \cdot x = y$, so $g' g^{-1} \in G_y$, and it carries $g$ to $g'$.
   - The stabiliser $G_x$ acts on $T$ on the right by $(g, s) \mapsto gs$: if $s \cdot x = x$, then $(gs) \cdot x = g \cdot x = y$. The action is free, and it is transitive because $(g^{-1} g') \cdot x = g^{-1} \cdot y = x$, so $g^{-1} g' \in G_x$, and it carries $g$ to $g'$.
 
-  So $T$ is a left $G_y$-torsor and a right $G_x$-torsor, and the two actions commute: $(kg)s = k(gs)$. The right torsor is the structure of a left coset as a right torsor for its subgroup, because $T = hG_x$ for any $h \in T$ ([[grp.actions.transporter-is-coset]]); likewise $T = G_y h$. When $y = x$, the transporter is $G_x$ itself, and $e$ is a natural point to choose. When $y \ne x$, no element of $T$ is singled out.
+  So $T$ is a left $G_y$-torsor and a right $G_x$-torsor, and the two actions commute: $(kg)s = k(gs)$. The right torsor is the structure of a left coset as a right torsor for its subgroup, because $T = hG_x$ for any $h \in T$ ([[grp.actions.transporter-is-coset]]); likewise $T = G_y h$. When $y = x$, the transporter is $G_x$ itself, and $e$ is a natural point to choose. When $y \ne x$, the torsor structure singles out no element of $T$, and making $T$ a torsor needed no chosen origin. The transporter can still have a single element: this happens exactly when $G_x$ is trivial, as for the two points of $C_2$ acting on itself by left multiplication.
 source:
   path: library/evidence/uniform-fibres-actions.md
   original: true
@@ -21,6 +21,7 @@ references:
 - grp.cosets.cosets-same-size
 - grp.actions.orbit-map
 - grp.actions.transporter-is-coset
+- grp.actions.stabiliser-is-subgroup
 requires:
 - atom: grp.actions.torsor
   capability: recognise
@@ -31,6 +32,12 @@ requires:
 - atom: grp.actions.stabiliser
   capability: read
   reason: The groups acting on a transporter are the stabilisers of its two end points.
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: apply
+  reason: The stabilisers of the two end points are groups, so they can act on the transporter.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Choosing a point of a left coset identifies the subgroup with the coset by that bijection.
 - atom: grp.actions.orbit-map
   capability: read
   reason: A transporter is a fibre of an orbit map.
@@ -49,6 +56,6 @@ lean:
   path: lean/Arche/Lessons/Actions/Torsors.lean
   scope: 'Covers the transporter part only: for any left action and two points in one orbit, the transporter
     is nonempty, a free and transitive left set for the stabiliser of the target, and a free and transitive
-    right set (as a left action of the opposite group) for the stabiliser of the source. The left-coset
-    part and the commuting of the two actions are not formalised; they were checked by the Sage replay
-    grp.actions.torsor.'
+    right set (as a left action of the opposite group) for the stabiliser of the source. The Sage replay
+    grp.actions.torsor checks the two transporter actions separately, for the natural action of S_4.
+    The left-coset part and the commuting of the two actions have no formal or computational check.'

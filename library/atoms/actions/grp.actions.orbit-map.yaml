@@ -11,7 +11,7 @@ body: |-
   - Its fibre over a point $y \in X$ is the set $\lbrace g \in G : g \cdot x = y \rbrace$ of elements that carry $x$ to $y$, called the *transporter* from $x$ to $y$. The transporter is empty when $y$ is not in the orbit of $x$, and the transporter from $x$ to $x$ is the stabiliser $G_x$.
   - It is equivariant for the action of $G$ on itself by left multiplication: $\omega_x(hg) = (hg) \cdot x = h \cdot (g \cdot x) = h \cdot \omega_x(g)$, by the second law of an action.
 
-  The orbit map is a map of sets. In general $X$ has no multiplication, so the question whether $\omega_x$ is a homomorphism does not arise; its fibres are cosets for a different reason, given in [[grp.actions.transporter-is-coset]].
+  The orbit map is a map of sets. In general $X$ has no multiplication, so the question whether $\omega_x$ is a homomorphism does not arise. Even so, its nonempty fibres are left cosets of the stabiliser $G_x$, for a different reason, given in [[grp.actions.transporter-is-coset]].
 source:
   path: library/evidence/uniform-fibres-actions.md
   original: true
@@ -27,6 +27,9 @@ requires:
 - atom: grp.actions.stabiliser
   capability: read
   reason: The fibre over the point itself is its stabiliser.
+- atom: grp.actions.transporter-is-coset
+  capability: read
+  reason: The remark that the nonempty fibres are left cosets of the stabiliser is that lemma.
 relations:
 - relation: illuminates
   target: grp.actions.transporter-is-coset

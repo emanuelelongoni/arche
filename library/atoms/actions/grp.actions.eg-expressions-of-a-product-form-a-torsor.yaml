@@ -16,7 +16,7 @@ body: |-
 
   *It is transitive.* Let $(h, k)$ and $(h', k')$ lie in $F_g$. From $hk = h'k'$ we get $h'^{-1} h = k' k^{-1}$; the left side lies in $H$ and the right side in $K$, so $x = h'^{-1} h$ lies in $H \cap K$. Then $hx^{-1} = h h^{-1} h' = h'$ and $xk = k' k^{-1} k = k'$, so $x \cdot (h, k) = (h', k')$.
 
-  So $F_g$ is an $(H \cap K)$-torsor ([[grp.actions.torsor]]), and the difference of $(h', k')$ from $(h, k)$ is $h'^{-1} h$. In particular all the sets $F_g$ have $|H \cap K|$ elements, the count in [[grp.cosets.product-fibres]].
+  So $F_g$ is an $(H \cap K)$-torsor ([[grp.actions.torsor]]), and the difference of $(h', k')$ from $(h, k)$ is $h'^{-1} h$. Fixing any pair in $F_g$, the orbit map at that pair is a bijection from $H \cap K$ onto $F_g$ ([[grp.actions.torsor-choice-of-origin]], part 1). In particular all the sets $F_g$ have $|H \cap K|$ elements, the count in [[grp.cosets.product-fibres]].
 
   *How this matches the bijection of [[grp.cosets.product-fibre-inverse]].* That lemma fixes $(h, k) \in F_g$ and pairs $H \cap K$ with $F_g$ by $\varphi(x) = (hx, x^{-1}k)$. The orbit map of the action above at $(h, k)$ is $x \mapsto (hx^{-1}, xk) = \varphi(x^{-1})$ ([[grp.actions.orbit-map]]). So $\varphi$ is the orbit map composed with inversion. Equivalently, $\varphi$ is exactly the orbit map at $(h, k)$ of the right action $(h, k) \cdot x = (hx, x^{-1}k)$, which is the same torsor read on the other side: the rule $x \ast p = p \cdot x^{-1}$ turns this right action into the left action above. The inverse map $\psi(h', k') = h^{-1} h'$ of the lemma is the difference for the right action, the inverse of $h'^{-1} h$.
 
@@ -31,6 +31,7 @@ references:
 - grp.cosets.product-fibres
 - grp.cosets.product-fibre-inverse
 - grp.actions.orbit-map
+- grp.actions.torsor-choice-of-origin
 requires:
 - atom: grp.actions.torsor
   capability: recognise
@@ -47,6 +48,9 @@ requires:
 - atom: grp.actions.orbit-map
   capability: read
   reason: The comparison with the lemma is made through the orbit map at a chosen pair.
+- atom: grp.actions.torsor-choice-of-origin
+  capability: apply
+  reason: Its first part makes the orbit map at a chosen pair a bijection, which gives the number of expressions.
 relations:
 - relation: example-of
   target: grp.actions.torsor

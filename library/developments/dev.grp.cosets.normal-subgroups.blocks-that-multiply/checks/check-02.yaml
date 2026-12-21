@@ -1,0 +1,28 @@
+id: dev.grp.cosets.normal-subgroups.blocks-that-multiply.check-02
+development: dev.grp.cosets.normal-subgroups.blocks-that-multiply
+about:
+  atom: grp.cosets.coset-multiplication-well-defined
+capability: explain
+form: choice
+question: |-
+  Let $H$ be a subgroup of a group $G$. It is not assumed to be normal. Let $a, a', b, b' \in G$ with $aH = a'H$ and $bH = b'H$. Which of the following hold for every $G$, every $H$ and every such $a, a', b, b'$? Select all that do. Here $aHb$ is the set $\lbrace ahb : h \in H \rbrace$.
+choice:
+  multiple: true
+  options:
+  - '$ab''H = abH$'
+  - '$a''bH = abH$'
+  - '$a''b \in aHb$'
+  - '$a''b''H = abH$'
+  answer: [0, 2]
+explanation: |-
+  By the criterion for equal cosets, $a' = an$ and $b' = bn'$ with $n, n' \in H$.
+
+  The first holds: $ab' = (ab)n' \in abH$, so $ab'H = abH$. Changing the name of the second coset never changes the answer. The third holds: $a'b = a\,n\,b$, which is an element of $aHb$.
+
+  The second and the fourth fail in $S_3$ with $H = \lbrace e, (1\,2) \rbrace$, permutations composed from right to left. Take $a = e$, $a' = (1\,2)$ and $b = b' = (1\,3)$. Then $aH = H = a'H$, and $abH = (1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace$, while $a'b = (1\,2)(1\,3) = (1\,3\,2)$, which is not in that coset. So $a'bH \ne abH$, and since $b' = b$ this is also a failure of the fourth statement.
+
+  This is the instance that the theorem names: the coset $H$ under its two names $e$ and $h$, multiplied by one element $b$. The third statement says where $a'b$ can be found, in $aHb$, and the question whether $aHb$ lies inside $abH$ for all $a$ and $b$ is the question whether $b^{-1}Hb \subseteq H$ for all $b$. When $H$ is normal all four statements hold, by the theorem.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established: for every group G, subgroup H and a, a', b, b' with aH = a'H and bH = b'H, ab'H = abH and a'b lies in the set of all a h b with h in H (options 1 and 3 hold with no normality). Options 2 and 4 are refuted as universal statements in Equiv.Perm (Fin 3) with H = {1, (1 2)}, a = 1, a' = (1 2), b = b' = (1 3): aH = a'H, the product (1 2)(1 3) is (1 3 2), and (1 3 2) is not in the left coset of (1 3). Also the explanation's last remark: aHb is contained in abH for all a and b if and only if the conjugate of H by the inverse of b lies in H for all b; and all four options hold when H is normal."

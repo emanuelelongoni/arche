@@ -1,0 +1,28 @@
+id: dev.grp.cosets.normal-subgroups.blocks-that-multiply.check-08
+development: dev.grp.cosets.normal-subgroups.blocks-that-multiply
+about:
+  atom: grp.cosets.compatible-partition-is-normal-cosets.proof-block-of-the-identity
+capability: reconstruct
+form: blanks
+question: |-
+  Let a partition of a group $G$ be compatible with multiplication, and let $N$ be the block that contains $e$. By the line marked $(\ast)$ in the proof, a relation may be multiplied on either side by any element. Without looking back, say which element is used at each point of the proof.
+blanks:
+  text: |-
+    *Inverses.* If $x \in N$ then $x \sim e$, and multiplying on the left by {{1}} gives $e \sim x^{-1}$. *Normality.* If $x \in N$ and $g \in G$, then multiplying $x \sim e$ on the left by {{2}} and then on the right by {{3}} gives $g x g^{-1} \sim e$. *The blocks.* If $a \sim b$, then multiplying on the left by {{4}} gives $e \sim a^{-1}b$.
+  items:
+  - options: ['$x$', '$x^{-1}$', '$g$', '$g^{-1}$', '$a$', '$a^{-1}$']
+    answer: 1
+  - options: ['$x$', '$x^{-1}$', '$g$', '$g^{-1}$', '$a$', '$a^{-1}$']
+    answer: 2
+  - options: ['$x$', '$x^{-1}$', '$g$', '$g^{-1}$', '$a$', '$a^{-1}$']
+    answer: 3
+  - options: ['$x$', '$x^{-1}$', '$g$', '$g^{-1}$', '$a$', '$a^{-1}$']
+    answer: 5
+explanation: |-
+  Multiplying $x \sim e$ on the left by $x^{-1}$ gives $x^{-1}x \sim x^{-1}e$, that is $e \sim x^{-1}$. Multiplying $x \sim e$ on the left by $g$ gives $gx \sim g$, and multiplying that on the right by $g^{-1}$ gives $g x g^{-1} \sim g g^{-1} = e$. Multiplying $a \sim b$ on the left by $a^{-1}$ gives $e \sim a^{-1}b$.
+
+  Each of the three multiplies by an inverse: of $x$, of $g$, of $a$. These are the three places the remark after the proof lists.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established: for every group G and every equivalence relation r on G with r a a' and r b b' implying r (a b) (a' b'), with N the class of 1: r x 1 implies r 1 x⁻¹; r x 1 implies r (g x g⁻¹) 1 for every g; and r a b implies r 1 (a⁻¹ b). Each is to be obtained by the keyed multiplication (on the left by x⁻¹; on the left by g and then on the right by g⁻¹; on the left by a⁻¹). That the other options in each blank do not produce the displayed relation is a matter of reading the line and is not to be certified."

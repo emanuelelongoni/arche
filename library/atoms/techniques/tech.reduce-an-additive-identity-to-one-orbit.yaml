@@ -1,0 +1,75 @@
+id: tech.reduce-an-additive-identity-to-one-orbit
+kind: technique
+cluster: techniques
+status: draft
+title: Reducing an additive identity to one orbit
+gist: Two additive quantities on finite group sets agree if they agree on each transitive set and on the empty
+  set.
+requires:
+- atom: grp.actions.decomposition-into-transitive-actions
+  capability: apply
+  reason: Restricting to a single orbit gives a transitive action.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Every point contributes to exactly one summand.
+relations:
+- relation: catalogue-instance
+  target: grp.actions.orbit-counting.proof-reduce-to-one-orbit
+  reason: The fixed point average contributes one per orbit.
+- relation: confusable-with
+  target: tech.sum-over-orbits
+  reason: Summing a given function requires only one decomposition. Reduction of an identity needs additivity
+    on both sides.
+- relation: uses
+  target: tech.count-two-ways
+  reason: In the counting example fixing pairs on a single orbit are counted by element and by point.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+grain: strategy
+details:
+  cue: An identity for finite $G$-sets is easier to prove when every point can be carried to every other. Can
+    the two sides be added over invariant pieces?
+  instances:
+  - grp.actions.orbit-counting.proof-reduce-to-one-orbit
+  near:
+  - tech.sum-over-orbits
+components:
+- tech.sum-over-orbits
+parts:
+- id: cue
+  title: When to use it
+  reason: The restriction to invariant pieces keeps the acting group fixed.
+- id: method
+  title: The method
+  reason: Additivity permits the reduction to transitive actions.
+- id: use
+  title: In use
+  reason: Fixed points illustrate why the group in the denominator must stay the same.
+body: |-
+  *When to use it*
+
+  An identity for finite $G$-sets is easier to prove when every point can be carried to every other. Can the two sides be added over invariant pieces?
+
+  *The method*
+
+  Let $F$ and $J$ take values in an additive commutative monoid. Check agreement on the empty set and check separately that each quantity adds over disjoint invariant unions. If one side is an average over a finite group, use the same denominator $|G|$ on every piece.
+
+  Now every nonempty finite $G$-set $X$ is a disjoint union of its orbits, each transitive. Prove $F(O)=J(O)$ for a single arbitrary orbit $O$. Adding these equalities yields $F(X)=J(X)$.
+
+  *In use*
+
+  In [[grp.actions.orbit-counting.proof-reduce-to-one-orbit]], the orbit count and the average fixed-point count both vanish on the empty set. Fixed points split by orbit for every group element. On one orbit $O$, counting fixing pairs by point gives $\sum_{x\in O}|G_x|=|G|$ by orbit–stabiliser. Counting by group element gives the numerator of the average. Thus each orbit contributes one to both sides.
+steps:
+- id: add
+  output: Both quantities split over invariant pieces and agree on the empty set.
+- id: single
+  output: The identity holds on each orbit by transitivity and the single-orbit argument.
+- id: sum
+  output: The orbit identities sum to the identity for the whole set.
+  after:
+  - add
+  - single
+  technique: tech.sum-over-orbits
+references:
+- grp.actions.orbit-counting.proof-reduce-to-one-orbit

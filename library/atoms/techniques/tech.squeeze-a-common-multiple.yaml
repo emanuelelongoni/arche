@@ -1,0 +1,65 @@
+id: tech.squeeze-a-common-multiple
+kind: technique
+cluster: techniques
+status: draft
+title: Forcing a common multiple
+gist: A positive common multiple of two coprime integers cannot be smaller than their product.
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: In the index argument two towers give the two divisibilities.
+relations:
+- relation: catalogue-instance
+  target: grp.cosets.coprime-indices.proof-both-indices-divide
+  reason: Both individual indices divide the intersection index, which is bounded by their product.
+- relation: contrasts-with
+  target: tech.squeeze-by-coprime-divisibility
+  reason: That argument bounds a common divisor from above. This one bounds a positive common multiple from
+    below.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+grain: tactic
+details:
+  cue: Suppose $m,n,N$ are positive integers with $m\mid N$, $n\mid N$ and $N\le mn$. What extra information
+    forces the upper bound to be attained?
+  instances:
+  - grp.cosets.coprime-indices.proof-both-indices-divide
+  near: []
+parts:
+- id: cue
+  title: When to use it
+  reason: The divisibilities suggest comparing the upper bound with the least possible multiple.
+- id: method
+  title: The method
+  reason: Coprimality makes the least possible multiple as large as the upper bound.
+- id: use
+  title: In use
+  reason: Two towers supply the required divisibilities in an index problem.
+body: |-
+  *When to use it*
+
+  Suppose $m,n,N$ are positive integers with $m\mid N$, $n\mid N$ and $N\le mn$. What extra information forces the upper bound to be attained?
+
+  *The method*
+
+  Assume $\gcd(m,n)=1$. Write $N=mt$. Since $n\mid mt$ and $n$ is coprime to $m$, Euclid's lemma gives $n\mid t$. Indeed a Bézout identity $um+vn=1$, multiplied by $t$, expresses $t$ as a sum of two multiples of $n$. As $t>0$, we have $t\ge n$. Thus $mn\le N\le mn$.
+
+  Without coprimality the lower bound is $\operatorname{lcm}(m,n)$. It can be strictly smaller than $mn$.
+
+  *In use*
+
+  In [[grp.cosets.coprime-indices.proof-both-indices-divide]] take $m=[G:H]$, $n=[G:K]$ finite and coprime. Factoring $N=[G:H\cap K]$ through each subgroup gives both divisibilities. Poincaré's inequality gives $N\le mn$, so $N=mn$.
+steps:
+- id: divide
+  output: The quotient by the first factor is divisible by the second.
+- id: positive
+  output: The positive quotient is at least the second factor.
+  after:
+  - divide
+- id: equal
+  output: The two bounds coincide.
+  after:
+  - positive
+references:
+- grp.cosets.coprime-indices.proof-both-indices-divide

@@ -1,0 +1,27 @@
+id: dev.grp.actions.class-equation.conjugating-itself.check-06
+development: dev.grp.actions.class-equation.conjugating-itself
+about:
+  atom: grp.actions.false-number-of-classes-divides-order
+capability: explain
+form: choice
+question: |-
+  Select every statement that holds for every finite group $G$.
+choice:
+  multiple: true
+  options:
+  - "The number of elements of each conjugacy class divides $|G|$."
+  - "The number of conjugacy classes divides $|G|$."
+  - "The number of conjugacy classes with exactly one element divides $|G|$."
+  - "The number of elements of each conjugacy class divides $[G : Z(G)]$."
+  - "The number of conjugacy classes with more than one element divides $|G|$."
+  answer: [0, 2, 3]
+explanation: |-
+  A class is an orbit, and the size of the class of $a$ is $|G| / |C_G(a)|$, which divides $|G|$. If the class has more than one element, its size is a term of the class equation and divides $[G : Z(G)]$; if it has one element, its size is $1$, which divides everything.
+
+  The classes with exactly one element are the sets $\lbrace z \rbrace$ with $z$ central, so there are $|Z(G)|$ of them. The centre is a subgroup, so its order divides $|G|$ by Lagrange's theorem. That is a fact about a subgroup, and it is the only one of the three true statements that counts classes.
+
+  The other two statements fail in $D_4$, which has order $8$, five classes in all, and three with more than one element. The orbit–stabiliser theorem makes the size of each orbit a divisor of the order of the group. It says nothing about how many orbits there are.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified for any finite group G: the size of every conjugacy class divides |G| and divides [G : Z(G)]; the number of conjugacy classes with exactly one element is |Z(G)| and divides |G|. In DihedralGroup 4, of order 8: the number of conjugacy classes is 5 and the number with more than one element is 3, and neither divides 8."

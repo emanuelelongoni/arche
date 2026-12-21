@@ -3,16 +3,23 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B of parts 1 and 3: a nonempty fibre is a left coset and a right coset at once.**
+  *The idea*
 
-  *Idea.* The set of elements with the same value as $a$ can be described from the left, as $a \ker f$, and from the right, as $(\ker f)\, a$. One set, two descriptions: so the left coset equals the right coset.
+  The set of elements with the same value as $a$ can be described from the left, as $a \ker f$, and from the right, as $(\ker f)\, a$. One set, two descriptions: so the left coset equals the right coset.
 
-  Write $K = \ker f$, a subgroup of $G$ ([[grp.homs.homomorphism]]), and fix $a \in G$. For $x \in G$:
+  *The argument*
 
-  - $f(x) = f(a)$ holds if and only if $f(a^{-1} x) = f(a)^{-1} f(x) = e$, that is $a^{-1} x \in K$, that is $x \in aK$. (Multiply both sides of $f(x) = f(a)$ on the left by $f(a)^{-1}$ for one direction, by $f(a)$ for the other.)
-  - $f(x) = f(a)$ holds if and only if $f(x a^{-1}) = f(x) f(a)^{-1} = e$, that is $x a^{-1} \in K$, that is $x \in Ka$. (The same, multiplying on the right.)
+  *Step 1.* $f(x) = f(a)$ if and only if $x \in aK$. Write $K = \ker f$ ([[grp.homs.homomorphism]]), a subgroup of $G$ by part 1 of [[grp.homs.kernel-image-subgroups]], and fix $a \in G$. For $x \in G$, $f(x) = f(a)$ holds if and only if $f(a^{-1} x) = f(a)^{-1} f(x) = e$, that is $a^{-1} x \in K$, that is $x \in aK$. (Multiply both sides of $f(x) = f(a)$ on the left by $f(a)^{-1}$ for one direction, by $f(a)$ for the other.)
 
-  So the fibre $f^{-1}(\lbrace f(a) \rbrace)$ equals both $aK$ and $Ka$, which is part 3, and therefore $aK = Ka$. This holds for every $a \in G$, so $K \trianglelefteq G$ by the description of normality by cosets in [[grp.cosets.normal-subgroup]], which is part 1. Part 2 is proved as in Proof A. $\blacksquare$
+  *Step 2.* $f(x) = f(a)$ if and only if $x \in Ka$. For $x \in G$, $f(x) = f(a)$ holds if and only if $f(x a^{-1}) = f(x) f(a)^{-1} = e$, that is $x a^{-1} \in K$, that is $x \in Ka$. (The same, multiplying on the right.)
+
+  *Step 3.* The fibre over $f(a)$ is both $aK$ and $Ka$. So the fibre $f^{-1}(\lbrace f(a) \rbrace)$ equals both $aK$ and $Ka$, and therefore $aK = Ka$.
+
+  *Step 4.* $K$ is normal in $G$. The equality $aK = Ka$ holds for every $a \in G$, so $K \trianglelefteq G$ by the description of normality by cosets in [[grp.cosets.normal-subgroup]]. $\blacksquare$
+
+  *Remarks*
+
+  In [[grp.homs.kernel-normal]] the two conclusions reached here are part 3 (the fibres) and part 1 (normality). Part 2 of that theorem, that every normal subgroup is a kernel, is not touched by this argument; [[grp.homs.kernel-normal.proof-conjugate-lands-in-kernel]] proves it from the projection onto the quotient.
 source:
   path: lessons/groups/homomorphisms/04-kernels-and-projections.md
   first: 204
@@ -27,6 +34,9 @@ scope_review: reconciled
 references:
 - grp.cosets.normal-subgroup
 - grp.homs.homomorphism
+- grp.homs.kernel-image-subgroups
+- grp.homs.kernel-normal
+- grp.homs.kernel-normal.proof-conjugate-lands-in-kernel
 annotations:
   uses_note:
   - '[[grp.homs.homomorphism]], [[grp.cosets.normal-subgroup]].'
@@ -43,3 +53,91 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Deduce normality from agreement of left and right cosets at each representative.
+title: One fibre, described from the left and from the right
+gist: The fibre through $a$ is found once as $aK$ and once as $Ka$, so the two cosets are equal and the
+  kernel is normal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The fibre is found twice before normality is mentioned, so normality is a conclusion about one
+    set with two names.
+- id: remarks
+  title: Remarks
+  reason: The statement proved is narrower than the theorem on kernels, and the remarks say which of its
+    parts are covered.
+steps:
+- id: s1
+  title: The fibre from the left
+  output: $f(x) = f(a)$ if and only if $x \in aK$.
+- id: s2
+  title: The fibre from the right
+  output: $f(x) = f(a)$ if and only if $x \in Ka$.
+- id: s3
+  title: Two names for one set
+  output: The fibre over $f(a)$ equals $aK$ and equals $Ka$, so $aK = Ka$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Normality
+  output: $K \trianglelefteq G$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: f is a homomorphism from G to H
+  used_in:
+  - s1
+  - s2
+  note: The product rule and f(a^{-1}) = f(a)^{-1} give f(a^{-1}x) = f(a)^{-1}f(x) and f(xa^{-1}) = f(x)f(a)^{-1};
+    s1 also takes from grp.homs.kernel-image-subgroups that K is a subgroup, which s4 needs.
+- hypothesis: K is the kernel of f
+  used_in:
+  - s1
+  - s2
+  note: 'Used as the definition: a value equal to e means membership of K.'
+- hypothesis: G and H are groups
+  used_in:
+  - s1
+  - s2
+  note: Both steps invert a in G and f(a) in H.
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: The fibre through a is identified with a coset of the kernel, once on each side.
+  span:
+  - s1
+  - s3
+relations:
+- relation: illuminates
+  target: grp.homs.kernel-normal
+  reason: It reaches parts 3 and 1 of that theorem with part 3 first, so that the normality of a kernel
+    is seen to come from its fibres.
+- relation: contrasts-with
+  target: grp.homs.kernel-normal.proof-conjugate-lands-in-kernel
+  reason: That proof gets normality first, by conjugating one element, and uses it to pass from the left
+    coset to the right; this one finds both cosets and reads normality off their equality.
+- relation: illuminates
+  target: grp.homs.kernel-normal
+  reason: It reaches parts 3 and 1 of that theorem with part 3 first, so that the normality of a kernel
+    is seen to come from its fibres.
+- relation: contrasts-with
+  target: grp.homs.kernel-normal.proof-conjugate-lands-in-kernel
+  reason: That proof gets normality first, by conjugating one element, and uses it to pass from the left
+    coset to the right; this one finds both cosets and reads normality off their equality.
+- relation: illuminates
+  target: grp.homs.kernel-normal
+  reason: It reaches parts 3 and 1 of that theorem with part 3 first, so that the normality of a kernel
+    is seen to come from its fibres.
+- relation: contrasts-with
+  target: grp.homs.kernel-normal.proof-conjugate-lands-in-kernel
+  reason: That proof gets normality first, by conjugating one element, and uses it to pass from the left
+    coset to the right; this one finds both cosets and reads normality off their equality.
+- relation: illuminates
+  target: grp.homs.kernel-normal
+  reason: It reaches parts 3 and 1 of that theorem with part 3 first, so that the normality of a kernel
+    is seen to come from its fibres.
+- relation: contrasts-with
+  target: grp.homs.kernel-normal.proof-conjugate-lands-in-kernel
+  reason: That proof gets normality first, by conjugating one element, and uses it to pass from the left
+    coset to the right; this one finds both cosets and reads normality off their equality.

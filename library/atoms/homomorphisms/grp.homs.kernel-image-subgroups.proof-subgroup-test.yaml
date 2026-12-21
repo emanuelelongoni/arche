@@ -3,18 +3,21 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof that kernels and images of subgroups are subgroups.**
+  *The idea*
 
-  *Idea.* Check the three conditions of the subgroup test; each one is a part of [[grp.homs.hom-preserves-structure]] or the product rule.
+  Check the three conditions of the subgroup test; each one is a part of [[grp.homs.hom-preserves-structure]] or the product rule.
 
-  *Part 1: $\ker f$.* By Part 1 of [[grp.homs.hom-preserves-structure]], $f(e) = e$, so $e \in \ker f$. If $a, b \in \ker f$ then $f(ab) = f(a) f(b) = e\,e = e$, so $ab \in \ker f$. If $a \in \ker f$ then $f(a^{-1}) = f(a)^{-1} = e^{-1} = e$ by Part 2 of the same theorem, so $a^{-1} \in \ker f$.
+  *The argument*
 
-  *Part 2: $f(L)$.* Since $e \in L$, $e = f(e) \in f(L)$. Let $x, y \in f(L)$, say $x = f(a)$ and $y = f(b)$ with $a, b \in L$. Then $xy = f(a) f(b) = f(ab)$, and $ab \in L$ because $L$ is a subgroup, so $xy \in f(L)$. Also $x^{-1} = f(a)^{-1} = f(a^{-1})$, and $a^{-1} \in L$, so $x^{-1} \in f(L)$.
+  *Step 1.* $\ker f$ contains $e$ and is closed under products and inverses. By Part 1 of [[grp.homs.hom-preserves-structure]], $f(e) = e$, so $e \in \ker f$. If $a, b \in \ker f$ then $f(ab) = f(a) f(b) = e\,e = e$, so $ab \in \ker f$. If $a \in \ker f$ then $f(a^{-1}) = f(a)^{-1} = e^{-1} = e$ by Part 2 of the same theorem, so $a^{-1} \in \ker f$.
 
-  By the subgroup test ([[grp.foundations.subgroup]]) both sets are subgroups. Taking $L = G$ gives that $\operatorname{im} f$ is a subgroup of $H$. $\blacksquare$
+  *Step 2.* For a subgroup $L \le G$, the set $f(L)$ contains $e$ and is closed under products and inverses. Since $e \in L$, $e = f(e) \in f(L)$. Let $x, y \in f(L)$, say $x = f(a)$ and $y = f(b)$ with $a, b \in L$. Then $xy = f(a) f(b) = f(ab)$, and $ab \in L$ because $L$ is a subgroup, so $xy \in f(L)$. Also $x^{-1} = f(a)^{-1} = f(a^{-1})$, and $a^{-1} \in L$, so $x^{-1} \in f(L)$.
 
+  *Step 3.* $\ker f$ is a subgroup of $G$, and $f(L)$ and $\operatorname{im} f$ are subgroups of $H$. By the subgroup test ([[grp.foundations.subgroup]]) both sets are subgroups. Taking $L = G$ gives that $\operatorname{im} f$ is a subgroup of $H$. $\blacksquare$
 
-  Only one idea is offered here. The kernel is also the fibre over $e$, and the set of elements sent into any subgroup of $H$ is a subgroup of $G$; the lesson on kernels and normal subgroups of this cluster proves that, and obtains Part 1 again as its case for the trivial subgroup of $H$. It is the same subgroup test applied to a larger family.
+  *Remarks*
+
+  Only one idea is offered here. The kernel is also the fibre over $e$, and the set of elements sent into any subgroup of $H$ is a subgroup of $G$; part 1 of [[grp.homs.preimage-of-subgroup]] states that, and Part 1 here is its case for the trivial subgroup of $H$. It is the same subgroup test applied to a larger family.
 source:
   path: lessons/groups/homomorphisms/01-homomorphisms.md
   first: 204
@@ -29,6 +32,7 @@ scope_review: reconciled
 references:
 - grp.foundations.subgroup
 - grp.homs.hom-preserves-structure
+- grp.homs.preimage-of-subgroup
 annotations:
   uses_note:
   - '[[grp.homs.hom-preserves-structure]], [[grp.foundations.subgroup]].'
@@ -37,13 +41,51 @@ annotations:
 requires:
 - atom: grp.foundations.subgroup
   capability: apply
-  reason: Check that both the kernel and the subgroup image contain the identity and are closed under products
-    and inverses.
+  reason: Check that both the kernel and the subgroup image contain the identity and are closed under
+    products and inverses.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
   reason: Transport the identity and inverses to verify the identity and inverse conditions in both subgroup
     tests.
 - atom: grp.homs.homomorphism
-  capability: interpret
-  reason: Read kernel membership as mapping to the identity and image membership as having a preimage in the
-    specified subgroup.
+  capability: read
+  reason: Read kernel membership as mapping to the identity and image membership as having a preimage
+    in the specified subgroup.
+- atom: grp.homs.preimage-of-subgroup
+  capability: read
+  reason: The remarks name it as the statement of which the kernel is the case of the trivial subgroup.
+title: The subgroup test for the kernel and for an image
+gist: Identity, products and inverses are checked for the kernel and for the image of a subgroup, each
+  from the product rule or from the preservation of identity and inverses.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+  reason: It places the kernel in the family of preimages of subgroups, of which it is the smallest member.
+steps:
+- id: s1
+  title: The kernel
+  output: $\ker f$ contains $e$ and is closed under products and inverses.
+- id: s2
+  title: The image of a subgroup
+  output: $f(L)$ contains $e$ and is closed under products and inverses.
+- id: s3
+  title: The subgroup test
+  output: $\ker f \le G$, $f(L) \le H$ and $\operatorname{im} f \le H$.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: f is a homomorphism from G to H
+  used_in:
+  - s1
+  - s2
+  note: Each step uses the product rule once and grp.homs.hom-preserves-structure twice, for the identity
+    and for inverses.
+- hypothesis: L is a subgroup of G
+  used_in:
+  - s2
+  note: Not needed for the kernel. s2 uses that L contains e and is closed under products and inverses.

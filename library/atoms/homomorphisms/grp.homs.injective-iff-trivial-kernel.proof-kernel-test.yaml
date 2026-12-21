@@ -3,13 +3,15 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof A: compare two elements through their quotient.**
+  *The idea*
 
-  *Idea.* A collision $f(a) = f(b)$ with $a \ne b$ produces an element $a^{-1} b \ne e$ of the kernel, and an element $k \ne e$ of the kernel is a collision with $e$.
+  A collision $f(a) = f(b)$ with $a \ne b$ produces an element $a^{-1} b \ne e$ of the kernel, and an element $k \ne e$ of the kernel is a collision with $e$.
 
-  Suppose $f$ is injective and let $k \in \ker f$. Then $f(k) = e = f(e)$ by Part 1 of [[grp.homs.hom-preserves-structure]], so $k = e$ by injectivity. Hence $\ker f = \lbrace e \rbrace$.
+  *The argument*
 
-  Conversely suppose $\ker f = \lbrace e \rbrace$ and let $f(a) = f(b)$. By [[grp.homs.fibres-of-homomorphism]] (or directly: $f(a^{-1} b) = f(a)^{-1} f(b) = e$), $a^{-1} b \in \ker f$, so $a^{-1} b = e$, and multiplying on the left by $a$ gives $b = a$. Hence $f$ is injective. $\blacksquare$
+  *Step 1.* If $f$ is injective then $\ker f = \lbrace e \rbrace$. Suppose $f$ is injective and let $k \in \ker f$. Then $f(k) = e = f(e)$ by Part 1 of [[grp.homs.hom-preserves-structure]], so $k = e$ by injectivity. Hence $\ker f = \lbrace e \rbrace$.
+
+  *Step 2.* If $\ker f = \lbrace e \rbrace$ then $f$ is injective. Conversely suppose $\ker f = \lbrace e \rbrace$ and let $f(a) = f(b)$. By [[grp.homs.fibres-of-homomorphism]] (or directly: $f(a^{-1} b) = f(a)^{-1} f(b) = e$), $a^{-1} b \in \ker f$, so $a^{-1} b = e$, and multiplying on the left by $a$ gives $b = a$. Hence $f$ is injective. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/01-homomorphisms.md
   first: 236
@@ -36,3 +38,34 @@ requires:
 - atom: grp.homs.fibres-of-homomorphism
   capability: apply
   reason: Convert a collision into a quotient in the kernel and conclude that the quotient is the identity.
+title: Comparing two elements through their quotient
+gist: 'Each direction is one line: injectivity pins the kernel to the identity, and a trivial kernel forces
+  two elements with equal values to coincide.'
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Injective gives a trivial kernel
+  output: If $f$ is injective then $\ker f = \lbrace e \rbrace$.
+- id: s2
+  title: A trivial kernel gives injective
+  output: If $\ker f = \lbrace e \rbrace$ then $f$ is injective.
+hypotheses:
+- hypothesis: f is a homomorphism from G to H
+  used_in:
+  - s1
+  - s2
+  note: 's1 uses f(e) = e, which also shows that e lies in the kernel; s2 uses the criterion of grp.homs.fibres-of-homomorphism.
+    Without the product rule s2 fails: grp.homs.false-trivial-kernel-without-hom.'
+- hypothesis: G is a group
+  used_in:
+  - s2
+  note: 's2 forms a^{-1}b. In a monoid the element need not exist and s2 fails: grp.homs.false-trivial-kernel-monoid.'
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: 'Used at one pair of elements: equal values put a^{-1}b in the kernel.'
+  span:
+  - s2

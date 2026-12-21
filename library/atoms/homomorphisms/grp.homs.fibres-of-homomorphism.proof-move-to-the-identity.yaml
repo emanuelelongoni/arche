@@ -3,17 +3,21 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof that the fibres are the cosets of the kernel.**
+  *The idea*
 
-  *Idea.* Two elements have the same image exactly when the "quotient" of the two is sent to $e$; and being sent to $e$ is membership of the kernel.
+  Two elements have the same image exactly when the "quotient" of the two is sent to $e$; and being sent to $e$ is membership of the kernel.
 
-  Let $a, b \in G$. By Part 2 of [[grp.homs.hom-preserves-structure]], $f(a)$ has the inverse $f(a)^{-1} = f(a^{-1})$ in $H$. Multiplying the equation $f(a) = f(b)$ on the left by $f(a)^{-1}$ gives $e = f(a)^{-1} f(b)$, and multiplying that on the left by $f(a)$ gives the equation back; so the two equations are equivalent. By the product rule, $f(a)^{-1} f(b) = f(a^{-1}) f(b) = f(a^{-1} b)$. So
+  *The argument*
+
+  *Step 1.* $f(a) = f(b)$ if and only if $a^{-1} b \in N$. Let $a, b \in G$. By Part 2 of [[grp.homs.hom-preserves-structure]], $f(a)$ has the inverse $f(a)^{-1} = f(a^{-1})$ in $H$. Multiplying the equation $f(a) = f(b)$ on the left by $f(a)^{-1}$ gives $e = f(a)^{-1} f(b)$, and multiplying that on the left by $f(a)$ gives the equation back; so the two equations are equivalent. By the product rule, $f(a)^{-1} f(b) = f(a^{-1}) f(b) = f(a^{-1} b)$. So
 
   $$f(a) = f(b) \iff f(a^{-1} b) = e \iff a^{-1} b \in N .$$
 
-  In the same way, multiplying on the right by $f(a)^{-1}$, $f(a) = f(b) \iff f(b) f(a)^{-1} = e \iff f(b a^{-1}) = e \iff b a^{-1} \in N$.
+  *Step 2.* $f(a) = f(b)$ if and only if $b a^{-1} \in N$. In the same way, multiplying on the right by $f(a)^{-1}$, $f(a) = f(b) \iff f(b) f(a)^{-1} = e \iff f(b a^{-1}) = e \iff b a^{-1} \in N$.
 
-  Now $a^{-1} b \in N$ means $a^{-1} b = k$ for some $k \in N$, that is $b = ak$ with $k \in N$, that is $b \in aN$. Likewise $b a^{-1} \in N$ means $b \in Na$. So the fibre over $f(a)$, the set of $b$ with $f(b) = f(a)$, is $aN$ and is also $Na$. The map $k \mapsto ak$ from $N$ to $aN$ is onto by the definition of $aN$, and one-to-one because $ak = ak'$ gives $k = k'$ after multiplying on the left by $a^{-1}$. So each non-empty fibre has as many elements as $N$. $\blacksquare$
+  *Step 3.* The fibre over $f(a)$ is $aN$ and is also $Na$. Now $a^{-1} b \in N$ means $a^{-1} b = k$ for some $k \in N$, that is $b = ak$ with $k \in N$, that is $b \in aN$. Likewise $b a^{-1} \in N$ means $b \in Na$. So the fibre over $f(a)$, the set of $b$ with $f(b) = f(a)$, is $aN$ and is also $Na$.
+
+  *Step 4.* Each non-empty fibre has as many elements as $N$. The map $k \mapsto ak$ from $N$ to $aN$ is onto by the definition of $aN$, and one-to-one because $ak = ak'$ gives $k = k'$ after multiplying on the left by $a^{-1}$. So each non-empty fibre has as many elements as $N$. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/01-homomorphisms.md
   first: 220
@@ -39,6 +43,62 @@ requires:
   reason: Replace the inverse of an image by the image of the inverse when turning equality of image values
     into a kernel condition.
 - atom: grp.cosets.coset
-  capability: interpret
-  reason: Recognise the conditions on the left and right quotients as membership in the left and right cosets
-    respectively.
+  capability: read
+  reason: Recognise the conditions on the left and right quotients as membership in the left and right
+    cosets respectively.
+title: Moving the comparison to the identity
+gist: Multiplying by the inverse of one value turns an equality of two values into the statement that
+  one element lies in the kernel.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The test with the inverse on the left
+  output: $f(a) = f(b)$ if and only if $a^{-1} b \in N$.
+- id: s2
+  title: The test with the inverse on the right
+  output: $f(a) = f(b)$ if and only if $b a^{-1} \in N$.
+- id: s3
+  title: The fibre as a coset
+  output: The fibre over $f(a)$ is $aN$ and is $Na$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: The size of a fibre
+  output: Each non-empty fibre is in bijection with $N$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: f is a homomorphism from G to H
+  used_in:
+  - s1
+  - s2
+  note: The product rule, and f(a^{-1}) = f(a)^{-1} from grp.homs.hom-preserves-structure, turn a product
+    of values into the value of a product.
+- hypothesis: N is the kernel of f
+  used_in:
+  - s1
+  - s2
+  note: 'Used as the definition: f(x) = e means x lies in N. That N is a subgroup is not used.'
+- hypothesis: G and H are groups
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  note: s1 and s2 invert a in G and f(a) in H; s3 solves a^{-1}b = k for b; s4 cancels a.
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: Equality of two values becomes membership of the kernel, and the fibre through a is the translate
+    of the kernel by a.
+  span:
+  - s1
+  - s3
+- atom: tech.translate-by-an-element
+  citation: Left translation by a carries the kernel bijectively onto the fibre.
+  span:
+  - s4

@@ -3,20 +3,29 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof that a homomorphism preserves the identity, inverses and powers.**
+  *The idea*
 
-  *Idea.* Apply the product rule to products whose values are already known in $G$ ($ee = e$, and $a a^{-1} = a^{-1} a = e$). For the identity, use an inverse in the target $H$ to cancel; for inverses, read the two equations as saying that $f(a^{-1})$ is a two-sided inverse of $f(a)$.
+  Apply the product rule to products whose values are already known in $G$ ($ee = e$, and $a a^{-1} = a^{-1} a = e$). For the identity, use an inverse in the target $H$ to cancel; for inverses, read the two equations as saying that $f(a^{-1})$ is a two-sided inverse of $f(a)$.
 
-  *Part 1.* In $G$ we have $e_G e_G = e_G$. Applying $f$ and the product rule, $f(e_G) = f(e_G e_G) = f(e_G)\, f(e_G)$. Multiply both sides on the left by $f(e_G)^{-1}$, which exists because $H$ is a group:
+  *The argument*
+
+  *Step 1.* $f(e_G) = e_H$, which is Part 1. In $G$ we have $e_G e_G = e_G$. Applying $f$ and the product rule, $f(e_G) = f(e_G e_G) = f(e_G)\, f(e_G)$. Multiply both sides on the left by $f(e_G)^{-1}$, which exists because $H$ is a group:
 
   $$e_H = f(e_G)^{-1} f(e_G) = f(e_G)^{-1} f(e_G) f(e_G) = f(e_G) .$$
 
-  *Part 2.* By the product rule and Part 1, $f(a)\, f(a^{-1}) = f(a a^{-1}) = f(e_G) = e_H$ and $f(a^{-1})\, f(a) = f(a^{-1} a) = f(e_G) = e_H$. So $f(a^{-1})$ is a two-sided inverse of $f(a)$ in $H$; this step uses no inverse of $H$. An element has at most one two-sided inverse: if $y$ and $y'$ are both two-sided inverses of $x$, evaluate the product $y\, x\, y'$ in two ways. Grouping the first two factors gives $e_H\, y' = y'$; grouping the last two gives $y\, e_H = y$. By associativity the two results are equal, so $y = y'$. Hence $f(a^{-1})$ is the inverse of $f(a)$: $f(a^{-1}) = f(a)^{-1}$.
+  *Step 2.* $f(a^{-1})$ is a two-sided inverse of $f(a)$ in $H$. By the product rule and Part 1, $f(a)\, f(a^{-1}) = f(a a^{-1}) = f(e_G) = e_H$ and $f(a^{-1})\, f(a) = f(a^{-1} a) = f(e_G) = e_H$. So $f(a^{-1})$ is a two-sided inverse of $f(a)$ in $H$; this step uses no inverse of $H$.
 
-  *Part 3.* First let $k \ge 0$; induct on $k$. For $k = 0$, $f(a^0) = f(e_G) = e_H = f(a)^0$ by Part 1. If $f(a^k) = f(a)^k$, then $f(a^{k+1}) = f(a^k a) = f(a^k)\, f(a) = f(a)^k f(a) = f(a)^{k+1}$. Now let $k = -m$ with $m > 0$. By the definition of negative powers ([[grp.foundations.integer-powers]]), $a^{-m} = (a^{-1})^m$, so by the case already proved and Part 2,
+  *Step 3.* $f(a^{-1}) = f(a)^{-1}$, which is Part 2. An element has at most one two-sided inverse: if $y$ and $y'$ are both two-sided inverses of $x$, evaluate the product $y\, x\, y'$ in two ways. Grouping the first two factors gives $e_H\, y' = y'$; grouping the last two gives $y\, e_H = y$. By associativity the two results are equal, so $y = y'$. Hence $f(a^{-1})$ is the inverse of $f(a)$: $f(a^{-1}) = f(a)^{-1}$.
 
-  $$f(a^{-m}) = f\big((a^{-1})^m\big) = f(a^{-1})^m = \big(f(a)^{-1}\big)^m = f(a)^{-m} . \qquad \blacksquare$$
+  *Step 4.* $f(a^k) = f(a)^k$ for every integer $k \ge 0$. First let $k \ge 0$; induct on $k$. For $k = 0$, $f(a^0) = f(e_G) = e_H = f(a)^0$ by Part 1. If $f(a^k) = f(a)^k$, then $f(a^{k+1}) = f(a^k a) = f(a^k)\, f(a) = f(a)^k f(a) = f(a)^{k+1}$.
 
+  *Step 5.* $f(a^k) = f(a)^k$ for every negative integer $k$, which with Step 4 is Part 3. Now let $k = -m$ with $m > 0$. By the definition of negative powers ([[grp.foundations.integer-powers]]), $a^{-m} = (a^{-1})^m$, so by the case already proved and Part 2,
+
+  $$f(a^{-m}) = f\big((a^{-1})^m\big) = f(a^{-1})^m = \big(f(a)^{-1}\big)^m = f(a)^{-m} .$$
+
+  $\blacksquare$
+
+  *Remarks*
 
   The only place the proof needs $H$ to have inverses is the multiplication by $f(e_G)^{-1}$ in Part 1: Part 2 produces the inverse of $f(a)$ from the inverse of $a$ in $G$, and Part 3 uses only Parts 1 and 2 and associativity. Other routes to Part 1 exist, for instance writing $f(a) = f(e_G a) = f(e_G) f(a)$ and cancelling $f(a)$ on the right, or noting that $f(e_G)$ equals its own square and that in a group only $e$ does ([[grp.foundations.idempotent-is-identity]]). Each of them cancels in $H$, so they are the same idea, and no proof by a different idea is known to the writer. The false statement [[grp.homs.false-monoid-map-preserves-identity]] shows that the cancellation cannot be avoided.
 source:
@@ -47,8 +56,66 @@ requires:
   reason: Translate each product of source elements into a product of their images.
 - atom: grp.foundations.group
   capability: apply
-  reason: Multiply by an inverse and regroup in the target to force the image of the identity to be the identity.
+  reason: Multiply by an inverse and regroup in the target to force the image of the identity to be the
+    identity.
 - atom: grp.foundations.integer-powers
   capability: apply
-  reason: Use the recursion for nonnegative powers and rewrite a negative power as a positive power of the
-    inverse.
+  reason: Use the recursion for nonnegative powers and rewrite a negative power as a positive power of
+    the inverse.
+title: Cancelling in the target
+gist: The product rule applied to $ee = e$ and to $aa^{-1} = e$ gives the identity and the inverses, and
+  an induction gives the powers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+  reason: It locates the one use of inverses in the target, which is what the monoid counterexample removes.
+steps:
+- id: s1
+  title: The identity
+  output: $f(e_G) = e_H$.
+- id: s2
+  title: A two-sided inverse
+  output: $f(a^{-1})$ is a two-sided inverse of $f(a)$ in $H$.
+  after:
+  - s1
+- id: s3
+  title: Inverses
+  output: $f(a^{-1}) = f(a)^{-1}$.
+  after:
+  - s2
+- id: s4
+  title: Non-negative powers
+  output: $f(a^k) = f(a)^k$ for every integer $k \ge 0$.
+  after:
+  - s1
+- id: s5
+  title: Negative powers
+  output: $f(a^k) = f(a)^k$ for every negative integer $k$.
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: f(ab) = f(a) f(b) for all a, b in G
+  used_in:
+  - s1
+  - s2
+  - s4
+  note: s1 applies it to e·e, s2 to a·a^{-1} and a^{-1}·a, s4 to a^k·a. s3 and s5 use it only through
+    the earlier steps.
+- hypothesis: G is a group
+  used_in:
+  - s1
+  - s2
+  - s5
+  note: s1 uses the identity of G, s2 the inverse of a, s5 the definition of a negative power.
+- hypothesis: H is a group
+  used_in:
+  - s1
+  - s3
+  - s4
+  note: Inverses in H are used in s1 only, to cancel f(e_G). s3 uses associativity and the identity of
+    H, and s4 uses that the zeroth power is the identity of H.

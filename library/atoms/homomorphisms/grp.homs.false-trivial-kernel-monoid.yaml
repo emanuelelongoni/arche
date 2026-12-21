@@ -3,12 +3,29 @@ kind: refuted-claim
 cluster: homomorphisms
 status: draft
 body: |-
-  **False: "a homomorphism of monoids that sends only the identity to the identity is injective."** (The hypothesis that the source has inverses, dropped from [[grp.homs.injective-iff-trivial-kernel]].)
+  *The false claim*
 
-  *Why it is tempting.* The definitions of kernel and of injectivity make sense for monoids, and the statement mentions no inverses.
+  "A homomorphism of monoids that sends only the identity to the identity is injective." This is [[grp.homs.injective-iff-trivial-kernel]] with the hypothesis that the source has inverses dropped.
+
+  *Why it is tempting*
+
+  The definitions of kernel and of injectivity make sense for monoids, and the statement mentions no inverses.
 source:
   path: lessons/groups/homomorphisms/01-homomorphisms.md
   first: 368
   last: 376
 references:
 - grp.homs.injective-iff-trivial-kernel
+title: The kernel test for monoids
+gist: Without inverses in the source, sending only the identity to the identity does not make a homomorphism
+  injective.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: Inverses appear in neither the hypothesis nor the conclusion of the theorem, only in its proof.
+relations:
+- relation: contrasts-with
+  target: grp.homs.injective-iff-trivial-kernel
+  reason: The theorem is about groups; the claim keeps its wording and drops the inverses of the source.

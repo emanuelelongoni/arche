@@ -5,24 +5,21 @@ status: draft
 body: |-
   *1. Matching cosets*
 
-  Let $H,K$ be subgroups of a group $G$. By [[grp.cosets.index-of-intersection]], the map $h(H\cap K)\mapsto hK$ identifies the left cosets of $H\cap K$ in $H$ with the left cosets of $K$ meeting $H$. Their union is $HK$.
+  Let $H,K$ be subgroups of a group $G$. The map $h(H\cap K)\mapsto hK$ is a well-defined bijection from the left cosets of $H\cap K$ in $H$ to the left cosets of $K$ meeting $H$. Their union is $HK$.
 
   *2. Counting the union*
 
-  For subgroups $H,K\le G$, the set $HK$ is the disjoint union of $[H:H\cap K]$ left cosets of $K$. When both subgroups are finite, [[grp.cosets.product-formula]] gives
+  For subgroups $H,K\le G$, the set $HK$ is the disjoint union of $[H:H\cap K]$ left cosets of $K$. When both subgroups are finite,
   $$|HK|=\frac{|H|\,|K|}{|H\cap K|}.$$
 
   *3. Counting inside a subgroup*
 
-  If $H,K\le G$ and $HK$ is a subgroup, [[grp.homs.diamond-index-equality]] gives $[HK:K]=[H:H\cap K]$ by a bijection. This conclusion survives without the normality needed for the quotient groups in [[grp.homs.second-isomorphism]].
+  If $H,K\le G$ and $HK$ is a subgroup (for instance if $K\trianglelefteq G$), then $[HK:K]=[H:H\cap K]$ by a bijection. This conclusion survives without the normality needed for the quotient groups in [[grp.homs.second-isomorphism]].
 source:
   path: lessons/groups/homomorphisms/06-second-isomorphism.md
   first: 170
   last: 181
 references:
-- grp.cosets.index-of-intersection
-- grp.cosets.product-formula
-- grp.homs.diamond-index-equality
 - grp.homs.second-isomorphism
 relations:
 - relation: generalises

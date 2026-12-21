@@ -39,3 +39,12 @@ import Arche.Developments.DoubleCosetsCount.Check05
 import Arche.Developments.DoubleCosetsCount.Check06
 import Arche.Developments.DoubleCosetsCount.Check07
 import Arche.Developments.DoubleCosetsCount.Check08
+import Arche.Developments.TorsorFibreOfMultiplication.Check01
+import Arche.Developments.TorsorFibreOfMultiplication.Check02
+import Arche.Developments.TorsorFibreOfMultiplication.Check03
+import Arche.Developments.TorsorFibreOfMultiplication.Check04
+import Arche.Developments.TorsorFibreOfMultiplication.Check05
+import Arche.Developments.TorsorFibreOfMultiplication.Check06
+import Arche.Developments.TorsorFibreOfMultiplication.Check07
+import Arche.Developments.TorsorFibreOfMultiplication.Check08
+import Arche.Developments.TorsorFibreOfMultiplication.Check09

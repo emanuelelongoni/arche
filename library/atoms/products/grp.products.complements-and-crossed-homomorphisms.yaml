@@ -5,29 +5,25 @@ status: draft
 title: All complements from one
 gist: Once one complement is fixed, every other is obtained from it by a crossed homomorphism into the normal subgroup, and conjugating by that subgroup changes the crossed homomorphism by a principal one.
 body: |-
-  *The setting*
+  *Which sets are subgroups*
 
   Let $N \trianglelefteq G$ with a complement $H$, and let $H$ act on $N$ by conjugation, $\varphi_h(n) = hnh^{-1}$. For a map $d : H \to N$ put
 
   $$H_d = \lbrace d(h)\, h : h \in H \rbrace .$$
 
-  Crossed homomorphisms, the set $Z^1(H, N)$ of them, the principal crossed homomorphism $\delta_n$ of an element $n \in N$ and the set $B^1(H, N)$ of principal ones are those of [[grp.products.crossed-homomorphism]] for this action. Four statements follow, each in this setting.
-
-  *Which sets are subgroups*
-
-  $H_d$ is a subgroup of $G$ if and only if $d$ is a crossed homomorphism, and then $H_d$ is a complement of $N$.
+  $H_d$ is a subgroup of $G$ if and only if $d$ is a crossed homomorphism ([[grp.products.crossed-homomorphism]]), and then $H_d$ is a complement of $N$.
 
   *Every complement, once*
 
-  Every complement $K$ of $N$ is $H_d$ for exactly one crossed homomorphism $d$: $d(h)$ is the element of $N$ with $d(h)\, h \in K$. So $d \mapsto H_d$ is a bijection from $Z^1(H, N)$ to the set of complements of $N$, and it sends the trivial map to $H$.
+  Let $N \trianglelefteq G$ with a complement $H$, and let $H$ act on $N$ by conjugation, $\varphi_h(n) = hnh^{-1}$. For a map $d : H \to N$ put $H_d = \lbrace d(h)\, h : h \in H \rbrace$. Write $Z^1(H, N)$ for the set of crossed homomorphisms. Every complement $K$ of $N$ is $H_d$ for exactly one crossed homomorphism $d$: $d(h)$ is the element of $N$ with $d(h)\, h \in K$. So $d \mapsto H_d$ is a bijection from $Z^1(H, N)$ to the set of complements of $N$, and it sends the trivial map to $H$.
 
   *Conjugating by an element of the normal subgroup*
 
-  For $n \in N$ and $d \in Z^1(H, N)$, $\; n H_d n^{-1} = H_{d'}$ with $d'(h) = n\, d(h)\, \varphi_h(n)^{-1}$. In particular $nHn^{-1} = H_{\delta_n}$.
+  Let $N \trianglelefteq G$ with a complement $H$, and let $H$ act on $N$ by conjugation, $\varphi_h(n) = hnh^{-1}$. For a map $d : H \to N$ put $H_d = \lbrace d(h)\, h : h \in H \rbrace$. For $n \in N$ and $d \in Z^1(H, N)$, $\; n H_d n^{-1} = H_{d'}$ with $d'(h) = n\, d(h)\, \varphi_h(n)^{-1}$. In particular $nHn^{-1} = H_{\delta_n}$, where $\delta_n(h) = n\, \varphi_h(n)^{-1}$ is the principal crossed homomorphism of $n$.
 
   *Classes when the normal subgroup is abelian*
 
-  Suppose $N$ is abelian. Then:
+  Let $N \trianglelefteq G$ with a complement $H$, and let $H$ act on $N$ by conjugation, $\varphi_h(n) = hnh^{-1}$. For a map $d : H \to N$ put $H_d = \lbrace d(h)\, h : h \in H \rbrace$. Write $B^1(H, N)$ for the set of principal crossed homomorphisms $\delta_n$, $n \in N$. Suppose $N$ is abelian. Then:
 
   - (a) $Z^1(H, N)$ is an abelian group under $(d d')(h) = d(h)\, d'(h)$;
   - (b) the map $n \mapsto \delta_n$ is a homomorphism $N \to Z^1(H, N)$ with image $B^1(H, N)$ and kernel the centraliser $C_N(H) = \lbrace n \in N : nh = hn \text{ for all } h \in H \rbrace$;
@@ -39,8 +35,6 @@ body: |-
 
   By [[grp.products.internal-semidirect-product]] the same holds in an external product $N \rtimes_\varphi H$ for any action $\varphi$: the complements of $\widehat{N}$ are the sets $\lbrace (d(h), h) : h \in H \rbrace$ with $d \in Z^1(H, N)$.
 parts:
-- id: setting
-  title: The setting
 - id: subgroup
   title: Which sets are subgroups
   reason: A set with one point $d(h)h$ in each coset is closed under multiplication exactly when $d$ obeys the crossed rule.

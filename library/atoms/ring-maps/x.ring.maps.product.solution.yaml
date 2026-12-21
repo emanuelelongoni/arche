@@ -2,33 +2,20 @@ id: x.ring.maps.product.solution
 kind: solution
 cluster: ring-maps
 status: draft
-title: Comparing tuples at each index
-gist: The product map preserves sums, products and the identity in every coordinate.
+title: Applying the product theorem
+gist: The specified tuple map is a unital ring map.
 body: |-
   *Answer*
 
-  $F$ is a unital ring map. Two tuples agree exactly when all their coordinates agree. Since a product ring combines entries only at the same index, each equality reduces to a law for a single $f_i$.
+  $F$ preserves addition, multiplication and the identity. Its value at index $i$ uses only $x_i$, so there are no conditions relating different factors.
 
   *The argument*
 
-  *Step 1.* $F$ preserves both binary operations. Fix input tuples $x,y$ and an index $i$. The definitions of the product operations let us use additivity and multiplicativity of $f_i$ directly.
-
-  $$\begin{aligned}F(x+y)_i&=f_i(x_i+y_i)=f_i(x_i)+f_i(y_i),\\ F(xy)_i&=f_i(x_i y_i)=f_i(x_i)f_i(y_i).\end{aligned}$$
-
-  These are the entries of $F(x)+F(y)$ and $F(x)F(y)$ at every index, so the tuples agree.
-
-  *Step 2.* $F$ sends the source identity to the target identity. Each input entry is the identity of its own ring, so unitality gives
-
-  $$F(1)_i=f_i(1_{R_i})=1_{S_i}.$$
-
-  The tuple with these entries is the identity of the target product. $\blacksquare$
+  *Step 1.* The given map is the product homomorphism. Each $f_i$ is unital, so [[ring.maps.product]] gives a unital map with entries $f_i(x_i)$. Those are exactly the defining entries of $F(x)$ for every tuple $x$. $\blacksquare$
 requires:
-- atom: ring.forced.map
-  capability: read
-  reason: Test each coordinate map against addition, multiplication and the identity.
-- atom: ring.divisors.ring
-  capability: read
-  reason: Use ring operations coordinate by coordinate in the two products.
+- atom: ring.maps.product
+  capability: apply
+  reason: Identify the prescribed function by its coordinate formula.
 source:
   path: library/evidence/map-images.md
   original: true
@@ -41,24 +28,16 @@ parts:
   title: The argument
 steps:
 - id: s1
-  title: Addition and multiplication
-  output: $F$ preserves both binary operations.
-- id: s2
-  title: Identity
-  output: $F$ sends the source identity to the target identity.
-  after:
-  - s1
+  title: Match the coordinate maps
+  output: The given map is the product homomorphism.
 hypotheses:
-- hypothesis: The product operations and map are coordinatewise.
+- hypothesis: All the component maps preserve the operations and the identity.
   used_in:
   - s1
-  - s2
-- hypothesis: Each component map is a unital ring map.
+- hypothesis: The formula for $F$ uses the corresponding component map in each coordinate.
   used_in:
   - s1
-  - s2
 lean:
   path: lean/Arche/Lessons/Rings/MapImages.lean
   declaration: Arche.MapImages.product
-  scope: Construct the product homomorphism by function extensionality, checking the two operations and both constants.
-proves: ring.maps.product
+  scope: Specialize the product construction to the finite family in the question.

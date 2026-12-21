@@ -22,9 +22,9 @@ table:
   - label: "The remainder of $n_3$ on division by $3$"
     answers: [1]
 explanation: |-
-  The element $g = (1\,2\,3)$ sends $1$ to $2$, $2$ to $3$, $3$ to $1$ and fixes $4$. Since $gQ_ig^{-1} = Q_{g(i)}$, it carries $Q_1$ to $Q_2$, $Q_2$ to $Q_3$, $Q_3$ to $Q_1$, and $Q_4$ to itself. So $S$ fixes $Q_4$, which is $S$, and no other: statement 1. The orbits are $\lbrace Q_4 \rbrace$ and $\lbrace Q_1, Q_2, Q_3 \rbrace$, and $4 = 1 + 3$.
+  The element $g = (1\,2\,3)$ sends $1$ to $2$, $2$ to $3$, $3$ to $1$ and fixes $4$. Since $gQ_ig^{-1} = Q_{g(i)}$, it carries $Q_1$ to $Q_2$, $Q_2$ to $Q_3$, $Q_3$ to $Q_1$, and $Q_4$ to itself. So $S$ fixes $Q_4$, which is $S$, and no other, as Step 3 of the proof says of every Sylow subgroup. The orbits are $\lbrace Q_4 \rbrace$ and $\lbrace Q_1, Q_2, Q_3 \rbrace$, and $4 = 1 + 3$.
 
-  These four are all the subgroups of order $3$. A subgroup of order $3$ consists of $e$ and two elements of order $3$; the elements of order $3$ in $S_4$ are the eight $3$-cycles; and the two $3$-cycles that move the same three points generate the same subgroup. So $n_3 = 4$, and $4 \equiv 1 \pmod 3$: statement 2.
+  These four are all the subgroups of order $3$. A subgroup of order $3$ consists of $e$ and two elements of order $3$; the elements of order $3$ in $S_4$ are the eight $3$-cycles; and the two $3$-cycles that move the same three points generate the same subgroup. So $n_3 = 4$, and $4 \equiv 1 \pmod 3$, as the theorem says.
 lean:
   path: lean/Arche/Developments/SylowConjugacyConjugateAndCounted/Check08.lean
   declaration: Arche.Developments.SylowConjugacyConjugateAndCounted.Check08.certificate

@@ -2,6 +2,8 @@ id: grp.fixed.sylow
 kind: statement
 cluster: fixed-points
 status: draft
+title: A Sylow subgroup fixes only itself among the Sylow subgroups
+gist: Conjugation by one Sylow $p$-subgroup leaves no other in place, and so their number is $1$ modulo $p$.
 body: Let G be finite and p prime. For each Sylow p-subgroup S acting by conjugation on the set Y
   of all Sylow p-subgroups, the fixed set is {S}. The cardinality of Y is congruent to one modulo
   p.
@@ -21,10 +23,10 @@ requires:
   capability: read
   reason: Require a point to be fixed by every element of the acting group.
 relations:
-- relation: illuminates
+- relation: generalises
   target: grp.sylow.number-is-one-modulo-p
-  reason: That statement is part 2 of grp.sylow.counting stated apart; this argument establishes it without either
-    index assertion.
+  reason: That statement is the congruence alone, part 2 of grp.sylow.counting stated apart; this one also names
+    the only Sylow p-subgroup that S fixes.
 lean:
   declaration: Arche.FixedPoints.countSylows
   path: lean/Arche/Lessons/Actions/FixedPoints.lean

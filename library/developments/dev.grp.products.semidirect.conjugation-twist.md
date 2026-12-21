@@ -92,7 +92,7 @@ Three things enter it: the group $N$, the group $H$, and the homomorphism $\varp
 
 ## 2. Starting from the three ingredients
 
-That suggests turning the computation round. Suppose we are given two groups $N$ and $H$ that are not inside any common group, and a homomorphism from $H$ to $\operatorname{Aut}(N)$. Can the rule be used as a definition of a multiplication on the pairs? Here are two groups whose elements arrive as pairs, with the rule read off from them.
+That suggests turning the computation round. Suppose we are given two groups $N$ and $H$, not as subgroups of one group but each on its own, and a homomorphism from $H$ to $\operatorname{Aut}(N)$. Can the rule be used as a definition of a multiplication on the pairs? Here are two groups whose elements arrive as pairs, with the rule read off from them.
 
 ::atom grp.products.pair-triangle-and-affine-maps
 
@@ -126,7 +126,7 @@ Before taking the first away, here is another proof of the theorem. It is the re
 
 ::atom grp.products.semidirect-product-is-a-group.proof-realise-as-permutations.comparison
 
-The second proof realises the pairs as bijections of the set $N$. So perhaps the maps $\varphi_h$ need only be bijections of $N$, as long as $\varphi$ composes correctly.
+The second proof realises each pair $(n, h)$ as a bijection of the set $N$, labelled by $h$. So perhaps the maps $\varphi_h$ need only be bijections of $N$, as long as $\varphi$ composes correctly.
 
 ::atom grp.products.false-semidirect-twist-by-bijections
 

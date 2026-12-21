@@ -22,6 +22,9 @@ explanation: |-
 
   The fourth fails, and its failure is the witness of this section: for the inclusion of $T$ in $S_3$ and $N = T$, which is normal in $T$, the image $f(N) = T$ is not normal in $S_3$. It is normal in $\operatorname{im} f = T$, as the third option says it must be.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established: for every group homomorphism f : G → H, the image of a subgroup is a subgroup, the image of a normal subgroup of G is normal in the range of f, and the preimage of a normal subgroup of H is normal in G; for the identity of Equiv.Perm (Fin 3) the image of {e, (1 2)} is not normal in the range; for the inclusion of {e, (1 2)} in Equiv.Perm (Fin 3) the image of the whole (normal) subgroup is not normal in the codomain, with (1 3)(1 2)(1 3)⁻¹ = (2 3)."
+  path: lean/Arche/Developments/HomsCorrespondenceSubgroupsOfAQuotient/Check01.lean
+  declaration: Arche.Developments.HomsCorrespondenceSubgroupsOfAQuotient.Check01.certificate
+  scope: "For arbitrary group homomorphisms, the image set is a subgroup, a normal subgroup maps to a normal subgroup of the range, and normality pulls back. The identity on S₃ and the inclusion of a point stabilizer refute options 2 and 4."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

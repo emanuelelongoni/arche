@@ -32,6 +32,9 @@ explanation: |-
 
   The trivial subgroup of the quotient corresponds to $N$, not to $\lbrace e \rbrace$: every subgroup obtained this way contains $N$. For the same reason $\lbrace e, s \rbrace$ and $\lbrace e, rs \rbrace$ correspond to nothing, although $\lbrace e, s \rbrace$ and $\lbrace N, sN \rbrace$ both have two elements. Orders are multiplied by $|N| = 2$ on the way up, and indices are kept, as part 4 says: $\lbrace N, sN \rbrace$ has index $2$ in the quotient of order $4$, and $\lbrace e, r^2, s, r^2 s \rbrace$ has index $2$ in $D_4$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established in the dihedral group of order 8 with N = {e, r²}: the cosets of N are {e, r²}, {r, r³}, {s, r²s}, {rs, r³s}; each of the five listed sets of cosets is a subgroup of the quotient; the preimages under the projection of these five subgroups are {e, r²}, {e, r, r², r³}, {e, r², s, r²s}, {e, r², rs, r³s} and the whole group, in that order; and none of {e}, {e, s}, {e, rs} is the preimage of a subgroup of the quotient."
+  path: lean/Arche/Developments/HomsCorrespondenceSubgroupsOfAQuotient/Check06.lean
+  declaration: Arche.Developments.HomsCorrespondenceSubgroupsOfAQuotient.Check06.certificate
+  scope: "Computes the five preimages of sets of left cosets in DihedralGroup 4, proves the eight options distinct and checks subgroup closure of all five preimages. Uses the given normal subgroup and represents quotient elements by their cosets. Does not separately construct the quotient group."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

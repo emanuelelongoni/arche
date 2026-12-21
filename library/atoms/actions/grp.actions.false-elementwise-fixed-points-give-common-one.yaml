@@ -9,13 +9,14 @@ body: |-
 
   *Why it is tempting*
 
-  By [[grp.actions.fixed-point-congruence]], each cyclic subgroup $\langle g \rangle$ fixes a number of points congruent to $|X|$, and the whole group fixes a number congruent to the same thing; it seems the common fixed points should exist whenever the separate ones do.
+  By [[grp.actions.fixed-point-congruence]], each cyclic subgroup $\langle g \rangle$ fixes a number of points congruent to $|X|$, and the whole group fixes a number congruent to the same thing, even if it is infinite ([[grp.actions.p-group-fixed-point-congruence]]); it seems the common fixed points should exist whenever the separate ones do.
 source:
   path: lessons/groups/actions/08-fixed-point-congruence.md
   first: 329
   last: 337
 references:
 - grp.actions.fixed-point-congruence
+- grp.actions.p-group-fixed-point-congruence
 title: Each element fixes a point, so the group fixes one (false)
 gist: Tests whether fixed points of the separate elements of a $p$-group can be traded for a point fixed by all
   of them.
@@ -31,6 +32,10 @@ requires:
   capability: read
   reason: The claim sets the points fixed by one element against the points fixed by every element.
 relations:
+- relation: contrasts-with
+  target: grp.actions.p-group-fixed-point-congruence
+  reason: The claim is made for any p-group, and for one that is infinite this is the congruence that makes it tempting;
+    it too gives only a residue.
 - relation: contrasts-with
   target: grp.actions.fixed-point-congruence
   reason: The theorem fixes the number of common fixed points only modulo p, and when p divides the size of the

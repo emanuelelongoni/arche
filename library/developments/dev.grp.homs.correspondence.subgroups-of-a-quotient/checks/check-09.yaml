@@ -24,6 +24,9 @@ explanation: |-
 
   Of the four subgroups of $\mathbb{Z}/6$, the ones that contain $3$ are $\lbrace 0, 3 \rbrace$ and $\mathbb{Z}/6$: two. The image has three elements, and by Lagrange's theorem a subgroup of it has order $1$ or $3$, so its subgroups are $\lbrace 0 \rbrace$ and itself: two. These two counts agree, as the repaired statement says they must: the subgroups of the domain that contain the kernel correspond to the subgroups of the image, here $\lbrace 0, 3 \rbrace$ to $\lbrace 0 \rbrace$ and $\mathbb{Z}/6$ to $\lbrace 0, 2, 4 \rbrace$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established in ZMod 6 for f(x) = 2x: the range is {0, 2, 4} and the kernel is {0, 3}; the subgroups of ZMod 6 are exactly {0}, {0, 3}, {0, 2, 4} and the whole group; their preimages under f are {0, 3}, {0, 3}, the whole group and the whole group, of cards 2, 2, 6, 6, so two distinct preimages; exactly two subgroups of ZMod 6 contain {0, 3}; and the subgroup {0, 2, 4} has exactly two subgroups."
+  path: lean/Arche/Developments/HomsCorrespondenceSubgroupsOfAQuotient/Check09.lean
+  declaration: Arche.Developments.HomsCorrespondenceSubgroupsOfAQuotient.Check09.certificate
+  scope: "Enumerates subgroups of Z/6 by the subtraction test on all subsets and computes all five counts for doubling. Subgroups of the image are counted as ambient subgroups contained in it."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

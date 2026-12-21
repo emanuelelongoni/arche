@@ -37,8 +37,11 @@ theorem certificate :
     (Nat.card G = 81 → Nat.card X = 100 → 0 < Nat.card (fixedPoints G X)) ∧
     FreeExample 9 12 (fun i (x : Fin 4 × ZMod 3) => (x.1, shift (by decide : 3 ∣ 9) i x.2)) ∧
     FreeExample 12 7 mixed ∧ ¬ 2 ∣ (7:ℕ) ∧ ¬ 3 ∣ (7:ℕ) ∧
-    (∀ p n : ℕ, p.Prime → 12 ≠ p^n) := by
-  refine ⟨?_, ?_, ?_, blocks (by decide) (by decide : 3 ∣ 9) 4, ?_, by decide, by decide, ?_⟩
+    (∀ p n : ℕ, p.Prime → 12 ≠ p^n) ∧
+    -- The arithmetic premises that separate reading (a) from the others.
+    (125 = 5^3 ∧ 5 ∣ (625:ℕ)) ∧ (81 = 3^4 ∧ ¬ 3 ∣ (100:ℕ)) ∧ (9 = 3^2 ∧ 3 ∣ (12:ℕ)) := by
+  refine ⟨?_, ?_, ?_, blocks (by decide) (by decide : 3 ∣ 9) 4, ?_, by decide, by decide, ?_,
+    by decide, by decide, by decide⟩
   · intro h hx hf
     have := residue G X (p := 5) (n := 3) (by decide) h
     omega

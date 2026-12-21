@@ -14,10 +14,44 @@ abbrev R := ZMod 12
 def V : Finset S :=
   {1, swap 0 1 * swap 2 3, swap 0 2 * swap 1 3, swap 0 3 * swap 1 2}
 
+def fourGroup : Subgroup S where
+  carrier := {x | x ∈ V}
+  one_mem' := by decide
+  mul_mem' := by
+    have h : ∀ a ∈ V, ∀ b ∈ V, a * b ∈ V := by decide
+    exact fun {a b} ha hb => h a ha b hb
+  inv_mem' := by
+    have h : ∀ a ∈ V, a⁻¹ ∈ V := by decide
+    exact fun {a} ha => h a ha
+
+instance : fourGroup.Normal where
+  conj_mem := by
+    have h : ∀ a ∈ V, ∀ g : S, g * a * g⁻¹ ∈ V := by decide
+    exact h
+
+lemma four_le : fourGroup ≤ sign.ker := by
+  have h : ∀ a ∈ V, Perm.sign a = 1 := by decide
+  exact fun a ha => h a ha
+
 def six : R →+ R where
   toFun x := 6*x
   map_zero' := by simp
   map_add' := mul_add 6
+
+def multiples : AddSubgroup R where
+  carrier := {x | x ∈ ({0,4,8} : Finset R)}
+  zero_mem' := by decide
+  add_mem' := by
+    have h : ∀ a ∈ ({0,4,8} : Finset R), ∀ b ∈ ({0,4,8} : Finset R),
+      a + b ∈ ({0,4,8} : Finset R) := by decide
+    exact fun {a b} ha hb => h a ha b hb
+  neg_mem' := by
+    have h : ∀ a ∈ ({0,4,8} : Finset R), -a ∈ ({0,4,8} : Finset R) := by decide
+    exact fun {a} ha => h a ha
+
+lemma multiples_le : multiples ≤ six.ker := by
+  have h : ∀ a ∈ ({0,4,8} : Finset R), 6 * a = 0 := by decide
+  exact fun a ha => h a ha
 
 @[to_additive counts_add]
 lemma counts {G H : Type*} [Group G] [Group H] (f : G →* H)
@@ -42,7 +76,7 @@ lemma counts {G H : Type*} [Group G] [Group H] (f : G →* H)
   rw [e, im, q] at c
   exact ⟨q, e.symm ▸ im, show Nat.card g.ker = k by omega⟩
 
-theorem certificate (N : Subgroup S) [N.Normal] (v : (N : Set S) = ↑V)
+private theorem sizes (N : Subgroup S) [N.Normal] (v : (N : Set S) = ↑V)
     (h : N ≤ sign.ker) (M : AddSubgroup R) (m : (M : Set R) = ↑({0,4,8} : Finset R))
     (l : M ≤ six.ker) :
     (let g := QuotientGroup.lift N sign h
@@ -79,6 +113,18 @@ theorem certificate (N : Subgroup S) [N.Normal] (v : (N : Set S) = ↑V)
   exact ⟨counts sign N h 6 3 (by omega) (by omega) d rfl,
     counts sign sign.ker le_rfl 2 1 (by omega) (by omega) d rfl,
     counts_add six M l 4 2 (by omega) (by omega) (by omega) rfl⟩
+
+theorem certificate :
+    (∀ x, x ∈ fourGroup ↔ x ∈ V) ∧
+    (let g := QuotientGroup.lift fourGroup sign four_le
+     Nat.card (S ⧸ fourGroup) = 6 ∧ Nat.card g.range = 2 ∧ Nat.card g.ker = 3) ∧
+    (let g := QuotientGroup.lift sign.ker sign le_rfl
+     Nat.card (S ⧸ sign.ker) = 2 ∧ Nat.card g.range = 2 ∧ Nat.card g.ker = 1) ∧
+    (∀ x, x ∈ multiples ↔ x ∈ ({0,4,8} : Finset R)) ∧
+    (let g := QuotientAddGroup.lift multiples six multiples_le
+     Nat.card (R ⧸ multiples) = 4 ∧ Nat.card g.range = 2 ∧ Nat.card g.ker = 2) := by
+  obtain ⟨p, q, r⟩ := sizes fourGroup rfl four_le multiples rfl multiples_le
+  exact ⟨fun _ => Iff.rfl, p, q, fun _ => Iff.rfl, r⟩
 
 #print axioms certificate
 end Arche.Developments.HomsFirstIsomorphismDividingOutTheKernel.Check03

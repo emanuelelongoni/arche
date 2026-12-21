@@ -24,6 +24,9 @@ explanation: |-
 
   The cyclic group of order $6$ is abelian, so every one of its elements is central. The theorem does not apply to it. A group to which the theorem does not apply may or may not have central elements other than $e$.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified. Each of 7, 8 and 27 is a power p^n of a prime p with n ≥ 1, and a group of such an order is finite and has more than one element. Neither 6 nor 12 is a power of a prime. A group with one element fails the hypothesis G ≠ {e}. 'Satisfies the hypotheses' is formalised as: the group is finite, has more than one element, and its order is a power of a prime."
+  path: lean/Arche/Developments/PgroupsCentreFixedByConjugation/Check02.lean
+  declaration: Arche.Developments.PgroupsCentreFixedByConjugation.Check02.certificate
+  scope: "Tests all seven supplied orders for being a power of a prime with positive exponent, including both occurrences of six. The group orders are given in the question."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

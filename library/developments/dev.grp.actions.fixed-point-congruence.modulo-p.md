@@ -84,7 +84,7 @@ The count we have made is used often enough to have been set down as a method, a
 
 ::atom tech.count-fixed-points-mod-p
 
-Readings (a) and (b) draw a conclusion about fixed points from the size of the set, and they are a theorem in their own right.
+Readings (a) and (b) draw a conclusion about fixed points from the size of the set, and one theorem contains them both. Its first statement says more than reading (a): $G$ fixes at least as many points as the remainder of $|X|$ on division by $p$.
 
 ::atom grp.actions.fixed-point-exists
 
@@ -184,7 +184,7 @@ The remarks at the end of the proof matter as much as its steps. The proof takes
 
 ::atom grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time.comparison
 
-The quotient group serves a second purpose. So far the group has had an order $p^n$, and in particular has been finite. The definition of a $p$-group is wider than that; read its second part again.
+The quotient group serves a second purpose. In everything proved so far the group has had an order $p^n$, and in particular has been finite. The definition of a $p$-group is wider than that; read its second part again.
 
 ::atom grp.pgroups.p-group
 

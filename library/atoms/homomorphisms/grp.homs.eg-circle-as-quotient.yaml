@@ -63,3 +63,12 @@ parts:
 - id: finite-order
   title: Elements of finite order
   reason: The quotient form makes the torsion visible as the rational cosets.
+requires:
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It turns each homomorphism on $\mathbb{R}$, with its kernel and its image, into an isomorphism from the
+    quotient.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: In a subgroup of order $n$ of $\mathbb{R}/\mathbb{Z}$ it gives $nt \in \mathbb{Z}$ for every element
+    $t + \mathbb{Z}$, so that there is only one such subgroup.

@@ -24,6 +24,9 @@ explanation: |-
 
   The step `containment` says what the union is in general: the set $HN$. It contains $H$, and it equals $H$ exactly when $N \subseteq H$. So for a subgroup that does not contain $N$ it is strictly larger than $H$. It is not $N$ or the whole of $G$ in general: in $D_4$ with $N = \lbrace e, r^2 \rbrace$ and $H = \lbrace e, s \rbrace$ it is $\lbrace e, r^2, s, r^2 s \rbrace$, as the witness of the next section computes.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established, for every group G, normal subgroup N and subgroup H: the union of the cosets hN with h in H is the set HN; if N ≤ H then this union is contained in H, the proof using N ≤ H and closure of H under products; if N is not contained in H then HN strictly contains H. For the wrong options of the last blank: in the dihedral group of order 8 with N = {e, r²} and H = {e, s}, the set HN is {e, r², s, r²s}, which is neither H, nor N, nor the whole group."
+  path: lean/Arche/Developments/HomsCorrespondenceSubgroupsOfAQuotient/Check05.lean
+  declaration: Arche.Developments.HomsCorrespondenceSubgroupsOfAQuotient.Check05.certificate
+  scope: "For arbitrary normal N and subgroup H, membership in the union is exactly x = hn with h in H and n in N. Proves containment by multiplication when N ≤ H, and strict enlargement otherwise. In Z/12 the subgroups {0,6} and {0,4,8} witness failures of the alternative containment and product claims. Membership in H/N has the wrong type for x. A representative in G always exists but is insufficient, so this alternative is not certified false."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

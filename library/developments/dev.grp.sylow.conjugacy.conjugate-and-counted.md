@@ -22,6 +22,8 @@ assumes:
   - {atom: grp.actions.coset-action, capability: read}
   - {atom: grp.actions.cosets-fixed-by-a-subgroup, capability: read}
   - {atom: grp.actions.orbit-stabiliser-index, capability: apply}
+  - {atom: grp.actions.orbit-stabiliser-finite-count, capability: apply}
+  - {atom: grp.actions.stabilisers-conjugate, capability: state}
   - {atom: grp.actions.number-of-conjugates, capability: apply}
   - {atom: grp.cosets.coset-equality, capability: apply}
   - {atom: grp.cosets.index, capability: read}
@@ -33,7 +35,7 @@ assumes:
   - {atom: grp.cosets.product-formula, capability: state}
 ---
 
-Let $G$ be a finite group and $p$ a prime, and write $|G| = p^n m$ with $p \nmid m$. A *$p$-subgroup* of $G$ is a subgroup whose order is a power of $p$. A *Sylow $p$-subgroup* of $G$ is a $p$-subgroup that is contained in no larger $p$-subgroup of $G$: a maximal one. The set of Sylow $p$-subgroups is written $\operatorname{Syl}_p(G)$, and the number of them $n_p$. Throughout this development the word "Sylow" has this meaning, the meaning by maximality.
+Let $G$ be a finite group and $p$ a prime, and write $|G| = p^n m$ with $p \nmid m$. A *$p$-subgroup* of $G$ is a subgroup whose order is a power of $p$. A *Sylow $p$-subgroup* of $G$ is a $p$-subgroup that is contained in no larger $p$-subgroup of $G$: a maximal one. The set of Sylow $p$-subgroups is written $\operatorname{Syl}_p(G)$, and the number of them $n_p$. Throughout this development the word "Sylow" has this meaning, the meaning by maximality. The definition in the library ([[grp.sylow.sylow-subgroup]]) calls it formulation (A), and gives the name formulation (B) to a second description, a subgroup of order exactly $p^n$; two of the statements shown below use these letters. That the two describe the same subgroups is not yet known to us, and is one of the things to be proved.
 
 Three things follow from maximality with little work ([[grp.sylow.first-facts]]), and we shall use them freely.
 
@@ -53,7 +55,7 @@ $$\langle (1\,2) \rangle, \qquad \langle (1\,3) \rangle, \qquad \langle (2\,3) \
 
 one for each transposition. They are conjugate to one another: conjugating a permutation by $g$ renames the points by $g$, so $(2\,3)(1\,2)(2\,3)^{-1} = (1\,3)$, and $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3)$. For $p = 3$ there is a single subgroup of order $3$, made of the identity and the two $3$-cycles. So in $S_3$ the subgroups of full order are conjugate for each prime, and their numbers are $3$ and $1$.
 
-We shall prove that this is how matters stand in every finite group, and the tool is one you have already.
+We shall prove three things for every finite group and every prime: that the Sylow $p$-subgroups are the subgroups of order $p^n$; that any two of them are conjugate; and that their number divides $m$ and is congruent to $1$ modulo $p$, as $3$ and $1$ are here. The tool is one you have already.
 
 ::atom grp.actions.fixed-point-congruence
 
@@ -103,7 +105,7 @@ In particular every Sylow $p$-subgroup can now play the part that $P$ played. St
 
 ::atom grp.sylow.containment
 
-The proof of conjugacy used maximality at one place, in Step 3, to pass from $S \le gPg^{-1}$ to equality; and it used the order $p^n$ of $P$ at another, in Steps 1 and 2, where the number of cosets is $m$ and is prime to $p$. If the theorem is remembered without these, it becomes false.
+The proof of conjugacy used the maximality of $S$ and of $T$ in Step 3, to pass from an inclusion in $gPg^{-1}$ to equality. The order of $P$ served it twice: in Steps 1 and 2, where the number of cosets is $m$ and is prime to $p$, and in Step 3, where $gPg^{-1}$ is a $p$-subgroup. Maximality is a hypothesis of the theorem. If the theorem is remembered without it, as a statement about $p$-subgroups of equal order, it is false.
 
 ::atom grp.sylow.false-same-order-means-conjugate
 

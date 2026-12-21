@@ -351,3 +351,4 @@ import Arche.Lessons.Vanishing
 import Arche.Lessons.Vanishing.FactorTheorem
 import Arche.Lessons.Vanishing.Reversal
 import Arche.Lessons.Zoo.ChordProduct
+import Arche.Lessons.Actions.GraphStabiliser

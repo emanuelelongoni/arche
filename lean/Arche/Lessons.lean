@@ -295,6 +295,7 @@ import Arche.Lessons.Rings.LeftIdentity
 import Arche.Lessons.Rings.PrimeIrreducible
 import Arche.Lessons.Rings.PrimitiveProducts
 import Arche.Lessons.Rings.Remainders
+import Arche.Lessons.Rings.Nilpotents
 import Arche.Lessons.Rings.ZeroDivisors
 import Arche.Lessons.Rings.SequenceRings
 import Arche.Lessons.Rings.Splitting
@@ -369,4 +370,7 @@ import Arche.Lessons.Actions.OrbitFibres
 import Arche.Lessons.Actions.TwoDoubleCosets
 import Arche.Lessons.Actions.TwoSidedCounting
 import Arche.Lessons.Cosets.CardinalIndices
+import Arche.Lessons.Rings.Axioms
+import Arche.Lessons.Rings.FormalSeries
+import Arche.Lessons.Rings.FiniteDichotomy
 import Arche.Lessons.Rings.IntegerDivisibility

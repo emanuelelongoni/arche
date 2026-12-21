@@ -2,15 +2,20 @@ id: ring.divisors.ring
 kind: definition
 cluster: zero-divisors
 status: draft
-body: Use an additive abelian group R with associative multiplication, both distributive laws and
-  a two-sided identity 1. Allow 1 = 0. No commutativity of multiplication is assumed.
+body: |-
+  Use an additive abelian group R with associative multiplication, both distributive laws and a two-sided identity 1. Allow 1 = 0. No commutativity of multiplication is assumed.
+
+  For instance, in the integers the two ways to evaluate $3(2+4)$ give $18$ and $6+12$. The distributive law requires agreement for every choice of the three inputs.
 source:
   path: library/sources/R.p009-012.ring.json
   part: ring
 references:
 - A.p142-145.ring
 - R.p009-012.ring
-requires: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Read addition as a group operation before asking how multiplication distributes over it.
 relations:
 - target: ring.one-sided-identity
   relation: specialises
@@ -18,3 +23,5 @@ relations:
 - target: ring.witt.zero
   relation: illuminates
   reason: Aluffi III.1.3 admits the singleton. The identity need not differ from zero.
+title: Ring with identity
+gist: Two distributive laws connect multiplication with the abelian group of sums.

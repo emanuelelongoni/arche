@@ -408,3 +408,5 @@ import Arche.Lessons.PGroups.PCentre
 import Arche.Lessons.Products.DihedralRecognition
 import Arche.Lessons.Products.TwistedPairs
 import Arche.Lessons.Products.DirectFactorRoutes
+import Arche.Lessons.Order.TransversalSection
+import Arche.Lessons.Products.SectionProofs

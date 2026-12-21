@@ -14,3 +14,12 @@ import Arche.Developments.ProductFormulaAmbiguity.Check04
 import Arche.Developments.ProductFormulaAmbiguity.Check05
 import Arche.Developments.ProductFormulaAmbiguity.Check06
 import Arche.Developments.ProductFormulaAmbiguity.Check07
+import Arche.Developments.OrbitMapFibres.Check01
+import Arche.Developments.OrbitMapFibres.Check02
+import Arche.Developments.OrbitMapFibres.Check03
+import Arche.Developments.OrbitMapFibres.Check04
+import Arche.Developments.OrbitMapFibres.Check05
+import Arche.Developments.OrbitMapFibres.Check06
+import Arche.Developments.OrbitMapFibres.Check07
+import Arche.Developments.OrbitMapFibres.Check08
+import Arche.Developments.OrbitMapFibres.Check09

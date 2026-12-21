@@ -1,0 +1,143 @@
+# Proof structure for the proofs that dev.grp.actions.orbit-map.fibres-are-cosets shows.
+#
+# Sidecar, in the format of dev.grp.cosets.product-formula.ambiguity/proof-structure.yaml. The atom
+# schema has no field for where each hypothesis is used, and no way to tag a technique on a range
+# of steps, so both are kept here. Step ids are those of the `steps` recorded on each proof atom.
+# None of the four proofs marks its recorded steps in its body, so the assignment of a sentence of
+# the body to a step is the writer's reading; where it needed a decision the note says so.
+#
+# hypotheses: each hypothesis of the statement proved, and the steps that use it, or `[]` with a
+#   note when it is not used.
+# techniques: a technique atom and its span: `whole`, one step `[undo]`, or a range (first and last
+#   step, inclusive). `missing` names a technique the library does not yet hold as an atom.
+
+proofs:
+  grp.actions.transporter-is-coset.proof-translate-back:
+    proves: grp.actions.transporter-is-coset
+    hypotheses:
+    - hypothesis: The second law of an action, (gh)·x = g·(h·x)
+      used_in: [undo, recover]
+    - hypothesis: The first law of an action, e·x = x
+      used_in: [undo]
+      note: >-
+        For (h⁻¹h)·x = x, that is, for the value of the orbit map at e. Step recover returns from
+        (h⁻¹g)·x = x to g·x = h·x by the second law and hh⁻¹g = g in G. Equivariance of the orbit
+        map (the second law) does not by itself give the proof: the first law and the inverse of h
+        are both used, as section 3 of the development now says.
+    - hypothesis: G is a group (h has an inverse)
+      used_in: [undo, recover]
+      note: >-
+        h⁻¹ is applied in undo; in recover it is again the inverse that turns h⁻¹g = k into g = hk.
+        The inclusion hGₓ ⊆ {g : g·x = y} needs no inverse and holds for a monoid; the opposite
+        inclusion fails for a monoid (grp.actions.false-monoid-orbit-stabiliser.witness).
+    - hypothesis: y = h·x, so that y lies in the orbit of x
+      used_in: [undo, recover]
+      note: >-
+        Step undo starts from g·x = y and rewrites y as h·x; step recover returns to g·x = h·x and
+        needs h·x = y once more to conclude g·x = y. For y outside the orbit the fibre is empty and
+        the lemma says nothing.
+    - hypothesis: Gₓ is a subgroup
+      used_in: []
+      note: Not used. The proof needs Gₓ only as a set; that hGₓ is then called a coset is a matter of naming.
+    - hypothesis: G or X finite
+      used_in: []
+      note: Not assumed.
+    techniques:
+    - atom: tech.undo-one-solution
+      span: whole
+    certified_by_check: dev.grp.actions.orbit-map.fibres-are-cosets.check-09
+    certified_by_check_note: >-
+      Check 09 certifies only the line on inverses: the inclusion that step undo proves fails for
+      some monoid action, and the other inclusion holds for all of them.
+
+  grp.actions.orbit-stabiliser.proof-coset-bijection:
+    proves: grp.actions.orbit-stabiliser-bijection
+    hypotheses:
+    - hypothesis: G acts on X on the left
+      used_in: [transporter]
+      note: Only through the lemma grp.actions.transporter-is-coset.
+    - hypothesis: Gₓ is a subgroup (grp.actions.stabiliser-is-subgroup)
+      used_in: [bijection]
+      note: >-
+        For the coset criterion, g ∈ hH if and only if gH = hH. The body places this sentence
+        before the definition of φ; it is assigned here to step bijection, whose technique
+        rewrites equality of outputs as equality of cosets.
+    - hypothesis: Every point of the orbit is g·x for some g (definition of the orbit)
+      used_in: [bijection]
+      note: Surjectivity.
+    - hypothesis: G, X or the orbit finite
+      used_in: []
+      note: Not assumed. The statement is a bijection of sets.
+    - hypothesis: Lagrange's theorem
+      used_in: []
+      note: Not used; nothing is counted.
+    - hypothesis: Gₓ normal in G
+      used_in: []
+      note: Not assumed, and false in general. The cosets are left cosets throughout.
+    techniques:
+    - atom: tech.fibres-are-cosets
+      span: [transporter]
+    - atom: tech.identify-image-with-coset-space
+      span: [bijection]
+    certified_by_check: dev.grp.actions.orbit-map.fibres-are-cosets.check-05
+    certified_by_check_note: >-
+      Check 05 certifies, for an arbitrary map out of a group and an arbitrary subgroup, which
+      implication is the well-definedness of the map on cosets and which is its injectivity, and
+      that surjectivity onto the image needs neither.
+
+  grp.actions.orbit-stabiliser.proof-count-fibres:
+    proves: grp.actions.orbit-stabiliser-finite-count
+    hypotheses:
+    - hypothesis: G is finite
+      used_in: [count]
+      note: So that the sizes of the piles are numbers that can be added.
+    - hypothesis: G acts on X on the left
+      used_in: [fibres]
+      note: Through the lemma grp.actions.transporter-is-coset.
+    - hypothesis: G is a group (h has an inverse)
+      used_in: [fibres]
+      note: >-
+        Twice: inside the lemma, and to cancel h from hk = hk', which makes k ↦ hk injective. Both
+        fail for a monoid (grp.actions.false-monoid-orbit-stabiliser.witness).
+    - hypothesis: X finite
+      used_in: []
+      note: Not assumed. The orbit is finite because G is.
+    - hypothesis: Lagrange's theorem
+      used_in: []
+      note: Not used. This is what lets the proof be used to derive Lagrange's theorem.
+    techniques:
+    - atom: tech.count-by-fibres
+      span: whole
+    - atom: tech.fibres-are-cosets
+      span: [fibres]
+    - atom: tech.translate-by-an-element
+      span: [fibres]
+    - missing: >-
+        apply the principle grp.order.uniform-fibres (a statement, not a technique): a map whose
+        non-empty fibres have one size m has a domain of size m times the size of its image
+      span: [count]
+    certified_by_check: dev.grp.actions.orbit-map.fibres-are-cosets.check-09
+    certified_by_check_note: >-
+      Check 09 certifies that the partition of the acting set into piles holds for every monoid
+      action and that injectivity of k ↦ hk fails for some monoid action.
+
+  grp.actions.orbit-stabiliser.proof-coset-bijection-count:
+    proves: grp.actions.orbit-stabiliser-finite-count
+    hypotheses:
+    - hypothesis: G is finite
+      used_in: [lagrange]
+    - hypothesis: Gₓ is a subgroup (grp.actions.stabiliser-is-subgroup)
+      used_in: [lagrange]
+    - hypothesis: Lagrange's theorem (grp.cosets.lagrange), in a proof that does not count orbits
+      used_in: [lagrange]
+      note: The atom names grp.cosets.lagrange.proof-cosets-equal-size as such a proof.
+    - hypothesis: G acts on X on the left
+      used_in: [substitute]
+      note: Only through grp.actions.orbit-stabiliser-index, that is, through the bijection.
+    - hypothesis: X finite
+      used_in: []
+      note: Not assumed.
+    techniques:
+    - atom: tech.identify-image-with-coset-space
+      span: [substitute]
+      note: Through grp.actions.orbit-stabiliser-index; the identification itself is made in another proof.

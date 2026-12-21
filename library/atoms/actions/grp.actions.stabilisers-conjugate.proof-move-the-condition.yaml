@@ -3,17 +3,21 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof that $G_{g \cdot x} = g G_x g^{-1}$.**
+  *The idea*
 
-  *Idea.* An element $h$ fixes $g \cdot x$ exactly when $g^{-1} h g$ (apply $g$, then $h$, then undo $g$) fixes $x$.
+  An element $h$ fixes $g \cdot x$ exactly when $g^{-1} h g$ (apply $g$, then $h$, then undo $g$) fixes $x$.
 
-  Let $h \in G$. Then
+  *The argument*
+
+  *Step 1.* $G_{g \cdot x} = g G_x g^{-1}$. Let $h \in G$. Then
 
   $$h \in G_{g \cdot x} \iff h \cdot (g \cdot x) = g \cdot x \iff (g^{-1} h g) \cdot x = x \iff g^{-1} h g \in G_x \iff h \in g G_x g^{-1} .$$
 
   The second equivalence is obtained by acting by $g^{-1}$ on both sides in one direction and by $g$ in the other, together with both axioms of an action. The last holds because $g^{-1} h g = k$ with $k \in G_x$ is the same as $h = g k g^{-1}$ with $k \in G_x$.
 
-  For the consequences: the map $k \mapsto g k g^{-1}$ is a bijection from $G_x$ to $g G_x g^{-1}$ with inverse $m \mapsto g^{-1} m g$, so the two stabilisers have the same order. If $G_x$ is normal in $G$ then $g G_x g^{-1} = G_x$ for every $g$, so all the stabilisers along the orbit equal $G_x$. $\blacksquare$
+  *Step 2.* The two stabilisers have the same order. The map $k \mapsto g k g^{-1}$ is a bijection from $G_x$ to $g G_x g^{-1}$ with inverse $m \mapsto g^{-1} m g$.
+
+  *Step 3.* If $G_x$ is normal in $G$, all the stabilisers along the orbit equal $G_x$. In that case $g G_x g^{-1} = G_x$ for every $g$, and by Step 1 the stabiliser of $g \cdot x$ is $g G_x g^{-1}$. $\blacksquare$
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 223
@@ -46,3 +50,46 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Use that a normal stabiliser is unchanged by conjugation.
+title: Moving the fixing condition back
+gist: Acting by the inverse of $g$ turns the condition of fixing $g \cdot x$ into a condition at $x$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The equation is one chain of equivalences; the two consequences are read from it.
+steps:
+- id: s1
+  title: The chain of equivalences
+  output: $G_{g \cdot x} = g G_x g^{-1}$.
+- id: s2
+  title: Equal orders
+  output: $G_{g \cdot x}$ and $G_x$ have the same order.
+  after:
+  - s1
+- id: s3
+  title: The normal case
+  output: If $G_x$ is normal in $G$, then $G_{g \cdot x} = G_x$ for every $g \in G$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: G acts on X
+  used_in:
+  - s1
+  note: Both axioms of an action are used, to move $g$ across the equation in each direction.
+- hypothesis: x is a point of X and g an element of G
+  used_in:
+  - s1
+  - s2
+  note: Both are arbitrary; s2 uses that g has an inverse in G.
+- hypothesis: G_x is normal in G (last clause only)
+  used_in:
+  - s3
+- hypothesis: G or X is finite
+  used_in: []
+  note: Not assumed. The orders in s2 are compared by a bijection, so they may be infinite.
+techniques:
+- atom: tech.chase-one-element
+  citation: One arbitrary element $h$ is followed through the definition of each side.
+  span:
+  - s1

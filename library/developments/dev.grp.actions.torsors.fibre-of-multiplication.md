@@ -162,7 +162,7 @@ Part 1 of this proposition describes a section of $\mu$: it sends an element of 
 
 Every choice that this inquiry has asked of its reader is a section of some map. A transversal is a section of $G \to G/H$. A base point in a torsor $X$ is a section of the map from $X$ to a set with one element. A set of representatives of the double cosets $HgK$ is a section of the map from $G$ to the set of double cosets; there the fibres are not torsors for one group, part 3 is not available, and the consequences of that are the subject of the development on double cosets. And a complement of a normal subgroup is a section that has been asked to be a homomorphism as well ([[grp.products.split-iff-section]]), which is a great deal to ask, and is often refused.
 
-A section of sets is never refused. But the theorem's last sentence should not be passed over: the sections of a family of torsors themselves form a torsor, for the group of functions $B \to D$. We introduced sections to supply the origins that the fibres lack. The set of all ways of supplying them is again a set in which any two members have a difference and none is the origin.
+A section of sets is never refused. But the last sentence of part 3 should not be passed over: the sections of a family of torsors themselves form a torsor, for the group of functions $B \to D$. We introduced sections to supply the origins that the fibres lack. The set of all ways of supplying them is again a set in which any two members have a difference and none is the origin.
 
 ## Work
 

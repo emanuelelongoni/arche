@@ -43,17 +43,17 @@ The definition has given us four things at once: the product rule, and the words
 
 ::check check-01
 
+Some names are in common use, and the examples below use them.
+
+::atom grp.homs.kinds-of-homomorphism
+
 Here are some homomorphisms to keep at hand.
 
 ::atom grp.homs.eg-standard-maps
 
-The examples have already used some names, and we shall want them.
-
-::atom grp.homs.kinds-of-homomorphism
-
 ## 2. The elements sent to the identity
 
-In both opening cases the elements sent to the identity formed a subgroup. That is the first of the three claims.
+In both opening cases the elements sent to the identity formed a subgroup. That is the second of the three claims; the first was that such a map is what we have now called a homomorphism.
 
 ::atom grp.homs.kernel-image-subgroups
 
@@ -83,7 +83,7 @@ Next, every non-empty fibre is the fibre over $f(a)$ for some $a \in G$, and so 
 
 Last, each element of $G$ lies in exactly one fibre, the one over its value. So sorting $G$ by the value of $f$ is the same as sorting it into the cosets of the kernel.
 
-The library keeps the first step of the proof as a move of its own, [[tech.fibres-are-cosets]]. That atom states it for group actions as well, which this development does not assume.
+The library keeps the move made in Steps 1 to 3 of the proof as a technique of its own, [[tech.fibres-are-cosets]]. That atom states it for group actions as well, which this development does not assume.
 
 ::check check-03
 
@@ -227,7 +227,7 @@ Last, the group in the target need not be given. A surjection from a group to a 
 
 ## Work
 
-The problems are in increasing order of demand. The first asks you to decide which of five maps are homomorphisms and to find kernels and images. The second asks you to assemble the proof about injectivity from its lines, and the third to supply the missing reason in the proof by conjugation. The fourth asks for the count of section 6 and draws consequences from it, one of them by Lagrange's theorem; the fifth uses the equal size of the fibres. The last uses the technique of section 5, and its solution cites the direct product of two groups, which is not assumed here.
+The problems are in increasing order of demand. The first asks you to decide which of five maps are homomorphisms and to find kernels and images. The second asks you to assemble the proof about injectivity from its lines, and the third to supply the missing reason in the proof by conjugation. The fourth asks for the count of section 6 and draws consequences from it, one of them by Lagrange's theorem. The last uses the technique of section 5, and its solution cites the direct product of two groups, which is not assumed here.
 
 ::problem x.grp.homs.homomorphisms.01
 
@@ -236,7 +236,5 @@ The problems are in increasing order of demand. The first asks you to decide whi
 ::problem x.grp.homs.kernels-and-projections.04
 
 ::problem x.grp.homs.homomorphisms.13
-
-::problem x.grp.homs.homomorphisms.08
 
 ::problem x.grp.homs.kernels-and-projections.12

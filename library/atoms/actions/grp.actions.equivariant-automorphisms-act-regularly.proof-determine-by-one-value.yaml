@@ -1,0 +1,75 @@
+id: grp.actions.equivariant-automorphisms-act-regularly.proof-determine-by-one-value
+kind: proof
+cluster: actions
+status: draft
+title: Prescribing the image of an origin
+gist: Right translation in coordinates supplies the required automorphism, and equivariance forces every other
+  value.
+requires:
+- atom: grp.actions.equivariant-automorphisms-act-regularly
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.actions.torsor-choice-of-origin
+  capability: apply
+  reason: Its inverse right translation defines an equivariant permutation.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: Commutation with the action determines values at translates.
+- atom: grp.actions.torsor
+  capability: apply
+  reason: Choose the unique group element between the points.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.actions.equivariant-automorphisms-act-regularly
+steps:
+- id: action
+  output: Evaluation is a left action commuting with $G$.
+- id: exist
+  output: There is an equivariant automorphism sending $x$ to $y$.
+- id: unique
+  output: This automorphism is unique, so evaluation is regular.
+  after:
+  - action
+  - exist
+hypotheses:
+- hypothesis: $X$ is a left $G$-torsor.
+  used_in:
+  - exist
+  - unique
+- hypothesis: The automorphisms are equivariant bijections under composition.
+  used_in:
+  - action
+  - exist
+  - unique
+techniques:
+- atom: tech.translate-by-an-element
+  citation: Use a right translation in group coordinates.
+  span:
+  - exist
+parts:
+- id: idea
+  title: The idea
+  reason: Coordinates suggest multiplication on the right.
+- id: argument
+  title: The argument
+  reason: Existence needs the correct inverse convention before uniqueness can complete the argument.
+body: |-
+  *The idea*
+
+  Let $X$ be a left $G$-torsor. Choose the source $x$ as origin. In these coordinates the automorphism should carry the identity to the coordinate of the desired destination $y$. A right translation does this while commuting with left multiplication.
+
+  *The argument*
+
+  *Step 1.* Evaluation is a left action commuting with $G$. The identity map fixes each point and $(f\circ u)(z)=f(u(z))$. The other commutation law $f(g\cdot z)=g\cdot f(z)$ is exactly equivariance.
+
+  *Step 2.* There is an equivariant automorphism sending $x$ to $y$. Put $d=\delta(y,x)$, so $d\cdot x=y$. In [[grp.actions.torsor-choice-of-origin]] the permutation $\Theta_x(b)$ sends $g\cdot x$ to $gb^{-1}\cdot x$. Take $b=d^{-1}$. At $g=e$ the value is $d\cdot x=y$.
+
+  *Step 3.* This automorphism is unique, so evaluation is regular. Every point is $g\cdot x$. Equivariance forces its image to be $g\cdot y$, so two possible automorphisms agree everywhere. Existence gives transitivity, and uniqueness with $y=x$ makes the identity the only automorphism fixing $x$. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Actions/CommutingTorsors.lean
+  declaration: Arche.Lessons.Actions.CommutingTorsors.evaluate
+  scope: evaluate gives existence via theta at the inverse difference and uniqueness by equivariant_ext. commutes
+    gives compatibility with the first action. Evaluation uses ordinary permutation composition.
+references:
+- grp.actions.torsor-choice-of-origin

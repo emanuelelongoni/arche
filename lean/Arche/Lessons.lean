@@ -352,3 +352,6 @@ import Arche.Lessons.Vanishing.FactorTheorem
 import Arche.Lessons.Vanishing.Reversal
 import Arche.Lessons.Zoo.ChordProduct
 import Arche.Lessons.Actions.TransporterSides
+import Arche.Lessons.Actions.Antidiagonal
+import Arche.Lessons.Actions.CommutingTorsors
+import Arche.Lessons.Actions.OrbitCoordinates

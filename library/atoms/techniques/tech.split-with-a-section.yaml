@@ -2,9 +2,42 @@ id: tech.split-with-a-section
 kind: technique
 cluster: techniques
 status: draft
-body: 'Show that a surjection from G to Q splits by building a homomorphism back from Q whose composite
-  with it is the identity: lift a basis when Q is free, or lift generators and check that their relations
-  still hold.'
+title: Split with a section
+gist: To find a complement of a kernel, lift generators of the quotient and verify that every relation between them still holds among the lifts.
+body: |-
+  *When to use it*
+
+  A normal subgroup whose quotient is free, cyclic or given by a short presentation, and a need to write the group as a semidirect or direct product.
+
+  *The method*
+
+  Show that a surjection from $G$ to $Q$ splits by building a homomorphism back from $Q$ whose composite with it is the identity: lift a basis when $Q$ is free, or lift generators and check that their relations still hold.
+
+  In detail, let $\pi : G \to Q$ be a surjective homomorphism with kernel $N$, and let $Q$ be given by generators and relators, $Q = \langle S \mid R \rangle$.
+
+  - (a) *Lift the generators.* For each $x \in S$ choose an element $g_x \in G$ with $\pi(g_x) = x$.
+  - (b) *Check the relators.* For each relator $w \in R$, form the element $w(g)$ of $G$ by writing $g_x$ for each $x$ in the word $w$. Since $\pi(w(g))$ is the word $w$ in the generators themselves, which is the identity of $Q$, the element $w(g)$ lies in $N$ whatever lifts were chosen. The check is that $w(g) = e$, and not some other element of $N$.
+  - (c) *Extend.* If every relator passes, von Dyck's theorem ([[grp.free.von-dyck]]) gives exactly one homomorphism $s : Q \to G$ with $s(x) = g_x$ for every $x \in S$. The composite $\pi \circ s$ and the identity of $Q$ are homomorphisms that agree on the generating set $S$, so $\pi \circ s = \mathrm{id}_Q$.
+
+  The map $s$ is then a homomorphic section of $\pi$, and its image $s(Q)$ is a complement of $N$ in $G$, isomorphic to $Q$ ([[grp.extensions.split-iff-complement]]; when $Q = G/N$ and $\pi$ is the projection, this is [[grp.products.split-iff-section]]).
+
+  *What is checked, and what is not*
+
+  The relators are the whole of the work, and how much work depends on $Q$.
+
+  - If $Q$ is free on $S$, there are no relators, and every choice of lifts gives a section ([[grp.extensions.free-quotient-splits]]). An infinite cyclic quotient is the case of one generator ([[grp.products.infinite-cyclic-quotient-splits]]).
+  - If $Q$ is cyclic of finite order $m$ with generator $x$, the one relator is $x^m$, and the check is $g_x^m = e$ ([[grp.homs.homs-from-cyclic]]).
+  - If $Q$ has two or more generators, the relators that involve several generators have to be checked as well as those that give the orders of single generators. Lifts of the right orders are not enough ([[tech.split-with-a-section.false-generators-lift-to-their-orders]]).
+
+  When a relator fails, the lifts may be changed: the lifts of $x$ are the elements $g_x n$ with $n \in N$. A homomorphic section sends each generator to one of its lifts, and those lifts satisfy every relator; so a homomorphic section exists exactly when some choice of lifts passes the check in (b), and if no choice passes, $N$ has no complement.
+
+  The method works with the given map $\pi$. An isomorphism of $G$ with some semidirect product $N \rtimes Q$ that does not respect $\pi$ gives no section of $\pi$ ([[tech.split-with-a-section.false-abstractly-split-means-split]]).
+
+  *Applications*
+
+  - [[tech.split-with-a-section.eg-sign]] splits the sign homomorphism $S_n \to \lbrace 1, -1 \rbrace$: one generator, one relator, and any odd permutation of order $2$ as the lift.
+  - [[grp.products.infinite-cyclic-quotient-splits.proof-define-the-section-on-a-generator]] lifts the generator of an infinite cyclic quotient, where there is no relator to check.
+  - [[tech.split-with-a-section.eg-cube-rotations-over-the-axes]] splits the map from the rotations of a cube to the permutations of its three axes; the permutation matrices that first suggest themselves are not all rotations, and each is corrected by its sign.
 source:
   path: lessons/techniques/registry.yaml
 details:
@@ -22,6 +55,9 @@ details:
   - grp.abelian.finitely-generated-structure
   - grp.extensions.extension
   - grp.solvable.schur-zassenhaus
+  - grp.products.infinite-cyclic-quotient-splits.proof-define-the-section-on-a-generator
+  - tech.split-with-a-section.eg-sign
+  - tech.split-with-a-section.eg-cube-rotations-over-the-axes
   near:
   - tech.recognise-a-product-from-inside
   - tech.rule-out-a-complement-by-element-orders
@@ -34,7 +70,27 @@ requires:
 - atom: grp.products.split-iff-section
   capability: read
   reason: Gives the splitting criterion in terms of a homomorphic right inverse.
-references: []
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Step (c) of the method defines the homomorphism $s$ on generators, and this theorem says the relators are all that has to be checked.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: For a cyclic quotient the method is this theorem, with the single condition $g_x^m = e$ when the order $m$ is finite and none when it is infinite.
+- atom: grp.extensions.split-iff-complement
+  capability: read
+  reason: The method is stated for any surjective homomorphism onto $Q$, and this is the form of the criterion that turns its section into a complement of the kernel.
+references:
+- grp.extensions.free-quotient-splits
+- grp.extensions.split-iff-complement
+- grp.free.von-dyck
+- grp.homs.homs-from-cyclic
+- grp.products.infinite-cyclic-quotient-splits
+- grp.products.infinite-cyclic-quotient-splits.proof-define-the-section-on-a-generator
+- grp.products.split-iff-section
+- tech.split-with-a-section.eg-cube-rotations-over-the-axes
+- tech.split-with-a-section.eg-sign
+- tech.split-with-a-section.false-abstractly-split-means-split
+- tech.split-with-a-section.false-generators-lift-to-their-orders
 relations:
 - relation: catalogue-instance
   target: grp.abelian.finitely-generated-structure
@@ -75,3 +131,61 @@ relations:
 - relation: confusable-with
   target: tech.split-off-an-element-of-maximal-order
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: catalogue-instance
+  target: grp.products.infinite-cyclic-quotient-splits.proof-define-the-section-on-a-generator
+  reason: The proof lifts the generator of an infinite cyclic quotient, which has no relator, and reads the
+    complement off the section; its steps s1 and s2 are tagged with this technique.
+- relation: catalogue-instance
+  target: tech.split-with-a-section.eg-sign
+  reason: The sign of a permutation is split by lifting the generator of a quotient of order 2 to an odd
+    permutation whose square is the identity.
+- relation: catalogue-instance
+  target: tech.split-with-a-section.eg-cube-rotations-over-the-axes
+  reason: The map from the rotations of a cube to the permutations of its axes is split by lifting each
+    permutation to its permutation matrix multiplied by its sign.
+- relation: contrasts-with
+  target: tech.split-with-a-section.false-generators-lift-to-their-orders
+  reason: That claim keeps of the check of relators only the orders of the lifted generators, and is refuted
+    by two generators of the four-group lifted into the dihedral group of order 8.
+- relation: contrasts-with
+  target: tech.split-with-a-section.false-abstractly-split-means-split
+  reason: That claim replaces a section of the given map by an isomorphism of the group with a semidirect
+    product, which may move the given normal subgroup.
+- relation: specialises
+  target: grp.free.von-dyck
+  reason: The homomorphism back from the quotient is defined on generators by that theorem; the technique
+    adds that the images are chosen among the lifts, which makes the homomorphism a section.
+- relation: uses
+  target: grp.extensions.free-quotient-splits
+  reason: When the quotient is free on the chosen generators there is no relator, and that theorem says every
+    choice of lifts gives a section.
+- relation: uses
+  target: grp.products.infinite-cyclic-quotient-splits
+  reason: The case of a quotient with one generator and no relator.
+grain: strategy
+parts:
+- id: cue
+  title: When to use it
+- id: method
+  title: The method
+  reason: The complement is not searched for among the subgroups of $G$; it is built as the image of a map defined on generators of $Q$.
+- id: check
+  title: What is checked, and what is not
+  reason: The only step that can fail is (b), and the two mistakes recorded against this technique are both about what that step asks.
+- id: applications
+  title: Applications
+steps:
+- id: lift
+  output: Each generator $x$ of $Q$ has a chosen lift $g_x$ in $G$.
+- id: relators
+  after:
+  - lift
+  output: Every relator of $Q$, written in the lifts, is the identity of $G$.
+- id: extend
+  after:
+  - relators
+  output: There is a homomorphism $s$ from $Q$ to $G$ with $s(x) = g_x$, and $\pi \circ s$ is the identity of $Q$.
+- id: complement
+  after:
+  - extend
+  output: The image of $s$ is a complement of the kernel $N$, isomorphic to $Q$.

@@ -2,10 +2,16 @@ id: grp.products.false-cyclic-quotient-splits.witness
 kind: witness
 cluster: products
 status: draft
+title: The cyclic group of order 4 over its subgroup of order 2
+gist: The smallest group in which a normal subgroup with cyclic quotient of prime order has no complement, with the one step of the proof for infinite cyclic quotients that the finite order blocks.
 body: |-
-  $C_4 = \langle a \rangle$ with $N = \langle a^2 \rangle$, of index $2$ with cyclic quotient. A complement would be a subgroup of order $2$ other than $N$, and $N$ is the only subgroup of order $2$. This is Case 1 of [[grp.products.pair-c4-and-s3-over-c2]], and the smallest witness, since in groups of order $2$ and $3$ every normal subgroup is $\lbrace e \rbrace$ or the whole group.
+  *The object*
 
-  *Where the argument fails.* Dropping the word "infinite" from [[grp.products.infinite-cyclic-quotient-splits]] breaks its proof by a section on a generator ([[grp.products.infinite-cyclic-quotient-splits.proof-define-the-section-on-a-generator]]) at its one step: a homomorphism from a cyclic group of order $m$ may send the generator only to an element $y$ with $y^m = e$ ([[grp.homs.homs-from-cyclic]]), and both preimages $a$, $a^3$ of the generator of $C_4/N$ have order $4$, not dividing $2$.
+  $C_4 = \langle a \rangle$ with $N = \langle a^2 \rangle$, of index $2$ with cyclic quotient. A complement would be a subgroup of order $2$ other than $N$, and $N$ is the only subgroup of order $2$. The two candidates $\lbrace e, a \rbrace$ and $\lbrace e, a^3 \rbrace$ are tried one at a time in [[grp.products.pair-c4-and-s3-over-c2]]. This is the smallest witness, since in groups of order $2$ and $3$ every normal subgroup is $\lbrace e \rbrace$ or the whole group.
+
+  *Where the argument fails*
+
+  Dropping the word "infinite" from [[grp.products.infinite-cyclic-quotient-splits]] breaks its proof by a section on a generator ([[grp.products.infinite-cyclic-quotient-splits.proof-define-the-section-on-a-generator]]) at its one step: a homomorphism from a cyclic group of order $m$ may send the generator only to an element $y$ with $y^m = e$ ([[grp.homs.homs-from-cyclic]]), and both preimages $a$, $a^3$ of the generator of $C_4/N$ have order $4$, not dividing $2$.
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 475
@@ -16,3 +22,19 @@ references:
 - grp.products.infinite-cyclic-quotient-splits
 - grp.products.infinite-cyclic-quotient-splits.proof-define-the-section-on-a-generator
 - grp.products.pair-c4-and-s3-over-c2
+parts:
+- id: object
+  title: The object
+- id: failure
+  title: Where the argument fails
+  reason: The witness is small enough to name the lift that the proof for an infinite quotient would have used, and to see why neither candidate is allowed.
+requires:
+- atom: grp.products.complement
+  capability: apply
+  reason: A complement of $N$ in $C_4$ would have order $2$ and meet $N$ trivially, and the subgroups of order $2$ are listed against that.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: Its condition for a finite cyclic domain, that the image $y$ of a generator of order $m$ has $y^m = e$, is tested on the two elements of the coset $aN$.
+- atom: grp.products.infinite-cyclic-quotient-splits.proof-define-the-section-on-a-generator
+  capability: read
+  reason: The second part points at the step of that proof where the infinite order of the quotient is used.

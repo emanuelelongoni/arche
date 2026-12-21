@@ -2,14 +2,16 @@ id: grp.products.split-iff-section.proof-through-idempotent-endomorphisms.compar
 kind: comparison
 cluster: products
 status: draft
-body: '**Comparing the two proofs.** The inversion proof ([[grp.products.split-iff-section.proof-invert-the-restricted-projection]]) works with the cosets directly and needs nothing beyond the
-  definition of a complement. The idempotent proof ([[grp.products.split-iff-section.proof-through-idempotent-endomorphisms]]) does no work with cosets at all: it moves the question to idempotent
-  endomorphisms, where the retraction criterion [[grp.products.semidirect-by-retraction]] has already done the work. The two ideas are different: the inversion
-  proof inverts a bijection, the idempotent proof factors an endomorphism through a quotient. The idempotent proof shows something the inversion
-  proof hides, that sections, complements and idempotent endomorphisms with kernel $N$ are three descriptions
-  of one thing. The inversion proof is the one that generalises to sections that are not homomorphisms: every section,
-  homomorphic or not, has as its image a set meeting each coset once, which is where [[tech.choose-a-section-and-measure-its-failure]]
-  starts.'
+title: Inverting a bijection or factoring an endomorphism
+gist: Says which statement each of the two proofs about complements and homomorphic sections reaches, and what each shows that the other hides.
+body: |-
+  *What each proof proves*
+
+  The two proofs do not have the same target. The inversion proof ([[grp.products.split-iff-section.proof-invert-the-restricted-projection]]) proves [[grp.products.split-iff-section]] in full: both passages, and that they are inverse to each other. The idempotent proof ([[grp.products.split-iff-section.proof-through-idempotent-endomorphisms]]) proves the shorter [[grp.products.complement-exists-iff-section-exists]]: the image of a homomorphic section is a complement, and every complement is such an image. It does not say that the two passages are inverse. That can be added from the uniqueness in [[grp.products.semidirect-by-retraction]]: a homomorphic section $s$ with image $H$ gives the idempotent endomorphism $s \circ \pi$ with kernel $N$ and image $H$, there is only one such endomorphism, and $s \circ \pi$ determines $s$ because $\pi$ is surjective.
+
+  *The two ideas*
+
+  The inversion proof works with the cosets directly and needs nothing beyond the definition of a complement. The idempotent proof does no work with cosets at all: it moves the question to idempotent endomorphisms, where the retraction criterion [[grp.products.semidirect-by-retraction]] has already done the work. The two ideas are different: the inversion proof inverts a bijection, the idempotent proof factors an endomorphism through a quotient. The idempotent proof shows something the inversion proof hides, that sections, complements and idempotent endomorphisms with kernel $N$ are three descriptions of one thing. The inversion proof is the one that generalises to sections that are not homomorphisms: every section, homomorphic or not, has as its image a set meeting each coset once, which is where [[tech.choose-a-section-and-measure-its-failure]] starts.
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 251
@@ -18,7 +20,22 @@ source_proof_group:
 - grp.products.split-iff-section.proof-invert-the-restricted-projection
 - grp.products.split-iff-section.proof-through-idempotent-endomorphisms
 references:
+- grp.products.complement-exists-iff-section-exists
 - grp.products.semidirect-by-retraction
+- grp.products.split-iff-section
 - grp.products.split-iff-section.proof-invert-the-restricted-projection
 - grp.products.split-iff-section.proof-through-idempotent-endomorphisms
 - tech.choose-a-section-and-measure-its-failure
+parts:
+- id: targets
+  title: What each proof proves
+  reason: The second proof was written for the short form of the theorem, so the comparison is between proofs of two statements and has to say so first.
+- id: ideas
+  title: The two ideas
+requires:
+- atom: grp.products.split-iff-section
+  capability: state
+  reason: The comparison says which of (a), (b) and (c) each proof reaches, so the reader needs the three before them.
+- atom: grp.products.complement-exists-iff-section-exists
+  capability: read
+  reason: It is the target of the proof through idempotent endomorphisms, and the comparison says what it leaves out.

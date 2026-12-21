@@ -25,19 +25,20 @@ body: |-
 
   *Prompt*
 
-  In both cases, do two different cosets of $H \cap K$ ever go to the same pair? Why not, in terms of $H$ and $K$? Which pairs are hit modulo four and six, and how could you have predicted from $H$ and $K$ alone that every pair is hit modulo three and four? What do the answers say about $[\mathbb{Z} : H \cap K]$ compared with $[\mathbb{Z}:H][\mathbb{Z}:K]$?
+  In both cases, do two different cosets of $H \cap K$ ever go to the same pair? Why not, in terms of $H$ and $K$? Which pairs are hit in Case 1, and how could you have predicted from $H$ and $K$ alone that every pair is hit in Case 2? What do the answers say about $[\mathbb{Z} : H \cap K]$ compared with $[\mathbb{Z}:H][\mathbb{Z}:K]$?
 
   *Observation*
 
   In both tables the twelve pairs are different. The reason is general: if $r$ and $s$ give the same pair then $s - r$ lies in $H$ and in $K$, so in $H \cap K$, and $r$ and $s$ name the same coset of $H \cap K$. So the cosets of $H \cap K$ never outnumber the pairs: $[\mathbb{Z} : H \cap K] \le [\mathbb{Z}:H][\mathbb{Z}:K]$, here $12 \le 24$ and $12 \le 12$.
 
-  Which pairs are hit is a question about two cosets meeting. The pair $(a + H,\ b + K)$ is hit when some integer lies in both, that is when $a + h = b + k$ for some $h \in H$ and $k \in K$, that is when $b - a \in H + K$. For moduli four and six, $H + K = 4\mathbb{Z} + 6\mathbb{Z} = 2\mathbb{Z}$, so exactly the pairs whose two remainders have the same parity are hit: half of them. For moduli three and four, $H + K = 3\mathbb{Z} + 4\mathbb{Z}$ contains $4 - 3 = 1$, so it is all of $\mathbb{Z}$ and every pair is hit. The bound is an equality exactly when $H + K$ is the whole group. Both facts hold in every group in which $[G:H]$ and $[G:K]$ are finite, with $HK$ in place of $H + K$: the bound is [[grp.cosets.poincare]], and the case of equality is [[grp.cosets.index-of-intersection-equality]]. The finiteness is needed for the equality: in $\mathbb{Z}$ with $H = K = \lbrace 0 \rbrace$ all three indices are countably infinite, so the cardinal equation holds, yet $H + K \ne \mathbb{Z}$. Without finiteness what remains is that the map from cosets of $H \cap K$ to pairs is onto exactly when $HK = G$. This is the unrestricted criterion of [[grp.cosets.coset-pair-map-onto]].
+  Which pairs are hit is a question about two cosets meeting. The pair $(a + H,\ b + K)$ is hit when some integer lies in both, that is when $a + h = b + k$ for some $h \in H$ and $k \in K$, that is when $b - a \in H + K$. In Case 1, $H + K = 4\mathbb{Z} + 6\mathbb{Z} = 2\mathbb{Z}$, so exactly the pairs whose two remainders have the same parity are hit: half of them. In Case 2, $H + K = 3\mathbb{Z} + 4\mathbb{Z}$ contains $4 - 3 = 1$, so it is all of $\mathbb{Z}$ and every pair is hit. The bound is an equality exactly when $H + K$ is the whole group. Both facts hold in every group in which $[G:H]$ and $[G:K]$ are finite, with $HK$ in place of $H + K$: the bound is [[grp.cosets.poincare]], and the case of equality is [[grp.cosets.index-of-intersection-equality]]. The finiteness is needed for the equality: in $\mathbb{Z}$ with $H = K = \lbrace 0 \rbrace$ all three indices are countably infinite, so the cardinal equation holds, yet $H + K \ne \mathbb{Z}$. Without finiteness what remains is that the map from cosets of $H \cap K$ to pairs is onto exactly when $HK = G$.
+
+   For arbitrary subgroups, a pair is occupied precisely when its cosets meet. All pairs occur exactly when $HK=G$, since $aH$ meets $bK$ exactly when $a^{-1}b\in HK$.
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 82
   last: 111
 references:
-- grp.cosets.coset-pair-map-onto
 - grp.cosets.index-of-intersection-equality
 - grp.cosets.poincare
 title: Which pairs of residues occur?

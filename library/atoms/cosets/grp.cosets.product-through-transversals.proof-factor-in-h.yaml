@@ -11,13 +11,13 @@ body: |-
 
   *Step 1.* Every product can be written as $tk$. Let $hk \in HK$. Since $T$ is a left transversal of $H \cap K$ in $H$, there are $t \in T$ and $x \in H \cap K$ with $h = tx$ ([[grp.cosets.transversal-unique-factorisation]]). Then $hk = t(xk)$, and $xk \in K$.
 
-  *Step 2.* This expression is unique. Suppose $tk = t'k'$ with $t, t' \in T$ and $k, k' \in K$. By [[grp.cosets.product-fibres]] there is $y \in H \cap K$ with $t' = ty$ and $k' = y^{-1}k$. So $t'$ lies in the left coset $t(H \cap K)$. A transversal has exactly one element in each left coset, so $t' = t$, hence $y = e$ and $k' = k$. Thus multiplication identifies $T\times K$ with $HK$.
+  *Step 2.* This expression is unique. Suppose $tk = t'k'$ with $t, t' \in T$ and $k, k' \in K$. By [[grp.cosets.product-fibres]] there is $y \in H \cap K$ with $t' = ty$ and $k' = y^{-1}k$. So $t'$ lies in the left coset $t(H \cap K)$. A transversal has exactly one element in each left coset, so $t' = t$, hence $y = e$ and $k' = k$. This proves part 1.
 
   *Step 3.* The second factor splits uniquely using a right transversal. Since $S$ is a right transversal of $H \cap K$ in $K$, the map $(H \cap K) \times S \to K$, $(x, s) \mapsto xs$, is a bijection ([[grp.cosets.transversal-unique-factorisation]]).
 
-  *Step 4.* The two bijections give a bijection on triples. First use the bijection $(t, x, s) \mapsto (t, xs)$ from $T \times (H \cap K) \times S$ to $T \times K$. Then multiply $t$ and $xs$. Each map is bijective, so their composite $(t,x,s)\mapsto txs$ is bijective.
+  *Step 4.* The two bijections give a bijection on triples. The map of part 2 is the bijection $(t, x, s) \mapsto (t, xs)$ from $T \times (H \cap K) \times S$ to $T \times K$, given by step 3, followed by the bijection of part 1. So it is a bijection.
 
-  *Step 5.* The finite count is $[H:H\cap K]|K|$. If $H$ and $K$ are finite, the unique expression $tk$ gives $|HK| = |T| \cdot |K|$, and $|T| = [H : H \cap K]$ because $t \mapsto t(H \cap K)$ is a bijection from $T$ to the left cosets of $H \cap K$ in $H$. $\blacksquare$
+  *Step 5.* The finite count is $[H:H\cap K]|K|$. If $H$ and $K$ are finite, part 1 gives $|HK| = |T| \cdot |K|$, and $|T| = [H : H \cap K]$ because $t \mapsto t(H \cap K)$ is a bijection from $T$ to the left cosets of $H \cap K$ in $H$. $\blacksquare$
 source:
   path: library/evidence/uniform-fibres.md
   original: true

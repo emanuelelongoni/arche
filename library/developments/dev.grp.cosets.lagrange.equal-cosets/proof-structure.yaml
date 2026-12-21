@@ -3,6 +3,11 @@
 proofs:
   grp.cosets.coset-equality.proof-absorb-into-h:
     proves: grp.cosets.coset-equality
+    techniques:
+    - missing: absorb an element of a subgroup into the subgroup, hH = H, to change the representative of a
+        coset
+      span:
+      - s1
   grp.cosets.coset.proof-equivalence-relation:
     proves: grp.cosets.coset-partitions
     techniques:
@@ -24,6 +29,13 @@ proofs:
     proves: grp.cosets.transversal-unique-factorisation
   grp.cosets.index-multiplicative.proof-refine-the-partition:
     proves: grp.cosets.index-multiplicative
+    techniques:
+    - missing: put a set in bijection with (image) × (fibre) by choosing a bijection of each fibre with one
+        set; this is part 1 of grp.order.uniform-fibres used as a technique, the form of tech.count-by-fibres
+        that needs no finiteness
+      span:
+      - s1
+      - s5
     note: 'The development reads s1 to s5 as grp.order.uniform-fibres, part 1, for the map ρ : G/K → G/H, ρ(gK)
       = gH, with β_C translation by σ(C)⁻¹; Φ is the inverse of the bijection that part 1 produces. No atom
       states this map or this reading.'

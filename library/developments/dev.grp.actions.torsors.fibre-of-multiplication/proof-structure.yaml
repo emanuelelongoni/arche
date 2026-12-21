@@ -3,9 +3,22 @@
 proofs:
   grp.actions.torsor-choice-of-origin.proof-compare-orbit-maps:
     proves: grp.actions.torsor-choice-of-origin
+    techniques:
+    - missing: an equivariant map out of a transitive set is determined by its value at one point, so two such
+        maps are compared by comparing one value of each
+      span:
+      - one-value
+      - isomorphism
+      - change-point
     certified_by_check: null
   grp.actions.sections-of-a-family-of-torsors.proof-measure-against-one-section:
     proves: grp.actions.sections-of-a-family-of-torsors
+    techniques:
+    - missing: measure each point against a chosen origin of its own fibre, the difference being an element
+        of the acting group
+      span:
+      - lifts
+      - trivialise
     certified_by_check: null
 prose_arguments:
 - where: opening, fourth paragraph

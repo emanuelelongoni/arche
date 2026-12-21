@@ -5,7 +5,19 @@ proofs:
     proves: grp.actions.fixing-pairs-count
   grp.actions.orbit-counting.proof-count-pairs-two-ways:
     proves: grp.actions.orbit-counting
+    techniques:
+    - missing: count a set by a map to the set of orbits whose fibres all have |G| elements
+      span:
+      - orbitWeight
+      - totalWeight
+      note: The development's section 3 reads the two steps this way. The statement is grp.order.uniform-fibres;
+        no technique atom holds the product form, and tech.count-by-fibres holds only the sum form.
   grp.actions.orbit-counting.proof-reduce-to-one-orbit:
     proves: grp.actions.orbit-counting
+    techniques:
+    - missing: reduce a statement that is additive over orbits to the transitive case
+      span:
+      - splitRow
+      - splitRows
   grp.actions.double-cosets-by-orbit-counting.proof-count-orbits-on-cosets:
     proves: grp.actions.double-cosets-by-orbit-counting

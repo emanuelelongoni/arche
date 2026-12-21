@@ -1,0 +1,29 @@
+id: dev.grp.cosets.product-formula.size.check-06
+development: dev.grp.cosets.product-formula.size
+about:
+  atom: grp.cosets.product-formula
+capability: apply
+form: table
+question: |-
+  In each row $H$ and $K$ are finite subgroups of some group. Find the missing number.
+table:
+  columns: ["Answer"]
+  rows:
+  - label: "$|H| = 6$, $|K| = 4$, $|H \\cap K| = 2$. Find $|HK|$."
+    answers: [12]
+  - label: "$|H| = 8$, $|K| = 6$, $|HK| = 24$. Find $|H \\cap K|$."
+    answers: [2]
+  - label: "$|H| = 5$, $|K| = 12$. Find $|HK|$."
+    answers: [60]
+explanation: |-
+  Row 1: $|HK| = 6 \cdot 4 / 2 = 12$.
+
+  Row 2: the formula gives $24 = 8 \cdot 6 / |H \cap K|$, so $|H \cap K| = 48 / 24 = 2$.
+
+  Row 3: the intersection is not given, and it need not be. $H \cap K$ is a subgroup of $H$ and of $K$, so by Lagrange's theorem its order divides both $5$ and $12$, and it is $1$. So $|HK| = 5 \cdot 12 = 60$. Subgroups of coprime orders always meet in the identity alone ([[grp.cosets.coprime-orders-meet-trivially]]), and the formula then gives $|HK| = |H| \cdot |K|$.
+lean:
+  path: lean/Arche/Developments/ProductFormulaSize/Check06.lean
+  declaration: Arche.Developments.ProductFormulaSize.Check06.certificate
+  scope: "PENDING"
+  status: uncertified
+  reason: certificate not yet written

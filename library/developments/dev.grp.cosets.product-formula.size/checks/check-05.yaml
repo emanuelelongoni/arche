@@ -1,0 +1,28 @@
+id: dev.grp.cosets.product-formula.size.check-05
+development: dev.grp.cosets.product-formula.size
+about:
+  atom: grp.cosets.product-formula
+capability: state
+form: blanks
+question: |-
+  Without looking back, complete the statement of the count.
+blanks:
+  text: |-
+    Let $H$ and $K$ be {{1}} of a group $G$. Then $|HK|$ equals $|H| \cdot |K|$ divided by {{2}}, and this holds {{3}}.
+  items:
+  - options: ["finite subgroups", "finite subsets", "finite subsets containing e"]
+    answer: 0
+  - options: ["$|H \\cap K|$", "gcd(|H|, |K|)", "$[H : H \\cap K]$"]
+    answer: 0
+  - options: ["whether or not HK is a subgroup", "only if HK is a subgroup"]
+    answer: 0
+explanation: |-
+  For finite subgroups $H$ and $K$ of any group, $|HK| = |H| \cdot |K| / |H \cap K|$, whether or not $HK$ is a subgroup.
+
+  Each of the other choices fails in $S_3$. For subsets that are not subgroups, take $S = T = \lbrace e, (1\,2\,3) \rbrace$: then $ST = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ has $3$ elements, while $|S| \cdot |T| / |S \cap T| = 2$; both sets contain $e$. For the divisor, take $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (2\,3) \rbrace$, where $|HK| = 4$: the greatest common divisor of $|H|$ and $|K|$ is $2$ and so is the index $[H : H \cap K]$, and $4 / 2 = 2$ is not $4$. The same pair shows that the formula does not wait for $HK$ to be a subgroup: there it gives $2 \cdot 2 / 1 = 4$, correctly, for a set that is not a subgroup.
+lean:
+  path: lean/Arche/Developments/ProductFormulaSize/Check05.lean
+  declaration: Arche.Developments.ProductFormulaSize.Check05.certificate
+  scope: "PENDING"
+  status: uncertified
+  reason: certificate not yet written

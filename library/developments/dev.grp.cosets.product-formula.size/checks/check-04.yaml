@@ -1,0 +1,27 @@
+id: dev.grp.cosets.product-formula.size.check-04
+development: dev.grp.cosets.product-formula.size
+about:
+  atom: grp.cosets.product-formula.proof-count-cosets-of-k-in-hk
+  step: s5
+capability: explain
+form: choice
+question: |-
+  Step 5 of the proof applies Lagrange's theorem once. Lagrange's theorem is about a subgroup of a finite group. To which subgroup, of which finite group, is it applied?
+choice:
+  multiple: false
+  options:
+  - "the subgroup $H \\cap K$ of the group $H$"
+  - "the subgroup $K$ of the group $HK$"
+  - "the subgroup $K$ of the group $G$"
+  - "the subgroup $H \\cap K$ of the group $G$"
+  answer: [0]
+explanation: |-
+  It is applied to $H \cap K$ inside $H$, to turn the number of slabs, $[H : H \cap K]$, into $|H| / |H \cap K|$. Both hypotheses hold: $H \cap K$ is a subgroup of $H$, and $H$ is finite.
+
+  The tempting answer is "$K$ in $HK$", since the proof does cut $HK$ into cosets of $K$. But $HK$ need not be a group, so Lagrange's theorem has nothing to say about it: in $S_3$ with $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (2\,3) \rbrace$ the set $HK$ is not closed under multiplication. The proof counts the cosets of $K$ inside $HK$ by the correspondence of part 1 instead. The two answers "in $G$" fail for a different reason: $G$ is not assumed finite. In the additive group $\mathbb{Z} \times \mathbb{Z}/2$, which is infinite, $H = K = \lbrace (0, 0), (0, 1) \rbrace$ are finite subgroups, and the formula holds for them.
+lean:
+  path: lean/Arche/Developments/ProductFormulaSize/Check04.lean
+  declaration: Arche.Developments.ProductFormulaSize.Check04.certificate
+  scope: "PENDING"
+  status: uncertified
+  reason: certificate not yet written

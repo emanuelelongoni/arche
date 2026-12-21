@@ -1,0 +1,33 @@
+id: dev.grp.cosets.product-formula.size.check-02
+development: dev.grp.cosets.product-formula.size
+about:
+  atom: grp.cosets.set-product
+capability: apply
+form: table
+question: |-
+  For each pair of subgroups, find the number of elements of $H \cap K$ and the number of elements of $HK$. List the products if you need to; in the last row there are sixteen pairs $(h, k)$, but far fewer products.
+table:
+  columns: ["$|H \\cap K|$", "$|HK|$"]
+  rows:
+  - label: "In $S_3$: $H = \\lbrace e, (1\\,2) \\rbrace$, $K = \\lbrace e, (2\\,3) \\rbrace$"
+    answers: [1, 4]
+  - label: "In $S_3$: $H = \\lbrace e, (1\\,2\\,3), (1\\,3\\,2) \\rbrace$, $K = \\lbrace e, (1\\,2) \\rbrace$"
+    answers: [1, 6]
+  - label: "In $D_4$: $H = \\lbrace e, s \\rbrace$, $K = \\lbrace e, r^2, s, sr^2 \\rbrace$"
+    answers: [2, 4]
+  - label: "In $D_4$: $H = \\lbrace e, r^2, s, sr^2 \\rbrace$, $K = \\lbrace e, r, r^2, r^3 \\rbrace$"
+    answers: [2, 8]
+explanation: |-
+  Row 1 is the previous check: the subgroups share only $e$, and $HK$ has four elements.
+
+  Row 2. Again only $e$ is shared. The products are the three elements of $H$ and the three elements $h(1\,2)$, which are the three transpositions; so $HK$ is all of $S_3$.
+
+  Row 3. Here $H$ is contained in $K$, so $H \cap K = H$ has two elements. Every product $hk$ lies in $K$, and $K = eK$ lies in $HK$; so $HK = K$, with four elements. Eight pairs, four products.
+
+  Row 4. The elements common to $H$ and $K$ are $e$ and $r^2$. The products $e \cdot r^a$ and $r^2 \cdot r^a$ give the four rotations, each twice, and $s \cdot r^a$ and $sr^2 \cdot r^a$ give the four reflections, each twice. So $HK$ is all of $D_4$: sixteen pairs, eight products.
+lean:
+  path: lean/Arche/Developments/ProductFormulaSize/Check02.lean
+  declaration: Arche.Developments.ProductFormulaSize.Check02.certificate
+  scope: "PENDING"
+  status: uncertified
+  reason: certificate not yet written

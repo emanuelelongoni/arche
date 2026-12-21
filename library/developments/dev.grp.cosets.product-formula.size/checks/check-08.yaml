@@ -1,0 +1,27 @@
+id: dev.grp.cosets.product-formula.size.check-08
+development: dev.grp.cosets.product-formula.size
+about:
+  atom: grp.cosets.product-is-subgroup
+capability: recognise
+form: match
+question: |-
+  In each case $H$ and $K$ are subgroups of a finite group $G$, and only four numbers are known. Match each case with what the numbers allow you to conclude.
+match:
+  left:
+  - "$|G| = 24$, $|H| = 8$, $|K| = 6$, $|H \\cap K| = 2$"
+  - "$|G| = 24$, $|H| = 6$, $|K| = 6$, $|H \\cap K| = 2$"
+  - "$|G| = 8$, $|H| = 2$, $|K| = 2$, $|H \\cap K| = 1$"
+  right: ["HK is not a subgroup", "the numbers do not decide", "HK is all of G"]
+  answer: [2, 0, 1]
+explanation: |-
+  First case: $|HK| = 8 \cdot 6 / 2 = 24 = |G|$, so $HK = G$.
+
+  Second case: $|HK| = 6 \cdot 6 / 2 = 18$, which does not divide $24$. By Lagrange's theorem $HK$ is not a subgroup.
+
+  Third case: $|HK| = 4$, which divides $8$, so the count raises no objection; and it settles nothing. In $D_4$ take $H = \lbrace e, s \rbrace$. With $K = \lbrace e, sr^2 \rbrace$ the set $HK = \lbrace e, s, sr^2, r^2 \rbrace$ is a subgroup. With $K = \lbrace e, sr \rbrace$ the set $HK = \lbrace e, s, sr, r \rbrace$ is not, since it contains $r$ and not $r^2$. The four numbers are the same in both.
+lean:
+  path: lean/Arche/Developments/ProductFormulaSize/Check08.lean
+  declaration: Arche.Developments.ProductFormulaSize.Check08.certificate
+  scope: "PENDING"
+  status: uncertified
+  reason: certificate not yet written

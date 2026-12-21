@@ -31,7 +31,7 @@ export interface InquiryIn {
 }
 export interface PlantIn {
   inquiries: InquiryIn[];
-  between: { from: string; to: string }[];
+  between: { from: string; needs: string; to: string; for: string }[];
 }
 
 export interface Pose extends P {
@@ -52,8 +52,10 @@ export interface Leaf {
   near: Pose;
   /** Where on the midrib it is attached, for a leaf that needs no other leaf here. */
   at: number;
-  /** Leaves it needs, by index in the scene; the first carries its stalk. */
+  /** Leaves it needs, by index in the scene, the highest first. */
   needs: number[];
+  /** Whether it grows from the first of those. Otherwise it grows from the stem. */
+  carried: boolean;
   /** How late it sets off, 0 to 1. */
   delay: number;
   /** A number in [0, 1) of its own, for tone and wind. */
@@ -107,7 +109,8 @@ export interface Scene {
   devs: Dev[];
   leaves: Leaf[];
   stems: Stem[];
-  trunks: { path: Cubic; from: number; to: number; w0: number; w1: number }[];
+  /** What one inquiry takes from another. A slight one is taken by a side branch only. */
+  trunks: { path: Cubic; from: number; to: number; w0: number; w1: number; slight: boolean }[];
 }
 
 // The five inquiries are placed by hand, each above what it takes from; everything inside them is
@@ -115,10 +118,10 @@ export interface Scene {
 const PLACES: Record<"wide" | "tall", Record<string, P>> = {
   wide: {
     "uniform-fibres": { x: 0, y: 0 },
-    quotients: { x: 1330, y: -560 },
-    "orbit-sums": { x: -1340, y: -700 },
-    "coset-actions": { x: -20, y: -1180 },
-    complements: { x: 1360, y: -1560 },
+    quotients: { x: 1290, y: -500 },
+    "orbit-sums": { x: -1330, y: -640 },
+    "coset-actions": { x: -60, y: -1080 },
+    complements: { x: 1330, y: -1500 },
   },
   tall: {
     "uniform-fibres": { x: 0, y: 0 },
@@ -129,7 +132,7 @@ const PLACES: Record<"wide" | "tall", Record<string, P>> = {
   },
 };
 
-const FOOT = { wide: { w: 236, up: 112, down: 46 }, tall: { w: 226, up: 84, down: 58 } };
+const FOOT = { wide: { w: 246, up: 112, down: 46 }, tall: { w: 226, up: 84, down: 58 } };
 
 export function layoutPlant(data: PlantIn, tall: boolean): Scene {
   const mode = tall ? "tall" : "wide";
@@ -159,7 +162,7 @@ export function layoutPlant(data: PlantIn, tall: boolean): Scene {
       const depth = clamp((a.at.y - scene.canopies[qi].box.y0) / (scene.canopies[qi].box.y1 - scene.canopies[qi].box.y0));
       const w = role === "spine" ? lerp(3.4, 8.5, depth) : 2.6;
       scene.stems.push({
-        path: rise(a.at, b.at, `${q.name}/${e.from}/${e.to}`),
+        path: rise(a, b, `${q.name}/${e.from}/${e.to}`),
         from: index.get(e.from)!,
         to: index.get(e.to)!,
         role: e.optional ? "tangent" : role,
@@ -170,38 +173,76 @@ export function layoutPlant(data: PlantIn, tall: boolean): Scene {
     }
   });
 
-  const at = new Map(data.inquiries.map((q, i) => [q.name, i]));
-  const root = (i: number) => scene.devs[lowest(scene.canopies[i].devs, scene)].at;
-  const crown = (i: number) => scene.devs[highest(scene.canopies[i].devs, scene)].at;
-  const pairs = new Map<string, number>();
-  for (const b of data.between) pairs.set(`${b.from} ${b.to}`, (pairs.get(`${b.from} ${b.to}`) ?? 0) + 1);
-  for (const [key, n] of pairs) {
-    const [f, t] = key.split(" ").map((k) => at.get(k));
-    if (f === undefined || t === undefined) continue;
-    const a = lerpP(crown(f), root(f), 0.45);
-    const b = root(t);
-    if (b.y > a.y + 200) continue;
-    scene.trunks.push({ path: rise(a, b, key, 0.55), from: f, to: t, w0: 13 + 5 * n, w1: 6 + 2 * n });
-  }
+  scene.trunks = trunksOf(data, scene);
 
   const boxes = scene.canopies.map((c) => c.box);
   const box = boxes.reduce((a, b) => ({ x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) }));
-  scene.ground = box.y1 + (tall ? 110 : 130);
-  scene.box = { ...box, y1: scene.ground + (tall ? 60 : 70) };
+  scene.ground = box.y1 + (tall ? 110 : 150);
+  scene.box = { ...box, y0: box.y0 - 50, y1: scene.ground + (tall ? 60 : 70) };
   return scene;
 }
 
-const lerpP = (a: P, b: P, t: number): P => ({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t) });
 const lowest = (d: number[], s: Scene) => d.reduce((a, b) => (s.devs[b].at.y > s.devs[a].at.y ? b : a));
-const highest = (d: number[], s: Scene) => d.filter((i) => s.devs[i].role === "spine").reduce((a, b) => (s.devs[b].at.y < s.devs[a].at.y ? b : a));
 
-/** A stem: leaves a point upward, arrives at another from below, and never bends twice alike. */
-function rise(a: P, b: P, name: string, pull = 0.5): Cubic {
+/**
+ * A stem: leaves one development upward, away from its frond, and arrives at another from below in
+ * the direction in which that one's frond goes on, so that branch and frond are one line. That is
+ * also the side on which the words do not stand.
+ */
+function rise(a: Dev, b: Dev, name: string): Cubic {
   const r = chance(name);
-  const h = Math.max(60, a.y - b.y);
-  const lean = (r() - 0.5) * 0.3 * h;
-  return [a, { x: a.x + lean, y: a.y - h * (pull + r() * 0.12) }, { x: b.x + (r() - 0.5) * 0.24 * h, y: b.y + h * (pull * 0.8 + r() * 0.14) }, b];
+  const h = Math.max(60, a.at.y - b.at.y);
+  const reach = Math.min(h * (0.4 + r() * 0.1), 130 + 60 * r());
+  const out = h * (0.4 + r() * 0.12);
+  return [
+    a.at,
+    { x: a.at.x - a.side * h * (0.02 + r() * 0.12), y: a.at.y - out },
+    { x: b.at.x - b.side * reach * 0.34, y: b.at.y + reach },
+    b.at,
+  ];
 }
+
+/** A bough: leaves a development of one inquiry outward, bends, and climbs to the root of another. */
+function bough(a: P, b: P, name: string, slight: boolean): Cubic {
+  const r = chance(name);
+  const dx = b.x - a.x;
+  const h = Math.max(120, a.y - b.y);
+  // A slight one hangs like a vine before it climbs.
+  if (slight) return [a, { x: a.x + dx * 0.3, y: a.y + 70 + r() * 90 }, { x: b.x - dx * 0.12, y: b.y + 210 + h * 0.3 }, b];
+  return [a, { x: a.x + dx * (0.34 + r() * 0.1), y: a.y - h * (0.3 + r() * 0.1) }, { x: b.x - dx * (0.02 + r() * 0.05), y: b.y + h * (0.56 + r() * 0.1) }, b];
+}
+
+function trunksOf(data: PlantIn, scene: Scene): Scene["trunks"] {
+  const at = new Map(data.inquiries.map((q, i) => [q.name, i]));
+  const find = (i: number, handle: string) => scene.canopies[i].devs.map((d) => scene.devs[d]).find((d) => d.handle === handle);
+  const links = new Map<string, { from: number; to: number; start: Dev; n: number; slight: boolean }>();
+  for (const b of data.between) {
+    const from = at.get(b.from);
+    const to = at.get(b.to);
+    if (from === undefined || to === undefined) continue;
+    const start = find(from, b.needs);
+    const end = find(to, b.for);
+    if (!start || !end) continue;
+    const slight = end.role !== "spine";
+    const known = links.get(`${from} ${to}`);
+    if (!known) links.set(`${from} ${to}`, { from, to, start, n: 1, slight });
+    else {
+      known.n++;
+      if (known.slight && !slight) Object.assign(known, { slight, start });
+    }
+  }
+  const all = [...links.values()];
+  const reaches = (a: number, b: number, skip: object): boolean => all.some((l) => l !== skip && !l.slight && l.from === a && (l.to === b || reaches(l.to, b, skip)));
+  return all.flatMap((l) => {
+    const root = scene.devs[lowest(scene.canopies[l.to].devs, scene)].at;
+    const path = bough(l.start.at, root, `${l.from}>${l.to}`, l.slight);
+    // A bough that only repeats what others already say, and would run behind a third canopy to say it, is left out.
+    const behind = scene.canopies.some((c, i) => i !== l.from && i !== l.to && [0.3, 0.45, 0.6, 0.75].some((t) => inside(onCubic(path, t), c.box)));
+    if (behind && reaches(l.from, l.to, l)) return [];
+    return [{ path, from: l.from, to: l.to, slight: l.slight, w0: l.slight ? 5 : 15 + 5 * l.n, w1: l.slight ? 2.4 : 9 }];
+  });
+}
+const inside = (p: P, b: Box) => p.x > b.x0 && p.x < b.x1 && p.y > b.y0 && p.y < b.y1;
 
 // ── Level 1: the developments of one inquiry ─────────────────────────────────────────────────
 
@@ -209,14 +250,15 @@ interface Spot extends P {
   side: 1 | -1;
 }
 
-/** Longest way up from the root to each development, counting only what is needed. */
+/** Longest way up from the root to each development, counting what is needed, and on the spine also what the map only advises. */
 function ranks(q: InquiryIn): Map<string, number> {
+  const spine = new Set(q.members.filter((m) => m.role === "spine").map((m) => m.handle));
   const rank = new Map<string, number>();
   const visit = (h: string, seen: string[]): number => {
     const known = rank.get(h);
     if (known !== undefined) return known;
     if (seen.includes(h)) return 0;
-    const r = Math.max(-1, ...q.edges.filter((e) => e.to === h && !e.optional).map((e) => visit(e.from, [...seen, h]))) + 1;
+    const r = Math.max(-1, ...q.edges.filter((e) => e.to === h && (!e.optional || (spine.has(e.from) && spine.has(e.to)))).map((e) => visit(e.from, [...seen, h]))) + 1;
     rank.set(h, r);
     return r;
   };
@@ -224,36 +266,60 @@ function ranks(q: InquiryIn): Map<string, number> {
   return rank;
 }
 
-/** A wide screen: one row to a rank, the spine up the middle, the rest to the sides. */
+/**
+ * A wide screen: the spine climbs the middle, winding a little, and each development leans to the
+ * outer side of its bend. The others find the nearest free ground beside what they grow from.
+ */
 function spread(q: InquiryIn): Spot[] {
   const r = chance(q.name);
   const rank = ranks(q);
+  const foot = FOOT.wide;
   const lean = r() < 0.5 ? -1 : 1;
   const spots = new Map<string, Spot>();
-  const load = { "-1": 0, "1": 0 };
+  const taken: Box[] = [];
+  const boxOf = (s: Spot): Box => ({ x0: Math.min(s.x, s.x + s.side * foot.w), x1: Math.max(s.x, s.x + s.side * foot.w), y0: s.y - foot.up, y1: s.y + foot.down });
+  const clash = (b: Box) => taken.reduce((n, t) => n + Math.max(0, Math.min(b.x1, t.x1) - Math.max(b.x0, t.x0)) * Math.max(0, Math.min(b.y1, t.y1) - Math.max(b.y0, t.y0)), 0);
+  const put = (h: string, s: Spot) => {
+    spots.set(h, s);
+    taken.push(boxOf(s));
+  };
   const top = Math.max(...rank.values());
+  let floor = 0;
+  let turnOf = lean;
   for (let k = 0; k <= top; k++) {
-    const row = q.members.filter((m) => rank.get(m.handle) === k);
-    const spine = row.filter((m) => m.role === "spine");
-    const rest = row.filter((m) => m.role !== "spine");
-    const y = -k * 172;
-    const edge = { "-1": 0, "1": 0 };
+    const spine = q.members.filter((m) => m.role === "spine" && rank.get(m.handle) === k);
+    let highest = floor;
     spine.forEach((m, i) => {
-      const side = (spine.length === 1 ? ((k % 2 ? -lean : lean) as 1 | -1) : i % 2 ? 1 : -1) as 1 | -1;
-      const x = spine.length === 1 ? side * -26 + (r() - 0.5) * 40 : side * (54 + 30 * r());
-      spots.set(m.handle, { x, y: y + (r() - 0.5) * 34 + (spine.length > 1 ? i * -26 : 0), side });
-      edge[side] = Math.max(edge[side], Math.abs(x) + 250);
+      const side = (spine.length === 1 ? turnOf : i % 2 ? 1 : -1) as 1 | -1;
+      const x = side * (spine.length === 1 ? 34 + r() * 16 : 62 + r() * 20);
+      let y = floor - (k ? 122 : 0) - (spine.length > 1 ? i * 34 : 0) - r() * 12;
+      while (clash(boxOf({ x, y, side })) > 0) y -= 6;
+      put(m.handle, { x, y, side });
+      highest = Math.min(highest, y);
     });
-    for (const m of rest) {
-      const parent = q.edges.filter((e) => e.to === m.handle && !e.optional).map((e) => spots.get(e.from)).filter((p) => p !== undefined).at(-1);
-      const pull = parent && Math.abs(parent.x) > 180 ? Math.sign(parent.x) * 320 : 0;
-      const cost = (s: 1 | -1) => edge[s] + load[s] * 90 - s * pull;
-      const side = (cost(1) <= cost(-1) ? 1 : -1) as 1 | -1;
-      const x = side * (Math.max(edge[side], 96) + 34 + r() * 26);
-      spots.set(m.handle, { x, y: y + 20 - r() * 56, side });
-      edge[side] = Math.abs(x) + 250;
-      load[side]++;
+    if (spine.length) turnOf = spine.length === 1 ? -turnOf : r() < 0.5 ? -1 : 1;
+    floor = highest;
+  }
+  for (const m of [...q.members].sort((a, b) => rank.get(a.handle)! - rank.get(b.handle)!)) {
+    if (m.role === "spine") continue;
+    const parent = q.edges.filter((e) => e.to === m.handle && !e.optional).flatMap((e) => spots.get(e.from) ?? []).reduce<P>((a, b) => (b.y <= a.y ? b : a), { x: 0, y: 0 });
+    let best: Spot | null = null;
+    let cost = Infinity;
+    const load = { "-1": taken.filter((b) => b.x1 <= 40).length, "1": taken.filter((b) => b.x0 >= -40).length };
+    for (const side of [1, -1] as const) {
+      for (let dx = 60; dx <= 640; dx += 29) {
+        for (let up = 74; up <= 300; up += 23) {
+          const x = side * dx;
+          const s = { x, y: parent.y - up, side };
+          const c = clash(boxOf(s)) * 4 + Math.abs(x - parent.x) * 1.25 + Math.abs(up - 120) * 1.5 + load[side] * 46 + (s.y < floor - 40 ? 160 : 0);
+          if (c < cost) {
+            cost = c;
+            best = s;
+          }
+        }
+      }
     }
+    put(m.handle, { ...best!, x: best!.x + best!.side * r() * 14, y: best!.y - r() * 10 });
   }
   return q.members.map((m) => spots.get(m.handle)!);
 }
@@ -281,11 +347,11 @@ function unfold(m: MemberIn, inquiry: number, at: P, side: 1 | -1, mode: "wide" 
   const region: Box = { x0: Math.min(at.x + side * 8, at.x + side * foot.w), x1: Math.max(at.x + side * 8, at.x + side * foot.w), y0: at.y - foot.up, y1: at.y + foot.down - 8 };
   const cx = (region.x0 + region.x1) / 2;
 
-  const L = n ? (mode === "tall" ? 0.74 : 1) * (40 + Math.sqrt(n) * 9.5) : 34;
-  const lean = side * (0.86 + (r() - 0.5) * 0.36);
+  const L = n ? (mode === "tall" ? 0.72 : 1) * (52 + Math.sqrt(n) * 14.5) : 40;
+  const lean = side * ((n ? 0.98 : 0.74) + (r() - 0.5) * 0.24);
   const dir = (a: number, l: number): P => ({ x: at.x + Math.sin(a) * l, y: at.y - Math.cos(a) * l });
   // The frond sets off upward with the stem, leans out, and droops a little at the tip.
-  const frond: Cubic = [at, dir(lean * 0.45, L * 0.36), dir(lean * 0.86, L * 0.72), dir(lean * 1.12, L)];
+  const frond: Cubic = [at, dir(lean * 0.3, L * 0.34), dir(lean * 0.78, L * 0.72), dir(lean * 1.14, L)];
   const stem: Cubic = [
     at,
     { x: lerp(at.x, cx, 0.62), y: at.y + foot.down * 0.5 },
@@ -302,25 +368,27 @@ function unfold(m: MemberIn, inquiry: number, at: P, side: 1 | -1, mode: "wide" 
     const y = lerp(region.y1 - h * 0.1, region.y0 + h * 0.1, v);
     const pitch = (h * 0.8) / Math.max(1, rows.length - 1);
     const w = (region.x1 - region.x0) * (0.86 - 0.16 * Math.abs(v - 0.45) * 2);
-    // Each leaf goes as near as it can to the leaves it needs; the others fill the outer places.
+    // Each leaf goes as near as it can to the leaf that carries it; the others fill the outer places.
     const want = row.map((i) => {
-      const ps = m.atoms[i].needs.filter((j) => near[j]).map((j) => near[j].x);
-      return ps.length ? ps.reduce((a, b) => a + b, 0) / ps.length : cx + (chance(m.atoms[i].id)() - 0.5) * w;
+      const j = carrier(m.atoms[i].needs, near);
+      const own = chance(m.atoms[i].id)();
+      return j === undefined ? cx + (own < 0.5 ? -1 : 1) * w * (0.2 + 0.3 * ((own * 2) % 1)) : near[j].x + (own - 0.5) * 12;
     });
     const order = row.map((_, j) => j).sort((a, b) => want[a] - want[b] || a - b);
+    const xs = settle(order.map((j) => want[j]), cx - w / 2, cx + w / 2, Math.min(42, w / row.length));
     order.forEach((j, slot) => {
       const own = chance(m.atoms[row[j]].id + "near");
-      const u = row.length === 1 ? 0.5 + ((k % 2) - 0.5) * 0.3 : slot / (row.length - 1);
-      const shift = ((k % 2) - 0.5) * (row.length > 3 ? 0.07 : 0.2);
-      const x = cx + (clamp(u + shift * (row.length > 1 ? 1 - Math.abs(u - 0.5) : 1), 0, 1) - 0.5) * w;
+      const x = xs[slot];
       near[row[j]] = {
-        x: x + (own() - 0.5) * 5,
-        y: y + (slot % 2 ? 1 : -1) * pitch * 0.13 + (own() - 0.5) * pitch * 0.12,
+        x,
+        y: y + (slot % 2 ? 1 : -1) * pitch * 0.15 + (own() - 0.5) * pitch * 0.12,
         a: clamp((x - cx) / (w / 2), -1, 1) * 0.62 + (own() - 0.5) * 0.5,
         s: clamp(pitch * 0.5, 4.6, 7.2),
       };
     });
   });
+
+  const junctions = branching(stem, near);
 
   // On the frond the leaves keep the order they will have when unfolded, from the foot to the tip.
   const climbing = rows.flat();
@@ -328,13 +396,13 @@ function unfold(m: MemberIn, inquiry: number, at: P, side: 1 | -1, mode: "wide" 
   m.atoms.forEach((a, i) => {
     const own = chance(a.id + "mid");
     const k = place.get(i)!;
-    const t = n === 1 ? 1 : 0.2 + 0.8 * (k / (n - 1));
+    // Leaflets stand in pairs, not quite opposite, and the last one ends the frond.
+    const t = n === 1 || k === n - 1 ? 1 : 0.2 + 0.76 * (((k >> 1) * 2 + (k % 2) * 0.35) / (n - 1));
     const p = onCubic(frond, t);
     const up = fromUp(tangent(frond, t));
     const s = k === n - 1 ? 0 : k % 2 ? 1 : -1;
-    const open = lerp(1.12, 0.34, t ** 1.6);
-    const size = clamp((L / Math.sqrt(n)) * 1.5, 15, 25) * (mode === "tall" ? 0.86 : 1) * Math.sin(Math.PI * lerp(0.24, 0.84, t)) ** 0.8;
-    const y = near[i].y;
+    const open = lerp(1.2, 0.5, t ** 1.8);
+    const size = clamp((L / n) * 7.4, 21, 31) * (mode === "tall" ? 0.8 : 1) * Math.sin(Math.PI * lerp(0.2, 0.88, t)) ** 0.85;
     scene.leaves.push({
       id: a.id,
       kind: a.kind,
@@ -344,8 +412,9 @@ function unfold(m: MemberIn, inquiry: number, at: P, side: 1 | -1, mode: "wide" 
       far: { x: 0, y: 0, a: 0, s: 0 },
       mid: { x: p.x, y: p.y, a: up + s * (open + (own() - 0.5) * 0.16), s: size * (0.9 + own() * 0.2) },
       near: near[i],
-      at: clamp((region.y1 - y) / h - 0.1, 0.06, 0.97),
-      needs: [...a.needs].sort((x, y2) => near[y2].y * -1 + near[x].y || x - y2).map((j) => base + j),
+      at: junctions[i],
+      needs: carriers(a.needs, near).map((j) => base + j),
+      carried: carriedBy(a.needs, near, i),
       delay: t,
       own: own(),
     });
@@ -365,6 +434,58 @@ function unfold(m: MemberIn, inquiry: number, at: P, side: 1 | -1, mode: "wide" 
     outline: blob([region], `${m.handle} region`, { x: cx, y: (region.y0 + region.y1) / 2 }, -3, 0.05),
     leaves: [base, base + n],
   };
+}
+
+/** Where on the stem each side branch starts: lower down the farther out its leaf stands, since branches climb, and not two at one point. */
+function branching(stem: Cubic, near: Pose[]): number[] {
+  const used: number[] = [];
+  const at: number[] = [];
+  const order = near.map((_, i) => i).sort((a, b) => near[b].y - near[a].y || a - b);
+  for (const i of order) {
+    const leaf = near[i];
+    let cost = Infinity;
+    for (let t = 0.2; t <= 0.96; t += 0.012) {
+      const p = onCubic(stem, t);
+      const crowd = used.reduce((n, u) => n + Math.max(0, 1 - Math.abs(u - t) / 0.03), 0);
+      const c = Math.abs(p.y - leaf.y - 5 - 0.5 * Math.abs(p.x - leaf.x)) + (p.y < leaf.y ? 24 : 0) + crowd * 13;
+      if (c < cost) {
+        cost = c;
+        at[i] = t;
+      }
+    }
+    used.push(at[i]);
+  }
+  return at;
+}
+
+/** What a leaf needs, the one that carries it first: the highest, and among those near in height the first read. */
+const carriers = (needs: number[], near: Pose[]) => needs.filter((j) => near[j]).sort((a, b) => near[a].y - near[b].y || a - b);
+const carrier = (needs: number[], near: Pose[]): number | undefined => carriers(needs, near)[0];
+
+/** A leaf grows from what it needs when that is within reach below it, and from the stem when it is not. */
+function carriedBy(needs: number[], near: Pose[], i: number): boolean {
+  const j = carrier(needs, near);
+  if (j === undefined) return false;
+  const up = near[j].y - near[i].y;
+  const across = Math.abs(near[j].x - near[i].x);
+  return up > 0 && up < 52 && across < 24 + up * 0.9;
+}
+
+/** Moves sorted places apart until each has room, changing each as little as a few passes allow. */
+function settle(want: number[], lo: number, hi: number, gap: number): number[] {
+  const x = want.map((v) => clamp(v, lo, hi));
+  for (let pass = 0; pass < 60; pass++) {
+    for (let i = 1; i < x.length; i++) {
+      const short = gap - (x[i] - x[i - 1]);
+      if (short > 0) {
+        x[i] += short / 2;
+        x[i - 1] -= short / 2;
+      }
+    }
+    for (let i = 0; i < x.length; i++) x[i] = clamp(x[i], lo + i * 0.01, hi - (x.length - 1 - i) * 0.01);
+  }
+  // Whatever the walls still squeeze is spread evenly.
+  return x.some((v, i) => i > 0 && v - x[i - 1] < gap * 0.8) ? x.map((_, i) => lerp(lo, hi, x.length === 1 ? 0.5 : i / (x.length - 1))) : x;
 }
 
 /**
@@ -418,10 +539,20 @@ function blob(boxes: Box[], name: string, c: P, margin: number, rough: number): 
 function canopyOf(q: InquiryIn, devs: number[], scene: Scene, mode: "wide" | "tall"): Canopy {
   const boxes = devs.map((i) => scene.devs[i].region);
   const mean = { x: (Math.min(...boxes.map((b) => b.x0)) + Math.max(...boxes.map((b) => b.x1))) / 2, y: (Math.min(...boxes.map((b) => b.y0)) + Math.max(...boxes.map((b) => b.y1))) / 2 };
-  const outline = blob(boxes, q.name, mean, mode === "tall" ? 26 : 44, 0.032);
+  const outline = blob(boxes, q.name, mean, mode === "tall" ? 26 : 44, 0.05);
   const xs = outline.map((p) => p.x);
   const ys = outline.map((p) => p.y);
-  return { name: q.name, title: q.title, question: q.question, centre: mean, box: { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }, outline, devs };
+  let area = 0;
+  const c = { x: 0, y: 0 };
+  outline.forEach((p, i) => {
+    const o = outline[(i + 1) % outline.length];
+    const cross = p.x * o.y - o.x * p.y;
+    area += cross;
+    c.x += (p.x + o.x) * cross;
+    c.y += (p.y + o.y) * cross;
+  });
+  const centre = { x: c.x / (3 * area), y: c.y / (3 * area) };
+  return { name: q.name, title: q.title, question: q.question, centre, box: { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }, outline, devs };
 }
 
 /** Foliage: as many places as leaves, spread through the canopy, thicker at the edge, clear in the middle. */
@@ -430,14 +561,18 @@ function scatter(q: InquiryIn, c: Canopy, scene: Scene) {
   const leaves = c.devs.flatMap((d) => Array.from({ length: scene.devs[d].leaves[1] - scene.devs[d].leaves[0] }, (_, i) => scene.devs[d].leaves[0] + i));
   const N = c.outline.length;
   const places: P[] = [];
-  const inner = scene.tall ? 0.5 : 0.56;
+  // The clearing holds the title and the question.
+  const clear = scene.tall ? { x: 270, y: 260 } : { x: 420, y: 178 };
   for (let i = 0; i < leaves.length; i++) {
     let best: P | null = null;
     let score = -1;
-    for (let k = 0; k < 14; k++) {
+    let tried = 0;
+    for (let k = 0; k < 41; k++) {
       const o = c.outline[Math.floor(r() * N)];
-      const t = lerp(inner, 1.02, r() ** 0.62);
+      const t = lerp(0.2, 1.02, r() ** 0.55);
       const p = { x: lerp(c.centre.x, o.x, t), y: lerp(c.centre.y, o.y, t) };
+      const middle = Math.hypot((p.x - c.centre.x) / clear.x, (p.y - 12 - c.centre.y) / clear.y);
+      if ((middle < 1 && k < 40) || (++tried > 9 && best)) continue;
       let d = Infinity;
       for (const e of places) d = Math.min(d, (e.x - p.x) ** 2 + (e.y - p.y) ** 2);
       const s = d * (0.35 + t * t);
@@ -472,7 +607,7 @@ function scatter(q: InquiryIn, c: Canopy, scene: Scene) {
       free.delete(pick);
       const p = places[pick];
       const out = Math.atan2(p.x - c.centre.x, -(p.y - c.centre.y));
-      leaf.far = { ...p, a: out * 0.72 + (r() - 0.5) * 1.3, s: (scene.tall ? 62 : 58) * (0.72 + r() * 0.62) };
+      leaf.far = { ...p, a: out * 0.72 + (r() - 0.5) * 1.3, s: (scene.tall ? 62 : 58) * (0.6 + r() ** 1.5 * 0.95) };
     }
   }
 }

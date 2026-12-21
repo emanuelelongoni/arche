@@ -82,7 +82,10 @@ export function md(source: string, options: RenderOptions = {}): string {
     .replace(/<table>/g, '<div class="md-body__table-wrap"><table>')
     .replace(/<\/table>/g, "</table></div>")
     .replace(/<ul>(?=\s*<li>(?:<p>)?<span class="pl">)/g, '<ul class="items">');
-  return html.replace(/<p>\s*@@M(\d+)@@\s*<\/p>|@@M(\d+)@@/g, (_, a?: string, b?: string) => math[Number(a ?? b)]);
+  return html.replace(/<p>\s*@@M(\d+)@@\s*<\/p>|@@M(\d+)@@([,.;:?!)]*)/g, (_, a?: string, b?: string, stop?: string) =>
+    // A comma after a formula must not begin the next line.
+    stop ? `<span class="nb">${math[Number(b)]}${stop}</span>` : math[Number(a ?? b)],
+  );
 }
 
 export const atomBody = (body: string, options?: RenderOptions) => md(shape(body), options);
@@ -92,6 +95,31 @@ export const inline = (s: string, options?: RenderOptions) => md(s, options).rep
 
 /** A title without links, for places that are links already. */
 export const titleHtml = (id: string) => inline(atomTitle(id)).replace(/<\/?a\b[^>]*>/g, "");
+
+/**
+ * A name for a list or a leaf. An atom with no heading of its own is named by its first words, since
+ * its id says nothing to a reader.
+ */
+export const labelHtml = (id: string) => inline(label(id)).replace(/<\/?a\b[^>]*>/g, "");
+
+function label(id: string): string {
+  const a = loadAtom(id);
+  if (isUntitled(id)) return firstWords(id);
+  const t = atomTitle(id);
+  if (a?.title) return t;
+  // Headings of older atoms carry their kind: "Lemma (…)", "False: "…"". The leaf or the tag beside it says that already.
+  if (a?.kind === "witness") return "Witness";
+  const inner = /^(?:Definition|Theorem|Lemma|Proposition|Corollary|Example|Remark)\s*\(([\s\S]+)\)$/.exec(t)?.[1] ?? t.replace(/^(?:False|Refuted)(?: claim)?:\s*/i, "").replace(/^["“]([\s\S]*?)["”]$/, "$1");
+  return /^[a-z]/.test(inner) ? inner[0].toUpperCase() + inner.slice(1) : inner;
+}
+
+function firstWords(id: string, n = 9): string {
+  const body = (loadAtom(id)?.body ?? "").replace(/^\*[^*\n]+\*\s*$/gm, "").replace(REF, (_, r: string) => atomTitle(r));
+  const para = body.split(/\n{2,}/).map((p) => p.trim()).find((p) => p && !p.startsWith("$$") && !p.startsWith("|"));
+  if (!para) return id;
+  const words = para.replace(/\*+/g, "").match(/\$[^$]+\$\S*|\S+/g) ?? [id];
+  return words.length > n ? words.slice(0, n).join(" ").replace(/[,.;:]$/, "") + " …" : words.join(" ");
+}
 
 const SYMBOL: Record<string, string> = {
   cap: "∩", cup: "∪", cdot: "·", times: "×", rtimes: "⋊", ltimes: "⋉", to: "→", mapsto: "↦", le: "≤", leq: "≤", ge: "≥", ne: "≠", neq: "≠",
@@ -123,4 +151,4 @@ export function texText(s: string): string {
     .replace(/\\/g, "");
 }
 
-export const plainTitle = (id: string) => texText(atomTitle(id).replace(/\*+/g, ""));
+export const plainTitle = (id: string) => texText(label(id).replace(/\*+/g, ""));

@@ -110,8 +110,7 @@ export class PlantEngine {
     this.canvas.height = Math.round(this.H * this.dpr);
     const s = this.scene;
     this.kFar = this.fit(s.box, s.tall ? 8 : 24).k;
-    const mids = s.canopies.map((c) => this.fit(c.box, s.tall ? 2 : 20).k).sort((a, b) => a - b);
-    this.kMid = mids[mids.length >> 1];
+    this.kMid = Math.min(...s.canopies.map((c) => this.fit(c.box, s.tall ? 2 : 20).k));
     const near = s.devs.filter((d) => d.dev).map((d) => this.fit(d.region, 30).k).sort((a, b) => a - b);
     this.kNear = Math.max(near[near.length >> 1] ?? 5, this.kMid * 2.6, 4.2);
     this.measure();
@@ -128,7 +127,9 @@ export class PlantEngine {
       const d = devs[s.index];
       if (!d.dev) return { x: d.at.x, y: d.at.y, k: Math.max(this.view.k, this.kMid * 1.2) };
       const v = this.fit({ ...d.region, y1: d.region.y1 + 14 }, tall ? 6 : 26);
-      return { ...v, k: Math.max(v.k, this.kNear * 0.94) };
+      const k = Math.max(v.k, this.kNear * 0.94);
+      // A little high, to leave room below for the title and the key.
+      return { ...v, k, y: v.y + 20 / k };
     }
     const l = leaves[s.index];
     return { x: l.near.x, y: l.near.y, k: this.kNear * 1.25 };
@@ -337,7 +338,7 @@ export class PlantEngine {
     }
     if (t1 > 0.45) {
       for (let i = 0; i < this.scene.devs.length; i++) {
-        if (inLabel(`dev${i}`)) return { type: "dev", index: i };
+        if (inLabel(`dev${i}`) || inLabel(`open${i}`)) return { type: "dev", index: i };
       }
       if (t0 < 0.6) {
         const w = this.world(p.x, p.y);
@@ -576,7 +577,7 @@ export class PlantEngine {
     const breadth = Math.sqrt(k);
     for (const t of scene.trunks) {
       const lit = this.hover?.type === "canopy" && (t.from === this.hover.index || t.to === this.hover.index);
-      ctx.fillStyle = css(mix(pal.moss, pal.mossSoft, lit ? 0 : 0.42), lerp(0.5, 0.16, s1) * (1 - 0.6 * s0));
+      ctx.fillStyle = css(mix(pal.moss, pal.mossSoft, lit ? 0 : 0.3), lerp(t.slight ? 0.4 : 0.6, 0.15, s1) * (1 - 0.8 * s0));
       taper(ctx, this.curve(t.path), t.w0 * breadth, t.w1 * breadth);
     }
 
@@ -643,7 +644,7 @@ export class PlantEngine {
         if (s0 > 0.02) {
           const grow = lerp(0.35, 1, s0);
           inWorld(grow, d.at);
-          ctx.fillStyle = css(pal.white, 0.55 * s0);
+          ctx.fillStyle = css(mix(pal.white, pal.air, 0.4), 0.8 * s0);
           ctx.fill(this.devPaths[i]);
           ctx.lineWidth = 0.8 / (k * grow);
           ctx.strokeStyle = css(pal.moss, 0.42 * s0);
@@ -718,7 +719,7 @@ export class PlantEngine {
     taper(ctx, stalk, 2.2 * w, 1 * w);
     const tip = stalk[3];
     const a = Math.atan2(stalk[3].x - stalk[2].x, stalk[2].y - stalk[3].y) + sway;
-    const L = 19 * (k < 1 ? k : k ** 0.4);
+    const L = 23 * (k < 1 ? k : k ** 0.4);
     const cos = Math.cos(a) * dpr;
     const sin = Math.sin(a) * dpr;
     ctx.setTransform(cos * L, sin * L, -sin * L, cos * L, tip.x * dpr, tip.y * dpr);
@@ -771,26 +772,34 @@ export class PlantEngine {
           const bx = this.sx(q.x);
           const by = this.sy(q.y);
           const chosen = this.lit.has(i);
-          const twig = (ax: number, ay: number, width: number, colour: Rgb, alpha: number) => {
+          const way = (ax: number, ay: number): Cubic => {
             const h = ay - by;
-            ctx.strokeStyle = css(colour, alpha * q.open);
-            ctx.lineWidth = width;
-            ctx.beginPath();
-            ctx.moveTo(ax, ay);
-            ctx.bezierCurveTo(ax + (bx - ax) * 0.08, ay - h * 0.55, bx - Math.sin(q.a) * h * 0.3 - (bx - ax) * 0.1, by + h * 0.42, bx, by);
-            ctx.stroke();
+            return [{ x: ax, y: ay }, { x: ax + (bx - ax) * 0.42, y: ay - h * 0.36 }, { x: bx - Math.sin(q.a) * Math.abs(h) * 0.34 - (bx - ax) * 0.06, y: by + Math.abs(h) * 0.46 }, { x: bx, y: by }];
           };
-          if (!l.needs.length) {
-            const a = onCubic(rib, lerp(0.2 + 0.8 * l.delay, l.at, q.open));
-            twig(this.sx(a.x), this.sy(a.y), 1.5, pal.sage, 0.62 * (this.lit.size && !chosen ? 1 - 0.6 * this.dim : 1));
-          }
-          l.needs.forEach((j, n) => {
+          const quiet = this.lit.size ? 1 - (chosen ? 0.2 : 0.65) * this.dim : 1;
+          const tip = (j: number): [number, number] => {
             this.pose(scene.leaves[j], t1, t0, p);
-            const on = this.lit.size > 0 && chosen && this.lit.has(j) && (this.isPointed(i) || this.isPointed(j));
-            const base = n === 0 ? 0.6 : 0.2;
-            // From the tip of the leaf needed, so that growth passes through it.
             const L = p.s * k * 0.55;
-            twig(this.sx(p.x) + Math.sin(p.a) * L, this.sy(p.y) - Math.cos(p.a) * L, on ? 1.9 : n === 0 ? 1.4 : 0.9, on ? pal.canopy : pal.sage, on ? 0.95 : base * (this.lit.size ? 1 - 0.65 * this.dim : 1));
+            return [this.sx(p.x) + Math.sin(p.a) * L, this.sy(p.y) - Math.cos(p.a) * L];
+          };
+          // The twig it grows on: from the leaf that carries it, or from the stem.
+          ctx.fillStyle = css(mix(pal.sage, pal.moss, 0.35), 0.72 * q.open * quiet);
+          if (l.carried) taper(ctx, way(...tip(l.needs[0])), 1.9, 1);
+          else {
+            const a = onCubic(rib, lerp(0.2 + 0.8 * l.delay, l.at, q.open));
+            taper(ctx, way(this.sx(a.x), this.sy(a.y)), 2.9, 1);
+          }
+          // Everything it needs, as threads; drawn out for the leaf pointed at.
+          l.needs.forEach((j, n) => {
+            const on = this.lit.size > 0 && this.lit.has(j) && chosen && (this.isPointed(i) || this.isPointed(j));
+            if (!on && n === 0 && l.carried) return;
+            const c = way(...tip(j));
+            ctx.strokeStyle = css(on ? pal.canopy : pal.sage, (on ? lerp(0.1, 0.9, this.dim) : 0.1) * q.open);
+            ctx.lineWidth = on ? 1.7 : 0.8;
+            ctx.beginPath();
+            ctx.moveTo(c[0].x, c[0].y);
+            ctx.bezierCurveTo(c[1].x, c[1].y, c[2].x, c[2].y, c[3].x, c[3].y);
+            ctx.stroke();
           });
         }
       }
@@ -806,7 +815,7 @@ export class PlantEngine {
         const kind = smooth((q.open - 0.25) / 0.55);
         const chosen = this.lit.has(i);
         const quiet = devQuiet * (this.lit.size && !chosen ? 1 - 0.55 * this.dim : 1);
-        const breadth = lerp(lerp(0.56, 0.4, s1), look.wide, kind);
+        const breadth = lerp(lerp(0.56, 0.33, s1), look.wide, kind);
         const L = L0 * lerp(1, look.long, kind) * (this.isPointed(i) ? 1.12 : 1);
         const a = q.a + sway(q.x, l.own);
         const cos = Math.cos(a) * dpr * L;
@@ -966,13 +975,21 @@ export class PlantEngine {
         let x: number;
         let y: number;
         if (bud) {
-          x = this.sx(tip.x) + (d.side > 0 ? 12 : -12 - l.w);
-          y = this.sy(tip.y) - l.h * 0.7;
+          const reach = 27 * Math.max(1, this.view.k ** 0.4);
+          x = this.sx(tip.x) + (d.side > 0 ? reach : -reach - l.w);
+          y = this.sy(tip.y) - l.h * 0.62;
         } else {
-          x = this.sx(d.at.x) + (d.side > 0 ? 13 : -13 - l.w);
-          y = this.sy(d.at.y) + 5 + 10 * smooth(t0);
+          x = this.sx(d.at.x) + (d.side > 0 ? 16 : -16 - l.w);
+          y = this.sy(d.at.y) + 7;
         }
-        put(`dev${i}`, l, x, y, a1 * quiet * (bud ? 1 - 0.4 * t0 : 1));
+        // When its plant opens, the title goes from the frond to the foot of the plant.
+        const leave = smooth((t0 - 0.2) / 0.3);
+        put(`dev${i}`, l, x, y, a1 * quiet * (bud ? 1 - 0.4 * t0 : 1 - leave));
+        const arrive = smooth((t0 - 0.5) / 0.3);
+        if (!bud && arrive > 0) {
+          const f = this.label(`open${i}`, "word--dev word--open", () => d.question);
+          put(`open${i}`, f, this.sx((d.region.x0 + d.region.x1) / 2) - f.w / 2, this.sy(d.region.y1) - 8, arrive * quiet);
+        }
       }
     }
 

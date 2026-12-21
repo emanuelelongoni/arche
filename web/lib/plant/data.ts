@@ -2,7 +2,7 @@
 import { loadAtom } from "../repo";
 import { between, inquiries } from "../inquiries";
 import { developments } from "../developments";
-import { inline, plainTitle, titleHtml } from "../render";
+import { inline, labelHtml, plainTitle } from "../render";
 import type { AtomIn, PlantIn } from "./layout";
 
 const NEEDS = ["proves", "refutes", "solves"] as const;
@@ -21,7 +21,7 @@ function atomsOf(dev: string): AtomIn[] {
     for (const r of a?.relations ?? []) if (r?.relation === "uses") add(r.target);
     // A proof stands on its statement and a witness on the claim it refutes.
     for (const k of NEEDS) add(a?.[k]);
-    return { id, kind: a?.kind ?? "atom", title: titleHtml(id).replace(/<span class="katex-mathml">.*?<\/math><\/span>/g, ""), name: plainTitle(id), needs: [...needs] };
+    return { id, kind: a?.kind ?? "atom", title: labelHtml(id).replace(/<span class="katex-mathml">.*?<\/math><\/span>/g, ""), name: plainTitle(id), needs: [...needs] };
   });
 }
 
@@ -40,6 +40,6 @@ export function plantData(): PlantIn {
         atoms: m.dev ? atomsOf(m.dev) : [],
       })),
     })),
-    between: between.map(({ from, to }) => ({ from, to })),
+    between,
   };
 }

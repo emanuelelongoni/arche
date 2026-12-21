@@ -40,7 +40,7 @@ function section(text: string, from: RegExp): string {
 
 /** Paragraphs from the one that opens with a bold phrase to the next one that does. */
 function afterBold(text: string, phrase: RegExp): string {
-  const paras = text.split(/\n{2,}/);
+  const paras = text.trim().split(/\n{2,}/);
   const i = paras.findIndex((p) => phrase.test(p));
   if (i < 0) return "";
   const j = paras.findIndex((p, k) => k > i && /^\*\*/.test(p));

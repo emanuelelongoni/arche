@@ -1,5 +1,5 @@
 // Marks: how a leaf, a stem and a bud are drawn. Unit leaves stand on (0, 0) and point to (0, -1).
-import { lerp, onCubic, tangent, type Cubic } from "./geometry";
+import { clamp, lerp, onCubic, tangent, type Cubic } from "./geometry";
 
 export type Rgb = [number, number, number];
 
@@ -82,7 +82,7 @@ export const KEY: { kind: string; name: string }[] = [
 
 /** A curve with a breadth that tapers from w0 to w1, in screen pixels. */
 export function taper(ctx: CanvasRenderingContext2D, c: Cubic, w0: number, w1: number, from = 0, to = 1) {
-  const n = 14;
+  const n = clamp(Math.ceil((Math.abs(c[3].x - c[0].x) + Math.abs(c[3].y - c[0].y)) / 14), 10, 90);
   const right: number[] = [];
   ctx.beginPath();
   for (let i = 0; i <= n; i++) {

@@ -160,6 +160,17 @@ export function Plant({ data, children }: { data: PlantIn; children: ReactNode }
           )}
         </nav>
         <div className="top__side">
+          <div className="go" hidden={place.level === 2 || listed}>
+            {place.level === 0 && dev?.dev ? (
+              <button type="button" className="btn btn--primary" onClick={(ev) => engine.current?.open(`/read/${dev.dev}`, ev.metaKey)}>
+                Read this development
+              </button>
+            ) : inquiry ? (
+              <button type="button" className="btn" onClick={(ev) => engine.current?.open(`/inquiry/${inquiry.name}`, ev.metaKey)}>
+                About this inquiry
+              </button>
+            ) : null}
+          </div>
           <button type="button" className="btn btn--quiet" aria-expanded={listed} onClick={() => setListed(!listed)}>
             {listed ? "As a plant" : "As a list"}
           </button>
@@ -171,18 +182,6 @@ export function Plant({ data, children }: { data: PlantIn; children: ReactNode }
         <div ref={words} className="plant__words" aria-hidden="true" />
       </div>
       <p className="sr" aria-live="polite">{spoken}</p>
-
-      <div className="go" data-on={place.level < 2 && !listed}>
-        {place.level === 0 && dev?.dev ? (
-          <button type="button" className="btn btn--primary" onClick={(ev) => engine.current?.open(`/read/${dev.dev}`, ev.metaKey)}>
-            Read this development
-          </button>
-        ) : inquiry ? (
-          <button type="button" className="btn" onClick={(ev) => engine.current?.open(`/inquiry/${inquiry.name}`, ev.metaKey)}>
-            About this inquiry
-          </button>
-        ) : null}
-      </div>
 
       <ul className="key" data-on={place.level === 0 && !listed} aria-label="Kinds of leaf">
         {KEY.map(({ kind, name }) => {

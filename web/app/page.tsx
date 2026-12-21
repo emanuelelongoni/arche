@@ -3,7 +3,7 @@ import { Plant } from "../components/Plant";
 import { inOrder, inquiries } from "../lib/inquiries";
 import { developments } from "../lib/developments";
 import { plantData } from "../lib/plant/data";
-import { inline, titleHtml } from "../lib/render";
+import { inline, labelHtml } from "../lib/render";
 import { kindName, loadAtom } from "../lib/repo";
 
 export default function Home() {
@@ -33,7 +33,7 @@ export default function Home() {
                           <ul>
                             {d.shows.map((a) => (
                               <li key={a}>
-                                <Link href={`/atom/${a}`} prefetch={false} dangerouslySetInnerHTML={{ __html: titleHtml(a) }} />
+                                <Link href={`/atom/${a}`} prefetch={false} dangerouslySetInnerHTML={{ __html: labelHtml(a) }} />
                                 <span className="tag">{kindName(loadAtom(a)?.kind ?? "")}</span>
                               </li>
                             ))}

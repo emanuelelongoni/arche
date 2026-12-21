@@ -3,17 +3,37 @@ kind: statement
 cluster: linear
 status: draft
 body: |-
-  **Theorem ($GL_n$ acts simply transitively on ordered bases).** Let $F$ be any field and $n \ge 1$. An *ordered basis* of $F^n$ is a list $(v_1, \dots, v_n)$ of vectors forming a basis. The rule
+  *1. Ordered bases*
 
-  $$g \cdot (v_1, \dots, v_n) = (g v_1, \dots, g v_n)$$
+  Let $F$ be a field and $n\ge1$. By [[grp.linear.ordered-bases-are-a-torsor]], $GL_n(F)$ acts regularly on the ordered bases of $F^n$ by applying a matrix to each entry. The orbit map at the standard basis sends a matrix to its columns bijectively.
 
-  is an action of $GL_n(F)$ on the set of ordered bases, and:
+  *2. Independent tuples*
 
-  1. For any two ordered bases there is exactly one $g \in GL_n(F)$ carrying the first to the second. (An action with this property is called *simply transitive*, or *regular*.) In particular, sending $g$ to its list of columns $(g e_1, \dots, g e_n)$ is a bijection from $GL_n(F)$ to the set of ordered bases of $F^n$.
-  2. For $1 \le k \le n$, $GL_n(F)$ acts transitively on the set of linearly independent $k$-tuples of vectors of $F^n$, by the same rule.
-  3. For $0 \le k \le n$, $GL_n(F)$ acts transitively on the set of $k$-dimensional subspaces of $F^n$, by $g \cdot W = gW = \lbrace gw : w \in W \rbrace$.
+  For $1\le k\le n$, $GL_n(F)$ acts transitively on the ordered linearly independent $k$-tuples in $F^n$ by applying a matrix to each entry.
+
+  *3. Subspaces*
+
+  For $0\le k\le n$, $GL_n(F)$ acts transitively on the $k$-dimensional subspaces of $F^n$ by $g\cdot W=\{gw:w\in W\}$.
 source:
   path: lessons/groups/linear/02-order-of-gl.md
   first: 125
   last: 135
-references: []
+references:
+- grp.linear.ordered-bases-are-a-torsor
+title: Bases, independent tuples and subspaces
+gist: The general linear group is transitive on each of these sets of fixed dimension and acts regularly on
+  ordered bases.
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Each conclusion concerns a single orbit.
+parts:
+- id: bases
+  title: 1. Ordered bases
+  reason: The action on complete bases supplies the changes of coordinates.
+- id: tuples
+  title: 2. Independent tuples
+  reason: Forgetting the last basis vectors gives a shorter list.
+- id: spaces
+  title: 3. Subspaces
+  reason: Passing to spans forgets the particular list of generators.

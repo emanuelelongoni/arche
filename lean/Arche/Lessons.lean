@@ -213,6 +213,7 @@ import Arche.Lessons.Linear.LDU
 import Arche.Lessons.Linear.NextDirection
 import Arche.Lessons.Linear.NormalEigenvectors
 import Arche.Lessons.Linear.QuarterTurn
+import Arche.Lessons.Linear.OrderedBases
 import Arche.Lessons.Linear.PivotPositions
 import Arche.Lessons.Linear.Pivots
 import Arche.Lessons.Linear.Rail

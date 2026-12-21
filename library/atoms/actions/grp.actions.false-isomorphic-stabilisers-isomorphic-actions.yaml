@@ -3,11 +3,37 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "if $H$ and $K$ are isomorphic subgroups of $G$, then $G/H$ and $G/K$ are isomorphic actions."**
+  *The false claim*
 
-  *Why it is tempting.* $G/H$ and $G/K$ have the same number of points, and their point stabilisers are isomorphic groups.
+  If $H$ and $K$ are isomorphic subgroups of $G$, then $G/H$ and $G/K$ are isomorphic actions.
+
+  *Why it is tempting*
+
+  $G/H$ and $G/K$ have the same number of points, and their point stabilisers are isomorphic groups.
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 529
   last: 537
 references: []
+title: Isomorphic subgroups need not give isomorphic coset actions
+gist: Whether two coset spaces are the same action is decided by how the two subgroups lie in the group,
+  and their being isomorphic as groups does not settle it.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: Number of points and isomorphism type of a stabiliser are the two things one can see without
+    looking at the ambient group.
+requires:
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The claim compares two coset spaces, each with the group acting by left multiplication.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: The conclusion claimed is an isomorphism of actions, a bijection that respects the two actions.
+relations:
+- relation: contrasts-with
+  target: grp.actions.coset-actions-isomorphic-iff-conjugate
+  reason: The theorem gives the true criterion, conjugacy of the two subgroups, which implies that they
+    are isomorphic and is not implied by it.

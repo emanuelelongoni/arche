@@ -51,9 +51,11 @@ requires:
   capability: read
   reason: Read kernel membership as mapping to the identity and image membership as having a preimage
     in the specified subgroup.
-- atom: grp.homs.preimage-of-subgroup
-  capability: read
-  reason: The remarks name it as the statement of which the kernel is the case of the trivial subgroup.
+relations:
+- relation: illuminates
+  target: grp.homs.preimage-of-subgroup
+  reason: The part about the kernel is the case of the trivial subgroup of H in part 1 of that statement,
+    and the same subgroup test proves both.
 title: The subgroup test for the kernel and for an image
 gist: Identity, products and inverses are checked for the kernel and for the image of a subgroup, each
   from the product rule or from the preservation of identity and inverses.

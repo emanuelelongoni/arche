@@ -25,7 +25,7 @@ A map out of a group sorts the elements of the group by their value: two element
 
 You are assumed to be able to say what a normal subgroup is and what the quotient group $G/N$ of a group by a normal subgroup is; to use the criterion for two cosets to be equal; and to know the theorem on the partitions of a group that are compatible with multiplication well enough to rebuild its proof. The sign of a permutation appears in the examples.
 
-We begin with two maps, and a question to answer before reading on.
+We begin with two maps, and questions to answer before reading on. They stand under *Prompt*, and the part after them gives the answers.
 
 ::atom grp.homs.pair-reduction-and-determinant
 
@@ -69,7 +69,7 @@ The sentence there about the two fibres of the sign looks ahead to the next sect
 
 ## 3. All the fibres at once
 
-The third claim of the opening was that each set of elements with a common value is a coset of the kernel. A set of elements with a common value is a fibre, so the claim describes every non-empty fibre in terms of one of them.
+The third claim of the opening was that, for each value the map takes, the set of all elements sent to it is a coset of the kernel. The set of all elements sent to a given value is a fibre, so the claim describes every non-empty fibre in terms of one of them.
 
 ::atom grp.homs.fibres-of-homomorphism
 
@@ -137,7 +137,7 @@ Part 1 is also a way of proving that a subgroup is normal.
 
 ::atom tech.show-normal-as-a-kernel
 
-Its third caution deserves a second reading: part 2 cannot supply the homomorphism, because the projection exists only once the subgroup is known to be normal. Its last application speaks of a group permuting cosets, which belongs to the study of group actions and is not assumed here.
+Its third caution deserves a second reading: part 2 cannot supply the homomorphism, because its target $G/N$ is a group, and the projection a homomorphism, only once the subgroup is known to be normal. Its last application speaks of a group permuting cosets, which belongs to the study of group actions and is not assumed here.
 
 The question in the title is answered. The kernels of the homomorphisms defined on $G$ are exactly the normal subgroups of $G$. In particular a subgroup that is not normal is not a kernel.
 

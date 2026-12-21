@@ -1,0 +1,24 @@
+id: dev.grp.pgroups.centre.fixed-by-conjugation.check-05
+development: dev.grp.pgroups.centre.fixed-by-conjugation
+about:
+  atom: grp.pgroups.centre-nontrivial.proof-class-equation
+capability: reconstruct
+form: order
+question: |-
+  Let $G$ be a group of order $p^n$ with $n \ge 1$. The five sentences below, in the right order, prove that $Z(G)$ has at least $p$ elements. Give each its position.
+order:
+  items:
+  - "The prime $p$ divides $p^n$, because $n \\ge 1$, and it divides each of those powers $p^{k_i}$. So it divides $|Z(G)|$."
+  - "The conjugacy class of an element $x$ has $[G : C_G(x)]$ elements. This number divides $p^n$ by Lagrange's theorem, so every class has size $p^k$ for some $k \\ge 0$."
+  - "Since $e$ is central, $|Z(G)|$ is positive, and a positive multiple of $p$ is at least $p$."
+  - "The classes partition $G$. Adding their sizes, with the one-element classes counted together, gives $p^n = |Z(G)| + \\sum_i p^{k_i}$ with every $k_i \\ge 1$."
+  - "A class has one element exactly when that element is central. So a class with more than one element has size $p^k$ with $k \\ge 1$."
+  answer: [3, 0, 4, 2, 1]
+explanation: |-
+  The order is: the sizes of the classes; the classes of one element; the class equation; divisibility; at least $p$.
+
+  The sentence on one-element classes says "so a class with more than one element has size $p^k$ with $k \ge 1$", which needs every class size to be a power of $p$ already. The class equation is written with $|Z(G)|$ in place of the one-element classes and with every exponent at least $1$, so it comes after that sentence. The sentence on divisibility refers to "those powers", the terms of the equation. The last sentence needs $|Z(G)|$ to be a multiple of $p$.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified, for any prime p and any finite group G of order p^n with n ≥ 1: the five sentences in the stated order form a valid chain. (1) Each conjugacy class has cardinality [G : C_G(x)], which divides p^n and so is a power of p. (2) A class has one element if and only if its element is central, so a class of more than one element has cardinality p^k with k ≥ 1. (3) |G| equals |Z(G)| plus the sum of the cardinalities of the classes of more than one element. (4) From (2), (3) and n ≥ 1, p divides |Z(G)|. (5) From (4) and e ∈ Z(G), |Z(G)| ≥ p. Not certified, and not a formal statement: that no other order of the sentences is a proof. That rests on the wording, as the explanation says."

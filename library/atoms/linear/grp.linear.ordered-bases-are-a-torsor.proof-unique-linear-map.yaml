@@ -14,6 +14,12 @@ requires:
 - atom: grp.actions.torsor
   capability: read
   reason: The set of bases carries the action without a chosen origin.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Invertible matrices act by invertible linear maps.
+- atom: grp.linear.vector-space-basis
+  capability: apply
+  reason: A basis gives unique coordinates for every vector.
 source:
   path: docs/commissions/uniform-fibres-atoms-round-2.md
   original: true
@@ -58,17 +64,17 @@ parts:
 body: |-
   *The idea*
 
-  The coefficients of a vector in a basis are unique. To carry one basis to another, keep the coefficients and change the vectors they multiply.
+  Let $F$ be a field and $n\ge1$. Consider the action of $GL_n(F)$ on ordered bases of $F^n$ by $g\cdot(v_1,\ldots,v_n)=(gv_1,\ldots,gv_n)$. Write $v$ and $w$ for two such bases. The coefficients of a vector in a basis are unique. To carry one basis to another, keep the coefficients and change the vectors they multiply.
 
   *The argument*
 
   *Step 1.* Applying a matrix to each basis vector defines a left action. An invertible linear map takes a basis to a basis. Identity and composition act on each entry as required.
 
-  *Step 2.* For ordered bases $v$ and $w$ there is an invertible linear map taking $v_i$ to $w_i$ for each $i$. Send $\sum_i a_i v_i$ to $\sum_i a_i w_i$. Unique coordinates make this well defined, and addition and scalar multiplication act on the coefficients. Interchanging the bases gives an inverse. Its forward matrix in standard coordinates belongs to $GL_n(F)$.
+  *Step 2.* For ordered bases $v$ and $w$ there is an invertible linear map taking $v_i$ to $w_i$ for each $i$. Send $\sum_i a_i v_i$ to $\sum_i a_i w_i$. Unique coordinates make this well defined, and addition and scalar multiplication act on the coefficients. Interchanging the bases gives an inverse. The map from $v$ to $w$ is therefore invertible, so its matrix in standard coordinates belongs to $GL_n(F)$.
 
-  *Step 3.* The action is regular. Every linear map sending each $v_i$ to $w_i$ must obey that same formula on every vector. Thus exactly one group element carries $v$ to $w$, and a standard basis exists.
+  *Step 3.* The action is regular. Every linear map sending each $v_i$ to $w_i$ must obey that same formula on every vector. Existence gives transitivity. For $w=v$ uniqueness leaves only the identity fixing $v$, which gives freeness. The standard basis shows that the set of bases is nonempty, so it is a left torsor.
 
-  *Step 4.* The columns map is a bijection. Take $v_i=e_i$. Each $ge_i$ is column $i$ of $g$, and each ordered basis occurs for exactly one $g$. $\blacksquare$
+  *Step 4.* The columns map is a bijection. Take $v_i=e_i$. Each $ge_i$ is column $i$ of $g$, and each ordered basis occurs for exactly one $g$. Associativity gives $(gm)e_i=g(me_i)$, so the bijection respects the actions. $\blacksquare$
 lean:
   path: lean/Arche/Lessons/Linear/OrderedBases.lean
   declaration: Arche.Lessons.Linear.OrderedBases.regularAndColumns

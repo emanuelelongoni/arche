@@ -37,7 +37,7 @@ $$(aH)(bH) = abH .$$
 
 Read it as an instruction. To multiply two cosets, pick an element of each, multiply the two elements, and take the coset that contains the product. The instruction refers to the elements $a$ and $b$, but what it is given is two cosets. A coset is a set, and when $H$ has more than one element so has each of its cosets. Every element of a coset is a representative of it, a name for it. So the rule defines something only if every choice of names leads to the same coset.
 
-Let us try it in the smallest group that is not abelian. Take $G = S_3$ and $H = \lbrace e, (1\,2) \rbrace$. Permutations are composed from right to left, so that $(1\,3)(1\,2) = (1\,2\,3)$ and $(2\,3)(1\,2) = (1\,3\,2)$. The three left cosets of $H$ are
+Let us try it in the smallest group that is not abelian ([[grp.classification.order-up-to-7]]). Take $G = S_3$ and $H = \lbrace e, (1\,2) \rbrace$. Permutations are composed from right to left, so that $(1\,3)(1\,2) = (1\,2\,3)$ and $(2\,3)(1\,2) = (1\,3\,2)$. The three left cosets of $H$ are
 
 $$H = \lbrace e, (1\,2) \rbrace, \qquad (1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace, \qquad (2\,3)H = \lbrace (2\,3), (1\,3\,2) \rbrace .$$
 
@@ -163,7 +163,7 @@ Step 2 of this proof names condition 1. Its computation $ghg^{-1} = h$ gives the
 
 ::atom grp.cosets.eg-normal-subgroups
 
-Three of the five items check the definition by a direct computation. The item on the rotations of $D_n$ quotes a criterion from the library that this development does not prove, [[grp.cosets.normality-on-generators]]. The item on $V_4$ uses condition 5 and a fact about conjugacy in $S_4$ that is also quoted. The last item is worth a second look for another reason: the translations form a normal subgroup, and yet conjugation moves each translation to a different one. Normality says that the subgroup is carried to itself as a set. It does not say that its elements stay where they are, which is the remark "in general $n' \ne n$" in the statement about moving past a normal subgroup.
+Three of the five items check the definition by a direct computation. The item on the rotations of $D_n$ quotes a criterion from the library that this development does not prove, [[grp.cosets.normality-on-generators]]. The item on $V_4$ uses condition 5 and a fact about conjugacy in $S_4$ that is also quoted. The last item is worth a second look for another reason: the translations form a normal subgroup, and yet conjugation can move a translation to a different one. Normality says that the subgroup is carried to itself as a set. It does not say that its elements stay where they are, which is the remark "in general $n' \ne n$" in the statement about moving past a normal subgroup.
 
 ::check check-06
 
@@ -205,7 +205,7 @@ The theorem on partitions gives a second way to see why the rule of section 1 fo
 
 ::atom grp.cosets.coset-multiplication-well-defined.proof-through-compatible-partitions
 
-Notice what this proof takes from the theorem on partitions and what it does not. It takes one direction: if the rule is well defined then $H$, being the block of $e$, is normal. For the other direction it goes to condition 7, and Step 3 says why: part 1 of the theorem on partitions was proved from the very theorem in hand.
+Notice what this proof takes from the theorem on partitions and what it does not. It takes one direction: if the rule is well defined then $H$, being the block of $e$, is normal. It uses the whole of that hypothesis, so the last sentence of the statement, about the single kind of instance, still rests on the first proof. For the other direction it goes to condition 7, and Step 3 says why: part 1 of the theorem on partitions was proved from the very theorem in hand.
 
 ::atom grp.cosets.coset-multiplication-well-defined.proof-through-compatible-partitions.comparison
 
@@ -245,7 +245,7 @@ The question was when the blocks of a partition of a group can be multiplied thr
 
 The definition has six other forms. One of them, that the product of two cosets as sets is a coset, describes the same multiplication with no names in it.
 
-Then the cosets were forgotten and the question was asked of an arbitrary partition. The blocks multiply exactly when the partition is the partition into the cosets of a normal subgroup, and the subgroup is recovered as the block of the identity. The proof multiplied relations by inverses in three places, and in the monoid $\mathbb{N}$, where there are no inverses to multiply by, the conclusion fails.
+Then the cosets were forgotten and the question was asked of an arbitrary partition. The blocks multiply exactly when the partition is the partition into the cosets of a normal subgroup, and the subgroup is recovered as the block of the identity. The proof multiplied relations by inverses in three places, and in the monoid $\mathbb{N}$, where only $0$ has an inverse, the conclusion fails.
 
 So a normal subgroup is what a partition of a group with a multiplication on its blocks looks like from the block of $e$. The blocks then form a group. What that group is, and how to compute in it, is the subject of [[grp.cosets.quotient-group]].
 

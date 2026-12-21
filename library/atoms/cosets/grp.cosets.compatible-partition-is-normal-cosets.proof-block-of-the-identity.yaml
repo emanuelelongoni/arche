@@ -68,6 +68,10 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Tests normality by conjugating the identity block.
+- atom: grp.cosets.normal-subgroup-equivalences
+  capability: apply
+  reason: Normality is found as condition 2, and the equality of left and right cosets at the end is condition
+    3.
 - atom: grp.cosets.coset-multiplication-well-defined
   capability: apply
   reason: 'Gives part 1: the product of two cosets of a normal subgroup does not depend on the representatives.'
@@ -103,6 +107,7 @@ steps:
   output: $N$ is normal.
   after:
   - s2
+  - s3
 - id: s5
   output: $a \sim b$ exactly when $a^{-1}b \in N$, so the block of $a$ is $aN = Na$.
   after:

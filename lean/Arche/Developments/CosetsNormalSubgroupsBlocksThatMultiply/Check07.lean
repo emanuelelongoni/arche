@@ -2,6 +2,10 @@ import Mathlib.GroupTheory.SpecificGroups.Alternating
 import Mathlib.GroupTheory.SpecificGroups.Quaternion
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.NormNum
+import Mathlib.Data.Rat.Cast.Defs
+import Mathlib.Algebra.Group.Subgroup.Ker
 
 namespace Arche.Developments.CosetsNormalSubgroupsBlocksThatMultiply.Check07
 
@@ -35,30 +39,80 @@ def signs : Subgroup (QuaternionGroup 2) where
     change x⁻¹ = 1 ∨ x⁻¹ = a 2
     rcases hx with rfl | rfl <;> decide
 
-def tr (b q : ℚ) := q + b
-def aff (u v q : ℚ) := u*q + v
+-- The group of maps q ↦ u q + v of ℚ with u ≠ 0, under composition from right to left.
+def affine : Subgroup (Equiv.Perm ℚ) where
+  carrier := {f | ∃ u v : ℚ, u ≠ 0 ∧ ∀ q, f q = u*q + v}
+  one_mem' := ⟨1, 0, one_ne_zero, fun q => by simp⟩
+  mul_mem' := by
+    rintro f g ⟨u, v, hu, hf⟩ ⟨w, z, hw, hg⟩
+    refine ⟨u*w, u*z + v, mul_ne_zero hu hw, fun q => ?_⟩
+    rw [Equiv.Perm.mul_apply, hg, hf]
+    ring
+  inv_mem' := by
+    rintro f ⟨u, v, hu, hf⟩
+    refine ⟨u⁻¹, -(u⁻¹*v), inv_ne_zero hu, fun q => ?_⟩
+    rw [Equiv.Perm.inv_eq_iff_eq, hf]
+    field_simp
+    ring
 
--- f ∘ t = t' ∘ f expresses conjugation without dividing by the slope.
+-- The translations by the elements of an additive subgroup B of ℚ.
+def translations (B : AddSubgroup ℚ) : Subgroup affine where
+  carrier := {f | ∃ b ∈ B, ∀ q, f.val q = q + b}
+  one_mem' := ⟨0, B.zero_mem, fun q => by simp⟩
+  mul_mem' := by
+    rintro f g ⟨b, hb, hf⟩ ⟨c, hc, hg⟩
+    refine ⟨c + b, B.add_mem hc hb, fun q => ?_⟩
+    change f.val (g.val q) = _
+    rw [hg, hf, add_assoc]
+  inv_mem' := by
+    rintro f ⟨b, hb, hf⟩
+    refine ⟨-b, B.neg_mem hb, fun q => ?_⟩
+    change f.val⁻¹ q = _
+    rw [Equiv.Perm.inv_eq_iff_eq, hf]
+    ring
+
+def allTranslations := translations ⊤
+def integerTranslations := translations (Int.castAddHom ℚ).range
+
+-- The conjugate of a translation by b by a map of slope u is the translation by u b.
+private theorem conjugate (f t : affine) (u v b : ℚ) (hf : ∀ q, f.val q = u*q + v)
+    (ht : ∀ q, t.val q = q + b) (q : ℚ) : (f*t*f⁻¹).val q = q + u*b := by
+  change f.val (t.val (f.val⁻¹ q)) = _
+  have e : f.val (f.val⁻¹ q) = q := f.val.apply_symm_apply q
+  rw [hf] at e
+  rw [ht, hf]
+  linarith
+
+def halving : affine :=
+  ⟨⟨fun q => q/2, fun q => 2*q, fun q => by ring, fun q => by ring⟩,
+    1/2, 0, by norm_num, fun q => by change q/2 = _; ring⟩
+
+def shift : affine :=
+  ⟨Equiv.addRight 1, 1, 1, one_ne_zero, fun q => by simp⟩
+
 theorem certificate :
     (alternatingGroup (Fin 3)).Normal ∧ ¬ reflection.Normal ∧
-    (¬ ∃ m : ℤ, aff (1/2) 0 ∘ tr 1 = tr m ∘ aff (1/2) 0) ∧
-    (∀ u v b : ℚ, u ≠ 0 → aff u v ∘ tr b = tr (u*b) ∘ aff u v) ∧
-    signs.Normal := by
+    ¬ integerTranslations.Normal ∧ allTranslations.Normal ∧ signs.Normal := by
   refine ⟨inferInstance, ?_, ?_, ?_, ?_⟩
   · intro hn
     have h := hn.conj_mem (sr 0) (Or.inr rfl) (r 1)
     exact (by decide : ¬ ((r 1 * sr 0 * (r 1)⁻¹ : DihedralGroup 4) = 1 ∨
       (r 1 * sr 0 * (r 1)⁻¹ : DihedralGroup 4) = sr 0)) h
-  · rintro ⟨m, hm⟩
-    have e := congrFun hm 0
-    simp [aff, tr] at e
-    have h : (2 : ℚ)*m = 1 := by linarith
+  · intro hn
+    have hs : shift ∈ integerTranslations := ⟨1, ⟨1, by simp⟩, fun _ => rfl⟩
+    obtain ⟨b, ⟨m, rfl⟩, hb⟩ := hn.conj_mem shift hs halving
+    have e := conjugate halving shift (1/2) 0 1 (fun q => by change q/2 = _; ring)
+      (fun _ => rfl) 0
+    rw [hb 0] at e
+    have h : (2 : ℚ)*m = 1 := by
+      simp only [Int.coe_castAddHom] at e
+      linarith
     have : 2*m = 1 := by exact_mod_cast h
     omega
-  · intro u v b _
-    funext q
-    simp only [Function.comp_apply, tr, aff]
-    ring
+  · constructor
+    rintro t ⟨b, _, ht⟩ f
+    obtain ⟨u, v, _, hf⟩ := f.property
+    exact ⟨u*b, AddSubgroup.mem_top _, conjugate f t u v b hf ht⟩
   · have central : ∀ g : QuaternionGroup 2, g * a 2 = a 2 * g := by decide
     constructor
     intro h hh g

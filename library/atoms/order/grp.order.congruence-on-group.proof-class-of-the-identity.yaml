@@ -64,6 +64,9 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Conjugation invariance makes the identity class normal and its left and right cosets equal.
+- atom: grp.cosets.normal-subgroup-equivalences
+  capability: apply
+  reason: Step 4 establishes condition 2, and Step 5 uses condition 3.
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: The induced operation agrees with the product of ordinary cosets.
@@ -92,6 +95,7 @@ steps:
   output: $N$ is normal.
   after:
   - s1
+  - s3
 - id: s5
   output: The class of $x$ is $xN = Nx$.
   after:

@@ -1,0 +1,15 @@
+id: x.fld.finite.all-degrees
+cluster: finite-fields
+kind: problem
+status: draft
+body: |-
+  Roman asks for the union of K(n) over all n beginning at zero.
+  Can this be Ω? Check the first term before doing the proof.
+source:
+  path: library/sources/F.x11.18.json
+  part: intact
+references: [F.x11.18, F.x11.18.answer]
+requires:
+  - atom: fld.finite.context
+    capability: read
+    reason: "Use the fixed base F, its cardinality q and the chosen closure Ω."

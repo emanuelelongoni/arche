@@ -1,0 +1,31 @@
+id: fld.finite.inclusion.proof
+cluster: finite-fields
+kind: proof
+status: draft
+proves: fld.finite.inclusion
+body: |-
+  Read necessity from the dimensions and sufficiency from the elements.
+  For nested fields, the tower law makes m a multiple of d. Conversely,
+  if m = dr, every element fixed after d q-power steps is fixed after
+  r blocks of d steps, which is precisely membership in K(m).
+source:
+  path: library/sources/F.x11.19.json
+  part: inclusion.proof
+references: [arche.finite.directed-union]
+requires:
+  - atom: fld.finite.fixed-field
+    capability: apply
+    reason: "Use the degree in the tower law and the fixed-point description in the reverse direction."
+  - atom: fld.finite.quoted-tower
+    capability: apply
+    reason: "Read off the divisibility from actual containment."
+steps:
+  - id: tower
+    output: "The smaller degree divides the larger one."
+  - id: repeatBlock
+    after: [tower]
+    output: "A fixed point returns after any multiple of the period."
+lean:
+  path: lean/Arche/Lessons/FiniteTowers.lean
+  declaration: Arche.FiniteTowers.inclusionTest
+  scope: "Both directions for actual intermediate fields, using finrank_dvd_of_le_right and repeatBlock."

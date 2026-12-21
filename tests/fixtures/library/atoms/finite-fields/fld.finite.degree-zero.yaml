@@ -1,0 +1,20 @@
+id: fld.finite.degree-zero
+kind: refuted-claim
+cluster: finite-fields
+status: draft
+body: |-
+  For every integer $n \ge 0$ the field $\Omega$ has a subfield with exactly $q^n$ elements, so a union over the stages $K(n)$ may begin at $n = 0$.
+
+  The claim holds for $n \ge 1$, by [[fld.finite.fixed-field]]. It fails at $n = 0$.
+source:
+  path: library/sources/F.x11.18.json
+  part: degree-zero
+references:
+- F.x11.18
+- F.x11.18.answer
+- arche.finite.common-stage
+- fld.finite.fixed-field
+requires:
+- atom: fld.finite.context
+  capability: read
+  reason: Use the fixed base F, its cardinality q, the chosen closure Ω and the stages K(n) for n positive.

@@ -1,0 +1,22 @@
+id: fld.finite.splitting.witness
+cluster: finite-fields
+kind: witness
+status: draft
+refutes: fld.finite.splitting
+body: |-
+  Use X over F and take n = 2. This irreducible polynomial has degree
+  one and its coefficients belong to K(2). Its only root is 0, already
+  in F. Thus F itself is its splitting field over F, whereas K(2) has
+  degree two. This tests an arbitrary such n.
+source:
+  path: library/sources/F.x11.18.json
+  part: splitting.witness
+references: [arche.finite.all-degrees]
+requires:
+  - atom: fld.finite.fixed-field
+    capability: apply
+    reason: "Compare the degree of K(2) with that of the base."
+lean:
+  path: lean/Arche/Lessons/FiniteTowers.lean
+  declaration: Arche.FiniteTowers.linearCounterexample
+  scope: "X is irreducible of degree one, F is a splitting field over F and K(2) is not. Coefficients from F enter K(2) by its intermediate field structure."

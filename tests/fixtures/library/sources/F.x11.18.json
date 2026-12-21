@@ -1,0 +1,94 @@
+{
+  "edition": {
+    "code": "F",
+    "name": "Steven Roman, Abstract Algebra IV, Field and Galois Theory",
+    "version": "2.0.0",
+    "pages": 236,
+    "sha256": "3430442f020d6384413eaf9d63de56a938bca5e6fc94f37db7b18245eb151e68"
+  },
+  "assignment": "M047",
+  "unit": "F.x11.18",
+  "passage": "F.p212-215",
+  "conventions": "Read all finite fields as actual subfields of one fixed algebraic closure Ω of F with |F| = q, so K(n) stands for the printed GF(qⁿ) and Ω for Γ(q). Positive degrees only in the corrected family. Roman defines Γ(q) on PDF 212 (printed 219) as the union of the fields of degree n! and proves in Theorem 11.17 (PDF 213, printed 220) that it is an algebraic closure. His Theorem 11.4 (PDF 205, printed 212) admits only orders pⁿ with n > 0.",
+  "occurrences": {
+    "F.x11.18": {
+      "role": "prompt",
+      "section": "11 Exercises",
+      "label": "18",
+      "pdf": [214, 214],
+      "printed": [221, 221],
+      "y": 595.2,
+      "order": 1,
+      "summary": "Roman requests the union of all the finite fields of degrees n, beginning at n = 0. Misprint: the first term would be a field with q⁰ = 1 element, which Theorem 11.4 of the same chapter excludes. The range has to begin at n = 1.",
+      "parts": [
+        "intact",
+        "degree-zero"
+      ]
+    },
+    "F.x11.18.answer": {
+      "role": "supplied-answer",
+      "section": "11 Exercises",
+      "label": "18",
+      "pdf": [215, 215],
+      "printed": [222, 222],
+      "y": 73.9,
+      "order": 2,
+      "summary": "The answer again starts at zero, in both of its displayed unions. It combines degrees d and n in the stage dn, which rests on divisibility, and gets algebraicity from the finite degree of each stage. It then takes an irreducible p of degree d with coefficients in the stage n and names the stage dn as its splitting field. Two repairs are needed there. The polynomial is printed over GF(q), while closedness of the union E concerns polynomials over E. The splitting field is named without a base. The identification holds over the coefficient stage GF(qⁿ) when p is irreducible over it, which is Theorem 11.14(1) on PDF 210 (printed 217) with GF(qⁿ) as the base. It can fail over GF(q).",
+      "parts": [
+        "intact",
+        "degree-zero",
+        "common-stage",
+        "coefficient-stage",
+        "splits-in-multiple"
+      ]
+    },
+    "arche.finite.all-degrees": {
+      "role": "independent-solution",
+      "origin": "Archē M047, library/evidence/finite-towers.md",
+      "order": 3,
+      "summary": "Start at degree one and locate a single algebraic element. Test the splitting-field statement separately.",
+      "parts": [
+        "solution",
+        "locate",
+        "locate.proof",
+        "splitting",
+        "splitting.witness",
+        "quoted-simple"
+      ]
+    },
+    "arche.finite.common-stage": {
+      "role": "independent-solution",
+      "origin": "Archē MA045",
+      "order": 4,
+      "summary": "Carry out the printed route with its two repairs. A finite product of degrees gives one stage for all coefficients. Every root of an irreducible polynomial over the stage n generates the stage dn, because Ω has only one subfield of that size. Roman obtains the same splitting field from normality on PDF 209 (printed 216). The passage from irreducible polynomials to closedness, and from closedness to E = Ω, is not printed. Degree zero is refuted separately.",
+      "parts": [
+        "degree-zero",
+        "degree-zero.witness",
+        "coefficient-stage",
+        "coefficient-stage.proof",
+        "splits-in-multiple",
+        "splits-in-multiple.proof",
+        "common-stage"
+      ]
+    }
+  },
+  "successors": {
+    "intact": "x.fld.finite.all-degrees",
+    "solution": "x.fld.finite.all-degrees.solution",
+    "locate": "fld.finite.locate",
+    "locate.proof": "fld.finite.locate.proof",
+    "splitting": "fld.finite.splitting",
+    "splitting.witness": "fld.finite.splitting.witness",
+    "quoted-simple": "fld.finite.quoted-simple",
+    "degree-zero": "fld.finite.degree-zero",
+    "degree-zero.witness": "fld.finite.degree-zero.witness",
+    "coefficient-stage": "fld.finite.coefficient-stage",
+    "coefficient-stage.proof": "fld.finite.coefficient-stage.proof",
+    "splits-in-multiple": "fld.finite.splits-in-multiple",
+    "splits-in-multiple.proof": "fld.finite.splits-in-multiple.proof",
+    "common-stage": "x.fld.finite.all-degrees.solution-common-stage"
+  },
+  "gaps": {
+    "review": "Independently compare the draft with the printed prompt, answer and certificate."
+  }
+}

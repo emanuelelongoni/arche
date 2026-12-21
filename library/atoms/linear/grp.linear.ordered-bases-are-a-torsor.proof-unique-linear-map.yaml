@@ -1,0 +1,77 @@
+id: grp.linear.ordered-bases-are-a-torsor.proof-unique-linear-map
+kind: proof
+cluster: linear
+status: draft
+title: Prescribing a basis image
+gist: Extending the prescribed images linearly produces the unique change of basis.
+requires:
+- atom: grp.linear.ordered-bases-are-a-torsor
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: Regularity means that there is a unique group element taking each basis to any prescribed basis.
+- atom: grp.actions.torsor
+  capability: read
+  reason: The set of bases carries the action without a chosen origin.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.linear.ordered-bases-are-a-torsor
+steps:
+- id: action
+  output: Applying a matrix to each basis vector defines a left action.
+- id: existence
+  output: For ordered bases $v$ and $w$ there is an invertible linear map taking $v_i$ to $w_i$ for each $i$.
+  after:
+  - action
+- id: unique
+  output: The action is regular.
+  after:
+  - existence
+- id: columns
+  output: The columns map is a bijection.
+  after:
+  - unique
+hypotheses:
+- hypothesis: $F$ is a field
+  used_in:
+  - action
+  - existence
+  - unique
+  - columns
+- hypothesis: $n\ge 1$
+  used_in: []
+  note: The proof also works in dimension zero with the empty basis.
+techniques:
+- atom: tech.check-well-definedness
+  citation: The independent coordinates give one image per vector.
+  span:
+  - existence
+parts:
+- id: idea
+  title: The idea
+  reason: The coefficient formula suggests the candidate map.
+- id: argument
+  title: The argument
+  reason: The inverse and uniqueness make the orbit calculation possible.
+body: |-
+  *The idea*
+
+  The coefficients of a vector in a basis are unique. To carry one basis to another, keep the coefficients and change the vectors they multiply.
+
+  *The argument*
+
+  *Step 1.* Applying a matrix to each basis vector defines a left action. An invertible linear map takes a basis to a basis. Identity and composition act on each entry as required.
+
+  *Step 2.* For ordered bases $v$ and $w$ there is an invertible linear map taking $v_i$ to $w_i$ for each $i$. Send $\sum_i a_i v_i$ to $\sum_i a_i w_i$. Unique coordinates make this well defined, and addition and scalar multiplication act on the coefficients. Interchanging the bases gives an inverse. Its forward matrix in standard coordinates belongs to $GL_n(F)$.
+
+  *Step 3.* The action is regular. Every linear map sending each $v_i$ to $w_i$ must obey that same formula on every vector. Thus exactly one group element carries $v$ to $w$, and a standard basis exists.
+
+  *Step 4.* The columns map is a bijection. Take $v_i=e_i$. Each $ge_i$ is column $i$ of $g$, and each ordered basis occurs for exactly one $g$. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Linear/OrderedBases.lean
+  declaration: Arche.Lessons.Linear.OrderedBases.regularAndColumns
+  scope: The matrix action laws, existence and uniqueness via Basis.equiv and Basis.ext, bijectivity at the
+    standard basis and the individual column identities. Includes dimension zero.
+references: []

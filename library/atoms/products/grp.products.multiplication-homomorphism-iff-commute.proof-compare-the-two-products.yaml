@@ -9,7 +9,7 @@ body: |-
 
   *Step 1. The two sides.* For $(h, k), (h', k') \in H \times K$ the product in $H \times K$ is $(hh', kk')$, so
   $$\mu\bigl((h, k)(h', k')\bigr) = hh'kk', \qquad \mu(h, k)\,\mu(h', k') = hkh'k' .$$
-  Cancelling $h$ on the left and $k'$ on the right, these are equal exactly when $h'k = kh'$.
+  If they are equal, cancelling $h$ on the left and $k'$ on the right gives $h'k = kh'$; conversely, if $h'k = kh'$, multiplying by $h$ on the left and $k'$ on the right gives back the equality. So they are equal exactly when $h'k = kh'$.
 
   *Step 2. If $H$ and $K$ commute elementwise, $\mu$ is a homomorphism.* Then $h'k = kh'$ for every $h' \in H$ and $k \in K$, so by step 1 the two sides agree for all pairs.
 
@@ -29,6 +29,12 @@ requires:
 - atom: grp.products.direct-product
   capability: apply
   reason: Step 1 multiplies two pairs coordinatewise.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Step 1 cancels h on the left.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Step 1 cancels k' on the right.
 - atom: grp.homs.homomorphism
   capability: apply
   reason: Steps 2 and 3 test the defining equation of a homomorphism on all pairs and on two chosen pairs.

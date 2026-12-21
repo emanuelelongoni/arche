@@ -19,7 +19,7 @@ body: |-
 
   *What differs.* The fibre proof establishes the size of each fibre by hand, solving $hk = h'k'$ for the overlap. The orbit proof gets it from the structure: a fibre of an orbit map is a coset of the stabiliser, and all cosets of one subgroup have one size. The fibre proof cannot get it that way, because the fibres of $\mu$ are not cosets of a subgroup of $H \times K$ in general: $\mu^{-1}(e) = \lbrace (x, x^{-1}) : x \in H \cap K \rbrace$ is closed under the product of $H \times K$ only when the elements of $H \cap K$ commute with one another, since $(x, x^{-1})(y, y^{-1}) = (xy, x^{-1}y^{-1})$.
 
-  *What $J$ is not.* $J$ is a bijection and not, in general, a homomorphism: $J$ of a product is $(hh', k'^{-1}k^{-1})$ while the product of the $J$'s is $(hh', k^{-1}k'^{-1})$, and these agree for all pairs exactly when $K$ is abelian. So the correspondence matches the fibres as sets; it does not carry the group structure of one proof into the other. The inverse in the action is the price of making $\pi$ an orbit map, and $J$ is the bookkeeping that undoes it.
+  *What $J$ is not.* $J$ is a bijection and not, in general, a homomorphism: $J$ of a product is $(hh', k'^{-1}k^{-1})$ while the product of the $J$'s is $(hh', k^{-1}k'^{-1})$, and these agree for all pairs exactly when $K$ is abelian. So in general the correspondence matches the fibres only as sets. When $K$ is abelian, $J$ is an automorphism of the group $H \times K$, and it carries the subgroup $\mu^{-1}(e)$ onto the stabiliser $\Delta$; for $H = K = C_3$, for instance, it carries $\lbrace (x, x^{-1}) \rbrace$ onto the diagonal. The inverse in the action is the price of making $\pi$ an orbit map, and $J$ is the bookkeeping that undoes it.
 source:
   path: library/evidence/uniform-fibres.md
   original: true
@@ -45,6 +45,9 @@ requires:
 - atom: grp.actions.transporter-is-coset
   capability: apply
   reason: Identifies a fibre of the orbit map with a left coset of the stabiliser.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The closure test for mu^-1(e) and the test of whether J is multiplicative multiply pairs coordinatewise.
 relations:
 - relation: illuminates
   target: grp.cosets.product-formula.proof-count-cosets-of-k-in-hk.comparison

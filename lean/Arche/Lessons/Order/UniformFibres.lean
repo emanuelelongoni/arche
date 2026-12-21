@@ -44,19 +44,25 @@ noncomputable def pairEachPoint (f : X → Y)
 
 /-- Source: grp.order.uniform-fibres, part 2, and
 grp.order.uniform-fibres.proof-pair-each-point-with-its-place, step 4.
-Fin m uses labels starting at zero. The quotient conclusion needs a positive denominator. -/
+Fin m uses labels starting at zero. The quotient conclusion needs a positive denominator.
+If X is nonempty, then the common fibre size m is positive. -/
 theorem finiteCount [Finite X] (f : X → Y) (m : ℕ)
     (uniform : ∀ y : Set.range f, Nat.card {x // f x = y} = m) :
     Nat.card X = m * Nat.card (Set.range f) ∧ m ∣ Nat.card X ∧
-      (0 < m → Nat.card (Set.range f) = Nat.card X / m) := by
+      (0 < m → Nat.card (Set.range f) = Nat.card X / m) ∧ (Nonempty X → 0 < m) := by
   classical
   let β (y : Set.range f) : {x // f x = y} ≃ Fin m :=
     Classical.choice (Finite.card_eq.mp (by simpa using uniform y))
   have count : Nat.card X = Nat.card (Set.range f) * m := by
     simpa [Nat.card_prod] using Nat.card_congr (pairEachPoint f β)
-  refine ⟨by simpa [Nat.mul_comm] using count, ⟨Nat.card (Set.range f), ?_⟩, ?_⟩
+  refine ⟨by simpa [Nat.mul_comm] using count, ⟨Nat.card (Set.range f), ?_⟩, ?_, ?_⟩
   · simpa [Nat.mul_comm] using count
   · intro hm
     rw [count, Nat.mul_div_cancel _ hm]
+  · rintro ⟨x⟩
+    let y : Set.range f := ⟨f x, ⟨x, rfl⟩⟩
+    have : Nonempty {z // f z = y} := ⟨⟨x, rfl⟩⟩
+    rw [← uniform y]
+    exact Nat.card_pos
 
 end Arche.Lessons.Order.UniformFibres

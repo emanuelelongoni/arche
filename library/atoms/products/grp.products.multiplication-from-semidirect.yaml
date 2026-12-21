@@ -34,11 +34,11 @@ requires:
   capability: read
   reason: The image is the set KH of products.
 relations:
-- relation: generalises
+- relation: illuminates
   target: grp.products.multiplication-homomorphism-iff-commute
-  reason: If H and K commute elementwise, conjugation by H is trivial on K, the semidirect product is
-    the direct product K x H, and this gives the if-direction there with the factors written in the other
-    order.
+  reason: If H and K commute elementwise, conjugation by H is trivial on K and the semidirect product is
+    the direct product K x H; swapping the commuting factors, this gives the sufficient direction of that
+    iff, not its converse.
 - relation: generalises
   target: grp.products.internal-semidirect-multiplication-isomorphism
   reason: There K is normal in G, G = KH and H n K = {e}; the kernel here is then trivial and mu is an

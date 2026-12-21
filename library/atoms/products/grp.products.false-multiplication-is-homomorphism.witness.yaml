@@ -30,6 +30,9 @@ requires:
 - atom: grp.products.direct-product
   capability: apply
   reason: Two elements with one coordinate trivial commute in the direct product.
+- atom: grp.cosets.false-product-is-subgroup.witness
+  capability: read
+  reason: For this pair HK has four elements and is not closed, since (1 3)(1 2) = (1 2 3) is not in it.
 - atom: grp.homs.kernel-image-subgroups
   capability: apply
   reason: The image of a homomorphism is a subgroup, which HK is not.

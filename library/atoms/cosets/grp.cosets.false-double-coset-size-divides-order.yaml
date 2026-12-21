@@ -5,9 +5,9 @@ status: draft
 body: |-
   **False: "if $H$ and $K$ are subgroups of a finite group $G$, the number of elements of every double coset $HgK$ divides $|G|$."**
 
-  *Why it is tempting.* Every left coset $gK$ has $|K|$ elements, and $|K|$ divides $|G|$ by Lagrange's theorem ([[grp.cosets.lagrange]]). The double cosets, like the cosets, partition $G$, and the size of a double coset is a multiple of $|K|$ and of $|H|$, since $HgK$ is a union of left cosets of $K$ and of right cosets of $H$. A double coset looks like a coset with more symmetry, so it is natural to expect its size to divide the order of the group as well.
+  *Why it is tempting.* Every left coset $gK$ has $|K|$ elements, and $|K|$ divides $|G|$ by Lagrange's theorem ([[grp.cosets.lagrange]]). The double cosets, like the cosets, partition $G$ ([[grp.actions.orbits-on-cosets-are-double-cosets]]), and the size of a double coset is a multiple of $|K|$ and of $|H|$, since $HgK$ is a union of left cosets of $K$ and of right cosets of $H$. A double coset looks like a coset with more symmetry, so it is natural to expect its size to divide the order of the group as well.
 
-  *What is true.* The size is $|HgK| = |H| \cdot |K| / |H \cap gKg^{-1}|$ ([[grp.cosets.double-coset-fibres]]), and the subgroup in the denominator changes with $g$. So $|G|$ is a sum of these sizes, one for each double coset ([[grp.cosets.double-coset-counting]]), and in general not one size times the number of double cosets.
+  *What is true.* The size is $|HgK| = |H| \cdot |K| / |H \cap gKg^{-1}|$ ([[grp.cosets.double-coset-fibres]]), and the subgroup in the denominator can change with $g$; it does not when $K$ is normal, since then $gKg^{-1} = K$. So $|G|$ is a sum of these sizes, one for each double coset ([[grp.cosets.double-coset-counting]]), and in general not one size times the number of double cosets.
 source:
   path: library/evidence/uniform-fibres.md
   original: true
@@ -15,10 +15,23 @@ references:
 - grp.cosets.lagrange
 - grp.cosets.double-coset-fibres
 - grp.cosets.double-coset-counting
+- grp.actions.orbits-on-cosets-are-double-cosets
 requires:
 - atom: grp.cosets.double-coset
   capability: read
   reason: The claim is about the sizes of the sets HgK.
+- atom: grp.actions.orbits-on-cosets-are-double-cosets
+  capability: read
+  reason: The double cosets partition G, and each is a union of left cosets of K.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: The temptation starts from the divisibility of |G| by the size of a single coset.
+- atom: grp.cosets.double-coset-fibres
+  capability: read
+  reason: What is true gives the size of HgK as |H||K| / |H n gKg^-1|.
+- atom: grp.cosets.double-coset-counting
+  capability: read
+  reason: What is true writes |G| as the sum of the double coset sizes.
 relations:
 - relation: contrasts-with
   target: grp.cosets.lagrange
@@ -26,8 +39,8 @@ relations:
     cosets.
 - relation: contrasts-with
   target: tech.count-two-ways.false-double-coset-size
-  reason: That claim gets the size of HgK wrong; this one gets the size right in general but expects it
-    to divide |G|.
+  reason: That claim predicts a particular size for HgK, with H n K in the denominator; this one predicts
+    no size and asserts only that the size divides |G|.
 - relation: contrasts-with
   target: grp.linear.false-double-cosets-equal-size
   reason: That claim, for Bruhat double cosets in GL_n, expects equal sizes; this one expects only divisibility,

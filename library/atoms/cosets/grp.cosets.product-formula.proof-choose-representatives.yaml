@@ -16,7 +16,7 @@ body: |-
 
   *Step 3. Lagrange in $H$.* By [[grp.cosets.lagrange]] applied to the subgroup $H \cap K$ of the finite group $H$, $[H : H \cap K] = |H| / |H \cap K|$, which gives the formula. $\blacksquare$
 
-  *Remarks.* The choice of $T$ is free and the count does not depend on it. If $H \cap K$ had a complement in $H$, a subgroup $C$ of $H$ with $C \cap (H \cap K) = \lbrace e \rbrace$ and $C(H \cap K) = H$, then $C$ would be a left transversal of $H \cap K$ in $H$ that is also a subgroup, and the bijection $C \times K \to HK$ would be the subgroup counterpart of extending a basis of an intersection. Such a complement need not exist, already for a subgroup of order $2$ in a cyclic group of order $4$ ([[grp.abelian.false-every-subgroup-is-a-summand]]); a transversal always exists, and it is all the count needs.
+  *Remarks.* The choice of $T$ is free and the count does not depend on it. If $H \cap K$ had a complement in $H$, a subgroup $C$ of $H$ with $C \cap (H \cap K) = \lbrace e \rbrace$ and $C(H \cap K) = H$, then $C$ would be a left transversal of $H \cap K$ in $H$ that is also a subgroup, and the bijection $C \times K \to HK$ would be the subgroup counterpart of extending a basis of an intersection. Such a complement need not exist, already for the subgroup of order $2$ in a cyclic group of order $4$, since every non-trivial subgroup of that group contains its element of order $2$ ([[grp.abelian.false-every-subgroup-is-a-summand.witness]]); a transversal always exists, and it is all the count needs.
 source:
   path: library/evidence/uniform-fibres.md
   original: true
@@ -25,7 +25,7 @@ references:
 - grp.cosets.transversal
 - grp.cosets.product-through-transversals
 - grp.cosets.lagrange
-- grp.abelian.false-every-subgroup-is-a-summand
+- grp.abelian.false-every-subgroup-is-a-summand.witness
 proves: grp.cosets.finite-subgroup-product-cardinality
 requires:
 - atom: grp.cosets.transversal
@@ -57,4 +57,5 @@ lean:
   declaration: Arche.Lessons.Cosets.ProductThroughTransversals.finiteCount
   path: lean/Arche/Lessons/Cosets/ProductThroughTransversals.lean
   scope: 'For finite H and K in an arbitrary group: chooses a left transversal of H n K in H, counts HK
-    through the bijection T x K -> HK, and applies Lagrange in H; also the case of trivial intersection.'
+    through the bijection T x K -> HK, and applies Lagrange in H; also the case of trivial intersection. The remark on complements is not
+    formalised.'

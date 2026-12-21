@@ -12,7 +12,7 @@ body: |-
 
   So, when $H$ and $K$ are finite, $|HK| = |T| \cdot |K| = [H : H \cap K] \cdot |K|$.
 
-  $T$ and $S$ are sets of representatives, not subgroups, and neither map has anything to preserve. In part 2, $S$ must be a right transversal: the factorisation used is $k = xs$ with $x \in H \cap K$, and a left transversal of $H \cap K$ in $K$ need not be a right one ([[grp.cosets.false-left-transversal-is-right-transversal]]).
+  The assertion is about bijections of sets: $T$ and $S$ are only sets of representatives, no subgroup structure is asked of them, and none is needed (one of them may happen to be a subgroup). In part 2, $S$ must be a right transversal: the factorisation used is $k = xs$ with $x \in H \cap K$, and a left transversal of $H \cap K$ in $K$ need not be a right one ([[grp.cosets.false-left-transversal-is-right-transversal]]).
 source:
   path: library/evidence/uniform-fibres.md
   original: true
@@ -39,5 +39,7 @@ lean:
   path: lean/Arche/Lessons/Cosets/ProductThroughTransversals.lean
   scope: 'Arbitrary subgroups H and K. Transversals are given as Mathlib''s Subgroup.IsComplement, which
     is unique factorisation h = tx (left) and k = xs (right), condition (ii) of the transversal definition.
-    Both bijections, and for finite H and K the count with |T| = [H : H n K]. leftTransversalWitness checks
-    the S_3 failure of a left transversal in part 2.'
+    Both bijections, and for finite H and K the count with |T| = [H : H n K]. leftTransversalWitness gives
+    the two product-set sizes of the S_3 example: with the right-transversal condition checked separately,
+    the size-six product shows S is a left transversal and the size-four product shows that right factorisation
+    fails.'

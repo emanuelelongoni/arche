@@ -13,9 +13,13 @@ body: |-
 
   *Step 3. $\Phi$ is surjective.* Let $(y, c) \in f(X) \times F$. Since $\beta_y$ is onto $F$, there is $x \in f^{-1}(y)$ with $\beta_y(x) = c$. Then $f(x) = y$ and $\Phi(x) = (y, c)$.
 
-  *Step 4. The count.* Let $X$ be finite with every non-empty fibre of size $m$, and take $F = \lbrace 1, \dots, m \rbrace$. Then $f(X)$ is finite, being the image of a finite set, and by part 1 $|X| = |f(X) \times F| = |f(X)| \cdot m$. $\blacksquare$
+  *Step 4. The count.* Let $X$ be finite with every non-empty fibre of size $m$, and take $F = \lbrace 1, \dots, m \rbrace$. Each non-empty fibre has $m$ elements, so it has a bijection to $F$; and $f(X)$ is finite, being the image of a finite set, so only finitely many such bijections are chosen. By part 1,
+  $$|X| = |f(X) \times F| = |f(X)| \cdot m .$$
+  This exhibits $|X|$ as $m$ times the whole number $|f(X)|$, so $m$ divides $|X|$; when $X$ is empty this reads $0 = 0 \cdot m$, with $m$ dividing $0$.
 
-  *Remarks.* Part 2 can also be read off [[grp.order.counting-by-classes]] applied to the kernel of $f$ ([[grp.order.kernel-of-a-map]]), whose classes are the non-empty fibres; that route gives the number only. Part 1 holds for infinite sets, where it is the form in which the principle is used: a bijection of $X$ with $f(X) \times F$ that exists, and that is not canonical.
+  *Step 5. Non-empty $X$.* If $x \in X$, the fibre over $f(x)$ contains $x$, so it is not empty and $m \ge 1$. Dividing the equation of step 4 by $m$ gives $|f(X)| = |X| / m$. $\blacksquare$
+
+  *Remarks.* For non-empty $X$, so that $m \ge 1$, part 2 can also be read off [[grp.order.counting-by-classes]] applied to the kernel of $f$ ([[grp.order.kernel-of-a-map]]), whose classes are the non-empty fibres; that route gives the number only, and empty $X$ is the trivial case $0 = 0 \cdot m$. Part 1 holds for infinite sets, where it is the form in which the principle is used: a bijection of $X$ with $f(X) \times F$ that exists, and that is not canonical.
 source:
   path: library/evidence/uniform-fibres.md
   original: true
@@ -44,13 +48,18 @@ steps:
   after:
   - s1
 - id: s4
-  output: For finite X with fibres of size m, |X| = |f(X)| m.
+  output: For finite X with fibres of size m, |X| = |f(X)| m, so m divides |X|.
   after:
   - s2
   - s3
   technique: tech.count-by-fibres
+- id: s5
+  output: If X is not empty, some fibre contains a point, so m >= 1 and |f(X)| = |X| / m.
+  after:
+  - s4
 lean:
   declaration: Arche.Lessons.Order.UniformFibres.finiteCount
   path: lean/Arche/Lessons/Order/UniformFibres.lean
-  scope: 'Follows steps 1 to 4: encode, encode_injective and encode_surjective give pairEachPoint, and
-    the count is read off it with labels in Fin m. The remarks on choice are not formalised.'
+  scope: 'Follows steps 1 to 5: encode, encode_injective and encode_surjective give pairEachPoint; the
+    count and divisibility are read off it with labels in Fin m; the quotient is proved under 0 < m,
+    and non-empty X gives 0 < m from the fibre through a point. The remarks on choice are not formalised.'

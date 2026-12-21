@@ -7,7 +7,7 @@ body: |-
 
   *Idea.* In $G$, the product $k_1h_1 \cdot k_2h_2$ is rewritten as $k_1(h_1k_2h_1^{-1}) \cdot h_1h_2$, which is exactly $\mu$ of the product in $K \rtimes_\varphi H$.
 
-  *Step 0. The semidirect product is defined.* Since $hKh^{-1} = K$, each $\varphi_h$ maps $K$ onto $K$; it preserves products and has inverse $\varphi_{h^{-1}}$, so $\varphi_h \in \operatorname{Aut}(K)$. And $\varphi_{hh'}(k) = hh'k(hh')^{-1} = \varphi_h(\varphi_{h'}(k))$, so $\varphi$ is a homomorphism.
+  *Step 0. The semidirect product is defined.* Since $hKh^{-1} = K$, each $\varphi_h$ maps $K$ onto $K$; it preserves products and has inverse $\varphi_{h^{-1}}$, so $\varphi_h \in \operatorname{Aut}(K)$. And $\varphi_{hh'}(k) = hh'k(hh')^{-1} = \varphi_h(\varphi_{h'}(k))$, so $\varphi$ is a homomorphism into the group $\operatorname{Aut}(K)$, whose product is composition ([[grp.homs.automorphism-group]]). So $K \rtimes_\varphi H$ is a group, with $|K| \cdot |H|$ elements when $H$ and $K$ are finite ([[grp.products.semidirect-product-is-a-group]]).
 
   *Step 1. $\mu$ is a homomorphism.* For $(k_1, h_1), (k_2, h_2) \in K \rtimes_\varphi H$,
   $$\mu\bigl((k_1, h_1)(k_2, h_2)\bigr) = k_1\,(h_1k_2h_1^{-1})\,h_1h_2 = k_1h_1\,k_2h_2 = \mu(k_1, h_1)\,\mu(k_2, h_2) .$$
@@ -20,9 +20,9 @@ body: |-
   $$(x^{-1}, x)(y^{-1}, y) = \bigl(x^{-1}\, x y^{-1} x^{-1},\ xy\bigr) = \bigl((xy)^{-1},\ xy\bigr) ,$$
   so it is a homomorphism onto the kernel.
 
-  *Step 5. The count.* If $H$ and $K$ are finite, $K \rtimes_\varphi H$ has $|K| \cdot |H|$ elements. By [[grp.homs.first-isomorphism]] the image $KH$ is isomorphic to the quotient of $K \rtimes_\varphi H$ by the kernel, and by [[grp.cosets.lagrange]] that quotient has $|K| \cdot |H|$ divided by the order of the kernel, which is $|H \cap K|$ by step 4. $\blacksquare$
+  *Step 5. The count.* If $H$ and $K$ are finite, $K \rtimes_\varphi H$ has $|K| \cdot |H|$ elements by step 0. By [[grp.homs.first-isomorphism]] the image $KH$ is isomorphic to the quotient of $K \rtimes_\varphi H$ by the kernel, and by [[grp.cosets.lagrange]] that quotient has $|K| \cdot |H|$ divided by the order of the kernel, which is $|H \cap K|$ by step 4. $\blacksquare$
 
-  *Remark.* No hypothesis on $H \cap K$ is used. When $H \cap K = \lbrace e \rbrace$ the map is injective, and $KH$ is an internal semidirect product of $K$ by $H$.
+  *Remark.* No hypothesis on $H \cap K$ is used. When $H \cap K = \lbrace e \rbrace$ the map is injective, so it is an isomorphism of $K \rtimes_\varphi H$ onto $KH$. Then $K$ is normal in $KH$, since $K$ and $H$ both normalise it, $KH$ is the product of $K$ and $H$, and the two meet in $e$: $KH$ is an internal semidirect product of $K$ by $H$, and $\mu$ is the isomorphism of [[grp.products.internal-semidirect-multiplication-isomorphism]].
 source:
   path: library/evidence/uniform-fibres.md
   original: true
@@ -31,12 +31,21 @@ references:
 - grp.homs.kernel-image-subgroups
 - grp.homs.first-isomorphism
 - grp.cosets.lagrange
+- grp.homs.automorphism-group
+- grp.products.semidirect-product-is-a-group
+- grp.products.internal-semidirect-multiplication-isomorphism
 proves: grp.products.multiplication-from-semidirect
 requires:
 - atom: grp.products.semidirect-product
   capability: apply
   reason: Step 0 checks that conjugation is an action by automorphisms and step 1 multiplies in the semidirect
     product.
+- atom: grp.homs.automorphism-group
+  capability: apply
+  reason: Step 0 composes the conjugations phi_h and phi_h' in Aut(K).
+- atom: grp.products.semidirect-product-is-a-group
+  capability: apply
+  reason: Step 0 concludes that K x|_phi H is a group of order |K||H|, used in steps 1 and 5.
 - atom: grp.cosets.normaliser
   capability: apply
   reason: Conjugation by elements of H, and of their inverses, maps K onto K.
@@ -83,4 +92,5 @@ lean:
     H ->* MulAut K, the multiplication homomorphism from K x|_phi H with the coordinate rearrangement
     of step 1, image KH = HK, kernel {(x^-1, x)} isomorphic to H n K, the quotient, and the count for
     finite H and K. Mathlib''s semidirect product has the same factor order and multiplication as the
-    definition atom.'
+    definition atom; step 0 uses Mathlib''s normaliser-to-automorphism homomorphism rather than repeating
+    the calculation. The closing remark on internal semidirect products is not formalised.'

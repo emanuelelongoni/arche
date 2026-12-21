@@ -7,11 +7,11 @@ body: |-
 
   $$|D| = \sum_{y \in f(D)} |f^{-1}(y)| .$$
 
-  When every non-empty fibre has the same size $m$, the sum has $|f(D)|$ equal terms and becomes a product, $|D| = |f(D)| \cdot m$. Read one way this counts $D$; read the other way it counts the image, $|f(D)| = |D| / m$, or shows that $m$ divides $|D|$.
+  When $D$ is non-empty and every non-empty fibre has the same size $m$, then $m \ge 1$ and the sum has $|f(D)|$ equal terms and becomes a product, $|D| = |f(D)| \cdot m$. Read one way this counts $D$; read the other way it counts the image, $|f(D)| = |D| / m$, or shows that $m$ divides $|D|$.
 
   *Cue.* A set to be counted, often a group or a set of pairs, with a natural map out of it whose fibres can be recognised. A formula of the form "size of the domain $=$ size of the image $\times$ size of a fibre": Lagrange's theorem, orbit–stabiliser, the order of the image of a homomorphism, the product formula $|HK| \cdot |H \cap K| = |H| \cdot |K|$.
 
-  *What it needs.* That the fibres have one size is not part of the move. It is proved separately, usually by recognising each fibre as a coset of one subgroup ([[tech.fibres-are-cosets]]) and translating one coset onto another ([[tech.translate-by-an-element]]). Without equal fibres the move still gives the sum, but no product.
+  *What it needs.* That the fibres have one size is not part of the move. It is proved separately when it holds. For an orbit map or a homomorphism each fibre is a coset of one subgroup ([[tech.fibres-are-cosets]]), and one coset is translated onto another ([[tech.translate-by-an-element]]); for the multiplication map of two subgroups $H$ and $K$, which need not be a homomorphism, each fibre is put in bijection with $H \cap K$ directly. Without equal fibres the move still gives the sum, but no product.
 
   *Instances.*
 
@@ -27,12 +27,11 @@ details:
   id: tech.count-by-fibres
   name: Count by fibres
   move: Count a finite set by the fibres of a map out of it, |D| = sum over the image of the fibre sizes; when
-    every non-empty fibre has the same size m, |D| = |image| · m.
+    D is non-empty and every non-empty fibre has the same size m, |D| = |image| · m.
   cue: A set to be counted, often a group or a set of pairs, with a natural map out of it whose fibres can
     be recognised, typically as cosets of one subgroup; a formula domain = image × fibre.
   instances:
   - x.grp.order.sets-families-multisets.06
-  - x.grp.order.sets-families-multisets.08
   - grp.actions.orbit-stabiliser.proof-count-fibres
   - grp.homs.order-of-image.proof-count-the-fibres
   - grp.cosets.product-formula.proof-fibres-of-multiplication
@@ -59,13 +58,13 @@ steps:
 - id: partition
   output: The non-empty fibres of f partition D, so |D| is the sum of their sizes over the image.
 - id: equal
-  output: Each non-empty fibre has the same size m, shown separately, often because each fibre is a coset of one subgroup.
-  technique: tech.fibres-are-cosets
+  output: If it holds, each non-empty fibre has the same size m, shown by a separate argument, for example as cosets
+    of one subgroup for an orbit map or a homomorphism. Without it the move stops at the sum.
 - id: product
   after:
   - partition
   - equal
-  output: The sum has |f(D)| terms equal to m, so |D| = |f(D)| · m.
+  output: When D is non-empty and the fibres have equal size m, the sum has |f(D)| terms equal to m, so |D| = |f(D)| · m.
 relations:
 - relation: catalogue-instance
   target: grp.actions.orbit-stabiliser.proof-count-fibres
@@ -82,10 +81,8 @@ relations:
   reason: The proof counts a finite group by a homomorphism, whose fibres are the cosets of the kernel.
 - relation: catalogue-instance
   target: x.grp.order.sets-families-multisets.06
-  reason: The technique author lists this mathematical unit as an instance of the move.
-- relation: catalogue-instance
-  target: x.grp.order.sets-families-multisets.08
-  reason: The technique author lists this mathematical unit as an instance of the move.
+  reason: In part (b), map each surjection from 4 points onto 3 to the unique point whose fibre has two elements;
+    each of the three fibres of this map has 6 · 2 = 12 surjections, so there are 3 · 12 = 36.
 - relation: confusable-with
   target: tech.count-two-ways
   reason: The technique catalogue identifies these moves as easily confused.

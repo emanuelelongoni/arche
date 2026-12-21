@@ -13,6 +13,8 @@ assumes:
   - {atom: grp.actions.orbits-partition, capability: apply}
   - {atom: grp.cosets.coset-equality, capability: apply}
   - {atom: grp.cosets.double-coset, capability: read}
+  - {atom: grp.cosets.index, capability: read}
+  - {atom: grp.order.uniform-fibres, capability: state}
   - {atom: grp.actions.fixed-points, capability: read}
   - {atom: grp.actions.conjugation-action, capability: read}
 ---
@@ -99,13 +101,15 @@ We said that neither of the two maps out of $F$ has uniform fibres. There is a t
 
 $$F \longrightarrow \lbrace \text{orbits} \rbrace, \qquad (g, x) \longmapsto G \cdot x .$$
 
-The fibre of this map over an orbit $O$ consists of the marks in the columns of $O$, and section 2 found that there are $|G|$ of them, whatever the orbit.
-
 ::check check-06
 
-So the count of orbits is a count by uniform fibres after all. The equation $|F| = N \cdot |G|$ is a product of the familiar kind: a set, a map onto the set of orbits, and fibres all of one size. The map was simply not one of the two that the definition of $F$ offers. And the first projection, whose fibres are as irregular as one pleases, serves only to compute $|F|$.
+The fibre of the third map over an orbit $O$ consists of the marks in the columns of $O$, and section 2 found that there are $|G|$ of them, whatever the orbit. So the count of orbits is a count by uniform fibres after all, and the principle is the one that has served throughout.
 
-It is worth asking how far the resemblance to the earlier quotients goes, and the answer is: as far as the sizes, and no further. The fibre over $O$ is the disjoint union of the stabilisers $G_y$ of the points $y$ of $O$. Fix a point $x$ of $O$. The group $G$ is also a disjoint union over the points of $O$: of the sets $\lbrace a \in G : a \cdot x = y \rbrace$, one for each $y \in O$, which are the fibres of the map $a \mapsto a \cdot x$ and are the left cosets of $G_x$. If $t \cdot x = y$, then $g \mapsto gt$ carries $G_y$ bijectively onto $\lbrace a : a \cdot x = y \rbrace$. For if $g$ fixes $y$ then $gt \cdot x = g \cdot y = y$; and if $a \cdot x = y$ then $at^{-1}$ fixes $y$. So a choice of one such $t$ for every $y \in O$ matches the fibre over $O$ with $G$, piece by piece. But the matching depends on $x$ and on every one of those choices, and no single subgroup moves the fibre about freely and transitively, as $H \cap K$ moved the expressions of an element of $HK$. The fibres over the orbits are equal in size because orbit and stabiliser are in balance at each point separately.
+::atom grp.order.uniform-fibres
+
+The equation $|F| = N \cdot |G|$ is part 2 of the proposition, with $m = |G|$: a set, a map onto the set of orbits, and fibres all of one size. The map was simply not one of the two that the definition of $F$ offers. And the first projection, whose fibres are as irregular as one pleases, serves only to compute $|F|$.
+
+It is worth asking how far the resemblance to the earlier quotients goes, and the answer is: as far as the sizes, and no further. The fibre over $O$ is the disjoint union of the stabilisers $G_y$ of the points $y$ of $O$. Fix a point $x$ of $O$. The group $G$ is also a disjoint union over the points of $O$: of the sets $\lbrace a \in G : a \cdot x = y \rbrace$, one for each $y \in O$, which are the fibres of the orbit map $a \mapsto a \cdot x$ and are the left cosets of $G_x$. If $t \cdot x = y$, then $g \mapsto gt$ carries $G_y$ bijectively onto $\lbrace a : a \cdot x = y \rbrace$. For if $g$ fixes $y$ then $gt \cdot x = g \cdot y = y$; and if $a \cdot x = y$ then $at^{-1}$ fixes $y$. So a choice of one such $t$ for every $y \in O$ matches the fibre over $O$ with $G$, piece by piece. That is a family of bijections of the kind part 1 of the proposition speaks of, and the proposition's warning applies in full: the matching depends on $x$ and on every one of those choices, and no single subgroup moves the fibre about freely and transitively, as $H \cap K$ moved the expressions of an element of $HK$. The fibres over the orbits are equal in size because orbit and stabiliser are in balance at each point separately.
 
 The theorem has a second proof, which begins from the third map and does not find it at the end.
 

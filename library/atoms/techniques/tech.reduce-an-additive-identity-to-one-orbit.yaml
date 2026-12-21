@@ -16,10 +16,6 @@ relations:
 - relation: catalogue-instance
   target: grp.actions.orbit-counting.proof-reduce-to-one-orbit
   reason: The fixed point average contributes one per orbit.
-- relation: confusable-with
-  target: tech.sum-over-orbits
-  reason: Summing a given function requires only one decomposition. Reduction of an identity needs additivity
-    on both sides.
 - relation: uses
   target: tech.count-two-ways
   reason: In the counting example fixing pairs on a single orbit are counted by element and by point.
@@ -32,8 +28,7 @@ details:
     the two sides be added over invariant pieces?
   instances:
   - grp.actions.orbit-counting.proof-reduce-to-one-orbit
-  near:
-  - tech.sum-over-orbits
+  near: []
 components:
 - tech.sum-over-orbits
 parts:
@@ -55,6 +50,8 @@ body: |-
 
   Let $F$ and $J$ take values in an additive commutative monoid. Check agreement on the empty set and check separately that each quantity adds over disjoint invariant unions. If one side is an average over a finite group, use the same denominator $|G|$ on every piece.
 
+  Summing a single function by [[tech.sum-over-orbits]] requires one decomposition. To reduce an identity we need additivity on both sides.
+
   Now every nonempty finite $G$-set $X$ is a disjoint union of its orbits, each transitive. Prove $F(O)=J(O)$ for a single arbitrary orbit $O$. Adding these equalities yields $F(X)=J(X)$.
 
   *In use*
@@ -73,3 +70,4 @@ steps:
   technique: tech.sum-over-orbits
 references:
 - grp.actions.orbit-counting.proof-reduce-to-one-orbit
+- tech.sum-over-orbits

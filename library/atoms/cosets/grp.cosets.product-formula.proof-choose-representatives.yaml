@@ -3,29 +3,32 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of the finite count $|HK| = |H| \cdot |K| / |H \cap K|$ ([[grp.cosets.finite-subgroup-product-cardinality]]), by choosing representatives.**
+  *The idea*
 
-  *Idea.* Choose one element of $H$ from each left coset of $H \cap K$. Every element of $HK$ is then one of the chosen elements times an element of $K$, in exactly one way, so $HK$ is counted as a product of two sets.
+  Let $H$ and $K$ be finite subgroups of a group $G$. Choose one element of $H$ from each left coset of $H \cap K$. Every element of $HK$ is then one of the chosen elements times an element of $K$, in exactly one way, so $HK$ is counted as a product of two sets.
 
-  Let $H$ and $K$ be finite subgroups of a group $G$.
+  *The argument*
 
-  *Step 1. Choose representatives.* Let $T$ be a left transversal of $H \cap K$ in $H$: one element from each left coset ([[grp.cosets.transversal]]). It has $[H : H \cap K]$ elements.
+  *Step 1.* A set of representatives has $[H : H \cap K]$ elements. Let $T$ be a left transversal of $H \cap K$ in $H$: one element from each left coset ([[grp.cosets.transversal]]). Sending $t$ to its coset $t(H \cap K)$ is a bijection from $T$ to the set of these cosets ([[grp.cosets.transversal-unique-factorisation]]), so $|T| = [H : H \cap K]$.
 
-  *Step 2. Factor through them.* By [[grp.cosets.product-through-transversals]], $(t, k) \mapsto tk$ is a bijection $T \times K \to HK$. So
+  *Step 2.* The set $HK$ has $[H : H \cap K] \cdot |K|$ elements. By [[grp.cosets.product-through-transversals]], $(t, k) \mapsto tk$ is a bijection $T \times K \to HK$. So
   $$|HK| = |T| \cdot |K| = [H : H \cap K] \cdot |K| .$$
 
-  *Step 3. Lagrange in $H$.* By [[grp.cosets.lagrange]] applied to the subgroup $H \cap K$ of the finite group $H$, $[H : H \cap K] = |H| / |H \cap K|$, which gives the formula. $\blacksquare$
+  *Step 3.* The index is a quotient of orders. By [[grp.cosets.lagrange]] applied to the subgroup $H \cap K$ of the finite group $H$, $[H : H \cap K] = |H| / |H \cap K|$, which gives the formula. $\blacksquare$
 
-  *Remarks.* The choice of $T$ is free and the count does not depend on it. If $H \cap K$ had a complement in $H$, a subgroup $C$ of $H$ with $C \cap (H \cap K) = \lbrace e \rbrace$ and $C(H \cap K) = H$, then $C$ would be a left transversal of $H \cap K$ in $H$ that is also a subgroup, and the bijection $C \times K \to HK$ would be the subgroup counterpart of extending a basis of an intersection. Such a complement need not exist, already for the subgroup of order $2$ in a cyclic group of order $4$, since every non-trivial subgroup of that group contains its element of order $2$ ([[grp.abelian.false-every-subgroup-is-a-summand.witness]]); a transversal always exists, and it is all the count needs.
+  *Remarks*
+
+  The choice of $T$ is free and the count does not depend on it. If $H \cap K$ had a complement in $H$, a subgroup $C$ of $H$ with $C \cap (H \cap K) = \lbrace e \rbrace$ and $C(H \cap K) = H$, then $C$ would be a left transversal of $H \cap K$ in $H$ that is also a subgroup, and the bijection $C \times K \to HK$ would be the subgroup counterpart of extending a basis of an intersection. Such a complement need not exist, already for the subgroup of order $2$ in a cyclic group of order $4$, since every non-trivial subgroup of that group contains its element of order $2$ ([[grp.abelian.false-every-subgroup-is-a-summand.witness]]). A transversal always exists, and it is all the count needs.
 source:
   path: library/evidence/uniform-fibres.md
   original: true
 references:
-- grp.cosets.finite-subgroup-product-cardinality
-- grp.cosets.transversal
-- grp.cosets.product-through-transversals
-- grp.cosets.lagrange
 - grp.abelian.false-every-subgroup-is-a-summand.witness
+- grp.cosets.finite-subgroup-product-cardinality
+- grp.cosets.lagrange
+- grp.cosets.product-through-transversals
+- grp.cosets.transversal
+- grp.cosets.transversal-unique-factorisation
 proves: grp.cosets.finite-subgroup-product-cardinality
 requires:
 - atom: grp.cosets.transversal
@@ -37,15 +40,18 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Step 3 computes the index of H n K in H.
+- atom: grp.cosets.transversal-unique-factorisation
+  capability: apply
+  reason: Step 1 counts $T$ through its bijection from a transversal to the set of cosets.
 steps:
 - id: s1
-  output: 'Choose a left transversal T of H n K in H; |T| = [H : H n K].'
+  output: A left transversal $T$ of $H\cap K$ in $H$ has $[H:H\cap K]$ elements.
 - id: s2
-  output: T x K -> HK, (t,k) -> tk, is a bijection, so |HK| = |T||K|.
+  output: Multiplication identifies $T\times K$ with $HK$, so $|HK|=[H:H\cap K]\,|K|$.
   after:
   - s1
 - id: s3
-  output: Lagrange in H gives |HK| = |H||K| / |H n K|.
+  output: $|HK|=|H|\,|K|/|H\cap K|$.
   after:
   - s2
 relations:
@@ -56,6 +62,35 @@ relations:
 lean:
   declaration: Arche.Lessons.Cosets.ProductThroughTransversals.finiteCount
   path: lean/Arche/Lessons/Cosets/ProductThroughTransversals.lean
-  scope: 'For finite H and K in an arbitrary group: chooses a left transversal of H n K in H, counts HK
-    through the bijection T x K -> HK, and applies Lagrange in H; also the case of trivial intersection. The remark on complements is not
-    formalised.'
+  scope: 'For finite H and K in an arbitrary group: chooses a left transversal of H n K in H, counts HK through
+    the bijection T x K -> HK, and applies Lagrange in H; also the case of trivial intersection. The remark
+    on complements is not formalised.'
+title: Counting with chosen representatives
+gist: A transversal of the overlap gives a bijection counting the subgroup product.
+hypotheses:
+- hypothesis: $H,K\le G$.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $H,K$ are finite.
+  used_in:
+  - s2
+  - s3
+  note: The transversal of s1 and the bijection of s2 need no finiteness. s2 reads the bijection as an equation
+    between whole numbers, and s3 applies Lagrange's theorem in the finite group $H$.
+techniques:
+- atom: tech.choose-a-transversal
+  citation: Pick one element in each coset of the intersection inside the first subgroup.
+  span:
+  - s1
+parts:
+- id: idea
+  title: The idea
+  reason: A representative absorbs all ambiguity in the first factor.
+- id: argument
+  title: The argument
+  reason: Having fixed the first factor we can count the second independently.
+- id: remarks
+  title: Remarks
+  reason: A complement of the overlap would be a transversal that is a subgroup, and none need exist.

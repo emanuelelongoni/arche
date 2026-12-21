@@ -161,7 +161,7 @@ and $(e, e) \cdot g = g$. The orbit of $g$ is the set of all $hgk^{-1}$, which i
 
 ::problem x.grp.actions.orbit-counting.09
 
-Part (a) of this problem is the example that closes the theorem, with the sizes added. Part (b) is the real exercise.
+Part (a) of this problem is small enough to check by listing the six elements. Part (b) is the real exercise.
 
 ## 5. The way out
 

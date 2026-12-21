@@ -21,3 +21,21 @@ task:
   marking: rule
   form: find-flaw
 references: []
+title: A proposed proof that stabilisers on one orbit are equal
+gist: Diagnose the error in an argument equating stabilisers on one orbit.
+cue: hinted
+difficulty:
+- notation
+exercises:
+- atom: grp.actions.stabilisers-conjugate
+  capability: explain
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The claim under examination concerns two points $x$ and $y=g\cdot x$ of one orbit.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The argument takes $h\in G_x$ and concludes $h\in G_y$.
+- atom: grp.actions.action
+  capability: read
+  reason: Steps (2) and (4) cite the second axiom of an action.

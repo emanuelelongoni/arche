@@ -3,23 +3,23 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of [[grp.actions.orbit-stabiliser-bijection]]: a bijection from cosets to points.**
+  *The idea*
 
-  *Idea.* Two elements of $G$ send $x$ to the same point exactly when they lie in the same left coset of $G_x$. So "which coset" and "which point" carry the same information.
+  Let $G$ act on $X$ on the left and let $x\in X$, with stabiliser $G_x$ and orbit $G\cdot x$. Two elements of $G$ send $x$ to the same point exactly when they lie in the same left coset of $G_x$. So "which coset" and "which point" carry the same information.
 
-  Write $H = G_x$, a subgroup by [[grp.actions.stabiliser-is-subgroup]]. For $g, h \in G$, [[grp.actions.transporter-is-coset]] gives $g \cdot x = h \cdot x$ if and only if $g \in hH$, and $g \in hH$ if and only if $gH = hH$, because two left cosets are equal as soon as they share an element ([[grp.cosets.coset-equality]]) and, conversely, if $gH = hH$ then $g = ge \in gH = hH$. So
+  *The argument*
+
+  *Step 1.* Two elements name the same coset exactly when they send $x$ to the same point. Write $H = G_x$, a subgroup by [[grp.actions.stabiliser-is-subgroup]]. For $g, h \in G$, [[grp.actions.transporter-is-coset]] gives $g \cdot x = h \cdot x$ if and only if $g \in hH$, and $g \in hH$ if and only if $gH = hH$, because two left cosets are equal as soon as they share an element ([[grp.cosets.coset-equality]]) and, conversely, if $gH = hH$ then $g = ge \in gH = hH$. So
 
   $$gH = hH \iff g \cdot x = h \cdot x . \qquad (\ast)$$
 
-  Define $\varphi$ from the set of left cosets of $H$ to $G \cdot x$ by $\varphi(gH) = g \cdot x$.
+  *Step 2.* The rule $\varphi(gH) = g \cdot x$, from the set of left cosets of $H$ to $G \cdot x$, is well defined. A coset can be written as $gH$ in many ways. If $gH = hH$ then $g \cdot x = h \cdot x$ by the forward direction of $(\ast)$, so the value does not depend on the element chosen to name the coset.
 
-  *$\varphi$ is well defined.* A coset can be written as $gH$ in many ways. If $gH = hH$ then $g \cdot x = h \cdot x$ by the forward direction of $(\ast)$, so the value does not depend on the element chosen to name the coset.
+  *Step 3.* $\varphi$ is injective. If $\varphi(gH) = \varphi(hH)$, that is $g \cdot x = h \cdot x$, then $gH = hH$ by the backward direction of $(\ast)$.
 
-  *$\varphi$ is injective.* If $\varphi(gH) = \varphi(hH)$, that is $g \cdot x = h \cdot x$, then $gH = hH$ by the backward direction of $(\ast)$.
+  *Step 4.* $\varphi$ is surjective. Every point of the orbit is $g \cdot x$ for some $g \in G$, by the definition of the orbit, and $g \cdot x = \varphi(gH)$.
 
-  *$\varphi$ is surjective.* Every point of the orbit is $g \cdot x$ for some $g \in G$, by the definition of the orbit, and $g \cdot x = \varphi(gH)$.
-
-  So the map is bijective. $\blacksquare$
+  *Step 5.* $\varphi$ is a bijection. The implication from equality of cosets to equality of destinations makes $\varphi$ well defined. The reverse implication makes it injective, and every destination in the orbit is reached by definition. Thus $\varphi:G/G_x\to G\cdot x$ is a bijection. $\blacksquare$
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 178
@@ -30,7 +30,7 @@ requires:
   capability: apply
   reason: Identifies equality of destinations.
 - atom: grp.cosets.coset-equality
-  capability: use equality criterion
+  capability: apply
   reason: Identifies equality of left cosets.
 - atom: grp.actions.stabiliser-is-subgroup
   capability: apply
@@ -43,16 +43,68 @@ references:
 - grp.cosets.coset-equality
 steps:
 - id: transporter
-  output: The fibre above h·x is hGₓ.
-  technique: tech.fibres-are-cosets
-- id: bijection
-  output: gGₓ ↦ g·x is a bijection from left cosets to the orbit.
+  output: $gG_x=hG_x$ if and only if $g\cdot x=h\cdot x$.
+- id: well-defined
+  output: The assignment $gG_x\mapsto g\cdot x$ is well defined.
   after:
   - transporter
-  technique: tech.identify-image-with-coset-space
+- id: injective
+  output: The map is injective.
+  after:
+  - transporter
+  - well-defined
+- id: surjective
+  output: The map is surjective.
+  after:
+  - well-defined
+- id: bijection
+  output: The rule $gG_x\mapsto g\cdot x$ bijects $G/G_x$ with the orbit $G\cdot x$.
+  after:
+  - injective
+  - surjective
 lean:
   path: lean/Arche/Lessons/Actions/OrbitStabiliser.lean
   declaration: Arche.Lessons.Actions.OrbitStabiliser.orbitPairing
-  scope: For any left group action and point, uses the transporter and left coset equality criterion
-    to construct the map on cosets. Gives its value on every representative and proves injectivity
-    and surjectivity. The stabiliser subgroup is supplied by Mathlib.
+  scope: For any left group action and point, uses the transporter and left coset equality criterion to construct
+    the map on cosets. Gives its value on every representative and proves injectivity and surjectivity. The
+    stabiliser subgroup is supplied by Mathlib.
+title: Matching cosets to orbit points
+gist: Sending a stabiliser coset to the destination of its representative gives a bijection onto the orbit.
+hypotheses:
+- hypothesis: G acts on X on the left
+  used_in:
+  - transporter
+  note: Only through the lemmas grp.actions.transporter-is-coset and grp.actions.stabiliser-is-subgroup.
+- hypothesis: Gₓ is a subgroup (grp.actions.stabiliser-is-subgroup)
+  used_in:
+  - transporter
+  note: The equivalence uses the coset criterion for the subgroup Gₓ.
+- hypothesis: Every point of the orbit is g·x for some g (definition of the orbit)
+  used_in:
+  - surjective
+  note: Surjectivity.
+- hypothesis: G, X or the orbit finite
+  used_in: []
+  note: Not assumed. The statement is a bijection of sets.
+- hypothesis: Lagrange's theorem
+  used_in: []
+  note: Not used; nothing is counted.
+- hypothesis: Gₓ normal in G
+  used_in: []
+  note: Not assumed, and false in general. The cosets are left cosets throughout.
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: The transporters to any destination form one coset.
+  span:
+  - transporter
+- atom: tech.identify-image-with-coset-space
+  citation: Take that coset as the unique label of the destination.
+  span:
+  - bijection
+parts:
+- id: idea
+  title: The idea
+  reason: It says in one sentence why a coset of the stabiliser and a point of the orbit carry the same information.
+- id: argument
+  title: The argument
+  reason: One equivalence is proved first, and its two directions are then spent on well-definedness and injectivity.

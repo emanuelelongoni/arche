@@ -3,15 +3,21 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of the lemma.**
+  *The idea*
 
-  *Idea.* An element $g$ carries $x$ to $h \cdot x$ exactly when $h^{-1} g$ carries $x$ to itself.
+  Let $G$ act on $X$ on the left, let $x\in X$ and $h\in G$, and put $y=h\cdot x$. An element $g$ carries $x$ to $h \cdot x$ exactly when $h^{-1} g$ carries $x$ to itself.
 
-  Let $g \in G$. Acting by $h^{-1}$ on both sides of the equation $g \cdot x = h \cdot x$ gives $(h^{-1} g) \cdot x = (h^{-1} h) \cdot x = x$; acting by $h$ on both sides of $(h^{-1} g) \cdot x = x$ gives back $g \cdot x = h \cdot x$. So
+  *The argument*
 
-  $$g \cdot x = h \cdot x \iff (h^{-1} g) \cdot x = x \iff h^{-1} g \in G_x \iff g \in h G_x .$$
+  *Step 1.* Every element carrying $x$ to $y$ lies in $hG_x$. Let $g \in G$ with $g\cdot x=y$, so that $g\cdot x=h\cdot x$. Acting by $h^{-1}$ on both sides and using the two laws of an action ([[grp.actions.action]]) gives
+  $$(h^{-1}g)\cdot x=h^{-1}\cdot(g\cdot x)=h^{-1}\cdot(h\cdot x)=(h^{-1}h)\cdot x=e\cdot x=x.$$
+  Thus $h^{-1}g$ belongs to $G_x$ ([[grp.actions.stabiliser]]). Calling this element $s$, we have $h^{-1}g=s$, which is the same as $g=hs$ with $s\in G_x$; so $g\in hG_x$.
 
-  The last step holds because $h^{-1} g = k$ with $k \in G_x$ is the same as $g = hk$ with $k \in G_x$. $\blacksquare$
+  *Step 2.* Every element of $hG_x$ carries $x$ to $y$, so the transporter equals $hG_x$. Take $g=hs$ with $s\in G_x$. Acting by $h$ on both sides of $s\cdot x=x$ gives $g\cdot x=h\cdot(s\cdot x)=h\cdot x=y$. This inclusion uses the second law of an action alone and would still hold for a monoid. With Step 1, the set of elements carrying $x$ to $y$ is exactly $hG_x$.
+
+  The two steps together are the chain
+  $$g \cdot x = h \cdot x \iff (h^{-1} g) \cdot x = x \iff h^{-1} g \in G_x \iff g \in h G_x ,$$
+  read from left to right in Step 1 and from right to left in Step 2. $\blacksquare$
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 164
@@ -42,17 +48,45 @@ requires:
   reason: The target expresses the answer as a left coset.
 steps:
 - id: undo
-  technique: tech.undo-one-solution
-  inputs:
-  - h·x = y
-  - g·x = y
-  output: h⁻¹g ∈ Gₓ
+  output: If $g\cdot x=y$, then $h^{-1}g\in G_x$.
 - id: recover
+  output: The transporter equals $hG_x$.
   after:
   - undo
-  output: g ∈ hGₓ, with the reverse implication by acting with h
 lean:
   path: lean/Arche/Lessons/Actions/OrbitStabiliser.lean
   declaration: Arche.Lessons.Actions.OrbitStabiliser.transporter
-  scope: For any left group action, point x and element h, undo h and recover the original equality
-    to identify the full set of moves sending x to h · x with the left coset of the stabiliser.
+  scope: For any left group action, point x and element h, undo h and recover the original equality to identify
+    the full set of moves sending x to h · x with the left coset of the stabiliser.
+title: A transporter is a stabiliser coset by translation
+gist: All elements carrying one point to another form a left coset of the source stabiliser.
+hypotheses:
+- hypothesis: $h\cdot x=y$
+  used_in:
+  - undo
+  - recover
+  note: This identifies the prescribed destination.
+- hypothesis: $h$ has an inverse in $G$.
+  used_in:
+  - undo
+  note: Acting by the inverse brings the destination back to the source and gives the factorisation.
+- hypothesis: The identity acts trivially.
+  used_in:
+  - undo
+  note: After undoing the action of h the identity fixes x.
+- hypothesis: The action respects products.
+  used_in:
+  - undo
+  - recover
+  note: Products act by composition in both inclusions.
+techniques:
+- atom: tech.undo-one-solution
+  citation: Apply the inverse of one transporter to compare every other solution with it.
+  span: whole
+parts:
+- id: idea
+  title: The idea
+  reason: A known transporter turns the destination condition into a fixing condition.
+- id: argument
+  title: The argument
+  reason: The two inclusions are kept apart because only the first needs the inverse of $h$.

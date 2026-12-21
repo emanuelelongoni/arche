@@ -3,58 +3,91 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of [[grp.cosets.product-through-transversals]], by factoring the letter from $H$ through $T$.**
+  *The idea*
 
-  *Idea.* Write the letter from $H$ as a representative times an element of $H \cap K$, and move that element into the letter from $K$. Two such expressions of one element differ by an element of $H \cap K$, which cannot change the representative.
+  Let $H,K$ be subgroups of a group $G$, let $T$ be a left transversal of $H \cap K$ in $H$ and, for part 2, $S$ a right transversal of $H \cap K$ in $K$. Write the letter from $H$ as a representative times an element of $H \cap K$, and move that element into the letter from $K$. Two such expressions of one element differ by an element of $H \cap K$, which cannot change the representative.
 
-  *Step 1. Every element of $HK$ is some $tk$.* Let $hk \in HK$. Since $T$ is a left transversal of $H \cap K$ in $H$, there are $t \in T$ and $x \in H \cap K$ with $h = tx$ ([[grp.cosets.transversal]]). Then $hk = t(xk)$, and $xk \in K$.
+  *The argument*
 
-  *Step 2. In only one way.* Suppose $tk = t'k'$ with $t, t' \in T$ and $k, k' \in K$. By [[grp.cosets.product-fibres]] there is $y \in H \cap K$ with $t' = ty$ and $k' = y^{-1}k$. So $t'$ lies in the left coset $t(H \cap K)$. A transversal has exactly one element in each left coset, so $t' = t$, hence $y = e$ and $k' = k$. This proves part 1.
+  *Step 1.* Every product can be written as $tk$. Let $hk \in HK$. Since $T$ is a left transversal of $H \cap K$ in $H$, there are $t \in T$ and $x \in H \cap K$ with $h = tx$ ([[grp.cosets.transversal-unique-factorisation]]). Then $hk = t(xk)$, and $xk \in K$.
 
-  *Step 3. Splitting the letter from $K$.* Since $S$ is a right transversal of $H \cap K$ in $K$, the map $(H \cap K) \times S \to K$, $(x, s) \mapsto xs$, is a bijection ([[grp.cosets.transversal]]).
+  *Step 2.* This expression is unique. Suppose $tk = t'k'$ with $t, t' \in T$ and $k, k' \in K$. By [[grp.cosets.product-fibres]] there is $y \in H \cap K$ with $t' = ty$ and $k' = y^{-1}k$. So $t'$ lies in the left coset $t(H \cap K)$. A transversal has exactly one element in each left coset ([[grp.cosets.transversal]]), so $t' = t$, hence $y = e$ and $k' = k$. Thus multiplication identifies $T\times K$ with $HK$.
 
-  *Step 4. Composing.* The map of part 2 is the bijection $(t, x, s) \mapsto (t, xs)$ from $T \times (H \cap K) \times S$ to $T \times K$, given by step 3, followed by the bijection of part 1. So it is a bijection.
+  *Step 3.* The second factor splits uniquely using a right transversal. Since $S$ is a right transversal of $H \cap K$ in $K$, the map $(H \cap K) \times S \to K$, $(x, s) \mapsto xs$, is a bijection ([[grp.cosets.transversal-unique-factorisation]]).
 
-  *Step 5. The count.* If $H$ and $K$ are finite, part 1 gives $|HK| = |T| \cdot |K|$, and $|T| = [H : H \cap K]$ because $t \mapsto t(H \cap K)$ is a bijection from $T$ to the left cosets of $H \cap K$ in $H$. $\blacksquare$
+  *Step 4.* The two bijections give a bijection on triples. First use the bijection $(t, x, s) \mapsto (t, xs)$ from $T \times (H \cap K) \times S$ to $T \times K$. Then multiply $t$ and $xs$. Each map is bijective, so their composite $(t,x,s)\mapsto txs$ is bijective.
+
+  *Step 5.* The finite count is $[H:H\cap K]|K|$. If $H$ and $K$ are finite, the unique expression $tk$ gives $|HK| = |T| \cdot |K|$, and $|T| = [H : H \cap K]$ because $t \mapsto t(H \cap K)$ is a bijection from $T$ to the left cosets of $H \cap K$ in $H$. $\blacksquare$
 source:
   path: library/evidence/uniform-fibres.md
   original: true
 references:
+- grp.cosets.product-fibres
 - grp.cosets.product-through-transversals
 - grp.cosets.transversal
-- grp.cosets.product-fibres
+- grp.cosets.transversal-unique-factorisation
 proves: grp.cosets.product-through-transversals
 requires:
 - atom: grp.cosets.transversal
   capability: apply
-  reason: Steps 1 and 3 use unique factorisation through a left and a right transversal; step 2 uses one
-    element per coset.
+  reason: Step 2 uses that $T$ has only one element in each left coset of $H\cap K$ in $H$.
 - atom: grp.cosets.product-fibres
   capability: apply
   reason: Step 2 describes two expressions tk = t'k' of one element.
 - atom: grp.cosets.index
   capability: read
   reason: Step 5 counts the left cosets of H n K in H.
+- atom: grp.cosets.transversal-unique-factorisation
+  capability: apply
+  reason: Steps 1 and 3 write $h=tx$ through the left transversal $T$ and $k=xs$ through the right transversal
+    $S$.
 steps:
 - id: s1
-  output: h = tx with t in T and x in H n K, so hk = t(xk).
+  output: Every product can be written as $tk$.
 - id: s2
-  output: tk = t'k' forces t' in t(H n K), so t' = t and k' = k.
+  output: This expression is unique.
   after:
   - s1
 - id: s3
-  output: (x, s) -> xs is a bijection (H n K) x S -> K.
+  output: The second factor splits uniquely using a right transversal.
 - id: s4
-  output: (t, x, s) -> txs is the composite of two bijections.
+  output: The two bijections give a bijection on triples.
   after:
   - s2
   - s3
 - id: s5
-  output: 'For finite H and K, |HK| = [H : H n K] |K|.'
+  output: The finite count is $[H:H\cap K]|K|$.
   after:
   - s2
 lean:
   declaration: Arche.Lessons.Cosets.ProductThroughTransversals.productThroughTransversals
   path: lean/Arche/Lessons/Cosets/ProductThroughTransversals.lean
-  scope: 'Follows steps 1 to 5: multiplySurjective, multiplyInjective (through the overlap identity of
-    the product-fibres lemma, proved locally), splitK, partTwo, and count.'
+  scope: 'Follows steps 1 to 5: multiplySurjective, multiplyInjective (through the overlap identity of the
+    product-fibres lemma, proved locally), splitK, partTwo, and count.'
+title: Splitting the first factor
+gist: A transversal in the first subgroup gives a unique representative times a member of the second subgroup.
+hypotheses:
+- hypothesis: $H,K\le G$
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s5
+- hypothesis: $T$ is a left transversal in $H$
+  used_in:
+  - s1
+  - s2
+  - s5
+- hypothesis: $S$ is a right transversal in $K$
+  used_in:
+  - s3
+- hypothesis: $H,K$ are finite for the count
+  used_in:
+  - s5
+parts:
+- id: idea
+  title: The idea
+  reason: Any ambiguity in the first factor belongs to the overlap.
+- id: argument
+  title: The argument
+  reason: Absorb that ambiguity before testing uniqueness.

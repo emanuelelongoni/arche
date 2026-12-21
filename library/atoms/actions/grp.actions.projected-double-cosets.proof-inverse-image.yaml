@@ -1,0 +1,70 @@
+id: grp.actions.projected-double-cosets.proof-inverse-image
+kind: proof
+cluster: actions
+status: draft
+title: Recovering an orbit by inverse image
+gist: Projection and full inverse image pair double cosets bijectively with subgroup orbits.
+requires:
+- atom: grp.actions.projected-double-cosets
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.actions.double-cosets
+  capability: apply
+  reason: Project the two-sided orbits.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Identify all elements with a given label.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.actions.projected-double-cosets
+steps:
+- id: project
+  output: $\pi(HgK)=H\cdot gK$.
+- id: recover
+  output: $\pi^{-1}(H\cdot gK)=HgK$.
+  after:
+  - project
+- id: inverse
+  output: The two assignments are inverse bijections.
+  after:
+  - project
+  - recover
+hypotheses:
+- hypothesis: $H,K\le G$
+  used_in:
+  - project
+  - recover
+  - inverse
+techniques:
+- atom: tech.double-inclusion
+  citation: Containment in each direction identifies the full preimage with a double coset.
+  span:
+  - recover
+parts:
+- id: idea
+  title: The idea
+  reason: Projection forgets just the right factor.
+- id: argument
+  title: The argument
+  reason: Recovering every element of each projected piece proves that no two pieces have merged.
+body: |-
+  *The idea*
+
+  Let $H,K\le G$, let $H$ act on $G/K$ by $h\cdot gK=hgK$, and write $\pi:G\to G/K$ for the map $g\mapsto gK$, which gives each element its coset as a label. The coset label forgets the second factor. To reverse that loss, include the whole fibre of every label.
+
+  *The argument*
+
+  *Step 1.* $\pi(HgK)=H\cdot gK$. For $hgk$ in the orbit of [[grp.actions.double-cosets]], the label is $hgK$. Every such label occurs by taking $k=e$.
+
+  *Step 2.* $\pi^{-1}(H\cdot gK)=HgK$. By [[grp.cosets.coset-equality]], $\pi(x)=hgK$ means exactly $x=hgk$ for some $k\in K$.
+
+  *Step 3.* The two assignments are inverse bijections. Begin with a double coset. Its projection is the orbit of $gK$, whose whole inverse image is the original double coset. Conversely any orbit contains some $gK$. Its inverse image is $HgK$, whose projection gives back precisely that orbit. Neither operation depends on the choice of $g$. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Actions/Projection.lean
+  declaration: Arche.Lessons.Actions.Projection.preimage
+  scope: preimage gives the inverse image and recover the image. DoubleCosetCount.doubleCosetEquiv supplies
+    the equivalence on labels.
+references:
+- grp.actions.double-cosets
+- grp.cosets.coset-equality

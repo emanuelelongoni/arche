@@ -3,15 +3,20 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of [[grp.actions.fixing-pairs-count]].**
+  *The idea*
 
-  *Idea.* Draw $F$ as marks in a grid with a row for each element and a column for each point. The row of $g$ has $|\mathrm{Fix}(g)|$ marks and the column of $x$ has $|G_x|$ marks.
+  Let a finite group $G$ act on a finite set $X$, and let $F=\{(g,x)\in G\times X:g\cdot x=x\}$ be the set of fixing pairs. Draw $F$ as marks in a grid with a row for each element and a column for each point. The row of $g$ has $|\mathrm{Fix}(g)|$ marks and the column of $x$ has $|G_x|$ marks.
 
-  *Part 1.* For each $g \in G$, the pairs in $F$ with first entry $g$ are the pairs $(g, x)$ with $x \in \mathrm{Fix}(g)$, by the definition of $\mathrm{Fix}(g)$; there are $|\mathrm{Fix}(g)|$ of them. Every pair in $F$ has exactly one first entry, so $F$ is the disjoint union of these sets as $g$ runs over $G$, and $|F| = \sum_{g} |\mathrm{Fix}(g)|$.
+  *The argument*
 
-  *Part 2.* For each $x \in X$, the pairs in $F$ with second entry $x$ are the pairs $(g, x)$ with $g \in G_x$, by the definition of the stabiliser; there are $|G_x|$ of them. Sorting $F$ by second entries in the same way gives $|F| = \sum_{x} |G_x|$.
+  *Step 1.* Counting by rows gives part 1. For each $g \in G$, the pairs in $F$ with first entry $g$ are the pairs $(g, x)$ with $x \in \mathrm{Fix}(g)$, by the definition of $\mathrm{Fix}(g)$; there are $|\mathrm{Fix}(g)|$ of them. Every pair in $F$ has exactly one first entry, so $F$ is the disjoint union of these sets as $g$ runs over $G$, and $|F| = \sum_{g} |\mathrm{Fix}(g)|$.
 
-  *Part 3.* $G$ is finite, so [[grp.actions.orbit-stabiliser-finite-count]] gives $|G| = |G \cdot x| \cdot |G_x|$, that is $|G_x| = |G| / |G \cdot x|$, for each $x$. Substituting in part 2 gives part 3. $\blacksquare$
+  *Step 2.* Counting by columns gives part 2. For each $x \in X$, the pairs in $F$ with second entry $x$ are the pairs $(g, x)$ with $g \in G_x$, by the definition of the stabiliser; there are $|G_x|$ of them. Sorting $F$ by second entries in the same way gives $|F| = \sum_{x} |G_x|$.
+
+  *Step 3.* The column of $x$ has $|G|/|G\cdot x|$ marks. $G$ is finite, so [[grp.actions.orbit-stabiliser-finite-count]] gives $|G| = |G \cdot x| \cdot |G_x|$, that is $|G_x| = |G| / |G \cdot x|$, for each $x$.
+
+  *Step 4.* The three counts agree. Substituting the value of $|G_x|$ from Step 3 in the column sum of Step 2 gives part 3. The row sum and the column sum count the same marks, so
+  $$\sum_{g\in G}|\mathrm{Fix}(g)|=|F|=\sum_{x\in X}|G_x|=|G|\sum_{x\in X}\frac{1}{|G\cdot x|}.$$ $\blacksquare$
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 175
@@ -47,15 +52,56 @@ requires:
   reason: Replace the stabiliser order by the group order divided by the orbit size.
 steps:
 - id: rows
-  output: Each row g has |Fix(g)| pairs.
+  output: Row $g$ contains $|\mathrm{Fix}(g)|$ marks.
 - id: columns
-  output: Each column x has |Gₓ| pairs.
+  output: Column $x$ contains $|G_x|$ marks.
 - id: columnSize
-  output: Divide the finite orbit–stabiliser equation by the positive orbit size.
+  output: $|G_x|=|G|/|G\cdot x|$.
 - id: fixingPairs
-  after: [rows, columns, columnSize]
-  output: Keep both counts and factor the group order out of the sum of column sizes.
+  output: $|F|=\sum_g|\mathrm{Fix}(g)|=\sum_x|G_x|=|G|\sum_x1/|G\cdot x|$.
+  after:
+  - rows
+  - columns
+  - columnSize
 lean:
   path: lean/Arche/Lessons/Actions/OrbitCounting.lean
   declaration: Arche.OrbitCounting.fixingPairs
   scope: All three counts for a finite group acting on a finite set. The reciprocal sum is rational.
+title: Reading the incidence table
+gist: Sorting the fixing pairs by element gives the fixed-point sum, sorting them by point gives the stabiliser sum, and orbit–stabiliser turns the second into reciprocal orbit sizes.
+hypotheses:
+- hypothesis: $G$ is finite.
+  used_in:
+  - rows
+  - columns
+  - columnSize
+  note: There are finitely many rows, each column has finite size, and the orbit formula uses the finite group
+    order.
+- hypothesis: $X$ is finite.
+  used_in:
+  - rows
+  - columns
+  note: Each row has finite size and there are finitely many columns. The total is an ordinary finite count.
+- hypothesis: $G$ acts on $X$.
+  used_in:
+  - columnSize
+  note: Sorting marked cells works for any relation between finite sets. Only the replacement of a column size
+    by the orbit formula uses the action laws.
+techniques:
+- atom: tech.count-two-ways
+  citation: Sum the same marked cells first by row and then by column.
+  span:
+  - rows
+  - columns
+- atom: tech.count-by-fibres
+  citation: The projection to a point has its stabiliser as fibre.
+  span:
+  - rows
+  - columns
+parts:
+- id: idea
+  title: The idea
+  reason: A marked rectangle displays both projections at once.
+- id: argument
+  title: The argument
+  reason: It reads the grid by rows, then by columns, and only then uses that the grid comes from an action.

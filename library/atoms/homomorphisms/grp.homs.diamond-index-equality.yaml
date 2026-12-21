@@ -1,0 +1,44 @@
+id: grp.homs.diamond-index-equality
+kind: statement
+cluster: homomorphisms
+status: draft
+title: Equal indices across a subgroup diamond
+gist: When the product is a subgroup, its cosets of the second factor correspond to cosets of the intersection
+  in the first factor.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Interpret each index as a size of a coset set.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The hypothesis concerns the set of all products.
+relations:
+- relation: specialises
+  target: grp.cosets.index-of-intersection
+  reason: In the subgroup case the image is itself a coset space.
+- relation: contrasts-with
+  target: grp.homs.second-isomorphism
+  reason: A coset bijection still makes sense without quotient groups.
+- relation: specialises
+  target: grp.homs.diamond-indices
+  reason: When the product is a subgroup, the cosets meeting the first factor form the entire coset space in
+    the product.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: cosets
+  title: A coset bijection and the equality of indices
+  reason: Naming the bijection explains the equality even for infinite indices.
+body: |-
+  *A coset bijection and the equality of indices*
+
+  Let $H,K$ be subgroups of a group $G$. Suppose that $P=HK$ is a subgroup. Then
+  $$ H/(H\cap K)\longrightarrow P/K,\qquad h(H\cap K)\longmapsto hK $$
+  is a bijection of left coset sets. In particular,
+  $$ [P:K]=[H:H\cap K]. $$
+  Neither finiteness nor normality is required.
+annotations:
+  source_comparison:
+  - Extracted from [[grp.homs.diamond-indices]]. Roman, Theorem 8.1, leaves the index comparison to the reader.
+references: []

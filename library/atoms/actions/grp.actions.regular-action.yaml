@@ -2,11 +2,22 @@ id: grp.actions.regular-action
 kind: definition
 cluster: actions
 status: draft
-body: '**Definition (regular action).** The action is *regular* if it is transitive and free: there is
-  a single orbit and every stabiliser is trivial. (A regular action is also called *simply transitive*,
-  and a group of permutations acting regularly is a *regular permutation group*.)'
+body: |-
+  *The defining condition*
+
+  Let a group $G$ act on a set $X$ on the left. The action is *regular* if it is transitive and free: there is a single orbit and every stabiliser is trivial. (A regular action is also called *simply transitive*, and a group of permutations acting regularly is a *regular permutation group*.)
 source:
   path: lessons/groups/actions/03-transitive-and-regular.md
   first: 131
   last: 133
 references: []
+title: Regular actions
+gist: A regular action is both transitive and free.
+parts:
+- id: statement
+  title: The defining condition
+  reason: Freeness and transitivity together give a unique mover.
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Regularity requires a unique element carrying one given point to another.

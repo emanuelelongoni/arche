@@ -200,7 +200,7 @@ variable {G : Type*} [Group G]
 
 -- grp.cosets.index-of-intersection-divides.proof-two-towers
 theorem poincareDivisibilityByTwoTowers (H K L : Subgroup G)
-    (fk : K.index ≠ 0) (prod : (L : Set G) = (H : Set G) * (K : Set G)) :
+    (_fk : K.index ≠ 0) (prod : (L : Set G) = (H : Set G) * (K : Set G)) :
     (H ⊓ K).index * L.index = H.index * K.index ∧
       (H ⊓ K).index ∣ H.index * K.index := by
   have HL : H ≤ L := fun x hx => by
@@ -212,7 +212,6 @@ theorem poincareDivisibilityByTwoTowers (H K L : Subgroup G)
     rw [prod]
     exact Set.mem_mul.mpr ⟨1, H.one_mem, x, hx, one_mul _⟩
   have towerK := relIndex_mul_index KL
-  have relK : K.relIndex L ≠ 0 := left_ne_zero_of_mul (towerK.symm ▸ fk)
   let A := H.subgroupOf L
   let B := K.subgroupOf L
   have inside : (A : Set L) * (B : Set L) = Set.univ := by
@@ -221,7 +220,11 @@ theorem poincareDivisibilityByTwoTowers (H K L : Subgroup G)
     have xm : x.val ∈ (H : Set G) * (K : Set G) := prod ▸ x.property
     obtain ⟨h, hh, k, hk, eq⟩ := Set.mem_mul.mp xm
     exact Set.mem_mul.mpr ⟨⟨h, HL hh⟩, hh, ⟨k, KL hk⟩, hk, Subtype.ext eq⟩
-  have size := (indexInsideFirstSubgroup A B relK).2.2.mpr inside
+  -- Each B-coset has a representative in A, with no counting hypothesis.
+  let f := cosetsInsideFirstSubgroup A B
+  have onto := (cosetsInsideFirstSubgroupOntoIff A B).mpr inside
+  have size : (A ⊓ B).relIndex A = B.index :=
+    Nat.card_congr (Equiv.ofBijective f ⟨f.injective, onto⟩)
   have infInside : A ⊓ B = (H ⊓ K).subgroupOf L := by
     ext x
     rfl
@@ -231,6 +234,16 @@ theorem poincareDivisibilityByTwoTowers (H K L : Subgroup G)
     rw [← relIndex_mul_index (inf_le_left : H ⊓ K ≤ H), size, mul_comm (K.relIndex L) H.index,
       mul_assoc, towerK]
   exact ⟨equation, ⟨L.index, equation.symm⟩⟩
+
+/-- The positive factors of the finite product also give both finiteness conclusions. -/
+theorem finiteProductByTwoTowers (H K L : Subgroup G) (fh : H.index ≠ 0)
+    (fk : K.index ≠ 0) (prod : (L : Set G) = (H : Set G) * (K : Set G)) :
+    L.index ≠ 0 ∧ (H ⊓ K).index ≠ 0 ∧
+    H.index * K.index = (H ⊓ K).index * L.index ∧
+    (H ⊓ K).index ∣ H.index * K.index := by
+  obtain ⟨eq, dvd⟩ := poincareDivisibilityByTwoTowers H K L fk prod
+  have pos : (H ⊓ K).index * L.index ≠ 0 := by rw [eq]; exact mul_ne_zero fh fk
+  exact ⟨right_ne_zero_of_mul pos, left_ne_zero_of_mul pos, eq.symm, dvd⟩
 
 -- grp.cosets.coprime-indices.proof-both-indices-divide
 theorem poincareCoprimeByBothTowers (H K : Subgroup G)

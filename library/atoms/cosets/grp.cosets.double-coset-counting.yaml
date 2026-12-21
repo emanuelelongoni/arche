@@ -2,9 +2,14 @@ id: grp.cosets.double-coset-counting
 kind: statement
 cluster: cosets
 status: draft
-body: For a finite group G and subgroups H,K, choose one representative x per double coset. Then |G| is
-  the sum over x of |H||K|/|H∩xKx⁻¹|, and [G:K] is the sum of [H:H∩xKx⁻¹]. The second formula also holds
-  when [G:K] is finite and G may be infinite.
+body: |-
+  *Counting cosets*
+
+  Let $H,K$ be subgroups of a group $G$ with $[G:K]$ finite. Choose one representative in each double coset, forming a set $R$. Then $$[G:K]=\sum_{g\in R}[H:H\cap gKg^{-1}].$$
+
+  *Counting elements*
+
+  For subgroups $H,K$ of a finite group $G$ and a set $R$ containing one representative of each double coset, $$|G|=\sum_{g\in R}\frac{|H|\,|K|}{|H\cap gKg^{-1}|}.$$
 source:
   path: migration/source/blueprint/grp.cosets.yaml
 references: []
@@ -18,3 +23,15 @@ relations:
   reason: Part 1 of that theorem gives the partition of G into double cosets, so |G| is the sum of their sizes,
     and part 3 gives each size, |HgK| = |H||K|/|H ∩ gKg⁻¹|, and the sum [G:K] = Σ [H:H ∩ gKg⁻¹] over double
     coset representatives, read off the orbits of H on G/K.
+- relation: specialises
+  target: grp.actions.orbit-equation
+  reason: The orbits are those of H on G/K.
+title: Counting by double cosets
+gist: The orbits on the left coset space give a sum of relative indices.
+parts:
+- id: indices
+  title: Counting cosets
+  reason: Only the coset space needs to be finite.
+- id: orders
+  title: Counting elements
+  reason: When the group is finite each coset contributes a finite block.

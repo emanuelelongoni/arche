@@ -1,0 +1,67 @@
+id: grp.actions.homomorphism-and-orbit-map-fibres
+kind: comparison
+cluster: actions
+status: draft
+title: Kernel cosets and stabiliser cosets
+gist: Both fibre calculations undo one known image, but only the kernel is automatically normal.
+requires:
+- atom: grp.actions.transporter-is-right-coset
+  capability: apply
+  reason: Identify the subgroup for a right coset.
+- atom: grp.actions.homomorphism-as-orbit-map
+  capability: apply
+  reason: Recover the kernel as a point stabiliser.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: Express equality of images by a kernel test.
+- atom: grp.actions.transporter-is-coset.proof-translate-back
+  capability: explain
+  reason: Compare the cancellation steps.
+relations:
+- relation: same-idea-as
+  target: tech.fibres-are-cosets
+  reason: Each calculation compares two inputs with equal outputs.
+- relation: illuminates
+  target: grp.homs.fibres-of-homomorphism
+  reason: Kernel normality permits the same subgroup on both sides.
+- relation: illuminates
+  target: grp.actions.transporter-is-coset
+  reason: The translated point takes the place of the identity.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: test
+  title: Undoing one input
+  reason: The parallel tests bring out the common operation.
+- id: laws
+  title: Why the tests agree
+  reason: Two different compatibility laws justify undoing the input.
+- id: sides
+  title: Writing the fibre on the other side
+  reason: The right coset reveals where the analogy ends.
+body: |-
+  *Undoing one input*
+
+  Let $f:G\to H$ be a homomorphism and let $G$ act on a set $X$ on the left. Fix $x\in X$. For $a,b\in G$, compare
+  $$\begin{aligned}
+   f(a)=f(b)&\iff a^{-1}b\in\ker f,\\
+   a\cdot x=b\cdot x&\iff a^{-1}b\in G_x.
+  \end{aligned}$$
+  In the first calculation multiply by $f(a)^{-1}$ on the left. In the second act by $a^{-1}$. In each case $b$ belongs to the left coset represented by $a$.
+
+  *Why the tests agree*
+
+  The homomorphism satisfies $f(ug)=f(u)f(g)$. The orbit map satisfies $\omega_x(ug)=u\cdot\omega_x(g)$, which does not require multiplication of points of $X$. Taking $X=H$, $x=e_H$ and $g\cdot y=f(g)y$ in [[grp.actions.homomorphism-as-orbit-map]] turns the second test into the first.
+
+  *Writing the fibre on the other side*
+
+  Normality gives $a\ker f=(\ker f)a$. For a general action [[grp.actions.transporter-is-right-coset]] gives $aG_x=G_{a\cdot x}a$. The target stabiliser can differ from $G_x$.
+references:
+- grp.actions.homomorphism-as-orbit-map
+- grp.actions.transporter-is-right-coset
+lean:
+  path: lean/Arche/Lessons/Actions/OrbitCoordinates.lean
+  declaration: Arche.Lessons.Actions.OrbitCoordinates.tests
+  scope: tests proves both comparison tests and laws. atIdentity gives the specialisation and TransporterSides.transporterSides
+    supplies the two coset descriptions.

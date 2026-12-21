@@ -1,0 +1,79 @@
+id: grp.homs.diamond-index-equality.proof-match-cosets
+kind: proof
+cluster: homomorphisms
+status: draft
+title: Every coset in the product meets the first subgroup
+gist: Writing a representative as a product shows that its coset meets the first factor.
+requires:
+- atom: grp.homs.diamond-index-equality
+  capability: read
+  reason: This is the equality to prove.
+- atom: grp.cosets.index-of-intersection
+  capability: apply
+  reason: Identify the image of the coset injection.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Remove the second factor from a representative.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.homs.diamond-index-equality
+steps:
+- id: image
+  output: The cosets of $H\cap K$ in $H$ correspond bijectively to the left $K$-cosets meeting $H$.
+- id: product
+  output: $H,K\le P$, and the left $K$-cosets meeting $H$ are precisely the left $K$-cosets in $P$.
+  after:
+  - image
+- id: index
+  output: The indices satisfy $[P:K]=[H:H\cap K]$.
+  after:
+  - image
+  - product
+hypotheses:
+- hypothesis: $H,K\le G$
+  used_in:
+  - image
+  - product
+  - index
+- hypothesis: $P=HK$
+  used_in:
+  - product
+- hypothesis: $P$ is a subgroup
+  used_in:
+  - product
+  - index
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: The quotient of representatives lies in the second factor.
+  span:
+  - product
+parts:
+- id: idea
+  title: The idea
+  reason: The known injection reduces the index question to identifying which cosets occur.
+- id: argument
+  title: The argument
+  reason: Describing the image first by intersection with $H$ and then by containment in $P$ gives the bijection
+    before any counting.
+body: |-
+  *The idea*
+
+  Let $H,K$ be subgroups of a group $G$ and suppose $P=HK$ is a subgroup. The injection $h(H\cap K)\mapsto hK$ already accounts for the cosets meeting $H$. To compare the indices it remains to see why every coset of $K$ in $P$ meets $H$.
+
+  *The argument*
+
+  *Step 1.* The cosets of $H\cap K$ in $H$ correspond bijectively to the left $K$-cosets meeting $H$. By [[grp.cosets.index-of-intersection]] the assignment $h(H\cap K)\mapsto hK$ is well defined and injective. Its value meets $H$ at $h$. Conversely, if $xK$ meets $H$ at $h$, then $xK=hK$ by [[grp.cosets.coset-equality]], so this coset occurs as a value.
+
+  *Step 2.* Both $H$ and $K$ lie in $P$, and the left $K$-cosets meeting $H$ are precisely the left $K$-cosets in $P$. Since $h=he$ and $k=ek$, both subgroups are contained in $HK=P$. For $h\in H$ we have $hK\subseteq HK$, so a coset meeting $H$ lies in $P$. Conversely take $x\in P$. Write $x=hk$ with $h\in H$ and $k\in K$. Since $h^{-1}x=k$, [[grp.cosets.coset-equality]] gives $xK=hK$.
+
+  *Step 3.* The indices satisfy $[P:K]=[H:H\cap K]$. Since $P$ is a subgroup, the size of its set of left $K$-cosets is the index $[P:K]$. Take cardinalities in the bijection. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Homomorphisms/SecondIsomorphism.lean
+  declaration: Arche.Lessons.Homomorphisms.SecondIsomorphism.diamondCosetBijectionIfSubgroup
+  scope: The equivalence compares the two images of cosets with no finiteness assumption. It gives equality
+    of cardinalities even at infinite index. diamondIndicesByMatchedCosets also gives equality of the natural
+    indices, which use zero for infinite index.
+references:
+- grp.cosets.coset-equality
+- grp.cosets.index-of-intersection

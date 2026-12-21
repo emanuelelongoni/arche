@@ -3,25 +3,30 @@ kind: example
 cluster: actions
 status: draft
 body: |-
-  **Cosets and transporters are torsors.**
+  *A left coset as a right torsor*
 
-  *A left coset is a right torsor for the subgroup.* Let $H \le G$ and $g \in G$. The subgroup $H$ acts on the coset $gH$ on the right by $(y, h) \mapsto yh$. This lands in $gH$, since $y = gh_1$ gives $yh = g(h_1 h)$. The laws of a right action, $ye = y$ and $y(hh') = (yh)h'$, are those of the group. It is free: $yh = y$ gives $h = e$. It is transitive: for $y, y'$ in $gH$, the element $y^{-1} y'$ lies in $H$, because $y = gh_1$ and $y' = gh_2$ give $y^{-1} y' = h_1^{-1} h_2$, and it carries $y$ to $y'$. So $gH$ is a right $H$-torsor ([[grp.actions.torsor]]), and the difference of $y'$ from $y$ is $y^{-1} y'$. Choosing the point $g$ identifies $H$ with $gH$ by $h \mapsto gh$, the bijection of [[grp.cosets.cosets-same-size]]. The coset $H$ itself contains $e$, which is a natural point to choose. A coset $gH \ne H$ does not contain $e$, and each of its elements is as good a representative as any other.
+  Let $H \le G$ and $g \in G$. The subgroup $H$ acts on the coset $gH$ on the right by $(y, h) \mapsto yh$. This lands in $gH$, since $y = gh_1$ gives $yh = g(h_1 h)$. The laws of a right action, $ye = y$ and $y(hh') = (yh)h'$, are those of the group. It is free: $yh = y$ gives $h = e$. It is transitive: for $y, y'$ in $gH$, the element $y^{-1} y'$ lies in $H$, because $y = gh_1$ and $y' = gh_2$ give $y^{-1} y' = h_1^{-1} h_2$, and it carries $y$ to $y'$. So $gH$ is a right $H$-torsor ([[grp.actions.torsor]]), and the difference of $y'$ from $y$ is $y^{-1} y'$. Choosing the point $g$ identifies $H$ with $gH$ by $h \mapsto gh$, the bijection of [[grp.cosets.cosets-same-size]]. The coset $H$ itself contains $e$, which is a natural point to choose. In general the subgroup action supplies no preferred representative. Write $\lambda_g(h)=gh$. For $g'=ga$ with $a\in H$,
+  $$\lambda_{g'}(h)=(ga)h=g(ah)=\lambda_g(ah).$$
+  Thus changing the representative changes the labelling by left translation on $H$.
 
-  *A transporter is a torsor on both sides.* Let $G$ act on $X$ on the left, let $x \in X$ and let $y$ be a point of the orbit of $x$. Let $T = \lbrace g \in G : g \cdot x = y \rbrace$, the transporter from $x$ to $y$, which is the fibre of the orbit map $\omega_x$ over $y$ ([[grp.actions.orbit-map]]). It is not empty because $y$ is in the orbit.
+  *A transporter on both sides*
+
+  Let $G$ act on $X$ on the left, let $x \in X$ and let $y$ be a point of the orbit of $x$. Let $T = \lbrace g \in G : g \cdot x = y \rbrace$, the transporter from $x$ to $y$, which is the fibre of the orbit map $\omega_x$ over $y$ ([[grp.actions.orbit-map]]). It is not empty because $y$ is in the orbit.
 
   - The stabiliser $G_y$, a subgroup of $G$ ([[grp.actions.stabiliser-is-subgroup]]), acts on $T$ on the left by $(k, g) \mapsto kg$: if $g \cdot x = y$ and $k \cdot y = y$, then $(kg) \cdot x = k \cdot y = y$. The action is free, since $kg = g$ gives $k = e$. It is transitive: for $g, g' \in T$, $(g' g^{-1}) \cdot y = g' \cdot x = y$, so $g' g^{-1} \in G_y$, and it carries $g$ to $g'$.
   - The stabiliser $G_x$ acts on $T$ on the right by $(g, s) \mapsto gs$: if $s \cdot x = x$, then $(gs) \cdot x = g \cdot x = y$. The action is free, and it is transitive because $(g^{-1} g') \cdot x = g^{-1} \cdot y = x$, so $g^{-1} g' \in G_x$, and it carries $g$ to $g'$.
 
-  So $T$ is a left $G_y$-torsor and a right $G_x$-torsor, and the two actions commute: $(kg)s = k(gs)$. The right torsor is the structure of a left coset as a right torsor for its subgroup, because $T = hG_x$ for any $h \in T$ ([[grp.actions.transporter-is-coset]]); likewise $T = G_y h$. When $y = x$, the transporter is $G_x$ itself, and $e$ is a natural point to choose. When $y \ne x$, the torsor structure singles out no element of $T$, and making $T$ a torsor needed no chosen origin. The transporter can still have a single element: this happens exactly when $G_x$ is trivial, as for the two points of $C_2$ acting on itself by left multiplication.
+  So $T$ is a left $G_y$-torsor and a right $G_x$-torsor, and the two actions commute: $(kg)s = k(gs)$. The right torsor is the structure of a left coset as a right torsor for its subgroup, because $T = hG_x$ for any $h \in T$ ([[grp.actions.transporter-is-coset]]); likewise $T = G_y h$ ([[grp.actions.transporter-is-right-coset]]). When $y = x$, the transporter is $G_x$ itself, and $e$ is a natural point to choose. The two actions are defined without choosing any particular element of $T$. The transporter can still have a single element: this happens exactly when $G_x$ is trivial, as for the two points of $C_2$ acting on itself by left multiplication.
 source:
   path: library/evidence/uniform-fibres-actions.md
   original: true
 references:
-- grp.actions.torsor
-- grp.cosets.cosets-same-size
 - grp.actions.orbit-map
-- grp.actions.transporter-is-coset
 - grp.actions.stabiliser-is-subgroup
+- grp.actions.torsor
+- grp.actions.transporter-is-coset
+- grp.actions.transporter-is-right-coset
+- grp.cosets.cosets-same-size
 requires:
 - atom: grp.actions.torsor
   capability: recognise
@@ -44,18 +49,33 @@ requires:
 - atom: grp.actions.transporter-is-coset
   capability: read
   reason: Identifies the right torsor structure on a transporter with that of a left coset of the stabiliser.
+- atom: grp.actions.transporter-is-right-coset
+  capability: read
+  reason: Identifies the left torsor structure on a transporter with that of a right coset of the stabiliser of the target.
 relations:
 - relation: example-of
   target: grp.actions.torsor
-  reason: A left coset is a right torsor for the subgroup, and a transporter is a left torsor for the stabiliser of its target and a right torsor for the stabiliser of its source.
+  reason: A left coset is a right torsor for the subgroup, and a transporter is a left torsor for the stabiliser
+    of its target and a right torsor for the stabiliser of its source.
 - relation: illuminates
   target: grp.actions.transporter-is-coset
-  reason: The lemma says a transporter is a coset of the stabiliser; seen as a torsor, a transporter is a copy of the stabiliser with no element marked as the identity, which is why each of its elements can serve as the coset representative.
+  reason: The lemma says a transporter is a coset of the stabiliser; seen as a torsor, a transporter is a copy
+    of the stabiliser with no element marked as the identity, which is why each of its elements can serve as
+    the coset representative.
 lean:
   declaration: Arche.Lessons.Actions.Torsors.transporter_torsors
   path: lean/Arche/Lessons/Actions/Torsors.lean
-  scope: 'Covers the transporter part only: for any left action and two points in one orbit, the transporter
-    is nonempty, a free and transitive left set for the stabiliser of the target, and a free and transitive
-    right set (as a left action of the opposite group) for the stabiliser of the source. The Sage replay
-    grp.actions.torsor checks the two transporter actions separately, for the natural action of S_4.
-    The left-coset part and the commuting of the two actions have no formal or computational check.'
+  scope: transporter_torsors proves nonemptiness, freeness and transitivity of both transporter actions. In
+    Actions/Projection.lean, Projection.commute checks their commutation and Projection.cosetTorsor proves
+    nonemptiness, the unique right multiplier and the labelling identity for an ordinary left coset. It does
+    not construct the right coset action or prove its closure. The grp.actions.torsor Sage replay checks the
+    transporter actions separately for the natural action of S₄.
+title: Cosets and transporters as torsors
+gist: A coset admits one regular action and a transporter carries commuting actions on both sides.
+parts:
+- id: coset
+  title: A left coset as a right torsor
+  reason: The subgroup acts on its own left coset from the right, and no element of the coset is singled out by that action.
+- id: transporter
+  title: A transporter on both sides
+  reason: A transporter has a source and a target, and the stabiliser of each acts on it, from opposite sides.

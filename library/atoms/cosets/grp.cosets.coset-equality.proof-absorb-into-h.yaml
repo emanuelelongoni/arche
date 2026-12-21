@@ -3,19 +3,23 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of the criterion for equal cosets.**
+  *The idea*
 
-  *Idea.* If $a^{-1} b = h$ lies in $H$, then $b = ah$, and $h$ disappears into $H$: $bH = a(hH) = aH$.
+  Let $H$ be a subgroup of a group $G$ and $a,b\in G$. If $a^{-1} b = h$ lies in $H$, then $b = ah$, and $h$ disappears into $H$: $bH = a(hH) = aH$.
 
-  *(ii) implies (i).* Put $h = a^{-1} b \in H$. Then $b = ah$, so $bH = (ah)H = a(hH) = aH$, by rules 1 and 5 of [[grp.cosets.set-product-laws]].
+  *The argument*
 
-  *(i) implies (iii).* $b = be \in bH = aH$.
+  The statement lists four conditions for left cosets: (i) $aH = bH$; (ii) $a^{-1} b \in H$; (iii) $b \in aH$; (iv) $a \in bH$. Steps 1 to 3 prove that (ii) implies (i), that (i) implies (iii) and that (iii) implies (ii). Step 4 adds (iv), and Step 5 repeats the argument for right cosets.
 
-  *(iii) implies (ii).* If $b = ah$ with $h \in H$, then $a^{-1} b = h \in H$.
+  *Step 1.* If $a^{-1}b\in H$, then $bH=aH$. Put $h = a^{-1} b \in H$. Then $b = ah$, so $bH = (ah)H = a(hH) = aH$, by rules 1 and 5 of [[grp.cosets.set-product-laws]].
 
-  *(ii) is equivalent to (iv).* $a^{-1} b \in H$ holds exactly when its inverse $b^{-1} a$ lies in $H$, because $H$ contains the inverse of each of its elements. By the equivalence of (ii) and (iii) with $a$ and $b$ exchanged, $b^{-1} a \in H$ holds exactly when $a \in bH$.
+  *Step 2.* If $aH=bH$, then $b\in aH$. Indeed $b = be \in bH = aH$.
 
-  *Right cosets.* If $k = a b^{-1} \in H$ then $a = kb$, so $Ha = H(kb) = (Hk)b = Hb$. If $Ha = Hb$ then $b = eb \in Hb = Ha$. If $b = ha$ with $h \in H$ then $a b^{-1} = a a^{-1} h^{-1} = h^{-1} \in H$. Finally $a \in Hb$ means $a = kb$ for some $k \in H$, that is, $a b^{-1} \in H$. $\blacksquare$
+  *Step 3.* If $b\in aH$, then $a^{-1}b\in H$. If $b = ah$ with $h \in H$, then $a^{-1} b = h \in H$.
+
+  *Step 4.* The condition $a^{-1}b\in H$ is also equivalent to $a\in bH$. The element $a^{-1} b$ lies in $H$ exactly when its inverse $b^{-1} a$ does, because $H$ contains the inverse of each of its elements. By the equivalence of (ii) and (iii) with $a$ and $b$ exchanged, $b^{-1} a \in H$ holds exactly when $a \in bH$.
+
+  *Step 5.* $Ha=Hb$, $ab^{-1}\in H$, $b\in Ha$ and $a\in Hb$ are equivalent. If $k = a b^{-1} \in H$ then $a = kb$, so $Ha = H(kb) = (Hk)b = Hb$. If $Ha = Hb$ then $b = eb \in Hb = Ha$. If $b = ua$ with $u \in H$ then $a b^{-1} = a a^{-1} u^{-1} = u^{-1} \in H$. Finally $a \in Hb$ means $a = kb$ for some $k \in H$, that is, $a b^{-1} \in H$. $\blacksquare$
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 247
@@ -39,3 +43,67 @@ requires:
 - atom: grp.cosets.set-product-laws
   capability: apply
   reason: A subgroup absorbs multiplication by each of its members on either side.
+title: Testing equality by absorption
+gist: Absorbing a subgroup element turns the membership test into equality of cosets on either side.
+steps:
+- id: s1
+  output: If $a^{-1}b\in H$, then $bH=aH$.
+- id: s2
+  output: If $aH=bH$, then $b\in aH$.
+- id: s3
+  output: If $b\in aH$, then $a^{-1}b\in H$.
+- id: s4
+  output: The condition $a^{-1}b\in H$ is also equivalent to $a\in bH$.
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: $Ha=Hb$, $ab^{-1}\in H$, $b\in Ha$ and $a\in Hb$ are equivalent.
+hypotheses:
+- hypothesis: H contains e
+  used_in:
+  - s2
+  - s5
+- hypothesis: H is closed under products
+  used_in:
+  - s1
+  - s5
+  note: Through the rule hH = H (rule 5 of grp.cosets.set-product-laws), for the inclusion hH ⊆ H.
+- hypothesis: H is closed under inverses
+  used_in:
+  - s1
+  - s4
+  - s5
+  note: In s1 through hH = H, for the inclusion H ⊆ hH; in s4 directly.
+- hypothesis: G is a group (associativity, identity, inverses)
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  note: s1 reassociates (ah)H = a(hH) and solves a⁻¹b = h for b; s2 uses b = be; s3 uses a⁻¹(ah) = h; s4 uses
+    the inverse of a product, (a⁻¹b)⁻¹ = b⁻¹a, and applies s1, s2 and s3 with a and b exchanged; s5 repeats
+    all of these on the other side.
+- hypothesis: G or H finite
+  used_in: []
+  note: Not assumed.
+parts:
+- id: idea
+  title: The idea
+  reason: The two representatives differ by a factor in the subgroup.
+- id: argument
+  title: The argument
+  reason: Moving the factor next to the subgroup proves equality and reading membership backwards proves the
+    converse.
+lean:
+  path: lean/Arche/Lessons/Cosets/Cosets.lean
+  declaration: Arche.Lessons.Cosets.BasicCosets.leftCosetEquality
+  scope: leftCosetMembership, rightCosetMembership and rightCosetEquality give both difference and membership
+    tests with representatives exchanged as needed.
+techniques:
+- atom: tech.absorb-a-subgroup-element
+  span:
+  - s1
+  citation: Multiplication by a member of the subgroup preserves the subgroup.

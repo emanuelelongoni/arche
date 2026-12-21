@@ -3,27 +3,30 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of the theorem on when $HK$ is a subgroup: suppose it is a subgroup, see what is forced, and check that this is enough.**
+  *The idea*
 
-  *Idea.* If $HK$ is a subgroup, then it contains each $kh$, because $kh$ is the inverse of $h^{-1} k^{-1} \in HK$; so $KH \subseteq HK$ is necessary. The one-step subgroup test shows that this necessary condition is also sufficient.
+  Let $H,K$ be subgroups of a group $G$. If $HK$ is a subgroup, then it contains each $kh$, because $kh$ is the inverse of $h^{-1} k^{-1} \in HK$; so $KH \subseteq HK$ is necessary. The one-step subgroup test shows that this necessary condition is also sufficient.
 
-  First a claim about any two subgroups $A$ and $B$ of $G$: *if $BA \subseteq AB$, then $AB$ is a subgroup and $AB \subseteq BA$.*
+  *The argument*
 
-  To prove the claim, suppose $BA \subseteq AB$. The set $AB$ contains $e = ee$. Let $x = ab$ and $y = a'b'$ be elements of $AB$, with $a, a' \in A$ and $b, b' \in B$. Then
+  *Step 1.* First a claim about any two subgroups $A$ and $B$ of $G$: *if $BA \subseteq AB$, then $AB$ is a subgroup and $AB \subseteq BA$.* If $A,B\le G$ and $BA\subseteq AB$, each $ba$ can be rewritten as $a_1b_1$. This is membership in the product $AB$. The new factors may differ from the old ones.
 
+  *Step 2.* Under this inclusion $AB$ is a subgroup. Suppose $BA \subseteq AB$. The set $AB$ contains $e = ee$. Let $x = ab$ and $y = a'b'$ be elements of $AB$, with $a, a' \in A$ and $b, b' \in B$. Then
   $$x y^{-1} = a b b'^{-1} a'^{-1} = a \,(b b'^{-1} a'^{-1}) .$$
+  The element $b b'^{-1} a'^{-1}$ is a product of the element $b b'^{-1}$ of $B$ and the element $a'^{-1}$ of $A$, so it lies in $BA$, hence in $AB$: it equals $a'' b''$ for some $a'' \in A$ and $b'' \in B$. So $x y^{-1} = (a a'') b''$ lies in $AB$. By the one-step subgroup test ([[grp.foundations.subgroup-tests]]), $AB$ is a subgroup.
 
-  The element $b b'^{-1} a'^{-1}$ is a product of the element $b b'^{-1}$ of $B$ and the element $a'^{-1}$ of $A$, so it lies in $BA$, hence in $AB$: it equals $a'' b''$ for some $a'' \in A$ and $b'' \in B$. So $x y^{-1} = (a a'') b''$ lies in $AB$. By the one-step subgroup test ([[grp.foundations.subgroup]]), $AB$ is a subgroup. Finally, if $x \in AB$ then $x^{-1} \in AB$ because $AB$ is a subgroup, say $x^{-1} = ab$; then $x = b^{-1} a^{-1}$ lies in $BA$. So $AB \subseteq BA$, which proves the claim.
+  *Step 3.* Under the same inclusion, $AB \subseteq BA$. If $x \in AB$ then $x^{-1} \in AB$ because $AB$ is a subgroup, say $x^{-1} = ab$; then $x = b^{-1} a^{-1}$ lies in $BA$. So $AB \subseteq BA$, which proves the claim.
 
-  Now the theorem.
+  *Step 4.* If $HK$ is a subgroup, then $KH \subseteq HK$. Let $k \in K$ and $h \in H$. The element $h^{-1} k^{-1}$ lies in $HK$, and $HK$ is a subgroup, so its inverse $kh$ lies in $HK$.
 
-  - *(a) implies (b).* Let $k \in K$ and $h \in H$. The element $h^{-1} k^{-1}$ lies in $HK$, and $HK$ is a subgroup, so its inverse $kh$ lies in $HK$. So $KH \subseteq HK$.
+  *Step 5.* To finish, label the conditions as in [[grp.cosets.product-is-subgroup]]. They are that (a) $HK$ is a subgroup, (b) $KH\subseteq HK$, (c) $HK\subseteq KH$, (d) $KH$ is a subgroup and (e) $HK=KH$. We have shown that (a) implies (b). The other implications are as follows.
+
   - *(b) implies (a) and (e).* The claim with $A = H$ and $B = K$ gives that $HK$ is a subgroup and $HK \subseteq KH$; with (b), $HK = KH$.
   - *(c) implies (d) and (e).* The claim with $A = K$ and $B = H$ gives that $KH$ is a subgroup and $KH \subseteq HK$; with (c), $HK = KH$.
   - *(d) implies (c).* This is "(a) implies (b)" with $H$ and $K$ exchanged.
   - *(e) implies (b) and (c).* Each is half of (e).
 
-  These implications connect all five statements: (a) and (b) imply each other and imply (e); (c) and (d) imply each other and imply (e); and (e) implies (b) and (c). The statement about the join is proved as in [[grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors]]. $\blacksquare$
+  *Step 6.* When the conditions hold, $HK$ is the join of $H$ and $K$. The identity lies in both factors, so $HK$ contains $H = He$ and $K = eK$. Every subgroup containing $H$ and $K$ contains all the products $hk$, so it contains $HK$. So the subgroup $HK$ is the smallest subgroup containing both, which is the join ([[grp.foundations.join-of-subgroups]]). The proof [[grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors]] ends in the same way. $\blacksquare$
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 236
@@ -34,14 +37,17 @@ cited_uses:
 proves: grp.cosets.product-is-subgroup
 scope_review: reconciled
 references:
-- grp.foundations.subgroup
+- grp.cosets.product-is-subgroup
 - grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors
+- grp.foundations.join-of-subgroups
+- grp.foundations.subgroup
+- grp.foundations.subgroup-tests
 annotations:
   uses_note:
   - '[[grp.foundations.subgroup]].'
   packaging:
-  - Direct, through a claim about any two subgroups; the claim is found by assuming the conclusion and
-    asking what it forces.
+  - Direct, through a claim about any two subgroups; the claim is found by assuming the conclusion and asking
+    what it forces.
 requires:
 - atom: grp.foundations.subgroup-tests
   capability: apply
@@ -49,3 +55,59 @@ requires:
 - atom: grp.foundations.join-of-subgroups
   capability: apply
   reason: Supplies the characterisation used in the closing join argument.
+title: A one-sided inclusion suffices
+gist: The one-step subgroup test turns either inclusion of the products into equality and the subgroup property.
+steps:
+- id: s1
+  output: If $A,B\le G$ and $BA\subseteq AB$, each $ba$ can be rewritten as $a_1b_1$.
+- id: s2
+  output: If $BA\subseteq AB$ for subgroups $A,B$, then $AB$ is a subgroup.
+  after:
+  - s1
+- id: s3
+  output: If $BA\subseteq AB$, then $AB\subseteq BA$.
+  after:
+  - s2
+- id: s4
+  output: If $HK$ is a subgroup then $KH\subseteq HK$.
+- id: s5
+  output: $HK$ and $KH$ are subgroups exactly when either inclusion holds, equivalently when $HK=KH$.
+  after:
+  - s2
+  - s3
+  - s4
+- id: s6
+  output: When $HK=KH$, the product is the join of $H$ and $K$.
+  after:
+  - s5
+hypotheses:
+- hypothesis: $H,K\le G$
+  used_in:
+  - s4
+  - s5
+  - s6
+- hypothesis: $G$ is a group
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  - s6
+parts:
+- id: idea
+  title: The idea
+  reason: Inverting a product shows which inclusion is necessary.
+- id: argument
+  title: The argument
+  reason: The general two-factor calculation can then be applied in either order.
+lean:
+  path: lean/Arche/Lessons/Cosets/SubgroupProducts.lean
+  declaration: Arche.Lessons.Cosets.SubgroupProducts.productSubgroupByOneStep
+  scope: The one-step subgroup test and the exchanged-factor implications give all five conditions and the
+    join.
+techniques:
+- atom: tech.chase-an-element
+  citation: Regroup the middle two factors of a quotient of products.
+  span:
+  - s2

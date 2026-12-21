@@ -3,33 +3,35 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of the finite count $|HK| = |H| \cdot |K| / |H \cap K|$ ([[grp.cosets.finite-subgroup-product-cardinality]]), as an orbit of $H \times K$.**
+  *The idea*
 
-  *Idea.* The direct product $H \times K$ acts on $G$ by $(h, k) \cdot g = h g k^{-1}$. The orbit of $e$ is $HK$, and the stabiliser of $e$ is a diagonal copy of $H \cap K$; the orbit–stabiliser count does the rest.
+  Let $H$ and $K$ be finite subgroups of a group $G$, which need not be finite. The direct product $H \times K$ acts on $G$ by $(h, k) \cdot g = h g k^{-1}$. The orbit of $e$ is $HK$, and the stabiliser of $e$ is a diagonal copy of $H \cap K$; the orbit–stabiliser count does the rest.
 
-  Let $H$ and $K$ be finite subgroups of a group $G$, which need not be finite.
+  *The argument*
 
-  *Step 1. The rule is an action.* The identity $(e, e)$ sends $g$ to $e g e^{-1} = g$. For $(h, k), (h', k') \in H \times K$, whose product in the direct product is $(hh', kk')$,
+  *Step 1.* The rule is a left action of $H \times K$ on $G$ ([[grp.actions.action]]). The identity $(e, e)$ sends $g$ to $e g e^{-1} = g$. For $(h, k), (h', k') \in H \times K$, whose product in the direct product is $(hh', kk')$,
   $$(h, k) \cdot \bigl((h', k') \cdot g\bigr) = h h' g k'^{-1} k^{-1} = (hh')\, g\, (kk')^{-1} = (hh', kk') \cdot g .$$
-  So the rule is a left action of $H \times K$ on $G$ ([[grp.actions.action]]). The inverse on $k$ is what makes the second law hold: $(h, k) \cdot g = hgk$ reverses the order of the factors from $K$.
+  The inverse on $k$ is what makes this second law hold: the rule $(h, k) \cdot g = hgk$ would reverse the order of the factors from $K$.
 
-  *Step 2. The orbit of $e$ is $HK$.* The orbit is $\lbrace h k^{-1} : h \in H,\ k \in K \rbrace$. As $k$ runs through $K$ so does $k^{-1}$, so this set is $\lbrace hk : h \in H,\ k \in K \rbrace = HK$.
+  *Step 2.* The orbit of $e$ is $HK$. The orbit is the set of all $(h, k) \cdot e$, which is $\lbrace h k^{-1} : h \in H,\ k \in K \rbrace$. As $k$ runs through $K$ so does $k^{-1}$, so this set is $\lbrace hk : h \in H,\ k \in K \rbrace = HK$.
 
-  *Step 3. The stabiliser of $e$ is a copy of $H \cap K$.* $(h, k) \cdot e = e$ means $h k^{-1} = e$, that is $h = k$. Such an element lies in $H$ and in $K$. So the stabiliser is $\Delta = \lbrace (x, x) : x \in H \cap K \rbrace$, and $x \mapsto (x, x)$ is a bijection from $H \cap K$ onto it.
+  *Step 3.* The stabiliser of $e$ is a copy of $H \cap K$. The condition $(h, k) \cdot e = e$ means $h k^{-1} = e$, that is $h = k$. Such an element lies in $H$ and in $K$. So the stabiliser is $\Delta = \lbrace (x, x) : x \in H \cap K \rbrace$, and $x \mapsto (x, x)$ is a bijection from $H \cap K$ onto it.
 
-  *Step 4. Count.* The group $H \times K$ is finite, with $|H| \cdot |K|$ elements. By [[grp.actions.orbit-stabiliser-finite-count]], $|H \times K|$ is the size of the orbit of $e$ times the order of its stabiliser:
-  $$|H| \cdot |K| = |HK| \cdot |H \cap K| ,$$
-  and dividing by $|H \cap K| \ge 1$ gives the formula. $\blacksquare$
+  *Step 4.* $|H| \cdot |K| = |HK| \cdot |H \cap K|$. The group $H \times K$ is finite, with $|H| \cdot |K|$ elements. By [[grp.actions.orbit-stabiliser-finite-count]], $|H \times K|$ is the size of the orbit of $e$ times the order of its stabiliser, which is the equation claimed. Dividing by $|H \cap K| \ge 1$ gives the formula. $\blacksquare$
 
-  *Remarks.* The other orbits of this action are the double cosets $HgK$ ([[grp.actions.double-cosets]]). The stabiliser of $g$ is a copy of $H \cap gKg^{-1}$: $(h, k) \cdot g = g$ means $hgk^{-1} = g$, that is $k = g^{-1}hg$, which asks $h \in H \cap gKg^{-1}$; so the stabiliser is $\lbrace (x, g^{-1}xg) : x \in H \cap gKg^{-1} \rbrace$, in bijection with $H \cap gKg^{-1}$ through $x \mapsto (x, g^{-1}xg)$. By the same count the orbit of $g$ has $|H| \cdot |K| / |H \cap gKg^{-1}|$ elements, and this intersection can vary with $g$. The proof never uses that $HK$ is a subgroup, and it is not one in general.
+  *Remarks*
+
+  The other orbits of this action are the double cosets $HgK$ ([[grp.actions.double-cosets]]). By [[grp.actions.two-sided-stabiliser]], the stabiliser of $g$ is a copy of $H \cap gKg^{-1}$: $(h, k) \cdot g = g$ means $hgk^{-1} = g$, that is $k = g^{-1}hg$, which asks $h \in H \cap gKg^{-1}$; so the stabiliser is $\lbrace (x, g^{-1}xg) : x \in H \cap gKg^{-1} \rbrace$, in bijection with $H \cap gKg^{-1}$ through $x \mapsto (x, g^{-1}xg)$. By the same count the orbit of $g$ has $|H| \cdot |K| / |H \cap gKg^{-1}|$ elements, which is the size formula of [[grp.cosets.double-coset-fibres]], and this intersection can vary with $g$. The proof never uses that $HK$ is a subgroup, and it is not one in general.
 source:
   path: library/evidence/uniform-fibres.md
   original: true
 references:
-- grp.cosets.finite-subgroup-product-cardinality
 - grp.actions.action
-- grp.actions.orbit-stabiliser-finite-count
 - grp.actions.double-cosets
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.two-sided-stabiliser
+- grp.cosets.double-coset-fibres
+- grp.cosets.finite-subgroup-product-cardinality
 proves: grp.cosets.finite-subgroup-product-cardinality
 requires:
 - atom: grp.products.direct-product
@@ -52,33 +54,64 @@ requires:
   reason: Step 4 multiplies the orbit size by the stabiliser order to get |H x K|.
 steps:
 - id: s1
-  output: (h,k).g = hgk^-1 is a left action of H x K on G.
+  output: The rule $(h,k)\cdot g=hgk^{-1}$ gives a left action.
 - id: s2
-  output: The orbit of e is {hk^-1} = HK.
+  output: The orbit of $e$ is $HK$.
   after:
   - s1
 - id: s3
-  output: 'The stabiliser of e is the diagonal {(x,x) : x in H n K}.'
+  output: The stabiliser consists of the diagonal pairs from $H\cap K$.
   after:
   - s1
 - id: s4
-  output: Orbit-stabiliser gives |H||K| = |HK||H n K|.
+  output: The orbit count gives $|H||K|=|HK||H\cap K|$.
   after:
   - s2
   - s3
 relations:
 - relation: same-idea-as
   target: tech.fibres-are-cosets.eg-a-product-set-in-a4
-  reason: The example runs this action on a pair of subgroups of A_4 and reads off the same orbit and
-    stabiliser.
+  reason: The example runs this action on a pair of subgroups of A_4 and reads off the same orbit and stabiliser.
 - relation: illuminates
   target: grp.actions.double-cosets
-  reason: The orbit counted here is the double coset HeK; the statement gives the action and its orbits
-    without the count.
+  reason: The orbit counted here is the double coset HeK; the statement gives the action and its orbits without
+    the count.
+- relation: specialises
+  target: grp.actions.two-sided-stabiliser
+  reason: Step 3 is that statement at the identity, and the remarks quote it at a general point.
+- relation: illuminates
+  target: grp.cosets.double-coset-fibres
+  reason: The remarks recover its size formula for a double coset as an orbit count.
 lean:
   declaration: Arche.Lessons.Cosets.ProductFormulaOrbit.finiteCount
   path: lean/Arche/Lessons/Cosets/ProductFormulaOrbit.lean
-  scope: 'For finite H and K in an arbitrary group: the action productAction, orbitOne (the orbit of 1
-    is HK), stabilizerDiagonal and stabilizerEquiv (the stabiliser is the diagonal of H n K), and productCard
-    from Mathlib''s orbit-stabiliser theorem, in the order of steps 1 to 4. Also gives the case of trivial
-    intersection. The remark on the orbit and stabiliser of a general g is not formalised.'
+  scope: 'For finite H and K in an arbitrary group: the action productAction, orbitOne (the orbit of 1 is HK),
+    stabilizerDiagonal and stabilizerEquiv (the stabiliser is the diagonal of H n K), and productCard from
+    Mathlib''s orbit-stabiliser theorem, in the order of steps 1 to 4. Also gives the case of trivial intersection.
+    The remark on the orbit and stabiliser of a general g is not formalised.'
+title: The orbit of the identity
+gist: Orbit–stabiliser counts a subgroup product using the diagonal copy of the intersection.
+hypotheses:
+- hypothesis: $H,K\le G$
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: Both subgroups are finite
+  used_in:
+  - s4
+parts:
+- id: idea
+  title: The idea
+  reason: The inverse on the right makes multiplication into a left action.
+- id: argument
+  title: The argument
+  reason: Computing the orbit and stabiliser at the identity gives both factors in the count.
+- id: remarks
+  title: Remarks
+  reason: The same action counts every double coset, with a stabiliser that varies with the point.
+techniques:
+- atom: tech.compute-order-by-orbit-and-stabiliser
+  citation: The orbit is the product set and the stabiliser is a copy of the overlap.
+  span: whole

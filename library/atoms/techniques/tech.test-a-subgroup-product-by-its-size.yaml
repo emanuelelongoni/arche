@@ -1,0 +1,100 @@
+id: tech.test-a-subgroup-product-by-its-size
+kind: technique
+cluster: techniques
+status: draft
+title: Testing a subgroup product by its size
+gist: The size of a product can rule out a subgroup or force the whole group, leaving a proper divisor undecided.
+requires:
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The overlap determines the product size.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A subgroup order must divide the group order.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Permutability settles the undecided case.
+relations:
+- relation: uses
+  target: grp.cosets.factorisation-iff-count
+  reason: The finite count criterion detects a product filling the group.
+- relation: contrasts-with
+  target: grp.cosets.false-product-size-divides-means-subgroup
+  reason: A proper divisor alone gives no converse to Lagrange.
+- relation: catalogue-instance
+  target: grp.cosets.eg-products-in-s3
+  reason: Products of different reflection subgroups have forbidden size four.
+- relation: catalogue-instance
+  target: x.grp.cosets.product-of-subgroups.01.solution
+  reason: Both products have size four, a proper divisor of eight. Comparing with the reverse product decides
+    the two cases left open by the size test.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+grain: strategy
+details:
+  cue: Let $H,K\le G$ with $G$ finite. The orders of the two subgroups and their intersection may be easier to find than a description of $HK$. Can those numbers decide whether $HK$ is a subgroup?
+  instances:
+  - grp.cosets.eg-products-in-s3
+  - x.grp.cosets.product-of-subgroups.01.solution
+  near: []
+annotations:
+  source_comparison:
+  - Roman, RG.e5.7 and RG.t5.10.formula, supplies the symmetric group example and count. The paired square
+    comparison uses the library exercise.
+components:
+- tech.compare-sizes-to-force-equality
+parts:
+- id: cue
+  title: When to use it
+  reason: The available data suggest calculating the size before testing closure.
+- id: method
+  title: The method
+  reason: The three numerical outcomes call for different tests.
+- id: use
+  title: In use
+  reason: The square shows exactly why the proper-divisor case needs a further test.
+body: |-
+  *When to use it*
+
+  Let $H,K\le G$ with $G$ finite. The orders of the two subgroups and their intersection may be easier to find than a description of $HK$. Can those numbers decide whether $HK$ is a subgroup?
+
+  *The method*
+
+  The advantage of [[grp.cosets.product-formula]] is that it counts a set before we know whether the set is a group. Put $n=|HK|=|H||K|/|H\cap K|$.
+
+  (a) If $n\nmid |G|$, [[grp.cosets.lagrange]] rules out a subgroup.
+
+  (b) If $n=|G|$, the subset $HK$ fills the finite set $G$, so $HK=G$, a subgroup.
+
+  (c) If $n$ is a proper divisor, compare $HK$ with $KH$. By [[grp.cosets.product-is-subgroup]] equality is necessary and sufficient.
+
+  *In use*
+
+  In [[grp.cosets.eg-products-in-s3]] two distinct subgroups of order two give four elements. Four does not divide six, so the product is not a subgroup of $S_3$. Pairing either subgroup with $A_3$ gives six elements and hence the whole group.
+
+  For the boundary case take the symmetries $D_4$ of a square, with quarter-turn $r$ and reflection $s$. Pair $\langle s\rangle$ with either of two other reflection subgroups. Both intersections are trivial, so both products have size four.
+
+  (a) With $\langle sr^2\rangle$, the two reflections multiply to $r^2$ in either order. The two sets agree.
+
+  (b) With $\langle sr\rangle$, the products in opposite orders are $r$ and $r^3$. The remaining entries in both sets are $e,s,sr$, so the sets differ.
+
+  This is the comparison in [[x.grp.cosets.product-of-subgroups.01.solution]].
+steps:
+- id: size
+  output: The overlap determines the size of the product.
+- id: test
+  output: A forbidden size excludes a subgroup and full size forces equality.
+  after:
+  - size
+  technique: tech.compare-sizes-to-force-equality
+- id: residual
+  output: For a proper divisor, permutability decides the question.
+  after:
+  - test
+references:
+- grp.cosets.eg-products-in-s3
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- x.grp.cosets.product-of-subgroups.01.solution

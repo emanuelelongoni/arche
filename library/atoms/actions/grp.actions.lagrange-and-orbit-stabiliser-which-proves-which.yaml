@@ -3,9 +3,9 @@ kind: comparison
 cluster: actions
 status: draft
 body: |-
-  **Lagrange's theorem and the orbit–stabiliser theorem: which proves which.** Each of the two theorems has a proof that uses the other, so a reader can be led round a circle. This comparison names the proofs involved, says what each one uses, and gives the two orders in which they can be read without a circle.
+  *The proofs and their dependencies*
 
-  *The proofs.*
+  Each of the two theorems has a proof that uses the other, so a reader can be led round a circle. This comparison names the proofs involved, says what each one uses, and gives the two orders in which they can be read without a circle.
 
   - [[grp.cosets.lagrange.proof-cosets-equal-size]] proves [[grp.cosets.lagrange]] by cutting $G$ into the left cosets of $H$ and noting that each has $|H|$ elements, by the bijection $h \mapsto gh$, and then repeating the count for the right cosets. It uses no action.
   - [[grp.cosets.lagrange.proof-free-action]] proves [[grp.cosets.lagrange]] by letting $H$ act on $G$ by left multiplication. The action is free, so every orbit has $|H|$ elements by the finite orbit–stabiliser count, and the orbits partition $G$. It uses the count [[grp.actions.orbit-stabiliser-finite-count]], and the bijection between left and right cosets ([[grp.cosets.left-right-bijection]]) to pass from the orbits, which are right cosets, to the left cosets.
@@ -13,16 +13,22 @@ body: |-
   - [[grp.actions.orbit-stabiliser.proof-coset-bijection-count]] proves the count $|G| = |G \cdot x|\,|G_x|$ for finite $G$ as the bijection, through the equality $|G \cdot x| = [G : G_x]$ of [[grp.actions.orbit-stabiliser-index]] (proved from the bijection by [[grp.actions.orbit-stabiliser.proof-coset-bijection-index]], which only compares cardinals), followed by Lagrange's theorem for the subgroup $G_x$. It uses Lagrange's theorem.
   - [[grp.actions.orbit-stabiliser.proof-count-fibres]] proves the same count directly: the fibres of the orbit map $g \mapsto g \cdot x$ ([[grp.actions.orbit-map]]) are the cosets $hG_x$, each of size $|G_x|$, one for each point of the orbit. It uses the lemma and the bijection $k \mapsto hk$, and not Lagrange's theorem.
 
-  *The two orders without a circle.*
+  *Two independent starting points*
 
-  1. *Lagrange first.* Prove Lagrange's theorem by equal blocks, then the count by the bijection followed by Lagrange's theorem. In the library: [[grp.cosets.lagrange.proof-cosets-equal-size]], then [[grp.actions.orbit-stabiliser.proof-coset-bijection]], then [[grp.actions.orbit-stabiliser.proof-coset-bijection-index]], then [[grp.actions.orbit-stabiliser.proof-coset-bijection-count]].
-  2. *Orbit–stabiliser first.* Prove the count by fibres, then Lagrange's theorem from the free action of $H$ on $G$. In the library: [[grp.actions.orbit-stabiliser.proof-count-fibres]], then [[grp.cosets.lagrange.proof-free-action]], which also uses [[grp.cosets.left-right-bijection]]; that bijection is defined directly, by $gH \mapsto Hg^{-1}$, and uses neither theorem.
+  1. *Lagrange first.* Prove Lagrange's theorem by equal blocks, then the count by the bijection followed by Lagrange's theorem. The dependencies are [[grp.cosets.lagrange.proof-cosets-equal-size]], then [[grp.actions.orbit-stabiliser.proof-coset-bijection]], then [[grp.actions.orbit-stabiliser.proof-coset-bijection-index]], then [[grp.actions.orbit-stabiliser.proof-coset-bijection-count]].
+  2. *Orbit–stabiliser first.* Prove the count by fibres, then Lagrange's theorem from the free action of $H$ on $G$. The dependencies are [[grp.actions.orbit-stabiliser.proof-count-fibres]], then [[grp.cosets.lagrange.proof-free-action]], which also uses [[grp.cosets.left-right-bijection]]; that bijection is defined directly, by $gH \mapsto Hg^{-1}$, and uses neither theorem.
 
-  *The circle.* Proving Lagrange's theorem by the free action and the count by the bijection followed by Lagrange's theorem uses each theorem to prove the other. Each of the two proofs avoids this by naming the proof it relies on: the free-action proof of Lagrange's theorem relies on the fibre count, and the count through the bijection relies on the proof by equal blocks.
+  *The circular pairing*
 
-  *Lagrange's theorem as a case of the count.* The count also gives the main part of Lagrange's theorem in a second way, for $G$ acting on its left cosets $G/H$: there is one orbit, all of $G/H$, and the stabiliser of the coset $H$ is $H$ ([[grp.actions.coset-action]]), so $|G| = [G : H]\,|H|$, and $|H|$ divides $|G|$. The number of right cosets then follows from the bijection [[grp.cosets.left-right-bijection]]. If the count is proved by fibres, this is again free of circularity. The library records it only inside [[grp.actions.orbit-stabiliser.proof-count-fibres.comparison]], not as a proof of its own.
+  Proving Lagrange's theorem by the free action and the count by the bijection followed by Lagrange's theorem uses each theorem to prove the other. Each of the two proofs avoids this by naming the proof it relies on: the free-action proof of Lagrange's theorem relies on the fibre count, and the count through the bijection relies on the proof by equal blocks.
 
-  *What the circle hides.* The bijection $G/G_x \to G \cdot x$ needs neither theorem, and every proof named here that counts rests on one fact: a fibre of an orbit map, or a coset, is a translate of a subgroup, and translation by an element is a bijection ([[grp.cosets.cosets-same-size]]). Lagrange's theorem is that fact used in one of two ways. For $H$ acting on $G$ by left multiplication, the orbit map $h \mapsto hg$ at a point $g$ is injective and its image is the right coset $Hg$, so the proof counts these images as $g$ runs over representatives of the right cosets. For $G$ acting on $G/H$, the fibres of the orbit map at the coset $H$ are the left cosets of $H$, and the proof counts these fibres. The orbit–stabiliser count is the same fact for any action. So the two theorems are one count, and either can be put first.
+  *Lagrange from the orbit of a coset*
+
+  The count also gives the main part of Lagrange's theorem in a second way, for $G$ acting on its left cosets $G/H$: there is one orbit, all of $G/H$, and the stabiliser of the coset $H$ is $H$ ([[grp.actions.coset-action]]), so $|G| = [G : H]\,|H|$, and $|H|$ divides $|G|$. The number of right cosets then follows from the bijection [[grp.cosets.left-right-bijection]]. This argument is the proof [[grp.cosets.lagrange.proof-action-on-the-coset-space]]. It takes the count from the proof by fibres, so it is again free of circularity.
+
+  *What the circle hides*
+
+  The bijection $G/G_x \to G \cdot x$ needs neither theorem, and every proof named here that counts rests on one fact: a fibre of an orbit map, or a coset, is a translate of a subgroup, and translation by an element is a bijection ([[grp.cosets.cosets-same-size]]). Lagrange's theorem is that fact used in one of two ways. For $H$ acting on $G$ by left multiplication, the orbit map $h \mapsto hg$ at a point $g$ is injective and its image is the right coset $Hg$, so the proof counts these images as $g$ runs over representatives of the right cosets. For $G$ acting on $G/H$, the fibres of the orbit map at the coset $H$ are the left cosets of $H$, and the proof counts these fibres. The orbit–stabiliser count is the same fact for any action. So the two theorems are one count, and either can be put first.
 source:
   path: library/evidence/uniform-fibres-actions.md
   original: true
@@ -34,22 +40,23 @@ compares:
 - grp.actions.orbit-stabiliser.proof-coset-bijection-count
 - grp.actions.orbit-stabiliser.proof-count-fibres
 references:
-- grp.cosets.lagrange.proof-cosets-equal-size
-- grp.cosets.lagrange
-- grp.cosets.lagrange.proof-free-action
-- grp.actions.orbit-stabiliser-finite-count
-- grp.actions.orbit-stabiliser.proof-coset-bijection
-- grp.actions.orbit-stabiliser-bijection
-- grp.actions.transporter-is-coset
-- grp.actions.orbit-stabiliser.proof-coset-bijection-count
-- grp.actions.orbit-stabiliser-index
-- grp.actions.orbit-stabiliser.proof-coset-bijection-index
-- grp.cosets.left-right-bijection
-- grp.actions.orbit-stabiliser.proof-count-fibres
-- grp.actions.orbit-map
 - grp.actions.coset-action
+- grp.actions.orbit-map
+- grp.actions.orbit-stabiliser-bijection
+- grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbit-stabiliser-index
+- grp.actions.orbit-stabiliser.proof-coset-bijection
+- grp.actions.orbit-stabiliser.proof-coset-bijection-count
+- grp.actions.orbit-stabiliser.proof-coset-bijection-index
+- grp.actions.orbit-stabiliser.proof-count-fibres
 - grp.actions.orbit-stabiliser.proof-count-fibres.comparison
+- grp.actions.transporter-is-coset
 - grp.cosets.cosets-same-size
+- grp.cosets.lagrange
+- grp.cosets.lagrange.proof-action-on-the-coset-space
+- grp.cosets.lagrange.proof-cosets-equal-size
+- grp.cosets.lagrange.proof-free-action
+- grp.cosets.left-right-bijection
 requires:
 - atom: grp.cosets.lagrange
   capability: state
@@ -59,17 +66,44 @@ requires:
   reason: The bijection is the part of the orbit–stabiliser theorem that needs no count.
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: state
-  reason: The count is the part whose proofs divide into those that use Lagrange's theorem and those that do not.
+  reason: The count is the part whose proofs divide into those that use Lagrange's theorem and those that do
+    not.
 - atom: grp.actions.transporter-is-coset
   capability: read
-  reason: The bijection proof and the direct fibre count use this lemma; the index and Lagrange-based count inherit it through the bijection.
+  reason: The bijection proof and the direct fibre count use this lemma; the index and Lagrange-based count
+    inherit it through the bijection.
 - atom: grp.actions.coset-action
   capability: apply
-  reason: The second derivation of Lagrange's theorem uses that the action on left cosets is transitive and that the stabiliser of the coset H is H.
+  reason: The second derivation of Lagrange's theorem uses that the action on left cosets is transitive and
+    that the stabiliser of the coset H is H.
 relations:
 - relation: illuminates
   target: grp.cosets.lagrange.proof-free-action.comparison
-  reason: That comparison sets the two proofs of Lagrange's theorem side by side without the orbit–stabiliser proofs they depend on or feed; this one adds them and the order of dependence.
+  reason: That comparison sets the two proofs of Lagrange's theorem side by side without the orbit–stabiliser
+    proofs they depend on or feed; this one adds them and the order of dependence.
 - relation: illuminates
   target: grp.actions.orbit-stabiliser.proof-count-fibres.comparison
-  reason: That comparison observes that the fibre count proves Lagrange's theorem again; this one names the proofs of Lagrange's theorem and says which pairings are circular.
+  reason: That comparison observes that the fibre count proves Lagrange's theorem again; this one names the
+    proofs of Lagrange's theorem and says which pairings are circular.
+- relation: illuminates
+  target: grp.cosets.lagrange.proof-action-on-the-coset-space
+  reason: That proof takes the orbit count from the proof by fibres; this comparison says why that choice keeps it free of a circle.
+title: Which counting theorem can be proved first?
+gist: Both theorems have independent proofs by translation. Circularity arises only when each numerical formula
+  is used to establish the other.
+parts:
+- id: proofs
+  title: The proofs and their dependencies
+  reason: The circle is a risk only for specific proofs of the two theorems.
+- id: orders
+  title: Two independent starting points
+  reason: Knowing the inputs of each proof makes it possible to order them.
+- id: circle
+  title: The circular pairing
+  reason: The safe orders isolate the pairing that supplies no independent starting point.
+- id: cosets
+  title: Lagrange from the orbit of a coset
+  reason: The action on cosets gives a second use of the independent orbit count.
+- id: translation
+  title: What the circle hides
+  reason: The two actions show why translation underlies both counts.

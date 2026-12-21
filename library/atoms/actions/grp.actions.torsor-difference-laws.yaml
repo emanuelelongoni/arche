@@ -1,0 +1,44 @@
+id: grp.actions.torsor-difference-laws
+kind: statement
+cluster: actions
+status: draft
+title: Calculating differences in a torsor
+gist: Differences compose in order, and translating both endpoints conjugates the difference.
+requires:
+- atom: grp.actions.torsor
+  capability: read
+  reason: The order of the arguments records destination and source.
+relations:
+- relation: illuminates
+  target: grp.actions.torsor-choice-of-origin
+  reason: Moving the origin changes coordinates by a group element.
+- relation: illuminates
+  target: grp.actions.eg-expressions-of-a-product-form-a-torsor
+  reason: The laws apply to unique changes of factorisation.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: notation
+  title: From source to destination
+  reason: The order of the arguments matters for a left action.
+- id: laws
+  title: Three rules
+  reason: Composition, reversal and translation each change a journey between two points.
+body: |-
+  *From source to destination*
+
+  Let $X$ be a left $G$-torsor. For $x,y\in X$, write $\delta(y,x)$ for the unique element sending $x$ to $y$, so $\delta(y,x)\cdot x=y$.
+
+  *Three rules*
+
+  For $x,y,z\in X$ and $a,b\in G$ the rules are
+
+  (a) $\delta(z,y)\delta(y,x)=\delta(z,x)$.
+
+  (b) $\delta(x,y)=\delta(y,x)^{-1}$.
+
+  (c) $\delta(a\cdot y,b\cdot x)=a\delta(y,x)b^{-1}$.
+
+  In particular translating both points by $a$ conjugates the difference by $a$. It stays unchanged exactly when it commutes with $a$.
+references: []

@@ -1,0 +1,79 @@
+id: grp.actions.homomorphism-as-orbit-map.proof-translate-through-the-homomorphism
+kind: proof
+cluster: actions
+status: draft
+title: Acting by the images of group elements
+gist: The action laws follow from preservation of products and the stabiliser at the identity is the kernel.
+requires:
+- atom: grp.actions.homomorphism-as-orbit-map
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Evaluate the identity and the product.
+- atom: grp.actions.action
+  capability: apply
+  reason: Check the two action laws.
+- atom: grp.actions.orbit-map
+  capability: read
+  reason: Evaluate the action at the chosen point.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: A homomorphism must have a normal kernel.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+proves: grp.actions.homomorphism-as-orbit-map
+steps:
+- id: action
+  output: The translations $g\cdot y=f(g)y$ define a left action.
+- id: kernel
+  output: At $e_H$ the orbit map is $f$ and the stabiliser is $\ker f$.
+  after:
+  - action
+- id: obstruction
+  output: A homomorphic orbit map must have normal point stabiliser.
+hypotheses:
+- hypothesis: $f:G\to H$ is a homomorphism.
+  used_in:
+  - action
+  - kernel
+- hypothesis: $G$ acts on $X$ and $x\in X$.
+  used_in:
+  - obstruction
+- hypothesis: The orbit map is a homomorphism for the proposed law in the converse test.
+  used_in:
+  - obstruction
+techniques:
+- atom: tech.translate-by-an-element
+  citation: Use left translation by each image.
+  span:
+  - action
+  - kernel
+parts:
+- id: idea
+  title: The idea
+  reason: Translation has a prescribed effect on the identity.
+- id: argument
+  title: The argument
+  reason: The converse uses only preservation of the identity and kernel normality.
+body: |-
+  *The idea*
+
+  For a homomorphism $f:G\to H$, the translation carrying $e_H$ to $f(g)$ is left multiplication by $f(g)$. Test these translations against the group law. Then ask which point would have to serve as the identity for an arbitrary orbit map.
+
+  *The argument*
+
+  *Step 1.* The translations $g\cdot y=f(g)y$ define a left action. We have $f(e_G)y=e_Hy=y$. For $a,b\in G$, $f(ab)y=f(a)(f(b)y)$, so acting by the product has the required order.
+
+  *Step 2.* At $e_H$ the orbit map is $f$ and the stabiliser is $\ker f$. Evaluating gives $g\cdot e_H=f(g)$. This equals $e_H$ precisely when $g\in\ker f$.
+
+  *Step 3.* A homomorphic orbit map must have normal point stabiliser. Suppose $G$ acts on $X$ and $g\mapsto g\cdot x$ is a homomorphism for some group law on its target. A homomorphism sends $e_G$ to the identity of its target, and the orbit map sends $e_G$ to $e_G\cdot x=x$. So $x$ is the identity for that group law, and the kernel of the orbit map is $\{g\in G:g\cdot x=x\}=G_x$. By [[grp.homs.kernel-normal]] this subgroup is normal. The argument uses the target only through its identity $x$, so it applies equally when the group law is given on the orbit $G\cdot x$ instead of on all of $X$. $\blacksquare$
+lean:
+  path: lean/Arche/Lessons/Actions/OrbitCoordinates.lean
+  declaration: Arche.Lessons.Actions.OrbitCoordinates.atIdentity
+  scope: translate gives both laws. atIdentity computes the orbit map and stabiliser. obstruction proves stabiliser
+    normality for any target group action with a homomorphic orbit map. The orbit-only obstruction follows
+    by the same kernel argument. The converse and the three-point illustration are outside these declarations.
+references:
+- grp.homs.kernel-normal

@@ -80,7 +80,7 @@ Cosets of one subgroup are equal or disjoint. Is the same true of the sets $HgK$
 
 ::atom grp.actions.double-cosets
 
-Let us check the first sentence, since everything rests on it. The identity $(e, e)$ sends $x$ to $exe^{-1} = x$. Applying $(h', k')$ and then $(h, k)$ to $x$ gives $h h' x k'^{-1} k^{-1} = (hh')\,x\,(kk')^{-1}$, which is the effect of the product $(hh', kk')$. So the rule is an action. The inverse on $k$ is needed in general: under the rule $x \mapsto hxk$ the same computation gives $(hh')\,x\,(k'k)$, with the factors from $K$ in the wrong order, and that agrees with the effect of $(hh', kk')$ only when the factors commute. If $K$ is abelian, as it happens to be in our examples in $S_3$, the rule without the inverse is an action too; for a general $K$ it is not. The orbit of $g$ is the set of all $hgk^{-1}$, and since $k^{-1}$ runs through $K$ as $k$ does, this is $HgK$.
+Let us check that the rule defines a left action of $H\times K$. The identity $(e, e)$ sends $x$ to $exe^{-1} = x$. Applying $(h', k')$ and then $(h, k)$ to $x$ gives $h h' x k'^{-1} k^{-1} = (hh')\,x\,(kk')^{-1}$, which is the effect of the product $(hh', kk')$. So the rule is an action. The inverse on $k$ is needed in general: under the rule $x \mapsto hxk$ the same computation gives $(hh')\,x\,(k'k)$, with the factors from $K$ in the wrong order, and that agrees with the effect of $(hh', kk')$ only when the factors commute. If $K$ is abelian, as it happens to be in our examples in $S_3$, the rule without the inverse is an action too; for a general $K$ it is not. The orbit of $g$ is the set of all $hgk^{-1}$, and since $k^{-1}$ runs through $K$ as $k$ does, this is $HgK$.
 
 The orbits of an action partition the set acted on. So *the double cosets partition $G$*: every element of $G$ lies in exactly one, and $HgK = Hg'K$ as soon as $g' \in HgK$. The question we could not settle at sight is settled by a theorem we already had.
 
@@ -126,9 +126,9 @@ In symbols, with $x$ running over one representative of each double coset,
 
 $$|G| = \sum_{x} \frac{|H| \cdot |K|}{|H \cap xKx^{-1}|} , \qquad [G : K] = \sum_{x} [H : H \cap xKx^{-1}] .$$
 
-Two remarks on the statement. It asks us to choose one representative of each double coset, and a sum that depends on a choice would be worthless; but by section 1 the term $|H|\,|K| / |H \cap xKx^{-1}|$ is the same for every $x$ in one double coset, because it is the size of that double coset. When $G$ is finite, the second formula is the first divided through by $|K|$. But it does not rest on the first. It counts slabs where the first counts elements, and the proof just shown obtains it directly, by adding up the orbits of $H$ on $G/K$. For that reason it does not need $G$ to be finite, only that there be finitely many slabs.
+Two remarks on the statement. It asks us to choose one representative of each double coset, and a sum that depends on a choice would be worthless; but by section 1 the term $|H|\,|K| / |H \cap xKx^{-1}|$ is the same for every $x$ in one double coset, because it is the size of that double coset. When $G$ is finite, the formula for $[G : K]$ is the formula for $|G|$ divided through by $|K|$. But it does not rest on that formula. It counts slabs where the other counts elements, and the proof just shown obtains it directly, by adding up the orbits of $H$ on $G/K$. For that reason it does not need $G$ to be finite, only that there be finitely many slabs.
 
-The second formula is an instance of something that holds for every action on a finite set.
+The formula for $[G : K]$ is an instance of something that holds for every action on a finite set.
 
 ::atom grp.actions.orbit-equation
 
@@ -182,7 +182,7 @@ One question has not been touched. *How many double cosets are there?* When all 
 
 ## Work
 
-The first problem is a direct use of the lemma and the sum, in a group large enough that listing is unattractive. The second asks for the number of double cosets as well as their sizes; do it with the tools of this development. Its printed solution counts the double cosets by the average just mentioned, which we have not developed, and you may read it as a preview. One sentence of that solution needs a correction: in part (b), the three products of two transpositions form a normal subgroup $V$ only *together with the identity*, so $V$ has four elements, as the computation that follows assumes. The third problem puts the double cosets in correspondence with the orbits of yet another action, this time of the whole group $G$. Those orbits are not the double cosets themselves, and their sizes are different, but there is exactly one for each double coset; and the problem draws from this a criterion you will meet again.
+The first problem is a direct use of the lemma and the sum, in a group large enough that listing is unattractive. The second asks for the number of double cosets as well as their sizes; do it with the tools of this development. Its printed solution counts the double cosets by the average just mentioned, which we have not developed, and you may read it as a preview. The third problem puts the double cosets in correspondence with the orbits of yet another action, this time of the whole group $G$. Those orbits are not the double cosets themselves, and their sizes are different, but there is exactly one for each double coset; and the problem draws from this a criterion you will meet again.
 
 ::problem x.tech.count-two-ways.09
 

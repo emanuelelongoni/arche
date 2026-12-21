@@ -3,15 +3,21 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  *Idea.* Lagrange's theorem writes $|G|$ as the number of cosets of $G_x$ times $|G_x|$. The number of cosets is the size of the orbit.
+  *The idea*
 
-  *Step 1: Lagrange for the stabiliser.* The stabiliser $G_x$ is a subgroup of the finite group $G$ ([[grp.actions.stabiliser-is-subgroup]]). By [[grp.cosets.lagrange]], $|G| = m \, |G_x|$, where $m$ is the number of left cosets of $G_x$, that is, $m = [G : G_x]$.
+  Let a finite group $G$ act on a set $X$ on the left and let $x\in X$. Lagrange's theorem writes $|G|$ as the number of cosets of $G_x$ times $|G_x|$. The number of cosets is the size of the orbit.
 
-  *Step 2: replace the index by the orbit size.* By [[grp.actions.orbit-stabiliser-index]], $[G : G_x] = |G \cdot x|$. Hence $|G| = |G \cdot x| \, |G_x|$. $\blacksquare$
+  *The argument*
 
-  *Where the hypothesis enters.* Lagrange's theorem is used for a finite group, so that all three numbers are natural numbers. Nothing is assumed about the size of $X$: the orbit is finite because it has as many points as $G_x$ has cosets.
+  *Step 1.* Lagrange's theorem for the stabiliser gives $|G|=[G:G_x]\,|G_x|$. The stabiliser $G_x$ is a subgroup of the finite group $G$ ([[grp.actions.stabiliser-is-subgroup]]). By [[grp.cosets.lagrange]], $|G| = m \, |G_x|$, where $m$ is the number of left cosets of $G_x$, that is, $m = [G : G_x]$.
 
-  *No circle.* Some proofs of Lagrange's theorem use an orbit count. The proof [[grp.cosets.lagrange.proof-cosets-equal-size]] cuts $G$ into cosets of equal size and does not mention actions, so it can be used here.
+  *Step 2.* Replacing the index by the orbit size gives the count. By [[grp.actions.orbit-stabiliser-index]], $[G : G_x] = |G \cdot x|$. Hence $|G| = |G \cdot x| \, |G_x|$. $\blacksquare$
+
+  *Where the hypothesis enters, and why there is no circle*
+
+  Lagrange's theorem is used for a finite group, so that all three numbers are natural numbers. Nothing is assumed about the size of $X$: the orbit is finite because it has as many points as $G_x$ has cosets.
+
+  Some proofs of Lagrange's theorem use an orbit count, and a proof of the orbit count that rested on one of those would go round in a circle. The proof [[grp.cosets.lagrange.proof-cosets-equal-size]] cuts $G$ into cosets of equal size and does not mention actions, so it can be used here.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 178
@@ -35,12 +41,9 @@ references:
 - grp.cosets.lagrange.proof-cosets-equal-size
 steps:
 - id: lagrange
-  inputs:
-  - G finite
-  - Gₓ a subgroup of G
-  output: '|G| = [G:Gₓ] |Gₓ|.'
+  output: $|G|=[G:G_x]|G_x|$.
 - id: substitute
-  output: '[G:Gₓ] = |G·x|, so |G| = |G·x| |Gₓ|.'
+  output: $|G|=|G\cdot x|\,|G_x|$.
   after:
   - lagrange
 lean:
@@ -49,3 +52,40 @@ lean:
   scope: Finite G acting on an arbitrary set. The have lagrange is step lagrange, the first component of lagrangeByEqualBlocks
     for the stabiliser. The have cosets_as_sets matches its cosets, taken as sets, with the points of the quotient
     that define the index. The have substitute is step substitute, by orbit_index.
+title: Orbit size from Lagrange’s theorem
+gist: Lagrange converts the orbit bijection into the finite orbit–stabiliser formula.
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - lagrange
+- hypothesis: Gₓ is a subgroup (grp.actions.stabiliser-is-subgroup)
+  used_in:
+  - lagrange
+- hypothesis: Lagrange's theorem (grp.cosets.lagrange), in a proof that does not count orbits
+  used_in:
+  - lagrange
+  note: The atom names grp.cosets.lagrange.proof-cosets-equal-size as such a proof.
+- hypothesis: G acts on X on the left
+  used_in:
+  - lagrange
+  - substitute
+  note: In lagrange through grp.actions.stabiliser-is-subgroup; in substitute only through grp.actions.orbit-stabiliser-index,
+    that is, through the bijection.
+- hypothesis: X finite
+  used_in: []
+  note: Not assumed.
+techniques:
+- atom: tech.identify-image-with-coset-space
+  citation: Substitute the size of the orbit for the stabiliser index.
+  span:
+  - substitute
+parts:
+- id: idea
+  title: The idea
+  reason: The index in the bijection is the factor that occurs in Lagrange’s theorem.
+- id: argument
+  title: The argument
+  reason: The common index can now be replaced by the orbit size.
+- id: remarks
+  title: Where the hypothesis enters, and why there is no circle
+  reason: This proof uses Lagrange's theorem, and some proofs of Lagrange's theorem use the count proved here.

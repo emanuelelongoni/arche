@@ -1,0 +1,47 @@
+id: grp.actions.orbit-map-through-transporters
+kind: statement
+cluster: actions
+status: draft
+title: Orbit coordinates from transporters
+gist: One transporter per orbit point supplies a transversal and a product decomposition of the acting group.
+requires:
+- atom: grp.actions.orbit-map
+  capability: read
+  reason: The first coordinate is the orbit map.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The second coordinate fixes the base point.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: A transversal meets each coset once.
+relations:
+- relation: specialises
+  target: grp.order.uniform-fibres
+  reason: The transporter family supplies the fibre coordinates.
+- relation: same-idea-as
+  target: grp.cosets.transversal-unique-factorisation
+  reason: The two coordinates amount to a representative and a subgroup factor.
+- relation: illuminates
+  target: grp.actions.orbit-stabiliser-finite-count
+  reason: Taking finite cardinalities recovers the orbit count.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: coordinates
+  title: The coordinates
+  reason: Specifying a family distinguishes the input from any choice used to obtain it.
+- id: choice
+  title: The transversal
+  reason: The inverse records exactly the family used to construct the map.
+body: |-
+  *The coordinates*
+
+  Let $G$ act on $X$ on the left and let $x\in X$. For each $y\in O=G\cdot x$, suppose $h_y\in G$ is given with $h_y\cdot x=y$. Then
+  $$G\longrightarrow O\times G_x,\qquad g\longmapsto(g\cdot x,h_{g\cdot x}^{-1}g)$$
+  is a bijection with inverse $(y,k)\mapsto h_yk$.
+
+  *The transversal*
+
+  The elements $h_y$ form a left transversal of $G_x$. Distinct families give distinct coordinate maps. No further choice is needed once the family is given.
+references: []

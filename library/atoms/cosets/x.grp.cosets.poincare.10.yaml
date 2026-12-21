@@ -3,10 +3,17 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
+  *The setting*
+
   Let $H$ and $K$ be two different subgroups of index $2$ in a group $G$, which may be infinite.
 
-  (a) Show that $HK = G$ and $[G : H \cap K] = 4$.
-  (b) Show that $H \cap K$ is normal in $G$, and that every element of the group $G/(H \cap K)$ has square equal to the identity.
+  *(a)*
+
+  Show that $HK = G$ and $[G : H \cap K] = 4$.
+
+  *(b)*
+
+  Show that $H \cap K$ is normal in $G$, and that every element of the group $G/(H \cap K)$ has square equal to the identity.
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 650
@@ -16,3 +23,35 @@ task:
   marking: judged
   form: prove
 references: []
+title: Two distinct subgroups of index two
+gist: Compute the intersection index and analyse the resulting quotient.
+cue: unnamed
+difficulty:
+- idea
+- coordination
+exercises:
+- atom: grp.cosets.index-of-intersection-equality
+  capability: select
+- atom: grp.cosets.index-two-normal
+  capability: apply
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+parts:
+- id: setting
+  title: The setting
+  reason: Distinctness matters even though the indices agree.
+- id: task-a
+  title: (a)
+- id: task-b
+  title: (b)
+  reason: The index allows a sharper description of the quotient.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Both subgroups have index two, and part (a) asks for the index of their intersection.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Part (a) asserts that the product set $HK$ is all of $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (b) is about the quotient of $G$ by the normal subgroup $H\cap K$.

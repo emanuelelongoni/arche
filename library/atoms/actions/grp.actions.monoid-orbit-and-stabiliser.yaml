@@ -1,0 +1,54 @@
+id: grp.actions.monoid-orbit-and-stabiliser
+kind: definition
+cluster: actions
+status: draft
+title: Forward orbits and stabilisers for monoids
+gist: The stabiliser of a point is a submonoid, while forward orbits can overlap without coinciding.
+requires:
+- atom: cat.graphs.monoid-action
+  capability: read
+  reason: The unit and composition laws still apply.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Compare reachability in a group action.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Compare the fixing condition.
+relations:
+- relation: generalises
+  target: grp.actions.orbit
+  reason: Forward reachability agrees with the group orbit for invertible actions of groups.
+- relation: generalises
+  target: grp.actions.stabiliser
+  reason: Fixing elements still contain the identity and compose.
+- relation: illuminates
+  target: grp.actions.false-monoid-orbit-stabiliser
+  reason: The same sets enter the proposed counting formula.
+- relation: illuminates
+  target: grp.actions.false-monoid-acts-by-permutations
+  reason: A move need not be reversible.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: orbit
+  title: Forward reachability
+  reason: The direction of motion matters without inverses.
+- id: fixed
+  title: The stabiliser
+  reason: The action laws suffice to compose fixing elements.
+body: |-
+  *Forward reachability*
+
+  Let a monoid $M$ act on $X$ on the left as in [[cat.graphs.monoid-action]], so $e\cdot x=x$ and $(mn)\cdot x=m\cdot(n\cdot x)$. The *forward orbit* of $x$ is $Mx=\{m\cdot x:m\in M\}$. Forward orbits need not partition $X$. On $\{p,q\}$, let the identity and the constant map with value $q$ act by evaluation. The orbits are $\{p,q\}$ and $\{q\}$.
+
+  *The stabiliser*
+
+  The *stabiliser* is $M_x=\{m\in M:m\cdot x=x\}$. It contains $e$. If $m,n$ fix $x$, then $(mn)\cdot x=m\cdot(n\cdot x)=m\cdot x=x$. Thus $M_x$ is a submonoid.
+references:
+- cat.graphs.monoid-action
+lean:
+  path: lean/Arche/Lessons/Actions/OrbitCoordinates.lean
+  declaration: Arche.Lessons.Actions.OrbitCoordinates.fixedMonoid
+  scope: The submonoid carrier is the fixing condition. The unit and multiplication fields follow from the
+    action laws. The two-point illustration is outside this declaration.

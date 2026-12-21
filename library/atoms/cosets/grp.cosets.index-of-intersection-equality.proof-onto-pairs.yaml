@@ -3,13 +3,19 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of the equality criterion: every pair of congruences has a solution.**
+  *The idea*
 
-  *Idea.* The injection $\psi$ of [[grp.cosets.poincare.proof-inject-into-pairs-of-cosets]] is a bijection exactly when every coset of $H$ meets every coset of $K$; and when two cosets meet is known.
+  Let $H,K$ be subgroups of finite index in a group $G$. The injection $\psi$ of [[grp.cosets.poincare.proof-inject-into-pairs-of-cosets]] is a bijection exactly when every coset of $H$ meets every coset of $K$; and when two cosets meet is known.
 
-  Let $\psi(g(H \cap K)) = (gH, gK)$, injective by [[grp.cosets.poincare.proof-inject-into-pairs-of-cosets]]. Its target has $[G:H][G:K]$ elements, a finite number. An injective map into a finite set has a domain as large as the target exactly when it is onto, so equality holds if and only if $\psi$ is onto.
+  *The argument*
 
-  The pair $(aH, bK)$ is in the image if and only if some $g$ has $gH = aH$ and $gK = bK$, that is (since $gH = aH$ exactly when $g \in aH$), if and only if $aH \cap bK$ is non-empty. By Part 3 of [[grp.cosets.intersection-of-cosets]] that holds if and only if $a^{-1} b \in HK$. So $\psi$ is onto if and only if $a^{-1} b \in HK$ for all $a, b \in G$. Taking $a = e$ shows that this requires every $b$ to lie in $HK$; conversely, if $HK = G$ there is nothing to check. So $\psi$ is onto if and only if $HK = G$. Finally, the set of inverses of the elements of $HK$ is $KH$, since $(hk)^{-1} = k^{-1} h^{-1}$ and $h^{-1}, k^{-1}$ range over $H, K$ as $h, k$ do; the set of inverses of the elements of $G$ is $G$. So $HK = G$ if and only if $KH = G$. $\blacksquare$
+  *Step 1.* $[G:H\cap K]=[G:H][G:K]$ exactly when the coset-pair injection is onto. Let $\psi:G/(H\cap K)\to(G/H)\times(G/K)$ be $\psi(g(H \cap K)) = (gH, gK)$, injective by [[grp.cosets.poincare.proof-inject-into-pairs-of-cosets]]. Its target has $[G:H][G:K]$ elements, a finite number. An injective map into a finite set has a domain as large as the target exactly when it is onto, so equality holds if and only if $\psi$ is onto.
+
+  *Step 2.* $(aH,bK)$ occurs exactly when $a^{-1}b\in HK$. The pair $(aH, bK)$ is in the image if and only if some $g$ has $gH = aH$ and $gK = bK$, that is (since $gH = aH$ exactly when $g \in aH$), if and only if $aH \cap bK$ is non-empty. By part 3 of [[grp.cosets.intersection-of-cosets]] that holds if and only if $a^{-1} b \in HK$.
+
+  *Step 3.* Every pair occurs exactly when $HK=G$. By Step 2, $\psi$ is onto if and only if $a^{-1} b \in HK$ for all $a, b \in G$. Taking $a = e$ shows that this requires every $b$ to lie in $HK$; conversely, if $HK = G$ there is nothing to check.
+
+  *Step 4.* $[G:H\cap K]=[G:H][G:K]$ if and only if $HK=G$, if and only if $KH=G$. Steps 1 and 3 give the first equivalence. The second is [[grp.cosets.factorisation-reverses]]: the set of inverses of the elements of $HK$ is $KH$, and the set of inverses of the elements of $G$ is $G$. $\blacksquare$
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 239
@@ -22,6 +28,7 @@ cited_uses:
 proves: grp.cosets.index-of-intersection-equality
 scope_review: reconciled
 references:
+- grp.cosets.factorisation-reverses
 - grp.cosets.intersection-of-cosets
 - grp.cosets.poincare
 - grp.cosets.poincare.proof-inject-into-pairs-of-cosets
@@ -37,3 +44,49 @@ requires:
 - atom: grp.cosets.poincare.proof-inject-into-pairs-of-cosets
   capability: apply
   reason: Provides the injection whose surjectivity detects equality.
+- atom: grp.cosets.factorisation-reverses
+  capability: apply
+  reason: Exchanges HK = G for KH = G in the last equivalence.
+title: Filling every pair of cosets
+gist: The pair injection attains equality precisely when the subgroup product covers the group.
+steps:
+- id: s1
+  output: $[G:H\cap K]=[G:H][G:K]$ exactly when the coset-pair injection is onto.
+- id: s2
+  output: $(aH,bK)$ occurs exactly when $a^{-1}b\in HK$.
+- id: s3
+  output: Every pair occurs exactly when $HK=G$.
+  after:
+  - s2
+- id: s4
+  output: $[G:H\cap K]=[G:H][G:K]$ if and only if $HK=G$, if and only if $KH=G$.
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $H,K\le G$
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: Both indices are finite
+  used_in:
+  - s1
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: An injection of finite sets of equal size reaches every pair.
+  span:
+  - s1
+parts:
+- id: idea
+  title: The idea
+  reason: Asking when the known injection is onto turns an equation between indices into a question about cosets
+    meeting.
+- id: argument
+  title: The argument
+  reason: Surjectivity tests every pair at once and becomes a condition on products.
+lean:
+  path: lean/Arche/Lessons/Cosets/Poincare.lean
+  declaration: Arche.Lessons.Cosets.Poincare.cosetPairInImageIffMeet
+  scope: Unrestricted image criterion and poincareEqualityByPairs for finite equality. Reversal uses SubgroupProducts.factorisationReversesByInversion.

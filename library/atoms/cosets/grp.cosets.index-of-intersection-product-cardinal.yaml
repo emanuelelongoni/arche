@@ -1,0 +1,65 @@
+id: grp.cosets.index-of-intersection-product-cardinal
+kind: statement
+cluster: cosets
+status: draft
+title: The cardinal index identity for a subgroup product
+gist: If $HK$ is a subgroup, then $[G:H][G:K]=[G:H\cap K][G:HK]$ as cardinals, even for infinite indices.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: All four indices are cardinal numbers.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The set product is required to be a subgroup.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: The cardinal tower law chooses representatives simultaneously for all coarse cosets.
+relations:
+- relation: generalises
+  target: grp.cosets.index-of-intersection-divides
+  reason: The product identity persists for infinite indices without the integer divisibility conclusion.
+- relation: uses
+  target: grp.homs.diamond-index-equality
+  reason: The relative indices agree by the coset correspondence.
+- relation: same-idea-as
+  target: grp.cosets.index-of-intersection-divides.proof-two-towers
+  reason: Both towers share the same relative factor.
+- relation: contrasts-with
+  target: grp.cosets.false-index-of-intersection-divides-product
+  reason: Without a subgroup product the tower through $HK$ is unavailable.
+- relation: illuminates
+  target: grp.cosets.product-formula-orders-and-indices
+  reason: The identity of cardinal products survives even when quotients of orders lose their meaning.
+- relation: contrasts-with
+  target: grp.cosets.poincare-cardinal
+  reason: That inequality comes from one explicit injection and chooses nothing. This identity is proved with
+    the tower law, which uses choice at infinite index.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: identity
+  title: The four indices
+  reason: The subgroup hypothesis is needed to form the fourth index.
+- id: caution
+  title: The limit of cancellation
+  reason: A product identity can be misread as a formula for a quotient.
+body: |-
+  *The four indices*
+
+  Let $H,K$ be subgroups of a group $G$ and suppose the set $HK$ is a subgroup of $G$. Then
+  $$[G:H][G:K]=[G:H\cap K][G:HK]$$
+  as cardinal numbers. Neither normality nor finite index is required. The proof applies the cardinal tower law twice, and for infinite index that law is proved by choosing a representative in every coset, a use of the axiom of choice ([[grp.order.axiom-of-choice]]). The inequality [[grp.cosets.poincare-cardinal]], by contrast, comes from one explicit injection and chooses nothing.
+
+  *The limit of cancellation*
+
+  In the identity $[G:H][G:K]=[G:H\cap K][G:HK]$, when the indices are finite, division recovers $[G:HK]$. For infinite indices this inference can fail. Take $G=\mathbb Z$ and $H=K=\{0\}$ under addition. All four indices are countably infinite. The formula becomes
+  $$\aleph_0\cdot\aleph_0=\aleph_0\cdot[G:H+K].$$
+  The pairs of natural numbers can be enumerated along successive diagonals, so the left side also equals $\aleph_0\cdot 1$. Cancelling $\aleph_0$ would give $[G:H+K]=1$ and hence $H+K=G$, although $H+K=\{0\}$.
+annotations:
+  source_comparison:
+  - Roman, RG.t8.1, gives finite divisibility. This identity retains the two cardinal products and uses the
+    unrestricted diamond correspondence.
+references:
+- grp.cosets.poincare-cardinal
+- grp.order.axiom-of-choice

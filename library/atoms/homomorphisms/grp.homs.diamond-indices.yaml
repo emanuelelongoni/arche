@@ -3,33 +3,60 @@ kind: statement
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proposition (matching cosets across the diamond).** Let $H$ and $K$ be any two subgroups of $G$; neither need be normal.
+  *1. Matching cosets*
 
-  1. The rule $h(H \cap K) \mapsto hK$ is a well-defined bijection from the set of left cosets of $H \cap K$ in $H$ to the set of left cosets of $K$ that meet $H$. The set $HK$ is the union of these cosets of $K$.
-  2. So $HK$ is the union of $[H : H \cap K]$ distinct left cosets of $K$. If $H$ and $K$ are finite,
+  Let $H$ and $K$ be any two subgroups of a group $G$; neither need be normal. The rule $h(H\cap K)\mapsto hK$ is a well-defined bijection from the set of left cosets of $H\cap K$ in $H$ to the set of left cosets of $K$ that meet $H$. The set $HK$ is the union of these cosets of $K$.
 
-  $$|HK| = \frac{|H|\,|K|}{|H \cap K|} .$$
+  *2. Counting the union*
 
-  3. If $HK$ is a subgroup (for instance when $K \trianglelefteq G$), then $[HK : K] = [H : H \cap K]$: the cosets of $K$ in $HK$ are in bijection with the cosets of $H \cap K$ in $H$.
+  For subgroups $H,K$ of a group $G$, the set $HK$ is the disjoint union of $[H:H\cap K]$ left cosets of $K$. When both subgroups are finite,
+  $$|HK|=\frac{|H|\,|K|}{|H\cap K|}.$$
+  For finite subgroups this is the product formula [[grp.cosets.product-formula]].
 
-  Part 2 for finite subgroups is the product formula [[grp.cosets.product-formula]]. Part 3 is the shadow of the second isomorphism theorem ([[grp.homs.second-isomorphism]]) that survives without normality: the two indices agree even when there is no quotient group to compare.
+  *3. Counting inside a subgroup*
+
+  If $H,K$ are subgroups of a group $G$ and $HK$ is a subgroup (for instance when $K\trianglelefteq G$), then $[HK:K]=[H:H\cap K]$: the cosets of $K$ in $HK$ are in bijection with the cosets of $H\cap K$ in $H$. This part is stated alone as [[grp.homs.diamond-index-equality]]. It is the shadow of the second isomorphism theorem ([[grp.homs.second-isomorphism]]) that survives without normality: the two indices agree even when there is no quotient group to compare.
 source:
   path: lessons/groups/homomorphisms/06-second-isomorphism.md
   first: 170
   last: 181
 references:
 - grp.cosets.product-formula
+- grp.homs.diamond-index-equality
 - grp.homs.second-isomorphism
 relations:
 - relation: generalises
   target: grp.cosets.product-formula
-  reason: Part 2 of diamond-indices, for finite H and K, is the product formula |HK| = |H||K| / |H cap
-    K|; part 1 holds for any two subgroups, finite or not.
+  reason: Part 2 of diamond-indices, for finite H and K, is the product formula |HK| = |H||K| / |H cap K|;
+    part 1 holds for any two subgroups, finite or not.
 - relation: contrasts-with
   target: grp.homs.second-isomorphism
-  reason: The indices match on both pairs of opposite sides of the diamond, but a quotient group exists,
-    and an isomorphism, on one pair only; the witness is H = <(1 2)> and N = A_3 in S_3.
+  reason: The indices match on both pairs of opposite sides of the diamond, but a quotient group exists, and
+    an isomorphism, on one pair only; the witness is H = <(1 2)> and N = A_3 in S_3.
 - relation: same-idea-as
   target: grp.cosets.index-of-intersection
-  reason: Part 1 here is the map h(H ∩ K) ↦ hK of that theorem with its image named, so the same bijection is
-    stated in both atoms, and a third time as part 1 of the product formula.
+  reason: Part 1 here is the map h(H ∩ K) ↦ hK of that theorem with its image named, so the same bijection
+    is stated in both atoms, and a third time as part 1 of the product formula.
+- relation: illuminates
+  target: grp.homs.diamond-index-equality
+  reason: The subgroup case is the third conclusion.
+title: Three comparisons across the subgroup diamond
+gist: One correspondence gives a decomposition, a finite product count and an equality of indices when the
+  product is a subgroup.
+parts:
+- id: correspondence
+  title: 1. Matching cosets
+  reason: The representatives determine which cosets will be counted.
+- id: count
+  title: 2. Counting the union
+  reason: Disjointness makes the correspondence useful even when the product is only a set.
+- id: indices
+  title: 3. Counting inside a subgroup
+  reason: Closure makes the same coset count an index in the product.
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: Each comparison concerns left cosets.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The union is a product of subsets.

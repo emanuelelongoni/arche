@@ -3,15 +3,19 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of [[grp.actions.orbit-counting]]: count the fixing pairs two ways.**
+  *The idea*
 
-  *Idea.* Count the pairs $(g, x)$ with $g \cdot x = x$ by elements and by points. By points, each orbit contributes exactly $|G|$, because along an orbit of $m$ points the stabilisers have order $|G| / m$.
+  Let a finite group $G$ act on a finite set $X$ with $N$ orbits. Count the pairs $(g, x)$ with $g \cdot x = x$ by elements and by points. By points, each orbit contributes exactly $|G|$, because along an orbit of $m$ points the stabilisers have order $|G| / m$. Put another way, if each point is given the weight $1/m$, where $m$ is the size of its orbit, then every orbit has total weight $1$, and the count by points is $|G|$ times the total weight.
 
-  Let $F$ be the set of fixing pairs of [[grp.actions.fixing-pairs-count]]. By part 3 of [[grp.actions.fixing-pairs-count]],
+  *The argument*
 
-  $$|F| = |G| \sum_{x \in X} \frac{1}{|G \cdot x|} .$$
+  *Step 1.* Each orbit $O$ has total weight $\sum_{x\in O}1/|G\cdot x|=1$. For a point $x$ of an orbit $O$ we have $G \cdot x = O$, so each of the $|O|$ terms is $1/|O|$. An orbit is not empty, so the division is allowed, and the points of $O$ contribute $|O| \cdot \frac{1}{|O|} = 1$ to the sum.
 
-  The orbits partition $X$ ([[grp.actions.orbits-partition]]), so the sum may be taken one orbit at a time. For a point $x$ of an orbit $O$ we have $G \cdot x = O$, so the points of $O$ contribute $|O| \cdot \frac{1}{|O|} = 1$ to the sum. There are $N$ orbits, so the sum is $N$ and $|F| = N|G|$. By part 1 of [[grp.actions.fixing-pairs-count]], $|F| = \sum_{g} |\mathrm{Fix}(g)|$. Setting the two values of $|F|$ equal and dividing by $|G|$ gives the theorem. $\blacksquare$
+  *Step 2.* The total weight of $X$ is $N$, that is $\sum_{x\in X}1/|G\cdot x|=N$. The orbits partition $X$ ([[grp.actions.orbits-partition]]), so the sum may be taken one orbit at a time. There are $N$ orbits and by Step 1 each contributes $1$. If $X$ is empty, the sum is empty and $N=0$.
+
+  *Step 3.* $\sum_g|\mathrm{Fix}(g)|=N|G|$, so the average equals $N$. Let $F$ be the set of fixing pairs of [[grp.actions.fixing-pairs-count]]. By part 3 of that lemma and Step 2,
+  $$|F| = |G| \sum_{x \in X} \frac{1}{|G \cdot x|} = N|G| .$$
+  In this sum each orbit $O$ contributes $|G|$ times its weight $1$ of Step 1, which is the contribution $\sum_{x\in O}|G_x|=|G|$ of one orbit computed in [[grp.actions.sum-of-stabilisers-on-an-orbit]]. By part 1 of the same lemma, $|F| = \sum_{g} |\mathrm{Fix}(g)|$. Setting the two values of $|F|$ equal and dividing by $|G|$, which is positive, gives the theorem. $\blacksquare$
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 189
@@ -27,6 +31,7 @@ references:
 - grp.actions.fixing-pairs-count
 - grp.actions.orbit-counting
 - grp.actions.orbits-partition
+- grp.actions.sum-of-stabilisers-on-an-orbit
 annotations:
   uses_note:
   - '[[grp.actions.fixing-pairs-count]], [[grp.actions.orbits-partition]].'
@@ -41,14 +46,70 @@ requires:
   reason: Sum once over each orbit by giving its members reciprocal orbit-size weights.
 steps:
 - id: orbitWeight
-  output: Each orbit of m points contributes m copies of 1/m.
+  output: Each orbit $O$ contributes $\sum_{x\in O}1/|G\cdot x|=1$.
 - id: totalWeight
-  after: [orbitWeight]
-  output: Sum over the disjoint union of the orbits to obtain N.
+  output: The total weight of $X$ is $N$.
+  after:
+  - orbitWeight
 - id: countFirst
-  after: [totalWeight]
-  output: Compare the row and reciprocal counts of F and divide by the positive group order.
+  output: $\sum_g|\mathrm{Fix}(g)|=N|G|$, so the average equals $N$.
+  after:
+  - totalWeight
 lean:
   path: lean/Arche/Lessons/Actions/OrbitCounting.lean
   declaration: Arche.OrbitCounting.countFirst
   scope: The finite average in ℚ via fixing pairs and reciprocal weights. Excludes comments on infinite actions.
+title: Giving every orbit unit weight
+gist: Counted by points, the fixing pairs number one group order for each orbit, and counted by elements they are the sum of the fixed-point counts.
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - countFirst
+  note: countFirst takes part 3 of grp.actions.fixing-pairs-count, which needs it, and divides by |G|. The
+    two steps on reciprocal weights do not use it; their Lean statements omit it. The comparison with grp.actions.sum-of-stabilisers-on-an-orbit,
+    a statement about a finite group, is made in countFirst for that reason.
+- hypothesis: X is finite
+  used_in:
+  - orbitWeight
+  - totalWeight
+  - countFirst
+  note: orbitWeight computes m · (1/m) = 1 and needs the orbit to have a finite positive number m of points;
+    here that comes from X being finite, as in its Lean statement, which keeps the finiteness of X and omits
+    that of G. totalWeight and countFirst need the sum over the points and the number N of orbits to be finite.
+- hypothesis: G acts on X
+  used_in:
+  - orbitWeight
+  - totalWeight
+  - countFirst
+  note: orbitWeight uses that the orbit of a point of O is O; totalWeight uses that the orbits partition X
+    (grp.actions.orbits-partition); countFirst uses it only through part 3 of grp.actions.fixing-pairs-count,
+    whose proof applies orbit and stabiliser.
+- hypothesis: the action is transitive, or free
+  used_in: []
+  note: Not assumed. The stabilisers may differ from orbit to orbit.
+techniques:
+- atom: tech.count-two-ways
+  citation: Count the same pairs by their point and by their group element.
+  span: whole
+- atom: tech.sum-over-orbits
+  citation: Within each orbit its size cancels the denominator in the stabiliser order.
+  span:
+  - orbitWeight
+  - totalWeight
+- atom: tech.count-by-fibres
+  span:
+  - orbitWeight
+  - totalWeight
+  citation: The development interprets the weights as a fibre count. Project a fixing pair to the orbit of
+    its point and each fibre contributes one group order.
+parts:
+- id: idea
+  title: The idea
+  reason: It says why every orbit, large or small, accounts for the same number of fixing pairs.
+- id: argument
+  title: The argument
+  reason: It weighs one orbit, then all of them, and only then compares with the count by elements.
+relations:
+- relation: same-idea-as
+  target: grp.actions.sum-of-stabilisers-on-an-orbit
+  reason: The unit of reciprocal weight carried by one orbit is, after multiplying by the group order, the stabiliser sum of that orbit.

@@ -124,6 +124,7 @@ import Arche.Lessons.Category.UndoNatural
 import Arche.Lessons.Category.Universal
 import Arche.Lessons.Category.Yoneda
 import Arche.Lessons.ChainHomotopy
+import Arche.Lessons.Cosets.ChainCoordinates
 import Arche.Lessons.Cosets.CentreAndCentralisers
 import Arche.Lessons.Cosets.ClassSize
 import Arche.Lessons.Cosets.Conjugation
@@ -131,6 +132,7 @@ import Arche.Lessons.Cosets.CoreByConjugates
 import Arche.Lessons.Cosets.Cosets
 import Arche.Lessons.Cosets.DedekindLaw
 import Arche.Lessons.Cosets.DoubleCosetFibres
+import Arche.Lessons.Cosets.DoubleSum
 import Arche.Lessons.Cosets.FiniteIndexIntersection
 import Arche.Lessons.Cosets.Index
 import Arche.Lessons.Cosets.IndexTwo
@@ -159,6 +161,7 @@ import Arche.Lessons.CyclicTor
 import Arche.Lessons.Actions.OrbitSize
 import Arche.Lessons.Actions.OrbitStabiliser
 import Arche.Lessons.Actions.Pointed
+import Arche.Lessons.Actions.Projection
 import Arche.Lessons.Actions.SwapClasses
 import Arche.Lessons.Foundations.BinaryOperations
 import Arche.Lessons.Foundations.CoprimeOrders
@@ -213,6 +216,7 @@ import Arche.Lessons.Linear.LDU
 import Arche.Lessons.Linear.NextDirection
 import Arche.Lessons.Linear.NormalEigenvectors
 import Arche.Lessons.Linear.QuarterTurn
+import Arche.Lessons.Linear.OrderedBases
 import Arche.Lessons.Linear.PivotPositions
 import Arche.Lessons.Linear.Pivots
 import Arche.Lessons.Linear.Rail
@@ -351,3 +355,17 @@ import Arche.Lessons.Vanishing
 import Arche.Lessons.Vanishing.FactorTheorem
 import Arche.Lessons.Vanishing.Reversal
 import Arche.Lessons.Zoo.ChordProduct
+import Arche.Lessons.Cosets.CosetMapFibres
+import Arche.Lessons.Cosets.OverlapConjugacy
+import Arche.Lessons.Cosets.DoubleConsequences
+import Arche.Lessons.Cosets.IndexTests
+import Arche.Lessons.Cosets.ProductExamples
+import Arche.Lessons.Actions.Antidiagonal
+import Arche.Lessons.Actions.CommutingTorsors
+import Arche.Lessons.Actions.OrbitCoordinates
+import Arche.Lessons.Actions.TransporterSides
+import Arche.Lessons.Actions.GraphStabiliser
+import Arche.Lessons.Actions.OrbitFibres
+import Arche.Lessons.Actions.TwoDoubleCosets
+import Arche.Lessons.Actions.TwoSidedCounting
+import Arche.Lessons.Cosets.CardinalIndices

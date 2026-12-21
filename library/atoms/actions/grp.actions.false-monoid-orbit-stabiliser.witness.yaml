@@ -3,9 +3,17 @@ kind: witness
 cluster: actions
 status: draft
 body: |-
+  *What survives*
+
+  For a monoid acting on $X$, $hM_x\subseteq\{g:g\cdot x=h\cdot x\}$ because $(hs)\cdot x=h\cdot x$ when $s$ fixes $x$. The non-empty fibres of $g\mapsto g\cdot x$ still partition $M$, since each element has a unique image.
+
+  *The object*
+
   Let $X$ have three elements $p, q, r$, and let $M$ consist of three maps from $X$ to $X$: the identity map, the constant map $c_q$ with value $q$, and the constant map $c_r$ with value $r$. A composite of two of these is again one of them, so $M$ is a monoid under composition, with three elements, acting on $X$. The orbit of $q$ is the set with elements $q$ and $r$, of size $2$. The elements of $M$ fixing $q$ are the identity and $c_q$, so the stabiliser has size $2$. But $2 \times 2 = 4 \ne 3$, and $2$ does not even divide $3$.
 
-  *Where the argument fails.* At both places where the fibre-counting proof [[grp.actions.orbit-stabiliser.proof-count-fibres]] uses an inverse. Write $\mathrm{id}$ for the identity map and $M_q = \lbrace \mathrm{id}, c_q \rbrace$ for the stabiliser of $q$. The lemma [[grp.actions.transporter-is-coset]] acts by $h^{-1}$, and its conclusion fails here for $h = c_q$: the identity carries $q$ to $c_q \cdot q = q$ but does not lie in $c_q M_q = \lbrace c_q \circ \mathrm{id},\ c_q \circ c_q \rbrace = \lbrace c_q \rbrace$. That proof then cancels $h$ from $hk = hk'$, and that fails here for $h = c_r$: $c_r \circ \mathrm{id} = c_r \circ c_q = c_r$, so the translate $c_r M_q = \lbrace c_r \rbrace$ has one element although $M_q$ has two. The proof is free to choose $h$ for each pile, though, and with $h = \mathrm{id}$ for the pile over $q$ and $h = c_r$ (the only choice) for the pile over $r$ the lemma's conclusion does hold: the elements carrying $q$ to $q$ are $\mathrm{id}\, M_q = M_q$, and the element carrying $q$ to $r$ is the one element of $c_r M_q$. With these choices the cancellation alone breaks the count. The piles are unequal: two elements carry $q$ to $q$ and one carries $q$ to $r$.
+  *Where the argument fails*
+
+  The failures occur at both places where the fibre-counting proof [[grp.actions.orbit-stabiliser.proof-count-fibres]] uses an inverse. Write $\mathrm{id}$ for the identity map and $M_q = \lbrace \mathrm{id}, c_q \rbrace$ for the stabiliser of $q$. The lemma [[grp.actions.transporter-is-coset]] acts by $h^{-1}$, and its conclusion fails here for $h = c_q$: the identity carries $q$ to $c_q \cdot q = q$ but does not lie in $c_q M_q = \lbrace c_q \circ \mathrm{id},\ c_q \circ c_q \rbrace = \lbrace c_q \rbrace$. That proof then cancels $h$ from $hk = hk'$, and that fails here for $h = c_r$: $c_r \circ \mathrm{id} = c_r \circ c_q = c_r$, so the translate $c_r M_q = \lbrace c_r \rbrace$ has one element although $M_q$ has two. The proof is free to choose $h$ for each fibre, though, and with $h = \mathrm{id}$ for the fibre over $q$ and $h = c_r$ (the only choice) for the fibre over $r$ the lemma's conclusion does hold: the elements carrying $q$ to $q$ are $\mathrm{id}\, M_q = M_q$, and the element carrying $q$ to $r$ is the one element of $c_r M_q$. With these choices the cancellation alone breaks the count. The fibres are unequal: two elements carry $q$ to $q$ and one carries $q$ to $r$.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 307
@@ -14,3 +22,25 @@ refutes: grp.actions.false-monoid-orbit-stabiliser
 references:
 - grp.actions.orbit-stabiliser.proof-count-fibres
 - grp.actions.transporter-is-coset
+title: Three maps with two unequal fibres
+gist: Constant maps separate failure of the coset description from failure of cancellation.
+parts:
+- id: survives
+  title: What survives
+  reason: Identify the valid steps before testing their converses.
+- id: object
+  title: The object
+  reason: Two constant maps create fibres of different sizes.
+- id: failure
+  title: Where the argument fails
+  reason: Varying the representative separates the two failures.
+requires:
+- atom: grp.actions.monoid-orbit-and-stabiliser
+  capability: apply
+  reason: The orbit and the stabiliser of the point $q$ are computed for a monoid of three maps.
+- atom: grp.actions.orbit-stabiliser.proof-count-fibres
+  capability: read
+  reason: The witness goes through this proof and finds the two places where it uses an inverse.
+- atom: grp.actions.transporter-is-coset
+  capability: read
+  reason: The first failure is that a fibre of the orbit map can be larger than the translate of the stabiliser.

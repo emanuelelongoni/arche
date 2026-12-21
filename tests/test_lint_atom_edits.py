@@ -8,7 +8,8 @@ from lint_atom_edits import lint
 LONG = " ".join(f"word{n}" for n in range(80))
 OLD = {"id": "t.proof", "kind": "proof", "body": f"**Proof.** By [[t.lemma]] and [[t.other]]. {LONG}",
        "steps": [{"id": "s1", "output": "A."}, {"id": "s2", "output": "B."}]}
-NEW = {"id": "t.proof", "kind": "proof", "title": "Proof by a lemma", "gist": "The lemma gives both halves.",
+LINKS = [{"atom": a, "capability": "apply", "reason": f"Supplies a half ({a})."} for a in ("t.lemma", "t.other")]
+NEW = {"id": "t.proof", "kind": "proof", "title": "Proof by a lemma", "gist": "The lemma gives both halves.", "requires": LINKS,
        "body": f"*Step 1.* By [[t.lemma]], A holds.\n\n*Step 2.* By [[t.other]], B. {LONG} $\\blacksquare$",
        "steps": [{"id": "s1", "output": "A."}, {"id": "s2", "output": "B."}],
        "hypotheses": [{"hypothesis": "H is a subgroup", "used_in": ["s1"], "note": "Through the lemma, in s1."}]}
@@ -46,6 +47,21 @@ def test_rules_that_compare_with_the_base():
     assert rules([dict(tech, details={"instances": ["t.a"]})], [tech])[1] == {"instances"}
 
 
+def test_remarks_may_follow_the_square():
+    parts = [{"id": "argument", "title": "The argument"}, {"id": "remarks", "title": "Remarks"}]
+    good = "*The argument*\n\nSo. $\\blacksquare$\n\n*Remarks*\n\nFiniteness was not used."
+    bad = "*The argument*\n\nSo.\n\n*Remarks*\n\nFiniteness was not used. $\\blacksquare$"
+    base = {"id": "t.p", "kind": "proof", "title": "T", "parts": parts}
+    assert "square" not in rules([dict(base, body=good)])[0]
+    assert "square" in rules([dict(base, body=bad)])[0]
+
+
+def test_a_new_mention_needs_a_link():
+    assert rules([dict(NEW, requires=LINKS[:1])])[1] == {"unlinked"}
+    # A mention the earlier body already made is not this edit's doing.
+    assert "unlinked" not in rules([dict(NEW, requires=LINKS[:1])], [OLD])[1]
+
+
 def test_rules_across_atoms():
     twins = [dict(NEW, id="t.one"), dict(NEW, id="t.two")]
     assert "duplicate" in rules(twins)[0]
@@ -55,6 +71,10 @@ def test_rules_across_atoms():
     assert rules(stock[:3])[0] == set()
     # A reason the atoms already carried is not reported against this edit.
     assert rules(stock, stock)[0] == set()
+    proofs = [{"id": f"t.{n}.proof", "kind": "proof", "title": "T", "proves": f"t.{n}", "body": "So. $\\blacksquare$",
+               "requires": [{"atom": f"t.{n}", "capability": "read", "reason": "This is the assertion to be proved."}]}
+              for n in range(5)]
+    assert rules(proofs)[0] == set()
     problem = {"id": "x.t.2", "kind": "problem", "title": "P", "body": "Do.",
                "exercises": [{"atom": "x.t.1", "capability": "apply"}]}
     assert rules([problem])[0] == {"exercises"}

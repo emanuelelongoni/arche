@@ -3,58 +3,58 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of [[grp.cosets.product-formula]], both parts, by counting the cosets of $K$ inside $HK$.**
+  *The idea*
 
-  *Idea.* $HK$ is made of whole left cosets $hK$, and two elements of $H$ name the same coset of $K$ exactly when they lie in the same coset of $H \cap K$.
+  Let $H,K$ be subgroups of a group $G$. The set $HK$ is made of whole left cosets $hK$, and two elements of $H$ name the same coset of $K$ exactly when they lie in the same coset of $H \cap K$.
 
-  *Part 1.*
+  *The argument*
 
-  *Step 1. $HK$ is the union of the cosets $hK$.* For $h \in H$ the coset $hK$ lies in $HK$, since each of its elements $hk$ does. Every element $hk$ of $HK$ lies in $hK$. So $HK$ is the union of the cosets $hK$ with $h \in H$.
+  *Step 1.* The set $HK$ is the union of the cosets $hK$ with $h \in H$. For $h \in H$ the coset $hK$ lies in $HK$, since each of its elements $hk$ does. Every element $hk$ of $HK$ lies in $hK$. So $HK$ is the union of the cosets $hK$ with $h \in H$.
 
-  *Step 2. These are all the cosets of $K$ inside $HK$.* A left coset of $K$ is contained in $HK$ exactly when it is one of the cosets $hK$: if a coset $C$ of $K$ lies in $HK$, it contains some $hk$, and the left coset of $K$ containing $hk$ is $hK$ ([[grp.cosets.coset]]), so $C = hK$.
+  *Step 2.* These are all the cosets of $K$ inside $HK$. A left coset of $K$ is contained in $HK$ exactly when it is one of the cosets $hK$: if a coset $C$ of $K$ lies in $HK$, it contains some $hk$, and the left coset of $K$ containing $hk$ is $hK$ ([[grp.cosets.coset-partitions]]), so $C = hK$.
 
-  *Step 3. Two elements of $H$ name the same coset of $K$ exactly when they lie in the same coset of $H \cap K$.* For $h, h' \in H$,
+  *Step 3.* Two elements of $H$ name the same coset of $K$ exactly when they lie in the same coset of $H \cap K$. For $h, h' \in H$,
 
   $$hK = h'K \iff h^{-1} h' \in K \iff h^{-1} h' \in H \cap K \iff h(H \cap K) = h'(H \cap K) .$$
 
-  The first and last steps are the criterion for equality of left cosets ([[grp.cosets.coset-equality]]), applied to $K$ in $G$ and to $H \cap K$ in $H$. The middle step holds because $h^{-1} h'$ lies in $H$ in any case.
+  The first and last equivalences are the criterion for equality of left cosets ([[grp.cosets.coset-equality]]), applied to $K$ in $G$ and to $H \cap K$ in $H$. The middle one holds because $h^{-1} h'$ lies in $H$ in any case.
 
-  *Step 4. The rule $h(H \cap K) \mapsto hK$ is a bijection.* Read from right to left, the chain of step 3 says that the rule $\varphi(h(H \cap K)) = hK$ does not depend on the element $h$ chosen to name the coset, so $\varphi$ is well defined; read from left to right, it says $\varphi$ is injective. It is onto the cosets of $K$ inside $HK$ by steps 1 and 2. So $\varphi$ is a bijection, and the number of left cosets of $K$ in $HK$ is the number of left cosets of $H \cap K$ in $H$, which is $[H : H \cap K]$ by definition ([[grp.cosets.index]]).
+  *Step 4.* The rule $h(H \cap K) \mapsto hK$ is a bijection onto the cosets of $K$ inside $HK$. Read from right to left, the chain of Step 3 says that the rule $\varphi(h(H \cap K)) = hK$ does not depend on the element $h$ chosen to name the coset, so $\varphi$ is well defined; read from left to right, it says $\varphi$ is injective. It is onto the cosets of $K$ inside $HK$ by Steps 1 and 2. So $\varphi$ is a bijection, and the number of left cosets of $K$ in $HK$ is the number of left cosets of $H \cap K$ in $H$, which is $[H : H \cap K]$ by definition ([[grp.cosets.index]]).
 
-  *Part 2.*
-
-  *Step 5. Count the slabs and their sizes.* Let $H$ and $K$ be finite. The $[H : H \cap K]$ cosets of $K$ in $HK$ are disjoint ([[grp.cosets.coset]]) and each has $|K|$ elements ([[grp.cosets.cosets-same-size]]). By Lagrange's theorem applied to the subgroup $H \cap K$ of the finite group $H$ ([[grp.cosets.lagrange]]), $[H : H \cap K] = |H| / |H \cap K|$. So $|HK| = |K| \cdot |H| / |H \cap K|$. $\blacksquare$
+  *Step 5.* When $H$ and $K$ are finite, counting the cosets and their common size gives the formula. The $[H : H \cap K]$ cosets of $K$ in $HK$ are disjoint ([[grp.cosets.coset-partitions]]) and each has $|K|$ elements ([[grp.cosets.cosets-same-size]]). By Lagrange's theorem applied to the subgroup $H \cap K$ of the finite group $H$ ([[grp.cosets.lagrange]]), $[H : H \cap K] = |H| / |H \cap K|$. So $|HK| = |K| \cdot |H| / |H \cap K|$. $\blacksquare$
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 188
   last: 207
 cited_uses:
 - atom: grp.cosets.coset
-  citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.cosets-same-size]], [[grp.cosets.index]],
-    and for part 2 [[grp.cosets.lagrange]].'
+  citation: '[[grp.cosets.coset-partitions]], [[grp.cosets.coset-equality]], [[grp.cosets.cosets-same-size]],
+    [[grp.cosets.index]], and for part 2 [[grp.cosets.lagrange]].'
 - atom: grp.cosets.coset-equality
-  citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.cosets-same-size]], [[grp.cosets.index]],
-    and for part 2 [[grp.cosets.lagrange]].'
+  citation: '[[grp.cosets.coset-partitions]], [[grp.cosets.coset-equality]], [[grp.cosets.cosets-same-size]],
+    [[grp.cosets.index]], and for part 2 [[grp.cosets.lagrange]].'
 - atom: grp.cosets.cosets-same-size
-  citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.cosets-same-size]], [[grp.cosets.index]],
-    and for part 2 [[grp.cosets.lagrange]].'
+  citation: '[[grp.cosets.coset-partitions]], [[grp.cosets.coset-equality]], [[grp.cosets.cosets-same-size]],
+    [[grp.cosets.index]], and for part 2 [[grp.cosets.lagrange]].'
 - atom: grp.cosets.index
-  citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.cosets-same-size]], [[grp.cosets.index]],
-    and for part 2 [[grp.cosets.lagrange]].'
+  citation: '[[grp.cosets.coset-partitions]], [[grp.cosets.coset-equality]], [[grp.cosets.cosets-same-size]],
+    [[grp.cosets.index]], and for part 2 [[grp.cosets.lagrange]].'
 - atom: grp.cosets.lagrange
-  citation: '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.cosets-same-size]], [[grp.cosets.index]],
-    and for part 2 [[grp.cosets.lagrange]].'
+  citation: '[[grp.cosets.coset-partitions]], [[grp.cosets.coset-equality]], [[grp.cosets.cosets-same-size]],
+    [[grp.cosets.index]], and for part 2 [[grp.cosets.lagrange]].'
 proves: grp.cosets.product-formula
 scope_review: reconciled
 references:
 - grp.cosets.coset
 - grp.cosets.coset-equality
+- grp.cosets.coset-partitions
 - grp.cosets.cosets-same-size
 - grp.cosets.index
 - grp.cosets.lagrange
+- grp.order.uniform-fibres
 annotations:
   uses_note:
-  - '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.cosets-same-size]], [[grp.cosets.index]],
+  - '[[grp.cosets.coset-partitions]], [[grp.cosets.coset-equality]], [[grp.cosets.cosets-same-size]], [[grp.cosets.index]],
     and for part 2 [[grp.cosets.lagrange]].'
   packaging:
   - 'Direct: an explicit bijection, then a count of equal blocks.'
@@ -68,26 +68,70 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Computes the finite index of the intersection in H.
+- atom: grp.cosets.coset-partitions
+  capability: apply
+  reason: Cosets containing the same point coincide, and distinct ones are disjoint.
 steps:
 - id: s1
-  output: HK is the union of the cosets hK with h in H.
+  output: $HK=\bigcup_{h\in H}hK$.
 - id: s2
-  output: These are all the left cosets of K contained in HK.
-  after: [s1]
+  output: The cosets contained in $HK$ are exactly the $hK$ with $h\in H$.
+  after:
+  - s1
 - id: s3
-  output: hK = h'K exactly when h(H ∩ K) = h'(H ∩ K).
-  technique: tech.turn-coset-equality-into-membership
+  output: For $h,h'\in H$, $hK=h'K$ exactly when $h(H\cap K)=h'(H\cap K)$.
 - id: s4
-  output: "The rule h(H ∩ K) ↦ hK is a bijection, so HK holds [H : H ∩ K] cosets of K."
-  after: [s2, s3]
+  output: The rule $h(H\cap K)\mapsto hK$ bijects $H/(H\cap K)$ with the left cosets of $K$ contained in $HK$.
+  after:
+  - s2
+  - s3
 - id: s5
-  output: "For finite H and K, |HK| = [H : H ∩ K]·|K| = |H|·|K| / |H ∩ K|."
-  after: [s4]
+  output: For finite $H,K$, $|HK|=[H:H\cap K]|K|=|H|\,|K|/|H\cap K|$.
+  after:
+  - s1
+  - s4
 lean:
-  declaration: Arche.Lessons.Cosets.SubgroupProducts.productCountByCosets
   path: lean/Arche/Lessons/Cosets/SubgroupProducts.lean
-  scope: 'Part 2 only, for finite subgroups H and K of any group: |HK|·|H ∩ K| = |H|·|K| and the division
-    form, by the same route: HK is the preimage of the cosets hK (h ∈ H), which are in bijection with
-    the cosets of H ∩ K in H, each of size |K|; then Lagrange in H. The bijection of part 1 is constructed
-    for arbitrary subgroups as cosetsInProductByIntersection, a definition rather than a stated theorem,
-    so part 1 as a statement is not what this declaration certifies.'
+  declaration: Arche.Lessons.Cosets.SubgroupProducts.productCountByCosets
+  scope: The unrestricted equivalence cosetsInProductByIntersection targets the image of H in G/K. The private
+    cosetPreimageOfSubgroupImage identifies its preimage with HK. productCountByCosets proves the two finite
+    arithmetic identities.
+title: Counting the cosets inside a product
+gist: The relative cosets label the disjoint cosets in a product and yield its size when both factors are finite.
+hypotheses:
+- hypothesis: $K\le G$.
+  used_in:
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: $H\le G$.
+  used_in:
+  - s3
+  - s4
+  - s5
+- hypothesis: $H,K$ are finite.
+  used_in:
+  - s5
+  note: Only the last calculation uses orders. The coset bijection holds without finiteness.
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: The difference of two first factors detects repeated cosets.
+  span:
+  - s3
+- atom: tech.partition-and-compare-sizes
+  citation: Multiply the number of pieces by their common size.
+  span:
+  - s5
+- atom: tech.count-by-fibres
+  span:
+  - s5
+  citation: The development reads the two counts as the fibre sizes of the projections from $H$ and $HK$ onto
+    the same coset labels.
+parts:
+- id: idea
+  title: The idea
+  reason: Different first factors can name the same piece of the product.
+- id: argument
+  title: The argument
+  reason: The label bijection holds before the finite size calculation.

@@ -3,41 +3,53 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of [[grp.actions.orbit-counting]] by the trace of the averaging map (needs linear algebra).**
+  *The idea*
 
-  *Idea.* Let $G$ permute a basis of a vector space indexed by $X$. The average of the permutation matrices is a projection onto the vectors fixed by $G$. Its trace is the average number of fixed points, and its rank is the number of orbits.
+  Let a finite group $G$ act on a finite set $X$ with $N$ orbits. Let $G$ permute a basis of a vector space indexed by $X$. The average of the permutation matrices is a projection onto the vectors fixed by $G$. Its trace is the average number of fixed points, and its rank is the number of orbits.
 
-  *What is assumed.* Linear algebra over the field $\mathbb{Q}$ of rational numbers: every subspace of a finite-dimensional space has a basis; if $V$ is the direct sum of two subspaces, a basis of the one followed by a basis of the other is a basis of $V$; and the trace of a linear map of a finite-dimensional space is the sum of the diagonal entries of its matrix in any basis, it does not depend on the basis, and it is linear in the map.
+  *Linear algebra used*
 
-  Let $V$ be the vector space over $\mathbb{Q}$ with basis $\lbrace e_x : x \in X \rbrace$, of dimension $|X|$. For $g \in G$ let $\rho(g)$ be the linear map with $\rho(g) e_x = e_{g \cdot x}$. By the axioms of an action, $\rho(e)$ is the identity and $\rho(gh) = \rho(g) \rho(h)$, since both send $e_x$ to $e_{(gh) \cdot x} = e_{g \cdot (h \cdot x)}$. Put
+  The proof assumes linear algebra over the field $\mathbb{Q}$ of rational numbers:
+
+  - every subspace of a finite-dimensional space has a basis;
+  - if $V$ is the direct sum of two subspaces, a basis of the one followed by a basis of the other is a basis of $V$;
+  - the trace of a linear map of a finite-dimensional space is the sum of the diagonal entries of its matrix in any basis, it does not depend on the basis, and it is linear in the map.
+
+  The independence of the basis is what lets two different calculations of one trace be compared.
+
+  *The argument*
+
+  *Step 1.* The action gives linear maps $\rho(g)$ that permute a basis, and they have an average $P$. Let $V$ be the vector space over $\mathbb{Q}$ with basis $\lbrace e_x : x \in X \rbrace$, of dimension $|X|$. For $g \in G$ let $\rho(g)$ be the linear map with $\rho(g) e_x = e_{g \cdot x}$. By the axioms of an action, $\rho(e)$ is the identity and $\rho(gh) = \rho(g) \rho(h)$, since both send $e_x$ to $e_{(gh) \cdot x} = e_{g \cdot (h \cdot x)}$. Put
 
   $$P = \frac{1}{|G|} \sum_{g \in G} \rho(g) .$$
 
-  *$P$ absorbs each $\rho(h)$.* For $h \in G$, $\rho(h) P = \frac{1}{|G|} \sum_{g} \rho(hg)$, and as $g$ runs over $G$ so does $hg$, because $g \mapsto hg$ is a bijection of $G$ (its inverse is $g \mapsto h^{-1} g$). So $\rho(h) P = P$.
+  *Step 2.* The average $P$ is a projection onto the fixed vectors. First, $P$ absorbs each $\rho(h)$. For $h \in G$, $\rho(h) P = \frac{1}{|G|} \sum_{g} \rho(hg)$, and as $g$ runs over $G$ so does $hg$, because $g \mapsto hg$ is a bijection of $G$ (its inverse is $g \mapsto h^{-1} g$). So $\rho(h) P = P$.
 
-  *$P$ is a projection onto the fixed vectors.* Let $V^G$ be the set of vectors $v$ with $\rho(g) v = v$ for every $g$. By the last step every vector $Pv$ lies in $V^G$. If $v \in V^G$ then $Pv = \frac{1}{|G|} \sum_g v = v$. So the image of $P$ is exactly $V^G$, and $P(Pv) = Pv$ for every $v$, that is $P^2 = P$.
+  Let $V^G$ be the set of vectors $v$ with $\rho(g) v = v$ for every $g$. Since $\rho(h)P=P$ for every $h$, every vector $Pv$ lies in $V^G$. If $v \in V^G$ then $Pv = \frac{1}{|G|} \sum_g v = v$. So the image of $P$ is exactly $V^G$, and $P(Pv) = Pv$ for every $v$, that is $P^2 = P$.
 
-  *The rank of $P$ is $N$.* Write $v = \sum_x c_x e_x$. Then $\rho(g) v = \sum_x c_x e_{g \cdot x}$, whose coefficient at $e_y$ is $c_{g^{-1} \cdot y}$. So $v \in V^G$ exactly when $c_{g^{-1} \cdot y} = c_y$ for all $g$ and $y$, that is, when $x \mapsto c_x$ is constant on each orbit. For an orbit $O$ put $s_O = \sum_{x \in O} e_x$. The vectors $s_O$ lie in $V^G$; they are linearly independent, because they involve disjoint sets of basis vectors; and a vector of $V^G$ with value $c_O$ on the orbit $O$ is $\sum_O c_O s_O$. So the $N$ vectors $s_O$ are a basis of $V^G$, and $\dim V^G = N$.
+  *Step 3.* The space $V^G$ of fixed vectors has dimension $N$, with one basis vector for each orbit. Write $v = \sum_x c_x e_x$. Then $\rho(g) v = \sum_x c_x e_{g \cdot x}$, whose coefficient at $e_y$ is $c_{g^{-1} \cdot y}$. So $v \in V^G$ exactly when $c_{g^{-1} \cdot y} = c_y$ for all $g$ and $y$, that is, when $x \mapsto c_x$ is constant on each orbit. For an orbit $O$ put $s_O = \sum_{x \in O} e_x$. The vectors $s_O$ lie in $V^G$; they are linearly independent, because they involve disjoint sets of basis vectors; and a vector of $V^G$ with value $c_O$ on the orbit $O$ is $\sum_O c_O s_O$. So the $N$ vectors $s_O$ are a basis of $V^G$, and $\dim V^G = N$.
 
-  *The trace of $P$ is $N$.* Every $v$ is $Pv + (v - Pv)$ with $Pv \in V^G$ and $P(v - Pv) = Pv - P^2 v = 0$; and a vector $u$ in $V^G$ with $Pu = 0$ is $u = Pu = 0$. So $V$ is the direct sum of $V^G$ and the kernel of $P$. In a basis made of a basis of $V^G$ followed by a basis of the kernel, the matrix of $P$ is diagonal with $N$ entries $1$ and the rest $0$. So the trace of $P$ is $N$.
+  *Step 4.* The trace of $P$ is $N$. Every $v$ is $Pv + (v - Pv)$ with $Pv \in V^G$ and $P(v - Pv) = Pv - P^2 v = 0$; and a vector $u$ in $V^G$ with $Pu = 0$ is $u = Pu = 0$. So $V$ is the direct sum of $V^G$ and the kernel of $P$. In a basis made of a basis of $V^G$ followed by a basis of the kernel, the matrix of $P$ is diagonal with $N$ entries $1$ and the rest $0$. So the trace of $P$ is $N$.
 
-  *The trace of $P$ is the average number of fixed points.* In the basis $\lbrace e_x \rbrace$, the diagonal entry of $\rho(g)$ at $x$ is $1$ if $g \cdot x = x$ and $0$ otherwise. So the trace of $\rho(g)$ is $|\mathrm{Fix}(g)|$, and by linearity the trace of $P$ is $\frac{1}{|G|} \sum_g |\mathrm{Fix}(g)|$.
+  *Step 5.* The trace of $P$ is also the average number of fixed points. In the basis $\lbrace e_x \rbrace$, the diagonal entry of $\rho(g)$ at $x$ is $1$ if $g \cdot x = x$ and $0$ otherwise. So the trace of $\rho(g)$ is $|\mathrm{Fix}(g)|$, and by linearity the trace of $P$ is $\frac{1}{|G|} \sum_g |\mathrm{Fix}(g)|$.
 
-  Comparing the two values of the trace of $P$ proves the theorem. $\blacksquare$
+  *Step 6.* The number of orbits is the average number of fixed points. The trace of $P$ does not depend on the basis in which it is computed, so the two values found for it are equal:
+  $$N=\mathrm{tr}(P)=\frac{1}{|G|}\sum_{g\in G}|\mathrm{Fix}(g)|.$$
+  Both calculations were made over $\mathbb Q$, where division by $|G|$ is possible. $\blacksquare$
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 219
   last: 246
 cited_uses:
 - atom: grp.actions.action
-  citation: '[[grp.actions.action]], [[grp.actions.fixed-points]], [[grp.actions.orbits-partition]], and
-    the linear algebra stated in the proof.'
+  citation: '[[grp.actions.action]], [[grp.actions.fixed-points]], [[grp.actions.orbits-partition]], and the
+    linear algebra stated in the proof.'
 - atom: grp.actions.fixed-points
-  citation: '[[grp.actions.action]], [[grp.actions.fixed-points]], [[grp.actions.orbits-partition]], and
-    the linear algebra stated in the proof.'
+  citation: '[[grp.actions.action]], [[grp.actions.fixed-points]], [[grp.actions.orbits-partition]], and the
+    linear algebra stated in the proof.'
 - atom: grp.actions.orbits-partition
-  citation: '[[grp.actions.action]], [[grp.actions.fixed-points]], [[grp.actions.orbits-partition]], and
-    the linear algebra stated in the proof.'
+  citation: '[[grp.actions.action]], [[grp.actions.fixed-points]], [[grp.actions.orbits-partition]], and the
+    linear algebra stated in the proof.'
 proves: grp.actions.orbit-counting
 scope_review: reconciled
 references:
@@ -65,7 +77,7 @@ requires:
   capability: apply
   reason: Build one independent fixed vector per orbit from the disjoint sets of basis elements.
 - atom: grp.actions.fixed-points
-  capability: interpret
+  capability: apply
   reason: Read the diagonal ones for g as exactly the points in Fix(g).
 - atom: grp.linear.orbit-sum-basis
   capability: apply
@@ -81,28 +93,68 @@ requires:
   reason: Equality on the point basis proves both laws for the linear action.
 steps:
 - id: column
-  output: The point basis is permuted by the action.
+  output: The action permutes a basis.
 - id: project
-  inputs: [nonzero order in K]
-  output: Translation and cancellation identify the invariant projection.
+  output: The average projects onto the invariant vectors.
+  after:
+  - column
 - id: orbitBasis
-  output: Orbit sums form a basis, with no division.
+  output: There is one invariant basis vector per orbit.
+  after:
+  - column
 - id: adaptedTrace
-  inputs: [nonzero order in K, finite-dimensional V, supplied basis of U]
-  after: [project, orbitBasis]
-  output: Join the supplied orbit sums to a kernel basis and read the trace as fixed dimension.
+  output: The trace of the projection equals the dimension of the invariant subspace.
+  after:
+  - project
+  - orbitBasis
 - id: rows
-  inputs: [nonzero order in K]
-  after: [column]
-  output: In the point basis the trace is the mean number of fixed points.
+  output: The same trace is the average number of fixed points.
+  after:
+  - column
 - id: byRank
-  inputs: [nonzero order in K]
-  after: [orbitBasis, adaptedTrace, rows]
-  output: Compare the two trace calculations as scalars.
-- id: byProjection
-  after: [byRank]
-  output: Specialise to ℚ for the exact average.
+  output: The average fixed-point count equals the number of orbits.
+  after:
+  - adaptedTrace
+  - rows
 lean:
   path: lean/Arche/Lessons/Actions/OrbitTrace.lean
   declaration: Arche.OrbitTrace.byProjection
-  scope: Proof C for finite actions over ℚ via the invariant projection, with byRank as its field-valued version.
+  scope: The trace of the averaging projection for finite actions over ℚ via the invariant projection, with
+    byRank as its field-valued version.
+title: The trace of the averaging projection
+gist: The average permutation operator projects onto functions constant on each orbit, so its trace counts
+  orbits.
+hypotheses:
+- hypothesis: $G$ is a finite group
+  used_in:
+  - column
+  - project
+  - rows
+- hypothesis: $X$ is finite
+  used_in:
+  - column
+  - orbitBasis
+  - adaptedTrace
+  - rows
+- hypothesis: The action permutes the points
+  used_in:
+  - column
+  - project
+  - orbitBasis
+  - rows
+techniques:
+- atom: tech.average-over-the-group
+  citation: Summing all translates and dividing by the group order projects onto the invariant subspace.
+  span:
+  - project
+  - rows
+parts:
+- id: idea
+  title: The idea
+  reason: It names the one operator whose trace is read twice, as a rank and as an average.
+- id: assumptions
+  title: Linear algebra used
+  reason: These are the three facts of linear algebra the argument takes on trust, set out before they are used.
+- id: argument
+  title: The argument
+  reason: It computes the trace of the average once in a basis adapted to the fixed vectors and once in the basis of points.

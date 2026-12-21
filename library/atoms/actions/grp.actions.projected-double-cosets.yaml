@@ -1,0 +1,29 @@
+id: grp.actions.projected-double-cosets
+kind: statement
+cluster: actions
+status: draft
+title: Projecting double cosets
+gist: The inverse image of an orbit on the coset space is one double coset.
+requires:
+- atom: grp.actions.coset-action
+  capability: read
+  reason: Restrict the action on the left cosets.
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: Interpret the inverse image.
+relations:
+- relation: specialises
+  target: grp.actions.orbits-on-cosets-are-double-cosets
+  reason: The correspondence alone is the first part.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: statement
+  title: The correspondence
+  reason: Taking full inverse images reverses the passage from double cosets to orbits.
+body: |-
+  *The correspondence*
+
+  Let $H,K\le G$. Let $H$ act on $G/K$ by $h\cdot gK=hgK$ and write $\pi:G\to G/K$ for $g\mapsto gK$. For every $g\in G$, $\pi^{-1}(H\cdot gK)=HgK$ and $\pi(HgK)=H\cdot gK$. Thus projection and inverse image give inverse bijections between the double cosets and the orbits of $H$ on $G/K$.
+references: []

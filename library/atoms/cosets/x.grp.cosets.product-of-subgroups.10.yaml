@@ -3,11 +3,17 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
+  *The setting*
+
   Say that the product $HK$ has *unique factorisation* if every element of $HK$ is $hk$ for exactly one pair $(h, k) \in H \times K$.
 
-  (a) Prove that $HK$ has unique factorisation if and only if $H \cap K = \lbrace e \rbrace$.
+  *(a)*
 
-  (b) Prove that, when $H$ and $K$ are finite, $HK$ has unique factorisation if and only if $|HK| = |H| \cdot |K|$.
+  Prove that $HK$ has unique factorisation if and only if $H \cap K = \lbrace e \rbrace$.
+
+  *(b)*
+
+  Prove that, when $H$ and $K$ are finite, $HK$ has unique factorisation if and only if $|HK| = |H| \cdot |K|$.
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 614
@@ -17,3 +23,22 @@ task:
   marking: judged
   form: prove
 references: []
+title: Unique product expressions
+gist: Characterise unique factorisation and determine what it implies in finite groups.
+cue: unnamed
+difficulty:
+- idea
+exercises:
+- atom: grp.cosets.product-fibres
+  capability: apply
+parts:
+- id: setting
+  title: The setting
+- id: task-a
+  title: (a)
+- id: task-b
+  title: (b)
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Unique factorisation is a property of the product set $HK$ and of the pairs $(h,k)$ that produce its elements.

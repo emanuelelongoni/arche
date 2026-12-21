@@ -140,6 +140,49 @@ private def invertClasses (H : Subgroup G) : LeftClasses H ≃ RightClasses H wh
   left_inv S := Subtype.ext (inv_inv S.val)
   right_inv S := Subtype.ext (inv_inv S.val)
 
+-- grp.cosets.lagrange.proof-action-on-the-coset-space
+theorem byCosetAction [Finite G] (H : Subgroup G) :
+    Equivalence (fun a b : G => a⁻¹ * b ∈ H) ∧
+    (∀ a b : G, a⁻¹ * b ∈ H ↔ a • (H : Set G) = b • (H : Set G)) ∧
+    (∀ a : G, {b : G | a⁻¹ * b ∈ H} = a • (H : Set G)) ∧
+    Nat.card G = Nat.card (G ⧸ H) * Nat.card H ∧ Nat.card H ∣ Nat.card G ∧
+    Nat.card (G ⧸ H) = Nat.card G / Nat.card H ∧
+    Nat.card (RightClasses H) = Nat.card G / Nat.card H := by
+  have criterion (a b : G) : a⁻¹ * b ∈ H ↔ a • (H : Set G) = b • (H : Set G) :=
+    (leftCoset_eq_iff H).symm
+  have eqv : Equivalence (fun a b : G => a⁻¹ * b ∈ H) := by
+    simp_rw [criterion]
+    exact ⟨fun _ => rfl, Eq.symm, Eq.trans⟩
+  refine ⟨eqv, criterion, fun a => Set.ext fun b => (mem_leftCoset_iff _).symm, ?_⟩
+  let c : G ⧸ H := QuotientGroup.mk (1 : G)
+  have full : MulAction.orbit G c = Set.univ := by
+    apply Set.eq_univ_of_forall
+    intro q
+    obtain ⟨g,rfl⟩ := QuotientGroup.mk_surjective q
+    refine ⟨g, ?_⟩
+    change ((g*1 : G) : G ⧸ H) = QuotientGroup.mk g
+    rw [mul_one]
+  have fixed : MulAction.stabilizer G c = H := by
+    ext g
+    change ((g*1 : G) : G ⧸ H) = ((1 : G) : G ⧸ H) ↔ _
+    rw [eq_comm, QuotientGroup.eq, inv_one, one_mul, mul_one]
+  have total := orbitStabiliserCountByFibres (M := G) c
+  rw [fixed, full, Nat.card_congr (Equiv.Set.univ _)] at total
+  have quotient : Nat.card (G ⧸ H) = Nat.card G / Nat.card H := by
+    rw [total, Nat.mul_div_cancel _ Nat.card_pos]
+  refine ⟨total, ⟨_,total.trans (mul_comm _ _)⟩, quotient, ?_⟩
+  let f : G ⧸ H → LeftClasses H := Quotient.lift (leftLabel H) (fun _ _ he =>
+    Subtype.ext ((criterion _ _).mp (QuotientGroup.leftRel_apply.mp he)))
+  have bij : Function.Bijective f := by
+    constructor
+    · intro a b
+      refine Quotient.inductionOn₂' a b ?_
+      intro u v he
+      exact QuotientGroup.eq.mpr ((criterion u v).mpr (congrArg Subtype.val he))
+    · rintro ⟨_,a,rfl⟩
+      exact ⟨QuotientGroup.mk a,rfl⟩
+  exact (Nat.card_congr ((Equiv.ofBijective f bij).trans (invertClasses H))).symm.trans quotient
+
 -- grp.cosets.lagrange.proof-free-action
 theorem lagrangeByFreeLeftAction [Finite G] (H : Subgroup G) :
     Nat.card G = Nat.card (LeftClasses H) * Nat.card H ∧ Nat.card H ∣ Nat.card G ∧

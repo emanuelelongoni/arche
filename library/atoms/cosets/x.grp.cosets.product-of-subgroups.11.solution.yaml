@@ -3,25 +3,66 @@ kind: solution
 cluster: cosets
 status: draft
 body: |-
-  (a) Let $g \in G$; we find $s \in S$ and $t \in T$ with $g = st$. Consider the set $g T^{-1} = \lbrace g t^{-1} : t \in T \rbrace$. The map $t \mapsto g t^{-1}$ is injective, because $g t^{-1} = g u^{-1}$ gives $t^{-1} = u^{-1}$ and so $t = u$; hence $|g T^{-1}| = |T|$. Now $S$ and $g T^{-1}$ are subsets of $G$ with $|S| + |gT^{-1}| > |G|$. If they were disjoint, their union would have $|S| + |T| > |G|$ elements, which is impossible. So some $s \in S$ equals $g t^{-1}$ for some $t \in T$, and then $g = st$. $\blacksquare$
+  *Answer*
 
-  (b) In $S_3$ take $S = T = A_3$, of order $3$. Then $|S| + |T| = 6 = |S_3|$, but $ST = A_3 A_3 = A_3 \ne S_3$. In general any subgroup $H$ of index $2$ gives $|H| + |H| = |G|$ and $HH = H \ne G$.
+  (a) For each $g \in G$ the sets $S$ and $gT^{-1}$ together have more than $|G|$ elements, so they share an element $s = gt^{-1}$, and then $g = st$.
+
+  (b) In $S_3$ take $S = T = A_3$. Then $|S| + |T| = 6 = |S_3|$, but $ST = A_3$.
+
+  *The idea*
+
+  To represent $g$ as $st$, look for a common point of $S$ and $gT^{-1}$.
+
+  *The argument*
+
+  **(a)**
+
+  *Step 1.* If $|S| + |T| > |G|$, every element of $G$ is a product $st$. Let $g \in G$; we find $s \in S$ and $t \in T$ with $g = st$. Consider the set $g T^{-1} = \lbrace g t^{-1} : t \in T \rbrace$. The map $t \mapsto g t^{-1}$ is injective, because $g t^{-1} = g u^{-1}$ gives $t^{-1} = u^{-1}$ and so $t = u$; hence $|g T^{-1}| = |T|$. Now $S$ and $g T^{-1}$ are subsets of $G$ with $|S| + |gT^{-1}| > |G|$. If they were disjoint, their union would have $|S| + |T| > |G|$ elements, which is impossible. So some $s \in S$ equals $g t^{-1}$ for some $t \in T$, and then $g = st$.
+
+  **(b)**
+
+  *Step 2.* With $|S| + |T| = |G|$ the product $ST$ can be a proper subset. In $S_3$ take $S = T = A_3$, of order $3$. Then $|S| + |T| = 6 = |S_3|$, but $ST = A_3 A_3 = A_3 \ne S_3$. In general any subgroup $H$ of index $2$ gives $|H| + |H| = |G|$ and $HH = H \ne G$. $\blacksquare$
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 637
   last: 655
 solves: x.grp.cosets.product-of-subgroups.11
-techniques: []
+techniques:
+- atom: tech.translate-by-an-element
+  citation: Translate the inverse set to force a meeting.
+  span:
+  - s1
 references:
-- grp.cosets.factorisation-criterion
+- grp.cosets.factorisation-iff-count
 - grp.cosets.intersection-lower-bound
 - grp.cosets.lagrange
 annotations:
-  technique_note:
-  - None from the registry. The proof translates $T$ so that two large subsets of $G$ must overlap, a
-    pigeonhole count.
   related_uses:
-  - 'For subgroups the hypothesis is very strong: if $|H| + |K| > |G|$ then one of them has more than
-    $|G|/2$ elements, and a subgroup with more than half the elements is the whole group by [[grp.cosets.lagrange]].
-    The useful forms for subgroups are [[grp.cosets.intersection-lower-bound]] and [[grp.cosets.factorisation-criterion]],
-    which compare $|H| \cdot |K|$, not $|H| + |K|$, with $|G|$.'
+  - 'For subgroups the hypothesis is very strong: if $|H| + |K| > |G|$ then one of them has more than $|G|/2$ elements, and a subgroup with more than half the elements is the whole group by [[grp.cosets.lagrange]]. The useful forms for subgroups are [[grp.cosets.intersection-lower-bound]] and [[grp.cosets.factorisation-iff-count]], which compare $|H| \cdot |K|$, not $|H| + |K|$, with $|G|$.'
+title: Forcing two translates to meet
+gist: The strict size bound gives coverage, but equality need not.
+steps:
+- id: s1
+  output: The strict bound implies $ST=G$.
+- id: s2
+  output: Equality of sizes does not suffice.
+hypotheses:
+- hypothesis: $G$ is finite
+  used_in:
+  - s1
+- hypothesis: The sizes sum to more than the group order in the first assertion
+  used_in:
+  - s1
+parts:
+- id: answer
+  title: Answer
+- id: idea
+  title: The idea
+  reason: Translate the inverse set to seek a factorisation of one prescribed element.
+- id: argument
+  title: The argument
+  reason: A forced intersection proves coverage before the boundary case is tested.
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Membership requires one factor from each subset.

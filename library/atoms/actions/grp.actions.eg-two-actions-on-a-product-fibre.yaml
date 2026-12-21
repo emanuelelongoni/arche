@@ -1,0 +1,90 @@
+id: grp.actions.eg-two-actions-on-a-product-fibre
+kind: example
+cluster: actions
+status: draft
+title: Two commuting actions on a multiplication fibre
+gist: The conjugate overlap supplies all automorphisms commuting with the ordinary overlap action.
+requires:
+- atom: grp.actions.eg-expressions-of-a-product-form-a-torsor
+  capability: apply
+  reason: Use the first regular action on factorisations.
+- atom: grp.actions.equivariant-automorphisms-act-regularly
+  capability: apply
+  reason: Evaluation at one point identifies every commuting automorphism.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: Commutation with the first action is equivariance.
+- atom: grp.cosets.conjugation-respects-meets-and-joins
+  capability: apply
+  reason: Conjugating the intersection identifies the second group.
+- atom: grp.cosets.double-coset-overlap-conjugate
+  capability: apply
+  reason: Conjugate the ordinary overlap to identify the second acting group.
+relations:
+- relation: specialises
+  target: grp.actions.equivariant-automorphisms-act-regularly
+  reason: The second group realises every equivariant permutation of the first torsor.
+- relation: illuminates
+  target: grp.cosets.double-coset-fibres
+  reason: The conjugated intersection reappears as a group of symmetries.
+- relation: specialises
+  target: grp.actions.eg-cosets-and-transporters-are-torsors
+  reason: Projection identifies the two actions with the commuting stabiliser actions on the transporter from
+    $K$ to $gK$.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: actions
+  title: Two ways to move a factorisation
+  reason: The side on which a correction acts dictates the compensating factor.
+- id: laws
+  title: Why the actions commute
+  reason: An action must respect the fibre before we can ask which symmetries it gives.
+- id: unique
+  title: The unique mover
+  reason: Regularity identifies the entire group of equivariant automorphisms.
+- id: permutations
+  title: Agreement at one pair
+  reason: A concrete disagreement separates commuting actions from identical groups of permutations.
+body: |-
+  *Two ways to move a factorisation*
+
+  Let $H,K\le G$, let $g\in HK$ and put $F_g=\{(h,k)\in H\times K:hk=g\}$. Write $I=H\cap K$ and $J=H\cap gKg^{-1}$. The usual left action of $I$ in [[grp.actions.eg-expressions-of-a-product-form-a-torsor]] changes the two factors at their common boundary. A second left action changes them at the outer ends:
+  $$x\cdot(h,k)=(hx^{-1},xk),\qquad
+  a*(h,k)=(ah,kg^{-1}a^{-1}g)\quad(x\in I,\ a\in J).$$
+  The two groups are conjugate. For any one factorisation $g=hk$ we have $gKg^{-1}=hKh^{-1}$, because $kKk^{-1}=K$, and $H=hHh^{-1}$, so $J=hHh^{-1}\cap hKh^{-1}=hIh^{-1}$. This is [[grp.cosets.double-coset-overlap-conjugate]] for the two representatives $e$ and $g=hek$ of the double coset $HK$.
+
+  *Why the actions commute*
+
+  Since $a\in J\le H$, the new first coordinate $ah$ lies in $H$. The new second coordinate lies in $K$ because $g^{-1}a^{-1}g\in K$. The product of the new entries is $ag g^{-1}a^{-1}g=g$. The identity acts trivially. Applying $b$ and then $a$ multiplies the second entry on the right by
+  $$(g^{-1}b^{-1}g)(g^{-1}a^{-1}g)=g^{-1}(ab)^{-1}g,$$
+  and multiplies the first on the left by $ab$. Thus this is a left action. Applying $x$ and $a$ in either order gives $(ahx^{-1},xkg^{-1}a^{-1}g)$ by associativity.
+
+  *The unique mover*
+
+  To carry $(h,k)$ to $(h',k')$, the first coordinate forces $a=h'h^{-1}\in H$. Since $g=h'k'=hk$,
+  $$g^{-1}ag=(h'k')^{-1}h'h^{-1}(hk)=k'^{-1}k.$$
+  Hence $a\in J$, and the second coordinate becomes $k(k'^{-1}k)^{-1}=k'$. This proves freeness and transitivity.
+
+  The action gives a homomorphism $J\to\operatorname{Aut}_I(F_g)$. Fix one pair. Its image under an equivariant automorphism determines a unique $a$ carrying it there. By [[grp.actions.equivariant-automorphisms-act-regularly]] that automorphism agrees everywhere with the action of $a$. Thus the homomorphism is bijective.
+
+  One can also see where the two groups come from. Project to the first coordinate $u$. Its partner must be $u^{-1}g$, which lies in $K$ precisely when $uK=gK$. Thus we have the transporter from $K$ to $gK$ for $H$ acting on $G/K$. The two stabilisers are $I$ and $J$, and their actions on the transporter in [[grp.actions.eg-cosets-and-transporters-are-torsors]] are exactly the two moves on first coordinates.
+
+  *Agreement at one pair*
+
+  Take $H=K=S_3$ and $g=(1\,2)$. Now $I=J=S_3$ and there are six pairs $(u,u^{-1}g)$. At $(e,g)$ the outer move by $a=(1\,2)$ gives $(a,a^{-1}g)=(a,e)$, just as the inner move by $a^{-1}$ does. At the pair with $u=(2\,3)$ their first coordinates are $au=(1\,2\,3)$ and $ua=(1\,3\,2)$ respectively, composing from right to left.
+
+  In general fix $p=(h,k)$ and write $a=hyh^{-1}$ with $y\in I$. Then $a*p=(hy,y^{-1}k)=y^{-1}\cdot p$. By freeness this is the only candidate inner move. At $x\cdot p$ the outer move gives $(xy^{-1})\cdot p$ by commutation, while the candidate gives $(y^{-1}x)\cdot p$. They agree everywhere precisely when $y$ is central in $I$. Thus both actions have the whole fibre as orbit, but give the same group of permutations exactly when $I$ is abelian. Changing the chosen pair to $x\cdot p$ replaces $h$ by $hx^{-1}$ in the identification $y\mapsto hyh^{-1}$, so that identification too can depend on the pair.
+references:
+- grp.actions.eg-cosets-and-transporters-are-torsors
+- grp.actions.eg-expressions-of-a-product-form-a-torsor
+- grp.actions.equivariant-automorphisms-act-regularly
+- grp.cosets.double-coset-overlap-conjugate
+lean:
+  path: lean/Arche/Lessons/Actions/CommutingTorsors.lean
+  declaration: Arche.Lessons.Actions.CommutingTorsors.identifies
+  scope: sameOverlap, second, interchange and regular check the conjugacy formula, action laws, commutation
+    and unique mover. actionHom and identifies prove the group isomorphism by evaluation for a supplied point
+    of the fibre. The transporter interpretation, centrality comparison and explicit permutations are additional
+    illustrations outside these declarations.

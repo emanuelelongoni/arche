@@ -23,3 +23,10 @@ explanation: |-
   *Second row.* $g^{-1}(1\,2)g$ lies in $K$ when it equals $(1\,3)$. That holds for two elements $g$, namely $(2\,3)$ and $(1\,2\,3)$, and they form one coset of $K$: $(3 + 1)/2 = 2$. The double cosets are $HK$, of size $4$, and the other two elements.
 
   *Third row.* $A_3$ is normal in $S_3$, so $g^{-1}hg \in A_3$ for every $g$ and every $h \in A_3$, and each element fixes both cosets: $(2 + 2 + 2)/3 = 2$. The double cosets are $A_3$ and its complement.
+lean:
+  path: lean/Arche/Developments/BurnsideCountingOrbits/Check08.lean
+  declaration: Arche.Developments.BurnsideCountingOrbits.Check08.certificate
+  scope: "Decided in Equiv.Perm (Fin 3), with cosets and double cosets as explicit finite sets: the three named sets are subgroups (A₃ is alternatingGroup), the nine table entries are as stated for every h ≠ e in H, the fixed counts sum to |H| times the number of double cosets in each row, and the facts of the explanation hold (the two conjugating elements, the sizes 4 and 2, A₃ and its complement)."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

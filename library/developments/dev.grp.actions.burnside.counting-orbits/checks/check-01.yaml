@@ -10,3 +10,10 @@ number:
   answer: 3
 explanation: |-
   The orbits are $\lbrace 1, 2 \rbrace$, $\lbrace 3, 4 \rbrace$ and $\lbrace 5 \rbrace$: the element $(1\,2)$ carries $1$ to $2$, the element $(3\,4)$ carries $3$ to $4$, no element of $G$ carries $1$ or $2$ to any of $3, 4, 5$, and every element fixes $5$. Note that $|X| / |G| = 5/4$.
+lean:
+  path: lean/Arche/Developments/BurnsideCountingOrbits/Check01.lean
+  declaration: Arche.Developments.BurnsideCountingOrbits.Check01.certificate
+  scope: "Decided for the four permutations in Equiv.Perm (Fin 5): they form a subgroup of order 4, and the orbits of its points are exactly {1,2}, {3,4}, {5}, three in number."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

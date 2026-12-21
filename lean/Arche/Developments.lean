@@ -5,3 +5,12 @@ import Arche.Developments.ProductFormulaAmbiguity.Check04
 import Arche.Developments.ProductFormulaAmbiguity.Check05
 import Arche.Developments.ProductFormulaAmbiguity.Check06
 import Arche.Developments.ProductFormulaAmbiguity.Check07
+import Arche.Developments.BurnsideCountingOrbits.Check01
+import Arche.Developments.BurnsideCountingOrbits.Check02
+import Arche.Developments.BurnsideCountingOrbits.Check03
+import Arche.Developments.BurnsideCountingOrbits.Check04
+import Arche.Developments.BurnsideCountingOrbits.Check05
+import Arche.Developments.BurnsideCountingOrbits.Check06
+import Arche.Developments.BurnsideCountingOrbits.Check07
+import Arche.Developments.BurnsideCountingOrbits.Check08
+import Arche.Developments.BurnsideCountingOrbits.Check09

@@ -25,3 +25,10 @@ table:
     answers: [4]
 explanation: |-
   The identity fixes all five points; $(1\,2)$ fixes $3, 4, 5$; $(3\,4)$ fixes $1, 2, 5$; and $(1\,2)(3\,4)$ fixes only $5$. The point $1$ is fixed by $e$ and $(3\,4)$, so $G_1$ has order $2$; the point $3$ is fixed by $e$ and $(1\,2)$; and $5$ is fixed by all four elements, so $G_5 = G$.
+lean:
+  path: lean/Arche/Developments/BurnsideCountingOrbits/Check02.lean
+  declaration: Arche.Developments.BurnsideCountingOrbits.Check02.certificate
+  scope: "Decided for the same four permutations of Fin 5: the rows hold 5, 3, 3, 1 marks, the five columns hold 2, 2, 2, 2, 4, and both totals are 12."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

@@ -18,3 +18,10 @@ explanation: |-
   Two cosets $aK$ and $bK$ are equal exactly when $b^{-1}a \in K$. With $a = hg$ and $b = g$: $hgK = gK$ exactly when $g^{-1}hg \in K$. And $g^{-1}hg \in K$ says $h \in gKg^{-1}$, so the elements of $H$ that fix $gK$ form $H \cap gKg^{-1}$, as the theorem on the orbits of $H$ on $G/K$ states.
 
   Each other option fails in $S_3$ with $H = S_3$, $K = \lbrace e, (1\,2) \rbrace$ and $g = (1\,2\,3)$. Here $gKg^{-1} = \lbrace e, (2\,3) \rbrace$, so the elements fixing $gK$ are $e$ and $(2\,3)$. The element $h = (1\,2)$ lies in $K$ and does not fix $gK$. The element $h = (1\,3)$ has $ghg^{-1} = (1\,2) \in K$ and does not fix $gK$. The element $h = e$ fixes $gK$ although $hg = g \notin K$. As for the stabiliser, $\lbrace e, (2\,3) \rbrace$ is not $K$, it is not $g^{-1}Kg = \lbrace e, (1\,3) \rbrace$, and it is not the coset $gK$, which does not contain $e$.
+lean:
+  path: lean/Arche/Developments/BurnsideCountingOrbits/Check07.lean
+  declaration: Arche.Developments.BurnsideCountingOrbits.Check07.certificate
+  scope: "Any group: h · gK = gK ↔ g⁻¹hg ∈ K ↔ h ∈ gKg⁻¹, so the elements of H fixing gK are those of H ∩ gKg⁻¹. Each wrong option of each blank is refuted in Equiv.Perm (Fin 3) with K = {e, (1 2)} and g = (1 2 3), by the instances the explanation names."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

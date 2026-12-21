@@ -1,0 +1,29 @@
+id: dev.grp.products.complements.count-and-conjugacy.check-02
+development: dev.grp.products.complements.count-and-conjugacy
+about:
+  atom: grp.products.crossed-homomorphism
+capability: apply
+form: table
+question: |-
+  Let $H = \lbrace e, s \rbrace$ be a group of order $2$ and let $N = \langle r \rangle$ be cyclic of order $m$. Let $H$ act on $N$ in one of two ways: by inversion, $\varphi_s(r^i) = r^{-i}$, or trivially, $\varphi_s(r^i) = r^i$. A crossed homomorphism $d : H \to N$ has $d(e) = e$, so it is known once $d(s)$ is known. For each line, give the number of crossed homomorphisms $H \to N$ and the number of principal crossed homomorphisms. Count functions: two elements of $N$ with the same $\delta_n$ give one principal crossed homomorphism.
+table:
+  columns: ["Crossed homomorphisms", "Principal ones"]
+  rows:
+  - label: "$m = 6$, inversion"
+    answers: [6, 3]
+  - label: "$m = 6$, trivial action"
+    answers: [2, 1]
+  - label: "$m = 5$, inversion"
+    answers: [5, 5]
+  - label: "$m = 5$, trivial action"
+    answers: [1, 1]
+explanation: |-
+  Let $d(e) = e$ and $d(s) = r^i$. The crossed rule $d(hk) = d(h)\, \varphi_h(d(k))$ holds whenever $h = e$ or $k = e$, because $d(e) = e$ and $\varphi_e$ is the identity. The one remaining case is $h = k = s$, where it reads $e = d(s^2) = r^i\, \varphi_s(r^i)$.
+
+  For inversion this is $e = r^i r^{-i}$, which holds for every $i$. So all $m$ functions are crossed: $6$ and $5$. For the trivial action it is $e = r^{2i}$. In a cyclic group of order $6$ that holds for $i = 0$ and $i = 3$; in one of order $5$ only for $i = 0$. So there are $2$ and $1$, and they are the homomorphisms $H \to N$.
+
+  The principal crossed homomorphism of $n = r^j$ has $\delta_n(s) = r^j\, \varphi_s(r^j)^{-1}$. For inversion this is $r^j\, (r^{-j})^{-1} = r^{2j}$. As $j$ runs through the residues modulo $6$, $r^{2j}$ takes the three values $e, r^2, r^4$; modulo $5$ it takes all five values, because $2$ is invertible modulo $5$. For the trivial action $\delta_n(s) = r^j r^{-j} = e$ for every $j$, so there is one principal crossed homomorphism, the trivial one.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified, for H of order 2 with generator s and N cyclic of order m, and a homomorphism φ : H → Aut(N): the number of maps d : H → N with d(hk) = d(h) φ_h(d(k)) for all h, k, and the number of distinct maps of the form h ↦ n φ_h(n)⁻¹ with n ∈ N, are 6 and 3 for m = 6 with φ_s inversion; 2 and 1 for m = 6 with φ trivial; 5 and 5 for m = 5 with φ_s inversion; 1 and 1 for m = 5 with φ trivial."

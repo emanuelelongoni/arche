@@ -1,0 +1,22 @@
+id: dev.grp.products.complements.count-and-conjugacy.check-03
+development: dev.grp.products.complements.count-and-conjugacy
+about:
+  atom: grp.products.complements-and-crossed-homomorphisms
+capability: apply
+form: match
+question: |-
+  In $S_3$ let $N = A_3$ and fix the complement $H = \langle (1\,2) \rangle$. Write $c = (1\,2\,3)$, so that $c^2 = (1\,3\,2)$. Products of permutations are composed from right to left, and with this convention $c\,(1\,2) = (1\,3)$ and $c^2\,(1\,2) = (2\,3)$. Each complement $K$ of $A_3$ is $H_d$ for exactly one crossed homomorphism $d : H \to A_3$, and $d$ is known from its value $d((1\,2))$. Find that value for each complement.
+match:
+  left: ['$K = \langle (2\,3) \rangle$', '$K = \langle (1\,2) \rangle$', '$K = \langle (1\,3) \rangle$']
+  right: ['$e$', '$(1\,2\,3)$', '$(1\,3\,2)$']
+  answer: [2, 0, 1]
+explanation: |-
+  By the part of the theorem that gives every complement once, $d(h)$ is the element of $N$ with $d(h)\, h \in K$. For $h = (1\,2)$ the element $d(h)\, h$ lies in the coset $A_3\,(1\,2)$, which consists of the three transpositions, so it is the transposition in $K$.
+
+  For $K = \langle (2\,3) \rangle$ we need $d((1\,2))\,(1\,2) = (2\,3)$, and $c^2\,(1\,2) = (2\,3)$, so $d((1\,2)) = c^2 = (1\,3\,2)$. For $K = \langle (1\,2) \rangle = H$ the value is $e$: this is the trivial crossed homomorphism. For $K = \langle (1\,3) \rangle$ we need $d((1\,2))\,(1\,2) = (1\,3)$, and $c\,(1\,2) = (1\,3)$, so the value is $c = (1\,2\,3)$.
+
+  The three complements use the three elements of $A_3$, once each. So every function $d$ with $d(e) = e$ is a crossed homomorphism here, three in all.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified, in the symmetric group on three points with the product of permutations defined as composition applying the right factor first: (1 2 3)(1 2) = (1 3), (1 3 2)(1 2) = (2 3) and e(1 2) = (1 2); the three transpositions are pairwise different, so for each of the complements ⟨(2 3)⟩, ⟨(1 2)⟩, ⟨(1 3)⟩ of A₃ exactly one n ∈ A₃ has n(1 2) in it, namely (1 3 2), e and (1 2 3) respectively."

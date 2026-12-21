@@ -179,7 +179,7 @@ The witness says that no witness with $N$ proper has order below $8$, and for th
 
 ## Looking back
 
-The question was what stops a quotient from coming back as a subgroup. We found two answers, each a statement about arbitrary groups.
+The question was what stops a quotient from coming back as a subgroup with one element in each coset. We found two answers, each a statement about arbitrary groups.
 
 - A complement is isomorphic to the quotient by $h \mapsto hN$, so it supplies, in every coset, an element whose order is the order of that coset. A coset with no such element rules a complement out. This asks for the orders of the elements of one coset.
 - A complement of $N$ meets $N$ only in the identity, and it is not trivial unless $N = G$. In a group whose non-trivial subgroups all meet, no such subgroup exists for any $N$ other than $\lbrace e \rbrace$ and $G$. This asks for the subgroups of $G$, and it is usually checked by finding one subgroup $M \ne \lbrace e \rbrace$ inside all the others.

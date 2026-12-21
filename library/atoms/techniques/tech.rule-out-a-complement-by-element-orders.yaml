@@ -17,7 +17,7 @@ body: |-
   A complement of $N$ is a subgroup that contains one element of each coset of $N$, is isomorphic to $G/N$, and meets $N$ only in $e$. The move has two forms, and each rests on a statement about arbitrary groups.
 
   - (a) *No element of the needed order.* Choose one coset $x$ of $N$, find its order $m$ in $G/N$, and find the orders of the elements of $x$. If none of them has order $m$, then $N$ has no complement ([[grp.products.complement-lifts-element-orders]]). The instance in the opening sentence is of this form: if $G/N$ has an element $x$ of order $2$ and every element of order $2$ in $G$ lies in $N$, then $x$, which is a coset other than $N$, contains no element of order $2$.
-  - (b) *A subgroup that every candidate contains.* Show that every subgroup of $G$ that could be a complement, for instance every subgroup of order $[G : N]$ when $G$ is finite, contains an element of $N$ other than $e$. When one subgroup $M \ne \lbrace e \rbrace$ lies in every subgroup of $G$ other than $\lbrace e \rbrace$, this is done for every $N$ at once ([[grp.products.no-complement-when-subgroups-all-meet]]).
+  - (b) *A subgroup that every candidate contains.* Show that every subgroup of $G$ that could be a complement, for instance every subgroup of order $[G : N]$ when $G$ is finite, contains an element of $N$ other than $e$. When one subgroup $M \ne \lbrace e \rbrace$ lies in every subgroup of $G$ other than $\lbrace e \rbrace$, this is done at once for every $N$ other than $\lbrace e \rbrace$ and $G$ ([[grp.products.no-complement-when-subgroups-all-meet]]).
 
   Form (a) can only refute: a subgroup $N$ may have an element of the right order in every coset and still have no complement, as [[grp.products.complement-lifts-element-orders]] records.
 
@@ -66,7 +66,7 @@ requires:
   reason: Form (a) is its contrapositive, applied to one coset whose elements all have the wrong order.
 - atom: grp.products.no-complement-when-subgroups-all-meet
   capability: apply
-  reason: Form (b) is applied through it whenever one subgroup lies inside every non-trivial subgroup.
+  reason: Form (b) is applied through it whenever one non-trivial subgroup lies inside every non-trivial subgroup.
 references:
 - grp.products.complement-lifts-element-orders
 - grp.products.false-centre-has-complement.witness

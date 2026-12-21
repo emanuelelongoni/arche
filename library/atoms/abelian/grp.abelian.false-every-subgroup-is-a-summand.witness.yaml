@@ -11,7 +11,7 @@ body: |-
 
   *Where the argument fails*
 
-  In the proof [[grp.abelian.divisible-subgroup-is-summand.proof-largest-subgroup-avoiding-d]], the maximal subgroup $M$ with $M \cap D = 0$ still exists; its third step divides an element $d \in D$ by $p$ inside $D$, and for $D = 2\mathbb{Z}$, $p = 2$, $d = 2$ that is not possible. In the proof [[grp.abelian.divisible-subgroup-is-summand.proof-extend-the-identity]], the identity map of $D$ need not extend to $G$, because a homomorphism into a group that is not divisible need not extend ([[grp.abelian.false-extension-without-divisible-target]]).
+  In the proof [[grp.abelian.divisible-subgroup-is-summand.proof-largest-subgroup-avoiding-d]], the maximal subgroup $M$ with $M \cap D = 0$ still exists; its third step divides an element $d \in D$ by $p$ inside $D$, and for $D = 2\mathbb{Z}$, $p = 2$, $d = 2$ that is not possible. In the proof [[grp.abelian.divisible-subgroup-is-summand.proof-extend-the-identity]], the identity map of $D$ need not extend to $G$. For $D = 2\mathbb{Z}$ and $G = \mathbb{Z}$, an extension $r : \mathbb{Z} \to 2\mathbb{Z}$ would have $2r(1) = r(2) = 2$, so $r(1) = 1$, which is not in $2\mathbb{Z}$. This is one more case in which a homomorphism into a group that is not divisible does not extend ([[grp.abelian.false-extension-without-divisible-target]]).
 source:
   path: lessons/groups/abelian/11-divisible.md
   first: 661
@@ -43,9 +43,9 @@ requires:
   capability: read
   reason: The witness finds that the extension of the identity map of $D$, which that proof starts from, need not exist.
 relations:
-- relation: uses
+- relation: illuminates
   target: grp.abelian.false-extension-without-divisible-target
-  reason: That refuted claim is the reason the identity map of 2ℤ has no extension to a homomorphism from ℤ to 2ℤ, the target not being divisible.
+  reason: The identity map of 2ℤ has no extension to a homomorphism from ℤ to 2ℤ, which is a further counterexample to that claim, with a target that is not divisible.
 - relation: same-idea-as
   target: grp.products.eg-integers-do-not-split
   reason: Both show that a subgroup nℤ of ℤ has no complement because a non-zero subgroup cℤ contains the non-zero element nc of nℤ; this witness takes n = 2.

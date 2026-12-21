@@ -56,8 +56,9 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: The correspondence transports conjugation in both directions, so it matches normality.
-- atom: grp.order.false-supremum-independent-of-ambient.witness
-  capability: read
+relations:
+- relation: uses
+  target: grp.order.false-supremum-independent-of-ambient.witness
   reason: Its closing remark is the fact used for the interval, that a supremum taken in a larger poset which lies in the smaller one is the supremum there.
 title: An order isomorphism keeps all bounds
 gist: The bijection of the correspondence theorem preserves and reflects inclusion, and that alone carries every meet and join across.

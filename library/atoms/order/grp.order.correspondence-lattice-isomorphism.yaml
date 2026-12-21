@@ -11,7 +11,7 @@ body: |-
 
   So the part of $\operatorname{Sub}(G)$ above $N$ is a copy of $\operatorname{Sub}(G/N)$, with maximal subgroups, indices and normality matched. The part below $N$ is $\operatorname{Sub}(N)$. Together they do not determine $\operatorname{Sub}(G)$ ([[grp.order.false-lattice-from-kernel-and-quotient]]).
 
-  This is the lattice form of the correspondence theorem ([[grp.homs.correspondence]]), where $[N, G]$ is written $\operatorname{Sub}(G;N)$. Statement 1 is [[grp.homs.subgroups-above-complete-lattice]]. Statement 2 is parts 1 to 3 of that theorem, with the empty family added, and it is stated alone as [[grp.order.quotient-isomorphism-of-subgroup-lattices]]. Statement 3 is its parts 4 and 5 in the case $K = G$.
+  This is the lattice form of the correspondence theorem ([[grp.homs.correspondence]]), where $[N, G]$ is written $\operatorname{Sub}(G;N)$. Statement 1 is [[grp.homs.subgroups-above-complete-lattice]]. Statement 2 is parts 1 to 3 of that theorem, with the empty family added, and it is stated alone as [[grp.order.quotient-isomorphism-of-subgroup-lattices]]. Statement 3 is the equality of indices of its part 4 and the equivalence for normality of its part 5, both in the case $K = G$; the isomorphism of quotients in part 5 is not restated here.
 source:
   path: lessons/groups/order/11-subgroup-lattice.md
   first: 222
@@ -34,8 +34,8 @@ requires:
 relations:
 - relation: uses
   target: grp.homs.correspondence
-  reason: Uses the bijection between subgroups above N and subgroups of G/N to formulate its preservation of
-    arbitrary meets and joins.
+  reason: The proof by order isomorphism takes the inclusion-preserving bijection of the correspondence theorem and adds
+    that such a bijection preserves every meet and join.
 - relation: generalises
   target: grp.homs.subgroups-above-complete-lattice
   reason: Statement 1 here is that proposition; statements 2 and 3 add the isomorphism with the subgroup lattice of $G/N$.

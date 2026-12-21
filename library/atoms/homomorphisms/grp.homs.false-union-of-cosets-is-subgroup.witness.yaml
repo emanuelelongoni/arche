@@ -9,14 +9,14 @@ body: |-
 
   *Where the argument fails*
 
-  $U$ is the preimage of the set $\lbrace \bar 0, \bar 1 \rbrace$ of cosets, and that set is not a subgroup of $\mathbb{Z}/4\mathbb{Z}$. A union of cosets of $N$ is a subgroup exactly when the cosets it is made of form a subgroup of $G/N$: by part 1 of [[grp.homs.correspondence]], the subgroups of $G$ that contain $N$ are exactly the unions of the cosets belonging to a subgroup of $G/N$, and a union of cosets that is a subgroup contains $e$, hence the coset $N$.
+  $U$ is the preimage of the set $\lbrace \bar 0, \bar 1 \rbrace$ of cosets, and that set is not a subgroup of $\mathbb{Z}/4\mathbb{Z}$. A union of cosets of $N$ is a subgroup exactly when the cosets it is made of form a subgroup of $G/N$; both directions are parts (b) and (c) of [[x.grp.homs.kernels-and-projections.13]].
 source:
   path: lessons/groups/homomorphisms/04-kernels-and-projections.md
   first: 364
   last: 372
 refutes: grp.homs.false-union-of-cosets-is-subgroup
 references:
-- grp.homs.correspondence
+- x.grp.homs.kernels-and-projections.13
 title: Two cosets of $4\mathbb{Z}$ that are not closed under addition
 gist: The classes of $0$ and $1$ modulo $4$ form a union of cosets that contains the subgroup and is not closed.
 parts:
@@ -24,7 +24,3 @@ parts:
   title: The witness
 - id: failure
   title: Where the argument fails
-requires:
-- atom: grp.homs.correspondence
-  capability: apply
-  reason: Part 1 identifies which unions of cosets are subgroups, those coming from a subgroup of the quotient.

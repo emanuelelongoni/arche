@@ -3,15 +3,13 @@ kind: comparison
 cluster: order
 status: draft
 body: |-
-  Two proofs are compared: [[grp.order.correspondence-lattice-isomorphism.proof-an-order-isomorphism-keeps-all-bounds]], called the first proof here, and [[grp.order.correspondence-lattice-isomorphism.proof-check-preimages-directly]], called the second.
-
   *What each proof uses*
 
-  The first proof takes the correspondence theorem whole and applies a general fact about order isomorphisms; it shows that nothing beyond the order is involved. The second proof uses only that $\pi$ is a surjective homomorphism and that $N$ lies in the subgroups considered, and it shows what holds for any homomorphism $f \colon G \to G'$.
+  Two proofs are compared. The proof by order isomorphism, [[grp.order.correspondence-lattice-isomorphism.proof-an-order-isomorphism-keeps-all-bounds]], takes the correspondence theorem whole and applies a general fact about order isomorphisms; it shows that nothing beyond the order is involved. The proof by preimages, [[grp.order.correspondence-lattice-isomorphism.proof-check-preimages-directly]], uses only that $\pi$ is a surjective homomorphism and that $N$ lies in the subgroups considered, and it shows what holds for any homomorphism $f \colon G \to G'$.
 
   *What the preimage map preserves*
 
-  The preimage map $B \mapsto f^{-1}(B)$ preserves every meet, whatever $f$ is, by the argument for meets in the second proof. When $f$ is onto it preserves the joins of non-empty families, by the argument for joins in the second proof with $f$ in place of $\pi$ and $\ker f$ in place of $N$ (the empty join is not preserved unless $f$ is injective, since $f^{-1}(\lbrace e \rbrace) = \ker f$). When $f$ is not onto, joins can fail: for the inclusion $f \colon A_3 \to S_3$ and the subgroups $T_{12} = \langle (1\,2) \rangle$ and $T_{13} = \langle (1\,3) \rangle$ of $S_3$, $f^{-1}(T_{12} \vee T_{13}) = f^{-1}(S_3) = A_3$, while $f^{-1}(T_{12}) \vee f^{-1}(T_{13}) = \lbrace e \rbrace \vee \lbrace e \rbrace = \lbrace e \rbrace$.
+  The preimage map $B \mapsto f^{-1}(B)$ preserves every meet, whatever $f$ is, by the argument for meets in [[grp.order.correspondence-lattice-isomorphism.proof-check-preimages-directly]]. When $f$ is onto it preserves the joins of non-empty families, by the argument for joins in the same proof with $f$ in place of $\pi$ and $\ker f$ in place of $N$ (the empty join is not preserved unless $f$ is injective, since $f^{-1}(\lbrace e \rbrace) = \ker f$). When $f$ is not onto, joins can fail: for the inclusion $f \colon A_3 \to S_3$ and the subgroups $T_{12} = \langle (1\,2) \rangle$ and $T_{13} = \langle (1\,3) \rangle$ of $S_3$, $f^{-1}(T_{12} \vee T_{13}) = f^{-1}(S_3) = A_3$, while $f^{-1}(T_{12}) \vee f^{-1}(T_{13}) = \lbrace e \rbrace \vee \lbrace e \rbrace = \lbrace e \rbrace$.
 
   *What the image map preserves*
 

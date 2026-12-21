@@ -111,13 +111,13 @@ Its last part is the situation of section 1 seen from this proof. For a normal s
 
 ## 4. Starting from the image
 
-Both proofs so far begin with the group $G/K$ and build a map out of it. They therefore use, before anything else, that the cosets of $K$ can be multiplied, which is to say that $K$ is normal. The third proof does not begin there.
+Both proofs so far begin with the group $G/K$ and build a map out of it. Each has to know that $K$ is normal, so that the cosets of $K$ can be multiplied: the proof from the universal property in its Step 1, where the universal property is quoted for the normal subgroup $K$, and the proof by hand in its Step 3, where the product of $G/K$ is used. The third proof does not begin there.
 
 ::atom grp.homs.first-isomorphism.proof-transport-from-the-image
 
 ::check check-06
 
-Look at what was known at each step. In Step 2 the fibres were multiplied as subsets of $G$, and nothing was known about them except that they are the non-empty sets on which $f$ takes one value. In Step 3 they became a group, and the group law came from $\operatorname{im} f$ through the bijection of Step 1. Only in Step 4 were they recognised as cosets.
+Look at what was known at each step. In Step 2 (fibres multiply as their values do) the fibres were multiplied as subsets of $G$, and nothing was known about them except that they are the non-empty sets on which $f$ takes one value. In Step 3 (carry the group structure across) they became a group, and the group law came from $\operatorname{im} f$ through the bijection of Step 1 (one fibre for each value). Only in Step 4 (recognise the cosets of the kernel) were they recognised as cosets.
 
 The product of two cosets as sets is something you have met. Part 1 of [[grp.cosets.quotient-group]] says that for a normal subgroup $N$ the rule $(aN)(bN) = abN$ agrees with the product of the two cosets as subsets of $G$. Condition 7 of [[grp.cosets.normal-subgroup]] says more: a subgroup is normal as soon as the set product of any two of its left cosets is a left coset. Now read Steps 2 and 4 together. The fibres of $f$ are the left cosets of $K$, and the set product of two fibres is a fibre. So the set product of two left cosets of $K$ is a left coset of $K$, and since $K$ is a subgroup ([[grp.homs.kernel-image-subgroups]]), condition 7 shows that $K$ is normal. The third proof did not need the normality of the kernel as an input. It produces it on the way.
 
@@ -233,7 +233,7 @@ The rule $aN \mapsto f(a)$ was studied for every normal subgroup $N$. It is a ma
 
 Three proofs were shown. The proof from the universal property takes the induced map as given and adds injectivity. The proof by hand takes the group $G/K$ as given and checks one map. The proof from the image takes the group $\operatorname{im} f$ as given, multiplies the fibres as sets, and recognises them as the cosets of $K$ at the end.
 
-The theorem does not say that $G/K$ is isomorphic to $H$, which needs $f$ to be onto, and it does not say that $G/K$ is isomorphic to a subgroup of $G$. Two normal subgroups of one group can be isomorphic while the quotients by them are not, and the quotients can be isomorphic while the subgroups are not.
+The theorem gives $G/K \cong H$ when $f$ is onto. When $f$ is not onto it gives only $G/K \cong \operatorname{im} f$, and it does not say that $G/K$ is isomorphic to a subgroup of $G$. Two normal subgroups of one group can be isomorphic while the quotients by them are not, and the quotients can be isomorphic while the subgroups are not.
 
 In practice the theorem is used to recognise a quotient: write a homomorphism on the group, find its image and its kernel, and quote the theorem. Nothing is defined on a coset.
 

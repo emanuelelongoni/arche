@@ -22,6 +22,9 @@ explanation: |-
 
   The other two statements fail in $D_4$, which has order $8$, five classes in all, and three with more than one element. The orbit–stabiliser theorem makes the size of each orbit a divisor of the order of the group. It says nothing about how many orbits there are.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified for any finite group G: the size of every conjugacy class divides |G| and divides [G : Z(G)]; the number of conjugacy classes with exactly one element is |Z(G)| and divides |G|. In DihedralGroup 4, of order 8: the number of conjugacy classes is 5 and the number with more than one element is 3, and neither divides 8."
+  path: lean/Arche/Developments/ActionsClassEquationConjugatingItself/Check06.lean
+  declaration: Arche.Developments.ActionsClassEquationConjugatingItself.Check06.certificate
+  scope: "Proves the three universal divisibilities, counting singleton classes by the centre, and refutes both other divisibilities by computing the square group’s classes."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

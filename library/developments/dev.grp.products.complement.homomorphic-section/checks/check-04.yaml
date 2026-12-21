@@ -2,27 +2,29 @@ id: dev.grp.products.complement.homomorphic-section.check-04
 development: dev.grp.products.complement.homomorphic-section
 about:
   atom: grp.products.split-iff-section.proof-invert-the-restricted-projection
-  step: s2
-capability: explain
-form: choice
+capability: reconstruct
+form: match
 question: |-
-  Step 2 of the proof starts from a homomorphic section. Suppose instead that $s$ is only assumed to be a section of $\pi : G \to G/N$, a map with $\pi \circ s = \mathrm{id}$. Select every conclusion that holds for every such $s$, whatever the group $G$ and its normal subgroup $N$ are.
-choice:
-  multiple: true
-  options:
+  Let $N \trianglelefteq G$ with projection $\pi : G \to G/N$. In the first two lines $H$ is any subgroup of $G$; in the last two $s$ is any map $G/N \to G$. Each line names a conclusion drawn in Step 1 or Step 2 of the proof. Choose the one hypothesis that is equivalent to it, in the first two lines, or from which it follows, in the last two.
+match:
+  left:
+  - 'Every coset of $N$ is $\pi(h)$ for at least one $h \in H$: the restriction $\pi|_H$ is surjective.'
+  - 'No coset of $N$ is $\pi(h)$ for two different $h \in H$: the restriction $\pi|_H$ is injective.'
   - '$s$ is injective.'
-  - 'The image $s(G/N)$ contains exactly one element of each coset of $N$.'
-  - 'The image $s(G/N)$ is a subgroup of $G$.'
-  - 'The image $s(G/N)$ is a complement of $N$.'
-  - '$s(N) = e$.'
-  answer: [0, 1]
+  - 'The image of $s$ is a subgroup of $G$.'
+  right:
+  - 'NH = G'
+  - 'N ∩ H = {e}'
+  - 'π ∘ s = id'
+  - 's is a homomorphism'
+  answer: [0, 1, 2, 3]
 explanation: |-
-  The first two conclusions use only $\pi \circ s = \mathrm{id}$. If $s(x) = s(y)$, apply $\pi$ to get $x = y$. The coset $x$ contains $s(x)$; and if $s(y)$ lies in the coset $x$, then $x = \pi(s(y)) = y$. These are the sentences of Step 2 that do not mention the product.
+  Step 1 quotes the statement that a complement contains exactly one element of each coset. That statement has two halves. "At least one" is the condition $NH = G$, and it is what makes $\pi|_H$ surjective. "At most one" is the condition $N \cap H = \lbrace e \rbrace$, and it is what makes $\pi|_H$ injective: the kernel of $\pi|_H$ is the set of elements of $H$ that lie in $N$.
 
-  The other three can fail. In $S_3$ over $A_3$ let $s$ send the coset $A_3$ to $(1\,2\,3)$ and the coset of the transpositions to $(1\,2)$. This is a section. Its image $\lbrace (1\,2\,3), (1\,2) \rbrace$ does not contain $e$, so it is not a subgroup and not a complement, and $s(A_3) \ne e$.
+  In Step 2, injectivity of $s$ comes from $\pi \circ s = \mathrm{id}$: if $s(x) = s(y)$, apply $\pi$. The image of $s$ is a subgroup because $s$ is a homomorphism.
 
-  Step 2 uses the hypothesis that $s$ is a homomorphism at one point, to make the image a subgroup. With that, the image is a subgroup with one element in each coset, which is a complement.
+  No other pairing is right. With $H = G$ we have $NH = G$, and $\pi|_H = \pi$ is not injective unless $N$ is trivial. With $H = \lbrace e \rbrace$ we have $N \cap H = \lbrace e \rbrace$, and $\pi|_H$ is not surjective unless $N = G$. The trivial homomorphism $G/N \to G$ is a homomorphism and is not injective unless $N = G$. And in $S_3$ over $A_3$ the map sending the coset $A_3$ to $(1\,2\,3)$ and the other coset to $(1\,2)$ satisfies $\pi \circ s = \mathrm{id}$, and its image is not a subgroup.
 lean:
   status: uncertified
   reason: not yet written
-  scope: "To be certified: for every group G, normal subgroup N and map s from G/N to G with π ∘ s = id, s is injective and every coset of N contains exactly one element of the range of s (options 0 and 1); and for G = Equiv.Perm (Fin 3), N = the alternating group, there is such an s (sending the identity coset to a 3-cycle and the other coset to a transposition) whose range is not the carrier of a subgroup, is not a complement of N, and whose value at the identity coset is not 1 (options 2, 3 and 4 fail)."
+  scope: "To be certified, for every group G with normal subgroup N, projection π, and subgroup H: the restriction of π to H is surjective if and only if N ⊔ H = ⊤, and injective if and only if N ⊓ H = ⊥; a map s from G/N to G with π ∘ s = id is injective; the range of a homomorphism is a subgroup. And that no other pairing holds in general, by the four examples in the explanation: H = ⊤ with N non-trivial; H = ⊥ with N proper; the trivial homomorphism with N proper; and in Equiv.Perm (Fin 3) over the alternating group a right inverse of π whose range is not the carrier of a subgroup."

@@ -191,7 +191,7 @@ Three distinctions were kept apart. A complement need not be normal: $A_3$ in $S
 
 ## Work
 
-The first problem asks for the faulty step in an argument that confuses a complement with a direct complement. The second asks you to decide, for seven small cases, whether a normal subgroup is complemented and whether it is a direct factor. The third is the proof for a central subgroup, to be assembled in its direct form. The last is longer and uses linear algebra: it finds exactly when $SL_n(F)$ has a normal complement in $GL_n(F)$.
+The first problem asks for the faulty step in an argument that confuses a complement with a direct complement. The second asks you to decide, for seven small cases, whether a normal subgroup is complemented and whether it is a direct factor. The third is the proof for a central subgroup, to be assembled in its direct form. The last returns to section 5 in a group of order $12$: a semidirect product whose standard complement is not normal and which is a direct product all the same. Its solution builds the isomorphism from the universal property of the semidirect product, which this development has not used.
 
 ::problem x.grp.products.internal-direct-product.05
 
@@ -199,4 +199,4 @@ The first problem asks for the faulty step in an argument that confuses a comple
 
 ::problem x.grp.products.complements-and-splitting.19
 
-::problem x.grp.products.internal-semidirect-product.09
+::problem x.grp.products.semidirect-product.10

@@ -5,13 +5,13 @@ status: draft
 body: |-
   *When to use it*
 
-  Two sets differ only by a fixed factor on one side.
+  If the same element multiplies every member of a set on one side, can we recover each original member? This is enough to compare the two sizes.
 
   *The method*
 
   Fix $a$ in a group $G$. Left translation $x\mapsto ax$ has inverse $y\mapsto a^{-1}y$. Right translation $x\mapsto xa$ has inverse $y\mapsto ya^{-1}$. The factor must stay on the same side when undoing the move.
 
-  For $S\subseteq G$ the restrictions give bijections onto $aS$ and $Sa$. To compare $S$ with a proposed target $U$, check that the translate fills $U$. An inclusion alone gives only an injection.
+  For $S\subseteq G$ the restrictions give bijections onto $aS$ and $Sa$. To compare $S$ with a proposed target $U$, check that the translate fills $U$. If we know only the inclusion, the resulting injection may miss points of $U$. Translation can also put the identity in a convenient place. Given $s\in S$, the set $s^{-1}S$ contains $e$, as in [[grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup]].
 
   *An application*
 
@@ -32,10 +32,14 @@ details:
   - tech.turn-coset-equality-into-membership
   cue: Two sets differ only by a fixed factor on one side.
 requires:
-- atom: grp.actions.action
-  capability: read
-  reason: Explains why translating by the inverse gives the inverse bijection.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: A fixed left factor cannot identify distinct inputs.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: The right-handed map needs cancellation on the right.
 references:
+- grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup
 - grp.cosets.cosets-same-size.proof-translation-is-a-bijection
 - tech.turn-coset-equality-into-membership
 relations:
@@ -60,10 +64,10 @@ grain: move
 parts:
 - id: cue
   title: When to use it
-  reason: The form of the question suggests the move.
+  reason: The fixed factor suggests a map between the sets.
 - id: method
   title: The method
-  reason: The hypotheses explain when the move is valid.
+  reason: The inverse translation explains both injectivity and the exact image.
 - id: use
   title: An application
-  reason: An instance shows which conclusion the method supplies.
+  reason: A coset gives a size comparison even when the translated set changes.

@@ -5,11 +5,11 @@ status: draft
 body: |-
   *When to use it*
 
-  An equation between cosets, or a map whose inputs are cosets.
+  How can we compare two entire cosets without listing their elements? A test on the two representatives suffices, even for infinite subgroups.
 
   *The method*
 
-  Let $H\le G$ and $a,b\in G$. Multiply on the side occupied by the representatives. By [[grp.cosets.coset-equality]],
+  Let $H\le G$ and $a,b\in G$. For left cosets, bring $aH$ to $H$ by multiplying on the left by $a^{-1}$. For right cosets, bring $Hb$ to $H$ by multiplying on the right by $b^{-1}$. By [[grp.cosets.coset-equality]],
   $$aH=bH\iff a^{-1}b\in H,\qquad Ha=Hb\iff ab^{-1}\in H.$$
   The substitutions work backwards. If $a^{-1}b=u\in H$, then $b=au$ and $bH=aH$. If $ab^{-1}=v\in H$, then $a=vb$ and $Ha=Hb$.
 
@@ -73,10 +73,10 @@ grain: move
 parts:
 - id: cue
   title: When to use it
-  reason: The form of the question suggests the move.
+  reason: Comparing sets motivates a test on representatives.
 - id: method
   title: The method
-  reason: The hypotheses explain when the move is valid.
+  reason: The side of multiplication determines which difference to test.
 - id: use
   title: An application
-  reason: An instance shows which conclusion the method supplies.
+  reason: Injectivity needs the test in the direction opposite to well-definedness.

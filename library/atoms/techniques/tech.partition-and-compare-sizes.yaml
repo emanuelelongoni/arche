@@ -5,11 +5,11 @@ status: draft
 body: |-
   *When to use it*
 
-  A divisibility to be proved, and an equivalence relation (same coset, same image) whose classes look alike.
+  When a divisibility seems likely, look for classes of equal size. Two objects might have the same image under a map or belong to the same coset.
 
   *The method*
 
-  For a finite set $X$, first check that the proposed nonempty pieces cover $X$ and that distinct pieces are disjoint. Each point then occurs exactly once in the sum of their sizes. Find a bijection from one fixed model to each piece. If there are $r$ pieces of size $m$, then $|X|=rm$ and $m$ divides $|X|$. With unequal sizes keep the sum.
+  For a finite set $X$, first check that the proposed nonempty pieces cover $X$ and that distinct pieces are disjoint. Each point then occurs exactly once in the sum of their sizes. Find a bijection from one fixed model to each piece. If there are $r$ pieces of size $m$, then $|X|=rm$ and $m$ divides $|X|$. If two pieces have different sizes the partition still gives a sum, but there is no common summand to factor out.
 
   *An application*
 
@@ -75,10 +75,10 @@ grain: strategy
 parts:
 - id: cue
   title: When to use it
-  reason: The form of the question suggests the move.
+  reason: A common divisor suggests looking for blocks.
 - id: method
   title: The method
-  reason: The hypotheses explain when the move is valid.
+  reason: Disjointness and coverage justify the sum before equality of sizes turns it into a product.
 - id: use
   title: An application
-  reason: An instance shows which conclusion the method supplies.
+  reason: Translation supplies the equal sizes that the partition alone cannot give.

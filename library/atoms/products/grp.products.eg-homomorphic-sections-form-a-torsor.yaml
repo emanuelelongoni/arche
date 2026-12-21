@@ -1,0 +1,118 @@
+id: grp.products.eg-homomorphic-sections-form-a-torsor
+kind: example
+cluster: products
+status: draft
+title: The homomorphic sections form a torsor
+gist: For an abelian normal subgroup with a complement, the crossed homomorphisms from the quotient act freely and transitively on the homomorphic sections, so the complements are a set with differences and no preferred member.
+body: |-
+  *The group that acts*
+
+  Let $N \trianglelefteq G$ with $N$ abelian, let $\pi : G \to G/N$ be the projection, and suppose that $\pi$ has a homomorphic section ([[grp.products.section-of-quotient-map]]); equivalently, $N$ has a complement ([[grp.products.split-iff-section]]). Let $S$ be the set of homomorphic sections of $\pi$. It is not empty.
+
+  The quotient acts on $N$ by conjugation. For a coset $x \in G/N$ and $n \in N$ put $\varphi_x(n) = g n g^{-1}$ for any $g \in x$. This does not depend on the choice of $g$: another element of $x$ is $gm$ with $m \in N$, and $(gm)\, n\, (gm)^{-1} = g\, (m n m^{-1})\, g^{-1} = g n g^{-1}$ because $N$ is abelian. Each $\varphi_x$ is an automorphism of $N$, and $\varphi_{xy} = \varphi_x \circ \varphi_y$, since $gg'$ is an element of the coset $xy$ when $g \in x$ and $g' \in y$. So $\varphi : G/N \to \operatorname{Aut}(N)$ is a homomorphism, and no section was used to define it.
+
+  Let $Z^1 = Z^1(G/N, N)$ be the set of crossed homomorphisms for this action ([[grp.products.crossed-homomorphism]]): the maps $d : G/N \to N$ with $d(xy) = d(x)\, \varphi_x(d(y))$. Under the pointwise product $(dd')(x) = d(x)\, d'(x)$ it is an abelian group. The product of two crossed homomorphisms is crossed, because
+
+  $$(dd')(xy) = d(x)\, \varphi_x(d(y))\, d'(x)\, \varphi_x(d'(y)) = d(x)\, d'(x)\, \varphi_x\bigl(d(y)\, d'(y)\bigr) = (dd')(x)\, \varphi_x\bigl((dd')(y)\bigr),$$
+
+  where the middle step rearranges in the abelian group $N$ and uses that $\varphi_x$ is a homomorphism. The map with constant value $e$ is crossed and is the identity, and $x \mapsto d(x)^{-1}$ is crossed by the same rearrangement and is the inverse of $d$.
+
+  *The action on sections*
+
+  For $d \in Z^1$ and $s \in S$ define
+
+  $$(d \cdot s)(x) = d(x)\, s(x) \qquad (x \in G/N).$$
+
+  *It is a section.* The element $s(x)$ lies in the coset $x$ and $d(x) \in N$, so $d(x)\, s(x) \in N s(x) = x$.
+
+  *It is a homomorphism.* Since $s(x) \in x$, the automorphism $\varphi_x$ is conjugation by $s(x)$, so $s(x)\, n = \varphi_x(n)\, s(x)$ for $n \in N$. Hence
+
+  $$(d \cdot s)(x)\, (d \cdot s)(y) = d(x)\, s(x)\, d(y)\, s(y) = d(x)\, \varphi_x(d(y))\, s(x)\, s(y) = d(xy)\, s(xy) = (d \cdot s)(xy),$$
+
+  using the crossed rule for $d$ and that $s$ is a homomorphism. So $d \cdot s \in S$.
+
+  *It is an action.* The identity of $Z^1$ fixes every $s$, and $\bigl((dd') \cdot s\bigr)(x) = d(x)\, d'(x)\, s(x) = \bigl(d \cdot (d' \cdot s)\bigr)(x)$.
+
+  *Free and transitive*
+
+  The action is free: if $d \cdot s = s$ then $d(x)\, s(x) = s(x)$ for every $x$, so $d$ is the identity of $Z^1$.
+
+  The action is transitive. Let $s, s' \in S$ and put $d(x) = s'(x)\, s(x)^{-1}$. Both $s'(x)$ and $s(x)$ lie in the coset $x$, so $d(x) \in N$, and $d \cdot s = s'$ by construction. The map $d$ is crossed:
+
+  $$d(xy) = s'(x)\, s'(y)\, s(y)^{-1}\, s(x)^{-1} = s'(x)\, s(x)^{-1} \cdot s(x)\, \bigl(s'(y)\, s(y)^{-1}\bigr)\, s(x)^{-1} = d(x)\, \varphi_x(d(y)) .$$
+
+  So $S$ is a torsor for the group $Z^1$ ([[grp.actions.torsor]]). The difference of $s'$ from $s$, the one element of $Z^1$ carrying $s$ to $s'$, is $x \mapsto s'(x)\, s(x)^{-1}$.
+
+  All the sections of $\pi$, homomorphic or not, form a torsor for the larger group of all maps $G/N \to N$ under the same rule, by the part on the difference between lifts of [[grp.actions.sections-of-a-family-of-torsors]] applied to $\pi$ as a family of $N$-torsors ([[grp.products.eg-quotient-map-as-family-of-torsors]]). What is shown here is that the homomorphic sections are one orbit of the subgroup $Z^1$ of that group.
+
+  *No section is the origin*
+
+  A homomorphic section and its image, a complement of $N$, determine each other ([[grp.products.split-iff-section]]). So the complements of $N$ form a torsor for $Z^1$ as well, with $d$ carrying a complement $K$ to
+
+  $$d \cdot K = \lbrace d(kN)\, k : k \in K \rbrace .$$
+
+  Choosing one complement $H$ gives a bijection $Z^1 \to \lbrace \text{complements of } N \rbrace$, $d \mapsto d \cdot H$, as choosing a point does in any torsor ([[grp.actions.torsor-choice-of-origin]]). When $G/N$ is identified with $H$ by $h \mapsto hN$, the complement $d \cdot H$ is the set $H_d$ and this bijection is the one of [[grp.products.complements-and-crossed-homomorphisms]]. The bijection depends on $H$. If $H' = c \cdot H$ is chosen instead, then $d \cdot H' = (dc) \cdot H$, so the two bijections differ by multiplication by $c$ in $Z^1$, and the complement labelled by the identity of $Z^1$ is $H$ for one and $H'$ for the other. The action itself, and the difference of two complements, were defined without choosing any complement.
+
+  *The smallest case*
+
+  Let $G = V_4 = \lbrace e, a, b, ab \rbrace$ and $N = \langle a \rangle$. The quotient has two elements, $N$ and $bN = \lbrace b, ab \rbrace$, and it acts trivially on $N$ because $G$ is abelian. A crossed homomorphism for a trivial action is a homomorphism, so $Z^1$ has two elements: the trivial map, and the map $d$ with $d(bN) = a$. A homomorphic section sends $N$ to $e$ and $bN$ to an element of $bN$ whose square is $e$; both $b$ and $ab$ qualify, so there are two homomorphic sections, with images $\langle b \rangle$ and $\langle ab \rangle$. The element $d$ exchanges them, since $d(bN)\, b = ab$ and $d(bN)\, ab = a^2 b = b$. Neither complement is singled out by $G$ and $N$: the map exchanging $b$ and $ab$ and fixing $e$ and $a$ is an automorphism of $V_4$ that carries $N$ to itself and exchanges the two complements.
+parts:
+- id: group
+  title: The group that acts
+  reason: Because $N$ is abelian the quotient acts on it without any choice, and the crossed homomorphisms for that action form a group.
+- id: action
+  title: The action on sections
+  reason: Multiplying a homomorphic section pointwise by a crossed homomorphism gives a homomorphic section, and the check is the crossed rule read backwards.
+- id: regular
+  title: Free and transitive
+  reason: Two homomorphic sections differ by exactly one crossed homomorphism, their pointwise quotient.
+- id: origin
+  title: No section is the origin
+  reason: The bijection between complements and crossed homomorphisms is a choice of origin in this torsor, and a different complement gives a different bijection.
+- id: klein
+  title: The smallest case
+  reason: In $V_4$ the torsor has two points and an automorphism of the group exchanges them.
+source:
+  path: docs/vision/maps/complements.md
+  original: true
+references:
+- grp.actions.sections-of-a-family-of-torsors
+- grp.actions.torsor
+- grp.actions.torsor-choice-of-origin
+- grp.products.complements-and-crossed-homomorphisms
+- grp.products.crossed-homomorphism
+- grp.products.eg-quotient-map-as-family-of-torsors
+- grp.products.section-of-quotient-map
+- grp.products.split-iff-section
+requires:
+- atom: grp.actions.torsor
+  capability: recognise
+  reason: The example checks the two conditions, free and transitive, for the action of $Z^1$ on the homomorphic sections, and names the difference of two sections.
+- atom: grp.products.section-of-quotient-map
+  capability: state
+  reason: The points of the torsor are the homomorphic sections of the projection.
+- atom: grp.products.crossed-homomorphism
+  capability: apply
+  reason: The crossed rule is what makes $d \cdot s$ a homomorphism, and it is verified for the pointwise quotient of two sections.
+- atom: grp.products.split-iff-section
+  capability: apply
+  reason: It carries the torsor structure from homomorphic sections to their images, the complements.
+- atom: grp.actions.torsor-choice-of-origin
+  capability: read
+  reason: The bijection between crossed homomorphisms and complements is the identification of a torsor with its group after a point is chosen.
+- atom: grp.products.complements-and-crossed-homomorphisms
+  capability: read
+  reason: Its bijection $d \mapsto H_d$ is recognised as the choice of the origin $H$.
+relations:
+- relation: example-of
+  target: grp.actions.torsor
+  reason: The set of homomorphic sections of G → G/N, for N abelian with a complement, is a torsor for the group Z^1(G/N, N) acting by pointwise multiplication.
+- relation: illuminates
+  target: grp.products.complements-and-crossed-homomorphisms
+  reason: That statement fixes a complement H and gets a bijection d ↦ H_d from crossed homomorphisms to complements. For abelian N this example shows the bijection is the choice of H as origin in a torsor, and says how it changes when another complement is chosen.
+- relation: illuminates
+  target: grp.extensions.complements-and-h1
+  reason: That theorem fixes a homomorphic section σ and writes every homomorphic section as x ↦ ι(d(x))σ(x) for one derivation d. This example states the same correspondence as a free and transitive action of the group of derivations, which needs no fixed section.
+- relation: illuminates
+  target: grp.actions.sections-of-a-family-of-torsors
+  reason: By the part of that statement on lifts, all sections of the projection form a torsor for the group of all maps G/N → N; the homomorphic sections are a single orbit of the subgroup of crossed homomorphisms.

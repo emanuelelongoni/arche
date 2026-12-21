@@ -1,0 +1,69 @@
+id: grp.products.conjugates-of-a-complement
+kind: statement
+cluster: products
+status: draft
+title: The conjugates of a complement
+gist: Finds the normaliser of a complement and counts its conjugates by the elements of the normal subgroup that commute with all of it, with nothing assumed finite or abelian.
+body: |-
+  *The setting*
+
+  Let $N \trianglelefteq G$ and let $H$ be a complement of $N$ in $G$ ([[grp.products.complement]]). Write
+
+  $$C_N(H) = \lbrace n \in N : nh = hn \text{ for all } h \in H \rbrace$$
+
+  for the set of elements of $N$ that commute with every element of $H$. It is the subgroup $N \cap C_G(H)$ of $N$, where $C_G(H)$ is the centraliser of $H$ ([[grp.cosets.centraliser]]). Write $N_G(H)$ for the normaliser of $H$ in $G$ ([[grp.cosets.normaliser]]). Neither $G$ nor $N$ is assumed finite, and $N$ is not assumed abelian.
+
+  *The normaliser*
+
+  In the setting just described:
+
+  - (a) an element of $N$ normalises $H$ if and only if it commutes with every element of $H$, that is, $N \cap N_G(H) = C_N(H)$;
+  - (b) $N_G(H) = C_N(H)\, H$, the set of products $ch$ with $c \in C_N(H)$ and $h \in H$.
+
+  *The conjugates*
+
+  In the same setting, for $n, m \in N$,
+
+  $$nHn^{-1} = mHm^{-1} \quad \text{if and only if} \quad n\, C_N(H) = m\, C_N(H) .$$
+
+  Every conjugate $gHg^{-1}$ of $H$, with $g \in G$, is $nHn^{-1}$ for some $n \in N$ ([[grp.products.complements-are-isomorphic]]). So $n\, C_N(H) \mapsto nHn^{-1}$ is a bijection from the set of left cosets of $C_N(H)$ in $N$ to the set of conjugates of $H$ in $G$, and the number of conjugates of $H$ in $G$ is the index $[N : C_N(H)]$, finite or not.
+parts:
+- id: setting
+  title: The setting
+- id: normaliser
+  title: The normaliser
+  reason: Inside $N$, normalising a complement and commuting with each of its elements turn out to be the same condition.
+- id: conjugates
+  title: The conjugates
+  reason: It turns the first part into a count, the conjugates of $H$ being as many as the cosets of $C_N(H)$ in $N$.
+source:
+  path: docs/vision/maps/complements.md
+  original: true
+references:
+- grp.cosets.centraliser
+- grp.cosets.normaliser
+- grp.products.complement
+- grp.products.complements-are-isomorphic
+requires:
+- atom: grp.products.complement
+  capability: state
+  reason: The subgroup whose conjugates are counted is a complement, and both of its defining conditions are needed for the count.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The first part computes the normaliser of $H$ in $G$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The subgroup $C_N(H)$ is the part of the centraliser of $H$ that lies in $N$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The conjugates of $H$ are matched with the left cosets of $C_N(H)$ in $N$.
+- atom: grp.products.complements-are-isomorphic
+  capability: read
+  reason: It supplies that every conjugate of $H$ by an element of $G$ is a conjugate by an element of $N$, which makes the map onto all conjugates.
+relations:
+- relation: illuminates
+  target: grp.products.complements-and-crossed-homomorphisms
+  reason: That statement gives each class of complements [N:C_N(H)] members under the hypothesis that N is abelian; here the class of H has that many members with no such hypothesis. The conjugate nHn^{-1} is the complement of the principal crossed homomorphism of n, and two elements of N give the same principal crossed homomorphism exactly when they lie in one left coset of C_N(H).
+- relation: specialises
+  target: grp.actions.conjugates-count-by-normaliser-index
+  reason: For any subgroup the conjugates correspond to the left cosets of its normaliser in G. For a complement H of N the normaliser is C_N(H)H, and each left coset of it in G contains elements of N, which form one left coset of C_N(H) in N; so the count [G:N_G(H)] becomes [N:C_N(H)].

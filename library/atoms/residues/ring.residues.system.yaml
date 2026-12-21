@@ -2,9 +2,10 @@ id: ring.residues.system
 cluster: residues
 kind: definition
 status: draft
-body: Use the diagram of quotient rings R/Iʳ. For s ≤ r the reduction sends the class of x
-  to the class of x in R/Iˢ. A cone from B has ring maps fᵣ to the reports whose composites
-  with these reductions are the corresponding lower maps.
+body: |-
+  Use the diagram of quotient rings R/Iʳ. For s ≤ r the reduction sends the class of x to the class of x in R/Iˢ. A cone from B has ring maps fᵣ to the reports whose composites with these reductions are the corresponding lower maps.
+
+  Each report is a quotient $R/I^r$. Here $I$ is an ideal of a commutative ring $R$ with identity, and $r,s$ are positive integers. With the convention in [[ring.crt.ordered]], $I^r\subseteq I^s$ for $s\le r$ because every extra factor is absorbed by the ideal $I^s$. For instance in $\mathbb Z$ with $I=(2)$, reducing $[7]$ modulo $8$ to a class modulo $4$ gives $[3]$. A cone requires the maps from a fixed ring $B$ to give the same lower class whether one reduces first or maps directly.
 source:
   path: library/sources/A.xVIII.1.17.json
   part: system
@@ -13,4 +14,9 @@ references:
 requires:
 - atom: ring.residues.quotient
   capability: read
-  reason: Read the quotient and the maps induced by containment of ideals.
+  reason: Read each reduction as the map on cosets induced by inclusion of ideal powers.
+- atom: ring.crt.ordered
+  capability: read
+  reason: Read the powers as repeated ideal products before comparing their exponents.
+title: Reduction between powers of an ideal
+gist: An element modulo a higher ideal power reduces compatibly to each lower power.

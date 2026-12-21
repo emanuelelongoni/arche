@@ -1,0 +1,19 @@
+id: ring.crt.false-pair-any-ring
+kind: refuted-claim
+cluster: ring-crt
+status: draft
+title: Powers of two generators in arbitrary rings
+gist: Squaring the two generators separately can lose the entire ideal square.
+body: |-
+  **False.** In every ring with identity, for $a,b\in R$ and integer $m\ge1$ one has $(a,b)^m=(a^m,b^m)$ as two-sided ideals.
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.span
+  capability: read
+  reason: Allow both generators to be multiplied on either side.
+- atom: ring.crt.ordered
+  capability: read
+  reason: Read the left side as a repeated ideal product.

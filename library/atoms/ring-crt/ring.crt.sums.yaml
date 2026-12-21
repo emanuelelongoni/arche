@@ -1,0 +1,18 @@
+id: ring.crt.sums
+kind: statement
+cluster: ring-crt
+status: draft
+title: Finite sums in a product of ideals
+gist: Each element of an ideal product is a finite sum of products with one factor from each ideal in order.
+body: |-
+  Let $I_1,\ldots,I_n$ be two-sided ideals of a ring $R$ with identity, $n\ge1$. The product $I_1\cdots I_n$ consists exactly of the elements
+  $$\sum_{k=1}^{t}a_{k1}\cdots a_{kn},\qquad t\ge0,\quad a_{kj}\in I_j.$$
+  The empty sum is zero. This description also gives the iterated binary product with the indicated order, and taking every $I_j=I$ gives the finite sums describing $I^n$.
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.ordered
+  capability: read
+  reason: Compare generation by ordered products with repeated binary multiplication.

@@ -1,0 +1,76 @@
+id: ring.crt.principal.proof
+kind: proof
+cluster: ring-crt
+status: draft
+title: Collect the scalar multiples
+gist: Every sum of products of multiples of a and b is a multiple of ab, and ab itself occurs.
+body: |-
+  *The idea*
+
+  A product of principal ideals contains sums of products. Commutativity lets us pull the same factor $ab$ out of every summand, even when the coefficients vary. In the other direction one generator is enough because the product is itself an ideal.
+
+  *The argument*
+
+  *Step 1.* We have $(a)(b)\subseteq(ab)$. By [[ring.crt.sums]] and [[ring.factors.associates]], any element of $(a)(b)$ has a presentation with coefficients $r_i,s_i\in R$. Commuting $a$ past $s_i$ gives
+  $$\sum_i(r_i a)(s_i b)=\sum_i(r_i s_i)(ab)=\left(\sum_i r_i s_i\right)ab.$$
+  This is a multiple of $ab$, including when the sum is empty.
+
+  *Step 2.* We have $(ab)\subseteq(a)(b)$. Since $a=1a\in(a)$ and $b=1b\in(b)$, the product ideal contains $ab$. Absorption gives every $r(ab)=(ra)b$ in the same ideal.
+
+  *Step 3.* The two ideals coincide. The common factor gives one inclusion and the single product $ab$ gives the other. $\blacksquare$
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: apply
+  reason: Choose a coefficient for each factor of each product.
+- atom: ring.crt.sums
+  capability: apply
+  reason: Account for arbitrary finite sums before extracting ab.
+- atom: ring.chains.span
+  capability: apply
+  reason: Pass from membership of ab to inclusion of its span.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: factor
+  title: Extract the common factor
+  output: We have $(a)(b)\subseteq(ab)$.
+- id: generator
+  title: Include the generator
+  output: We have $(ab)\subseteq(a)(b)$.
+- id: equal
+  title: Conclude equality
+  output: The two ideals coincide.
+  after:
+  - factor
+  - generator
+hypotheses:
+- hypothesis: The ring has an identity and a and b are its elements.
+  used_in:
+  - factor
+  - generator
+- hypothesis: Multiplication is commutative.
+  used_in:
+  - factor
+lean:
+  path: lean/Arche/Lessons/Rings/IdealProducts.lean
+  declaration: Arche.Rings.IdealProducts.principal
+  scope: Ideal.mul_le handles additive closure after multiplying two arbitrary multiples. The reverse inclusion
+    tests the singleton generator.
+proves: ring.crt.principal
+techniques:
+- atom: tech.double-inclusion
+  span:
+  - factor
+  - generator
+  citation: Separate the arbitrary finite sum from the single generator.
+- atom: tech.check-on-generators
+  span:
+  - factor
+  citation: Use closure of the principal ideal under addition after checking the products.

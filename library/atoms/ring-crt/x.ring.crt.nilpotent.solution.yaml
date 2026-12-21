@@ -1,0 +1,40 @@
+id: x.ring.crt.nilpotent.solution
+kind: solution
+cluster: ring-crt
+status: draft
+title: Use the same exponent in both directions
+gist: The vanishing exponent for the ideal works for every product of that length and conversely.
+body: |-
+  *The answer*
+
+  The crucial point is that a sum of zero products is still zero. For each fixed $m\ge1$, $I^m=\{0\}$ exactly when every ordered product of $m$ elements of $I$ vanishes.
+
+  *The argument*
+
+  *Step 1.* The two conditions have the same possible positive exponents. Each such product lies in $I^m$ by definition, so $I^m=\{0\}$ forces all these products to vanish. Conversely, if they vanish, [[ring.crt.sums]] writes every member of $I^m$ as a finite sum of zeros. Thus $I^m$ contains only $0$, and it contains $0$ because it is an ideal. Taking the existence of a common exponent on both sides gives the requested equivalence. $\blacksquare$
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.sums
+  capability: apply
+  reason: Write all elements of the power as finite sums of vanishing terms.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: test
+  title: Apply the generating set criterion
+  output: The two conditions have the same possible positive exponents.
+hypotheses:
+- hypothesis: I is a two-sided ideal of a ring with identity.
+  used_in:
+  - test
+lean:
+  path: lean/Arche/Lessons/Rings/IdealProducts.lean
+  declaration: Arche.Rings.IdealProducts.nilpotentCriterion
+  scope: The existential equivalence reuses each original witness exponent in the opposite direction.
+solves: x.ring.crt.nilpotent

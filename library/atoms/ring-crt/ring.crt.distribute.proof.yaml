@@ -1,0 +1,73 @@
+id: ring.crt.distribute.proof
+kind: proof
+cluster: ring-crt
+status: draft
+title: Distribute on the individual products
+gist: Each generator involving a sum expands into two products in the same order as the original factors.
+body: |-
+  *The idea*
+
+  The sum $J+K$ contains $J$ and $K$ separately. This immediately puts the two smaller products inside the larger one. For the other direction it suffices to split a generator, since an ideal that contains all the generators contains their sums as well.
+
+  *The argument*
+
+  *Step 1.* We have $IJ+IK\subseteq I(J+K)$ and $JI+KI\subseteq(J+K)I$. A generator $ij$ of $IJ$ can be written $i(j+0)$, and a generator $ik$ of $IK$ is $i(0+k)$. Both therefore occur in $I(J+K)$. The same inclusions on the left of $i$ put $ji$ and $ki$ in $(J+K)I$. Closure under addition in each target gives the two asserted inclusions.
+
+  *Step 2.* We also have $I(J+K)\subseteq IJ+IK$ and $(J+K)I\subseteq JI+KI$. For $i\in I$, $j\in J$ and $k\in K$, both distributive laws keep the order of the factors.
+  $$i(j+k)=ij+ik\in IJ+IK,\qquad(j+k)i=ji+ki\in JI+KI.$$
+  Every generator on each left side has this form, so [[ring.crt.sums]] puts every finite sum in the respective target.
+
+  *Step 3.* Both distributive identities follow. For each choice of side we have containment in both directions. $\blacksquare$
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.ordered
+  capability: apply
+  reason: Use the least ideal containing the products for the first inclusions.
+- atom: ring.crt.sums
+  capability: apply
+  reason: Extend the expanded products to arbitrary sums.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: small
+  title: Include both summands
+  output: We have $IJ+IK\subseteq I(J+K)$ and $JI+KI\subseteq(J+K)I$.
+- id: large
+  title: Distribute in the ring
+  output: We also have $I(J+K)\subseteq IJ+IK$ and $(J+K)I\subseteq JI+KI$.
+- id: equal
+  title: Combine the inclusions
+  output: Both distributive identities follow.
+  after:
+  - small
+  - large
+hypotheses:
+- hypothesis: I, J and K are two-sided ideals in R.
+  used_in:
+  - small
+  - large
+- hypothesis: R has an identity.
+  used_in: []
+  note: The inclusions use only distributivity and closure under sums.
+lean:
+  path: lean/Arche/Lessons/Rings/IdealProducts.lean
+  declaration: Arche.Rings.IdealProducts.distribute
+  scope: Ideal.mul_mono_left and Ideal.mul_mono_right give the smaller inclusions. Ideal.mul_le tests the reverse
+    inclusions by the two ring distributive laws.
+proves: ring.crt.distribute
+techniques:
+- atom: tech.double-inclusion
+  span:
+  - small
+  - equal
+  citation: Prove the two inclusions separately in each factor order.
+- atom: tech.check-on-generators
+  span:
+  - large
+  citation: Use additive closure after checking the expanded products.

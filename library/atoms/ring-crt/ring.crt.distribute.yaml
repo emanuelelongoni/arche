@@ -1,0 +1,21 @@
+id: ring.crt.distribute
+kind: statement
+cluster: ring-crt
+status: draft
+title: Distributivity for sums of ideals
+gist: Left and right multiplication of ideals preserve binary sums in every ring with identity.
+body: |-
+  For two-sided ideals $I,J,K$ of a ring $R$ with identity, write $J+K=\{j+k:j\in J,\ k\in K\}$. Then
+  $$I(J+K)=IJ+IK,\qquad (J+K)I=JI+KI.$$
+  Neither identity requires commutative multiplication.
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.ordered
+  capability: read
+  reason: Preserve the order of the two ideal factors.
+- atom: ring.split.ideals
+  capability: read
+  reason: Use sums of two-sided ideals in either slot.

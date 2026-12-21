@@ -1,0 +1,47 @@
+id: x.ring.crt.principal.solution
+kind: solution
+cluster: ring-crt
+status: draft
+title: Factor each summand
+gist: Collecting a common factor from the sum and testing the generator give the required equality.
+body: |-
+  *The answer*
+
+  The ideals are equal. Each element of $(a)(b)$ is a multiple of $ab$, while $ab$ itself already belongs to $(a)(b)$.
+
+  *The argument*
+
+  *Step 1.* Both inclusions hold for the given $a,b$. The calculation in [[ring.crt.principal.proof]] applies because the factors commute. It gives
+  $$\sum_i(r_i a)(s_i b)=\Bigl(\sum_i r_i s_i\Bigr)(ab)\in(ab),\qquad r(ab)=(ra)b\in(a)(b).$$
+  The first expression covers every element of the product ideal and the second every multiple of $ab$. Thus $(a)(b)=(ab)$. $\blacksquare$
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.principal.proof
+  capability: apply
+  reason: Apply the finite-sum calculation and its reverse inclusion to this product.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: apply
+  title: Use the finite-sum calculation
+  output: Both inclusions hold for the given $a,b$.
+hypotheses:
+- hypothesis: a and b are elements of a commutative ring with identity.
+  used_in:
+  - apply
+lean:
+  path: lean/Arche/Lessons/Rings/IdealProducts.lean
+  declaration: Arche.Rings.IdealProducts.principal
+  scope: The exercise uses the same two inclusions as the product theorem.
+solves: x.ring.crt.principal
+techniques:
+- atom: tech.double-inclusion
+  span:
+  - apply
+  citation: Test arbitrary sums and arbitrary multiples separately.

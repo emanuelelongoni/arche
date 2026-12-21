@@ -5,7 +5,7 @@ status: draft
 body: |-
   *1. Ordered bases*
 
-  Let $F$ be a field and $n\ge1$. By [[grp.linear.ordered-bases-are-a-torsor]], $GL_n(F)$ acts regularly on the ordered bases of $F^n$ by applying a matrix to each entry. The orbit map at the standard basis sends a matrix to its columns bijectively.
+  Let $F$ be a field and $n\ge1$. By [[grp.linear.ordered-bases-are-a-torsor]], $GL_n(F)$ acts regularly on the ordered bases of $F^n$ by applying a matrix to each entry. Thus exactly one matrix takes any prescribed ordered basis to any other. The orbit map at the standard basis sends a matrix to its columns bijectively.
 
   *2. Independent tuples*
 
@@ -27,6 +27,15 @@ requires:
 - atom: grp.actions.transitive-action
   capability: read
   reason: Each conclusion concerns a single orbit.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Invertible matrices act by invertible linear maps.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: A basis gives unique coordinates for every vector.
+- atom: grp.linear.ordered-bases-are-a-torsor
+  capability: read
+  reason: Regularity gives the unique change of ordered basis.
 parts:
 - id: bases
   title: 1. Ordered bases

@@ -37,6 +37,9 @@ jobs:
         run: python3 tools/validate.py --report-md report.md
       - name: Anchor file is up to date
         run: python3 tools/gen_anchor_check.py --check
+      - name: Atom edits against their earlier versions
+        if: github.event_name == 'pull_request'
+        run: python3 tools/lint_atom_edits.py --base HEAD^1
       - name: Python tests (full, or only those the change can affect)
         run: |
           if [ "$GITHUB_EVENT_NAME" != pull_request ]; then

@@ -57,6 +57,7 @@ python3 tools/validate_atoms.py            # atom schema, IDs, targets, cycles, 
 python3 tools/validate_atoms.py --report   # paste the changed cluster rows into the PR
 python3 tools/validate.py                  # the frozen graph must still pass
 python3 tools/gen_anchor_check.py --check
+python3 tools/lint_atom_edits.py --base <base>   # each atom you changed against its earlier version; paste the table into the PR
 python3 tools/affected_tests.py --run      # the Python tests your change can affect; often none
 (cd lean && lake exe cache get && lake build)   # when you add or change a Lean certificate; CI runs it anyway
 ```

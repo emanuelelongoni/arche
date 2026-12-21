@@ -13,9 +13,9 @@ assuming the integer divisibility criterion.
 | e1.52 | exampleValues |
 | t1.53 | division |
 | t1.54.finite, t1.54.domain | finitePositive, domain |
-| x1.25 | middle, once, additive |
+| x1.25 | marked, middle, once, additive, expansion |
 
-The marked subset identity uses `Nat.add_one_mul_choose_eq` with the two
-positive indices expressed as successors. The power proof then applies the
-binomial theorem and discards every interior term before iterating.
+The local lemma `marked` counts incidences in two orders using
+`Finset.card_powersetCard` and a bijection removing or reinserting the mark. The power proof then applies the
+binomial theorem via Mathlib `add_pow` and discards every interior term before iterating.
 Run `lake env lean Arche/Lessons/Rings/Characteristic.lean` inside the Lean project.

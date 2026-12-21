@@ -3,19 +3,21 @@ kind: proof
 cluster: ring-identities
 status: draft
 title: The remainder is another annihilator
-gist: For every integer, vanishing on one is equivalent to divisibility by the characteristic.
+gist: Dividing a return count by the first positive return leaves a remainder which must itself be a return.
 body: |-
   *The idea*
 
-  A smaller positive return to zero would contradict the choice of characteristic.
+  Subtracting a multiple of $c$ does not change $n1$. For $c>0$ use this freedom to reduce $n$ to a small nonnegative number. For $c=0$ the definition alone rules out nonzero counts.
 
   *The argument*
 
-  *Step 1.* If $c$ divides $n$, then $n1=0$. Write $n=cq$ with $q$ an integer. Then $n1=q(c1)=0$, also when $c=0$.
+  *Step 1.* If $c\mid n$ then $n1=0$. Write $n=qc$. Since $c1=0$, grouping the copies gives $n1=q(c1)=0$. A negative $q$ only takes an additive inverse. This also covers $c=0$.
 
-  *Step 2.* For $c>0$, any integer killing one is divisible by $c$. Given $n1=0$, divide $n=qc+r$ with $0\le r<c$. Now $r1=n1-q(c1)=0$. If $r$ were positive it would contradict minimality of $c$. Thus $r=0$.
+  *Step 2.* If $c>0$ and $n1=0$, then $c\mid n$. Euclidean division works even for negative $n$. Choose $q,r$ with $n=qc+r$ and $0\le r<c$. Subtraction gives
+  $$r1=(n-qc)1=n1-q(c1)=0.$$
+  A positive $r$ would contradict the choice of $c$ as the first positive return. Hence $r=0$ and $n=qc$.
 
-  *Step 3.* For $c=0$, only zero kills one. If $n\ne0$ and $n1=0$, then $|n|1=0$ by taking a negative if necessary. This gives a positive return, impossible in characteristic zero. Thus $n=0$, divisible by zero. $\blacksquare$
+  *Step 3.* If $c=0$ and $n1=0$, then $n=0$. A positive $n$ would already contradict characteristic zero. For negative $n$ the equation $(-n)1=-(n1)=0$ would give a positive return as well. This leaves precisely the integer divisible by zero. $\blacksquare$
 source:
   path: library/evidence/ring-characteristic.md
   original: true
@@ -24,7 +26,7 @@ requires:
 - atom: ring.characteristic
   capability: apply
   reason: Rule out a positive remainder and any positive return in characteristic zero.
-- atom: tech.choose-an-extremal-object
+- atom: tech.take-least-exponent-and-divide
   capability: apply
   reason: Use the first positive return to exclude a smaller positive remainder.
 parts:
@@ -35,15 +37,15 @@ parts:
 steps:
 - id: s1
   title: Start from a multiple
-  output: If $c$ divides $n$, then $n1=0$.
+  output: If $c\mid n$ then $n1=0$.
   after: []
 - id: s2
   title: Divide only by a positive characteristic
-  output: For $c>0$, any integer killing one is divisible by $c$.
+  output: If $c>0$ and $n1=0$, then $c\mid n$.
   after: []
 - id: s3
   title: Handle infinite additive order
-  output: For $c=0$, only zero kills one.
+  output: If $c=0$ and $n1=0$, then $n=0$.
   after: []
 hypotheses:
 - hypothesis: The ring has characteristic c.
@@ -61,7 +63,7 @@ lean:
   declaration: Arche.RingCharacteristic.division
   scope: For every integer, vanishing on one is equivalent to divisibility by the characteristic.
 techniques:
-- atom: tech.choose-an-extremal-object
+- atom: tech.take-least-exponent-and-divide
   citation: The remainder would improve the least positive return.
   span:
   - s2

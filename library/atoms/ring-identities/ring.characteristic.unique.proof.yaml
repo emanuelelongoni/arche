@@ -3,17 +3,19 @@ kind: proof
 cluster: ring-identities
 status: draft
 title: Choosing the first return to zero
-gist: A least positive annihilating multiple or zero exists uniquely.
+gist: A least positive return, when it exists, excludes every other candidate.
 body: |-
   *The idea*
 
-  Separate the empty set of positive returns before taking a minimum.
+  The value zero signals that the search for a positive return would never end. Separate that case before using well-ordering.
 
   *The argument*
 
-  *Step 1.* At least one value satisfies the conditions. Form the set of positive integers $k$ for which $k1=0$. If it is nonempty, its least member works by well-ordering. If it is empty, choose $0$, since zero copies always give zero.
+  *Step 1.* There is a value satisfying both conditions. Consider
+  $$S=\{k\in\mathbb N:k>0,\ k1=0\}.$$
+  If $S$ is nonempty, its least member $c$ belongs to $S$ and satisfies $0<c\le k$ for every $k\in S$. If $S$ is empty, the bound imposes no condition and $c=0$ works because zero copies add to zero.
 
-  *Step 2.* Two qualifying values must coincide. If either value is positive, the other is positive and at most that value. Interchanging them gives equality. Otherwise both are zero. $\blacksquare$
+  *Step 2.* Any two candidates coincide. Suppose $c,d$ both qualify. If both vanish we are done. Otherwise name a positive candidate $c$. Since $c1=0$, apply the bound for $d$ with $k=c$. This gives $0<d\le c$. Now $d$ itself is positive with $d1=0$, so the bound for $c$ gives $0<c\le d$. The inequalities force $c=d$. $\blacksquare$
 source:
   path: library/evidence/ring-characteristic.md
   original: true
@@ -30,13 +32,12 @@ parts:
 steps:
 - id: s1
   title: Choose a value
-  output: At least one value satisfies the conditions.
+  output: There is a value satisfying both conditions.
   after: []
 - id: s2
   title: Exclude a second value
-  output: Two qualifying values must coincide.
-  after:
-  - s1
+  output: Any two candidates coincide.
+  after: []
 hypotheses:
 - hypothesis: The ring has an identity.
   used_in:

@@ -3,19 +3,21 @@ kind: proof
 cluster: ring-identities
 status: draft
 title: Counting copies of one
-gist: The residue modulus, zero for the integers and one for the zero ring follow from their vanishing multiples.
+gist: Compare the sums of ones before and after reduction modulo a positive integer.
 body: |-
   *The idea*
 
-  Track which positive multiples are already zero in each example.
+  A sum of ones in the integers records the count itself. Passing to residues changes which counts represent zero.
 
   *The argument*
 
-  *Step 1.* The zero ring has characteristic one. Its identity is zero, so a single copy suffices. No positive count is smaller.
+  *Step 1.* The zero ring has characteristic one. Its only element serves as both identities. Thus $1\cdot 1_R=0$ and there is no smaller positive count.
 
-  *Step 2.* Modulo $n$ the least positive count is $n$. By [[grp.foundations.eg-residues-under-addition]], $k[1]=[k]$ vanishes exactly when $n$ divides $k$. For positive $n$ the smallest positive multiple of $n$ is itself.
+  *Step 2.* For $n\ge1$ the residue ring modulo $n$ has characteristic $n$. Addition of classes in [[grp.foundations.eg-residues-under-addition]] gives
+  $$k[1]=[k]=[0]\quad\Longleftrightarrow\quad n\mid k.$$
+  The count $n$ works. Any other positive count that works is $mn$ for some $m\ge1$, so it is at least $n$.
 
-  *Step 3.* The characteristic of the integers is zero. For each positive integer $k$, the sum of $k$ ones equals $k$, which is nonzero. $\blacksquare$
+  *Step 3.* The integers have characteristic zero. For every positive $k$ we have $k1_{\mathbb Z}=k>0$. No reduction identifies this sum with zero, so the set of positive returns is empty. $\blacksquare$
 source:
   path: library/evidence/ring-characteristic.md
   original: true
@@ -39,11 +41,11 @@ steps:
   after: []
 - id: s2
   title: Residue ring
-  output: Modulo $n$ the least positive count is $n$.
+  output: For $n\ge1$ the residue ring modulo $n$ has characteristic $n$.
   after: []
 - id: s3
   title: Integers
-  output: The characteristic of the integers is zero.
+  output: The integers have characteristic zero.
   after: []
 hypotheses:
 - hypothesis: The modulus for the residue example is positive.

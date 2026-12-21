@@ -3,7 +3,7 @@ kind: solution
 cluster: ring-identities
 status: draft
 title: Iterating the prime power map
-gist: Iteration of the prime-exponent identity proves additivity at every exponent p to a nonnegative power.
+gist: The expansion has just the two pure powers at every iteration.
 body: |-
   *Answer*
 
@@ -11,20 +11,19 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The assertion holds when $n=0$. Since $p^0=1$, both sides are $a+b$.
+  *Step 1.* For $n=0$ the expression equals $a+b$. Since $p^0=1$, raising the sum or its two terms separately to this exponent leaves them unchanged.
 
-  *Step 2.* The formula at $n$ implies the formula at $n+1$. Assume the equality at $n$. Raise both sides to $p$. The left side becomes $(a+b)^{p^{n+1}}$. On the right apply [[ring.characteristic.additive-power]] to $a^{p^n}$ and $b^{p^n}$. The mixed coefficients vanish by [[ring.characteristic.middle]] and $p1=0$. Thus the result is $a^{p^{n+1}}+b^{p^{n+1}}$, completing the induction. $\blacksquare$
+  *Step 2.* For $n=m+1$ the result is $a^{p^{m+1}}+b^{p^{m+1}}$. The ring is commutative and its characteristic is precisely the prime used in the exponent. Apply [[ring.characteristic.prime-power]] with index $m+1$ to get
+  $$(a+b)^{p^{m+1}}=a^{p^{m+1}}+b^{p^{m+1}}.$$
+  The cancellation is justified by that law's proof, which eliminates the mixed terms at each application of the prime exponent. $\blacksquare$
 source:
   path: library/evidence/ring-characteristic.md
   original: true
 references: []
 requires:
-- atom: ring.characteristic.additive-power
+- atom: ring.characteristic.prime-power
+  reason: Simplify the positive iterations by the proven law for sums.
   capability: apply
-  reason: Split the pth power of the sum of the two previously obtained powers.
-- atom: ring.characteristic.middle
-  capability: explain
-  reason: Justify disappearance of mixed coefficients at every iteration.
 parts:
 - id: answer
   title: Answer
@@ -33,13 +32,12 @@ parts:
 steps:
 - id: s1
   title: Start at exponent one
-  output: The assertion holds when $n=0$.
+  output: For $n=0$ the expression equals $a+b$.
   after: []
 - id: s2
-  title: Take one more prime power
-  output: The formula at $n$ implies the formula at $n+1$.
-  after:
-  - s1
+  title: Apply the law at positive indices
+  output: For $n=m+1$ the result is $a^{p^{m+1}}+b^{p^{m+1}}$.
+  after: []
 hypotheses:
 - hypothesis: The ring is commutative with identity.
   used_in:
@@ -53,11 +51,7 @@ hypotheses:
   - s2
 lean:
   path: lean/Arche/Lessons/Rings/Characteristic.lean
-  declaration: Arche.RingCharacteristic.additive
-  scope: Iteration of the prime-exponent identity proves additivity at every exponent p to a nonnegative power.
-relations:
-- relation: illuminates
-  target: fld.finite.quoted-frobenius
-  reason: This supplies additivity for a prime-power field size without asserting that all base elements are
-    fixed.
+  declaration: Arche.RingCharacteristic.expansion
+  scope: For a sum raised to p^n in a commutative ring of prime characteristic p, the zero case simplifies
+    directly and the successor case follows from additive.
 solves: x.ring.characteristic.powers

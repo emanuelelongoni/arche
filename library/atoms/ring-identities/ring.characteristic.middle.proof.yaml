@@ -3,17 +3,18 @@ kind: proof
 cluster: ring-identities
 status: draft
 title: Marking one selected element
-gist: The marked-subset identity and the prime divisor property force divisibility of each interior coefficient.
+gist: Marking one member of a subset exposes the prime factor in each interior binomial coefficient.
 body: |-
   *The idea*
 
-  A marked subset can be counted either before or after its distinguished element is chosen.
+  Count the same pairs in two orders. Choosing the mark first introduces a factor of $p$. Choosing the subset first puts the coefficient we want next to a much smaller factor.
 
   *The argument*
 
-  *Step 1.* The identity $k\binom{p}{k}=p\binom{p-1}{k-1}$ holds. From a set of $p$ elements choose $k$ and mark one of them. Choosing the subset first gives the left side. Choosing the mark first leaves $k-1$ places to fill from the remaining $p-1$ elements.
+  *Step 1.* We have $\binom pk k=p\binom{p-1}{k-1}$. Fix a set of $p$ objects. Form pairs $(A,x)$ with $A$ a subset of size $k$ and $x\in A$. For each of the $\binom pk$ subsets there are $k$ possible marks. Alternatively, fix one of the $p$ possible marks. Removing it from $A$ gives a subset of size $k-1$ among the other $p-1$ objects. Reinserting it recovers $A$ uniquely. Hence
+  $$\binom pk k=\#\{(A,x): |A|=k,\ x\in A\}=p\binom{p-1}{k-1}.$$
 
-  *Step 2.* The prime $p$ divides $\binom{p}{k}$. The product on the left is divisible by $p$. As $0<k<p$, the prime cannot divide $k$. By the prime divisor property it must divide the other factor. $\blacksquare$
+  *Step 2.* Therefore $p\mid\binom pk$. The right side of the count is a multiple of $p$. Since $p$ is prime it divides at least one of the two factors on the left. A positive multiple of $p$ is at least $p$, whereas $0<k<p$. This leaves only the binomial coefficient. $\blacksquare$
 source:
   path: library/evidence/ring-characteristic.md
   original: true
@@ -30,11 +31,11 @@ parts:
 steps:
 - id: s1
   title: Count the marked subsets
-  output: The identity $k\binom{p}{k}=p\binom{p-1}{k-1}$ holds.
+  output: We have $\binom pk k=p\binom{p-1}{k-1}$.
   after: []
 - id: s2
   title: Remove the small factor
-  output: The prime $p$ divides $\binom{p}{k}$.
+  output: Therefore $p\mid\binom pk$.
   after:
   - s1
 hypotheses:
@@ -48,7 +49,8 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/Characteristic.lean
   declaration: Arche.RingCharacteristic.middle
-  scope: The marked-subset identity and the prime divisor property force divisibility of each interior coefficient.
+  scope: For natural numbers 0 < k < p with p prime, p divides p.choose k. The local marked lemma counts incidences
+    using Finset.card_powersetCard.
 techniques:
 - atom: tech.count-two-ways
   citation: First choose the subset or first choose its mark.

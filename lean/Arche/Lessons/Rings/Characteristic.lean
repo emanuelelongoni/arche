@@ -118,13 +118,44 @@ theorem domain [IsDomain R] {c : ℕ} (h : HasChar R c) : c = 0 ∨ c.Prime := b
   · exact ha.not_ge (h.2 a (Nat.pos_of_mul_pos_right hp) za).2
   · exact hb.not_ge (h.2 b (Nat.pos_of_mul_pos_left hp) zb).2
 
+open Finset in
+lemma marked (p k : ℕ) (hk : 0 < k) :
+    p.choose k * k = p * (p-1).choose (k-1) := by
+  let U : Finset (Fin p) := univ
+  let S := powersetCard k U
+  have cardU : U.card = p := by simp [U]
+  have first : (∑ A ∈ S, ∑ x ∈ U, if x ∈ A then 1 else 0) = S.card * k := by
+    refine sum_const_nat fun A hA => ?_
+    have h := mem_powersetCard.mp hA
+    rw [← card_filter]
+    have eq : U.filter (fun x => x ∈ A) = A := by ext x; simp [U]
+    exact (congrArg Finset.card eq).trans h.2
+  have second : (∑ x ∈ U, ∑ A ∈ S, if x ∈ A then 1 else 0) = U.card * (p-1).choose (k-1) := by
+    refine sum_const_nat fun x hx => ?_
+    rw [← card_filter]
+    have count : (powersetCard (k-1) (U.erase x)).card = (p-1).choose (k-1) := by
+      rw [card_powersetCard, card_erase_of_mem hx, cardU]
+    refine Eq.trans ?_ count
+    refine card_bij' (fun A _ => A.erase x) (fun B _ => insert x B) ?_ ?_ ?_ ?_
+    · intro A h
+      obtain ⟨hs,hm⟩ := mem_filter.mp h
+      obtain ⟨sub,sz⟩ := mem_powersetCard.mp hs
+      exact mem_powersetCard.mpr ⟨erase_subset_erase x sub, by rw [card_erase_of_mem hm, sz]⟩
+    · intro B h
+      obtain ⟨sub,sz⟩ := mem_powersetCard.mp h
+      have ne : x ∉ B := fun h' => notMem_erase x U (sub h')
+      refine mem_filter.mpr ⟨mem_powersetCard.mpr ⟨subset_univ _, ?_⟩, mem_insert_self _ _⟩
+      rw [card_insert_of_notMem ne, sz, Nat.sub_add_cancel hk]
+    · exact fun A h => insert_erase (mem_filter.mp h).2
+    · intro B h
+      exact erase_insert (fun h' => notMem_erase x U ((mem_powersetCard.mp h).1 h'))
+  rw [sum_comm, second, show S.card = p.choose k by unfold S; rw [card_powersetCard, cardU],
+      cardU] at first
+  exact first.symm
+
 theorem middle {p k : ℕ} (hp : p.Prime) (hk : 0 < k) (hlt : k < p) :
     p ∣ p.choose k := by
-  obtain ⟨m,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hp.ne_zero
-  obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk.ne'
-  have div : m+1 ∣ (m+1).choose (j+1) * (j+1) := by
-    rw [← Nat.add_one_mul_choose_eq]
-    exact dvd_mul_right _ _
+  have div : p ∣ p.choose k * k := ⟨_, marked p k hk⟩
   exact (hp.dvd_mul.mp div).resolve_right (fun h => hlt.not_ge (Nat.le_of_dvd hk h))
 
 theorem once {A : Type*} [CommRing A] {p : ℕ} (h : HasChar A p) (hp : p.Prime)
@@ -143,5 +174,11 @@ theorem additive {A : Type*} [CommRing A] {p : ℕ} (h : HasChar A p) (hp : p.Pr
   induction n with
   | zero => simp
   | succ n ih => rw [pow_succ p, pow_mul, ih, once h hp, pow_mul, pow_mul]
+
+theorem expansion {A : Type*} [CommRing A] {p : ℕ} (h : HasChar A p) (hp : p.Prime)
+    (a b : A) (n : ℕ) : (a+b)^(p^n) = a^(p^n) + b^(p^n) := by
+  cases n with
+  | zero => simp
+  | succ n => exact additive h hp a b (n+1)
 
 end Arche.RingCharacteristic

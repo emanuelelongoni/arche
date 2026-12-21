@@ -3,17 +3,21 @@ kind: proof
 cluster: ring-identities
 status: draft
 title: Subtracting two equal multiples
-gist: A repeated pair in the sequence of multiples produces a positive annihilating difference.
+gist: Subtracting repeated values in a finite list of multiples produces a positive return.
 body: |-
   *The idea*
 
-  Instead of searching for zero directly, look for a repetition.
+  The first few multiples may all miss zero. A collision anywhere in the list is enough, because subtraction shifts the earlier occurrence back to zero.
 
   *The argument*
 
-  *Step 1.* Two different nonnegative counts yield the same multiple of one. The sequence $0,1,2\cdot1,3\cdot1,\ldots$ takes values in a finite set. Choose $i<j$ with $i1=j1$.
+  *Step 1.* There are indices $0\le i<j$ with $i1=j1$. Write $N$ for the number of elements of the ring. List the $N+1$ sums
+  $$0,\ 1,\ 2\cdot 1,\ \ldots,\ N\cdot 1.$$
+  There are only $N$ places for their values, so some value occurs at least twice.
 
-  *Step 2.* The characteristic is positive. The difference gives $(j-i)1=0$. Since $j-i>0$, there is a least positive count killing one. $\blacksquare$
+  *Step 2.* The characteristic is positive. Subtract the earlier sum from the later one. The first $i$ summands cancel, leaving
+  $$(j-i)1=j1-i1=0.$$
+  Since $j-i>0$, the set of positive returns has a least member. This works even for the zero ring, where the first two sums already agree. $\blacksquare$
 source:
   path: library/evidence/ring-characteristic.md
   original: true
@@ -33,7 +37,7 @@ parts:
 steps:
 - id: s1
   title: Find a collision
-  output: Two different nonnegative counts yield the same multiple of one.
+  output: There are indices $0\le i<j$ with $i1=j1$.
   after: []
 - id: s2
   title: Subtract
@@ -44,7 +48,7 @@ hypotheses:
 - hypothesis: The ring is finite.
   used_in:
   - s1
-- hypothesis: There is a multiplicative identity in the additive group.
+- hypothesis: The ring has an identity 1, whose multiples are counted.
   used_in:
   - s1
   - s2

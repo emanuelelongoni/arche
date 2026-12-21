@@ -3,20 +3,20 @@ kind: proof
 cluster: ring-identities
 status: draft
 title: Factoring a putative characteristic
-gist: A domain has characteristic zero or a prime because a proper factorisation contradicts the least positive
-  multiple.
+gist: Factoring a composite characteristic would produce two nonzero elements whose product vanishes.
 body: |-
   *The idea*
 
-  A factorisation of a positive characteristic becomes a vanishing product in the ring.
+  Turn a factorisation of a number into a product in $D$ by replacing each factor with that many copies of one. Minimality controls each factor, while the characteristic controls their product.
 
   *The argument*
 
-  *Step 1.* A nonzero characteristic $c$ is at least two. If $c=1$, the equation $1\cdot1_D=0$ would identify the two identities of the domain.
+  *Step 1.* If $c=\operatorname{char}(D)$ is positive then $c\ge2$. The case $c=0$ already satisfies the conclusion. For $c=1$, the equation $c1_D=0$ would say $1_D=0$, impossible in a nonzero ring.
 
-  *Step 2.* A positive nonprime $c$ would yield two smaller positive counts. Assume $c$ is not prime. Since $c\ge2$, write $c=ab$ with $1<a,b<c$. Then $(a1_D)(b1_D)=(ab)1_D=0$ by distributivity.
+  *Step 2.* If $c>0$ were composite, there would be $0<a,b<c$ with $(a1_D)(b1_D)=0$. Given $c\ge2$, failure of primality gives a factorisation $c=ab$ with $1<a,b<c$. Distribute each of the $a$ ones over the $b$ ones in the second factor. Each pair contributes $1_D1_D=1_D$, so
+  $$(a1_D)(b1_D)=(ab)1_D=c1_D=0.$$
 
-  *Step 3.* One factor would contradict minimality, so $c$ is prime. The domain law gives $a1_D=0$ or $b1_D=0$. Each alternative supplies a positive count smaller than the characteristic. This rules out the factorisation, leaving zero or a prime. $\blacksquare$
+  *Step 3.* Thus every positive characteristic $c$ is prime. Since $D$ has no zero divisors, the vanishing product would give $a1_D=0$ or $b1_D=0$. Either count would be a positive return smaller than $c$, contradicting the definition of characteristic. $\blacksquare$
 source:
   path: library/evidence/ring-characteristic.md
   original: true
@@ -42,16 +42,16 @@ parts:
 steps:
 - id: s1
   title: Exclude one
-  output: A nonzero characteristic $c$ is at least two.
+  output: If $c=\operatorname{char}(D)$ is positive then $c\ge2$.
   after: []
 - id: s2
   title: Test a factorisation
-  output: A positive nonprime $c$ would yield two smaller positive counts.
+  output: If $c>0$ were composite, there would be $0<a,b<c$ with $(a1_D)(b1_D)=0$.
   after:
   - s1
 - id: s3
   title: Use the domain property
-  output: One factor would contradict minimality, so $c$ is prime.
+  output: Thus every positive characteristic $c$ is prime.
   after:
   - s2
 hypotheses:
@@ -64,11 +64,13 @@ hypotheses:
 - hypothesis: There are no nonzero zero divisors.
   used_in:
   - s3
+- hypothesis: D is commutative.
+  used_in: []
+  note: The proof works in any nonzero ring with identity and no zero divisors.
 lean:
   path: lean/Arche/Lessons/Rings/Characteristic.lean
   declaration: Arche.RingCharacteristic.domain
-  scope: A domain has characteristic zero or a prime because a proper factorisation contradicts the least positive
-    multiple.
+  scope: In a ring with IsDomain and HasChar R c, c is zero or prime. No commutativity instance is required.
 techniques:
 - atom: tech.choose-an-extremal-object
   citation: A proper factor would improve the minimal positive count.

@@ -3,17 +3,20 @@ kind: proof
 cluster: ring-identities
 status: draft
 title: Discarding the mixed terms
-gist: The binomial expansion in prime characteristic leaves exactly the two pure powers.
+gist: Each mixed monomial occurs a multiple of p times, so its copies add to zero.
 body: |-
   *The idea*
 
-  The coefficient of each mixed monomial vanishes even if the monomial itself survives.
+  Keep track of where each factor comes from. Grouping equal products reveals a coefficient whose image in the ring vanishes, even when the product itself is nonzero.
 
   *The argument*
 
-  *Step 1.* The term indexed by $k$ is $\binom pk a^k b^{p-k}$ for $0\le k\le p$. In multiplying $p$ copies of $a+b$, choose $k$ factors from which to take $a$. Commutativity puts every such product in the same order.
+  *Step 1.* The expansion is $(a+b)^p=\sum_{k=0}^p\binom pk a^k b^{p-k}$. In the product of $p$ copies of $a+b$, select $k$ positions from which to take $a$ and take $b$ everywhere else. There are $\binom pk$ ways to select those positions. Commutativity puts every resulting product in the order $a^k b^{p-k}$. Summing over the possible counts gives
+  $$(a+b)^p=\sum_{k=0}^p\binom pk a^k b^{p-k}.$$
 
-  *Step 2.* The sum reduces to $a^p+b^p$. By [[ring.characteristic.middle]], for $0<k<p$ we may write $\binom pk=pm$. The coefficient in $R$ is then $m(p1)=0$ because the characteristic is $p$. The two endpoint coefficients are one. $\blacksquare$
+  *Step 2.* Only the terms $a^p+b^p$ remain. For $0<k<p$, [[ring.characteristic.middle]] gives $\binom pk=pm$. By [[ring.characteristic.multiples]], the coefficient acts through one, so
+  $$\binom pk a^k b^{p-k}=(m(p1))a^k b^{p-k}=0.$$
+  Here $p1=0$ by the characteristic. At $k=0$ and $k=p$ the coefficient is one, giving $b^p$ and $a^p$ respectively. $\blacksquare$
 source:
   path: library/evidence/ring-characteristic.md
   original: true
@@ -33,11 +36,11 @@ parts:
 steps:
 - id: s1
   title: Expand in the commutative ring
-  output: The term indexed by $k$ is $\binom pk a^k b^{p-k}$ for $0\le k\le p$.
+  output: The expansion is $(a+b)^p=\sum_{k=0}^p\binom pk a^k b^{p-k}$.
   after: []
 - id: s2
   title: Eliminate the interior
-  output: The sum reduces to $a^p+b^p$.
+  output: Only the terms $a^p+b^p$ remain.
   after:
   - s1
 hypotheses:
@@ -53,5 +56,6 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/Characteristic.lean
   declaration: Arche.RingCharacteristic.once
-  scope: The binomial expansion in prime characteristic leaves exactly the two pure powers.
+  scope: For arbitrary x and y in a commutative ring of prime characteristic p, (x+y)^p equals x^p+y^p. The
+    expansion uses Mathlib add_pow.
 proves: ring.characteristic.additive-power

@@ -1,0 +1,37 @@
+id: dev.grp.products.semidirect.conjugation-twist.check-01
+development: dev.grp.products.semidirect.conjugation-twist
+about:
+  atom: grp.products.pair-s3-and-c6-conjugation
+capability: apply
+form: table
+question: |-
+  The first four rows are in $S_3$, with $c = (1\,2\,3)$ and $t = (1\,2)$ as in the comparison; every element is $c^a t^b$ for exactly one $a \in \lbrace 0, 1, 2 \rbrace$ and one $b \in \lbrace 0, 1 \rbrace$. The last row is in $C_6 = \langle g \rangle$, where every element is $(g^2)^a (g^3)^b$ for exactly one such pair. Use the rule for products found in the comparison, not a table of permutations, to write each product in this form. Give $a$ as $0$, $1$ or $2$ and $b$ as $0$ or $1$.
+table:
+  columns: ['$a$', '$b$']
+  rows:
+  - label: 'In $S_3$: $(c\,t)(c\,t)$'
+    answers: [0, 0]
+  - label: 'In $S_3$: $c^2 \cdot (c\,t)$'
+    answers: [0, 1]
+  - label: 'In $S_3$: $t \cdot c$'
+    answers: [2, 1]
+  - label: 'In $S_3$: $(c^2 t)(c\,t)$'
+    answers: [1, 0]
+  - label: 'In $C_6$: $(g^2 g^3)(g^2 g^3)$'
+    answers: [2, 0]
+explanation: |-
+  In $S_3$ the rule is $(c^i t^j)(c^k t^l) = c^{\,i + (-1)^j k}\, t^{\,j + l}$, with the exponent of $c$ read modulo $3$ and that of $t$ modulo $2$.
+
+  $(c\,t)(c\,t)$ has $i = j = k = l = 1$: the exponents are $1 - 1 = 0$ and $1 + 1 = 0$, so the product is $e$.
+
+  $c^2 \cdot (c\,t)$ has $j = 0$, so nothing is twisted: the exponents are $2 + 1 = 0$ and $1$, and the product is $t$.
+
+  $t \cdot c$ has $i = 0$, $j = 1$, $k = 1$, $l = 0$: the exponents are $0 - 1 = 2$ and $1$, and the product is $c^2 t$. Moving $t$ past $c$ turned $c$ into $c^{-1}$.
+
+  $(c^2 t)(c\,t)$ has $i = 2$, $j = 1$, $k = 1$, $l = 1$: the exponents are $2 - 1 = 1$ and $0$, and the product is $c$.
+
+  In $C_6$ the rule is $(nh)(mk) = (nm)(hk)$, with nothing twisted: $(g^2 g^3)(g^2 g^3) = (g^2)^2 (g^3)^2 = (g^2)^2$, since $(g^3)^2 = g^6 = e$. Compare the first row with the last. Both square the element with coordinates $(1, 1)$. In $S_3$ the square is the identity, and in $C_6$ it is not.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified. In Equiv.Perm (Fin 3) with c = (1 2 3) and t = (1 2), composed right to left: (c t)(c t) = 1, c² (c t) = t, t c = c² t and (c² t)(c t) = c, and each of the six elements is c^a t^b for exactly one (a, b) with a < 3 and b < 2, so that the keyed pair is the only correct entry in each row. In a cyclic group of order 6 with generator g: (g² g³)(g² g³) = (g²)² (g³)⁰, and the elements (g²)^a (g³)^b with a < 3, b < 2 are pairwise distinct."

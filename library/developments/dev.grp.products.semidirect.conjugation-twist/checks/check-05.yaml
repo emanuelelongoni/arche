@@ -1,0 +1,31 @@
+id: dev.grp.products.semidirect.conjugation-twist.check-05
+development: dev.grp.products.semidirect.conjugation-twist
+about:
+  atom: grp.products.internal-semidirect-product.proof-move-h-past-n
+capability: explain
+form: match
+question: |-
+  The first five steps of the proof establish conclusions 1 and 2 of the recognition theorem. Each of the three hypotheses below is appealed to in exactly one of those steps; a later step may then use what that step established without appealing to the hypothesis again. Match each hypothesis with the step that appeals to it.
+match:
+  left:
+  - '$N$ is normal in $G$'
+  - '$NH = G$'
+  - '$N \cap H = \lbrace e \rbrace$'
+  right:
+  - 'Step 1'
+  - 'Step 2'
+  - 'Step 3'
+  - 'Step 4'
+  answer: [0, 2, 3]
+explanation: |-
+  Normality is appealed to in Step 1: it puts $h n h^{-1}$ back in $N$, so that $\varphi_h$ is a map from $N$ to itself. Without it there is no $\varphi$ and no group $N \rtimes_\varphi H$ for $\mu$ to start from.
+
+  $NH = G$ is appealed to in Step 3: the image of $\mu$ is the product set $NH$, and the hypothesis says that this is all of $G$.
+
+  $N \cap H = \lbrace e \rbrace$ is appealed to in Step 4: an element of the kernel has $n = h^{-1}$, which lies in both subgroups.
+
+  Step 2 appeals to none of the three. Its computation $n\, h m h^{-1}\, h k = nh\, mk$ is an identity among elements of $G$; it uses $\varphi_h(m) = h m h^{-1}$, which Step 1 has made an element of $N$. Step 5 collects Steps 2, 3 and 4.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified, as three statements with exactly the hypotheses named. (1) For subgroups N, H of a group G with N normal: conjugation by h ∈ H restricts to an automorphism of N, giving a homomorphism H →* MulAut N, and the map (n, h) ↦ n h from the semidirect product is a homomorphism (no hypothesis on NH or N ⊓ H). (2) Its range is N ⊔ H, so it is surjective if N ⊔ H = ⊤. (3) Its kernel is trivial if N ⊓ H = ⊥. And three witnesses that each hypothesis is needed where the key puts it: a subgroup N that is not normal for which h n h⁻¹ ∉ N for some h ∈ H, n ∈ N; a pair with N normal and N ⊓ H = ⊥ whose multiplication map is not surjective; a pair with N normal and N ⊔ H = ⊤ whose multiplication map is not injective (⟨i⟩ and ⟨j⟩ in the quaternion group). That the written proof appeals to each hypothesis in the keyed step is a reading of the text and is not a matter for Lean."

@@ -1,0 +1,35 @@
+id: dev.grp.products.semidirect.conjugation-twist.check-02
+development: dev.grp.products.semidirect.conjugation-twist
+about:
+  atom: grp.products.semidirect-product
+capability: apply
+form: table
+question: |-
+  In $C_5 \rtimes_2 C_4$ the elements are the pairs $(x, j)$ with $x \in \mathbb{Z}/5$ and $j \in \mathbb{Z}/4$, and the product is $(x, j)(y, k) = (x + 2^j y,\ j + k)$. Compute each product. Give the first coordinate as one of $0, 1, 2, 3, 4$ and the second as one of $0, 1, 2, 3$.
+table:
+  columns: ['First coordinate', 'Second coordinate']
+  rows:
+  - label: '$(1, 1)(1, 1)$'
+    answers: [3, 2]
+  - label: '$(3, 2)(4, 1)$'
+    answers: [4, 3]
+  - label: '$(4, 1)(3, 2)$'
+    answers: [0, 3]
+  - label: '$(2, 3)(2, 2)$'
+    answers: [3, 1]
+explanation: |-
+  The second coordinates are added in $\mathbb{Z}/4$. The first coordinate of the right-hand pair is multiplied by $2^j$, where $j$ is the second coordinate of the left-hand pair, and then added in $\mathbb{Z}/5$.
+
+  $(1, 1)(1, 1) = (1 + 2 \cdot 1,\ 2) = (3, 2)$.
+
+  $(3, 2)(4, 1) = (3 + 4 \cdot 4,\ 3) = (19, 3) = (4, 3)$.
+
+  $(4, 1)(3, 2) = (4 + 2 \cdot 3,\ 3) = (10, 3) = (0, 3)$.
+
+  $(2, 3)(2, 2) = (2 + 8 \cdot 2,\ 5) = (18, 1) = (3, 1)$.
+
+  The second and third rows multiply the same two pairs in the two orders. The second coordinates agree and the first do not.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified. For the multiplication (x, j)(y, k) = (x + 2^j y, j + k) on ZMod 5 × ZMod 4, which is that of the semidirect product of the additive group of ZMod 5 by that of ZMod 4 acting through j ↦ multiplication by 2^j (a homomorphism into the automorphism group, since 2 is a unit modulo 5 and 2^4 = 1): the four products are (3, 2), (4, 3), (0, 3) and (3, 1), with the natural-number representatives in the stated ranges, so that no other table entry is correct."

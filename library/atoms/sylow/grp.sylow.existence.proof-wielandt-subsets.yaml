@@ -2,16 +2,91 @@ id: grp.sylow.existence.proof-wielandt-subsets
 kind: proof
 cluster: sylow
 status: draft
+proves: grp.sylow.existence
+title: Wielandt's proof by translating the subsets of size p^n
+gist: The number of subsets of size $p^n$ is prime to $p$, so one of them has a stabiliser of order divisible by $p^n$, and a stabiliser under translation is never larger than its subset.
 body: |-
-  **Proof A of existence: the stabiliser of a subset of size $p^n$ (Wielandt).**
+  *The idea*
 
-  *Idea.* Let $G$ translate its subsets of size $p^n$. Their number is not divisible by $p$, so some orbit has size prime to $p$; the stabiliser of a subset in that orbit has order divisible by $p^n$, and the lemma bounds it by $p^n$.
+  Let $G$ translate its subsets of size $p^n$. Their number is not divisible by $p$, so some orbit has size prime to $p$; the stabiliser of a subset in that orbit has order divisible by $p^n$, and [[grp.actions.stabiliser-of-subset-under-translation]] bounds it by $p^n$.
 
-  Let $\Omega$ be the set of subsets of $G$ with exactly $p^n$ elements, and let $G$ act on $\Omega$ by $g \cdot S = gS$. Then $|\Omega| = \binom{p^n m}{p^n}$, and by [[grp.sylow.binomial-congruence]] this is congruent to $m$ modulo $p$. Since $p \nmid m$, $p \nmid |\Omega|$.
+  *The argument*
 
-  The orbits partition $\Omega$ ([[grp.actions.orbits-partition]]), so $|\Omega|$ is the sum of the orbit sizes. If $p$ divided every orbit size it would divide $|\Omega|$. So some orbit $G \cdot S$ has size not divisible by $p$. Let $H$ be the stabiliser of $S$. By [[grp.actions.orbit-stabiliser-finite-count]], $p^n m = |G| = |G \cdot S| \cdot |H|$. The prime $p$ does not divide $|G \cdot S|$, so all $n$ factors $p$ of $|G|$ lie in $|H|$: $p^n$ divides $|H|$. By part 2 of [[grp.sylow.stabiliser-of-a-subset]], $|H|$ divides $|S| = p^n$. So $|H| = p^n$. $\blacksquare$
+  Let $G$ be a finite group and $p$ a prime, and write $|G| = p^n m$ with $p \nmid m$.
 
-  By part 3 of the lemma, $S$ is a right coset $Hs$, and the orbit of $S$ is the set of left cosets of the subgroup $s^{-1} H s$, which also has order $p^n$ and is a member of the orbit.
+  *Step 1.* $G$ acts by left translation on the set $\Omega$ of its subsets with exactly $p^n$ elements, and $|\Omega| = \binom{p^n m}{p^n}$. Let $\Omega$ be the set of subsets of $G$ with exactly $p^n$ elements, and let $G$ act on $\Omega$ by $g \cdot S = gS$. This is an action, because left translation is an action of $G$ on its subsets that keeps the number of elements of a subset ([[grp.actions.action-on-subsets]]). A set with $p^n m$ elements has $\binom{p^n m}{p^n}$ subsets with $p^n$ elements, so $|\Omega| = \binom{p^n m}{p^n}$.
+
+  *Step 2.* The prime $p$ does not divide $|\Omega|$. By [[grp.sylow.binomial-congruence]], in the case $k = n$, the number $\binom{p^n m}{p^n}$ is congruent to $m$ modulo $p$. Since $p \nmid m$, $p \nmid |\Omega|$.
+
+  *Step 3.* Some $S \in \Omega$ has a stabiliser $H$ whose order is divisible by $p^n$. This is [[grp.actions.orbit-of-size-prime-to-p]] for the action of $G$ on $\Omega$, and the reason is short enough to say again. The orbits partition $\Omega$ ([[grp.actions.orbits-partition]]), so $|\Omega|$ is the sum of the orbit sizes. If $p$ divided every orbit size it would divide $|\Omega|$. So some orbit $G \cdot S$ has size not divisible by $p$. Let $H$ be the stabiliser of $S$. By [[grp.actions.orbit-stabiliser-finite-count]], $p^n m = |G| = |G \cdot S| \cdot |H|$. The prime $p$ does not divide $|G \cdot S|$, so all $n$ factors $p$ of $|G|$ lie in $|H|$: $p^n$ divides $|H|$.
+
+  *Step 4.* The order of $H$ divides $p^n$. The set $S$ is a finite subset of $G$ with $p^n \ge 1$ elements, so it is not empty, and $H = \lbrace g \in G : gS = S \rbrace$ is its stabiliser under left translation. By part 3 of [[grp.actions.stabiliser-of-subset-under-translation]], $H$ is finite and $|H|$ divides $|S| = p^n$.
+
+  *Step 5.* $H$ is a subgroup of $G$ of order $p^n$. A stabiliser is a subgroup ([[grp.actions.stabiliser-is-subgroup]]). By Step 3, $p^n$ divides $|H|$, and by Step 4, $|H|$ divides $p^n$; two positive whole numbers each of which divides the other are equal. So $|H| = p^n$. $\blacksquare$
+
+  *Remarks*
+
+  By part 3 of [[grp.sylow.stabiliser-of-a-subset]], $S$ is a right coset $Hs$, and the orbit of $S$ is the set of left cosets of the subgroup $s^{-1} H s$, which also has order $p^n$ and is a member of the orbit.
+
+  The proof does not use Cauchy's theorem, the class equation or any quotient group. No $p$-group acts in it: the group that acts is $G$ itself.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: It counts the subsets of size $p^n$ modulo $p$ and then squeezes the order of one stabiliser between two divisibilities.
+- id: remarks
+  title: Remarks
+  reason: It says which subsets the proof can end on, the cosets of subgroups of order $p^n$, and which theorems it never called.
+steps:
+- id: s1
+  title: The set acted on
+  output: $G$ acts by left translation on the set $\Omega$ of its subsets of size $p^n$, and $|\Omega| = \binom{p^n m}{p^n}$.
+- id: s2
+  title: Count modulo p
+  output: $p$ does not divide $|\Omega|$.
+  after:
+  - s1
+- id: s3
+  title: A large stabiliser
+  output: Some $S \in \Omega$ has a stabiliser $H$ with $p^n$ dividing $|H|$.
+  after:
+  - s2
+- id: s4
+  title: A small stabiliser
+  output: $|H|$ divides $p^n$.
+  after:
+  - s3
+- id: s5
+  title: The order is exact
+  output: $H$ is a subgroup of $G$ of order $p^n$.
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $G$ is a finite group, of order $p^n m$
+  used_in:
+  - s1
+  - s3
+  note: s1 counts the subsets of a set with $p^n m$ elements; s3 through grp.actions.orbit-of-size-prime-to-p, which shares the factors of $p$ in $|G|$ between an orbit and a stabiliser. s4 needs only that $S$ is finite.
+- hypothesis: $p$ is prime
+  used_in:
+  - s2
+  - s3
+  note: s2 through grp.sylow.binomial-congruence; s3 through grp.actions.orbit-of-size-prime-to-p.
+- hypothesis: $p$ does not divide $m$
+  used_in:
+  - s2
+  - s3
+  note: s2 needs $m$ to be nonzero modulo $p$. s3 cites a statement written for the largest power of $p$ dividing $|G|$.
+techniques:
+- atom: tech.act-on-subsets-of-fixed-size
+  citation: The group translates its subsets of size $p^n$, and the subgroup sought is the stabiliser of one of them.
+  span: whole
+- atom: tech.orbit-sizes-divide-the-order
+  citation: The number of subsets is a sum of orbit sizes and is prime to $p$, so some orbit has size prime to $p$.
+  span:
+  - s3
 source:
   path: lessons/groups/sylow/02-existence.md
   first: 246
@@ -33,11 +108,14 @@ cited_uses:
   citation: '[[grp.sylow.binomial-congruence]], [[grp.sylow.stabiliser-of-a-subset]], [[grp.actions.orbits-partition]],
     [[grp.actions.orbit-stabiliser]]. Not Cauchy''s theorem, not the class equation, not any quotient
     group.'
-proves: grp.sylow.existence
 scope_review: reconciled
 references:
+- grp.actions.action-on-subsets
+- grp.actions.orbit-of-size-prime-to-p
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.orbits-partition
+- grp.actions.stabiliser-is-subgroup
+- grp.actions.stabiliser-of-subset-under-translation
 - grp.sylow.binomial-congruence
 - grp.sylow.stabiliser-of-a-subset
 annotations:
@@ -53,15 +131,30 @@ relations:
   reason: The proof needs only that p does not divide the number of subsets of size p^n, which is the
     case k = n of the congruence, modulo p, when p does not divide m.
 requires:
-- atom: grp.sylow.binomial-full-prime-power-mod-prime
+- atom: grp.sylow.existence
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.actions.action-on-subsets
   capability: apply
-  reason: The number of subsets of full p-power size is nonzero modulo p.
-- atom: grp.sylow.stabiliser-of-a-subset
+  reason: Left translation is an action on the subsets of a fixed size, which makes the set of subsets of size $p^n$ a set the group acts on.
+- atom: grp.sylow.binomial-congruence
   capability: apply
-  reason: A subset stabiliser has order dividing the subset size.
-- atom: grp.actions.orbit-stabiliser-finite-count
+  reason: Its case $k = n$ shows that the number of subsets of size $p^n$ is congruent to $m$ modulo $p$, hence prime to $p$.
+- atom: grp.actions.orbit-of-size-prime-to-p
   capability: apply
-  reason: A subset in an orbit of size prime to p has stabiliser order divisible by the full p-power order.
+  reason: A set of size prime to $p$ has an orbit of size prime to $p$, and the stabiliser of a point of it has order divisible by $p^n$.
+- atom: grp.actions.stabiliser-of-subset-under-translation
+  capability: apply
+  reason: The stabiliser of a subset under left translation has order dividing the size of the subset, here $p^n$.
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: apply
+  reason: The set $H$ is defined as a stabiliser, and this is what makes it a subgroup.
 - atom: grp.actions.orbits-partition
-  capability: apply
-  reason: Since the total count is nonzero modulo p, some orbit size is nonzero modulo p.
+  capability: read
+  reason: Named where the argument says again why an orbit of size prime to $p$ exists.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: read
+  reason: Named where the argument says again why the factors of $p$ go to the stabiliser.
+- atom: grp.sylow.stabiliser-of-a-subset
+  capability: read
+  reason: The remarks read off from its third part that the subset found is a coset of its stabiliser.

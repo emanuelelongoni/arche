@@ -2,8 +2,12 @@ id: grp.sylow.binomial-congruence
 kind: statement
 cluster: sylow
 status: draft
+title: The binomial congruence
+gist: The number of subsets of size $p^k$ in a set of size $p^n m$ is known modulo the next power of $p$ above $p^{n-k}$.
 body: |-
-  **Theorem (the binomial congruence).** Let $p$ be a prime, $n \ge 0$ and $m \ge 1$ whole numbers, and $0 \le k \le n$. Then
+  *The congruence*
+
+  Let $p$ be a prime, $n \ge 0$ and $m \ge 1$ whole numbers, and $0 \le k \le n$. Then
 
   $$\binom{p^n m}{p^k} \equiv p^{n-k} m \pmod{p^{n-k+1}} .$$
 
@@ -13,7 +17,15 @@ body: |-
 
   If $p \nmid m$, then $p^{n-k}$ is the exact power of $p$ dividing $\binom{p^n m}{p^k}$, and $p$ does not divide $\binom{p^n m}{p^n}$.
 
+  *Which hypotheses it needs*
+
   The congruence holds whether or not $p$ divides $m$; only the last sentence needs $p \nmid m$. It needs $p$ prime ([[grp.sylow.false-binomial-congruence-for-any-modulus]]).
+parts:
+- id: congruence
+  title: The congruence
+- id: scope
+  title: Which hypotheses it needs
+  reason: The congruence and the exact power of $p$ have different hypotheses on $m$, and both fail for a modulus that is not prime.
 source:
   path: lessons/groups/sylow/02-existence.md
   first: 150
@@ -27,3 +39,6 @@ relations:
     C(a, b) modulo p n times, with a = p^(n-1) m, ..., m and b = p^(n-1), ..., 1, gives C(p^n m, p^n)
     ≡ C(m, 1) = m modulo p, which is the case k = n of the binomial congruence; the general congruence
     modulo p^(n-k+1), for k < n, is not a case of it.
+- relation: contrasts-with
+  target: grp.sylow.false-binomial-congruence-for-any-modulus
+  reason: That claim replaces the prime $p$ by an arbitrary whole number, and the congruence then fails.

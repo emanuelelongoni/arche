@@ -7,7 +7,7 @@ checks: dev.grp.actions.cauchy.rotating-tuples/checks/
 purpose: >-
   For a reader who can use the fixed-point congruence when the group and the set are handed over:
   how to prove Cauchy's theorem, where neither is. A set is built for the purpose, the tuples of
-  elements of $G$ with product $e$; a group of order $p$ that is no part of $G$ rotates them; the
+  elements of $G$ with product $e$; a group of order $p$ brought in from outside rotates them; the
   fixed tuples are the solutions of $x^p = e$. The count gives an element of order $p$, and then
   the number of such elements and of the subgroups of order $p$, modulo $p$. For $p = 2$ it is the
   pairing of each element with its inverse, and for a composite divisor it fails at two places.
@@ -46,17 +46,17 @@ We want to show that the number of solutions of $x^p = e$ in $G$ is a multiple o
 
 Part 2 would prove Cauchy's theorem at once if we had four things: a group whose order is a power of $p$; a finite set on which it acts, with a number of points that $p$ divides; a way of matching the points that the group fixes with the solutions of $x^p = e$; and one fixed point known in advance. The last is no trouble, since $e$ is a solution.
 
-Nothing in the hypotheses supplies the first three. The only group in sight is $G$, and all we know of its order is that $p$ divides it; it need not be a power of $p$, as $6$ and $12$ are not powers of $2$ or of $3$. So the group that acts will have to be brought in from outside, and the set will have to be made.
+Nothing in the hypotheses supplies the first three. The only group in sight is $G$, and all we know of its order is that $p$ divides it; it need not be a power of $p$, as $6$ and $12$ are not powers of $2$ or of $3$. Nor can we ask $G$ for a subgroup of order $p$: that there is one is part of what we want to prove. So we shall bring in the group that acts from outside, and the set will have to be made.
 
 ## 2. A set made for the purpose
 
 What should the set be? Its fixed points are to be the solutions of $a^p = e$. Write such a solution out as a product, $a \cdot a \cdots a = e$ with $p$ factors, and look at it as a list: the list $(a, a, \dots, a)$ of length $p$ has product $e$. Among all lists of length $p$, the ones with every entry the same are those that do not change when the list is turned round by one place. That is a description of them as fixed points. It asks for the set of all lists of length $p$ with product $e$, and for rotation as the action.
 
-The construction does not need the length to be prime, and it is clearer without that assumption. Here it is for every length $n$. From here on the letter $\rho$ is the rotation, and no longer the remainder that it named in the proposition of section 1.
+The construction does not need the length to be prime, and it is clearer without that assumption. Here it is for every length $n \ge 1$. From here on the letter $\rho$ is the rotation, and no longer the remainder that it named in the proposition of section 1.
 
 ::atom grp.actions.rotation-of-tuples-with-product-e
 
-Step 2 is the point at which the construction could have failed. In a group that is not abelian a product changes when its factors are rearranged, and a set of lists defined by their product has no reason to be preserved by a rearrangement. Rotation is special: moving the first factor to the end conjugates the product, and $e$ has no conjugate but itself.
+Step 2 is the point at which the construction could have failed. In a group that is not abelian a product can change when its factors are rearranged, and a set of lists defined by their product has no reason to be preserved by a rearrangement. Rotation is special: moving the first factor to the end conjugates the product, and $e$ has no conjugate but itself.
 
 ::check check-02
 
@@ -174,7 +174,7 @@ The fixed-point congruence has now been used once more, and it is worth setting 
 
 ::atom grp.actions.fixed-point-counts-compared
 
-In the third row the group that acts is not a subgroup of $G$. It was chosen for its order alone, and any cyclic group of order $p$ would serve, since the action was defined through the powers of a generator. The set was not given either. What the hypotheses of the theorem supplied was one number, $|G|$, and the fact that $p$ divides it; the set was made so that this fact would become a statement about its size.
+In the third row the group that acts was not looked for inside $G$. It was chosen for its order alone, and any cyclic group of order $p$ would serve, since the action was defined through the powers of a generator. The set was not given either. What the hypotheses of the theorem supplied was one number, $|G|$, and the fact that $p$ divides it; the set was made so that this fact would become a statement about its size.
 
 ## Work
 

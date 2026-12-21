@@ -29,6 +29,12 @@ parts:
 - id: count
   title: The count
 requires:
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Leaves only the orders 2 and 6 for the three elements that are neither e nor of order 3.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Finds the orders of the powers of a generator when one of the three elements has order 6.
 - atom: grp.actions.cauchy
   capability: apply
   reason: Gives elements of order 2 and of order 3 in a group of order 6.

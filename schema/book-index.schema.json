@@ -7,6 +7,7 @@
   "properties": {
     "edition": {"$ref": "#/$defs/text"},
     "chapter": {"type": "string", "pattern": "^([0-9]+|[A-Z])$"},
+    "aliases": {"type": "object", "additionalProperties": {"$ref": "#/$defs/id"}},
     "expected": {
       "description": "The labels printed in the chapter, read from the pages.",
       "type": "object",
@@ -21,7 +22,7 @@
           "description": "Exercise number to its lettered parts, empty when it has none.",
           "type": "object",
           "propertyNames": {"pattern": "^[0-9]+$"},
-          "additionalProperties": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z][a-z0-9]*$"}}
+          "additionalProperties": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"}}
         },
         "answers": {
           "description": "Exercise numbers with a labelled answer at the back of the book.",
@@ -55,7 +56,7 @@
       "required": ["compare"],
       "additionalProperties": false,
       "properties": {
-        "compare": {"enum": ["same", "different", "not-held", "not-printed"]},
+        "compare": {"enum": ["same", "different", "not-held", "not-printed", "pending"]},
         "atoms": {"$ref": "#/$defs/atoms"},
         "note": {"$ref": "#/$defs/text"}
       },
@@ -67,7 +68,8 @@
       "required": ["id", "kind", "pdf", "about", "status", "atoms"],
       "additionalProperties": false,
       "properties": {
-        "id": {"type": "string", "pattern": "^[A-Z]+\\.([ntex]([0-9]+|[A-Z])\\.[A-Za-z0-9]+([.-][A-Za-z0-9]+)*|[tdc][0-9]+(-star)?(\\.[A-Za-z0-9]+([.-][A-Za-z0-9]+)*)?)$"},
+        "id": {"type": "string", "pattern": "^[A-Z]+\\.([ntexcl]([0-9]+|[A-Z])\\.[A-Za-z0-9]+([.-][A-Za-z0-9]+)*|[tdc][0-9]+(-star)?(\\.[A-Za-z0-9]+([.-][A-Za-z0-9]+)*)?)$"},
+        "ticket": {"type": "integer", "minimum": 1},
         "kind": {"enum": ["result", "example", "definition", "argument", "question", "remark", "exercise"]},
         "pdf": {"$ref": "#/$defs/pages"},
         "about": {"description": "The mathematics in a few words of our own.", "type": "string", "pattern": "\\S", "maxLength": 240},
@@ -92,13 +94,13 @@
         "gap": {"description": "What we do not hold.", "$ref": "#/$defs/text"},
         "proof": {"description": "The argument printed with the unit.", "$ref": "#/$defs/route"},
         "answer": {
-          "description": "The selected answer at the back of the book.",
+          "description": "A printed answer, inline or at the back of the book.",
           "type": "object",
           "required": ["pdf", "compare"],
           "additionalProperties": false,
           "properties": {
             "pdf": {"$ref": "#/$defs/pages"},
-            "compare": {"enum": ["same", "different", "not-held"]},
+            "compare": {"enum": ["same", "different", "not-held", "pending"]},
             "atoms": {"$ref": "#/$defs/atoms"},
             "note": {"$ref": "#/$defs/text"}
           }
@@ -110,7 +112,7 @@
           "additionalProperties": false,
           "properties": {
             "where": {"description": "Where the fault is, the claim unless stated.", "enum": ["claim", "proof", "answer"]},
-            "fault": {"enum": ["false", "edge-case", "vacuous", "incomplete", "misprint"]},
+            "fault": {"enum": ["reported", "false", "edge-case", "vacuous", "incomplete", "misprint"]},
             "note": {"$ref": "#/$defs/text"},
             "corrected": {"description": "Atoms that refute or correct it.", "$ref": "#/$defs/atoms"}
           }

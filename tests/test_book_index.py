@@ -192,3 +192,29 @@ def test_later_chapters_are_not_indexed_rather_than_missing(tmp_path):
     table = book_index.overview(edition, book_index.totals(tmp_path, known, {"grp.one": []}))
     assert "| Chapter 5, PDF 10–20 (10–20) | not indexed |" in table
     assert "Questions to the reader" in table and "Exercise parts" not in table
+
+
+def test_ring_places_and_reverse_links():
+    rows = book_index.lookup("R.x6.2")
+    assert {row["id"] for row in rows} == {"R.x6.2.a", "R.x6.2.b", "R.x6.2.b-second"}
+    assert not book_index.lookup("R.x1.7")
+    assert book_index.lookup("R.x1.6")[0]["answer"]["pdf"] == [37, 37]
+    assert book_index.lookup("R.t2.16.in-chapter-3")[0]["page"].endswith("chapter-3.md")
+    assert any(row["id"] == "R.n1.ring" for row in book_index.lookup("ring.divisors.ring"))
+
+
+@pytest.mark.parametrize("code", ["R", "RG"])
+def test_real_chapter_rejects_bad_links_duplicates_and_unknown_labels(tmp_path, code):
+    book = REPO / "library/index" / code
+    edition = book_index.load(book / "edition.json")
+    edition["chapters"] = {"1": edition["chapters"]["1"]}
+    (tmp_path / "edition.json").write_text(json.dumps(edition))
+    chapter = book_index.load(book / "chapter-1.json")
+    known = {atom: {} for e in chapter["entries"] for atom, _ in book_index.entry_atoms(e)}
+    result = chapter["entries"][0]
+    chapter["entries"].extend([result, dict(result, id=f"{code}.t1.999", kind="result", proof=PROOF, atoms=["absent.atom"], status="exact")])
+    (tmp_path / "chapter-1.json").write_text(json.dumps(chapter))
+    errors = list(book_index.errors(tmp_path, known, book_index.source_maps(REPO / "library", code)))
+    assert f"{result['id']}: entered twice" in errors
+    assert f"{code}.t1.999: no atom named absent.atom" in errors
+    assert f"{code}.t1.999: not among the labels expected in chapter 1" in errors

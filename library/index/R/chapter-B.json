@@ -1,0 +1,1294 @@
+{
+  "edition": "R",
+  "chapter": "B",
+  "expected": {
+    "results": [
+      "B.6",
+      "B.9",
+      "B.10",
+      "B.11",
+      "B.12",
+      "B.13"
+    ],
+    "examples": [
+      "B.1",
+      "B.2",
+      "B.3",
+      "B.4",
+      "B.5",
+      "B.7",
+      "B.8"
+    ],
+    "exercises": {
+      "1": [],
+      "3": [],
+      "4": [],
+      "6": [
+        "a",
+        "b"
+      ],
+      "7": [
+        "a",
+        "b",
+        "c"
+      ],
+      "8": [
+        "a",
+        "b",
+        "c"
+      ],
+      "11": [],
+      "13": [
+        "a",
+        "b"
+      ],
+      "14": [],
+      "2": [],
+      "5": [],
+      "9": [],
+      "10": [],
+      "12": []
+    },
+    "answers": []
+  },
+  "entries": [
+    {
+      "ticket": 473,
+      "id": "R.nB.poset",
+      "kind": "remark",
+      "pdf": [
+        206,
+        206
+      ],
+      "about": "Partial orders, comparable and incomparable elements, total orders, chains.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.poset",
+        "grp.foundations.poset"
+      ],
+      "note": "#473.",
+      "print": {
+        "fault": "reported",
+        "note": "The elements called incomparable are x and y, but the notation is written for a and b."
+      }
+    },
+    {
+      "ticket": 473,
+      "id": "R.nB.set-below",
+      "kind": "remark",
+      "pdf": [
+        206,
+        207
+      ],
+      "about": "Writing S ≤ T for subsets when every element of S is below every element of T.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.supremum"
+      ],
+      "note": "#473."
+    },
+    {
+      "ticket": 473,
+      "id": "R.eB.1",
+      "kind": "example",
+      "pdf": [
+        207,
+        207
+      ],
+      "about": "The usual orders on N, Z and R are total.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-number-orders"
+      ],
+      "note": "#473."
+    },
+    {
+      "ticket": 473,
+      "id": "R.eB.2",
+      "kind": "example",
+      "pdf": [
+        207,
+        207
+      ],
+      "about": "The subsets of a set form a poset under inclusion that is not total when the set has two elements.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-power-set"
+      ],
+      "note": "#473.",
+      "print": {
+        "fault": "reported",
+        "note": "The order is said to be total only for a set with one element. It is total for the empty set too."
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.eg-power-set"
+        ]
+      }
+    },
+    {
+      "ticket": 473,
+      "id": "R.eB.3",
+      "kind": "example",
+      "pdf": [
+        207,
+        207
+      ],
+      "about": "Divisibility is a partial order on N that is not total.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-number-orders"
+      ],
+      "note": "#473.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.eg-number-orders"
+        ]
+      }
+    },
+    {
+      "ticket": 473,
+      "id": "R.eB.4",
+      "kind": "example",
+      "pdf": [
+        207,
+        207
+      ],
+      "about": "Partial functions ordered by extension form a poset that is not totally ordered.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-partial-functions"
+      ],
+      "note": "#473.",
+      "print": {
+        "fault": "reported",
+        "note": "For a one-element set there are two partial functions and the order is total. A partial function is also said to have range X, where it should take values in X."
+      }
+    },
+    {
+      "ticket": 473,
+      "id": "R.nB.say-divides",
+      "kind": "remark",
+      "pdf": [
+        207,
+        207
+      ],
+      "about": "For a concrete order use its own name: 2 divides 4, rather than 2 is at most 4.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-number-orders"
+      ],
+      "note": "#473."
+    },
+    {
+      "ticket": 473,
+      "id": "R.nB.hasse-diagram",
+      "kind": "remark",
+      "pdf": [
+        207,
+        208
+      ],
+      "about": "Reading a Hasse diagram: x is below y exactly when an upward path joins them.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.covering-and-hasse",
+        "grp.foundations.hasse-diagram"
+      ],
+      "note": "#473."
+    },
+    {
+      "ticket": 473,
+      "id": "R.nB.hasse-nine",
+      "kind": "remark",
+      "pdf": [
+        208,
+        208
+      ],
+      "about": "The Hasse diagram of nine integers under divisibility, and the divisibilities read from it.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-hasse-diagrams"
+      ],
+      "note": "#473.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.eg-hasse-diagrams"
+        ]
+      }
+    },
+    {
+      "ticket": 473,
+      "id": "R.nB.two-divisor-sets",
+      "kind": "remark",
+      "pdf": [
+        208,
+        208
+      ],
+      "about": "One set of five integers under divisibility has a greatest element; another has two maximal elements and no greatest.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-two-divisor-sets",
+        "grp.order.eg-finite-divisor-sets"
+      ],
+      "note": "#473.",
+      "print": {
+        "fault": "reported",
+        "note": "The other elements are said to be divisible by 12; they divide 12. The text points to Figure B.1, but the posets are in Figure B.2."
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.eg-two-divisor-sets",
+          "grp.order.eg-finite-divisor-sets"
+        ]
+      }
+    },
+    {
+      "ticket": 473,
+      "id": "R.eB.5",
+      "kind": "example",
+      "pdf": [
+        209,
+        209
+      ],
+      "about": "The subsets with at most two elements of a three-element set have three maximal members and no greatest.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-power-set"
+      ],
+      "note": "#473.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.eg-power-set"
+        ]
+      },
+      "record": "R.p207-210.extremes"
+    },
+    {
+      "ticket": 473,
+      "id": "R.nB.extremal-elements",
+      "kind": "remark",
+      "pdf": [
+        209,
+        209
+      ],
+      "about": "Greatest, maximal, least and minimal elements.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.extremal-elements"
+      ],
+      "note": "#473."
+    },
+    {
+      "ticket": 473,
+      "id": "R.tB.6",
+      "kind": "result",
+      "pdf": [
+        209,
+        209
+      ],
+      "about": "Zorn's lemma.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.zorn"
+      ],
+      "note": "#473.",
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 473,
+      "id": "R.nB.zorn-and-choice",
+      "kind": "remark",
+      "pdf": [
+        209,
+        209
+      ],
+      "about": "Zorn's lemma is equivalent to the axiom of choice.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.zorn-equivalents"
+      ],
+      "note": "#473."
+    },
+    {
+      "ticket": 474,
+      "id": "R.nB.bounds",
+      "kind": "remark",
+      "pdf": [
+        210,
+        210
+      ],
+      "about": "Upper and lower bounds of a subset.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.supremum"
+      ],
+      "note": "#474."
+    },
+    {
+      "ticket": 474,
+      "id": "R.nB.supremum",
+      "kind": "remark",
+      "pdf": [
+        210,
+        210
+      ],
+      "about": "Least upper and greatest lower bounds, written as joins and meets.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.supremum"
+      ],
+      "note": "#474.",
+      "print": {
+        "fault": "reported",
+        "note": "Another upper bound b of S is said to satisfy a ≺ b; the display has the right sign, a ≤ b."
+      }
+    },
+    {
+      "ticket": 474,
+      "id": "R.nB.joins-may-fail",
+      "kind": "remark",
+      "pdf": [
+        211,
+        211
+      ],
+      "about": "In one set {2,3} has no upper bound; in another its join under divisibility is 12.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-finite-divisor-sets"
+      ],
+      "note": "#474.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.eg-finite-divisor-sets"
+        ]
+      }
+    },
+    {
+      "ticket": 474,
+      "id": "R.nB.finite-meets",
+      "kind": "remark",
+      "pdf": [
+        211,
+        211
+      ],
+      "about": "If every pair has a join, or a meet, so does every finite subset.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.finite-lattice-is-complete",
+        "grp.foundations.lattice"
+      ],
+      "note": "#474.",
+      "print": {
+        "fault": "reported",
+        "note": "The empty subset must be left out: in Z with its usual order it has neither a join nor a meet."
+      }
+    },
+    {
+      "ticket": 474,
+      "id": "R.nB.lattice",
+      "kind": "remark",
+      "pdf": [
+        211,
+        211
+      ],
+      "about": "Lattices and complete lattices.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.lattice",
+        "grp.order.lattice",
+        "grp.order.complete-lattice"
+      ],
+      "note": "#474."
+    },
+    {
+      "ticket": 474,
+      "id": "R.eB.7.1",
+      "kind": "example",
+      "pdf": [
+        211,
+        211
+      ],
+      "about": "Of two sets of five integers under divisibility, one is a lattice and the other is not.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-finite-divisor-sets"
+      ],
+      "note": "#474.",
+      "print": {
+        "fault": "reported",
+        "note": "The text points to Figure B.1; the posets are in Figure B.2."
+      }
+    },
+    {
+      "ticket": 474,
+      "id": "R.eB.7.2",
+      "kind": "example",
+      "pdf": [
+        211,
+        211
+      ],
+      "about": "All subsets of a set form a complete lattice with union and intersection.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-power-set-lattice"
+      ],
+      "note": "#474."
+    },
+    {
+      "ticket": 474,
+      "id": "R.eB.7.3",
+      "kind": "example",
+      "pdf": [
+        211,
+        211
+      ],
+      "about": "Under divisibility, joins are least common multiples and meets greatest common divisors; completeness is discussed.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-divisibility-complete",
+        "grp.foundations.lattice",
+        "x.grp.order.lattice.02"
+      ],
+      "note": "#474.",
+      "print": {
+        "fault": "reported",
+        "note": "N contains 0 in this book, and then divisibility gives a complete lattice, because every number divides 0. The set of positive integers is the lattice that is not complete."
+      }
+    },
+    {
+      "ticket": 474,
+      "id": "R.eB.7.4",
+      "kind": "example",
+      "pdf": [
+        211,
+        212
+      ],
+      "about": "Two incomparable elements above all natural numbers have infinitely many lower bounds and no meet.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-two-tops-over-n"
+      ],
+      "note": "#474.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.eg-two-tops-over-n"
+        ]
+      }
+    },
+    {
+      "ticket": 474,
+      "id": "R.eB.7.5",
+      "kind": "example",
+      "pdf": [
+        212,
+        212
+      ],
+      "about": "The join of the empty set is the least element and its meet the greatest, when they exist.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-empty-join"
+      ],
+      "note": "#474.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.eg-empty-join"
+        ]
+      }
+    },
+    {
+      "ticket": 474,
+      "id": "R.nB.monotone-maps",
+      "kind": "remark",
+      "pdf": [
+        212,
+        212
+      ],
+      "about": "Order-preserving maps, order embeddings and order isomorphisms; an embedding is injective.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.order-preserving-map",
+        "grp.order.order-isomorphism"
+      ],
+      "note": "#474."
+    },
+    {
+      "ticket": 474,
+      "id": "R.nB.strictly-monotone",
+      "kind": "remark",
+      "pdf": [
+        212,
+        212
+      ],
+      "about": "Strictly monotone maps.",
+      "status": "partial",
+      "atoms": [
+        "grp.order.order-preserving-map"
+      ],
+      "note": "#474.",
+      "gap": "Partial: `grp.order.order-preserving-map`. No atom defines a strictly order-preserving map of posets or compares it with an embedding.",
+      "print": {
+        "fault": "reported",
+        "note": "The printed condition is the same as for monotone maps. It should be: x &lt; y implies f(x) &lt; f(y)."
+      }
+    },
+    {
+      "ticket": 474,
+      "id": "R.nB.monotone-bijection",
+      "kind": "remark",
+      "pdf": [
+        212,
+        213
+      ],
+      "about": "A monotone bijection whose inverse is not monotone: two incomparable points sent to two comparable ones.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.false-monotone-bijection-is-isomorphism"
+      ],
+      "note": "#474.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.false-monotone-bijection-is-isomorphism"
+        ]
+      }
+    },
+    {
+      "ticket": 474,
+      "id": "R.eB.8",
+      "kind": "example",
+      "pdf": [
+        213,
+        213
+      ],
+      "about": "The subsets of a two-element set are order isomorphic to {1,3,5,15} under divisibility.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-subsets-as-squarefree-divisors",
+        "order.transport.table"
+      ],
+      "note": "#474."
+    },
+    {
+      "ticket": 474,
+      "id": "R.nB.same-order-structure",
+      "kind": "remark",
+      "pdf": [
+        213,
+        213
+      ],
+      "about": "Isomorphic posets have the same order properties.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.isomorphism-invariants"
+      ],
+      "note": "#474."
+    },
+    {
+      "ticket": 474,
+      "id": "R.tB.9",
+      "kind": "result",
+      "pdf": [
+        213,
+        213
+      ],
+      "about": "Two order-preserving maps inverse to each other are order isomorphisms.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.order-isomorphism"
+      ],
+      "note": "#474.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "ticket": 474,
+      "id": "R.nB.anti-isomorphism",
+      "kind": "remark",
+      "pdf": [
+        214,
+        214
+      ],
+      "about": "Order anti-isomorphisms, which reverse the order in both directions.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.order-isomorphism",
+        "grp.order.eg-order-reversing-bijections"
+      ],
+      "note": "#474.",
+      "print": {
+        "fault": "reported",
+        "note": "The map must also be a bijection, which the definition leaves out; as printed it is only an order-reversing embedding."
+      }
+    },
+    {
+      "ticket": 474,
+      "id": "R.tB.10",
+      "kind": "result",
+      "pdf": [
+        214,
+        214
+      ],
+      "about": "Two order-reversing maps inverse to each other are order anti-isomorphisms.",
+      "status": "stronger",
+      "atoms": [
+        "grp.order.order-isomorphism",
+        "grp.order.order-preserving-map"
+      ],
+      "note": "#474.",
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 474,
+      "id": "R.nB.lattice-isomorphism",
+      "kind": "remark",
+      "pdf": [
+        214,
+        214
+      ],
+      "about": "Order isomorphisms and anti-isomorphisms between lattices are called lattice isomorphisms and anti-isomorphisms.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.sublattice-and-homomorphism"
+      ],
+      "note": "#474."
+    },
+    {
+      "ticket": 474,
+      "id": "R.tB.11.isomorphism",
+      "kind": "result",
+      "pdf": [
+        214,
+        214
+      ],
+      "about": "An order isomorphism carries existing meets and joins to meets and joins.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.isomorphism-invariants",
+        "grp.foundations.order-isomorphism-preserves-bounds"
+      ],
+      "note": "#474.",
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 474,
+      "id": "R.tB.11.anti-isomorphism",
+      "kind": "result",
+      "pdf": [
+        214,
+        214
+      ],
+      "about": "An order anti-isomorphism exchanges meets and joins.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.isomorphism-invariants"
+      ],
+      "note": "#474.",
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 474,
+      "id": "R.nB.substructures",
+      "kind": "remark",
+      "pdf": [
+        214,
+        215
+      ],
+      "about": "The substructures of an algebraic structure, subfields included, form a family closed under intersections.",
+      "status": "partial",
+      "atoms": [
+        "grp.foundations.closed-under-intersections",
+        "grp.foundations.eg-subspaces-of-r3",
+        "grp.foundations.intersection-of-subgroups"
+      ],
+      "note": "#474.",
+      "gap": "Partial: `grp.foundations.closed-under-intersections`, `grp.foundations.eg-subspaces-of-r3`, `grp.foundations.intersection-of-subgroups`. Our general statement leaves out subfields, because inversion in a field is not defined at 0."
+    },
+    {
+      "ticket": 474,
+      "id": "R.nB.intersection-structure",
+      "kind": "remark",
+      "pdf": [
+        215,
+        215
+      ],
+      "about": "A family of subsets closed under all intersections.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.intersection-structure",
+        "grp.foundations.closed-under-intersections"
+      ],
+      "note": "#474."
+    },
+    {
+      "ticket": 474,
+      "id": "R.nB.figure-meets-joins",
+      "kind": "remark",
+      "pdf": [
+        215,
+        216
+      ],
+      "about": "Figure B.7: meets and joins in an intersection structure, with an example on eight points where the join of three pairs is larger than their union.",
+      "status": "partial",
+      "atoms": [
+        "grp.order.intersection-structure",
+        "grp.foundations.intersection-closed-family-is-complete-lattice"
+      ],
+      "note": "#474.",
+      "gap": "Partial: `grp.order.intersection-structure`, `grp.foundations.intersection-closed-family-is-complete-lattice`. The worked family of subsets of {1,...,8} is missing. Proof: no proof held.",
+      "print": {
+        "fault": "reported",
+        "note": "The whole set {1,...,8} must belong to the family but is not drawn; the note says only that not all 256 subsets are showing."
+      },
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "ticket": 474,
+      "id": "R.nB.empty-intersection",
+      "kind": "remark",
+      "pdf": [
+        216,
+        216
+      ],
+      "about": "The intersection of the empty family is the whole set, so it belongs to every intersection structure.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.closed-under-intersections",
+        "grp.order.intersection-structure"
+      ],
+      "note": "#474.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.closed-under-intersections",
+          "grp.order.intersection-structure"
+        ]
+      }
+    },
+    {
+      "ticket": 474,
+      "id": "R.nB.unions-fail",
+      "kind": "remark",
+      "pdf": [
+        216,
+        216
+      ],
+      "about": "The union of two substructures is usually not one: two lines, or a plane and a line outside it, in R³.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-subspaces-of-r3",
+        "grp.foundations.false-union-of-subgroups",
+        "grp.foundations.union-of-two-subgroups"
+      ],
+      "note": "#474.",
+      "print": {
+        "fault": "reported",
+        "note": "The text says that no substructure family is closed under unions. The subgroups of a cyclic group of prime power order form a chain and are closed under nonempty unions, and so are the subspaces of a line. Say: in general not."
+      },
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "ticket": 474,
+      "id": "R.tB.12",
+      "kind": "result",
+      "pdf": [
+        216,
+        217
+      ],
+      "about": "An intersection structure is a complete lattice: meets are intersections, and a join is the intersection of the members containing the union.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.intersection-closed-family-is-complete-lattice",
+        "grp.order.intersection-structure"
+      ],
+      "note": "#474.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.intersection-closed-family-is-complete-lattice",
+          "grp.order.intersection-structure"
+        ]
+      }
+    },
+    {
+      "ticket": 473,
+      "id": "R.xB.1",
+      "kind": "exercise",
+      "pdf": [
+        217,
+        217
+      ],
+      "about": "A finite poset has a maximal element.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.finite-poset-has-maximal",
+        "x.grp.order.poset.04"
+      ],
+      "note": "#473.",
+      "task": "set"
+    },
+    {
+      "ticket": 473,
+      "id": "R.xB.3",
+      "kind": "exercise",
+      "pdf": [
+        217,
+        217
+      ],
+      "about": "A greatest element is the only maximal element.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.foundations.subgroup-lattice.06",
+        "grp.order.maximal-and-greatest"
+      ],
+      "note": "#473.",
+      "task": "set"
+    },
+    {
+      "ticket": 473,
+      "id": "R.xB.4",
+      "kind": "exercise",
+      "pdf": [
+        217,
+        217
+      ],
+      "about": "A greatest element is unique.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.maximal-and-greatest"
+      ],
+      "note": "#473.",
+      "task": "none"
+    },
+    {
+      "ticket": 473,
+      "id": "R.xB.6.a",
+      "kind": "exercise",
+      "pdf": [
+        217,
+        217
+      ],
+      "about": "The union of two disjoint posets, with no comparisons between them, is a poset.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.order.chains-and-antichains.18",
+        "grp.order.disjoint-and-ordinal-sum"
+      ],
+      "note": "#473.",
+      "task": "set"
+    },
+    {
+      "ticket": 473,
+      "id": "R.xB.6.b",
+      "kind": "exercise",
+      "pdf": [
+        217,
+        217
+      ],
+      "about": "The union of two disjoint posets, with every element of the first below every element of the second, is a poset.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.order.chains-and-antichains.18",
+        "grp.order.disjoint-and-ordinal-sum"
+      ],
+      "note": "#473.",
+      "task": "set"
+    },
+    {
+      "ticket": 473,
+      "id": "R.xB.7.a",
+      "kind": "exercise",
+      "pdf": [
+        217,
+        217
+      ],
+      "about": "Define a partial order from a strict order.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.order.poset.09"
+      ],
+      "note": "#473.",
+      "print": {
+        "fault": "reported",
+        "note": "The strict order is written with the sign ≤; it needs the strict sign &lt;."
+      },
+      "task": "set"
+    },
+    {
+      "ticket": 473,
+      "id": "R.xB.7.b",
+      "kind": "exercise",
+      "pdf": [
+        217,
+        217
+      ],
+      "about": "Define a strict order from a partial order.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.order.poset.09"
+      ],
+      "note": "#473.",
+      "task": "set"
+    },
+    {
+      "ticket": 473,
+      "id": "R.xB.7.c",
+      "kind": "exercise",
+      "pdf": [
+        217,
+        217
+      ],
+      "about": "Strict and partial orders on a set correspond one to one.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.order.poset.09"
+      ],
+      "note": "#473.",
+      "task": "set"
+    },
+    {
+      "ticket": 473,
+      "id": "R.xB.8.a",
+      "kind": "exercise",
+      "pdf": [
+        217,
+        217
+      ],
+      "about": "Compare {1,5,9} and {2,11} in the order where each element of A lies below some element of B.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.order.mixed-sheet.01"
+      ],
+      "note": "#473.",
+      "print": {
+        "fault": "reported",
+        "note": "The poset is called X here and P in the rest of the exercise."
+      },
+      "task": "set"
+    },
+    {
+      "ticket": 473,
+      "id": "R.xB.8.b",
+      "kind": "exercise",
+      "pdf": [
+        217,
+        217
+      ],
+      "about": "Must one element of B then lie above all of A?",
+      "status": "exact",
+      "atoms": [
+        "x.grp.order.mixed-sheet.03"
+      ],
+      "note": "#473.",
+      "task": "set"
+    },
+    {
+      "ticket": 473,
+      "id": "R.xB.8.c",
+      "kind": "exercise",
+      "pdf": [
+        217,
+        217
+      ],
+      "about": "Subsets that dominate each other contain the same maximal elements of the poset.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.order.mixed-sheet.02"
+      ],
+      "note": "#473.",
+      "print": {
+        "fault": "reported",
+        "note": "The first wording, \"the same set of maximal elements of P\", is right only in the sense of the second: the maximal elements of P that lie in A and in B."
+      },
+      "task": "set"
+    },
+    {
+      "ticket": 474,
+      "id": "R.tB.13",
+      "kind": "result",
+      "pdf": [
+        217,
+        217
+      ],
+      "about": "The substructures of an algebraic structure form a complete lattice, with this description.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.closed-under-intersections",
+        "grp.foundations.intersection-closed-family-is-complete-lattice",
+        "grp.foundations.eg-subspaces-of-r3"
+      ],
+      "note": "#474.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.closed-under-intersections",
+          "grp.foundations.intersection-closed-family-is-complete-lattice",
+          "grp.foundations.eg-subspaces-of-r3"
+        ]
+      }
+    },
+    {
+      "ticket": 474,
+      "id": "R.nB.join-from-below",
+      "kind": "remark",
+      "pdf": [
+        217,
+        217
+      ],
+      "about": "The description of a join from above does not describe its elements; that depends on the structure.",
+      "status": "exact",
+      "atoms": [
+        "grp.foundations.eg-subspaces-of-r3",
+        "grp.order.join-of-subgroups"
+      ],
+      "note": "#474."
+    },
+    {
+      "ticket": 474,
+      "id": "R.xB.2",
+      "kind": "exercise",
+      "pdf": [
+        217,
+        217
+      ],
+      "about": "Divisibility on N is a lattice but not a complete one.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.order.lattice.02",
+        "grp.order.eg-divisibility-complete"
+      ],
+      "note": "#474.",
+      "print": {
+        "fault": "reported",
+        "note": "With 0 in N the lattice is complete. The claim holds for the positive integers."
+      },
+      "task": "set"
+    },
+    {
+      "ticket": 474,
+      "id": "R.xB.5",
+      "kind": "exercise",
+      "pdf": [
+        217,
+        217
+      ],
+      "about": "Describe the join of a whole poset.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.order.lattice.03"
+      ],
+      "note": "#474.",
+      "task": "set"
+    },
+    {
+      "ticket": 474,
+      "id": "R.xB.9",
+      "kind": "exercise",
+      "pdf": [
+        217,
+        217
+      ],
+      "about": "An order isomorphism between lattices preserves binary joins and meets.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.foundations.subgroup-lattice.05",
+        "grp.foundations.order-isomorphism-preserves-bounds"
+      ],
+      "note": "#474.",
+      "task": "part",
+      "record": "R.xB.9"
+    },
+    {
+      "ticket": 473,
+      "id": "R.nB.powers-of-two",
+      "kind": "remark",
+      "pdf": [
+        218,
+        218
+      ],
+      "about": "The powers of 2 form a chain under divisibility.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-divisibility-chains"
+      ],
+      "note": "#473."
+    },
+    {
+      "ticket": 473,
+      "id": "R.nB.chain-length",
+      "kind": "remark",
+      "pdf": [
+        218,
+        218
+      ],
+      "about": "Finite chains, their length, and chains from a to b.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.chains-and-antichains"
+      ],
+      "note": "#473."
+    },
+    {
+      "ticket": 473,
+      "id": "R.nB.antichain",
+      "kind": "remark",
+      "pdf": [
+        218,
+        218
+      ],
+      "about": "Antichains.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.chains-and-antichains"
+      ],
+      "note": "#473.",
+      "print": {
+        "fault": "reported",
+        "note": "\"Every two elements\" must mean every two distinct elements."
+      }
+    },
+    {
+      "ticket": 473,
+      "id": "R.nB.primes-antichain",
+      "kind": "remark",
+      "pdf": [
+        218,
+        218
+      ],
+      "about": "The primes form an antichain under divisibility; a total order has no antichain with two elements.",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-divisibility-chains"
+      ],
+      "note": "#473.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.eg-divisibility-chains"
+        ]
+      }
+    },
+    {
+      "ticket": 473,
+      "id": "R.xB.11",
+      "kind": "exercise",
+      "pdf": [
+        218,
+        218
+      ],
+      "about": "The maximal elements of a poset form an antichain.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.order.chains-and-antichains.02",
+        "x.grp.order.poset.04"
+      ],
+      "note": "#473.",
+      "task": "set"
+    },
+    {
+      "ticket": 473,
+      "id": "R.xB.13.a",
+      "kind": "exercise",
+      "pdf": [
+        218,
+        218
+      ],
+      "about": "A chain from a to b and a chain from b to c together form a chain from a to c.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.order.chains-and-antichains.03"
+      ],
+      "note": "#473.",
+      "task": "set"
+    },
+    {
+      "ticket": 473,
+      "id": "R.xB.13.b",
+      "kind": "exercise",
+      "pdf": [
+        218,
+        218
+      ],
+      "about": "If both chains are maximal, so is their union.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.order.chains-and-antichains.04"
+      ],
+      "note": "#473.",
+      "print": {
+        "fault": "reported",
+        "note": "Maximal is defined among all chains of the poset. A maximal chain ending at b cannot be extended by c > b, so with a &lt; b &lt; c the hypothesis is never met. Take each chain maximal among the chains between its own ends."
+      },
+      "task": "set"
+    },
+    {
+      "ticket": 473,
+      "id": "R.xB.14",
+      "kind": "exercise",
+      "pdf": [
+        218,
+        218
+      ],
+      "about": "A poset with five elements has a chain or an antichain of three elements.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.order.chains-and-antichains.05",
+        "grp.order.height-and-levels"
+      ],
+      "note": "#473.",
+      "task": "set"
+    },
+    {
+      "ticket": 474,
+      "id": "R.xB.10",
+      "kind": "exercise",
+      "pdf": [
+        218,
+        218
+      ],
+      "about": "Subsets of {1,...,n} and binary strings of length n are order isomorphic.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.order.order-isomorphism.03"
+      ],
+      "note": "#474.",
+      "task": "set"
+    },
+    {
+      "ticket": 474,
+      "id": "R.xB.12",
+      "kind": "exercise",
+      "pdf": [
+        218,
+        218
+      ],
+      "about": "Find three incomparable elements such that no two have a join but all three do.",
+      "status": "exact",
+      "atoms": [
+        "x.grp.order.lattice.04"
+      ],
+      "note": "#474.",
+      "task": "set"
+    }
+  ]
+}

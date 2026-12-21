@@ -18,9 +18,11 @@ proofs:
     proves: grp.actions.torsor-choice-of-origin
     hypotheses:
     - hypothesis: The action is transitive (every point is g·x0 for some g)
-      used_in: [identify, one-value, isomorphism, change-point]
+      used_in: [identify, one-value, homomorphism, isomorphism, change-point]
       note: >-
         In identify it gives surjectivity of the orbit map. In one-value it is the whole argument.
+        In homomorphism it is half of what makes Θ(b) well defined: every point is g·x0 for some
+        g (and freeness makes that g unique).
         In isomorphism it supplies the difference c of f(x0) from x0, and change-point uses it
         through one-value.
     - hypothesis: The action is free (g·x0 = x0 only for g = e)
@@ -79,6 +81,23 @@ proofs:
       note: >-
         Step recover uses neither freeness nor the orbits directly; that Ψ is a bijection is
         then quoted from part 1.
+    - hypothesis: The laws of an action of D on E (e·z = z and (yx)·z = y·(x·z))
+      used_in: [lifts, trivialise, recover]
+      note: >-
+        In lifts they make (c·s)(b) = c(b)·s(b) an action of the group of functions B → D on the
+        sections. In trivialise the second law gives equivariance, y·(x·s(b)) = (yx)·s(b). In
+        recover the identity law is used through (b, x) = x·(b, e) and Φ_s(b, e) = e·s(b) = s(b),
+        which recover the section from its trivialisation.
+    - hypothesis: ũ is a lift of u, that is p ∘ ũ = u (part 3 only)
+      used_in: [lifts]
+      note: >-
+        Places ũ(y) and a second lift ũ'(y) in the one fibre over u(y), so that their difference
+        exists.
+    - hypothesis: s is a section, that is p ∘ s = id_B (part 1 only)
+      used_in: [trivialise]
+      note: >-
+        Gives that s(b) lies in the fibre over b, hence that Φ_s lies over B, and that a point z
+        and s(p(z)) lie in one fibre, for surjectivity.
     - hypothesis: The axiom of choice
       used_in: [lifts]
       note: Only for the existence of a section when B is infinite.
@@ -98,8 +117,8 @@ prose_arguments:
 - where: opening, fourth paragraph
   claim: >-
     The fibre F_e = {(x, x⁻¹) : x ∈ H ∩ K} of multiplication is a subgroup of H × K exactly when
-    H ∩ K is abelian, and a fibre F_g is a left or right coset of a subgroup of H × K only when
-    H ∩ K is abelian.
+    H ∩ K is abelian, so F_g is a subgroup exactly when g = e and H ∩ K is abelian; and a fibre
+    F_g is a left or right coset of a subgroup of H × K exactly when H ∩ K is abelian.
   argument: >-
     If F_g = (h, k)S with S a subgroup then (h, k) ∈ F_g and S = {(x, k⁻¹x⁻¹k) : x ∈ H ∩ K};
     the product of the pairs for x and y is (xy, k⁻¹x⁻¹y⁻¹k), which lies in S exactly when
@@ -120,9 +139,13 @@ prose_arguments:
     which is F_g with the second coordinate inverted. The stabiliser of g is
     {(a, g⁻¹ag) : a ∈ H ∩ gKg⁻¹}, and it acts on the transporter by left multiplication
     (grp.actions.eg-cosets-and-transporters-are-torsors); written on F_g this is the rule above.
-    The development asserts that every equivariant automorphism of F_g arises so. That follows
-    because the action of H ∩ gKg⁻¹ is transitive: for (h, k), (h', k') in F_g the element
+    The action of H ∩ gKg⁻¹ is transitive: for (h, k), (h', k') in F_g the element
     a = h'h⁻¹ = g k'⁻¹k g⁻¹ lies in H ∩ gKg⁻¹ and carries the first to the second.
+    Every equivariant automorphism arises so: fix p = (h, k); given an equivariant f, choose a
+    with a ∗ p = f(p); the two equivariant maps agree at p, hence everywhere, by the one-value
+    step of grp.actions.torsor-choice-of-origin.proof-compare-orbit-maps. And a ∗ p = p forces
+    ah = h, so a = e. So the homomorphism H ∩ gKg⁻¹ → Aut_{H ∩ K}(F_g) is onto and injective.
+    Transitivity alone would not give this for a general action.
 - where: section 4, after grp.cosets.transversal
   claim: >-
     For p : G → G/H with H acting by h·y = yh⁻¹, Φ_s(tH, h) = th⁻¹, so part 1 of

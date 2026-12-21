@@ -19,7 +19,7 @@ explanation: |-
   $$x \cdot (y \cdot (h, k)) = (hy^{-1}x^{-1},\ xyk) = (h(xy)^{-1},\ (xy)k) = (xy) \cdot (h, k) .$$
   The first rule also stays in $F_g$, but $x \cdot (y \cdot (h, k)) = (hyx,\ x^{-1}y^{-1}k) = (yx) \cdot (h, k)$: it is a right action written on the left, and it fails the second law as soon as two elements of $H \cap K$ do not commute, for instance when $H = K = S_3$. The third rule leaves $F_g$: its product is $xhkx^{-1} = xgx^{-1}$, which is $g$ only when $x$ commutes with $g$. The fourth has product $hx^2k$, which is $g$ only when $x^2 = e$.
 
-  In an abelian group the first three rules cannot be told apart by trying them, which is why the computation has to be done with letters.
+  In an abelian group each of the first three rules stays in $F_g$ and satisfies both laws, so testing the laws of an action on abelian examples cannot separate them (the rules themselves still differ: in $C_3$ they send a pair to different pairs). It takes a non-abelian example, or the computation with letters, to tell them apart.
 lean:
   path: lean/Arche/Developments/TorsorFibreOfMultiplication/Check02.lean
   declaration: Arche.Developments.TorsorFibreOfMultiplication.Check02.certificate

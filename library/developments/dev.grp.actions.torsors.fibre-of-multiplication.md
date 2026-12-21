@@ -50,7 +50,7 @@ How do these operations compose? Passing $x$ across the gap and then $y$ gives $
 
 ::check check-02
 
-Two things are true of the action $x \cdot (h, k) = (hx^{-1},\ xk)$, and both were proved before under other names. Any expression of $g$ is carried to any other by some $x$: this is the lemma on when two products agree ([[grp.cosets.product-fibres]]), the half of it that said there is no other way for two products to agree. And only $x = e$ leaves an expression where it is, since $hx^{-1} = h$ forces $x = e$. You have words for both properties. An action in which any point can be carried to any other is transitive; one in which only the identity fixes a point is free; an action with both properties is regular.
+Two things are true of the action $x \cdot (h, k) = (hx^{-1},\ xk)$, and both were proved before under other names. Any expression of $g$ is carried to any other by some $x$: this is the lemma on when two products agree ([[grp.cosets.product-fibres]]), the half of it that said there is no other way for two products to agree. And only $x = e$ leaves an expression where it is, since $hx^{-1} = h$ forces $x = e$. You have words for both properties. An action on a non-empty set in which any point can be carried to any other is transitive; one in which only the identity fixes a point is free; an action with both properties is regular.
 
 What is new is a change in what we look at. "Regular" is an adjective for the action. We want a noun for the set.
 
@@ -58,13 +58,13 @@ What is new is a change in what we look at. "Regular" is an adjective for the ac
 
 ::check check-03
 
-The definition gives a torsor less than a group has, and it is worth being exact about how much less. In a group one can multiply two elements. In a torsor there is nothing to multiply: the product of two expressions of $g$ is not an expression of $g$, and nothing has taken its place. What two points of a torsor have is a *difference*, and the difference is not a point of the torsor but an element of the group. Differences behave as the notation suggests. Since $\delta(z, y)\,\delta(y, x)$ carries $x$ to $y$ and then to $z$, and only one element carries $x$ to $z$,
+The definition gives a torsor less than a group has, and it is worth being exact about how much less. In a group one can multiply two elements. The structure of a torsor supplies no multiplication of its points. For the expressions of $g$ there is the multiplication of the surrounding group $H \times K$, but it need not keep the fibre in place: by the computation at the start, $F_g$ is closed under it exactly when $g = e$ and $H \cap K$ is abelian. What two points of a torsor have is a *difference*, and the difference is not a point of the torsor but an element of the group. Differences behave as the notation suggests. Since $\delta(z, y)\,\delta(y, x)$ carries $x$ to $y$ and then to $z$, and only one element carries $x$ to $z$,
 
 $$\delta(z, y)\,\delta(y, x) = \delta(z, x), \qquad \delta(x, y) = \delta(y, x)^{-1} .$$
 
 Instants of time are a familiar case. Two instants have a difference, which is a duration; a duration can be added to an instant; and two instants cannot be added, because the sum would depend on which instant had been called zero. Durations form a group, and instants are a torsor for it. The same holds of the points of a line and the translations along it.
 
-One torsor is special. The group $G$ acting on itself by left multiplication is a $G$-torsor, with $\delta(y, x) = yx^{-1}$, and it is the one torsor that arrives with a distinguished point. Every other example has to be recognised by what it has, which is differences, and by what it lacks.
+The definition supplies no chosen point, but a particular torsor may come with one from structure it has besides. The group $G$ acting on itself by left multiplication is a $G$-torsor, with $\delta(y, x) = yx^{-1}$, and its underlying set is a group, which has an identity. That point is given by the group structure of the set, not by the action. A torsor has to be recognised by what the action gives it, which is differences.
 
 ::check check-04
 
@@ -72,7 +72,7 @@ We can now answer the question in the title.
 
 ::atom grp.actions.eg-expressions-of-a-product-form-a-torsor
 
-A fibre of multiplication is an $(H \cap K)$-torsor. It is not a subgroup of $H \times K$, and in general not a coset of one; it carries exactly the structure that any two of its points differ by one element of $H \cap K$. The count $|F_g| = |H \cap K|$, with which the product formula is proved, is what remains of that structure when everything except size has been dropped. And the bijection $\varphi$ of the lemma we began with is not an extra piece of structure on $F_g$. It is what the torsor shows when one of its points is singled out.
+A fibre of multiplication is an $(H \cap K)$-torsor. It is a subgroup of $H \times K$ precisely when $g = e$ and $H \cap K$ is abelian, and a coset of one only when $H \cap K$ is abelian; but in every case it carries exactly the structure that any two of its points differ by one element of $H \cap K$. The count $|F_g| = |H \cap K|$, with which the product formula is proved, is what remains of that structure when everything except size has been dropped. And the bijection $\varphi$ of the lemma we began with is not an extra piece of structure on $F_g$. It is what the torsor shows when one of its points is singled out.
 
 ## 2. What a choice of origin does, and what it cannot do
 
@@ -84,7 +84,7 @@ Let $X$ be a $G$-torsor, and choose a point $x_0$ of it. Every point of $X$ is t
 
 Part 2 is the exact form of the remark we started from. Two origins give two identifications of $X$ with $G$, and they differ by a right translation $\rho_a$. A right translation by $a \ne e$ is not a homomorphism of $G$, and it does not fix $e$: it sends $e$ to $a$. So the two identifications do not merely name the points differently; they disagree about which point is the identity, and each takes it to be its own origin. That is all that "the identity of $X$" can mean, and it is the choice itself.
 
-Part 3 says why no cleverness will find a preferred point. Suppose some rule, stated in terms of the action alone, singled out a point of $X$. An equivariant bijection of $X$ preserves everything that is stated in terms of the action, so it would have to leave that point where it is. But the equivariant bijections of $X$ are as numerous as $G$, and they carry any point to any other.
+Part 3 says why, when $G$ is not the trivial group, no cleverness will find a preferred point by means of the action alone. Suppose some rule, stated in terms of the action alone, singled out a point of $X$. An equivariant bijection of $X$ preserves everything that is stated in terms of the action, so it would have to leave that point where it is. But the equivariant bijections of $X$ are as numerous as $G$, and they carry any point to any other; so if $G$ has more than one element, no point is left in place by all of them. (A torsor for the trivial group is a single point, and there is nothing to choose.) A point may still be distinguished by structure that the set has besides the action, as the identity is in $G$ itself.
 
 ::atom grp.actions.torsor-choice-of-origin.proof-compare-orbit-maps
 
@@ -110,13 +110,13 @@ The fibre of multiplication is a transporter in disguise, and so it too has a se
 
 $$a \ast (h, k) = (ah,\ k\,g^{-1}a^{-1}g) .$$
 
-You can confirm directly that this is an expression of $g$ when $(h, k)$ is, and that it commutes with passing an element of $H \cap K$ across the gap. It also carries $(h, k)$ to any other expression $(h', k')$ of $g$, by $a = h'h^{-1}$, which equals $g\,k'^{-1}k\,g^{-1}$ and so lies in both subgroups. So the symmetries of the $(H \cap K)$-torsor $F_g$ are a concrete subgroup of $G$, namely $H \cap gKg^{-1}$. For $g = hk$ this is $h(H \cap K)h^{-1}$: a conjugate of $H \cap K$, by an element that depends on the expression chosen. The same thing happens here as in part 3.
+You can confirm directly that this is an expression of $g$ when $(h, k)$ is, and that it commutes with passing an element of $H \cap K$ across the gap. It also carries $(h, k)$ to any other expression $(h', k')$ of $g$, by $a = h'h^{-1}$, which equals $g\,k'^{-1}k\,g^{-1}$ and so lies in both subgroups. These maps are therefore equivariant bijections of $F_g$, and they are all of them. Fix an expression $p$ and let $f$ be any equivariant bijection; choose $a$ with $a \ast p = f(p)$; then $f$ and $a \ast (-)$ are equivariant maps that agree at $p$, so they agree everywhere, an equivariant map of a torsor being determined by one value. And $a \ast p = p$ gives $ah = h$, so $a = e$: different elements give different maps. So the symmetries of the $(H \cap K)$-torsor $F_g$ are a concrete subgroup of $G$, namely $H \cap gKg^{-1}$. For $g = hk$ this is $h(H \cap K)h^{-1}$: a conjugate of $H \cap K$, by an element that depends on the expression chosen. The same thing happens here as in part 3.
 
 Two further instances will be familiar. The first is the one of which all the others are imitations.
 
 ::atom grp.homs.fibres-of-homomorphism
 
-A non-empty fibre of a homomorphism is a torsor for the kernel. In linear algebra this is the rule that the solutions of an inhomogeneous equation $T(v) = b$, when there are any, are one particular solution plus the solutions of $T(v) = 0$: the particular solution is a choice of origin, and no solution is more particular than another. (The library does not yet hold this as an atom.) The second instance is that the ordered bases of $F^n$ form a torsor for $GL_n(F)$, by part 1 of [[grp.linear.regular-action-on-bases]]; there the standard basis is a natural origin, and it is the passage to a vector space with no standard basis that removes it.
+A non-empty fibre of a homomorphism is a torsor for the kernel. In linear algebra this is the rule that the solutions of an inhomogeneous equation $T(v) = b$, when there are any, are one particular solution plus the solutions of $T(v) = 0$: the particular solution is a choice of origin, and no solution is more particular than another. (The library does not yet hold this as an atom.) The second instance is that the ordered bases of $F^n$ form a torsor for $GL_n(F)$, by part 1 of [[grp.linear.regular-action-on-bases]]; there the standard basis is an origin supplied by the extra structure of $F^n$ and not by the action, and it is the passage to a vector space with no standard basis that removes it.
 
 ## 4. Many torsors at once
 
@@ -132,7 +132,7 @@ When the sets are finite this gives $|E| = |D| \cdot |B|$, and that equation is 
 
 ::atom grp.actions.sections-of-a-family-of-torsors
 
-The three parts answer three questions in order. What does a section buy? A bijection $E \to B \times D$, in which the action of $D$ becomes multiplication in the second coordinate. Is there any other way to get one? No: every such bijection is $\Phi_s$ for one section $s$. How much freedom is there in the choice? Exactly a function $B \to D$, which records, fibre by fibre, the difference between the new origin and the old.
+The three parts answer three questions in order. What does a section buy? An equivariant bijection $\Phi_s \colon B \times D \to E$ that lies over $B$; its inverse sends a point $z$ to $\bigl(p(z),\ \delta(z, s(p(z)))\bigr)$, the fibre it lies in and its difference from the origin of that fibre, and under it the action of $D$ becomes multiplication in the second coordinate. Is there any other way to get one? No: every equivariant bijection $B \times D \to E$ over $B$ is $\Phi_s$ for exactly one section $s$. The condition that it lie over $B$ cannot be dropped, since equivariance alone would allow the points of $B$ to be permuted. How much freedom is there in the choice? Exactly a function $B \to D$, which records, fibre by fibre, the difference between the new origin and the old.
 
 A case with nothing finite in it shows what part 1 says.
 
@@ -150,7 +150,7 @@ A left transversal of $H$ is the image of a section of $G \to G/H$, and the equi
 
 ::atom grp.actions.sections-of-a-family-of-torsors.proof-measure-against-one-section
 
-The proof uses a section in only one way, to measure against: each point of $E$ is compared with the origin of its own fibre, and a second section is compared with the first. Nothing is asked of a section except that it be a map of sets with one value in each fibre. That is why sections always exist, and why there are so many of them.
+The proof uses a section in only one way, to measure against: each point of $E$ is compared with the origin of its own fibre, and a second section is compared with the first. Nothing is asked of a section except that it be a map of sets with one value in each fibre. That is why a surjective map has sections, granted the choice of a point in each fibre, and why there are as many of them as there are functions $B \to D$.
 
 ::check check-09
 
@@ -160,9 +160,9 @@ For the family $\mu \colon H \times K \to HK$, a section is a choice of one expr
 
 Part 1 of this proposition describes a section of $\mu$: it sends an element of $HK$ to its one expression $(t, k)$ with $t \in T$, and its image is $T \times K$. A choice made once, of representatives for the cosets of $H \cap K$ in $H$, has become a choice of expression for every element of $HK$.
 
-Every choice that this inquiry has asked of its reader is a section of some map. A transversal is a section of $G \to G/H$. A base point in a torsor $X$ is a section of the map from $X$ to a set with one element. A set of representatives of the double cosets $HgK$ is a section of the map from $G$ to the set of double cosets; there the fibres are not torsors for one group, part 3 is not available, and the consequences of that are the subject of the development on double cosets. And a complement of a normal subgroup is a section that has been asked to be a homomorphism as well ([[grp.products.split-iff-section]]), which is a great deal to ask, and is often refused.
+Every choice that this inquiry has asked of its reader is a section of some map. A transversal is a section of $G \to G/H$. A base point in a torsor $X$ is a section of the map from $X$ to a set with one element. A set of representatives of the double cosets $HgK$ is a section of the map from $G$ to the set of double cosets; there the fibres need not be torsors for one group (they can have different sizes, which settles the matter when it happens), so part 3 cannot be applied in general, and the consequences of that are the subject of the development on double cosets. And a complement of a normal subgroup is the image of a section that has been asked to be a homomorphism as well ([[grp.products.split-iff-section]]), which is a great deal to ask, and is often refused.
 
-A section of sets is never refused. But the last sentence of part 3 should not be passed over: the sections of a family of torsors themselves form a torsor, for the group of functions $B \to D$. We introduced sections to supply the origins that the fibres lack. The set of all ways of supplying them is again a set in which any two members have a difference and none is the origin.
+A section of sets, for a surjective map, is not refused, though for an infinite $B$ it is the axiom of choice that grants it. But the last sentence of part 3 should not be passed over: the sections of a family of torsors themselves form a torsor, for the group of functions $B \to D$. We introduced sections to supply the origins that the fibres lack. The set of all ways of supplying them is again a set in which any two members have a difference and whose definition names no origin; and unless that group of functions is trivial, in which case there is only one section, none of them is preferred by the structure.
 
 ## Work
 

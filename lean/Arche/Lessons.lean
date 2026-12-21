@@ -410,3 +410,4 @@ import Arche.Lessons.Products.TwistedPairs
 import Arche.Lessons.Products.DirectFactorRoutes
 import Arche.Lessons.Order.TransversalSection
 import Arche.Lessons.Products.SectionProofs
+import Arche.Lessons.Products.SemidirectRoutes

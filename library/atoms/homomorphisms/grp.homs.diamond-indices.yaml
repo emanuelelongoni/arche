@@ -12,13 +12,14 @@ body: |-
 
   3. If $HK$ is a subgroup (for instance when $K \trianglelefteq G$), then $[HK : K] = [H : H \cap K]$: the cosets of $K$ in $HK$ are in bijection with the cosets of $H \cap K$ in $H$.
 
-  Part 2 for finite subgroups is the product formula [[grp.cosets.product-formula]]. Part 3 is the shadow of the second isomorphism theorem that survives without normality: the two indices agree even when there is no quotient group to compare.
+  Part 2 for finite subgroups is the product formula [[grp.cosets.product-formula]]. Part 3 is the shadow of the second isomorphism theorem ([[grp.homs.second-isomorphism]]) that survives without normality: the two indices agree even when there is no quotient group to compare.
 source:
   path: lessons/groups/homomorphisms/06-second-isomorphism.md
   first: 170
   last: 181
 references:
 - grp.cosets.product-formula
+- grp.homs.second-isomorphism
 relations:
 - relation: generalises
   target: grp.cosets.product-formula
@@ -28,3 +29,7 @@ relations:
   target: grp.homs.second-isomorphism
   reason: The indices match on both pairs of opposite sides of the diamond, but a quotient group exists,
     and an isomorphism, on one pair only; the witness is H = <(1 2)> and N = A_3 in S_3.
+- relation: same-idea-as
+  target: grp.cosets.index-of-intersection
+  reason: Part 1 here is the map h(H ∩ K) ↦ hK of that theorem with its image named, so the same bijection is
+    stated in both atoms, and a third time as part 1 of the product formula.

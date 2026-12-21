@@ -12,3 +12,9 @@ requires:
 - atom: grp.cosets.double-coset
   reason: The summands are indexed by the distinct double cosets.
   capability: read
+relations:
+- relation: same-idea-as
+  target: grp.actions.orbits-on-cosets-are-double-cosets
+  reason: Part 1 of that theorem gives the partition of G into double cosets, so |G| is the sum of their sizes,
+    and part 3 gives each size, |HgK| = |H||K|/|H ∩ gKg⁻¹|, and the sum [G:K] = Σ [H:H ∩ gKg⁻¹] over double
+    coset representatives, read off the orbits of H on G/K.

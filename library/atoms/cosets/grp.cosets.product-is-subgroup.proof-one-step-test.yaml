@@ -3,7 +3,7 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof B: suppose it is a subgroup, see what is forced, and check that this is enough.**
+  **Proof of the theorem on when $HK$ is a subgroup: suppose it is a subgroup, see what is forced, and check that this is enough.**
 
   *Idea.* If $HK$ is a subgroup, then it contains each $kh$, because $kh$ is the inverse of $h^{-1} k^{-1} \in HK$; so $KH \subseteq HK$ is necessary. The one-step subgroup test shows that this necessary condition is also sufficient.
 
@@ -23,7 +23,7 @@ body: |-
   - *(d) implies (c).* This is "(a) implies (b)" with $H$ and $K$ exchanged.
   - *(e) implies (b) and (c).* Each is half of (e).
 
-  These implications connect all five statements: (a) and (b) imply each other and imply (e); (c) and (d) imply each other and imply (e); and (e) implies (b) and (c). The statement about the join is proved as in Proof A. $\blacksquare$
+  These implications connect all five statements: (a) and (b) imply each other and imply (e); (c) and (d) imply each other and imply (e); and (e) implies (b) and (c). The statement about the join is proved as in [[grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors]]. $\blacksquare$
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 236
@@ -35,6 +35,7 @@ proves: grp.cosets.product-is-subgroup
 scope_review: reconciled
 references:
 - grp.foundations.subgroup
+- grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors
 annotations:
   uses_note:
   - '[[grp.foundations.subgroup]].'

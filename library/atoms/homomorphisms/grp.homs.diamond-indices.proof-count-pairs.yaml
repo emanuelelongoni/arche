@@ -3,11 +3,11 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B of parts 2 and 3, for finite subgroups: count the pairs.**
+  **Proof of the index formulas for finite subgroups: count the pairs.**
 
   *Idea.* Multiplication sends the $|H|\,|K|$ pairs $(h, k)$ onto $HK$, and every element of $HK$ is hit by the same number of pairs, namely $|H \cap K|$.
 
-  Let $H$ and $K$ be finite. Consider the map $\mu : H \times K \to HK$, $\mu(h, k) = hk$; it is onto by the definition of $HK$. Fix $x = h_0k_0 \in HK$. For $y \in H \cap K$ the pair $(h_0y,\ y^{-1}k_0)$ lies in $H \times K$ and has product $h_0yy^{-1}k_0 = x$; distinct $y$ give distinct first entries $h_0y$. Conversely, if $hk = x = h_0k_0$, put $y = h_0^{-1}h$. Then $y \in H$, and $y = k_0k^{-1} \in K$, so $y \in H \cap K$, with $h = h_0y$ and $k = y^{-1}k_0$. So the pairs with product $x$ are exactly the $|H \cap K|$ pairs $(h_0y, y^{-1}k_0)$ ([[grp.cosets.product-fibres]]). Counting the pairs of $H \times K$ once directly and once by their products gives $|H|\,|K| = |HK|\,|H \cap K|$, which is part 2. If $HK$ is a subgroup, then $[HK : K] = |HK| / |K| = |H| / |H \cap K| = [H : H \cap K]$ by Lagrange's theorem ([[grp.cosets.lagrange]]), which is part 3. $\blacksquare$
+  Let $H$ and $K$ be finite. Consider the map $\mu : H \times K \to HK$, $\mu(h, k) = hk$; it is onto by the definition of $HK$. Fix $x = h_0k_0 \in HK$. For $y \in H \cap K$ the pair $(h_0y,\ y^{-1}k_0)$ lies in $H \times K$ and has product $h_0yy^{-1}k_0 = x$; distinct $y$ give distinct first entries $h_0y$. Conversely, if $hk = x = h_0k_0$, put $y = h_0^{-1}h$. Then $y \in H$, and $y = k_0k^{-1} \in K$, so $y \in H \cap K$, with $h = h_0y$ and $k = y^{-1}k_0$. So the pairs with product $x$ are exactly the $|H \cap K|$ pairs $(h_0y, y^{-1}k_0)$ ([[grp.cosets.product-fibres]]). Counting the pairs of $H \times K$ once directly and once by their products gives $|H|\,|K| = |HK|\,|H \cap K|$, which is the formula for $|HK|$. If $HK$ is a subgroup, then $[HK : K] = |HK| / |K| = |H| / |H \cap K| = [H : H \cap K]$ by Lagrange's theorem ([[grp.cosets.lagrange]]), which is the equality of indices. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/06-second-isomorphism.md
   first: 296

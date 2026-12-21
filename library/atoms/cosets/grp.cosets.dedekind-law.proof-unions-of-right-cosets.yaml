@@ -3,7 +3,7 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof B of Dedekind's law: both sides are unions of right cosets of $H$.**
+  **Proof of Dedekind's law: both sides are unions of right cosets of $H$.**
 
   *Idea.* Multiplying on the left by an element of $H$ moves nothing into or out of $HK$, or into or out of $L$. So $HK \cap L$ is a union of right cosets $Hx$, and it is enough to see which right cosets of $H$ it contains.
 
@@ -13,7 +13,7 @@ body: |-
 
   $$HK \cap L = \bigcup_{k \in K,\ Hk \subseteq L} Hk = \bigcup_{k \in K \cap L} Hk = H(K \cap L) .$$
 
-  The second equality follows from the first by taking inverses, as in Proof A. $\blacksquare$
+  The second equality follows from the first by taking inverses, as in [[grp.cosets.dedekind-law.proof-chase-an-element]]. $\blacksquare$
 
   *A count that comes with it.* For $k, k' \in K \cap L$, $Hk = Hk'$ if and only if $k' k^{-1} \in H$ ([[grp.cosets.coset-equality]]); since $k'k^{-1}$ already lies in $K \cap L$, this says $k'k^{-1} \in H \cap K \cap L = H \cap K$, the last step because $H \subseteq L$. So the right cosets of $H$ contained in $HK \cap L$ correspond to the right cosets of $H \cap K$ in $K \cap L$, and there are $[K \cap L : H \cap K]$ of them (right and left cosets are equally many, [[grp.cosets.index]]). When $H$ and $K$ are finite, $\lvert HK \cap L \rvert = \lvert H \rvert \cdot [K \cap L : H \cap K]$.
 source:
@@ -36,6 +36,7 @@ references:
 - grp.cosets.coset-equality
 - grp.cosets.index
 - grp.cosets.product-set
+- grp.cosets.dedekind-law.proof-chase-an-element
 annotations:
   uses_note:
   - '[[grp.cosets.coset]], [[grp.cosets.coset-equality]], [[grp.cosets.index]], [[grp.cosets.product-set]].'

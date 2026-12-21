@@ -133,11 +133,9 @@
         149
       ],
       "about": "Letters R, S, T stand for rings and F, G, H for fields, so F[x] silently assumes a field.",
-      "status": "exact",
-      "atoms": [
-        "ring.content.polynomials"
-      ],
-      "note": "#424."
+      "status": "missing",
+      "atoms": [],
+      "gap": "Letters R, S, T stand for rings and F, G, H for fields, so F[x] silently assumes a field."
     },
     {
       "ticket": 467,
@@ -151,10 +149,8 @@
       "status": "exact",
       "atoms": [
         "fld.tower.extension",
-        "fld.indets.exchange",
-        "fld.cube.agreement"
-      ],
-      "note": "#467."
+        "fld.indets.exchange"
+      ]
     },
     {
       "ticket": 467,
@@ -169,8 +165,7 @@
       "atoms": [
         "fld.tower.pair"
       ],
-      "note": "#467.",
-      "gap": "Partial: `fld.tower.pair`. The elements of Q(i) are not described as a+bi with a, b rational."
+      "gap": "The elements of Q(i) are not described as a+bi with a, b rational."
     },
     {
       "ticket": 467,
@@ -186,8 +181,7 @@
         "fld.choices.real-facts",
         "geo.vanish.exchange"
       ],
-      "note": "#467.",
-      "gap": "Partial: `fld.choices.real-facts`, `geo.vanish.exchange`. Only X²+1 is worked; the general fact is quoted from algebraic closedness."
+      "gap": "Only X²+1 is worked; the general fact is quoted from algebraic closedness."
     },
     {
       "ticket": 468,
@@ -203,8 +197,7 @@
         "ring.reduction.root",
         "grp.order.multiset"
       ],
-      "note": "#468.",
-      "gap": "Partial: `ring.reduction.root`, `grp.order.multiset`. We define a root in a field and a multiset, not the root set or root multiset of a family."
+      "gap": "We define a root in a field and a multiset, not the root set or root multiset of a family."
     },
     {
       "ticket": 468,
@@ -219,8 +212,7 @@
       "atoms": [
         "fld.choices.splitting"
       ],
-      "note": "#468.",
-      "gap": "Partial: `fld.choices.splitting`. We define this over fields for nonconstant polynomials; the book allows any ring and any constant.",
+      "gap": "We define this over fields for nonconstant polynomials; the book allows any ring and any constant.",
       "print": {
         "fault": "reported",
         "note": "The r\\_i are called the root multiset. Over a ring with zero divisors they are not determined: x²−1 = (x−1)(x−7) = (x−3)(x−5) over Z/8. Over an integral domain, with nonzero leading constant, they are."
@@ -237,7 +229,6 @@
       "about": "Over any ring every polynomial is a multiple of x plus a constant.",
       "status": "missing",
       "atoms": [],
-      "note": "#425.",
       "gap": "Over any ring every polynomial is a multiple of x plus a constant."
     },
     {
@@ -251,7 +242,6 @@
       "about": "Over Z/4, x cannot be written as a multiple of 2x plus a constant.",
       "status": "missing",
       "atoms": [],
-      "note": "#425.",
       "gap": "Over Z/4, x cannot be written as a multiple of 2x plus a constant."
     },
     {
@@ -267,8 +257,7 @@
       "atoms": [
         "ring.forced.arithmetic",
         "ring.forced.pairs"
-      ],
-      "note": "#464."
+      ]
     },
     {
       "ticket": 465,
@@ -279,12 +268,12 @@
         150
       ],
       "about": "A factorisation is over a ring S when both factors have coefficients in S.",
-      "status": "exact",
+      "status": "partial",
       "atoms": [
         "fld.choices.generator",
         "ring.content.naive"
       ],
-      "note": "#465."
+      "gap": "Define factorisation over an arbitrary coefficient ring S."
     },
     {
       "ticket": 465,
@@ -301,8 +290,7 @@
         "ring.reduction.content",
         "x.ring.content.line"
       ],
-      "note": "#465.",
-      "gap": "Partial: `ring.content.naive`, `ring.reduction.content`, `x.ring.content.line`. Same point with another polynomial. Proof: no proof held.",
+      "gap": "Same point with another polynomial.",
       "print": {
         "fault": "reported",
         "note": "The displayed polynomial is 4x²+2x, which is not 2(2x²+1) and is 2x(2x+1), reducible over Q. It should be 4x²+2 = 2(2x²+1)."
@@ -327,8 +315,7 @@
         "ring.reduction.eisenstein",
         "fld.choices.splitting"
       ],
-      "note": "#424.",
-      "gap": "Partial: `ring.content.inheritance`, `ring.content.transfer`, `ring.reduction.eisenstein`, `fld.choices.splitting`. No atom orders these results for a reader; the parts are the units below.",
+      "gap": "No atom orders these results for a reader; the parts are the units below.",
       "record": "R.p151-154.polynomials"
     },
     {
@@ -342,7 +329,6 @@
       "about": "Equal polynomials are equal functions, but x²−x over Z/2 is the zero function and not the zero polynomial.",
       "status": "missing",
       "atoms": [],
-      "note": "#463.",
       "gap": "Equal polynomials are equal functions, but x²−x over Z/2 is the zero function and not the zero polynomial."
     },
     {
@@ -359,8 +345,7 @@
         "fld.choices.real-facts",
         "fld.cube.complex"
       ],
-      "note": "#468.",
-      "gap": "Partial: `fld.choices.real-facts`, `fld.cube.complex`. Algebraic closedness of C is quoted; that C is algebraic over R is not said."
+      "gap": "Algebraic closedness of C is quoted; that C is algebraic over R is not said."
     },
     {
       "ticket": 424,
@@ -376,8 +361,7 @@
         "ring.content.polynomials",
         "ring.reduction.eisenstein"
       ],
-      "note": "#424.",
-      "gap": "Partial: `ring.content.polynomials`, `ring.reduction.eisenstein`. Monic and leading coefficient, and the arithmetic of minus infinity, are not defined over a general ring."
+      "gap": "Monic and leading coefficient, and the arithmetic of minus infinity, are not defined over a general ring."
     },
     {
       "ticket": 425,
@@ -390,13 +374,12 @@
       "about": "x²−1 has four roots in Z/8.",
       "status": "exact",
       "atoms": [
-        "grp.abelian.false-finite-unit-group-of-ring-cyclic"
+        "grp.abelian.false-finite-unit-group-of-ring-cyclic.witness"
       ],
-      "note": "#425.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.abelian.false-finite-unit-group-of-ring-cyclic"
+          "grp.abelian.false-finite-unit-group-of-ring-cyclic.witness"
         ]
       },
       "record": "R.p155-158.gauss"
@@ -412,7 +395,6 @@
       "about": "The gcd computed over a subfield containing the coefficients equals the one over the larger field.",
       "status": "missing",
       "atoms": [],
-      "note": "#441.",
       "gap": "The gcd computed over a subfield containing the coefficients equals the one over the larger field."
     },
     {
@@ -429,8 +411,7 @@
         "fld.choices.splitting",
         "fld.finite.quoted-embedding"
       ],
-      "note": "#468.",
-      "gap": "Partial: `fld.choices.splitting`, `fld.finite.quoted-embedding`. Our atoms fix a closure without stating the existence theorem as quoted."
+      "gap": "Our atoms fix a closure without stating the existence theorem as quoted."
     },
     {
       "ticket": 424,
@@ -445,8 +426,7 @@
       "atoms": [
         "ring.content.polynomials"
       ],
-      "note": "#424.",
-      "gap": "Partial: `ring.content.polynomials`. Stated for nonzero factors only and without proof. Proof: no proof held.",
+      "gap": "Stated for nonzero factors only and without proof.",
       "proof": {
         "compare": "not-held"
       }
@@ -462,7 +442,6 @@
       "about": "Over Z/4 the polynomial 1+2x squares to 1, so degrees need not add and a nonconstant polynomial can be a unit.",
       "status": "missing",
       "atoms": [],
-      "note": "#424.",
       "gap": "Over Z/4 the polynomial 1+2x squares to 1, so degrees need not add and a nonconstant polynomial can be a unit."
     },
     {
@@ -478,7 +457,6 @@
       "atoms": [
         "ring.content.units"
       ],
-      "note": "#424.",
       "proof": {
         "compare": "not-held"
       }
@@ -495,8 +473,7 @@
       "status": "exact",
       "atoms": [
         "ring.content.maps"
-      ],
-      "note": "#424."
+      ]
     },
     {
       "ticket": 424,
@@ -512,8 +489,7 @@
         "ring.content.gauss-ufd.proof",
         "ring.forced.classeslaw"
       ],
-      "note": "#424.",
-      "gap": "Partial: `ring.content.gauss-ufd.proof`, `ring.forced.classeslaw`. Proved only inside the proof of Gauss's lemma for a unique factorisation domain. Proof: no proof held.",
+      "gap": "Proved only inside the proof of Gauss's lemma for a unique factorisation domain.",
       "print": {
         "fault": "reported",
         "note": "The map is called a localization map. Reduction modulo p is a quotient, not a localization, which inverts elements. Use \"reduction modulo p\"."
@@ -535,7 +511,6 @@
       "atoms": [
         "ring.content.domain"
       ],
-      "note": "#424.",
       "proof": {
         "compare": "pending"
       }
@@ -551,7 +526,6 @@
       "about": "R[x] need not be a principal ideal domain when R is one.",
       "status": "missing",
       "atoms": [],
-      "note": "#424.",
       "gap": "R[x] need not be a principal ideal domain when R is one.",
       "proof": {
         "compare": "pending"
@@ -568,7 +542,6 @@
       "about": "R[x] need not be a Euclidean domain when R is one.",
       "status": "missing",
       "atoms": [],
-      "note": "#424.",
       "gap": "R[x] need not be a Euclidean domain when R is one.",
       "proof": {
         "compare": "pending"
@@ -585,7 +558,6 @@
       "about": "Over a field F the ring F[x] is a Euclidean domain, with the degree as norm.",
       "status": "missing",
       "atoms": [],
-      "note": "#425.",
       "gap": "Over a field F the ring F[x] is a Euclidean domain, with the degree as norm.",
       "proof": {
         "compare": "pending"
@@ -604,7 +576,6 @@
       "atoms": [
         "ring.content.inheritance"
       ],
-      "note": "#465.",
       "proof": {
         "compare": "pending"
       }
@@ -623,8 +594,7 @@
         "ring.content.gcd",
         "ring.content.extract"
       ],
-      "note": "#464.",
-      "gap": "Partial: `ring.content.gcd`, `ring.content.extract`. Same notion with another worked polynomial. Proof: no proof held.",
+      "gap": "Same notion with another worked polynomial.",
       "proof": {
         "compare": "not-held"
       }
@@ -643,8 +613,7 @@
         "ring.content.gauss-ufd",
         "ring.content.gcd"
       ],
-      "note": "#464.",
-      "gap": "Partial: `ring.content.gauss-ufd`, `ring.content.gcd`. Primitive is defined over any UFD; content and primitive part only over Z. Proof: no proof held.",
+      "gap": "Primitive is defined over any UFD; content and primitive part only over Z.",
       "print": {
         "fault": "reported",
         "note": "For the zero polynomial the content is 0, and no factorisation 0 = 0·p singles out a primitive part. Content and primitive part need a nonzero polynomial, or the convention must be stated."
@@ -664,7 +633,6 @@
       "about": "A rational polynomial is written as 3/350 times a primitive integer polynomial.",
       "status": "missing",
       "atoms": [],
-      "note": "#464.",
       "gap": "A rational polynomial is written as 3/350 times a primitive integer polynomial."
     },
     {
@@ -678,7 +646,6 @@
       "about": "A general field such as R has no prime elements, so factorising fractions needs the subring.",
       "status": "missing",
       "atoms": [],
-      "note": "#464.",
       "gap": "A general field such as R has no prime elements, so factorising fractions needs the subring."
     },
     {
@@ -692,7 +659,6 @@
       "about": "Every nonzero fraction over a UFD is a unit times integer powers of nonassociate primes.",
       "status": "missing",
       "atoms": [],
-      "note": "#464.",
       "gap": "Every nonzero fraction over a UFD is a unit times integer powers of nonassociate primes.",
       "proof": {
         "compare": "pending"
@@ -709,7 +675,6 @@
       "about": "This factorisation is unique up to order and associates.",
       "status": "missing",
       "atoms": [],
-      "note": "#464.",
       "gap": "This factorisation is unique up to order and associates.",
       "print": {
         "fault": "reported",
@@ -730,7 +695,6 @@
       "about": "The exponent of a prime in an element, and the least and greatest exponent over a finite set.",
       "status": "missing",
       "atoms": [],
-      "note": "#464.",
       "gap": "The exponent of a prime in an element, and the least and greatest exponent over a finite set.",
       "print": {
         "fault": "reported",
@@ -748,7 +712,6 @@
       "about": "Greatest common divisor and least common multiple of a finite set of fractions, by least and greatest exponents.",
       "status": "missing",
       "atoms": [],
-      "note": "#464.",
       "gap": "Greatest common divisor and least common multiple of a finite set of fractions, by least and greatest exponents.",
       "print": {
         "fault": "reported",
@@ -766,7 +729,6 @@
       "about": "Content and primitive polynomials over the field of fractions; a primitive polynomial has coefficients in R.",
       "status": "missing",
       "atoms": [],
-      "note": "#464.",
       "gap": "Content and primitive polynomials over the field of fractions; a primitive polynomial has coefficients in R."
     },
     {
@@ -780,7 +742,6 @@
       "about": "A constant factor comes out of the content.",
       "status": "missing",
       "atoms": [],
-      "note": "#464.",
       "gap": "A constant factor comes out of the content.",
       "print": {
         "fault": "reported",
@@ -801,7 +762,6 @@
       "about": "The coefficients lie in R exactly when the content does; so a primitive polynomial lies in R[x].",
       "status": "missing",
       "atoms": [],
-      "note": "#464.",
       "gap": "The coefficients lie in R exactly when the content does; so a primitive polynomial lies in R[x].",
       "proof": {
         "compare": "pending"
@@ -821,8 +781,7 @@
         "ring.content.gcd",
         "ring.content.extract"
       ],
-      "note": "#464.",
-      "gap": "Partial: `ring.content.gcd`, `ring.content.extract`. Held for nonzero integer polynomials by definition only. Proof: no proof held.",
+      "gap": "Held for nonzero integer polynomials by definition only.",
       "proof": {
         "compare": "not-held"
       }
@@ -838,7 +797,6 @@
       "about": "An element r of R divides a polynomial over R exactly when it divides its content.",
       "status": "missing",
       "atoms": [],
-      "note": "#464.",
       "gap": "An element r of R divides a polynomial over R exactly when it divides its content.",
       "proof": {
         "compare": "pending"
@@ -855,15 +813,12 @@
       "about": "Gauss's lemma: a product of primitive polynomials over a UFD is primitive.",
       "status": "exact",
       "atoms": [
-        "ring.content.gauss-ufd",
-        "ring.content.gauss"
+        "ring.content.gauss-ufd"
       ],
-      "note": "#465.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "ring.content.gauss-ufd",
-          "ring.content.gauss"
+          "ring.content.gauss-ufd"
         ]
       }
     },
@@ -878,7 +833,6 @@
       "about": "The content of a product is the product of the contents, over the field of fractions.",
       "status": "missing",
       "atoms": [],
-      "note": "#465.",
       "gap": "The content of a product is the product of the contents, over the field of fractions.",
       "proof": {
         "compare": "pending"
@@ -895,7 +849,6 @@
       "about": "If f = gh with f and g over R and g primitive, then h is over R.",
       "status": "missing",
       "atoms": [],
-      "note": "#465.",
       "gap": "If f = gh with f and g over R and g primitive, then h is over R.",
       "proof": {
         "compare": "pending"
@@ -914,8 +867,7 @@
       "atoms": [
         "ring.content.transfer"
       ],
-      "note": "#465.",
-      "gap": "Partial: `ring.content.transfer`. Only the consequence for irreducibility is held, over Z and without proof. Proof: no proof held.",
+      "gap": "Only the consequence for irreducibility is held, over Z and without proof.",
       "print": {
         "fault": "reported",
         "note": "The last sentence needs f nonconstant: a prime p of R is irreducible in R[x] but a unit over F\\_R. The content shift needs f nonzero."
@@ -935,7 +887,6 @@
       "about": "x³−3x−1 is irreducible over Q, by comparing integer coefficients or by looking for an integer root.",
       "status": "missing",
       "atoms": [],
-      "note": "#465.",
       "gap": "x³−3x−1 is irreducible over Q, by comparing integer coefficients or by looking for an integer root.",
       "print": {
         "fault": "reported",
@@ -956,8 +907,7 @@
         "ring.content.naive",
         "ring.content.linear"
       ],
-      "note": "#465.",
-      "gap": "Partial: `ring.content.naive`, `ring.content.linear`. Our witness is 6X+9. Proof: no proof held.",
+      "gap": "Our witness is 6X+9.",
       "proof": {
         "compare": "not-held"
       }
@@ -975,8 +925,7 @@
       "atoms": [
         "ring.reduction.eisenstein"
       ],
-      "note": "#465.",
-      "gap": "Partial: `ring.reduction.eisenstein`. The condition is used in our Eisenstein atom but has no name and no comparison with irreducibility.",
+      "gap": "The condition is used in our Eisenstein atom but has no name and no comparison with irreducibility.",
       "print": {
         "fault": "reported",
         "note": "Defined only over a UFD, but used later over any ring and over any integral domain. Define it over an arbitrary ring."
@@ -993,7 +942,6 @@
       "about": "A nonconstant polynomial over a UFD is irreducible over the field of fractions exactly when it is degreewise irreducible over R.",
       "status": "missing",
       "atoms": [],
-      "note": "#465.",
       "gap": "A nonconstant polynomial over a UFD is irreducible over the field of fractions exactly when it is degreewise irreducible over R.",
       "proof": {
         "compare": "pending"
@@ -1012,8 +960,7 @@
       "atoms": [
         "ring.content.transfer"
       ],
-      "note": "#465.",
-      "gap": "Partial: `ring.content.transfer`. Held over Z only, and without proof. Proof: no proof held.",
+      "gap": "Held over Z only, and without proof.",
       "proof": {
         "compare": "not-held"
       }
@@ -1029,7 +976,6 @@
       "about": "R[x] has the full division algorithm exactly when R is a division ring.",
       "status": "missing",
       "atoms": [],
-      "note": "#425.",
       "gap": "R[x] has the full division algorithm exactly when R is a division ring."
     },
     {
@@ -1045,7 +991,6 @@
       "atoms": [
         "ring.content.inheritance"
       ],
-      "note": "#465.",
       "proof": {
         "compare": "not-held"
       }
@@ -1061,7 +1006,6 @@
       "about": "Division with remainder in R[x] by a polynomial whose leading coefficient is a unit, over any ring.",
       "status": "missing",
       "atoms": [],
-      "note": "#425.",
       "gap": "Division with remainder in R[x] by a polynomial whose leading coefficient is a unit, over any ring.",
       "print": {
         "fault": "reported",
@@ -1084,8 +1028,7 @@
       "atoms": [
         "geo.vanish.factor"
       ],
-      "note": "#425.",
-      "gap": "Partial: `geo.vanish.factor`. Held over a field and without proof. Proof: no proof held.",
+      "gap": "Held over a field and without proof.",
       "print": {
         "fault": "reported",
         "note": "The text asks for α nonzero. The claim holds for α = 0 too."
@@ -1107,8 +1050,7 @@
       "atoms": [
         "geo.vanish.factor"
       ],
-      "note": "#425.",
-      "gap": "Partial: `geo.vanish.factor`. Held over a field only. Open #403 asks for the proof over a field. Proof: no proof held.",
+      "gap": "Held over a field only. Open #403 asks for the proof over a field.",
       "print": {
         "fault": "reported",
         "note": "If the ring is not commutative, \"root\" must mean evaluation with coefficients on the left, and \"factor\" a factor on the right, f = q(x)(x−α)."
@@ -1131,8 +1073,7 @@
         "grp.foundations.root-bound-mod-p",
         "tech.polynomial-root-bound"
       ],
-      "note": "#425.",
-      "gap": "Partial: `grp.foundations.root-bound-mod-p`, `tech.polynomial-root-bound`. Held for distinct roots modulo a prime and quoted over a field; no integral domain and no multiplicities.",
+      "gap": "Held for distinct roots modulo a prime and quoted over a field; no integral domain and no multiplicities.",
       "proof": {
         "compare": "pending"
       }
@@ -1151,8 +1092,7 @@
         "grp.foundations.root-bound-mod-p",
         "tech.polynomial-root-bound"
       ],
-      "note": "#425.",
-      "gap": "Partial: `grp.foundations.root-bound-mod-p`, `tech.polynomial-root-bound`. Same limits as the root bound; the infinite case is not stated.",
+      "gap": "Same limits as the root bound; the infinite case is not stated.",
       "print": {
         "fault": "reported",
         "note": "It speaks of a polynomial of degree d with d+1 zeros and concludes that it is 0, which has no such degree. Say: of degree at most d."
@@ -1175,7 +1115,6 @@
         "grp.abelian.exponent",
         "grp.abelian.maximal-order-and-exponent"
       ],
-      "note": "#463.",
       "proof": {
         "compare": "pending"
       }
@@ -1191,15 +1130,12 @@
       "about": "A finite subgroup of the multiplicative group of a field is cyclic.",
       "status": "exact",
       "atoms": [
-        "grp.abelian.finite-subgroup-of-field-cyclic",
-        "grp.foundations.primitive-root-mod-p"
+        "grp.abelian.finite-subgroup-of-field-cyclic"
       ],
-      "note": "#463.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.abelian.finite-subgroup-of-field-cyclic",
-          "grp.foundations.primitive-root-mod-p"
+          "grp.abelian.finite-subgroup-of-field-cyclic"
         ]
       }
     },
@@ -1217,8 +1153,7 @@
         "geo.vanish.substitution",
         "geo.vanish.dictionary"
       ],
-      "note": "#463.",
-      "gap": "Partial: `geo.vanish.substitution`, `geo.vanish.dictionary`. Defined over a field only."
+      "gap": "Defined over a field only."
     },
     {
       "ticket": 463,
@@ -1231,7 +1166,6 @@
       "about": "(x²−x)y vanishes on all of (Z/2)² without being the zero polynomial.",
       "status": "missing",
       "atoms": [],
-      "note": "#463.",
       "gap": "(x²−x)y vanishes on all of (Z/2)² without being the zero polynomial."
     },
     {
@@ -1245,7 +1179,6 @@
       "about": "x−y has infinitely many real zeros and is not the zero polynomial.",
       "status": "missing",
       "atoms": [],
-      "note": "#463.",
       "gap": "x−y has infinitely many real zeros and is not the zero polynomial."
     },
     {
@@ -1259,7 +1192,6 @@
       "about": "Over an infinite integral domain, a polynomial in n variables that is the zero function is the zero polynomial.",
       "status": "missing",
       "atoms": [],
-      "note": "#463.",
       "gap": "Over an infinite integral domain, a polynomial in n variables that is the zero function is the zero polynomial.",
       "proof": {
         "compare": "pending"
@@ -1276,7 +1208,6 @@
       "about": "A polynomial over a field that vanishes at all points with coordinates in an infinite subfield is zero.",
       "status": "missing",
       "atoms": [],
-      "note": "#463.",
       "gap": "A polynomial over a field that vanishes at all points with coordinates in an infinite subfield is zero.",
       "print": {
         "fault": "reported",
@@ -1297,7 +1228,6 @@
       "about": "The greatest common divisor of two polynomials over a field, made unique by asking it to be monic.",
       "status": "missing",
       "atoms": [],
-      "note": "#441.",
       "gap": "The greatest common divisor of two polynomials over a field, made unique by asking it to be monic.",
       "print": {
         "fault": "reported",
@@ -1315,7 +1245,6 @@
       "about": "The gcd generates the ideal of the two polynomials, so it is a combination of them.",
       "status": "missing",
       "atoms": [],
-      "note": "#441.",
       "gap": "The gcd generates the ideal of the two polynomials, so it is a combination of them."
     },
     {
@@ -1329,7 +1258,6 @@
       "about": "The gcd and its coefficients in a combination can be taken over the smallest field containing the coefficients.",
       "status": "missing",
       "atoms": [],
-      "note": "#441.",
       "gap": "The gcd and its coefficients in a combination can be taken over the smallest field containing the coefficients.",
       "print": {
         "fault": "reported",
@@ -1350,7 +1278,6 @@
       "about": "Two polynomials have a nonconstant common factor over an extension exactly when they have one over F.",
       "status": "missing",
       "atoms": [],
-      "note": "#441.",
       "gap": "Two polynomials have a nonconstant common factor over an extension exactly when they have one over F.",
       "proof": {
         "compare": "pending"
@@ -1367,7 +1294,6 @@
       "about": "x²+1 and x³+x share x−i over C, but over R their only monic nonconstant common factor is x²+1.",
       "status": "missing",
       "atoms": [],
-      "note": "#441.",
       "gap": "x²+1 and x³+x share x−i over C, but over R their only monic nonconstant common factor is x²+1."
     },
     {
@@ -1383,8 +1309,7 @@
       "atoms": [
         "fld.unity.separable-iff"
       ],
-      "note": "#441.",
-      "gap": "Partial: `fld.unity.separable-iff`. Used for X^n−1 and its derivative through a Bézout identity; not defined in general."
+      "gap": "Used for X^n−1 and its derivative through a Bézout identity; not defined in general."
     },
     {
       "ticket": 441,
@@ -1397,7 +1322,6 @@
       "about": "Two polynomials are relatively prime exactly when a combination of them, over the field of their coefficients, is 1.",
       "status": "missing",
       "atoms": [],
-      "note": "#441.",
       "gap": "Two polynomials are relatively prime exactly when a combination of them, over the field of their coefficients, is 1.",
       "proof": {
         "compare": "pending"
@@ -1416,8 +1340,7 @@
       "atoms": [
         "fld.choices.generator",
         "ring.content.maps"
-      ],
-      "note": "#467."
+      ]
     },
     {
       "ticket": 467,
@@ -1430,7 +1353,6 @@
       "about": "Every nonconstant polynomial over a field has a root in some extension, built as F[x] modulo an irreducible factor.",
       "status": "missing",
       "atoms": [],
-      "note": "#467.",
       "gap": "Every nonconstant polynomial over a field has a root in some extension, built as F[x] modulo an irreducible factor.",
       "print": {
         "fault": "reported",
@@ -1451,7 +1373,6 @@
       "about": "Equation (6.27): the class of x is a root of the transported polynomial in the quotient by f.",
       "status": "missing",
       "atoms": [],
-      "note": "#467.",
       "gap": "Equation (6.27): the class of x is a root of the transported polynomial in the quotient by f."
     },
     {
@@ -1468,8 +1389,7 @@
         "grp.foundations.transport-of-structure",
         "tech.transport-structure-along-an-isomorphism"
       ],
-      "note": "#467.",
-      "gap": "Partial: `grp.foundations.transport-of-structure`, `tech.transport-structure-along-an-isomorphism`. Held for groups only. Proof: no proof held.",
+      "gap": "Held for groups only.",
       "proof": {
         "compare": "not-held"
       }
@@ -1485,7 +1405,6 @@
       "about": "Figure 6.1: the quotient field, the copy of F in it, and the field built on F together with new elements.",
       "status": "missing",
       "atoms": [],
-      "note": "#467.",
       "gap": "Figure 6.1: the quotient field, the copy of F in it, and the field built on F together with new elements."
     },
     {
@@ -1499,7 +1418,6 @@
       "about": "Every nonconstant polynomial over a field splits over some extension.",
       "status": "missing",
       "atoms": [],
-      "note": "#467.",
       "gap": "Every nonconstant polynomial over a field splits over some extension.",
       "proof": {
         "compare": "pending"
@@ -1516,7 +1434,6 @@
       "about": "Every finite family of nonconstant polynomials splits over one extension.",
       "status": "missing",
       "atoms": [],
-      "note": "#467.",
       "gap": "Every finite family of nonconstant polynomials splits over one extension.",
       "proof": {
         "compare": "pending"
@@ -1533,7 +1450,6 @@
       "about": "Two polynomials over F are relatively prime exactly when they have no common root in any extension.",
       "status": "missing",
       "atoms": [],
-      "note": "#467.",
       "gap": "Two polynomials over F are relatively prime exactly when they have no common root in any extension.",
       "proof": {
         "compare": "pending"
@@ -1552,8 +1468,7 @@
       "atoms": [
         "geo.vanish.minimal"
       ],
-      "note": "#467.",
-      "gap": "Partial: `geo.vanish.minimal`. Held: a monic irreducible with a root a is the minimal polynomial of a, quoted. The divisibility test and the claim about two irreducibles are missing. Proof: no proof held.",
+      "gap": "Held: a monic irreducible with a root a is the minimal polynomial of a, quoted. The divisibility test and the claim about two irreducibles are missing.",
       "proof": {
         "compare": "not-held"
       }
@@ -1569,7 +1484,6 @@
       "about": "Two irreducible real quadratics that are not associates share no complex root.",
       "status": "missing",
       "atoms": [],
-      "note": "#467.",
       "gap": "Two irreducible real quadratics that are not associates share no complex root.",
       "print": {
         "fault": "reported",
@@ -1590,8 +1504,7 @@
         "fld.cube.closure",
         "fld.choices.roots"
       ],
-      "note": "#468.",
-      "gap": "Partial: `fld.cube.closure`, `fld.choices.roots`. Defined for one polynomial over Q."
+      "gap": "Defined for one polynomial over Q."
     },
     {
       "ticket": 468,
@@ -1604,7 +1517,6 @@
       "about": "Inside any extension where the family splits, the field generated by all the roots is the smallest one where it splits.",
       "status": "missing",
       "atoms": [],
-      "note": "#468.",
       "gap": "Inside any extension where the family splits, the field generated by all the roots is the smallest one where it splits."
     },
     {
@@ -1618,7 +1530,6 @@
       "about": "In such an extension the field generated by the roots is the only splitting field.",
       "status": "missing",
       "atoms": [],
-      "note": "#468.",
       "gap": "In such an extension the field generated by the roots is the only splitting field.",
       "proof": {
         "compare": "pending"
@@ -1638,7 +1549,6 @@
         "fld.choices.splitting",
         "fld.indets.algebraic"
       ],
-      "note": "#468.",
       "print": {
         "fault": "reported",
         "note": "An element is called algebraic if it is a root of some polynomial over F. The polynomial must be nonzero, or every element qualifies."
@@ -1655,7 +1565,6 @@
       "about": "In an algebraic closure, any family of nonconstant polynomials has exactly one splitting field.",
       "status": "missing",
       "atoms": [],
-      "note": "#468.",
       "gap": "In an algebraic closure, any family of nonconstant polynomials has exactly one splitting field.",
       "proof": {
         "compare": "pending"
@@ -1675,8 +1584,7 @@
         "fld.cube.short",
         "fld.choices.cube-test"
       ],
-      "note": "#468.",
-      "gap": "Partial: `fld.cube.short`, `fld.choices.cube-test`. The failure is held; no general statement and no positive example."
+      "gap": "The failure is held; no general statement and no positive example."
     },
     {
       "ticket": 468,
@@ -1692,8 +1600,7 @@
         "fld.cube.short",
         "x.fld.cube.missing"
       ],
-      "note": "#468.",
-      "gap": "Partial: `fld.cube.short`, `x.fld.cube.missing`. The quadratic half is missing. Proof: no proof held.",
+      "gap": "The quadratic half is missing.",
       "proof": {
         "compare": "not-held"
       }
@@ -1712,8 +1619,7 @@
         "fld.cube.roots",
         "fld.cube.recover"
       ],
-      "note": "#468.",
-      "gap": "Partial: `fld.cube.roots`, `fld.cube.recover`. The last form, with i√3, is not stated. Proof: same route.",
+      "gap": "The last form, with i√3, is not stated.",
       "proof": {
         "compare": "same",
         "atoms": [
@@ -1733,7 +1639,6 @@
       "about": "The splitting field of x⁴−2 over Q is generated by the real fourth root of 2 and i.",
       "status": "missing",
       "atoms": [],
-      "note": "#468.",
       "gap": "The splitting field of x⁴−2 over Q is generated by the real fourth root of 2 and i."
     },
     {
@@ -1745,17 +1650,17 @@
         169
       ],
       "about": "x³+x+1 over Z/2 has three distinct roots α, α², α+α², so each root generates the splitting field.",
-      "status": "stronger",
+      "status": "partial",
       "atoms": [
         "fld.finite.splits-in-multiple"
       ],
-      "note": "#468.",
       "proof": {
         "compare": "different",
         "atoms": [
           "fld.finite.splits-in-multiple"
         ]
-      }
+      },
+      "gap": "The splitting result needs irreducibility and does not identify the three roots."
     },
     {
       "ticket": 469,
@@ -1771,8 +1676,7 @@
         "fld.unity.separable-iff",
         "fld.choices.splitting"
       ],
-      "note": "#469.",
-      "gap": "Partial: `fld.unity.separable-iff`, `fld.choices.splitting`. A multiple root is described for X^n−1; the multiplicity of a root is not defined.",
+      "gap": "A multiple root is described for X^n−1; the multiplicity of a root is not defined.",
       "print": {
         "fault": "reported",
         "note": "The polynomial must be nonzero, or no largest power exists."
@@ -1790,8 +1694,7 @@
       "status": "exact",
       "atoms": [
         "fld.choices.splitting"
-      ],
-      "note": "#469."
+      ]
     },
     {
       "ticket": 469,
@@ -1806,8 +1709,7 @@
       "atoms": [
         "fld.unity.separable-iff"
       ],
-      "note": "#469.",
-      "gap": "Partial: `fld.unity.separable-iff`. Held for X^n−1 only; no formal derivative of a general polynomial and no product rule. Proof: no proof held.",
+      "gap": "Held for X^n−1 only; no formal derivative of a general polynomial and no product rule.",
       "print": {
         "fault": "reported",
         "note": "The factorisation of f omits the leading coefficient, so it covers monic f only. The letter n counts distinct roots here and is the degree just below."
@@ -1829,8 +1731,7 @@
       "atoms": [
         "fld.unity.false-n-roots"
       ],
-      "note": "#469.",
-      "gap": "Partial: `fld.unity.false-n-roots`. Same point with X^p−1. Proof: no proof held.",
+      "gap": "Same point with X^p−1.",
       "print": {
         "fault": "reported",
         "note": "The degree is said to be n ≥ 0; a nonzero derivative in characteristic 0 needs n ≥ 1. Note that x^p+1 = (x+1)^p is reducible, so it is no example of an inseparable irreducible polynomial."
@@ -1852,8 +1753,7 @@
       "atoms": [
         "fld.unity.separable-iff"
       ],
-      "note": "#469.",
-      "gap": "Partial: `fld.unity.separable-iff`. Held for X^n−1 only. Proof: another route.",
+      "gap": "Held for X^n−1 only.",
       "proof": {
         "compare": "different",
         "atoms": [
@@ -1872,7 +1772,6 @@
       "about": "An irreducible polynomial is separable exactly when its derivative is not zero; in characteristic 0 always.",
       "status": "missing",
       "atoms": [],
-      "note": "#469.",
       "gap": "An irreducible polynomial is separable exactly when its derivative is not zero; in characteristic 0 always.",
       "proof": {
         "compare": "pending"
@@ -1889,7 +1788,6 @@
       "about": "In characteristic p an irreducible inseparable polynomial is a polynomial in x^p, and the step can be repeated until a separable one is reached.",
       "status": "missing",
       "atoms": [],
-      "note": "#469.",
       "gap": "In characteristic p an irreducible inseparable polynomial is a polynomial in x^p, and the step can be repeated until a separable one is reached.",
       "print": {
         "fault": "reported",
@@ -1907,7 +1805,6 @@
       "about": "In characteristic p an irreducible f is inseparable exactly when f(x) = g(x^(p^d)) with d > 0.",
       "status": "missing",
       "atoms": [],
-      "note": "#469.",
       "gap": "In characteristic p an irreducible f is inseparable exactly when f(x) = g(x^(p^d)) with d > 0.",
       "print": {
         "fault": "reported",
@@ -1928,7 +1825,6 @@
       "about": "g is separable exactly when d is as large as possible, and then every root of f has multiplicity p^d.",
       "status": "missing",
       "atoms": [],
-      "note": "#469.",
       "gap": "g is separable exactly when d is as large as possible, and then every root of f has multiplicity p^d.",
       "print": {
         "fault": "reported",
@@ -1951,8 +1847,7 @@
       "atoms": [
         "fld.choices.real-facts"
       ],
-      "note": "#469.",
-      "gap": "Partial: `fld.choices.real-facts`. Quoted for use over Q only. Proof: no proof held.",
+      "gap": "Quoted for use over Q only.",
       "proof": {
         "compare": "not-held"
       }
@@ -1971,8 +1866,7 @@
         "lin.swap.separable",
         "fld.finite.quoted-power-identity"
       ],
-      "note": "#469.",
-      "gap": "Partial: `lin.swap.separable`, `fld.finite.quoted-power-identity`. Held for one extension of the field with two elements; the general theorem is missing. Proof: no proof held.",
+      "gap": "Held for one extension of the field with two elements; the general theorem is missing.",
       "print": {
         "fault": "reported",
         "note": "Every element is said to be a p-th power of some other element. For 0 and 1, and for every element of the prime field, it is the p-th power of itself."
@@ -1995,12 +1889,12 @@
         "x.fld.choices.square",
         "fld.choices.no-square",
         "fld.choices.pure",
-        "fld.choices.fractions"
+        "fld.choices.fractions",
+        "x.fld.choices.square.solution"
       ],
-      "note": "#469.",
       "print": {
         "fault": "reported",
-        "note": "When b is the constant c the relation is a² = c²t², not ct². The factorisation (x−t)² takes place over Z/2(t), not over Z/2."
+        "note": "The factorisation uses the rational function field in t. The coefficient simplification is valid since c² = c in the two-element field."
       },
       "proof": {
         "compare": "different",
@@ -2025,8 +1919,7 @@
       "atoms": [
         "fld.cubic.shift"
       ],
-      "note": "#470.",
-      "gap": "Partial: `fld.cubic.shift`. Held for the coefficients of a shifted cubic only."
+      "gap": "Held for the coefficients of a shifted cubic only."
     },
     {
       "ticket": 470,
@@ -2042,8 +1935,7 @@
         "ring.reduction.test",
         "ring.reduction.top"
       ],
-      "note": "#470.",
-      "gap": "Partial: `ring.reduction.test`, `ring.reduction.top`. Held for reduction from Z modulo a prime, for primitive polynomials. Proof: no proof held.",
+      "gap": "Held for reduction from Z modulo a prime, for primitive polynomials.",
       "print": {
         "fault": "reported",
         "note": "p must be nonconstant, as the definition of degreewise irreducible asks."
@@ -2067,8 +1959,7 @@
         "ring.reduction.top",
         "ring.reduction.degree"
       ],
-      "note": "#470.",
-      "gap": "Partial: `ring.reduction.test`, `ring.reduction.top`, `ring.reduction.degree`. Held over Z; the version over an integral domain is missing.",
+      "gap": "Held over Z; the version over an integral domain is missing.",
       "print": {
         "fault": "reported",
         "note": "Called localization; it is reduction modulo p."
@@ -2088,7 +1979,6 @@
       "about": "x³+6x²+5x+1 is irreducible over Z, because it has no root modulo 3.",
       "status": "missing",
       "atoms": [],
-      "note": "#470.",
       "gap": "x³+6x²+5x+1 is irreducible over Z, because it has no root modulo 3."
     },
     {
@@ -2104,8 +1994,7 @@
       "atoms": [
         "ring.reduction.converse"
       ],
-      "note": "#470.",
-      "gap": "Partial: `ring.reduction.converse`. Our refuted claim concerns one prime at a time; a single polynomial that fails at all primes is missing. Proof: no proof held.",
+      "gap": "Our refuted claim concerns one prime at a time; a single polynomial that fails at all primes is missing.",
       "print": {
         "fault": "reported",
         "note": "The first way of writing it is printed as (x²)²−(−1)², which is x⁴−1. It should be (x²)²−(−1). The irreducibility over Z considers only two quadratic factors; a linear factor is excluded because there is no real root."
@@ -2127,7 +2016,6 @@
       "atoms": [
         "ring.reduction.eisenstein"
       ],
-      "note": "#471.",
       "print": {
         "fault": "reported",
         "note": "The step from \"power of x\" to \"zero constant term\" needs both factors to keep positive degree modulo p. It follows because degrees add up to n and neither may exceed the original one; the text does not say so."
@@ -2153,8 +2041,7 @@
         "fld.draw.tests",
         "ring.reduction.eisenstein"
       ],
-      "note": "#471.",
-      "gap": "Partial: `fld.draw.tests`, `ring.reduction.eisenstein`. Stated over Z at the prime 2, as a quoted test. Proof: no proof held.",
+      "gap": "Stated over Z at the prime 2, as a quoted test.",
       "print": {
         "fault": "reported",
         "note": "Primitive was defined through gcds over a UFD. Over an integral domain it must mean that only units divide all the coefficients."
@@ -2176,8 +2063,7 @@
       "atoms": [
         "fld.draw.quartic"
       ],
-      "note": "#471.",
-      "gap": "Partial: `fld.draw.quartic`. Another polynomial, at the prime 2. Proof: no proof held.",
+      "gap": "Another polynomial, at the prime 2.",
       "proof": {
         "compare": "not-held"
       }
@@ -2193,7 +2079,6 @@
       "about": "Eisenstein applied to a polynomial in two variables with the prime y²+3 of R[y].",
       "status": "missing",
       "atoms": [],
-      "note": "#471.",
       "gap": "Eisenstein applied to a polynomial in two variables with the prime y²+3 of R[y]."
     },
     {
@@ -2209,8 +2094,7 @@
       "atoms": [
         "fld.choices.binomial"
       ],
-      "note": "#471.",
-      "gap": "Partial: `fld.choices.binomial`. A different criterion, for prime exponents over a field, quoted. Proof: no proof held.",
+      "gap": "A different criterion, for prime exponents over a field, quoted.",
       "proof": {
         "compare": "not-held"
       }
@@ -2226,7 +2110,6 @@
       "about": "The prime factorisation of a fraction does not depend on the numerator and denominator chosen.",
       "status": "missing",
       "atoms": [],
-      "note": "#464.",
       "gap": "The prime factorisation of a fraction does not depend on the numerator and denominator chosen.",
       "task": "none",
       "answer": {
@@ -2248,7 +2131,6 @@
       "about": "When the quadratic formula holds over a commutative ring.",
       "status": "missing",
       "atoms": [],
-      "note": "#425.",
       "gap": "When the quadratic formula holds over a commutative ring.",
       "print": {
         "fault": "reported",
@@ -2275,7 +2157,6 @@
       "about": "Solve x²+x = 0 over Z/15 by the quadratic formula: four solutions 0, 5, 9, 14.",
       "status": "missing",
       "atoms": [],
-      "note": "#425.",
       "gap": "Solve x²+x = 0 over Z/15 by the quadratic formula: four solutions 0, 5, 9, 14.",
       "task": "none",
       "answer": {
@@ -2298,7 +2179,6 @@
       "about": "Solve 3x²+x+1 = 0 over Z/15.",
       "status": "missing",
       "atoms": [],
-      "note": "#425.",
       "gap": "Solve 3x²+x+1 = 0 over Z/15.",
       "print": {
         "fault": "reported",
@@ -2327,8 +2207,7 @@
       "atoms": [
         "ring.content.domain"
       ],
-      "note": "#424.",
-      "gap": "Partial: `ring.content.domain`. Held for one variable; the induction is not written. Proof: no proof held. Problem: not set.",
+      "gap": "Held for one variable; the induction is not written.",
       "task": "none",
       "answer": {
         "pdf": [
@@ -2349,7 +2228,6 @@
       "about": "Z[x] is not a principal ideal domain, because the ideal generated by x and 2 is not principal.",
       "status": "missing",
       "atoms": [],
-      "note": "#424.",
       "gap": "Z[x] is not a principal ideal domain, because the ideal generated by x and 2 is not principal.",
       "print": {
         "fault": "reported",
@@ -2375,7 +2253,6 @@
       "about": "F[x] is Euclidean but F[x,y] is not a principal ideal domain, so being Euclidean is not inherited.",
       "status": "missing",
       "atoms": [],
-      "note": "#424.",
       "gap": "F[x] is Euclidean but F[x,y] is not a principal ideal domain, so being Euclidean is not inherited.",
       "task": "none",
       "answer": {
@@ -2397,7 +2274,6 @@
       "about": "For n > 1 the polynomial ring in n variables over a field is not a principal ideal domain.",
       "status": "missing",
       "atoms": [],
-      "note": "#424.",
       "gap": "For n > 1 the polynomial ring in n variables over a field is not a principal ideal domain.",
       "task": "none",
       "answer": {
@@ -2419,7 +2295,6 @@
       "about": "A commutative ring has division with remainder in R[x] exactly when it is a field.",
       "status": "missing",
       "atoms": [],
-      "note": "#425.",
       "gap": "A commutative ring has division with remainder in R[x] exactly when it is a field.",
       "print": {
         "fault": "reported",
@@ -2445,7 +2320,6 @@
       "about": "If f = gh over a field E and two of the three have coefficients in a subfield F, so has the third.",
       "status": "missing",
       "atoms": [],
-      "note": "#441.",
       "gap": "If f = gh over a field E and two of the three have coefficients in a subfield F, so has the third.",
       "print": {
         "fault": "reported",
@@ -2471,7 +2345,6 @@
       "about": "Two polynomials satisfy a nontrivial relation ap+bq = 0 with small degrees exactly when they are not relatively prime.",
       "status": "missing",
       "atoms": [],
-      "note": "#441.",
       "gap": "Two polynomials satisfy a nontrivial relation ap+bq = 0 with small degrees exactly when they are not relatively prime.",
       "print": {
         "fault": "reported",
@@ -2497,7 +2370,6 @@
       "about": "Check that the class of x is a root in the quotient.",
       "status": "missing",
       "atoms": [],
-      "note": "#467.",
       "gap": "Check that the class of x is a root in the quotient.",
       "task": "none",
       "answer": {
@@ -2519,7 +2391,6 @@
       "about": "x³+3x²+5x+2 is irreducible over Q.",
       "status": "missing",
       "atoms": [],
-      "note": "#470.",
       "gap": "x³+3x²+5x+2 is irreducible over Q.",
       "print": {
         "fault": "reported",
@@ -2545,7 +2416,6 @@
       "about": "x³+3x²−6x+9 is irreducible over Q.",
       "status": "missing",
       "atoms": [],
-      "note": "#470.",
       "gap": "x³+3x²−6x+9 is irreducible over Q.",
       "print": {
         "fault": "reported",
@@ -2571,7 +2441,6 @@
       "about": "x⁴−x+1 is irreducible over Q.",
       "status": "missing",
       "atoms": [],
-      "note": "#470.",
       "gap": "x⁴−x+1 is irreducible over Q.",
       "task": "none",
       "answer": {
@@ -2593,7 +2462,6 @@
       "about": "x⁴+8x³+28x²+48x+34 is irreducible over Q, by Eisenstein at 2.",
       "status": "missing",
       "atoms": [],
-      "note": "#471.",
       "gap": "x⁴+8x³+28x²+48x+34 is irreducible over Q, by Eisenstein at 2.",
       "task": "none",
       "answer": {
@@ -2615,7 +2483,6 @@
       "about": "Find an irreducible cubic over Z/3.",
       "status": "missing",
       "atoms": [],
-      "note": "#470.",
       "gap": "Find an irreducible cubic over Z/3.",
       "task": "none",
       "answer": {
@@ -2637,7 +2504,6 @@
       "about": "x²+y²−1 is irreducible in Q[x,y].",
       "status": "missing",
       "atoms": [],
-      "note": "#471.",
       "gap": "x²+y²−1 is irreducible in Q[x,y].",
       "print": {
         "fault": "reported",
@@ -2666,8 +2532,7 @@
         "ring.witt.prime",
         "fld.cube.cyclotomic"
       ],
-      "note": "#471.",
-      "gap": "Partial: `ring.witt.prime`, `fld.cube.cyclotomic`. We identify it as a cyclotomic polynomial and quote irreducibility for p = 3; no proof. Proof: no proof held. Problem: not set.",
+      "gap": "We identify it as a cyclotomic polynomial and quote irreducibility for p = 3; no proof.",
       "task": "none",
       "answer": {
         "pdf": [
@@ -2688,7 +2553,6 @@
       "about": "For a prime p, x^n+px+p² is irreducible over Z.",
       "status": "missing",
       "atoms": [],
-      "note": "#471.",
       "gap": "For a prime p, x^n+px+p² is irreducible over Z.",
       "print": {
         "fault": "reported",
@@ -2717,8 +2581,7 @@
         "fld.cube.unity",
         "fld.cube.degrees"
       ],
-      "note": "#468.",
-      "gap": "Partial: `fld.cube.unity`, `fld.cube.degrees`. Q(ζ) is held; its description as Q(i√3) and the task are not. Proof: no proof held. Problem: not set.",
+      "gap": "Q(ζ) is held; its description as Q(i√3) and the task are not.",
       "task": "none",
       "answer": {
         "pdf": [
@@ -2739,7 +2602,6 @@
       "about": "Prove the vanishing theorem in several variables, and explain why infinitely many zeros are not enough.",
       "status": "missing",
       "atoms": [],
-      "note": "#463.",
       "gap": "Prove the vanishing theorem in several variables, and explain why infinitely many zeros are not enough.",
       "print": {
         "fault": "reported",
@@ -2765,7 +2627,6 @@
       "about": "x⁴+2 and x⁴−2 have the same splitting field over Q.",
       "status": "missing",
       "atoms": [],
-      "note": "#468.",
       "gap": "x⁴+2 and x⁴−2 have the same splitting field over Q.",
       "print": {
         "fault": "reported",
@@ -2792,7 +2653,6 @@
       "about": "There are (p³−p)/3 monic irreducible cubics over Z/p, counted through the reducible ones.",
       "status": "missing",
       "atoms": [],
-      "note": "#470.",
       "gap": "There are (p³−p)/3 monic irreducible cubics over Z/p, counted through the reducible ones.",
       "task": "none",
       "answer": {
@@ -2814,7 +2674,6 @@
       "about": "Two equal fractions of polynomials in lowest terms over a UFD have associate numerators and associate denominators.",
       "status": "missing",
       "atoms": [],
-      "note": "#465.",
       "gap": "Two equal fractions of polynomials in lowest terms over a UFD have associate numerators and associate denominators.",
       "print": {
         "fault": "reported",
@@ -2840,7 +2699,6 @@
       "about": "Find a polynomial with the same distinct roots as p, all of them simple.",
       "status": "missing",
       "atoms": [],
-      "note": "#469.",
       "gap": "Find a polynomial with the same distinct roots as p, all of them simple.",
       "print": {
         "fault": "reported",
@@ -2866,7 +2724,6 @@
       "about": "A reducible polynomial of degree n over Q has a nonconstant factor of degree at most n/2.",
       "status": "missing",
       "atoms": [],
-      "note": "#470.",
       "gap": "A reducible polynomial of degree n over Q has a nonconstant factor of degree at most n/2.",
       "task": "none",
       "answer": {
@@ -2888,7 +2745,6 @@
       "about": "The values of an integer factor at 0, 1, ..., d divide the values of the polynomial there.",
       "status": "missing",
       "atoms": [],
-      "note": "#470.",
       "gap": "The values of an integer factor at 0, 1, ..., d divide the values of the polynomial there.",
       "print": {
         "fault": "reported",
@@ -2914,7 +2770,6 @@
       "about": "Kronecker's method for factoring over Q, applied to 1−x−x²−2x³ = (1−2x)(1+x+x²).",
       "status": "missing",
       "atoms": [],
-      "note": "#470.",
       "gap": "Kronecker's method for factoring over Q, applied to 1−x−x²−2x³ = (1−2x)(1+x+x²).",
       "print": {
         "fault": "reported",
@@ -2940,7 +2795,6 @@
       "about": "The reciprocal polynomial, with coefficients in reverse order, and self-reciprocal polynomials.",
       "status": "missing",
       "atoms": [],
-      "note": "#472.",
       "gap": "The reciprocal polynomial, with coefficients in reverse order, and self-reciprocal polynomials.",
       "print": {
         "fault": "reported",
@@ -2958,7 +2812,6 @@
       "about": "A nonzero α is a root of f exactly when 1/α is a root of its reciprocal.",
       "status": "missing",
       "atoms": [],
-      "note": "#472.",
       "gap": "A nonzero α is a root of f exactly when 1/α is a root of its reciprocal.",
       "print": {
         "fault": "reported",
@@ -2984,7 +2837,6 @@
       "about": "The reciprocal of an irreducible polynomial with nonzero constant term is irreducible.",
       "status": "missing",
       "atoms": [],
-      "note": "#472.",
       "gap": "The reciprocal of an irreducible polynomial with nonzero constant term is irreducible.",
       "task": "none",
       "answer": {
@@ -3006,7 +2858,6 @@
       "about": "Eisenstein read backwards: p divides every coefficient but the constant one, and p² does not divide the leading one.",
       "status": "missing",
       "atoms": [],
-      "note": "#472.",
       "gap": "Eisenstein read backwards: p divides every coefficient but the constant one, and p² does not divide the leading one.",
       "print": {
         "fault": "reported",
@@ -3032,7 +2883,6 @@
       "about": "A self-reciprocal irreducible polynomial other than 1+x has even degree.",
       "status": "missing",
       "atoms": [],
-      "note": "#472.",
       "gap": "A self-reciprocal irreducible polynomial other than 1+x has even degree.",
       "print": {
         "fault": "reported",
@@ -3058,7 +2908,6 @@
       "about": "A self-reciprocal product of two irreducibles: either each factor is ± its own reciprocal, with the same sign.",
       "status": "missing",
       "atoms": [],
-      "note": "#472.",
       "gap": "A self-reciprocal product of two irreducibles: either each factor is ± its own reciprocal, with the same sign.",
       "task": "none",
       "answer": {
@@ -3080,7 +2929,6 @@
       "about": "Or each factor is a constant times the reciprocal of the other, with inverse constants.",
       "status": "missing",
       "atoms": [],
-      "note": "#472.",
       "gap": "Or each factor is a constant times the reciprocal of the other, with inverse constants.",
       "print": {
         "fault": "reported",

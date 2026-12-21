@@ -313,7 +313,7 @@ def page(edition, record, known, proofs):
                 remarks.append({"set": "Question to the reader: set", "part": "**Question to the reader:** set in part",
                                 "none": "**Question to the reader:** not set"}[asked["state"]]
                                + (f" by {asking}" if asking else "") + (f". {cell(asked['note'].rstrip('.'))}" if "note" in asked else "") + ".")
-            if "gap" in e:
+            if "gap" in e and e["gap"] != e["about"]:
                 remarks.append(f"Gap: {e['gap']}")
             if "print" in e:
                 fixed = ", ".join(atom_link(a, known) for a in e["print"].get("corrected", []))
@@ -321,6 +321,8 @@ def page(edition, record, known, proofs):
                 remarks.append(f"In print ({e['print']['fault']}{where}): {e['print']['note']}" + (f" Corrected in {fixed}." if fixed else ""))
             if "record" in e:
                 remarks.append(f"Source map: [{e['record']}](../../sources/{e['record']}.json).")
+            if "ticket" in e:
+                remarks.append(f"#{e['ticket']}.")
             remarks.append(e.get("note", ""))
             links = "<br>".join(atom_link(a, known) for a in e["atoms"])
             lines.append(f"| <a id=\"{e['id']}\"></a>{label(edition, e)} | {pages(edition, e['pdf'])} | {cell(e['about'])} | {STATUS[e['status']]} "

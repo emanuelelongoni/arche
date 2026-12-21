@@ -9,15 +9,15 @@ run `python3 tools/book_index.py --write` and `python3 tools/book_index.py --che
 
 ## Reading the matches
 
-These are the initial judgments from the 64 tables under #408. Exact means the
+The 64 tables under #408 are the baseline, revised after review in #598. Exact means the
 same hypotheses and conclusion, possibly in one clause. Stronger requires a
 specialisation. Partial may cover only one implication or a related example.
 Missing records a search that found no match. A match can concern the corrected
-claim. The 243 reports about the print still need checking by the owning tickets.
+claim. Each ticket should check its print reports against the pages.
 A statement match alone does not set an exercise or establish a proof route.
 
-The route columns count only comparisons supplied in the tables. Pending means
-that the table gave no comparison. Links alongside a comparison identify the
+The route columns count recorded comparisons only. Pending means
+the route still needs checking. Links alongside a comparison identify the
 ticket's matches, which may be statements or problems rather than separate proofs.
 A blue answer is located at exercise level. Its page span applies to the whole
 response and does not imply that it solves each part. A source map links to an
@@ -27,22 +27,22 @@ passage carries the link.
 <!-- table -->
 | Chapter | Entries | Exact | Stronger | Partial | Missing | Exercise parts that a problem atom sets | Printed proofs held by the same route | Printed answers held by the same route | Closest match has a linked Lean certificate | Closest match has Lean named only in a comment | Faults in print |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| [1. Ring operations and subrings](chapter-1.md) | 157 | 24 | 22 | 40 | 71 | 4 of 37 | 5 of 16 | 7 of 10 | 19 of 157 | 23 of 157 | 33 |
-| [2. Ideals and quotients](chapter-2.md) | 133 | 14 | 0 | 31 | 88 | 1 of 38 | 9 of 22 | 3 of 6 | 17 of 133 | 2 of 133 | 42 |
+| [1. Ring operations and subrings](chapter-1.md) | 157 | 23 | 21 | 43 | 70 | 4 of 37 | 5 of 16 | 7 of 10 | 20 of 157 | 23 of 157 | 33 |
+| [2. Ideals and quotients](chapter-2.md) | 133 | 13 | 0 | 32 | 88 | 1 of 38 | 9 of 22 | 3 of 6 | 17 of 133 | 2 of 133 | 42 |
 | [3. Ring maps and congruences](chapter-3.md) | 60 | 5 | 2 | 31 | 22 | 0 of 27 | 1 of 11 | 1 of 9 | 10 of 60 | 3 of 60 | 14 |
-| [4. Domains and fractions](chapter-4.md) | 101 | 10 | 5 | 33 | 53 | 0 of 30 | 4 of 12 | 0 of 8 | 23 of 101 | 8 of 101 | 34 |
+| [4. Domains and fractions](chapter-4.md) | 101 | 10 | 4 | 34 | 53 | 0 of 30 | 4 of 12 | 0 of 8 | 23 of 101 | 8 of 101 | 34 |
 | [5. Factorisation and Euclidean norms](chapter-5.md) | 81 | 3 | 1 | 17 | 60 | 0 of 18 | 3 of 14 | 0 of 2 | 4 of 81 | 1 of 81 | 29 |
-| [6. Polynomials](chapter-6.md) | 149 | 17 | 2 | 46 | 84 | 0 of 35 | 5 of 33 | 0 of 3 | 26 of 149 | 3 of 149 | 55 |
+| [6. Polynomials](chapter-6.md) | 149 | 15 | 1 | 48 | 85 | 0 of 35 | 5 of 33 | 0 of 3 | 26 of 149 | 3 of 149 | 55 |
 | [7. Chain conditions](chapter-7.md) | 52 | 7 | 3 | 4 | 38 | 1 of 12 | 3 of 5 | 2 of 2 | 8 of 52 | 0 of 52 | 11 |
-| [Appendix A. Background](chapter-A.md) | 29 | 22 | 0 | 5 | 2 | 0 of 0 | 3 of 7 | 0 of 0 | 6 of 29 | 0 of 29 | 4 |
-| [Appendix B. Ordered sets](chapter-B.md) | 67 | 63 | 1 | 3 | 0 | 18 of 20 | 13 of 16 | 0 of 0 | 1 of 67 | 2 of 67 | 18 |
-| [Front and back matter](chapter-F.md) | 7 | 4 | 0 | 2 | 1 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 7 | 0 of 7 | 3 |
-| **Whole book** | 836 | 169 | 36 | 212 | 419 | 24 of 217 | 46 of 136 | 13 of 40 | 114 of 836 | 42 of 836 | 243 |
+| [Appendix A. Background](chapter-A.md) | 29 | 22 | 2 | 3 | 2 | 0 of 0 | 3 of 7 | 0 of 0 | 6 of 29 | 0 of 29 | 4 |
+| [Appendix B. Ordered sets](chapter-B.md) | 67 | 57 | 4 | 5 | 1 | 18 of 20 | 15 of 15 | 0 of 0 | 2 of 67 | 2 of 67 | 17 |
+| [Front and back matter](chapter-F.md) | 7 | 0 | 0 | 6 | 1 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 7 | 0 of 7 | 3 |
+| **Whole book** | 836 | 155 | 38 | 223 | 420 | 24 of 217 | 48 of 135 | 13 of 40 | 116 of 836 | 42 of 836 | 242 |
 <!-- /table -->
 
 ## Conventions
 
-* **Associates** differ by a unit factor. Mutual divisibility alone can be weaker.
+* **Associates** differ by a unit factor. Mutual divisibility alone can be weaker. The existing `ring.factors.associates` uses that weaker convention. Check the meaning before citing it (#420).
 * **Relatively prime** nonzero elements have only units as common divisors. Check for a Bézout hypothesis before concluding that they generate the unit ideal.
 * **Zero divisors** exclude zero. A nonzero element can annihilate a nonzero factor on either side. Check which side the element occupies.
 * **Simple** excludes proper nonzero two-sided ideals. Roman adds nonzeroness separately in the field criterion. Check it when using a definition that excludes the zero ring.
@@ -65,76 +65,46 @@ exercise entries include subtasks. F collects seven units outside the chapters.
 
 ## Cluster plan
 
-#409 and #475 work across the index and add no atoms. Each destination is for
-new material. Keep held atoms in place. The counts at planning time cover
-distinct untitled ring, field, linear algebra and geometry IDs including problems.
-The last column assigns each ID once in #408 order, which differs from numeric order.
-Group citations and techniques are excluded. Allow space for separate arguments
-and solutions. Split a topic before its inventory would exceed about 150 atoms.
+#409 and #475 add no atoms. Each row assigns new work to one topic. Existing
+atoms stay where they are. In particular, keep the seven atoms of `ring-coprime`
+in place. Plan no additions to `forced-maps` (36) or `wedderburn` (104) unless
+a unit belongs specifically to their subject. The families in #443 belong in
+`ordered-sets` because indexed sets and their products require no group operation.
 
-| Ticket | Destination | Untitled held atoms | First here |
-|---|---|---|---|
-| #410 | ring-identities | 11 | 11 |
-| #411 | sequence-rings | 2 | 2 |
-| #412 | ring-units | 0 | 0 |
-| #413 | power-series | 6 | 6 |
-| #414 | residues | 1 | 1 |
-| #415 | zero-divisors | 9 | 6 |
-| #416 | ring-idempotents | 2 | 2 |
-| #417 | subrings | 9 | 9 |
-| #418 | integer-divisibility | 4 | 4 |
-| #419 | ring-divisibility | 2 | 2 |
-| #420 | ring-associates | 1 | 0 |
-| #421 | ring-characteristic | 3 | 3 |
-| #422 | ring-maps | 3 | 3 |
-| #423 | ring-ideals | 4 | 2 |
-| #424 | polynomial-degree | 11 | 4 |
-| #425 | polynomial-division | 1 | 1 |
-| #426 | quotient-rings | 2 | 2 |
-| #427 | ring-images | 3 | 1 |
-| #428 | ideal-generation | 10 | 9 |
-| #429 | maximal-ideals | 2 | 1 |
-| #430 | principal-ideals | 5 | 3 |
-| #431 | ring-isomorphisms | 3 | 2 |
-| #432 | local-rings | 0 | 0 |
-| #433 | ring-coprime | 4 | 3 |
-| #434 | ring-spectrum | 6 | 6 |
-| #435 | ideal-correspondence | 1 | 1 |
-| #436 | ring-crt | 5 | 1 |
-| #437 | quadratic-domains | 16 | 5 |
-| #438 | ring-factors | 8 | 3 |
-| #439 | domain-gcd | 3 | 2 |
-| #440 | bezout-domains | 2 | 0 |
-| #441 | polynomial-gcd | 1 | 1 |
-| #442 | polynomial-interpolation | 0 | 0 |
-| #443 | set-families | 3 | 3 |
-| #444 | matrix-ideals | 4 | 4 |
-| #445 | ring-spectrum | 3 | 1 |
-| #446 | jacobson-radical | 2 | 1 |
-| #447 | ideal-chains | 11 | 6 |
-| #448 | hilbert-basis | 0 | 0 |
-| #449 | artinian-radical | 1 | 0 |
-| #450 | artinian-structure | 0 | 0 |
-| #451 | artinian-length | 0 | 0 |
-| #452 | gcd-domains | 1 | 0 |
-| #453 | fraction-fields | 12 | 11 |
-| #454 | localisation | 4 | 0 |
-| #455 | unique-factorisation | 2 | 1 |
-| #456 | ring-factors | 5 | 4 |
-| #457 | ring-euclid | 4 | 3 |
-| #458 | euclidean-algorithm | 2 | 1 |
-| #459 | quadratic-norms | 1 | 0 |
-| #460 | universal-side-divisors | 0 | 0 |
-| #461 | non-euclidean-pids | 3 | 0 |
-| #462 | gaussian-primes | 3 | 1 |
-| #463 | polynomial-functions | 2 | 2 |
-| #464 | ring-content | 7 | 1 |
-| #465 | gauss-lemma | 10 | 6 |
-| #467 | root-extensions | 9 | 7 |
-| #468 | ring-splitting | 19 | 16 |
-| #469 | multiple-roots | 10 | 6 |
-| #470 | ring-reduction | 5 | 5 |
-| #471 | eisenstein | 6 | 5 |
-| #472 | reciprocal-polynomials | 0 | 0 |
-| #473 | order-extrema | 1 | 0 |
-| #474 | lattice-operations | 0 | 0 |
+The two numbers after each ticket count **untitled atoms in its original table /
+those first reached here** in #408 order. These are distinct ring, field,
+linear algebra and geometry IDs within each ticket, including problems.
+Group citations and techniques are excluded. There are 180 first assignments.
+
+“Now” counts atom files before the chapter work. To estimate the final size,
+allow a problem and solution for each exercise still to set, one atom for each
+partial or missing unnumbered item, and two for each other partial or missing
+unit. Allow one further proof where a held result lacks the printed route.
+Count each unit once. These estimates may change through reuse or splitting.
+Revisit the topic boundary before a cluster passes about 150 atoms.
+
+| Cluster | Tickets (untitled / first) | Now | Estimated final |
+|---|---|---:|---:|
+| `ring-identities` | #410 (11/11), #412 (0/0), #421 (3/3) | 8 | 73 |
+| `zero-divisors` | #415 (9/6), #416 (2/2) | 37 | 63 |
+| `sequence-rings` | #411 (2/2), #413 (6/6) | 49 | 89 |
+| `residues` | #414 (1/1) | 52 | 70 |
+| `ring-maps` | #417 (9/9), #422 (3/3), #427 (3/1), #431 (3/2) | 0 | 80 |
+| `ring-divisibility` | #418 (4/4), #419 (2/2), #420 (1/0) | 0 | 32 |
+| `ring-ideals` | #423 (4/2), #428 (10/9), #430 (5/3), #444 (4/4) | 0 | 68 |
+| `quotient-rings` | #426 (2/2), #435 (1/1) | 0 | 40 |
+| `maximal-ideals` | #429 (2/1), #432 (0/0), #446 (2/1) | 0 | 52 |
+| `ring-spectrum` | #434 (6/6), #445 (3/1) | 33 | 80 |
+| `ring-crt` | #433 (4/3), #436 (5/1) | 8 | 39 |
+| `quadratic-rings` | #437 (16/5), #459 (1/0), #462 (3/1) | 0 | 61 |
+| `ring-factors` | #438 (8/3), #455 (2/1), #456 (5/4) | 6 | 60 |
+| `gcd-domains` | #439 (3/2), #440 (2/0), #452 (1/0) | 0 | 77 |
+| `fractions` | #453 (12/11), #454 (4/0) | 0 | 30 |
+| `ring-euclid` | #457 (4/3), #458 (2/1), #460 (0/0), #461 (3/0) | 5 | 76 |
+| `polynomial-rings` | #424 (11/4), #425 (1/1), #441 (1/1), #442 (0/0), #463 (2/2) | 0 | 78 |
+| `ring-content` | #464 (7/1), #465 (10/6) | 29 | 71 |
+| `ring-splitting` | #467 (9/7), #468 (19/16), #469 (10/6) | 28 | 90 |
+| `ring-reduction` | #470 (5/5), #471 (6/5), #472 (0/0) | 28 | 82 |
+| `ideal-chains` | #447 (11/6), #448 (0/0) | 46 | 74 |
+| `artinian-rings` | #449 (1/0), #450 (0/0), #451 (0/0) | 0 | 50 |
+| `ordered-sets` | #443 (3/3), #473 (1/0), #474 (0/0) | 0 | 20 |

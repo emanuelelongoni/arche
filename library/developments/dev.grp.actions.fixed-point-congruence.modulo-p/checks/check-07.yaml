@@ -1,0 +1,31 @@
+id: dev.grp.actions.fixed-point-congruence.modulo-p.check-07
+development: dev.grp.actions.fixed-point-congruence.modulo-p
+about:
+  atom: grp.actions.false-congruence-for-any-group
+capability: explain
+form: choice
+question: |-
+  The false claim says: if a prime $p$ divides $|G|$, then $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$ for every action of $G$ on a finite set $X$. Each line below gives a group of order $6$, an action, and a prime dividing $6$. Select every line that is a witness against the claim: one in which the congruence fails. Here $C_6 = \langle g \rangle$ is a cyclic group of order $6$.
+choice:
+  multiple: true
+  options:
+  - "$S_3$ permuting the points $1, 2, 3$, with $p = 2$"
+  - "$S_3$ permuting the points $1, 2, 3$, with $p = 3$"
+  - "$C_6$ acting on its own six elements by left multiplication, with $p = 2$"
+  - "$C_6$ acting on two points, $g$ exchanging them, with $p = 3$"
+  - "$C_6$ acting on two points, $g$ exchanging them, with $p = 2$"
+  answer: [0, 3]
+explanation: |-
+  None of these five actions has a fixed point, so in each the congruence asks whether $p$ divides the number of points.
+
+  $S_3$ on three points: $3$ is not a multiple of $2$, so the first line is a witness; it is the one shown in the text. But $3$ is a multiple of $3$, so with $p = 3$ the congruence holds for this action.
+
+  $C_6$ on itself: left multiplication by an element other than $e$ fixes no element, and $6$ is a multiple of $2$. The congruence holds.
+
+  $C_6$ on two points: the rule $g^k \cdot x$, with $g$ exchanging the points, is well defined because exchanging six times is the identity. Neither point is fixed. $2$ is not a multiple of $3$, so with $p = 3$ this is a witness. With $p = 2$ the congruence holds.
+
+  In each witness there is an orbit whose size is greater than $1$ and is not a multiple of $p$: size $3$ for $p = 2$, size $2$ for $p = 3$. A line on which the congruence holds proves nothing about the claim, which speaks of every action.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be decided: for Equiv.Perm (Fin 3) acting on Fin 3, no point is fixed by the whole group, 3 ≢ 0 mod 2 and 3 ≡ 0 mod 3; for ZMod 6 acting on itself by translation, no point is fixed and 6 ≡ 0 mod 2; for ZMod 6 acting on Fin 2 with 1 acting as the swap (a well-defined action), no point is fixed, 2 ≢ 0 mod 3 and 2 ≡ 0 mod 2. In each case p divides 6."

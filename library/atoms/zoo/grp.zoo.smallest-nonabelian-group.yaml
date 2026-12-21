@@ -2,12 +2,27 @@ id: grp.zoo.smallest-nonabelian-group
 kind: statement
 cluster: zoo
 status: draft
-body: The smallest order of a nonabelian group is six, and every nonabelian group of order six is isomorphic
-  to S₃.
+body: |-
+  *Least order*
+
+  Every group of order less than $6$ is abelian, and $S_3$ is nonabelian of order $6$.
+
+  *Uniqueness*
+
+  If $G$ is nonabelian and $|G|=6$, then $G\cong S_3$.
 source:
   path: migration/source/groups/zoo/plan.yaml
 references: []
 requires:
-- atom: grp.foundations.abelian-group
-  reason: The statement distinguishes groups by commutativity.
+- atom: grp.foundations.group
   capability: read
+  reason: The order is the number of group elements.
+title: The smallest nonabelian group
+gist: The first nonabelian order is six, with just one isomorphism type.
+parts:
+- id: minimum
+  title: Least order
+  reason: A lower bound and an example establish minimality.
+- id: uniqueness
+  title: Uniqueness
+  reason: Once the least order is known one can ask how many examples realise it.

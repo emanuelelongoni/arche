@@ -83,8 +83,8 @@ export function md(source: string, options: RenderOptions = {}): string {
     .replace(/<\/table>/g, "</table></div>")
     .replace(/<ul>(?=\s*<li>(?:<p>)?<span class="pl">)/g, '<ul class="items">');
   return html.replace(/<p>\s*@@M(\d+)@@\s*<\/p>|@@M(\d+)@@([,.;:?!)]*)/g, (_, a?: string, b?: string, stop?: string) =>
-    // A comma after a formula must not begin the next line.
-    stop ? `<span class="nb">${math[Number(b)]}${stop}</span>` : math[Number(a ?? b)],
+    // A comma after a formula goes into its last box, so that it cannot begin the next line.
+    stop ? math[Number(b)].replace(/(<\/span><\/span><\/span>)$/, `<span class="stop">${stop}</span>$1`) + (math[Number(b)].endsWith("</span></span></span>") ? "" : stop) : math[Number(a ?? b)],
   );
 }
 

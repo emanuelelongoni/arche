@@ -5,3 +5,11 @@ import Arche.Developments.ProductFormulaAmbiguity.Check04
 import Arche.Developments.ProductFormulaAmbiguity.Check05
 import Arche.Developments.ProductFormulaAmbiguity.Check06
 import Arche.Developments.ProductFormulaAmbiguity.Check07
+import Arche.Developments.DoubleCosetsCount.Check01
+import Arche.Developments.DoubleCosetsCount.Check02
+import Arche.Developments.DoubleCosetsCount.Check03
+import Arche.Developments.DoubleCosetsCount.Check04
+import Arche.Developments.DoubleCosetsCount.Check05
+import Arche.Developments.DoubleCosetsCount.Check06
+import Arche.Developments.DoubleCosetsCount.Check07
+import Arche.Developments.DoubleCosetsCount.Check08

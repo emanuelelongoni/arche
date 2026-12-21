@@ -20,6 +20,7 @@ explanation: |-
 lean:
   path: lean/Arche/Developments/DoubleCosetsCount/Check07.lean
   declaration: Arche.Developments.DoubleCosetsCount.Check07.certificate
-  scope: "Decided in Equiv.Perm (Fin 4): with H the subgroup {1, c, c²} for the 3-cycle c = (1 2 3) (zero-based 0 1 2), the double cosets HgH for g in the alternating group are exactly two sets, one with 3 and one with 9 elements; and g = (1 2)(3 4) conjugates c to (1 4 2), which is not in H."
-  status: uncertified
-  written_by: pending
+  scope: "Decided in Equiv.Perm (Fin 4): with H the subgroup {1, c, c²} for the 3-cycle c = (1 2 3) (zero-based 0 1 2), the double cosets HgH for g in the alternating group (the permutations of sign 1, proved to be alternatingGroup (Fin 4), 12 in number) are exactly two sets, one with 3 and one with 9 elements; and g = (1 2)(3 4) conjugates c to (1 4 2), which is not in H."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

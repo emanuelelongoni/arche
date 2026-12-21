@@ -25,5 +25,6 @@ lean:
   path: lean/Arche/Developments/DoubleCosetsCount/Check02.lean
   declaration: Arche.Developments.DoubleCosetsCount.Check02.certificate
   scope: "Any group: for x in H ⊓ gKg⁻¹ (stated as g⁻¹xg in K), the pair (hx, g⁻¹x⁻¹gk) lies in H x K and has hx·g·(g⁻¹x⁻¹gk) = hgk; and conversely hgk = h'gk' with x = h⁻¹h' forces k' = g⁻¹x⁻¹gk. Each of the three other options is refuted by an instance in Equiv.Perm (Fin 3) with x in the overlap where (hx)·g·k' differs from hgk."
-  status: uncertified
-  written_by: pending
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

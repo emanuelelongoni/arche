@@ -22,5 +22,6 @@ lean:
   path: lean/Arche/Developments/DoubleCosetsCount/Check05.lean
   declaration: Arche.Developments.DoubleCosetsCount.Check05.certificate
   scope: "Any group: (h, k) in H x K satisfies h g k⁻¹ = g if and only if h lies in H ⊓ gKg⁻¹ (stated as g⁻¹hg in K) and k = g⁻¹hg; so the stabiliser is the first option, and x -> (x, g⁻¹xg) is injective onto it. Each of the three other options is refuted as a description of the stabiliser by an instance in Equiv.Perm (Fin 3)."
-  status: uncertified
-  written_by: pending
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

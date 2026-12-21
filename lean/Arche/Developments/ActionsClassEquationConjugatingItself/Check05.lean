@@ -103,11 +103,12 @@ lemma equation (rep : Finset G → G) (h : ∀ t ∈ big G, cl (rep t) = t) :
 theorem certificate (rep : Finset G → G) (h : ∀ t ∈ big G, cl (rep t) = t) :
     Nat.card G = ∑ t ∈ classes G, t.card ∧
     (∀ a : G, (cl a).card = 1 ↔ a ∈ center G) ∧
+    ((classes G).filter fun t => t.card = 1).card = Nat.card (center G) ∧
     Nat.card G = Nat.card (center G) + ∑ t ∈ big G, t.card ∧
     (∀ a g : G, g*a*g⁻¹ = a ↔ g ∈ centralizer ({a} : Set G)) ∧
     (∀ t ∈ big G, t.card = (centralizer {rep t}).index) ∧
     Nat.card G = Nat.card (center G) + ∑ t ∈ big G, (centralizer {rep t}).index :=
-  ⟨partition, single, splitSum, fun a g => by
+  ⟨partition, single, ones, splitSum, fun a g => by
     rw [mul_inv_eq_iff_eq_mul, mem_centralizer_singleton_iff]; rfl, fun t ht => by rw [← size, h t ht], equation rep h⟩
 
 #print axioms certificate

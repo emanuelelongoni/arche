@@ -207,6 +207,6 @@ So the term $|Z(G)|$ of the equation can be as small as $1$. Whether there are g
 
 ::problem x.grp.actions.class-equation.09
 
-Part (b) of the next problem is the inequality of section 5.
+Part (b) of the next problem extends the inequality of section 5, proved there for an element that is not central, to every class of a finite group that is not abelian.
 
 ::problem x.grp.actions.class-equation.14

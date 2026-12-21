@@ -38,7 +38,7 @@ $$|G| = p^n m, \qquad p \nmid m ,$$
 
 so that $p^n$ is the largest power of $p$ dividing $|G|$. A subgroup whose order is a power $p^j$ of $p$ has $j \le n$, because $p^j$ divides $p^n m$ and $p$ does not divide $m$. Is there a subgroup for which $j = n$?
 
-Cauchy's theorem found its subgroup by finding an element. That will not do here.
+Cauchy's theorem found its subgroup by finding an element. In general that cannot be done here.
 
 ::atom grp.sylow.false-element-of-full-p-power-order
 

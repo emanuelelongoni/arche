@@ -179,10 +179,11 @@ theorem certificate (G : Type u) [Group G] (n : ℕ) (hn : 0 < n) :
         Function.Bijective (ofQuotientStabilizer G x) ∧
         ∀ g : G, ∀ q, ofQuotientStabilizer G x (g • q) = g • ofQuotientStabilizer G x q) ∧
     (Has G n ↔ ∃ H : Subgroup G, H.index = n ∧ H.normalCore = ⊥) ∧
-    (Finite G → Has G (Nat.card G) ∧ Function.Injective (toPermHom G G)) ∧
+    (Finite G → Has G (Nat.card G) ∧ Function.Injective (toPermHom G G) ∧
+      ∀ g a : G, QuotientGroup.quotientBot (g • (a : G ⧸ (⊥ : Subgroup G))) = g*a) ∧
     (AnyAction G n ↔ Family G n) ∧
     (U.index = 2 ∧ V.index = 3 ∧ AnyAction C 5 ∧ ∀ m, 0 < m → Has C m → m = 6) :=
   ⟨fun H _ => s1 H, fun _X _ _ hx x f =>
-    ⟨(s2 G x f).1.trans hx,(s2 G x f).2⟩,s3 G n hn,fun _ => ⟨(s4 G).1,(s4 G).2.1⟩,⟨s6 hn,s5⟩,s7⟩
+    ⟨(s2 G x f).1.trans hx,(s2 G x f).2⟩,s3 G n hn,fun _ => s4 G,⟨s6 hn,s5⟩,s7⟩
 
 end Arche.Lessons.Actions.FaithfulDegrees

@@ -14,6 +14,9 @@ requires:
 - atom: grp.cosets.coset-equality
   capability: apply
   reason: Every point of a coset represents it.
+- atom: grp.cosets.poincare-cardinal
+  capability: read
+  reason: The same injection also gives the cardinal bound. The two implications are checked here directly.
 source:
   path: docs/commissions/uniform-fibres-atoms-round-2.md
   original: true
@@ -65,6 +68,8 @@ body: |-
 
   *Step 1.* The rule $g(H\cap K)\mapsto(gH,gK)$ is well defined and injective. Two representatives $g,u$ give the same pair exactly when $g^{-1}u$ belongs to both $H$ and $K$. This is precisely equality modulo $H\cap K$ by [[grp.cosets.intersection-of-cosets]].
 
+  The injection is the one giving the bound in [[grp.cosets.poincare-cardinal]].
+
   *Step 2.* The pair $(aH,bK)$ occurs exactly when $a^{-1}b\in HK$. If $\psi(g(H\cap K))=(aH,bK)$, then $gH=aH$ and $gK=bK$, so $g$ belongs to both cosets. Conversely, if $g\in aH\cap bK$, then [[grp.cosets.coset-equality]] gives both equalities, and $g(H\cap K)$ maps to the desired pair. By the meeting criterion of [[grp.cosets.intersection-of-cosets]] such a $g$ exists precisely when $a^{-1}b\in HK$.
 
   *Step 3.* The map is onto exactly when $HK=G$. If every pair occurs, take $a=e$ and allow $b$ to vary. Then every $b$ belongs to $HK$. Conversely if $HK=G$, the test holds for every $a,b$. $\blacksquare$
@@ -76,3 +81,4 @@ lean:
 references:
 - grp.cosets.coset-equality
 - grp.cosets.intersection-of-cosets
+- grp.cosets.poincare-cardinal

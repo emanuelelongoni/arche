@@ -16,7 +16,7 @@ relations:
   target: grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors
   reason: Inversion identifies a subgroup product with its reverse.
 - relation: catalogue-instance
-  target: grp.cosets.factorisation-criterion.proof-count-and-invert
+  target: grp.cosets.factorisation-reverses.proof-invert
   reason: Inverting the whole group reverses a factorisation.
 source:
   path: docs/commissions/uniform-fibres-atoms-round-2.md
@@ -26,7 +26,7 @@ details:
   cue: An equality or inclusion involves $HK$ for $H,K\le G$, but the desired expression involves $KH$.
   instances:
   - grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors
-  - grp.cosets.factorisation-criterion.proof-count-and-invert
+  - grp.cosets.factorisation-reverses.proof-invert
   near: []
 annotations:
   source_comparison:
@@ -55,10 +55,10 @@ body: |-
 
   *In use*
 
-  In [[grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors]], a subgroup $HK$ equals its inverse, hence equals $KH$. Even $HK\subseteq KH$ suffices for $HK=KH$, since inversion gives $KH\subseteq HK$. In [[grp.cosets.factorisation-criterion.proof-count-and-invert]], $HK=G$ gives $KH=G$ because $G^{-1}=G$.
+  In [[grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors]], a subgroup $HK$ equals its inverse, hence equals $KH$. Even $HK\subseteq KH$ suffices for $HK=KH$, since inversion gives $KH\subseteq HK$. In [[grp.cosets.factorisation-reverses.proof-invert]], $HK=G$ gives $KH=G$ because $G^{-1}=G$.
 steps:
 - id: invert
   output: Inversion replaces $HK$ by $KH$ throughout a set comparison.
 references:
-- grp.cosets.factorisation-criterion.proof-count-and-invert
+- grp.cosets.factorisation-reverses.proof-invert
 - grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors

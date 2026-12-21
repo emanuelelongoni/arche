@@ -31,6 +31,9 @@ relations:
 - relation: contrasts-with
   target: grp.cosets.false-product-size-divides-means-subgroup
   reason: An integer ratio need not count cosets of the product.
+- relation: illuminates
+  target: grp.cosets.index-of-intersection-product-cardinal
+  reason: The subgroup case has an unrestricted multiplicative form.
 source:
   path: docs/commissions/uniform-fibres-atoms-round-2.md
   original: true
@@ -55,7 +58,7 @@ body: |-
 
   *When the ratio is an index*
 
-  If $HK$ is a subgroup, the ratio is $[G:HK]$ and $[G:H][G:K]=[G:I][G:HK]$. Integrality alone does not ensure this interpretation. In the group of eight symmetries of a square the product in [[grp.cosets.false-product-size-divides-means-subgroup.witness]] has size four and fails closure. Its ratio is two.
+  If $HK$ is a subgroup, the ratio is $[G:HK]$ and $[G:H][G:K]=[G:I][G:HK]$. The product identity holds for arbitrary cardinal indices by [[grp.cosets.index-of-intersection-product-cardinal]]. The ratio used here requires finite orders. Integrality alone does not ensure this interpretation. In the group of eight symmetries of a square the product in [[grp.cosets.false-product-size-divides-means-subgroup.witness]] has size four and fails closure. Its ratio is two.
 
   *Two kinds of coprimality*
 
@@ -70,6 +73,7 @@ references:
 - grp.cosets.coprime-indices
 - grp.cosets.coprime-orders-meet-trivially
 - grp.cosets.false-product-size-divides-means-subgroup.witness
+- grp.cosets.index-of-intersection-product-cardinal
 - grp.cosets.lagrange
 - grp.cosets.poincare
 - grp.cosets.product-formula

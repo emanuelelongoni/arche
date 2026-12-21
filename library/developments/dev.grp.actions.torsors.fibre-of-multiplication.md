@@ -116,7 +116,7 @@ Two further instances will be familiar. The first is the one of which all the ot
 
 ::atom grp.homs.fibres-of-homomorphism
 
-A non-empty fibre of a homomorphism is a torsor for the kernel. In linear algebra this is the rule that the solutions of an inhomogeneous equation $T(v) = b$, when there are any, are one particular solution plus the solutions of $T(v) = 0$: the particular solution is a choice of origin, and no solution is more particular than another. (The library does not yet hold this as an atom.) The second instance is that the ordered bases of $F^n$ form a torsor for $GL_n(F)$, by [[grp.linear.ordered-bases-are-a-torsor]]; there the standard basis is an origin supplied by the extra structure of $F^n$ and not by the action, and it is the passage to a vector space with no standard basis that removes it.
+A non-empty fibre of a homomorphism is a torsor for the kernel. In linear algebra this is the rule that the solutions of an inhomogeneous equation $T(v) = b$, when there are any, are one particular solution plus the solutions of $T(v) = 0$: the particular solution is a choice of origin, and no solution is more particular than another. The equation in [[grp.actions.eg-linear-equation-as-a-torsor]] exhibits two choices on the same line. The second instance is that the ordered bases of $F^n$ form a torsor for $GL_n(F)$, by [[grp.linear.ordered-bases-are-a-torsor]]; there the standard basis is an origin supplied by the extra structure of $F^n$ and not by the action, and it is the passage to a vector space with no standard basis that removes it.
 
 ## 4. Many torsors at once
 

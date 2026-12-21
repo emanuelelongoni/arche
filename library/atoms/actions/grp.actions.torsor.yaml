@@ -13,6 +13,8 @@ body: |-
 
   For $x, y \in X$ there is exactly one $g \in G$ with $g \cdot x = y$. There is one because the action is transitive. There is at most one because $g \cdot x = g' \cdot x$ gives $(g^{-1} g') \cdot x = x$, so $g^{-1} g' = e$ because the action is free. This element is the *difference* of $y$ from $x$, written $\delta(y, x)$. So $\delta(y, x) \cdot x = y$, and $\delta(x, x) = e$.
 
+  Uniqueness also determines the difference along a path through a third point, as in [[grp.actions.torsor-difference-laws]].
+
   *A bijection on pairs*
 
   A set $X$ with a left action of $G$ is a $G$-torsor exactly when $X$ is not empty and the map $G \times X \to X \times X$, $(g, x) \mapsto (g \cdot x, x)$, is a bijection. Surjectivity says that every point can be reached from every point, which is transitivity. Injectivity says that $g \cdot x = g' \cdot x$ forces $g = g'$, which is freeness.
@@ -27,6 +29,7 @@ references:
 - grp.actions.free-action
 - grp.actions.regular-action
 - grp.actions.torsor-choice-of-origin
+- grp.actions.torsor-difference-laws
 - grp.actions.transitive-action
 requires:
 - atom: grp.actions.action
@@ -46,6 +49,9 @@ relations:
   target: grp.actions.regular-action
   reason: A set with an action is a torsor exactly when the action is regular; the two definitions differ in
     emphasis, the set as an object or the action as having a property.
+- relation: illuminates
+  target: grp.actions.torsor-difference-laws
+  reason: Uniqueness of the mover between two points forces the composition and inverse laws for the difference.
 lean:
   declaration: Arche.Lessons.Actions.Torsors.torsor_iff_pair_bijective
   path: lean/Arche/Lessons/Actions/Torsors.lean

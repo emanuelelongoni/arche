@@ -21,7 +21,7 @@ requires:
 - atom: grp.order.axiom-of-choice
   capability: read
   reason: The cardinal tower law chooses representatives simultaneously for all coarse cosets.
-- atom: grp.homs.diamond-indices
+- atom: grp.homs.diamond-index-equality
   capability: read
   reason: The relative-index calculation reproduces the coset argument in the subgroup case.
 source:
@@ -59,6 +59,11 @@ techniques:
   citation: Test equality in both relative coset spaces by the same difference.
   span:
   - middle
+- atom: tech.factor-an-index-through-a-subgroup
+  span:
+  - first
+  - second
+  citation: The towers through the product and through H share a relative factor.
 parts:
 - id: idea
   title: The idea
@@ -75,7 +80,7 @@ body: |-
 
   *Step 1.* The first tower gives $[G:K]=[G:L][L:K]$. Each $k\in K$ equals $ek\in HK$, so $K\le L$. Likewise $h=he\in HK$ for each $h\in H$, so $H\le L$ and $hK\subseteq L$. Apply [[grp.cosets.index-multiplicative]]. In both towers the cardinal form uses the axiom of choice ([[grp.order.axiom-of-choice]]) to choose representatives.
 
-  *Step 2.* The relative indices satisfy $[L:K]=[H:I]$. The map $hI\mapsto hK$ from $H/I$ to $L/K$ is well defined and injective because for $h,u\in H$ the element $h^{-1}u$ belongs to $K$ precisely when it belongs to $I$. Every element of $L$ has the form $hk$, and $hkK=hK$. This proves surjectivity, the key point of [[grp.homs.diamond-indices]].
+  *Step 2.* The relative indices satisfy $[L:K]=[H:I]$. The map $hI\mapsto hK$ from $H/I$ to $L/K$ is well defined and injective because for $h,u\in H$ the element $h^{-1}u$ belongs to $K$ precisely when it belongs to $I$. Every element of $L$ has the form $hk$, and $hkK=hK$. This proves surjectivity, the key point of [[grp.homs.diamond-index-equality]].
 
   *Step 3.* The second tower gives $[G:I]=[G:H][H:I]$. Since $I\le H$, [[grp.cosets.index-multiplicative]] applies again. This time the relative factor counts the source of the coset bijection.
 
@@ -93,5 +98,5 @@ lean:
     equivalence, and twoTowers rearranges cardinal products directly.
 references:
 - grp.cosets.index-multiplicative
-- grp.homs.diamond-indices
+- grp.homs.diamond-index-equality
 - grp.order.axiom-of-choice

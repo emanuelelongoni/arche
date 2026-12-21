@@ -11,9 +11,9 @@ body: |-
 
   *Step 1.* For $L=HK$, $[G:K]=[G:L][L:K]$. The identity in $H$ gives $K\le L$. Since $L$ is a subgroup, apply [[grp.cosets.index-multiplicative]].
 
-  *Step 2.* $[H:H\cap K]=[L:K]$ as cardinals. Use the coset bijection in part 3 of [[grp.homs.diamond-indices]]. Each $x=hk$ in $L$ represents the coset $hK$.
+  *Step 2.* $[H:H\cap K]=[L:K]$ as cardinals. Use the coset bijection in [[grp.homs.diamond-index-equality]]. Each $x=hk$ in $L$ represents the coset $hK$.
 
-  *Step 3.* $[G:H\cap K][G:L]=[G:H][G:K]$ as cardinals. Apply the tower through $H$ to the first factor, substitute $[L:K]$ and regroup. No cancellation is needed.
+  *Step 3.* $[G:H\cap K][G:L]=[G:H][G:K]$ as cardinals. Apply the tower through $H$ to the first factor, substitute $[L:K]$ and regroup. This yields [[grp.cosets.index-of-intersection-product-cardinal]] without cancellation. Only the passage to divisibility requires finite indices.
 
   *Step 4.* $[G:L]$ is finite and $[G:H\cap K]$ divides $[G:H][G:K]$. The product on the right is a positive integer by the finite-index assumptions. Both coset sets on the left are nonempty. Fixing a point in either embeds the other in their Cartesian product. An infinite factor would therefore make the product infinite. Thus both indices are positive integers. The equation gives the quotient. $\blacksquare$
 source:
@@ -31,7 +31,8 @@ references:
 - grp.cosets.false-index-of-intersection-divides-product
 - grp.cosets.index-multiplicative
 - grp.cosets.index-of-intersection
-- grp.homs.diamond-indices
+- grp.cosets.index-of-intersection-product-cardinal
+- grp.homs.diamond-index-equality
 annotations:
   uses_note:
   - '[[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection]].'
@@ -41,7 +42,7 @@ requires:
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: Factors the two finite indices through HK and the intersection.
-- atom: grp.homs.diamond-indices
+- atom: grp.homs.diamond-index-equality
   capability: apply
   reason: The coset bijection in the subgroup product supplies the relative index equality.
 title: Matching the middle indices
@@ -87,3 +88,9 @@ lean:
     the product subgroup and cardinality of that bijection. The tower laws give the natural index identity
     and divisibility. finiteProductByTwoTowers also proves nonzero indices for the intersection and product
     when both input indices are finite.
+techniques:
+- atom: tech.factor-an-index-through-a-subgroup
+  span:
+  - s1
+  - s3
+  citation: The two factorizations expose the equal relative indices.

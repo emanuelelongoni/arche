@@ -3,22 +3,9 @@
 proofs:
   grp.actions.torsor-choice-of-origin.proof-compare-orbit-maps:
     proves: grp.actions.torsor-choice-of-origin
-    techniques:
-    - missing: an equivariant map out of a transitive set is determined by its value at one point, so two such
-        maps are compared by comparing one value of each
-      span:
-      - one-value
-      - isomorphism
-      - change-point
     certified_by_check: null
   grp.actions.sections-of-a-family-of-torsors.proof-measure-against-one-section:
     proves: grp.actions.sections-of-a-family-of-torsors
-    techniques:
-    - missing: measure each point against a chosen origin of its own fibre, the difference being an element
-        of the acting group
-      span:
-      - lifts
-      - trivialise
     certified_by_check: null
 prose_arguments:
 - where: opening, fourth paragraph
@@ -28,10 +15,12 @@ prose_arguments:
   argument: 'If F_g = (h, k)S with S a subgroup then (h, k) ∈ F_g and S = {(x, k⁻¹x⁻¹k) : x ∈ H ∩ K}; the product
     of the pairs for x and y is (xy, k⁻¹x⁻¹y⁻¹k), which lies in S exactly when x⁻¹y⁻¹ = (xy)⁻¹. On the right,
     S = {(hxh⁻¹, x⁻¹)} and the same computation applies.'
+  atom: grp.actions.product-fibre-is-a-coset-iff-abelian-overlap
 - where: section 1, third paragraph, and the display after check-03
   claim: Passing x and then y across the gap is passing xy, so (h, k)·x = (hx, x⁻¹k) is a right action; δ(z,
     y)δ(y, x) = δ(z, x) and δ(x, y) = δ(y, x)⁻¹ in any torsor.
   argument: Direct computation; uniqueness of the difference.
+  atom: grp.actions.torsor-difference-laws
 - where: section 3, the paragraph beginning "The fibre of multiplication is a transporter"
   claim: For g ∈ HK, the subgroup H ∩ gKg⁻¹ acts on F_g by a ∗ (h, k) = (ah, k g⁻¹a⁻¹g); the action commutes
     with that of H ∩ K, so by part 3 of grp.actions.torsor-choice-of-origin these maps are equivariant automorphisms
@@ -45,6 +34,7 @@ prose_arguments:
     maps agree at p, hence everywhere, by the one-value step of grp.actions.torsor-choice-of-origin.proof-compare-orbit-maps.
     And a ∗ p = p forces ah = h, so a = e. So the homomorphism H ∩ gKg⁻¹ → Aut_{H ∩ K}(F_g) is onto and injective.
     Transitivity alone would not give this for a general action.'
+  atom: grp.actions.eg-two-actions-on-a-product-fibre
 - where: section 4, after grp.cosets.transversal
   claim: 'For p : G → G/H with H acting by h·y = yh⁻¹, Φ_s(tH, h) = th⁻¹, so part 1 of grp.actions.sections-of-a-family-of-torsors
     is the unique factorisation g = th.'

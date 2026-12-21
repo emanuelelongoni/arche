@@ -7,7 +7,7 @@ body: |-
 
   Let $H$ and $K$ be finite subgroups of a group $G$, which need not be finite. The direct product $H \times K$ acts on $G$ by $(h, k) \cdot g = h g k^{-1}$. The orbit of $e$ is $HK$, and the stabiliser of $e$ is a diagonal copy of $H \cap K$; the orbit–stabiliser count does the rest.
 
-  The other orbits of this action are the double cosets $HgK$ ([[grp.actions.double-cosets]]). The stabiliser of $g$ is a copy of $H \cap gKg^{-1}$: $(h, k) \cdot g = g$ means $hgk^{-1} = g$, that is $k = g^{-1}hg$, which asks $h \in H \cap gKg^{-1}$; so the stabiliser is $\lbrace (x, g^{-1}xg) : x \in H \cap gKg^{-1} \rbrace$, in bijection with $H \cap gKg^{-1}$ through $x \mapsto (x, g^{-1}xg)$. By the same count the orbit of $g$ has $|H| \cdot |K| / |H \cap gKg^{-1}|$ elements, and this intersection can vary with $g$. The proof never uses that $HK$ is a subgroup, and it is not one in general.
+  The other orbits of this action are the double cosets $HgK$ ([[grp.actions.double-cosets]]). By [[grp.actions.two-sided-stabiliser]], the stabiliser of $g$ is a copy of $H \cap gKg^{-1}$: $(h, k) \cdot g = g$ means $hgk^{-1} = g$, that is $k = g^{-1}hg$, which asks $h \in H \cap gKg^{-1}$; so the stabiliser is $\lbrace (x, g^{-1}xg) : x \in H \cap gKg^{-1} \rbrace$, in bijection with $H \cap gKg^{-1}$ through $x \mapsto (x, g^{-1}xg)$. By the same count the orbit of $g$ has $|H| \cdot |K| / |H \cap gKg^{-1}|$ elements, and this intersection can vary with $g$. The proof never uses that $HK$ is a subgroup, and it is not one in general.
 
   *The argument*
 
@@ -29,6 +29,7 @@ references:
 - grp.actions.action
 - grp.actions.double-cosets
 - grp.actions.orbit-stabiliser-finite-count
+- grp.actions.two-sided-stabiliser
 - grp.cosets.double-coset-fibres
 - grp.cosets.finite-subgroup-product-cardinality
 proves: grp.cosets.finite-subgroup-product-cardinality

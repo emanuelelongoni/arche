@@ -16,6 +16,7 @@ body: |-
   *Applications*
 
   - A finite subset as large as its ambient set must be the whole set. Doubling maps $\mathbb Z$ bijectively to the proper subset $2\mathbb Z$, so this inference fails for infinite sets.
+  - [[grp.cosets.false-relative-index-equality-without-finiteness.witness]] uses the same failure of surjectivity for the relative index comparison.
   - The diagonal in [[grp.cosets.false-equality-criterion-infinite-index.witness]] has the cardinality of its target but misses all off-diagonal pairs.
   - Every finite intersection of the subgroups $n\mathbb Z$ for $n\ge1$ has finite index. Their full intersection is zero, as [[grp.cosets.false-infinite-intersection-finite-index.witness]] shows.
   - A nontrivial finite group always has a proper subgroup of finite index, namely the trivial subgroup. For the additive rationals, [[x.grp.cosets.index.10]] rules out every such subgroup. Indeed, if a subgroup has index $n$, every $n!$-th power lies in it by [[grp.cosets.power-lands-in-finite-index]]. Each rational is an $n!$-fold multiple of another rational, so the subgroup contains all of $\mathbb Q$. This is the argument of [[x.grp.cosets.index.10.solution]] in additive notation.
@@ -34,6 +35,7 @@ details:
   - grp.cosets.false-infinite-intersection-finite-index.witness
   - grp.products.false-cancellation-for-infinite-groups.witness
   - grp.free.fg-subgroup-not-fg
+  - grp.cosets.false-relative-index-equality-without-finiteness.witness
   near:
   - tech.search-the-small-groups-first
   - tech.drop-a-hypothesis
@@ -41,6 +43,7 @@ requires: []
 references:
 - grp.cosets.false-equality-criterion-infinite-index.witness
 - grp.cosets.false-infinite-intersection-finite-index.witness
+- grp.cosets.false-relative-index-equality-without-finiteness.witness
 - grp.cosets.power-lands-in-finite-index
 - grp.free.fg-subgroup-not-fg
 - grp.products.false-cancellation-for-infinite-groups.witness
@@ -72,6 +75,9 @@ relations:
   target: grp.free.fg-subgroup-not-fg
   reason: The subgroup requires infinitely many generators although its ambient group has a finite generating
     set.
+- relation: catalogue-instance
+  target: grp.cosets.false-relative-index-equality-without-finiteness.witness
+  reason: The even integers have the same size as the integers but miss every odd integer.
 title: Test against infinite groups
 gist: Infinite groups separate the conclusions of a finite argument from the steps that depended on counting.
 grain: strategy

@@ -28,9 +28,9 @@ A formula of this shape says that something has been counted $|H \cap K|$ times 
 
 Everything turns on the set of products.
 
-::atom grp.cosets.product-set
+::atom grp.cosets.set-product
 
-Only Part 1, the product of two subsets, is needed at once. The rest will be drawn on as we go.
+The product $HK$ consists of all values of the multiplication map. The question is how often each value occurs.
 
 ::check check-01
 

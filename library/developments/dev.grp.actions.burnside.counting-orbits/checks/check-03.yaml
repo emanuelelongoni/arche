@@ -1,0 +1,20 @@
+id: dev.grp.actions.burnside.counting-orbits.check-03
+development: dev.grp.actions.burnside.counting-orbits
+about:
+  atom: grp.actions.orbit-counting.proof-count-pairs-two-ways
+capability: reconstruct
+form: blanks
+question: |-
+  A finite group $G$ acts on a set $X$, and $O$ is an orbit. Complete the sentence.
+blanks:
+  text: |-
+    Every point $y$ of $O$ has a stabiliser of order {{1}}. So the columns of the points of $O$ hold, in all, $\sum_{y \in O} |G_y| =$ {{2}} marks.
+  items:
+  - options: ["$|G| / |O|$", "$|G| / |X|$", "$|O|$", "$|G|$"]
+    answer: 0
+  - options: ["$|O|$", "$|G|$", "$|X|$", "$|G| / |O|$"]
+    answer: 1
+explanation: |-
+  The orbit of a point $y$ of $O$ is $O$ itself, so $|G| = |O| \cdot |G_y|$ and $|G_y| = |G| / |O|$. The sum has $|O|$ terms, each equal to $|G| / |O|$, so it is $|G|$.
+
+  The other options fail for $\langle (1\,2) \rangle$ acting on the points $1, 2, 3$. For the orbit $\lbrace 1, 2 \rbrace$ the stabilisers have order $1$, which is not $|G| = 2$ and not $|G| / |X| = 2/3$, and the sum is $2$, which is not $|X| = 3$ and not $|G| / |O| = 1$. For the orbit $\lbrace 3 \rbrace$ the stabiliser has order $2$, which is not $|O| = 1$, and the sum is $2$, which is not $|O|$.

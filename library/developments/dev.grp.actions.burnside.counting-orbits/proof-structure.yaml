@@ -1,0 +1,105 @@
+# Proof structure for the proofs that dev.grp.actions.burnside.counting-orbits shows.
+#
+# Sidecar, in the format of dev.grp.cosets.product-formula.ambiguity/proof-structure.yaml. Step ids
+# are those recorded in the `steps` field of each proof atom. Those ids are words (rows, columns,
+# ...), not s1, s2, ..., and the proof bodies carry no "*Step n.*" headings, so the steps cannot be
+# pointed at from a `locate` check; see the atom requests for this development.
+#
+# hypotheses: each hypothesis of the statement proved, and the steps that use it, or `[]` with a
+#   note when it is not used.
+# techniques: a technique atom and its span: `whole`, one step, or a range (first and last step,
+#   inclusive). `missing` names a technique the library does not yet hold as an atom.
+
+proofs:
+  grp.actions.fixing-pairs-count.proof-sort-the-pairs:
+    proves: grp.actions.fixing-pairs-count
+    hypotheses:
+    - hypothesis: G is finite
+      used_in: [rows, columns, columnSize]
+      note: In rows and columns only so that F is finite and the sums are sums of numbers. In
+        columnSize it is the hypothesis of grp.actions.orbit-stabiliser-finite-count.
+    - hypothesis: X is finite
+      used_in: [rows, columns]
+      note: Only so that F is finite. Part 3 would be false as an equation of numbers otherwise.
+    - hypothesis: G acts on X (the two axioms of an action)
+      used_in: [columnSize]
+      note: Parts 1 and 2 hold for any relation between two finite sets. The action is used only
+        through orbit and stabiliser.
+    techniques:
+    - atom: tech.count-two-ways
+      span: [rows, columns]
+    - atom: tech.count-by-fibres
+      span: [rows, columns]
+      note: Each of the two counts adds the fibres of a projection of F.
+
+  grp.actions.orbit-counting.proof-count-pairs-two-ways:
+    proves: grp.actions.orbit-counting
+    hypotheses:
+    - hypothesis: G is finite
+      used_in: [orbitWeight, countFirst]
+      note: orbitWeight needs it through part 3 of grp.actions.fixing-pairs-count; countFirst
+        divides by |G|.
+    - hypothesis: X is finite
+      used_in: [totalWeight, countFirst]
+      note: The sum over the points and the number N of orbits are finite.
+    - hypothesis: G acts on X
+      used_in: [orbitWeight, totalWeight]
+      note: orbitWeight uses that the orbit of a point of O is O; totalWeight uses that the
+        orbits partition X (grp.actions.orbits-partition).
+    - hypothesis: the action is transitive, or free
+      used_in: []
+      note: Not assumed. The stabilisers may differ from orbit to orbit.
+    techniques:
+    - atom: tech.count-two-ways
+      span: whole
+    - atom: tech.sum-over-orbits
+      span: [orbitWeight, totalWeight]
+    - missing: count a set by a map to the set of orbits whose fibres all have |G| elements
+      span: [orbitWeight, totalWeight]
+      note: The development's section 3 reads the two steps this way. tech.count-by-fibres holds
+        only the sum form.
+    certified_by_check: dev.grp.actions.burnside.counting-orbits.check-05
+
+  grp.actions.orbit-counting.proof-reduce-to-one-orbit:
+    proves: grp.actions.orbit-counting
+    hypotheses:
+    - hypothesis: G is finite
+      used_in: [oneOrbitTotal, splitFirst]
+      note: oneOrbitTotal applies grp.actions.orbit-stabiliser-finite-count; splitFirst divides
+        by |G|.
+    - hypothesis: X is finite
+      used_in: [splitRow, splitRows, splitFirst]
+    - hypothesis: G acts on X
+      used_in: [splitRow, oneOrbitTotal]
+      note: splitRow uses that each orbit is carried to itself and that the orbits partition X;
+        oneOrbitTotal uses orbit and stabiliser in a transitive action.
+    techniques:
+    - missing: reduce a statement that is additive over orbits to the transitive case
+      span: [splitRow, splitRows]
+    - atom: tech.count-two-ways
+      span: [oneOrbitTotal]
+
+  grp.actions.double-cosets-by-orbit-counting.proof-count-orbits-on-cosets:
+    proves: grp.actions.double-cosets-by-orbit-counting
+    hypotheses:
+    - hypothesis: H is a subgroup of G
+      used_in: [orbits]
+      note: So that H acts on G/K by restriction of the action of G.
+    - hypothesis: K is a subgroup of G
+      used_in: [orbits, fixed, finite]
+      note: G/K is its set of left cosets; fixed uses the criterion for equal cosets; finite uses
+        that the cosets are disjoint and of size |K|.
+    - hypothesis: H is finite
+      used_in: [average]
+    - hypothesis: "[G : K] is finite"
+      used_in: [average]
+      note: It makes the set G/K acted on finite. G itself may be infinite in part 1.
+    - hypothesis: G is finite (part 2 only)
+      used_in: [finite]
+    techniques:
+    - atom: tech.restrict-the-action-to-a-subgroup
+      span: [orbits]
+    - atom: tech.count-orbits-by-averaging
+      span: [average]
+    - atom: tech.interpret-the-fixed-points
+      span: [fixed]

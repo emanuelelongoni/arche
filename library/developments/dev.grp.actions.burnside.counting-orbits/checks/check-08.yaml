@@ -1,0 +1,25 @@
+id: dev.grp.actions.burnside.counting-orbits.check-08
+development: dev.grp.actions.burnside.counting-orbits
+about:
+  atom: grp.actions.double-cosets-by-orbit-counting
+capability: apply
+form: table
+question: |-
+  Work in $S_3$, where $A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$. In each case $H$ acts on the left cosets of $K$. Count the cosets fixed by $e$, the cosets fixed by each element of $H$ other than $e$ (the number is the same for each), and the double cosets $HgK$.
+table:
+  columns: ["Fixed by $e$", "Fixed by each $h \\neq e$", "Double cosets"]
+  rows:
+  - label: "$H = A_3$, $K = \\lbrace e, (1\\,2) \\rbrace$"
+    answers: [3, 0, 1]
+  - label: "$H = \\lbrace e, (1\\,2) \\rbrace$, $K = \\lbrace e, (1\\,3) \\rbrace$"
+    answers: [3, 1, 2]
+  - label: "$H = K = A_3$"
+    answers: [2, 2, 2]
+explanation: |-
+  The identity fixes every coset, and there are $[S_3 : K]$ of them: $3$, $3$ and $2$.
+
+  *First row.* A coset $gK$ is fixed by $h$ when $g^{-1}hg \in K$. A conjugate of a $3$-cycle is a $3$-cycle, and $K$ contains none, so each $3$-cycle fixes no coset: $(3 + 0 + 0)/3 = 1$.
+
+  *Second row.* $g^{-1}(1\,2)g$ lies in $K$ when it equals $(1\,3)$. That holds for two elements $g$, namely $(2\,3)$ and $(1\,2\,3)$, and they form one coset of $K$: $(3 + 1)/2 = 2$. The double cosets are $HK$, of size $4$, and the other two elements.
+
+  *Third row.* $A_3$ is normal in $S_3$, so $g^{-1}hg \in A_3$ for every $g$ and every $h \in A_3$, and each element fixes both cosets: $(2 + 2 + 2)/3 = 2$. The double cosets are $A_3$ and its complement.

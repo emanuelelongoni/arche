@@ -1,0 +1,20 @@
+id: dev.grp.actions.burnside.counting-orbits.check-05
+development: dev.grp.actions.burnside.counting-orbits
+about:
+  atom: grp.actions.orbit-counting.proof-count-pairs-two-ways
+capability: reconstruct
+form: order
+question: |-
+  A finite group $G$ acts on a finite set $X$ with $N$ orbits. The five sentences below, in the right order, prove that $N$ is the average of $|\mathrm{Fix}(g)|$ over $G$. Give each its position.
+order:
+  items:
+  - "In this sum over the points, replace each $|G_x|$ by $|G| / |G \\cdot x|$, as the orbit–stabiliser formula allows."
+  - "Let $F$ be the set of pairs $(g, x) \\in G \\times X$ with $g \\cdot x = x$. Sorting $F$ by first entries gives $|F| = \\sum_{g \\in G} |\\mathrm{Fix}(g)|$."
+  - "Setting the two values of $|F|$ equal and dividing by $|G|$ gives $N = \\frac{1}{|G|} \\sum_{g \\in G} |\\mathrm{Fix}(g)|$."
+  - "Sorting the same set $F$ by second entries instead gives $|F| = \\sum_{x \\in X} |G_x|$."
+  - "Group the terms of the rewritten sum by orbits: the points of an orbit $O$ contribute $|O| \\cdot |G| / |O| = |G|$, and there are $N$ orbits, so $|F| = N \\cdot |G|$."
+  answer: [2, 0, 4, 1, 3]
+explanation: |-
+  The set $F$ must be named before anything is said of it, so the sentence that defines it comes first, and "the same set" puts the count by second entries directly after. "This sum over the points" is the sum $\sum_x |G_x|$ just obtained; "the rewritten sum" is what the replacement produces. Only then are there two values of $|F|$ to set equal.
+
+  The count by first entries is not needed until the last sentence. A proof could postpone it, but these sentences cannot be read in that order, because the first entries are sorted in the sentence that introduces $F$.

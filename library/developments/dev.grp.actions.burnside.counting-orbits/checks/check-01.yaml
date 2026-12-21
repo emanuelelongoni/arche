@@ -1,0 +1,12 @@
+id: dev.grp.actions.burnside.counting-orbits.check-01
+development: dev.grp.actions.burnside.counting-orbits
+about:
+  atom: grp.actions.orbits-partition
+capability: apply
+form: number
+question: |-
+  How many orbits has $G = \lbrace e,\ (1\,2),\ (3\,4),\ (1\,2)(3\,4) \rbrace$ on the set with elements $1, 2, 3, 4, 5$?
+number:
+  answer: 3
+explanation: |-
+  The orbits are $\lbrace 1, 2 \rbrace$, $\lbrace 3, 4 \rbrace$ and $\lbrace 5 \rbrace$: the element $(1\,2)$ carries $1$ to $2$, the element $(3\,4)$ carries $3$ to $4$, no element of $G$ carries $1$ or $2$ to any of $3, 4, 5$, and every element fixes $5$. Note that $|X| / |G| = 5/4$.

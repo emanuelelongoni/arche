@@ -1,0 +1,2045 @@
+{
+  "edition": "R",
+  "chapter": "4",
+  "expected": {
+    "results": [
+      "4.4",
+      "4.5",
+      "4.12",
+      "4.21",
+      "4.22",
+      "4.24",
+      "4.35",
+      "4.27",
+      "4.28",
+      "4.31",
+      "4.32",
+      "4.33",
+      "4.36"
+    ],
+    "examples": [
+      "4.1",
+      "4.2",
+      "4.3",
+      "4.6",
+      "4.9",
+      "4.10",
+      "4.11",
+      "4.13",
+      "4.16",
+      "4.29",
+      "4.30",
+      "4.37"
+    ],
+    "exercises": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "7": [],
+      "14": [],
+      "15": [],
+      "5": [],
+      "4": [],
+      "6": [],
+      "8": [],
+      "10": [],
+      "12": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "17": [],
+      "9": [],
+      "16": [],
+      "11": [],
+      "18": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ],
+      "19": [],
+      "13": []
+    },
+    "answers": [
+      "1",
+      "2",
+      "3",
+      "7",
+      "14",
+      "15",
+      "5",
+      "4",
+      "6",
+      "8",
+      "10",
+      "12",
+      "17",
+      "9",
+      "16",
+      "11",
+      "18",
+      "19",
+      "13"
+    ]
+  },
+  "entries": [
+    {
+      "ticket": 437,
+      "id": "R.n4.domain",
+      "kind": "remark",
+      "pdf": [
+        89,
+        89
+      ],
+      "about": "Zero divisor (nonzero by convention) and integral domain",
+      "status": "exact",
+      "atoms": [
+        "ring.forced.domain",
+        "ring.divisors.roman"
+      ],
+      "print": {
+        "fault": "reported",
+        "note": "The recap omits the condition 1 ≠ 0, so the zero ring would count as an integral domain. The definition in Chapter 1 has the condition, and it is meant here."
+      },
+      "record": "R.p089-092.domains"
+    },
+    {
+      "ticket": 437,
+      "id": "R.e4.1.residues",
+      "kind": "example",
+      "pdf": [
+        89,
+        89
+      ],
+      "about": "Integers modulo n: zero divisors for composite n, a field for prime n",
+      "status": "partial",
+      "atoms": [
+        "grp.foundations.units-mod-n-form-a-group",
+        "ring.spec.field"
+      ],
+      "gap": "We know which residues are units for every n, but do not state that the ring is a field for prime n and has zero divisors for composite n; the field statement is quoted for 3 and 5 only."
+    },
+    {
+      "ticket": 437,
+      "id": "R.e4.1.polynomials",
+      "kind": "example",
+      "pdf": [
+        89,
+        89
+      ],
+      "about": "Polynomials over a field form an integral domain",
+      "status": "stronger",
+      "atoms": [
+        "ring.content.domain",
+        "ring.content.polynomials"
+      ],
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "ticket": 437,
+      "id": "R.e4.1.matrices",
+      "kind": "example",
+      "pdf": [
+        89,
+        89
+      ],
+      "about": "Matrix rings of size at least 2 over a field are not integral domains",
+      "status": "partial",
+      "atoms": [
+        "ring.divisors.reverse",
+        "ring.divisors.rows"
+      ],
+      "gap": "We have two nonzero 2 by 2 integer matrices with product zero; general size and field are missing.",
+      "print": {
+        "fault": "reported",
+        "note": "The third item is labelled 3) after a) and b); it should be c)."
+      }
+    },
+    {
+      "ticket": 437,
+      "id": "R.e4.2",
+      "kind": "example",
+      "pdf": [
+        89,
+        89
+      ],
+      "about": "Integer combinations of 1 and √m, with m not a square, form a quadratic integral domain",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Integer combinations of 1 and √m, with m not a square, form a quadratic integral domain"
+    },
+    {
+      "ticket": 437,
+      "id": "R.e4.3",
+      "kind": "example",
+      "pdf": [
+        89,
+        89
+      ],
+      "about": "The half-integral version, with (1+√m)/2, is a ring exactly when m ≡ 1 mod 4",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The half-integral version, with (1+√m)/2, is a ring exactly when m ≡ 1 mod 4"
+    },
+    {
+      "ticket": 437,
+      "id": "R.t4.4.cancellation",
+      "kind": "result",
+      "pdf": [
+        90,
+        90
+      ],
+      "about": "A commutative ring is an integral domain exactly when nonzero elements can be cancelled",
+      "status": "partial",
+      "atoms": [
+        "ring.divisors.left",
+        "ring.divisors.repair",
+        "ring.forced.domain"
+      ],
+      "gap": "We hold the criterion one element at a time, not the equivalence for the ring.",
+      "print": {
+        "fault": "reported",
+        "note": "The zero ring satisfies cancellation vacuously, so 1 ≠ 0 must be assumed."
+      },
+      "proof": {
+        "compare": "pending"
+      },
+      "record": "R.p089-092.criteria"
+    },
+    {
+      "ticket": 437,
+      "id": "R.t4.4.associates",
+      "kind": "result",
+      "pdf": [
+        90,
+        90
+      ],
+      "about": "In a domain, mutual divisors, associates by a unit, and equal principal ideals coincide",
+      "status": "partial",
+      "atoms": [
+        "ring.factors.associates",
+        "ring.factors.prime-is-irreducible.proof"
+      ],
+      "gap": "The unit factor between elements with the same principal ideal is announced as needing cancellation, and the argument appears only inside another proof.",
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 437,
+      "id": "R.t4.4.finite",
+      "kind": "result",
+      "pdf": [
+        90,
+        90
+      ],
+      "about": "A finite integral domain is a field",
+      "status": "stronger",
+      "atoms": [
+        "grp.foundations.finite-cancellative-monoid",
+        "grp.order.finite-injective-iff-surjective"
+      ],
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 437,
+      "id": "R.t4.4.prime-quotient",
+      "kind": "result",
+      "pdf": [
+        90,
+        90
+      ],
+      "about": "An ideal is prime exactly when the quotient ring is an integral domain",
+      "status": "partial",
+      "atoms": [
+        "ring.reduction.eisenstein.proof",
+        "ring.content.gauss-ufd.proof",
+        "ring.spec.prime"
+      ],
+      "gap": "Only prime implies domain, and only as a step inside two proofs; no statement of the equivalence.",
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 437,
+      "id": "R.t4.4.division",
+      "kind": "result",
+      "pdf": [
+        90,
+        90
+      ],
+      "about": "If a divides b in a domain the cofactor is unique and is written b/a",
+      "status": "missing",
+      "atoms": [],
+      "gap": "If a divides b in a domain the cofactor is unique and is written b/a",
+      "print": {
+        "fault": "reported",
+        "note": "False for a = b = 0: every element is then a cofactor. The hypothesis a ≠ 0 is missing."
+      },
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 438,
+      "id": "R.n4.trivial-factorisation",
+      "kind": "remark",
+      "pdf": [
+        90,
+        90
+      ],
+      "about": "Trivial and nontrivial factorisations; irreducible and reducible elements",
+      "status": "partial",
+      "atoms": [
+        "ring.content.criteria"
+      ],
+      "gap": "The names trivial, nontrivial and reducible are missing."
+    },
+    {
+      "ticket": 438,
+      "id": "R.n4.prime-element",
+      "kind": "remark",
+      "pdf": [
+        90,
+        90
+      ],
+      "about": "Definition of a prime element through the divisor of a product, as a nonzero nonunit",
+      "status": "exact",
+      "atoms": [
+        "ring.content.criteria",
+        "ring.factors.prime-irreducible"
+      ]
+    },
+    {
+      "ticket": 438,
+      "id": "R.n4.associate-of-prime",
+      "kind": "remark",
+      "pdf": [
+        90,
+        90
+      ],
+      "about": "An associate of a prime element is prime, and likewise for irreducible",
+      "status": "missing",
+      "atoms": [],
+      "gap": "An associate of a prime element is prime, and likewise for irreducible"
+    },
+    {
+      "ticket": 438,
+      "id": "R.t4.5.irreducible",
+      "kind": "result",
+      "pdf": [
+        90,
+        91
+      ],
+      "about": "Irreducible exactly when the ideal generated is maximal among proper nonzero principal ideals",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Irreducible exactly when the ideal generated is maximal among proper nonzero principal ideals",
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 438,
+      "id": "R.t4.5.prime",
+      "kind": "result",
+      "pdf": [
+        90,
+        91
+      ],
+      "about": "Prime exactly when the ideal generated is a nonzero prime ideal",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.prime-irreducible",
+        "ring.content.criteria"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.factors.prime-irreducible",
+          "ring.content.criteria"
+        ]
+      }
+    },
+    {
+      "ticket": 438,
+      "id": "R.t4.5.prime-irreducible",
+      "kind": "result",
+      "pdf": [
+        91,
+        91
+      ],
+      "about": "Every prime element is irreducible",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.prime-is-irreducible",
+        "ring.factors.prime-is-irreducible.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.factors.prime-is-irreducible",
+          "ring.factors.prime-is-irreducible.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 438,
+      "id": "R.t4.5.converse",
+      "kind": "result",
+      "pdf": [
+        91,
+        91
+      ],
+      "about": "An irreducible element need not be prime",
+      "status": "missing",
+      "atoms": [],
+      "gap": "An irreducible element need not be prime",
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 438,
+      "id": "R.t4.5.pid",
+      "kind": "result",
+      "pdf": [
+        91,
+        91
+      ],
+      "about": "In a principal ideal domain prime and irreducible agree",
+      "status": "partial",
+      "atoms": [
+        "geo.vanish.prime-generator",
+        "ring.content.ufd"
+      ],
+      "gap": "Held for polynomials in one variable over a field, and for unique factorisation domains, but not for principal ideal domains.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "ticket": 438,
+      "id": "R.e4.6",
+      "kind": "example",
+      "pdf": [
+        91,
+        92
+      ],
+      "about": "Norm, units and irreducibles in the integers with √−5; 3 is irreducible and not prime; 21 factors in two ways",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Norm, units and irreducibles in the integers with √−5; 3 is irreducible and not prime; 21 factors in two ways"
+    },
+    {
+      "ticket": 438,
+      "id": "R.e4.9",
+      "kind": "example",
+      "pdf": [
+        92,
+        93
+      ],
+      "about": "Complex polynomials with nonnegative rational exponents have no irreducible elements",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Complex polynomials with nonnegative rational exponents have no irreducible elements",
+      "print": {
+        "fault": "reported",
+        "note": "In the opening instance the substitution x to x⁶ is computed wrongly. It gives 1 + 2x³ + 3x⁴, not 1 + 3x² + 2x³, and the cofactor is then of degree 3, not quadratic. The general argument is unaffected. The displayed set should also contain 0."
+      }
+    },
+    {
+      "ticket": 438,
+      "id": "R.n4.associate-classes",
+      "kind": "remark",
+      "pdf": [
+        93,
+        93
+      ],
+      "about": "Being associate is an equivalence relation; its classes",
+      "status": "partial",
+      "atoms": [
+        "ring.factors.associates",
+        "grp.order.eg-preorders-on-groups"
+      ],
+      "gap": "The relation is defined by equal ideals, with no statement on classes; the classes are worked out for the integers only.",
+      "print": {
+        "fault": "reported",
+        "note": "The check is said to be left as an exercise; none of the exercises of this chapter sets it. It is Exercise 21 of Chapter 1."
+      }
+    },
+    {
+      "ticket": 438,
+      "id": "R.e4.10",
+      "kind": "example",
+      "pdf": [
+        93,
+        93
+      ],
+      "about": "Associate classes of the integers",
+      "status": "exact",
+      "atoms": [
+        "grp.order.eg-preorders-on-groups"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "grp.order.eg-preorders-on-groups"
+        ]
+      }
+    },
+    {
+      "ticket": 438,
+      "id": "R.e4.11",
+      "kind": "example",
+      "pdf": [
+        93,
+        93
+      ],
+      "about": "Units and associate classes of the Gaussian integers",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Units and associate classes of the Gaussian integers"
+    },
+    {
+      "ticket": 438,
+      "id": "R.t4.12.units",
+      "kind": "result",
+      "pdf": [
+        94,
+        94
+      ],
+      "about": "An element is a unit exactly when it generates the whole ring",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.prime-irreducible"
+      ],
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 438,
+      "id": "R.t4.12.divides",
+      "kind": "result",
+      "pdf": [
+        94,
+        94
+      ],
+      "about": "Divisibility is reverse inclusion of principal ideals",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.associates",
+        "ring.chains.multiples",
+        "grp.foundations.lattice-of-z"
+      ],
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 438,
+      "id": "R.t4.12.associates",
+      "kind": "result",
+      "pdf": [
+        94,
+        94
+      ],
+      "about": "Associate elements are those with equal principal ideals",
+      "status": "partial",
+      "atoms": [
+        "ring.factors.associates"
+      ],
+      "gap": "We take equal ideals as the definition; that a unit factor then exists in a domain is missing as a statement.",
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 438,
+      "id": "R.t4.12.proper",
+      "kind": "result",
+      "pdf": [
+        94,
+        94
+      ],
+      "about": "Proper divisors correspond to strictly larger principal ideals",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Proper divisors correspond to strictly larger principal ideals",
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 439,
+      "id": "R.n4.common-divisors",
+      "kind": "remark",
+      "pdf": [
+        94,
+        94
+      ],
+      "about": "Common divisors and common multiples of a nonempty finite set; both sets are nonempty and closed under associates",
+      "status": "partial",
+      "atoms": [
+        "ring.coprime.lists"
+      ],
+      "gap": "Only common divisors of lists of integers; common multiples and general domains are missing."
+    },
+    {
+      "ticket": 439,
+      "id": "R.n4.multiples-in-product",
+      "kind": "remark",
+      "pdf": [
+        94,
+        94
+      ],
+      "about": "Notation for the common multiples that divide the product of the family",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Notation for the common multiples that divide the product of the family"
+    },
+    {
+      "ticket": 439,
+      "id": "R.n4.relatively-prime",
+      "kind": "remark",
+      "pdf": [
+        94,
+        94
+      ],
+      "about": "Relatively prime elements: only units are common divisors",
+      "status": "partial",
+      "atoms": [
+        "ring.coprime.lists",
+        "ring.content.gauss-ufd"
+      ],
+      "gap": "Defined for integers, and through primitive polynomials over a unique factorisation domain.",
+      "print": {
+        "fault": "reported",
+        "note": "The words clash with Chapter 2 (PDF 52), where relatively prime means that the elements generate the whole ring. The two notions differ: 2 and x in the polynomials over the integers have only units as common divisors and generate a proper ideal. They agree in principal ideal domains."
+      }
+    },
+    {
+      "ticket": 439,
+      "id": "R.n4.gcd-lcm",
+      "kind": "remark",
+      "pdf": [
+        94,
+        95
+      ],
+      "about": "Greatest common divisors and least common multiples as greatest and least elements under divisibility",
+      "status": "partial",
+      "atoms": [
+        "grp.foundations.lattice-of-z",
+        "ring.content.gcd"
+      ],
+      "gap": "Only for integers."
+    },
+    {
+      "ticket": 439,
+      "id": "R.n4.gcd-domain",
+      "kind": "remark",
+      "pdf": [
+        95,
+        95
+      ],
+      "about": "Domains in which every two elements have a gcd, or an lcm",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Domains in which every two elements have a gcd, or an lcm"
+    },
+    {
+      "ticket": 439,
+      "id": "R.n4.gcd-up-to-associate",
+      "kind": "remark",
+      "pdf": [
+        95,
+        95
+      ],
+      "about": "When they are nonempty, the sets of gcds and of lcms are single classes of associates",
+      "status": "missing",
+      "atoms": [],
+      "gap": "When they are nonempty, the sets of gcds and of lcms are single classes of associates"
+    },
+    {
+      "ticket": 439,
+      "id": "R.e4.13",
+      "kind": "example",
+      "pdf": [
+        95,
+        95
+      ],
+      "about": "The gcds and lcms of 12 and 21 in the integers, with both signs",
+      "status": "partial",
+      "atoms": [
+        "grp.homs.eg-gcd-and-lcm",
+        "grp.foundations.lattice-of-z"
+      ],
+      "gap": "Our examples take positive representatives and other numbers."
+    },
+    {
+      "ticket": 439,
+      "id": "R.n4.scaled-divisors-integers",
+      "kind": "remark",
+      "pdf": [
+        95,
+        96
+      ],
+      "about": "For integers, the common divisors of a multiplied family are the products of a divisor of the factor and a common divisor",
+      "status": "missing",
+      "atoms": [],
+      "gap": "For integers, the common divisors of a multiplied family are the products of a divisor of the factor and a common divisor",
+      "print": {
+        "fault": "reported",
+        "note": "The proof says that x/gcd(x, r) is relatively prime to r. This fails for x = 4, r = 2. The equality is true: x/g is coprime to r/g with g = gcd(x, r), and x/g divides (r/g)a for every a in the family, so it divides a. The case x = r = 0 needs a word."
+      }
+    },
+    {
+      "ticket": 439,
+      "id": "R.t4.21.divisors",
+      "kind": "result",
+      "pdf": [
+        95,
+        98
+      ],
+      "about": "Products of divisors of r and common divisors of a family divide the multiplied family, possibly not exhausting its common divisors",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Products of divisors of r and common divisors of a family divide the multiplied family, possibly not exhausting its common divisors",
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 439,
+      "id": "R.e4.16",
+      "kind": "example",
+      "pdf": [
+        96,
+        98
+      ],
+      "about": "In the integers with √−3, multiplying a coprime pair by 1+√−3 creates new common divisors and destroys the gcd",
+      "status": "missing",
+      "atoms": [],
+      "gap": "In the integers with √−3, multiplying a coprime pair by 1+√−3 creates new common divisors and destroys the gcd",
+      "print": {
+        "fault": "reported",
+        "note": "Sign error, printed twice: with α = 1+√−3, α² is −2(1−√−3), not 2(1−√−3). The lists of common divisors and the conclusion do not change, since the two are associates."
+      }
+    },
+    {
+      "ticket": 439,
+      "id": "R.t4.21.multiples",
+      "kind": "result",
+      "pdf": [
+        98,
+        98
+      ],
+      "about": "The common multiples of a multiplied family are the multiplied common multiples",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The common multiples of a multiplied family are the multiplied common multiples",
+      "print": {
+        "fault": "reported",
+        "note": "The statement is true for every r, but the argument divides by r and the equivalence displayed before it fails for r = 0. That case has to be checked directly: both sides are {0}."
+      },
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 439,
+      "id": "R.t4.22",
+      "kind": "result",
+      "pdf": [
+        98,
+        98
+      ],
+      "about": "Gcds and lcms of finite families are obtained by iterating the two-element case",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Gcds and lcms of finite families are obtained by iterating the two-element case",
+      "print": {
+        "fault": "reported",
+        "note": "The statement for lcm is introduced by the word similarly although only the existence of gcds is assumed. It needs the existence of lcms, which follows only from Theorem 4.33."
+      },
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 439,
+      "id": "R.t4.24.gcd",
+      "kind": "result",
+      "pdf": [
+        99,
+        99
+      ],
+      "about": "If the multiplied family has a gcd, then it is r times the gcd of the family; without existence this can fail",
+      "status": "missing",
+      "atoms": [],
+      "gap": "If the multiplied family has a gcd, then it is r times the gcd of the family; without existence this can fail",
+      "print": {
+        "fault": "reported",
+        "note": "False for r = 0 when the family has no gcd: the multiplied family is {0}, whose gcd is 0, while the right-hand side is empty. An instance is the pair α², αβ of Example 4.16. The proof cancels r. Assume r ≠ 0."
+      },
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 439,
+      "id": "R.t4.24.lcm",
+      "kind": "result",
+      "pdf": [
+        99,
+        99
+      ],
+      "about": "The lcm of a multiplied family is r times the lcm, also as an equality of empty sets",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The lcm of a multiplied family is r times the lcm, also as an equality of empty sets",
+      "print": {
+        "fault": "reported",
+        "note": "False for r = 0 when the family has no lcm, as for 2 and 2x in Example 4.30: the left side is {0} and the right side is empty. Assume r ≠ 0."
+      },
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 452,
+      "id": "R.n4.ipd",
+      "kind": "remark",
+      "pdf": [
+        99,
+        99
+      ],
+      "about": "Name for a domain in which irreducible and prime elements coincide",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Name for a domain in which irreducible and prime elements coincide"
+    },
+    {
+      "ticket": 452,
+      "id": "R.t4.27",
+      "kind": "result",
+      "pdf": [
+        99,
+        100
+      ],
+      "about": "If c divides ab, c and a are relatively prime, and ab, cb have a gcd, then c divides b",
+      "status": "missing",
+      "atoms": [],
+      "gap": "If c divides ab, c and a are relatively prime, and ab, cb have a gcd, then c divides b",
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 452,
+      "id": "R.t4.27.irreducible",
+      "kind": "result",
+      "pdf": [
+        100,
+        100
+      ],
+      "about": "The special case of an irreducible divisor",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The special case of an irreducible divisor",
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 452,
+      "id": "R.c4.28",
+      "kind": "result",
+      "pdf": [
+        100,
+        100
+      ],
+      "about": "In a GCD domain irreducible elements are prime and the coprime divisor lemma holds",
+      "status": "partial",
+      "atoms": [
+        "ring.content.ufd"
+      ],
+      "gap": "Held only for unique factorisation domains, where it is quoted.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "ticket": 452,
+      "id": "R.n4.existence-survey",
+      "kind": "remark",
+      "pdf": [
+        100,
+        100
+      ],
+      "about": "Which combinations of existence of gcd and lcm can occur for a pair",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Which combinations of existence of gcd and lcm can occur for a pair"
+    },
+    {
+      "ticket": 452,
+      "id": "R.e4.29",
+      "kind": "example",
+      "pdf": [
+        100,
+        101
+      ],
+      "about": "Two essentially different factorisations into two irreducibles give a pair with neither gcd nor lcm",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Two essentially different factorisations into two irreducibles give a pair with neither gcd nor lcm"
+    },
+    {
+      "ticket": 452,
+      "id": "R.e4.30",
+      "kind": "example",
+      "pdf": [
+        101,
+        101
+      ],
+      "about": "In the integer polynomials with even coefficient of x, the elements 2 and 2x have a gcd and no lcm",
+      "status": "missing",
+      "atoms": [],
+      "gap": "In the integer polynomials with even coefficient of x, the elements 2 and 2x have a gcd and no lcm",
+      "print": {
+        "fault": "reported",
+        "note": "The list of divisors of 4x omits the units ±1. The full list is ±1, ±2, ±2x, ±4x. The conclusion holds, since ±1 is not a common multiple either."
+      }
+    },
+    {
+      "ticket": 452,
+      "id": "R.n4.least-in-product",
+      "kind": "remark",
+      "pdf": [
+        102,
+        102
+      ],
+      "about": "Least elements of the common multiples dividing the product, and why the notation differs from lcm",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Least elements of the common multiples dividing the product, and why the notation differs from lcm"
+    },
+    {
+      "ticket": 452,
+      "id": "R.t4.31",
+      "kind": "result",
+      "pdf": [
+        102,
+        103
+      ],
+      "about": "These least elements are the lcms when an lcm exists, but may exist without one",
+      "status": "missing",
+      "atoms": [],
+      "gap": "These least elements are the lcms when an lcm exists, but may exist without one",
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 452,
+      "id": "R.t4.32.existence",
+      "kind": "result",
+      "pdf": [
+        102,
+        104
+      ],
+      "about": "If a pair has an lcm then it has a gcd, but not conversely",
+      "status": "missing",
+      "atoms": [],
+      "gap": "If a pair has an lcm then it has a gcd, but not conversely",
+      "print": {
+        "fault": "reported",
+        "note": "The formula ab/m needs both elements nonzero. The bare implication is true also with a zero element, where the gcd is the other element, but this needs its own line."
+      },
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 452,
+      "id": "R.t4.32.bijection",
+      "kind": "result",
+      "pdf": [
+        103,
+        104
+      ],
+      "about": "Division into ab is a divisibility-reversing bijection between common divisors and common multiples dividing ab",
+      "status": "partial",
+      "atoms": [
+        "grp.order.eg-order-reversing-bijections"
+      ],
+      "gap": "We hold the map d to n/d on the divisors of one positive integer.",
+      "print": {
+        "fault": "reported",
+        "note": "False when one element is 0. For a = 2, b = 0 in the integers the common divisors are ±1, ±2, the common multiples dividing 0 are {0}, and the map sends everything to 0. Injectivity cancels ab. Both elements must be nonzero. The line on injectivity also writes cm(a, b) where it means cd(a, b)."
+      },
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "ticket": 452,
+      "id": "R.t4.32.gcd",
+      "kind": "result",
+      "pdf": [
+        103,
+        104
+      ],
+      "about": "The bijection takes gcds to least elements, and to lcms when these exist",
+      "status": "partial",
+      "atoms": [
+        "grp.homs.eg-gcd-and-lcm"
+      ],
+      "gap": "Only for positive integers.",
+      "print": {
+        "fault": "reported",
+        "note": "Same failure with a zero element: for 2 and 0 the gcds are ±2 and the target has the single element 0, so this is not a bijection, and ab/m is 0/0."
+      },
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "ticket": 452,
+      "id": "R.t4.33",
+      "kind": "result",
+      "pdf": [
+        104,
+        104
+      ],
+      "about": "All pairs have gcds exactly when all pairs have lcms",
+      "status": "missing",
+      "atoms": [],
+      "gap": "All pairs have gcds exactly when all pairs have lcms",
+      "print": {
+        "fault": "reported",
+        "note": "The proof divides by a gcd of a and b, so it needs a and b not both 0; the pair 0, 0 has lcm 0 and is not mentioned."
+      },
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 440,
+      "id": "R.t4.35.gcd",
+      "kind": "result",
+      "pdf": [
+        104,
+        105
+      ],
+      "about": "Gcds are the generators of the generated ideal, and are combinations with relatively prime coefficients",
+      "status": "partial",
+      "atoms": [
+        "grp.foundations.lattice-of-z",
+        "grp.foundations.subgroups-of-z.proof-gcd-of-the-members"
+      ],
+      "gap": "Only for finitely many integers, and without the statement on the coefficients.",
+      "print": {
+        "fault": "reported",
+        "note": "The argument before the theorem says that the coefficients are always relatively prime. It cancels the gcd, so it needs the gcd nonzero: 0 = 2·0 is a counterexample. The theorem claims only that suitable coefficients exist, which is true. The definition of gcd was given for finite sets only, and here the family may be infinite."
+      },
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "ticket": 440,
+      "id": "R.n4.pid-is-gcd-domain",
+      "kind": "remark",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "A principal ideal domain has gcds of all families, hence is a GCD domain and an LCM domain",
+      "status": "partial",
+      "atoms": [
+        "grp.foundations.lattice-of-z"
+      ],
+      "gap": "Only for the integers.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "ticket": 440,
+      "id": "R.t4.35.bezout",
+      "kind": "result",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "Relatively prime exactly when the elements generate the ring",
+      "status": "partial",
+      "atoms": [
+        "grp.foundations.lattice-of-z",
+        "ring.spec.bezout"
+      ],
+      "gap": "For two integers.",
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 440,
+      "id": "R.t4.35.lcm",
+      "kind": "result",
+      "pdf": [
+        105,
+        105
+      ],
+      "about": "Lcms are the generators of the intersection of the principal ideals",
+      "status": "partial",
+      "atoms": [
+        "grp.foundations.lattice-of-z"
+      ],
+      "gap": "For two integers.",
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 440,
+      "id": "R.t4.35.finite",
+      "kind": "result",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "Sum and intersection of finitely many principal ideals",
+      "status": "partial",
+      "atoms": [
+        "grp.foundations.lattice-of-z"
+      ],
+      "gap": "For two integers.",
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 453,
+      "id": "R.n4.rational-pairs",
+      "kind": "remark",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "The relation on pairs of integers behind the rational numbers, and the class of a reduced pair",
+      "status": "partial",
+      "atoms": [
+        "ring.forced.pairs"
+      ],
+      "gap": "Describe all representatives of a reduced pair as its nonzero integer multiples."
+    },
+    {
+      "ticket": 453,
+      "id": "R.n4.partition-figure",
+      "kind": "remark",
+      "pdf": [
+        106,
+        106
+      ],
+      "about": "An equivalence relation cuts a set into classes (Figure 4.1)",
+      "status": "exact",
+      "atoms": [
+        "grp.order.equivalence-and-partition",
+        "grp.order.equivalence-relation"
+      ]
+    },
+    {
+      "ticket": 453,
+      "id": "R.n4.three-choices",
+      "kind": "remark",
+      "pdf": [
+        106,
+        107
+      ],
+      "about": "Representatives, identification, or classes as objects; the numerator is not a well-defined function of a fraction",
+      "status": "partial",
+      "atoms": [
+        "x.ring.forced.half"
+      ],
+      "gap": "One problem asks whether one name for each rational can be chosen; the comparison and the numerator are missing.",
+      "record": "R.p105-108.names"
+    },
+    {
+      "ticket": 453,
+      "id": "R.n4.cancel-common-factor",
+      "kind": "remark",
+      "pdf": [
+        107,
+        107
+      ],
+      "about": "A common nonzero factor of numerator and denominator cancels",
+      "status": "stronger",
+      "atoms": [
+        "ring.forced.pairs"
+      ]
+    },
+    {
+      "ticket": 453,
+      "id": "R.t4.36.relation",
+      "kind": "result",
+      "pdf": [
+        107,
+        109
+      ],
+      "about": "Equality of cross products is an equivalence relation, and fractions are its classes",
+      "status": "exact",
+      "atoms": [
+        "ring.forced.pairs",
+        "ring.forced.pairs.proof",
+        "ring.forced.false-pairs-any-ring"
+      ],
+      "proof": {
+        "compare": "pending"
+      },
+      "record": "R.p109-112.maps"
+    },
+    {
+      "ticket": 453,
+      "id": "R.t4.36.field",
+      "kind": "result",
+      "pdf": [
+        108,
+        110
+      ],
+      "about": "The operations on fractions are well defined and make a field",
+      "status": "partial",
+      "atoms": [
+        "ring.forced.arithmetic"
+      ],
+      "gap": "We quote the field and its operations; none of the checks is written.",
+      "proof": {
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 453,
+      "id": "R.t4.36.embedding",
+      "kind": "result",
+      "pdf": [
+        108,
+        110
+      ],
+      "about": "The domain embeds through denominator 1",
+      "status": "partial",
+      "atoms": [
+        "ring.forced.arithmetic"
+      ],
+      "gap": "The embedding is taken as given.",
+      "proof": {
+        "compare": "not-held"
+      }
+    },
+    {
+      "ticket": 453,
+      "id": "R.t4.36.smallest",
+      "kind": "result",
+      "pdf": [
+        109,
+        110
+      ],
+      "about": "Any field containing the domain contains a copy of the field of fractions (Figure 4.2)",
+      "status": "stronger",
+      "atoms": [
+        "ring.forced.extension",
+        "ring.forced.embedding",
+        "ring.forced.embedded",
+        "ring.forced.extension.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.forced.extension",
+          "ring.forced.embedding",
+          "ring.forced.embedded",
+          "ring.forced.extension.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 437,
+      "id": "R.x4.1",
+      "kind": "exercise",
+      "pdf": [
+        110,
+        110
+      ],
+      "about": "Is the set of zero divisors an ideal?",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Is the set of zero divisors an ideal?",
+      "print": {
+        "fault": "reported",
+        "note": "Not an error of the answer, but the question is settled trivially by the convention of this book: 0 is not a zero divisor, so the set never contains 0. The printed pair 2, 3 modulo 6 answers the intended question, where 0 is added to the set."
+      },
+      "task": "none",
+      "answer": {
+        "pdf": [
+          110,
+          110
+        ],
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 437,
+      "id": "R.x4.2",
+      "kind": "exercise",
+      "pdf": [
+        110,
+        110
+      ],
+      "about": "Integral domain equivalent to the cancellation law, as an exercise",
+      "status": "partial",
+      "atoms": [
+        "ring.divisors.left",
+        "ring.divisors.sentence",
+        "ring.forced.domain"
+      ],
+      "gap": "The equivalence at ring level is not stated, and the task is not set.",
+      "print": {
+        "fault": "reported",
+        "note": "Stated for any ring. A noncommutative division ring and the zero ring satisfy cancellation without being integral domains, so commutative and 1 ≠ 0 must be assumed."
+      },
+      "task": "none",
+      "answer": {
+        "pdf": [
+          110,
+          110
+        ],
+        "compare": "not-held"
+      }
+    },
+    {
+      "ticket": 437,
+      "id": "R.x4.3",
+      "kind": "exercise",
+      "pdf": [
+        110,
+        110
+      ],
+      "about": "Integral domain equivalent to primeness of the zero ideal",
+      "status": "partial",
+      "atoms": [
+        "ring.factors.false-every-prime.witness",
+        "ring.spec.prime"
+      ],
+      "gap": "Only the direction from domain to prime zero ideal is written.",
+      "print": {
+        "fault": "reported",
+        "note": "Stated for any ring; it needs a commutative ring with identity. The answer also does not check that the zero ideal is proper, which is 1 ≠ 0."
+      },
+      "task": "none",
+      "answer": {
+        "pdf": [
+          110,
+          110
+        ],
+        "compare": "not-held"
+      }
+    },
+    {
+      "ticket": 440,
+      "id": "R.x4.4",
+      "kind": "exercise",
+      "pdf": [
+        110,
+        110
+      ],
+      "about": "Two principal ideals are coprime exactly when the generators are relatively prime",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Two principal ideals are coprime exactly when the generators are relatively prime",
+      "task": "none",
+      "answer": {
+        "pdf": [
+          110,
+          110
+        ],
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 453,
+      "id": "R.e4.37.integers",
+      "kind": "example",
+      "pdf": [
+        110,
+        110
+      ],
+      "about": "The rational numbers as the field of fractions of the integers",
+      "status": "exact",
+      "atoms": [
+        "ring.forced.rationals"
+      ]
+    },
+    {
+      "ticket": 453,
+      "id": "R.e4.37.polynomials",
+      "kind": "example",
+      "pdf": [
+        110,
+        110
+      ],
+      "about": "Rational functions as the field of fractions of the polynomials over a field",
+      "status": "partial",
+      "atoms": [
+        "fld.indets.variables",
+        "fld.choices.fractions"
+      ],
+      "gap": "Used for particular fields as a known object, not stated as an identification."
+    },
+    {
+      "ticket": 453,
+      "id": "R.e4.37.gaussian",
+      "kind": "example",
+      "pdf": [
+        110,
+        110
+      ],
+      "about": "The Gaussian rationals as the field of fractions of the Gaussian integers",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The Gaussian rationals as the field of fractions of the Gaussian integers"
+    },
+    {
+      "ticket": 439,
+      "id": "R.x4.5",
+      "kind": "exercise",
+      "pdf": [
+        110,
+        111
+      ],
+      "about": "Dividing two elements by their gcd makes them relatively prime",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Dividing two elements by their gcd makes them relatively prime",
+      "print": {
+        "fault": "reported",
+        "note": "Fails for x = y = 0, where the gcd is 0 and the quotients are undefined. Assume that x and y are not both 0. In the answer g(x, y) is a misprint for gcd(x, y)."
+      },
+      "task": "none",
+      "answer": {
+        "pdf": [
+          111,
+          111
+        ],
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 437,
+      "id": "R.x4.7",
+      "kind": "exercise",
+      "pdf": [
+        111,
+        111
+      ],
+      "about": "Two elements of a domain with equal m-th and equal n-th powers, m and n coprime, are equal",
+      "status": "partial",
+      "atoms": [
+        "x.grp.foundations.exponents.04"
+      ],
+      "gap": "Our problem sets this in a group, where negative powers exist. The domain version, with the case of 0 and cancellation, is missing.",
+      "task": "none",
+      "answer": {
+        "pdf": [
+          111,
+          111
+        ],
+        "compare": "not-held"
+      }
+    },
+    {
+      "ticket": 440,
+      "id": "R.x4.6",
+      "kind": "exercise",
+      "pdf": [
+        111,
+        111
+      ],
+      "about": "Quotient of a principal ideal domain by a prime ideal",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Quotient of a principal ideal domain by a prime ideal",
+      "task": "none",
+      "answer": {
+        "pdf": [
+          111,
+          111
+        ],
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 440,
+      "id": "R.x4.8",
+      "kind": "exercise",
+      "pdf": [
+        111,
+        111
+      ],
+      "about": "An element of an ideal of polynomials over a field is a gcd of it exactly when it generates it",
+      "status": "missing",
+      "atoms": [],
+      "gap": "An element of an ideal of polynomials over a field is a gcd of it exactly when it generates it",
+      "task": "none",
+      "answer": {
+        "pdf": [
+          111,
+          111
+        ],
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 452,
+      "id": "R.x4.9",
+      "kind": "exercise",
+      "pdf": [
+        111,
+        111
+      ],
+      "about": "Relatively prime elements with an lcm have their product as lcm, up to a unit",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Relatively prime elements with an lcm have their product as lcm, up to a unit",
+      "task": "none",
+      "answer": {
+        "pdf": [
+          111,
+          111
+        ],
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 440,
+      "id": "R.x4.10",
+      "kind": "exercise",
+      "pdf": [
+        111,
+        112
+      ],
+      "about": "General integer solution of ax + by = n",
+      "status": "missing",
+      "atoms": [],
+      "gap": "General integer solution of ax + by = n",
+      "task": "none",
+      "answer": {
+        "pdf": [
+          111,
+          112
+        ],
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 454,
+      "id": "R.x4.11",
+      "kind": "exercise",
+      "pdf": [
+        112,
+        112
+      ],
+      "about": "Fractions with denominator outside a prime ideal form a ring with exactly one maximal ideal",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Fractions with denominator outside a prime ideal form a ring with exactly one maximal ideal",
+      "print": {
+        "fault": "reported",
+        "note": "The answer concludes that an ideal containing 1 equals the whole field F; it equals the local ring. The set of fractions with numerator in P is called an ideal without checking that membership does not depend on the representation."
+      },
+      "task": "none",
+      "answer": {
+        "pdf": [
+          112,
+          112
+        ],
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 440,
+      "id": "R.x4.12.a",
+      "kind": "exercise",
+      "pdf": [
+        113,
+        113
+      ],
+      "about": "Zorn: if some ideal is not principal, there is a maximal one",
+      "status": "partial",
+      "atoms": [
+        "grp.order.zorn-for-set-families",
+        "ring.chains.union"
+      ],
+      "gap": "We have the tool for families of sets, not this family of ideals.",
+      "print": {
+        "fault": "reported",
+        "note": "The answers to this exercise write I for the ideal that the question calls M."
+      },
+      "task": "none",
+      "answer": {
+        "pdf": [
+          113,
+          114
+        ],
+        "compare": "not-held"
+      }
+    },
+    {
+      "ticket": 440,
+      "id": "R.x4.12.b",
+      "kind": "exercise",
+      "pdf": [
+        113,
+        113
+      ],
+      "about": "The ideal of multipliers of a into the maximal nonprincipal ideal is strictly larger",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The ideal of multipliers of a into the maximal nonprincipal ideal is strictly larger",
+      "task": "none",
+      "answer": {
+        "pdf": [
+          113,
+          114
+        ],
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 440,
+      "id": "R.x4.12.c",
+      "kind": "exercise",
+      "pdf": [
+        113,
+        113
+      ],
+      "about": "The product of the two principal ideals lies in the maximal nonprincipal ideal",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The product of the two principal ideals lies in the maximal nonprincipal ideal",
+      "print": {
+        "fault": "reported",
+        "note": "The answer ends with the product contained in the ideal generated by M and a, which is trivial and not what is asked. The element found, rjm + rd(ja), lies in M because m and ja do; that is the inclusion needed."
+      },
+      "task": "none",
+      "answer": {
+        "pdf": [
+          113,
+          114
+        ],
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 440,
+      "id": "R.x4.12.d",
+      "kind": "exercise",
+      "pdf": [
+        113,
+        114
+      ],
+      "about": "The reverse inclusion, and the contradiction",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The reverse inclusion, and the contradiction",
+      "task": "none",
+      "answer": {
+        "pdf": [
+          113,
+          114
+        ],
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 437,
+      "id": "R.x4.14",
+      "kind": "exercise",
+      "pdf": [
+        114,
+        114
+      ],
+      "about": "Check that the integer combinations of 1 and √m form an integral domain",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Check that the integer combinations of 1 and √m form an integral domain",
+      "task": "none",
+      "answer": {
+        "pdf": [
+          114,
+          114
+        ],
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 459,
+      "id": "R.x4.13",
+      "kind": "exercise",
+      "pdf": [
+        114,
+        114
+      ],
+      "about": "Quotients of the Gaussian integers by nonzero ideals are finite",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Quotients of the Gaussian integers by nonzero ideals are finite",
+      "task": "none",
+      "answer": {
+        "pdf": [
+          114,
+          114
+        ],
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 437,
+      "id": "R.x4.15",
+      "kind": "exercise",
+      "pdf": [
+        114,
+        115
+      ],
+      "about": "Check that the half-integral set is a domain exactly when m ≡ 1 mod 4",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Check that the half-integral set is a domain exactly when m ≡ 1 mod 4",
+      "print": {
+        "fault": "reported",
+        "note": "Misprint: a stray letter t ends the second line of the display. The calculation is right: the square of (1+√m)/2 is itself plus (m−1)/4."
+      },
+      "task": "none",
+      "answer": {
+        "pdf": [
+          114,
+          115
+        ],
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 440,
+      "id": "R.x4.17",
+      "kind": "exercise",
+      "pdf": [
+        115,
+        115
+      ],
+      "about": "All ideals of the direct sum of two copies of the integers are principal",
+      "status": "missing",
+      "atoms": [],
+      "gap": "All ideals of the direct sum of two copies of the integers are principal",
+      "print": {
+        "fault": "reported",
+        "note": "The second question is never answered. The ring is not a principal ideal domain, because it has zero divisors such as (1, 0) and (0, 1). The answer carries no number."
+      },
+      "task": "none",
+      "answer": {
+        "pdf": [
+          115,
+          115
+        ],
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 452,
+      "id": "R.x4.16",
+      "kind": "exercise",
+      "pdf": [
+        115,
+        115
+      ],
+      "about": "Product of lcm and gcd, proved from the definitions only",
+      "status": "partial",
+      "atoms": [
+        "grp.homs.eg-gcd-and-lcm",
+        "x.grp.order.order-isomorphism.08"
+      ],
+      "gap": "Only for positive integers, and by another route.",
+      "print": {
+        "fault": "reported",
+        "note": "The end of the answer is wrong as printed: from r = yx one gets that x divides r, not that r divides x, and r is then a greatest common divisor, not a least common multiple. The cancellations also need a and b nonzero. The answer carries no number."
+      },
+      "task": "none",
+      "answer": {
+        "pdf": [
+          115,
+          115
+        ],
+        "compare": "different",
+        "atoms": [
+          "grp.homs.eg-gcd-and-lcm",
+          "x.grp.order.order-isomorphism.08"
+        ]
+      }
+    },
+    {
+      "ticket": 454,
+      "id": "R.x4.18.a",
+      "kind": "exercise",
+      "pdf": [
+        115,
+        116
+      ],
+      "about": "The relation with an extra multiplier is an equivalence relation",
+      "status": "partial",
+      "atoms": [
+        "ring.forced.pairs",
+        "ring.forced.false-pairs-any-ring",
+        "ring.forced.pairs.proof"
+      ],
+      "gap": "Only for a domain with all nonzero denominators.",
+      "task": "none",
+      "answer": {
+        "pdf": [
+          116,
+          117
+        ],
+        "compare": "not-held"
+      }
+    },
+    {
+      "ticket": 454,
+      "id": "R.x4.18.b",
+      "kind": "exercise",
+      "pdf": [
+        116,
+        116
+      ],
+      "about": "The operations are well defined and give a commutative ring",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The operations are well defined and give a commutative ring",
+      "task": "none",
+      "answer": {
+        "pdf": [
+          116,
+          117
+        ],
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 454,
+      "id": "R.x4.18.c",
+      "kind": "exercise",
+      "pdf": [
+        116,
+        116
+      ],
+      "about": "The identity is m/m",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The identity is m/m",
+      "task": "none",
+      "answer": {
+        "pdf": [
+          116,
+          117
+        ],
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 454,
+      "id": "R.x4.18.d",
+      "kind": "exercise",
+      "pdf": [
+        116,
+        117
+      ],
+      "about": "The zero element and negatives",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The zero element and negatives",
+      "task": "none",
+      "answer": {
+        "pdf": [
+          116,
+          117
+        ],
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 454,
+      "id": "R.x4.18.e",
+      "kind": "exercise",
+      "pdf": [
+        116,
+        117
+      ],
+      "about": "Elements of the multiplicative set become units",
+      "status": "missing",
+      "atoms": [],
+      "gap": "Elements of the multiplicative set become units",
+      "print": {
+        "fault": "reported",
+        "note": "The ring is misprinted with the two letters exchanged; it should be the ring of fractions of R at M."
+      },
+      "task": "none",
+      "answer": {
+        "pdf": [
+          116,
+          117
+        ],
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 454,
+      "id": "R.x4.18.f",
+      "kind": "exercise",
+      "pdf": [
+        116,
+        117
+      ],
+      "about": "When the ring of fractions is zero",
+      "status": "missing",
+      "atoms": [],
+      "gap": "When the ring of fractions is zero",
+      "task": "none",
+      "answer": {
+        "pdf": [
+          116,
+          117
+        ],
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 454,
+      "id": "R.x4.18.g",
+      "kind": "exercise",
+      "pdf": [
+        116,
+        117
+      ],
+      "about": "The map r to r/1, and when it is an embedding",
+      "status": "missing",
+      "atoms": [],
+      "gap": "The map r to r/1, and when it is an embedding",
+      "print": {
+        "fault": "reported",
+        "note": "False as stated if 0 is in M. In this book 0 is not a zero divisor, so for a nonzero R the set M = {0, 1} contains no zero divisors, yet the ring of fractions is zero and the map is not injective. The criterion is that M contains neither 0 nor a zero divisor. The answer has the same gap."
+      },
+      "task": "none",
+      "answer": {
+        "pdf": [
+          116,
+          117
+        ],
+        "compare": "pending"
+      }
+    },
+    {
+      "ticket": 454,
+      "id": "R.x4.18.h",
+      "kind": "exercise",
+      "pdf": [
+        116,
+        117
+      ],
+      "about": "For a domain the ring of fractions is a domain and the relation simplifies",
+      "status": "partial",
+      "atoms": [
+        "ring.forced.pairs.proof",
+        "ring.forced.pairs"
+      ],
+      "gap": "Only for all nonzero denominators.",
+      "print": {
+        "fault": "reported",
+        "note": "Fails if 0 is in M: the ring of fractions is then zero. The answer derives that 0 is not in M from the absence of zero divisors, which does not follow. Add the hypothesis. At the end of the answer a/1 and b/1 should be a/m and b/n."
+      },
+      "task": "none",
+      "answer": {
+        "pdf": [
+          116,
+          117
+        ],
+        "compare": "not-held"
+      }
+    },
+    {
+      "ticket": 454,
+      "id": "R.x4.18.i",
+      "kind": "exercise",
+      "pdf": [
+        116,
+        117
+      ],
+      "about": "All nonzero denominators give back the field of fractions",
+      "status": "partial",
+      "atoms": [
+        "ring.forced.pairs",
+        "ring.forced.arithmetic"
+      ],
+      "gap": "The comparison of the two constructions is missing.",
+      "print": {
+        "fault": "reported",
+        "note": "The answer says that every nonzero element of R is a unit and that R is the field of fractions. Both should speak of the ring of fractions of R at M."
+      },
+      "task": "none",
+      "answer": {
+        "pdf": [
+          116,
+          117
+        ],
+        "compare": "not-held"
+      }
+    },
+    {
+      "ticket": 456,
+      "id": "R.x4.19",
+      "kind": "exercise",
+      "pdf": [
+        117,
+        118
+      ],
+      "about": "An infinite set of integers with boundedly many prime factors has an infinite subset with constant pairwise gcd",
+      "status": "missing",
+      "atoms": [],
+      "gap": "An infinite set of integers with boundedly many prime factors has an infinite subset with constant pairwise gcd",
+      "print": {
+        "fault": "reported",
+        "note": "Two errors in the answer. For n = 1 the whole set need not work, since it may contain both p and −p (and the printed p = 1 should read d = 1). In the last case the n-th member is chosen to avoid only the first n primes, so two members can still share a later prime or even be equal. Each new member must avoid the finitely many primes dividing the earlier ones. The question also means distinct pairs."
+      },
+      "task": "none",
+      "answer": {
+        "pdf": [
+          117,
+          118
+        ],
+        "compare": "pending"
+      }
+    }
+  ],
+  "aliases": {
+    "4.28": "R.c4.28"
+  }
+}

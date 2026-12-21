@@ -155,6 +155,34 @@ theorem intPair (h : Pairwise (IsCoprime on m)) :
     Pairwise fun i j => Ideal.span {m i} ⊔ Ideal.span {m j} = ⊤ :=
   fun _ _ hij => ((Ideal.isCoprime_span_singleton_iff _ _).mpr (h hij)).sup_eq
 
+omit [Fintype ι] in
+theorem partialBezout (h : Pairwise (IsCoprime on m)) (k : ι) (s : Finset ι)
+    (hk : k ∉ s) : IsCoprime (∏ i ∈ s, m i) (m k) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => exact ⟨1, 0, by simp⟩
+  | @insert i s hi ih =>
+    have ⟨hki, hks⟩ : k ≠ i ∧ k ∉ s := by simpa only [Finset.mem_insert, not_or] using hk
+    obtain ⟨u, v, huv⟩ := ih hks
+    obtain ⟨b, c, hbc⟩ := h (Ne.symm hki)
+    rw [Finset.prod_insert hi]
+    refine ⟨b * u, b * m i * v + c * (u * (∏ j ∈ s, m j) + v * m k), ?_⟩
+    linear_combination (b * m i + c * m k) * huv + hbc
+
+omit [Fintype ι] in
+theorem simultaneousDvd (h : Pairwise (IsCoprime on m)) (d : ℤ)
+    (hd : ∀ i, m i ∣ d) (s : Finset ι) : (∏ i ∈ s, m i) ∣ d := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert k s hk ih =>
+    obtain ⟨u, v, huv⟩ := partialBezout m h k s hk
+    obtain ⟨q, hq⟩ := ih
+    obtain ⟨t, ht⟩ := hd k
+    rw [Finset.prod_insert hk]
+    refine ⟨u * t + v * q, ?_⟩
+    linear_combination -d * huv + u * (∏ i ∈ s, m i) * ht + v * m k * hq
+
 theorem integerCRT (h : Pairwise (IsCoprime on m)) :
     (∃ x, system m a x) ∧ ∀ x, system m a x →
       ∀ y, system m a y ↔ y ≡ x [ZMOD ∏ i, m i] := by
@@ -169,7 +197,7 @@ theorem integerCRT (h : Pairwise (IsCoprime on m)) :
   · intro x hx y
     constructor
     · intro hy
-      exact Int.modEq_of_dvd (Fintype.prod_dvd_of_coprime h fun i => ((hy i).trans (hx i).symm).dvd)
+      exact Int.modEq_of_dvd (simultaneousDvd m h _ (fun i => ((hy i).trans (hx i).symm).dvd) Finset.univ)
     · intro hy i
       exact (hy.of_dvd (Finset.dvd_prod_of_mem m (Finset.mem_univ i))).trans (hx i)
 
@@ -183,7 +211,7 @@ theorem bezout (hp : ∀ i, 0 < m i) (h : Pairwise (IsCoprime on m)) (k : ι) :
   · rw [← Finset.mul_prod_erase Finset.univ m (Finset.mem_univ k),
       Int.mul_ediv_cancel_left _ (hp k).ne']
     rfl
-  · exact IsCoprime.prod_left fun i hi => h (Finset.mem_erase.mp hi).1
+  · exact partialBezout m h k (Finset.univ.erase k) (Finset.notMem_erase _ _)
 
 theorem formula (h : Pairwise (IsCoprime on m)) (u v : ι → ℤ)
     (hu : ∀ i, u i * omitted m i + v i * m i = 1) :

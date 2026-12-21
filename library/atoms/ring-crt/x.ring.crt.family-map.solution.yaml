@@ -49,9 +49,6 @@ steps:
 - id: kernel
   title: Locate the zero tuple
   output: The kernel is the intersection of all the ideals.
-  after:
-  - product
-  - rest
 hypotheses:
 - hypothesis: R is a ring with identity and the ideals are two-sided.
   used_in:
@@ -67,6 +64,10 @@ lean:
   scope: offset checks the three error terms from changing representatives. residues and kernel verify all
     the coordinate laws and the exact kernel.
 solves: x.ring.crt.family-map
+relations:
+- relation: illuminates
+  target: ring.crt.family-map
+  reason: The exercise proves the simultaneous reduction theorem by checking explicitly how each product changes with the representatives.
 techniques:
 - atom: tech.map-into-a-product-by-components
   span:

@@ -17,9 +17,13 @@ body: |-
 
   *Step 2.* Two solutions differ by a multiple of $m$, and every such translate remains a solution. If $x,y$ solve the system then each $m_i$ divides $x-y$. Pairwise coprimeness lets us combine these divisibilities,
   $$(\forall i)\ m_i\mid(x-y)\quad\Longrightarrow\quad \prod_i m_i\mid(x-y).$$
-  Indeed, each new modulus is coprime to the product already used, so Euclid’s lemma lets us include it as another factor. Conversely, adding a multiple of $m$ does not change any residue because $m_i\mid m$.
+  To see why, put $d=x-y$. Suppose $P$ is the product of some of the moduli and $d=Pq$. We can begin with the empty product $P=1$. For a new index $k$, multiply the identities $b_im_i+c_im_k=1$ for the factors of $P$. The term containing no $m_k$ is $(\prod_i b_i)P$ and all the others are multiples of $m_k$. Thus $uP+vm_k=1$ for integers $u,v$. Writing $d=m_kt$ as well gives
+  $$d=(uP+vm_k)d=Pm_k(ut+vq).$$
+  This adds the new factor and proves the divisibility by induction. Conversely, adding a multiple of $m$ does not change any residue because $m_i\mid m$.
 
-  *Step 3.* Each $M_k$ has an integer multiplier $u_k$ that makes $u_kM_k$ represent $1$ modulo $m_k$. Removing $m_k$ from the product gives $M_k=m/m_k$. Each remaining factor is coprime to $m_k$, so their product is also coprime to $m_k$. Bézout gives integers $u_k,v_k$ with $u_kM_k+v_km_k=1$. Write $e_k=u_kM_k$. Since $e_k=1-v_km_k$ and $m_i\mid M_k$ for $i\ne k$, we have
+  *Step 3.* Each $M_k$ has an integer multiplier $u_k$ that makes $u_kM_k$ represent $1$ modulo $m_k$. The ring theorem ensures existence but leaves us to find a representative. To construct one, take the product $M_k=m/m_k$ of all the other moduli. For each $i\ne k$ choose a Bézout identity for $m_i,m_k$. Multiplying them gives
+  $$1=\prod_{i\ne k}(b_im_i+c_im_k)=u_kM_k+v_km_k,$$
+  where $u_k=\prod_{i\ne k} b_i$ and $v_k$ collects the remaining terms after factoring out $m_k$. Write $e_k=u_kM_k$. Since $e_k=1-v_km_k$ and $m_i\mid M_k$ for $i\ne k$, we have
   $$e_k\equiv1\pmod{m_k},\qquad e_k\equiv0\pmod{m_i}\quad(i\ne k).$$
   These congruences still hold for a modulus equal to $1$, where the two residue classes coincide.
 
@@ -52,8 +56,6 @@ steps:
 - id: unique
   title: Determine the whole class
   output: Two solutions differ by a multiple of $m$, and every such translate remains a solution.
-  after:
-  - exist
 - id: weights
   title: Isolate a single residue
   output: Each $M_k$ has an integer multiplier $u_k$ that makes $u_kM_k$ represent $1$ modulo $m_k$.
@@ -97,7 +99,8 @@ lean:
   path: lean/Arche/Lessons/Rings/SeveralRemainders.lean
   declaration: Arche.Rings.SeveralRemainders.solution
   scope: integerCRT uses Ideal.isCoprime_span_singleton_iff, productCRT and Ideal.prod_span_singleton, then
-    Fintype.prod_dvd_of_coprime for uniqueness. bezout uses IsCoprime.prod_left and Int.mul_ediv_cancel_left.
+    simultaneousDvd adds each modulus by a Bézout identity. partialBezout multiplies the identities by induction
+    for both simultaneousDvd and bezout. Int.mul_ediv_cancel_left computes the omitted product.
     formula verifies both residues of each weight and applies combine for every choice of coefficients.
 proves: ring.crt.bezout-formula
 techniques:

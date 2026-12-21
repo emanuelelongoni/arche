@@ -1,0 +1,30 @@
+id: dev.grp.cosets.quotient-group.cosets-form-a-group.check-04
+development: dev.grp.cosets.quotient-group.cosets-form-a-group
+about:
+  atom: grp.cosets.quotient-group
+capability: explain
+form: match
+question: |-
+  Let $N \trianglelefteq G$. Call the argument of section 2 the proof through representatives and the argument of section 3 the proof by set products. For each clause of the statement, say where an argument for it is written out: in both proofs, or in only one of them.
+match:
+  left:
+  - '$\lbrace xy : x \in aN,\ y \in bN \rbrace = abN$'
+  - 'The operation on $G/N$ is associative'
+  - '$(aN)^k = a^kN$ for every integer $k$'
+  - '$a^{-1}N$ is an inverse of $aN$'
+  - '$|G/N| = [G:N]$'
+  - '$aN$ is the identity of $G/N$ exactly when $a \in N$'
+  right: ['In both proofs', 'Only in the proof through representatives', 'Only in the proof by set products']
+  answer: [2, 0, 1, 0, 1, 1]
+explanation: |-
+  The product of two cosets as subsets is computed only in the proof by set products, in the display of its step 1. The proof through representatives never forms a product of subsets, and its remarks say that it does not prove this clause.
+
+  Associativity and the inverses are in both: steps 2 and 4 of each proof. The identity is in both as well, in step 3 of each.
+
+  The rule for powers, the order and the working rule are steps 5, 6 and 7 of the proof through representatives. The proof by set products stops when the axioms are verified, and its remarks refer to those three steps for the rest.
+
+  So each proof shows that $G/N$ is a group, and neither proves every clause of the statement.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "This check is about which of two proof atoms contains an argument for which clause; that attribution is a reading of the two texts and no certificate can establish it. What a certificate can establish is that each of the six clauses is true for a normal subgroup N of any group G: the set product of aN and bN is abN; the operation on the quotient is associative; (aN)^k = a^k N for every integer k; a⁻¹N is the inverse of aN; the cardinality of G/N is the index of N; and aN is the identity of G/N if and only if a ∈ N."

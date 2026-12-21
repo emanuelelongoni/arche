@@ -3,7 +3,7 @@ kind: solution
 cluster: maximal-ideals
 status: draft
 title: Subtract the nonconstant terms
-gist: The ideal is proper by parity, and every strict enlargement contains an odd constant and hence one.
+gist: The ideal $(2,x)$ is proper by parity and every strict enlargement contains $1$.
 body: |-
   *The answer*
 
@@ -21,7 +21,7 @@ body: |-
   $$1=a-2k\in J.$$
   For instance, an enlargement containing $7+x^2$ would contain $7$ by subtracting $x^2$, then $1$ by subtracting $6$. Thus $J$ is the entire ring.
 
-  *Step 4.* The ideal $I$ is maximal. It omits one, yet no strictly larger ideal does. This satisfies both clauses of [[ring.maximal.definition]]. $\blacksquare$
+  *Step 4.* The ideal $I$ is maximal. It omits $1$, yet no strictly larger ideal does. This satisfies both clauses of [[ring.maximal.definition]]. $\blacksquare$
 source:
   path: library/evidence/maximal-ideals.md
   original: true
@@ -73,6 +73,6 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/MaximalIdeals.lean
   declaration: Arche.Rings.MaximalIdeals.parity
-  scope: Ideal.mem_span_pair tests one by constantCoeff. Polynomial.divX_mul_X_add removes the tail, and Int.even_or_odd
-    yields the subtraction producing one.
+  scope: Ideal.mem_span_pair tests $1$ by constantCoeff. Polynomial.divX_mul_X_add removes the tail, and Int.even_or_odd
+    yields the subtraction producing $1$.
 solves: x.ring.maximal.parity

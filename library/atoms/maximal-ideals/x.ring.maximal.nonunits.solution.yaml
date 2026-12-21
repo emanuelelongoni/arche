@@ -7,22 +7,33 @@ gist: The union of the maximal ideals is precisely the complement of the units.
 body: |-
   *The answer*
 
-  The required disjoint union holds, including in the zero ring. An element outside the units generates a proper ideal, whereas no unit belongs to a proper ideal.
+  The units and the union of the maximal ideals are disjoint and together fill $R$. To cover a nonunit we need a proper ideal containing it. The principal ideal works because a multiple of a nonunit cannot equal $1$ in a commutative ring.
 
   *The argument*
 
-  *Step 1.* For $a\in R$, membership in the union is equivalent to $a\notin R^\times$. Indeed [[ring.maximal.nonunits]] extends $(a)$ when $a$ is a nonunit and rules out units by multiplying by the inverse. Therefore
-  $$a\in\bigcup_{M\text{ maximal}}M\quad\Longleftrightarrow\quad
-  \exists M\text{ maximal with }a\in M\quad\Longleftrightarrow\quad a\notin R^\times.$$
-  The two sets cover $R$ because every element is either a unit or a nonunit, and their intersection is empty by the reverse implication. In the zero ring the sole element is its own inverse, and there are no maximal ideals to contribute to the union. $\blacksquare$
+  *Step 1.* Every nonunit $a$ belongs to some maximal ideal. By [[ring.factors.associates]], the elements of $(a)$ are exactly the multiples $ra$. If one of these were $1$, commutativity would give $ar=ra=1$, contradicting the choice of $a$. Thus $(a)$ is proper and [[ring.maximal.above]] gives a maximal ideal $M$ with
+  $$a=1a\in(a)\subseteq M.$$
+  This accounts for all elements outside $R^\times$.
+
+  *Step 2.* No unit belongs to a maximal ideal. If a unit $u$ belonged to $M$, absorption would put $1=u^{-1}u$ in $M$. Then $r=r\cdot1\in M$ for every $r\in R$, contradicting the requirement that $M$ be proper.
+
+  *Step 3.* The two parts give a disjoint union. Writing $V$ for the union of all maximal ideals, the two conclusions say
+  $$R=R^\times\cup V,\qquad R^\times\cap V=\varnothing.$$
+  In the zero ring there are no maximal ideals by [[ring.maximal.existence]], so $V$ is empty. The sole element $0=1$ is its own inverse, so the unit part still covers the ring. $\blacksquare$
 source:
   path: library/evidence/maximal-ideals.md
   original: true
 references: []
 requires:
-- atom: ring.maximal.nonunits
+- atom: ring.factors.associates
   capability: apply
-  reason: Use both implications to prove coverage and disjointness.
+  reason: Convert membership of the identity in the principal ideal into an inverse equation.
+- atom: ring.maximal.above
+  capability: apply
+  reason: Extend the proper ideal of each nonunit to a maximal ideal.
+- atom: ring.maximal.definition
+  capability: apply
+  reason: Exclude a maximal ideal containing an inverse pair product.
 - atom: ring.maximal.existence
   capability: apply
   reason: Interpret the empty union in the zero ring.
@@ -32,16 +43,31 @@ parts:
 - id: argument
   title: The argument
 steps:
+- id: extend
+  title: Cover the nonunits
+  output: Every nonunit $a$ belongs to some maximal ideal.
+- id: exclude
+  title: Exclude the units
+  output: No unit belongs to a maximal ideal.
 - id: membership
-  title: Compare element by element
-  output: For $a\in R$, membership in the union is equivalent to $a\notin R^\times$.
+  title: Combine the two conditions
+  output: The two parts give a disjoint union.
+  after:
+  - extend
+  - exclude
 hypotheses:
-- hypothesis: R is a commutative ring with identity.
+- hypothesis: R is a ring with identity.
   used_in:
+  - extend
+  - exclude
+  - membership
+- hypothesis: R is commutative.
+  used_in:
+  - extend
   - membership
 lean:
   path: lean/Arche/Lessons/Rings/MaximalIdeals.lean
-  declaration: Arche.Rings.MaximalIdeals.nonunits
-  scope: The equivalence is the pointwise form of coverage and disjointness. existence determines the empty
-    index case.
+  declaration: Arche.Rings.MaximalIdeals.unitUnion
+  scope: Uses the two implications of nonunits to prove equality with the full set and disjointness of the
+    units and the indexed union of all maximal ideals.
 solves: x.ring.maximal.nonunits

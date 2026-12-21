@@ -3,7 +3,7 @@ kind: proof
 cluster: maximal-ideals
 status: draft
 title: Start at the zero ideal
-gist: The zero ideal can be extended exactly when it omits one.
+gist: A commutative ring with identity has a maximal ideal precisely when $1\ne0$.
 body: |-
   *The idea*
 
@@ -14,6 +14,10 @@ body: |-
   *Step 1.* A maximal ideal forces $1\ne0$. It contains $0$ but cannot contain $1$, since absorption would then give the entire ring. These two elements must therefore differ.
 
   *Step 2.* If $1\ne0$, a maximal ideal exists. Now $1\notin\{0\}$, so $\{0\}$ is proper. By [[ring.maximal.above]] it lies inside some maximal ideal $M$. The inclusion $\{0\}\subseteq M$ allows equality, as happens in a field. $\blacksquare$
+
+  *Remarks*
+
+  For two-sided ideals, the extension of the zero ideal also works without commutativity. What can fail in that setting is the assertion that every nonunit generates a proper two-sided ideal, as in [[ring.maximal.false-partition.witness]].
 source:
   path: library/evidence/maximal-ideals.md
   original: true
@@ -21,7 +25,7 @@ references: []
 requires:
 - atom: ring.maximal.definition
   capability: apply
-  reason: Deduce that one is omitted even though zero is present.
+  reason: Deduce that $1$ is omitted even though zero is present.
 - atom: ring.maximal.above
   capability: apply
   reason: Extend the zero ideal once its properness is established.
@@ -30,6 +34,8 @@ parts:
   title: The idea
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: necessary
   title: Exclude the zero ring
@@ -50,3 +56,7 @@ lean:
   declaration: Arche.Rings.MaximalIdeals.existence
   scope: The two directions exclude membership of the identity and apply above to the bottom ideal.
 proves: ring.maximal.existence
+relations:
+- relation: illuminates
+  target: ring.maximal.false-partition.witness
+  reason: The matrix obstruction concerns where a nonunit lies, independently of existence of maximal ideals.

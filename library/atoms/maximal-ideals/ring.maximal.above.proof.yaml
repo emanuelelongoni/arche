@@ -3,7 +3,7 @@ kind: proof
 cluster: maximal-ideals
 status: draft
 title: Keep the identity out
-gist: A separator maximal for the forbidden set consisting of one is a maximal ideal.
+gist: A maximal separator of a proper ideal from $\{1\}$ is a maximal ideal containing it.
 body: |-
   *The idea*
 
@@ -16,6 +16,10 @@ body: |-
   *Step 2.* The ideal $M$ is maximal in $R$. It is proper because it omits $1$. A strict enlargement $J$ must meet the singleton, so
   $$1\in J\quad\Longrightarrow\quad r=r\cdot1\in J\quad(r\in R).$$
   Thus the only strict enlargement is $R$. $\blacksquare$
+
+  *Remarks*
+
+  The same extension argument works for two-sided ideals in a ring with identity even when multiplication does not commute. The chain union absorbs products on both sides, and keeping $1$ out is still equivalent to properness.
 source:
   path: library/evidence/maximal-ideals.md
   original: true
@@ -23,7 +27,7 @@ references: []
 requires:
 - atom: ring.maximal.separation
   capability: apply
-  reason: Use the maximal separator with the single forbidden element one.
+  reason: Use the maximal separator with the single forbidden element $1$.
 - atom: ring.maximal.definition
   capability: apply
   reason: Check strict enlargement against all ideals of R.
@@ -32,6 +36,8 @@ parts:
   title: The idea
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: avoid
   title: Choose the forbidden set
@@ -55,11 +61,11 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/MaximalIdeals.lean
   declaration: Arche.Rings.MaximalIdeals.above
-  scope: Specialises separation to {1} and tests any strictly larger ideal for membership of one.
+  scope: Specialises separation to {1} and tests any strictly larger ideal for membership of $1$.
 proves: ring.maximal.above
 techniques:
 - atom: tech.maximal-with-respect-to-avoiding
   span:
   - avoid
   - enlarge
-  citation: Among additive subgroups closed under absorption and containing I, avoid the single element one.
+  citation: Among additive subgroups closed under absorption and containing I, avoid the single element $1$.

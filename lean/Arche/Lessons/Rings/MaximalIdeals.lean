@@ -86,6 +86,24 @@ theorem nonunits (a : R) : (¬ IsUnit a) ↔ ∃ M : Ideal R, M.IsMaximal ∧ a 
     obtain ⟨b, hb⟩ := isUnit_iff_dvd_one.mp u
     exact (Ideal.isMaximal_iff.mp hm).1 (hb.symm ▸ M.mul_mem_right b ha)
 
+theorem unitUnion (R : Type*) [CommRing R] :
+    let U : Set R := {a | IsUnit a}
+    let V : Set R := ⋃ M : Ideal R, ⋃ _ : M.IsMaximal, (M : Set R)
+    U ∪ V = Set.univ ∧ Disjoint U V := by
+  dsimp only
+  constructor
+  · apply Set.eq_univ_of_forall
+    intro x
+    by_cases h : IsUnit x
+    · exact Or.inl h
+    · obtain ⟨M, hm, hx⟩ := (nonunits x).mp h
+      exact Or.inr (Set.mem_iUnion.mpr ⟨M, Set.mem_iUnion.mpr ⟨hm, hx⟩⟩)
+  · apply Set.disjoint_left.mpr
+    intro x hu hv
+    obtain ⟨M, hx⟩ := Set.mem_iUnion.mp hv
+    obtain ⟨hm, hx⟩ := Set.mem_iUnion.mp hx
+    exact (nonunits x).mpr ⟨M, hm, hx⟩ hu
+
 theorem relative :
     Maximal (avoids (⊥ : Ideal ℤ) {x | x ≠ 0}) ⊥ ∧ ¬(⊥ : Ideal ℤ).IsMaximal := by
   refine ⟨⟨⟨le_rfl, fun _ h => h⟩, ?_⟩, ?_⟩
@@ -144,11 +162,23 @@ theorem primeQuotient {n p : ℕ} (hn : 1 < n) (hp : p.Prime) (hd : p ∣ n) :
 theorem residues {n : ℕ} (hn : 1 < n) (M : Ideal (ZMod n)) :
     M.IsMaximal ↔ ∃ p : ℕ, p.Prime ∧ p ∣ n ∧ M = Ideal.span {(p : ZMod n)} := by
   have : NeZero n := ⟨by omega⟩
-  have : IsPrincipalIdealRing (ZMod n) := IsPrincipalIdealRing.of_surjective
-    (Int.castRingHom (ZMod n)) (ZMod.ringHom_surjective _)
   constructor
   · intro hm
-    obtain ⟨a, ha⟩ := Submodule.IsPrincipal.principal M
+    let f := Int.castRingHom (ZMod n)
+    obtain ⟨d, hd⟩ := Submodule.IsPrincipal.principal (M.comap f)
+    let a := f d
+    have ha : M = Ideal.span {a} := by
+      apply le_antisymm
+      · intro x hx
+        obtain ⟨k, rfl⟩ := ZMod.ringHom_surjective f x
+        have hk : k ∈ M.comap f := hx
+        rw [hd] at hk
+        obtain ⟨t, rfl⟩ := Ideal.mem_span_singleton'.mp hk
+        exact Ideal.mem_span_singleton'.mpr ⟨f t, (map_mul f t d).symm⟩
+      · rw [Ideal.span_singleton_le_iff_mem]
+        change d ∈ M.comap f
+        rw [hd]
+        exact Ideal.mem_span_singleton_self d
     have hu : ¬ a.val.Coprime n := by
       intro h
       have u := (ZMod.isUnit_iff_coprime _ _).mpr h

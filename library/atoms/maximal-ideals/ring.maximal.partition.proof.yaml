@@ -3,8 +3,7 @@ kind: proof
 cluster: maximal-ideals
 status: draft
 title: Find a collision among the multiples
-gist: A nonunit misses one among its products, so two inputs give the same product and their difference is
-  annihilated.
+gist: Modulo $n>1$, every nonunit annihilates a nonzero class and no unit does.
 body: |-
   *The idea*
 
@@ -49,7 +48,7 @@ steps:
   - unit
   - collision
 hypotheses:
-- hypothesis: The modulus is an integer greater than one.
+- hypothesis: The modulus is an integer greater than $1$.
   used_in:
   - unit
   - collision
@@ -66,4 +65,4 @@ techniques:
 - atom: tech.compare-sizes-to-force-equality
   span:
   - collision
-  citation: Injectivity on n classes would give a product equal to one.
+  citation: Injectivity on n classes would give a product equal to $1$.

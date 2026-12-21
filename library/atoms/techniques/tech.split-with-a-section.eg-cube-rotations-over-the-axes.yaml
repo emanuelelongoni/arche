@@ -2,16 +2,24 @@ id: tech.split-with-a-section.eg-cube-rotations-over-the-axes
 kind: example
 cluster: techniques
 status: draft
+title: The rotations of a cube over the permutations of its axes
+gist: A splitting in which the obvious lifts of the quotient are not in the group and each has to be corrected by a sign before the relations can be checked.
 body: |-
-  **The rotations of a cube, over the permutations of its axes.** *Serves* [[grp.linear.rotation-groups-of-the-solids]] and [[grp.products.hyperoctahedral]].
+  *The group and the map*
 
-  Let the cube have vertices $(\pm 1, \pm 1, \pm 1)$. Its rotation group $G$ consists of the $3 \times 3$ *signed permutation matrices* of determinant $1$: for $\sigma \in S_3$ let $P_\sigma$ be the matrix with $P_\sigma e_j = e_{\sigma(j)}$, where $e_1, e_2, e_3$ are the standard basis vectors, so that $P_\sigma P_\tau = P_{\sigma\tau}$ and $\det P_\sigma = \mathrm{sgn}(\sigma)$; then $G$ is the set of products $D P_\sigma$ with $D$ diagonal with entries $\pm 1$ and $\det D = \mathrm{sgn}(\sigma)$. There are $3! \cdot 4 = 24$ of them. Each rotation permutes the three coordinate axes, and $\pi(D P_\sigma) = \sigma$ is a surjective homomorphism $G \to S_3$. Its kernel $K$ is the four diagonal matrices of determinant $1$: the identity and the half turns about the three axes, a Klein four-group ([[grp.linear.false-cube-rotations-faithful-on-face-pairs]]).
+  Let the cube have vertices $(\pm 1, \pm 1, \pm 1)$. Its rotation group $G$ consists of the $3 \times 3$ *signed permutation matrices* of determinant $1$: for $\sigma \in S_3$ let $P_\sigma$ be the matrix with $P_\sigma e_j = e_{\sigma(j)}$, where $e_1, e_2, e_3$ are the standard basis vectors, so that $P_\sigma P_\tau = P_{\sigma\tau}$ and $\det P_\sigma = \mathrm{sgn}(\sigma)$; then $G$ is the set of products $D P_\sigma$ with $D$ diagonal with entries $\pm 1$ and $\det D = \mathrm{sgn}(\sigma)$. There are $3! \cdot 4 = 24$ of them. Each rotation permutes the three coordinate axes, and $\pi(D P_\sigma) = \sigma$ is a surjective homomorphism $G \to S_3$. Its kernel $K$ is the four diagonal matrices of determinant $1$: the identity and the half turns about the three axes, a Klein four-group.
 
-  *The first lifts fail.* The natural lift of $\sigma$ is $P_\sigma$, and $\sigma \mapsto P_\sigma$ is a homomorphism; but for odd $\sigma$, $\det P_\sigma = -1$, so $P_\sigma$ is a reflection and not in $G$.
+  *The first lifts fail*
 
-  *Corrected lifts.* Put $s(\sigma) = \mathrm{sgn}(\sigma) P_\sigma$. Its determinant is $\mathrm{sgn}(\sigma)^3 \det P_\sigma = \mathrm{sgn}(\sigma)^4 = 1$, so $s(\sigma) \in G$, and $\pi(s(\sigma)) = \sigma$. It is a homomorphism, because the scalar matrices $\pm I$ commute with everything: $s(\sigma) s(\tau) = \mathrm{sgn}(\sigma)\mathrm{sgn}(\tau) P_\sigma P_\tau = \mathrm{sgn}(\sigma\tau) P_{\sigma\tau}$. In the language of presentations: with $S_3 = \langle \rho, t \mid \rho^3, t^2, (t\rho)^2 \rangle$, $\rho = (1\,2\,3)$ and $t = (1\,2)$ ([[grp.free.dihedral-presentation]]), the lifts $P_\rho$ and $-P_t$ have orders $3$ and $2$, and $-P_t P_\rho = -P_{t\rho} = -P_{(2\,3)}$ is a half turn, of order $2$.
+  The natural lift of $\sigma$ is $P_\sigma$, and $\sigma \mapsto P_\sigma$ is a homomorphism; but for odd $\sigma$, $\det P_\sigma = -1$, so $P_\sigma$ is a reflection and not in $G$.
 
-  So $H = s(S_3)$ is a complement of $K$ and $G = K \rtimes H$. Every element of $H$ sends $(1, 1, 1)$ to $\pm(1, 1, 1)$, so $H$ is the group of rotations that carry the diagonal through $(1, 1, 1)$ to itself: three rotations about it (the even $\sigma$, for which $s(\sigma) = P_\sigma$ fixes $(1, 1, 1)$) and three half turns about axes through midpoints of opposite edges (the odd $\sigma$; for instance $-P_{(1\,2)}$ sends $(x, y, z)$ to $(-y, -x, -z)$ and fixes the line through $(1, -1, 0)$, the midpoint of the edge from $(1, -1, 1)$ to $(1, -1, -1)$). The rotations act faithfully on the four diagonals ([[grp.zoo.s4-cube]]), and each half turn about a coordinate axis exchanges the diagonals in two pairs, so $K$ becomes the normal Klein four-group $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ of $S_4$, and $H$ the stabiliser of one diagonal. So this is the splitting $S_4 = V \rtimes S_3$ with $S_3$ the stabiliser of one of four points, which [[tech.recognise-a-product-from-inside]] reaches from inside in its first problem. From inside the stabiliser was in view; here it was produced from the quotient, by correcting the obvious lift with a sign.
+  *Corrected lifts*
+
+  Put $s(\sigma) = \mathrm{sgn}(\sigma) P_\sigma$. Its determinant is $\mathrm{sgn}(\sigma)^3 \det P_\sigma = \mathrm{sgn}(\sigma)^4 = 1$, so $s(\sigma) \in G$, and $\pi(s(\sigma)) = \sigma$. It is a homomorphism, because the scalar matrices $\pm I$ commute with everything: $s(\sigma) s(\tau) = \mathrm{sgn}(\sigma)\mathrm{sgn}(\tau) P_\sigma P_\tau = \mathrm{sgn}(\sigma\tau) P_{\sigma\tau}$. In the language of presentations: with $S_3 = \langle \rho, t \mid \rho^3, t^2, (t\rho)^2 \rangle$, $\rho = (1\,2\,3)$ and $t = (1\,2)$ ([[grp.free.dihedral-presentation]]), the lifts $P_\rho$ and $-P_t$ have orders $3$ and $2$, and $-P_t P_\rho = -P_{t\rho} = -P_{(2\,3)}$ is a half turn, of order $2$.
+
+  *The complement found*
+
+  So $H = s(S_3)$ is a complement of $K$ and $G = K \rtimes H$. Every element of $H$ sends $(1, 1, 1)$ to $\pm(1, 1, 1)$, so $H$ is the group of rotations that carry the diagonal through $(1, 1, 1)$ to itself: three rotations about it (the even $\sigma$, for which $s(\sigma) = P_\sigma$ fixes $(1, 1, 1)$) and three half turns about axes through midpoints of opposite edges (the odd $\sigma$; for instance $-P_{(1\,2)}$ sends $(x, y, z)$ to $(-y, -x, -z)$ and fixes the line through $(1, -1, 0)$, the midpoint of the edge from $(1, -1, 1)$ to $(1, -1, -1)$). The rotations act faithfully on the four diagonals ([[grp.zoo.s4-cube]]), and each half turn about a coordinate axis exchanges the diagonals in two pairs, so $K$ becomes the normal Klein four-group $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ of $S_4$, and $H$ the stabiliser of one diagonal. So this is the splitting $S_4 = V \rtimes S_3$ with $S_3$ the stabiliser of one of four points, which [[tech.recognise-a-product-from-inside]] reaches from inside ([[grp.products.eg-s4-over-klein]]). From inside the stabiliser was in view; here it was produced from the quotient, by correcting the obvious lift with a sign.
 source:
   path: lessons/techniques/split-with-a-section.md
   first: 136
@@ -22,4 +30,34 @@ references:
 - grp.linear.false-cube-rotations-faithful-on-face-pairs
 - grp.linear.rotation-groups-of-the-solids
 - grp.products.hyperoctahedral
+- grp.products.eg-s4-over-klein
 - tech.recognise-a-product-from-inside
+parts:
+- id: setup
+  title: The group and the map
+- id: first-lifts
+  title: The first lifts fail
+  reason: The permutation matrices multiply as the permutations do, so the relations hold; what fails is that half of them are not rotations.
+- id: corrected
+  title: Corrected lifts
+  reason: Multiplying by the sign puts every lift in the group and, because scalars are central, does not disturb the relations.
+- id: complement
+  title: The complement found
+  reason: The image of the section is identified geometrically and compared with the same splitting found from inside.
+requires:
+- atom: tech.split-with-a-section
+  capability: apply
+  reason: The example carries out that method for a quotient with two generators, where three relators have to hold among the lifts.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The correction of each lift is multiplication by the sign of the permutation, and the determinant of a permutation matrix is that sign.
+relations:
+- relation: illuminates
+  target: tech.split-with-a-section
+  reason: Here the lifts have to be found, since the ones that first suggest themselves lie outside the group, and the three relators of a presentation of the quotient are checked on the corrected lifts.
+- relation: same-idea-as
+  target: grp.products.eg-s4-over-klein
+  reason: That example obtains the same decomposition of S_4 as the normal four-group with the stabiliser of a point as complement, starting from the stabiliser and checking intersection and orders; this one produces the stabiliser as the image of a section.
+- relation: contrasts-with
+  target: tech.recognise-a-product-from-inside
+  reason: That move verifies a complement that is already in view; in this example no complement is in view until the section has been built.

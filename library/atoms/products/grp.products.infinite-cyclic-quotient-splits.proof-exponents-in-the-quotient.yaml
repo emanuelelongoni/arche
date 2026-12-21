@@ -2,16 +2,22 @@ id: grp.products.infinite-cyclic-quotient-splits.proof-exponents-in-the-quotient
 kind: proof
 cluster: products
 status: draft
+title: Compare exponents in the quotient
+gist: The two conditions for $\langle x \rangle$ to be a complement are checked one element at a time, by reducing each power of $x$ to a power of the coset $xN$.
 body: |-
-  **Proof of [[grp.products.lift-of-infinite-cyclic-generator-complements]]: compare exponents in the quotient.**
+  *The idea*
 
-  *Idea.* Read every equation in $G/N$, where $xN$ has infinite order and generates.
+  Read every equation in $G/N$, where $xN$ has infinite order and generates.
 
-  *$N \langle x \rangle = G$.* Let $g \in G$. Since $xN$ generates $G/N$, $gN = (xN)^k = x^k N$ for some integer $k$, so $g \in x^k N = N x^k \subseteq N \langle x \rangle$.
+  *The argument*
 
-  *$N \cap \langle x \rangle = \lbrace e \rbrace$.* Let $x^k \in N$. Then $(xN)^k = x^k N = N$, the identity of $G/N$, and since $xN$ has infinite order, $k = 0$ and $x^k = e$.
+  Let $N \trianglelefteq G$ with $G/N$ infinite cyclic, and let $x \in G$ be such that $xN$ generates $G/N$.
 
-  So $\langle x \rangle$ is a complement. If $x$ had finite order $m \ge 1$, then $(xN)^m = N$ would contradict the infinite order of $xN$; so $\langle x \rangle$ is infinite cyclic. $\blacksquare$
+  *Step 1.* $N \langle x \rangle = G$. Let $g \in G$. Since $xN$ generates $G/N$, $gN = (xN)^k = x^k N$ for some integer $k$, so $g \in x^k N = N x^k \subseteq N \langle x \rangle$.
+
+  *Step 2.* $N \cap \langle x \rangle = \lbrace e \rbrace$. Let $x^k \in N$. Then $(xN)^k = x^k N = N$, the identity of $G/N$, and since $xN$ has infinite order, $k = 0$ and $x^k = e$.
+
+  *Step 3.* $\langle x \rangle$ is a complement of $N$ and is infinite cyclic. By Step 1 and Step 2, $\langle x \rangle$ is a complement. If $x$ had finite order $m \ge 1$, then $(xN)^m = N$ would contradict the infinite order of $xN$; so $\langle x \rangle$ is infinite cyclic. $\blacksquare$
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 373
@@ -43,3 +49,36 @@ requires:
 - atom: grp.products.complement
   capability: apply
   reason: Recognise the cyclic subgroup as a complement from full product and trivial intersection.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Each of the two conditions in the definition of a complement is an equation between powers of $x$ and elements of $N$, and the idea says where to read it.
+steps:
+- id: s1
+  title: The product is everything
+  output: $N \langle x \rangle = G$.
+- id: s2
+  title: The intersection is trivial
+  output: $N \cap \langle x \rangle = \lbrace e \rbrace$.
+- id: s3
+  title: An infinite cyclic complement
+  output: $\langle x \rangle$ is a complement of $N$ and is infinite cyclic.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $N$ is normal in $G$
+  used_in:
+  - s1
+  - s2
+  note: Both steps compute with powers of the coset $xN$ in the group $G/N$, and s1 also uses $x^k N = N x^k$.
+- hypothesis: $xN$ generates $G/N$
+  used_in:
+  - s1
+  note: This is the only use of the quotient being cyclic.
+- hypothesis: $G/N$ is infinite, so that its generator $xN$ has infinite order
+  used_in:
+  - s2
+  - s3

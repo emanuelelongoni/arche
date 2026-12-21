@@ -19,6 +19,9 @@ explanation: |-
 
   The second and third options are excluded by the count, and also by statement 1 of the theorem of section 1: a coset fixed by $H$ always names a conjugate of $P$ that contains $H$. The fourth is false because the congruence holds here, as it does for every group of order a power of $p$ acting on a finite set.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be decided in the Klein four-group (for instance ZMod 2 × ZMod 2) with P = {e, a} and H = {e, b}: P has exactly two left cosets, b fixes neither, so the number of cosets fixed by H is 0, and 0 ≡ 2 (mod 2). This makes the first option true and the other three false. That the proof of conjugacy 'stops' at this point is a reading of the proof by the author, not something a certificate decides."
+  path: lean/Arche/Developments/SylowConjugacyConjugateAndCounted/Check05.lean
+  declaration: Arche.Developments.SylowConjugacyConjugateAndCounted.Check05.certificate
+  scope: "Computes all translates of P in the additive Klein four-group, checks two distinct cosets and zero fixed by H, and verifies divisibility and the congruence, ruling out all three alternatives."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

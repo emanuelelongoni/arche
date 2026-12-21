@@ -395,3 +395,5 @@ import Arche.Lessons.Homomorphisms.DiamondIndexRoutes
 import Arche.Lessons.Homomorphisms.RestrictedProjectionRoutes
 import Arche.Lessons.Homomorphisms.ThirdTheoremRoutes
 import Arche.Lessons.Actions.FactorialIndex
+import Arche.Lessons.Actions.FixedCosetCounts
+import Arche.Lessons.Sylow.ConjugateAndCounted

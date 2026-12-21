@@ -3,7 +3,7 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Theorem (normal subgroups are unions of classes).** Let $N$ be a subgroup of $G$. Then $N$ is normal in $G$ if and only if $N$ is a union of conjugacy classes of $G$. When $N$ is normal:
+  Let $N$ be a subgroup of $G$. Then $N$ is normal in $G$ if and only if $N$ is a union of conjugacy classes of $G$. When $N$ is normal:
 
   1. $G$ acts on the set $N$ by conjugation; its orbits are the conjugacy classes of $G$ that lie in $N$, and its fixed points are the elements of $N \cap Z(G)$;
   2. if $G$ is finite, then, with $b_1, \dots, b_m$ one element from each conjugacy class of $G$ that lies in $N$ and has more than one element,
@@ -21,5 +21,17 @@ references: []
 relations:
 - relation: illuminates
   target: grp.permutations.a5-simple
-  reason: Exercise 12 proves A_5 simple from its class sizes 1, 12, 12, 15, 20 alone, since no sum of
+  reason: The problem x.grp.actions.class-equation.12 has A_5 proved simple from its class sizes 1, 12, 12, 15, 20 alone, since no sum of
     1 and some of the others divides 60 except 1 and 60.
+title: Normal subgroups are unions of classes
+gist: A subgroup is normal exactly when it is made of whole conjugacy classes, and then its order is a sum of class sizes of the larger group.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The statement characterises the subgroups that are normal.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The characterisation is by the conjugacy classes of the larger group that the subgroup contains.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The terms of the count are indices of centralisers taken in the larger group.

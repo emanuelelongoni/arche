@@ -3,11 +3,19 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof A of the class-size theorem: orbit–stabiliser for conjugation.**
+  *The idea*
 
-  *Idea.* A class is an orbit and a centraliser is a stabiliser, so the orbit–stabiliser theorem says it all.
+  A class is an orbit and a centraliser is a stabiliser, so the orbit–stabiliser theorem says it all.
 
-  By [[grp.actions.conjugation-action]], under the conjugation action the orbit of $a$ is $\mathrm{cl}(a)$ and the stabiliser of $a$ is $C = C_G(a)$. The orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-bijection]]) says that $xC \mapsto x \cdot a = x a x^{-1}$ is a well-defined bijection from the left cosets of $C$ onto the orbit, so $|\mathrm{cl}(a)| = [G : C]$, the number of left cosets of $C$ ([[grp.cosets.index]]). The class is finite exactly when the set of cosets is finite. The bijection being well defined and injective says exactly $xC = yC \iff x a x^{-1} = y a y^{-1}$; the middle condition $y^{-1} x \in C$ is equivalent to $xC = yC$ by the criterion for equal cosets ([[grp.cosets.coset-equality]]). $\blacksquare$
+  *The argument*
+
+  *Step 1.* The class of $a$ is an orbit, and $C$ is the stabiliser of $a$. By [[grp.actions.conjugation-action-properties]], under the conjugation action the orbit of $a$ is $\mathrm{cl}(a)$ and the stabiliser of $a$ is $C = C_G(a)$.
+
+  *Step 2.* The rule $xC \mapsto x a x^{-1}$ is a well-defined bijection from the left cosets of $C$ onto $\mathrm{cl}(a)$. The orbit–stabiliser theorem ([[grp.actions.orbit-stabiliser-bijection]]) says that $xC \mapsto x \cdot a = x a x^{-1}$ is a well-defined bijection from the left cosets of $C$ onto the orbit.
+
+  *Step 3.* The class has $[G : C]$ elements, and it is finite exactly when $C$ has finite index. By Step 2, $|\mathrm{cl}(a)| = [G : C]$, the number of left cosets of $C$ ([[grp.cosets.index]]). The class is finite exactly when the set of cosets is finite.
+
+  *Step 4.* The three conditions on $x$ and $y$ are equivalent. The bijection being well defined and injective says exactly $xC = yC \iff x a x^{-1} = y a y^{-1}$; the middle condition $y^{-1} x \in C$ is equivalent to $xC = yC$ by the criterion for equal cosets ([[grp.cosets.coset-equality]]). $\blacksquare$
 source:
   path: lessons/groups/actions/06-class-equation.md
   first: 245
@@ -21,7 +29,7 @@ cited_uses:
   citation: '[[grp.actions.conjugation-action]], [[grp.actions.orbit-stabiliser]], [[grp.cosets.coset]].'
 proves: grp.actions.class-size-is-centraliser-index
 requires:
-- atom: grp.actions.conjugation-action
+- atom: grp.actions.conjugation-action-properties
   capability: apply
   reason: Under conjugation the orbit of a is its class and the stabiliser of a is its centraliser.
 - atom: grp.actions.orbit-stabiliser-bijection
@@ -35,7 +43,7 @@ requires:
   reason: The number of left cosets of the centraliser is by definition its index.
 scope_review: reconciled
 references:
-- grp.actions.conjugation-action
+- grp.actions.conjugation-action-properties
 - grp.actions.orbit-stabiliser-bijection
 - grp.cosets.coset-equality
 - grp.cosets.index
@@ -50,3 +58,47 @@ lean:
   scope: Formalises the orbit–stabiliser construction, the formula on representatives and the equivalences
     for equal conjugates and equal cosets. The cardinal equality and the finite-index criterion
     hold for every group.
+title: Orbit–stabiliser for the conjugation action
+gist: The class-size theorem is the orbit–stabiliser bijection read for one action.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Orbit and stabiliser
+  output: Under conjugation the orbit of $a$ is $\mathrm{cl}(a)$ and its stabiliser is $C_G(a)$.
+- id: s2
+  title: The bijection
+  output: '$xC \mapsto x a x^{-1}$ is a well-defined bijection from the left cosets of $C$ onto $\mathrm{cl}(a)$.'
+  after:
+  - s1
+- id: s3
+  title: The count
+  output: '$|\mathrm{cl}(a)| = [G : C]$, and the class is finite exactly when $C$ has finite index.'
+  after:
+  - s2
+- id: s4
+  title: The chain of equivalences
+  output: '$x a x^{-1} = y a y^{-1}$ exactly when $y^{-1} x \in C$, and exactly when $xC = yC$.'
+  after:
+  - s2
+hypotheses:
+- hypothesis: '$a$ is an element of a group $G$'
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: '$G$ is finite'
+  used_in: []
+  note: Not assumed. The count in s3 is an equality of cardinals.
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: The idea, and the reading of orbit and stabiliser that opens the argument.
+  span:
+  - s1
+- atom: tech.identify-image-with-coset-space
+  citation: The orbit–stabiliser bijection from the cosets of the centraliser onto the class.
+  span:
+  - s2

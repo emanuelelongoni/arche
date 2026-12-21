@@ -3,7 +3,9 @@ kind: definition
 cluster: cosets
 status: draft
 body: |-
-  **Definition and proposition (centralisers).** For $x \in G$, the *centraliser* of $x$ in $G$ is the set of elements commuting with $x$:
+  *The definition*
+
+  For $x \in G$, the *centraliser* of $x$ in $G$ is the set of elements commuting with $x$:
 
   $$C_G(x) = \lbrace g \in G : gx = xg \rbrace .$$
 
@@ -11,7 +13,11 @@ body: |-
 
   $$C_G(S) = \lbrace g \in G : gs = sg \text{ for all } s \in S \rbrace = \bigcap_{s \in S} C_G(s) ,$$
 
-  with $C_G(\varnothing) = G$, since the condition is then empty. An element of $C_G(S)$ is said to *centralise* $S$. Then:
+  with $C_G(\varnothing) = G$, since the condition is then empty. An element of $C_G(S)$ is said to *centralise* $S$.
+
+  *First facts*
+
+  That $C_G(x)$ is a subgroup is also recorded alone, as [[grp.cosets.centraliser-is-subgroup]]. In full:
 
   1. $C_G(x)$ and $C_G(S)$ are subgroups of $G$, and $x \in C_G(x)$.
   2. $C_G(S) = C_G(\langle S \rangle)$: an element commuting with each element of $S$ commutes with every element of the subgroup that $S$ generates. In particular, if $H = \langle S \rangle$ then $C_G(H) = \bigcap_{s \in S} C_G(s)$: to centralise a subgroup it is enough to centralise a generating set.
@@ -23,13 +29,25 @@ source:
   path: lessons/groups/cosets/12-centre-and-centralisers.md
   first: 144
   last: 161
-references: []
+references:
+- grp.cosets.centraliser-is-subgroup
 relations:
+- relation: illuminates
+  target: grp.cosets.centraliser-is-subgroup
+  reason: That statement is the first of the four facts listed here, for the centraliser of a single element, and it carries the proofs.
 - relation: specialises
   target: grp.actions.stabiliser
   reason: C_G(x) is the stabiliser of x under conjugation, and C_G(S) the intersection of the stabilisers
-    of the points of S; Proof B that C_G(x) is a subgroup is the stabiliser proof in this case.
+    of the points of S; the proof that C_G(x) is a subgroup as the set of elements whose conjugation
+    fixes x is the stabiliser proof in this case.
 requires:
 - atom: grp.foundations.abelian-group
   capability: read
   reason: The definition singles out the elements commuting with a specified element of the ambient group.
+title: Centralisers
+gist: The centraliser of an element, or of a subset, collects the elements of the group that commute with it.
+parts:
+- id: definition
+  title: The definition
+- id: facts
+  title: First facts

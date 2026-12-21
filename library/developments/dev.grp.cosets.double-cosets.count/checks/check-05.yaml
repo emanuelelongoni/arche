@@ -1,0 +1,26 @@
+id: dev.grp.cosets.double-cosets.count.check-05
+development: dev.grp.cosets.double-cosets.count
+about:
+  atom: grp.actions.double-cosets
+capability: recognise
+form: choice
+question: |-
+  Let $H \times K$ act on $G$ by $(h, k) \cdot x = hxk^{-1}$. Which set is the stabiliser of $g$?
+choice:
+  multiple: false
+  options:
+  - "$\\lbrace (x,\\ g^{-1}xg) : x \\in H \\cap gKg^{-1} \\rbrace$"
+  - "$\\lbrace (x,\\ x) : x \\in H \\cap K \\rbrace$"
+  - "$\\lbrace (x,\\ gxg^{-1}) : x \\in H \\cap g^{-1}Kg \\rbrace$"
+  - "$\\lbrace (x,\\ g^{-1}x^{-1}g) : x \\in H \\cap gKg^{-1} \\rbrace$"
+  answer: [0]
+explanation: |-
+  $(h, k)$ fixes $g$ when $hgk^{-1} = g$, that is when $k = g^{-1}hg$. So $h$ may be any element of $H$ for which $g^{-1}hg$ lies in $K$, which says $h \in H \cap gKg^{-1}$, and then $k$ is determined. The stabiliser is $\lbrace (x, g^{-1}xg) : x \in H \cap gKg^{-1} \rbrace$, and $x \mapsto (x, g^{-1}xg)$ is a bijection from the overlap onto it. In fact it is an isomorphism of groups, since conjugation by $g^{-1}$ preserves products.
+
+  The second option is the stabiliser of $e$. The third conjugates in the wrong direction. The fourth has the shape of the lemma, where the second coordinate was corrected by $g^{-1}x^{-1}g$; the inverse is absent here because the action already inverts $k$. It is the same discrepancy as between the multiplication map $(h, k) \mapsto hk$ and the orbit map $(h, k) \mapsto hk^{-1}$ in the study of $HK$.
+lean:
+  path: lean/Arche/Developments/DoubleCosetsCount/Check05.lean
+  declaration: Arche.Developments.DoubleCosetsCount.Check05.certificate
+  scope: "Any group: (h, k) in H x K satisfies h g k⁻¹ = g if and only if h lies in H ⊓ gKg⁻¹ (stated as g⁻¹hg in K) and k = g⁻¹hg; so the stabiliser is the first option, and x -> (x, g⁻¹xg) is injective onto it. Each of the three other options is refuted as a description of the stabiliser by an instance in Equiv.Perm (Fin 3)."
+  status: uncertified
+  written_by: pending

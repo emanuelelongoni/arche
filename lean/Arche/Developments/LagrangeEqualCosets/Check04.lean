@@ -17,8 +17,20 @@ For a non-empty finite subset `S` of a group `G` (not assumed to be a subgroup),
 translate `g • S` has as many elements as `S` and every element of `G` lies in some translate.
 Two translates sharing an element need not be equal and `|S|` need not divide `|G|`: the
 counterexample is `S = {0, 1, 2}` in `ZMod 4`, and its multiplicative copy in
-`Multiplicative (ZMod 4)`. Cardinality is stated with `Set.ncard`.
+`Multiplicative (ZMod 4)`. Cardinality is stated with `Set.ncard`. Since `Set.ncard` is `0` on infinite sets, the first
+conjunct of `certificate` also gives, for arbitrary `S`, a bijection `↥S ≃ ↥(g • S)` (finite or
+not), namely `x ↦ g * x`.
 -/
+
+/-- The translate of any subset `S` is in bijection with `S` via `x ↦ g * x`. -/
+theorem translate_equiv {G : Type} [Group G] (S : Set G) (g : G) :
+    Nonempty (↥S ≃ ↥(g • S)) :=
+  ⟨(Equiv.Set.image (fun x : G => g * x) S (mul_right_injective g)).trans
+    (Equiv.subtypeEquivRight (fun y => by
+      rw [Set.mem_smul_set]
+      constructor
+      · rintro ⟨x, hx, rfl⟩; exact ⟨x, hx, rfl⟩
+      · rintro ⟨x, hx, rfl⟩; exact ⟨x, hx, rfl⟩))⟩
 
 /-- Option (A): translates have the same size, and finiteness is preserved. -/
 theorem translate_ncard {G : Type} [Group G] (S : Set G) (g : G) :
@@ -115,6 +127,7 @@ theorem D_false :
 
 /-- The certificate for check 04. -/
 theorem certificate :
+    (∀ (G : Type) [Group G] (S : Set G) (g : G), Nonempty (↥S ≃ ↥(g • S))) ∧
     (∀ (G : Type) [Group G] (S : Set G) (g : G), (g • S).ncard = S.ncard) ∧
     (∀ (G : Type) [Group G] (S : Set G), S.Finite → ∀ g : G, (g • S).Finite) ∧
     (∀ (G : Type) [Group G] (S : Set G), S.Nonempty → ∀ x : G, ∃ g : G, x ∈ g • S) ∧
@@ -128,7 +141,7 @@ theorem certificate :
       (g • S ∩ g' • S).Nonempty → g • S = g' • S) ∧
     (¬ ∀ (G : Type) [Group G] [Finite G] (S : Set G), S.Nonempty → S.Finite →
       S.ncard ∣ Nat.card G) :=
-  ⟨fun _ _ S g => translate_ncard S g, fun _ _ S hS g => translate_finite S hS g,
+  ⟨fun _ _ S g => translate_equiv S g, fun _ _ S g => translate_ncard S g, fun _ _ S hS g => translate_finite S hS g,
    fun _ _ S hS x => mem_some_translate S hS x, ⟨S_nonempty, S_finite, S_ncard⟩,
    translate_one, translates_meet, translates_ne, card_zmod4, not_dvd, C_false, D_false⟩
 

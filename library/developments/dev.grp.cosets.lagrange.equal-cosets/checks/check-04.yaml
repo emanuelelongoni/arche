@@ -17,11 +17,11 @@ choice:
 explanation: |-
   The first holds because $s \mapsto gs$ is a bijection from $S$ onto $gS$, with inverse $x \mapsto g^{-1} x$; the proof of the proposition never used that $H$ is a subgroup. The second holds because, for $x \in G$ and any $s \in S$, the element $x = (x s^{-1}) s$ lies in the translate $(x s^{-1}) S$.
 
-  The third and the fourth fail together in $\mathbb{Z}/4$ under addition with $S = \lbrace 0, 1, 2 \rbrace$: the translates $S$ and $1 + S = \lbrace 1, 2, 3 \rbrace$ share $1$ and $2$ and are different, and $3$ does not divide $4$. So what the subgroup conditions add is the third statement. The divisibility follows from the first three statements together and from none of them alone.
+  The third and the fourth fail together in $\mathbb{Z}/4$ under addition with $S = \lbrace 0, 1, 2 \rbrace$: the translates $S$ and $1 + S = \lbrace 1, 2, 3 \rbrace$ share $1$ and $2$ and are different, and $3$ does not divide $4$. So what the subgroup conditions add is the third statement. The first two statements hold for every non-empty finite subset. Once the third holds too, the translates partition a finite $G$ into sets of size $|S|$, and the divisibility follows.
 lean:
   path: lean/Arche/Developments/LagrangeEqualCosets/Check04.lean
   declaration: Arche.Developments.LagrangeEqualCosets.Check04.certificate
-  scope: "Any group: every translate gS of any subset S has the cardinality of S, and for non-empty S the translates cover G. The other two options are refuted as universal statements by S = {0, 1, 2} in ZMod 4 (through Multiplicative (ZMod 4)): two translates meet and differ, and 3 does not divide 4."
+  scope: "Any group: for any subset S, finite or not, there is a bijection between S and each translate gS (stated as an equivalence of the subtypes); for finite S the translate is finite with the same number of elements; and for non-empty S the translates cover G. The other two options are refuted as universal statements by S = {0, 1, 2} in ZMod 4 (through Multiplicative (ZMod 4)): two translates meet and differ, and 3 does not divide 4."
   status: certified
   axioms: [propext, Classical.choice, Quot.sound]
   written_by: a Sonnet subagent in the writer's session, read against the check by the writer

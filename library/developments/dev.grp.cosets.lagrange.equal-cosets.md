@@ -16,7 +16,7 @@ assumes:
   - {atom: grp.cosets.coset, capability: read}
 ---
 
-If $H$ is a subgroup of a finite group $G$, then $|H|$ divides $|G|$. This is Lagrange's theorem, and it is usually the first theorem about groups that surprises. A subgroup of a group of order $12$ may have $1, 2, 3, 4, 6$ or $12$ elements and never $5$, whatever the group is and however the subgroup arose.
+If $H$ is a subgroup of a finite group $G$, then $|H|$ divides $|G|$. This is Lagrange's theorem, and it is usually the first theorem about groups that surprises. The order of a subgroup of a group of order $12$ must be one of $1, 2, 3, 4, 6$ and $12$. It is never $5$, whatever the group is and however the subgroup arose.
 
 A statement that one number divides another says that something comes in equal portions. The equation $|G| = m \cdot |H|$ says that $G$ can be laid out in $m$ rows with $|H|$ elements in each. This development is about the rows: what they are, why no two of them overlap, and why they all have the same length. We shall arrange the argument so that each of these three questions is answered separately, because they are not equally deep and they do not use the same hypotheses. We shall also arrange it so that the answer can be used again. The same count returns several times in the developments that follow this one, each time with a different subgroup in the place of $H$, and Lagrange's theorem is the one case where that subgroup is in plain view.
 
@@ -34,11 +34,11 @@ In each row the number of cosets times the size of a coset is the order of the g
 
 ## 1. One map
 
-Write $G/H$ for the set of left cosets of $H$ in $G$. Its elements are subsets of $G$. Sending each element to the coset it lies in gives a map
+Write $G/H$ for the set of left cosets of $H$ in $G$. Its elements are subsets of $G$. Sending each element $g$ to the coset $gH$ gives a map
 
 $$\pi : G \to G/H, \qquad \pi(g) = gH .$$
 
-It is onto, since every left coset is $gH$ for some $g$. It is not a homomorphism, because $G/H$ is only a set here, and nothing below needs it to be one.
+It is onto, since every left coset is $gH$ for some $g$. We are treating $G/H$ only as a set. Nothing below requires a group operation on it.
 
 The first thing to ask of any map is when two points have the same image.
 
@@ -98,11 +98,11 @@ Look at what this proof used. It used $g^{-1}$, the inverse in $G$ of an element
 
 ::check check-04
 
-There is one more thing to see in the bijection $\lambda_g : H \to gH$, $\lambda_g(h) = gh$, and it will matter later. It depends on $g$, and the coset does not determine $g$: every element of a coset is a representative of it. If $g' = g h_0$ is another representative, with $h_0 \in H$, then
+There is one more thing to see in the bijection $\lambda_g : H \to gH$, $\lambda_g(h) = gh$, and it will matter later. It depends on $g$, and unless $H$ is trivial the coset does not determine $g$: every element of a coset is a representative of it. If $g' = g h_0$ is another representative, with $h_0 \in H$, then
 
 $$\lambda_{g'}(h) = g h_0 h = \lambda_g(h_0 h) .$$
 
-So the two labellings of the one coset by the elements of $H$ differ by a translation inside $H$. A coset is a copy of $H$ in $|H|$ different ways, and nothing in the coset prefers one of them. The exception is the coset $H$ itself, where $e$ offers itself as the representative. Any other coset looks like $H$ from the point of view of each of its elements, but it has no element entitled to be called the identity. The library records this as [[grp.actions.eg-cosets-and-transporters-are-torsors]], in the language of group actions, which this development does not assume. We note it and go on.
+So the two labellings of the one coset by the elements of $H$ differ by a translation inside $H$. The representatives of a coset give exactly $|H|$ labellings of this kind, one for each representative $g$, and they are distinct because $\lambda_g(e) = g$. When $H$ is not trivial, nothing in the coset prefers one of them. The exception is the coset $H$ itself, where $e$ offers itself as the representative. Any other coset of a non-trivial $H$ looks like $H$ from the point of view of each of its elements, but it has no element entitled to be called the identity. The library records this as [[grp.actions.eg-cosets-and-transporters-are-torsors]], in the language of group actions, which this development does not assume. We note it and go on.
 
 ## 4. The count
 
@@ -168,7 +168,7 @@ With a transversal $T$ in hand, $t \mapsto tH$ identifies $T$ with $G/H$, and th
 
 ::check check-07
 
-The pictures in the next example are worth keeping in mind. In the first of them the cosets are parallel lines, and a transversal is a line that crosses them all.
+The pictures in the next example are worth keeping in mind. In the first of them the cosets are parallel lines, and a line that crosses them all is one example of a transversal.
 
 ::atom grp.cosets.eg-geometric-cosets
 
@@ -198,15 +198,15 @@ $$H/K \to \rho^{-1}(gH), \qquad hK \mapsto ghK,$$
 
 is a bijection, with translation by $g^{-1}$ as its inverse. This is section 3 again, applied to cosets in place of elements.
 
-So $\rho$ is a map onto $G/H$ whose fibres are all in bijection with one set, $H/K$. Counting by uniform fibres gives a bijection of $G/K$ with $G/H \times H/K$.
+So $\rho$ is a map onto $G/H$ whose fibres are all in bijection with one set, $H/K$. The bijection we found for the fibre over $gH$ used the representative $g$. Once a representative has been chosen in every coset of $H$, all at once, part 1 of counting by uniform fibres gives a bijection of $G/K$ with $G/H \times H/K$.
 
 ::atom grp.cosets.index-multiplicative
 
 ::atom grp.cosets.index-multiplicative.proof-refine-the-partition
 
-Compare this proof with part 1 of the counting principle. The principle asks for a bijection $\beta_C$ of each fibre with $H/K$. The proof supplies them all by choosing one element $\sigma(C)$ in each coset $C$ of $H$, which is a transversal, and letting $\beta_C$ be translation by $\sigma(C)^{-1}$. Its map $\Phi$ is the inverse of the bijection the principle produces, and its three verifications are the steps of the principle's proof carried out by hand. The choice of $\sigma$ is the choice of the family $\beta_C$, which is why the axiom of choice is mentioned at that point of the proof and nowhere else.
+Compare this proof with part 1 of the counting principle. The principle asks for a bijection $\beta_C$ of each fibre with $H/K$. The proof supplies them all by choosing one element $\sigma(C)$ in each coset $C$ of $H$, which is a transversal, and letting $\beta_C$ be translation by $\sigma(C)^{-1}$. Its map $\Phi$ is the inverse of the bijection the principle produces, and its three verifications are the steps of the principle's proof carried out by hand. Choosing $\sigma$ supplies the family $\beta_C$ used in this application of the principle, which is why the axiom of choice is mentioned at that point of the proof and nowhere else.
 
-Now take $K = \lbrace e \rbrace$. Then $G/K$ is $G$, the map $\rho$ is $\pi$, and the tower law reads $|G| = [G:H] \cdot |H|$. That is Lagrange's theorem with the assumption of finiteness removed, and it is statement 3 of the tower law. The theorem of section 4 was the first rung of a ladder.
+Now take $K = \lbrace e \rbrace$. The cosets of $K$ are the one-element sets $\lbrace g \rbrace$. Identifying $\lbrace g \rbrace$ with $g$, the set $G/K$ is $G$, the map $\rho$ is $\pi$, and the tower law reads $|G| = [G:H] \cdot |H|$. That is Lagrange's theorem with the assumption of finiteness removed, and it is statement 3 of the tower law. The theorem of section 4 was the first rung of a ladder.
 
 ::check check-09
 
@@ -214,7 +214,7 @@ Now take $K = \lbrace e \rbrace$. Then $G/K$ is $G$, the map $\rho$ is $\pi$, an
 
 The question was why the cosets of a subgroup have one size. The answer has two parts of unequal weight. Each coset is $H$ moved by a translation, and translation is a bijection in any group. That is the equality of sizes, and it asks nothing of $H$. The subgroup conditions do something else: they make the translates of $H$ into the fibres of the map $g \mapsto gH$, so that the translates partition $G$. Counting by uniform fibres then gives $|G| = [G:H] \cdot |H|$, as a bijection that depends on a choice in every fibre, and as an equation between whole numbers when $G$ is finite. The tower law is the same count for the map $gK \mapsto gH$.
 
-In this development the fibre was the subgroup itself. In those that follow, the fibre will be a coset of a subgroup that first has to be found. For the map $g \mapsto g \cdot x$ of a group action it is the stabiliser of $x$, and the relation between that count and this one is the subject of [[grp.actions.lagrange-and-orbit-stabiliser-which-proves-which]]. For the multiplication map $H \times K \to HK$ it is the intersection $H \cap K$. In each case the last step is the count of section 4.
+In this development the fibres were the cosets of the subgroup we were given, and the fibre over the point $H$ was $H$ itself. In the developments that follow, the fibres have to be found. For the map $g \mapsto g \cdot x$ of a group action they are the cosets of the stabiliser of $x$, and the relation between that count and this one is the subject of [[grp.actions.lagrange-and-orbit-stabiliser-which-proves-which]]. For the multiplication map $H \times K \to HK$ the fibres are in bijection with the intersection $H \cap K$, although they are not in general cosets of a subgroup of $H \times K$. In each case the last step is the count of section 4.
 
 ## Work
 

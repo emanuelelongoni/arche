@@ -188,9 +188,7 @@ The first reading asks for more than the second: a single number dividing the si
 
 ## Work
 
-Three problems. The first asks for a complete orbit equation, with representatives and stabilisers. In the other two the orbits are not known, only the order of the group and the size of the set, and the equation must be read as a sum of divisors.
-
-::problem x.grp.actions.transitive-and-regular.09
+Two problems, the second longer than the first. In both the orbits are not known. Only the order of the group and the size of the set are given, the group is finite, and the equation must be read as a sum of divisors of its order.
 
 ::problem x.grp.actions.orbit-stabiliser.04
 

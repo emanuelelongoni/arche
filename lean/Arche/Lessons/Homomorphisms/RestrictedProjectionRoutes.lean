@@ -97,21 +97,15 @@ theorem fromDiamond (meet : H ⊓ N = ⊥) : Complement H N := by
     congrArg Subtype.val (f.apply_symm_apply q)
   refine ⟨?_,fun q => ⟨f.symm q,spec q,fun _ e => inj (e.trans (spec q).symm)⟩,
     ⟨f.symm,spec⟩,whole H N f.symm⟩
-  -- s4: matching cosets with trivial overlap
+  -- s4: x lies in both cosets, so they are equal, and the rule on cosets is injective
   rintro _ ⟨a,ha,n,hn,rfl⟩
   refine ⟨(⟨a,ha⟩,⟨n,hn⟩),rfl,?_⟩
   rintro ⟨b,k⟩ eq
   change b.val*k.val = a*n at eq
-  have same : b.val⁻¹*a ∈ H ⊓ N := by
-    refine ⟨H.mul_mem (H.inv_mem b.property) ha,?_⟩
-    have t : b.val⁻¹*a = k.val*n⁻¹ := by
-      calc
-        _ = b.val⁻¹*(a*n)*n⁻¹ := by simp [mul_assoc]
-        _ = _ := by rw [← eq]; simp
-    rw [t]
-    exact N.mul_mem k.property (N.inv_mem hn)
-  rw [meet] at same
-  have ba : b.val = a := inv_mul_eq_one.mp same
+  have left : (mk (b.val*k.val) : G ⧸ N) = mk b.val := mk_mul_of_mem _ k.property
+  have right : (mk (a*n) : G ⧸ N) = mk a := mk_mul_of_mem _ hn
+  have meets : ρ H N b = ρ H N ⟨a,ha⟩ := left.symm.trans ((congrArg mk eq).trans right)
+  have ba : b.val = a := congrArg Subtype.val (inj meets)
   rw [ba] at eq
   exact Prod.ext (Subtype.ext ba) (Subtype.ext (mul_left_cancel eq))
 

@@ -13,11 +13,11 @@ body: |-
 
   *Step 1.* The map $\rho : H \to G/K$, $\rho(h) = hK$, is an isomorphism from $H$ onto $HK/K$. By [[grp.homs.restriction-of-projection]], $\rho$ is a homomorphism with kernel $H \cap K = \lbrace e \rbrace$ and image $HK/K$. So $\rho$ is injective ([[grp.homs.injective-iff-trivial-kernel]]) and maps $H$ onto $HK/K$: it is an isomorphism $H \to HK/K$. Its inverse sends a coset $C$ of $K$ in $HK$ to the unique $h \in H$ with $hK = C$.
 
-  *Step 2.* Each coset of $K$ in $HK$ contains exactly one element of $H$. An element $h'$ of $H$ lies in a coset $C$ exactly when $h'K = C$: if $h' \in C$, then $h'K$ and $C$ are left cosets of $K$ that meet at $h'$, so they are equal ([[grp.cosets.coset]]), and if $h'K = C$ then $h' = h'e \in C$. Since $\rho$ is a bijection onto $HK/K$, $C$ therefore contains exactly one element of $H$, which is the first clause of part 2.
+  *Step 2.* Each coset of $K$ in $HK$ contains exactly one element of $H$. An element $h'$ of $H$ lies in a coset $C$ exactly when $h'K = C$: if $h' \in C$, then $h'$ is a representative of $C$, so $h'K = C$ ([[grp.cosets.coset-equality]]), and if $h'K = C$ then $h' = h'e \in C$. Since $\rho$ is a bijection onto $HK/K$, $C$ therefore contains exactly one element of $H$, which is the first clause of part 2.
 
   *Step 3.* $\psi$ is an isomorphism. By Steps 1 and 2 the inverse of $\rho$ sends $C$ to the one element of $H$ in $C$; that is $\psi$. The inverse of an isomorphism is an isomorphism, so $\psi$ is one. This completes part 2.
 
-  *Step 4.* Every element of $HK$ is $hk$ in exactly one way. Part 1 is the case $H \cap K = \lbrace e \rbrace$ of part 1 of [[grp.homs.diamond-indices]]: there the rule $h\lbrace e \rbrace \mapsto hK$ is injective, so each coset $hK$ comes from a single coset $h\lbrace e \rbrace = \lbrace h \rbrace$. If $x = hk = h'k'$ with $h, h' \in H$ and $k, k' \in K$, then $x$ lies in both $hK$ and $h'K$, so these cosets are equal, being two left cosets of $K$ that meet ([[grp.cosets.coset]]); injectivity then gives $h = h'$, and $k = h^{-1}x = k'$.
+  *Step 4.* Every element of $HK$ is $hk$ in exactly one way. Part 1 is the case $H \cap K = \lbrace e \rbrace$ of part 1 of [[grp.homs.diamond-indices]]: there the rule $h\lbrace e \rbrace \mapsto hK$ is injective, so each coset $hK$ comes from a single coset $h\lbrace e \rbrace = \lbrace h \rbrace$. If $x = hk = h'k'$ with $h, h' \in H$ and $k, k' \in K$, then $x$ lies in both $hK$ and $h'K$, so each of these cosets equals $xK$ ([[grp.cosets.coset-equality]]), and $hK = h'K$; injectivity then gives $h = h'$, and $k = h^{-1}x = k'$.
 
   *Step 5.* If $HK = G$, then $G/K \cong H$. Part 3 follows: if $HK = G$ then $HK/K$ is $G/K$. $\blacksquare$
 
@@ -29,25 +29,25 @@ source:
   first: 266
   last: 277
 cited_uses:
-- atom: grp.cosets.coset
+- atom: grp.cosets.coset-equality
   citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.homs.diamond-indices]],
-    [[grp.cosets.coset]]; for the closing remark, part 4 of [[grp.homs.second-isomorphism]].'
+    [[grp.cosets.coset-equality]]; for the closing remark, part 4 of [[grp.homs.second-isomorphism]].'
 - atom: grp.homs.diamond-indices
   citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.homs.diamond-indices]],
-    [[grp.cosets.coset]]; for the closing remark, part 4 of [[grp.homs.second-isomorphism]].'
+    [[grp.cosets.coset-equality]]; for the closing remark, part 4 of [[grp.homs.second-isomorphism]].'
 - atom: grp.homs.injective-iff-trivial-kernel
   citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.homs.diamond-indices]],
-    [[grp.cosets.coset]]; for the closing remark, part 4 of [[grp.homs.second-isomorphism]].'
+    [[grp.cosets.coset-equality]]; for the closing remark, part 4 of [[grp.homs.second-isomorphism]].'
 - atom: grp.homs.restriction-of-projection
   citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.homs.diamond-indices]],
-    [[grp.cosets.coset]]; for the closing remark, part 4 of [[grp.homs.second-isomorphism]].'
+    [[grp.cosets.coset-equality]]; for the closing remark, part 4 of [[grp.homs.second-isomorphism]].'
 - atom: grp.homs.second-isomorphism
   citation: '[[grp.homs.restriction-of-projection]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.homs.diamond-indices]],
-    [[grp.cosets.coset]]; for the closing remark, part 4 of [[grp.homs.second-isomorphism]].'
+    [[grp.cosets.coset-equality]]; for the closing remark, part 4 of [[grp.homs.second-isomorphism]].'
 proves: grp.homs.complement-copies-quotient
 scope_review: reconciled
 references:
-- grp.cosets.coset
+- grp.cosets.coset-equality
 - grp.homs.diamond-indices
 - grp.homs.injective-iff-trivial-kernel
 - grp.homs.restriction-of-projection
@@ -55,7 +55,7 @@ references:
 annotations:
   uses_note:
   - '[[grp.homs.restriction-of-projection]], [[grp.homs.injective-iff-trivial-kernel]], [[grp.homs.diamond-indices]],
-    [[grp.cosets.coset]]; for the closing remark, part 4 of [[grp.homs.second-isomorphism]].'
+    [[grp.cosets.coset-equality]]; for the closing remark, part 4 of [[grp.homs.second-isomorphism]].'
   packaging:
   - Direct.
 requires:
@@ -68,10 +68,10 @@ requires:
 - atom: grp.homs.inverse-of-isomorphism
   capability: apply
   reason: Recognise the inverse of that isomorphism as an isomorphism sending a coset to its H representative.
-- atom: grp.cosets.coset
+- atom: grp.cosets.coset-equality
   capability: apply
-  reason: Identify intersecting cosets and translate a representative belonging to a coset into equality of the
-    two cosets.
+  reason: An element of a coset represents it, so an element of H lies in a coset C of K exactly when its own coset
+    is C.
 - atom: grp.homs.diamond-indices
   capability: apply
   reason: Its part 1, with trivial intersection, gives the uniqueness of the factorisation.
@@ -138,4 +138,4 @@ techniques:
 lean:
   path: lean/Arche/Lessons/Homomorphisms/RestrictedProjectionRoutes.lean
   declaration: Arche.Lessons.Homomorphisms.RestrictedProjectionRoutes.fromDiamond
-  scope: "Unique factorization, unique H representative and inverse isomorphism by the restricted kernel and coset matching, including HK = G. HK/K is the restricted image."
+  scope: "Unique factorization, unique H representative and inverse isomorphism by the restricted kernel and injectivity of the rule on cosets, including HK = G. HK/K is the restricted image, and an element of H lies in a coset when it represents it."

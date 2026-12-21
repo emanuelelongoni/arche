@@ -1,0 +1,33 @@
+id: dev.grp.products.semidirect.conjugation-twist.check-04
+development: dev.grp.products.semidirect.conjugation-twist
+about:
+  atom: grp.products.false-semidirect-twist-by-bijections.witness
+capability: explain
+form: choice
+question: |-
+  Work in the witness: $N = \mathbb{Z}/3$, $H = \mathbb{Z}/2$, $\varphi_0$ is the identity of $\mathbb{Z}/3$, $\varphi_1$ swaps $0$ and $1$ and fixes $2$, and pairs are multiplied by $(n_1, h_1)(n_2, h_2) = (n_1 + \varphi_{h_1}(n_2),\ h_1 + h_2)$. Which of the following statements are true? Select all that are.
+choice:
+  multiple: true
+  options:
+  - '$(0, 0)(n, h) = (n, h)$ for every pair $(n, h)$'
+  - '$(n, h)(0, 0) = (n, h)$ for every pair $(n, h)$'
+  - '$\varphi_{h + k} = \varphi_h \circ \varphi_k$ for all $h, k \in \mathbb{Z}/2$'
+  - '$\varphi_1(x + y) = \varphi_1(x) + \varphi_1(y)$ for all $x, y \in \mathbb{Z}/3$'
+  - 'The multiplication of pairs is associative'
+  answer: [0, 2]
+explanation: |-
+  The first statement is true: $(0, 0)(n, h) = (0 + \varphi_0(n),\ h) = (n, h)$, because $\varphi_0$ is the identity.
+
+  The second is false: $(0, 1)(0, 0) = (0 + \varphi_1(0),\ 1) = (1, 1)$. This is the computation of the witness. The proof by the axioms gets $(n, h)(e, e) = (n, h)$ from $\varphi_h(e) = e$, and here $\varphi_1(0) = 1$.
+
+  The third is true. The only case to check is $h = k = 1$, where $\varphi_1 \circ \varphi_1$ is the identity and $\varphi_{1 + 1} = \varphi_0$ is the identity. So $\varphi$ is a homomorphism into the group of bijections of $\mathbb{Z}/3$.
+
+  The fourth is false: with $x = y = 0$ the left side is $\varphi_1(0) = 1$ and the right side is $1 + 1 = 2$. The bijection $\varphi_1$ is not a homomorphism of $\mathbb{Z}/3$.
+
+  The fifth is false. Take $x = (0, 1)$ and $y = z = (0, 0)$. Then $xy = (1, 1)$ and $(xy)z = (1 + \varphi_1(0),\ 1) = (2, 1)$, while $yz = (0, 0)$ and $x(yz) = (1, 1)$.
+
+  So the condition on $\varphi$ as a map out of $H$ holds, and the condition on each $\varphi_h$ as a map of $N$ fails. In this witness that costs the right identity and associativity.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified. On ZMod 3 × ZMod 2 with φ₀ = id, φ₁ = the transposition of 0 and 1, and the product (n₁, h₁)(n₂, h₂) = (n₁ + φ_{h₁}(n₂), h₁ + h₂): (0, 0) is a left identity; it is not a right identity, since (0, 1)(0, 0) = (1, 1); φ_{h+k} = φ_h ∘ φ_k for all h, k; φ₁ is not additive, since φ₁(0 + 0) = 1 and φ₁(0) + φ₁(0) = 2; and the product is not associative, since ((0, 1)(0, 0))(0, 0) = (2, 1) and (0, 1)((0, 0)(0, 0)) = (1, 1)."

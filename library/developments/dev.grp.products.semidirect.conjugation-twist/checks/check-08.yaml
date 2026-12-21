@@ -1,0 +1,33 @@
+id: dev.grp.products.semidirect.conjugation-twist.check-08
+development: dev.grp.products.semidirect.conjugation-twist
+about:
+  atom: grp.products.dihedral-as-semidirect
+capability: apply
+form: table
+question: |-
+  In the dihedral group $D_7$, of order $14$, let $r$ be the rotation and $s$ the reflection of the statement, so that $s r s^{-1} = r^{-1}$ and every element is $r^a s^b$ for exactly one $a \in \lbrace 0, 1, \dots, 6 \rbrace$ and one $b \in \lbrace 0, 1 \rbrace$. Write each product in this form. Give $a$ as one of $0, \dots, 6$ and $b$ as $0$ or $1$.
+table:
+  columns: ['$a$', '$b$']
+  rows:
+  - label: '$(r^3 s)\,r^5$'
+    answers: [5, 1]
+  - label: '$(r^2 s)(r^6 s)$'
+    answers: [3, 0]
+  - label: '$r^6\,(r^4 s)$'
+    answers: [3, 1]
+  - label: '$s\,r$'
+    answers: [6, 1]
+explanation: |-
+  By conclusion 2, $(r^i s^j)(r^k s^l) = r^{\,i + (-1)^j k}\, s^{\,j + l}$, with the exponent of $r$ read modulo $7$ and that of $s$ modulo $2$.
+
+  $(r^3 s)\,r^5$: $i = 3$, $j = 1$, $k = 5$, $l = 0$, so the exponents are $3 - 5 = -2 = 5$ and $1$.
+
+  $(r^2 s)(r^6 s)$: the exponents are $2 - 6 = -4 = 3$ and $1 + 1 = 0$. The product of two reflections is a rotation.
+
+  $r^6\,(r^4 s)$: here $j = 0$ and nothing is twisted. The exponents are $6 + 4 = 10 = 3$ and $1$.
+
+  $s\,r$: the exponents are $0 - 1 = 6$ and $1$. This is $s r = r^{-1} s$, the relation $s r s^{-1} = r^{-1}$ read as a rule for moving $s$ past $r$.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified. In DihedralGroup 7, with r = r 1 and s = sr 0 (so that s r s⁻¹ = r⁻¹): (r³ s) r⁵ = r⁵ s, (r² s)(r⁶ s) = r³, r⁶ (r⁴ s) = r³ s and s r = r⁶ s; and the fourteen elements r^a s^b with a < 7, b < 2 are pairwise distinct, so that the keyed pair is the only correct entry in each row. The certificate must also say how r and s are matched with the maps x ↦ x + 1 and x ↦ −x of the statement."

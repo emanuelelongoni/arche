@@ -3,15 +3,27 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof B of the theorem on the quotient group: multiply cosets as sets.**
+  *The idea*
 
-  *Idea.* The product of the subsets $aN$ and $bN$ of $G$ is again a coset, namely $abN$. So the operation on $G/N$ is the multiplication of subsets, which involves no choice of representatives at all, and its associativity is that of subsets.
+  The product of the subsets $aN$ and $bN$ of $G$ is again a coset, namely $abN$. So the operation on $G/N$ is the multiplication of subsets, which involves no choice of representatives at all, and its associativity is that of subsets.
 
-  By [[grp.cosets.set-product-laws]] (associativity, and $NN = N$ because $N$ is a subgroup) and condition 3 of [[grp.cosets.normal-subgroup]] ($Nb = bN$):
+  *The argument*
+
+  *Step 1.* The product of the subsets $aN$ and $bN$ is the coset $abN$. By [[grp.cosets.set-product-laws]] (associativity, and $NN = N$ because $N$ is a subgroup) and condition 3 of [[grp.cosets.normal-subgroup]] ($Nb = bN$):
 
   $$(aN)(bN) = a(Nb)N = a(bN)N = ab(NN) = abN .$$
 
-  So the product of two cosets, as subsets of $G$, is a coset. This proves part 1, and it gives the well-definedness of the operation directly: $abN$ is determined by the sets $aN$ and $bN$, whichever elements are used to name them. The product of subsets is associative ([[grp.cosets.set-product-laws]], part 1), so the operation on $G/N$ is associative. The coset $N$ is an identity because $N(aN) = (eN)(aN) = eaN = aN$ by the display with $e$ in place of $a$, and likewise $(aN)N = (aN)(eN) = aeN = aN$. The coset $a^{-1}N$ is an inverse of $aN$ because $(a^{-1}N)(aN) = a^{-1}aN = N$ and $(aN)(a^{-1}N) = N$, by the display. The rule for powers in part 2, and parts 3 and 4, are proved as in Proof A. $\blacksquare$
+  So the product of two cosets, as subsets of $G$, is a coset. This proves part 1, and it gives the well-definedness of the operation directly: $abN$ is determined by the sets $aN$ and $bN$, whichever elements are used to name them.
+
+  *Step 2.* The operation is associative. The product of subsets is associative ([[grp.cosets.set-product-laws]], part 1), so the operation on $G/N$ is associative.
+
+  *Step 3.* The coset $N$ is an identity. $N(aN) = (eN)(aN) = eaN = aN$ by the display with $e$ in place of $a$, and likewise $(aN)N = (aN)(eN) = aeN = aN$.
+
+  *Step 4.* The coset $a^{-1}N$ is an inverse of $aN$. $(a^{-1}N)(aN) = a^{-1}aN = N$ and $(aN)(a^{-1}N) = N$, by the display. So $G/N$ is a group. $\blacksquare$
+
+  *Remarks*
+
+  The rule for powers in part 2, and parts 3 and 4, are not proved again here. The steps of [[grp.cosets.quotient-group.proof-axioms-descend]] that prove them use only that $G/N$ is a group under this operation, together with the index and the criterion for equal cosets, and they apply without change.
 source:
   path: lessons/groups/cosets/11-quotient-group.md
   first: 294
@@ -42,6 +54,7 @@ references:
 - grp.cosets.index
 - grp.cosets.lagrange
 - grp.cosets.normal-subgroup
+- grp.cosets.quotient-group.proof-axioms-descend
 - grp.cosets.set-product
 - grp.cosets.set-product-laws
 annotations:
@@ -63,3 +76,70 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Gives the finite quotient order.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Condition 3, $Nb = bN$, is what moves $b$ past $N$ in the display.
+title: Multiplying cosets as sets
+gist: The product of two cosets of a normal subgroup, taken as subsets of $G$, is a coset, so the operation
+  needs no representatives and inherits associativity from subsets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: One display computes the product of two cosets, and each axiom is read off from it.
+- id: remarks
+  title: Remarks
+  reason: Powers, the order and the working rule are taken from the other proof.
+steps:
+- id: s1
+  title: A product of cosets is a coset
+  output: $(aN)(bN) = abN$ as subsets of $G$, for all $a, b \in G$.
+- id: s2
+  title: Associativity
+  output: The operation on $G/N$ is associative.
+  after:
+  - s1
+- id: s3
+  title: Identity
+  output: $N$ is an identity for the operation.
+  after:
+  - s1
+- id: s4
+  title: Inverses
+  output: $a^{-1}N$ is an inverse of $aN$, and $G/N$ is a group.
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: G is a group
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  note: s1 and s2 through the laws for products of subsets, which hold in a group; s3 and s4 use $ea =
+    a = ae$ and $a^{-1}a = e = aa^{-1}$ in G.
+- hypothesis: N is a subgroup of G
+  used_in:
+  - s1
+  note: s1 uses $NN = N$.
+- hypothesis: N is normal in G
+  used_in:
+  - s1
+  note: s1 uses $Nb = bN$, and nothing else is asked of normality.
+- hypothesis: G is finite (second sentence of part 3 only)
+  used_in: []
+  note: No step counts anything; part 3 is left to grp.cosets.quotient-group.proof-axioms-descend.
+techniques:
+- atom: tech.define-without-choosing
+  citation: The operation is taken to be the product of subsets, whose input is the two cosets themselves,
+    so no representative is chosen.
+  span:
+  - s1
+relations:
+- relation: contrasts-with
+  target: grp.cosets.quotient-group.proof-axioms-descend
+  reason: That proof takes well-definedness from a theorem and checks each axiom on representatives; it
+    also proves the powers, the order and the working rule, which are not repeated here.

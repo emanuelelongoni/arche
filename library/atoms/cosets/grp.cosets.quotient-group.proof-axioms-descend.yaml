@@ -3,25 +3,29 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof A of the theorem on the quotient group: the axioms come down from $G$.**
+  *The idea*
 
-  *Idea.* Once the operation is well defined, each group axiom for cosets is the same axiom for representatives, read through the map $a \mapsto aN$.
+  Once the operation is well defined, each group axiom for cosets is the same axiom for representatives, read through the map $a \mapsto aN$.
 
-  Since $N$ is normal, [[grp.cosets.coset-multiplication-well-defined]] says that $(aN)(bN) = abN$ does not depend on the representatives $a$ and $b$, so it is an operation on $G/N$.
+  *The argument*
 
-  *Associativity.* For $a, b, c \in G$: $((aN)(bN))(cN) = (ab)N\,(cN) = ((ab)c)N$ and $(aN)((bN)(cN)) = (aN)\,(bc)N = (a(bc))N$; these are equal because $(ab)c = a(bc)$ in $G$.
+  *Step 1.* The rule $(aN)(bN) = abN$ is an operation on $G/N$. Since $N$ is normal, [[grp.cosets.coset-multiplication-well-defined]] says that $(aN)(bN) = abN$ does not depend on the representatives $a$ and $b$, so it is an operation on $G/N$.
 
-  *Identity.* $(eN)(aN) = (ea)N = aN$ and $(aN)(eN) = aN$, so $eN = N$ is an identity.
+  *Step 2.* The operation is associative. For $a, b, c \in G$: $((aN)(bN))(cN) = (ab)N\,(cN) = ((ab)c)N$ and $(aN)((bN)(cN)) = (aN)\,(bc)N = (a(bc))N$; these are equal because $(ab)c = a(bc)$ in $G$.
 
-  *Inverses.* $(a^{-1}N)(aN) = (a^{-1}a)N = N$ and $(aN)(a^{-1}N) = N$, so $a^{-1}N$ is an inverse of $aN$.
+  *Step 3.* The coset $eN = N$ is an identity. $(eN)(aN) = (ea)N = aN$ and $(aN)(eN) = aN$, so $eN = N$ is an identity.
 
-  *Powers.* $(aN)^k = a^kN$ holds for $k = 0$ and $k = 1$; if it holds for $k \ge 1$ then $(aN)^{k+1} = (a^kN)(aN) = a^{k+1}N$; and $(aN)^{-k} = ((aN)^{k})^{-1} = (a^kN)^{-1} = a^{-k}N$ by the rule for inverses.
+  *Step 4.* The coset $a^{-1}N$ is an inverse of $aN$. $(a^{-1}N)(aN) = (a^{-1}a)N = N$ and $(aN)(a^{-1}N) = N$, so $a^{-1}N$ is an inverse of $aN$. With the two steps before, $G/N$ is a group ([[grp.foundations.group]]).
 
-  *Part 1, the set product.* This is Proof B below; Proof A does not need it.
+  *Step 5.* $(aN)^k = a^kN$ for every integer $k$. This holds for $k = 0$ and $k = 1$; if it holds for $k \ge 1$ then $(aN)^{k+1} = (a^kN)(aN) = a^{k+1}N$; and $(aN)^{-k} = ((aN)^{k})^{-1} = (a^kN)^{-1} = a^{-k}N$ by the rule for inverses. This completes part 2.
 
-  *Part 3.* The elements of $G/N$ are the left cosets of $N$, and their number is $[G:N]$ by definition ([[grp.cosets.index]]). If $G$ is finite, Lagrange's theorem ([[grp.cosets.lagrange]]) gives $[G:N] = |G|/|N|$.
+  *Step 6.* $|G/N| = [G:N]$, and $|G/N| = |G|/|N|$ if $G$ is finite. The elements of $G/N$ are the left cosets of $N$, and their number is $[G:N]$ by definition ([[grp.cosets.index]]). If $G$ is finite, Lagrange's theorem ([[grp.cosets.lagrange]]) gives $[G:N] = |G|/|N|$. This is part 3.
 
-  *Part 4.* This is [[grp.cosets.coset-equality]]: $aN = bN$ if and only if $a^{-1}b \in N$, and $a^{-1}b = n$ with $n \in N$ is the same as $b = an$. Taking $a = e$: $N = bN$ exactly when $b \in N$. $\blacksquare$
+  *Step 7.* $aN = bN$ if and only if $a^{-1}b \in N$, if and only if $b = an$ for some $n \in N$; and $bN$ is the identity exactly when $b \in N$. This is [[grp.cosets.coset-equality]]: $aN = bN$ if and only if $a^{-1}b \in N$, and $a^{-1}b = n$ with $n \in N$ is the same as $b = an$. Taking $a = e$: $N = bN$ exactly when $b \in N$. This is part 4. $\blacksquare$
+
+  *Remarks*
+
+  Of part 1 this argument proves that the rule is an operation, and no more. That the rule agrees with the product of the two cosets as subsets of $G$ is not proved here and is not used in any step; [[grp.cosets.quotient-group.proof-set-product-of-cosets]] proves it.
 source:
   path: lessons/groups/cosets/11-quotient-group.md
   first: 270
@@ -49,6 +53,7 @@ references:
 - grp.cosets.coset-multiplication-well-defined
 - grp.cosets.index
 - grp.cosets.lagrange
+- grp.cosets.quotient-group.proof-set-product-of-cosets
 - grp.foundations.group
 annotations:
   uses_note:
@@ -66,3 +71,93 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Converts the finite quotient order to the ratio of group orders.
+- atom: grp.foundations.group
+  capability: state
+  reason: The three axioms are checked one at a time, each from the same axiom in $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The number of cosets of $N$ is the index by definition, which is all the first sentence of part
+    3 says.
+title: The group axioms come down from $G$
+gist: With the product of cosets known to be well defined, each axiom for $G/N$ is the same axiom for
+  representatives in $G$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Normality enters in the first step only; every later step is a computation with representatives.
+- id: remarks
+  title: Remarks
+  reason: Half of part 1, the set product, lies outside this argument.
+steps:
+- id: s1
+  title: The operation
+  output: The rule $(aN)(bN) = abN$ does not depend on the representatives, so it is an operation on $G/N$.
+- id: s2
+  title: Associativity
+  output: The operation on $G/N$ is associative.
+  after:
+  - s1
+- id: s3
+  title: Identity
+  output: $N$ is an identity for the operation.
+  after:
+  - s1
+- id: s4
+  title: Inverses
+  output: $a^{-1}N$ is an inverse of $aN$, and $G/N$ is a group.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: Powers
+  output: $(aN)^k = a^kN$ for every integer $k$.
+  after:
+  - s4
+- id: s6
+  title: The order
+  output: $|G/N| = [G:N]$, and $|G/N| = |G|/|N|$ if $G$ is finite.
+- id: s7
+  title: The working rule
+  output: $aN = bN$ if and only if $a^{-1}b \in N$, if and only if $b = an$ with $n \in N$; $bN$ is the
+    identity exactly when $b \in N$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: G is a group
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  - s7
+  note: s2, s3 and s4 each quote one axiom of G; s5 multiplies powers in G; s1 through grp.cosets.coset-multiplication-well-defined
+    and s7 through grp.cosets.coset-equality.
+- hypothesis: N is a subgroup of G
+  used_in:
+  - s1
+  - s6
+  - s7
+  note: s1 and s7 through the results they cite, which are about cosets of a subgroup; s6 counts cosets,
+    and its finite clause applies grp.cosets.lagrange to N.
+- hypothesis: N is normal in G
+  used_in:
+  - s1
+  note: Only s1 uses normality. Every other step uses that the rule is an operation, or uses nothing about
+    products of cosets (s6, s7).
+- hypothesis: G is finite (second sentence of part 3 only)
+  used_in:
+  - s6
+techniques:
+- atom: tech.check-well-definedness
+  citation: The rule is written with representatives, so it must be shown not to depend on them before
+    any axiom is checked; the theorem cited is that check.
+  span:
+  - s1
+relations:
+- relation: contrasts-with
+  target: grp.cosets.quotient-group.proof-set-product-of-cosets
+  reason: That proof multiplies cosets as subsets of G and so proves the set-product half of part 1, which
+    this one leaves out; it takes the powers, the order and the working rule from here.

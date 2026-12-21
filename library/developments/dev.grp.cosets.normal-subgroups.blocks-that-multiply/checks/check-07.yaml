@@ -1,0 +1,27 @@
+id: dev.grp.cosets.normal-subgroups.blocks-that-multiply.check-07
+development: dev.grp.cosets.normal-subgroups.blocks-that-multiply
+about:
+  atom: grp.cosets.normal-subgroup
+capability: recognise
+form: choice
+question: |-
+  Which of the following subgroups are normal in the group named? Each has appeared in this development. Select all that are.
+choice:
+  multiple: true
+  options:
+  - '$A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ in $S_3$.'
+  - '$\lbrace e, s \rbrace$ in $D_4$, where $s$ is the reflection of the square in a diagonal.'
+  - 'The translations $q \mapsto q + m$ by integers $m$, in the group of maps $q \mapsto \alpha q + \beta$ of $\mathbb{Q}$ with $\alpha \ne 0$.'
+  - 'All the translations $q \mapsto q + \beta$, in the same group of maps of $\mathbb{Q}$.'
+  - '$\lbrace 1, -1 \rbrace$ in $Q_8$.'
+  answer: [0, 3, 4]
+explanation: |-
+  $A_3$ is normal in $S_3$: a conjugate of an even permutation is even, which is the first item of the example of normal subgroups with $n = 3$. The translations are normal among the maps $q \mapsto \alpha q + \beta$ by the last item of the same example. The subgroup $\lbrace 1, -1 \rbrace$ of $Q_8$ consists of elements that commute with every element of $Q_8$, so it is normal by part 2 of the proposition on central subgroups.
+
+  The reflection subgroup of $D_4$ is not normal: with $r$ the quarter turn, $r s r^{-1}$ is the reflection in the other diagonal, which is not in $\lbrace e, s \rbrace$. The translations by integers are not normal: conjugating the translation by $1$ by the inverse of the map $q \mapsto 2q$ gives the translation by $\tfrac12$, as the witness for the one-sided inclusion shows.
+
+  The third and fourth options are a subgroup and a larger subgroup of one group. The larger is normal and the smaller is not.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established: the alternating group is normal in Equiv.Perm (Fin 3); in the dihedral group of the square with r = (1 2 3 4) and s = (2 4) as permutations of four points, r s r⁻¹ = (1 3), which is not in {1, s}; among the maps q ↦ αq + β of ℚ with α ≠ 0, the translations form a normal subgroup, while the translations by integers form a subgroup that is not normal, since conjugating q ↦ q + 1 by the inverse of q ↦ 2q gives q ↦ q + 1/2; and {1, −1} is a normal subgroup of the quaternion group of order 8."

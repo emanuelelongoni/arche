@@ -1,0 +1,24 @@
+id: dev.grp.cosets.normal-subgroups.blocks-that-multiply.check-03
+development: dev.grp.cosets.normal-subgroups.blocks-that-multiply
+about:
+  atom: grp.cosets.coset-multiplication-well-defined.proof-change-representatives
+capability: reconstruct
+form: order
+question: |-
+  Let $H$ be a normal subgroup of $G$. The five lines below, put in the right order, prove that the rule $(aH)(bH) = abH$ is well defined. Give each line its position.
+order:
+  items:
+  - 'Since $H$ is normal, the element $n'''' = b^{-1}nb$ lies in $H$, and $nb = bn''''$.'
+  - 'Hence $a''b'' \in abH$, and so $a''b''H = abH$ by the criterion for equal cosets.'
+  - 'Let $aH = a''H$ and $bH = b''H$. By the criterion for equal cosets, $a'' = an$ and $b'' = bn''$ for some $n, n'' \in H$.'
+  - 'Therefore $a''b'' = a\,n\,b\,n'' = ab\,(n''''n'')$.'
+  - 'In that last expression the factor $n''''n''$ lies in $H$, because $H$ is closed under products.'
+  answer: [1, 4, 0, 2, 3]
+explanation: |-
+  The order is: name the two changes of representative, $n$ and $n'$; carry $n$ past $b$; rewrite the product $a'b'$; note that $n''n' \in H$; conclude.
+
+  Each line needs the one before it. The element $n$ cannot be carried past $b$ before it has been introduced. The rewriting $a\,n\,b\,n' = ab\,(n''n')$ uses $nb = bn''$. "That last expression" is the one just written, and "Hence" draws the conclusion from $a'b' = ab\,(n''n')$ with $n''n' \in H$. Normality is used in one line only, the one that moves $n$ past $b$. The line about $n''n'$ uses that $H$ is a subgroup, and the first and last lines use the criterion for equal cosets.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established: for every group G, normal subgroup H and a, a', b, b' with aH = a'H and bH = b'H, the five lines hold in the keyed order, each from the earlier ones: a' = a n and b' = b n' with n, n' in H; n'' = b⁻¹ n b lies in H and n b = b n''; a' b' = a b (n'' n'); n'' n' lies in H; so a'b'H = abH. That no other order of the five lines is a proof is a matter of reading the lines and is not to be certified."

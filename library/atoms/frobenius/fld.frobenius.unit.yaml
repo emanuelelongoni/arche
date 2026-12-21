@@ -2,6 +2,8 @@ id: fld.frobenius.unit
 kind: statement
 cluster: frobenius
 status: draft
+title: A sufficient test for a residue to be a unit
+gist: Coprimality supplies the inverse needed for calculations modulo a positive integer.
 body: |-
   A residue of a natural number a is a unit modulo a positive integer n when a and n are coprime.
 
@@ -13,6 +15,4 @@ references: []
 requires:
 - atom: ring.residues.quotient
   capability: read
-  reason: Interpret a multiplicative inverse of a natural number reduced modulo n.
-title: Coprimality gives a unit
-gist: A natural number coprime to a positive modulus represents an invertible class.
+  reason: Interpret products and inverses in the quotient ring.

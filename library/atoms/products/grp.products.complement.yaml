@@ -2,20 +2,46 @@ id: grp.products.complement
 kind: definition
 cluster: products
 status: draft
+title: Complement of a normal subgroup
+gist: Names a subgroup that meets a normal subgroup only in the identity and generates the group with it, and says where sections and retractions are defined.
 body: |-
-  **Definition (complement; split; section; retraction).** Let $N \trianglelefteq G$.
+  *Complement and split*
 
-  1. A *complement* of $N$ in $G$ is a subgroup $H \le G$ with $NH = G$ and $N \cap H = \lbrace e \rbrace$. If $N$ has a complement, $N$ is *complemented*, and $G$ *splits over $N$*: the extension of $G/N$ by $N$ is *split*. Then $G = N \rtimes H$ is an internal semidirect product ([[grp.products.internal-semidirect-product]]).
-  2. A *section* of $\pi$ is a map $s : G/N \to G$ with $\pi \circ s = \mathrm{id}_{G/N}$, that is, $s(x) \in x$ for every coset $x$. It is a *homomorphic section* if $s$ is a homomorphism.
-  3. For a subgroup $N \le G$, normal or not, a *retraction* of $G$ onto $N$ is a homomorphism $r : G \to N$ with $r(n) = n$ for every $n \in N$.
+  Let $N \trianglelefteq G$. A *complement* of $N$ in $G$ is a subgroup $H \le G$ with $NH = G$ and $N \cap H = \lbrace e \rbrace$. If $N$ has a complement, $N$ is *complemented*, and $G$ *splits over $N$*: the extension of $G/N$ by $N$ is *split*. Then $G = N \rtimes H$ is an internal semidirect product ([[grp.products.internal-semidirect-product]]).
 
-  *A complement is a transversal that is a subgroup.* A subgroup $H$ is a complement of $N$ exactly when it contains exactly one element of each coset of $N$. Indeed, $g \in NH$ holds exactly when $g = nh$ for some $n \in N$, $h \in H$, that is, when $h = n^{-1} g \in Ng$ for some $h \in H$; so $NH = G$ says that every coset meets $H$. And two different elements $h \ne h'$ of $H$ lie in one coset exactly when $h' h^{-1} \in N$, which gives an element $h' h^{-1} \ne e$ of $N \cap H$; conversely a non-identity $m \in N \cap H$ puts $e$ and $m$ in the coset $N$. So $N \cap H = \lbrace e \rbrace$ says that no coset meets $H$ twice.
+  *A complement is a transversal that is a subgroup*
+
+  A subgroup $H$ is a complement of $N$ exactly when it contains exactly one element of each coset of $N$. This is the statement [[grp.products.complement-is-transversal-subgroup]], and [[grp.products.complement-is-transversal-subgroup.proof-one-condition-at-a-time]] proves it.
+
+  *Sections and retractions*
+
+  A *section* of the projection $\pi : G \to G/N$, and a *homomorphic section*, are defined in [[grp.products.section-of-quotient-map]]. A *retraction* of $G$ onto a subgroup, normal or not, is defined in [[grp.products.retraction-onto-subgroup]].
+parts:
+- id: complement
+  title: Complement and split
+- id: transversal
+  title: A complement is a transversal that is a subgroup
+  reason: The two conditions of the definition are the two halves of "exactly one element in each coset".
+- id: neighbours
+  title: Sections and retractions
+  reason: The same question is asked with a map out of the quotient or a map onto the normal subgroup.
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 162
   last: 170
 references:
+- grp.products.complement-is-transversal-subgroup
+- grp.products.complement-is-transversal-subgroup.proof-one-condition-at-a-time
 - grp.products.internal-semidirect-product
+- grp.products.retraction-onto-subgroup
+- grp.products.section-of-quotient-map
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The definition is given only for a normal subgroup $N$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The first condition says that the set of products $NH$ is all of $G$.
 relations:
 - relation: uses
   target: grp.cosets.dedekind-intermediate
@@ -24,4 +50,20 @@ relations:
 - relation: specialises
   target: grp.extensions.extension
   reason: G is an extension of G/N by N, and it is split exactly when the quotient map has a homomorphic
-    section, which by the theorem on sections is when N has a complement.
+    section, which by [[grp.products.split-iff-section]] is when N has a complement.
+- relation: implies-in-context
+  target: grp.products.complement-is-transversal-subgroup
+  reason: The two conditions NH = G and N ∩ H = {e} of the definition are restated there as conditions on
+    how H meets the cosets of N.
+- relation: illuminates
+  target: grp.products.complement-is-transversal-subgroup.proof-one-condition-at-a-time
+  reason: That proof takes the two conditions of this definition one at a time, rewriting NH = G as
+    "every coset of N meets H" and N ∩ H = {e} as "no coset of N meets H twice".
+- relation: illuminates
+  target: grp.products.section-of-quotient-map
+  reason: A complement of N is the image of a homomorphic section of the projection G → G/N, and every
+    such image is a complement ([[grp.products.split-iff-section]]).
+- relation: illuminates
+  target: grp.products.retraction-onto-subgroup
+  reason: For N normal in G, a retraction of G onto N exists exactly when N has a complement that is itself
+    normal in G ([[grp.products.retraction-gives-direct-factor]]).

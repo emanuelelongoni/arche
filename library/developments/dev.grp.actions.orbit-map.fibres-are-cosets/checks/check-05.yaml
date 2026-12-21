@@ -1,0 +1,28 @@
+id: dev.grp.actions.orbit-map.fibres-are-cosets.check-05
+development: dev.grp.actions.orbit-map.fibres-are-cosets
+about:
+  atom: grp.actions.orbit-stabiliser.proof-coset-bijection
+  step: bijection
+capability: reconstruct
+form: blanks
+question: |-
+  Write $H = G_x$. We want to define $\varphi(gH) = g \cdot x$ on the set of left cosets of $H$ and show it is a bijection onto the orbit. Complete the plan.
+blanks:
+  text: |-
+    That the value $g \cdot x$ does not depend on the element $g$ chosen to name the coset is the implication {{1}}. That $\varphi$ is injective is the implication {{2}}. That $\varphi$ is onto the orbit needs {{3}}.
+  items:
+  - options: ["gH = hH ⇒ g·x = h·x", "g·x = h·x ⇒ gH = hH"]
+    answer: 0
+  - options: ["gH = hH ⇒ g·x = h·x", "g·x = h·x ⇒ gH = hH"]
+    answer: 1
+  - options: ["only the definition of the orbit", "that G is finite", "that H is normal in G"]
+    answer: 0
+explanation: |-
+  A rule on cosets given by a formula in a representative is a map exactly when equal cosets give equal values: $gH = hH \Rightarrow g \cdot x = h \cdot x$. Injectivity is the converse implication, $g \cdot x = h \cdot x \Rightarrow gH = hH$. The lemma on transporters, with the coset criterion, gives both at once, as one equivalence. Every point of the orbit is $g \cdot x$ for some $g$ by definition, and that point is $\varphi(gH)$; neither finiteness nor normality enters.
+
+  The two implications are independent of each other for maps in general. The identity map of $S_3$ satisfies the second for $H = \lbrace e, (1\,2) \rbrace$, vacuously, and is not constant on the cosets of $H$. A constant map satisfies the first, and the map it gives on cosets is not injective.
+lean:
+  path: lean/Arche/Developments/OrbitMapFibres/Check05.lean
+  declaration: Arche.Developments.OrbitMapFibres.Check05.certificate
+  scope: "PENDING"
+  status: uncertified

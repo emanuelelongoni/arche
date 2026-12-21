@@ -209,7 +209,7 @@ def check_data(c, lib, P):
     """The check as the page needs it: Markdown fields protected, answer key as data."""
     about = c["about"]
     d = {"id": c["id"], "form": c["form"], "capability": c["capability"],
-         "about": P(lib.title(about["atom"])) + (f" (step {about['step'][1:]})" if about.get("step") else ""),
+         "about": P(lib.title(about["atom"])) + (f" (step {about['step'][1:] if re.fullmatch(r's[0-9]+', about['step']) else about['step']})" if about.get("step") else ""),
          "about_id": about["atom"], "question": P(c["question"]), "explanation": P(c["explanation"]),
          "lean": c.get("lean", {})}
     f = c["form"]

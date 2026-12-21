@@ -1,0 +1,27 @@
+id: dev.grp.actions.orbit-map.fibres-are-cosets.check-09
+development: dev.grp.actions.orbit-map.fibres-are-cosets
+about:
+  atom: grp.actions.false-monoid-orbit-stabiliser
+capability: explain
+form: choice
+question: |-
+  Let a monoid $M$ act on a set $X$, let $x \in X$ and $h \in M$, and write $M_x = \lbrace k \in M : k \cdot x = x \rbrace$ and $hM_x = \lbrace hk : k \in M_x \rbrace$. Each statement below is true when $M$ is a group. Select every one that remains true for every monoid action.
+choice:
+  multiple: true
+  options:
+  - "If $g \\in hM_x$, then $g \\cdot x = h \\cdot x$."
+  - "If $g \\cdot x = h \\cdot x$, then $g \\in hM_x$."
+  - "The map $k \\mapsto hk$ from $M_x$ to $hM_x$ is injective."
+  - "Every element of $M$ lies in exactly one of the sets $\\lbrace g \\in M : g \\cdot x = y \\rbrace$, for $y \\in X$."
+  answer: [0, 3]
+explanation: |-
+  The first survives: if $g = hk$ with $k \cdot x = x$, then $g \cdot x = h \cdot (k \cdot x) = h \cdot x$, by the second law of an action and nothing else. The fourth survives: $g$ lies in the set for $y = g \cdot x$ and in no other, because $g \cdot x$ is one point.
+
+  The second fails. Its proof for a group acts by $h^{-1}$. In the monoid $M = \lbrace \mathrm{id}, c_q, c_r \rbrace$ with $x = q$ and $h = c_q$, the identity satisfies $\mathrm{id} \cdot q = q = c_q \cdot q$ and does not lie in $c_q M_q = \lbrace c_q \rbrace$. The third fails. Its proof for a group cancels $h$. With $h = c_r$, both elements of $M_q$ are sent to $c_r$.
+
+  So without inverses a fibre contains a translate of the stabiliser and may be larger than it, and the translate may be smaller than the stabiliser. With inverses both become equalities, and the fibres have one size.
+lean:
+  path: lean/Arche/Developments/OrbitMapFibres/Check09.lean
+  declaration: Arche.Developments.OrbitMapFibres.Check09.certificate
+  scope: "PENDING"
+  status: uncertified

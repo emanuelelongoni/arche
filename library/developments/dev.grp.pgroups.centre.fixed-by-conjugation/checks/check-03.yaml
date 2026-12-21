@@ -1,0 +1,31 @@
+id: dev.grp.pgroups.centre.fixed-by-conjugation.check-03
+development: dev.grp.pgroups.centre.fixed-by-conjugation
+about:
+  atom: grp.actions.fixed-point-exists
+capability: recognise
+form: choice
+question: |-
+  A cyclic group $G$ of order $9$ acts on a finite set $X$. Nothing else is known about the action except what is stated. In which of these situations must $G$ fix at least $3$ points of $X$? Select every one.
+choice:
+  multiple: true
+  options:
+  - "$X$ has $9$ points, and $G$ fixes at least one of them."
+  - "$X$ has $9$ points."
+  - "$X$ has $10$ points."
+  - "$X$ has $12$ points, and $G$ fixes at least one of them."
+  - "$X$ has $5$ points."
+  answer: [0, 3]
+explanation: |-
+  Here $p = 3$. In the first and fourth situations $3$ divides $|X|$ and a fixed point is known, so part 2 of the proposition gives at least $3$ fixed points.
+
+  In the other three the conclusion can fail. Let $g$ generate $G$.
+
+  With $9$ points and nothing more: let $G$ act on itself by left multiplication. If $hx = x$ then $h = e$, so $g$ fixes no point. The number of fixed points is $0$, which is a multiple of $3$, as the congruence requires.
+
+  With $10$ points: let $G$ act on itself by left multiplication and add one further point that every element fixes. Exactly one point is fixed. Part 1, with remainder $1$, promises one fixed point and no more.
+
+  With $5$ points: let $g$ act on the points $1, 2, 3, 4, 5$ as the cycle $(1\,2\,3)$. This is an action of $G$, because the cycle has order $3$ and $3$ divides $9$, so its ninth power is the identity. The points $4$ and $5$ are fixed and no others. Part 1, with remainder $2$, promises two fixed points and no more.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified. For any group of order 9 acting on a finite type X: if 3 divides |X| and some point is fixed by every element, then at least 3 points are fixed by every element (this covers |X| = 9 and |X| = 12). For a cyclic group of order 9 three actions are exhibited: on 9 points with no point fixed by every element; on 10 points with exactly 1; on 5 points with exactly 2. So in those three situations 'at least 3' can fail."

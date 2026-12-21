@@ -2,20 +2,77 @@ id: grp.products.semidirect-finite-criterion.proof-injective-multiplication-map
 kind: proof
 cluster: products
 status: draft
+title: Proof by a map between two sets of the same size
+gist: The three conditions say of the map $(n, h) \mapsto nh$ that it is injective, that it is surjective, and that its two ends are equally large.
 body: |-
-  **Proof of [[grp.products.finite-product-set-two-of-three]]: a map between two sets of the same size.**
+  *The idea*
 
-  Label the conditions (a) $N \cap H = \lbrace e \rbrace$, (b) $NH = G$ and (c) $|N| \cdot |H| = |G|$.
+  The multiplication map $N \times H \to G$ of sets is injective exactly when (a) holds and surjective exactly when (b) holds; (c) says that its source and target have the same size.
 
-  *Idea.* The multiplication map $N \times H \to G$ of sets is injective exactly when (a) holds and surjective exactly when (b) holds; (c) says that its source and target have the same size.
+  *The argument*
 
-  Let $m : N \times H \to G$ be the map of sets $m(n, h) = nh$. Its image is $NH$, so $m$ is surjective exactly when (b) holds. It is injective exactly when $NH$ has unique representation, which holds exactly when (a) holds ([[grp.products.unique-representation-iff-trivial-intersection]]). Condition (c) says $|N \times H| = |G|$.
+  Let $N$ and $H$ be subgroups of a finite group $G$. Label the conditions (a) $N \cap H = \lbrace e \rbrace$, (b) $NH = G$ and (c) $|N| \cdot |H| = |G|$.
 
-  - If (a) and (c) hold, $m$ is an injective map between finite sets of the same size, so it is surjective, which is (b).
-  - If (b) and (c) hold, $m$ is a surjective map between finite sets of the same size, so it is injective, which is (a).
-  - If (a) and (b) hold, $m$ is a bijection, so $|N|\,|H| = |G|$, which is (c).
+  *Step 1.* The map of sets $m : N \times H \to G$, $m(n, h) = nh$, is surjective exactly when (b) holds and injective exactly when (a) holds, and (c) says $|N \times H| = |G|$. Its image is $NH$, so $m$ is surjective exactly when (b) holds. It is injective exactly when $NH$ has unique representation, which holds exactly when (a) holds ([[grp.products.unique-representation-iff-trivial-intersection]]). Condition (c) says $|N \times H| = |G|$.
 
-  When $N$ is normal, full product and trivial intersection give $G=N\rtimes H$. $\blacksquare$
+  *Step 2.* Conditions (a) and (c) imply (b). If they hold, $m$ is an injective map between finite sets of the same size, so it is surjective, which is (b).
+
+  *Step 3.* Conditions (b) and (c) imply (a). If they hold, $m$ is a surjective map between finite sets of the same size, so it is injective, which is (a).
+
+  *Step 4.* Conditions (a) and (b) imply (c). If they hold, $m$ is a bijection, so $|N|\,|H| = |G|$, which is (c).
+
+  *Step 5.* If $N$ is normal in $G$ and two of the conditions hold, then $G = N \rtimes H$. By Steps 2 to 4 all three hold, and when $N$ is normal, full product and trivial intersection give $G=N\rtimes H$ ([[grp.products.semidirect-decomposition]]). $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Once the three conditions are read as properties of one map, each implication is a fact about maps between finite sets.
+steps:
+- id: s1
+  title: The conditions as properties of the multiplication map
+  output: The map $m(n, h) = nh$ from $N \times H$ to $G$ is surjective exactly when (b) holds and injective exactly when (a) holds, and (c) says $|N \times H| = |G|$.
+- id: s2
+  title: Injective between equal sizes
+  output: Conditions (a) and (c) imply (b).
+  after:
+  - s1
+- id: s3
+  title: Surjective between equal sizes
+  output: Conditions (b) and (c) imply (a).
+  after:
+  - s1
+- id: s4
+  title: A bijection
+  output: Conditions (a) and (b) imply (c).
+  after:
+  - s1
+- id: s5
+  title: The decomposition
+  output: If $N$ is normal in $G$ and two of the three conditions hold then $G = N \rtimes H$.
+  after:
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $G$ is finite
+  used_in:
+  - s2
+  - s3
+  note: An injective map between sets of the same size need not be surjective when the sets are infinite, and likewise with the two words exchanged.
+- hypothesis: $N$ and $H$ are subgroups of $G$
+  used_in:
+  - s1
+  note: The step s1 uses it through the proposition on unique representation, which is about two subgroups.
+- hypothesis: $N$ is normal in $G$ (assumed only for the conclusion $G = N \rtimes H$)
+  used_in:
+  - s5
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: Steps 2 and 3 pass from a one-sided property of $m$ to a bijection because $N \times H$ and $G$ are finite sets of one size.
+  span:
+  - s2
+  - s3
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 363
@@ -32,6 +89,7 @@ scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.products.finite-product-set-two-of-three
+- grp.products.semidirect-decomposition
 - grp.products.unique-representation-iff-trivial-intersection
 annotations:
   uses_note:

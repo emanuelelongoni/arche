@@ -1,0 +1,68 @@
+id: ring.residues.prime-field.proof
+kind: proof
+cluster: residues
+status: draft
+title: Looking for a proper divisor
+gist: The field test and the common-factor criterion give primality for all positive moduli, with one handled
+  separately.
+body: |-
+  *The idea*
+
+  A proper factor of the modulus is visible as a nonzero class that fails the coprimality test.
+
+  *The argument*
+
+  *Step 1.* At modulus one both assertions fail. One is not prime. By [[ring.residues.classes]] the only class is both identities, so the ring is not a field.
+
+  *Step 2.* For $n\ge2$ the field condition is coprimality to $n$ for every $0<a<n$. Use [[ring.residues.field-test]] to exclude zero divisors, then [[ring.residues.annihilator]] to identify them among these representatives.
+
+  *Step 3.* The coprimality condition is equivalent to primality. If $n$ is prime, no positive $a<n$ is divisible by $n$, hence each such $a$ is coprime to $n$. Conversely every positive divisor $a<n$ has $\gcd(a,n)=a$, forcing $a=1$. Thus $n$ is prime. $\blacksquare$
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.classes
+  capability: apply
+  reason: Set aside modulus one because its two identities coincide.
+- atom: ring.residues.field-test
+  capability: apply
+  reason: Translate fieldhood into the absence of zero divisors.
+- atom: ring.residues.annihilator
+  capability: apply
+  reason: Detect a proper nontrivial factor by its class.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Separate one
+  output: At modulus one both assertions fail.
+  after: []
+- id: s2
+  title: Translate the field test
+  output: For $n\ge2$ the field condition is coprimality to $n$ for every $0<a<n$.
+  after: []
+- id: s3
+  title: Read off primality
+  output: The coprimality condition is equivalent to primality.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The modulus is positive.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FiniteDichotomy.lean
+  declaration: Arche.FiniteDichotomy.residueField
+  scope: The field test and the common-factor criterion give primality for all positive moduli, with one handled
+    separately.
+relations:
+- relation: illuminates
+  target: grp.foundations.units-mod-prime-cyclic
+  reason: For a prime modulus the nonzero classes exhaust the cyclic unit group of order one less than the
+    modulus.
+proves: ring.residues.prime-field

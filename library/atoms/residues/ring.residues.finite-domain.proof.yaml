@@ -1,0 +1,55 @@
+id: ring.residues.finite-domain.proof
+kind: proof
+cluster: residues
+status: draft
+title: Eliminating the zero-divisor case
+gist: The finite-ring partition gives a field structure on every finite integral domain.
+body: |-
+  *The idea*
+
+  Classify the nonzero elements before looking for inverses.
+
+  *The argument*
+
+  *Step 1.* Every nonzero element is a unit or a zero divisor. The domain $D$ is a nonzero commutative ring. It is finite, so [[ring.residues.dichotomy]] applies.
+
+  *Step 2.* Every nonzero element is a unit. A zero divisor would give a product of two nonzero elements equal to zero, contrary to the domain law. The remaining alternative gives exactly the inverses required of a field. $\blacksquare$
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.dichotomy
+  capability: apply
+  reason: Separate nonzero elements into units and zero divisors.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Exclude a product of nonzero elements equal to zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Apply the partition
+  output: Every nonzero element is a unit or a zero divisor.
+  after: []
+- id: s2
+  title: Use the domain law
+  output: Every nonzero element is a unit.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The domain is finite.
+  used_in:
+  - s1
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FiniteDichotomy.lean
+  declaration: Arche.FiniteDichotomy.finiteDomain
+  scope: The finite-ring partition gives a field structure on every finite integral domain.
+proves: ring.residues.finite-domain

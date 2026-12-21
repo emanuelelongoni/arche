@@ -426,11 +426,16 @@
         16
       ],
       "about": "Residues modulo n form a commutative ring with identity 1.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.eg-residues-under-addition"
+        "ring.residues.classes"
       ],
-      "gap": "Both operations and their separate laws are held. Distributivity and the word ring are missing."
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.residues.classes.proof"
+        ]
+      }
     },
     {
       "ticket": 411,
@@ -739,8 +744,7 @@
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.foundations.units-mod-n-form-a-group",
-          "fld.frobenius.unit"
+          "grp.foundations.units-mod-n-form-a-group.proof-bezout"
         ]
       }
     },
@@ -793,9 +797,16 @@
         20
       ],
       "about": "The Gaussian integers form a commutative ring, and the square of the absolute value is multiplicative on them.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The Gaussian integers form a commutative ring, and the square of the absolute value is multiplicative on them."
+      "status": "exact",
+      "atoms": [
+        "ring.residues.gaussian-norm"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.residues.gaussian-norm.proof"
+        ]
+      }
     },
     {
       "ticket": 414,
@@ -806,9 +817,16 @@
         20
       ],
       "about": "The units of the Gaussian integers are 1, -1, i and -i.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The units of the Gaussian integers are 1, -1, i and -i."
+      "status": "exact",
+      "atoms": [
+        "ring.residues.gaussian-units"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.residues.gaussian-units.proof"
+        ]
+      }
     },
     {
       "ticket": 412,
@@ -1009,18 +1027,26 @@
         23,
         23
       ],
-      "about": "The zero divisors modulo n are the nonzero residues that share a factor with n, so every nonzero residue is a unit or a zero divisor.",
-      "status": "partial",
+      "about": "For n at least two, the zero divisors modulo n are the nonzero residues sharing a factor greater than one with n.",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.units-mod-n-form-a-group"
+        "ring.residues.annihilator",
+        "grp.foundations.units-mod-n-form-a-group",
+        "ring.residues.dichotomy"
       ],
-      "gap": "The unit half is held. The zero divisors are missing.",
       "print": {
         "fault": "reported",
-        "note": "For n=1 the only class is both 0 and a unit, so the union with {0} is not disjoint. The proof also needs the residue to be nonzero: for r=0 and n prime there is no common factor strictly below n."
+        "note": "For n=1 the only class is both 0 and a unit, so the union with {0} is not disjoint. The proof also needs the residue to be nonzero: for r=0 and n prime there is no common factor strictly below n.",
+        "corrected": [
+          "ring.residues.annihilator",
+          "ring.residues.annihilator.proof"
+        ]
       },
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.residues.annihilator.proof"
+        ]
       }
     },
     {
@@ -1048,16 +1074,24 @@
         23,
         24
       ],
-      "about": "In a finite commutative ring every nonzero element is either a unit or a zero divisor, never both.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In a finite commutative ring every nonzero element is either a unit or a zero divisor, never both.",
+      "about": "In a nonzero finite commutative ring each nonzero element is exactly one of a unit and a zero divisor.",
+      "status": "exact",
+      "atoms": [
+        "ring.residues.dichotomy"
+      ],
       "print": {
         "fault": "reported",
-        "note": "The zero ring is said to be clear, but there 0 is a unit, so the unit group and {0} are equal and the union is not disjoint. Assume the ring is nonzero. The proof also omits that the products with r are distinct, which is what forces one of them to be 1."
+        "note": "The zero ring is said to be clear, but there 0 is a unit, so the unit group and {0} are equal and the union is not disjoint. Assume the ring is nonzero. The proof also omits that the products with r are distinct, which is what forces one of them to be 1.",
+        "corrected": [
+          "ring.residues.dichotomy",
+          "ring.residues.dichotomy.proof"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.residues.dichotomy.proof"
+        ]
       }
     },
     {
@@ -1083,9 +1117,11 @@
         24
       ],
       "about": "The dichotomy fails for infinite rings.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The dichotomy fails for infinite rings."
+      "status": "exact",
+      "atoms": [
+        "ring.residues.false-unrestricted",
+        "ring.residues.false-unrestricted.witness"
+      ]
     },
     {
       "ticket": 415,
@@ -1218,14 +1254,16 @@
         25
       ],
       "about": "A finite integral domain is a field.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "ring.residues.finite-domain",
+        "ring.residues.finite-domain.comparison",
         "grp.foundations.finite-cancellative-monoid"
       ],
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "grp.foundations.finite-cancellative-monoid"
+          "ring.residues.finite-domain.proof"
         ]
       }
     },
@@ -1237,18 +1275,27 @@
         25,
         25
       ],
-      "about": "The residues modulo n form a field exactly when there are no zero divisors, that is when n is prime.",
-      "status": "partial",
+      "about": "For n at least two the residue ring is a field exactly when it has no zero divisors, equivalently when n is prime.",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.units-mod-n-form-a-group"
+        "ring.residues.field-test",
+        "ring.residues.annihilator",
+        "ring.residues.prime-field"
       ],
-      "gap": "The criterion for units is held. The conclusion for fields is missing.",
       "print": {
         "fault": "reported",
-        "note": "The argument fails for n=1: there are no zero divisors and the list 1 to n-1 is empty, but the ring is not a field and 1 is not prime. Treat n=1 apart or assume n at least 2."
+        "note": "The argument fails for n=1: there are no zero divisors and the list 1 to n-1 is empty, but the ring is not a field and 1 is not prime. Treat n=1 apart or assume n at least 2.",
+        "corrected": [
+          "ring.residues.field-test",
+          "ring.residues.field-test.proof"
+        ]
       },
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.residues.field-test.proof",
+          "ring.residues.prime-field.proof"
+        ]
       }
     },
     {
@@ -1260,15 +1307,18 @@
         25
       ],
       "about": "The residues modulo n form a field exactly when n is prime.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.units-mod-n-form-a-group",
+        "ring.residues.prime-field",
         "grp.foundations.units-mod-prime-cyclic"
       ],
-      "gap": "No atom states the equivalence.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "ring.residues.prime-field.proof"
+        ]
+      },
+      "note": "The argument precedes the numbered statement, in the discussion of the field test."
     },
     {
       "ticket": 415,
@@ -2322,16 +2372,21 @@
         37
       ],
       "about": "An element that is neither a unit nor a zero divisor.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "An element that is neither a unit nor a zero divisor.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.residues.outside",
+        "x.ring.residues.outside.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           37,
           37
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.residues.outside.solution"
+        ]
       }
     },
     {

@@ -1,0 +1,48 @@
+id: x.ring.residues.outside.solution
+kind: solution
+cluster: residues
+status: draft
+title: An integer missed by doubling
+gist: In the integer example, doubling misses one and kills only zero.
+body: |-
+  *Answer*
+
+  Take the integer ring and the element $2$. It is neither a unit nor a zero divisor.
+
+  *The argument*
+
+  *Step 1.* Doubling cannot produce one. In the commutative ring $\mathbb Z$ with identity $1$, the element $2$ is nonzero. An inverse would make $2x=1$ for an integer $x$, contradicting parity.
+
+  *Step 2.* Doubling kills only zero. If $2x=0$, the integer domain law forces $x=0$. These two tests give the obstruction in [[ring.residues.false-unrestricted.witness]]. $\blacksquare$
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.false-unrestricted.witness
+  capability: recognise
+  reason: Identify the failure of surjectivity in the doubling map.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the inverse equation
+  output: Doubling cannot produce one.
+  after: []
+- id: s2
+  title: Check the zero equation
+  output: Doubling kills only zero.
+  after: []
+hypotheses:
+- hypothesis: The chosen element and its possible partners are integers.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FiniteDichotomy.lean
+  declaration: Arche.FiniteDichotomy.two
+  scope: In the integer example, doubling misses one and kills only zero.
+solves: x.ring.residues.outside

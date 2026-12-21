@@ -1,0 +1,54 @@
+id: ring.residues.annihilator.proof
+kind: proof
+cluster: residues
+status: draft
+title: Dividing the modulus by a common factor
+gist: A nonzero representative below the modulus gives a zero divisor precisely when coprimality fails.
+body: |-
+  *The idea*
+
+  Look for the part of the modulus that the representative does not already supply.
+
+  *The argument*
+
+  *Step 1.* A zero divisor cannot be coprime to the modulus. If $\gcd(a,n)=1$, [[grp.foundations.units-mod-n-form-a-group]] makes $[a]$ invertible. Multiplying $[a]x=0$ by its inverse forces $x=0$.
+
+  *Step 2.* When $d=\gcd(a,n)>1$, the class of $n/d$ is a nonzero annihilator. Write $a=dc$ and $n=db$. Then $0<b<n$, so $[b]\ne[0]$, while $ab=cdb=cn$. Thus $[a][b]=[0]$ and $[a]\ne[0]$ by the choice of representative. $\blacksquare$
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Exclude coprime representatives by their multiplicative inverses.
+- atom: ring.residues.classes
+  capability: apply
+  reason: Reduce the multiple cn to zero in the residue ring.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Exclude coprimality
+  output: A zero divisor cannot be coprime to the modulus.
+  after: []
+- id: s2
+  title: Construct an annihilator
+  output: When $d=\gcd(a,n)>1$, the class of $n/d$ is a nonzero annihilator.
+  after: []
+hypotheses:
+- hypothesis: The modulus is at least two.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The representative lies strictly between zero and the modulus.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FiniteDichotomy.lean
+  declaration: Arche.FiniteDichotomy.residueDivisor
+  scope: A nonzero representative below the modulus gives a zero divisor precisely when coprimality fails.
+proves: ring.residues.annihilator

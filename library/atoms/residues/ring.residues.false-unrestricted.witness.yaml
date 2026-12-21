@@ -1,0 +1,43 @@
+id: ring.residues.false-unrestricted.witness
+kind: witness
+cluster: residues
+status: draft
+title: Two in the integers
+gist: The nonzero integer two has neither a multiplicative inverse nor a nonzero annihilator.
+body: |-
+  *The idea*
+
+  In an infinite ring an injective multiplication map can miss one.
+
+  *The argument*
+
+  *Step 1.* The integer $2$ is nonzero and is not a unit. The ring $\mathbb Z$ is nonzero and commutative. Every product $2x$ is even, so none equals one.
+
+  *Step 2.* Two is not a zero divisor either. The integers have no zero divisors. In particular $2x=0$ forces $x=0$. $\blacksquare$
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.roman
+  capability: apply
+  reason: Check whether any nonzero integer can be killed by doubling.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Exclude inverses
+  output: The integer $2$ is nonzero and is not a unit.
+  after: []
+- id: s2
+  title: Exclude annihilators
+  output: Two is not a zero divisor either.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/FiniteDichotomy.lean
+  declaration: Arche.FiniteDichotomy.two
+  scope: The nonzero integer two has neither a multiplicative inverse nor a nonzero annihilator.
+refutes: ring.residues.false-unrestricted

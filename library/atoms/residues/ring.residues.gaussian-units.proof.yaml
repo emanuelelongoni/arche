@@ -1,0 +1,57 @@
+id: ring.residues.gaussian-units.proof
+kind: proof
+cluster: residues
+status: draft
+title: Forcing norm one
+gist: An inverse pair has norm product one, leaving exactly four invertible Gaussian integers.
+body: |-
+  *The idea*
+
+  An inverse in the same lattice forces a factorisation of one by nonnegative integers.
+
+  *The argument*
+
+  *Step 1.* Every Gaussian unit has norm one. If $zw=1$ in the Gaussian integers, [[ring.residues.gaussian-norm]] gives $N(z)N(w)=1$. Both factors are nonnegative integers, so both equal one.
+
+  *Step 2.* The possible units are $1,-1,i,-i$. For $z=a+bi$ the equality $a^2+b^2=1$ forces each coordinate between $-1$ and $1$. Exactly one is zero and the other is $1$ or $-1$.
+
+  *Step 3.* All four candidates are units. The real candidates are their own inverses, and $i(-i)=1$. $\blacksquare$
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.gaussian-norm
+  capability: apply
+  reason: Turn an inverse pair into a product of integer norms.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Take norms
+  output: Every Gaussian unit has norm one.
+  after: []
+- id: s2
+  title: Find the lattice points
+  output: The possible units are $1,-1,i,-i$.
+  after:
+  - s1
+- id: s3
+  title: Exhibit inverses
+  output: All four candidates are units.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The element belongs to the Gaussian integers.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/FiniteDichotomy.lean
+  declaration: Arche.FiniteDichotomy.gaussianUnits
+  scope: An inverse pair has norm product one, leaving exactly four invertible Gaussian integers.
+proves: ring.residues.gaussian-units

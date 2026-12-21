@@ -1,0 +1,50 @@
+id: ring.residues.gaussian-norm.proof
+kind: proof
+cluster: residues
+status: draft
+title: Multiplying integer coordinates
+gist: The integer coordinate ring with imaginary generator squaring to minus one has multiplicative sum of
+  squares.
+body: |-
+  *The idea*
+
+  Tracing the two coordinates proves closure and reveals the cancellation of the mixed terms.
+
+  *The argument*
+
+  *Step 1.* The Gaussian integers form a commutative ring. They contain $0,1$ and are closed under addition and negation coordinate by coordinate. For $z=a+bi$ and $w=c+di$, the product $(ac-bd)+(ad+bc)i$ still has integer coordinates. The ring laws follow from complex arithmetic.
+
+  *Step 2.* The norm is multiplicative. The terms $-2abcd$ and $2abcd$ cancel in $(ac-bd)^2+(ad+bc)^2$, leaving $(a^2+b^2)(c^2+d^2)$. $\blacksquare$
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Check that the restricted operations still have both identities and remain closed.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check closure
+  output: The Gaussian integers form a commutative ring.
+  after: []
+- id: s2
+  title: Expand the squares
+  output: The norm is multiplicative.
+  after:
+  - s1
+hypotheses:
+- hypothesis: Both numbers have integer coordinates.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/FiniteDichotomy.lean
+  declaration: Arche.FiniteDichotomy.gaussian
+  scope: The integer coordinate ring with imaginary generator squaring to minus one has multiplicative sum
+    of squares.
+proves: ring.residues.gaussian-norm

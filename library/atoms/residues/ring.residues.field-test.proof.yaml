@@ -1,0 +1,50 @@
+id: ring.residues.field-test.proof
+kind: proof
+cluster: residues
+status: draft
+title: Testing the nonzero classes
+gist: For modulus at least two, the absence of zero divisors characterises fields among residue rings.
+body: |-
+  *The idea*
+
+  The lower bound on the modulus makes the classes of zero and one distinct.
+
+  *The argument*
+
+  *Step 1.* A field contains no zero divisor. An inverse for a nonzero factor turns a zero product into the assertion that the other factor vanishes.
+
+  *Step 2.* Without zero divisors the residue ring is a field. There are $n$ classes, and $n\ge2$ implies $[0]\ne[1]$. By [[ring.residues.dichotomy]] every nonzero class must then be a unit. $\blacksquare$
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.dichotomy
+  capability: apply
+  reason: Obtain units in the absence of zero divisors among finitely many classes.
+- atom: ring.residues.classes
+  capability: apply
+  reason: Distinguish the classes of zero and one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Rule out annihilators
+  output: A field contains no zero divisor.
+  after: []
+- id: s2
+  title: Supply inverses
+  output: Without zero divisors the residue ring is a field.
+  after: []
+hypotheses:
+- hypothesis: The modulus is at least two.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FiniteDichotomy.lean
+  declaration: Arche.FiniteDichotomy.fieldTest
+  scope: For modulus at least two, the absence of zero divisors characterises fields among residue rings.
+proves: ring.residues.field-test

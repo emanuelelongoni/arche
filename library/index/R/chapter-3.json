@@ -244,9 +244,14 @@
         74
       ],
       "about": "The sum of a subring and an ideal is a subring, in general not an ideal.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The sum of a subring and an ideal is a subring, in general not an ideal."
+      "status": "stronger",
+      "atoms": [
+        "ring.maps.subring-sum",
+        "ring.maps.subring-sum.proof",
+        "ring.maps.false-sum-ideal",
+        "ring.maps.false-sum-ideal.witness"
+      ],
+      "note": "The ideal criterion is included in both directions. The diagonal in the product of two integer rings supplies the failure."
     },
     {
       "ticket": 431,
@@ -262,17 +267,28 @@
         "ring.forced.image",
         "ring.forced.descent",
         "x.ring.forced.classes",
-        "ring.forced.image.proof"
+        "ring.forced.image.proof",
+        "ring.forced.descent.proof",
+        "ring.forced.fibre",
+        "ring.forced.fibre.witness"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The proof describes the kernel of the induced map by the value 1. It must be the value 0. The proof also omits that the induced map is well defined."
+        "fault": "false",
+        "note": "The proof describes the kernel of the induced map by the value 1. It must be the value 0. The proof also omits that the induced map is well defined.",
+        "where": "proof",
+        "corrected": [
+          "ring.forced.image.proof",
+          "ring.forced.descent.proof",
+          "ring.forced.fibre.witness"
+        ]
       },
       "proof": {
         "compare": "same",
         "atoms": [
+          "ring.forced.descent.proof",
           "ring.forced.image.proof"
-        ]
+        ],
+        "note": "Write f and its induced map in place of sigma and induced sigma. Descent first proves independence of representatives by subtracting them, then checks the operations. In both kernel tests replace the printed 1 by 0. The value 1 for the identity law is correct."
       }
     },
     {
@@ -284,13 +300,17 @@
         75
       ],
       "about": "Second isomorphism theorem for a subring S and an ideal I: (S+I)/I is isomorphic to S/(S meet I).",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.maps.second",
+        "ring.maps.second.proof",
+        "ring.maps.subring-sum",
+        "ring.maps.subring-sum.proof",
         "grp.homs.second-isomorphism"
       ],
-      "gap": "Held for groups.",
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "note": "The proof is assigned as an exercise. The isomorphism is displayed in the reverse direction, from the quotient of S to the quotient of the sum."
       }
     },
     {
@@ -302,13 +322,17 @@
         75
       ],
       "about": "Third isomorphism theorem for two nested ideals.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.maps.third",
+        "ring.maps.third.proof",
+        "ring.maps.quotient-ideal",
+        "ring.maps.quotient-ideal.proof",
         "grp.homs.third-isomorphism"
       ],
-      "gap": "Held for groups.",
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "note": "The proof is assigned as an exercise. The map on double classes is made explicit."
       }
     },
     {
@@ -903,20 +927,37 @@
         85
       ],
       "about": "Is the quotient J/I of two nested ideals a ring?",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Is the quotient J/I of two nested ideals a ring?",
+      "status": "exact",
+      "atoms": [
+        "x.ring.maps.quotient-identity",
+        "x.ring.maps.quotient-identity.solution",
+        "ring.maps.quotient-identities",
+        "ring.maps.quotient-identities.proof",
+        "ring.maps.false-no-identity",
+        "ring.maps.false-no-identity.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer says it is not a ring because it has no identity. This is false in general. Modulo 6 with I=0 the ideal {0,3} has the identity 3, and for J=I the quotient is the zero ring. It has no identity in some cases, such as the even integers with I=0. For J proper it is never a subring of R/I, because it misses the class of 1."
+        "fault": "false",
+        "note": "The answer says it is not a ring because it has no identity. This is false in general. Modulo 6 with I=0 the ideal {0,3} has the identity 3, and for J=I the quotient is the zero ring. It has no identity in some cases, such as the even integers with I=0. For J proper it is never a subring of R/I, because it misses the class of 1.",
+        "where": "answer",
+        "corrected": [
+          "ring.maps.quotient-identities",
+          "ring.maps.quotient-identities.proof",
+          "ring.maps.false-no-identity",
+          "ring.maps.false-no-identity.witness"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           85,
           85
         ],
-        "compare": "pending"
+        "compare": "different",
+        "atoms": [
+          "x.ring.maps.quotient-identity.solution"
+        ],
+        "note": "Distinguish the ambient identity from an internal one and give both outcomes for proper ideals."
       }
     },
     {
@@ -928,18 +969,24 @@
         85
       ],
       "about": "Is J/I an ideal of R/I?",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.homs.third-isomorphism"
+        "x.ring.maps.quotient-ideal",
+        "x.ring.maps.quotient-ideal.solution",
+        "ring.maps.quotient-ideal",
+        "ring.maps.quotient-ideal.proof"
       ],
-      "gap": "Held for normal subgroups.",
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           85,
           85
         ],
-        "compare": "not-held"
+        "compare": "different",
+        "atoms": [
+          "x.ring.maps.quotient-ideal.solution"
+        ],
+        "note": "The printed answer asserts the ideal property. The solution proves it by identifying the kernel of reduction."
       }
     },
     {
@@ -951,12 +998,14 @@
         85
       ],
       "about": "Proof of the second isomorphism theorem for rings.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.homs.second-isomorphism"
+        "x.ring.maps.second",
+        "x.ring.maps.second.solution",
+        "ring.maps.second",
+        "ring.maps.second.proof"
       ],
-      "gap": "Held for groups.",
-      "task": "none"
+      "task": "set"
     },
     {
       "ticket": 431,
@@ -967,12 +1016,14 @@
         85
       ],
       "about": "Proof of the third isomorphism theorem for rings.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.homs.third-isomorphism"
+        "x.ring.maps.third",
+        "x.ring.maps.third.solution",
+        "ring.maps.third",
+        "ring.maps.third.proof"
       ],
-      "gap": "Held for groups.",
-      "task": "none"
+      "task": "set"
     },
     {
       "ticket": 435,
@@ -1054,16 +1105,24 @@
         86
       ],
       "about": "The rational functions in the square root of -5 form a subfield of the complex numbers, and each has the form r+s times that root.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The rational functions in the square root of -5 form a subfield of the complex numbers, and each has the form r+s times that root.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.maps.quadratic-field",
+        "x.ring.maps.quadratic-field.solution",
+        "ring.maps.quadratic-field",
+        "ring.maps.quadratic-field.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           86,
           87
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.maps.quadratic-field.solution"
+        ],
+        "note": "Write w for the square root of −5. The denominator must not vanish. Even and odd powers and both coefficients ac+5bd and bc−ad agree with the print. The inverse denominator is positive for a nonzero input."
       }
     },
     {
@@ -1075,16 +1134,24 @@
         87
       ],
       "about": "The quotient of the rational polynomials by x^2-2x+6 is a field.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The quotient of the rational polynomials by x^2-2x+6 is a field.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.maps.quadratic-polynomial",
+        "x.ring.maps.quadratic-polynomial.solution",
+        "ring.maps.quadratic-polynomial",
+        "ring.maps.quadratic-polynomial.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           86,
           87
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.maps.quadratic-polynomial.solution"
+        ],
+        "note": "Use X for x and g for the generator p. Completing the square supplies the missing irreducibility check and nonunit status makes the ideal proper."
       }
     },
     {
@@ -1096,16 +1163,24 @@
         87
       ],
       "about": "That quotient is isomorphic to the field generated by the square root of -5.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "That quotient is isomorphic to the field generated by the square root of -5.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.maps.shifted-evaluation",
+        "x.ring.maps.shifted-evaluation.solution",
+        "ring.maps.shifted-evaluation",
+        "ring.maps.shifted-evaluation.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           86,
           87
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.maps.shifted-evaluation.solution"
+        ],
+        "note": "The two conjugate roots are 1+w and 1−w. The preimage a+b(X−1) makes surjectivity explicit. Uniqueness of the monic remainder shows why divisibility holds over the rationals."
       }
     },
     {

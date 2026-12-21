@@ -1,0 +1,49 @@
+id: ring.maps.false-no-identity.witness
+kind: witness
+cluster: ring-maps
+status: draft
+title: An identity other than the ambient identity
+gist: In the integers modulo six the element $3$ acts as the identity on the ideal it generates.
+body: |-
+  *The idea*
+
+  An internal identity has to fix only elements of the ideal. In a two-element ideal it automatically fixes zero, so it suffices to find a nonzero generator whose square equals itself.
+
+  *The argument*
+
+  *Step 1.* In $R=\mathbb Z/6\mathbb Z$, the ideal $J=(3)=\{0,3\}$ is proper and contains $I=\{0\}$. Here numerals denote residue classes. The multiples of $3$ alternate between $0$ and $3$, so [[ring.factors.associates]] gives exactly this ideal. It is proper because it omits $1$. Reducing modulo the zero ideal merely replaces each element by its singleton class.
+
+  *Step 2.* The class of $3$ is an identity of $J/I$. The required products in $R$ are
+  $$3\cdot0=0\cdot3=0,\qquad 3\cdot3=9\equiv3\pmod6.$$
+  Thus multiplication by $3$ on either side fixes both elements. The class laws in [[ring.forced.classeslaw]] give the same identities modulo $I$. $\blacksquare$
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: apply
+  reason: List the principal ideal as the multiples of 3.
+- atom: ring.forced.classeslaw
+  capability: apply
+  reason: Transport both identity equations through the zero quotient.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: ideal
+  title: Choose a proper ideal
+  output: In $R=\mathbb Z/6\mathbb Z$, the ideal $J=(3)=\{0,3\}$ is proper and contains $I=\{0\}$.
+- id: identity
+  title: Check all products
+  output: The class of $3$ is an identity of $J/I$.
+  after:
+  - ideal
+lean:
+  path: lean/Arche/Lessons/Rings/IsomorphismFamily.lean
+  declaration: Arche.Rings.IsomorphismFamily.sixQuotient
+  scope: six uses Ideal.mem_span_singleton' and ordinary decide for all six residues. modZero transfers the
+    identity property to the quotient by zero. sixQuotient includes properness and both elements.
+refutes: ring.maps.false-no-identity

@@ -1,0 +1,80 @@
+id: x.ring.maps.shifted-evaluation.solution
+kind: solution
+cluster: ring-maps
+status: draft
+title: Evaluate at a shifted root
+gist: The class of $p$ goes to $p(1+\sqrt{-5})$ under the required isomorphism.
+body: |-
+  *The answer*
+
+  The isomorphism is $p+(f)\mapsto p(1+w)$. Subtracting $1$ recovers $w$ from the chosen root. The key kernel check uses the other root as well, since the coefficients are rational.
+
+  *The argument*
+
+  *Step 1.* Evaluation at $1+w$ maps $\mathbb Q[X]$ onto $\mathbb Q(w)$. It is a ring homomorphism by the evaluation laws in [[fld.choices.rules]]. Every target element has the form $a+bw$ by [[ring.maps.quadratic-field]], so the rational polynomial $a+b(X-1)$ maps to it.
+
+  *Step 2.* The polynomials vanishing at $1+w$ form $(f)$. Since conjugation fixes rational coefficients, $p(1+w)=0$ implies $p(1-w)=0$. These roots are distinct, so the two coprime linear factors divide $p$ together over $\mathbb C$. Their product is
+  $$(X-1-w)(X-1+w)=(X-1)^2+5=f.$$
+  Dividing $p$ by $f$ in $\mathbb Q[X]$ gives the same unique remainder as over $\mathbb C$, namely zero. Conversely any multiple of $f$ vanishes at $1+w$. This gives the kernel computation of [[ring.maps.shifted-evaluation]].
+
+  *Step 3.* The induced map is an isomorphism. By [[ring.forced.image]] factoring through the kernel gives an injection with the same image. We have found the whole field as the image and $(f)$ as the kernel, so
+  $$\mathbb Q[X]/(f)\cong\mathbb Q(w),\qquad p+(f)\longmapsto p(1+w).$$ $\blacksquare$
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: fld.choices.rules
+  capability: apply
+  reason: Use evaluation as a ring map and compare polynomial remainders.
+- atom: ring.maps.quadratic-field
+  capability: apply
+  reason: Choose a linear representative for any target element.
+- atom: ring.maps.shifted-evaluation
+  capability: apply
+  reason: Identify the kernel via the two conjugate roots.
+- atom: ring.forced.image
+  capability: apply
+  reason: Identify the image with the quotient by that kernel.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: onto
+  title: Represent a target element
+  output: Evaluation at $1+w$ maps $\mathbb Q[X]$ onto $\mathbb Q(w)$.
+- id: kernel
+  title: Identify all vanishing polynomials
+  output: The polynomials vanishing at $1+w$ form $(f)$.
+- id: factor
+  title: Pass to classes
+  output: The induced map is an isomorphism.
+  after:
+  - onto
+  - kernel
+hypotheses:
+- hypothesis: The coefficients are rational.
+  used_in:
+  - onto
+  - kernel
+- hypothesis: The chosen number w is i times the positive square root of 5.
+  used_in:
+  - onto
+  - kernel
+- hypothesis: The defining polynomial is X² − 2X + 6.
+  used_in:
+  - kernel
+  - factor
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticEvaluation.lean
+  declaration: Arche.Rings.QuadraticEvaluation.evaluation
+  scope: onto uses the shifted linear representative, shiftedKer uses both roots and reflection of divisibility,
+    and evaluation gives the isomorphism on representatives.
+solves: x.ring.maps.shifted-evaluation
+techniques:
+- atom: tech.factor-through-the-quotient
+  span:
+  - factor
+  citation: Descend evaluation through the kernel just computed.

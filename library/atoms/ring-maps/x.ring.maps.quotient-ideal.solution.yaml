@@ -1,0 +1,64 @@
+id: x.ring.maps.quotient-ideal.solution
+kind: solution
+cluster: ring-maps
+status: draft
+title: Realise the classes as a kernel
+gist: The ideal of classes is the kernel of reduction modulo the larger ideal.
+body: |-
+  *The answer*
+
+  Yes. The key is to check that reducing an $I$-class modulo $J$ gives an unambiguous answer. Its kernel then supplies both absorption laws at once.
+
+  *The argument*
+
+  *Step 1.* There is a ring map $p\colon R/I\to R/J$ with $p(r+I)=r+J$. If $r+I=s+I$ then $r-s\in I\subseteq J$, so $r+J=s+J$. Thus the rule is independent of representatives. It preserves sums, products and the identity by the class laws in [[ring.forced.classeslaw]].
+
+  *Step 2.* The set $J/I$ is a two-sided ideal of $R/I$. By [[ring.maps.quotient-ideal]] the equality $p(r+I)=0$ holds exactly for $r\in J$. The classes satisfying that test form $\ker p=J/I$, which is a two-sided ideal by [[ring.forced.kernel]]. $\blacksquare$
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.classeslaw
+  capability: apply
+  reason: Check independence of representatives and preservation of the ring laws.
+- atom: ring.maps.quotient-ideal
+  capability: apply
+  reason: Identify the class set as the zero fibre of reduction.
+- atom: ring.forced.kernel
+  capability: apply
+  reason: Conclude that the zero fibre is a two-sided ideal.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: map
+  title: Reduce a second time
+  output: There is a ring map $p\colon R/I\to R/J$ with $p(r+I)=r+J$.
+- id: kernel
+  title: Use the ideal property of a kernel
+  output: The set $J/I$ is a two-sided ideal of $R/I$.
+  after:
+  - map
+hypotheses:
+- hypothesis: I and J are two-sided ideals of a ring with identity.
+  used_in:
+  - map
+  - kernel
+- hypothesis: I is contained in J.
+  used_in:
+  - map
+  - kernel
+lean:
+  path: lean/Arche/Lessons/Rings/IsomorphismFamily.lean
+  declaration: Arche.Rings.IsomorphismFamily.idealClasses
+  scope: Ideal.Quotient.factor defines the map from the containment. membership and idealClasses identify precisely
+    the ideal of classes.
+solves: x.ring.maps.quotient-ideal
+techniques:
+- atom: tech.factor-through-the-quotient
+  span:
+  - map
+  citation: Use the smaller ideal as the relations already respected by the larger quotient.

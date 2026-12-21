@@ -1,0 +1,54 @@
+id: x.ring.maps.quadratic-polynomial.solution
+kind: solution
+cluster: ring-maps
+status: draft
+title: Exclude intermediate ideals
+gist: The given quadratic is irreducible, its ideal is maximal and the quotient is a field.
+body: |-
+  *The answer*
+
+  The quadratic $f$ is irreducible and the quotient is a field. The key is that every larger ideal is principal, so a proper enlargement would produce a nonunit proper divisor of $f$.
+
+  *The argument*
+
+  *Step 1.* The quadratic is irreducible over $\mathbb Q$. For $t\in\mathbb Q$ we have $f(t)=(t-1)^2+5>0$, so no rational root exists. Since the degree is two, [[ring.reduction.quadratic]] gives the assertion.
+
+  *Step 2.* The ideal $(f)$ is maximal and the quotient is a field. The nonunit $f$ generates a proper ideal. As in [[ring.maps.quadratic-polynomial]], if $(f)\subseteq J$, the allowed principal ideal domain hypothesis gives $J=(g)$ and $f=gq$ for some polynomial $q$. If $g$ is a unit then $J=\mathbb Q[X]$. Otherwise irreducibility forces $q$ to be a unit, so $g=fq^{-1}$ and $J=(f)$. Thus the whole ring is the only strict enlargement of $(f)$. The quoted maximal-ideal criterion gives a field quotient, with distinct zero and identity classes because $(f)$ is proper. $\blacksquare$
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.quadratic
+  capability: apply
+  reason: Use the absence of rational roots at degree two.
+- atom: ring.maps.quadratic-polynomial
+  capability: apply
+  reason: Apply the divisor argument for larger ideals and the resulting field criterion.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: root
+  title: Complete the square
+  output: The quadratic is irreducible over $\mathbb Q$.
+- id: maximal
+  title: Test a larger ideal
+  output: The ideal $(f)$ is maximal and the quotient is a field.
+  after:
+  - root
+hypotheses:
+- hypothesis: The polynomial is X² − 2X + 6 over the rationals.
+  used_in:
+  - root
+  - maximal
+- hypothesis: Every ideal of the rational polynomial ring is principal.
+  used_in:
+  - maximal
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticEvaluation.lean
+  declaration: Arche.Rings.QuadraticEvaluation.fieldQuotient
+  scope: The proof combines noRoot, irr and maximal with the maximal-ideal criterion for field quotients.
+solves: x.ring.maps.quadratic-polynomial

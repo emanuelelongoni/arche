@@ -1,0 +1,75 @@
+id: ring.maps.quotient-identities.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Distinguish two tests for an identity
+gist: Omitting the ambient identity rules out a unital subring but does not decide the internal identity question.
+body: |-
+  *The idea*
+
+  Membership of the ambient identity asks whether $1_R$ lies in $J$. An internal identity faces a different test, since multiplication by it must fix only classes coming from $J$. The difference matters even in small commutative rings.
+
+  *The argument*
+
+  *Step 1.* The ideal $J/I$ is not a unital subring of $R/I$. By [[ring.maps.quotient-ideal]], membership of $1_R+I$ would imply $1_R\in J$. Multiplying by every element of $R$ would then give $J=R$, contrary to properness. This violates the identity requirement in [[ring.seq.roman]].
+
+  *Step 2.* Only a two-sided internal identity can be missing. The ideal property in [[ring.maps.quotient-ideal]] gives the additive subgroup and closure under products. Associativity and distributivity hold because the operations are inherited. By [[ring.divisors.ring]], an identity completes the ring laws. If $J=I$, all representatives lie in $I$, so there is just the zero class and it fixes itself under multiplication.
+
+  *Step 3.* An internal identity can exist or fail to exist. With $I=0$ we can identify each class with its unique representative. In $\mathbb Z/6\mathbb Z$, the ideal $\{0,3\}$ has identity $3$ by [[ring.maps.false-no-identity.witness]]. In $\mathbb Z$, the proper ideal $2\mathbb Z$ would require an even integer $e$ with
+  $$2e=2.$$
+  This forces $e=1$, which is not even. Thus the even integers under their inherited operations have no identity. $\blacksquare$
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.quotient-ideal
+  capability: apply
+  reason: Test whether the identity class belongs and inherit the additive and multiplicative closure.
+- atom: ring.seq.roman
+  capability: apply
+  reason: Use the ambient-identity requirement in the subring definition.
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Identify the final ring axiom and the zero-ring convention.
+- atom: ring.maps.false-no-identity.witness
+  capability: apply
+  reason: Supply a proper quotient ideal whose identity differs from the ambient identity.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: ambient
+  title: Exclude the ambient identity
+  output: The ideal $J/I$ is not a unital subring of $R/I$.
+- id: internal
+  title: Identify the remaining ring law
+  output: Only a two-sided internal identity can be missing.
+- id: examples
+  title: Compare the two outcomes
+  output: An internal identity can exist or fail to exist.
+  after:
+  - internal
+hypotheses:
+- hypothesis: I and J are two-sided ideals of a ring with identity.
+  used_in:
+  - ambient
+  - internal
+  - examples
+- hypothesis: I is contained in J.
+  used_in:
+  - ambient
+  - internal
+- hypothesis: J is proper.
+  used_in:
+  - ambient
+  - examples
+lean:
+  path: lean/Arche/Lessons/Rings/IsomorphismFamily.lean
+  declaration: Arche.Rings.IsomorphismFamily.identityCases
+  scope: proper excludes the ambient identity. equalCase identifies all classes in the equal case. sixQuotient
+    and evenQuotient check both internal possibilities via modZero. The remaining inherited laws use the two-sided
+    ideal structure in idealClasses.
+proves: ring.maps.quotient-identities

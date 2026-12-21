@@ -1,0 +1,63 @@
+id: x.ring.maps.quotient-identity.solution
+kind: solution
+cluster: ring-maps
+status: draft
+title: Test the identity on the ideal itself
+gist: A quotient ideal may have its own identity without containing the identity class of the ambient quotient.
+body: |-
+  *The answer*
+
+  No identity is guaranteed, and for $J$ proper the quotient ideal is never a unital subring of $R/I$. It can still be a ring with its own identity. The point is to test that element only on the classes from $J$.
+
+  *The argument*
+
+  *Step 1.* The ambient identity does not belong to $J/I$. By [[ring.maps.quotient-ideal]], this is a two-sided ideal and $1+I\in J/I$ would force $1\in J$, hence $J=R$. Thus the convention of [[ring.seq.roman]] rules out a subring. All ring laws except the existence of an identity already hold because the ideal is an additive subgroup closed under multiplication.
+
+  *Step 2.* The internal identity can exist or fail, and when $J=I$ the quotient is the zero ring. Use the distinction in [[ring.maps.quotient-identities]]. For $I=0$ the classes have unique representatives. In the integers modulo $6$, the proper ideal $\{0,3\}$ has $3\cdot0=0$ and $3^2=3$, so $3$ fixes the entire ideal by commutativity. In the integers, an identity $e\in2\mathbb Z$ would have to satisfy $2e=2$, impossible for an even integer. Finally if $J=I$, only the zero class occurs and its square is itself, so it serves as identity. $\blacksquare$
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.quotient-ideal
+  capability: apply
+  reason: Use the ideal property and test membership of the identity class.
+- atom: ring.seq.roman
+  capability: apply
+  reason: Exclude a subring that omits the ambient identity.
+- atom: ring.maps.quotient-identities
+  capability: apply
+  reason: Compare a proper ideal with its own identity, an ideal without one and the zero case.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: ambient
+  title: Test the class of the ambient identity
+  output: The ambient identity does not belong to $J/I$.
+- id: examples
+  title: Try identities inside the ideal
+  output: The internal identity can exist or fail, and when $J=I$ the quotient is the zero ring.
+  after:
+  - ambient
+hypotheses:
+- hypothesis: I and J are two-sided ideals of a ring with identity.
+  used_in:
+  - ambient
+  - examples
+- hypothesis: I is contained in J.
+  used_in:
+  - ambient
+  - examples
+- hypothesis: J is proper.
+  used_in:
+  - ambient
+  - examples
+lean:
+  path: lean/Arche/Lessons/Rings/IsomorphismFamily.lean
+  declaration: Arche.Rings.IsomorphismFamily.identityCases
+  scope: The ambient identity test, equal-ideal case and both examples are proved in identityCases. idealClasses
+    supplies the inherited ideal laws.
+solves: x.ring.maps.quotient-identity

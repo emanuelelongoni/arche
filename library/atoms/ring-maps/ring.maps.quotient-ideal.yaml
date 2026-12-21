@@ -1,0 +1,22 @@
+id: ring.maps.quotient-ideal
+kind: statement
+cluster: ring-maps
+status: draft
+title: The ideal of classes inside a quotient
+gist: For nested ideals, the classes of the larger ideal form the kernel of reduction to the larger quotient
+  modulus.
+body: |-
+  Let $I\subseteq J$ be two-sided ideals in a ring $R$ with identity. Put $J/I=\{j+I:j\in J\}$. Then the rule
+  $$p\colon R/I\longrightarrow R/J,\qquad r+I\longmapsto r+J$$
+  is a ring homomorphism with kernel $J/I$. In particular $J/I$ is a two-sided ideal of $R/I$, and $r+I\in J/I$ exactly when $r\in J$.
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.classeslaw
+  capability: read
+  reason: Interpret both classes attached to the same representative.
+- atom: ring.forced.kernel
+  capability: read
+  reason: Understand why a kernel supplies the two-sided ideal property.

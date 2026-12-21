@@ -1,0 +1,80 @@
+id: ring.maps.quadratic-field.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Remove a quadratic denominator
+gist: Multiplying by the expression with the opposite sign of the square root turns every nonzero denominator
+  into a positive rational number.
+body: |-
+  *The idea*
+
+  Since $w^2=-5$, multiplying out more powers of $w$ never requires more than a constant and a multiple of $w$. Division is the only possible obstruction to keeping that form. The product $(c+dw)(c-dw)$ has cancelling cross terms and is positive whenever the original denominator is nonzero.
+
+  *The argument*
+
+  *Step 1.* Every rational polynomial at $w$ has the form $a+bw$ with $a,b\in\mathbb Q$. For each integer $n\ge0$, pairing factors yields
+  $$w^{2n}=(-5)^n,\qquad w^{2n+1}=(-5)^n w.$$
+  Evaluating a polynomial as in [[ring.reduction.root]] therefore gives a rational sum of even terms and a rational multiple of $w$ from the odd terms.
+
+  *Step 2.* The rational functions are exactly the numbers $r+sw$ with $r,s\in\mathbb Q$. Take $a,b,c,d\in\mathbb Q$ with $c+dw\ne0$. Then $c,d$ cannot both vanish, so
+  $$(c+dw)(c-dw)=c^2+5d^2>0.$$
+  Multiplying numerator and denominator by $c-dw$ now gives
+  $$\frac{a+bw}{c+dw}=\frac{ac+5bd}{c^2+5d^2}+\frac{bc-ad}{c^2+5d^2}w.$$
+  Both coefficients are rational. Conversely $r+sw$ results from the polynomial $r+sX$ with denominator $1$.
+
+  *Step 3.* These values form the subfield $\mathbb Q(w)$. For a nonzero $r+sw$ the same calculation gives the inverse
+  $$(r+sw)^{-1}=\frac{r-sw}{r^2+5s^2}\in K.$$
+  For $a,b,c,d\in\mathbb Q$, subtraction stays in the displayed form by subtracting coefficients, while multiplication gives
+  $$(a+bw)(c+dw)=(ac-5bd)+(ad+bc)w.$$
+  The set contains $0,1$ as distinct complex numbers, and the ring laws and commutativity are inherited from $\mathbb C$. This proves the field condition of [[ring.witt.field]]. It contains all rationals and $w$, and any subfield containing them contains every $r+sw$, proving minimality. $\blacksquare$
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.root
+  capability: apply
+  reason: Evaluate each power in a rational polynomial at the specified complex number.
+- atom: ring.witt.field
+  capability: apply
+  reason: Close the subfield test with distinct zero and identity and an inverse for every nonzero element.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: powers
+  title: Separate even and odd powers
+  output: Every rational polynomial at $w$ has the form $a+bw$ with $a,b\in\mathbb Q$.
+- id: divide
+  title: Rationalize a nonzero denominator
+  output: The rational functions are exactly the numbers $r+sw$ with $r,s\in\mathbb Q$.
+  after:
+  - powers
+- id: field
+  title: Check the subfield laws
+  output: These values form the subfield $\mathbb Q(w)$.
+  after:
+  - divide
+hypotheses:
+- hypothesis: The complex number w has square −5.
+  used_in:
+  - powers
+  - divide
+  - field
+- hypothesis: Numerator and denominator have rational coefficients.
+  used_in:
+  - powers
+  - divide
+- hypothesis: Only evaluations with nonzero denominator are allowed.
+  used_in:
+  - divide
+  - field
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticEvaluation.lean
+  declaration: Arche.Rings.QuadraticEvaluation.quadraticField
+  scope: powers and polynomialValue use the parity of the exponents. normIdentity, normNe, inverse and rationalize
+    handle denominators. normalForm proves both containments and fieldOfPairs checks closure. generated identifies
+    the generated field using IntermediateField.mem_adjoin_simple_iff.
+proves: ring.maps.quadratic-field

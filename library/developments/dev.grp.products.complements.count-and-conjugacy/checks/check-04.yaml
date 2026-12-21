@@ -17,6 +17,9 @@ order:
 explanation: |-
   The proof first turns sections of $\pi$ into maps $\sigma$ out of $H$ (Step 1), because the complements are the images of the homomorphic sections. It then gives $\sigma$ its coordinate $d$ in $N$ (Step 2); the map $d$ cannot be named before $\sigma$ is. The measurement (Step 3) is written in terms of $d$, so it follows Step 2. Step 4 puts the three together: complements are images of homomorphic sections, these are the images of the $\sigma$ that are homomorphisms, and those are the sets $H_d$ with $d$ crossed. Step 5 uses that description of the complements to deal with a set $H_d$ that is only known to be a subgroup.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified: each of the five items is a true statement for every group G, normal subgroup N, complement H and projection π, in the order Step 1 to Step 5 of the proof atom (the item on sections and maps σ; the item on σ(h) = d(h)h; the identity σ(h)σ(k)σ(hk)⁻¹ = d(h) φ_h(d(k)) d(hk)⁻¹ and its consequence; the description of the complements; the item on a set H_d that is a subgroup). That this order is the one the proof atom takes is a fact about the text and is read against the atom, not certified in Lean."
+  path: lean/Arche/Developments/ProductsComplementsCountAndConjugacy/Check04.lean
+  declaration: Arche.Developments.ProductsComplementsCountAndConjugacy.Check04.certificate
+  scope: "For a projection with bijective restriction to H, proves the section correspondence including images and multiplicativity, unique coordinates, defect identity, crossed criterion and unique complement graphs. Complements are expressed by bijective restriction. The textual order is checked by reading."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

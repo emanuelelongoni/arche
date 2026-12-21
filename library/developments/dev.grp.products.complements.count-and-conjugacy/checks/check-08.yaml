@@ -22,6 +22,9 @@ explanation: |-
 
   $\langle a \rangle$ in $V_4$: two complements, $\langle b \rangle$ and $\langle ab \rangle$, and two classes, because the group is abelian. In a cyclic group $\langle g \rangle$ of order $6$ a complement of $\langle g^2 \rangle$ has order $2$, and $g^3$ is the only element of order $2$; so there is one complement and one class. In these two lines the numbers agree. Both groups are abelian, so the complement acts trivially on the normal subgroup and the only principal crossed homomorphism is the trivial one.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified, counting subgroups H with NH = G and N ∩ H trivial, and their conjugacy classes under G: A₃ in S₃ has 3 complements in 1 class; the cyclic subgroup of order 4 in the dihedral group of order 8 has 4 in 2 classes; the normal Klein four-subgroup of S₄ has 4 in 1 class; a subgroup of order 2 of the Klein four-group has 2 in 2 classes; the subgroup of order 3 of a cyclic group of order 6 has 1 in 1 class. In each of the five pairs N is abelian."
+  path: lean/Arche/Developments/ProductsComplementsCountAndConjugacy/Check08.lean
+  declaration: Arche.Developments.ProductsComplementsCountAndConjugacy.Check08.certificate
+  scope: "Computes all five complement and class counts. Uses the crossed-map bijection and principal-coset classification for cyclic kernels with quotient C₂, in generator coordinates. Classifies the Klein complements by the finite order and intersection criterion, computes the four conjugates and the point orbit, and checks commutativity of the Klein group."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

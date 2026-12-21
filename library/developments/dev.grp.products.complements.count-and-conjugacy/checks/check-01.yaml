@@ -17,6 +17,9 @@ explanation: |-
 
   So $r$, $rs$ and $r^3 s$ all carry $H$ to $\langle r^2 s \rangle$, and $r^2$ and $s$ carry it to itself. The complements $\langle rs \rangle$ and $\langle r^3 s \rangle$ are not reached from $H$ by any of these five elements.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified, in the dihedral group of order 8 with generators r, s and relations r⁴ = e, s² = e, s r s⁻¹ = r⁻¹, with H = {e, s}: for g = r, rs, r², r³s, s the set gHg⁻¹ is respectively {e, r²s}, {e, r²s}, {e, s}, {e, r²s}, {e, s}; and the four subgroups {e, s}, {e, rs}, {e, r²s}, {e, r³s} are pairwise different, so no other matching is correct."
+  path: lean/Arche/Developments/ProductsComplementsCountAndConjugacy/Check01.lean
+  declaration: Arche.Developments.ProductsComplementsCountAndConjugacy.Check01.certificate
+  scope: "In DihedralGroup 4, computes the five conjugate sets and proves the four proposed subgroups pairwise distinct. Uses the given two-element descriptions."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

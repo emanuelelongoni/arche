@@ -1,0 +1,89 @@
+id: grp.products.eg-quotient-map-as-family-of-torsors
+kind: example
+cluster: products
+status: draft
+title: The quotient map as a family of torsors
+gist: Every section of the projection onto a quotient group gives coordinates on the group as a set, and the coordinates respect the product exactly when the section is homomorphic.
+body: |-
+  *The cosets as torsors*
+
+  Let $N \trianglelefteq G$ and let $\pi : G \to G/N$ be the projection ([[grp.homs.canonical-projection]]). Let $N$ act on the set $G$ by left multiplication, $n \cdot g = ng$. The action is free: $ng = g$ gives $n = e$. The orbit of $g$ is $Ng$, which equals $gN$ because $N$ is normal, and $gN$ is the fibre of $\pi$ over the coset $gN$. So the orbits of $N$ are exactly the fibres of the surjection $\pi$, and $\pi$ with this action is a family of $N$-torsors over $G/N$ ([[grp.actions.family-of-torsors]]). Each coset of $N$ is one torsor of the family.
+
+  *Coordinates from a section*
+
+  Let $s$ be a section of $\pi$ ([[grp.products.section-of-quotient-map]]); it is a section of the family in the sense of [[grp.actions.family-of-torsors]]. By the first part of [[grp.actions.sections-of-a-family-of-torsors]] the map
+
+  $$\Phi_s : G/N \times N \to G, \qquad \Phi_s(x, n) = n\, s(x),$$
+
+  is a bijection. This can be seen directly. An element $g$ lies in the coset $x = \pi(g)$, as does $s(x)$, so $n = g\, s(x)^{-1}$ lies in $N$ and $g = n\, s(x)$. The pair is the only one: $n\, s(x) = g$ forces $x = \pi(g)$, since $n\, s(x)$ lies in the coset $x$, and then $n = g\, s(x)^{-1}$. So a section gives every element of $G$ two coordinates, its coset and an element of $N$, and no hypothesis on $s$ beyond being a section was needed.
+
+  *What a homomorphic section adds*
+
+  The bijection $\Phi_s$ says nothing yet about products. Multiply two elements in coordinates:
+
+  $$n_1 s(x_1) \cdot n_2 s(x_2) = n_1 \cdot s(x_1)\, n_2\, s(x_1)^{-1} \cdot s(x_1)\, s(x_2).$$
+
+  The middle factor $s(x_1)\, n_2\, s(x_1)^{-1}$ lies in $N$ because $N$ is normal. The last factor $s(x_1)\, s(x_2)$ lies in the coset $x_1 x_2$, as does $s(x_1 x_2)$, but the two need not be equal.
+
+  Suppose now that $s$ is a homomorphic section, so that $s(x_1)\, s(x_2) = s(x_1 x_2)$. For $x \in G/N$ let $\psi_x$ be conjugation by $s(x)$ on $N$, $\psi_x(n) = s(x)\, n\, s(x)^{-1}$. Each $\psi_x$ is an automorphism of $N$, with inverse conjugation by $s(x)^{-1}$, and $\psi : G/N \to \operatorname{Aut}(N)$ is a homomorphism, because conjugation by $s(x_1 x_2) = s(x_1)\, s(x_2)$ is conjugation by $s(x_2)$ followed by conjugation by $s(x_1)$. The displayed product becomes
+
+  $$n_1 s(x_1) \cdot n_2 s(x_2) = n_1\, \psi_{x_1}(n_2) \cdot s(x_1 x_2).$$
+
+  In the semidirect product $N \rtimes_\psi G/N$ of [[grp.products.semidirect-product]] the product is $(n_1, x_1)(n_2, x_2) = (n_1\, \psi_{x_1}(n_2),\ x_1 x_2)$. So the map $(n, x) \mapsto n\, s(x)$, which is $\Phi_s$ with its two coordinates written in the other order, is a homomorphism $N \rtimes_\psi G/N \to G$; being a bijection, it is an isomorphism of groups.
+
+  *Two small cases*
+
+  - (a) Let $G = S_3$ and $N = A_3$. The two cosets are $A_3$ and the set of the three transpositions. The section with $s(A_3) = e$ and $s$ of the other coset equal to $(1\,2)$ is homomorphic, because $(1\,2)^2 = e$. Here $\psi$ sends the non-identity coset to conjugation by $(1\,2)$, which exchanges $(1\,2\,3)$ and $(1\,3\,2)$, and the map $(n, x) \mapsto n\, s(x)$ is an isomorphism from $A_3 \rtimes_\psi S_3/A_3$ to $S_3$.
+  - (b) Let $G = \langle a \rangle$ be cyclic of order $4$ and $N = \lbrace e, a^2 \rbrace$. The cosets are $N$ and $aN = \lbrace a, a^3 \rbrace$, and there are four sections, each a bijection $\Phi_s$ from a set of $2 \cdot 2$ pairs to $G$. None is homomorphic: $aN$ has square $N$ in $G/N$, so a homomorphic section would send $aN$ to an element of $aN$ with square $e$, and $a^2 = (a^3)^2 \ne e$. The coordinates exist for each of the four sections, and for none of them is $s(x_1)\, s(x_2) = s(x_1 x_2)$ for all $x_1, x_2$.
+parts:
+- id: torsors
+  title: The cosets as torsors
+  reason: Left multiplication by $N$ moves an element exactly through its own coset.
+- id: coordinates
+  title: Coordinates from a section
+  reason: A point chosen in each coset turns each coset into a copy of $N$.
+- id: homomorphic
+  title: What a homomorphic section adds
+  reason: Only when the chosen points multiply like the cosets does the product of $G$ take a closed form in the coordinates.
+- id: cases
+  title: Two small cases
+  reason: The symmetric group on three letters has a homomorphic section over its subgroup of index two and the cyclic group of order four has none.
+source:
+  path: docs/vision/maps/complements.md
+  original: true
+references:
+- grp.actions.family-of-torsors
+- grp.actions.sections-of-a-family-of-torsors
+- grp.homs.canonical-projection
+- grp.products.section-of-quotient-map
+- grp.products.semidirect-product
+requires:
+- atom: grp.products.section-of-quotient-map
+  capability: state
+  reason: The example starts from an arbitrary section and then asks what changes when it is homomorphic.
+- atom: grp.actions.family-of-torsors
+  capability: read
+  reason: The first part checks its definition for the projection and left multiplication by $N$.
+- atom: grp.actions.sections-of-a-family-of-torsors
+  capability: apply
+  reason: Its first part gives the bijection $\Phi_s$ from a section.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: The fibre of the projection over a coset is that coset.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The product computed in coordinates is compared with the multiplication of $N \rtimes_\psi G/N$.
+relations:
+- relation: example-of
+  target: grp.actions.family-of-torsors
+  reason: The projection G → G/N with N acting on G by left multiplication is a family of N-torsors over
+    G/N, and a section of the projection is a section of the family.
+- relation: illuminates
+  target: grp.products.split-iff-section
+  reason: That theorem says the image of a homomorphic section is a complement. Here the same section is
+    seen to turn the set-theoretic coordinates G/N × N, which every section gives, into an isomorphism
+    of groups from a semidirect product.
+- relation: illuminates
+  target: grp.products.internal-semidirect-product
+  reason: With H = s(G/N), the isomorphism here is the multiplication map N ⋊ H → G of that theorem
+    composed with the isomorphism from G/N to H given by s.

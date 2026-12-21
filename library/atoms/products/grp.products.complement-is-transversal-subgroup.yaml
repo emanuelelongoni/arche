@@ -1,0 +1,44 @@
+id: grp.products.complement-is-transversal-subgroup
+kind: statement
+cluster: products
+status: draft
+title: A complement is a transversal that is a subgroup
+gist: Each of the two conditions defining a complement is a condition on how the subgroup meets the cosets, one giving at least one element in each coset and the other at most one.
+body: |-
+  Let $N \trianglelefteq G$ and let $H$ be a subgroup of $G$. Because $N$ is normal, every left coset of $N$ is a right coset and every right coset a left coset ([[grp.cosets.normal-subgroup]]), so "coset of $N$" needs no side. Then:
+
+  - (a) $NH = G$ if and only if every coset of $N$ contains at least one element of $H$;
+  - (b) $N \cap H = \lbrace e \rbrace$ if and only if no coset of $N$ contains two different elements of $H$.
+
+  Consequently $H$ is a complement of $N$ in $G$ ([[grp.products.complement]]) if and only if $H$ contains exactly one element of each coset of $N$, that is, if and only if $H$ is a transversal of $N$ in $G$ ([[grp.cosets.transversal]]). A complement is a transversal that is a subgroup.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 162
+  last: 170
+references:
+- grp.cosets.normal-subgroup
+- grp.cosets.transversal
+- grp.products.complement
+requires:
+- atom: grp.products.complement
+  capability: state
+  reason: Conditions (a) and (b) are the two conditions of that definition, taken one at a time.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: The conclusion says that $H$ is a transversal, a set with exactly one element in each coset.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality of $N$ makes its left cosets and right cosets the same sets, so the word coset needs no side.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Condition (a) is about the set $NH$ of products.
+relations:
+- relation: illuminates
+  target: grp.products.split-iff-section
+  reason: A transversal is the image of exactly one section of the projection G → G/N, so a complement,
+    being a transversal, is the image of one section; that theorem adds that the section is a homomorphism.
+- relation: illuminates
+  target: grp.cosets.transversal-unique-factorisation
+  reason: By that statement a set T is a right transversal of N exactly when every g is nt with n in N
+    and t in T in one way only. For a subgroup T = H, an expression exists for every g exactly when NH = G,
+    which is (a), and it is unique exactly when N ∩ H = {e}, the condition in (b).

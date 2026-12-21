@@ -1,0 +1,75 @@
+id: grp.products.section-of-quotient-map
+kind: definition
+cluster: products
+status: draft
+title: Section of a quotient map
+gist: Defines a choice of one element in each coset as a map out of the quotient group, says when it is normalised or homomorphic, and matches such maps with transversals.
+body: |-
+  *Sections*
+
+  Let $N \trianglelefteq G$ and let $\pi : G \to G/N$, $\pi(g) = gN$, be the projection ([[grp.homs.canonical-projection]]). A *section* of $\pi$ is a map $s : G/N \to G$ with $\pi \circ s = \mathrm{id}_{G/N}$, that is, $s(x) \in x$ for every coset $x$. The two conditions say the same thing because the elements that $\pi$ sends to the coset $x$ are the elements of $x$. A section is *normalised* if $s(N) = e$: the coset $N$ is the identity of $G/N$, and $e$ is one of its elements.
+
+  A section is only a map of sets. It exists for every $N$: choose one element from each coset. When there are infinitely many cosets and no rule picks the elements, this choice uses the axiom of choice.
+
+  *Homomorphic sections*
+
+  A section $s$ is a *homomorphic section* if it is a homomorphism of groups, that is, if $s(xy) = s(x)\, s(y)$ for all $x, y \in G/N$. A homomorphic section is normalised, because a homomorphism sends the identity to the identity. A section need not be a homomorphism, and for some $N$ no section is one: the homomorphic sections of $\pi$ correspond to the complements of $N$ ([[grp.products.split-iff-section]]), and a normal subgroup may have no complement. In the cyclic group $\langle a \rangle$ of order $4$ the subgroup $N = \lbrace e, a^2 \rbrace$ has none: a homomorphic section would send the coset $aN = \lbrace a, a^3 \rbrace$, whose square in $G/N$ is the identity, to an element of that coset whose square is $e$, and $a^2 = (a^3)^2 \ne e$.
+
+  *Sections and transversals*
+
+  The image $s(G/N)$ of a section contains exactly one element of each coset of $N$: the coset $x$ contains $s(x)$, and it contains no other $s(y)$, because $s(y)$ lies in $y$ and different cosets do not meet. So the image is a transversal of $N$ in $G$ ([[grp.cosets.transversal]]), a left one and a right one at once since the left and right cosets of a normal subgroup are the same sets.
+
+  Conversely, let $T$ be a transversal of $N$. Sending each coset $x$ to the one element of $T$ that lies in $x$ is a section with image $T$, and it is the only one: a section $s$ with image $T$ has $s(x) \in T \cap x$, and that set has one element. So $s \mapsto s(G/N)$ is a bijection from the sections of $\pi$ to the transversals of $N$ in $G$, and the normalised sections correspond to the transversals that contain $e$. This is [[grp.order.transversal-section-correspondence]] for the relation of lying in the same coset of $N$.
+parts:
+- id: section
+  title: Sections
+- id: homomorphic
+  title: Homomorphic sections
+  reason: The quotient is a group, so one can ask the choice of representatives to respect its product.
+- id: transversals
+  title: Sections and transversals
+  reason: A section and a transversal record the same choice, one as a map and one as a set.
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 162
+  last: 170
+references:
+- grp.cosets.transversal
+- grp.homs.canonical-projection
+- grp.order.transversal-section-correspondence
+- grp.products.split-iff-section
+requires:
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: A section is a right inverse of this map, and its fibre over a coset is that coset.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The domain of a section is the quotient group, whose identity is the coset $N$ and whose product a homomorphic section respects.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: The image of a section is a transversal, and each transversal is the image of one section.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: A homomorphic section is a section that is a homomorphism.
+relations:
+- relation: illuminates
+  target: grp.products.split-iff-section
+  reason: That theorem is stated with the words defined here; it matches the homomorphic sections of the
+    projection with the complements of N.
+- relation: specialises
+  target: grp.extensions.section
+  reason: For the extension 1 → N → G → G/N → 1 formed by the inclusion of N and the projection, a section
+    in the sense of that definition is a section of the projection as defined here, with the same meaning
+    of normalised. This atom says the word without the language of extensions.
+- relation: specialises
+  target: grp.extensions.split-extension
+  reason: A homomorphic section as defined here is a homomorphic section, or splitting, of the extension
+    1 → N → G → G/N → 1 formed by the inclusion of N and the projection.
+- relation: specialises
+  target: cat.cancel.section
+  reason: A section of the projection is a section of that arrow in the category of sets; a homomorphic
+    section is a section of it in the category of groups.
+- relation: specialises
+  target: grp.order.transversal-section-correspondence
+  reason: The bijection between sections and transversals is that statement for the equivalence relation
+    whose classes are the cosets of N.

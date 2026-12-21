@@ -18,6 +18,9 @@ explanation: |-
 
   In Step 6 a fixed tuple $(a, a, a, a)$ with $a \ne e$ gives $a^4 = e$, so the order of $a$ divides $4$ and is not $1$. For a prime that would leave one possibility. For $4$ it leaves two, and in $V_4$ the order is always $2$.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be decided for the product of two groups of order 2, standing for V_4, with 4 in place of p: the 4-tuples with ordered product the identity number 64, a multiple of 4; rotation by one place maps this set to itself and its fourth power is the identity; a cyclic group of order 4 acts on the set by rotation; the fixed tuples are exactly the constant tuples on a with a^4 = e; there are 4 of them, a positive multiple of 4; and no element of the group has order 4. So the opening sentences of Steps 1 to 5 hold and that of Step 6 fails."
+  path: lean/Arche/Developments/ActionsCauchyRotatingTuples/Check08.lean
+  declaration: Arche.Developments.ActionsCauchyRotatingTuples.Check08.certificate
+  scope: "For C₂ × C₂ proves the tuple count and divisibility, closure, fourth iterate, cyclic action laws, fixed-tuple characterization and positive multiple of four fixed tuples. Rules out order four. Evaluates the six opening claims only."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

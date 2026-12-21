@@ -21,6 +21,9 @@ explanation: |-
 
   With "prime" kept, the other two choices for the second blank fail in $C_3$ with $d = 2$: the prime $2$ is less than $3$ and does not divide $3$, and $C_3$ has no element of order $2$, because the order of an element divides the order of the group.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "The keyed statement: every finite group whose order is divisible by a prime p has an element of order p. Each other option of the first blank, with the second blank as keyed, refuted by the product of two groups of order 2 and d = 4, which divides its order while no element has order 4. Each other option of the second blank, with the first blank as keyed, refuted by the cyclic group of order 3 and d = 2, a prime less than 3 that does not divide 3, while no element has order 2. The same group and d = 2 refute every combination in which the second blank is not as keyed, so the keyed combination is the only true one."
+  path: lean/Arche/Developments/ActionsCauchyRotatingTuples/Check09.lean
+  declaration: Arche.Developments.ActionsCauchyRotatingTuples.Check09.certificate
+  scope: "Proves the keyed general assertion by Cauchy’s theorem. The prime power 4 in V₄ excludes both other divisor claims. The prime 2 in C₃ excludes all six combinations with either other comparison."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

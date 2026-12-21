@@ -3,20 +3,25 @@ kind: proof
 cluster: order
 status: draft
 body: |-
-  **Proof of the theorem on induced maps.**
+  *The idea*
 
-  *Idea.* $f(A)$ lies in $B$ iff every element of $A$ lands in $B$ iff $A$ lies in $f^{-1}(B)$. Monotonicity of both maps is read off from this one equivalence.
+  $f(A)$ lies in $B$ iff every element of $A$ lands in $B$ iff $A$ lies in $f^{-1}(B)$. Monotonicity of both maps is read off from this one equivalence.
 
-  *Statement 1.* $f(A) \le B$ says that $f(a) \in B$ for every $a \in A$. By the definition of preimage, $f(a) \in B$ says $a \in f^{-1}(B)$. So $f(A) \le B$ says that every $a \in A$ lies in $f^{-1}(B)$, which is $A \le f^{-1}(B)$. This is the equivalence of [[grp.order.image-and-preimage]] for subsets, restricted to subgroups.
+  *The argument*
 
-  *Statement 2.* Taking $B = f(A)$ in statement 1, the true inclusion $f(A) \le f(A)$ gives $A \le f^{-1}(f(A))$. Taking $A = f^{-1}(B)$, the true inclusion $f^{-1}(B) \le f^{-1}(B)$ gives $f(f^{-1}(B)) \le B$. Now let $A \le A'$. Then $A \le A' \le f^{-1}(f(A'))$, and statement 1 turns $A \le f^{-1}(f(A'))$ into $f(A) \le f(A')$. Let $B \le B'$. Then $f(f^{-1}(B)) \le B \le B'$, and statement 1 turns $f(f^{-1}(B)) \le B'$ into $f^{-1}(B) \le f^{-1}(B')$.
+  Let $f \colon G \to H$ be a homomorphism, and write $f_\ast(A) = f(A)$ for $A \le G$ and $f^\ast(B) = f^{-1}(B)$ for $B \le H$.
 
-  *Statement 3.* Let $f$ be an isomorphism; its inverse map $g$ is a homomorphism ([[grp.homs.inverse-of-isomorphism]]). For $B \le H$, $f^{-1}(B) = g(B)$: $x \in f^{-1}(B)$ iff $f(x) \in B$ iff $x = g(f(x)) \in g(B)$, using for the last step that $f(x) = y \in B$ gives $x = g(y)$ and conversely $x = g(y)$ with $y \in B$ gives $f(x) = y$. So $f^\ast = g_\ast$. For $A \le G$, $g_\ast(f_\ast(A)) = g(f(A)) = A$, and likewise $f_\ast(g_\ast(B)) = B$. So $f_\ast$ and $f^\ast$ are mutually inverse, and both are order-preserving by statement 2. By (c) of [[grp.order.order-isomorphism]], $f_\ast$ is an order isomorphism.
+  *Step 1.* $f(A) \le B$ if and only if $A \le f^{-1}(B)$, which is statement 1. $f(A) \le B$ says that $f(a) \in B$ for every $a \in A$. By the definition of preimage, $f(a) \in B$ says $a \in f^{-1}(B)$. So $f(A) \le B$ says that every $a \in A$ lies in $f^{-1}(B)$, which is $A \le f^{-1}(B)$. This is the equivalence of [[grp.order.image-and-preimage]] for subsets, restricted to subgroups.
 
-  *Statement 4.* $(\alpha \beta)_\ast(K) = \alpha(\beta(K)) = \alpha_\ast(\beta_\ast(K))$, and $(\mathrm{id}_G)_\ast(K) = K$. Each $\alpha_\ast$ is an automorphism of $\operatorname{Sub}(G)$ by statement 3. Conjugation $c_g \colon x \mapsto g x g^{-1}$ is an automorphism of $G$ ([[grp.homs.conjugation-automorphism]]), and $(c_g)_\ast(K) = g K g^{-1}$. $\blacksquare$
+  *Step 2.* Both maps are order-preserving, and $A \le f^{-1}(f(A))$ and $f(f^{-1}(B)) \le B$; this is statement 2. Taking $B = f(A)$ in statement 1, the true inclusion $f(A) \le f(A)$ gives $A \le f^{-1}(f(A))$. Taking $A = f^{-1}(B)$, the true inclusion $f^{-1}(B) \le f^{-1}(B)$ gives $f(f^{-1}(B)) \le B$. Now let $A \le A'$. Then $A \le A' \le f^{-1}(f(A'))$, and statement 1 turns $A \le f^{-1}(f(A'))$ into $f(A) \le f(A')$. Let $B \le B'$. Then $f(f^{-1}(B)) \le B \le B'$, and statement 1 turns $f(f^{-1}(B)) \le B'$ into $f^{-1}(B) \le f^{-1}(B')$.
 
+  *Step 3.* For an isomorphism $f$, the map $f_\ast$ is an order isomorphism with inverse $f^\ast$, which is statement 3. Let $f$ be an isomorphism; its inverse map $g$ is a homomorphism ([[grp.homs.inverse-of-isomorphism]]). For $B \le H$, $f^{-1}(B) = g(B)$: $x \in f^{-1}(B)$ iff $f(x) \in B$ iff $x = g(f(x)) \in g(B)$, using for the last equivalence that $f(x) = y \in B$ gives $x = g(y)$ and conversely $x = g(y)$ with $y \in B$ gives $f(x) = y$. So $f^\ast = g_\ast$. For $A \le G$, $g_\ast(f_\ast(A)) = g(f(A)) = A$, and likewise $f_\ast(g_\ast(B)) = B$. So $f_\ast$ and $f^\ast$ are mutually inverse, and both are order-preserving by statement 2. By (c) of [[grp.order.order-isomorphism]], $f_\ast$ is an order isomorphism.
 
-  Statement 1 makes the pair $(f_\ast, f^\ast)$ a Galois connection in its order-preserving form ([[grp.order.galois-connection]]). The general theory of such pairs ([[grp.order.galois-closure]]) shows that $f_\ast$ preserves every supremum that exists and $f^\ast$ every infimum; Exercise 15 proves the case of two subgroups directly.
+  *Step 4.* $\alpha \mapsto \alpha_\ast$ is a homomorphism from $\operatorname{Aut}(G)$ to $\operatorname{Aut}(\operatorname{Sub}(G))$, which is statement 4. $(\alpha \beta)_\ast(K) = \alpha(\beta(K)) = \alpha_\ast(\beta_\ast(K))$, and $(\mathrm{id}_G)_\ast(K) = K$. Each $\alpha_\ast$ is an automorphism of $\operatorname{Sub}(G)$ by statement 3. Conjugation $c_g \colon x \mapsto g x g^{-1}$ is an automorphism of $G$ ([[grp.homs.conjugation-automorphism]]), and $(c_g)_\ast(K) = g K g^{-1}$. $\blacksquare$
+
+  *Remarks*
+
+  Statement 1 makes the pair $(f_\ast, f^\ast)$ a Galois connection in its order-preserving form ([[grp.order.galois-connection]]). The general theory of such pairs ([[grp.order.galois-closure]]) shows that $f_\ast$ preserves every supremum that exists and $f^\ast$ every infimum. The case of two subgroups is treated directly in [[x.grp.order.order-isomorphism.15]].
 source:
   path: lessons/groups/order/05-order-isomorphism.md
   first: 376
@@ -53,6 +58,7 @@ cited_uses:
 proves: grp.order.maps-induced-on-subgroups
 scope_review: reconciled
 references:
+- x.grp.order.order-isomorphism.15
 - grp.homs.conjugation-automorphism
 - grp.homs.homomorphism
 - grp.homs.inverse-of-isomorphism
@@ -88,3 +94,44 @@ requires:
 - atom: grp.homs.conjugation-automorphism
   capability: apply
   reason: Conjugation acts by group automorphisms, and hence by automorphisms on the subgroup poset.
+title: Image below exactly when below the preimage
+gist: One equivalence between $f(A) \le B$ and $A \le f^{-1}(B)$ yields monotonicity of both induced maps, and for an isomorphism the two maps are inverse.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+  reason: It names the pair of maps as a Galois connection, which is where the preservation of suprema and infima comes from.
+steps:
+- id: s1
+  title: Statement 1
+  output: $f(A) \le B$ exactly when $A \le f^{-1}(B)$.
+- id: s2
+  title: Statement 2
+  output: $f_\ast$ and $f^\ast$ preserve inclusion, $A \le f^{-1}(f(A))$ and $f(f^{-1}(B)) \le B$.
+  after:
+  - s1
+- id: s3
+  title: Statement 3
+  output: If $f$ is an isomorphism, $f_\ast$ and $f^\ast$ are mutually inverse order isomorphisms.
+  after:
+  - s2
+- id: s4
+  title: Statement 4
+  output: Each automorphism $\alpha$ of $G$ gives an automorphism $\alpha_\ast$ of $\operatorname{Sub}(G)$, and $(\alpha\beta)_\ast = \alpha_\ast \beta_\ast$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: f is a homomorphism
+  used_in:
+  - s3
+  - s4
+  note: s1 and s2 are facts about images and preimages of subsets under any map; the homomorphism is needed for the values of the two maps to be subgroups, and in s3 for the inverse map to be a homomorphism.
+- hypothesis: f is an isomorphism, in statement 3
+  used_in:
+  - s3
+- hypothesis: α and β are automorphisms of G, in statement 4
+  used_in:
+  - s4

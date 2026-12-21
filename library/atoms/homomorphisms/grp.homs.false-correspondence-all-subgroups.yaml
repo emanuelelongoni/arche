@@ -3,12 +3,31 @@ kind: refuted-claim
 cluster: homomorphisms
 status: draft
 body: |-
-  **False: "for $N \trianglelefteq G$, the rule $H \mapsto HN/N$ is injective on all subgroups of $G$"** (the hypothesis $N \le H$ of part 1, dropped).
+  *The false claim*
 
-  *Why it is tempting.* $HN/N$ is defined for every subgroup $H$ ([[grp.homs.restriction-of-projection]]), and the correspondence theorem says the map is injective; the hypothesis $N \le H$ is easy to forget.
+  The following assertion is false. Let $N \trianglelefteq G$. Then the rule $H \mapsto HN/N$ is injective on the set of all subgroups of $G$. This is part 1 of [[grp.homs.correspondence]] with the hypothesis $N \le H$ dropped.
+
+  *Why it is tempting*
+
+  $HN/N$ is defined for every subgroup $H$ ([[grp.homs.restriction-of-projection]]), and the correspondence theorem says the map is injective; the hypothesis $N \le H$ is easy to forget.
 source:
   path: lessons/groups/homomorphisms/07-correspondence.md
   first: 456
   last: 464
 references:
+- grp.homs.correspondence
 - grp.homs.restriction-of-projection
+title: The correspondence is injective on all subgroups (false)
+gist: Dropping the requirement that a subgroup contain $N$ lets two different subgroups have one image in $G/N$.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+requires:
+- atom: grp.homs.correspondence
+  capability: state
+  reason: The claim is part 1 of that theorem with one hypothesis removed.
+- atom: grp.homs.restriction-of-projection
+  capability: read
+  reason: It is what gives $HN/N$ a meaning when $H$ does not contain $N$.

@@ -2,9 +2,36 @@ id: tech.lift-from-a-quotient
 kind: technique
 cluster: techniques
 status: draft
-body: 'Solve the problem in G/N and take the full preimage in G: the subgroups of G/N correspond to the
-  subgroups of G that contain N, with inclusions, indices and normality preserved and orders multiplied
-  by |N|.'
+body: |-
+  *When to use it*
+
+  A subgroup of a given order or index is wanted, and a normal subgroup $N$ makes the corresponding problem in $G/N$ easier or already solved. The usual signs are that $G/N$ is a smaller group for which an induction already gives the subgroup, or that $G/N$ is a group whose subgroups are known.
+
+  *The method*
+
+  Solve the problem in $G/N$ and take the full preimage in $G$. Let $N \trianglelefteq G$ and let $\pi : G \to G/N$ be the projection.
+
+  1. Restate the request for $G/N$. A subgroup of $G$ of index $m$ that contains $N$ is wanted: ask for a subgroup of $G/N$ of index $m$. A subgroup of order $k\,|N|$ that contains $N$ is wanted, with $N$ finite: ask for a subgroup of $G/N$ of order $k$.
+  2. Find the subgroup $\mathcal{S}$ of $G/N$.
+  3. Put $H = \pi^{-1}(\mathcal{S})$, the union of the cosets that are elements of $\mathcal{S}$.
+
+  By the correspondence theorem ([[grp.homs.correspondence]]), $H$ is a subgroup of $G$ that contains $N$, and $H/N = \mathcal{S}$ (part 1). The subgroups of $G/N$ correspond to the subgroups of $G$ that contain $N$, with inclusions, indices and normality preserved and orders multiplied by $|N|$: $[G : H] = [G/N : \mathcal{S}]$ (part 4), $|H| = |\mathcal{S}|\,|N|$ when $\mathcal{S}$ and $N$ are finite, $H \trianglelefteq G$ exactly when $\mathcal{S} \trianglelefteq G/N$ (part 5), and two subgroups obtained this way are contained one in the other exactly when the subgroups of $G/N$ they come from are (part 2).
+
+  *What to check*
+
+  (a) $N$ is normal in $G$. Over a subgroup that is not normal there is no quotient group to solve the problem in ([[tech.lift-from-a-quotient.false-lift-over-a-subgroup-that-is-not-normal]]).
+
+  (b) What comes back is the full preimage. It contains $N$, and its order is $|\mathcal{S}|\,|N|$, not $|\mathcal{S}|$. It is not a copy of $\mathcal{S}$ inside $G$ ([[tech.lift-from-a-quotient.false-a-subgroup-of-the-quotient-has-a-copy-upstairs]]).
+
+  (c) The method returns subgroups and not elements. A coset of order $k$ in $G/N$ need not contain an element of order $k$ ([[tech.lift-from-a-quotient.false-lift-an-element-of-the-same-order]]).
+
+  (d) Only the subgroups that contain $N$ are reached. A subgroup of $G$ that does not contain $N$ is not the preimage of anything.
+
+  (e) Normality comes back relative to the larger subgroup. If $\mathcal{S} \trianglelefteq \mathcal{T}$ in $G/N$, then $\pi^{-1}(\mathcal{S}) \trianglelefteq \pi^{-1}(\mathcal{T})$; normality in $G$ follows only when $\mathcal{T} = G/N$ ([[grp.homs.false-normal-upstairs-from-relative]]).
+
+  *An application*
+
+  In [[tech.lift-from-a-quotient.eg-subgroups-above-the-centre-of-d6]] the quotient of $D_6$ by its centre $Z$ is a copy of $S_3$, whose six subgroups are known. Their preimages are the six subgroups of $D_6$ that contain $Z$, with the same indices $6, 3, 3, 3, 2, 1$, and exactly the three that come from normal subgroups of $S_3$ are normal. The method reached $6$ of the $16$ subgroups of $D_6$, which is check (d).
 source:
   path: lessons/techniques/registry.yaml
 details:
@@ -35,7 +62,13 @@ requires:
 - atom: grp.homs.correspondence
   capability: read
   reason: Explains how inverse image lifts subgroups, inclusions and normality from the quotient.
-references: []
+references:
+- grp.homs.correspondence
+- grp.homs.false-normal-upstairs-from-relative
+- tech.lift-from-a-quotient.eg-subgroups-above-the-centre-of-d6
+- tech.lift-from-a-quotient.false-a-subgroup-of-the-quotient-has-a-copy-upstairs
+- tech.lift-from-a-quotient.false-lift-an-element-of-the-same-order
+- tech.lift-from-a-quotient.false-lift-over-a-subgroup-that-is-not-normal
 relations:
 - relation: catalogue-instance
   target: grp.abelian.clt-groups
@@ -79,3 +112,33 @@ relations:
 - relation: confusable-with
   target: tech.work-in-a-quotient
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: contrasts-with
+  target: tech.lift-from-a-quotient.false-lift-over-a-subgroup-that-is-not-normal
+  reason: In $A_4$ a subgroup of order $3$ has index $4$ and lies in no subgroup of index $2$, because it is not normal and there is no quotient to lift from.
+- relation: contrasts-with
+  target: tech.lift-from-a-quotient.false-a-subgroup-of-the-quotient-has-a-copy-upstairs
+  reason: The quotient of $Q_8$ by its centre is a copy of $V_4$, and $Q_8$ has no subgroup isomorphic to $V_4$; the lift is the preimage, not a copy.
+- relation: contrasts-with
+  target: tech.lift-from-a-quotient.false-lift-an-element-of-the-same-order
+  reason: In $C_4$ the coset of a generator modulo the subgroup of order $2$ has order $2$ and contains only elements of order $4$.
+- relation: contrasts-with
+  target: grp.homs.false-normal-upstairs-from-relative
+  reason: Normality of one lifted subgroup in another does not give normality in the whole group.
+- relation: illuminates
+  target: tech.lift-from-a-quotient.eg-subgroups-above-the-centre-of-d6
+  reason: The example carries out the three steps of the method for $D_6$ and its centre, and shows check (d).
+title: Lift from a quotient
+gist: A subgroup wanted in $G$ is found as the preimage of a subgroup of $G/N$, with index and normality unchanged and order multiplied by $|N|$.
+grain: strategy
+parts:
+- id: cue
+  title: When to use it
+- id: method
+  title: The method
+  reason: The request is restated for $G/N$ before anything is lifted, since the order asked for changes by the factor $|N|$ and the index does not.
+- id: checks
+  title: What to check
+  reason: Each of the three refuted claims filed under this technique is the failure of one check.
+- id: use
+  title: An application
+  reason: In $D_6$ the lift can be compared with the full list of subgroups, so what it misses is visible.

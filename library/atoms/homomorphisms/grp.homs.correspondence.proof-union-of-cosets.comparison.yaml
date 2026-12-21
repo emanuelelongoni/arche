@@ -2,21 +2,18 @@ id: grp.homs.correspondence.proof-union-of-cosets.comparison
 kind: comparison
 cluster: homomorphisms
 status: draft
-body: '**Comparing the two proofs.** For parts 1, 2 and 4 the two proofs rest on one fact, that a subgroup
-  containing $N$ is a union of cosets of $N$ (in Proof A it arrives as the formula $\pi^{-1}(\pi(A)) =
-  AN$, in Proof B as statement (2)), so by the standard of this library they are one idea in two packagings
-  there. For parts 3 and 5 they differ in method. Proof A obtains meets and joins from order alone, through
-  [[grp.homs.order-iso-preserves-bounds]], and would work for any lattice isomorphism; it says nothing
-  about why the join of the images is the image of the join. Proof B computes: it writes an element of
-  the join as a word, and that computation would survive for maps that are not bijective, giving $\pi(\langle
-  X \rangle) = \langle \pi(X) \rangle$ for any subset $X$. For normality, Proof A uses two general theorems
-  of [[lesson.grp.homs.kernels-and-projections]] (images and preimages of normal subgroups), while Proof
-  B uses the single identity (3). Proof A takes parts 1 and 2 from the correspondence for surjections,
-  specialised to $\pi$, and its arguments for part 4 and for the normality clause of part 5 are the arguments
-  of Proof A of that theorem with $\pi$ in place of $f$ (for the quotient clause of part 5 it cites the
-  third isomorphism theorem, where Proof A of the surjection theorem uses the first); the dependence runs
-  one way, since Proof A of the surjection theorem proves every clause without this theorem. Proof B is
-  self-contained, and it is the proof that answers the exercise of building a subgroup from a set of cosets.'
+body: |-
+  *What the two proofs share*
+
+  Two proofs of [[grp.homs.correspondence]] are compared: the transport proof, [[grp.homs.correspondence.proof-transport-through-the-projection]], and the proof by unions of cosets, [[grp.homs.correspondence.proof-union-of-cosets]]. For parts 1, 2 and 4 the two proofs rest on one fact, that a subgroup containing $N$ is a union of cosets of $N$ (in the transport proof it arrives as the formula $\pi^{-1}(\pi(A)) = AN$, in the proof by unions of cosets as statement (2)), so by the standard of this library they are one idea in two packagings there.
+
+  *Where they differ*
+
+  For parts 3 and 5 they differ in method. The transport proof ([[grp.homs.correspondence.proof-transport-through-the-projection]]) obtains meets and joins from order alone, through [[grp.homs.order-iso-preserves-bounds]], and would work for any lattice isomorphism; it says nothing about why the join of the images is the image of the join. The proof by unions of cosets ([[grp.homs.correspondence.proof-union-of-cosets]]) computes: it writes an element of the join as a word, and that computation would survive for maps that are not bijective, giving $\pi(\langle X \rangle) = \langle \pi(X) \rangle$ for any subset $X$. For normality, the transport proof uses two general theorems on images and preimages of normal subgroups ([[grp.homs.image-of-normal-subgroup]], [[grp.homs.preimage-of-subgroup]]), while the proof by unions of cosets uses the single identity (3).
+
+  *Which depends on which*
+
+  The transport proof ([[grp.homs.correspondence.proof-transport-through-the-projection]]) takes parts 1 and 2 from the correspondence for surjections, specialised to $\pi$, and its arguments for part 4 and for the normality clause of part 5 are the arguments of [[grp.homs.correspondence-for-surjections.proof-image-preimage-formulas]] with $\pi$ in place of $f$ (for the quotient clause of part 5 it cites the third isomorphism theorem, where that proof of the surjection theorem uses the first); the dependence runs one way, since that proof of the surjection theorem proves every clause without this theorem. The proof by unions of cosets ([[grp.homs.correspondence.proof-union-of-cosets]]) is self-contained, and it is the proof that builds a subgroup of $G$ from a set of cosets.
 source:
   path: lessons/groups/homomorphisms/07-correspondence.md
   first: 338
@@ -25,5 +22,45 @@ source_proof_group:
 - grp.homs.correspondence.proof-transport-through-the-projection
 - grp.homs.correspondence.proof-union-of-cosets
 references:
+- grp.homs.correspondence
+- grp.homs.correspondence-for-surjections.proof-image-preimage-formulas
+- grp.homs.correspondence.proof-transport-through-the-projection
+- grp.homs.correspondence.proof-union-of-cosets
+- grp.homs.image-of-normal-subgroup
 - grp.homs.order-iso-preserves-bounds
+- grp.homs.preimage-of-subgroup
 - lesson.grp.homs.kernels-and-projections
+title: Two proofs of the correspondence theorem
+gist: Transport along the projection and the computation with unions of cosets share one fact for the bijection, order and index, and part ways for joins and for normality.
+parts:
+- id: shared
+  title: What the two proofs share
+- id: differ
+  title: Where they differ
+  reason: Joins and normality are the two places where one proof cites a general theorem and the other computes.
+- id: dependence
+  title: Which depends on which
+  reason: It records that the transport proof rests on the surjection theorem and not the other way round, so the two theorems do not prove each other in a circle.
+compares:
+- grp.homs.correspondence.proof-transport-through-the-projection
+- grp.homs.correspondence.proof-union-of-cosets
+requires:
+- atom: grp.homs.correspondence
+  capability: state
+  reason: The comparison goes through the five parts of the theorem by number.
+- atom: grp.homs.correspondence.proof-transport-through-the-projection
+  capability: read
+  reason: One of the two proofs compared; its use of general theorems is what is weighed.
+- atom: grp.homs.correspondence.proof-union-of-cosets
+  capability: read
+  reason: The other proof compared; its statements (2) and (3) are cited by number.
+relations:
+- relation: uses
+  target: grp.homs.correspondence-for-surjections.proof-image-preimage-formulas
+  reason: The transport proof borrows its arguments for the index and for normality from this proof of the surjection theorem.
+- relation: uses
+  target: grp.homs.image-of-normal-subgroup
+  reason: One of the two general theorems the transport proof cites for normality.
+- relation: uses
+  target: grp.homs.preimage-of-subgroup
+  reason: The other general theorem the transport proof cites for normality.

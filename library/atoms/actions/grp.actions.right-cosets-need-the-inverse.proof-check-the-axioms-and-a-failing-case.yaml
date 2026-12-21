@@ -71,6 +71,10 @@ requires:
 - atom: grp.actions.kernel-is-intersection-of-stabilisers
   capability: apply
   reason: Obtain the kernel from the intersection of the right-coset stabilisers.
+- atom: grp.actions.left-coset-action-transitive
+  capability: read
+  reason: The action on left cosets is the one that inversion is compared with, and the one that the rule
+    of part 3 becomes when H is normal.
 - atom: grp.cosets.core
   capability: apply
   reason: Recognise that intersection as the subgroup core.
@@ -139,10 +143,15 @@ hypotheses:
   - s1
   - s2
   - s3
+  - s4
+  - s5
   - s6
   - s7
   - s8
-  note: Each of these steps computes with inverses of elements or of products.
+  - s9
+  - s10
+  note: Each of these steps computes with inverses of elements or of products; in s5, inversion is used to
+    run over all the conjugates of H.
 - hypothesis: H is a subgroup of G
   used_in:
   - s1

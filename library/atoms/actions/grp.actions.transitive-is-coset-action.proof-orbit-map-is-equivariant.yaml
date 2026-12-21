@@ -9,7 +9,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For $g, g' \in G$: $g' \cdot x = g \cdot x$ exactly when $g'G_x = gG_x$. The set of elements carrying $x$ to $g \cdot x$ is the coset $gG_x$ ([[grp.actions.transporter-is-coset]]). So $g' \cdot x = g \cdot x$ holds exactly when $g' \in gG_x$, that is when $g'G_x = gG_x$.
+  *Step 1.* For $g, g' \in G$: $g' \cdot x = g \cdot x$ exactly when $g'G_x = gG_x$. The set of elements carrying $x$ to $g \cdot x$ is the coset $gG_x$ ([[grp.actions.transporter-is-coset]]). So $g' \cdot x = g \cdot x$ holds exactly when $g' \in gG_x$, that is when $g'G_x = gG_x$ ([[grp.cosets.coset-equality]]).
 
   *Step 2.* The rule $\varphi(gG_x) = g \cdot x$ is well defined and injective. Read from right to left, Step 1 says that $\varphi(gG_x) = g \cdot x$ does not depend on the choice of $g$ in its coset; read from left to right, that $\varphi$ is injective.
 
@@ -47,6 +47,7 @@ references:
 - grp.actions.decomposition-into-transitive-actions
 - grp.actions.left-coset-action-transitive
 - grp.actions.transporter-is-coset
+- grp.cosets.coset-equality
 annotations:
   uses_note:
   - '[[grp.actions.transporter-is-coset]], [[grp.actions.action]], [[grp.actions.decomposition-into-transitive-actions]],
@@ -57,6 +58,9 @@ requires:
 - atom: grp.actions.transporter-is-coset
   capability: apply
   reason: Identify equality of orbit-map values exactly with equality of point-stabiliser cosets.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Pass from membership of one element in the coset of the other to equality of the two cosets.
 - atom: grp.actions.action
   capability: apply
   reason: Use the action law to check equivariance of the orbit map.

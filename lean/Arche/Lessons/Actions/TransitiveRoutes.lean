@@ -17,7 +17,9 @@ def LeftFacts (H : Subgroup G) :=
   (∀ a, L H (a*1) = L H a) ∧ (∀ g a, L H (g*a) = L H a ↔ a⁻¹*g*a ∈ H) ∧
   (∀ g, L H (g*1) = L H 1 ↔ g ∈ H)
 
-theorem translation (H : Subgroup G) : LeftFacts H := by
+theorem translation (H : Subgroup G) :
+    orbit G (H : Set G) = Set.range (L H) ∧ IsPretransitive G (orbit G (H : Set G)) ∧
+      LeftFacts H := by
   -- s1–s3: restrict translation to the orbit, without choosing representatives.
   have s2 (a x : G) : L H (a*x) = a • L H x := mul_smul a x _
   have s3 (a x y : G) (e : L H x = L H y) : L H (a*x) = L H (a*y) := by
@@ -30,7 +32,7 @@ theorem translation (H : Subgroup G) : LeftFacts H := by
   have s6 (g a : G) : L H (g*a) = L H a ↔ a⁻¹*g*a ∈ H := by
     rw [← s5,mul_assoc,s2 a⁻¹,show (H : Set G) = a⁻¹ • L H a by simp [L]]
     exact (MulAction.injective a⁻¹).eq_iff.symm
-  exact ⟨s3,s4,fun x => by rw [s2,one_smul],fun a b x => by
+  exact ⟨rfl,inferInstance,s3,s4,fun x => by rw [s2,one_smul],fun a b x => by
     rw [s2,s2 a,s2 b,mul_smul],base,s6,fun g => by simpa using s6 g 1⟩
 
 def kernel (H : Subgroup G) := (toPermHom G (G ⧸ H)).ker
@@ -147,7 +149,7 @@ theorem transport (H : Subgroup G) :
     rw [s2,show g • L H a⁻¹ = L H (g*a⁻¹) from (mul_smul ..).symm,s1]
     simp
   -- s5: transfer the orbit, stabilisers and their intersection.
-  obtain ⟨_,_,_,_,reach,fix,_⟩ := translation H
+  obtain ⟨_,_,_,_,_,_,reach,fix,_⟩ := translation H
   have trans (a : G) : R H (1*(a⁻¹)⁻¹) = R H a := by
     simpa only [s1,mul_inv_rev,inv_one,inv_inv] using congrArg Inv.inv (reach a⁻¹)
   have stab (g a : G) : R H (a*g⁻¹) = R H a ↔ a*g*a⁻¹ ∈ H := by

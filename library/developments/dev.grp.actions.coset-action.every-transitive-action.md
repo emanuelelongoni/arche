@@ -135,11 +135,11 @@ Step 1 is the lemma on transporters, and Steps 1 to 3 give again the bijection w
 
 ::check check-05
 
-The two well-definedness arguments of this development are the same argument. In section 1 the rule $a \cdot xH = axH$ was written with a name and had to be shown independent of it; here the rule $\varphi(gG_x) = g \cdot x$ is written with a name and has to be shown independent of it; each time, equality of cosets is turned into a membership in the subgroup, and the membership is seen to be what is needed. When a rule is given on a representative, this check is owed. When it is given on the set itself, as in the second proof of section 1, it is not.
+The two well-definedness arguments of this development are the same argument. In section 1 the rule $a \cdot xH = axH$ was written with a name and had to be shown independent of it; here the rule $\varphi(gG_x) = g \cdot x$ is written with a name and has to be shown independent of it; each time, equality of two cosets is turned into a membership, $y^{-1}x \in H$ there and $g' \in gG_x$ here, and the membership is seen to be what is needed. When a rule is given on a representative, this check is owed. When it is given on the set itself, as in the second proof of section 1, it is not.
 
 What has been gained over the bijection? By part 5 of the proposition of section 2, an isomorphism of actions preserves stabilisers, orbits and their sizes, and the number of points fixed by each subgroup and by each element. So each of these, for the action of $G$ on the orbit of $x$, can be read on $G/G_x$, a set made from the group and the one subgroup $G_x$. In this sense a transitive action is known, up to isomorphism of actions, as soon as one stabiliser is known.
 
-"One stabiliser" hides a choice. The isomorphism $\varphi$ was built from the point $x$, and its source is the coset space of the stabiliser of that point. Begin from another point and both change.
+"One stabiliser" hides a choice. The isomorphism $\varphi$ was built from the point $x$, and its source is the coset space of the stabiliser of that point. Begin from another point and the isomorphism changes, and its source may change with it.
 
 ::check check-06
 

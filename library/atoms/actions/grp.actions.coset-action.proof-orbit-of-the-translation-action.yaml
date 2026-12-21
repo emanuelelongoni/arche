@@ -122,10 +122,11 @@ hypotheses:
 - hypothesis: G is a group
   used_in:
   - s1
+  - s2
   - s4
   - s5
   - s6
-  note: s1 and s4 through the statements they cite; s5 and s6 multiply a subset by an inverse to undo a translation.
+  note: s1 and s4 through the statements they cite; s2 is associativity; s5 and s6 multiply a subset by an inverse to undo a translation.
 - hypothesis: H is a subgroup of G
   used_in:
   - s5
@@ -137,4 +138,4 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Actions/TransitiveRoutes.lean
   declaration: Arche.Lessons.Actions.TransitiveRoutes.translation
-  scope: "Steps 1–6 restrict subset translation to the translates of H, invert the translations and reduce fixing a translate to fixing H. Action laws and transitivity are stated on all representatives."
+  scope: "Steps 1–6 take translation of subsets as Mathlib's action, identify the orbit of H with the set of left cosets, restrict to it as a transitive action, invert the translations and reduce fixing a translate to fixing H. Action laws are also stated on all representatives."

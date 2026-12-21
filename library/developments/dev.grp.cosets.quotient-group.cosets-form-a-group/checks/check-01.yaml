@@ -1,0 +1,25 @@
+id: dev.grp.cosets.quotient-group.cosets-form-a-group.check-01
+development: dev.grp.cosets.quotient-group.cosets-form-a-group
+about:
+  atom: grp.cosets.quotient-group
+capability: apply
+form: match
+question: |-
+  Let $G = \mathbb{Z}/12$ under addition, with elements $0, 1, \dots, 11$, and $N = \lbrace 0, 6 \rbrace$. Every subgroup of an abelian group is normal, so $G/N$ is a group. It has six elements, the cosets $a + N$ for $a = 0, 1, \dots, 5$. Using the additive form of the statement, write each of the following elements of $G/N$ as one of the six.
+match:
+  left:
+  - '$(4 + N) + (4 + N)$'
+  - '$(7 + N) + (8 + N)$'
+  - '$-(2 + N)$'
+  - '$5(5 + N)$'
+  - '$(1 + N) + (11 + N)$'
+  right: ['$N$', '$1 + N$', '$2 + N$', '$3 + N$', '$4 + N$', '$5 + N$']
+  answer: [2, 3, 4, 1, 0]
+explanation: |-
+  Add or negate representatives, then use part 4 to rename the coset: $a + N = b + N$ exactly when $b - a \in N$, that is, when $b - a$ is $0$ or $6$ in $\mathbb{Z}/12$.
+
+  $(4 + N) + (4 + N) = 8 + N = 2 + N$, since $8 - 2 = 6$. $(7 + N) + (8 + N) = 15 + N = 3 + N$, since $15 = 3$ in $\mathbb{Z}/12$; and $7 + N = 1 + N$, $8 + N = 2 + N$, so this is also $(1 + N) + (2 + N)$, with the same answer from other representatives. The inverse of $2 + N$ is $-2 + N = 10 + N = 4 + N$. By the rule for powers, written additively, $5(5 + N) = 25 + N = 1 + N$. Last, $(1 + N) + (11 + N) = 12 + N = N$, the identity.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified, in the quotient of ZMod 12 by the subgroup {0, 6} (zmultiples 6): the six cosets of 0, 1, 2, 3, 4, 5 are distinct and are all the elements; and the five equations hold, (4+N)+(4+N) = 2+N, (7+N)+(8+N) = 3+N, -(2+N) = 4+N, 5•(5+N) = 1+N, (1+N)+(11+N) = N. Distinctness of the six cosets is what makes each other option wrong."

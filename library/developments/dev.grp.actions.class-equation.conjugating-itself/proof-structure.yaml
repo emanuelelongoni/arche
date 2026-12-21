@@ -1,0 +1,18 @@
+# What this development observes about the proofs it shows and no atom holds.
+# Steps, hypothesis uses and technique spans are on the proof atoms.
+proofs:
+  grp.actions.class-equation.proof-orbit-equation-for-conjugation:
+    proves: grp.actions.class-equation
+    note: 'The proof does not cite grp.actions.orbit-equation. Its steps s1 to s3 carry out, for the conjugation
+      action, what steps s1 to s3 of grp.actions.orbit-equation.proof-sum-over-orbits do, in another order, for any
+      action on a finite set: the orbits partition the set; the one-point orbits are counted apart; each other orbit is
+      written as an index. Section 3 of the development first reads the equation off the orbit equation by
+      substituting (a), (b) and (c) of grp.actions.conjugation-action-properties, and then says that the proof
+      shown re-derives it. Steps s4 and s6 (no terms exactly when G is abelian; each term divides [G : Z(G)])
+      have no counterpart in the orbit equation.'
+  grp.actions.false-any-sum-of-divisors-is-a-class-equation.witness:
+    refutes: grp.actions.false-any-sum-of-divisors-is-a-class-equation
+    note: 'The witness excludes 4 = 1 + 1 + 2 and 6 = 1 + 1 + 2 + 2 through the quotient G/Z(G) and
+      grp.cosets.quotient-by-centre-cyclic. Section 5 of the development excludes both without a quotient
+      group, from the inequality |cl(a)| ≤ [G : Z(G)]/2 for a not central, which is argued there and is
+      part (b) of x.grp.actions.class-equation.14.'

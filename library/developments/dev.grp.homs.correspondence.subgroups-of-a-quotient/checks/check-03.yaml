@@ -1,0 +1,28 @@
+id: dev.grp.homs.correspondence.subgroups-of-a-quotient.check-03
+development: dev.grp.homs.correspondence.subgroups-of-a-quotient
+about:
+  atom: grp.homs.image-preimage-formulas
+capability: recognise
+form: choice
+question: |-
+  Let $f : \mathbb{Z}/12 \to \mathbb{Z}/12$ be the homomorphism $x \mapsto 3x$, with kernel $K = \lbrace 0, 4, 8 \rbrace$. Each set below is a subgroup of $\mathbb{Z}/12$. Which of them are equal to $f^{-1}(Y)$ for some subset $Y$ of $\mathbb{Z}/12$? Select all that are.
+choice:
+  multiple: true
+  options:
+  - '$\lbrace 0 \rbrace$'
+  - '$\lbrace 0, 6 \rbrace$'
+  - '$\lbrace 0, 4, 8 \rbrace$'
+  - '$\lbrace 0, 3, 6, 9 \rbrace$'
+  - '$\lbrace 0, 2, 4, 6, 8, 10 \rbrace$'
+  - '$\mathbb{Z}/12$'
+  answer: [2, 4, 5]
+explanation: |-
+  By part 3 of the statement, a subgroup is a preimage exactly when it contains the kernel $K = \lbrace 0, 4, 8 \rbrace$. The element $4$ lies in $\lbrace 0, 4, 8 \rbrace$, in $\lbrace 0, 2, 4, 6, 8, 10 \rbrace$ and in $\mathbb{Z}/12$, and each of these contains $8$ as well. It does not lie in $\lbrace 0 \rbrace$, in $\lbrace 0, 6 \rbrace$ or in $\lbrace 0, 3, 6, 9 \rbrace$.
+
+  For the three that are preimages, part 3 also names a set they are preimages of, their own image: $\lbrace 0, 4, 8 \rbrace = f^{-1}(\lbrace 0 \rbrace)$, $\lbrace 0, 2, 4, 6, 8, 10 \rbrace = f^{-1}(\lbrace 0, 6 \rbrace)$ and $\mathbb{Z}/12 = f^{-1}(\lbrace 0, 3, 6, 9 \rbrace)$.
+
+  Note that $\lbrace 0, 3, 6, 9 \rbrace$ is the image of $f$ and is still not a preimage: the condition of part 3 is containment of the kernel.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established in ZMod 12 for f(x) = 3x, with kernel {0, 4, 8}: each of {0, 4, 8}, {0, 2, 4, 6, 8, 10} and the whole group is the preimage under f of a subset, namely of {0}, {0, 6} and {0, 3, 6, 9}; and none of {0}, {0, 6}, {0, 3, 6, 9} is the preimage under f of any subset of ZMod 12."

@@ -1,0 +1,37 @@
+id: dev.grp.homs.correspondence.subgroups-of-a-quotient.check-06
+development: dev.grp.homs.correspondence.subgroups-of-a-quotient
+about:
+  atom: grp.homs.correspondence
+capability: apply
+form: match
+question: |-
+  In $D_4$, with $r^4 = e$, $s^2 = e$ and $sr = r^{-1}s$, let $N = \lbrace e, r^2 \rbrace$, which is a normal subgroup. Its four cosets are $N$, $rN = \lbrace r, r^3 \rbrace$, $sN = \lbrace s, r^2 s \rbrace$ and $rsN = \lbrace rs, r^3 s \rbrace$, and each of $rN$, $sN$, $rsN$ has square $N$ in $D_4/N$. So the five sets of cosets on the left are subgroups of $D_4/N$. For each, choose the subgroup of $D_4$ that corresponds to it under the theorem.
+match:
+  left:
+  - "$\\lbrace N \\rbrace$"
+  - "$\\lbrace N, rN \\rbrace$"
+  - "$\\lbrace N, sN \\rbrace$"
+  - "$\\lbrace N, rsN \\rbrace$"
+  - "$\\lbrace N, rN, sN, rsN \\rbrace$"
+  right:
+  - "{e}"
+  - "{e, r^2}"
+  - "{e, s}"
+  - "{e, r, r^2, r^3}"
+  - "{e, r^2, s, r^2 s}"
+  - "{e, r^2, rs, r^3 s}"
+  - "{e, rs}"
+  - "the whole of D4"
+  answer: [1, 3, 4, 5, 7]
+explanation: |-
+  By part 1 of the theorem, the subgroup of $D_4$ that corresponds to a subgroup $\mathcal{S}$ of $D_4/N$ is the union of the cosets that are elements of $\mathcal{S}$:
+
+  $$N = \lbrace e, r^2 \rbrace, \qquad N \cup rN = \lbrace e, r, r^2, r^3 \rbrace, \qquad N \cup sN = \lbrace e, r^2, s, r^2 s \rbrace, \qquad N \cup rsN = \lbrace e, r^2, rs, r^3 s \rbrace,$$
+
+  and the union of all four cosets is $D_4$.
+
+  The trivial subgroup of the quotient corresponds to $N$, not to $\lbrace e \rbrace$: every subgroup obtained this way contains $N$. For the same reason $\lbrace e, s \rbrace$ and $\lbrace e, rs \rbrace$ correspond to nothing, although $\lbrace e, s \rbrace$ and $\lbrace N, sN \rbrace$ both have two elements. Orders are multiplied by $|N| = 2$ on the way up, and indices are kept, as part 4 says: $\lbrace N, sN \rbrace$ has index $2$ in the quotient of order $4$, and $\lbrace e, r^2, s, r^2 s \rbrace$ has index $2$ in $D_4$.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established in the dihedral group of order 8 with N = {e, r²}: the cosets of N are {e, r²}, {r, r³}, {s, r²s}, {rs, r³s}; each of the five listed sets of cosets is a subgroup of the quotient; the preimages under the projection of these five subgroups are {e, r²}, {e, r, r², r³}, {e, r², s, r²s}, {e, r², rs, r³s} and the whole group, in that order; and none of {e}, {e, s}, {e, rs} is the preimage of a subgroup of the quotient."

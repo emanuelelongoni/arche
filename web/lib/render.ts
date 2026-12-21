@@ -1,0 +1,126 @@
+// Atom bodies and prose to HTML. The display conventions are those of tools/render_development.py.
+import katex from "katex";
+import { Marked } from "marked";
+import { hasAtom, loadAtom } from "./repo";
+
+const marked = new Marked({ gfm: true });
+
+export const escapeHtml = (s: string) =>
+  s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+
+export function tex(src: string, displayMode = false): string {
+  return katex.renderToString(src, { displayMode, throwOnError: false, strict: "ignore" });
+}
+
+const MATH = /\$\$([\s\S]+?)\$\$|\$([\s\S]+?)\$/g;
+const REF = /\[\[([A-Za-z][\w.\-]*)\]\]/g;
+
+/** Applies `f` to the text between the mathematics and leaves the mathematics alone. */
+function outsideMath(md: string, f: (s: string) => string): string {
+  let out = "";
+  let last = 0;
+  for (const m of md.matchAll(MATH)) {
+    out += f(md.slice(last, m.index)) + m[0];
+    last = m.index + m[0].length;
+  }
+  return out + f(md.slice(last));
+}
+
+/** The title-like heading of an atom, as Markdown: its title, its opening bold heading, or its id. */
+export function atomTitle(id: string, depth = 0): string {
+  const a = loadAtom(id);
+  if (!a) return id;
+  const bold = /^\s*\*\*([\s\S]+?)\*\*/.exec(a.body);
+  let t: string;
+  if (a.title) t = a.title;
+  else if (bold) t = bold[1].trim().replace(/\.+$/, "").trim();
+  else if (a.kind === "technique" && a.details?.name) t = a.details.name;
+  else if (a.kind === "witness" && a.refutes && depth === 0) t = "Witness for: " + atomTitle(a.refutes, depth + 1);
+  else if (a.kind === "solution" && a.solves && depth === 0) t = "Solution of: " + atomTitle(a.solves, depth + 1);
+  else return id;
+  return t.replace(REF, (_, r: string) => (depth === 0 ? atomTitle(r, depth + 1) : r));
+}
+
+/** Whether an atom has a heading of its own, so that a page need not fall back on its id. */
+export const isUntitled = (id: string) => atomTitle(id) === id;
+
+export interface RenderOptions {
+  /** Atoms shown on this page: references to them stay on it. */
+  onPage?: ReadonlySet<string>;
+}
+
+function refs(md: string, { onPage }: RenderOptions): string {
+  return outsideMath(md, (s) =>
+    s.replace(REF, (whole, id: string) => {
+      if (!hasAtom(id)) return id.includes(".") ? `<span class="ref">${escapeHtml(id)}</span>` : whole;
+      const href = onPage?.has(id) ? `#${id}` : `/atom/${id}`;
+      return `<a class="ref" href="${href}">${atomTitle(id)}</a>`;
+    }),
+  );
+}
+
+/** Display conventions for atom bodies: item lists, part subheadings, run-in headings. */
+export function shape(md: string): string {
+  return md
+    .replace(/^\(([a-h]|i{1,3}|iv|v|vi{0,3}|ix|x)\)\s+/gm, (_, l: string) => `- <span class="pl">(${l})</span> `)
+    .replace(/^\*(?!\*)([^*\n]+?)\*[ \t]*$/gm, '<div class="parthead">$1</div>')
+    .replace(/^\*(?!\*)([^*\n]+?)\*(?=\s|$)/gm, '<span class="runin">$1</span>');
+}
+
+/** Markdown with mathematics to HTML. */
+export function md(source: string, options: RenderOptions = {}): string {
+  const math: string[] = [];
+  const guarded = refs(source, options).replace(MATH, (_, d: string | undefined, i: string | undefined) => {
+    math.push(tex(d ?? i ?? "", d !== undefined));
+    const token = `@@M${math.length - 1}@@`;
+    return d !== undefined ? `\n\n${token}\n\n` : token;
+  });
+  const html = marked
+    .parse(guarded, { async: false })
+    // A code span that is exactly the name of an atom leads to it.
+    .replace(/<code>([a-z][\w.\-]+)<\/code>/g, (c, id: string) => (id.includes(".") && hasAtom(id) ? `<a class="idref" href="/atom/${id}">${c}</a>` : c))
+    .replace(/<table>/g, '<div class="md-body__table-wrap"><table>')
+    .replace(/<\/table>/g, "</table></div>")
+    .replace(/<ul>(?=\s*<li>(?:<p>)?<span class="pl">)/g, '<ul class="items">');
+  return html.replace(/<p>\s*@@M(\d+)@@\s*<\/p>|@@M(\d+)@@/g, (_, a?: string, b?: string) => math[Number(a ?? b)]);
+}
+
+export const atomBody = (body: string, options?: RenderOptions) => md(shape(body), options);
+
+/** One paragraph's worth of Markdown, without the paragraph. */
+export const inline = (s: string, options?: RenderOptions) => md(s, options).replace(/^\s*<p>([\s\S]*)<\/p>\s*$/, "$1");
+
+/** A title without links, for places that are links already. */
+export const titleHtml = (id: string) => inline(atomTitle(id)).replace(/<\/?a\b[^>]*>/g, "");
+
+const SYMBOL: Record<string, string> = {
+  cap: "∩", cup: "∪", cdot: "·", times: "×", rtimes: "⋊", ltimes: "⋉", to: "→", mapsto: "↦", le: "≤", leq: "≤", ge: "≥", ne: "≠", neq: "≠",
+  in: "∈", notin: "∉", subseteq: "⊆", trianglelefteq: "⊴", triangleleft: "◁", cong: "≅", equiv: "≡", mid: "∣", nmid: "∤", lt: "<", gt: ">",
+  langle: "⟨", rangle: "⟩", lbrace: "{", rbrace: "}", pi: "π", varphi: "φ", phi: "φ", psi: "ψ", rho: "ρ", sigma: "σ", tau: "τ", alpha: "α",
+  beta: "β", mu: "μ", Omega: "Ω", omega: "ω", ast: "∗", circ: "∘", infty: "∞", ker: "ker", gcd: "gcd", det: "det", dots: "…", ldots: "…", cdots: "⋯",
+  quad: " ", qquad: "  ", pm: "±", iff: "⇔", Rightarrow: "⇒", lvert: "|", rvert: "|", lambda: "λ", delta: "δ", theta: "θ", gamma: "γ",
+};
+const BB: Record<string, string> = { Z: "ℤ", Q: "ℚ", R: "ℝ", C: "ℂ", N: "ℕ", F: "𝔽" };
+const SUP: Record<string, string> = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻", n: "ⁿ" };
+
+/** Plain text for short mathematics, where no typesetting is possible: menus, window titles, labels read aloud. */
+export function texText(s: string): string {
+  return s
+    .replace(/\\bigl|\\bigr|\\Bigl|\\Bigr|\\left|\\right|\\big/g, "")
+    .replace(/\\mathbb\s*\{?(\w)\}?/g, (_, c: string) => BB[c] ?? c)
+    .replace(/\\(?:operatorname|mathrm|text|mathcal|mathbf|mathit)\s*\{([^{}]*)\}/g, "$1")
+    .replace(/\\pmod\s*\{?([^{}\s]+)\}?/g, "(mod $1)")
+    .replace(/\\[td]?frac\{([^{}]*)\}\{([^{}]*)\}/g, "$1/$2")
+    .replace(/\^\{([\d\-n]+)\}|\^([\dn])/g, (_, a?: string, b?: string) => [...(a ?? b)!].map((c) => SUP[c] ?? c).join(""))
+    .replace(/\^\{?\\prime\}?/g, "′")
+    .replace(/\\,/g, " ")
+    .replace(/\\([A-Za-z]+)\s?/g, (_, w: string) => SYMBOL[w] ?? w)
+    .replace(/\\([{}])/g, "$1")
+    .replace(/\$/g, "")
+    .replace(/_\{([^{}]*)\}/g, "$1")
+    .replace(/_/g, "")
+    .replace(/\\[;:! ]/g, " ")
+    .replace(/\\/g, "");
+}
+
+export const plainTitle = (id: string) => texText(atomTitle(id).replace(/\*+/g, ""));

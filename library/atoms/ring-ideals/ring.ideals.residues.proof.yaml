@@ -8,15 +8,15 @@ gist: Euclidean division by the least positive representative forces every class
 body: |-
   *The idea*
 
-  Residue classes themselves have no preferred ordering. Choose an integer representative first. Integer division then provides a genuinely smaller nonnegative remainder whose class is still in the ideal.
+  Fix $n\ge1$ and an ideal $I$ of $\mathbb Z/n$. Write $[x]$ for the class of $x$. Residue classes themselves have no preferred ordering. Choose an integer representative first. Integer division then provides a genuinely smaller nonnegative remainder whose class is still in the ideal.
 
   *The argument*
 
-  *Step 1.* The zero ideal is $([0])$, and for $I\ne([0])$ the least positive $d$ with $[d]\in I$ satisfies $d<n$. All multiples of $[0]$ are $[0]$. Otherwise a nonzero class of $I$ has a representative in $\{1,\ldots,n-1\}$ by [[grp.foundations.eg-residues-under-addition]]. Thus the positive counts representing members have a least one smaller than $n$.
+  *Step 1.* The zero ideal is $([0])$, and for $I\ne([0])$ the least positive $d$ with $[d]\in I$ satisfies $d<n$. All multiples of $[0]$ are $[0]$. If $I$ is nonzero, a nonzero class of $I$ has a representative in $\{1,\ldots,n-1\}$ by [[grp.foundations.eg-residues-under-addition]]. Thus the positive integers representing members have a least one smaller than $n$.
 
   *Step 2.* Every $[x]\in I$ is a multiple of $[d]$. Choose the representative $0\le x<n$ and divide $x=qd+r$ with $0\le r<d$. Since $[d]\in I$, subtraction gives
   $$[r]=[x]-[q][d]\in I.$$
-  If $r>0$ it is a smaller positive count than $d$ with class in the ideal, an impossibility. Thus $r=0$ and $[x]=[q][d]$.
+  If $r>0$ it is a smaller positive integer than $d$ with class in the ideal, an impossibility. Thus $r=0$ and $[x]=[q][d]$.
 
   *Step 3.* We have $I=([d])$. The decomposition gives $I\subseteq([d])$. Conversely every residue class times $[d]$ belongs to $I$ by absorption, giving the other inclusion. $\blacksquare$
 source:
@@ -37,7 +37,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  title: Locate the least positive count
+  title: Find the least positive representative
   output: The zero ideal is $([0])$, and for $I\ne([0])$ the least positive $d$ with $[d]\in I$ satisfies $d<n$.
   after: []
 - id: s2

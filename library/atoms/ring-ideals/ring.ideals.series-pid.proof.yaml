@@ -3,11 +3,12 @@ kind: proof
 cluster: ring-ideals
 status: draft
 title: Removing the unit from a series
-gist: A series of least order in a nonzero ideal is a power of the variable times a unit.
+gist: A power of the variable generates each nonzero ideal because a series of least order differs from that
+  power by a unit.
 body: |-
   *The idea*
 
-  In a formal series, dividing by a power of $x$ shifts the coefficients toward the constant term. Stop at the first nonzero coefficient. It is invertible in the field, so the shifted series is a unit. The original ideal must therefore contain the power of $x$ itself.
+  Let $I$ be an ideal of the formal series ring $F[\![x]\!]$ over a field $F$. In a formal series, dividing by a power of $x$ shifts the coefficients toward the constant term. Stop at the first nonzero coefficient. It is invertible in the field, so the shifted series is a unit. The original ideal must therefore contain the power of $x$ itself.
 
   *The argument*
 
@@ -19,7 +20,7 @@ body: |-
   $$f=x^ku,\qquad u=a_k+a_{k+1}x+\cdots,\qquad a_k\ne0.$$
   By the formal series unit criterion a series with invertible constant term is invertible. Here $a_k$ is a nonzero field element. Absorption gives $x^k=fu^{-1}\in I$.
 
-  *Step 4.* We have $I=(x^k)$, with $k>0$ for proper $I$. Every member has zero coefficients before degree $k$, so removing those positions expresses it as $x^k$ times another series. This proves $I\subseteq(x^k)$, and membership of $x^k$ gives the reverse inclusion. If $k=0$ the ideal contains $1$ and is the whole ring. $\blacksquare$
+  *Step 4.* We have $I=(x^k)$, with $k>0$ for proper $I$. Every member has zero coefficients before degree $k$, so removing those positions expresses it as $x^k$ times another series. This proves $I\subseteq(x^k)$, and membership of $x^k$ gives the reverse inclusion. If $k=0$ the ideal contains $1$ and is the whole ring. For example, over $\mathbb Q$ the series $3x^2+x^3=x^2(3+x)$ generates $(x^2)$ because $3+x$ has invertible constant term. $\blacksquare$
 source:
   path: library/evidence/principal-examples.md
   original: true

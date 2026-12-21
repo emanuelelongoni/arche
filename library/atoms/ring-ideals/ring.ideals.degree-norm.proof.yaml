@@ -11,13 +11,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For nonzero $a,c$ one has $\deg a\le\deg(ac)$. The leading coefficients have nonzero product, and no other pair of terms reaches the sum of the two highest degrees. Consequently $F[x]$ is a domain and
+  *Step 1.* For nonzero polynomials $a,c$ over the field $F$, we have $\deg a\le\deg(ac)$. The leading coefficients have nonzero product, and no other pair of terms reaches the sum of the two highest degrees. Consequently $F[x]$ is a domain and
   $$\deg(ac)=\deg a+\deg c\ge\deg a.$$
   The values are natural numbers, including zero on nonzero constants.
 
-  *Step 2.* Division by every nonzero $a$ produces the required remainder. Use polynomial division over a field. To see the degree bound, start with quotient zero and current remainder $b$. If the current remainder has leading term $u x^m$ and $a$ has leading term $v x^d$ with $m\ge d$, subtract
+  *Step 2.* Division by every nonzero $a$ produces the required remainder. Given a dividend $b$, start with quotient $q=0$ and current remainder $r=b$. The aim is to keep $b=qa+r$ while lowering the degree of $r$. If the current remainder has leading term $u x^m$ and $a$ has leading term $v x^d$ with $m\ge d$, subtract
   $$(u/v)x^{m-d}a$$
-  from that remainder and add $(u/v)x^{m-d}$ to the quotient. Their combination $qa+r$ remains $b$. The leading term cancels, so the remainder vanishes or its degree decreases. Natural numbers cannot decrease forever, so we reach zero or a degree less than $d$. This also covers a constant divisor, when only zero can remain. $\blacksquare$
+  from that remainder and add $(u/v)x^{m-d}$ to the quotient. Their combination $qa+r$ remains $b$. The leading term cancels, so the remainder vanishes or its degree decreases. Natural numbers cannot decrease forever, so we reach zero or a degree less than $d$. For a constant divisor only zero can remain. For example, dividing $x^2+2$ by $x-1$ over $\mathbb Q$ removes $x(x-1)$ and then $x-1$ itself, leaving $3$. Thus $x^2+2=(x+1)(x-1)+3$. $\blacksquare$
 source:
   path: library/evidence/principal-examples.md
   original: true

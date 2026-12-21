@@ -3,7 +3,7 @@ kind: proof
 cluster: ring-ideals
 status: draft
 title: Testing a common polynomial divisor
-gist: Any proposed generator must be constant, even and a divisor of the coefficient $1$.
+gist: A generator of $(x,2)$ in $\mathbb Z[x]$ would be an even constant dividing $1$.
 body: |-
   *The idea*
 
@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The ideal consists of all $ax+2b$ with $a,b\in\mathbb Z[x]$. These expressions include both generators by using coefficients $0$ and $1$. They are closed under subtraction by subtracting coefficients and under multiplication by multiplying both coefficients. They form an ideal, and every ideal containing $x$ and $2$ contains all such sums. This proves equality. Multiples of zero give just the zero ideal.
+  *Step 1.* The ideal $I=(x,2)$ consists of all $ax+2b$ with $a,b\in\mathbb Z[x]$. These expressions include both generators by using coefficients $0$ and $1$. Subtracting two expressions subtracts their corresponding coefficients, while multiplying by a polynomial multiplies both coefficients by that polynomial. Thus they form an ideal. Conversely every ideal containing $x$ and $2$ contains all such sums by absorption and addition.
 
   *Step 2.* If $I=(g)$ then $g$ is a nonzero constant $c$. Since $2\in I$ we have $2=gq$ for some polynomial $q$. Both factors are nonzero. Their leading coefficients have nonzero product, so
   $$0=\deg 2=\deg g+\deg q.$$

@@ -5,8 +5,16 @@ status: draft
 body: |-
   A field is a commutative ring with identity, 0 ≠ 1 and a multiplicative inverse
   for each nonzero element.
+
+  For instance, in the rational numbers the inverse of $3/5$ is $5/3$. In general a nonzero fraction has nonzero numerator and denominator, so these can exchange places.
 source:
   path: library/sources/A.p146-149.wedderburn.json
   part: field
 references:
 - A.p146-149.field
+title: Field
+gist: Division by any nonzero element can be carried out within a field.
+requires:
+- atom: ring.commutative
+  capability: read
+  reason: The inverse condition is imposed on a ring whose multiplication commutes.

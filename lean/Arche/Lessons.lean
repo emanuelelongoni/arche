@@ -302,7 +302,6 @@ import Arche.Lessons.Rings.Splitting
 import Arche.Lessons.Rings.SplittingExercise
 import Arche.Lessons.Rings.Spectrum
 import Arche.Lessons.Rings.ForcedMaps
-import Arche.Lessons.Rings.QuotientRings
 import Arche.Lessons.Rings.Content
 import Arche.Lessons.Rings.IdealChains
 import Arche.Lessons.Topology.ClosedTest
@@ -371,3 +370,6 @@ import Arche.Lessons.Actions.OrbitFibres
 import Arche.Lessons.Actions.TwoDoubleCosets
 import Arche.Lessons.Actions.TwoSidedCounting
 import Arche.Lessons.Cosets.CardinalIndices
+import Arche.Lessons.Rings.Axioms
+import Arche.Lessons.Rings.FormalSeries
+import Arche.Lessons.Rings.QuotientRings

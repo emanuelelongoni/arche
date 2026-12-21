@@ -3,11 +3,27 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "all orbits of an action of a finite group have the same size."**
+  *The false claim*
 
-  *Why it is tempting.* Stabilisers along one orbit all have the same order, and every orbit size divides $|G|$, so the orbits look as though they should match.
+  All orbits of an action of a finite group have the same size.
+
+  *Why it is tempting*
+
+  Stabilisers along one orbit all have the same order, and every orbit size divides $|G|$, so the orbits look as though they should match.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 271
   last: 279
 references: []
+title: Orbits of one action can have different sizes
+gist: Equal stabiliser orders along one orbit say nothing about the stabilisers on another orbit.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: Both facts that suggest the claim are true, and each concerns one orbit at a time.
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The claim compares the numbers of points in different orbits.

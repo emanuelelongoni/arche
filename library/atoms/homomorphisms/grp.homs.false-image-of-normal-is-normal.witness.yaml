@@ -3,12 +3,27 @@ kind: witness
 cluster: homomorphisms
 status: draft
 body: |-
-  Let $f$ be the inclusion of $T = \lbrace e, (1\,2) \rbrace$ in $S_3$. The subgroup $T$ is normal in $T$, since $T$ is abelian, but its image $T$ is not normal in $S_3$, as in the previous witness.
+  *The witness*
 
-  *Where the argument fails.* To conjugate $f(n)$ by an element $y$ of $H$, the proof writes $y = f(g)$. For $y = (1\,3)$ there is no such $g$: $(1\,3)$ is not in the image. What survives is part 2: $f(N)$ is normal in $\operatorname{im} f$.
+  Let $f$ be the inclusion of $T = \lbrace e, (1\,2) \rbrace$ in $S_3$. The subgroup $T$ is normal in $T$, since $T$ is abelian, but its image $T$ is not normal in $S_3$: $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3)$, which is not in $T$.
+
+  *Where the argument fails*
+
+  To conjugate $f(n)$ by an element $y$ of the codomain, the proof of part 2 of [[grp.homs.image-of-normal-subgroup]] writes $y = f(g)$. For $y = (1\,3)$ there is no such $g$: $(1\,3)$ is not in the image. What survives is that part 2: $f(N)$ is normal in $\operatorname{im} f$.
 source:
   path: lessons/groups/homomorphisms/04-kernels-and-projections.md
   first: 319
   last: 327
 refutes: grp.homs.false-image-of-normal-is-normal
 references: []
+title: A subgroup of order 2 included in $S_3$
+gist: Under the inclusion of a subgroup of order $2$ in $S_3$, the whole domain is a normal subgroup whose image is not normal.
+parts:
+- id: witness
+  title: The witness
+- id: failure
+  title: Where the argument fails
+requires:
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: Its part 2 is what remains true, and the step of its proof that writes an element as a value of $f$ is the one that fails.

@@ -14,20 +14,20 @@ purpose: >-
   infinite group.
 assumes:
   - {atom: grp.actions.fixed-point-exists, capability: apply}
-  - {atom: grp.actions.fixed-point-congruence, capability: state}
+  - {atom: grp.actions.fixed-point-congruence, capability: apply}
   - {atom: grp.actions.class-equation, capability: state}
   - {atom: grp.actions.conjugation-action-properties, capability: read}
   - {atom: grp.pgroups.p-group, capability: read}
   - {atom: grp.cosets.centre, capability: read}
   - {atom: grp.cosets.normal-subgroup, capability: read}
-  - {atom: grp.actions.orbit-stabiliser-index, capability: state}
-  - {atom: grp.cosets.lagrange, capability: state}
+  - {atom: grp.actions.orbit-stabiliser-index, capability: apply}
+  - {atom: grp.cosets.lagrange, capability: apply}
   - {atom: grp.products.semidirect-product, capability: read}
 ---
 
 An element of a group is central when it commutes with every element, and the centre $Z(G)$ is the set of central elements. The identity is always central. Whether anything else is depends on the group. In an abelian group every element is central. In $S_3$ the identity is the only central element ([[grp.pgroups.eg-two-primes-centreless]]). Nothing in the definition of a group suggests that the size of the centre can be predicted from the order of the group, and in general it cannot: $S_3$ and the cyclic group of order $6$ have the same order, and their centres have $1$ and $6$ elements.
 
-There is one family of orders for which a prediction can be made. If the order of $G$ is a power of a prime and $G$ is not the trivial group, then $G$ has a central element other than the identity. This development is about why. The reason is a count, and you already have it. When a group of order $p^n$ acts on a finite set $X$, the number of points fixed by the whole group is congruent to $|X|$ modulo $p$ ([[grp.actions.fixed-point-congruence]]). What remains is to choose the set and to say what a fixed point is. Here the choice costs nothing, because the set is the group.
+There is a family of orders for which a prediction can be made. If the order of $G$ is a power of a prime and $G$ is not the trivial group, then $G$ has a central element other than the identity. This development is about why. The reason is a count, and you already have it. When a group of order $p^n$ acts on a finite set $X$, the number of points fixed by the whole group is congruent to $|X|$ modulo $p$ ([[grp.actions.fixed-point-congruence]]). What remains is to choose the set and to say what a fixed point is. Here the choice costs nothing, because the set is the group.
 
 One convention before we begin. Throughout, $p$ is a prime, and a *finite $p$-group* is a finite group whose order is $p^n$ for some $n \ge 0$. That is the formulation by order in the definition of a $p$-group, and it is all we need until the last section. Since $p^0 = 1$, such a group is trivial exactly when $n = 0$.
 
@@ -101,7 +101,7 @@ We now have two proofs. It is natural to ask whether we have two reasons.
 
 ::atom grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation.comparison
 
-So there is one reason. The proof of the congruence divides the set into orbits and discards, modulo $p$, every orbit with more than one point. The proof by the class equation does the same division for the one action in hand and writes the orbits down. Read the two proofs side by side and each phrase of one has its counterpart in the other.
+So there is one reason. The proof of the congruence divides the set into orbits and discards, modulo $p$, every orbit with more than one point. The proof by the class equation does the same division for the one action in hand and writes the orbits down. The terms of one proof translate into the terms of the other.
 
 ::check check-06
 

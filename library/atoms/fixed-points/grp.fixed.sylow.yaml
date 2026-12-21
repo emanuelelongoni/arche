@@ -22,8 +22,9 @@ requires:
   reason: Require a point to be fixed by every element of the acting group.
 relations:
 - relation: illuminates
-  target: grp.sylow.counting
-  reason: This argument establishes part 2 without either index assertion.
+  target: grp.sylow.number-is-one-modulo-p
+  reason: That statement is part 2 of grp.sylow.counting stated apart; this argument establishes it without either
+    index assertion.
 lean:
   declaration: Arche.FixedPoints.countSylows
   path: lean/Arche/Lessons/Actions/FixedPoints.lean

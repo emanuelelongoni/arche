@@ -19,12 +19,15 @@ proofs:
     proves: grp.cosets.double-coset-fibres
     hypotheses:
     - hypothesis: H is a subgroup (closed under products and inverses)
-      used_in: [s1, s4]
-      note: Step 1 puts h⁻¹h' in H; step 4 puts hx in H.
+      used_in: [s1, s4, s6]
+      note: Step 1 puts h⁻¹h' in H; step 4 puts hx in H; step 6 divides by the order of the
+        overlap, which is positive because the overlap contains e, as an intersection of
+        subgroups does.
     - hypothesis: K is a subgroup (closed under products and inverses)
-      used_in: [s2, s4]
+      used_in: [s2, s4, s6]
       note: Step 2 puts kk'⁻¹ in K; step 4 needs x⁻¹ in gKg⁻¹, which is closure of K under
-        inverses, and then the product of g⁻¹x⁻¹g with k in K.
+        inverses, and then the product of g⁻¹x⁻¹g with k in K; step 6 uses that e lies in
+        gKg⁻¹, so that the overlap is not empty.
     - hypothesis: G is a group (associativity, inverses, cancellation)
       used_in: [s2, s3, s4, s5]
     - hypothesis: H and K are finite (the size formula only)
@@ -33,9 +36,14 @@ proofs:
       used_in: []
       note: Not assumed. Steps 1 to 5 hold with infinite cardinals; step 6 needs only H and K
         finite.
-    - hypothesis: K is normal in G, or g normalises K
+    - hypothesis: K is normal in G
       used_in: []
-      note: Not assumed. When it holds, gKg⁻¹ = K and the overlap is H ∩ K for every g.
+      note: Not assumed. When it holds, gKg⁻¹ = K for every g, and the overlap is H ∩ K for
+        every g.
+    - hypothesis: the particular g normalises K
+      used_in: []
+      note: Not assumed. When it holds, gKg⁻¹ = K and the overlap is H ∩ K for that g; it says
+        nothing about other elements.
     techniques:
     - missing: sort the letters of an equation between interleaved products, so that one element
         is written once with letters from each subgroup
@@ -75,13 +83,16 @@ proofs:
       after: [p3, p4]
     hypotheses:
     - hypothesis: H is a subgroup
-      used_in: [p1, p4]
+      used_in: [p1, p4, p5]
       note: Restricting an action to H is an action because H is a subgroup; step p4 is orbit and
-        stabiliser for the group H.
+        stabiliser for the group H; step p5 uses Lagrange's theorem in H for the subgroup
+        H ∩ gKg⁻¹.
     - hypothesis: K is a subgroup
-      used_in: [p2, p4]
-      note: Step p2 uses that two left cosets of K that meet are equal; step p4 uses that the
-        stabiliser of gK in G is gKg⁻¹.
+      used_in: [p1, p2, p3, p4, p5]
+      note: Step p1 uses the action of G on the left cosets of K, which needs K to be a subgroup;
+        step p2 uses that two left cosets of K that meet are equal; step p3 uses that the left
+        cosets of K partition G; step p4 uses that the stabiliser of gK in G is gKg⁻¹; step p5
+        uses that the cosets in one orbit are disjoint and have |K| elements each.
     - hypothesis: H and K are finite
       used_in: [p5]
     - hypothesis: "[G:K] is finite"
@@ -112,6 +123,10 @@ proofs:
       output: If [G:K] is finite, [G:K] is the sum of [H:H ∩ xKx⁻¹] over one x in each double
         coset.
       after: [p2]
+      uses: grp.actions.orbits-on-cosets-are-double-cosets
+      note: Needs part 1 of that theorem. The orbits of H on G/K correspond to the double cosets,
+        so one x in each double coset gives one coset xK in each orbit; the proof's text does
+        not say this.
     - id: p4
       output: If G is finite, |G| is the sum of |K|·[H:H ∩ xKx⁻¹] over the same x.
       after: [p3]
@@ -120,8 +135,11 @@ proofs:
       after: [p4]
     hypotheses:
     - hypothesis: H and K are subgroups
-      used_in: [p1, p2, p5]
-      note: Step p5 uses Lagrange's theorem for the subgroup H ∩ xKx⁻¹ of H.
+      used_in: [p1, p2, p3, p4, p5]
+      note: Steps p1 and p2 are the action of the subgroup H on the cosets of the subgroup K and
+        orbit and stabiliser for H; step p3 uses that the orbits partition G/K and correspond to
+        the double cosets; step p4 uses that each left coset of K has |K| elements and that the
+        cosets partition G; step p5 uses Lagrange's theorem for the subgroup H ∩ xKx⁻¹ of H.
     - hypothesis: "[G:K] is finite"
       used_in: [p3]
     - hypothesis: G is finite

@@ -16,7 +16,7 @@ choice:
   - '$G = S_4$, $N = V$'
   answer: [1, 2]
 explanation: |-
-  $Q_8/\lbrace 1, -1 \rbrace$ is a four-group, with three elements of order $2$, and $Q_8$ has only one element of order $2$. $\mathbb{Z}/2\mathbb{Z}$ has an element of order $2$ and $\mathbb{Z}$ has none. An isomorphism $f$ from the quotient onto a subgroup of $G$ would carry each element $x$ of order $2$ to an element of order $2$: $f(x)^2 = f(x^2)$ is the identity, and $f(x)$ is not, because $f$ is injective. It would carry three such elements to three different ones. So in these two cases there is no such subgroup. These are the two witnesses.
+  $Q_8/\lbrace 1, -1 \rbrace$ is a four-group, with three elements of order $2$, and $Q_8$ has only one element of order $2$. $\mathbb{Z}/2\mathbb{Z}$ has an element of order $2$ and $\mathbb{Z}$ has none. An isomorphism from the quotient onto a subgroup of $G$ would carry each element of order $2$ to an element of order $2$, and different elements to different ones ([[grp.foundations.isomorphism-preserves-element-orders]]). So in these two cases there is no such subgroup. These are the two witnesses.
 
   In the other three there is one. In $\mathbb{Z}/4$ the quotient by $\lbrace 0, 2 \rbrace$ has order $2$ and is isomorphic to $\lbrace 0, 2 \rbrace$ itself, as the witness notes. $D_4/Z$ is a four-group and so is the subgroup $\lbrace e, r^2, s, r^2 s \rbrace$ of $D_4$. $S_4/V$ is isomorphic to $S_3$, and the permutations in $S_4$ that fix one point form a subgroup isomorphic to $S_3$. The last two are the cases the false claim gives as its temptation.
 lean:

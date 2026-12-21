@@ -10,7 +10,7 @@ purpose: >-
   one through representatives and one through products of subsets, and the reader sees which
   clause of the theorem each argument establishes. Then the group is computed in: its order, the
   rule that a coset is the identity exactly when its members lie in N, the order of a coset, and
-  a run of small cases. Two false claims mark what a quotient is not.
+  a run of small cases. Two false claims mark what a quotient need not be.
 assumes:
   - {atom: grp.cosets.coset-multiplication-well-defined, capability: apply}
   - {atom: grp.cosets.coset-equality, capability: apply}
@@ -23,12 +23,14 @@ assumes:
   - {atom: grp.foundations.order-of-element, capability: apply}
   - {atom: grp.cosets.order-of-element-divides, capability: state}
   - {atom: grp.foundations.isomorphic-groups, capability: read}
+  - {atom: grp.foundations.cyclic-group, capability: read}
+  - {atom: grp.cosets.abelian-all-normal, capability: state}
   - {atom: grp.classification.order-up-to-7, capability: read}
 ---
 
 You know what the cosets of a subgroup are, when two of them are equal, and that they cut the group into pieces of one size. You also know that for some subgroups the pieces can be multiplied: choose a member of each of two cosets, multiply the members, and take the coset the product lies in. For a subgroup that is normal the answer does not depend on the members chosen. For a subgroup that is not normal there are cosets for which it does.
 
-So for a normal subgroup $N$ of a group $G$ there is an operation on the set of cosets. A set with an operation invites a question, and it is the question of this development: is it a group, and if so, which one? We shall answer the first half in general and the second half case by case. You are assumed to be able to use the criterion for equal cosets and the theorem on multiplying cosets, to know the definition of a normal subgroup and the statement of Lagrange's theorem, and to have read the definitions of the index, of the product of two subsets of a group, and of isomorphic groups. The examples name small groups ($V_4$, $S_3$, $D_4$, $Q_8$) and now and then cite a result about them; each citation is marked where it occurs.
+So for a normal subgroup $N$ of a group $G$ there is an operation on the set of cosets. A set with an operation invites a question, and it is the question of this development: is it a group, and if so, which one? We shall answer the first half in general and the second half case by case. You are assumed to be able to use the criterion for equal cosets, the theorem on multiplying cosets and the order of an element; to know the definition of a normal subgroup, the statement of Lagrange's theorem and its corollary that the order of an element of a finite group divides the order of the group, and that every subgroup of an abelian group is normal; and to have read the definitions of the index, of the product of two subsets of a group, of a cyclic group and of isomorphic groups. The examples name small groups ($V_4$, $S_3$, $D_4$, $Q_8$) and cite results about them, among them the list of the groups of order at most $7$. Where an example cites a result that this development neither assumes nor needs, the prose after it says so.
 
 We begin with two cases in which there are only two cosets.
 
@@ -52,7 +54,7 @@ Part 1 makes two assertions about the rule $(aN)(bN) = abN$. The first is that i
 
 Part 2 is the definition, and it stands on part 1: the words "with the operation $(aN)(bN) = abN$" make sense only once the rule is known to be an operation. Beside the definition it asserts that the operation makes $G/N$ a group, names the identity and the inverses, and gives the rule for powers.
 
-Part 3 counts the group. Part 4 asserts nothing new. It is the criterion for equal cosets for the subgroup $N$, and the statement says so; it is set down because it is how every computation in $G/N$ ends. To decide whether two elements of $G/N$ are equal, one decides whether an element of $G$ lies in $N$.
+Part 3 counts the group. Part 4 is the criterion for equal cosets for the subgroup $N$, as the statement says, read in the group $G/N$: once the identity of that group is known to be the coset $N$, the criterion tells which cosets are the identity. It is set down because it is how every computation in $G/N$ ends. To decide whether two elements of $G/N$ are equal, one decides whether an element of $G$ lies in $N$.
 
 Before any of this is proved, it can be used.
 
@@ -83,7 +85,7 @@ The second argument does not use the theorem on multiplying cosets. It starts fr
 
 ::atom grp.cosets.quotient-group.proof-set-product-of-cosets
 
-The whole proof is the displayed line in step 1, and normality is used once in it, where $Nb$ is replaced by $bN$. The line proves both assertions of part 1 together. It shows that the set product of $aN$ and $bN$ is the coset $abN$; and since the set product is determined by the two sets, so is $abN$, which is the statement that the rule on representatives is an operation.
+The displayed line in step 1 carries most of the proof: steps 3 and 4 are instances of it, and step 2 is the associativity of the product of subsets. Normality is used once in the line, where $Nb$ is replaced by $bN$. The line proves both assertions of part 1 together. It shows that the set product of $aN$ and $bN$ is the coset $abN$; and since the set product is determined by the two sets, so is $abN$, which is the statement that the rule on representatives is an operation.
 
 For a subgroup that is not normal the replacement of $Nb$ by $bN$ is not available, and the set product of two cosets can fail to be a coset. One case can be computed in full.
 
@@ -107,7 +109,7 @@ We start where the notation $G/N$ comes from.
 
 ::atom grp.cosets.eg-residue-classes
 
-The example describes the cosets as a set. Now add the group. The equation $a + n\mathbb{Z} = n\mathbb{Z} + a$ in the example says that $n\mathbb{Z}$ is normal in $\mathbb{Z}$ (condition 3 of [[grp.cosets.normal-subgroup]]), so $\mathbb{Z}/n\mathbb{Z}$ is a group under
+The example describes the cosets as a set; a transversal, which it mentions, is a choice of one element from each coset, and is not needed below. Now add the group. The equation $a + n\mathbb{Z} = n\mathbb{Z} + a$ in the example says that $n\mathbb{Z}$ is normal in $\mathbb{Z}$ (condition 3 of [[grp.cosets.normal-subgroup]]), so $\mathbb{Z}/n\mathbb{Z}$ is a group under
 
 $$(a + n\mathbb{Z}) + (b + n\mathbb{Z}) = (a + b) + n\mathbb{Z},$$
 
@@ -131,7 +133,7 @@ The last example of this section has a quotient that is not abelian, and identif
 
 ::atom grp.cosets.eg-a4-s4-mod-v4
 
-Two remarks. In $A_4/V$ the three cosets listed are the powers of one of them: $(1\,2\,3)^2 = (1\,3\,2)$, so $\bigl((1\,2\,3)V\bigr)^2 = (1\,3\,2)V$ by the rule for powers, and $(1\,2\,3)^3 = e$ gives $\bigl((1\,2\,3)V\bigr)^3 = V$. In $S_4/V$ the example cites another result for the conclusion that two cosets do not commute, but the computation it gives is complete without the citation: by the definition of the operation the two products are $(2\,3)V$ and $(1\,3)V$, and by part 4 these are equal exactly when $(1\,3)^{-1}(2\,3) \in V$, which fails. The identification with $S_3$ then rests on the list of groups of order $6$ ([[grp.classification.order-up-to-7]]), which is assumed.
+Three remarks. The example takes the normality of $V$ in $S_4$ from condition 5 of the definition, which is about conjugacy classes; this development does not use that condition elsewhere, and the claim that $V$ is a union of classes is the example's. In $A_4/V$ the example cites a theorem on groups of prime order, and the three cosets it lists can be seen directly to be the powers of one of them: $(1\,2\,3)^2 = (1\,3\,2)$, so $\bigl((1\,2\,3)V\bigr)^2 = (1\,3\,2)V$ by the rule for powers, and $(1\,2\,3)^3 = e$ gives $\bigl((1\,2\,3)V\bigr)^3 = V$. In $S_4/V$ the example cites another result for the conclusion that two cosets do not commute, but the computation it gives is complete without the citation: by the definition of the operation the two products are $(2\,3)V$ and $(1\,3)V$, and by part 4 these are equal exactly when $(1\,3)^{-1}(2\,3) \in V$, which fails. The identification with $S_3$ then rests on the list of groups of order $6$ ([[grp.classification.order-up-to-7]]), which is assumed.
 
 ## 5. The order of a coset
 
@@ -149,7 +151,7 @@ Part 1 turns the order of a coset into a question about $G$: which powers of $g$
 
 The first case cites another theorem for the fact that $\mathbb{Z}/n\mathbb{Z}$ is cyclic of order $n$; section 4 found that it has $n$ elements and that each is a multiple of $1 + n\mathbb{Z}$.
 
-Parts 2 and 3 of the proposition bound the order of $gN$ from above, by divisibility. They do not say that the order of $gN$ is the order of $g$, and the last sentence of the example on $\mathbb{Q}/\mathbb{Z}$ shows how far apart the two can be. The next example makes the same point in the smallest cases, and adds that the order of a representative is not even determined by the coset.
+Parts 2 and 3 of the proposition bound the order of $gN$ from above, by divisibility. They do not say that the order of $gN$ is the order of $g$, and the last sentence of the example on $\mathbb{Q}/\mathbb{Z}$ shows how far apart the two can be. The next example makes the same point in small cases, and adds that the order of a representative is not even determined by the coset.
 
 ::atom grp.order.eg-order-in-quotient
 
@@ -175,7 +177,7 @@ The same two quotients are the subject of a guided comparison, [[grp.cosets.pair
 
 Keep the conclusion of the example in view: two groups that are not isomorphic, a subgroup of order $2$ in each, and isomorphic quotients. So the isomorphism types of a normal subgroup and of its quotient do not together determine the group.
 
-## 7. What a quotient is not
+## 7. What a quotient need not be
 
 Two expectations are natural after these examples, and both are false. The first comes from cases such as $S_4/V$ and $D_4/Z$, where a subgroup isomorphic to the quotient can be pointed to.
 
@@ -199,9 +201,9 @@ Both quotients in the first witness were identified by the method of section 5. 
 
 The question was what group the cosets of a normal subgroup form. That they form a group was proved twice. Through representatives, each axiom for cosets is the same axiom of $G$, and the one thing that needs an argument, that the rule is an operation, is the theorem on multiplying cosets. Through products of subsets, the product of two cosets is a coset by one line that uses $Nb = bN$, and the operation needs no choice at all. The first argument also gave the rule for powers, the order $[G:N]$ and the working rule; the second also gave the agreement of the two descriptions of the product. The whole statement needs both.
 
-Which group it is has to be worked out each time, and section 4 onwards showed the means. The order is the index. Two cosets are compared by testing one element of $G$ for membership in $N$. The order of a coset $gN$ is the least $k \ge 1$ with $g^k \in N$. With these, a quotient of small order can often be named from a list, and a larger one can be named by a map on cosets that is checked on representatives.
+Which group it is was worked out case by case, and section 4 onwards showed the means. The order is the index. Two cosets are compared by testing one element of $G$ for membership in $N$. The order of a coset $gN$ is the least $k \ge 1$ with $g^k \in N$. With these, a quotient of small order can often be named from a list, and a larger one can be named by a map on cosets that is checked on representatives.
 
-Two things the quotient did not turn out to be: a subgroup of $G$, and a function of the isomorphism type of $N$.
+Two things a quotient need not be: isomorphic to a subgroup of $G$, and determined by the isomorphism type of $N$.
 
 ## Work
 

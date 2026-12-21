@@ -370,4 +370,7 @@ import Arche.Lessons.Actions.OrbitFibres
 import Arche.Lessons.Actions.TwoDoubleCosets
 import Arche.Lessons.Actions.TwoSidedCounting
 import Arche.Lessons.Cosets.CardinalIndices
+import Arche.Lessons.Rings.Axioms
+import Arche.Lessons.Rings.FormalSeries
+import Arche.Lessons.Rings.FiniteDichotomy
 import Arche.Lessons.Rings.IdealProducts

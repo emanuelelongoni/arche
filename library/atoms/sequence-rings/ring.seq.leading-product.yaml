@@ -1,0 +1,72 @@
+id: ring.seq.leading-product
+kind: proof
+cluster: sequence-rings
+status: draft
+title: The leading coefficient of a product
+gist: The top degree has one contributing pair of terms.
+body: '*The idea*
+
+
+  To rule out a zero product we need only find one coefficient that cannot cancel. The highest possible
+  degree has just one contributing pair.
+
+
+  *The argument*
+
+
+  *Step 1.* The polynomial ring is commutative and its identity differs from zero. Let D be an integral
+  domain. Since D is a commutative ring with identity, [[ring.seq.variables]] applies to a single variable.
+  The constants 1 and 0 have different constant coefficients because D is a domain.
+
+
+  *Step 2.* Two nonzero polynomials have a nonzero product. Suppose p and q have degrees m and n. To contribute
+  to degree m+n a pair of indices must satisfy
+
+  $$i\le m,\qquad j\le n,\qquad i+j=m+n.$$
+
+  If either inequality were strict, their sum would be too small. Hence $i=m$ and $j=n$. Write $[x^r]f$ for the coefficient of $x^r$ in a polynomial $f$. Consequently
+
+  $$[x^{m+n}](pq)=p_m q_n\ne0,$$
+
+  since D has no zero divisors. This rules out a zero product. $\blacksquare$'
+source:
+  path: library/evidence/formal-series.md
+  original: true
+  first: 9
+  last: 9
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Locate the unique pair reaching the sum of the two degrees.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Exclude a zero product of nonzero leading coefficients.
+- atom: ring.seq.variables
+  capability: apply
+  reason: Specialise the commutative coefficient ring to D and use a single variable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Ring structure
+  output: The polynomial ring is commutative and its identity differs from zero.
+  after: []
+- id: s2
+  title: Highest term
+  output: Two nonzero polynomials have a nonzero product.
+  after: []
+hypotheses:
+- hypothesis: D is a commutative integral domain
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FormalSeries.lean
+  declaration: Arche.FormalSeries.polynomialDomain
+  scope: The ring laws use the polynomial instance. The coefficient sum at the top degree reduces to its
+    unique possible nonzero pair.
+proves: ring.content.domain

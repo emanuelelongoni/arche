@@ -1,0 +1,56 @@
+id: ring.residues.field-test.proof
+kind: proof
+cluster: residues
+status: draft
+title: Testing the nonzero classes
+gist: Exclude annihilators in a field, then use finiteness to recover inverses in the reverse direction.
+body: |-
+  *The idea*
+
+  The two directions require different information. An inverse rules out nonzero annihilators in any field. To obtain an inverse from their absence we use the finite number of classes.
+
+  *The argument*
+
+  *Step 1.* A field contains no zero divisor. By [[ring.divisors.field]], a product equal to zero in a field has at least one zero factor. Indeed, if one factor is nonzero we can multiply by its inverse, leaving the other factor equal to zero.
+
+  *Step 2.* For $n\ge2$, absence of zero divisors makes the residue ring a field. There are $n$ classes by [[grp.foundations.eg-residues-under-addition]]. Also $[0]=[1]$ would mean that $n$ divides one, impossible for $n\ge2$. Thus the commutative ring of [[ring.residues.classes]] is finite and nonzero. By [[ring.residues.dichotomy]] each nonzero class must be a unit if no zero divisors exist. This supplies every required inverse. $\blacksquare$
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.dichotomy
+  capability: apply
+  reason: Obtain units in the absence of zero divisors among finitely many classes.
+- atom: ring.residues.classes
+  capability: apply
+  reason: Supply the commutative ring operations on the classes.
+- atom: ring.divisors.field
+  reason: Exclude a product of two nonzero elements equal to zero in a field.
+  capability: apply
+- atom: grp.foundations.eg-residues-under-addition
+  reason: Count the n possible remainders and test equality of the identity classes.
+  capability: apply
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Rule out annihilators
+  output: A field contains no zero divisor.
+  after: []
+- id: s2
+  title: Supply inverses
+  output: For $n\ge2$, absence of zero divisors makes the residue ring a field.
+  after: []
+hypotheses:
+- hypothesis: The modulus is at least two.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FiniteDichotomy.lean
+  declaration: Arche.FiniteDichotomy.fieldTest
+  scope: For modulus at least two, the absence of zero divisors characterises fields among residue rings.
+proves: ring.residues.field-test

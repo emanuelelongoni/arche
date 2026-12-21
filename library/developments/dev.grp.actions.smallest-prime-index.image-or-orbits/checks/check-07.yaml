@@ -1,0 +1,25 @@
+id: dev.grp.actions.smallest-prime-index.image-or-orbits.check-07
+development: dev.grp.actions.smallest-prime-index.image-or-orbits
+about:
+  atom: grp.actions.false-largest-prime-index-is-normal.witness
+capability: apply
+form: table
+question: |-
+  In $D_5$, with $r$ a rotation of order $5$ and $s$ a reflection, so that $sr = r^{-1}s$, let $H = \lbrace e, s \rbrace$ act on its five left cosets $r^iH$, $i = 0, \dots, 4$, by left multiplication. Fill in the three numbers.
+table:
+  columns: ["Number"]
+  rows:
+  - label: "The cosets fixed by $H$"
+    answers: [1]
+  - label: "The orbits of $H$ on the five cosets"
+    answers: [3]
+  - label: "The cosets in the largest orbit"
+    answers: [2]
+explanation: |-
+  From $sr = r^{-1}s$ we get $sr^i = r^{-i}s$ for every $i$, so $s \cdot r^iH = r^{-i}sH = r^{-i}H$. The cosets $r^{-i}H$ and $r^iH$ are equal exactly when $r^{2i} \in H$. The only power of $r$ in $H$ is $e$, and $r^{2i} = e$ exactly when $5$ divides $2i$, that is, when $i = 0$. So $H$ fixes the coset $H$ alone, and the orbits are
+  $$\lbrace H \rbrace, \qquad \lbrace rH,\ r^4H \rbrace, \qquad \lbrace r^2H,\ r^3H \rbrace .$$
+  The index $5$ is the largest prime dividing $10$, and the orbits of size $2$ are allowed because $2$ divides $|H|$ and is smaller than $5$.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified. In DihedralGroup 5 with H = {1, sr 0} acting by left multiplication on the left cosets of H: there are 5 cosets, represented by r 0, ..., r 4; exactly one coset is fixed by H; the action has exactly 3 orbits, of sizes 1, 2, 2, namely {H}, {r 1 H, r 4 H}, {r 2 H, r 3 H}; and H is not normal."

@@ -1,22 +1,24 @@
 {
   "path": "library/evidence/replays/uniform-fibres-orbits.sage.py",
-  "sha256": "37cf91505bc957924b42b5d0d5e9479a09c0af86d1382e33327c1a5d5c4c7dd8",
+  "sha256": "6091c1b3652e5f708cfb8347a6c8170ae7d443229c2f0665c59c1209128491f9",
   "exit": 0,
-  "output_lines": 5,
+  "output_lines": 6,
   "executed": true,
   "command": "mkdir -p build/dot_sage && DOT_SAGE=build/dot_sage timeout 90 sage -python library/evidence/replays/uniform-fibres-orbits.sage.py",
   "version": "Sage 10.10",
   "failures": 0,
   "atoms": [
     "x.grp.actions.orbit-counting.09.solution-double-coset-sum",
-    "grp.actions.fixing-pairs-over-an-orbit.proof-choose-transporters"
+    "grp.actions.fixing-pairs-over-an-orbit.proof-choose-transporters",
+    "grp.actions.fixing-pairs-over-an-orbit.choices"
   ],
-  "scope": "W36 checks the given permutations, the two intersections, product sizes, disjointness and coverage. W38 checks both composites for each base point with one transporter family per base point, and the total count for conjugation on the two symmetric groups. No general inference from these finite computations.",
+  "scope": "W36 checks the given permutations, the two intersections, product sizes, disjointness and coverage. W38 checks both composites for each base point with one transporter family per base point, and the total count for conjugation on the two symmetric groups. No general inference from these finite computations. Also checks two choices of transporter on three points and both unequal projection counts after adjoining a fixed point.",
   "output": [
     "SageMath version 10.10, Release Date: 2026-09-28",
     "W36 3 2 1 4",
     "W38 3 6 3 18",
     "W36 4 8 4 16",
-    "W38 4 24 5 120"
+    "W38 4 24 5 120",
+    "W38 S3 transporter change and unequal projections passed"
   ]
 }

@@ -21,6 +21,9 @@ relations:
 - relation: illuminates
   target: grp.actions.orbit-counting
   reason: Counting the pairs by group element gives the numerator of the orbit average.
+- relation: illuminates
+  target: grp.actions.fixing-pairs-over-an-orbit.choices
+  reason: Different bijections can induce different regular actions on the same fibre.
 source:
   path: docs/commissions/uniform-fibres-atoms-round-2.md
   original: true
@@ -30,10 +33,7 @@ parts:
   reason: The projection determines which pairs are to be compared.
 - id: bijection
   title: Coordinates on the fibre
-  reason: Choosing paths from one point allows each stabiliser to be compared with the group.
-- id: actions
-  title: Dependence on the choices
-  reason: Uniform sizes do not identify a preferred regular action.
+  reason: A transporter turns the fixing condition into a way to recover the point from one group element.
 body: |-
   *The orbit label*
 
@@ -41,11 +41,13 @@ body: |-
 
   *Coordinates on the fibre*
 
-  Fix $x\in O$ and specify $t_y\in G$ with $t_y\cdot x=y$ for each $y\in O$. There is a bijection
+  Fix $x\in O$ and specify $t_y\in G$ with $t_y\cdot x=y$ for each $y\in O$. Such an element exists because $O=G\cdot x$. For each $y$ the possible transporters form the left coset $t_yG_x$ by [[grp.actions.transporter-is-coset]]. Choosing one simultaneously for every $y$ can require choice for an infinite orbit. With the family supplied, no choice is needed. There is a bijection
   $$F_O\longrightarrow G,\qquad (g,y)\longmapsto gt_y,$$
   with inverse $a\mapsto(at_{a\cdot x}^{-1},a\cdot x)$. No finiteness is needed. If $G$ and $X$ are finite, then $|F|=|G||X/G|$.
 
-  *Dependence on the choices*
-
-  Projecting onto a group element counts its fixed points, and projecting onto a point counts its stabiliser. Either count may vary, though both are constant for a trivial action. Transporting left multiplication along the displayed bijection uses the chosen coordinates. The natural action $(g,y)\mapsto(aga^{-1},a\cdot y)$ preserves $F_O$ but need not be transitive. For a nontrivial group acting on one point it acts by conjugation, and the identity forms a separate orbit.
-references: []
+  For finite $G$, counting by the point of a single orbit gives $|F_O|=\sum_{y\in O}|G_y|=|G|$, as in [[grp.actions.sum-of-stabilisers-on-an-orbit]]. When $X$ is finite too, counting instead by group element gives $|F|=\sum_g|\mathrm{Fix}(g)|$. Equating the counts yields [[grp.actions.orbit-counting]]. For the role of the choices, see [[grp.actions.fixing-pairs-over-an-orbit.choices]].
+references:
+- grp.actions.fixing-pairs-over-an-orbit.choices
+- grp.actions.orbit-counting
+- grp.actions.sum-of-stabilisers-on-an-orbit
+- grp.actions.transporter-is-coset

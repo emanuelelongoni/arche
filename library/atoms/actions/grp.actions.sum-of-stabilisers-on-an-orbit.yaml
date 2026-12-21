@@ -8,6 +8,9 @@ requires:
 - atom: grp.actions.orbit
   capability: read
   reason: The sum runs over the points reachable from one point.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The summand counts the elements fixing a point.
 relations:
 - relation: illuminates
   target: grp.actions.orbit-counting.proof-reduce-to-one-orbit
@@ -28,7 +31,7 @@ parts:
 body: |-
   *A single orbit*
 
-  Let a finite group $G$ act on a set $X$ and choose $x\in X$. The orbit $O=G\cdot x$ is finite and nonempty even when $X$ is infinite.
+  Let a finite group $G$ act on a set $X$ and choose $x\in X$. The orbit $O=G\cdot x$ is finite and non-empty even when $X$ is infinite.
 
   *The contribution*
 

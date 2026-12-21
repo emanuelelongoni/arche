@@ -35,3 +35,17 @@ for n in [3, 4]:
         assert all(forward[inverse[a]] == a for a in G)
     assert len(pairs) == len(G)*len(orbits)
     print('W38', n, len(G), len(orbits), len(pairs))
+
+# Distinguish the choice of coordinates from the transported action.
+G = SymmetricGroup(3)
+e, a, b = G.one(), G('(1,2)'), G('(1,2,3)')
+assert a(1) == b(1) == 2 and a != b
+assert mul(a, ~a) != mul(a, ~b)
+assert all(mul(a, ~a) == mul(mul(a, s), ~mul(a, s)) for s in G if s(1) == 1)
+X = (1, 2, 3, 4)
+def move(g, y):
+    return g(y) if y != 4 else y
+assert {sum(move(g, y) == y for g in G) for y in X} == {2, 6}
+assert sum(move(a, y) == y for y in X) == 2
+assert sum(move(e, y) == y for y in X) == 4
+print('W38 S3 transporter change and unequal projections passed')

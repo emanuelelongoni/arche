@@ -2,19 +2,16 @@ id: grp.cosets.index-multiplicative.proof-divide-orders.comparison
 kind: comparison
 cluster: cosets
 status: draft
-body: '**Comparing the two proofs.** [[grp.cosets.index-multiplicative.proof-divide-orders]] is shorter, but its idea is hidden inside Lagrange''s theorem,
-  which was itself proved by cutting $G$ into cosets of equal size. [[grp.cosets.index-multiplicative.proof-refine-the-partition]] makes the cutting visible:
-  it cuts each coset of $H$ into cosets of $K$, so it is the proof of Lagrange''s theorem carried out
-  one level up, and Lagrange''s theorem is its case $K = \lbrace e \rbrace$ (statement 3 of [[grp.cosets.index-multiplicative]]).
-  Dividing orders needs $G$ finite and says nothing about the tower $6\mathbb{Z} \le 2\mathbb{Z} \le \mathbb{Z}$
-  of [[grp.cosets.pair-two-towers-of-index-six]], which
-  has finite indices and infinite orders; cutting cosets covers every group, and also infinite indices.
-  Cutting cosets needs a choice of representatives, which dividing orders does not. [[grp.cosets.transversal-product]]
-  is the proof by cutting cosets with the representatives kept: the coset $\Phi(C, hK)$ is named by $\sigma(C) t$, where $t$ is the
-  representative of $hK$ in a transversal of $K$ in $H$. By the standard of this library that is the same
-  idea in other packaging, so there are two ideas for the tower law here, not three. [[x.grp.cosets.index.04]]
-  asks for the proof by cutting cosets again with the cosets listed, for finite indices, where no axiom
-  of choice is needed.'
+body: |-
+  *Dividing finite orders*
+
+  For $K\le H\le G$ with $G$ finite, [[grp.cosets.index-multiplicative.proof-divide-orders]] inserts $|H|$ into $|G|/|K|$ to give $(|G|/|H|)(|H|/|K|)$. Even finite indices do not guarantee that this calculation makes sense. In the chain $6\mathbb Z\le 2\mathbb Z\le\mathbb Z$ of [[grp.cosets.pair-two-towers-of-index-six]], all three groups are infinite.
+
+  *Two directions of one bijection*
+
+  For any $G$, choose a representative $s(C)$ of each $H$-coset $C$. In [[grp.cosets.index-multiplicative.proof-refine-the-partition]] the pair $(C,hK)$ gives $s(C)hK$. In [[grp.cosets.index-multiplicative.proof-uniform-fibres]], a fine coset $B$ gives $(\rho(B),s(\rho(B))^{-1}B)$, where $\rho$ is [[grp.cosets.coset-map-through-a-subgroup]].
+
+  For $B=s(C)hK$ the containing coset is $C$ and the second coordinate is $hK$. Starting with $B$ instead, translating back recovers $B$. Thus the maps are inverses. Keeping a representative of $hK$ too yields [[grp.cosets.transversal-product]]. For finitely many coarse cosets the choices are finite, as in [[x.grp.cosets.index.04]]. For an arbitrary coset space the construction uses a transversal.
 source:
   path: lessons/groups/cosets/03-index.md
   first: 184
@@ -23,9 +20,41 @@ source_proof_group:
 - grp.cosets.index-multiplicative.proof-refine-the-partition
 - grp.cosets.index-multiplicative.proof-divide-orders
 references:
+- grp.cosets.coset-map-through-a-subgroup
+- grp.cosets.index-multiplicative
+- grp.cosets.index-multiplicative.proof-divide-orders
+- grp.cosets.index-multiplicative.proof-refine-the-partition
+- grp.cosets.index-multiplicative.proof-uniform-fibres
+- grp.cosets.pair-two-towers-of-index-six
 - grp.cosets.transversal-product
+- x.grp.cosets.index.04
+title: Three routes to the tower law
+gist: Refining a partition and coordinating its fibres give inverse bijections, while dividing orders needs
+  a finite group.
+compares:
 - grp.cosets.index-multiplicative.proof-refine-the-partition
 - grp.cosets.index-multiplicative.proof-divide-orders
-- grp.cosets.index-multiplicative
-- grp.cosets.pair-two-towers-of-index-six
-- x.grp.cosets.index.04
+- grp.cosets.index-multiplicative.proof-uniform-fibres
+requires:
+- atom: grp.cosets.index-multiplicative
+  capability: read
+  reason: This is the common conclusion.
+- atom: grp.cosets.coset-map-through-a-subgroup
+  capability: apply
+  reason: Identify the fibre over each coarse coset.
+- atom: grp.cosets.index-multiplicative.proof-refine-the-partition
+  capability: read
+  reason: Compare the direction of the displayed bijection.
+- atom: grp.cosets.index-multiplicative.proof-uniform-fibres
+  capability: read
+  reason: Interpret the second coordinate.
+- atom: grp.cosets.index-multiplicative.proof-divide-orders
+  capability: read
+  reason: Distinguish the role of finiteness.
+parts:
+- id: division
+  title: Dividing finite orders
+  reason: The shortest calculation makes the restriction on the group visible.
+- id: maps
+  title: Two directions of one bijection
+  reason: Writing both maps with the same representatives explains their agreement.

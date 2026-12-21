@@ -1,0 +1,46 @@
+id: grp.cosets.coset-map-through-a-subgroup
+kind: statement
+cluster: cosets
+status: draft
+title: The coset map through a subgroup
+gist: A coset of the larger subgroup contains a copy of the smaller coset space.
+requires:
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: Both domain and codomain consist of left cosets.
+- atom: grp.cosets.coset-map
+  capability: read
+  reason: Forgetting a finer coset retains its representative.
+relations:
+- relation: specialises
+  target: grp.actions.maps-between-coset-spaces
+  reason: This is the map of coset spaces taking the identity coset to the identity coset.
+- relation: illuminates
+  target: grp.cosets.index-multiplicative
+  reason: Counting the fibres gives the second factor in the tower.
+- relation: illuminates
+  target: grp.cosets.index-multiplicative.proof-refine-the-partition
+  reason: The fine cosets in each coarse coset constitute exactly one fibre.
+source:
+  path: docs/commissions/uniform-fibres-atoms-round-2.md
+  original: true
+parts:
+- id: map
+  title: Forgetting a distinction
+  reason: Containment suggests retaining a representative while enlarging its subgroup.
+- id: coordinates
+  title: Coordinates in one fibre
+  reason: Once the fibre has been identified, translation compares it with a fixed set.
+body: |-
+  *Forgetting a distinction*
+
+  Let $K\le H\le G$. There is a well-defined surjection
+  $$\rho:G/K\longrightarrow G/H,\qquad xK\longmapsto xH.$$
+  For $g\in G$ its fibre over $gH$ is the collection of all left $K$-cosets contained in $gH$.
+
+  *Coordinates in one fibre*
+
+  The map
+  $$H/K\longrightarrow\rho^{-1}(\{gH\}),\qquad hK\longmapsto ghK$$
+  is a bijection. Its inverse sends $xK$ to $g^{-1}xK$. The fibre depends only on the coset $gH$. The coordinates can depend on $g$. For instance replacing $g$ by $gu$ with $u\in H\setminus K$ changes the image of $K$ from $gK$ to $guK$.
+references: []

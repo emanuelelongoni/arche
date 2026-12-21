@@ -3,7 +3,7 @@ kind: statement
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proposition (the image of a subgroup in a quotient).** Let $N \trianglelefteq G$, let $\pi : G \to G/N$ be the projection, and let $H \le G$. Let $\rho : H \to G/N$ be the restriction of $\pi$ to $H$, so $\rho(h) = hN$. Then:
+  Let $N \trianglelefteq G$, let $\pi : G \to G/N$ be the projection, and let $H \le G$. Let $\rho : H \to G/N$ be the restriction of $\pi$ to $H$, so $\rho(h) = hN$. Then:
 
   1. $\rho$ is a homomorphism, and $\ker \rho = H \cap N$.
   2. The preimage under $\pi$ of the image $\rho(H) = \lbrace hN : h \in H \rbrace$ is $HN$. So $HN$ is a subgroup of $G$ that contains $N$, and $HN = NH$.
@@ -13,3 +13,21 @@ source:
   first: 140
   last: 146
 references: []
+title: The image of a subgroup in a quotient
+gist: Restricting the projection $G \to G/N$ to a subgroup $H$ gives a homomorphism with kernel $H \cap N$ and image
+  $HN/N$.
+requires:
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: The map $\rho$ is the projection onto $G/N$ with its domain cut down to $H$.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: Part 2 takes the preimage under the projection of the image of $H$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The preimage is named as the set $HN$ of products.
+relations:
+- relation: illuminates
+  target: grp.homs.second-isomorphism
+  reason: The first isomorphism theorem applied to the restricted projection, with the kernel and the image found
+    here, is the isomorphism of the second theorem.

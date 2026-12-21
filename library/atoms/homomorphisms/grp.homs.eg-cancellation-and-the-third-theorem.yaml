@@ -3,17 +3,27 @@ kind: example
 cluster: homomorphisms
 status: draft
 body: |-
-  **Example (the third theorem as a cancellation).** Written as
+  *The analogy*
+
+  Written as
 
   $$\frac{G/N}{M/N} \cong \frac{G}{M},$$
 
-  the third theorem looks like cancelling $N$ from a fraction, and [[grp.homs.eg-quotients-are-not-fractions]] has already set it beside the second theorem's $HN/N \cong H/(H \cap N)$ and the rule $HK/K \cong H$ for $H \le G$ and $K \trianglelefteq G$ with $H \cap K = \lbrace e \rbrace$. The analogy is a good memory aid. Here is what it gets right and what it gets wrong on the side of the third theorem.
+  the third theorem ([[grp.homs.third-isomorphism]]) looks like cancelling $N$ from a fraction, and [[grp.homs.eg-quotients-are-not-fractions]] sets it beside the second theorem's $HN/N \cong H/(H \cap N)$ and the rule $HK/K \cong H$ for $H \le G$ and $K \trianglelefteq G$ with $H \cap K = \lbrace e \rbrace$. The analogy is a good memory aid. Here is what it gets right and what it gets wrong on the side of the third theorem.
 
-  *What is a theorem.* The cancellation holds exactly in the setting of a nested pair of normal subgroups. It also holds for the indices with no normality at all: $[G:N] = [G:M]\,[M:N]$ for any chain $N \le M \le G$ ([[grp.cosets.index-multiplicative]]), which for finite groups is the identity $\tfrac{|G|}{|N|} = \tfrac{|G|}{|M|} \cdot \tfrac{|M|}{|N|}$ of fractions. And the common factor may be any normal subgroup of $G$ inside $M$: if $N$ and $N'$ are two of them, then $(G/N)/(M/N)$ and $(G/N')/(M/N')$ are both isomorphic to $G/M$, as fractions with different common factors would be equal.
+  *What is a theorem*
 
-  *What each hypothesis does.* Each hypothesis that fractions do not need is used. Without $N \le M$ the map $aN \mapsto aM$ is not defined, and the correct statement divides by $MN/N$, giving $G/MN$, not $G/M$ ([[grp.homs.false-third-without-containment]]). Without $M \trianglelefteq G$ the "fraction" $G/M$ is not a group, although the index identity survives ([[grp.homs.false-third-without-normal-middle]]). Without $N \trianglelefteq G$ the numerator $G/N$ is not a group ([[grp.homs.false-third-without-normal-bottom]]).
+  The cancellation holds exactly in the setting of a nested pair of normal subgroups. It also holds for the indices with no normality at all: $[G:N] = [G:M]\,[M:N]$ for any chain $N \le M \le G$ ([[grp.cosets.index-multiplicative]]), which for finite groups is the identity $\tfrac{|G|}{|N|} = \tfrac{|G|}{|M|} \cdot \tfrac{|M|}{|N|}$ of fractions. And the common factor may be any normal subgroup of $G$ inside $M$: if $N$ and $N'$ are two of them, then $(G/N)/(M/N)$ and $(G/N')/(M/N')$ are both isomorphic to $G/M$, as fractions with different common factors would be equal.
 
-  *Rules of fractions that fail.* (a) Multiplying back: a fraction is determined by the two fractions it splits into, $\tfrac{a}{c} = \tfrac{a}{b} \cdot \tfrac{b}{c}$. For groups, $G/N$ is not determined by $G/M$ and $M/N$. In $G = C_4 = \langle a \rangle$ with $N = \lbrace e \rbrace$ and $M = \langle a^2 \rangle$, both $G/M$ and $M/N$ have order $2$ and $G/N \cong C_4$; in $V_4$ with $N = \lbrace e \rbrace$ and $M$ any subgroup of order $2$, the same two pieces give $G/N \cong V_4$ ([[grp.homs.false-extension-determined-by-ends]]). (b) Replacing the denominator by an equal one: if $M/N \cong M'/N$ one cannot conclude $G/M \cong G/M'$. In $C_4 \times C_2 = \langle a \rangle \times \langle b \rangle$ with $N$ trivial, $M = \langle a^2 \rangle$ and $M' = \langle b \rangle$ are isomorphic, but $G/M$ is a copy of $V_4$ and $G/M'$ is cyclic of order $4$; this is item 2 of [[grp.homs.eg-quotients-are-not-fractions]]. Both quotients have order $4$. In $G/M$ every element squares to the identity, since $(a^i b^j)^2 = a^{2i} b^{2j} = a^{2i} \in M$; a group of order $4$ in which every element other than the identity has order $2$ is a copy of $V_4$, as in Case 2 of the opening pair. In $G/M'$ the class of $a$ has order $4$, because $a^k \in \langle b \rangle$ only when $4$ divides $k$, so it generates. The third theorem is about the subgroup $M$, not about its isomorphism type.
+  *What each hypothesis does*
+
+  Each hypothesis that fractions do not need is used. Without $N \le M$ the map $aN \mapsto aM$ is not defined, and the correct statement divides by $MN/N$, giving $G/MN$, not $G/M$ ([[grp.homs.false-third-without-containment]]). Without $M \trianglelefteq G$ the "fraction" $G/M$ is not a group, although the index identity survives ([[grp.homs.false-third-without-normal-middle]]). Without $N \trianglelefteq G$ the numerator $G/N$ is not a group ([[grp.homs.false-third-without-normal-bottom]]).
+
+  *Rules of fractions that fail*
+
+  (a) Multiplying back: a fraction is determined by the two fractions it splits into, $\tfrac{a}{c} = \tfrac{a}{b} \cdot \tfrac{b}{c}$. For groups, $G/N$ is not determined by $G/M$ and $M/N$. In $G = C_4 = \langle a \rangle$ with $N = \lbrace e \rbrace$ and $M = \langle a^2 \rangle$, both $G/M$ and $M/N$ have order $2$ and $G/N \cong C_4$; in $V_4$ with $N = \lbrace e \rbrace$ and $M$ any subgroup of order $2$, the same two pieces give $G/N \cong V_4$ ([[grp.homs.false-extension-determined-by-ends]]).
+
+  (b) Replacing the denominator by an equal one: if $M/N \cong M'/N$ one cannot conclude $G/M \cong G/M'$. In $C_4 \times C_2 = \langle a \rangle \times \langle b \rangle$ with $N$ trivial, $M = \langle a^2 \rangle$ and $M' = \langle b \rangle$ are isomorphic, but $G/M$ is a copy of $V_4$ and $G/M'$ is cyclic of order $4$; this is item 2 of [[grp.homs.eg-quotients-are-not-fractions]]. Both quotients have order $4$. In $G/M$ every element squares to the identity, since $(a^i b^j)^2 = a^{2i} b^{2j} = a^{2i} \in M$; a group of order $4$ in which every element other than the identity has order $2$ is a copy of $V_4$, as for $D_4$ modulo its half turn in [[grp.homs.pair-integers-mod-12-and-d4-mod-half-turn]]. In $G/M'$ the class of $a$ has order $4$, because $a^k \in \langle b \rangle$ only when $4$ divides $k$, so it generates. The third theorem is about the subgroup $M$, not about its isomorphism type.
 source:
   path: lessons/groups/homomorphisms/07-correspondence.md
   first: 436
@@ -25,3 +35,42 @@ references:
 - grp.homs.false-third-without-containment
 - grp.homs.false-third-without-normal-bottom
 - grp.homs.false-third-without-normal-middle
+- grp.homs.pair-integers-mod-12-and-d4-mod-half-turn
+- grp.homs.third-isomorphism
+title: The third theorem as a cancellation
+gist: What the picture of cancelling $N$ from $(G/N)/(M/N)$ gets right, what each hypothesis of the theorem does
+  for it, and two rules of fractions that groups do not obey.
+parts:
+- id: analogy
+  title: The analogy
+  reason: It fixes which of the three cancellations is examined.
+- id: theorem
+  title: What is a theorem
+  reason: The index identity holds with no normality, so part of the fraction picture is exact.
+- id: hypotheses
+  title: What each hypothesis does
+  reason: Each dropped hypothesis is matched with what stops being a group or a map.
+- id: failures
+  title: Rules of fractions that fail
+  reason: A quotient remembers the subgroup divided out, not only its isomorphism type.
+requires:
+- atom: grp.homs.third-isomorphism
+  capability: state
+  reason: The example examines the displayed isomorphism of its part 2 hypothesis by hypothesis.
+- atom: grp.cosets.index-multiplicative
+  capability: read
+  reason: It is the part of the cancellation that needs no normality.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The two quotients of the group of order eight are identified by the orders of their elements.
+relations:
+- relation: illuminates
+  target: grp.homs.third-isomorphism
+  reason: It reads each hypothesis of the theorem as a condition for a cancellation.
+- relation: uses
+  target: grp.homs.eg-quotients-are-not-fractions
+  reason: The second failing rule is item 2 of that example, with the orders of elements worked out here.
+- relation: uses
+  target: grp.homs.pair-integers-mod-12-and-d4-mod-half-turn
+  reason: The identification of a group of order four with every square trivial is made there for a quotient of
+    the dihedral group of order eight.

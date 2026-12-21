@@ -2,23 +2,48 @@ id: tech.slide-across-the-diamond
 kind: technique
 cluster: techniques
 status: draft
-body: 'For a subgroup H and a normal subgroup N, pass between H/(H cap N) and HN/N: the image of H in
-  G/N is a copy of H with H cap N collapsed.'
+body: |-
+  *When to use it*
+
+  A subgroup and a normal subgroup, neither containing the other, and a question about the part of one that survives modulo the other.
+
+  *The method*
+
+  Let $H \le G$ and $N \trianglelefteq G$. By part 4 of [[grp.homs.second-isomorphism]], the rule $h(H \cap N) \mapsto hN$ is an isomorphism from $H/(H \cap N)$ onto $HN/N$. The move is to replace one of these two groups by the other.
+
+  (a) From $H$ to the quotient. The image of $H$ in $G/N$ is $HN/N$, and it is a copy of $H$ with $H \cap N$ collapsed. So what is known about quotients of $H$ is known about the image of $H$ in $G/N$.
+
+  (b) From the quotient to $H$. A question about the subgroup $HN/N$ of $G/N$ becomes a question about $H$ and its normal subgroup $H \cap N$, which are often smaller or better known than $HN$.
+
+  For finite groups the two sides have the same order: $|HN|/|N| = |H|/|H \cap N|$.
+
+  *What to check*
+
+  (a) That $N$ is normal in $G$, or at least that $H$ normalises $N$ (part 5 of [[grp.homs.second-isomorphism]]).
+
+  (b) Which pair of sides is compared. The isomorphism is between $H/(H \cap N)$ and $HN/N$. The other pair, $HN/H$ and $N/(H \cap N)$, need not even consist of groups ([[grp.homs.false-diamond-other-side]]).
+
+  (c) That the intersection has not been dropped. The image of $H$ is $H/(H \cap N)$ and not $H$ ([[grp.homs.false-hn-over-n-is-h]]).
+
+  *In use*
+
+  In [[grp.homs.eg-gcd-and-lcm]] the input is $H = a\mathbb{Z}$ and $N = b\mathbb{Z}$ in $\mathbb{Z}$; sliding gives an isomorphism between $d\mathbb{Z}/b\mathbb{Z}$ and $a\mathbb{Z}/m\mathbb{Z}$, where $d$ and $m$ are the greatest common divisor and the least common multiple, and comparing orders gives $dm = ab$. In the remarks of [[grp.homs.complement-copies-quotient.proof-from-the-diamond]] the input is a subgroup $H$ with $H \cap K$ trivial, and sliding gives $HK/K \cong H/\lbrace e \rbrace$, a copy of $H$.
 source:
   path: lessons/techniques/registry.yaml
 details:
   id: tech.slide-across-the-diamond
   name: Slide across the diamond
-  move: 'For a subgroup H and a normal subgroup N, pass between H/(H cap N) and HN/N: the image of H in
-    G/N is a copy of H with H cap N collapsed.'
-  cue: A subgroup and a normal subgroup, neither containing the other, and a question about the part of
-    one that survives modulo the other.
+  move: 'For a subgroup H and a normal subgroup N, pass between H/(H cap N) and HN/N: the image of H in G/N is a
+    copy of H with H cap N collapsed.'
+  cue: A subgroup and a normal subgroup, neither containing the other, and a question about the part of one that
+    survives modulo the other.
   instances:
   - grp.homs.second-isomorphism
   - grp.permutations.alternating-group
   - grp.solvable.closure-properties
   - grp.series.jordan-holder
   - grp.homs.butterfly
+  - grp.homs.complement-copies-quotient.proof-from-the-diamond
   near:
   - tech.multiply-by-a-normal-subgroup
   - tech.apply-dedekind-modular-law
@@ -29,7 +54,12 @@ requires:
   capability: read
   reason: Gives the isomorphism identifying a subgroup modulo its intersection with the corresponding image in the
     quotient.
-references: []
+references:
+- grp.homs.complement-copies-quotient.proof-from-the-diamond
+- grp.homs.eg-gcd-and-lcm
+- grp.homs.false-diamond-other-side
+- grp.homs.false-hn-over-n-is-h
+- grp.homs.second-isomorphism
 relations:
 - relation: catalogue-instance
   target: grp.homs.butterfly
@@ -58,3 +88,36 @@ relations:
 - relation: confusable-with
   target: tech.restrict-and-project-a-series
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: catalogue-instance
+  target: grp.homs.complement-copies-quotient.proof-from-the-diamond
+  reason: Its remarks obtain the corollary from the second isomorphism theorem with trivial intersection.
+- relation: contrasts-with
+  target: grp.homs.false-diamond-other-side
+  reason: The move applies to one pair of opposite sides of the diamond only.
+- relation: contrasts-with
+  target: grp.homs.false-hn-over-n-is-h
+  reason: The claim is the move with the intersection forgotten.
+- relation: illuminates
+  target: grp.homs.eg-gcd-and-lcm
+  reason: That example is the move in the integers, ending in a comparison of orders.
+title: Sliding across the diamond
+gist: A question about the image of $H$ in $G/N$ is moved to the quotient $H/(H \cap N)$ of $H$, or back, by the
+  second isomorphism theorem.
+grain: move
+parts:
+- id: cue
+  title: When to use it
+  reason: Neither subgroup contains the other, so neither the correspondence nor a plain quotient applies.
+- id: method
+  title: The method
+  reason: One isomorphism is read in its two directions.
+- id: check
+  title: What to check
+  reason: Each check is paired with the false statement made by skipping it.
+- id: use
+  title: In use
+  reason: Two occurrences, with what goes in and what comes out.
+steps:
+- id: slide
+  output: $H/(H \cap N) \cong HN/N$ by $h(H \cap N) \mapsto hN$, and a statement about one group is transferred
+    to the other.

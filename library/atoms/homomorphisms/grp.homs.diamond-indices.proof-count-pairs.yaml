@@ -3,11 +3,21 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof of the index formulas for finite subgroups: count the pairs.**
+  *The idea*
 
-  *Idea.* Multiplication sends the $|H|\,|K|$ pairs $(h, k)$ onto $HK$, and every element of $HK$ is hit by the same number of pairs, namely $|H \cap K|$.
+  Multiplication sends the $|H|\,|K|$ pairs $(h, k)$ onto $HK$, and every element of $HK$ is hit by the same number of pairs, namely $|H \cap K|$.
 
-  Let $H$ and $K$ be finite. Consider the map $\mu : H \times K \to HK$, $\mu(h, k) = hk$; it is onto by the definition of $HK$. Fix $x = h_0k_0 \in HK$. For $y \in H \cap K$ the pair $(h_0y,\ y^{-1}k_0)$ lies in $H \times K$ and has product $h_0yy^{-1}k_0 = x$; distinct $y$ give distinct first entries $h_0y$. Conversely, if $hk = x = h_0k_0$, put $y = h_0^{-1}h$. Then $y \in H$, and $y = k_0k^{-1} \in K$, so $y \in H \cap K$, with $h = h_0y$ and $k = y^{-1}k_0$. So the pairs with product $x$ are exactly the $|H \cap K|$ pairs $(h_0y, y^{-1}k_0)$ ([[grp.cosets.product-fibres]]). Counting the pairs of $H \times K$ once directly and once by their products gives $|H|\,|K| = |HK|\,|H \cap K|$, which is the formula for $|HK|$. If $HK$ is a subgroup, then $[HK : K] = |HK| / |K| = |H| / |H \cap K| = [H : H \cap K]$ by Lagrange's theorem ([[grp.cosets.lagrange]]), which is the equality of indices. $\blacksquare$
+  *The argument*
+
+  Let $H$ and $K$ be finite subgroups of a group $G$.
+
+  *Step 1.* Multiplication maps $H \times K$ onto $HK$. Consider the map $\mu : H \times K \to HK$, $\mu(h, k) = hk$; it is onto by the definition of $HK$.
+
+  *Step 2.* Each element of $HK$ is the product of exactly $|H \cap K|$ pairs. Fix $x = h_0k_0 \in HK$. For $y \in H \cap K$ the pair $(h_0y,\ y^{-1}k_0)$ lies in $H \times K$ and has product $h_0yy^{-1}k_0 = x$; distinct $y$ give distinct first entries $h_0y$. Conversely, if $hk = x = h_0k_0$, put $y = h_0^{-1}h$. Then $y \in H$, and $y = k_0k^{-1} \in K$, so $y \in H \cap K$, with $h = h_0y$ and $k = y^{-1}k_0$. So the pairs with product $x$ are exactly the $|H \cap K|$ pairs $(h_0y, y^{-1}k_0)$ ([[grp.cosets.product-fibres]]).
+
+  *Step 3.* $|H|\,|K| = |HK|\,|H \cap K|$. Counting the pairs of $H \times K$ once directly and once by their products gives $|H|\,|K| = |HK|\,|H \cap K|$, which is the formula for $|HK|$.
+
+  *Step 4.* If $HK$ is a subgroup, then $[HK : K] = [H : H \cap K]$. If $HK$ is a subgroup, then $[HK : K] = |HK| / |K| = |H| / |H \cap K| = [H : H \cap K]$ by Lagrange's theorem ([[grp.cosets.lagrange]]), which is the equality of indices. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/06-second-isomorphism.md
   first: 296
@@ -31,3 +41,56 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Convert the finite cardinality formula to the equality of the two indices when HK is a subgroup.
+- atom: grp.cosets.product-fibres
+  capability: read
+  reason: It is the statement of what the pairs with one product are, which the second step proves again.
+title: Counting the pairs with a given product
+gist: Each element of $HK$ is the product of exactly $|H \cap K|$ pairs, so counting $H \times K$ by products gives
+  the size of $HK$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The fibres of multiplication are found by hand, since multiplication is not a homomorphism.
+steps:
+- id: s1
+  title: The multiplication map
+  output: '$\mu : H \times K \to HK$, $\mu(h,k) = hk$, is onto.'
+- id: s2
+  title: Its fibres
+  output: Each fibre of $\mu$ has exactly $|H \cap K|$ elements.
+  after:
+  - s1
+- id: s3
+  title: Counting two ways
+  output: $|H|\,|K| = |HK|\,|H \cap K|$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: The indices
+  output: 'If $HK$ is a subgroup, $[HK:K] = [H : H \cap K]$.'
+  after:
+  - s3
+hypotheses:
+- hypothesis: H and K are subgroups of G
+  used_in:
+  - s2
+  - s4
+  note: s2 uses closure of H and of K under products and inverses to stay inside H × K and to place y in both; s4
+    applies Lagrange to K in HK and to H ∩ K in H.
+- hypothesis: H and K are finite
+  used_in:
+  - s3
+  - s4
+  note: s3 counts a finite set in two ways; s4 divides orders.
+- hypothesis: HK is a subgroup (second assertion only)
+  used_in:
+  - s4
+techniques:
+- atom: tech.count-by-fibres
+  citation: The set of pairs is counted by the fibres of multiplication, all of one size.
+  span:
+  - s1
+  - s3

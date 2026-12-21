@@ -3,13 +3,25 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof of the proposition on the image of a subgroup: read off the kernel, then pull the image back.**
+  *The idea*
 
-  *Idea.* The map $h \mapsto hN$ is the projection with its domain cut down to $H$, so its kernel is the part of $N$ inside $H$. Pulling its image back to $G$ adds the whole kernel $N$ of the projection, which turns $H$ into $HN$.
+  The map $h \mapsto hN$ is the projection with its domain cut down to $H$, so its kernel is the part of $N$ inside $H$. Pulling its image back to $G$ adds the whole kernel $N$ of the projection, which turns $H$ into $HN$.
 
-  1. For $h, h' \in H$, $\rho(hh') = hh'N = (hN)(h'N) = \rho(h)\rho(h')$ by the definition of the product in $G/N$, so $\rho$ is a homomorphism. Next, $\rho(h)$ is the identity $N$ of $G/N$ exactly when $hN = N$, that is when $h \in N$ ([[grp.cosets.coset-equality]]). Since $h$ ranges over $H$, $\ker \rho = H \cap N$.
-  2. The image $\rho(H)$ is the set $\pi(H)$. By part 1 of [[grp.homs.image-preimage-formulas]], applied to $\pi$, whose kernel is $N$ ([[grp.homs.canonical-projection]]), the preimage $\pi^{-1}(\pi(H))$ is $HN$, and also $NH$; so $HN = NH$. The set $\pi(H)$ is a subgroup of $G/N$, being the image of a subgroup under a homomorphism ([[grp.homs.kernel-image-subgroups]]). Its preimage is therefore a subgroup of $G$ that contains $\ker \pi = N$ ([[grp.homs.preimage-of-subgroup]]).
-  3. $N$ is normal in $G$ and $N \le HN \le G$, so $N \trianglelefteq HN$ ([[grp.cosets.normality-is-relative]]). The group $HN/N$ consists of the cosets $xN$ with $x \in HN$. Write $x = hn$ with $h \in H$ and $n \in N$; then $xN = h(nN) = hN = \rho(h)$. Conversely each $\rho(h) = hN$ is the coset of the element $h = he$ of $HN$. So $\rho(H)$ and $HN/N$ are the same set of cosets, multiplied by the same rule. $\blacksquare$
+  *The argument*
+
+  Let $N \trianglelefteq G$ with projection $\pi : G \to G/N$, let $H \le G$, and let $\rho : H \to G/N$, $\rho(h) = hN$, be the restriction of $\pi$ to $H$.
+
+  *Step 1.* $\rho$ is a homomorphism. For $h, h' \in H$, $\rho(hh') = hh'N = (hN)(h'N) = \rho(h)\rho(h')$ by the definition of the product in $G/N$.
+
+  *Step 2.* $\ker \rho = H \cap N$. The value $\rho(h)$ is the identity $N$ of $G/N$ exactly when $hN = N$, that is when $h \in N$ ([[grp.cosets.coset-equality]]). Since $h$ ranges over $H$, $\ker \rho = H \cap N$. With Step 1 this is part 1.
+
+  *Step 3.* The preimage under $\pi$ of $\rho(H)$ is $HN$, and $HN = NH$. The image $\rho(H)$ is the set $\pi(H)$. By part 1 of [[grp.homs.image-preimage-formulas]], applied to $\pi$, whose kernel is $N$ ([[grp.homs.canonical-projection]]), the preimage $\pi^{-1}(\pi(H))$ is $HN$, and also $NH$; so $HN = NH$.
+
+  *Step 4.* $HN$ is a subgroup of $G$ that contains $N$. The set $\pi(H)$ is a subgroup of $G/N$, being the image of a subgroup under a homomorphism ([[grp.homs.kernel-image-subgroups]]). Its preimage is therefore a subgroup of $G$ that contains $\ker \pi = N$ ([[grp.homs.preimage-of-subgroup]]). With Step 3 this is part 2.
+
+  *Step 5.* $N \trianglelefteq HN$. The subgroup $N$ is normal in $G$ and $N \le HN \le G$, so $N \trianglelefteq HN$ ([[grp.cosets.normality-is-relative]]).
+
+  *Step 6.* $\rho(H)$ is the whole of $HN/N$. The group $HN/N$ consists of the cosets $xN$ with $x \in HN$. Write $x = hn$ with $h \in H$ and $n \in N$; then $xN = h(nN) = hN = \rho(h)$. Conversely each $\rho(h) = hN$ is the coset of the element $h = he$ of $HN$. So $\rho(H)$ and $HN/N$ are the same set of cosets, multiplied by the same rule. With Step 5 this is part 3. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/06-second-isomorphism.md
   first: 184
@@ -44,19 +56,17 @@ references:
 - grp.homs.preimage-of-subgroup
 annotations:
   uses_note:
-  - '[[grp.cosets.coset-equality]], [[grp.homs.canonical-projection]], [[grp.homs.image-preimage-formulas]],
-    [[grp.homs.kernel-image-subgroups]], [[grp.homs.preimage-of-subgroup]], [[grp.cosets.normality-is-relative]].'
+  - '[[grp.cosets.coset-equality]], [[grp.homs.canonical-projection]], [[grp.homs.image-preimage-formulas]], [[grp.homs.kernel-image-subgroups]],
+    [[grp.homs.preimage-of-subgroup]], [[grp.cosets.normality-is-relative]].'
   packaging:
   - Direct.
 requires:
 - atom: grp.homs.canonical-projection
   capability: apply
-  reason: Use the subgroup-restricted quotient projection with original kernel N and identify its homomorphism
-    rule.
+  reason: Use the subgroup-restricted quotient projection with original kernel N and identify its homomorphism rule.
 - atom: grp.cosets.coset-equality
   capability: apply
-  reason: Identify elements of the restricted kernel and reduce each coset of an element hn to the coset of
-    h.
+  reason: Identify elements of the restricted kernel and reduce each coset of an element hn to the coset of h.
 - atom: grp.homs.image-preimage-formulas
   capability: apply
   reason: Pull back the image of the subgroup by multiplying it by the full kernel in either order.
@@ -69,3 +79,62 @@ requires:
 - atom: grp.cosets.normality-is-relative
   capability: apply
   reason: Restrict ambient normality of N to the preimage subgroup HN.
+title: Reading off the kernel and pulling the image back
+gist: The kernel of $h \mapsto hN$ is found by the test for the identity coset, and $HN$ appears as the preimage
+  of the image.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The three parts of the proposition are reached in order, the second by a preimage and not by multiplying
+    products.
+steps:
+- id: s1
+  title: The restriction is a homomorphism
+  output: $\rho$ is a homomorphism.
+- id: s2
+  title: Its kernel
+  output: $\ker\rho = H \cap N$.
+  after:
+  - s1
+- id: s3
+  title: The preimage of its image
+  output: $\pi^{-1}(\rho(H)) = HN = NH$.
+- id: s4
+  title: The preimage is a subgroup
+  output: $HN$ is a subgroup of $G$ that contains $N$.
+  after:
+  - s3
+- id: s5
+  title: Normality inside the product
+  output: $N \trianglelefteq HN$.
+  after:
+  - s4
+- id: s6
+  title: Its image
+  output: $\rho(H) = HN/N$.
+  after:
+  - s5
+hypotheses:
+- hypothesis: N is a normal subgroup of G
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  - s6
+  note: 'Every step works in the group G/N or with its projection: s1 uses its product, s2 its identity, s3 and
+    s4 the projection as a homomorphism with kernel N, s5 restricts the normality, s6 names the group HN/N.'
+- hypothesis: H is a subgroup of G
+  used_in:
+  - s1
+  - s4
+  note: s1 needs H closed under products for the restriction to be a map of groups; s4 needs the image of H to be
+    a subgroup. The formula of s3 holds for any subset H, and s5 and s6 use this hypothesis only through s4.
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: The equality hN = N becomes the membership of h in N.
+  span:
+  - s2

@@ -3,11 +3,27 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof of the corollary: map $H$ into the quotient instead.**
+  *The idea*
 
-  *Idea.* The map $h \mapsto hK$ on $H$ needs no checking to be a homomorphism. Its kernel is $H \cap K = \lbrace e \rbrace$ and its image is $HK/K$. An injective homomorphism onto $HK/K$ is an isomorphism, and its inverse is $\psi$.
+  The map $h \mapsto hK$ on $H$ needs no checking to be a homomorphism. Its kernel is $H \cap K = \lbrace e \rbrace$ and its image is $HK/K$. An injective homomorphism onto $HK/K$ is an isomorphism, and its inverse is $\psi$.
 
-  Let $\rho : H \to G/K$, $\rho(h) = hK$. By [[grp.homs.restriction-of-projection]], $\rho$ is a homomorphism with kernel $H \cap K = \lbrace e \rbrace$ and image $HK/K$. So $\rho$ is injective ([[grp.homs.injective-iff-trivial-kernel]]) and maps $H$ onto $HK/K$: it is an isomorphism $H \to HK/K$. Its inverse sends a coset $C$ of $K$ in $HK$ to the unique $h \in H$ with $hK = C$. An element $h'$ of $H$ lies in $C$ exactly when $h'K = C$: if $h' \in C$, then $h'K$ and $C$ are left cosets of $K$ that meet at $h'$, so they are equal ([[grp.cosets.coset]]), and if $h'K = C$ then $h' = h'e \in C$. Since $\rho$ is a bijection onto $HK/K$, $C$ therefore contains exactly one element of $H$, which is the first clause of part 2, and the inverse of $\rho$ sends $C$ to that element; that is $\psi$. The inverse of an isomorphism is an isomorphism, so $\psi$ is one. Part 1 is the case $H \cap K = \lbrace e \rbrace$ of part 1 of [[grp.homs.diamond-indices]]: there the rule $h\lbrace e \rbrace \mapsto hK$ is injective, so each coset $hK$ comes from a single coset $h\lbrace e \rbrace = \lbrace h \rbrace$. If $x = hk = h'k'$ with $h, h' \in H$ and $k, k' \in K$, then $x$ lies in both $hK$ and $h'K$, so these cosets are equal, being two left cosets of $K$ that meet ([[grp.cosets.coset]]); injectivity then gives $h = h'$, and $k = h^{-1}x = k'$. Part 3 follows: if $HK = G$ then $HK/K$ is $G/K$. Equivalently, part 4 of [[grp.homs.second-isomorphism]] with $H \cap K = \lbrace e \rbrace$ gives $H/\lbrace e \rbrace \cong HK/K$, and $H/\lbrace e \rbrace$ is a copy of $H$ by $\lbrace h \rbrace \mapsto h$. $\blacksquare$
+  *The argument*
+
+  Let $H \le G$ and $K \trianglelefteq G$ with $H \cap K = \lbrace e \rbrace$.
+
+  *Step 1.* The map $\rho : H \to G/K$, $\rho(h) = hK$, is an isomorphism from $H$ onto $HK/K$. By [[grp.homs.restriction-of-projection]], $\rho$ is a homomorphism with kernel $H \cap K = \lbrace e \rbrace$ and image $HK/K$. So $\rho$ is injective ([[grp.homs.injective-iff-trivial-kernel]]) and maps $H$ onto $HK/K$: it is an isomorphism $H \to HK/K$. Its inverse sends a coset $C$ of $K$ in $HK$ to the unique $h \in H$ with $hK = C$.
+
+  *Step 2.* Each coset of $K$ in $HK$ contains exactly one element of $H$. An element $h'$ of $H$ lies in a coset $C$ exactly when $h'K = C$: if $h' \in C$, then $h'K$ and $C$ are left cosets of $K$ that meet at $h'$, so they are equal ([[grp.cosets.coset]]), and if $h'K = C$ then $h' = h'e \in C$. Since $\rho$ is a bijection onto $HK/K$, $C$ therefore contains exactly one element of $H$, which is the first clause of part 2.
+
+  *Step 3.* $\psi$ is an isomorphism. By Steps 1 and 2 the inverse of $\rho$ sends $C$ to the one element of $H$ in $C$; that is $\psi$. The inverse of an isomorphism is an isomorphism, so $\psi$ is one. This completes part 2.
+
+  *Step 4.* Every element of $HK$ is $hk$ in exactly one way. Part 1 is the case $H \cap K = \lbrace e \rbrace$ of part 1 of [[grp.homs.diamond-indices]]: there the rule $h\lbrace e \rbrace \mapsto hK$ is injective, so each coset $hK$ comes from a single coset $h\lbrace e \rbrace = \lbrace h \rbrace$. If $x = hk = h'k'$ with $h, h' \in H$ and $k, k' \in K$, then $x$ lies in both $hK$ and $h'K$, so these cosets are equal, being two left cosets of $K$ that meet ([[grp.cosets.coset]]); injectivity then gives $h = h'$, and $k = h^{-1}x = k'$.
+
+  *Step 5.* If $HK = G$, then $G/K \cong H$. Part 3 follows: if $HK = G$ then $HK/K$ is $G/K$. $\blacksquare$
+
+  *Remarks*
+
+  Equivalently, part 4 of [[grp.homs.second-isomorphism]] with $H \cap K = \lbrace e \rbrace$ gives $H/\lbrace e \rbrace \cong HK/K$, and $H/\lbrace e \rbrace$ is a copy of $H$ by $\lbrace h \rbrace \mapsto h$.
 source:
   path: lessons/groups/homomorphisms/06-second-isomorphism.md
   first: 266
@@ -54,5 +70,68 @@ requires:
   reason: Recognise the inverse of that isomorphism as an isomorphism sending a coset to its H representative.
 - atom: grp.cosets.coset
   capability: apply
-  reason: Identify intersecting cosets and translate a representative belonging to a coset into equality of
-    the two cosets.
+  reason: Identify intersecting cosets and translate a representative belonging to a coset into equality of the
+    two cosets.
+- atom: grp.homs.diamond-indices
+  capability: apply
+  reason: Its part 1, with trivial intersection, gives the uniqueness of the factorisation.
+title: Mapping the subgroup into the quotient
+gist: The map $h \mapsto hK$ on $H$ is an injective homomorphism onto $HK/K$, and the map of the corollary is its
+  inverse.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The isomorphism is built in the direction that needs no check, and the stated map is read off as its inverse.
+- id: remarks
+  title: Remarks
+  reason: The corollary is a case of the second isomorphism theorem.
+steps:
+- id: s1
+  title: The map into the quotient
+  output: '$\rho : H \to HK/K$, $\rho(h) = hK$, is an isomorphism.'
+- id: s2
+  title: One element of the subgroup in each coset
+  output: Each coset of $K$ in $HK$ contains exactly one element of $H$.
+  after:
+  - s1
+- id: s3
+  title: The inverse
+  output: $\psi = \rho^{-1}$, so $\psi$ is an isomorphism $HK/K \to H$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Unique factorisation
+  output: Every element of $HK$ is $hk$ with $h \in H$, $k \in K$ in exactly one way.
+- id: s5
+  title: The case of the whole group
+  output: If $HK = G$, then $G/K \cong H$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: H is a subgroup of G
+  used_in:
+  - s1
+  - s4
+  note: 'Both through the result cited: the restricted projection in s1, the matching of cosets in s4.'
+- hypothesis: K is a normal subgroup of G
+  used_in:
+  - s1
+  - s2
+  - s4
+  note: s1 forms G/K. s2 and s4 use only that K is a subgroup, so that two of its left cosets that meet are equal.
+- hypothesis: H ∩ K = {e}
+  used_in:
+  - s1
+  - s4
+  note: s1 uses it as the kernel of the restricted projection; s4 as the subgroup whose cosets in H are single elements.
+- hypothesis: HK = G (part 3 only)
+  used_in:
+  - s5
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: The quotient HK/K is identified by a homomorphism defined on H, with its kernel and image computed.
+  span:
+  - s1

@@ -3,19 +3,27 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof of the index proposition: match the cosets.**
+  *The idea*
 
-  *Idea.* For two elements of $H$, lying in the same coset of $H \cap K$ is the same as lying in the same coset of $K$, because their quotient $h^{-1}h'$ is in $H$ already.
+  For two elements of $H$, lying in the same coset of $H \cap K$ is the same as lying in the same coset of $K$, because their quotient $h^{-1}h'$ is in $H$ already.
 
-  *Part 1.* For $h, h' \in H$,
+  *The argument*
+
+  Let $H$ and $K$ be subgroups of a group $G$.
+
+  *Step 1.* The rule $h(H \cap K) \mapsto hK$ is well defined and injective. For $h, h' \in H$,
 
   $$h(H \cap K) = h'(H \cap K) \iff h^{-1}h' \in H \cap K \iff h^{-1}h' \in K \iff hK = h'K ,$$
 
-  by [[grp.cosets.coset-equality]] at both ends and because $h^{-1}h' \in H$ in the middle. From left to right this says that the rule $h(H \cap K) \mapsto hK$ is well defined. From right to left it says that the rule is injective. Every $hK$ meets $H$, at $h$. Conversely, if a coset $xK$ meets $H$, say at $h$, then $h \in xK$ gives $xK = hK$. So the rule is a bijection onto the cosets of $K$ that meet $H$. Finally $HK = \bigcup_{h \in H} hK$, the union of exactly these cosets.
+  by [[grp.cosets.coset-equality]] at both ends and because $h^{-1}h' \in H$ in the middle. From left to right this says that the rule $h(H \cap K) \mapsto hK$ is well defined. From right to left it says that the rule is injective.
 
-  *Part 2.* Distinct left cosets of $K$ are disjoint ([[grp.cosets.coset]]), and by part 1 there are $[H : H \cap K]$ of them in $HK$. When $K$ is finite each has $|K|$ elements ([[grp.cosets.cosets-same-size]]). So $|HK| = [H : H \cap K]\,|K| = |H|\,|K| / |H \cap K|$ when $H$ and $K$ are finite, using $[H : H \cap K] = |H| / |H \cap K|$ ([[grp.cosets.lagrange]]).
+  *Step 2.* Its image is the set of left cosets of $K$ that meet $H$. Every $hK$ meets $H$, at $h$. Conversely, if a coset $xK$ meets $H$, say at $h$, then $h \in xK$ gives $xK = hK$. So the rule is a bijection onto the cosets of $K$ that meet $H$.
 
-  *Part 3.* If $HK$ is a subgroup, its left cosets of $K$ are the $xK$ with $x \in HK$. Each meets $H$: write $x = hk$, so that $xK = hK \ni h$. And every coset that meets $H$ lies in $HK$. So the cosets of $K$ in $HK$ are exactly the cosets of part 1, and $[HK : K] = [H : H \cap K]$. $\blacksquare$
+  *Step 3.* $HK$ is the union of these cosets. Finally $HK = \bigcup_{h \in H} hK$, the union of exactly these cosets. With Steps 1 and 2 this is part 1.
+
+  *Step 4.* $HK$ is the disjoint union of $[H : H \cap K]$ left cosets of $K$, and $|HK| = |H|\,|K| / |H \cap K|$ when $H$ and $K$ are finite. Distinct left cosets of $K$ are disjoint ([[grp.cosets.coset]]), and by Steps 1 to 3 there are $[H : H \cap K]$ of them in $HK$. When $K$ is finite each has $|K|$ elements ([[grp.cosets.cosets-same-size]]). So $|HK| = [H : H \cap K]\,|K| = |H|\,|K| / |H \cap K|$ when $H$ and $K$ are finite, using $[H : H \cap K] = |H| / |H \cap K|$ ([[grp.cosets.lagrange]]). This is part 2.
+
+  *Step 5.* If $HK$ is a subgroup, then $[HK : K] = [H : H \cap K]$. If $HK$ is a subgroup, its left cosets of $K$ are the $xK$ with $x \in HK$. Each meets $H$: write $x = hk$, so that $xK = hK \ni h$. And every coset that meets $H$ lies in $HK$. So the cosets of $K$ in $HK$ are exactly the cosets of Step 2, and $[HK : K] = [H : H \cap K]$. This is part 3. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/06-second-isomorphism.md
   first: 278
@@ -55,3 +63,68 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Substitute the ratio of finite subgroup orders for the index of the intersection in H.
+title: Matching the cosets across the diamond
+gist: Two elements of $H$ lie in one coset of $H \cap K$ exactly when they lie in one coset of $K$, and the three
+  comparisons follow from that one chain of equivalences.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: A bijection of cosets is built before anything is counted, so finiteness enters at one formula only.
+steps:
+- id: s1
+  title: One chain of equivalences
+  output: $h(H \cap K) \mapsto hK$ is a well-defined injective map on the left cosets of $H \cap K$ in $H$.
+- id: s2
+  title: The image
+  output: Its image is the set of left cosets of $K$ that meet $H$.
+  after:
+  - s1
+- id: s3
+  title: The union
+  output: $HK$ is the union of the left cosets of $K$ that meet $H$.
+  after:
+  - s2
+- id: s4
+  title: Counting the union
+  output: $HK$ is the disjoint union of $[H:H \cap K]$ left cosets of $K$; for finite $H$, $K$, $|HK| = |H|\,|K|/|H
+    \cap K|$.
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  title: Counting inside a subgroup
+  output: If $HK$ is a subgroup, $[HK:K] = [H:H \cap K]$.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: H and K are subgroups of G
+  used_in:
+  - s1
+  - s2
+  - s4
+  - s5
+  note: s1 applies the test for equal cosets to K and to H ∩ K and uses h⁻¹h′ in H; s2, s4 and s5 use that two left
+    cosets of K that meet are equal.
+- hypothesis: H and K are finite (the formula for |HK| in part 2 only)
+  used_in:
+  - s4
+- hypothesis: HK is a subgroup (part 3 only)
+  used_in:
+  - s5
+- hypothesis: Normality of H or of K
+  used_in: []
+  note: Not assumed anywhere; this is what the argument keeps of the second isomorphism theorem when nothing is
+    normal.
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: Equality of cosets of the intersection and of K both become membership of h⁻¹h′.
+  span:
+  - s1
+- atom: tech.check-well-definedness
+  citation: The left-to-right reading of the chain shows that the rule on cosets does not depend on the representative.
+  span:
+  - s1

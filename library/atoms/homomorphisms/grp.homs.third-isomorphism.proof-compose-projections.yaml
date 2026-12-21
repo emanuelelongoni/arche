@@ -3,15 +3,25 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B of the third isomorphism theorem: compose the two projections.**
+  *The idea*
 
-  *Idea.* Go from $G$ to $G/N$ and on to $(G/N)/(M/N)$. The composite is onto and kills exactly $M$, so its source divided by $M$ is its target: the map $aM \mapsto (aN)(M/N)$.
+  Go from $G$ to $G/N$ and on to $(G/N)/(M/N)$. The composite is onto and kills exactly $M$, so its source divided by $M$ is its target: the map $aM \mapsto (aN)(M/N)$.
 
-  *Part 1.* The subgroup $M/N = \pi_N(M)$ is the image of the normal subgroup $M$ under the surjective homomorphism $\pi_N : G \to G/N$, so it is normal in $G/N$ ([[grp.homs.image-of-normal-subgroup]], part 3).
+  *The argument*
 
-  *Part 2.* By part 1 there is a projection $\rho : G/N \to (G/N)/(M/N)$, surjective with kernel $M/N$ ([[grp.homs.canonical-projection]]). Let $\psi = \rho \circ \pi_N$, so $\psi(a) = (aN)(M/N)$. A composite of homomorphisms is a homomorphism ([[grp.homs.composite-of-homomorphisms]]), and a composite of surjective maps is surjective, so $\psi$ is a surjective homomorphism. Its kernel: $a \in \ker \psi$ if and only if $aN \in \ker \rho = M/N$, that is, $aN = mN$ for some $m \in M$. If $a \in M$, take $m = a$. Conversely, if $aN = mN$ with $m \in M$, then $a \in mN \subseteq M$, because $N \subseteq M$ and $M$ is closed under products. So $\ker \psi = M$. The first isomorphism theorem ([[grp.homs.first-isomorphism]]) gives the isomorphism $G/M \to (G/N)/(M/N)$, $aM \mapsto \psi(a) = (aN)(M/N)$, whose inverse is $(aN)(M/N) \mapsto aM$.
+  Let $N \le M \le G$ be a nested pair of normal subgroups, and let $\pi_N : G \to G/N$ be the projection.
 
-  *Parts 3 and 4.* As in Proof A. $\blacksquare$
+  *Step 1.* $M/N \trianglelefteq G/N$. The subgroup $M/N = \pi_N(M)$ is the image of the normal subgroup $M$ under the surjective homomorphism $\pi_N : G \to G/N$, so it is normal in $G/N$ ([[grp.homs.image-of-normal-subgroup]], part 3). This is part 1.
+
+  *Step 2.* The composite of the two projections is a surjective homomorphism $\psi : G \to (G/N)/(M/N)$. By Step 1 there is a projection $\rho : G/N \to (G/N)/(M/N)$, surjective with kernel $M/N$ ([[grp.homs.canonical-projection]]). Let $\psi = \rho \circ \pi_N$, so $\psi(a) = (aN)(M/N)$. A composite of homomorphisms is a homomorphism ([[grp.homs.composite-of-homomorphisms]]), and a composite of surjective maps is surjective, so $\psi$ is a surjective homomorphism.
+
+  *Step 3.* $\ker \psi = M$. An element $a$ lies in $\ker \psi$ if and only if $aN \in \ker \rho = M/N$, that is, $aN = mN$ for some $m \in M$. If $a \in M$, take $m = a$. Conversely, if $aN = mN$ with $m \in M$, then $a \in mN \subseteq M$, because $N \subseteq M$ and $M$ is closed under products. So $\ker \psi = M$.
+
+  *Step 4.* The rule $aM \mapsto (aN)(M/N)$ is an isomorphism from $G/M$ onto $(G/N)/(M/N)$. The first isomorphism theorem ([[grp.homs.first-isomorphism]]) applied to $\psi$ gives the isomorphism $G/M \to (G/N)/(M/N)$, $aM \mapsto \psi(a) = (aN)(M/N)$, whose inverse is $(aN)(M/N) \mapsto aM$. Following $\rho$ by this inverse gives the map $\varphi : G/N \to G/M$, $\varphi(aN) = aM$: it is a surjective homomorphism, being a composite of two, and its kernel is $\ker \rho = M/N$, because the inverse is injective. This is part 2.
+
+  *Step 5.* $[G/N : M/N] = [G : M]$, and for finite $G$ both are computed from orders. Isomorphic groups have the same cardinality, and the order of a quotient group is the index ([[grp.cosets.quotient-group]]): $[G/N : M/N] = |(G/N)/(M/N)| = |G/M| = [G:M]$. If $G$ is finite, Lagrange's theorem ([[grp.cosets.lagrange]]) gives $|G/M| = |G|/|M|$, $|G/N| = |G|/|N|$ and $|M/N| = |M|/|N|$. This is part 3.
+
+  *Step 6.* The relative form holds. Let $N \trianglelefteq G$ and $N \le K \le L \le G$ with $K \trianglelefteq L$. Since $N \trianglelefteq G$ and $N \le L$, also $N \trianglelefteq L$ ([[grp.cosets.normality-is-relative]]). So $N \le K$ is a nested pair of normal subgroups of the group $L$, and Steps 1 to 5, applied with $L$ in place of $G$ and $K$ in place of $M$, give the relative form. This is part 4. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/07-correspondence.md
   first: 400
@@ -32,6 +42,9 @@ cited_uses:
 proves: grp.homs.third-isomorphism
 scope_review: reconciled
 references:
+- grp.cosets.lagrange
+- grp.cosets.normality-is-relative
+- grp.cosets.quotient-group
 - grp.homs.canonical-projection
 - grp.homs.composite-of-homomorphisms
 - grp.homs.first-isomorphism
@@ -54,8 +67,8 @@ requires:
   reason: Form the surjective composite and compute its kernel by testing whether the first image lies in M/N.
 - atom: grp.homs.first-isomorphism
   capability: apply
-  reason: Identify the quotient by the computed kernel with the target of the composite, whose inverse gives
-    the map between the iterated quotient and G/M.
+  reason: Identify the quotient by the computed kernel with the target of the composite, whose inverse gives the
+    map between the iterated quotient and G/M.
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: Read the index from the cardinality of its quotient in the common consequences.
@@ -65,3 +78,78 @@ requires:
 - atom: grp.cosets.normality-is-relative
   capability: apply
   reason: Work in the intermediate subgroup for the relative assertion.
+title: Composing the two projections
+gist: The composite $G \to G/N \to (G/N)/(M/N)$ is onto with kernel $M$, so the first isomorphism theorem identifies
+  its target with $G/M$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: No map is defined on cosets; the price is that $M/N$ must be known to be normal before the second projection
+    exists.
+steps:
+- id: s1
+  title: The image of a normal subgroup
+  output: $M/N \trianglelefteq G/N$.
+- id: s2
+  title: The composite
+  output: '$\psi = \rho \circ \pi_N : G \to (G/N)/(M/N)$ is a surjective homomorphism.'
+  after:
+  - s1
+- id: s3
+  title: Its kernel
+  output: $\ker\psi = M$.
+  after:
+  - s2
+- id: s4
+  title: The first isomorphism theorem
+  output: $aM \mapsto (aN)(M/N)$ is an isomorphism $G/M \to (G/N)/(M/N)$; its inverse after $\rho$ is $\varphi(aN)
+    = aM$, surjective with kernel $M/N$.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: Indices
+  output: '$[G/N : M/N] = [G:M]$; for finite $G$ the three quotient orders are ratios of orders.'
+  after:
+  - s4
+- id: s6
+  title: The relative form
+  output: For $N \le K \le L \le G$ with $N \trianglelefteq G$ and $K \trianglelefteq L$, the conclusions of s1,
+    s4 and s5 hold for $K \le L$.
+  after:
+  - s1
+  - s4
+  - s5
+hypotheses:
+- hypothesis: N is a normal subgroup of G
+  used_in:
+  - s1
+  - s2
+  - s5
+  - s6
+  note: s1 and s2 use the projection onto the group G/N; s5 reads the order of G/N as an index; s6 restricts the
+    normality of N to L.
+- hypothesis: M is a normal subgroup of G
+  used_in:
+  - s1
+  - s5
+  note: s1 pushes the normality of M forward along the projection, and without it the second projection of s2 does
+    not exist; s5 reads the order of the group G/M as the index of M. In s4 the group G/M appears as G modulo the
+    kernel of the composite.
+- hypothesis: N is contained in M
+  used_in:
+  - s1
+  - s3
+  - s5
+  note: s3 uses it to pass from aN = mN to a in M; s1 and s5 use it to read the image of M as the quotient M/N.
+- hypothesis: 'For part 4: N ≤ K ≤ L ≤ G and K is normal in L'
+  used_in:
+  - s6
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: A surjective homomorphism out of G is built and its kernel is computed to be M.
+  span:
+  - s2
+  - s4

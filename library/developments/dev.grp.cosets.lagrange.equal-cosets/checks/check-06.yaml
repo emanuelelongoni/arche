@@ -1,0 +1,27 @@
+id: dev.grp.cosets.lagrange.equal-cosets.check-06
+development: dev.grp.cosets.lagrange.equal-cosets
+about:
+  atom: grp.cosets.lagrange.proof-cosets-equal-size
+capability: reconstruct
+form: order
+question: |-
+  Let $G$ be a finite group and $H \le G$, and let $m$ be the number of left cosets of $H$. The five lines below, put in the right order, are the proof of $|G| = m \cdot |H|$ as this development has told it. Give each line its position.
+order:
+  items:
+  - 'Translation $h \mapsto ah$ is a bijection from $H$ onto $aH$. So each of these fibres has exactly $|H|$ elements.'
+  - 'Since $\pi$ is onto, that image is all of $G/H$, which has $m$ elements. So $|G| = m \cdot |H|$.'
+  - 'Let $\pi : G \to G/H$ be the map $\pi(g) = gH$. It is onto, because every left coset is $gH$ for some $g$.'
+  - 'Counting by uniform fibres, $|G|$ is $|H|$ times the number of elements of the image of $\pi$.'
+  - 'By the criterion for equal cosets, $bH = aH$ exactly when $b \in aH$. So the fibre of $\pi$ over the point $aH$ is the subset $aH$ of $G$.'
+  answer: [2, 4, 0, 3, 1]
+explanation: |-
+  The order is: name the map $\pi$; its fibres are the cosets; each fibre has $|H|$ elements; count by uniform fibres; the image is $G/H$.
+
+  Each line needs the one before it. The fibres cannot be described before the map is named. "Each of these fibres" refers to the fibres just identified as the cosets $aH$. The counting principle can be applied only once every fibre is known to have $|H|$ elements, and "that image" is the image the count has just mentioned. The first two lines are the work of sections 1 and 2, where the subgroup conditions are used. The third is section 3, which uses only that $G$ is a group. Finiteness enters in the fourth.
+lean:
+  path: lean/Arche/Developments/LagrangeEqualCosets/Check06.lean
+  declaration: Arche.Developments.LagrangeEqualCosets.Check06.certificate
+  scope: "Any finite group G and subgroup H, with π the map QuotientGroup.mk onto G ⧸ H. The five lines are proved in the keyed order, each from the earlier ones: π is onto; its fibre over π(a) is aH; h ↦ ah is a bijection of H with aH, so each fibre has |H| elements; |G| = |H|·|range π| by a counting lemma for maps with uniform fibres proved in the file; range π is everything, so |G| = |G ⧸ H|·|H|. No Mathlib form of Lagrange's theorem is used. That no other order of the five lines is a proof is a matter of reading the lines and is not certified."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

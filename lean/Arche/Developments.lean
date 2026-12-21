@@ -1,3 +1,12 @@
+import Arche.Developments.LagrangeEqualCosets.Check01
+import Arche.Developments.LagrangeEqualCosets.Check02
+import Arche.Developments.LagrangeEqualCosets.Check03
+import Arche.Developments.LagrangeEqualCosets.Check04
+import Arche.Developments.LagrangeEqualCosets.Check05
+import Arche.Developments.LagrangeEqualCosets.Check06
+import Arche.Developments.LagrangeEqualCosets.Check07
+import Arche.Developments.LagrangeEqualCosets.Check08
+import Arche.Developments.LagrangeEqualCosets.Check09
 import Arche.Developments.ProductFormulaAmbiguity.Check01
 import Arche.Developments.ProductFormulaAmbiguity.Check02
 import Arche.Developments.ProductFormulaAmbiguity.Check03

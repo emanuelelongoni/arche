@@ -1,0 +1,29 @@
+id: dev.grp.cosets.lagrange.equal-cosets.check-05
+development: dev.grp.cosets.lagrange.equal-cosets
+about:
+  atom: grp.order.uniform-fibres
+capability: state
+form: blanks
+question: |-
+  Complete the statement of part 2, without looking back at it.
+blanks:
+  text: |-
+    Let $f : X \to Y$ be a map of finite sets, and suppose that every non-empty fibre of $f$ has exactly $m$ elements. Then $|X| = m \cdot$ {{1}}. In particular $m$ divides {{2}}.
+  items:
+  - options: ['$|Y|$', '$|f(X)|$', '$|X|$']
+    answer: 1
+  - options: ['$|X|$', '$|Y|$', '$|f(X)|$']
+    answer: 0
+explanation: |-
+  $|X| = m \cdot |f(X)|$, and so $m$ divides $|X|$. The count runs over the image and not over $Y$, because the points of $Y$ outside the image have empty fibres and contribute nothing.
+
+  The other options fail for small maps. Let $X$ have two elements. If $f$ is an injection into a set $Y$ of three elements, then $m = 1$ and $|X| = 2$, while $m \cdot |Y| = 3$. If $f$ is a constant map to a set $Y$ of three elements, then $m = 2$ and $|f(X)| = 1$: here $m \cdot |X| = 4$ is not $|X|$, and $m = 2$ divides neither $|Y| = 3$ nor $|f(X)| = 1$.
+
+  For the map $\pi : G \to G/H$ of this development the distinction between $Y$ and the image disappears, because $\pi$ is onto.
+lean:
+  path: lean/Arche/Developments/LagrangeEqualCosets/Check05.lean
+  declaration: Arche.Developments.LagrangeEqualCosets.Check05.certificate
+  scope: "Any map of finite types: if every fibre over the image has m elements then |X| = m·|f(X)| and m divides |X|. Each wrong option is refuted by an explicit map Fin 2 → Fin 3 (an injection with m = 1, a constant map with m = 2)."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

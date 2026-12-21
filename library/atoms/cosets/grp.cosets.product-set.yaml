@@ -3,13 +3,19 @@ kind: definition
 cluster: cosets
 status: draft
 body: |-
-  **Definition and proposition (products of subsets).** For subsets $S$ and $T$ of $G$, their *product* is the set $ST = \lbrace st : s \in S,\ t \in T \rbrace$, and the *inverse* of $S$ is $S^{-1} = \lbrace s^{-1} : s \in S \rbrace$. For $g \in G$ write $gS$ for $\lbrace g \rbrace S$ and $Sg$ for $S \lbrace g \rbrace$. Then, for all subsets $S$, $T$, $U$ of $G$ and every subgroup $H$:
+  **Definition and proposition (products of subsets).** Throughout, $G$ is a group.
+
+  *Part 1. The product and the inverse of subsets.* Products of elements extend to products of whole subsets, which is the language in which a product of two subgroups is stated. For subsets $S$ and $T$ of $G$, their *product* is the set $ST = \lbrace st : s \in S,\ t \in T \rbrace$, and the *inverse* of $S$ is $S^{-1} = \lbrace s^{-1} : s \in S \rbrace$. For $g \in G$ write $gS$ for $\lbrace g \rbrace S$ and $Sg$ for $S \lbrace g \rbrace$.
+
+  *Part 2. Three identities.* These let products of subsets be handled like products of elements, without opening them up each time. For all subsets $S$, $T$, $U$ of $G$ and every subgroup $H$:
 
   1. $(ST)U = S(TU)$, so a product of several subsets needs no brackets;
   2. $(ST)^{-1} = T^{-1} S^{-1}$;
   3. $HH = H$ and $H^{-1} = H$.
 
-  For subgroups $H$ and $K$, the set $HK$ contains $H = He$ and $K = eK$. Say that $H$ and $K$ *permute* if $HK = KH$; this is an equality of sets and does not ask that $hk = kh$ for each $h \in H$ and $k \in K$. If $G = HK$, call this a *factorisation* of $G$; it is *exact* if moreover $H \cap K = \lbrace e \rbrace$ (some texts write $G = H \cdot K$ for an exact factorisation).
+  *Part 3. The product of two subgroups.* The case that matters most is a product of two subgroups, which is where the subset language earns its keep. For subgroups $H$ and $K$, the set $HK$ contains $H = He$ and $K = eK$.
+
+  *Part 4. Permuting subgroups and factorisations.* Two names recur when $HK$ is studied, and are fixed here. Say that $H$ and $K$ *permute* if $HK = KH$; this is an equality of sets and does not ask that $hk = kh$ for each $h \in H$ and $k \in K$. If $G = HK$, call this a *factorisation* of $G$; it is *exact* if moreover $H \cap K = \lbrace e \rbrace$ (some texts write $G = H \cdot K$ for an exact factorisation).
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 98

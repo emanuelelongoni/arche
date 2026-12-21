@@ -139,6 +139,12 @@ import Arche.Lessons.Cosets.OneWay
 import Arche.Lessons.Cosets.Poincare
 import Arche.Lessons.Cosets.PrimeIndexTwoSided
 import Arche.Lessons.Cosets.ProductFibreInverse
+import Arche.Lessons.Cosets.ProductProblem04
+import Arche.Lessons.Cosets.ProductProblem10
+import Arche.Lessons.Cosets.ProductProblem12
+import Arche.Lessons.Cosets.ProductProblem13
+import Arche.Lessons.Cosets.ProductProblem17
+import Arche.Lessons.Cosets.ProductProblem19
 import Arche.Lessons.Cosets.QuotientByCentre
 import Arche.Lessons.Cosets.QuotientGroup
 import Arche.Lessons.Cosets.SubgroupProducts

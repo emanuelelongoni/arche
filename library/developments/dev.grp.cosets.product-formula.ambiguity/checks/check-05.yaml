@@ -1,0 +1,28 @@
+id: dev.grp.cosets.product-formula.ambiguity.check-05
+development: dev.grp.cosets.product-formula.ambiguity
+about:
+  atom: grp.cosets.product-formula.proof-count-cosets-of-k-in-hk
+  step: s3
+capability: reconstruct
+form: blanks
+question: |-
+  For each $h \in H$ the coset $hK$ is a slab of $HK$. Complete the sentence.
+blanks:
+  text: |-
+    For $h, h' \in H$, the cosets $hK$ and $h'K$ are equal if and only if $h^{-1}h'$ lies in {{1}}. So the number of distinct slabs $hK$ with $h \in H$ is {{2}}.
+  items:
+  - options: ["$H \\cap K$", "$H$", "$HK$", "$\\lbrace e \\rbrace$"]
+    answer: 0
+  - options: ["$[H : H \\cap K]$", "$|H|$", "$[G : K]$", "$|H \\cap K|$"]
+    answer: 0
+explanation: |-
+  $hK = h'K$ exactly when $h^{-1}h' \in K$. Since $h^{-1}h'$ lies in $H$ in any case, this is the condition $h^{-1}h' \in H \cap K$, which says that $h$ and $h'$ lie in the same left coset of $H \cap K$ in $H$. So the slabs correspond to the cosets of $H \cap K$ in $H$, and there are $[H : H \cap K]$ of them.
+
+  The other options fail already in $S_3$. "$H$" and "$HK$" contain every $h^{-1}h'$, but with $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$ the slabs $eK$ and $(1\,2)K$ differ. "$\lbrace e \rbrace$" fails for $H = K = A_3$, where every $hK$ is $A_3$; there the slab count is $1$, while $|H| = 3$, $[G : K] = 2$ and $|H \cap K| = 3$.
+lean:
+  path: lean/Arche/Developments/ProductFormulaAmbiguity/Check05.lean
+  declaration: Arche.Developments.ProductFormulaAmbiguity.Check05.certificate
+  scope: "Any group: hK = h'K ↔ h⁻¹h' ∈ H ⊓ K for h, h' ∈ H, and the number of distinct cosets hK (h ∈ H) is K.relIndex H = [H : H ∩ K], with no finiteness assumed. Each wrong option is refuted in Equiv.Perm (Fin 3)."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

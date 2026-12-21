@@ -3,7 +3,11 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Theorem (a subgroup of smallest prime index is normal).** Let $G$ be a finite group with more than one element, and let $p$ be the smallest prime that divides $|G|$. If $H$ is a subgroup of $G$ with $[G : H] = p$, then $H$ is normal in $G$.
+  *The statement*
+
+  Let $G$ be a finite group with more than one element, and let $p$ be the smallest prime that divides $|G|$. If $H$ is a subgroup of $G$ with $[G : H] = p$, then $H$ is normal in $G$.
+
+  *Its scope*
 
   The theorem does not say that a subgroup of index $p$ exists. For $p = 2$ it says that a subgroup of index $2$ in a finite group is normal, which is [[grp.cosets.index-two-normal]] for finite groups.
 source:
@@ -16,17 +20,28 @@ relations:
 - relation: generalises
   target: grp.cosets.index-two-normal
   reason: For a finite group of even order the smallest prime dividing the order is 2, and the theorem
-    then says that a subgroup of index 2 is normal.
+    then says that a subgroup of index 2 is normal. The theorem on index 2 itself needs no finiteness.
 - relation: uses
   target: grp.actions.n-factorial
-  reason: Proof A takes the divisibility of (p-1)! by the index of the core in H from part 3 of the n!
-    theorem. Proof B does not use the n! theorem.
-- relation: generalises
-  target: grp.cosets.index-two-normal
-  reason: For a finite group of even order, 2 is the smallest prime dividing the order, so a subgroup
-    of index 2 is normal by that theorem. The theorem here needs no finiteness, and Exercise 21 shows
-    which of its proofs extends to index p.
+  reason: The proof that squeezes the index of the core takes from the n! theorem that the index of the
+    core in H divides (p-1)!. The proof by the orbits of H on the cosets does not use the n! theorem.
 - relation: illuminates
   target: grp.pgroups.maximal-subgroups
   reason: In a group of order p^n the smallest prime dividing the order is p, so a subgroup of index p
-    is normal by that theorem; Exercise 5 compares this with the proof through normalisers.
+    is normal by this theorem.
+title: A subgroup of smallest prime index is normal
+gist: In a finite group, a subgroup whose index is the least prime dividing the order of the group is
+  normal; whether such a subgroup exists is another matter.
+parts:
+- id: statement
+  title: The statement
+- id: scope
+  title: Its scope
+  reason: It separates the theorem from an existence claim and names the case of index 2.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is that the number of cosets of H is the prime p.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion is that every conjugate of H is H.

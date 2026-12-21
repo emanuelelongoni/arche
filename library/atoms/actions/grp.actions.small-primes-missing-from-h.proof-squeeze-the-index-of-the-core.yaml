@@ -3,14 +3,23 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Second proof: squeeze the index of the core.**
+  *The idea*
 
-  *Idea.* Proof A of [[grp.actions.smallest-prime-index]] with $n$ in place of $p$: $[H : N]$ divides both $(n-1)!$ and $|H|$, which have no common prime factor.
+  The argument of [[grp.actions.smallest-prime-index.proof-index-of-core-divides-p-minus-one-factorial]], which proves [[grp.actions.smallest-prime-index]], with $n$ in place of $p$: $[H : N]$ divides both $(n-1)!$ and $|H|$, which have no common prime factor.
 
-  Let $N$ be the core of $H$. By part 3 of [[grp.actions.n-factorial]], $[H : N]$ divides $(n-1)!$; by Lagrange's theorem ([[grp.cosets.lagrange]]) it divides $|H|$. Suppose $[H : N] > 1$ and let $q$ be a prime dividing it. Then $q$ divides $(n-1)! = 1 \cdot 2 \cdots (n-1)$, so $q$ divides one of the factors and $q \le n - 1 < n$; and $q$ divides $|H|$. That contradicts the hypothesis. So $[H : N] = 1$, $H = N$, and $H$ is normal by part 1 of [[grp.actions.n-factorial]]. $\blacksquare$
+  *The argument*
 
+  Let $N$ be the core of $H$.
 
-  The two proofs differ as Proofs A and B of [[grp.actions.smallest-prime-index]] differ, and the comparison made there applies unchanged.
+  *Step 1.* The index $[H : N]$ divides $(n-1)!$ and divides $|H|$. By [[grp.actions.coset-stabiliser-core-factorial-index]], the third conclusion of [[grp.actions.n-factorial]], $[H : N]$ divides $(n-1)!$; by Lagrange's theorem ([[grp.cosets.lagrange]]) it divides $|H|$.
+
+  *Step 2.* $[H : N] = 1$. Suppose $[H : N] > 1$ and let $q$ be a prime dividing it. Then $q$ divides $(n-1)! = 1 \cdot 2 \cdots (n-1)$, so $q$ divides one of the factors and $q \le n - 1 < n$; and $q$ divides $|H|$. That contradicts the hypothesis. So $[H : N] = 1$.
+
+  *Step 3.* $H$ is normal in $G$. Since $[H : N] = 1$, $H = N$; and the core $N$ is normal in $G$ ([[grp.cosets.core]]; it is in the first conclusion of [[grp.actions.n-factorial]]). $\blacksquare$
+
+  *Remarks*
+
+  This proof and [[grp.actions.small-primes-missing-from-h.proof-orbits-of-h-on-its-cosets-again]] differ as the two proofs of [[grp.actions.smallest-prime-index]] differ, and the comparison made of those, [[grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points.comparison]], applies unchanged.
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 284
@@ -23,8 +32,13 @@ cited_uses:
 proves: grp.actions.small-primes-missing-from-h
 scope_review: reconciled
 references:
+- grp.actions.coset-stabiliser-core-factorial-index
 - grp.actions.n-factorial
+- grp.actions.small-primes-missing-from-h.proof-orbits-of-h-on-its-cosets-again
 - grp.actions.smallest-prime-index
+- grp.actions.smallest-prime-index.proof-index-of-core-divides-p-minus-one-factorial
+- grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points.comparison
+- grp.cosets.core
 - grp.cosets.lagrange
 - tech.squeeze-by-coprime-divisibility
 annotations:
@@ -42,3 +56,68 @@ requires:
 - atom: grp.cosets.core
   capability: apply
   reason: Use normality of the core once the index forces it to equal H.
+title: Squeeze the index of the core at any index
+gist: The index of the core in $H$ divides $(n-1)!$ and $|H|$, which share no prime factor, so $H$ is
+  its own core.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: It is the squeeze for a prime index with the order of H in place of the order of G.
+- id: remarks
+  title: Remarks
+  reason: It says where the two proofs of this statement are compared.
+steps:
+- id: s1
+  title: Two divisibilities
+  output: $[H:N]$ divides $(n-1)!$ and divides $|H|$.
+- id: s2
+  title: Exclude every prime
+  output: $[H:N]=1$.
+  after:
+  - s1
+- id: s3
+  title: Read normality from the core
+  output: $H$ is normal in $G$.
+  after:
+  - s2
+hypotheses:
+- hypothesis: H is a subgroup of G
+  used_in:
+  - s1
+  - s3
+  note: Through the core of H in both, and through Lagrange's theorem in s1.
+- hypothesis: H is finite
+  used_in:
+  - s1
+  note: Lagrange's theorem for the core inside H needs the order of H.
+- hypothesis: The index n of H in G is finite
+  used_in:
+  - s1
+  note: The factorial bound on the index of the core needs it.
+- hypothesis: n is at least 2
+  used_in: []
+  note: No step uses it. For n = 1 the factorial is 1 and s1 already gives the index 1.
+- hypothesis: No prime smaller than n divides the order of H
+  used_in:
+  - s2
+techniques:
+- atom: tech.squeeze-by-coprime-divisibility
+  citation: The index of the core divides (n-1)! and the order of H.
+  span:
+  - s1
+  - s2
+relations:
+- relation: same-idea-as
+  target: grp.actions.smallest-prime-index.proof-index-of-core-divides-p-minus-one-factorial
+  reason: It is that argument with n for p; the second divisor is the order of H where there it was the
+    order of G.
+- relation: contrasts-with
+  target: grp.actions.small-primes-missing-from-h.proof-orbits-of-h-on-its-cosets-again
+  reason: That proof bounds the size of an orbit by counting cosets; this one bounds the order of a group
+    of permutations by a factorial.
+- relation: illuminates
+  target: grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points.comparison
+  reason: The comparison of the two proofs for a prime index applies word for word to the two proofs of
+    this statement.

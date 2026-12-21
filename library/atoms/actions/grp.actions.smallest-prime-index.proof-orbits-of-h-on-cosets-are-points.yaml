@@ -3,15 +3,19 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof B that a subgroup of smallest prime index is normal: the orbits of $H$ on the cosets are single points.**
+  *The idea*
 
-  *Idea.* Let only $H$ act on the $p$ cosets. It fixes the coset $H$. The other $p - 1$ cosets fall into orbits of $H$, each of size less than $p$ and each of size dividing $|H|$. No divisor of $|G|$ lies strictly between $1$ and $p$, so every orbit is a single coset: $H$ fixes every coset, and that says $H$ is normal.
+  Let only $H$ act on the $p$ cosets. It fixes the coset $H$. The other $p - 1$ cosets fall into orbits of $H$, each of size less than $p$ and each of size dividing $|H|$. No divisor of $|G|$ lies strictly between $1$ and $p$, so every orbit is a single coset: $H$ fixes every coset, and that says $H$ is normal.
 
-  Let $X = G/H$, a set with $p$ elements, and let $H$ act on $X$ by $h \cdot aH = haH$. This is an action of $H$, because it is the action of $G$ of [[grp.actions.coset-action]] with only elements of $H$ allowed to act, and the two axioms hold for all elements of $G$. The coset $H$ is a fixed point, since $hH = H$ for every $h \in H$; so the set whose only element is the coset $H$ is an orbit. The orbits of $H$ partition $X$ ([[grp.actions.orbit]]), so every other orbit $O$ lies among the remaining $p - 1$ cosets, and $|O| \le p - 1$.
+  *The argument*
 
-  By [[grp.actions.orbit-stabiliser-finite-count]] applied to the finite group $H$, the size $|O|$ divides $|H|$, and $|H|$ divides $|G|$ by Lagrange's theorem ([[grp.cosets.lagrange]]). If $|O| > 1$, then $|O|$ has a prime factor $q$, and $q \le |O| \le p - 1 < p$ while $q$ divides $|G|$; that contradicts the choice of $p$ as the smallest prime dividing $|G|$. So $|O| = 1$ for every orbit $O$ of $H$ on $X$.
+  *Step 1.* The group $H$ acts on the $p$ cosets, the coset $H$ is a fixed point, and every other orbit has at most $p - 1$ elements. Let $X = G/H$, a set with $p$ elements, and let $H$ act on $X$ by $h \cdot aH = haH$. This is an action of $H$, because it is the action of $G$ of [[grp.actions.coset-action]] with only elements of $H$ allowed to act, and the two axioms hold for all elements of $G$. The coset $H$ is a fixed point, since $hH = H$ for every $h \in H$; so the set whose only element is the coset $H$ is an orbit. The orbits ([[grp.actions.orbit]]) of $H$ partition $X$ ([[grp.actions.orbits-partition]]), so every other orbit $O$ lies among the remaining $p - 1$ cosets, and $|O| \le p - 1$.
 
-  That is: $haH = aH$ for all $h \in H$ and all $a \in G$. Now $haH = aH$ means $a^{-1}ha \in H$. So $a^{-1}Ha \subseteq H$ for every $a \in G$, and as $a$ runs over $G$ so does $a^{-1}$; hence $gHg^{-1} \subseteq H$ for every $g \in G$, which is the definition of a normal subgroup ([[grp.cosets.normal-subgroup]]). $\blacksquare$
+  *Step 2.* The size of every orbit divides $|G|$. By [[grp.actions.orbit-stabiliser-finite-count]] applied to the finite group $H$, the size $|O|$ divides $|H|$, and $|H|$ divides $|G|$ by Lagrange's theorem ([[grp.cosets.lagrange]]).
+
+  *Step 3.* Every orbit of $H$ on $X$ is a single point. If $|O| > 1$, then $|O|$ has a prime factor $q$, and $q \le |O| \le p - 1 < p$ while $q$ divides $|G|$; that contradicts the choice of $p$ as the smallest prime dividing $|G|$. So $|O| = 1$ for every orbit $O$ of $H$ on $X$.
+
+  *Step 4.* $H$ is normal in $G$. Every orbit being a point says that $haH = aH$ for all $h \in H$ and all $a \in G$. Now $haH = aH$ means $a^{-1}ha \in H$. So $a^{-1}Ha \subseteq H$ for every $a \in G$, and as $a$ runs over $G$ so does $a^{-1}$; hence $gHg^{-1} \subseteq H$ for every $g \in G$, which is the definition of a normal subgroup ([[grp.cosets.normal-subgroup]]). $\blacksquare$
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 240
@@ -43,6 +47,7 @@ references:
 - grp.actions.n-factorial
 - grp.actions.orbit
 - grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbits-partition
 - grp.cosets.lagrange
 - grp.cosets.normal-subgroup
 - tech.restrict-the-action-to-a-subgroup
@@ -74,3 +79,66 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Recognise that the resulting closure under conjugation makes H normal.
+title: Orbits of the subgroup on its cosets are points
+gist: With only $H$ acting on the cosets of $H$, an orbit other than the fixed coset has fewer than $p$
+  points and a size dividing $|G|$, so it is one point; and fixing every coset is normality.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: It bounds an orbit from above by counting and from below by the smallest prime.
+steps:
+- id: s1
+  title: Restrict the action to the subgroup
+  output: $H$ acts on the $p$ cosets with the coset $H$ fixed, and every other orbit has at most $p-1$
+    elements.
+- id: s2
+  title: Orbit sizes divide the order
+  output: The size of every orbit of $H$ divides $|G|$.
+- id: s3
+  title: Exclude orbits with more than one point
+  output: Every orbit of $H$ on the cosets is a single point.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Read normality from fixed cosets
+  output: $H$ is normal in $G$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: G is a finite group
+  used_in:
+  - s2
+  - s3
+  note: s2 needs H finite for the count of an orbit and G finite for Lagrange's theorem; s3 speaks of
+    the primes dividing the order of G.
+- hypothesis: G has more than one element
+  used_in: []
+  note: No step uses it. It is in the statement so that a prime dividing the order of G exists, and it
+    follows from the index of H being p.
+- hypothesis: p is the smallest prime dividing the order of G
+  used_in:
+  - s3
+  note: 'Only the inequality is used: a prime dividing the order of G is at least p.'
+- hypothesis: H is a subgroup of G
+  used_in:
+  - s1
+  - s2
+  - s4
+  note: 's1: products of elements of H stay in H, so H acts, and hH = H; s2 through Lagrange''s theorem;
+    s4 reads an equality of cosets of H.'
+- hypothesis: The index of H in G is p
+  used_in:
+  - s1
+  note: It is the number of points acted on, so p-1 cosets remain beside the fixed one.
+techniques:
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: Only H acts on the cosets of H, and its orbits are measured.
+  span:
+  - s1
+- atom: tech.use-the-smallest-prime-divisor
+  citation: A prime factor of an orbit size is below p and divides the order of G.
+  span:
+  - s3

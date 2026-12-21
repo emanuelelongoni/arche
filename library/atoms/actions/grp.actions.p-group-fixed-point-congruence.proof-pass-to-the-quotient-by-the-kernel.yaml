@@ -3,21 +3,25 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of the congruence for any $p$-group: divide by the kernel and use the finite case.**
+  *The idea*
 
-  *Idea.* A finite set has only finitely many permutations, so when an infinite group acts on it, infinitely many elements act in the same way and the kernel is infinite. Dividing by the kernel leaves a finite group that moves the points in the same way. It is still a $p$-group, so the theorem for groups of order $p^n$ applies.
+  A finite set has only finitely many permutations, so when an infinite group acts on it, infinitely many elements act in the same way and the kernel is infinite. Dividing by the kernel leaves a finite group that moves the points in the same way. It is still a $p$-group, so the theorem for groups of order $p^n$ applies.
+
+  *The argument*
 
   Let $K$ be the kernel of the action.
 
-  *Step 1: the quotient acts, and it is finite.* The group $G/K$ acts on $X$ by $(gK) \cdot x = g \cdot x$, and since $X$ is finite, the index $[G:K]$ is finite ([[grp.actions.quotient-acts-faithfully]], parts 1 and 2). So $G/K$ is a finite group.
+  *Step 1.* The quotient $G/K$ acts on $X$, and it is finite. The group $G/K$ acts on $X$ by $(gK) \cdot x = g \cdot x$, and since $X$ is finite, the index $[G:K]$ is finite ([[grp.actions.quotient-acts-faithfully]], parts 1 and 2). So $G/K$ is a finite group.
 
-  *Step 2: the quotient has order $p^n$.* This is the decisive step. Let $g \in G$ and let $p^k$ be the order of $g$. Then $(gK)^{p^k} = g^{p^k}K = K$, so the order of $gK$ divides $p^k$ and is a power of $p$. Hence every element of the finite group $G/K$ has order a power of $p$, and so $|G/K| = p^n$ for some $n \ge 0$ ([[grp.pgroups.p-group-iff-prime-power-order]]).
+  *Step 2.* The quotient has order $p^n$ for some $n \ge 0$. This is the decisive step. Let $g \in G$ and let $p^k$ be the order of $g$. Then $(gK)^{p^k} = g^{p^k}K = K$, so the order of $gK$ divides $p^k$ and is a power of $p$. Hence every element of the finite group $G/K$ has order a power of $p$, and so $|G/K| = p^n$ for some $n \ge 0$ ([[grp.pgroups.p-group-iff-prime-power-order]]).
 
-  *Step 3: the fixed points are the same.* A point $x$ satisfies $(gK) \cdot x = x$ for every coset $gK$ exactly when $g \cdot x = x$ for every $g \in G$, because $(gK) \cdot x = g \cdot x$. So $X^{G/K} = X^G$.
+  *Step 3.* The points fixed by $G/K$ are the points fixed by $G$. A point $x$ satisfies $(gK) \cdot x = x$ for every coset $gK$ exactly when $g \cdot x = x$ for every $g \in G$, because $(gK) \cdot x = g \cdot x$. So $X^{G/K} = X^G$.
 
-  *Step 4: the finite case.* The group $G/K$ has order $p^n$ and acts on the finite set $X$. By [[grp.actions.p-group-fixed-point-count-congruence]], $|X^{G/K}| \equiv |X| \pmod p$. With step 3, $|X^G| \equiv |X| \pmod p$. $\blacksquare$
+  *Step 4.* $|X^G| \equiv |X| \pmod p$, by the finite case. The group $G/K$ has order $p^n$ and acts on the finite set $X$. By [[grp.actions.p-group-fixed-point-count-congruence]], $|X^{G/K}| \equiv |X| \pmod p$. With Step 3, $|X^G| \equiv |X| \pmod p$. $\blacksquare$
 
-  *Where the hypotheses enter.* That $X$ is finite makes $G/K$ finite in step 1, and it lets step 4 count. That $G$ is a $p$-group is used in step 2.
+  *Remarks*
+
+  That $X$ is finite makes $G/K$ finite in Step 1, and it lets Step 4 count. That $G$ is a $p$-group is used in Step 2.
 source:
   path: library/evidence/roman-index-groups.md
 proves: grp.actions.p-group-fixed-point-congruence
@@ -32,6 +36,8 @@ lean:
 techniques:
 - atom: tech.factor-through-the-quotient
   citation: Step 1 replaces the action of G by the action of G/K.
+  span:
+  - s1
 references:
 - grp.actions.quotient-acts-faithfully
 - grp.pgroups.p-group-iff-prime-power-order
@@ -56,19 +62,54 @@ requires:
   capability: apply
   reason: The congruence for the group G/K of order p^n.
 steps:
-- id: finite
-  output: G/K acts on X by (gK)·x = g·x, and it is finite.
+- id: s1
+  title: The finite quotient
+  output: $G/K$ acts on $X$ by $(gK) \cdot x = g \cdot x$, and it is finite.
   technique: tech.factor-through-the-quotient
-- id: order
-  output: Every element of G/K has order a power of p, so |G/K| = p^n.
+- id: s2
+  title: Its order
+  output: Every element of $G/K$ has order a power of $p$, so $|G/K| = p^n$.
   after:
-  - finite
-- id: same
-  output: The points fixed by G/K are the points fixed by G.
+  - s1
+- id: s3
+  title: The same fixed points
+  output: The points fixed by $G/K$ are the points fixed by $G$.
   after:
-  - finite
-- id: count
-  output: The congruence for the group G/K of order p^n is the congruence for G.
+  - s1
+- id: s4
+  title: The finite case
+  output: $|X^G| \equiv |X| \pmod p$.
   after:
-  - order
-  - same
+  - s2
+  - s3
+title: Dividing by the kernel of the action
+gist: The kernel has finite index because the set is finite, and the quotient by it is a finite $p$-group with the
+  same fixed points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: It replaces a group that may be infinite by a group of order $p^n$ that moves the points in the same way.
+- id: remarks
+  title: Remarks
+  reason: The two hypotheses enter at different steps, finiteness of the set twice.
+hypotheses:
+- hypothesis: $G$ acts on $X$
+  used_in:
+  - s1
+  - s3
+- hypothesis: Every element of $G$ has finite order a power of $p$
+  used_in:
+  - s2
+- hypothesis: $p$ is a prime
+  used_in:
+  - s2
+  - s4
+- hypothesis: $X$ is finite
+  used_in:
+  - s1
+  - s4
+- hypothesis: $G$ is finite
+  used_in: []
+  note: Not assumed. The quotient by the kernel is finite because $X$ is, and only the quotient is counted.

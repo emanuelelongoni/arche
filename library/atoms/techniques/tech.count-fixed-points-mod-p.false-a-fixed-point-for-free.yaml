@@ -3,11 +3,52 @@ kind: refuted-claim
 cluster: techniques
 status: draft
 body: |-
-  **False: "a $p$-group acting on a finite set whose size is a multiple of $p$ has at least $p$ fixed points."**
+  *The false claim*
 
-  *Why it is tempting.* In Problems 1 and 3, and in the instances above on normal subgroups and on vectors, the set had size $0$ modulo $p$ and the conclusion was "at least $p$ fixed points". It is easy to remember the conclusion without the ingredient that produced it.
+  The following assertion is false. A $p$-group acting on a finite set whose size is a multiple of $p$ has at least $p$ fixed points.
+
+  *Why it is tempting*
+
+  In the proofs of the centre theorem ([[grp.pgroups.centre-nontrivial]]) and of Cauchy's theorem ([[grp.actions.cauchy]]) by fixed points, and in the uses of the congruence on a normal subgroup ([[tech.count-fixed-points-mod-p.eg-normal-subgroup-meets-centre]]) and on vectors ([[tech.count-fixed-points-mod-p.eg-fixed-vector-and-flag]]), the set had size $0$ modulo $p$ and the conclusion was "at least $p$ fixed points". It is easy to remember the conclusion without the ingredient that produced it.
 source:
   path: lessons/techniques/count-fixed-points-mod-p.md
   first: 192
   last: 202
-references: []
+references:
+- grp.pgroups.centre-nontrivial
+- grp.actions.cauchy
+- tech.count-fixed-points-mod-p.eg-normal-subgroup-meets-centre
+- tech.count-fixed-points-mod-p.eg-fixed-vector-and-flag
+- grp.actions.fixed-point-exists
+title: A set of size divisible by $p$ has $p$ fixed points (false)
+gist: The second statement of [[grp.actions.fixed-point-exists]] with its hypothesis of one known fixed point left
+  out.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: Four familiar uses of the congruence end with at least $p$ fixed points, and each had a fixed point in
+    hand that is easy to overlook.
+relations:
+- relation: contrasts-with
+  target: grp.actions.fixed-point-exists
+  reason: Its second statement reaches at least p fixed points only from a set of size divisible by p together with
+    one fixed point already known.
+- relation: same-idea-as
+  target: grp.actions.false-elementwise-fixed-points-give-common-one
+  reason: Both forget that when p divides the size of the set the congruence allows no fixed point at all; the witness
+    of that claim says so in its account of the failure.
+- relation: uses
+  target: grp.pgroups.centre-nontrivial
+  reason: 'One of the four uses recalled: conjugation, where the identity is the fixed point known beforehand.'
+- relation: uses
+  target: grp.actions.cauchy
+  reason: 'One of the four uses recalled: rotation of tuples, where the tuple of identities is the fixed point known
+    beforehand.'
+- relation: uses
+  target: tech.count-fixed-points-mod-p.eg-normal-subgroup-meets-centre
+  reason: 'One of the four uses recalled: conjugation on a normal subgroup, again with the identity fixed.'
+- relation: uses
+  target: tech.count-fixed-points-mod-p.eg-fixed-vector-and-flag
+  reason: 'One of the four uses recalled: matrices acting on vectors, where the zero vector is fixed.'

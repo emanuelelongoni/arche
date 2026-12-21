@@ -3,11 +3,35 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "if a prime $p$ divides $|G|$, then $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$ for every action of $G$ on a finite set."** (The hypothesis that $|G|$ is a power of $p$, weakened to $p$ dividing $|G|$.)
+  *The false claim*
 
-  *Why it is tempting.* The proof seems to need only that $p$ divides the order of the group, since the orbit sizes divide it.
+  The following assertion is false. If a prime $p$ divides $|G|$, then $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$ for every action of $G$ on a finite set $X$. It is [[grp.actions.fixed-point-congruence]] with the hypothesis that $|G|$ is a power of $p$ weakened to $p$ dividing $|G|$.
+
+  *Why it is tempting*
+
+  The proof seems to need only that $p$ divides the order of the group, since the orbit sizes divide it.
 source:
   path: lessons/groups/actions/08-fixed-point-congruence.md
   first: 311
   last: 319
-references: []
+references:
+- grp.actions.fixed-point-congruence
+title: The congruence when $p$ only divides the order (false)
+gist: Tests whether the fixed-point congruence survives when the group is no longer a $p$-group.
+parts:
+- id: claim
+  title: The false claim
+  reason: It weakens the one hypothesis on the group and keeps everything else.
+- id: temptation
+  title: Why it is tempting
+  reason: Divisibility of the order by $p$ is the only fact about $p$ and $|G|$ that a hasty reading of the proof
+    sees used.
+requires:
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The claim counts the points fixed by the whole group.
+relations:
+- relation: contrasts-with
+  target: grp.actions.fixed-point-congruence
+  reason: The true theorem assumes that the order of the group is a power of p; the claim assumes only that p divides
+    it.

@@ -1,0 +1,26 @@
+id: dev.grp.products.direct.normal-complement.check-09
+development: dev.grp.products.direct.normal-complement
+about:
+  atom: grp.products.inner-action-gives-direct-product
+capability: apply
+form: choice
+question: |-
+  Take $N = H = S_3$ and let $S_3$ act on itself by conjugation, $\varphi_h(n) = h n h^{-1}$. This is the theorem with $t$ the identity map, so the normal complement of $\widehat{N}$ is $K = \lbrace (h^{-1}, h) : h \in S_3 \rbrace$. Select every pair that lies in $K$.
+choice:
+  multiple: true
+  options:
+  - "$(e,\\ e)$"
+  - "$\\bigl((1\\,2),\\ (1\\,2)\\bigr)$"
+  - "$\\bigl((1\\,2\\,3),\\ (1\\,2\\,3)\\bigr)$"
+  - "$\\bigl((1\\,3\\,2),\\ (1\\,2\\,3)\\bigr)$"
+  - "$\\bigl(e,\\ (1\\,2)\\bigr)$"
+  - "$\\bigl((1\\,2\\,3),\\ (1\\,3\\,2)\\bigr)$"
+  answer: [0, 1, 3, 5]
+explanation: |-
+  A pair $(n, h)$ lies in $K$ exactly when $n = h^{-1}$. The identity and a transposition are their own inverses, so $(e, e)$ and $\bigl((1\,2), (1\,2)\bigr)$ lie in $K$. The two $3$-cycles are inverse to each other, so $\bigl((1\,3\,2), (1\,2\,3)\bigr)$ and $\bigl((1\,2\,3), (1\,3\,2)\bigr)$ lie in $K$, and $\bigl((1\,2\,3), (1\,2\,3)\bigr)$ does not. The pair $\bigl(e, (1\,2)\bigr)$ is an element of the standard complement $\widehat{H}$, and it is not in $K$, since $(1\,2)^{-1} \ne e$.
+
+  The isomorphism of statement 2, $(n, h) \mapsto (nh, h)$, sends $(h^{-1}, h)$ to $(e, h)$: it carries $K$ onto the second factor of $S_3 \times S_3$.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established in Equiv.Perm (Fin 3): 1⁻¹ = 1; (swap 0 1)⁻¹ = swap 0 1; the two 3-cycles are inverse to each other and each is different from its inverse; (swap 0 1)⁻¹ ≠ 1. So of the six pairs exactly the first, second, fourth and sixth have first entry the inverse of the second. Also, for h in any group, (h⁻¹ * h, h) = (1, h)."

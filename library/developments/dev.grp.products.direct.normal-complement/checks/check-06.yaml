@@ -1,0 +1,26 @@
+id: dev.grp.products.direct.normal-complement.check-06
+development: dev.grp.products.direct.normal-complement
+about:
+  atom: grp.products.eg-only-the-trivial-action
+capability: apply
+form: choice
+question: |-
+  Select every pair $(N, H)$ for which the trivial homomorphism is the only homomorphism $H \to \operatorname{Aut}(N)$, so that every semidirect product $N \rtimes_\varphi H$ is the direct product $N \times H$. You may use that $\operatorname{Aut}(C_3)$, $\operatorname{Aut}(C_5)$ and $\operatorname{Aut}(C_7)$ have orders $2$, $4$ and $6$.
+choice:
+  multiple: true
+  options:
+  - "$N = C_5$, $H = C_3$"
+  - "$N = C_7$, $H = C_3$"
+  - "$N = C_3$, $H = C_4$"
+  - "$N = C_2$, $H = S_3$"
+  - "$N = C_7$, $H = A_5$"
+  - "$N = C_3$, $H = C_5$"
+  answer: [0, 3, 4, 5]
+explanation: |-
+  For $(C_5, C_3)$ and $(C_3, C_5)$ the orders of $H$ and of $\operatorname{Aut}(N)$ are $3$ and $4$, and $5$ and $2$: coprime, so the image of a homomorphism has order $1$. For $(C_2, S_3)$ the group $\operatorname{Aut}(C_2)$ is trivial. For $(C_7, A_5)$ the orders $60$ and $6$ are not coprime, but the example shows that a non-trivial homomorphism from $A_5$ would be injective, which a group of order $6$ cannot receive.
+
+  The other two pairs admit a twist, and the definition of the semidirect product of cyclic groups supplies it. For $(C_7, C_3)$: $2^3 = 8 \equiv 1 \pmod 7$, so $j \mapsto (x \mapsto 2^j x)$ is a homomorphism $\mathbb{Z}/3 \to \operatorname{Aut}(\mathbb{Z}/7)$, and it is not trivial because $2 \cdot 1 \ne 1$ modulo $7$. For $(C_3, C_4)$: $(-1)^4 = 1$, so $j \mapsto (x \mapsto (-1)^j x)$ is a homomorphism $\mathbb{Z}/4 \to \operatorname{Aut}(\mathbb{Z}/3)$, and it is not trivial because $-1 \ne 1$ modulo $3$.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established: every homomorphism from a cyclic group of order 3 to MulAut of a cyclic group of order 5 is trivial, and likewise from order 5 to MulAut of order 3, from Equiv.Perm (Fin 3) to MulAut of a group of order 2, and from alternatingGroup (Fin 5) to MulAut of a cyclic group of order 7 (this one uses simplicity of A₅ and that the automorphism group has order 6); and there is a non-trivial homomorphism from a cyclic group of order 3 to the automorphisms of ZMod 7 (multiplication by 2, of order 3) and from a cyclic group of order 4 to the automorphisms of ZMod 3 (negation)."

@@ -1,0 +1,25 @@
+id: dev.grp.products.direct.normal-complement.check-03
+development: dev.grp.products.direct.normal-complement
+about:
+  atom: grp.products.normal-complement-criteria.proof-through-commuting-elements
+  step: s4
+capability: explain
+form: blanks
+question: |-
+  In $S_3$ let $N = A_3$ and $H = \lbrace e, t \rbrace$ with $t = (1\,2)$, and write $c = (1\,2\,3)$, so that $t c t^{-1} = c^{-1}$. Every element is $nh$ for exactly one $n \in N$ and one $h \in H$, and $\rho(nh) = n$. Compute $\rho$ on $t$, on $c$ and on the product $tc$, as Step 4 of the proof does.
+blanks:
+  text: |-
+    Since $t = e \cdot t$, $\rho(t) =$ {{1}}. Since $c = c \cdot e$, $\rho(c) =$ {{2}}. To read off $\rho(tc)$ the product must first be written with the element of $N$ on the left: $tc = (t c t^{-1})\,t$, so $\rho(tc) =$ {{3}}.
+  items:
+  - options: ["$e$", "$c$", "$c^{-1}$", "$t$"]
+    answer: 0
+  - options: ["$e$", "$c$", "$c^{-1}$", "$t$"]
+    answer: 1
+  - options: ["$e$", "$c$", "$c^{-1}$", "$t$"]
+    answer: 2
+explanation: |-
+  The expressions $t = e \cdot t$ and $c = c \cdot e$ give $\rho(t) = e$ and $\rho(c) = c$. For the product, $tc = (t c t^{-1})\,t = c^{-1} t$, with $c^{-1} \in N$ and $t \in H$, so $\rho(tc) = c^{-1}$. But $\rho(t)\,\rho(c) = e \cdot c = c$, and $c \ne c^{-1}$ because $c$ has order $3$. So $\rho$ is not a homomorphism. This is Step 4 read in the other direction: $\rho(hn) = h n h^{-1}$ always, and it equals $\rho(h)\,\rho(n) = n$ only when $h$ and $n$ commute. Here $t$ and $c$ do not, and $H$ is not normal.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established in Equiv.Perm (Fin 3) with c the 3-cycle (1 2 3), t the transposition (1 2), N the alternating group and H = {1, t}: every element is n * h for exactly one n ∈ N and h ∈ H, so ρ is well defined; t * c * t⁻¹ = c⁻¹; ρ(t) = 1, ρ(c) = c, ρ(t * c) = c⁻¹; the four options 1, c, c⁻¹, t are distinct, so each other option in each blank is wrong; and ρ(t * c) ≠ ρ(t) * ρ(c)."

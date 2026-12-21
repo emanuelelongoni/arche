@@ -2,27 +2,42 @@ id: tech.translate-by-an-element
 kind: technique
 cluster: techniques
 status: draft
-body: Multiplying a subset by one fixed element is a bijection of the group; use it to move a set to one
-  containing e, or to compare sets of the same shape.
+body: |-
+  *When to use it*
+
+  Two sets differ only by a fixed factor on one side.
+
+  *The method*
+
+  Fix $a$ in a group $G$. Left translation $x\mapsto ax$ has inverse $y\mapsto a^{-1}y$. Right translation $x\mapsto xa$ has inverse $y\mapsto ya^{-1}$. The factor must stay on the same side when undoing the move.
+
+  For $S\subseteq G$ the restrictions give bijections onto $aS$ and $Sa$. To compare $S$ with a proposed target $U$, check that the translate fills $U$. An inclusion alone gives only an injection.
+
+  *An application*
+
+  In [[grp.cosets.cosets-same-size.proof-translation-is-a-bijection]] the map $h\mapsto ah$ takes a subgroup $H$ onto $aH$. This compares sizes even if $aH\ne H$. To decide equality of cosets use [[tech.turn-coset-equality-into-membership]].
 source:
   path: lessons/groups/cosets/proposals.yaml
 details:
   id: tech.translate-by-an-element
   name: Translate by an element
-  move: Multiplying a subset by one fixed element is a bijection of the group; use it to move a set to
-    one containing e, or to compare sets of the same shape.
+  move: Multiplying a subset by one fixed element is a bijection of the group; use it to move a set to one
+    containing e, or to compare sets of the same shape.
   instances:
-  - grp.cosets.cosets-same-size.proof-translation-is-a-bijection
   - grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup
+  - grp.cosets.cosets-same-size.proof-translation-is-a-bijection
   - x.grp.cosets.cosets.12
   - x.grp.cosets.cosets.13
   near:
   - tech.turn-coset-equality-into-membership
+  cue: Two sets differ only by a fixed factor on one side.
 requires:
 - atom: grp.actions.action
   capability: read
   reason: Explains why translating by the inverse gives the inverse bijection.
-references: []
+references:
+- grp.cosets.cosets-same-size.proof-translation-is-a-bijection
+- tech.turn-coset-equality-into-membership
 relations:
 - relation: catalogue-instance
   target: grp.cosets.cosets-characterised.proof-translate-back-to-a-subgroup
@@ -39,3 +54,16 @@ relations:
 - relation: confusable-with
   target: tech.turn-coset-equality-into-membership
   reason: The technique catalogue identifies these moves as easily confused.
+title: Translate by an element
+gist: A fixed multiplier transports a subset bijectively to its translate.
+grain: move
+parts:
+- id: cue
+  title: When to use it
+  reason: The form of the question suggests the move.
+- id: method
+  title: The method
+  reason: The hypotheses explain when the move is valid.
+- id: use
+  title: An application
+  reason: An instance shows which conclusion the method supplies.

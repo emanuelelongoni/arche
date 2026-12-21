@@ -2,49 +2,45 @@ id: tech.test-against-infinite-groups
 kind: technique
 cluster: techniques
 status: draft
-body: Check whether a statement proved by counting survives in Z, Q, Q/Z, a Prufer group, the infinite
-  dihedral group or a free group.
+body: |-
+  *When to use it*
+
+  A statement about all groups whose proof used finiteness, or a hypothesis 'finite' whose purpose is not clear.
+
+  *The method*
+
+  Read the proposed proof until a step needs finiteness. Is it an inference from equal sizes, an induction over a list or the existence of a finite quotient? Construct an example with the remaining hypotheses and check the conclusion itself. A gap in one argument alone does not refute a theorem.
+
+  *An application*
+
+  - Equal sizes allow the proper inclusion $2\mathbb Z\hookrightarrow\mathbb Z$, since doubling is a bijection onto the even integers.
+  - In [[grp.cosets.false-equality-criterion-infinite-index.witness]] the diagonal misses off-diagonal pairs despite equality of the cardinalities.
+  - For $n\ge1$ each $n\mathbb Z$ has finite index, but their intersection is zero. No finite stage reaches it. See [[grp.cosets.false-infinite-intersection-finite-index.witness]].
+  - In [[x.grp.cosets.index.10]] every rational number can be divided by every positive integer. As [[x.grp.cosets.index.10.solution]] explains, any action on $r$ cosets must be trivial because every element is an $r!$-th power. A transitive trivial action on a nonempty set has just one point.
 source:
   path: lessons/techniques/registry.yaml
 details:
   id: tech.test-against-infinite-groups
   name: Test against infinite groups
-  move: Check whether a statement proved by counting survives in Z, Q, Q/Z, a Prufer group, the infinite
-    dihedral group or a free group.
-  cue: A statement about all groups whose proof used finiteness, or a hypothesis 'finite' whose purpose
-    is not clear.
+  move: Check whether a statement proved by counting survives in Z, Q, Q/Z, a Prufer group, the infinite dihedral
+    group or a free group.
+  cue: A statement about all groups whose proof used finiteness, or a hypothesis 'finite' whose purpose is
+    not clear.
   instances:
-  - grp.zoo.z
-  - grp.zoo.q-and-q-mod-z
-  - grp.zoo.infinite-dihedral
-  - grp.zoo.counterexamples
-  - grp.series.chain-conditions
-  - grp.free.finitely-generated-group
-  - grp.products.cancellation
+  - grp.cosets.false-equality-criterion-infinite-index.witness
+  - grp.cosets.false-infinite-intersection-finite-index.witness
+  - x.grp.cosets.index.10
+  - x.grp.cosets.index.10.solution
   near:
   - tech.search-the-small-groups-first
   - tech.drop-a-hypothesis
 requires: []
-references: []
+references:
+- grp.cosets.false-equality-criterion-infinite-index.witness
+- grp.cosets.false-infinite-intersection-finite-index.witness
+- x.grp.cosets.index.10
+- x.grp.cosets.index.10.solution
 relations:
-- relation: catalogue-instance
-  target: grp.zoo.infinite-dihedral
-  reason: The archived technique catalogue lists this group as an instance.
-- relation: catalogue-instance
-  target: grp.free.finitely-generated-group
-  reason: The technique author lists this mathematical unit as an instance of the move.
-- relation: catalogue-instance
-  target: grp.products.cancellation
-  reason: The technique author lists this mathematical unit as an instance of the move.
-- relation: catalogue-instance
-  target: grp.series.chain-conditions
-  reason: The technique author lists this mathematical unit as an instance of the move.
-- relation: catalogue-instance
-  target: grp.zoo.q-and-q-mod-z
-  reason: The technique author lists this mathematical unit as an instance of the move.
-- relation: catalogue-instance
-  target: grp.zoo.z
-  reason: The technique author lists this mathematical unit as an instance of the move.
 - relation: confusable-with
   target: tech.drop-a-hypothesis
   reason: The technique catalogue identifies these moves as easily confused.
@@ -52,6 +48,27 @@ relations:
   target: tech.search-the-small-groups-first
   reason: The technique catalogue identifies these moves as easily confused.
 - relation: catalogue-instance
-  target: grp.zoo.counterexamples
-  reason: The infinite examples show where cardinality and finite generation enter arguments about subgroups
-    and quotients.
+  target: grp.cosets.false-equality-criterion-infinite-index.witness
+  reason: Equal cardinalities do not make the diagonal surjective.
+- relation: catalogue-instance
+  target: grp.cosets.false-infinite-intersection-finite-index.witness
+  reason: A finite induction does not reach the full intersection.
+- relation: catalogue-instance
+  target: x.grp.cosets.index.10
+  reason: The additive rationals test existence of finite index subgroups.
+- relation: catalogue-instance
+  target: x.grp.cosets.index.10.solution
+  reason: Divisibility rules out nontrivial finite permutation images.
+title: Test against infinite groups
+gist: Choose an infinite group in which the first use of finiteness can fail.
+grain: strategy
+parts:
+- id: cue
+  title: When to use it
+  reason: The form of the question suggests the move.
+- id: method
+  title: The method
+  reason: The hypotheses explain when the move is valid.
+- id: use
+  title: An application
+  reason: An instance shows which conclusion the method supplies.

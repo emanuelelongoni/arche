@@ -2,15 +2,27 @@ id: tech.choose-a-transversal
 kind: technique
 cluster: techniques
 status: draft
-body: Fix one representative in each coset and compute with the unique factorisation g = t h, t in the
-  transversal and h in the subgroup.
+body: |-
+  *When to use it*
+
+  A calculation needs one name for each coset.
+
+  *The method*
+
+  Let $H\le G$. A supplied left transversal $T$ contains one member of each left coset. If none is supplied, choose representatives. Finitely many cosets require only finitely many choices. For arbitrary families a rule may be available, or one may invoke choice.
+
+  Given $g$, take the unique $t\in T\cap gH$. Then $g=th$ forces $h=t^{-1}g\in H$. Replacing $t$ by $tu$ with $u\in H$ replaces $h$ by $u^{-1}h$.
+
+  *An application*
+
+  In [[grp.cosets.index-multiplicative.proof-refine-the-partition]] representatives for two successive inclusions give representatives for the composite inclusion. Choosing the representatives supplies the coordinates. [[tech.rewrite-along-a-transversal]] concerns calculation with coordinates already chosen.
 source:
   path: lessons/groups/cosets/proposals.yaml
 details:
   id: tech.choose-a-transversal
   name: Choose a transversal
-  move: Fix one representative in each coset and compute with the unique factorisation g = t h, t in the
-    transversal and h in the subgroup.
+  move: Fix one representative in each coset and compute with the unique factorisation g = t h, t in the transversal
+    and h in the subgroup.
   instances:
   - grp.cosets.index-multiplicative.proof-refine-the-partition
   - grp.cosets.transversal-product
@@ -19,11 +31,17 @@ details:
   - x.grp.cosets.index.18
   near:
   - tech.rewrite-along-a-transversal
+  cue: A calculation needs one name for each coset.
 requires:
 - atom: grp.cosets.coset-partitions
   capability: read
   reason: Provides the disjoint pieces from which one representative is chosen.
-references: []
+- atom: grp.cosets.transversal
+  capability: read
+  reason: Specify exactly one point per coset.
+references:
+- grp.cosets.index-multiplicative.proof-refine-the-partition
+- tech.rewrite-along-a-transversal
 relations:
 - relation: catalogue-instance
   target: grp.cosets.index-multiplicative.proof-refine-the-partition
@@ -43,3 +61,16 @@ relations:
 - relation: confusable-with
   target: tech.rewrite-along-a-transversal
   reason: The technique catalogue identifies these moves as easily confused.
+title: Choose a transversal
+gist: Choosing a representative in each coset supplies unique coordinates for every group element.
+grain: setup
+parts:
+- id: cue
+  title: When to use it
+  reason: The form of the question suggests the move.
+- id: method
+  title: The method
+  reason: The hypotheses explain when the move is valid.
+- id: use
+  title: An application
+  reason: An instance shows which conclusion the method supplies.

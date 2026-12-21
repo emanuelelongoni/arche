@@ -79,7 +79,22 @@ private theorem integers : ¬ embedsAdd (AddSubgroup.zmultiples (2 : ℤ)) := by
 
 def four : Finset P := {1, swap 0 1 * swap 2 3, swap 0 2 * swap 1 3, swap 0 3 * swap 1 2}
 
--- The given normal four-group acts regularly on the four points.
+def fourGroup : Subgroup P where
+  carrier := {x | x ∈ four}
+  one_mem' := by decide
+  mul_mem' := by
+    have h : ∀ a ∈ four, ∀ b ∈ four, a * b ∈ four := by decide
+    exact fun {a b} ha hb => h a ha b hb
+  inv_mem' := by
+    have h : ∀ a ∈ four, a⁻¹ ∈ four := by decide
+    exact fun {a} ha => h a ha
+
+instance : fourGroup.Normal where
+  conj_mem := by
+    have h : ∀ a ∈ four, ∀ g : P, g * a * g⁻¹ ∈ four := by decide
+    exact h
+
+-- The normal four-group acts regularly on the four points.
 private theorem symmetric (V : Subgroup P) [V.Normal]
     (hv : ∀ x, x ∈ V ↔ x ∈ four) : embeds V := by
   let H := MulAction.stabilizer P (0 : Fin 4)
@@ -114,8 +129,9 @@ theorem certificate :
     (∀ x, x ∈ doubleMap.ker ↔ x = 0 ∨ x = 2) ∧ embedsAdd doubleMap.ker ∧
     ¬ embeds centreQ ∧ ¬ embedsAdd (AddSubgroup.zmultiples (2 : ℤ)) ∧
     (∀ x, x ∈ dMap.ker ↔ x = 1 ∨ x = .r 2) ∧ embeds dMap.ker ∧
-    (∀ (V : Subgroup P) [V.Normal], (∀ x, x ∈ V ↔ x ∈ four) → embeds V) := by
-  refine ⟨?_, ?_, quaternion, integers, ?_, ?_, symmetric⟩
+    (∀ x, x ∈ fourGroup ↔ x ∈ four) ∧ four.card = 4 ∧ embeds fourGroup := by
+  refine ⟨?_, ?_, quaternion, integers, ?_, ?_,
+    fun _ => Iff.rfl, by decide, symmetric fourGroup fun _ => Iff.rfl⟩
   · simp only [AddMonoidHom.mem_ker]; decide
   · let e := QuotientAddGroup.quotientKerEquivRange doubleMap
     exact ⟨doubleMap.range.subtype.comp e.toAddMonoidHom, Subtype.val_injective.comp e.injective⟩

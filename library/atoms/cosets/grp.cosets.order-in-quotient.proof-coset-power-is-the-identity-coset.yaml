@@ -11,7 +11,7 @@ body: |-
 
   *Step 1.* For every integer $k$, $(gN)^k = N$ if and only if $g^k \in N$. By part 2 of [[grp.cosets.quotient-group]], $(gN)^k = g^kN$, and by part 4 this equals the identity $N$ exactly when $g^k \in N$.
 
-  *Step 2.* The order of $gN$ is the least $k \ge 1$ with $g^k \in N$, and when it is finite, $g^m \in N$ exactly when $|gN|$ divides $m$. The order of an element $x$ of a group is the least $k \ge 1$ with $x^k = e$, and $x^m = e$ exactly when the order divides $m$ ([[grp.foundations.order-of-element]]); applied to $x = gN$ this is the rest of part 1.
+  *Step 2.* The order of $gN$ is the least $k \ge 1$ with $g^k \in N$, or infinite if there is no such $k$; and when it is finite, $g^m \in N$ exactly when $|gN|$ divides $m$. The order of an element $x$ of a group is the least $k \ge 1$ with $x^k = e$, or infinite if there is none, and when it is finite $x^m = e$ exactly when the order divides $m$ ([[grp.foundations.order-of-element]]); applied to $x = gN$ this is the rest of part 1.
 
   *Step 3.* If $g$ has finite order, $|gN|$ divides $|g|$. If $|g| = m$ then $g^m = e \in N$, so $(gN)^m = N$ by part 1, and $|gN|$ divides $m$ by part 1 again. This is part 2.
 
@@ -19,7 +19,7 @@ body: |-
 
   *Remarks*
 
-  For an arbitrary subgroup $H$ of index $n$, [[grp.cosets.power-lands-in-finite-index]] gives $g^k \in H$ for some $k$ between $1$ and $n$, and shows that the exponents $k$ with $g^k \in H$ form $d\mathbb{Z}$, where $d$ is the number of distinct cosets among $H, gH, g^2H, \dots$. For a normal $N$ those cosets are the powers of $gN$, so $d = |gN|$: that theorem proves part 1 again. What it cannot give is part 3, which needs Lagrange's theorem in the group $G/N$, and so needs $G/N$ to be a group.
+  For an arbitrary subgroup $H$ of index $n$, [[grp.cosets.power-lands-in-finite-index]] gives $g^k \in H$ for some $k$ between $1$ and $n$, and shows that the exponents $k$ with $g^k \in H$ form $d\mathbb{Z}$, where $d$ is the number of distinct cosets among $H, gH, g^2H, \dots$. For a normal $N$ those cosets are the powers of $gN$, so $d = |gN|$: when the index is finite, that theorem proves part 1 again. It does not give part 3, which can fail for a subgroup that is not normal. The argument here takes part 3 from Lagrange's theorem in $G/N$, and so uses that $G/N$ is a group.
 source:
   path: lessons/groups/cosets/11-quotient-group.md
   first: 334
@@ -66,7 +66,7 @@ parts:
     read back through it.
 - id: remarks
   title: Remarks
-  reason: A theorem about subgroups that need not be normal recovers part 1 and stops short of part 3.
+  reason: A theorem about subgroups that need not be normal recovers part 1 when the index is finite, and stops short of part 3.
 steps:
 - id: s1
   title: Translate
@@ -94,11 +94,10 @@ hypotheses:
   used_in:
   - s1
   - s2
-  - s3
   - s4
   note: Normality is what makes G/N a group. s1 quotes the rule for powers and the identity coset from
     grp.cosets.quotient-group; s2 applies the definition of order in the group G/N; s4 applies grp.cosets.order-of-element-divides
-    to the finite group G/N; s3 uses s1 and s2, and that e lies in N.
+    to the finite group G/N. s3 uses only what s1 and s2 established, and that e lies in N.
 - hypothesis: g has finite order (part 2 only)
   used_in:
   - s3
@@ -119,5 +118,5 @@ techniques:
 relations:
 - relation: contrasts-with
   target: grp.cosets.power-lands-in-finite-index
-  reason: That theorem asks only for a subgroup of finite index; for a normal subgroup it gives part 1
-    again, and it cannot give part 3.
+  reason: That theorem asks only for a subgroup of finite index; for a normal subgroup of finite
+    index it gives part 1 again, and it does not give part 3.

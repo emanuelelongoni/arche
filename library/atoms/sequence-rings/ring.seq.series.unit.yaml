@@ -1,0 +1,18 @@
+id: ring.seq.series.unit
+kind: statement
+cluster: sequence-rings
+status: draft
+title: Units in a formal series ring
+gist: Only the coefficient in degree zero decides invertibility.
+body: Let R be a commutative ring with identity and f a formal series over R. Then f has a multiplicative
+  inverse in R⟦x⟧ if and only if its constant coefficient is a unit of R.
+source:
+  path: library/evidence/formal-series.md
+  original: true
+  first: 12
+  last: 12
+references: []
+requires:
+- atom: ring.seq.series.ring
+  capability: state
+  reason: Interpret the unit equation with the scalar 1 on its right.

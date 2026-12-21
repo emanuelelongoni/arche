@@ -1,0 +1,15 @@
+id: ring.product-of-multiples
+kind: statement
+cluster: ring-identities
+status: draft
+title: Product of two integer multiples
+gist: The two integer coefficients combine without reversing the ring factors.
+body: Let $R$ be a ring, $a,b$ elements of $R$ and $m,n$ integers. Then $(ma)(nb)=(mn)(ab)$.
+requires:
+- atom: ring.multiples-and-powers
+  capability: read
+  reason: Both factors are additive multiples even when a coefficient is negative.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []

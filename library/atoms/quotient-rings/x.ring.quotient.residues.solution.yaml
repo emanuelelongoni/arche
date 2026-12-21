@@ -1,0 +1,98 @@
+id: x.ring.quotient.residues.solution
+kind: solution
+cluster: quotient-rings
+status: draft
+title: Reading the residue of an integer class
+gist: Least nonnegative residue gives a unital ring isomorphism on integer cosets.
+body: '*Answer*
+
+
+  For $n\ge1$ the isomorphism $\sigma:\mathbb Z/n\mathbb Z\to\mathbb Z_n$ sends $k+n\mathbb Z$ to $\bar
+  k$, the remainder of $k$ on division by $n$.
+
+
+  *The argument*
+
+
+  *Step 1.* The residue is independent of the chosen integer. Two names for one coset have difference
+  in $n\mathbb Z$ by [[ring.forced.classeslaw]]. Since adding a multiple of $n$ changes only the quotient
+  in integer division, we have
+
+  $$[k]=[j]\iff n\mid(k-j)\iff \bar k=\bar j.$$
+
+  For the reverse implication, subtract $k=nq+\bar k$ and $j=ns+\bar j$ with equal remainders. This also
+  proves injectivity.
+
+
+  *Step 2.* The class map preserves sums, products and one. In the domain calculate on representatives.
+  In the codomain the operations themselves reduce the result. Thus
+
+  $$\sigma([k]+[j])=\overline{k+j}=\bar k+\bar j,\qquad
+
+  \sigma([k][j])=\overline{kj}=\bar k\bar j.$$
+
+  Also $\sigma([1])=\bar1$ is the identity even for $n=1$, when the only residue is zero. This supplies
+  multiplication as well as the additive identification illustrated by [[grp.homs.eg-cyclic-groups-as-quotients-of-z]].
+
+
+  *Step 3.* The ring map reaches every residue. Given a residue $r$ in the range $0\le r<n$, use the integer
+  $r$ itself. Its class maps to $r$, proving surjectivity. Together with injectivity this gives the claimed
+  isomorphism. For example, modulo five the class of $-2$ maps to $3$. $\blacksquare$'
+source:
+  path: library/evidence/quotient-rings.md
+  original: true
+  first: 30
+  last: 30
+references: []
+requires:
+- atom: ring.forced.classeslaw
+  capability: apply
+  reason: Detect equality of two names for an integer class.
+- atom: grp.homs.eg-cyclic-groups-as-quotients-of-z
+  capability: read
+  reason: Compare the additive quotient with the extra multiplicative check.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Representatives
+  output: The residue is independent of the chosen integer.
+  after: []
+- id: s2
+  title: Operations
+  output: The class map preserves sums, products and one.
+  after:
+  - s1
+- id: s3
+  title: Range
+  output: The ring map reaches every residue.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/QuotientRings.lean
+  declaration: Arche.QuotientRings.residues
+  scope: Uses the integer cast into ZMod, its divisibility criterion and surjectivity to construct the
+    class map with its evaluation formula.
+solves: x.ring.quotient.residues
+hypotheses:
+- hypothesis: The modulus n is a positive integer.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The operations in the target reduce modulo n.
+  used_in:
+  - s2
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: Test a difference of integer representatives.
+  span:
+  - s1
+- atom: tech.check-well-definedness
+  citation: Check that changing the integer leaves its residue unchanged.
+  span:
+  - s1

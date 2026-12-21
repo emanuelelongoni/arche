@@ -1,0 +1,82 @@
+id: ring.quotient.linear.proof
+kind: proof
+cluster: quotient-rings
+status: draft
+title: Comparing polynomial remainders
+gist: A multiple of the divisor changes the quotient in division but leaves the remainder fixed.
+body: '*The idea*
+
+
+  Subtracting a suitable multiple of a monic quadratic $q$ cancels a highest term without dividing its
+  coefficient by a nonunit. What survives has only a constant term and a possible term in $x$. To see
+  why two different such polynomials cannot represent the same class, ask what remainder their difference
+  would have.
+
+
+  *The argument*
+
+
+  *Step 1.* Each class has a representative that is zero or has degree at most one. Let $D$ be a nonzero
+  commutative ring with identity and take $p\in D[x]$. Use division with unique remainder for monic divisors,
+  quoted here. Since $q$ has degree two, this gives
+
+  $$p=qs+r,\qquad r=ax+b.$$
+
+  The difference $p-r$ lies in $(q)$, so [[ring.quotient.ring]] gives $[p]=[ax+b]$. This includes constant
+  remainders and zero by allowing $a$ or both coefficients to vanish.
+
+
+  *Step 2.* Equal classes of linear representatives have equal coefficients. Suppose $[ax+b]=[cx+d]$.
+  Then $u=(a-c)x+(b-d)$ is a multiple of $q$, so division gives remainder zero. But $u$ already has degree
+  less than two or is zero, so it is its own remainder. Uniqueness of the remainder forces
+
+  $$u=0,\qquad a=c,\qquad b=d.$$
+
+  Thus even when the coefficient ring has zero divisors there is only one possible pair. $\blacksquare$'
+source:
+  path: library/evidence/quotient-rings.md
+  original: true
+  first: 18
+  last: 18
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Separate the constant and linear coefficients of the remainder.
+- atom: ring.quotient.ring
+  capability: apply
+  reason: Translate equality in the quotient into divisibility of a difference.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Existence
+  output: Each class has a representative that is zero or has degree at most one.
+  after: []
+- id: s2
+  title: Uniqueness
+  output: Equal classes of linear representatives have equal coefficients.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/QuotientRings.lean
+  declaration: Arche.QuotientRings.normal
+  scope: Uses Mathlib monic remainders and their subtraction law, then reads coefficients zero and one
+    to prove bijectivity.
+proves: ring.quotient.linear
+hypotheses:
+- hypothesis: D is a nonzero unital commutative ring.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The polynomial q is monic of degree two.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: Interpret equality as divisibility by the monic polynomial.
+  span:
+  - s2

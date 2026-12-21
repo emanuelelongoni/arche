@@ -1,0 +1,36 @@
+id: x.ring.quotient.fractions
+kind: problem
+cluster: quotient-rings
+status: draft
+title: Fractions with odd denominators
+gist: Determine which multipliers preserve a parity condition on fractions and describe the resulting
+  quotient.
+body: 'Let $S$ be the rational numbers expressible as $m/d$ with $m,d\in\mathbb Z$ and $d$ odd. Let $T$
+  consist of those admitting such an expression with even $m$.
+
+
+  (a) Prove that $S$ is a subring of $\mathbb Q$ containing one.
+
+  (b) Decide whether $T$ is an ideal of $\mathbb Q$. Prove that it is an ideal of $S$.
+
+  (c) Describe $S/T$ as a ring.'
+source:
+  path: library/evidence/quotient-rings.md
+  original: true
+  first: 27
+  last: 27
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Distinguish rational multipliers from those in the proposed subring.
+exercises:
+- atom: ring.split.ideals
+  capability: apply
+- atom: ring.quotient.ring
+  capability: apply
+- atom: ring.forced.image
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

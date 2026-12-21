@@ -2,12 +2,22 @@ id: ring.residues.quotient
 cluster: residues
 kind: definition
 status: draft
-body: Use commutative rings with identity and ring maps preserving 1. A class in R/J identifies
-  elements whose difference lies in J. The projection preserves ring operations. A quotient
-  map through a larger ideal keeps the same representative.
+body: 'Use commutative rings with identity and ring maps preserving 1. A class in R/J identifies elements
+  whose difference lies in J. The projection preserves ring operations. A quotient map through a larger
+  ideal keeps the same representative.
+
+
+  For ideals $J\subseteq K$ of $R$, the rule $r+J\mapsto r+K$ works because $r-s\in J$ implies $r-s\in
+  K$. For example, $8$ and $2$ agree modulo $6$, so both also give the same class modulo $3$. See [[ring.quotient.ring]]
+  for the operations on these classes.'
 source:
   path: library/sources/A.xVIII.1.17.json
   part: quotient
 references:
 - arche.residues.cone
-requires: []
+requires:
+- atom: ring.quotient.ring
+  capability: apply
+  reason: Read the class operations for the two ideals in the same ambient ring.
+title: Residue classes in a commutative ring
+gist: Passing to a larger ideal can identify more classes while leaving each representative in place.

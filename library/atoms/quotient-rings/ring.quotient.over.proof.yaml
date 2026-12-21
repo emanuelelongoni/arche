@@ -1,0 +1,93 @@
+id: ring.quotient.over.proof
+kind: proof
+cluster: quotient-rings
+status: draft
+title: Testing membership in a quotient ideal
+gist: Containment makes membership in the larger ideal independent of the representative.
+body: '*The idea*
+
+
+  For two-sided ideals $I\subseteq J$ of $R$, moving inside one coset adds something already in $J$. Thus
+  a coset either misses $J$ or lies entirely in it. The two kinds of ideal closure ask different questions.
+  Subtraction needs two members of $J$, but multiplication needs only one.
+
+
+  *The argument*
+
+
+  *Step 1.* A coset meets $J$ exactly when its representative belongs to $J$. If $[a]=[j]$ with $j\in
+  J$, then $a-j\in I\subseteq J$ by [[ring.quotient.ring]]. Consequently $a=(a-j)+j\in J$. Conversely,
+  if $a\in J$, the representative $a$ itself witnesses the intersection.
+
+
+  *Step 2.* The cosets in $J/I$ form an additive subgroup. Zero is present because $0\in J$. Choose $i,j\in
+  J$. Since $J$ is closed under differences,
+
+  $$[i]-[j]=[i-j]\in J/I.$$
+
+  This gives negatives by taking $i=0$ and then sums by subtracting a negative.
+
+
+  *Step 3.* Multiplication on either side keeps a class in $J/I$. Take any $r\in R$ and $j\in J$. Absorption
+  in $J$ gives both $rj,jr\in J$, hence
+
+  $$[r][j]=[rj]\in J/I,\qquad [j][r]=[jr]\in J/I.$$
+
+  Every quotient element is some $[r]$, so the subgroup is a two-sided ideal. $\blacksquare$'
+source:
+  path: library/evidence/quotient-rings.md
+  original: true
+  first: 20
+  last: 20
+references: []
+requires:
+- atom: ring.quotient.ring
+  capability: apply
+  reason: Compute differences and both products on representatives.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Distinguish the two inputs needed for differences from the single ideal factor in a product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Membership
+  output: A coset meets $J$ exactly when its representative belongs to $J$.
+  after: []
+- id: s2
+  title: Differences
+  output: The cosets in $J/I$ form an additive subgroup.
+  after: []
+- id: s3
+  title: Absorption
+  output: Multiplication on either side keeps a class in $J/I$.
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/QuotientRings.lean
+  declaration: Arche.QuotientRings.over
+  scope: Constructs the image ideal using differences and both absorptions, then recovers membership in
+    J.
+proves: ring.quotient.over
+hypotheses:
+- hypothesis: R is unital and I is a two-sided ideal.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: J is a two-sided ideal.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: I is contained in J.
+  used_in:
+  - s1
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: Read equality with a representative in J as membership of the difference in I.
+  span:
+  - s1

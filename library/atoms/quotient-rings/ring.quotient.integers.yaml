@@ -1,0 +1,29 @@
+id: ring.quotient.integers
+kind: example
+cluster: quotient-rings
+status: draft
+title: Integer polynomials modulo a quadratic
+gist: Modulo x² + x + 1 over the integers, each pair of integer coefficients gives a distinct class.
+body: 'In $\mathbb Z[x]$ take $q=x^2+x+1$. Since $q$ is monic of degree two, [[ring.quotient.linear]]
+  gives every class in $\mathbb Z[x]/(q)$ exactly once as $[ax+b]$, with $a,b\in\mathbb Z$.
+
+
+  For example, the relation $[x^2]=[-x-1]$ removes the quadratic term.
+
+  $$[2x^2+5x+4]=[-2x-2+5x+4]=[3x+2].$$
+
+  The pair $(3,2)$ is unique. In particular no reduction of these integer coefficients is needed.'
+source:
+  path: library/evidence/quotient-rings.md
+  original: true
+  first: 17
+  last: 17
+references: []
+requires:
+- atom: ring.quotient.linear
+  capability: apply
+  reason: Specialize unique linear remainders to integer coefficients.
+lean:
+  path: lean/Arche/Lessons/Rings/QuotientRings.lean
+  declaration: Arche.QuotientRings.integers
+  scope: Specializes the monic remainder bijection to the integer quadratic.

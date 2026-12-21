@@ -66,11 +66,17 @@ Two things in that check deserve a word.
 
 The first is that a fibre has as many names as it has members. By the coset criterion, any element of $hG_x$ may replace $h$. In the orbit picture this says that the lemma did not care *which* solution of $g \cdot x = y$ we started from.
 
-The second is the appearance of $G_2$. The fibre over $y$ is a left coset of the stabiliser of the point we start from. It is not in general a right coset of that subgroup. It is, however, a right coset of the stabiliser of the point we arrive at: if $g \cdot x = y$ and $k$ fixes $y$, then $kg$ also carries $x$ to $y$, and the argument of the lemma run on this side shows that every solution arises so. The two descriptions agree because the two stabilisers are related.
+The second is the option that failed, and the one beside it that did not. It is natural to expect the side not to matter, and the expectation has been recorded, with this very example as the witness against it.
+
+::atom tech.fibres-are-cosets.false-a-right-coset-of-the-stabiliser
+
+::atom tech.fibres-are-cosets.false-a-right-coset-of-the-stabiliser.witness
+
+So the fibre over $y$ is a left coset of the stabiliser of the point we start from and a right coset of the stabiliser of the point we arrive at. The second half can be seen directly: if $g \cdot x = y$ and $k$ fixes $y$, then $kg$ also carries $x$ to $y$. The two descriptions agree because the two stabilisers are related.
 
 ::atom grp.actions.stabilisers-conjugate
 
-Indeed $g\,G_x = (g\,G_x\,g^{-1})\,g = G_{g \cdot x}\,g$. So a fibre of the orbit map is moved about freely by one subgroup on its right and by another on its left, and unless it is the fibre over $x$ itself it has no member that could be called its identity. Sets of this kind recur throughout this group of developments and have a name, which is not needed here.
+Indeed $g\,G_x = (g\,G_x\,g^{-1})\,g = G_{g \cdot x}\,g$. A fibre of the orbit map is thus moved about by one subgroup acting on its right and by another acting on its left, each of them carrying any member of the fibre to any other in exactly one way. Unless it is the fibre over $x$ itself, it has no member that could be called its identity. Sets of this kind recur throughout this group of developments and have a name, which is not needed here.
 
 ## 3. Cosets without a homomorphism
 

@@ -25,6 +25,9 @@ explanation: |-
 
   Here too the answer depends on the name chosen for the first coset and not on the name chosen for the second: both products that begin with $(2\,3)$ lie in $(1\,3)H$, and both that begin with $(1\,3\,2)$ lie in $H$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established, in Equiv.Perm (Fin 3) with H = {1, (1 2)} and products composed right to left: (2 3) and (1 3 2) lie in one left coset of H, and (1 3) and (1 2 3) lie in one left coset of H; the four products are (1 2 3), (1 3), (1 2) and 1 as the explanation states; the first two lie in the left coset of (1 3) and in neither of the other two left cosets, and the last two lie in H and in neither of the other two."
+  path: lean/Arche/Developments/CosetsNormalSubgroupsBlocksThatMultiply/Check01.lean
+  declaration: Arche.Developments.CosetsNormalSubgroupsBlocksThatMultiply.Check01.certificate
+  scope: "In S₃ on Fin 3, checks closure of H, both input coset memberships, all four products and membership and nonmembership for each of the three output choices."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

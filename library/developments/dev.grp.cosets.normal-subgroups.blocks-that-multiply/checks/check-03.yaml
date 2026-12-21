@@ -19,6 +19,9 @@ explanation: |-
 
   Each line needs the one before it. The element $n$ cannot be carried past $b$ before it has been introduced. The rewriting $a\,n\,b\,n' = ab\,(n''n')$ uses $nb = bn''$. "That last expression" is the one just written, and "Hence" draws the conclusion from $a'b' = ab\,(n''n')$ with $n''n' \in H$. Normality is used in one line only, the one that moves $n$ past $b$. The line about $n''n'$ uses that $H$ is a subgroup, and the first and last lines use the criterion for equal cosets.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established: for every group G, normal subgroup H and a, a', b, b' with aH = a'H and bH = b'H, the five lines hold in the keyed order, each from the earlier ones: a' = a n and b' = b n' with n, n' in H; n'' = b⁻¹ n b lies in H and n b = b n''; a' b' = a b (n'' n'); n'' n' lies in H; so a'b'H = abH. That no other order of the five lines is a proof is a matter of reading the lines and is not to be certified."
+  path: lean/Arche/Developments/CosetsNormalSubgroupsBlocksThatMultiply/Check03.lean
+  declaration: Arche.Developments.CosetsNormalSubgroupsBlocksThatMultiply.Check03.certificate
+  scope: "For every normal subgroup, constructs both changes of representative, carries n past b by conjugation, rewrites the product, proves closure and concludes membership and coset equality. Does not assert uniqueness of the order of the English sentences."
+  status: certified
+  axioms: [propext, Quot.sound]
+  written_by: "GPT-6.3 Astra"

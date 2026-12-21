@@ -23,6 +23,9 @@ explanation: |-
 
   This is the instance that the theorem names: the coset $H$ under its two names $e$ and $h$, multiplied by one element $b$. The third statement says where $a'b$ can be found, in $aHb$, and the question whether $aHb$ lies inside $abH$ for all $a$ and $b$ is the question whether $b^{-1}Hb \subseteq H$ for all $b$. When $H$ is normal all four statements hold, by the theorem.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established: for every group G, subgroup H and a, a', b, b' with aH = a'H and bH = b'H, ab'H = abH and a'b lies in the set of all a h b with h in H (options 1 and 3 hold with no normality). Options 2 and 4 are refuted as universal statements in Equiv.Perm (Fin 3) with H = {1, (1 2)}, a = 1, a' = (1 2), b = b' = (1 3): aH = a'H, the product (1 2)(1 3) is (1 3 2), and (1 3 2) is not in the left coset of (1 3). Also the explanation's last remark: aHb is contained in abH for all a and b if and only if the conjugate of H by the inverse of b lies in H for all b; and all four options hold when H is normal."
+  path: lean/Arche/Developments/CosetsNormalSubgroupsBlocksThatMultiply/Check02.lean
+  declaration: Arche.Developments.CosetsNormalSubgroupsBlocksThatMultiply.Check02.certificate
+  scope: "For every subgroup, changing the second representative preserves the product coset and a′b belongs to aHb. In S₃ take a = 1, a′ = (1 2), b = b′ = (1 3). The unequal product cosets refute both remaining options. The closing remarks on normality are outside this check."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -23,6 +23,9 @@ explanation: |-
 
   Each of the three multiplies by an inverse: of $x$, of $g$, of $a$. These are the three places the remark after the proof lists.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established: for every group G and every equivalence relation r on G with r a a' and r b b' implying r (a b) (a' b'), with N the class of 1: r x 1 implies r 1 x⁻¹; r x 1 implies r (g x g⁻¹) 1 for every g; and r a b implies r 1 (a⁻¹ b). Each is to be obtained by the keyed multiplication (on the left by x⁻¹; on the left by g and then on the right by g⁻¹; on the left by a⁻¹). That the other options in each blank do not produce the displayed relation is a matter of reading the line and is not to be certified."
+  path: lean/Arche/Developments/CosetsNormalSubgroupsBlocksThatMultiply/Check08.lean
+  declaration: Arche.Developments.CosetsNormalSubgroupsBlocksThatMultiply.Check08.certificate
+  scope: "For every compatible equivalence on a group derives the displayed relations by the keyed multipliers. Proves uniqueness for the literal products at each stage and separates the six choices in the additive integers. Does not require distinct values in every group or exclude other derivations of equivalent relations."
+  status: certified
+  axioms: [propext, Quot.sound]
+  written_by: "GPT-6.3 Astra"

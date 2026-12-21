@@ -21,6 +21,9 @@ explanation: |-
 
   The element of $N$ changed each time. What did not change is that it is a translation. The answers are forced: $an = n'a$ determines $n' = a n a^{-1}$, and $na = an''$ determines $n'' = a^{-1} n a$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established, for maps of ℚ of the form q ↦ αq + β with α ≠ 0 under composition (fg is first g, then f), with a = (q ↦ 3q + 1) and n = (q ↦ q + 2): a ∘ n = (q ↦ q + 6) ∘ a and n ∘ a = a ∘ (q ↦ q + 2/3), both sides being q ↦ 3q + 7 and q ↦ 3q + 3; and no other translation, in particular none of the other three options, satisfies either equation."
+  path: lean/Arche/Developments/CosetsNormalSubgroupsBlocksThatMultiply/Check06.lean
+  declaration: Arche.Developments.CosetsNormalSubgroupsBlocksThatMultiply.Check06.certificate
+  scope: "For rational functions q ↦ 3q + 1 and q ↦ q + 2, computes both composites and proves the two equations hold exactly for translation parameters 6 and 2/3 respectively, excluding every other parameter."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

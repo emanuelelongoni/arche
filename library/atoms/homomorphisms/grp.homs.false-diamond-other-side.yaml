@@ -3,12 +3,33 @@ kind: refuted-claim
 cluster: homomorphisms
 status: draft
 body: |-
-  **False: "for $H \le G$ and $N \trianglelefteq G$, also $HN/H \cong N/(H \cap N)$", the other pair of opposite sides of the diamond.**
+  *The false claim*
 
-  *Why it is tempting.* The diamond looks symmetric, and the indices do match: by [[grp.homs.diamond-indices]] with the roles of the two subgroups exchanged, $HN = NH$ is the union of $[N : N \cap H]$ left cosets of $H$, so $[HN : H] = [N : H \cap N]$.
+  For $H \le G$ and $N \trianglelefteq G$, also $HN/H \cong N/(H \cap N)$: the isomorphism of [[grp.homs.second-isomorphism]] on the other pair of opposite sides of the diamond.
+
+  *Why it is tempting*
+
+  The diamond looks symmetric, and the indices do match: by [[grp.homs.diamond-indices]] with the roles of the two subgroups exchanged, $HN = NH$ is the union of $[N : N \cap H]$ left cosets of $H$, so $[HN : H] = [N : H \cap N]$.
 source:
   path: lessons/groups/homomorphisms/06-second-isomorphism.md
   first: 379
   last: 387
 references:
 - grp.homs.diamond-indices
+- grp.homs.second-isomorphism
+title: The second theorem does not hold on the other side of the diamond
+gist: The indices on the other pair of opposite sides agree, but $HN/H$ need not be a group.
+parts:
+- id: claim
+  title: The false claim
+  reason: The two subgroups have exchanged roles, and only one of them was normal.
+- id: temptation
+  title: Why it is tempting
+  reason: A true equality of indices stands where the isomorphism is claimed.
+requires:
+- atom: grp.homs.second-isomorphism
+  capability: read
+  reason: The claim is this theorem with the two subgroups exchanged.
+- atom: grp.homs.diamond-indices
+  capability: read
+  reason: It gives the equality of indices that makes the claim plausible.

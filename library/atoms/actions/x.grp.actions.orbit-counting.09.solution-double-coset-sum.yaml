@@ -8,9 +8,9 @@ requires:
 - atom: x.grp.actions.orbit-counting.09
   capability: read
   reason: The problem specifies the two subgroups.
-- atom: grp.cosets.double-coset-counting
+- atom: grp.actions.orbits-on-cosets-are-double-cosets
   capability: apply
-  reason: Exhausting the group order exhausts the partition.
+  reason: Part 1 says that the double cosets partition $G$, so two whose sizes add to $|G|$ are all of them.
 - atom: grp.cosets.double-coset-fibres
   capability: apply
   reason: The intersection determines the size of the second double coset.
@@ -87,7 +87,7 @@ body: |-
 
   *The idea*
 
-  For a subgroup $H$ of a finite group $G$, the identity double coset is $H$ itself. Choose $g$ outside it. If $|HgH|$ equals the number of elements left over, the partition is complete. Indeed, distinct double cosets are disjoint by [[grp.cosets.double-coset-counting]], so two whose sizes add to $|G|$ leave no space for a third.
+  For a subgroup $H$ of a finite group $G$, the identity double coset is $H$ itself. Choose $g$ outside it. If $|HgH|$ equals the number of elements left over, the partition is complete. Indeed, distinct double cosets are disjoint by part 1 of [[grp.actions.orbits-on-cosets-are-double-cosets]], so two whose sizes add to $|G|$ leave no space for a third.
 
   *The argument*
 
@@ -105,5 +105,5 @@ lean:
     instances of the size formula, and use disjointness and the sum to conclude coverage. Labels are zero based.
     D is defined as the stabiliser of the split.
 references:
-- grp.cosets.double-coset-counting
+- grp.actions.orbits-on-cosets-are-double-cosets
 - grp.cosets.double-coset-fibres

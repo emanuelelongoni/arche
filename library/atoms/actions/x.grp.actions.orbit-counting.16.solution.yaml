@@ -27,7 +27,7 @@ body: |-
 
   and $D \ge (r - 1)|G| / n \ge |G| / n$, since $r \ge 2$.
 
-  *Step 4.* $D = |G|/n$ holds exactly when both inequalities are equalities: $r = 2$, that is, $G$ is transitive on ordered pairs of distinct points; and every element with a fixed point fixes exactly $1$ or exactly $n$ points. $A_4$ on four points is an example: $r = 2$ ([[x.grp.actions.orbit-counting.07]] part (b)), every element other than $e$ fixes $0$ or $1$ point, and $D = 3 = 12 / 4$. So is the group of maps $x \mapsto ax + b$ on $\mathbb{F}_5$, with $D = 4 = 20/5$. For $S_4$ on four points the bound is $24/4 = 6$, while $D = 9$ ([[grp.actions.eg-s4-and-a4-class-by-class]]). Under the stronger hypothesis of [[x.grp.actions.orbit-counting.15]] the number can be determined exactly. $\blacksquare$
+  *Step 4.* $D = |G|/n$ holds exactly when both inequalities are equalities: $r = 2$, that is, $G$ is transitive on ordered pairs of distinct points; and every element with a fixed point fixes exactly $1$ or exactly $n$ points. $A_4$ on four points is an example: $r = 2$ ([[x.grp.actions.orbit-counting.07.solution]] part (b)), every element other than $e$ fixes $0$ or $1$ point, and $D = 3 = 12 / 4$. So is the group of maps $x \mapsto ax + b$ on $\mathbb{F}_5$, with $D = 4 = 20/5$. For $S_4$ on four points the bound is $24/4 = 6$, while $D = 9$ ([[grp.actions.eg-s4-and-a4-class-by-class]]). Under the stronger hypothesis of [[x.grp.actions.orbit-counting.15]] the number can be determined exactly. $\blacksquare$
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 851
@@ -45,7 +45,7 @@ references:
 - grp.actions.orbit-counting
 - grp.actions.orbits-on-pairs
 - tech.count-orbits-by-averaging
-- x.grp.actions.orbit-counting.07
+- x.grp.actions.orbit-counting.07.solution
 - x.grp.actions.orbit-counting.15
 annotations:
   technique_note:
@@ -99,8 +99,8 @@ parts:
   reason: The two sums bound the number of derangements and reveal when both inequalities are sharp.
 relations:
 - relation: uses
-  target: x.grp.actions.orbit-counting.07
-  reason: Part (b) there shows that $A_4$ has two orbits on ordered pairs.
+  target: x.grp.actions.orbit-counting.07.solution
+  reason: Part (b) there computes the average of $|\mathrm{Fix}(g)|^2$ over $A_4$ as $2$, which is the number of orbits on ordered pairs by grp.actions.orbits-on-pairs.
 - relation: contrasts-with
   target: x.grp.actions.orbit-counting.15
   reason: Under the stronger hypothesis there the number is exactly $n-1$.

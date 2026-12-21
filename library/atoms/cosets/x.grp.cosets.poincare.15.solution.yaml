@@ -13,7 +13,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $R(\mathbb{Z}) = \lbrace 0 \rbrace$. The subgroups $n\mathbb{Z}$, $n \ge 1$, have finite index and meet only in $0$ ([[grp.cosets.false-infinite-intersection-finite-index]]).
+  *Step 1.* $R(\mathbb{Z}) = \lbrace 0 \rbrace$. The subgroups $n\mathbb{Z}$, $n \ge 1$, have finite index and meet only in $0$ ([[grp.cosets.false-infinite-intersection-finite-index.witness]]).
 
   *Step 2.* $R(\mathbb{Q}) = \mathbb{Q}$, because $\mathbb{Q}$ is its only subgroup of finite index. Let $H$ have finite index $n$ in $\mathbb{Q}$, and let $x \in \mathbb{Q}$. Put $y = x / n!$. In additive notation, [[grp.cosets.power-lands-in-finite-index]] says that $ky \in H$ for some $k$ with $1 \le k \le n$. Since $k$ divides $n!$, the element $x = n!\,y = (n!/k)(ky)$ is a sum of copies of $ky$, so $x \in H$. So $H = \mathbb{Q}$: the only subgroup of finite index is $\mathbb{Q}$ itself, and $R(\mathbb{Q}) = \mathbb{Q}$.
 
@@ -21,7 +21,7 @@ body: |-
 
   *What else a reader might find*
 
-  A group with $R(G)$ trivial is called residually finite: its elements are told apart by its finite quotients (by [[x.grp.cosets.poincare.14]], which gives a finite-index normal subgroup inside each finite-index subgroup, so the subgroups of finite index may be taken normal). $\mathbb{Z}$ and every finite group are residually finite, and $\mathbb{Q}$ is as far from it as possible. By Poincaré's inequality every finite set of subgroups of finite index meets in a subgroup of finite index, but $R(G)$ itself need not have finite index ([[grp.cosets.false-infinite-intersection-finite-index]]). A reader might also look for a description of $R(G)$ for other abelian groups, such as $\mathbb{Z} \times \mathbb{Q}/\mathbb{Z}$.
+  A group with $R(G)$ trivial is called residually finite: its elements are told apart by its finite quotients (by [[x.grp.cosets.poincare.14.solution]], which gives a finite-index normal subgroup inside each finite-index subgroup, so the subgroups of finite index may be taken normal). $\mathbb{Z}$ and every finite group are residually finite, and $\mathbb{Q}$ is as far from it as possible. By Poincaré's inequality every finite set of subgroups of finite index meets in a subgroup of finite index, but $R(G)$ itself need not have finite index ([[grp.cosets.false-infinite-intersection-finite-index]]). A reader might also look for a description of $R(G)$ for other abelian groups, such as $\mathbb{Z} \times \mathbb{Q}/\mathbb{Z}$.
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 774
@@ -33,11 +33,12 @@ techniques:
   span: whole
 references:
 - grp.cosets.false-infinite-intersection-finite-index
+- grp.cosets.false-infinite-intersection-finite-index.witness
 - grp.cosets.false-proper-subgroup-infinite-index
 - grp.cosets.index-of-intersection
 - grp.cosets.power-lands-in-finite-index
 - grp.foundations.q-no-maximal-subgroup
-- x.grp.cosets.poincare.14
+- x.grp.cosets.poincare.14.solution
 annotations:
   related_uses:
   - '[[grp.cosets.false-proper-subgroup-infinite-index]], which contrasts $2\mathbb{Z}$ in $\mathbb{Z}$ with
@@ -79,5 +80,8 @@ requires:
   reason: Bounds $[Q_0:Q_0\cap H]$ by the finite index $[G:H]$.
 relations:
 - relation: uses
-  target: x.grp.cosets.poincare.14
-  reason: The closing remark uses it to take the subgroups of finite index normal.
+  target: x.grp.cosets.poincare.14.solution
+  reason: It proves that every subgroup of finite index contains a normal subgroup of finite index, which the closing remark uses to take the subgroups normal.
+- relation: uses
+  target: grp.cosets.false-infinite-intersection-finite-index.witness
+  reason: It carries out the calculation that the subgroups $n\mathbb{Z}$ with $n\ge1$ meet only in $0$, which the first step quotes.

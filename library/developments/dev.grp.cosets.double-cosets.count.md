@@ -126,9 +126,9 @@ In symbols, with $x$ running over one representative of each double coset,
 
 $$|G| = \sum_{x} \frac{|H| \cdot |K|}{|H \cap xKx^{-1}|} , \qquad [G : K] = \sum_{x} [H : H \cap xKx^{-1}] .$$
 
-Two remarks on the statement. It asks us to choose one representative of each double coset, and a sum that depends on a choice would be worthless; but by section 1 the term $|H|\,|K| / |H \cap xKx^{-1}|$ is the same for every $x$ in one double coset, because it is the size of that double coset. When $G$ is finite, the second formula is the first divided through by $|K|$. But it does not rest on the first. It counts slabs where the first counts elements, and the proof just shown obtains it directly, by adding up the orbits of $H$ on $G/K$. For that reason it does not need $G$ to be finite, only that there be finitely many slabs.
+Two remarks on the statement. It asks us to choose one representative of each double coset, and a sum that depends on a choice would be worthless; but by section 1 the term $|H|\,|K| / |H \cap xKx^{-1}|$ is the same for every $x$ in one double coset, because it is the size of that double coset. When $G$ is finite, the formula for $[G : K]$ is the formula for $|G|$ divided through by $|K|$. But it does not rest on that formula. It counts slabs where the other counts elements, and the proof just shown obtains it directly, by adding up the orbits of $H$ on $G/K$. For that reason it does not need $G$ to be finite, only that there be finitely many slabs.
 
-The second formula is an instance of something that holds for every action on a finite set.
+The formula for $[G : K]$ is an instance of something that holds for every action on a finite set.
 
 ::atom grp.actions.orbit-equation
 

@@ -21,7 +21,7 @@ body: |-
 
   *The subgroup hypothesis*
 
-  The hypothesis that $HK$ is a subgroup is used in Steps 1 and 2 only, to give the number of cosets of $K$ inside $HK$ a place in a tower. Without it the number $[G:H][G:K] / [G : H \cap K] = [G:K] / [H : H \cap K]$ need not be a whole number: see [[grp.cosets.false-index-of-intersection-divides-product]].
+  The hypothesis that $HK$ is a subgroup is used in Steps 1 and 2 only, to give the number of cosets of $K$ inside $HK$ a place in a tower. Without it the number $[G:H][G:K] / [G : H \cap K] = [G:K] / [H : H \cap K]$ need not be a whole number: see [[grp.cosets.false-index-of-intersection-divides-product.witness]].
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 253
@@ -34,7 +34,7 @@ cited_uses:
 proves: grp.cosets.index-of-intersection-divides
 scope_review: reconciled
 references:
-- grp.cosets.false-index-of-intersection-divides-product
+- grp.cosets.false-index-of-intersection-divides-product.witness
 - grp.cosets.index-multiplicative
 - grp.cosets.index-of-intersection-product-cardinal
 - grp.homs.diamond-index-equality
@@ -106,3 +106,6 @@ relations:
 - relation: illuminates
   target: grp.cosets.index-of-intersection-product-cardinal
   reason: The step s3 is that cardinal identity, reached before any index is assumed finite.
+- relation: contrasts-with
+  target: grp.cosets.false-index-of-intersection-divides-product.witness
+  reason: Its two subgroups of $S_3$ have a product that is not a subgroup, and there the quotient of the indices is not a whole number.

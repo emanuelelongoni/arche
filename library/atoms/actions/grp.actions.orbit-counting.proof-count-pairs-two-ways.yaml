@@ -9,13 +9,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Each orbit $O$ has total weight $\sum_{x\in O}1/|G\cdot x|=1$. For a point $x$ of an orbit $O$ we have $G \cdot x = O$, so each of the $|O|$ terms is $1/|O|$. An orbit is not empty, so the division is allowed, and the points of $O$ contribute $|O| \cdot \frac{1}{|O|} = 1$ to the sum. Multiplied by $|G|$, this is the contribution $\sum_{x\in O}|G_x|=|G|$ of one orbit computed in [[grp.actions.sum-of-stabilisers-on-an-orbit]].
+  *Step 1.* Each orbit $O$ has total weight $\sum_{x\in O}1/|G\cdot x|=1$. For a point $x$ of an orbit $O$ we have $G \cdot x = O$, so each of the $|O|$ terms is $1/|O|$. An orbit is not empty, so the division is allowed, and the points of $O$ contribute $|O| \cdot \frac{1}{|O|} = 1$ to the sum.
 
   *Step 2.* The total weight of $X$ is $N$, that is $\sum_{x\in X}1/|G\cdot x|=N$. The orbits partition $X$ ([[grp.actions.orbits-partition]]), so the sum may be taken one orbit at a time. There are $N$ orbits and by Step 1 each contributes $1$. If $X$ is empty, the sum is empty and $N=0$.
 
   *Step 3.* $\sum_g|\mathrm{Fix}(g)|=N|G|$, so the average equals $N$. Let $F$ be the set of fixing pairs of [[grp.actions.fixing-pairs-count]]. By part 3 of that lemma and Step 2,
   $$|F| = |G| \sum_{x \in X} \frac{1}{|G \cdot x|} = N|G| .$$
-  By part 1 of the same lemma, $|F| = \sum_{g} |\mathrm{Fix}(g)|$. Setting the two values of $|F|$ equal and dividing by $|G|$, which is positive, gives the theorem. $\blacksquare$
+  In this sum each orbit $O$ contributes $|G|$ times its weight $1$ of Step 1, which is the contribution $\sum_{x\in O}|G_x|=|G|$ of one orbit computed in [[grp.actions.sum-of-stabilisers-on-an-orbit]]. By part 1 of the same lemma, $|F| = \sum_{g} |\mathrm{Fix}(g)|$. Setting the two values of $|F|$ equal and dividing by $|G|$, which is positive, gives the theorem. $\blacksquare$
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 189
@@ -66,7 +66,8 @@ hypotheses:
   used_in:
   - countFirst
   note: countFirst takes part 3 of grp.actions.fixing-pairs-count, which needs it, and divides by |G|. The
-    two steps on reciprocal weights do not use it; their Lean statements omit it.
+    two steps on reciprocal weights do not use it; their Lean statements omit it. The comparison with grp.actions.sum-of-stabilisers-on-an-orbit,
+    a statement about a finite group, is made in countFirst for that reason.
 - hypothesis: X is finite
   used_in:
   - orbitWeight

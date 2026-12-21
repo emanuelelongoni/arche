@@ -45,7 +45,7 @@ requires:
   capability: apply
   reason: Choose unique representatives at each subgroup inclusion and peel them off from the left to get the
     normal form.
-- atom: grp.cosets.coset
+- atom: grp.cosets.coset-equality
   capability: apply
   reason: Identify equal cosets from a common element when proving uniqueness of the first representative.
 - atom: grp.cosets.quotient-group
@@ -77,6 +77,7 @@ hypotheses:
   - s4
 - hypothesis: There are finitely many inclusions
   used_in:
+  - s1
   - s2
   - s3
   - s4

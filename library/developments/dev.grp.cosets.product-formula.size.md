@@ -28,7 +28,7 @@ Throughout, $G$ is a group with identity $e$, written multiplicatively unless we
 
 ::atom grp.cosets.set-product
 
-Only the first display is needed now. The cosets you know are the case in which one of the two sets is a single element, and the case we are after is the opposite one, in which both sets are subgroups: $S = H$ and $T = K$. There are then $|H| \cdot |K|$ products $hk$ to form, one for each pair $(h, k)$, and nothing in the definition says that they are different elements of $G$.
+Only the display is needed now. The cosets you know are the case in which one of the two sets is a single element, and the case we are after is the opposite one, in which both sets are subgroups: $S = H$ and $T = K$. There are then $|H| \cdot |K|$ products $hk$ to form, one for each pair $(h, k)$, and nothing in the definition says that they are different elements of $G$.
 
 Start with the smallest group in which a product of two subgroups can fail to be a subgroup. In $S_3$ permutations are multiplied as maps, the right-hand factor acting first, so that $(1\,2)(2\,3)$ sends $3$ to $2$ and then to $1$.
 

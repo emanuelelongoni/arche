@@ -130,6 +130,8 @@ In each case there is a surjective map $p \colon E \to B$, and a group $D$ actin
 
 When the sets are finite this gives $|E| = |D| \cdot |B|$, and that equation is Lagrange's theorem, the orbit–stabiliser count and the product formula in turn. But an equation between sizes is the trace of a bijection, and here there is no bijection between $E$ and $B \times D$ to be had for nothing. Each fibre is a copy of $D$ only after an origin has been chosen in it. To compare $E$ with $B \times D$ we must choose an origin in every fibre at once.
 
+::atom grp.actions.family-of-torsors
+
 ::atom grp.actions.sections-of-a-family-of-torsors
 
 The three parts answer three questions in order. What does a section buy? An equivariant bijection $\Phi_s \colon B \times D \to E$ that lies over $B$; its inverse sends a point $z$ to $\bigl(p(z),\ \delta(z, s(p(z)))\bigr)$, the fibre it lies in and its difference from the origin of that fibre, and under it the action of $D$ becomes multiplication in the second coordinate. Is there any other way to get one? No: every equivariant bijection $B \times D \to E$ over $B$ is $\Phi_s$ for exactly one section $s$. The condition that it lie over $B$ cannot be dropped, since equivariance alone would allow the points of $B$ to be permuted. How much freedom is there in the choice? Exactly a function $B \to D$, which records, fibre by fibre, the difference between the new origin and the old.

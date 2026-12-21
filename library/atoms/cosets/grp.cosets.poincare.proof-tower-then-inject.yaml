@@ -17,7 +17,7 @@ body: |-
 
   $$[G : H \cap K] = [G:H]\,[H : H \cap K] \le [G:H]\,[G:K] .$$
 
-  *Step 4.* The intersection of finitely many subgroups $H_1, \dots, H_r$ of finite index has finite index. Argue by induction on $r$: the case $r = 1$ is the hypothesis, and $H_1 \cap \dots \cap H_r = (H_1 \cap \dots \cap H_{r-1}) \cap H_r$ is the intersection of two subgroups of finite index, the first by the induction hypothesis, so Step 3 applies to it. $\blacksquare$
+  *Step 4.* The intersection of finitely many subgroups $H_1, \dots, H_r$ of finite index has finite index. Argue by induction on $r$: for $r = 0$ the family is empty and its intersection is $G$, of index $1$; the case $r = 1$ is the hypothesis, and $H_1 \cap \dots \cap H_r = (H_1 \cap \dots \cap H_{r-1}) \cap H_r$ is the intersection of two subgroups of finite index, the first by the induction hypothesis, so Step 3 applies to it. $\blacksquare$
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 198
@@ -51,6 +51,8 @@ steps:
   output: $[H:H\cap K]\le [G:K]$ and is finite.
 - id: tower
   output: $[G:H\cap K]=[G:H][H:H\cap K]$.
+  after:
+  - relative
 - id: bound
   output: $[G:H\cap K]\le [G:H][G:K]$ and is finite.
   after:
@@ -65,9 +67,14 @@ hypotheses:
   used_in:
   - relative
   - tower
-- hypothesis: $[G:H]$ and $[G:K]$ are finite.
+- hypothesis: $[G:H]$ is finite.
+  used_in:
+  - tower
+  - bound
+- hypothesis: $[G:K]$ is finite.
   used_in:
   - relative
+  - tower
   - bound
 - hypothesis: A finite family of finite-index subgroups is given for the extension.
   used_in:

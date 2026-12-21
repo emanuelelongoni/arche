@@ -1,0 +1,28 @@
+id: x.ring.maps.adjoining
+kind: problem
+cluster: ring-maps
+status: draft
+title: Adjoining one element
+gist: Describe the least extension inside a fixed ring and investigate uniqueness of descriptions.
+body: |-
+  Let $S$ be a subring of a commutative ring $R$ with identity and let $a\in R$. Write $S[a]$ for the least subring containing $S$ and $a$. Prove that its elements are precisely the values $\sum_{i=0}^n s_i a^i$ with $n\ge0$ and $s_i\in S$. Give an example with $a\notin S$ where different formal polynomials have the same value.
+source:
+  path: library/evidence/ring-subrings.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.generated-subring
+  capability: read
+  reason: Interpret adjoining as generation from a subset.
+- atom: ring.seq.roman
+  capability: state
+  reason: Allow coefficients to include the identity of the larger ring.
+exercises:
+- atom: ring.maps.generated-subring-least
+  capability: apply
+- atom: ring.maps.subring-test
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

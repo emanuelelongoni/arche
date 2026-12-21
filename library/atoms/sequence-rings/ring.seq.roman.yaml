@@ -2,9 +2,8 @@ id: ring.seq.roman
 kind: definition
 cluster: sequence-rings
 status: draft
-body: In a ring R a subring in Roman’s sense contains 0 and 1 of R and is closed under addition,
-  negatives and multiplication. We use the quoted additive subgroup and product test in Theorem
-  1.40.
+body: |-
+  In a ring R a subring in Roman’s sense contains 0 and 1 of R and is closed under addition, negatives and multiplication. All operations are the restrictions of those in R.
 source:
   path: library/sources/R.p025-028.subring.json
   part: roman
@@ -14,4 +13,6 @@ references:
 requires:
 - atom: ring.divisors.ring
   capability: read
-  reason: Identify the operations and both constants to retain.
+  reason: Restrict the ring operations while retaining the same zero and one.
+title: Subrings with the ambient identity
+gist: A subset inherits both operations and both constants from its parent ring.

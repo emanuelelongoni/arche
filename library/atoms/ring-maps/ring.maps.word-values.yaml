@@ -1,0 +1,19 @@
+id: ring.maps.word-values
+kind: definition
+cluster: ring-maps
+status: draft
+title: Integer combinations of words
+gist: The order of the letters survives evaluation in a noncommutative ring.
+body: |-
+  Let $X$ be a subset of a ring $R$ with identity. Evaluate a word over $X$ by multiplying its letters in order, and evaluate the empty word as $1$. A noncommutative polynomial value on $X$ is a finite sum of integer multiples of such values. Here an integer multiple means repeated addition, with a negative sign for a negative coefficient. Equivalently, start with word values and use finite additions and negations. Zero is available as $1+(-1)$.
+source:
+  path: library/evidence/ring-subrings.md
+  original: true
+references: []
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: Use the empty word and preserve the order of every finite list.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Interpret integer coefficients as additive multiples in the underlying abelian group.

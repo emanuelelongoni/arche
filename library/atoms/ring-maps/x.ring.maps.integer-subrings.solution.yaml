@@ -1,0 +1,48 @@
+id: x.ring.maps.integer-subrings.solution
+kind: solution
+cluster: ring-maps
+status: draft
+title: Generating every integer from one
+gist: Repeated addition and negation already exhaust the ambient ring.
+body: |-
+  *The answer*
+
+  The whole ring $\mathbb Z$ is its only subring.
+
+  *The argument*
+
+  *Step 1.* Every integer lies in any subring $S$ of $\mathbb Z$. The shared identity gives $1\in S$. Its integer multiples are in $S$ by addition and negatives, and each integer $n$ equals $n\cdot1$.
+
+  *Step 2.* The whole ring is indeed a subring. Its own operations and identity satisfy the definition, and no subset containing every integer can be smaller. $\blacksquare$
+source:
+  path: library/evidence/ring-subrings.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.roman
+  capability: apply
+  reason: Use the identity and additive subgroup requirements on the integers.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: contain
+  title: Obtain every multiple
+  output: Every integer lies in any subring $S$ of $§mathbb Z$.
+- id: whole
+  title: Check the candidate
+  output: The whole ring is indeed a subring.
+  after:
+  - contain
+hypotheses:
+- hypothesis: S is a subring of the integers with the shared identity.
+  used_in:
+  - contain
+  - whole
+lean:
+  path: lean/Arche/Lessons/Rings/Subrings.lean
+  declaration: Arche.Subrings.integers
+  scope: The integer scalar action on the identity shows that every subring is top.
+solves: x.ring.maps.integer-subrings

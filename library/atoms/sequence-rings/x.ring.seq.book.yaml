@@ -2,9 +2,16 @@ id: x.ring.seq.book
 kind: problem
 cluster: sequence-rings
 status: draft
-body: For F = ℝ or ℂ classify (a) Seq₀(F), (b) c₀(F) and (c) ℓ∞(F) as subrings of Seq(F) under pointwise
-  operations. Explain the description of (a) as a subring and the vector space assertions in (b)
-  and (c). Compare retaining the ambient identity, having an identity inside and requiring no identity.
+body: |-
+  For F = ℝ or ℂ classify these subsets as subrings of Seq(F) under pointwise operations.
+
+  (a) Seq₀(F), the sequences with finite support.
+
+  (b) c₀(F), the sequences converging to zero.
+
+  (c) ℓ∞(F), the bounded sequences.
+
+  Explain the description of (a) as a subring and the vector space assertions in (b) and (c). Compare retaining the ambient identity, having an identity inside and requiring no identity.
 source:
   path: library/sources/R.x1.8.json
   part: intact
@@ -13,22 +20,32 @@ references:
 requires:
 - atom: ring.seq.ambient
   capability: read
-  reason: Read the coordinate formulae and the constant sequences.
+  reason: Use the same pointwise operations on all three classes.
 - atom: ring.seq.scalars
   capability: read
-  reason: Use ordinary arithmetic in either ℝ or ℂ.
+  reason: Use absolute values for both choices of scalar field.
 - atom: lin.maps.vector-laws
   capability: read
-  reason: Read the zero, addition and scalar tests for a subspace.
+  reason: Decide whether each asserted vector space is a subspace of the sequence space.
 - atom: ring.seq.conventions
   capability: read
-  reason: Separate closure from the two possible identity demands.
+  reason: Classify each set separately under all three identity conventions.
 - atom: ring.seq.sparse
   capability: read
-  reason: Test the membership condition for Seq₀(F).
+  reason: Test whether products and sums preserve finite support.
 - atom: ring.seq.fades
   capability: read
-  reason: Test the membership condition for c₀(F).
+  reason: Test the limit condition on a product of two null sequences.
 - atom: ring.seq.limited
   capability: read
-  reason: Test the membership condition for ℓ∞(F).
+  reason: Find a uniform bound after each ring operation.
+title: Three classes of sequences
+gist: Compare the ring and vector space requirements for three restrictions on a sequence.
+cue: unnamed
+difficulty:
+- coordination
+exercises:
+- atom: ring.seq.conventions
+  capability: select
+- atom: lin.maps.vector-laws
+  capability: apply

@@ -1,0 +1,73 @@
+id: x.ring.maps.adjoining.solution
+kind: solution
+cluster: ring-maps
+status: draft
+title: The range of evaluation
+gist: Evaluation converts formal sums and products into ring operations on their values.
+body: |-
+  *The answer*
+
+  Let $S$ be a subring of a commutative ring $R$ with identity, and take $a$ in $R$. Write $S[a]$ for the least subring containing $S$ and $a$. The values of polynomials in $S[T]$ at $a$ form $S[a]$. For $\mathbb R\subset\mathbb C$ and $a=i$, the distinct polynomials $T^2$ and $-1$ have equal values.
+
+  *The argument*
+
+  *Step 1.* Every member of $S[a]$ is a polynomial value. For a formal polynomial, substitute $a$ for $T$ in its finite coefficient sum. The constant $1$ evaluates to $1$, and coefficientwise subtraction gives differences of values. On multiplication the terms $s_i a^i t_j a^j$ become $s_it_j a^{i+j}$ by commutativity, so the coefficient convolution evaluates to the product. By [[ring.maps.subring-test]] the values form a subring. Constants give $S$ and $T$ gives $a$, so leastness yields the inclusion.
+
+  *Step 2.* Each polynomial value belongs to $S[a]$. Every monomial evaluates to a coefficient times a nonnegative power of $a$. The subring contains both factors and is closed under finite sums.
+
+  *Step 3.* A value need not determine the formal polynomial. The imaginary unit $i$ is outside the reals because its imaginary part is one. At zero the two displayed polynomials have values $0$ and $-1$, whereas at $i$ both give $-1$. $\blacksquare$
+source:
+  path: library/evidence/ring-subrings.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.subring-test
+  capability: apply
+  reason: Show that the evaluation range is a subring using the convolution product.
+- atom: ring.maps.generated-subring-least
+  capability: apply
+  reason: Use leastness for the set consisting of all coefficients and the adjoined element.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: range
+  title: Build a subring of values
+  output: Every member of $S[a]$ is a polynomial value.
+- id: terms
+  title: Build every value
+  output: Each polynomial value belongs to $S[a]$.
+  after:
+  - range
+- id: example
+  title: Distinguish two polynomials
+  output: A value need not determine the formal polynomial.
+  after:
+  - terms
+hypotheses:
+- hypothesis: R is commutative with identity.
+  used_in:
+  - range
+  - terms
+- hypothesis: S is a subring and a belongs to R.
+  used_in:
+  - range
+  - terms
+- hypothesis: The example must have a outside S.
+  used_in:
+  - example
+lean:
+  path: lean/Arche/Lessons/Rings/Subrings.lean
+  declaration: Arche.Subrings.adjoinOne
+  scope: The evaluation range contains the generating set and each monomial evaluates in the closure. Arche.Subrings.collision
+    checks the distinct polynomials and the nonreal input.
+solves: x.ring.maps.adjoining
+techniques:
+- atom: tech.generate-from-above-and-from-below
+  citation: Compare a least subring with elements obtained by finite operations.
+  span: whole
+- atom: tech.double-inclusion
+  citation: Prove equality by containing each candidate in the other.
+  span: whole

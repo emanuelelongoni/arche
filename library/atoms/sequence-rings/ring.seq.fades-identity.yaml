@@ -2,7 +2,8 @@ id: ring.seq.fades-identity
 kind: statement
 cluster: sequence-rings
 status: draft
-body: For F = ℝ or ℂ, c₀(F) excludes 𝟙 and has no two-sided identity of its own.
+body: |-
+  Use pointwise operations on the null sequences c₀(F), and let 𝟙 denote the constant sequence of ones. For F = ℝ or ℂ, c₀(F) excludes 𝟙 and has no two-sided identity of its own.
 source:
   path: library/sources/R.x1.8.json
   part: fades-identity
@@ -12,13 +13,15 @@ references:
 requires:
 - atom: ring.seq.scalars
   capability: read
-  reason: Use ordinary arithmetic in either ℝ or ℂ.
+  reason: Read every coordinate of a possible identity for null sequences as a real or complex scalar.
 - atom: ring.seq.ambient
   capability: read
-  reason: Read the coordinate formulae and the constant sequences.
+  reason: Identify the constant sequence to compare with the null class.
 - atom: ring.one-sided-identity
   capability: read
-  reason: Interpret the left and right laws quantified over the restricted set.
+  reason: Test both multiplication orders within the null class.
 - atom: ring.seq.fades
   capability: read
-  reason: Test the membership condition for c₀(F).
+  reason: Apply the defining condition to the constant sequence since one has limit one.
+title: Identities for null sequences
+gist: The identity test for null sequences depends on which constant sequences are available.

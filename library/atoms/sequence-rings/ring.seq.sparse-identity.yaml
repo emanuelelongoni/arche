@@ -2,7 +2,8 @@ id: ring.seq.sparse-identity
 kind: statement
 cluster: sequence-rings
 status: draft
-body: For F = ℝ or ℂ, Seq₀(F) excludes 𝟙 and has no two-sided identity of its own.
+body: |-
+  Use pointwise operations on the finite-support sequences Seq₀(F), and let 𝟙 denote the constant sequence of ones. For F = ℝ or ℂ, Seq₀(F) excludes 𝟙 and has no two-sided identity of its own.
 source:
   path: library/sources/R.x1.8.json
   part: sparse-identity
@@ -12,13 +13,15 @@ references:
 requires:
 - atom: ring.seq.scalars
   capability: read
-  reason: Use ordinary arithmetic in either ℝ or ℂ.
+  reason: Read every coordinate of a possible identity for finite-support sequences as a real or complex scalar.
 - atom: ring.seq.ambient
   capability: read
-  reason: Read the coordinate formulae and the constant sequences.
+  reason: Identify the constant sequence to compare with the finite-support class.
 - atom: ring.one-sided-identity
   capability: read
-  reason: Interpret the left and right laws quantified over the restricted set.
+  reason: Test both multiplication orders within the finite-support class.
 - atom: ring.seq.sparse
   capability: read
-  reason: Test the membership condition for Seq₀(F).
+  reason: Apply the defining condition to the constant sequence since one has infinite support.
+title: Identities for finite-support sequences
+gist: The identity test for finite-support sequences depends on which constant sequences are available.

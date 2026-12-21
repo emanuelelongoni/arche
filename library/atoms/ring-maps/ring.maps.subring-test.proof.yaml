@@ -1,0 +1,48 @@
+id: ring.maps.subring-test.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Recovering addition from differences
+gist: The identity provides a starting point even when nonemptiness is not given.
+body: |-
+  *The idea*
+
+  For a subset of a unital ring, test membership of one and closure under differences and products. Differences supply zero, then negatives, then sums. Products need a separate check.
+
+  *The argument*
+
+  *Step 1.* Every subring satisfies the three tests. It contains the ambient identity, inherits multiplication and contains $x+(-y)=x-y$ for each pair of members.
+
+  *Step 2.* Conversely the three tests give a subring. Use $1-1=0$ to obtain zero. For members $x,y$, take $0-y=-y$ and then $x-(-y)=x+y$. Products and the ambient identity are already available, and every ring law restricts to the subset. $\blacksquare$
+source:
+  path: library/evidence/ring-subrings.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.roman
+  capability: apply
+  reason: Check each inherited operation in both directions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: necessary
+  title: Read off closure
+  output: Every subring satisfies the three tests.
+- id: sufficient
+  title: Reconstruct the operations
+  output: Conversely the three tests give a subring.
+  after:
+  - necessary
+hypotheses:
+- hypothesis: S is a subset of the unital ring R.
+  used_in:
+  - necessary
+  - sufficient
+lean:
+  path: lean/Arche/Lessons/Rings/Subrings.lean
+  declaration: Arche.Subrings.test
+  scope: Equivalence with existence of a subring having exactly the given carrier.
+proves: ring.maps.subring-test

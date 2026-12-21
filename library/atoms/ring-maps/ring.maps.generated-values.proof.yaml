@@ -1,0 +1,73 @@
+id: ring.maps.generated-values.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Concatenating products without commuting them
+gist: Distributing two sums reduces their product to concatenations of words.
+body: |-
+  *The idea*
+
+  Let $X$ be a subset of a ring with identity, $[X]$ its generated subring and $P$ the finite integer combinations of ordered products of elements of $X$, including the empty product. To compare $P$ with $[X]$, first make $P$ a subring and then ask which of its elements any subring containing $X$ must retain.
+
+  *The argument*
+
+  *Step 1.* The set $P$ is a subring. It contains $1$ from the empty word and is closed under differences by addition and negation. Distribute a product over additions in each factor and move signs out using $(-u)v=-(uv)=u(-v)$. Each remaining product of word values is the value of their concatenation, in the same order. Apply [[ring.maps.subring-test]].
+
+  *Step 2.* We have $[X]\subseteq P$. Each letter is the value of a one-letter word. Now apply [[ring.maps.generated-subring-least]].
+
+  *Step 3.* We also have $P\subseteq[X]$. The empty word evaluates to the identity of this subring. Induction on word length gives every other word value by multiplying the first letter by the value of the remaining word. Addition and negation then build every integer combination. $\blacksquare$
+source:
+  path: library/evidence/ring-subrings.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.word-values
+  capability: apply
+  reason: Reduce coefficients to repeated addition and signs.
+- atom: grp.free.words-over-an-alphabet
+  capability: apply
+  reason: Concatenate words in the order of the two factors.
+- atom: ring.maps.subring-test
+  capability: apply
+  reason: Recognise the expression set as a subring.
+- atom: ring.maps.generated-subring-least
+  capability: apply
+  reason: Bound the least subring by the expression set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: closed
+  title: Multiply the expressions
+  output: The set $P$ is a subring.
+- id: small
+  title: Include the generators
+  output: We have $[X]§subseteq P$.
+  after:
+  - closed
+- id: large
+  title: Build the expressions
+  output: We also have $P§subseteq[X]$.
+  after:
+  - small
+hypotheses:
+- hypothesis: X is a subset of an associative ring with identity.
+  used_in:
+  - closed
+  - small
+  - large
+lean:
+  path: lean/Arche/Lessons/Rings/Subrings.lean
+  declaration: Arche.Subrings.words
+  scope: Combo encodes finite signed sums. product distributes over both arguments and appends lists. words
+    proves the two inclusions.
+proves: ring.maps.generated-values
+techniques:
+- atom: tech.generate-from-above-and-from-below
+  citation: Compare a least subring with elements obtained by finite operations.
+  span: whole
+- atom: tech.double-inclusion
+  citation: Prove equality by containing each candidate in the other.
+  span: whole

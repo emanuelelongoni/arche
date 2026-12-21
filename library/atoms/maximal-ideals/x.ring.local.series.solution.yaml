@@ -13,13 +13,16 @@ body: |-
 
   *Step 1.* An invertible series must have an invertible constant term. Write $f=\sum_{n\ge0}a_n X^n$ and $g=\sum_{n\ge0}b_n X^n$. The only contribution to degree zero is $a_0b_0$. An inverse must therefore satisfy $a_0b_0=1$, forcing $a_0$ to be a unit since $R$ is commutative.
 
-  *Step 2.* If $a_0$ is a unit, an inverse exists. Put $b_0=a_0^{-1}$. In positive degree $n$ we need zero. Separating the only term involving $b_n$ gives
+  *Step 2.* If $a_0$ is a unit, an inverse exists. Following [[ring.seq.series.unit.recursion]], put $b_0=a_0^{-1}$. In positive degree $n$ we need zero. Separating the only term involving $b_n$ gives
   $$a_0b_n+\sum_{k=1}^n a_k b_{n-k}=0,\qquad
   b_n=-a_0^{-1}\sum_{k=1}^n a_k b_{n-k}.$$
   Every index $n-k$ in the sum is smaller than $n$. For instance $b_1=-a_0^{-1}a_1 b_0$. Thus the recursion defines every coefficient of a formal series $g$. Substitution gives constant coefficient $1$ and coefficient $0$ in every positive degree of $fg$, so $fg=1$. Equality of formal series is coefficientwise and requires no convergence.
 
   *Step 3.* The series ring is local with nonunits exactly the series whose constant term lies in $M$. By [[ring.local.nonunits]], $M$ consists of the nonunits of $R$. By the unit test for series, a series is therefore a nonunit exactly when $a_0\in M$. If two such series have constant terms $a_0,c_0$, the sum has constant term $a_0+c_0\in M$. Because $R$ is local it has a proper ideal, so $1\ne0$ in $R$. The constant series $0$ and $1$ therefore differ in degree zero. The series ring is nonzero and its nonunits are closed under addition, so [[ring.local.criteria]] gives locality. Its nonunits form the unique maximal ideal of the series ring. $\blacksquare$
 requires:
+- atom: ring.seq.series.unit.recursion
+  capability: apply
+  reason: Solve each inverse coefficient equation using the invertible constant term.
 - atom: ring.local.nonunits
   capability: apply
   reason: Identify nonunits first among coefficients and then among series.

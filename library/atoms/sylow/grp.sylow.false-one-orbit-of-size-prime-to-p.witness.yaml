@@ -2,15 +2,50 @@ id: grp.sylow.false-one-orbit-of-size-prime-to-p.witness
 kind: witness
 cluster: sylow
 status: draft
+refutes: grp.sylow.false-one-orbit-of-size-prime-to-p
+title: Three orbits of odd size in $S_3$
+gist: The two-element subsets of $S_3$ form three orbits of size $3$, one for each subgroup of order $2$.
 body: |-
-  $S_3$ with $p = 2$. Its subsets of size $2$ form three orbits of size $3$ and one of size $6$ (Exercise 2): each orbit of size $3$ is the set of left cosets of one of the three subgroups of order $2$. No group of order less than $6$ is a witness. By part 3 of [[grp.sylow.stabiliser-of-a-subset]], an orbit of size prime to $p$, whose stabilisers have order $p^n$, contains exactly one subgroup of order $p^n$, and different orbits contain different subgroups. So a witness has two subgroups $P \ne Q$ of order $p^n$. In an abelian group $PQ$ would be a subgroup of order $|P||Q|/|P \cap Q|$ ([[grp.cosets.product-formula]]), a power of $p$ larger than $p^n$ that divides $|G|$, which is impossible; and every group of order less than $6$ is abelian.
+  *The witness*
 
-  *Where the argument fails.* The count shows only that the number of subgroups of order $p^n$, which is the number of such orbits, is congruent to $1$ modulo $p$ (Exercise 18). In $S_3$ that number is $3$.
+  $S_3$ with $p = 2$. Its subsets of size $2$ form three orbits of size $3$ and one of size $6$ ([[x.grp.sylow.existence.02]]): each orbit of size $3$ is the set of left cosets of one of the three subgroups of order $2$.
+
+  *Why no smaller group is a witness*
+
+  No group of order less than $6$ is a witness. By part 3 of [[grp.sylow.stabiliser-of-a-subset]], an orbit of size prime to $p$, whose stabilisers have order $p^n$, contains exactly one subgroup of order $p^n$, and different orbits contain different subgroups. So a witness has two subgroups $P \ne Q$ of order $p^n$. In an abelian group $PQ$ would be a subgroup of order $|P||Q|/|P \cap Q|$ ([[grp.cosets.product-formula]]), a power of $p$ larger than $p^n$ that divides $|G|$, which is impossible; and every group of order less than $6$ is abelian.
+
+  *Where the argument fails*
+
+  The count shows only that the number of subgroups of order $p^n$, which is the number of such orbits, is congruent to $1$ modulo $p$ ([[x.grp.sylow.existence.18]]). In $S_3$ that number is $3$.
+parts:
+- id: witness
+  title: The witness
+- id: minimality
+  title: Why no smaller group is a witness
+  reason: Two orbits of size prime to $p$ mean two subgroups of order $p^n$, and an abelian group has only one.
+- id: failure
+  title: Where the argument fails
+  reason: Counting the subsets modulo $p$ fixes the number of these orbits only modulo $p$.
 source:
   path: lessons/groups/sylow/02-existence.md
   first: 406
   last: 414
-refutes: grp.sylow.false-one-orbit-of-size-prime-to-p
 references:
 - grp.cosets.product-formula
 - grp.sylow.stabiliser-of-a-subset
+- x.grp.sylow.existence.02
+- x.grp.sylow.existence.18
+requires:
+- atom: grp.sylow.stabiliser-of-a-subset
+  capability: apply
+  reason: Its third part matches each orbit of size prime to $p$ with the one subgroup of order $p^n$ that the orbit contains.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It gives the order of the product of two subgroups of order $p^n$ in an abelian group, which is too large a power of $p$.
+relations:
+- relation: illuminates
+  target: x.grp.sylow.existence.02
+  reason: That problem asks for the orbits of $S_3$ on its two-element subsets, which are the witness.
+- relation: illuminates
+  target: x.grp.sylow.existence.18
+  reason: That problem asks for a proof that the number of orbits of size prime to $p$ is the number of subgroups of order $p^n$, and for what the count modulo $p$ then says about that number.

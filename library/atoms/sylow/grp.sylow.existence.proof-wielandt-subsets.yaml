@@ -14,7 +14,7 @@ body: |-
 
   Let $G$ be a finite group and $p$ a prime, and write $|G| = p^n m$ with $p \nmid m$.
 
-  *Step 1.* $G$ acts by left translation on the set $\Omega$ of its subsets with exactly $p^n$ elements, and $|\Omega| = \binom{p^n m}{p^n}$. Let $\Omega$ be the set of subsets of $G$ with exactly $p^n$ elements, and let $G$ act on $\Omega$ by $g \cdot S = gS$. This is an action, because left translation is an action of $G$ on its subsets that keeps the number of elements of a subset ([[grp.actions.action-on-subsets]]). A set with $p^n m$ elements has $\binom{p^n m}{p^n}$ subsets with $p^n$ elements, so $|\Omega| = \binom{p^n m}{p^n}$.
+  *Step 1.* $G$ acts by left translation on the set $\Omega$ of its subsets with exactly $p^n$ elements, and $|\Omega| = \binom{p^n m}{p^n}$. Let $\Omega$ be the set of subsets of $G$ with exactly $p^n$ elements, and let $G$ act on $\Omega$ by $g \cdot S = gS$. This is the action by left translation of [[grp.actions.action-on-subsets]], restricted to the subsets of one size: left translation is an action of $G$ on its subsets, and it keeps the number of elements of a subset ([[grp.actions.subset-actions-preserve-size]]). A set with $p^n m$ elements has $\binom{p^n m}{p^n}$ subsets with $p^n$ elements, so $|\Omega| = \binom{p^n m}{p^n}$.
 
   *Step 2.* The prime $p$ does not divide $|\Omega|$. By [[grp.sylow.binomial-congruence]], in the case $k = n$, the number $\binom{p^n m}{p^n}$ is congruent to $m$ modulo $p$. Since $p \nmid m$, $p \nmid |\Omega|$.
 
@@ -116,6 +116,7 @@ references:
 - grp.actions.orbits-partition
 - grp.actions.stabiliser-is-subgroup
 - grp.actions.stabiliser-of-subset-under-translation
+- grp.actions.subset-actions-preserve-size
 - grp.sylow.binomial-congruence
 - grp.sylow.stabiliser-of-a-subset
 annotations:
@@ -135,6 +136,9 @@ requires:
   capability: read
   reason: This is the assertion to be proved.
 - atom: grp.actions.action-on-subsets
+  capability: read
+  reason: It defines the rule by which the group moves its subsets, left translation.
+- atom: grp.actions.subset-actions-preserve-size
   capability: apply
   reason: Left translation is an action on the subsets of a fixed size, which makes the set of subsets of size $p^n$ a set the group acts on.
 - atom: grp.sylow.binomial-congruence

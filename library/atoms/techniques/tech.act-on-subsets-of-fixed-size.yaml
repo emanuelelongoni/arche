@@ -2,8 +2,23 @@ id: tech.act-on-subsets-of-fixed-size
 kind: technique
 cluster: techniques
 status: draft
-body: 'Let the group act by left translation on all its subsets of size p^k: every stabiliser has order
-  dividing p^k, and counting the subsets modulo p shows that some stabiliser has order exactly p^k.'
+title: Act on the subsets of a fixed size
+gist: A subgroup of a prescribed prime-power order is found as the stabiliser of a subset of that size.
+grain: strategy
+body: |-
+  *When to use it*
+
+  A subgroup of a prescribed order is needed and there is no element or smaller subgroup to start from.
+
+  *The method*
+
+  Let the group act by left translation on all its subsets of size $p^k$: every stabiliser has order dividing $p^k$, and counting the subsets modulo $p$ shows that some stabiliser has order exactly $p^k$.
+parts:
+- id: cue
+  title: When to use it
+- id: method
+  title: The method
+  reason: The set acted on is chosen so that a stabiliser cannot be larger than the subgroup sought, and the count shows that one is not smaller.
 source:
   path: lessons/techniques/registry.yaml
 details:

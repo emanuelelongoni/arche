@@ -1,0 +1,40 @@
+id: dev.grp.products.direct.normal-complement.check-04
+development: dev.grp.products.direct.normal-complement
+about:
+  atom: grp.products.normal-complement-criteria
+capability: recognise
+form: match
+question: |-
+  In each line $N$ is a normal subgroup of $G$ and $H$ is a subgroup. Say which description fits $H$. The cyclic groups $C_4$ and $C_6$ are written additively, as the integers modulo $4$ and $6$. In $D_n = \langle r, s \rangle$, of order $2n$, the rotation $r$ has order $n$, the reflection $s$ has order $2$, and $s r s^{-1} = r^{-1}$. In $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ the element $-1$ is $i^2$.
+match:
+  left:
+  - "$G = C_6$, $N = \\lbrace 0, 3 \\rbrace$, $H = \\lbrace 0, 2, 4 \\rbrace$"
+  - "$G = S_3$, $N = A_3$, $H = \\lbrace e, (1\\,2) \\rbrace$"
+  - "$G = D_6$, $N = \\langle r^2, s \\rangle$, $H = \\lbrace e, r^3 \\rbrace$"
+  - "$G = D_4$, $N = \\langle r \\rangle$, $H = \\lbrace e, s \\rbrace$"
+  - "$G = C_4$, $N = \\lbrace 0, 2 \\rbrace$, $H = \\lbrace 0, 2 \\rbrace$"
+  - "$G = Q_8$, $N = \\langle i \\rangle$, $H = \\lbrace 1, -1 \\rbrace$"
+  - "$G = D_6$, $N = \\langle r \\rangle$, $H = \\lbrace e, s \\rbrace$"
+  right:
+  - "H is a complement of N and is normal"
+  - "H is a complement of N and is not normal"
+  - "H is not a complement of N"
+  answer: [0, 1, 0, 1, 2, 2, 1]
+explanation: |-
+  A complement of $N$ is a subgroup $H$ with $NH = G$ and $N \cap H = \lbrace e \rbrace$. For a complement, being normal is the same as commuting with $N$ element by element.
+
+  Line 1. The two subgroups share only $0$, and the six sums $n + h$ are all of $C_6$. The group is abelian, so $H$ commutes with $N$ and is normal.
+
+  Line 2. $H$ is a complement of $A_3$: it meets $A_3$ only in $e$, and the three elements $n(1\,2)$ with $n \in A_3$ are the three transpositions. It is not normal, since $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3)$.
+
+  Line 3. This is the decomposition of $D_6$ shown before the check, with the two subgroups in the other roles: $r^3 \notin \langle r^2, s \rangle$, the product has $6 \cdot 2 = 12$ elements, and $r^3$ is central, so $H$ commutes with $N$.
+
+  Lines 4 and 7. $\langle r \rangle$ has index $2$, and $s \notin \langle r \rangle$, so $H$ is a complement: the elements $r^a$ and $r^a s$ are all of $D_n$. From $s r s^{-1} = r^{-1}$ we get $s r^{-1} = r s$, so $r s r^{-1} = r \cdot r s = r^2 s$. In $D_4$ and in $D_6$ the element $r^2$ is not $e$, so $r^2 s$ is neither $e$ nor $s$, and $H$ is not normal.
+
+  Line 5. $N \cap H = \lbrace 0, 2 \rbrace$ is not trivial, and $N + H = \lbrace 0, 2 \rbrace$ is not $C_4$.
+
+  Line 6. $-1 = i^2$ lies in $\langle i \rangle$, so $H \subseteq N$: the intersection is $H$, not $\lbrace 1 \rbrace$.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established for the seven named triples (ZMod 6, Equiv.Perm (Fin 3), DihedralGroup 6, DihedralGroup 4, ZMod 4, QuaternionGroup 2 or an equivalent model of Q₈, DihedralGroup 6): N is a normal subgroup and H a subgroup in every line; in lines 1 to 4 and 7, N ⊓ H = ⊥ and N ⊔ H = ⊤; H is normal in lines 1 and 3 and not normal in lines 2, 4 and 7; in lines 5 and 6, N ⊓ H ≠ ⊥. The three descriptions exclude one another, so this fixes the matching."

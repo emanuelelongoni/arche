@@ -1,0 +1,26 @@
+id: dev.grp.products.direct.normal-complement.check-08
+development: dev.grp.products.direct.normal-complement
+about:
+  atom: grp.products.false-retraction-without-normality.witness
+capability: explain
+form: choice
+question: |-
+  Let $G = S_3$ and $N = \lbrace e, (1\,2) \rbrace$, and let $r : G \to N$ send every even permutation to $e$ and every odd permutation to $(1\,2)$. It is a retraction of $G$ onto $N$, and its kernel is $K = A_3$. Select every statement that is true.
+choice:
+  multiple: true
+  options:
+  - "$K$ is normal in $G$"
+  - "$N \\cap K = \\lbrace e \\rbrace$"
+  - "$NK = G$"
+  - "$N$ is normal in $G$"
+  - "$G$ is the internal direct product of $N$ and $K$"
+  - "$N$ is a complement of the normal subgroup $K$"
+  answer: [0, 1, 2, 5]
+explanation: |-
+  The first three statements are what Steps 2 and 3 of the kernel proof give for any subgroup with a retraction: the kernel $K$ is normal, an element of $N \cap K$ is $r$ of itself and so is $e$, and every $g$ is $r(g) \cdot r(g)^{-1} g$ with the second factor in $K$. Together they say that $N$ is a complement of the normal subgroup $K$, which is the last statement.
+
+  $N$ is not normal: $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3)$. An internal direct product needs both subgroups normal, so $G$ is not the internal direct product of $N$ and $K$. This is where Step 4 of the proof stops when $N$ is not normal.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established in Equiv.Perm (Fin 3) with N = {1, swap 0 1} and K = alternatingGroup: the stated map r is a homomorphism onto N fixing N with kernel K; K is normal; N ⊓ K = ⊥; N ⊔ K = ⊤; N is not normal (the conjugate of swap 0 1 by swap 0 2 is swap 1 2); and hence the pair (N, K) does not satisfy the definition of an internal direct product, while N is a complement of K."

@@ -69,7 +69,7 @@ body: |-
 
   *Step 1.* For $y=g\cdot x$, $h_y^{-1}g$ belongs to $G_x$. By [[grp.actions.transporter-is-coset]], the whole fibre over $y$ is $h_yG_x$. Translating back by $h_y^{-1}$ takes it bijectively to $G_x$.
 
-  *Step 2.* The coordinate map and $(y,k)\mapsto h_yk$ are inverse. The fibre bijections assemble by [[grp.order.uniform-fibres]]. Starting at $g$ gives $h_y(h_y^{-1}g)=g$. Starting with $(y,k)$, the product $h_yk$ sends $x$ to $y$ since $k$ fixes $x$. Its second coordinate is $h_y^{-1}h_yk=k$.
+  *Step 2.* The coordinate map and $(y,k)\mapsto h_yk$ are inverse. Apply [[grp.order.uniform-fibres]] to the orbit map with common coordinate set $G_x$. Its product map records $(y,h_y^{-1}g)$. We can see both round trips explicitly. Starting at $g$ gives $h_y(h_y^{-1}g)=g$. Starting with $(y,k)$, the product $h_yk$ sends $x$ to $y$ since $k$ fixes $x$. Its second coordinate is $h_y^{-1}h_yk=k$.
 
   *Step 3.* The chosen elements form a left transversal and are determined by the map. Different points require different transporters. The unique expression $g=h_yk$ therefore gives a left transversal by [[grp.cosets.transversal-unique-factorisation]]. Applying the inverse map to $(y,e)$ recovers $h_y$, so changing even one choice changes the bijection. $\blacksquare$
 lean:

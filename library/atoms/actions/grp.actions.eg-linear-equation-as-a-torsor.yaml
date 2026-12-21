@@ -48,9 +48,12 @@ body: |-
 
   *Choosing a solution*
 
-  Choosing $v_0\in S$ gives $S=v_0+N$, with inverse coordinate map $v\mapsto v-v_0$. For $b\notin\operatorname{im}T$ the fibre is empty and hence is excluded by the nonemptiness condition in [[grp.actions.torsor]].
+  By [[grp.homs.fibres-of-homomorphism]] the nonempty fibre is a coset of $N$ even before we choose an origin. For any $v_0\in S$ we have $S=v_0+N$. Choosing $v_0$ supplies the bijection $N\to S$, $u\mapsto v_0+u$, with inverse $v\mapsto v-v_0$. Different choices give different images of zero. For $b\notin\operatorname{im}T$ the fibre is empty and hence is excluded by the nonemptiness condition in [[grp.actions.torsor]].
+
+  For example, the real equation $x+y=1$ has solution set $S=\{(t,1-t):t\in\mathbb R\}$ and homogeneous solution space $N=\{(t,-t):t\in\mathbb R\}$. Either $(0,1)$ or $(1,0)$ can serve as origin on the same line.
 references:
 - grp.actions.torsor
+- grp.homs.fibres-of-homomorphism
 lean:
   path: lean/Arche/Lessons/Actions/CommutingTorsors.lean
   declaration: Arche.Lessons.Actions.CommutingTorsors.solution

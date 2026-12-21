@@ -13,7 +13,7 @@ body: |-
 
   *Step 2.* $\sum_g|\mathrm{Fix}(g)|=\sum_O\sum_g|\mathrm{Fix}_O(g)|$. Add the row decompositions and exchange the two finite sums.
 
-  *Step 3.* For each orbit $O$, $\sum_g|\mathrm{Fix}_O(g)|=|G|$. Count the pairs $(g,x)$ with $x\in O$ fixed by $g$ by their second coordinate. The restricted action is transitive, so [[grp.actions.orbit-stabiliser-finite-count]] gives $|G_x|=|G|/|O|$ for each of the $|O|$ points.
+  *Step 3.* For each orbit $O$, $\sum_g|\mathrm{Fix}_O(g)|=|G|$. Count the pairs $(g,x)$ with $x\in O$ fixed by $g$ by their second coordinate. The restricted action is transitive, so [[grp.actions.orbit-stabiliser-finite-count]] gives $|G_x|=|G|/|O|$ for each of the $|O|$ points. This is the sum in [[grp.actions.sum-of-stabilisers-on-an-orbit]]. The bijection in [[grp.actions.fixing-pairs-over-an-orbit]] explains the same total without summation.
 
   *Step 4.* The average number of fixed points equals $N$. There are $N$ orbit totals, each $|G|$. Divide their sum by the positive order of the group. This includes the empty sum when $N=0$. $\blacksquare$
 source:
@@ -29,9 +29,11 @@ proves: grp.actions.orbit-counting
 scope_review: reconciled
 references:
 - grp.actions.decomposition-into-transitive-actions
+- grp.actions.fixing-pairs-over-an-orbit
 - grp.actions.orbit-counting
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.orbits-partition
+- grp.actions.sum-of-stabilisers-on-an-orbit
 annotations:
   uses_note:
   - '[[grp.actions.decomposition-into-transitive-actions]], [[grp.actions.orbit-stabiliser-finite-count]].'
@@ -92,6 +94,11 @@ techniques:
   citation: The indicated steps carry out this move.
   span:
   - oneOrbitTotal
+- atom: tech.reduce-an-additive-identity-to-one-orbit
+  span:
+  - splitRow
+  - splitFirst
+  citation: Fixed-point counts add across invariant disjoint pieces.
 parts:
 - id: idea
   title: The idea

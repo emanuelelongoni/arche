@@ -11,7 +11,7 @@ body: |-
 
   *Step 1.* For $K\le H\le G$ a choice of representatives supplies a candidate $\Phi:(G/H)\times(H/K)\to G/K$. Choose $\sigma(C)\in C$ for each left coset of $H$, using choice in general. Define $\Phi(C,hK)=\sigma(C)hK$.
 
-  *Step 2.* The map is well defined. If $hK=h'K$ then multiplying both sets by the same $\sigma(C)$ gives the same answer.
+  *Step 2.* The map is well defined. If $hK=h'K$, then $h'=hk$ for some $k\in K$. Thus $\sigma(C)h'K=\sigma(C)h(kK)=\sigma(C)hK$, since $kK=K$.
 
   *Step 3.* The map is injective. Each image coset lies inside $C$ because $K\le H$. Equal images thus force equal large cosets. Cancel their common translate to recover $hK$.
 
@@ -146,18 +146,27 @@ hypotheses:
   - s1
 techniques:
 - atom: tech.choose-a-transversal
-  citation: The indicated steps carry out this move.
+  citation: Choose one representative in every coset of the intermediate subgroup.
   span:
   - s1
 - atom: tech.turn-coset-equality-into-membership
-  citation: The indicated steps carry out this move.
+  citation: Equal representatives modulo K differ by a factor in K.
   span:
   - s2
 - atom: tech.partition-and-compare-sizes
-  citation: The indicated steps carry out this move.
+  citation: All coarse cosets split into the same number of fine cosets.
   span:
   - s1
   - s5
+- atom: tech.trivialise-uniform-fibres
+  span:
+  - s1
+  - s5
+  citation: A representative identifies every fibre with the same relative coset space.
+- atom: tech.absorb-a-subgroup-element
+  span:
+  - s2
+  citation: The factor k belongs to K, so kK equals K.
 parts:
 - id: idea
   title: The idea

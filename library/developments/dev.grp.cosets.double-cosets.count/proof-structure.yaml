@@ -3,25 +3,11 @@
 proofs:
   grp.cosets.double-coset-fibres.proof-solve-for-the-overlap:
     proves: grp.cosets.double-coset-fibres
-    techniques:
-    - missing: sort the letters of an equation between interleaved products, so that one element is written
-        once with letters from each subgroup
-      span:
-      - s1
-      - s3
-      note: The same missing technique as in the proof of grp.cosets.product-fibres; here the letters from
-        K reach the element only through conjugation by g.
     checks:
     - check: dev.grp.cosets.double-cosets.count.check-02
       step: s3
   grp.actions.orbits-on-cosets-are-double-cosets.proof-read-off-orbit-and-stabiliser:
     proves: grp.actions.orbits-on-cosets-are-double-cosets
-    techniques:
-    - missing: count a set by the number of blocks of a partition into equal blocks
-      span:
-      - p5
-      note: The double coset is cut into the cosets of K in one orbit, each of size |K|. Named as missing in
-        the proof structure of the ambiguity development as well.
   grp.cosets.double-coset-counting.proof-sum-over-the-partition:
     proves: grp.cosets.double-coset-counting
     note: The proof does not say that the orbits of H on G/K correspond to the double cosets, which is what

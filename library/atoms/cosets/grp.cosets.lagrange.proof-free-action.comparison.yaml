@@ -6,6 +6,8 @@ body: |-
   *The common count*
 
   Both arguments cut the group into blocks of size $|H|$. They differ in where the equal size of the blocks comes from. [[grp.cosets.lagrange.proof-cosets-equal-size]] gets it from the bijection $h \mapsto gh$ between $H$ and a coset. [[grp.cosets.lagrange.proof-free-action]] gets it from the fact that the action of $H$ by left multiplication is free (no element but $e$ fixes a point), and the orbit–stabiliser count hides the same bijection inside it. The proof by a free action generalises in a direction that the proof by equal blocks hides: whenever a finite group acts freely on a finite set, the order of the group divides the size of the set. The proof by equal blocks generalises in another: it uses finiteness only to count, and without finiteness it still gives a bijection from $G$ to the product of a set of coset representatives with $H$ ([[grp.cosets.transversal-unique-factorisation]]).
+
+  A third argument, [[grp.cosets.lagrange.proof-action-on-the-coset-space]], uses one transitive action of $G$ with stabiliser $H$. Both action arguments require an orbit count independent of Lagrange, supplied by [[grp.actions.orbit-stabiliser.proof-count-fibres]].
 source:
   path: lessons/groups/cosets/02-lagrange.md
   first: 172
@@ -14,6 +16,8 @@ source_proof_group:
 - grp.cosets.lagrange.proof-cosets-equal-size
 - grp.cosets.lagrange.proof-free-action
 references:
+- grp.actions.orbit-stabiliser.proof-count-fibres
+- grp.cosets.lagrange.proof-action-on-the-coset-space
 - grp.cosets.lagrange.proof-cosets-equal-size
 - grp.cosets.lagrange.proof-free-action
 - grp.cosets.transversal

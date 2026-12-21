@@ -15,12 +15,12 @@ body: |-
   $$g\,(kk'^{-1})\,g^{-1} = h^{-1}h' = x ,$$
   and $kk'^{-1} \in K$. So $x \in gKg^{-1}$, and with step 1, $x \in H \cap gKg^{-1}$.
 
-  *Step 3.* The pair is $(hx,g^{-1}x^{-1}gk)$. By definition $h' = hx$. From step 2, $g^{-1}xg = kk'^{-1}$, so $k'^{-1} = k^{-1}g^{-1}xg$ and $k' = g^{-1}x^{-1}g\,k$.
+  *Step 3.* The pair is $(hx,g^{-1}x^{-1}gk)$. By definition $h' = hx$. The conjugation identity gives $g^{-1}xg = kk'^{-1}$, so $k'^{-1} = k^{-1}g^{-1}xg$ and $k' = g^{-1}x^{-1}g\,k$.
 
   *Step 4.* Every such correction gives another pair with the same product. Let $x \in H \cap gKg^{-1}$, $h' = hx$ and $k' = g^{-1}x^{-1}g\,k$. Then $h' \in H$ because $x \in H$, and $k' \in K$ because $x^{-1} \in gKg^{-1}$ gives $g^{-1}x^{-1}g \in K$. And
   $$h'gk' = hx\,g\,g^{-1}x^{-1}g\,k = hgk .$$
 
-  *Step 5.* The correction parametrises the fibre bijectively. In step 3, $x$ is forced to be $h^{-1}h'$, so it is unique. Fix an element $hgk$ of $HgK$. By steps 1 to 4 the pairs $(h', k') \in H \times K$ with $h'gk' = hgk$ are exactly the pairs $(hx,\ g^{-1}x^{-1}g\,k)$ with $x \in H \cap gKg^{-1}$, and distinct $x$ give distinct first coordinates $hx$. So the fibre of $(h, k) \mapsto hgk$ over each point of $HgK$ is in bijection with $H \cap gKg^{-1}$.
+  *Step 5.* The correction parametrises the fibre bijectively. The first coordinate forces $x$ to be $h^{-1}h'$, so it is unique. Fix an element $hgk$ of $HgK$. The two directions show that the pairs $(h', k') \in H \times K$ with $h'gk' = hgk$ are exactly the pairs $(hx,\ g^{-1}x^{-1}g\,k)$ with $x \in H \cap gKg^{-1}$, and distinct $x$ give distinct first coordinates $hx$. So the fibre of $(h, k) \mapsto hgk$ over each point of $HgK$ is in bijection with $H \cap gKg^{-1}$.
 
   *Step 6.* Finite subgroups give $|HgK|=|H||K|/|H\cap gKg^{-1}|$. If $H$ and $K$ are finite, the map $H \times K \to HgK$, $(h, k) \mapsto hgk$, is onto, and each of its fibres has $|H \cap gKg^{-1}|$ elements. By [[grp.order.uniform-fibres]], $|H| \cdot |K| = |HgK| \cdot |H \cap gKg^{-1}|$. The overlap contains $e$, so its size is at least $1$, and dividing by it gives $|HgK| = |H| \cdot |K| / |H \cap gKg^{-1}|$. $\blacksquare$
 source:
@@ -114,6 +114,11 @@ techniques:
   citation: The indicated steps carry out this move.
   span:
   - s6
+- atom: tech.separate-the-subgroup-factors
+  span:
+  - s1
+  - s3
+  citation: Moving the middle element across the equation conjugates the second subgroup.
 parts:
 - id: idea
   title: The idea

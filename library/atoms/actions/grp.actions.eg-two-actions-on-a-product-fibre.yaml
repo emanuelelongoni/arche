@@ -17,6 +17,9 @@ requires:
 - atom: grp.cosets.conjugation-respects-meets-and-joins
   capability: apply
   reason: Conjugating the intersection identifies the second group.
+- atom: grp.cosets.double-coset-overlap-conjugate
+  capability: apply
+  reason: Conjugate the ordinary overlap to identify the second acting group.
 relations:
 - relation: specialises
   target: grp.actions.equivariant-automorphisms-act-regularly
@@ -46,7 +49,7 @@ body: |-
   Let $H,K\le G$, let $g\in HK$ and put $F_g=\{(h,k)\in H\times K:hk=g\}$. Write $I=H\cap K$ and $J=H\cap gKg^{-1}$. The usual left action of $I$ in [[grp.actions.eg-expressions-of-a-product-form-a-torsor]] changes the two factors at their common boundary. A second left action changes them at the outer ends:
   $$x\cdot(h,k)=(hx^{-1},xk),\qquad
   a*(h,k)=(ah,kg^{-1}a^{-1}g)\quad(x\in I,\ a\in J).$$
-  For any one factorisation $g=hk$, we have $J=hIh^{-1}$, since $kKk^{-1}=K$ and $hHh^{-1}=H$.
+  For any one factorisation $g=hk$, we have $J=hIh^{-1}$, by [[grp.cosets.double-coset-overlap-conjugate]] applied to the representatives $e$ and $g$ of $HK$, since $kKk^{-1}=K$ and $hHh^{-1}=H$.
 
   *Why the actions commute*
 
@@ -64,6 +67,7 @@ body: |-
 references:
 - grp.actions.eg-expressions-of-a-product-form-a-torsor
 - grp.actions.equivariant-automorphisms-act-regularly
+- grp.cosets.double-coset-overlap-conjugate
 lean:
   path: lean/Arche/Lessons/Actions/CommutingTorsors.lean
   declaration: Arche.Lessons.Actions.CommutingTorsors.identifies

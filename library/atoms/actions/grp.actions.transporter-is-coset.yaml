@@ -9,12 +9,13 @@ body: |-
 
   $$\lbrace g \in G : g \cdot x = y \rbrace = h G_x .$$
 
-  So the set of elements carrying $x$ to a given point of its orbit is a left coset of the stabiliser $G_x$.
+  So the set of elements carrying $x$ to a given point of its orbit is a left coset of the stabiliser $G_x$. For the right coset $G_yh$, see [[grp.actions.transporter-is-right-coset]].
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 108
   last: 114
-references: []
+references:
+- grp.actions.transporter-is-right-coset
 requires:
 - atom: grp.actions.action
   capability: read
@@ -41,3 +42,6 @@ relations:
 - relation: illuminates
   target: tech.fibres-are-cosets.false-a-right-coset-of-the-stabiliser.witness
   reason: The triangle action exhibits the different stabilisers.
+- relation: illuminates
+  target: grp.actions.transporter-is-right-coset
+  reason: A right coset uses the stabiliser of the destination.

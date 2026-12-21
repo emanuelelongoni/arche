@@ -9,7 +9,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The valid order is B, E, F, C, A. B, E, F, C, A. Lines D and G do not belong.
+  *Step 1.* The valid order is B, E, F, C, A. Lines D and G do not belong.
 
   B chooses the element that E and F use; F needs the two cosets named in E; C needs $|SH| = |G|$ from F; A rearranges the equation of C, using $|G| / |H| = 2$. Line D is false: normality of $H$ says nothing about $S \cap H$, and in $S_3$ with $H = A_3$ and $S = S_3$, $S \cap H = A_3$. Line G is false: in the same example $|S| = 6$ does not divide $|H| = 3$. $\blacksquare$
 source:
@@ -17,7 +17,11 @@ source:
   first: 636
   last: 659
 solves: x.grp.cosets.index-two.08
-techniques: []
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  span:
+  - s1
+  citation: Occupying both cosets gives a product as large as the ambient group.
 references:
 - grp.cosets.factorisation-iff-count
 - grp.cosets.index-two-meets-subgroup.proof-product-formula

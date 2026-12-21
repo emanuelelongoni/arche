@@ -11,9 +11,9 @@ body: |-
 
   *Step 1.* For $L=HK$, $[G:K]=[G:L][L:K]$. The identity in $H$ gives $K\le L$. Since $L$ is a subgroup, apply [[grp.cosets.index-multiplicative]].
 
-  *Step 2.* $[H:H\cap K]=[L:K]$ as cardinals. Use the coset bijection in part 3 of [[grp.homs.diamond-indices]]. Each $x=hk$ in $L$ represents the coset $hK$.
+  *Step 2.* $[H:H\cap K]=[L:K]$ as cardinals. Use the coset bijection in [[grp.homs.diamond-index-equality]]. Each $x=hk$ in $L$ represents the coset $hK$.
 
-  *Step 3.* $[G:H\cap K][G:L]=[G:H][G:K]$ as cardinals. Apply the tower through $H$ to the first factor, substitute $[L:K]$ and regroup. No cancellation is needed.
+  *Step 3.* $[G:H\cap K][G:L]=[G:H][G:K]$ as cardinals. Apply the tower through $H$ to the first factor, substitute $[L:K]$ and regroup. This yields [[grp.cosets.index-of-intersection-product-cardinal]] without cancellation. Only the passage to divisibility requires finite indices.
 
   *Step 4.* $[G:L]$ is finite and $[G:H\cap K]$ divides $[G:H][G:K]$. The product on the right is a positive integer by the finite-index assumptions. Neither factor on the left vanishes, so both are positive integers. The equation gives the quotient. $\blacksquare$
 source:
@@ -31,7 +31,8 @@ references:
 - grp.cosets.false-index-of-intersection-divides-product
 - grp.cosets.index-multiplicative
 - grp.cosets.index-of-intersection
-- grp.homs.diamond-indices
+- grp.cosets.index-of-intersection-product-cardinal
+- grp.homs.diamond-index-equality
 annotations:
   uses_note:
   - '[[grp.cosets.index-multiplicative]], [[grp.cosets.index-of-intersection]].'
@@ -44,6 +45,9 @@ requires:
 - atom: grp.cosets.index-of-intersection
   capability: apply
   reason: Counts cosets of K inside HK.
+- atom: grp.homs.diamond-index-equality
+  capability: apply
+  reason: The relative factors agree by the correspondence of cosets.
 title: Matching the middle indices
 gist: The subgroup hypothesis gives the coset count in $HK$ a place in a tower.
 steps:
@@ -86,10 +90,16 @@ lean:
   scope: The natural index equation and divisibility follow from poincareDivisibilityByTwoTowers with K.index
     nonzero. That lemma alone does not assert L.index is nonzero. With both indices finite, finiteProductByTwoTowers
     proves that the product subgroup and intersection have nonzero indices as well. These natural-number declarations
-    do not establish the infinite cardinal identity.
+    do not establish the infinite cardinal identity. The unrestricted cardinal equality is proved separately
+    by Arche.Lessons.Cosets.CardinalIndices.twoTowers.
 techniques:
 - atom: tech.count-cosets-of-a-subgroup
   citation: The diamond matches the two coset counts.
   span:
   - s1
   - s2
+- atom: tech.factor-an-index-through-a-subgroup
+  span:
+  - s1
+  - s3
+  citation: The two factorizations expose the equal relative indices.

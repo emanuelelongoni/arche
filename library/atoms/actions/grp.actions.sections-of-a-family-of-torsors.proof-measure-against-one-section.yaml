@@ -11,11 +11,11 @@ body: |-
 
   *Step 1.* Each fibre is a $D$-torsor. Fix $b \in B$. The fibre $p^{-1}(b)$ is an orbit of the action, so $D$ maps it to itself and acts on it transitively; it is not empty because $p$ is surjective; and the action on it is free because the action on $E$ is. So for $z_1, z_2$ in one fibre there is exactly one $x \in D$ with $x \cdot z_1 = z_2$, the difference $\delta(z_2, z_1)$ ([[grp.actions.torsor]]). Moreover, $x \cdot z$ lies in the fibre of $z$ for every $x \in D$ and $z \in E$, because the fibre is the orbit of $z$.
 
-  *Step 2.* Two lifts differ by a unique function, as in part 3. Let $\tilde u$ be a lift of $u$ and $c \colon Y \to D$ a function. Then $c(y) \cdot \tilde u(y)$ lies in the fibre of $\tilde u(y)$, which is the fibre over $u(y)$, so $y \mapsto c(y) \cdot \tilde u(y)$ is a lift of $u$. Conversely let $\tilde u'$ be a lift of $u$. For each $y$ the points $\tilde u(y)$ and $\tilde u'(y)$ lie in the fibre over $u(y)$, so there is exactly one $c(y) \in D$ with $c(y) \cdot \tilde u(y) = \tilde u'(y)$, namely $c(y) = \delta(\tilde u'(y), \tilde u(y))$. So $\tilde u'$ arises from this $c$ and from no other function. For $u = \mathrm{id}_B$ this is the description of the sections. The functions $B \to D$ form a group under pointwise multiplication, and $(c \cdot s)(b) = c(b) \cdot s(b)$ is a left action of it on the set of sections, by the laws of the action of $D$; it is free and transitive by the description of the lifts. The set of sections is not empty: since $p$ is surjective, choosing one point in each fibre gives a section (for infinite $B$ this choice is an instance of the axiom of choice). So the set of sections is a torsor.
+  *Step 2.* Two lifts differ by a unique function. Let $\tilde u$ be a lift of $u$ and $c \colon Y \to D$ a function. Then $c(y) \cdot \tilde u(y)$ lies in the fibre of $\tilde u(y)$, which is the fibre over $u(y)$, so $y \mapsto c(y) \cdot \tilde u(y)$ is a lift of $u$. Conversely let $\tilde u'$ be a lift of $u$. For each $y$ the points $\tilde u(y)$ and $\tilde u'(y)$ lie in the fibre over $u(y)$, so there is exactly one $c(y) \in D$ with $c(y) \cdot \tilde u(y) = \tilde u'(y)$, namely $c(y) = \delta(\tilde u'(y), \tilde u(y))$. So $\tilde u'$ arises from this $c$ and from no other function. For $u = \mathrm{id}_B$ this is the description of the sections. The functions $B \to D$ form a group under pointwise multiplication, and $(c \cdot s)(b) = c(b) \cdot s(b)$ is a left action of it on the set of sections, by the laws of the action of $D$; it is free and transitive by the description of the lifts. The set of sections is not empty: since $p$ is surjective, choosing one point in each fibre gives a section (for infinite $B$ this choice is an instance of the axiom of choice). So the set of sections is a torsor.
 
-  *Step 3.* A section gives the equivariant bijection of part 1. Let $s$ be a section. For $(b, x) \in B \times D$, the point $x \cdot s(b)$ lies in the fibre of $s(b)$, which is $p^{-1}(b)$; so $p(\Phi_s(b, x)) = b$. Injectivity: if $x \cdot s(b) = x' \cdot s(b')$, applying $p$ gives $b = b'$, and then $x = x'$ because the action on the fibre is free. Surjectivity: for $z \in E$ put $b = p(z)$; then $z$ and $s(b)$ lie in the same fibre, so $z = \delta(z, s(b)) \cdot s(b) = \Phi_s(b, \delta(z, s(b)))$. Equivariance: $y \cdot \Phi_s(b, x) = y \cdot (x \cdot s(b)) = (yx) \cdot s(b) = \Phi_s(y \cdot (b, x))$.
+  *Step 3.* A section gives an equivariant bijection $B\times D\to E$. Let $s$ be a section. For $(b, x) \in B \times D$, the point $x \cdot s(b)$ lies in the fibre of $s(b)$, which is $p^{-1}(b)$; so $p(\Phi_s(b, x)) = b$. Injectivity: if $x \cdot s(b) = x' \cdot s(b')$, applying $p$ gives $b = b'$, and then $x = x'$ because the action on the fibre is free. Surjectivity: for $z \in E$ put $b = p(z)$; then $z$ and $s(b)$ lie in the same fibre, so $z = \delta(z, s(b)) \cdot s(b) = \Phi_s(b, \delta(z, s(b)))$. Equivariance: $y \cdot \Phi_s(b, x) = y \cdot (x \cdot s(b)) = (yx) \cdot s(b) = \Phi_s(y \cdot (b, x))$.
 
-  *Step 4.* Evaluation at the identity recovers the unique section in part 2. Let $\Psi$ be equivariant and over $B$, and put $s(b) = \Psi(b, e)$. Then $p(s(b)) = b$, so $s$ is a section. For every $(b, x)$, $(b, x) = x \cdot (b, e)$, so by equivariance $\Psi(b, x) = x \cdot \Psi(b, e) = x \cdot s(b) = \Phi_s(b, x)$. Hence $\Psi = \Phi_s$, which is a bijection by part 1. If also $\Psi = \Phi_{s'}$, then $s'(b) = \Phi_{s'}(b, e) = \Psi(b, e) = s(b)$ for every $b$, so the section is unique. $\blacksquare$
+  *Step 4.* Evaluation at the identity recovers the unique section defining an equivariant map over $B$. Let $\Psi$ be equivariant and over $B$, and put $s(b) = \Psi(b, e)$. Then $p(s(b)) = b$, so $s$ is a section. For every $(b, x)$, $(b, x) = x \cdot (b, e)$, so by equivariance $\Psi(b, x) = x \cdot \Psi(b, e) = x \cdot s(b) = \Phi_s(b, x)$. Hence $\Psi = \Phi_s$, which is bijective by the uniqueness of fibre coordinates. If also $\Psi = \Phi_{s'}$, then $s'(b) = \Phi_{s'}(b, e) = \Psi(b, e) = s(b)$ for every $b$, so the section is unique. $\blacksquare$
 source:
   path: library/evidence/uniform-fibres-actions.md
   original: true
@@ -55,15 +55,15 @@ steps:
 - id: fibres
   output: Each fibre is a $D$-torsor.
 - id: lifts
-  output: Two lifts differ by a unique function, as in part 3.
+  output: Two lifts differ by a unique function.
   after:
   - fibres
 - id: trivialise
-  output: A section gives the equivariant bijection of part 1.
+  output: A section gives an equivariant bijection $B\times D\to E$.
   after:
   - fibres
 - id: recover
-  output: Evaluation at the identity recovers the unique section in part 2.
+  output: Evaluation at the identity recovers the unique section defining an equivariant map over $B$.
   after:
   - trivialise
 lean:
@@ -132,6 +132,11 @@ techniques:
   citation: Recorded on the step by the proof atom.
   span:
   - trivialise
+- atom: tech.trivialise-uniform-fibres
+  span:
+  - lifts
+  - trivialise
+  citation: The section gives an origin in every fibre.
 parts:
 - id: idea
   title: The idea

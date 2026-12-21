@@ -15,7 +15,7 @@ body: |-
 
   That common size is $[N : N_x]$ for every $x \in X$, where $N_x = N \cap G_x$ is the stabiliser of $x$ in $N$. If $X$ is finite, the common size divides $|X|$; if $N$ is finite, it divides $|N|$.
 
-  Normality is needed: [[grp.actions.false-subgroup-orbits-equal-size]]. Equal sizes do not mean a single orbit: [[grp.actions.false-normal-subgroup-of-transitive-is-transitive]]. For the action on $G/K$, normality of the left factor $N$ therefore makes the $N$-orbits equally large.
+  Normality is needed: [[grp.actions.false-subgroup-orbits-equal-size]]. Equal sizes do not mean a single orbit: [[grp.actions.false-normal-subgroup-of-transitive-is-transitive]]. For the action on $G/K$, normality of the left factor $N$ therefore makes the $N$-orbits equally large. Their inverse images are the double cosets described in [[grp.cosets.double-cosets-with-a-normal-factor]].
 source:
   path: lessons/groups/actions/03-transitive-and-regular.md
   first: 173
@@ -23,6 +23,7 @@ source:
 references:
 - grp.actions.false-normal-subgroup-of-transitive-is-transitive
 - grp.actions.false-subgroup-orbits-equal-size
+- grp.cosets.double-cosets-with-a-normal-factor
 title: Equal orbits of a normal subgroup
 gist: Normality lets the ambient group transport whole subgroup orbits.
 parts:
@@ -39,3 +40,7 @@ requires:
 - atom: grp.actions.action
   capability: read
   reason: Read the left action and its identity and composition laws.
+relations:
+- relation: illuminates
+  target: grp.cosets.double-cosets-with-a-normal-factor
+  reason: Apply the normal left factor to the space of cosets of the right factor.

@@ -19,13 +19,14 @@ body: |-
 
   *Step 5.* For finite $G$, $|G|=\sum_{g\in R}[H:H\cap gKg^{-1}]|K|$. Multiply by $|K|$ and apply [[grp.cosets.lagrange]] in $G$.
 
-  *Step 6.* $|G|=\sum_{g\in R}|H|\,|K|/|H\cap gKg^{-1}|$. Apply [[grp.cosets.lagrange]] inside $H$ to each stabiliser. $\blacksquare$
+  *Step 6.* $|G|=\sum_{g\in R}|H|\,|K|/|H\cap gKg^{-1}|$. Apply [[grp.cosets.lagrange]] inside $H$ to each stabiliser. Changing the representative conjugates the overlap inside $H$ by [[grp.cosets.double-coset-overlap-conjugate]], so each summand stays unchanged. $\blacksquare$
 source:
   path: migration/source/blueprint/grp.cosets.yaml
 references:
 - grp.actions.orbit-equation
 - grp.actions.orbit-stabiliser-bijection
 - grp.actions.orbits-on-cosets-are-double-cosets
+- grp.cosets.double-coset-overlap-conjugate
 - grp.cosets.lagrange
 requires:
 - atom: grp.actions.orbits-on-cosets-are-double-cosets

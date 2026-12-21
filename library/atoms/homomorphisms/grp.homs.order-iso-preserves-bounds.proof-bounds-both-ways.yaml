@@ -3,22 +3,27 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof that order isomorphisms carry suprema to suprema.**
+  *The idea*
 
-  *Idea.* Being an upper bound is defined by inequalities, which $f$ preserves and reflects; being the least one needs, in addition, that every element of $Q$ is a value of $f$.
+  Being an upper bound is defined by inequalities, which $f$ preserves and reflects; being the least one needs, in addition, that every element of $Q$ is a value of $f$.
 
-  *Upper bounds.* For $u \in P$: $u$ is an upper bound of $S$ if and only if $s \le u$ for every $s \in S$, if and only if $f(s) \le f(u)$ for every $s \in S$ (because $f$ preserves and reflects order), if and only if $f(u)$ is an upper bound of $f(S)$.
+  *The argument*
 
-  *Least.* Suppose $u$ is the supremum of $S$. By the first step $f(u)$ is an upper bound of $f(S)$. Let $v'$ be any upper bound of $f(S)$ in $Q$. Since $f$ is surjective, $v' = f(v)$ for some $v \in P$, and by the first step $v$ is an upper bound of $S$. So $u \le v$, and since $f$ preserves order, $f(u) \le f(v) = v'$. Hence $f(u)$ is the supremum of $f(S)$.
+  Let $f : P \to Q$ be an order isomorphism, $S \subseteq P$ and $u \in P$.
 
-  *Converse.* The inverse map $f^{-1} : Q \to P$ is again an order isomorphism, because the condition $x \le y \iff f(x) \le f(y)$, read with $x = f^{-1}(x')$ and $y = f^{-1}(y')$, says $f^{-1}(x') \le f^{-1}(y') \iff x' \le y'$. Applying the previous step to $f^{-1}$ and the set $f(S)$: if $f(u)$ is the supremum of $f(S)$, then $u = f^{-1}(f(u))$ is the supremum of $f^{-1}(f(S)) = S$.
+  *Step 1.* $u$ is an upper bound of $S$ if and only if $f(u)$ is an upper bound of $f(S)$. For $u \in P$: $u$ is an upper bound of $S$ if and only if $s \le u$ for every $s \in S$, if and only if $f(s) \le f(u)$ for every $s \in S$ (because $f$ preserves and reflects order), if and only if $f(u)$ is an upper bound of $f(S)$.
 
-  *Infima.* The same three steps with every inequality reversed.
+  *Step 2.* If $u$ is the supremum of $S$, then $f(u)$ is the supremum of $f(S)$. Suppose $u$ is the supremum of $S$. By Step 1, $f(u)$ is an upper bound of $f(S)$. Let $v'$ be any upper bound of $f(S)$ in $Q$. Since $f$ is surjective, $v' = f(v)$ for some $v \in P$, and by Step 1, $v$ is an upper bound of $S$. So $u \le v$, and since $f$ preserves order, $f(u) \le f(v) = v'$. Hence $f(u)$ is the supremum of $f(S)$.
 
-  *The consequence for subgroups.* By [[grp.homs.subgroups-above]], the infimum of a non-empty family $(H_i)$ in $\operatorname{Sub}(G;N)$ is $\bigcap_i H_i$ and its supremum is $\big\langle \bigcup_i H_i \big\rangle$. By what was just proved, $f$ sends them to the infimum and the supremum of the family $(f(H_i))$ in $\operatorname{Sub}(G')$, and these are $\bigcap_i f(H_i)$ and $\big\langle \bigcup_i f(H_i) \big\rangle$ by [[grp.order.subgroup-lattice]]. Finally $N$ is the least element of $\operatorname{Sub}(G;N)$, that is the supremum of the empty set, so $f(N)$ is the supremum of the empty set in $\operatorname{Sub}(G')$, the least element $\lbrace e' \rbrace$; likewise $f(G) = G'$, the infimum of the empty set. $\blacksquare$
+  *Step 3.* Conversely, if $f(u)$ is the supremum of $f(S)$, then $u$ is the supremum of $S$. The inverse map $f^{-1} : Q \to P$ is again an order isomorphism, because the condition $x \le y \iff f(x) \le f(y)$, read with $x = f^{-1}(x')$ and $y = f^{-1}(y')$, says $f^{-1}(x') \le f^{-1}(y') \iff x' \le y'$. Applying Step 2 to $f^{-1}$ and the set $f(S)$: if $f(u)$ is the supremum of $f(S)$, then $u = f^{-1}(f(u))$ is the supremum of $f^{-1}(f(S)) = S$.
 
+  *Step 4.* The same holds for infima. Steps 1 to 3 apply with every inequality reversed.
 
-  All of the defining condition of an order isomorphism was used: preservation and reflection together in the step on upper bounds (an "if and only if", which the step "least" uses in both directions: from $u$ to $f(u)$, and from $v' = f(v)$ back to $v$), preservation again in the inequality $f(u) \le f(v)$, and surjectivity to reach every upper bound. No proof by a different idea is offered: the statement is a reformulation of the definitions.
+  *Step 5.* A lattice isomorphism $f : \operatorname{Sub}(G;N) \to \operatorname{Sub}(G')$ carries intersections and joins of non-empty families to intersections and joins, and $f(N) = \lbrace e' \rbrace$, $f(G) = G'$. By [[grp.homs.subgroups-above-complete-lattice]], the infimum of a non-empty family $(H_i)$ in $\operatorname{Sub}(G;N)$ is $\bigcap_i H_i$ and its supremum is $\big\langle \bigcup_i H_i \big\rangle$. By Steps 2 and 4, $f$ sends them to the infimum and the supremum of the family $(f(H_i))$ in $\operatorname{Sub}(G')$, and these are $\bigcap_i f(H_i)$ and $\big\langle \bigcup_i f(H_i) \big\rangle$ by [[grp.order.subgroup-lattice]]. Finally $N$ is the least element of $\operatorname{Sub}(G;N)$, that is the supremum of the empty set, so $f(N)$ is the supremum of the empty set in $\operatorname{Sub}(G')$, the least element $\lbrace e' \rbrace$; likewise $f(G) = G'$, the infimum of the empty set. $\blacksquare$
+
+  *Remarks*
+
+  All of the defining condition of an order isomorphism was used: preservation and reflection together in Step 1 (an "if and only if", which Step 2 uses in both directions: from $u$ to $f(u)$, and from $v' = f(v)$ back to $v$), preservation again in the inequality $f(u) \le f(v)$, and surjectivity to reach every upper bound. No proof by a different idea is offered: the statement is a reformulation of the definitions.
 source:
   path: lessons/groups/homomorphisms/07-correspondence.md
   first: 264
@@ -59,3 +64,65 @@ requires:
 - atom: grp.order.subgroup-lattice
   capability: apply
   reason: Identify the target meet and join with the intersection and subgroup generated by the union.
+title: Bounds pass both ways
+gist: An upper bound stays an upper bound in both directions, and surjectivity lets every upper bound in the target be pulled back for comparison.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+  reason: It lists where each clause of the definition of an order isomorphism was used, and finds none left over.
+steps:
+- id: s1
+  title: Upper bounds
+  output: $u$ is an upper bound of $S$ exactly when $f(u)$ is an upper bound of $f(S)$.
+- id: s2
+  title: Least
+  output: If $u = \sup S$ then $f(u) = \sup f(S)$.
+  after:
+  - s1
+- id: s3
+  title: Converse
+  output: If $f(u) = \sup f(S)$ then $u = \sup S$.
+  after:
+  - s2
+- id: s4
+  title: Infima
+  output: $u = \inf S$ exactly when $f(u) = \inf f(S)$.
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  title: The consequence for subgroups
+  output: A lattice isomorphism from $\operatorname{Sub}(G;N)$ to $\operatorname{Sub}(G')$ carries intersections and joins of non-empty families to intersections and joins, and sends $N$ to the trivial subgroup and $G$ to $G'$.
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: f preserves and reflects order
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  note: s1 uses both directions; s2 uses preservation once more, for f(u) ≤ f(v); s3 uses both to see that the inverse map is an order isomorphism; s4 runs s1 to s3 again with the order reversed.
+- hypothesis: f is surjective
+  used_in:
+  - s2
+  - s4
+  note: Every upper bound of f(S) in Q must be a value of f before it can be compared with f(u); the same for lower bounds in s4.
+- hypothesis: f is a bijection
+  used_in:
+  - s3
+  - s4
+  note: The inverse map is needed, and f⁻¹(f(S)) = S; s4 repeats s3 for infima.
+- hypothesis: The family of subgroups is not empty, for the two displayed formulas
+  used_in:
+  - s5
+  note: The formulas by intersection and generated subgroup are those of non-empty families. s5 treats the empty family apart, as the least and the greatest element.
+- hypothesis: N is normal in G
+  used_in: []
+  note: Not used. s5 needs only the description of meets and joins among the subgroups containing N.

@@ -3,23 +3,27 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof A of the correspondence theorem: transport along $\pi$.**
+  *The idea*
 
-  *Idea.* Apply the general facts about images and preimages along the surjection $\pi$, and the general fact about order isomorphisms; compute only the indices by hand.
+  Apply the general facts about images and preimages along the surjection $\pi$, and the general fact about order isomorphisms; compute only the indices by hand.
 
-  *Part 1.* The projection $\pi$ is a surjective homomorphism with kernel $N$ ([[grp.homs.canonical-projection]]), and $\pi(H) = H/N$. By [[grp.homs.correspondence-for-surjections]] (Proof A), $H \mapsto H/N$ is a bijection from $\operatorname{Sub}(G;N)$ to $\operatorname{Sub}(G/N)$ with inverse $\mathcal{S} \mapsto \pi^{-1}(\mathcal{S})$. An element $x \in G$ lies in $\pi^{-1}(\mathcal{S})$ exactly when $xN \in \mathcal{S}$. Since $x \in xN$ and the cosets of $N$ partition $G$, that says $x$ lies in some coset belonging to $\mathcal{S}$. So $\pi^{-1}(\mathcal{S})$ is the union of the cosets in $\mathcal{S}$.
+  *The argument*
 
-  *Part 2.* By the same theorem, $H \le K \iff H/N \le K/N$. Since the map is a bijection, $H \ne K \iff H/N \ne K/N$. Combining the two gives the clause on proper subgroups.
+  Let $N \trianglelefteq G$ and let $\pi : G \to G/N$ be the projection.
 
-  *Part 3.* By parts 1 and 2, $H \mapsto H/N$ is a lattice isomorphism from $\operatorname{Sub}(G;N)$ to $\operatorname{Sub}(G/N)$. By [[grp.homs.order-iso-preserves-bounds]] it carries intersections and joins of non-empty families to intersections and joins.
+  *Step 1.* $H \mapsto H/N$ is a bijection with inverse $\mathcal{S} \mapsto \pi^{-1}(\mathcal{S})$, the union of the cosets in $\mathcal{S}$; this is part 1. The projection $\pi$ is a surjective homomorphism with kernel $N$ ([[grp.homs.canonical-projection]]), and $\pi(H) = H/N$. By [[grp.homs.correspondence-for-surjections]], as proved in [[grp.homs.correspondence-for-surjections.proof-image-preimage-formulas]], $H \mapsto H/N$ is a bijection from $\operatorname{Sub}(G;N)$ to $\operatorname{Sub}(G/N)$ with inverse $\mathcal{S} \mapsto \pi^{-1}(\mathcal{S})$. An element $x \in G$ lies in $\pi^{-1}(\mathcal{S})$ exactly when $xN \in \mathcal{S}$. Since $x \in xN$ and the cosets of $N$ partition $G$, that says $x$ lies in some coset belonging to $\mathcal{S}$. So $\pi^{-1}(\mathcal{S})$ is the union of the cosets in $\mathcal{S}$.
 
-  *Part 4.* Let $N \le H \le K \le G$. For $k, k' \in K$,
+  *Step 2.* Inclusion and proper inclusion are preserved and reflected; this is part 2. By the same theorem, $H \le K \iff H/N \le K/N$. Since the map is a bijection, $H \ne K \iff H/N \ne K/N$. Combining the two gives the clause on proper subgroups.
+
+  *Step 3.* Intersections and joins of non-empty families are carried to intersections and joins; this is part 3. By parts 1 and 2, $H \mapsto H/N$ is a lattice isomorphism from $\operatorname{Sub}(G;N)$ to $\operatorname{Sub}(G/N)$. By [[grp.homs.order-iso-preserves-bounds]] it carries intersections and joins of non-empty families to intersections and joins.
+
+  *Step 4.* For $N \le H \le K \le G$, $[K:H] = [K/N : H/N]$; this is part 4. Let $N \le H \le K \le G$. For $k, k' \in K$,
 
   $$kH = k'H \iff k^{-1}k' \in H \iff (k^{-1}k')N \in H/N \iff (kN)^{-1}(k'N) \in H/N \iff (kN)(H/N) = (k'N)(H/N) .$$
 
   The first and last equivalences are the criterion for two left cosets to be equal ([[grp.cosets.coset-equality]]), applied in $K$ and in $K/N$. The second holds because $H = \pi^{-1}(H/N)$ by part 1. The third is the product rule in $G/N$. Reading the chain from left to right shows that the rule $kH \mapsto (kN)(H/N)$ does not depend on the representative $k$; reading it from right to left shows that the rule is injective. It is surjective because every element of $K/N$ is $kN$ for some $k \in K$. So the left cosets of $H$ in $K$ and of $H/N$ in $K/N$ are equinumerous, which is $[K:H] = [K/N : H/N]$. If $G$ is finite, $|H/N| = [H:N] = |H|/|N|$ by [[grp.cosets.quotient-group]] and [[grp.cosets.lagrange]], and the displayed formula follows.
 
-  *Part 5.* Let $N \le H \le K \le G$. Since $N \trianglelefteq G$ and $N \le K$, also $N \trianglelefteq K$ ([[grp.cosets.normality-is-relative]]), so the projection $\kappa : K \to K/N$, $\kappa(k) = kN$, is a surjective homomorphism with kernel $N$ ([[grp.homs.canonical-projection]] for the group $K$), and $\kappa(H) = H/N$. If $H \trianglelefteq K$, then $H/N = \kappa(H)$ is normal in $K/N$, as the image of a normal subgroup under a surjective homomorphism ([[grp.homs.image-of-normal-subgroup]], part 3). Conversely, if $H/N \trianglelefteq K/N$, then $\kappa^{-1}(H/N)$ is normal in $K$ ([[grp.homs.preimage-of-subgroup]], part 2), and $\kappa^{-1}(H/N) = H$ by part 1 applied to the group $K$. The isomorphism $K/H \cong (K/N)/(H/N)$ is the relative form of the third isomorphism theorem ([[grp.homs.third-isomorphism]], part 4, with $L = K$ and $H$ in the place of its $K$), whose proofs below do not use this theorem. $\blacksquare$
+  *Step 5.* For $N \le H \le K \le G$, $H \trianglelefteq K$ exactly when $H/N \trianglelefteq K/N$, and then $K/H \cong (K/N)/(H/N)$; this is part 5. Let $N \le H \le K \le G$. Since $N \trianglelefteq G$ and $N \le K$, also $N \trianglelefteq K$ ([[grp.cosets.normality-is-relative]]), so the projection $\kappa : K \to K/N$, $\kappa(k) = kN$, is a surjective homomorphism with kernel $N$ ([[grp.homs.canonical-projection]] for the group $K$), and $\kappa(H) = H/N$. If $H \trianglelefteq K$, then $H/N = \kappa(H)$ is normal in $K/N$, as the image of a normal subgroup under a surjective homomorphism ([[grp.homs.image-of-normal-subgroup]], part 3). Conversely, if $H/N \trianglelefteq K/N$, then $\kappa^{-1}(H/N)$ is normal in $K$ ([[grp.homs.preimage-of-subgroup]], part 2), and $\kappa^{-1}(H/N) = H$ by part 1 applied to the group $K$. The isomorphism $K/H \cong (K/N)/(H/N)$ is the relative form of the third isomorphism theorem ([[grp.homs.third-isomorphism]], part 4, with $L = K$ and $H$ in the place of its $K$), whose proofs do not use this theorem. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/07-correspondence.md
   first: 316
@@ -133,3 +137,70 @@ requires:
   capability: apply
   reason: Use the relative quotient-of-a-quotient isomorphism to identify the two quotients by the corresponding
     normal subgroups.
+title: Correspondence by transport along the projection
+gist: Parts 1 to 3 and normality are taken from general theorems about surjective homomorphisms and order isomorphisms, and only the index is computed.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Part 1, the bijection
+  output: $H \mapsto H/N$ is a bijection from $\operatorname{Sub}(G;N)$ to $\operatorname{Sub}(G/N)$ whose inverse sends $\mathcal{S}$ to the union of the cosets in $\mathcal{S}$.
+- id: s2
+  title: Part 2, order
+  output: $H \le K$ exactly when $H/N \le K/N$, and the same for proper inclusion.
+  after:
+  - s1
+- id: s3
+  title: Part 3, meets and joins
+  output: Intersections and joins of non-empty families go to intersections and joins.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Part 4, index
+  output: $kH \mapsto (kN)(H/N)$ is a bijection of left cosets, so $[K:H] = [K/N:H/N]$, with the ratios for finite $G$.
+  after:
+  - s1
+- id: s5
+  title: Part 5, normality and quotients
+  output: $H \trianglelefteq K$ exactly when $H/N \trianglelefteq K/N$, and then $K/H \cong (K/N)/(H/N)$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: N is a normal subgroup of G
+  used_in:
+  - s1
+  - s4
+  - s5
+  note: s1 needs the projection onto the group G/N; s4 uses the product rule in G/N; s5 passes normality of N down to K so that K has its own projection.
+- hypothesis: The subgroups H and K contain N
+  used_in:
+  - s1
+  - s2
+  - s4
+  - s5
+  note: s1 and s2 through grp.homs.correspondence-for-surjections, which is stated for subgroups containing the kernel; s4 as H = π⁻¹(H/N); s5 as part 1 for the group K.
+- hypothesis: The family in part 3 is not empty
+  used_in:
+  - s3
+  note: Through grp.homs.order-iso-preserves-bounds, whose formulas for intersections and joins are stated for non-empty families.
+- hypothesis: H ≤ K, in parts 4 and 5
+  used_in:
+  - s4
+  - s5
+- hypothesis: G is finite, for the ratios in part 4
+  used_in:
+  - s4
+  note: Only the last sentence of s4, through grp.cosets.lagrange.
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: The chain in s4 opens and closes by rewriting an equality of cosets as a membership.
+  span:
+  - s4
+- atom: tech.check-well-definedness
+  citation: The chain in s4, read from left to right, shows that the rule on cosets does not depend on the representative.
+  span:
+  - s4

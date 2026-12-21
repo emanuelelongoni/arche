@@ -3,16 +3,31 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof B of the correspondence for surjections: through the first isomorphism theorem.**
+  *The idea*
 
-  *Idea.* A surjection with kernel $N$ is the projection onto $G/N$ followed by an isomorphism, and an isomorphism matches subgroups with subgroups.
+  A surjection with kernel $N$ is the projection onto $G/N$ followed by an isomorphism, and an isomorphism matches subgroups with subgroups.
 
-  *Part 1.* Write $N = \ker f$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $\bar f : G/N \to Q$, $\bar f(aN) = f(a)$, is an isomorphism, onto $Q$ because $f$ is surjective, and $f = \bar f \circ \pi$ where $\pi : G \to G/N$ is the projection. An isomorphism carries subgroups to subgroups, and so does its inverse, which is a homomorphism ([[grp.homs.inverse-of-isomorphism]]). So $\mathcal{B} \mapsto \bar f(\mathcal{B})$ is a bijection from $\operatorname{Sub}(G/N)$ to $\operatorname{Sub}(Q)$ with inverse $B \mapsto \bar f^{-1}(B)$, and both preserve inclusion: a lattice isomorphism ([[grp.order.maps-induced-on-subgroups]]). By parts 1 and 2 of [[grp.homs.correspondence]], proved by Proof B without the present theorem, $A \mapsto \pi(A)$ is a lattice isomorphism from $\operatorname{Sub}(G;N)$ to $\operatorname{Sub}(G/N)$ with inverse $\pi^{-1}$. The composite $A \mapsto \bar f(\pi(A)) = f(A)$ is therefore a lattice isomorphism, and its inverse is $B \mapsto \pi^{-1}(\bar f^{-1}(B)) = (\bar f \circ \pi)^{-1}(B) = f^{-1}(B)$.
+  *The argument*
 
-  *Part 2.* Let $N \le H \le K \le G$, so that $f(H) = \bar f(H/N)$ and $f(K) = \bar f(K/N)$. The clauses on proper subgroups and on meets and joins hold for any lattice isomorphism: the first because it is an injective map that preserves and reflects inclusion, the second by [[grp.homs.order-iso-preserves-bounds]]. For the other clauses, restrict $\bar f$ to $K/N$: this gives an isomorphism $\beta : K/N \to f(K)$, $\beta(kN) = f(k)$, with $\beta(H/N) = f(H)$. An isomorphism matches the left cosets of a subgroup with the left cosets of its image, by $x(H/N) \mapsto \beta(x)f(H)$ (well defined and injective because $x^{-1}x' \in H/N \iff \beta(x)^{-1}\beta(x') \in f(H)$, with $\beta$ bijective; onto because $\beta$ is). So $[f(K) : f(H)] = [K/N : H/N] = [K:H]$, the last by part 4 of [[grp.homs.correspondence]]. Normality passes both ways along $\beta$ and $\beta^{-1}$, both surjective homomorphisms ([[grp.homs.image-of-normal-subgroup]], part 3): $H/N \trianglelefteq K/N \iff f(H) \trianglelefteq f(K)$; combined with part 5 of the correspondence theorem, $H \trianglelefteq K \iff f(H) \trianglelefteq f(K)$. In that case the composite of $\beta$ with the projection $f(K) \to f(K)/f(H)$ is a surjective homomorphism $K/N \to f(K)/f(H)$ ([[grp.homs.composite-of-homomorphisms]]) whose kernel is $\beta^{-1}(f(H)) = H/N$, so $(K/N)/(H/N) \cong f(K)/f(H)$ by the first isomorphism theorem; and $K/H \cong (K/N)/(H/N)$ by part 5 of the correspondence theorem. Following $kH \mapsto (kN)(H/N) \mapsto f(k)f(H)$, the composite isomorphism is $kH \mapsto f(k)f(H)$. Parts 4 and 5 of the correspondence theorem are used here as proved by Proof B, which does not use the present theorem. The two special cases at the end of part 2 follow from the index and normality clauses just proved, word for word as in Proof A. $\blacksquare$
+  Let $f : G \to Q$ be a surjective homomorphism and write $N = \ker f$.
 
+  *Step 1.* $f$ is the projection $\pi : G \to G/N$ followed by an isomorphism $\bar f : G/N \to Q$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), $\bar f : G/N \to Q$, $\bar f(aN) = f(a)$, is an isomorphism, onto $Q$ because $f$ is surjective, and $f = \bar f \circ \pi$ where $\pi : G \to G/N$ is the projection.
 
-  The two proofs of this theorem run in opposite directions. Proof A proves it first and obtains the quotient case by specialising; Proof B proves the quotient case first (by hand) and transports it along an isomorphism. Proof B shows that nothing about surjections is new once quotients are understood; Proof A shows that nothing about cosets is needed beyond the formulas for images and preimages.
+  *Step 2.* The isomorphism $\bar f$ gives a lattice isomorphism from $\operatorname{Sub}(G/N)$ to $\operatorname{Sub}(Q)$. An isomorphism carries subgroups to subgroups, and so does its inverse, which is a homomorphism ([[grp.homs.inverse-of-isomorphism]]). So $\mathcal{B} \mapsto \bar f(\mathcal{B})$ is a bijection from $\operatorname{Sub}(G/N)$ to $\operatorname{Sub}(Q)$ with inverse $B \mapsto \bar f^{-1}(B)$, and both preserve inclusion: a lattice isomorphism ([[grp.order.maps-induced-on-subgroups]]).
+
+  *Step 3.* $A \mapsto f(A)$ is a lattice isomorphism with inverse $B \mapsto f^{-1}(B)$; this is part 1. By parts 1 and 2 of [[grp.homs.correspondence]], as proved in [[grp.homs.correspondence.proof-union-of-cosets]] without the present theorem, $A \mapsto \pi(A)$ is a lattice isomorphism from $\operatorname{Sub}(G;N)$ to $\operatorname{Sub}(G/N)$ with inverse $\pi^{-1}$. The composite $A \mapsto \bar f(\pi(A)) = f(A)$ is therefore a lattice isomorphism, and its inverse is $B \mapsto \pi^{-1}(\bar f^{-1}(B)) = (\bar f \circ \pi)^{-1}(B) = f^{-1}(B)$.
+
+  *Step 4.* The clauses of part 2 on proper subgroups and on meets and joins hold. Let $N \le H \le K \le G$, so that $f(H) = \bar f(H/N)$ and $f(K) = \bar f(K/N)$. The clauses on proper subgroups and on meets and joins hold for any lattice isomorphism: the first because it is an injective map that preserves and reflects inclusion, the second by [[grp.homs.order-iso-preserves-bounds]].
+
+  *Step 5.* $[K:H] = [f(K):f(H)]$. For the other clauses, restrict $\bar f$ to $K/N$: this gives an isomorphism $\beta : K/N \to f(K)$, $\beta(kN) = f(k)$, with $\beta(H/N) = f(H)$. An isomorphism matches the left cosets of a subgroup with the left cosets of its image, by $x(H/N) \mapsto \beta(x)f(H)$ (well defined and injective because $x^{-1}x' \in H/N \iff \beta(x)^{-1}\beta(x') \in f(H)$, with $\beta$ bijective; onto because $\beta$ is). So $[f(K) : f(H)] = [K/N : H/N] = [K:H]$, the last by part 4 of [[grp.homs.correspondence]].
+
+  *Step 6.* $H \trianglelefteq K$ exactly when $f(H) \trianglelefteq f(K)$, and then $K/H \cong f(K)/f(H)$ by $kH \mapsto f(k)f(H)$. Normality passes both ways along $\beta$ and $\beta^{-1}$, both surjective homomorphisms ([[grp.homs.image-of-normal-subgroup]], part 3): $H/N \trianglelefteq K/N \iff f(H) \trianglelefteq f(K)$; combined with part 5 of the correspondence theorem, $H \trianglelefteq K \iff f(H) \trianglelefteq f(K)$. In that case the composite of $\beta$ with the projection $f(K) \to f(K)/f(H)$ is a surjective homomorphism $K/N \to f(K)/f(H)$ ([[grp.homs.composite-of-homomorphisms]]) whose kernel is $\beta^{-1}(f(H)) = H/N$, so $(K/N)/(H/N) \cong f(K)/f(H)$ by the first isomorphism theorem; and $K/H \cong (K/N)/(H/N)$ by part 5 of the correspondence theorem. Following $kH \mapsto (kN)(H/N) \mapsto f(k)f(H)$, the composite isomorphism is $kH \mapsto f(k)f(H)$. Parts 4 and 5 of the correspondence theorem are used here as proved in [[grp.homs.correspondence.proof-union-of-cosets]], which does not use the present theorem.
+
+  *Step 7.* The two special cases at the end of part 2 hold. They follow from the index and normality clauses just proved, word for word as in the step on the two special cases of [[grp.homs.correspondence-for-surjections.proof-image-preimage-formulas]]. $\blacksquare$
+
+  *Remarks*
+
+  The two proofs of this theorem run in opposite directions. The proof by the two round trips, [[grp.homs.correspondence-for-surjections.proof-image-preimage-formulas]], proves it first and obtains the quotient case by specialising; this one proves the quotient case first (by hand) and transports it along an isomorphism. This proof shows that nothing about surjections is new once quotients are understood; the other shows that nothing about cosets is needed beyond the formulas for images and preimages.
 source:
   path: lessons/groups/homomorphisms/07-correspondence.md
   first: 372
@@ -124,3 +139,82 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Express the finite index of the kernel in a subgroup as a ratio of orders.
+- atom: grp.homs.correspondence-for-surjections.proof-image-preimage-formulas
+  capability: read
+  reason: The two special cases are deduced from the index and normality clauses in the words of its step on the two special cases, and the remarks set the two proofs side by side.
+title: Surjections, through the first isomorphism theorem
+gist: The surjection is factored as the projection followed by an isomorphism, and the correspondence for the quotient is carried across the isomorphism.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Steps 1 to 3 prove part 1 of the theorem by composing two lattice isomorphisms; Steps 4 to 7 carry each clause of part 2 across the isomorphism.
+- id: remarks
+  title: Remarks
+  reason: It sets this proof against the proof by the two round trips, which derives the quotient case from the surjection theorem where this one goes the other way.
+steps:
+- id: s1
+  title: Factor the surjection
+  output: $f = \bar f \circ \pi$, where $\bar f$ is an isomorphism from $G/N$ onto $Q$.
+- id: s2
+  title: Subgroups across the isomorphism
+  output: $\mathcal{B} \mapsto \bar f(\mathcal{B})$ is a lattice isomorphism from $\operatorname{Sub}(G/N)$ to $\operatorname{Sub}(Q)$.
+  after:
+  - s1
+- id: s3
+  title: Part 1
+  output: $A \mapsto f(A)$ is a lattice isomorphism from $\operatorname{Sub}(G;N)$ to $\operatorname{Sub}(Q)$ with inverse $B \mapsto f^{-1}(B)$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Proper subgroups, meets and joins
+  output: Proper inclusion is preserved and reflected, and intersections and joins of non-empty families go to intersections and joins.
+  after:
+  - s3
+- id: s5
+  title: Index
+  output: $[K:H] = [f(K):f(H)]$.
+  after:
+  - s1
+- id: s6
+  title: Normality and the quotient
+  output: $H \trianglelefteq K$ exactly when $f(H) \trianglelefteq f(K)$, and then $K/H \cong f(K)/f(H)$ by $kH \mapsto f(k)f(H)$.
+  after:
+  - s5
+- id: s7
+  title: The two special cases
+  output: $|f(H)| = [H:N]$, and $A \mapsto f(A)$ matches the normal subgroups of $G$ containing $N$ with the normal subgroups of $Q$.
+  after:
+  - s5
+  - s6
+hypotheses:
+- hypothesis: f is a homomorphism
+  used_in:
+  - s1
+  note: Through grp.homs.first-isomorphism. Every later step works with the isomorphism it provides.
+- hypothesis: f is surjective
+  used_in:
+  - s1
+  note: It makes the injective homomorphism from G/N onto the image of f an isomorphism onto Q.
+- hypothesis: The subgroups A, H and K contain the kernel N
+  used_in:
+  - s3
+  - s5
+  - s6
+  note: Each time through grp.homs.correspondence, which is stated for subgroups containing N.
+- hypothesis: The families in the clause on meets and joins are not empty
+  used_in:
+  - s4
+  note: Through grp.homs.order-iso-preserves-bounds, as the statement is worded.
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: From s2 to s6 each fact known for the quotient G/N is carried to Q along an isomorphism instead of being proved again.
+  span:
+  - s2
+  - s6
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: In s6 the isomorphism of (K/N)/(H/N) with f(K)/f(H) comes from a surjective homomorphism whose kernel is H/N.
+  span:
+  - s6

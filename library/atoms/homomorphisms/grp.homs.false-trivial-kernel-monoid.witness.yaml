@@ -3,12 +3,32 @@ kind: witness
 cluster: homomorphisms
 status: draft
 body: |-
+  *The witness*
+
   Let $M$ be the set $\lbrace 0, 1, 2 \rbrace$ under the operation $\max$, and $M'$ the set $\lbrace 0, 1 \rbrace$ under $\max$; both are monoids with identity $0$, since $\max(0, x) = x$. Let $f(0) = 0$, $f(1) = 1$, $f(2) = 1$. Since $f$ never reverses the order of two numbers, $f(\max(x, y)) = \max(f(x), f(y))$, and $f(0) = 0$, so $f$ is a homomorphism of monoids. Only $0$ is sent to $0$, yet $f(1) = f(2)$.
 
-  *Where the argument fails.* Proof A forms $a^{-1} b$ from a collision $f(a) = f(b)$. Here $a = 1$ has no inverse in $M$: $\max(1, y) \ge 1$ for every $y$. Without inverses there is no element that records the collision at the identity.
+  *Where the argument fails*
+
+  [[grp.homs.injective-iff-trivial-kernel.proof-kernel-test]] forms $a^{-1} b$ from a collision $f(a) = f(b)$. Here $a = 1$ has no inverse in $M$: $\max(1, y) \ge 1$ for every $y$. Without inverses there is no element that records the collision at the identity.
 source:
   path: lessons/groups/homomorphisms/01-homomorphisms.md
   first: 368
   last: 376
 refutes: grp.homs.false-trivial-kernel-monoid
-references: []
+references:
+- grp.homs.injective-iff-trivial-kernel.proof-kernel-test
+title: Three numbers under the maximum
+gist: A map of monoids that merges two elements away from the identity, where no inverse exists to bring
+  the collision back to it.
+parts:
+- id: witness
+  title: The witness
+- id: failure
+  title: Where the argument fails
+  reason: The element 1 has no inverse under the maximum, so the quotient of the two colliding elements
+    cannot be formed.
+relations:
+- relation: illuminates
+  target: grp.homs.injective-iff-trivial-kernel.proof-kernel-test
+  reason: The witness removes the one thing the second half of that proof needs from the source, an inverse
+    for a.

@@ -1,0 +1,123 @@
+id: grp.homs.surjection-with-multiplying-fibres.proof-through-the-compatible-partition
+kind: proof
+cluster: homomorphisms
+status: draft
+proves: grp.homs.surjection-with-multiplying-fibres
+title: Through the compatible partition
+gist: The fibres of the map are a partition of the group, the first condition says that it is compatible
+  with multiplication, and the product of blocks is carried to the set because the map is onto.
+body: |-
+  *The idea*
+
+  Write $a \sim a'$ when $f(a) = f(a')$, that is, when $a$ and $a'$ lie in the same fibre of $f$. Condition (a) then reads: $a \sim a'$ and $b \sim b'$ imply $ab \sim a'b'$. That is the definition of a partition compatible with the operation ([[grp.cosets.compatible-partition]]), stated for the partition of $G$ into the fibres of $f$. So the theorem on compatible partitions describes the fibres, and what remains is to carry the product from the fibres to the set $X$, which can be done because every element of $X$ is a value of $f$.
+
+  *The argument*
+
+  *Step 1.* (b) implies (a). Let $\ast$ be an operation as in (b), and let $f(a) = f(a')$ and $f(b) = f(b')$. Then $f(ab) = f(a) \ast f(b) = f(a') \ast f(b') = f(a'b')$.
+
+  *Step 2.* (a) implies (b). Assume (a). Given $x, y \in X$, choose $a, b \in G$ with $f(a) = x$ and $f(b) = y$, which is possible because $f$ is surjective, and put $x \ast y = f(ab)$. If $a'$ and $b'$ are another choice, then $f(a') = f(a)$ and $f(b') = f(b)$, so $f(a'b') = f(ab)$ by (a): the value does not depend on the choice, and $\ast$ is a binary operation on $X$. For $a, b \in G$ the elements $a$ and $b$ are themselves a permitted choice for $x = f(a)$ and $y = f(b)$, so $f(a) \ast f(b) = f(ab)$.
+
+  *Step 3.* The operation in (b) is unique. Let $\ast$ and $\circ$ be operations on $X$ that both satisfy (b), and let $x, y \in X$. Choose $a, b \in G$ with $f(a) = x$ and $f(b) = y$. Then $x \ast y = f(a) \ast f(b) = f(ab) = f(a) \circ f(b) = x \circ y$.
+
+  *Step 4.* (a) implies (c). Assume (a). The fibres of $f$ form a partition of $G$, since each $a \in G$ lies in exactly one fibre, the one over $f(a)$; and by (a) this partition is compatible with multiplication. By part 2 of [[grp.cosets.compatible-partition-is-normal-cosets]], the block containing $e$ is a normal subgroup of $G$, and the blocks are exactly its left cosets, which are also its right cosets. The block containing $e$ is $N$, so this is (c).
+
+  *Step 5.* (c) implies (a). Assume (c). Then the partition of $G$ into the fibres of $f$ is the partition into the left cosets of the normal subgroup $N$, and that partition is compatible with multiplication by part 1 of [[grp.cosets.compatible-partition-is-normal-cosets]]. Compatibility of the partition into fibres is (a).
+
+  *Step 6.* When the conditions hold, $(X, \ast)$ is a group. Every element of $X$ is $f(a)$ for some $a \in G$, because $f$ is surjective, so each axiom may be checked on values of $f$, where (b) computes the product. It is associative:
+
+  $$\big(f(a) \ast f(b)\big) \ast f(c) = f(ab) \ast f(c) = f\big((ab)c\big) = f\big(a(bc)\big) = f(a) \ast f(bc) = f(a) \ast \big(f(b) \ast f(c)\big) .$$
+
+  The element $f(e)$ is an identity, since $f(e) \ast f(a) = f(ea) = f(a)$ and $f(a) \ast f(e) = f(ae) = f(a)$. And $f(a^{-1})$ is an inverse of $f(a)$, since $f(a) \ast f(a^{-1}) = f(a a^{-1}) = f(e)$ and $f(a^{-1}) \ast f(a) = f(a^{-1} a) = f(e)$.
+
+  *Step 7.* When the conditions hold, $f$ is a homomorphism from $G$ onto $(X, \ast)$ with kernel $N$. The equation in (b) is the product rule, so $f$ is a homomorphism between the groups $G$ and $(X, \ast)$ ([[grp.homs.homomorphism]]), and it is surjective by hypothesis. Its kernel is the set of $a \in G$ with $f(a) = f(e)$, because $f(e)$ is the identity of $X$; that set is the fibre containing $e$, which is $N$. $\blacksquare$
+
+  *Remarks*
+
+  Surjectivity is used only to reach every element of $X$, in Steps 2, 3 and 6. Steps 1, 4 and 5 hold for any map out of $G$, so (a) and (c) are equivalent for every map from a group to a set, when (c) is read for the non-empty fibres. That $G$ is a group is used in two places: in Step 6, where each axiom for $X$ is the image of the same axiom for $G$, and in Step 4, through the theorem on compatible partitions, whose description of the blocks is false for a monoid ([[grp.cosets.false-compatible-partition-in-a-monoid]]). The quotient group $G/N$ is not used anywhere, and neither is any theorem about homomorphisms: the group $X$ and the homomorphism $f$ are produced by the argument.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The two equivalences are proved separately, (a) with (b) by constructing the operation and (a)
+    with (c) by the theorem on partitions, and the three conclusions afterwards.
+- id: remarks
+  title: Remarks
+  reason: They say where surjectivity and the group axioms are spent, and that no quotient group is needed.
+steps:
+- id: s1
+  title: From the operation to the condition on fibres
+  output: (b) implies (a).
+- id: s2
+  title: From the condition on fibres to the operation
+  output: (a) implies (b).
+- id: s3
+  title: Uniqueness
+  output: At most one operation on $X$ satisfies (b).
+- id: s4
+  title: The fibres are the cosets of a normal subgroup
+  output: (a) implies (c).
+- id: s5
+  title: Cosets of a normal subgroup multiply
+  output: (c) implies (a).
+- id: s6
+  title: The group axioms
+  output: If (b) holds then $(X, \ast)$ is a group with identity $f(e)$ and $f(a)^{-1} = f(a^{-1})$.
+  after:
+  - s2
+- id: s7
+  title: The homomorphism and its kernel
+  output: If (b) holds then $f$ is a homomorphism onto $(X, \ast)$ with kernel $N$.
+  after:
+  - s6
+hypotheses:
+- hypothesis: G is a group
+  used_in:
+  - s4
+  - s5
+  - s6
+  note: s4 and s5 through grp.cosets.compatible-partition-is-normal-cosets, which is false for monoids
+    in the direction s4 uses; s6 carries associativity, the identity and inverses of G to X.
+- hypothesis: f is surjective
+  used_in:
+  - s2
+  - s3
+  - s6
+  note: Each of these steps writes an arbitrary element of X as a value of f. s1, s4 and s5 do not use
+    it.
+- hypothesis: X is a set
+  used_in: []
+  note: No structure on X is assumed; the operation is constructed in s2.
+techniques:
+- atom: tech.check-well-definedness
+  citation: The product on X is defined by choosing preimages, and condition (a) is exactly the statement
+    that the choice does not matter.
+  span:
+  - s2
+requires:
+- atom: grp.cosets.compatible-partition
+  capability: read
+  reason: Condition (a) is recognised as its definition, read for the partition of G into the fibres of
+    f.
+- atom: grp.cosets.compatible-partition-is-normal-cosets
+  capability: apply
+  reason: Part 2 gives (c) from (a), and part 1 gives (a) from (c).
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The last step checks the definition for f and reads off its kernel.
+- atom: grp.foundations.group
+  capability: apply
+  reason: The three group axioms are verified for the constructed operation on X.
+relations:
+- relation: contrasts-with
+  target: grp.cosets.false-compatible-partition-in-a-monoid
+  reason: For a monoid a compatible partition need not consist of translates of the block of the identity,
+    so the step from (a) to (c) has no analogue there.
+source:
+  path: docs/vision/maps/quotients.md
+  original: true
+references:
+- grp.cosets.compatible-partition
+- grp.cosets.compatible-partition-is-normal-cosets
+- grp.cosets.false-compatible-partition-in-a-monoid
+- grp.homs.homomorphism

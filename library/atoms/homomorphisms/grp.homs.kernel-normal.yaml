@@ -3,23 +3,28 @@ kind: statement
 cluster: homomorphisms
 status: draft
 body: |-
-  **Theorem (kernels are exactly the normal subgroups).**
+  *Three statements about kernels*
+
+  Let $G$ be a group.
 
   1. The kernel of every homomorphism $f : G \to H$ is a normal subgroup of $G$.
   2. Every normal subgroup $N$ of $G$ is the kernel of a homomorphism defined on $G$, namely the projection $\pi : G \to G/N$.
-  3. Every nonempty fibre of a homomorphism $f : G \to H$ is a coset of its kernel $K$, on either side: for $a, x \in G$, $\ f(x) = f(a)$ if and only if $x \in aK$, if and only if $x \in Ka$. So $f^{-1}(\lbrace f(a) \rbrace) = aK = Ka$.
+  3. Every nonempty fibre of a homomorphism $f : G \to H$ is a coset of its kernel $K$, on either side: for $a, x \in G$, $\ f(x) = f(a)$ if and only if $x \in aK$, if and only if $x \in Ka$. So $f^{-1}(\lbrace f(a) \rbrace) = aK = Ka$. This part is the statement about fibres, [[grp.homs.fibres-of-homomorphism]], which gives the same criterion as $a^{-1} x \in K$ and $x a^{-1} \in K$.
+
+  *Kernels and normal subgroups coincide*
 
   So a subgroup of $G$ is normal if and only if it is the kernel of some homomorphism from $G$ to some group.
 source:
   path: lessons/groups/homomorphisms/04-kernels-and-projections.md
   first: 109
   last: 117
-references: []
+references:
+- grp.homs.fibres-of-homomorphism
 relations:
 - relation: uses
   target: grp.cosets.normal-subgroup
   reason: The kernel of a homomorphism satisfies condition 2 of the definition, since φ(g k g^{-1}) =
-    φ(g)φ(g)^{-1} = e; Exercise 17 shows this and the converse.
+    φ(g)φ(g)^{-1} = e.
 - relation: uses
   target: grp.homs.fibres-of-homomorphism
   reason: The fibre through a equals both a ker f and (ker f) a, so a ker f = (ker f) a for every a in
@@ -35,3 +40,12 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: read
   reason: The assertion characterises normal subgroups.
+title: Kernels are exactly the normal subgroups
+gist: The kernel of a homomorphism is normal, every normal subgroup is the kernel of its projection, and
+  each fibre is a coset of the kernel on both sides.
+parts:
+- id: parts
+  title: Three statements about kernels
+- id: summary
+  title: Kernels and normal subgroups coincide
+  reason: Parts 1 and 2 are the two directions of this equivalence; part 3 is not used for it.

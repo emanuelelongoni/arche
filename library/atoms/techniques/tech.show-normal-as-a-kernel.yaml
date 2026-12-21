@@ -2,7 +2,24 @@ id: tech.show-normal-as-a-kernel
 kind: technique
 cluster: techniques
 status: draft
-body: Prove that a subgroup is normal by exhibiting a homomorphism of which it is the kernel.
+body: |-
+  *When to use it*
+
+  The subgroup is described by a condition (even, of determinant one, fixing every point) that reads as "is sent to the identity". Then a homomorphism is already in view, and normality can be had from it without conjugating anything.
+
+  *The method*
+
+  Prove that a subgroup is normal by exhibiting a homomorphism of which it is the kernel. Let $N$ be a subset of a group $G$. Find a group $H$ and a map $f \colon G \to H$; check that $f(ab) = f(a) f(b)$ for all $a, b \in G$; and check that $f(a) = e$ exactly when $a \in N$. Then $N = \ker f$, and part 1 of [[grp.homs.kernel-normal]] says that $N$ is a normal subgroup of $G$. That $N$ is a subgroup at all comes with it ([[grp.homs.kernel-image-subgroups]]), so the subgroup test is saved as well as the conjugation.
+
+  *What to check*
+
+  - The product rule must hold on the whole of $G$. The set of elements that a map sends to the identity need not be normal, or even a subgroup, when the map does not respect products.
+  - The kernel must be exactly $N$: both $N \subseteq \ker f$ and $\ker f \subseteq N$. If only the first is checked, the conclusion is that some normal subgroup contains $N$.
+  - The homomorphism has to be found without knowing that $N$ is normal. By part 2 of [[grp.homs.kernel-normal]] every normal subgroup is the kernel of the projection onto its quotient, but that projection exists only once $N$ is known to be normal, so it cannot be the $f$ of this method.
+
+  *An application*
+
+  The alternating group $A_n$ is the set of permutations of sign $1$, the kernel of the sign, and [[grp.permutations.alternating-group]] introduces it so; [[grp.homs.eg-sign-on-s3]] is the case $n = 3$. A subgroup $H$ of index two is the set of elements that fix both cosets of $H$ when $G$ permutes them, the kernel of that action, and this is how [[grp.cosets.index-two-normal.proof-action-on-the-two-cosets]] proves it normal.
 source:
   path: lessons/techniques/registry.yaml
 details:
@@ -17,6 +34,8 @@ details:
   - grp.linear.projective-groups
   - grp.cosets.core
   - grp.homs.inner-automorphisms
+  - grp.homs.eg-sign-on-s3
+  - grp.cosets.index-two-normal.proof-action-on-the-two-cosets
   near:
   - tech.abelianise
   - tech.identify-a-quotient-by-a-surjection
@@ -24,14 +43,22 @@ details:
   - tech.list-the-possible-kernels
 requires:
 - atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Part 1 confers normality once the subgroup is identified as a kernel, and part 2 explains why
+    the projection cannot serve as the homomorphism.
+- atom: grp.homs.kernel-image-subgroups
   capability: read
-  reason: Supplies the theorem that confers normality once a subgroup is identified as the kernel.
-references: []
+  reason: Gives that a kernel is a subgroup, so the subgroup test is not needed.
+references:
+- grp.cosets.index-two-normal.proof-action-on-the-two-cosets
+- grp.homs.eg-sign-on-s3
+- grp.homs.kernel-image-subgroups
+- grp.homs.kernel-normal
+- grp.permutations.alternating-group
 relations:
 - relation: catalogue-instance
   target: grp.cosets.core
-  reason: The technique author lists this mathematical unit as an instance of the
-    move.
+  reason: The technique author lists this mathematical unit as an instance of the move.
 - relation: catalogue-instance
   target: grp.homs.inner-automorphisms
   reason: The technique author lists this mathematical unit as an instance of the move.
@@ -56,3 +83,27 @@ relations:
 - relation: confusable-with
   target: tech.show-normal-by-uniqueness
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: catalogue-instance
+  target: grp.homs.eg-sign-on-s3
+  reason: The alternating group on three letters is shown normal as the kernel of the sign.
+- relation: catalogue-instance
+  target: grp.cosets.index-two-normal.proof-action-on-the-two-cosets
+  reason: A subgroup of index two is shown normal as the kernel of the action on its two cosets.
+title: Show a subgroup is normal as a kernel
+gist: Normality comes free once the subgroup is recognised as everything that some homomorphism sends
+  to the identity.
+grain: tactic
+parts:
+- id: cue
+  title: When to use it
+  reason: The cue is in the wording of the subgroup, before any map has been named.
+- id: method
+  title: The method
+  reason: Two checks, the product rule and the exact kernel, replace both the subgroup test and the conjugation.
+- id: checks
+  title: What to check
+  reason: Each of the three failures gives an argument that looks complete and proves less than normality.
+- id: use
+  title: An application
+  reason: In one case the homomorphism is a known map to a group of order two, in the other it has to
+    be built from an action.

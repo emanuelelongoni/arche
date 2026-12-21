@@ -11,10 +11,11 @@ purpose: >-
   related to it. All complements are isomorphic and a conjugate of a complement is a complement,
   but two complements need not be conjugate. With one complement H fixed, any other meets the
   coset Nh in one point d(h)h, and the function d is a crossed homomorphism; this is a bijection.
-  Conjugating by an element of N changes d by a principal crossed homomorphism, and the class of H
-  has [N : C_N(H)] members. Four groups are counted this way, the count is seen to be the number
-  of crossed homomorphisms and not the number of classes, and for abelian N the complements are
-  found to form a torsor, so that the bijection depends on the complement chosen first.
+  Conjugating by an element of N changes d by an explicit formula, which for abelian N is
+  multiplication by a principal crossed homomorphism, and the class of H has [N : C_N(H)] members.
+  Four groups are counted this way, the count is seen to be the number of crossed homomorphisms and
+  not the number of classes, and for abelian N the complements are found to form a torsor, so that
+  the bijection depends on the complement chosen first.
 assumes:
   - {atom: grp.products.split-iff-section, capability: reconstruct}
   - {atom: grp.products.complement, capability: state}
@@ -62,7 +63,7 @@ So conjugation does not always reach every complement, and something else is nee
 
 ## 2. A second complement, measured against the first
 
-Fix a complement $H$ of $N$, and let $K$ be any complement of $N$. We have nothing to compare the two with except the cosets of $N$, so we use them. The subgroup $H$ contains exactly one element of each coset of $N$; so each coset of $N$ is $Nh$ for exactly one $h \in H$. The subgroup $K$ also contains exactly one element of each coset. The element of $K$ in the coset $Nh$ is $mh$ for exactly one $m \in N$, and we call that element $d(h)$. So $K$ determines a function $d : H \to N$, and
+Fix a complement $H$ of $N$, and let $K$ be any complement of $N$. We have nothing to compare the two with except the cosets of $N$, so we use them. The subgroup $H$ contains exactly one element of each coset of $N$; so each coset of $N$ is $Nh$ for exactly one $h \in H$. The subgroup $K$ also contains exactly one element of each coset. The element of $K$ in the coset $Nh$ is $mh$ for exactly one $m \in N$, and we put $d(h) = m$. So $K$ determines a function $d : H \to N$, and
 
 $$K = \lbrace d(h)\, h : h \in H \rbrace .$$
 
@@ -104,7 +105,7 @@ Step 3 contains the computation we made in section 2, read for sections instead 
 
 ::check check-04
 
-The second proof works with the subsets $H_d$ themselves. It proves the theorem as stated in section 2, apart from the last part, which the statement carries over to external products by citing the recognition theorem.
+The second proof works with the subsets $H_d$ themselves. It proves the theorem as stated in section 2, apart from two things that the statement takes by citation: the size of the class of $H$ when $N$ is not abelian, which is proved in section 4, and the last part, which is carried over to external products by the recognition theorem.
 
 ::atom grp.products.complements-and-crossed-homomorphisms.proof-one-point-in-each-coset
 
@@ -176,7 +177,7 @@ One thing in the theorem of section 2 is not a property of $G$ and $N$. The bije
 
 ::atom grp.products.eg-homomorphic-sections-form-a-torsor
 
-For any torsor, the choice of a point $x_0$ gives a bijection from the group to the torsor that sends $e$ to $x_0$, and two points give bijections that differ by a translation of the group by the difference of the two points ([[grp.actions.torsor-choice-of-origin]]). The example finds this for complements: once $G/N$ is identified with $H$, the bijection of section 2 is the one that the choice of $H$ gives, and choosing $H' = c \cdot H$ instead multiplies every label by $c$. The example also completes the remark from which we started. All the sections of $\pi$ form a torsor for the group of all functions $G/N \to N$; the crossed homomorphisms are a subgroup of that group, and the homomorphic sections are one orbit of that subgroup.
+For any torsor, the choice of a point $x_0$ gives a bijection from the group to the torsor that sends $e$ to $x_0$, and two points give bijections that differ by a translation of the group by the difference of the two points ([[grp.actions.torsor-choice-of-origin]]). The example finds this for complements: once $G/N$ is identified with $H$, the bijection of section 2 is the one that the choice of $H$ gives, and choosing $H' = c \cdot H$ instead multiplies every label by $c^{-1}$: since $d \cdot H' = (dc) \cdot H$, a complement labelled $d$ from $H'$ is labelled $dc$ from $H$. The example also completes the remark from which we started. All the sections of $\pi$ form a torsor for the group of all functions $G/N \to N$; the crossed homomorphisms are a subgroup of that group, and the homomorphic sections are one orbit of that subgroup.
 
 The example assumes that $N$ is abelian, and it uses the assumption to let the quotient $G/N$ act on $N$ without a choice of representatives and to make $Z^1$ a group. For $N$ not abelian, what this development has shown is the bijection from a chosen complement and the count of its conjugates.
 

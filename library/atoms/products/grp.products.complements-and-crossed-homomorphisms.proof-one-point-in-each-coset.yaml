@@ -29,7 +29,7 @@ body: |-
 
   *Every complement, once*
 
-  *Step 5.* Every complement is $H_d$ for exactly one crossed homomorphism $d$, and $H$ is the one for the trivial map. Let $K$ be a complement. It contains exactly one element of each coset $Nh$, and that element is $m h$ for a unique $m \in N$; call it $d(h)$. Then $K = H_d$, and $d$ is crossed by Step 3. If also $K = H_{d'}$, then $d(h)h$ and $d'(h)h$ are both the element of $K$ in $Nh$, so $d = d'$. The trivial map gives $H_d = H$.
+  *Step 5.* Every complement is $H_d$ for exactly one crossed homomorphism $d$, and $H$ is the one for the trivial map. Let $K$ be a complement. It contains exactly one element of each coset $Nh$, and that element is $m h$ for a unique $m \in N$; put $d(h) = m$. Then $K = H_d$, and $d$ is crossed by Step 3. If also $K = H_{d'}$, then $d(h)h$ and $d'(h)h$ are both the element of $K$ in $Nh$, so $d = d'$. The trivial map gives $H_d = H$.
 
   *Conjugating by an element of the normal subgroup*
 
@@ -53,13 +53,13 @@ body: |-
 
   *Remarks*
 
-  The steps follow the parts of [[grp.products.complements-and-crossed-homomorphisms]] in order. Its last part, on an external semidirect product, is not argued here: the statement itself carries it over by [[grp.products.internal-semidirect-product]]. Steps 1 to 6 do not use that $N$ is abelian.
+  The steps follow the parts of [[grp.products.complements-and-crossed-homomorphisms]] in order. Two things in it are not argued here, because the statement itself takes them from elsewhere: the size of the class of $H$ when $N$ is not abelian, from [[grp.products.conjugates-of-a-complement]], and the conclusion for an external semidirect product, by [[grp.products.internal-semidirect-product]]. Steps 1 to 6 do not use that $N$ is abelian.
 parts:
 - id: idea
   title: The idea
 - id: factorisation
   title: Unique factorisation
-  reason: Every later step compares two expressions $mh$ of one element and concludes from their uniqueness.
+  reason: The crossed rule, the one point in each coset and the uniqueness of $d$ all come from comparing two expressions $mh$ of one element.
 - id: subgroup
   title: Which sets are subgroups
   reason: Multiplying two chosen points and moving $h$ past $d(k)$ is where the crossed rule appears.
@@ -124,19 +124,20 @@ hypotheses:
   used_in:
   - s1
   - s2
+  - s3
   - s4
   - s5
   - s6
   - s7
   - s8
   - s9
-  note: Conjugation by $h$ must carry $N$ into $N$ for $\varphi_h$, the crossed rule and $\delta_n$ to make sense (s2, s6, s7, s8); s1 uses grp.products.semidirect-unique-factorisation, s4 and s5 use grp.products.complement-is-transversal-subgroup, and s9 uses grp.products.complements-are-isomorphic, all stated for a normal subgroup. s3 uses it only through s2.
+  note: Conjugation by $h$ must carry $N$ into $N$ for $\varphi_h$, the crossed rule and $\delta_n$ to make sense (s2, s3, s6, s7, s8), and s3 uses it again to write the inverse of $d(h)h$ with its factor $\varphi_{h^{-1}}(d(h)^{-1})$ in $N$; s1 uses grp.products.semidirect-unique-factorisation, s4 and s5 use grp.products.complement-is-transversal-subgroup, and s9 uses grp.products.complements-are-isomorphic, all stated for a normal subgroup.
 - hypothesis: H is a complement of N in G
   used_in:
   - s1
   - s5
   - s9
-  note: s1 is unique factorisation for the pair $N$, $H$; s5 uses that the cosets $Nh$ with $h \in H$ are all the cosets of $N$; s9 through grp.products.complements-are-isomorphic. s2, s3, s4 and s6 use it only through s1 or s3.
+  note: s1 is unique factorisation for the pair $N$, $H$; s5 uses that the cosets $Nh$ with $h \in H$ are all the cosets of $N$; s9 through grp.products.complements-are-isomorphic. s2, s3, s4 and s6 use $NH = G$ and $N \cap H = \lbrace e \rbrace$ only through s1 or s3. That $H$ is a subgroup is used throughout, to form $hk$ and $h^{-1}$.
 - hypothesis: N is abelian (in the part on classes only)
   used_in:
   - s7
@@ -170,6 +171,7 @@ references:
 - grp.products.complement-is-transversal-subgroup
 - grp.products.complements-and-crossed-homomorphisms
 - grp.products.complements-are-isomorphic
+- grp.products.conjugates-of-a-complement
 - grp.products.crossed-homomorphism
 - grp.products.internal-semidirect-product
 - grp.products.semidirect-unique-factorisation
@@ -205,3 +207,6 @@ relations:
 - relation: illuminates
   target: grp.products.internal-semidirect-product
   reason: The statement proved here cites that theorem to carry its conclusions to an external semidirect product; the remarks say that this proof leaves that transfer to the citation.
+- relation: illuminates
+  target: grp.products.conjugates-of-a-complement
+  reason: Step 9 finds the size of a class for abelian N, through the kernel of n ↦ δ_n. That statement gives the same size for the class of H with no hypothesis on N, and the remarks say that this proof leaves that case to it.

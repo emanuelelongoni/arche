@@ -1,0 +1,22 @@
+id: ring.interpolation.unique
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: Existence and uniqueness of polynomial interpolation
+gist: At $n$ distinct points of a field, arbitrary values determine a unique polynomial of degree below $n$,
+  allowing zero.
+body: |-
+  Let $n\ge1$ and let $a_1,\ldots,a_n$ be distinct elements of a field $F$. For any $b_1,\ldots,b_n\in F$ there is exactly one polynomial $p\in F[x]$ which is zero or has degree less than $n$ and satisfies
+  $$p(a_i)=b_i\qquad(1\le i\le n).$$
+  Every other polynomial with those values has degree at least $n$. Thus the displayed conditions select the least-degree solution when some value is nonzero. For all zero values they select the zero polynomial without assigning it a degree.
+source:
+  path: library/evidence/interpolation.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.root
+  capability: read
+  reason: Read the prescribed evaluations at distinct field elements.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Use degree only on nonzero polynomials.

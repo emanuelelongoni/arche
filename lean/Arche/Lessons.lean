@@ -291,6 +291,7 @@ import Arche.Lessons.Rings.Eisenstein
 import Arche.Lessons.Rings.Euclid
 import Arche.Lessons.Rings.FirstExamples
 import Arche.Lessons.Rings.FractionPairs
+import Arche.Lessons.Rings.Interpolation
 import Arche.Lessons.Rings.LeftIdentity
 import Arche.Lessons.Rings.PrimeIrreducible
 import Arche.Lessons.Rings.PrimitiveProducts

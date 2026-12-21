@@ -1,0 +1,76 @@
+id: x.ring.interpolation.three-values.solution
+kind: solution
+cluster: polynomial-rings
+status: draft
+title: A quadratic through three prescribed values
+gist: The polynomial $3x^2-32x+86$ gives $1,2,9$ at $5,6,7$ respectively.
+body: |-
+  *Answer*
+
+  One answer is $p(x)=3x^2-32x+86$. The task is to change each of the three values independently. A product vanishing at two of the nodes lets us set the third value without disturbing the other two.
+
+  *The argument*
+
+  *Step 1.* The weights on the products omitting $5,6,7$ respectively are $1/2,-2,9/2$. Following [[ring.interpolation.lagrange]], at each node divide the target by the product of the two differences. This gives
+  $$\frac{1}{(5-6)(5-7)}=\frac12,\quad
+  \frac{2}{(6-5)(6-7)}=-2,\quad
+  \frac{9}{(7-5)(7-6)}=\frac92.$$
+  The negative middle weight comes from the two differences having opposite signs.
+
+  *Step 2.* The weighted sum is $p(x)=3x^2-32x+86$. To combine the terms with integer coefficients, multiply the sum by $2$. Expanding gives
+  $$\begin{aligned}
+  2p(x)&=(x-6)(x-7)-4(x-5)(x-7)+9(x-5)(x-6)\\
+  &=(1-4+9)x^2+(-13+48-99)x+(42-140+270)\\
+  &=6x^2-64x+172.
+  \end{aligned}$$
+  Dividing the coefficients by $2$ gives the stated polynomial.
+
+  *Step 3.* The polynomial meets all three conditions. Substitution in the expanded form gives
+  $$p(5)=75-160+86=1,\quad p(6)=108-192+86=2,\quad p(7)=147-224+86=9.$$
+  These are exactly the requested values. $\blacksquare$
+source:
+  path: library/evidence/interpolation.md
+  original: true
+references: []
+requires:
+- atom: ring.interpolation.lagrange
+  capability: apply
+  reason: Separate the three evaluations using the products of the other two factors.
+- atom: ring.reduction.root
+  capability: apply
+  reason: Substitute the three numbers into the expanded polynomial.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Choose the weights
+  output: The weights on the products omitting $5,6,7$ respectively are $1/2,-2,9/2$.
+  after: []
+- id: s2
+  title: Collect the coefficients
+  output: The weighted sum is $p(x)=3x^2-32x+86$.
+  after:
+  - s1
+- id: s3
+  title: Check by substitution
+  output: The polynomial meets all three conditions.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The polynomial has real coefficients.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The nodes are 5, 6, 7 with respective values 1, 2, 9.
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/Interpolation.lean
+  declaration: Arche.Interpolation.exercise
+  scope: Check all three denominators in the reals, expand the sum after clearing the factor two, recover the
+    polynomial using the inverse of two, and check its values.
+solves: x.ring.interpolation.three-values

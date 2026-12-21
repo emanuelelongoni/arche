@@ -6,6 +6,7 @@ import { inline, labelHtml, plainTitle } from "../render";
 import type { AtomIn, PlantIn } from "./layout";
 
 const NEEDS = ["proves", "refutes", "solves"] as const;
+const BELONGS = ["example-of", "non-example-of", "contrasts-with", "illuminates"];
 
 function atomsOf(dev: string): AtomIn[] {
   const ids = developments().get(dev)?.shows ?? [];
@@ -21,7 +22,9 @@ function atomsOf(dev: string): AtomIn[] {
     for (const r of a?.relations ?? []) if (r?.relation === "uses") add(r.target);
     // A proof stands on its statement and a witness on the claim it refutes.
     for (const k of NEEDS) add(a?.[k]);
-    return { id, kind: a?.kind ?? "atom", title: labelHtml(id).replace(/<span class="katex-mathml">.*?<\/math><\/span>/g, ""), name: plainTitle(id), needs: [...needs] };
+    // What it belongs to: named outright, or else by the relation that says so.
+    const own = a?.proves ?? a?.refutes ?? a?.solves ?? BELONGS.flatMap((k) => (a?.relations ?? []).filter((r) => r?.relation === k && r.target !== id && at.has(r.target)))[0]?.target;
+    return { id, kind: a?.kind ?? "atom", title: labelHtml(id).replace(/<span class="katex-mathml">.*?<\/math><\/span>/g, ""), name: plainTitle(id), needs: [...needs], on: (own === undefined ? null : at.get(own)) ?? null };
   });
 }
 

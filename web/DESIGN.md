@@ -23,11 +23,15 @@ One idea carries the three levels: the same leaves are drawn at every distance a
 |---|---|---|---|
 | 2, far | Scattered as foliage through the canopy of their inquiry, thicker toward its edge, leaving a clearing for the title. | Tapering trunks, each rising from the inquiry most needed; slighter links between inquiries are thin vines. | The inquiry's name in display italic, its question below. |
 | 1, nearer | Gathered into fronds, one per development: leaflets in pairs along a curved midrib. A longer frond has more atoms. | The spine is the main stem, thick at the root. Tangents and connections leave it as thinner, lighter side branches. | The development's title beside its frond. |
-| 0, near | Unfolded from the frond into a small plant of its own, each leaf above the leaves it needs. | A twig to each leaf, from the stem or from the leaf that carries it (a proof from its statement, a witness from its false claim). The other needs are threads, almost invisible until a leaf is pointed at: drawn all at once they make a net. | The atom's title under its leaf, or its first words if it has none; the development's title moves to the foot of its plant. |
+| 0, near | Unfolded from the frond into a shrub of its own, each leaf above the leaves it needs. | One stem from the bottom centre, with a bough to either side on a wide screen. An atom's proofs, examples, false claims and problems grow on that atom's own sprig, and a witness from the tip of its false claim. The stems of the levels above are gone. | The atom's title beside its leaf, on the outer side, or its first words if it has none; the development's title below the sheet. |
 
-**What moves.** Zoom is the one parameter. Between level 2 and level 1 the leaves leave the foliage and gather along their midribs, the canopy's wash thins to a hairline outline, the trunks fade and the inner stems come up. Between level 1 and level 0 the frond unfolds from the bottom, its midrib lengthens into a stem, its outline swells around it, and the leaves take the shape of their kind. Leaves do not all start together: each has a small delay, from its place on the midrib, so that a transition reads as growth and can be stopped half way. Words cross-fade; they never scale, never fall below 12 px and never overlap: a label with no room is faded out, inquiries before developments before atoms, and within a level the spine first.
+**What moves.** Zoom is the one parameter. Between level 2 and level 1 the leaves leave the foliage and gather along their midribs, the canopy's wash thins to a hairline outline, the trunks fade and the inner stems come up. Between level 1 and level 0 the frond turns upright, its foot moves to the middle of the sheet that swells around it, its midrib lengthens into a stem, the boughs and then the sprigs grow out, and the leaves take the shape of their kind. Leaves do not all start together: each has a small delay, from its place on the midrib, so that a transition reads as growth and can be stopped half way. Words cross-fade; they never scale, never fall below 12 px and never overlap: a label with no room is faded out, inquiries before developments before atoms, and within a level the spine first.
 
 **Shape.** No two leaves have the same angle, no two stems the same bend, no two canopies the same outline: each is varied by a hash of its id, so the picture is the same at every visit. Canopies are washes in three uneven layers, like watercolour, with a hairline. There are no circles joined by straight lines.
+
+**Words and lines at level 0** have separate ground: stems and twigs keep to the inner side of the leaves and words to the outer side, so no line crosses a word. That is why the shrub is laid out in the pixels of the opened sheet, and again when the window changes size. Where there is not room for every title, what hangs on an atom gives way before the atom: statements and definitions are named first, the rest when pointed at or nearer. What an atom needs is drawn as threads only while it is pointed at or in focus.
+
+What an atom hangs on is what it proves, refutes or solves; failing that, a recorded relation (example of, contrasts with, illuminates); failing that, the last statement or definition it needs. One with none of these stands on the stem. In a few developments an atom that hangs on one thing needs another that stands higher.
 
 **Kinds of atom** (level 0) are told by shape first, then by fill, then by tone:
 
@@ -70,7 +74,7 @@ New tokens, in `app/globals.css`, because the system has none for them: `--measu
 
 ## Phone
 
-The plant has a second arrangement for a tall screen: the canopies climb in a zigzag and each is narrow and tall, with the same rules and the same leaves. One finger pans, two zoom, a tap flies or opens. Reading pages lose their side margins and nothing else.
+The plant has a second arrangement for a tall screen: the canopies climb in a zigzag and each is narrow and tall, with the same rules and the same leaves. An opened sheet is as wide as the screen and has the one stem without boughs; a development with many atoms makes a sheet taller than the screen, entered at its foot. One finger pans, two zoom, a tap flies or opens. Reading pages lose their side margins and nothing else.
 
 ## Left out on purpose
 

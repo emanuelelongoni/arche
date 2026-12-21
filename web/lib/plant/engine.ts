@@ -2,7 +2,7 @@
 // Everything drawn is a function of the view (and of the wind); nothing here decides where things
 // stand (layout.ts) or what a mark looks like (paint.ts).
 import { clamp, lerp, onCubic, smooth, turn, type Cubic, type P } from "./geometry";
-import type { Box, Dev, Leaf, Scene } from "./layout";
+import { SKIRT, type Box, type Dev, type Leaf, type Scene } from "./layout";
 import { SHAPES, closed, css, lookOf, mix, readPalette, taper, type Palette, type Rgb } from "./paint";
 import { fly, type Flight, type View } from "./flight";
 
@@ -38,6 +38,7 @@ export class PlantEngine {
   kFar = 0.3;
   kMid = 1;
   kNear = 5;
+  private kMax = 9;
   /** Time in ms of recent frames, for measuring. */
   frames: number[] = [];
 
@@ -111,8 +112,10 @@ export class PlantEngine {
     const s = this.scene;
     this.kFar = this.fit(s.box, s.tall ? 8 : 24).k;
     this.kMid = Math.min(...s.canopies.map((c) => this.fit(c.box, s.tall ? 2 : 20).k));
-    const near = s.devs.filter((d) => d.dev).map((d) => this.fit(d.region, 30).k).sort((a, b) => a - b);
-    this.kNear = Math.max(near[near.length >> 1] ?? 5, this.kMid * 2.6, 4.2);
+    const near = s.devs.filter((d) => d.dev).map((d) => (s.tall ? d.scale : this.fit(d.region, 30).k)).sort((a, b) => a - b);
+    // The nearest level is reached at the scale of a sheet; on a phone sheets differ, and the widest counts.
+    this.kNear = Math.max((s.tall ? near[0] : near[near.length >> 1]) ?? 5, this.kMid * 2.6, 4.2);
+    this.kMax = Math.max(this.kNear * 1.7, (near.at(-1) ?? 5) * 1.25);
     this.measure();
     this.wake();
   }
@@ -126,10 +129,15 @@ export class PlantEngine {
     if (s.type === "dev") {
       const d = devs[s.index];
       if (!d.dev) return { x: d.at.x, y: d.at.y, k: Math.max(this.view.k, this.kMid * 1.2) };
-      const v = this.fit({ ...d.region, y1: d.region.y1 + 14 }, tall ? 6 : 26);
-      const k = Math.max(v.k, this.kNear * 0.94);
+      const v = this.fit({ ...d.region, y1: d.region.y1 + SKIRT }, 26);
+      // On a phone the sheet is as wide as the screen; one taller than the screen is entered at its foot.
+      if (tall) {
+        const k = d.scale;
+        const fits = (d.region.y1 - d.region.y0) * k < this.H - HEADER - 130;
+        return { x: v.x, k, y: fits ? (d.region.y0 + d.region.y1) / 2 + 40 / k : d.region.y1 - (this.H - 130 - this.cy) / k };
+      }
       // A little high, to leave room below for the title and the key.
-      return { ...v, k, y: v.y + 20 / k };
+      return { ...v, y: v.y + 6 / v.k };
     }
     const l = leaves[s.index];
     return { x: l.near.x, y: l.near.y, k: this.kNear * 1.25 };
@@ -163,7 +171,7 @@ export class PlantEngine {
 
   private bounded(v: View): View {
     const b = this.scene.box;
-    return { k: clamp(v.k, this.kFar * 0.72, this.kNear * 1.7), x: clamp(v.x, b.x0, b.x1), y: clamp(v.y, b.y0, b.y1) };
+    return { k: clamp(v.k, this.kFar * 0.72, this.kMax), x: clamp(v.x, b.x0, b.x1), y: clamp(v.y, b.y0, b.y1) };
   }
 
   /** How far each of the two openings has gone: canopies into fronds, fronds into plants. */
@@ -192,7 +200,7 @@ export class PlantEngine {
   }
   private zoomAt(x: number, y: number, k: number) {
     const p = this.world(x, y);
-    const kk = clamp(k, this.kFar * 0.72, this.kNear * 1.7);
+    const kk = clamp(k, this.kFar * 0.72, this.kMax);
     this.view = this.bounded({ k: kk, x: p.x - (x - this.cx) / kk, y: p.y - (y - this.cy) / kk });
   }
 
@@ -231,7 +239,7 @@ export class PlantEngine {
       const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? this.H : 1;
       const step = clamp(-e.deltaY * unit * (e.ctrlKey ? 0.011 : 0.0022), -0.5, 0.5);
       this.flight = this.drift = null;
-      const k = clamp((this.wheel?.k ?? this.view.k) * Math.exp(step), this.kFar * 0.72, this.kNear * 1.7);
+      const k = clamp((this.wheel?.k ?? this.view.k) * Math.exp(step), this.kFar * 0.72, this.kMax);
       this.wheel = { k, at };
       this.stir();
     }, { passive: false });
@@ -577,7 +585,7 @@ export class PlantEngine {
     const breadth = Math.sqrt(k);
     for (const t of scene.trunks) {
       const lit = this.hover?.type === "canopy" && (t.from === this.hover.index || t.to === this.hover.index);
-      ctx.fillStyle = css(mix(pal.moss, pal.mossSoft, lit ? 0 : 0.3), lerp(t.slight ? 0.4 : 0.6, 0.15, s1) * (1 - 0.8 * s0));
+      ctx.fillStyle = css(mix(pal.moss, pal.mossSoft, lit ? 0 : 0.3), lerp(t.slight ? 0.4 : 0.6, 0.15, s1) * (1 - s0));
       taper(ctx, this.curve(t.path), t.w0 * breadth, t.w1 * breadth);
     }
 
@@ -606,12 +614,14 @@ export class PlantEngine {
 
     // Stems between developments.
     const stemAlpha = lerp(0.2, 1, s1);
+    // Once a sheet is open the stems of the level above are gone.
+    const gone = 1 - smooth((t0 - 0.15) / 0.6);
     for (const e of scene.stems) {
       const lit = this.litDevs.size > 0 && this.litDevs.has(e.from) && this.litDevs.has(e.to);
       const quiet = this.litDevs.size && !lit ? 1 - 0.55 * this.dim : 1;
       const spine = e.role === "spine";
       const colour = lit ? pal.canopy : spine ? mix(pal.sage, pal.canopy, 0.35) : mix(pal.moss, pal.mossSoft, 0.35);
-      const a = stemAlpha * quiet * (spine ? 0.86 : 0.8) * (1 - 0.45 * s0);
+      const a = stemAlpha * quiet * (spine ? 0.86 : 0.8) * gone;
       const path = this.curve(e.path);
       if (e.optional) {
         ctx.strokeStyle = css(mix(pal.sage, pal.mossSoft, 0.3), a);
@@ -635,7 +645,7 @@ export class PlantEngine {
 
     // Developments: midribs, buds, and the ground each covers when open.
     scene.devs.forEach((d, i) => {
-      if (!this.visible(d.region, 60)) return;
+      if (!this.visible(d.foot, 60)) return;
       const quiet = this.litDevs.size && !this.litDevs.has(i) ? 1 - 0.55 * this.dim : 1;
       const lit = this.litDevs.has(i);
       const focus = this.focus?.type === "dev" && this.focus.index === i;
@@ -651,13 +661,14 @@ export class PlantEngine {
           ctx.stroke(this.devPaths[i]);
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
-        const rib = this.rib(d, s0);
+        const rib = this.rib(d, smooth(t0 * 1.35));
         ctx.fillStyle = css(d.role === "spine" ? pal.sage : mix(pal.moss, pal.sage, 0.3), lerp(0, lerp(0.95, 0.62, s0), s1) * quiet);
         const w = lerp(2.6, 5.2, s0) * Math.min(1, k ** 0.5);
-        taper(ctx, this.curve(rib), w, 0.8);
+        taper(ctx, this.curve(rib), w, lerp(0.8, 1.6, s0));
+        if (s0 > 0) this.drawBoughs(d, rib, s0, quiet);
       }
       if (focus) {
-        const q = d.dev ? this.rib(d, s0) : d.frond;
+        const q = d.dev ? this.rib(d, smooth(t0 * 1.35)) : d.frond;
         const m = onCubic(q, 0.55);
         ctx.strokeStyle = css(pal.canopy, 0.9 * (1 - s0));
         ctx.lineWidth = 1.2;
@@ -674,6 +685,24 @@ export class PlantEngine {
   private rib(d: Dev, t: number): Cubic {
     if (t <= 0) return d.frond;
     return d.frond.map((p, i) => ({ x: lerp(p.x, d.stem[i].x, t), y: lerp(p.y, d.stem[i].y, t) })) as Cubic;
+  }
+
+  /** The boughs and sprigs of an opening plant: they grow out from the stem as it rights itself. */
+  private drawBoughs(d: Dev, rib: Cubic, s0: number, quiet: number) {
+    const { ctx, palette: pal } = this;
+    const out = smooth((s0 - 0.2) / 0.35);
+    const up = smooth((s0 - 0.52) / 0.33);
+    const last = smooth((s0 - 0.74) / 0.26);
+    const dx = rib[0].x - d.stem[0].x;
+    const dy = rib[0].y - d.stem[0].y;
+    const moved = (c: Cubic) => this.curve(c.map((p) => ({ x: p.x + dx, y: p.y + dy })) as Cubic);
+    ctx.fillStyle = css(d.role === "spine" ? pal.sage : mix(pal.moss, pal.sage, 0.3), 0.62 * quiet);
+    d.boughs.forEach((c, i) => {
+      const t = i % 2 ? up : out;
+      if (t > 0) taper(ctx, moved(c), i % 2 ? 3.2 : 4.4, i % 2 ? 1.6 : 3.2, 0, t);
+    });
+    ctx.fillStyle = css(mix(pal.sage, pal.moss, 0.35), 0.75 * quiet);
+    if (last > 0.05) for (const c of d.sprigs) taper(ctx, moved(c), 2.4, 1.2, 0, last);
   }
 
   private drawGround() {
@@ -713,7 +742,7 @@ export class PlantEngine {
     const { ctx, palette: pal, dpr } = this;
     const { k } = this.view;
     const stalk: Cubic = this.curve(d.frond);
-    const alpha = lerp(0.35, 1, s1) * quiet * (1 - 0.35 * s0);
+    const alpha = lerp(0.35, 1, s1) * quiet * (1 - smooth(s0 * 1.4));
     ctx.fillStyle = css(mix(pal.moss, pal.mossSoft, 0.25), alpha);
     const w = Math.min(1, k ** 0.6);
     taper(ctx, stalk, 2.2 * w, 1 * w);
@@ -756,8 +785,8 @@ export class PlantEngine {
 
     scene.devs.forEach((d, di) => {
       if (!d.dev) return;
-      if (t1 > 0.98 && !this.visible(d.region, 80)) return;
-      const rib = t0 > 0 ? this.rib(d, smooth(t0)) : d.frond;
+      if (t1 > 0.98 && !this.visible(d.foot, 80)) return;
+      const grown = smooth((smooth(t0) - 0.8) / 0.2);
       const devQuiet = this.litDevs.size && !this.litDevs.has(di) ? 1 - 0.55 * this.dim : 1;
       const tones = d.role === "spine" ? this.tones : this.tonesSide;
 
@@ -774,28 +803,28 @@ export class PlantEngine {
           const chosen = this.lit.has(i);
           const way = (ax: number, ay: number): Cubic => {
             const h = ay - by;
-            return [{ x: ax, y: ay }, { x: ax + (bx - ax) * 0.42, y: ay - h * 0.36 }, { x: bx - Math.sin(q.a) * Math.abs(h) * 0.34 - (bx - ax) * 0.06, y: by + Math.abs(h) * 0.46 }, { x: bx, y: by }];
+            return [{ x: ax, y: ay }, { x: ax + (bx - ax) * 0.42, y: ay - h * 0.36 }, { x: bx - (bx - ax) * 0.06, y: by + Math.abs(h) * 0.46 }, { x: bx, y: by }];
           };
-          const quiet = this.lit.size ? 1 - (chosen ? 0.2 : 0.65) * this.dim : 1;
+          const quiet = this.lit.size ? 1 - (chosen ? 0.2 : 0.5) * this.dim : 1;
           const tip = (j: number): [number, number] => {
             this.pose(scene.leaves[j], t1, t0, p);
             const L = p.s * k * 0.55;
             return [this.sx(p.x) + Math.sin(p.a) * L, this.sy(p.y) - Math.cos(p.a) * L];
           };
-          // The twig it grows on: from the leaf that carries it, or from the stem.
-          ctx.fillStyle = css(mix(pal.sage, pal.moss, 0.35), 0.56 * q.open * quiet);
-          if (l.carried) taper(ctx, way(...tip(l.needs[0])), 1.6, 0.9);
-          else {
-            const a = onCubic(rib, lerp(0.2 + 0.8 * l.delay, l.at, q.open));
-            taper(ctx, way(this.sx(a.x), this.sy(a.y)), 2.3, 0.9);
+          // The twig that holds it reaches from its sprig, once that has grown, to the leaf as it arrives.
+          const held = smooth((q.open - 0.84) / 0.16) * grown;
+          if (held > 0) {
+            const t = l.twig.map((c, n) => ({ x: this.sx(c.x + ((q.x - l.near.x) * n) / 3), y: this.sy(c.y + ((q.y - l.near.y) * n) / 3) })) as Cubic;
+            ctx.fillStyle = css(mix(pal.sage, pal.moss, 0.35), 0.75 * held * quiet);
+            taper(ctx, t, 1.8, 1.1);
           }
-          // Everything it needs, as threads; drawn out for the leaf pointed at.
-          l.needs.forEach((j, n) => {
-            const on = this.lit.size > 0 && this.lit.has(j) && chosen && (this.isPointed(i) || this.isPointed(j));
-            if (!on && n === 0 && l.carried) return;
+          // What it needs, for the leaf pointed at only.
+          if (chosen) l.needs.forEach((j) => {
+            const on = this.lit.size > 0 && this.lit.has(j) && (this.isPointed(i) || this.isPointed(j));
+            if (!on) return;
             const c = way(...tip(j));
-            ctx.strokeStyle = css(on ? pal.canopy : pal.sage, (on ? lerp(0.1, 0.9, this.dim) : 0.1) * q.open);
-            ctx.lineWidth = on ? 1.7 : 0.8;
+            ctx.strokeStyle = css(pal.canopy, 0.7 * this.dim * q.open);
+            ctx.lineWidth = 1.5;
             ctx.beginPath();
             ctx.moveTo(c[0].x, c[0].y);
             ctx.bezierCurveTo(c[1].x, c[1].y, c[2].x, c[2].y, c[3].x, c[3].y);
@@ -886,12 +915,13 @@ export class PlantEngine {
 
   // ── Words ──────────────────────────────────────────────────────────────────────────────────
 
-  private label(key: string, className: string, html: () => string): Label {
+  private label(key: string, className: string, html: () => string, widest?: number): Label {
     let l = this.labels.get(key);
     if (!l) {
       const el = document.createElement("div");
       el.className = `word ${className}`;
       el.innerHTML = html();
+      if (widest) el.style.maxWidth = `${Math.floor(widest)}px`;
       this.words.append(el);
       l = { el, w: el.offsetWidth, h: el.offsetHeight, alpha: 0, shown: false };
       this.labels.set(key, l);
@@ -924,7 +954,7 @@ export class PlantEngine {
     const put = (key: string, l: Label, x: number, y: number, strength: number, solid = false) => {
       seen.add(key);
       const inView = x > -l.w && x < this.W && y > HEADER - l.h && y < this.H;
-      const m = l.shown ? 1 : 6;
+      const m = l.shown ? 0 : 3;
       const box = { x0: x - m, y0: y - m, x1: x + l.w + m, y1: y + l.h + m };
       const free = solid || !taken.some((b) => b.x0 < box.x1 && b.x1 > box.x0 && b.y0 < box.y1 && b.y1 > box.y0);
       l.shown = inView && strength > 0.02 && free;
@@ -966,7 +996,7 @@ export class PlantEngine {
       if (pointed?.type === "dev") order.unshift(...order.splice(order.indexOf(pointed.index), 1));
       for (const i of order) {
         const d = scene.devs[i];
-        if (!this.visible(d.region, 260)) continue;
+        if (!this.visible(d.foot, 260)) continue;
         const bud = !d.dev;
         const l = this.label(`dev${i}`, `word--dev word--${d.role} ${d.side < 0 ? "word--left" : ""} ${bud ? "word--bud" : ""}`, () => (bud ? d.handle.replaceAll("-", " ") : d.question));
         l.el.classList.toggle("is-lit", this.litDevs.has(i));
@@ -984,18 +1014,18 @@ export class PlantEngine {
         }
         // When its plant opens, the title goes from the frond to the foot of the plant.
         const leave = smooth((t0 - 0.2) / 0.3);
-        put(`dev${i}`, l, x, y, a1 * quiet * (bud ? 1 - 0.4 * t0 : 1 - leave));
+        put(`dev${i}`, l, x, y, a1 * quiet * (bud ? 1 - smooth(t0 * 1.6) : 1 - leave));
         const arrive = smooth((t0 - 0.5) / 0.3);
         if (!bud && arrive > 0) {
           const f = this.label(`open${i}`, "word--dev word--open", () => d.question);
-          put(`open${i}`, f, this.sx((d.region.x0 + d.region.x1) / 2) - f.w / 2, this.sy(d.region.y1) - 8, arrive * quiet);
+          put(`open${i}`, f, this.sx((d.region.x0 + d.region.x1) / 2) - f.w / 2, this.sy(d.region.y1) + 11, arrive * quiet);
         }
       }
     }
 
-    const a0 = smooth((t0 - 0.62) / 0.3);
+    const a0 = smooth((t0 - 0.8) / 0.18);
     if (a0 > 0) {
-      const inView = scene.devs.flatMap((d) => (d.dev && this.visible(d.region, 40) ? [d] : []));
+      const inView = scene.devs.flatMap((d) => (d.dev && this.visible(d.foot, 40) ? [d] : []));
       const ids = inView.flatMap((d) => Array.from({ length: d.leaves[1] - d.leaves[0] }, (_, i) => d.leaves[0] + i));
       const weight = (i: number) => (pointed?.type === "leaf" && pointed.index === i ? -9 : this.lit.has(i) ? -5 : 0) + kindRank(scene.leaves[i].kind);
       ids.sort((a, b) => weight(a) - weight(b) || a - b);
@@ -1003,11 +1033,14 @@ export class PlantEngine {
         const n = scene.leaves[i];
         const X = this.sx(n.near.x);
         const Y = this.sy(n.near.y);
-        if (X < -90 || X > this.W + 90 || Y < 0 || Y > this.H + 40) continue;
-        const l = this.label(`leaf${i}`, "word--atom", () => n.title);
+        if (X < -190 || X > this.W + 190 || Y < 0 || Y > this.H + 40) continue;
+        const l = this.label(`leaf${i}`, `word--atom ${n.side < 0 ? "word--left" : ""}`, () => n.title, scene.devs[n.dev].room);
         l.el.classList.toggle("is-lit", this.isPointed(i));
         const quiet = this.lit.size && !this.lit.has(i) ? 1 - 0.55 * this.dim : 1;
-        put(`leaf${i}`, l, X - l.w / 2, Y + 4, a0 * quiet);
+        const L = n.near.s * this.view.k;
+        // Beside the leaf, on its outer side.
+        const off = Math.min(L * 0.62, 40) + 9;
+        put(`leaf${i}`, l, n.side > 0 ? X + off : X - off - l.w, Y - L * 0.45 - l.h / 2, a0 * quiet);
       }
     }
 
@@ -1026,7 +1059,7 @@ export class PlantEngine {
 }
 
 const rankOf = (d: Dev) => (d.dev ? 0 : 3) + (d.role === "spine" ? 0 : 1);
-const kindRank = (kind: string) => ({ statement: 0, definition: 0, technique: 1, "refuted-claim": 1, example: 2, proof: 3, witness: 4, problem: 5 })[kind] ?? 2;
+const kindRank = (kind: string) => ({ statement: 0, definition: 0, technique: 1, comparison: 1, "refuted-claim": 2, example: 2, proof: 3, witness: 4, problem: 5 })[kind] ?? 2;
 
 function nearest(boxes: Box[], p: P): number | null {
   let best: number | null = null;

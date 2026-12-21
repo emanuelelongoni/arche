@@ -48,6 +48,12 @@ function fromQuery(e: PlantEngine, search: string): { view: View; focus: Spot | 
   return { view: e.home(), focus: null };
 }
 
+/** The window in steps, so that dragging its edge does not lay the plant out at every pixel. */
+function sizeOf(el: HTMLElement, tall: boolean): [number, number] {
+  const r = el.getBoundingClientRect();
+  return tall ? [Math.round(r.width), Math.floor(r.height / 60) * 60] : [Math.max(640, Math.floor(r.width / 40) * 40), Math.max(480, Math.floor(r.height / 30) * 30)];
+}
+
 function nameOf(scene: Scene, s: Spot): string {
   if (s.type === "canopy") return `${scene.canopies[s.index].title}. ${scene.canopies[s.index].question} Press Enter to go in.`;
   if (s.type === "dev") {
@@ -67,18 +73,22 @@ export function Plant({ data, children }: { data: PlantIn; children: ReactNode }
   const [spoken, setSpoken] = useState("");
   const [listed, setListed] = useState(false);
   const [ready, setReady] = useState(false);
-  const scenes = useMemo(() => new Map<boolean, Scene>(), []);
+  const scenes = useMemo(() => new Map<string, Scene>(), []);
 
   useEffect(() => {
     let stop = () => {};
+    let laid = "";
+    let wait = 0;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     const upright = window.matchMedia("(max-width: 720px) and (orientation: portrait)");
     const start = () => {
-      const search = engine.current?.scene.tall === upright.matches || !engine.current ? window.location.search : toQuery(engine.current, engine.current.view);
+      const search = !engine.current ? window.location.search : toQuery(engine.current, engine.current.view);
       stop();
       const tall = upright.matches;
-      let scene = scenes.get(tall);
-      if (!scene) scenes.set(tall, (scene = layoutPlant(data, tall)));
+      const size = sizeOf(canvas.current!, tall);
+      laid = size.join();
+      let scene = scenes.get(laid);
+      if (!scene) scenes.set(laid, (scene = layoutPlant(data, { tall, w: size[0], h: size[1] })));
       const made = scene;
       const e = new PlantEngine(canvas.current!, words.current!, scene, still.matches, {
         onPlace: setPlace,
@@ -102,10 +112,18 @@ export function Plant({ data, children }: { data: PlantIn; children: ReactNode }
       (window as unknown as { plant?: PlantEngine }).plant = e;
       stop = () => e.destroy();
     };
+    // The opened sheets are laid out for the size of the window; a small change of it changes nothing.
+    const resized = () => {
+      window.clearTimeout(wait);
+      wait = window.setTimeout(() => canvas.current && sizeOf(canvas.current, upright.matches).join() !== laid && start(), 250);
+    };
     start();
+    window.addEventListener("resize", resized);
     still.addEventListener("change", start);
     upright.addEventListener("change", start);
     return () => {
+      window.clearTimeout(wait);
+      window.removeEventListener("resize", resized);
       still.removeEventListener("change", start);
       upright.removeEventListener("change", start);
       stop();

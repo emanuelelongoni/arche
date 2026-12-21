@@ -2,6 +2,7 @@
 // no iteration to convergence, no clock. Units are pixels at level 1, the scale at which one
 // canopy fills the screen. y grows downward, as on the screen, so the plant grows toward minus y.
 import { chance, clamp, fromUp, lerp, onCubic, tangent, TAU, type Cubic, type P } from "./geometry";
+import { growShrub } from "./shrub";
 
 export type Role = "spine" | "tangent" | "connection";
 
@@ -14,6 +15,8 @@ export interface AtomIn {
   name: string;
   /** Positions, in this development's list, of the atoms it needs. */
   needs: number[];
+  /** The one it belongs to, as a proof to its statement, if that is recorded. */
+  on: number | null;
 }
 export interface MemberIn {
   handle: string;
@@ -50,12 +53,11 @@ export interface Leaf {
   far: Pose;
   mid: Pose;
   near: Pose;
-  /** Where on the midrib it is attached, for a leaf that needs no other leaf here. */
-  at: number;
-  /** Leaves it needs, by index in the scene, the highest first. */
+  /** The twig that holds it when unfolded, and the side of it on which its words stand. */
+  twig: Cubic;
+  side: 1 | -1;
+  /** Leaves it needs, by index in the scene. */
   needs: number[];
-  /** Whether it grows from the first of those. Otherwise it grows from the stem. */
-  carried: boolean;
   /** How late it sets off, 0 to 1. */
   delay: number;
   /** A number in [0, 1) of its own, for tone and wind. */
@@ -78,8 +80,14 @@ export interface Dev {
   /** The midrib folded as a frond and unfolded as a stem. */
   frond: Cubic;
   stem: Cubic;
-  /** The ground it covers when unfolded. */
+  boughs: Cubic[];
+  sprigs: Cubic[];
+  /** The ground it covers as a frond, and the sheet it opens into. */
+  foot: Box;
   region: Box;
+  /** Pixels to a unit for which the sheet was laid out, and the widest label, in pixels. */
+  scale: number;
+  room: number;
   outline: P[];
   leaves: [number, number];
 }
@@ -100,6 +108,12 @@ export interface Canopy {
   box: Box;
   outline: P[];
   devs: number[];
+}
+/** The screen, as far as it matters here: a phone held upright or not, and the size in pixels. */
+export interface Screen {
+  tall: boolean;
+  w: number;
+  h: number;
 }
 export interface Scene {
   tall: boolean;
@@ -132,9 +146,12 @@ const PLACES: Record<"wide" | "tall", Record<string, P>> = {
   },
 };
 
+/** Left below an opened sheet for the title of the development. */
+export const SKIRT = 19;
 const FOOT = { wide: { w: 246, up: 112, down: 46 }, tall: { w: 226, up: 84, down: 58 } };
 
-export function layoutPlant(data: PlantIn, tall: boolean): Scene {
+export function layoutPlant(data: PlantIn, screen: Screen): Scene {
+  const { tall } = screen;
   const mode = tall ? "tall" : "wide";
   const scene: Scene = { tall, box: { x0: 0, y0: 0, x1: 0, y1: 0 }, ground: 0, canopies: [], devs: [], leaves: [], stems: [], trunks: [] };
 
@@ -149,7 +166,7 @@ export function layoutPlant(data: PlantIn, tall: boolean): Scene {
     const place = PLACES[mode][q.name] ?? { x: 0, y: -1000 * (qi + 1) };
     q.members.forEach((m, i) => {
       const s = spots[i];
-      scene.devs.push(unfold(m, qi, { x: s.x - mx + place.x, y: s.y - my + place.y }, s.side, mode, scene));
+      scene.devs.push(unfold(m, qi, { x: s.x - mx + place.x, y: s.y - my + place.y }, s.side, screen, scene));
     });
     const mine = q.members.map((_, i) => first + i);
     scene.canopies.push(canopyOf(q, mine, scene, mode));
@@ -340,62 +357,38 @@ function climb(q: InquiryIn): Spot[] {
 
 // ── Level 0: the atoms of one development ────────────────────────────────────────────────────
 
-function unfold(m: MemberIn, inquiry: number, at: P, side: 1 | -1, mode: "wide" | "tall", scene: Scene): Dev {
+function unfold(m: MemberIn, inquiry: number, at: P, side: 1 | -1, screen: Screen, scene: Scene): Dev {
+  const mode = screen.tall ? "tall" : "wide";
   const r = chance(m.handle + (m.dev ?? ""));
-  const foot = FOOT[mode];
+  const size = FOOT[mode];
   const n = m.atoms.length;
-  const region: Box = { x0: Math.min(at.x + side * 8, at.x + side * foot.w), x1: Math.max(at.x + side * 8, at.x + side * foot.w), y0: at.y - foot.up, y1: at.y + foot.down - 8 };
-  const cx = (region.x0 + region.x1) / 2;
+  const foot: Box = { x0: Math.min(at.x + side * 8, at.x + side * size.w), x1: Math.max(at.x + side * 8, at.x + side * size.w), y0: at.y - size.up, y1: at.y + size.down - 8 };
 
   const L = n ? (mode === "tall" ? 0.72 : 1) * (52 + Math.sqrt(n) * 14.5) : 40;
   const lean = side * ((n ? 0.98 : 0.74) + (r() - 0.5) * 0.24);
   const dir = (a: number, l: number): P => ({ x: at.x + Math.sin(a) * l, y: at.y - Math.cos(a) * l });
   // The frond sets off upward with the stem, leans out, and droops a little at the tip.
   const frond: Cubic = [at, dir(lean * 0.3, L * 0.34), dir(lean * 0.78, L * 0.72), dir(lean * 1.14, L)];
-  const stem: Cubic = [
-    at,
-    { x: lerp(at.x, cx, 0.62), y: at.y + foot.down * 0.5 },
-    { x: cx + side * (r() - 0.5) * 50, y: lerp(region.y1, region.y0, 0.42) },
-    { x: cx + (r() - 0.5) * 44, y: region.y0 + 9 },
-  ];
+
+  // On a phone the sheet is as wide as the screen, and the more it holds the narrower it is here, so
+  // that going to it goes nearer and it stands taller than the screen.
+  const high = foot.y1 - foot.y0;
+  const scale = screen.tall ? clamp((n * 32 + 70) / high, (screen.h - 170) / high, 11) : Math.min((screen.w - 52) / (foot.x1 - foot.x0), (screen.h - 92) / (high + SKIRT));
+  const wide = screen.tall ? (screen.w - 10) / scale : foot.x1 - foot.x0;
+  const region: Box = screen.tall ? { ...foot, x0: side > 0 ? foot.x0 : foot.x1 - wide, x1: side > 0 ? foot.x0 + wide : foot.x1 } : foot;
+  const cx = (region.x0 + region.x1) / 2;
+  const shrub = growShrub(m.atoms, m.handle, wide * scale, high * scale, screen.tall);
+  const set = (p: P): P => ({ x: cx + p.x / scale, y: region.y1 - p.y / scale });
+  const lay = (c: Cubic) => c.map(set) as Cubic;
 
   const base = scene.leaves.length;
-  const rows = rowsOf(m.atoms, mode === "tall" ? 5 : n > 38 ? 6 : n > 18 ? 5 : 4);
-  const near: Pose[] = [];
-  const h = region.y1 - region.y0;
-  rows.forEach((row, k) => {
-    const v = rows.length === 1 ? 0.5 : k / (rows.length - 1);
-    const y = lerp(region.y1 - h * 0.1, region.y0 + h * 0.1, v);
-    const pitch = (h * 0.8) / Math.max(1, rows.length - 1);
-    const w = (region.x1 - region.x0) * (0.86 - 0.16 * Math.abs(v - 0.45) * 2);
-    // Each leaf goes as near as it can to the leaf that carries it; the others fill the outer places.
-    const want = row.map((i) => {
-      const j = carrier(m.atoms[i].needs, near);
-      const own = chance(m.atoms[i].id)();
-      return j === undefined ? cx + (own < 0.5 ? -1 : 1) * w * (0.2 + 0.3 * ((own * 2) % 1)) : near[j].x + (own - 0.5) * 12;
-    });
-    const order = row.map((_, j) => j).sort((a, b) => want[a] - want[b] || a - b);
-    const xs = settle(order.map((j) => want[j]), cx - w / 2, cx + w / 2, Math.min(42, w / row.length));
-    order.forEach((j, slot) => {
-      const own = chance(m.atoms[row[j]].id + "near");
-      const x = xs[slot];
-      near[row[j]] = {
-        x,
-        y: y + (slot % 2 ? 1 : -1) * pitch * 0.15 + (own() - 0.5) * pitch * 0.12,
-        a: clamp((x - cx) / (w / 2), -1, 1) * 0.62 + (own() - 0.5) * 0.5,
-        s: clamp(pitch * 0.5, 4.6, 7.2),
-      };
-    });
-  });
-
-  const junctions = branching(stem, near);
-
   // On the frond the leaves keep the order they will have when unfolded, from the foot to the tip.
-  const climbing = rows.flat();
+  const climbing = rowsOf(m.atoms, mode === "tall" ? 5 : n > 38 ? 6 : n > 18 ? 5 : 4).flat();
   const place = new Map(climbing.map((i, k) => [i, k]));
   m.atoms.forEach((a, i) => {
     const own = chance(a.id + "mid");
     const k = place.get(i)!;
+    const near = shrub.leaves[i];
     // Leaflets stand in pairs, not quite opposite, and the last one ends the frond.
     const t = n === 1 || k === n - 1 ? 1 : 0.2 + 0.76 * (((k >> 1) * 2 + (k % 2) * 0.35) / (n - 1));
     const p = onCubic(frond, t);
@@ -411,10 +404,10 @@ function unfold(m: MemberIn, inquiry: number, at: P, side: 1 | -1, mode: "wide" 
       dev: scene.devs.length,
       far: { x: 0, y: 0, a: 0, s: 0 },
       mid: { x: p.x, y: p.y, a: up + s * (open + (own() - 0.5) * 0.16), s: size * (0.9 + own() * 0.2) },
-      near: near[i],
-      at: junctions[i],
-      needs: carriers(a.needs, near).map((j) => base + j),
-      carried: carriedBy(a.needs, near, i),
+      near: { ...set(near), a: near.a, s: near.s / scale },
+      twig: lay(near.twig),
+      side: near.side,
+      needs: a.needs.map((j) => base + j),
       delay: t,
       own: own(),
     });
@@ -429,63 +422,30 @@ function unfold(m: MemberIn, inquiry: number, at: P, side: 1 | -1, mode: "wide" 
     at,
     side,
     frond,
-    stem,
+    stem: lay(shrub.stem),
+    boughs: shrub.boughs.map(lay),
+    sprigs: shrub.sprigs.map(lay),
+    foot,
     region,
-    outline: blob([region], `${m.handle} region`, { x: cx, y: (region.y0 + region.y1) / 2 }, -3, 0.05),
+    scale,
+    room: shrub.room,
+    outline: sheet(region, `${m.handle} region`),
     leaves: [base, base + n],
   };
 }
 
-/** Where on the stem each side branch starts: lower down the farther out its leaf stands, since branches climb, and not two at one point. */
-function branching(stem: Cubic, near: Pose[]): number[] {
-  const used: number[] = [];
-  const at: number[] = [];
-  const order = near.map((_, i) => i).sort((a, b) => near[b].y - near[a].y || a - b);
-  for (const i of order) {
-    const leaf = near[i];
-    let cost = Infinity;
-    for (let t = 0.2; t <= 0.96; t += 0.012) {
-      const p = onCubic(stem, t);
-      const crowd = used.reduce((n, u) => n + Math.max(0, 1 - Math.abs(u - t) / 0.03), 0);
-      const c = Math.abs(p.y - leaf.y - 5 - 0.5 * Math.abs(p.x - leaf.x)) + (p.y < leaf.y ? 24 : 0) + crowd * 13;
-      if (c < cost) {
-        cost = c;
-        at[i] = t;
-      }
-    }
-    used.push(at[i]);
-  }
-  return at;
-}
-
-/** What a leaf needs, the one that carries it first: the highest, and among those near in height the first read. */
-const carriers = (needs: number[], near: Pose[]) => needs.filter((j) => near[j]).sort((a, b) => near[a].y - near[b].y || a - b);
-const carrier = (needs: number[], near: Pose[]): number | undefined => carriers(needs, near)[0];
-
-/** A leaf grows from what it needs when that is within reach below it, and from the stem when it is not. */
-function carriedBy(needs: number[], near: Pose[], i: number): boolean {
-  const j = carrier(needs, near);
-  if (j === undefined) return false;
-  const up = near[j].y - near[i].y;
-  const across = Math.abs(near[j].x - near[i].x);
-  return up > 0 && up < 52 && across < 24 + up * 0.9;
-}
-
-/** Moves sorted places apart until each has room, changing each as little as a few passes allow. */
-function settle(want: number[], lo: number, hi: number, gap: number): number[] {
-  const x = want.map((v) => clamp(v, lo, hi));
-  for (let pass = 0; pass < 60; pass++) {
-    for (let i = 1; i < x.length; i++) {
-      const short = gap - (x[i] - x[i - 1]);
-      if (short > 0) {
-        x[i] += short / 2;
-        x[i - 1] -= short / 2;
-      }
-    }
-    for (let i = 0; i < x.length; i++) x[i] = clamp(x[i], lo + i * 0.01, hi - (x.length - 1 - i) * 0.01);
-  }
-  // Whatever the walls still squeeze is spread evenly.
-  return x.some((v, i) => i > 0 && v - x[i - 1] < gap * 0.8) ? x.map((_, i) => lerp(lo, hi, x.length === 1 ? 0.5 : i / (x.length - 1))) : x;
+/** The outline of an opened sheet: a rounded oblong, a little uneven, that keeps its corners for the words. */
+function sheet(b: Box, name: string): P[] {
+  const own = chance(name);
+  const [p, q] = [own() * TAU, own() * TAU];
+  const N = 120;
+  return Array.from({ length: N }, (_, i) => {
+    const t = (i / N) * TAU;
+    const [c, s] = [Math.cos(t), Math.sin(t)];
+    const k = 1.015 + 0.012 * Math.sin(3 * t + p) + 0.009 * Math.sin(5 * t + q);
+    const round = (v: number) => Math.sign(v) * Math.abs(v) ** 0.3;
+    return { x: (b.x0 + b.x1) / 2 + (round(s) * k * (b.x1 - b.x0)) / 2, y: (b.y0 + b.y1) / 2 - (round(c) * k * (b.y1 - b.y0)) / 2 };
+  });
 }
 
 /**
@@ -537,7 +497,7 @@ function blob(boxes: Box[], name: string, c: P, margin: number, rough: number): 
 }
 
 function canopyOf(q: InquiryIn, devs: number[], scene: Scene, mode: "wide" | "tall"): Canopy {
-  const boxes = devs.map((i) => scene.devs[i].region);
+  const boxes = devs.map((i) => scene.devs[i].foot);
   const mean = { x: (Math.min(...boxes.map((b) => b.x0)) + Math.max(...boxes.map((b) => b.x1))) / 2, y: (Math.min(...boxes.map((b) => b.y0)) + Math.max(...boxes.map((b) => b.y1))) / 2 };
   const outline = blob(boxes, q.name, mean, mode === "tall" ? 26 : 44, 0.05);
   const xs = outline.map((p) => p.x);
@@ -594,7 +554,7 @@ function scatter(q: InquiryIn, c: Canopy, scene: Scene) {
         continue;
       }
       const leaf = scene.leaves[u.k++];
-      const from = { x: (dev.region.x0 + dev.region.x1) / 2, y: (dev.region.y0 + dev.region.y1) / 2 };
+      const from = { x: (dev.foot.x0 + dev.foot.x1) / 2, y: (dev.foot.y0 + dev.foot.y1) / 2 };
       let pick = -1;
       let near = Infinity;
       for (const i of free) {

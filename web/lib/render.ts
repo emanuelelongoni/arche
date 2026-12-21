@@ -41,6 +41,16 @@ export function atomTitle(id: string, depth = 0): string {
   return t.replace(REF, (_, r: string) => (depth === 0 ? atomTitle(r, depth + 1) : r));
 }
 
+/**
+ * The words of a link to an atom. A heading such as "Proposition (when two cosets are equal)" gives
+ * what is in its brackets, so that a sentence that puts the link in brackets does not double them.
+ */
+function linkText(id: string): string {
+  const t = atomTitle(id);
+  return loadAtom(id)?.title ? t : (NAMED.exec(t)?.[1] ?? t);
+}
+const NAMED = /^(?:Definition|Theorem|Lemma|Proposition|Corollary|Example|Remark)\s*\(([\s\S]+)\)$/;
+
 /** Whether an atom has a heading of its own, so that a page need not fall back on its id. */
 export const isUntitled = (id: string) => atomTitle(id) === id;
 
@@ -54,7 +64,7 @@ function refs(md: string, { onPage }: RenderOptions): string {
     s.replace(REF, (whole, id: string) => {
       if (!hasAtom(id)) return id.includes(".") ? `<span class="ref">${escapeHtml(id)}</span>` : whole;
       const href = onPage?.has(id) ? `#${id}` : `/atom/${id}`;
-      return `<a class="ref" href="${href}">${atomTitle(id)}</a>`;
+      return `<a class="ref" href="${href}">${linkText(id)}</a>`;
     }),
   );
 }
@@ -109,13 +119,15 @@ function label(id: string): string {
   if (a?.title) return t;
   // Headings of older atoms carry their kind: "Lemma (…)", "False: "…"". The leaf or the tag beside it says that already.
   if (a?.kind === "witness") return "Witness";
-  const inner = /^(?:Definition|Theorem|Lemma|Proposition|Corollary|Example|Remark)\s*\(([\s\S]+)\)$/.exec(t)?.[1] ?? t.replace(/^(?:False|Refuted)(?: claim)?:\s*/i, "").replace(/^["“]([\s\S]*?)["”]$/, "$1");
+  const inner = NAMED.exec(t)?.[1] ?? t.replace(/^(?:False|Refuted)(?: claim)?:\s*/i, "").replace(/^["“]([\s\S]*?)["”]$/, "$1");
   return /^[a-z]/.test(inner) ? inner[0].toUpperCase() + inner.slice(1) : inner;
 }
 
 function firstWords(id: string, n = 9): string {
   const body = (loadAtom(id)?.body ?? "").replace(/^\*[^*\n]+\*\s*$/gm, "").replace(REF, (_, r: string) => atomTitle(r));
-  const para = body.split(/\n{2,}/).map((p) => p.trim()).find((p) => p && !p.startsWith("$$") && !p.startsWith("|"));
+  const paras = body.split(/\n{2,}/).map((p) => p.trim()).filter((p) => p && !p.startsWith("$$") && !p.startsWith("|"));
+  // "Find:" says nothing by itself.
+  const para = paras[0]?.endsWith(":") && paras[0].length < 16 ? paras.slice(0, 2).join(" ") : paras[0];
   if (!para) return id;
   const words = para.replace(/\*+/g, "").match(/\$[^$]+\$\S*|\S+/g) ?? [id];
   return words.length > n ? words.slice(0, n).join(" ").replace(/[,.;:]$/, "") + " …" : words.join(" ");

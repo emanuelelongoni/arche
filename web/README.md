@@ -19,7 +19,7 @@ Nothing is copied. The server reads the repository above `web/` (or the one name
 | Read | By | When |
 |---|---|---|
 | `library/developments/*.md` and their sidecars | `lib/developments.ts` | once, then kept |
-| `library/atoms/**/*.yaml` | `lib/repo.ts` | an atom when a page first needs it |
+| `library/atoms/**/*.yaml` | `lib/repo.ts` | an atom when a page first needs it; what points at what, when the server starts |
 | The inquiry maps, `docs/vision/level-2-map.md` and `docs/vision/maps/*.md` | `lib/inquiries.ts` | once, then kept |
 | `design/*.css` | `app/globals.css` | at build |
 

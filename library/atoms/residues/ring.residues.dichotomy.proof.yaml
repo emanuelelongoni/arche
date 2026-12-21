@@ -7,7 +7,7 @@ gist: Turn collisions into annihilators by subtraction and use the finite image 
 body: |-
   *The idea*
 
-  Modulo six, multiplying $0,1,2,3,4,5$ by five gives $0,5,4,3,2,1$. Every class occurs, so we can find a product equal to one. Multiplying by two gives $0,2,4,0,2,4$. The repeated zero reveals that two kills three. The key is that even a repetition away from zero reveals an annihilator.
+  Modulo six, multiplying $0,1,2,3,4,5$ by five gives $0,5,4,3,2,1$. Every class occurs, so we can find a product equal to one. Multiplying by two gives $0,2,4,0,2,4$. The repeated zero reveals that two kills three. Even if the repeated value is nonzero, equal products $rx=ry$ with $x\ne y$ give $r(x-y)=0$, so $r$ kills the nonzero difference.
 
   *The argument*
 
@@ -19,7 +19,7 @@ body: |-
   $$0=rx-ry=r(x-y).$$
   If the inputs were different, $x-y$ would be nonzero. This would make $r$ a zero divisor. Hence $x=y$.
 
-  *Step 3.* Every nonzero element belongs to exactly one of the two classes. Suppose $r\ne0$ is not a zero divisor. The products $rx$ are all distinct as $x$ ranges over the ring, so there are as many products as elements of the ring. Since the ring is finite, every element appears. In particular $rx=1$ for some $x$, and commutativity gives $xr=1$. This makes $r$ a unit.
+  *Step 3.* Every nonzero element is either a unit or a zero divisor, and the two possibilities are mutually exclusive. Suppose $r\ne0$ is not a zero divisor. The products $rx$ are all distinct as $x$ ranges over the ring, so there are as many products as elements of the ring. Since the ring is finite, every element appears. In particular $rx=1$ for some $x$, and commutativity gives $xr=1$. This makes $r$ a unit.
 
   Thus at least one alternative holds. The inverse calculation rules out both holding at once. Since zero is neither a unit nor a zero divisor under our convention, this proves the partition. $\blacksquare$
 source:
@@ -49,7 +49,7 @@ steps:
   after: []
 - id: s3
   title: Use the finite set
-  output: Every nonzero element belongs to exactly one of the two classes.
+  output: Every nonzero element is either a unit or a zero divisor, and the two possibilities are mutually exclusive.
   after:
   - s1
   - s2

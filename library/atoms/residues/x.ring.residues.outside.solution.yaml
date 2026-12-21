@@ -11,11 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The integer $2$ is not a unit. In the commutative ring $\mathbb Z$ with identity $1$, an inverse for $2$ would have to be an integer $x$ with $2x=1$. This is impossible because the left side is even and the right side is odd.
+  *Step 1.* By [[ring.residues.false-unrestricted.witness]], doubling misses $1$. Thus $2$ has no multiplicative inverse in $\mathbb Z$.
 
-  *Step 2.* The nonzero integer $2$ is not a zero divisor. To make it one we would need a nonzero integer $x$ with $2x=0$. Yet for every such $x$,
-  $$|2x|=2|x|>0.$$
-  Thus no nonzero integer is killed by doubling. This is the obstruction described in [[ring.residues.false-unrestricted.witness]]. $\blacksquare$
+  *Step 2.* The same witness shows that the only integer doubled to zero is zero itself. Hence $2$ has no nonzero annihilator, ruling out the other alternative. $\blacksquare$
 source:
   path: library/evidence/finite-dichotomy.md
   original: true
@@ -23,7 +21,7 @@ references: []
 requires:
 - atom: ring.residues.false-unrestricted.witness
   capability: recognise
-  reason: Identify the failure of surjectivity in the doubling map.
+  reason: Recognise both the missing value one and the unique preimage of zero.
 parts:
 - id: answer
   title: Answer

@@ -12,7 +12,7 @@ body: |-
 
   *Why no smaller group is a witness*
 
-  No group of order less than $6$ is a witness. By part 3 of [[grp.sylow.stabiliser-of-a-subset]], an orbit of size prime to $p$, whose stabilisers have order $p^n$, contains exactly one subgroup of order $p^n$, and different orbits contain different subgroups. So a witness has two subgroups $P \ne Q$ of order $p^n$. In an abelian group $PQ$ would be a subgroup of order $|P||Q|/|P \cap Q|$ ([[grp.cosets.product-formula]]), a power of $p$ larger than $p^n$ that divides $|G|$, which is impossible; and every group of order less than $6$ is abelian.
+  No group of order less than $6$ is a witness. By part 3 of [[grp.sylow.stabiliser-of-a-subset]], an orbit of size prime to $p$, whose stabilisers have order $p^n$, contains exactly one subgroup of order $p^n$, and different orbits contain different subgroups. So a witness has two subgroups $P \ne Q$ of order $p^n$. In an abelian group $PQ = QP$, so $PQ$ would be a subgroup ([[grp.cosets.product-is-subgroup]]), of order $|P||Q|/|P \cap Q|$ ([[grp.cosets.product-formula]]), a power of $p$ larger than $p^n$ that divides $|G|$, which is impossible by Lagrange's theorem ([[grp.cosets.lagrange]]). And every group of order less than $6$ is abelian: the orders $2$, $3$ and $5$ are prime, so a group of such an order is cyclic ([[grp.cosets.prime-order-cyclic]]), and a group of order $4 = 2^2$ is abelian by [[grp.pgroups.order-p-squared]].
 
   *Where the argument fails*
 
@@ -31,7 +31,11 @@ source:
   first: 406
   last: 414
 references:
+- grp.cosets.lagrange
+- grp.cosets.prime-order-cyclic
 - grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.pgroups.order-p-squared
 - grp.sylow.stabiliser-of-a-subset
 - x.grp.sylow.existence.02
 - x.grp.sylow.existence.18
@@ -42,6 +46,18 @@ requires:
 - atom: grp.cosets.product-formula
   capability: apply
   reason: It gives the order of the product of two subgroups of order $p^n$ in an abelian group, which is too large a power of $p$.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: In an abelian group $PQ = QP$, and this makes the product of the two subgroups a subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the subgroup $PQ$ would have to divide $|G|$, and it does not.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It makes the groups of order $2$, $3$ and $5$ cyclic, hence abelian.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: It makes the groups of order $4$ abelian.
 relations:
 - relation: illuminates
   target: x.grp.sylow.existence.02

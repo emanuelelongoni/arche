@@ -60,7 +60,7 @@ If the orbit of $x$ happens to have a size that $p$ does not divide, then none o
 
 That gives a stabiliser whose order is *divisible* by $p^n$. We want one whose order *is* $p^n$. So we are looking for a set $X$ on which $G$ acts with two properties: $p$ does not divide $|X|$, and no stabiliser has more than $p^n$ elements.
 
-The two properties pull against each other, as the two simplest actions of $G$ show. Let $G$ act on itself by left multiplication. If $gx = x$ then $g = e$, so every stabiliser is trivial: small enough. But the set has $p^n m$ elements, and when $n \ge 1$ the prime $p$ divides that number, so the statement above tells us nothing. Now let $G$ act on a set with one point. The prime $p$ does not divide $1$, and the statement gives a stabiliser of order divisible by $p^n$; but the stabiliser is $G$ itself, which has more than $p^n$ elements unless $m = 1$. The first set is too large and the second too small. The set that works lies between them, and it is built from $G$ for the purpose.
+The two properties pull against each other, as the two simplest actions of $G$ show. Let $G$ act on itself by left multiplication. If $gx = x$ then $g = e$, so every stabiliser is trivial: small enough. But the set has $p^n m$ elements, and when $n \ge 1$ the prime $p$ divides that number, so the statement above tells us nothing. Now let $G$ act on a set with one point. The prime $p$ does not divide $1$, and the statement gives a stabiliser of order divisible by $p^n$; but the stabiliser is $G$ itself, which has more than $p^n$ elements unless $m = 1$. So the first action has small enough stabilisers but can fail on the number of points, and the second has the right kind of number but can fail on the stabiliser. The set that works has both properties at once, and it is built from $G$ for the purpose.
 
 ## 1. The group moves its subsets
 
@@ -104,7 +104,7 @@ A set with $p^n m$ elements has $\binom{p^n m}{p^n}$ subsets with $p^n$ elements
 
 ::atom grp.sylow.binomial-congruence
 
-The statement is about whole numbers and has no group in it. We shall use it before proving it. Its proof is in section 6, and it is one more use of the action of section 1; that proof cites the lemma of section 5, a fact about cyclic groups, the partition of a set into orbits and the formula $|G| = |G \cdot x| \cdot |G_x|$, and it does not cite the theorem of section 4. For now we need only the second display, the case $k = n$. The first display will be wanted in section 7.
+The statement is about whole numbers and has no group in it. We shall use it before proving it. Its proof is in section 6, and it is one more use of the action of section 1; that proof cites the fact that translation keeps the size of a subset, the lemma of section 5, a fact about cyclic groups, the partition of a set into orbits and the formula $|G| = |G \cdot x| \cdot |G_x|$, and it does not cite the theorem of section 4. For now we need only the second display, the case $k = n$. The first display will be wanted in section 7.
 
 ::check check-05
 
@@ -126,7 +126,7 @@ First, the orbit it finds has exactly $m$ members. For $|G \cdot S| = |G| / |H| 
 
 Secondly, the two divisibilities of Steps 3 and 4 come from different places and do not depend on each other. Step 3 is true of any action of $G$ on any finite set whose size $p$ does not divide; it knows nothing of subsets. Step 4 is true of any finite non-empty subset of any group, of whatever size; it knows nothing of $p$. The set $\Omega$ was chosen so that both apply to the same subgroup.
 
-Thirdly, no fixed point is counted. When a group whose order is a power of $p$ acts on a finite set, the number of points fixed by the whole group is congruent to the size of the set modulo $p$ (`grp.actions.fixed-point-congruence`). That congruence is not used here, and it could not be: the group that acts is $G$, whose order $p^n m$ is a power of $p$ only when $m = 1$. In fact, when $m > 1$ the action of $G$ on $\Omega$ has no fixed point at all, because by the theorem of section 2 the stabiliser of a subset with $p^n$ elements has at most $p^n$ elements, and $G$ has more. What the proof reads modulo $p$ is the sum of the sizes of all the orbits, and what it takes from the sum is one orbit of size prime to $p$.
+Thirdly, no fixed point is counted. When a group whose order is a power of $p$ acts on a finite set, the number of points fixed by the whole group is congruent to the size of the set modulo $p$ (`grp.actions.fixed-point-congruence`). That congruence is not used here, and when $m > 1$ it could not be: the group that acts is $G$, whose order $p^n m$ is a power of $p$ only when $m = 1$. In fact, when $m > 1$ the action of $G$ on $\Omega$ has no fixed point at all, because by the theorem of section 2 the stabiliser of a subset with $p^n$ elements has at most $p^n$ elements, and $G$ has more. (When $m = 1$ the only member of $\Omega$ is $G$ itself, which is fixed, and the subgroup of order $p^n$ is $G$.) What the proof reads modulo $p$ is the sum of the sizes of all the orbits, and what it takes from the sum is one orbit of size prime to $p$.
 
 Now put the proof together yourself.
 

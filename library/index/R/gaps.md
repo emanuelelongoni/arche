@@ -116,6 +116,7 @@ Each row is one small obligation. It closes every unit it names.
 | #445 [Remark, quotient by nilradical](chapter-2.md#R.n2.quotient-by-nilradical) (ch. 2) | proof | none |
 | #446 [Remark, associates recalled](chapter-2.md#R.n2.associates-recalled) (ch. 2) | proof | none |
 | #423 [Exercise 2.1](chapter-2.md#R.x2.1) (ch. 2) | answer | none |
+| #433 [Exercise 2.10](chapter-2.md#R.x2.10) (ch. 2) | answer | [`x.ring.crt.powers.solution`](../../atoms/ring-crt/x.ring.crt.powers.solution.yaml) (solution, Lean) |
 | #434 [Exercise 2.16](chapter-2.md#R.x2.16) (ch. 2) | answer | none |
 | #426 [Exercise 2.21](chapter-2.md#R.x2.21) (ch. 2) | answer | none |
 | #427 [Remark, kernel is ideal](chapter-3.md#R.n3.kernel-is-ideal) (ch. 3) | proof | none |

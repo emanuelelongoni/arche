@@ -3,9 +3,11 @@ cluster: residues
 kind: definition
 status: draft
 body: |-
-  Use the diagram of quotient rings R/Iʳ. For s ≤ r the reduction sends the class of x to the class of x in R/Iˢ. A cone from B has ring maps fᵣ to the reports whose composites with these reductions are the corresponding lower maps.
+  Let $I$ be an ideal of a commutative ring $R$ with identity, and let $r,s$ be positive integers. The system consists of the quotient rings $R/I^r$ with the reduction maps
+  $$R/I^r\longrightarrow R/I^s,\qquad x+I^r\longmapsto x+I^s\quad(s\le r,\ x\in R).$$
+  These maps are well defined. With the convention in [[ring.crt.ordered]], $I^r\subseteq I^s$ for $s\le r$ because every extra factor is absorbed by the ideal $I^s$. For instance in $\mathbb Z$ with $I=(2)$, reducing $[7]$ modulo $8$ to a class modulo $4$ gives $[3]$.
 
-  Each report is a quotient $R/I^r$. Here $I$ is an ideal of a commutative ring $R$ with identity, and $r,s$ are positive integers. With the convention in [[ring.crt.ordered]], $I^r\subseteq I^s$ for $s\le r$ because every extra factor is absorbed by the ideal $I^s$. For instance in $\mathbb Z$ with $I=(2)$, reducing $[7]$ modulo $8$ to a class modulo $4$ gives $[3]$. A cone requires the maps from a fixed ring $B$ to give the same lower class whether one reduces first or maps directly.
+  A **cone** from a ring $B$ is a family of ring maps $f_r\colon B\to R/I^r$ such that reducing the output of $f_r$ to $R/I^s$ gives $f_s$ whenever $s\le r$. Thus reducing a higher report and asking for the lower report directly give the same class.
 source:
   path: library/sources/A.xVIII.1.17.json
   part: system

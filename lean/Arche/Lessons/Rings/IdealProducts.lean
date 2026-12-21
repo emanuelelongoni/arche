@@ -17,6 +17,62 @@ def ordered : List (Ideal R) → Ideal R
 def sums (t : List (Ideal R)) (x : R) : Prop :=
   ∃ l : List R, (∀ a ∈ l, word t a) ∧ l.sum = x
 
+theorem wordLeft {t : List (Ideal R)} (ht : t ≠ []) (r : R) {x : R}
+    (hx : word t x) : word t (r * x) := by
+  cases t with
+  | nil => contradiction
+  | cons I t =>
+    obtain ⟨a, ha, b, hb, rfl⟩ := hx
+    exact ⟨_, I.mul_mem_left r ha, b, hb, (mul_assoc _ _ _).symm⟩
+
+theorem wordRight {t : List (Ideal R)} (ht : t ≠ []) (hs : ∀ I ∈ t, I.IsTwoSided)
+    (r : R) {x : R} (hx : word t x) : word t (x * r) := by
+  induction t generalizing x with
+  | nil => contradiction
+  | cons I t ih =>
+    obtain ⟨a, ha, b, hb, rfl⟩ := hx
+    cases t with
+    | nil =>
+      have : I.IsTwoSided := hs I (by simp)
+      change b = 1 at hb
+      exact ⟨_, I.mul_mem_right r ha, 1, rfl, by simp [hb]⟩
+    | cons J t =>
+      exact ⟨_, ha, _, ih (by simp) (fun K hK => hs K (by simp [hK])) hb, mul_assoc _ _ _⟩
+
+def sumIdeal (t : List (Ideal R)) (ht : t ≠ []) : Ideal R where
+  carrier := {x | sums t x}
+  zero_mem' := ⟨[], by simp, rfl⟩
+  add_mem' := by
+    rintro a b ⟨l, hl, rfl⟩ ⟨k, hk, rfl⟩
+    refine ⟨l ++ k, ?_, List.sum_append⟩
+    intro z hz
+    exact (List.mem_append.mp hz).elim (hl z) (hk z)
+  smul_mem' := by
+    rintro r a ⟨l, hl, rfl⟩
+    refine ⟨l.map (r * ·), ?_, ?_⟩
+    · intro z hz
+      obtain ⟨v, hv, rfl⟩ := List.mem_map.mp hz
+      exact wordLeft ht r (hl v hv)
+    · simpa using List.sum_map_mul_left l id r
+
+theorem sumTwoSided (t : List (Ideal R)) (ht : t ≠ []) (hs : ∀ I ∈ t, I.IsTwoSided) :
+    (sumIdeal t ht).IsTwoSided := by
+  constructor
+  rintro a r ⟨l, hl, rfl⟩
+  refine ⟨l.map (· * r), ?_, ?_⟩
+  · intro z hz
+    obtain ⟨v, hv, rfl⟩ := List.mem_map.mp hz
+    exact wordRight ht hs r (hl v hv)
+  · simpa using List.sum_map_mul_right l id r
+
+theorem leastSums (t : List (Ideal R)) (ht : t ≠ []) (J : Ideal R) :
+    sumIdeal t ht ≤ J ↔ ∀ x, word t x → x ∈ J := by
+  constructor
+  · intro h x hx
+    exact h (show sums t x from ⟨[x], by simpa using hx, by simp⟩)
+  · rintro h x ⟨l, hl, rfl⟩
+    exact J.toAddSubmonoid.list_sum_mem fun a ha => h a (hl a ha)
+
 theorem wordsMem (t : List (Ideal R)) {x : R} (h : word t x) : x ∈ ordered t := by
   induction t generalizing x with
   | nil => simp [ordered]
@@ -62,19 +118,48 @@ theorem orderedSums (t : List (Ideal R)) (ht : t ≠ [])
 theorem generated (t : List (Ideal R)) (ht : t ≠ [])
     (hs : ∀ I ∈ t, I.IsTwoSided) :
     (ordered t).IsTwoSided ∧ ∀ J : Ideal R, ordered t ≤ J ↔ ∀ x, word t x → x ∈ J := by
-  constructor
-  · clear ht
-    induction t with
-    | nil => rw [ordered]; infer_instance
-    | cons I t ih =>
-      have : (ordered t).IsTwoSided := ih fun K h => hs K (List.mem_cons_of_mem _ h)
-      rw [ordered]
-      infer_instance
-  · intro J
-    refine ⟨fun h x hx => h (wordsMem t hx), ?_⟩
-    intro h x hx
-    obtain ⟨l, hl, rfl⟩ := (orderedSums t ht hs x).mp hx
-    exact J.toAddSubmonoid.list_sum_mem fun a ha => h a (hl a ha)
+  have eq : ordered t = sumIdeal t ht := Ideal.ext (fun x => orderedSums t ht hs x)
+  rw [eq]
+  exact ⟨sumTwoSided t ht hs, leastSums t ht⟩
+
+theorem wordCut (u v : List (Ideal R)) (x : R) :
+    word (u ++ v) x ↔ ∃ a, word u a ∧ ∃ b, word v b ∧ x = a * b := by
+  induction u generalizing x with
+  | nil => simp [word]
+  | cons I u ih =>
+    constructor
+    · rintro ⟨i, hi, y, hy, rfl⟩
+      obtain ⟨a, ha, b, hb, rfl⟩ := (ih y).mp hy
+      exact ⟨i * a, ⟨i, hi, a, ha, rfl⟩, b, hb, (mul_assoc _ _ _).symm⟩
+    · rintro ⟨a, ⟨i, hi, y, hy, rfl⟩, b, hb, rfl⟩
+      exact ⟨i, hi, y * b, (ih _).mpr ⟨y, hy, b, hb, rfl⟩, mul_assoc _ _ _⟩
+
+/-- Split generators at any cut. In the reverse direction distribute over both lists of summands. -/
+theorem orderedAppend (u v : List (Ideal R)) (hu : u ≠ []) (hv : v ≠ [])
+    (hs : ∀ I ∈ u ++ v, I.IsTwoSided) :
+    ordered (u ++ v) = ordered u * ordered v := by
+  apply le_antisymm
+  · apply ((generated _ (by simp [hu]) hs).2 _).mpr
+    intro x hx
+    obtain ⟨a, ha, b, hb, rfl⟩ := (wordCut u v x).mp hx
+    exact Ideal.mul_mem_mul (wordsMem u ha) (wordsMem v hb)
+  · apply Ideal.mul_le.mpr
+    intro x hx y hy
+    obtain ⟨l, hl, rfl⟩ := (orderedSums u hu (fun I h => hs I (by simp [h])) x).mp hx
+    obtain ⟨k, hk, rfl⟩ := (orderedSums v hv (fun I h => hs I (by simp [h])) y).mp hy
+    have left : (l.map (· * k.sum)).sum = l.sum * k.sum := by
+      simpa using List.sum_map_mul_right l id k.sum
+    rw [← left]
+    apply (ordered (u ++ v)).toAddSubmonoid.list_sum_mem
+    intro z hz
+    obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hz
+    have right : (k.map (a * ·)).sum = a * k.sum := by
+      simpa using List.sum_map_mul_left k id a
+    rw [← right]
+    apply (ordered (u ++ v)).toAddSubmonoid.list_sum_mem
+    intro w hw
+    obtain ⟨b, hb, rfl⟩ := List.mem_map.mp hw
+    exact wordsMem _ ((wordCut u v _).mpr ⟨a, hl a ha, b, hk b hb, rfl⟩)
 
 theorem repeatPower (I : Ideal R) [I.IsTwoSided] (n : ℕ) :
     ordered (List.replicate n I) = I ^ n := by
@@ -114,11 +199,15 @@ variable {R : Type*} [CommRing R]
 theorem principal (a b : R) :
     Ideal.span {a} * Ideal.span {b} = Ideal.span {a * b} := by
   apply le_antisymm
-  · apply Ideal.mul_le.mpr
-    intro x hx y hy
-    obtain ⟨r, rfl⟩ := Ideal.mem_span_singleton'.mp hx
-    obtain ⟨s, rfl⟩ := Ideal.mem_span_singleton'.mp hy
-    exact Ideal.mem_span_singleton'.mpr ⟨r * s, by ring⟩
+  · intro z hz
+    apply Ideal.mem_span_singleton'.mpr
+    refine Submodule.mul_induction_on hz ?_ ?_
+    · intro x hx y hy
+      obtain ⟨r, rfl⟩ := Ideal.mem_span_singleton'.mp hx
+      obtain ⟨s, rfl⟩ := Ideal.mem_span_singleton'.mp hy
+      exact ⟨r * s, by ring⟩
+    · rintro x y ⟨c, rfl⟩ ⟨d, rfl⟩
+      exact ⟨c + d, add_mul _ _ _⟩
   · rw [Ideal.span_singleton_le_iff_mem]
     exact
       Ideal.mul_mem_mul (Ideal.mem_span_singleton_self _) (Ideal.mem_span_singleton_self _)

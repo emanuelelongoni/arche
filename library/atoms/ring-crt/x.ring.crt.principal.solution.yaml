@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Both inclusions hold for the given $a,b$. The calculation in [[ring.crt.principal.proof]] applies because the factors commute. It gives
-  $$\sum_i(r_i a)(s_i b)=\Bigl(\sum_i r_i s_i\Bigr)(ab)\in(ab),\qquad r(ab)=(ra)b\in(a)(b).$$
-  The first expression covers every element of the product ideal and the second every multiple of $ab$. Thus $(a)(b)=(ab)$. $\blacksquare$
+  *Step 1.* Both inclusions hold for the given $a,b$. An element of $(a)(b)$ is a finite sum of products with the first factor in $(a)$ and the second in $(b)$. Write these factors as $r_i a$ and $s_i b$ with $r_i,s_i\in R$. Commuting $a$ with each $s_i$ as in [[ring.crt.principal.proof]] lets us collect the common factor,
+  $$\sum_i(r_i a)(s_i b)=\Bigl(\sum_i r_i s_i\Bigr)(ab)\in(ab).$$
+  Conversely, every element of $(ab)$ has the form $r(ab)$ for some $r\in R$. Since $ra\in(a)$ and $b\in(b)$, the product $(ra)b=r(ab)$ belongs to $(a)(b)$. This gives $(a)(b)=(ab)$. $\blacksquare$
 source:
   path: library/evidence/ideal-products.md
   original: true

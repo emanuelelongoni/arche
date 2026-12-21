@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* In $M_2(\mathbb R)$ take $a$ and $b$ with $a^2=b^2=0$. Specifically put
+  *Step 1.* The opposite matrix units in $M_2(\mathbb R)$ satisfy $a^2=b^2=0$ and $(a^2,b^2)=\{0\}$. Specifically put
   $$a=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad b=\begin{pmatrix}0&0\\1&0\end{pmatrix}.$$
   Direct row-by-column multiplication gives zero in both squares, so $(a^2,b^2)=\{0\}$.
 
@@ -39,7 +39,7 @@ parts:
 steps:
 - id: vanish
   title: Square each generator
-  output: In $M_2(\mathbb R)$ take $a$ and $b$ with $a^2=b^2=0$.
+  output: The opposite matrix units in $M_2(\mathbb R)$ satisfy $a^2=b^2=0$ and $(a^2,b^2)=\{0\}$.
 - id: sum
   title: Square the sum
   output: The square of $(a,b)$ contains the identity.
@@ -53,5 +53,5 @@ lean:
   path: lean/Arche/Lessons/Rings/IdealProducts.lean
   declaration: Arche.Rings.IdealProducts.matrixPair
   scope: The two off-diagonal generators have zero square. Their sum has square $1$, making the ideal square
-    top and the other span bottom.
+    top and the other span bottom. powersExercise concludes that the ideals differ.
 refutes: ring.crt.false-pair-any-ring

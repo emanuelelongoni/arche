@@ -21,6 +21,9 @@ explanation: |-
 
   The third is not. With $\sigma = (1\,2)$ and $\tau = (1\,3)$ we have $\sigma\tau = (1\,3\,2)$, whose inverse is $(1\,2\,3)$. But $\sigma^{-1}\tau^{-1} = (1\,2)(1\,3) = (1\,3\,2)$, which is a different element. Note that this map does send $e$ to $e$ and inverses to inverses, so the three rules of the theorem are consequences of the product rule and not a test for it.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established: x ↦ 4x is an additive homomorphism of ZMod 10; x ↦ x² is a multiplicative homomorphism of the units of ℝ; x ↦ x + 1 on ZMod 10 fails the product rule at (0, 0); σ ↦ σ⁻¹ on Equiv.Perm (Fin 3) fails the product rule at ((1 2), (1 3)), with the products as the explanation states."
+  path: lean/Arche/Developments/HomsKernelWhichSubgroups/Check01.lean
+  declaration: Arche.Developments.HomsKernelWhichSubgroups.Check01.certificate
+  scope: "Proves the product rule for multiplication by 4 modulo 10 and squaring real units. Refutes translation by 1 at (0,0) and inversion in S₃ on two transpositions. Also proves inversion preserves every integer power."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -21,6 +21,9 @@ explanation: |-
 
   The proof by the kernel test would turn the coincidence $g(1) = g(2)$ into $g(2 - 1) = g(2) - g(1) = 0$, and the first of these equalities is the product rule together with the rule for inverses. For this map it is false: $g(2 - 1) = g(1) = 1$, which is not $0$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established for the map g on ZMod 3 with g 0 = 0, g 1 = 1, g 2 = 1: g (0 + 1) = g 0 + g 1; g (1 + 1) ≠ g 1 + g 1; g (1 + 2) ≠ g 1 + g 2; g (2 + 2) ≠ g 2 + g 2; and g sends only 0 to 0 and is not injective."
+  path: lean/Arche/Developments/HomsKernelWhichSubgroups/Check08.lean
+  declaration: Arche.Developments.HomsKernelWhichSubgroups.Check08.certificate
+  scope: "Proves the rule at (0,1), disproves it at (1,1), (1,2) and (2,2), and proves that only zero maps to zero although the map is noninjective."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

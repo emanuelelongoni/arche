@@ -18,6 +18,9 @@ explanation: |-
 
   The condition quoted at the end is condition 3 of the definition of a normal subgroup.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established for a homomorphism f of groups with kernel K and an element a: f x = f a if and only if a⁻¹ * x ∈ K; f x = f a if and only if x * a⁻¹ ∈ K; hence the left coset aK equals the right coset Ka; hence K is normal. The order of the sentences is the order of these four implications, each using the ones before it; the certificate cannot establish that no other order reads correctly."
+  path: lean/Arche/Developments/HomsKernelWhichSubgroups/Check04.lean
+  declaration: Arche.Developments.HomsKernelWhichSubgroups.Check04.certificate
+  scope: "For arbitrary group homomorphisms proves both membership tests, identifies left and right cosets through the common fibre and derives normality. The linguistic order of the four sentences is outside the theorem."
+  status: certified
+  axioms: [propext, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -23,6 +23,9 @@ explanation: |-
 
   No two values were compared. In each case one equation, $f(x) = e$, was solved.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established: x ↦ 5x on ZMod 12 has trivial kernel and is injective; x ↦ 4x on ZMod 12 has 3 in its kernel and is not injective; x ↦ x² on the units of ℝ has -1 in its kernel and is not injective; x ↦ x³ on the units of ℝ has trivial kernel and is injective."
+  path: lean/Arche/Developments/HomsKernelWhichSubgroups/Check07.lean
+  declaration: Arche.Developments.HomsKernelWhichSubgroups.Check07.certificate
+  scope: "Applies the kernel criterion to all four maps. Multiplication by 5 modulo 12 and cubing real units are injective. The other kernels contain 3 and −1 respectively, disproving injectivity."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

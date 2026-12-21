@@ -27,6 +27,9 @@ explanation: |-
 
   Another choice of representatives gives the same answers, which is condition (a): for instance $q = f(4)$ and $r = f(5)$ give $q \ast r = f(4 + 5) = f(3) = p$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established for the map f from ZMod 6 to a three-element type {p, q, r} with f 0 = f 3 = p, f 1 = f 4 = q, f 2 = f 5 = r: there is exactly one binary operation ∗ with f (a + b) = f a ∗ f b for all a, b; for it q ∗ q = r, q ∗ r = p, p is a two-sided identity, and r is the two-sided inverse of q."
+  path: lean/Arche/Developments/HomsKernelWhichSubgroups/Check10.lean
+  declaration: Arche.Developments.HomsKernelWhichSubgroups.Check10.certificate
+  scope: "Numbering p,q,r by 0,1,2 proves existence and uniqueness of the operation. For any group realizing the given values proves the four answers r,p,p,r and excludes both alternatives in each blank."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

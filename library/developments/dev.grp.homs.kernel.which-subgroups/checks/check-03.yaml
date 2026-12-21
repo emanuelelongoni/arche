@@ -21,6 +21,9 @@ explanation: |-
 
   The values confirm it: $8 \cdot 5 = 40$, $8 \cdot 2 = 16$ and $8 \cdot 8 = 64$ all leave remainder $4$ on division by $12$, while $8 \cdot 7 = 56$ leaves $8$ and $8 \cdot 9 = 72$ leaves $0$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established in ZMod 12 for f(x) = 8x: the kernel of f is {0, 3, 6, 9}; f(2) = f(5) and f(8) = f(5); f(7) ≠ f(5) and f(9) ≠ f(5); and for every b, f(b) = f(5) if and only if b - 5 lies in the kernel."
+  path: lean/Arche/Developments/HomsKernelWhichSubgroups/Check03.lean
+  declaration: Arche.Developments.HomsKernelWhichSubgroups.Check03.certificate
+  scope: "Uses the kernel test on differences from 5 modulo 12 to prove equality for 2 and 8 and inequality for 7 and 9 under multiplication by 8."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

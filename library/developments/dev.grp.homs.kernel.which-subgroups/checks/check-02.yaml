@@ -24,6 +24,9 @@ explanation: |-
 
   In each row both sets are subgroups, as the theorem says: of the source for the kernel, of the target for the image.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established for the three named homomorphisms: the kernel and the range of x ↦ 4x on ZMod 10 have 2 and 5 elements; those of x ↦ 8x on ZMod 12 have 4 and 3; those of the sign on Equiv.Perm (Fin 3) have 3 and 2."
+  path: lean/Arche/Developments/HomsKernelWhichSubgroups/Check02.lean
+  declaration: Arche.Developments.HomsKernelWhichSubgroups.Check02.certificate
+  scope: "Counts the kernel and image by filtering and taking distinct values for both modular maps and the sign on S₃. The pairs are (2,5), (4,3) and (3,2)."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

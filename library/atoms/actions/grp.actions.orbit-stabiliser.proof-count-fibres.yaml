@@ -5,15 +5,17 @@ status: draft
 body: |-
   *The idea*
 
-  Group the elements of $G$ according to the point to which they send $x$. To count the groups of elements it suffices to recognise one common size.
+  Sort the elements of a finite group $G$ into piles according to the point they send $x$ to, as in the table for the symmetries of a square in [[grp.actions.pair-square-vertices-and-two-subsets]]. There is one pile for each point of the orbit, and every pile has $|G_x|$ elements.
 
   *The argument*
 
-  *Step 1.* The sets $T_y=\{g\in G:g\cdot x=y\}$ for $y\in G\cdot x$ partition $G$. Each element has exactly one destination, and every destination in the orbit occurs.
+  *Step 1.* Let $G$ be finite. For each point $y$ of the orbit $G \cdot x$ let $T_y = \lbrace g \in G : g \cdot x = y \rbrace$. Every $g \in G$ lies in exactly one of these sets, namely $T_{g \cdot x}$. So $G$ is the disjoint union of the sets $T_y$ as $y$ runs over the orbit, and
 
-  *Step 2.* Each $T_y$ is in bijection with $G_x$. For a given $y$ choose $h$ with $h\cdot x=y$. By [[grp.actions.transporter-is-coset]], $T_y=hG_x$. Translation by $h$ is a bijection with inverse translation by $h^{-1}$.
+  $$|G| = \sum_{y \in G \cdot x} |T_y| .$$
 
-  *Step 3.* $|G|=|G\cdot x|\,|G_x|$. Because $G$ is finite, the orbit is finite too. Add the sizes of the fibres, once for each orbit point. Nothing requires $X$ to be finite. $\blacksquare$
+  *Step 2.* Fix $y$ in the orbit and choose $h \in G$ with $h \cdot x = y$. By [[grp.actions.transporter-is-coset]], $T_y = h G_x$. The map $k \mapsto hk$ from $G_x$ to $h G_x$ is surjective by the definition of $h G_x$ and injective because $hk = hk'$ implies $k = k'$ on multiplying by $h^{-1}$. So $|T_y| = |G_x|$ for every $y$ in the orbit.
+
+  *Step 3.* The sum has $|G\cdot x|$ terms of size $|G_x|$, so $|G|=|G\cdot x|\,|G_x|$. The orbit is finite as an image of $G$, even if $X$ is infinite. $\blacksquare$
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 200
@@ -52,7 +54,7 @@ steps:
   - partition
   - fibres
 title: Counting the fibres of an orbit map
-gist: Group the elements of $G$ according to the point to which they send $x$.
+gist: Equal transporter fibres give the finite orbit count without using Lagrange.
 hypotheses:
 - hypothesis: G is finite
   used_in:
@@ -75,23 +77,23 @@ hypotheses:
   note: Not used. This is what lets the proof be used to derive Lagrange's theorem.
 techniques:
 - atom: tech.count-by-fibres
-  citation: The indicated steps carry out this move.
+  citation: Add the sizes of the fibres of the orbit map.
   span: whole
 - atom: tech.fibres-are-cosets
-  citation: The indicated steps carry out this move.
+  citation: Transporters to one destination are translates of the stabiliser.
   span:
   - fibres
 - atom: tech.translate-by-an-element
-  citation: The indicated steps carry out this move.
+  citation: Multiplication by one transporter bijects the stabiliser with its fibre.
   span:
   - fibres
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: The orbit map sorts the group by destination.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: Knowing the number of piles and their common size determines the group order.
 lean:
   path: lean/Arche/Lessons/Actions/Projection.lean
   declaration: Arche.Lessons.Actions.Projection.orbitStabiliserCountByFibres

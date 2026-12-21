@@ -38,21 +38,26 @@ exercises:
 - atom: grp.actions.regular-action
   capability: apply
 - atom: grp.actions.torsor-choice-of-origin
-  capability: explain
+  capability: apply
+- atom: grp.actions.regular-criteria
+  capability: apply
 parts:
 - id: setting
   title: The setting
-  reason: The data are common to the tasks.
+  reason: Regularity singles out one subgroup of the acting group.
 - id: task-a
   title: (a)
-  reason: The first task fixes the objects to compare.
+  reason: First seek a unique factorisation.
 - id: task-b
   title: (b)
-  reason: The same setting permits a further test of the conclusion.
+  reason: Normality adds a group structure to the description.
 - id: task-c
   title: (c)
-  reason: The same setting permits a further test of the conclusion.
+  reason: The permutation example tests both conclusions.
 requires:
 - atom: grp.actions.regular-action
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: The subgroup acts freely and transitively.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The second factor must fix the chosen point.

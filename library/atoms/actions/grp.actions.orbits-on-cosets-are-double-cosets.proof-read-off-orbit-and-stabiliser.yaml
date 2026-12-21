@@ -17,11 +17,11 @@ body: |-
 
   *Step 4.* The double cosets partition $G$. The orbits partition $G/K$ and its cosets partition $G$. Taking unions therefore preserves coverage and disjointness. Each double coset occurs.
 
-  *Step 5.* The stabiliser is $H\cap gKg^{-1}$. An element $h\in H$ fixes $gK$ exactly when $g^{-1}hg\in K$.
+  *Step 5.* The stabiliser is $H\cap gKg^{-1}$. For $h\in H$, fixing $gK$ means $hgK=gK$. By [[grp.cosets.coset-equality]] this means $g^{-1}hg\in K$, or equivalently $h\in gKg^{-1}$. Intersecting with $H$ imposes both conditions.
 
   *Step 6.* The orbit has size $[H:H\cap gKg^{-1}]$. Apply [[grp.actions.orbit-stabiliser-index]] to the restricted action.
 
-  *Step 7.* For finite $H,K$, $|HgK|=|H|\,|K|/|H\cap gKg^{-1}|$. Each coset contributes $|K|$ points by [[grp.cosets.cosets-same-size]]. Multiply the orbit size by this number and apply [[grp.cosets.lagrange]] inside $H$.
+  *Step 7.* For finite $H,K$, $|HgK|=|H|\,|K|/|H\cap gKg^{-1}|$. Each coset contributes $|K|$ points by [[grp.cosets.cosets-same-size]]. The cosets are disjoint, so their union has size $[H:H\cap gKg^{-1}]|K|$. By [[grp.cosets.lagrange]] inside $H$ the index is $|H|/|H\cap gKg^{-1}|$. This uses no finiteness of $G$.
 
   *Step 8.* For finite $[G:K]$, $[G:K]=\sum_{g\in R}[H:H\cap gKg^{-1}]$. Choose one representative $g$ per double coset. The $gK$ now represent distinct orbits and exhaust them. Add their sizes. $\blacksquare$
 source:
@@ -51,6 +51,7 @@ references:
 - grp.actions.orbit-stabiliser-index
 - grp.actions.orbits-on-cosets-are-double-cosets
 - grp.actions.orbits-partition
+- grp.cosets.coset-equality
 - grp.cosets.coset-partitions
 - grp.cosets.cosets-same-size
 - grp.cosets.lagrange
@@ -79,8 +80,12 @@ requires:
 - atom: grp.actions.orbits-partition
   capability: apply
   reason: Sum over distinct orbits.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Being fixed by h is equality of the initial and translated cosets.
 title: Reading the orbit and stabiliser
-gist: An orbit is a collection of cosets.
+gist: Orbits of the left subgroup on the coset space give a disjoint decomposition and size formula for double
+  cosets.
 steps:
 - id: restrict
   output: $h\cdot gK=hgK$ defines a left action of $H$.
@@ -117,48 +122,55 @@ steps:
   - p3
   - index
 hypotheses:
-- hypothesis: H is a subgroup
+- hypothesis: $H$ is a subgroup of $G$.
   used_in:
+  - restrict
   - p1
+  - p3
   - p4
+  - index
   - p5
-  note: Restricting an action to H is an action because H is a subgroup; step p4 is orbit and stabiliser for
-    the group H; step p5 uses Lagrange's theorem in H for the subgroup H ∩ gKg⁻¹.
-- hypothesis: K is a subgroup
+  - p6
+  note: Restriction gives an action of a group. Its orbits partition the coset set and their sizes are indices
+    in this group.
+- hypothesis: $K$ is a subgroup of $G$.
   used_in:
+  - restrict
   - p1
   - p2
   - p3
   - p4
+  - index
   - p5
-  note: Step p1 uses the action of G on the left cosets of K, which needs K to be a subgroup; step p2 uses
-    that two left cosets of K that meet are equal; step p3 uses that the left cosets of K partition G; step
-    p4 uses that the stabiliser of gK in G is gKg⁻¹; step p5 uses that the cosets in one orbit are disjoint
-    and have |K| elements each.
-- hypothesis: H and K are finite
+  - p6
+  note: The action is on left cosets of K. These partition G and equality of cosets gives the stabiliser needed
+    for the index.
+- hypothesis: $H$ and $K$ are finite.
   used_in:
   - p5
-- hypothesis: '[G:K] is finite'
+  note: Only the conversion to a quotient of orders uses these finiteness assumptions.
+- hypothesis: $[G:K]$ is finite.
   used_in:
   - p6
-- hypothesis: G is finite
+  note: There are finitely many cosets to count by orbits.
+- hypothesis: $G$ is finite.
   used_in: []
-  note: Not assumed in any part.
+  note: No count requires finiteness of the ambient group.
 techniques:
 - atom: tech.restrict-the-action-to-a-subgroup
-  citation: The indicated steps carry out this move.
+  citation: Restrict left translation to the subgroup acting on the cosets.
   span: whole
 - atom: tech.sum-over-orbits
-  citation: The indicated steps carry out this move.
+  citation: The cosets in one orbit contribute their common size to the union.
   span:
   - p6
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: Moving cosets retains the partition inside a double coset.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: Computing a stabiliser gives the number of pieces before their sizes are added.
 lean:
   path: lean/Arche/Lessons/Actions/Projection.lean
   declaration: Arche.Lessons.Actions.Projection.preimage

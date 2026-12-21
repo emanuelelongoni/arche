@@ -3,7 +3,7 @@ kind: problem
 cluster: actions
 status: draft
 body: |-
-  *The problem*
+  *A proposed proof that stabilisers on one orbit are equal*
 
   The following argument claims to show that two points in the same orbit have the same stabiliser. Exactly one step is wrong. Which, and why?
 
@@ -23,7 +23,7 @@ task:
   marking: rule
   form: find-flaw
 references: []
-title: Equality or conjugacy of stabilisers
+title: A proposed proof that stabilisers on one orbit are equal
 gist: Diagnose the error in an argument equating stabilisers on one orbit.
 cue: hinted
 difficulty:
@@ -33,9 +33,12 @@ exercises:
   capability: explain
 parts:
 - id: problem
-  title: The problem
-  reason: The given data specify the task.
+  title: A proposed proof that stabilisers on one orbit are equal
+  reason: The proposed calculation isolates a single step to diagnose.
 requires:
-- atom: grp.actions.stabilisers-conjugate
+- atom: grp.actions.orbit
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: The orbit records all possible destinations.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The stabiliser records the elements leaving a point unchanged.

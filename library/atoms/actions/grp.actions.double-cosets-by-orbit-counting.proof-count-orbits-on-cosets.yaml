@@ -5,19 +5,19 @@ status: draft
 body: |-
   *The idea*
 
-  A double coset is the union of an orbit on the coset space. One can count these orbits by counting the cosets fixed by each element.
+  Double cosets are the orbits of $H$ on the left cosets of $K$, so the orbit-counting formula counts them. A coset $gK$ is fixed by $h$ exactly when $g^{-1} h g \in K$, and for a finite group each coset contributes $|K|$ elements $g$.
 
   *The argument*
 
-  *Step 1.* The $H$-orbits on $G/K$ correspond to double cosets. Let $H$ act on $G/K$ by $h \cdot gK = hgK$, the restriction to $H$ of the action of $G$ on its left cosets ([[grp.actions.coset-action]]). By [[grp.actions.orbits-on-cosets-are-double-cosets]], taking the union of the cosets in an orbit is a bijection from the orbits of $H$ on $G/K$ to the double cosets $HgK$. So $|H \backslash G / K|$ is the number of orbits of $H$ on $G/K$.
+  *Step 1.* Let $H$ act on $G/K$ by $h \cdot gK = hgK$, the restriction to $H$ of the action of $G$ on its left cosets ([[grp.actions.coset-action]]). By [[grp.actions.orbits-on-cosets-are-double-cosets]], taking the union of the cosets in an orbit is a bijection from the orbits of $H$ on $G/K$ to the double cosets $HgK$. So $|H \backslash G / K|$ is the number of orbits of $H$ on $G/K$.
 
-  *Step 2.* The average of $f(h)$ counts double cosets. The group $H$ is finite and the set $G/K$ is finite because its number of elements is the index $[G : K]$ ([[grp.cosets.index]]). By [[grp.actions.orbit-counting]] the number of orbits is $\frac{1}{|H|} \sum_{h \in H} |\mathrm{Fix}(h)|$, and $\mathrm{Fix}(h)$ is the set of cosets $gK$ with $hgK = gK$, which has $f(h)$ elements. This is part 1.
+  *Step 2.* The group $H$ is finite and the set $G/K$ is finite because its number of elements is the index $[G : K]$ ([[grp.cosets.index]]). By [[grp.actions.orbit-counting]] the number of orbits is $\frac{1}{|H|} \sum_{h \in H} |\mathrm{Fix}(h)|$, and $\mathrm{Fix}(h)$ is the set of cosets $gK$ with $hgK = gK$, which has $f(h)$ elements. This proves the averaging formula.
 
-  *Step 3.* A coset $gK$ is fixed by $h$ exactly when $g^{-1}hg\in K$. By [[grp.cosets.coset-equality]], $hgK = gK$ holds exactly when $g^{-1}(hg) \in K$, that is $g^{-1} h g \in K$. This gives the second expression for $f(h)$. The condition depends only on the coset: for $k \in K$, $(gk)^{-1} h (gk) = k^{-1} (g^{-1} h g) k$, which lies in $K$ exactly when $g^{-1} h g$ does.
+  *Step 3.* By [[grp.cosets.coset-equality]], $hgK = gK$ holds exactly when $g^{-1}(hg) \in K$, that is $g^{-1} h g \in K$. This gives the second expression for $f(h)$. The condition depends only on the coset: for $k \in K$, $(gk)^{-1} h (gk) = k^{-1} (g^{-1} h g) k$, which lies in $K$ exactly when $g^{-1} h g$ does.
 
-  *Step 4.* For finite $G$ each fixed coset has $|K|$ representatives, giving the pair formula. Let $S_h = \lbrace g \in G : g^{-1} h g \in K \rbrace$. By the criterion for a fixed coset, $S_h$ is a union of left cosets of $K$, namely of the $f(h)$ cosets fixed by $h$. These cosets are disjoint ([[grp.cosets.coset-partitions]]) and each has $|K|$ elements ([[grp.cosets.cosets-same-size]]), so $|S_h| = f(h)\,|K|$. Substituting $f(h) = |S_h| / |K|$ into part 1 gives
+  *Step 4.* Let $S_h = \lbrace g \in G : g^{-1} h g \in K \rbrace$. By the criterion for a fixed coset, $S_h$ is a union of left cosets of $K$, namely of the $f(h)$ cosets fixed by $h$. These cosets are disjoint ([[grp.cosets.coset-partitions]]) and each has $|K|$ elements ([[grp.cosets.cosets-same-size]]), so $|S_h| = f(h)\,|K|$. Substituting $f(h) = |S_h| / |K|$ into the average gives
   $$|H \backslash G / K| = \frac{1}{|H|\,|K|} \sum_{h \in H} |S_h| ,$$
-  and the sum counts the pairs $(h, g) \in H \times G$ with $g^{-1} h g \in K$. This is part 2. $\blacksquare$
+  and the sum counts the pairs $(h, g) \in H \times G$ with $g^{-1} h g \in K$. $\blacksquare$
 source:
   path: library/evidence/uniform-fibres-actions.md
   original: true
@@ -54,13 +54,20 @@ requires:
   reason: The set G/K is finite because the index of K is finite.
 steps:
 - id: orbits
-  output: The $H$-orbits on $G/K$ correspond to double cosets.
+  output: The double cosets correspond to the orbits of H on G/K.
 - id: average
-  output: The average of $f(h)$ counts double cosets.
+  after:
+  - orbits
+  technique: tech.count-orbits-by-averaging
+  output: The number of double cosets is the average over h in H of the number of cosets fixed by h.
 - id: fixed
-  output: A coset $gK$ is fixed by $h$ exactly when $g^{-1}hg\in K$.
+  output: hgK = gK exactly when g^{-1}hg lies in K, a condition that depends only on gK.
 - id: finite
-  output: For finite $G$ each fixed coset has $|K|$ representatives, giving the pair formula.
+  after:
+  - average
+  - fixed
+  output: For finite G, f(h) is the number of g in G with g^{-1}hg in K, divided by |K|, so the count of pairs
+    divided by |H||K| gives the answer.
 lean:
   declaration: Arche.Lessons.Actions.DoubleCosetCount.count_average
   path: lean/Arche/Lessons/Actions/DoubleCosetCount.lean
@@ -71,7 +78,7 @@ lean:
     uses a chosen representative of each fixed coset to build an equivalence with the product of the fixed
     cosets and K, instead of adding the sizes of disjoint cosets, and count_pairs gives part 2 for finite G.
 title: Averaging fixed cosets
-gist: A double coset is the union of an orbit on the coset space.
+gist: Counting fixed cosets gives an average for the number of double cosets.
 hypotheses:
 - hypothesis: H is a subgroup of G
   used_in:
@@ -96,21 +103,21 @@ hypotheses:
   - finite
 techniques:
 - atom: tech.restrict-the-action-to-a-subgroup
-  citation: The indicated steps carry out this move.
+  citation: Only the left subgroup acts on the coset space.
   span:
   - orbits
 - atom: tech.count-orbits-by-averaging
-  citation: The indicated steps carry out this move.
+  citation: Each orbit counts once after averaging the fixed cosets.
   span:
   - average
 - atom: tech.interpret-the-fixed-points
-  citation: The indicated steps carry out this move.
+  citation: A coset stays put exactly when conjugation puts the acting element in the right subgroup.
   span:
   - fixed
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: The desired pieces appear after restricting the coset action.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: Testing a fixed coset by conjugation converts the average to a count of pairs.

@@ -76,7 +76,7 @@ lean:
     and equivariant_bijective identify the self-maps. theta, theta_iso_apply, theta_change, theta_change_eq_iff
     and theta_independent_iff give the isomorphism, conjugation formula and independence criterion.
 title: Comparing orbit maps
-gist: An equivariant map on a transitive set is determined by one value.
+gist: Changing the origin of a torsor conjugates the parametrisation of its equivariant automorphisms.
 hypotheses:
 - hypothesis: The action is transitive (every point is g·x0 for some g)
   used_in:
@@ -106,7 +106,7 @@ hypotheses:
 - hypothesis: X is not empty
   used_in: []
   note: Part of transitivity in this library; the statement begins from a given point x0.
-- hypothesis: G is not abelian (last sentence of part 3 only)
+- hypothesis: G is nonabelian for the claim that changing the origin can change the isomorphism.
   used_in:
   - change-point
 - hypothesis: G or X finite
@@ -114,14 +114,13 @@ hypotheses:
   note: Not assumed.
 techniques:
 - atom: tech.left-and-right-translations-commute
-  citation: Θ(b) is right translation by b⁻¹ carried to X by the orbit map; it is equivariant because right
-    and left translations commute. The proof does not name the technique.
+  citation: Right translations respect the left action by associativity.
   span:
   - homomorphism
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: The orbit map converts equivariance into a condition on group coordinates.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: Identifying the maps as right translations makes the effect of changing the origin computable.

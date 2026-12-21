@@ -10,9 +10,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $\mathrm{tr}\,\rho(g)=|\mathrm{Fix}(g)|$. The diagonal entry at $x$ is one when $g$ fixes $x$ and zero otherwise.
+  *Step 1.* $\mathrm{tr}\,\rho(g)=|\mathrm{Fix}(g)|$. In the rational vector space with basis $(e_x)_{x\in X}$, put $\rho(g)e_x=e_{g\cdot x}$. The diagonal entry at $x$ is one when $g$ fixes $x$ and zero otherwise.
 
-  *Step 2.* $\mathrm{tr}\,P$ is the average fixed-point count. Use linearity of the trace.
+  *Step 2.* $\mathrm{tr}\,P$ is the average fixed-point count. Put $P=|G|^{-1}\sum_{g\in G}\rho(g)$. By linearity of trace, each permutation contributes its fixed-point count with the same coefficient $1/|G|$.
 
   *Step 3.* $P_{xx}=|G_x|/|G|=1/|G\cdot x|$. The diagonal receives one contribution from each element fixing $x$. Apply [[grp.actions.orbit-stabiliser-finite-count]].
 
@@ -61,12 +61,13 @@ lean:
   declaration: Arche.OrbitTrace.byColumns
   scope: Rational orbit count by diagonal entries, columnSize and totalWeight. No invariant-space argument.
 title: Reading the diagonal of the average
-gist: Work over $\mathbb Q$ with basis $e_x$ indexed by the points and $\rho(g)e_x=e_{g\cdot x}$.
+gist: The diagonal of the average permutation matrix counts orbits by its trace.
 hypotheses:
 - hypothesis: $G$ acts on $X$
   used_in:
   - row
   - diagonal
+  - byColumns
 - hypothesis: $G$ is finite
   used_in:
   - rows
@@ -78,13 +79,13 @@ hypotheses:
   - byColumns
 techniques:
 - atom: tech.sum-over-orbits
-  citation: Group the diagonal entries by orbit.
+  citation: The diagonal entries on each orbit sum to one.
   span:
   - byColumns
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: A diagonal entry detects a fixed basis vector.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: The same trace can be evaluated by matrices or by orbits of basis labels.

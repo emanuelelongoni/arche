@@ -33,7 +33,7 @@ annotations:
   successors:
   - The action argument stays here. Its projection continues in [[grp.actions.projected-double-cosets.proof-inverse-image]].
 title: The two-sided action
-gist: Right multiplication composes in the opposite order.
+gist: The two-sided action partitions the group into double cosets.
 steps:
 - id: s1
   output: The identity fixes every $g\in G$.
@@ -62,15 +62,15 @@ hypotheses:
   - s4
 techniques:
 - atom: tech.let-the-group-act
-  citation: Recognise the desired pieces as orbits.
+  citation: Act on the middle factor by independent multiplication on the left and right.
   span: whole
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: Inverting the right factor puts the actions on the same side.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: The action laws must hold before the orbit partition applies.
 lean:
   path: lean/Arche/Lessons/Actions/Projection.lean
   declaration: Arche.Lessons.Actions.Projection.twoSided

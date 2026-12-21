@@ -57,7 +57,7 @@ lean:
   declaration: Arche.OrbitCounting.countFirst
   scope: The finite average in ℚ via fixing pairs and reciprocal weights. Excludes comments on infinite actions.
 title: Giving every orbit unit weight
-gist: An orbit of size $m$ contributes one unit if each of its points contributes $1/m$.
+gist: Each orbit contributes one group order to the total number of fixing pairs.
 hypotheses:
 - hypothesis: G is finite
   used_in:
@@ -83,17 +83,17 @@ hypotheses:
   note: Not assumed. The stabilisers may differ from orbit to orbit.
 techniques:
 - atom: tech.count-two-ways
-  citation: The indicated steps carry out this move.
+  citation: Count the same pairs by their point and by their group element.
   span: whole
 - atom: tech.sum-over-orbits
-  citation: The indicated steps carry out this move.
+  citation: Within each orbit its size cancels the denominator in the stabiliser order.
   span:
   - orbitWeight
   - totalWeight
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: The sizes of the stabilisers explain why different orbits carry equal weight.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: Grouping by point first yields the total to compare with the fixed sets.

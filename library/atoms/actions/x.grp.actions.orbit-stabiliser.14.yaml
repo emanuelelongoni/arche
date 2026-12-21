@@ -35,7 +35,8 @@ title: A nonzero column vector
 gist: Recover the order of the general linear group from its action on vectors.
 cue: hinted
 difficulty:
-- notation
+- idea
+- length
 - coordination
 exercises:
 - atom: grp.actions.orbit
@@ -44,23 +45,31 @@ exercises:
   capability: apply
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
+- atom: grp.linear.order-of-gl
+  capability: reconstruct
 parts:
 - id: setting
   title: The setting
-  reason: The data are common to the tasks.
+  reason: The matrix action specifies the field and the space of columns.
 - id: task-a
   title: (a)
-  reason: The first task fixes the objects to compare.
+  reason: Identify the possible images of one column.
 - id: task-b
   title: (b)
-  reason: The same setting permits a further test of the conclusion.
+  reason: Determine which matrices preserve it.
 - id: task-c
   title: (c)
-  reason: The same setting permits a further test of the conclusion.
+  reason: The two counts now determine the order in dimension two.
 - id: task-d
   title: (d)
-  reason: The same setting permits a further test of the conclusion.
+  reason: Higher dimensions ask for a conjecture and an induction.
 requires:
 - atom: grp.actions.orbit
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: The orbit records all possible destinations.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The stabiliser records the elements leaving a point unchanged.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The matrices must be invertible.

@@ -57,7 +57,7 @@ requires:
   capability: apply
   reason: Use the orbit count to evaluate the sum of the centraliser orders.
 title: Applying Burnside to conjugation
-gist: Commuting pairs are exactly the fixing pairs for conjugation.
+gist: The fixed points of conjugation count commuting partners, so averaging counts classes.
 steps:
 - id: s1
   output: The action has $k$ orbits.
@@ -82,16 +82,16 @@ hypotheses:
   - s1
 techniques:
 - atom: tech.count-orbits-by-averaging
-  citation: Count fixing pairs under conjugation.
+  citation: Average centraliser orders for conjugation on the group.
   span:
   - s3
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: Commuting partners are precisely the fixed points to average.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: The average becomes an integer count of pairs after multiplication by the group order.
 lean:
   path: lean/Arche/Lessons/Actions/Projection.lean
   declaration: Arche.Lessons.Actions.Projection.burnsideCommuting

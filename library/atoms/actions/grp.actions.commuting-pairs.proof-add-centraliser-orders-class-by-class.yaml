@@ -48,7 +48,7 @@ requires:
   capability: apply
   reason: Use that the product of the class size and the centraliser order is the whole group order.
 title: Adding one conjugacy class at a time
-gist: Centralisers in a large class are correspondingly small.
+gist: Summing stabiliser sizes over conjugacy classes gives one group order per class.
 steps:
 - id: s1
   output: The count is $\sum_x|C_G(x)|$.
@@ -75,17 +75,17 @@ hypotheses:
   - s3
 techniques:
 - atom: tech.sum-over-orbits
-  citation: Sum over conjugacy classes.
+  citation: Each class contributes its size times a centraliser order.
   span:
   - s2
   - s3
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: Commutation can be tested one element at a time.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: Centralisers change with the element but their sizes are constant within a class.
 lean:
   path: lean/Arche/Lessons/Cosets/CentreAndCentralisers.lean
   declaration: Arche.Lessons.Cosets.CentreAndCentralisers.centreExercise17CommutingPairsByClasses

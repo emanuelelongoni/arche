@@ -5,13 +5,15 @@ status: draft
 body: |-
   *The idea*
 
-  The orbit and coset set have already been paired. It remains to interpret the cardinal on each side.
+  Two elements of $G$ send $x$ to the same point exactly when they lie in the same left coset of $G_x$. So counting the points of the orbit is counting the cosets.
 
   *The argument*
 
-  *Step 1.* The orbit is in bijection with $G/G_x$. By [[grp.actions.orbit-stabiliser-bijection]] the coset $gG_x$ corresponds to $g\cdot x$.
+  *Step 1.* By [[grp.actions.orbit-stabiliser-bijection]] the map $gG_x \mapsto g \cdot x$ is a bijection from the set $G/G_x$ of left cosets to the orbit $G \cdot x$.
 
-  *Step 2.* $|G\cdot x|=[G:G_x]$. Take cardinalities and apply [[grp.cosets.index]]. This comparison involves no division and needs no finiteness. $\blacksquare$
+  *Step 2.* Sets in bijection have the same cardinal, so $|G \cdot x| = |G/G_x|$. The index $[G : G_x]$ is by definition the cardinal of $G/G_x$ ([[grp.cosets.index]]). Hence $|G \cdot x| = [G : G_x]$.
+
+  The comparison is one of cardinals, so it remains valid for infinite orbits. For infinite $G$ the index counts cosets directly. There is no division of infinite orders. $\blacksquare$
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 178
@@ -43,20 +45,20 @@ lean:
     equality of cardinals lifted to a common universe. The second conjunct restates it with Nat.card and Subgroup.index,
     where an infinite size counts as 0.
 title: Orbit size as an index by bijection
-gist: The orbit and coset set have already been paired.
+gist: The orbit and the stabiliser coset space have the same cardinality.
 hypotheses:
 - hypothesis: $G$ acts on $X$ on the left and $x\in X$
   used_in:
   - pair
 techniques:
 - atom: tech.identify-image-with-coset-space
-  citation: Use the orbit bijection.
+  citation: Count the cosets corresponding to the orbit points.
   span:
   - pair
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: The orbit map makes the index visible as a set of cosets.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: Taking cardinalities of this bijection requires no finiteness.

@@ -13,7 +13,7 @@ body: |-
 
   *The coset calculation*
 
-  As in [[grp.actions.pair-cosets-of-s3-and-d4]], $aH\mapsto a(3)$ is equivariant. The orbit sizes $1,2$ give double-coset sizes $2,4$ after multiplying by $|H|=2$.
+  As in [[grp.actions.pair-cosets-of-s3-and-d4]], the map $S_3/H\to\{1,2,3\}$ given by $aH\mapsto a(3)$ is an equivariant bijection. Indeed $H$ fixes $3$ and is its whole stabiliser. An $H$-orbit on $S_3/H$ consists of the cosets making up $HaH$. Since each coset has two elements, the orbits of sizes one and two give double cosets of sizes two and four.
 source:
   path: lessons/groups/actions/03-transitive-and-regular.md
   first: 401
@@ -42,6 +42,9 @@ relations:
   target: tech.count-two-ways.false-double-coset-size.witness
   reason: The untwisted denominator gives the wrong size.
 requires:
-- atom: grp.actions.action
+- atom: grp.actions.orbit
   capability: read
-  reason: Read the left action and its identity and composition laws.
+  reason: Restricting the acting group changes which points are reachable from one another.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Transitivity is assumed for the ambient action.

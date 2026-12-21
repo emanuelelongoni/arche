@@ -5,13 +5,17 @@ status: draft
 body: |-
   *The idea*
 
-  Count the cosets of the stabiliser and then replace that number by the size of the orbit.
+  Lagrange's theorem writes $|G|$ as the number of cosets of $G_x$ times $|G_x|$. The number of cosets is the size of the orbit.
 
   *The argument*
 
-  *Step 1.* $|G|=[G:G_x]|G_x|$. Apply [[grp.cosets.lagrange]] to [[grp.actions.stabiliser-is-subgroup]] in the finite group $G$. To avoid circularity use [[grp.cosets.lagrange.proof-cosets-equal-size]], which counts cosets by translation.
+  *Step 1.* The stabiliser $G_x$ is a subgroup of the finite group $G$ ([[grp.actions.stabiliser-is-subgroup]]). By [[grp.cosets.lagrange]], $|G| = m \, |G_x|$, where $m$ is the number of left cosets of $G_x$, that is, $m = [G : G_x]$.
 
-  *Step 2.* $|G|=|G\cdot x|\,|G_x|$. Substitute [[grp.actions.orbit-stabiliser-index]]. The orbit is finite because its coset set is finite, regardless of the size of $X$. $\blacksquare$
+  *Step 2.* By [[grp.actions.orbit-stabiliser-index]], $[G : G_x] = |G \cdot x|$. Hence $|G| = |G \cdot x| \, |G_x|$.
+
+  Lagrange's theorem is used for a finite group, so that all three numbers are natural numbers. Nothing is assumed about the size of $X$: the orbit is finite because it has as many points as $G_x$ has cosets.
+
+  Some proofs of Lagrange's theorem use an orbit count. The proof [[grp.cosets.lagrange.proof-cosets-equal-size]] cuts $G$ into cosets of equal size and does not mention actions, so it can be used here. $\blacksquare$
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 178
@@ -47,7 +51,7 @@ lean:
     for the stabiliser. The have cosets_as_sets matches its cosets, taken as sets, with the points of the quotient
     that define the index. The have substitute is step substitute, by orbit_index.
 title: Orbit size from Lagrange’s theorem
-gist: Count the cosets of the stabiliser and then replace that number by the size of the orbit.
+gist: Lagrange converts the orbit bijection into the finite orbit–stabiliser formula.
 hypotheses:
 - hypothesis: G is finite
   used_in:
@@ -68,13 +72,13 @@ hypotheses:
   note: Not assumed.
 techniques:
 - atom: tech.identify-image-with-coset-space
-  citation: Through grp.actions.orbit-stabiliser-index; the identification itself is made in another proof.
+  citation: Substitute the size of the orbit for the stabiliser index.
   span:
   - substitute
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: The index in the bijection is the factor that occurs in Lagrange’s theorem.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: The common index can now be replaced by the orbit size.

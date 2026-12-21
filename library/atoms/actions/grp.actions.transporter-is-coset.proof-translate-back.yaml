@@ -5,13 +5,15 @@ status: draft
 body: |-
   *The idea*
 
-  Choose one solution $h\cdot x=y$ and undo it. What remains must fix the source.
+  An element $g$ carries $x$ to $h \cdot x$ exactly when $h^{-1} g$ carries $x$ to itself.
 
   *The argument*
 
-  *Step 1.* If $g\cdot x=y$, then $h^{-1}g\in G_x$. Act by $h^{-1}$ on $g\cdot x=h\cdot x$. The action laws give $(h^{-1}g)\cdot x=e\cdot x=x$. Thus $g\in hG_x$.
+  *Step 1.* Suppose $g\cdot x=y=h\cdot x$. Acting by $h^{-1}$ and using [[grp.actions.action]] gives
+  $$(h^{-1}g)\cdot x=h^{-1}\cdot(g\cdot x)=h^{-1}\cdot(h\cdot x)=e\cdot x=x.$$
+  Thus $h^{-1}g$ belongs to $G_x$ by [[grp.actions.stabiliser]]. Calling this element $s$, we have $g=hs\in hG_x$.
 
-  *Step 2.* The transporter equals $hG_x$. Conversely, for $s\in G_x$ act by $h$ on $s\cdot x=x$. This gives $(hs)\cdot x=h\cdot x=y$, as required. $\blacksquare$
+  *Step 2.* Conversely, take $g=hs$ with $s\in G_x$. Then $g\cdot x=h\cdot(s\cdot x)=h\cdot x=y$. This inclusion uses composition alone and would still hold in a monoid. The two inclusions identify the transporter with $hG_x$. $\blacksquare$
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 164
@@ -53,46 +55,34 @@ lean:
   scope: For any left group action, point x and element h, undo h and recover the original equality to identify
     the full set of moves sending x to h · x with the left coset of the stabiliser.
 title: A transporter is a stabiliser coset by translation
-gist: Choose one solution $h\cdot x=y$ and undo it.
+gist: All elements carrying one point to another form a left coset of the source stabiliser.
 hypotheses:
-- hypothesis: The second law of an action, (gh)·x = g·(h·x)
+- hypothesis: $h\cdot x=y$
   used_in:
   - undo
   - recover
-- hypothesis: The first law of an action, e·x = x
+  note: This identifies the prescribed destination.
+- hypothesis: $h$ has an inverse in $G$.
   used_in:
   - undo
-  note: 'For (h⁻¹h)·x = x, that is, for the value of the orbit map at e. Step recover returns from (h⁻¹g)·x
-    = x to g·x = h·x by the second law and hh⁻¹g = g in G. Equivariance of the orbit map (the second law) does
-    not by itself give the proof: the first law and the inverse of h are both used, as section 3 of the development
-    now says.'
-- hypothesis: G is a group (h has an inverse)
+  note: Acting by the inverse brings the destination back to the source and gives the factorisation.
+- hypothesis: The identity acts trivially.
   used_in:
   - undo
-  - recover
-  note: 'h⁻¹ is applied in undo; in recover it is again the inverse that turns h⁻¹g = k into g = hk. The inclusion
-    hGₓ ⊆ {g : g·x = y} needs no inverse and holds for a monoid; the opposite inclusion fails for a monoid
-    (grp.actions.false-monoid-orbit-stabiliser.witness).'
-- hypothesis: y = h·x, so that y lies in the orbit of x
+  note: After undoing the action of h the identity fixes x.
+- hypothesis: The action respects products.
   used_in:
   - undo
   - recover
-  note: Step undo starts from g·x = y and rewrites y as h·x; step recover returns to g·x = h·x and needs h·x
-    = y once more to conclude g·x = y. For y outside the orbit the fibre is empty and the lemma says nothing.
-- hypothesis: Gₓ is a subgroup
-  used_in: []
-  note: Not used. The proof needs Gₓ only as a set; that hGₓ is then called a coset is a matter of naming.
-- hypothesis: G or X finite
-  used_in: []
-  note: Not assumed.
+  note: Products act by composition in both inclusions.
 techniques:
 - atom: tech.undo-one-solution
-  citation: The indicated steps carry out this move.
+  citation: Apply the inverse of one transporter to compare every other solution with it.
   span: whole
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: A known transporter turns the destination condition into a fixing condition.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: Reversing the calculation shows that the entire coset works.

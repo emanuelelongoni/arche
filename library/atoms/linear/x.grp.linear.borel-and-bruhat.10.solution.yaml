@@ -9,17 +9,23 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The relative double coset is well defined. *Well defined.* If $aH = a'H$ and $cH = c'H$, then $a' = ah$ and $c' = ch'$ with $h, h' \in H$, and $Ha'^{-1}c'H = Hh^{-1}a^{-1}ch'H = Ha^{-1}cH$.
+  **(a)**
 
-  *Step 2.* It is constant on each orbit. *Constant on orbits.* $(gaH, gcH) \mapsto H(ga)^{-1}(gc)H = Ha^{-1}cH$.
+  *Step 1.* If $aH = a'H$ and $cH = c'H$, then $a' = ah$ and $c' = ch'$ with $h, h' \in H$, and $Ha'^{-1}c'H = Hh^{-1}a^{-1}ch'H = Ha^{-1}cH$.
 
-  *Step 3.* Every double coset occurs. *Onto.* $(H, gH) \mapsto HgH$.
+  *Step 2.* $(gaH, gcH) \mapsto H(ga)^{-1}(gc)H = Ha^{-1}cH$.
 
-  *Step 4.* Equal labels give the same orbit. *Injective on orbits.* Suppose $Ha^{-1}cH = Ha'^{-1}c'H$. Then $a'^{-1}c' = h\,a^{-1}c\,h'$ for some $h, h' \in H$. Put $g = a'ha^{-1}$. Then $g \cdot aH = a'hH = a'H$, and $g \cdot cH = a'ha^{-1}cH = c'h'^{-1}H = c'H$. So $(a'H, c'H)$ is in the orbit of $(aH, cH)$.
+  *Step 3.* $(H, gH) \mapsto HgH$.
 
-  *Step 5.* Transitivity reduces the orbit question to a point stabiliser. **(b)** The action on $X$ is transitive, so the diagonal $\lbrace (x, x) : x \in X \rbrace$ is one orbit on $X \times X$; under the bijection of (a) it corresponds to the double coset $Ha^{-1}aH = H$. Since $H \ne \Gamma$, $X$ has at least two points, so the set of pairs of distinct points is not empty; it is a union of orbits. The condition in (b) says that it is a single orbit, that is, that $\Gamma$ has exactly two orbits on $X \times X$; by (a) this is the same as $H$ having exactly two double cosets.
+  *Step 4.* Suppose $Ha^{-1}cH = Ha'^{-1}c'H$. Then $a'^{-1}c' = h\,a^{-1}c\,h'$ for some $h, h' \in H$. Put $g = a'ha^{-1}$. Then $g \cdot aH = a'hH = a'H$, and $g \cdot cH = a'ha^{-1}cH = c'h'^{-1}H = c'H$. So $(a'H, c'H)$ is in the orbit of $(aH, cH)$.
 
-  *Step 6.* The flag action gives the indicated double cosets. **(c)** For $H = B$, $X$ is the set of complete flags ([[grp.linear.flag-action]]). For $n = 2$ the flags are the points of the projective line, and $B$ has two double cosets ([[grp.linear.bruhat-gl2]]): so $GL_2(F)$ carries any ordered pair of distinct points of the projective line to any other. For $n \ge 3$ there are $n! > 2$ double cosets ([[grp.linear.bruhat]]), so the action on complete flags is transitive but pairs of distinct flags fall into $n! - 1$ orbits, one for each $w \ne e$: this is the last sentence of statement 3 of the theorem, obtained from statement 1. $\blacksquare$
+  **(b)**
+
+  *Step 5.* The action on $X$ is transitive, so the diagonal $\lbrace (x, x) : x \in X \rbrace$ is one orbit on $X \times X$; under the bijection of (a) it corresponds to the double coset $Ha^{-1}aH = H$. Since $H \ne \Gamma$, $X$ has at least two points, so the set of pairs of distinct points is not empty; it is a union of orbits. The condition in (b) says that it is a single orbit, that is, that $\Gamma$ has exactly two orbits on $X \times X$; by (a) this is the same as $H$ having exactly two double cosets.
+
+  **(c)**
+
+  *Step 6.* For $H = B$, $X$ is the set of complete flags ([[grp.linear.flag-action]]). For $n = 2$ the flags are the points of the projective line, and $B$ has two double cosets ([[grp.linear.bruhat-gl2]]): so $GL_2(F)$ carries any ordered pair of distinct points of the projective line to any other. For $n \ge 3$ there are $n! > 2$ double cosets ([[grp.linear.bruhat]]), so the action on complete flags is transitive but pairs of distinct flags fall into $n! - 1$ orbits, one for each $w \ne e$. $\blacksquare$
 source:
   path: lessons/groups/linear/08-borel-and-bruhat.md
   first: 1047
@@ -31,13 +37,10 @@ techniques:
   span:
   - s1
 - atom: tech.act-on-cosets
-  citation: '[[tech.restrict-the-action-to-a-subgroup]]: the orbits of $\Gamma$ on pairs are the orbits of
-    the point stabiliser $H$ on $X$, and these are the double cosets. [[tech.act-on-cosets]] for the set $X$.'
-  span: whole
-- atom: tech.restrict-the-action-to-a-subgroup
-  citation: '[[tech.restrict-the-action-to-a-subgroup]]: the orbits of $\Gamma$ on pairs are the orbits of
-    the point stabiliser $H$ on $X$, and these are the double cosets. [[tech.act-on-cosets]] for the set $X$.'
-  span: whole
+  span:
+  - s1
+  - s4
+  citation: Diagonal translation carries both cosets at once and leaves the relative double coset unchanged.
 references:
 - grp.actions.double-cosets
 - grp.actions.orbits-on-pairs
@@ -63,11 +66,18 @@ relations:
   target: grp.actions.orbits-on-cosets-are-double-cosets
   reason: Fixing the first coordinate reduces the pair action to subgroup orbits on cosets.
 title: The relative position of two cosets
-gist: Translate the first coordinate to the base point and keep track of the freedom left in the second coordinate.
+gist: Double cosets classify pairs of flags and give transitivity on distinct pairs precisely in dimension
+  two for $n\ge2$.
 requires:
-- atom: x.grp.linear.borel-and-bruhat.10
-  capability: read
-  reason: This supplies the hypotheses and the goal.
+- atom: grp.linear.flag-action
+  capability: apply
+  reason: Identify flags with cosets of the Borel subgroup.
+- atom: grp.linear.bruhat-gl2
+  capability: apply
+  reason: Two double cosets leave one orbit of distinct pairs.
+- atom: grp.linear.bruhat
+  capability: apply
+  reason: The permutation labels count the orbits of flag pairs.
 steps:
 - id: s1
   output: The relative double coset is well defined.
@@ -78,24 +88,27 @@ steps:
 - id: s4
   output: Equal labels give the same orbit.
 - id: s5
-  output: Transitivity reduces the orbit question to a point stabiliser.
+  output: The action on distinct ordered pairs is transitive exactly when $H$ has two double cosets.
 - id: s6
-  output: The flag action gives the indicated double cosets.
+  output: There is one orbit of distinct flag pairs for $n=2$ and $n!-1$ for $n\ge3$.
 hypotheses:
-- hypothesis: $H$ is a subgroup of $G$
+- hypothesis: $H\le\Gamma$ acts inside the diagonal $\Gamma$-action on pairs of left cosets.
   used_in:
   - s1
   - s2
   - s3
   - s4
   - s5
-- hypothesis: The given Borel subgroup is used in the example
+- hypothesis: $H\ne\Gamma$.
+  used_in:
+  - s5
+- hypothesis: $\Gamma=GL_n(F)$ and $H=B$.
   used_in:
   - s6
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: Relative position is unchanged by simultaneous translation.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: Checking the correspondence before specialising to flags explains which orbit has to be removed.

@@ -3,7 +3,7 @@ kind: proof
 cluster: actions
 status: draft
 title: Recovering an orbit by inverse image
-gist: A two-sided orbit contains every point with the same coset label as one of its members.
+gist: Projection and full inverse image pair double cosets bijectively with subgroup orbits.
 requires:
 - atom: grp.actions.projected-double-cosets
   capability: read
@@ -38,16 +38,16 @@ hypotheses:
   - inverse
 techniques:
 - atom: tech.double-inclusion
-  citation: Unpack both directions of equality of labels.
+  citation: Containment in each direction identifies the full preimage with a double coset.
   span:
   - recover
 parts:
 - id: idea
   title: The idea
-  reason: The projection forgets one coordinate.
+  reason: Projection forgets just the right factor.
 - id: argument
   title: The argument
-  reason: The fibre calculation recovers precisely that coordinate.
+  reason: Recovering every element of each projected piece proves that no two pieces have merged.
 body: |-
   *The idea*
 
@@ -59,7 +59,7 @@ body: |-
 
   *Step 2.* $\pi^{-1}(H\cdot gK)=HgK$. By [[grp.cosets.coset-equality]], $\pi(x)=hgK$ means exactly $x=hgk$ for some $k\in K$.
 
-  *Step 3.* The two assignments are inverse bijections. Every orbit has a representative $gK$, so the two identities apply to every piece of both partitions. $\blacksquare$
+  *Step 3.* The two assignments are inverse bijections. Begin with a double coset. Its projection is the orbit of $gK$, whose whole inverse image is the original double coset. Conversely any orbit contains some $gK$. Its inverse image is $HgK$, whose projection gives back precisely that orbit. Neither operation depends on the choice of $g$. $\blacksquare$
 lean:
   path: lean/Arche/Lessons/Actions/Projection.lean
   declaration: Arche.Lessons.Actions.Projection.preimage

@@ -9,13 +9,13 @@ body: |-
 
   *2. Equal sizes*
 
-  Any two orbits of $N$ have the same size; there is a bijection between them.
+  Let $G$ act transitively on $X$ and let $N\trianglelefteq G$. Any two orbits of $N$ have the same size; there is a bijection between them.
 
   *3. The common index*
 
-  That common size is $[N : N_x]$ for every $x \in X$, where $N_x = N \cap G_x$ is the stabiliser of $x$ in $N$. If $X$ is finite, the common size divides $|X|$; if $N$ is finite, it divides $|N|$.
+  Let $G$ act transitively on $X$ and let $N\trianglelefteq G$. The common size of the $N$-orbits is $[N : N_x]$ for every $x \in X$, where $N_x = N \cap G_x$ is the stabiliser of $x$ in $N$. If $X$ is finite, the common size divides $|X|$; if $N$ is finite, it divides $|N|$.
 
-  Normality is needed: [[grp.actions.false-subgroup-orbits-equal-size]]. Equal sizes do not mean a single orbit: [[grp.actions.false-normal-subgroup-of-transitive-is-transitive]]. For the action on $G/K$, normality of the left factor $N$ therefore makes the $N$-orbits equally large.
+  Normality is needed: [[grp.actions.false-subgroup-orbits-equal-size]]. Equal sizes do not mean a single orbit: [[grp.actions.false-normal-subgroup-of-transitive-is-transitive]]. For any subgroup $K\le G$, in the action on $G/K$, normality of the left factor $N$ therefore makes the $N$-orbits equally large.
 source:
   path: lessons/groups/actions/03-transitive-and-regular.md
   first: 173
@@ -38,4 +38,4 @@ parts:
 requires:
 - atom: grp.actions.action
   capability: read
-  reason: Read the left action and its identity and composition laws.
+  reason: Restrict the given action to the normal subgroup.

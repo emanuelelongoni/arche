@@ -1,0 +1,28 @@
+id: dev.grp.cosets.product-formula.without-finiteness.check-03
+development: dev.grp.cosets.product-formula.without-finiteness
+about:
+  atom: grp.cosets.index-of-intersection
+capability: apply
+form: table
+question: |-
+  Work in $S_3$. For each pair of subgroups find $[H : H \cap K]$, find $[S_3 : K]$, and count the left cosets of $K$ that are **not** contained in $HK$.
+table:
+  columns: ["$[H : H \\cap K]$", "$[S_3 : K]$", "Cosets of $K$ not inside $HK$"]
+  rows:
+  - label: "$H = \\lbrace e, (1\\,2) \\rbrace$, $K = \\lbrace e, (1\\,3) \\rbrace$"
+    answers: [2, 3, 1]
+  - label: "$H = A_3$, $K = \\lbrace e, (1\\,3) \\rbrace$"
+    answers: [3, 3, 0]
+explanation: |-
+  *First pair.* $H \cap K = \lbrace e \rbrace$, so $[H : H \cap K] = 2$, and $[S_3 : K] = 6/2 = 3$. The two cosets that $H$ reaches are $eK = \lbrace e, (1\,3) \rbrace$ and $(1\,2)K = \lbrace (1\,2), (1\,2)(1\,3) \rbrace$; together they are $HK$, a set of four elements. The third coset of $K$ consists of the two elements of $S_3$ that are left over, and it is not inside $HK$. (Which two they are depends on the order in which you compose permutations, but the count does not.)
+
+  *Second pair.* $A_3 \cap K = \lbrace e \rbrace$, so $[H : H \cap K] = 3 = [S_3 : K]$, and the three cosets $hK$ with $h \in A_3$ are all the cosets of $K$. So $HK = S_3$ and no coset is left out.
+
+  The third column is always the second minus the first. It is $0$ exactly when $HK$ is the whole group.
+lean:
+  path: lean/Arche/Developments/ProductFormulaWithoutFiniteness/Check03.lean
+  declaration: Arche.Developments.ProductFormulaWithoutFiniteness.Check03.certificate
+  scope: "Decided in Equiv.Perm (Fin 3), with A₃ = alternatingGroup: the six table entries, |HK| = 4 for the first pair and HK = S₃ for the second. 'Cosets of K not inside HK' is the number of elements of G ⧸ K not of the form hK with h ∈ H; that a coset gK lies inside HK exactly when gK = hK for some h ∈ H is proved for any group, as is: uncovered cosets + [H : H ∩ K] = [G : K] when [G : K] is finite."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

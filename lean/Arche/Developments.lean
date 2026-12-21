@@ -48,3 +48,10 @@ import Arche.Developments.TorsorFibreOfMultiplication.Check06
 import Arche.Developments.TorsorFibreOfMultiplication.Check07
 import Arche.Developments.TorsorFibreOfMultiplication.Check08
 import Arche.Developments.TorsorFibreOfMultiplication.Check09
+import Arche.Developments.ProductFormulaWithoutFiniteness.Check01
+import Arche.Developments.ProductFormulaWithoutFiniteness.Check02
+import Arche.Developments.ProductFormulaWithoutFiniteness.Check03
+import Arche.Developments.ProductFormulaWithoutFiniteness.Check04
+import Arche.Developments.ProductFormulaWithoutFiniteness.Check05
+import Arche.Developments.ProductFormulaWithoutFiniteness.Check06
+import Arche.Developments.ProductFormulaWithoutFiniteness.Check07

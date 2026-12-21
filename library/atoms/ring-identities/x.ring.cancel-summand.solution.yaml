@@ -1,0 +1,47 @@
+id: x.ring.cancel-summand.solution
+kind: solution
+cluster: ring-identities
+status: draft
+title: Cancel by adding the opposite
+gist: The unknowns reappear after regrouping with the inverse.
+body: |-
+  *Answer*
+
+  The equality forces $a=b$ whatever $r$ is.
+
+  *Argument*
+
+  *Step 1.* $a=b$ follows by undoing one translation. Add $-r$ on the right of both sides. Associativity lets us group the two terms we want to remove:
+
+  $$(a+r)+(-r)=a+(r+(-r))=a+0=a.$$
+
+  The other side reduces to $b$ by the identical calculation. We only used addition, so no condition on multiplication by $r$ is involved. $\blacksquare$
+requires:
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Regroup three summands before using the additive inverse law.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: Argument
+steps:
+- id: s1
+  title: Undo the translation
+  output: $a=b$ follows by undoing one translation.
+hypotheses:
+- hypothesis: Addition is a group operation
+  used_in:
+  - s1
+- hypothesis: a+r=b+r
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/Axioms.lean
+  declaration: Arche.RingAxioms.cancel
+  scope: Apply the same translation to the equality, then associate and simplify.
+solves: x.ring.cancel-summand

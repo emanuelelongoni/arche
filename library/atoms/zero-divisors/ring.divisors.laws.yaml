@@ -2,8 +2,12 @@ id: ring.divisors.laws
 kind: explanation
 cluster: zero-divisors
 status: draft
-body: Quoted ring laws for this reading are a · 0 = 0 = 0 · a, b − c = 0 iff b = c, a(b − c) = ab
-  − ac and (b − c)a = ba − ca. Keep the multiplied side fixed.
+body: |-
+  In a ring we have $a\cdot 0=0=0\cdot a$ by [[x.ring.zero-products.solution]]. For subtraction, $b-c=0$ iff $b=c$. Adding $c$ to both sides recovers the equality.
+
+  Keep the multiplied side fixed. Distribute across $b+(-c)$ and use [[x.ring.one-minus.solution]] to carry the minus sign outside the product. This gives
+
+  $$a(b-c)=ab-ac,\qquad (b-c)a=ba-ca.$$
 source:
   path: library/evidence/zero-divisors.md
   original: true
@@ -12,3 +16,11 @@ requires:
 - atom: ring.divisors.ring
   capability: read
   reason: Use additive inverses and multiplication on either side.
+- atom: x.ring.zero-products.solution
+  capability: apply
+  reason: Obtain absorption on both sides by expanding a sum of zeros.
+- atom: x.ring.one-minus.solution
+  capability: apply
+  reason: Turn products with the opposite of c into the negatives of the corresponding products.
+title: Zero and subtraction in products
+gist: The side on which a fixed factor acts determines how to distribute it across a difference.

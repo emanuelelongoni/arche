@@ -1,0 +1,99 @@
+id: ring.seq.series.unit.geometric
+kind: proof
+cluster: sequence-rings
+status: draft
+title: Summing a geometric series formally
+gist: A finite geometric identity in each degree replaces analytic convergence.
+body: '*The idea*
+
+
+  A finite geometric sum leaves one error term. If that error starts in a higher degree than the coefficient
+  we want, it disappears from the calculation.
+
+
+  *The argument*
+
+
+  *Step 1.* An inverse forces the constant coefficient to be a unit. For f over a commutative ring R,
+  write $a_0$ for its constant coefficient. If fb=1, degree zero gives $a_0b_0=1$, and the reverse equality
+  follows by commutativity.
+
+
+  *Step 2.* When the constant coefficient is a unit we can reduce to a series of the form 1−g. Put $u=a_0^{-1}$
+  and $g=1-uf$. The constant coefficient of g is $1-ua_0=0$. Thus g has order at least one by [[ring.seq.series.order]],
+  including infinite order if g=0.
+
+
+  *Step 3.* Each coefficient of the geometric sum receives only finitely many contributions. Every nonzero
+  contribution to $g^k$ uses k positive indices, so its order is at least k. This bound holds even if
+  the power vanishes. Write $[x^n]S$ for the coefficient of $x^n$ in a series $S$. We can therefore define
+
+  $$h=1+g+g^2+\cdots,\qquad h_n=[x^n]S_n,\qquad S_n=\sum_{k=0}^n g^k.$$
+
+  Indeed every later power contributes zero through degree n. Thus h and $S_n$ agree at every index from
+  zero to n. For g=0 this simply gives h=1.
+
+
+  *Step 4.* The series hu inverts f. To compute degree n of $(1-g)h$ we only need h through degree n.
+  Replace h by $S_n$ and cancel adjacent powers:
+
+  $$(1-g)S_n=(1+g+\cdots+g^n)-(g+\cdots+g^{n+1})=1-g^{n+1}.$$
+
+  The last power vanishes in degree n, so the coefficient agrees with that of 1. This works at every degree.
+  Hence $(uf)h=1$, and commutativity gives both inverse equations. $\blacksquare$'
+source:
+  path: library/evidence/formal-series.md
+  original: true
+  first: 14
+  last: 14
+references: []
+requires:
+- atom: ring.seq.series
+  capability: apply
+  reason: Control the product through degree n using the partial sum through n.
+- atom: ring.seq.series.order
+  capability: apply
+  reason: Treat the vanishing error and positive-order errors with the same bound.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Necessity
+  output: An inverse forces the constant coefficient to be a unit.
+  after: []
+- id: s2
+  title: Normalisation
+  output: When the constant coefficient is a unit we can reduce to a series of the form 1−g.
+  after: []
+- id: stability
+  title: Stabilisation
+  output: Each coefficient of the geometric sum receives only finitely many contributions.
+  after:
+  - s2
+- id: s3
+  title: Cancellation
+  output: The series hu inverts f.
+  after:
+  - s2
+  - stability
+hypotheses:
+- hypothesis: R is a commutative ring with identity
+  used_in:
+  - s1
+  - s2
+  - stability
+  - s3
+- hypothesis: f belongs to R⟦x⟧
+  used_in:
+  - s1
+  - s2
+  - stability
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/FormalSeries.lean
+  declaration: Arche.FormalSeries.geometricUnit
+  scope: The normalisation, finite stabilisation using order bounds, and telescoping identity in telescope.
+proves: ring.seq.series.unit

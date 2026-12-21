@@ -3,21 +3,59 @@ kind: statement
 cluster: cosets
 status: draft
 body: |-
-  **Theorem (the order of a coset).** Let $N \trianglelefteq G$ and $g \in G$.
+  *1. Which powers lie in the subgroup*
 
-  1. For every integer $k$, $(gN)^k = N$ if and only if $g^k \in N$. So the order of $gN$ in $G/N$ is the least $k \ge 1$ with $g^k \in N$, and it is infinite if there is no such $k$. When it is finite, $g^m \in N$ exactly when $|gN|$ divides $m$.
-  2. If $g$ has finite order, then $|gN|$ divides $|g|$.
-  3. If $[G:N] = n$ is finite, then $|gN|$ divides $n$, and so $g^n \in N$ for every $g \in G$. Only the index needs to be finite: $G$ and $N$ may be infinite.
+  Let $N \trianglelefteq G$ and $g \in G$. For every integer $k$, $(gN)^k = N$ if and only if $g^k \in N$. So the order of $gN$ in $G/N$ is the least $k \ge 1$ with $g^k \in N$, and it is infinite if there is no such $k$. When it is finite, $g^m \in N$ exactly when $|gN|$ divides $m$.
 
-  The coset $gN$ may have finite order while $g$ has infinite order (in $\mathbb{Z}/n\mathbb{Z}$, every coset). Normality cannot be dropped from part 3: a subgroup of index $n$ that is not normal need not contain $g^n$ (Exercise 8).
+  *2. The order of the element*
+
+  Let $N \trianglelefteq G$ and $g \in G$. If $g$ has finite order, then $|gN|$ divides $|g|$.
+
+  *3. The index*
+
+  Let $N \trianglelefteq G$. If $[G:N] = n$ is finite, then $|gN|$ divides $n$, and so $g^n \in N$ for every $g \in G$. Only the index needs to be finite: $G$ and $N$ may be infinite.
+
+  *Remarks*
+
+  The coset $gN$ may have finite order while $g$ has infinite order (in $\mathbb{Z}/n\mathbb{Z}$, every coset). Normality cannot be dropped from part 3: a subgroup of index $n$ that is not normal need not contain $g^n$ ([[grp.cosets.false-index-power-lands]]).
 source:
   path: lessons/groups/cosets/11-quotient-group.md
   first: 200
   last: 208
-references: []
+references:
+- grp.cosets.false-index-power-lands
 relations:
 - relation: contrasts-with
   target: grp.cosets.power-lands-in-finite-index
   reason: For any subgroup of index n some power g^k with 1 ≤ k ≤ n lies in it; for a normal subgroup
-    of index n the fixed power g^n always does. Exercise 8 shows that g^n can fail to lie in a subgroup
-    of index n that is not normal.
+    of index n the fixed power g^n always does. The claim refuted in grp.cosets.false-index-power-lands
+    is that g^n lies in every subgroup of index n, normal or not.
+- relation: contrasts-with
+  target: grp.cosets.false-index-power-lands
+  reason: The claim refuted there is part 3 with the word normal removed.
+title: The order of a coset
+gist: In $G/N$ the order of $gN$ is the least positive $k$ with $g^k \in N$; it divides $|g|$ when that
+  is finite, and $[G:N]$ when that is finite.
+parts:
+- id: powers
+  title: 1. Which powers lie in the subgroup
+  reason: It turns the order of a coset into a question about the powers of one element of $G$.
+- id: element
+  title: 2. The order of the element
+- id: index
+  title: 3. The index
+  reason: This is the part that needs $G/N$ to be a group, and the one that fails for a subgroup that
+    is not normal.
+- id: remarks
+  title: Remarks
+requires:
+- atom: grp.cosets.quotient-group
+  capability: state
+  reason: The order is taken in the group $G/N$, whose identity is the coset $N$.
+- atom: grp.foundations.order-of-element
+  capability: state
+  reason: The statement applies the definition of order to the element $gN$ of $G/N$ and compares it with
+    the order of $g$ in $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part 3 assumes that the index of $N$ is finite and says nothing of the orders of $G$ and $N$.

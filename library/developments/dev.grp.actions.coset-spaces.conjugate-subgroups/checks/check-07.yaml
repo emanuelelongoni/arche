@@ -1,0 +1,29 @@
+id: dev.grp.actions.coset-spaces.conjugate-subgroups.check-07
+development: dev.grp.actions.coset-spaces.conjugate-subgroups
+about:
+  atom: grp.actions.coset-actions-isomorphic-iff-conjugate
+capability: apply
+form: table
+question: |-
+  The Klein four-group $V_4 = \lbrace e, a, b, c \rbrace$ is abelian. How many transitive actions has it, up to isomorphism, on each number of points, and how many in all?
+table:
+  columns: ['Transitive actions up to isomorphism']
+  rows:
+  - label: 'On $1$ point'
+    answers: [1]
+  - label: 'On $2$ points'
+    answers: [3]
+  - label: 'On $4$ points'
+    answers: [1]
+  - label: 'In all, on any number of points'
+    answers: [5]
+explanation: |-
+  The group is abelian, so each subgroup is alone in its conjugacy class, and the transitive actions up to isomorphism correspond to the subgroups, with the number of points equal to the index.
+
+  A subgroup of $V_4$ has order $1$, $2$ or $4$. There is one of order $4$, the group itself, of index $1$. A subgroup of order $2$ consists of $e$ and one element of order $2$, and there are three such elements, so there are three, namely $\langle a \rangle$, $\langle b \rangle$ and $\langle c \rangle$, each of index $2$. There is one of order $1$, of index $4$. That is five subgroups. No subgroup has index $3$ or index greater than $4$, so there are no other transitive actions.
+
+  The three actions on $2$ points are pairwise not isomorphic, although their stabilisers are isomorphic groups.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified, for a Klein four-group (for instance Multiplicative (ZMod 2 × ZMod 2)): it has exactly 5 subgroups, of which exactly 1 has index 1, 3 have index 2 and 1 has index 4; each subgroup equals each of its conjugates. With part 3 of grp.actions.coset-actions-isomorphic-iff-conjugate these give the numbers of transitive actions up to isomorphism."

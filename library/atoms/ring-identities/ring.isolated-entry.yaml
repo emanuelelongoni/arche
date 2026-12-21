@@ -5,10 +5,18 @@ status: draft
 title: One free corner entry
 gist: Allowing only the upper right entry to vary produces an additive copy of the real line inside three by
   three matrices.
-body: For a real number $a$ let $N(a)$ be the real three by three matrix with entry $a$ at position $(1,3)$
-  and zero elsewhere. The zero matrix is $N(0)$ and $N(a)-N(b)=N(a-b)$. A product vanishes because a nonzero
-  contribution would require column three of the first factor to meet a nonzero third row in the second. Hence
-  the family is closed under multiplication and inherits associativity and distributivity.
+body: |-
+  Let the upper right entry of a real three by three matrix vary freely and set all other entries to zero:
+
+  $$N(a)=\begin{pmatrix}0&0&a\\0&0&0\\0&0&0\end{pmatrix}.$$
+
+  The free entry records the whole matrix. In particular $N(0)$ is zero and $N(a)-N(b)=N(a-b)$, so these matrices form an additive subgroup.
+
+  In a product, only the third column of the first matrix could contribute. Each entry in that column multiplies an entry from the third row of the next matrix, which is zero. Thus
+
+  $$N(a)N(b)=\begin{pmatrix}0&0&0\\0&0&0\\0&0&0\end{pmatrix}=N(0).$$
+
+  Closure lets us inherit associativity and distributivity. In particular, even the nonzero matrix $N(1)$ has square zero.
 requires:
 - atom: ring.divisors.matrices
   capability: apply

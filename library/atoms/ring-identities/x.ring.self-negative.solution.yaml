@@ -7,11 +7,17 @@ gist: There are just two possible inputs to the inverse operation.
 body: |-
   *Answer*
 
-  Take the integers modulo two with their usual sum and product.
+  The one-element ring works because its only element is zero. To see the same phenomenon with two distinct elements, take the integers modulo two.
 
   *Argument*
 
-  *Step 1.* The two distinct residue classes are both self-opposite. Congruence modulo two respects sums and products, so the ring laws descend from the integers. The class of zero is its own negative, and $1+1$ represents zero. Thus one is also its own negative. This exhausts the ring. $\blacksquare$
+  *Step 1.* Both residue classes are their own negatives. Keep only the parity of an integer. Replacing $x$ by $x+2k$ changes $x+y$ by $2k$ and $xy$ by $2ky$. These are even, and exchanging the inputs gives the same conclusion for changes to $y$. Thus sums and products of classes are well defined. Reducing the integer ring identities modulo two now gives those identities for classes.
+
+  The classes of zero and one are distinct because their difference is odd. Every integer is even or odd, so it remains only to check
+
+  $$[0]+[0]=[0],\qquad [1]+[1]=[2]=[0].$$
+
+  In each case the element added to itself gives zero, exactly the defining test for its own negative. $\blacksquare$
 requires:
 - atom: ring.divisors.ring
   capability: apply
@@ -28,7 +34,7 @@ parts:
 steps:
 - id: s1
   title: Check the model
-  output: The two distinct residue classes are both self-opposite.
+  output: Both residue classes are their own negatives.
 hypotheses:
 - hypothesis: The modulus is two
   used_in:
@@ -36,9 +42,13 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/Axioms.lean
   declaration: Arche.RingAxioms.binary
-  scope: Exhaust the two elements of the nontrivial ring ZMod 2.
+  scope: The two classes in ZMod 2 are distinct and exhaustion shows that every class is self-opposite.
 solves: x.ring.self-negative
 relations:
 - relation: illuminates
   target: grp.foundations.eg-symmetric-difference
-  reason: Symmetric difference also makes every input self-opposite, while the two residues supply multiplication as well.
+  reason: Symmetric difference also makes every input self-opposite, while the two residues supply multiplication
+    as well.
+- relation: illuminates
+  target: ring.witt.zero
+  reason: The singleton offers the degenerate answer before the two-class example.

@@ -11,9 +11,17 @@ body: |-
 
   *Argument*
 
-  *Step 1.* A proposed left identity $D(x,y)$ must have $x=y=0$. Write $D(a,b)$ for the matrix with both columns given by $a,b$. By [[ring.equal-columns]], $D(x,y)D(a,b)=D(x(a+b),y(a+b))$. Taking $(a,b)=(0,1)$ forces $x=0$ from the first row. Taking $(1,0)$ forces $y=0$ from the second.
+  *Step 1.* A proposed left identity $D(x,y)$ must have $x=y=0$. Write $D(a,b)$ for the matrix with common column $(a,b)$ written vertically. In [[ring.equal-columns]] the entries of the right factor contribute only through their sum:
 
-  *Step 2.* The zero matrix fails the left identity law. Its product with $D(1,0)$ is zero, whereas the required first entry is one. $\blacksquare$
+  $$D(x,y)D(a,b)=D(x(a+b),y(a+b)).$$
+
+  Choose $(a,b)=(0,1)$. The first entry must then be $0$, forcing $x=0$. With $(a,b)=(1,0)$ the second row must be zero, forcing $y=0$.
+
+  *Step 2.* The zero matrix fails the left identity law. The only candidate left is $D(0,0)$. Yet
+
+  $$D(0,0)D(1,0)=D(0,0)\ne D(1,0).$$
+
+  Thus it fails on one of the very inputs used to determine it. $\blacksquare$
 requires:
 - atom: ring.equal-columns
   capability: apply

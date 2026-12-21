@@ -2,8 +2,10 @@ id: ring.divisors.ring
 kind: definition
 cluster: zero-divisors
 status: draft
-body: Use an additive abelian group R with associative multiplication, both distributive laws and a two-sided
-  identity 1. Allow 1 = 0. No commutativity of multiplication is assumed.
+body: |-
+  Use an additive abelian group R with associative multiplication, both distributive laws and a two-sided identity 1. Allow 1 = 0. No commutativity of multiplication is assumed.
+
+  For instance, in the integers the two ways to evaluate $3(2+4)$ give $18$ and $6+12$. The distributive law requires agreement for every choice of the three inputs.
 source:
   path: library/sources/R.p009-012.ring.json
   part: ring
@@ -13,7 +15,7 @@ references:
 requires:
 - atom: grp.foundations.abelian-group
   capability: read
-  reason: Interpret the commuting addition law and its inverses when checking the distributive axioms.
+  reason: Read addition as a group operation before asking how multiplication distributes over it.
 relations:
 - target: ring.one-sided-identity
   relation: specialises

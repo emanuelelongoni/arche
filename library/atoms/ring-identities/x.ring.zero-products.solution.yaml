@@ -7,13 +7,21 @@ gist: Distributing over two copies of zero makes a summand available for cancell
 body: |-
   *Answer*
 
-  Both products are zero.
+  Zero absorbs every factor on either side.
 
   *Argument*
 
-  *Step 1.* $a0=0$. Use $0+0=0$ to write $a0+a0=a(0+0)=a0=0+a0$. Cancel the common last summand by [[grp.foundations.cancellation-right]] in the additive group.
+  *Step 1.* $a0=0$. To make a cancellable term appear, replace zero by $0+0$ inside the product. Distributing gives
 
-  *Step 2.* $0a=0$. Change the side on which we distribute. Now $0a+0a=(0+0)a=0a=0+0a$, and the same cancellation removes $0a$. $\blacksquare$
+  $$a0+a0=a(0+0)=a0=0+a0.$$
+
+  Both ends have the same last summand. In the additive group [[grp.foundations.cancellation-right]] removes it, leaving $a0=0$.
+
+  *Step 2.* $0a=0$. There is no reason to exchange the factors. Instead, put the doubled zero in the first factor and use the other distributive law:
+
+  $$0a+0a=(0+0)a=0a=0+0a.$$
+
+  Cancelling $0a$ on the right proves the second assertion. $\blacksquare$
 requires:
 - atom: grp.foundations.cancellation-right
   capability: apply
@@ -37,8 +45,6 @@ steps:
 - id: s2
   title: Put zero on the left
   output: $0a=0$.
-  after:
-  - s1
 hypotheses:
 - hypothesis: R has both distributive laws and an additive group
   used_in:
@@ -48,8 +54,8 @@ lean:
   path: lean/Arche/Lessons/Rings/Axioms.lean
   declaration: Arche.RingAxioms.absorb
   scope: Distribute over zero plus zero and use additive cancellation in each orientation.
-techniques:
-- atom: tech.expand-and-cancel
-  citation: Expand the doubled zero and cancel a common final summand.
-  span: whole
 solves: x.ring.zero-products
+relations:
+- relation: illuminates
+  target: ring.divisors.laws
+  reason: This proves the two absorption identities used when simplifying products of differences.

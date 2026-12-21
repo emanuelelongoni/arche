@@ -3,12 +3,20 @@ kind: example
 cluster: ring-identities
 status: draft
 title: A vanishing second row
-gist: The product formula explains why the pattern of a zero final row survives multiplication.
-body: For real $a,b$, let $T(a,b)$ denote the two by two matrix with first row $(a,b)$ and second row $(0,0)$.
-  Under ordinary matrix operations the family is an associative ring without any identity requirement. Indeed,
-  setting both parameters to zero gives zero. Addition adds corresponding parameters and negation changes both
-  signs. Row by column multiplication gives $T(a,b)T(x,y)=T(ax,ay)$, so products stay in the family. Associativity
-  and both distributive laws restrict from the ambient matrix ring.
+gist: The first entry of the left matrix determines how its product scales the entire top row of the right
+  matrix.
+body: |-
+  Take all real matrices of the form
+
+  $$T(a,b)=\begin{pmatrix}a&b\\ 0&0\end{pmatrix}.$$
+
+  A zero row on the left stays zero in every product. For the top row, the coefficient $b$ multiplies the zero row on the right, so it contributes nothing:
+
+  $$T(a,b)T(x,y)=\begin{pmatrix}ax+b\cdot0&ay+b\cdot0\\0&0\end{pmatrix}=T(ax,ay).$$
+
+  For instance $T(2,7)T(3,4)=T(6,8)$, whereas the reverse product is $T(6,21)$. These matrices do not commute.
+
+  The first rows add as pairs of real numbers, with zero pair $(0,0)$ and negatives $(-a,-b)$. Together with the product calculation this gives a ring under the inherited operations, without assuming an identity.
 requires:
 - atom: ring.divisors.matrices
   capability: apply

@@ -11,6 +11,8 @@ body: |-
   properties. To say e is the unique left identity is to require the left
   law and to require every element satisfying that law to equal e.
   An identity is strictly one-sided when it satisfies just one of these two laws.
+
+  In the integers, $1$ passes both tests. To rule out $2$ as a left identity, one input suffices because $2\cdot 3=6$ differs from $3$.
 source:
   path: library/evidence/unique-left-identity.md
   original: true
@@ -20,5 +22,4 @@ gist: The order of the factors determines which identity law a candidate must pa
 requires:
 - atom: grp.foundations.abelian-group
   capability: read
-  reason: Interpret the commuting addition law and its inverses when checking rings without a multiplicative
-    identity.
+  reason: The inverse of each summand must still exist even if no element serves as a multiplicative identity.

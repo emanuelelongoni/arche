@@ -7,11 +7,15 @@ gist: The unknowns reappear after regrouping with the inverse.
 body: |-
   *Answer*
 
-  The equality forces $a=b$ even if $r$ is zero.
+  The equality forces $a=b$ whatever $r$ is.
 
   *Argument*
 
-  *Step 1.* The translated equality reduces to $a=b$. Add $-r$ on the right of both sides. Associativity gives $a+(r+(-r))=b+(r+(-r))$. Each parenthesis is zero, so the additive identity law gives the result. $\blacksquare$
+  *Step 1.* $a=b$ follows by undoing one translation. Add $-r$ on the right of both sides. Associativity lets us group the two terms we want to remove:
+
+  $$(a+r)+(-r)=a+(r+(-r))=a+0=a.$$
+
+  The other side reduces to $b$ by the identical calculation. We only used addition, so no condition on multiplication by $r$ is involved. $\blacksquare$
 requires:
 - atom: ring.divisors.ring
   capability: apply
@@ -28,7 +32,7 @@ parts:
 steps:
 - id: s1
   title: Undo the translation
-  output: The translated equality reduces to $a=b$.
+  output: $a=b$ follows by undoing one translation.
 hypotheses:
 - hypothesis: Addition is a group operation
   used_in:

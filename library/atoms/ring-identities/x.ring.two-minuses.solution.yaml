@@ -11,9 +11,17 @@ body: |-
 
   *Argument*
 
-  *Step 1.* $(-a)(-b)+a(-b)=0$. The common right factor lets us collect the two terms into $(-a+a)(-b)=0(-b)$, which vanishes by [[x.ring.zero-products.solution]].
+  *Step 1.* $(-a)(-b)+a(-b)=0$. The two left factors are opposites. To exploit that fact we must retain their common right factor, including its sign:
 
-  *Step 2.* $(-a)(-b)=ab$. By [[x.ring.one-minus.solution]], $a(-b)=-(ab)$. Hence $ab+a(-b)=0$ too. Cancel the common last term from the two zero sums. $\blacksquare$
+  $$(-a)(-b)+a(-b)=(-a+a)(-b)=0(-b)=0.$$
+
+  The last equality uses [[x.ring.zero-products.solution]].
+
+  *Step 2.* $(-a)(-b)=ab$. The second summand is $-(ab)$ by [[x.ring.one-minus.solution]]. Thus we have two ways to write zero:
+
+  $$(-a)(-b)+a(-b)=0=ab+a(-b).$$
+
+  Right cancellation in the additive group gives the result. $\blacksquare$
 requires:
 - atom: x.ring.zero-products.solution
   capability: apply
@@ -51,8 +59,4 @@ lean:
   path: lean/Arche/Lessons/Rings/Axioms.lean
   declaration: Arche.RingAxioms.both
   scope: Combine opposite first factors before identifying the second summand.
-techniques:
-- atom: tech.expand-and-cancel
-  citation: Expand the vanishing product and cancel the repeated negative term.
-  span: whole
 solves: x.ring.two-minuses

@@ -3,12 +3,20 @@ kind: example
 cluster: ring-identities
 status: draft
 title: Two equal columns
-gist: The product formula explains why the pattern of equal columns survives multiplication.
-body: For real $a,b$, let $D(a,b)$ denote the two by two matrix with both columns equal to the column with
-  entries $a,b$ in that order. Under ordinary matrix operations the family is an associative ring without any
-  identity requirement. Indeed, setting both parameters to zero gives zero. Addition adds corresponding parameters
-  and negation changes both signs. Row by column multiplication gives $D(a,b)D(x,y)=D(a(x+y),b(x+y))$, so products
-  stay in the family. Associativity and both distributive laws restrict from the ambient matrix ring.
+gist: Multiplying on the right scales both copies of a column by the sum of two entries.
+body: |-
+  For real $a,b$ write
+
+  $$D(a,b)=\begin{pmatrix}a&a\\ b&b\end{pmatrix}.$$
+
+  To see why these matrices form a ring without requiring an identity, first look at the columns. Adding or subtracting two matrices with equal columns leaves the columns equal. In particular $D(0,0)$ is zero and $-D(a,b)=D(-a,-b)$.
+
+  For a product, each row of the first factor meets the same column twice. Thus
+
+  $$D(a,b)D(x,y)=\begin{pmatrix}ax+ay&ax+ay\\ bx+by&bx+by\end{pmatrix}
+  =D(a(x+y),b(x+y)).$$
+
+  For example, $D(2,3)D(4,-1)=D(6,9)$. The product stays in the family, so associativity and both distributive laws restrict from the full matrix ring.
 requires:
 - atom: ring.divisors.matrices
   capability: apply

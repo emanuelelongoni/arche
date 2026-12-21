@@ -7,15 +7,23 @@ gist: A candidate on the right scales both entries of the common column by the s
 body: |-
   *Idea*
 
-  Find the scale by testing one nonzero entry, then check every column.
+  A right identity must preserve a column with a nonzero entry. Testing a column starting with one reveals the scale directly. We then have to check that this same scale works on every column.
 
   *Argument*
 
-  *Step 1.* $D(x,y)$ is a right identity exactly when $x+y=1$. By [[ring.equal-columns]], $D(a,b)D(x,y)=D(a(x+y),b(x+y))$. The input $D(1,0)$ forces $x+y=1$. Conversely this equation leaves both entries unchanged for all $a,b$.
+  *Step 1.* $D(x,y)$ is a right identity exactly when $x+y=1$. Use the product formula from [[ring.equal-columns]]:
 
-  *Step 2.* There are infinitely many right identities. Each real $t$ gives $D(t,1-t)$, and the top left entry recovers $t$.
+  $$D(a,b)D(x,y)=D(a(x+y),b(x+y)).$$
 
-  *Step 3.* The product depends on the order. Both $D(1,0)$ and $D(0,1)$ act as right identities. Their product in either order equals the first factor, which differs between the two orders. $\blacksquare$
+  The first entry of $D(1,0)$ must stay one. That forces $x+y=1$, and conversely this equation leaves both entries unchanged for every $a,b$.
+
+  *Step 2.* There are infinitely many right identities. The constraint fixes $y$ once $x$ has been chosen but leaves $x$ free. Every real $t$ gives the right identity $D(t,1-t)$, and reading the top left entry recovers $t$. Distinct real parameters therefore give distinct matrices.
+
+  *Step 3.* The product depends on the order. Both $D(1,0)$ and $D(0,1)$ pass the sum test. Each acts as a right identity, so
+
+  $$D(1,0)D(0,1)=D(1,0),\qquad D(0,1)D(1,0)=D(0,1).$$
+
+  The first entries differ. Two right identities suffice for this argument, regardless of how many others there are. $\blacksquare$
 requires:
 - atom: ring.equal-columns
   capability: apply
@@ -45,7 +53,7 @@ steps:
   title: Reverse two identities
   output: The product depends on the order.
   after:
-  - s2
+  - s1
 hypotheses:
 - hypothesis: The parameters range over the real numbers
   used_in:

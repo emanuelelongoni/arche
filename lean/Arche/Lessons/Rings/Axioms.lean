@@ -37,7 +37,7 @@ theorem multiples (a b : R) (m n : ℤ) :
     (m • a) * (n • b) = (m*n) • (a*b) := by
   rw [smul_mul_assoc, mul_smul_comm, mul_smul]
 
-theorem binary : ∀ a : ZMod 2, a = -a := by
+theorem binary : (0 : ZMod 2) ≠ 1 ∧ ∀ a : ZMod 2, a = -a := by
   decide
 end Signs
 
@@ -47,11 +47,14 @@ variable {R : Type*} [NonUnitalRing R]
 theorem meet (l r : R) (hl : ∀ a, l*a = a) (hr : ∀ a, a*r = a) : l = r :=
   (hr l).symm.trans (hl r)
 
-theorem division [Nontrivial R] (e : R) (right : ∀ a, a*e = a)
+theorem division (e : R) (right : ∀ a, a*e = a)
     (inv : ∀ a : R, a ≠ 0 → ∃ b, b*a = e) :
     (∀ a, e*a = a) ∧ ∀ a : R, a ≠ 0 → ∃ b, b*a = e ∧ a*b = e := by
+  by_cases trivialRing : ∀ x : R, x = 0
+  · exact ⟨fun a => (trivialRing (e*a)).trans (trivialRing a).symm,
+           fun a ha => (ha (trivialRing a)).elim⟩
   have ne : e ≠ 0 := by
-    obtain ⟨a, ha⟩ := exists_ne (0 : R)
+    obtain ⟨a, ha⟩ := not_forall.mp trivialRing
     intro he
     exact ha ((right a).symm.trans (by rw [he, mul_zero]))
   have left (a : R) : e*a = a := by
@@ -126,14 +129,18 @@ theorem topMul (a b x y : ℝ) : T a b * T x y = T (a*x) (a*y) := by
   fin_cases i <;> fin_cases j <;> simp [T, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem topSides : (∀ a b, T 1 0 * T a b = T a b) ∧
-    ¬ ∃ x y, ∀ a b, T a b * T x y = T a b := by
-  constructor
+    (¬ ∃ x y, ∀ a b, T a b * T x y = T a b) ∧
+    T 1 0 * T 0 1 ≠ T 0 1 * T 1 0 := by
+  refine ⟨?_, ?_, ?_⟩
   · intro a b
     rw [topMul, one_mul, one_mul]
   · rintro ⟨x,y,h⟩
     have eq := h 0 1
     rw [topMul, zero_mul, zero_mul] at eq
     exact zero_ne_one (α := ℝ) (congrArg (fun A : M => A 0 1) eq)
+  · intro h
+    rw [topMul, topMul, one_mul, one_mul, zero_mul, zero_mul] at h
+    exact one_ne_zero (α := ℝ) (congrArg (fun A : M => A 0 1) h)
 
 def N (a : ℝ) : Matrix (Fin 3) (Fin 3) ℝ := !![0,0,a;0,0,0;0,0,0]
 

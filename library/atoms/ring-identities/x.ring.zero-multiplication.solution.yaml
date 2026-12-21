@@ -13,7 +13,11 @@ body: |-
 
   *Step 1.* The family contains zero and a nonzero matrix and is closed under addition and negatives. In the notation of [[ring.isolated-entry]], the free entry adds and negates as a real number, and $N(1)$ differs from $N(0)$.
 
-  *Step 2.* Every product is the zero matrix. The only possible term in a row by column sum uses the third row of the right factor, which vanishes. Products therefore belong to the family and the ring laws restrict from the ambient matrices.
+  *Step 2.* Every product is the zero matrix. The only possible term in a row by column sum uses the third row of the right factor, which vanishes. Thus for all real $a,b$,
+
+  $$N(a)N(b)=N(0).$$
+
+  Products therefore belong to the family and the ring laws restrict from the ambient matrices.
 
   *Step 3.* No element acts as an identity. Every candidate sends $N(1)$ to zero by left multiplication, so none can fix it. $\blacksquare$
 requires:
@@ -36,12 +40,11 @@ steps:
 - id: s2
   title: Multiply two members
   output: Every product is the zero matrix.
-  after:
-  - s1
 - id: s3
   title: Exclude an identity
   output: No element acts as an identity.
   after:
+  - s1
   - s2
 hypotheses:
 - hypothesis: The only free real entry is in position (1,3)

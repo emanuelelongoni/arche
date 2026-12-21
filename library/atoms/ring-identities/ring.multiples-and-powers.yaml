@@ -7,13 +7,33 @@ gist: A zero count gives the neutral element of the operation being repeated.
 body: |-
   *Addition*
 
-  Let $R$ be a ring with identity. Subtraction means $a-b=a+(-b)$. For subsets $X,Y$ of $R$, put $X+Y=\{x+y\mid x\in X,\ y\in Y\}$. This set is empty if either input is empty, because a sum needs a choice from each.
+  Let $R$ be a ring with identity. Subtraction means $a-b=a+(-b)$. For subsets $X,Y$ of $R$, put
 
-  For $n>0$ the multiple $na$ adds $n$ copies of $a$. Set $0a=0$ and $(-n)a=-(na)$. Under [[grp.foundations.integer-powers]] the additive group supplies these conventions and $(m+n)a=ma+na$ for integers $m,n$.
+  $$X+Y=\{x+y\mid x\in X,\ y\in Y\}.$$
+
+  This set is empty if either input is empty, because a sum needs a choice from each. In the integers, $\{1,2\}+\{3,4\}=\{4,5,6\}$. The sum $5$ occurs twice but names just one element of the set.
+
+  For a positive integer $n$, the multiple $na$ adds $n$ copies of $a$. Set $(-n)a=-(na)$. With no copies to add we take the additive identity,
+
+  $$0_{\mathbb Z}a=0_R.$$
+
+  Here the count is an integer and the result belongs to $R$. Multiplying two elements of $R$ to obtain $0_R a=0_R$ is a separate theorem, proved in [[x.ring.zero-products.solution]].
+
+  The additive group is abelian. Consequently [[grp.foundations.integer-powers]] and the additive forms of [[grp.foundations.laws-of-exponents]] give, for integers $m,n$,
+
+  $$(m+n)a=ma+na,\qquad m(na)=(mn)a,\qquad n(a+b)=na+nb.$$
+
+  For example, $(-2)(3a)=-(3a+3a)=(-6)a$. No multiplicative inverse of $a$ is needed.
 
   *Multiplication*
 
-  Use $a^0=1$ even at $a=0$, and $a^{n+1}=a^n a$ for natural $n$. The law $a^{m+n}=a^m a^n$ for natural exponents comes from [[grp.foundations.powers-in-a-monoid]]. To extend it to all integers, require a two-sided inverse $u$ with $au=ua=1$. Then $a$ is called a unit and $a^{-n}=u^n$ for $n>0$. The integer exponent law is [[grp.foundations.laws-of-exponents]] applied in the group supplied by [[grp.foundations.units-of-a-monoid]]. No inverse is needed to form a negative multiple.
+  The empty product is the multiplicative identity. Use $a^0=1_R$ even at $a=0_R$, and $a^{n+1}=a^n a$ for natural $n$. The law $a^{m+n}=a^m a^n$ for natural exponents comes from [[grp.foundations.powers-in-a-monoid]].
+
+  To allow negative exponents we require a unit, an element $a$ with a two-sided inverse $u$. This choice is unique. If $v$ also satisfies both inverse laws, then
+
+  $$u=u(av)=(ua)v=v.$$
+
+  For $n>0$ put $a^{-n}=u^n$. The exponent law extends to all integers by applying the group laws of exponents in [[grp.foundations.units-of-a-monoid]]. In the integers $-3$ is a perfectly good multiple of $3$, but $3^{-1}$ does not exist there.
 requires:
 - atom: ring.divisors.ring
   capability: read
@@ -39,3 +59,7 @@ parts:
   title: Addition
 - id: multiplication
   title: Multiplication
+relations:
+- relation: illuminates
+  target: x.ring.zero-products.solution
+  reason: Distinguish a count of zero summands from a ring product with a zero factor.

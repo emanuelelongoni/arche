@@ -3,15 +3,19 @@ kind: solution
 cluster: ring-identities
 status: draft
 title: One product with two readings
-gist: Evaluating a single product in both orders of reasoning compares the candidates.
+gist: Multiplying the left candidate by the right one lets each identity law determine the same product.
 body: |-
   *Answer*
 
-  Yes. They coincide and hence each is a two-sided identity.
+  Yes. The two elements coincide and each is a two-sided identity.
 
   *Argument*
 
-  *Step 1.* $l=r$. Choose the order $lr$ so that both laws apply. The right identity gives $lr=l$ and the left identity gives $lr=r$. $\blacksquare$
+  *Step 1.* $l=r$. We can simplify $l$ only when it is on the left and $r$ only when it is on the right. This singles out $lr$, not $rl$. Since $r$ fixes every element on its left and $l$ fixes every element on its right,
+
+  $$l=lr=r.$$
+
+  No pre-existing two-sided identity was needed. $\blacksquare$
 requires:
 - atom: ring.one-sided-identity
   capability: apply
@@ -41,3 +45,8 @@ lean:
   declaration: Arche.RingAxioms.meet
   scope: Compare the same product using only the two one-sided hypotheses.
 solves: x.ring.opposite-identities
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: Evaluate lr using the left law and then the right law.
+  span:
+  - s1

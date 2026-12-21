@@ -7,17 +7,32 @@ gist: Each fixed factor makes multiplication additive in the other variable.
 body: |-
   *Idea*
 
-  An additive map preserves integer multiples. Use this once for each factor.
+  A fixed right factor allows sums to be collected on the left. A fixed left factor gives the other distributive law. Using one at a time leaves the ring factors in their original order.
 
   *Argument*
 
-  *Step 1.* $(ma)(nb)=m(a(nb))$. Right multiplication by $nb$ preserves sums by distributivity. It therefore preserves repeated sums, zero and additive inverses, covering all signs of $m$.
+  *Step 1.* $(ma)(nb)=m(a(nb))$. Fix $c=nb$. For positive $m$, each copy of $a$ contributes one copy of $ac$ by distributivity. For instance,
 
-  *Step 2.* The product equals $(mn)(ab)$. Left multiplication by $a$ also preserves sums, so $a(nb)=n(ab)$. Combining the repeated additions gives $m(n(ab))=(mn)(ab)$ in the additive group. $\blacksquare$
+  $$(a+a+a)c=ac+ac+ac.$$
+
+  For count zero, $(0+0)c=0c+0c$ also equals $0c$, so cancellation gives $0c=0$. For a negative count write $m=-k$ with $k>0$. To see what the minus sign does, add back the positive product:
+
+  $$(-(ka))c+(ka)c=(-(ka)+ka)c=0c=0.$$
+
+  Thus $(-(ka))c=-((ka)c)=-(k(ac))$, as required.
+
+  *Step 2.* The product equals $(mn)(ab)$. Now keep $a$ fixed. The law $a(x+y)=ax+ay$ expands every positive count in the second factor. The calculation $a(0+0)=a0+a0$ gives $a0=0$ by cancellation. Then $a(-x)+ax=a0=0$ deals with negative counts. Hence $a(nb)=n(ab)$ and
+
+  $$(ma)(nb)=m(a(nb))=m(n(ab))=(mn)(ab).$$
+
+  The final equality uses the third law of [[grp.foundations.laws-of-exponents]] on the additive group, with inner count $n$ and outer count $m$. $\blacksquare$
 requires:
 - atom: ring.multiples-and-powers
   capability: apply
   reason: Combine signed repetitions of the same product in the additive group.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Use the power-of-a-power law additively to multiply the two signed counts.
 source:
   path: library/evidence/ring-axioms.md
   original: true
@@ -41,7 +56,11 @@ hypotheses:
   used_in:
   - s1
   - s2
-- hypothesis: m and n are integers
+- hypothesis: m is an integer
+  used_in:
+  - s1
+  - s2
+- hypothesis: n is an integer
   used_in:
   - s1
   - s2

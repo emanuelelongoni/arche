@@ -11,15 +11,17 @@ body: |-
   *Argument*
 
   Keep the terms $be-b$ together.
-  End the candidate with +e so that its product with a contributes +a.
+  Add $e$ so that multiplication on the right by $a$ contributes $+a$.
 
-  *Step 1.* The candidate acts as a left identity. For arbitrary b and every a, distributivity gives
-  (be − b + e)a = (be)a − ba + ea. By associativity and ea = a this is
-  b(ea) − ba + a = ba − ba + a = a.
+  *Step 1.* The candidate acts as a left identity. For arbitrary $b$ and every $a$, distribute first. Associativity then makes $ea$ appear where we can use the left identity law:
 
-  *Step 2.* The right identity law follows. Uniqueness
-  gives be − b + e = e. Cancelling e additively gives be − b = 0, so
-  be = b. Together with eb = b this is the two-sided law. $\blacksquare$
+  $$(be-b+e)a=(be)a-ba+ea=b(ea)-ba+a=ba-ba+a=a.$$
+
+  *Step 2.* The right identity law follows. Uniqueness forces the candidate to equal $e$. Cancelling the common summand $e$ gives
+
+  $$be-b+e=e\quad\Longrightarrow\quad be-b=0\quad\Longrightarrow\quad be=b.$$
+
+  Together with $eb=b$ this is the two-sided law. $\blacksquare$
 steps:
 - id: candidate
   output: The corrected candidate be − b + e fixes every a on the left.
@@ -32,7 +34,7 @@ steps:
 relations:
 - relation: same-idea-as
   target: x.ring.unique-left-identity.solution
-  reason: Both add a difference to e. Here the difference is be − b and the terms follow the supplied order.
+  reason: Both add a difference to e. This candidate uses be − b and the other uses b − be.
 requires:
 - atom: ring.one-sided-identity
   capability: apply

@@ -4,10 +4,12 @@ cluster: ring-identities
 status: draft
 title: The even integers without a unit
 gist: Closure under ring operations need not supply an identity.
-body: In the integers, take all elements $2k$ with $k$ integral. The set contains zero. Sums and negatives
-  have the forms $2(k+l)$ and $2(-k)$, and a product has the form $2(2kl)$. The associative and distributive
-  laws restrict from the integers. An identity $e$ here would have to satisfy $2e=2$, forcing $e=1$, which
-  is odd. Thus the even integers form a ring without identity.
+body: |-
+  To test whether a smaller ring can lose its identity, keep just the integers $2k$ with $k$ integral. The choice $k=0$ gives zero. The following calculations show why the remaining operations stay inside the set:
+
+  $$2k+2l=2(k+l),\qquad -(2k)=2(-k),\qquad (2k)(2l)=2(2kl).$$
+
+  Associativity and the distributive laws restrict from the integers. The ambient identity $1$ is absent, but could some other even integer serve in its place? Such an element $e$ would have to fix $2$. The equation $2e=2$ forces $e=1$, which is odd. Thus the even integers form a ring without identity.
 requires:
 - atom: ring.one-sided-identity
   capability: apply

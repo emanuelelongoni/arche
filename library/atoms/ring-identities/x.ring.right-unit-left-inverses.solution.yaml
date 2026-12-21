@@ -11,13 +11,25 @@ body: |-
 
   *Argument*
 
-  *Step 1.* $e$ is nonzero. Choose $u$ nonzero. If $e=0$, then $u=ue=u0=0$. Absorption by zero follows by distributing over $0+0$ and cancelling, without an identity.
+  *Step 1.* The singleton satisfies both conclusions. Otherwise $e$ is nonzero. If every element is zero, every product equals the only element and there are no nonzero elements to invert. For the rest of the proof choose $u\ne0$. Absorption by zero needs no identity. Indeed,
 
-  *Step 2.* $ea=a$ for every $a$. If $ea-a$ were nonzero, choose $x$ with $x(ea-a)=e$. But $x(ea-a)=(xe)a-xa=xa-xa=0$, contradicting the nonzero identity.
+  $$u0=u(0+0)=u0+u0,$$
 
-  *Step 3.* For $a$ nonzero and $ba=e$, the element $b$ is nonzero. Indeed $b=0$ would give $e=0a=0$. We can therefore choose $c$ with $cb=e$.
+  so additive cancellation gives $u0=0$. Expanding $(0+0)u$ gives $0u=0$ as well. If $e=0$, then $u=ue=u0=0$, contradicting our choice.
 
-  *Step 4.* $ab=e$. Compare the products by writing $c=ce=c(ba)=(cb)a=ea=a$. Substituting $a$ for $c$ in $cb=e$ finishes the proof. $\blacksquare$
+  *Step 2.* $ea=a$ for every $a$. The hypothesis about inverses applies only to nonzero elements. To use it, suppose that the difference $ea-a$ is nonzero. We could then choose $x$ with $x(ea-a)=e$. But associativity places $e$ to the right of $x$, where we already know how it acts:
+
+  $$e=x(ea-a)=(xe)a-xa=xa-xa=0.$$
+
+  This contradicts $e\ne0$. Thus the difference always vanishes.
+
+  *Step 3.* For $a$ nonzero we can choose $b,c$ with $ba=e$ and $cb=e$. The hypothesis first gives $b$. Before applying it again we must check $b\ne0$. Otherwise $e=ba=0a=0$, which was excluded without using the left identity law. We may therefore apply the same hypothesis to $b$ to obtain $c$.
+
+  *Step 4.* $ab=e$. We need $a$ on the left of $b$. The element $c$ already works there. To see why it equals $a$, place the two inverse equations on opposite sides of one triple product:
+
+  $$c=ce=c(ba)=(cb)a=ea=a.$$
+
+  The first identity law was given, while the last one required the argument with $ea-a$. Replacing $c$ in $cb=e$ gives the missing inverse equation. $\blacksquare$
 requires:
 - atom: ring.one-sided-identity
   capability: apply
@@ -33,8 +45,8 @@ parts:
   title: Argument
 steps:
 - id: s1
-  title: Exclude a zero identity
-  output: $e$ is nonzero.
+  title: Separate the singleton
+  output: The singleton satisfies both conclusions. Otherwise $e$ is nonzero.
 - id: s2
   title: Test the discrepancy
   output: $ea=a$ for every $a$.
@@ -42,18 +54,16 @@ steps:
   - s1
 - id: s3
   title: Make a second inversion legitimate
-  output: For $a$ nonzero and $ba=e$, the element $b$ is nonzero.
+  output: For $a$ nonzero we can choose $b,c$ with $ba=e$ and $cb=e$.
   after:
-  - s2
+  - s1
 - id: s4
   title: Reassociate three factors
   output: $ab=e$.
   after:
+  - s2
   - s3
 hypotheses:
-- hypothesis: The associative ring is nonzero
-  used_in:
-  - s1
 - hypothesis: Addition is a group and multiplication distributes
   used_in:
   - s1
@@ -68,12 +78,18 @@ hypotheses:
   - s1
   - s2
   - s4
-- hypothesis: Each nonzero element has a left inverse relative to e
+- hypothesis: Every nonzero element has a left inverse relative to e
   used_in:
   - s2
   - s3
 lean:
   path: lean/Arche/Lessons/Rings/Axioms.lean
   declaration: Arche.RingAxioms.division
-  scope: Exclude zero, invert the defect, prove the first inverse nonzero and invert it again.
+  scope: Handle the singleton separately, then rule out a zero right identity, invert the discrepancy and invert
+    a nonzero left inverse.
 solves: x.ring.right-unit-left-inverses
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: Compare c(ba) and (cb)a using the two given inverse equations.
+  span:
+  - s4

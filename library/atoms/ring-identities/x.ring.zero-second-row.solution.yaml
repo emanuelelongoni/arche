@@ -7,15 +7,26 @@ gist: The first entry of the left factor controls the entire product.
 body: |-
   *Answer*
 
-  These matrices form a ring with a left identity having top row $(1,0)$, but no right identity.
+  These matrices form a noncommutative ring with left identity $T(1,0)$ and no right identity.
 
   *Argument*
 
-  *Step 1.* The family is closed under the ring operations. Write $T(a,b)$ for the member with top row $(a,b)$. By [[ring.zero-second-row]] the parameters add and negate entrywise, zero belongs, and $T(a,b)T(x,y)=T(ax,ay)$. The other ring laws are inherited.
+  *Step 1.* The family is closed under the ring operations. As in [[ring.zero-second-row]], the first rows add and negate as pairs, and the zero pair gives the zero matrix. To track the multiplication, keep the first row visible:
 
-  *Step 2.* $T(1,0)$ acts as a left identity. Putting $1,0$ in the first factor returns $T(x,y)$ for all $x,y$.
+  $$\begin{pmatrix}a&b\\0&0\end{pmatrix}\begin{pmatrix}x&y\\0&0\end{pmatrix}
+  =\begin{pmatrix}ax&ay\\0&0\end{pmatrix}=T(ax,ay).$$
 
-  *Step 3.* No right identity can preserve $T(0,1)$. A fixed $T(x,y)$ would have to satisfy $ay=b$ for every $a,b$. At $(0,1)$ this requires $0=1$. $\blacksquare$
+  The product stays in the family. Associativity and the distributive laws are inherited from real matrices.
+
+  *Step 2.* $T(1,0)$ acts as a left identity. On the left, the only entry affecting the product is $a$. Choosing $a=1$ gives $T(1,0)T(x,y)=T(x,y)$ for every $x,y$.
+
+  *Step 3.* There is no right identity. On the right, a fixed $T(x,y)$ would have to satisfy $ay=b$ for every first row $(a,b)$. Testing $(0,1)$ would give $0=1$.
+
+  *Step 4.* Multiplication is noncommutative. The two coordinate rows give an explicit test. In one order the first entry scales the next row by one. In the other order it scales by zero:
+
+  $$T(1,0)T(0,1)=T(0,1),\qquad T(0,1)T(1,0)=T(0,0).$$
+
+  Their upper right entries differ. $\blacksquare$
 requires:
 - atom: ring.zero-second-row
   capability: apply
@@ -40,18 +51,24 @@ steps:
   - s1
 - id: s3
   title: Obstruct a right factor
-  output: No right identity can preserve $T(0,1)$.
+  output: There is no right identity.
   after:
-  - s2
+  - s1
+- id: s4
+  title: Reverse the factors
+  output: Multiplication is noncommutative.
+  after:
+  - s1
 hypotheses:
 - hypothesis: The matrices have arbitrary real first row and zero second row
   used_in:
   - s1
   - s2
   - s3
+  - s4
 lean:
   path: lean/Arche/Lessons/Rings/Axioms.lean
   declaration: Arche.RingAxioms.topSides
-  scope: Test the explicit left identity and rule out a right identity on the second coordinate. Closure is
-    certified by topClosed.
+  scope: Exhibit a left identity, rule out a right identity and compare the two orders of the coordinate matrices.
+    The subring construction is topClosed.
 solves: x.ring.zero-second-row

@@ -3,23 +3,21 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of [[grp.actions.orbit-stabiliser-bijection]]: a bijection from cosets to points.**
+  *The idea*
 
-  *Idea.* Two elements of $G$ send $x$ to the same point exactly when they lie in the same left coset of $G_x$. So "which coset" and "which point" carry the same information.
+  Two group elements have the same destination precisely when they represent the same coset.
 
-  Write $H = G_x$, a subgroup by [[grp.actions.stabiliser-is-subgroup]]. For $g, h \in G$, [[grp.actions.transporter-is-coset]] gives $g \cdot x = h \cdot x$ if and only if $g \in hH$, and $g \in hH$ if and only if $gH = hH$, because two left cosets are equal as soon as they share an element ([[grp.cosets.coset-equality]]) and, conversely, if $gH = hH$ then $g = ge \in gH = hH$. So
+  *The argument*
 
-  $$gH = hH \iff g \cdot x = h \cdot x . \qquad (\ast)$$
+  *Step 1.* $gG_x=hG_x$ if and only if $g\cdot x=h\cdot x$. By [[grp.actions.stabiliser-is-subgroup]] the stabiliser is a subgroup. Coset equality means $g\in hG_x$ by [[grp.cosets.coset-equality]]. This is exactly the transporter of $x$ to $h\cdot x$ by [[grp.actions.transporter-is-coset]].
 
-  Define $\varphi$ from the set of left cosets of $H$ to $G \cdot x$ by $\varphi(gH) = g \cdot x$.
+  *Step 2.* The assignment $gG_x\mapsto g\cdot x$ is well defined. The forward implication makes the output independent of the representative.
 
-  *$\varphi$ is well defined.* A coset can be written as $gH$ in many ways. If $gH = hH$ then $g \cdot x = h \cdot x$ by the forward direction of $(\ast)$, so the value does not depend on the element chosen to name the coset.
+  *Step 3.* The map is injective. The reverse implication identifies the input cosets whenever their images agree.
 
-  *$\varphi$ is injective.* If $\varphi(gH) = \varphi(hH)$, that is $g \cdot x = h \cdot x$, then $gH = hH$ by the backward direction of $(\ast)$.
+  *Step 4.* The map is surjective. Every point of the orbit is $g\cdot x$ for some $g$ and is therefore hit by $gG_x$.
 
-  *$\varphi$ is surjective.* Every point of the orbit is $g \cdot x$ for some $g \in G$, by the definition of the orbit, and $g \cdot x = \varphi(gH)$.
-
-  So the map is bijective. $\blacksquare$
+  *Step 5.* The map is a bijection of sets. Injectivity and surjectivity give exactly one preimage of each orbit point. $\blacksquare$
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 178
@@ -30,7 +28,7 @@ requires:
   capability: apply
   reason: Identifies equality of destinations.
 - atom: grp.cosets.coset-equality
-  capability: use equality criterion
+  capability: apply
   reason: Identifies equality of left cosets.
 - atom: grp.actions.stabiliser-is-subgroup
   capability: apply
@@ -43,16 +41,68 @@ references:
 - grp.cosets.coset-equality
 steps:
 - id: transporter
-  output: The fibre above h·x is hGₓ.
-  technique: tech.fibres-are-cosets
-- id: bijection
-  output: gGₓ ↦ g·x is a bijection from left cosets to the orbit.
+  output: $gG_x=hG_x$ if and only if $g\cdot x=h\cdot x$.
+- id: well-defined
+  output: The assignment $gG_x\mapsto g\cdot x$ is well defined.
   after:
   - transporter
-  technique: tech.identify-image-with-coset-space
+- id: injective
+  output: The map is injective.
+  after:
+  - transporter
+  - well-defined
+- id: surjective
+  output: The map is surjective.
+  after:
+  - well-defined
+- id: bijection
+  output: The map is a bijection of sets.
+  after:
+  - injective
+  - surjective
 lean:
   path: lean/Arche/Lessons/Actions/OrbitStabiliser.lean
   declaration: Arche.Lessons.Actions.OrbitStabiliser.orbitPairing
-  scope: For any left group action and point, uses the transporter and left coset equality criterion
-    to construct the map on cosets. Gives its value on every representative and proves injectivity
-    and surjectivity. The stabiliser subgroup is supplied by Mathlib.
+  scope: For any left group action and point, uses the transporter and left coset equality criterion to construct
+    the map on cosets. Gives its value on every representative and proves injectivity and surjectivity. The
+    stabiliser subgroup is supplied by Mathlib.
+title: Matching cosets to orbit points
+gist: Two group elements have the same destination precisely when they represent the same coset.
+hypotheses:
+- hypothesis: G acts on X on the left
+  used_in:
+  - transporter
+  note: Only through the lemma grp.actions.transporter-is-coset.
+- hypothesis: Gₓ is a subgroup (grp.actions.stabiliser-is-subgroup)
+  used_in:
+  - transporter
+  note: The equivalence uses the coset criterion for the subgroup Gₓ.
+- hypothesis: Every point of the orbit is g·x for some g (definition of the orbit)
+  used_in:
+  - surjective
+  note: Surjectivity.
+- hypothesis: G, X or the orbit finite
+  used_in: []
+  note: Not assumed. The statement is a bijection of sets.
+- hypothesis: Lagrange's theorem
+  used_in: []
+  note: Not used; nothing is counted.
+- hypothesis: Gₓ normal in G
+  used_in: []
+  note: Not assumed, and false in general. The cosets are left cosets throughout.
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: The indicated steps carry out this move.
+  span:
+  - transporter
+- atom: tech.identify-image-with-coset-space
+  citation: The indicated steps carry out this move.
+  span:
+  - bijection
+parts:
+- id: idea
+  title: The idea
+  reason: The observation explains the choice of method.
+- id: argument
+  title: The argument
+  reason: The deductions show exactly where the hypotheses enter.

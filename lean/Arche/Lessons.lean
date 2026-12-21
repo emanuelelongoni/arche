@@ -160,6 +160,7 @@ import Arche.Lessons.CyclicTor
 import Arche.Lessons.Actions.OrbitSize
 import Arche.Lessons.Actions.OrbitStabiliser
 import Arche.Lessons.Actions.Pointed
+import Arche.Lessons.Actions.Projection
 import Arche.Lessons.Actions.SwapClasses
 import Arche.Lessons.Foundations.BinaryOperations
 import Arche.Lessons.Foundations.CoprimeOrders

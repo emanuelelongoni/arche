@@ -3,11 +3,21 @@ kind: problem
 cluster: actions
 status: draft
 body: |-
+  *The setting*
+
   The group $D_6$ of the twelve symmetries of a regular hexagon acts on each of the following sets. In each case find the size of the orbit of one element and list the symmetries in its stabiliser.
 
-  (a) The six vertices.
-  (b) The three long diagonals, each joining two opposite vertices.
-  (c) The two equilateral triangles whose corners are alternate vertices of the hexagon.
+  *(a)*
+
+  The six vertices.
+
+  *(b)*
+
+  The three long diagonals, each joining two opposite vertices.
+
+  *(c)*
+
+  The two equilateral triangles whose corners are alternate vertices of the hexagon.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 338
@@ -17,3 +27,33 @@ task:
   marking: rule
   form: compute
 references: []
+title: Symmetries of a hexagon
+gist: Compute orbit and stabiliser data for several sets acted on by the same symmetry group.
+cue: hinted
+difficulty:
+- length
+- coordination
+exercises:
+- atom: grp.actions.orbit
+  capability: apply
+- atom: grp.actions.stabiliser
+  capability: apply
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+parts:
+- id: setting
+  title: The setting
+  reason: The data are common to the tasks.
+- id: task-a
+  title: (a)
+  reason: The first task fixes the objects to compare.
+- id: task-b
+  title: (b)
+  reason: The same setting permits a further test of the conclusion.
+- id: task-c
+  title: (c)
+  reason: The same setting permits a further test of the conclusion.
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The notation in the question presupposes this concept.

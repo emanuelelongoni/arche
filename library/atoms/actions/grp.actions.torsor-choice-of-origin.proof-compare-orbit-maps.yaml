@@ -3,21 +3,25 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  *Idea.* Everything follows from one fact: in a torsor, an equivariant map is determined by where it sends a single point. The identifications with $G$ are orbit maps, and comparing two orbit maps, or two equivariant maps, comes down to comparing two points, which differ by one element of $G$.
+  *The idea*
 
-  *Part 1.* A torsor is a set with a regular action, so by [[grp.actions.regular-is-the-group-itself]] the orbit map $\omega_{x_0}$ is an equivariant bijection from $G$, acting on itself by left multiplication, to $X$. It sends $e$ to $e \cdot x_0 = x_0$.
+  An equivariant map on a transitive set is determined by one value. A torsor also gives unique coordinates for this value.
 
-  *Part 2.* For $g \in G$, $\omega_{x_1}(g) = g \cdot (a \cdot x_0) = (ga) \cdot x_0 = \omega_{x_0}(\rho_a(g))$, by the second law of an action. If $\omega_{x_1} = \omega_{x_0}$, then evaluating at $e$ gives $x_1 = x_0$.
+  *The argument*
 
-  *An equivariant map is determined by one value.* Let $f \colon X \to X$ be equivariant and let $x_0 \in X$. Every point is $g \cdot x_0$ for some $g$, by transitivity, and $f(g \cdot x_0) = g \cdot f(x_0)$. So two equivariant maps that agree at $x_0$ agree everywhere.
+  *Step 1.* $\omega_{x_0}$ is an equivariant bijection taking $e$ to $x_0$. A torsor is a set with a regular action, so by [[grp.actions.regular-is-the-group-itself]] the orbit map $\omega_{x_0}$ is an equivariant bijection from $G$, acting on itself by left multiplication, to $X$. It sends $e$ to $e \cdot x_0 = x_0$.
 
-  *$\Theta_{x_0}$ is an injective homomorphism into $\mathrm{Aut}_G(X)$.* The map $\Theta_{x_0}(b)$ is well defined, because $\omega_{x_0}$ is a bijection, so each point is $g \cdot x_0$ for exactly one $g$. It is equivariant: $\Theta_{x_0}(b)(h \cdot (g \cdot x_0)) = (hg) b^{-1} \cdot x_0 = h \cdot \Theta_{x_0}(b)(g \cdot x_0)$. For $b, c \in G$,
+  *Step 2.* Changing the origin to $a\cdot x_0$ precomposes the map with right translation by $a$. For $g \in G$, $\omega_{x_1}(g) = g \cdot (a \cdot x_0) = (ga) \cdot x_0 = \omega_{x_0}(\rho_a(g))$, by the second law of an action. If $\omega_{x_1} = \omega_{x_0}$, then evaluating at $e$ gives $x_1 = x_0$.
+
+  *Step 3.* An equivariant map is determined by its value at one point. Let $f \colon X \to X$ be equivariant and let $x_0 \in X$. Every point is $g \cdot x_0$ for some $g$, by transitivity, and $f(g \cdot x_0) = g \cdot f(x_0)$. So two equivariant maps that agree at $x_0$ agree everywhere.
+
+  *Step 4.* $\Theta_{x_0}$ is an injective homomorphism to equivariant permutations. The map $\Theta_{x_0}(b)$ is well defined, because $\omega_{x_0}$ is a bijection, so each point is $g \cdot x_0$ for exactly one $g$. In the orbit coordinates it is right translation by $b^{-1}$, so it is already a permutation with inverse right translation by $b$. It is equivariant because $\Theta_{x_0}(b)(h \cdot (g \cdot x_0)) = (hg) b^{-1} \cdot x_0 = h \cdot \Theta_{x_0}(b)(g \cdot x_0)$. For $b, c \in G$,
   $$\Theta_{x_0}(b) \bigl( \Theta_{x_0}(c)(g \cdot x_0) \bigr) = \Theta_{x_0}(b)(g c^{-1} \cdot x_0) = g c^{-1} b^{-1} \cdot x_0 = g (bc)^{-1} \cdot x_0 = \Theta_{x_0}(bc)(g \cdot x_0),$$
-  so $\Theta_{x_0}(b) \circ \Theta_{x_0}(c) = \Theta_{x_0}(bc)$, and $\Theta_{x_0}(e) = \mathrm{id}_X$. Hence $\Theta_{x_0}(b)$ has the inverse $\Theta_{x_0}(b^{-1})$, so it is an equivariant bijection, and $\Theta_{x_0}$ is a homomorphism from $G$ to $\mathrm{Aut}_G(X)$. It is injective: if $\Theta_{x_0}(b) = \mathrm{id}_X$ then $b^{-1} \cdot x_0 = x_0$, so $b = e$ because the action is free.
+  so $\Theta_{x_0}(b) \circ \Theta_{x_0}(c) = \Theta_{x_0}(bc)$, and $\Theta_{x_0}(e) = \mathrm{id}_X$. This also confirms that $\Theta_{x_0}(b)$ has the inverse $\Theta_{x_0}(b^{-1})$, so it is an equivariant bijection, and $\Theta_{x_0}$ is a homomorphism from $G$ to $\mathrm{Aut}_G(X)$. It is injective: if $\Theta_{x_0}(b) = \mathrm{id}_X$ then $b^{-1} \cdot x_0 = x_0$, so $b = e$ because the action is free.
 
-  *Every equivariant map is some $\Theta_{x_0}(b)$, so it is a bijection and $\Theta_{x_0}$ is onto.* Let $f \colon X \to X$ be equivariant, and let $c = \delta(f(x_0), x_0)$, so $f(x_0) = c \cdot x_0$. Then $f$ and $\Theta_{x_0}(c^{-1})$ are equivariant and both send $x_0$ to $c \cdot x_0$, so they are equal, because an equivariant map is determined by one value. So $f$ is a bijection and lies in the image of $\Theta_{x_0}$.
+  *Step 5.* Every equivariant self-map occurs, giving an isomorphism. Let $f \colon X \to X$ be equivariant, and let $c = \delta(f(x_0), x_0)$, so $f(x_0) = c \cdot x_0$. Then $f$ and $\Theta_{x_0}(c^{-1})$ are equivariant and both send $x_0$ to $c \cdot x_0$, so they are equal, because an equivariant map is determined by one value. So $f$ is a bijection and lies in the image of $\Theta_{x_0}$.
 
-  *Changing the point.* Let $x_1 = a \cdot x_0$ and $b \in G$. The map $\Theta_{x_1}(b)$ sends $x_1$ to $b^{-1} \cdot x_1 = b^{-1} a \cdot x_0$. The map $\Theta_{x_0}(a^{-1} b a)$ sends $x_1 = a \cdot x_0$ to $a (a^{-1} b a)^{-1} \cdot x_0 = a a^{-1} b^{-1} a \cdot x_0 = b^{-1} a \cdot x_0$. Both maps are equivariant and they agree at $x_1$, so they are equal. The map $b \mapsto a^{-1} b a$ is an inner automorphism of $G$. If $G$ is abelian it is the identity, so $\Theta_{a \cdot x_0} = \Theta_{x_0}$ for every $a$, and every point of $X$ is $a \cdot x_0$ for some $a$. If $a^{-1} b a \ne b$, then $\Theta_{a \cdot x_0}(b) = \Theta_{x_0}(a^{-1} b a) \ne \Theta_{x_0}(b)$ because $\Theta_{x_0}$ is injective; and $a^{-1} b a \ne b$ exactly when $a$ and $b$ do not commute. $\blacksquare$
+  *Step 6.* $\Theta_{a\cdot x_0}(b)=\Theta_{x_0}(a^{-1}ba)$. Let $x_1 = a \cdot x_0$ and $b \in G$. The map $\Theta_{x_1}(b)$ sends $x_1$ to $b^{-1} \cdot x_1 = b^{-1} a \cdot x_0$. The map $\Theta_{x_0}(a^{-1} b a)$ sends $x_1 = a \cdot x_0$ to $a (a^{-1} b a)^{-1} \cdot x_0 = a a^{-1} b^{-1} a \cdot x_0 = b^{-1} a \cdot x_0$. Both maps are equivariant and they agree at $x_1$, so they are equal. The map $b \mapsto a^{-1} b a$ is an inner automorphism of $G$. If $G$ is abelian it is the identity, so $\Theta_{a \cdot x_0} = \Theta_{x_0}$ for every $a$, and every point of $X$ is $a \cdot x_0$ for some $a$. If $a^{-1} b a \ne b$, then $\Theta_{a \cdot x_0}(b) = \Theta_{x_0}(a^{-1} b a) \ne \Theta_{x_0}(b)$ because $\Theta_{x_0}$ is injective; and $a^{-1} b a \ne b$ exactly when $a$ and $b$ do not commute. $\blacksquare$
 source:
   path: library/evidence/uniform-fibres-actions.md
   original: true
@@ -30,7 +34,8 @@ requires:
   reason: Gives part 1, the orbit map at a chosen point as an equivariant bijection.
 - atom: grp.actions.torsor
   capability: apply
-  reason: The difference of two points names the element relating two orbit maps and the value of an equivariant map at one point; freeness gives injectivity of the isomorphism.
+  reason: The difference of two points names the element relating two orbit maps and the value of an equivariant
+    map at one point; freeness gives injectivity of the isomorphism.
 - atom: grp.actions.orbit-map
   capability: apply
   reason: The two identifications compared are orbit maps.
@@ -42,29 +47,81 @@ requires:
   reason: The change of point is identified as conjugation by an element.
 steps:
 - id: identify
-  output: The orbit map at a point is an equivariant bijection from G to X sending e to the point.
+  output: $\omega_{x_0}$ is an equivariant bijection taking $e$ to $x_0$.
 - id: translate
-  after: [identify]
-  output: The orbit map at a·x0 is the orbit map at x0 after right translation by a.
+  output: Changing the origin to $a\cdot x_0$ precomposes the map with right translation by $a$.
+  after:
+  - identify
 - id: one-value
-  output: An equivariant map of a torsor is determined by its value at one point.
+  output: An equivariant map is determined by its value at one point.
 - id: homomorphism
-  after: [identify]
-  output: Θ_{x0} is an injective homomorphism from G to the equivariant bijections of X.
+  output: $\Theta_{x_0}$ is an injective homomorphism to equivariant permutations.
+  after:
+  - identify
 - id: isomorphism
-  after: [one-value, homomorphism]
-  output: Every equivariant self-map is Θ_{x0}(c^{-1}) where c is the difference of f(x0) from x0, so every such map is a bijection and Θ_{x0} is onto.
+  output: Every equivariant self-map occurs, giving an isomorphism.
+  after:
+  - one-value
+  - homomorphism
 - id: change-point
-  after: [one-value, isomorphism]
-  output: Θ_{a·x0}(b) = Θ_{x0}(a^{-1}ba), which differs from Θ_{x0}(b) exactly when a and b do not commute.
+  output: $\Theta_{a\cdot x_0}(b)=\Theta_{x_0}(a^{-1}ba)$.
+  after:
+  - one-value
+  - isomorphism
 lean:
   declaration: Arche.Lessons.Actions.Torsors.theta
   path: lean/Arche/Lessons/Actions/Torsors.lean
-  scope: 'For a free pretransitive action and a chosen point, origin and origin_translate give parts 1
-    and 2. The construction of Θ differs from the prose: the prose computes the composition law first
-    and obtains the inverse of Θ(b) from it, while thetaPerm transports a right translation along the
-    orbit bijection, so Θ(b) is a permutation from the start, and the composition law is proved afterwards.
-    Then equivariant_ext is the determination by one value, classify and equivariant_bijective
-    show every equivariant self-map is some Theta(b), theta is a group isomorphism onto the subgroup of
-    equivariant permutations, and theta_change, theta_change_eq_iff and theta_independent_iff give the
-    change of point by conjugation and its dependence on commutativity.'
+  scope: origin, origin_translate and equivariant_ext supply the coordinates and determination by one value.
+    thetaPerm transports right translation to a permutation before computing its composition law. classify
+    and equivariant_bijective identify the self-maps. theta, theta_iso_apply, theta_change, theta_change_eq_iff
+    and theta_independent_iff give the isomorphism, conjugation formula and independence criterion.
+title: Comparing orbit maps
+gist: An equivariant map on a transitive set is determined by one value.
+hypotheses:
+- hypothesis: The action is transitive (every point is g·x0 for some g)
+  used_in:
+  - identify
+  - one-value
+  - homomorphism
+  - isomorphism
+  - change-point
+  note: 'In identify it gives surjectivity of the orbit map. In one-value it is the whole argument. In homomorphism
+    it is half of what makes Θ(b) well defined: every point is g·x0 for some g (and freeness makes that g unique).
+    In isomorphism it supplies the difference c of f(x0) from x0, and change-point uses it through one-value.'
+- hypothesis: The action is free (g·x0 = x0 only for g = e)
+  used_in:
+  - identify
+  - homomorphism
+  note: 'In identify it gives injectivity of the orbit map. In homomorphism it is used twice: Θ(b) is well
+    defined because each point is g·x0 for exactly one g, and Θ is injective because b⁻¹·x0 = x0 forces b =
+    e.'
+- hypothesis: The laws of an action (e·x = x and (gh)·x = g·(h·x))
+  used_in:
+  - identify
+  - translate
+  - homomorphism
+  - change-point
+  note: Step translate uses nothing else. The formula ω_{a·x0} = ω_{x0} ∘ ρ_a holds for every action, and its
+    consequence that equal orbit maps have equal base points needs only e·x = x.
+- hypothesis: X is not empty
+  used_in: []
+  note: Part of transitivity in this library; the statement begins from a given point x0.
+- hypothesis: G is not abelian (last sentence of part 3 only)
+  used_in:
+  - change-point
+- hypothesis: G or X finite
+  used_in: []
+  note: Not assumed.
+techniques:
+- atom: tech.left-and-right-translations-commute
+  citation: Θ(b) is right translation by b⁻¹ carried to X by the orbit map; it is equivariant because right
+    and left translations commute. The proof does not name the technique.
+  span:
+  - homomorphism
+parts:
+- id: idea
+  title: The idea
+  reason: The observation explains the choice of method.
+- id: argument
+  title: The argument
+  reason: The deductions show exactly where the hypotheses enter.

@@ -3,7 +3,9 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Lemma (the elements carrying $x$ to $y$ form a coset).** Let a group $G$ act on a set $X$ on the left. Let $x \in X$ and $h \in G$, and put $y = h \cdot x$. Then
+  *The statement*
+
+  Let a group $G$ act on a set $X$ on the left. Let $x \in X$ and $h \in G$, and put $y = h \cdot x$. Then
 
   $$\lbrace g \in G : g \cdot x = y \rbrace = h G_x .$$
 
@@ -26,3 +28,16 @@ requires:
 - atom: grp.cosets.coset
   capability: read
   reason: The answer is a left coset of that subgroup.
+title: A transporter is a stabiliser coset
+gist: One element taking the source to the target labels the whole transporter.
+parts:
+- id: statement
+  title: The statement
+  reason: The hypotheses determine where the conclusion applies.
+relations:
+- relation: contrasts-with
+  target: tech.fibres-are-cosets.false-a-right-coset-of-the-stabiliser
+  reason: The starting stabiliser sits on the right of the representative.
+- relation: illuminates
+  target: tech.fibres-are-cosets.false-a-right-coset-of-the-stabiliser.witness
+  reason: The triangle action exhibits the different stabilisers.

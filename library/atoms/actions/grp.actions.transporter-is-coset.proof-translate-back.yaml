@@ -3,15 +3,15 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of the lemma.**
+  *The idea*
 
-  *Idea.* An element $g$ carries $x$ to $h \cdot x$ exactly when $h^{-1} g$ carries $x$ to itself.
+  Choose one solution $h\cdot x=y$ and undo it. What remains must fix the source.
 
-  Let $g \in G$. Acting by $h^{-1}$ on both sides of the equation $g \cdot x = h \cdot x$ gives $(h^{-1} g) \cdot x = (h^{-1} h) \cdot x = x$; acting by $h$ on both sides of $(h^{-1} g) \cdot x = x$ gives back $g \cdot x = h \cdot x$. So
+  *The argument*
 
-  $$g \cdot x = h \cdot x \iff (h^{-1} g) \cdot x = x \iff h^{-1} g \in G_x \iff g \in h G_x .$$
+  *Step 1.* If $g\cdot x=y$, then $h^{-1}g\in G_x$. Act by $h^{-1}$ on $g\cdot x=h\cdot x$. The action laws give $(h^{-1}g)\cdot x=e\cdot x=x$. Thus $g\in hG_x$.
 
-  The last step holds because $h^{-1} g = k$ with $k \in G_x$ is the same as $g = hk$ with $k \in G_x$. $\blacksquare$
+  *Step 2.* The transporter equals $hG_x$. Conversely, for $s\in G_x$ act by $h$ on $s\cdot x=x$. This gives $(hs)\cdot x=h\cdot x=y$, as required. $\blacksquare$
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 164
@@ -42,17 +42,57 @@ requires:
   reason: The target expresses the answer as a left coset.
 steps:
 - id: undo
-  technique: tech.undo-one-solution
-  inputs:
-  - h·x = y
-  - g·x = y
-  output: h⁻¹g ∈ Gₓ
+  output: If $g\cdot x=y$, then $h^{-1}g\in G_x$.
 - id: recover
+  output: The transporter equals $hG_x$.
   after:
   - undo
-  output: g ∈ hGₓ, with the reverse implication by acting with h
 lean:
   path: lean/Arche/Lessons/Actions/OrbitStabiliser.lean
   declaration: Arche.Lessons.Actions.OrbitStabiliser.transporter
-  scope: For any left group action, point x and element h, undo h and recover the original equality
-    to identify the full set of moves sending x to h · x with the left coset of the stabiliser.
+  scope: For any left group action, point x and element h, undo h and recover the original equality to identify
+    the full set of moves sending x to h · x with the left coset of the stabiliser.
+title: A transporter is a stabiliser coset by translation
+gist: Choose one solution $h\cdot x=y$ and undo it.
+hypotheses:
+- hypothesis: The second law of an action, (gh)·x = g·(h·x)
+  used_in:
+  - undo
+  - recover
+- hypothesis: The first law of an action, e·x = x
+  used_in:
+  - undo
+  note: 'For (h⁻¹h)·x = x, that is, for the value of the orbit map at e. Step recover returns from (h⁻¹g)·x
+    = x to g·x = h·x by the second law and hh⁻¹g = g in G. Equivariance of the orbit map (the second law) does
+    not by itself give the proof: the first law and the inverse of h are both used, as section 3 of the development
+    now says.'
+- hypothesis: G is a group (h has an inverse)
+  used_in:
+  - undo
+  - recover
+  note: 'h⁻¹ is applied in undo; in recover it is again the inverse that turns h⁻¹g = k into g = hk. The inclusion
+    hGₓ ⊆ {g : g·x = y} needs no inverse and holds for a monoid; the opposite inclusion fails for a monoid
+    (grp.actions.false-monoid-orbit-stabiliser.witness).'
+- hypothesis: y = h·x, so that y lies in the orbit of x
+  used_in:
+  - undo
+  - recover
+  note: Step undo starts from g·x = y and rewrites y as h·x; step recover returns to g·x = h·x and needs h·x
+    = y once more to conclude g·x = y. For y outside the orbit the fibre is empty and the lemma says nothing.
+- hypothesis: Gₓ is a subgroup
+  used_in: []
+  note: Not used. The proof needs Gₓ only as a set; that hGₓ is then called a coset is a matter of naming.
+- hypothesis: G or X finite
+  used_in: []
+  note: Not assumed.
+techniques:
+- atom: tech.undo-one-solution
+  citation: The indicated steps carry out this move.
+  span: whole
+parts:
+- id: idea
+  title: The idea
+  reason: The observation explains the choice of method.
+- id: argument
+  title: The argument
+  reason: The deductions show exactly where the hypotheses enter.

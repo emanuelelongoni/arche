@@ -3,10 +3,17 @@ kind: problem
 cluster: actions
 status: draft
 body: |-
+  *The setting*
+
   Let $H$ and $K$ be finite subgroups of a group $G$.
 
-  (a) Show that the number of distinct sets of the form $hK$ with $h \in H$ is $[H : H \cap K]$.
-  (b) Find the number of elements of the set $HK = \lbrace hk : h \in H,\ k \in K \rbrace$ in terms of $|H|$, $|K|$ and $|H \cap K|$.
+  *(a)*
+
+  Show that the number of distinct sets of the form $hK$ with $h \in H$ is $[H : H \cap K]$.
+
+  *(b)*
+
+  Find the number of elements of the set $HK = \lbrace hk : h \in H,\ k \in K \rbrace$ in terms of $|H|$, $|K|$ and $|H \cap K|$.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 474
@@ -16,3 +23,28 @@ task:
   marking: judged
   form: prove
 references: []
+title: A product counted by an action
+gist: Reconstruct the size of a subgroup product using orbits and stabilisers.
+cue: hinted
+difficulty:
+- notation
+- coordination
+exercises:
+- atom: grp.cosets.product-formula
+  capability: reconstruct
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+parts:
+- id: setting
+  title: The setting
+  reason: The data are common to the tasks.
+- id: task-a
+  title: (a)
+  reason: The first task fixes the objects to compare.
+- id: task-b
+  title: (b)
+  reason: The same setting permits a further test of the conclusion.
+requires:
+- atom: grp.cosets.product-formula
+  capability: read
+  reason: The notation in the question presupposes this concept.

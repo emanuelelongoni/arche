@@ -3,31 +3,41 @@ kind: solution
 cluster: linear
 status: draft
 body: |-
-  **(a)** *Well defined.* If $aH = a'H$ and $cH = c'H$, then $a' = ah$ and $c' = ch'$ with $h, h' \in H$, and $Ha'^{-1}c'H = Hh^{-1}a^{-1}ch'H = Ha^{-1}cH$.
+  *The idea*
 
-  *Constant on orbits.* $(gaH, gcH) \mapsto H(ga)^{-1}(gc)H = Ha^{-1}cH$.
+  Translate the first coordinate to the base point and keep track of the freedom left in the second coordinate.
 
-  *Onto.* $(H, gH) \mapsto HgH$.
+  *The argument*
 
-  *Injective on orbits.* Suppose $Ha^{-1}cH = Ha'^{-1}c'H$. Then $a'^{-1}c' = h\,a^{-1}c\,h'$ for some $h, h' \in H$. Put $g = a'ha^{-1}$. Then $g \cdot aH = a'hH = a'H$, and $g \cdot cH = a'ha^{-1}cH = c'h'^{-1}H = c'H$. So $(a'H, c'H)$ is in the orbit of $(aH, cH)$.
+  *Step 1.* The relative double coset is well defined. *Well defined.* If $aH = a'H$ and $cH = c'H$, then $a' = ah$ and $c' = ch'$ with $h, h' \in H$, and $Ha'^{-1}c'H = Hh^{-1}a^{-1}ch'H = Ha^{-1}cH$.
 
-  **(b)** The action on $X$ is transitive, so the diagonal $\lbrace (x, x) : x \in X \rbrace$ is one orbit on $X \times X$; under the bijection of (a) it corresponds to the double coset $Ha^{-1}aH = H$. Since $H \ne \Gamma$, $X$ has at least two points, so the set of pairs of distinct points is not empty; it is a union of orbits. The condition in (b) says that it is a single orbit, that is, that $\Gamma$ has exactly two orbits on $X \times X$; by (a) this is the same as $H$ having exactly two double cosets.
+  *Step 2.* It is constant on each orbit. *Constant on orbits.* $(gaH, gcH) \mapsto H(ga)^{-1}(gc)H = Ha^{-1}cH$.
 
-  **(c)** For $H = B$, $X$ is the set of complete flags ([[grp.linear.flag-action]]). For $n = 2$ the flags are the points of the projective line, and $B$ has two double cosets ([[grp.linear.bruhat-gl2]]): so $GL_2(F)$ carries any ordered pair of distinct points of the projective line to any other. For $n \ge 3$ there are $n! > 2$ double cosets ([[grp.linear.bruhat]]), so the action on complete flags is transitive but pairs of distinct flags fall into $n! - 1$ orbits, one for each $w \ne e$: this is the last sentence of statement 3 of the theorem, obtained from statement 1.
+  *Step 3.* Every double coset occurs. *Onto.* $(H, gH) \mapsto HgH$.
+
+  *Step 4.* Equal labels give the same orbit. *Injective on orbits.* Suppose $Ha^{-1}cH = Ha'^{-1}c'H$. Then $a'^{-1}c' = h\,a^{-1}c\,h'$ for some $h, h' \in H$. Put $g = a'ha^{-1}$. Then $g \cdot aH = a'hH = a'H$, and $g \cdot cH = a'ha^{-1}cH = c'h'^{-1}H = c'H$. So $(a'H, c'H)$ is in the orbit of $(aH, cH)$.
+
+  *Step 5.* Transitivity reduces the orbit question to a point stabiliser. **(b)** The action on $X$ is transitive, so the diagonal $\lbrace (x, x) : x \in X \rbrace$ is one orbit on $X \times X$; under the bijection of (a) it corresponds to the double coset $Ha^{-1}aH = H$. Since $H \ne \Gamma$, $X$ has at least two points, so the set of pairs of distinct points is not empty; it is a union of orbits. The condition in (b) says that it is a single orbit, that is, that $\Gamma$ has exactly two orbits on $X \times X$; by (a) this is the same as $H$ having exactly two double cosets.
+
+  *Step 6.* The flag action gives the indicated double cosets. **(c)** For $H = B$, $X$ is the set of complete flags ([[grp.linear.flag-action]]). For $n = 2$ the flags are the points of the projective line, and $B$ has two double cosets ([[grp.linear.bruhat-gl2]]): so $GL_2(F)$ carries any ordered pair of distinct points of the projective line to any other. For $n \ge 3$ there are $n! > 2$ double cosets ([[grp.linear.bruhat]]), so the action on complete flags is transitive but pairs of distinct flags fall into $n! - 1$ orbits, one for each $w \ne e$: this is the last sentence of statement 3 of the theorem, obtained from statement 1. $\blacksquare$
 source:
   path: lessons/groups/linear/08-borel-and-bruhat.md
   first: 1047
   last: 1076
 solves: x.grp.linear.borel-and-bruhat.10
 techniques:
+- atom: tech.check-well-definedness
+  citation: Representatives may vary independently.
+  span:
+  - s1
 - atom: tech.act-on-cosets
-  citation: '[[tech.restrict-the-action-to-a-subgroup]]: the orbits of $\Gamma$ on pairs are the orbits
-    of the point stabiliser $H$ on $X$, and these are the double cosets. [[tech.act-on-cosets]] for the
-    set $X$.'
+  citation: '[[tech.restrict-the-action-to-a-subgroup]]: the orbits of $\Gamma$ on pairs are the orbits of
+    the point stabiliser $H$ on $X$, and these are the double cosets. [[tech.act-on-cosets]] for the set $X$.'
+  span: whole
 - atom: tech.restrict-the-action-to-a-subgroup
-  citation: '[[tech.restrict-the-action-to-a-subgroup]]: the orbits of $\Gamma$ on pairs are the orbits
-    of the point stabiliser $H$ on $X$, and these are the double cosets. [[tech.act-on-cosets]] for the
-    set $X$.'
+  citation: '[[tech.restrict-the-action-to-a-subgroup]]: the orbits of $\Gamma$ on pairs are the orbits of
+    the point stabiliser $H$ on $X$, and these are the double cosets. [[tech.act-on-cosets]] for the set $X$.'
+  span: whole
 references:
 - grp.actions.double-cosets
 - grp.actions.orbits-on-pairs
@@ -41,9 +51,51 @@ references:
 - tech.restrict-the-action-to-a-subgroup
 annotations:
   technique_note:
-  - '[[tech.restrict-the-action-to-a-subgroup]]: the orbits of $\Gamma$ on pairs are the orbits of the
-    point stabiliser $H$ on $X$, and these are the double cosets. [[tech.act-on-cosets]] for the set $X$.'
+  - '[[tech.restrict-the-action-to-a-subgroup]]: the orbits of $\Gamma$ on pairs are the orbits of the point
+    stabiliser $H$ on $X$, and these are the double cosets. [[tech.act-on-cosets]] for the set $X$.'
   related_uses:
-  - '[[grp.actions.double-cosets]] and [[grp.actions.orbits-on-pairs]] state the general facts; [[grp.linear.psl2-two-transitive]]
-    and [[grp.linear.sl-two-transitive-on-points]] are 2-transitivity proved directly; [[grp.linear.bruhat.proof-relative-position-of-two-flags]]
-    is (a) used in the other direction.'
+  - '[[grp.actions.double-cosets]], [[grp.actions.orbits-on-cosets-are-double-cosets]] and [[grp.actions.orbits-on-pairs]]
+    state the general facts; [[grp.linear.psl2-two-transitive]] and [[grp.linear.sl-two-transitive-on-points]]
+    are 2-transitivity proved directly; [[grp.linear.bruhat.proof-relative-position-of-two-flags]] is (a) used
+    in the other direction.'
+relations:
+- relation: illuminates
+  target: grp.actions.orbits-on-cosets-are-double-cosets
+  reason: Fixing the first coordinate reduces the pair action to subgroup orbits on cosets.
+title: The relative position of two cosets
+gist: Translate the first coordinate to the base point and keep track of the freedom left in the second coordinate.
+requires:
+- atom: x.grp.linear.borel-and-bruhat.10
+  capability: read
+  reason: This supplies the hypotheses and the goal.
+steps:
+- id: s1
+  output: The relative double coset is well defined.
+- id: s2
+  output: It is constant on each orbit.
+- id: s3
+  output: Every double coset occurs.
+- id: s4
+  output: Equal labels give the same orbit.
+- id: s5
+  output: Transitivity reduces the orbit question to a point stabiliser.
+- id: s6
+  output: The flag action gives the indicated double cosets.
+hypotheses:
+- hypothesis: $H$ is a subgroup of $G$
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: The given Borel subgroup is used in the example
+  used_in:
+  - s6
+parts:
+- id: idea
+  title: The idea
+  reason: The observation explains the choice of method.
+- id: argument
+  title: The argument
+  reason: The deductions show exactly where the hypotheses enter.

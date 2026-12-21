@@ -2,8 +2,10 @@ id: x.grp.actions.orbit-stabiliser.09
 kind: problem
 cluster: actions
 status: draft
-body: Let $H$ be a subgroup of a finite group $G$ with $H \ne G$. Prove that some element of $G$ lies
-  in no conjugate $g H g^{-1}$ of $H$.
+body: |-
+  *The problem*
+
+  Let $H$ be a subgroup of a finite group $G$ with $H \ne G$. Prove that some element of $G$ lies in no conjugate $g H g^{-1}$ of $H$.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 497
@@ -13,3 +15,21 @@ task:
   marking: judged
   form: prove
 references: []
+title: Avoiding every conjugate
+gist: Find an element outside all conjugates of a proper subgroup.
+cue: unnamed
+difficulty:
+- idea
+exercises:
+- atom: grp.actions.conjugation-action
+  capability: apply
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: select
+parts:
+- id: problem
+  title: The problem
+  reason: The given data specify the task.
+requires:
+- atom: grp.actions.conjugation-action
+  capability: read
+  reason: The notation in the question presupposes this concept.

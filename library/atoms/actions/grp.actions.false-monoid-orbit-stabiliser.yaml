@@ -3,11 +3,28 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "the orbit–stabiliser count holds when a monoid acts" (the hypothesis that $G$ has inverses, dropped).**
+  *The false claim*
 
-  *Why it is tempting.* The definitions of action, orbit and stabiliser make sense for a monoid, and the statement mentions no inverses.
+  For every finite monoid $M$ acting on a set $X$ and every $x\in X$, one has $|M|=|Mx|\,|M_x|$.
+
+  *Why it is tempting*
+
+  The definitions of action, orbit and stabiliser make sense for a monoid, and the statement mentions no inverses.
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 307
   last: 315
 references: []
+title: A monoid can have unequal orbit fibres
+gist: The stabiliser size need not count all the fibres of a monoid orbit map.
+parts:
+- id: claim
+  title: The false claim
+  reason: Specify the proposed generalisation.
+- id: temptation
+  title: Why it is tempting
+  reason: The action laws still make sense without inverses.
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Compare the identity and composition axioms with those for groups.

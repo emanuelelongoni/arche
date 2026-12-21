@@ -3,7 +3,9 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Theorem (the orbit equation).** Let $G$ act on a finite set $X$ (the group $G$ may be infinite). Let $R$ be a set of orbit representatives and $R'$ a set of representatives of the non-trivial orbits. Then
+  *The statement*
+
+  Let $G$ act on a finite set $X$ (the group $G$ may be infinite). Let $R$ be a set of orbit representatives and $R'$ a set of representatives of the non-trivial orbits. Then
 
   $$|X| = \sum_{x \in R} [G : G_x] = |X^G| + \sum_{x \in R'} [G : G_x] .$$
 
@@ -13,3 +15,17 @@ source:
   first: 151
   last: 157
 references: []
+title: The orbit equation
+gist: The orbit sizes add to the size of the finite set.
+parts:
+- id: statement
+  title: The statement
+  reason: The hypotheses determine where the conclusion applies.
+relations:
+- relation: generalises
+  target: grp.cosets.double-coset-counting
+  reason: The first formula is the orbit sum on a finite coset space.
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Read the left action and its identity and composition laws.

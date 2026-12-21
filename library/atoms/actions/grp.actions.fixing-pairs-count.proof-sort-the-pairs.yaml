@@ -3,15 +3,19 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of [[grp.actions.fixing-pairs-count]].**
+  *The idea*
 
-  *Idea.* Draw $F$ as marks in a grid with a row for each element and a column for each point. The row of $g$ has $|\mathrm{Fix}(g)|$ marks and the column of $x$ has $|G_x|$ marks.
+  Mark the cell $(g,x)$ when $g$ fixes $x$. The row and column sums count the same marks.
 
-  *Part 1.* For each $g \in G$, the pairs in $F$ with first entry $g$ are the pairs $(g, x)$ with $x \in \mathrm{Fix}(g)$, by the definition of $\mathrm{Fix}(g)$; there are $|\mathrm{Fix}(g)|$ of them. Every pair in $F$ has exactly one first entry, so $F$ is the disjoint union of these sets as $g$ runs over $G$, and $|F| = \sum_{g} |\mathrm{Fix}(g)|$.
+  *The argument*
 
-  *Part 2.* For each $x \in X$, the pairs in $F$ with second entry $x$ are the pairs $(g, x)$ with $g \in G_x$, by the definition of the stabiliser; there are $|G_x|$ of them. Sorting $F$ by second entries in the same way gives $|F| = \sum_{x} |G_x|$.
+  *Step 1.* Row $g$ contains $|\mathrm{Fix}(g)|$ marks. The marked columns are exactly the points satisfying $g\cdot x=x$.
 
-  *Part 3.* $G$ is finite, so [[grp.actions.orbit-stabiliser-finite-count]] gives $|G| = |G \cdot x| \cdot |G_x|$, that is $|G_x| = |G| / |G \cdot x|$, for each $x$. Substituting in part 2 gives part 3. $\blacksquare$
+  *Step 2.* Column $x$ contains $|G_x|$ marks. The marked rows are precisely the elements fixing this point.
+
+  *Step 3.* $|G_x|=|G|/|G\cdot x|$. Apply [[grp.actions.orbit-stabiliser-finite-count]]. Division is legitimate since the orbit contains $x$.
+
+  *Step 4.* $|F|=\sum_g|\mathrm{Fix}(g)|=\sum_x|G_x|=|G|\sum_x1/|G\cdot x|$. The finite sums count each marked cell once. Substitute the column size and factor out the group order. $\blacksquare$
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 175
@@ -47,15 +51,49 @@ requires:
   reason: Replace the stabiliser order by the group order divided by the orbit size.
 steps:
 - id: rows
-  output: Each row g has |Fix(g)| pairs.
+  output: Row $g$ contains $|\mathrm{Fix}(g)|$ marks.
 - id: columns
-  output: Each column x has |Gₓ| pairs.
+  output: Column $x$ contains $|G_x|$ marks.
 - id: columnSize
-  output: Divide the finite orbit–stabiliser equation by the positive orbit size.
+  output: $|G_x|=|G|/|G\cdot x|$.
 - id: fixingPairs
-  after: [rows, columns, columnSize]
-  output: Keep both counts and factor the group order out of the sum of column sizes.
+  output: $|F|=\sum_g|\mathrm{Fix}(g)|=\sum_x|G_x|=|G|\sum_x1/|G\cdot x|$.
+  after:
+  - rows
+  - columns
+  - columnSize
 lean:
   path: lean/Arche/Lessons/Actions/OrbitCounting.lean
   declaration: Arche.OrbitCounting.fixingPairs
   scope: All three counts for a finite group acting on a finite set. The reciprocal sum is rational.
+title: Reading the incidence table
+gist: Mark the cell $(g,x)$ when $g$ fixes $x$.
+hypotheses:
+- hypothesis: The action gives the incidence condition
+  used_in:
+  - rows
+  - columns
+- hypothesis: The group laws and finite group order give orbit–stabiliser
+  used_in:
+  - columnSize
+- hypothesis: Both indexing sets are finite for the totals
+  used_in:
+  - fixingPairs
+techniques:
+- atom: tech.count-two-ways
+  citation: The indicated steps carry out this move.
+  span:
+  - rows
+  - columns
+- atom: tech.count-by-fibres
+  citation: Each of the two counts adds the fibres of a projection of F.
+  span:
+  - rows
+  - columns
+parts:
+- id: idea
+  title: The idea
+  reason: The observation explains the choice of method.
+- id: argument
+  title: The argument
+  reason: The deductions show exactly where the hypotheses enter.

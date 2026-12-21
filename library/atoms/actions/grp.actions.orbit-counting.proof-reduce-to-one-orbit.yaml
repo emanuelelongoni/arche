@@ -3,17 +3,19 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of [[grp.actions.orbit-counting]]: reduce to one orbit.**
+  *The idea*
 
-  *Idea.* Both sides add up over the orbits: the number of orbits because it counts them, and the number of points fixed by $g$ because each orbit is carried to itself. So it is enough to show that in a transitive action the fixed points add up to $|G|$, and there every point has a stabiliser of order $|G| / |X|$.
+  The action preserves each orbit. Compute the fixed-point total there and then add the results.
 
-  *Splitting.* Let $O_1, \dots, O_N$ be the orbits. Each is carried to itself by every element of $G$, and $G$ acts transitively on each ([[grp.actions.decomposition-into-transitive-actions]]). The orbits are disjoint and cover $X$, so for each $g$ the set $\mathrm{Fix}(g)$ is the disjoint union of the sets $\mathrm{Fix}(g) \cap O_i$, and $\mathrm{Fix}(g) \cap O_i$ is the set of points fixed by $g$ in the action on $O_i$. Hence
+  *The argument*
 
-  $$\sum_{g \in G} |\mathrm{Fix}(g)| = \sum_{i=1}^{N} \ \sum_{g \in G} |\mathrm{Fix}(g) \cap O_i| ,$$
+  *Step 1.* For each $g$, its fixed points are the disjoint union of the fixed points in the individual orbits. Write $\mathrm{Fix}_O(g)=\mathrm{Fix}(g)\cap O$. Every point belongs to exactly one orbit by [[grp.actions.orbits-partition]].
 
-  and it is enough to show that each inner sum equals $|G|$.
+  *Step 2.* $\sum_g|\mathrm{Fix}(g)|=\sum_O\sum_g|\mathrm{Fix}_O(g)|$. Add the row decompositions and exchange the two finite sums.
 
-  *The transitive case.* Let $G$ act transitively on a finite set $O$. The inner sum counts the pairs $(g, x) \in G \times O$ with $g \cdot x = x$, sorted by $g$; sorted by $x$ it is $\sum_{x \in O} |G_x|$. Every point has orbit $O$, so [[grp.actions.orbit-stabiliser-finite-count]] gives $|G_x| = |G| / |O|$ for every $x \in O$, and the sum is $|O| \cdot |G| / |O| = |G|$. $\blacksquare$
+  *Step 3.* For each orbit $O$, $\sum_g|\mathrm{Fix}_O(g)|=|G|$. Count the pairs $(g,x)$ with $x\in O$ fixed by $g$ by their second coordinate. The restricted action is transitive, so [[grp.actions.orbit-stabiliser-finite-count]] gives $|G_x|=|G|/|O|$ for each of the $|O|$ points.
+
+  *Step 4.* The average number of fixed points equals $N$. There are $N$ orbit totals, each $|G|$. Divide their sum by the positive order of the group. This includes the empty sum when $N=0$. $\blacksquare$
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 203
@@ -29,6 +31,7 @@ references:
 - grp.actions.decomposition-into-transitive-actions
 - grp.actions.orbit-counting
 - grp.actions.orbit-stabiliser-finite-count
+- grp.actions.orbits-partition
 annotations:
   uses_note:
   - '[[grp.actions.decomposition-into-transitive-actions]], [[grp.actions.orbit-stabiliser-finite-count]].'
@@ -43,17 +46,56 @@ requires:
   reason: Compute equal stabiliser orders inside each transitive orbit.
 steps:
 - id: splitRow
-  output: The fixed points of each g split over the restricted actions.
+  output: For each $g$, its fixed points are the disjoint union of the fixed points in the individual orbits.
 - id: splitRows
-  after: [splitRow]
-  output: Add over g and exchange the order of summation.
+  output: $\sum_g|\mathrm{Fix}(g)|=\sum_O\sum_g|\mathrm{Fix}_O(g)|$.
+  after:
+  - splitRow
 - id: oneOrbitTotal
-  inputs: [Nonempty X, IsPretransitive G X]
-  output: On a nonempty transitive piece the fixing pairs total |G| by equal column sizes.
+  output: For each orbit $O$, $\sum_g|\mathrm{Fix}_O(g)|=|G|$.
 - id: splitFirst
-  after: [splitRows, oneOrbitTotal]
-  output: Apply the transitive case on each actual orbit and divide by the group order.
+  output: The average number of fixed points equals $N$.
+  after:
+  - splitRows
+  - oneOrbitTotal
 lean:
   path: lean/Arche/Lessons/Actions/OrbitCounting.lean
   declaration: Arche.OrbitCounting.splitFirst
-  scope: The finite average in ℚ by restricted actions. Only the local calculation assumes a nonempty transitive action.
+  scope: The finite average in ℚ by restricted actions. Only the local calculation assumes a nonempty transitive
+    action.
+title: Reducing the count to one orbit
+gist: The action preserves each orbit.
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - splitRows
+  - oneOrbitTotal
+  - splitFirst
+  note: splitRows adds over the elements of G; oneOrbitTotal applies grp.actions.orbit-stabiliser-finite-count;
+    splitFirst divides by |G|. splitRow, for one element g, does not use it.
+- hypothesis: X is finite
+  used_in:
+  - splitRow
+  - splitRows
+  - oneOrbitTotal
+  - splitFirst
+  note: In oneOrbitTotal the finite set is the one transitive piece O, not the whole of X; the step sums over
+    the points of O and cancels |O|. Its Lean statement is for a finite, non-empty set with a transitive action.
+- hypothesis: G acts on X
+  used_in:
+  - splitRow
+  - oneOrbitTotal
+  note: splitRow uses that each orbit is carried to itself and that the orbits partition X; oneOrbitTotal uses
+    orbit and stabiliser in a transitive action.
+techniques:
+- atom: tech.count-two-ways
+  citation: The indicated steps carry out this move.
+  span:
+  - oneOrbitTotal
+parts:
+- id: idea
+  title: The idea
+  reason: The observation explains the choice of method.
+- id: argument
+  title: The argument
+  reason: The deductions show exactly where the hypotheses enter.

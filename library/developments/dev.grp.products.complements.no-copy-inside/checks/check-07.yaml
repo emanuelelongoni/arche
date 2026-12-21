@@ -14,6 +14,9 @@ explanation: |-
 
   So of the two conditions on a complement, $NH = G$ does one small job, which is to exclude $H = \lbrace e \rbrace$. The hypothesis on $G$ is aimed at the other condition. This is why, as the remarks say, the same argument shows that such a group has no two subgroups other than $\lbrace e \rbrace$ with trivial intersection.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified, each step as an inference. Step 1: if N ≠ ⊤ and N ⊔ H = ⊤ then H ≠ ⊥; and the conclusion fails without N ⊔ H = ⊤ (H = ⊥ in any group with N ≠ ⊤). Step 2: if any two subgroups other than ⊥ have intersection other than ⊥, N ≠ ⊥ and H ≠ ⊥, then N ⊓ H ≠ ⊥, with no use of N ⊔ H = ⊤. Step 3: if M ≠ ⊥ lies in every subgroup other than ⊥, then any two subgroups other than ⊥ have intersection other than ⊥. That the Lean statements are the prose steps, and that 'uses the condition' means 'is not valid without it', are readings that a certificate does not check."
+  path: lean/Arche/Developments/ProductsComplementsNoCopyInside/Check07.lean
+  declaration: Arche.Developments.ProductsComplementsNoCopyInside.Check07.certificate
+  scope: "Proves the three inferences separately. Only the first takes NH = G as input. Identifying which lines of the prose use that input remains a reading judgment."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

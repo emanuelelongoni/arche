@@ -23,6 +23,9 @@ explanation: |-
 
   So $x$ and $y$ each have a lift of their own order, and $xy$ has none: its elements are $r$ and $r^3$. A complement of $Z$ would contain a lift of $x$ and a lift of $y$, and so their product, which is an element of order $4$ in the coset $xy$. But a complement contains from each coset only an element of the order of that coset. So $Z$ has no complement.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified. In the dihedral group of order 8 with Z its centre {1, r²}: the coset of s is {s, r²s} and the coset of rs is {rs, r³s}; all four elements have order 2; each of the four products (an element of the first coset times an element of the second) has order 4; the coset of r has order 2 in the quotient. For the explanation: the centre has no complement."
+  path: lean/Arche/Developments/ProductsComplementsNoCopyInside/Check05.lean
+  declaration: Arche.Developments.ProductsComplementsNoCopyInside.Check05.certificate
+  scope: "All lifts of sZ and rsZ have order 2, all ordered products have order 4 and lie in rZ, whose first positive power in Z is 2. Exact first returns exclude all other options. Uses the given Z and omits the final complement discussion."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

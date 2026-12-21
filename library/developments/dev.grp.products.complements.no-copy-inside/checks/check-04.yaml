@@ -21,6 +21,9 @@ explanation: |-
 
   The statement lists the coset $1 + n\mathbb{Z}$. Any coset of $n\mathbb{Z}$ other than $n\mathbb{Z}$ itself would do as well, for the same reason: it has finite order, because $\mathbb{Z}/n\mathbb{Z}$ is finite, and it does not contain $0$.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified. In ℤ with N = zmultiples 6: the coset of 2 has order 3 in the quotient (and not 2, 6 or infinite order); no element of that coset has finite additive order, since 0 is the only integer of finite order and 0 is not congruent to 2 modulo 6; and zmultiples 6 has no complement in ℤ. For the last sentence of the explanation: for n ≥ 2 every coset of nℤ other than nℤ has finite order and does not contain 0."
+  path: lean/Arche/Developments/ProductsComplementsNoCopyInside/Check04.lean
+  declaration: Arche.Developments.ProductsComplementsNoCopyInside.Check04.certificate
+  scope: "In ZMod 6 the order of 2 is 3. Its integer fibre has no element of finite order and no matching lift. No subgroup maps onto the residues with trivial kernel. These exclude all alternative blanks. The generalisation to n is omitted."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

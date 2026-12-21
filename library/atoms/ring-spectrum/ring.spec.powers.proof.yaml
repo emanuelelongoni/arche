@@ -2,9 +2,32 @@ id: ring.spec.powers.proof
 kind: proof
 cluster: ring-spectrum
 status: draft
-body: Remove one copy of x at a time. If xⁿ⁺¹ belongs, primality puts either x or xⁿ in P. Apply induction
-  to the latter. At exponent zero the premise would say 1 belongs to P, impossible. A vanishing power
-  belongs to P since 0 does.
+body: '*The idea*
+
+
+  Remove one copy of x at a time. If $P$ is prime in a commutative ring with identity, the product test
+  either supplies $x$ immediately or leaves a shorter power. The process must stop because a proper ideal
+  cannot contain the empty product.
+
+
+  *The argument*
+
+
+  *Step 1.* A power of positive exponent reduces to its base or a shorter power. If xⁿ⁺¹ belongs, primality
+  puts either x or xⁿ in P. Indeed
+
+  $$x^{n+1}=x^n x\in P\implies x^n\in P\text{ or }x\in P.$$
+
+  When the shorter power belongs, apply the induction hypothesis to it.
+
+
+  *Step 2.* The induction starts even at exponent zero. At exponent zero the premise would say 1 belongs
+  to P, impossible. This settles the base case and the reduction now gives $x\in P$ from any positive
+  power in $P$.
+
+
+  *Step 3.* Every nilpotent lies in the prime. A vanishing power belongs to P since 0 does. Thus if $x^m=0$
+  for some positive $m$, the power test puts $x$ itself in $P$. $\blacksquare$'
 source:
   path: library/sources/R.p058-061.spectrum.json
   part: powers.proof
@@ -24,16 +47,40 @@ proves: ring.spec.powers
 lean:
   path: lean/Arche/Lessons/Rings/Spectrum.lean
   declaration: Arche.RingSpectrum.powerTest
-  scope: Induction includes the impossible zero exponent. invisible instantiates powerTest on any
-    vanishing power.
+  scope: Induction includes the impossible zero exponent. invisible instantiates powerTest on any vanishing
+    power.
 steps:
 - id: split
-  output: Split off one factor by primality.
+  output: Membership of a successor power gives the base or the preceding power.
+  title: Reduce the exponent
+  after: []
 - id: base
-  output: Exclude membership of the unit.
+  output: A power in P forces its base into P.
   after:
   - split
+  title: Start the induction
 - id: zero
-  output: Apply to a vanishing power.
+  output: Every nilpotent belongs to P.
   after:
   - base
+  title: Nilpotents
+title: Removing one factor at a time
+gist: Primality reduces a positive power to its base and puts every nilpotent in the prime.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+hypotheses:
+- hypothesis: P is a prime ideal of a commutative ring with identity.
+  used_in:
+  - split
+  - base
+  - zero
+- hypothesis: A positive power of x belongs to P.
+  used_in:
+  - split
+  - base
+- hypothesis: For the consequence, x is nilpotent.
+  used_in:
+  - zero

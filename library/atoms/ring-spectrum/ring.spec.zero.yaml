@@ -1,0 +1,21 @@
+id: ring.spec.zero
+kind: statement
+cluster: ring-spectrum
+status: draft
+title: The zero ideal test
+gist: The zero ideal is prime precisely in integral domains.
+body: Let $R$ be a commutative ring with identity. Then $R$ is a domain if and only if $(0)$ is a prime
+  ideal of $R$.
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 35
+  last: 35
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Read the domain conditions directly in R.
+- atom: ring.spec.prime
+  capability: read
+  reason: Test the singleton ideal for properness and products.

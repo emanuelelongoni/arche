@@ -1,0 +1,65 @@
+id: x.ring.spec.complement.solution
+kind: solution
+cluster: ring-spectrum
+status: draft
+title: Multiplication outside the ideal
+gist: A prime ideal has a complement containing one and closed under multiplication, and these two conditions
+  suffice.
+body: '*Answer*
+
+
+  An ideal $P$ of a commutative unital ring $R$ is prime exactly when $1\in R\setminus P$ and the complement
+  is closed under multiplication. For a proper ideal only the multiplication test remains.
+
+
+  *The argument*
+
+
+  *Step 1.* The complement contains one precisely when $P$ is proper. If $1\in P$, absorption gives $r=r\cdot1\in
+  P$ for every $r$. Conversely the whole ring contains one. Thus properness excludes the empty complement.
+
+
+  *Step 2.* Closure of the complement is equivalent to the product implication for $P$. If $P$ is prime
+  and $a,b\notin P$, their product cannot lie in $P$, since that would put a factor there. Conversely,
+  if the complement is closed, then
+
+  $$a\notin P,\ b\notin P\implies ab\notin P.$$
+
+  Taking the contrapositive puts at least one factor of any product in $P$ inside $P$. Together with exclusion
+  of one this proves primality. $\blacksquare$'
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 38
+  last: 38
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: apply
+  reason: Separate the unit exclusion from the contrapositive of the prime factor test.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Identity
+  output: The complement contains one precisely when $P$ is proper.
+  after: []
+- id: s2
+  title: Closure
+  output: Closure of the complement is equivalent to the product implication for $P$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/PrimeIdeals.lean
+  declaration: Arche.PrimeIdeals.complement
+  scope: Proves the equivalence with unit exclusion and closure on two arbitrary elements outside the
+    ideal.
+solves: x.ring.spec.complement
+hypotheses:
+- hypothesis: P is an ideal in a commutative ring with identity.
+  used_in:
+  - s1
+  - s2

@@ -1,0 +1,30 @@
+id: x.ring.spec.products
+kind: problem
+cluster: ring-spectrum
+status: draft
+title: Ideal products and primality
+gist: Compare binary, finite and elementwise tests for a proper ideal.
+body: 'Let $P$ be a proper ideal of a commutative ring $R$ with identity. Prove that $P$ is prime if and
+  only if for every $n\ge2$ and all ideals $I_1,\ldots,I_n$,
+
+  $$I_1\cdots I_n\subseteq P\implies I_j\subseteq P\text{ for some }j.$$
+
+  Does testing only two ideals suffice? What fails without properness?'
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 49
+  last: 49
+references: []
+requires:
+- atom: ring.crt.product.proof
+  capability: read
+  reason: Use the product convention for two ideals and its iteration.
+exercises:
+- atom: ring.spec.prime
+  capability: apply
+- atom: ring.factors.associates
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

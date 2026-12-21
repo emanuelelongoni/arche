@@ -1,0 +1,25 @@
+id: ring.spec.false-improper
+kind: refuted-claim
+cluster: ring-spectrum
+status: draft
+title: Dropping properness from the prime tests
+gist: The proposed test uses products alone to recognise a prime ideal.
+body: 'For an ideal $P$ of a commutative unital ring, any of the following tests alone would suffice for
+  primality.
+
+
+  (a) Every product in $P$ has a factor in $P$.
+
+  (b) Whenever $IJ\subseteq P$ for ideals $I,J$, either $I\subseteq P$ or $J\subseteq P$.
+
+  (c) For every $n\ge2$, containment of an $n$-fold ideal product in $P$ forces containment of one factor.'
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 13
+  last: 13
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: read
+  reason: Distinguish the product implication from properness.

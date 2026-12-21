@@ -1,0 +1,64 @@
+id: x.ring.spec.meet.solution
+kind: solution
+cluster: ring-spectrum
+status: draft
+title: Different factors in different ideals
+gist: Two prime ideals may contain a product for incompatible reasons.
+body: '*Answer*
+
+
+  No. In $\mathbb Z$ the prime ideals $(2)$ and $(3)$ have a nonprime intersection.
+
+
+  *The argument*
+
+
+  *Step 1.* The ideals satisfy the hypotheses. Use the two prime integers from [[ring.spec.false-intersection.witness]].
+  Their principal ideals are prime by [[ring.spec.integers]].
+
+
+  *Step 2.* Their intersection fails the prime test. The product $2\cdot3$ belongs to both ideals. The
+  first ideal contains $2$ and the second contains $3$, but neither factor lies in both. Therefore the
+  intersection contains a product with neither factor, disproving the assertion already for a family of
+  two. $\blacksquare$'
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 44
+  last: 44
+references: []
+requires:
+- atom: ring.spec.false-intersection.witness
+  capability: apply
+  reason: Select two ideals whose failed memberships occur at different factors.
+- atom: ring.spec.integers
+  capability: apply
+  reason: Check the two inputs against the positive prime criterion.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Inputs
+  output: The ideals satisfy the hypotheses.
+  after: []
+- id: s2
+  title: Output
+  output: Their intersection fails the prime test.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/PrimeIdeals.lean
+  declaration: Arche.PrimeIdeals.failsMeet
+  scope: The explicit pair of prime ideals has a nonprime intersection witnessed by two times three.
+solves: x.ring.spec.meet
+hypotheses:
+- hypothesis: R is a commutative ring with identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The family must be nonempty and consist of prime ideals.
+  used_in:
+  - s1

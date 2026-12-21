@@ -1,0 +1,92 @@
+id: ring.spec.intersections.proof
+kind: proof
+cluster: ring-spectrum
+status: draft
+title: From intersection to product
+gist: Absorption puts the product inside every factor, so a prime containing the intersection also contains
+  the product.
+body: '*The idea*
+
+
+  A member of an intersection need not be a product. The useful inclusion goes the other way. Multiplying
+  one element from each ideal gives a member of every ideal, so a test for products applies even though
+  the hypothesis mentions only an intersection.
+
+
+  *The argument*
+
+
+  *Step 1.* The conclusions hold for zero or one ideal. In a commutative unital ring $R$, the empty intersection
+  is $R$, which cannot be contained in a proper prime $P$. For one ideal the intersection is that ideal
+  itself, giving both claims immediately.
+
+
+  *Step 2.* If at least two ideals have intersection contained in $P$, some factor is contained in $P$.
+  Fix any index $j$. In a product $a_1\cdots a_n$ with $a_i\in I_i$, the factor $a_j$ lies in $I_j$, so
+  absorption puts the product there too. Sums preserve membership. Since this works for each $j$,
+
+  $$I_1\cdots I_n\subseteq\bigcap_j I_j\subseteq P.$$
+
+  Now [[ring.spec.products]] gives $I_k\subseteq P$ for some $k$.
+
+
+  *Step 3.* If the intersection equals $P$, a member equals $P$. For a list of at least two ideals choose
+  the index supplied by containment. The intersection belongs inside each member, so
+
+  $$P=\bigcap_j I_j\subseteq I_k\subseteq P.$$
+
+  The two inclusions force $I_k=P$. Together with the small families this covers every finite family.
+  $\blacksquare$'
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 26
+  last: 26
+references: []
+requires:
+- atom: ring.spec.products
+  capability: apply
+  reason: Extract one ideal after replacing the intersection by the smaller product.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Use absorption for each factor and closure under sums.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Small families
+  output: The conclusions hold for zero or one ideal.
+  after: []
+- id: s2
+  title: Containment
+  output: If at least two ideals have intersection contained in $P$, some factor is contained in $P$.
+  after: []
+- id: s3
+  title: Equality
+  output: If the intersection equals $P$, a member equals $P$.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PrimeIdeals.lean
+  declaration: Arche.PrimeIdeals.intersections
+  scope: Applies Mathlib product containment in the finite infimum and the local extraction lemma, then
+    antisymmetry for equality.
+proves: ring.spec.intersections
+hypotheses:
+- hypothesis: R is a commutative ring with identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: P is a prime ideal.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The family of ideals is finite.
+  used_in:
+  - s1
+  - s2
+  - s3

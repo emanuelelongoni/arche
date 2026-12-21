@@ -1,0 +1,86 @@
+id: ring.spec.chain.proof
+kind: proof
+cluster: ring-spectrum
+status: draft
+title: One missing factor fixes the other
+gist: Once one prime in a chain misses a factor, every member must contain the other factor.
+body: '*The idea*
+
+
+  If $ab$ belongs to every prime in a family, different primes could select different factors. In a chain,
+  finding one prime that misses $a$ resolves the ambiguity. Every smaller member still misses $a$, and
+  every larger one inherits $b$.
+
+
+  *The argument*
+
+
+  *Step 1.* The intersection $K$ of a nonempty chain of primes in a commutative unital ring $R$ is a proper
+  ideal. Zero belongs to each member. Differences and products with any element of $R$ stay in every member,
+  hence in $K$. Choose a member of the nonempty chain. It omits one, so $K$ does too.
+
+
+  *Step 2.* If $ab\in K$ but $a\notin K$, some member $P$ contains $b$ and misses $a$. Failure of membership
+  in an intersection gives a particular $P$ with $a\notin P$. Since $ab\in P$ and $P$ is prime, we must
+  have $b\in P$.
+
+
+  *Step 3.* Every member contains $b$ in this case. Take any member $Q$. If $P\subseteq Q$, then $b\in
+  P\subseteq Q$. If $Q\subseteq P$, then $a\notin Q$, while $ab\in Q$. The primality of $Q$ forces $b\in
+  Q$ again. Comparability exhausts the possibilities. Thus $b\in K$ whenever $a\notin K$ and $ab\in K$.
+  With properness this proves primality. $\blacksquare$'
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 10
+  last: 10
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Verify the intersection is an ideal by simultaneous closure.
+- atom: ring.spec.prime
+  capability: apply
+  reason: Force a common factor both at the chosen prime and inside each smaller prime.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Proper ideal
+  output: The intersection $K$ of a nonempty chain of primes in a commutative unital ring $R$ is a proper
+    ideal.
+  after: []
+- id: s2
+  title: A missing factor
+  output: If $ab\in K$ but $a\notin K$, some member $P$ contains $b$ and misses $a$.
+  after: []
+- id: s3
+  title: Comparability
+  output: Every member contains $b$ in this case.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PrimeIdeals.lean
+  declaration: Arche.PrimeIdeals.chain
+  scope: Uses a member for properness, chooses a prime missing the first factor and compares it with every
+    other member.
+proves: ring.spec.chain
+hypotheses:
+- hypothesis: R is a commutative ring with identity.
+  used_in:
+  - s1
+- hypothesis: The family is nonempty.
+  used_in:
+  - s1
+- hypothesis: Each member is prime.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: Any two members are comparable by inclusion.
+  used_in:
+  - s3

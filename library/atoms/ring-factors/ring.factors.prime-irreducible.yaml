@@ -2,13 +2,28 @@ id: ring.factors.prime-irreducible
 kind: definition
 cluster: ring-factors
 status: draft
-body: |-
+body: '*Two tests*
+
+
   Let $R$ be an integral domain and $a \in R$.
 
-  * $a$ is **prime** if the principal ideal $(a)$ is a prime ideal. In terms of division, $a$ is not a unit, and whenever $a \mid bc$ we have $a \mid b$ or $a \mid c$. The two readings agree because $x \in (a)$ means $a \mid x$, and $(a) = R$ holds exactly when $a$ is a unit.
-  * $a$ is **irreducible** if $a$ is not a unit, and whenever $a = bc$ at least one of $b$ and $c$ is a unit.
 
-  *The element $0$.* Neither clause mentions $0$, and the two treat it differently. With this definition $0$ is prime and not irreducible in every integral domain, as [[ring.factors.false-every-prime.witness]] shows. Other definitions, [[ring.content.criteria]] among them, exclude $0$ from the prime elements. Their prime elements are the nonzero prime elements of this one.
+  * $a$ is **prime** if the principal ideal $(a)$ is a prime ideal. In terms of division, $a$ is not a
+  unit, and whenever $a \mid bc$ we have $a \mid b$ or $a \mid c$. The two readings agree because $x \in
+  (a)$ means $a \mid x$, and $(a) = R$ holds exactly when $a$ is a unit.
+
+  * $a$ is **irreducible** if $a$ is not a unit, and whenever $a = bc$ at least one of $b$ and $c$ is
+  a unit.
+
+
+  *The element zero*
+
+
+  Neither clause mentions $0$, and the two treat it differently. With this definition $0$ is prime and
+  not irreducible in every integral domain, as [[ring.factors.false-every-prime.witness]] shows. Other
+  definitions, [[ring.content.criteria]] among them, exclude $0$ from the prime elements. Their prime
+  elements are the nonzero prime elements of this one. For example, $2$ in $\mathbb Z$ meets both tests,
+  whereas $4=2\cdot2$ fails both.'
 source:
   path: library/sources/A.p270-273.prime-irreducible.json
   part: elements
@@ -32,11 +47,23 @@ requires:
 lean:
   path: lean/Arche/Lessons/Rings/PrimeIrreducible.lean
   declaration: Arche.PrimeElements.definitions_agree
-  scope: In every integral domain, the ideal reading of prime agrees with the reading by division, a nonzero element
-    is prime in this sense if and only if it is prime in the sense that excludes 0 (Mathlib's Prime), and irreducible
-    agrees with Mathlib's Irreducible for every element.
+  scope: In every integral domain, the ideal reading of prime agrees with the reading by division, a nonzero
+    element is prime in this sense if and only if it is prime in the sense that excludes 0 (Mathlib's
+    Prime), and irreducible agrees with Mathlib's Irreducible for every element.
 relations:
 - relation: contrasts-with
   target: ring.content.criteria
-  reason: That definition asks for a nonzero nonunit in both tests. Here the word nonzero is absent. The two meanings
-    of irreducible agree, since 0 fails this test anyway. The two meanings of prime differ at 0 and nowhere else.
+  reason: That definition asks for a nonzero nonunit in both tests. Here the word nonzero is absent. The
+    two meanings of irreducible agree, since 0 fails this test anyway. The two meanings of prime differ
+    at 0 and nowhere else.
+- relation: illuminates
+  target: ring.factors.false-every-prime.witness
+  reason: The zero factorisation separates the two clauses of this definition.
+title: Prime and irreducible elements
+gist: The prime ideal definition admits zero as a prime element of a domain while the irreducibility test
+  rules it out.
+parts:
+- id: tests
+  title: Two tests
+- id: zero
+  title: The element zero

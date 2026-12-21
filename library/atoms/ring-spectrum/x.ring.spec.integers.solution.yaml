@@ -1,0 +1,65 @@
+id: x.ring.spec.integers.solution
+kind: solution
+cluster: ring-spectrum
+status: draft
+title: Choosing the positive generator
+gist: For a nonzero integer generator the prime number test applies to its absolute value.
+body: '*Answer*
+
+
+  For $m>0$, $(m)$ is prime exactly when $m$ is a prime number. For arbitrary nonzero $m$, use $|m|$ instead.
+
+
+  *The argument*
+
+
+  *Step 1.* A positive generator satisfies the usual prime number test exactly when its ideal is prime.
+  Apply [[ring.spec.integers.proof]] to $m$. Its forward calculation uses $m\mid ab$ to detect a multiple
+  of $m$ among $a,b$. Conversely properness excludes $m=1$ and the factorisation $m=ab$ with positive
+  factors forces a factor equal to $m$, leaving the other equal to one. Thus the ideal and number tests
+  agree.
+
+
+  *Step 2.* Changing the sign does not change the ideal. For $m<0$, one has $|m|=-m$. As $a$ ranges over
+  the integers so does $-a$, and $ma=|m|(-a)$. Hence $(m)=(|m|)$ and the positive case applies. For example
+  [[ring.spec.false-sign.witness]] shows why testing the signed generator would fail. $\blacksquare$'
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 40
+  last: 40
+references: []
+requires:
+- atom: ring.spec.integers.proof
+  capability: apply
+  reason: Apply the positive divisor argument including the unit boundary.
+- atom: ring.spec.false-sign.witness
+  capability: apply
+  reason: See a negative generator for a prime ideal.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Positive case
+  output: A positive generator satisfies the usual prime number test exactly when its ideal is prime.
+  after: []
+- id: s2
+  title: Other sign
+  output: Changing the sign does not change the ideal.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/PrimeIdeals.lean
+  declaration: Arche.PrimeIdeals.signed
+  scope: Reduces a nonzero signed generator to its absolute value and invokes the positive divisor criterion.
+solves: x.ring.spec.integers
+hypotheses:
+- hypothesis: m is positive in the first case.
+  used_in:
+  - s1
+- hypothesis: m is negative in the extra case.
+  used_in:
+  - s2

@@ -1,0 +1,60 @@
+id: ring.spec.false-intersection.witness
+kind: witness
+cluster: ring-spectrum
+status: draft
+title: Two distinct prime divisors of six
+gist: The intersection of the multiples of two and of three contains six but neither factor.
+body: '*The example*
+
+
+  Take $P=(2)$ and $Q=(3)$ in $\mathbb Z$.
+
+
+  *The argument*
+
+
+  *Step 1.* Both $P$ and $Q$ are prime. The generators are positive prime numbers, so [[ring.spec.integers]]
+  applies to each. In particular both ideals omit one.
+
+
+  *Step 2.* Their intersection is not prime. The product $2\cdot3=6$ belongs to both ideals. But $3$ does
+  not divide $2$ and $2$ does not divide $3$, so
+
+  $$2\notin Q,\qquad 3\notin P.$$
+
+  Neither factor belongs to the intersection. This violates its product test despite primality of the
+  two ideals. $\blacksquare$'
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 14
+  last: 14
+references: []
+requires:
+- atom: ring.spec.integers
+  capability: apply
+  reason: Certify primality separately for two and three.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Check membership in each principal ideal by divisibility.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Two prime ideals
+  output: Both $P$ and $Q$ are prime.
+  after: []
+- id: s2
+  title: A split product
+  output: Their intersection is not prime.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/PrimeIdeals.lean
+  declaration: Arche.PrimeIdeals.failsMeet
+  scope: Proves the two ideals prime and uses their product of generators to contradict primality of the
+    infimum.
+refutes: ring.spec.false-intersection

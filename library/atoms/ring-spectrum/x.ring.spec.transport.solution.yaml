@@ -1,0 +1,94 @@
+id: x.ring.spec.transport.solution
+kind: solution
+cluster: ring-spectrum
+status: draft
+title: Testing the same product on representatives
+gist: Primality of J is equivalent to primality of J/I whenever I lies in J.
+body: '*Answer*
+
+
+  For ideals $I\subseteq J$ in a commutative unital ring $R$, the ideal $J$ is prime exactly when $J/I$
+  is prime. Properness also agrees on the two sides.
+
+
+  *The argument*
+
+
+  *Step 1.* A class $[a]=a+I$ belongs to $J/I$ precisely when $a\in J$. If $[a]=[j]$ with $j\in J$, then
+  $a-j\in I\subseteq J$, so $a=(a-j)+j\in J$. Conversely $a\in J$ supplies its own representative. Thus
+  changing a representative preserves membership. This set of classes is an ideal because zero, differences
+  and multiplication by any class can be computed on representatives in $R$.
+
+
+  *Step 2.* The two ideals are proper simultaneously. Use the membership test at $a=1$. The identity $[1]$
+  belongs to $J/I$ exactly when $1\in J$, so either both ideals omit their identities or neither does.
+
+
+  *Step 3.* The two product implications are equivalent. Multiplication on classes gives
+
+  $$[a][b]\in J/I\iff[ab]\in J/I\iff ab\in J.$$
+
+  If $J$ is prime this gives $a\in J$ or $b\in J$, hence membership of $[a]$ or $[b]$ in $J/I$. Every
+  quotient element has such a representative. Conversely, if $J/I$ is prime and $ab\in J$, its test gives
+  one of these two class memberships and so $a\in J$ or $b\in J$. Together with properness this proves
+  the equivalence. $\blacksquare$'
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 50
+  last: 50
+references: []
+requires:
+- atom: ring.residues.quotient
+  capability: apply
+  reason: Translate class equality into a difference in the smaller ideal.
+- atom: ring.spec.prime
+  capability: apply
+  reason: Check both directions of the product test and transfer properness.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Membership
+  output: A class $[a]=a+I$ belongs to $J/I$ precisely when $a\in J$.
+  after: []
+- id: s2
+  title: Properness
+  output: The two ideals are proper simultaneously.
+  after:
+  - s1
+- id: s3
+  title: Product test
+  output: The two product implications are equivalent.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PrimeIdeals.lean
+  declaration: Arche.PrimeIdeals.transport
+  scope: Uses Mathlib membership in the mapped ideal for the unit, arbitrary factors and their product,
+    lifting arbitrary classes for the forward implication.
+solves: x.ring.spec.transport
+hypotheses:
+- hypothesis: R is a commutative ring with identity.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: I and J are ideals with I contained in J.
+  used_in:
+  - s1
+  - s2
+  - s3
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: Compare a representative with a member of J.
+  span:
+  - s1
+- atom: tech.check-well-definedness
+  citation: Changing by an element of I leaves membership in J unchanged.
+  span:
+  - s1

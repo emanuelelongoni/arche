@@ -37,3 +37,20 @@ meaning. The chain theorem here permits any nonempty inclusion chain.
 The older integer membership certificate still invokes Mathlib's ordinary
 singleton ideal formula. The general principal formula here is proved from
 finite combinations independently of that call.
+
+## Inherited coverage replay
+
+For revision `a469db6e6`, editing the statements of `ring.chains.multiples`,
+`ring.chains.union` and `ring.chains.capture` changed their input hashes.
+The existing public import test passed unchanged. The replay used cached
+project imports from `5d3a1a835` with the same toolchain, package manifest
+and IdealChains source. The relevant module was recompiled locally before
+running the import test. This replay covers the named declarations, without
+claiming a fresh build of the project aggregate.
+
+From the Lean project with the cached imports present, run
+
+```sh
+lake env lean -j2 -o .lake/build/lib/lean/Arche/Lessons/Rings/IdealChains.olean Arche/Lessons/Rings/IdealChains.lean
+lake env lean -j2 ../tests/ideal_chains.lean
+```

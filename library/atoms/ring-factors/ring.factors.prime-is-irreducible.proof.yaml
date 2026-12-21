@@ -10,13 +10,15 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $a$ be a nonzero prime element of an integral domain $R$. By [[ring.factors.prime-irreducible]] the ideal $(a)$ is prime, so it is not all of $R$. If $a$ had an inverse, then $1 = a a^{-1}$ would lie in $(a)$, and $(a)$ would be $R$. So $a$ is not a unit.
+  Let $a$ be a nonzero prime element of an integral domain $R$.
 
-  *Step 2.* Let $a = bc$. Then $bc = a \in (a)$. By the product test in [[ring.spec.prime]], $b \in (a)$ or $c \in (a)$. Multiplication is commutative, so $b$ and $c$ play the same part. We treat the case $b \in (a)$. In the other case, exchange the two letters.
+  *Step 1.* $a$ is not a unit. By [[ring.factors.prime-irreducible]] the ideal $(a)$ is prime, so it is not all of $R$. If $a$ had an inverse, then $1 = a a^{-1}$ would lie in $(a)$, and $(a)$ would be $R$.
 
-  *Step 3.* By [[ring.factors.associates]], $a$ and $b$ are associates if their principal ideals agree. From $b \in (a)$ we get $(b) \subseteq (a)$. From $a = bc$ we get $a \in (b)$, so $(a) \subseteq (b)$. Hence $(a) = (b)$.
+  *Step 2.* $a$ divides one of the factors. Let $a = bc$. Then $bc = a \in (a)$. By the product test in [[ring.spec.prime]], $b \in (a)$ or $c \in (a)$. Multiplication is commutative, so $b$ and $c$ play the same part. We treat the case $b \in (a)$. In the other case, exchange the two letters.
 
-  *Step 4.* Since $b \in (a)$, write $b = ad$ with $d \in R$. Substituting in $a = bc$ gives $a = adc$, that is,
+  *Step 3.* $a$ and $b$ are associates. By [[ring.factors.associates]], $a$ and $b$ are associates if their principal ideals agree. From $b \in (a)$ we get $(b) \subseteq (a)$. From $a = bc$ we get $a \in (b)$, so $(a) \subseteq (b)$. Hence $(a) = (b)$.
+
+  *Step 4.* The other factor is a unit. This is the decisive step. Since $b \in (a)$, write $b = ad$ with $d \in R$. Substituting in $a = bc$ gives $a = adc$, that is,
   $$a(1 - dc) = 0.$$
   By [[ring.forced.domain]], in an integral domain a product is zero only if a factor is zero. As $a \ne 0$, we get $dc = 1$. So $c$ is a unit, with inverse $d$. $\blacksquare$
 
@@ -24,7 +26,7 @@ body: |-
 
   Properness makes $a$ a nonunit and the prime ideal product test supplies the divisibility. These deductions and the equality of principal ideals hold for $a=0$ as well. The assumptions $a\ne0$ and absence of zero divisors are used together, once, to cancel $a$.
 
-  Aluffi stops at equality of the principal ideals. His earlier criterion for irreducibility of a nonzero nonunit asks that in every factorisation the original element be an associate of a factor. The calculation here writes out why that suffices. It uses the same cancellation as [[ring.factors.domain-strong]], but here it matters that the particular multiplier $c$ is a unit.
+  Aluffi stops at equality of the principal ideals. His earlier criterion for irreducibility of a nonzero nonunit asks that in every factorisation the original element be an associate of a factor. His cancellation argument shows that $(a)=(b)\ne(0)$ and $b=ca$ force $c$ to be a unit. In the factorisation here the same observation applies with the roles of the generators exchanged, since $a=cb$. It uses the same cancellation as [[ring.factors.domain-strong]], but here it matters that the particular multiplier $c$ is a unit.
 source:
   path: library/sources/A.p270-273.prime-irreducible.json
   part: prime-is-irreducible.proof

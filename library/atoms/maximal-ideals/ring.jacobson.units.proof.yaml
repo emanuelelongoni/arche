@@ -29,7 +29,10 @@ requires:
   reason: Add the two elements of the maximal ideal and absorb the proposed inverse.
 - atom: ring.factors.associates
   capability: apply
-  reason: Interpret the principal ideal of a nonunit as the set of its multiples.
+  reason: Write each element of a principal ideal in a commutative ring as a multiple of the generator.
+- atom: ring.chains.span
+  capability: apply
+  reason: Generate the least ideal containing the nonunit and the least ideal containing the missing element.
 parts:
 - id: idea
   title: The idea

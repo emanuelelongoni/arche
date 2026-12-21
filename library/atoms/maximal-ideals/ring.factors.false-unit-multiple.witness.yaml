@@ -12,9 +12,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The pairs in $R=\mathbb Z\times(\mathbb Z/5)$ form a commutative ring with the operations below. Use coordinatewise addition and define
+  *Step 1.* The additive group $R=\mathbb Z\times(\mathbb Z/5)$ admits a commutative ring structure in which all products of pairs with first coordinate zero vanish. Keep the addition of the product group and give it a new multiplication
   $$(m,x)(n,y)=(mn,my+nx),$$
-  where integers acting on residues are reduced modulo $5$. The formula is symmetric and additive in each input, with identity $(1,0)$. For a third pair $(p,z)$ either grouping gives $(mnp,mnz+mpy+npx)$, so multiplication is associative. The additive group is the product of the two additive groups.
+  where integers acting on residues are reduced modulo $5$. The formula is symmetric and additive in each input, with identity $(1,0)$. For a third pair $(p,z)$ either grouping gives $(mnp,mnz+mpy+npx)$, so multiplication is associative.
 
   *Step 2.* The elements $a=(0,1)$ and $b=(0,2)$ divide each other. Multiplication on pairs with first coordinate zero sees just the integer multiplier modulo $5$. Since $3\cdot2\equiv1\pmod5$,
   $$(2,0)a=b,\qquad(3,0)b=a.$$
@@ -43,7 +43,8 @@ parts:
 steps:
 - id: s1
   title: Build the ring
-  output: The pairs in $R=\mathbb Z\times(\mathbb Z/5)$ form a commutative ring with the operations below.
+  output: The additive group $R=\mathbb Z\times(\mathbb Z/5)$ admits a commutative ring structure in which
+    all products of pairs with first coordinate zero vanish.
   after: []
 - id: s2
   title: Find mutual divisors

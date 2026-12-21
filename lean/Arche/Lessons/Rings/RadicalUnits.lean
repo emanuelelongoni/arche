@@ -1,7 +1,6 @@
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.Ideal.Nonunits
 import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 import Mathlib.Algebra.TrivSqZeroExt.Basic
 import Mathlib.Algebra.Group.Int.Units
 import Mathlib.Data.ZMod.Basic
@@ -34,13 +33,13 @@ theorem unitTest (a : R) : a ∈ radical R ↔ ∀ r : R, IsUnit (1 - r * a) := 
     exact hm.ne_top (M.eq_top_of_isUnit_mem (e.symm ▸ hm' : 1 - r*a ∈ M) (h r))
 
 theorem nilUnits {a : R} (ha : IsNilpotent a) :
-    a ∈ radical R ∧ ∀ r : R, IsUnit (1 - r*a) := by
+    ∀ r : R, IsUnit (1 - r*a) := by
   have H : a ∈ radical R := by
     apply mem_radical.mpr
     intro M hm
     obtain ⟨n,hn⟩ := ha
     exact hm.isPrime.mem_of_pow_mem n (hn.symm ▸ M.zero_mem)
-  exact ⟨H,(unitTest a).mp H⟩
+  exact (unitTest a).mp H
 
 theorem strictExample :
     PowerSeries.X ∈ radical (PowerSeries ℚ) ∧ ¬ IsNilpotent (PowerSeries.X : PowerSeries ℚ) := by
@@ -49,7 +48,10 @@ theorem strictExample :
     intro r
     rw [PowerSeries.isUnit_iff_constantCoeff]
     simp
-  · exact fun h => PowerSeries.X_ne_zero h.eq_zero
+  · rintro ⟨n,hn⟩
+    have h := congrArg (PowerSeries.coeff (R := ℚ) n) hn
+    rw [PowerSeries.coeff_X_pow_self, map_zero] at h
+    exact one_ne_zero h
 
 theorem liftUnit (x : R) (h : IsUnit (Ideal.Quotient.mk (radical R) x)) : IsUnit x := by
   obtain ⟨w, hw⟩ := h.exists_left_inv

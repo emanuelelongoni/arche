@@ -3,9 +3,10 @@ kind: example
 cluster: maximal-ideals
 status: draft
 title: A Jacobson radical larger than the nilradical
-gist: In rational formal power series the variable belongs to the Jacobson radical but is not nilpotent.
+gist: In formal power series with rational coefficients the variable belongs to the Jacobson radical but is
+  not nilpotent.
 body: |-
-  The formal series ring $R=\mathbb Q[\![x]\!]$ gives an example of strict inclusion in [[ring.jacobson.nilpotent]]. Every multiple $rx$ has zero constant coefficient. Consequently $1-rx$ has constant coefficient $1$ and is a unit by the formal series unit criterion. Thus $x\in J(R)$ by [[ring.jacobson.units]].
+  The formal series ring $R=\mathbb Q[\![x]\!]$ has $\operatorname{Nil}(R)\subsetneq J(R)$. Every nilpotent passes the unit test by [[ring.jacobson.nilpotent]], but the variable $x$ passes it too. Every multiple $rx$ has zero constant coefficient. Consequently $1-rx$ has constant coefficient $1$ and is a unit by the formal series unit criterion. Thus $x\in J(R)$ by [[ring.jacobson.units]].
 
   For example, when $r=2$ the inverse is $1+2x+4x^2+8x^3+\cdots$, since multiplication by $1-2x$ cancels every term of positive degree. But for any $n\ge1$ the coefficient of $x^n$ in the power $x^n$ is $1$. Thus no power vanishes and $x\notin\operatorname{Nil}(R)$.
 source:
@@ -14,8 +15,8 @@ source:
 references: []
 requires:
 - atom: ring.jacobson.nilpotent
-  capability: state
-  reason: Identify which inclusion needs a strict example.
+  capability: apply
+  reason: Show that every nilpotent passes the test whose converse fails for the variable.
 - atom: ring.jacobson.units
   capability: apply
   reason: Test the variable using the constant term of every difference.
@@ -25,8 +26,8 @@ requires:
 lean:
   path: lean/Arche/Lessons/Rings/RadicalUnits.lean
   declaration: Arche.RadicalUnits.strictExample
-  scope: The constant coefficient criterion proves membership. The variable is nonzero in the reduced rational
-    power series ring, hence cannot be nilpotent.
+  scope: Use the constant coefficient criterion for membership and read coefficient n of the nth power of the
+    variable to exclude nilpotence.
 annotations:
   quoted:
   - A formal power series over a field is a unit if its constant coefficient is nonzero.

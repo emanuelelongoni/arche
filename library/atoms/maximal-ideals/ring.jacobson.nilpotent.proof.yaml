@@ -11,23 +11,20 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Each nilpotent $a$ belongs to $J(R)$. Let $M$ be maximal. It is prime because $R/M$ is a field. If $a^n=0$ with $n\ge1$, then $a^n\in M$. Applying the prime product test to $a\cdot a^{n-1}$ and repeating if necessary gives $a\in M$. This holds for every $M$, so [[ring.spec.radical]] gives the asserted inclusion of radicals.
+  *Step 1.* Each nilpotent $a$ belongs to $J(R)$. This is the nilradical inclusion applied to $a$. Indeed, let $a^n=0$ with $n\ge1$. Each maximal ideal $M$ is prime because $R/M$ is a field, so $a^n\in M$ implies $a\in M$ by [[ring.spec.powers]].
 
-  *Step 2.* For all $r\in R$ the element $1-ra$ is invertible. Since the element lies in every maximal ideal, [[ring.jacobson.units]] gives all these inverses at once. For example, modulo $9$ the class of $3$ squares to zero. At $r=2$ the test gives $1-6=4$ modulo $9$, whose inverse is $7$ since $28\equiv1\pmod9$. $\blacksquare$
+  *Step 2.* For all $r\in R$ the element $1-ra$ is invertible. This follows from [[ring.jacobson.units]] because $a$ belongs to every maximal ideal. $\blacksquare$
 source:
   path: library/evidence/radical-units.md
   original: true
 references: []
 requires:
-- atom: ring.spec.radical
+- atom: ring.spec.powers
   capability: apply
-  reason: Pass from the nilpotent criterion to inclusion of the entire nilradical.
-- atom: ring.spec.prime
-  capability: apply
-  reason: Descend from a vanishing power to its base.
+  reason: Deduce membership of a nilpotent in each prime from its vanishing power.
 - atom: ring.jacobson.units
   capability: apply
-  reason: Convert maximal ideal membership into the assertion for every multiplier.
+  reason: Convert membership in every maximal ideal into invertibility for every multiplier.
 parts:
 - id: idea
   title: The idea

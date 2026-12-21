@@ -13,9 +13,13 @@ body: |-
 
   *Step 1.* For every maximal ideal $M$ of $R$, its image $M/J$ is maximal in $R/J$. Here $J=J(R)$ lies in $M$ by definition. Under the quotient map $q$, the preimage of $M/J$ is exactly $M$ because $q(x)=q(m)$ with $m\in M$ implies $x-m\in J\subseteq M$. Thus the image is proper. By the correspondence theorem a strictly larger proper ideal would pull back to a strictly larger proper ideal than $M$, which is impossible.
 
-  *Step 2.* Any class in the Jacobson radical of the quotient equals $0+J$. If $x+J$ belongs to every maximal ideal of $R/J$, then it belongs to each $M/J$ just described. Taking preimages gives
+  *Step 2.* Any class in the Jacobson radical of the quotient equals $0+J$. If $x+J$ belongs to every maximal ideal of $R/J$, then it belongs to each $M/J$ by maximality of that image. Taking preimages gives
   $$x\in\bigcap_{M\text{ maximal in }R} M=J.$$
   Thus $x+J=0+J$. Conversely zero belongs to every ideal, so the radical is exactly the zero ideal. $\blacksquare$
+
+  *Remarks*
+
+  This argument uses the correspondence theorem for ideals and never tests a unit. In [[ring.jacobson.quotient.proof-by-lifting]] the unit test first gives units in the quotient. The lifting lemma gives units in $R$, where a second application of the test detects membership in $J(R)$. That route needs no correspondence theorem.
 source:
   path: library/evidence/radical-units.md
   original: true
@@ -32,6 +36,8 @@ parts:
   title: The idea
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: s1
   title: Pass maximal ideals to the quotient
@@ -67,3 +73,7 @@ annotations:
   quoted:
   - The correspondence theorem identifies ideals of a quotient with ideals containing the kernel, preserving
     inclusion.
+relations:
+- target: ring.jacobson.quotient.proof-by-lifting
+  reason: Compare the use of ideal correspondence with lifting units between two applications of the unit test.
+  relation: illuminates

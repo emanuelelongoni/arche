@@ -3,19 +3,20 @@ kind: statement
 cluster: maximal-ideals
 status: draft
 title: Nilpotents pass every Jacobson unit test
-gist: Every nilpotent lies in the Jacobson radical and every multiple of it subtracted from $1$ gives a unit.
+gist: Subtracting any multiple of a nilpotent element from $1$ gives a unit.
 body: |-
-  Let $R$ be a commutative ring with identity. Its nilradical $\operatorname{Nil}(R)$ is the intersection of all prime ideals, equivalently the set of nilpotents. Then
-  $$\operatorname{Nil}(R)\subseteq J(R).$$
-  In particular, if $a^n=0$ for some $n\ge1$, the element $1-ra$ is a unit for every $r\in R$.
+  Let $R$ be a commutative ring with identity. If $a\in R$ and $a^n=0$ for some integer $n\ge1$, then
+  $$1-ra\text{ is a unit for every }r\in R.$$
+
+  For example, modulo $9$ the class of $3$ squares to zero. At $r=2$ the test gives $1-6=4$ modulo $9$, whose inverse is $7$ since $28\equiv1\pmod9$.
 source:
   path: library/evidence/radical-units.md
   original: true
 references: []
 requires:
-- atom: ring.spec.radical
-  capability: state
-  reason: Identify elements lying in every prime with the nilpotent elements.
-- atom: ring.jacobson.units
-  capability: state
-  reason: Interpret the unit test and the intersection defining the Jacobson radical.
+- atom: ring.spec.nil
+  capability: read
+  reason: Read the vanishing power hypothesis.
+- atom: ring.content.criteria
+  capability: read
+  reason: Interpret the conclusion in terms of an inverse.

@@ -24,6 +24,9 @@ explanation: |-
 
   So for $W$ the action and the meaning of a fixed point are as they were in the proof, and the one fixed point known beforehand, the identity, is still there. The congruence is what cannot be applied: it is a statement about a finite set.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified, for a prime p, A the additive group of finitely supported sequences over F_p, B the additive group of finitely supported functions A → F_p with A acting by translation, and W the semidirect product of B by A: every element w of W satisfies w^(p²) = 1; W is infinite; the conjugacy class of (δ, 0) is infinite, where δ is 1 at 0 and 0 elsewhere; the centre of W is trivial. And for any group G: conjugation is an action of G on G, and an element is fixed by every conjugation if and only if it is in the centre."
+  path: lean/Arche/Developments/PgroupsCentreFixedByConjugation/Check09.lean
+  declaration: Arche.Developments.PgroupsCentreFixedByConjugation.Check09.certificate
+  scope: "Constructs the restricted semidirect product over finitely supported sequences for every prime p. Proves the p² power identity and the three order alternatives, identifies the conjugation fixed points with the centre, proves infinitude of the group and the delta conjugacy class, and proves that only the identity is central."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

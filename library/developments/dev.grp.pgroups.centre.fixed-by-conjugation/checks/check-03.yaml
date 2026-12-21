@@ -26,6 +26,9 @@ explanation: |-
 
   With $5$ points: let $g$ act on the points $1, 2, 3, 4, 5$ as the cycle $(1\,2\,3)$. This is an action of $G$, because the cycle has order $3$ and $3$ divides $9$, so its ninth power is the identity. The points $4$ and $5$ are fixed and no others. Part 1, with remainder $2$, promises two fixed points and no more.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified. For any group of order 9 acting on a finite type X: if 3 divides |X| and some point is fixed by every element, then at least 3 points are fixed by every element (this covers |X| = 9 and |X| = 12). For a cyclic group of order 9 three actions are exhibited: on 9 points with no point fixed by every element; on 10 points with exactly 1; on 5 points with exactly 2. So in those three situations 'at least 3' can fail."
+  path: lean/Arche/Developments/PgroupsCentreFixedByConjugation/Check03.lean
+  declaration: Arche.Developments.PgroupsCentreFixedByConjugation.Check03.certificate
+  scope: "For any group of order nine acting on nine or twelve points, one global fixed point implies at least three. Explicit actions of cyclic C₉ on nine, ten and five points have zero, one and two global fixed points respectively."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

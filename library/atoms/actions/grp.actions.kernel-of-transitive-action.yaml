@@ -1,0 +1,55 @@
+id: grp.actions.kernel-of-transitive-action
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  *The transitive case*
+
+  Let a group $G$ act transitively on a set $X$, and let $x \in X$. Then the kernel of the action is the core of the stabiliser of $x$ ([[grp.cosets.core]]):
+
+  $$\lbrace g \in G : g \cdot y = y \text{ for every } y \in X \rbrace = \operatorname{core}_G(G_x) = \bigcap_{g \in G} g\, G_x\, g^{-1} ,$$
+
+  the largest normal subgroup of $G$ contained in $G_x$. So the action is faithful exactly when $G_x$ contains no normal subgroup of $G$ other than $\lbrace e \rbrace$.
+
+  *An action that need not be transitive*
+
+  Let a group $G$ act on a set $X$, with kernel $K$. Then $K$ is the largest normal subgroup of $G$ contained in every point stabiliser: it is normal in $G$, it lies in $G_y$ for every $y \in X$, and it contains every normal subgroup of $G$ that lies in $G_y$ for every $y \in X$. For each point $x$ it is contained in $\operatorname{core}_G(G_x)$, and when the action is not transitive it can be smaller: if $S_3$ acts on $\lbrace 1, 2, 3, 4 \rbrace$ by permuting $1, 2, 3$ and fixing $4$, then $K = \lbrace e \rbrace$ while $\operatorname{core}_{S_3}(G_4) = S_3$.
+source:
+  path: library/evidence/coset-actions-kernel.md
+  original: true
+references:
+- grp.cosets.core
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The first part assumes one orbit, and the second says what changes when there are several.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The kernel is described through the stabiliser of one point, or of every point.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The kernel of an action and a faithful action are defined there.
+- atom: grp.cosets.core
+  capability: state
+  reason: The kernel is identified with the core of a stabiliser, and the test for faithfulness uses that
+    the core is the largest normal subgroup inside it.
+relations:
+- relation: generalises
+  target: grp.actions.kernel-of-left-coset-action
+  reason: 'For the action on the cosets of H the stabiliser of the coset H is H, and the first part becomes:
+    the kernel is the core of H.'
+- relation: uses
+  target: grp.actions.kernel-is-intersection-of-stabilisers
+  reason: The kernel is first written as the intersection of all the stabilisers; transitivity then makes
+    these the conjugates of one.
+title: The kernel of a transitive action
+gist: 'In a transitive action one point stabiliser decides which elements move nothing: they form its
+  core. Without transitivity one stabiliser is not enough.'
+parts:
+- id: transitive
+  title: The transitive case
+  reason: With one orbit, the stabilisers of all the points are the conjugates of one of them.
+- id: general
+  title: An action that need not be transitive
+  reason: It says what survives when the conjugates of one stabiliser no longer reach every point, and
+    shows by an action on four points that something is lost.

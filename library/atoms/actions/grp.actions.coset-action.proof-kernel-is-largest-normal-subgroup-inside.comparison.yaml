@@ -3,7 +3,17 @@ kind: comparison
 cluster: actions
 status: draft
 body: |-
-  **Comparing the proofs.** The direct check [[grp.actions.coset-action.proof-well-defined-then-axioms]] verifies by hand that the rule makes sense, which is the move every later definition through a representative repeats (the right cosets, the automorphisms $\alpha_n$, the maps $gH \mapsto gaK$). The orbit proof [[grp.actions.coset-action.proof-orbit-of-the-translation-action]] shows that the check was never needed: the coset action is a piece of an action that exists before any subgroup is chosen, and it explains why the result is transitive. The orbit proof does not reach the kernel. For the kernel, the direct check computes the intersection of the stabilisers and gets the formula $\bigcap aHa^{-1}$; the proof through normal subgroups [[grp.actions.coset-action.proof-kernel-is-largest-normal-subgroup-inside]] never computes a stabiliser other than that of $H$, and gets the description "largest normal subgroup inside $H$" directly; together with the direct check, which gives the kernel as $\bigcap aHa^{-1}$, it proves again the half of [[grp.cosets.core]] that matters here. The proof through normal subgroups is the one that generalises. In any action, the kernel is the largest normal subgroup of $G$ contained in every point stabiliser. In a transitive action, a normal subgroup that fixes one point fixes all of them, since the stabilisers are the conjugates of one of them; so there the kernel is the largest normal subgroup inside a single point stabiliser. Transitivity is needed for the second statement: let $S_3$ act on $\lbrace 1, 2, 3 \rbrace$ together with one extra point fixed by every element; then the normal subgroup $A_3$ fixes the extra point, but the kernel is $\lbrace e \rbrace$.
+  *Making the action*
+
+  The direct check [[grp.actions.coset-action.proof-well-defined-then-axioms]] verifies by hand that the rule makes sense, which is the move every later definition through a representative repeats (the right cosets, the automorphisms $\alpha_n$, the maps $gH \mapsto gaK$). The orbit proof [[grp.actions.coset-action.proof-orbit-of-the-translation-action]] shows that the check was never needed: the coset action is a piece of an action that exists before any subgroup is chosen, and it explains why the result is transitive. The orbit proof does not reach the kernel.
+
+  *Finding the kernel*
+
+  For the kernel, the direct check computes the intersection of the stabilisers and gets the formula $\bigcap aHa^{-1}$; the proof through normal subgroups [[grp.actions.coset-action.proof-kernel-is-largest-normal-subgroup-inside]] never computes a stabiliser other than that of $H$, and gets the description "largest normal subgroup inside $H$" directly; together with the direct check, which gives the kernel as $\bigcap aHa^{-1}$, it proves again the half of [[grp.cosets.core]] that matters here.
+
+  *What generalises*
+
+  The proof through normal subgroups is the one that generalises. In any action, the kernel is the largest normal subgroup of $G$ contained in every point stabiliser. In a transitive action, a normal subgroup that fixes one point fixes all of them, since the stabilisers are the conjugates of one of them; so there the kernel is the largest normal subgroup inside a single point stabiliser ([[grp.actions.kernel-of-transitive-action]]). Transitivity is needed for the second statement: let $S_3$ act on $\lbrace 1, 2, 3 \rbrace$ together with one extra point fixed by every element; then the normal subgroup $A_3$ fixes the extra point, but the kernel is $\lbrace e \rbrace$.
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 276
@@ -16,4 +26,40 @@ references:
 - grp.actions.coset-action.proof-kernel-is-largest-normal-subgroup-inside
 - grp.actions.coset-action.proof-orbit-of-the-translation-action
 - grp.actions.coset-action.proof-well-defined-then-axioms
+- grp.actions.kernel-of-transitive-action
 - grp.cosets.core
+title: Three proofs about the action on cosets
+gist: Two ways to make the action on cosets and two ways to find its kernel, and which of them carries
+  over to an arbitrary action.
+compares:
+- grp.actions.coset-action.proof-well-defined-then-axioms
+- grp.actions.coset-action.proof-orbit-of-the-translation-action
+- grp.actions.coset-action.proof-kernel-is-largest-normal-subgroup-inside
+parts:
+- id: construction
+  title: Making the action
+  reason: The check on representatives and the orbit of the translation action both produce the action,
+    and only the second explains why no check is needed.
+- id: kernel
+  title: Finding the kernel
+  reason: One proof gives the kernel as a formula and the other as a property.
+- id: which-generalises
+  title: What generalises
+  reason: The description by normal subgroups survives when the set is no longer a coset space, and the
+    example shows what transitivity adds.
+requires:
+- atom: grp.actions.coset-action
+  capability: state
+  reason: The three proofs compared construct this action or find its kernel.
+- atom: grp.actions.kernel-of-left-coset-action
+  capability: state
+  reason: Two of the proofs are compared by how they reach this description of the kernel.
+- atom: grp.cosets.core
+  capability: state
+  reason: The comparison says which half of the characterisation of the core the two kernel computations
+    prove again.
+relations:
+- relation: illuminates
+  target: grp.actions.kernel-of-transitive-action
+  reason: The last part says in prose what that statement asserts for an arbitrary transitive action,
+    and gives the action of S_3 with an extra fixed point that shows transitivity is needed.

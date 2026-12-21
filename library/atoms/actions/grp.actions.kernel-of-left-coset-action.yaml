@@ -3,16 +3,34 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  Let $H\le G$ and let $G$ act on the left cosets of $H$ by left multiplication. The kernel is $\operatorname{core}_G(H)$, the largest normal subgroup of $G$ contained in $H$.
+  *The kernel*
+
+  Let $H$ be a subgroup of a group $G$, and let $G$ act on the set $G/H$ of left cosets of $H$ by left multiplication, $g \cdot aH = gaH$ ([[grp.actions.coset-action]]). The kernel of this action is the core of $H$ ([[grp.cosets.core]]):
+
+  $$\lbrace g \in G : gaH = aH \text{ for every } a \in G \rbrace = \operatorname{core}_G(H) = \bigcap_{a \in G} aHa^{-1} ,$$
+
+  the largest normal subgroup of $G$ contained in $H$.
+
+  *When the action is faithful*
+
+  Let $H$ be a subgroup of a group $G$, and let $G$ act on $G/H$ by left multiplication. The action is faithful exactly when $H$ contains no normal subgroup of $G$ other than $\lbrace e \rbrace$.
+
+  *When the subgroup is normal*
+
+  Let $H$ be a normal subgroup of a group $G$, and let $G$ act on $G/H$ by left multiplication. Then the kernel of the action is $H$ itself.
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 156
   last: 166
 references:
-- grp.cosets.coset-space
+- grp.actions.coset-action
 - grp.actions.permutation-representation
 - grp.cosets.core
+- grp.cosets.coset-space
 requires:
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The statement is about the action constructed there, by left multiplication on the left cosets.
 - atom: grp.cosets.coset-space
   capability: read
   reason: The group acts on left cosets of H.
@@ -22,7 +40,28 @@ requires:
 - atom: grp.cosets.core
   capability: read
   reason: The named core is the maximal normal subgroup contained in H.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: 'Two of the three parts are about normal subgroups: those inside H, and H itself.'
 relations:
 - relation: specialises
   target: grp.actions.coset-action
   reason: This isolates the kernel calculation for the action already constructed on left cosets.
+- relation: specialises
+  target: grp.actions.kernel-of-transitive-action
+  reason: The action on G/H is transitive and the stabiliser of the coset H is H, so the kernel of a transitive
+    action, the core of a point stabiliser, is here the core of H.
+title: The kernel of the action on cosets is the core
+gist: 'What the action on the cosets of a subgroup hides is the largest normal subgroup inside it: nothing
+  when there is none, the whole subgroup when it is normal.'
+parts:
+- id: kernel
+  title: The kernel
+  reason: 'It names the kernel twice: by a formula, as an intersection of conjugates, and by a property,
+    as the largest normal subgroup inside H.'
+- id: faithful
+  title: When the action is faithful
+  reason: The property, not the formula, gives a test for faithfulness that needs no conjugate to be computed.
+- id: normal
+  title: When the subgroup is normal
+  reason: 'It is the opposite extreme: the action hides all of H.'

@@ -55,3 +55,12 @@ import Arche.Developments.ProductFormulaWithoutFiniteness.Check04
 import Arche.Developments.ProductFormulaWithoutFiniteness.Check05
 import Arche.Developments.ProductFormulaWithoutFiniteness.Check06
 import Arche.Developments.ProductFormulaWithoutFiniteness.Check07
+import Arche.Developments.BurnsideCountingOrbits.Check01
+import Arche.Developments.BurnsideCountingOrbits.Check02
+import Arche.Developments.BurnsideCountingOrbits.Check03
+import Arche.Developments.BurnsideCountingOrbits.Check04
+import Arche.Developments.BurnsideCountingOrbits.Check05
+import Arche.Developments.BurnsideCountingOrbits.Check06
+import Arche.Developments.BurnsideCountingOrbits.Check07
+import Arche.Developments.BurnsideCountingOrbits.Check08
+import Arche.Developments.BurnsideCountingOrbits.Check09

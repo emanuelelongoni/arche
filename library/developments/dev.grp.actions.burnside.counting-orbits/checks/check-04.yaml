@@ -1,0 +1,32 @@
+id: dev.grp.actions.burnside.counting-orbits.check-04
+development: dev.grp.actions.burnside.counting-orbits
+about:
+  atom: grp.actions.orbit-counting
+capability: apply
+form: table
+question: |-
+  The four rotations of a square act on the $16$ colourings of its corners in black and white. Count the colourings fixed by each rotation, and then the orbits.
+table:
+  columns: ["Number"]
+  rows:
+  - label: "Colourings fixed by the rotation through $0°$"
+    answers: [16]
+  - label: "Colourings fixed by the rotation through $90°$"
+    answers: [2]
+  - label: "Colourings fixed by the rotation through $180°$"
+    answers: [4]
+  - label: "Colourings fixed by the rotation through $270°$"
+    answers: [2]
+  - label: "Orbits of colourings"
+    answers: [6]
+explanation: |-
+  The identity fixes every colouring. A quarter turn, in either direction, carries each corner to the next, so a colouring it fixes has all four corners alike: all black or all white. The half turn exchanges opposite corners, so a colouring it fixes is determined by the colours of two adjacent corners: $4$ colourings. The average is $(16 + 2 + 4 + 2)/4 = 6$.
+
+  The six orbits can be listed: no black corner; one; two adjacent; two opposite; three; four. Their sizes are $1, 4, 4, 2, 4, 1$.
+lean:
+  path: lean/Arche/Developments/BurnsideCountingOrbits/Check04.lean
+  declaration: Arche.Developments.BurnsideCountingOrbits.Check04.certificate
+  scope: "Decided for k in Fin 4 acting on colourings Fin 4 → Bool by (k · c)(i) = c(i − k): this is an action, the four rotations fix 16, 2, 4, 2 colourings, there are 6 orbits of sizes 1, 1, 2, 4, 4, 4, and the sum of the fixed counts is 4 times the number of orbits. That this action is the rotation of a square's corners is the author's reading."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

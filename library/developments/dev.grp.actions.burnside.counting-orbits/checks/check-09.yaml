@@ -1,0 +1,28 @@
+id: dev.grp.actions.burnside.counting-orbits.check-09
+development: dev.grp.actions.burnside.counting-orbits
+about:
+  atom: grp.actions.orbit-counting
+capability: apply
+form: table
+question: |-
+  Let $S_3$ act on itself by conjugation, $g \cdot x = gxg^{-1}$. Count the elements $x$ fixed by each of the following, and then the orbits.
+table:
+  columns: ["Number"]
+  rows:
+  - label: "Elements fixed by $e$"
+    answers: [6]
+  - label: "Elements fixed by $(1\\,2)$ (the same for each transposition)"
+    answers: [2]
+  - label: "Elements fixed by $(1\\,2\\,3)$ (the same for its inverse)"
+    answers: [3]
+  - label: "Orbits"
+    answers: [3]
+explanation: |-
+  An element $g$ fixes $x$ when $gx = xg$. Everything commutes with $e$. The elements commuting with $(1\,2)$ are $e$ and $(1\,2)$. Those commuting with $(1\,2\,3)$ are the three elements of $A_3$. There are three transpositions and two $3$-cycles, so the average is $(6 + 3 \cdot 2 + 2 \cdot 3)/6 = 18/6 = 3$. The three orbits are the conjugacy classes: the identity, the transpositions, the $3$-cycles.
+lean:
+  path: lean/Arche/Developments/BurnsideCountingOrbits/Check09.lean
+  declaration: Arche.Developments.BurnsideCountingOrbits.Check09.certificate
+  scope: "Decided in Equiv.Perm (Fin 3): e, each transposition and each 3-cycle fix 6, 2, 3 elements under conjugation; the conjugacy classes are the three listed, and also Nat.card (ConjClasses S₃) = 3; the fixed counts sum to 18 = 3 · 6. In any group, gxg⁻¹ = x ↔ gx = xg."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

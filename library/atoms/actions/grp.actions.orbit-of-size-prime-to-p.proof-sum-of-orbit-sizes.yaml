@@ -1,0 +1,103 @@
+id: grp.actions.orbit-of-size-prime-to-p.proof-sum-of-orbit-sizes
+kind: proof
+cluster: actions
+status: draft
+proves: grp.actions.orbit-of-size-prime-to-p
+title: A sum not divisible by a power of p has such a term
+gist: The orbit sizes add up to the size of the set, so one of them escapes the power of $p$, and orbit–stabiliser moves the remaining factors of $p$ into the stabiliser.
+body: |-
+  *The idea*
+
+  Let a finite group $G$ of order $p^n m$, with $p$ prime and $p \nmid m$, act on a finite set $X$, and let $0 \le k \le n$ with $p^{k+1} \nmid |X|$. The size of $X$ is the sum of the sizes of the orbits, and a number that divides every term of a sum divides the sum. So $p^{k+1}$ cannot divide every orbit size. For a point $x$ in an orbit that escapes, the equation $|G| = |G \cdot x| \, |G_x|$ shares the $n$ factors $p$ of $|G|$ between the orbit and the stabiliser, and the orbit takes at most $k$ of them.
+
+  *The argument*
+
+  We prove the graded form; the case $k = 0$ is then read off in Step 4.
+
+  *Step 1.* The size of $X$ is the sum of the sizes of the orbits. By [[grp.actions.orbits-partition]] every point of $X$ lies in exactly one orbit. Since $X$ is finite there are finitely many orbits, each finite, and counting the points of $X$ orbit by orbit gives $|X| = |O_1| + \dots + |O_r|$, where $O_1, \dots, O_r$ are the distinct orbits. If $X$ is empty, then $r = 0$ and the sum is $0$.
+
+  *Step 2.* Some orbit has size not divisible by $p^{k+1}$. Suppose instead that $p^{k+1}$ divides $|O_i|$ for every $i$. Then it divides the sum in Step 1, which is $|X|$; this includes the case $r = 0$, where the sum is $0$. That contradicts the hypothesis $p^{k+1} \nmid |X|$. So $p^{k+1} \nmid |O_i|$ for some $i$, and any point $x \in O_i$ has $G \cdot x = O_i$. This is assertion (c).
+
+  *Step 3.* If $p^{k+1} \nmid |G \cdot x|$, then $p^{n-k}$ divides $|G_x|$. Let $p^j$ be the largest power of $p$ dividing $|G \cdot x|$ and $p^s$ the largest power of $p$ dividing $|G_x|$. Then $j \le k$, because $p^{k+1}$ does not divide $|G \cdot x|$. By [[grp.actions.orbit-stabiliser-finite-count]],
+
+  $$p^n m = |G| = |G \cdot x| \, |G_x| .$$
+
+  Because $p$ is prime, the exponent of $p$ in a product of positive integers is the sum of its exponents in the factors. So $n = j + s$, and $s = n - j \ge n - k$. Hence $p^{n-k}$ divides $p^s$, which divides $|G_x|$. This is assertion (d).
+
+  *Step 4.* The form for $p \nmid |X|$ is the case $k = 0$. Take $k = 0$, which is allowed because $n \ge 0$. The hypothesis becomes $p \nmid |X|$; Step 2 gives a point whose orbit has size not divisible by $p$, which is assertion (a), and Step 3 gives that $p^n$ divides $|G_x|$ for every such point, which is assertion (b). $\blacksquare$
+
+  *Remarks*
+
+  Steps 1 and 2 do not use that $G$ is finite: for any group acting on a finite set $X$ with $p^{k+1} \nmid |X|$, some orbit has size not divisible by $p^{k+1}$. The order of $G$ enters only in Step 3. The condition $k \le n$ is not used in the argument either; it only ensures that $p^{n-k}$ is an integer. Nothing here produces a fixed point: the orbit found may have any size prime to $p$, and the argument says nothing about the other orbits.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: It proves the graded form and reads the case of a set of size prime to $p$ off it.
+- id: remarks
+  title: Remarks
+  reason: It records that the existence of the orbit needs no finiteness of the group.
+steps:
+- id: s1
+  title: Add up the orbits
+  output: $|X|$ is the sum of the sizes of the orbits.
+- id: s2
+  title: Find an orbit that escapes
+  output: Some point $x$ has $p^{k+1} \nmid |G \cdot x|$.
+  after:
+  - s1
+- id: s3
+  title: Count factors of p in the stabiliser
+  output: For every point $x$ with $p^{k+1} \nmid |G \cdot x|$, the power $p^{n-k}$ divides $|G_x|$.
+- id: s4
+  title: Read off the case k = 0
+  output: If $p \nmid |X|$, some orbit has size not divisible by $p$, and $p^n$ divides $|G_x|$ for every point $x$ of such an orbit.
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $G$ acts on $X$
+  used_in:
+  - s1
+  - s3
+  note: s1 through grp.actions.orbits-partition; s3 through grp.actions.orbit-stabiliser-finite-count.
+- hypothesis: $X$ is finite
+  used_in:
+  - s1
+  note: The sum in s1 needs finitely many orbits, each finite.
+- hypothesis: $G$ is finite, of order $p^n m$ with $p \nmid m$
+  used_in:
+  - s3
+  note: Not used in s1 or s2.
+- hypothesis: $p$ is prime
+  used_in:
+  - s3
+  note: s3 adds exponents of $p$ over a product, which is false for a number that is not prime. s2 uses only that a divisor of every term divides the sum.
+- hypothesis: $p^{k+1}$ does not divide $|X|$
+  used_in:
+  - s2
+- hypothesis: $0 \le k \le n$
+  used_in:
+  - s4
+  note: s4 uses $0 \le n$ to take $k = 0$. The bound $k \le n$ is not used; it makes $p^{n-k}$ an integer in the statement.
+techniques:
+- atom: tech.orbit-sizes-divide-the-order
+  citation: The size of the set is a sum of orbit sizes, and arithmetic modulo a power of $p$ forces an orbit of a particular kind.
+  span: whole
+requires:
+- atom: grp.actions.orbit-of-size-prime-to-p
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: Each point lies in exactly one orbit, so the orbit sizes add to the size of the set.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The order of the group is the orbit size times the stabiliser order, which is where the factors of $p$ are shared out.
+source:
+  path: docs/vision/maps/orbit-sums.md
+  original: true
+references:
+- grp.actions.orbits-partition
+- grp.actions.orbit-stabiliser-finite-count

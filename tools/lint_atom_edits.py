@@ -105,6 +105,13 @@ def lint(new, old, shown=None):
                 if (new.get(row["atom"]) or {}).get("kind") in {"problem", "solution"} or row["atom"].startswith("x."):
                     errors.append((key, "exercises", f"exercises {row['atom']}, a problem, where it should name what is trained"))
 
+        if "title" in atom:
+            linked = {row.get("atom") or row.get("target") for field in ("requires", "relations", "techniques", "exercises")
+                      for row in atom.get(field) or []} | {atom.get(f) for f in ("proves", "solves", "refutes", "about", "object")}
+            loose = refs(body) - linked - {key} - (refs(before.get("body")) if before else set())
+            if loose:
+                review.append((key, "unlinked", "mentioned in the body but in no requires or relation: " + ", ".join(sorted(loose))))
+
         if before is None:
             continue
         if "**Answer" in before.get("body", "") and "Answer" not in body:

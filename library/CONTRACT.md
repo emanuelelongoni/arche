@@ -61,7 +61,7 @@ An edit adds structure around an argument and keeps the argument. The earlier bo
 6. **Read the atom where it is shown.** Each development that shows or cites the atom (the lint lists them) is read after the edit, and its prose, checks and sidecar are brought into line in the same pull request.
 7. **Keep step and part ids that are cited.** A new step takes a new id, placed in the order of the body.
 
-`python3 tools/lint_atom_edits.py --base <the branch you started from>` compares every atom you changed with its earlier version. Fix its errors. Answer each of its review findings in the pull request under "Edit lint": what changed and why it is right.
+`python3 tools/lint_atom_edits.py --base <the branch you started from>` compares every atom you changed with its earlier version. Fix its errors. An atom the body mentions for the first time is linked: in `requires` if the reader needs it, in `relations` if it is a neighbour. Answer each of its review findings in the pull request under "Edit lint": what changed and why it is right.
 
 ## An example
 

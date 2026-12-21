@@ -8,7 +8,8 @@ from lint_atom_edits import lint
 LONG = " ".join(f"word{n}" for n in range(80))
 OLD = {"id": "t.proof", "kind": "proof", "body": f"**Proof.** By [[t.lemma]] and [[t.other]]. {LONG}",
        "steps": [{"id": "s1", "output": "A."}, {"id": "s2", "output": "B."}]}
-NEW = {"id": "t.proof", "kind": "proof", "title": "Proof by a lemma", "gist": "The lemma gives both halves.",
+LINKS = [{"atom": a, "capability": "apply", "reason": f"Supplies a half ({a})."} for a in ("t.lemma", "t.other")]
+NEW = {"id": "t.proof", "kind": "proof", "title": "Proof by a lemma", "gist": "The lemma gives both halves.", "requires": LINKS,
        "body": f"*Step 1.* By [[t.lemma]], A holds.\n\n*Step 2.* By [[t.other]], B. {LONG} $\\blacksquare$",
        "steps": [{"id": "s1", "output": "A."}, {"id": "s2", "output": "B."}],
        "hypotheses": [{"hypothesis": "H is a subgroup", "used_in": ["s1"], "note": "Through the lemma, in s1."}]}
@@ -44,6 +45,12 @@ def test_rules_that_compare_with_the_base():
     assert rules([dict(old, body="*Step 1.* One and one make two.")], [old])[0] == {"answer"}
     tech = {"id": "tech.t", "kind": "technique", "body": "Do it.", "details": {"instances": ["t.a", "t.b"]}}
     assert rules([dict(tech, details={"instances": ["t.a"]})], [tech])[1] == {"instances"}
+
+
+def test_a_new_mention_needs_a_link():
+    assert rules([dict(NEW, requires=LINKS[:1])])[1] == {"unlinked"}
+    # A mention the earlier body already made is not this edit's doing.
+    assert "unlinked" not in rules([dict(NEW, requires=LINKS[:1])], [OLD])[1]
 
 
 def test_rules_across_atoms():

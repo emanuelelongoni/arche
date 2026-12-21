@@ -1,0 +1,28 @@
+id: dev.grp.actions.coset-spaces.kernel-is-the-core.check-05
+development: dev.grp.actions.coset-spaces.kernel-is-the-core
+about:
+  atom: grp.actions.kernel-of-left-coset-action
+capability: explain
+form: blanks
+question: |-
+  Let $G$ be a group, let $H = \lbrace e \rbrace$, and let $a \in G$. Complete the sentences so that they are true for every group $G$ and every $a \in G$.
+blanks:
+  text: |-
+    The left coset $aH$ is {{1}}. Its stabiliser in the action of $G$ on $G/H$ is {{2}}. The kernel of the action is {{3}}, so the action is {{4}}.
+  items:
+  - options: ["the set $\\lbrace a \\rbrace$", "$G$", "the set $\\lbrace a, a^{-1} \\rbrace$", "the set $\\lbrace e \\rbrace$"]
+    answer: 0
+  - options: ["$G$", "$\\lbrace e, a \\rbrace$", "$\\lbrace e \\rbrace$"]
+    answer: 2
+  - options: ["$G$", "$\\lbrace e \\rbrace$", "the set of $g$ with $gx = xg$ for every $x \\in G$"]
+    answer: 1
+  - options: ["trivial", "faithful", "not transitive"]
+    answer: 1
+explanation: |-
+  The coset $aH$ is the set of products $ah$ with $h \in \lbrace e \rbrace$, which is $\lbrace a \rbrace$. Its stabiliser is $aHa^{-1} = \lbrace aea^{-1} \rbrace = \lbrace e \rbrace$; directly, $g \cdot \lbrace a \rbrace = \lbrace ga \rbrace$, and $ga = a$ only for $g = e$. The kernel is the core of $\lbrace e \rbrace$, which is contained in $\lbrace e \rbrace$. A trivial kernel is what faithful means. This is the first assertion of Cayley's theorem, read on the cosets of the trivial subgroup.
+
+  Each other option fails for the cyclic group $C_3 = \lbrace e, c, c^2 \rbrace$ and $a = c$. The coset is $\lbrace c \rbrace$, which is not $G$, not $\lbrace c, c^{-1} \rbrace = \lbrace c, c^2 \rbrace$ and not $\lbrace e \rbrace$. The element $c$ sends $\lbrace c \rbrace$ to $\lbrace c^2 \rbrace$, so the stabiliser is neither $G$ nor $\lbrace e, c \rbrace$, and $c$ is not in the kernel; but $c$ commutes with every element, so the kernel is neither $G$ nor the set of elements commuting with every element. The action is not trivial, since $c$ moves a point, and it is transitive, like every action on the cosets of a subgroup.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be certified. For any group G and a in G, with H the trivial subgroup: the left coset aH is {a}; g fixes it under left multiplication exactly when g = 1; and g fixes every left coset of H exactly when g = 1. For a cyclic group of order 3 with generator c and a = c: {c} is none of the whole group, {c, c⁻¹}, {1}; c does not fix {c}, so the stabiliser is neither the whole group nor a set containing c, and the kernel is neither the whole group nor the centre (which is the whole group); the action moves a point and has one orbit."

@@ -3,7 +3,7 @@ kind: statement
 cluster: cosets
 status: draft
 title: The cardinal index identity for a subgroup product
-gist: When the product is a subgroup, its index completes the inequality to an identity of cardinal products.
+gist: If $HK$ is a subgroup, then $[G:H][G:K]=[G:H\cap K][G:HK]$ as cardinals, even for infinite indices.
 requires:
 - atom: grp.cosets.index
   capability: read
@@ -11,6 +11,9 @@ requires:
 - atom: grp.cosets.set-product
   capability: read
   reason: The set product is required to be a subgroup.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: The cardinal tower law chooses representatives simultaneously for all coarse cosets.
 relations:
 - relation: generalises
   target: grp.cosets.index-of-intersection-divides
@@ -23,7 +26,7 @@ relations:
   reason: Both towers share the same relative factor.
 - relation: contrasts-with
   target: grp.cosets.false-index-of-intersection-divides-product
-  reason: Without a subgroup product the second tower is unavailable.
+  reason: Without a subgroup product the tower through $HK$ is unavailable.
 source:
   path: docs/commissions/uniform-fibres-atoms-round-2.md
   original: true
@@ -39,13 +42,16 @@ body: |-
 
   Let $H,K\le G$ and suppose the set $HK$ is a subgroup of $G$. Then
   $$[G:H][G:K]=[G:H\cap K][G:HK]$$
-  as cardinal numbers. Neither normality nor finite index is required.
+  as cardinal numbers. Neither normality nor finite index is required. The cardinal tower law used here invokes the axiom of choice ([[grp.order.axiom-of-choice]]) to select representatives.
 
   *The limit of cancellation*
 
-  When the indices are finite, division recovers $[G:HK]$. For infinite indices this inference can fail. Take $G=\mathbb Z$ and $H=K=\{0\}$ under addition. All four indices are countably infinite. The two sides agree although $H+K$ is proper, and cancelling a common infinite factor could falsely suggest index one.
+  When the indices are finite, division recovers $[G:HK]$. For infinite indices this inference can fail. Take $G=\mathbb Z$ and $H=K=\{0\}$ under addition. All four indices are countably infinite. The formula becomes
+  $$\aleph_0\cdot\aleph_0=\aleph_0\cdot[G:H+K].$$
+  The pairs of natural numbers can be enumerated along successive diagonals, so the left side also equals $\aleph_0\cdot 1$. Cancelling $\aleph_0$ would give $[G:H+K]=1$ and hence $H+K=G$, although $H+K=\{0\}$.
 annotations:
   source_comparison:
   - Roman, RG.t8.1, gives finite divisibility. This identity retains the two cardinal products and uses the
     unrestricted diamond correspondence.
-references: []
+references:
+- grp.order.axiom-of-choice

@@ -18,9 +18,12 @@ requires:
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: Use the cardinal tower law for each chain.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: The cardinal tower law chooses representatives simultaneously for all coarse cosets.
 - atom: grp.homs.diamond-indices
-  capability: apply
-  reason: The unrestricted coset bijection identifies the two relative indices.
+  capability: read
+  reason: The relative-index calculation reproduces the coset argument in the subgroup case.
 source:
   path: docs/commissions/uniform-fibres-atoms-round-2.md
   original: true
@@ -50,6 +53,7 @@ hypotheses:
   used_in:
   - first
   - middle
+  - combine
 techniques:
 - atom: tech.turn-coset-equality-into-membership
   citation: Test equality in both relative coset spaces by the same difference.
@@ -69,7 +73,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The first tower gives $[G:K]=[G:L][L:K]$. Each $k\in K$ equals $ek\in HK$, so $K\le L$. Apply [[grp.cosets.index-multiplicative]]. Its cardinal form uses a choice of representatives, a convention we keep for both towers.
+  *Step 1.* The first tower gives $[G:K]=[G:L][L:K]$. Each $k\in K$ equals $ek\in HK$, so $K\le L$. Likewise $h=he\in HK$ for each $h\in H$, so $H\le L$ and $hK\subseteq L$. Apply [[grp.cosets.index-multiplicative]]. In both towers the cardinal form uses the axiom of choice ([[grp.order.axiom-of-choice]]) to choose representatives.
 
   *Step 2.* The relative indices satisfy $[L:K]=[H:I]$. The map $hI\mapsto hK$ from $H/I$ to $L/K$ is well defined and injective because for $h,u\in H$ the element $h^{-1}u$ belongs to $K$ precisely when it belongs to $I$. Every element of $L$ has the form $hk$, and $hkK=hK$. This proves surjectivity, the key point of [[grp.homs.diamond-indices]].
 
@@ -90,3 +94,4 @@ lean:
 references:
 - grp.cosets.index-multiplicative
 - grp.homs.diamond-indices
+- grp.order.axiom-of-choice

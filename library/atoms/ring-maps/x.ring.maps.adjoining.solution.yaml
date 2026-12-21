@@ -11,9 +11,15 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every member of $S[a]$ is a polynomial value. For a formal polynomial, substitute $a$ for $T$ in its finite coefficient sum. The constant $1$ evaluates to $1$, and coefficientwise subtraction gives differences of values. On multiplication the terms $s_i a^i t_j a^j$ become $s_it_j a^{i+j}$ by commutativity, so the coefficient convolution evaluates to the product. By [[ring.maps.subring-test]] the values form a subring. Constants give $S$ and $T$ gives $a$, so leastness yields the inclusion.
+  *Step 1.* Every member of $S[a]$ is a polynomial value. A polynomial in $S[T]$ is a finite sum of terms $s_iT^i$ with coefficients in $S$. Substitute $a$ for $T$. The constant $1$ evaluates to $1$, and coefficientwise subtraction gives differences of values.
 
-  *Step 2.* Each polynomial value belongs to $S[a]$. Every monomial evaluates to a coefficient times a nonnegative power of $a$. The subring contains both factors and is closed under finite sums.
+  For multiplication it is enough to follow a pair of terms, because multiplication distributes over both sums. The coefficient $t_j$ must pass the power $a^i$. This is where commutativity is used.
+  $$(s_i a^i)(t_j a^j)=s_it_j a^{i+j}.$$
+  Collecting terms with equal exponent gives exactly the polynomial product rule. If $p=\sum_i s_iT^i$ and $q=\sum_j t_jT^j$, then
+  $$p(a)q(a)=\sum_k\left(\sum_{i+j=k}s_it_j\right)a^k=(pq)(a).$$
+  By [[ring.maps.subring-test]] the values form a subring. Constants give $S$ and $T$ gives $a$, so [[ring.maps.generated-subring-least]] puts $S[a]$ inside the set of values.
+
+  *Step 2.* Each polynomial value belongs to $S[a]$. Every monomial evaluates to a coefficient times a nonnegative power of $a$. The subring contains the coefficient, the element $a$ and the identity $a^0=1$. Multiplication gives each term, and addition gives the finite sum. No rearrangement of factors is needed in this direction.
 
   *Step 3.* A value need not determine the formal polynomial. The imaginary unit $i$ is outside the reals because its imaginary part is one. At zero the two displayed polynomials have values $0$ and $-1$, whereas at $i$ both give $-1$. $\blacksquare$
 source:
@@ -39,18 +45,17 @@ steps:
 - id: terms
   title: Build every value
   output: Each polynomial value belongs to $S[a]$.
-  after:
-  - range
 - id: example
   title: Distinguish two polynomials
   output: A value need not determine the formal polynomial.
-  after:
-  - terms
 hypotheses:
-- hypothesis: R is commutative with identity.
+- hypothesis: R is a ring with identity.
   used_in:
   - range
   - terms
+- hypothesis: Multiplication in R is commutative.
+  used_in:
+  - range
 - hypothesis: S is a subring and a belongs to R.
   used_in:
   - range
@@ -61,13 +66,14 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/Subrings.lean
   declaration: Arche.Subrings.adjoinOne
-  scope: The evaluation range contains the generating set and each monomial evaluates in the closure. Arche.Subrings.collision
-    checks the distinct polynomials and the nonreal input.
+  scope: Induction on both polynomials distributes the product and collects the monomials. The subring test
+    and the reverse inclusion establish the range formula. Arche.Subrings.collision checks the nonreal input
+    and distinct polynomials.
 solves: x.ring.maps.adjoining
 techniques:
 - atom: tech.generate-from-above-and-from-below
-  citation: Compare a least subring with elements obtained by finite operations.
+  citation: Identify the least subring containing S and a with all finite polynomial values at a.
   span: whole
 - atom: tech.double-inclusion
-  citation: Prove equality by containing each candidate in the other.
+  citation: Put S[a] in the evaluation range by leastness and rebuild every evaluated monomial in S[a].
   span: whole

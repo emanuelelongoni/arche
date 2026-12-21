@@ -3,7 +3,7 @@ kind: definition
 cluster: sequence-rings
 status: draft
 body: |-
-  In a ring R a subring in Roman’s sense contains 0 and 1 of R and is closed under addition, negatives and multiplication. All operations are the restrictions of those in R.
+  In a ring R a subring in Roman’s sense contains 0 and 1 of R and is closed under addition, negatives and multiplication. All operations are the restrictions of those in R. For instance, the integers form a subring of the rationals. The even integers in the integers fail the test because they do not contain one.
 source:
   path: library/sources/R.p025-028.subring.json
   part: roman
@@ -16,3 +16,7 @@ requires:
   reason: Restrict the ring operations while retaining the same zero and one.
 title: Subrings with the ambient identity
 gist: A subset inherits both operations and both constants from its parent ring.
+relations:
+- relation: illuminates
+  target: ring.maps.subring-test
+  reason: The difference test recovers the additive closure conditions of this definition.

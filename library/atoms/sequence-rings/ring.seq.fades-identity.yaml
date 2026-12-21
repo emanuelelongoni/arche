@@ -13,15 +13,15 @@ references:
 requires:
 - atom: ring.seq.scalars
   capability: read
-  reason: Read every coordinate of a possible identity for null sequences as a real or complex scalar.
+  reason: The absolute value of the scalar one rules out convergence to zero in either field.
 - atom: ring.seq.ambient
   capability: read
-  reason: Identify the constant sequence to compare with the null class.
+  reason: The pointwise product with a pulse reads off a single entry of the candidate.
 - atom: ring.one-sided-identity
   capability: read
-  reason: Test both multiplication orders within the null class.
+  reason: Use the identity law on pulses, which eventually vanish and thus tend to zero.
 - atom: ring.seq.fades
   capability: read
-  reason: Apply the defining condition to the constant sequence since one has limit one.
+  reason: The constant sequence 𝟙 has limit one and cannot be a null sequence.
 title: Identities for null sequences
-gist: The identity test for null sequences depends on which constant sequences are available.
+gist: The unique candidate for an identity on null sequences has constant distance one from zero.

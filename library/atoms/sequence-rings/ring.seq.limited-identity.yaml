@@ -13,15 +13,15 @@ references:
 requires:
 - atom: ring.seq.scalars
   capability: read
-  reason: Read every coordinate of a possible identity for bounded sequences as a real or complex scalar.
+  reason: Both scalar fields have an identity of absolute value one.
 - atom: ring.seq.ambient
   capability: read
-  reason: Identify the constant sequence to compare with the bounded class.
+  reason: Pointwise multiplication by the constant sequence 𝟙 preserves every bounded sequence.
 - atom: ring.one-sided-identity
   capability: read
-  reason: Test both multiplication orders within the bounded class.
+  reason: Verify that the same bounded sequence acts on the left and on the right.
 - atom: ring.seq.limited
   capability: read
-  reason: Apply the defining condition to the constant sequence since one is bounded by one.
+  reason: Use one as a bound independent of the index for the constant sequence 𝟙.
 title: Identities for bounded sequences
-gist: The identity test for bounded sequences depends on which constant sequences are available.
+gist: A uniform bound of one keeps the ambient identity inside the bounded sequences.

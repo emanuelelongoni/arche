@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every integer lies in any subring $S$ of $\mathbb Z$. The shared identity gives $1\in S$. Its integer multiples are in $S$ by addition and negatives, and each integer $n$ equals $n\cdot1$.
+  *Step 1.* Every integer lies in any subring $S$ of $\mathbb Z$. The shared identity gives $1\in S$. Successively adding one gives every positive integer. Subtracting one from itself gives zero, and subtracting the positive integers from zero gives every negative integer. Thus $n=n\cdot1\in S$ for every integer $n$.
 
-  *Step 2.* The whole ring is indeed a subring. Its own operations and identity satisfy the definition, and no subset containing every integer can be smaller. $\blacksquare$
+  *Step 2.* The whole ring is indeed a subring. All integers are closed under products and differences and include $1$. This verifies the candidate independently. $\blacksquare$
 source:
   path: library/evidence/ring-subrings.md
   original: true
@@ -30,17 +30,14 @@ parts:
 steps:
 - id: contain
   title: Obtain every multiple
-  output: Every integer lies in any subring $S$ of $§mathbb Z$.
+  output: Every integer lies in any subring $S$ of $\mathbb Z$.
 - id: whole
   title: Check the candidate
   output: The whole ring is indeed a subring.
-  after:
-  - contain
 hypotheses:
 - hypothesis: S is a subring of the integers with the shared identity.
   used_in:
   - contain
-  - whole
 lean:
   path: lean/Arche/Lessons/Rings/Subrings.lean
   declaration: Arche.Subrings.integers

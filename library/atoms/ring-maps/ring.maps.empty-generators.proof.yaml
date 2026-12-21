@@ -7,7 +7,7 @@ gist: The constant expressions remain when no letters are allowed.
 body: |-
   *The idea*
 
-  Use the word description without presupposing a nonempty alphabet.
+  Removing all the letters still leaves a word of length zero. Its value is fixed by the identity convention, and this single value determines all remaining expressions.
 
   *The argument*
 
@@ -37,8 +37,6 @@ steps:
 - id: all
   title: Retain every multiple
   output: Every integer multiple of one belongs to the generated subring.
-  after:
-  - only
 hypotheses:
 - hypothesis: The generating set is empty.
   used_in:
@@ -50,9 +48,10 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/Subrings.lean
   declaration: Arche.Subrings.empty
-  scope: Elimination of nonempty lists and closure under integer scalar multiplication.
+  scope: The proof eliminates nonempty lists and recovers all integer multiples by the subring scalar action.
 proves: ring.maps.empty-generators
 techniques:
 - atom: tech.double-inclusion
-  citation: Prove equality by containing each candidate in the other.
+  citation: Reduce all word values to one, then recover every integer multiple of one inside the empty-generated
+    subring.
   span: whole

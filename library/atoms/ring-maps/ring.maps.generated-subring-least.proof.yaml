@@ -37,8 +37,6 @@ steps:
 - id: least
   title: Compare with any candidate
   output: Every subring containing $X$ contains $[X]$.
-  after:
-  - contain
 hypotheses:
 - hypothesis: X is a subset of a ring with identity.
   used_in:
@@ -47,5 +45,5 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/Subrings.lean
   declaration: Arche.Subrings.generated
-  scope: Intersection definition and least-member property for any subset.
+  scope: Membership in the intersection supplies both generator containment and minimality for arbitrary X.
 proves: ring.maps.generated-subring-least

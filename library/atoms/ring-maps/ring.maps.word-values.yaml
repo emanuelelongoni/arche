@@ -5,7 +5,19 @@ status: draft
 title: Integer combinations of words
 gist: The order of the letters survives evaluation in a noncommutative ring.
 body: |-
-  Let $X$ be a subset of a ring $R$ with identity. Evaluate a word over $X$ by multiplying its letters in order, and evaluate the empty word as $1$. A noncommutative polynomial value on $X$ is a finite sum of integer multiples of such values. Here an integer multiple means repeated addition, with a negative sign for a negative coefficient. Equivalently, start with word values and use finite additions and negations. Zero is available as $1+(-1)$.
+  *Word values and coefficients*
+
+  Let $X$ be a subset of a ring $R$ with identity. Evaluate a word over $X$ by multiplying its letters in order. The empty word evaluates to $1$. A noncommutative polynomial value on $X$ is a finite integer combination of word values.
+
+  A positive coefficient counts repeated additions, a negative coefficient takes the negative of such a sum, and zero contributes nothing. Conversely, adding two combinations joins their lists of terms and negating one changes the sign of each coefficient. Thus finite additions and negations of word values give exactly these combinations, including $0=1+(-1)$.
+
+  *Why the order matters*
+
+  In the ring of two-by-two integer matrices take
+  $$x=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad y=\begin{pmatrix}0&0\\1&0\end{pmatrix}.$$
+  Multiplying rows by columns gives
+  $$xy=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad yx=\begin{pmatrix}0&0\\0&1\end{pmatrix}.$$
+  The expression $2xy-yx+3$ therefore uses two copies of the first product, subtracts the second, and adds three copies of the identity matrix. Swapping the letters would change its value.
 source:
   path: library/evidence/ring-subrings.md
   original: true
@@ -17,3 +29,16 @@ requires:
 - atom: ring.divisors.ring
   capability: read
   reason: Interpret integer coefficients as additive multiples in the underlying abelian group.
+- atom: ring.divisors.rows
+  capability: apply
+  reason: Compute both orders of the two integer matrix letters.
+parts:
+- id: values
+  title: Word values and coefficients
+- id: order
+  title: Why the order matters
+lean:
+  path: lean/Arche/Lessons/Rings/Subrings.lean
+  declaration: Arche.Subrings.orderMatters
+  scope: Kernel reduction compares the two products. Arche.Subrings.weighted relates signed expressions to
+    integer coefficients.

@@ -11,7 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The map $t\mapsto D(t)$ identifies the real ring with its image equipped with its own identity. The top left entry recovers $t$, and $D(0)=0$. Entrywise subtraction gives $D(s)-D(t)=D(s-t)$ and row multiplication gives $D(s)D(t)=D(st)$. Thus sums and negatives also correspond, and $D(1)$ acts on both sides as identity.
+  *Step 1.* The map $t\mapsto D(t)$ identifies the real ring with its image equipped with its own identity. The top left entry recovers $t$, and $D(0)=0$. The surviving entries carry the whole calculation. In particular,
+  $$D(s)D(t)=\begin{pmatrix}s&0\\0&0\end{pmatrix}\begin{pmatrix}t&0\\0&0\end{pmatrix}=\begin{pmatrix}st&0\\0&0\end{pmatrix}.$$
+  Entrywise subtraction gives $D(s)-D(t)=D(s-t)$ and row multiplication gives $D(s)D(t)=D(st)$. Thus sums and negatives also correspond, and $D(1)$ acts on both sides as identity.
 
   *Step 2.* The image fails the shared-identity requirement. Every image has bottom right entry zero, whereas the identity matrix has bottom right entry one. This is the matrix form of the distinction in [[ring.seq.axis]]. $\blacksquare$
 source:
@@ -33,12 +35,10 @@ parts:
 steps:
 - id: transport
   title: Transport real operations
-  output: The map $t§mapsto D(t)$ identifies the real ring with its image equipped with its own identity.
+  output: The map $t\mapsto D(t)$ identifies the real ring with its image equipped with its own identity.
 - id: exclude
   title: Test the ambient identity
   output: The image fails the shared-identity requirement.
-  after:
-  - transport
 hypotheses:
 - hypothesis: Real two-by-two matrices are restricted to the top left entry.
   used_in:
@@ -46,9 +46,9 @@ hypotheses:
   - exclude
 lean:
   path: lean/Arche/Lessons/Rings/Subrings.lean
-  declaration: Arche.Subrings.cornerRing
-  scope: Injectivity, zero, subtraction, multiplication, both identity laws and nonmembership of the ambient
-    one.
+  declaration: Arche.Subrings.cornerStructure
+  scope: After cornerRing checks the entry calculations, cornerStructure transports a ring to the image with
+    inherited addition and multiplication and excludes any shared-identity subring on it.
 proves: ring.maps.corner
 relations:
 - relation: same-idea-as

@@ -39,17 +39,70 @@ theorem cornerRing : Function.Injective corner ∧ corner 0 = 0 ∧
     have := congrArg (fun M => M 1 1) h
     simp [corner] at this
 
+theorem cornerStructure :
+    (∃ _inst : Ring (Set.range corner),
+      (∀ a b : Set.range corner, (↑(a+b) : Matrix (Fin 2) (Fin 2) ℝ) = a.val + b.val) ∧
+      (∀ a b : Set.range corner, (↑(a*b) : Matrix (Fin 2) (Fin 2) ℝ) = a.val * b.val) ∧
+      ((1 : Set.range corner).val = corner 1)) ∧
+    ¬ ∃ S : Subring (Matrix (Fin 2) (Fin 2) ℝ), (S : Set _) = Set.range corner := by
+  let e := Equiv.ofInjective corner cornerRing.1
+  let _ := e.symm.ring
+  have he (a : Set.range corner) : corner (e.symm a) = a.val :=
+    congrArg Subtype.val (e.apply_symm_apply a)
+  refine ⟨⟨inferInstance,?_,?_,rfl⟩, ?_⟩
+  · intro a b
+    change corner (e.symm a + e.symm b) = a.val + b.val
+    conv_rhs => rw [← he a, ← he b]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [corner]
+  · intro a b
+    change corner (e.symm a * e.symm b) = a.val * b.val
+    rw [cornerRing.2.2.2.1, he, he]
+  · intro h
+    exact cornerRing.2.2.2.2.2 ((test _).mp h).1
+
 theorem lattice (F : Set (Subring R)) :
     (∀ x, x ∈ sInf F ↔ ∀ S ∈ F, x ∈ S) ∧
     sInf (∅ : Set (Subring R)) = ⊤ ∧ IsGLB F (sInf F) ∧
     IsLUB F (sInf (upperBounds F)) := by
-  refine ⟨fun _ => Subring.mem_sInf, sInf_empty, isGLB_sInf F, ?_⟩
-  exact ⟨fun S h => le_sInf (fun _ ht => ht h), fun _ h => sInf_le h⟩
+  have members (G : Set (Subring R)) (x : R) :
+      x ∈ sInf G ↔ ∀ S ∈ G, x ∈ S := by
+    let I := {r : R | ∀ S ∈ G, r ∈ S}
+    obtain ⟨T, ht⟩ := (test I).mpr ⟨fun S _ => S.one_mem,
+      fun _ hx _ hy S h => S.sub_mem (hx S h) (hy S h),
+      fun _ hx _ hy S h => S.mul_mem (hx S h) (hy S h)⟩
+    have eq : sInf G = T := by
+      apply le_antisymm
+      · intro r hr
+        change r ∈ (T : Set R)
+        rw [ht]
+        exact fun _ h => sInf_le h hr
+      · apply le_sInf
+        intro S h r hr
+        exact (show r ∈ I by rw [← ht]; exact hr) S h
+    rw [eq]
+    change x ∈ (T : Set R) ↔ x ∈ I
+    rw [ht]
+  refine ⟨members F, ?_, ?_, ?_⟩
+  · apply top_unique
+    exact fun x _ => (members ∅ x).mpr (by simp)
+  · exact ⟨fun _ h _ hx => (members F _).mp hx _ h,
+      fun _ h x hx => (members F x).mpr fun _ hs => h hs hx⟩
+  · exact ⟨fun S h => le_sInf (fun _ ht => ht h), fun _ h => sInf_le h⟩
 
 theorem generated (X : Set R) :
     Subring.closure X = sInf {S : Subring R | X ⊆ S} ∧
     IsLeast {S : Subring R | X ⊆ S} (Subring.closure X) := by
-  exact ⟨rfl,Subring.subset_closure,fun _ h => Subring.closure_le.mpr h⟩
+  refine ⟨rfl, ?_, ?_⟩
+  · intro x hx
+    exact (lattice {S : Subring R | X ⊆ S}).1 x |>.mpr fun _ h => h hx
+  · intro S h
+    exact sInf_le (s := {S : Subring R | X ⊆ S}) h
+
+theorem orderMatters :
+    let x : Matrix (Fin 2) (Fin 2) ℤ := !![0,1;0,0]
+    let y : Matrix (Fin 2) (Fin 2) ℤ := !![0,0;1,0]
+    x*y = !![1,0;0,0] ∧ y*x = !![0,0;0,1] ∧ x*y ≠ y*x := by
+  decide
 
 inductive Combo (X : Set R) : R → Prop
   | word (w : List R) (h : ∀ a ∈ w, a ∈ X) : Combo X w.prod
@@ -97,6 +150,43 @@ theorem words (X : Set R) (x : R) : x ∈ Subring.closure X ↔ Combo X x := by
     | add _ _ h k => exact add_mem h k
     | neg _ h => exact neg_mem h
 
+def Weighted (X : Set R) (x : R) : Prop :=
+  ∃ l : List (ℤ × List R), (∀ t ∈ l, ∀ a ∈ t.2, a ∈ X) ∧
+    (l.map (fun t => t.1 • t.2.prod)).sum = x
+
+theorem weighted (X : Set R) (x : R) : x ∈ Subring.closure X ↔ Weighted X x := by
+  constructor
+  · intro hx
+    have h := (words X x).mp hx
+    clear hx
+    induction h with
+    | word w hw => exact ⟨[(1,w)], by simpa using hw, by simp⟩
+    | add _ _ ih ik =>
+      obtain ⟨l,hl,rfl⟩ := ih
+      obtain ⟨r,hr,rfl⟩ := ik
+      refine ⟨l ++ r,?_,by simp⟩
+      intro t ht
+      exact (List.mem_append.mp ht).elim (hl t) (hr t)
+    | neg _ ih =>
+      obtain ⟨l,hl,rfl⟩ := ih
+      refine ⟨l.map (fun t => (-t.1,t.2)),?_,?_⟩
+      · intro t ht
+        obtain ⟨s,hs,rfl⟩ := List.mem_map.mp ht
+        exact hl s hs
+      · clear * - l
+        induction l with
+        | nil => simp
+        | cons a l ih => simp only [List.map_cons, List.sum_cons, neg_smul, ih, neg_add]
+  · rintro ⟨l,hl,rfl⟩
+    induction l with
+    | nil => exact zero_mem _
+    | cons t l ih =>
+      rw [List.map_cons, List.sum_cons]
+      apply add_mem
+      · exact (Subring.closure X).zsmul_mem ((words _ _).mpr
+          (.word t.2 (hl t (by simp)))) t.1
+      · exact ih fun u hu => hl u (by simp [hu])
+
 theorem empty (x : R) : x ∈ Subring.closure (∅ : Set R) ↔ ∃ z : ℤ, (z : R) = x := by
   constructor
   · intro h
@@ -121,11 +211,36 @@ open Polynomial
 
 theorem adjoinOne {B : Type*} [CommRing B] (S : Subring B) (a : B) :
     Subring.closure (insert a (S : Set B)) = (eval₂RingHom S.subtype a).range := by
+  have convolution (p q : S[X]) : eval₂ S.subtype a (p*q) =
+      eval₂ S.subtype a p * eval₂ S.subtype a q := by
+    induction p using Polynomial.induction_on' with
+    | add p r hp hr => rw [add_mul, eval₂_add, hp, hr, eval₂_add, add_mul]
+    | monomial n b =>
+      induction q using Polynomial.induction_on' with
+      | add q r hq hr => rw [mul_add, eval₂_add, hq, hr, eval₂_add, mul_add]
+      | monomial m c =>
+        rw [monomial_mul_monomial, eval₂_monomial, eval₂_monomial, eval₂_monomial,
+          map_mul, pow_add]
+        ring
+  let P := Set.range (eval₂ S.subtype a)
+  have closed : ∃ T : Subring B, (T : Set B) = P := by
+    apply (test P).mpr
+    refine ⟨⟨1, by simp⟩,?_,?_⟩
+    · rintro _ ⟨p,rfl⟩ _ ⟨q,rfl⟩
+      exact ⟨p-q, eval₂_sub _⟩
+    · rintro _ ⟨p,rfl⟩ _ ⟨q,rfl⟩
+      exact ⟨p*q, convolution p q⟩
   apply le_antisymm
-  · apply Subring.closure_le.mpr
-    rintro x (rfl | hx)
-    · exact ⟨Polynomial.X, by simp [coe_eval₂RingHom]⟩
-    · exact ⟨C (⟨x,hx⟩ : S), by simp [coe_eval₂RingHom]⟩
+  · obtain ⟨T,ht⟩ := closed
+    have inc : insert a (S : Set B) ⊆ T := by
+      rw [ht]
+      rintro x (rfl | hx)
+      · exact ⟨Polynomial.X, by simp⟩
+      · exact ⟨C (⟨x,hx⟩ : S), by simp⟩
+    intro x hx
+    have h : x ∈ (T : Set B) := Subring.closure_le.mpr inc hx
+    rw [ht] at h
+    exact h
   · rintro _ ⟨p,rfl⟩
     induction p using Polynomial.induction_on' with
     | add p q hp hq => rw [map_add]; exact add_mem hp hq

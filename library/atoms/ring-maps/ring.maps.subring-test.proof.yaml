@@ -7,13 +7,15 @@ gist: The identity provides a starting point even when nonemptiness is not given
 body: |-
   *The idea*
 
-  For a subset of a unital ring, test membership of one and closure under differences and products. Differences supply zero, then negatives, then sums. Products need a separate check.
+  For a subset $S$ of a ring with identity, subtraction does more work than addition. Once we have a single element, subtracting it from itself gives zero. This lets us form negatives, and subtracting a negative gives a sum. The identity requirement supplies the starting element.
 
   *The argument*
 
-  *Step 1.* Every subring satisfies the three tests. It contains the ambient identity, inherits multiplication and contains $x+(-y)=x-y$ for each pair of members.
+  *Step 1.* Every subring satisfies the three tests. It contains the ambient identity and inherits multiplication. Given $x,y$ in the subring, additive inverses and sums stay inside it, so $x-y=x+(-y)$ belongs as well.
 
-  *Step 2.* Conversely the three tests give a subring. Use $1-1=0$ to obtain zero. For members $x,y$, take $0-y=-y$ and then $x-(-y)=x+y$. Products and the ambient identity are already available, and every ring law restricts to the subset. $\blacksquare$
+  *Step 2.* Conversely the three tests give a subring. Suppose $1\in S$ and $S$ is closed under differences and products. For $x,y\in S$, apply the difference test successively to obtain
+  $$0=1-1,\qquad -y=0-y,\qquad x+y=x-(-y).$$
+  Thus the additive group operations restrict to $S$. Products stay inside by assumption. Associativity and distributivity are equalities in the ambient ring and continue to hold for entries from $S$. The ambient $1$ acts as an identity on both sides, as required. $\blacksquare$
 source:
   path: library/evidence/ring-subrings.md
   original: true
@@ -34,8 +36,6 @@ steps:
 - id: sufficient
   title: Reconstruct the operations
   output: Conversely the three tests give a subring.
-  after:
-  - necessary
 hypotheses:
 - hypothesis: S is a subset of the unital ring R.
   used_in:
@@ -44,5 +44,5 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/Subrings.lean
   declaration: Arche.Subrings.test
-  scope: Equivalence with existence of a subring having exactly the given carrier.
+  scope: The reverse implication constructs the subring after deriving zero, negation and addition from differences.
 proves: ring.maps.subring-test

@@ -13,10 +13,6 @@ example : RingPart (axis K) ∧ (1, 0) ∈ axis K ∧
     (∀ x ∈ axis K, (1, 0) * x = x ∧ x * (1, 0) = x) ∧
     Internal (axis K) ∧ 1 ∉ axis K ∧ (0, 1) ∉ axis K := own K
 
-#check classify ℝ
-#check classify ℂ
-#check pairs ℝ
-#check pairs ℂ
 #print axioms limitedClosure
 #print axioms sparseIdentity
 #print axioms fadesIdentity

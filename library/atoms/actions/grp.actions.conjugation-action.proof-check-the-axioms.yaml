@@ -3,23 +3,65 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof that conjugation is an action, and of items 1 to 4.**
+  *The idea*
 
-  *Idea.* Check the two axioms by multiplying out. Then each item is the definition of orbit, stabiliser, fixed point or kernel with $g \cdot x = g x g^{-1}$ written in, and the equation $g x g^{-1} = x$ rewritten as $gx = xg$.
+  Check the two axioms by multiplying out. Then each of (a) to (d) is the definition of orbit, stabiliser, fixed point or kernel with $g \cdot x = g x g^{-1}$ written in, and the equation $g x g^{-1} = x$ rewritten as $gx = xg$.
 
-  *The axioms.* For $x \in G$, $e \cdot x = e x e^{-1} = x$. For $g, h, x \in G$,
+  *The argument*
+
+  *Step 1.* The rule is an action. For $x \in G$, $e \cdot x = e x e^{-1} = x$. For $g, h, x \in G$,
 
   $$(gh) \cdot x = (gh) x (gh)^{-1} = g (h x h^{-1}) g^{-1} = g \cdot (h \cdot x),$$
 
   using $(gh)^{-1} = h^{-1} g^{-1}$ and associativity. So the rule is an action ([[grp.actions.action]]).
 
-  *Item 1.* The orbit of $x$ is $\lbrace g \cdot x : g \in G \rbrace$ by its definition ([[grp.actions.orbit]]), which is $\lbrace g x g^{-1} : g \in G \rbrace$.
+  *Step 2.* The orbit of $x$ is $\lbrace g x g^{-1} : g \in G \rbrace$, which is (a). The orbit of $x$ is $\lbrace g \cdot x : g \in G \rbrace$ by its definition ([[grp.actions.orbit]]), which is $\lbrace g x g^{-1} : g \in G \rbrace$.
 
-  *Item 2.* Multiplying on the right by $g$, or by $g^{-1}$ to go back, shows $g x g^{-1} = x \iff gx = xg$. So the stabiliser $\lbrace g : g \cdot x = x \rbrace$ ([[grp.actions.stabiliser]]) is $\lbrace g : gx = xg \rbrace = C_G(x)$.
+  *Step 3.* The stabiliser of $x$ is $C_G(x)$, which is (b). Multiplying on the right by $g$, or by $g^{-1}$ to go back, shows $g x g^{-1} = x \iff gx = xg$. So the stabiliser $\lbrace g : g \cdot x = x \rbrace$ ([[grp.actions.stabiliser]]) is $\lbrace g : gx = xg \rbrace = C_G(x)$.
 
-  *Item 3.* A fixed point is a point whose stabiliser is all of $G$. By item 2 that says $C_G(x) = G$, that is $gx = xg$ for every $g$, that is $x \in Z(G)$.
+  *Step 4.* The fixed points are the elements of $Z(G)$, which is (c). A fixed point is a point whose stabiliser is all of $G$. By Step 3 that says $C_G(x) = G$, that is $gx = xg$ for every $g$, that is $x \in Z(G)$.
 
-  *Item 4.* $g$ lies in the kernel when $g x g^{-1} = x$, that is $gx = xg$, for every $x \in G$; that says $g \in Z(G)$. An action is faithful when its kernel is trivial, so this one is faithful exactly when $Z(G) = \lbrace e \rbrace$. $\blacksquare$
+  *Step 5.* The kernel is $Z(G)$, and the action is faithful exactly when $Z(G) = \lbrace e \rbrace$, which is (d). $g$ lies in the kernel when $g x g^{-1} = x$, that is $gx = xg$, for every $x \in G$; that says $g \in Z(G)$. An action is faithful when its kernel is trivial, so this one is faithful exactly when $Z(G) = \lbrace e \rbrace$. $\blacksquare$
+title: Checking the axioms for conjugation
+gist: Multiplying out gives the two axioms, and writing $g x g^{-1}$ into four definitions gives the orbits, stabilisers, fixed points and kernel.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The axioms
+  output: The rule $g \cdot x = g x g^{-1}$ is an action of $G$ on $G$.
+- id: s2
+  title: The orbit
+  output: The orbit of $x$ is the set of its conjugates.
+  after:
+  - s1
+- id: s3
+  title: The stabiliser
+  output: The stabiliser of $x$ is $C_G(x)$.
+  after:
+  - s1
+- id: s4
+  title: The fixed points
+  output: The set of fixed points is $Z(G)$.
+  after:
+  - s3
+- id: s5
+  title: The kernel
+  output: The kernel is $Z(G)$, and the action is faithful exactly when $Z(G)$ is trivial.
+  after:
+  - s1
+hypotheses:
+- hypothesis: '$G$ is a group'
+  used_in:
+  - s1
+  - s3
+  - s5
+- hypothesis: '$G$ is finite'
+  used_in: []
+  note: Not assumed. No step counts anything.
 source:
   path: lessons/groups/actions/06-class-equation.md
   first: 209

@@ -3,15 +3,17 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of the facts about conjugacy classes.**
+  *The idea*
 
-  *Idea.* "$y$ is conjugate to $x$" says "$y$ is in the orbit of $x$" for the conjugation action, and orbits partition any set acted on.
+  "$y$ is conjugate to $x$" says "$y$ is in the orbit of $x$" for the conjugation action, and orbits partition any set acted on.
 
-  By [[grp.actions.conjugation-action]], $y = g x g^{-1}$ for some $g$ exactly when $y$ lies in the orbit of $x$. The relation "$y$ lies in the orbit of $x$" is an equivalence relation whose classes are the orbits ([[grp.actions.orbits-partition]]). So conjugacy is an equivalence relation, and the class of $a$ is its orbit $\lbrace g a g^{-1} : g \in G \rbrace$.
+  *The argument*
 
-  The class of $a$ always contains $a = e a e^{-1}$. It is $\lbrace a \rbrace$ exactly when $g a g^{-1} = a$ for every $g$, which is item 3 of [[grp.actions.conjugation-action]]: $a \in Z(G)$.
+  *Step 1.* Conjugacy is an equivalence relation, and the class of $a$ is the orbit of $a$ under conjugation. By (a) of [[grp.actions.conjugation-action-properties]], $y = g x g^{-1}$ for some $g$ exactly when $y$ lies in the orbit of $x$. The relation "$y$ lies in the orbit of $x$" is an equivalence relation whose classes are the orbits ([[grp.actions.orbits-partition]]). So conjugacy is an equivalence relation, and the class of $a$ is its orbit $\lbrace g a g^{-1} : g \in G \rbrace$.
 
-  Conjugation preserves the finite or infinite order of each element by [[grp.foundations.conjugation-preserves-order]]. $\blacksquare$
+  *Step 2.* The class of $a$ is $\lbrace a \rbrace$ exactly when $a \in Z(G)$. The class of $a$ always contains $a = e a e^{-1}$. It is $\lbrace a \rbrace$ exactly when $g a g^{-1} = a$ for every $g$, which is (c) of [[grp.actions.conjugation-action-properties]]: $a \in Z(G)$.
+
+  *Step 3.* All elements of one class have the same order, finite or infinite. Conjugation preserves the finite or infinite order of each element by [[grp.foundations.conjugation-preserves-order]]. $\blacksquare$
 source:
   path: lessons/groups/actions/06-class-equation.md
   first: 231
@@ -43,3 +45,37 @@ requires:
 - atom: grp.foundations.conjugation-preserves-order
   capability: apply
   reason: Use that conjugation preserves the finite or infinite order of an element.
+title: Classes as orbits of conjugation
+gist: Each fact about classes is a fact about the orbits and fixed points of one action.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: An equivalence relation
+  output: Conjugacy is an equivalence relation, and its classes are the orbits of the conjugation action.
+- id: s2
+  title: One-element classes
+  output: The class of $a$ is $\lbrace a \rbrace$ exactly when $a$ is central.
+  after:
+  - s1
+- id: s3
+  title: Orders
+  output: The elements of one class all have the same order, finite or infinite.
+hypotheses:
+- hypothesis: '$G$ is a group'
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: '$G$ is finite'
+  used_in: []
+  note: Not assumed. Nothing is counted, and the order of an element may be infinite.
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: The idea, and the two citations of the conjugation action.
+  span:
+  - s1
+  - s2

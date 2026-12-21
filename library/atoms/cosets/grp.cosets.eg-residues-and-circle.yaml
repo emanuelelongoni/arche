@@ -3,13 +3,19 @@ kind: example
 cluster: cosets
 status: draft
 body: |-
-  **Example ($\mathbb{Z}/n\mathbb{Z}$, $\mathbb{R}/\mathbb{Z}$ and $\mathbb{Q}/\mathbb{Z}$).** All three are quotients of abelian groups, so all subgroups involved are normal ([[grp.cosets.abelian-all-normal]]).
+  All three are quotients of abelian groups, so all subgroups involved are normal ([[grp.cosets.abelian-all-normal]]).
 
-  *$\mathbb{Z}/n\mathbb{Z}$*, for $n \ge 1$, is cyclic of order $n$ ([[grp.cosets.quotient-of-cyclic]]). Each non-zero element $k$ of $\mathbb{Z}$ has infinite order, yet its coset has finite order dividing $n$.
+  *The integers modulo $n$*
 
-  *$\mathbb{R}/\mathbb{Z}$.* Two real numbers lie in the same coset of $\mathbb{Z}$ exactly when they differ by an integer, so every coset contains exactly one number in the interval $[0, 1)$, namely its fractional part. Adding cosets is adding fractional parts and then subtracting $1$ if the sum is at least $1$: "addition of angles measured in turns". The coset $x + \mathbb{Z}$ has finite order exactly when $kx \in \mathbb{Z}$ for some $k \ge 1$, that is when $x$ is rational; the coset of $1/2$ has order $2$ and the coset of $\sqrt{2}$ has infinite order.
+  For $n \ge 1$, the group $\mathbb{Z}/n\mathbb{Z}$ is cyclic of order $n$ ([[grp.cosets.quotient-of-cyclic]]). Each non-zero element $k$ of $\mathbb{Z}$ has infinite order, yet its coset has finite order dividing $n$.
 
-  *$\mathbb{Q}/\mathbb{Z}$.* Here every element has finite order: for $x = a/b$ with $b \ge 1$, $b \cdot x = a \in \mathbb{Z}$, so $b(x + \mathbb{Z}) = \mathbb{Z}$. The order of $a/b + \mathbb{Z}$, with $a/b$ in lowest terms, is exactly $b$: if $k a/b \in \mathbb{Z}$ then $b$ divides $ka$, and as $\gcd(a, b) = 1$, $b$ divides $k$. So $3/8 + \mathbb{Z}$ has order $8$, and $1/n + \mathbb{Z}$ has order $n$ for each $n \ge 1$. $\mathbb{Q}$ is torsion-free and its quotient $\mathbb{Q}/\mathbb{Z}$ is periodic: a quotient can be as far from its group as this. See [[grp.zoo.q-and-q-mod-z]].
+  *The reals modulo the integers*
+
+  In $\mathbb{R}/\mathbb{Z}$, two real numbers lie in the same coset of $\mathbb{Z}$ exactly when they differ by an integer, so every coset contains exactly one number in the interval $[0, 1)$, namely its fractional part. Adding cosets is adding fractional parts and then subtracting $1$ if the sum is at least $1$: "addition of angles measured in turns". The coset $x + \mathbb{Z}$ has finite order exactly when $kx \in \mathbb{Z}$ for some $k \ge 1$, that is when $x$ is rational; the coset of $1/2$ has order $2$ and the coset of $\sqrt{2}$ has infinite order.
+
+  *The rationals modulo the integers*
+
+  In $\mathbb{Q}/\mathbb{Z}$ every element has finite order: for $x = a/b$ with $b \ge 1$, $b \cdot x = a \in \mathbb{Z}$, so $b(x + \mathbb{Z}) = \mathbb{Z}$. The order of $a/b + \mathbb{Z}$, with $a/b$ in lowest terms, is exactly $b$: if $k a/b \in \mathbb{Z}$ then $b$ divides $ka$, and as $\gcd(a, b) = 1$, $b$ divides $k$. So $3/8 + \mathbb{Z}$ has order $8$, and $1/n + \mathbb{Z}$ has order $n$ for each $n \ge 1$. $\mathbb{Q}$ is torsion-free and its quotient $\mathbb{Q}/\mathbb{Z}$ is periodic: a quotient can be as far from its group as this. See [[grp.zoo.q-and-q-mod-z]].
 source:
   path: lessons/groups/cosets/11-quotient-group.md
   first: 402
@@ -18,3 +24,37 @@ references:
 - grp.cosets.abelian-all-normal
 - grp.cosets.quotient-of-cyclic
 - grp.zoo.q-and-q-mod-z
+title: Residues, the circle and the rationals modulo the integers
+gist: Three quotients of abelian groups, in each of which some coset has finite order although every element
+  of the group other than $0$ has infinite order.
+parts:
+- id: integers
+  title: The integers modulo $n$
+- id: reals
+  title: The reals modulo the integers
+  reason: Each coset has one representative in $[0,1)$, and the order of a coset separates rational from
+    irrational numbers.
+- id: rationals
+  title: The rationals modulo the integers
+  reason: Every coset has finite order, and the order is the denominator in lowest terms.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Cosets are added through representatives, and two numbers name one coset exactly when they differ
+    by an integer.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: The order of $x + \mathbb{Z}$ is the least $k \ge 1$ with $kx \in \mathbb{Z}$, which is computed
+    for $1/2$, $\sqrt{2}$ and $a/b$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The groups $\mathbb{Z}$, $\mathbb{R}$ and $\mathbb{Q}$ are abelian, so the subgroups $n\mathbb{Z}$
+    and $\mathbb{Z}$ are normal with nothing to check.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: read
+  reason: It is cited for the fact that $\mathbb{Z}/n\mathbb{Z}$ is cyclic of order $n$.
+relations:
+- relation: illuminates
+  target: grp.zoo.q-and-q-mod-z
+  reason: The representative in the interval from 0 to 1 and the finite order of every class, which that
+    definition records for Q/Z, are computed here.

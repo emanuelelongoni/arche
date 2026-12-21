@@ -3,9 +3,13 @@ kind: witness
 cluster: cosets
 status: draft
 body: |-
+  *The witness*
+
   $Q_8/\lbrace 1, -1 \rbrace \cong V_4$ ([[grp.cosets.eg-quotients-by-centre-d4-q8]]), which has three elements of order $2$. But $Q_8$ has only one element of order $2$, namely $-1$, so it has no subgroup isomorphic to $V_4$. No group of order less than $8$ is a witness: checking the groups $C_1, \dots, C_7$, $V_4$ and $S_3$ ([[grp.classification.order-up-to-7]]) one by one, every quotient is isomorphic to a subgroup. An infinite witness: $\mathbb{Z}/2\mathbb{Z}$ has an element of order $2$ and $\mathbb{Z}$ has none.
 
-  *Where the argument fails.* The quotient is built from cosets, which are subsets of $G$, not elements, and nothing in the construction picks out a subgroup of $G$. A subgroup $K$ meeting each coset of $N$ in exactly one element (a complement, [[grp.products.complement]]) would be isomorphic to $G/N$, since then $k \mapsto kN$ is a bijection from $K$ onto $G/N$ and $(kN)(k'N) = kk'N$; but a complement may not exist. Nor is a complement needed: in $\mathbb{Z}/4$ with $N = \lbrace 0, 2 \rbrace$ the only subgroup of order $2$ is $N$ itself, so $N$ has no complement, and still $G/N$ has order $2$ and is isomorphic to $N$. The statement asks only for some subgroup isomorphic to $G/N$, and the witness fails for a different reason: $Q_8$ has too few elements of order $2$ to contain any copy of $V_4$.
+  *Where the argument fails*
+
+  The quotient is built from cosets, which are subsets of $G$, not elements, and nothing in the construction picks out a subgroup of $G$. A subgroup $K$ meeting each coset of $N$ in exactly one element (a complement, [[grp.products.complement]]) would be isomorphic to $G/N$, since then $k \mapsto kN$ is a bijection from $K$ onto $G/N$ and $(kN)(k'N) = kk'N$; but a complement may not exist. Nor is a complement needed: in $\mathbb{Z}/4$ with $N = \lbrace 0, 2 \rbrace$ the only subgroup of order $2$ is $N$ itself, so $N$ has no complement, and still $G/N$ has order $2$ and is isomorphic to $N$. The statement asks only for some subgroup isomorphic to $G/N$, and the witness fails for a different reason: $Q_8$ has too few elements of order $2$ to contain any copy of $V_4$.
 source:
   path: lessons/groups/cosets/11-quotient-group.md
   first: 457
@@ -15,3 +19,34 @@ references:
 - grp.classification.order-up-to-7
 - grp.cosets.eg-quotients-by-centre-d4-q8
 - grp.products.complement
+title: The quaternion group modulo its centre
+gist: The quotient of $Q_8$ by $\lbrace 1, -1 \rbrace$ is a four-group, and $Q_8$ has too few elements
+  of order $2$ to contain one.
+parts:
+- id: witness
+  title: The witness
+  reason: It gives the smallest finite witness, says why none is smaller, and gives an infinite one.
+- id: failure
+  title: Where the argument fails
+  reason: It separates having a complement from having some subgroup isomorphic to the quotient.
+requires:
+- atom: grp.cosets.false-quotient-is-a-subgroup
+  capability: read
+  reason: The claim refuted asks for some subgroup isomorphic to $G/N$, which is weaker than asking for
+    a complement.
+- atom: grp.cosets.eg-quotients-by-centre-d4-q8
+  capability: read
+  reason: That example computes $Q_8/\lbrace 1, -1 \rbrace$ and finds a four-group.
+- atom: grp.classification.order-up-to-7
+  capability: read
+  reason: The list of the nine groups of order at most $7$ is what is checked to see that no smaller group
+    is a witness.
+- atom: grp.products.complement
+  capability: read
+  reason: A complement of $N$ is the subgroup one hopes to find, and the second part says why neither
+    its existence nor its absence settles the claim.
+relations:
+- relation: uses
+  target: tech.distinguish-by-an-invariant
+  reason: 'A four-group is excluded from the subgroups of Q_8 by counting elements of order 2: three against
+    one.'

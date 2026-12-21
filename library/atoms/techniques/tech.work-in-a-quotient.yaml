@@ -2,8 +2,28 @@ id: tech.work-in-a-quotient
 kind: technique
 cluster: techniques
 status: draft
-body: 'Replace G by G/N so that whatever lies in N becomes invisible: a statement that holds only up to
-  elements of N becomes an equality, and the group to be handled is smaller.'
+body: |-
+  *When to use it*
+
+  A statement of the form "$x$ and $y$ agree up to something in $N$", or a normal subgroup about which the conclusion says nothing.
+
+  *The method*
+
+  Replace $G$ by $G/N$ so that whatever lies in $N$ becomes invisible: a statement that holds only up to elements of $N$ becomes an equality, and the group to be handled is smaller. There are four things to do, and the first and the last are the ones that go wrong.
+
+  (a) Check that $N$ is normal in $G$. Only then do the cosets of $N$ form a group ([[grp.cosets.quotient-group]]).
+
+  (b) Translate the statement. Each element $g$ of $G$ is replaced by its coset $gN$. By part 4 of [[grp.cosets.quotient-group]], "$y = xn$ for some $n \in N$" becomes the equation $xN = yN$, and "$g \in N$" becomes "$gN$ is the identity of $G/N$". By part 2, products and powers pass to cosets one factor at a time: $(xy)N = (xN)(yN)$ and $g^kN = (gN)^k$.
+
+  (c) Argue in $G/N$. It is a group, so every theorem about groups applies to it, and it has order $[G:N]$, which may be finite when $G$ is not.
+
+  (d) Read the conclusion back in $G$. An equation $xN = yN$ gives $x^{-1}y \in N$, and no more: it does not give $x = y$. A conclusion about $G/N$ says nothing about the elements of $N$ themselves, nor about which element of a coset is meant.
+
+  *In use*
+
+  In [[grp.cosets.order-in-quotient.proof-coset-power-is-the-identity-coset]] the claim is that $g^n \in N$ for every $g \in G$, where $N \trianglelefteq G$ has finite index $n$. Translated, the claim is $(gN)^n = N$. In the group $G/N$, of order $n$, the order of an element divides the order of the group, so $(gN)^n = N$; read back, $g^n \in N$. The same claim is false for a subgroup of index $n$ that is not normal ([[grp.cosets.false-index-power-lands]]), where there is no group to argue in: that is (a).
+
+  In [[grp.cosets.quotient-by-centre-cyclic.proof-power-times-central]] the hypothesis is about the quotient, and (d) is the step that does the work: from $xZ = (gZ)^i = g^iZ$ in $G/Z$ it follows that $x = g^i z$ for some $z \in Z$, and not that $x = g^i$.
 source:
   path: lessons/techniques/registry.yaml
 details:
@@ -19,6 +39,7 @@ details:
   - grp.pgroups.order-p-squared
   - grp.nilpotent.central-series
   - grp.solvable.derived-subgroup
+  - grp.cosets.order-in-quotient.proof-coset-power-is-the-identity-coset
   near:
   - tech.lift-from-a-quotient
   - tech.abelianise
@@ -28,9 +49,16 @@ details:
   - tech.rule-out-cyclic-central-quotient
 requires:
 - atom: grp.cosets.quotient-group
-  capability: read
+  capability: apply
   reason: Explains when two representatives become equal and which elements become the identity.
-references: []
+- atom: grp.cosets.normal-subgroup
+  capability: recognise
+  reason: The method starts by deciding whether the subgroup to be divided out is normal.
+references:
+- grp.cosets.false-index-power-lands
+- grp.cosets.order-in-quotient.proof-coset-power-is-the-identity-coset
+- grp.cosets.quotient-by-centre-cyclic.proof-power-times-central
+- grp.cosets.quotient-group
 relations:
 - relation: catalogue-instance
   target: grp.cosets.quotient-by-centre-cyclic
@@ -65,3 +93,52 @@ relations:
 - relation: confusable-with
   target: tech.turn-coset-equality-into-membership
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: catalogue-instance
+  target: grp.cosets.order-in-quotient.proof-coset-power-is-the-identity-coset
+  reason: Its last step proves that g^n lies in N by proving (gN)^n = N in the finite group G/N.
+- relation: uses
+  target: grp.cosets.quotient-group
+  reason: 'Parts 2 and 4 of that statement are the dictionary: products and powers pass to cosets, and
+    a coset is the identity exactly when its representative lies in N.'
+- relation: illuminates
+  target: grp.cosets.quotient-by-centre-cyclic.proof-power-times-central
+  reason: 'That proof reads a hypothesis about G/Z(G) back in G: a coset equal to a power of the generating
+    coset gives an element equal to a power of g times a central element.'
+- relation: contrasts-with
+  target: grp.cosets.false-index-power-lands
+  reason: The claim refuted there is what the method would give if it were applied to a subgroup of finite
+    index that is not normal, where the cosets do not form a group.
+title: Working in a quotient
+gist: A statement that holds only up to elements of a normal subgroup $N$ is proved as an equation in
+  the group $G/N$ and then read back in $G$.
+grain: strategy
+parts:
+- id: cue
+  title: When to use it
+- id: method
+  title: The method
+  reason: Normality is checked before the translation, and the conclusion comes back only up to elements
+    of $N$.
+- id: use
+  title: In use
+  reason: One proof translates a claim about $G$ into the quotient; the other reads a hypothesis about
+    the quotient back in $G$.
+steps:
+- id: normal
+  title: Check normality
+  output: $N$ is normal in $G$, so $G/N$ is a group.
+- id: translate
+  title: Translate
+  output: The statement about elements of $G$ up to $N$ is an equation between cosets in $G/N$.
+  after:
+  - normal
+- id: argue
+  title: Argue in the quotient
+  output: The equation holds in the group $G/N$.
+  after:
+  - translate
+- id: return
+  title: Read back
+  output: The corresponding statement holds in $G$ up to elements of $N$.
+  after:
+  - argue

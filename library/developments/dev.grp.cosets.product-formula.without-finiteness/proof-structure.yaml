@@ -58,7 +58,11 @@ proofs:
       span: [s1]
     - atom: tech.compare-sizes-to-force-equality
       span: [s6]
-    certified_by_check: dev.grp.cosets.product-formula.without-finiteness.check-02
+    certified_by_check:
+      check: dev.grp.cosets.product-formula.without-finiteness.check-02
+      coverage: partial
+      covers: [s1, s2, s7]
+      note: "The check's certificate proves the coset equivalence of step 1, that φ sends the class of h to the class of h and is injective (step 2), and both directions of step 7. It does not state the image description of step 3 or the finite counting of steps 5 and 6, and it is not a certificate of the proof atom."
 
   grp.cosets.poincare.proof-tower-then-inject:
     proves: grp.cosets.poincare
@@ -78,6 +82,9 @@ proofs:
     - hypothesis: "[G:H] is finite"
       used_in: [s2]
       note: "To multiply the inequality of step 1 by a positive whole number and to conclude finiteness."
+    - hypothesis: "each of the subgroups H_1, ..., H_r has finite index (last sentence of the statement)"
+      used_in: [s3]
+      note: "The induction applies the case of two subgroups to an intersection of finite index, by the induction hypothesis, and one more subgroup of finite index."
     - hypothesis: "finitely many subgroups (last sentence of the statement)"
       used_in: [s3]
       note: "The induction reaches every finite r and no further (grp.cosets.false-infinite-intersection-finite-index)."
@@ -100,9 +107,16 @@ proofs:
     - id: s3
       covers: "the count of pairs"
       output: "[G : H ∩ K] ≤ [G:H][G:K]."
+    - id: s4
+      covers: "the last sentence, on finitely many subgroups"
+      output: "For finitely many subgroups of finite index, the intersection has finite index."
+      note: "Not proved in this atom: the sentence defers to grp.cosets.poincare-several-subgroups.proof-inject-into-tuples, which the development does not show. The conclusion is supplied by that cited proof."
     hypotheses:
     - hypothesis: "H and K are subgroups"
       used_in: [s2]
+    - hypothesis: "finitely many subgroups, each of finite index (last sentence of the statement)"
+      used_in: [s4]
+      note: "Used inside the cited proof by tuples."
     - hypothesis: "[G:H] and [G:K] are finite"
       used_in: [s3]
       note: "Only to read the injection as an inequality between whole numbers. Steps 1 and 2 hold in every group."

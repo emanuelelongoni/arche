@@ -17,7 +17,8 @@ relations:
 - relation: specialises
   target: grp.cosets.product-formula
   reason: This gives the finite cardinal formula alone.
-- relation: equivalent-to
+- relation: specialises
   target: grp.homs.diamond-indices-finite
-  reason: The first sentence there is the same formula |HK| = |H||K|/|H ∩ K| for finite subgroups H and K, so
-    the formula is stated in both atoms as well as in part 2 of the product formula.
+  reason: This is the first sentence of that proposition, the formula |HK| = |H||K|/|H ∩ K| for finite subgroups
+    H and K, which part 2 of the product formula also states. Its second sentence, [HK:K] = [H:H ∩ K] when HK
+    is a subgroup, follows by Lagrange's theorem, [HK:K] = |HK|/|K| = |H|/|H ∩ K|.

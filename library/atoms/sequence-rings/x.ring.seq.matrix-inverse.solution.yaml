@@ -1,0 +1,77 @@
+id: x.ring.seq.matrix-inverse.solution
+kind: solution
+cluster: sequence-rings
+status: draft
+title: Inverting a linear matrix polynomial
+gist: The quadratic term disappears because its coefficient vanishes.
+body: '*Answer*
+
+
+  For $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ over the integers and x commuting with all coefficients,
+  $I-Nx$ inverts $I+Nx$. Thus a unit can have degree one.
+
+
+  *The argument*
+
+
+  *Step 1.* The polynomial T=Nx has square zero. The sign change in the proposed inverse will cancel the
+  linear terms. To see what happens to the quadratic term, compute
+
+  $$N^2=\begin{pmatrix}0&1\\0&0\end{pmatrix}\begin{pmatrix}0&1\\0&0\end{pmatrix}
+
+  =\begin{pmatrix}0\cdot0+1\cdot0&0\cdot1+1\cdot0\\0&0\end{pmatrix}=0.$$
+
+  Since x is central, $T^2=N^2x^2=0$.
+
+
+  *Step 2.* Both products are I. The coefficient ring is noncommutative, so check both orders:
+
+  $$(I+T)(I-T)=I-T+T-T^2=I,$$
+
+  $$(I-T)(I+T)=I+T-T-T^2=I.$$
+
+  The coefficient of x is N and is nonzero. There is no conflict with [[ring.content.units]] since this
+  coefficient ring has a nonzero square-zero element. What matters in this calculation is the vanishing
+  square. The same cancellation gives $(1+2x)^2=1$ over the integers modulo 4, where $2=-2$ and $2^2=0$.
+  $\blacksquare$'
+source:
+  path: library/evidence/formal-series.md
+  original: true
+  first: 16
+  last: 16
+references: []
+requires:
+- atom: ring.divisors.rows
+  capability: apply
+  reason: Multiply the integer coefficient by itself one row at a time.
+- atom: ring.content.units
+  capability: state
+  reason: Check why the degree restriction for domains cannot apply.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Square
+  output: The polynomial T=Nx has square zero.
+  after: []
+- id: s2
+  title: Products
+  output: Both products are I.
+  after:
+  - s1
+hypotheses:
+- hypothesis: N is the upper right matrix unit over the integers
+  used_in:
+  - s1
+  - s2
+- hypothesis: The variable commutes with the coefficients
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/FormalSeries.lean
+  declaration: Arche.FormalSeries.matrixInverse
+  scope: The integer matrix square, both polynomial products and nonzero linear coefficient.
+solves: x.ring.seq.matrix-inverse

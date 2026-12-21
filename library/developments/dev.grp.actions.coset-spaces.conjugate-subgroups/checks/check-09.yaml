@@ -21,6 +21,9 @@ explanation: |-
 
   The fourth is true. As $r^2$ commutes with every element, $x\langle r^2 \rangle x^{-1} = \langle r^2 \rangle$ for every $x$. So $\langle s \rangle$ is not a conjugate of $\langle r^2 \rangle$, and by part 1 of the theorem the coset spaces are not isomorphic.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified, in DihedralGroup 4 with r the rotation of order 4 and s a reflection: ⟨s⟩ and ⟨r²⟩ both have order 2 and index 4; r² is central; the conjugates of ⟨s⟩ are exactly ⟨s⟩ and ⟨r²s⟩; r² fixes all 4 left cosets of ⟨r²⟩ and none of the 4 left cosets of ⟨s⟩; ⟨s⟩ and ⟨r²⟩ are not conjugate. That two groups of order 2 are isomorphic refutes the third option, and equal index refutes the first."
+  path: lean/Arche/Developments/ActionsCosetSpacesConjugateSubgroups/Check09.lean
+  declaration: Arche.Developments.ActionsCosetSpacesConjugateSubgroups.Check09.certificate
+  scope: "Proves equal index four, subgroup isomorphism, centrality, all versus no fixed cosets, invariance of fixed sets up to bijection, self-conjugacy of the central subgroup under every element, nonconjugacy and nonisomorphism. Does not enumerate the given reflection conjugates."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

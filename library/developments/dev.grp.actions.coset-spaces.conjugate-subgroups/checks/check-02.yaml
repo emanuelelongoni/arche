@@ -22,6 +22,9 @@ explanation: |-
 
   The rows of $a$ and $b$ differ between the two columns. An isomorphism of actions keeps the number of points fixed by each element, so no bijection between the two coset spaces is an isomorphism of actions.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified, for a Klein four-group (for instance Multiplicative (ZMod 2 × ZMod 2)) with a, b, c its elements other than the identity: on the left cosets of ⟨a⟩ the elements e, a, b, c fix exactly 2, 2, 0, 0 cosets, and on the left cosets of ⟨b⟩ they fix exactly 2, 0, 2, 0."
+  path: lean/Arche/Developments/ActionsCosetSpacesConjugateSubgroups/Check02.lean
+  declaration: Arche.Developments.ActionsCosetSpacesConjugateSubgroups.Check02.certificate
+  scope: "Computes all eight fixed-coset counts in the additive Klein group. The two projections label the cosets, with surjectivity and both coset equality tests proved. Does not separately prove the general fixed-point invariant."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -1,0 +1,20 @@
+id: ring.residues.dichotomy
+kind: statement
+cluster: residues
+status: draft
+title: The finite ring dichotomy
+gist: Nonzero elements of a finite commutative ring can be classified by their multiplication maps.
+body: Let $R$ be a finite commutative ring with $1\ne0$. Call $r$ a zero divisor if $r\ne0$ and $rx=0$ for
+  some $x\ne0$. Every nonzero $r$ is exactly one of a unit and a zero divisor. Thus zero, the units and the
+  zero divisors partition $R$.
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.roman
+  capability: state
+  reason: Use the nonzero convention on both factors of a vanishing product.
+- atom: grp.foundations.units-of-a-monoid
+  capability: read
+  reason: Interpret a unit using the multiplicative monoid of the ring.

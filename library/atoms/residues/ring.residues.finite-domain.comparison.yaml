@@ -1,0 +1,27 @@
+id: ring.residues.finite-domain.comparison
+kind: comparison
+cluster: residues
+status: draft
+title: Which set does multiplication permute?
+gist: Two uses of finiteness differ in whether zero is kept in the carrier.
+body: |-
+  [[ring.residues.finite-domain.proof]] first classifies elements in the whole ring. Even with zero divisors present, multiplication by a nonzero element without an annihilator permutes the ring. The domain assumption then rules out the other case.
+
+  By contrast, [[grp.foundations.finite-cancellative-monoid]] applies to the nonzero elements under multiplication. The domain law is needed at the outset for closure and cancellation. The translation argument in [[grp.foundations.finite-cancellative-monoid.proof-injective-translation-is-onto]] then works without addition. Both routes use the fact that an injective self-map of a finite set is onto.
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.finite-domain.proof
+  capability: explain
+  reason: Identify when the domain law enters the partition argument.
+- atom: grp.foundations.finite-cancellative-monoid
+  capability: apply
+  reason: Check closure and cancellation on the nonzero elements.
+- atom: grp.foundations.finite-cancellative-monoid.proof-injective-translation-is-onto
+  capability: explain
+  reason: Locate the finite translation argument in the multiplicative route.
+compares:
+- ring.residues.finite-domain.proof
+- grp.foundations.finite-cancellative-monoid.proof-injective-translation-is-onto

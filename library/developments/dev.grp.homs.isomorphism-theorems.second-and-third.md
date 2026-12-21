@@ -24,6 +24,8 @@ assumes:
   - {atom: grp.homs.injective-iff-trivial-kernel, capability: state}
   - {atom: grp.cosets.quotient-group, capability: state}
   - {atom: grp.cosets.normal-subgroup, capability: state}
+  - {atom: grp.cosets.normality-is-relative, capability: state}
+  - {atom: grp.homs.composite-of-homomorphisms, capability: state}
   - {atom: grp.cosets.coset-equality, capability: apply}
   - {atom: grp.cosets.lagrange, capability: state}
   - {atom: grp.cosets.index, capability: read}
@@ -32,13 +34,13 @@ assumes:
   - {atom: grp.foundations.subgroups-of-cyclic, capability: read}
 ---
 
-Let $N$ be a normal subgroup of a group $G$, and let $\pi : G \to G/N$ be the projection, $\pi(a) = aN$. The correspondence theorem ([[grp.homs.correspondence]]) describes the subgroups of the quotient: by its part 1, every subgroup of $G/N$ is $A/N$ for exactly one subgroup $A$ of $G$ that contains $N$. That is a complete answer to the question it asks. Two further questions stand beside it, and they are the subject of this development.
+Let $N$ be a normal subgroup of a group $G$, and let $\pi : G \to G/N$ be the projection, $\pi(a) = aN$. The correspondence theorem describes the subgroups of the quotient: by its part 1, every subgroup of $G/N$ is $A/N$ for exactly one subgroup $A$ of $G$ that contains $N$. That is a complete answer to the question it asks. Two further questions stand beside it, and they are the subject of this development.
 
 The first is about a subgroup $H$ of $G$ that does not contain $N$. The correspondence does not list it, but the projection does not ignore it: $H$ has an image $\pi(H) = \lbrace hN : h \in H \rbrace$, and the image of a subgroup under a homomorphism is a subgroup ([[grp.homs.kernel-image-subgroups]]). So $\pi(H)$ is $A/N$ for exactly one subgroup $A$ containing $N$. Which subgroup is $A$? And what group is the image, described from $H$ alone?
 
 The second is about dividing twice. By part 5 of the correspondence theorem the normal subgroups of $G/N$ are the groups $M/N$ with $M$ a normal subgroup of $G$ containing $N$. A normal subgroup can be divided out. What group is $(G/N)/(M/N)$? Part 5 states an answer in one line. We want to see where that answer comes from, and what each of its hypotheses is for.
 
-You are assumed to be able to apply the first isomorphism theorem ([[grp.homs.first-isomorphism]]) and the universal property of the quotient ([[grp.homs.quotient-universal-property]]), to state the correspondence theorem, and to use the formula $\pi^{-1}(\pi(X)) = XN$ ([[grp.homs.image-preimage-formulas]]). We begin with two cases in which everything can be listed.
+You are assumed to be able to apply the first isomorphism theorem ([[grp.homs.first-isomorphism]]) and the universal property of the quotient ([[grp.homs.quotient-universal-property]]), to state the correspondence theorem ([[grp.homs.correspondence]]), and to use the formula $\pi^{-1}(\pi(X)) = XN$ ([[grp.homs.image-preimage-formulas]]). We begin with two cases in which everything can be listed.
 
 ::atom grp.homs.pair-integers-mod-12-and-d4-mod-half-turn
 
@@ -68,7 +70,7 @@ We now have a homomorphism $\rho$ on $H$, its kernel $H \cap N$, and its image $
 
 ::atom grp.homs.second-isomorphism.proof-restrict-the-projection
 
-Steps 1 to 4 compute almost nothing: each cites the lemma on the restricted projection or a theorem about homomorphisms. Look in particular at Step 3. It proves that $H \cap N$ is normal in $H$ without conjugating a single element: $H \cap N$ is a kernel, and a kernel is normal. The library calls this move [[tech.show-normal-as-a-kernel]], and it has other proofs of the same shape. In [[grp.homs.preimage-of-subgroup.proof-kernel-of-composite]] the preimage of a normal subgroup under a homomorphism is shown to be normal because it is the kernel of that homomorphism followed by a projection. In [[grp.cosets.index-two-normal.proof-action-on-the-two-cosets]], which is written in the language of group actions and is not needed here, a subgroup with two left cosets is shown to be the kernel of the action of the group on those two cosets.
+Steps 1 to 4 compute almost nothing: each cites the lemma on the restricted projection or a theorem about homomorphisms. Look in particular at Step 3. It proves that $H \cap N$ is normal in $H$ without conjugating a single element: $H \cap N$ is a kernel, and a kernel is normal. The library calls this move [[tech.show-normal-as-a-kernel]], and it has other proofs of the same shape. One of them shows that the preimage of a normal subgroup under a homomorphism is normal, because it is the kernel of that homomorphism followed by a projection ([[grp.homs.preimage-of-subgroup.proof-kernel-of-composite]]). Another, written in the language of group actions and not needed here, shows that a subgroup with two left cosets is the kernel of the action of the group on those two cosets ([[grp.cosets.index-two-normal.proof-action-on-the-two-cosets]]).
 
 In the integers the theorem compares two familiar numbers.
 
@@ -86,7 +88,7 @@ The statement whose hypothesis was forgotten is this one.
 
 ::atom grp.homs.complement-copies-quotient
 
-It has two proofs in the library. One of them, [[grp.homs.complement-copies-quotient.proof-from-the-diamond]], uses the map $\rho$ of section 1: when $H \cap K = \lbrace e \rbrace$ the kernel of $\rho$ is trivial, so $\rho$ is injective, and it is an isomorphism from $H$ onto $HK/K$ whose inverse is $\psi$. Its closing remark reads the same statement off part 4 of the second theorem: with $H \cap K = \lbrace e \rbrace$, part 4 gives $H/\lbrace e \rbrace \cong HK/K$, and $H/\lbrace e \rbrace$ is a copy of $H$.
+It has two proofs in the library. One is [[grp.homs.complement-copies-quotient.proof-move-past-the-normal-factor]], the proof that the witness takes apart. The other, [[grp.homs.complement-copies-quotient.proof-from-the-diamond]], uses the map $\rho$ of section 1: when $H \cap K = \lbrace e \rbrace$ the kernel of $\rho$ is trivial, so $\rho$ is injective, and it is an isomorphism from $H$ onto $HK/K$ whose inverse is $\psi$. Its closing remark reads the same statement off part 4 of the second theorem: with $H \cap K = \lbrace e \rbrace$, part 4 gives $H/\lbrace e \rbrace \cong HK/K$, and $H/\lbrace e \rbrace$ is a copy of $H$.
 
 ::check check-03
 
@@ -100,7 +102,7 @@ Part 5 of the theorem claims more than we have used. The proof by restricting th
 
 ::atom grp.homs.second-isomorphism.proof-check-by-hand
 
-The hypothesis $hNh^{-1} = N$ is used in Steps 1 to 4, and each of those steps conjugates an element of $N$, or all of $N$, by an element of $H$. Steps 5 to 8 conjugate nothing. Of the hypothesis they need only what Steps 3 and 4 have delivered, namely that the two sets of cosets are groups, so that $\varphi$ can be called a homomorphism.
+The hypothesis $hNh^{-1} = N$ is used in Steps 1 to 4, and each of those steps conjugates an element of $N$, or all of $N$, by an element of $H$. Steps 5 to 8 conjugate nothing. Of the hypothesis they need only what Steps 1, 3 and 4 have delivered, namely that $HN$ is a subgroup and that the two sets of cosets are groups, so that $\varphi$ can be called a homomorphism.
 
 ::atom grp.homs.second-isomorphism.proof-check-by-hand.comparison
 

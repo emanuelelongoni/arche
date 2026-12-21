@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For an upper triangular input the first power vanishes whenever $j<i+1$. With indices from $1$ through $n$, this is exactly the triangular condition together with the zero diagonal. In a product, a nonzero entry can only send us to a strictly larger column index. To count how many increases are possible we track the levels of [[grp.linear.superdiagonal-filtration]] directly by entries.
+  *Step 1.* For an upper triangular input the entry $A_{ij}$ is zero whenever $j<i+1$. With indices from $1$ through $n$, this is exactly the triangular condition together with the zero diagonal. In a product, a nonzero entry can only send us to a strictly larger column index. To count how many increases are possible we track the levels of [[grp.linear.superdiagonal-filtration]] directly by entries.
 
   *Step 2.* If $(A^m)_{kj}=0$ for $j<k+m$, then $(A^{m+1})_{ij}=0$ for $j<i+m+1$. To see which indices could contribute, expand the product before dropping any terms.
   $$(A^{m+1})_{ij}=\sum_{k=1}^{n} A_{ik}(A^m)_{kj}.$$
@@ -44,7 +44,7 @@ parts:
 steps:
 - id: band
   title: Choose the band
-  output: For an upper triangular input the first power vanishes whenever $j<i+1$.
+  output: For an upper triangular input the entry $A_{ij}$ is zero whenever $j<i+1$.
 - id: advance
   title: Bound the intermediate index
   output: For every $m\ge1$, the entry $(A^m)_{ij}$ vanishes if $j<i+m$.

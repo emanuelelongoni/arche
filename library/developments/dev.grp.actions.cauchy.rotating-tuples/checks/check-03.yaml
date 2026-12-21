@@ -1,0 +1,27 @@
+id: dev.grp.actions.cauchy.rotating-tuples.check-03
+development: dev.grp.actions.cauchy.rotating-tuples
+about:
+  atom: grp.actions.rotation-of-tuples-with-product-e
+capability: recognise
+form: choice
+question: |-
+  Let $G = S_3$ and $n = 3$. Select every triple that lies in $X_3$. Products of permutations are composed from right to left, so that $(1\,2)(1\,3) = (1\,3\,2)$.
+choice:
+  multiple: true
+  options:
+  - '$((1\,2),\ (1\,2),\ e)$'
+  - '$((1\,2\,3),\ (1\,2\,3),\ (1\,2\,3))$'
+  - '$((1\,2),\ (1\,3),\ (2\,3))$'
+  - '$((1\,2),\ (1\,3),\ (1\,2\,3))$'
+  - '$((1\,2),\ (1\,2),\ (1\,2))$'
+  answer: [0, 1, 3]
+explanation: |-
+  A triple lies in $X_3$ when the product of its entries, in order, is $e$.
+
+  The first has product $(1\,2)(1\,2)\,e = e$. The second has product $(1\,2\,3)^3 = e$; it is a constant triple $(a, a, a)$ with $a^3 = e$, so it is one of the fixed points of Step 5. The fourth has product $(1\,2)(1\,3)(1\,2\,3) = (1\,3\,2)(1\,2\,3) = e$.
+
+  The third has product $(1\,2)(1\,3)(2\,3) = (1\,3\,2)(2\,3) = (1\,3)$, which is not $e$. The fifth has product $(1\,2)^3 = (1\,2)$, which is not $e$. So a constant triple need not lie in $X_3$: the triple $(a, a, a)$ does exactly when $a^3 = e$.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "To be decided in Equiv.Perm (Fin 3), with the product of permutations read as composition from right to left: the ordered products of the first, second and fourth triples are the identity, the product of the third is the transposition exchanging 1 and 3, and the product of the fifth is the transposition exchanging 1 and 2, neither of which is the identity."

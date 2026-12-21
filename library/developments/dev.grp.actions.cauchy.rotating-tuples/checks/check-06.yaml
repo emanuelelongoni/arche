@@ -1,0 +1,27 @@
+id: dev.grp.actions.cauchy.rotating-tuples.check-06
+development: dev.grp.actions.cauchy.rotating-tuples
+about:
+  atom: grp.actions.solutions-of-x-to-the-p
+capability: apply
+form: choice
+question: |-
+  A finite group has order divisible by $3$. Select every number that can be the number of its elements of order $3$.
+choice:
+  multiple: true
+  options:
+  - '$2$'
+  - '$5$'
+  - '$6$'
+  - '$8$'
+  - '$11$'
+  answer: [0, 3]
+explanation: |-
+  Two conditions hold. By statement 2 of the theorem, the number is congruent to $-1$, that is to $2$, modulo $3$. And it is $(3 - 1) = 2$ times the number of subgroups of order $3$, so it is even.
+
+  The number $6$ is not congruent to $2$ modulo $3$. The numbers $5$ and $11$ are, but they are odd. So none of these three occurs.
+
+  The numbers $2$ and $8$ pass both tests, which does not yet show that they occur. They do: $C_3$ has $2$ elements of order $3$, and $A_4$ has $8$, as the table shows.
+lean:
+  status: uncertified
+  reason: not yet written
+  scope: "Three things. First, for every finite group whose order is divisible by 3, the number of elements of order 3 is congruent to 2 modulo 3 and is even; hence it is none of 5, 6, 11. Second, the cyclic group of order 3 has exactly 2 elements of order 3. Third, the alternating group on four letters has exactly 8 elements of order 3."

@@ -2,8 +2,11 @@ id: grp.extensions.retraction-gives-direct-product
 kind: statement
 cluster: extensions
 status: draft
+title: Retractions and direct-product extensions
+gist: An extension has a retraction onto its kernel exactly when it is equivalent to the direct-product
+  extension, and the kernels of the retractions are the normal complements.
 body: |-
-  **Theorem (retractions and direct products).** Let $1 \to N \xrightarrow{i} G \xrightarrow{\pi} Q \to 1$ be an extension. The following are equivalent.
+  Let $1 \to N \xrightarrow{i} G \xrightarrow{\pi} Q \to 1$ be an extension. The following are equivalent.
 
   - (a) There is a *retraction*: a homomorphism $r : G \to N$ with $r \circ i = \mathrm{id}_N$.
   - (b) The extension is equivalent to the direct-product extension $1 \to N \to N \times Q \to Q \to 1$.
@@ -21,3 +24,17 @@ relations:
   target: grp.products.retraction-gives-direct-factor
   reason: Both say that a retraction onto N exists exactly when N has a normal complement; this lesson
     adds that the extension is then equivalent, not only isomorphic, to N → N × Q → Q.
+- relation: illuminates
+  target: grp.extensions.false-split-means-direct
+  reason: The refuted claim asks a split extension to be a direct product; this theorem says what must
+    be added to a homomorphic section, namely that the complement be normal.
+requires:
+- atom: grp.extensions.extension
+  capability: state
+  reason: The theorem is about an extension, with its maps $i$ and $\pi$.
+- atom: grp.products.complement
+  capability: state
+  reason: Condition (c) and the bijection are about complements of $i(N)$.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: The last sentences say the extension then splits and that splitting alone is not enough.

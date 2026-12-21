@@ -2,22 +2,27 @@ id: grp.products.semidirect-direct-iff-trivial-action.proof-normal-complement-co
 kind: proof
 cluster: products
 status: draft
+title: A normal complement commutes with the normal factor
+gist: The four conditions are joined through condition 4, with the lemma on two normal subgroups supplying
+  the passage from a normal complement.
 body: |-
-  **Proof A of the theorem on direct products: a normal complement commutes.**
+  *The idea*
 
-  *Idea.* If $\widehat{H}$ is normal, then $\widehat{N}$ and $\widehat{H}$ are two normal subgroups meeting only in the identity, so they commute; and inside $G$ the action of $h$ is conjugation by $(e, h)$, which is then the identity.
+  If $\widehat{H}$ is normal, then $\widehat{N}$ and $\widehat{H}$ are two normal subgroups meeting only in the identity, so they commute; and inside $G$ the action of $h$ is conjugation by $(e, h)$, which is then the identity.
 
-  *(1) ⇔ (2).* The direct product multiplies to $(n_1 n_2, h_1 h_2)$ and the semidirect product to $(n_1 \varphi_{h_1}(n_2), h_1 h_2)$. These agree for all pairs exactly when $\varphi_{h_1}(n_2) = n_2$ for all $h_1 \in H$ and $n_2 \in N$, which is (1). When they agree for all pairs, the identity map is a homomorphism, and a bijective one; when they disagree for some pair, it is not a homomorphism.
+  *The argument*
 
-  *(1) ⇒ (4).* $(e, h)(n, e) = (\varphi_h(n), h) = (n, h)$ and $(n, e)(e, h) = (n, h)$.
+  *Step 1.* Conditions 1 and 2 are equivalent. The direct product multiplies to $(n_1 n_2, h_1 h_2)$ and the semidirect product to $(n_1 \varphi_{h_1}(n_2), h_1 h_2)$. These agree for all pairs exactly when $\varphi_{h_1}(n_2) = n_2$ for all $h_1 \in H$ and $n_2 \in N$, which is 1. When they agree for all pairs, the identity map is a homomorphism, and a bijective one; when they disagree for some pair, it is not a homomorphism.
 
-  *(4) ⇒ (3).* Every $g \in G$ is $(n, e)(e, h)$ by part 3 of [[grp.products.semidirect-structure]]. Conjugation by $(e, h)$ maps the subgroup $\widehat{H}$ onto itself, and conjugation by $(n, e)$ fixes every element of $\widehat{H}$ by (4). So $g \widehat{H} g^{-1} = \widehat{H}$.
+  *Step 2.* Condition 1 implies condition 4. $(e, h)(n, e) = (\varphi_h(n), h) = (n, h)$ and $(n, e)(e, h) = (n, h)$.
 
-  *(3) ⇒ (4).* $\widehat{N}$ is normal by part 1 of [[grp.products.semidirect-structure]], $\widehat{H}$ is normal by (3), and $\widehat{N} \cap \widehat{H}$ is trivial by part 3. Two normal subgroups meeting only in the identity commute elementwise ([[grp.products.normal-trivial-intersection-commute]]).
+  *Step 3.* Condition 4 implies condition 3. Every $g = (n, h) \in G$ is $(n, e)(e, h)$ ([[grp.products.semidirect-structure]]). Conjugation by $(e, h)$ maps the subgroup $\widehat{H}$ onto itself, and conjugation by $(n, e)$ fixes every element of $\widehat{H}$ by 4. So $g \widehat{H} g^{-1} = \widehat{H}$.
 
-  *(4) ⇒ (1).* By (4), $(e, h)(n, e)(e, h)^{-1} = (n, e)$, and by part 5 of [[grp.products.semidirect-structure]] the left side is $(\varphi_h(n), e)$. So $\varphi_h(n) = n$ for all $n$ and $h$.
+  *Step 4.* Condition 3 implies condition 4. $\widehat{N}$ is normal and $\widehat{N} \cap \widehat{H}$ is trivial, both by [[grp.products.semidirect-structure]], and $\widehat{H}$ is normal by 3. Two normal subgroups meeting only in the identity commute elementwise ([[grp.products.normal-trivial-intersection-commute]]).
 
-  The last sentence of the theorem is (2): with the trivial action the two multiplications on the set $N \times H$ are the same. $\blacksquare$
+  *Step 5.* Condition 4 implies condition 1. By 4, $(e, h)(n, e)(e, h)^{-1} = (n, e)$, and the left side is $(\varphi_h(n), e)$, because conjugation by $(e, h)$ acts on $\widehat{N}$ as $\varphi_h$ acts on $N$ ([[grp.products.semidirect-structure]]). So $\varphi_h(n) = n$ for all $n$ and $h$.
+
+  *Step 6.* When the conditions hold, $N \rtimes_\varphi H$ is the direct product. This last sentence of the theorem is 2: with the trivial action the two multiplications on the set $N \times H$ are the same. $\blacksquare$
 source:
   path: lessons/groups/products/07-semidirect-product.md
   first: 388
@@ -56,3 +61,52 @@ requires:
 - atom: grp.products.normal-trivial-intersection-commute
   capability: apply
   reason: Deduce elementwise commutation from normality of both standard factors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Conditions 1 and 2 are compared directly, and conditions 1, 3 and 4 are each joined to 4.
+steps:
+- id: s1
+  title: Compare the multiplications
+  output: Conditions 1 and 2 are equivalent.
+- id: s2
+  title: Trivial action, commuting copies
+  output: Condition 1 implies condition 4.
+- id: s3
+  title: Commuting copies, normal complement
+  output: Condition 4 implies condition 3.
+- id: s4
+  title: Normal complement, commuting copies
+  output: Condition 3 implies condition 4.
+- id: s5
+  title: Commuting copies, trivial action
+  output: Condition 4 implies condition 1.
+- id: s6
+  title: Conclusion
+  output: The four conditions are equivalent, and when they hold $N \rtimes_\varphi H$ and $N \times H$
+    are the same set with the same multiplication.
+  after:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+hypotheses:
+- hypothesis: '$N$ and $H$ are groups and $\varphi : H \to \operatorname{Aut}(N)$ is a homomorphism, so
+    that $G = N \rtimes_\varphi H$ is a group'
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  note: 's1 and s2 use only the formula for the multiplication. s3, s4 and s5 use grp.products.semidirect-structure:
+    every element is $(n, e)(e, h)$, the copy of $N$ is normal and meets the copy of $H$ trivially, and
+    conjugation by $(e, h)$ acts on the copy of $N$ as $\varphi_h$.'
+techniques:
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: Step 4 quotes the lemma that this move proves.
+  span:
+  - s4

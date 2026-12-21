@@ -1,0 +1,17 @@
+id: fld.finite.quoted-simple
+cluster: finite-fields
+kind: statement
+status: draft
+body: |-
+  Adjoining an algebraic element to a field gives a finite extension.
+source:
+  path: library/sources/F.x11.18.json
+  part: quoted-simple
+references: [arche.finite.all-degrees]
+requires:
+  - atom: fld.finite.context
+    capability: read
+    reason: "Use the fixed base F, its cardinality q and the chosen closure Ω."
+annotations:
+  quoted:
+    - "Assumed at this point. See the pinned Mathlib declaration IntermediateField.adjoin.finiteDimensional."

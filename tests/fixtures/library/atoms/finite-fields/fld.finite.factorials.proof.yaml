@@ -1,0 +1,23 @@
+id: fld.finite.factorials.proof
+cluster: finite-fields
+kind: proof
+status: draft
+proves: fld.finite.factorials
+body: |-
+  Look for the degree d at position d itself. Each positive d divides
+  d!, so cofinality holds. The first two degrees both equal one.
+  Starting at 1! gives a strictly increasing list, since every next
+  factor is at least two. The later factorial is divisible by the earlier,
+  and each d also divides (d+1)!.
+source:
+  path: library/sources/F.x11.19.json
+  part: factorials.proof
+references: [arche.finite.directed-union]
+requires:
+  - atom: fld.finite.cofinality
+    capability: apply
+    reason: "Check the divisibility condition for every positive integer."
+lean:
+  path: lean/Arche/Lessons/FiniteTowers.lean
+  declaration: Arche.FiniteTowers.factorials
+  scope: "Unshifted sequence. shiftedFactorials proves strict growth, directedness and exhaustion after omitting 0!."

@@ -1,0 +1,30 @@
+id: fld.finite.capture.proof
+cluster: finite-fields
+kind: proof
+status: draft
+proves: fld.finite.capture
+body: |-
+  Demand one generator. If K(d) lies in U(a), a generator lies in
+  some K(aᵢ), bringing its entire field with it. Hence d divides aᵢ.
+  Conversely a multiple aᵢ gives K(d) ⊆ K(aᵢ) ⊆ U(a).
+source:
+  path: library/sources/F.x11.19.json
+  part: capture.proof
+references: [arche.finite.directed-union]
+requires:
+  - atom: fld.finite.generator
+    capability: apply
+    reason: "Use one generator to detect a whole finite subfield inside a single stage."
+  - atom: fld.finite.inclusion
+    capability: apply
+    reason: "Translate divisibility of positive degrees into actual inclusion, or read the required divisibility back."
+steps:
+  - id: generator
+    output: "Find one stage containing the generator."
+  - id: inclusion
+    after: [generator]
+    output: "Translate field containment in both directions."
+lean:
+  path: lean/Arche/Lessons/FiniteTowers.lean
+  declaration: Arche.FiniteTowers.captured
+  scope: "Both directions for set inclusion, with neither growth nor directedness."

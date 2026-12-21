@@ -1,0 +1,14 @@
+id: fld.finite.capture
+cluster: finite-fields
+kind: statement
+status: draft
+body: |-
+  K(d) lies in U(a) exactly when d divides a term, for d and all terms positive.
+source:
+  path: library/sources/F.x11.19.json
+  part: capture
+references: [arche.finite.directed-union]
+requires:
+  - atom: fld.finite.context
+    capability: read
+    reason: "Use the fixed base F, its cardinality q and the chosen closure Ω."

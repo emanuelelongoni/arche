@@ -1,0 +1,14 @@
+id: fld.finite.factorials
+cluster: finite-fields
+kind: statement
+status: draft
+body: |-
+  The family K(n!) for n ≥ 0 fills Ω, as does the strictly increasing list starting at n = 1.
+source:
+  path: library/sources/F.x11.19.json
+  part: factorials
+references: [arche.finite.directed-union]
+requires:
+  - atom: fld.finite.context
+    capability: read
+    reason: "Use the fixed base F, its cardinality q and the chosen closure Ω."

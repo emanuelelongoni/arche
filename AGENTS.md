@@ -55,9 +55,15 @@ python3 tools/validate_atoms.py            # atom schema, IDs, targets, cycles, 
 python3 tools/validate_atoms.py --report   # paste the changed cluster rows into the PR
 python3 tools/validate.py                  # the frozen graph must still pass
 python3 tools/gen_anchor_check.py --check
-python3 -m pytest -q tests
+python3 tools/affected_tests.py --run      # the Python tests your change can affect; often none
 (cd lean && lake exe cache get && lake build)   # when you add or change a Lean certificate; CI runs it anyway
 ```
+
+Do not run the full Python suite (`python3 -m pytest -q tests`) as a routine check. It takes minutes and mostly retests content you did not touch.
+
+- **Content only** (`library/`, `lean/`, `docs/`): run the validators, the Lean build of what you added, and `tools/affected_tests.py --run`. That last command compares your worktree with `origin/main` and runs only the tests that name a file you changed, which for new atoms is none.
+- **Tools, schema or tests**: run `tools/affected_tests.py --run` locally and leave the full suite to CI, which runs it on every PR that touches `tools/`, `schema/`, the Python tests or a workflow.
+- CI also runs the full suite on every push to `main` and nightly. If it fails there on a test your PR did not run, the fix is yours.
 
 Fix every error, and every warning your change introduced. Computational evidence goes in `library/evidence/replays/` with the command, tool version, result and the exact atom IDs it covers. Prefer local SageMath or GAP to a remote service.
 

@@ -61,7 +61,7 @@ def proof_statement(atom, atoms):
         paths = list((LIB / "atoms").glob(f"*/{key}.yaml"))
         if len(paths) != 1:
             return None
-        target = yaml.safe_load(paths[0].read_text())
+        target = yaml.load(paths[0].read_text(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
         if (not isinstance(target, dict) or target.get("id") != key
                 or target.get("cluster") != paths[0].parent.name):
             return None
@@ -210,7 +210,7 @@ def exercise_detail(record, atoms, formal, readings):
     notes = json.loads(supplement.read_text(), object_pairs_hook=unique) if supplement.is_file() else {}
     for key in record["successors"].values():
         for path in (LIB / "atoms").glob(f"*/{key}.yaml"):
-            atom = yaml.safe_load(path.read_text())
+            atom = yaml.load(path.read_text(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
             if key in atoms or atom["id"] != key:
                 raise ValueError(f"{unit}: ambiguous atom {key}")
             atoms[key] = atom

@@ -1,0 +1,16 @@
+id: fld.finite.coefficient-stage
+kind: statement
+cluster: finite-fields
+status: draft
+body: |-
+  Let $E \subseteq \Omega$ be the union of the stages $K(n)$ over all $n \ge 1$, and let $p$ be a polynomial over $\Omega$ whose coefficients all lie in $E$. Then there is one $n \ge 1$ such that every coefficient of $p$ lies in $K(n)$.
+source:
+  path: library/sources/F.x11.18.json
+  part: coefficient-stage
+references:
+- F.x11.18.answer
+- arche.finite.common-stage
+requires:
+- atom: fld.finite.context
+  capability: read
+  reason: Use the fixed base F, its cardinality q, the chosen closure Ω and the stages K(n) for n positive.

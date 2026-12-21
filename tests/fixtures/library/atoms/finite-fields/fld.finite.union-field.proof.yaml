@@ -1,0 +1,29 @@
+id: fld.finite.union-field.proof
+cluster: finite-fields
+kind: proof
+status: draft
+proves: fld.finite.union-field
+body: |-
+  Bring a pair to one stage. If x lies in K(aᵢ) and y in K(aⱼ), choose
+  aₖ divisible by both degrees. Then K(aₖ) contains x and y, hence
+  their sum and product. Each element has its additive negative and,
+  when nonzero, inverse in the original stage, because K(aᵢ) is itself
+  a field. Each stage contains F, so the constants lie in K(a₀).
+source:
+  path: library/sources/F.x11.19.json
+  part: union-field.proof
+references: [arche.finite.directed-union]
+requires:
+  - atom: fld.finite.inclusion
+    capability: apply
+    reason: "Translate divisibility of positive degrees into actual inclusion, or read the required divisibility back."
+steps:
+  - id: together
+    output: "The common multiple admits both inputs."
+  - id: field
+    after: [together]
+    output: "Use the common stage for sums and products, the original one for negatives and inverses and stage zero for scalars."
+lean:
+  path: lean/Arche/Lessons/FiniteTowers.lean
+  declaration: Arche.FiniteTowers.unionField
+  scope: "Construct an intermediate field with exactly the existential membership rule, without monotonicity. Sums and products are taken in the common stage, negatives and inverses in the original stage, constants in stage zero."

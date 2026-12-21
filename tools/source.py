@@ -106,7 +106,7 @@ def trace(key):
         atoms = {}
         for target in successors.values():
             file, = (LIB / "atoms").glob(f"*/{target}.yaml")
-            atom = yaml.safe_load(file.read_text(encoding="utf-8"))
+            atom = yaml.load(file.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
             atoms[target] = {field: atom[field] for field in ("kind", "status", "body")}
             if atom["kind"] == "witness":
                 atoms[target].update({k: atom[k] for k in ("refutes", "requires", "lean") if k in atom})

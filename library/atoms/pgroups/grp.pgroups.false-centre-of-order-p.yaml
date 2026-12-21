@@ -2,12 +2,37 @@ id: grp.pgroups.false-centre-of-order-p
 kind: refuted-claim
 cluster: pgroups
 status: draft
+title: The centre of a non-abelian $p$-group has order $p$ (false)
+gist: A pattern that holds for every non-abelian group of order $p^3$ and fails at order $p^4$.
 body: |-
-  **False: "the centre of a non-abelian $p$-group has order exactly $p$."**
+  *The false claim*
 
-  *Why it is tempting.* It holds in every first example: $D_4$, $Q_8$, $H_p$ and every non-abelian group of order $p^3$ (Exercise 14).
+  The following is false: "the centre of a non-abelian $p$-group has order exactly $p$."
+
+  *Why it is tempting*
+
+  It holds in every first example: $D_4$, $Q_8$, $H_p$ and every non-abelian group of order $p^3$ ([[x.grp.pgroups.centre.14]]).
+parts:
+- id: claim
+  title: The false claim
+  reason: The claim sharpens the lower bound $|Z(G)| \ge p$ to an equality.
+- id: temptation
+  title: Why it is tempting
+  reason: All the first examples have order $p^3$, where the equality is forced.
 source:
   path: lessons/groups/pgroups/01-centre.md
   first: 343
   last: 351
-references: []
+references:
+- x.grp.pgroups.centre.14
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The claim is about the order of the centre.
+relations:
+- relation: contrasts-with
+  target: grp.pgroups.centre-nontrivial
+  reason: The theorem gives at least p central elements; the claim says exactly p.
+- relation: illuminates
+  target: x.grp.pgroups.centre.14
+  reason: That problem finds the order of the centre of every non-abelian group of order p^3.

@@ -2,12 +2,37 @@ id: grp.pgroups.false-prime-power-class-sizes
 kind: refuted-claim
 cluster: pgroups
 status: draft
+title: Prime power class sizes give a non-trivial centre (false)
+gist: The centre theorem with every class size still a prime power, but no one prime dividing them all.
 body: |-
-  **False: "a finite group all of whose class sizes are prime powers has non-trivial centre"** (the hypothesis that one prime does for all, dropped).
+  *The false claim*
 
-  *Why it is tempting.* The proof seems to need only that each non-central class size is a power of a prime greater than $1$.
+  The following is false: "a finite group all of whose class sizes are prime powers has non-trivial centre." It is [[grp.pgroups.centre-nontrivial]] with the hypothesis that one prime does for all dropped.
+
+  *Why it is tempting*
+
+  The proof seems to need only that each non-central class size is a power of a prime greater than $1$.
+parts:
+- id: claim
+  title: The false claim
+  reason: The hypothesis is weakened from one prime for the whole group to a prime for each class.
+- id: temptation
+  title: Why it is tempting
+  reason: Each term of the class equation still looks like the terms the proof removes.
 source:
   path: lessons/groups/pgroups/01-centre.md
   first: 334
   last: 342
-references: []
+references:
+- grp.pgroups.centre-nontrivial
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The hypothesis of the claim is about the sizes of the conjugacy classes.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The claim is about the elements commuting with every element.
+relations:
+- relation: contrasts-with
+  target: grp.pgroups.centre-nontrivial
+  reason: The true statement has all class sizes powers of one prime, which also divides the order.

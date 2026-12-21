@@ -2,8 +2,12 @@ id: grp.actions.stabiliser-of-subset-under-translation
 kind: statement
 cluster: actions
 status: draft
+title: The stabiliser of a finite subset under translation
+gist: The elements that translate a finite subset onto itself form a subgroup whose order divides the size of the subset.
 body: |-
-  **Theorem (the stabiliser of a finite subset under translation).** Let $S$ be a finite non-empty subset of $G$, and let
+  *The stabiliser and the subset*
+
+  Let $S$ be a finite non-empty subset of a group $G$, and let
 
   $$K = \lbrace g \in G : gS = S \rbrace$$
 
@@ -13,7 +17,15 @@ body: |-
   2. $K \subseteq S s^{-1}$ for every $s \in S$. So $K$ is finite and $|K| \le |S|$.
   3. $|K|$ divides $|S|$: precisely, $|S| = m\,|K|$, where $m$ is the number of right cosets of $K$ contained in $S$.
 
+  *What the hypotheses do*
+
   The hypothesis that $S$ is finite is used to make $|K|$ and $|S|$ numbers. The word *translation* matters: under conjugation the stabiliser of a finite subset need not have order dividing its size ([[grp.actions.false-conjugation-stabiliser-divides-size]]). The stabiliser can be much smaller than $S$ ([[grp.actions.false-stabiliser-of-a-subset-has-its-size]]); when it has exactly $|S|$ elements, $S$ is a right coset of it ([[x.grp.actions.subgroups-and-subsets.09]]).
+parts:
+- id: assertions
+  title: The stabiliser and the subset
+- id: scope
+  title: What the hypotheses do
+  reason: It says where finiteness enters, that conjugation in place of translation breaks the divisibility, and that the stabiliser may be far smaller than the subset.
 source:
   path: lessons/groups/actions/07-subgroups-and-subsets.md
   first: 184
@@ -22,3 +34,26 @@ references:
 - grp.actions.false-conjugation-stabiliser-divides-size
 - grp.actions.false-stabiliser-of-a-subset-has-its-size
 - x.grp.actions.subgroups-and-subsets.09
+requires:
+- atom: grp.actions.action-on-subsets
+  capability: read
+  reason: The stabiliser is taken for the action of the group on its subsets by left translation.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The subgroup $K$ is the stabiliser of the subset $S$, regarded as one point of the set of subsets.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The first and third assertions describe the subset as a union of right cosets of $K$.
+relations:
+- relation: contrasts-with
+  target: grp.actions.false-conjugation-stabiliser-divides-size
+  reason: With conjugation in place of translation the order of the stabiliser need not divide the size of the subset.
+- relation: contrasts-with
+  target: grp.actions.false-stabiliser-of-a-subset-has-its-size
+  reason: The theorem bounds the stabiliser by the subset and does not make the two equal in size.
+- relation: same-idea-as
+  target: grp.sylow.stabiliser-of-a-subset
+  reason: That lemma states again that the subset is a union of right cosets of its stabiliser and that the order divides the size, and adds the case in which the two are equal.
+- relation: illuminates
+  target: x.grp.actions.subgroups-and-subsets.09
+  reason: That problem asks for the case of equality, in which the subset is a right coset of its stabiliser.

@@ -2,13 +2,29 @@ id: grp.actions.false-conjugation-stabiliser-divides-size
 kind: refuted-claim
 cluster: actions
 status: draft
+title: Under conjugation the stabiliser need not divide the size
+gist: The divisibility of the size of a subset by the order of its stabiliser belongs to translation and is lost for conjugation.
 body: |-
-  **False: "the stabiliser of a finite subset $S$ under conjugation has order dividing $|S|$" (translation replaced by conjugation).**
+  *The false claim*
 
-  *Why it is tempting.* It is [[grp.actions.stabiliser-of-subset-under-translation]] with the other action on subsets.
+  The stabiliser of a finite subset $S$ under conjugation has order dividing $|S|$. (Translation replaced by conjugation.)
+
+  *Why it is tempting*
+
+  It is [[grp.actions.stabiliser-of-subset-under-translation]] with the other action on subsets.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: Only the name of the action on subsets has changed from a true theorem.
 source:
   path: lessons/groups/actions/07-subgroups-and-subsets.md
   first: 394
   last: 402
 references:
 - grp.actions.stabiliser-of-subset-under-translation
+relations:
+- relation: contrasts-with
+  target: grp.actions.stabiliser-of-subset-under-translation
+  reason: That theorem proves the divisibility for left translation, where the stabiliser moves the elements of the subset without fixing any; conjugation is the other action on subsets and the claim transfers the conclusion to it.

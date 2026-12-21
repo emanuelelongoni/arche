@@ -24,7 +24,7 @@ task:
   form: compute
 references: []
 title: Counting rotations of a dodecahedron
-gist: Use face and vertex stabilisers to count rotations of the solid.
+gist: Count the rotations of the solid and decide whether any vertex can be carried to any other.
 cue: hinted
 difficulty:
 - idea
@@ -33,18 +33,18 @@ exercises:
 - atom: grp.actions.stabiliser
   capability: apply
 - atom: grp.actions.orbit-stabiliser-finite-count
-  capability: apply
+  capability: select
 parts:
 - id: setting
   title: The setting
-  reason: The data are common to the tasks.
+  reason: The given rotations specify what may be assumed about the faces.
 - id: task-a
   title: (a)
-  reason: The first task fixes the objects to compare.
+  reason: A face gives access to the order of the rotation group.
 - id: task-b
   title: (b)
-  reason: The same setting permits a further test of the conclusion.
+  reason: With that order known the vertex question can be addressed independently.
 requires:
 - atom: grp.actions.stabiliser
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: Fixing a face allows a rotation within it.

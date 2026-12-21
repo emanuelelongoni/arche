@@ -9,12 +9,13 @@ body: |-
 
   *Commuting probability*
 
-  Two independent uniform elements of $G$ commute with probability $k/|G|$.
+  For a finite group $G$ with $k$ conjugacy classes, two independent uniform elements of $G$ commute with probability $k/|G|$. For the restriction on this probability when $G$ is nonabelian, see [[grp.actions.commuting-probability-bound]].
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 166
   last: 172
-references: []
+references:
+- grp.actions.commuting-probability-bound
 relations:
 - relation: specialises
   target: grp.actions.orbit-counting
@@ -35,6 +36,9 @@ lean:
   scope: Counts commuting pairs by centraliser fibres and class contributions for finite G. The rational average
     and probability are consequences, not separate conclusions of this declaration.
 requires:
-- atom: grp.actions.action
+- atom: grp.actions.conjugacy-class
   capability: read
-  reason: Read the left action and its identity and composition laws.
+  reason: The number of classes is one factor in the count.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: A centraliser lists all possible second entries for a fixed first entry.

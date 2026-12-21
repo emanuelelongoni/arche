@@ -3,7 +3,7 @@ kind: problem
 cluster: actions
 status: draft
 body: |-
-  *The problem*
+  *Restricting to a subgroup*
 
   True or false? Let a finite group $G$ act on a set $X$, let $H$ be a subgroup of $G$ acting on $X$ by the same rule, and let $x \in X$. Then the size of the orbit $H \cdot x$ divides the size of the orbit $G \cdot x$.
 source:
@@ -20,17 +20,14 @@ gist: Decide which constraints survive when fewer group elements act.
 cue: unnamed
 difficulty:
 - idea
-- coordination
 exercises:
-- atom: grp.actions.orbit-equation
-  capability: select
 - atom: grp.actions.orbit-stabiliser-finite-count
-  capability: select
+  capability: recognise
 parts:
 - id: problem
-  title: The problem
-  reason: The given data specify the task.
+  title: Restricting to a subgroup
+  reason: Restricting the acting group changes the two orbits being compared.
 requires:
-- atom: grp.actions.orbit-equation
+- atom: grp.actions.orbit
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: Both orbits start at the same point.

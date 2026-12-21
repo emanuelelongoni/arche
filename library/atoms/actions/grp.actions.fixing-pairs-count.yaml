@@ -9,11 +9,11 @@ body: |-
 
   *2. Columns*
 
-  For the same fixing pairs, $|F|=\sum_{x\in X}|G_x|$.
+  Let a finite group $G$ act on a finite set $X$ and set $F=\{(g,x)\in G\times X:g\cdot x=x\}$. For each $x$, let $G_x$ denote its stabiliser. Then $|F|=\sum_{x\in X}|G_x|$.
 
   *3. Reciprocal weights*
 
-  For a finite group acting on a finite set, the number of fixing pairs is $$|F|=|G|\sum_{x\in X}\frac{1}{|G\cdot x|}.$$
+  Let a finite group $G$ act on a finite set $X$ and set $F=\{(g,x)\in G\times X:g\cdot x=x\}$. Weight each point by the reciprocal of its orbit size. Then $$|F|=|G|\sum_{x\in X}\frac{1}{|G\cdot x|}.$$
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 114
@@ -33,6 +33,12 @@ parts:
   title: 3. Reciprocal weights
   reason: Orbit–stabiliser expresses the column size in terms of its orbit.
 requires:
-- atom: grp.actions.action
+- atom: grp.actions.fixed-points
   capability: read
-  reason: Read the left action and its identity and composition laws.
+  reason: A row records the fixed points of one element.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: A column lists every element fixing one point.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The reciprocal weight uses the size of the orbit through the point.

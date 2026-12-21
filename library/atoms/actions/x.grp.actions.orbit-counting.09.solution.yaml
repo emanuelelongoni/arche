@@ -9,17 +9,25 @@ body: |-
 
   *The argument*
 
+  **Answer.** (a) $2$ double cosets, of sizes $2$ and $4$. (b) $2$ double cosets, of sizes $8$ and $16$.
+
   *Step 1.* The double cosets correspond to the orbits of $H$ on $G/H$. Indeed the translates $hgH$ for $h\in H$ fill $HgH$ by [[grp.actions.orbits-on-cosets-are-double-cosets]]. To use [[grp.actions.orbit-counting]], test when $h$ fixes $gH$. By [[grp.cosets.coset-equality]] this means $g^{-1}hg\in H$.
+
+  **(a)**
 
   *Step 2.* In $S_3$ the double cosets have sizes $2$ and $4$. Take $H=\langle(1\,2)\rangle$. The identity fixes all $6/2=3$ cosets. For the transposition to fix $gH$, conjugation must return that same transposition. Thus $g$ preserves $\{1,2\}$ and fixes $3$, so $g\in H$. Precisely one coset is fixed. The average is $(3+1)/2=2$. One double coset is $H$ itself, leaving four elements for the other.
 
+  **(b)**
+
   *Step 3.* In $S_4$ four elements of $D$ fix all three cosets. Set $H=D$, the stabiliser of the split $12\mid34$ into unordered pairs. Its cosets correspond to the three splits by $gD\mapsto g(12\mid34)$, since two permutations give the same split exactly when they differ on the right by an element of $D$.
 
-  The identity and the three double transpositions form a normal Klein four-subgroup $V$ of $S_4$ contained in $D$. Indeed each nonidentity member squares to the identity, the product of two distinct nonidentity members is the third, and conjugation just relabels the pairs. Each element of $V$ therefore fixes all three cosets.
+  The identity and the three double transpositions form a normal Klein four-subgroup $V$ of $S_4$ contained in $D$. Indeed each nonidentity member squares to the identity, the product of two distinct nonidentity members is the third, and conjugation just relabels the pairs. For any $v\in V$ and any $g\in S_4$, normality gives $g^{-1}vg\in V\subseteq D$. The fixed-coset test therefore shows that $v$ fixes all three cosets.
 
   *Step 4.* Each of the other four elements fixes just $D$. The transposition $(1\,2)$ exchanges the splits $13\mid24$ and $14\mid23$. Since $|D|=8$ and $|V|=4$, every element outside $V$ in $D$ lies in $(1\,2)V$. All four therefore induce this same exchange.
 
-  *Step 5.* The two double cosets in $S_4$ have sizes $8$ and $16$. The fixed counts sum to $4\cdot3+4\cdot1=16$, giving $16/8=2$ orbits. The double coset of the identity is $D$ and the remaining one has $24-8=16$ elements. $\blacksquare$
+  *Step 5.* The two double cosets in $S_4$ have sizes $8$ and $16$. The fixed counts sum to $4\cdot3+4\cdot1=16$, giving $16/8=2$ orbits. The double coset of the identity is $D$ and the remaining one has $24-8=16$ elements.
+
+  As a check, [[grp.actions.orbits-on-cosets-are-double-cosets]] gives $|HgK|=|H||K|/|H\cap gKg^{-1}|$. Take $H=K=D$ and $g=(2\,3)$. An element of $D$ belongs to $gDg^{-1}$ precisely when it also preserves the split $13\mid24$. The exchange just computed leaves exactly $V$ in the intersection. This gives $8\cdot8/4=16$. $\blacksquare$
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 650
@@ -36,13 +44,10 @@ techniques:
   - three
   - others
 - atom: tech.count-orbits-by-averaging
-  citation: Average over the order-two subgroup.
   span:
   - three
-- atom: tech.count-orbits-by-averaging
-  citation: Average over the split stabiliser.
-  span:
   - four
+  citation: Average over the order-two subgroup and then over the stabiliser of a split into pairs.
 references:
 - grp.actions.orbit-counting
 - grp.actions.orbits-on-cosets-are-double-cosets
@@ -53,27 +58,25 @@ references:
 - tech.interpret-the-fixed-points
 - tech.restrict-the-action-to-a-subgroup
 annotations:
-  technique_note:
-  - '[[tech.restrict-the-action-to-a-subgroup]], [[tech.interpret-the-fixed-points]], [[tech.count-orbits-by-averaging]].'
   related_uses:
   - '[[grp.actions.orbits-on-cosets-are-double-cosets]]; [[grp.linear.false-double-cosets-equal-size]], of
     which (a) is the witness; the double cosets of the upper triangular matrices in a general linear group
     are [[grp.linear.bruhat]].'
 title: Counting double cosets by fixed cosets
-gist: Averaging over the subgroup gives two double cosets in each example, of sizes 2 and 4 or 8 and 16.
+gist: Both examples have two double cosets, of sizes $2,4$ and $8,16$ respectively.
 requires:
 - atom: x.grp.actions.orbit-counting.09
   capability: read
   reason: The problem specifies the two subgroups and the split into pairs.
-- atom: grp.actions.orbits-on-cosets-are-double-cosets
-  capability: apply
-  reason: Each orbit accounts for one double coset.
 - atom: grp.actions.orbit-counting
   capability: apply
-  reason: Averaging the fixed coset counts gives the number of orbits.
+  reason: Averaging the counts yields the number of orbits.
 - atom: grp.cosets.coset-equality
   capability: apply
-  reason: Equality of two cosets becomes a membership test.
+  reason: Test whether a translate gives back the original coset.
+- atom: grp.actions.orbits-on-cosets-are-double-cosets
+  capability: apply
+  reason: Interpret each orbit as a double coset and check its size.
 steps:
 - id: action
   output: The double cosets correspond to the orbits of $H$ on $G/H$.
@@ -113,7 +116,7 @@ hypotheses:
 parts:
 - id: idea
   title: The idea
-  reason: The small coset spaces explain why averaging is practical.
+  reason: Acting on three cosets reduces both counts to fixed points.
 - id: argument
   title: The argument
-  reason: The fixed-coset test applies to both groups before their counts diverge.
+  reason: The two averages give the counts before the sizes are checked.

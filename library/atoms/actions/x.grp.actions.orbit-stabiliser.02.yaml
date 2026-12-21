@@ -43,17 +43,20 @@ exercises:
 parts:
 - id: setting
   title: The setting
-  reason: The data are common to the tasks.
+  reason: The same symmetries act on three different sets.
 - id: task-a
   title: (a)
-  reason: The first task fixes the objects to compare.
+  reason: A vertex gives the basic action.
 - id: task-b
   title: (b)
-  reason: The same setting permits a further test of the conclusion.
+  reason: A diagonal can be preserved by exchanging its endpoints.
 - id: task-c
   title: (c)
-  reason: The same setting permits a further test of the conclusion.
+  reason: A triangle tests preservation of an entire subset.
 requires:
 - atom: grp.actions.orbit
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: The orbit records all possible destinations.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The stabiliser records the elements leaving a point unchanged.

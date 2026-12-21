@@ -23,8 +23,8 @@ task:
   marking: rule
   form: true-false
 references: []
-title: Possible orbit sizes
-gist: Test proposed orbit decompositions against the group order and the set size.
+title: Fixed points of a group of order fifteen
+gist: Decide whether a common fixed point must exist on seven or on eight points.
 cue: unnamed
 difficulty:
 - idea
@@ -37,14 +37,17 @@ exercises:
 parts:
 - id: setting
   title: The setting
-  reason: The data are common to the tasks.
+  reason: Both assertions ask whether a common fixed point is forced.
 - id: task-a
   title: (a)
-  reason: The first task fixes the objects to compare.
+  reason: Seven points give the first test.
 - id: task-b
   title: (b)
-  reason: The same setting permits a further test of the conclusion.
+  reason: Changing only the set size tests the scope of the conclusion.
 requires:
-- atom: grp.actions.orbit-equation
+- atom: grp.actions.action
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: The question concerns how group elements move points.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The claim distinguishes points unchanged by the action.

@@ -5,15 +5,19 @@ status: draft
 body: |-
   *The idea*
 
-  The action preserves each orbit. Compute the fixed-point total there and then add the results.
+  Both sides add up over the orbits: the number of orbits because it counts them, and the number of points fixed by $g$ because each orbit is carried to itself. So it is enough to show that in a transitive action the fixed points add up to $|G|$, and there every point has a stabiliser of order $|G| / |X|$.
 
   *The argument*
 
-  *Step 1.* For each $g$, its fixed points are the disjoint union of the fixed points in the individual orbits. Write $\mathrm{Fix}_O(g)=\mathrm{Fix}(g)\cap O$. Every point belongs to exactly one orbit by [[grp.actions.orbits-partition]].
+  *Step 1.* Let $O_1, \dots, O_N$ be the orbits. Each is carried to itself by every element of $G$, and $G$ acts transitively on each ([[grp.actions.decomposition-into-transitive-actions]]). The orbits are disjoint and cover $X$, so for each $g$ the set $\mathrm{Fix}(g)$ is the disjoint union of the sets $\mathrm{Fix}(g) \cap O_i$, and $\mathrm{Fix}(g) \cap O_i$ is the set of points fixed by $g$ in the action on $O_i$.
 
-  *Step 2.* $\sum_g|\mathrm{Fix}(g)|=\sum_O\sum_g|\mathrm{Fix}_O(g)|$. Add the row decompositions and exchange the two finite sums.
+  *Step 2.* Sum over the group and exchange the two finite sums. This gives
 
-  *Step 3.* For each orbit $O$, $\sum_g|\mathrm{Fix}_O(g)|=|G|$. Count the pairs $(g,x)$ with $x\in O$ fixed by $g$ by their second coordinate. The restricted action is transitive, so [[grp.actions.orbit-stabiliser-finite-count]] gives $|G_x|=|G|/|O|$ for each of the $|O|$ points.
+  $$\sum_{g \in G} |\mathrm{Fix}(g)| = \sum_{i=1}^{N} \ \sum_{g \in G} |\mathrm{Fix}(g) \cap O_i| ,$$
+
+  and it is enough to show that each inner sum equals $|G|$.
+
+  *Step 3.* Let $G$ act transitively on a non-empty finite set $O$. The inner sum counts the pairs $(g, x) \in G \times O$ with $g \cdot x = x$, sorted by $g$; sorted by $x$ it is $\sum_{x \in O} |G_x|$. Every point has orbit $O$, so [[grp.actions.orbit-stabiliser-finite-count]] gives $|G_x| = |G| / |O|$ for every $x \in O$, and the sum is $|O| \cdot |G| / |O| = |G|$.
 
   *Step 4.* The average number of fixed points equals $N$. There are $N$ orbit totals, each $|G|$. Divide their sum by the positive order of the group. This includes the empty sum when $N=0$. $\blacksquare$
 source:
@@ -64,7 +68,7 @@ lean:
   scope: The finite average in ℚ by restricted actions. Only the local calculation assumes a nonempty transitive
     action.
 title: Reducing the count to one orbit
-gist: The action preserves each orbit.
+gist: Additivity reduces the fixed-point average to one transitive action at a time.
 hypotheses:
 - hypothesis: G is finite
   used_in:
@@ -89,13 +93,13 @@ hypotheses:
     orbit and stabiliser in a transitive action.
 techniques:
 - atom: tech.count-two-ways
-  citation: The indicated steps carry out this move.
+  citation: On a single orbit compare the fixed sets with the stabilisers by counting fixing pairs.
   span:
   - oneOrbitTotal
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: Fixed sets split along invariant subsets.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: The calculation for one orbit now adds over the partition.

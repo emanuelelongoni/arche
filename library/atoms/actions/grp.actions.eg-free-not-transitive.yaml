@@ -19,7 +19,7 @@ source:
 references:
 - grp.actions.eg-translations-of-the-line
 - grp.actions.sections-of-a-family-of-torsors
-title: Integer translations as a family of torsors
+title: A free action with many orbits by integer translation
 gist: The fractional part gives a section and the integer part gives the coordinate along the fibre.
 parts:
 - id: action
@@ -36,6 +36,9 @@ relations:
   target: grp.actions.sections-of-a-family-of-torsors
   reason: The section is the fractional part.
 requires:
+- atom: grp.actions.family-of-torsors
+  capability: read
+  reason: Each orbit is the fibre of reduction modulo the integers.
 - atom: grp.actions.action
   capability: read
-  reason: Read the left action and its identity and composition laws.
+  reason: Translations by integers compose by addition.

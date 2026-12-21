@@ -116,7 +116,7 @@ The proof is the previous paragraph made careful. A map defined on cosets by a f
 
 ::atom grp.actions.orbit-stabiliser.proof-coset-bijection
 
-Nothing was counted, and nothing was assumed finite. The theorem is a statement about two sets, and it holds for the group of all rotations of a sphere acting on the sphere as well as for $S_3$ acting on three points. The next example is of this kind. It was written to follow a theorem in two parts: its "Statement 1" is the bijection just proved, and its "Statement 2" is the count for finite groups, which comes in the next section.
+Nothing was counted, and nothing was assumed finite. The theorem is a statement about two sets, and it holds for the group of all rotations of a sphere acting on the sphere as well as for $S_3$ acting on three points. The next example is of this kind.
 
 ::atom grp.actions.eg-translations-of-the-line
 

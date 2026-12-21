@@ -27,7 +27,7 @@ requires:
 proves: grp.actions.regular-is-the-group-itself
 scope_review: reconciled
 title: A regular action from one point
-gist: Use the orbit map at the chosen point.
+gist: A regular action is equivariantly isomorphic to left multiplication on the group.
 steps:
 - id: s1
   output: $g\mapsto g\cdot x$ is onto $X$.
@@ -52,16 +52,16 @@ hypotheses:
   - s3
 techniques:
 - atom: tech.undo-one-solution
-  citation: Translate back to compare two images.
+  citation: Undo one mover to leave an element fixing the chosen point.
   span:
   - s2
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: A chosen point gives a candidate coordinate map.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: Transitivity supplies every coordinate and freeness ensures uniqueness.
 lean:
   path: lean/Arche/Lessons/Actions/Torsors.lean
   declaration: Arche.Lessons.Actions.Torsors.origin

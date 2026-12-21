@@ -7,6 +7,10 @@ body: |-
 
   If $G$ acts transitively on $X$, all orbits of any subgroup $H$ have equal size.
 
+  *Why it is tempting*
+
+  Transitivity gives an element $g$ taking any chosen point to another. If it also carried the whole orbit of the subgroup onto the orbit of the new point, it would give the desired bijection.
+
   *Why normality matters*
 
   Part 2 of [[grp.actions.normal-subgroup-orbits-equal-size]] gives this conclusion for a normal subgroup. Part 1 uses normality to show that translation takes an entire subgroup orbit to another orbit of the same subgroup.
@@ -22,10 +26,16 @@ parts:
 - id: claim
   title: The false claim
   reason: Isolate the missing hypothesis.
+- id: temptation
+  title: Why it is tempting
+  reason: The normal case suggests transporting orbits before checking which subgroup acts.
 - id: failure
   title: Why normality matters
   reason: The transport step explains the role of the hypothesis.
 requires:
-- atom: grp.actions.action
+- atom: grp.actions.orbit
   capability: read
-  reason: Read the left action and its identity and composition laws.
+  reason: Restricting the acting group changes which points are reachable from one another.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Transitivity is assumed for the ambient action.

@@ -5,7 +5,7 @@ status: draft
 body: |-
   *1. The union of an orbit*
 
-  Let $H,K\le G$. The action $h\cdot gK=hgK$ of $H$ on $G/K$ has orbit $\{hgK:h\in H\}$ at $gK$. Taking the union gives $HgK$. This is a bijection from orbits to double cosets, which partition $G$.
+  Let $H,K\le G$. The action $h\cdot gK=hgK$ of $H$ on $G/K$ has orbit $\{hgK:h\in H\}$ at $gK$. Taking the union gives the double coset $HgK=\{hgk:h\in H,\ k\in K\}$ of [[grp.cosets.double-coset]]. This is a bijection from orbits to double cosets, which partition $G$.
 
   *2. The stabiliser and the index*
 
@@ -45,3 +45,6 @@ requires:
 - atom: grp.actions.coset-action
   capability: read
   reason: The group acts by multiplying a representative on the left.
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: The union is identified with a set of products with a fixed middle factor.

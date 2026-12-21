@@ -9,7 +9,7 @@ body: |-
 
   *Where division fails*
 
-  It assumes that every orbit has $|G|$ points. By [[grp.actions.orbit-stabiliser-finite-count]] an orbit has $|G| / |G_x|$ points, which is $|G|$ only when the stabiliser is trivial. The formula $|X| / |G|$ is correct exactly when every stabiliser is trivial, that is for free actions ([[grp.actions.free-action]]); then every element other than $e$ fixes nothing and orbit counting gives $|X| / |G|$ too. [[x.grp.actions.orbit-counting.05]] locates the error in a written proof. In this action [[grp.actions.orbit-counting]] gives $(3+1)/2=2$.
+  The false claim assumes that every orbit has $|G|$ points. By [[grp.actions.orbit-stabiliser-finite-count]] an orbit has $|G| / |G_x|$ points, which is $|G|$ only when the stabiliser is trivial. The formula $|X| / |G|$ is correct exactly when every stabiliser is trivial, that is for free actions ([[grp.actions.free-action]]); then every element other than $e$ fixes nothing and orbit counting gives $|X| / |G|$ too. [[x.grp.actions.orbit-counting.05]] locates the error in a written proof. In this action [[grp.actions.orbit-counting]] gives $(3+1)/2=2$.
 source:
   path: lessons/groups/actions/10-orbit-counting.md
   first: 397
@@ -30,6 +30,9 @@ parts:
   title: Where division fails
   reason: The stabiliser of the third point explains the discrepancy.
 requires:
-- atom: grp.actions.action
+- atom: grp.actions.orbit
   capability: read
-  reason: Read the left action and its identity and composition laws.
+  reason: The proposed comparison concerns the sizes of the pieces in the orbit partition.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Orbit size depends on the subgroup fixing the point.

@@ -5,7 +5,7 @@ status: draft
 body: |-
   *1. A section gives a trivialisation*
 
-  Let $p:E\to B$ be a [[grp.actions.family-of-torsors]] for $D$. For a section $s$, the map
+  Let $p:E\to B$ be a family of $D$-torsors as in [[grp.actions.family-of-torsors]]. For a section $s$, the map
   $$\Phi_s \colon B \times D \to E, \qquad \Phi_s(b, x) = x \cdot s(b),$$
   is a bijection. It is equivariant, and it lies over $B$: $p(\Phi_s(b, x)) = b$.
 
@@ -30,6 +30,9 @@ requires:
 - atom: grp.actions.torsor
   capability: read
   reason: Each fibre has a unique difference between two given points.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: The reverse construction applies to maps respecting the two actions.
 relations:
 - relation: generalises
   target: grp.cosets.transversal-unique-factorisation

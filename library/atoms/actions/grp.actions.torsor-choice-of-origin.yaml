@@ -10,15 +10,15 @@ body: |-
 
   *2. Changing coordinates*
 
-  Let $x_0, x_1 \in X$ and let $a = \delta(x_1, x_0)$ be the difference, so that $x_1 = a \cdot x_0$. Then $\omega_{x_1} = \omega_{x_0} \circ \rho_a$. In particular $\omega_{x_1} = \omega_{x_0}$ only when $x_1 = x_0$.
+  In a $G$-torsor $X$ write $\omega_x(g)=g\cdot x$ and $\rho_a(g)=ga$. Let $x_0, x_1 \in X$ and let $a = \delta(x_1, x_0)$ be the difference, so that $x_1 = a \cdot x_0$. Then $\omega_{x_1} = \omega_{x_0} \circ \rho_a$. In particular $\omega_{x_1} = \omega_{x_0}$ only when $x_1 = x_0$.
 
   *3. Equivariant automorphisms*
 
-  Every equivariant map $X \to X$ is a bijection. For $x_0 \in X$ and $b \in G$ let $\Theta_{x_0}(b) \colon X \to X$ be the map $g \cdot x_0 \mapsto g b^{-1} \cdot x_0$. Then $\Theta_{x_0}$ is an isomorphism of groups from $G$ onto the group $\mathrm{Aut}_G(X)$ of equivariant bijections of $X$ ([[grp.actions.equivariant-map]]). The group of equivariant bijections acts by evaluation without choosing an origin. The formula for $\Theta_{x_0}$ uses the origin.
+  Let $X$ be a $G$-torsor. Every equivariant map $X \to X$ is a bijection. For $x_0 \in X$ and $b \in G$ let $\Theta_{x_0}(b) \colon X \to X$ be the map $g \cdot x_0 \mapsto g b^{-1} \cdot x_0$. Then $\Theta_{x_0}$ is an isomorphism of groups from $G$ onto the group $\mathrm{Aut}_G(X)$ of equivariant bijections of $X$ ([[grp.actions.equivariant-map]]). The group of equivariant bijections acts by evaluation without choosing an origin. The formula for $\Theta_{x_0}$ uses the origin.
 
   *Changing the isomorphism*
 
-  If $x_1 = a \cdot x_0$, then
+  For a $G$-torsor $X$ define $\Theta_x(b)(g\cdot x)=gb^{-1}\cdot x$. If $x_1 = a \cdot x_0$, then
   $$\Theta_{x_1}(b) = \Theta_{x_0}(a^{-1} b a) \qquad \text{for every } b \in G,$$
   so changing the point changes the isomorphism by an inner automorphism of $G$. If $G$ is abelian, $\Theta_{x_0}$ does not depend on $x_0$. If $G$ is not abelian, it does: for $a, b$ that do not commute, $\Theta_{a \cdot x_0}(b) \ne \Theta_{x_0}(b)$.
 source:

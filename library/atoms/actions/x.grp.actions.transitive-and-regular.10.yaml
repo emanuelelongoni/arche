@@ -41,6 +41,8 @@ exercises:
   capability: apply
 - atom: grp.actions.orbit
   capability: apply
+- atom: grp.cosets.lagrange
+  capability: reconstruct
 relations:
 - relation: illuminates
   target: grp.actions.eg-cosets-and-transporters-are-torsors
@@ -48,20 +50,23 @@ relations:
 parts:
 - id: setting
   title: The setting
-  reason: The data are common to the tasks.
+  reason: The subgroup acts on the ambient group.
 - id: task-a
   title: (a)
-  reason: The first task fixes the objects to compare.
+  reason: Check the action laws and freeness before using orbit sizes.
 - id: task-b
   title: (b)
-  reason: The same setting permits a further test of the conclusion.
+  reason: Identify each orbit as a subset.
 - id: task-c
   title: (c)
-  reason: The same setting permits a further test of the conclusion.
+  reason: A single orbit characterises transitivity.
 - id: task-d
   title: (d)
-  reason: The same setting permits a further test of the conclusion.
+  reason: Finiteness now permits the order comparison.
 requires:
 - atom: grp.actions.free-action
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: Freeness asks which elements can fix a point.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The acting subgroup supplies the allowed translations.

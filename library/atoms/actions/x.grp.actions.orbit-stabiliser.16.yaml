@@ -20,7 +20,7 @@ task:
   form: prove
 references: []
 title: Groups with very few classes
-gist: Use the class sizes to restrict the possible group orders.
+gist: Classify finite groups with two or three conjugacy classes.
 cue: unnamed
 difficulty:
 - idea
@@ -31,14 +31,16 @@ exercises:
   capability: select
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
+- atom: grp.actions.conjugation-action
+  capability: select
 parts:
 - id: task-a
   title: (a)
-  reason: The first task fixes the objects to compare.
+  reason: Two classes give the first classification problem.
 - id: task-b
   title: (b)
-  reason: The same setting permits a further test of the conclusion.
+  reason: Three allow more patterns to test.
 requires:
-- atom: grp.actions.orbit-equation
+- atom: grp.actions.conjugacy-class
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: The given number counts conjugacy classes of elements.

@@ -3,7 +3,7 @@ kind: problem
 cluster: actions
 status: draft
 body: |-
-  *The problem*
+  *Ordering the orbit bijection*
 
   Let $H = G_x$. These lines, put in the right order, prove that the rule $gH \mapsto g \cdot x$ is well defined and injective on the set of left cosets of $H$. One line does not belong to the proof. Give the order and name the line that does not belong.
 
@@ -25,7 +25,7 @@ task:
 references: []
 title: Ordering the orbit bijection
 gist: Reconstruct the passage from stabiliser cosets to orbit points.
-cue: hinted
+cue: named
 difficulty:
 - notation
 - coordination
@@ -34,9 +34,12 @@ exercises:
   capability: reconstruct
 parts:
 - id: problem
-  title: The problem
-  reason: The given data specify the task.
+  title: Ordering the orbit bijection
+  reason: Reordering requires separating the definition of the map from its properties.
 requires:
-- atom: grp.actions.orbit-stabiliser-bijection
+- atom: grp.actions.orbit
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: The orbit records all possible destinations.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The stabiliser records the elements leaving a point unchanged.

@@ -3,11 +3,32 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "a subgroup of index $3$ in an infinite group is normal" (the hypothesis that $G$ is finite, dropped).**
+  *The false claim*
 
-  *Why it is tempting.* A subgroup of index $2$ is normal in every group, finite or infinite. For an infinite group there is no order for the prime $2$ to divide, so it can seem that nothing stands in the way of the next prime.
+  A subgroup of index $3$ in an infinite group is normal. This is what remains of [[grp.actions.smallest-prime-index]] for the prime $3$ when the hypothesis that $G$ is finite is dropped, and with it the condition on the order of $G$.
+
+  *Why it is tempting*
+
+  A subgroup of index $2$ is normal in every group, finite or infinite. For an infinite group there is no order for the prime $2$ to divide, so it can seem that nothing stands in the way of the next prime.
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 387
   last: 399
-references: []
+references:
+- grp.actions.smallest-prime-index
+title: A subgroup of index three in an infinite group need not be normal
+gist: The theorem on the smallest prime index is stretched from finite groups of odd order to infinite groups, where no order is there to be odd.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: Index two is normal without any finiteness, which suggests that finiteness is not what index three needs.
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim concerns a subgroup with three cosets in a group that is not finite.
+relations:
+- relation: contrasts-with
+  target: grp.actions.smallest-prime-index
+  reason: For a finite group of odd order divisible by 3 that theorem makes every subgroup of index 3 normal; the claim drops the finiteness.

@@ -2,12 +2,29 @@ id: grp.actions.prime-index-quotient.proof-read-the-point-stabiliser
 kind: proof
 cluster: actions
 status: draft
-body: The coset action is transitive with kernel N. Its image has order [G:N] = p[H:N], with [H:N] dividing
-  (p−1)! by the factorial bound. This order equals p precisely if [H:N]=1, that is, H=N. A subgroup equals
-  its core exactly when it is normal.
+body: |-
+  *The idea*
+
+  The image of the coset action has order $[G:N] = p\,[H:N]$, and $[H:N]$ is the index in $H$, the stabiliser of the coset $H$, of the kernel. So the order is $p$ exactly when $H$ is its own core.
+
+  *The argument*
+
+  Throughout, $H$ is a subgroup of prime index $p$ in $G$ and $N$ is its core.
+
+  *Step 1.* The coset action identifies $G/N$ with a transitive subgroup of $S_p$ of order $[G:N]$. The coset action is transitive with kernel $N$. By [[grp.actions.n-factorial]], in its part on the index of the core, numbering the $p$ cosets gives a homomorphism $\psi \colon G \to S_p$ with kernel $N$ and transitive image, and $G/N$ is isomorphic to $\psi(G)$.
+
+  *Step 2.* That order is $p$ times a divisor of $(p-1)!$. Its image has order $[G:N] = p\,[H:N]$, because $N \le H \le G$ and the index is multiplicative ([[grp.cosets.index-multiplicative]]), with $[H:N]$ dividing $(p-1)!$ by the factorial bound [[grp.actions.coset-stabiliser-core-factorial-index]].
+
+  *Step 3.* The order equals $p$ exactly when $H = N$. This order equals $p$ precisely if $[H:N]=1$, that is, $H=N$.
+
+  *Step 4.* $H = N$ exactly when $H$ is normal in $G$. A subgroup equals its core exactly when it is normal ([[grp.cosets.core]]): the core is a normal subgroup of $G$, so if $H = N$ then $H$ is normal; and a normal subgroup equals each of its conjugates, hence their intersection $N$. $\blacksquare$
 source:
   path: migration/source/blueprint/grp.actions.yaml
-references: []
+references:
+- grp.actions.coset-stabiliser-core-factorial-index
+- grp.actions.n-factorial
+- grp.cosets.core
+- grp.cosets.index-multiplicative
 requires:
 - atom: grp.actions.n-factorial
   reason: The coset action and the stabiliser index give the divisibility statements.
@@ -15,5 +32,47 @@ requires:
 - atom: grp.cosets.core
   reason: The core is the largest normal subgroup contained in H.
   capability: apply
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Split the index of the core in $G$ as $p$ times its index in $H$.
+- atom: grp.actions.coset-stabiliser-core-factorial-index
+  capability: apply
+  reason: Bound the second factor by divisibility of $(p-1)!$.
 proves: grp.actions.prime-index-quotient
 scope_review: reconciled
+title: Read the index of the core in the subgroup
+gist: The order of the image is $p$ times the index of the core in $H$, which divides $(p-1)!$ and is $1$ exactly when $H$ is normal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The image of the action
+  output: $G/N$ is isomorphic to a transitive subgroup of $S_p$ of order $[G:N]$.
+- id: s2
+  title: Factor the order
+  output: $[G:N] = p\,[H:N]$, and $[H:N]$ divides $(p-1)!$.
+  after: [s1]
+- id: s3
+  title: When the factor is one
+  output: $[G:N] = p$ exactly when $H = N$.
+  after: [s2]
+- id: s4
+  title: A subgroup equal to its core
+  output: $H = N$ exactly when $H$ is normal in $G$.
+hypotheses:
+- hypothesis: H is a subgroup of G of finite index p
+  used_in: [s1, s2]
+  note: Both through grp.actions.n-factorial and its third part, with n = p.
+- hypothesis: p is prime
+  used_in: []
+  note: Not used. The same four steps prove the statement with any finite index in place of p.
+- hypothesis: G is finite
+  used_in: []
+  note: Not assumed; only the index of H is finite.
+techniques:
+- atom: tech.act-on-cosets
+  citation: The action on the $p$ cosets gives the homomorphism to $S_p$ whose kernel is the core.
+  span: [s1]

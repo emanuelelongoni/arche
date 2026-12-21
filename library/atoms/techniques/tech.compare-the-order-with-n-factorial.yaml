@@ -2,9 +2,38 @@ id: tech.compare-the-order-with-n-factorial
 kind: technique
 cluster: techniques
 status: draft
-body: From a subgroup of index n > 1, or from n > 1 Sylow p-subgroups, get a non-trivial homomorphism
-  from G to S_n; if |G| does not divide n! (or n!/2, when G has no subgroup of index 2), its kernel is
-  a proper normal subgroup other than the identity.
+body: |-
+  *The move*
+
+  A group $G$ is given together with a set of $n > 1$ points on which it acts transitively. Two sources of such a set are used again and again. One is the set of left cosets of a subgroup $H$ of index $n$, on which $G$ acts by left multiplication ([[tech.act-on-cosets]]). The other, for a finite group and a prime $p$, is the set of its Sylow $p$-subgroups when there are $n > 1$ of them, on which $G$ acts by conjugation ([[tech.act-by-conjugation-on-subgroups]]). Numbering the points turns the action into a homomorphism $\psi \colon G \to S_n$. Because the action is transitive and $n > 1$, some element of $G$ moves some point, so the kernel $K$ of $\psi$ is not all of $G$.
+
+  Now compare orders. If $K$ were $\lbrace e \rbrace$, the homomorphism $\psi$ would be injective, $G$ would be isomorphic to the subgroup $\psi(G)$ of $S_n$, and by Lagrange's theorem ([[grp.cosets.lagrange]]) $G$ would be finite with $|G|$ dividing $n!$. So if $G$ is finite and $|G|$ does not divide $n!$, or if $G$ is infinite, then $K$ is a normal subgroup of $G$ with $K \ne \lbrace e \rbrace$ and $K \ne G$. In particular $G$ is not simple.
+
+  For the cosets of $H$ the kernel is the core of $H$, a normal subgroup of $G$ inside $H$, and the move is the theorem [[grp.actions.core-nontrivial-criterion]]. For the Sylow $p$-subgroups the kernel is the intersection of their normalisers, and the move is the theorem [[grp.sylow.sylow-count-factorial]].
+
+  *The comparison with half the factorial*
+
+  Suppose in addition that $G$ has no subgroup of index $2$. The sign is a homomorphism from $S_n$ to $\lbrace 1, -1 \rbrace$ ([[grp.permutations.sign]]), so $\operatorname{sgn} \circ \psi$ is a homomorphism from $G$ to $\lbrace 1, -1 \rbrace$. If it took the value $-1$, its kernel would be a subgroup of $G$ of index $2$ by the first isomorphism theorem ([[grp.homs.first-isomorphism]]). So every $\psi(g)$ is an even permutation, and $\psi(G)$ lies in the alternating group $A_n$, which has $n!/2$ elements because $n \ge 2$. If $K$ were $\lbrace e \rbrace$, then $|G|$ would divide $n!/2$. So for a group with no subgroup of index $2$ the test becomes sharper: if $|G|$ does not divide $n!/2$, then $K \ne \lbrace e \rbrace$. The theorem [[grp.sylow.simple-embeds-in-alternating]] states this for a non-abelian simple group, for both sources of the $n$ points.
+
+  *Recognising the situation*
+
+  A group of given order with a subgroup of small index or a small number of Sylow subgroups, to be shown not simple, or in which a normal subgroup is wanted. The sign is that $n$ is small compared with the group: $|G| > n!$ is enough, and so is a prime power dividing $|G|$ that does not divide $n!$. When $|G|$ does divide $n!$ the move says nothing: the kernel may or may not be trivial.
+
+  *Two instances worked*
+
+  A group $G$ of order $36$ is not simple. By [[grp.sylow.existence]] it has a subgroup $P$ of order $9$, and $[G : P] = 4$. Since $36$ does not divide $4! = 24$, the core of $P$ is a normal subgroup of $G$ other than $\lbrace e \rbrace$, and it lies in $P$, so it is not $G$.
+
+  A group $G$ of order $48 = 2^4 \cdot 3$ is not simple. The number of its Sylow $2$-subgroups divides $3$ ([[grp.sylow.counting]]), so it is $1$ or $3$. If it is $1$, every conjugate of the one Sylow $2$-subgroup is again a Sylow $2$-subgroup and so is that subgroup, which is therefore normal, of order $16$. If it is $3$, conjugation gives a homomorphism $\psi \colon G \to S_3$ whose image is transitive on the three subgroups ([[grp.sylow.conjugacy]]), and $48$ does not divide $3! = 6$, so the kernel of $\psi$ is a normal subgroup other than $\lbrace e \rbrace$ and $G$.
+
+  *Where the move is used*
+
+  - [[grp.actions.core-nontrivial-criterion.proof-an-embedding-would-force-divisibility]] is the move for the cosets of a proper subgroup of index $n$, for an infinite group as well as a finite one: a trivial core would make $G$ isomorphic to a subgroup of $S_n$.
+  - [[grp.actions.eg-s4-on-cosets-of-d4]] applies it to $S_4$ and a subgroup of order $8$: since $24$ does not divide $3! = 6$, the core is not trivial, and this is known before the core is found.
+  - [[grp.actions.smallest-prime-index.proof-index-of-core-divides-p-minus-one-factorial]] compares prime factors where this move compares sizes: the index of the core in a subgroup of index $p$ divides $(p-1)!$ and divides $|G|$, and when $p$ is the smallest prime dividing $|G|$ the two have no prime factor in common.
+
+  *Neighbouring moves*
+
+  [[tech.act-on-cosets]] produces the homomorphism to $S_n$ and names its kernel; this move begins there and adds the comparison of orders. [[tech.list-the-possible-kernels]] reasons in the other direction: in a simple group the kernel is $\lbrace e \rbrace$ or $G$, so the homomorphism is injective and the divisibility holds. [[tech.identify-by-a-faithful-action-and-order]] starts where the kernel is trivial and uses the orders to name the image. [[tech.narrow-the-sylow-count]] supplies the possible values of $n$ when the points are Sylow subgroups. [[tech.use-the-smallest-prime-divisor]] compares the prime factors of $|G|$ with those of a factorial, not the sizes.
 source:
   path: lessons/techniques/registry.yaml
 details:
@@ -21,6 +50,10 @@ details:
   - grp.sylow.no-simple-below-60
   - grp.sylow.simple-of-order-60
   - grp.classification.simple-up-to-200
+  - grp.actions.core-nontrivial-criterion
+  - grp.actions.core-nontrivial-criterion.proof-an-embedding-would-force-divisibility
+  - grp.actions.eg-s4-on-cosets-of-d4
+  - grp.sylow.sylow-count-factorial
   near:
   - tech.act-on-cosets
   - tech.list-the-possible-kernels
@@ -34,7 +67,40 @@ requires:
 - atom: grp.homs.first-isomorphism
   capability: read
   reason: Relates the image order to the order and kernel of the original group.
-references: []
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: An injective homomorphism to $S_n$ makes the order of $G$ a divisor of $n!$.
+- atom: grp.permutations.sign
+  capability: read
+  reason: Composing with the sign is how a group with no subgroup of index 2 is seen to act by even permutations.
+- atom: grp.sylow.existence
+  capability: read
+  reason: The worked instance of order 36 starts from a subgroup of order 9.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The worked instance of order 48 needs the possible numbers of Sylow 2-subgroups.
+- atom: grp.sylow.conjugacy
+  capability: read
+  reason: Conjugation is transitive on the Sylow subgroups, which is why the homomorphism they give is not trivial.
+references:
+- grp.actions.core-nontrivial-criterion
+- grp.actions.core-nontrivial-criterion.proof-an-embedding-would-force-divisibility
+- grp.actions.eg-s4-on-cosets-of-d4
+- grp.actions.smallest-prime-index.proof-index-of-core-divides-p-minus-one-factorial
+- grp.cosets.lagrange
+- grp.homs.first-isomorphism
+- grp.permutations.sign
+- grp.sylow.conjugacy
+- grp.sylow.counting
+- grp.sylow.existence
+- grp.sylow.simple-embeds-in-alternating
+- grp.sylow.sylow-count-factorial
+- tech.act-by-conjugation-on-subgroups
+- tech.act-on-cosets
+- tech.identify-by-a-faithful-action-and-order
+- tech.list-the-possible-kernels
+- tech.narrow-the-sylow-count
+- tech.use-the-smallest-prime-divisor
 relations:
 - relation: catalogue-instance
   target: grp.actions.n-factorial
@@ -66,3 +132,51 @@ relations:
 - relation: confusable-with
   target: tech.use-the-smallest-prime-divisor
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: catalogue-instance
+  target: grp.actions.core-nontrivial-criterion
+  reason: The theorem is the move for the cosets of a proper subgroup of index n, with the kernel named as the core.
+- relation: catalogue-instance
+  target: grp.actions.core-nontrivial-criterion.proof-an-embedding-would-force-divisibility
+  reason: Its steps s2 and s3 are the comparison, a trivial core would embed G in S_n and Lagrange's theorem there bounds what embeds.
+- relation: catalogue-instance
+  target: grp.actions.eg-s4-on-cosets-of-d4
+  reason: The order 24 of S_4 does not divide 3! = 6, so the core of a subgroup of index 3 is not trivial.
+- relation: catalogue-instance
+  target: grp.sylow.sylow-count-factorial
+  reason: The theorem is the move for the conjugation action on k > 1 Sylow p-subgroups, with the kernel named as the intersection of their normalisers.
+- relation: illuminates
+  target: grp.actions.smallest-prime-index.proof-index-of-core-divides-p-minus-one-factorial
+  reason: That proof compares the prime factors of the order with those of (p-1)!, a finer comparison than the one of sizes made here.
+- relation: uses
+  target: grp.sylow.simple-embeds-in-alternating
+  reason: It states the comparison with n!/2 for a non-abelian simple group, for cosets and for Sylow subgroups.
+title: Compare the order with $n!$
+gist: A transitive action on $n$ points maps the group to $S_n$, and a group whose order does not divide $n!$ cannot map injectively, so the kernel is a normal subgroup other than the identity.
+grain: strategy
+components:
+- tech.act-on-cosets
+- tech.act-by-conjugation-on-subgroups
+parts:
+- id: move
+  title: The move
+- id: half
+  title: The comparison with half the factorial
+  reason: A group with no subgroup of index 2 acts by even permutations, which halves the bound.
+- id: cue
+  title: Recognising the situation
+- id: worked
+  title: Two instances worked
+  reason: One takes the points from the cosets of a subgroup and the other from the Sylow subgroups.
+- id: applications
+  title: Where the move is used
+- id: neighbours
+  title: Neighbouring moves
+steps:
+- id: act
+  output: A transitive action of $G$ on $n > 1$ points gives a homomorphism $\psi \colon G \to S_n$ whose kernel $K$ is a normal subgroup other than $G$.
+- id: compare
+  output: If $K = \lbrace e \rbrace$ then $G$ is finite and $|G|$ divides $n!$, and divides $n!/2$ when $G$ has no subgroup of index $2$.
+  after: [act]
+- id: conclude
+  output: If $G$ is infinite or $|G|$ fails the divisibility, then $K$ is a normal subgroup of $G$ with $K \ne \lbrace e \rbrace$ and $K \ne G$.
+  after: [act, compare]

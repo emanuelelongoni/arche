@@ -2,14 +2,8 @@ id: grp.actions.n-factorial.proof-stabiliser-acts-on-the-other-cosets.comparison
 kind: comparison
 cluster: actions
 status: draft
-body: '**Comparing the two proofs of part 3.** The first divides the statement about $G$ by $n$; it needs
-  the multiplicativity of the index. The second never divides: it shows the stronger fact that $H/N$ is
-  isomorphic to a subgroup of $S_{n-1}$, which says something about the structure of $H/N$ and not only
-  about its order. For $n = 4$, for instance, the first proof allows $[H : N] = 6$, and the second adds
-  that $H/N$ is then isomorphic to $S_3$ and so is not cyclic, since $S_3$ has no element of order $6$.
-  Both rest on the one action of $G$ on the cosets of $H$, so they are one idea looked at from $G$ and
-  from $H$. The second is the one that leads to Proof B below, where $H$ is again made to act on the cosets
-  other than itself.'
+body: |-
+  The proofs [[grp.actions.n-factorial.proof-act-on-cosets]] and [[grp.actions.n-factorial.proof-stabiliser-acts-on-the-other-cosets]] both show that $[H : N]$ divides $(n-1)!$, where $H$ is a subgroup of index $n$ in $G$ and $N$ is its core. The first divides the statement about $G$ by $n$; it needs the multiplicativity of the index. The second never divides: it shows the stronger fact that $H/N$ is isomorphic to a subgroup of $S_{n-1}$, which says something about the structure of $H/N$ and not only about its order. For $n = 4$, for instance, the first proof allows $[H : N] = 6$, and the second adds that $H/N$ is then isomorphic to $S_3$ and so is not cyclic, since $S_3$ has no element of order $6$. Both rest on the one action of $G$ on the cosets of $H$, so they are one idea looked at from $G$ and from $H$. The second is the one that leads to [[grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points]], where $H$ is again made to act on the cosets other than itself.
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 202
@@ -17,4 +11,23 @@ source:
 source_proof_group:
 - grp.actions.n-factorial.proof-act-on-cosets
 - grp.actions.n-factorial.proof-stabiliser-acts-on-the-other-cosets
-references: []
+references:
+- grp.actions.n-factorial.proof-act-on-cosets
+- grp.actions.n-factorial.proof-stabiliser-acts-on-the-other-cosets
+- grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points
+title: Dividing by $n$, or acting on $n-1$ cosets
+gist: One proof gets the divisibility of $(n-1)!$ by arithmetic from the bound for $G$; the other embeds $H/N$ in a symmetric group on $n-1$ points and so says more.
+compares:
+- grp.actions.n-factorial.proof-act-on-cosets
+- grp.actions.n-factorial.proof-stabiliser-acts-on-the-other-cosets
+requires:
+- atom: grp.actions.n-factorial.proof-act-on-cosets
+  capability: read
+  reason: Its last step is the first of the two arguments compared.
+- atom: grp.actions.n-factorial.proof-stabiliser-acts-on-the-other-cosets
+  capability: read
+  reason: It is the second argument, whose embedding in a symmetric group on $n-1$ points is what the comparison turns on.
+relations:
+- relation: illuminates
+  target: grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points
+  reason: That proof also lets H alone act on the cosets other than H, and looks at the orbits where this one looks at the kernel.

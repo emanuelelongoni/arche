@@ -3,12 +3,31 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "if $[G : H] = n$, then the core of $H$ has index $n!$."**
+  *The false claim*
 
-  *Why it is tempting.* The index of the core divides $n!$, and $n!$ is attained by the stabiliser of a point in $S_n$ ([[grp.actions.eg-bounds-and-hypotheses]]).
+  If $[G : H] = n$, then the core of $H$ has index $n!$.
+
+  *Why it is tempting*
+
+  The index of the core divides $n!$, and $n!$ is attained by the stabiliser of a point in $S_n$ ([[grp.actions.eg-bounds-and-hypotheses]]).
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 418
   last: 426
 references:
 - grp.actions.eg-bounds-and-hypotheses
+title: The index of the core need not be $n!$
+gist: The upper bound for the index of the core is mistaken for its value.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+requires:
+- atom: grp.actions.n-factorial
+  capability: read
+  reason: The claim replaces its divisibility of $n!$ by an equality.
+relations:
+- relation: contrasts-with
+  target: grp.actions.eg-bounds-and-hypotheses
+  reason: Its first part is the case in which the index of the core does equal n!.

@@ -9,13 +9,14 @@ body: |-
 
   *Where the argument fails*
 
-  "Orbit sizes divide $|G|$" is the converse direction. A transitive action on $d$ points is the same as a subgroup of index $d$, up to conjugacy, so the statement is the false converse of Lagrange's theorem in disguise.
+  "Orbit sizes divide $|G|$" is the converse direction. A transitive action on $d$ points is the same as a subgroup of index $d$, up to conjugacy ([[grp.actions.coset-actions-isomorphic-iff-conjugate]]), so the statement is the false converse of Lagrange's theorem in disguise.
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 569
   last: 577
 refutes: grp.actions.false-transitive-action-of-every-divisor-size
 references:
+- grp.actions.coset-actions-isomorphic-iff-conjugate
 - grp.actions.transitive-is-coset-action
 - grp.permutations.a4-no-subgroup-of-order-6
 title: The alternating group $A_4$ has no transitive action on two points
@@ -36,3 +37,11 @@ requires:
 - atom: grp.permutations.a4-no-subgroup-of-order-6
   capability: apply
   reason: It rules out the subgroup of order six that such an action would need.
+- atom: grp.cosets.index
+  capability: apply
+  reason: In a finite group the index is the quotient of the orders, so index two in a group of order
+    twelve means order six.
+- atom: grp.actions.coset-actions-isomorphic-iff-conjugate
+  capability: state
+  reason: Its classification is what turns the claim about actions on $d$ points into one about subgroups
+    of index $d$.

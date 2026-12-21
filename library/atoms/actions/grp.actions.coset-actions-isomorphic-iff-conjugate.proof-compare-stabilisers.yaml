@@ -15,7 +15,7 @@ body: |-
 
   *Step 3.* The map $f$ of Step 2 is a bijection, and so an isomorphism of actions. Since $H = aKa^{-1} = (a^{-1})^{-1}K(a^{-1})$, the same argument with $a^{-1}$ in place of $a$ and the roles of $H$ and $K$ exchanged shows that $f'(gK) = ga^{-1}H$ is well defined. Then $f'(f(gH)) = gaa^{-1}H = gH$ and $f(f'(gK)) = ga^{-1}aK = gK$, so $f$ is a bijection. With Step 1 this proves the statement about coset spaces.
 
-  *Step 4.* Two transitive actions are isomorphic exactly when a stabiliser of the one is conjugate to a stabiliser of the other, and then every stabiliser of the one is conjugate to every stabiliser of the other. Let $X$ and $Y$ be transitive with points $x$ and $y$. By [[grp.actions.transitive-is-coset-action]], $X \cong G/G_x$ and $Y \cong G/G_y$. Isomorphism is an equivalence relation on the actions of $G$ ([[grp.actions.stabilisers-under-equivariant-maps]]), so $X \cong Y$ exactly when $G/G_x \cong G/G_y$, which by Steps 1 and 3 holds exactly when $G_x$ and $G_y$ are conjugate. The stabilisers of the other points of $X$ are the conjugates of $G_x$ ([[grp.actions.stabilisers-conjugate]]), and conjugacy of subgroups is an equivalence relation, so then every stabiliser of $X$ is conjugate to every stabiliser of $Y$.
+  *Step 4.* Two transitive actions are isomorphic exactly when a stabiliser of the one is conjugate to a stabiliser of the other, and then every stabiliser of the one is conjugate to every stabiliser of the other. Let $X$ and $Y$ be transitive with points $x$ and $y$. By [[grp.actions.transitive-is-coset-action]], $X \cong G/G_x$ and $Y \cong G/G_y$. Isomorphism is an equivalence relation on the actions of $G$ ([[grp.actions.stabilisers-under-equivariant-maps]]), so $X \cong Y$ exactly when $G/G_x \cong G/G_y$, which by Steps 1 and 3 holds exactly when $G_x$ and $G_y$ are conjugate. The stabilisers of the other points of $X$ are the conjugates of $G_x$ ([[grp.actions.stabilisers-conjugate]]), and conjugacy of subgroups is an equivalence relation ([[grp.cosets.conjugate-subgroup]]), so then every stabiliser of $X$ is conjugate to every stabiliser of $Y$.
 
   *Step 5.* Sending the conjugacy class of $H$ to the isomorphism class of $G/H$ is a bijection from the conjugacy classes of subgroups of $G$ to the isomorphism classes of transitive actions of $G$. Each $G/H$ is a transitive action ([[grp.actions.left-coset-action-transitive]]). By Steps 2 and 3 its isomorphism class does not depend on the subgroup chosen in the conjugacy class; by Step 1 the rule is injective; by [[grp.actions.transitive-is-coset-action]] every transitive action is isomorphic to some $G/H$, so it is surjective.
 
@@ -49,6 +49,7 @@ references:
 - grp.actions.stabilisers-conjugate
 - grp.actions.stabilisers-under-equivariant-maps
 - grp.actions.transitive-is-coset-action
+- grp.cosets.conjugate-subgroup
 - grp.cosets.coset
 annotations:
   uses_note:
@@ -73,6 +74,10 @@ requires:
 - atom: grp.actions.stabilisers-conjugate
   capability: apply
   reason: Compare stabilisers at other points in the same orbits.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: Conjugacy of subgroups is an equivalence relation, which carries the conclusion from one pair
+    of points to every pair and gives the conjugacy classes that are counted.
 - atom: grp.cosets.index
   capability: apply
   reason: Match the number of points of a coset action with its subgroup index.

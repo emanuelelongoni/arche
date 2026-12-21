@@ -14,6 +14,8 @@ def a : P := v * u
 def carries (b : P) := b⁻¹ * t * b = u
 
 theorem certificate :
+    t * t = 1 ∧ u * u = 1 ∧
+    (∀ b : P, ({1, t} : Finset P).image (fun x => b⁻¹ * x * b) = {1, u} ↔ b = v ∨ b = a) ∧
     (∀ b : P, carries b ↔ b = v ∨ b = a) ∧
     ¬ carries 1 ∧ ¬ carries t ∧ carries v ∧ ¬ carries u ∧
     ¬ carries (t * u) ∧ carries a ∧ a = v * u ∧

@@ -44,6 +44,12 @@ references:
 - tech.identify-a-quotient-by-a-surjection
 - tech.slide-across-the-diamond
 requires:
+- atom: grp.products.semidirect-projection-and-quotient
+  capability: state
+  reason: It is the target of the proof that builds the projection first, and the comparison says which conclusions of the longer theorem it leaves out.
+- atom: grp.products.unique-representation-iff-trivial-intersection
+  capability: read
+  reason: The projection proof takes unique factorisation from this proposition, where the other proof derives it as its first step.
 - atom: grp.products.semidirect-unique-factorisation
   capability: state
   reason: The comparison says which of that theorem's conclusions each proof reaches.

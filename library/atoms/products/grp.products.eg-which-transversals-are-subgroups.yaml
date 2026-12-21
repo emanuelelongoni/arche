@@ -1,0 +1,81 @@
+id: grp.products.eg-which-transversals-are-subgroups
+kind: example
+cluster: products
+status: draft
+title: Which transversals are subgroups
+gist: For four normal subgroups of index $2$ the transversals through the identity are listed and tested, and the number that are subgroups runs from none of them to all of them.
+body: |-
+  *The test when the index is two*
+
+  Let $N$ be a normal subgroup of index $2$ in a group $G$. It has two cosets, $N$ and the set $G \setminus N$ of elements outside it ([[grp.cosets.index-two-normal]]). A transversal of $N$ ([[grp.cosets.transversal]]) is therefore a set $\lbrace u, x \rbrace$ with $u \in N$ and $x \notin N$. If $N$ is finite there are $|N| \cdot |N| = |N|^2$ of them, since $G \setminus N$ has as many elements as $N$.
+
+  Which of them are subgroups? A subgroup contains $e$, and $e$ lies in the coset $N$, so a transversal that is a subgroup has $u = e$. That leaves the sets $\lbrace e, x \rbrace$ with $x \notin N$, one for each element outside $N$. Such a set is a subgroup exactly when $x^2 = e$. If it is a subgroup, then $x^2$ is $e$ or $x$, and $x^2 = x$ would give $x = e$, which lies in $N$. If $x^2 = e$, then the four products $ee$, $ex$, $xe$, $xx$ lie in the set, and $x$ is its own inverse.
+
+  So the transversals of $N$ that are subgroups are the sets $\lbrace e, x \rbrace$ with $x \notin N$ and $x^2 = e$. By [[grp.products.complement-is-transversal-subgroup]] these are exactly the complements of $N$ in $G$ ([[grp.products.complement]]).
+
+  *Four groups*
+
+  In each case the elements outside $N$ are listed with their squares.
+
+  - (a) $G = \lbrace e, a, a^2, a^3 \rbrace$ cyclic of order $4$, and $N = \lbrace e, a^2 \rbrace$. Outside $N$ are $a$ and $a^3$, with $a \cdot a = a^2$ and $a^3 \cdot a^3 = a^6 = a^2$. Neither square is $e$.
+  - (b) $G = \lbrace e, g, g^2, g^3, g^4, g^5 \rbrace$ cyclic of order $6$, and $N = \lbrace e, g^2, g^4 \rbrace$. Outside $N$ are $g$, $g^3$ and $g^5$, with squares $g^2$, $g^6 = e$ and $g^{10} = g^4$. One square is $e$.
+  - (c) $G = V_4 = \lbrace e, a, b, ab \rbrace$ with $a^2 = b^2 = e$ and $ab = ba$ ([[grp.zoo.v4]]), and $N = \lbrace e, a \rbrace$. Outside $N$ are $b$ and $ab$, with $b^2 = e$ and $(ab)^2 = a^2 b^2 = e$. Both squares are $e$.
+  - (d) $G = S_3$ and $N = A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$. Outside $N$ are the transpositions $(1\,2)$, $(1\,3)$ and $(2\,3)$, and the square of each is $e$.
+
+  In (a), (b) and (c) the group is abelian, so $N$ is normal; in (d) it is normal because its index is $2$.
+
+  | $G$ | $N$ | Transversals | Transversals containing $e$ | Of these, subgroups |
+  |---|---|---|---|---|
+  | cyclic of order $4$ | $\lbrace e, a^2 \rbrace$ | $4$ | $\lbrace e, a \rbrace$, $\lbrace e, a^3 \rbrace$ | none |
+  | cyclic of order $6$ | $\lbrace e, g^2, g^4 \rbrace$ | $9$ | $\lbrace e, g \rbrace$, $\lbrace e, g^3 \rbrace$, $\lbrace e, g^5 \rbrace$ | $\lbrace e, g^3 \rbrace$ |
+  | $V_4$ | $\lbrace e, a \rbrace$ | $4$ | $\lbrace e, b \rbrace$, $\lbrace e, ab \rbrace$ | both |
+  | $S_3$ | $A_3$ | $9$ | $\lbrace e, (1\,2) \rbrace$, $\lbrace e, (1\,3) \rbrace$, $\lbrace e, (2\,3) \rbrace$ | all three |
+
+  *What the four cases show*
+
+  A transversal always exists, and here there are several through $e$ in every case. Whether one of them is a subgroup is a further question, with a different answer each time: $N$ has no complement in (a), exactly one in (b), two in (c) and three in (d).
+
+  The orders of $G$ and $N$ do not decide it. Cases (a) and (c) have $|G| = 4$ and $|N| = 2$, and cases (b) and (d) have $|G| = 6$ and $|N| = 3$. What decides it is how many elements outside $N$ have square $e$.
+
+  The test by one equation $x^2 = e$ belongs to index $2$. For a normal subgroup of larger index a transversal through $e$ has more than two elements, and it is a subgroup only if every product of two of its elements, and every inverse, is again one of its elements.
+parts:
+- id: test
+  title: The test when the index is two
+  reason: With two cosets a transversal through the identity is determined by one element, and being a subgroup is one equation on that element.
+- id: cases
+  title: Four groups
+  reason: Two groups of order four and two of order six are chosen so that orders alone cannot explain the four different answers.
+- id: comparison
+  title: What the four cases show
+source:
+  path: docs/vision/maps/complements.md
+  original: true
+references:
+- grp.cosets.index-two-normal
+- grp.cosets.transversal
+- grp.products.complement
+- grp.products.complement-is-transversal-subgroup
+- grp.zoo.v4
+requires:
+- atom: grp.cosets.transversal
+  capability: state
+  reason: Every transversal of each of the four subgroups is to be recognised, and those through the identity are listed.
+- atom: grp.products.complement-is-transversal-subgroup
+  capability: apply
+  reason: It turns the transversals found to be subgroups into the complete list of complements.
+- atom: grp.cosets.index-two-normal
+  capability: read
+  reason: The two cosets of a subgroup of index $2$ are the subgroup and the set of elements outside it, and in the case of $S_3$ the subgroup is normal for that reason.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Each set $\lbrace e, x \rbrace$ is tested for closure under products and inverses.
+relations:
+- relation: illuminates
+  target: grp.products.complement-is-transversal-subgroup
+  reason: In four groups the complements of a normal subgroup of index 2 are found by listing its transversals and keeping those that are subgroups.
+- relation: illuminates
+  target: grp.products.pair-c4-and-s3-over-c2
+  reason: Cases (a) and (d) are the two groups of that example, where the same choice is made as a guided activity; cases (b) and (c) add a group with exactly one successful choice and an abelian group in which every choice succeeds.
+- relation: contrasts-with
+  target: grp.order.eg-transversals-in-s3
+  reason: That example counts the eight left transversals of a subgroup of order 2 in S_3 that is not normal, and finds one that is a subgroup; here the subgroup is normal, so a transversal that is a subgroup is a complement.

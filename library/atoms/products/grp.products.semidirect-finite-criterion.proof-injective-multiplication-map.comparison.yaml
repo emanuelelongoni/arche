@@ -37,6 +37,9 @@ references:
 - grp.products.unique-representation-iff-trivial-intersection
 - tech.compare-sizes-to-force-equality
 requires:
+- atom: grp.products.finite-product-set-two-of-three
+  capability: state
+  reason: It is the target of the proof by the multiplication map, and the comparison says how it falls short of the full criterion.
 - atom: grp.products.semidirect-finite-criterion
   capability: state
   reason: The comparison says which of that theorem's assertions each proof reaches.

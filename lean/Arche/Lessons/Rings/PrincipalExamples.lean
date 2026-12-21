@@ -35,10 +35,30 @@ theorem polynomialNorm (K : Type*) [Field K] : IsPair (deg (K := K)) := by
     rw [natDegree_mul a.2 b.2]
     omega
   · intro a b
-    refine ⟨b/a.1,b%a.1,(EuclideanDomain.div_add_mod' _ _).symm,?_⟩
-    by_cases h : b%a.1 = 0
-    · exact Or.inl h
-    · exact Or.inr ⟨h,natDegree_lt_natDegree h (degree_mod_lt _ a.2)⟩
+    induction b using (measure fun p : K[X] => p.natDegree).wf.induction with
+    | h b ih =>
+      by_cases hb : b = 0
+      · exact ⟨0,b,by simp,Or.inl hb⟩
+      by_cases hd : b.natDegree < a.val.natDegree
+      · exact ⟨0,b,by simp,Or.inr ⟨hb,hd⟩⟩
+      let c := b.leadingCoeff / a.val.leadingCoeff
+      have ha := leadingCoeff_ne_zero.mpr a.2
+      have hc : c ≠ 0 := div_ne_zero (leadingCoeff_ne_zero.mpr hb) ha
+      let m := C c * X^(b.natDegree-a.val.natDegree)
+      have hm : m ≠ 0 := mul_ne_zero (C_ne_zero.mpr hc) (pow_ne_zero _ X_ne_zero)
+      have he : b.degree = (m*a.val).degree := by
+        rw [degree_eq_natDegree hb,degree_eq_natDegree (mul_ne_zero hm a.2),
+          natDegree_mul hm a.2, show m.natDegree = _ from natDegree_C_mul_X_pow _ c hc,
+          Nat.sub_add_cancel (le_of_not_gt hd)]
+      have hl : b.leadingCoeff = (m*a.val).leadingCoeff := by
+        rw [leadingCoeff_mul,show m.leadingCoeff = c by
+          simp only [m,leadingCoeff_mul_X_pow,leadingCoeff_C]]
+        exact (div_mul_cancel₀ _ ha).symm
+      have small := degree_sub_lt_left he hb hl
+      by_cases hz : b-m*a.val = 0
+      · exact ⟨m,0,by rw [add_zero,sub_eq_zero.mp hz],Or.inl rfl⟩
+      obtain ⟨q,r,eq,hr⟩ := ih (b-m*a.val) (natDegree_lt_natDegree hz small)
+      exact ⟨m+q,r,by rw [add_mul,add_assoc,← eq,add_sub_cancel],hr⟩
 
 theorem polynomial (I : Ideal K[X]) :
     (I = ⊥ → I = Ideal.span {0}) ∧
@@ -61,7 +81,20 @@ theorem polynomial (I : Ideal K[X]) :
   refine ⟨f,mon,eq,low,fun g mg eg => ?_⟩
   have gd : g ∣ f := Ideal.mem_span_singleton.mp (eg ▸ fm)
   have gm : g ∈ I := by rw [eg]; exact Ideal.subset_span (by simp)
-  exact (eq_of_monic_of_dvd_of_natDegree_le mg mon gd (low g gm mg.ne_zero)).symm
+  obtain ⟨q,hq⟩ := gd
+  have hn : q ≠ 0 := by
+    intro hz
+    exact mon.ne_zero (by rw [hq,hz,mul_zero])
+  have le := low g gm mg.ne_zero
+  rw [hq,natDegree_mul mg.ne_zero hn] at le
+  have hc : q.natDegree = 0 := by omega
+  have hl := mon
+  change f.leadingCoeff = 1 at hl
+  rw [hq,leadingCoeff_mul,mg.leadingCoeff,one_mul] at hl
+  have h1 : q = 1 := by
+    rw [leadingCoeff,hc] at hl
+    rw [eq_C_of_natDegree_eq_zero hc,hl,map_one]
+  rw [hq,h1,mul_one]
 
 theorem intPolynomial :
     let I := Ideal.span ({X,C (2 : ℤ)} : Set ℤ[X])
@@ -225,8 +258,21 @@ theorem residuePID {n : ℕ} [NeZero n] :
     · exact hb.not_ge (Nat.le_of_dvd (Nat.pos_of_mul_pos_left prod)
         ((ZMod.natCast_eq_zero_iff b n).mp zb))
   · intro hp
-    let _ : Fact n.Prime := ⟨hp⟩
-    refine ⟨inferInstance,fun I => ?_⟩
+    have hn : Nontrivial (ZMod n) := by
+      refine ⟨0,1,fun h => ?_⟩
+      have he : ((1 : ℕ) : ZMod n) = 0 := by simpa using h.symm
+      exact hp.not_dvd_one ((ZMod.natCast_eq_zero_iff 1 n).mp he)
+    have nz : NoZeroDivisors (ZMod n) := by
+      constructor
+      intro x y he
+      have prod : ((x.val*y.val : ℕ) : ZMod n) = 0 := by
+        rw [Nat.cast_mul,ZMod.natCast_zmod_val,ZMod.natCast_zmod_val,he]
+      rcases hp.dvd_mul.mp ((ZMod.natCast_eq_zero_iff _ n).mp prod) with hx|hy
+      · left
+        simpa using (ZMod.natCast_eq_zero_iff _ n).mpr hx
+      · right
+        simpa using (ZMod.natCast_eq_zero_iff _ n).mpr hy
+    refine ⟨(isDomain_iff_noZeroDivisors_and_nontrivial (ZMod n)).mpr ⟨nz,hn⟩,fun I => ?_⟩
     by_cases h : I = ⊥
     · exact ⟨0,(residue I).1 h⟩
     obtain ⟨d,_,_,_,_,e⟩ := (residue I).2 h

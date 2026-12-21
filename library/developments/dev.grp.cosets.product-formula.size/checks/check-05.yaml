@@ -23,6 +23,7 @@ explanation: |-
 lean:
   path: lean/Arche/Developments/ProductFormulaSize/Check05.lean
   declaration: Arche.Developments.ProductFormulaSize.Check05.certificate
-  scope: "PENDING"
-  status: uncertified
-  reason: certificate not yet written
+  scope: "Correct answer: for finite subgroups H, K of any group, |HK| = |H|·|K| / |H ⊓ K| and the division is exact, with no assumption on HK or on G (by productCountByCosets). Blank 1: for S = T = {e, (1 2 3)} in Equiv.Perm (Fin 3), which contains e, |ST| = 3 and |S|·|T|/|S ∩ T| = 2. Blank 2: for H = {e, (1 2)}, K = {e, (2 3)}, |HK| = 4 while dividing by gcd(|H|, |K|) = 2 or by [H : H ∩ K] = 2 gives 2. Blank 3: for the same pair the formula holds and HK is the carrier of no subgroup."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

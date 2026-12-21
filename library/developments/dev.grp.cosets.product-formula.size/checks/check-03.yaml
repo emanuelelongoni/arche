@@ -19,6 +19,7 @@ explanation: |-
 lean:
   path: lean/Arche/Developments/ProductFormulaSize/Check03.lean
   declaration: Arche.Developments.ProductFormulaSize.Check03.certificate
-  scope: "PENDING"
-  status: uncertified
-  reason: certificate not yet written
+  scope: "Decided in ZMod 12: H and K are closed under addition and negation; h + K is the keyed set for h = 0, 2, 4, 6, 8, 10; the three options are pairwise disjoint, so the matching is the only correct one; H + K is everything, H ∩ K = {0, 6}, and for h, h' in H, h + K = h' + K exactly when h' − h is in H ∩ K."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

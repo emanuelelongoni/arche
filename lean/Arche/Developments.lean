@@ -5,3 +5,11 @@ import Arche.Developments.ProductFormulaAmbiguity.Check04
 import Arche.Developments.ProductFormulaAmbiguity.Check05
 import Arche.Developments.ProductFormulaAmbiguity.Check06
 import Arche.Developments.ProductFormulaAmbiguity.Check07
+import Arche.Developments.ProductFormulaSize.Check01
+import Arche.Developments.ProductFormulaSize.Check02
+import Arche.Developments.ProductFormulaSize.Check03
+import Arche.Developments.ProductFormulaSize.Check04
+import Arche.Developments.ProductFormulaSize.Check05
+import Arche.Developments.ProductFormulaSize.Check06
+import Arche.Developments.ProductFormulaSize.Check07
+import Arche.Developments.ProductFormulaSize.Check08

@@ -15,6 +15,7 @@ explanation: |-
 lean:
   path: lean/Arche/Developments/ProductFormulaSize/Check07.lean
   declaration: Arche.Developments.ProductFormulaSize.Check07.certificate
-  scope: "PENDING"
-  status: uncertified
-  reason: certificate not yet written
+  scope: "For every group of order 30 and subgroups H, K of orders 6 and 10: |H ⊓ K| = 2, |HK| = 30 and HK is the whole group. Existence: in DihedralGroup 15 the subgroups {r i, sr i : 5 ∣ i} and {r i, sr i : 3 ∣ i} have orders 6 and 10 and meet in {1, sr 0} (closure and cardinals by `decide +kernel`, which adds no axiom). That these are the symmetries of an inscribed triangle and pentagon is the explanation's gloss, not checked."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

@@ -22,6 +22,7 @@ explanation: |-
 lean:
   path: lean/Arche/Developments/ProductFormulaSize/Check08.lean
   declaration: Arche.Developments.ProductFormulaSize.Check08.certificate
-  scope: "PENDING"
-  status: uncertified
-  reason: certificate not yet written
+  scope: "Case 1: for every group of order 24 and subgroups with |H| = 8, |K| = 6, |H ⊓ K| = 2, HK is the whole group. Case 2: with |H| = |K| = 6, |H ⊓ K| = 2 in a group of order 24, HK is the carrier of no subgroup. Case 3: in DihedralGroup 4, H = {1, sr 0} with K = {1, sr 2} and with K = {1, sr 1} both have the four numbers 8, 2, 2, 1; HK = {1, sr 0, sr 2, r 2} is a subgroup in the first and HK = {1, sr 0, sr 1, r 1} is the carrier of none in the second. So each case has exactly one of the three verdicts."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

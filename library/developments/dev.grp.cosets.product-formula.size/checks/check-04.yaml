@@ -22,6 +22,7 @@ explanation: |-
 lean:
   path: lean/Arche/Developments/ProductFormulaSize/Check04.lean
   declaration: Arche.Developments.ProductFormulaSize.Check04.certificate
-  scope: "PENDING"
-  status: uncertified
-  reason: certificate not yet written
+  scope: "Option (a): for subgroups H, K of any group, |H ⊓ K| · K.relIndex H = |H| (Lagrange for H ∩ K in H; no finiteness of G). Option (b): in Equiv.Perm (Fin 3) with H = {e, (1 2)}, K = {e, (2 3)}, the set HK is not closed under products and is the carrier of no subgroup. Options (c), (d): ℤ × ZMod 2 is infinite and has a subgroup H of order 2 for which the formula holds with K = H. That 'Lagrange is applied to X in Y' is rendered as 'X is a subgroup of the finite group Y, and the equation of step 5 follows' is a reading by the author, not checked."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: a Sonnet subagent in the writer's session, read against the check by the writer

@@ -50,7 +50,7 @@ That is half of an answer to the question of this development, which is: for sub
 
 Some pairs can be set aside at once. An isomorphism of actions is in particular a bijection, so $G/H \cong G/K$ requires the two coset spaces to have the same number of points: $[G : H] = [G : K]$. For a finite group that means $|H| = |K|$.
 
-Suppose then that $H$ and $K$ agree in much more than their order: suppose they are isomorphic as groups. The two actions then have the same number of points, and the stabiliser of the point $H$ in the one and of the point $K$ in the other are isomorphic groups. It is natural to guess that nothing more is needed.
+Suppose then that $H$ and $K$ agree in much more than their order: suppose they are isomorphic as groups. If $G$ is finite the two actions then have the same number of points, and in any case the stabiliser of the point $H$ in the one and of the point $K$ in the other are isomorphic groups. It is natural to guess that nothing more is needed.
 
 ::atom grp.actions.false-isomorphic-stabilisers-isomorphic-actions
 

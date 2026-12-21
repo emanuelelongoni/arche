@@ -401,3 +401,4 @@ import Arche.Lessons.Actions.SmallestPrimeIndex
 import Arche.Lessons.Actions.CompareStabilisers
 import Arche.Lessons.Cosets.GroupBlocks
 import Arche.Lessons.Homomorphisms.KernelRoutes
+import Arche.Lessons.Actions.TransitiveRoutes

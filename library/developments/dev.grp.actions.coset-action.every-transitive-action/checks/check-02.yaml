@@ -14,6 +14,9 @@ explanation: |-
 
   Steps 2 and 3 compute with cosets that are already known to be well defined, using inverses and associativity in $G$. Step 4 is the equation $a \cdot H = aeH = aH$. Step 6 takes the stabilisers from Step 5 and intersects them, and Step 7 reads off two cases of Step 6; neither goes back to the criterion.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified, as far as a statement about a text can be: for a subgroup H of a group G, (a) x H = y H implies a x H = a y H, proved through the membership y⁻¹ x ∈ H, and (b) the stabiliser of the coset a H under left multiplication is a H a⁻¹, proved through the membership a⁻¹ g a ∈ H; and that the permutation, homomorphism and transitivity statements of steps 2 to 4 are provable from the well-definedness of step 1 with group axioms alone. Which steps of the written proof invoke the criterion is a fact about the text and is checked by reading, not by Lean."
+  path: lean/Arche/Developments/ActionsCosetActionEveryTransitiveAction/Check02.lean
+  declaration: Arche.Developments.ActionsCosetActionEveryTransitiveAction.Check02.certificate
+  scope: "Proves descent under left translation and the stabiliser membership test by the coset criterion. Locating the uses in steps 1 and 5 is a reading judgment."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -129,6 +129,8 @@ Notes on the proposal.
 
 "Required" means the writing skills demand it of every new atom; the schema accepts it as optional so that the existing catalogue stays valid until it is backfilled.
 
+Since 21 December 2026 the schema holds the fields of items 1, 3 and 6 to 10, and the validator checks them where they are recorded. The working form, with an example, is [library/CONTRACT.md](../../library/CONTRACT.md). Not yet built: the lint for positional phrases (item 2), the capability list as a schema rule for `requires` (inherited atoms use other words), and checks as records the validator reads.
+
 **Required of every new atom**
 
 1. **`title` and `gist`.** A plain title and one sentence. The body no longer opens with its own heading.
@@ -145,7 +147,7 @@ Notes on the proposal.
 
 **Required of techniques**
 
-9. **`grain`**: setup, strategy, tactic, move or chain. **`parts`**: the smaller techniques it is made of, in order where order matters. The broader techniques it belongs to follow from other atoms' `parts` and are not written twice. Every instance listed resolves.
+9. **`grain`**: setup, strategy, tactic, move or chain. **`components`** (first drafted as `parts`, renamed on 21 December because `parts` also names the parts of a body): the smaller techniques it is made of, in order where order matters. The broader techniques it belongs to follow from other atoms' `parts` and are not written twice. Every instance listed resolves.
 
 **Required of problems**
 

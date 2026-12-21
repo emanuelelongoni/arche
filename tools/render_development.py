@@ -81,7 +81,9 @@ class Library:
             return atom_id
         a = self.load(atom_id)
         m = re.match(r"\s*\*\*(.+?)\*\*", a["body"], re.S)
-        if m:
+        if a.get("title"):
+            t = a["title"]
+        elif m:
             t = m.group(1).strip().rstrip(".").strip()
         elif a["kind"] == "technique" and (a.get("details") or {}).get("name"):
             t = a["details"]["name"]

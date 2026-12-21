@@ -13,6 +13,8 @@ Run `python3 tools/blueprint_candidates.py --cluster permutations` (or omit the 
 
 ## Write the atoms
 
+Every new atom, and every atom you edit for a development, follows library/CONTRACT.md: title, gist, a body that stands alone with tagged references, named parts, and for a proof its steps, hypotheses and technique spans. Read it before writing.
+
 Use one YAML file per ID under library/atoms/<cluster>. Start with the smallest connected family that fulfils the ticket. Read the general, index and finite orbit–stabiliser records and their proofs for worked examples. Follow the schema for required fields, including status draft, references and source.path. Cite the real repository blueprint or plan in source.path for new work. Give a line span only when it locates the actual source passage. Describe original arguments and their justification in the review handoff.
 
 * State the objects, quantifiers, hypotheses and conclusion independently of lesson order. Give a restricted result its own ID when its scope differs. A proof names its exact statement in proves. Give each genuinely different argument its own proof. A comparison names the relevant proofs and explains what each establishes or assumes.

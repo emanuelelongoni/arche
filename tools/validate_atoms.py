@@ -107,6 +107,41 @@ def check(emit_lean_checks=False, report=False):
                 raise ValueError(f"{key}: invalid technique occurrence")
             preceding.add(step["id"])
 
+        # The fields of the gluing contract. All are optional, so that the inherited
+        # catalogue stays valid; an atom that records one must record it consistently.
+        if atom.get("title", "").endswith(".") or "\n" in atom.get("title", "") + atom.get("gist", ""):
+            raise ValueError(f"{key}: a title has no final full stop, and title and gist are one line each")
+        if "title" in atom and re.match(r"\s*(\*\*[^*\n]+\*\*\s*$|#)", atom["body"].split("\n", 1)[0]):
+            raise ValueError(f"{key}: the body of a titled atom must not open with its own heading")
+        if "title" in atom:
+            for ref in re.findall(r"\[\[([^\]|#]+)", atom["body"] + atom.get("gist", "")):
+                if ref not in catalog:
+                    raise ValueError(f"{key}: tagged reference [[{ref}]] does not resolve")
+        position = 0
+        names = set()
+        for part in atom.get("parts", []):
+            # A part begins at a line of the body holding its title alone, in italics.
+            found = re.search(rf"(?m)^\*{re.escape(part['title'])}\.?\*[ \t]*$", atom["body"][position:])
+            if part["id"] in names or not found:
+                raise ValueError(f"{key}: part {part['id']} is repeated, out of order, or has no heading line in the body")
+            names.add(part["id"])
+            position += found.end()
+        for row in atom.get("hypotheses", []):
+            if not set(row["used_in"]) <= preceding or not (row["used_in"] or row.get("note")):
+                raise ValueError(f"{key}: hypothesis {row['hypothesis']!r} names an unknown step, or is unused without a note")
+        for tag in atom.get("techniques", []):
+            span = tag.get("span", "whole")
+            if span != "whole" and (not set(span) <= preceding or "steps" not in atom):
+                raise ValueError(f"{key}: technique span {span} names an unknown step")
+            if "span" in tag and catalog.get(tag["atom"], {}).get("kind") != "technique":
+                raise ValueError(f"{key}: a technique tag with a span must name a technique atom")
+        for target in atom.get("components", []):
+            if target == key or catalog.get(target, {}).get("kind") != "technique":
+                raise ValueError(f"{key}: component {target} is not another technique atom")
+        for row in atom.get("exercises", []):
+            if row["atom"] == key or catalog.get(row["atom"], {}).get("kind") is None:
+                raise ValueError(f"{key}: exercises an unknown atom {row['atom']}")
+
     prerequisites = {key: [edge["atom"] for edge in atom.get("requires", [])]
                      for key, atom in catalog.items() if atom.get("requires")}
     # The inherited catalogue has its own curation queue. A new reading

@@ -29,6 +29,9 @@ explanation: |-
 
   In the four cases $S$ is a union of $1$, $2$, $3$ and $6$ cosets of its stabiliser, in that order.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified: in every group, the left-translation stabiliser of a six-element finite subset has order dividing 6, hence not 4, 5 or 12. In ZMod 12 under addition the four subsets listed in the explanation have translation stabilisers of exactly 6, 3, 2 and 1 elements."
+  path: lean/Arche/Developments/SylowExistenceFullPowerSubgroup/Check04.lean
+  declaration: Arche.Developments.SylowExistenceFullPowerSubgroup.Check04.certificate
+  scope: "Proves the universal divisibility by six via free translation orbits, excluding 4, 5 and 12. Checks the four six-element subsets of ZMod 12 in the explanation and their exact stabilizer orders."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

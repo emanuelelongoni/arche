@@ -22,6 +22,9 @@ explanation: |-
 
   The elements of $V_4$ have orders $1, 2, 2, 2$, and the elements of $A_4$ have orders $1$, $2$ and $3$, as the witness says. Neither group has an element of order $4$. Both have a subgroup of order $4$: $V_4$ itself, and in $A_4$ the subgroup formed by $e$ and the three products of two disjoint transpositions.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified: the Klein four-group and the alternating group on four points have no element of order 4; a cyclic group of order 6 and the symmetric group on three points each have an element of order 2; a cyclic group of order 4 has an element of order 4; the largest powers of 2 dividing 4, 6, 6, 12, 4 are 4, 2, 2, 4, 4. Also that the identity and the three double transpositions form a subgroup of order 4 of the alternating group on four points."
+  path: lean/Arche/Developments/SylowExistenceFullPowerSubgroup/Check01.lean
+  declaration: Arche.Developments.SylowExistenceFullPowerSubgroup.Check01.certificate
+  scope: "Checks the five group orders and their full powers of two. Tests exact element orders by powers in the Klein group, cyclic groups, S₃ and even permutations of four letters. The supplementary subgroup in A₄ is outside the question."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

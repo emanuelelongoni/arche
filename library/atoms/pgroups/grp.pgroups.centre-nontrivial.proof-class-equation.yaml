@@ -2,16 +2,102 @@ id: grp.pgroups.centre-nontrivial.proof-class-equation
 kind: proof
 cluster: pgroups
 status: draft
+title: Reducing the class equation modulo $p$
+gist: The class equation of a group of order $p^n$ has every term except $|Z(G)|$ divisible by $p$, which
+  forces $p$ to divide $|Z(G)|$.
 body: |-
-  **Proof A of the centre theorem: reduce the class equation modulo $p$.**
+  *The idea*
 
-  *Idea.* Every class of more than one element has size a positive power of $p$, so modulo $p$ only the central elements are counted.
+  Every class of more than one element has size a positive power of $p$, so modulo $p$ only the central elements are counted.
 
-  Let $|G| = p^n$ with $n \ge 1$; this is possible because $G$ is a non-trivial finite $p$-group ([[grp.pgroups.p-group-iff-prime-power-order]]). The classes partition $G$. The class of $x$ has $[G : C_G(x)]$ elements by [[grp.actions.orbit-stabiliser-index]] applied to conjugation, and this number divides $p^n$ by Lagrange's theorem, so it is $p^k$ for some $k \ge 0$. It equals $1$ exactly when $g x g^{-1} = x$ for every $g$, that is, when $x \in Z(G)$. So the central elements are the classes of size $1$, and every other class has size $p^k$ with $k \ge 1$. Adding up the class sizes ([[grp.actions.class-equation]]):
+  *The argument*
+
+  *Step 1.* The order of $G$ is $p^n$ with $n \ge 1$. Let $|G| = p^n$ with $n \ge 1$; this is possible because $G$ is a non-trivial finite $p$-group ([[grp.pgroups.p-group-iff-prime-power-order]]).
+
+  *Step 2.* Every conjugacy class of $G$ has size $p^k$ for some $k \ge 0$. The class of $x$ has $[G : C_G(x)]$ elements by [[grp.actions.orbit-stabiliser-index]] applied to conjugation, and this number divides $p^n$ by Lagrange's theorem ([[grp.cosets.lagrange]]), so it is $p^k$ for some $k \ge 0$.
+
+  *Step 3.* The classes of size $1$ are the central elements. The class of $x$ has size $1$ exactly when $g x g^{-1} = x$ for every $g$, that is, when $x \in Z(G)$. So the central elements are the classes of size $1$, and every other class has size $p^k$ with $k \ge 1$.
+
+  *Step 4.* The order of $G$ is $|Z(G)|$ plus a sum of positive powers of $p$. The classes partition $G$. Adding up the class sizes ([[grp.actions.class-equation]]):
 
   $$p^n = |Z(G)| + \sum_i p^{k_i}, \qquad k_i \ge 1 \text{ for every } i .$$
 
-  Here $p$ divides $p^n$ (since $n \ge 1$) and every $p^{k_i}$, so it divides $|Z(G)| = p^n - \sum_i p^{k_i}$. Since $e \in Z(G)$, the number $|Z(G)|$ is positive, and a positive multiple of $p$ is at least $p$. So $Z(G)$ has at least $p$ elements, of which at least $p - 1$ are not $e$. $\blacksquare$
+  *Step 5.* The prime $p$ divides $|Z(G)|$. Here $p$ divides $p^n$ (since $n \ge 1$) and every $p^{k_i}$, so it divides $|Z(G)| = p^n - \sum_i p^{k_i}$.
+
+  *Step 6.* The centre has at least $p$ elements. Since $e \in Z(G)$, the number $|Z(G)|$ is positive, and a positive multiple of $p$ is at least $p$. So $Z(G)$ has at least $p$ elements, of which at least $p - 1$ are not $e$. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+  reason: Says which terms of the count vanish modulo $p$ before any term is computed.
+- id: argument
+  title: The argument
+  reason: Finds the size of every class first, since the sum can be read modulo $p$ only once each term
+    is known to be $1$ or a multiple of $p$.
+steps:
+- id: s1
+  title: The order
+  output: $|G| = p^n$ with $n \ge 1$.
+- id: s2
+  title: Class sizes
+  output: Every conjugacy class of $G$ has size $p^k$ with $k \ge 0$.
+  after:
+  - s1
+- id: s3
+  title: Classes of one element
+  output: A class has size $1$ exactly when its element is central; every other class has size $p^k$ with
+    $k \ge 1$.
+  after:
+  - s2
+- id: s4
+  title: The class equation
+  output: $p^n = |Z(G)| + \sum_i p^{k_i}$ with every $k_i \ge 1$.
+  after:
+  - s1
+  - s3
+- id: s5
+  title: Divisibility
+  output: $p$ divides $|Z(G)|$.
+  after:
+  - s1
+  - s4
+- id: s6
+  title: At least $p$
+  output: $|Z(G)| \ge p$, so at least $p - 1$ central elements are not $e$.
+  after:
+  - s5
+hypotheses:
+- hypothesis: p is a prime
+  used_in:
+  - s2
+  note: s2 needs the divisors of p^n to be the powers of p.
+- hypothesis: G is finite
+  used_in:
+  - s1
+  - s2
+  - s4
+  note: s1 through grp.pgroups.p-group-iff-prime-power-order; s2 through Lagrange's theorem, which makes
+    the index of a centraliser a divisor of |G|; s4 adds up finitely many class sizes.
+- hypothesis: G is a p-group
+  used_in:
+  - s1
+  note: It enters only as the order p^n; every later step uses that order.
+- hypothesis: G is not trivial
+  used_in:
+  - s1
+  note: It gives n ≥ 1 in s1. s5 needs n ≥ 1, so that p divides p^n, and takes it from s1.
+techniques:
+- atom: tech.act-by-conjugation-on-elements
+  citation: The classes are the orbits of conjugation, the centralisers its stabilisers and the central
+    elements its fixed points.
+  span:
+  - s2
+  - s3
+- atom: tech.class-equation
+  citation: Write $|G|$ as $|Z(G)|$ plus the sizes of the other classes, and use that $p$ divides each
+    of those sizes.
+  span:
+  - s4
+  - s5
 source:
   path: lessons/groups/pgroups/01-centre.md
   first: 186
@@ -53,3 +139,10 @@ requires:
   capability: apply
   reason: Each noncentral centraliser has index greater than one dividing the group order, so its index
     is divisible by p.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: 'The class of x is its orbit under conjugation and C_G(x) its stabiliser, so the class has [G
+    : C_G(x)] elements.'
+- atom: grp.cosets.centre
+  capability: read
+  reason: A class of one element is recognised as a central element.

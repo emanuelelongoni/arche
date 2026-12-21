@@ -2,8 +2,11 @@ id: grp.pgroups.class-sizes-powers-of-p
 kind: statement
 cluster: pgroups
 status: draft
+title: Class sizes in a group of order $p^n$
+gist: Every conjugacy class of a group of order $p^n$ has size a power of $p$, and a class of more than
+  one element has size at most $p^{n-2}$.
 body: |-
-  **Theorem (class sizes in a group of order $p^n$).** Let $G$ be a group of order $p^n$ with $n \ge 0$.
+  Let $p$ be a prime and let $G$ be a group of order $p^n$ with $n \ge 0$.
 
   1. Every conjugacy class of $G$ has size $p^k$ for some $k$ with $0 \le k \le n$, and the class of $x$ has size $1$ exactly when $x \in Z(G)$.
   2. $|Z(G)| \equiv |G| \pmod p$.
@@ -19,4 +22,12 @@ relations:
 - relation: illuminates
   target: grp.pgroups.order-p-squared
   reason: For n = 2 the bound p <= |class| <= p^(n-2) leaves no room for a non-central class, so a group
-    of order p^2 is abelian; the remark after the proof of the class-size theorem says so.
+    of order p^2 is abelian; the remarks of grp.pgroups.class-sizes-powers-of-p.proof-centraliser-index
+    say so.
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The statement is about the sizes of the conjugacy classes of G.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The classes of one element are the central elements, and statement 2 counts them.

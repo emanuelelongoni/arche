@@ -8,10 +8,17 @@ proofs:
       fails for some monoid action, and the other inclusion holds for all of them.'
   grp.actions.orbit-stabiliser.proof-coset-bijection:
     proves: grp.actions.orbit-stabiliser-bijection
-    certified_by_check: dev.grp.actions.orbit-map.fibres-are-cosets.check-05
-    certified_by_check_note: Check 05 certifies, for an arbitrary map out of a group and an arbitrary subgroup,
-      which implication is the well-definedness of the map on cosets and which is its injectivity, and that
-      surjectivity onto the image needs neither.
+    certified_by_check:
+      check: dev.grp.actions.orbit-map.fibres-are-cosets.check-05
+      coverage: partial
+      covers:
+      - well-defined
+      - injective
+      - surjective
+      - bijection
+      note: Check 05 certifies, for an arbitrary map out of a group and an arbitrary subgroup, which implication
+        is the well-definedness of the map on cosets and which is its injectivity, and that surjectivity onto
+        the image needs neither.
   grp.actions.orbit-stabiliser.proof-count-fibres:
     proves: grp.actions.orbit-stabiliser-finite-count
     techniques:

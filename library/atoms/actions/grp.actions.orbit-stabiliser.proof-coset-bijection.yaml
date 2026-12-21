@@ -21,7 +21,7 @@ body: |-
 
   *Step 4.* Every point of the orbit is $g \cdot x$ for some $g \in G$, by the definition of the orbit, and $g \cdot x = \varphi(gH)$.
 
-  *Step 5.* So the map is bijective. $\blacksquare$
+  *Step 5.* The implication from equality of cosets to equality of destinations makes $\varphi$ well defined. The reverse implication makes it injective, and every destination in the orbit is reached by definition. Thus $\varphi:G/G_x\to G\cdot x$ is a bijection. $\blacksquare$
 source:
   path: lessons/groups/actions/02-orbit-stabiliser.md
   first: 178
@@ -60,7 +60,7 @@ steps:
   after:
   - well-defined
 - id: bijection
-  output: The map is a bijection of sets.
+  output: The rule $gG_x\mapsto g\cdot x$ bijects $G/G_x$ with the orbit $G\cdot x$.
   after:
   - injective
   - surjective

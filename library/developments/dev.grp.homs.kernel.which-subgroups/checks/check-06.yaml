@@ -1,0 +1,25 @@
+id: dev.grp.homs.kernel.which-subgroups.check-06
+development: dev.grp.homs.kernel.which-subgroups
+about:
+  atom: grp.homs.false-every-subgroup-is-a-kernel
+capability: recognise
+form: choice
+question: |-
+  Which of these subgroups of $S_3$ are the kernel of some homomorphism defined on $S_3$? Select all that are. Products are composed from right to left.
+choice:
+  multiple: true
+  options:
+  - '$\lbrace e \rbrace$'
+  - '$\lbrace e, (1\,2) \rbrace$'
+  - '$\lbrace e, (1\,3) \rbrace$'
+  - '$A_3 = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$'
+  - '$S_3$'
+  answer: [0, 3, 4]
+explanation: |-
+  The table of homomorphisms out of $S_3$ shows three kernels: $\lbrace e \rbrace$ is the kernel of the identity map, $A_3$ is the kernel of the sign, and $S_3$ is the kernel of the trivial homomorphism.
+
+  A kernel is normal, by part 1 of the theorem. The subgroup $\lbrace e, (1\,2) \rbrace$ is the witness $T$: $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3)$ is not in it. For $\lbrace e, (1\,3) \rbrace$ conjugate by $(1\,2)$: the product $(1\,2)(1\,3)(1\,2)^{-1}$ sends $1 \mapsto 2 \mapsto 2 \mapsto 1$, $2 \mapsto 1 \mapsto 3 \mapsto 3$ and $3 \mapsto 3 \mapsto 1 \mapsto 2$, so it is $(2\,3)$, which is not in $\lbrace e, (1\,3) \rbrace$. Neither subgroup is normal, so neither is a kernel.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established in Equiv.Perm (Fin 3): the trivial subgroup, the alternating subgroup and the whole group are each the kernel of a homomorphism defined on the group (the identity, the sign, the trivial homomorphism); the subgroups {1, (1 2)} and {1, (1 3)} are not normal, with the two conjugates as the explanation states, and hence are the kernel of no homomorphism defined on the group."

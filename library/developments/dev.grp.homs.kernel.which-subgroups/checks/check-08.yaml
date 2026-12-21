@@ -1,0 +1,26 @@
+id: dev.grp.homs.kernel.which-subgroups.check-08
+development: dev.grp.homs.kernel.which-subgroups
+about:
+  atom: grp.homs.false-trivial-kernel-without-hom.witness
+capability: explain
+form: choice
+question: |-
+  The witness is the map $g \colon \mathbb{Z}/3 \to \mathbb{Z}/3$ with $g(0) = 0$, $g(1) = 1$, $g(2) = 1$. The product rule, which is here the rule $g(a + b) = g(a) + g(b)$, fails for some pairs $(a, b)$ and holds for others. Select every pair below at which it fails.
+choice:
+  multiple: true
+  options:
+  - '$(a, b) = (0, 1)$'
+  - '$(a, b) = (1, 1)$'
+  - '$(a, b) = (1, 2)$'
+  - '$(a, b) = (2, 2)$'
+  answer: [1, 2, 3]
+explanation: |-
+  At $(0, 1)$ the rule holds: $g(0 + 1) = g(1) = 1$ and $g(0) + g(1) = 0 + 1 = 1$.
+
+  At $(1, 1)$ it fails: $g(1 + 1) = g(2) = 1$, while $g(1) + g(1) = 2$. At $(1, 2)$ it fails: $g(1 + 2) = g(0) = 0$, while $g(1) + g(2) = 2$. At $(2, 2)$ it fails: $g(2 + 2) = g(1) = 1$, while $g(2) + g(2) = 2$.
+
+  The proof by the kernel test would turn the coincidence $g(1) = g(2)$ into $g(2 - 1) = g(2) - g(1) = 0$, and the first of these equalities is the product rule together with the rule for inverses. For this map it is false: $g(2 - 1) = g(1) = 1$, which is not $0$.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established for the map g on ZMod 3 with g 0 = 0, g 1 = 1, g 2 = 1: g (0 + 1) = g 0 + g 1; g (1 + 1) ≠ g 1 + g 1; g (1 + 2) ≠ g 1 + g 2; g (2 + 2) ≠ g 2 + g 2; and g sends only 0 to 0 and is not injective."

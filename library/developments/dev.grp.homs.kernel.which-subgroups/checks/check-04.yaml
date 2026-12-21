@@ -1,0 +1,23 @@
+id: dev.grp.homs.kernel.which-subgroups.check-04
+development: dev.grp.homs.kernel.which-subgroups
+about:
+  atom: grp.homs.kernel-normal.proof-left-and-right-fibres
+capability: reconstruct
+form: order
+question: |-
+  Let $f \colon G \to H$ be a homomorphism. The four sentences below, in the right order, prove that its kernel is a normal subgroup of $G$ without forming a conjugate. Give each its position.
+order:
+  items:
+  - "Multiplying on the right instead: $f(x) = f(a)$ holds exactly when $f(x a^{-1}) = f(x) f(a)^{-1} = e$, that is, when $x \\in Ka$."
+  - "Both descriptions are of one set, the fibre of $f$ over $f(a)$. So $aK = Ka$."
+  - "Write $K = \\ker f$, a subgroup of $G$, and fix $a \\in G$. For $x \\in G$, the equation $f(x) = f(a)$ holds exactly when $f(a^{-1} x) = f(a)^{-1} f(x) = e$, that is, when $x \\in aK$."
+  - "Since $a$ was arbitrary, the left coset and the right coset of $K$ through each element of $G$ agree, and that is one of the equivalent conditions for $K$ to be normal in $G$."
+  answer: [1, 2, 0, 3]
+explanation: |-
+  The sentence that names $K$ and fixes $a$ must come first, and it describes the fibre from the left. "Multiplying on the right instead" answers it. Only when both descriptions are on the page can they be called descriptions of one set and set equal, and only when $aK = Ka$ is known for the arbitrary $a$ can the condition for normality be quoted. These are Steps 1 to 4 of the proof.
+
+  The condition quoted at the end is condition 3 of the definition of a normal subgroup.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established for a homomorphism f of groups with kernel K and an element a: f x = f a if and only if a⁻¹ * x ∈ K; f x = f a if and only if x * a⁻¹ ∈ K; hence the left coset aK equals the right coset Ka; hence K is normal. The order of the sentences is the order of these four implications, each using the ones before it; the certificate cannot establish that no other order reads correctly."

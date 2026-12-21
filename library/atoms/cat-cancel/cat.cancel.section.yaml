@@ -3,9 +3,15 @@ kind: definition
 cluster: cat-cancel
 status: draft
 body: |-
-  A section of p : A → B is an arrow s : B → A satisfying p ∘ s = id_B. Thus s
-  is a right inverse of p and p is a left inverse of s. An arrow with a section
-  is called a split epimorphism.
+  *The round trip*
+
+  In a category let $p:A\to B$ be an arrow. A *section* of $p$ is an arrow $s:B\to A$ with
+  $$p\circ s=\mathrm{id}_B.$$
+  Thus $s$ is a right inverse of $p$, and $p$ is a left inverse of $s$. An arrow admitting a section is called a *split epimorphism*.
+
+  *Choosing in the fibres*
+
+  In **Set** the arrows are functions. The equation says $p(s(b))=b$ for every $b\in B$. Thus $s$ chooses one element of each fibre $p^{-1}(b)$. For example, a choice in each orbit gives the origins used in [[grp.actions.sections-of-a-family-of-torsors]].
 source:
   path: library/sources/S.p084-087.cancel.json
   part: section
@@ -13,7 +19,21 @@ references:
 - S.p084-087.inverse
 - S.p088-091.section
 - S.p088-091.split
+- grp.actions.sections-of-a-family-of-torsors
 requires:
 - atom: cat.products.arrows
   capability: read
   reason: Match the endpoints of the prescribed round trip.
+title: A section of an arrow
+gist: A section reverses an arrow in the direction that gives the identity on its codomain.
+parts:
+- id: section
+  title: The round trip
+  reason: The endpoints determine the order of composition.
+- id: sets
+  title: Choosing in the fibres
+  reason: For sets the identity can be checked at one element at a time.
+relations:
+- relation: illuminates
+  target: grp.actions.sections-of-a-family-of-torsors
+  reason: A section chooses one origin for each fibre.

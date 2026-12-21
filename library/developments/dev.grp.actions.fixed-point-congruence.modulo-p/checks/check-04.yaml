@@ -21,6 +21,9 @@ explanation: |-
 
   Each other option makes the statement false. *The order.* $S_3$, of order $6$, acts on the points $1, 2, 3$ with no fixed point, and $0 \not\equiv 3 \pmod 2$ although $2$ divides $6$. A group of order $3$ acts on its own three elements by left multiplication with no fixed point, and $0 \not\equiv 3 \pmod 2$ although $2$ does not divide $3$. *The modulus.* Let $C_4 = \langle g \rangle$, of order $2^2$, act on two points with $g$ exchanging them. No point is fixed, and $0 \not\equiv 2$ modulo $4$, which is both the order of the group and $p^2$. *The orbit sizes.* The same action has an orbit of size $2$, which is not $1$ and not $2^2$; and $C_4$ acting on its own four elements by left multiplication has an orbit of size $4$, which is not $1$ and not $2$.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be proved for every action of a finite group of order pⁿ (p prime, n ≥ 0) on a finite type: the number of points fixed by the whole group is congruent to the number of points modulo p, and every orbit has size pᵗ with t ≤ n. Each wrong option to be refuted by the instance the explanation names: Equiv.Perm (Fin 3) on Fin 3 with p = 2; a group of order 3 on itself by left multiplication with p = 2; ZMod 4 acting on Fin 2 through the swap (moduli 4 = |G| = p², and orbit size 2); ZMod 4 on itself by translation (orbit size 4)."
+  path: lean/Arche/Developments/ActionsFixedPointCongruenceModuloP/Check04.lean
+  declaration: Arche.Developments.ActionsFixedPointCongruenceModuloP.Check04.certificate
+  scope: "Both conclusions for every such action, with counterexamples to all six alternatives using the natural S₃ action, translations modulo 3 and 4, and the two-point action modulo 4. Tests alternatives individually with the other intended hypotheses in force."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

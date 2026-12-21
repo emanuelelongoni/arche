@@ -20,6 +20,9 @@ explanation: |-
 
   Step 3 uses the orbit equation, which is an equation between whole numbers and is stated for a finite set. Steps 1 and 2 concern one orbit at a time, and an orbit of a finite group is finite whether or not $X$ is.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "A certificate cannot decide where a written proof uses a hypothesis. To be proved instead, as the facts the key rests on: for a finite group G of order m acting on any type, each orbit is finite of size m / |G_x| (no primality, no finiteness of X); for p prime, every positive divisor of pⁿ is pᵗ with t ≤ n, while 2 divides 4 and is not a power of 4; for a finite type X, |X| is the number of fixed points plus the sum of the sizes of the other orbits. That the key matches the written steps is the writer's reading, and agrees with the hypotheses recorded on the proof atom."
+  path: lean/Arche/Developments/ActionsFixedPointCongruenceModuloP/Check03.lean
+  declaration: Arche.Developments.ActionsFixedPointCongruenceModuloP.Check03.certificate
+  scope: "Orbit finiteness and the size formula on arbitrary sets without primality, the prime-power divisor list and composite counterexample, and the finite orbit equation. First use of a hypothesis in the written argument is a reading judgment."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

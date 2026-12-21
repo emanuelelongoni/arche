@@ -32,6 +32,9 @@ explanation: |-
 
   *Fifth.* $12$ is not a power of a prime, so the congruence is not available for either of the primes that divide it, and here its conclusion fails for both. Let $\mathbb{Z}/12\mathbb{Z}$ act on the seven points through the powers of $h = (1\,2\,3)(4\,5\,6\,7)$, for which $h^{12} = e$. No point is fixed, and $7$ is congruent to $0$ neither modulo $2$ nor modulo $3$.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "Which reading a situation calls for is the writer's classification and is not certifiable as such. To be proved, as the facts behind the key: a group of order 125 acting on 625 points with one fixed point fixes at least 5; if a group of order 7 acting on a finite type fixes exactly 3 points then the type has size ≡ 3 mod 7; a group of order 81 acting on 100 points fixes a point. To be exhibited: an action of ZMod 9 on Fin 12 with no fixed point, and an action of ZMod 12 on Fin 7 with no fixed point, through the powers of the permutations the explanation names."
+  path: lean/Arche/Developments/ActionsFixedPointCongruenceModuloP/Check06.lean
+  declaration: Arche.Developments.ActionsFixedPointCongruenceModuloP.Check06.certificate
+  scope: "Proves the first three numerical conclusions, exhibits the two fixed-point-free actions on blocks of the stated lengths, and excludes prime-power order 12 and both proposed divisibilities of 7. Does not formalize what the reader knows or the assignment of reading labels."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

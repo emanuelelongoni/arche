@@ -26,6 +26,9 @@ explanation: |-
 
   In each witness there is an orbit whose size is greater than $1$ and is not a multiple of $p$: size $3$ for $p = 2$, size $2$ for $p = 3$. A line on which the congruence holds proves nothing about the claim, which speaks of every action.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be decided: for Equiv.Perm (Fin 3) acting on Fin 3, no point is fixed by the whole group, 3 ≢ 0 mod 2 and 3 ≡ 0 mod 3; for ZMod 6 acting on itself by translation, no point is fixed and 6 ≡ 0 mod 2; for ZMod 6 acting on Fin 2 with 1 acting as the swap (a well-defined action), no point is fixed, 2 ≢ 0 mod 3 and 2 ≡ 0 mod 2. In each case p divides 6."
+  path: lean/Arche/Developments/ActionsFixedPointCongruenceModuloP/Check07.lean
+  declaration: Arche.Developments.ActionsFixedPointCongruenceModuloP.Check07.certificate
+  scope: "All five congruence outcomes from the natural S₃ action, translation modulo 6 and the swap action of residues modulo 6. The regular action is tested by its generator. Does not compute the auxiliary orbit size for S₃."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

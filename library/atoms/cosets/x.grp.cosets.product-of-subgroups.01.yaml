@@ -38,14 +38,17 @@ exercises:
 parts:
 - id: setting
   title: The setting
-  reason: The data are common to the tasks.
+  reason: Fix one quarter-turn and one reflection.
 - id: task-a
   title: (a)
-  reason: The first task fixes the objects to compare.
+  reason: Compare opposite reflection axes.
 - id: task-b
   title: (b)
-  reason: The same setting permits a further test of the conclusion.
+  reason: Change only the second reflection.
 requires:
 - atom: grp.cosets.set-product
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: The product denotes the set of all pairwise products.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The generators describe symmetries of a square.

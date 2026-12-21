@@ -9,9 +9,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $(HK)^{-1}=HK$. $(HK)^{-1} = K^{-1} H^{-1} = KH = HK$.
+  **Answer.** $(HK)^{-1} = K^{-1} H^{-1} = KH = HK$.
 
-  In words: the inverse of an element $hk$ is $k^{-1} h^{-1}$, which lies in $KH$ because $k^{-1} \in K$ and $h^{-1} \in H$; and $KH = HK$ by hypothesis. The first equality is rule 3 of [[grp.cosets.set-product-laws]] and the second is rule 5, applied to $H$ and to $K$. $\blacksquare$
+  *Step 1.* In words: the inverse of an element $hk$ is $k^{-1} h^{-1}$, which lies in $KH$ because $k^{-1} \in K$ and $h^{-1} \in H$; and $KH = HK$ by hypothesis. The first equality is rule 3 of [[grp.cosets.set-product-laws]] and the second is rule 5, applied to $H$ and to $K$. $\blacksquare$
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 450
@@ -23,16 +23,10 @@ references:
 - grp.cosets.product-set
 - grp.cosets.set-product-laws
 annotations:
-  technique_note:
-  - None from the registry. The step is the rule for inverting a product of subsets.
   related_uses:
   - The reversal is rule 3 of [[grp.cosets.set-product-laws]].
 title: Reversing the product under inversion
-gist: Check inversion of a product before using the permuting hypothesis.
-requires:
-- atom: x.grp.cosets.product-of-subgroups.03
-  capability: read
-  reason: This supplies the hypotheses and the goal.
+gist: The missing equality follows from reversing the factors under inversion.
 steps:
 - id: s1
   output: $(HK)^{-1}=HK$.
@@ -43,7 +37,11 @@ hypotheses:
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: Inversion acts on each product in reverse order.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: Subgroup closure and permutability recover the original product.
+requires:
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Invert a product of two subsets.

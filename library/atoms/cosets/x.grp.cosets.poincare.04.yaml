@@ -40,23 +40,27 @@ difficulty:
 exercises:
 - atom: grp.cosets.poincare
   capability: select
+- atom: grp.cosets.index-multiplicative
+  capability: select
+- atom: grp.cosets.index-of-intersection
+  capability: select
 parts:
 - id: setting
   title: The setting
-  reason: The data are common to the tasks.
+  reason: The claims share the same two subgroups.
 - id: task-a
   title: (a)
-  reason: The first task fixes the objects to compare.
+  reason: Start with two finite indices.
 - id: task-b
   title: (b)
-  reason: The same setting permits a further test of the conclusion.
+  reason: Test what finiteness of the ambient group changes.
 - id: task-c
   title: (c)
-  reason: The same setting permits a further test of the conclusion.
+  reason: Allow an infinite subgroup.
 - id: task-d
   title: (d)
-  reason: The same setting permits a further test of the conclusion.
+  reason: Concrete indices test how sharp the conclusions are.
 requires:
-- atom: grp.cosets.poincare
+- atom: grp.cosets.index
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: The indices count cosets of the specified subgroups.

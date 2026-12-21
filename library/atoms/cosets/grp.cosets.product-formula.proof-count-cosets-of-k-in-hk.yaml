@@ -5,21 +5,23 @@ status: draft
 body: |-
   *The idea*
 
-  Different elements of $H$ can name the same coset of $K$. Determine exactly when a name is repeated before counting.
+  Let $H,K$ be subgroups of a group $G$. $HK$ is made of whole left cosets $hK$, and two elements of $H$ name the same coset of $K$ exactly when they lie in the same coset of $H \cap K$.
 
   *The argument*
 
-  *Step 1.* $HK=\bigcup_{h\in H}hK$. Fixing the first factor leaves precisely the products in $hK$.
+  *Step 1.* For $h \in H$ the coset $hK$ lies in $HK$, since each of its elements $hk$ does. Every element $hk$ of $HK$ lies in $hK$. So $HK$ is the union of the cosets $hK$ with $h \in H$.
 
-  *Step 2.* The cosets contained in $HK$ are exactly the $hK$ with $h\in H$. Each such coset lies in the product. Conversely a coset contained there has a point $hk$ and must equal $hK$ by [[grp.cosets.coset-partitions]].
+  *Step 2.* A left coset of $K$ is contained in $HK$ exactly when it is one of the cosets $hK$: if a coset $C$ of $K$ lies in $HK$, it contains some $hk$, and the left coset of $K$ containing $hk$ is $hK$ ([[grp.cosets.coset]]), so $C = hK$.
 
-  *Step 3.* For $h,h'\in H$, $hK=h'K$ exactly when $h(H\cap K)=h'(H\cap K)$. By [[grp.cosets.coset-equality]] the first equality means $h^{-1}h'\in K$. This element already lies in $H$.
+  *Step 3.* For $h, h' \in H$,
 
-  *Step 4.* There are $[H:H\cap K]$ distinct cosets in the union. The equivalence makes $h(H\cap K)\mapsto hK$ well defined and injective. Every coset in the union occurs.
+  $$hK = h'K \iff h^{-1} h' \in K \iff h^{-1} h' \in H \cap K \iff h(H \cap K) = h'(H \cap K) .$$
 
-  *Step 5.* For finite $H,K$, $|HK|=[H:H\cap K]|K|=|H|\,|K|/|H\cap K|$. By [[grp.cosets.coset-partitions]] the distinct cosets are disjoint. Each has $|K|$ elements by [[grp.cosets.cosets-same-size]]. Apply [[grp.cosets.lagrange]] inside $H$ to obtain the quotient. A trivial intersection makes the denominator one.
+  The first and last steps are the criterion for equality of left cosets ([[grp.cosets.coset-equality]]), applied to $K$ in $G$ and to $H \cap K$ in $H$. The middle step holds because $h^{-1} h'$ lies in $H$ in any case.
 
-  Equivalently, put $Y=\{hK:h\in H\}$. In [[grp.order.uniform-fibres]] the map $H\to Y$, $h\mapsto hK$ has fibres $h(H\cap K)$, while $HK\to Y$, $x\mapsto xK$ has fibres $xK$. Thus $|H|=|Y|\,|H\cap K|$ and $|HK|=|Y|\,|K|$. $\blacksquare$
+  *Step 4.* Read from right to left, the chain of step 3 says that the rule $\varphi(h(H \cap K)) = hK$ does not depend on the element $h$ chosen to name the coset, so $\varphi$ is well defined; read from left to right, it says $\varphi$ is injective. It is onto the cosets of $K$ inside $HK$ by steps 1 and 2. So $\varphi$ is a bijection, and the number of left cosets of $K$ in $HK$ is the number of left cosets of $H \cap K$ in $H$, which is $[H : H \cap K]$ by definition ([[grp.cosets.index]]).
+
+  *Step 5.* Let $H$ and $K$ be finite. The $[H : H \cap K]$ cosets of $K$ in $HK$ are disjoint ([[grp.cosets.coset]]) and each has $|K|$ elements ([[grp.cosets.cosets-same-size]]). By Lagrange's theorem applied to the subgroup $H \cap K$ of the finite group $H$ ([[grp.cosets.lagrange]]), $[H : H \cap K] = |H| / |H \cap K|$. So $|HK| = |K| \cdot |H| / |H \cap K|$. $\blacksquare$
 source:
   path: lessons/groups/cosets/04-product-of-subgroups.md
   first: 188
@@ -79,7 +81,7 @@ steps:
 - id: s3
   output: For $h,h'\in H$, $hK=h'K$ exactly when $h(H\cap K)=h'(H\cap K)$.
 - id: s4
-  output: There are $[H:H\cap K]$ distinct cosets in the union.
+  output: The rule $h(H\cap K)\mapsto hK$ bijects $H/(H\cap K)$ with the left cosets of $K$ contained in $HK$.
   after:
   - s2
   - s3
@@ -90,61 +92,46 @@ steps:
   - s4
 lean:
   path: lean/Arche/Lessons/Cosets/SubgroupProducts.lean
-  declaration: Arche.Lessons.Cosets.SubgroupProducts.cosetsInProductByIntersection
-  scope: The unrestricted equivalence targets the image of H in G/K. The private cosetPreimageOfSubgroupImage
-    identifies its preimage with HK. productCountByCosets proves the two finite arithmetic identities.
+  declaration: Arche.Lessons.Cosets.SubgroupProducts.productCountByCosets
+  scope: The unrestricted equivalence cosetsInProductByIntersection targets the image of H in G/K. The private
+    cosetPreimageOfSubgroupImage identifies its preimage with HK. productCountByCosets proves the two finite
+    arithmetic identities.
 title: Counting the cosets inside a product
-gist: Different elements of $H$ can name the same coset of $K$.
+gist: The relative cosets label the disjoint cosets in a product and yield its size when both factors are finite.
 hypotheses:
-- hypothesis: K is a subgroup of G
+- hypothesis: $K\le G$.
   used_in:
   - s2
   - s3
+  - s4
   - s5
-  note: Step 2 uses that the coset of K containing hk is hK; step 3 the criterion for equality of cosets of
-    K in G; step 5 that the cosets of K are disjoint and each has |K| elements.
-- hypothesis: H is a subgroup of G
+- hypothesis: $H\le G$.
   used_in:
   - s3
+  - s4
   - s5
-  note: Step 3 uses that h⁻¹h' lies in H, and that H ∩ K is a subgroup of the group H, so that the criterion
-    for equality of cosets applies there. Step 5 applies Lagrange's theorem in H.
-- hypothesis: H is finite (part 2 only)
+- hypothesis: $H,K$ are finite.
   used_in:
   - s5
-  note: Lagrange's theorem for H ∩ K in H.
-- hypothesis: K is finite (part 2 only)
-  used_in:
-  - s5
-  note: 'Makes each slab a finite set of |K| elements, so that, with the finitely many slabs that finite H
-    supplies, |HK| is a finite number and the product [H : H ∩ K]·|K| is ordinary arithmetic. That each slab
-    is in bijection with K needs no finiteness (grp.cosets.cosets-same-size).'
-- hypothesis: G is finite
-  used_in: []
-  note: Not assumed in either part.
-- hypothesis: HK is a subgroup
-  used_in: []
-  note: Not assumed, and false in general (grp.cosets.false-product-is-subgroup). The cosets of K are taken
-    in G, and Lagrange's theorem is applied in H.
+  note: Only the last calculation uses orders. The coset bijection holds without finiteness.
 techniques:
 - atom: tech.turn-coset-equality-into-membership
-  citation: The indicated steps carry out this move.
+  citation: The difference of two first factors detects repeated cosets.
   span:
   - s3
 - atom: tech.partition-and-compare-sizes
-  citation: HK is partitioned into the cosets hK, all of size |K|.
+  citation: Multiply the number of pieces by their common size.
   span:
   - s5
 - atom: tech.count-by-fibres
-  citation: 'Read as the development reads it: the map h ↦ hK from H to the set of slabs has the cosets of
-    H ∩ K in H as its fibres. The proof atom does not phrase it so; it cites Lagrange''s theorem for the count.'
   span:
-  - s3
   - s5
+  citation: The development reads the two counts as the fibre sizes of the projections from $H$ and $HK$ onto
+    the same coset labels.
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: Different first factors can name the same piece of the product.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: The label bijection holds before the finite size calculation.

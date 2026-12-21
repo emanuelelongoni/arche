@@ -11,7 +11,7 @@ body: |-
 
   *Step 1.* The order of a finite product is immaterial. Statement 1 is proved as in [[grp.cosets.join-of-permuting-family.proof-build-up-from-pairs]]. By [[grp.foundations.generated-subgroup]], the join $J$ of the family is the set of all finite products of elements of the union of the $H_i$ and their inverses. Each $H_i$ contains the inverses of its elements and contains $e$, so $J$ is the set of all products $y_1 \cdots y_n$ with $n \ge 1$ and each $y_k$ in some $H_{i_k}$, the indices $i_k$ not necessarily distinct.
 
-  *Step 2.* Each nonempty word belongs to the product on its distinct indices. *Claim.* Such a product lies in $H_F$, where $F$ is the set of indices $i_1, \dots, i_n$ with repetitions removed. The proof is by induction on $n$. For $n = 1$ there is nothing to prove. Let $n \ge 2$, and let $F'$ be the set of indices $i_2, \dots, i_n$. By the induction hypothesis $y_2 \cdots y_n \in H_{F'}$.
+  *Step 2.* Each nonempty word belongs to the product on its distinct indices. Such a product lies in $H_F$, where $F$ is the set of indices $i_1, \dots, i_n$ with repetitions removed. The proof is by induction on $n$. For $n = 1$ there is nothing to prove. Let $n \ge 2$, and let $F'$ be the set of indices $i_2, \dots, i_n$. By the induction hypothesis $y_2 \cdots y_n \in H_{F'}$.
 
   - If $i_1 \notin F'$, then $y_1 y_2 \cdots y_n \in H_{i_1} H_{F'} = H_F$, listing $i_1$ first.
   - If $i_1 \in F'$, then $F = F'$. If $F' = \lbrace i_1 \rbrace$ then $H_{F'} = H_{i_1}$; otherwise, by statement 1, $H_{F'} = H_{i_1} H_{F' \setminus \lbrace i_1 \rbrace}$. Either way, since $H_{i_1} H_{i_1} = H_{i_1}$ ([[grp.cosets.set-product-laws]]), $y_1 y_2 \cdots y_n \in H_{i_1} H_{F'} = H_{F'} = H_F$.
@@ -47,7 +47,7 @@ requires:
   capability: apply
   reason: Regroups factors to move matching subgroup indices together.
 title: Shortening words in a join
-gist: The join consists of finite words, and permuting the subgroup factors brings repeated indices together.
+gist: Shortening words reduces the join to a union of products with no repeated indices.
 steps:
 - id: s1
   output: The order of a finite product is immaterial.
@@ -58,24 +58,27 @@ steps:
 - id: s4
   output: For a finite family its full product is its join.
 hypotheses:
-- hypothesis: The subgroups permute in pairs
+- hypothesis: The family is nonempty.
+  used_in:
+  - s1
+- hypothesis: The subgroups permute in pairs.
   used_in:
   - s1
   - s2
-- hypothesis: The family is nonempty
+  - s4
+- hypothesis: Each factor is a subgroup.
   used_in:
-  - s3
-- hypothesis: Each factor is a subgroup
-  used_in:
+  - s1
   - s2
   - s3
+  - s4
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: Each repeated factor can be brought beside its earlier occurrence.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: The induction controls a single word before passing to the entire join.
 lean:
   path: lean/Arche/Lessons/Cosets/SubgroupProducts.lean
   declaration: Arche.Lessons.Cosets.SubgroupProducts.familyJoinByShorteningWords
@@ -83,6 +86,6 @@ lean:
     for finite families.
 techniques:
 - atom: tech.induct-on-word-length
-  citation: Move the first letter past the remaining factors.
+  citation: Shorten the word by merging repeated indices or appending a new one.
   span:
   - s2

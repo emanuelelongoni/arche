@@ -23,7 +23,9 @@ body: |-
 
   $a H a^{-1}$ is a subgroup of $G$, and $aH = (a H a^{-1}) a$.
 
-  Then find, in $S_3$ with $H = \lbrace e, (1\,2) \rbrace$, a left coset of $H$ that is a right coset of a subgroup other than $H$.
+  *Changing sides in a permutation group*
+
+  Find, in $S_3$ with $H = \lbrace e, (1\,2) \rbrace$, a left coset of $H$ that is a right coset of a subgroup other than $H$.
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 739
@@ -47,20 +49,23 @@ exercises:
 parts:
 - id: setting
   title: The setting
-  reason: The data are common to the tasks.
+  reason: Fix the two subgroups and representatives.
 - id: task-a
   title: (a)
-  reason: The first task fixes the objects to compare.
+  reason: Translate an inclusion back to the subgroups.
 - id: task-b
   title: (b)
-  reason: The same setting permits a further test of the conclusion.
+  reason: Equality gives inclusions in both directions.
 - id: task-c
   title: (c)
-  reason: The same setting permits a further test of the conclusion.
+  reason: A shared representative simplifies the intersection.
 - id: task-d
   title: (d)
-  reason: The same setting permits a further test of the conclusion.
+  reason: Switching sides brings conjugation into view.
+- id: example
+  title: Changing sides in a permutation group
+  reason: The permutation example tests whether the subgroup can change.
 requires:
-- atom: grp.cosets.conjugate-of-coset
+- atom: grp.cosets.coset
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: The two sides of a translate are distinguished.

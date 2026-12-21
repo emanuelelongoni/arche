@@ -5,15 +5,15 @@ status: draft
 body: |-
   *The idea*
 
-  If $hk$ and $h$ lie in $L$, closure in $L$ recovers $k$.
+  Let $H,K$ be subgroups of a group $G$. If $x = hk$ lies in $L$, then $k = h^{-1}x$ lies in $L$ as well, because $h$ does.
 
   *The argument*
 
-  *Step 1.* $H(K\cap L)\subseteq HK\cap L$. For $h\in H\le L$ and $k\in K\cap L$ the product $hk$ belongs to both sets.
+  *Step 1.* Let $x = hk$ with $h \in H$ and $k \in K \cap L$. Then $x \in HK$ because $k \in K$. Also $h \in L$, because $H \le L$, and $k \in L$; since $L$ is closed under products ([[grp.foundations.subgroup]]), $x \in L$.
 
-  *Step 2.* $HK\cap L\subseteq H(K\cap L)$. If $x=hk$ belongs to $L$, then $k=h^{-1}x\in L$, as required.
+  *Step 2.* Let $x \in HK \cap L$, and write $x = hk$ with $h \in H$ and $k \in K$. Then $k = h^{-1}x$. Here $h^{-1} \in L$, because $h \in H \subseteq L$ and $L$ is closed under inverses, and $x \in L$; so $k \in L$, because $L$ is closed under products. Hence $k \in K \cap L$ and $x = hk \in H(K \cap L)$.
 
-  *Step 3.* $(K\cap L)H=KH\cap L$. Invert the first equality. Inversion preserves intersections and reverses the products by [[grp.cosets.set-product-laws]]. Each subgroup is closed under inversion.
+  *Step 3.* Take inverses of all elements in the first. The inverse of a product set is the product of the inverses in the opposite order, $(ST)^{-1} = T^{-1}S^{-1}$ ([[grp.cosets.set-product-laws]]); inversion is a bijection of $G$, so it carries an intersection of two sets to the intersection of their images; and a subgroup is its own inverse. So the inverse of $H(K \cap L)$ is $(K \cap L)H$ and the inverse of $HK \cap L$ is $KH \cap L$, and these are equal because the sets they invert are equal.
 
   *Step 4.* Both equalities still hold for subsets $H\subseteq L$ and $K\subseteq G$. The first calculation only needs $L$ to be a subgroup. For the other order use $k=(kh)h^{-1}$ whenever $kh\in L$. Conversely $k\in K\cap L$ and $h\in H$ give $kh\in KH\cap L$. $\blacksquare$
 source:
@@ -28,6 +28,7 @@ cited_uses:
 proves: grp.cosets.dedekind-law
 scope_review: reconciled
 references:
+- grp.cosets.product-set
 - grp.cosets.set-product-laws
 - grp.foundations.subgroup
 annotations:
@@ -36,14 +37,17 @@ annotations:
   packaging:
   - 'Direct: two inclusions, then a symmetry.'
 requires:
-- atom: grp.cosets.set-product-laws
-  capability: read
-  reason: Unpacks a factorisation hk of a point in the intersection.
 - atom: grp.foundations.subgroup
   capability: apply
   reason: Closure in L puts the other factor back into L.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Membership of the product supplies two factors.
+- atom: grp.cosets.set-product-laws
+  capability: apply
+  reason: Inversion reverses the order of the subsets.
 title: Recovering the second factor
-gist: If $hk$ and $h$ lie in $L$, closure in $L$ recovers $k$.
+gist: Dedekind’s law follows by removing the factor already known to lie in the larger subgroup.
 steps:
 - id: s1
   output: $H(K\cap L)\subseteq HK\cap L$.
@@ -74,17 +78,17 @@ hypotheses:
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: The containment tells us which factor can be removed.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: The two inclusions isolate where subgroup closure enters before considering the reversed product.
 lean:
   path: lean/Arche/Lessons/Cosets/DedekindLaw.lean
   declaration: Arche.Lessons.Cosets.DedekindLaw.dedekindByChasingAnElement
   scope: Both subgroup equalities. exerciseSubsetDedekind also covers the first subset identity.
 techniques:
 - atom: tech.double-inclusion
-  citation: Check the two containments separately.
+  citation: Write a typical element on each side and recover its required factors.
   span:
   - s1
   - s2

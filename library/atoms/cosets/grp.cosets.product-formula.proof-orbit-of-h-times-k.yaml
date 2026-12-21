@@ -2,24 +2,26 @@ id: grp.cosets.product-formula.proof-orbit-of-h-times-k
 kind: proof
 cluster: cosets
 status: draft
-body: "*The idea*\n\nThe product is the orbit of the identity when the second subgroup acts by inverse right\
-  \ translations.\n\n*The argument*\n\n*Step 1.* The rule $(h,k)\\cdot g=hgk^{-1}$ gives a left action. Let\
-  \ $H$ and $K$ be finite subgroups of a group $G$, which need not be finite. The identity $(e, e)$ sends $g$\
-  \ to $e g e^{-1} = g$. For $(h, k), (h', k') \\in H \\times K$, whose product in the direct product is $(hh',\
-  \ kk')$,\n$$(h, k) \\cdot \\bigl((h', k') \\cdot g\\bigr) = h h' g k'^{-1} k^{-1} = (hh')\\, g\\, (kk')^{-1}\
-  \ = (hh', kk') \\cdot g .$$\nSo the rule is a left action of $H \\times K$ on $G$ ([[grp.actions.action]]).\
-  \ The inverse on $k$ is what makes the second law hold: $(h, k) \\cdot g = hgk$ reverses the order of the\
-  \ factors from $K$.\n\n*Step 2.* The orbit of $e$ is $HK$. The orbit is $\\lbrace h k^{-1} : h \\in H,\\\
-  \ k \\in K \\rbrace$. As $k$ runs through $K$ so does $k^{-1}$, so this set is $\\lbrace hk : h \\in H,\\\
-  \ k \\in K \\rbrace = HK$.\n\n*Step 3.* The stabiliser consists of the diagonal pairs from $H\\cap K$. $(h,\
-  \ k) \\cdot e = e$ means $h k^{-1} = e$, that is $h = k$. Such an element lies in $H$ and in $K$. So the\
-  \ stabiliser is $\\Delta = \\lbrace (x, x) : x \\in H \\cap K \\rbrace$, and $x \\mapsto (x, x)$ is a bijection\
-  \ from $H \\cap K$ onto it.\n\n*Step 4.* The orbit count gives $|H||K|=|HK||H\\cap K|$. The group $H \\times\
-  \ K$ is finite, with $|H| \\cdot |K|$ elements. By [[grp.actions.orbit-stabiliser-finite-count]], $|H \\\
-  times K|$ is the size of the orbit of $e$ times the order of its stabiliser:\n$$|H| \\cdot |K| = |HK| \\\
-  cdot |H \\cap K| ,$$\nand dividing by $|H \\cap K| \\ge 1$ gives the formula. \n\n\n\nFor a general $g$,\
-  \ inverting the second coordinate takes the fibre over $g$ in [[grp.cosets.double-coset-fibres]] bijectively\
-  \ to the stabiliser of $g$. This is a set bijection. $\\blacksquare$"
+body: |-
+  *The idea*
+
+  Let $H$ and $K$ be finite subgroups of a group $G$, which need not be finite. The direct product $H \times K$ acts on $G$ by $(h, k) \cdot g = h g k^{-1}$. The orbit of $e$ is $HK$, and the stabiliser of $e$ is a diagonal copy of $H \cap K$; the orbit–stabiliser count does the rest.
+
+  The other orbits of this action are the double cosets $HgK$ ([[grp.actions.double-cosets]]). The stabiliser of $g$ is a copy of $H \cap gKg^{-1}$: $(h, k) \cdot g = g$ means $hgk^{-1} = g$, that is $k = g^{-1}hg$, which asks $h \in H \cap gKg^{-1}$; so the stabiliser is $\lbrace (x, g^{-1}xg) : x \in H \cap gKg^{-1} \rbrace$, in bijection with $H \cap gKg^{-1}$ through $x \mapsto (x, g^{-1}xg)$. By the same count the orbit of $g$ has $|H| \cdot |K| / |H \cap gKg^{-1}|$ elements, and this intersection can vary with $g$. The proof never uses that $HK$ is a subgroup, and it is not one in general.
+
+  *The argument*
+
+  *Step 1.* The identity $(e, e)$ sends $g$ to $e g e^{-1} = g$. For $(h, k), (h', k') \in H \times K$, whose product in the direct product is $(hh', kk')$,
+  $$(h, k) \cdot \bigl((h', k') \cdot g\bigr) = h h' g k'^{-1} k^{-1} = (hh')\, g\, (kk')^{-1} = (hh', kk') \cdot g .$$
+  So the rule is a left action of $H \times K$ on $G$ ([[grp.actions.action]]). The inverse on $k$ is what makes the second law hold: $(h, k) \cdot g = hgk$ reverses the order of the factors from $K$.
+
+  *Step 2.* The orbit is $\lbrace h k^{-1} : h \in H,\ k \in K \rbrace$. As $k$ runs through $K$ so does $k^{-1}$, so this set is $\lbrace hk : h \in H,\ k \in K \rbrace = HK$.
+
+  *Step 3.* $(h, k) \cdot e = e$ means $h k^{-1} = e$, that is $h = k$. Such an element lies in $H$ and in $K$. So the stabiliser is $\Delta = \lbrace (x, x) : x \in H \cap K \rbrace$, and $x \mapsto (x, x)$ is a bijection from $H \cap K$ onto it.
+
+  *Step 4.* The group $H \times K$ is finite, with $|H| \cdot |K|$ elements. By [[grp.actions.orbit-stabiliser-finite-count]], $|H \times K|$ is the size of the orbit of $e$ times the order of its stabiliser:
+  $$|H| \cdot |K| = |HK| \cdot |H \cap K| ,$$
+  and dividing by $|H \cap K| \ge 1$ gives the formula. $\blacksquare$
 source:
   path: library/evidence/uniform-fibres.md
   original: true
@@ -81,7 +83,7 @@ lean:
     Mathlib''s orbit-stabiliser theorem, in the order of steps 1 to 4. Also gives the case of trivial intersection.
     The remark on the orbit and stabiliser of a general g is not formalised.'
 title: The orbit of the identity
-gist: The product is the orbit of the identity when the second subgroup acts by inverse right translations.
+gist: Orbit–stabiliser counts a subgroup product using the diagonal copy of the intersection.
 hypotheses:
 - hypothesis: $H,K\le G$
   used_in:
@@ -95,11 +97,11 @@ hypotheses:
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: The inverse on the right makes multiplication into a left action.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: Computing the orbit and stabiliser at the identity gives both factors in the count.
 techniques:
 - atom: tech.compute-order-by-orbit-and-stabiliser
-  citation: Count the orbit of the identity.
+  citation: The orbit is the product set and the stabiliser is a copy of the overlap.
   span: whole

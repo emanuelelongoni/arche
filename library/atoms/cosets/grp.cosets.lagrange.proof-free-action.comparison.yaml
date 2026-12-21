@@ -6,6 +6,8 @@ body: |-
   *The common count*
 
   Both arguments cut the group into blocks of size $|H|$. They differ in where the equal size of the blocks comes from. [[grp.cosets.lagrange.proof-cosets-equal-size]] gets it from the bijection $h \mapsto gh$ between $H$ and a coset. [[grp.cosets.lagrange.proof-free-action]] gets it from the fact that the action of $H$ by left multiplication is free (no element but $e$ fixes a point), and the orbit–stabiliser count hides the same bijection inside it. The proof by a free action generalises in a direction that the proof by equal blocks hides: whenever a finite group acts freely on a finite set, the order of the group divides the size of the set. The proof by equal blocks generalises in another: it uses finiteness only to count, and without finiteness it still gives a bijection from $G$ to the product of a set of coset representatives with $H$ ([[grp.cosets.transversal-unique-factorisation]]).
+
+  The two arguments therefore express one counting idea in two forms. Choosing a representative in each block, as in [[grp.cosets.transversal]], would label the bijections simultaneously, but the count needs only their common size.
 source:
   path: lessons/groups/cosets/02-lagrange.md
   first: 172
@@ -23,8 +25,8 @@ gist: Two ways to count the same blocks point to different generalisations.
 parts:
 - id: statement
   title: The common count
-  reason: The hypotheses determine where the conclusion applies.
+  reason: The common count identifies what survives the change from cosets to a free action.
 requires:
 - atom: grp.cosets.coset
   capability: read
-  reason: Identify the side on which a representative acts.
+  reason: One argument counts blocks given by cosets.

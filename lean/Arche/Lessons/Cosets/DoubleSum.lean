@@ -7,6 +7,7 @@ variable {G : Type*} [Group G] (H K : Subgroup G)
 local notation "Ω" => orbitRel.Quotient H (G ⧸ K)
 local notation "Δ" => DoubleCoset.Quotient (H : Set G) (K : Set G)
 
+-- grp.cosets.double-coset-counting.proof-sum-over-the-partition
 def overlap (g : G) : Subgroup H :=
   K.comap ((MulAut.conj g⁻¹).toMonoidHom.comp H.subtype)
 

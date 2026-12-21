@@ -5,7 +5,7 @@ status: draft
 body: |-
   *Two reflections*
 
-  Use the symmetry group $D_4$ of the square from [[grp.zoo.d4]]. Write $r$ for a quarter-turn and $s$ for a reflection, so $r^4=s^2=e$ and $rs=sr^3$. Take $H=\{e,s\}$ and $K=\{e,sr\}$. Then $HK=\{e,s,sr,r\}$ has size $4$, dividing $8$, but misses $r^2$. Indeed $KH=\{e,s,sr,r^3\}$.
+  Use the symmetry group $D_4$ of the square from [[grp.zoo.d4]]. Write $r$ for a quarter-turn and $s$ for a reflection, so $r^4=s^2=e$ and $rs=sr^3$. Take $H=\{e,s\}$ and $K=\{e,sr\}$. Then $HK=\{e,s,sr,r\}$ has size $4$, dividing $8$, yet $r\in HK$ and $r^2\notin HK$, so the product fails closure. Divisibility is only necessary. The exact test in [[grp.cosets.product-is-subgroup]] asks whether $HK=KH$, and here $KH=\{e,s,sr,r^3\}$ differs from $HK$.
 
   *Why eight is least*
 
@@ -18,6 +18,7 @@ refutes: grp.cosets.false-product-size-divides-means-subgroup
 references:
 - grp.classification.order-up-to-7
 - grp.cosets.eg-products-in-s3
+- grp.cosets.product-is-subgroup
 - grp.zoo.d4
 title: Four products in the square group
 gist: Two reflection subgroups give four products but miss the square of a rotation.

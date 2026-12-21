@@ -3,7 +3,7 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
-  *The problem*
+  *Finding the error in an index-divisibility argument*
 
   Here is a "proof" that $[G : H \cap K]$ divides $[G:H][G:K]$ whenever both indices are finite. Exactly one step is unjustified: it makes a claim that does not follow from the hypotheses, from known results and from the steps before it, and that claim is false in general. Every other step is a valid deduction from what comes before it. Which step is unjustified, and why?
 
@@ -22,18 +22,20 @@ task:
   form: find-flaw
 references: []
 title: Finding the error in an index-divisibility argument
-gist: Identify which step requires the product to be a subgroup.
+gist: Test a proposed proof about divisibility of indices.
 cue: hinted
 difficulty:
 - idea
 exercises:
 - atom: grp.cosets.index-of-intersection-divides
   capability: explain
+- atom: grp.cosets.product-is-subgroup
+  capability: recognise
 parts:
 - id: problem
-  title: The problem
-  reason: The given data specify the task.
+  title: Finding the error in an index-divisibility argument
+  reason: The proposed proof must be tested at the first inference its assumptions fail to support.
 requires:
-- atom: grp.cosets.index-of-intersection-divides
+- atom: grp.cosets.index
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: The indices count cosets of the specified subgroups.

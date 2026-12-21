@@ -5,7 +5,7 @@ status: draft
 body: |-
   *The idea*
 
-  A pair of cosets remembers exactly one coset of the intersection when the two entries meet.
+  Let $H,K$ be subgroups of a group $G$. A pair of cosets remembers exactly one coset of the intersection when the two entries meet.
 
   *The argument*
 
@@ -13,7 +13,7 @@ body: |-
 
   *Step 2.* $\psi(g(H\cap K))=(gH,gK)$ is well defined. Changing representatives preserves both entries.
 
-  *Step 3.* $\psi$ is injective. The reverse implication recovers the original coset.
+  *Step 3.* $\psi$ is injective. If $\psi(g(H\cap K))=\psi(u(H\cap K))$, then $gH=uH$ and $gK=uK$. Thus $g^{-1}u$ lies in both subgroups, so $g(H\cap K)=u(H\cap K)$.
 
   *Step 4.* $[G:H\cap K]\le [G:H][G:K]$ and is finite. The product target has the displayed finite size.
 
@@ -41,57 +41,55 @@ requires:
   capability: apply
   reason: The pair of cosets uniquely determines the coset of the intersection.
 title: Recording both cosets
-gist: A pair of cosets remembers exactly one coset of the intersection when the two entries meet.
+gist: The coset-pair injection bounds the intersection index by the product and extends to tuples.
 steps:
-- id: s2
+- id: criterion
   output: Two elements represent the same $(H\cap K)$-coset precisely when both coset labels agree.
-- id: s1
+- id: well-defined
   output: $\psi(g(H\cap K))=(gH,gK)$ is well defined.
   after:
-  - s2
+  - criterion
 - id: injection
   output: $\psi$ is injective.
   after:
-  - s2
-  - s1
-- id: s3
+  - criterion
+  - well-defined
+- id: bound
   output: $[G:H\cap K]\le [G:H][G:K]$ and is finite.
   after:
   - injection
-- id: s4
-  output: The finite family version holds.
+- id: family
+  output: For a finite family $H_i$ of finite-index subgroups, $[G:\bigcap_i H_i]\le\prod_i[G:H_i]$ and is
+    finite.
   after:
-  - s2
+  - criterion
 hypotheses:
-- hypothesis: H and K are subgroups
+- hypothesis: $H,K$ are subgroups of $G$.
   used_in:
-  - s2
-- hypothesis: finitely many subgroups, each of finite index (last sentence of the statement)
+  - criterion
+  - well-defined
+  - injection
+- hypothesis: $[G:H]$ and $[G:K]$ are finite.
   used_in:
-  - s4
-  note: Used inside the cited proof by tuples.
-- hypothesis: '[G:H] and [G:K] are finite'
+  - bound
+- hypothesis: A finite family of finite-index subgroups is given for the extension.
   used_in:
-  - s3
-  note: Only to read the injection as an inequality between whole numbers. Steps 1 and 2 hold in every group.
-- hypothesis: G finite
-  used_in: []
-  note: Not assumed.
+  - family
 techniques:
 - atom: tech.bound-the-index-of-an-intersection
-  citation: The indicated steps carry out this move.
+  citation: Use the pair of containing cosets to bound the number of smaller cosets.
   span: whole
 - atom: tech.turn-coset-equality-into-membership
-  citation: Inside the cited proposition.
+  citation: Test the difference of representatives in each subgroup.
   span:
-  - s2
+  - criterion
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: Equality of all coordinates detects membership in the intersection.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: The two implications define an injection before the finite count.
 lean:
   path: lean/Arche/Lessons/Cosets/Poincare.lean
   declaration: Arche.Lessons.Cosets.Poincare.cosetPairEmbedding

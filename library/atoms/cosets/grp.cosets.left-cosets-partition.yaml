@@ -3,7 +3,7 @@ kind: statement
 body: |-
   *The partition*
 
-  Let $H\le G$. The distinct left cosets of $H$ partition $G$.
+  Let $H$ be a subgroup of a group $G$. The distinct left cosets of $H$ partition $G$.
 cluster: cosets
 status: draft
 source:
@@ -16,7 +16,7 @@ gist: Each group element belongs to exactly one left coset.
 parts:
 - id: statement
   title: The partition
-  reason: The hypotheses determine where the conclusion applies.
+  reason: The left partition uses membership of the difference taken in one order.
 relations:
 - relation: specialises
   target: grp.cosets.coset-partitions
@@ -24,4 +24,4 @@ relations:
 requires:
 - atom: grp.cosets.coset
   capability: read
-  reason: Identify the side on which a representative acts.
+  reason: Read the sets obtained by left translation.

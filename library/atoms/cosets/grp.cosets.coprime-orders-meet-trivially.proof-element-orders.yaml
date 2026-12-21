@@ -34,7 +34,7 @@ requires:
   capability: apply
   reason: The order of an element in the intersection divides both group orders.
 title: Testing a common element
-gist: The order of a common element must divide both subgroup orders.
+gist: A common element of subgroups of coprime orders must have order one.
 steps:
 - id: s1
   output: For $x\in H\cap K$ its order divides $|H|$ and $|K|$.
@@ -53,17 +53,17 @@ hypotheses:
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: The order of one element is constrained by both subgroups.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: Coprimality turns the two divisibilities into the identity test.
 lean:
   path: lean/Arche/Lessons/Cosets/Lagrange.lean
   declaration: Arche.Lessons.Cosets.Lagrange.coprimeIntersectionByElementOrders
   scope: Element orders in the two finite subgroups prove triviality in any ambient group.
 techniques:
-- atom: tech.sieve-the-orders
-  citation: Only order one survives both divisibility tests.
+- atom: tech.squeeze-by-coprime-divisibility
   span:
   - s1
   - s2
+  citation: An order dividing two coprime orders must divide one.

@@ -5,19 +5,19 @@ status: draft
 body: |-
   *The idea*
 
-  Compare two elements by asking whether their difference lies in the subgroup. Equivalence classes will supply disjointness and coverage together.
+  Call $a$ and $b$ related when $a^{-1} b \in H$. The three properties of an equivalence relation come one each from the three conditions defining a subgroup, and the class of $a$ is $aH$.
 
   *The argument*
 
-  *Step 1.* $a\sim b$ defined by $a^{-1}b\in H$ is reflexive. For $a\in G$, $a^{-1}a=e\in H$.
+  *Step 1.* Define $a \sim b$ to mean $a^{-1} b \in H$. $a^{-1} a = e \in H$, because a subgroup contains the identity. So $a \sim a$.
 
-  *Step 2.* The relation is symmetric. Invert $a^{-1}b$ in $H$ to obtain $b^{-1}a$.
+  *Step 2.* If $a^{-1} b \in H$, then its inverse $(a^{-1} b)^{-1} = b^{-1} a$ lies in $H$, because a subgroup contains inverses ([[grp.foundations.inverse-of-product]] gives the inverse). So $b \sim a$.
 
-  *Step 3.* The relation is transitive. Multiply $a^{-1}b$ and $b^{-1}c$ in $H$ to obtain $a^{-1}c$.
+  *Step 3.* If $a^{-1} b \in H$ and $b^{-1} c \in H$, their product $(a^{-1} b)(b^{-1} c) = a^{-1} c$ lies in $H$, because a subgroup is closed under products. So $a \sim c$.
 
-  *Step 4.* The class of $a$ is $aH$. The condition $a^{-1}b\in H$ says precisely that $b=ah$ for some $h\in H$. Thus the left cosets partition $G$.
+  *Step 4.* The class of $a$ is $\lbrace b \in G : a^{-1} b \in H \rbrace$. For $b \in G$, $a^{-1} b = h$ with $h \in H$ holds exactly when $b = ah$ with $h \in H$, that is, when $b \in aH$. So the class of $a$ is $aH$. The classes of an equivalence relation partition the set on which it is defined ([[grp.order.equivalence-and-partition]]), so the left cosets partition $G$.
 
-  *Step 5.* The right cosets also partition $G$. Use $ab^{-1}\in H$. Identity, inversion and $(ab^{-1})(bc^{-1})=ac^{-1}$ give equivalence. The class of $b$ consists of the $a=hb$ with $h\in H$. $\blacksquare$
+  *Step 5.* For right cosets, define $a \approx b$ to mean $b a^{-1} \in H$; the same three steps, with products taken in the other order, show that $\approx$ is an equivalence relation whose class of $a$ is $Ha$. $\blacksquare$
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 191
@@ -48,7 +48,7 @@ requires:
   capability: apply
   reason: Provides inverses and products to verify symmetry and transitivity.
 title: Cosets as equivalence classes
-gist: Compare two elements by asking whether their difference lies in the subgroup.
+gist: Congruence modulo a subgroup partitions the group into cosets.
 steps:
 - id: s1
   output: $a\sim b$ defined by $a^{-1}b\in H$ is reflexive.
@@ -94,10 +94,10 @@ hypotheses:
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: Subgroup closure is exactly what the three relation checks require.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: The equivalence classes identify the blocks of the partition.
 lean:
   path: lean/Arche/Lessons/Cosets/Cosets.lean
   declaration: Arche.Lessons.Cosets.BasicCosets.cosetsPartitionByEquivalence

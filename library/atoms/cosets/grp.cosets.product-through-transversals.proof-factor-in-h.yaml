@@ -65,7 +65,7 @@ lean:
   scope: 'Follows steps 1 to 5: multiplySurjective, multiplyInjective (through the overlap identity of the
     product-fibres lemma, proved locally), splitK, partTwo, and count.'
 title: Splitting the first factor
-gist: A left transversal of the intersection separates the overlap from the first factor.
+gist: A transversal in the first subgroup gives a unique representative times a member of the second subgroup.
 hypotheses:
 - hypothesis: $H,K\le G$
   used_in:
@@ -84,16 +84,10 @@ hypotheses:
 - hypothesis: $H,K$ are finite for the count
   used_in:
   - s5
-techniques:
-- atom: tech.choose-a-transversal
-  citation: The two choices are made on opposite sides.
-  span:
-  - s1
-  - s3
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: Any ambiguity in the first factor belongs to the overlap.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: Absorb that ambiguity before testing uniqueness.

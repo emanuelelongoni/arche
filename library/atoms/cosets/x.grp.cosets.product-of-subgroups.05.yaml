@@ -3,7 +3,7 @@ kind: problem
 cluster: cosets
 status: draft
 body: |-
-  *The problem*
+  *Two point stabilisers*
 
   In $S_4$ let $H$ be the subgroup of permutations fixing $4$ and $K$ the subgroup of permutations fixing $1$. Find $|HK|$, decide whether $HK$ is a subgroup, and describe $HK$ and $KH$ by a condition on the permutations they contain.
 source:
@@ -28,9 +28,9 @@ exercises:
   capability: select
 parts:
 - id: problem
-  title: The problem
-  reason: The given data specify the task.
+  title: Two point stabilisers
+  reason: Two different fixed letters specify the subgroups to compare.
 requires:
-- atom: grp.cosets.product-formula
+- atom: grp.cosets.set-product
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: The product denotes the set of all pairwise products.

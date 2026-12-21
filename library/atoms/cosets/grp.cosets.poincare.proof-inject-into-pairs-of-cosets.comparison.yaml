@@ -14,6 +14,9 @@ body: |-
   When both indices are finite, subtract the number of occupied cells from the total to obtain
   $$[G:H][G:K]-[G:H\cap K]=[G:H]\bigl([G:K]-[H:H\cap K]\bigr).$$
   The second factor counts the cosets of $K$ missing $H$. This gives the equality test of [[grp.cosets.index-of-intersection-equality.proof-tower]]. If $HK$ is a subgroup, [[grp.cosets.index-of-intersection-divides.proof-two-towers]] also gives divisibility.
+
+  - The tower argument needs the tower law to pass from the count within one row to the total. In return it expresses the shortfall in terms of just that row.
+  - The pairs proof needs nothing beyond the description of cosets of $H \cap K$. It treats $H$ and $K$ alike, it gives an injection with no finiteness assumed at all, and it carries over at once to any finite number of subgroups. Its image is the set of pairs of congruences that have a common solution, which is what the equality criterion is about ([[grp.cosets.index-of-intersection-equality.proof-onto-pairs]]). It is the move recorded as [[tech.bound-the-index-of-an-intersection]].
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 212

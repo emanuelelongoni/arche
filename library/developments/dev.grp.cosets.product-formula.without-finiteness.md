@@ -39,7 +39,7 @@ Here is the first part of the slab proof, stated without the formula it was once
 
 ::atom grp.cosets.index-of-intersection.proof-inject-cosets
 
-The element $h^{-1}h'$ is the one you met in the slab proof, the difference between two names of one slab. Nothing in the first two paragraphs of the proof cares how many slabs there are.
+The element $h^{-1}h'$ is the one you met in the slab proof, the difference between two names of one slab. The coset criterion and the injection require no bound on the number of slabs.
 
 The same bijection turns up in two other places, and it is worth knowing why it keeps being rediscovered. It is the first part of the product formula. And it is what is left of the second isomorphism theorem, $H/(H \cap K) \cong HK/K$, when the hypothesis that $K$ is normal in $G$ is taken away. Without that hypothesis neither quotient group is guaranteed to exist: $H \cap K$ need not be normal in $H$, and $HK$ need not even be a subgroup. (Either may happen to exist in a particular case; nothing guarantees it.) The map between the two sets of cosets needs no such guarantee. It is always there, and it is always a bijection onto the cosets of $K$ inside $HK$. That story belongs with the comparison between the product formula and Grassmann's formula for dimensions, and is told there; here we only use the map.
 

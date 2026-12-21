@@ -5,24 +5,24 @@ status: draft
 body: |-
   *The idea*
 
-  Moving the correction across $g$ conjugates it.
+  Let $H,K$ be subgroups of a group $G$. Fix $g\in G$. From $hgk = h'gk'$, the element $h^{-1}h'$ is written once with letters from $H$ and once as a conjugate by $g$ of letters from $K$, so it lies in $H \cap gKg^{-1}$.
 
   *The argument*
 
-  *Step 1.* The element $x=h^{-1}h'$ belongs to $H$. Suppose $hgk = h'gk'$, and let $x = h^{-1}h'$. Then $x \in H$.
+  *Step 1.* Suppose $hgk = h'gk'$, and let $x = h^{-1}h'$. Then $x \in H$.
 
-  *Step 2.* It also belongs to $gKg^{-1}$. Multiplying $hgk = h'gk'$ on the left by $h^{-1}$ and on the right by $k'^{-1}g^{-1}$ gives
+  *Step 2.* Multiplying $hgk = h'gk'$ on the left by $h^{-1}$ and on the right by $k'^{-1}g^{-1}$ gives
   $$g\,(kk'^{-1})\,g^{-1} = h^{-1}h' = x ,$$
   and $kk'^{-1} \in K$. So $x \in gKg^{-1}$, and with step 1, $x \in H \cap gKg^{-1}$.
 
-  *Step 3.* The pair is $(hx,g^{-1}x^{-1}gk)$. By definition $h' = hx$. From step 2, $g^{-1}xg = kk'^{-1}$, so $k'^{-1} = k^{-1}g^{-1}xg$ and $k' = g^{-1}x^{-1}g\,k$.
+  *Step 3.* By definition $h' = hx$. From step 2, $g^{-1}xg = kk'^{-1}$, so $k'^{-1} = k^{-1}g^{-1}xg$ and $k' = g^{-1}x^{-1}g\,k$.
 
-  *Step 4.* Every such correction gives another pair with the same product. Let $x \in H \cap gKg^{-1}$, $h' = hx$ and $k' = g^{-1}x^{-1}g\,k$. Then $h' \in H$ because $x \in H$, and $k' \in K$ because $x^{-1} \in gKg^{-1}$ gives $g^{-1}x^{-1}g \in K$. And
+  *Step 4.* Let $x \in H \cap gKg^{-1}$, $h' = hx$ and $k' = g^{-1}x^{-1}g\,k$. Then $h' \in H$ because $x \in H$, and $k' \in K$ because $x^{-1} \in gKg^{-1}$ gives $g^{-1}x^{-1}g \in K$. And
   $$h'gk' = hx\,g\,g^{-1}x^{-1}g\,k = hgk .$$
 
-  *Step 5.* The correction parametrises the fibre bijectively. In step 3, $x$ is forced to be $h^{-1}h'$, so it is unique. Fix an element $hgk$ of $HgK$. By steps 1 to 4 the pairs $(h', k') \in H \times K$ with $h'gk' = hgk$ are exactly the pairs $(hx,\ g^{-1}x^{-1}g\,k)$ with $x \in H \cap gKg^{-1}$, and distinct $x$ give distinct first coordinates $hx$. So the fibre of $(h, k) \mapsto hgk$ over each point of $HgK$ is in bijection with $H \cap gKg^{-1}$.
+  *Step 5.* In step 3, $x$ is forced to be $h^{-1}h'$, so it is unique. Fix an element $hgk$ of $HgK$. By steps 1 to 4 the pairs $(h', k') \in H \times K$ with $h'gk' = hgk$ are exactly the pairs $(hx,\ g^{-1}x^{-1}g\,k)$ with $x \in H \cap gKg^{-1}$, and distinct $x$ give distinct first coordinates $hx$. So the fibre of $(h, k) \mapsto hgk$ over each point of $HgK$ is in bijection with $H \cap gKg^{-1}$.
 
-  *Step 6.* Finite subgroups give $|HgK|=|H||K|/|H\cap gKg^{-1}|$. If $H$ and $K$ are finite, the map $H \times K \to HgK$, $(h, k) \mapsto hgk$, is onto, and each of its fibres has $|H \cap gKg^{-1}|$ elements. By [[grp.order.uniform-fibres]], $|H| \cdot |K| = |HgK| \cdot |H \cap gKg^{-1}|$. The overlap contains $e$, so its size is at least $1$, and dividing by it gives $|HgK| = |H| \cdot |K| / |H \cap gKg^{-1}|$. $\blacksquare$
+  *Step 6.* If $H$ and $K$ are finite, the map $H \times K \to HgK$, $(h, k) \mapsto hgk$, is onto, and each of its fibres has $|H \cap gKg^{-1}|$ elements. By [[grp.order.uniform-fibres]], $|H| \cdot |K| = |HgK| \cdot |H \cap gKg^{-1}|$. The overlap contains $e$, so its size is at least $1$, and dividing by it gives $|HgK| = |H| \cdot |K| / |H \cap gKg^{-1}|$. $\blacksquare$
 source:
   path: library/evidence/uniform-fibres.md
   original: true
@@ -42,27 +42,29 @@ requires:
   reason: Step 6 counts H x K by the fibres of (h,k) -> hgk, all of one size.
 steps:
 - id: s1
-  output: The element $x=h^{-1}h'$ belongs to $H$.
+  output: The correction factor x = h^-1 h' lies in H.
 - id: s2
-  output: It also belongs to $gKg^{-1}$.
+  output: $x=g(kk'^{-1})g^{-1}$ lies in $gKg^{-1}$.
   after:
   - s1
 - id: s3
-  output: The pair is $(hx,g^{-1}x^{-1}gk)$.
+  output: The second pair satisfies $(h',k')=(hx,g^{-1}x^{-1}gk)$.
   after:
   - s2
 - id: s4
-  output: Every such correction gives another pair with the same product.
+  output: Each $x\in H\cap gKg^{-1}$ gives $(hx,g^{-1}x^{-1}gk)\in H\times K$ with product about $g$ equal
+    to $hgk$.
   after:
   - s3
 - id: s5
-  output: The correction parametrises the fibre bijectively.
+  output: Each element of $HgK$ has exactly $|H\cap gKg^{-1}|$ representations.
   after:
   - s4
 - id: s6
-  output: Finite subgroups give $|HgK|=|H||K|/|H\cap gKg^{-1}|$.
+  output: For finite $H,K$, $|HgK|=|H||K|/|H\cap gKg^{-1}|$.
   after:
   - s5
+  technique: tech.count-by-fibres
 relations:
 - relation: same-idea-as
   target: grp.cosets.product-fibres.proof-solve-for-the-overlap
@@ -74,7 +76,7 @@ lean:
     fibreThrough and fibreAt; the count in step 6 is the uniform-fibres pairing, restated through Mathlib's
     sigma-fibre equivalence so that the file compiles on its own. G may be infinite.
 title: Solving across the middle factor
-gist: Moving the correction across $g$ conjugates it.
+gist: The overlap with a conjugate parametrises every representation of a double-coset element.
 hypotheses:
 - hypothesis: H is a subgroup (closed under products and inverses)
   used_in:
@@ -111,13 +113,13 @@ hypotheses:
     elements.
 techniques:
 - atom: tech.count-by-fibres
-  citation: The indicated steps carry out this move.
+  citation: Each value has one representation for every element of the conjugated overlap.
   span:
   - s6
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: The middle factor conjugates the correction coming from the right.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: Solving for the correction and reversing the construction gives the multiplicity to count.

@@ -39,7 +39,7 @@ requires:
   capability: read
   reason: Left and right multiplication have the specified cosets as images.
 title: Translating the subgroup
-gist: Translation is reversible on the whole group.
+gist: Translation and its inverse pair every coset bijectively with the subgroup.
 steps:
 - id: s1
   output: $\lambda(h)=gh$ maps $H$ to $gH$ and $\mu(x)=g^{-1}x$ maps $gH$ to $H$.
@@ -67,22 +67,21 @@ hypotheses:
   - s5
 - hypothesis: H is a subgroup
   used_in: []
-  note: Not used. The same proof shows that gS is in bijection with S for every subset S of G. Option 1 of
-    dev.grp.cosets.lagrange.equal-cosets.check-04 is this statement.
+  note: Not used. The same proof shows that gS is in bijection with S for every subset S of G.
 - hypothesis: H finite
   used_in: []
   note: Needed only to read the bijection as the equation |gH| = |H| between whole numbers.
 techniques:
 - atom: tech.translate-by-an-element
-  citation: The indicated steps carry out this move.
+  citation: Multiplication by the representative sends the subgroup onto its translate.
   span: whole
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: Multiplication by the representative has a natural inverse.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: Checking the two maps on the indicated sets justifies counting by translation.
 lean:
   path: lean/Arche/Lessons/Cosets/Cosets.lean
   declaration: Arche.Lessons.Cosets.BasicCosets.leftCosetFromTranslation

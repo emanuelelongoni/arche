@@ -5,25 +5,26 @@ status: draft
 body: |-
   *The idea*
 
-  Each large coset contains a translated copy of the partition of $H$ by $K$. Choose one translation per large coset.
+  Let $K\le H\le G$ be a tower of subgroups. Every left coset of $H$ is a disjoint union of left cosets of $K$, and translating by one element carries the cosets of $K$ inside $H$ onto the cosets of $K$ inside any other coset of $H$. So the cosets of $K$ are labelled by pairs (a coset of $H$, a coset of $K$ in $H$).
 
   *The argument*
 
-  *Step 1.* For $K\le H\le G$ a choice of representatives supplies a candidate $\Phi:(G/H)\times(H/K)\to G/K$. Choose $\sigma(C)\in C$ for each left coset of $H$, using choice in general. Define $\Phi(C,hK)=\sigma(C)hK$.
+  *Step 1.* Choose one element $\sigma(C)$ in each left coset $C$ of $H$ in $G$, so that the elements $\sigma(C)$ form a left transversal of $H$ ([[grp.cosets.transversal]]). If $[G:H]$ is infinite this is a use of the axiom of choice ([[grp.order.axiom-of-choice]]). Since $\sigma(C) \in C$ and $C$ is a left coset of $H$, $C = \sigma(C) H$ ([[grp.cosets.coset]]). Define
+  $$\Phi : (G/H) \times (H/K) \to G/K, \qquad \Phi(C,\ hK) = \sigma(C)\, h\, K .$$
 
-  *Step 2.* The map is well defined. If $hK=h'K$ then multiplying both sets by the same $\sigma(C)$ gives the same answer.
+  *Step 2.* The coset $hK$ may be named by another element: if $hK = h'K$ then $h^{-1} h' \in K$ ([[grp.cosets.coset-equality]]), so $h' = hk$ for some $k \in K$, and $\sigma(C) h' K = \sigma(C) h k K = \sigma(C) h K$ because $kK = K$.
 
-  *Step 3.* The map is injective. Each image coset lies inside $C$ because $K\le H$. Equal images thus force equal large cosets. Cancel their common translate to recover $hK$.
+  *Step 3.* Suppose $\sigma(C) h K = \sigma(C') h' K$. Because $h \in H$ and $K \subseteq H$, every element $\sigma(C) h k$ of the left side lies in $\sigma(C) H = C$; likewise the right side lies inside $C'$. The two sides are one set, which is not empty, so $C$ and $C'$ share an element, and two left cosets of $H$ that share an element are equal: $C = C'$. Multiplying the equation $\sigma(C) h K = \sigma(C) h' K$ on the left by $\sigma(C)^{-1}$ gives $hK = h'K$.
 
-  *Step 4.* The map is surjective. For $gK$ take $C=gH$. By [[grp.cosets.transversal-unique-factorisation]] write $g=\sigma(C)h$ with $h\in H$.
+  *Step 4.* Let $gK$ be a left coset of $K$ in $G$, let $C = gH$ and $s = \sigma(C)$. Then $g \in C = sH$, so $g = sh$ for some $h \in H$, and $gK = s h K = \Phi(C, hK)$.
 
-  *Step 5.* $[G:K]=[G:H][H:K]$ as cardinals. Take sizes of the two sets in the bijection.
+  *Step 5.* So $\Phi$ is a bijection, and $[G:K] = |G/K| = |(G/H) \times (H/K)| = [G:H]\,[H:K]$.
 
-  *Step 6.* The left side is finite exactly when both factors are finite. Each coset space is nonempty, so fixing a coordinate embeds the other factor in the product. Conversely a product of two finite sets is finite.
+  *Step 6.* If both factors are finite, so is the product. Conversely, both sets $G/H$ and $H/K$ are non-empty, since they contain $H$ and $K$; if $(G/H) \times (H/K)$ is finite, then fixing an element of one factor shows that the other factor is finite. ([[x.grp.cosets.index.14.solution]] gives a proof of this direction that chooses nothing.)
 
-  *Step 7.* For a finite tower $G_0\ge\cdots\ge G_n$ the total index is $\prod_{i=1}^n[G_{i-1}:G_i]$. Apply the identity successively, starting with the index one of a group in itself.
+  *Step 7.* For a chain of subgroups the formula follows by induction on the length $n$. For $n = 0$ both sides are $1$: the left side is $[G_0 : G_0] = 1$ and the right side is the empty product. For $n = 1$ there is nothing to prove. For $n \ge 2$ apply the theorem to $G_n \le G_{n-1} \le G_0$, then the induction hypothesis to the tower $G_0 \ge \dots \ge G_{n-1}$ of length $n - 1$: $[G_0 : G_n] = [G_0 : G_{n-1}][G_{n-1} : G_n] = [G_0:G_1] \cdots [G_{n-2}:G_{n-1}] \cdot [G_{n-1} : G_n]$.
 
-  *Step 8.* $|G|=[G:H]|H|$ even for infinite groups. Put $K=\{e\}$. Cosets of the trivial subgroup are singletons. $\blacksquare$
+  *Step 8.* Take $K = \lbrace e \rbrace$ and use $[G : \lbrace e \rbrace] = |G|$ and $[H : \lbrace e \rbrace] = |H|$ ([[grp.cosets.index]]). $\blacksquare$
 source:
   path: lessons/groups/cosets/03-index.md
   first: 159
@@ -74,7 +75,7 @@ requires:
   capability: apply
   reason: A chosen representative gives unique coordinates in each larger block.
 title: Refining a partition by cosets
-gist: Each large coset contains a translated copy of the partition of $H$ by $K$.
+gist: Translating the finer cosets into each coarse coset proves multiplication of indices.
 steps:
 - id: s1
   output: For $K\le H\le G$ a choice of representatives supplies a candidate $\Phi:(G/H)\times(H/K)\to G/K$.
@@ -146,25 +147,25 @@ hypotheses:
   - s1
 techniques:
 - atom: tech.choose-a-transversal
-  citation: The indicated steps carry out this move.
+  citation: Choose an origin in each coarse coset.
   span:
   - s1
 - atom: tech.turn-coset-equality-into-membership
-  citation: The indicated steps carry out this move.
+  citation: Changing a fine representative by a subgroup element preserves the resulting coset.
   span:
   - s2
 - atom: tech.partition-and-compare-sizes
-  citation: The indicated steps carry out this move.
+  citation: The finer partition has the same number of pieces in every coarse block.
   span:
   - s1
   - s5
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: One representative identifies all the small pieces in a coarse coset.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: The product bijection precedes all finiteness deductions.
 lean:
   path: lean/Arche/Lessons/Cosets/Index.lean
   declaration: Arche.Lessons.Cosets.Index.towerRefinementEquivalence

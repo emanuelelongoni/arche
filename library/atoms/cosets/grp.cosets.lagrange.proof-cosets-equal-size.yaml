@@ -17,7 +17,7 @@ body: |-
 
   *Step 4.* Each summand equals $|H|$. For $C=gH$ the map $h\mapsto gh$ is a bijection by [[grp.cosets.cosets-same-size]].
 
-  *Step 5.* $|G|=m|H|$. There are exactly $m$ equal summands.
+  *Step 5.* $|G|=m|H|$. The sum has $m$ terms, each equal to $|H|$. In particular, if $g_1H,\ldots,g_mH$ are the distinct left cosets, then $|G|=|g_1H|+\cdots+|g_mH|=m|H|$.
 
   *Step 6.* $|H|$ divides $|G|$ and $m=|G|/|H|$. The product gives divisibility and $e\in H$ gives positivity for division.
 
@@ -55,7 +55,7 @@ requires:
   capability: apply
   reason: Every element occurs in exactly one left coset and one right coset.
 title: Counting equal cosets
-gist: Count the elements one coset at a time.
+gist: The disjoint cosets of equal size give the order formula and divisibility in Lagrange’s theorem.
 steps:
 - id: s1
   output: There are finitely many distinct left cosets, say $m$.
@@ -107,24 +107,24 @@ hypotheses:
     s7 through both.
 techniques:
 - atom: tech.count-by-fibres
-  citation: The development tells the proof in this form, for the map g ↦ gH.
+  citation: The projection has the cosets themselves as fibres.
   span: whole
 - atom: tech.partition-and-compare-sizes
-  citation: The indicated steps carry out this move.
+  citation: Sum the cardinalities of the disjoint blocks.
   span:
   - s2
   - s5
 - atom: tech.translate-by-an-element
-  citation: The indicated steps carry out this move.
+  citation: A representative translates the subgroup bijectively onto its coset.
   span:
   - s4
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: The partition breaks the order into manageable summands.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: Translation determines each summand before division recovers the index.
 lean:
   path: lean/Arche/Lessons/Cosets/Lagrange.lean
   declaration: Arche.Lessons.Cosets.Lagrange.lagrangeByEqualBlocks

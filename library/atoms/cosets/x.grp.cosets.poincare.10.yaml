@@ -32,17 +32,21 @@ difficulty:
 exercises:
 - atom: grp.cosets.index-of-intersection-equality
   capability: select
+- atom: grp.cosets.index-two-normal
+  capability: apply
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
 parts:
 - id: setting
   title: The setting
-  reason: The data are common to the tasks.
+  reason: Distinctness matters even though the indices agree.
 - id: task-a
   title: (a)
-  reason: The first task fixes the objects to compare.
+  reason: Determine the product and index.
 - id: task-b
   title: (b)
-  reason: The same setting permits a further test of the conclusion.
+  reason: The index allows a sharper description of the quotient.
 requires:
-- atom: grp.cosets.index-of-intersection-equality
+- atom: grp.cosets.index
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: The indices count cosets of the specified subgroups.

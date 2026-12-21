@@ -5,21 +5,21 @@ status: draft
 body: |-
   *The idea*
 
-  For representatives in $H$ one of the two membership tests is automatic. This makes it possible to enlarge the subgroup in the coset label.
+  Let $H,K$ be subgroups of a group $G$. For representatives in $H$ one of the two membership tests is automatic. This makes it possible to enlarge the subgroup in the coset label.
 
   *The argument*
 
   *Step 1.* For $h,h'\in H$, $h(H\cap K)=h'(H\cap K)$ exactly when $hK=h'K$. Use [[grp.cosets.coset-equality]]. The difference $h^{-1}h'$ already lies in $H$.
 
-  *Step 2.* $\phi(h(H\cap K))=hK$ is well defined. Equal inputs give the same coset of $K$.
+  *Step 2.* $\varphi(h(H\cap K))=hK$ is well defined. Equal inputs give the same coset of $K$.
 
-  *Step 3.* $\phi$ is injective. The reverse implication recovers equality of the inputs.
+  *Step 3.* $\varphi$ is injective. The reverse implication recovers equality of the inputs.
 
   *Step 4.* The image consists of the $K$-cosets meeting $H$, equivalently those contained in $HK$. Each $hK$ contains $h$ and lies in the product. A coset meeting $H$ can be named by the point of contact. A coset in $HK$ contains some $hk$, hence equals $hK$.
 
   *Step 5.* $[H:H\cap K]\le [G:K]$ as cardinals. The injection itself gives the comparison.
 
-  *Step 6.* $\phi$ is onto exactly when $HK=G$. All the cosets together cover $G$. They all occur exactly when the product contains every one of them.
+  *Step 6.* $\varphi$ is onto exactly when $HK=G$. All the cosets together cover $G$. They all occur exactly when the product contains every one of them.
 
   *Step 7.* If $[G:K]$ is finite, then $[H:H\cap K]$ is finite and at most $[G:K]$. The target of the injection is now finite.
 
@@ -45,79 +45,72 @@ requires:
   capability: apply
   reason: Identifies precisely the distinct K-cosets represented by H.
 title: Keeping the same representative
-gist: For representatives in $H$ one of the two membership tests is automatic.
+gist: The cosets meeting the first subgroup form the image of the intersection injection and exhaust the target
+  exactly for a full product.
 steps:
-- id: s1
+- id: criterion
   output: For $h,h'\in H$, $h(H\cap K)=h'(H\cap K)$ exactly when $hK=h'K$.
-- id: s2
-  output: $\phi(h(H\cap K))=hK$ is well defined.
+- id: well-defined
+  output: $\varphi(h(H\cap K))=hK$ is well defined.
   after:
-  - s1
+  - criterion
 - id: injective
-  output: $\phi$ is injective.
+  output: $\varphi$ is injective.
   after:
-  - s1
-  - s2
-- id: s3
+  - criterion
+  - well-defined
+- id: image
   output: The image consists of the $K$-cosets meeting $H$, equivalently those contained in $HK$.
   after:
-  - s2
-- id: s4
+  - well-defined
+- id: bound
   output: $[H:H\cap K]\le [G:K]$ as cardinals.
   after:
   - injective
-- id: s7
-  output: $\phi$ is onto exactly when $HK=G$.
+- id: onto
+  output: $\varphi$ is onto exactly when $HK=G$.
   after:
-  - s3
-- id: s5
+  - image
+- id: finite
   output: If $[G:K]$ is finite, then $[H:H\cap K]$ is finite and at most $[G:K]$.
   after:
-  - s4
-- id: s6
+  - bound
+- id: equality
   output: For finite $[G:K]$ the indices agree exactly when $HK=G$.
   after:
-  - s5
-  - s7
+  - finite
+  - onto
 hypotheses:
-- hypothesis: H is a subgroup
+- hypothesis: $H$ is a subgroup of $G$.
   used_in:
-  - s1
-  - s3
-  note: Step 1 needs h⁻¹h' in H; step 3 names the image by elements of H.
-- hypothesis: K is a subgroup
+  - criterion
+  - image
+- hypothesis: $K$ is a subgroup of $G$.
   used_in:
-  - s1
-  - s3
-  - s7
-  note: Through the coset criterion in step 1, hkK = hK in step 3, and the cosets of K covering G in step 7.
-- hypothesis: '[G:K] is finite (statement 2 only)'
+  - criterion
+  - image
+  - onto
+- hypothesis: $[G:K]$ is finite for the numerical test.
   used_in:
-  - s5
-  - s6
-  note: Not used in steps 1 to 4 or in step 7. Step 7 holds in every group; check-02 turns on this.
-- hypothesis: G, H or K finite
-  used_in: []
-  note: Not assumed.
-- hypothesis: HK is a subgroup
-  used_in: []
-  note: Not assumed, and false in general.
+  - finite
+  - equality
+  note: The image, cardinal inequality and surjectivity criterion do not use finiteness.
 techniques:
 - atom: tech.turn-coset-equality-into-membership
-  citation: The indicated steps carry out this move.
+  citation: Reduce both coset equalities to membership of the same difference.
   span:
-  - s1
+  - criterion
 - atom: tech.compare-sizes-to-force-equality
-  citation: The indicated steps carry out this move.
+  citation: Equal finite cardinalities force surjectivity of the injection.
   span:
-  - s6
+  - equality
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: On the subgroup one membership test is automatic.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: The image and cardinal comparison must be settled before invoking finiteness.
 lean:
   path: lean/Arche/Lessons/Cosets/Poincare.lean
   declaration: Arche.Lessons.Cosets.Poincare.cosetsInsideFirstSubgroup

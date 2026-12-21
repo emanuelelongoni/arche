@@ -9,9 +9,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The valid order is B, E, F, C, A. B, E, F, C, A. Lines D and G do not belong.
+  **Answer.** B, E, F, C, A. Lines D and G do not belong.
 
-  B chooses the element that E and F use; F needs the two cosets named in E; C needs $|SH| = |G|$ from F; A rearranges the equation of C, using $|G| / |H| = 2$. Line D is false: normality of $H$ says nothing about $S \cap H$, and in $S_3$ with $H = A_3$ and $S = S_3$, $S \cap H = A_3$. Line G is false: in the same example $|S| = 6$ does not divide $|H| = 3$. $\blacksquare$
+  *Step 1.* B chooses the element that E and F use; F needs the two cosets named in E; C needs $|SH| = |G|$ from F; A rearranges the equation of C, using $|G| / |H| = 2$. Line D is false: normality of $H$ says nothing about $S \cap H$, and in $S_3$ with $H = A_3$ and $S = S_3$, $S \cap H = A_3$. Line G is false: in the same example $|S| = 6$ does not divide $|H| = 3$. $\blacksquare$
 source:
   path: lessons/groups/cosets/10-index-two.md
   first: 636
@@ -28,11 +28,7 @@ annotations:
   - This is [[grp.cosets.index-two-meets-subgroup.proof-product-formula]]; the same use of the product formula
     to show that two subgroups fill $G$ appears in [[grp.cosets.factorisation-iff-count]].
 title: Ordering the index-two argument
-gist: Choose an element outside the subgroup to see both cosets before using the product formula.
-requires:
-- atom: x.grp.cosets.index-two.08
-  capability: read
-  reason: This supplies the hypotheses and the goal.
+gist: The five valid lines establish the index-two conclusion in the order B, E, F, C, A.
 steps:
 - id: s1
   output: The valid order is B, E, F, C, A.
@@ -43,7 +39,11 @@ hypotheses:
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: The element outside the subgroup determines the two cosets.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: The count then gives the intersection formula and excludes the distractors.
+requires:
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The two cosets fill the group and determine the size of the intersection.

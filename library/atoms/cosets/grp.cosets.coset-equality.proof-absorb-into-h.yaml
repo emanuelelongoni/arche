@@ -5,19 +5,19 @@ status: draft
 body: |-
   *The idea*
 
-  A factor in $H$ can be absorbed into $H$. This removes the difference between two representatives.
+  If $a^{-1} b = h$ lies in $H$, then $b = ah$, and $h$ disappears into $H$: $bH = a(hH) = aH$.
 
   *The argument*
 
-  *Step 1.* If $a^{-1}b\in H$, then $bH=aH$. Write $b=au$. Since $u\in H$, closure gives $uH\subseteq H$ and $u^{-1}H\subseteq H$, whence $uH=H$.
+  *Step 1.* If $a^{-1}b\in H$, then $bH=aH$. Put $h = a^{-1} b \in H$. Then $b = ah$, so $bH = (ah)H = a(hH) = aH$, by rules 1 and 5 of [[grp.cosets.set-product-laws]].
 
-  *Step 2.* If $aH=bH$, then $b\in aH$. Indeed $b=be\in bH$.
+  *Step 2.* If $aH=bH$, then $b\in aH$. $b = be \in bH = aH$.
 
-  *Step 3.* If $b\in aH$, then $a^{-1}b\in H$. Write $b=ah$ and cancel $a$.
+  *Step 3.* If $b\in aH$, then $a^{-1}b\in H$. If $b = ah$ with $h \in H$, then $a^{-1} b = h \in H$.
 
-  *Step 4.* The condition is also equivalent to $a\in bH$. Inversion carries $a^{-1}b$ to $b^{-1}a$, preserving membership in $H$. Apply the membership calculation with the letters exchanged.
+  *Step 4.* The condition is also equivalent to $a\in bH$. $a^{-1} b \in H$ holds exactly when its inverse $b^{-1} a$ lies in $H$, because $H$ contains the inverse of each of its elements. By the equivalence of (ii) and (iii) with $a$ and $b$ exchanged, $b^{-1} a \in H$ holds exactly when $a \in bH$.
 
-  *Step 5.* $Ha=Hb$, $ab^{-1}\in H$, $b\in Ha$ and $a\in Hb$ are equivalent. Now $a=ub$ with $u\in H$ gives $Ha=Hub=Hb$. Equality puts both representatives in both cosets. From $a\in Hb$ recover $ab^{-1}\in H$ by right cancellation, and invert for the other membership. $\blacksquare$
+  *Step 5.* $Ha=Hb$, $ab^{-1}\in H$, $b\in Ha$ and $a\in Hb$ are equivalent. If $k = a b^{-1} \in H$ then $a = kb$, so $Ha = H(kb) = (Hk)b = Hb$. If $Ha = Hb$ then $b = eb \in Hb = Ha$. If $b = ha$ with $h \in H$ then $a b^{-1} = a a^{-1} h^{-1} = h^{-1} \in H$. Finally $a \in Hb$ means $a = kb$ for some $k \in H$, that is, $a b^{-1} \in H$. $\blacksquare$
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 247
@@ -42,7 +42,7 @@ requires:
   capability: apply
   reason: A subgroup absorbs multiplication by each of its members on either side.
 title: Testing equality by absorption
-gist: A factor in $H$ can be absorbed into $H$.
+gist: Absorbing a subgroup element turns the membership test into equality of cosets on either side.
 steps:
 - id: s1
   output: If $a^{-1}b\in H$, then $bH=aH$.
@@ -85,17 +85,14 @@ hypotheses:
 - hypothesis: G or H finite
   used_in: []
   note: Not assumed.
-techniques:
-- atom: tech.turn-coset-equality-into-membership
-  citation: The proof is the justification of the technique, not a use of it.
-  span: whole
 parts:
 - id: idea
   title: The idea
-  reason: The observation explains the choice of method.
+  reason: The two representatives differ by a factor in the subgroup.
 - id: argument
   title: The argument
-  reason: The deductions show exactly where the hypotheses enter.
+  reason: Moving the factor next to the subgroup proves equality and reading membership backwards proves the
+    converse.
 lean:
   path: lean/Arche/Lessons/Cosets/Cosets.lean
   declaration: Arche.Lessons.Cosets.BasicCosets.leftCosetEquality

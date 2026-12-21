@@ -36,17 +36,19 @@ difficulty:
 exercises:
 - atom: grp.cosets.index-of-intersection-divides
   capability: apply
+- atom: grp.cosets.subgroup-times-normal
+  capability: select
 parts:
 - id: setting
   title: The setting
-  reason: The data are common to the tasks.
+  reason: Both products arise from grouping three subgroups.
 - id: task-a
   title: (a)
-  reason: The first task fixes the objects to compare.
+  reason: Consider products that are already subgroups.
 - id: task-b
   title: (b)
-  reason: The same setting permits a further test of the conclusion.
+  reason: Seek hypotheses ensuring those products are subgroups.
 requires:
-- atom: grp.cosets.index-of-intersection-divides
+- atom: grp.cosets.index
   capability: read
-  reason: The notation in the question presupposes this concept.
+  reason: The indices count cosets of the specified subgroups.

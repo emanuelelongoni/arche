@@ -5,7 +5,7 @@ status: draft
 body: |-
   *The result*
 
-  Let $H,K\le G$ and $a, b \in G$.
+  Let $H,K$ be subgroups of a group $G$ and $a, b \in G$.
 
   1. $a(H \cap K) = aH \cap aK$.
   2. Two elements $x, y \in G$ lie in the same left coset of $H \cap K$ if and only if they lie in the same left coset of $H$ and in the same left coset of $K$.
@@ -22,7 +22,7 @@ gist: A common point makes an intersection a translate of the intersection of su
 parts:
 - id: statement
   title: The result
-  reason: The hypotheses determine where the conclusion applies.
+  reason: A common representative controls both equality and nonempty intersection.
 lean:
   path: lean/Arche/Lessons/Cosets/Poincare.lean
   declaration: Arche.Lessons.Cosets.Poincare.commonRepresentativeIntersection
@@ -31,4 +31,4 @@ lean:
 requires:
 - atom: grp.cosets.coset
   capability: read
-  reason: Identify the side on which a representative acts.
+  reason: Intersecting two translates requires a common representative.

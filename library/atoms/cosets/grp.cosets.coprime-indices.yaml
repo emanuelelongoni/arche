@@ -5,7 +5,7 @@ status: draft
 body: |-
   *The result*
 
-  Let $H,K\le G$. If $[G:H] = m$ and $[G:K] = n$ are finite and $\gcd(m, n) = 1$, then $[G : H \cap K] = mn$ and $G = HK = KH$.
+  Let $H,K$ be subgroups of a group $G$. If $[G:H] = m$ and $[G:K] = n$ are finite and $\gcd(m, n) = 1$, then $[G : H \cap K] = mn$ and $G = HK = KH$.
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 148
@@ -16,7 +16,7 @@ gist: Two coprime finite indices force the product to fill the group.
 parts:
 - id: statement
   title: The result
-  reason: The hypotheses determine where the conclusion applies.
+  reason: The two coprime indices constrain the index of the intersection.
 lean:
   path: lean/Arche/Lessons/Cosets/Poincare.lean
   declaration: Arche.Lessons.Cosets.Poincare.poincareCoprimeByBothTowers

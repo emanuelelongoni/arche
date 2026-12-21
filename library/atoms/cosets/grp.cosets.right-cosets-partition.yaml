@@ -3,7 +3,7 @@ kind: statement
 body: |-
   *The partition*
 
-  Let $H\le G$. The distinct right cosets of $H$ partition $G$.
+  Let $H$ be a subgroup of a group $G$. The distinct right cosets of $H$ partition $G$.
 cluster: cosets
 status: draft
 source:
@@ -16,7 +16,7 @@ gist: Each group element belongs to exactly one right coset.
 parts:
 - id: statement
   title: The partition
-  reason: The hypotheses determine where the conclusion applies.
+  reason: Right multiplication gives the companion partition to the left one.
 relations:
 - relation: specialises
   target: grp.cosets.coset-partitions
@@ -24,4 +24,4 @@ relations:
 requires:
 - atom: grp.cosets.coset
   capability: read
-  reason: Identify the side on which a representative acts.
+  reason: The blocks are right translates of the subgroup.

@@ -43,6 +43,12 @@ requires:
 - atom: grp.cosets.quotient-group
   capability: read
   reason: The by-product of the second proof is an action of the quotient $G/N$ on the points fixed by $N$.
+- atom: grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p
+  capability: read
+  reason: 'One of the two proofs compared: the one that discards every non-trivial orbit of $G$ at once.'
+- atom: grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time
+  capability: read
+  reason: 'The other proof compared: the induction through a central subgroup of order $p$.'
 relations:
 - relation: uses
   target: grp.actions.fixed-points-divisibility

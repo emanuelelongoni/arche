@@ -113,6 +113,10 @@ relations:
   target: grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p
   reason: That proof removes every non-trivial orbit of the whole group at once and uses nothing about the structure
     of the group; this one removes the orbits of a subgroup of order p and inducts.
+- relation: contrasts-with
+  target: grp.actions.fixed-point-congruence
+  reason: The proof reaches the congruence of that theorem and leaves its assertion on the orbit sizes of G unproved,
+    so it does not prove the whole of it.
 requires:
 - atom: grp.pgroups.centre-nontrivial
   capability: apply

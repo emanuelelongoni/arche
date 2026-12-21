@@ -9,7 +9,7 @@ question: |-
   Let $N \trianglelefteq G$, let $H$ be a subgroup of $G$ that contains $N$, and write $U(H/N)$ for the union of the cosets $hN$ with $h \in H$. Complete the argument of the step `down` that $U(H/N) \subseteq H$, and the remark on what happens without the hypothesis.
 blanks:
   text: |-
-    Let $x \in U(H/N)$. By (1), the coset $xN$ is an element of $H/N$, so $xN = hN$ for some {{1}}. Since $x = xe$, the element $x$ lies in {{2}}. And $hN \subseteq H$, because {{3}}. So $x \in H$. If $H$ is a subgroup that does not contain $N$, the union of the cosets $hN$ with $h \in H$ is {{4}}.
+    Let $x \in U(H/N)$. By (1), the coset $xN$ is an element of $H/N$. By the definition of $H/N$, this says exactly that $xN = hN$ for some {{1}}. Since $x = xe$, the element $x$ lies in {{2}}. And $hN \subseteq H$, because {{3}}. So $x \in H$. If $H$ is a subgroup that does not contain $N$, the union of the cosets $hN$ with $h \in H$ is {{4}}.
   items:
   - options: ["h in N", "h in H", "h in G"]
     answer: 1
@@ -20,13 +20,13 @@ blanks:
   - options: ["the set H", "the set HN, which is larger than H", "the subgroup N", "the whole of G"]
     answer: 1
 explanation: |-
-  An element of $H/N$ is by definition a coset $hN$ with $h \in H$. The element $x = xe$ lies in its own coset $xN$, which is $hN$. Every element of $hN$ is a product $hn$ with $h \in H$ and $n \in N \subseteq H$, and $H$ is closed under products; so $hN \subseteq H$. Both facts in the third blank are used, and this is the one place in the step where $N \subseteq H$ is used.
+  An element of $H/N$ is by definition a coset $hN$ with $h \in H$. With "$h$ in $G$" the sentence would say nothing about $x$, since $h = x$ always serves. The element $x = xe$ lies in its own coset $xN$, which is $hN$. Every element of $hN$ is a product $hn$ with $h \in H$ and $n \in N \subseteq H$, and $H$ is closed under products; so $hN \subseteq H$. Both facts in the third blank are used, and this is the one place in the step where $N \subseteq H$ is used.
 
   The step `containment` says what the union is in general: the set $HN$. It contains $H$, and it equals $H$ exactly when $N \subseteq H$. So for a subgroup that does not contain $N$ it is strictly larger than $H$. It is not $N$ or the whole of $G$ in general: in $D_4$ with $N = \lbrace e, r^2 \rbrace$ and $H = \lbrace e, s \rbrace$ it is $\lbrace e, r^2, s, r^2 s \rbrace$, as the witness of the next section computes.
 lean:
   path: lean/Arche/Developments/HomsCorrespondenceSubgroupsOfAQuotient/Check05.lean
   declaration: Arche.Developments.HomsCorrespondenceSubgroupsOfAQuotient.Check05.certificate
-  scope: "For arbitrary normal N and subgroup H, membership in the union is exactly x = hn with h in H and n in N. Proves containment by multiplication when N ≤ H, and strict enlargement otherwise. In Z/12 the subgroups {0,6} and {0,4,8} witness failures of the alternative containment and product claims. Membership in H/N has the wrong type for x. A representative in G always exists but is insufficient, so this alternative is not certified false."
+  scope: "For arbitrary normal N and subgroup H, membership in the union is exactly x = hn with h in H and n in N. Proves containment by multiplication when N ≤ H, and strict enlargement otherwise. In Z/12 the subgroups {0,6} and {0,4,8} witness failures of the alternative containment and product claims. Every coset has a representative in G, while 1 lies outside the union {0,6} + {0,4,8} in Z/12, so a representative in G does not characterise membership in H/N. Left out: that x cannot be an element of the set H/N, which is a matter of type."
   status: certified
   axioms: [propext, Classical.choice, Quot.sound]
   written_by: "GPT-6.3 Astra"

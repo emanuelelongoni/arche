@@ -5,7 +5,7 @@ status: draft
 body: |-
   *The idea*
 
-  The intersection and the join of subgroups that all contain $N$ still contain $N$, so the bounds computed in $\operatorname{Sub}(G)$ already lie in the smaller set.
+  The intersection and the join of a non-empty family of subgroups that all contain $N$ still contain $N$, so the bounds computed in $\operatorname{Sub}(G)$ already lie in the smaller set. The empty family is treated apart.
 
   *The argument*
 
@@ -54,7 +54,7 @@ requires:
   reason: Recognise the constructed meets and joins, including those for the empty family, as the completeness
     condition.
 title: Intersect and generate above $N$
-gist: The meet and the join taken in the full subgroup lattice already contain $N$, so they are the meet and the join among the subgroups above $N$.
+gist: For a non-empty family, the meet and the join taken in the full subgroup lattice already contain $N$, so they are the meet and the join among the subgroups above $N$.
 parts:
 - id: idea
   title: The idea
@@ -85,7 +85,7 @@ hypotheses:
   used_in:
   - s1
   - s2
-  note: In s2 it supplies a member containing N. In s1 it keeps the intersection from being taken over nothing; s3 treats the empty family apart.
+  note: In s2 it supplies a member containing N. In s1 it is needed only for the intersection to be defined; if the empty intersection is read as G, the argument of s1 covers it too. s3 treats the empty family apart.
 - hypothesis: Each member of the family contains N
   used_in:
   - s1

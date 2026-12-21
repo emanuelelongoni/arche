@@ -206,11 +206,16 @@ hypotheses:
   - s3
   - s5
   - s6
-  note: Each time through grp.homs.correspondence, which is stated for subgroups containing N.
+  - s7
+  note: In s3, s5 and s6 through grp.homs.correspondence, which is stated for subgroups containing N. In s7 it makes N ≤ H a pair to which the index clause applies.
 - hypothesis: The families in the clause on meets and joins are not empty
   used_in:
   - s4
   note: Through grp.homs.order-iso-preserves-bounds, as the statement is worded.
+- hypothesis: H is finite, for the value |H|/|N|
+  used_in:
+  - s7
+  note: Only for the closing ratio, through grp.cosets.lagrange.
 techniques:
 - atom: tech.transport-structure-along-an-isomorphism
   citation: From s2 to s6 each fact known for the quotient G/N is carried to Q along an isomorphism instead of being proved again.

@@ -29,6 +29,7 @@ body: |-
 
   For $N \le H \le K \le G$: $\ H \trianglelefteq K$ if and only if $H/N \trianglelefteq K/N$, and then
   $$K/H \cong (K/N)/(H/N), \qquad kH \mapsto (kN)(H/N) .$$
+  This isomorphism is part 4 of the third isomorphism theorem ([[grp.homs.third-isomorphism]]).
   In particular ($K = G$), $H \trianglelefteq G$ if and only if $H/N \trianglelefteq G/N$, so $H \mapsto H/N$ is also a bijection from the normal subgroups of $G$ containing $N$ to the normal subgroups of $G/N$.
 
   *Where the hypotheses are used*
@@ -42,7 +43,12 @@ references:
 - grp.homs.false-correspondence-all-subgroups
 - grp.homs.false-index-below-n
 - grp.homs.false-normal-upstairs-from-relative
+- grp.homs.third-isomorphism
 relations:
+- relation: same-idea-as
+  target: grp.homs.third-isomorphism
+  reason: The isomorphism in part 5 here is part 4 there. That part assumes that H is normal in K, and the correspondence
+    adds that this holds exactly when H/N is normal in K/N.
 - relation: uses
   target: grp.homs.image-preimage-formulas
   reason: Applied to the projection G -> G/N, the formulas say that taking the image of a subgroup containing

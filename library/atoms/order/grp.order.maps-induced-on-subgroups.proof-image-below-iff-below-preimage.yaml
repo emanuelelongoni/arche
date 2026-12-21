@@ -11,7 +11,7 @@ body: |-
 
   Let $f \colon G \to H$ be a homomorphism, and write $f_\ast(A) = f(A)$ for $A \le G$ and $f^\ast(B) = f^{-1}(B)$ for $B \le H$.
 
-  *Step 1.* $f(A) \le B$ if and only if $A \le f^{-1}(B)$, which is statement 1. $f(A) \le B$ says that $f(a) \in B$ for every $a \in A$. By the definition of preimage, $f(a) \in B$ says $a \in f^{-1}(B)$. So $f(A) \le B$ says that every $a \in A$ lies in $f^{-1}(B)$, which is $A \le f^{-1}(B)$. This is the equivalence of [[grp.order.image-and-preimage]] for subsets, restricted to subgroups.
+  *Step 1.* $f(A) \le B$ if and only if $A \le f^{-1}(B)$, which is statement 1. $f(A) \le B$ says that $f(a) \in B$ for every $a \in A$. By the definition of preimage, $f(a) \in B$ says $a \in f^{-1}(B)$. So $f(A) \le B$ says that every $a \in A$ lies in $f^{-1}(B)$, which is $A \le f^{-1}(B)$. Nothing here used that $A$ and $B$ are subgroups: the equivalence holds for subsets and any map.
 
   *Step 2.* Both maps are order-preserving, and $A \le f^{-1}(f(A))$ and $f(f^{-1}(B)) \le B$; this is statement 2. Taking $B = f(A)$ in statement 1, the true inclusion $f(A) \le f(A)$ gives $A \le f^{-1}(f(A))$. Taking $A = f^{-1}(B)$, the true inclusion $f^{-1}(B) \le f^{-1}(B)$ gives $f(f^{-1}(B)) \le B$. Now let $A \le A'$. Then $A \le A' \le f^{-1}(f(A'))$, and statement 1 turns $A \le f^{-1}(f(A'))$ into $f(A) \le f(A')$. Let $B \le B'$. Then $f(f^{-1}(B)) \le B \le B'$, and statement 1 turns $f(f^{-1}(B)) \le B'$ into $f^{-1}(B) \le f^{-1}(B')$.
 
@@ -83,8 +83,8 @@ requires:
   capability: apply
   reason: A preimage of a subgroup is a subgroup.
 - atom: grp.order.image-and-preimage
-  capability: apply
-  reason: The image is contained in a set exactly when the original set is contained in its preimage.
+  capability: read
+  reason: Step 1 unwinds the definitions of the image and the preimage of a subset.
 - atom: grp.homs.inverse-of-isomorphism
   capability: apply
   reason: The inverse homomorphism gives the inverse of the induced image map for a group isomorphism.
@@ -94,6 +94,10 @@ requires:
 - atom: grp.homs.conjugation-automorphism
   capability: apply
   reason: Conjugation acts by group automorphisms, and hence by automorphisms on the subgroup poset.
+relations:
+- relation: illuminates
+  target: x.grp.order.order-isomorphism.15
+  reason: The problem asks, for two subgroups, which joins and intersections the image and preimage maps keep, which the remarks put down to the Galois connection.
 title: Image below exactly when below the preimage
 gist: One equivalence between $f(A) \le B$ and $A \le f^{-1}(B)$ yields monotonicity of both induced maps, and for an isomorphism the two maps are inverse.
 parts:

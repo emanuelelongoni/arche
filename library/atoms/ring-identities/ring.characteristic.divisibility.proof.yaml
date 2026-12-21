@@ -1,0 +1,68 @@
+id: ring.characteristic.divisibility.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: The remainder is another annihilator
+gist: For every integer, vanishing on one is equivalent to divisibility by the characteristic.
+body: |-
+  *The idea*
+
+  A smaller positive return to zero would contradict the choice of characteristic.
+
+  *The argument*
+
+  *Step 1.* If $c$ divides $n$, then $n1=0$. Write $n=cq$ with $q$ an integer. Then $n1=q(c1)=0$, also when $c=0$.
+
+  *Step 2.* For $c>0$, any integer killing one is divisible by $c$. Given $n1=0$, divide $n=qc+r$ with $0\le r<c$. Now $r1=n1-q(c1)=0$. If $r$ were positive it would contradict minimality of $c$. Thus $r=0$.
+
+  *Step 3.* For $c=0$, only zero kills one. If $n\ne0$ and $n1=0$, then $|n|1=0$ by taking a negative if necessary. This gives a positive return, impossible in characteristic zero. Thus $n=0$, divisible by zero. $\blacksquare$
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.characteristic
+  capability: apply
+  reason: Rule out a positive remainder and any positive return in characteristic zero.
+- atom: tech.choose-an-extremal-object
+  capability: apply
+  reason: Use the first positive return to exclude a smaller positive remainder.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Start from a multiple
+  output: If $c$ divides $n$, then $n1=0$.
+  after: []
+- id: s2
+  title: Divide only by a positive characteristic
+  output: For $c>0$, any integer killing one is divisible by $c$.
+  after: []
+- id: s3
+  title: Handle infinite additive order
+  output: For $c=0$, only zero kills one.
+  after: []
+hypotheses:
+- hypothesis: The ring has characteristic c.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The multiplier n is an integer of either sign.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/Characteristic.lean
+  declaration: Arche.RingCharacteristic.division
+  scope: For every integer, vanishing on one is equivalent to divisibility by the characteristic.
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: The remainder would improve the least positive return.
+  span:
+  - s2
+proves: ring.characteristic.divisibility

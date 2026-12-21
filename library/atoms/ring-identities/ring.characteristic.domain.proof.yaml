@@ -1,0 +1,78 @@
+id: ring.characteristic.domain.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: Factoring a putative characteristic
+gist: A domain has characteristic zero or a prime because a proper factorisation contradicts the least positive
+  multiple.
+body: |-
+  *The idea*
+
+  A factorisation of a positive characteristic becomes a vanishing product in the ring.
+
+  *The argument*
+
+  *Step 1.* A nonzero characteristic $c$ is at least two. If $c=1$, the equation $1\cdot1_D=0$ would identify the two identities of the domain.
+
+  *Step 2.* A positive nonprime $c$ would yield two smaller positive counts. Assume $c$ is not prime. Since $c\ge2$, write $c=ab$ with $1<a,b<c$. Then $(a1_D)(b1_D)=(ab)1_D=0$ by distributivity.
+
+  *Step 3.* One factor would contradict minimality, so $c$ is prime. The domain law gives $a1_D=0$ or $b1_D=0$. Each alternative supplies a positive count smaller than the characteristic. This rules out the factorisation, leaving zero or a prime. $\blacksquare$
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: apply
+  reason: Use nontriviality to exclude one and the product law to exclude composites.
+- atom: ring.characteristic
+  capability: apply
+  reason: Compare the annihilating factor with the least positive count.
+- atom: ring.characteristic.multiples
+  capability: apply
+  reason: Multiply the two multiples of the identity by multiplying their counts.
+- atom: tech.choose-an-extremal-object
+  capability: apply
+  reason: A vanishing factor would supply a smaller positive annihilator.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Exclude one
+  output: A nonzero characteristic $c$ is at least two.
+  after: []
+- id: s2
+  title: Test a factorisation
+  output: A positive nonprime $c$ would yield two smaller positive counts.
+  after:
+  - s1
+- id: s3
+  title: Use the domain property
+  output: One factor would contradict minimality, so $c$ is prime.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The ring is nonzero.
+  used_in:
+  - s1
+- hypothesis: Multiplication distributes over addition and has an identity.
+  used_in:
+  - s2
+- hypothesis: There are no nonzero zero divisors.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/Characteristic.lean
+  declaration: Arche.RingCharacteristic.domain
+  scope: A domain has characteristic zero or a prime because a proper factorisation contradicts the least positive
+    multiple.
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: A proper factor would improve the minimal positive count.
+  span:
+  - s2
+  - s3
+proves: ring.characteristic.domain

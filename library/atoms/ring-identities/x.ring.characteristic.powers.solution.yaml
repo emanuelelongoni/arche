@@ -1,0 +1,63 @@
+id: x.ring.characteristic.powers.solution
+kind: solution
+cluster: ring-identities
+status: draft
+title: Iterating the prime power map
+gist: Iteration of the prime-exponent identity proves additivity at every exponent p to a nonnegative power.
+body: |-
+  *Answer*
+
+  For every $n\ge0$, $(a+b)^{p^n}=a^{p^n}+b^{p^n}$.
+
+  *The argument*
+
+  *Step 1.* The assertion holds when $n=0$. Since $p^0=1$, both sides are $a+b$.
+
+  *Step 2.* The formula at $n$ implies the formula at $n+1$. Assume the equality at $n$. Raise both sides to $p$. The left side becomes $(a+b)^{p^{n+1}}$. On the right apply [[ring.characteristic.additive-power]] to $a^{p^n}$ and $b^{p^n}$. The mixed coefficients vanish by [[ring.characteristic.middle]] and $p1=0$. Thus the result is $a^{p^{n+1}}+b^{p^{n+1}}$, completing the induction. $\blacksquare$
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.characteristic.additive-power
+  capability: apply
+  reason: Split the pth power of the sum of the two previously obtained powers.
+- atom: ring.characteristic.middle
+  capability: explain
+  reason: Justify disappearance of mixed coefficients at every iteration.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Start at exponent one
+  output: The assertion holds when $n=0$.
+  after: []
+- id: s2
+  title: Take one more prime power
+  output: The formula at $n$ implies the formula at $n+1$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is commutative with identity.
+  used_in:
+  - s2
+- hypothesis: Its characteristic is a prime p.
+  used_in:
+  - s2
+- hypothesis: The iteration count n is nonnegative.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Characteristic.lean
+  declaration: Arche.RingCharacteristic.additive
+  scope: Iteration of the prime-exponent identity proves additivity at every exponent p to a nonnegative power.
+relations:
+- relation: illuminates
+  target: fld.finite.quoted-frobenius
+  reason: This supplies additivity for a prime-power field size without asserting that all base elements are
+    fixed.
+solves: x.ring.characteristic.powers

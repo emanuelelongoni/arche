@@ -1,0 +1,49 @@
+id: ring.characteristic.multiples.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: Distributing a sum of ones
+gist: Integer scaling factors through the multiple of one, including for negative integers.
+body: |-
+  *The idea*
+
+  Place one copy of the identity to the left of each summand.
+
+  *The argument*
+
+  *Step 1.* For each integer $n$ one has $nr=(n1)r$. For zero both sides vanish. In passing from $k$ to $k+1$, distributivity gives $((k1)+1)r=(k1)r+r$. Thus the identity holds for all nonnegative integers by induction. Negating both sides gives the negative cases since $(-x)r=-(xr)$.
+
+  *Step 2.* An integer kills the ring exactly when it kills one. If $n1=0$, the product $(n1)r$ vanishes for every $r$. Conversely choose $r=1$ in the assertion that every multiple vanishes. $\blacksquare$
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Use the left identity to add one more copy at each induction step.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Distribute
+  output: For each integer $n$ one has $nr=(n1)r$.
+  after: []
+- id: s2
+  title: Test the identity
+  output: An integer kills the ring exactly when it kills one.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring has an identity and its multiplication distributes over addition.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Characteristic.lean
+  declaration: Arche.RingCharacteristic.multiples
+  scope: Integer scaling factors through the multiple of one, including for negative integers.
+proves: ring.characteristic.multiples

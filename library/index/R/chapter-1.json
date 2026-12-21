@@ -1955,12 +1955,23 @@
         35
       ],
       "about": "In any ring nr=(n1)r, so nR=0 exactly when n1=0; multiples in polynomial, matrix and residue rings.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In any ring nr=(n1)r, so nR=0 exactly when n1=0; multiples in polynomial, matrix and residue rings.",
+      "status": "exact",
+      "atoms": [
+        "ring.characteristic.multiples",
+        "ring.characteristic.calculations"
+      ],
       "print": {
         "fault": "reported",
-        "note": "The 3 by 3 matrix in the illustration is said to lie in the ring of 2 by 2 matrices. It lies in the ring of 3 by 3 matrices."
+        "note": "The 3 by 3 matrix in the illustration is said to lie in the ring of 2 by 2 matrices. It lies in the ring of 3 by 3 matrices.",
+        "corrected": [
+          "ring.characteristic.calculations"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.characteristic.multiples.proof"
+        ]
       }
     },
     {
@@ -1972,12 +1983,12 @@
         35
       ],
       "about": "The characteristic of a ring: the least positive c with c1=0, or 0 if there is none.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "fld.finite.quoted-characteristic",
-        "fld.cubic.depress"
-      ],
-      "gap": "The word is used for fields. It is not defined for rings."
+        "ring.characteristic",
+        "ring.characteristic.unique",
+        "ring.characteristic.unique.proof"
+      ]
     },
     {
       "ticket": 421,
@@ -1988,9 +1999,16 @@
         35
       ],
       "about": "The characteristic is n for the residues modulo n and 0 for the integers.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The characteristic is n for the residues modulo n and 0 for the integers."
+      "status": "exact",
+      "atoms": [
+        "ring.characteristic.values"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.characteristic.values.proof"
+        ]
+      }
     },
     {
       "ticket": 421,
@@ -2001,18 +2019,22 @@
         35
       ],
       "about": "In a ring of characteristic c, n1=0 exactly when c divides n.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "ring.characteristic.divisibility",
         "grp.foundations.exponent-divisibility-criterion"
       ],
       "print": {
         "fault": "reported",
-        "note": "The proof divides by c, so it covers only positive c. For c=0 the claim is the definition: n1=0 only for n=0."
+        "note": "The proof divides by c, so it covers only positive c. For c=0 the claim is the definition: n1=0 only for n=0.",
+        "corrected": [
+          "ring.characteristic.divisibility.proof"
+        ]
       },
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "grp.foundations.exponent-divisibility-criterion"
+          "ring.characteristic.divisibility.proof"
         ]
       }
     },
@@ -2205,11 +2227,15 @@
         36
       ],
       "about": "A finite ring has positive characteristic.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A finite ring has positive characteristic.",
+      "status": "exact",
+      "atoms": [
+        "ring.characteristic.finite"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.characteristic.finite.proof"
+        ]
       }
     },
     {
@@ -2221,15 +2247,22 @@
         36
       ],
       "about": "The characteristic of an integral domain is 0 or a prime.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The characteristic of an integral domain is 0 or a prime.",
+      "status": "exact",
+      "atoms": [
+        "ring.characteristic.domain"
+      ],
       "print": {
         "fault": "reported",
-        "note": "The proof passes from not prime to a product of two factors above 1, which skips n=1. That case is excluded because the ring is nonzero."
+        "note": "The proof passes from not prime to a product of two factors above 1, which skips n=1. That case is excluded because the ring is nonzero.",
+        "corrected": [
+          "ring.characteristic.domain.proof"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.characteristic.domain.proof"
+        ]
       }
     },
     {
@@ -2887,13 +2920,14 @@
         41
       ],
       "about": "In a commutative ring of prime characteristic p, taking a power with exponent a power of p is additive.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "fld.finite.quoted-frobenius",
-        "tech.expand-one-plus-nilpotent-binomially"
+        "x.ring.characteristic.powers",
+        "x.ring.characteristic.powers.solution",
+        "ring.characteristic.additive-power",
+        "ring.characteristic.middle"
       ],
-      "gap": "Quoted for finite fields and used for nilpotent elements. The statement for commutative rings is missing.",
-      "task": "none"
+      "task": "set"
     }
   ],
   "differences": {

@@ -1,0 +1,56 @@
+id: ring.characteristic.values.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: Counting copies of one
+gist: The residue modulus, zero for the integers and one for the zero ring follow from their vanishing multiples.
+body: |-
+  *The idea*
+
+  Track which positive multiples are already zero in each example.
+
+  *The argument*
+
+  *Step 1.* The zero ring has characteristic one. Its identity is zero, so a single copy suffices. No positive count is smaller.
+
+  *Step 2.* Modulo $n$ the least positive count is $n$. By [[grp.foundations.eg-residues-under-addition]], $k[1]=[k]$ vanishes exactly when $n$ divides $k$. For positive $n$ the smallest positive multiple of $n$ is itself.
+
+  *Step 3.* The characteristic of the integers is zero. For each positive integer $k$, the sum of $k$ ones equals $k$, which is nonzero. $\blacksquare$
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.characteristic
+  capability: apply
+  reason: Read off the characteristic when the set of positive counts is empty.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Use equality modulo n to test when a count vanishes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Zero ring
+  output: The zero ring has characteristic one.
+  after: []
+- id: s2
+  title: Residue ring
+  output: Modulo $n$ the least positive count is $n$.
+  after: []
+- id: s3
+  title: Integers
+  output: The characteristic of the integers is zero.
+  after: []
+hypotheses:
+- hypothesis: The modulus for the residue example is positive.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Characteristic.lean
+  declaration: Arche.RingCharacteristic.exampleValues
+  scope: The residue modulus, zero for the integers and one for the zero ring follow from their vanishing multiples.
+proves: ring.characteristic.values

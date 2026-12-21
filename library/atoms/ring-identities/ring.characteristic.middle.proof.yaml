@@ -1,0 +1,57 @@
+id: ring.characteristic.middle.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: Marking one selected element
+gist: The marked-subset identity and the prime divisor property force divisibility of each interior coefficient.
+body: |-
+  *The idea*
+
+  A marked subset can be counted either before or after its distinguished element is chosen.
+
+  *The argument*
+
+  *Step 1.* The identity $k\binom{p}{k}=p\binom{p-1}{k-1}$ holds. From a set of $p$ elements choose $k$ and mark one of them. Choosing the subset first gives the left side. Choosing the mark first leaves $k-1$ places to fill from the remaining $p-1$ elements.
+
+  *Step 2.* The prime $p$ divides $\binom{p}{k}$. The product on the left is divisible by $p$. As $0<k<p$, the prime cannot divide $k$. By the prime divisor property it must divide the other factor. $\blacksquare$
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: tech.count-two-ways
+  capability: apply
+  reason: Count a subset together with a chosen member in the two possible orders.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Count the marked subsets
+  output: The identity $k\binom{p}{k}=p\binom{p-1}{k-1}$ holds.
+  after: []
+- id: s2
+  title: Remove the small factor
+  output: The prime $p$ divides $\binom{p}{k}$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The row index p is prime.
+  used_in:
+  - s2
+- hypothesis: The index k lies strictly between zero and p.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Characteristic.lean
+  declaration: Arche.RingCharacteristic.middle
+  scope: The marked-subset identity and the prime divisor property force divisibility of each interior coefficient.
+techniques:
+- atom: tech.count-two-ways
+  citation: First choose the subset or first choose its mark.
+  span:
+  - s1
+proves: ring.characteristic.middle

@@ -1,0 +1,20 @@
+id: ring.characteristic
+kind: definition
+cluster: ring-identities
+status: draft
+title: Characteristic of a ring
+gist: The additive behaviour of one supplies a number attached to the whole ring.
+body: Let $R$ be a ring with identity. If some positive integer $k$ satisfies $k1=0$, the **characteristic**
+  of $R$ is the least such $k$. Otherwise its characteristic is zero. In the language of [[grp.foundations.order-of-element]],
+  use the additive order of $1$ when finite and record infinite order by $0$.
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Translate powers into multiples in the additive group of the ring.
+- atom: ring.characteristic.multiples
+  capability: explain
+  reason: Understand why the identity alone detects when every element is killed.

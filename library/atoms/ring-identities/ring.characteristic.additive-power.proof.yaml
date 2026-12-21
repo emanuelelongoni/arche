@@ -1,0 +1,57 @@
+id: ring.characteristic.additive-power.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: Discarding the mixed terms
+gist: The binomial expansion in prime characteristic leaves exactly the two pure powers.
+body: |-
+  *The idea*
+
+  The coefficient of each mixed monomial vanishes even if the monomial itself survives.
+
+  *The argument*
+
+  *Step 1.* The term indexed by $k$ is $\binom pk a^k b^{p-k}$ for $0\le k\le p$. In multiplying $p$ copies of $a+b$, choose $k$ factors from which to take $a$. Commutativity puts every such product in the same order.
+
+  *Step 2.* The sum reduces to $a^p+b^p$. By [[ring.characteristic.middle]], for $0<k<p$ we may write $\binom pk=pm$. The coefficient in $R$ is then $m(p1)=0$ because the characteristic is $p$. The two endpoint coefficients are one. $\blacksquare$
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.characteristic.middle
+  capability: apply
+  reason: Write each mixed coefficient as a multiple of the characteristic.
+- atom: ring.characteristic.multiples
+  capability: apply
+  reason: Turn vanishing of the coefficient at one into vanishing on its monomial.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Expand in the commutative ring
+  output: The term indexed by $k$ is $\binom pk a^k b^{p-k}$ for $0\le k\le p$.
+  after: []
+- id: s2
+  title: Eliminate the interior
+  output: The sum reduces to $a^p+b^p$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is commutative.
+  used_in:
+  - s1
+- hypothesis: Its characteristic is p.
+  used_in:
+  - s2
+- hypothesis: The number p is prime.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Characteristic.lean
+  declaration: Arche.RingCharacteristic.once
+  scope: The binomial expansion in prime characteristic leaves exactly the two pure powers.
+proves: ring.characteristic.additive-power

@@ -1,0 +1,49 @@
+id: ring.characteristic.unique.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: Choosing the first return to zero
+gist: A least positive annihilating multiple or zero exists uniquely.
+body: |-
+  *The idea*
+
+  Separate the empty set of positive returns before taking a minimum.
+
+  *The argument*
+
+  *Step 1.* At least one value satisfies the conditions. Form the set of positive integers $k$ for which $k1=0$. If it is nonempty, its least member works by well-ordering. If it is empty, choose $0$, since zero copies always give zero.
+
+  *Step 2.* Two qualifying values must coincide. If either value is positive, the other is positive and at most that value. Interchanging them gives equality. Otherwise both are zero. $\blacksquare$
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.characteristic
+  capability: apply
+  reason: Separate the possible finite additive orders of one from infinite order.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Choose a value
+  output: At least one value satisfies the conditions.
+  after: []
+- id: s2
+  title: Exclude a second value
+  output: Two qualifying values must coincide.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring has an identity.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Characteristic.lean
+  declaration: Arche.RingCharacteristic.wellDefined
+  scope: A least positive annihilating multiple or zero exists uniquely.
+proves: ring.characteristic.unique

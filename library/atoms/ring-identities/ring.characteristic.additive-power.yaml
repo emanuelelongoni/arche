@@ -1,0 +1,20 @@
+id: ring.characteristic.additive-power
+kind: statement
+cluster: ring-identities
+status: draft
+title: Additivity of the prime power map
+gist: In prime characteristic only the endpoints of the binomial expansion survive.
+body: Let $R$ be a commutative ring of prime characteristic $p$. For all $a,b\in R$, $(a+b)^p=a^p+b^p$.
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.characteristic
+  capability: state
+  reason: Interpret the prime p as a count that kills the identity.
+relations:
+- relation: illuminates
+  target: tech.expand-one-plus-nilpotent-binomially
+  reason: The same cancellation of middle coefficients applies to one plus a nilpotent, where the two summands
+    commute.
